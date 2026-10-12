@@ -11,3 +11,4 @@ tools/bin/
 *.o
 __pycache__/
 baserom.nds
+extern/
