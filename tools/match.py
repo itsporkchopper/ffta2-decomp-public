@@ -311,6 +311,9 @@ def add(func: str):
         sys.exit(f"no source at {src}")
     d = dict(module_dirs())[sym.module]
     path = d / "delinks.txt"
+    import fcntl
+    lock = open(ROOT / "build" / ".delinks.lock", "w")
+    fcntl.flock(lock, fcntl.LOCK_EX)
     text = path.read_text()
     rel = src.relative_to(ROOT)
     if f"{rel}:" in text:

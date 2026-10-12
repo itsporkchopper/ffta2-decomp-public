@@ -1,0 +1,17 @@
+#include "types.h"
+
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+} UnkPair;
+
+extern void func_020b491c(void *, s32, s32);
+extern void *func_020b1888(s32, s32);
+extern void func_020b02dc(void *, u32, s32);
+
+s32 func_ov011_021367a4(u8 *self, s32 a1, s32 a2, s32 a3) {
+    UnkPair *table = *(UnkPair **)(self + 0x218);
+    func_020b491c(*(void **)(self + 0x7c), a2, a3);
+    func_020b02dc(func_020b1888(a1, 5), table[a3].unk0, 0);
+    return 1;
+}
