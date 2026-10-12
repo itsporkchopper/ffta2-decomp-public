@@ -1,0 +1,12 @@
+roms/
+build/
+extract/
+tools/bin/
+.idea/
+.DS_Store
+*.nds
+*.sav
+*.dsv
+*.srm
+*.o
+__pycache__/
