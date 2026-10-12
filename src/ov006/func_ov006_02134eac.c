@@ -37,6 +37,7 @@ typedef struct G {
     u8 *f5c0, *f5c4, *f5c8;
 } G;
 
+typedef struct Z { u8 pad[0xc]; u16 a; u16 b; } Z;
 extern G *data_ov006_02136200;
 extern u16 data_ov006_02136100;
 extern s8 data_021318a6;
@@ -131,9 +132,10 @@ w0:
         u16 v0 = q[0];
         u16 v1 = q[1];
         u32 xx;
-        data_ov006_02136200->s10c = v0;
-        data_ov006_02136200->s10e = v1;
-        xx = data_ov006_02136200->s10e;
+        q = (u16 *)((u8 *)data_ov006_02136200 + 0x100);
+        q[6] = v0;
+        q[7] = v1;
+        xx = ((u16 *)((u8 *)data_ov006_02136200 + 0x100))[7];
         data_ov006_02136100 = xx;
         if (xx != 2 && xx != 6) data_ov006_02136100 = 6;
     }
@@ -188,8 +190,8 @@ w0:
     func_020a41dc(0, data_ov006_02136104, 1, 0);
     r5 = func_020a41dc(0, data_ov006_02136114, 1, 0);
     func_020a41dc(0, data_ov006_02136124, 1, 0);
-    func_020a41dc(0, data_ov006_02136130, 3, 0);
-    data_ov006_02136200->f28 = func_020a41dc(0, data_ov006_02136144, 3, 0);
+    data_ov006_02136200->f28 = func_020a41dc(0, data_ov006_02136130, 3, 0);
+    func_020a41dc(0, data_ov006_02136144, 3, 0);
     func_020a41dc(0, data_ov006_02136154, 2, 0);
     data_ov006_02136200->f18 = func_020a4850(data_ov006_02136160, 1);
     data_ov006_02136200->f1c = func_020a4850(data_ov006_02136168, 1);
@@ -238,7 +240,7 @@ w5:
         func_02011e04(data_ov006_02136200->f5c4, data_ov006_02136200->f484 + 0x6000, 0x400);
         func_02011e04(data_ov006_02136200->f5c8, data_ov006_02136200->f484 + 0x7000, 0x400);
         data_ov006_02136200->f100 = func_020e89b4(sel);
-        data_021318a6 = ((s8 *)p)[data_ov006_02136200->f100 * 5 + 0x74];
+        data_021318a6 = ((s8 *)(p + data_ov006_02136200->f100 * 5))[0x74];
     } else {
         if (sel == 0x14) sel = 2;
         data_021318a6 = sel;
@@ -259,7 +261,8 @@ w5:
     }
     func_0201ddf8(a, func_ov006_02135ce8);
     a->f(2);
-    e = (u8 *)data_ov006_02136200 + data_021318a6 * 8;
+    x = data_021318a6;
+    e = (u8 *)data_ov006_02136200 + x * 8;
     x = *(s16 *)(e + 0x54) + *(s16 *)(e + 0x58) / 2;
     y = *(s16 *)(e + 0x56) + *(s16 *)(e + 0x5a) / 2;
     func_020e0f28();

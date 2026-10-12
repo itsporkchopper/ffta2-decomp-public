@@ -25,7 +25,6 @@ s32 func_ov005_02133bd8(Obj *a)
     s32 res;
     u32 one;
     T4 t;
-    u8 x0, x1, x2, x3;
 
     *(s8 *)(data_ov005_02138dc0 + 0x3ef) = -1;
     h = func_020b1cfc(0, 0x1c4, func_ov005_0213387c, 0);
@@ -39,6 +38,7 @@ s32 func_ov005_02133bd8(Obj *a)
             u8 *g;
             Ent4 *p;
             s32 sel2;
+            u32 sz;
             u32 z;
             func_020b48f4(h->f7c, 0);
             g = data_ov005_02138dc0;
@@ -48,17 +48,11 @@ s32 func_ov005_02133bd8(Obj *a)
             if (p->h2 > *(s32 *)(g + 0x158)) {
                 func_0201e698(a, 0xac19, 0x40, z, 0, 0, 0);
             } else {
-                x3 = data_021318ac.b[3];
-                x2 = data_021318ac.b[2];
-                x0 = data_021318ac.b[0];
-                x1 = data_021318ac.b[1];
-                t.b[1] = x1;
-                t.b[0] = x0;
-                t.b[3] = x3;
-                t.b[2] = x2;
+                t = data_021318ac;
+                sz = 0x40;
                 if (t.b[sel2] >= p->b1) {
-                    func_0201e698(a, 0xac18, 0x40, z, 0, 0, 0);
-                } else if (func_0201e554(a, 0xac1c + sel2, 0x40, z, 0, 0) == 0) {
+                    func_0201e698(a, 0xac18, sz, z, 0, 0, 0);
+                } else if (func_0201e554(a, 0xac1c + sel2, sz, z, 0, 0) == 0) {
                     s32 k;
                     func_ov005_021363c8(a, p->h2, 0x64);
                     k = *(s8 *)(data_ov005_02138dc0 + 0x3ef);

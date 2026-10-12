@@ -37,8 +37,8 @@ int func_ov004_021387ac(O *o, u32 id, int val)
     int h2;
     u16 arr[2];
     u8 pa, pb;
-    int retry;
     int result;
+    int retry;
     int r4, r8, r9, r7, st;
     Q *q;
 
@@ -98,14 +98,16 @@ int func_ov004_021387ac(O *o, u32 id, int val)
     h2 = func_02054da8(&c, buf);
     func_0205370c(h2);
     result = 1;
-    while (!(func_0205355c(h1) == 3 && func_0205355c(h2) == 3)) {
+    for (;;) {
+        if (func_0205355c(h1) == 3 && func_0205355c(h2) == 3) break;
         o->fn(1);
     }
     for (;;) {
         r7 = func_02053a58(h1);
         st = func_0205355c(h1);
         if (st == 7) {
-            result = (r7 == r8) ? 0 : 1;
+            if (r7 == r8) result = 0;
+            else result = 1;
             func_0205373c(h2);
             break;
         } else if (st == 9) {
@@ -120,7 +122,8 @@ int func_ov004_021387ac(O *o, u32 id, int val)
         }
         o->fn(1);
     }
-    while (!(func_0205355c(h1) == 5 && func_0205355c(h2) == 5)) {
+    for (;;) {
+        if (func_0205355c(h1) == 5 && func_0205355c(h2) == 5) break;
         o->fn(1);
     }
     func_0205361c(&h1);

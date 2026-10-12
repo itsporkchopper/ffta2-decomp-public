@@ -1,0 +1,18 @@
+#include "types.h"
+
+extern u16 *func_020cb248(u32 id);
+extern void func_020cb968(u32 v, u32 n);
+
+u32 func_ov007_02132fc0(u32 id)
+{
+    u16 *p;
+    if (id >= 0x200) {
+        return 0;
+    }
+    p = func_020cb248(id);
+    if (*p == 0) {
+        return 0;
+    }
+    func_020cb968(*p, 7);
+    return 1;
+}

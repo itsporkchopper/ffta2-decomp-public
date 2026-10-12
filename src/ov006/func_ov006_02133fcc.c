@@ -24,17 +24,16 @@ void func_ov006_02133fcc(void)
     u16 *p;
     s32 id;
     s32 v;
-    s32 x;
-    s32 y;
     //ENDDECL
     w = func_020e89a0();
-    k = 0;
-    j = 0;
+    j = k = 0;
     p = data_ov006_02136200->f4a8;
     goto cond;
 body:
     id = *(s8 *)(w + data_ov006_02136200->f100 * 5 + j + 0x74);
     if (id != 0) {
+        s32 x;
+        s32 y;
         v = 8;
         x = func_020e8a70(func_020e89b4(id));
         y = func_020e8ab8(id);

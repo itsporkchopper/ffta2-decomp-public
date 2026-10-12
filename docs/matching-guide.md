@@ -125,3 +125,5 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - If mwcc emits a trailing `add sp; pop` that the ROM lists as a separate
   tiny symbol, the symbol split is wrong: report it to the integrator
   (`tools/find_fragments.py --merge` folds such fragments back).
+- `cmp r0,#2; beq A; cmp r0,#6; b end` is a `switch` with an empty
+  `case 6: break;`, not an if/else.

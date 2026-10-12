@@ -117,19 +117,19 @@ s32 func_ov005_02137bdc(O *obj, s32 a1)
     if (cnt == r11) {
         func_02042534(func_0209179c(0), 0x1e, 0);
         obj->cb(0x1e);
-        while (func_02098f2c(0) == 0) obj->cb(1);
+        w0: if (func_02098f2c(0) == 0) { obj->cb(1); goto w0; }
         func_02098edc(0);
         r4 = func_02098ea4(0x25);
         func_0209178c(0, r4);
-        while (func_02042268(r4) == 0) obj->cb(1);
+        w1: if (func_02042268(r4) == 0) { obj->cb(1); goto w1; }
         func_02042534(r4, 0, 0x64);
         func_02042460(r4, 0);
         obj->cb(0xf0);
-        while (func_02098f2c(0) == 0) obj->cb(1);
+        w2: if (func_02098f2c(0) == 0) { obj->cb(1); goto w2; }
         func_02098edc(0);
         r4 = func_02098ea4(0x29);
         func_0209178c(0, r4);
-        while (func_02042268(r4) == 0) obj->cb(1);
+        w3: if (func_02042268(r4) == 0) { obj->cb(1); goto w3; }
         obj->cb(0x1e);
         func_02042534(r4, 0, 0x64);
         func_02042460(r4, 0);
@@ -313,6 +313,6 @@ s32 func_ov005_02137bdc(O *obj, s32 a1)
         break;
     }
     r5 = func_ov005_0213402c(a1);
-    while (func_0205355c(r5) != 3) obj->cb(1);
+    w4: if (func_0205355c(r5) != 3) { obj->cb(1); goto w4; }
     return r5;
 }

@@ -45,8 +45,8 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
     }
     case 0xb: {
         s32 k;
-        s32 flag18;
         s32 base;
+        s32 flag18;
         s32 sp24;
         s32 v14, v10;
         if (*(u32 *)(Q + 0x40) != 0 && *(u32 *)(Q + 0x44) != 0) {
@@ -82,20 +82,21 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
                 fc:
                     if (i < 0x10) goto fb;
                     if (f == 0) {
+                        s32 t = x;
                         n = data_ov004_0213dd80[W32(0x68)];
                         if (n != 0) {
                             i = 0;
                             goto bc;
                         bb:
-                            *(s32 *)(Q + j * 8 + 0x7a4) = x;
-                            x += 0x6000;
+                            *(s32 *)(Q + j * 8 + 0x7a4) = t;
+                            t += 0x6000;
                             *(s8 *)(Q + j * 8 + 0x7a8) = 1;
                             j++;
                             i++;
                         bc:
                             if (i < n) goto bb;
                             flag18 = n;
-                            v14 = x / 4096;
+                            v14 = t / 4096;
                             v10 = base / 4096;
                         }
                     }
@@ -168,7 +169,7 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
                             tex = *(u32 *)(Q + 0x44);
                             pl = c1;
                         }
-                        func_020a4600(tex, (s16)((xx / 4096) << 4), (s16)x, 0, 0, (pl + 1) & 0xff, 0x1f, *(u32 *)(self + 0x44));
+                        func_020a4600(tex, (s16)(xx / 4096), (s16)x, 0, 0, (pl + 1) & 0xff, 0x1f, *(u32 *)(self + 0x44));
                         if (fl != 0) c1++;
                     }
                     i++;
@@ -183,20 +184,20 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
             if (k < 6) goto kb;
         }
         if (*(u32 *)(Q + 0x48) != 0) {
-            s32 k2 = 0;
+            k = 0;
             goto k2c;
         k2b:
             {
                 u8 *g = Q;
-                s32 v = *(s32 *)(g + k2 * 4 + 0xd0);
+                s32 v = *(s32 *)(g + k * 4 + 0xd0);
                 if (v >= 0) {
                     s32 d = (v * 0xd1) / *(s32 *)(g + 0x64);
                     func_020a4600(*(u32 *)(g + 0x48), (s16)(*(s32 *)(g + 0x9a4) - 8 + d), 0xa9, (s16)0x3e8, 0, 1, 0x1f, *(u32 *)(self + 0x44));
                 }
             }
-            k2++;
+            k++;
         k2c:
-            if (k2 < 8) goto k2b;
+            if (k < 8) goto k2b;
         }
         func_ov004_02135b34(self);
         {
