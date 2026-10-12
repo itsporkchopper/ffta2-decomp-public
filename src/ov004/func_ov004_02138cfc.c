@@ -6,10 +6,7 @@ typedef struct {
     u8 b6, b7;
     u16 pad;
     u32 w6, w7;
-    u32 f0 : 1;
-    u32 f1 : 1;
-    u32 f2 : 1;
-    u32 f3 : 1;
+    u32 fl;
 } C;
 typedef struct { u16 a; u16 b; u32 c; u32 h; } E;
 typedef struct { s16 s; u16 pad; u32 pad4; u32 pad8; void (*fn)(int); } O;
@@ -38,6 +35,7 @@ extern void func_ov004_02139840(O *, int, int);
 extern void func_020e8964(O *, int);
 extern void func_0201dcb8(int);
 
+
 #pragma opt_strength_reduction off
 void func_ov004_02138cfc(O *o, u32 id, int val)
 {
@@ -52,13 +50,14 @@ void func_ov004_02138cfc(O *o, u32 id, int val)
     c.w7 = 1;
     c.w0 = 1;
     c.h4 = 0x7fff;
-    c.w1 = 0;
     c.w2 = 0;
+    c.w3 = 0;
     c.w6 = 0;
+    c.w1 = 0;
+    c.fl |= 8;
     c.h5 = 0x30;
-    c.f3 = 1;
-    c.f0 = 0;
-    c.f1 = 0;
+    c.fl &= ~1;
+    c.fl &= ~2;
     h = func_02054da8(&c, buf);
     t = func_0201db30(6, func_ov004_02138c80, 0x800, o->s);
     func_ov004_02133fb8(1);

@@ -10,7 +10,7 @@ void func_ov005_02133038(s32 a)
     goto cond;
 body:
     {
-        u8 *e = data_ov005_02138dc0 + i * 10;
+        u8 *e = (u8 *)(i * 10) + (u32)data_ov005_02138dc0;
         i++;
         if (a == *(s16 *)(e + 0x1b8)) {
             *(e + 0x1b0) = z;

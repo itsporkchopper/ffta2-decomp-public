@@ -18,8 +18,8 @@ extern G *data_ov006_02136200;
 #pragma opt_strength_reduction off
 E *func_ov006_02132fc0(void)
 {
-    s32 i = 0;
     E *e = data_ov006_02136200->e;
+    s32 i = 0;
     goto cond;
 body:
     if (e[i].used == 0) {

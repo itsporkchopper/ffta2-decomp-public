@@ -23,6 +23,7 @@ s32 func_ov005_02136fd8(void *unused, void *w, void *unused2, u32 idx)
     H *h;
     s32 v;
     s32 lim;
+    Z *z;
     t = func_020cb700(0);
     q = func_020b1888(w, 0);
     func_020b020c(q, idx + 0x1bd8, 0);
@@ -43,7 +44,6 @@ s32 func_ov005_02136fd8(void *unused, void *w, void *unused2, u32 idx)
     }
     func_020afc78(func_020b1888(w, 1), 0, n);
     r = func_020b1888(w, 0xb);
-    Z *z;
     lim = t[idx * 4];
     z = r->p;
     v = z->s;

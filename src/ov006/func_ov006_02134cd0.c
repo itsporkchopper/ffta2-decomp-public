@@ -1,0 +1,27 @@
+#include "types.h"
+
+typedef struct CB {
+    u8 pad[0xc];
+    void (*f)(s32);
+} CB;
+
+extern u8 *data_ov006_02136200;
+extern s32 func_02101c54(void *);
+extern s32 func_02101f58(void *);
+extern s32 func_021022bc(void *);
+
+void func_ov006_02134cd0(CB *a)
+{
+    s32 one = 1;
+    for (;;) {
+        if (func_02101c54(data_ov006_02136200 + 0x448) != 0
+            && func_02101f58(data_ov006_02136200 + 0x46c) != 0
+            && func_021022bc(data_ov006_02136200 + 0x490) != 0
+            && func_021022bc(data_ov006_02136200 + 0x4b8) != 0
+            && func_021022bc(data_ov006_02136200 + 0x4e0) != 0
+            && func_021022bc(data_ov006_02136200 + 0x508) != 0) {
+            return;
+        }
+        a->f(one);
+    }
+}

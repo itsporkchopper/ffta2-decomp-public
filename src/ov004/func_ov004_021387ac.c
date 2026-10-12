@@ -31,14 +31,14 @@ extern void func_0205361c(int *);
 
 int func_ov004_021387ac(O *o, u32 id, int val)
 {
-    int retry;
-    int result;
-    u8 pa, pb;
-    u16 arr[2];
-    int h2;
-    int h1;
-    C c;
     u8 buf[16];
+    C c;
+    int h1;
+    int h2;
+    u16 arr[2];
+    u8 pb, pa;
+    int result;
+    int retry;
     int r4, r8, r9, r7, st;
     Q *q;
 
@@ -67,8 +67,8 @@ int func_ov004_021387ac(O *o, u32 id, int val)
     c.w0 = 1;
     c.w2 = 1;
     c.h4 = 0x7fff;
-    c.w1 = 0;
     c.w3 = 0;
+    c.w1 = 0;
     c.w6 = 0;
     c.h5 = val;
     h1 = func_02054da8(&c, buf);

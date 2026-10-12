@@ -1,0 +1,170 @@
+#include "types.h"
+
+extern u8 *data_ov005_02138dc0;
+extern s8 data_021318a4;
+
+extern u8 *func_020e89a0(void);
+extern s32 func_020d0c50(s32);
+extern s32 func_020e8ab8(s32);
+extern s32 func_020e88e8(s32);
+extern void func_ov005_02133038(s32);
+extern void func_ov005_02134778(s32);
+extern void func_ov005_02134e30(void);
+extern void func_ov005_02134f38(void *);
+extern s32 func_ov005_02134618(s32, s32, s32);
+extern s32 func_ov005_021346bc(s32, s32, s32, s32);
+extern void func_ov005_021348cc(void *, s32);
+extern void func_ov005_02134954(void *, s32);
+extern s32 func_ov005_021335f8(void);
+extern void func_ov005_021349b4(s32);
+extern void func_ov005_02134bc0(void *, s32, s32, s32);
+extern void func_ov005_02134b74(void *, s32, s32, s32, s32);
+extern void func_021023e4(void *, s32);
+extern void func_02102670(void *, s32);
+
+#define PUSH(r) do { \
+    u8 *gg = data_ov005_02138dc0; \
+    s32 nn = *(s32 *)(gg + 0x3d0); \
+    *(s32 *)(gg + 0x3d0) = nn + 1; \
+    *(s32 *)(data_ov005_02138dc0 + 0x390 + nn * 4) = (r); \
+} while (0)
+
+void func_ov005_02135004(s32 a, s32 b, s32 c)
+{
+    u8 *q;
+    s32 x8;
+    u8 *g;
+    u8 *r5;
+    u8 *s0c;
+    u16 *r8;
+    s32 w;
+    s32 i;
+    s32 t;
+    s32 icon;
+    s32 v;
+    s32 m1;
+    s32 off;
+
+    q = func_020e89a0();
+    x8 = func_020e8ab8(func_020d0c50(0x16));
+    func_ov005_02133038(1);
+    func_ov005_02134778(b);
+    g = data_ov005_02138dc0;
+    r5 = *(u8 **)(g + 0xcc);
+    if (a == 0) {
+        s0c = g + 0xdc;
+    } else {
+        func_ov005_02134e30();
+        s0c = data_ov005_02138dc0 + 0x104;
+    }
+    r8 = *(u16 **)(s0c + 0x18);
+    if (b != 0) func_ov005_02134f38(r8);
+    if (b != 0) {
+        s32 r = func_ov005_02134618(0x3e91, 2, 3);
+        PUSH(r);
+    }
+    if (b != 0) {
+        icon = 0;
+        t = func_020d0c50(0x16);
+        switch (t) {
+        case 2: icon = 0x3ea3; break;
+        case 5: icon = 0x3ea4; break;
+        case 9: icon = 0x3ea5; break;
+        case 10: icon = 0x3ea6; break;
+        case 0x11: icon = 0x3ea7; break;
+        }
+        if (icon != 0) {
+            s32 r = func_ov005_021346bc(icon, 0, 0, 1);
+            PUSH(r);
+        }
+    }
+    if (b != 0) {
+        for (i = 1; i < 4; i++) func_ov005_021348cc(r5, i);
+        g = data_ov005_02138dc0;
+        for (i = 0; i < 5; i++) {
+            if (*(s8 *)(q + *(s32 *)(g + 0x3e8) * 5 + i + 0x74) == 0) break;
+        }
+        for (; i < 4; i++) func_ov005_02134954(r5, i);
+    }
+    w = func_ov005_021335f8();
+    i = 0;
+    if (w == 0) {
+        for (i = 0; i < 8; i++) {
+            r8[i + 0xa2] = (i + 0x210) | 0x5000;
+            r8[i + 0xc2] = (i + 0x230) | 0x5000;
+        }
+        for (i = 0; i < 8; i++) {
+            r8[i + 0xb1] = (i + 0x258) | 0x5000;
+            r8[i + 0xd1] = (i + 0x278) | 0x5000;
+        }
+    } else {
+        for (i = 0; i < 8; i++) {
+            r8[i + 0xa2] = (i + 0x250) | 0x5000;
+            r8[i + 0xc2] = (i + 0x270) | 0x5000;
+        }
+        for (i = 0; i < 8; i++) {
+            r8[i + 0xb1] = (i + 0x218) | 0x5000;
+            r8[i + 0xd1] = (i + 0x238) | 0x5000;
+        }
+    }
+    func_ov005_021349b4(c);
+    m1 = -1;
+    i = 0;
+    for (; i < 5; i++) {
+        s32 r;
+        v = *(s8 *)(q + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 5 + i + 0x74);
+        if (v == 0) break;
+        if (w == 0) {
+            icon = v + 0xfa0;
+            t = 3;
+        } else {
+            icon = *(u16 *)(q + v * 2 + 0x2c) + 0x2f8 + 0x2800;
+            t = 5;
+        }
+        off = i * 4;
+        r = func_ov005_02134618(icon, t, off + 7);
+        PUSH(r);
+        t = func_020e88e8(v);
+        if (t == 0x20 || (w != 0 && x8 == 0)) {
+            icon = 0x32e8;
+            func_ov005_02134bc0(r8, 0, off + 7, 0);
+        } else {
+            icon = t + 0x2c8 + 0x3000;
+            func_ov005_02134bc0(r8, 0, off + 7, m1);
+        }
+        if (w != 0) {
+            s32 sb;
+            func_ov005_02134bc0(r8, 0, off + 7, 0);
+            sb = *(s8 *)(data_ov005_02138dc0 + i + 0x154);
+            func_ov005_02134b74(r8, 3, off + 7, i, sb);
+        }
+        if (a == 0) {
+            if (w != 0) {
+                icon = 0x3ea2;
+                if (data_021318a4 != 0 && x8 == 0 && (q[0x9c] & 1)) goto have;
+                if (*(s8 *)(data_ov005_02138dc0 + i + 0x3d4) != 0 && x8 == 0 && (q[0x9c] & 1)) goto have;
+                t = q[v + 0x14];
+                if ((q[0x9c] & 1) == 0) t = func_020e88e8(v);
+                if (t == 0x20) icon = 0x32e8;
+                else icon = t + 0x2c8 + 0x3000;
+            }
+        have:
+            r = func_ov005_021346bc(icon, 0x13, off + 7, 0);
+            PUSH(r);
+        }
+    }
+    while (i < 4) {
+        func_ov005_02134bc0(r8, 0, i * 4 + 7, -1);
+        i++;
+    }
+    if (*(s32 *)(s0c + 0x14) == 0) {
+        func_021023e4(s0c, 2);
+    } else {
+        func_02102670(s0c, 2);
+    }
+    if (*(s32 *)(data_ov005_02138dc0 + 0xc8) == 0) {
+        func_021023e4(data_ov005_02138dc0 + 0xb4, 0);
+    } else {
+        func_02102670(data_ov005_02138dc0 + 0xb4, 0);
+    }
+}

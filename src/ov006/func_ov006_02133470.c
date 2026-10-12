@@ -1,0 +1,52 @@
+#include "types.h"
+
+typedef struct F {
+    u8 pad0[8];
+    u32 flags;
+} F;
+
+typedef struct W {
+    u8 pad[0x9c];
+    u8 f9c : 1;
+} W;
+
+extern F *func_020b1888(void *, u32);
+extern F *func_020afe8c(void *, s32);
+extern s32 func_020e89b4(s32);
+extern s32 func_020e8a70(s32);
+extern s32 func_020e88e8(s32);
+extern u32 func_020b0b98(void *);
+extern void func_020b0b90(void *, u32);
+extern W *func_020e89a0(void);
+extern s32 func_020cad30(s32);
+extern s32 func_020e8ab8(s32);
+
+void func_ov006_02133470(s32 id, u8 *obj)
+{
+    F *t;
+    s32 x;
+    s32 y;
+    W *w;
+    if (id == 0) {
+        return;
+    }
+    x = func_020e8a70(func_020e89b4(id));
+    y = func_020e88e8(id);
+    t = func_020afe8c(func_020b1888(obj + 0x24, 0x14), id - 1);
+    if (y == 0x20 || x != 0) {
+        t->flags |= 0x400000;
+        func_020b0b90(t, func_020b0b98(t));
+    }
+    w = func_020e89a0();
+    if (func_020cad30(id) == 0) {
+        return;
+    }
+    if (w->f9c == 0) {
+        return;
+    }
+    if (func_020e8ab8(id) != 0) {
+        return;
+    }
+    t->flags |= 0x400000;
+    func_020b0b90(t, 0x39);
+}

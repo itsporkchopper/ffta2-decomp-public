@@ -15,8 +15,8 @@ extern GG data_ov004_0213e0c8;
 
 void func_ov004_02136634(s32 idx)
 {
+    s32 i = 0, n, v;
     u8 *e = *(u8 **)((u8 *)data_ov004_0213e0c8.p + 0x954) + idx * 0x1c;
-    s32 i, n, v;
     data_ov004_0213e0c8.p->f64 = *(u16 *)(e + 8);
     data_ov004_0213e0c8.p->d0[0] = func_ov004_021365fc(e[0xa]);
     data_ov004_0213e0c8.p->d0[1] = func_ov004_021365fc(e[0xb]);

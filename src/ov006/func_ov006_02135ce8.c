@@ -1,0 +1,48 @@
+#include "types.h"
+
+typedef struct E {
+    s32 used;
+    s32 f4;
+    u8 f8[0x30];
+    s32 f38;
+    s32 f3c;
+    s32 f40;
+    s32 f44;
+    u8 pad48[4];
+} E;
+
+typedef struct G {
+    u8 pad[0x118];
+    E e[4];
+} G;
+
+extern G *data_ov006_02136200;
+extern void func_020d0f1c(s32, s32);
+extern void func_0200157c(void *);
+extern void func_020015a4(void *, void *, s32, s32, s32);
+extern void func_02001668(void *, void *, s32, s32, s32);
+extern void func_ov006_021335b4(void);
+
+#pragma opt_strength_reduction off
+void func_ov006_02135ce8(void)
+{
+    s32 i;
+    if (data_ov006_02136200 == 0) return;
+    i = 0;
+    goto cond;
+body:
+    {
+        E *e = &data_ov006_02136200->e[i];
+        if (e->used != 0) {
+            func_020d0f1c(e->f4, e->f3c);
+            func_0200157c(e->f8);
+            func_020015a4(e->f8, e->f8, (e->f40 << 12) / 100, ((-e->f44) << 12) / 100, -e->f38);
+            func_02001668(e->f8, e->f8, 0x1000, 0x1000, 0x1000);
+        }
+    }
+    i++;
+cond:
+    if (i < 4) goto body;
+    func_ov006_021335b4();
+}
+#pragma opt_strength_reduction reset

@@ -24,13 +24,13 @@ void func_ov004_02135920(u8 *self, s16 x, s16 y, u32 p, s32 n)
     s.e = 0x18;
     s.f = 0x18;
     s.b = p;
-    s.k = 0x7fff;
+    s.c = x;
+    s.d = y;
     s.g = n * 0x18;
     s.h = 0x20;
     s.l = 1;
     s.m = 0x1f;
     s.n = 0x1f;
-    s.c = x;
-    s.d = y;
+    s.k = 0x7fff;
     func_020a42d0(*(u32 *)(data_ov004_0213e0c8.q + 0x4c), &s, r4);
 }

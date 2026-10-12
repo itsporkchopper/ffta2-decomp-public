@@ -9,11 +9,11 @@ extern void func_ov005_02134864(void *, s32, s32);
 
 void func_ov005_021349b4(s32 flag)
 {
+    void *buf;
     s32 i;
     s32 n;
-    s32 w;
-    void *buf;
     u8 *q;
+    s32 w;
     u8 *g;
     g = data_ov005_02138dc0;
     n = 0;

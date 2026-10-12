@@ -1,0 +1,122 @@
+#include "types.h"
+
+typedef struct P {
+    u8 pad0[0x40];
+    s32 x;
+    s32 y;
+} P;
+
+typedef struct S4 {
+    u8 pad[4];
+    u16 f4;
+} S4;
+
+typedef struct G {
+    u8 pad0[0x2c];
+    P *f2c;
+    u8 pad30[0x100 - 0x30];
+    s32 f100;
+    s32 f104;
+    u8 pad108[0x24c - 0x108];
+    s32 f24c;
+    u8 pad250[8];
+    s32 f258;
+    u8 pad25c[0x444 - 0x25c];
+    S4 *f444;
+} G;
+
+extern G *data_ov006_02136200;
+extern s8 data_021318a6;
+extern u8 *func_020e89a0(void);
+extern u16 func_0201eac8(void);
+extern u32 func_020ca450(void);
+extern s32 func_020ca3f8(u8 *, u8 *);
+extern s32 func_020ca90c(s32, u8, u8);
+extern s32 func_020cad30(void);
+extern s32 func_ov006_02135c48(s32, s32);
+
+void func_ov006_02135db8(void)
+{
+    P *pp = data_ov006_02136200->f2c;
+    u8 *p = func_020e89a0();
+    u16 fl = func_0201eac8();
+    s32 t;
+    G *gg;
+    S4 *q;
+    u8 b[2];
+    if (func_020ca450() & 1) {
+        if (func_020ca3f8(&b[1], &b[0]) != 0) {
+            if (func_020ca90c(0, b[1], b[0]) == 0) {
+                s32 x = pp->x;
+                s32 y = pp->y;
+                s32 tx = b[1];
+                s32 ty = b[0];
+                s32 lx = x - 8;
+                s32 ly = y - 8;
+                s32 hx = lx + 16;
+                s32 hy = ly + 16;
+                s32 inside;
+                if (tx < lx || tx > hx) {
+                    inside = 0;
+                } else if (ty < ly || ty > hy) {
+                    inside = 0;
+                } else {
+                    inside = 1;
+                }
+                if (inside == 0) {
+                    if (tx > x) fl |= 0x10;
+                    else if (tx < x) fl |= 0x20;
+                    if (ty > y) fl |= 0x80;
+                    else if (ty < y) fl |= 0x40;
+                }
+            }
+        }
+    }
+    if (fl & 0x40) pp->y -= 3;
+    if (fl & 0x80) pp->y += 3;
+    if (fl & 0x10) pp->x += 3;
+    if (fl & 0x20) pp->x -= 3;
+    if (pp->x > 0xf8) pp->x = 0xf8;
+    if (pp->x < 8) pp->x = 8;
+    if (pp->y < 0x14) pp->y = 0x14;
+    if (pp->y > 0x78) pp->y = 0x78;
+    data_ov006_02136200->f24c = 0;
+    t = func_ov006_02135c48(pp->x, pp->y);
+    if (t <= 0) return;
+    if (func_020cad30() == 0) return;
+    gg = data_ov006_02136200;
+    q = gg->f444;
+    if (q != 0) {
+        s32 j = 0;
+        s32 i = j;
+        goto cond;
+    body:
+        {
+            s32 v = ((s8 *)(p + gg->f100 * 5 + 0x74))[i];
+            if (v != 0 && t == v) goto done;
+        }
+        j++;
+        i++;
+    cond:
+        if (i < 5) goto body;
+    done:
+        if (i == 5) return;
+        q->f4 = j * 32 + 0x40;
+        data_021318a6 = t;
+        {
+            s32 v = data_021318a6;
+            data_ov006_02136200->f24c = v;
+            if (data_ov006_02136200->f258 == v) return;
+            data_ov006_02136200->f258 = v;
+            data_ov006_02136200->f104 = 0;
+        }
+    } else {
+        s32 v;
+        data_021318a6 = t;
+        v = data_021318a6;
+        gg->f24c = v;
+        if (data_ov006_02136200->f258 == v) return;
+        data_ov006_02136200->f258 = v;
+        data_ov006_02136200->f104 = 0;
+    }
+}

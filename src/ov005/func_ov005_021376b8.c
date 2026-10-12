@@ -1,0 +1,79 @@
+#include "types.h"
+
+typedef struct M { s32 type; s32 v; } M;
+typedef struct Pc { u8 pad[0xb8]; u8 b8; u8 b9; u8 pad2[5]; u8 bf; } Pc;
+typedef struct T { u8 p0[4]; s16 s4; s16 s6; u16 u8; u16 ua; } T;
+typedef struct O { u8 pad[0x7c]; Pc *p; u8 p80[1]; } O;
+typedef struct G { u8 pad0[0x38]; s32 v38; u8 pad1[0x3f3 - 0x3c]; u8 f3f3; } G;
+extern G *data_ov005_02138dc0;
+extern T *func_020b1084(void *, s32, s32, void *);
+extern void func_020b278c(void *, s32, s32, s32, s32);
+extern u8 *func_020b1888(void *, s32);
+extern void func_020b3790(void *, void *);
+extern void func_020b4c24(void *, void *, s32, s32);
+extern void func_020b25c8(void *);
+extern void func_ov005_02137504(void *);
+extern void func_020ca9bc(void *);
+extern void func_020caa18(void *);
+extern u32 func_0201ead8(void);
+extern u32 func_0201eae8(void);
+extern u32 func_0201eac8(void);
+extern u32 func_020ca450(void);
+extern void func_020b472c(void *, u32, u32, u32, u32);
+extern s32 func_020b27f8(void *, s32);
+extern s32 func_ov005_02137384(void);
+
+s32 func_ov005_021376b8(O *o, M *m)
+{
+    switch (m->type) {
+    case 1:
+    {
+        T *t;
+        s32 v;
+        G *g = data_ov005_02138dc0;
+        v = g->v38;
+        if (o == 0) {
+            t = 0;
+        } else {
+            t = func_020b1084((u8 *)o + 0x24, v, 8, o);
+        }
+        func_020b278c(o, t->s4, t->s6, t->u8, t->ua);
+        o->p = *(Pc **)(func_020b1888((u8 *)o + 0x24, 0x15) + 0x14);
+        func_020b3790(o->p, func_ov005_02137384);
+        if (o->p != 0) o->p->b9 = 0xff;
+        if (o->p != 0) o->p->b8 = 0xff;
+        func_020b4c24(o->p, (u8 *)o + 0x80, 0xffff, 0);
+        if (o->p != 0) o->p->bf = 0x81;
+        func_ov005_02137504(o);
+        func_020b25c8(o);
+        break;
+    }
+    case 5:
+        func_020ca9bc((u8 *)o + 0x80);
+        break;
+    case 4:
+        func_020caa18((u8 *)o + 0x80);
+        break;
+    case 0xc:
+    {
+        Pc *p;
+        u32 a, b, c;
+        data_ov005_02138dc0->f3f3 = 0;
+        p = o->p;
+        a = func_0201ead8();
+        b = func_0201eae8();
+        c = func_0201eac8();
+        func_020b472c(p, a, b, c, func_020ca450());
+        break;
+    }
+    case 0xd:
+        func_ov005_02137504(o);
+        if (m->v != 0x8001) {
+            if (m->v == 0x8002) data_ov005_02138dc0->f3f3 = 1;
+        }
+        break;
+    default:
+        return func_020b27f8(o, 0);
+    }
+    return 0;
+}
