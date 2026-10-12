@@ -8,12 +8,12 @@ extern G *data_ov003_0213f0a0;
 void func_ov003_02139924(s32 sel)
 {
     G *g;
-    u8 *e;
-    s32 i;
-    s32 n;
     u8 *p4;
     u8 *p8;
     O *o;
+    s32 i;
+    s32 n;
+    u8 *e;
     g = data_ov003_0213f0a0;
     e = g->e;
     o = g->o;
