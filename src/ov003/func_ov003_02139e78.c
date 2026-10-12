@@ -28,8 +28,8 @@ extern s32 func_02100c54(void);
 
 u32 func_ov003_02139e78(u32 *a, s32 b, s32 c)
 {
-    s8 saved = data_ov003_0213f0a0->b8391;
     u32 ret = 0;
+    s8 saved = data_ov003_0213f0a0->b8391;
     P *p;
     u32 r;
     s32 t;
@@ -55,10 +55,10 @@ u32 func_ov003_02139e78(u32 *a, s32 b, s32 c)
             data_ov003_0213f0a0->b8391 = saved;
             if (saved != 0) func_ov003_02133740(1);
             func_ov003_02133630(1);
-            if (p->f0 != 0) {
-                if (func_020d0c50(0xc3) != func_020ef450()) func_ov003_02133630(0);
-            } else {
+            if (p->f0 == 0) {
                 if (func_020d0c50(0xc3) == func_020ef450()) func_ov003_02133630(0);
+            } else {
+                if (func_020d0c50(0xc3) != func_020ef450()) func_ov003_02133630(0);
             }
             if (data_ov003_0213f0a0->b8393 != 0) func_ov003_0213861c();
         }
@@ -74,21 +74,22 @@ u32 func_ov003_02139e78(u32 *a, s32 b, s32 c)
         func_ov003_02133740(0);
         func_ov003_02133630(0);
         t = func_020d3b40();
+        if (t == 4) goto four;
+        if (t != 9) goto other;
+        func_02091ba8();
+        do { ((void (*)(u32))a[3])(1); } while (func_02091bfc() != 0);
+        func_020cab04(a, 1);
+        func_020caa84(a, 9);
+        goto after;
+four:
+        func_02091ba8();
+        do { ((void (*)(u32))a[3])(1); } while (func_02091bfc() != 0);
+        t = func_020d3b40();
         if (t == 4) {
-            func_02091ba8();
-            do { ((void (*)(u32))a[3])(1); } while (func_02091bfc() != 0);
-            t = func_020d3b40();
-            if (t == 4) {
-                ret = 1;
-                goto after;
-            }
-        } else if (t == 9) {
-            func_02091ba8();
-            do { ((void (*)(u32))a[3])(1); } while (func_02091bfc() != 0);
-            func_020cab04(a, 1);
-            func_020caa84(a, 9);
+            ret = 1;
             goto after;
         }
+other:
         func_ov003_02139d40(a);
         func_020cab04(a, 1);
         if (t != 3) func_020d0c20(0x7c2, 1);

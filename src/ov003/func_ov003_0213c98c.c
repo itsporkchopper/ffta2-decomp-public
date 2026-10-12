@@ -5,16 +5,15 @@ extern St *data_ov003_0213f0a0;
 u32 func_ov003_0213c98c(s32 x, s32 y) {
     M *m = data_ov003_0213f0a0->m;
     u8 *tab;
-    s32 v, hx, hy, th;
+    s32 v, hx, hy;
     if (x < 0) return 0;
     if (y < 0) return 0;
     if (x >= m->w * 2) return 0;
     if (y >= m->h * 2) return 0;
-    th = m->th;
-    hx = x / 2;
     hy = y / 2;
-    tab = (th > hx) ? m->tabA : m->tabB;
+    hx = x / 2;
     v = m->map[hy * m->w / 2 + hx / 2];
+    tab = (m->th > hx) ? m->tabA : m->tabB;
     if (hx & 1) v = (u8)(v >> 4);
     return tab[v & 0xf];
 }

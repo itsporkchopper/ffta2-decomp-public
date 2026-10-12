@@ -56,10 +56,11 @@ typedef struct {
 
 void func_ov003_0213e87c(Obj *obj)
 {
+    u32 r5, r6;
     u32 r7;
     s32 r8;
+    u32 r9, r0;
     s32 sp4;
-    u32 r9, r5, r6, r0;
     u8 buf[2];
 
     func_020d0c50(0x16);
@@ -83,12 +84,15 @@ void func_ov003_0213e87c(Obj *obj)
     }
     sp4 = 0;
     r8 = -1;
+top:
     func_ov003_0213e018();
-    for (;;) {
+    {
         *(u32 *)(data_ov003_0213f0a0 + 0x8460) = 0;
         *(u32 *)(data_ov003_0213f0a0 + 0x8464) = 0x1f;
         *(u32 *)(data_ov003_0213f0a0 + 0x8468) = 0;
-        while (r7 == 0) {
+        goto cond;
+    body:
+        {
             r9 = func_0201ead8();
             r5 = func_0201eac8();
             r6 = func_0201eae8();
@@ -143,8 +147,11 @@ void func_ov003_0213e87c(Obj *obj)
             func_ov003_0213b58c(obj);
             obj->cb(1);
         }
+    cond:
+        if (r7 == 0) goto body;
     done:
         func_ov003_0213d528(obj, sp4);
         r7 = 0;
+        goto top;
     }
 }

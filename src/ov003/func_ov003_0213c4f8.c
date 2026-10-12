@@ -4,6 +4,7 @@ typedef struct { u8 pad[3]; u8 link; u8 pad2[20]; } B18;
 typedef struct { u8 pad[0x13c]; A8 *a; B18 *b; } St;
 extern St *data_ov003_0213f0a0;
 extern u32 func_ov003_0213380c(u32 x);
+#pragma opt_strength_reduction off
 BOOL func_ov003_0213c4f8(s32 p, s32 q, s32 f, s32 t) {
     A8 *pa, *pb;
     s32 i, j;
@@ -31,3 +32,4 @@ BOOL func_ov003_0213c4f8(s32 p, s32 q, s32 f, s32 t) {
     }
     return 0;
 }
+#pragma opt_strength_reduction reset

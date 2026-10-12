@@ -12,3 +12,4 @@ func_02019d3c _s32_div_f
 func_02017e1c _d2f
 func_02019464 _f2d
 func_0201955c _fflt
+func_020190ac _fdiv

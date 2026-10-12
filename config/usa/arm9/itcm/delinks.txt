@@ -180,3 +180,11 @@ src/itcm/func_01ff907c.c:
 src/itcm/func_01ff90f4.c:
     complete
     .text       start:0x01ff90f4 end:0x01ff9218
+
+src/itcm/func_01ff8300.c:
+    complete
+    .text       start:0x01ff8300 end:0x01ff83a8
+
+src/itcm/func_01ff83a8.c:
+    complete
+    .text       start:0x01ff83a8 end:0x01ff8480
