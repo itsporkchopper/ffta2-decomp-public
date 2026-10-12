@@ -74,3 +74,33 @@ line. Do not use inline `asm` to force a match.
 
 Thumb functions use `.thumb.c` files; `match.py` passes `-thumb`. The BIOS
 call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
+
+## Lessons from earlier batches
+
+- `match.py add` re-runs `check` and refuses non-matching files. Unmatched
+  drafts may stay in `src/` unregistered; they are not built.
+- Loops: mwcc rotates `for`/`while` and adds a guard. When the original
+  enters the loop with `b cond` and has no top guard, write
+  `goto cond; body: ...; cond: if (...) goto body;`. A mid-loop exit test is
+  `for (;;) { ...; if (x) break; ... }`. If the original keeps
+  `lsl #N` indexing instead of a walking pointer, try
+  `#pragma opt_strength_reduction off` ... `#pragma opt_strength_reduction reset`.
+- Float/double arithmetic in C calls runtime helpers by name (`_fadd`,
+  `_fmul`, `_ffix`, `_fflt`, `_f2d`, `_d2f`, `_feq`...). `/` and `%` on s32
+  call `_s32_div_f` (quotient in r0, remainder in r1). These names exist in
+  `symbols.txt`; if check reports a name "is not a symbol", tell the
+  integrator the name and the original target address instead of working
+  around it.
+- Sin/cos: `data_02114774` is an s16 (sin, cos) pair table indexed by
+  `((u16)angle >> 4) * 2`.
+- Big state struct pointers (`data_ov003_0213f0a0` etc.): declare `extern u8 *`
+  and cast per field, or define a local struct with padding arrays.
+- A callee whose r0 flows to the caller's return = `return func(...)`.
+- A function with more than 4 args reads extras from the stack; add the
+  params to the signature.
+- Struct assignment of 64 bytes gives the 4x `ldm!/stm!` copy; local struct
+  init from a data symbol gives `ldm/stm`; local declaration order sets
+  stack layout.
+- If/else with an early return: try `if (c) { body } else { return X; } return 0;`.
+- `static inline` helpers defined in your file can reproduce scheduling that
+  plain statements do not.
