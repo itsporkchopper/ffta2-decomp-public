@@ -187,7 +187,7 @@ ld:
     func_020a41dc(0, data_ov004_0213dfb0, 1, 0);
     func_020a41dc(0, data_ov004_0213dfbc, 1, 0);
     func_020a41dc(0, data_ov004_0213dfc8, 2, 0);
-    sg = func_020a41dc(0, data_ov004_0213dfd8, 2, 0);
+    func_020a41dc(0, data_ov004_0213dfd8, 2, 0);
     v5 = func_020a41dc(0, data_ov004_0213dfe8, 1, 0);
     W32(0x30) = func_020a41dc(0, data_ov004_0213dff8, 1, 0);
     func_020a41dc(0, data_ov004_0213e00c, 3, 0);

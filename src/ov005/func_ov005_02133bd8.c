@@ -48,14 +48,14 @@ s32 func_ov005_02133bd8(Obj *a)
             if (p->h2 > *(s32 *)(g + 0x158)) {
                 func_0201e698(a, 0xac19, 0x40, z, 0, 0, 0);
             } else {
-                x1 = data_021318ac.b[1];
-                x0 = data_021318ac.b[0];
                 x3 = data_021318ac.b[3];
                 x2 = data_021318ac.b[2];
-                t.b[2] = x2;
+                x0 = data_021318ac.b[0];
+                x1 = data_021318ac.b[1];
                 t.b[1] = x1;
                 t.b[0] = x0;
                 t.b[3] = x3;
+                t.b[2] = x2;
                 if (t.b[sel2] >= p->b1) {
                     func_0201e698(a, 0xac18, 0x40, z, 0, 0, 0);
                 } else if (func_0201e554(a, 0xac1c + sel2, 0x40, z, 0, 0) == 0) {

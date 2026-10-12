@@ -16,7 +16,7 @@ extern int func_0201ead8(void);
 extern int func_020ca450(void);
 extern int func_020ca3f8(u8 *, u8 *);
 extern Q *func_020e89a0(void);
-extern void func_02084e74(u32, void *);
+extern void func_02084e74(u16, void *);
 extern void func_02009594(void *, int, int);
 extern int func_02054da8(C *, void *);
 extern void func_0205370c(int);
@@ -36,9 +36,9 @@ int func_ov004_021387ac(O *o, u32 id, int val)
     int h1;
     int h2;
     u16 arr[2];
-    u8 pb, pa;
-    int result;
+    u8 pa, pb;
     int retry;
+    int result;
     int r4, r8, r9, r7, st;
     Q *q;
 
@@ -57,20 +57,20 @@ int func_ov004_021387ac(O *o, u32 id, int val)
     }
     retry = 0;
     q = func_020e89a0();
-    func_02084e74((u16)id, buf);
+    func_02084e74(id, buf);
     func_02009594(&c, 0, 0x24);
-    c.w7 = 1;
     c.fl |= 8;
     c.fl &= ~1;
     c.fl &= ~2;
     c.fl &= ~0x40;
-    c.w0 = 1;
-    c.w2 = 1;
+    c.w7 = 1;
     c.h4 = 0x7fff;
     c.w3 = 0;
     c.w1 = 0;
     c.w6 = 0;
     c.h5 = val;
+    c.w0 = 1;
+    c.w2 = 1;
     h1 = func_02054da8(&c, buf);
     func_0205370c(h1);
     r8 = func_02053d0c(h1);

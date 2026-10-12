@@ -29,21 +29,22 @@ extern void func_02102670(void *, s32);
     *(s32 *)(data_ov005_02138dc0 + 0x390 + nn * 4) = (r); \
 } while (0)
 
+#pragma opt_strength_reduction off
 void func_ov005_02135004(s32 a, s32 b, s32 c)
 {
-    u8 *q;
-    s32 x8;
     u8 *g;
     u8 *r5;
     u8 *s0c;
-    u16 *r8;
-    s32 w;
+    s32 x8;
     s32 i;
     s32 t;
     s32 icon;
     s32 v;
-    s32 m1;
     s32 off;
+    s32 w;
+    u8 *q;
+    s32 m1;
+    u16 *r8;
 
     q = func_020e89a0();
     x8 = func_020e8ab8(func_020d0c50(0x16));
@@ -79,33 +80,64 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
         }
     }
     if (b != 0) {
-        for (i = 1; i < 4; i++) func_ov005_021348cc(r5, i);
+        i = 1;
+        goto e1;
+    d1:
+        func_ov005_021348cc(r5, i);
+        i++;
+    e1:
+        if (i < 4) goto d1;
         g = data_ov005_02138dc0;
-        for (i = 0; i < 5; i++) {
-            if (*(s8 *)(q + *(s32 *)(g + 0x3e8) * 5 + i + 0x74) == 0) break;
-        }
-        for (; i < 4; i++) func_ov005_02134954(r5, i);
+        i = 0;
+        goto e2;
+    d2:
+        if (*(s8 *)(q + *(s32 *)(g + 0x3e8) * 5 + i + 0x74) == 0) goto e3;
+        i++;
+    e2:
+        if (i < 5) goto d2;
+        goto e3;
+    d3:
+        func_ov005_02134954(r5, i);
+        i++;
+    e3:
+        if (i < 4) goto d3;
     }
     w = func_ov005_021335f8();
     i = 0;
     if (w == 0) {
-        for (i = 0; i < 8; i++) {
-            r8[i + 0xa2] = (i + 0x210) | 0x5000;
-            r8[i + 0xc2] = (i + 0x230) | 0x5000;
-        }
-        for (i = 0; i < 8; i++) {
-            r8[i + 0xb1] = (i + 0x258) | 0x5000;
-            r8[i + 0xd1] = (i + 0x278) | 0x5000;
-        }
+        i = 0;
+        goto c1;
+    b1:
+                *(u16 *)((u8 *)r8 + (i + 0xa2) * 2) = (i + 0x210) | 0x5000;
+                *(u16 *)((u8 *)r8 + (i + 0xc2) * 2) = (i + 0x230) | 0x5000;
+        i++;
+    c1:
+        if (i < 8) goto b1;
+        i = 0;
+        goto c2;
+    b2:
+                *(u16 *)((u8 *)r8 + (i + 0xb1) * 2) = (i + 0x258) | 0x5000;
+                *(u16 *)((u8 *)r8 + (i + 0xd1) * 2) = (i + 0x278) | 0x5000;
+        i++;
+    c2:
+        if (i < 8) goto b2;
     } else {
-        for (i = 0; i < 8; i++) {
-            r8[i + 0xa2] = (i + 0x250) | 0x5000;
-            r8[i + 0xc2] = (i + 0x270) | 0x5000;
-        }
-        for (i = 0; i < 8; i++) {
-            r8[i + 0xb1] = (i + 0x218) | 0x5000;
-            r8[i + 0xd1] = (i + 0x238) | 0x5000;
-        }
+        i = 0;
+        goto c3;
+    b3:
+                *(u16 *)((u8 *)r8 + (i + 0xa2) * 2) = (i + 0x250) | 0x5000;
+                *(u16 *)((u8 *)r8 + (i + 0xc2) * 2) = (i + 0x270) | 0x5000;
+        i++;
+    c3:
+        if (i < 8) goto b3;
+        i = 0;
+        goto c4;
+    b4:
+                *(u16 *)((u8 *)r8 + (i + 0xb1) * 2) = (i + 0x218) | 0x5000;
+                *(u16 *)((u8 *)r8 + (i + 0xd1) * 2) = (i + 0x238) | 0x5000;
+        i++;
+    c4:
+        if (i < 8) goto b4;
     }
     func_ov005_021349b4(c);
     m1 = -1;
@@ -168,3 +200,4 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
         func_02102670(data_ov005_02138dc0 + 0xb4, 0);
     }
 }
+#pragma opt_strength_reduction reset

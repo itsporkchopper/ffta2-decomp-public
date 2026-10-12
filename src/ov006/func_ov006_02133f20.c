@@ -1,0 +1,26 @@
+#include "types.h"
+
+typedef struct G {
+    u8 pad0[0x57c];
+    u32 f57c[16];
+    s32 f5bc;
+} G;
+
+extern G *data_ov006_02136200;
+extern void func_0205361c(void *);
+
+#pragma opt_strength_reduction off
+void func_ov006_02133f20(void)
+{
+    s32 i = 0;
+    G *g;
+    goto cond;
+body:
+    func_0205361c(&g->f57c[i]);
+    i++;
+cond:
+    g = data_ov006_02136200;
+    if (i < g->f5bc) goto body;
+    g->f5bc = 0;
+}
+#pragma opt_strength_reduction reset

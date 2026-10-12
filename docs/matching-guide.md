@@ -122,3 +122,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   mode differs, try other spellings (`((s32 *)P)[i + 44]` vs `P + i*4 + 0xb0`).
 - Helper scripts: other agents share the scratch dirs. Name helpers uniquely
   (include your batch number) and never `pkill -f` broad patterns.
+- If mwcc emits a trailing `add sp; pop` that the ROM lists as a separate
+  tiny symbol, the symbol split is wrong: report it to the integrator
+  (`tools/find_fragments.py --merge` folds such fragments back).
