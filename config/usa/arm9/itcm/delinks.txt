@@ -172,3 +172,11 @@ src/itcm/func_01ff89f0.c:
 src/itcm/func_01ff8e70.c:
     complete
     .text       start:0x01ff8e70 end:0x01ff8fbc
+
+src/itcm/func_01ff907c.c:
+    complete
+    .text       start:0x01ff907c end:0x01ff90f4
+
+src/itcm/func_01ff90f4.c:
+    complete
+    .text       start:0x01ff90f4 end:0x01ff9218

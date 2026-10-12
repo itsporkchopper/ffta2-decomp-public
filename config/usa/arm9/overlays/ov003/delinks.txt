@@ -115,3 +115,51 @@ src/ov003/func_ov003_02136128.c:
 src/ov003/func_ov003_0213599c.c:
     complete
     .text       start:0x0213599c end:0x02135b84
+
+src/ov003/func_ov003_0213c4e0.c:
+    complete
+    .text       start:0x0213c4e0 end:0x0213c4f8
+
+src/ov003/func_ov003_0213bdb8.c:
+    complete
+    .text       start:0x0213bdb8 end:0x0213be28
+
+src/ov003/func_ov003_021343bc.c:
+    complete
+    .text       start:0x021343bc end:0x021344f0
+
+src/ov003/func_ov003_0213bd30.c:
+    complete
+    .text       start:0x0213bd30 end:0x0213bdb8
+
+src/ov003/func_ov003_0213ec3c.c:
+    complete
+    .text       start:0x0213ec3c end:0x0213ec60
+
+src/ov003/func_ov003_0213ebdc.c:
+    complete
+    .text       start:0x0213ebdc end:0x0213ec1c
+
+src/ov003/func_ov003_0213eb88.c:
+    complete
+    .text       start:0x0213eb88 end:0x0213ebdc
+
+src/ov003/func_ov003_02139d40.c:
+    complete
+    .text       start:0x02139d40 end:0x02139e78
+
+src/ov003/func_ov003_0213ca2c.c:
+    complete
+    .text       start:0x0213ca2c end:0x0213ca88
+
+src/ov003/func_ov003_02138864.c:
+    complete
+    .text       start:0x02138864 end:0x021388c0
+
+src/ov003/func_ov003_021388c0.c:
+    complete
+    .text       start:0x021388c0 end:0x02138920
+
+src/ov003/func_ov003_02138920.c:
+    complete
+    .text       start:0x02138920 end:0x0213896c

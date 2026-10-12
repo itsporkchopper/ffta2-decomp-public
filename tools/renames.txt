@@ -1,0 +1,14 @@
+func_02018940 _fadd
+func_02018fd0 _feq
+func_020194e8 _ffix
+func_02018e54 _fgeq
+func_02018eb0 _fgr
+func_02018f0c _fleq
+func_02018f74 _fls
+func_020195ec _fmul
+func_02019038 _fneq
+func_020198bc _fsub
+func_02019d3c _s32_div_f
+func_02017e1c _d2f
+func_02019464 _f2d
+func_0201955c _fflt

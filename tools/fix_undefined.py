@@ -55,6 +55,8 @@ def main() -> int:
             if re.search(rf"\b{re.escape(old)}\b", t):
                 src.write_text(re.sub(rf"\b{re.escape(old)}\b", new, t))
         print(f"{old} -> {new}")
+        with open(ROOT / "tools/renames.txt", "a") as f:
+            f.write(f"{old} {new}\n")
     return 0
 
 
