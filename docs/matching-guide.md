@@ -115,3 +115,5 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `match.py check FUNC /path/variant.c` checks an alternate source file;
   useful for scripted declaration-order permutation searches. mwcc bitfields
   are LSB-first. `a = b = 0` vs `b = a = 0` swaps registers.
+- Index off the parameter with the full offset (`a->f5fa4`) rather than a
+  local `p = a + 0x5000`; the local changes register allocation.

@@ -3,13 +3,10 @@ typedef struct Node Node;
 struct Node { Node *next; };
 extern void func_020400a0(Node *n, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
 void func_ov004_021334a0(u8 *a) {
-    u8 *p = a + 0x5000;
-    Node *n = *(Node **)(p + 0xfa4);
-    u32 one = 1;
-    u32 zero = 0;
+    Node *n = *(Node **)(a + 0x5fa4);
     goto cond;
 body:
-    func_020400a0(n, zero, zero, *(u32 *)(p + 0xfb4), zero, zero, one);
+    func_020400a0(n, 0, 0, *(u32 *)(a + 0x5fb4), 0, 0, 1);
     n = n->next;
 cond:
     if (n != 0) goto body;

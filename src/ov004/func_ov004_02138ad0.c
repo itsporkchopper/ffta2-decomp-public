@@ -27,8 +27,8 @@ int func_ov004_02138ad0(O *o, u32 id, u32 val)
     int r;
     func_02084e74((u16)id, buf);
     func_02009594(&c, 0, 0x24);
-    c.fl |= 8;
     c.w7 = 1;
+    c.fl |= 8;
     c.h4 = 0x8000 - 1;
     c.fl &= ~1;
     c.fl &= ~2;
@@ -36,10 +36,10 @@ int func_ov004_02138ad0(O *o, u32 id, u32 val)
     c.h5 = val;
     c.w3 = 0;
     c.fl &= ~0x40;
-    c.w0 = 1;
     c.w1 = 0;
     c.w6 = 0;
     c.w2 = 1;
+    c.w0 = 1;
     h = func_02054da8(&c, buf);
     func_0205370c(h);
     for (;;) {

@@ -54,29 +54,24 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
             goto kc;
         kb:
             {
-                s32 cnt;
-                s32 i;
-                s32 j;
-                u8 *ent;
-                s32 n;
-                s32 x;
-                ent = Q + 0x114 + k * 0x118;
+                u8 *ent = Q + 0x114 + k * 0x118;
+                s32 j, x, n, i;
                 flag18 = 0;
                 if (*(s8 *)(ent + 0x10) == 0) goto kn;
                 func_020b2910(self);
                 base = (k * 0x1a + 0xe) << 12;
                 j = 0;
-                cnt = 0;
+                i = 0;
                 x = 0x24000;
                 goto ac;
             ab:
-                cnt++;
+                i++;
                 *(s32 *)(Q + j * 8 + 0x7a4) = x;
                 x += 0x6000;
                 *(s8 *)(Q + j * 8 + 0x7a8) = 0;
                 j++;
             ac:
-                if (cnt < *(s8 *)(ent + 0x12)) goto ab;
+                if (i < *(s8 *)(ent + 0x12)) goto ab;
                 if (k == 0) {
                     s32 f = 0;
                     i = 0;
@@ -156,11 +151,12 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
                                         **(u8 **)(ent + W32(0x68) * 4), 0);
                 }
                 {
-                    s32 m = 0, c1 = 1;
+                    s32 c1 = 1;
+                    i = 0;
                     goto mc;
                 mb:
                     {
-                        u8 *e = Q + m * 8;
+                        u8 *e = Q + i * 8;
                         s32 xx = *(s32 *)(e + 0x7a4);
                         s32 fl = *(s8 *)(e + 0x7a8);
                         u32 tex;
@@ -175,9 +171,9 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
                         func_020a4600(tex, (s16)((xx / 4096) << 4), (s16)x, 0, 0, (pl + 1) & 0xff, 0x1f, *(u32 *)(self + 0x44));
                         if (fl != 0) c1++;
                     }
-                    m++;
+                    i++;
                 mc:
-                    if (m < j) goto mb;
+                    if (i < j) goto mb;
                 }
                 func_020b293c(self);
             }

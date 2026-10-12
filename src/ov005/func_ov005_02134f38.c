@@ -18,8 +18,10 @@ void func_ov005_02134f38(void *buf)
     goto c1;
 b1:
     {
-        s32 v = *(s8 *)(q + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 5 + i + 0x74);
+        s32 v;
         u8 *s;
+        u8 *r = q + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 5;
+        v = *(s8 *)(r + 0x74 + i);
         if (v == 0) goto out;
         s = func_020cb688(v);
         a = a + s[5];
