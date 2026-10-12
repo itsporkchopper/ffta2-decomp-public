@@ -1,0 +1,4 @@
+func_ov014_02132fc0 kind:function(arm,size=0xc4) addr:0x02132fc0
+func_ov014_02133084 kind:function(arm,size=0x7c) addr:0x02133084
+func_ov014_02133100 kind:function(arm,size=0x254) addr:0x02133100
+func_ov014_02133354 kind:function(arm,size=0xc0) addr:0x02133354
