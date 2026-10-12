@@ -12,3 +12,5 @@ tools/bin/
 __pycache__/
 baserom.nds
 extern/
+build.ninja
+.ninja_*

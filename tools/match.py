@@ -1,0 +1,361 @@
+#!/usr/bin/env python3
+"""Per-function matching helper.
+
+    match.py info FUNC            module, address, size, mode, source path
+    match.py asm FUNC             original disassembly with symbol names
+    match.py check FUNC [SRC]     compile SRC (default: its source path) and
+                                  compare against the original bytes
+    match.py add FUNC             register SRC as a complete delinks file
+    match.py next [MODULE] [N]    list unmatched functions, smallest first
+
+A function matches when every byte equals the original, except at relocation
+sites, where the relocation must point to the same target address. The full
+build (ninja) remains the final proof.
+"""
+import os
+import re
+import struct
+import subprocess
+import sys
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG = ROOT / "config/usa/arm9"
+EXTRACT = ROOT / "extract/usa"
+TOOLS = ROOT / "tools/bin"
+MWCC_DEFAULT = "2.0/sp1p5"
+
+sys.path.insert(0, str(ROOT / "tools"))
+from configure import CC_FLAGS, include_dirs  # noqa: E402
+
+
+@dataclass
+class Sym:
+    name: str
+    module: str  # main, itcm, dtcm, ov000..ov017
+    addr: int
+    size: int
+    kind: str  # function / data / bss / label
+    mode: str  # arm / thumb / ""
+
+
+def module_dirs():
+    yield "main", CONFIG
+    yield "itcm", CONFIG / "itcm"
+    yield "dtcm", CONFIG / "dtcm"
+    for d in sorted((CONFIG / "overlays").iterdir()):
+        yield d.name, d
+
+
+SYM_RE = re.compile(r"^(\S+) kind:(\w+)(?:\(([^)]*)\))? addr:0x([0-9a-f]+)")
+
+
+def load_symbols() -> dict[str, Sym]:
+    out = {}
+    for mod, d in module_dirs():
+        for line in (d / "symbols.txt").read_text().splitlines():
+            m = SYM_RE.match(line)
+            if not m:
+                continue
+            name, kind, opts, addr = m.group(1), m.group(2), m.group(3) or "", int(m.group(4), 16)
+            size = 0
+            mode = ""
+            for o in opts.split(","):
+                if o.startswith("size="):
+                    size = int(o[5:], 16)
+                elif o in ("arm", "thumb"):
+                    mode = o
+            out.setdefault(name, Sym(name, mod, addr, size, kind, mode))
+    return out
+
+
+def load_relocs(module: str) -> dict[int, tuple[str, int]]:
+    d = dict(module_dirs())[module]
+    out = {}
+    for line in (d / "relocs.txt").read_text().splitlines():
+        m = re.match(r"from:0x([0-9a-f]+) kind:(\w+) to:0x([0-9a-f]+)", line)
+        if m:
+            out[int(m.group(1), 16)] = (m.group(2), int(m.group(3), 16))
+    return out
+
+
+def module_image(module: str) -> tuple[int, bytes]:
+    import yaml_lite
+    if module == "main":
+        return 0x02000000, (EXTRACT / "arm9/arm9.bin").read_bytes()
+    if module in ("itcm", "dtcm"):
+        base = yaml_lite.scalar(EXTRACT / f"arm9/{module}.yaml", "base_address")
+        return base, (EXTRACT / f"arm9/{module}.bin").read_bytes()
+    ov = int(module[2:])
+    base = yaml_lite.overlay_base(EXTRACT / "arm9_overlays/overlays.yaml", ov)
+    return base, (EXTRACT / f"arm9_overlays/{module}.bin").read_bytes()
+
+
+def source_path(sym: Sym) -> Path:
+    suffix = ".thumb.c" if sym.mode == "thumb" else ".c"
+    return ROOT / "src" / sym.module / f"{sym.name}{suffix}"
+
+
+# --------------------------------------------------------------------------
+# Minimal ELF32 reader for mwcc output.
+
+def read_elf(path: Path):
+    data = path.read_bytes()
+    shoff, = struct.unpack_from("<I", data, 0x20)
+    shentsize, shnum, shstrndx = struct.unpack_from("<HHH", data, 0x2E)
+    secs = []
+    for i in range(shnum):
+        secs.append(struct.unpack_from("<IIIIIIIIII", data, shoff + i * shentsize))
+    shstr = secs[shstrndx]
+    name = lambda off, tab: data[tab[4] + off:data.index(b"\0", tab[4] + off)].decode()
+    sections = [dict(name=name(s[0], shstr), type=s[1], off=s[4], size=s[5], link=s[6], info=s[7],
+                     entsize=s[9]) for s in secs]
+    symtab = next(s for s in sections if s["type"] == 2)
+    strtab = sections[symtab["link"]]
+    syms = []
+    for i in range(symtab["size"] // 16):
+        st_name, value, size, info, other, shndx = struct.unpack_from("<IIIBBH", data, symtab["off"] + i * 16)
+        nm = data[strtab["off"] + st_name:data.index(b"\0", strtab["off"] + st_name)].decode()
+        syms.append(dict(name=nm, value=value, size=size, bind=info >> 4, type=info & 15, shndx=shndx))
+    relocs = {}
+    for s in sections:
+        if s["type"] not in (4, 9):
+            continue
+        target = s["info"]
+        ent = 12 if s["type"] == 4 else 8
+        for i in range(s["size"] // ent):
+            off, info = struct.unpack_from("<II", data, s["off"] + i * ent)
+            addend = struct.unpack_from("<i", data, s["off"] + i * ent + 8)[0] if ent == 12 else None
+            relocs.setdefault(target, []).append((off, info & 0xFF, syms[info >> 8], addend))
+    return data, sections, syms, relocs
+
+
+# --------------------------------------------------------------------------
+
+def compile_src(src: Path, out: Path, mwcc: str, thumb: bool) -> tuple[bool, str]:
+    cc = TOOLS / "mwccarm" / mwcc / "mwccarm.exe"
+    flags = " ".join(CC_FLAGS).split() + [x for d in include_dirs() for x in ("-i", str(ROOT / d))]
+    if thumb:
+        flags.append("-thumb")
+    cmd = [str(TOOLS / "wibo"), str(cc), *flags, "-c", str(src), "-o", str(out)]
+    r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
+    return r.returncode == 0 and out.exists(), (r.stdout + r.stderr).strip()
+
+
+def objdump_words(code: bytes, base: int, thumb: bool) -> list[str]:
+    with tempfile.NamedTemporaryFile(suffix=".bin", delete=False) as f:
+        f.write(code)
+        p = f.name
+    args = ["arm-none-eabi-objdump", "-D", "-b", "binary", "-m", "armv5te", f"--adjust-vma=0x{base:x}"]
+    if thumb:
+        args.append("-Mforce-thumb")
+    out = subprocess.run(args + [p], capture_output=True, text=True).stdout
+    os.unlink(p)
+    lines = []
+    for l in out.splitlines():
+        m = re.match(r"\s*([0-9a-f]+):\s+([0-9a-f ]+?)\s{2,}(.*)", l)
+        if m:
+            lines.append((int(m.group(1), 16), m.group(3).split(";")[0].strip()))
+    return lines
+
+
+# R_ARM_PC24, THM_CALL, CALL, JUMP24, THM_JUMP24, XPC25, THM_XPC22
+BRANCH_RELOCS = {1, 10, 28, 29, 30, 15, 16}
+
+
+def target_address(sym_name: str, syms: dict[str, Sym]) -> int | None:
+    if sym_name in syms:
+        return syms[sym_name].addr
+    m = re.search(r"([0-9a-f]{8})$", sym_name)
+    return int(m.group(1), 16) if m else None
+
+
+def check(func: str, src: Path | None, mwcc: str, quiet: bool = False) -> bool:
+    syms = load_symbols()
+    if func not in syms:
+        sys.exit(f"unknown symbol {func}")
+    sym = syms[func]
+    src = src or source_path(sym)
+    if not src.exists():
+        sys.exit(f"no source at {src}")
+    base, image = module_image(sym.module)
+    orig = image[sym.addr - base:sym.addr - base + sym.size]
+    orig_relocs = load_relocs(sym.module)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        obj = Path(tmp) / "out.o"
+        ok, msg = compile_src(src, obj, mwcc, sym.mode == "thumb")
+        if not ok:
+            print("COMPILE ERROR\n" + msg)
+            return False
+        data, sections, osyms, relocs = read_elf(obj)
+
+    fsym = next((s for s in osyms if s["name"] == func and s["shndx"] not in (0, 0xFFF1)), None)
+    if fsym is None:
+        print(f"FAIL: {src.name} does not define {func}")
+        return False
+    sec_idx = fsym["shndx"]
+    sec = sections[sec_idx]
+    start = fsym["value"] & ~1
+    # Function + trailing constant pool: up to the next function symbol in the section.
+    if fsym["size"]:
+        end = start + fsym["size"]
+    else:
+        nexts = sorted(s["value"] & ~1 for s in osyms if s["shndx"] == sec_idx and s["type"] == 2
+                       and not s["name"].startswith("$") and (s["value"] & ~1) > start)
+        end = nexts[0] if nexts else sec["size"]
+    ours = bytearray(data[sec["off"] + start:sec["off"] + end])
+    ok = True
+    problems = []
+    if len(ours) != len(orig):
+        problems.append(f"size {len(ours):#x} != original {len(orig):#x}")
+        ok = False
+
+    our_rel = {off - start: (rtype, s, addend) for off, rtype, s, addend in relocs.get(sec_idx, [])
+               if start <= off < end}
+    n = min(len(ours), len(orig))
+    step = 2 if sym.mode == "thumb" else 4
+    bad_offsets = set()
+    for off in range(0, n, step):
+        addr = sym.addr + off
+        if off in our_rel:
+            rtype, rs, addend = our_rel[off]
+            tgt = target_address(rs["name"], syms)
+            if rs["shndx"] not in (0,) and rs["name"] not in syms:
+                # Local symbol in our object (e.g. a label); compare bytes.
+                tgt = None
+            # Branch relocations carry the PC bias in the addend; data loads carry an offset.
+            if tgt is not None and addend and rtype not in BRANCH_RELOCS:
+                tgt += addend
+            o = orig_relocs.get(addr)
+            if tgt is None:
+                if ours[off:off + step] != orig[off:off + step] and o is None:
+                    bad_offsets.add(off)
+            elif o is None:
+                problems.append(f"{addr:#x}: we relocate to {rs['name']}, original has no relocation")
+                bad_offsets.add(off)
+            elif o[1] != tgt:
+                problems.append(f"{addr:#x}: we point to {rs['name']} ({tgt:#x}), original to {o[1]:#x}")
+                bad_offsets.add(off)
+            # Thumb BL spans two halfwords.
+            if sym.mode == "thumb":
+                bad_offsets.discard(off + 2)
+        else:
+            if addr in orig_relocs and sym.mode == "thumb" and (addr - 2) in orig_relocs:
+                continue
+            if ours[off:off + step] != orig[off:off + step]:
+                if addr in orig_relocs:
+                    problems.append(f"{addr:#x}: original relocates to {orig_relocs[addr][1]:#x}, we don't")
+                bad_offsets.add(off)
+    if bad_offsets:
+        ok = False
+    if ok:
+        print(f"MATCH {func} ({len(orig):#x} bytes)")
+        return True
+    print(f"NO MATCH {func}: {len(bad_offsets)} differing units")
+    for p in problems[:20]:
+        print("  " + p)
+    if not quiet:
+        a = objdump_words(bytes(orig), sym.addr, sym.mode == "thumb")
+        b = objdump_words(bytes(ours), sym.addr, sym.mode == "thumb")
+        print(f"{'original':<44} | ours")
+        for i in range(max(len(a), len(b))):
+            la = a[i][1] if i < len(a) else ""
+            lb = b[i][1] if i < len(b) else ""
+            off = (a[i][0] if i < len(a) else b[i][0]) - sym.addr
+            mark = "!" if off in bad_offsets else " "
+            print(f"{mark}{off:4x} {la:<38} | {lb}")
+    return False
+
+
+def show_asm(func: str):
+    syms = load_symbols()
+    sym = syms.get(func) or sys.exit(f"unknown symbol {func}")
+    ref = ROOT / "build/asm_ref"
+    if not ref.exists():
+        subprocess.run([str(TOOLS / "dsd"), "dis", "--config-path", str(CONFIG / "config.yaml"),
+                        "--asm-path", str(ref), "--ual"], check=True, capture_output=True)
+    pat = re.compile(rf"^\s+(arm|thumb)_func_start {re.escape(func)}$")
+    for f in sorted(ref.glob("*.s")):
+        lines = f.read_text().splitlines()
+        for i, l in enumerate(lines):
+            if pat.match(l):
+                j = i
+                while j < len(lines) and not re.match(rf"^\s+(arm|thumb)_func_end {re.escape(func)}$", lines[j]):
+                    j += 1
+                print("\n".join(lines[i:j + 1]))
+                return
+    sys.exit(f"{func} not found in {ref}")
+
+
+DELINK_FILE_RE = re.compile(r"^(\S.*):$")
+
+
+def matched_functions() -> set[str]:
+    done = set()
+    for mod, d in module_dirs():
+        for line in (d / "delinks.txt").read_text().splitlines():
+            m = DELINK_FILE_RE.match(line)
+            if m:
+                done.add(Path(m.group(1)).name.split(".")[0])
+    return done
+
+
+def add(func: str):
+    syms = load_symbols()
+    sym = syms[func]
+    src = source_path(sym)
+    if not src.exists():
+        sys.exit(f"no source at {src}")
+    d = dict(module_dirs())[sym.module]
+    path = d / "delinks.txt"
+    text = path.read_text()
+    rel = src.relative_to(ROOT)
+    if f"{rel}:" in text:
+        print(f"{rel} already registered")
+        return
+    if not text.endswith("\n"):
+        text += "\n"
+    text += f"\n{rel}:\n    complete\n    .text       start:0x{sym.addr:08x} end:0x{sym.addr + sym.size:08x}\n"
+    path.write_text(text)
+    print(f"registered {rel}")
+
+
+def next_unmatched(module: str | None, count: int):
+    syms = load_symbols()
+    done = matched_functions()
+    funcs = [s for s in syms.values() if s.kind == "function" and s.name not in done
+             and (module is None or s.module == module)]
+    funcs.sort(key=lambda s: (s.size, s.addr))
+    for s in funcs[:count]:
+        print(f"{s.name} {s.module} {s.addr:#010x} size={s.size:#x} {s.mode}")
+
+
+def main(argv):
+    if len(argv) < 1:
+        print(__doc__)
+        return 2
+    op = argv[0]
+    mwcc = os.environ.get("MWCC", MWCC_DEFAULT)
+    if op == "info":
+        s = load_symbols()[argv[1]]
+        print(f"{s.name} module={s.module} addr={s.addr:#010x} size={s.size:#x} mode={s.mode} "
+              f"src={source_path(s).relative_to(ROOT)}")
+    elif op == "asm":
+        show_asm(argv[1])
+    elif op == "check":
+        return 0 if check(argv[1], Path(argv[2]) if len(argv) > 2 else None, mwcc) else 1
+    elif op == "add":
+        add(argv[1])
+    elif op == "next":
+        next_unmatched(argv[1] if len(argv) > 1 else None, int(argv[2]) if len(argv) > 2 else 20)
+    else:
+        print(__doc__)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
