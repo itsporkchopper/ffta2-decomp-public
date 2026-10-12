@@ -50,21 +50,32 @@ s32 func_ov004_02134948(u8 *self, s32 id)
         if (e != 0) goto fail;
         switch (op) {
         case 0:
-            if (a1 == 0) {
+            switch (a1) {
+            case 0:
                 r4 = func_ov004_02134750();
                 SLOT(r4) = func_ov004_021347d8(r4);
-            } else if (a1 == 1) {
+                break;
+            case 1:
                 r4 = 4;
                 r6 = func_ov004_02134750();
-                for (r10 = 0; r10 < 4; r10++) {
-                    if (func_ov004_02134554(r6, r10)) {
-                        r4 = r10;
-                        break;
-                    }
+                r10 = 0;
+                goto c01;
+b01:
+                if (func_ov004_02134554(r6, r10)) {
+                    r4 = r10;
+                    goto d01;
                 }
+                r10++;
+c01:
+                if (r10 <= 3) goto b01;
+d01:
                 SLOT(r6) = r4;
-            } else if (a1 == 2) {
+                break;
+            case 2:
                 *(u8 *)(Q + 0x970) = 1;
+                break;
+            default:
+                break;
             }
             break;
         case 1:

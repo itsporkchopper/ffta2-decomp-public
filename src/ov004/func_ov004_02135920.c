@@ -21,16 +21,16 @@ void func_ov004_02135920(u8 *self, s16 x, s16 y, u32 p, s32 n)
     func_02009594(&s, 0, 0x20);
     s.m = 0x1f;
     s.n = 0x1f;
+    s.c = x;
+    s.d = y;
+    s.b = p;
     s.k = 0x7fff;
+    s.g = n * 0x18;
+    s.h = 0x20;
+    s.l = 1;
     s.i = 0x18;
     s.j = 0x18;
     s.e = 0x18;
     s.f = 0x18;
-    s.l = 1;
-    s.c = x;
-    s.d = y;
-    s.g = n * 0x18;
-    s.h = 0x20;
-    s.b = p;
     func_020a42d0(*(u32 *)(data_ov004_0213e0c8.q + 0x4c), &s, r4);
 }

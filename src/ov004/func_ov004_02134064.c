@@ -10,12 +10,12 @@ extern void func_ov004_02133f94(u16 *map, s32 x, s32 y, u16 v, u16 w);
 typedef struct { u8 b[8]; } E8;
 #pragma opt_strength_reduction off
 void func_ov004_02134064(void) {
-    s32 i;
     u16 *q;
     u16 *m;
+    s32 i;
     s32 t;
-    s32 j;
     s32 z;
+    s32 j;
     m = *(u16 **)(data_ov004_0213e0c8 + 0x60);
     i = 0;
     goto c0;

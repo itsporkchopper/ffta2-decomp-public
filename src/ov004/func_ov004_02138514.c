@@ -30,9 +30,9 @@ void func_ov004_02138514(u8 *obj)
     if (func_020e8a70() != 0) r = 0xd310;
     func_020850f8((u16)r, &v, 0);
     func_020b02dc(func_020b1888(obj + 0x24, 4), v, 0);
-    h = func_020b1888(obj + 0x24, 5);
+    r = (u32)func_020b1888(obj + 0x24, 5);
     if (v != 0) v = func_0204b328(v);
-    func_020b02dc(h, v, 0);
+    func_020b02dc((u8 *)r, v, 0);
     r = (u32)func_020b1888(obj + 0x24, 6);
     if (v != 0) v = func_0204b328(v);
     func_020b02dc((u8 *)r, v, 0);

@@ -38,11 +38,11 @@ void func_ov005_021344ec(s32 unused, s32 a, s32 b)
         *(void **)(data_ov005_02138dc0 + 0x44) = func_020b1cfc(0, 0x7c, func_ov005_021343f4, 0);
     }
     func_02009594(&r, 0, 0x18);
-    r.h4 = 0x12;
-    r.f0 = 1;
     r.fc = 0;
-    r.f8 = 1;
+    r.h4 = 0x12;
     r.f14 = 1;
+    r.f0 = 1;
+    r.f8 = 1;
     r.fc = b ? 1 : 0;
     r.b10 = 0xf8;
     func_02084e74(a, buf);

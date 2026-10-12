@@ -108,3 +108,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `w: if (cond) { body; goto w; }`.
 - A typed struct for a shared global (`G { u8 *p; u32 b; D *d; }`) can fix
   register allocation where raw `u8 *` offset arithmetic does not.
+- Later-declared locals sit at lower stack addresses. Trailing args passed
+  straight through in r1-r3 are real params of the function.
+- Digit loop ending `adds; addne cnt,cnt,#1; bne`:
+  `for(;;){ d[cnt]=v%10; v/=10; if(!v) break; cnt++; }`.

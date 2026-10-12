@@ -13,14 +13,13 @@ typedef struct {
 
 void func_ov004_0213aad0(int idx)
 {
-/*D*/
+    int x;
+    int y;
     u8 *P = data_ov004_0213e0c8.p;
-    int x = 0;
-    int y = 0;
-    int v;
     E *e = (E *)(P + 0xa10) + idx;
-/*E*/
+    int v;
 
+    y = x = 0;
     switch (*(u32 *)(P + idx * 4 + 0x68)) {
     case 0: v = 3; break;
     case 1: v = 1; break;
