@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct { u8 pad0[0x48]; u8 f48[0x14]; u8 *p5c; u8 pad70[0x10]; u8 *p80; } G;
+typedef struct { u8 pad0[0x48]; u8 f48[0x14]; u8 *p5c; u8 pad70[0x20]; u8 *p80; } G;
 extern G *data_ov005_02138dc0;
 extern void func_02011e04(u8 *, u8 *, s32);
 extern void func_02101dd8(u8 *);

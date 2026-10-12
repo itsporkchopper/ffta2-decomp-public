@@ -45,7 +45,7 @@ s32 func_ov004_02136420(u8 *self, s32 *msg)
                 self[0x7c] = 0;
                 self[0x7d] = *(s8 *)(self + 0x7d) ^ 1;
             }
-            { u8 f; void *o = func_020b1888(self + 0x24, 0); if (*(s8 *)(self + 0x7d) != 0) f = 0; else f = 1; func_020afb64(o, f); }
+            { void *o = func_020b1888(self + 0x24, 0); func_020afb64(o, *(s8 *)(self + 0x7d) ? 0 : 1); }
             func_020afb64(func_020b1888(self + 0x24, 7), *(s8 *)(self + 0x7d) != 0);
         }
         break;

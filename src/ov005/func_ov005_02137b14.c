@@ -9,9 +9,10 @@ typedef struct { u8 pad[8]; S6 *p; void (*cb)(s32); } S7;
 
 void func_ov005_02137b14(S7 *obj)
 {
-    S6 *s = obj->p;
     u8 *e;
+    S6 *s;
     func_ov005_021330dc(0x8019);
+    s = obj->p;
     e = func_ov005_02133088(8, 0x80, (s->b << 5) + 0x60, 0, 2);
     do {
         obj->cb(2);

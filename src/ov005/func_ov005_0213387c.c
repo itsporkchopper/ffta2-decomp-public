@@ -36,21 +36,20 @@ extern s32 func_ov005_02133614(void);
 
 s32 func_ov005_0213387c(Obj *o, s32 *msg)
 {
-    R16 r;
-    R16 *pr;
+    s32 ra[4];
     T16 t;
     if (msg[0] <= 5) {
         if (msg[0] < 1) goto L_def;
         if (msg[0] == 1) goto L_1;
         if (msg[0] == 4) goto L_4;
-        if (msg[0] == 5) goto L_5;
-        else goto L_def;
+        if (msg[0] != 5) goto L_def;
+        goto L_5;
     } else {
         if (msg[0] > 13) goto L_def;
         if (msg[0] < 12) goto L_def;
         if (msg[0] == 12) goto L_c;
-        if (msg[0] == 13) goto L_d;
-        goto L_def;
+        if (msg[0] != 13) goto L_def;
+        goto L_d;
     }
     {
     L_1: {
@@ -75,15 +74,14 @@ s32 func_ov005_0213387c(Obj *o, s32 *msg)
         t = data_ov005_02138cd6;
         func_020b2574(o, &t);
         func_020b4c24(o->f7c, o->sub80, 0xffff, 0);
-        pr = &r;
-        *pr = o->r0;
-        pr->b += 0x10;
-        pr->d += 0x10;
-        o->r0 = *pr;
-        *pr = o->r1;
-        pr->b += 0x10;
-        pr->d += 0x10;
-        o->r1 = *pr;
+        *(R16 *)ra = o->r0;
+        ra[1] += 0x10;
+        ra[3] += 0x10;
+        o->r0 = *(R16 *)ra;
+        *(R16 *)ra = o->r1;
+        ra[1] += 0x10;
+        ra[3] += 0x10;
+        o->r1 = *(R16 *)ra;
         if (o->f7c != 0) {
             *(u8 *)(o->f7c + 0xbf) = 1;
         }

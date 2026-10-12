@@ -117,3 +117,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   are LSB-first. `a = b = 0` vs `b = a = 0` swaps registers.
 - Index off the parameter with the full offset (`a->f5fa4`) rather than a
   local `p = a + 0x5000`; the local changes register allocation.
+- Assignment order (not declaration order) often decides allocation; reusing
+  one variable for several roles can fix a register. When only an addressing
+  mode differs, try other spellings (`((s32 *)P)[i + 44]` vs `P + i*4 + 0xb0`).
+- Helper scripts: other agents share the scratch dirs. Name helpers uniquely
+  (include your batch number) and never `pkill -f` broad patterns.

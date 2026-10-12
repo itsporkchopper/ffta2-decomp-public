@@ -1,0 +1,62 @@
+#include "types.h"
+
+typedef struct Q { u8 pad[8]; u32 a : 22; u32 f : 1; u32 b : 9; } Q;
+typedef struct Z { u8 pad[0xc]; s16 s; } Z;
+typedef struct R { Z *p; u8 pad[4]; u32 fl; u8 pad2[4]; s16 s10; } R;
+typedef struct H { u16 s[10]; } H;
+typedef struct G { u8 pad[0x3f4]; u32 v; } G;
+extern G *data_ov005_02138dc0;
+extern u8 *func_020cb700(s32);
+extern void *func_020b1888(void *, s32);
+extern void func_020b020c(void *, u16, s32);
+extern H *func_020e89a0(void);
+extern void func_020afc78(void *, s32, s32);
+extern s32 _s32_div_f(s32);
+extern void func_020afb64(void *, s32);
+
+s32 func_ov005_02136fd8(void *unused, void *w, void *unused2, u32 idx)
+{
+    s32 n;
+    u8 *t;
+    Q *q;
+    R *r;
+    H *h;
+    s32 v;
+    s32 lim;
+    t = func_020cb700(0);
+    q = func_020b1888(w, 0);
+    func_020b020c(q, idx + 0x1bd8, 0);
+    q->f = data_ov005_02138dc0->v;
+    n = 0;
+    h = func_020e89a0();
+    switch (idx) {
+    case 0: n = h->s[0]; break;
+    case 1: n = h->s[1]; break;
+    case 2: n = h->s[2]; break;
+    case 3: n = h->s[3]; break;
+    case 4: n = h->s[4]; break;
+    case 5: n = h->s[5]; break;
+    case 6: n = h->s[6]; break;
+    case 7: n = h->s[7]; break;
+    case 8: n = h->s[8]; break;
+    case 9: n = h->s[9]; break;
+    }
+    func_020afc78(func_020b1888(w, 1), 0, n);
+    r = func_020b1888(w, 0xb);
+    Z *z;
+    lim = t[idx * 4];
+    z = r->p;
+    v = z->s;
+    if (n >= lim) {
+        n = 1;
+    } else {
+        v = _s32_div_f(v * n);
+        n = 0;
+    }
+    r->s10 = v;
+    r->fl |= 0x20000000;
+    q = func_020b1888(w, 0xd);
+    q->f = n;
+    func_020afb64(func_020b1888(w, 0xf), 0);
+    return 1;
+}

@@ -9,18 +9,19 @@ extern void func_ov005_02134864(void *, s32, s32);
 
 void func_ov005_021349b4(s32 flag)
 {
-    u8 *q;
-    void *buf;
     s32 i;
     s32 n;
     s32 w;
+    void *buf;
+    u8 *q;
     u8 *g;
     g = data_ov005_02138dc0;
+    n = 0;
     q = func_020e89a0();
     buf = *(void **)(g + 0xcc);
     w = func_ov005_021335f8();
-    n = 0;
-    for (i = 0; i < 5; i++) {
+    i = n;
+    for (; i < 5; i++) {
         u8 *r = q + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 5;
         s32 c = *(s8 *)(r + 0x74 + i);
         if (c != 0) {
