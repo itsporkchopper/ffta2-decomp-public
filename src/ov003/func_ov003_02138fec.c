@@ -1,0 +1,343 @@
+#include "types.h"
+
+typedef struct Obj {
+    u8 pad0[2];
+    s16 s2;
+    s32 f4;
+    s32 f8;
+    s32 fc;
+    s32 h;
+    s32 f14[12];
+    s32 f44;
+    s32 f48;
+    s32 f4c;
+} Obj;
+
+typedef struct {
+    s16 s0;
+    s16 s2;
+    u8 pad4[8];
+    s32 c;
+    s32 d10;
+    s32 f14;
+    s32 f18;
+    s8 f1c;
+    s8 f1d;
+    s8 f1e;
+    s8 f1f;
+    Obj *o;
+    s32 f24;
+    s32 f28;
+    s32 f2c;
+} E;
+
+typedef struct {
+    s16 w0;
+    s16 w2;
+    s8 b4;
+    u8 pad5;
+    s16 w6;
+    s32 sz8;
+    u8 padc[4];
+    u8 d[1];
+} Img;
+typedef struct {
+    s16 a;
+    s16 b;
+    s16 c;
+    s8 d;
+    u8 e;
+} Loc;
+typedef struct {
+    u8 pad0[4];
+    u8 f4;
+    u8 pad5[6];
+    u8 fb;
+    u16 f6;
+} Dummy;
+typedef struct {
+    u8 pad0[4];
+    u8 f4;
+    u8 pad5;
+    u16 f6;
+    u16 f8;
+    u8 fa;
+    u8 fb;
+    u16 fc;
+    u16 fe;
+    u8 f10;
+    u8 f11;
+    u8 pad12[6];
+} Ent;
+
+typedef struct { void *p; s32 key; } SK;
+typedef struct { s16 x, y; } P2;
+
+typedef struct {
+    u8 pad0[0xdc];
+    s32 *cnt;
+    s32 e0;
+    u8 pad1[0x13c - 0xe4];
+    u8 *t13c;
+    u8 *t140;
+} G0;
+
+typedef struct { u8 pad[0x10]; Obj *img; } H;
+typedef struct { u8 pad[0xc]; void (*cb)(s32); } CB;
+
+extern u8 *data_ov003_0213f0a0;
+extern const char data_ov003_0213f034[];
+extern const char data_ov003_0213f048[];
+extern const s32 data_ov003_0213edb8[];
+extern const char data_ov003_0213f064[];
+extern const char data_ov003_0213f07c[];
+extern const s32 data_ov003_0213ec60[];
+
+extern void func_02013f5c(void *buf, const char *fmt, ...);
+extern void func_ov003_02134a30(void);
+extern s32 func_0201fe38(const char *name);
+extern s32 func_0201fea0(s32 h);
+extern void *func_0201f134(s32 a, s32 b, s32 c, s32 d);
+extern void func_0201ff60(s32 h, void *dst, s32 n);
+extern void func_0201ff84(s32 h, void *dst, s32 off, s32 n);
+extern void func_0201ffe8(s32 h);
+extern void func_0201f188(void *p);
+extern s32 func_02020014(void);
+extern s32 func_020d0c50(u16 a);
+extern s32 func_020d0bf8(u16 a);
+extern void func_020d0c20(u16 a, s32 b);
+extern void func_020d0c78(u16 a, s32 b);
+extern s32 func_020d0f00(u8 a, void *b, void *c);
+extern void func_020d0f0c(s32 a, s32 b);
+extern Obj *func_ov003_02137158(void);
+extern void func_ov003_02138ecc(void *obj, void *dst, u32 w, s32 start, s32 end, void *buf);
+extern void *func_020a4120(void *a, void *b, const char *c, s32 d);
+extern void func_020a3828(void *a, void *b, s32 c);
+extern s32 func_020a3ef4(void);
+extern s32 func_020d3a5c(void);
+extern s32 func_020b28f0(s32 a);
+
+#define GP(t, off) (*(t *)(data_ov003_0213f0a0 + (off)))
+
+static inline void *alloc(s32 sz)
+{
+    s32 ge = sz >= 0;
+    s32 a = sz;
+    if (a < 0) {
+        a = -a;
+    }
+    return func_0201f134(6, a, 3, ge);
+}
+
+void func_ov003_02138fec(CB *cb)
+{
+    u8 buf[0x30];
+    Loc loc;
+    s32 h1, h2, h3;
+    s32 v;
+    Img *img;
+    s32 start, end, idx, j;
+    s32 n;
+    s32 tm;
+    s32 off4;
+    s32 *cnt;
+    P2 *pts;
+    u8 *p;
+    s32 r9, sz;
+    Obj *o;
+    SK *arr;
+    s32 i, k;
+    void *res;
+
+    func_02013f5c(buf, data_ov003_0213f034, GP(s16, 0x100));
+    func_ov003_02134a30();
+    h1 = func_0201fe38((char *)buf);
+    v = func_0201fea0(h1);
+    img = alloc(v);
+    func_0201ff60(h1, img, v);
+
+    func_02013f5c(buf, data_ov003_0213f048, GP(s16, 0x100), data_ov003_0213edb8[GP(s16, 0x100)]);
+    h2 = func_0201fe38((char *)buf);
+    v = func_0201fea0(h2);
+    GP(void *, 0xdc) = alloc(v);
+    func_0201ff60(h2, GP(void *, 0xdc), v);
+
+    p = GP(u8 *, 0x13c) + func_020d0c50(0x16) * 8;
+    start = p[1];
+    end = p[2];
+    h3 = func_0201fe38(data_ov003_0213f064);
+    sz = (end - start + 1) * 0x810;
+    GP(void *, 0x8370) = func_0201f134(6, 0x600, 3, 1);
+    GP(void *, 0xe0) = alloc(sz);
+    func_0201ff84(h3, GP(void *, 0xe0), start * 0x810, sz);
+    while (func_02020014() == 0) {
+        cb->cb(1);
+    }
+    func_0201ffe8(h1);
+    func_0201ffe8(h2);
+    func_0201ffe8(h3);
+
+    loc.a = 0;
+    loc.b = img->w0;
+    loc.c = img->w2;
+    loc.d = img->b4;
+    loc.e = 1;
+    func_ov003_02138ecc(cb, img->d, loc.b, start, end, buf);
+    res = func_020a4120(&loc, img->d, data_ov003_0213f07c, 1);
+    func_020a3828(res, img->d + img->sz8, img->w6);
+    while (func_020a3ef4() == 0) {
+        cb->cb(1);
+    }
+    GP(u32, 0x114) = 0x3f000000;
+    GP(s32, 0x8378) = 0;
+    GP(void *, 0x8368) = res;
+    func_0201f188(img);
+    k = 0;
+    o = func_ov003_02137158();
+    GP(Obj *, 0x1c4) = o;
+    o->f44 = 0x1000;
+    o->s2 = 1;
+    o->f4 = k;
+    o->f8 = k;
+    o->f4c = k;
+    o->f48 = 0x15fd8;
+    o->h = func_020d0f00(1, &o->f14[0], &o->f4c);
+    func_020d0f0c(o->h, 1);
+    cnt = GP(s32 *, 0xdc);
+    n = cnt[0];
+    pts = (P2 *)(cnt + 2);
+    k++;
+    GP(void *, 0x8360) = alloc(n * 0x30);
+    GP(s32, 0x8364) = n;
+    tm = func_020d3a5c();
+    j = 0;
+    idx = start;
+    off4 = start * 4;
+    do {
+        Ent *e = (Ent *)(GP(u8 *, 0x140) + idx * 0x18);
+        s32 cur = e->f4;
+        if (e->fb != 0) {
+            if (e->f6 != 0) {
+                if (e->f6 <= tm) {
+                    cur = e->fb;
+                }
+            }
+            if (e->f8 != 0) {
+                if (e->fa == func_020d0c50(e->f8)) {
+                    cur = e->fb;
+                }
+            }
+        }
+        if (e->f11 != 0) {
+            if (e->fc != 0) {
+                if (e->fc <= tm) {
+                    cur = e->f11;
+                }
+            }
+            if (e->fe != 0) {
+                if (e->f10 == func_020d0c50(e->fe)) {
+                    cur = e->f11;
+                }
+            }
+        }
+        if (cur != 0) {
+            if (cur == 9) {
+                s32 x = func_020d0c50(idx + 0xe4);
+                if (x != 0 && x != cur) {
+                    func_020d0c20(idx + 0x58d, 1);
+                    cur = x;
+                }
+            } else if (cur == 0xa || cur == 0xb) {
+                s32 x = func_020d0c50(idx + 0xe4);
+                if (x == 9) {
+                    cur = x;
+                } else {
+                    func_020d0c78(idx + 0xe4, cur);
+                }
+            }
+            o = func_ov003_02137158();
+            ((Obj **)(data_ov003_0213f0a0 + 0x1c4))[k] = o;
+            o->f44 = 0x1000;
+            o->s2 = 1;
+            o->f4 = *(s16 *)((u8 *)pts + (idx * 4 - off4)) << 12;
+            o->f8 = *(s16 *)((u8 *)pts + (idx * 4 - off4) + 2) << 12;
+            o->fc = 0;
+            o->f48 = 0x163c0;
+            o->f4c = 0;
+            o->h = func_020d0f00(cur, &o->f14[0], &o->f4c);
+            func_020d0f0c(o->h, 1);
+            k++;
+            GP(E *, 0x8360)[j].s0 = 1;
+            GP(E *, 0x8360)[j].s2 = 0;
+            GP(E *, 0x8360)[j].c = pts[j].x;
+            GP(E *, 0x8360)[j].d10 = pts[j].y;
+            GP(E *, 0x8360)[j].f1c = 1;
+            GP(E *, 0x8360)[j].f1d = 0x1e;
+            GP(E *, 0x8360)[j].f1e = 0;
+            GP(E *, 0x8360)[j].o = o;
+        
+        } else {
+            GP(E *, 0x8360)[j].s0 = 0;
+            GP(E *, 0x8360)[j].s2 = 0;
+            GP(E *, 0x8360)[j].c = pts[j].x;
+            GP(E *, 0x8360)[j].d10 = pts[j].y;
+            GP(E *, 0x8360)[j].f1c = 0;
+            GP(E *, 0x8360)[j].f1d = 0;
+            GP(E *, 0x8360)[j].f1e = 0;
+            GP(E *, 0x8360)[j].o = 0;
+        }
+        GP(E *, 0x8360)[j].f24 = 0x163c0;
+        GP(E *, 0x8360)[j].f2c = 0x163c0;
+        GP(E *, 0x8360)[j].f28 = 0x163c0;
+        GP(E *, 0x8360)[j].f14 = cur;
+        GP(E *, 0x8360)[j].f18 = idx;
+        GP(E *, 0x8360)[j].f1f = 1;
+        j++;
+    } while (idx++ != end);
+    o = func_ov003_02137158();
+    GP(Obj *, 0x87c) = o;
+    o->f44 = 0x1000;
+    o->s2 = 2;
+    o->f4c = 0;
+    o->f4 = 0;
+    o->f8 = 0;
+    o->f48 = func_020b28f0(GP(s32, 0x15c));
+    {
+        s32 t = -1;
+        switch (GP(u32, 0x8398)) {
+        case 0: t = 0x15; break;
+        case 1: t = 0x16; break;
+        case 2: t = 0x17; break;
+        case 3: t = 0x18; break;
+        }
+        o->h = func_020d0f00(t, &o->f14[0], &o->f4c);
+    }
+    func_020d0f0c(o->h, 1);
+    arr = alloc(n * 8);
+    for (i = 0; i < n; i++) {
+        arr[i].p = &GP(E *, 0x8360)[i];
+        arr[i].key = GP(E *, 0x8360)[i].d10;
+    }
+    for (i = 0; i < n; i++) {
+        for (k = i + 1; k < n; k++) {
+            if (arr[i].key > arr[k].key) {
+                void *tp = arr[k].p;
+                s32 tk = arr[k].key;
+                arr[k].key = arr[i].key;
+                arr[k].p = arr[i].p;
+                arr[i].key = tk;
+                arr[i].p = tp;
+            }
+        }
+    }
+    for (i = 0; i < n; i++) {
+        E *q = arr[i].p;
+        q->f2c = data_ov003_0213ec60[i * 3];
+        q->f28 = data_ov003_0213ec60[i * 3 + 1];
+        q->f24 = data_ov003_0213ec60[i * 3 + 2];
+        if (q->o != 0) {
+            q->o->f48 = q->f2c;
+        }
+    }
+    func_0201f188(arr);
+}

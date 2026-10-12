@@ -10,8 +10,8 @@ extern s32 func_ov003_0213c5d4(s32 t, s32 end, N *par, s32 mode, s32 off, s32 ex
 
 #define NEWNODE(NODE, IDX, OTHER, L1, L2, L3, L4) \
     { \
-        k = 0; \
         NODE = &pool->nodes[pool->cnt]; \
+        k = 0; \
         goto L1; \
     L2: \
         NODE->kid[k] = 0; \

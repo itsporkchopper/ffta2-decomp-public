@@ -7,18 +7,25 @@ extern G *data_ov003_0213f0a0;
 #pragma opt_strength_reduction off
 void func_ov003_02139924(s32 sel)
 {
-    G *g = data_ov003_0213f0a0;
-    s32 i = 0;
-    u8 *e = g->e;
-    O *o = g->o;
-    s32 n = g->n;
+    G *g;
+    u8 *e;
+    O *o;
+    s32 n;
+    u8 *p4;
+    s32 i;
+    u8 *p8;
+    g = data_ov003_0213f0a0;
+    e = g->e;
+    o = g->o;
+    n = g->n;
+    p4 = e + 4;
+    p8 = e + 8;
+    i = 0;
     goto test;
 body:
     {
         s32 off = i * 0x30;
         u8 *p = e + off;
-        u8 *p4 = e + 4;
-        u8 *p8 = e + 8;
         s32 v;
         *(s32 *)(p4 + off) = *(s32 *)(p + 0xc);
         v = *(s32 *)(p + 0x10);

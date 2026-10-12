@@ -1,0 +1,15 @@
+#include "types.h"
+
+extern s32 func_020cad30(u32 a);
+extern s32 func_020e88e8(u32 a);
+extern void func_ov003_0213a858(s32 a);
+
+void func_ov003_0213a8f0(u32 a)
+{
+    s32 r;
+    if (a == 0) return;
+    if (func_020cad30(a) == 0) return;
+    r = func_020e88e8(a);
+    if (r == 0x20) return;
+    func_ov003_0213a858(r);
+}

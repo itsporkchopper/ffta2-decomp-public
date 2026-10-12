@@ -5,9 +5,12 @@ extern void func_02011e04(void *a, void *b);
 #define D (*(s32 *)(data_ov003_0213f0a0 + 0x7df4))
 #define MX (*(s32 *)(data_ov003_0213f0a0 + 0x7df0))
 void func_ov003_0213c898(Node *n, s32 arg) {
-    s32 saved = D;
-    s32 i = 0;
-    s32 found = 0;
+    s32 i;
+    s32 saved;
+    s32 found;
+    found = 0;
+    i = 0;
+    saved = D;
     goto cond;
 body:
     {
@@ -24,7 +27,8 @@ cond:
     if (i < 8) goto body;
     if (found) return;
     if (n->flag == 0) return;
-    if (MX <= D) return;
-    func_02011e04(data_ov003_0213f0a0 + 0x7df8, data_ov003_0213f0a0 + 0x7e18);
-    MX = D;
+    if (MX > D) {
+        func_02011e04(data_ov003_0213f0a0 + 0x7df8, data_ov003_0213f0a0 + 0x7e18);
+        MX = D;
+    }
 }

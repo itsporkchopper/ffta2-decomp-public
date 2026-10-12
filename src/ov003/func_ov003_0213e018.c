@@ -8,18 +8,25 @@ typedef struct {
     s32 cnt; s32 cur;
 } S;
 extern S *data_ov003_0213f0a0;
-extern const s8 data_ov003_0213ee2c[];
+extern s8 data_ov003_0213ee2c[];
 extern s32 func_020d0c50(u32 a);
 extern s32 func_ov003_0213c418(s32 a, s32 b);
 extern s32 func_ov003_0213c4d0(s32 a);
 extern s32 func_ov003_0213dfd0(s32 a);
+#pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 void func_ov003_0213e018(void)
 {
-    s32 mode = 0;
-    s32 sel;
-    s32 i;
     s32 j;
+    s32 i3;
+    A *e2;
     A *e;
+    s32 id2;
+    s32 i;
+    s32 id1;
+    s32 sel;
+    s32 mode = 0;
+    s32 k;
     sel = func_020d0c50(0x16);
     data_ov003_0213f0a0->sel[0] = sel;
     data_ov003_0213f0a0->cnt = 1;
@@ -27,6 +34,7 @@ void func_ov003_0213e018(void)
     e = &data_ov003_0213f0a0->a[sel];
     i = e->start;
     if (e->b0) {
+        mode = 0;
     }
     if (e->b1) {
         mode = 1;
@@ -34,53 +42,74 @@ void func_ov003_0213e018(void)
     if (e->b2) {
         mode = 2;
     }
-    for (; i <= e->end; i++) {
-        s32 id = data_ov003_0213f0a0->b[i].id;
-        if (id != 0) {
-            if (func_ov003_0213c418(data_ov003_0213ee2c[sel], data_ov003_0213ee2c[id]) == 1) {
-                if (func_ov003_0213c4d0(data_ov003_0213ee2c[id]) != 0) {
-                    data_ov003_0213f0a0->sel[data_ov003_0213f0a0->cnt] = id;
+    goto c1;
+b1:
+    {
+        id1 = data_ov003_0213f0a0->b[i].id;
+        if (id1 != 0) {
+            if (func_ov003_0213c418(data_ov003_0213ee2c[sel], data_ov003_0213ee2c[id1]) == 1) {
+                if (func_ov003_0213c4d0(data_ov003_0213ee2c[id1]) != 0) {
+                    data_ov003_0213f0a0->sel[data_ov003_0213f0a0->cnt] = id1;
                     data_ov003_0213f0a0->cnt++;
                 }
             }
         }
     }
-    for (j = 1; j <= 0x14; j++) {
-        s32 k;
-        e = &data_ov003_0213f0a0->a[j];
+    i++;
+c1:
+    if (i <= e->end) goto b1;
+    j = 1;
+    goto c2;
+b2:
+    {
+        e2 = &data_ov003_0213f0a0->a[j];
         if (j == sel) {
-            continue;
+            goto n2;
         }
-        if (mode == 0 && !e->b0) {
-            continue;
+        if (mode == 0 && !e2->b0) {
+            goto n2;
         }
-        if (mode == 1 && !e->b1) {
-            continue;
+        if (mode == 1 && !e2->b1) {
+            goto n2;
         }
-        if (mode == 2 && !e->b2) {
-            continue;
+        if (mode == 2 && !e2->b2) {
+            goto n2;
         }
-        for (k = e->start; k <= e->end; k++) {
-            s32 id = data_ov003_0213f0a0->b[k].id;
-            if (id != 0) {
-                if (func_ov003_0213c418(data_ov003_0213ee2c[j], data_ov003_0213ee2c[id]) == 1) {
-                    if (func_ov003_0213c4d0(data_ov003_0213ee2c[id]) != 0) {
-                        if (func_ov003_0213dfd0(id) != 0) {
-                            data_ov003_0213f0a0->sel[data_ov003_0213f0a0->cnt] = id;
+        k = e2->start;
+        goto c3;
+b3:
+        {
+            id2 = data_ov003_0213f0a0->b[k].id;
+            if (id2 != 0) {
+                if (func_ov003_0213c418(data_ov003_0213ee2c[j], data_ov003_0213ee2c[id2]) == 1) {
+                    if (func_ov003_0213c4d0(data_ov003_0213ee2c[id2]) != 0) {
+                        if (func_ov003_0213dfd0(id2) != 0) {
+                            data_ov003_0213f0a0->sel[data_ov003_0213f0a0->cnt] = id2;
                             data_ov003_0213f0a0->cnt++;
                         }
                     }
                 }
             }
         }
+        k++;
+c3:
+        if (k <= e2->end) goto b3;
     }
+n2:
+    j++;
+c2:
+    if (j <= 0x14) goto b2;
     {
         S *s = data_ov003_0213f0a0;
-        for (i = 0; i < s->cnt; i++) {
-            if (s->cur_id == s->sel[i]) {
-                s->cur = i;
-                return;
-            }
+        i3 = 0;
+        goto c4;
+b4:
+        if (s->cur_id == s->sel[i3]) {
+            s->cur = i3;
+            return;
         }
+        i3++;
+c4:
+        if (i3 < s->cnt) goto b4;
     }
 }

@@ -7,7 +7,7 @@ extern u32 func_ov003_0213380c(u32 x);
 #pragma opt_strength_reduction off
 BOOL func_ov003_0213c418(s32 p, s32 q) {
     s32 i;
-    A8 *pa;
+    volatile A8 *pa;
     p = p + 1;
     q = q + 1;
     pa = &data_ov003_0213f0a0->a[p];
