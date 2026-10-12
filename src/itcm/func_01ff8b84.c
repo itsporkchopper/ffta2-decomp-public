@@ -1,0 +1,12 @@
+#include "types.h"
+typedef struct { u8 kind; s32 val; } Out;
+typedef union { s32 i; float f; } Val;
+void func_01ff8b84(Out *o, int mode, volatile Val a, volatile Val b) {
+    if (mode != 2) {
+        o->kind = 0;
+        o->val = a.i >= b.i;
+    } else {
+        o->kind = 0;
+        o->val = a.f >= b.f;
+    }
+}

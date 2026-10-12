@@ -1,0 +1,55 @@
+#include "types.h"
+
+typedef struct { u8 pad[4]; s16 a; s16 b; u16 c; u16 d; } T;
+typedef struct { u32 pad[2]; u32 lo : 22; u32 flag : 1; u32 hi : 9; } B;
+typedef struct { u8 pad[0xe]; s16 v; } V;
+extern u8 *data_ov003_0213f0a0;
+extern T *func_020b1084(void *a, u32 b, u32 c, void *d);
+extern void func_020b278c(void *a, s32 b, s32 c, u32 d, u32 e);
+extern B *func_020b1888(void *a, u32 b);
+extern void func_020b0458(void *a, u32 b);
+extern void func_020afb64(void *a, u32 b);
+extern void func_020afb54(void *a, void *fn, void *c, u32 d);
+extern void func_ov003_02135948(void);
+extern u32 func_020b27f8(void *a, u32 b);
+
+u32 func_ov003_0213599c(u8 *a, u32 *b)
+{
+    T *t;
+    u32 f;
+    u32 on;
+    u8 *g;
+    switch (*b) {
+    case 1:
+        f = *(u32 *)(data_ov003_0213f0a0 + 0x18c);
+        if (a == 0) {
+            t = 0;
+        } else {
+            t = func_020b1084(a + 0x24, f, 0x11, a);
+        }
+        func_020b278c(a, t->a, t->b, t->c, t->d);
+        func_020b0458(func_020b1888(a + 0x24, 0xb), 0xa);
+        func_020b0458(func_020b1888(a + 0x24, 0xe), 0xa);
+        func_020b0458(func_020b1888(a + 0x24, 0xf), 0xa);
+        func_020b0458(func_020b1888(a + 0x24, 0x10), 0xa);
+        *(s32 *)(data_ov003_0213f0a0 + 0x846c) = ((V *)func_020b1888(a + 0x24, 0xd))->v;
+        func_020afb54(func_020b1888(a + 0x24, 6), (void *)func_ov003_02135948, a, 0);
+        break;
+    case 8:
+        g = data_ov003_0213f0a0;
+        if (*(u32 *)(g + 0x836c) != 0 && *(s8 *)(g + 0x8391) != 0 && *(s16 *)(g + 0x8388) != -1 && *(s8 *)(g + 0x8392) != 0) {
+            on = 1;
+        } else {
+            on = 0;
+        }
+        func_020afb64(func_020b1888(a + 0x24, 0), on & 0xff);
+        func_020b1888(a + 0x24, 0xb)->flag = on;
+        func_020b1888(a + 0x24, 0xe)->flag = on;
+        func_020b1888(a + 0x24, 0xf)->flag = on;
+        func_020b1888(a + 0x24, 0x10)->flag = on;
+        break;
+    default:
+        return func_020b27f8(a, 0);
+    }
+    return 0;
+}

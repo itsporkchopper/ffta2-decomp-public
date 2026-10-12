@@ -1,2 +1,174 @@
     .text       start:0x01ff8000 end:0x01ffad04 kind:code align:32
     .bss        start:0x01ffad20 end:0x01ffad20 kind:bss align:32
+
+src/itcm/func_01ff934c.c:
+    complete
+    .text       start:0x01ff934c end:0x01ff9370
+
+src/itcm/func_01ff9370.c:
+    complete
+    .text       start:0x01ff9370 end:0x01ff9394
+
+src/itcm/func_01ff9400.c:
+    complete
+    .text       start:0x01ff9400 end:0x01ff942c
+
+src/itcm/func_01ff942c.c:
+    complete
+    .text       start:0x01ff942c end:0x01ff9458
+
+src/itcm/func_01ff9394.c:
+    complete
+    .text       start:0x01ff9394 end:0x01ff9400
+
+src/itcm/func_01ff9458.c:
+    complete
+    .text       start:0x01ff9458 end:0x01ff9484
+
+src/itcm/func_01ff9484.c:
+    complete
+    .text       start:0x01ff9484 end:0x01ff94b0
+
+src/itcm/func_01ff94b0.c:
+    complete
+    .text       start:0x01ff94b0 end:0x01ff94dc
+
+src/itcm/func_01ff94dc.c:
+    complete
+    .text       start:0x01ff94dc end:0x01ff951c
+
+src/itcm/func_01ff951c.c:
+    complete
+    .text       start:0x01ff951c end:0x01ff9534
+
+src/itcm/func_01ff9534.c:
+    complete
+    .text       start:0x01ff9534 end:0x01ff9574
+
+src/itcm/func_01ff9574.c:
+    complete
+    .text       start:0x01ff9574 end:0x01ff9580
+
+src/itcm/func_01ff9580.c:
+    complete
+    .text       start:0x01ff9580 end:0x01ff958c
+
+src/itcm/func_01ff958c.c:
+    complete
+    .text       start:0x01ff958c end:0x01ff95cc
+
+src/itcm/func_01ff92cc.c:
+    complete
+    .text       start:0x01ff92cc end:0x01ff92e4
+
+src/itcm/func_01ff92e4.c:
+    complete
+    .text       start:0x01ff92e4 end:0x01ff9310
+
+src/itcm/func_01ff9310.c:
+    complete
+    .text       start:0x01ff9310 end:0x01ff934c
+
+src/itcm/func_01ff81e4.c:
+    complete
+    .text       start:0x01ff81e4 end:0x01ff8218
+
+src/itcm/func_01ff8530.c:
+    complete
+    .text       start:0x01ff8530 end:0x01ff8554
+
+src/itcm/func_01ff8480.c:
+    complete
+    .text       start:0x01ff8480 end:0x01ff84c0
+
+src/itcm/func_01ff97b4.c:
+    complete
+    .text       start:0x01ff97b4 end:0x01ff9808
+
+src/itcm/func_01ff84c0.c:
+    complete
+    .text       start:0x01ff84c0 end:0x01ff8530
+
+src/itcm/func_01ff8554.c:
+    complete
+    .text       start:0x01ff8554 end:0x01ff85b8
+
+src/itcm/func_01ff85b8.c:
+    complete
+    .text       start:0x01ff85b8 end:0x01ff864c
+
+src/itcm/func_01ff864c.c:
+    complete
+    .text       start:0x01ff864c end:0x01ff8678
+
+src/itcm/func_01ff8b20.c:
+    complete
+    .text       start:0x01ff8b20 end:0x01ff8b84
+
+src/itcm/func_01ff8678.c:
+    complete
+    .text       start:0x01ff8678 end:0x01ff86d4
+
+src/itcm/func_01ff86d4.c:
+    complete
+    .text       start:0x01ff86d4 end:0x01ff8730
+
+src/itcm/func_01ff8730.c:
+    complete
+    .text       start:0x01ff8730 end:0x01ff878c
+
+src/itcm/func_01ff87e8.c:
+    complete
+    .text       start:0x01ff87e8 end:0x01ff8850
+
+src/itcm/func_01ff8850.c:
+    complete
+    .text       start:0x01ff8850 end:0x01ff88b8
+
+src/itcm/func_01ff88b8.c:
+    complete
+    .text       start:0x01ff88b8 end:0x01ff8920
+
+src/itcm/func_01ff8920.c:
+    complete
+    .text       start:0x01ff8920 end:0x01ff8988
+
+src/itcm/func_01ff8988.c:
+    complete
+    .text       start:0x01ff8988 end:0x01ff89f0
+
+src/itcm/func_01ff8b84.c:
+    complete
+    .text       start:0x01ff8b84 end:0x01ff8be8
+
+src/itcm/func_01ff8be8.c:
+    complete
+    .text       start:0x01ff8be8 end:0x01ff8c4c
+
+src/itcm/func_01ff8c4c.c:
+    complete
+    .text       start:0x01ff8c4c end:0x01ff8cb0
+
+src/itcm/func_01ff8cb0.c:
+    complete
+    .text       start:0x01ff8cb0 end:0x01ff8d14
+
+src/itcm/func_01ff8d14.c:
+    complete
+    .text       start:0x01ff8d14 end:0x01ff8d78
+
+src/itcm/func_01ff8d78.c:
+    complete
+    .text       start:0x01ff8d78 end:0x01ff8df4
+
+src/itcm/func_01ff8df4.c:
+    complete
+    .text       start:0x01ff8df4 end:0x01ff8e70
+
+src/itcm/func_01ff89f0.c:
+    complete
+    .text       start:0x01ff89f0 end:0x01ff8aa0
+
+src/itcm/func_01ff8e70.c:
+    complete
+    .text       start:0x01ff8e70 end:0x01ff8fbc

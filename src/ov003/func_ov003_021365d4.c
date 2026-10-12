@@ -1,0 +1,58 @@
+#include "types.h"
+
+typedef struct Cfg { u8 pad[4]; s16 f4; s16 f6; u16 f8; u16 fa; } Cfg;
+typedef struct Obj {
+    u8 pad0[0x1c]; s16 f1c; s16 f1e; u16 f20; u16 f22;
+} Obj;
+typedef struct G { u8 pad[0x18c]; void *f18c; } G;
+extern G *data_ov003_0213f0a0;
+extern void *func_020b1084(void *a, void *b, u32 c, void *d);
+extern void func_020ca704(void *a);
+extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
+extern void func_020ca730(void *a, void *b, u32 c);
+extern void *func_020b1888(void *a, u32 b);
+extern void func_020b020c(void *a, u32 b, u32 c);
+extern void func_020ca724(void *a, u32 b);
+extern void func_020ca9bc(void *a);
+extern void func_020caa18(void *a);
+extern void func_020b0e14(void);
+extern u32 func_020b27f8(void *o, u32 a);
+
+u32 func_ov003_021365d4(u8 *o, u32 *ev)
+{
+    switch (ev[0]) {
+    case 1: {
+        Cfg *c;
+        s32 box[4];
+        void *p = data_ov003_0213f0a0->f18c;
+        if (o == 0) c = 0;
+        else c = func_020b1084(o + 0x24, p, 0x13, o);
+        func_020ca704(o + 0x7c);
+        func_020b278c(o, c->f4, c->f6, c->f8, c->fa);
+        box[0] = ((Obj *)o)->f1c;
+        box[1] = ((Obj *)o)->f1e;
+        box[2] = ((Obj *)o)->f1c + ((Obj *)o)->f20;
+        box[3] = ((Obj *)o)->f1e + ((Obj *)o)->f22;
+        func_020ca730(o + 0x7c, box, 4);
+        func_020b020c(func_020b1888(o + 0x24, 2), 0x23c9, 0);
+        break;
+    }
+    case 5:
+        func_020ca724(o + 0x7c, 1);
+        func_020ca9bc(o + 0x7c);
+        break;
+    case 4:
+        func_020ca724(o + 0x7c, 0);
+        func_020caa18(o + 0x7c);
+        break;
+    case 8:
+        func_020b1888(o + 0x24, 0);
+        func_020b0e14();
+        func_020b1888(o + 0x24, 1);
+        func_020b0e14();
+        break;
+    default:
+        return func_020b27f8(o, 0);
+    }
+    return 0;
+}

@@ -230,7 +230,11 @@ def check(func: str, src: Path | None, mwcc: str, quiet: bool = False) -> bool:
             if tgt is not None and addend and rtype not in BRANCH_RELOCS:
                 tgt += addend
             o = orig_relocs.get(addr)
-            if tgt is None:
+            if tgt is None and rs["shndx"] == 0:
+                # External name the ROM symbol tables do not define: the link would fail.
+                problems.append(f"{addr:#x}: {rs['name']} is not a symbol in config/**/symbols.txt")
+                bad_offsets.add(off)
+            elif tgt is None:
                 if ours[off:off + step] != orig[off:off + step] and o is None:
                     bad_offsets.add(off)
             elif o is None:
@@ -303,12 +307,14 @@ def matched_functions() -> set[str]:
     return done
 
 
-def add(func: str):
+def add(func: str, mwcc: str = MWCC_DEFAULT):
     syms = load_symbols()
     sym = syms[func]
     src = source_path(sym)
     if not src.exists():
         sys.exit(f"no source at {src}")
+    if not check(func, None, mwcc, quiet=True):
+        sys.exit(f"refusing to register {func}: it does not match")
     d = dict(module_dirs())[sym.module]
     path = d / "delinks.txt"
     import fcntl
@@ -324,6 +330,23 @@ def add(func: str):
     text += f"\n{rel}:\n    complete\n    .text       start:0x{sym.addr:08x} end:0x{sym.addr + sym.size:08x}\n"
     path.write_text(text)
     print(f"registered {rel}")
+
+
+def remove(func: str):
+    syms = load_symbols()
+    sym = syms[func]
+    rel = source_path(sym).relative_to(ROOT)
+    path = dict(module_dirs())[sym.module] / "delinks.txt"
+    import fcntl
+    lock = open(ROOT / "build" / ".delinks.lock", "w")
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    blocks = re.split(r"\n(?=\S)", path.read_text())
+    kept = [b for b in blocks if not b.startswith(f"{rel}:")]
+    if len(kept) == len(blocks):
+        print(f"{rel} not registered")
+        return
+    path.write_text("\n".join(kept).rstrip("\n") + "\n")
+    print(f"unregistered {rel}")
 
 
 def next_unmatched(module: str | None, count: int):
@@ -351,7 +374,9 @@ def main(argv):
     elif op == "check":
         return 0 if check(argv[1], Path(argv[2]) if len(argv) > 2 else None, mwcc) else 1
     elif op == "add":
-        add(argv[1])
+        add(argv[1], mwcc)
+    elif op == "remove":
+        remove(argv[1])
     elif op == "next":
         next_unmatched(argv[1] if len(argv) > 1 else None, int(argv[2]) if len(argv) > 2 else 20)
     else:

@@ -142,8 +142,12 @@ def main() -> int:
     n.build([delinks["arm9_lcf_file"], delinks["arm9_objects_file"]], "lcf",
             inputs=config_files("delinks.txt"))
 
+    # Only registered (complete) files are built; unmatched drafts may sit in src/.
+    wanted = set(link_objs)
     for src in sources():
         obj = f"{BUILD}/{src.with_suffix('.o')}"
+        if obj not in wanted:
+            continue
         extra = "-thumb" if src.name.endswith(".thumb.c") else ""
         n.build([obj], "mwasm" if src.suffix == ".s" else "mwcc", inputs=[str(src)],
                 variables={"extra_flags": extra} if extra else None)

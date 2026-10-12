@@ -1,0 +1,84 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad[0xc];
+    void (*fn)(u32 a);
+} Obj;
+
+typedef struct {
+    u32 f0;
+    u32 f4;
+    u32 f8;
+    u32 fc;
+    s16 f10;
+    s16 f12;
+    u32 f14;
+    u32 f18;
+    u32 f1c;
+    u32 bit0 : 1;
+    u32 bit1 : 1;
+    u32 bit2 : 1;
+    u32 bit3 : 1;
+} Cfg;
+
+extern void func_02084e74(u16 a, void *b);
+extern void func_02009594(void *a, u32 b, u32 c);
+extern u32 func_02054da8(Cfg *a, void *b);
+extern void func_02054f48(u32 a, u32 b);
+extern void func_0205370c(u32 a);
+extern s32 func_0205355c(u32 a);
+extern u32 func_0201ead8(void);
+extern u32 func_020ca450(void);
+extern s32 func_020ca3f8(u8 *a, u8 *b);
+extern void func_0201e80c(Obj *a, u32 *b, u32 c);
+
+void func_ov003_021343bc(Obj *obj, u32 a, s16 b)
+{
+    u8 x;
+    u8 y;
+    u32 h;
+    u32 buf[4];
+    Cfg cfg;
+    u32 r10;
+    u32 r9;
+    u32 k;
+
+    func_02084e74((u16)a, buf);
+    func_02009594(&cfg, 0, 0x24);
+    cfg.f0 = 1;
+    cfg.f1c = 1;
+    cfg.f12 = b;
+    cfg.f18 = 0;
+    cfg.f4 = 0;
+    cfg.f10 = 0x7fff;
+    cfg.f8 = 1;
+    cfg.bit3 = 1;
+    cfg.bit0 = 1;
+    cfg.bit1 = 0;
+    cfg.fc = 2;
+    h = func_02054da8(&cfg, buf);
+    func_02054f48(h, 0);
+    func_0205370c(h);
+    k = 1;
+    for (;;) {
+        if (func_0205355c(h) == 2) {
+            break;
+        }
+        obj->fn(k);
+    }
+    obj->fn(0x1e);
+    while (1) {
+        r10 = func_0201ead8();
+        r9 = func_020ca450();
+        if (func_020ca3f8(&x, &y) != 0) {
+            if (r9 & 2) {
+                r10 = 1;
+            }
+        }
+        if (r10 & 3) {
+            break;
+        }
+        obj->fn(1);
+    }
+    func_0201e80c(obj, &h, 0);
+}
