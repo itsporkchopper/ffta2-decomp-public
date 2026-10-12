@@ -12,17 +12,15 @@ extern void func_ov004_0213a670(void);
 void func_ov004_0213a7ac(Arg *arg)
 {
     u8 buf[120];
-    u8 *pb = buf;
-    u8 *pa = buf + 8;
-/*D*/
+    u8 *pb;
+    u8 *pa;
     int i;
-    int busy;
     int w;
     int f;
     int cur;
-/*E*/
 
     i = 0;
+    pa = buf + 8;
     goto c1;
 b1:
     *(s32 *)(pa + i * 20) = 0;
@@ -30,6 +28,7 @@ b1:
 c1:
     if (i < func_020e8b6c()) goto b1;
     i = 0;
+    pb = buf;
     goto c2;
 b2:
     cur = *(s8 *)(data_ov004_0213e0c8.p + 0xa10 + i * 12 + 4);
@@ -51,23 +50,22 @@ b2:
     *(u8 *)(data_ov004_0213e0c8.p + 0x8c + i) = 0;
     if (f) {
         *(u8 *)(data_ov004_0213e0c8.p + 0x80 + i) = 3;
-        *(u32 *)(data_ov004_0213e0c8.p + 0x98 + i * 4) = 0x3c;
-        *(u32 *)(data_ov004_0213e0c8.p + 0xb0 + i * 4) = 0x3c;
+        *(u32 *)(data_ov004_0213e0c8.p + 0xb0 + i * 4) = *(u32 *)(data_ov004_0213e0c8.p + 0x98 + i * 4) = 0x3c;
         *(u8 *)(data_ov004_0213e0c8.p + 0x8c + i) = 1;
     }
     i++;
 c2:
     if (i < func_020e8b6c()) goto b2;
     for (;;) {
-        busy = 0;
+        f = 0;
         i = 0;
         goto c3;
 b3:
-        if (*(s32 *)(pa + i * 20) != 0) busy = 1;
+        if (*(s32 *)(pa + i * 20) != 0) f = 1;
         i++;
 c3:
         if (i < func_020e8b6c()) goto b3;
-        if (busy == 0) return;
+        if (f == 0) return;
         arg->cb(1);
     }
 }

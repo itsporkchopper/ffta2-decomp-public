@@ -1,0 +1,73 @@
+#include "types.h"
+
+typedef struct { u32 a; u32 b; u8 *p; } G;
+extern G data_ov004_0213e0c8;
+extern s8 data_021318a6;
+typedef struct { u16 a; u16 b; } St;
+
+extern int func_020e8b6c(void);
+extern void func_ov004_02137d90(void);
+extern int func_ov004_02137cec(int);
+
+#define P (data_ov004_0213e0c8.p)
+
+#pragma opt_strength_reduction off
+void func_ov004_02139b44(u32 sel, St *s)
+{
+/*D*/
+    int t;
+    int v;
+    int flag;
+    int i;
+    u8 *ent;
+    int r;
+    int j;
+/*E*/
+
+    ent = *(u8 **)(P + 0x954) + data_021318a6 * 0x1c;
+    func_ov004_02137d90();
+    i = 0;
+    goto cond;
+body:
+    t = *(s8 *)(P + i * 8 + 0x924);
+    r = func_ov004_02137cec(t) + 1;
+    t = (s8)t;
+    j = 0;
+    goto c2;
+b2:
+    if (t == *(s8 *)(P + j * 0x118 + 0x127)) goto d2;
+    j++;
+c2:
+    if (j < func_020e8b6c()) goto b2;
+d2:
+    *(u8 *)(P + j + 0xa08) = 0;
+    *(u8 *)(P + j * 12 + 0xa14) = r - 1;
+    flag = 0;
+    switch (sel) {
+    case 0: if (ent[0xa] != 0 && (v = ent[0x12]) != 0) { if (v == r) flag = 1; } break;
+    case 1: if (ent[0xb] != 0 && (v = ent[0x13]) != 0) { if (v == r) flag = 1; } break;
+    case 2: if (ent[0xc] != 0 && (v = ent[0x14]) != 0) { if (v == r) flag = 1; } break;
+    case 3: if (ent[0xd] != 0 && (v = ent[0x15]) != 0) { if (v == r) flag = 1; } break;
+    case 4: if (ent[0xe] != 0 && (v = ent[0x16]) != 0) { if (v == r) flag = 1; } break;
+    case 5: if (ent[0xf] != 0 && (v = ent[0x17]) != 0) { if (v == r) flag = 1; } break;
+    case 6: if (ent[0x10] != 0 && (v = ent[0x18]) != 0) { if (v == r) flag = 1; } break;
+    case 7: if (ent[0x11] != 0 && (v = ent[0x19]) != 0) { if (v == r) flag = 1; } break;
+    }
+    if (flag == 0) goto next;
+    if (j == 0 && *(s32 *)(P + 0x9f0) != 0) goto next;
+    if (*(s32 *)(P + 0x9f0) != 0) {
+        u8 *c = *(u8 **)(P + 0x120 + j * 0x118);
+        v = *c + 1;
+        if (v > 0xff) v = 0xff;
+        *c = v;
+    }
+    *(u8 *)(P + j + 0xa08) = 1;
+    if (j == 0 && s != 0) {
+        s->b++;
+        if (s->b > 999) s->b = 999;
+    }
+next:
+    i++;
+cond:
+    if (i < func_020e8b6c()) goto body;
+}

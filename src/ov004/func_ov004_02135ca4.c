@@ -54,12 +54,12 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
             goto kc;
         kb:
             {
-                u8 *ent;
-                s32 i;
                 s32 cnt;
+                s32 i;
                 s32 j;
-                s32 x;
+                u8 *ent;
                 s32 n;
+                s32 x;
                 ent = Q + 0x114 + k * 0x118;
                 flag18 = 0;
                 if (*(s8 *)(ent + 0x10) == 0) goto kn;

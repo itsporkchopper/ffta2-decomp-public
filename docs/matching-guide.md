@@ -112,3 +112,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   straight through in r1-r3 are real params of the function.
 - Digit loop ending `adds; addne cnt,cnt,#1; bne`:
   `for(;;){ d[cnt]=v%10; v/=10; if(!v) break; cnt++; }`.
+- `match.py check FUNC /path/variant.c` checks an alternate source file;
+  useful for scripted declaration-order permutation searches. mwcc bitfields
+  are LSB-first. `a = b = 0` vs `b = a = 0` swaps registers.

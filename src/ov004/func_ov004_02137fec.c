@@ -1,7 +1,5 @@
 #include "types.h"
 
-typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G data_ov004_0213e0c8;
 extern int func_020e8b6c(void);
 extern int func_ov004_02134798(int);
 extern int func_ov004_021347d8(int);
@@ -15,6 +13,17 @@ typedef struct {
     u8 pad14[4];
     struct { s8 used; u8 pad[15]; } slot[16];
 } E;
+typedef struct {
+    u8 pad0[0x114];
+    E ents[6];
+    u8 pad_a[0x924 - 0x114 - 6 * 0x118];
+    T t[6];
+    u8 pad_b[0x9f0 - 0x924 - 6 * 8];
+    s32 f9f0;
+} D;
+typedef struct { u32 a; u32 b; D *d; } G;
+extern G data_ov004_0213e0c8;
+
 
 #pragma opt_strength_reduction off
 void func_ov004_02137fec(void)
@@ -23,7 +32,7 @@ void func_ov004_02137fec(void)
     int n, j, i, k;
     T *cur, *nx;
 
-    t = (T *)(data_ov004_0213e0c8.p + 0x124 + 0x800);
+    t = data_ov004_0213e0c8.d->t;
     i = 0;
     goto c1;
 b1:
@@ -37,7 +46,7 @@ c1:
     goto c2;
 b2:
     {
-        E *e = (E *)(data_ov004_0213e0c8.p + 0x114 + i * 0x118);
+        E *e = &data_ov004_0213e0c8.d->ents[i];
         n = e->n12;
         j = 0;
         goto c2j;
@@ -77,7 +86,7 @@ c3j:
 c3:
     if (i < func_020e8b6c()) goto b3;
 
-    if (*(s32 *)(data_ov004_0213e0c8.p + 0x9f0) == 0) return;
+    if (data_ov004_0213e0c8.d->f9f0 == 0) return;
     i = 0;
     goto c4;
 b4:

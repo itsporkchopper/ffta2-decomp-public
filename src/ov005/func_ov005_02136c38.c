@@ -1,0 +1,56 @@
+#include "types.h"
+
+typedef struct T { u8 p0[2]; u8 b2; u8 b3; u8 b4; u8 b5; u8 p6[0x16]; } T;
+typedef struct E { u8 type; u8 f1; u16 w2; u8 p4[4]; u8 id[4]; } E;
+extern T *func_020cb688(s32);
+extern E *func_020cb7a8(s32);
+extern u32 func_020d3a5c(void);
+extern s32 func_020cad30(s32);
+
+#define APPLY(k) \
+    if (e->id[k] != 0 && func_020cad30(e->id[k]) != 0) { \
+        T *t = &tb[e->id[k]]; \
+        *o1 += t->b5; \
+        *o2 += t->b4; \
+        *o3 += t->b3; \
+        *o4 += t->b2; \
+    }
+
+void func_ov005_02136c38(s32 a, u8 *o1, u8 *o2, u8 *o3, u8 *o4)
+{
+    T *tb;
+    u32 cur;
+    s32 i;
+    E *e;
+    s32 ok;
+    *o1 = 0;
+    *o2 = 0;
+    *o3 = 0;
+    *o4 = 0;
+    tb = func_020cb688(0);
+    cur = func_020d3a5c();
+    i = 0;
+    goto cond;
+body:
+    {
+        e = func_020cb7a8(i);
+        if (e->type != a) goto next;
+        ok = 0;
+        if (e->w2 != 0) {
+            if (cur >= e->w2) ok = 1;
+        }
+        if (e->f1 != 0) {
+            if (func_020cad30(e->f1) != 0) ok = 1;
+        }
+        if (ok == 0) return;
+        APPLY(0)
+        APPLY(1)
+        APPLY(2)
+        APPLY(3)
+        return;
+    }
+next:
+    i++;
+cond:
+    if (i < 8) goto body;
+}

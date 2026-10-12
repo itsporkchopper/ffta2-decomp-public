@@ -9,8 +9,6 @@ extern s32 func_0201fea0(void);
 extern s32 func_0201f134(s32 a, s32 b, s32 c, s32 d);
 extern void func_0201ff60(s32 a, s32 b, s32 c);
 
-static inline s32 iabs(s32 x) { if (x < 0) x = -x; return x; }
-
 s32 func_ov004_021369a4(s32 id, s32 *out, s32 *sz)
 {
     char buf[0x40];
@@ -23,9 +21,8 @@ s32 func_ov004_021369a4(s32 id, s32 *out, s32 *sz)
     }
     *out = func_0201fe38(buf);
     n = func_0201fea0();
-    if (n >= 0) neg = 1; else neg = 0;
-    a = n;
-    if (a < 0) a = -a;
+    neg = n >= 0;
+    a = n; if (a < 0) a = -a;
     h = func_0201f134(6, a, 3, neg);
     if (n != 0) *sz = n;
     func_0201ff60(*out, h, n);

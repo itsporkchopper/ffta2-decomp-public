@@ -27,12 +27,12 @@ void func_ov005_02134618(u32 a, s32 b, s32 c)
     Req r;
 
     func_02009594(&r, 0, 0x28);
-    r.x = b << 3;
-    r.b6 = 0;
-    r.z = 0;
-    r.y = c << 3;
-    r.f10 = 0;
     r.f18 = 1;
+    r.x = b << 3;
+    r.f10 = 0;
+    r.y = c << 3;
+    r.z = 0;
+    r.b6 = 0;
     if (a == 1) {
         r.f8 = func_020fa2ac(a);
     } else {

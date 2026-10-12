@@ -6,13 +6,7 @@ typedef struct {
     u8 b6, b7;
     u16 pad;
     u32 w6, w7;
-    u32 f0 : 1;
-    u32 f1 : 1;
-    u32 f2 : 1;
-    u32 f3 : 1;
-    u32 f4 : 1;
-    u32 f5 : 1;
-    u32 f6 : 1;
+    u32 fl;
 } C;
 
 typedef struct { u32 pad[3]; void (*fn)(int); } O;
@@ -31,22 +25,21 @@ int func_ov004_02138ad0(O *o, u32 id, u32 val)
     u8 buf[16];
     C c;
     int r;
-    int one = 1;
     func_02084e74((u16)id, buf);
     func_02009594(&c, 0, 0x24);
-    c.h4 = 0x8000 - one;
-    c.f3 = 1;
-    c.f0 = 0;
-    c.f1 = 0;
-    c.f4 = 1;
-    c.f6 = 0;
+    c.fl |= 8;
+    c.w7 = 1;
+    c.h4 = 0x8000 - 1;
+    c.fl &= ~1;
+    c.fl &= ~2;
+    c.fl |= 0x10;
     c.h5 = val;
     c.w3 = 0;
-    c.w7 = one;
+    c.fl &= ~0x40;
+    c.w0 = 1;
     c.w1 = 0;
-    c.w0 = one;
     c.w6 = 0;
-    c.w2 = one;
+    c.w2 = 1;
     h = func_02054da8(&c, buf);
     func_0205370c(h);
     for (;;) {
