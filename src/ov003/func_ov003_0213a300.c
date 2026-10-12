@@ -30,32 +30,25 @@ extern void func_020d0c78(u32 a, u32 b);
 
 u32 func_ov003_0213a300(u32 *a, s32 *hdr, s32 *base, s32 cur, s32 unused, u32 add)
 {
-    s32 c4;
-    s32 n;
     s32 i;
     Seg *segs;
-    float px;
-    float lx;
-    float py;
-    float ly;
-    s32 j;
-    float last;
-    float acc;
-    s32 flag;
+    float lx, ly, last;
+    s32 flag = 0;
     Pt *pts;
-    Seg *sg;
-    s32 k;
-    s32 cm;
-    G *g;
-    s32 v;
-    flag = 0;
     segs = (Seg *)(base + hdr[0]);
     pts = (Pt *)(segs + hdr[1]);
     i = 0;
     goto icond;
 ibody:
     {
-        n = 0;
+        s32 n = 0;
+        Seg *sg;
+        s32 k;
+        G *g;
+        float px, py, acc;
+        s32 j, cm;
+        s32 v;
+        s32 c4;
         func_ov003_02139e78(a, 7, 0);
         sg = &segs[data_ov003_0213f0a0->seq[i]];
         data_ov003_0213f0a0->n = 0;

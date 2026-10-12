@@ -24,16 +24,16 @@ void func_ov003_0213cf94(u8 *p, u32 x)
     s32 cur = data_ov003_0213f0a0->cur;
     s32 prev = data_ov003_0213f0a0->prev;
     if (prev != cur && cur >= 0) {
-        O *o3;
-        s32 id;
-        s32 q;
-        O *o1;
-        O *o4;
-        O *o2;
-        s32 id2;
-        u32 r;
-        u32 t;
         Buf buf;
+        s32 q;
+        O *o4;
+        O *o1;
+        O *o3;
+        s32 id2;
+        O *o2;
+        u32 r;
+        s32 id;
+        u32 t;
         q = cur + p[1];
         func_ov003_02133760(0);
         data_ov003_0213f0a0->prev = data_ov003_0213f0a0->cur;

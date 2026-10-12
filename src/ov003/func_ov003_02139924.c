@@ -9,11 +9,11 @@ void func_ov003_02139924(s32 sel)
 {
     G *g;
     u8 *e;
-    O *o;
+    s32 i;
     s32 n;
     u8 *p4;
-    s32 i;
     u8 *p8;
+    O *o;
     g = data_ov003_0213f0a0;
     e = g->e;
     o = g->o;
