@@ -1,0 +1,80 @@
+#include "types.h"
+#pragma opt_strength_reduction off
+
+typedef struct {
+    u8 pad0[0x12];
+    s8 b12;
+    s8 b13;
+    u8 arr14[4];
+    struct {
+        s8 a;
+        u8 pad[3];
+        s32 b;
+        s32 c;
+        s32 d;
+    } e[16];
+} Ent;
+
+typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
+
+extern u8 data_ov004_0213e0c8[];
+extern s8 data_021318a6;
+extern s32 func_020e8900(s32);
+extern s32 func_020e8b6c(void);
+extern s32 func_ov004_02137c34(void);
+
+void func_ov004_0213ce44(C *a)
+{
+    s32 cnt = (*(u8 **)(*(u8 **)(data_ov004_0213e0c8 + 8) + 0x964))[0x14];
+    s32 want;
+    s32 i;
+    if (cnt == 0) return;
+    want = func_020e8900(data_021318a6);
+    i = 0;
+    goto c;
+b:
+    {
+        Ent *p = (Ent *)(*(u8 **)(data_ov004_0213e0c8 + 8) + 0x114 + i * 0x118);
+        if (p->b13 == want) {
+            s32 j;
+            s32 zero;
+            s32 k;
+            s32 n = p->b12;
+            i = 0;
+            want = 1;
+            if (n + cnt >= 0x22) cnt = 0x22 - n;
+            zero = 0;
+            k = zero;
+            goto c3;
+b3:
+            j = k;
+            goto c4;
+b4:
+            {
+                if (p->e[j].a == 0) {
+                    p->e[j].a = want;
+                    p->e[j].b = 0x140000;
+                    p->e[j].d = i * 4;
+                    p->e[j].c = zero;
+                    i++;
+                    cnt--;
+                    if (cnt == 0) goto c3;
+                }
+            }
+            j++;
+c4:
+            if (j < 16) goto b4;
+c3:
+            if (cnt != 0) goto b3;
+            goto out;
+        }
+    }
+    i++;
+c:
+    if (i < func_020e8b6c()) goto b;
+out:
+    for (;;) {
+        if (func_ov004_02137c34() == 0) return;
+        a->cb(1);
+    }
+}

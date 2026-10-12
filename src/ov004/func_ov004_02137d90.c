@@ -1,0 +1,94 @@
+#include "types.h"
+
+typedef struct { u32 a; u32 b; u8 *p; } G;
+extern G data_ov004_0213e0c8;
+extern s8 data_021318a6;
+extern int func_020e88e8(int);
+extern void func_020e89b4(int);
+extern int func_020e8a70(void);
+extern int func_020e8b6c(void);
+extern int func_0201eb88(int);
+extern void func_ov004_02137d58(void *, int, int);
+
+typedef struct { s8 id; u8 pad[3]; s32 val; } T;
+typedef struct {
+    u8 pad0[0x12];
+    s8 n12;
+    s8 n13;
+    u8 pad14[4];
+    struct { s8 used; u8 pad[15]; } slot[16];
+} E;
+
+#pragma opt_strength_reduction off
+void func_ov004_02137d90(void)
+{
+    int sp;
+    T *t;
+    int n, j, i, k;
+    T *cur, *nx;
+
+    t = (T *)(data_ov004_0213e0c8.p + 0x124 + 0x800);
+    sp = func_020e88e8(data_021318a6);
+    func_020e89b4(data_021318a6);
+    if (func_020e8a70() != 0) sp = 0x20;
+    for (i = 0; i < 6; i++) {
+        t[i].id = -1;
+        t[i].val = 0;
+    }
+
+    for (i = 0; i < func_020e8b6c(); i++) {
+        E *e = (E *)(data_ov004_0213e0c8.p + 0x114 + i * 0x118);
+        n = e->n12;
+        for (j = 0; j < 16; j++) {
+            if (e->slot[j].used != 0) n++;
+        }
+        t[i].id = e->n13;
+        t[i].val = n;
+    }
+
+    for (i = 0; i < func_020e8b6c(); i++) {
+        for (j = i + 1; j < func_020e8b6c(); j++) {
+            if (t[i].val > t[j].val) continue;
+            if (t[i].val == t[j].val) {
+                if (sp != t[i].id) {
+                    if (sp == t[j].id) {
+                        func_ov004_02137d58(t, i, j);
+                    } else if (t[i].id != 0x20) {
+                        if (t[j].id == 0x20) {
+                            func_ov004_02137d58(t, i, j);
+                        } else if (func_0201eb88(0) & 1) {
+                            func_ov004_02137d58(t, i, j);
+                        }
+                    }
+                }
+            } else {
+                func_ov004_02137d58(t, i, j);
+            }
+        }
+    }
+
+    if (*(s32 *)(data_ov004_0213e0c8.p + 0x9f0) == 0) return;
+    i = 0;
+    goto c4;
+b4:
+    if (t[i].id == 0x20) {
+        j = i;
+        goto c4j;
+b4j:
+        k = j + 1;
+        cur = &t[j];
+        nx = &t[k];
+        cur->id = nx->id;
+        cur->val = nx->val;
+        j = k;
+        nx->id = -1;
+        nx->val = 0;
+c4j:
+        if (j < func_020e8b6c() - 1) goto b4j;
+    }
+    i++;
+c4:
+    if (i < func_020e8b6c()) goto b4;
+    (&t[func_020e8b6c()])[-1].id = 0x20;
+    (&t[func_020e8b6c()])[-1].val = 0;
+}

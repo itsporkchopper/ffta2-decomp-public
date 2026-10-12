@@ -2,7 +2,7 @@
 
 extern void func_0204bce8(int);
 
-void func_ov004_02139314(int a)
+void func_ov004_02139314(int x)
 {
-    if (a >= 0) func_0204bce8(0);
+    if (x >= 0) func_0204bce8(0);
 }

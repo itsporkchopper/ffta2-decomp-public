@@ -1,0 +1,96 @@
+#include "types.h"
+
+typedef struct { u32 a; u32 b; u8 *p; } G;
+extern G data_ov004_0213e0c8;
+extern s8 data_021318a6;
+extern u16 data_02131cd6;
+extern u8 data_021318e0[];
+extern s32 data_02131cc8;
+extern s32 data_02131ccc;
+
+extern int func_020e8b6c(void);
+extern u8 *func_020e89a0(void);
+extern int func_020e88e8(int);
+extern int func_020e89b4(int);
+extern int func_020e8a70(void);
+extern u32 func_0201eb88(int);
+extern void func_02091a9c(int);
+extern void func_02091b20(int);
+extern void func_ov004_02134510(u16);
+extern int func_ov004_021392c0(void *, int);
+extern void func_ov004_021356f0(void *, int, int);
+extern void func_ov004_02139314(int);
+extern void func_ov004_02139824(int, int);
+
+#define P (data_ov004_0213e0c8.p)
+#define B8(o) (*(s8 *)(P + (o)))
+#define B16(o) (*(u16 *)(P + (o)))
+
+#pragma opt_strength_reduction off
+void func_ov004_02139840(void *a, int b, int c)
+{
+    int i;
+    int cnt;
+    int h;
+    int r;
+    int v;
+    u8 *q;
+
+    func_ov004_02134510(B8(0x924) == 0x20 ? 0x8016 : 0x8017);
+    cnt = 0;
+    i = 0;
+    goto c1;
+b1:
+    if (*(s32 *)(P + 0x928) == *(s32 *)(P + 0x928 + i * 8)) cnt++;
+    i++;
+c1:
+    if (i < func_020e8b6c()) goto b1;
+    if (B8(0x924) == 0x20) {
+        data_02131cd6 = 0x32e8;
+        data_021318e0[B8(0x972)] = 1;
+    } else {
+        data_02131cd6 = (u16)(P + 0x32c8);
+        data_021318e0[B8(0x972)] = 0;
+    }
+    i = 0;
+    goto c2;
+b2:
+    if (B8(0x924) == *(s8 *)(P + i * 0x118 + 0x127)) goto d2;
+    i++;
+c2:
+    if (i < func_020e8b6c()) goto b2;
+d2:
+    q = func_020e89a0();
+    h = *(u16 *)(q + data_021318a6 * 2 + 0x2c);
+    func_02091a9c(h);
+    func_02091b20(1);
+    r = func_ov004_021392c0(a, h);
+    if (b) {
+        v = B16(0x8d9e);
+    } else if (c) {
+        v = B16(0x8daa);
+    } else if (cnt == 1) {
+        v = B16(0x8d9e);
+    } else {
+        int t = B8(0x924);
+        if (t == func_020e88e8(data_021318a6) ||
+            (t == 0x20 && (func_020e89b4(data_021318a6), func_020e8a70()))) {
+            v = B16(0x8da2);
+        } else {
+            switch (func_0201eb88(0) % 3) {
+            case 0: v = B16(0x8da4); break;
+            case 1: v = B16(0x8da6); break;
+            default: v = B16(0x8da8); break;
+            }
+        }
+    }
+    data_02131cc8 = B8(0x973);
+    data_02131ccc = B8(0x972) + 1;
+    if (b == 0) {
+        *(u16 *)(P + i * 12 + 0xa12) = 0x19;
+    }
+    func_ov004_021356f0(a, v, b ? 0x30 : 0x19 - 0x400);
+    func_ov004_02139314(r);
+    func_ov004_02139824(data_021318a6, B8(0x924));
+    q[0xa1] |= 0x10;
+}

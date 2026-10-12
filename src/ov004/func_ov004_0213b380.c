@@ -1,0 +1,107 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad[0x2c];
+    void *f2c;
+} Ctx;
+
+typedef struct {
+    u8 pad[0x8];
+    Ctx *ctx;
+} Glob;
+
+typedef struct {
+    u8 pad[4];
+    s16 f4;
+    s16 f6;
+    u16 f8;
+    u16 fa;
+} Rec;
+
+typedef struct {
+    u8 pad[0x14];
+    u8 *f14;
+} Item;
+
+typedef struct {
+    u8 pad[0x24];
+    u8 sub[0x58];
+    u8 *f7c;
+    u8 f80[1];
+} Obj;
+
+extern Glob data_ov004_0213e0c8;
+extern Rec *func_020b1084(void *, void *, s32, void *);
+extern void func_020b278c(Obj *, s32, s32, s32, s32);
+extern Item *func_020b1888(void *, s32);
+extern void func_020b3790(void *, void *);
+extern void func_020b4c24(void *, void *, s32, s32);
+extern void func_ov004_0213b1cc(Obj *);
+extern void func_ov004_0213b090(void);
+extern void func_020b25c8(Obj *);
+extern void func_020ca9bc(void *);
+extern void func_020caa18(void *);
+extern s32 func_0201ead8(void);
+extern s32 func_0201eae8(void);
+extern s32 func_0201eac8(void);
+extern s32 func_020ca450(void);
+extern void func_020b472c(void *, s32, s32, s32, s32);
+extern s32 func_020b27f8(Obj *, s32);
+
+s32 func_ov004_0213b380(Obj *o, s32 *msg)
+{
+    switch (msg[0]) {
+    case 1: {
+        Rec *r;
+        Item *it;
+        void *f2c = data_ov004_0213e0c8.ctx->f2c;
+
+        if (o == 0) {
+            r = 0;
+        } else {
+            r = func_020b1084(o->sub + 0, f2c, 8, o);
+        }
+        func_020b278c(o, r->f4, r->f6, r->f8, r->fa);
+        it = func_020b1888(o->sub + 0, 0x15);
+        o->f7c = it->f14;
+        func_020b3790(it, func_ov004_0213b090);
+        if (o->f7c != 0) o->f7c[0xb9] = -1;
+        if (o->f7c != 0) o->f7c[0xb8] = -1;
+        func_020b4c24(o->f7c, o->f80, 0xffff, 0);
+        if (o->f7c != 0) o->f7c[0xbf] = 0x81;
+        func_ov004_0213b1cc(o);
+        func_020b25c8(o);
+        break;
+    }
+    case 5:
+        func_020ca9bc(o->f80);
+        break;
+    case 4:
+        func_020caa18(o->f80);
+        break;
+    case 12: {
+        u8 *p;
+        s32 a, b, c;
+        *(u8 *)((u8 *)data_ov004_0213e0c8.ctx + 0xd63) = 0;
+        p = o->f7c;
+        a = func_0201ead8();
+        b = func_0201eae8();
+        c = func_0201eac8();
+        func_020b472c(p, a, b, c, func_020ca450());
+        break;
+    }
+    case 13:
+        func_ov004_0213b1cc(o);
+        switch (msg[1]) {
+        case 0x8001:
+            break;
+        case 0x8002:
+            *(u8 *)((u8 *)data_ov004_0213e0c8.ctx + 0xd63) = 1;
+            break;
+        }
+        break;
+    default:
+        return func_020b27f8(o, 0);
+    }
+    return 0;
+}

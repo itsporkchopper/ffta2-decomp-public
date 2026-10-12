@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct { u16 a; u16 b; u16 c; u16 d; u16 e; } S;
+typedef struct { u16 a; u16 a2; u16 b; u16 c; u16 d; } S;
 extern void func_ov004_02137d90(void);
 extern int func_ov004_02137cec(int);
 

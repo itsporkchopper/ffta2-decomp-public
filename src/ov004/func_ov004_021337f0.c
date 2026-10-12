@@ -1,0 +1,30 @@
+#include "types.h"
+typedef struct Node Node;
+struct Node { Node *next; u32 pad4; u32 used; u32 pad; u8 *obj; };
+typedef struct { u8 pad0[8]; s32 used; u8 pad1[0x90 - 12]; Node *l90; Node *l94; } Elem;
+extern u8 *data_ov004_0213e0c0;
+extern Node *func_020415ec(Node *l, void *k);
+extern void func_0203e398(u8 *a, u8 *o);
+void func_ov004_021337f0(Elem *e) {
+    Node *n;
+    Node *next;
+    e->used = e->used - 1;
+    if (e->used > 0) return;
+    *(Node **)(data_ov004_0213e0c0 + 0xa000 + 0x4d8) = func_020415ec(*(Node **)(data_ov004_0213e0c0 + 0xa000 + 0x4d8), e);
+    n = e->l90;
+    goto c1;
+b1:
+    next = n->next;
+    n->used = 0;
+    e->l90 = func_020415ec(e->l90, n);
+    n = next;
+c1:
+    if (n != 0) goto b1;
+    n = e->l94;
+    goto c2;
+b2:
+    func_0203e398(data_ov004_0213e0c0 + 0x1ec + 0x3c00, n->obj);
+    n = e->l94 = func_020415ec(e->l94, n);
+c2:
+    if (n != 0) goto b2;
+}

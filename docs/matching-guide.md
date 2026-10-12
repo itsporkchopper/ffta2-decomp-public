@@ -104,3 +104,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - If/else with an early return: try `if (c) { body } else { return X; } return 0;`.
 - `static inline` helpers defined in your file can reproduce scheduling that
   plain statements do not.
+- `while (call() == 0) cb(x);` with the test first and no duplicated test:
+  `w: if (cond) { body; goto w; }`.
+- A typed struct for a shared global (`G { u8 *p; u32 b; D *d; }`) can fix
+  register allocation where raw `u8 *` offset arithmetic does not.

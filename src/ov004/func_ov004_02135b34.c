@@ -44,18 +44,29 @@ void func_ov004_02135b34(u8 *self)
     r6 = _s32_div_f(r6 * 5, r8);
     func_02009594(&s, 0, 0x20);
     if (r6 > 5) r6 = 5;
-    s.g = 10;
-    s.h = 5;
-    s.e = r4 + 1;
-    s.f = r6 * 2 + 4;
-    s.l = 1;
-    s.m = 0x1f;
-    s.n = 0x1f;
-    s.i = 1;
-    s.j = 1;
-    s.k = v2;
-    s.c = r5;
-    s.d = 0xb5 - r6;
-    s.b = 0;
+    {
+        s32 one = 1;
+        s32 m = 0x1f;
+        s32 t;
+        u16 e = r4 + 1;
+        u16 f = r6 * 2 + 4;
+        u16 k = v2;
+        t = 10;
+        s.g = t;
+        t = 5;
+        s.h = t;
+        s.e = e;
+        s.m = m;
+        s.n = m;
+        s.i = one;
+        s.j = one;
+        s.f = f;
+        s.c = r5;
+        s.d = 0xb5 - r6;
+        t = 0;
+        s.b = t;
+        s.l = one;
+        s.k = k;
+    }
     func_020a42d0(*(u32 *)(data_ov004_0213e0c8[2] + 0x50), &s, *(u32 *)(self + 0x44));
 }

@@ -1,0 +1,362 @@
+#include "types.h"
+
+typedef struct { u32 a; u8 *p; u8 *q; } G;
+extern G data_ov004_0213e0c8;
+extern const char data_ov004_0213de00[];
+extern const char data_ov004_0213de0c[];
+extern s8 data_021318a6;
+extern u8 data_021318e4[];
+
+extern void func_01ff9218(u8 *self, const char *fmt, s32 *e, s32 *op, ...);
+extern s32 func_020cceb0(u8 *self, s32 id);
+extern u32 func_0201eb88(u32 a);
+extern s32 func_020e8b6c(void);
+extern u32 func_020d0c50(u32 a);
+extern s32 func_020e88e8(s32 a);
+extern void func_020e89b4(void);
+extern s32 func_020e8a70(void);
+extern void func_ov004_02137fec(void);
+extern s32 func_ov004_02137cec(s32 a);
+extern s32 func_ov004_02137ca4(s32 a);
+extern void func_ov004_02137d90(void);
+extern s32 func_ov004_02136940(void);
+extern s32 func_ov004_021368bc(s32 a);
+extern s32 func_ov004_02134750(void);
+extern s32 func_ov004_021347d8(s32 a);
+extern s32 func_ov004_02134554(s32 a, s32 b);
+extern s32 func_ov004_0213459c(s32 a, s32 b);
+extern s32 func_ov004_021345e0(s32 a, s32 b);
+extern s32 func_ov004_0213461c(s32 a, s32 b, s32 c);
+extern s32 func_ov004_02134698(s32 a, s32 b, s32 c);
+extern s32 func_ov004_02134714(s32 a, s32 b);
+
+#define Q (data_ov004_0213e0c8.q)
+#define SLOT(i) (*(s32 *)(Q + 0x68 + (i) * 4))
+#define ENT(i) (*(s32 *)(Q + 0x928 + (i) * 8))
+#define SEL (*(s8 *)(Q + 0x96c))
+#define TBL(i) (*(s8 *)(Q + 0x924 + (i) * 8))
+#define PAT(i) (*(s8 *)(Q + 0x127 + (i) * 0x118))
+
+s32 func_ov004_02134948(u8 *self, s32 id)
+{
+    s32 e, op, a3, a2, a1;
+    s32 e2, op2, b1, b2;
+    s32 r0, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
+
+    switch (id) {
+    case 0x11:
+    {
+        func_01ff9218(self, data_ov004_0213de00, &e, &op, &a3, &a2, &a1);
+        if (e != 0) goto fail;
+        switch (op) {
+        case 0:
+            if (a1 == 0) {
+                r4 = func_ov004_02134750();
+                SLOT(r4) = func_ov004_021347d8(r4);
+            } else if (a1 == 1) {
+                r4 = 4;
+                r6 = func_ov004_02134750();
+                for (r10 = 0; r10 < 4; r10++) {
+                    if (func_ov004_02134554(r6, r10)) {
+                        r4 = r10;
+                        break;
+                    }
+                }
+                SLOT(r6) = r4;
+            } else if (a1 == 2) {
+                *(u8 *)(Q + 0x970) = 1;
+            }
+            break;
+        case 1:
+            *(u8 *)(Q + 0x96c) = a1;
+            break;
+        case 2:
+            r4 = func_ov004_02134750();
+            *(s8 *)(Q + r4 * 0x118 + a3 + 0x128) = a1;
+            break;
+        case 3:
+            *(s32 *)(Q + 0x974) = a1;
+            break;
+        case 4:
+            r5 = a3;
+            r4 = a1;
+            r6 = func_ov004_02134750();
+            SLOT(r6) = 4;
+            r8 = func_0201eb88(0) % 100;
+            if (r8 < *(s32 *)(Q + 0x974)) {
+                if (func_ov004_02134554(r6, r5)) SLOT(r6) = r5;
+            }
+            if (SLOT(r6) == 4) {
+                if (func_0201eb88(0) % 100 < r4) {
+                    r4 = func_ov004_021345e0(r6, r5 + 1);
+                    if (r4 == 4) r4 = func_ov004_02134714(r6, r5 - 1);
+                } else {
+                    r4 = func_ov004_02134714(r6, r5 - 1);
+                }
+                SLOT(r6) = r4;
+            }
+            break;
+        case 5:
+            func_ov004_02137fec();
+            if (func_ov004_02137cec(SEL) == 0) {
+                r10 = 0;
+                while (r10 < func_020e8b6c()) {
+                    if (SEL == TBL(r10)) {
+                        r4 = r10;
+                        break;
+                    }
+                    r10++;
+                }
+                r10 = 0;
+                while (r10 < func_020e8b6c()) {
+                    if (SEL != TBL(r10)) break;
+                    r10++;
+                }
+                r4 = ENT(r4) - ENT(r10);
+                if (r4 < 6) {
+                    r5 = 0;
+                    while (r5 < 6) {
+                        if (PAT(r5) == TBL(r10)) break;
+                        r5++;
+                    }
+                    r6 = 4;
+                    if (r4 == 5) {
+                        if (func_ov004_0213459c(r5, 3)) r6 = 0;
+                    }
+                    if (r4 == 4) {
+                        if (func_ov004_0213459c(r5, 3)) r6 = 1;
+                    }
+                    if (r4 == 3) {
+                        if (func_ov004_0213459c(r5, 3)) r6 = 2;
+                        else if (func_ov004_0213459c(r5, 2)) r6 = 0;
+                    }
+                    if (r4 == 2) {
+                        if (func_ov004_0213459c(r5, 3)) r6 = 3;
+                        else if (func_ov004_0213459c(r5, 2)) r6 = 1;
+                        else if (func_ov004_0213459c(r5, 1)) r6 = 0;
+                    }
+                    if (r4 == 1) {
+                        if (func_ov004_0213459c(r5, 3)) r6 = 3;
+                        else if (func_ov004_0213459c(r5, 2)) r6 = 2;
+                        else if (func_ov004_0213459c(r5, 1)) r6 = 1;
+                        else if (func_ov004_0213459c(r5, 0)) r6 = 0;
+                    }
+                    if (r4 == 0) {
+                        if (func_ov004_0213459c(r5, 3)) r6 = 3;
+                        else if (func_ov004_0213459c(r5, 2)) r6 = 3;
+                        else if (func_ov004_0213459c(r5, 1)) r6 = 2;
+                        else if (func_ov004_0213459c(r5, 0)) r6 = 1;
+                    }
+                    if (r6 != 4) {
+                        r5 = func_ov004_02134750();
+                        if (a1 >= 50) {
+                            a1 = a1 - 50;
+                            r4 = func_ov004_0213461c(r5, r6, a1);
+                            if (r4 == 4) {
+                                r4 = func_ov004_02134698(r5, r6, a1);
+                                if (r4 == 4) r4 = func_ov004_021345e0(r5, r6);
+                            }
+                        } else {
+                            a1 = 50 - a1;
+                            r4 = func_ov004_02134698(r5, r6, a1);
+                            if (r4 == 4) {
+                                r4 = func_ov004_0213461c(r5, r6, a1);
+                                if (r4 == 4) r4 = func_ov004_02134714(r5, r6);
+                            }
+                        }
+                        SLOT(r5) = r4;
+                    }
+                }
+            }
+            break;
+        case 6:
+            r4 = func_ov004_02134750();
+            {
+                u8 *p = *(u8 **)(Q + r4 * 0x118 + a3 * 4 + 0x114);
+                *p = *p + (s8)a1;
+            }
+            break;
+        case 7:
+            func_ov004_02137fec();
+            r0 = func_ov004_02137ca4(SEL);
+            if (r0 != 0) {
+                r5 = *(s32 *)(Q + 0xcc) - *(s8 *)(Q + 0x96d);
+                r4 = ENT(0) - ENT(r0);
+                if (r4 < r5 * 3) {
+                    r7 = 0;
+                    while (r7 < 6) {
+                        if (TBL(0) == PAT(r7)) break;
+                        r7++;
+                    }
+                    r11 = func_ov004_02134750();
+                    r6 = r4;
+                    r7 = func_ov004_0213459c(r11, 3);
+                    r8 = func_ov004_0213459c(r11, 2);
+                    r9 = func_ov004_0213459c(r11, 1);
+                    r0 = func_ov004_0213459c(r11, 0);
+                    for (r10 = 0; r10 < r5; r10++) {
+                        if (r7 != 0) { r7--; r6 -= 5; }
+                        else if (r8 != 0) { r8--; r6 -= 3; }
+                        else if (r9 != 0) { r9--; r6 -= 2; }
+                        else if (r0 != 0) { r0--; r6 -= 1; }
+                    }
+                    if (r6 <= 0) {
+                        r5 = 4;
+                        if (r4 >= 3) {
+                            r5 = 3;
+                        } else {
+                            if (r4 == 2) r5 = 2;
+                            if (r4 == 1) r5 = 1;
+                            if (r4 == 0) r5 = 0;
+                        }
+                        if (r5 != 4) {
+                            if (a1 >= 50) {
+                                a1 = a1 - 50;
+                                r4 = func_ov004_0213461c(r11, r5, a1);
+                                if (r4 == 4) r4 = func_ov004_02134698(r11, r5, a1);
+                            } else {
+                                a1 = 50 - a1;
+                                r4 = func_ov004_02134698(r11, r5, a1);
+                                if (r4 == 4) r4 = func_ov004_0213461c(r11, r5, a1);
+                            }
+                            SLOT(r11) = r4;
+                        }
+                    }
+                }
+            }
+            break;
+        default:
+            break;
+        }
+        return 2;
+    }
+    case 0x12:
+    {
+        func_01ff9218(self, data_ov004_0213de0c, &e2, &op2, &b1, &b2);
+        if (e2 != 0) goto fail;
+        switch (op2) {
+        case 0:
+            *(s32 *)(self + 0x208) = data_021318a6;
+            break;
+        case 1:
+            *(s32 *)(self + 0x208) = *(s8 *)(Q + 0x96e);
+            break;
+        case 2:
+            *(s32 *)(self + 0x208) = *(s32 *)(Q + 0xcc) - *(s8 *)(Q + 0x96d);
+            break;
+        case 3:
+            *(s32 *)(self + 0x208) = func_ov004_02136940();
+            break;
+        case 4:
+            *(s32 *)(self + 0x208) = func_ov004_021368bc(b1);
+            break;
+        case 5:
+            r2 = 0;
+            for (r4 = 0; r4 < 5; r4++) {
+                if (*(s8 *)(Q + r4 + 0xd8c) != 0) r2++;
+            }
+            *(s32 *)(self + 0x208) = r2 + 1;
+            break;
+        case 6:
+            r4 = func_ov004_02134750();
+            *(s32 *)(self + 0x208) = **(u8 **)(Q + r4 * 0x118 + b1 * 4 + 0x114);
+            break;
+        case 7:
+            func_ov004_02137d90();
+            *(s32 *)(self + 0x208) = func_ov004_02137cec(SEL);
+            break;
+        case 8:
+            func_ov004_02137d90();
+            *(s32 *)(self + 0x208) = *(s32 *)(Q + 0x928);
+            break;
+        case 9:
+            func_ov004_02137d90();
+            r4 = func_ov004_02137ca4(SEL) + 1;
+            if (r4 >= func_020e8b6c()) {
+                *(s32 *)(self + 0x208) = 0;
+            } else {
+                *(s32 *)(self + 0x208) = ENT(r4);
+            }
+            break;
+        case 10:
+            func_ov004_02137d90();
+            r0 = func_ov004_02137ca4(SEL);
+            *(s32 *)(self + 0x208) = ENT(r0);
+            break;
+        case 11:
+            func_ov004_02137d90();
+            r0 = func_ov004_02137ca4(0x20);
+            *(s32 *)(self + 0x208) = ENT(r0);
+            break;
+        case 12:
+            r5 = 0;
+            for (r4 = 0xa9; r4 <= 0xbd; r4++) {
+                if (SEL == func_020d0c50((u16)r4)) r5++;
+            }
+            *(s32 *)(self + 0x208) = r5;
+            break;
+        case 13:
+            r0 = func_020e88e8(data_021318a6);
+            if (SEL == r0) *(s32 *)(self + 0x208) = 1;
+            else *(s32 *)(self + 0x208) = 0;
+            break;
+        case 14:
+            if (*(s8 *)(Q + 0xd91) == data_021318a6) *(s32 *)(self + 0x208) = 1;
+            else *(s32 *)(self + 0x208) = 0;
+            break;
+        case 15:
+            for (r4 = 0; r4 < 5; r4++) {
+                if (*(s8 *)(Q + r4 + 0xd91) == 0) break;
+            }
+            r4--;
+            if (r4 < 0) r4 = 0;
+            if (data_021318a6 == *(s8 *)(Q + r4 + 0xd91)) *(s32 *)(self + 0x208) = 1;
+            else *(s32 *)(self + 0x208) = 0;
+            break;
+        case 16:
+            r3 = 0;
+            for (r4 = 0; r4 < 5; r4++) {
+                r0 = *(s8 *)(Q + r4 + 0xd91);
+                if (r0 == 0) break;
+                if (b1 == r0) { r3 = 1; break; }
+            }
+            *(s32 *)(self + 0x208) = r3;
+            break;
+        case 17:
+            r5 = 1;
+            for (r4 = 0; r4 < 5; r4++) {
+                if (*(s8 *)(Q + r4 + 0xd91) == 0) { r5 = 0; break; }
+                if (b1 == *(s8 *)(Q + r4 + 0xd8c)) break;
+            }
+            *(s32 *)(self + 0x208) = r5;
+            break;
+        case 18:
+            *(s32 *)(self + 0x208) = data_021318e4[b1];
+            break;
+        case 19:
+            *(s32 *)(self + 0x208) = *(s8 *)(Q + 0x96f);
+            break;
+        case 20:
+            *(s32 *)(self + 0x208) = func_020e8b6c();
+            break;
+        case 21:
+            *(s32 *)(self + 0x208) = *(s8 *)(Q + 0x971);
+            break;
+        case 22:
+            e2 = func_020d0c50(0x16);
+            func_020e89b4();
+            if (func_020e8a70() != 0) *(s32 *)(self + 0x208) = 0;
+            else *(s32 *)(self + 0x208) = 1;
+            break;
+        default:
+            *(s32 *)(self + 0x208) = 0;
+            break;
+        }
+        return 2;
+    }
+    default:
+        break;
+    }
+fail:
+    return func_020cceb0(self, id);
+}

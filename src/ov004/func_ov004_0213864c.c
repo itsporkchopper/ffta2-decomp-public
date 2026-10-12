@@ -1,0 +1,47 @@
+#include "types.h"
+
+typedef struct { u32 a; u32 b; u8 *p; } G;
+extern G data_ov004_0213e0c8;
+typedef struct { u32 w[2]; u32 a : 22; u32 f : 1; } F;
+extern u8 *func_020b1084(u8 *, u32, int, u8 *);
+extern void func_020b278c(u8 *, int, int, int, int);
+extern void func_020b27c4(u8 *, int);
+extern void func_020b25c8(u8 *);
+extern int func_020b27f8(u8 *, int);
+extern F *func_020b1888(u8 *, int);
+extern void func_ov004_02138514(u8 *);
+
+int func_ov004_0213864c(u8 *obj, int *arg)
+{
+    switch (*arg) {
+    case 1: {
+        u8 *r;
+        u32 v = *(u32 *)(data_ov004_0213e0c8.p + 0x28);
+        if (obj == 0) {
+            r = 0;
+        } else {
+            r = func_020b1084(obj + 0x24, v, 4, obj);
+        }
+        func_020b278c(obj, *(s16 *)(r + 4), *(s16 *)(r + 6), *(u16 *)(r + 8), *(u16 *)(r + 10));
+        func_020b27c4(obj, 0x64);
+        data_ov004_0213e0c8.p[0x8d9c] = 0;
+        func_ov004_02138514(obj);
+        func_020b1888(obj + 0x24, 3)->f = 0;
+        func_020b1888(obj + 0x24, 2)->f = 1;
+        func_020b25c8(obj);
+        break;
+    }
+    case 8:
+        {
+            u8 *b = data_ov004_0213e0c8.p;
+            if (*(s8 *)(b + 0x8d00 + 0x9c) != 0) {
+                *(u8 *)(b + 0x8000 + 0xd9c) = 0;
+                func_ov004_02138514(obj);
+            }
+        }
+        break;
+    default:
+        return func_020b27f8(obj, 0);
+    }
+    return 0;
+}

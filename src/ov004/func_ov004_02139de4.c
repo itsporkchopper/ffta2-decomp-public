@@ -1,0 +1,43 @@
+#include "types.h"
+
+typedef struct { u32 a; u32 b; u8 *p; } G;
+extern G data_ov004_0213e0c8;
+extern s8 data_021318a6;
+extern s32 data_02131cc8;
+extern s32 data_02131ccc;
+
+extern void func_020d0c50(int);
+extern int func_020e89b4(void);
+extern u8 *func_020e89a0(void);
+extern int func_020e8a70(int);
+extern void func_02091a9c(int);
+extern void func_02091b20(int);
+extern int func_ov004_021392c0(void *, int);
+extern void func_ov004_021355c8(void *, int);
+extern void func_ov004_02139314(int);
+
+void func_ov004_02139de4(void *a)
+{
+    int r;
+    int h;
+    u8 *q;
+    int x;
+    s8 *base;
+
+    func_020d0c50(0x16);
+    r = func_020e89b4();
+    x = *(s8 *)(data_ov004_0213e0c8.p + 0x973);
+    data_02131cc8 = x;
+    data_02131ccc = *(s8 *)(data_ov004_0213e0c8.p + 0x972) + 1;
+    q = func_020e89a0();
+    if (func_020e8a70(r)) {
+        h = *(u16 *)(q + data_021318a6 * 2 + 0x2c);
+        func_02091a9c(h);
+        func_02091b20(1);
+        r = func_ov004_021392c0(a, h);
+        func_ov004_021355c8(a, 0xabf7);
+        func_ov004_02139314(r);
+    } else {
+        func_ov004_021355c8(a, 0xabf8);
+    }
+}
