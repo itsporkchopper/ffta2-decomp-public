@@ -30,10 +30,13 @@ extern void func_020d0c78(u32 a, u32 b);
 
 u32 func_ov003_0213a300(u32 *a, s32 *hdr, s32 *base, s32 cur, s32 unused, s32 add)
 {
-    Seg *segs = (Seg *)(base + hdr[0]);
-    Pt *pts = (Pt *)(segs + hdr[1]);
     s32 i;
+    Seg *segs;
+    float lx, ly, last;
     s32 flag = 0;
+    Pt *pts;
+    segs = (Seg *)(base + hdr[0]);
+    pts = (Pt *)(segs + hdr[1]);
     i = 0;
     goto icond;
 ibody:
@@ -42,8 +45,8 @@ ibody:
         Seg *sg;
         s32 k;
         G *g;
-        float px, py, acc, last, lx, ly;
-        s32 j, lim, cm;
+        float px, py, acc;
+        s32 j, cm;
         s32 v;
         s32 c4;
         func_ov003_02139e78(a, 7, 0);
@@ -83,7 +86,6 @@ ibody:
         py = 4096.0f * (float)g->sy[0];
         ly = py;
         if (g->p1c4->w48 < g->ents[cur].w24) g->p1c4->w48 = g->ents[cur].w24;
-        lim = cm * 0xf0;
         j = 1;
         goto jcond;
 jbody:
@@ -117,7 +119,7 @@ jbody:
             j++;
         }
 jcond:
-        if (j < lim) goto jbody;
+        if (j < cm * 0xf0) goto jbody;
         c4 = cur + add;
         data_ov003_0213f0a0->p1c4->w48 = data_ov003_0213f0a0->ents[cur].w24;
         data_ov003_0213f0a0->s106 = cur;
