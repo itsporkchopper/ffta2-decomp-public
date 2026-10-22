@@ -351,3 +351,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   pool unless first assigned to a local pointer (`S *s = (S *)0x027e3000;`).
 - To stop mwcc predicating a short else block, invert the test or reorder
   the else-if chain.
+- SDK hand asm tells: `cmp; blt A; b B; A: op; B: blt` double-branch chains,
+  `ldm/stm` with r2,r3,ip, `swp`, MI_Cpu fill/copy and LZ/RL/Huff decoders;
+  label them asm at once.
+- DMA code `(ch*3+2)*4 + 0x040000b0` matches with a `vu32 *ctl` poll loop.

@@ -1,7 +1,8 @@
 #include "types.h"
 typedef struct N { struct N *next; u32 f[5]; } N;
 extern N data_0211f060[];
-extern struct { N *f0; u32 f4; N *f8; N *fc; N *f10; u32 f14; u32 f18; u32 f1c; u32 f20; } data_0211ed80;
+typedef struct { N *f0; u32 f4; N *f8; N *fc; N *f10; u32 f14; u32 f18; u32 f1c; u32 f20; } G;
+extern G data_0211ed80;
 extern struct { u8 pad[0xac8]; u32 v; } data_0211fd80;
 extern u8 data_02120848[];
 extern u8 data_0211ede0[];

@@ -1,0 +1,22 @@
+#include "types.h"
+typedef struct N N;
+struct N { N *a; N *b; };
+typedef struct { u8 pad[0x18]; N *f18; } O;
+extern void func_02009df0(void);
+extern void func_02009e04(void);
+extern void func_02007b60(void *, u32);
+void func_0200a890(O *o) {
+    N *p;
+    func_02009df0();
+    p = o->f18;
+    if (p != 0) {
+        do {
+            N *n = p->b;
+            p->a = 0;
+            p->b = 0;
+            func_02007b60(p, 8);
+            p = n;
+        } while (p != 0);
+    }
+    func_02009e04();
+}
