@@ -190,11 +190,11 @@ u32 func_0202443c(Req *r)
     }
     if (n->h14 == 0xa7 && n->b20 == 1 && p->f1 + p->f2 == 1) {
         p->f5 = 1;
-    } else if (n->h14 != 0x7a && n->h14 != 0x16e) {
-        p->f5 = 0;
-    } else {
+    } else if (n->h14 == 0x7a || n->h14 == 0x16e) {
         p->f5 = p->f1;
         p->f6 = p->f2;
+    } else {
+        p->f5 = 0;
     }
     if (r->w24 & 8) {
         func_02026ec0(1);

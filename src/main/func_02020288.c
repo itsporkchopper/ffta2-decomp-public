@@ -1,3 +1,6 @@
+#pragma opt_common_subs off
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 #include "types.h"
 
 typedef struct {
@@ -83,7 +86,9 @@ void func_02020288(s32 a)
     r9 = (u16 *)(data_02127790 + 0x2c80);
     if (n <= 0) {
         func_0200c57c(&data_021277f0, (data_021277d0->cnt - 1) * 8 + 0x24, 0);
-        data_021277bc = data_021277c0[1] - 0x10 - 0x14 - ((data_021277d0->cnt - 1) << 3);
+        m = data_021277c0[1] - 0x10;
+        u = m - 0x14;
+        data_021277bc = u - ((data_021277d0->cnt - 1) << 3);
         func_020201c0();
         data_0212778c = 0;
         data_02127788 = 0;
@@ -175,22 +180,25 @@ void func_02020288(s32 a)
         } else {
             k = 0x400 - j;
         }
-        func_020093e0(r9 + j, r5 + i, k * 2);
-        func_020093e0(r8 + j, r4 + i, k * 2);
+        t = k * 2;
+        func_020093e0(r9 + j, r5 + i, t);
+        func_020093e0(r8 + j, r4 + i, t);
         i += k;
         u = j + k;
         k = u & 0x3ff;
         data_0212779c = k;
-        data_02127798 = 0;
         data_02127794 = 0x400 - u;
+        data_02127798 = 0;
         if (i >= 0x400) {
             return;
         }
         func_020201e8();
         k = 0x400 - i;
-        data_0212778c += 0x400;
-        func_020093e0(r9, r5 + i, k * 2);
-        func_020093e0(r8, r4 + i, k * 2);
+        j = k * 2;
+        t = data_0212778c + 0x400;
+        data_0212778c = t;
+        func_020093e0(r9, r5 + i, j);
+        func_020093e0(r8, r4 + i, j);
         data_0212779c = k & 0x3ff;
         data_02127794 = 0x400 - k;
         return;

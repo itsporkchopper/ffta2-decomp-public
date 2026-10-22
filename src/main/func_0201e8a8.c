@@ -12,16 +12,14 @@ void func_0201e8a8(void)
     u16 keys = ((*(vu16 *)0x04000130 | *(vu16 *)0x027fffa8) ^ 0x2fff) & 0x2fff;
     u16 prev;
     if (k->fa > 0 || (k->f14 & 1)) {
-        k->fb &= ~3;
-        if (k->fa > 0) {
-            k->fa--;
-        }
         k->f0 = 0;
+        k->fb &= ~3;
         k->f6 = 0;
         k->f4 = 0;
         k->f2 = 0;
         k->f8 = 0;
         k->f10 = 0;
+        if (k->fa > 0) k->fa--;
         return;
     }
     if ((keys & 0x30) == 0x30) {

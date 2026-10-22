@@ -447,3 +447,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   macro stores did not. A void function ending in a switch needs `break` in
   every case (no early returns) to get per-case duplicated pops.
 - 16-byte table walks: `E *p = &tab.e[i]` gives `add r2,r1,r3,lsl #4`.
+- Open: in table-indexing loops the ROM colours the base address register
+  below the `mul` result (func_020237fc, func_02023c1c); same root cause.
+- Constants mwcc hoists on its own match only as plain literals without
+  `opt_propagation off`. Stack-resident handles: take `H *h = (H *)&w` of a
+  by-value u32 param inside a static inline lookup.
