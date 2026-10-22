@@ -3,10 +3,12 @@
 #define HI(x) (*(1 + (s32 *)&(x)))
 #define LO(x) (*(u32 *)&(x))
 
+#pragma opt_lifetimes off
 double func_02016930(double x)
 {
+    u32 i;
     s32 i0, j0;
-    u32 i, j, i1;
+    u32 i1, j;
 
     i0 = *(volatile s32 *)(1 + (s32 *)&x);
     i1 = *(volatile u32 *)&x;
@@ -50,11 +52,11 @@ double func_02016930(double x)
                 if (j0 == 20) {
                     i0 += 1;
                 } else {
-                    j = i1 + (1 << (52 - j0));
-                    if (j < i1) {
+                    j = i1;
+                    i1 += 1 << (52 - j0);
+                    if (i1 < j) {
                         i0 += 1;
                     }
-                    i1 = j;
                 }
             }
             i1 &= ~i;
@@ -64,3 +66,4 @@ double func_02016930(double x)
     LO(x) = i1;
     return x;
 }
+#pragma opt_lifetimes reset

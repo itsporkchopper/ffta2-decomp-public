@@ -42,7 +42,6 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
     char pad;
     s64 ll;
     char *curr_format;
-    u8 cc;
 
     if (*format_ptr == 0) {
         return chars_written;
@@ -64,63 +63,9 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
         }
         format_ptr = func_02011e50(curr_format, &arg, &format);
 
-        cc = format.conv;
-        if (cc > 'a') {
-            if (cc > 'u') {
-                if (cc > 'x') {
-                    if (cc == 0xff) {
-                    }
-                    goto L_err;
-                } else if (cc == 'x') {
-                    goto L_u;
-                }
-                goto L_err;
-            }
-            switch (cc) {
-            case 'd':
-            case 'i':
-                goto L_d;
-            case 'e':
-            case 'f':
-            case 'g':
-                goto L_f;
-            case 'n':
-                goto L_n;
-            case 'o':
-            case 'u':
-                goto L_u;
-            case 's':
-                goto L_s;
-            default:
-                if (cc == 'c') {
-                    goto L_c;
-                }
-                goto L_err;
-            }
-        } else if (cc == 'a') {
-            goto L_a;
-        } else {
-            if (cc > 'G') {
-                if (cc == 'X') {
-                    goto L_u;
-                }
-                goto L_err;
-            }
-            switch (cc) {
-            case 'A':
-                goto L_a;
-            case 'E':
-            case 'F':
-            case 'G':
-                goto L_f;
-            default:
-                if (cc == '%') {
-                    goto L_pct;
-                }
-                goto L_err;
-            }
-        }
-    L_d:
+        switch (format.conv) {
+        case 'd':
+        case 'i':
             if (format.len == 3) {
                 long_num = *(long *)((arg += 4) - 4);
             } else if (format.len == 4) {
@@ -142,16 +87,19 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
             }
             if (format.len == 4 || format.len == 6) {
                 if ((buff_ptr = func_0201262c(ll, buff + 512, format)) == 0) {
-                    goto L_err;
+                    goto conversion_error;
                 }
             } else {
                 if ((buff_ptr = func_020123e0(long_num, buff + 512, format)) == 0) {
-                    goto L_err;
+                    goto conversion_error;
                 }
             }
             num_chars = buff + 511 - buff_ptr;
-            goto join;
-    L_u:
+            break;
+        case 'o':
+        case 'u':
+        case 'x':
+        case 'X':
             if (format.len == 3) {
                 long_num = *(long *)((arg += 4) - 4);
             } else if (format.len == 4) {
@@ -173,16 +121,21 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
             }
             if (format.len == 4 || format.len == 6) {
                 if ((buff_ptr = func_0201262c(ll, buff + 512, format)) == 0) {
-                    goto L_err;
+                    goto conversion_error;
                 }
             } else {
                 if ((buff_ptr = func_020123e0(long_num, buff + 512, format)) == 0) {
-                    goto L_err;
+                    goto conversion_error;
                 }
             }
             num_chars = buff + 511 - buff_ptr;
-            goto join;
-    L_f: {
+            break;
+        case 'e':
+        case 'E':
+        case 'f':
+        case 'F':
+        case 'g':
+        case 'G': {
             if (format.len == 9) {
                 ldn = *(long double *)((arg += 8) - 8);
             } else {
@@ -190,12 +143,13 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
             }
             buff_ptr = func_02012f28(ldn, buff + 512, format);
             if (buff_ptr == 0) {
-                goto L_err;
+                goto conversion_error;
             }
             num_chars = buff + 511 - buff_ptr;
-            goto join;
+            break;
         }
-    L_a: {
+        case 'a':
+        case 'A': {
             if (format.len == 9) {
                 ldn = *(long double *)((arg += 8) - 8);
             } else {
@@ -203,19 +157,19 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
             }
             buff_ptr = func_02012928(ldn, buff + 512, format);
             if (buff_ptr == 0) {
-                goto L_err;
+                goto conversion_error;
             }
             num_chars = buff + 511 - buff_ptr;
-            goto join;
+            break;
         }
-    L_s:
+        case 's':
             if (format.len == 5) {
                 const void *ws = (const void *)VA32(arg);
                 if (ws == 0) {
                     ws = data_0211bd24;
                 }
                 if (func_02011d8c(buff, ws, 512) < 0) {
-                    goto L_err;
+                    goto conversion_error;
                 }
                 buff_ptr = buff;
             } else {
@@ -241,8 +195,8 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
             } else {
                 num_chars = func_02013fbc(buff_ptr);
             }
-            goto join;
-    L_n: {
+            break;
+        case 'n': {
             void *np = (void *)VA32(arg);
             switch (format.len) {
             case 0:
@@ -269,17 +223,18 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
             }
             continue;
         }
-    L_c:
+        case 'c':
             buff_ptr = buff;
             buff[0] = VA32(arg);
             num_chars = 1;
-            goto join;
-    L_pct:
+            break;
+        case '%':
             buff[0] = '%';
             buff_ptr = buff;
             num_chars = 1;
-            goto join;
-    L_err:
+            break;
+        default:
+        conversion_error:
             num_chars = func_02013fbc(curr_format);
             if (num_chars != 0) {
                 if (!cb(ctx, curr_format, num_chars)) {
@@ -288,7 +243,8 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
             }
             return chars_written + num_chars;
 
-    join:
+        }
+
         n = num_chars;
         if (format.just != 0) {
             fill_char = (format.just == 2) ? '0' : ' ';
