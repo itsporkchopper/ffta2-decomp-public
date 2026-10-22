@@ -54,9 +54,13 @@ void func_0201b63c(void)
         if (c->f2d != 0 && !(mask & (1 << c->f3c))) {
             func_0201bac0(c);
         } else {
+            s32 b, d, a, e;
             func_0201d5ec(c->f1c);
-            v = data_021189e8[c->f4[0x20]] + (data_021189e8[c->f40] + data_021189e8[c->f41]);
-            v += data_021189e8[func_0201d5b8(c->f1c) >> 8];
+            b = data_021189e8[c->f41];
+            d = data_021189e8[c->f40];
+            a = data_021189e8[c->f4[0x20]];
+            e = func_0201d5b8(c->f1c);
+            v = data_021189e8[e >> 8] + (a + (d + b));
             if (v < lim) {
                 v = lim;
             } else if (v > 0x7fff) {
