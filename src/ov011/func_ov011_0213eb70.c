@@ -1,0 +1,61 @@
+#include "types.h"
+
+typedef struct {
+    u8 b[0x70];
+} Item;
+
+typedef struct {
+    u8 pad0[4];
+    Item *w4;
+    Item *item[0x19];
+    Item *w6c;
+    Item *w70;
+    Item *w74;
+    u8 pad78[0x607 - 0x78];
+    s8 n7;
+    s8 n8;
+    s8 cur;
+    u8 pad60a[0x620 - 0x60a];
+    s32 f0 : 4;
+    s32 f4 : 1;
+    s32 f5 : 1;
+    s32 f6 : 1;
+} Self;
+
+extern Item *func_ov011_021427fc(void);
+extern s32 func_ov011_021427e8(void);
+extern s32 func_ov011_021427d4(void);
+extern Item *func_ov011_0214280c(void);
+extern s32 func_0208ac10(void);
+extern void func_020a0798(s32);
+extern void func_020a0670(s32);
+extern void func_020a06e4(u32, u32);
+
+#pragma opt_strength_reduction off
+void func_ov011_0213eb70(Self *self) {
+    s32 i;
+    self->w4 = func_ov011_021427fc();
+    self->n7 = func_ov011_021427e8();
+    self->cur = func_ov011_021427d4();
+    self->w74 = func_ov011_0214280c();
+    self->n8 = self->n7;
+    self->w6c = self->w70 = &self->w4[self->cur];
+    i = 0;
+    goto cond;
+body:
+    self->item[i] = &self->w4[i];
+    i++;
+cond:
+    if (i < ((volatile Self *)self)->n7) goto body;
+    self->f4 = 1;
+    self->f5 = 1;
+    self->f6 = 1;
+    if (func_0208ac10() == 1) {
+        self->f4 = 0;
+        self->f5 = 0;
+        self->f6 = 0;
+    }
+    func_020a0798(4);
+    func_020a0670(0);
+    func_020a06e4(self->w6c->b[0x6e], self->w6c->b[0x6f]);
+}

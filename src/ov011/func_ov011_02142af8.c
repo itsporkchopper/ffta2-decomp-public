@@ -1,0 +1,20 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad0[4];
+    u8 b4[0x6e - 4];
+    u8 b6e;
+    u8 b6f;
+} Self;
+
+extern s32 func_02090250(void);
+extern void func_0204068c(void *, s32, s32, s32);
+
+void func_ov011_02142af8(Self *self) {
+    u32 a = self->b6e;
+    u32 b = self->b6f;
+    s16 x = a * 32 + 16;
+    s16 y = b * 32 + 16;
+    s16 z = (s16)(func_02090250() << 4);
+    func_0204068c(self->b4, x, z, y);
+}

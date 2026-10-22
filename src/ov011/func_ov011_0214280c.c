@@ -1,0 +1,15 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad0[8];
+    u32 w8;
+    u32 wc;
+    u8 pad10[0x140 - 0x10];
+    u32 w140;
+} G;
+
+extern G data_ov011_02143ca8;
+
+u32 func_ov011_0214280c(void) {
+    return data_ov011_02143ca8.wc;
+}

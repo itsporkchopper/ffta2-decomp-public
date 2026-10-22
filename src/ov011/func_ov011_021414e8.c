@@ -1,0 +1,30 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad0[0x6c];
+    void **p;
+} Self;
+
+extern s32 func_ov011_02141340(Self *, u16 *);
+extern void func_020f160c(void *);
+extern void func_020f19b0(void *, u8, u32, s32);
+
+void func_ov011_021414e8(Self *self) {
+    u16 buf[5];
+    void *o;
+    s32 i;
+
+    o = *self->p;
+    if (o == 0) return;
+    if (func_ov011_02141340(self, buf) == 0) return;
+    func_020f160c(o);
+    i = 0;
+    goto cond;
+body:
+    if (buf[i] >= 1 && buf[i] <= 0x19b) {
+        func_020f19b0(o, i, buf[i], 1);
+    }
+    i++;
+cond:
+    if (i < 5) goto body;
+}

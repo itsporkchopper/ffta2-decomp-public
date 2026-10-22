@@ -243,3 +243,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   score with a difflib-aligned instruction diff: positional counts blow up
   when the size is off by one instruction. Prefix scratch files uniquely;
   sibling agents share the scratchpad.
+- Heavy spill pressure: a local struct whose field addresses go to callees
+  (`&w.cx`) forces it into memory, lowering pressure so spills match; put
+  adjacent stack buffers in that struct to keep the layout. Under
+  `opt_lifetimes off`, declare register vars in ascending target-register
+  order. `if (r != -1) x = 0; else x = 1;` gave movne-then-moveq here.

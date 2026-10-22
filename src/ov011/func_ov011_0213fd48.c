@@ -1,0 +1,47 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad0[0x6c];
+    u8 *p6c;
+    u8 pad70[0x620 - 0x70];
+    s32 f0 : 10;
+    s32 f10 : 1;
+} Self;
+
+extern u32 func_02090250(u32, u32);
+extern void func_020921c0(s16 *, s16 *, s16 *, u32, u32, u32);
+extern void func_02095660(s32, s32, u8, u8);
+
+void func_ov011_0213fd48(Self *self, s32 mode) {
+    s16 x;
+    s16 y;
+    s16 z;
+    u32 r6;
+    u32 r7;
+    r6 = self->p6c[0x6e];
+    r7 = self->p6c[0x6f];
+    func_020921c0(&x, &y, &z, r6, func_02090250(r6, r7), r7);
+    switch (mode) {
+    case 0:
+        x -= 0x80;
+        y -= 0x78;
+        break;
+    case 1:
+    case 3:
+    case 4:
+        x -= 0x58;
+        y -= 0x80;
+        break;
+    case 2:
+        func_020921c0(&x, &y, &z, 4, func_02090250(4, 5), 5);
+        x -= 0xa8;
+        y -= 0x70;
+        break;
+    }
+    if (mode == 4) {
+        func_02095660(x, y, 4, 8);
+    } else {
+        func_02095660(x, y, self->f10 ? 0 : 1, mode == 3 ? 0x18 : 0xc);
+    }
+    self->f10 = 0;
+}

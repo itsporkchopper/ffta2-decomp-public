@@ -8,7 +8,7 @@ typedef struct {
 s32 func_ov011_0214104c(S *s, u32 v) {
     s32 i;
     s32 n;
-    n = i = 0;
+    i = n = 0;
     goto cond;
 body:
     if (v == s->h[i]) n++;

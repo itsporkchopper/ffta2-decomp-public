@@ -1,0 +1,62 @@
+#include "types.h"
+
+typedef struct {
+    u32 w0;
+    u32 w4;
+    u32 w8;
+    u32 lo : 8;
+    s32 f8 : 1;
+    s32 f9 : 1;
+    s32 f10 : 1;
+    s32 f11 : 1;
+} Ent;
+
+typedef struct {
+    u32 w0;
+    u32 w4;
+    u32 pad8 : 22;
+    u32 f22 : 1;
+    u32 pad23 : 4;
+    u32 f27 : 1;
+} Flg;
+
+typedef struct {
+    u8 pad0[0x7c];
+    u32 w7c;
+    u8 pad80[0x218 - 0x80];
+    Ent *e218;
+} Self;
+
+extern void func_020b491c(u32, s32, s32);
+extern Flg *func_020b1888(s32, s32);
+extern void func_020b02dc(Flg *, u32, s32);
+extern void func_020b0460(Flg *, s32);
+extern s32 func_020a4e88(s32);
+extern void func_020afb64(Flg *, u8);
+extern void func_020afcdc(Flg *, u32);
+
+s32 func_ov011_0213c674(Self *self, s32 p, s32 a, s32 idx) {
+    Ent *e = &self->e218[idx];
+    Flg *f;
+    s32 r6 = e->f11;
+    if (e->f8) {
+        r6 = 0;
+    }
+    func_020b491c(self->w7c, a, idx);
+    f = func_020b1888(p, 5);
+    func_020b02dc(f, e->w0, 0);
+    if (e->f10) {
+        func_020b0460(f, func_020a4e88(0x2a));
+        f->f27 = 0;
+    } else {
+        func_020b0460(f, func_020a4e88(0));
+        f->f27 = !e->f9;
+    }
+    f = func_020b1888(p, 7);
+    func_020afb64(f, r6);
+    if (r6) {
+        func_020afcdc(f, e->lo);
+    }
+    func_020b1888(p, 0xc)->f22 = e->f8;
+    return 1;
+}

@@ -8,7 +8,7 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x208];
-    u32 w208;
+    s32 w208;
     u8 pad20c[0x218 - 0x20c];
     Tab *tab;
 } Self;
@@ -35,11 +35,11 @@ extern s32 func_020b7c40(u8 *, u32, u32 *);
 extern void func_0208a780(void *, void *, s32, s32, void *);
 extern s32 func_ov011_02137674(s32 *, s32 *);
 extern u8 func_ov011_02137600(Self *);
-extern void func_020e0bfc(s32, s32);
+extern s32 func_020e0bfc(s32, s32);
 
-void func_ov011_021376b0(Self *self) {
-    L8 l8;
+s32 func_ov011_021376b0(Self *self) {
     u32 l10;
+    L8 l8;
     u8 buf[100];
     u8 *o = func_ov011_021345dc(self);
     Tab *tab = self->tab;
@@ -52,9 +52,12 @@ void func_ov011_021376b0(Self *self) {
     Ent *p;
     s32 r;
     tab->h0 = 0;
-    if (self->w208 == 0x63 || self->w208 == 0x64 || self->w208 == 0x65) {
+    switch (self->w208) {
+    case 0x63:
+    case 0x64:
+    case 0x65:
         tab->h2 = 0;
-        return;
+        return 0;
     }
     func_ov011_02134bbc(self);
     a5 = (u8)func_020b4e18(o, 5);
@@ -108,5 +111,5 @@ b2:
 c2:
     if (i < tab->h2) goto b2;
 fin:
-    func_020e0bfc(0x25, tab->h2 > 1);
+    return func_020e0bfc(0x25, tab->h2 > 1);
 }

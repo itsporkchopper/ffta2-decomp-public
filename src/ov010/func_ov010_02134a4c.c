@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 
 typedef struct {
@@ -74,29 +75,24 @@ extern void func_ov010_02134a18(void);
 
 s32 func_ov010_02134a4c(A *a)
 {
-    s32 r6;
-    s32 r7;
-    u32 keys;
-    s32 i;
-    s32 flag;
-    u32 tb;
-    void *obj;
+    struct { u32 t; u8 cy; u8 cx; u16 buf36; u16 buf38; u8 key[5]; } w;
     s32 psel;
-    u8 key[5];
     s32 sel;
     s32 p1;
     s32 p2;
-    u32 ta;
-    s32 one;
     s32 done;
-    u8 cx;
-    u16 buf38;
-    u16 buf36;
-    u8 cy;
-    u32 t;
-    s32 r8;
     s32 handle;
+    u32 ta;
+    u32 tb;
+    void *obj;
+    s32 r6;
+    s32 r7;
+    s32 r8;
     s32 cnt;
+    u32 keys;
+    s32 one;
+    s32 i;
+    s32 flag;
     s32 r;
 
     func_ov010_0213400c(a);
@@ -164,23 +160,23 @@ l2c:
         func_020caa18(0);
         for (;;) {
             keys = func_0201ead8();
-            t = func_020ca450();
+            w.t = func_020ca450();
             obj = data_ov010_021357a0->w20;
             func_020ca9bc((u8 *)obj + 0x7c);
-            if (t != 0 && func_020ca3f8(&cx, &cy) != 0) {
-                if (t & 1) {
-                    r = func_020ca7b4((u8 *)obj + 0x7c, cx, cy, 1);
+            if (w.t != 0 && func_020ca3f8(&w.cx, &w.cy) != 0) {
+                if (w.t & 1) {
+                    r = func_020ca7b4((u8 *)obj + 0x7c, w.cx, w.cy, 1);
+                    cnt = 0;
                     if (r != -1) {
                         sel = r;
                     }
-                    cnt = 0;
                     if (data_ov010_021357a0->wec != sel) {
                         psel = -1;
                         keys = 0;
                         func_020a2ae8(8);
                     }
-                } else if (t & 2) {
-                    r = func_020ca7b4((u8 *)obj + 0x7c, cx, cy, 1);
+                } else if (w.t & 2) {
+                    r = func_020ca7b4((u8 *)obj + 0x7c, w.cx, w.cy, 1);
                     cnt = 0;
                     if (r != -1) {
                         if (r != psel) {
@@ -202,11 +198,11 @@ e0:
                 }
                 func_020a2ae8(8);
             } else if (keys & 0x80) {
-                cnt = 0;
                 sel++;
                 if (sel > 4) {
                     sel = 0;
                 }
+                cnt = 0;
                 func_020a2ae8(8);
             }
             data_ov010_021357a0->wec = sel;
@@ -234,9 +230,9 @@ e0:
                         for (;;) {
                             keys = func_0201ead8();
                             ta = func_020ca450();
-                            if (ta != 0 && func_020ca3f8(&cx, &cy) != 0) {
+                            if (ta != 0 && func_020ca3f8(&w.cx, &w.cy) != 0) {
                                 if (ta & 5) {
-                                    r = func_020ca7b4((u8 *)obj + 0x7c, cx, cy, 1);
+                                    r = func_020ca7b4((u8 *)obj + 0x7c, w.cx, w.cy, 1);
                                     cnt = 0;
                                     if (r != -1) {
                                         r6 = r;
@@ -251,7 +247,7 @@ e0:
                                         func_020a2ae8(8);
                                     }
                                 } else if (ta & 2) {
-                                    r = func_020ca7b4((u8 *)obj + 0x7c, cx, cy, 1);
+                                    r = func_020ca7b4((u8 *)obj + 0x7c, w.cx, w.cy, 1);
                                     cnt = 0;
                                     if (r == -1) {
                                         if (r8 != 0) {
@@ -320,9 +316,9 @@ ep1:
                         for (;;) {
                             keys = func_0201ead8();
                             tb = func_020ca450();
-                            if (tb != 0 && func_020ca3f8(&cx, &cy) != 0) {
+                            if (tb != 0 && func_020ca3f8(&w.cx, &w.cy) != 0) {
                                 if (tb & 5) {
-                                    r = func_020ca7b4((u8 *)obj + 0x7c, cx, cy, 1);
+                                    r = func_020ca7b4((u8 *)obj + 0x7c, w.cx, w.cy, 1);
                                     cnt = 0;
                                     if (r != -1) {
                                         r7 = r;
@@ -337,7 +333,7 @@ ep1:
                                         func_020a2ae8(8);
                                     }
                                 } else if (tb & 2) {
-                                    r = func_020ca7b4((u8 *)obj + 0x7c, cx, cy, 1);
+                                    r = func_020ca7b4((u8 *)obj + 0x7c, w.cx, w.cy, 1);
                                     cnt = 0;
                                     if (r == -1) {
                                         if (r8 != 0) {
@@ -441,16 +437,16 @@ fin:
                 func_ov010_02133fc8(data_ov010_021357a0->wf4);
                 func_0201f698(1);
                 func_02113fac();
-                r = func_0210cf9c(&buf36);
+                r = func_0210cf9c(&w.buf36);
                 if (r >= 0) {
-                    key[0] = 0x4c;
-                    key[1] = 0x41;
-                    key[2] = 0x4e;
-                    key[3] = 0x47;
-                    key[4] = func_0201d63c();
-                    r = func_0210d16c(0, &buf36, key, 5, r - 5);
-                    func_02006ba0(buf36);
-                    buf36 = 0;
+                    w.key[0] = 0x4c;
+                    w.key[1] = 0x41;
+                    w.key[2] = 0x4e;
+                    w.key[3] = 0x47;
+                    w.key[4] = func_0201d63c();
+                    r = func_0210d16c(0, &w.buf36, w.key, 5, r - 5);
+                    func_02006ba0(w.buf36);
+                    w.buf36 = 0;
                     if (r != 0) {
                         func_0208a55c(0x20, 0xf, 0);
                         one = 1;
@@ -499,10 +495,10 @@ fin:
                 if (func_0201e554(a, 0xcb90, 0x20, 0, 0, 1) != 0) {
                     done = 0;
                 }
-                if (func_ov010_02133e1c(a, &buf38) != 0) {
+                if (func_ov010_02133e1c(a, &w.buf38) != 0) {
                     func_0210dd04(a, 0x90ab);
                 }
-                func_0210da34(&buf38);
+                func_0210da34(&w.buf38);
                 func_0208a55c(0x21, 0xf, 0);
                 one = 1;
                 for (;;) {

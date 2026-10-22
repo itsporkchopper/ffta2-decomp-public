@@ -1,0 +1,39 @@
+#include "types.h"
+
+typedef struct {
+    u32 w0;
+} P;
+
+typedef struct {
+    u8 pad0[0x6c];
+    P *p6c;
+} Self;
+
+extern s32 func_020d0bf8(s32);
+extern s32 func_020bacb8(void);
+extern s32 func_020b98a0(s32);
+extern void func_02009650(u32, s32, s32);
+extern void func_020f154c(s32, s32);
+extern void func_020ba740(s32);
+extern void func_02091ae4(s32);
+
+s32 func_ov011_02140700(Self *self) {
+    s32 t;
+    s32 r4;
+    s32 r5;
+    r5 = 2;
+    r4 = 0x18;
+    if (func_020d0bf8(0x36) != 0) {
+        r4--;
+        r5 = 1;
+    }
+    if (func_020bacb8() >= r4) {
+        return r5;
+    }
+    t = func_020b98a0(0);
+    func_02009650(self->p6c->w0, t, 0x11c);
+    func_020f154c(t, 1);
+    func_020ba740(t);
+    func_02091ae4(1);
+    return 0;
+}

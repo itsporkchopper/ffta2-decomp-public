@@ -1,0 +1,42 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad0[0xa];
+    u16 ha;
+} Inner;
+
+typedef struct {
+    Inner *p0;
+    u8 pad4[0x58 - 4];
+    void *p58;
+} Self;
+
+typedef struct {
+    u8 pad0[0x10];
+    void *p10;
+} G;
+
+extern G data_ov011_02143ca8;
+extern s32 func_0208ac10(void);
+extern u32 func_020b4e18(void *, s32);
+extern void func_02040658(void *, void *);
+extern void func_0203e398(void *, void *);
+
+static inline BOOL fl(void *o, u32 m) {
+    return (func_020b4e18(o, 8) & m) != 0;
+}
+
+void func_ov011_021429fc(Self *self) {
+    G *g = &data_ov011_02143ca8;
+    s32 r;
+    if (self->p58 != 0) {
+        func_02040658(self->p58, (u8 *)self + 4);
+        func_0203e398(g->p10, self->p58);
+        self->p58 = 0;
+    }
+    r = func_0208ac10();
+    if (r != 0 && (u8)(r + 0xfc) > 1) return;
+    if (fl(self->p0, 0x200)) return;
+    if (!fl(self->p0, 0x2000)) return;
+    self->p0->ha &= ~0x2000;
+}

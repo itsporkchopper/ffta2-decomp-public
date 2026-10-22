@@ -1,0 +1,58 @@
+#include "types.h"
+
+typedef struct {
+    s16 h0;
+    s16 h2;
+    u32 w[32];
+} Tab;
+
+typedef struct {
+    u8 pad0[0x9e];
+    s16 h9e;
+} Rec;
+
+typedef struct {
+    u8 pad0[0x24];
+    u8 x24[0x7c - 0x24];
+    Rec *rec;
+    u8 pad80[0x200 - 0x80];
+    u16 h200;
+    u8 pad202[0x218 - 0x202];
+    Tab *tab;
+} Self;
+
+extern void func_020a2ae8(s32);
+extern u32 func_ov011_02137258(Self *, u8, u16 *, s32 *);
+extern void *func_020b1888(void *, s32);
+extern u32 func_020850f8(u16, s32, s32);
+extern void func_020b02dc(void *, u32, s32);
+extern void func_020b37c4(void *, s32, s16, s32);
+extern void func_020b3be0(void *, s32, s32, s32);
+
+void func_ov011_021378d8(Self *self) {
+    Tab *tab = self->tab;
+    u16 out = 0;
+    u32 n;
+    void *o;
+    if (tab->h2 <= 1) {
+        func_020a2ae8(0xa);
+        return;
+    }
+    if (self->h200 & 0x100) {
+        tab->h0 = tab->h0 + 1;
+        if (tab->h0 > tab->h2 - 1) {
+            tab->h0 = 0;
+        }
+    } else if (self->h200 & 0x200) {
+        tab->h0 = tab->h0 - 1;
+        if (tab->h0 < 0) {
+            tab->h0 = tab->h2 - 1;
+        }
+    }
+    n = func_ov011_02137258(self, tab->w[tab->h0], &out, 0);
+    o = func_020b1888(self->x24, 0x15);
+    func_020b02dc(o, func_020850f8(out, 0, 0), 0);
+    func_020b37c4(self->rec, self->rec->h9e, (u16)n, 0);
+    func_020b3be0(self->rec, 0, 0, 1);
+    func_020a2ae8(8);
+}

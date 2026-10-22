@@ -67,8 +67,8 @@ struct Obj {
     void *f1d0;
     u8 pad3[0x1dc - 0x1d4];
     void (*f1dc)(Obj *);
-    void (*f1e0)(Obj *);
-    s32 (*f1e4)(Obj *);
+    void (*f1e0)(Obj *, void *);
+    s32 (*f1e4)(Obj *, void *);
     u8 pad4[8];
     s32 (*f1f0)(Obj *, u32);
     u8 f1f4[4];
@@ -97,8 +97,8 @@ struct Obj {
 
 typedef struct { s32 type; s32 sub; s32 idx; } Msg;
 
-extern void func_ov011_02134744(Obj *);
-extern void func_ov011_021348c8(Obj *);
+extern void func_ov011_02134744(Obj *, void *);
+extern void func_ov011_021348c8(Obj *, void *);
 extern void func_020ca9bc(void *);
 extern void func_020caa18(void *);
 extern void *func_ov011_021345dc(Obj *);
@@ -110,7 +110,7 @@ extern void func_0211218c(void);
 extern void func_02111788(void);
 extern void func_020e0efc(u32, u32, u32);
 extern void func_020e0b90(u32);
-extern void func_ov011_021349ec(Obj *);
+extern void func_ov011_021349ec(Obj *, void *);
 extern s32 func_0201ead8(void);
 extern s32 func_0201eae8(void);
 extern s32 func_0201eac8(void);
@@ -155,10 +155,10 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
 
     switch (m->type) {
     case 1:
-        func_ov011_02134744(o);
+        func_ov011_02134744(o, m);
         break;
     case 3:
-        func_ov011_021348c8(o);
+        func_ov011_021348c8(o, m);
         o->f12 = o->f84->f11;
         break;
     case 5:
@@ -211,7 +211,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
         }
         break;
     case 6:
-        func_ov011_021349ec(o);
+        func_ov011_021349ec(o, m);
         break;
     case 12: {
         s32 a = func_0201ead8();
@@ -256,7 +256,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
         break;
     }
     case 8: {
-        s32 r = (func_02112334() != 1) ? 1 : z;
+        s32 r = (func_02112334() == 1) ? 0 : 1;
         if (o->sub != 0) {
             o->sub->f5 = r;
         }
@@ -321,12 +321,12 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
         switch (m->sub - 0x8000) {
         case 0:
             if (o->f1e0 != 0) {
-                o->f1e0(o);
+                o->f1e0(o, m);
             }
             break;
         case 1:
             if (o->f1e4 != 0) {
-                s32 r = o->f1e4(o);
+                s32 r = o->f1e4(o, m);
                 if (r == 2) {
                     o->f14 = 1;
                     *(u32 *)o->f1f4 = func_ov011_0213f1fc(o->h212, &o->f1f8, 1, z, 0);

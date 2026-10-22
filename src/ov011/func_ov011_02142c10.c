@@ -1,0 +1,35 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad0[4];
+    u8 b4[0x58 - 4];
+    void *p58;
+    u8 pad5c[0x70 - 0x5c];
+} Ent;
+
+typedef struct {
+    u8 pad0[8];
+    Ent *e8;
+    u8 pad0c[0x145 - 0xc];
+    u8 pad145[3];
+    s8 b148;
+} G;
+
+extern G data_ov011_02143ca8;
+extern void func_020406bc(void *);
+extern void func_02040640(void *, void *);
+extern void func_ov011_02142af8(void *);
+
+void func_ov011_02142c10(Ent *self) {
+    G *g = &data_ov011_02143ca8;
+    Ent *e = &g->e8[((s8 *)g)[0x145] + 1];
+    void *p = e->p58;
+    if (p == 0) return;
+    if (self->p58 != 0) return;
+    self->p58 = p;
+    func_020406bc(self->b4);
+    func_02040640(self->p58, self->b4);
+    func_ov011_02142af8(self);
+    g->b148 = 0x1f;
+    e->p58 = 0;
+}

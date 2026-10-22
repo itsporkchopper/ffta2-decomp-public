@@ -1,0 +1,149 @@
+#include "types.h"
+
+typedef struct {
+    u32 pad0[0x204 / 4];
+    u32 w204;
+    u32 w208;
+    u32 w20c;
+} Obj;
+
+typedef struct {
+    u8 pad0[0xc8];
+    u32 wc8;
+    s32 wcc;
+    u8 pad_d0[0x5ec - 0xd0];
+    u16 h5ec;
+    u16 h5ee;
+    u8 pad5f0[4];
+    u32 w5f4;
+    u32 w5f8;
+    u32 w5fc;
+    u8 pad600[0x620 - 0x600];
+    s32 pad620_0 : 1;
+    s32 f1 : 1;
+} Self;
+
+extern void func_020a0798(s32);
+extern void func_020a0670(s32);
+extern s32 func_0208ac10(void);
+extern void func_020a2ae8(s32);
+extern s32 func_ov011_0213dcd8(Self *, s32, s32, s32, s32);
+extern s32 func_0205355c(s32);
+extern void func_0205370c(s32);
+extern void func_020538e0(s32);
+extern void func_ov011_0213d3ec(Self *);
+extern s32 func_020e02d4(s32);
+extern s32 func_ov011_0213e178(Self *);
+extern void func_ov011_0213dec0(Self *);
+extern void *func_ov011_0213d390(Self *, s32);
+extern void func_ov011_02133138(void *, u16);
+extern void func_020b25c8(void *);
+extern void func_ov011_02133d0c(void *, u32, u32);
+extern void func_ov011_021345f4(Obj *);
+
+s32 func_ov011_0213e4cc(Self *self) {
+    Obj *p;
+    void *q;
+    p = 0;
+    self->wc8 = 0;
+    switch (self->h5ec) {
+    case 1:
+        self->w5f4 = -1;
+        self->w5f8 = -1;
+        self->w5fc = -1;
+        func_020a0798(4);
+        func_020a0670(0);
+        if (func_0208ac10() == 5) {
+            func_020a2ae8(0xc);
+            self->h5ee = 0x14;
+            return 0xf;
+        }
+        func_ov011_0213dcd8(self, 1, 0, 1, 1);
+        if (self->wcc != -1) {
+            if (func_0205355c(self->wcc) == 5) {
+                func_0205370c(self->wcc);
+                func_020538e0(self->wcc);
+                if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 6) {
+                    func_ov011_0213d3ec(self);
+                }
+            }
+            if (func_020e02d4(0) == 0) {
+                return 0x11;
+            }
+            return 0xb;
+        }
+        self->wcc = func_ov011_0213e178(self);
+        func_ov011_0213dec0(self);
+        func_0205370c(self->wcc);
+        func_020538e0(self->wcc);
+        return 0xb;
+    case 2:
+    case 3:
+    case 20:
+        p = func_ov011_0213d390(self, 0);
+        break;
+    case 13:
+        p = func_ov011_0213d390(self, 6);
+        break;
+    case 14:
+    case 18:
+    case 19:
+    case 22:
+        p = func_ov011_0213d390(self, 7);
+        break;
+    case 4:
+    case 5:
+        p = func_ov011_0213d390(self, 1);
+        break;
+    case 15:
+        p = func_ov011_0213d390(self, 0xb);
+        break;
+    case 16:
+        p = func_ov011_0213d390(self, 0xd);
+        break;
+    case 17:
+        p = func_ov011_0213d390(self, 0xc);
+        break;
+    case 9:
+        p = func_ov011_0213d390(self, 2);
+        break;
+    case 6:
+        p = func_ov011_0213d390(self, 5);
+        break;
+    case 8:
+    case 10:
+    case 12:
+        q = func_ov011_0213d390(self, 3);
+        if (q != 0) {
+            func_ov011_02133138(q, self->h5ec);
+            func_020b25c8(q);
+            return 0x10;
+        }
+        break;
+    case 7:
+        q = func_ov011_0213d390(self, 4);
+        if (q != 0) {
+            func_020b25c8(q);
+            return 0x10;
+        }
+        break;
+    case 21:
+        q = func_ov011_0213d390(self, 0xe);
+        if (q != 0) {
+            func_ov011_02133d0c(q, self->w5f4, self->w5f8);
+            func_020b25c8(q);
+            return 0x10;
+        }
+        break;
+    }
+    if (p != 0) {
+        { u32 z = self->w5fc; u32 y = self->w5f8; u32 x = self->w5f4;
+        p->w204 = x;
+        p->w208 = y;
+        p->w20c = z; }
+        func_ov011_021345f4(p);
+        return 0x10;
+    }
+    self->f1 = 0;
+    return 0x10;
+}

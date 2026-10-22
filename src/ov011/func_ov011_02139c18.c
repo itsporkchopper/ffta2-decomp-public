@@ -21,6 +21,7 @@ s32 func_ov011_02139c18(Obj *o, s32 idx)
     St *st = o->st;
     s32 cur = st->bank;
     Bank *b;
+    Bank *b2;
     u8 *s;
     s32 v;
     if (idx != cur) {
@@ -41,7 +42,9 @@ s32 func_ov011_02139c18(Obj *o, s32 idx)
             + (*(s16 *)(s + 0xa8) + *(s16 *)(s + 0xa2));
     }
         b->h996 = v;
-    st->banks[idx].cur = 0;
+    b2 = &st->banks[idx];
+    b2->cur = 0;
+    b2->cur = 0;
     st->bank = idx;
     return 1;
     }

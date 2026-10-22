@@ -118,6 +118,6 @@ c2:
     if (id < n) goto l2;
 done:
     b->cnt = n;
-    a.u1a = n;
+    a.u1a = b->cnt;
     func_02055ab0(&a, b);
 }

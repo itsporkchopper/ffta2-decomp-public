@@ -1,3 +1,6 @@
+#pragma opt_common_subs off
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 #include "types.h"
 
 typedef struct {
@@ -88,12 +91,15 @@ extern void func_020b4c84(void *, void *, s32, s32);
 
 s32 func_ov011_02136d0c(Self *self) {
     u8 *tab;
-    Sub *subs;
     Ent *e;
+    Sub *sub;
+    s32 i;
     u8 *o;
     s32 n;
-    s32 i;
+    s32 off;
     void *p;
+    u16 h;
+    u32 v;
     u16 r4;
     if (func_0208ac10() == 5) {
         func_020e0efc(0, 0, 0);
@@ -123,14 +129,11 @@ s32 func_ov011_02136d0c(Self *self) {
     }
     n = func_020efde8(o, e->h4, 3, tab + 0x6d0);
     e = (Ent *)(tab + 0x6ac);
-    subs = (Sub *)(tab + 0x88);
     i = 0;
     goto cond;
 body: {
-        s32 off = i * 12;
-        u16 h = *(u16 *)(tab + off + 0x6d4);
-        u32 v;
-        Sub *sub;
+        off = i * 12;
+        h = *(u16 *)(tab + off + 0x6d4);
         e->h4 = h;
         e->w0 = func_020850f8(h + 0xbb8, 0, 0);
         e->lo = *(u8 *)(tab + off + 0x6da);
@@ -149,7 +152,7 @@ body: {
         } else {
             e->mid = func_02019f48((v & 0x7f) * 100, e->lo);
         }
-        sub = subs + i;
+        sub = (Sub *)(tab + 0x88) + i;
         sub->f204 = 1;
         sub->b200 = 0;
         func_02009594(sub, 0, 0x200);
@@ -172,3 +175,7 @@ cond:
     func_020b4c84(self->rec, self->x88, 0xffff, 0);
     return 0;
 }
+
+#pragma opt_lifetimes reset
+#pragma opt_strength_reduction reset
+#pragma opt_common_subs reset
