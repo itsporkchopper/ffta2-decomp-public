@@ -71,15 +71,15 @@ extern u8 data_ov013_0213f634[];
 void func_ov013_021362c4(void *unused, u8 *m, s32 err)
 {
     P *p = data_ov013_0213f5c0.p;
-    u32 r5;
-    u32 r6;
-    u32 r7;
-    u32 r8;
-    u32 r9;
-    u8 *r11;
-    u8 *src;
-    u32 w;
+    u16 r5;
+    u16 r6;
+    u16 r7;
     u32 t;
+    u16 w;
+    u8 *src;
+    u16 r8;
+    u16 r9;
+    u8 *r11;
     if (err != 0) return;
     func_02007b44(p->f10, 0x100);
     if (p->f16 == 0) func_02007b44(p->f4, 0x800);
@@ -131,8 +131,7 @@ void func_ov013_021362c4(void *unused, u8 *m, s32 err)
                 r5 = *(u16 *)(m + 8);
                 r7 = *(u16 *)(m + 0xa);
                 w = *(u16 *)(m + 0xc);
-                r6 = 0;
-                r11 = 0;
+                r11 = (u8 *)(r6 = 0);
                 src = m + 0x10;
                 r8 = *(u16 *)(m + 0x16);
                 r9 = *(u16 *)(m + 0x18);
@@ -159,7 +158,7 @@ void func_ov013_021362c4(void *unused, u8 *m, s32 err)
                 data_ov013_0213f5c0.f90 = (r7 == 0) ? r8 : r9;
                 if (r7 != 0) r9 = r8;
                 data_ov013_0213f5c0.f92 = r9;
-                for (r6 = 0; (u16)r6 < 16; r6 = (u16)(r6 + 1)) {
+                for (r6 = 0; r6 < 16; r6++) {
                     data_ov013_0213f5c0.f56 = r6;
                     if (p->fcc[r6] != 0) {
                         data_ov013_0213f5c0.f6c = p->f10c[r6];

@@ -328,3 +328,11 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   Packed s16 pairs: `h = m[1] >> 4; l = m[0] >> 4; out = (u16)l | ((u16)h << 16)`
   avoids an ldm merge. NopClearFifo-style repeated `stm` to one address is
   SDK inline asm (label it asm).
+- A dead-looking `ldr r1,=X; add r1,#0x3000; ldr [r1,#0xff8]` on
+  data_027e0000 matches as `((u32 *)data_027e0000)[0xffe]` under
+  `opt_propagation off`. A 12-byte-stride table the ROM reaches through
+  separate symbols needs three extern arrays. IE/IF accessors return the
+  previous value; a dead `ldrh` is a bare `*ime;` on a vu16 pointer.
+- A pool load of a bare constant with no relocation (0x400,
+  SDK_IRQ_STACKSIZE) needs an absolute linker symbol; open
+  (func_020067c4, func_020067f8).

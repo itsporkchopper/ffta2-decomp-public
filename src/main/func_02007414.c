@@ -30,10 +30,10 @@ u32 func_02007414(T *t, u32 prio)
         return 0;
     }
     if (c->prio != prio) {
-        if (prev != 0) {
-            prev->next = t->next;
-        } else {
+        if (prev == 0) {
             data_0211e9a4.head = t->next;
+        } else {
+            prev->next = t->next;
         }
         t->prio = prio;
         func_02006d7c(t);

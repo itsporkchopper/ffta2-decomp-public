@@ -1,0 +1,49 @@
+#include "types.h"
+
+typedef struct { s32 f0; s32 chan; } G;
+
+extern G data_0211b980;
+extern u16 data_0211e8e0[];
+extern void func_02003630(void);
+extern s32 func_02006b38(void);
+extern void func_02008e98(void);
+extern void func_02008ec4(s32, u32, u32, u32);
+extern void func_02009414(u32, u32, u32);
+
+void func_0200334c(void)
+{
+    s32 r;
+
+    *(volatile u16 *)0x04000304 |= 0x8000;
+    *(volatile u16 *)0x04000304 = (*(volatile u16 *)0x04000304 & 0xfffffdf1) | 0xe | 0x200;
+    *(volatile u16 *)0x04000304 |= 1;
+    func_02003630();
+    if (data_0211e8e0[1] == 0) {
+        do {
+            r = func_02006b38();
+            if (r == -3) {
+                func_02008e98();
+            }
+            data_0211e8e0[1] = r;
+        } while (data_0211e8e0[1] == 0);
+    }
+    *(volatile u16 *)0x04000004 = 0;
+    *(volatile u32 *)0x04000000 = 0;
+    if (data_0211b980.chan != -1) {
+        func_02008ec4(data_0211b980.chan, 0x04000008, 0, 0x60);
+        *(volatile u16 *)0x0400006c = 0;
+        func_02008ec4(data_0211b980.chan, 0x04001000, 0, 0x70);
+    } else {
+        func_02009414(0, 0x04000008, 0x60);
+        *(volatile u16 *)0x0400006c = 0;
+        func_02009414(0, 0x04001000, 0x70);
+    }
+    *(volatile u16 *)0x04000020 = 0x100;
+    *(volatile u16 *)0x04000026 = 0x100;
+    *(volatile u16 *)0x04000030 = 0x100;
+    *(volatile u16 *)0x04000036 = 0x100;
+    *(volatile u16 *)0x04001020 = 0x100;
+    *(volatile u16 *)0x04001026 = 0x100;
+    *(volatile u16 *)0x04001030 = 0x100;
+    *(volatile u16 *)0x04001036 = 0x100;
+}

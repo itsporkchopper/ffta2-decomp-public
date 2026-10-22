@@ -12,6 +12,7 @@ extern u16 data_ov013_0213e578;
 
 s32 func_ov013_021359d4(void)
 {
+    s32 r;
     data_ov013_0213e580.a = 0;
     data_ov013_0213e560 = 0;
     data_ov013_0213e564 = 0;
@@ -19,6 +20,6 @@ s32 func_ov013_021359d4(void)
     data_ov013_0213e578 = 1;
     data_ov013_0213e574 = 0;
     data_ov013_0213e580.b = 0;
-    if (func_ov013_02135a60() == 0) return 0;
-    return 1;
+    r = func_ov013_02135a60();
+    return r != 0 ? 1 : 0;
 }

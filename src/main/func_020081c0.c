@@ -1,0 +1,47 @@
+#include "types.h"
+
+typedef struct B { struct B *p; struct B *n; u32 size; } B;
+typedef struct { s32 size; B *free; B *used; } H;
+typedef struct { s32 def; s32 count; u32 lo; u32 hi; H *heaps; } A;
+
+extern A *data_0211ec28[];
+
+extern u32 func_02008b2c(void);
+extern void func_02008b40(u32);
+
+#pragma opt_propagation off
+s32 func_020081c0(u32 idx, u32 lo, u32 hi)
+{
+    u32 s;
+    A *a;
+    H *h;
+    s32 i;
+    s32 n;
+
+    s = func_02008b2c();
+    a = data_0211ec28[idx];
+    lo = (lo + 0x1f) & ~0x1f;
+    n = a->count;
+    hi = hi & ~0x1f;
+    i = 0;
+    if (n > 0) {
+        h = a->heaps;
+        do {
+            if (h->size < 0) {
+                B *b = (B *)lo;
+                h->size = hi - lo;
+                b->p = 0;
+                b->n = 0;
+                b->size = h->size;
+                h->free = b;
+                h->used = 0;
+                func_02008b40(s);
+                return i;
+            }
+            i++;
+            h++;
+        } while (i < n);
+    }
+    func_02008b40(s);
+    return -1;
+}
