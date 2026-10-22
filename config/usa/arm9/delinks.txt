@@ -2099,3 +2099,35 @@ src/main/func_02014234.c:
 src/main/func_02014270.c:
     complete
     .text       start:0x02014270 end:0x020142dc
+
+src/main/func_0200c09c.c:
+    complete
+    .text       start:0x0200c09c end:0x0200c120
+
+src/main/func_0200c8a0.c:
+    complete
+    .text       start:0x0200c8a0 end:0x0200c998
+
+src/main/FS_LoadOverlayInfo.c:
+    complete
+    .text       start:0x0200c998 end:0x0200ca94
+
+src/main/func_0200ebdc.c:
+    complete
+    .text       start:0x0200ebdc end:0x0200f12c
+
+src/main/func_0200e044.c:
+    complete
+    .text       start:0x0200e044 end:0x0200e084
+
+src/main/func_0200e08c.c:
+    complete
+    .text       start:0x0200e08c end:0x0200e0cc
+
+src/main/func_0200dbfc.c:
+    complete
+    .text       start:0x0200dbfc end:0x0200dc90
+
+src/main/func_02010458.c:
+    complete
+    .text       start:0x02010458 end:0x0201048c

@@ -43,9 +43,9 @@ BOOL FS_LoadOverlayInfo(F *f, u32 flag, u32 n)
         g = &data_0212096c;
     }
     base = g->f0;
-    off = n << 5;
     if (base != 0) {
-        if (g->f4 <= off) {
+        off = n << 5;
+        if (off >= g->f4) {
             return 0;
         }
         func_02009650(base + off, f, 0x20);

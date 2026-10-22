@@ -19,7 +19,7 @@ void func_0200f918(G *g) {
     u32 limit;
     u32 carg;
     u32 arg;
-    u32 n;
+    s32 n;
     u8 *buf;
     void (*cb)(u32);
     u32 cmd;

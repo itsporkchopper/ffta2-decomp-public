@@ -382,3 +382,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `((volatile T *)o)->flags` inside a static inline BOOL helper stops mwcc
   hoisting or forwarding a flag load (fixed four main functions). A 12-byte
   struct copy gives ldm/stm, an 8-byte one gives two ldr/str.
+- `typedef struct { u16 a, b; } Pt; *(Pt *)out = *(Pt *)in;` reproduces
+  ldrh/ldrh/strh/strh pair copies. `static inline BOOL f(void) { return call() >= 0; }`
+  gives `movge #1; movlt #0; cmp`. A tick-wait comparing saved vs fresh:
+  `do { n = tick; } while (saved == n);`.

@@ -9,8 +9,7 @@ void func_02010100(S *a) {
     u32 *buf;
     u32 v, m;
     u32 s, i, n;
-top:
-    {
+    for (;;) {
         v = g->f1c;
         m = v & -0x200;
         if (m != v || ((buf = (u32 *)g->f20, (u32)buf & 3) != 0) || g->f24 < 0x200) {
@@ -32,12 +31,12 @@ top:
                 }
             }
         } while (s & 0x80000000);
-        if (buf != (u32 *)g->f20) goto other;
-        data_02120b20.f1c += 0x200;
-        data_02120b20.f20 += 0x200;
-        if ((data_02120b20.f24 -= 0x200) == 0) return;
-        goto top;
+        if (buf == (u32 *)g->f20) {
+            data_02120b20.f1c += 0x200;
+            data_02120b20.f20 += 0x200;
+            if ((data_02120b20.f24 -= 0x200) == 0) return;
+        } else {
+            if (func_0200fd64(a) == 0) return;
+        }
     }
-other:
-    if (func_0200fd64(a) != 0) goto top;
 }

@@ -6,19 +6,20 @@ typedef struct Out {
     u8 *start;
 } Out;
 
-extern void func_020113c0(Out *o, s32 c);
-extern void func_020113f0(Out *o, s32 c, s32 n);
+extern void func_020113c0(Out *o, s8 c);
+extern void func_020113f0(Out *o, s8 c, s32 n);
 extern void func_02011444(Out *o, const char *s, s32 n);
 extern u64 func_02019cf4(u64 a, u64 b);
 
 s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
 {
     u32 left;
-    u8 dig[24];
+    s8 dig[24];
     Out o;
-    u8 pre[2];
+    s8 pre[2];
     const char *pct;
     s32 c;
+    s8 ch;
     u32 flags;
     s32 width;
     s32 prec;
@@ -32,19 +33,19 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
     o.start = buf;
     o.p = buf;
     while (*fmt != 0) {
-        c = *fmt;
-        if ((u32)(((u8)c ^ 0x20) - 0xa1) < 0x3c) {
-            func_020113c0(&o, c);
-            c = *++fmt;
-            if (c != 0) {
+        ch = *fmt;
+        if ((u32)(((u8)ch ^ 0x20) - 0xa1) < 0x3c) {
+            func_020113c0(&o, ch);
+            ch = *++fmt;
+            if (ch != 0) {
                 fmt++;
-                func_020113c0(&o, c);
+                func_020113c0(&o, ch);
             }
             continue;
         }
-        if (c != '%') {
+        if (ch != '%') {
             fmt++;
-            func_020113c0(&o, c);
+            func_020113c0(&o, ch);
             continue;
         }
         flags = 0;
@@ -56,15 +57,15 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
         for (;;) {
             c = *++fmt;
             switch (c) {
-            case ' ':
-                flags |= 1;
-                continue;
             case '+':
                 if (fmt[-1] == ' ') {
                     flags |= 2;
                     continue;
                 }
                 break;
+            case ' ':
+                flags |= 1;
+                continue;
             case '-':
                 flags |= 8;
                 continue;
@@ -143,10 +144,7 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
             prec = 8;
             goto hex;
         case 'x':
-        hex:
-            flags |= 0x1000;
-            radix = 16;
-            goto number;
+            goto hex;
         case 'd':
         case 'i':
             goto number;
@@ -187,10 +185,11 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
                 if (flags & 0x40) {
                     *(s16 *)*(void **)((ap += 4) - 4) = cnt;
                 } else {
-                    s32 *q = *(s32 **)((ap += 4) - 4);
+                    ap += 4;
                     if (!(flags & 0x80)) {
-                        *q = cnt;
+                        **(s32 **)(ap - 4) = cnt;
                     } else {
+                        s32 *q = *(s32 **)(ap - 4);
                         q[0] = cnt;
                         q[1] = cnt >> 31;
                     }
@@ -211,6 +210,9 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
             func_02011444(&o, pct, fmt - pct);
             continue;
         }
+    hex:
+        flags |= 0x1000;
+        radix = 16;
     number:
         if (flags & 8) flags &= ~0x10;
         if (prec >= 0) {
@@ -252,9 +254,9 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
             } else {
                 sv = *(s64 *)((ap += 8) - 8);
             }
-            if (sv < 0) {
+            if ((sv & 0x8000000000000000LL) != 0) {
                 pre[0] = '-';
-                sv = -sv;
+                sv = ~sv + 1;
                 c = 1;
             } else if (!(sv == 0 && prec == 0)) {
                 if (flags & 2) {
@@ -268,15 +270,17 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
             v = sv;
         }
         n = 0;
-        if (radix == 8) {
+        switch (radix) {
+        case 8:
             if (v != 0) {
                 do {
-                    dig[n++] = (v & 7) + '0';
+                    dig[n++] = (u32)(v & 7) + '0';
                     v >>= 3;
                 } while (v != 0);
             }
-        } else if (radix == 10) {
-            if ((v >> 32) == 0) {
+            break;
+        case 10:
+            if ((v & 0xffffffff00000000ULL) == 0) {
                 u32 lo = (u32)v;
                 if (lo != 0) {
                     do {
@@ -292,14 +296,16 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
                     v = q;
                 } while (v != 0);
             }
-        } else if (radix == 16) {
+            break;
+        case 16:
             if (v != 0) {
                 do {
-                    u32 d = (u32)v & 0xf;
+                    u32 d = (u32)(v & 0xf);
                     v >>= 4;
                     dig[n++] = d < 10 ? d + '0' : d + letter;
                 } while (v != 0);
             }
+            break;
         }
         if (c > 0 && pre[0] == '0') {
             dig[n++] = '0';
@@ -329,7 +335,7 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
     if (o.n != 0) {
         *o.p = 0;
     } else if (max != 0) {
-        o.start[max - 1] = 0;
+        (o.start + max)[-1] = 0;
     }
     return (s32)(o.p - o.start);
 }

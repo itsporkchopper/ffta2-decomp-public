@@ -26,9 +26,9 @@ BOOL func_0200c8a0(F *f, u32 flag, u32 n, u32 c, u32 e1, u32 e2, u32 e3, u32 e4)
 {
     B b;
     S s;
+    u32 off;
     E *r6;
     u32 r7;
-    u32 off;
 
     if (flag == 0) {
         r7 = e2;
@@ -37,11 +37,12 @@ BOOL func_0200c8a0(F *f, u32 flag, u32 n, u32 c, u32 e1, u32 e2, u32 e3, u32 e4)
         r7 = e4;
         r6 = (E *)e3;
     }
-    if (r7 <= n << 5) {
+    off = n << 5;
+    if (off >= r7) {
         return 0;
     }
     func_0200c148(&b);
-    if (!func_0200c370(&b, c, (u32)&r6[n], (u32)r6 + r7, -1)) {
+    if (!func_0200c370(&b, c, (u32)r6 + off, (u32)r6 + r7, -1)) {
         return 0;
     }
     if (func_0200c56c(&b, f, 0x20) != 0x20) {
