@@ -312,3 +312,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - A hoisted `mov rN,#1` before a shift-test needs `u32 one = 1;` with
   `#pragma opt_propagation off`. Paired 2D-indexed buffer accesses need
   `#pragma opt_common_subs off` to stop a `b+(h<<9)` pointer CSE.
+- mwcc stack-array order: arrays of at most 64 bytes first (lowest
+  addresses, last-declared lowest), then arrays over 64 bytes; declaration
+  order alone cannot put a big buffer below small ones.
+- `pkill -f '[p]attern'` avoids killing your own shell when the pattern
+  appears in the command line.
