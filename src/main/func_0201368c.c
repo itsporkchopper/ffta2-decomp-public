@@ -36,7 +36,6 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
     char *buff_ptr;
     s32 long_num;
     s32 num_chars;
-    long double ldn;
     char buff[512];
     Fmt format;
     char fill_char = ' ';
@@ -137,6 +136,7 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
         case 'F':
         case 'g':
         case 'G': {
+            long double ldn;
             if (format.len == 9) {
                 ldn = *(long double *)((arg += 8) - 8);
             } else {
@@ -151,6 +151,7 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
         }
         case 'a':
         case 'A': {
+            long double ldn;
             if (format.len == 9) {
                 ldn = *(long double *)((arg += 8) - 8);
             } else {
@@ -236,13 +237,13 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
             break;
         default:
         conversion_error:
-            num_chars = func_02013fbc(curr_format);
-            if (num_chars != 0) {
-                if (!cb(ctx, curr_format, num_chars)) {
+            n = func_02013fbc(curr_format);
+            if (n != 0) {
+                if (!cb(ctx, curr_format, n)) {
                     return -1;
                 }
             }
-            return chars_written + num_chars;
+            return chars_written + n;
 
         }
 

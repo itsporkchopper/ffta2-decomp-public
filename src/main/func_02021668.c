@@ -1,0 +1,116 @@
+#include "types.h"
+
+typedef struct {
+    u8 b0;
+    u8 b1;
+    u8 pad2[2];
+    u32 w4;
+    u8 pad8[0x1b4 - 8];
+    u32 w1b4;
+    u32 w1b8;
+    u32 w1bc;
+    u8 pad1c0[4];
+    u8 b1c4;
+    u8 b1c5;
+    u8 b1c6;
+    u8 b1c7;
+    u8 pad1c8[8];
+    u32 w1d0;
+    u8 pad1d4[0x1ec - 0x1d4];
+    u8 flag : 1;
+    u8 pad1ec : 7;
+    u8 pad1ed[0x22c - 0x1ed];
+} X;
+
+typedef struct {
+    u32 f0;
+    u32 f4;
+    X *f8;
+    u8 fc;
+} P;
+
+typedef struct {
+    u8 b0;
+    u8 pad1;
+    u16 pad2;
+    u16 h4;
+    u8 pad6[0x24c - 6];
+} B;
+
+extern struct {
+    u8 e[0x200];
+    s32 n;
+} data_02127d0c;
+
+extern void func_020304b8(u32);
+extern void func_020304c8(void);
+extern void func_02009594(void *, u32, u32);
+extern void func_02009650(void *, void *, u32);
+extern u32 func_0202782c(void *);
+extern X *func_020279c0(void *);
+extern void func_020276fc(void *);
+extern P *func_02021824(u32);
+
+u32 func_02021668(u8 a, void *src, u32 size, u8 d)
+{
+    X *x;
+    P *p;
+    u32 r7;
+    X x2;
+    B b;
+
+    func_020304b8(6);
+    func_02009594(&x2, 0, 0x22c);
+    x2.b0 = 2;
+    x2.b1 = 1;
+    data_02127d0c.n = data_02127d0c.n + 1;
+    x2.w4 = (data_02127d0c.n & 0x0fffffff) | 0x20000000;
+    b.b0 = 2;
+    for (;;) {
+        b.h4 = 0;
+        r7 = func_0202782c(&b);
+        if (r7 != 0) break;
+        d = 0;
+    }
+    x = func_020279c0(&x2);
+    if (x == 0) goto fail;
+    p = func_02021824(d);
+    if (p == 0) {
+        func_020276fc(x);
+        goto fail;
+    }
+    p->f8 = x;
+    p->f0 = x2.w4;
+    p->f4 = 0;
+    p->fc = d;
+    *(u8 *)((u8 *)x + 8) = a;
+    if (src == 0) {
+        *(u8 *)((u8 *)x + 0x10) = a;
+        size = 1;
+    } else {
+        func_02009650(src, (u8 *)x + 0x10, size);
+    }
+    *(u8 *)((u8 *)x + 0x1ef) = size;
+    x->w1b4 = 0x1000;
+    x->w1b8 = 0x1000;
+    x->w1bc = 0x1000;
+    x->b1c4 = 0x1f;
+    x->b1c5 = 0x1f;
+    x->b1c6 = 0x1f;
+    x->b1c7 = 0x1f;
+    x->w1d0 = r7;
+    *(u8 *)((u8 *)x + 0x1ed) = 2;
+    *(u8 *)((u8 *)x + 0x1ee) = 1;
+    x->flag = 1;
+    *(u16 *)((u8 *)x + 0x1f2) |= 0x100;
+    *(u8 *)((u8 *)x + 0x1f0) = d;
+    *(u32 *)((u8 *)x + 0x204) = 0;
+    *(u32 *)((u8 *)x + 0x208) = 0;
+    *(u32 *)((u8 *)x + 0x214) = 0;
+    *(u32 *)((u8 *)x + 0x218) = 0;
+    func_020304c8();
+    return p->f0;
+fail:
+    func_020304c8();
+    return 0;
+}

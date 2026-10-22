@@ -37,8 +37,7 @@ done:
     j = 0;
     goto cond2;
 body2:
-    data_02127d0c.e[j] = data_02127d0c.e[j + 1];
-    j++;
+    data_02127d0c.e[j++] = data_02127d0c.e[j];
 cond2:
     if (j < 31) goto body2;
     return &data_02127efc;
