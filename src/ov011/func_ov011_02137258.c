@@ -124,7 +124,7 @@ body: {
         e->b17 = src->f4;
         e->b18 = src->f5;
         if (r != 0) {
-            u32 v = *r;
+            s32 v = *r;
             if (v & 0x80) {
                 e->b16 = 1;
                 e->mid = 100;
@@ -146,17 +146,21 @@ cond:
         if (id != 0) {
             ((Ent *)(tab + 0x84))->b17 = 0;
             if (out2 != 0) {
-                *out2 = 0;
-                i = 0;
-                while (i < n) {
-                    if (id == ((Ent *)(tab + 0x84))[i + 1].h4) {
-                        *out2 = i + 1;
-                        break;
-                    }
-                    i++;
+                s32 j;
+                *out2 = i = 0;
+                goto c2;
+            b2:
+                j = i + 1;
+                if (id == ((Ent *)(tab + 0x84))[j].h4) {
+                    *out2 = j;
+                    goto end;
                 }
+                i = j;
+            c2:
+                if (i < n) goto b2;
             }
         }
+    end:
         n++;
     }
     return n;

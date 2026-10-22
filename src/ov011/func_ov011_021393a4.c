@@ -54,10 +54,12 @@ extern void func_021115c8(u32);
 extern void func_ov011_02139310(Self *, u32);
 extern void func_ov011_02138ecc(Self *);
 
+#pragma opt_lifetimes off
 s32 func_ov011_021393a4(Self *self, Msg *m) {
-    Ent *e;
     u32 v;
-    s32 i, k;
+    Ent *e;
+    s32 i;
+    s32 k;
     u16 *p;
     func_ov011_021345dc(self);
     v = 0;

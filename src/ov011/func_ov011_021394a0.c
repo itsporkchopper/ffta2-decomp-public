@@ -1,0 +1,86 @@
+#include "types.h"
+
+typedef struct {
+    u16 *p;
+    u32 w4;
+    u32 w8;
+    u32 f0 : 1;
+} Item;
+
+typedef struct {
+    Item item[0x90];
+    u8 idx[0x90];
+    s16 cnt;
+    s16 h992;
+    s16 h994;
+    s16 h996;
+} Ent;
+
+typedef struct {
+    s8 cur;
+    s8 n;
+    u8 b2;
+    u8 b3;
+    u16 h4;
+    s16 h6;
+    Ent e[8];
+} Tab;
+
+typedef struct {
+    u8 pad0[0x44];
+    u16 h44[5];
+} Obj;
+
+typedef struct {
+    u8 pad0[0x218];
+    Tab *tab;
+    s32 pad21c_lo : 17;
+    s32 f17 : 1;
+} Self;
+
+typedef struct {
+    u32 w0;
+    u32 w4;
+    s32 w8;
+} Msg;
+
+extern Obj *func_ov011_021345dc(Self *);
+extern void func_020f1850(void *, u32, u32, s32);
+extern u32 func_020efae0(void *, void *, u32, u32 *);
+extern void func_020f19b0(void *, u32, u32, s32);
+extern void func_02112360(void);
+extern void func_020a2b54(s32);
+extern void func_ov011_02134638(Self *);
+
+void func_ov011_021394a0(Self *self, Msg *m) {
+    Tab *t = self->tab;
+    Ent *e = &t->e[t->cur];
+    u8 ix = e->idx[m->w8];
+    Item *it = &e->item[ix];
+    Obj *o = func_ov011_021345dc(self);
+    u32 w;
+    u32 flag;
+    s32 i;
+    func_020f1850(o, t->b2, *e->item[ix].p, 1);
+    w = func_020efae0(o, e->item[ix].p, t->b2, &flag);
+    if ((w & 0x20) && flag != 0) {
+        i = 0;
+        goto cond;
+body:
+        if (*it->p == o->h44[i]) {
+            func_020f1850(o, (u8)i, *it->p, 1);
+            goto done;
+        }
+        i++;
+cond:
+        if (i < 5) goto body;
+    }
+done:
+    func_020f19b0(o, t->b2, *it->p, 1);
+    it->w8 = w;
+    it->f0 = flag;
+    func_02112360();
+    func_020a2b54(0);
+    self->f17 = 0;
+    func_ov011_02134638(self);
+}
