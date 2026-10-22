@@ -3,6 +3,8 @@
 #define HI(x) (*(1 + (s32 *)&(x)))
 #define LO(x) (*(s32 *)&(x))
 
+extern double _dmul(double, double);
+
 double func_02016cf4(double x, s32 *eptr)
 {
     s32 hx, ix, lx;
@@ -15,7 +17,7 @@ double func_02016cf4(double x, s32 *eptr)
         return x;
     }
     if (ix < 0x00100000) {
-        x *= 18014398509481984.0;
+        x = _dmul(x, 18014398509481984.0);
         hx = HI(x);
         ix = hx & 0x7fffffff;
         *eptr = -54;

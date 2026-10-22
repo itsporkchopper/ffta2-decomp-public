@@ -41,9 +41,12 @@ BOOL func_0201add4(L2 *l, Range *r)
         }
         break;
     }
-    if (prev != 0 && prev->size + ((u32)prev + 0x10) == r->start) {
-        cur.start = (u32)prev;
-        prev = func_0201a9f8(l, prev);
+    if (prev != 0) {
+        u32 pe = prev->size + ((u32)prev + 0x10);
+        if (pe == r->start) {
+            cur.start = (u32)prev;
+            prev = func_0201a9f8(l, prev);
+        }
     }
     if (cur.end - cur.start < 0x10) {
         return 0;

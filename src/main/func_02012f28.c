@@ -43,18 +43,15 @@ extern const char data_0211bd20[4];
 extern void func_02017918(Form *form, double x, Dec *dec);
 extern void func_02012e04(Dec *dec, s32 new_length);
 
-static inline int ISUPPER(int c)
-{
-    return (c < 0 || c >= 128) ? 0 : (data_02119474[c] & 0x200);
-}
+#define ISUPPER(c) (((c) < 0 || (c) >= 128) ? 0 : (data_02119474[c] & 0x200))
 
 char *func_02012f28(double x, char *buff, Fmt f)
 {
     Dec dec;
-    s32 prec;
-    u8 conv;
-    u8 alt;
     u8 sgn;
+    u8 alt;
+    s32 conv;
+    s32 prec;
     const B5 *sB5;
     const B4 *sB4;
     Form form;
@@ -70,10 +67,10 @@ char *func_02012f28(double x, char *buff, Fmt f)
     s32 i1;
     s32 digits;
 
-    sgn = f.sign;
-    alt = f.alt;
-    conv = f.conv;
     prec = f.prec;
+    conv = f.conv;
+    alt = f.alt;
+    sgn = f.sign;
     if (prec > 509) {
         return 0;
     }

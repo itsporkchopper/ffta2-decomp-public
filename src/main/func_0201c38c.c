@@ -10,17 +10,17 @@ s32 func_0201c38c(u32 idx, u8 *buf, s32 count, u32 off)
 {
     s32 total;
     s32 lim;
-    s32 chunk;
     H *h;
     E *e;
+    s32 chunk;
     T *t;
     s32 n;
     h = data_02124d70;
     t = h->f84;
     if (idx >= t->n) return -1;
+    e = &t->e[idx];
     lim = h->f90;
     if (lim == 0) lim = count;
-    e = &t->e[idx];
     total = 0;
     if (count > 0) {
         do {

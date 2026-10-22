@@ -1,0 +1,14 @@
+#include "types.h"
+
+extern s32 data_02125fd0;
+extern u32 data_02125fd4;
+extern void func_0201f648(void);
+
+void func_0201e21c(s32 n)
+{
+    do {
+        data_02125fd4 = 1;
+        func_0201f648();
+    } while (n > data_02125fd0);
+    data_02125fd0 = 0;
+}

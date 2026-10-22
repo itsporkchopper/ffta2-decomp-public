@@ -417,3 +417,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   into two statements when operand order is off. An integrator can find
   a runtime name's address from `check` output ("X is not a symbol" plus
   the original `bl` target on that line).
+- A local `G *g = &data_X;` placed before an early-return check reproduces
+  the ROM's pool load order. Moving a local's assignment point (not its
+  declaration) fixed a swap declaration permutations could not.

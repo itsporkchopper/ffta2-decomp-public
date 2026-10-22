@@ -44,7 +44,7 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
     char *curr_format;
 
     if (*format_ptr == 0) {
-        return chars_written;
+        goto done;
     }
     do {
         curr_format = func_02014234(format_ptr, '%');
@@ -280,5 +280,6 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
         }
         chars_written += n;
     } while (*format_ptr != 0);
+done:
     return chars_written;
 }
