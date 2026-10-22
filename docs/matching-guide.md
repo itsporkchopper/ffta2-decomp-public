@@ -306,3 +306,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   helper wrapping the call and the mask test, not a local flag.
 - Store-scheduling diffs around a local struct init: a scripted random
   shuffle (with duplicated stores allowed) found matches manual tries missed.
+- A dead `mov r3,rX` right before a call is a hidden 4th arg. Re-reading a
+  byte after a store through another char array needs a volatile cast to
+  stop CSE.

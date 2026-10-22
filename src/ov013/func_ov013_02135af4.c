@@ -33,9 +33,11 @@ s32 func_ov013_02135af4(u32 a, u16 b, u16 c)
     data_ov013_0213e580.f12 = 0;
     data_ov013_0213e580.fe = 1;
     data_ov013_0213e580.f14 = (a == 2) ? 1 : 0;
-    if (a == 0 || a == 2 || a == 4) {
-        func_ov013_02134a38();
-    } else {
-        return 0;
+    switch (a) {
+    case 0:
+    case 2:
+    case 4:
+        return func_ov013_02134a38();
     }
+    return 0;
 }

@@ -16,7 +16,10 @@ s32 func_ov013_02135bac(u32 a, void *b)
     data_ov013_0213e564 = 0x20;
     data_ov013_0213e57c = a;
     func_ov013_02134a04(3);
-    if (a == 1 || a == 3 || a == 5) {
+    switch (a) {
+    case 1:
+    case 3:
+    case 5:
         func_02009650(b, data_ov013_0213e4a0, 0xc0);
         func_02007b7c(data_ov013_0213e4a0, 0xc0);
         func_02007ba0();

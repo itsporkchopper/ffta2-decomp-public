@@ -37,9 +37,9 @@ void main(void) {
     func_0201d990();
     func_0201f3a8();
     func_0201d968();
-    p = &data_02126000;
     z = 0;
     one = 1;
+    p = &data_02126000;
     for (;;) {
         func_02004d64();
         func_0201e8a8();
