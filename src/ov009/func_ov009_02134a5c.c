@@ -42,6 +42,7 @@ void func_ov009_02134a5c(C *self, s32 *out)
 {
     u8 *buf;
     E *e;
+    G *g;
     s32 a;
     s32 b;
     s32 i;
@@ -51,9 +52,12 @@ void func_ov009_02134a5c(C *self, s32 *out)
     buf = (u8 *)data_ov009_02134e6c + 0x34;
     *out = i = 0;
     zero = 0;
-    for (i = 0; i < 3; i++) {
-        data_ov009_02134e6c->ent[i].flag = zero;
-    }
+    goto c1;
+b1:
+    data_ov009_02134e6c->ent[i].flag = zero;
+    i++;
+c1:
+    if (i < 3) goto b1;
     if (func_0210d52c(self, buf, data_ov009_02134e62) == 1) {
         data_ov009_02134e6c->w20 = 0;
         data_ov009_02134e6c->w1c = 1;
@@ -72,21 +76,23 @@ void func_ov009_02134a5c(C *self, s32 *out)
     }
     a = func_0210d674(e, 0);
     b = func_0210d674(e, 1);
+    g = data_ov009_02134e6c;
     if (a < 0) {
-        data_ov009_02134e6c->ent[0].flag = 0;
-        func_02009594(&data_ov009_02134e6c->ent[0].d, 0, 0x24);
+        g->ent[0].flag = 0;
+        func_02009594(&g->ent[0].d, 0, 0x24);
     } else {
-        data_ov009_02134e6c->ent[0].flag = 1;
-        data_ov009_02134e6c->ent[0].d = e->s[a].d;
-        ((u8 *)data_ov009_02134e6c)[0x201] = 0;
+        g->ent[0].flag = 1;
+        g->ent[0].d = e->s[a].d;
+        ((u8 *)g)[0x201] = 0;
     }
+    g = data_ov009_02134e6c;
     if (b < 0) {
-        data_ov009_02134e6c->ent[1].flag = 0;
-        func_02009594(&data_ov009_02134e6c->ent[1].d, 0, 0x24);
+        g->ent[1].flag = 0;
+        func_02009594(&g->ent[1].d, 0, 0x24);
     } else {
-        data_ov009_02134e6c->ent[1].flag = 1;
-        data_ov009_02134e6c->ent[1].d = e->s[b].d;
-        ((u8 *)data_ov009_02134e6c)[0x229] = 0;
+        g->ent[1].flag = 1;
+        g->ent[1].d = e->s[b].d;
+        ((u8 *)g)[0x229] = 0;
     }
     if (func_0210cee4() < 0) {
         s32 v = e->b0a;

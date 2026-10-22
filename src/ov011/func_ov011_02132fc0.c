@@ -1,0 +1,65 @@
+#include "types.h"
+
+extern u8 data_ov011_02143c40[];
+extern void *func_020a370c(void *);
+extern u8 *func_020a38e8(void *, s32);
+extern void func_0208fac0(void *, void *);
+extern void func_020b278c(void *, s32, s32, s32, s32);
+extern void func_020b25c8(void *);
+extern s32 func_020b4e18(void *, s32);
+extern void func_020a4698(void *, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_020b27f8(void *, s32);
+
+static inline s32 chk(void *o) {
+    return (func_020b4e18(o, 8) & 0x200) != 0;
+}
+
+#pragma opt_strength_reduction off
+s32 func_ov011_02132fc0(u8 *self, u32 *msg) {
+    switch (msg[0]) {
+    case 1: {
+        u8 *p;
+        s32 v;
+        *(u32 *)(self + 0x7c) = *(u32 *)msg[1];
+        *(void **)(self + 0x80) = func_020a370c(data_ov011_02143c40);
+        p = func_020a38e8(*(void **)(self + 0x80), 0x24);
+        if (p != 0) {
+            v = *(u16 *)(p + 4);
+        } else {
+            v = 0;
+        }
+        *(s16 *)(self + 0x88) = v >> 1;
+        func_0208fac0(self + 0x84, self + 0x86);
+        func_020b278c(self, 0, 0, 0x100, 0xc0);
+        func_020b25c8(self);
+        break;
+    }
+    case 8:
+        func_0208fac0(self + 0x84, self + 0x86);
+        break;
+    case 0xb: {
+        u8 *obj = *(u8 **)(self + 0x7c);
+        u8 *e;
+        s32 i;
+        i = 0;
+        goto cond;
+        for (;;) {
+            e = ((u8 **)(obj + 8))[i];
+            if (chk(*(void **)e)) {
+                func_020a4698(*(void **)(self + 0x80), 0x24, 6,
+                    (s16)(*(s16 *)(e + 0x24) - *(s16 *)(self + 0x84) - *(s16 *)(self + 0x88)),
+                    (s16)(*(s16 *)(e + 0x26) - *(s16 *)(self + 0x86) - 0x20),
+                    0xa000 - *(s16 *)(e + 0x28) * 10, 0, 0);
+            }
+            i++;
+cond:
+            if (i < *(s8 *)(obj + 0x608)) continue;
+            break;
+        }
+        break;
+    }
+    default:
+        return func_020b27f8(self, 0);
+    }
+    return 0;
+}

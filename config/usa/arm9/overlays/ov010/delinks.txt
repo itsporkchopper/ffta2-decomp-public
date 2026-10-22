@@ -35,3 +35,11 @@ src/ov010/func_ov010_02133f08.c:
 src/ov010/func_ov010_021336d8.c:
     complete
     .text       start:0x021336d8 end:0x0213395c
+
+src/ov010/func_ov010_02134a18.c:
+    complete
+    .text       start:0x02134a18 end:0x02134a4c
+
+src/ov010/func_ov010_02134954.c:
+    complete
+    .text       start:0x02134954 end:0x02134a18

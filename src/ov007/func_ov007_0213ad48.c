@@ -14,7 +14,9 @@ typedef struct {
 typedef struct {
     u8 pad[0x87];
     u8 f87;
-    u8 pad2[0x1d6 - 0x88];
+    u8 pad88[0x90 - 0x88];
+    u32 p90;
+    u8 pad2[0x1d6 - 0x94];
     u8 f1d6;
     u8 pad3[0x3e4 - 0x1d7];
     W *p3e4;
@@ -36,7 +38,8 @@ void func_ov007_0213ad48(S *a) {
     s32 sp8;
     u32 changed = 0;
     u32 flags;
-    s32 w8;
+    W *w;
+    s32 H;
     s32 r4;
     s32 r9;
     u16 r6;
@@ -44,27 +47,28 @@ void func_ov007_0213ad48(S *a) {
     s32 r5;
     s32 r11;
     s32 half;
-    s32 v;
+    u16 v;
     s32 s16v;
-    u32 e;
+    s32 e;
+    s32 mid;
     if (a == 0) {
         return;
     }
     if (a->f87 != 0) {
         return;
     }
-    w8 = (s32)a->p3e4;
-    if (w8 == 0) {
+    w = a->p3e4;
+    if (w == 0) {
         return;
     }
-    r4 = func_020b3968((W *)w8);
+    r4 = func_020b3968(w);
     if (a->f1d6 <= r4) {
         return;
     }
-    if (w8 == 0) {
+    if (w == 0) {
         r9 = 0;
     } else {
-        r9 = WW->f9e * WW->fa6 + (WW->fa8 + WW->fa2);
+        r9 = w->f9e * w->fa6 + (w->fa8 + w->fa2);
     }
     r6 = func_0201eac8();
     r7 = func_0201eae8();
@@ -74,21 +78,21 @@ void func_ov007_0213ad48(S *a) {
             r5 = func_020ca85c((u8 *)a + 0x8c, x11, x10, 2);
             spc = func_020ca7b4((u8 *)a + 0x8c, x11, x10, 2);
             if (r5 == 0) {
-                s16v = WW->f96;
-                w8 = WW->f9c;
+                s16v = w->f96;
+                H = w->f9c;
                 r11 = s16v * r4 - 0x18;
-                sp8 = (r4 * r11) / w8;
-                if (r9 >= w8 - r4) {
+                sp8 = (r4 * r11) / H;
+                if (r9 >= H - r4) {
                     v = r11 - sp8;
                 } else {
-                    v = (r9 * r11) / w8;
+                    v = (r9 * r11) / H;
                 }
-                e = *(u32 *)((u8 *)a + 0x90 + spc * 0x14);
-                half = sp8 / 2;
-                if (x10 - e > (u16)v + half + half) {
+                e = *(s32 *)((u8 *)&a->p90 + spc * 0x14);
+                mid = v + sp8 / 2;
+                if (x10 - e > mid + sp8 / 2) {
                     r6 = 0x400;
                     r5 = 2;
-                } else if (x10 - e < (u16)v) {
+                } else if (x10 - e < mid - sp8 / 2) {
                     r6 = 0x400;
                     r5 = 1;
                 }

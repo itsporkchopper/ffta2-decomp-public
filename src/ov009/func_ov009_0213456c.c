@@ -74,9 +74,8 @@ extern void func_0210ceb4(s32 a);
 
 u32 func_ov009_0213456c(C *c)
 {
-    u8 *pc;
-    u32 local10;
     u32 local14;
+    u32 local10;
     s32 idx;
     s32 n;
     s32 x;
@@ -130,8 +129,7 @@ u32 func_ov009_0213456c(C *c)
             func_ov009_021341e0(c, &local10, idx, y == 1);
             continue;
         }
-        pc = data_ov009_02134e64;
-        func_0208a6a4(pc + 0x269c, 0xe, 1);
+        func_0208a6a4(data_ov009_02134e64 + 0x269c, 0xe, 1);
         k = func_0210d6c4(b);
         if (x >= 0) {
             b->rec[x].b5 = 1;
@@ -150,7 +148,7 @@ u32 func_ov009_0213456c(C *c)
         d = (D *)((u8 *)b + 0x34 + off);
         *d = b->rec[x].d;
         *(u16 *)((u8 *)b + 0x50 + off) |= 0x8000;
-        func_0210d6f4(data_ov009_02134e68, pc + 8);
+        func_0210d6f4(data_ov009_02134e68, data_ov009_02134e64 + 8);
         if (func_0210d770(c, k, data_ov009_02134e68, data_ov009_02134e62) == 1) {
             func_ov009_02133ddc(c, &local10, k);
             return 4;
