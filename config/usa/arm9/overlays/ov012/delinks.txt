@@ -39,3 +39,27 @@ src/ov012/func_ov012_021331e0.c:
 src/ov012/func_ov012_021334e4.c:
     complete
     .text       start:0x021334e4 end:0x02133610
+
+src/ov012/func_ov012_02133764.c:
+    complete
+    .text       start:0x02133764 end:0x02133b28
+
+src/ov012/func_ov012_02136210.c:
+    complete
+    .text       start:0x02136210 end:0x0213624c
+
+src/ov012/func_ov012_0213624c.c:
+    complete
+    .text       start:0x0213624c end:0x021362d0
+
+src/ov012/func_ov012_021362d0.c:
+    complete
+    .text       start:0x021362d0 end:0x0213633c
+
+src/ov012/func_ov012_02133b28.c:
+    complete
+    .text       start:0x02133b28 end:0x02133c30
+
+src/ov012/func_ov012_02133c30.c:
+    complete
+    .text       start:0x02133c30 end:0x02133e14

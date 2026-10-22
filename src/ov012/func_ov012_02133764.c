@@ -17,7 +17,7 @@ extern s32 func_020ca3f8(u8 *, u8 *);
 
 void func_ov012_02133764(u32 *self) {
     u8 *p = data_ov012_021375c0;
-    u8 b0, b1;
+    u8 b1, b0;
     s32 r;
     switch (self[2]) {
     case 3:

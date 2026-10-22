@@ -1,0 +1,44 @@
+#include "types.h"
+
+extern u8 *func_020b1084(u8 *, u32, u32, u8 *);
+extern u8 *func_020b1888(u8 *, u32);
+extern void func_020afb64(u8 *, u8);
+extern void func_020afbc0(u8 *, u8);
+extern void func_020afd68(u8 *);
+extern void func_020afdbc(u8 *);
+extern void func_020b278c(u8 *, s32, s32, s32, s32);
+extern s32 func_020b27f8(u8 *, s32);
+
+s32 func_ov012_02133b28(u8 *self, u32 *msg) {
+    u8 *x;
+    u8 *o;
+    switch (msg[0]) {
+    case 1: {
+        u32 *s = (u32 *)msg[2];
+        u32 id = msg[1];
+        u32 k;
+        *(u32 *)(self + 0x7c) = s[5];
+        *(u32 *)(self + 0x80) = s[1];
+        *(u32 *)(self + 0x84) = s[2];
+        k = s[0];
+        x = self ? func_020b1084(self + 0x24, id, k, self) : 0;
+        o = func_020b1888(self + 0x24, *(u32 *)(self + 0x80));
+        func_020afb64(o, 0);
+        func_020b278c(self, *(s16 *)(x + 4), *(s16 *)(x + 6), *(u16 *)(x + 8), *(u16 *)(x + 0xa));
+        break;
+    }
+    case 8:
+        o = func_020b1888(self + 0x24, *(u32 *)(self + 0x80));
+        func_020afb64(o, *(s8 *)(*(u8 **)(self + 0x7c) + 0x2c) > 0);
+        if (*(s8 *)(*(u8 **)(self + 0x7c) + 0x2c) > 0) {
+            func_020afbc0(o, *(s8 *)(*(u8 **)(self + 0x7c) + 0x2c));
+            func_020afd68(o);
+        } else {
+            func_020afdbc(o);
+        }
+        break;
+    default:
+        return func_020b27f8(self, 0);
+    }
+    return 0;
+}

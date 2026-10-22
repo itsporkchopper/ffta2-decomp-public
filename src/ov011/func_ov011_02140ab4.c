@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 
 typedef struct {
@@ -44,7 +45,7 @@ s32 func_ov011_02140ab4(Self *self) {
     P *r4 = self->p6c;
     u32 r5 = func_0201ead8();
     u32 f = func_020ca450();
-    P *q;
+    P * q;
     s32 i;
     s32 k;
     s16 s8;
@@ -98,7 +99,7 @@ s32 func_ov011_02140ab4(Self *self) {
         func_ov011_02142af8(r4);
         func_ov011_02142b48(r4, 0x10);
         k = 0;
-        i = 0;
+        i = k;
         goto c2;
     b2:
         q = self->arr[i];

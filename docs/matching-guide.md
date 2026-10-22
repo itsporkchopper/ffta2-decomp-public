@@ -271,3 +271,9 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   (`b->f = 0; b->f = 0;`) stops mwcc folding a +8 base into the displacement.
 - Params-in-lowest-registers (params r4-r6, locals higher in ROM) is not
   fixable by declaration order; open.
+- Declaring a callee's trailing param as `s8` (instead of casting `(s8)n`
+  at the call) stops mwcc hoisting the sign-extension out of a loop.
+- Spill-heavy functions: locals declared in the ROM's stack-slot order
+  (first-declared gets the highest address) gave an exact stack layout.
+- An inlined bool helper with `movne #1; moveq #0`:
+  `static inline s32 f(v, m) { switch (v & m) { default: return 1; case 0: return 0; } }`.
