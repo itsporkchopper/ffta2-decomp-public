@@ -6,14 +6,8 @@ extern u32 func_02008b2c(void);
 extern void func_02008b40(u32);
 void func_0200a084(N *n) {
     u32 s = func_02008b2c();
-    G *g = &data_0211ed80;
-    N *t = g->fc;
-    if (t == 0) {
-        g->f8 = n;
-    } else {
-        t->next = n;
-    }
-    g->fc = n;
+    N *t = data_0211ed80.fc;
+    if (t == 0) { data_0211ed80.f8 = n; data_0211ed80.fc = n; } else { t->next = n; data_0211ed80.fc = n; }
     n->next = 0;
     func_02008b40(s);
 }

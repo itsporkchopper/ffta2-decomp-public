@@ -1,5 +1,4 @@
 #include "types.h"
-#pragma opt_lifetimes off
 
 typedef struct O {
     u8 pad0[0xc];
@@ -17,30 +16,29 @@ extern s32 func_0200c4ac(O *);
 
 s32 func_0200c2b4(O *o, u32 a, s32 n, s32 z)
 {
-    s32 m;
     s32 s = o->f2c;
     s32 r = o->f28 - s;
+    s32 orig = n;
 
     o->f30 = a;
-    m = n;
-    if (m > r) {
-        m = r;
+    if (n > r) {
+        n = r;
     }
-    if (m < 0) {
-        m = 0;
+    if (n < 0) {
+        n = 0;
     }
-    o->f34 = n;
-    o->f38 = m;
+    o->f34 = orig;
+    o->f38 = n;
     if (z == 0) {
         o->fc |= 4;
     }
     func_0200bd48(o, 0);
     if (z == 0) {
         if (func_0200c4ac(o) != 0) {
-            m = o->f2c - s;
+            n = o->f2c - s;
         } else {
-            m = -1;
+            n = -1;
         }
     }
-    return m;
+    return n;
 }

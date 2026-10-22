@@ -5,10 +5,10 @@ extern G data_02120b20;
 extern void func_02007414(Obj *, u32);
 extern void func_0200738c(Obj *);
 void func_0200f2c8(u32 a) {
-    G *g = &data_02120b20;
-    func_02007414(&g->o44, g->f108);
-    g->f104 = &g->o44;
-    g->f40 = a;
-    g->f114 |= 8;
-    func_0200738c(&g->o44);
+    u32 g = (u32)&data_02120b20;
+    func_02007414((Obj *)(g + 0x44), *(u32 *)(g + 0x108));
+    *(Obj **)(g + 0x104) = (Obj *)(g + 0x44);
+    *(u32 *)(g + 0x40) = a;
+    *(u32 *)(g + 0x114) |= 8;
+    func_0200738c((Obj *)(g + 0x44));
 }

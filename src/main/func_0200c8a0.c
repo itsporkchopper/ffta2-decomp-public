@@ -1,0 +1,59 @@
+#include "types.h"
+#pragma opt_propagation off
+
+typedef struct { void *a; u32 b; } S;
+
+typedef struct F {
+    u8 pad0[0x20];
+    u32 f20, f24, f28;
+} F;
+
+typedef struct B {
+    u8 pad0[0x24];
+    u32 f24, f28;
+    u8 pad2c[0x1c];
+} B;
+
+extern void func_0200c148(B *);
+extern BOOL func_0200c370(B *, u32, u32, u32, u32);
+extern s32 func_0200c56c(B *, F *, u32);
+extern void func_0200c470(B *);
+extern S func_0200c878(F *);
+extern BOOL func_0200c3b8(B *, S);
+
+BOOL func_0200c8a0(F *f, u32 flag, u32 n, u32 c, u32 e1, u32 e2, u32 e3, u32 e4)
+{
+    B b;
+    S s;
+    u32 r6, r7;
+    u32 off = n << 5;
+
+    if (flag == 0) {
+        r7 = e2;
+        r6 = e1;
+    } else {
+        r7 = e4;
+        r6 = e3;
+    }
+    if (r7 <= off) {
+        return 0;
+    }
+    func_0200c148(&b);
+    if (!func_0200c370(&b, c, r6 + off, r6 + r7, -1)) {
+        return 0;
+    }
+    if (func_0200c56c(&b, f, 0x20) != 0x20) {
+        func_0200c470(&b);
+        return 0;
+    }
+    func_0200c470(&b);
+    f->f20 = flag;
+    s = func_0200c878(f);
+    if (!func_0200c3b8(&b, s)) {
+        return 0;
+    }
+    f->f24 = b.f24;
+    f->f28 = b.f28 - b.f24;
+    func_0200c470(&b);
+    return 1;
+}

@@ -369,3 +369,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Variadic functions (`push {r0-r3}` prologue) match with hand-written
   va_start (`(char *)&n + 4`) and va_arg (`*(T *)((ap += 4) - 4)`) macros.
   `if ((p = f()) == 0) return;` fixed a param/local register swap.
+- Duplicating a shared store into both arms of a diamond stops mwcc
+  reloading a global base after it. Using the global directly
+  (`data_X.f8`, no local `G *g`) let mwcc pick its own hoisted base and
+  fixed a large function's whole register allocation.

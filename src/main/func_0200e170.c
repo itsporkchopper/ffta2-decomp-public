@@ -1,0 +1,56 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad0[4];
+    u32 f4;
+    u32 f8;
+    u8 pad[0x18];
+    u32 *f24;
+} T;
+
+typedef struct {
+    u16 *p;
+    u32 pad;
+} E;
+
+typedef struct {
+    u16 a;
+    u8 pad[6];
+} F;
+
+extern T data_02120a0c;
+extern E data_02120a50[];
+extern F data_02120a4c[];
+extern void func_0200e08c(u32);
+
+void func_0200e170(u32 a, u32 b, u32 c)
+{
+    u32 t;
+    u32 v;
+    u8 w;
+    if (c != 0) {
+        func_0200e08c(2);
+        return;
+    }
+    t = ((b & 0x7f00) << 8) >> 16;
+    v = (u8)b;
+    if (t >= 0x70 && t <= 0x74) {
+        t -= 0x70;
+        w = v;
+        if (data_02120a50[t].p != 0) {
+            *data_02120a50[t].p = w;
+        }
+        data_02120a4c[t].a = 1;
+        v = 0;
+    } else if (t == 0x60) {
+        data_02120a0c.f4 = 1;
+    } else if (t == 0x62) {
+        data_02120a0c.f8 = 1;
+    } else if (t == 0x67) {
+        if (data_02120a0c.f24 != 0) {
+            *data_02120a0c.f24 = v;
+        }
+        v = 0;
+    }
+    func_0200e08c(v);
+}

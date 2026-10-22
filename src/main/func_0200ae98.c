@@ -8,12 +8,13 @@ extern u32 func_02008b2c(void);
 extern void func_02008b40(u32);
 extern void func_020072d4(void *);
 extern void func_0200ae3c(O *, s32);
-static inline BOOL fa(O *o) { return (o->flags & 4) != 0; }
-static inline BOOL fb(P *p) { return (p->f1c & 0x200) != 0; }
+static inline BOOL fa(O *o) { switch (o->flags & 4) { default: return 1; case 0: return 0; } }
+static inline BOOL fa2(O *o) { return (o->flags & 4) != 0; }
+static inline BOOL fb(P *p) { switch (p->f1c & 0x200) { default: return 1; case 0: return 0; } }
 s32 func_0200ae98(O *o, u32 i) {
+    s32 r;
     P *p = o->p;
     u32 m = 1 << i;
-    s32 r;
     if (fa(o)) p->f1c |= 0x200;
     else p->f1c |= 0x100;
     if (p->mask & m) {
@@ -45,7 +46,7 @@ s32 func_0200ae98(O *o, u32 i) {
             func_02008b40(irq);
         }
     } else {
-        if (!fa(o)) {
+        if (!fa2(o)) {
             p->f1c &= ~0x100;
             func_0200ae3c(o, r);
         } else {

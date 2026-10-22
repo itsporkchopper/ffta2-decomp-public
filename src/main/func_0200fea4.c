@@ -12,34 +12,40 @@ extern void func_02008b40(u32);
 extern void func_02007324(void *);
 extern void func_0200738c(Obj *);
 extern void func_0200fe50(void);
-void func_0200fea4(void) {
+static inline void finish(void) {
     G *g = &data_02120b20;
-    BOOL more;
-    func_02009264(g->f28);
-    more = (--g->f24 != 0) ? 1 : 0;
+    void (*cb)(u32);
+    u32 arg;
+    u32 irq;
+    func_020101f0();
+    func_0201074c();
+    *g->p0 = 0;
+    cb = g->f38;
+    arg = g->f3c;
+    irq = func_02008b2c();
+    g->f114 &= ~0x4c;
+    func_02007324((u8 *)g + 0x10c);
+    if (g->f114 & 0x10) {
+        func_0200738c(&g->o44);
+    }
+    func_02008b40(irq);
+    if (cb != 0) {
+        cb(arg);
+    }
+}
+void func_0200fea4(void) {
+    G *g;
+    u32 f24;
+    func_02009264(data_02120b20.f28);
+    g = &data_02120b20;
+    f24 = g->f24 - 0x200;
+    g->f24 = f24;
     g->f1c += 0x200;
     g->f20 += 0x200;
-    if (more == 0) {
-        void (*cb)(u32);
-        u32 arg;
-        u32 irq;
+    if (f24 == 0) {
         func_02006768(0x80000);
         func_02006798(0x80000);
-        func_020101f0();
-        func_0201074c();
-        *g->p0 = 0;
-        cb = g->f38;
-        arg = g->f3c;
-        irq = func_02008b2c();
-        g->f114 &= ~0x4c;
-        func_02007324((u8 *)g + 0x10c);
-        if (g->f114 & 0x10) {
-            func_0200738c(&g->o44);
-        }
-        func_02008b40(irq);
-        if (cb != 0) {
-            cb(arg);
-        }
+        finish();
     } else {
         func_0200fe50();
     }

@@ -28,12 +28,9 @@ N *func_02009eec(u32 flag) {
             return 0;
         }
     }
-    tb = data_0211eda4;
-    idx = data_0211ed80.f14;
-    nx = idx + 1;
-    n = tb[idx];
-    data_0211ed80.f14 = nx;
-    if (nx > 8) data_0211ed80.f14 = 0;
+    n = data_0211eda4[data_0211ed80.f14];
+    data_0211ed80.f14 = data_0211ed80.f14 + 1;
+    if (data_0211ed80.f14 > 8) data_0211ed80.f14 = 0;
     t = n;
     if (n->next != 0) {
         do {
