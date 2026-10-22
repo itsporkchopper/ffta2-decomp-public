@@ -22,10 +22,10 @@ void func_02008948(A *a) {
         return;
     }
     n = a->next;
-    if (n != 0) {
-        n->prev = a->prev;
-    } else {
+    if (n == 0) {
         data_0211ed0c.tail = a->prev;
+    } else {
+        n->prev = a->prev;
     }
     if (a->prev != 0) {
         a->prev->next = n;

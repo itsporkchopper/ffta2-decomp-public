@@ -13,11 +13,11 @@ extern B *func_02007f9c(B *, B *);
 
 void *func_02007fe0(u32 idx, s32 hd, s32 size, u32 block)
 {
-    u32 s;
     A *a;
     H *h;
     B *b;
-    s32 rem;
+    u32 s;
+    u32 rem;
 
     s = func_02008b2c();
     a = data_0211ec28[idx];
