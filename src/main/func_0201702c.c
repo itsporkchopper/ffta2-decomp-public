@@ -8,16 +8,18 @@ typedef struct {
 
 s32 func_0201702c(Dec *a, s32 idx)
 {
+    u8 *b = a->d;
     u8 *p, *end;
 
-    if (a->d[idx] > 5) {
+    p = b + idx;
+    if (b[idx] > 5) {
         return 1;
     }
-    if (a->d[idx] < 5) {
+    if (b[idx] < 5) {
         return -1;
     }
-    p = &a->d[idx] + 1;
-    end = a->d + a->n;
+    p++;
+    end = b + a->n;
     while (p < end) {
         if (*p != 0) {
             return 1;

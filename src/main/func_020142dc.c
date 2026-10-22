@@ -1,9 +1,5 @@
 #include "types.h"
 
-extern double func_02017b04(double, double);
-extern double func_02018074(double, double);
-extern double func_0201858c(double, double);
-extern double func_0201a144(double, double);
 extern double func_020183d8(double);
 extern const float data_0211bacc;
 

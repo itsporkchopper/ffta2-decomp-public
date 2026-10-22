@@ -3,7 +3,7 @@
 typedef struct {
     u8 pad0[4];
     void *f4;
-    u8 pad8[0x38];
+    u8 pad8[0x35];
     u8 f3d;
 } Ch;
 

@@ -408,3 +408,5 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `G *g = (G *)(u32)&data_X;` (integer cast) and use `g->field`.
 - Hardware bitfield registers: one LSB-first bitfield struct type per
   access width/offset reproduces repeated `lsl/lsr` field reads.
+- A pointer reload after a null test (`ldr r2,[r0]; cmp; ldrne r0,[r0]`)
+  matched by reading through `((void *volatile *)p)[0]`.

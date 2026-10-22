@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #include "types.h"
 
 typedef struct Fmt {
@@ -50,6 +51,8 @@ static inline int ISUPPER(int c)
 char *func_02012f28(double x, char *buff, Fmt f)
 {
     Dec dec;
+    const B5 *sB5;
+    const B4 *sB4;
     Form form;
     char *q;
     s32 n;
@@ -83,35 +86,19 @@ char *func_02012f28(double x, char *buff, Fmt f)
     case 'I':
         if (x < 0.0) {
             p = buff - 5;
-            if (ISUPPER(f.conv)) {
-                *(B5 *)p = *(const B5 *)data_0211bcf4;
-            } else {
-                *(B5 *)p = *(const B5 *)data_0211bcfc;
-            }
+            if (ISUPPER(f.conv)) { sB5 = (const B5 *)data_0211bcf4; *(B5 *)p = *sB5; } else { sB5 = (const B5 *)data_0211bcfc; *(B5 *)p = *sB5; }
         } else {
             p = buff - 4;
-            if (ISUPPER(f.conv)) {
-                *(B4 *)p = *(const B4 *)data_0211bd04;
-            } else {
-                *(B4 *)p = *(const B4 *)data_0211bd08;
-            }
+            if (ISUPPER(f.conv)) { sB4 = (const B4 *)data_0211bd04; *(B4 *)p = *sB4; } else { sB4 = (const B4 *)data_0211bd08; *(B4 *)p = *sB4; }
         }
         return p;
     case 'N':
         if (dec.sign) {
             p = buff - 5;
-            if (ISUPPER(f.conv)) {
-                *(B5 *)p = *(const B5 *)data_0211bd0c;
-            } else {
-                *(B5 *)p = *(const B5 *)data_0211bd14;
-            }
+            if (ISUPPER(f.conv)) { sB5 = (const B5 *)data_0211bd0c; *(B5 *)p = *sB5; } else { sB5 = (const B5 *)data_0211bd14; *(B5 *)p = *sB5; }
         } else {
             p = buff - 4;
-            if (ISUPPER(f.conv)) {
-                *(B4 *)p = *(const B4 *)data_0211bd1c;
-            } else {
-                *(B4 *)p = *(const B4 *)data_0211bd20;
-            }
+            if (ISUPPER(f.conv)) { sB4 = (const B4 *)data_0211bd1c; *(B4 *)p = *sB4; } else { sB4 = (const B4 *)data_0211bd20; *(B4 *)p = *sB4; }
         }
         return p;
     }

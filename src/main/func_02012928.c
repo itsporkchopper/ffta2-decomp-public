@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #include "types.h"
 
 typedef struct Fmt {
@@ -23,7 +24,7 @@ typedef struct {
     u8 pad;
     s16 exp;
     u8 length;
-    u8 text[32];
+    u8 text[34];
 } Dec;
 
 typedef struct { char b[6]; } B6;
@@ -46,9 +47,11 @@ extern char *func_020123e0(s32 num, char *buff, Fmt f);
 
 char *func_02012928(double x, char *buff, Fmt f)
 {
+    Fmt ef;
+    const B5 *sB5;
+    const B4 *sB4;
     Dec dec;
     Form form;
-    Fmt ef;
     char *p;
     s32 i;
     s32 n;
@@ -74,36 +77,20 @@ char *func_02012928(double x, char *buff, Fmt f)
     if (dec.text[0] == 'I') {
         if (dec.sign) {
             p = buff - 5;
-            if (f.conv == 'A') {
-                *(B5 *)p = *(const B5 *)data_0211bcf4;
-            } else {
-                *(B5 *)p = *(const B5 *)data_0211bcfc;
-            }
+            if (f.conv == 'A') { sB5 = (const B5 *)data_0211bcf4; *(B5 *)p = *sB5; } else { sB5 = (const B5 *)data_0211bcfc; *(B5 *)p = *sB5; }
         } else {
             p = buff - 4;
-            if (f.conv == 'A') {
-                *(B4 *)p = *(const B4 *)data_0211bd04;
-            } else {
-                *(B4 *)p = *(const B4 *)data_0211bd08;
-            }
+            if (f.conv == 'A') { sB4 = (const B4 *)data_0211bd04; *(B4 *)p = *sB4; } else { sB4 = (const B4 *)data_0211bd08; *(B4 *)p = *sB4; }
         }
         return p;
     }
     if (dec.text[0] == 'N') {
         if (dec.sign) {
             p = buff - 5;
-            if (f.conv == 'A') {
-                *(B5 *)p = *(const B5 *)data_0211bd0c;
-            } else {
-                *(B5 *)p = *(const B5 *)data_0211bd14;
-            }
+            if (f.conv == 'A') { sB5 = (const B5 *)data_0211bd0c; *(B5 *)p = *sB5; } else { sB5 = (const B5 *)data_0211bd14; *(B5 *)p = *sB5; }
         } else {
             p = buff - 4;
-            if (f.conv == 'A') {
-                *(B4 *)p = *(const B4 *)data_0211bd1c;
-            } else {
-                *(B4 *)p = *(const B4 *)data_0211bd20;
-            }
+            if (f.conv == 'A') { sB4 = (const B4 *)data_0211bd1c; *(B4 *)p = *sB4; } else { sB4 = (const B4 *)data_0211bd20; *(B4 *)p = *sB4; }
         }
         return p;
     }

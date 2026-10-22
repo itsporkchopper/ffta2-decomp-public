@@ -1,6 +1,5 @@
 #include "types.h"
 
-extern double func_02017b04(double, double);
 extern double func_0201a144(double, double);
 extern double func_02016b14(double);
 extern double func_020163d4(double);
