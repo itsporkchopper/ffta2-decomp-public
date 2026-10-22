@@ -38,8 +38,8 @@ void func_020171f4(decimal *result, const decimal *x, const decimal *y)
         if (n > x->sig.length - k) {
             n = x->sig.length - k;
         }
-        jp = y->sig.text + j;
         ip = x->sig.text + k;
+        jp = y->sig.text + j;
         for (; n > 0; n--) {
             accumulator += *ip++ * *jp--;
         }

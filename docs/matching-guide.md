@@ -420,3 +420,12 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - A local `G *g = &data_X;` placed before an early-return check reproduces
   the ROM's pool load order. Moving a local's assignment point (not its
   declaration) fixed a swap declaration permutations could not.
+- OS heap (0x0201a6b8-0x0201afec): a bitfield cleared then ORed in separate
+  statements is plain u16 `x &= ~mask; x |= (v & m) << s;`; a volatile
+  struct-pointer cast on the clear store stops mwcc merging two adjacent
+  bitfield stores.
+- A u64 LCG `s = m*s + a; return s >> 32;` matches directly. A 6-store
+  zero chain `a = b = c = d = e = f = 0` fixed mov order. `z = 0; x = z + 1;`
+  needs `opt_propagation off` to keep `mov r1,#0; add lr,r1,#1`.
+- Two pool entries for the same address that mwcc merges into one register
+  (func_0201f5bc) is still open.

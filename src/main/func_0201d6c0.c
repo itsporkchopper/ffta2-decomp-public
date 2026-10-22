@@ -1,0 +1,25 @@
+#include "types.h"
+
+extern u32 data_02125fd4;
+extern u8 data_027e0000[];
+extern void func_01ff95cc(void);
+extern void func_02057564(void);
+extern void func_020882ec(void);
+extern void func_020f94f8(void);
+extern void func_0201e1b8(void);
+
+#pragma opt_propagation off
+void func_0201d6c0(void)
+{
+    if (data_02125fd4 != 0) {
+        func_01ff95cc();
+    }
+    if (data_02125fd4 != 0) {
+        data_02125fd4 = 0;
+        func_02057564();
+    }
+    func_020882ec();
+    func_020f94f8();
+    ((u32 *)data_027e0000)[0xffe] |= 1;
+    func_0201e1b8();
+}

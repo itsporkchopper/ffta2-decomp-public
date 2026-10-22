@@ -2,7 +2,7 @@
 
 typedef struct E { void (*fn)(u32); void (*fn2)(u32); u32 arg; u32 id; } E;
 typedef struct Q { s32 head; s32 pad; E e[32]; } Q;
-typedef struct Th { u8 b[0xc0]; } Th;
+typedef struct Hd { u32 h; u32 a, b, c; } Hd;
 extern Q data_02125a3c[];
 extern u8 data_02125e50[];
 extern u8 data_027e0068[];
@@ -12,9 +12,9 @@ extern void func_02008b40(u32 s);
 extern void func_0201def8(s32 i);
 extern void func_02007034(void *t, void *fn, u32 arg, void *stk, u32 size, u32 prio);
 
-void func_0201dfac(u32 n, ...)
+void func_0201dfac(Hd s0)
 {
-    u32 x = *(volatile u32 *)&n;
+    u32 x = s0.h;
     u32 qi = (x << 29) >> 30;
     Q *q = &data_02125a3c[qi];
     E *e = &q->e[(x << 24) >> 27];

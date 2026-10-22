@@ -1,0 +1,11 @@
+#include "types.h"
+
+s32 func_0201d5b8(s32 *p)
+{
+    s32 s;
+    if (p[2] >= p[3]) {
+        return p[1];
+    }
+    s = p[0];
+    return s + p[2] * (p[1] - s) / p[3];
+}
