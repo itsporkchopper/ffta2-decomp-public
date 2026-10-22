@@ -25,7 +25,6 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
     u32 radix;
     s32 letter;
     s32 n;
-    s32 plen;
     s64 sv;
     u64 v;
 
@@ -165,19 +164,19 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
             continue;
         case 's': {
             const char *str = *(char **)((ap += 4) - 4);
-            n = 0;
+            c = 0;
             if (prec < 0) {
-                while (str[n] != 0) n++;
+                while (str[c] != 0) c++;
             } else {
-                while (n < prec && str[n] != 0) n++;
+                while (c < prec && str[c] != 0) c++;
             }
-            width -= n;
+            width -= c;
             if (flags & 8) {
-                func_02011444(&o, str, n);
+                func_02011444(&o, str, c);
                 func_020113f0(&o, ' ', width);
             } else {
                 func_020113f0(&o, (flags & 0x10) ? '0' : ' ', width);
-                func_02011444(&o, str, n);
+                func_02011444(&o, str, c);
             }
             fmt++;
             continue;
@@ -219,7 +218,7 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
         } else {
             prec = 1;
         }
-        plen = 0;
+        c = 0;
         if (flags & 0x1000) {
             if (flags & 0x100) {
                 v = *(u8 *)((ap += 4) - 4);
@@ -236,11 +235,11 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
                     if (v != 0) {
                         pre[0] = letter + 0x21;
                         pre[1] = '0';
-                        plen = 2;
+                        c = 2;
                     }
                 } else if (radix == 8) {
                     pre[0] = '0';
-                    plen = 1;
+                    c = 1;
                 }
             }
         } else {
@@ -256,14 +255,14 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
             if (sv < 0) {
                 pre[0] = '-';
                 sv = -sv;
-                plen = 1;
+                c = 1;
             } else if (!(sv == 0 && prec == 0)) {
                 if (flags & 2) {
                     pre[0] = '+';
-                    plen = 1;
+                    c = 1;
                 } else if (flags & 1) {
                     pre[0] = ' ';
-                    plen = 1;
+                    c = 1;
                 }
             }
             v = sv;
@@ -302,22 +301,22 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
                 } while (v != 0);
             }
         }
-        if (plen > 0 && pre[0] == '0') {
+        if (c > 0 && pre[0] == '0') {
             dig[n++] = '0';
-            plen = 0;
+            c = 0;
         }
         prec -= n;
         if (flags & 0x10) {
-            s32 t = width - n - plen;
+            s32 t = width - n - c;
             if (prec < t) prec = t;
         }
         if (prec > 0) width -= prec;
-        width -= plen + n;
+        width -= c + n;
         left = flags & 8;
         if (!left) func_020113f0(&o, ' ', width);
-        while (plen > 0) {
-            plen--;
-            func_020113c0(&o, pre[plen]);
+        while (c > 0) {
+            c--;
+            func_020113c0(&o, pre[c]);
         }
         func_020113f0(&o, '0', prec);
         while (n > 0) {

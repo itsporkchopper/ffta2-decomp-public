@@ -2091,3 +2091,11 @@ src/main/func_020102e4.c:
 src/main/FS_StartOverlay.c:
     complete
     .text       start:0x0200cbb8 end:0x0200ccac
+
+src/main/func_02014234.c:
+    complete
+    .text       start:0x02014234 end:0x02014270
+
+src/main/func_02014270.c:
+    complete
+    .text       start:0x02014270 end:0x020142dc
