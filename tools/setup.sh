@@ -2,10 +2,11 @@
 # Bootstrap a fresh checkout (macOS arm64 or Linux x86_64): fetch the build
 # tools into tools/bin/, clone decomp-permuter, then configure and build.
 #
-# Not in git, must be supplied:
-#   baserom.nds            the USA ROM (SHA-1 below); or set FFTA2_ROM=/path
-#   tools/bin/mwccarm/2.0/sp1p5/   mwccarm.exe, mwldarm.exe and their DLLs;
-#                          or set FFTA2_MWCC=/path/to/sp1p5
+# ROM and compiler, first match wins:
+#   baserom.nds            already present; or FFTA2_ROM=/path; or unpacked
+#                          from blobs/baserom.nds.xz (SHA-1 checked below)
+#   tools/bin/mwccarm/2.0/sp1p5/   already present; or FFTA2_MWCC=/path; or
+#                          unpacked from blobs/mwccarm-2.0-sp1p5.tar.xz
 #
 # System packages: python3, ninja, arm-none-eabi binutils (as, objdump), git,
 # curl. Debian/Ubuntu: apt-get install -y ninja-build binutils-arm-none-eabi
@@ -41,6 +42,8 @@ if [ ! -f tools/bin/mwccarm/2.0/sp1p5/mwccarm.exe ]; then
   if [ -n "$FFTA2_MWCC" ]; then
     mkdir -p tools/bin/mwccarm/2.0
     cp -R "$FFTA2_MWCC" tools/bin/mwccarm/2.0/sp1p5
+  elif [ -f blobs/mwccarm-2.0-sp1p5.tar.xz ]; then
+    tar -C tools/bin -xJf blobs/mwccarm-2.0-sp1p5.tar.xz
   else
     echo "missing tools/bin/mwccarm/2.0/sp1p5 (set FFTA2_MWCC)" >&2; exit 1
   fi
@@ -49,6 +52,8 @@ fi
 if [ ! -e baserom.nds ]; then
   if [ -n "$FFTA2_ROM" ]; then
     ln -s "$FFTA2_ROM" baserom.nds
+  elif [ -f blobs/baserom.nds.xz ]; then
+    xz -dc blobs/baserom.nds.xz > baserom.nds
   else
     echo "missing baserom.nds (set FFTA2_ROM)" >&2; exit 1
   fi
