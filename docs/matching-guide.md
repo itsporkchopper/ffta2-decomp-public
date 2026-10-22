@@ -282,3 +282,9 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   test. A sparse switch with explicit empty cases gives a binary-search
   compare chain (`cmp 7; bgt; bge`); one more dense case flips it to a
   jump table.
+- `#pragma opt_strength_reduction off` + `goto cond; body: ...; cond: if (...) goto body;`
+  matched every `mul/lsl`-indexed loop in ov012. Uninitialised pad bytes
+  before a pointer handed to a callee (`&s.pad`): use one combined local
+  struct with trailing pad to match the frame size.
+- An else-branch `mla` recompute matched by indexing through
+  `(Row *)((u8 *)tab + i * 0x14)` in that branch only.

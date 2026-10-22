@@ -4,7 +4,7 @@ typedef struct { u8 pad[0xc4]; s32 pp : 4; s32 f : 1; } P;
 
 extern u8 *func_020b1084(u8 *, u32, u32, u8 *);
 extern u8 *func_020b1888(u8 *, u32);
-extern void func_020b3790(u8 *);
+extern void func_020b3790(u8 *, u32);
 extern void func_020b48f4(u8 *, s32);
 extern void func_020b278c(u8 *, s32, s32, s32, s32);
 extern void func_020b4c24(u8 *, u8 *, s32, s32);
@@ -30,7 +30,7 @@ s32 func_ov012_02133f0c(u8 *self, u32 *msg) {
         x = self ? func_020b1084(self + 0x24, id, k, self) : 0;
         o = func_020b1888(self + 0x24, s[3]);
         *(u32 *)(self + 0x7c) = *(u32 *)(o + 0x14);
-        if (s[4] != 0) func_020b3790(*(u8 **)(self + 0x7c));
+        if (s[4] != 0) func_020b3790(*(u8 **)(self + 0x7c), s[4]);
         func_020b48f4(*(u8 **)(self + 0x7c), 0);
         if (*(u8 **)(self + 0x7c) != 0) *(s8 *)(*(u8 **)(self + 0x7c) + 0xb8) = -1;
         if (*(u8 **)(self + 0x7c) != 0) *(s8 *)(*(u8 **)(self + 0x7c) + 0xba) = -1;
