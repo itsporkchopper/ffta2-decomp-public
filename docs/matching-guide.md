@@ -170,3 +170,9 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - A `u16` local the ROM keeps in a callee-saved register may need to be
   `u32`. A `volatile G *` cast on one load stops mwcc reusing a cached
   global pointer.
+- `#pragma opt_common_subs off` at file top removed unwanted CSE of `i*12` /
+  `a+0x24` and made two large drafts structurally exact. A pointer-typed
+  variable stops a 0 flag being const-folded into a bic-only bitfield store.
+- Callee-saved assignment with no loops: the first-defined local gets the
+  highest of r4-r10 (params highest of all). A jump-table switch holding
+  goto-style loops changes the order versus an if-chain.
