@@ -19,16 +19,8 @@ BOOL func_0200c00c(O *o, u32 a, u32 b, u32 c, u32 d, u32 e, void *f, void *g)
     o->f38 = e;
     o->f40 = d;
     o->f34 = d;
-    if (f == 0) {
-        o->f48 = (u32)func_0200ba20;
-    } else {
-        o->f48 = (u32)f;
-    }
-    if (g == 0) {
-        o->f4c = (u32)func_0200ba3c;
-    } else {
-        o->f4c = (u32)g;
-    }
+    o->f48 = f ? (u32)f : (u32)func_0200ba20;
+    o->f4c = g ? (u32)g : (u32)func_0200ba3c;
     o->f50 = o->f48;
     o->f44 = 0;
     o->flags |= 2;

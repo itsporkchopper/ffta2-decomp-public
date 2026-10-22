@@ -1,5 +1,6 @@
 #include "types.h"
 typedef struct { u32 a, b, c; } T;
+typedef struct { u32 a, b; } T8;
 typedef struct { u32 f0; u32 f4; u32 w8; u32 fc; u32 f10; u8 name[0x80]; } D;
 typedef struct { u8 pad0[0x20]; T t20; u32 w2c; T t30; u8 *path; u32 isdir; T *out; } F;
 extern s32 func_0200ae98(F *, u32);
@@ -57,12 +58,7 @@ s32 func_0200b388(F *f) {
                 func_0200ae98(f, 2);
             } else {
                 if (isdir != 0) return 1;
-                {
-                    T *o = f->out;
-                    u32 a = d.f0;
-                    o->a = a;
-                    o->b = d.f4;
-                }
+                *(T8 *)f->out = *(T8 *)&d;
                 return 0;
             }
         next:

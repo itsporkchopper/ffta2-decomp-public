@@ -2003,3 +2003,91 @@ src/main/func_0200bd04.c:
 src/main/func_0200bc70.c:
     complete
     .text       start:0x0200bc70 end:0x0200bd04
+
+src/main/func_0200fc14.c:
+    complete
+    .text       start:0x0200fc14 end:0x0200fd4c
+
+src/main/func_0200ccac.c:
+    complete
+    .text       start:0x0200ccac end:0x0200cd9c
+
+src/main/func_0201024c.c:
+    complete
+    .text       start:0x0201024c end:0x020102e4
+
+src/main/func_020101f0.c:
+    complete
+    .text       start:0x020101f0 end:0x0201024c
+
+src/main/func_0200ba5c.c:
+    complete
+    .text       start:0x0200ba5c end:0x0200bc70
+
+src/main/func_0200ce9c.c:
+    complete
+    .text       start:0x0200ce9c end:0x0200cff0
+
+src/main/func_0200d1ec.c:
+    complete
+    .text       start:0x0200d1ec end:0x0200d280
+
+src/main/func_0200cff0.c:
+    complete
+    .text       start:0x0200cff0 end:0x0200d1ec
+
+src/main/func_0200da40.c:
+    complete
+    .text       start:0x0200da40 end:0x0200dad4
+
+src/main/func_0200bd48.c:
+    complete
+    .text       start:0x0200bd48 end:0x0200beec
+
+src/main/func_0200beec.c:
+    complete
+    .text       start:0x0200beec end:0x0200bf18
+
+src/main/func_0200bf18.c:
+    complete
+    .text       start:0x0200bf18 end:0x0200bf58
+
+src/main/func_0200b16c.c:
+    complete
+    .text       start:0x0200b16c end:0x0200b198
+
+src/main/func_0200b198.c:
+    complete
+    .text       start:0x0200b198 end:0x0200b1c4
+
+src/main/func_0200decc.c:
+    complete
+    .text       start:0x0200decc end:0x0200dff0
+
+src/main/func_0200dc90.c:
+    complete
+    .text       start:0x0200dc90 end:0x0200dce0
+
+src/main/func_0200b56c.c:
+    complete
+    .text       start:0x0200b56c end:0x0200b918
+
+src/main/func_0200b388.c:
+    complete
+    .text       start:0x0200b388 end:0x0200b56c
+
+src/main/func_0200ae98.c:
+    complete
+    .text       start:0x0200ae98 end:0x0200b028
+
+src/main/func_020104dc.c:
+    complete
+    .text       start:0x020104dc end:0x02010630
+
+src/main/func_020102e4.c:
+    complete
+    .text       start:0x020102e4 end:0x020103dc
+
+src/main/FS_StartOverlay.c:
+    complete
+    .text       start:0x0200cbb8 end:0x0200ccac

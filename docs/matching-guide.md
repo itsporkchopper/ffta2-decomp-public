@@ -379,3 +379,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Secondary entry points (dsd labels inside a function, e.g. the runtime
   division helpers) are named `func_XXXXXXXX` (kind:label) in symbols.txt;
   call them by that name.
+- `((volatile T *)o)->flags` inside a static inline BOOL helper stops mwcc
+  hoisting or forwarding a flag load (fixed four main functions). A 12-byte
+  struct copy gives ldm/stm, an 8-byte one gives two ldr/str.

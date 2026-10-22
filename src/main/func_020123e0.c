@@ -16,10 +16,10 @@ extern u64 func_02019f48(u32 a, u32 b);
 
 char *func_020123e0(s32 num, char *buff, Fmt f)
 {
-    u32 base;
     char *p;
     s32 n;
     s32 digits;
+    u32 base;
     s32 minus;
     u32 u;
 
@@ -85,7 +85,8 @@ char *func_020123e0(s32 num, char *buff, Fmt f)
 
     if (buff - p + f.prec > 509) return 0;
 
-    for (; digits < f.prec; digits++) *--p = '0';
+    n = f.prec;
+    for (; digits < n; digits++) *--p = '0';
 
     if (base == 16 && f.alt) {
         *--p = f.conv;

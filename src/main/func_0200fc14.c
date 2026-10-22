@@ -16,8 +16,9 @@ extern s32 func_020104dc(G *, u32, u32);
 BOOL func_0200fc14(u32 a) {
     G *g = (G *)(u32)&data_02120b20;
     u32 s;
-    void (*cb)(u32);
+    u32 s2;
     u32 arg;
+    void (*cb)(u32);
     func_02000b9c(0x02000bc4);
     if (a == 0) {
         func_02008e98();
@@ -40,13 +41,13 @@ BOOL func_0200fc14(u32 a) {
     func_020104dc(g, 6, 1);
     cb = g->f38;
     arg = g->f3c;
-    s = func_02008b2c();
+    s2 = func_02008b2c();
     g->f114 &= ~0x4c;
     func_02007324(&g->f10c);
     if (g->f114 & 0x10) {
         func_0200738c(g->o44);
     }
-    func_02008b40(s);
+    func_02008b40(s2);
     if (cb != 0) {
         cb(arg);
     }

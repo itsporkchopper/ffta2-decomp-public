@@ -8,12 +8,13 @@ extern void func_02008b40(u32);
 extern void func_02007324(void *);
 extern void func_0200c148(O *);
 extern void func_0200ae3c(O *, s32);
-static inline BOOL f1(P *p, u32 m) { switch (p->f1c & m) { default: return 1; case 0: return 0; } }
-static inline BOOL f2(O *o, u32 m) { switch (o->flags & m) { default: return 1; case 0: return 0; } }
+static inline BOOL f1(P *p, u32 m) { switch (((volatile P *)p)->f1c & m) { default: return 1; case 0: return 0; } }
+static inline BOOL f2(O *o, u32 m) { switch (((volatile O *)o)->flags & m) { default: return 1; case 0: return 0; } }
 O *func_0200ba5c(P *p) {
+    u32 irq;
     O *o;
     O *n;
-    u32 irq = func_02008b2c();
+    irq = func_02008b2c();
     if (f1(p, 0x20)) {
         p->f1c &= ~0x20;
         o = p->head;

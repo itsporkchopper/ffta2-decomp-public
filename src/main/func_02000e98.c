@@ -15,10 +15,11 @@ void func_02000e98(s32 *m, const s32 *v, s32 sinv, s32 cosv) {
     s32 xz;
     s32 yz;
     s32 ys, zs;
+    s32 t;
 
-    m[0] = cosv + ((omc * xx) >> 24);
-    m[4] = cosv + ((omc * yy) >> 24);
-    m[8] = cosv + ((omc * zz) >> 24);
+    m[0] = cosv + (s32)((omc * xx) >> 24);
+    m[4] = cosv + (s32)((omc * yy) >> 24);
+    m[8] = cosv + (s32)((omc * zz) >> 24);
     ys = ((s64)sinv * y) >> 12;
     zs = ((s64)sinv * z) >> 12;
     m[1] = xy + zs;

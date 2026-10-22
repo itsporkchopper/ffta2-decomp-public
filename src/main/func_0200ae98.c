@@ -9,7 +9,7 @@ extern void func_02008b40(u32);
 extern void func_020072d4(void *);
 extern void func_0200ae3c(O *, s32);
 static inline BOOL fa(O *o) { switch (o->flags & 4) { default: return 1; case 0: return 0; } }
-static inline BOOL fa2(O *o) { return (o->flags & 4) != 0; }
+static inline BOOL fa2(O *o) { return (((volatile O *)o)->flags & 4) != 0; }
 static inline BOOL fb(P *p) { switch (p->f1c & 0x200) { default: return 1; case 0: return 0; } }
 s32 func_0200ae98(O *o, u32 i) {
     s32 r;

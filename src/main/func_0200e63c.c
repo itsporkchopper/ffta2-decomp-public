@@ -29,6 +29,7 @@ extern void func_02008b9c(u32);
 void func_0200e63c(u32 pa, u32 pb, u32 pc)
 {
     u32 flag;
+    u32 n;
     u32 t0, t1, d0, ime;
     u32 b, a, c;
     struct {
@@ -67,16 +68,19 @@ void func_0200e63c(u32 pa, u32 pb, u32 pc)
     func_0200e5b4(&l.x, &l.y);
     func_0200e4b8(2, 0);
     l.w = *(vu32 *)0x27ffc3c;
-    while (*(vu32 *)0x27ffc3c == l.w) {
-    }
+    do {
+        n = *(vu32 *)0x27ffc3c;
+    } while (l.w == n);
     l.w = *(vu32 *)0x27ffc3c;
     *(u32 *)0x4000000 &= ~0x30000;
     *(u32 *)0x4001000 &= ~0x10000;
-    while (*(vu32 *)0x27ffc3c == l.w) {
-    }
+    do {
+        n = *(vu32 *)0x27ffc3c;
+    } while (l.w == n);
     l.w = *(vu32 *)0x27ffc3c;
-    while (*(vu32 *)0x27ffc3c == l.w) {
-    }
+    do {
+        n = *(vu32 *)0x27ffc3c;
+    } while (l.w == n);
     d0 = (u16)(a | (l.x << 5) | (l.y << 6));
     b = (u16)(b | c);
     while (func_0200e238(d0, b) != 0) {

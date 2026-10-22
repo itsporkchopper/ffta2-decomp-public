@@ -1,0 +1,76 @@
+#include "types.h"
+extern struct { u32 f0; } data_021213a0;
+extern u16 data_0212138c[];
+extern u8 data_021213c0[];
+extern u8 data_021213c4[];
+extern u32 func_0200670c(u32);
+extern void func_02010a8c(u32, void *);
+extern void func_02010a10(void *);
+extern void func_02010a58(void *);
+extern void func_02010ae8(u32, void *);
+extern void func_02007b44(void *, u32);
+extern void func_02009034(u32, u32, void *, u32);
+extern BOOL func_02010904(void);
+extern void func_02009430(u32, void *, u32);
+extern void func_02007b10(void);
+extern void func_02010b0c(u32);
+extern void WaitByLoop(u32);
+#define IME (*(vu16 *)0x4000208)
+#define EXMEM (*(vu16 *)0x4000204)
+#pragma opt_propagation off
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
+void func_02010c58(void) {
+    u32 s2[2];
+    u32 s1[2];
+    u32 irq;
+    u32 old;
+    u32 x;
+    u32 t;
+    u32 one;
+    if (data_021213a0.f0 != 0) return;
+    one = 1;
+    t = *(u16 *)0x4000300;
+    data_021213a0.f0 = one;
+    if ((t & 1) == 0) return;
+    irq = func_0200670c(0x40000);
+    old = IME;
+    IME = 1;
+    func_02010a8c(data_0212138c[1], s2);
+    x = (EXMEM & 0x8000) >> 15;
+    func_02010a10(s1);
+    EXMEM &= ~0x8000;
+    func_02007b44((void *)((u32)data_021213c0 + 0x80), 0x40);
+    func_02009034(1, 0x8000080, (void *)((u32)data_021213c0 + 0x80), 0x40);
+    EXMEM = (EXMEM & ~0x8000) | (x << 15);
+    func_02010a58(s1);
+    func_02010ae8(data_0212138c[1], s2);
+    if (*(u8 *)0x27fff9b != 0 || *(u8 *)0x27fff9a == 0) {
+        s32 i;
+        u8 *r = data_021213c0;
+        x = 0x27ffc30;
+        *(u16 *)x = *(u16 *)(r + 0xbe);
+        i = 0;
+        goto c2;
+b2:
+        ((u8 *)x)[i + 2] = r[i + 0xb5];
+        i++;
+c2:
+        if (i < 3) goto b2;
+        *(u16 *)(x + 6) = *(u16 *)(r + 0xb0);
+        *(u32 *)(x + 8) = *(u32 *)(r + 0xac);
+        *(u8 *)0x27fff9b = func_02010904() != 0 ? 1 : 0;
+        *(u8 *)0x27fff9a = 1;
+    }
+    func_02009430(0xffff0020, data_021213c4, 0x9c);
+    func_02007b10();
+    func_02010b0c((((u32)data_021213c0 - 0x2000000) >> 5 << 6) | 1);
+    goto cond;
+body:
+    WaitByLoop(1);
+cond:
+    if (data_0212138c[0] != 1) goto body;
+    IME;
+    IME = old;
+    func_0200670c(irq);
+}

@@ -1,8 +1,10 @@
 #include "types.h"
 
+typedef struct { u16 a, b; } Pt;
+
 typedef struct {
     u8 pad0[8];
-    u16 f8, fa, fc, fe;
+    Pt p0, p1;
     u8 pad10[0x28];
     u16 f38;
 } T;
@@ -10,20 +12,13 @@ typedef struct {
 extern T data_021209d0;
 extern void func_0200dff0(u32);
 
-u32 func_0200dc90(u16 *out)
+u32 func_0200dc90(Pt *out)
 {
-    u16 a, b;
     func_0200dff0(1);
     if (data_021209d0.f38 & 1) {
         return 1;
     }
-    b = data_021209d0.fa;
-    a = data_021209d0.f8;
-    out[0] = a;
-    out[1] = b;
-    b = data_021209d0.fe;
-    a = data_021209d0.fc;
-    out[2] = a;
-    out[3] = b;
+    out[0] = data_021209d0.p0;
+    out[1] = data_021209d0.p1;
     return 0;
 }
