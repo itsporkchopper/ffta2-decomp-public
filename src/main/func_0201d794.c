@@ -1,0 +1,25 @@
+#include "types.h"
+
+extern void func_020210b4(u32 a);
+extern void func_02004c58(void);
+extern void func_02004f20(u32 a, u32 b, u32 c, u32 d);
+extern void func_02004fd4(u32 a, u32 b, u32 c, u32 d, u32 e);
+extern u32 func_0203c118(void);
+extern void func_020051e0(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h);
+
+void func_0201d794(void)
+{
+    *(vu16 *)0x04000304 &= ~0x8000;
+    func_020210b4(0);
+    func_02004c58();
+    *(vu16 *)0x04000060 = (*(vu16 *)0x04000060 & 0xffffcffd) | 2;
+    *(vu16 *)0x04000060 = (*(vu16 *)0x04000060 & ~0x3000) | 0x10;
+    *(vu16 *)0x04000050 = 0;
+    *(vu16 *)0x04000060 = (*(vu16 *)0x04000060 & ~0x3000) | 0x8;
+    func_02004f20(1, 0, 10, 0x7fff);
+    *(vu32 *)0x04000540 = 2;
+    func_02004fd4(0, 0x1f, 0x7fff, 0x3f, 0);
+    *(vu32 *)0x04000580 = 0xbfff0000;
+    func_020051e0(0x800, 0xddb, 0x1555, 0x1000, 0x190000, 0x1000, 1, func_0203c118());
+    *(vu32 *)0x0400044c = 0;
+}

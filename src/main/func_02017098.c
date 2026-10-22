@@ -1,30 +1,32 @@
 #include "types.h"
 
 typedef struct {
-    u8 pad0[2];
+    s8 sign;
+    s8 unused;
     s16 exp;
-    u8 n;
-    u8 d[1];
-} Dec;
+    struct {
+        u8 length;
+        u8 text[36];
+    } sig;
+} decimal;
 
-void func_02017098(Dec *a, s32 idx)
+void func_02017098(decimal *d, s32 digits)
 {
-    u8 *b = a->d;
-    u8 *p = b + idx - 1;
-    u8 z = 0;
+    u8 *b = d->sig.text + digits;
+    u8 c;
 
-  L:
-    {
-        if (*p < 9) {
-            *p = *p + 1;
-            return;
+    b--;
+    for (;;) {
+        c = *b;
+        if (c < 9) {
+            *b = c + 1;
+            break;
         }
-        if (p == b) {
-            *p = 1;
-            a->exp = a->exp + 1;
-            return;
+        if (b == d->sig.text) {
+            *b = 1;
+            d->exp++;
+            break;
         }
-        *p-- = z;
-        goto L;
+        *b-- = 0;
     }
 }

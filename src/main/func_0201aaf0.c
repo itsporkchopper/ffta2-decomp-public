@@ -82,9 +82,9 @@ u32 func_0201aaf0(Heap *h, void *blk, u32 addr, u32 size, u16 flag)
     e = lo.end;
     b->attr &= ~0x7f00;
     b->attr |= (((u16)((u32)b - e)) & 0x7f) << 8;
-    g = h->grp;
+    g = h->grp & 0xff;
     b->attr &= ~0xff;
-    b->attr |= g & 0xff;
+    b->attr |= g;
     func_0201aa20((L2 *)((u8 *)h + 8), b, *(void **)((u8 *)h + 0xc));
     return addr;
 }
