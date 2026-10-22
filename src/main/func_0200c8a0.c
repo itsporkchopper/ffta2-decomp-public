@@ -2,6 +2,7 @@
 #pragma opt_propagation off
 
 typedef struct { void *a; u32 b; } S;
+typedef struct { u8 b[0x20]; } E;
 
 typedef struct F {
     u8 pad0[0x20];
@@ -25,21 +26,22 @@ BOOL func_0200c8a0(F *f, u32 flag, u32 n, u32 c, u32 e1, u32 e2, u32 e3, u32 e4)
 {
     B b;
     S s;
-    u32 r6, r7;
-    u32 off = n << 5;
+    E *r6;
+    u32 r7;
+    u32 off;
 
     if (flag == 0) {
         r7 = e2;
-        r6 = e1;
+        r6 = (E *)e1;
     } else {
         r7 = e4;
-        r6 = e3;
+        r6 = (E *)e3;
     }
-    if (r7 <= off) {
+    if (r7 <= n << 5) {
         return 0;
     }
     func_0200c148(&b);
-    if (!func_0200c370(&b, c, r6 + off, r6 + r7, -1)) {
+    if (!func_0200c370(&b, c, (u32)&r6[n], (u32)r6 + r7, -1)) {
         return 0;
     }
     if (func_0200c56c(&b, f, 0x20) != 0x20) {

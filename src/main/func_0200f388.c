@@ -6,9 +6,11 @@ extern void func_02008b40(u32);
 extern void func_02008e98(void);
 extern void func_02007324(u32 *);
 void func_0200f388(s32 a, s32 b) {
-    G *g = &data_02120b20;
+    G *g = (G *)(u32)&data_02120b20;
     u32 s = func_02008b2c();
-    if (g->f8 == a && g->fc != 0) {
+    if (g->f8 != a || g->fc == 0) {
+        func_02008e98();
+    } else {
         if (g->f18 != b) {
             func_02008e98();
         }
@@ -17,8 +19,6 @@ void func_0200f388(s32 a, s32 b) {
             g->f18 = 0;
             func_02007324(g->f10);
         }
-    } else {
-        func_02008e98();
     }
     *g->f0 = 0;
     func_02008b40(s);

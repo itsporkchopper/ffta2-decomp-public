@@ -373,3 +373,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   reloading a global base after it. Using the global directly
   (`data_X.f8`, no local `G *g`) let mwcc pick its own hoisted base and
   fixed a large function's whole register allocation.
+- `_ll_sdiv` (s64 `/`) is now named in symbols.txt (label 0x02019b44 inside
+  func_02019b34); delinked labels are exported, so a mid-function entry can
+  be renamed in symbols.txt directly.
