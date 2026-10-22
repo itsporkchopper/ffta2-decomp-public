@@ -67,6 +67,6 @@ double func_020163d4(double x)
     if (id < 0) {
         return x - x * (s1 + s2);
     }
-    z = atanhi[id] - ((x * (s1 + s2) - atanlo[id]) - x);
+    z = atanhi[id] - ((x * (s1 + s2) - (data_021195d4 - 4)[id]) - x);
     return (hx < 0) ? -z : z;
 }

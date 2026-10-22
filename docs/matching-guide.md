@@ -391,3 +391,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   shift into every use. Chained `o->a = o->b = x` fixes store order.
 - Two pool loads of the same address (empty table start/end) need distinct
   pool entries: reference one as `data_before + 4`.
+- main 0x02017e1c-0x020197cc is the soft-float runtime (_fadd, _fmul,
+  _fdiv, _f2d, _d2f, compares): hand asm (clz, `msr cpsr_f`, folded-shift
+  subs). Skip it.

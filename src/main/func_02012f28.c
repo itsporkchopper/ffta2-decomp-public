@@ -50,8 +50,6 @@ static inline int ISUPPER(int c)
 char *func_02012f28(double x, char *buff, Fmt f)
 {
     Dec dec;
-    const B5 *sB5;
-    const B4 *sB4;
     Form form;
     char *q;
     s32 n;
@@ -85,23 +83,35 @@ char *func_02012f28(double x, char *buff, Fmt f)
     case 'I':
         if (x < 0.0) {
             p = buff - 5;
-            sB5 = ISUPPER(f.conv) ? (const B5 *)data_0211bcf4 : (const B5 *)data_0211bcfc;
-            *(B5 *)p = *sB5;
+            if (ISUPPER(f.conv)) {
+                *(B5 *)p = *(const B5 *)data_0211bcf4;
+            } else {
+                *(B5 *)p = *(const B5 *)data_0211bcfc;
+            }
         } else {
             p = buff - 4;
-            sB4 = ISUPPER(f.conv) ? (const B4 *)data_0211bd04 : (const B4 *)data_0211bd08;
-            *(B4 *)p = *sB4;
+            if (ISUPPER(f.conv)) {
+                *(B4 *)p = *(const B4 *)data_0211bd04;
+            } else {
+                *(B4 *)p = *(const B4 *)data_0211bd08;
+            }
         }
         return p;
     case 'N':
         if (dec.sign) {
             p = buff - 5;
-            sB5 = ISUPPER(f.conv) ? (const B5 *)data_0211bd0c : (const B5 *)data_0211bd14;
-            *(B5 *)p = *sB5;
+            if (ISUPPER(f.conv)) {
+                *(B5 *)p = *(const B5 *)data_0211bd0c;
+            } else {
+                *(B5 *)p = *(const B5 *)data_0211bd14;
+            }
         } else {
             p = buff - 4;
-            sB4 = ISUPPER(f.conv) ? (const B4 *)data_0211bd1c : (const B4 *)data_0211bd20;
-            *(B4 *)p = *sB4;
+            if (ISUPPER(f.conv)) {
+                *(B4 *)p = *(const B4 *)data_0211bd1c;
+            } else {
+                *(B4 *)p = *(const B4 *)data_0211bd20;
+            }
         }
         return p;
     }
