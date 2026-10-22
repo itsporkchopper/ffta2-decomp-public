@@ -58,6 +58,7 @@ void func_02020288(s32 a)
     s32 t;
     s32 n;
     s32 m;
+    s32 u;
 
     if (data_021277e7 == 0) {
         return;
@@ -94,8 +95,9 @@ void func_02020288(s32 a)
         break;
     case 1:
         if (data_021277e0 == 0) {
+            k = data_021277dc;
             m = data_0212778c;
-            if (m <= data_021277dc && data_021277dc < m + 0x400) {
+            if (m <= k && k < m + 0x400) {
                 data_02127770.a = data_02127780.a;
                 data_02127770.b = data_02127780.b;
                 data_02127768.a = data_02127778.a;
@@ -137,24 +139,28 @@ void func_02020288(s32 a)
             j++;
             i++;
         } while (j != t && i != 0x400);
-        data_02127780 = data_02127770;
-        data_02127778 = data_02127768;
+        data_02127780.a = data_02127770.a;
+        data_02127780.b = data_02127770.b;
+        data_02127778.a = data_02127768.a;
+        data_02127778.b = data_02127768.b;
         data_021277bc = data_021277b8;
         func_0200c57c(&data_021277f0, data_021277e0, 0);
         k = data_021277dc & 0x3ff;
         if (j == t) {
-            while (i < 0x400) {
-                func_020201e8();
-                data_0212778c += 0x400;
-                j = k;
-                do {
-                    r4[i] = r8[j];
-                    r5[i] = r9[j];
-                    i++;
-                    j++;
-                } while (i != 0x400 && j != 0x400);
-                k = 0;
-            }
+            goto cond;
+        body:
+            func_020201e8();
+            data_0212778c += 0x400;
+            j = k;
+            do {
+                r4[i] = r8[j];
+                r5[i] = r9[j];
+                i++;
+                j++;
+            } while (i != 0x400 && j != 0x400);
+            k = 0;
+        cond:
+            if (i < 0x400) goto body;
             data_02127794 = 0x400 - j;
         } else {
             data_02127794 = t - j;
@@ -172,11 +178,11 @@ void func_02020288(s32 a)
         func_020093e0(r9 + j, r5 + i, k * 2);
         func_020093e0(r8 + j, r4 + i, k * 2);
         i += k;
-        m = j + k;
-        k = m & 0x3ff;
+        u = j + k;
+        k = u & 0x3ff;
         data_0212779c = k;
         data_02127798 = 0;
-        data_02127794 = 0x400 - m;
+        data_02127794 = 0x400 - u;
         if (i >= 0x400) {
             return;
         }
