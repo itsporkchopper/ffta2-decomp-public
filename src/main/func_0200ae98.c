@@ -1,0 +1,57 @@
+#include "types.h"
+typedef struct P P;
+typedef struct O O;
+struct P { u8 pad0[0xc]; u8 q[0x10]; u32 f1c; u8 pad20[0x34]; s32 (*fn)(O *, u32); u32 mask; };
+struct O { u8 pad0[8]; P *p; u32 flags; u32 f10; s32 res; };
+extern s32 (*data_021193bc[])(O *);
+extern u32 func_02008b2c(void);
+extern void func_02008b40(u32);
+extern void func_020072d4(void *);
+extern void func_0200ae3c(O *, s32);
+static inline BOOL fa(O *o) { return (o->flags & 4) != 0; }
+static inline BOOL fb(P *p) { return (p->f1c & 0x200) != 0; }
+s32 func_0200ae98(O *o, u32 i) {
+    P *p = o->p;
+    u32 m = 1 << i;
+    s32 r;
+    if (fa(o)) p->f1c |= 0x200;
+    else p->f1c |= 0x100;
+    if (p->mask & m) {
+        r = p->fn(o, i);
+        switch (r) {
+        case 0: case 1: case 4:
+            o->res = r;
+            break;
+        case 8:
+            p->mask &= ~m;
+            r = 7;
+            break;
+        default:
+            break;
+        }
+    } else {
+        r = 7;
+    }
+    if (r == 7) r = data_021193bc[i](o);
+    if (r == 6) {
+        if (fa(o)) {
+            u32 irq = func_02008b2c();
+            if (fb(p)) {
+                do {
+                    func_020072d4(p->q);
+                } while (fb(p));
+            }
+            r = o->res;
+            func_02008b40(irq);
+        }
+    } else {
+        if (!fa(o)) {
+            p->f1c &= ~0x100;
+            func_0200ae3c(o, r);
+        } else {
+            p->f1c &= ~0x200;
+            o->res = r;
+        }
+    }
+    return r;
+}

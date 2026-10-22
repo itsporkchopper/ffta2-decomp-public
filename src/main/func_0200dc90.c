@@ -12,18 +12,18 @@ extern void func_0200dff0(u32);
 
 u32 func_0200dc90(u16 *out)
 {
-    u16 a, b;
+    u16 a, b, c, d;
     func_0200dff0(1);
     if (data_021209d0.f38 & 1) {
         return 1;
     }
     a = data_021209d0.f8;
     b = data_021209d0.fa;
+    c = data_021209d0.fc;
+    d = data_021209d0.fe;
     out[0] = a;
     out[1] = b;
-    a = data_021209d0.fc;
-    b = data_021209d0.fe;
-    out[2] = a;
-    out[3] = b;
+    out[2] = c;
+    out[3] = d;
     return 0;
 }

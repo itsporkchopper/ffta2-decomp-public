@@ -28,10 +28,12 @@ extern u32 func_0200bd48(O *, u32);
 
 static inline BOOL chk(P *p)
 {
-    if (p->flags & 2) {
+    switch (p->flags & 2) {
+    default:
         return 1;
+    case 0:
+        return 0;
     }
-    return 0;
 }
 
 u32 func_0200c170(O *o, u8 *path, u32 x, u32 y)

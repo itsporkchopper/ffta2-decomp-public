@@ -1355,3 +1355,71 @@ src/main/func_0200e008.c:
 src/main/func_0200eba4.c:
     complete
     .text       start:0x0200eba4 end:0x0200ebdc
+
+src/main/func_0200ad24.c:
+    complete
+    .text       start:0x0200ad24 end:0x0200ae3c
+
+src/main/func_0200a360.c:
+    complete
+    .text       start:0x0200a360 end:0x0200a39c
+
+src/main/func_0200a39c.c:
+    complete
+    .text       start:0x0200a39c end:0x0200a3d8
+
+src/main/func_0200a558.c:
+    complete
+    .text       start:0x0200a558 end:0x0200a578
+
+src/main/func_0200a3d8.c:
+    complete
+    .text       start:0x0200a3d8 end:0x0200a3f4
+
+src/main/func_0200eac4.c:
+    complete
+    .text       start:0x0200eac4 end:0x0200eb30
+
+src/main/func_0200a3f4.c:
+    complete
+    .text       start:0x0200a3f4 end:0x0200a418
+
+src/main/func_0200a418.c:
+    complete
+    .text       start:0x0200a418 end:0x0200a478
+
+src/main/func_0200ae3c.c:
+    complete
+    .text       start:0x0200ae3c end:0x0200ae98
+
+src/main/func_0200a478.c:
+    complete
+    .text       start:0x0200a478 end:0x0200a4a0
+
+src/main/func_0200a4a0.c:
+    complete
+    .text       start:0x0200a4a0 end:0x0200a4e8
+
+src/main/func_0200a528.c:
+    complete
+    .text       start:0x0200a528 end:0x0200a558
+
+src/main/func_0200a4e8.c:
+    complete
+    .text       start:0x0200a4e8 end:0x0200a528
+
+src/main/func_0200c170.c:
+    complete
+    .text       start:0x0200c170 end:0x0200c2b4
+
+src/main/func_0200a578.c:
+    complete
+    .text       start:0x0200a578 end:0x0200a5a8
+
+src/main/func_0200a5a8.c:
+    complete
+    .text       start:0x0200a5a8 end:0x0200a5ec
+
+src/main/func_0200dff0.c:
+    complete
+    .text       start:0x0200dff0 end:0x0200e008
