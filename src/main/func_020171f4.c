@@ -16,9 +16,13 @@ void func_020171f4(decimal *result, const decimal *x, const decimal *y)
 {
     u32 accumulator = 0;
     s32 i;
-    u8 *mp, *end;
-    s32 n, k, j;
-    const u8 *ip, *jp;
+    u8 *mp;
+    s32 n;
+    u8 *end;
+    s32 k;
+    s32 j;
+    const u8 *ip;
+    const u8 *jp;
     u8 *p;
     u8 c;
     u8 mantissa[64];

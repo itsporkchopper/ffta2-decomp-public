@@ -433,3 +433,5 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   (`r = f(); if (r == 0) { ...; r = g(); } return r;`) put params in the
   ROM's high registers. Assigning a call result to a named local before
   comparing (`x = f(); if (x != k)`) fixed a cmp operand order.
+- `void *p = &glob; ((G *)p)->f` (p reassigned for a second global) fixed
+  register choice and stray `mov rX,r4` copies where `G *g` did not.
