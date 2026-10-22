@@ -11,13 +11,15 @@ extern T *data_02125a2c;
 extern s32 func_0201de84(void *a, void *b);
 extern void func_0201f188(T *t);
 
+#pragma opt_lifetimes off
 void func_0201d9d0(void)
 {
     u8 buf[0x28];
-    T *t = data_02125a28;
-    T *prev;
     T *next;
+    T *prev;
     s32 run;
+    T *t;
+    t = data_02125a28;
     goto c1;
 b1:
     run = 1;
@@ -49,13 +51,13 @@ c1:
     goto c2;
 b2:
     if (t->st == 1) {
-        if (t != data_02125a28) {
-            prev->next = t->next;
-            next = t->next;
-        } else {
+        if (t == data_02125a28) {
             next = t->next;
             prev = 0;
             data_02125a28 = next;
+        } else {
+            prev->next = t->next;
+            next = t->next;
         }
         func_0201f188(t);
     } else {

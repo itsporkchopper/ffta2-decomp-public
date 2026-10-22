@@ -455,3 +455,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `a[i++] = a[i]` reproduces `mul; add i; mla` struct-copy loops.
   func_02017ff8 (int to double) and func_02017f20 (double to int) work as
   plain externs `double f(s32)` / `s32 f(double)` (names unconfirmed).
+- A 16-byte struct by value (`typedef struct { u32 h, a, b, c; } Hd; f(Hd s)`)
+  reproduces `push {r0-r3}` plus `ldr rX,[sp]` handle reads. Pragmas like
+  `opt_strength_reduction off` must sit before the function, not mid-body.
+- Big local-struct init blocks: hill-climb shuffling of the store
+  statements scored on the diff range took one function from 74 to 0 diffs.

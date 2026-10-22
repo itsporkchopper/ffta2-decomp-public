@@ -3651,3 +3651,23 @@ src/main/func_02020760.c:
 src/main/func_0202336c.c:
     complete
     .text       start:0x0202336c end:0x02023424
+
+src/main/func_0201d9d0.c:
+    complete
+    .text       start:0x0201d9d0 end:0x0201db2c
+
+src/main/func_0201fe38.c:
+    complete
+    .text       start:0x0201fe38 end:0x0201fe48
+
+src/main/func_0201fea0.c:
+    complete
+    .text       start:0x0201fea0 end:0x0201fea8
+
+src/main/func_0201fea8.c:
+    complete
+    .text       start:0x0201fea8 end:0x0201ff28
+
+src/main/func_0201fce4.c:
+    complete
+    .text       start:0x0201fce4 end:0x0201fe38
