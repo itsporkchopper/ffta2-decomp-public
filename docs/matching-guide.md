@@ -288,3 +288,5 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   struct with trailing pad to match the frame size.
 - An else-branch `mla` recompute matched by indexing through
   `(Row *)((u8 *)tab + i * 0x14)` in that branch only.
+- A jump table whose empty cases hold a bare `pop` in a void function needs
+  `break` there, not `return` (non-void: the reverse, see above).

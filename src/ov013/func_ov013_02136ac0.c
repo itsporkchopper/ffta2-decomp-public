@@ -9,8 +9,8 @@ u16 func_ov013_02136ac0(void)
     s32 i;
 
     func_02008d34(buf);
-    sum = 0;
-    for (i = 0; i < 6; i++) {
+    sum = i = 0;
+    for (; i < 6; i++) {
         sum = sum + buf[i];
     }
     sum = sum + *(u32 *)0x27ffc3c;
