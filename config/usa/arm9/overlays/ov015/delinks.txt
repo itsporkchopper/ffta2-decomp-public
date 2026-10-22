@@ -15,3 +15,11 @@ src/ov015/func_ov015_021334c4.c:
 src/ov015/func_ov015_0213350c.c:
     complete
     .text       start:0x0213350c end:0x02133544
+
+src/ov015/func_ov015_0213300c.c:
+    complete
+    .text       start:0x0213300c end:0x02133164
+
+src/ov015/func_ov015_02133164.c:
+    complete
+    .text       start:0x02133164 end:0x021334c4

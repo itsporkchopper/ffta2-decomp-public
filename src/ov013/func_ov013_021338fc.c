@@ -6,10 +6,10 @@ typedef struct { u8 p[8]; u8 f8; } Q;
 extern G data_ov013_021381e0;
 extern H data_ov013_0213d170;
 extern Q *data_ov013_0213d184;
-extern u8 data_ov013_0213d18c;
-extern u8 data_ov013_0213d18d;
-extern u8 data_ov013_0213d18e;
-extern u8 data_02129a6b;
+extern s8 data_ov013_0213d18c;
+extern s8 data_ov013_0213d18d;
+extern s8 data_ov013_0213d18e;
+extern s8 data_02129a6b;
 
 extern u32 func_0201eb88(s32 a);
 extern Q *func_ov013_02133574(void);
@@ -35,7 +35,7 @@ s32 func_ov013_021338fc(s32 a, s32 b)
             Q *q = func_ov013_02133574();
             data_ov013_0213d184 = q;
             if (q == 0) break;
-            data_ov013_0213d170.f8 = 0;
+            data_ov013_0213d170.f8 = data_ov013_021381e0.f0;
             data_ov013_0213d170.fc = 1;
             data_ov013_0213d170.f0 = 1;
             data_ov013_021381e0.f2++;

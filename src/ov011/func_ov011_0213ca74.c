@@ -168,8 +168,8 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w2c = func_ov011_021399fc;
         cfg.w1c = func_ov011_02139740;
         cfg.w28 = func_ov011_021395ac;
-        a = func_020b1cfc(0, 0x220, func_ov011_02139d68, &hdr);
-        self->wa4 = a;
+        self->wa4 = func_020b1cfc(0, 0x220, func_ov011_02139d68, &hdr);
+        a = self->wa4;
         func_02009594(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
         cfg.wc = self->w7c;
@@ -178,8 +178,8 @@ void func_ov011_0213ca74(Self *self) {
         cfg.h8 = 4;
         cfg.w10 = func_ov011_0213ad00;
         cfg.w14 = func_ov011_0213ac9c;
-        b = func_020b1cfc(0, 0x220, func_ov011_0213ae54, &hdr);
-        self->wac = b;
+        self->wac = func_020b1cfc(0, 0x220, func_ov011_0213ae54, &hdr);
+        b = self->wac;
         func_02009594(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
         cfg.wc = self->w7c;

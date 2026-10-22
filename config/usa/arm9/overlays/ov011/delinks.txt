@@ -839,3 +839,7 @@ src/ov011/func_ov011_02140f58.c:
 src/ov011/func_ov011_0214158c.c:
     complete
     .text       start:0x0214158c end:0x0214278c
+
+src/ov011/func_ov011_0213ca74.c:
+    complete
+    .text       start:0x0213ca74 end:0x0213d238

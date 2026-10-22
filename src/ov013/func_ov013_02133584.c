@@ -6,10 +6,10 @@ typedef struct { u8 p[8]; u8 f8; } Q;
 extern G data_ov013_021381e0;
 extern H data_ov013_0213d170;
 extern Q *data_ov013_0213d188;
-extern u8 data_ov013_0213d18c;
-extern u8 data_ov013_0213d18d;
-extern u8 data_ov013_0213d18e;
-extern u8 data_02129a6b;
+extern s8 data_ov013_0213d18c;
+extern s8 data_ov013_0213d18d;
+extern s8 data_ov013_0213d18e;
+extern s8 data_02129a6b;
 
 extern u32 func_0201eb88(s32 a);
 extern Q *func_ov013_02133538(void);
