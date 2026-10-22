@@ -1,0 +1,43 @@
+#include "types.h"
+
+typedef struct { u8 pad[3]; s8 f3; } E;
+typedef struct { u8 pad[4]; u16 f4; } H;
+typedef struct { u8 pad[4]; u8 f4; } K;
+typedef struct { H *h; u8 pad[0x2c]; } S30;
+
+extern u8 *data_ov008_02139b40;
+extern void func_02009594(void *p, u32 v, u32 n);
+extern u16 *func_020cb648(u32 a);
+extern K *func_020cb444(u32 a);
+extern void func_0210aca0(void *p, u32 n);
+extern void func_ov008_021349f8(u16 *o, u16 *i);
+
+#define G data_ov008_02139b40
+
+void func_ov008_02134b10(void)
+{
+    u16 t[3];
+    u32 i, n;
+    func_02009594(G + 0x171a, 0, 0x198);
+    G[0x18b3] = 0;
+    func_ov008_021349f8(t, func_020cb648(((S30 *)(G + 0x338))[G[0x1715]].h->f4));
+    G[0x18b6] = 0;
+    G[0x18b7] = 0;
+    G[0x18b8] = 0;
+    n = 0;
+    for (i = 0; i < 3; i++) {
+        if (t[i] != 0) {
+            G[0x18b6 + n] = func_020cb444(t[i])->f4;
+            n = (u8)(n + 1);
+        }
+    }
+    for (i = 0; i < 0xcc; i++) {
+        K *k = func_020cb444(i + 0x1af);
+        E *e = ((E **)(G + 4))[i];
+        if (k->f4 == G[0x18b6 + G[0x18b5]] && e != 0 && e->f3 != 0) {
+            *(u16 *)(G + 0x171a + G[0x18b3] * 2) = i + 0x1af;
+            G[0x18b3]++;
+        }
+    }
+    func_0210aca0(G + 0x171a, G[0x18b3]);
+}

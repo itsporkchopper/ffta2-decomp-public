@@ -150,3 +150,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `tools/permute.py sweep SECONDS JOBS FUNC...` runs decomp-permuter on
   drafts (integrator only; it is CPU heavy). It found a register-swap fix
   that manual permutation had missed.
+- Reusing the incoming pointer param as the loop variable
+  (`if (a == 0 || (a = a->f) == 0)`) and `u8` params (no extra `and #255`
+  before bitfield stores) fixed several register diffs.

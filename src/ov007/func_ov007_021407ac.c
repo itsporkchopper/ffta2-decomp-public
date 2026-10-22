@@ -8,6 +8,7 @@ extern s32 func_020f5e4c(u32 id);
 extern u8 data_ov007_02142820[];
 extern u8 data_ov007_02142822[];
 
+#pragma opt_strength_reduction off
 void func_ov007_021407ac(u8 *p)
 {
     s32 i, x, y, k;
@@ -16,59 +17,82 @@ void func_ov007_021407ac(u8 *p)
     E *e;
     s32 idx;
     s32 mn, mx, mnIdx, mxIdx;
-    s32 nx, ny;
+    s32 nx, ny, yoff;
 
+    i = 0;
     b0 = p + 0x88;
-    for (i = 0; i < 400; i++) {
-        e = (E *)(b0 + i * 4);
-        func_02009594(e, 0, 4);
-        *(u16 *)(b0 + i * 4) = 0xffff;
-        e->lo = 0xb;
-    }
+    goto c1;
+b1:
+    e = (E *)(b0 + i * 4);
+    func_02009594(e, 0, 4);
+    *(u16 *)(b0 + i * 4) = 0xffff;
+    e->lo = 0xb;
+    i++;
+c1:
+    if (i < 400) goto b1;
     mn = 0x200;
     mx = -1;
-    for (i = 0; i < 0x200; i++) {
-        func_ov007_02140594(p, (u16)i);
+    i = 0;
+    goto c2;
+b2:
+    func_ov007_02140594(p, (u16)i);
+    i++;
+c2:
+    if (i < 0x200) goto b2;
+    y = 0;
+    goto c3;
+b3:
+    yoff = y * 20;
+    b = p + 0x88;
+    x = 0;
+    goto c4;
+b4:
+    idx = x + yoff;
+    e = (E *)(b + idx * 4);
+    if (*(u16 *)(b + idx * 4) == 0xffff) {
+        goto n4;
     }
-    for (y = 0; y < 20; y++) {
-        b = p + 0x88;
-        for (x = 0; x < 20; x++) {
-            idx = y * 20 + x;
-            e = (E *)(b + idx * 4);
-            if (*(u16 *)(b + idx * 4) == 0xffff) {
-                continue;
-            }
-            if (e->b5 == 0) {
-                for (k = 0; k < 8; k++) {
-                    if (e->m & (1 << k)) {
-                        nx = x + *(s16 *)(data_ov007_02142820 + k * 4);
-                        ny = y + *(s16 *)(data_ov007_02142822 + k * 4);
-                        if (nx < 0 || nx >= 20) {
-                            e->m &= ~(1 << k);
-                        } else if (ny < 0 || ny >= 20) {
-                            e->m &= ~(1 << k);
-                        } else if (((E *)(p + 0x88 + (ny * 20 + nx) * 4))->b5 == 0) {
-                            e->m &= ~(1 << k);
-                        }
-                    }
-                }
-            }
-            if (e->b4) {
-                s32 v = func_020f5e4c(e->id);
-                if (v < mn) {
-                    mn = v;
-                    mnIdx = idx;
-                }
-                if (v > mx) {
-                    mx = v;
-                    mxIdx = idx;
-                }
-            } else {
-                e->id = 0xffff;
-                e->lo = 0xb;
+    if (e->b5 == 0) {
+        k = 0;
+        goto c5;
+b5:
+        if (e->m & (1 << k)) {
+            nx = x + *(s16 *)(data_ov007_02142820 + k * 4);
+            ny = y + *(s16 *)(data_ov007_02142822 + k * 4);
+            if (nx < 0 || nx >= 20) {
+                e->m &= ~(1 << k);
+            } else if (ny < 0 || ny >= 20) {
+                e->m &= ~(1 << k);
+            } else if (((E *)(p + 0x88 + (ny * 20 + nx) * 4))->b5 == 0) {
+                e->m &= ~(1 << k);
             }
         }
+        k++;
+c5:
+        if (k < 8) goto b5;
     }
+    if (e->b4) {
+        s32 v = func_020f5e4c(e->id);
+        if (v < mn) {
+            mn = v;
+            mnIdx = idx;
+        }
+        if (v > mx) {
+            mx = v;
+            mxIdx = idx;
+        }
+    } else {
+        e->id = 0xffff;
+        e->lo = 0xb;
+    }
+n4:
+    x++;
+c4:
+    if (x < 20) goto b4;
+    y++;
+c3:
+    if (y < 20) goto b3;
     *(u16 *)(p + 0x6c8) = mnIdx;
     *(u16 *)(p + 0x6ca) = mxIdx;
 }
+#pragma opt_strength_reduction reset

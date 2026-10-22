@@ -1,0 +1,20 @@
+#include "types.h"
+
+extern u32 func_0205355c(u32 a);
+extern u32 func_02053a58(u32 a);
+
+typedef struct { u32 a; u32 b; u32 c; void (*cb)(u32); } CB;
+
+u32 func_ov008_02134c9c(CB *p, u32 q)
+{
+    for (;;) {
+        u32 r = func_0205355c(q);
+        if (r == 7) {
+            return func_02053a58(q) == 0;
+        }
+        if (r == 9) {
+            return 0;
+        }
+        p->cb(1);
+    }
+}
