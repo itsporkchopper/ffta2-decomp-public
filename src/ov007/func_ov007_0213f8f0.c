@@ -10,6 +10,7 @@ extern void func_ov007_0213f820(u8 *p, u32 v, s16 *o);
 extern void func_020b0b90(Ent *e, u32 a);
 extern void func_020b0b7c(Ent *e, u32 a);
 
+#pragma opt_lifetimes off
 BOOL func_ov007_0213f8f0(u8 *p, u8 *base, u32 unused, u32 idx)
 {
     s16 r[4];
@@ -39,7 +40,7 @@ BOOL func_ov007_0213f8f0(u8 *p, u8 *base, u32 unused, u32 idx)
     goto cond;
 body:
     e = func_020b1888(base, data_ov007_021427e0[i]);
-    on = (q->m & (in << i)) ? in : 0;
+    on = (q->m & (1 << i)) ? 1 : 0;
     if (((Fl *)(p + 0x9c))->f2 == 0) {
         on = 0;
     }

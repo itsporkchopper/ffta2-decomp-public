@@ -1,0 +1,66 @@
+#include "types.h"
+
+typedef struct {
+    u32 w0;
+    u16 h4;
+    u16 h6;
+    u32 lo : 8;
+    u32 mid : 8;
+    s32 f16 : 1;
+    s32 f17 : 1;
+    s32 f18 : 1;
+} Ent;
+
+typedef struct {
+    u8 pad0[8];
+    u32 pad : 22;
+    u32 b22 : 1;
+    u32 pad23 : 4;
+    u32 b27 : 1;
+} Obj;
+
+typedef struct {
+    u8 pad0[0x7c];
+    void *rec;
+    u8 pad80[0x218 - 0x80];
+    u8 *tab;
+} Self;
+
+extern void func_020b491c(void *, s32, s32);
+extern Obj *func_020b1888(void *, s32);
+extern void func_020b02dc(void *, u32, s32);
+extern void func_020afb64(void *, u8);
+extern u32 func_020b8978(u32);
+extern void func_020afc78(void *, s32, u32);
+extern void func_020afc1c(void *, u8);
+extern void func_020afcdc(void *, u32);
+
+s32 func_ov011_02138254(Self *self, void *a, s32 b, s32 c) {
+    Ent *e = (Ent *)(self->tab + 0x84 + c * 12);
+    s32 t;
+    Obj *o;
+    t = e->f18;
+    if (e->f16) {
+        t = 0;
+    }
+    func_020b491c(self->rec, b, c);
+    o = func_020b1888(a, 5);
+    func_020b02dc(o, e->w0, 0);
+    o->b27 = e->f17;
+    o = func_020b1888(a, 0xe);
+    func_020afb64(o, t);
+    if (t != 0) {
+        func_020afc78(o, 0, func_020b8978(e->lo));
+        func_020afc1c(o, e->f17);
+    }
+    o = func_020b1888(a, 8);
+    func_020afb64(o, t);
+    if (t != 0) {
+        func_020afcdc(o, e->mid);
+        func_020afc1c(o, e->f17);
+    }
+    o = func_020b1888(a, 0xd);
+    o->b22 = e->f16;
+    o->b27 = 0;
+    return 1;
+}

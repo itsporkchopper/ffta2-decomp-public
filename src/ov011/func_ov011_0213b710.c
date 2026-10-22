@@ -1,0 +1,71 @@
+#include "types.h"
+
+typedef struct {
+    u32 w0;
+    u16 h4;
+    u16 h6;
+    u32 id : 16;
+    u32 pct : 8;
+    s32 f24 : 1;
+    s32 f25 : 1;
+    s32 f26 : 1;
+    s32 f27 : 1;
+    u32 rest : 4;
+} Item;
+
+typedef struct {
+    u32 w0;
+    u32 w4;
+    u32 pad0 : 22;
+    u32 f22 : 1;
+    u32 pad1 : 3;
+    u32 f26 : 1;
+    u32 f27 : 1;
+} Sub;
+
+typedef struct {
+    u8 pad0[0x7c];
+    void *o;
+    u8 pad80[0x218 - 0x80];
+    Item *p218;
+} Self;
+
+extern void func_020b491c(void *, s32, s32);
+extern Sub *func_020b1888(void *, s32);
+extern void func_020b02dc(void *, u32, s32);
+extern s32 func_020a4e88(s32);
+extern void func_020b0460(void *, s32);
+extern void func_020afb64(void *, s32);
+extern void func_020afcdc(void *, s32);
+
+s32 func_ov011_0213b710(Self *self, void *cont, s32 a, s32 idx) {
+    Item *it = &self->p218[idx];
+    Sub *p;
+    s32 flag;
+    flag = it->f26;
+    if (it->f24) {
+        flag = 0;
+    }
+    func_020b491c(self->o, a, idx);
+    p = func_020b1888(cont, 5);
+    func_020b02dc(p, it->w0, 0);
+    if (!it->f25 && !it->f27) {
+        p->f27 = 1;
+    } else {
+        p->f27 = 0;
+    }
+    if (!it->f25 && it->f27) {
+        func_020b0460(p, func_020a4e88(0x2a));
+    } else {
+        func_020b0460(p, func_020a4e88(0));
+    }
+    p = func_020b1888(cont, 8);
+    func_020afb64(p, (u8)flag);
+    if (flag != 0) {
+        func_020afcdc(p, it->pct);
+    }
+    p = func_020b1888(cont, 0xd);
+    p->f22 = it->f24;
+    func_020afb64(func_020b1888(cont, 0xe), 0);
+    return 1;
+}

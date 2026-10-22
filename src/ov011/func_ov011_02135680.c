@@ -1,0 +1,55 @@
+#include "types.h"
+
+typedef struct {
+    u32 pad : 2;
+    u32 f2 : 1;
+} G;
+
+typedef struct {
+    u8 pad0[0x5f4];
+    u32 w5f4;
+} Q;
+
+typedef struct {
+    u8 pad0[0x84];
+    Q *q;
+} Self;
+
+extern s32 func_020f1bb8(void);
+extern G *func_020a0c74(void);
+extern void *func_ov011_021345dc(Self *);
+extern s32 func_020f1aac(void);
+extern s32 func_020f1b68(void);
+extern s32 func_020f1a50(s32);
+extern void func_020efae0(void *, s32, u32, s32 *);
+
+s32 func_ov011_02135680(Self *self) {
+    void *obj;
+    s32 i;
+    s32 n;
+    s32 out;
+    s32 a;
+    if (func_020f1bb8() == 0) {
+        return 0;
+    }
+    if (!func_020a0c74()->f2) {
+        return 1;
+    }
+    obj = func_ov011_021345dc(self);
+    if (obj == 0) {
+        return 0;
+    }
+    a = func_020f1aac();
+    n = a + func_020f1b68();
+    i = 0;
+    goto cond;
+body:
+    func_020efae0(obj, func_020f1a50(i), (u8)self->q->w5f4, &out);
+    if (out != 0) {
+        return 1;
+    }
+    i++;
+cond:
+    if (i < n) goto body;
+    return 0;
+}

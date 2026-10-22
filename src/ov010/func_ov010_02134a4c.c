@@ -74,32 +74,30 @@ extern void func_ov010_02134a18(void);
 
 s32 func_ov010_02134a4c(A *a)
 {
-    u8 key[5];
     u16 buf38;
+    s32 r6;
     u16 buf36;
-    u8 cx;
-    u8 cy;
-    u32 t;
     s32 psel;
+    u8 key[5];
+    s32 r;
     s32 sel;
+    s32 one;
+    volatile u32 t;
+    u8 cx;
+    u32 ta;
     s32 p1;
     s32 p2;
     s32 done;
     s32 handle;
-    u32 ta;
-    u32 tb;
-    u32 keys;
-    s32 cnt;
-    s32 r6;
     s32 r7;
     s32 r8;
-    s32 one;
     s32 i;
     s32 flag;
-    s32 r;
+    u8 cy;
     void *obj;
-    void *obja;
-    void *objb;
+    u32 keys;
+    s32 cnt;
+    u32 tb;
 
     func_ov010_0213400c(a);
     func_0201b2b4(0x7f);
@@ -225,8 +223,8 @@ l2c:
                 if (flag == 0) {
                     func_020caa18(0);
                     if (sel == 0) {
-                        obja = data_ov010_021357a0->w28;
-                        func_020ca9bc((u8 *)obja + 0x7c);
+                        obj = data_ov010_021357a0->w28;
+                        func_020ca9bc((u8 *)obj + 0x7c);
                         func_020a2ae8(1);
                         func_020b274c(data_ov010_021357a0->w20, 0);
                         func_020b274c(data_ov010_021357a0->w28, 1);
@@ -237,7 +235,7 @@ l2c:
                             ta = func_020ca450();
                             if (ta != 0 && func_020ca3f8(&cx, &cy) != 0) {
                                 if (ta & 5) {
-                                    r = func_020ca7b4((u8 *)obja + 0x7c, cx, cy, 1);
+                                    r = func_020ca7b4((u8 *)obj + 0x7c, cx, cy, 1);
                                     cnt = 0;
                                     if (r != -1) {
                                         r6 = r;
@@ -252,7 +250,7 @@ l2c:
                                         func_020a2ae8(8);
                                     }
                                 } else if (ta & 2) {
-                                    r = func_020ca7b4((u8 *)obja + 0x7c, cx, cy, 1);
+                                    r = func_020ca7b4((u8 *)obj + 0x7c, cx, cy, 1);
                                     cnt = 0;
                                     if (r == -1) {
                                         if (r8 != 0) {
@@ -308,8 +306,8 @@ l2c:
                             }
                         }
                     } else if (sel == 4) {
-                        objb = data_ov010_021357a0->w2c;
-                        func_020ca9bc((u8 *)objb + 0x7c);
+                        obj = data_ov010_021357a0->w2c;
+                        func_020ca9bc((u8 *)obj + 0x7c);
                         func_020a2ae8(1);
                         func_020b274c(data_ov010_021357a0->w20, 0);
                         func_020b274c(data_ov010_021357a0->w2c, 1);
@@ -320,7 +318,7 @@ l2c:
                             tb = func_020ca450();
                             if (tb != 0 && func_020ca3f8(&cx, &cy) != 0) {
                                 if (tb & 5) {
-                                    r = func_020ca7b4((u8 *)objb + 0x7c, cx, cy, 1);
+                                    r = func_020ca7b4((u8 *)obj + 0x7c, cx, cy, 1);
                                     cnt = 0;
                                     if (r != -1) {
                                         r7 = r;
@@ -335,7 +333,7 @@ l2c:
                                         func_020a2ae8(8);
                                     }
                                 } else if (tb & 2) {
-                                    r = func_020ca7b4((u8 *)objb + 0x7c, cx, cy, 1);
+                                    r = func_020ca7b4((u8 *)obj + 0x7c, cx, cy, 1);
                                     cnt = 0;
                                     if (r == -1) {
                                         if (r8 != 0) {

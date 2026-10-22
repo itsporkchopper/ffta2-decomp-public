@@ -119,11 +119,11 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
     u8 lb[2];
     switch (ev->f0) {
     case 1: {
-        Cfg *c;
         void *v;
-        D *d;
-        u8 cnt;
         u32 i;
+        D *d;
+        Cfg *c;
+        u8 cnt;
         lh[0] = *(u16 *)(data_ov007_0214260c + 0xca);
         lh[1] = *(u16 *)(data_ov007_0214260c + 0xcc);
         lb[0] = data_ov007_0214230c[0x3ce];
@@ -159,8 +159,11 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         {
             void *r = func_020b1888((u8 *)o + 0x24, lh[i]);
             u32 fl = 0;
-            if (d->f0 == 0 && lb[i] == data_ov007_02142970[1]) {
-                fl = 1;
+            if (d->f0 == 0) {
+                fl = 0;
+                if (lb[i] == data_ov007_02142970[1]) {
+                    fl = 1;
+                }
             }
             func_020afb64(r, (u8)fl);
         }

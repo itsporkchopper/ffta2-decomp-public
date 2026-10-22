@@ -163,3 +163,227 @@ src/ov011/func_ov011_02137d10.c:
 src/ov011/func_ov011_02136738.c:
     complete
     .text       start:0x02136738 end:0x021367a4
+
+src/ov011/func_ov011_02137e28.c:
+    complete
+    .text       start:0x02137e28 end:0x02137f44
+
+src/ov011/func_ov011_02137f44.c:
+    complete
+    .text       start:0x02137f44 end:0x02137fb0
+
+src/ov011/func_ov011_02137fb0.c:
+    complete
+    .text       start:0x02137fb0 end:0x021380fc
+
+src/ov011/func_ov011_021380fc.c:
+    complete
+    .text       start:0x021380fc end:0x02138254
+
+src/ov011/func_ov011_0213adf8.c:
+    complete
+    .text       start:0x0213adf8 end:0x0213ae54
+
+src/ov011/func_ov011_021395ac.c:
+    complete
+    .text       start:0x021395ac end:0x02139660
+
+src/ov011/func_ov011_02138254.c:
+    complete
+    .text       start:0x02138254 end:0x021383ac
+
+src/ov011/func_ov011_02139660.c:
+    complete
+    .text       start:0x02139660 end:0x02139740
+
+src/ov011/func_ov011_0213ae54.c:
+    complete
+    .text       start:0x0213ae54 end:0x0213af3c
+
+src/ov011/func_ov011_021383ac.c:
+    complete
+    .text       start:0x021383ac end:0x0213855c
+
+src/ov011/func_ov011_0213855c.c:
+    complete
+    .text       start:0x0213855c end:0x021385e8
+
+src/ov011/func_ov011_0213af3c.c:
+    complete
+    .text       start:0x0213af3c end:0x0213af98
+
+src/ov011/func_ov011_02134c58.c:
+    complete
+    .text       start:0x02134c58 end:0x02134d94
+
+src/ov011/func_ov011_02134d94.c:
+    complete
+    .text       start:0x02134d94 end:0x02134e10
+
+src/ov011/func_ov011_02134e10.c:
+    complete
+    .text       start:0x02134e10 end:0x02134e98
+
+src/ov011/func_ov011_0213af98.c:
+    complete
+    .text       start:0x0213af98 end:0x0213afcc
+
+src/ov011/func_ov011_02139740.c:
+    complete
+    .text       start:0x02139740 end:0x021399fc
+
+src/ov011/func_ov011_02139be0.c:
+    complete
+    .text       start:0x02139be0 end:0x02139c00
+
+src/ov011/func_ov011_02139c00.c:
+    complete
+    .text       start:0x02139c00 end:0x02139c18
+
+src/ov011/func_ov011_02139cd0.c:
+    complete
+    .text       start:0x02139cd0 end:0x02139d20
+
+src/ov011/func_ov011_02139d20.c:
+    complete
+    .text       start:0x02139d20 end:0x02139d68
+
+src/ov011/func_ov011_021352b4.c:
+    complete
+    .text       start:0x021352b4 end:0x02135348
+
+src/ov011/func_ov011_02135068.c:
+    complete
+    .text       start:0x02135068 end:0x0213518c
+
+src/ov011/func_ov011_0213518c.c:
+    complete
+    .text       start:0x0213518c end:0x021352b4
+
+src/ov011/func_ov011_02138e4c.c:
+    complete
+    .text       start:0x02138e4c end:0x02138e8c
+
+src/ov011/func_ov011_0213afcc.c:
+    complete
+    .text       start:0x0213afcc end:0x0213b58c
+
+src/ov011/func_ov011_0213b58c.c:
+    complete
+    .text       start:0x0213b58c end:0x0213b5b8
+
+src/ov011/func_ov011_02138e8c.c:
+    complete
+    .text       start:0x02138e8c end:0x02138ecc
+
+src/ov011/func_ov011_0213b5b8.c:
+    complete
+    .text       start:0x0213b5b8 end:0x0213b65c
+
+src/ov011/func_ov011_0213b65c.c:
+    complete
+    .text       start:0x0213b65c end:0x0213b710
+
+src/ov011/func_ov011_0213b710.c:
+    complete
+    .text       start:0x0213b710 end:0x0213b864
+
+src/ov011/func_ov011_02138abc.c:
+    complete
+    .text       start:0x02138abc end:0x02138e4c
+
+src/ov011/func_ov011_021355d4.c:
+    complete
+    .text       start:0x021355d4 end:0x02135680
+
+src/ov011/func_ov011_02135680.c:
+    complete
+    .text       start:0x02135680 end:0x02135740
+
+src/ov011/func_ov011_02135740.c:
+    complete
+    .text       start:0x02135740 end:0x02135960
+
+src/ov011/func_ov011_0213bbf8.c:
+    complete
+    .text       start:0x0213bbf8 end:0x0213bc34
+
+src/ov011/func_ov011_0213bc34.c:
+    complete
+    .text       start:0x0213bc34 end:0x0213bc64
+
+src/ov011/func_ov011_0213bc64.c:
+    complete
+    .text       start:0x0213bc64 end:0x0213bc9c
+
+src/ov011/func_ov011_0213bc9c.c:
+    complete
+    .text       start:0x0213bc9c end:0x0213bd20
+
+src/ov011/func_ov011_02135960.c:
+    complete
+    .text       start:0x02135960 end:0x02135ba8
+
+src/ov011/func_ov011_0213ac3c.c:
+    complete
+    .text       start:0x0213ac3c end:0x0213ac9c
+
+src/ov011/func_ov011_0213ac9c.c:
+    complete
+    .text       start:0x0213ac9c end:0x0213ad00
+
+src/ov011/func_ov011_0213ad00.c:
+    complete
+    .text       start:0x0213ad00 end:0x0213adf8
+
+src/ov011/func_ov011_02135ba8.c:
+    complete
+    .text       start:0x02135ba8 end:0x02135e6c
+
+src/ov011/func_ov011_021370e0.c:
+    complete
+    .text       start:0x021370e0 end:0x02137258
+
+src/ov011/func_ov011_02135e6c.c:
+    complete
+    .text       start:0x02135e6c end:0x02135fa0
+
+src/ov011/func_ov011_0213a7f4.c:
+    complete
+    .text       start:0x0213a7f4 end:0x0213a9d4
+
+src/ov011/func_ov011_02135fa0.c:
+    complete
+    .text       start:0x02135fa0 end:0x02136088
+
+src/ov011/func_ov011_02138fa0.c:
+    complete
+    .text       start:0x02138fa0 end:0x02139078
+
+src/ov011/func_ov011_02136088.c:
+    complete
+    .text       start:0x02136088 end:0x02136310
+
+src/ov011/func_ov011_02139078.c:
+    complete
+    .text       start:0x02139078 end:0x021392a8
+
+src/ov011/func_ov011_021392a8.c:
+    complete
+    .text       start:0x021392a8 end:0x02139310
+
+src/ov011/func_ov011_0213c404.c:
+    complete
+    .text       start:0x0213c404 end:0x0213c4d8
+
+src/ov011/func_ov011_02134e98.c:
+    complete
+    .text       start:0x02134e98 end:0x02135068
+
+src/ov011/func_ov011_0213c4d8.c:
+    complete
+    .text       start:0x0213c4d8 end:0x0213c674
+
+src/ov011/func_ov011_02139310.c:
+    complete
+    .text       start:0x02139310 end:0x021393a4

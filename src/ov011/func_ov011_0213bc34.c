@@ -1,0 +1,9 @@
+#include "types.h"
+
+extern s32 func_ov011_0213bbf8(void *, void *);
+extern void func_0208a780(void *, void *, s32, s32, s32 (*)(void *, void *));
+
+void func_ov011_0213bc34(u8 *self, s32 n) {
+    u32 stk[28];
+    func_0208a780(stk, *(void **)(self + 0x218), 0x10, n, func_ov011_0213bbf8);
+}

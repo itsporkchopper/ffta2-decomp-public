@@ -1,0 +1,97 @@
+#include "types.h"
+
+typedef struct {
+    u8 *a;
+    u32 b;
+    u32 c;
+    s32 f0 : 1;
+    s32 f1 : 1;
+} Slot;
+
+typedef struct {
+    Slot s[0x90];
+    u8 order[0x90];
+    u8 tail[8];
+} Bank;
+
+typedef struct {
+    u8 pad[0x80];
+    u8 b80;
+    u8 pad2[3];
+    s32 f84 : 1;
+} Ent;
+
+typedef struct {
+    s8 bank;
+    u8 pad[7];
+    Bank banks[8];
+    u8 pad2[0x4cc8 - 8 - 8 * 0x998];
+    Ent ents[1];
+} St;
+
+typedef struct {
+    u32 w[2];
+    u32 pad : 27;
+    u32 f27 : 1;
+} Wf;
+
+typedef struct { u8 pad[0x7c]; u8 *sub; u8 pad2[0x84 - 0x80]; u8 *f84; u8 pad3[0x218 - 0x88]; St *st; } Obj;
+
+extern void func_020b491c(void *, u32, u32);
+extern Wf *func_020b1888(void *, u32);
+extern void func_020b02dc(void *, u32, u32);
+extern u32 func_020a4e88(u32);
+extern void func_020b0460(void *, u32);
+extern void func_020afc78(void *, u32, s32);
+extern void func_020afc1c(void *, u32);
+extern void func_020b0c04(void *, u32);
+extern void func_020b0dd4(void *, u32, void *, u32);
+extern void func_020b0b7c(void *, u32);
+
+s32 func_ov011_021399fc(Obj *o, void *h, u32 a2, u32 idx)
+{
+    St *st;
+    Bank *bank;
+    Slot *e;
+    Wf *w;
+    void *p;
+    Ent *ent;
+    u8 *s;
+    s32 v;
+
+    st = o->st;
+    bank = &st->banks[st->bank];
+    e = &bank->s[bank->order[idx]];
+
+    func_020b491c(o->sub, a2, idx);
+    w = func_020b1888(h, 0xb);
+    func_020b02dc(w, e->b, 0);
+    w->f27 = (e->f0 == 0);
+    if (e->f1) {
+        func_020b0460(w, func_020a4e88(0x2b));
+    } else {
+        func_020b0460(w, func_020a4e88(0));
+    }
+    p = func_020b1888(h, 8);
+    func_020afc78(p, 0, ((s8 *)e->a)[2]);
+    func_020afc1c(p, (u8)(e->f0 == 0));
+    p = func_020b1888(h, 5);
+    func_020afc78(p, 0, ((s8 *)e->a)[3]);
+    func_020afc1c(p, (u8)(e->f0 == 0));
+    p = func_020b1888(h, 0xd);
+    s = o->sub;
+    if (s == 0) {
+        v = 0;
+    } else {
+        v = *(s16 *)(s + 0x9e) * *(s16 *)(s + 0xa6)
+            + (*(s16 *)(s + 0xa8) + *(s16 *)(s + 0xa2));
+    }
+    ent = &st->ents[idx - v];
+    if (ent->f84) {
+        func_020b0c04(p, *(u32 *)(o->f84 + 0x80));
+        func_020b0dd4(p, 0, ent, 0x80);
+        ent->f84 = 0;
+    }
+    func_020b0b7c(p, ent->b80);
+    return 1;
+}

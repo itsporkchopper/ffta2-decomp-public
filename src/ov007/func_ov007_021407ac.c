@@ -9,23 +9,27 @@ extern u8 data_ov007_02142820[];
 extern u8 data_ov007_02142822[];
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void func_ov007_021407ac(u8 *p)
 {
-    s32 i, x, y, k;
-    u8 *b0;
-    u8 *b;
+    s32 i;
     E *e;
-    s32 idx;
+    s32 x;
+    s32 y;
+    E *b0;
+    s32 nx;
+    s32 ny;
+    u8 *b;
+    s32 yoff;
     s32 mn, mx, mnIdx, mxIdx;
-    s32 nx, ny, yoff;
-
+    s32 idx;
     i = 0;
-    b0 = p + 0x88;
+    b0 = (E *)(p + 0x88);
     goto c1;
 b1:
-    e = (E *)(b0 + i * 4);
+    e = &b0[i];
     func_02009594(e, 0, 4);
-    *(u16 *)(b0 + i * 4) = 0xffff;
+    b0[i].id = 0xffff;
     e->lo = 0xb;
     i++;
 c1:
@@ -53,23 +57,23 @@ b4:
         goto n4;
     }
     if (e->b5 == 0) {
-        k = 0;
+        i = 0;
         goto c5;
 b5:
-        if (e->m & (1 << k)) {
-            nx = x + *(s16 *)(data_ov007_02142820 + k * 4);
-            ny = y + *(s16 *)(data_ov007_02142822 + k * 4);
+        if (e->m & (1 << i)) {
+            nx = x + *(s16 *)(data_ov007_02142820 + i * 4);
+            ny = y + *(s16 *)(data_ov007_02142822 + i * 4);
             if (nx < 0 || nx >= 20) {
-                e->m &= ~(1 << k);
+                e->m &= ~(1 << i);
             } else if (ny < 0 || ny >= 20) {
-                e->m &= ~(1 << k);
+                e->m &= ~(1 << i);
             } else if (((E *)(p + 0x88 + (ny * 20 + nx) * 4))->b5 == 0) {
-                e->m &= ~(1 << k);
+                e->m &= ~(1 << i);
             }
         }
-        k++;
+        i++;
 c5:
-        if (k < 8) goto b5;
+        if (i < 8) goto b5;
     }
     if (e->b4) {
         s32 v = func_020f5e4c(e->id);

@@ -1,0 +1,38 @@
+#include "types.h"
+
+typedef struct { u8 pad[0x7c]; u8 *sub; u8 pad2[0x218 - 0x80]; u8 *st; } Obj;
+typedef struct { s32 a; s32 b; s32 c; } Msg;
+
+extern void func_020a0670(s32);
+extern void func_ov011_021394a0(void *, void *);
+extern void func_ov011_02138fa0(void *);
+
+s32 func_ov011_021395ac(Obj *o, s32 flag)
+{
+    u8 *st = o->st;
+    Msg m;
+    if (st[3] == 0) {
+        func_020a0670(0);
+    }
+    if (flag != 0) {
+        return 0;
+    }
+    if (st[3] == 0) {
+        u8 *s;
+        s32 v;
+        m.b = 0x8001;
+        s = o->sub;
+        if (s == 0) {
+            v = 0;
+        } else {
+            v = *(s16 *)(s + 0x9e) * (*(s16 *)(s + 0xa6) + *(s16 *)(s + 0xa4))
+                  + (*(s16 *)(s + 0xa8) + *(s16 *)(s + 0xa2));
+        }
+        m.c = v;
+        func_ov011_021394a0(o, &m);
+    } else {
+        func_ov011_02138fa0(o);
+        return 0;
+    }
+    return 1;
+}

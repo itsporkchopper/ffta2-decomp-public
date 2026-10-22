@@ -207,3 +207,11 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   a redundant `default: return`.
 - Reading a signed 1-bit bitfield and storing it into another struct gives
   the `lsl; asr #31; lsl; lsr` flag-copy pairs.
+- A duplicated early dead store on a local struct (`s.f0 = 1;` before the
+  other stores) creates the constant's register first and fixed ip/r3 swaps.
+  Declare read-only tables `const` so loads hoist above stores.
+- A jump table whose empty cases branch straight to the pop needs `return`
+  in those cases, not `break`. `switch (x) { case 0: case 7: ...; default: ... }`
+  gives `cmp 0; cmpne 7; bne` where if/else gives predicated `moveq`.
+- A redundant `else { fl = 0; }` plus a nested `fl = 0` gives
+  `mov r1,zeroReg; ...; moveq r1,#1` instead of a select.

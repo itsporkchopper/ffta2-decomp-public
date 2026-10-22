@@ -42,6 +42,7 @@ extern void func_020b278c(void *, s16, s16, u16, u16);
 extern void func_020b4c84(void *, void *, s32, s32);
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void func_ov011_02134c58(Self *self, s32 n, s32 idx, s32 flag) {
     s32 i;
     s32 m = 0x58;

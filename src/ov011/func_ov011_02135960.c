@@ -1,0 +1,112 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad0[8];
+    u32 pad8 : 22;
+    u32 f22 : 1;
+    u32 pad23 : 4;
+    u32 f27 : 1;
+    u32 pad28 : 4;
+    s16 hc;
+    u8 pade[2];
+    s16 h10;
+} P;
+
+typedef struct {
+    u8 pad0[0x66];
+    u16 h66;
+} P6c;
+
+typedef struct {
+    u8 pad0[0x6c];
+    P6c *p6c;
+    u8 pad70[0x80 - 0x70];
+    void *p80;
+} Q;
+
+typedef struct {
+    u8 pad0[0x80];
+    u8 b80;
+    u8 pad81[3];
+    s32 f84 : 1;
+    s32 pad84 : 31;
+    void *p88;
+    u16 h8c;
+    u8 pad8e[2];
+    s32 f90 : 1;
+    s32 pad90 : 31;
+    u8 pad94[0x94 - 0x94];
+} E;
+
+typedef struct {
+    u8 pad0[0x7c];
+    void *o;
+    u8 pad80[0x84 - 0x80];
+    Q *q;
+    u8 pad88[0x218 - 0x88];
+    u8 *e218;
+} Self;
+
+extern P *func_020b1888(void *, s32);
+extern void func_020b491c(void *, s32, s32);
+extern s32 func_020afaa0(P *);
+extern void func_020b18c4(void *, s8);
+extern void func_020b02dc(P *, void *, s32);
+extern s32 func_020a4e88(s32);
+extern void func_020b0460(P *, s32);
+extern void func_020b0c04(P *, void *);
+extern void func_020b0dd4(P *, s32, void *, s32);
+extern void func_020b0b7c(P *, u8);
+
+#pragma opt_lifetimes off
+s32 func_ov011_02135960(Self *self, void *x, s32 a, s32 idx) {
+    E *e = (E *)(self->e218 + idx * 0x94);
+    P *p;
+    s32 h8;
+    p = func_020b1888(x, 6);
+    h8 = p->h10;
+    p->f22 = idx != 5;
+    func_020b491c(self->o, a, idx);
+    p = func_020b1888(x, 2);
+    if (idx != 5) {
+        p->hc = func_020afaa0(p);
+    } else {
+        p->hc = func_020afaa0(p) - h8;
+    }
+    p = func_020b1888(x, 3);
+    if (idx != 5) {
+        p->hc = func_020afaa0(p);
+    } else {
+        p->hc = func_020afaa0(p) - h8;
+    }
+    p = func_020b1888(x, 4);
+    if (idx != 5) {
+        p->hc = func_020afaa0(p);
+    } else {
+        p->hc = func_020afaa0(p) - h8;
+    }
+    func_020b18c4(x, idx != 5 ? 0 : 3);
+    p = func_020b1888(x, 5);
+    func_020b02dc(p, e->p88, 0);
+    p->f27 = e->f90;
+    if (idx != 5) {
+        p->hc = func_020afaa0(p);
+        if (self->q->p6c->h66 & (1 << idx)) {
+            func_020b0460(p, func_020a4e88(0x2a));
+        } else {
+            func_020b0460(p, func_020a4e88(0));
+        }
+    } else {
+        func_020b0460(p, func_020a4e88(0));
+        p->hc = func_020afaa0(p) - h8;
+    }
+    p = func_020b1888(x, 7);
+    p->f22 = e->h8c != 0;
+    if (e->f84) {
+        func_020b0c04(p, self->q->p80);
+        func_020b0dd4(p, 0, e, 0x80);
+        e->f84 = 0;
+    }
+    func_020b0b7c(p, e->b80);
+    return 1;
+}

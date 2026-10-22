@@ -1,0 +1,78 @@
+#include "types.h"
+
+typedef struct {
+    u32 *p[8];
+    u32 *q[8];
+} St;
+
+typedef struct {
+    s8 bank;
+    s8 n;
+} St2;
+
+typedef struct { u8 pad[0x218]; St2 *st; } Obj2;
+
+typedef struct {
+    u8 pad[0x24];
+    u8 f24[0x1d4 - 0x24];
+    Obj2 *f1d4;
+    u8 pad2[0x218 - 0x1d8];
+    St *st;
+} Obj;
+
+extern void func_ov011_021346bc(void *, u32);
+extern void func_020ca704(void *);
+extern u32 *func_020b1888(void *, u32);
+extern void func_ov011_0213a9d4(void *, s32, u32);
+extern s32 func_ov011_02138e4c(void *);
+
+s32 func_ov011_0213a7f4(Obj *o)
+{
+    u32 **q;
+    St *st;
+    St2 *st2;
+    s32 i;
+
+    func_ov011_021346bc(o, 0x184);
+    st = o->st;
+    func_020ca704((u8 *)st + 0x40);
+    q = st->q;
+    st->p[0] = func_020b1888(o->f24, 8);
+    st->q[0] = func_020b1888(o->f24, 9);
+    st->p[1] = func_020b1888(o->f24, 0xb);
+    q[1] = func_020b1888(o->f24, 0xc);
+    st->p[2] = func_020b1888(o->f24, 0xe);
+    q[2] = func_020b1888(o->f24, 0xf);
+    st->p[3] = func_020b1888(o->f24, 0x11);
+    q[3] = func_020b1888(o->f24, 0x12);
+    st->p[4] = func_020b1888(o->f24, 0x14);
+    q[4] = func_020b1888(o->f24, 0x15);
+    st->p[5] = func_020b1888(o->f24, 0x17);
+    q[5] = func_020b1888(o->f24, 0x18);
+    st->p[6] = func_020b1888(o->f24, 0x1a);
+    q[6] = func_020b1888(o->f24, 0x1b);
+    st->p[7] = func_020b1888(o->f24, 0x1d);
+    q[7] = func_020b1888(o->f24, 0x1e);
+    st2 = o->f1d4->st;
+    i = 0;
+    goto cond;
+body:
+    st->p[i][2] &= ~0x400000;
+    q[i][2] &= ~0x400000;
+    i++;
+cond:
+    if (i < st2->n) goto body;
+    func_ov011_0213a9d4(o, st2->bank, 1);
+    if (func_ov011_02138e4c(o->f1d4) <= 1) {
+        u32 *w = func_020b1888(o->f24, 4);
+        w[2] &= ~0x400000;
+        w = func_020b1888(o->f24, 5);
+        w[2] &= ~0x400000;
+    } else {
+        u32 *w = func_020b1888(o->f24, 4);
+        w[2] |= 0x400000;
+        w = func_020b1888(o->f24, 5);
+        w[2] |= 0x400000;
+    }
+    return 0;
+}

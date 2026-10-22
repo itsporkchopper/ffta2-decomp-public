@@ -1,0 +1,44 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad0[0x5ec];
+    u16 hec;
+} Q;
+
+typedef struct {
+    u8 pad0[0x8c];
+    u16 h8c;
+    u8 pad8e[0x94 - 0x8e];
+} E;
+
+typedef struct {
+    u8 pad0[0x84];
+    Q *q;
+    u8 pad88[0x212 - 0x88];
+    u16 h212;
+    u8 pad214[0x218 - 0x214];
+    E *e218;
+} Self;
+
+extern void *func_ov011_021345dc(Self *);
+extern void func_020a2ae8(s32);
+extern s32 func_020efb70(void *, s32);
+extern s32 func_ov011_02135068(Self *, u32 *);
+
+s32 func_ov011_021352b4(Self *self, u32 *msg) {
+    E *e = &self->e218[msg[2]];
+    void *obj = func_ov011_021345dc(self);
+    if (self->q->hec != 3 && self->q->hec != 0x14) {
+        return 0;
+    }
+    if (e->h8c == 0) {
+        func_020a2ae8(0xa);
+    } else {
+        if (func_020efb70(obj, (u8)msg[2]) != 0) {
+            self->h212 = 0xcb2a;
+            return 1;
+        }
+        func_ov011_02135068(self, msg);
+    }
+    return 0;
+}

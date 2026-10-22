@@ -25,28 +25,31 @@ typedef struct {
 } Arg;
 
 extern Obj *func_ov011_021345dc(Self *);
-extern u16 func_020b4e18(void *, s32);
+extern s32 func_020b4e18(void *, s32);
 extern void func_020b8920(void *, u32);
 extern s32 func_0208ac10(void);
 extern void *func_020b1888(void *, s32);
-extern u16 func_020850f8(u32, s32, s32);
+extern u32 func_020850f8(u16, s32, s32);
 extern void func_020b02dc(void *, u32, s32);
 extern void func_02112360(void);
 extern void func_020a2b54(s32);
 extern void func_ov011_02134638(Self *);
 
-s32 func_ov011_02137e28(Self *self, Arg *arg) {
+void func_ov011_02137e28(Self *self, Arg *arg) {
     Obj *o = func_ov011_021345dc(self);
     Ent *e = (Ent *)(self->tab + 0x84 + arg->w8 * 12);
     u16 v = 0;
     void *p;
-    if (self->w208 == 0x63) {
+    switch (self->w208) {
+    case 0x63:
         o->h4e = e->h4;
         v = func_020b4e18(o, 0x28);
-    } else if (self->w208 == 0x64) {
+        break;
+    case 0x64:
         func_020b8920(o, e->h4);
         o->h50 = e->h4;
         v = func_020b4e18(o, 0x29);
+        break;
     }
     if (func_0208ac10() == 3 || func_0208ac10() == 6 || func_0208ac10() == 1 || func_0208ac10() == 2) {
         p = func_020b1888((u8 *)self + 0x24, 0x15);
@@ -57,5 +60,4 @@ s32 func_ov011_02137e28(Self *self, Arg *arg) {
     func_02112360();
     func_020a2b54(0);
     func_ov011_02134638(self);
-    return 0;
 }

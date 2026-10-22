@@ -1,0 +1,93 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad0[0xb9];
+    s8 b9;
+    s8 ba;
+} Map;
+
+typedef struct {
+    u8 pad0[0x5ec];
+    u16 h5ec;
+} Rec;
+
+typedef struct {
+    u32 w0;
+    u16 h4;
+    u16 h6;
+    s32 pad8 : 17;
+    s32 f17 : 1;
+} Ent;
+
+typedef struct {
+    u8 pad0[0x7c];
+    Map *map;
+    u8 pad80[4];
+    Rec *rec;
+    u8 pad88[0x208 - 0x88];
+    s32 w208;
+    u8 pad20c[6];
+    u16 h212;
+    u8 pad214[0x218 - 0x214];
+    u8 *tab;
+} Self;
+
+typedef struct {
+    u32 w0;
+    u32 w4;
+    s32 w8;
+} Arg;
+
+extern void *func_ov011_021345dc(Self *);
+extern s32 func_020b4e18(void *, s32);
+extern s32 func_020b87b0(void *, u32);
+extern void func_020a2b54(s32);
+extern void func_ov011_02134638(Self *);
+extern void func_ov011_02137e28(Self *, Arg *);
+
+s32 func_ov011_02137fb0(Self *self, Arg *arg) {
+    void *o = func_ov011_021345dc(self);
+    Ent *e = (Ent *)(self->tab + 0x84 + arg->w8 * 12);
+    u32 v;
+    if (self->map != 0) {
+        self->map->b9 = -1;
+    }
+    if (self->map != 0) {
+        self->map->ba = -1;
+    }
+    if (self->w208 == 0x65) {
+        if (self->map != 0) {
+            self->map->ba = 10;
+        }
+        return 1;
+    }
+    if (self->rec->h5ec != 0x10) {
+        if (self->map != 0) {
+            self->map->ba = 10;
+        }
+        return 1;
+    }
+    if (e->f17) {
+        if (self->map != 0) {
+            self->map->ba = 10;
+        }
+        return 1;
+    }
+    if (self->w208 == 0x64) {
+        v = e->h4;
+        if (v == (u16)func_020b4e18(o, 0x29)) {
+            func_020a2b54(0);
+            func_ov011_02134638(self);
+            return 0;
+        }
+        if (func_020b87b0(o, v) != 0) {
+            if (self->map != 0) {
+                self->map->ba = 11;
+            }
+            self->h212 = 0xcb26;
+            return 2;
+        }
+    }
+    func_ov011_02137e28(self, arg);
+    return 0;
+}

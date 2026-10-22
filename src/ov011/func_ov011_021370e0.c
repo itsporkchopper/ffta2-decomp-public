@@ -1,0 +1,88 @@
+#include "types.h"
+
+typedef struct {
+    u32 w0;
+    u16 h4;
+    u16 h6;
+    u32 lo : 8;
+    u32 mid : 8;
+    s32 b16 : 1;
+    s32 b17 : 1;
+    s32 b18 : 1;
+} Ent;
+
+typedef struct {
+    u8 pad0[0x200];
+    u8 b200;
+    u8 pad201[3];
+    s32 f204 : 1;
+} Sub;
+
+typedef struct {
+    u8 pad0[8];
+    u32 w8;
+} Obj;
+
+typedef struct {
+    u8 pad0[8];
+    u32 pad22 : 22;
+    s32 f22 : 1;
+} Obj2;
+
+typedef struct {
+    u8 pad0[0x84];
+    u32 w84;
+} In;
+
+typedef struct {
+    u8 pad0[0x7c];
+    void *rec;
+    u8 pad80[4];
+    In *in;
+    u8 pad88[0x218 - 0x88];
+    u8 *tab;
+} Self;
+
+extern void func_020b491c(void *, s32, s32);
+extern Obj *func_020b1888(void *, s32);
+extern void func_020b02dc(void *, u32, s32);
+extern void func_020afb64(void *, u8);
+extern s32 func_020b8978(u32);
+extern void func_020afc78(void *, s32, s32);
+extern void func_020afcdc(void *, u32);
+extern void func_020b0c04(void *, u32);
+extern void func_020b0dd4(void *, s32, void *, s32);
+extern void func_020b0b7c(void *, u32);
+
+s32 func_ov011_021370e0(Self *self, void *a, s32 b, s32 c) {
+    u8 *tab = self->tab;
+    Ent *e = (Ent *)(tab + 0x6a0) + (c + 1);
+    Sub *sub = (Sub *)(tab + 0x88) + c;
+    s32 x = e->b18;
+    Obj *o;
+    if (e->b16) {
+        x = 0;
+    }
+    func_020b491c(self->rec, b, c);
+    func_020b02dc(func_020b1888(a, 0xc), e->w0, 0);
+    o = func_020b1888(a, 0xd);
+    func_020afb64(o, x);
+    if (x != 0) {
+        func_020afc78(o, 0, func_020b8978(e->lo));
+    }
+    o = func_020b1888(a, 5);
+    func_020afb64(o, x);
+    if (x != 0) {
+        func_020afcdc(o, e->mid);
+    }
+    o = func_020b1888(a, 0x11);
+    if (sub->f204) {
+        func_020b0c04(o, self->in->w84);
+        func_020b0dd4(o, 0, sub, 0x200);
+        sub->f204 = 0;
+    }
+    func_020b0b7c(o, sub->b200);
+    o->w8 |= 0x400000;
+    ((Obj2 *)func_020b1888(a, 0x18))->f22 = e->b16;
+    return 1;
+}

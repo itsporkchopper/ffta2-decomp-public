@@ -1,0 +1,57 @@
+#include "types.h"
+
+typedef struct {
+    u16 *p;
+    u32 w4;
+    u32 w8;
+    u32 wc;
+} Item;
+
+typedef struct {
+    Item item[0x90];
+    u8 idx[0x90];
+    s16 cnt;
+    s16 h992;
+    s16 h994;
+    s16 h996;
+} Ent;
+
+typedef struct {
+    s8 cur;
+    s8 n;
+    u8 b2;
+    u8 b3;
+    u16 h4;
+    s16 h6;
+    Ent e[8];
+} Tab;
+
+typedef struct {
+    u8 pad0[0x9e];
+    s16 h9e;
+} Map;
+
+typedef struct {
+    u8 pad0[0x7c];
+    Map *map;
+    u8 pad80[0x1d0 - 0x80];
+    void *w1d0;
+    u8 pad1d4[0x218 - 0x1d4];
+    Tab *tab;
+} Self;
+
+extern void func_ov011_0213a9d4(void *, s32, s32);
+extern void func_020b37c4(void *, s32, s32, s32);
+extern void func_020b3be0(void *, s32, s32, s32);
+extern void func_ov011_02138ecc(Self *);
+
+void func_ov011_021392a8(Self *self) {
+    Tab *t = self->tab;
+    Ent *e = &t->e[t->cur];
+    Map *m;
+    func_ov011_0213a9d4(self->w1d0, t->cur, 0);
+    m = self->map;
+    func_020b37c4(m, m->h9e, e->cnt, 0);
+    func_020b3be0(self->map, e->h994, e->h996, 1);
+    func_ov011_02138ecc(self);
+}

@@ -1,0 +1,48 @@
+#include "types.h"
+
+typedef struct {
+    u32 w0;
+    u32 w4;
+    u32 w8;
+} Msg;
+
+typedef struct {
+    u32 w0;
+    u16 h4;
+    u16 h6;
+    u32 id : 16;
+    u32 rest : 16;
+} Item;
+
+typedef struct {
+    u8 pad0[0x620];
+    s32 f0 : 1;
+} Big;
+
+typedef struct {
+    u8 pad0[0x84];
+    Big *p84;
+    u8 pad88[0x218 - 0x88];
+    Item *p218;
+} Self;
+
+extern void func_02111634(u32);
+extern void func_020e0bfc(s32, s32);
+extern s32 func_020e115c(void);
+extern void func_ov011_0213dcd8(Big *, s32, u32, s32, s32);
+
+void func_ov011_0213b5b8(Self *self, Msg *msg) {
+    u32 c = (u16)(u16)self->p218[msg->w8].id;
+    s32 five = 1;
+    func_02111634(c);
+    func_020e0bfc(0x24, c != 0 ? five : 0);
+    if (msg->w4 != 0x8003) {
+        five = 0;
+    }
+    if (self->p84->f0) {
+        if (func_020e115c() != 0) {
+            five = 1;
+        }
+    }
+    func_ov011_0213dcd8(self->p84, 0x11, c, five, 0);
+}
