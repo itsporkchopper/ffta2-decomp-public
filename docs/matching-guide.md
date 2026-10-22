@@ -224,3 +224,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   needs a block-scoped local with propagation off.
 - `if (c) { ...; return 0; } return 1;` fixed epilogue order where if/else
   did not.
+- Constants used in a loop (0, 0x1c) are hoisted into registers by mwcc on
+  its own; write literals, not named locals, then permute statement order to
+  fix the top-of-function `mov` order.
+- `if (r != 2) {A} else if (r == 2) {B}` reproduces a redundant `bne`; a
+  goto to a trailing `return 1` reproduces a shared return block.

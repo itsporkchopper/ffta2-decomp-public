@@ -14,11 +14,8 @@ extern void func_ov011_0213bd20(void *);
 s32 func_ov011_0213d238(Self *self) {
     func_ov011_02134aec();
     self->w21c &= ~0x200;
-    {
-        u32 v = 0x10;
-        self->h1fe = v;
-        func_ov011_021346bc(self, v << 4);
-    }
+    self->h1fe = 0x10;
+    func_ov011_021346bc(self, self->h1fe << 4);
     func_ov011_0213bd20(self);
     return 0;
 }

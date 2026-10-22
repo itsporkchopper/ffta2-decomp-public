@@ -1,0 +1,112 @@
+#include "types.h"
+
+typedef struct {
+    s16 h0;
+    s16 h2;
+    u32 w[32];
+} Tab;
+
+typedef struct {
+    u8 pad0[0x208];
+    u32 w208;
+    u8 pad20c[0x218 - 0x20c];
+    Tab *tab;
+} Self;
+
+typedef struct {
+    u8 pad0[4];
+    u8 b4 : 1;
+} Ent;
+
+typedef struct {
+    u32 w0;
+    u32 w4;
+} L8;
+
+extern u8 *func_ov011_021345dc(Self *);
+extern void func_ov011_02134bbc(Self *);
+extern u32 func_020b4e18(u8 *, s32);
+extern s32 func_0208ac10(void);
+extern s32 func_020bc1e8(u8 *);
+extern Ent *func_020cb02c(s32);
+extern void func_020b7ffc(void *, L8 *);
+extern s32 func_0208a674(L8 *, u32);
+extern s32 func_020b7c40(u8 *, u32, u32 *);
+extern void func_0208a780(void *, void *, s32, s32, void *);
+extern s32 func_ov011_02137674(s32 *, s32 *);
+extern u8 func_ov011_02137600(Self *);
+extern void func_020e0bfc(s32, s32);
+
+void func_ov011_021376b0(Self *self) {
+    L8 l8;
+    u32 l10;
+    u8 buf[100];
+    u8 *o = func_ov011_021345dc(self);
+    Tab *tab = self->tab;
+    u32 a5;
+    u32 a10;
+    u32 x;
+    s32 k;
+    s32 i;
+    u32 sel;
+    Ent *p;
+    s32 r;
+    tab->h0 = 0;
+    if (self->w208 == 0x63 || self->w208 == 0x64 || self->w208 == 0x65) {
+        tab->h2 = 0;
+        return;
+    }
+    func_ov011_02134bbc(self);
+    a5 = (u8)func_020b4e18(o, 5);
+    a10 = (u8)func_020b4e18(o, 0xa);
+    if (func_0208ac10() == 3) {
+        x = (u8)func_020b4e18(o, 0xa);
+        if (x != 0) {
+            tab->w[tab->h2] = x;
+            tab->h2 = tab->h2 + 1;
+        }
+        x = (u8)func_020b4e18(o, 0xb);
+        if (x != 0) {
+            tab->w[tab->h2] = x;
+            tab->h2 = tab->h2 + 1;
+        }
+        if (func_020bc1e8(o) != 0) {
+            tab->w[tab->h2] = 0x56;
+            tab->h2 = tab->h2 + 1;
+        }
+    } else {
+        k = 1;
+        goto c1;
+    b1:
+        if (tab->h2 >= 0x20) {
+            goto done;
+        }
+        p = func_020cb02c(k);
+        func_020b7ffc((u8 *)p + 4, &l8);
+        if (func_0208a674(&l8, a5) != 0 || p->b4) {
+            r = func_020b7c40(o, (u8)k, &l10);
+            if (k == a10 || p->b4 || r != 0) {
+                tab->w[tab->h2] = (u8)k;
+                tab->h2 = tab->h2 + 1;
+            }
+        }
+        k++;
+    c1:
+        if (k < 0x60) goto b1;
+    }
+done:
+    func_0208a780(buf, tab->w, 4, tab->h2, func_ov011_02137674);
+    sel = func_ov011_02137600(self);
+    i = 0;
+    goto c2;
+b2:
+    if (sel == tab->w[i]) {
+        tab->h0 = i;
+        goto fin;
+    }
+    i++;
+c2:
+    if (i < tab->h2) goto b2;
+fin:
+    func_020e0bfc(0x25, tab->h2 > 1);
+}
