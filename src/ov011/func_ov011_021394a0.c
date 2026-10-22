@@ -52,15 +52,21 @@ extern void func_02112360(void);
 extern void func_020a2b54(s32);
 extern void func_ov011_02134638(Self *);
 
+#pragma opt_lifetimes off
 void func_ov011_021394a0(Self *self, Msg *m) {
-    Tab *t = self->tab;
-    Ent *e = &t->e[t->cur];
-    u8 ix = e->idx[m->w8];
-    Item *it = &e->item[ix];
-    Obj *o = func_ov011_021345dc(self);
+    Ent *e;
+    Tab *t;
+    u8 ix;
+    Item *it;
+    Obj *o;
     u32 w;
     u32 flag;
     s32 i;
+    t = self->tab;
+    e = &t->e[t->cur];
+    ix = e->idx[m->w8];
+    it = &e->item[ix];
+    o = func_ov011_021345dc(self);
     func_020f1850(o, t->b2, *e->item[ix].p, 1);
     w = func_020efae0(o, e->item[ix].p, t->b2, &flag);
     if ((w & 0x20) && flag != 0) {

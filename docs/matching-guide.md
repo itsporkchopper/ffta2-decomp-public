@@ -215,3 +215,12 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   gives `cmp 0; cmpne 7; bne` where if/else gives predicated `moveq`.
 - A redundant `else { fl = 0; }` plus a nested `fl = 0` gives
   `mov r1,zeroReg; ...; moveq r1,#1` instead of a select.
+- A call through a function pointer loaded into r2 with r1 untouched since
+  entry is `f(self, msg)`. A u32 bitfield `id:16` read gives the double
+  `lsl/lsr` that `(u16)` casts on a plain u32 cannot.
+- Big functions: `#pragma opt_lifetimes off` + `opt_propagation off` and
+  locals declared in the ROM's r4..r11 order gave an exact register match.
+  A constant kept in a register (smulbb operand, `add r2,r3,#0x3e8` base)
+  needs a block-scoped local with propagation off.
+- `if (c) { ...; return 0; } return 1;` fixed epilogue order where if/else
+  did not.

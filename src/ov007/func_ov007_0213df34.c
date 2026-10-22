@@ -107,25 +107,30 @@ c3:
         c1 = 0;
         if (i >= (s32)r.f4) r.f4 = -1;
         {
-            u8 *ew = (u8 *)&r.e[0].w;
-            u8 *ev = &r.e[0].v;
-            u8 *ew1 = (u8 *)&r.e[1].w;
-            u8 *ev1 = &r.e[1].v;
+            u8 *ew1;
+            u8 *ev;
+            u8 *ew;
+            u8 *ev1;
+            ew = (u8 *)&r.e[0].w;
+            ev = &r.e[0].v;
+            ew1 = (u8 *)&r.e[1].w;
+            ev1 = &r.e[1].v;
             i = r.f8 - 1;
             goto cj1;
         bj1:
-            if (func_ov007_0213df14(*(u16 *)(ew + i * 4)) < ev[i * 4]) {
-                c1 = (u8)(c1 + 1);
-            } else {
-                k = i;
-                goto ck1;
-            bk1:
-                *(u16 *)(ew + k * 4) = *(u16 *)(ew1 + k * 4);
-                ev[k * 4] = ev1[k * 4];
-                k++;
-            ck1:
-                if (k < r.f8 - 1) goto bk1;
-            }
+            if (func_ov007_0213df14(*(u16 *)(ew + i * 4)) < ev[i * 4]) goto inc1;
+            k = i;
+            goto ck1;
+        bk1:
+            *(u16 *)(ew + k * 4) = *(u16 *)(ew1 + k * 4);
+            ev[k * 4] = ev1[k * 4];
+            k++;
+        ck1:
+            if (k < r.f8 - 1) goto bk1;
+            goto nx1;
+        inc1:
+            c1 = (u8)(c1 + 1);
+        nx1:
             i--;
         cj1:
             if (i >= 0) goto bj1;

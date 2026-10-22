@@ -74,9 +74,9 @@ extern void func_021115c8(u16);
 
 #pragma opt_lifetimes off
 s32 func_ov011_02135348(Self *self) {
-    P *arr[6];
+    P *B[3];
+    P *A[3];
     s32 j;
-    P **pp;
     s32 t;
     E *e;
     s32 r;
@@ -93,30 +93,28 @@ s32 func_ov011_02135348(Self *self) {
         P *p = func_020b1888((u8 *)self + 0x24, 0xe);
         p->w8 |= 0x40000000;
     }
-    arr[0] = func_020b1888((u8 *)self + 0x24, 4);
-    arr[1] = func_020b1888((u8 *)self + 0x24, 5);
-    arr[2] = func_020b1888((u8 *)self + 0x24, 6);
-    arr[3] = func_020b1888((u8 *)self + 0x24, 7);
-    arr[4] = func_020b1888((u8 *)self + 0x24, 8);
-    arr[5] = func_020b1888((u8 *)self + 0x24, 9);
-    pp = arr;
+    A[0] = func_020b1888((u8 *)self + 0x24, 4);
+    A[1] = func_020b1888((u8 *)self + 0x24, 5);
+    A[2] = func_020b1888((u8 *)self + 0x24, 6);
+    B[0] = func_020b1888((u8 *)self + 0x24, 7);
+    B[1] = func_020b1888((u8 *)self + 0x24, 8);
+    B[2] = func_020b1888((u8 *)self + 0x24, 9);
     if (self->q->hec == 0x14 || self->q->hec == 3) {
         j = 0;
         goto c1;
     b1:
         {
-            P *p = pp[j];
+            P *p = A[j];
             j++;
             p->h12 = p->s0->he + 0x13;
         }
     c1:
         if (j < 3) goto b1;
         j = 0;
-        pp = arr + 3;
         goto c2;
     b2:
         {
-            P *p = pp[j];
+            P *p = B[j];
             j++;
             p->he = p->s0->ha + 0x13;
         }
@@ -129,18 +127,17 @@ s32 func_ov011_02135348(Self *self) {
         goto c3;
     b3:
         {
-            P *p = pp[j];
+            P *p = A[j];
             j++;
             p->h12 = p->s0->he;
         }
     c3:
         if (j < 3) goto b3;
         j = 0;
-        pp = arr + 3;
         goto c4;
     b4:
         {
-            P *p = pp[j];
+            P *p = B[j];
             j++;
             p->he = p->s0->ha;
         }

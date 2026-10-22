@@ -391,3 +391,15 @@ src/ov011/func_ov011_02139310.c:
 src/ov011/func_ov011_021393a4.c:
     complete
     .text       start:0x021393a4 end:0x021394a0
+
+src/ov011/func_ov011_02135348.c:
+    complete
+    .text       start:0x02135348 end:0x021355d4
+
+src/ov011/func_ov011_02137600.c:
+    complete
+    .text       start:0x02137600 end:0x02137674
+
+src/ov011/func_ov011_021394a0.c:
+    complete
+    .text       start:0x021394a0 end:0x021395ac
