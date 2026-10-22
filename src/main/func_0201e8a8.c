@@ -11,7 +11,6 @@ void func_0201e8a8(void)
     K *k = &data_02125fe4;
     u16 keys = ((*(vu16 *)0x04000130 | *(vu16 *)0x027fffa8) ^ 0x2fff) & 0x2fff;
     u16 prev;
-    u32 fl;
     if (k->fa > 0 || (k->f14 & 1)) {
         k->fb &= ~3;
         if (k->fa > 0) {
@@ -37,21 +36,20 @@ void func_0201e8a8(void)
     k->f4 = k->f2;
     k->f0 = keys;
     if (keys != 0 && k->f8 == keys) {
-        fl = k->fb;
-        if ((fl & 3) == 0) {
-            k->fb = fl | 1;
+        if ((k->fb & 3) == 0) {
+            k->fb |= 1;
             k->f10 = k->fc;
-        } else if (fl & 1) {
+        } else if (k->fb & 1) {
             if (k->f10 > 0) k->f10--;
             if (k->f10 == 0) {
-                k->fb = (fl & ~1) | 2;
+                k->fb = (k->fb & ~1) | 2;
                 k->f10 = k->fd;
-                k->f4 = k->f4 | (keys & k->fe);
+                k->f4 |= keys & k->fe;
             }
-        } else if (fl & 2) {
+        } else if (k->fb & 2) {
             if (k->f10 > 0) k->f10--;
             if (k->f10 == 0) {
-                k->f4 = k->f4 | (keys & k->fe);
+                k->f4 |= keys & k->fe;
                 k->f10 = k->fd;
             }
         }

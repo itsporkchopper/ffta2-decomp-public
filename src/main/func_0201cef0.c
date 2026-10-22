@@ -8,11 +8,12 @@ extern void func_0201b38c(u32 i, u32 v);
 extern void func_0201b3ac(u32 i, u32 v);
 extern u32 func_0201b3c4(u32 i, u32 a, u32 b);
 
+
 u32 func_0201cef0(u32 a)
 {
     s32 i;
-    s32 j;
     T *p;
+    s32 j;
     func_0201c0ec();
     for (i = 0; i < 0x20; i++) {
         p = func_0201c2d0(i);

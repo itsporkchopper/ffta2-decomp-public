@@ -429,3 +429,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   needs `opt_propagation off` to keep `mov r1,#0; add lr,r1,#1`.
 - Two pool entries for the same address that mwcc merges into one register
   (func_0201f5bc) is still open.
+- Keeping a result in one variable across a fallback
+  (`r = f(); if (r == 0) { ...; r = g(); } return r;`) put params in the
+  ROM's high registers. Assigning a call result to a named local before
+  comparing (`x = f(); if (x != k)`) fixed a cmp operand order.

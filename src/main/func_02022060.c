@@ -1,0 +1,128 @@
+#include "types.h"
+
+typedef struct {
+    u32 *p;
+    u8 pad[8];
+    u8 c;
+} Sub34;
+
+typedef struct {
+    u8 *f0;
+    u8 *f4;
+    u8 *f8;
+    u8 *fc;
+    u8 *f10;
+    u8 *f14;
+    u8 *f18;
+    u8 *f1c;
+    u32 *f20;
+    u8 n24;
+    u8 n25;
+    u8 n26;
+    u8 pad[0x44 - 0x27];
+} Obj;
+
+extern void *func_02030214(u32, u32);
+extern void func_02009594(void *, u32, u32);
+extern u8 *func_02021e84(void *, u8 *);
+extern u8 *func_02021ee4(void *, u8 *);
+extern u8 *func_02021d04(void *, u8 *);
+extern u32 func_02036aac(u32, u32, u32);
+
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+Obj *func_02022060(u8 *src, u32 flag)
+{
+    s32 i;
+    s32 k;
+    s32 j;
+    Obj *o;
+
+    o = func_02030214(0x44, 0);
+    func_02009594(o, 0, 0x44);
+    o->n24 = *src++;
+    if (o->n24 != 0) {
+        o->f0 = func_02030214(o->n24 * 0x44, 0);
+        func_02009594(o->f0, 0, o->n24 * 0x44);
+        o->f4 = func_02030214(o->n24, 0);
+        func_02009594(o->f4, 0, o->n24);
+        i = 0;
+        goto c1;
+    b1:
+        src = func_02021e84(o->f0 + i * 0x44, src);
+        o->f4[i] = *src - 1;
+        src++;
+        i++;
+    c1:
+        if (i < o->n24) goto b1;
+    }
+    o->n25 = *src++;
+    if (o->n25 != 0) {
+        o->f8 = func_02030214(o->n25 * 0x34, 0);
+        func_02009594(o->f8, 0, o->n25 * 0x34);
+        o->fc = func_02030214(o->n25 * 0x34, 0);
+        func_02009594(o->fc, 0, o->n25 * 0x34);
+        o->f10 = func_02030214(o->n25 << 4, 0);
+        func_02009594(o->f10, 0, o->n25 << 4);
+        o->f14 = func_02030214(o->n25 * 0x44, 0);
+        func_02009594(o->f14, 0, o->n25 * 0x44);
+        o->f18 = func_02030214(o->n25, 0);
+        func_02009594(o->f18, 0, o->n25);
+        i = 0;
+        goto c2;
+    b2:
+        src = func_02021ee4(o->f8 + i * 0x34, src);
+        src = func_02021ee4(o->fc + i * 0x34, src);
+        src = func_02021d04(o->f10 + i * 16, src);
+        src = func_02021e84(o->f14 + i * 0x44, src);
+        o->f18[i] = *src - 1;
+        src++;
+        i++;
+    c2:
+        if (i < o->n25) goto b2;
+    }
+    o->n26 = *src++;
+    if (o->n26 != 0) {
+        o->f1c = func_02030214(o->n26, 0);
+        func_02009594(o->f1c, 0, o->n26);
+        o->f20 = func_02030214(o->n26 << 2, 0);
+        func_02009594(o->f20, 0, o->n26 << 2);
+        i = 0;
+        goto c3;
+    b3:
+        o->f1c[i] = *src++;
+        if (flag != 0) {
+            if (o->f1c[i] == 1) {
+                o->f20[i] = func_02036aac(0, 0x50, 5);
+            } else if (o->f1c[i] == 3) {
+                o->f20[i] = func_02036aac(0, 0x50, 1);
+            }
+        } else {
+            o->f20[i] = func_02036aac(0, 0x50, 6);
+        }
+        i++;
+    c3:
+        if (i < o->n26) goto b3;
+    }
+    if (flag != 0) {
+        i = 0;
+        goto c4;
+    b4:
+        {
+            Sub34 *s = (Sub34 *)(o->f8 + i * 0x34);
+            j = 0;
+            goto c5;
+        b5:
+            k = j * 2 + 1;
+            s->p[k] += 0x1555;
+            j++;
+        c5:
+            if (j < s->c) goto b5;
+        }
+        i++;
+    c4:
+        if (i < o->n25) goto b4;
+    }
+    return o;
+}
