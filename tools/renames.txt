@@ -14,3 +14,7 @@ func_02019464 _f2d
 func_0201955c _fflt
 func_020190ac _fdiv
 func_02019f48 _u32_div_f
+func_02018074 _dmul
+func_02017b04 _dadd
+func_0201858c _dsub
+func_0201a144 _ddiv

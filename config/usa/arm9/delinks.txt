@@ -2495,3 +2495,87 @@ src/main/func_0201bdb4.c:
 src/main/func_0201be3c.c:
     complete
     .text       start:0x0201be3c end:0x0201bf2c
+
+src/main/func_0201aa7c.c:
+    complete
+    .text       start:0x0201aa7c end:0x0201aaf0
+
+src/main/func_0201aa20.c:
+    complete
+    .text       start:0x0201aa20 end:0x0201aa50
+
+src/main/func_0201aa50.c:
+    complete
+    .text       start:0x0201aa50 end:0x0201aa7c
+
+src/main/func_0201cd68.c:
+    complete
+    .text       start:0x0201cd68 end:0x0201ce30
+
+src/main/func_0201bf2c.c:
+    complete
+    .text       start:0x0201bf2c end:0x0201bf8c
+
+src/main/func_0201bf8c.c:
+    complete
+    .text       start:0x0201bf8c end:0x0201c010
+
+src/main/func_0201ce30.c:
+    complete
+    .text       start:0x0201ce30 end:0x0201cef0
+
+src/main/func_0201c010.c:
+    complete
+    .text       start:0x0201c010 end:0x0201c0d4
+
+src/main/func_0201c0d4.c:
+    complete
+    .text       start:0x0201c0d4 end:0x0201c0ec
+
+src/main/func_0201c0ec.c:
+    complete
+    .text       start:0x0201c0ec end:0x0201c0fc
+
+src/main/func_0201c0fc.c:
+    complete
+    .text       start:0x0201c0fc end:0x0201c140
+
+src/main/func_020142dc.c:
+    complete
+    .text       start:0x020142dc end:0x02014ad4
+
+src/main/func_02014ad4.c:
+    complete
+    .text       start:0x02014ad4 end:0x02014eb0
+
+src/main/func_02014eb0.c:
+    complete
+    .text       start:0x02014eb0 end:0x0201524c
+
+src/main/func_0201c140.c:
+    complete
+    .text       start:0x0201c140 end:0x0201c1a4
+
+src/main/func_0201c1a4.c:
+    complete
+    .text       start:0x0201c1a4 end:0x0201c208
+
+src/main/func_0201c208.c:
+    complete
+    .text       start:0x0201c208 end:0x0201c26c
+
+src/main/func_0201c26c.c:
+    complete
+    .text       start:0x0201c26c end:0x0201c2d0
+
+src/main/func_0201c2d0.c:
+    complete
+    .text       start:0x0201c2d0 end:0x0201c334
+
+src/main/func_0201c334.c:
+    complete
+    .text       start:0x0201c334 end:0x0201c364
+
+src/main/func_0201c364.c:
+    complete
+    .text       start:0x0201c364 end:0x0201c38c

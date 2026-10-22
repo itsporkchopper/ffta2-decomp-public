@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #include "types.h"
 
 typedef struct {
@@ -30,14 +31,13 @@ extern void func_0201a6fc(List *l, Node *n);
 
 void func_0201a920(Node *n, u32 id, u32 start, u32 end, u16 group)
 {
-    Flags f;
+    u32 v = 0;
 
     n->f0 = id;
     n->start = start;
-    f.rest = 0;
-    f.group = group;
+    v = (v & ~0xff) | (group & 0xff);
     n->end = end;
-    n->flags = f;
+    *(u32 *)&n->flags = v;
     func_0201a6b8(&n->sub, 4);
     if (data_02121998 == 0) {
         func_0201a6b8(&data_0212199c, 4);

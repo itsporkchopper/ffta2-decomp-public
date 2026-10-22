@@ -410,3 +410,10 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   access width/offset reproduces repeated `lsl/lsr` field reads.
 - A pointer reload after a null test (`ldr r2,[r0]; cmp; ldrne r0,[r0]`)
   matched by reading through `((void *volatile *)p)[0]`.
+- Soft-double helpers are named: `_dadd` 0x02017b04, `_dmul` 0x02018074,
+  `_dsub` 0x0201858c, `_ddiv` 0x0201a144 (confirmed from call sites).
+  fdlibm code (acos, atan2, fmod, pow) matches from plain double C with
+  `HI(x)`/`LO(x)` macros over the parameter's address; split `a*C1 + b*C2`
+  into two statements when operand order is off. An integrator can find
+  a runtime name's address from `check` output ("X is not a symbol" plus
+  the original `bl` target on that line).

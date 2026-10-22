@@ -1,0 +1,90 @@
+#include "types.h"
+
+typedef struct {
+    u32 start;
+    u32 end;
+} Range;
+
+typedef struct {
+    u8 *head;
+    u8 *tail;
+} L2;
+
+typedef struct {
+    u16 group : 8;
+    u16 align : 7;
+    u16 flag : 1;
+} Attr;
+
+typedef struct {
+    u16 group : 8;
+    u16 align : 7;
+    u16 flag : 1;
+} Attr2;
+
+typedef struct {
+    u16 magic;
+    u16 attr;
+    u32 size;
+    u32 prev;
+    u32 next;
+} Blk;
+
+typedef struct {
+    u8 pad[8];
+    L2 used;
+    u16 grp;
+} Heap;
+
+extern void func_0201a9cc(Range *r, void *blk);
+extern void *func_0201a9f8(L2 *l, void *blk);
+extern Blk *func_0201aa50(Range *r, u16 magic);
+extern void *func_0201aa20(L2 *l, void *n, void *after);
+extern void func_02009414(u32 a, u32 b, u32 c);
+
+u32 func_0201aaf0(Heap *h, void *blk, u32 addr, u32 size, u16 flag)
+{
+    Range lo;
+    Range hi;
+    Range mid;
+    void *p;
+    Blk *b;
+    u32 gap;
+    u32 e;
+    u32 g;
+    u32 r5;
+
+    func_0201a9cc(&lo, blk);
+    r5 = addr - 0x10;
+    hi.end = lo.end;
+    lo.end = r5;
+    hi.start = size + addr;
+    p = func_0201a9f8((L2 *)h, blk);
+    if (lo.end - lo.start >= 0x14) {
+        p = func_0201aa20((L2 *)h, func_0201aa50(&lo, 0x4652), p);
+    } else {
+        lo.end = lo.start;
+    }
+    if (hi.end - hi.start >= 0x14) {
+        func_0201aa20((L2 *)h, func_0201aa50(&hi, 0x4652), p);
+    } else {
+        hi.start = hi.end;
+    }
+    gap = hi.start - lo.end;
+    if ((u8)*(u32 *)((u8 *)h - 4) & 1) {
+        func_02009414(0, lo.end, gap);
+    }
+    mid.start = r5;
+    mid.end = hi.start;
+    b = func_0201aa50(&mid, 0x5544);
+    b->attr &= ~0x8000;
+    b->attr |= (flag & 1) << 15;
+    e = lo.end;
+    b->attr &= ~0x7f00;
+    b->attr |= (((u16)((u32)b - e)) & 0x7f) << 8;
+    g = h->grp;
+    b->attr &= ~0xff;
+    b->attr |= g & 0xff;
+    func_0201aa20((L2 *)((u8 *)h + 8), b, *(void **)((u8 *)h + 0xc));
+    return addr;
+}

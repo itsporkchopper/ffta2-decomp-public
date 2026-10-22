@@ -51,6 +51,10 @@ static inline int ISUPPER(int c)
 char *func_02012f28(double x, char *buff, Fmt f)
 {
     Dec dec;
+    s32 prec;
+    u8 conv;
+    u8 alt;
+    u8 sgn;
     const B5 *sB5;
     const B4 *sB4;
     Form form;
@@ -66,7 +70,11 @@ char *func_02012f28(double x, char *buff, Fmt f)
     s32 i1;
     s32 digits;
 
-    if (f.prec > 509) {
+    sgn = f.sign;
+    alt = f.alt;
+    conv = f.conv;
+    prec = f.prec;
+    if (prec > 509) {
         return 0;
     }
     form.style = 0;
@@ -86,19 +94,19 @@ char *func_02012f28(double x, char *buff, Fmt f)
     case 'I':
         if (x < 0.0) {
             p = buff - 5;
-            if (ISUPPER(f.conv)) { sB5 = (const B5 *)data_0211bcf4; *(B5 *)p = *sB5; } else { sB5 = (const B5 *)data_0211bcfc; *(B5 *)p = *sB5; }
+            if (ISUPPER(conv)) { sB5 = (const B5 *)data_0211bcf4; *(B5 *)p = *sB5; } else { sB5 = (const B5 *)data_0211bcfc; *(B5 *)p = *sB5; }
         } else {
             p = buff - 4;
-            if (ISUPPER(f.conv)) { sB4 = (const B4 *)data_0211bd04; *(B4 *)p = *sB4; } else { sB4 = (const B4 *)data_0211bd08; *(B4 *)p = *sB4; }
+            if (ISUPPER(conv)) { sB4 = (const B4 *)data_0211bd04; *(B4 *)p = *sB4; } else { sB4 = (const B4 *)data_0211bd08; *(B4 *)p = *sB4; }
         }
         return p;
     case 'N':
         if (dec.sign) {
             p = buff - 5;
-            if (ISUPPER(f.conv)) { sB5 = (const B5 *)data_0211bd0c; *(B5 *)p = *sB5; } else { sB5 = (const B5 *)data_0211bd14; *(B5 *)p = *sB5; }
+            if (ISUPPER(conv)) { sB5 = (const B5 *)data_0211bd0c; *(B5 *)p = *sB5; } else { sB5 = (const B5 *)data_0211bd14; *(B5 *)p = *sB5; }
         } else {
             p = buff - 4;
-            if (ISUPPER(f.conv)) { sB4 = (const B4 *)data_0211bd1c; *(B4 *)p = *sB4; } else { sB4 = (const B4 *)data_0211bd20; *(B4 *)p = *sB4; }
+            if (ISUPPER(conv)) { sB4 = (const B4 *)data_0211bd1c; *(B4 *)p = *sB4; } else { sB4 = (const B4 *)data_0211bd20; *(B4 *)p = *sB4; }
         }
         return p;
     }
@@ -107,38 +115,38 @@ char *func_02012f28(double x, char *buff, Fmt f)
     p = buff;
     *--p = 0;
 
-    switch (f.conv) {
+    switch (conv) {
     case 'g':
     case 'G':
-        if (dec.length > f.prec) {
-            func_02012e04(&dec, f.prec);
+        if (dec.length > prec) {
+            func_02012e04(&dec, prec);
         }
-        if (dec.exp < -4 || dec.exp >= f.prec) {
-            if (f.alt) {
-                f.prec--;
+        if (dec.exp < -4 || dec.exp >= prec) {
+            if (alt) {
+                prec--;
             } else {
-                f.prec = dec.length - 1;
+                prec = dec.length - 1;
             }
-            if (f.conv == 'g') {
-                f.conv = 'e';
+            if (conv == 'g') {
+                conv = 'e';
             } else {
-                f.conv = 'E';
+                conv = 'E';
             }
             goto e_format;
         }
-        if (f.alt) {
-            f.prec -= dec.exp + 1;
+        if (alt) {
+            prec -= dec.exp + 1;
         } else {
-            if ((f.prec = dec.length - (dec.exp + 1)) < 0) {
-                f.prec = 0;
+            if ((prec = dec.length - (dec.exp + 1)) < 0) {
+                prec = 0;
             }
         }
         goto f_format;
     case 'e':
     case 'E':
     e_format:
-        if (dec.length > f.prec + 1) {
-            func_02012e04(&dec, f.prec + 1);
+        if (dec.length > prec + 1) {
+            func_02012e04(&dec, prec + 1);
         }
         n = dec.exp;
         sign = '+';
@@ -151,12 +159,12 @@ char *func_02012f28(double x, char *buff, Fmt f)
             n /= 10;
         }
         *--p = sign;
-        *--p = f.conv;
-        if (buff - p + f.prec > 509) {
+        *--p = conv;
+        if (buff - p + prec > 509) {
             return 0;
         }
-        if (dec.length < f.prec + 1) {
-            for (n = f.prec + 1 - dec.length + 1; --n;) {
+        if (dec.length < prec + 1) {
+            for (n = prec + 1 - dec.length + 1; --n;) {
                 *--p = '0';
             }
         }
@@ -164,15 +172,15 @@ char *func_02012f28(double x, char *buff, Fmt f)
         for (n = dec.length; --n;) {
             *--p = *--q;
         }
-        if (f.prec || f.alt) {
+        if (prec || alt) {
             *--p = '.';
         }
         *--p = dec.text[0];
         if (dec.sign) {
             *--p = '-';
-        } else if (f.sign == 1) {
+        } else if (sgn == 1) {
             *--p = '+';
-        } else if (f.sign == 2) {
+        } else if (sgn == 2) {
             *--p = ' ';
         }
         break;
@@ -182,8 +190,8 @@ char *func_02012f28(double x, char *buff, Fmt f)
         if ((frac = dec.length - dec.exp - 1) < 0) {
             frac = 0;
         }
-        if (frac > f.prec) {
-            func_02012e04(&dec, dec.length - (frac - f.prec));
+        if (frac > prec) {
+            func_02012e04(&dec, dec.length - (frac - prec));
             if ((frac = dec.length - dec.exp - 1) < 0) {
                 frac = 0;
             }
@@ -196,7 +204,7 @@ char *func_02012f28(double x, char *buff, Fmt f)
             return 0;
         }
         q = (char *)dec.text + dec.length;
-        t = f.prec - frac;
+        t = prec - frac;
         for (i1 = 0; i1 < t; i1++) {
             *--p = '0';
         }
@@ -206,7 +214,7 @@ char *func_02012f28(double x, char *buff, Fmt f)
         for (; i2 < frac; i2++) {
             *--p = '0';
         }
-        if (f.prec || f.alt) {
+        if (prec || alt) {
             *--p = '.';
         }
         if (intd) {
@@ -221,9 +229,9 @@ char *func_02012f28(double x, char *buff, Fmt f)
         }
         if (dec.sign) {
             *--p = '-';
-        } else if (f.sign == 1) {
+        } else if (sgn == 1) {
             *--p = '+';
-        } else if (f.sign == 2) {
+        } else if (sgn == 2) {
             *--p = ' ';
         }
         break;

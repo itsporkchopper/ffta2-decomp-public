@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern double func_0201a144(double, double);
+extern double _ddiv(double, double);
 extern double func_02016b14(double);
 extern double func_020163d4(double);
 
@@ -81,7 +81,7 @@ double func_02014ad4(double y, double x)
     } else if (hx < 0 && k < -60) {
         z = 0.0;
     } else {
-        z = func_020163d4(func_02016b14(func_0201a144(y, x)));
+        z = func_020163d4(func_02016b14(_ddiv(y, x)));
     }
     switch (m) {
     case 0:

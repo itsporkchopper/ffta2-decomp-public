@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern double func_02017b04(double, double);
-extern double func_02018074(double, double);
-extern double func_0201858c(double, double);
-extern double func_0201a144(double, double);
+extern double _dadd(double, double);
+extern double _dmul(double, double);
+extern double _dsub(double, double);
+extern double _ddiv(double, double);
 extern double func_02016b14(double);
 extern const double data_021195b4[];
 extern const double data_021195d4[];

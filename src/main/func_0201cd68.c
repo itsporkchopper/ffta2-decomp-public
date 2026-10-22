@@ -8,25 +8,20 @@ extern u32 func_0201c38c(u32 a, u32 b, u32 c, u32 d);
 extern void func_02007b60(u32 a, u32 b);
 extern void func_0201cd20(void);
 
+
 u32 func_0201cd68(u32 *a, u32 b, u32 c, u32 d)
 {
     u32 *p;
-    u32 s;
     u32 e;
+    u32 s;
     u32 r;
-    u32 n;
     if (func_0200aae4(a, b) != 0) {
         return 1;
     }
-    n = func_0200aaa8(a);
-    p = a + a[0x38 / 4] + b;
+    r = func_0200aaa8(a);
+    p = a + (a[0x38 / 4] + b);
     s = p[0x3c / 4];
-    if (b < n - 1) {
-        e = p[0x40 / 4];
-    } else {
-        e = a[8 / 4];
-    }
-    e -= s;
+    e = (b < r - 1 ? p[0x40 / 4] : a[8 / 4]) - s;
     if (d == 0) {
         return 0;
     }
