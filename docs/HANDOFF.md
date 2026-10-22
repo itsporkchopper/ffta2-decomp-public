@@ -1,33 +1,39 @@
 # Handoff
 
-State as of commit `docs: update handoff for cloud continuation` (2026-10-22).
+State as of commit `docs: update handoff after cloud session` (2026-10-22).
 Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
 
-- Matching decomp: 594/7629 functions (7.8%), 94,804/1,508,502 bytes (6.3%).
-  `ninja` rebuilds a ROM with the original SHA-1
+- Matching decomp: 2004/7629 functions (26.3%), 312,844/1,508,502 bytes
+  (20.7%). `ninja` rebuilds a ROM with the original SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
 - Per module (`python3 tools/progress.py`):
 
   | module | funcs | notes |
   |---|---|---|
-  | main | 0/6246 | not started; holds game code plus NitroSDK and MSL runtime |
-  | itcm | 47/60 | |
-  | ov000 | 47/81 | |
+  | main | 919/6246 | batches 050-080 done (0x02000000-0x02024b00); 081-250 not started |
+  | itcm | 47/60 | leftovers only (register-allocation near misses) |
+  | ov000 | 47/81 | leftovers only |
   | ov002 | 0/1 | |
-  | ov003 | 66/116 | |
-  | ov004 | 98/157 | |
-  | ov005 | 51/74 | |
-  | ov006 | 19/37 | |
-  | ov007 | 232/295 | first pass nearly done (batches 025-027 were cut short) |
-  | ov008 | 32/70 | first pass in progress (batches 028-032 were cut short) |
-  | ov009-ov015 | 2/492 | not started (ov011 has 2) |
+  | ov003 | 66/116 | leftovers only |
+  | ov004 | 98/157 | leftovers only |
+  | ov005 | 51/74 | leftovers only |
+  | ov006 | 19/37 | leftovers only |
+  | ov007 | 260/295 | first pass done |
+  | ov008 | 59/70 | first pass done |
+  | ov009 | 14/18 | first pass done |
+  | ov010 | 14/15 | first pass done |
+  | ov011 | 210/237 | first pass done |
+  | ov012 | 70/76 | first pass done |
+  | ov013 | 121/137 | first pass done |
+  | ov014 | 4/4 | complete |
+  | ov015 | 5/5 | complete |
 
-- 193 unregistered drafts sit in `src/` (files whose function is not yet
+- About 290 unregistered drafts sit in `src/` (files whose function is not
   marked `complete`). They are not built. Each is the best attempt so far;
   the next agent on that function should start from it. Most differ only
-  in register allocation.
+  in register allocation or conditional-move order.
 - Headless player works on the original and the rebuilt ROM (see Playing).
 - Native macOS target (spec Task 6) not started.
 
@@ -94,19 +100,36 @@ Only the integrator runs it (CPU heavy); batch agents are told not to.
 
 ### Batches left unfinished
 
-The 2026-10-22 session was paused with agents mid-run on batches 025, 026,
-027 (ov007) and 028-032 (ov008). Their registered matches were integrated and
-committed; their unmatched work survives as drafts. Regenerate batches
-(`python3 tools/batches.py`) before the next round; it puts the remaining
-functions back into new batches automatically. Batches 000-017 of that round
-were leftovers from earlier sessions (all register-allocation near misses)
-and were not re-dispatched.
+The 2026-10-22 cloud session ran a full first pass over ov007-ov015 and
+`main` batches 050-080 (batch numbers from the `batches.py` run at the start
+of that session). Every dispatched batch reported and was integrated; none
+is mid-run. Batches 000-017 (itcm, ov000-ov006 leftovers, all near misses)
+were not re-dispatched. Regenerate with `python3 tools/batches.py` before the
+next round: it drops matched functions and renumbers, so the remaining
+`main` functions above 0x02024b00 come first after the leftovers.
 
-Suggested order: finish ov007 and ov008, then ov009-ov015 (ov011 has 235),
-then `main`. Run `tools/permute.py sweep` on the 2-3-diff drafts between
-rounds (the first sweep matched `func_ov006_02133edc`; `func_01ff878c` and
-`func_01ff8aa0` stayed at score 60 after 8 minutes each; the rest of that
-list was not reached).
+Suggested order: `main` (about 5300 functions left, mostly game code above
+0x02024b00), then a second pass over the near-miss drafts with
+`tools/permute.py sweep`. The permuter was not run this session.
+
+Integrator notes from that session:
+- Agents can register a function while the integrator builds; a half-written
+  file can make one `ninja` run abort with no error text. Rebuild once
+  before investigating, and never commit unless the `OK ... 7ec7646c...`
+  line printed.
+- Agents leave drafts and registrations uncommitted while running; an
+  integrate + commit at any point is safe if the SHA-1 line is OK.
+- When `check` says `X is not a symbol` for a compiler runtime name, the
+  original `bl` target on that diff line is the address to name. Named so
+  far: `_ll_sdiv`, `_ll_udiv`, `_ull_mod`, `_u32_div_f`, `_dadd`, `_dsub`,
+  `_dmul`, `_ddiv`, `_dgr`, `_deq`, `_dls` (see tools/renames.txt). dsd
+  labels inside functions are exported, so a secondary entry point can be
+  renamed in symbols.txt directly; the remaining entry labels are named
+  `func_XXXXXXXX` (kind:label).
+- `_ll_ufrom_d` (probably 0x02017f6c) and the int/double converters
+  func_02017ff8 / func_02017f20 are still unnamed.
+- In `docs/agent-prompt.md` replace the repo path with the local checkout
+  path (`/home/user/ffta2-decomp` in the cloud container).
 
 ## Known failure patterns (open problems)
 
@@ -114,21 +137,33 @@ list was not reached).
   and scheduling but a different register assignment (callee-saved order,
   ip vs r2, etc.). Agents tried declaration-order permutation scripts
   (`match.py check FUNC /path/variant.c` checks an alternate file) with
-  partial success. Not tried yet: decomp-permuter (cloned into
-  `extern/decomp-permuter`, not wired up; it needs a compile script that
-  calls wibo+mwccarm and a scorer reading `match.py check`'s diff count).
+  partial success. `#pragma opt_lifetimes off` plus a declaration-order
+  search fixed many more in the 2026-10-22 session. decomp-permuter is
+  wired up (`tools/permute.py`) but has only had one short sweep.
 - Switch decision trees: `switch` on {1,4,5,12,13} compiles to a split at
   12, while the ROM splits at 5 (`func_ov004_0213b380`,
   `func_ov005_02137160`, `func_ov005_021376b8`). No case order or compiler
   version tried so far reproduces it. Possibly a different source form
   (nested switch or if-chain around a switch); unresolved.
-- Conditional-move order: 34 ROM functions have `movne rX, #0; moveq rX, #1`
-  and none is matched. mwcc emits `moveq #1; movne #0` for every source
-  form tried (`== 0`, `!x`, `? :`, if/else assign, pointer compare, `> 0`
+- Conditional-move order: partly solved.
+  `switch (x) { default: return 0; case 0: return 1; }` and the other
+  switch-with-default spellings in the matching guide give the ROM's order;
+  a straight-line `f = (x != C)` still cannot. Original note: 34 ROM
+  functions have `movne rX, #0; moveq rX, #1`; mwcc emits
+  `moveq #1; movne #0` for every plain source form tried (`== 0`, `!x`, `? :`, if/else assign, pointer compare, `> 0`
   on u32) and with every compiler version in `tools/bin/mwccarm`. Example:
   `func_ov003_0213ec1c`. Also `movmi #0` before `movpl #1` and abs/sign
   sequences (`func_ov004_02132fe0`, `func_ov004_021369a4`,
   `func_ov004_02136d70`).
+- Absolute constants: the ROM sometimes loads a bare constant (0, 0x400,
+  0x1000; SDK stack sizes) from the literal pool with no relocation, which
+  mwcc always folds into `mov`. These need absolute linker symbols
+  (func_020067c4, func_020067f8, func_02006eec, func_02007dd4, main).
+- Two pool entries for one address that mwcc merges (func_0201f5bc).
+  Sometimes `data_before + 4` works around it.
+- The `n >= 0` flag next to `abs(n)` (alloc wrapper func_0201f134): the ROM
+  has `movmi #0` before `movpl #1`; open in several ov011 and main drafts.
+- Sparse-switch split pivot (func_020040e8, func_0201368c printf core).
 - Large functions (e.g. `func_ov004_02134948` at 0xc80,
   `func_ov004_0213d284` at 0x9e0) have full drafts that differ
   in stack spill layout.
