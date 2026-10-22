@@ -74,30 +74,30 @@ extern void func_ov010_02134a18(void);
 
 s32 func_ov010_02134a4c(A *a)
 {
-    u16 buf38;
     s32 r6;
-    u16 buf36;
-    s32 psel;
-    u8 key[5];
-    s32 r;
-    s32 sel;
-    s32 one;
-    volatile u32 t;
-    u8 cx;
-    u32 ta;
-    s32 p1;
-    s32 p2;
-    s32 done;
-    s32 handle;
     s32 r7;
-    s32 r8;
+    u32 keys;
     s32 i;
     s32 flag;
-    u8 cy;
-    void *obj;
-    u32 keys;
-    s32 cnt;
     u32 tb;
+    void *obj;
+    s32 psel;
+    u8 key[5];
+    s32 sel;
+    s32 p1;
+    s32 p2;
+    u32 ta;
+    s32 one;
+    s32 done;
+    u8 cx;
+    u16 buf38;
+    u16 buf36;
+    u8 cy;
+    u32 t;
+    s32 r8;
+    s32 handle;
+    s32 cnt;
+    s32 r;
 
     func_ov010_0213400c(a);
     func_0201b2b4(0x7f);
@@ -183,14 +183,15 @@ l2c:
                     r = func_020ca7b4((u8 *)obj + 0x7c, cx, cy, 1);
                     cnt = 0;
                     if (r != -1) {
-                        if (r == psel) {
-                            keys = 1;
-                        } else {
+                        if (r != psel) {
                             sel = r;
                             psel = r;
                             keys = cnt;
+                            goto e0;
                         }
+                        keys = 1;
                     }
+e0:
                 }
             }
             if (keys & 0x40) {
@@ -256,13 +257,16 @@ l2c:
                                         if (r8 != 0) {
                                             keys = 2;
                                         }
-                                    } else if (r == p1) {
-                                        keys = 1;
                                     } else {
-                                        r6 = r;
-                                        p1 = r;
-                                        keys = cnt;
+                                        if (r != p1) {
+                                            r6 = r;
+                                            p1 = r;
+                                            keys = cnt;
+                                            goto ep1;
+                                        }
+                                        keys = 1;
                                     }
+ep1:
                                 }
                             }
                             if (keys & 0x40) {
@@ -270,16 +274,16 @@ l2c:
                                 if (r6 < 0) {
                                     r6 = 1;
                                 }
-                                func_020a2ae8(8);
                                 cnt = 0;
+                                func_020a2ae8(8);
                                 p1 = r6;
                             } else if (keys & 0x80) {
                                 r6++;
                                 if (r6 > 1) {
                                     r6 = 0;
                                 }
-                                func_020a2ae8(8);
                                 cnt = 0;
+                                func_020a2ae8(8);
                                 p1 = r6;
                             }
                             data_ov010_021357a0->wf0 = r6;
@@ -339,13 +343,16 @@ l2c:
                                         if (r8 != 0) {
                                             keys = 2;
                                         }
-                                    } else if (r == p2) {
-                                        keys = 1;
                                     } else {
-                                        r7 = r;
-                                        p2 = r;
-                                        keys = cnt;
+                                        if (r != p2) {
+                                            r7 = r;
+                                            p2 = r;
+                                            keys = cnt;
+                                            goto ep2;
+                                        }
+                                        keys = 1;
                                     }
+ep2:
                                 }
                             }
                             if (keys & 0x40) {
@@ -353,17 +360,17 @@ l2c:
                                 if (r7 < 0) {
                                     r7 = 2;
                                 }
-                                func_020a2ae8(8);
                                 cnt = 0;
                                 p2 = r7;
+                                func_020a2ae8(8);
                             } else if (keys & 0x80) {
                                 r7++;
                                 if (r7 > 2) {
                                     r7 = 0;
                                 }
-                                func_020a2ae8(8);
                                 cnt = 0;
                                 p2 = r7;
+                                func_020a2ae8(8);
                             }
                             data_ov010_021357a0->wf4 = r7;
                             if (keys & 2) {

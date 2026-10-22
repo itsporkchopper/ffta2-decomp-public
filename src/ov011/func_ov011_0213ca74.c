@@ -1,0 +1,302 @@
+#include "types.h"
+
+extern void func_ov011_02132fc0(void);
+extern void func_ov011_02133140(void);
+extern void func_ov011_02133aa8(void);
+extern void func_ov011_02133f78(void);
+extern void func_ov011_02134e98(void);
+extern void func_ov011_0213518c(void);
+extern void func_ov011_021352b4(void);
+extern void func_ov011_02135348(void);
+extern void func_ov011_021355d4(void);
+extern void func_ov011_02135740(void);
+extern void func_ov011_02135960(void);
+extern void func_ov011_02135ba8(void);
+extern void func_ov011_02135e6c(void);
+extern void func_ov011_02135fa0(void);
+extern void func_ov011_02136088(void);
+extern void func_ov011_021363e8(void);
+extern void func_ov011_02136454(void);
+extern void func_ov011_02136528(void);
+extern void func_ov011_02136648(void);
+extern void func_ov011_02136738(void);
+extern void func_ov011_021367a4(void);
+extern void func_ov011_021367e4(void);
+extern void func_ov011_02136d0c(void);
+extern void func_ov011_02137098(void);
+extern void func_ov011_021370e0(void);
+extern void func_ov011_02137a00(void);
+extern void func_ov011_02137ccc(void);
+extern void func_ov011_02137d10(void);
+extern void func_ov011_02137f44(void);
+extern void func_ov011_02137fb0(void);
+extern void func_ov011_021380fc(void);
+extern void func_ov011_02138254(void);
+extern void func_ov011_021385e8(void);
+extern void func_ov011_02139078(void);
+extern void func_ov011_021393a4(void);
+extern void func_ov011_021395ac(void);
+extern void func_ov011_02139740(void);
+extern void func_ov011_021399fc(void);
+extern void func_ov011_02139d68(void);
+extern void func_ov011_0213a7f4(void);
+extern void func_ov011_0213ac9c(void);
+extern void func_ov011_0213ad00(void);
+extern void func_ov011_0213ae54(void);
+extern void func_ov011_0213afcc(void);
+extern void func_ov011_0213b58c(void);
+extern void func_ov011_0213b5b8(void);
+extern void func_ov011_0213b65c(void);
+extern void func_ov011_0213b710(void);
+extern void func_ov011_0213b864(void);
+extern void func_ov011_0213bd20(void);
+extern void func_ov011_0213c404(void);
+extern void func_ov011_0213c4d8(void);
+extern void func_ov011_0213c674(void);
+extern void func_ov011_0213c79c(void);
+extern void func_ov011_0213d238(void);
+extern void func_ov011_0213d278(void);
+extern void func_ov011_0213d2c4(void);
+extern void func_ov011_0213d2e0(void);
+
+typedef struct {
+    u32 w0;
+    u16 h4;
+    u16 h6;
+    u16 h8;
+    u8 ba;
+    u8 bb;
+    u32 wc;
+    void *w10;
+    void *w14;
+    void *w18;
+    void *w1c;
+    void *w20;
+    void *w24;
+    void *w28;
+    void *w2c;
+} Cfg;
+
+typedef struct {
+    s32 a;
+    Cfg *c;
+    s32 b;
+} Hdr;
+
+typedef struct Obj {
+    u8 pad0[0x1cc];
+    struct Obj *w1cc;
+    struct Obj *w1d0;
+    struct Obj *w1d4;
+} Obj;
+
+typedef struct {
+    u8 pad0[0x78];
+    u32 w78;
+    u32 w7c;
+    u32 w80;
+    u32 w84;
+    Obj *w88;
+    Obj *w8c;
+    Obj *w90;
+    Obj *w94;
+    Obj *w98;
+    Obj *w9c;
+    Obj *wa0;
+    Obj *wa4;
+    Obj *wa8;
+    Obj *wac;
+    Obj *wb0;
+    Obj *wb4;
+    Obj *wb8;
+    Obj *wbc;
+    Obj *wc0;
+    Obj *wc4;
+} Self;
+
+extern s32 func_0208ac10(void);
+extern void func_02009594(void *, s32, s32);
+extern Obj *func_020b1cfc(s32, s32, void *, Hdr *);
+
+void func_ov011_0213ca74(Self *self) {
+    Cfg cfg;
+    Hdr hdr;
+    Obj *a;
+    Obj *b;
+    Obj *c;
+    hdr.a = 0;
+    hdr.b = 0;
+    hdr.c = &cfg;
+    if (func_0208ac10() != 7) {
+        func_02009594(&cfg, 0, 0x30);
+        cfg.w0 = (u32)self;
+        cfg.wc = self->w78;
+        cfg.h4 = 0;
+        cfg.h6 = 0xc;
+        cfg.h8 = 0;
+        cfg.ba = 1;
+        cfg.w10 = func_ov011_02135348;
+        cfg.w18 = func_ov011_021355d4;
+        cfg.w1c = func_ov011_02135740;
+        cfg.w20 = func_ov011_02134e98;
+        cfg.w24 = func_ov011_021352b4;
+        cfg.w28 = func_ov011_0213518c;
+        cfg.w2c = func_ov011_02135960;
+        self->w88 = func_020b1cfc(0, 0x220, func_ov011_021367e4, &hdr);
+    }
+    func_02009594(&cfg, 0, 0x30);
+    cfg.w0 = (u32)self;
+    cfg.wc = self->w78;
+    cfg.h4 = 0x10;
+    cfg.h6 = 0xb;
+    cfg.h8 = 0;
+    cfg.ba = 1;
+    cfg.w10 = func_ov011_02136d0c;
+    cfg.w14 = func_ov011_0213d2e0;
+    cfg.w18 = func_ov011_02137098;
+    cfg.w2c = func_ov011_021370e0;
+    self->wa0 = func_020b1cfc(0, 0x220, func_ov011_021385e8, &hdr);
+    if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 7) {
+        func_02009594(&cfg, 0, 0x30);
+        cfg.w0 = (u32)self;
+        cfg.wc = self->w7c;
+        cfg.h4 = 0x11;
+        cfg.h6 = 0xb;
+        cfg.h8 = 3;
+        cfg.w10 = func_ov011_02139078;
+        cfg.w18 = func_ov011_021393a4;
+        cfg.w2c = func_ov011_021399fc;
+        cfg.w1c = func_ov011_02139740;
+        cfg.w28 = func_ov011_021395ac;
+        a = func_020b1cfc(0, 0x220, func_ov011_02139d68, &hdr);
+        self->wa4 = a;
+        func_02009594(&cfg, 0, 0x30);
+        cfg.w0 = (u32)self;
+        cfg.wc = self->w7c;
+        cfg.h4 = 0x13;
+        cfg.h6 = 0xffff;
+        cfg.h8 = 4;
+        cfg.w10 = func_ov011_0213ad00;
+        cfg.w14 = func_ov011_0213ac9c;
+        b = func_020b1cfc(0, 0x220, func_ov011_0213ae54, &hdr);
+        self->wac = b;
+        func_02009594(&cfg, 0, 0x30);
+        cfg.w0 = (u32)self;
+        cfg.wc = self->w7c;
+        cfg.h4 = 0x10;
+        cfg.h6 = 0xffff;
+        cfg.h8 = 2;
+        cfg.w14 = func_ov011_0213d2c4;
+        cfg.w10 = func_ov011_0213a7f4;
+        cfg.bb = 1;
+        c = func_020b1cfc(0, 0x220, func_ov011_0213ae54, &hdr);
+        self->wa8 = c;
+        a->w1cc = b;
+        a->w1d0 = c;
+        b->w1d4 = a;
+        c->w1d4 = a;
+    }
+    if (func_0208ac10() != 5 && func_0208ac10() != 7) {
+        func_02009594(&cfg, 0, 0x30);
+        cfg.w0 = (u32)self;
+        cfg.wc = self->w78;
+        cfg.h4 = 2;
+        cfg.h6 = 0xb;
+        cfg.h8 = 0;
+        cfg.ba = 1;
+        cfg.w10 = func_ov011_02135e6c;
+        cfg.w18 = func_ov011_02135fa0;
+        cfg.w2c = func_ov011_02136528;
+        cfg.w1c = func_ov011_02136088;
+        cfg.w20 = func_ov011_02135ba8;
+        cfg.w24 = func_ov011_02136454;
+        cfg.w28 = func_ov011_021363e8;
+        self->w8c = func_020b1cfc(0, 0x220, func_ov011_021367e4, &hdr);
+    }
+    if (func_0208ac10() != 5 && func_0208ac10() != 7) {
+        func_02009594(&cfg, 0, 0x30);
+        cfg.w0 = (u32)self;
+        cfg.wc = self->w78;
+        cfg.h4 = 9;
+        cfg.h6 = 0xb;
+        cfg.h8 = 0;
+        cfg.w10 = func_ov011_02137a00;
+        cfg.w14 = func_ov011_02137ccc;
+        cfg.w18 = func_ov011_02137d10;
+        cfg.w2c = func_ov011_021380fc;
+        cfg.w1c = func_ov011_02137fb0;
+        cfg.w28 = 0;
+        self->wb4 = func_020b1cfc(0, 0x220, func_ov011_021385e8, &hdr);
+    }
+    if (func_0208ac10() == 0 || func_0208ac10() == 4) {
+        func_02009594(&cfg, 0, 0x30);
+        cfg.w0 = (u32)self;
+        cfg.wc = self->w78;
+        cfg.h4 = 0x12;
+        cfg.h6 = 0xc;
+        cfg.h8 = 0;
+        cfg.w10 = func_ov011_02137a00;
+        cfg.w14 = func_ov011_02137ccc;
+        cfg.w18 = func_ov011_02137d10;
+        cfg.w2c = func_ov011_02138254;
+        cfg.w1c = func_ov011_02137fb0;
+        cfg.w28 = func_ov011_02137f44;
+        self->wbc = func_020b1cfc(0, 0x220, func_ov011_021385e8, &hdr);
+    }
+    if (func_0208ac10() == 0 || func_0208ac10() == 4) {
+        func_02009594(&cfg, 0, 0x30);
+        cfg.w0 = (u32)self;
+        cfg.wc = self->w78;
+        cfg.h4 = 0x12;
+        cfg.h6 = 0xc;
+        cfg.h8 = 0;
+        cfg.w10 = func_ov011_0213afcc;
+        cfg.w14 = func_ov011_0213b58c;
+        cfg.w18 = func_ov011_0213b5b8;
+        cfg.w2c = func_ov011_0213b710;
+        cfg.w1c = func_ov011_0213b65c;
+        self->wb8 = func_020b1cfc(0, 0x220, func_ov011_0213b864, &hdr);
+    }
+    if (func_0208ac10() == 3 || func_0208ac10() == 6) {
+        func_02009594(&cfg, 0, 0x30);
+        cfg.w0 = (u32)self;
+        cfg.wc = self->w78;
+        cfg.h4 = 0xe;
+        cfg.h6 = 0xb;
+        cfg.h8 = 0;
+        cfg.ba = 1;
+        cfg.w10 = func_ov011_0213d278;
+        cfg.w18 = func_ov011_02136738;
+        cfg.w2c = func_ov011_021367a4;
+        cfg.w20 = func_ov011_02136648;
+        self->w90 = func_020b1cfc(0, 0x220, func_ov011_021367e4, &hdr);
+    }
+    if (func_0208ac10() == 0 || func_0208ac10() == 4) {
+        func_02009594(&cfg, 0, 0x30);
+        cfg.w0 = (u32)self;
+        cfg.wc = self->w78;
+        cfg.h4 = 0xb;
+        cfg.h6 = 0xb;
+        cfg.h8 = 0;
+        cfg.ba = 1;
+        cfg.w10 = func_ov011_0213d238;
+        cfg.w18 = func_ov011_0213c404;
+        cfg.w2c = func_ov011_0213c674;
+        cfg.w1c = func_ov011_0213c4d8;
+        cfg.w20 = func_ov011_0213bd20;
+        self->w9c = func_020b1cfc(0, 0x220, func_ov011_0213c79c, &hdr);
+    }
+    if (func_0208ac10() != 3 && func_0208ac10() != 6 && func_0208ac10() != 5 && func_0208ac10() != 7) {
+        self->w94 = func_020b1cfc(0, 0x98, func_ov011_02133140, &hdr);
+    }
+    if (func_0208ac10() == 0 || func_0208ac10() == 4) {
+        self->w98 = func_020b1cfc(0, 0x5a4, func_ov011_02133aa8, &hdr);
+    }
+    if (func_0208ac10() == 5) {
+        self->wc0 = func_020b1cfc(0, 0xa0, func_ov011_02133f78, &hdr);
+    }
+    if (func_0208ac10() == 3 || func_0208ac10() == 6 || func_0208ac10() == 7) {
+        return;
+    }
+    self->wc4 = func_020b1cfc(0, 0x8c, func_ov011_02132fc0, &hdr);
+}

@@ -234,3 +234,12 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   by splitting `w = i + w` into `w2 = i + w`.
 - A u16 parameter stops re-truncation before a `strh`. An explicit
   `else w = 0` lets mwcc share one `mov ip,#0` with another zero store.
+- `switch (x) { default: v = 0; break; case 0: v = 1; }` gives the
+  `movne #0; moveq #1` order for a flag assigned to a variable (confirmed
+  twice now; try it on every conditional-move-order diff).
+- mwcc colors compiler temps (hoisted constants, folded zeros) before user
+  variables; params get higher registers than locals. `void *z` with
+  `(u32)z` keeps a zero copy as a real variable. For scripted searches,
+  score with a difflib-aligned instruction diff: positional counts blow up
+  when the size is off by one instruction. Prefix scratch files uniquely;
+  sibling agents share the scratchpad.

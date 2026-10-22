@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 
 typedef struct {
@@ -165,3 +166,4 @@ cond:
     }
     return n;
 }
+#pragma opt_lifetimes reset
