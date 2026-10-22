@@ -60,9 +60,8 @@ s32 func_0200b388(F *f) {
                 {
                     T *o = f->out;
                     u32 a = d.f0;
-                    u32 b = d.f4;
                     o->a = a;
-                    o->b = b;
+                    o->b = d.f4;
                 }
                 return 0;
             }

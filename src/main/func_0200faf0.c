@@ -1,0 +1,36 @@
+#include "types.h"
+typedef struct { u32 *f0; u8 pad4[0x1c - 4]; u32 f1c; u32 f20; u32 f24; u32 f28; u32 f2c; u32 f30; u32 f34; u32 f38; u32 f3c; u8 pad40[0x104 - 0x40]; u32 f104; u32 f108; u32 f10c; u32 f110; u32 f114; } G;
+extern G data_02120b20;
+extern struct { u32 f0; u32 f4; } data_0211e9c8;
+extern void func_02000b9c(u32);
+extern u32 func_02008b2c(void);
+extern void func_02008b40(u32);
+extern void func_020072d4(u32 *);
+extern void func_0200f2c8(void *);
+extern void func_0200f918(G *);
+BOOL func_0200faf0(u32 a, u32 b, u32 c, u32 d, u32 e, s32 f, u32 g2, u32 h, u32 i) {
+    G *g = (G *)(u32)&data_02120b20;
+    u32 s;
+    func_02000b9c(0x02000bc4);
+    s = func_02008b2c();
+    while (g->f114 & 4) {
+        func_020072d4(&g->f10c);
+    }
+    g->f114 |= 4;
+    g->f38 = d;
+    g->f3c = e;
+    func_02008b40(s);
+    g->f1c = a;
+    g->f20 = b;
+    g->f24 = c;
+    g->f2c = g2;
+    g->f30 = h;
+    g->f34 = i;
+    if (f != 0) {
+        func_0200f2c8(func_0200f918);
+        return 1;
+    }
+    data_02120b20.f104 = data_0211e9c8.f4;
+    func_0200f918(g);
+    return *g->f0 == 0;
+}

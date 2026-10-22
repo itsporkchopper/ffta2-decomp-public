@@ -24,24 +24,31 @@ extern void func_0200e414(u32);
 extern void func_0200e58c(void);
 extern void func_02008b9c(u32);
 
-void func_0200e63c(u32 a, u32 b, u32 c)
-{
-    u32 flag = 0;
-    u32 t0, t1;
-    u32 ime;
-    u32 s0, s1, sv;
-    volatile u32 w;
-    vu32 *tick = (vu32 *)0x27ffc3c;
-    u32 x, y;
-    u32 d0;
 
+#pragma opt_lifetimes off
+void func_0200e63c(u32 pa, u32 pb, u32 pc)
+{
+    u32 flag;
+    u32 t0, t1, d0, ime;
+    u32 b, a, c;
+    struct {
+        u32 sv, s1, s0;
+        vu32 w;
+        u32 y, x;
+    } l;
+
+    a = pa;
+    b = pb;
+    c = pc;
+    flag = 0;
+    d0 = 0;
     func_0200ea24(data_02120a0c.fc);
     ime = *(vu16 *)0x4000208;
     *(vu16 *)0x4000208 = 0;
-    s0 = func_02008b2c();
-    s1 = func_02006768(0x3fffff);
+    l.s0 = func_02008b2c();
+    l.s1 = func_02006768(0x3fffff);
     func_0200670c(0x40000);
-    func_02008b40(s0);
+    func_02008b40(l.s0);
     *(vu16 *)0x4000208;
     *(vu16 *)0x4000208 = 1;
     if (a & 8) {
@@ -56,21 +63,21 @@ void func_0200e63c(u32 a, u32 b, u32 c)
     }
     t0 = *(u32 *)0x4000000;
     t1 = *(u32 *)0x4001000;
-    sv = func_0200e960();
-    func_0200e5b4(&x, &y);
+    l.sv = func_0200e960();
+    func_0200e5b4(&l.x, &l.y);
     func_0200e4b8(2, 0);
-    w = *tick;
-    while (w == *tick) {
+    l.w = *(vu32 *)0x27ffc3c;
+    while (*(vu32 *)0x27ffc3c == l.w) {
     }
-    w = *tick;
+    l.w = *(vu32 *)0x27ffc3c;
     *(u32 *)0x4000000 &= ~0x30000;
     *(u32 *)0x4001000 &= ~0x10000;
-    while (w == *tick) {
+    while (*(vu32 *)0x27ffc3c == l.w) {
     }
-    w = *tick;
-    while (w == *tick) {
+    l.w = *(vu32 *)0x27ffc3c;
+    while (*(vu32 *)0x27ffc3c == l.w) {
     }
-    d0 = (u16)(a | (x << 5) | (y << 6));
+    d0 = (u16)(a | (l.x << 5) | (l.y << 6));
     b = (u16)(b | c);
     while (func_0200e238(d0, b) != 0) {
     }
@@ -81,7 +88,7 @@ void func_0200e63c(u32 a, u32 b, u32 c)
         }
     }
     if (flag == 0) {
-        if (sv == 1) {
+        if (l.sv == 1) {
             func_0200e86c(1, 1, 1, 1);
         } else {
             func_0200e414(1);
@@ -91,8 +98,8 @@ void func_0200e63c(u32 a, u32 b, u32 c)
     }
     func_02008b9c(0x708100);
     func_02008b2c();
-    func_0200670c(s1);
-    func_02008b40(s0);
+    func_0200670c(l.s1);
+    func_02008b40(l.s0);
     *(vu16 *)0x4000208;
     *(vu16 *)0x4000208 = ime;
     if (flag != 0) {

@@ -742,7 +742,7 @@ _fsub kind:function(arm,size=0x278) addr:0x020198bc
 func_02019b34 kind:function(arm,size=0x1c0) addr:0x02019b34
 _ll_sdiv kind:label(arm) addr:0x02019b44
 func_02019cf4 kind:function(arm,size=0x48) addr:0x02019cf4
-.L_02019d00 kind:label(arm) addr:0x02019d00
+func_02019d00 kind:label(arm) addr:0x02019d00
 _s32_div_f kind:function(arm,size=0x20c) addr:0x02019d3c
 func_02019f48 kind:function(arm,size=0x1e4) addr:0x02019f48
 .L_02019f50 kind:label(arm) addr:0x02019f50
