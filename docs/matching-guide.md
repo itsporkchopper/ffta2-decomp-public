@@ -463,3 +463,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `_dls` (double <) 0x02018ca0 named. `p[-1] = a; *(p -= 2) = b;` gives
   `strb [p,#-1]; strb [p,#-2]!`. A named `u8 *b = (u8 *)&x;` just before a
   loop hoists the base above the loop guard; inline `&x` does not.
+- `opt_propagation off` + `opt_common_subs off` + `opt_lifetimes off`
+  together matched a 0x4d8 function (stops `x-0x10-0x14` folding to `-0x24`,
+  reloads globals, per-variable registers).
