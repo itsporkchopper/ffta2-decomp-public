@@ -44,6 +44,7 @@ s32 func_ov011_02140ab4(Self *self) {
     P *r4 = self->p6c;
     u32 r5 = func_0201ead8();
     u32 f = func_020ca450();
+    P *q;
     s32 i;
     s32 k;
     s16 s8;
@@ -74,9 +75,10 @@ s32 func_ov011_02140ab4(Self *self) {
         i = 0;
         goto c1;
     b1:
-        self->arr[i]->b6e = i % 6;
-        self->arr[i]->b6f = (i / 6) * 2 + 2;
-        func_ov011_02142af8(self->arr[i]);
+        q = self->arr[i];
+        q->b6e = i % 6;
+        q->b6f = (i / 6) * 2 + 2;
+        func_ov011_02142af8(q);
         i++;
     c1:
         if (i < self->cnt) goto b1;
