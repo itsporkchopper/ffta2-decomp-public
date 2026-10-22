@@ -1,3 +1,5 @@
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 #include "types.h"
 
 typedef struct {
@@ -29,20 +31,21 @@ extern void func_02009650(void *src, void *dst, u32 n);
 
 void func_0201fa3c(u8 *a, u32 *o0, u32 *o1, u32 *o2)
 {
-    L9 l;
     L9 *pl;
-    s32 n;
-    s32 idx;
-    u8 *base;
-    u8 *p;
-    u8 *q;
-    u32 v;
-    u32 lr;
-    u32 cnt;
     s32 j;
+    s32 k;
+    u8 *q;
+    u8 *p;
+    u32 v;
+    s32 cnt;
+    u32 a1;
+    u32 a0;
+    u32 lr;
     s32 ok;
+    s32 n;
+    L9 l;
+    s32 idx;
     u32 key;
-    u32 k;
     pl = &l;
     *(u32 *)((u8 *)pl + 8) = 0;
     n = func_02013fbc();
@@ -50,16 +53,17 @@ void func_0201fa3c(u8 *a, u32 *o0, u32 *o1, u32 *o2)
     func_02009650(data_02126e30->base + 8 + idx * 9, pl, 9);
     if (pl->flag == 0) {
         *o1 = pl->off << 2;
-        *o0 = ((pl->f1 << 6) + pl->hi) << 2;
+        a1 = pl->f1;
+        a0 = pl->hi;
+        *o0 = ((a1 << 6) + a0) << 2;
         *o2 = pl->f2 << 2;
         return;
     }
-    base = data_02126e30->base;
     j = 0;
-    p = base + pl->off;
+    p = data_02126e30->base + pl->off;
     v = (pl->f1 << 6) + pl->hi;
     lr = pl->f2;
-    cnt = base[pl->off];
+    cnt = data_02126e30->base[pl->off];
     q = p + 1;
     goto cond;
 body:

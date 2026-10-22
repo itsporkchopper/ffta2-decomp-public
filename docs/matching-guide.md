@@ -460,3 +460,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `opt_strength_reduction off` must sit before the function, not mid-body.
 - Big local-struct init blocks: hill-climb shuffling of the store
   statements scored on the diff range took one function from 74 to 0 diffs.
+- `_dls` (double <) 0x02018ca0 named. `p[-1] = a; *(p -= 2) = b;` gives
+  `strb [p,#-1]; strb [p,#-2]!`. A named `u8 *b = (u8 *)&x;` just before a
+  loop hoists the base above the loop guard; inline `&x` does not.

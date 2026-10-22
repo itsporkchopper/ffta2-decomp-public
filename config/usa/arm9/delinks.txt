@@ -3671,3 +3671,11 @@ src/main/func_0201fea8.c:
 src/main/func_0201fce4.c:
     complete
     .text       start:0x0201fce4 end:0x0201fe38
+
+src/main/func_02012928.c:
+    complete
+    .text       start:0x02012928 end:0x02012e04
+
+src/main/func_02012f28.c:
+    complete
+    .text       start:0x02012f28 end:0x0201368c

@@ -1,3 +1,4 @@
+#pragma opt_strength_reduction off
 #pragma opt_propagation off
 #include "types.h"
 
@@ -47,26 +48,30 @@ extern char *func_020123e0(s32 num, char *buff, Fmt f);
 
 char *func_02012928(double x, char *buff, Fmt f)
 {
-    Fmt ef;
+    const B6 *sB6;
     u8 sgn;
+    u8 *b;
     u8 alt;
     s32 conv;
-    s32 prec;
-    const B5 *sB5;
-    const B6 *sB6;
-    const B4 *sB4;
-    Dec dec;
-    Form form;
     char *p;
     s32 i;
-    s32 n;
-    s32 bit;
-    u8 t;
-    u8 *b;
-    char *bp;
-    s32 ex;
     u32 c;
+    char *bp;
+    s32 n;
+    u8 t;
+    Fmt ef;
+    s32 bit;
+    Dec dec;
+    Form form;
+    const B5 *sB5;
+    s32 ex;
+    s32 prec;
+    const B4 *sB4;
+    char *bf;
+    double xc;
 
+    xc = x;
+    bf = buff;
     prec = f.prec;
     conv = f.conv;
     alt = f.alt;
@@ -76,10 +81,10 @@ char *func_02012928(double x, char *buff, Fmt f)
     }
     form.style = 0;
     form.digits = 0x20;
-    func_02017918(&form, x, &dec);
+    func_02017918(&form, xc, &dec);
 
     if (func_02016b14(x) == 0.0) {
-        p = buff - 6;
+        p = bf - 6;
         sB6 = (const B6 *)data_0211bcec;
         *(B6 *)p = *sB6;
         return p;
@@ -87,20 +92,20 @@ char *func_02012928(double x, char *buff, Fmt f)
 
     if (dec.text[0] == 'I') {
         if (dec.sign) {
-            p = buff - 5;
+            p = bf - 5;
             if (conv == 'A') { sB5 = (const B5 *)data_0211bcf4; *(B5 *)p = *sB5; } else { sB5 = (const B5 *)data_0211bcfc; *(B5 *)p = *sB5; }
         } else {
-            p = buff - 4;
+            p = bf - 4;
             if (conv == 'A') { sB4 = (const B4 *)data_0211bd04; *(B4 *)p = *sB4; } else { sB4 = (const B4 *)data_0211bd08; *(B4 *)p = *sB4; }
         }
         return p;
     }
     if (dec.text[0] == 'N') {
         if (dec.sign) {
-            p = buff - 5;
+            p = bf - 5;
             if (conv == 'A') { sB5 = (const B5 *)data_0211bd0c; *(B5 *)p = *sB5; } else { sB5 = (const B5 *)data_0211bd14; *(B5 *)p = *sB5; }
         } else {
-            p = buff - 4;
+            p = bf - 4;
             if (conv == 'A') { sB4 = (const B4 *)data_0211bd1c; *(B4 *)p = *sB4; } else { sB4 = (const B4 *)data_0211bd20; *(B4 *)p = *sB4; }
         }
         return p;
@@ -124,10 +129,13 @@ char *func_02012928(double x, char *buff, Fmt f)
         i++;
     } while (i < 4);
     ex = ((u32)((((u8 *)&x)[0] << 25) | (((u8 *)&x)[1] << 17)) >> 21) & 0x7ff;
+    p = func_020123e0(ex - 0x3ff, bf, ef);
+    if (conv == 'a') {
+        *--p = 'p';
+    } else {
+        *--p = 'P';
+    }
     b = (u8 *)&x;
-    p = func_020123e0(ex - 0x3ff, buff, ef);
-    *--p = (conv == 'a') ? 'p' : 'P';
-
     bit = prec * 4 + 11;
     for (n = prec; n >= 1; n--) {
         if (bit < 64) {

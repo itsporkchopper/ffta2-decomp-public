@@ -22,3 +22,4 @@ func_02018b64 _dgr
 func_02018d3c _deq
 func_02019d00 _ull_mod
 func_02019cf4 _ll_udiv
+func_02018ca0 _dls
