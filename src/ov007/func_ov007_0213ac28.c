@@ -41,7 +41,7 @@ extern void func_020b3790(Q *q, void *cb);
 extern void func_0208fac0(void *a, void *b);
 extern u8 func_ov007_0213e440(u32 a, void *b, u32 c);
 extern void func_02009594(void *a, u32 b, u32 c);
-extern u32 func_020e5260(u32 a);
+extern u32 func_020e5260(u32 a, u32 b);
 extern u32 func_0206d78c(u32 a);
 extern void func_02040720(u32 a, u32 b);
 extern u32 func_ov007_0213a70c(void);
@@ -74,7 +74,7 @@ void func_ov007_0213ac28(S *a) {
     goto cond;
 body:
     if ((v = a->f314[i].f8) != 0) {
-        r = func_020e5260(a->f404);
+        r = func_020e5260(a->f404, v);
         a->f394[i] = r;
         if (r != 0) {
             r = func_0206d78c(r);

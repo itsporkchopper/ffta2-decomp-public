@@ -24,6 +24,7 @@ typedef struct {
     s8 b0a;
     u8 pad0b[0x2c - 0xb];
     struct { u8 pad[8]; D d; } s[4];
+    u8 padend[0xdc - 0x2c - 4 * 0x2c];
 } E;
 
 extern G *data_ov009_02134e6c;
@@ -40,31 +41,31 @@ extern void func_02009594(void *p, s32 v, s32 n);
 #pragma opt_strength_reduction off
 void func_ov009_02134a5c(C *self, s32 *out)
 {
-    u8 *buf;
-    E *e;
-    G *g;
     s32 a;
     s32 b;
-    s32 i;
-    s32 local;
+    E *e;
     s32 zero;
+    s32 i;
+    G *g;
+    s32 local;
 
-    buf = (u8 *)data_ov009_02134e6c + 0x34;
-    *out = i = 0;
-    zero = 0;
+    e = (E *)((u8 *)data_ov009_02134e6c + 0x34);
+    i = 0;
+    *out = i;
+    zero = i;
     goto c1;
 b1:
     data_ov009_02134e6c->ent[i].flag = zero;
     i++;
 c1:
     if (i < 3) goto b1;
-    if (func_0210d52c(self, buf, data_ov009_02134e62) == 1) {
+    if (func_0210d52c(self, e, data_ov009_02134e62) == 1) {
         data_ov009_02134e6c->w20 = 0;
         data_ov009_02134e6c->w1c = 1;
         *out = 4;
         return;
     }
-    e = (E *)(buf + func_0210d550(buf) * 0xdc);
+    e += func_0210d550(e);
     if (func_0210d59c(e, &local) == 0) {
         if (local == 3) {
             *out = 3;

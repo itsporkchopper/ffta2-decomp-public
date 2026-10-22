@@ -27,7 +27,7 @@ typedef struct {
 } A;
 
 extern G *data_ov010_021357a0;
-extern u32 data_027ffc20;
+
 
 extern void func_ov010_0213400c(A *a);
 extern void func_0201b2b4(u32);
@@ -74,28 +74,32 @@ extern void func_ov010_02134a18(void);
 
 s32 func_ov010_02134a4c(A *a)
 {
-    s32 one;
-    s32 sel;
+    u8 key[5];
+    u16 buf38;
+    u16 buf36;
+    u8 cx;
+    u8 cy;
+    u32 t;
     s32 psel;
+    s32 sel;
     s32 p1;
     s32 p2;
     s32 done;
     s32 handle;
-    u32 t;
-    u8 cy;
-    u8 cx;
-    u16 buf36;
-    u16 buf38;
-    u8 key[5];
+    u32 ta;
+    u32 tb;
     u32 keys;
     s32 cnt;
     s32 r6;
     s32 r7;
     s32 r8;
+    s32 one;
     s32 i;
     s32 flag;
     s32 r;
     void *obj;
+    void *obja;
+    void *objb;
 
     func_ov010_0213400c(a);
     func_0201b2b4(0x7f);
@@ -108,7 +112,7 @@ s32 func_ov010_02134a4c(A *a)
     p1 = r6;
     p2 = r7;
     done = 0;
-    if (data_027ffc20 != 0) {
+    if (*(u32 *)0x027ffc20 != 0) {
         func_021129a4();
     }
     do {
@@ -137,17 +141,27 @@ s32 func_ov010_02134a4c(A *a)
         data_ov010_021357a0->w108 = 0;
         func_020b274c(data_ov010_021357a0->w1c, 1);
         func_0208a55c(0x10, 0x1e, 0);
-        for (i = 0; i <= 0x1f; i++) {
-            data_ov010_021357a0->w104 = i;
-            a->cb(1);
-        }
+        i = 0;
+        one = 1;
+        goto l1c;
+l1b:
+        data_ov010_021357a0->w104 = i;
+        a->cb(one);
+        i++;
+l1c:
+        if (i <= 0x1f) goto l1b;
         handle = func_ov010_02134954(a, 1, 1, 0x63);
         func_020b274c(data_ov010_021357a0->w20, 1);
         func_020b274c(data_ov010_021357a0->w24, 1);
-        for (i = 0; i <= 0x1f; i++) {
-            data_ov010_021357a0->w108 = i;
-            a->cb(1);
-        }
+        i = 0;
+        one = 1;
+        goto l2c;
+l2b:
+        data_ov010_021357a0->w108 = i;
+        a->cb(one);
+        i++;
+l2c:
+        if (i <= 0x1f) goto l2b;
         cnt = 0;
         func_020caa18(0);
         for (;;) {
@@ -155,9 +169,9 @@ s32 func_ov010_02134a4c(A *a)
             t = func_020ca450();
             obj = data_ov010_021357a0->w20;
             func_020ca9bc((u8 *)obj + 0x7c);
-            if (t != 0 && func_020ca3f8(&cy, &cx) != 0) {
+            if (t != 0 && func_020ca3f8(&cx, &cy) != 0) {
                 if (t & 1) {
-                    r = func_020ca7b4((u8 *)obj + 0x7c, cy, cx, 1);
+                    r = func_020ca7b4((u8 *)obj + 0x7c, cx, cy, 1);
                     if (r != -1) {
                         sel = r;
                     }
@@ -168,7 +182,7 @@ s32 func_ov010_02134a4c(A *a)
                         func_020a2ae8(8);
                     }
                 } else if (t & 2) {
-                    r = func_020ca7b4((u8 *)obj + 0x7c, cy, cx, 1);
+                    r = func_020ca7b4((u8 *)obj + 0x7c, cx, cy, 1);
                     cnt = 0;
                     if (r != -1) {
                         if (r == psel) {
@@ -208,13 +222,11 @@ s32 func_ov010_02134a4c(A *a)
                 flag = 1;
             }
             if (keys & 1) {
-                if (flag != 0) {
-                    func_020a2ae8(0xa);
-                } else {
+                if (flag == 0) {
                     func_020caa18(0);
                     if (sel == 0) {
-                        obj = data_ov010_021357a0->w28;
-                        func_020ca9bc((u8 *)obj + 0x7c);
+                        obja = data_ov010_021357a0->w28;
+                        func_020ca9bc((u8 *)obja + 0x7c);
                         func_020a2ae8(1);
                         func_020b274c(data_ov010_021357a0->w20, 0);
                         func_020b274c(data_ov010_021357a0->w28, 1);
@@ -222,16 +234,16 @@ s32 func_ov010_02134a4c(A *a)
                         a->cb(1);
                         for (;;) {
                             keys = func_0201ead8();
-                            t = func_020ca450();
-                            if (t != 0 && func_020ca3f8(&cy, &cx) != 0) {
-                                if (t & 5) {
-                                    r = func_020ca7b4((u8 *)obj + 0x7c, cy, cx, 1);
+                            ta = func_020ca450();
+                            if (ta != 0 && func_020ca3f8(&cx, &cy) != 0) {
+                                if (ta & 5) {
+                                    r = func_020ca7b4((u8 *)obja + 0x7c, cx, cy, 1);
                                     cnt = 0;
                                     if (r != -1) {
                                         r6 = r;
                                         r8 = cnt;
                                     }
-                                    if (t & 4) {
+                                    if (ta & 4) {
                                         r8 = (r == -1);
                                     }
                                     if (data_ov010_021357a0->wf0 != r6) {
@@ -239,8 +251,8 @@ s32 func_ov010_02134a4c(A *a)
                                         keys = 0;
                                         func_020a2ae8(8);
                                     }
-                                } else if (t & 2) {
-                                    r = func_020ca7b4((u8 *)obj + 0x7c, cy, cx, 1);
+                                } else if (ta & 2) {
+                                    r = func_020ca7b4((u8 *)obja + 0x7c, cx, cy, 1);
                                     cnt = 0;
                                     if (r == -1) {
                                         if (r8 != 0) {
@@ -296,8 +308,8 @@ s32 func_ov010_02134a4c(A *a)
                             }
                         }
                     } else if (sel == 4) {
-                        obj = data_ov010_021357a0->w2c;
-                        func_020ca9bc((u8 *)obj + 0x7c);
+                        objb = data_ov010_021357a0->w2c;
+                        func_020ca9bc((u8 *)objb + 0x7c);
                         func_020a2ae8(1);
                         func_020b274c(data_ov010_021357a0->w20, 0);
                         func_020b274c(data_ov010_021357a0->w2c, 1);
@@ -305,16 +317,16 @@ s32 func_ov010_02134a4c(A *a)
                         a->cb(1);
                         for (;;) {
                             keys = func_0201ead8();
-                            t = func_020ca450();
-                            if (t != 0 && func_020ca3f8(&cy, &cx) != 0) {
-                                if (t & 5) {
-                                    r = func_020ca7b4((u8 *)obj + 0x7c, cy, cx, 1);
+                            tb = func_020ca450();
+                            if (tb != 0 && func_020ca3f8(&cx, &cy) != 0) {
+                                if (tb & 5) {
+                                    r = func_020ca7b4((u8 *)objb + 0x7c, cx, cy, 1);
                                     cnt = 0;
                                     if (r != -1) {
                                         r7 = r;
                                         r8 = cnt;
                                     }
-                                    if (t & 4) {
+                                    if (tb & 4) {
                                         r8 = (r == -1);
                                     }
                                     if (data_ov010_021357a0->wf4 != r7) {
@@ -322,8 +334,8 @@ s32 func_ov010_02134a4c(A *a)
                                         keys = 0;
                                         func_020a2ae8(8);
                                     }
-                                } else if (t & 2) {
-                                    r = func_020ca7b4((u8 *)obj + 0x7c, cy, cx, 1);
+                                } else if (tb & 2) {
+                                    r = func_020ca7b4((u8 *)objb + 0x7c, cx, cy, 1);
                                     cnt = 0;
                                     if (r == -1) {
                                         if (r8 != 0) {
@@ -383,6 +395,8 @@ s32 func_ov010_02134a4c(A *a)
                         func_020a2ae8(1);
                         goto fin;
                     }
+                } else {
+                    func_020a2ae8(0xa);
                 }
             }
             if (done != 0) {

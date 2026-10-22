@@ -33,24 +33,24 @@ extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
 extern void func_020a2ae8(u32 a);
 
 void func_ov007_0213ad48(S *a) {
-    u8 x11, x10;
+    s32 mid;
     s32 spc;
+    s32 r4;
+    u16 r6;
+    s32 r11;
+    s32 r5;
+    s32 e;
+    u16 r7;
     s32 sp8;
+    s32 s16v;
+    u16 v;
+    u8 x11, x10;
+    s32 H;
+    s32 half;
+    s32 r9;
+    W *w;
     u32 changed = 0;
     u32 flags;
-    W *w;
-    s32 H;
-    s32 r4;
-    s32 r9;
-    u16 r6;
-    u16 r7;
-    s32 r5;
-    s32 r11;
-    s32 half;
-    u16 v;
-    s32 s16v;
-    s32 e;
-    s32 mid;
     if (a == 0) {
         return;
     }

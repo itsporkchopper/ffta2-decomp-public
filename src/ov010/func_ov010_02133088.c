@@ -57,12 +57,11 @@ extern u32 func_020b27f8(void *a, u32 b);
 
 u32 func_ov010_02133088(O *o, u32 *b)
 {
-    s32 i;
-    W *w;
     switch (*b) {
     case 1: {
         R *r;
         s32 rect[4];
+        s32 i;
         u32 v = data_ov010_021357a0->w18;
         if (o == 0) {
             r = 0;
@@ -74,7 +73,7 @@ u32 func_ov010_02133088(O *o, u32 *b)
         i = 0;
         goto cond1;
     body1: {
-            w = func_020b1888(o->sub, data_ov010_02135728[i]);
+            W *w = func_020b1888(o->sub, data_ov010_02135728[i]);
             func_020afd00(w, 1);
             rect[0] = o->x + w->hc;
             rect[1] = o->y + w->he;
@@ -90,6 +89,9 @@ u32 func_ov010_02133088(O *o, u32 *b)
     }
     case 8: {
         G **gp;
+        s32 i;
+        u16 *tbl;
+        W *w;
         if (data_ov010_021357a0->wec == 0) {
             SET(1, 0);
             SET(3, 1);
@@ -176,10 +178,11 @@ u32 func_ov010_02133088(O *o, u32 *b)
             SET(0x46, 0);
         }
         i = 0;
+        tbl = data_ov010_02135728;
         gp = &data_ov010_021357a0;
         goto cond8;
     body8: {
-            w = func_020b1888(o->sub, data_ov010_02135728[i]);
+            w = func_020b1888(o->sub, tbl[i]);
             func_020afbc0(w, (*gp)->w108 & 0xff);
             func_020afd68(w);
         }

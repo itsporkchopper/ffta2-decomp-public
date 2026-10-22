@@ -43,3 +43,11 @@ src/ov010/func_ov010_02134a18.c:
 src/ov010/func_ov010_02134954.c:
     complete
     .text       start:0x02134954 end:0x02134a18
+
+src/ov010/func_ov010_0213395c.c:
+    complete
+    .text       start:0x0213395c end:0x02133cb8
+
+src/ov010/func_ov010_0213400c.c:
+    complete
+    .text       start:0x0213400c end:0x02134704

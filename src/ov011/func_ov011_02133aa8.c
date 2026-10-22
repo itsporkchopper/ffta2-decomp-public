@@ -1,0 +1,112 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad0[0x7c];
+    u32 **obj;
+    s32 h;
+    s32 h84;
+    u8 pad88[0x598 - 0x88];
+    u8 st;
+    u8 b599;
+    u16 h59a;
+    u32 w59c;
+    s32 f0 : 1;
+    s32 f1 : 1;
+} Self;
+
+extern s32 func_ov011_021336fc(Self *);
+extern s32 func_ov011_0213384c(Self *);
+extern s32 func_ov011_021339a0(Self *);
+extern s32 func_ov011_021339c4(Self *);
+extern s32 func_ov011_02133a04(Self *);
+extern s32 func_ov011_02133a44(Self *);
+extern s32 func_0205395c(s32);
+extern void func_020538e0(s32);
+extern s32 func_020956f4(void);
+extern void func_020e0ac0(s32, s32, s32, s32);
+extern void func_020a0798(s32);
+extern void func_020a0670(s32);
+extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
+extern s32 func_ov011_0213f328(void *, void *, s32, u32);
+extern void func_020a2ae8(s32);
+extern void func_ov011_02140d58(void *);
+extern s32 func_020b27f8(void *, s32);
+
+s32 func_ov011_02133aa8(Self *self, u32 *msg) {
+    switch (msg[0]) {
+    case 1:
+        self->obj = *(u32 ***)msg[1];
+        self->st = 0;
+        self->h59a = 1;
+        self->f0 = 0;
+        self->h = -1;
+        break;
+    case 3:
+        self->h59a = 1;
+        self->f0 = 0;
+        self->st = 0;
+        break;
+    case 6:
+        *(u32 *)((u8 *)self->obj + 0x620) &= ~2;
+        break;
+    case 8:
+        switch (self->st) {
+        case 0:
+            self->st = func_ov011_021336fc(self);
+            break;
+        case 1:
+            self->st = func_ov011_0213384c(self);
+            break;
+        case 7:
+            if (self->obj[0][2] == 0x10) {
+                if (func_0205395c(self->h) == 0) {
+                    func_020538e0(self->h);
+                }
+                self->st = 1;
+            }
+            break;
+        case 2:
+            self->st = func_ov011_021339a0(self);
+            break;
+        case 3:
+            self->st = func_ov011_021339c4(self);
+            break;
+        case 4:
+            self->st = func_ov011_02133a04(self);
+            break;
+        case 6:
+            if (func_020956f4() != 0) {
+                if (!self->f1) {
+                    self->st = 0;
+                } else {
+                    func_020e0ac0(0, 0x26, 0x23de, 0);
+                    func_020a0798(5);
+                    func_020a0670(0);
+                    self->st = 5;
+                }
+            }
+            break;
+        case 5:
+            self->st = func_ov011_02133a44(self);
+            break;
+        case 9:
+            self->h84 = func_ov011_0213f1fc(0xcb76, &self->w59c, 0, 1, 0);
+            func_020a2ae8(0xb);
+            self->st = 0xa;
+            break;
+        case 10:
+            if (func_ov011_0213f328(&self->h84, &self->b599, 0, self->w59c) != 0) {
+                if (self->b599 == 0) {
+                    func_ov011_02140d58(self->obj);
+                }
+                self->f0 = 0;
+                self->st = 2;
+            }
+            break;
+        }
+        break;
+    default:
+        return func_020b27f8(self, 0);
+    }
+    return 0;
+}

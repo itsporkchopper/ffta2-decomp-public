@@ -45,8 +45,7 @@ u32 func_ov009_0213350c(A *a, u32 *b)
         if (a != 0) {
             func_020b1084(a->o24, v, 0, a);
         }
-        w = func_020b1888(a->o24, 0x10);
-        a->p7c = w->w14;
+        a->p7c = func_020b1888(a->o24, 0x10)->w14;
         func_020b4c24(a->p7c, a->o80, 0x38, 0);
         w = func_020b1888(a->o24, 0xe);
         switch (func_0210ced4()) {

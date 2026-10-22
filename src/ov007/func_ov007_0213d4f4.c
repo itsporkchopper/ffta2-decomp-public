@@ -6,7 +6,7 @@ typedef struct {
     u16 code;
     u16 w4;
 } R;
-extern u8 data_ov007_0214279c[];
+extern const u8 data_ov007_0214279c[];
 extern u32 func_020f5e98(u32 a);
 extern u32 func_020f52bc(u32 a);
 extern u32 func_020f52dc(u32 a, void *b, u32 c);

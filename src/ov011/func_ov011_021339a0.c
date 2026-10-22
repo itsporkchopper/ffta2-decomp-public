@@ -1,0 +1,17 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad[0x5a0];
+    s32 f0 : 1;
+    s32 f1 : 1;
+} Self;
+
+extern void func_020b2658(void *);
+
+s32 func_ov011_021339a0(Self *self) {
+    if (self->f0) {
+        return 9;
+    }
+    func_020b2658(self);
+    return 8;
+}

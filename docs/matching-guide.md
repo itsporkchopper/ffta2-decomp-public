@@ -183,3 +183,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Repeating an expression (`r->e[i].l->n`) instead of caching it in a local
   pointer fixed a scheduling swap. A 2D extern array (`data[idx][i]`) fixed
   an `[r6,r4]` operand order. Callees may take a trailing constant 0 arg.
+- A variable assigned more than once splits into separate register webs;
+  using a call result directly as an expression (`a->p = f(x, 0x10)->w14`)
+  instead of reusing a local fixed an r5/r6 swap.
