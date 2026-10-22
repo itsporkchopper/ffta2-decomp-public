@@ -16,5 +16,6 @@ BOOL func_ov007_02133120(u16 *p, s32 a, s32 lim)
     if (v < p[2]) return 0;
     v = a + func_020bd270()[0x25e7];
     if (v > lim) v = lim;
-    return v >= p[3];
+    if (v < p[3]) return 0;
+    return 1;
 }

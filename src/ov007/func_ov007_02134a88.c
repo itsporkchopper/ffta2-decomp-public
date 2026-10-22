@@ -1,0 +1,41 @@
+#include "types.h"
+
+extern void func_020f5520(u32 a);
+extern void func_02009594(void *p, u32 v, u32 n);
+extern void func_020f506c(u32 id, void *buf, u32 v);
+extern void func_020f5530(u32 id, u32 v);
+
+typedef struct {
+    u8 a : 3;
+    u8 b : 2;
+} B;
+
+#pragma opt_strength_reduction off
+void func_ov007_02134a88(u8 *p)
+{
+    s32 i;
+    B buf;
+    u8 *q;
+    func_020f5520(*(u16 *)(p + 0x80));
+    i = 0;
+    goto c1;
+b1:
+    q = p + 0xcc + i * 0x7c;
+    func_02009594(&buf, 0, 1);
+    buf.a = q[3];
+    buf.b = q[5];
+    func_020f506c(*(u16 *)q, &buf, p[i * 0x7c + 0x144]);
+    i++;
+c1:
+    if (i < p[0x82]) goto b1;
+    if (((s32)(*(u32 *)(p + 0x9c) << 30)) >> 31) {
+        i = 1;
+        goto c2;
+b2:
+        func_020f5530(*(u16 *)(p + 0x8c + i * 2), 3);
+        i++;
+c2:
+        if (i < p[0x89]) goto b2;
+    }
+}
+#pragma opt_strength_reduction reset

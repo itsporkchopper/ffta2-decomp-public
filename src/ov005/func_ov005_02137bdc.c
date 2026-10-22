@@ -29,8 +29,8 @@ extern void func_02042460(s32, s32);
 extern void func_ov005_02136210(s32, s32);
 extern void func_02091a9c(s32);
 extern void func_02091b20(s32);
-extern s32 func_0204bb00(s32, s32);
-extern void func_020f1358(s32, s32);
+extern s32 func_0204bb00(u16, s32);
+extern void func_020f1358(u16, s32);
 extern void func_0201e698(O *, s32, s32, s32, s32, s32, s32);
 extern void func_0204bce8(s32);
 extern s32 func_020d0c50(s32);
@@ -162,8 +162,8 @@ s32 func_ov005_02137bdc(O *obj, s32 a1)
                     h = *(u16 *)(p8 + *(s8 *)(p8 + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 5 + i + 0x74) * 2 + 0x2c);
                     func_02091a9c(h);
                     func_02091b20(1);
-                    while (func_0204bb00((u16)h, 0) == 0) obj->cb(1);
-                    func_020f1358((u16)h, 1);
+                    while (func_0204bb00(h, 0) == 0) obj->cb(1);
+                    func_020f1358(h, 1);
                     func_0201e698(obj, 0xac35, 0x58, 0, 0, 0, 0);
                     func_0204bce8(0);
                 }
@@ -171,8 +171,8 @@ s32 func_ov005_02137bdc(O *obj, s32 a1)
             if (cnt == r11) {
                 h = *(u16 *)(p8 + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 2 + 0x5c);
                 func_02091a9c(h);
-                while (func_0204bb00((u16)h, 0) == 0) obj->cb(1);
-                func_020f1358((u16)h, 1);
+                while (func_0204bb00(h, 0) == 0) obj->cb(1);
+                func_020f1358(h, 1);
                 func_0201e698(obj, 0xac36, 0x58, 0, 0, 0, 0);
                 func_0204bce8(0);
             }

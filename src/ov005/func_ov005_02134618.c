@@ -22,17 +22,17 @@ extern u32 func_020fa2ac(u32);
 extern void func_020850f8(u16, void *, void *);
 extern void func_02056fb4(void *);
 
-void func_ov005_02134618(u32 a, s32 b, s32 c)
+void func_ov005_02134618(int a, u32 b, int c)
 {
     Req r;
 
     func_02009594(&r, 0, 0x28);
     r.f18 = 1;
     r.x = b << 3;
-    r.f10 = 0;
-    r.y = c << 3;
     r.z = 0;
+    r.f10 = 0;
     r.b6 = 0;
+    r.y = c << 3;
     if (a == 1) {
         r.f8 = func_020fa2ac(a);
     } else {

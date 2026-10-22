@@ -87,8 +87,8 @@ int func_ov004_021387ac(O *o, u32 id, int val)
     c.w6 = 0;
     c.w1 = 0;
     c.w0 = 0;
-    c.h5 = val + 0x54;
     c.fl |= 8;
+    c.h5 = val + 0x54;
     c.fl &= ~1;
     c.fl |= 3;
     c.fl &= ~0x40;

@@ -20,11 +20,11 @@ extern void func_0201f188(u8 *);
 void func_ov005_02138b14(O *obj)
 {
     u8 tmp[0x80];
+    s32 i;
     s32 r;
+    s32 n;
     u8 *p8 = func_020e89a0();
     u8 *buf;
-    s32 n;
-    s32 i;
 
     if (!func_ov005_021335f8()) return;
     buf = func_0201f134(6, 0x200, 3, 1);
@@ -33,7 +33,8 @@ void func_ov005_02138b14(O *obj)
     goto cond;
 body:
     {
-        s32 id = *(s8 *)(p8 + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 5 + i + 0x74);
+        u8 *q = p8 + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 5;
+        s32 id = ((s8 *)(q + 0x74))[i];
         if (id == 0) goto done;
         r = func_020a506c(tmp, *(u16 *)(p8 + id * 2 + 0x2c));
         w1: if (func_020a5178() == 0) { obj->cb(1); goto w1; }

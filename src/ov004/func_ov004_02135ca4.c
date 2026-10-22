@@ -44,10 +44,10 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
         break;
     }
     case 0xb: {
-        s32 k;
+        s32 sp24;
+        volatile s32 k;
         s32 base;
         s32 flag18;
-        s32 sp24;
         s32 v14, v10;
         if (*(u32 *)(Q + 0x40) != 0 && *(u32 *)(Q + 0x44) != 0) {
             k = 0;
