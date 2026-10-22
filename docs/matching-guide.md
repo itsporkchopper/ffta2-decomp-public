@@ -435,3 +435,10 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   comparing (`x = f(); if (x != k)`) fixed a cmp operand order.
 - `void *p = &glob; ((G *)p)->f` (p reassigned for a second global) fixed
   register choice and stray `mov rX,r4` copies where `G *g` did not.
+- More runtime helpers named (confirmed from call sites): `_dgr` 0x02018b64,
+  `_deq` 0x02018d3c, `_ll_udiv` 0x02019cf4, `_ull_mod` 0x02019d00 (label).
+  `_ll_ufrom_d` is probably 0x02017f6c but unconfirmed. Calling a helper by
+  its func_ name only reproduces codegen for plain add/sub/mul/div.
+- MSL decimal struct: `{s8 sign; s8 pad; s16 exp; struct { u8 length; u8 text[32]; } sig;}`
+  (0x26). Signed `n/2` as `and 0x80000000; add r1,n,r0,lsr#31; asr` comes
+  from `(s32)(n + ((n & 0x80000000) >> 31)) >> 1`.

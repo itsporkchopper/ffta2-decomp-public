@@ -12,8 +12,8 @@ typedef struct Fmt {
     s32 prec;
 } Fmt;
 
-extern u64 func_02019cf4(u64 a, u64 b);
-extern u64 func_02019d00(u64 a, u64 b);
+extern u64 _ll_udiv(u64 a, u64 b);
+extern u64 _ull_mod(u64 a, u64 b);
 
 char *func_0201262c(s64 num, char *buff, Fmt f)
 {
@@ -59,8 +59,8 @@ char *func_0201262c(s64 num, char *buff, Fmt f)
 
     do {
         u = num;
-        n = func_02019d00(u, base);
-        u = func_02019cf4(u, base);
+        n = _ull_mod(u, base);
+        u = _ll_udiv(u, base);
         num = u;
         if (n < 10) {
             n += '0';

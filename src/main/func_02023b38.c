@@ -1,0 +1,26 @@
+#include "types.h"
+
+typedef struct {
+    u32 a;
+    u32 b;
+    u32 c;
+    u32 d;
+    u32 e;
+    u32 f;
+    s8 st;
+    u8 pad[3];
+} E;
+
+extern u8 data_02127f28[];
+extern s32 func_0204a2a0(u32);
+
+s32 func_02023b38(E *e)
+{
+    if (func_0204a2a0(e->e) == 0) {
+        return 0;
+    }
+    e->a = 0;
+    e->st = 0;
+    data_02127f28[0xe4] = 0;
+    return 1;
+}

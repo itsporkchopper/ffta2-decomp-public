@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 
 typedef struct Fmt {
@@ -31,10 +32,10 @@ extern const char data_0211bd28[];
 s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
 {
     s32 chars_written = 0;
-    s32 num_chars;
     s32 n;
     char *buff_ptr;
     s32 long_num;
+    s32 num_chars;
     long double ldn;
     char buff[512];
     Fmt format;

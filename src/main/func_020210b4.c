@@ -51,53 +51,61 @@ void func_020210b4(u32 a)
         func_02004190(0x100);
         func_020040c8(0x80);
         func_02003584(1, 5, 1);
-        DCA->vis = 0x1f;
-        DCA->win = 0;
-        BCA(0)->prio = 2;
-        BCA(0)->mos = 0;
-        BCA(1)->prio = 3;
-        BCA(1)->mos = 0;
-        BCA(2)->prio = 0;
-        BCA(2)->mos = 0;
-        BCA(3)->prio = 1;
-        BCA(3)->mos = 0;
+        {
+        volatile DC *d = DCA;
+        volatile BC *b = BCA(0);
+        d->vis = 0x1f;
+        d->win = 0;
+        b[0].prio = 2;
+        b[0].mos = 0;
+        b[1].prio = 3;
+        b[1].mos = 0;
+        b[2].prio = 0;
+        b[2].mos = 0;
+        b[3].prio = 1;
+        b[3].mos = 0;
+        }
         *(vu16 *)0x0400000a &= 0x43;
         func_020035ec(0);
-        DCB->vis = 0x1f;
-        DCB->win = 0;
-        BCB(0)->prio = 3;
-        BCB(0)->mos = 0;
-        BCB(1)->prio = 2;
-        BCB(1)->mos = 0;
-        BCB(2)->prio = 1;
-        BCB(2)->mos = 0;
-        BCB(3)->prio = 0;
-        BCB(3)->mos = 0;
+        {
+        volatile DC *d = DCB;
+        volatile BC *b = BCB(0);
+        d->vis = 0x1f;
+        d->win = 0;
+        b[0].prio = 3;
+        b[0].mos = 0;
+        b[1].prio = 2;
+        b[1].mos = 0;
+        b[2].prio = 1;
+        b[2].mos = 0;
+        b[3].prio = 0;
+        b[3].mos = 0;
+        }
         *(vu32 *)0x04000000 = (*(vu32 *)0x04000000 & 0xffcfffef) | 0x10;
         *(vu32 *)0x04001000 = (*(vu32 *)0x04001000 & 0xffcfffef) | 0x10;
         if (a == 2) {
             func_020a1b3c(4);
-            return;
+            break;
         }
         switch (func_0201f568()) {
         case 0:
         case 8:
             func_020a1b3c(0);
-            return;
+            break;
         case 1:
             break;
         case 2:
             func_020a1b3c(3);
-            return;
+            break;
         case 3:
         case 4:
         case 5:
         case 6:
         case 7:
             func_020a1b3c(2);
-            return;
+            break;
         }
-        return;
+        break;
     case 3:
     case 4:
     case 5:
@@ -114,16 +122,20 @@ void func_020210b4(u32 a)
         func_02004190(0x100);
         func_020040c8(0x80);
         func_02003584(1, 0, 1);
-        DCA->vis = 0x1f;
-        DCA->win = 0;
-        BCA(0)->prio = 2;
-        BCA(0)->mos = 0;
-        BCA(1)->prio = 3;
-        BCA(1)->mos = 0;
-        BCA(2)->prio = 1;
-        BCA(2)->mos = 0;
-        BCA(3)->prio = 0;
-        BCA(3)->mos = 0;
+        {
+        volatile DC *d = DCA;
+        volatile BC *b = BCA(0);
+        d->vis = 0x1f;
+        d->win = 0;
+        b[0].prio = 2;
+        b[0].mos = 0;
+        b[1].prio = 3;
+        b[1].mos = 0;
+        b[2].prio = 1;
+        b[2].mos = 0;
+        b[3].prio = 0;
+        b[3].mos = 0;
+        }
         *(vu16 *)0x0400000a &= 0x43;
         *(vu16 *)0x0400000c &= 0x43;
         *(vu16 *)0x0400000e &= 0x43;

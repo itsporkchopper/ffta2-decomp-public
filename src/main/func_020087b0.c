@@ -11,7 +11,7 @@ typedef struct A {
 } A;
 extern struct { u32 pad; A *head; A *tail; } data_0211ed0c;
 extern u64 func_02008634(void);
-extern u64 func_02019cf4(u64, u64);
+extern u64 _ll_udiv(u64, u64);
 extern void func_020086d4(A *);
 #define P(a) (*(u64 *)&(a)->per_lo)
 #define F(a) (*(u64 *)&(a)->fire_lo)
@@ -23,7 +23,7 @@ void func_020087b0(A *a, u64 t) {
         t = S(a);
         if (t < now) {
             u64 per = P(a);
-            u64 q = func_02019cf4(now - t, per);
+            u64 q = _ll_udiv(now - t, per);
             t += per * (q + 1);
         }
     }

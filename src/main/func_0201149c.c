@@ -10,7 +10,7 @@ typedef struct Out {
 extern void func_020113c0(Out *o, s8 c);
 extern void func_020113f0(Out *o, s8 c, s32 n);
 extern void func_02011444(Out *o, const char *s, s32 n);
-extern u64 func_02019cf4(u64 a, u64 b);
+extern u64 _ll_udiv(u64 a, u64 b);
 
 s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
 {
@@ -286,7 +286,7 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
                 }
             } else if (v != 0) {
                 do {
-                    u64 q = func_02019cf4(v, 10);
+                    u64 q = _ll_udiv(v, 10);
                     dig[n++] = (u32)(v - q * 10) + '0';
                     v = q;
                 } while (v != 0);

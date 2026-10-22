@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #include "types.h"
 
 typedef struct {
@@ -23,7 +24,11 @@ Ent *func_0201fe48(u32 a, u32 b)
 {
     Ent *e = func_0201fc38(a, 0);
     s32 n = func_0201fea0(e);
-    e->f10 = func_0201f134(b, n < 0 ? -n : n, 1, n >= 0);
+    s32 f = 0;
+    s32 m = n;
+    if (n >= 0) f = 1;
+    if (m < 0) m = -m;
+    e->f10 = func_0201f134(b, m, 1, f);
     func_0201ff60(e, e->f10, n);
     return e;
 }

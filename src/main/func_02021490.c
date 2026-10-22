@@ -1,0 +1,76 @@
+#include "types.h"
+
+#pragma opt_strength_reduction off
+typedef struct {
+    s32 a;
+    s32 pad;
+    s32 b;
+    s32 pad2;
+} E;
+
+extern s32 data_0211be7c;
+extern u8 data_02127d04[];
+extern u8 data_02127cfc[];
+extern struct {
+    E e[32];
+    s32 n;
+} data_02127d0c;
+
+extern void func_02021458(void *);
+extern void func_020276b8(u32);
+extern s32 func_0201f53c(void);
+extern s32 func_0201f568(void);
+extern void func_020304b8(u32);
+extern void func_02036c8c(u32);
+extern void func_02021af4(void);
+extern void func_02036c9c(void);
+extern void func_020304c8(void);
+extern void func_020d0ef0(void);
+extern void func_020d0f5c(void);
+extern void func_020d0f88(void);
+
+void func_02021490(void)
+{
+    s32 i;
+    E *p;
+
+    data_0211be7c = 1;
+    func_02021458(data_02127d04);
+    func_02021458(data_02127cfc);
+    i = 0;
+    goto cond;
+body:
+    p = &data_02127d0c.e[i];
+    p->a = 0;
+    p->b = 0;
+    i++;
+cond:
+    if (i < 32) goto body;
+    data_02127d0c.n = 0;
+    func_020276b8(2);
+    if (func_0201f53c() == 2 && func_0201f568() != 2 && func_0201f568() != 3
+        && func_0201f568() != 4 && func_0201f568() != 5 && func_0201f568() != 6
+        && func_0201f568() != 7 && func_0201f568() != 8) {
+        func_020304b8(2);
+        func_02036c8c(0);
+        func_02021af4();
+        func_02036c9c();
+        func_020304c8();
+        return;
+    }
+    if (func_0201f53c() == 4 || func_0201f53c() == 6) {
+        func_020304b8(3);
+        func_020d0ef0();
+        func_020304c8();
+    } else if (func_0201f53c() == 5) {
+        func_020304b8(3);
+        func_020d0f5c();
+        func_020304c8();
+    } else if (func_0201f53c() == 9) {
+        func_020304b8(2);
+        func_02036c8c(0);
+        func_020d0f88();
+        func_02036c9c();
+        func_020304c8();
+    }
+}

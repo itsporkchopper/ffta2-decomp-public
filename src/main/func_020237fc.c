@@ -19,10 +19,12 @@ extern void func_020276fc(u32);
 void func_020237fc(u32 key)
 {
     s32 i = 0;
+    E *t = data_02127f28;
     E *e;
+    s32 j;
     goto cond;
 body:
-    e = &data_02127f28[i];
+    e = &t[i];
     if (e->a == 0) {
         return;
     }
@@ -34,9 +36,12 @@ body:
         }
         goto cond2;
     body2:
-        data_02127f28[i] = data_02127f28[i + 1];
+        j = i;
         i++;
-        if (data_02127f28[i - 1].a == 0) goto done;
+        e = &data_02127f28[i];
+        t = &data_02127f28[j];
+        *t = *e;
+        if (data_02127f28[j].a == 0) goto done;
     cond2:
         if (i < 7) goto body2;
     done:

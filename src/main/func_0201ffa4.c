@@ -1,0 +1,31 @@
+#include "types.h"
+
+typedef struct {
+    s8 state;
+    u8 f1;
+    u8 idx;
+    u8 type;
+    u32 f4;
+    u32 f8;
+    u32 fc;
+    u32 f10;
+    u32 f14;
+    u32 f18;
+    u32 f1c;
+} Ent;
+
+extern void func_0201fea8(Ent *e);
+extern void func_0201e21c(u32 a);
+extern u32 func_02020000(Ent *e);
+
+void func_0201ffa4(Ent *e, u32 a, u32 b)
+{
+    e->f10 = a;
+    e->f14 = 0;
+    e->f18 = b;
+    e->state = 2;
+    func_0201fea8(e);
+    do {
+        func_0201e21c(1);
+    } while (func_02020000(e) != 1);
+}

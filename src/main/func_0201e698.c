@@ -33,24 +33,24 @@ void func_0201e698(T *t, u32 a, u32 b, u32 c, s32 d, u32 e, u32 f)
     }
     func_02084e74(a, &t2);
     func_02009594(&s, 0, 0x24);
+    s.f1c = 1;
+    s.fc = 0;
+    s.f18 = 0;
+    s.f4 = 0;
+    s.h10 = 0x7fff;
     s.b3 = 1;
     s.b0 = 0;
     s.b1 = 0;
     s.b6 = c;
-    s.f14 = 0;
-    s.f18 = 0;
-    s.f4 = 0;
+    s.f0 = 1;
+    s.f8 = 1;
+    s.h12 = b;
     q = f & 1;
     if (q) {
         s.b3 = 0;
         s.b5 = 1;
     }
-    s.f1c = 1;
     if (e != 0) s.f18 = e;
-    s.f0 = 1;
-    s.f8 = 1;
-    s.h10 = 0x7fff;
-    s.h12 = b;
     h = func_02054da8(&s, &t2);
     func_0205370c();
     if (q == 0) {
