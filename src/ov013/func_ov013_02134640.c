@@ -4,7 +4,7 @@ typedef struct { s32 f0; u8 p4[4]; s32 f8; } Q;
 typedef struct { u8 p0[4]; s16 f4; s16 f6; u16 f8; u16 fa; } R;
 extern Q *data_ov013_0213d190;
 
-extern R *func_020b1084(u8 *a, s32 b, s32 c);
+extern R *func_020b1084(u8 *a, s32 b, s32 c, u8 *d);
 extern void func_020b278c(u8 *a, s32 b, s32 c, s32 d, s32 e);
 extern void func_020b25c8(u8 *a);
 extern s32 func_020b1888(u8 *a, s32 b);
@@ -21,7 +21,7 @@ s32 func_ov013_02134640(u8 *self, s32 *msg)
         if (self == 0) {
             p = 0;
         } else {
-            p = func_020b1084(self + 0x24, v, 0);
+            p = func_020b1084(self + 0x24, v, 0, self);
         }
         func_020b278c(self, p->f4, p->f6, p->f8, p->fa);
         func_020b25c8(self);

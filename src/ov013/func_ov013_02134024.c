@@ -20,10 +20,10 @@ extern void func_02054f48(s32 a, s32 b);
 extern void func_0205370c(s32 a);
 extern s32 func_0205355c(s32 a);
 
-s32 func_ov013_02134024(Self *self, u16 id)
+s32 func_ov013_02134024(Self *self, u32 id)
 {
-    S s;
     u8 buf[0x10];
+    S s;
     s32 h;
     func_02084e74(id, buf);
     func_02009594(&s, 0, 0x24);
@@ -31,14 +31,13 @@ s32 func_ov013_02134024(Self *self, u16 id)
     s.b3 = 1;
     s.b0 = 0;
     s.b1 = 0;
-    s.fc = 2;
-    s.f18 = 0;
-    s.f1c = 1;
-    s.f10 = 0x7fff;
-    s.f12 = 0x7fff;
-    s.f4 = 0;
-    s.f0 = 1;
-    s.f8 = 1;
+s.f18 = 0;
+s.f1c = 1;
+s.f10 = 0x7fff; s.f12 = 0x7fff;
+s.fc = 2;
+s.f4 = 0;
+s.f0 = 1;
+s.f8 = 1;
     h = func_02054da8(&s, buf);
     func_02054f48(h, 0);
     func_0205370c(h);

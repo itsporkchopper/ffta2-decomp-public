@@ -290,3 +290,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `(Row *)((u8 *)tab + i * 0x14)` in that branch only.
 - A jump table whose empty cases hold a bare `pop` in a void function needs
   `break` there, not `return` (non-void: the reverse, see above).
+- Struct copies of odd-aligned global bytes (`tab = *(S *)(data + N)`)
+  reproduce byte-wise ldrb/strb init code. `((E3 *)&l.e[0].b)[i].a`
+  reproduces a separately hoisted +1 base for stride-3 arrays.
+- A bitfield flag stored as `if (c == 0) f = 0; else f = 1;` gives the
+  `biceq; bicne; orrne` order.

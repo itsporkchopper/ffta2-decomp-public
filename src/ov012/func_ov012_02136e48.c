@@ -66,7 +66,7 @@ extern void func_020b2658(O *);
 extern void func_ov012_02136ddc(O *);
 extern void func_ov012_02136b54(O *);
 extern void func_ov012_021365d4(O *, u32);
-extern void func_ov012_02136760(O *, u32, u32, u32, u32);
+extern s32 func_ov012_02136760(O *, u32, u32, u32, u32);
 extern void func_020b1fdc(void *);
 extern void func_020e50b8(void *);
 extern void func_020847dc(void);
@@ -74,18 +74,24 @@ extern void func_020847fc(void);
 extern s32 func_020b27f8(O *, u32);
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 s32 func_ov012_02136e48(O *o, u32 *m)
 {
     s32 i;
+    void *z;
     void *r4;
     u32 r4u;
     switch (m[0]) {
     case 1:
         data_ov012_021375c8 = o;
         o->f85 = m[1];
-        for (i = 0; i < 7; i++) {
-            o->arr[i] = 0;
-        }
+        z = i = 0;
+        goto c1;
+    b1:
+        o->arr[i] = z;
+        i++;
+    c1:
+        if (i < 7) goto b1;
         o->f1f8 = 0;
         o->f1fc = 0;
         o->f84 = 0;
@@ -118,12 +124,17 @@ s32 func_ov012_02136e48(O *o, u32 *m)
     case 8:
         if (o->b0 == 0 && o->f84 == 1) {
             s32 all = 1;
-            for (i = 0; i < 7; i++) {
-                s32 v;
-                if (o->arr[i] == 0) v = 1;
-                else v = o->arr[i]->b0;
+            i = 0;
+            goto c2;
+        b2:
+            {
+                E *e = o->arr[i];
+                s32 v = e != 0 ? e->b0 : 1;
                 if (v == 0) all = 0;
             }
+            i++;
+        c2:
+            if (i < 7) goto b2;
             o->b0 = all;
             if (o->b0 == 0) break;
             func_020ca9bc(o->f98);
@@ -134,7 +145,10 @@ s32 func_ov012_02136e48(O *o, u32 *m)
         }
         if (o->b1 != 0) {
             func_020caa18(o->f98);
-            for (i = 0; i < 7; i++) {
+            i = 0;
+            goto c3;
+        b3:
+            {
                 E *e = o->arr[i];
                 if (e != 0 && e->b2 == 0 && e->b3 == 0) {
                     e->b0 = 0;
@@ -142,14 +156,23 @@ s32 func_ov012_02136e48(O *o, u32 *m)
                     e->b2 = 1;
                 }
             }
+            i++;
+        c3:
+            if (i < 7) goto b3;
             o->b1 = 0;
             o->f1fc = 1;
         } else if (o->f1fc != 0) {
-            for (i = 0; i < 7; i++) {
+            i = 0;
+            goto c4;
+        b4:
+            {
                 E *p = func_ov012_02134124(o->arr[i]);
                 o->arr[i] = p;
                 if (p != 0) return 0;
             }
+            i++;
+        c4:
+            if (i < 7) goto b4;
             o->f1fc = 0;
             func_020b2658(o);
         } else {
@@ -204,20 +227,23 @@ s32 func_ov012_02136e48(O *o, u32 *m)
             }
             break;
         }
-        func_ov012_02136760(o, r4u, a, b, m[2]);
-        return 0;
+        return func_ov012_02136760(o, r4u, a, b, m[2]);
     }
     case 4:
         if (o != 0) o->f78_7 = 1;
         break;
     case 6:
         o->b3 = 1;
-        for (i = 0; i < 7; i++) {
-            if (o->arr[i] != 0) {
-                func_020b1fdc(o->arr[i]);
-                o->arr[i] = 0;
-            }
+        z = i = 0;
+        goto c5;
+    b5:
+        if (o->arr[i] != 0) {
+            func_020b1fdc(o->arr[i]);
+            o->arr[i] = z;
         }
+        i++;
+    c5:
+        if (i < 7) goto b5;
         if (o->f200 != 0) {
             func_020e50b8(o->f200);
             o->f200 = 0;
