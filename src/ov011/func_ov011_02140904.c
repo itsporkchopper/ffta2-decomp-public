@@ -1,4 +1,5 @@
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 #include "types.h"
 
 typedef struct {
@@ -28,21 +29,22 @@ extern void func_020a06e4(s32, s32);
 
 void func_ov011_02140904(Self *self) {
     u32 buf[24];
-        s32 r6;
-    s32 r4;
+        s32 r4;
     s32 r5;
-    u32 w;
-    P * p;
+    u8 col;
+    s32 r6;
+    u8 row;
     s32 j;
-    s32 z;
+    P *p;
+    u32 w;
     r6 = 0;
     func_02009594(buf, 0, 0x60);
     r4 = 0;
     goto c1;
 b1:
     {
-        u8 row = r4 % 6;
-        u8 col = (r4 / 6) * 2 + 2;
+        row = r4 % 6;
+        col = (r4 / 6) * 2 + 2;
         j = 0;
         goto c2;
     b2:
@@ -57,7 +59,7 @@ b1:
         }
         j++;
     c2:
-        if (j < self->cnt) goto b2;
+        if (j < ((volatile Self *)self)->cnt) goto b2;
     d2:;
     }
     r4++;
@@ -66,10 +68,9 @@ c1:
     func_02009594(&self->arr[0], 0, 0x64);
     r5 = 0;
     r4 = r5;
-    z = r5;
     goto c3;
 b3:
-    j = z;
+    j = 0;
     p = self->p4;
     goto c4;
 b4:

@@ -16,7 +16,7 @@ extern Q *func_ov013_02133574(void);
 extern void func_ov013_02135cc0(void);
 extern void func_ov013_02132fdc(s32 a);
 
-s32 func_ov013_021338fc(s32 a, s32 b)
+s32 func_ov013_021338fc(s32 a, s32 b, s32 c)
 {
     switch (data_ov013_021381e0.f2) {
     case 0:

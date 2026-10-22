@@ -311,3 +311,19 @@ src/ov013/func_ov013_02137b94.c:
 src/ov013/func_ov013_02137cc0.c:
     complete
     .text       start:0x02137cc0 end:0x02137db4
+
+src/ov013/func_ov013_02138028.c:
+    complete
+    .text       start:0x02138028 end:0x02138058
+
+src/ov013/func_ov013_02138058.c:
+    complete
+    .text       start:0x02138058 end:0x02138074
+
+src/ov013/func_ov013_02138074.c:
+    complete
+    .text       start:0x02138074 end:0x02138080
+
+src/ov013/func_ov013_02138138.c:
+    complete
+    .text       start:0x02138138 end:0x021381b0

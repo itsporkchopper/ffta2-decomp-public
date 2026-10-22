@@ -31,23 +31,18 @@ extern void func_020a2b54(s32);
 extern void func_ov011_02140904(Self *);
 extern void func_020a06a0(s16 *, s32, s16 *);
 
-static inline s32 inrect(s32 x, s32 y, s32 rx, s32 ry, s32 w, s32 h) {
-    if (x < rx || x > rx + w) {
-        return 0;
-    }
-    if (y < ry || y > ry + h) {
-        return 0;
-    }
-    return 1;
-}
-
 s32 func_ov011_02140ab4(Self *self) {
     P *r4 = self->p6c;
     u32 r5 = func_0201ead8();
     u32 f = func_020ca450();
-    P * q;
+    P *q;
     s32 i;
     s32 k;
+    s32 left;
+    s32 right;
+    s32 top;
+    s32 bottom;
+    s32 t;
     s16 s8;
     s16 s6;
     s16 s4;
@@ -61,9 +56,18 @@ s32 func_ov011_02140ab4(Self *self) {
             if (func_020e0cc0(0x26) == 3) {
                 r5 = 2;
             } else if (func_020ca90c(0, b[1], b[0]) == 0) {
-                s32 t;
                 func_020a0708(&s4, &s2);
-                t = inrect(b[1], b[0], s4 - 0x10, s2 - 8, 0x20, 0x10);
+                left = s4 - 0x10;
+                top = s2 - 8;
+                right = left + 0x20;
+                bottom = top + 0x10;
+                if (b[1] < left || b[1] > right) {
+                    t = 0;
+                } else if (b[0] < top || b[0] > bottom) {
+                    t = 0;
+                } else {
+                    t = 1;
+                }
                 if (t != 0) {
                     r5 = 1;
                 }

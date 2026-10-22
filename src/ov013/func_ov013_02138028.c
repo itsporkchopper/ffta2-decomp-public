@@ -1,0 +1,16 @@
+#include "types.h"
+
+typedef struct {
+    u8 p0[0x810];
+    u16 f10;
+} B;
+
+extern u32 func_0201108c(u32 a);
+
+u32 func_ov013_02138028(B *b, u32 v, u32 base, u32 n)
+{
+    u32 r;
+
+    r = func_0201108c(v & ((1 << n) - 1));
+    return base + b->f10 * r;
+}
