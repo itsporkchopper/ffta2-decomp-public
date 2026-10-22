@@ -30,8 +30,8 @@ void func_0201e8a8(void)
     }
     prev = k->f0;
     k->f2 = keys & (keys ^ prev);
-    k->f6 = ~keys & prev;
     k->f4 = k->f2;
+    k->f6 = ~keys & prev;
     k->f0 = keys;
     if (keys != 0 && k->f8 == keys) {
         if ((k->fb & 3) == 0) {
@@ -40,7 +40,8 @@ void func_0201e8a8(void)
         } else if (k->fb & 1) {
             if (k->f10 > 0) k->f10--;
             if (k->f10 == 0) {
-                k->fb = (k->fb & ~1) | 2;
+                k->fb &= ~1;
+                k->fb |= 2;
                 k->f10 = k->fd;
                 k->f4 |= keys & k->fe;
             }
@@ -52,8 +53,8 @@ void func_0201e8a8(void)
             }
         }
     } else {
-        k->f10 = 0;
         k->fb &= ~3;
+        k->f10 = 0;
     }
     k->f8 = keys;
 }

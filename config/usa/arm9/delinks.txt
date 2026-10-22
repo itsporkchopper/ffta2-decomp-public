@@ -3643,3 +3643,11 @@ src/main/func_0202443c.c:
 src/main/func_02020288.c:
     complete
     .text       start:0x02020288 end:0x02020760
+
+src/main/func_02020760.c:
+    complete
+    .text       start:0x02020760 end:0x020207b4
+
+src/main/func_0202336c.c:
+    complete
+    .text       start:0x0202336c end:0x02023424

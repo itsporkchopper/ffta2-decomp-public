@@ -452,3 +452,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Constants mwcc hoists on its own match only as plain literals without
   `opt_propagation off`. Stack-resident handles: take `H *h = (H *)&w` of a
   by-value u32 param inside a static inline lookup.
+- `a[i++] = a[i]` reproduces `mul; add i; mla` struct-copy loops.
+  func_02017ff8 (int to double) and func_02017f20 (double to int) work as
+  plain externs `double f(s32)` / `s32 f(double)` (names unconfirmed).

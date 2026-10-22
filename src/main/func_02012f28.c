@@ -61,6 +61,7 @@ char *func_02012f28(double x, char *buff, Fmt f)
     char *p;
     s32 sign;
     s32 t;
+    s32 lim;
     s32 i3;
     s32 intd;
     s32 frac;
@@ -201,8 +202,8 @@ char *func_02012f28(double x, char *buff, Fmt f)
             return 0;
         }
         q = (char *)dec.text + dec.length;
-        t = prec - frac;
-        for (i1 = 0; i1 < t; i1++) {
+        lim = prec - frac;
+        for (i1 = 0; i1 < lim; i1++) {
             *--p = '0';
         }
         for (i2 = 0; i2 < frac && i2 < dec.length; i2++) {
