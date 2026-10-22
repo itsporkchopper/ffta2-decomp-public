@@ -16,6 +16,7 @@ void func_0200f918(G *g) {
     // DECL_BEGIN
     u32 mode;
     u32 s;
+    u32 limit;
     u32 carg;
     u32 arg;
     s32 n;
@@ -26,7 +27,7 @@ void func_0200f918(G *g) {
     cmd = g->f2c;
     mode = g->f34;
     arg = g->f30;
-    u32 limit = 0x100;
+    limit = 0x100;
     func_02000b9c(0x02000bc4);
     if (cmd == 0xb) {
         limit = func_0200fc00();

@@ -394,3 +394,9 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - main 0x02017e1c-0x020197cc is the soft-float runtime (_fadd, _fmul,
   _fdiv, _f2d, _d2f, compares): hand asm (clz, `msr cpsr_f`, folded-shift
   subs). Skip it.
+- Fixed-point matrix code: write products in natural order
+  (`x*m0 + y*m3 + z*m6` with `(s64)` casts and `>> 12`); a translation add
+  needs `(s32)(...)` around the shifted s64 (else `adds`), a negation needs
+  an s32 temp (else `rsbs`).
+- A pool-loaded literal 0 with no relocation (`ldr r0,=0`) is another
+  absolute-symbol case (main's call to func_02041e44).
