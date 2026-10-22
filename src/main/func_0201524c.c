@@ -148,7 +148,7 @@ double func_0201524c(double x, double y)
         if (ix > 0x3ff00000) {
             return (hy > 0) ? HUGE_V * HUGE_V : TINY_V * TINY_V;
         }
-        t = ax - 1.0;
+        t = x - 1.0;
         w = (t * t) * (0.5 - t * (0.3333333333333333333333 - t * 0.25));
         u = IVLN2_H * t;
         v = t * IVLN2_L - w * IVLN2;
@@ -199,7 +199,7 @@ double func_0201524c(double x, double y)
         LO(p_h) = 0;
         p_l = v - (p_h - u);
         z_h = CP_H * p_h;
-        z_l = CP_L * p_h + p_l * CP + data_021195a4[k];
+        z_l = data_021195a4[k] + (CP_L * p_h + p_l * CP);
         t = (double)n;
         t1 = (((z_h + z_l) + data_02119584[k]) + t);
         LO(t1) = 0;
@@ -253,7 +253,8 @@ double func_0201524c(double x, double y)
     t = p_l + p_h;
     LO(t) = 0;
     u = t * LG2_H;
-    v = (p_l - (t - p_h)) * LG2 + t * LG2_L;
+    v = (p_l - (t - p_h)) * LG2;
+    v = v + t * LG2_L;
     z = u + v;
     w = v - (z - u);
     t = z * z;

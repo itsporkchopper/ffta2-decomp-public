@@ -50,18 +50,20 @@ static inline int ISUPPER(int c)
 char *func_02012f28(double x, char *buff, Fmt f)
 {
     Dec dec;
+    const B5 *sB5;
+    const B4 *sB4;
     Form form;
-    char *p;
     char *q;
     s32 n;
-    s32 digits;
-    s32 sign;
-    s32 frac;
-    s32 intd;
-    s32 t;
-    s32 i1;
     s32 i2;
+    char *p;
+    s32 sign;
+    s32 t;
     s32 i3;
+    s32 intd;
+    s32 frac;
+    s32 i1;
+    s32 digits;
 
     if (f.prec > 509) {
         return 0;
@@ -83,35 +85,23 @@ char *func_02012f28(double x, char *buff, Fmt f)
     case 'I':
         if (x < 0.0) {
             p = buff - 5;
-            if (ISUPPER(f.conv)) {
-                *(B5 *)p = *(const B5 *)data_0211bcf4;
-            } else {
-                *(B5 *)p = *(const B5 *)data_0211bcfc;
-            }
+            sB5 = ISUPPER(f.conv) ? (const B5 *)data_0211bcf4 : (const B5 *)data_0211bcfc;
+            *(B5 *)p = *sB5;
         } else {
             p = buff - 4;
-            if (ISUPPER(f.conv)) {
-                *(B4 *)p = *(const B4 *)data_0211bd04;
-            } else {
-                *(B4 *)p = *(const B4 *)data_0211bd08;
-            }
+            sB4 = ISUPPER(f.conv) ? (const B4 *)data_0211bd04 : (const B4 *)data_0211bd08;
+            *(B4 *)p = *sB4;
         }
         return p;
     case 'N':
         if (dec.sign) {
             p = buff - 5;
-            if (ISUPPER(f.conv)) {
-                *(B5 *)p = *(const B5 *)data_0211bd0c;
-            } else {
-                *(B5 *)p = *(const B5 *)data_0211bd14;
-            }
+            sB5 = ISUPPER(f.conv) ? (const B5 *)data_0211bd0c : (const B5 *)data_0211bd14;
+            *(B5 *)p = *sB5;
         } else {
             p = buff - 4;
-            if (ISUPPER(f.conv)) {
-                *(B4 *)p = *(const B4 *)data_0211bd1c;
-            } else {
-                *(B4 *)p = *(const B4 *)data_0211bd20;
-            }
+            sB4 = ISUPPER(f.conv) ? (const B4 *)data_0211bd1c : (const B4 *)data_0211bd20;
+            *(B4 *)p = *sB4;
         }
         return p;
     }

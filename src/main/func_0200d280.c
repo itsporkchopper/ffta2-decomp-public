@@ -16,7 +16,8 @@ void func_0200d280(u8 *out, u8 *msg, s32 mlen, u8 *key, s32 klen, H *h)
     u8 ipad[0x40];
     u8 opad[0x40];
     s32 i;
-    s32 j;
+
+    u8 *q;
     u8 *p;
 
     if (out == 0 || msg == 0 || mlen == 0 || key == 0 || klen == 0 || h == 0) {
@@ -48,21 +49,22 @@ void func_0200d280(u8 *out, u8 *msg, s32 mlen, u8 *key, s32 klen, H *h)
     h->upd(h->ctx, ipad, h->bs);
     h->upd(h->ctx, msg, mlen);
     h->fin(h->ctx, h->digest);
-    j = 0;
+    i = 0;
     if (klen > 0) {
         p = opad;
         do {
-            *p++ = key[j] ^ 0x5c;
-            j++;
-        } while (j < klen);
+            *p++ = key[i] ^ 0x5c;
+            i++;
+        } while (i < klen);
     }
-    if (j < h->bs) {
-        p = opad + j;
+    if (i < h->bs) {
+        q = opad + i;
         do {
-            *p++ = 0x5c;
-            j++;
-        } while (j < h->bs);
+            *q++ = 0x5c;
+            i++;
+        } while (i < h->bs);
     }
+
     h->init(h->ctx);
     h->upd(h->ctx, opad, h->bs);
     h->upd(h->ctx, h->digest, h->dlen);

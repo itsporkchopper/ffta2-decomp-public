@@ -267,13 +267,14 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
         case 8:
             if (v != 0) {
                 do {
-                    dig[n++] = (u32)(v & 7) + '0';
+                    dig[n] = (u32)(v & 7) + '0';
                     v >>= 3;
+                    n++;
                 } while (v != 0);
             }
             break;
         case 10:
-            if ((v & 0xffffffff00000000ULL) == 0) {
+            if ((v >> 32) == 0) {
                 u32 lo = (u32)v;
                 if (lo != 0) {
                     do {
@@ -282,10 +283,10 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
                         lo = q;
                     } while (lo != 0);
                 }
-            } else {
+            } else if (v != 0) {
                 do {
                     u64 q = func_02019cf4(v, 10);
-                    dig[n++] = (u32)v - (u32)q * 10 + '0';
+                    dig[n++] = (u32)(v - q * 10) + '0';
                     v = q;
                 } while (v != 0);
             }
@@ -293,7 +294,7 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
         case 16:
             if (v != 0) {
                 do {
-                    u32 d = (u32)(v & 0xf);
+                    s32 d = (u32)(v & 0xf);
                     v >>= 4;
                     dig[n++] = d < 10 ? d + '0' : d + letter;
                 } while (v != 0);

@@ -386,3 +386,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   ldrh/ldrh/strh/strh pair copies. `static inline BOOL f(void) { return call() >= 0; }`
   gives `movge #1; movlt #0; cmp`. A tick-wait comparing saved vs fresh:
   `do { n = tick; } while (saved == n);`.
+- `off = n << 5; if (off >= size) return;` (variable on the left) keeps a
+  separate `lsl` live while the cmp folds `lsl #5`; `size <= off` folds the
+  shift into every use. Chained `o->a = o->b = x` fixes store order.
+- Two pool loads of the same address (empty table start/end) need distinct
+  pool entries: reference one as `data_before + 4`.
