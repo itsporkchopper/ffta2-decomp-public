@@ -176,3 +176,10 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Callee-saved assignment with no loops: the first-defined local gets the
   highest of r4-r10 (params highest of all). A jump-table switch holding
   goto-style loops changes the order versus an if-chain.
+- With `#pragma opt_lifetimes off`, first-declared locals get the lowest
+  callee-saved registers; hoist block-scoped temps to function level before
+  permuting declaration order. `#pragma opt_propagation off` stops mwcc
+  folding `v = 0; ...; b->f = v` into a constant.
+- Repeating an expression (`r->e[i].l->n`) instead of caching it in a local
+  pointer fixed a scheduling swap. A 2D extern array (`data[idx][i]`) fixed
+  an `[r6,r4]` operand order. Callees may take a trailing constant 0 arg.
