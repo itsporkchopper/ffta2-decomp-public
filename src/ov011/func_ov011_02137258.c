@@ -61,12 +61,12 @@ u16 func_ov011_02137258(Self *self, u8 a, u16 *out1, s32 *out2) {
     void *p;
     u16 x1c;
     u32 id;
-    u8 *o;
     u8 *tab;
-    Ent *e;
     Src *src;
-    u16 n;
+    Ent *e;
+    u8 *o;
     u16 i;
+    u16 n;
     u8 *r;
     u16 h4;
     u16 h6;

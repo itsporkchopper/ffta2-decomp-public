@@ -15,6 +15,7 @@ extern u32 func_020b4e18(u32, s32);
 extern void func_0205668c(void *, void *);
 extern void func_020566b0(void *, void *);
 
+#pragma opt_lifetimes off
 static inline BOOL chk(u32 r, s32 n, u32 m) {
     return (func_020b4e18(r, n) & m) != 0;
 }
