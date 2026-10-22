@@ -317,3 +317,9 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   order alone cannot put a big buffer below small ones.
 - `pkill -f '[p]attern'` avoids killing your own shell when the pattern
   appears in the command line.
+- main (NitroSDK register helpers): hardware register reads need `vu32`/
+  `vu16` casts; a second raw register read (not a cached local) matches
+  double-load shapes. `if (m != 0) { if (m == K) {...} } else {...}` puts
+  the nonzero block first where a flat if/else-if does not.
+- Switch split-pivot mismatches (ROM splits a sparse switch at a different
+  case than mwcc) also appear in main (func_020040e8, {0,4,0x80,0x180}).

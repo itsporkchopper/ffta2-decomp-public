@@ -1,0 +1,19 @@
+#include "types.h"
+typedef struct G { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; } G;
+extern G data_0211e900;
+extern s32 func_02004358(void);
+void func_02005d38(void)
+{
+    s32 v = func_02004358();
+    data_0211e900.f8 = v;
+    switch (v) {
+    case 0:
+        return;
+    case 0x20:
+        data_0211e900.f4 = 0x6890000;
+        break;
+    case 0x40:
+        data_0211e900.f4 = 0x6894000;
+        break;
+    }
+}

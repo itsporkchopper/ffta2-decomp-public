@@ -1,0 +1,166 @@
+#include "types.h"
+
+struct M;
+typedef void (*Fn)(struct M *);
+
+typedef struct M {
+    u16 type;
+    u16 f2;
+    u16 f4;
+    u16 f6;
+    u8 *f8;
+    u16 fa;
+    u16 fc;
+    u16 fe;
+    u16 f10;
+    u16 f12;
+    u16 f14;
+    u8 pad16[6];
+    u16 f1c;
+    u16 pad1e;
+} M;
+
+typedef struct {
+    u8 pad0[4];
+    u8 *f4;
+    u8 pad8[8];
+    M *f10;
+    u16 f14;
+    u16 f16;
+    Fn f18[0x2c];
+    Fn fc8;
+    Fn fcc[16];
+    u32 f10c[16];
+    u32 f14c;
+    u16 f150;
+} P;
+
+typedef struct {
+    u16 flag;
+    u16 pad;
+    P *p;
+} G;
+
+extern void func_02007b44(void *p, u32 n);
+extern void func_02007b60(void *p, u32 n);
+extern void func_02008e98(void);
+extern void func_02009594(void *p, s32 v, u32 n);
+extern void func_02009650(void *src, void *dst, u32 n);
+extern void func_020093e0(void *a, void *b, s32 n);
+extern void func_020093b8(void *a, void *b, s32 n);
+extern void func_ov013_02135fc0(void);
+extern void func_ov013_02136670(void);
+extern G data_ov013_0213f5c0;
+extern u8 data_ov013_0213f610[];
+extern u8 data_ov013_0213f624[];
+extern u8 data_ov013_0213f634[];
+
+#pragma opt_propagation off
+void func_ov013_021362c4(void *unused, u8 *m, s32 err)
+{
+    P *p = data_ov013_0213f5c0.p;
+    u32 r5;
+    u32 r6;
+    u32 r7;
+    u32 r8;
+    u32 r9;
+    u8 *r11;
+    u8 *src;
+    u32 w;
+    u32 t;
+    if (err != 0) return;
+    func_02007b44(p->f10, 0x100);
+    if (p->f16 == 0) func_02007b44(p->f4, 0x800);
+    if (m != (u8 *)p->f10) func_02007b44(m, 0x100);
+    if (*(u16 *)m >= 0x2c) {
+        if (*(u16 *)m == 0x80) {
+            if (*(u16 *)(m + 2) == 0x13) func_02008e98();
+            if (p->fc8 != 0) p->fc8((M *)m);
+        } else if (*(u16 *)m == 0x82) {
+            if (p->fcc[*(u16 *)(m + 6)] != 0) {
+                *(u32 *)(m + 0x1c) = p->f10c[*(u16 *)(m + 6)];
+                *(u16 *)(m + 0x22) = p->f14c;
+                func_02007b44(*(u8 **)(m + 8), *(u16 *)(p->f4 + 0x72));
+                p->fcc[*(u16 *)(m + 6)]((M *)m);
+            }
+        } else if (*(u16 *)m == 0x81) {
+            Fn f;
+            *(u16 *)m = 0xf;
+            f = *(Fn *)(m + 0x1c);
+            if (f != 0) f((M *)m);
+        }
+    } else {
+        if (*(u16 *)m == 0xe && (u16)(*(u16 *)(m + 4) + 0xfff5) <= 1 && *(u16 *)(m + 2) == 0) {
+            func_02007b44(*(u8 **)(m + 8), *(u16 *)(p->f4 + 0x72));
+        }
+        t = *(u16 *)m;
+        if (t == 2 && *(u16 *)(m + 2) == 0) {
+            Fn h = p->f18[t];
+            func_ov013_02135fc0();
+            if (h == 0) return;
+            h((M *)m);
+            return;
+        }
+        if (p->f18[t] != 0) {
+            p->f18[t]((M *)m);
+            if (data_ov013_0213f5c0.flag == 0) return;
+        }
+        if (*(u16 *)m == 8 || *(u16 *)m == 0xc) {
+            if (*(u16 *)m == 8) {
+                src = m + 0xa;
+                r5 = *(u16 *)(m + 8);
+                r6 = *(u16 *)(m + 0x10);
+                w = *(u16 *)(m + 0x12);
+                r11 = m + 0x14;
+                r7 = 0;
+                r8 = *(u16 *)(m + 0x2c);
+                r9 = *(u16 *)(m + 0x2e);
+            } else {
+                r5 = *(u16 *)(m + 8);
+                r7 = *(u16 *)(m + 0xa);
+                w = *(u16 *)(m + 0xc);
+                r6 = 0;
+                r11 = 0;
+                src = m + 0x10;
+                r8 = *(u16 *)(m + 0x16);
+                r9 = *(u16 *)(m + 0x18);
+            }
+            if (r5 == 7 || r5 == 9 || r5 == 0x1a) {
+                u8 *g = (u8 *)&data_ov013_0213f5c0;
+                if (r5 == 7) p->f14c = p->f14c | (1 << r6);
+                else p->f14c = p->f14c & ~(1 << r6);
+                p->f150 = r7;
+                func_02009594(data_ov013_0213f610, 0, 0x44);
+                *(u16 *)(g + 0x50) = 0x82;
+                *(u16 *)(g + 0x52) = 0;
+                *(u16 *)(g + 0x54) = r5;
+                *(u32 *)(g + 0x58) = 0;
+                *(u32 *)(g + 0x5c) = 0;
+                *(u16 *)(g + 0x60) = 0;
+                *(u16 *)(g + 0x62) = r6;
+                *(u16 *)(g + 0x70) = r7;
+                *(u16 *)(g + 0x72) = p->f14c;
+                *(u16 *)(g + 0x6a) = 0xffff;
+                *(u16 *)(g + 0x8c) = w;
+                func_02009650(src, data_ov013_0213f624, 6);
+                if (r11 != 0) func_020093e0(r11, data_ov013_0213f634, 0x18);
+                else func_020093b8(0, data_ov013_0213f634, 0x18);
+                *(u16 *)(g + 0x90) = (r7 == 0) ? r8 : r9;
+                if (r7 != 0) r9 = r8;
+                *(u16 *)(g + 0x92) = r9;
+                for (r6 = 0; (u16)r6 < 16; r6 = (u16)(r6 + 1)) {
+                    *(u16 *)(g + 0x56) = r6;
+                    if (p->fcc[r6] != 0) {
+                        *(u32 *)(g + 0x6c) = p->f10c[r6];
+                        p->fcc[r6]((M *)data_ov013_0213f610);
+                    }
+                }
+            }
+        }
+    }
+    func_02007b44(p->f10, 0x100);
+    func_ov013_02136670();
+    if (m == (u8 *)p->f10) return;
+    *(u16 *)m |= 0x8000;
+    func_02007b60(m, 0x100);
+}

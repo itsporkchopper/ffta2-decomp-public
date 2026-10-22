@@ -1,0 +1,29 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad[4];
+    u8 *f4;
+} P;
+
+extern P *func_ov013_021361bc(void);
+extern s32 func_ov013_02136230(s32 n, ...);
+extern void func_02007b44(void *p, u32 n);
+
+u32 func_ov013_021368bc(void)
+{
+    P *p = func_ov013_021361bc();
+    u32 n;
+    s32 fl;
+    if (func_ov013_02136230(2, 7, 8) != 0) return 0;
+    func_02007b44(p->f4 + 0xc, 4);
+    if (*(u32 *)(p->f4 + 0xc) == 1) return 0;
+    func_02007b44(p->f4 + 0x188, 2);
+    fl = (*(u16 *)(p->f4 + 0x188) == 0);
+    func_02007b44(p->f4 + 0x3e, 2);
+    n = *(u16 *)(p->f4 + 0x3e);
+    if (fl == 1) {
+        func_02007b44(p->f4 + 0xf8, 2);
+        return (((n + 0xc) * *(u16 *)(p->f4 + 0xf8) + 0x29) & ~0x1f) << 1;
+    }
+    return ((n + 0x51) & ~0x1f) << 1;
+}

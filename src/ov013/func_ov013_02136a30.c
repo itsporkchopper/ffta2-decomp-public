@@ -1,0 +1,19 @@
+#include "types.h"
+
+extern void func_02008d34(u8 *p);
+
+u16 func_ov013_02136a30(void)
+{
+    u8 buf[6];
+    u16 sum;
+    s32 i;
+
+    func_02008d34(buf);
+    sum = i = 0;
+    for (; i < 6; i++) {
+        sum = sum + buf[i];
+    }
+    sum = sum + *(u32 *)0x27ffc3c;
+    sum = sum * 7;
+    return sum % 20 + 200;
+}
