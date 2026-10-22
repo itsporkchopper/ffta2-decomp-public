@@ -1155,3 +1155,31 @@ src/main/func_02008eb4.c:
 src/main/func_02008d50.c:
     complete
     .text       start:0x02008d50 end:0x02008dd4
+
+src/main/func_02008f44.c:
+    complete
+    .text       start:0x02008f44 end:0x02008fb4
+
+src/main/func_02008ec4.c:
+    complete
+    .text       start:0x02008ec4 end:0x02008f44
+
+src/main/func_02009c58.c:
+    complete
+    .text       start:0x02009c58 end:0x02009ca4
+
+src/main/func_02008fb4.c:
+    complete
+    .text       start:0x02008fb4 end:0x02009034
+
+src/main/func_02009034.c:
+    complete
+    .text       start:0x02009034 end:0x020090a0
+
+src/main/func_020090a0.c:
+    complete
+    .text       start:0x020090a0 end:0x02009164
+
+src/main/func_02009164.c:
+    complete
+    .text       start:0x02009164 end:0x020091fc

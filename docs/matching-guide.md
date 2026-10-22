@@ -344,3 +344,10 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - OS lock pairs: when the unlock call gets r0 untouched since the lock,
   write `u32 s = lock(); ... unlock(s);`. `return data = C;` fixed a
   const/address register order. CP15 mcr/mrc routines are asm.
+- u64 from two u32 fields: `*(u64 *)&s->lo` (shift composition adds
+  `orr #0` junk); a u64 param arrives in r1:r2 after a pointer in r0.
+  Stack-resident locals (OS_GetTick-like) need `volatile` locals plus a
+  `volatile u64` read. A constant address stored through is folded into the
+  pool unless first assigned to a local pointer (`S *s = (S *)0x027e3000;`).
+- To stop mwcc predicating a short else block, invert the test or reorder
+  the else-if chain.
