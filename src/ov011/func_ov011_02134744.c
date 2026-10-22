@@ -57,11 +57,11 @@ extern void func_020b48f4(void *, s32);
 extern void func_020b3790(void *, u32);
 extern void func_020b2574(void *, u32);
 
-static inline u16 *getr(Self *self, Cfg *cfg) {
+static inline u16 *getr(Self *self, u32 wc, u16 h4) {
     if (self == 0) {
         return 0;
     }
-    return func_020b1084(self->x24, cfg->wc, cfg->h4, self);
+    return func_020b1084(self->x24, wc, h4, self);
 }
 
 void func_ov011_02134744(Self *self, u32 *msg) {
@@ -80,14 +80,17 @@ void func_ov011_02134744(Self *self, u32 *msg) {
         func_020b18dc(self->x24, 0);
     }
     self->w1f4 = -1;
-    r = getr(self, cfg);
-    self->p80 = r;
+    self->p80 = getr(self, cfg->wc, cfg->h4);
+    r = self->p80;
     func_020b278c(self, r[2], r[3], r[4], r[5]);
     if (cfg->h6 != 0xffff) {
         self->o7c = (Obj7 *)*(u32 *)(func_020b1888(self->x24, cfg->h6) + 0x14);
-        if (cfg->h6 == 0xb && self->o7c != 0) {
-            self->o7c->fl &= ~3;
-            self->o7c->hae = 4;
+        if (cfg->h6 == 0xb) {
+            Obj7 *o = self->o7c;
+            if (o != 0) {
+                o->fl &= ~3;
+                o->hae = 4;
+            }
         }
         func_020b4c24(self->o7c, self->x88, 0xffff, 0);
         if (cfg->ba != 0 && self->o7c != 0) {

@@ -19,15 +19,19 @@ extern void func_020f5ad4(u32 a, u8 *b);
 extern void func_020b37c4(u32 a, s32 b, u32 c, u32 d);
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void func_ov007_0213f250(u8 *p, u32 id)
 {
     u8 buf[0x20];
     u32 on = 1;
-    u32 a6 = 0;
     u8 *r5;
+    u32 a6 = 0;
     Ent *e;
     Ent *e2;
-
+    u8 *bv;
+    u8 *bb;
+    s32 i;
+    Dst *dd;
     *(u16 *)(p + 0x84) = id;
     if (id == 0xffff) {
         on = 0;
@@ -40,7 +44,8 @@ void func_ov007_0213f250(u8 *p, u32 id)
     if (on) {
         func_020b020c(e, (u16)(id + 0x1770), 0);
     }
-    func_020b1888(p + 0x24, 0x14)->f = on;
+    e = func_020b1888(p + 0x24, 0x14);
+    e->f = on;
     e2 = func_020b1888(p + 0x24, 0x11);
     func_020afb64(e2, (u8)on);
     if (on) {
@@ -54,20 +59,25 @@ void func_ov007_0213f250(u8 *p, u32 id)
         func_020b0b90(e2, data_ov007_02142868[(u32)r5]);
         func_020b0b7c(e2, data_ov007_02142870[(u32)r5]);
     }
-    func_020b1888(p + 0x24, 0x19)->f = (on && a6 != 0);
-    func_020b1888(p + 0x24, 9)->f = 0;
+    e = func_020b1888(p + 0x24, 0x19);
+    e->f = (on && a6 != 0);
+    e = func_020b1888(p + 0x24, 9);
+    e->f = 0;
     p[0x86] = 0;
     if (on) {
-        s32 i = 0;
         func_020f5ad4(*(u16 *)(p + 0x84), buf);
+        bv = buf + 6;
+        bb = buf + 8;
+        dd = (Dst *)(p + 0x88);
+        i = 0;
         goto cond;
     body:
         {
-            Dst *q = (Dst *)(p + 0x88) + p[0x86];
-            q->a = *(u16 *)(buf + 6 + i * 4) + 0x2af8;
-            q->b = *(u16 *)(buf + 6 + i * 4);
+            Dst *q = dd + p[0x86];
+            q->a = *(u16 *)(bv + i * 4) + 0x2af8;
+            q->b = *(u16 *)(bv + i * 4);
             q->c = 1;
-            q->d = buf[8 + i * 4];
+            q->d = bb[i * 4];
             i++;
             p[0x86] = p[0x86] + 1;
         }

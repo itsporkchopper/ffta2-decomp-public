@@ -189,3 +189,10 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `0x7fff` emitted as `rsb rX, ip, #0x8000` (not a pool load) appears only
   when a 1 was stored to a struct earlier; ordering a `t.a = 1` store first
   reproduced it and fixed a param register swap.
+- A stuck loop-counter swap was fixed with a separate variable per loop plus
+  declaration-order permutation. Raw `G + i*0x30 + j*4 + 0x33c` arithmetic
+  under `opt_strength_reduction off` keeps `ldr [reg,#0x33c]` shapes.
+- Chained `a = b = 0` must be split into separate statements when the ROM
+  reloads one from the stack (`ldr r3,[sp]`).
+- A `clz` in the ROM is an inlined SDK helper (31 - clz(x)); no C spelling
+  found yet (func_ov008_0213429c).

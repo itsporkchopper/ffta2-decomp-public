@@ -21,6 +21,7 @@ extern s32 func_ov007_0213df14(u32 a);
 extern void func_02009650(void *src, void *dst, u32 n);
 
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
 u32 func_ov007_0213df34(u32 a, void *out, s32 flag)
 {
     u8 *d;
@@ -30,9 +31,8 @@ u32 func_ov007_0213df34(u32 a, void *out, s32 flag)
     u8 b2[2];
     u8 s[2];
     u32 ret;
-    u32 i;
-    s32 j, k;
-    s32 x;
+    s32 i;
+    s32 k;
     u32 c1, c2;
 
     d = func_020cb288(a);
@@ -56,7 +56,7 @@ u32 func_ov007_0213df34(u32 a, void *out, s32 flag)
         }
         i++;
     c1:
-        if ((s32)i < 2) goto b1;
+        if (i < 2) goto b1;
     }
 
     i = 0;
@@ -80,7 +80,7 @@ u32 func_ov007_0213df34(u32 a, void *out, s32 flag)
             i++;
         }
     c2:
-        if (i < 4) goto b2_;
+        if ((u32)i < 4) goto b2_;
     }
 e2:
     i = 0;
@@ -95,56 +95,71 @@ b3:
     }
     i++;
 c3:
-    if ((s32)i < 2) goto b3;
+    if (i < 2) goto b3;
 
     ret = func_ov007_02136304(&r);
     if (flag != 0) {
         if (r.f0 == 1) {
-            x = *(u16 *)(func_020bd270() + 0x2500 + 0xe0);
+            i = *(u16 *)(func_020bd270() + 0x2500 + 0xe0);
         } else {
-            x = *(s32 *)(func_020bd270() + 0x2000 + 0x5dc);
+            i = *(s32 *)(func_020bd270() + 0x2000 + 0x5dc);
         }
         c1 = 0;
-        if (x >= (s32)r.f4) r.f4 = -1;
+        if (i >= (s32)r.f4) r.f4 = -1;
         {
             u8 *ew = (u8 *)&r.e[0].w;
             u8 *ev = &r.e[0].v;
             u8 *ew1 = (u8 *)&r.e[1].w;
             u8 *ev1 = &r.e[1].v;
-            for (j = r.f8 - 1; j >= 0; j--) {
-                if (func_ov007_0213df14(*(u16 *)(ew + j * 4)) < ev[j * 4]) {
-                    c1 = (u8)(c1 + 1);
-                } else {
-                    for (k = j; k < r.f8 - 1; k++) {
-                        *(u16 *)(ew + k * 4) = *(u16 *)(ew1 + k * 4);
-                        ev[k * 4] = ev1[k * 4];
-                    }
-                }
+            i = r.f8 - 1;
+            goto cj1;
+        bj1:
+            if (func_ov007_0213df14(*(u16 *)(ew + i * 4)) < ev[i * 4]) {
+                c1 = (u8)(c1 + 1);
+            } else {
+                k = i;
+                goto ck1;
+            bk1:
+                *(u16 *)(ew + k * 4) = *(u16 *)(ew1 + k * 4);
+                ev[k * 4] = ev1[k * 4];
+                k++;
+            ck1:
+                if (k < r.f8 - 1) goto bk1;
             }
+            i--;
+        cj1:
+            if (i >= 0) goto bj1;
         }
         r.f8 = c1;
         q[0] = func_020bd270()[0x2000 + 0x5e4];
         q[1] = func_020bd270()[0x2000 + 0x5e5];
         q[2] = func_020bd270()[0x2000 + 0x5e6];
         q[3] = func_020bd270()[0x2000 + 0x5e7];
-        c1 = 0;
-        c2 = 0;
+        c2 = c1 = 0;
         {
             u8 *pi = &r.p[0].id;
             u8 *pv = &r.p[0].val;
             u8 *pi1 = &r.p[1].id;
             u8 *pv1 = &r.p[1].val;
-            for (j = r.cnt2 - 1; j >= 0; j--) {
-                if (pv[j * 2] != 0) {
-                    c2 = (u8)(c2 + 1);
-                } else {
-                    for (k = j; k < r.cnt2 - 1; k++) {
-                        pi[k * 2] = pi1[k * 2];
-                        pv[k * 2] = pv1[k * 2];
-                    }
-                }
-                if (q[pi[j * 2]] < pv[j * 2]) c1 = (u8)(c1 + 1);
+            i = r.cnt2 - 1;
+            goto cj2;
+        bj2:
+            if (pv[i * 2] != 0) {
+                c2 = (u8)(c2 + 1);
+            } else {
+                k = i;
+                goto ck2;
+            bk2:
+                pi[k * 2] = pi1[k * 2];
+                pv[k * 2] = pv1[k * 2];
+                k++;
+            ck2:
+                if (k < r.cnt2 - 1) goto bk2;
             }
+            if (q[pi[i * 2]] < pv[i * 2]) c1 = (u8)(c1 + 1);
+            i--;
+        cj2:
+            if (i >= 0) goto bj2;
         }
         if (c1 == 0) c2 = 0;
         r.cnt2 = c2;

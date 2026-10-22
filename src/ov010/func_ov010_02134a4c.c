@@ -300,7 +300,7 @@ l2c:
                                 break;
                             } else {
                                 cnt++;
-                                if (data_ov010_021357a0->w140 >= 0x1824 || cnt <= 0x1e) {
+                                if (data_ov010_021357a0->w140 < 0x1824 || cnt <= 0x1e) {
                                     a->cb(1);
                                     continue;
                                 }
@@ -383,7 +383,7 @@ l2c:
                                 break;
                             } else {
                                 cnt++;
-                                if (data_ov010_021357a0->w140 >= 0x1824 || cnt <= 0x1e) {
+                                if (data_ov010_021357a0->w140 < 0x1824 || cnt <= 0x1e) {
                                     a->cb(1);
                                     continue;
                                 }
@@ -403,7 +403,7 @@ l2c:
                 break;
             }
             cnt++;
-            if (data_ov010_021357a0->w140 >= 0x1824 || cnt <= 0x1e) {
+            if (data_ov010_021357a0->w140 < 0x1824 || cnt <= 0x1e) {
                 a->cb(1);
                 continue;
             }

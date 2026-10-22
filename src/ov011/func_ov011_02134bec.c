@@ -1,0 +1,13 @@
+#include "types.h"
+
+extern s32 func_020e0cf0(s32);
+extern void func_020e0ac0(s32, s32, s32, s32);
+extern void func_020e0c78(s32, s32);
+
+void func_ov011_02134bec(void) {
+    if (func_020e0cf0(0x49) == 4) {
+        return;
+    }
+    func_020e0ac0(1, 0x49, 0x23c3, 0);
+    func_020e0c78(0x49, 0);
+}
