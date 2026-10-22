@@ -9,10 +9,12 @@ u32 func_020075bc(void)
 {
     u32 s = func_02008b2c();
     u32 old;
+    u32 n;
 
-    old = data_0211e9a4.n;
-    if (old < 0xffffffff) {
-        data_0211e9a4.n = old + 1;
+    n = data_0211e9a4.n;
+    if (n < 0xffffffff) {
+        old = n;
+        data_0211e9a4.n = n + 1;
     }
     func_02008b40(s);
     return old;
