@@ -1,0 +1,240 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad[0x80];
+    s32 b0 : 1;
+    s32 b1 : 1;
+    s32 b2 : 1;
+    s32 b3 : 1;
+    s32 b4 : 1;
+} E;
+
+typedef struct {
+    u8 pad[0x78];
+    u32 f78_0 : 7;
+    u32 f78_7 : 1;
+    u32 pad78 : 24;
+    s32 f7c;
+    s32 b0 : 1;
+    s32 b1 : 1;
+    s32 b2 : 1;
+    s32 b3 : 1;
+    s32 b4 : 1;
+    u32 padbits : 27;
+    u8 f84;
+    u8 f85;
+    u8 f86;
+    u8 f87;
+    u8 f88;
+    u8 pad89;
+    s16 f8a;
+    u32 f8c;
+    u8 f90;
+    u8 pad91[0x98 - 0x91];
+    u8 f98[0x1dc - 0x98];
+    E *arr[7];
+    u32 f1f8;
+    u32 f1fc;
+    void *f200;
+} O;
+
+extern O *data_ov012_021375c8;
+extern u8 data_ov012_02137558[];
+extern u8 data_ov012_021375b4[];
+
+extern void *func_020e501c(void *, u32, void *);
+extern void func_020847bc(void);
+extern void func_020b278c(void *, s32, s32, u32, u32);
+extern void func_020b25c8(void);
+extern void *func_020e51f0(void *, void *);
+extern void func_020ca704(void *);
+extern void *func_ov012_02134338(u32, void *);
+extern void *func_ov012_0213453c(u32, void *);
+extern void *func_ov012_02134cc0(u32, u32, u32, s32, s32, void *, void *);
+extern void *func_ov012_02134f04(u32, void *);
+extern void *func_ov012_021353d8(u32, u32, s32, void *, void *);
+extern void *func_ov012_021359c8(u32, u32, s32, void *, void *);
+extern void *func_ov012_02136210(u32, void *, void *);
+extern void func_020a2ae8(u32);
+extern void func_020ca9bc(void *);
+extern void func_ov012_0213624c(O *, u32);
+extern void func_ov012_021364c0(O *);
+extern void func_ov012_021366c0(O *, u32, u32);
+extern void func_020caa18(void *);
+extern E *func_ov012_02134124(E *);
+extern void func_020b2658(O *);
+extern void func_ov012_02136ddc(O *);
+extern void func_ov012_02136b54(O *);
+extern void func_ov012_021365d4(O *, u32);
+extern void func_ov012_02136760(O *, u32, u32, u32, u32);
+extern void func_020b1fdc(void *);
+extern void func_020e50b8(void *);
+extern void func_020847dc(void);
+extern void func_020847fc(void);
+extern s32 func_020b27f8(O *, u32);
+
+#pragma opt_strength_reduction off
+s32 func_ov012_02136e48(O *o, u32 *m)
+{
+    s32 i;
+    void *r4;
+    u32 r4u;
+    switch (m[0]) {
+    case 1:
+        data_ov012_021375c8 = o;
+        o->f85 = m[1];
+        for (i = 0; i < 7; i++) {
+            o->arr[i] = 0;
+        }
+        o->f1f8 = 0;
+        o->f1fc = 0;
+        o->f84 = 0;
+        o->f86 = 0;
+        o->f87 = 0;
+        o->f88 = 5;
+        o->f8c = 0;
+        o->f90 = 5;
+        o->f200 = func_020e501c(data_ov012_02137558, 8, o);
+        func_020847bc();
+        func_020b278c(o, 0, 0, 0x100, 0xc0);
+        break;
+    case 7:
+        func_020b25c8();
+        break;
+    case 3:
+        o->f84 = 1;
+        r4 = func_020e51f0(o->f200, data_ov012_021375b4);
+        func_020ca704(o->f98);
+        o->arr[0] = func_ov012_02134338(o->f85, r4);
+        o->arr[1] = func_ov012_0213453c(o->f85, r4);
+        o->arr[2] = func_ov012_02134cc0(o->f85, o->f86, o->f87, -1, -1, r4, o);
+        o->arr[3] = func_ov012_02134f04(o->f85, r4);
+        o->arr[4] = func_ov012_021353d8(o->f85, o->f86, -1, r4, o);
+        o->arr[5] = func_ov012_021359c8(o->f85, o->f87, -1, r4, o);
+        o->arr[6] = func_ov012_02136210(o->f85, r4, o);
+        if (o != 0) o->f78_7 = 0;
+        func_020a2ae8(12);
+        break;
+    case 8:
+        if (o->b0 == 0 && o->f84 == 1) {
+            s32 all = 1;
+            for (i = 0; i < 7; i++) {
+                s32 v;
+                if (o->arr[i] == 0) v = 1;
+                else v = o->arr[i]->b0;
+                if (v == 0) all = 0;
+            }
+            o->b0 = all;
+            if (o->b0 == 0) break;
+            func_020ca9bc(o->f98);
+            func_ov012_0213624c(o, 0);
+            func_ov012_021364c0(o);
+            func_ov012_021366c0(o, 0, 0);
+            o->f84 = 2;
+        }
+        if (o->b1 != 0) {
+            func_020caa18(o->f98);
+            for (i = 0; i < 7; i++) {
+                E *e = o->arr[i];
+                if (e != 0 && e->b2 == 0 && e->b3 == 0) {
+                    e->b0 = 0;
+                    e->b1 = 1;
+                    e->b2 = 1;
+                }
+            }
+            o->b1 = 0;
+            o->f1fc = 1;
+        } else if (o->f1fc != 0) {
+            for (i = 0; i < 7; i++) {
+                E *p = func_ov012_02134124(o->arr[i]);
+                o->arr[i] = p;
+                if (p != 0) return 0;
+            }
+            o->f1fc = 0;
+            func_020b2658(o);
+        } else {
+            func_ov012_02136ddc(o);
+        }
+        break;
+    case 12:
+        if (o->b0 != 0) func_ov012_02136b54(o);
+        break;
+    case 16:
+        o->f8a = m[1];
+        break;
+    case 17:
+        o->f8a = 1;
+        break;
+    case 18:
+        func_ov012_021365d4(o, m[1]);
+        break;
+    case 19:
+        o->f90 = 5;
+        break;
+    case 20: {
+        u32 a = (u8)(u16)m[1];
+        u32 b = (u8)(u16)((s32)m[1] >> 16);
+        switch (a) {
+        case 0:
+            switch (b) {
+            case 0: r4u = 1; break;
+            case 1: r4u = 3; break;
+            case 2:
+            case 3: r4u = 2; break;
+            }
+            break;
+        case 1:
+            switch (b) {
+            case 0: r4u = 3; break;
+            case 1: r4u = (o->f90 == 2) ? 2 : 0; break;
+            }
+            break;
+        case 2:
+            switch (b) {
+            case 0: r4u = 1; break;
+            case 1: r4u = 3; break;
+            case 2:
+            case 3: r4u = 0; break;
+            }
+            break;
+        case 3:
+            switch (b) {
+            case 0: r4u = (o->f90 == 2) ? 2 : 0; break;
+            case 1: r4u = 1; break;
+            }
+            break;
+        }
+        func_ov012_02136760(o, r4u, a, b, m[2]);
+        return 0;
+    }
+    case 4:
+        if (o != 0) o->f78_7 = 1;
+        break;
+    case 6:
+        o->b3 = 1;
+        for (i = 0; i < 7; i++) {
+            if (o->arr[i] != 0) {
+                func_020b1fdc(o->arr[i]);
+                o->arr[i] = 0;
+            }
+        }
+        if (o->f200 != 0) {
+            func_020e50b8(o->f200);
+            o->f200 = 0;
+        }
+        if (o->b4 != 0) {
+            func_020b1fdc(o);
+            o->b4 = 0;
+        }
+        break;
+    case 2:
+        if (o->f85 == 0) func_020847dc();
+        else func_020847fc();
+        data_ov012_021375c8 = 0;
+        break;
+    default:
+        return func_020b27f8(o, 0);
+    }
+    return 0;
+}
+#pragma opt_strength_reduction reset

@@ -13,13 +13,15 @@ extern void func_ov013_02135af4(s32 a, s32 b, s32 c);
 void func_ov013_02133f30(void)
 {
     s32 r = func_ov013_02135668();
-    data_ov013_02138208 = r;
     data_ov013_02138204 = data_ov013_021381e0.f1c;
-    if (r == 7) {
+    data_ov013_02138208 = r;
+    if (r != 7) {
+        if (r == 9) func_ov013_02132fdc(4);
+        return;
+    }
+    {
         s32 q = func_ov013_021358c0();
         data_ov013_021381e0.fa++;
         func_ov013_02135af4(4, data_ov013_021381e0.fa, q);
-    } else if (r == 9) {
-        func_ov013_02132fdc(4);
     }
 }
