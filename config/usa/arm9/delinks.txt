@@ -1071,3 +1071,87 @@ src/main/func_020021a8.c:
 src/main/func_02007fe0.c:
     complete
     .text       start:0x02007fe0 end:0x020080e8
+
+src/main/func_020089e0.c:
+    complete
+    .text       start:0x020089e0 end:0x02008ad0
+
+src/main/func_02009b4c.c:
+    complete
+    .text       start:0x02009b4c end:0x02009bb0
+
+src/main/func_02009bb0.c:
+    complete
+    .text       start:0x02009bb0 end:0x02009bf0
+
+src/main/func_02009bf0.c:
+    complete
+    .text       start:0x02009bf0 end:0x02009c10
+
+src/main/func_02009c10.c:
+    complete
+    .text       start:0x02009c10 end:0x02009c30
+
+src/main/func_02009c30.c:
+    complete
+    .text       start:0x02009c30 end:0x02009c58
+
+src/main/func_02009ca4.c:
+    complete
+    .text       start:0x02009ca4 end:0x02009cc4
+
+src/main/func_02009cc4.c:
+    complete
+    .text       start:0x02009cc4 end:0x02009ce4
+
+src/main/func_02009ce4.c:
+    complete
+    .text       start:0x02009ce4 end:0x02009d04
+
+src/main/func_02009d04.c:
+    complete
+    .text       start:0x02009d04 end:0x02009d24
+
+src/main/func_02009d24.c:
+    complete
+    .text       start:0x02009d24 end:0x02009d4c
+
+src/main/func_02009d4c.c:
+    complete
+    .text       start:0x02009d4c end:0x02009d74
+
+src/main/func_02009d74.c:
+    complete
+    .text       start:0x02009d74 end:0x02009db8
+
+src/main/func_02009db8.c:
+    complete
+    .text       start:0x02009db8 end:0x02009df0
+
+src/main/func_02009df0.c:
+    complete
+    .text       start:0x02009df0 end:0x02009e04
+
+src/main/func_02009e04.c:
+    complete
+    .text       start:0x02009e04 end:0x02009e18
+
+src/main/func_02008ddc.c:
+    complete
+    .text       start:0x02008ddc end:0x02008e10
+
+src/main/func_02008e10.c:
+    complete
+    .text       start:0x02008e10 end:0x02008e98
+
+src/main/func_02008e98.c:
+    complete
+    .text       start:0x02008e98 end:0x02008ea8
+
+src/main/func_02008eb4.c:
+    complete
+    .text       start:0x02008eb4 end:0x02008ec4
+
+src/main/func_02008d50.c:
+    complete
+    .text       start:0x02008d50 end:0x02008dd4

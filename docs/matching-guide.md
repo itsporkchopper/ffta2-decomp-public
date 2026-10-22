@@ -341,3 +341,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   into the pool). `__clz`/`__builtin_clz` both emit a call in mwcc 2.0, so
   inline `clz` code is SDK inline asm; mrs/msr/`stm ^` routines are asm.
 - Same absolute-constant problem: 0x1000/0x400 stack sizes (func_02006eec).
+- OS lock pairs: when the unlock call gets r0 untouched since the lock,
+  write `u32 s = lock(); ... unlock(s);`. `return data = C;` fixed a
+  const/address register order. CP15 mcr/mrc routines are asm.
