@@ -355,3 +355,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `ldm/stm` with r2,r3,ip, `swp`, MI_Cpu fill/copy and LZ/RL/Huff decoders;
   label them asm at once.
 - DMA code `(ch*3+2)*4 + 0x040000b0` matches with a `vu32 *ctl` poll loop.
+- `extern const T tab[]` (const on extern tables too) lets loads schedule
+  before a preceding global store. A constant base kept in a register across
+  a branch needs `u32 base = K;` plus `#pragma opt_propagation off`.

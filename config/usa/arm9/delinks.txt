@@ -1263,3 +1263,39 @@ src/main/func_0200a8d8.c:
 src/main/func_02005fa8.c:
     complete
     .text       start:0x02005fa8 end:0x02006004
+
+src/main/func_0200a8f8.c:
+    complete
+    .text       start:0x0200a8f8 end:0x0200aaa8
+
+src/main/func_0200a2e4.c:
+    complete
+    .text       start:0x0200a2e4 end:0x0200a310
+
+src/main/func_0200a310.c:
+    complete
+    .text       start:0x0200a310 end:0x0200a360
+
+src/main/func_0200a278.c:
+    complete
+    .text       start:0x0200a278 end:0x0200a2e4
+
+src/main/func_0200aaa8.c:
+    complete
+    .text       start:0x0200aaa8 end:0x0200aab0
+
+src/main/func_0200aab0.c:
+    complete
+    .text       start:0x0200aab0 end:0x0200aae4
+
+src/main/func_0200aae4.c:
+    complete
+    .text       start:0x0200aae4 end:0x0200ab20
+
+src/main/func_0200ab20.c:
+    complete
+    .text       start:0x0200ab20 end:0x0200ab2c
+
+src/main/func_02009ffc.c:
+    complete
+    .text       start:0x02009ffc end:0x0200a084
