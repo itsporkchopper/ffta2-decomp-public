@@ -1,0 +1,78 @@
+#!/bin/sh
+# Bootstrap a fresh checkout (macOS arm64 or Linux x86_64): fetch the build
+# tools into tools/bin/, clone decomp-permuter, then configure and build.
+#
+# Not in git, must be supplied:
+#   baserom.nds            the USA ROM (SHA-1 below); or set FFTA2_ROM=/path
+#   tools/bin/mwccarm/2.0/sp1p5/   mwccarm.exe, mwldarm.exe and their DLLs;
+#                          or set FFTA2_MWCC=/path/to/sp1p5
+#
+# System packages: python3, ninja, arm-none-eabi binutils (as, objdump), git,
+# curl. Debian/Ubuntu: apt-get install -y ninja-build binutils-arm-none-eabi
+set -e
+cd "$(dirname "$0")/.."
+
+ROM_SHA1=7ec7646c527be6af87e3c7ab0ed454f952842001
+WIBO_VER=1.2.0
+DSD_VER=v0.12.1
+OBJDIFF_VER=v3.8.2
+PERMUTER_REV=8556c81
+
+case "$(uname -s)-$(uname -m)" in
+  Darwin-arm64) WIBO=wibo-macos; DSD=dsd-macos-arm64; OBJDIFF=objdiff-cli-macos-arm64 ;;
+  Darwin-x86_64) WIBO=wibo-macos; DSD=dsd-macos-x86_64; OBJDIFF=objdiff-cli-macos-x86_64 ;;
+  Linux-x86_64) WIBO=wibo-x86_64; DSD=dsd-linux-x86_64; OBJDIFF=objdiff-cli-linux-x86_64 ;;
+  *) echo "unsupported host $(uname -s)-$(uname -m)" >&2; exit 1 ;;
+esac
+
+fetch() { # url dest
+  [ -x "$2" ] && return 0
+  echo "fetch $1"
+  curl -fsSL -o "$2" "$1"
+  chmod +x "$2"
+}
+
+mkdir -p tools/bin
+fetch "https://github.com/decompals/wibo/releases/download/$WIBO_VER/$WIBO" tools/bin/wibo
+fetch "https://github.com/AetiasHax/ds-decomp/releases/download/$DSD_VER/$DSD" tools/bin/dsd
+fetch "https://github.com/encounter/objdiff/releases/download/$OBJDIFF_VER/$OBJDIFF" tools/bin/objdiff-cli
+
+if [ ! -f tools/bin/mwccarm/2.0/sp1p5/mwccarm.exe ]; then
+  if [ -n "$FFTA2_MWCC" ]; then
+    mkdir -p tools/bin/mwccarm/2.0
+    cp -R "$FFTA2_MWCC" tools/bin/mwccarm/2.0/sp1p5
+  else
+    echo "missing tools/bin/mwccarm/2.0/sp1p5 (set FFTA2_MWCC)" >&2; exit 1
+  fi
+fi
+
+if [ ! -e baserom.nds ]; then
+  if [ -n "$FFTA2_ROM" ]; then
+    ln -s "$FFTA2_ROM" baserom.nds
+  else
+    echo "missing baserom.nds (set FFTA2_ROM)" >&2; exit 1
+  fi
+fi
+python3 - "$ROM_SHA1" <<'EOF'
+import hashlib, sys
+h = hashlib.sha1(open("baserom.nds", "rb").read()).hexdigest()
+if h != sys.argv[1]:
+    sys.exit(f"baserom.nds SHA-1 {h} != {sys.argv[1]}")
+EOF
+
+if [ ! -d extern/decomp-permuter ]; then
+  mkdir -p extern
+  git clone -q https://github.com/simonlindholm/decomp-permuter.git extern/decomp-permuter
+  git -C extern/decomp-permuter checkout -q "$PERMUTER_REV"
+fi
+if [ ! -x extern/decomp-permuter/.venv/bin/python ]; then
+  python3 -m venv extern/decomp-permuter/.venv
+  extern/decomp-permuter/.venv/bin/pip install -q toml Levenshtein
+fi
+
+for t in ninja arm-none-eabi-as arm-none-eabi-objdump; do
+  command -v "$t" >/dev/null || { echo "missing $t on PATH" >&2; exit 1; }
+done
+
+python3 tools/configure.py
+ninja

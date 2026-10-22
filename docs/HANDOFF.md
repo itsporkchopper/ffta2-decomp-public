@@ -30,18 +30,23 @@ State as of commit `src: match partial batches 012-024 (ov004-ov007)`.
 
 ## Setup on a fresh checkout
 
-Gitignored and must exist locally: `baserom.nds` (symlink to the ROM in
-`roms/`), `tools/bin/` (wibo 1.2.0, dsd v0.12.1, objdiff-cli v3.8.2,
-`mwccarm/` copied from `~/Downloads/mwccarm`), `extern/melonDS` (melonDS 1.1
-clone, for the player), `ninja` (brew).
+`sh tools/setup.sh` (macOS arm64 or Linux x86_64) downloads wibo 1.2.0,
+dsd v0.12.1 and objdiff-cli v3.8.2 into `tools/bin/`, clones
+decomp-permuter with its venv into `extern/`, checks the ROM SHA-1, then
+runs `configure.py` and `ninja`. Two inputs are not in git and must be
+supplied: the ROM (`baserom.nds`, or `FFTA2_ROM=/path`) and the compiler
+directory `tools/bin/mwccarm/2.0/sp1p5/` (or `FFTA2_MWCC=/path`). System
+packages: python3, ninja, arm-none-eabi binutils, git, curl
+(Debian: `apt-get install -y ninja-build binutils-arm-none-eabi`).
+
+The headless player additionally needs `extern/melonDS` (melonDS 1.1 clone):
 
 ```
-python3 tools/configure.py && ninja          # ends with: OK build/ffta2_usa.nds 7ec7646c...
 cmake -S tools/headless -B build/headless -G Ninja -DCMAKE_BUILD_TYPE=Release
 ninja -C build/headless ffta2-play
 ```
 
-wibo is x86_64 and runs under Rosetta 2. No Wine.
+On macOS wibo is x86_64 and runs under Rosetta 2. No Wine.
 
 ## The matching loop
 
@@ -73,6 +78,15 @@ If the link fails with `Undefined : "_fxxx"`: the compiler called a runtime
 helper the ROM still names `func_XXXXXXXX`. `python3 tools/fix_undefined.py`
 finds the original target, renames it in `symbols.txt` and sources, and
 appends to `tools/renames.txt`.
+
+### Permuter
+
+`python3 tools/permute.py sweep SECONDS JOBS FUNC...` sets up
+`build/permuter/FUNC/` from the current draft (target object assembled from
+the dsd disassembly) and runs decomp-permuter time-boxed per function. A
+score-0 output in `build/permuter/FUNC/output-0-*/source.c` still has to pass
+`match.py check FUNC that/source.c`; then clean it up into `src/` and `add`.
+Only the integrator runs it (CPU heavy); batch agents are told not to.
 
 ### Batches left unfinished
 
