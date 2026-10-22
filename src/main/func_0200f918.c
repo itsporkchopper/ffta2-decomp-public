@@ -63,7 +63,10 @@ void func_0200f918(G *g) {
         }
         if (func_020104dc(g, cmd, arg) == 0) break;
         if (mode == 2) {
-            if (func_020104dc(g, 9, 1) == 0) break;
+            if (func_020104dc(g, 9, 1) != 0) {
+            } else {
+                break;
+            }
         } else if (mode == 0) {
             func_02009650((u32)buf, g->f20, n);
         }

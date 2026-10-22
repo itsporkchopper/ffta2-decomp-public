@@ -85,33 +85,27 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
         } else {
             goto wcond;
         wbody:
-            c = *fmt++;
-            width = width * 10 + c - '0';
+            width = width * 10 + *fmt++ - '0';
         wcond:
-            c = *fmt;
-            if (c >= '0' && c <= '9') goto wbody;
+            if (*fmt >= '0' && *fmt <= '9') goto wbody;
         }
         if (*fmt == '.') {
-            c = *++fmt;
             prec = 0;
-            if (c == '*') {
+            if (*++fmt == '*') {
                 prec = *(s32 *)((ap += 4) - 4);
                 fmt++;
                 if (prec < 0) prec = -1;
             } else {
                 goto pcond;
             pbody:
-                c = *fmt++;
-                prec = prec * 10 + c - '0';
+                prec = prec * 10 + *fmt++ - '0';
             pcond:
-                c = *fmt;
-                if (c >= '0' && c <= '9') goto pbody;
+                if (*fmt >= '0' && *fmt <= '9') goto pbody;
             }
         }
         switch (*fmt) {
         case 'h':
-            c = *++fmt;
-            if (c != 'h') {
+            if (*++fmt != 'h') {
                 flags |= 0x40;
             } else {
                 fmt++;
@@ -119,8 +113,7 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
             }
             break;
         case 'l':
-            c = *++fmt;
-            if (c != 'l') {
+            if (*++fmt != 'l') {
                 flags |= 0x20;
             } else {
                 fmt++;
