@@ -196,3 +196,14 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   reloads one from the stack (`ldr r3,[sp]`).
 - A `clz` in the ROM is an inlined SDK helper (31 - clz(x)); no C spelling
   found yet (func_ov008_0213429c).
+- An unexplained r1 at a call site is usually an earlier value still in r1
+  (a prior arg or a just-loaded field); pass that value rather than guessing
+  a hidden arg. `E buf[2]; &buf[idx]` gives the mul-by-size and register
+  order that raw `buf + off` does not.
+- Overlay init/teardown functions (wait loops, `Q = alloc`, `W32(off)`
+  macros) match straight from a template like src/ov004/func_ov004_02136d70.c.
+- Switch case bodies laid out in a different order than the jump table need
+  the case blocks reordered in the source. An 8-byte size excess often means
+  a redundant `default: return`.
+- Reading a signed 1-bit bitfield and storing it into another struct gives
+  the `lsl; asr #31; lsl; lsr` flag-copy pairs.

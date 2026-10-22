@@ -46,7 +46,6 @@ void func_ov011_02134c58(Self *self, s32 n, s32 idx, s32 flag) {
     s32 i;
     s32 m = 0x58;
     s32 k;
-    s16 w;
     s16 x;
     s32 *q;
     u16 h22;
@@ -75,10 +74,14 @@ body:
     }
 cond:
     if (i < n) goto body;
-    w = m + 8;
-    if (self->o != 0) {
-        self->o->fl = (self->o->fl & ~3) | 1;
-        self->o->hae = w;
+    m += 8;
+    m = (s16)m;
+    {
+        O *o = self->o;
+        if (o != 0) {
+            o->fl = (o->fl & ~3) | 1;
+            o->hae = m;
+        }
     }
     {
         O *p = self->o ? self->o->p7c : 0;
@@ -89,7 +92,7 @@ cond:
         s32 a = *(s16 *)(*(u8 **)q + 4);
         s32 b = self->p24[2];
         h22 = self->h22;
-        x = w + (s16)(a + t - b);
+        x = m + (s16)(a + t - b);
     }
     {
         s32 t = func_020e0ea0(0);
