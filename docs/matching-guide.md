@@ -323,3 +323,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   the nonzero block first where a flat if/else-if does not.
 - Switch split-pivot mismatches (ROM splits a sparse switch at a different
   case than mwcc) also appear in main (func_020040e8, {0,4,0x80,0x180}).
+- GX code: `*(vu32 *)0xADDR`. A hardware address held in a pool register
+  that also feeds a callee's r1 means the callee takes it as a hidden arg.
+  Packed s16 pairs: `h = m[1] >> 4; l = m[0] >> 4; out = (u16)l | ((u16)h << 16)`
+  avoids an ldm merge. NopClearFifo-style repeated `stm` to one address is
+  SDK inline asm (label it asm).

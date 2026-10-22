@@ -39,6 +39,18 @@ typedef struct {
     u16 flag;
     u16 pad;
     P *p;
+    u8 pad8[0x48];
+    u16 t50, f52, f54, f56;
+    u32 f58, f5c;
+    u16 f60, f62;
+    u8 pad64[6];
+    u16 f6a;
+    u32 f6c;
+    u16 f70, f72;
+    u8 pad74[0x18];
+    u16 f8c;
+    u16 pad8e;
+    u16 f90, f92;
 } G;
 
 extern void func_02007b44(void *p, u32 n);
@@ -126,32 +138,31 @@ void func_ov013_021362c4(void *unused, u8 *m, s32 err)
                 r9 = *(u16 *)(m + 0x18);
             }
             if (r5 == 7 || r5 == 9 || r5 == 0x1a) {
-                u8 *g = (u8 *)&data_ov013_0213f5c0;
                 if (r5 == 7) p->f14c = p->f14c | (1 << r6);
                 else p->f14c = p->f14c & ~(1 << r6);
                 p->f150 = r7;
                 func_02009594(data_ov013_0213f610, 0, 0x44);
-                *(u16 *)(g + 0x50) = 0x82;
-                *(u16 *)(g + 0x52) = 0;
-                *(u16 *)(g + 0x54) = r5;
-                *(u32 *)(g + 0x58) = 0;
-                *(u32 *)(g + 0x5c) = 0;
-                *(u16 *)(g + 0x60) = 0;
-                *(u16 *)(g + 0x62) = r6;
-                *(u16 *)(g + 0x70) = r7;
-                *(u16 *)(g + 0x72) = p->f14c;
-                *(u16 *)(g + 0x6a) = 0xffff;
-                *(u16 *)(g + 0x8c) = w;
+                data_ov013_0213f5c0.t50 = 0x82;
+                data_ov013_0213f5c0.f52 = 0;
+                data_ov013_0213f5c0.f54 = r5;
+                data_ov013_0213f5c0.f58 = 0;
+                data_ov013_0213f5c0.f5c = 0;
+                data_ov013_0213f5c0.f60 = 0;
+                data_ov013_0213f5c0.f62 = r6;
+                data_ov013_0213f5c0.f70 = r7;
+                data_ov013_0213f5c0.f72 = p->f14c;
+                data_ov013_0213f5c0.f6a = 0xffff;
+                data_ov013_0213f5c0.f8c = w;
                 func_02009650(src, data_ov013_0213f624, 6);
                 if (r11 != 0) func_020093e0(r11, data_ov013_0213f634, 0x18);
                 else func_020093b8(0, data_ov013_0213f634, 0x18);
-                *(u16 *)(g + 0x90) = (r7 == 0) ? r8 : r9;
+                data_ov013_0213f5c0.f90 = (r7 == 0) ? r8 : r9;
                 if (r7 != 0) r9 = r8;
-                *(u16 *)(g + 0x92) = r9;
+                data_ov013_0213f5c0.f92 = r9;
                 for (r6 = 0; (u16)r6 < 16; r6 = (u16)(r6 + 1)) {
-                    *(u16 *)(g + 0x56) = r6;
+                    data_ov013_0213f5c0.f56 = r6;
                     if (p->fcc[r6] != 0) {
-                        *(u32 *)(g + 0x6c) = p->f10c[r6];
+                        data_ov013_0213f5c0.f6c = p->f10c[r6];
                         p->fcc[r6]((M *)data_ov013_0213f610);
                     }
                 }

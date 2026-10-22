@@ -675,3 +675,7 @@ src/main/func_02003124.c:
 src/main/func_020030c8.c:
     complete
     .text       start:0x020030c8 end:0x02003124
+
+src/main/func_020015a4.c:
+    complete
+    .text       start:0x020015a4 end:0x02001650
