@@ -1,0 +1,127 @@
+#include "types.h"
+
+typedef struct {
+    u32 w0;
+    u32 w4;
+    u32 w8;
+    u32 wc;
+    s16 h10;
+    s16 h12;
+    u32 w14;
+    u32 w18;
+    u32 w1c;
+    u32 f0 : 1;
+    u32 f1 : 1;
+    u32 f2 : 1;
+    u32 f3 : 1;
+} Req;
+
+typedef struct {
+    u8 pad0[0x6c];
+    u32 *w6c;
+    u8 pad70[0xd0 - 0x70];
+    s32 wd0;
+    u8 padd4[0x5ee - 0xd4];
+    u16 h5ee;
+    u8 pad5f0[0x60a - 0x5f0];
+    u8 b60a;
+    u8 b60b;
+    u8 b60c;
+    u8 pad60d[0x613 - 0x60d];
+    s8 b613;
+    u16 hist[6];
+    u32 w620;
+} Self;
+
+extern void func_02009594(void *, s32, s32);
+extern void func_020a0670(s32);
+extern void func_020a0798(s32);
+extern u32 func_020b4e18(u32, s32);
+extern void func_02091a9c(u32);
+extern u32 func_0210aa84(void);
+extern u8 *func_020bd270(void);
+extern void func_02084e74(u32, void *);
+extern s32 func_02054da8(void *, void *);
+extern void func_0205370c(s32);
+
+s32 func_ov011_0213f408(Self *self) {
+    u32 buf[4];
+    Req s;
+    u32 id = 0xcb77;
+    s32 n;
+    func_02009594(buf, 0, 0x10);
+    func_020a0670(1);
+    func_020a0798(4);
+    self->b60c = 0x18;
+    self->w620 &= ~0x200;
+    switch (self->h5ee) {
+    case 10:
+        func_02091a9c(func_020b4e18(*self->w6c, 9));
+        self->b60a = 0xf;
+        self->b60b = 0xa;
+        id += 4;
+        break;
+    case 11:
+        func_02091a9c(func_020b4e18(*self->w6c, 9));
+        self->b60a = 0x1f;
+        self->b60b = 0xa;
+        id += 7;
+        break;
+    case 8:
+    case 12:
+        n = self->b613;
+        id = self->hist[n];
+        if (n > 0) {
+            self->b613 = n - 1;
+            self->b60a = 0x17;
+            self->b60b = 9;
+        } else {
+            self->b60a = 0xf;
+            self->b60b = 9;
+        }
+        break;
+    case 6:
+        id = self->hist[self->b613 - 1];
+        self->b60a = 0x25;
+        self->b60b = 0xf;
+        self->b613 = self->b613 - 1;
+        if (self->b613 > 0) {
+            self->b60a = 0x17;
+        }
+        break;
+    case 20:
+        func_02091a9c(func_0210aa84());
+        id = *(u32 *)(func_020bd270() + 0x25dc);
+        if (func_0210aa84() <= id) {
+            self->b60a = 0x2f;
+            self->b60b = 0x35;
+            self->b60c = 0x30;
+            id = 0xcb71;
+        } else {
+            self->b60a = 0x35;
+            self->b60b = 0x30;
+            id = 0xcb72;
+            self->w620 |= 0x200;
+        }
+        break;
+    case 0: case 1: case 2: case 3: case 4: case 5: case 7: case 9:
+    case 13: case 14: case 15: case 16: case 17: case 18: case 19:
+        break;
+    }
+    func_02084e74(id, buf);
+    func_02009594(&s, 0, 0x24);
+    s.w1c = 1;
+    s.h10 = 0x7fff;
+    s.w0 = 1;
+    s.w4 = 0;
+    s.w8 = 1;
+    s.wc = 0;
+    s.h12 = 0x10;
+    s.w18 = 0;
+    s.f1 = 1;
+    s.f3 = 1;
+    s.f0 = 1;
+    self->wd0 = func_02054da8(&s, buf);
+    func_0205370c(self->wd0);
+    return 0x18;
+}

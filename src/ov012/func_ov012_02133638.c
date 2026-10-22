@@ -1,0 +1,50 @@
+#include "types.h"
+
+extern u16 data_ov012_0213745c[];
+extern u16 data_ov012_0213745e[];
+extern void func_020b25c8(u32);
+extern u8 *func_020cb8f8(s32);
+extern void func_020bd3a0(u32);
+extern void func_020bd3c0(u32);
+extern void func_020bd3e0(u32);
+extern void func_020bd400(u32);
+extern void func_020d0c20(u32, s32);
+
+void func_ov012_02133638(u8 *self) {
+    s32 i;
+    s32 key;
+    s32 z;
+    u16 tb, ta;
+    u8 *e;
+    z = 0;
+    *(u32 *)(self + 0x14) = *(u32 *)(self + 0x18);
+    *(u32 *)(self + 0x18) = z;
+    func_020b25c8(*(u32 *)(self + 0x14));
+    ta = data_ov012_0213745c[self[0x24] * 2];
+    tb = data_ov012_0213745e[self[0x24] * 2];
+    *(u16 *)(self + 0x1c) = ta;
+    *(u16 *)(self + 0x1e) = tb;
+    *(u16 *)(self + 0x20) = 0xffff;
+    key = z + self[0x22] * 100;
+    key += self[0x23] * 10;
+    key += self[0x24];
+    i = z;
+    goto cond;
+body:
+    e = func_020cb8f8(i);
+    if (e[0] == key) {
+        func_020bd3a0(e[3]);
+        func_020bd3c0(e[4]);
+        func_020bd3e0(e[1]);
+        func_020bd400(e[2]);
+        if (*(u16 *)(e + 6) != 0) func_020d0c20(*(u16 *)(e + 6), 1);
+        if (*(u16 *)(e + 8) != 0) func_020d0c20(*(u16 *)(e + 8), 1);
+        if (*(u16 *)(e + 0xa) != 0) func_020d0c20(*(u16 *)(e + 0xa), 1);
+        if (*(u16 *)(e + 0xc) != 0) func_020d0c20(*(u16 *)(e + 0xc), 1);
+        if (*(u16 *)(e + 0xe) != 0) func_020d0c20(*(u16 *)(e + 0xe), 1);
+        return;
+    }
+    i++;
+cond:
+    if (i < 0x1b) goto body;
+}

@@ -248,3 +248,10 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   adjacent stack buffers in that struct to keep the layout. Under
   `opt_lifetimes off`, declare register vars in ascending target-register
   order. `if (r != -1) x = 0; else x = 1;` gave movne-then-moveq here.
+- A global accessed via `mov r0,r4; mov r1,#N; strh` stores matched only as
+  `extern s16 data_X;` with other fields read through `(G *)&data_X`.
+  A dead `cmp r0,#1` after a call plus a constant hoisted into r4:
+  `s32 v = K; ... if (f() == 1) v = K; g(v);`.
+- Open: the `n >= 0` flag arg next to `abs(n)` (alloc wrapper
+  func_0201f134) has `movlt/movmi #0` before `movge/movpl #1` in the ROM;
+  no spelling found yet (func_ov011_02142c84, 02142ffc, 02143900).

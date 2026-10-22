@@ -755,3 +755,87 @@ src/ov011/func_ov011_0213f154.c:
 src/ov011/func_ov011_0213f190.c:
     complete
     .text       start:0x0213f190 end:0x0213f1fc
+
+src/ov011/func_ov011_0213f328.c:
+    complete
+    .text       start:0x0213f328 end:0x0213f408
+
+src/ov011/func_ov011_0213f68c.c:
+    complete
+    .text       start:0x0213f68c end:0x0213f77c
+
+src/ov011/func_ov011_02140d24.c:
+    complete
+    .text       start:0x02140d24 end:0x02140d58
+
+src/ov011/func_ov011_02140d58.c:
+    complete
+    .text       start:0x02140d58 end:0x02140d90
+
+src/ov011/func_ov011_02143858.c:
+    complete
+    .text       start:0x02143858 end:0x02143900
+
+src/ov011/func_ov011_02143930.c:
+    complete
+    .text       start:0x02143930 end:0x02143958
+
+src/ov011/func_ov011_02140d90.c:
+    complete
+    .text       start:0x02140d90 end:0x02140e7c
+
+src/ov011/func_ov011_02143958.c:
+    complete
+    .text       start:0x02143958 end:0x02143984
+
+src/ov011/func_ov011_02143984.c:
+    complete
+    .text       start:0x02143984 end:0x02143a50
+
+src/ov011/func_ov011_02143a50.c:
+    complete
+    .text       start:0x02143a50 end:0x02143ae0
+
+src/ov011/func_ov011_02143ae0.c:
+    complete
+    .text       start:0x02143ae0 end:0x02143b14
+
+src/ov011/func_ov011_02143b14.c:
+    complete
+    .text       start:0x02143b14 end:0x02143b30
+
+src/ov011/func_ov011_02143b30.c:
+    complete
+    .text       start:0x02143b30 end:0x02143b4c
+
+src/ov011/func_ov011_02143b4c.c:
+    complete
+    .text       start:0x02143b4c end:0x02143b74
+
+src/ov011/func_ov011_02143b74.c:
+    complete
+    .text       start:0x02143b74 end:0x02143b98
+
+src/ov011/func_ov011_02143b98.c:
+    complete
+    .text       start:0x02143b98 end:0x02143bb0
+
+src/ov011/func_ov011_02140e7c.c:
+    complete
+    .text       start:0x02140e7c end:0x02140ee4
+
+src/ov011/func_ov011_02140ee4.c:
+    complete
+    .text       start:0x02140ee4 end:0x02140f20
+
+src/ov011/func_ov011_02140f20.c:
+    complete
+    .text       start:0x02140f20 end:0x02140f58
+
+src/ov011/func_ov011_02140f58.c:
+    complete
+    .text       start:0x02140f58 end:0x02140fc4
+
+src/ov011/func_ov011_0214158c.c:
+    complete
+    .text       start:0x0214158c end:0x0214278c

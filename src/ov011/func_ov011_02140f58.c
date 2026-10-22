@@ -1,0 +1,34 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad0[0x44];
+    u16 h44[5];
+} Q;
+
+typedef struct {
+    Q *q;
+    u8 pad4[0x66 - 4];
+    u16 h66;
+} P;
+
+extern void func_0210a8b8(u32);
+extern s32 func_0210ab28(u32);
+extern void func_0210ab00(s32);
+
+void func_ov011_02140f58(P *p, s32 idx, s32 flag) {
+    Q *q = p->q;
+    u32 h;
+    if (q == 0) {
+        return;
+    }
+    if (!(p->h66 & (u16)(1 << idx))) {
+        return;
+    }
+    h = q->h44[idx];
+    if (h >= 1 && h <= 0x19b) {
+        func_0210a8b8(h);
+        if (flag != 0) {
+            func_0210ab00(-func_0210ab28(h));
+        }
+    }
+}

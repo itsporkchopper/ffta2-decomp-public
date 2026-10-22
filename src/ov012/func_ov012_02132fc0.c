@@ -1,0 +1,117 @@
+#include "types.h"
+
+extern void func_020210b4(s32);
+extern void func_020a0e74(s32);
+extern void func_020838e4(s32);
+extern void func_020cad6c(s32, s32);
+extern void func_02084af8(s32, s32, s32);
+extern void func_02088410(s32);
+extern s32 func_020885bc(void);
+extern void func_02026454(void);
+extern void func_02088ebc(s32);
+extern void func_02091b40(s32);
+extern void func_020912b8(s32);
+extern void func_02093a8c(s32, s32, s32);
+extern void func_02093e0c(s32);
+extern void func_020d3a80(s32);
+extern void func_020917bc(s32);
+extern void func_0201f558(s32);
+extern void func_02093acc(s32);
+extern void func_02091ba8(void);
+extern s32 func_020917cc(void);
+extern void func_020917dc(s32);
+extern s32 func_02091bfc(void);
+extern void func_02093b84(s32);
+extern void func_020912e4(void);
+extern s32 func_020cae38(void);
+extern s32 func_020cb248(s32);
+extern s32 func_020cb288(s32);
+extern void func_020f5514(s32, s32);
+extern void func_020cae98(s32);
+extern void func_02089188(void);
+extern void func_02084d38(s32);
+extern void func_02026e88(void);
+extern void func_02083d20(void);
+extern void func_020a2c4c(void);
+extern void func_020a3cb8(void);
+extern void func_020b1950(void);
+extern void func_020a152c(void);
+
+void func_ov012_02132fc0(u32 *self) {
+    switch (self[2]) {
+    case 0:
+    case 1:
+    case 2:
+        break;
+    case 3:
+        func_020210b4(9);
+        func_020a0e74(7);
+        func_020838e4(7);
+        func_020cad6c(0x2c, -1);
+        func_02084af8(8, 0x30, 1);
+        func_02088410(7);
+        self[2] = 4;
+        break;
+    case 4:
+        if (func_020885bc() == 0) return;
+        func_02026454();
+        func_02088ebc(0);
+        self[2] = 5;
+        break;
+    case 5:
+        func_02091b40(0xffff);
+        func_020912b8(0x82);
+        func_02093a8c(0xffff, 0, 0);
+        func_02093e0c(0x2a);
+        func_020d3a80(0);
+        func_020917bc(7);
+        func_0201f558(0);
+        func_02093acc(0);
+        func_02091ba8();
+        self[2] = 6;
+        break;
+    case 6:
+        if (func_020917cc() == 1) self[2] = 7;
+        break;
+    case 7:
+        func_020917dc(2);
+        self[2] = 8;
+        break;
+    case 8:
+        if (func_02091bfc() == 0) self[2] = 9;
+        break;
+    case 9:
+        func_02093b84(1);
+        func_020912e4();
+        func_020cad6c(10, -1);
+        func_020cad6c(11, -1);
+        self[2] = 10;
+        break;
+    case 10: {
+        s32 a, b;
+        if (func_020cae38() == 0) return;
+        a = func_020cb248(1);
+        b = func_020cb288(1);
+        func_020f5514(1, 1);
+        func_02093a8c(1, a, b);
+        func_02093e0c(0x67);
+        func_020d3a80(0);
+        func_020cae98(10);
+        func_020cae98(11);
+        self[2] = 11;
+        break;
+    }
+    case 11:
+        func_02089188();
+        func_02084d38(0x30);
+        func_020cae98(0x2c);
+        func_02026e88();
+        func_02083d20();
+        func_020a2c4c();
+        func_020a3cb8();
+        func_020b1950();
+        func_020a152c();
+        self[2] = 1;
+        break;
+    }
+}

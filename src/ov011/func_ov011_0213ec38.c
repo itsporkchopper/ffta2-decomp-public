@@ -47,6 +47,14 @@ static inline BOOL chk(u32 r, s32 n, u32 m) {
     return (func_020b4e18(r, n) & m) != 0;
 }
 
+#define COPY(L, src, n) \
+    j = 0; \
+    goto L##c; \
+    L##b: \
+    list[k++] = src[j++]; \
+    L##c: \
+    if (j < n) goto L##b;
+
 void func_ov011_0213ec38(Self *self) {
     u32 list[0x18];
     u32 C[12];
@@ -99,19 +107,18 @@ cond:
     if (c > 1) func_0208a780(stk, C, 4, c, func_ov011_0213d448);
     func_02009594(list, 0, 0x60);
     k = 0;
-    j = 0;
     if (chk(cur, 8, 1)) {
-        for (; j < b; j++) list[k++] = B[j];
-        for (j = 0; j < a; j++) list[k++] = A[j];
-        for (j = 0; j < c; j++) list[k++] = C[j];
+        COPY(l1, B, b)
+        COPY(l2, A, a)
+        COPY(l3, C, c)
     } else if (chk(cur, 8, 4)) {
-        for (; j < c; j++) list[k++] = C[j];
-        for (j = 0; j < a; j++) list[k++] = A[j];
-        for (j = 0; j < b; j++) list[k++] = B[j];
+        COPY(l4, C, c)
+        COPY(l5, A, a)
+        COPY(l6, B, b)
     } else {
-        for (; j < a; j++) list[k++] = A[j];
-        for (j = 0; j < c; j++) list[k++] = C[j];
-        for (j = 0; j < b; j++) list[k++] = B[j];
+        COPY(l7, A, a)
+        COPY(l8, C, c)
+        COPY(l9, B, b)
     }
     p = self->w4;
     for (i = 0; i < self->n7; i++, p++) {

@@ -169,6 +169,13 @@ static inline s32 in_box(s32 px, s32 py, s32 l, s32 t, s32 w, s32 h) {
     return 1;
 }
 
+static inline s32 flag_set(s32 v, s32 m) {
+    switch (v & m) {
+    default: return 1;
+    case 0: return 0;
+    }
+}
+
 void func_ov011_0214158c(Task *task) {
     G *g = data_ov011_02143ca0;
     u16 b;
@@ -230,12 +237,12 @@ void func_ov011_0214158c(Task *task) {
             g->b612 = 4;
             g->h5f0 = 0xcb93;
             g->b602 = 0x21;
-        } else if (func_ov011_0214281c() == 0) {
-            g->b602 = 0x35;
-        } else {
+        } else if (func_ov011_0214281c() != 0) {
             g->b612 = 4;
             g->h5f0 = 0xcb9e;
             g->b602 = 0x22;
+        } else {
+            g->b602 = 0x35;
         }
         task->st = 0x1c;
         return;
@@ -458,7 +465,20 @@ void func_ov011_0214158c(Task *task) {
             if (func_020ca3f8(&x5, &x4) != 0) {
                 if (func_020ca90c(0, x5, x4) == 0) {
                     func_020a0708(&s8_, &s6);
-                    if (in_box(x5, x4, s8_ - 0x10, s6 - 8, 0x20, 0x10)) a = 1;
+                    {
+                        s32 px, py, l, t, r, bb;
+                        s32 in;
+                        l = s8_ - 16;
+                        t = s6 - 8;
+                        r = l + 32;
+                        bb = t + 16;
+                        py = x4;
+                        px = x5;
+                        if (px < l || px > r) in = 0;
+                        else if (py < t || py > bb) in = 0;
+                        else in = 1;
+                        if (in) a = 1;
+                    }
                 } else if (func_020e0cc0(0x23) == 3) {
                     a = 0x400;
                 } else if (func_020e0cc0(0x26) == 3) {
@@ -543,7 +563,7 @@ void func_ov011_0214158c(Task *task) {
         }
         if (g->fl.b2 != 0) return;
         func_020a06e4(g->p6c->b6e, g->p6c->b6f);
-        if (func_0208ac10() == 5 && (func_020b4e18(g->p6c->o, 8) & 0x200) != 0) {
+        if (func_0208ac10() == 5 && flag_set(func_020b4e18(g->p6c->o, 8), 0x200)) {
             func_020a2ae8(0xb);
             g->b612 = 1;
             g->fd0 = func_ov011_0213f1fc(0xcb75, 0, 0, g->b612, 0);

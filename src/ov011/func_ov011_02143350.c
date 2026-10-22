@@ -152,7 +152,7 @@ s32 func_ov011_02143350(void) {
             void *t = func_02098ea4(0x27);
             g->p20 = t;
             data_ov011_02143ca8 = 2;
-            if (t != 0) {} else data_ov011_02143ca8 = 0x11;
+            if (t == 0) data_ov011_02143ca8 = 0x11;
         }
         break;
     case 2:

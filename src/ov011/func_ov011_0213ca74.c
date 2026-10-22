@@ -202,11 +202,11 @@ void func_ov011_0213ca74(Self *self) {
         cfg.wc = self->w78;
         cfg.h4 = 2;
         cfg.h6 = 0xb;
-        cfg.h8 = 0;
         cfg.ba = 1;
         cfg.w10 = func_ov011_02135e6c;
         cfg.w18 = func_ov011_02135fa0;
         cfg.w2c = func_ov011_02136528;
+        cfg.h8 = 0;
         cfg.w1c = func_ov011_02136088;
         cfg.w20 = func_ov011_02135ba8;
         cfg.w24 = func_ov011_02136454;

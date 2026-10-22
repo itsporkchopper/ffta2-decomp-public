@@ -1,0 +1,42 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad0[8];
+    u32 w8;
+} Self;
+
+extern s32 func_02020014(void);
+extern s32 func_02091b04(void);
+extern void func_02020070(u32);
+extern void func_ov011_02142df8(void);
+extern s32 func_020885bc(void);
+extern void func_ov011_02142e84(void);
+extern s32 func_ov011_02143350(void);
+extern void func_ov011_02142edc(void);
+
+void func_ov011_02143858(Self *self) {
+    switch (self->w8) {
+    case 3:
+        if (func_02020014() == 0) return;
+        if (func_02091b04() == 0) {
+            func_02020070(0x40000);
+        } else {
+            func_02020070(0x1000);
+        }
+        func_ov011_02142df8();
+        self->w8 = 5;
+        return;
+    case 5:
+        if (func_020885bc() == 0) return;
+        func_ov011_02142e84();
+        self->w8 = 6;
+        return;
+    case 6:
+        self->w8 = func_ov011_02143350();
+        return;
+    case 4:
+        func_ov011_02142edc();
+        self->w8 = 1;
+        return;
+    }
+}
