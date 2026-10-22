@@ -171,8 +171,9 @@ s32 func_ov012_02134924(O *o, M *m)
             s32 v = m->w8;
             q = v / dv;
             r = v % dv;
-            buf[1] = q | (r << 16);
+            r = q | (r << 16);
             buf[0] = 0x12;
+            buf[1] = r;
             func_020b2800(o->wa0, buf);
             break;
         }

@@ -263,8 +263,8 @@ void func_ov011_0213ca74(Self *self) {
         cfg.wc = self->w78;
         cfg.h4 = 0xe;
         cfg.h6 = 0xb;
-        cfg.h8 = 0;
         cfg.ba = 1;
+        cfg.h8 = 0;
         cfg.w10 = func_ov011_0213d278;
         cfg.w18 = func_ov011_02136738;
         cfg.w2c = func_ov011_021367a4;
