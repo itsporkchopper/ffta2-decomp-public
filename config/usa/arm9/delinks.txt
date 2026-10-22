@@ -1047,3 +1047,11 @@ src/main/func_02008258.c:
 src/main/func_020080e8.c:
     complete
     .text       start:0x020080e8 end:0x02008118
+
+src/main/func_020087b0.c:
+    complete
+    .text       start:0x020087b0 end:0x020088dc
+
+src/main/func_020088dc.c:
+    complete
+    .text       start:0x020088dc end:0x02008948

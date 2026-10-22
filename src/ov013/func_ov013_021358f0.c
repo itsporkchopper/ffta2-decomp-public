@@ -31,8 +31,8 @@ b2:
         if (k == 0) return i + 1;
         k = (u16)(k - 1);
     }
-    i++;
     m >>= 1;
+    i++;
 c2:
     if (i < 16) goto b2;
     return 0;

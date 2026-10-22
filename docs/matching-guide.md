@@ -336,3 +336,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - A pool load of a bare constant with no relocation (0x400,
   SDK_IRQ_STACKSIZE) needs an absolute linker symbol; open
   (func_020067c4, func_020067f8).
+- A global addressed as `ldr r1,=sym; ldr r0,[r1,#0x20]` needs
+  `extern struct { u32 pad[8]; u32 n; } sym;` (otherwise mwcc folds sym+0x20
+  into the pool). `__clz`/`__builtin_clz` both emit a call in mwcc 2.0, so
+  inline `clz` code is SDK inline asm; mrs/msr/`stm ^` routines are asm.
+- Same absolute-constant problem: 0x1000/0x400 stack sizes (func_02006eec).

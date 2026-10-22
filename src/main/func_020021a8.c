@@ -1,24 +1,16 @@
 #include "types.h"
 
-typedef struct {
-    s32 _00, _01, _02, _03;
-    s32 _10, _11, _12, _13;
-    s32 _20, _21, _22, _23;
-    s32 _30, _31, _32, _33;
-} M;
+typedef struct { s32 m[16]; } M;
 
-#define T(i, j) ((s64)a##i##0 * b->_0##j + (s64)a##i##1 * b->_1##j + (s64)a##i##2 * b->_2##j + (s64)a##i##3 * b->_3##j)
-#define O(i, j) dst->_##i##j = (s32)(T(i, j) >> 12)
-#define LOAD(i) a##i##0 = a->_##i##0; a##i##1 = a->_##i##1; a##i##2 = a->_##i##2; a##i##3 = a->_##i##3
+#define T(j) ((s64)a0 * b->m[(j)] + (s64)a1 * b->m[4 + (j)] + (s64)a2 * b->m[8 + (j)] + (s64)a3 * b->m[12 + (j)])
+#define O(i, j) dst->m[(i) * 4 + (j)] = (s32)(T(j) >> 12)
+#define LOAD(i) a0 = a->m[(i) * 4]; a1 = a->m[(i) * 4 + 1]; a2 = a->m[(i) * 4 + 2]; a3 = a->m[(i) * 4 + 3]
 
-void func_020021a8(M *a, M *b, M *r)
+void func_020021a8(const M *a, const M *b, M *r)
 {
     M tmp;
     M *dst;
-    s32 a00, a01, a02, a03;
-    s32 a10, a11, a12, a13;
-    s32 a20, a21, a22, a23;
-    s32 a30, a31, a32, a33;
+    s32 a0, a1, a2, a3;
 
     dst = (r == b) ? &tmp : r;
     LOAD(0);
