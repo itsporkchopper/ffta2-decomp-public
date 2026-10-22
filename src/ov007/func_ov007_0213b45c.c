@@ -107,6 +107,8 @@ extern void func_ov007_0213de9c(void *);
 extern void func_020e50b8(void *);
 extern u32 func_020b27f8(void *, u32);
 
+static inline void fr(void *p) { if (p != 0) func_0201f188(p); }
+
 #pragma opt_strength_reduction off
 u32 func_ov007_0213b45c(O *o, Ev *ev)
 {
@@ -260,13 +262,12 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         }
         break;
     }
-    case 10: {
-        Q *q = (Q *)o->f3f0;
-        if (data_ov007_02142970[0] != 2 && q != 0) {
+    case 10:
+        if (data_ov007_02142970[0] != 2 && o->f3f0 != 0) {
+            Q *q = (Q *)o->f3f0;
             func_020afd68(func_020b1888((q ? q->f7c : 0) + 0x24, 0));
         }
         break;
-    }
     case 12:
         if (!o->f80_5 && o->f80_0 && o->f85 == 0 && o->f87 == 3) {
             func_ov007_0213afc8(o);
@@ -274,14 +275,15 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         break;
     case 13:
         if (o->f84 == 1) {
-            u32 v = ev->f4;
-            if (v == 0x8000) {
+            switch (ev->f4) {
+            case 0x8000:
                 if (o->f2ec_4 && o->f2ec_2 && o->f3fc != 0) {
                     o->f2ec_4 = 0;
                     func_ov007_0213af90(o, 0);
                 }
                 o->f85 = 6;
-            } else if (v == 0x8001) {
+                break;
+            case 0x8001:
                 if (o->f2ec_2) {
                     s16 *p;
                     s32 r;
@@ -302,8 +304,10 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
                     }
                     o->f85 = 7;
                 }
-            } else if (v == 0x8002) {
+                break;
+            case 0x8002:
                 o->f85 = 2;
+                break;
             }
         }
         break;
@@ -335,7 +339,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
             o->f400 = 0;
         }
         if (o->f2e8 != 0) {
-            func_0201f188(o->f2e8);
+            fr(o->f2e8);
             o->f2e8 = 0;
         }
         break;

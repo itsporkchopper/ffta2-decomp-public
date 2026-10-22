@@ -75,6 +75,7 @@ extern BOOL func_ov007_02140f18(P *p, u32 a, u32 b);
 extern BOOL func_020f5120(u32 id);
 extern void func_020e50b8(u32 a);
 
+#pragma opt_lifetimes off
 u32 func_ov007_0214116c(P *p, M *m)
 {
     u32 z;
