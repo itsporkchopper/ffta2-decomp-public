@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 #include "types.h"
 
@@ -18,8 +19,8 @@ void func_ov007_02137724(u8 *p)
     B2 *o2[3];
     u8 a[3];
     u8 b[3];
-    u8 *r;
     s32 i;
+    u8 *r;
     s32 d;
     r = 0;
     a[0] = data_ov007_0214230c[0x2ec];
@@ -73,3 +74,4 @@ b2:
 c2:
     if (i < 3) goto b2;
 }
+#pragma opt_lifetimes reset

@@ -10,6 +10,15 @@ typedef struct {
 } O;
 void func_ov007_0213dd40(O *o, u32 b)
 {
+    u32 v;
     if (o == 0) return;
-    o->b5 = (b == 0);
+    switch (b) {
+    default:
+        v = 0;
+        break;
+    case 0:
+        v = 1;
+        break;
+    }
+    o->b5 = v;
 }

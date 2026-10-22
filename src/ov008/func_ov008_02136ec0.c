@@ -62,7 +62,7 @@ extern void func_020a2ae8(u32);
 extern void func_020a2b30(u32);
 extern void func_020b48f4(void *, u32);
 extern u32 func_02106fdc(u32, u32, u32, u32);
-extern void *func_ov008_02134c9c(void *);
+extern void *func_ov008_02134c9c(void *, u32);
 extern u32 func_0205355c(u32);
 extern void func_0205361c(u32 *);
 extern void func_02108d50(u32, s32);
@@ -99,6 +99,7 @@ static inline s32 calc2(X *x)
     return x->s9e * (x->sa6 + x->sa4) + (x->sa8 + x->sa2);
 }
 
+#pragma opt_lifetimes off
 void func_ov008_02136ec0(C *o)
 {
     u16 out[0xcc];
@@ -107,10 +108,10 @@ void func_ov008_02136ec0(C *o)
     N *c;
     s32 i;
     u32 k;
+    u32 v;
     u32 m;
     u32 n;
     s32 t;
-    u32 v;
     u32 w;
     u32 h;
     u8 x11;
@@ -180,11 +181,9 @@ lc1:
                     s32 q = v - 0x1af;
                     if (data_ov008_02139b40.p->bits[q >> 3] & (1 << (q & 7))) {
                         void *r;
-                        u32 hh;
                         func_020b48f4(b->x88, 0);
-                        hh = func_02106fdc(0xc367, 1, 0, 0);
-                        r = func_ov008_02134c9c(o);
-                        h = hh;
+                        h = func_02106fdc(0xc367, 1, 0, 0);
+                        r = func_ov008_02134c9c(o, h);
                         k = 1;
                         goto lc2;
                     lb2:
@@ -356,3 +355,5 @@ lw5:
     func_021144c8(4, data_ov008_02139b40.p);
     data_ov008_02139b40.p = 0;
 }
+
+#pragma opt_lifetimes reset

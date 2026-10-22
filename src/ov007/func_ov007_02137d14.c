@@ -1,3 +1,4 @@
+#pragma opt_common_subs off
 #pragma opt_strength_reduction off
 #include "types.h"
 
@@ -39,9 +40,10 @@ void func_ov007_02137d14(G *g, u32 mode)
     i = 0;
     goto cond;
 body:
-    e = g->e;
-    e[i].type = func_ov007_021361a4(mode, (u8)i);
-    t = e[i].type;
+    ofs = i * 12;
+    eb = (u8 *)g->e;
+    eb[ofs] = func_ov007_021361a4(mode, (u8)i);
+    t = eb[ofs];
     rem = 0x200 - off;
     switch (t) {
     case 0:

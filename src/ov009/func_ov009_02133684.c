@@ -1,0 +1,135 @@
+#include "types.h"
+
+typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
+typedef struct { u32 x; void *p; u8 a; u8 b; u8 c; u8 d; } S;
+typedef struct { u16 a; u16 b; } L;
+
+typedef struct {
+    u32 w0;
+    u32 w4;
+    u32 w8;
+    u32 wc;
+    u32 w10;
+    u32 w14;
+    u8 pad18[0x30 - 0x18];
+    void *w30;
+} G;
+
+extern G *data_ov009_02134e6c;
+extern void *data_ov009_02134e68;
+extern void *data_ov009_02134e64;
+extern u8 data_ov009_02134e60;
+extern u8 data_ov009_02134e62[];
+extern u8 data_ov009_02134e00[];
+extern u8 data_ov009_02134e0c[];
+extern u8 data_ov009_02134e18[];
+extern u8 data_ov009_02134e24[];
+extern u8 data_ov009_02134e30[];
+extern u8 data_ov009_02134e3c[];
+extern u8 data_ov009_02134e44[];
+extern u32 data_0212f280;
+
+extern void func_0201ee98(s32 a);
+extern s32 func_02020014(void);
+extern void func_02020070(s32 a);
+extern void *func_0201f134(s32 a, s32 b, s32 c, s32 d);
+extern void func_02009594(void *p, u32 v, u32 n);
+extern L *func_0201f54c(void);
+extern void func_0210cec4(s32 a);
+extern void func_020210b4(s32 a);
+extern void func_020a0e74(s32 a);
+extern void func_021013f4(void);
+extern void func_020838e4(s32 a);
+extern u32 func_0201db30(s32 a, void *f, s32 b, s32 c);
+extern void func_02083fd0(void);
+extern void func_020840a0(void);
+extern void func_ov000_01ffb4f0(void);
+extern void func_0208f96c(void);
+extern u32 func_020a41dc(s32 a, void *p, s32 b, s32 c);
+extern void func_020a4768(void *p);
+extern u32 func_020a477c(void *p);
+extern u32 func_020a4850(void *p, s32 a);
+extern s32 func_020a3ef4(void);
+extern void *func_02098ea4(s32 a);
+extern s32 func_02042268(void *a);
+extern void func_020e0f28(void);
+extern void *func_020b1cfc(s32 a, s32 b, void *f, s32 c);
+extern void func_0201f698(s32 a);
+extern s32 func_0210cf9c(void *p);
+extern u32 func_0200fbec(void);
+extern void func_ov009_0213350c(void);
+
+u32 func_ov009_02133684(C *c)
+{
+    L l;
+    S s;
+    s32 one;
+    s32 r;
+
+    func_0201ee98(1);
+    one = 1;
+    for (;;) {
+        if (func_02020014()) break;
+        c->cb(one);
+    }
+    func_02020070(0x40000);
+    data_ov009_02134e68 = func_0201f134(6, 0x3408, 3, 1);
+    data_ov009_02134e64 = func_0201f134(6, 0x3408, 3, 1);
+    data_ov009_02134e6c = func_0201f134(6, 0x264, 3, 1);
+    func_02009594(data_ov009_02134e6c, 0, 0x264);
+    data_ov009_02134e60 = 9;
+    l = *func_0201f54c();
+    if (l.a == 2 || l.a == 10) {
+        func_0210cec4(2);
+        data_ov009_02134e60 = 9;
+    }
+    if (l.a == 4) {
+        data_ov009_02134e60 = 4;
+    }
+    func_020210b4(4);
+    func_020a0e74(8);
+    func_021013f4();
+    func_020838e4(8);
+    data_ov009_02134e6c->w8 = func_0201db30(6, func_02083fd0, 0, 0xa9);
+    data_ov009_02134e6c->wc = func_0201db30(6, func_020840a0, 0, 0xad);
+    data_ov009_02134e6c->w10 = func_0201db30(6, func_ov000_01ffb4f0, 0, 0xb0);
+    data_ov009_02134e6c->w14 = func_0201db30(6, func_0208f96c, 0, 0xac);
+    func_020a41dc(0, data_ov009_02134e00, 2, 0);
+    func_020a41dc(0, data_ov009_02134e0c, 2, 0);
+    func_020a41dc(0, data_ov009_02134e18, 2, 0);
+    func_020a41dc(0, data_ov009_02134e24, 2, 0);
+    func_020a41dc(0, data_ov009_02134e30, 2, 0);
+    func_020a4768(&s);
+    s.p = data_ov009_02134e3c;
+    s.a = 1;
+    s.b = 1;
+    s.c = 3;
+    s.d = 2;
+    data_ov009_02134e6c->w0 = func_020a477c(&s);
+    data_0212f280 = func_020a4850(data_ov009_02134e44, 2);
+    one = 1;
+    for (;;) {
+        if (func_020a3ef4()) break;
+        c->cb(one);
+    }
+    data_ov009_02134e6c->w30 = func_02098ea4(0x2c);
+    one = 1;
+    for (;;) {
+        if (func_02042268(data_ov009_02134e6c->w30)) break;
+        c->cb(one);
+    }
+    func_020e0f28();
+    data_ov009_02134e6c->w4 = (u32)func_020b1cfc(0, 0x1c4, func_ov009_0213350c, 0);
+    one = 1;
+    for (;;) {
+        if (func_02020014()) break;
+        c->cb(one);
+    }
+    func_02020070(0x800);
+    func_0201f698(1);
+    r = func_0210cf9c(data_ov009_02134e62);
+    if (r < 0) {
+        return 0;
+    }
+    return func_0200fbec() >= 0xfe28;
+}

@@ -134,16 +134,16 @@ u32 func_ov007_02134580(S *a, u32 state)
         r4 = 0;
         func_02009594(&q, 0, 0x34);
         func_02009594(&q, 0, 0x24);
-        q.wc = 0;
-        q.b3 = 1;
-        q.w18 = 0;
         q.w1c = 1;
+        q.w18 = 0;
+        q.w8 = 1;
         q.h10 = 0x7fff;
         q.h12 = 0x7fff;
+        q.b3 = 1;
+        q.wc = 0;
         q.w4 = 0;
-        q.w8 = 1;
-        q.w0 = 1;
         q.b0 = 1;
+        q.w0 = 1;
         q.p28 = a;
         switch (a->f7e) {
         case 1:

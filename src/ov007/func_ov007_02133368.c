@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 
 typedef struct Ent {
@@ -13,8 +14,10 @@ extern u32 func_020b4e18(u32 a, u32 b);
 BOOL func_ov007_02133368(u32 a, u32 key)
 {
     u32 v;
-    u32 i, j, n;
+    u32 z;
     Ent *p;
+    u32 i;
+    u32 j;
     if (a == 0) {
         return 0;
     }
@@ -22,13 +25,12 @@ BOOL func_ov007_02133368(u32 a, u32 key)
     if (v == key) {
         return 1;
     }
-    i = 0;
+    i = z = 0;
     goto cond;
 body:
     p = &data_ov007_021421e8[i];
-    if (key == data_ov007_021421e8[i].key) {
-        j = 0;
-        n = p->count;
+    if (key == p->key) {
+        j = z;
         goto c2;
 b2:
         if (v == p->vals[j]) {
@@ -36,7 +38,7 @@ b2:
         }
         j++;
 c2:
-        if (j < n) goto b2;
+        if (j < p->count) goto b2;
     }
     i++;
 cond:
@@ -44,3 +46,4 @@ cond:
     return 0;
 }
 #pragma opt_strength_reduction reset
+#pragma opt_lifetimes reset

@@ -167,6 +167,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         if (i < 2) goto lb1;
         o->f7c = 6;
         *(u32 *)((u8 *)o + 0x80) = 0;
+        *(u32 *)((u8 *)o + 0x2ec) = 0;
         o->f2ec_5 = 0;
         o->f3fc = 0;
         func_ov007_0213b2e4(o, d);
@@ -193,10 +194,14 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
             cnt = func_ov007_02136894(d->f4, m, buf, 4);
         } else {
             void *t;
-            if (o->f86 == 0 || o->f86 == 7) {
+            switch (o->f86) {
+            case 0:
+            case 7:
                 t = 0;
-            } else {
+                break;
+            default:
                 t = (void *)func_0201f134(5, 0x300, 5);
+                break;
             }
             o->f2e8 = t;
             m[0].a = 0xb;
@@ -214,7 +219,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         func_020e0efc(0, 0, 0);
         func_020e0efc(2, 0, 0xad);
         if (o->f1d2 != 0xffff) {
-            func_020e0ac0(0, o->f1d5, 0, 0);
+            func_020e0ac0(0, o->f1d5, o->f1d2, 0);
         }
         func_ov007_0213b340(o);
         *(Arr *)arr = *(Arr *)data_ov007_021426dc;

@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 
 typedef struct {
@@ -70,9 +71,10 @@ b2:
     i--;
 c2:
     if (i >= 0) goto b2;
-    if (n == 0) {
-        return 0;
+    if (n != 0) {
+        return (t1 + 2)[n - 1];
     }
-    return (t1 + 2)[n - 1];
+    return 0;
 }
 #pragma opt_strength_reduction reset
+#pragma opt_lifetimes reset

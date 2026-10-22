@@ -1,3 +1,4 @@
+#pragma opt_common_subs off
 #include "types.h"
 
 typedef struct O {

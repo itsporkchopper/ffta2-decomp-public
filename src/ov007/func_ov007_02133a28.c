@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 
 extern u8 *func_020cb288(u32 id);
@@ -24,13 +25,15 @@ typedef struct Item {
 } Item;
 
 #pragma opt_strength_reduction off
-void func_ov007_02133a28(u8 *out, u32 id, u8 *ent, u32 sum, u8 cnt)
+void func_ov007_02133a28(u8 *out, u32 id, u8 *ent, Item *arr, u8 cnt)
 {
     u8 *p;
-    Item *arr = (Item *)sum;
     s32 i;
     s32 flag;
     u32 a;
+    u32 sum;
+    u32 v;
+    u8 *e;
     p = func_020cb288(id);
     func_02009594(out, 0, 6);
     out[2] = func_ov007_02133120((u16 *)(ent + 0x4c), *(u16 *)(ent + 0x4a), func_ov007_021339c4(ent)) ? 2 : 4;
@@ -48,13 +51,12 @@ c1:
         if (i < cnt) goto b1;
 done1:;
     }
-    sum = 0;
-    i = 0;
+    i = sum = 0;
     goto c2;
 b2:
     {
-        u8 *e = ent + i * 12;
-        u32 v = *(u32 *)e;
+        e = ent + i * 12;
+        v = *(u32 *)e;
         if (v != 0) {
             a = _fdiv(func_020195a4(ent[0x48]), func_020195a4(ent[0x49]));
             a = _fmul(a, _fflt(func_ov007_021334e8(v, id, i == 0)));
@@ -104,3 +106,4 @@ c2:
     }
 }
 #pragma opt_strength_reduction reset
+#pragma opt_lifetimes reset

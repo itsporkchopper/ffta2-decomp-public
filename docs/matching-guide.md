@@ -163,3 +163,10 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - A constant register shared with a preceding `str` can mean the callee
   takes a hidden extra arg (`f(p, 1)`). `x/2` on a u8 gives `lsr`, `x>>1`
   gives `asr`.
+- `#pragma opt_lifetimes off` (+ `reset`) switches mwcc to per-variable
+  register allocation, so declaration order then decides registers; it fixed
+  a loop-variable register nothing else did (sometimes needs a declaration
+  permutation on top).
+- A `u16` local the ROM keeps in a callee-saved register may need to be
+  `u32`. A `volatile G *` cast on one load stops mwcc reusing a cached
+  global pointer.

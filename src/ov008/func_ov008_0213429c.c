@@ -39,9 +39,14 @@ void func_ov008_0213429c(S *s)
 {
     u16 arr[10] = {0};
     u32 lim;
-    u32 i;
-    u32 j;
+    s32 i;
+    s32 i0;
+    s32 j1;
+    s32 j2;
+    s32 j3;
+    s32 i4;
     u32 flag;
+    Ent *ent;
     R *r;
     Q *q;
     E *e;
@@ -51,8 +56,8 @@ void func_ov008_0213429c(S *s)
     u32 x, y, z;
 
     lim = func_020d3a5c();
-    for (i = 0; i < 0xcc; i++) {
-        ((u32 *)(G + 4))[i] = func_020f1494((u16)(i + 0x1af));
+    for (i0 = 0; i0 < 0xcc; i0++) {
+        ((u32 *)(G + 4))[i0] = func_020f1494((u16)(i0 + 0x1af));
     }
     func_02009594(G + 0x334, 0, 0x13e0);
     G[0x1714] = 0;
@@ -74,25 +79,25 @@ b0:
     arr[7] = r->h[16];
     arr[8] = r->h[18];
     arr[9] = r->h[20];
-    j = 0;
+    j1 = 0;
     goto c1;
 b1:
-    if (arr[j] == 0) goto n1;
-    q = func_020cb648(arr[j]);
+    if (arr[j1] == 0) goto n1;
+    q = func_020cb648(arr[j1]);
     if (q == 0) goto n1;
     x = q->a;
     y = q->b;
     z = q->c;
     if (x != 0) {
-        e = ((E **)(G + 4))[x - 0x1af];
+        e = ((E **)(G + 4))[(s32)(x - 0x1af)];
         if (e != 0 && e->f3 > 0) goto hit;
     }
     if (y != 0) {
-        e = ((E **)(G + 4))[y - 0x1af];
+        e = ((E **)(G + 4))[(s32)(y - 0x1af)];
         if (e != 0 && e->f3 > 0) goto hit;
     }
     if (z == 0) goto n1;
-    e = ((E **)(G + 4))[z - 0x1af];
+    e = ((E **)(G + 4))[(s32)(z - 0x1af)];
     if (e == 0 || e->f3 <= 0) goto n1;
 hit:
     if (flag == 0) goto n1;
@@ -102,51 +107,52 @@ hit:
     G[0x1714]++;
     goto after;
 n1:
-    j++;
+    j1++;
 c1:
-    if (j < 10) goto b1;
+    if (j1 < 10) goto b1;
 after:
     if (flag != 0) goto n0;
-    j = 0;
+    j2 = 0;
     goto c2;
 b2:
-    if (arr[j] == 0) goto n2;
-    q = func_020cb648(arr[j]);
+    ent = &ENT(G[0x1714] - 1);
+    if (arr[j2] == 0) goto n2;
+    q = func_020cb648(arr[j2]);
     if (q == 0) goto n2;
-    ENT(G[0x1714] - 1).k[j] = 1;
+    ent->k[j2] = 1;
     x = q->a;
     y = q->b;
     z = q->c;
     if (x != 0) {
-        e = ((E **)(G + 4))[x - 0x1af];
+        e = ((E **)(G + 4))[(s32)(x - 0x1af)];
         if (e == 0 || e->f3 <= 0) goto t2;
     }
     if (y != 0) {
-        e = ((E **)(G + 4))[y - 0x1af];
+        e = ((E **)(G + 4))[(s32)(y - 0x1af)];
         if (e == 0 || e->f3 <= 0) goto t2;
     }
     if (z != 0) {
-        e = ((E **)(G + 4))[z - 0x1af];
+        e = ((E **)(G + 4))[(s32)(z - 0x1af)];
         if (e == 0 || e->f3 <= 0) goto t2;
     }
-    ENT(G[0x1714] - 1).k[j] = 2;
+    ent->k[j2] = 2;
 t2:
-    if (func_020f2058(arr[j]) != 0) {
-        ENT(G[0x1714] - 1).k[j] = 3;
+    if (func_020f2058(arr[j2]) != 0) {
+        ent->k[j2] = 3;
     }
 n2:
-    j++;
+    j2++;
 c2:
-    if (j < 10) goto b2;
-    j = 0;
+    if (j2 < 10) goto b2;
+    j3 = 0;
     goto c3;
 b3:
-    if (ENT(G[0x1714] - 1).k[j] != 0 && ENT(G[0x1714] - 1).k[j] != 3) goto d3;
-    j++;
+    if (ENT(G[0x1714] - 1).k[j3] != 0 && ENT(G[0x1714] - 1).k[j3] != 3) goto d3;
+    j3++;
 c3:
-    if (j < 10) goto b3;
+    if (j3 < 10) goto b3;
 d3:
-    if (j == 10) {
+    if (j3 == 10) {
         if (i != *(u16 *)(G + 0x18bc)) {
             G[0x1714]--;
             func_02009594(&ENT(G[0x1714]), 0, 0x30);
@@ -171,18 +177,18 @@ c0:
     func_0208610c(buf);
     func_020b37c4(s->x88, s->x88->h9e, G[0x1714], 0);
     if (*(u16 *)(G + 0x1718) != 0) {
-        i = 0;
+        i4 = 0;
         goto c4;
 b4:
-        if (*(u16 *)(G + 0x1718) == ENT(i).id) {
-            G[0x1715] = i;
+        if (*(u16 *)(G + 0x1718) == ENT(i4).id) {
+            G[0x1715] = i4;
             goto d4;
         }
-        i++;
+        i4++;
 c4:
-        if (i < G[0x1714]) goto b4;
+        if (i4 < G[0x1714]) goto b4;
 d4:
-        if (i == G[0x1714]) {
+        if (i4 == G[0x1714]) {
             G[0x1715] = 0;
             G[0x1716] = 0;
             *(u16 *)(G + 0x1718) = 0;

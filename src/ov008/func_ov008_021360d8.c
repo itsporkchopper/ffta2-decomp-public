@@ -13,12 +13,12 @@ extern void func_020a2ae8(u32 a);
 
 void func_ov008_021360d8(u32 dir, s32 sel)
 {
+    P *p;
     u8 list[8];
     u32 ok;
     s32 i;
     s32 cur;
     u8 n;
-    P *p;
     i = n = cur = 0;
     ok = 1;
     p = data_ov008_02139b40.p;

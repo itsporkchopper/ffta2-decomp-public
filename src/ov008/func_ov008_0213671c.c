@@ -93,6 +93,7 @@ typedef struct {
     s16 sa8;
 } X;
 
+#pragma opt_lifetimes off
 s32 func_ov008_0213671c(O *o, u32 *msg)
 {
     s32 i;
@@ -239,3 +240,5 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
     }
     return 0;
 }
+
+#pragma opt_lifetimes reset
