@@ -9,11 +9,13 @@ u32 func_ov008_02134c9c(CB *p, u32 q)
 {
     for (;;) {
         u32 r = func_0205355c(q);
-        if (r == 7) {
+        switch (r) {
+        case 7:
             return func_02053a58(q) == 0;
-        }
-        if (r == 9) {
+        case 9:
             return 0;
+        default:
+            break;
         }
         p->cb(1);
     }

@@ -1,0 +1,58 @@
+#include "types.h"
+
+typedef struct { u16 h[8]; } L;
+typedef struct { u8 pad[4]; s16 a; s16 b; u16 c; u16 d; } R;
+typedef struct {
+    u8 pad[0x24];
+    u8 f24[0x64];
+    u32 o88;
+    u32 o8c;
+    u32 o90;
+} O;
+extern L data_ov008_02139a8c;
+extern u32 func_02107120(void);
+extern R *func_020b1084(void *a, u32 b, u32 c, void *d);
+extern void func_020b278c(O *o, s32 a, s32 b, u32 c, u32 d);
+extern void func_020b2574(O *o, L *l);
+extern u32 func_020b1888(void *a, u32 b);
+extern void func_020b25c8(O *o);
+extern void func_02107854(u32 a, s32 b);
+extern u32 func_020b27f8(O *o, u32 a);
+extern void func_ov008_02136244(O *o);
+
+static inline R *getr(O *x, u32 t)
+{
+    if (x == 0) {
+        return 0;
+    }
+    return func_020b1084(x->f24, t, 0x14, x);
+}
+
+u32 func_ov008_02136318(O *o, u32 *msg)
+{
+    switch (*msg) {
+    case 1: {
+        R *r;
+        L l;
+        u32 t = func_02107120();
+        r = getr(o, t);
+        func_020b278c(o, r->a, r->b, r->c, r->d);
+        l = data_ov008_02139a8c;
+        func_020b2574(o, &l);
+        o->o88 = func_020b1888(o->f24, 0xa);
+        o->o8c = func_020b1888(o->f24, 0xb);
+        o->o90 = func_020b1888(o->f24, 0xc);
+        func_020b25c8(o);
+        break;
+    }
+    case 5:
+        func_02107854(0, -0x3d);
+        break;
+    case 8:
+        func_ov008_02136244(o);
+        break;
+    default:
+        return func_020b27f8(o, 0);
+    }
+    return 0;
+}

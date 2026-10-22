@@ -1,0 +1,57 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad[0xc];
+    u32 fc;
+    u32 f10;
+} G;
+
+typedef struct {
+    u8 pad[8];
+    s32 state;
+} A;
+
+extern G *data_ov008_02139d10;
+extern u32 func_020b1cfc();
+extern void func_02084af8();
+extern s32 func_02084a98();
+extern s32 func_020a3ef4();
+extern s32 func_0211196c();
+extern s32 func_0211195c();
+extern void func_020b25c8();
+extern s32 func_020b204c();
+extern void func_02084d38();
+extern void func_0201dcb8();
+extern void func_ov008_02139680();
+
+void func_ov008_02139948(A *a)
+{
+    G *g = data_ov008_02139d10;
+    switch (a->state) {
+    case 0:
+        if (g->f10 == 0) {
+            g->f10 = func_020b1cfc(0, 0x1dc, func_ov008_02139680, 0);
+        }
+        func_02084af8(5, 0x1f, 1);
+        a->state = 1;
+        break;
+    case 1:
+        if (func_02084a98(0x1f) != 2) return;
+        if (func_020a3ef4() == 0) return;
+        if (func_0211196c() == 0) return;
+        if (func_0211195c() == 0) return;
+        func_020b25c8(g->f10);
+        a->state = 2;
+        break;
+    case 2:
+        if (func_020b204c(g->f10) == 0) return;
+        g->f10 = 0;
+        func_02084d38(0x1f);
+        if (g->fc != 0) {
+            func_0201dcb8(g->fc);
+            g->fc = 0;
+        }
+        a->state = 3;
+        break;
+    }
+}

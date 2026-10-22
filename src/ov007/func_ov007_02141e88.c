@@ -1,0 +1,77 @@
+#include "types.h"
+
+typedef struct S S;
+struct S {
+    u8 pad[0x7c];
+    u8 mode;
+    u8 pad1[7];
+    u8 b84;
+    u8 pad2;
+    u16 h86;
+    u8 pad3[0x70c - 0x88];
+    void *c[5];
+    void *o720;
+    u8 pad4[0x72c - 0x724];
+    s32 g0 : 1;
+    s32 g1 : 1;
+    s32 g2 : 1;
+    s32 g3 : 1;
+    u32 p730;
+};
+
+extern u32 data_ov007_02142940[];
+extern void func_020e0b90(u32 v);
+extern u32 func_020e51f0(u32 a, void *b);
+extern void func_020e0efc(u32 a, u32 b, s32 c);
+extern void func_020e0ac0(u32 a, u32 b, u32 c, u32 d);
+extern void func_ov007_02141d7c(void *s);
+extern void func_ov007_021401b4(void *o, u32 v);
+extern void *func_ov007_0213ef98(u32 a);
+extern void *func_ov007_0213f7c8(u32 a, u32 b);
+extern void *func_ov007_0213f214(u32 a, u32 b, u32 c);
+extern void *func_ov007_0213eb1c(u32 a);
+extern void *func_ov007_0213ee20(u32 a);
+extern void func_ov007_02140eb8(void *s, s32 a, u32 b);
+extern void func_ov007_0213e888(void *o, s32 a, s32 b);
+extern void func_ov007_0213eca0(void *o, s32 a, s32 b);
+
+void func_ov007_02141e88(S *s, s32 flag)
+{
+    u32 r;
+    s32 x, y;
+
+    if (s == 0) return;
+    if (s->mode != 10) return;
+    if (flag != 0) {
+        if (s->g1) return;
+        if (s->g2) return;
+        func_020e0b90(0x71);
+        if (s->c[0] != 0) func_ov007_02141d7c(s->c[0]);
+        if (s->c[1] != 0) func_ov007_02141d7c(s->c[1]);
+        if (s->c[2] != 0) func_ov007_02141d7c(s->c[2]);
+        if (s->c[3] != 0) func_ov007_02141d7c(s->c[3]);
+        if (s->c[4] != 0) func_ov007_02141d7c(s->c[4]);
+        func_ov007_021401b4(s->o720, 1);
+        s->b84 = 0;
+        s->g1 = 1;
+    } else {
+        if (!s->g2) return;
+        if (s->g3) return;
+        r = func_020e51f0(s->p730, data_ov007_02142940);
+        func_020e0efc(0, 0, -0x36);
+        func_020e0efc(2, 0, 0xad);
+        func_020e0ac0(0, 0x71, 0x23de, 1);
+        s->c[0] = func_ov007_0213ef98(r);
+        s->c[1] = func_ov007_0213f7c8(s->h86, r);
+        s->c[2] = func_ov007_0213f214(0x233b, s->h86 != 0xffff, r);
+        s->c[3] = func_ov007_0213eb1c(r);
+        s->c[4] = func_ov007_0213ee20(r);
+        func_ov007_02140eb8(s, *(s16 *)((u8 *)s + 0x704), 0);
+        x = (s16)-*(s16 *)((u8 *)s + 0x706);
+        y = (s16)-*(s16 *)((u8 *)s + 0x708);
+        func_ov007_0213e888(s->c[3], x, y);
+        func_ov007_0213eca0(s->c[4], x, y);
+        s->g2 = 0;
+        s->g3 = 1;
+    }
+}

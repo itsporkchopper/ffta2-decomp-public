@@ -17,21 +17,28 @@ extern void func_ov008_021349f8(u16 *o, u16 *i);
 void func_ov008_02134b10(void)
 {
     u16 t[3];
-    u32 i, n;
+    u16 *tp; s32 i; u32 n;
     func_02009594(G + 0x171a, 0, 0x198);
     G[0x18b3] = 0;
     func_ov008_021349f8(t, func_020cb648(((S30 *)(G + 0x338))[G[0x1715]].h->f4));
-    G[0x18b6] = 0;
-    G[0x18b7] = 0;
-    G[0x18b8] = 0;
-    n = 0;
-    for (i = 0; i < 3; i++) {
-        if (t[i] != 0) {
-            G[0x18b6 + n] = func_020cb444(t[i])->f4;
-            n = (u8)(n + 1);
-        }
+    i = n = 0;
+    G[0x18b6] = n;
+    G[0x18b7] = n;
+    G[0x18b8] = n;
+    tp = t;
+    goto c1;
+b1:
+    if (tp[i] != 0) {
+        G[0x18b6 + n] = func_020cb444(tp[i])->f4;
+        n = (u8)(n + 1);
     }
-    for (i = 0; i < 0xcc; i++) {
+    i++;
+c1:
+    if (i < 3) goto b1;
+    i = 0;
+    goto c2;
+b2:
+    {
         K *k = func_020cb444(i + 0x1af);
         E *e = ((E **)(G + 4))[i];
         if (k->f4 == G[0x18b6 + G[0x18b5]] && e != 0 && e->f3 != 0) {
@@ -39,5 +46,8 @@ void func_ov008_02134b10(void)
             G[0x18b3]++;
         }
     }
+    i++;
+c2:
+    if (i < 0xcc) goto b2;
     func_0210aca0(G + 0x171a, G[0x18b3]);
 }

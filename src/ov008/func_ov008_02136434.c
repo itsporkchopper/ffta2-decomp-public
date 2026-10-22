@@ -1,0 +1,121 @@
+#include "types.h"
+
+typedef struct { u8 pad[0x9e]; s16 s9e; u8 pad1[2]; s16 sa2; s16 sa4; s16 sa6; s16 sa8; } X;
+typedef struct { u32 a; u32 b; u32 f; } W;
+typedef struct { u32 a; u8 *p; } G;
+typedef struct {
+    u8 pad[0x88];
+    X *x88;
+    u8 pad1[4];
+    u32 *p90;
+    u8 pad2[4];
+    u32 h98;
+    W *w9c;
+    W *wa0;
+    u32 ha4;
+    u32 ha8;
+    W *wac;
+    u32 hb0;
+    W *wb4;
+    W *wb8;
+    W *wbc;
+    W *wc0;
+    u32 hc4;
+} O;
+typedef struct { u8 pad[5]; u8 b5; } Q;
+
+extern G data_ov008_02139b40;
+extern void func_020afb64(u32 h, u32 v);
+extern void func_020b020c(W *w, u32 a, u32 b);
+extern u32 func_02106e44(u32 a);
+extern u32 func_020a4e88(u32 a);
+extern void func_020b0460(W *w, u32 a);
+extern u32 func_020f151c(u32 a);
+extern u32 func_02106eec(u32 a);
+extern void func_020afc78(u32 h, u32 a, u32 b);
+extern Q *func_020cb444(u32 a);
+extern u32 func_020a51d4(u32 a, u32 b);
+extern void func_020b0dd4(u32 h, u32 a, u32 b, u32 c);
+extern void func_020b0b7c(u32 h, u32 a);
+
+static inline s32 calc1(X *x)
+{
+    if (x == 0) {
+        return 0;
+    }
+    return x->s9e * x->sa6 + (x->sa8 + x->sa2);
+}
+
+static inline s32 calc2(X *x)
+{
+    if (x == 0) {
+        return 0;
+    }
+    return x->s9e * (x->sa6 + x->sa4) + (x->sa8 + x->sa2);
+}
+
+u32 func_ov008_02136434(O *o, u32 r1, u32 r2, s32 idx)
+{
+    u16 v;
+    s32 d;
+    u32 t;
+    u32 u;
+    u32 m;
+
+    v = *(u16 *)(data_ov008_02139b40.p + 4 + idx * 2);
+    d = idx - calc1(o->x88);
+    if (idx == calc2(o->x88)) {
+        o->w9c->f |= 0x400000;
+        o->wa0->f &= ~0x400000;
+        func_020afb64(o->h98, 1);
+    } else {
+        o->w9c->f &= ~0x400000;
+        o->wa0->f |= 0x400000;
+        func_020afb64(o->h98, 0);
+    }
+    func_020b020c(o->wac, (u16)(v + 0x2af8), 0);
+    if (func_02106e44(v) != 0) {
+        o->wac->f &= ~0x8000000;
+        func_020b0460(o->wac, func_020a4e88(0));
+    } else {
+        o->wac->f |= 0x8000000;
+        func_020b0460(o->wac, func_020a4e88(0));
+    }
+    t = (u8)func_020f151c(v);
+    u = func_02106eec(v);
+    func_020afb64(o->hc4, 0);
+    func_020afb64(o->ha8, 1);
+    func_020afb64(o->ha4, 1);
+    func_020afc78(o->ha8, 0, u);
+    func_020afc78(o->ha4, 0, t);
+    switch (func_020cb444(v)->b5) {
+    case 0:
+    case 1:
+    case 2:
+    default:
+        o->wb4->f &= ~0x400000;
+        o->wb8->f &= ~0x400000;
+        o->wbc->f &= ~0x400000;
+        break;
+    case 3:
+        o->wb4->f |= 0x400000;
+        o->wb8->f &= ~0x400000;
+        o->wbc->f &= ~0x400000;
+        break;
+    case 4:
+        o->wb4->f |= 0x400000;
+        o->wb8->f |= 0x400000;
+        o->wbc->f &= ~0x400000;
+        break;
+    case 5:
+        o->wb4->f |= 0x400000;
+        o->wb8->f |= 0x400000;
+        o->wbc->f |= 0x400000;
+        break;
+    }
+    m = func_020a51d4(o->p90[d], v);
+    func_020b0dd4(o->hb0, 0, o->p90[d], 0x80);
+    func_020b0b7c(o->hb0, m);
+    o->wc0->f &= ~0x400000;
+    return 1;
+}

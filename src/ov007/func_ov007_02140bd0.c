@@ -1,0 +1,97 @@
+#include "types.h"
+
+extern void func_ov007_02140104(u32 o, s16 *out);
+extern void func_ov007_0213f800(u32 o, s16 *out);
+extern u32 func_02002b70(u32 v);
+extern void func_0201ebc8(u8 *p, s32 a, s32 b, s32 c, s32 d);
+extern void func_02009594(void *p, u32 v, u32 n);
+extern void func_ov007_021409f0(u8 *p, s32 a, s32 b);
+
+u16 func_ov007_02140bd0(u8 *p, u32 a, u32 b)
+{
+    s16 r6 = 0;
+    s16 pt[2];
+    s16 sz[2];
+    s32 cx, cy, px, py, nx, ny, flag;
+    s32 xl, xh, yl, yh;
+    u8 *q;
+    u32 len;
+
+    func_ov007_02140104(*(u32 *)(p + 0x720), pt);
+    q = p + 0x600;
+    cx = *(s16 *)(q + 0xd8);
+    cy = *(s16 *)(q + 0xee);
+    px = pt[0];
+    xl = 0x2f - cx;
+    xh = 0xd1 - cx;
+    yl = 0x30 - cy;
+    yh = 0x5b - cy;
+    nx = -cx;
+    flag = 0;
+    if (px < xl) {
+        nx = px - 0x2f;
+        if (nx < *(s16 *)(q + 0xd0)) {
+            nx = *(s16 *)(q + 0xd0);
+        }
+        flag = 1;
+    } else if (px > xh) {
+        nx = px - 0xd1;
+        if (nx > *(s16 *)(q + 0xd4)) {
+            nx = *(s16 *)(q + 0xd4);
+        }
+        flag = 1;
+    }
+    py = pt[1];
+    ny = -cy;
+    if (py < yl) {
+        ny = py - 0x30;
+        flag = 1;
+        if (ny < *(s16 *)(q + 0xd2)) {
+            ny = *(s16 *)(q + 0xd2);
+        }
+    } else if (py > yh) {
+        ny = py - 0x5b;
+        flag = 1;
+        if (ny > *(s16 *)(q + 0xd6)) {
+            ny = *(s16 *)(q + 0xd6);
+        }
+    }
+    if (flag != 0) {
+        nx = -nx;
+        ny = -ny;
+        if (a != 0) {
+            s32 dx = nx - cx;
+            s32 dy = ny - cy;
+            if (dx < 0) {
+                dx = -dx;
+            }
+            if (dy < 0) {
+                dy = -dy;
+            }
+            len = func_02002b70((dx * dx + dy * dy) << 12) / 4096;
+            func_ov007_0213f800(*(u32 *)(p + 0x720), sz);
+            p[0x85] = 0;
+            r6 = 4;
+            if (len > func_02002b70((sz[0] * (sz[0] * 2)) << 12) / 4096) {
+                if (b != 0) {
+                    r6 = 4 + len / 20;
+                    p[0x85] = 6;
+                } else {
+                    r6 = 4 + len / 40;
+                }
+            }
+            if (*(s16 *)(p + 0x6d8) != nx) {
+                func_0201ebc8(p + 0x6d8, *(s16 *)(p + 0x6d8), 0, (s16)nx, r6);
+            }
+            if (*(s16 *)(p + 0x6ee) != ny) {
+                func_0201ebc8(p + 0x6ee, *(s16 *)(p + 0x6ee), 0, (s16)ny, r6);
+            }
+        } else {
+            func_02009594(p + 0x6d8, 0, 0x16);
+            func_02009594(p + 0x6ee, 0, 0x16);
+            func_ov007_021409f0(p, (s16)nx, (s16)ny);
+            p[0x85] = 0;
+        }
+    }
+    return r6;
+}

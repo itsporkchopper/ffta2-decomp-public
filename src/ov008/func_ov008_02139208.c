@@ -1,0 +1,162 @@
+#include "types.h"
+
+typedef struct {
+    u32 f0;
+    u16 f4;
+    u8 b6;
+    u8 b7;
+    u8 b8;
+    u8 b9;
+    u8 b10;
+    u8 b11;
+} T;
+
+
+typedef struct {
+    u32 f0;
+    u16 f4;
+    u16 pad;
+    u32 lo : 8;
+    u32 mid : 10;
+    u32 b18 : 1;
+} D;
+
+typedef struct {
+    u8 pad[0x200];
+    u8 f200 : 8;
+    u8 pad1[3];
+    u32 flag0 : 1;
+} B;
+
+typedef struct {
+    u8 pad[0x80];
+    u8 f80 : 8;
+    u8 pad1[7];
+    B b[3];
+    u8 pad2[0x6a0 - 0x88 - 3 * 0x208];
+    T t[1];
+} A;
+
+typedef struct X X;
+struct X {
+    u8 pad[0x7c - 0];
+    u8 *f7c;
+    u8 pad0[0x9e - 0x80];
+    s16 f9e;
+    u8 pad1[0xc4 - 0xa0];
+    u32 flags;
+};
+
+
+typedef struct {
+    u8 pad[0x7c];
+    void *f7c;
+    A *f80;
+    u32 f84;
+} Y;
+
+typedef struct {
+    s16 f1c;
+    u16 pad;
+} Z;
+
+typedef struct {
+    u8 pad0[0x1c];
+    s16 f1c;
+    u16 pad1;
+    u16 f20;
+    u16 f22;
+    u8 f24[0x7c - 0x24];
+    X *f7c;
+    A *f80;
+    u32 f84;
+    u8 f88[0x8c - 0x88];
+    u8 f8c[0x1d0 - 0x8c];
+    u16 f1d0;
+    u8 pad2[6 - 2];
+    s8 f1d6;
+} O;
+
+extern void *func_0201f134();
+extern void func_02009594();
+extern u32 func_020850f8();
+extern u32 func_020a51d4();
+extern s32 func_020efde8();
+extern void func_020a5450();
+extern void func_020b37c4();
+extern void func_020b18dc();
+extern void func_020b17d0();
+extern s32 func_020e0cf0();
+extern void func_020e0ac0();
+extern u8 *func_020b1888();
+extern void func_020b0c04();
+extern void func_020b0dd4();
+extern void func_020b0b7c();
+extern void func_020b02dc();
+extern s32 func_020e0ea0();
+extern void func_020b278c();
+extern void func_020b4c24();
+
+#pragma opt_strength_reduction off
+void func_ov008_02139208(O *o)
+{
+    A *a;
+    T *t;
+    D *d;
+    s32 n;
+    s32 m;
+    s32 i;
+
+    o->f80 = func_0201f134(5, 0x6f4, 2, 0);
+    func_02009594(o->f80, 0, 0x6f4);
+    a = o->f80;
+    t = a->t;
+    t->f4 = o->f1d0;
+    t->f0 = func_020850f8((u16)(t->f4 + 0x2af8), 0, 0);
+    a->f80 = func_020a51d4(a, t->f4);
+    n = func_020efde8(0, t->f4, 3, &a->t[4]);
+    d = (D *)&a->t[1];
+    i = 0;
+    goto cond;
+body:
+    {
+        B *b;
+        m = i * 12;
+        d->f4 = *(u16 *)((u8 *)a + m + 0x6d4);
+        d->f0 = func_020850f8((u16)(d->f4 + 0x3b8 + 0x800), 0, 0);
+        d->lo = *((u8 *)a + m + 0x6da);
+        b = &a->b[i];
+        b->flag0 = 1;
+        b->f200 = 0;
+        func_02009594(b, 0, 0x200);
+        if (*((u8 *)a + m + 0x6d7) == 0) {
+            d->b18 = 1;
+            func_020a5450(b, *((u8 *)a + m + 0x6d9));
+        }
+        i++;
+        d++;
+    }
+cond:
+    if (i < n) goto body;
+    func_020b37c4(o->f7c, o->f7c->f9e, (s16)n, 0);
+    n = (s32)(o->f7c ? o->f7c->f7c : 0);
+    if (n != 0) func_020b18dc((u8 *)n + 0x24, 0x18);
+    n = (s32)(o->f7c ? o->f7c->f7c : 0);
+    if (n != 0) func_020b17d0((u8 *)n + 0x24);
+    if (func_020e0cf0(0x48) != 4) {
+        func_020e0ac0(0, 0x48, 0x233b, 0);
+    }
+    d = (D *)func_020b1888(o->f24, 0x13);
+    func_020b0c04(d, o->f84);
+    func_020b0dd4(d, 0, a, 0x80);
+    func_020b0b7c(d, a->f80);
+    d = (D *)func_020b1888(o->f24, 0x14);
+    func_020b02dc(d, a->t[0].f0, 0);
+    i = o->f22;
+    func_020b278c(o, o->f1c, (s16)(func_020e0ea0(0) - i - 1), o->f20, i);
+    func_020b4c24(o->f7c, o->f8c, 0xffff, 0);
+    if (o->f7c != 0) o->f7c->flags |= 0x400;
+    if (o->f7c != 0) o->f7c->flags &= ~0x20;
+    o->f1d6 = 6;
+}
+#pragma opt_strength_reduction reset

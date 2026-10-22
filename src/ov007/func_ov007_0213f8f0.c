@@ -18,7 +18,7 @@ BOOL func_ov007_0213f8f0(u8 *p, u8 *base, u32 unused, u32 idx)
     u32 on;
     u32 in = 1;
     u32 a;
-    u32 b;
+    volatile u32 b;
     Ent *e;
 
     func_ov007_0213f820(p, idx, r);
@@ -39,7 +39,7 @@ BOOL func_ov007_0213f8f0(u8 *p, u8 *base, u32 unused, u32 idx)
     goto cond;
 body:
     e = func_020b1888(base, data_ov007_021427e0[i]);
-    on = (q->m & (1 << i)) ? 1 : 0;
+    on = (q->m & (in << i)) ? in : 0;
     if (((Fl *)(p + 0x9c))->f2 == 0) {
         on = 0;
     }

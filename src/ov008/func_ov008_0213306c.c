@@ -8,7 +8,7 @@ typedef struct {
     u32 w10;
     s16 h14;
     s16 h16;
-    u32 w18;
+    u8 pad18[2];
     u8 b1a;
     u8 b1b;
     u8 pad1c[4];
@@ -23,7 +23,9 @@ typedef struct {
 typedef struct {
     u8 b0;
     u8 pad1[3];
-    u32 w[4];
+    u32 w[5];
+    u8 pad18[0x3ec];
+    u8 x[0x10c];
 } A;
 
 extern void func_02009594(void *p, u32 v, u32 n);
@@ -35,10 +37,8 @@ extern void func_0205370c(u32 a);
 
 void func_ov008_0213306c(u32 *out, u32 arg)
 {
-    A a[1];
-    u8 pad[0x510 - sizeof(A) - 0x400];
-    u8 big[0x400];
     B b;
+    A a;
 
     func_02009594(&b, 0, 0x4c);
     b.w24 = 0;
@@ -56,18 +56,18 @@ void func_ov008_0213306c(u32 *out, u32 arg)
             b.w48 |= 8;
         }
     }
-    func_02009594(a, 0, 0x510);
-    a[0].b0 = 3;
-    a[0].w[0] = func_020850f8(0x5e2b, 0, big + 4);
-    a[0].w[1] = func_020850f8(0x5e2c, 0, big + 4);
-    a[0].w[2] = func_020850f8(0x5e2d, 0, big + 4);
+    func_02009594(&a, 0, 0x510);
+    a.b0 = 3;
+    a.w[0] = func_020850f8(0x5e2b, 0, a.x);
+    a.w[1] = func_020850f8(0x5e2c, 0, a.x);
+    a.w[2] = func_020850f8(0x5e2d, 0, a.x);
     if (func_020d0bf8(0x4c) == 1) {
         b.b1a = 5;
-        a[0].b0 = 5;
-        a[0].w[3] = func_020850f8(0x5e2e, 0, big + 4);
-        a[1].w[0] = func_020850f8(0x5e2f, 0, big + 4);
+        a.b0 = 5;
+        a.w[3] = func_020850f8(0x5e2e, 0, a.x);
+        a.w[4] = func_020850f8(0x5e2f, 0, a.x);
     }
-    *out = func_02055ab0(&b, a);
+    *out = func_02055ab0(&b, &a);
     if (func_020d0bf8(0x4c) == 1 && func_020d0bf8(0x30) == 0) {
         func_0205668c(*out, 0);
         func_0205668c(*out, 1);

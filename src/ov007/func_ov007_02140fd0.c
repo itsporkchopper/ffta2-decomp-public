@@ -1,0 +1,81 @@
+#include "types.h"
+
+typedef struct Tb { u16 v[2][6]; } Tb;
+
+typedef struct Q {
+    u32 w0;
+    u32 w4;
+    u32 w8;
+    u32 wc;
+    s16 h10;
+    s16 h12;
+    u32 w14;
+    u32 w18;
+    u32 w1c;
+    s32 b0 : 1;
+    s32 b1 : 1;
+    s32 b2 : 1;
+    s32 b3 : 1;
+    s32 pad20 : 28;
+    u16 h24;
+    u16 pad26;
+    u8 *p28;
+    u16 h2c;
+    u32 w30;
+} Q;
+
+extern Tb data_ov007_02142840;
+extern void func_02009594(void *p, u32 v, u32 n);
+extern BOOL func_020f5120(u32 id);
+extern BOOL func_020f51f8(u32 id);
+extern u32 func_ov007_0213e2a4(u32 id);
+extern u32 func_020e6010(Q *q);
+extern void func_020e5354(void);
+
+void func_ov007_02140fd0(u8 *p)
+{
+    Q q;
+    Tb t;
+    u32 id;
+    u32 r6;
+    u32 r5;
+
+    t = data_ov007_02142840;
+    if (*(u32 *)(p + 0x728) != 0) {
+        return;
+    }
+    id = *(u16 *)(p + 0x88 + *(s16 *)(p + 0x704) * 4);
+    if (id == 0xffff) {
+        return;
+    }
+    if (func_020f5120(id) == 0) {
+        return;
+    }
+    r6 = func_ov007_0213e2a4(id);
+    if (r6 == 0) {
+        return;
+    }
+    r5 = 0;
+    if (func_020f51f8(id) != 0) {
+        r5 = 1;
+    }
+    func_02009594(&q, 0, 0x34);
+    q.p28 = p;
+    q.h24 = t.v[r5][r6];
+    q.h2c = 0x803;
+    func_02009594(&q, 0, 0x24);
+    q.h12 = 0x8b;
+    q.h12 -= 0x10;
+    q.h12 -= 0x28;
+    q.wc = 0;
+    q.w1c = 1;
+    q.b3 = 1;
+    q.h10 = 0x7fff;
+    q.w4 = 0;
+    q.w8 = 1;
+    q.w0 = 1;
+    q.h12 /= 2;
+    q.w18 = 0;
+    *(u32 *)(p + 0x728) = func_020e6010(&q);
+    func_020e5354();
+}

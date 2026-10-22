@@ -34,16 +34,18 @@ u32 func_ov007_02141a60(S *s, R *out)
     }
     b = s->b84;
     if (b == 0) return 0;
-    if (b == 0) {
+    switch (b) {
+    case 0:
         return 0;
-    } else {
-        if (out != 0) {
-            E *e;
-            out->a = b;
-            e = &s->e[s->idx];
-            out->c = e->id;
-            out->b = e->lo;
-        }
+    default:
+        break;
+    }
+    if (out != 0) {
+        E *e;
+        out->a = b;
+        e = &s->e[s->idx];
+        out->c = e->id;
+        out->b = e->lo;
     }
     return 1;
 }

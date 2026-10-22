@@ -1,0 +1,29 @@
+#include "types.h"
+
+extern s32 func_0201ecf0(u8 *p);
+extern void func_0201ec58(u8 *p);
+extern void func_ov007_021409f0(u8 *p, s32 a, s32 b);
+extern BOOL func_ov007_02140b24(u8 *p);
+extern void func_ov007_0214018c(u32 o, s32 v);
+
+void func_ov007_02140e14(u8 *p)
+{
+    s32 r = 0;
+    if (func_0201ecf0(p + 0x6d8) == 0) {
+        func_0201ec58(p + 0x6d8);
+        r = 1;
+    }
+    if (func_0201ecf0(p + 0x6ee) == 0) {
+        func_0201ec58(p + 0x6ee);
+        r = 1;
+    }
+    if (r == 0) {
+        if (p[0x85] != 0) {
+            p[0x85]--;
+        }
+    }
+    func_ov007_021409f0(p, *(s16 *)(p + 0x6d8), *(s16 *)(p + 0x6ee));
+    if (*(u32 *)(p + 0x720) != 0) {
+        func_ov007_0214018c(*(u32 *)(p + 0x720), func_ov007_02140b24(p));
+    }
+}

@@ -1,0 +1,62 @@
+#include "types.h"
+
+typedef struct {
+    u16 id;
+    u8 b2;
+    s8 b3;
+    u8 flag0 : 1;
+    u8 b5;
+} P;
+
+typedef struct {
+    u8 pad[0x1d4];
+    u16 f1d4;
+} O;
+
+extern s32 func_020e115c();
+extern s32 func_020e1190();
+extern void func_020a2ae8();
+extern void func_02009594();
+extern void func_020e167c();
+extern void func_020e1494();
+extern void func_020e10c8();
+extern void func_020e1708();
+
+u32 func_ov008_021394c4(O *o, u32 m, s32 a, s32 b)
+{
+    u16 id;
+    P p;
+    if (func_020e115c() != 0) {
+        if (a == 0 && b == 0) goto ret0;
+        id = m + 0x7918;
+        if (id == 0xffff) {
+            func_020a2ae8(10);
+            goto ret0;
+        }
+        func_02009594(&p, 0, 6);
+        p.b3 = -16;
+        p.id = id;
+        p.flag0 = 1;
+        func_020e167c(1);
+        func_020e1494(&p);
+        o->f1d4 = id;
+        return 3;
+    }
+    if (func_020e1190() == 0) goto ret0;
+    if (a != 0 && b == 0) {
+        func_020e10c8();
+        return 6;
+    }
+    id = m + 0x7918;
+    if (o->f1d4 != id && id != 0xffff) {
+        func_02009594(&p, 0, 6);
+        p.b3 = -16;
+        p.id = id;
+        p.flag0 = 1;
+        func_020e1708(&p);
+        o->f1d4 = id;
+    }
+    return 3;
+ret0:
+    return 0;
+}

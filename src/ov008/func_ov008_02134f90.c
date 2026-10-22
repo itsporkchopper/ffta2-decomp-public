@@ -1,0 +1,22 @@
+#include "types.h"
+
+typedef struct { u32 a; u32 b; u32 c; void (*cb)(u32); } CB;
+
+extern void func_0210cc84(void *p);
+extern u32 func_0210cd10(void *p);
+extern void func_0210cd2c(void *p);
+
+u32 func_ov008_02134f90(CB *p, void *h)
+{
+    if (h == 0) {
+        return 0;
+    }
+    func_0210cc84(h);
+    goto c;
+b:
+    p->cb(1);
+c:
+    if (func_0210cd10(h) == 0) goto b;
+    func_0210cd2c(h);
+    return 0;
+}

@@ -16,12 +16,12 @@ void func_ov007_0213fb80(u8 *p)
 {
     u16 k4;
     u16 k5;
-    u32 v;
-    u32 t;
     u8 *q;
-    u32 r9;
     s32 col;
+    u32 t;
+    u32 r9;
     s32 row;
+    u32 v;
     u8 b9;
     u8 b8;
 

@@ -1,0 +1,53 @@
+#pragma opt_strength_reduction off
+#include "types.h"
+
+typedef struct { u8 pad[4]; u16 f4; } H;
+typedef struct { u32 f0; u32 *f4; s32 k[10]; } S30;
+
+extern u8 *data_ov008_02139b40;
+extern u16 *func_020cb648(u32 a);
+extern void func_0210cd8c(u32 a, u32 b, u32 c);
+
+#define G data_ov008_02139b40
+
+void func_ov008_02134cfc(u32 a)
+{
+    s32 i;
+    u16 *t;
+    S30 *s;
+    s32 v;
+    s = (S30 *)((u8 *)(G + 0x334) + G[0x1715] * 0x30);
+    i = 0;
+    goto c1;
+b1:
+    func_0210cd8c(a, *(u16 *)(G + 0x171a + i * 2), 0);
+    i++;
+c1:
+    if (i < G[0x18b3]) goto b1;
+    i = 0;
+    goto c2;
+b2:
+    v = s->k[i];
+    if (v != 1 && v != 2) goto n2;
+    {
+        switch (i) {
+        case 0: t = func_020cb648(((u16 *)s->f4)[2]); break;
+        case 1: t = func_020cb648(((u16 *)s->f4)[4]); break;
+        case 2: t = func_020cb648(((u16 *)s->f4)[6]); break;
+        case 3: t = func_020cb648(((u16 *)s->f4)[8]); break;
+        case 4: t = func_020cb648(((u16 *)s->f4)[10]); break;
+        case 5: t = func_020cb648(((u16 *)s->f4)[12]); break;
+        case 6: t = func_020cb648(((u16 *)s->f4)[14]); break;
+        case 7: t = func_020cb648(((u16 *)s->f4)[16]); break;
+        case 8: t = func_020cb648(((u16 *)s->f4)[18]); break;
+        case 9: t = func_020cb648(((u16 *)s->f4)[20]); break;
+        }
+        func_0210cd8c(a, t[0], 0);
+        func_0210cd8c(a, t[1], 1);
+        func_0210cd8c(a, t[2], 1);
+    }
+n2:
+    i++;
+c2:
+    if (i < 10) goto b2;
+}
