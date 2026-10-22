@@ -51,8 +51,10 @@ u32 func_ov008_02133234(S *s)
     prev = 5;
     func_02094160(0x1a);
     func_02099e50(func_020a48b0(), 1);
-    while (func_020a3ef4() == 0) {
+w0:
+    if (func_020a3ef4() == 0) {
         s->cb(1);
+        goto w0;
     }
     data_ov008_02139b00 = -1;
     if (func_0210a5a8() == 0) {
