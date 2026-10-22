@@ -14,9 +14,9 @@ void func_ov006_02133edc(s32 id)
 body:
     {
         s32 off = i * 10;
-        u8 *p = (u8 *)data_ov006_02136200 + off;
+        u8 *p = i * 10 + (u8 *)data_ov006_02136200;
         i++;
-        if (id == *(s16 *)(p + 0x26c)) {
+        if (id == *(s16 *)((u8 *)data_ov006_02136200 + off + 0x26c)) {
             *(s8 *)(p + 0x264) = 0;
         }
     }

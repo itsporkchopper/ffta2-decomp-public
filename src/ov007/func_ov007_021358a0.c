@@ -18,7 +18,6 @@ u32 func_ov007_021358a0(u32 id)
 {
     S *p;
     s32 j, i, z;
-    E *e;
     if (id == 0) {
         return 0;
     }
@@ -30,11 +29,10 @@ u32 func_ov007_021358a0(u32 id)
     goto ocond;
 obody:
     if (i != p->b83) {
-        e = &p->e[i];
         j = z;
         goto icond;
 ibody:
-        if (id == e->w[j]) {
+        if (id == p->e[i].w[j]) {
             return 1;
         }
         j++;

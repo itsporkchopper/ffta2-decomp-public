@@ -75,3 +75,7 @@ src/ov006/func_ov006_02134074.c:
 src/ov006/func_ov006_02134234.c:
     complete
     .text       start:0x02134234 end:0x0213433c
+
+src/ov006/func_ov006_02133edc.c:
+    complete
+    .text       start:0x02133edc end:0x02133f20

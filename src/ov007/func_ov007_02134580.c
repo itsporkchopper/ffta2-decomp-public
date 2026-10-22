@@ -92,6 +92,7 @@ u32 func_ov007_02134580(S *a, u32 state)
     F fl;
     u8 arr[6];
     u32 r4;
+    u32 k;
     u8 *e;
     if (a == 0) {
         return 0;
@@ -133,17 +134,17 @@ u32 func_ov007_02134580(S *a, u32 state)
         r4 = 0;
         func_02009594(&q, 0, 0x34);
         func_02009594(&q, 0, 0x24);
-        q.wc = 0;
-        q.w18 = 0;
         q.w1c = 1;
-        q.h10 = 0x7fff;
-        q.h12 = 0x7fff;
-        q.w4 = 0;
-        q.w8 = 1;
-        q.w0 = 1;
-        q.p28 = a;
+        q.w18 = 0;
         q.b3 = 1;
+        q.wc = 0;
+        q.h12 = 0x7fff;
+        q.w8 = 1;
+        q.w4 = 0;
+        q.w0 = 1;
+        q.h10 = 0x7fff;
         q.b0 = 1;
+        q.p28 = a;
         switch (a->f7e) {
         case 1:
             if (a->b6 != 0) {
@@ -184,12 +185,12 @@ u32 func_ov007_02134580(S *a, u32 state)
         break;
     case 10:
         func_ov007_021344ac(a);
-        r4 = func_ov007_02135614();
+        k = func_ov007_02135614();
         e = func_ov007_02133f48(a);
         if (a->b7 == 0) {
             func_02009650(e, a->fac, 0x20);
         }
-        a->f2c0 = func_ov007_02133f08(e[2], a->idx, a->count, r4);
+        a->f2c0 = func_ov007_02133f08(e[2], a->idx, a->count, k);
         a->b4 = 1;
         func_020a2ae8(0xc);
         break;

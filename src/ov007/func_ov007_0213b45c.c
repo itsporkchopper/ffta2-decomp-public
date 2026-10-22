@@ -80,7 +80,7 @@ extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
 extern u32 *func_020b1888(void *, u32);
 extern void func_020afb64(void *, u32);
 extern void func_ov007_0213b2e4(void *, void *);
-extern u32 func_ov007_02136894(u32, void *, void *, u32);
+extern u8 func_ov007_02136894(u32, void *, void *, u32);
 extern u32 func_0201f134(u32, u32, u32);
 extern void func_0201f188(void *);
 extern void *func_020e501c(void *, u32, void *);
@@ -107,6 +107,7 @@ extern void func_ov007_0213de9c(void *);
 extern void func_020e50b8(void *);
 extern u32 func_020b27f8(void *, u32);
 
+#pragma opt_strength_reduction off
 u32 func_ov007_0213b45c(O *o, Ev *ev)
 {
     L l;
@@ -115,7 +116,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         Cfg *c;
         void *v;
         D *d;
-        u32 cnt;
+        u8 cnt;
         u32 i;
         l.h[0] = *(u16 *)(data_ov007_0214260c + 0xca);
         l.h[1] = *(u16 *)(data_ov007_0214260c + 0xcc);
@@ -123,10 +124,10 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         l.b[1] = data_ov007_0214230c[0x3cf];
         cnt = 0;
         d = (D *)ev->f4;
-        func_02009594((u8 *)o + 0x3e4, 0, 0x10);
-        func_02009594((u8 *)o + 0x3f4, 0, 4);
+        func_02009594((u8 *)o + 0x3e4, cnt, 0x10);
+        func_02009594((u8 *)o + 0x3f4, cnt, 4);
         if (o != 0) {
-            func_020b18dc((u8 *)o + 0x24, 0);
+            func_020b18dc((u8 *)o + 0x24, cnt);
         }
         switch (data_ov007_02142970[0]) {
         case 0:
@@ -148,11 +149,11 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         func_020b1888((u8 *)o + 0x24, 0x15)[2] &= ~0x400000;
         for (i = 0; i < 2; i++) {
             u32 fl = 0;
-            func_020b1888((u8 *)o + 0x24, l.h[i]);
+            void *r = func_020b1888((u8 *)o + 0x24, l.h[i]);
             if (d->f0 == 0 && l.b[i] == data_ov007_02142970[1]) {
                 fl = 1;
             }
-            func_020afb64(func_020b1888((u8 *)o + 0x24, l.h[i]), (u8)fl);
+            func_020afb64(r, (u8)fl);
         }
         o->f7c = 6;
         *(u32 *)((u8 *)o + 0x80) = 0;
@@ -181,15 +182,17 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
             o->f2e8 = 0;
             cnt = func_ov007_02136894(d->f4, l.buf + 0x20, l.buf, 4);
         } else {
+            void *t;
             if (o->f86 == 0 || o->f86 == 7) {
-                o->f2e8 = 0;
+                t = 0;
             } else {
-                o->f2e8 = (void *)func_0201f134(5, 0x300, 5);
+                t = (void *)func_0201f134(5, 0x300, 5);
             }
+            o->f2e8 = t;
             l.m.a = 0xb;
             l.m.b = 0xff;
             l.m.w = 5;
-            cnt = (u8)(cnt + 1);
+            cnt++;
         }
         o->f400 = func_020e501c(&l.m, cnt, o);
         if (o->f404 == 0) {

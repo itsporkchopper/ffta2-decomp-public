@@ -131,3 +131,22 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   order. Declaring a callee with fewer args than it really takes can free
   r1 and line up the caller's registers. A `static inline` helper with its
   own null check reproduces a redundant `moveq/bxeq` double check.
+- Signed 1-bit bitfields (`s32 f:1`) give the `lsl; asrs #31` flag test;
+  a u32 stored into a 1-bit field gives `lsl #31; lsr`. A whole-word
+  `str 0` over a flag word needs `*(u32 *)((u8 *)o + off) = 0`.
+- A `u8 n; ... n++` counter (instead of `u32 n = 0`) stops mwcc folding
+  the initial 0 into a constant when the ROM keeps a register copy.
+  Chained init `i = sum = n = 0;` reproduces `mov rA, rB` zero copies.
+- Locals at fixed adjacent stack offsets that mwcc reorders: wrap them in
+  one local struct. Stack byte pairs: declare in reverse address order.
+- A jump table with more entries than used cases needs an explicit empty
+  `case N: break;` at the top index. Identical case 0/1 bodies in a
+  `switch` give `beq A; cmp 1; moveq` shapes that if/else does not.
+- `if (!v) return 0; switch (v) { case 0: return 0; default: break; }`
+  reproduces a redundant same-flag test after a predicated early return.
+- A callee result kept in a temp (`q = f(G); g(q, G + 0xac)`) stops mwcc
+  caching the global in a callee-saved register; a volatile field in a
+  loop condition forces a per-iteration reload.
+- `tools/permute.py sweep SECONDS JOBS FUNC...` runs decomp-permuter on
+  drafts (integrator only; it is CPU heavy). It found a register-swap fix
+  that manual permutation had missed.

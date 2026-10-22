@@ -13,13 +13,13 @@ extern s32 func_ov007_021364f8(u32 a, u32 b, u32 c);
 #pragma opt_strength_reduction off
 void func_ov007_02136564(S *s, u32 mode, u32 key)
 {
-    u8 *a;
-    u8 *b;
-    s32 x;
-    s32 n;
-    s32 j;
     s32 z;
+    u8 *b;
+    s32 n;
+    s32 x;
     s32 i;
+    s32 j;
+    u8 *a;
     if (s == 0) {
         return;
     }

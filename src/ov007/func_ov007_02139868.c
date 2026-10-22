@@ -17,6 +17,7 @@ extern void func_020afc78(O *o, u32 a, u32 b);
 
 #define G(id) func_020b1888(a + 0x24, id)
 
+#pragma opt_strength_reduction off
 void func_ov007_02139868(u8 *a, s32 mode, u8 *e, u8 *tbl, s32 flag)
 {
     O *o;
@@ -25,6 +26,7 @@ void func_ov007_02139868(u8 *a, s32 mode, u8 *e, u8 *tbl, s32 flag)
     O *oc;
     u32 v;
     s32 r5;
+    s32 r6b;
     s32 i;
     s32 off;
     u8 *list;
@@ -87,17 +89,18 @@ body:
     } else {
         func_020b039c(ob);
     }
-    r5 = 1;
+    r6b = 1;
     if (tbl[i * 4 + 4] == 0) {
-        r5 = 0;
+        r6b = 0;
     } else if (tbl[i * 4 + 4] == 0xff) {
-        r5 = 0;
+        r6b = 0;
     }
-    func_020afb64(oc, r5);
-    if (r5 != 0) {
+    func_020afb64(oc, r6b);
+    if (r6b != 0) {
         func_020afc78(oc, 0, tbl[i * 4 + 4]);
     }
     i++;
 cond:
     if (i < e[6]) goto body;
 }
+#pragma opt_strength_reduction reset
