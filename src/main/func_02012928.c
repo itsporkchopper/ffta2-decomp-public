@@ -53,6 +53,7 @@ char *func_02012928(double x, char *buff, Fmt f)
     s32 conv;
     s32 prec;
     const B5 *sB5;
+    const B6 *sB6;
     const B4 *sB4;
     Dec dec;
     Form form;
@@ -60,8 +61,9 @@ char *func_02012928(double x, char *buff, Fmt f)
     s32 i;
     s32 n;
     s32 bit;
-    s32 t;
+    u8 t;
     u8 *b;
+    char *bp;
     s32 ex;
     u32 c;
 
@@ -78,7 +80,8 @@ char *func_02012928(double x, char *buff, Fmt f)
 
     if (func_02016b14(x) == 0.0) {
         p = buff - 6;
-        *(B6 *)p = *(const B6 *)data_0211bcec;
+        sB6 = (const B6 *)data_0211bcec;
+        *(B6 *)p = *sB6;
         return p;
     }
 
@@ -108,17 +111,20 @@ char *func_02012928(double x, char *buff, Fmt f)
     ef.hasprec = 0;
     ef.alt = 0;
     ef.len = 0;
-    ef.conv = 'd';
     ef.width = 0;
     ef.prec = 1;
+    ef.conv = 'd';
 
+    bp = (char *)&x;
+    i = 0;
+    do {
+        char tmp = bp[i];
+        bp[i] = bp[7 - i];
+        bp[7 - i] = tmp;
+        i++;
+    } while (i < 4);
+    ex = ((u32)((((u8 *)&x)[0] << 25) | (((u8 *)&x)[1] << 17)) >> 21) & 0x7ff;
     b = (u8 *)&x;
-    for (i = 0; i < 4; i++) {
-        char tmp = b[i];
-        b[i] = b[7 - i];
-        b[7 - i] = tmp;
-    }
-    ex = (((b[0] << 25) | (b[1] << 17)) >> 21) & 0x7ff;
     p = func_020123e0(ex - 0x3ff, buff, ef);
     *--p = (conv == 'a') ? 'p' : 'P';
 
@@ -146,8 +152,8 @@ char *func_02012928(double x, char *buff, Fmt f)
     if (prec != 0 || alt != 0) {
         *--p = '.';
     }
-    *--p = '1';
-    *--p = (conv == 'a') ? 'x' : 'X';
+    p[-1] = '1';
+    *(p -= 2) = (conv == 'a') ? 'x' : 'X';
     *--p = '0';
     if (dec.sign) {
         *--p = '-';

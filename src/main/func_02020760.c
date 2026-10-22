@@ -11,8 +11,11 @@ extern void func_0201e204(void);
 
 void func_02020760(void)
 {
+    s32 a, b;
     for (;;) {
-        if (data_021277ec != data_021277e8) {
+        a = data_021277ec;
+        b = data_021277e8;
+        if (a != b) {
             func_02020288();
             data_021277ec = data_021277e8;
             if (data_021277e5 == 1) {

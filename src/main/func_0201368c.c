@@ -86,14 +86,19 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
                 long_num = (s8)long_num;
             }
             if (format.len == 4 || format.len == 6) {
-                if ((buff_ptr = func_0201262c(ll, buff + 512, format)) == 0) {
-                    goto conversion_error;
+                buff_ptr = func_0201262c(ll, buff + 512, format);
+                if (buff_ptr != 0) {
+                    goto ok_0;
                 }
+                goto conversion_error;
             } else {
-                if ((buff_ptr = func_020123e0(long_num, buff + 512, format)) == 0) {
-                    goto conversion_error;
+                buff_ptr = func_020123e0(long_num, buff + 512, format);
+                if (buff_ptr != 0) {
+                    goto ok_0;
                 }
+                goto conversion_error;
             }
+        ok_0:
             num_chars = buff + 511 - buff_ptr;
             break;
         case 'o':
@@ -120,14 +125,19 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
                 long_num = (u8)long_num;
             }
             if (format.len == 4 || format.len == 6) {
-                if ((buff_ptr = func_0201262c(ll, buff + 512, format)) == 0) {
-                    goto conversion_error;
+                buff_ptr = func_0201262c(ll, buff + 512, format);
+                if (buff_ptr != 0) {
+                    goto ok_1;
                 }
+                goto conversion_error;
             } else {
-                if ((buff_ptr = func_020123e0(long_num, buff + 512, format)) == 0) {
-                    goto conversion_error;
+                buff_ptr = func_020123e0(long_num, buff + 512, format);
+                if (buff_ptr != 0) {
+                    goto ok_1;
                 }
+                goto conversion_error;
             }
+        ok_1:
             num_chars = buff + 511 - buff_ptr;
             break;
         case 'e':

@@ -442,3 +442,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - MSL decimal struct: `{s8 sign; s8 pad; s16 exp; struct { u8 length; u8 text[32]; } sig;}`
   (0x26). Signed `n/2` as `and 0x80000000; add r1,n,r0,lsr#31; asr` comes
   from `(s32)(n + ((n & 0x80000000) >> 31)) >> 1`.
+- DISPCNT/BGxCNT init blocks: a local `volatile DC *d = (volatile DC *)0x04000000;`
+  per engine block fixed a hoisted-zero register where absolute-address
+  macro stores did not. A void function ending in a switch needs `break` in
+  every case (no early returns) to get per-case duplicated pops.
+- 16-byte table walks: `E *p = &tab.e[i]` gives `add r2,r1,r3,lsl #4`.

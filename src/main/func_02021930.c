@@ -8,15 +8,12 @@ typedef struct {
 } E;
 
 typedef struct {
-    u8 pad[0x1ec];
-    u8 b1ec;
+    u8 pad[0x1ed];
     u8 b1ed;
+    u8 pad2[4];
+    u16 lo : 8;
+    u16 flag : 1;
 } X;
-
-typedef struct {
-    u8 pad[0x1f2];
-    u16 flag : 16;
-} Y;
 
 extern struct {
     E e[32];
@@ -37,7 +34,7 @@ body:
         if (x == 0) {
             return 0;
         }
-        if (((*(u16 *)((u8 *)x + 0x1f2) >> 8) & 1) == 0) {
+        if (x->flag == 0) {
             return 1;
         }
         switch (x->b1ed) {

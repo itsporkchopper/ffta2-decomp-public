@@ -155,8 +155,8 @@ char *func_02012f28(double x, char *buff, Fmt f)
             *--p = n % 10 + '0';
             n /= 10;
         }
-        *--p = sign;
-        *--p = conv;
+        p[-1] = sign;
+        *(p -= 2) = conv;
         if (buff - p + prec > 509) {
             return 0;
         }

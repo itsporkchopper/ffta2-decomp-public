@@ -1,0 +1,35 @@
+#include "types.h"
+
+typedef struct Node {
+    u32 f0;
+    struct Node *next;
+    u8 f8;
+} Node;
+
+extern struct { Node *p0; u32 p4; } data_02127cfc;
+extern u8 data_02127cf8[];
+extern void func_020223c0(u32);
+extern Node *func_02030214(u32, u32);
+extern void func_02085864(Node *, void *);
+
+Node *func_02022f40(u8 key)
+{
+    Node *n;
+    Node *m;
+
+    n = data_02127cfc.p0;
+    if (n == 0) {
+        func_020223c0(data_02127cfc.p4);
+    } else {
+        goto c;
+    b:
+        if (key == n->f8) return 0;
+        n = n->next;
+    c:
+        if (n != 0) goto b;
+    }
+    m = func_02030214(0x18, 2);
+    m->f8 = key;
+    func_02085864(m, data_02127cf8 + 4);
+    return m;
+}

@@ -1,0 +1,61 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad0[0x1ec];
+    u8 f1ec;
+    u8 f1ed;
+    u8 pad1ee[4];
+    u16 nib : 4;
+    u16 mid : 4;
+    u16 b8 : 1;
+} Obj;
+
+typedef struct {
+    u32 id;
+    u32 f4;
+    u32 f8;
+    Obj *fc;
+    u8 pad10[8];
+    s8 f18;
+    u8 pad19[3];
+} Slot;
+
+extern Slot data_02127f28[8];
+extern void func_02036c8c(u32);
+extern void func_020304b8(u32);
+extern void func_02036c9c(void);
+extern void func_020304c8(void);
+extern s32 func_02027b58(Obj *, s32);
+
+#pragma opt_strength_reduction off
+s32 func_020235d4(u32 id, s32 v)
+{
+    s32 i;
+    Slot *s;
+
+    if (v <= 0) return 0;
+    if (v >= 11) return 0;
+    i = 0;
+    goto c;
+b:
+    s = &data_02127f28[i];
+    if (s->id == 0) return 0;
+    if (s->id == id) {
+        if (s->fc == 0) return 0;
+        func_02036c8c(2);
+        func_020304b8(4);
+        if (func_02027b58(s->fc, v) == 0) {
+            func_02036c9c();
+            func_020304c8();
+            return 0;
+        }
+        s->fc->nib = v;
+        func_02036c9c();
+        func_020304c8();
+        return 1;
+    }
+    i++;
+c:
+    if (i < 8) goto b;
+    return 0;
+}
