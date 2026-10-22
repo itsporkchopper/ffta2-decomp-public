@@ -2,7 +2,7 @@
 
 void func_0201b4d0(u32 **p)
 {
-    if (p[0] == 0) {
+    if (((void *volatile *)p)[0] == 0) {
         return;
     }
     *p[0] = 0;

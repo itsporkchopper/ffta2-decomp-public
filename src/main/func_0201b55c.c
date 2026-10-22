@@ -10,7 +10,7 @@ typedef struct {
 
 void func_0201b55c(V **p, u32 a, u32 b)
 {
-    if (p[0] == 0) {
+    if (((void *volatile *)p)[0] == 0) {
         return;
     }
     p[0]->f34 = 2;

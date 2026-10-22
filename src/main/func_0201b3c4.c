@@ -13,7 +13,7 @@ typedef struct {
 } E;
 
 extern E data_02124224[];
-extern Blk *func_0201c5dc(u32 a, u32 size, void *fn, u32 z);
+extern Blk *func_0201c5dc(u32 a, u32 size, void *fn, u32 z, u32 y);
 extern u32 func_0201c498(void *p, u32 size);
 extern void func_0201a6fc(void *list, void *node);
 extern void func_0201bb44(void);
@@ -22,7 +22,7 @@ u32 func_0201b3c4(u32 idx, u32 heap, u32 size)
 {
     Blk *b;
     u32 r;
-    b = func_0201c5dc(heap, size + 0x14, (void *)func_0201bb44, 0);
+    b = func_0201c5dc(heap, size + 0x14, (void *)func_0201bb44, 0, 0);
     if (b == 0) {
         return 0;
     }

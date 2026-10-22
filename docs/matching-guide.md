@@ -404,3 +404,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   (was func_02019f48). A u64-returning extern of a div helper reads both.
   MSL-style printf: va_arg is `*(s32 *)((ap += 4) - 4)` on `char *ap`;
   `opt_common_subs off` stops the loop-top `*fmt` reload being CSE'd.
+- To stop mwcc folding `sym+0x44` into its own pool entry, take the base as
+  `G *g = (G *)(u32)&data_X;` (integer cast) and use `g->field`.
+- Hardware bitfield registers: one LSB-first bitfield struct type per
+  access width/offset reproduces repeated `lsl/lsr` field reads.

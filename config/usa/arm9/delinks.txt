@@ -2211,3 +2211,27 @@ src/main/func_0201a864.c:
 src/main/func_0201a87c.c:
     complete
     .text       start:0x0201a87c end:0x0201a890
+
+src/main/func_0201a890.c:
+    complete
+    .text       start:0x0201a890 end:0x0201a8f8
+
+src/main/func_0201a8f8.c:
+    complete
+    .text       start:0x0201a8f8 end:0x0201a920
+
+src/main/func_0201a99c.c:
+    complete
+    .text       start:0x0201a99c end:0x0201a9b4
+
+src/main/func_0201a9b4.c:
+    complete
+    .text       start:0x0201a9b4 end:0x0201a9cc
+
+src/main/func_0201a9cc.c:
+    complete
+    .text       start:0x0201a9cc end:0x0201a9f8
+
+src/main/func_0201a9f8.c:
+    complete
+    .text       start:0x0201a9f8 end:0x0201aa20

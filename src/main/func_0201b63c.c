@@ -1,0 +1,81 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad0[4];
+    u8 *f4;
+    u8 pad8[0x14];
+    u8 f1c[0x10];
+    u8 f2c;
+    u8 f2d;
+    u8 f2e;
+    u8 f2f;
+    u32 f30;
+    u8 pad34[8];
+    u8 f3c;
+    u8 f3d;
+    s16 f3e;
+    u8 f40;
+    u8 f41;
+} Ch;
+
+extern u8 data_02123dd8[];
+extern const s16 data_021189e8[];
+extern u32 func_0200a5ec(void);
+extern Ch *func_0201a864(void *list, Ch *prev);
+extern u32 func_0200a310(u32 a);
+extern void func_0201bac0(Ch *c);
+extern void func_0201d5ec(void *p);
+extern s32 func_0201d5b8(void *p);
+extern void func_02009acc(u32 a, s32 b);
+extern u32 func_0201d604(void *p);
+extern void func_0201ba20(Ch *c);
+extern void func_02009aac(u32 a);
+
+void func_0201b63c(void)
+{
+    u32 mask;
+    Ch *c;
+    Ch *next;
+    s32 v;
+    s32 lim = -0x8000;
+
+    mask = func_0200a5ec();
+    c = func_0201a864(data_02123dd8, 0);
+    if (c == 0) {
+        return;
+    }
+    do {
+        next = func_0201a864(data_02123dd8, c);
+        if (c->f2d == 0) {
+            if (func_0200a310(c->f30) != 0) {
+                c->f2d = 1;
+            }
+        }
+        if (c->f2d != 0 && !(mask & (1 << c->f3c))) {
+            func_0201bac0(c);
+        } else {
+            func_0201d5ec(c->f1c);
+            v = data_021189e8[c->f4[0x20]] + (data_021189e8[c->f40] + data_021189e8[c->f41]);
+            v += data_021189e8[func_0201d5b8(c->f1c) >> 8];
+            if (v < lim) {
+                v = lim;
+            } else if (v > 0x7fff) {
+                v = 0x7fff;
+            }
+            if (v != c->f3e) {
+                func_02009acc(c->f3c, v);
+                c->f3e = v;
+            }
+            if (c->f2c == 2) {
+                if (func_0201d604(c->f1c) != 0) {
+                    func_0201ba20(c);
+                }
+            }
+            if (c->f2f != 0) {
+                func_02009aac(c->f3c);
+                c->f2f = 0;
+            }
+        }
+        c = next;
+    } while (next != 0);
+}

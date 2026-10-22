@@ -9,8 +9,8 @@ double func_02016930(double x)
     s32 i0, j0;
     u32 i1, j;
 
-    i0 = *(volatile s32 *)(1 + (s32 *)&x);
-    i1 = *(volatile u32 *)&x;
+    i0 = *(1 + (s32 *)&x);
+    i1 = *(s32 *)&x;
     j0 = ((i0 >> 20) & 0x7ff) - 0x3ff;
     if (j0 < 20) {
         if (j0 < 0) {
@@ -43,6 +43,7 @@ double func_02016930(double x)
         return x;
     } else {
         i = 0xffffffff >> (j0 - 20);
+        j = i1;
         if ((i1 & i) == 0) {
             return x;
         }
@@ -51,7 +52,6 @@ double func_02016930(double x)
                 if (j0 == 20) {
                     i0 += 1;
                 } else {
-                    j = i1;
                     i1 += 1 << (52 - j0);
                     if (i1 < j) {
                         i0 += 1;
