@@ -1,0 +1,23 @@
+#include "types.h"
+
+extern struct {
+    u8 pad[0x14];
+    u32 w14;
+    u8 b18;
+    u8 b19;
+} data_02128014;
+extern struct {
+    u8 pad[0x80];
+    u32 w80;
+} data_0211bedc;
+extern s32 func_02025b48(u32, u32, u32);
+extern u32 func_02027b10(u32, u32);
+
+u32 func_02025f68(u32 x)
+{
+    if (func_02025b48(data_0211bedc.w80, data_02128014.w14, x) == 0) {
+        return 0;
+    }
+    data_02128014.b19 = x;
+    return func_02027b10(data_02128014.w14, x);
+}

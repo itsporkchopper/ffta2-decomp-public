@@ -1,0 +1,120 @@
+#include "types.h"
+
+extern void func_ov000_01fff130(void *out, void *in, s32 s);
+extern s32 func_ov000_01ffeff4(void *in, s32 s);
+extern void func_ov000_01ffe94c(void *a, void *b);
+extern void func_ov000_01ffe028(void *a, void *b, s32 c);
+extern void func_ov000_01ffe66c(void *a, void *b, void *c);
+extern void func_ov000_01ffe7a4(void *a, void *b, void *c);
+extern void func_ov000_01ffe4d8(void *a);
+extern s32 func_ov000_01ffe3bc(s32 a);
+extern void func_ov000_01ffd224(void *a);
+extern void func_ov000_01ffd29c(void *a, void *b);
+extern void func_ov000_01ffe444(void *a, s32 b);
+extern void func_020021a8(void *a, void *b, void *c);
+extern void func_02002018(void *a, void *b, s32 c, s32 d, s32 e);
+extern void func_0202c0e8(void *o);
+
+typedef struct { u32 w[4]; } V16;
+typedef struct { u32 w[16]; } M64;
+
+typedef struct {
+    u8 pad0[0x251]; u8 f251;
+    u8 pad1[0x264 - 0x252];
+    u8 f264_a : 2; u8 f264_b : 2; u8 f264_c : 2; u8 f264_d : 2;
+    u8 f265_a : 5; u8 f265_f : 1;
+} Q;
+
+typedef struct { u8 pad[0x1f2]; u16 f1f2_a : 11; u16 f1f2_f : 1; } G;
+extern G *data_021289dc;
+
+typedef struct {
+    M64 b4;
+    M64 b44;
+    V16 v84;
+    V16 v94;
+    V16 va4;
+    s32 vb4[4];
+    V16 vc4;
+    V16 vd4;
+} W;
+
+void func_0202c714(u8 *o, s32 a)
+{
+    W w;
+    Q *q;
+    s32 r5;
+    s32 r6;
+    s32 r7;
+    s32 s;
+    q = *(Q **)(o + 0xec);
+    s = a >> 12;
+    func_ov000_01fff130(&w.vc4, (u8 *)q + 0xa4, s);
+    r6 = func_ov000_01ffeff4((u8 *)q + 0x27c, s);
+    r7 = func_ov000_01ffeff4((u8 *)q + 0x28c, s);
+    func_ov000_01fff130(&w.v94, (u8 *)q + 0x29c, s);
+    func_ov000_01fff130(&w.vd4, (u8 *)q + 0x2d0, s);
+    if (data_021289dc->f1f2_f) {
+        func_ov000_01ffe94c(&w.vc4, (u8 *)data_021289dc + 0x1a4);
+    }
+    func_ov000_01fff130(&w.va4, (u8 *)q + 0x304, s);
+    r5 = func_ov000_01ffeff4((u8 *)q + 0x60, s);
+    func_ov000_01ffe028(&w.vd4, &w.b44, q->f251);
+    func_02002018(&w.b44, &w.b44, w.va4.w[0], w.va4.w[1], w.va4.w[2]);
+    if (q->f264_d != 1 && q->f264_d != 2 && q->f264_d == 3) {
+        func_ov000_01ffe66c(&w.b4, o + 0x11c, o + 0x12c);
+        func_020021a8(&w.b44, &w.b4, &w.b44);
+    }
+    w.vb4[0] = 0;
+    w.vb4[1] = func_ov000_01ffe3bc(w.v94.w[1]) - (w.v94.w[1] << 11);
+    w.vb4[2] = func_ov000_01ffe3bc(w.v94.w[0]) - (w.v94.w[0] << 11);
+    func_ov000_01ffe028(w.vb4, &w.b4, q->f251);
+    func_020021a8(&w.b4, &w.b44, &w.b44);
+    func_ov000_01ffd224(&w.b44);
+    switch (q->f264_c) {
+    case 0:
+        r7 = func_ov000_01ffe3bc(r7);
+        break;
+    case 1:
+    case 2:
+    case 3:
+        break;
+    }
+    w.vb4[0] = r6 + r7;
+    w.vb4[1] = 0;
+    w.vb4[2] = 0;
+    func_ov000_01ffd29c(w.vb4, o + 0x6c);
+    func_ov000_01fff130(&w.v84, (u8 *)q + 0x70, s);
+    func_ov000_01ffe94c(o + 0x6c, &w.v84);
+    switch (q->f264_b) {
+    case 0:
+        func_ov000_01ffe028(&w.vc4, &w.b44, q->f251);
+        break;
+    case 1:
+        func_ov000_01ffe028(&w.vc4, &w.b4, q->f251);
+        func_020021a8(&w.b4, &w.b44, &w.b44);
+        break;
+    case 2:
+        func_ov000_01ffe4d8(o + 0x11c);
+        func_ov000_01ffe7a4(&w.b4, o + 0x11c, o + 0x12c);
+        func_ov000_01ffe028(&w.vc4, &w.b44, (*(Q **)(o + 0xec))->f251);
+        func_020021a8(&w.b44, &w.b4, &w.b44);
+        break;
+    }
+    *(M64 *)(o + 0x2c) = w.b44;
+    func_0202c0e8(o);
+    func_ov000_01ffd224(o + 0x2c);
+    if (q->f265_f) {
+        w.vb4[0] = 0x1000;
+        w.vb4[1] = 0;
+        w.vb4[2] = 0;
+        func_ov000_01ffd29c(w.vb4, o + 0x7c);
+        func_ov000_01ffe4d8(o + 0x7c);
+        func_ov000_01ffe444(o + 0x7c, r5);
+    } else {
+        w.vb4[0] = r5;
+        w.vb4[1] = 0;
+        w.vb4[2] = 0;
+        func_ov000_01ffd29c(w.vb4, o + 0x7c);
+    }
+}

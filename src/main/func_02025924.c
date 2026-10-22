@@ -1,0 +1,89 @@
+#include "types.h"
+
+typedef struct N {
+    u32 w0;
+    u32 w4;
+    u32 w8;
+    u32 w0c;
+    u32 w10;
+    u8 b14;
+    u8 b15;
+    u8 lo16 : 4;
+    u8 hi16 : 4;
+    u8 b17;
+    struct N *next;
+    struct N *prev;
+    u8 b20;
+    u8 pad21[3];
+    u32 w24;
+} N;
+
+typedef struct {
+    N t[16];
+    N *first;
+    N *last;
+    N *free;
+    u32 cnt;
+    u8 b290;
+} G;
+
+typedef struct {
+    u8 pad[0xe4];
+    u8 be4;
+} D;
+
+extern G data_02128068;
+extern D data_02127f28;
+extern s32 func_0204a204(u32);
+extern u32 func_02049ff4(u32);
+extern s32 func_020836a4(void);
+extern s32 func_02023fac(N *);
+extern void func_02025448(N *);
+extern void func_020254d4(N *);
+extern u32 func_02025874(N *);
+
+void func_02025924(void)
+{
+    N *n;
+    N *next;
+
+    n = data_02128068.first;
+    goto cond;
+body:
+    {
+        next = n->next;
+        switch (n->lo16) {
+        case 1:
+            if (data_02127f28.be4 == 0 && data_02128068.b290 == 0) {
+                func_02025448(n);
+            }
+            break;
+        case 2:
+            if (func_0204a204(n->w0c) != 0) {
+                n->w10 = func_02049ff4(n->w0c);
+                if (n->w10 == 0xc60) {
+                    n->b20 = 1;
+                }
+                n->lo16 = 3;
+            }
+            break;
+        case 3:
+            func_020254d4(n);
+            break;
+        case 4:
+            func_02025874(n);
+            break;
+        case 8:
+            if (func_020836a4() != 0) {
+                if (func_02023fac(n) != 0) {
+                    n->lo16 = 5;
+                    data_02128068.b290 = 0;
+                }
+            }
+            break;
+        }
+        n = next;
+    }
+cond:
+    if (n != 0) goto body;
+}

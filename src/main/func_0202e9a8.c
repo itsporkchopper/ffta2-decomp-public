@@ -1,0 +1,163 @@
+#include "types.h"
+
+typedef struct { s32 a, b; } P;
+typedef struct { s32 x, y, z, w; } V16;
+typedef struct { s32 x, y, z; } V12;
+
+typedef struct N { u8 pad[0x18]; struct N *next; } N;
+
+typedef struct {
+    u8 pad0[0x10];
+    u32 f10;
+    u8 pad14[0x1c - 0x14];
+    s32 f1c;
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    u8 pad2c[0x104 - 0x2c - 0xc0 + 0xc0 - 0xd8];
+} Dummy;
+
+typedef struct {
+    u8 pad0[0x10];
+    u8 pad10[0x10];
+    u8 pad20[0x223 - 0x20];
+    u8 k223;
+    u8 pad224[0x226 - 0x224];
+    u16 f226;
+} R2;
+
+typedef struct {
+    u8 pad0[0x10];
+    u32 f10;
+    u8 pad14[0x1c - 0x14];
+    s32 f1c;
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    u8 pad2c[0xec - 0x2c];
+    R2 *fec;
+    u32 pad_f0;
+    u32 ff4;
+    N *ff8;
+    u8 padfc[0x104 - 0xfc];
+    u8 *f104;
+    u8 pad108;
+    u8 f109;
+    u8 pad10a[0x10c - 0x10a];
+    V16 f10c;
+    P f11c;
+    s32 f124;
+    u8 pad128[0x12c - 0x128];
+    s32 f12c, f130, f134;
+} O;
+
+extern void func_02031860(N *, void *, s32);
+extern V16 func_ov000_01fff130(void *, s32);
+extern u32 func_0202ec9c(void *);
+extern void *func_020290b4(u32);
+extern void func_ov000_01ffd224(void *);
+extern void func_ov000_01ffd29c(void *, void *);
+extern void func_ov000_01ffe980(void *, void *);
+extern float func_0201955c(s32);
+extern s32 func_ov000_01ffed38(void *, s32);
+extern void func_0202ed64(void *, s32, s32);
+
+typedef struct { u8 pad[0x264]; u8 a0 : 2; u8 a2 : 2; u8 a4 : 2; u8 a6 : 2; } Rb;
+
+static inline u32 nz(O *o)
+{
+    switch ((u32)o->ff8) {
+    default: return 1;
+    case 0: return 0;
+    }
+}
+
+u32 func_0202e9a8(O *o, s32 t)
+{
+    N *n;
+    N *nx;
+    V16 va;
+    V16 d;
+    s32 i, cnt, base;
+    u32 x;
+    u8 k;
+
+    if (o->fec == 0) return 0;
+    n = o->ff8;
+    if (n == 0) goto after;
+    goto cond;
+body:
+    nx = n->next;
+    func_02031860(n, o, t);
+    n = nx;
+cond:
+    if (n != 0) goto body;
+after:
+    if (o->f109 != 0) return nz(o);
+    if (o->f1c != 0 && o->f20 >= (o->f1c << 12)) return nz(o);
+    o->f20 += t;
+    if (o->f20 & 0x80000000) {
+        o->f20 = t;
+        o->f28 = 0;
+    }
+    t = o->f20 >> 12;
+    o->f24 = t;
+    if (((Rb *)o->fec)->a6 == 3 || ((Rb *)o->fec)->a2 == 2) {
+        va = func_ov000_01fff130((u8 *)o->fec + 0x70, o->f24);
+        k = o->fec->k223;
+        switch (k) {
+        case 2:
+        case 5:
+            x = o->fec->f226;
+            goto chk;
+        case 7:
+            x = func_0202ec9c(o);
+        chk:
+            if (x != 0) {
+                void *m = func_020290b4(o->f10);
+                if (m != 0) {
+                    func_ov000_01ffd224(m);
+                    func_ov000_01ffd29c(&va, &va);
+                }
+            }
+            break;
+        default:
+            break;
+        }
+        if (o->f24 != 0) {
+            *(s64 *)&d = *(s64 *)&va;
+            func_ov000_01ffe980(&d, &o->f10c);
+            if (0.0f != func_0201955c(d.x) || 0.0f != func_0201955c(d.y) || 0.0f != func_0201955c(d.z)) {
+                *(s64 *)&o->f11c = *(s64 *)&d;
+                *(s64 *)&o->f10c = *(s64 *)&va;
+            }
+        } else {
+            if (o->f104 == 0) {
+                o->f11c.a = 0;
+                o->f11c.b = 0;
+            } else {
+                *(s64 *)&d = *(s64 *)(o->f104 + 0x50);
+                func_ov000_01ffe980(&d, o->f104 + 0x60);
+                *(s64 *)&o->f11c = *(s64 *)&d;
+            }
+            o->f10c = va;
+            o->f12c = 0;
+            o->f130 = 0x1000;
+            o->f134 = 0;
+        }
+    }
+    if (o->f104 != 0) return nz(o);
+    base = o->f20;
+    if (func_ov000_01ffed38((u8 *)o->fec + 0x10, t) > (base - o->f28) >> 12) return 1;
+    o->f28 = base;
+    cnt = func_ov000_01ffed38(o->fec, t);
+    i = 0;
+    t = 0;
+    goto c2;
+b2:
+    func_0202ed64(o, o->f20, t);
+    i++;
+c2:
+    if (i < cnt) goto b2;
+    return 1;
+}

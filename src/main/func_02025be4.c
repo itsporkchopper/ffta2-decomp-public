@@ -1,0 +1,39 @@
+#include "types.h"
+
+extern struct {
+    u8 pad[0x14];
+    u32 w14;
+    u8 b18;
+    u8 b19;
+} data_02128014;
+extern struct {
+    u8 pad[0x80];
+    u32 w80;
+} data_0211bedc;
+extern u8 data_02128050[];
+extern u32 func_02025b00(u32);
+extern u32 func_020241e0(u32, u16, u32);
+extern void func_02009594(void *, u32, u32);
+
+u32 func_02025be4(u32 kind, u16 a1, u32 a2)
+{
+    if (data_02128014.w14 != 0) {
+        return 0;
+    }
+    switch (kind) {
+    case 0:
+        data_0211bedc.w80 = 0;
+        return func_02025b00(a1);
+    case 1:
+    case 3:
+        data_02128014.w14 = func_020241e0(kind, a1, a2);
+        break;
+    default:
+        return 0;
+    }
+    data_02128014.b18 = 0;
+    data_0211bedc.w80 = kind;
+    data_02128014.b19 = 0;
+    func_02009594(data_02128050, 0, 0x18);
+    return 1;
+}

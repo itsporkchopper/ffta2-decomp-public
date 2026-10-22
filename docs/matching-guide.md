@@ -466,3 +466,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `opt_propagation off` + `opt_common_subs off` + `opt_lifetimes off`
   together matched a 0x4d8 function (stops `x-0x10-0x14` folding to `-0x24`,
   reloads globals, per-variable registers).
+- Dispatcher thunks (`mov r2,r0; ldr r0,[r2,#0xe0]; ...; bx ip`) are
+  `return f(self->p + A, self, (u8 *)self + B, msg)`. A final
+  `return f() != 0` with the wrong cmov order: write
+  `if (f() == 0) return 0; return 1;`. A u16 param read back as a byte
+  (`strh r0,[sp]; ldrb`) needs `u16 t = a; *(u8 *)&t`.

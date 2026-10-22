@@ -1,0 +1,37 @@
+#include "types.h"
+#pragma opt_strength_reduction off
+
+typedef struct {
+    u32 w0;
+    u8 b4;
+    u8 b5;
+    u8 b6;
+    u8 b7;
+} E;
+
+extern E data_02128030[4];
+extern s32 func_02027de8(u32);
+extern s32 func_02027cec(u32, u32);
+extern u32 func_020263d8(u32);
+
+u32 func_02026360(u32 a)
+{
+    s32 i;
+    E *e;
+
+    i = 0;
+    goto cond;
+body:
+    e = &data_02128030[i];
+    if (e->b6 == a) {
+        if (func_02027de8(e->w0) == 5) {
+            func_020263d8(a);
+            return 1;
+        }
+        return func_02027cec(e->w0, e->b7) == 0;
+    }
+    i++;
+cond:
+    if (i < 4) goto body;
+    return 0;
+}

@@ -1,0 +1,31 @@
+#include "types.h"
+
+extern struct {
+    u8 pad[0x14];
+    u32 w14;
+    u8 b18;
+    u8 b19;
+} data_02128014;
+extern s32 func_02027de8(u32);
+extern s32 func_02027cec(u32);
+extern void func_02026024(void);
+
+u32 func_02025fb4(void)
+{
+    if (data_02128014.w14 == 0) {
+        return 0;
+    }
+    if (data_02128014.b18 == 1) {
+        return 1;
+    }
+    if (func_02027de8(data_02128014.w14) == 5) {
+        func_02026024();
+        return 1;
+    }
+    if (data_02128014.b19 != 0) {
+        if (func_02027cec(data_02128014.w14) == 0) {
+            return 1;
+        }
+    }
+    return 0;
+}

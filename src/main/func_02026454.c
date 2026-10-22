@@ -1,0 +1,47 @@
+#include "types.h"
+
+extern struct {
+    u8 b0;
+    u8 b1;
+} data_0212f044;
+extern struct {
+    u8 pad[0x34];
+    u8 b34;
+} data_02128308;
+extern u32 data_02128300;
+extern void func_02026ee0(void);
+extern void func_02030158(void);
+extern void func_02024118(void);
+extern void func_02021490(void);
+extern void func_02023260(void);
+extern void func_ov000_01ffe318(u32);
+extern void func_02028040(void);
+extern void func_02026ea0(u32);
+extern void func_020d6c9c(u32);
+extern void func_020304c8(void);
+extern void func_02036c9c(void);
+
+void func_02026454(void)
+{
+    vu16 *d;
+
+    func_02026ee0();
+    func_02030158();
+    func_02024118();
+    func_02021490();
+    func_02023260();
+    func_ov000_01ffe318(0x11b9);
+    data_0212f044.b0 = 0;
+    data_0212f044.b1 = 0;
+    func_02028040();
+    data_02128308.b34 = 0x1f;
+    func_02026ea0(0);
+    func_020d6c9c(0x1000);
+    data_02128300 = 0;
+    d = (vu16 *)0x4000060;
+    *d = (*d & ~0x3000) | 4;
+    *(vu16 *)0x4000340 = 0;
+    *d = (*d & ~0x3000) | 8;
+    func_020304c8();
+    func_02036c9c();
+}

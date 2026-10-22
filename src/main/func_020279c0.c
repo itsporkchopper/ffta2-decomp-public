@@ -1,0 +1,42 @@
+#include "types.h"
+
+typedef struct B { u8 type; u8 pad[0x1d3]; struct B *next; struct B *prev; u8 pad2[0x38]; u32 f214; } B;
+extern B *data_021289f0[4];
+extern void *data_021289dc;
+extern void *data_02128b60;
+extern void *data_02128f30;
+extern void *data_02128b80;
+extern B *func_02030338(u32 size, u32 z);
+extern void func_02009650(void *src, void *dst, u32 n);
+extern void func_02029040(void);
+extern void func_02038d80(void);
+extern void func_0202f654(void);
+
+B *func_020279c0(B *a)
+{
+    B *n;
+    B *h;
+    u8 t;
+    if (a == 0) return 0;
+    n = func_02030338(0x22c, 0);
+    func_02009650(a, n, 0x22c);
+    t = a->type;
+    h = data_021289f0[t];
+    if (h != 0) {
+        h->prev = n;
+    } else {
+        h = 0;
+    }
+    n->next = h;
+    n->prev = 0;
+    data_021289f0[t] = n;
+    data_021289dc = n;
+    data_02128b60 = (u8 *)n + 0x38;
+    func_02029040();
+    data_02128f30 = (u8 *)n + 0x40;
+    func_02038d80();
+    data_02128b80 = (u8 *)n + 0x88;
+    func_0202f654();
+    n->f214 = 0;
+    return n;
+}

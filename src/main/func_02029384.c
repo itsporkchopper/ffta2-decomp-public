@@ -1,0 +1,36 @@
+#include "types.h"
+
+extern void func_02030454(void *p);
+
+typedef struct Node {
+    u8 pad0[0xe4];
+    struct Node *prev;
+    struct Node *next;
+    u8 pad1[8];
+    u8 h;
+} Node;
+typedef struct { Node *first; Node *last; } G;
+typedef struct { u8 pad[0x1fc]; u32 v; } H;
+extern G *data_02128b60;
+extern H *data_021289dc;
+
+void func_02029384(u16 a)
+{
+    u16 t = a;
+    u8 b = *(u8 *)&t;
+    Node *n = data_02128b60->first;
+    Node *next;
+    goto cond;
+body:
+    next = n->next;
+    if (n->h != data_021289dc->v && n->h != b) {
+        if (n->prev != 0) n->prev->next = next;
+        else data_02128b60->first = next;
+        if (next != 0) next->prev = n->prev;
+        else data_02128b60->last = n->prev;
+        func_02030454(n);
+    }
+    n = next;
+cond:
+    if (n != 0) goto body;
+}
