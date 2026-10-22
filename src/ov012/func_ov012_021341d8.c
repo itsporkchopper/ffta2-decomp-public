@@ -1,0 +1,49 @@
+#include "types.h"
+
+typedef struct { u8 pad[0x80]; s32 b0 : 1; s32 b1 : 1; s32 b2 : 1; s32 b3 : 1; s32 b4 : 1; } O;
+typedef struct { u16 a[8]; } T;
+
+extern T data_ov012_021374c4;
+extern u8 *func_020b1084(u8 *, u32, u32, u8 *);
+extern void func_020b278c(O *, s32, s32, s32, s32);
+extern void func_020b2574(O *, T *);
+extern void func_020b25c8(O *);
+extern void func_020b2658(O *);
+extern void func_020b1fdc(O *);
+extern s32 func_020b27f8(O *, s32);
+
+s32 func_ov012_021341d8(O *self, u32 *msg) {
+    switch (msg[0]) {
+    case 1: {
+        u8 *x;
+        T t;
+        u32 id;
+        *((u8 *)self + 0x84) = msg[1];
+        id = msg[2];
+        x = self ? func_020b1084((u8 *)self + 0x24, id, 0, (u8 *)self) : 0;
+        *(u32 *)((u8 *)self + 0x80) = 0;
+        func_020b278c(self, *(s16 *)(x + 4), *(s16 *)(x + 6), *(u16 *)(x + 8), *(u16 *)(x + 0xa));
+        t = data_ov012_021374c4;
+        func_020b2574(self, &t);
+        func_020b25c8(self);
+        if (self != 0) *(u32 *)((u8 *)self + 0x70) = 0x55f0;
+        break;
+    }
+    case 5:
+        self->b0 = 1;
+        break;
+    case 8:
+        if (self->b1) {
+            func_020b2658(self);
+            self->b1 = 0;
+        }
+        break;
+    case 6:
+        self->b3 = 1;
+        if (self->b4) func_020b1fdc(self);
+        break;
+    default:
+        return func_020b27f8(self, 0);
+    }
+    return 0;
+}

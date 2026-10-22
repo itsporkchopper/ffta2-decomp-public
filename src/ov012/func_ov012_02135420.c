@@ -1,0 +1,52 @@
+#include "types.h"
+
+typedef struct { u16 h[4]; } Ent;
+typedef struct {
+    u8 n;
+    u8 pad[3];
+    Ent e[2];
+    u8 pad2[0x14 - 4 - 16];
+} Row;
+typedef struct { u16 h[10]; } H;
+typedef struct O {
+    u8 pad0[0x24];
+    u8 sub[0x85 - 0x24];
+    u8 b85;
+    u8 pad1[2];
+    s32 w88;
+    u32 w8c;
+    s32 f0 : 1;
+    s32 fpad : 31;
+} O;
+
+extern H data_ov012_0213746e[];
+extern Row data_ov012_0213746c[];
+extern u8 *func_020b1888(void *, u32);
+extern void func_020afb64(u8 *, u32);
+
+#pragma opt_strength_reduction off
+void func_ov012_02135420(O *o)
+{
+    s32 i;
+    func_020afb64(func_020b1888(o->sub, 0), 0);
+    i = 0;
+    goto cond;
+body:
+    {
+        u16 *p;
+        u8 *c;
+        func_020afb64(func_020b1888(o->sub, data_ov012_0213746e[i].h[0]), 0);
+        if (o->b85 < data_ov012_0213746c[i].n) {
+            p = data_ov012_0213746c[i].e[o->b85].h;
+        } else {
+            p = ((Row *)((u8 *)data_ov012_0213746c + i * 0x14))->e[data_ov012_0213746c[i].n - 1].h;
+        }
+        if (o->w8c & (1 << i)) p += 2;
+        c = func_020b1888(o->sub, (!o->f0 && i == o->w88) ? p[1] : p[0]);
+        *(u32 *)(c + 8) |= 0x400000;
+        i++;
+    }
+cond:
+    if (i < 2) goto body;
+}
+#pragma opt_strength_reduction reset

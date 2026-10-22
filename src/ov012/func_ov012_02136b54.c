@@ -1,0 +1,124 @@
+#include "types.h"
+
+typedef struct { u8 pad[0x94]; s16 h94; s16 h96; } D;
+typedef struct {
+    u8 pad[0x87];
+    u8 f87;
+    u8 f88;
+    u8 pad2[0x98 - 0x89];
+    u32 f98;
+    D *f9c;
+    u8 pad3[0xa4 - 0xa0];
+    s32 fa4;
+    s32 fa8;
+    s32 fac;
+    s32 fb0;
+} A;
+typedef struct {
+    u8 pad[0x84];
+    u8 f84;
+    u8 pad2[3];
+    u8 f88;
+    u8 pad3[0x98 - 0x89];
+    u8 f98[0x1e4 - 0x98];
+    A *a;
+    u32 pad4;
+    void *p1ec;
+    void *p1f0;
+    void *p1f4;
+} O;
+
+extern u32 func_0201ead8(void);
+extern u32 func_020ca450(void);
+extern s32 func_020ca3f8(u8 *, u8 *);
+extern s32 func_020ca7b4(void *, u32, u32, u32);
+extern s32 func_020ca90c(void *, u32, u32);
+extern void func_020ca4bc(void);
+extern void func_020b2844(A *, u32, s32);
+extern void func_ov012_0213669c(O *, u32, u32);
+extern void func_ov012_021365d4(O *, u32);
+extern void func_ov012_02135db8(void *, s32);
+extern void func_ov012_021366c0(O *, u32, s32);
+extern void func_ov012_02134760(void *);
+extern void func_ov012_02135050(void *);
+extern void func_ov012_02135588(void *);
+
+void func_ov012_02136b54(O *o)
+{
+    A *a = o->a;
+    u32 keys;
+    s32 r8;
+    u8 x, y;
+    s32 r4, r0;
+
+    if (o->f84 != 2) return;
+    keys = func_0201ead8();
+    if (func_020ca450() & 4) {
+        if (func_020ca3f8(&x, &y) != 0) {
+            r4 = func_020ca7b4(o->f98, x, y, 4);
+            r0 = func_020ca90c(o->f98, x, y);
+            if (r4 != -1 && r0 == 0) {
+                switch (r4) {
+                case 0:
+                case 1:
+                case 2:
+                    func_ov012_0213669c(o, 0x10000005, r4);
+                    return;
+                case 4:
+                    func_ov012_021365d4(o, 0x10000000);
+                    func_020ca4bc();
+                    return;
+                case 3:
+                    func_ov012_021365d4(o, 0x0fffffff);
+                    return;
+                default:
+                    func_ov012_02135db8(o->p1f4, r4 - 5);
+                    return;
+                }
+            }
+            if (a != 0) {
+                s32 in;
+                r4 = a->fa4;
+                if (x < r4 || x > a->fac) in = 0;
+                else if (y < a->fa8 || y > a->fb0) in = 0;
+                else in = 1;
+                if (in != 0) {
+                    D *d = a->f9c;
+                    r8 = (y - a->fa8) / d->h96;
+                    r4 = (x - r4) / d->h94;
+                    if (r8 > a->f87 - 1) r8 = a->f87 - 1;
+                    a->f98 |= 4;
+                    if (r4 > a->f88 - 1) r4 = a->f88 - 1;
+                    func_020b2844(a, 0x8000, r8 * a->f88 + r4);
+                    func_020b2844(a, 0x8001, r8 * a->f88 + r4);
+                    func_ov012_021366c0(o, 0, r8 | (r4 << 16));
+                    return;
+                }
+            }
+        }
+    }
+    if (keys & 0x400) {
+        func_ov012_021365d4(o, 0x10000000);
+    } else if (keys & 2) {
+        func_ov012_021365d4(o, 0x0fffffff);
+    } else if (keys & 0x200) {
+        func_ov012_021365d4(o, 0x10000001);
+    } else if (keys & 0x100) {
+        func_ov012_021365d4(o, 0x10000002);
+    } else {
+        switch (o->f88) {
+        case 0:
+            func_ov012_02134760(o->a);
+            break;
+        case 1:
+            func_ov012_02135050(o->p1ec);
+            break;
+        case 2:
+            func_ov012_02135588(o->p1f0);
+            break;
+        case 3:
+            func_ov012_02135db8(o->p1f4, -1);
+            break;
+        }
+    }
+}

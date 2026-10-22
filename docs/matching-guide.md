@@ -277,3 +277,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   (first-declared gets the highest address) gave an exact stack layout.
 - An inlined bool helper with `movne #1; moveq #0`:
   `static inline s32 f(v, m) { switch (v & m) { default: return 1; case 0: return 0; } }`.
+- `if (v != 4 && v != 6 && v != 5) goto go; return 1; go:` reproduces
+  `cmp 4; cmpne 6; cmpne 5` where `||` or a switch merges 4..6 into a range
+  test. A sparse switch with explicit empty cases gives a binary-search
+  compare chain (`cmp 7; bgt; bge`); one more dense case flips it to a
+  jump table.

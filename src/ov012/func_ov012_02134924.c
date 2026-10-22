@@ -99,6 +99,11 @@ extern void func_020b2800(u32, s32 *);
 extern s32 func_020b27f8(O *, u32);
 extern void func_ov012_0213456c(void);
 
+static inline P *func_sel(O *o, u32 x) {
+    if (o == 0) return 0;
+    return func_020b1084(o->sub, x, 0xb, o);
+}
+
 s32 func_ov012_02134924(O *o, M *m)
 {
     A *a;
@@ -119,7 +124,7 @@ s32 func_ov012_02134924(O *o, M *m)
         o->w90 = -1;
         o->wa0 = a->w10;
         if (o != 0) func_020b18dc(o->sub, 2);
-        p = o ? func_020b1084(o->sub, a->wc, 0xb, o) : 0;
+        p = func_sel(o, a->wc);
         func_020b278c(o, p->h4, p->h6, p->h8, p->ha);
         o->child = (C *)((u32 *)func_020b1888(o->sub, 0))[5];
         func_020b3790(o->child, func_ov012_0213456c);
@@ -171,9 +176,8 @@ s32 func_ov012_02134924(O *o, M *m)
             s32 v = m->w8;
             q = v / dv;
             r = v % dv;
-            r = q | (r << 16);
+            buf[1] = q | (r << 16);
             buf[0] = 0x12;
-            buf[1] = r;
             func_020b2800(o->wa0, buf);
             break;
         }

@@ -1,0 +1,108 @@
+#include "types.h"
+
+typedef struct O {
+    u8 pad0[0x24];
+    u8 sub[0x80 - 0x24];
+    s32 f0 : 1;
+    s32 f1 : 1;
+    s32 f2 : 1;
+    s32 f3 : 1;
+    s32 f4 : 1;
+    s32 fpad : 27;
+    u8 b84;
+    u8 b85;
+    u8 pad1[2];
+    s32 w88;
+    s32 g0 : 1;
+    s32 gpad : 31;
+    u32 w90;
+} O;
+
+typedef struct A {
+    u8 b0;
+    u8 b1;
+    u8 pad[2];
+    s32 w4;
+    u32 w8;
+    u32 wc;
+} A;
+
+typedef struct M {
+    s32 id;
+    A *arg;
+} M;
+
+typedef struct P {
+    u8 pad[4];
+    s16 h4;
+    s16 h6;
+    u16 h8;
+    u16 ha;
+} P;
+
+typedef struct T {
+    u16 h[8];
+} T;
+
+extern T data_ov012_0213750c;
+
+extern P *func_020b1084(void *, u32, u32, void *);
+extern void func_020b278c(O *, s32, s32, u32, u32);
+extern void func_020b2574(O *, T *);
+extern void func_020b25c8(O *);
+extern void func_020b2658(O *);
+extern void func_020b1fdc(O *);
+extern s32 func_020b27f8(O *, u32);
+extern void func_ov012_02135184(O *);
+extern void func_ov012_02134fd0(O *, u32);
+extern void func_ov012_02134fb8(O *, s32);
+
+static inline P *func_sel(O *o, u32 x) {
+    if (o == 0) return 0;
+    return func_020b1084(o->sub, x, 0xd, o);
+}
+
+s32 func_ov012_02135218(O *o, M *m)
+{
+    A *a;
+    P *p;
+    T t;
+
+    switch (m->id) {
+    case 1:
+        a = m->arg;
+        *(u32 *)((u8 *)o + 0x8c) = 0;
+        o->b84 = a->b0;
+        o->b85 = 4;
+        o->w88 = -1;
+        o->w90 = a->wc;
+        p = func_sel(o, a->w8);
+        func_020b278c(o, p->h4, p->h6, p->h8, p->ha);
+        func_ov012_02135184(o);
+        func_ov012_02134fd0(o, a->b1);
+        func_ov012_02134fb8(o, a->w4);
+        if (o != 0) o->g0 = 1;
+        t = data_ov012_0213750c;
+        func_020b2574(o, &t);
+        func_020b25c8(o);
+        if (o != 0) *(u32 *)((u8 *)o + 0x70) = 0x4e20;
+        break;
+    case 5:
+        o->f0 = 1;
+        break;
+    case 8:
+        if (o->f1) {
+            func_020b2658(o);
+            o->f1 = 0;
+        }
+    case 12:
+        break;
+    case 6:
+        o->f3 = 1;
+        if (o->f4) func_020b1fdc(o);
+        break;
+    default:
+        return func_020b27f8(o, 0);
+    }
+    return 0;
+}

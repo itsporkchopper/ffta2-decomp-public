@@ -1,0 +1,32 @@
+#include "types.h"
+
+typedef struct { u16 h[8]; } E;
+extern E data_ov012_0213749a[];
+extern E data_ov012_02137494[];
+
+extern u8 *func_020b1888(void *, u32);
+extern void func_020afb64(u8 *, u32);
+
+#pragma opt_strength_reduction off
+void func_ov012_02134f34(u8 *o)
+{
+    s32 i = 0;
+    goto cond;
+body:
+    {
+        u8 *c;
+        u16 *q;
+        func_020afb64(func_020b1888(o + 0x24, data_ov012_0213749a[i].h[0]), 0);
+        if (i == o[0x85]) {
+            q = &data_ov012_02137494[i].h[4];
+        } else {
+            q = &data_ov012_02137494[i].h[6];
+        }
+        c = func_020b1888(o + 0x24, (i == *(s32 *)(o + 0x88)) ? q[1] : q[0]);
+        *(u32 *)(c + 8) |= 0x400000;
+        i++;
+    }
+cond:
+    if (i < 3) goto body;
+}
+#pragma opt_strength_reduction reset

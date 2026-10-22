@@ -1,0 +1,44 @@
+#include "types.h"
+
+typedef struct { u16 h[10]; } E;
+typedef struct { s32 x0, y0, x1, y1; } Rc;
+typedef struct B {
+    u8 pad[0xc];
+    s16 xc;
+    s16 ye;
+    u16 w10;
+    u16 h12;
+} B;
+typedef struct O {
+    u8 pad0[0x1c];
+    s16 x;
+    s16 y;
+    u8 pad1[0x94 - 0x20];
+    u8 *p90;
+} O;
+
+extern E data_ov012_02137470[];
+extern B *func_020b1888(void *, u32);
+extern void func_020ca730(void *, Rc *, u32);
+
+#pragma opt_strength_reduction off
+void func_ov012_02135790(O *o)
+{
+    Rc rc;
+    u8 *q = o->p90;
+    s32 i = 0;
+    goto cond;
+body:
+    {
+        B *b = func_020b1888((u8 *)o + 0x24, data_ov012_02137470[i].h[0]);
+        rc.x0 = o->x + b->xc;
+        rc.y0 = o->y + b->ye;
+        rc.x1 = rc.x0 + b->w10;
+        rc.y1 = rc.y0 + b->h12;
+        func_020ca730(q + 0x98, &rc, 4);
+        i++;
+    }
+cond:
+    if (i < 2) goto body;
+}
+#pragma opt_strength_reduction reset
