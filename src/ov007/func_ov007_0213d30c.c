@@ -26,6 +26,7 @@ void func_ov007_0213d30c(u8 *a, u16 b)
     s.f24 = b;
     s.e = 1;
     func_02009594(&s, 0, 0x24);
+    s.f0 = 1;
     s.f4 = 0;
     s.fc = 0;
     s.f1c = 1;

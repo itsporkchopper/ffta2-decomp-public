@@ -143,3 +143,7 @@ src/ov011/func_ov011_02134bec.c:
 src/ov011/func_ov011_02134c28.c:
     complete
     .text       start:0x02134c28 end:0x02134c58
+
+src/ov011/func_ov011_02136528.c:
+    complete
+    .text       start:0x02136528 end:0x02136648

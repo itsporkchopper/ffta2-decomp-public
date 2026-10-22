@@ -10,14 +10,16 @@ typedef struct {
     u8 pad1fd[0x212 - 0x1fd];
     u16 h212;
     u8 pad214[0x21c - 0x214];
-    u32 fl;
+    u32 lo : 8;
+    u32 mid : 7;
+    u32 f15 : 1;
 } Self;
 
 extern s32 func_020e1190(void);
 extern void func_020e10c8(void);
 extern void func_020a0670(s32);
 extern void func_020a0798(s32);
-extern s32 func_ov011_0213f1fc(s32, s32, s32, s32, s32);
+extern s32 func_ov011_0213f1fc(s32, s32, s32, u8, s32);
 extern void func_020b48f4(void *, s32);
 
 void func_ov011_02134e10(Self *self) {
@@ -27,8 +29,8 @@ void func_ov011_02134e10(Self *self) {
     }
     func_020a0670(1);
     func_020a0798(4);
-    self->fl |= 0x8000;
-    self->fl = (self->fl & ~0xff) | 4;
-    self->w1f4 = func_ov011_0213f1fc(self->h212, (u8)self->fl, 0, 0, 0);
+    self->f15 = 1;
+    self->lo = 4;
+    self->w1f4 = func_ov011_0213f1fc(self->h212, 0, 0, self->lo, 0);
     func_020b48f4(self->o, 0);
 }
