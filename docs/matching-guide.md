@@ -229,3 +229,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   fix the top-of-function `mov` order.
 - `if (r != 2) {A} else if (r == 2) {B}` reproduces a redundant `bne`; a
   goto to a trailing `return 1` reproduces a shared return block.
+- A loop test the ROM reloads every iteration matched with
+  `((volatile Tab *)t)->n`. A wrong `add rA,rB,rC` operand order was fixed
+  by splitting `w = i + w` into `w2 = i + w`.
+- A u16 parameter stops re-truncation before a `strh`. An explicit
+  `else w = 0` lets mwcc share one `mov ip,#0` with another zero store.

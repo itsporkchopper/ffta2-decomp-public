@@ -1,0 +1,75 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad0[0x5f2];
+    u16 h5f2;
+} Self;
+
+typedef struct {
+    u16 h0;
+    u8 b2;
+    s8 b3;
+    u8 f0 : 1;
+    u8 f1 : 1;
+    u8 pad4 : 6;
+    u8 b5;
+} Pkt;
+
+extern s32 func_020e115c(void);
+extern s32 func_020e1190(void);
+extern void func_020e10c8(void);
+extern void func_02009594(void *, s32, s32);
+extern s32 func_0208ac10(void);
+extern void func_020e167c(s32);
+extern void func_020e1494(Pkt *);
+extern void func_020e1708(Pkt *);
+extern void func_020a2ae8(s32);
+extern u16 func_ov011_0213d7e4(Self *, s32, u32);
+
+static inline void build(Pkt *p, u16 v) {
+    func_02009594(p, 0, 6);
+    p->b3 = -16;
+    if (v >= 0x9858 && v < 0x9858 + 1000) {
+        p->h0 = v - 0x9858;
+        p->f1 = 1;
+    } else {
+        p->h0 = v;
+        p->f0 = 1;
+    }
+}
+
+s32 func_ov011_0213dcd8(Self *self, s32 a, u32 b, s32 c, s32 d) {
+    u16 v;
+    Pkt pkt;
+    if (func_020e115c()) {
+        if (c != 0 || d != 0) {
+            v = func_ov011_0213d7e4(self, a, b);
+            if (v == 0xffff) {
+                func_020a2ae8(10);
+            } else {
+                build(&pkt, v);
+                if (func_0208ac10() == 3) {
+                    func_020e167c(0);
+                } else {
+                    func_020e167c(1);
+                }
+                func_020e1494(&pkt);
+                self->h5f2 = v;
+                return 3;
+            }
+        }
+    } else if (func_020e1190()) {
+        if (c != 0 && d == 0) {
+            func_020e10c8();
+            return 6;
+        }
+        v = func_ov011_0213d7e4(self, a, b);
+        if (self->h5f2 != v && v != 0xffff) {
+            build(&pkt, v);
+            func_020e1708(&pkt);
+            self->h5f2 = v;
+        }
+        return 3;
+    }
+    return 0;
+}

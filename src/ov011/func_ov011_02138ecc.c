@@ -58,37 +58,41 @@ typedef struct {
 extern s32 func_020b3968(void *);
 extern u32 func_020a51d4(void *, u32);
 
+#pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 void func_ov011_02138ecc(Self *self) {
-    Tab *t = self->tab;
-    u32 v = 0;
-    Ent *e = &t->e[t->cur];
-    s32 i = 0;
+    Slot *s;
+    s32 i;
+    u32 v;
+    Ent *e;
+    Tab *t;
+    u16 *p;
+    s32 w, w2;
+    Map *m;
+    t = self->tab;
+    v = 0;
+    e = &t->e[t->cur];
+    i = 0;
     goto cond;
 body:
-    {
-        Map *m = (Map *)self->map;
-        s32 w;
-        Slot *s;
-        u16 *p;
-        if (m != 0) {
-            w = m->h9e * m->ha6 + (m->ha8 + m->ha2);
-        } else {
-            w = 0;
-        }
-        w = i + w;
-        if (w >= e->cnt) {
-            return;
-        }
-        s = &t->s[i];
-        p = e->item[e->idx[w]].p;
-        if (p != 0) {
-            v = *p;
-        }
-        s->r.b80 = func_020a51d4(s, v);
-        i++;
-        s->r.f0 = 1;
+    m = (Map *)self->map;
+    if (m != 0) {
+        w = m->h9e * m->ha6 + (m->ha8 + m->ha2);
+    } else {
+        w = 0;
     }
+    w2 = i + w;
+    if (w2 >= e->cnt) {
+        return;
+    }
+    s = &t->s[i];
+    p = e->item[e->idx[w2]].p;
+    if (p != 0) {
+        v = *p;
+    }
+    s->r.b80 = func_020a51d4(s, v);
+    i++;
+    s->r.f0 = 1;
 cond:
     if (i < func_020b3968(self->map)) goto body;
 }

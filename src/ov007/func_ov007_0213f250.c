@@ -28,10 +28,9 @@ void func_ov007_0213f250(u8 *p, u32 id)
     u32 a6 = 0;
     Ent *e;
     Ent *e2;
-    u8 *bv;
-    u8 *bb;
-    s32 i;
     Dst *dd;
+    s32 i;
+    u8 *bb;
     *(u16 *)(p + 0x84) = id;
     if (id == 0xffff) {
         on = 0;
@@ -66,7 +65,6 @@ void func_ov007_0213f250(u8 *p, u32 id)
     p[0x86] = 0;
     if (on) {
         func_020f5ad4(*(u16 *)(p + 0x84), buf);
-        bv = buf + 6;
         bb = buf + 8;
         dd = (Dst *)(p + 0x88);
         i = 0;
@@ -74,8 +72,8 @@ void func_ov007_0213f250(u8 *p, u32 id)
     body:
         {
             Dst *q = dd + p[0x86];
-            q->a = *(u16 *)(bv + i * 4) + 0x2af8;
-            q->b = *(u16 *)(bv + i * 4);
+            q->a = *(u16 *)(buf + 6 + i * 4) + 0x2af8;
+            q->b = *(u16 *)(buf + 6 + i * 4);
             q->c = 1;
             q->d = bb[i * 4];
             i++;

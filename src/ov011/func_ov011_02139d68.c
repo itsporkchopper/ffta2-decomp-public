@@ -26,7 +26,7 @@ typedef struct {
 typedef struct {
     s8 bank;
     s8 n;
-    u8 b2;
+    s8 b2;
     u8 b3;
     u8 pad4[2];
     s16 h6;
@@ -72,7 +72,7 @@ struct Obj {
     u8 pad4[8];
     s32 (*f1f0)(Obj *, u32);
     u8 f1f4[4];
-    u8 f1f8[4];
+    u32 f1f8;
     s8 b1fc;
     u8 pad5[3];
     u16 h200;
@@ -256,7 +256,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
         break;
     }
     case 8: {
-        s32 r = (func_02112334() == 1) ? z : 1;
+        s32 r = (func_02112334() != 1) ? 1 : z;
         if (o->sub != 0) {
             o->sub->f5 = r;
         }
@@ -329,7 +329,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
                 s32 r = o->f1e4(o);
                 if (r == 2) {
                     o->f14 = 1;
-                    *(u32 *)o->f1f4 = func_ov011_0213f1fc(o->h212, o->f1f8, 1, z, 0);
+                    *(u32 *)o->f1f4 = func_ov011_0213f1fc(o->h212, &o->f1f8, 1, z, 0);
                     func_020b48f4(o->sub, z);
                 }
                 return r;
@@ -358,7 +358,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
             func_020a2ae8(0xb);
             o->h212 = 0xcb92;
             o->f14 = 1;
-            *(u32 *)o->f1f4 = func_ov011_0213f1fc(o->h212, o->f1f8, 1, z, 0);
+            *(u32 *)o->f1f4 = func_ov011_0213f1fc(o->h212, &o->f1f8, 1, z, 0);
             func_020b48f4(o->sub, z);
             break;
         case 4:
@@ -392,6 +392,23 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
             break;
         case 5:
             break;
+        case 7: {
+            Bank *bank;
+            func_020e0c78(0x49, 1);
+            if (st->b3 == 0) {
+                func_021114bc(st->b2);
+            }
+            o->f17 = 1;
+            bank = &o->st->banks[o->st->bank];
+            func_020a2ae8(8);
+            o->f84->b603 = 0xf;
+            o->f84->w5f8 = *bank->s[bank->order[m->idx]].a;
+            o->f84->w5fc = o->f84->h5ec;
+            o->f84->h600 = 0xd;
+            o->f10 = 0;
+            func_ov011_02134638(o);
+            break;
+        }
         case 6: {
             func_020e0c78(0x49, z);
             if (o->f12) {
@@ -416,23 +433,6 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
                 o->b1fc = 6;
                 func_020b48f4(o->sub, 0);
             }
-            break;
-        }
-        case 7: {
-            Bank *bank;
-            func_020e0c78(0x49, 1);
-            if (st->b3 == 0) {
-                func_021114bc(st->b2);
-            }
-            o->f17 = 1;
-            bank = &o->st->banks[o->st->bank];
-            func_020a2ae8(8);
-            o->f84->b603 = 0xf;
-            o->f84->w5f8 = *bank->s[bank->order[m->idx]].a;
-            o->f84->w5fc = o->f84->h5ec;
-            o->f84->h600 = 0xd;
-            o->f10 = 0;
-            func_ov011_02134638(o);
             break;
         }
         }

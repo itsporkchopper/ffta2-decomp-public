@@ -451,3 +451,71 @@ src/ov011/func_ov011_0213d448.c:
 src/ov011/func_ov011_0213d474.c:
     complete
     .text       start:0x0213d474 end:0x0213d4b8
+
+src/ov011/func_ov011_0213d4b8.c:
+    complete
+    .text       start:0x0213d4b8 end:0x0213d4fc
+
+src/ov011/func_ov011_0213d4fc.c:
+    complete
+    .text       start:0x0213d4fc end:0x0213d540
+
+src/ov011/func_ov011_0213d540.c:
+    complete
+    .text       start:0x0213d540 end:0x0213d584
+
+src/ov011/func_ov011_0213d584.c:
+    complete
+    .text       start:0x0213d584 end:0x0213d5d0
+
+src/ov011/func_ov011_0213d5d0.c:
+    complete
+    .text       start:0x0213d5d0 end:0x0213d61c
+
+src/ov011/func_ov011_0213d61c.c:
+    complete
+    .text       start:0x0213d61c end:0x0213d668
+
+src/ov011/func_ov011_0213d668.c:
+    complete
+    .text       start:0x0213d668 end:0x0213d6b4
+
+src/ov011/func_ov011_0213d6b4.c:
+    complete
+    .text       start:0x0213d6b4 end:0x0213d700
+
+src/ov011/func_ov011_0213d700.c:
+    complete
+    .text       start:0x0213d700 end:0x0213d74c
+
+src/ov011/func_ov011_0213d74c.c:
+    complete
+    .text       start:0x0213d74c end:0x0213d798
+
+src/ov011/func_ov011_0213d798.c:
+    complete
+    .text       start:0x0213d798 end:0x0213d7e4
+
+src/ov011/func_ov011_0213dc54.c:
+    complete
+    .text       start:0x0213dc54 end:0x0213dc90
+
+src/ov011/func_ov011_0213dc90.c:
+    complete
+    .text       start:0x0213dc90 end:0x0213dcd8
+
+src/ov011/func_ov011_0213dad0.c:
+    complete
+    .text       start:0x0213dad0 end:0x0213dc54
+
+src/ov011/func_ov011_02138ecc.c:
+    complete
+    .text       start:0x02138ecc end:0x02138fa0
+
+src/ov011/func_ov011_0213d7e4.c:
+    complete
+    .text       start:0x0213d7e4 end:0x0213dad0
+
+src/ov011/func_ov011_0213dcd8.c:
+    complete
+    .text       start:0x0213dcd8 end:0x0213dec0
