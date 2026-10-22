@@ -255,3 +255,11 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Open: the `n >= 0` flag arg next to `abs(n)` (alloc wrapper
   func_0201f134) has `movlt/movmi #0` before `movge/movpl #1` in the ROM;
   no spelling found yet (func_ov011_02142c84, 02142ffc, 02143900).
+- Conditional-move order theory: a straight-line `f = (x != C)` diamond is
+  always ne-first; the ROM's eq-first order shows up when the diamond's join
+  has an extra predecessor (inside a loop-with-break, an outer if, or a
+  switch with a default, which is why the switch spellings above work).
+- `u16 n = f()` truncates at once; the ROM often keeps the raw result
+  (`u32 n`) and casts `(u16)n` at the use. A missing struct pad can turn
+  field offsets into `base+0x500` forms. `switch (x - 0x60)` with explicit
+  empty/duplicate cases gives a 6-entry jump table.

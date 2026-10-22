@@ -10,12 +10,13 @@ extern void func_020bd3e0(u32);
 extern void func_020bd400(u32);
 extern void func_020d0c20(u32, s32);
 
+#pragma opt_propagation off
 void func_ov012_02133638(u8 *self) {
-    s32 i;
     s32 key;
+    s32 i;
     s32 z;
-    u16 tb, ta;
     u8 *e;
+    u16 ta, tb;
     z = 0;
     *(u32 *)(self + 0x14) = *(u32 *)(self + 0x18);
     *(u32 *)(self + 0x18) = z;
@@ -28,7 +29,7 @@ void func_ov012_02133638(u8 *self) {
     key = z + self[0x22] * 100;
     key += self[0x23] * 10;
     key += self[0x24];
-    i = z;
+    i = 0;
     goto cond;
 body:
     e = func_020cb8f8(i);
