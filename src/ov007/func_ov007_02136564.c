@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 
 typedef struct {
@@ -16,8 +17,6 @@ void func_ov007_02136564(S *s, u32 mode, u32 key)
     s32 z;
     u8 *b;
     s32 n;
-    s32 x;
-    s32 i;
     s32 j;
     u8 *a;
     if (s == 0) {
@@ -38,8 +37,7 @@ obody:
     j = z;
     goto icond;
 ibody:
-    x = func_ov007_021364f8(a[j], s->b0, mode);
-    if (x > func_ov007_021364f8(b[j], s->b0, mode)) {
+    if (func_ov007_021364f8(a[j], s->b0, mode) > func_ov007_021364f8(b[j], s->b0, mode)) {
         u8 t = a[j];
         a[j] = b[j];
         b[j] = t;
@@ -50,19 +48,20 @@ icond:
     n--;
 ocond:
     if (n >= 0) goto obody;
-    i = 0;
-    s->idx = i;
+    n = 0;
+    s->idx = n;
     if (key == 0xffff) {
         return;
     }
     goto fcond;
 fbody:
-    if ((u8)key == a[i]) {
-        s->idx = (u8)i;
+    if ((u8)key == a[n]) {
+        s->idx = (u8)n;
         return;
     }
-    i++;
+    n++;
 fcond:
-    if (i < s->cnt) goto fbody;
+    if (n < s->cnt) goto fbody;
 }
 #pragma opt_strength_reduction reset
+#pragma opt_lifetimes reset

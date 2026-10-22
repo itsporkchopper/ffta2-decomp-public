@@ -57,6 +57,7 @@ extern u32 func_020f151c(u32 v);
         cnt[k] = r->e[k].n; \
     }
 
+#pragma opt_strength_reduction off
 void func_ov008_02137bdc(u32 a0, u32 a1)
 {
     /*DECL-START*/
@@ -113,21 +114,28 @@ void func_ov008_02137bdc(u32 a0, u32 a1)
     *(u16 *)(data_ov008_02139b40 + 0x18ba) = 0;
     data_ov008_02139b60.flag1 = 0;
     data_ov008_02139b60.f14 = 0;
-    for (; i < 10; i++) {
-        if (vals[i] == 0) continue;
-        if (func_020f2058(ids[i]) != 0) continue;
+    goto cond;
+body:
+    {
+        if (vals[i] == 0) goto next;
+        if (func_020f2058(ids[i]) != 0) goto next;
         func_ov008_021349f8(buf, vals[i]);
         if (buf[idx] == data_ov008_02139b60.h[idx]) {
             data_ov008_02139b6d[idx] |= 1 << (cnt[i] - 1);
         }
-        for (j = 0; j < 3; j++) {
-            if (buf[j] != 0 && buf[j] != data_ov008_02139b60.h[j]) break;
-        }
+        j = 0;
+        goto jc;
+    jb:
+        if (buf[j] != 0 && buf[j] != data_ov008_02139b60.h[j]) goto jd;
+        j++;
+    jc:
+        if (j < 3) goto jb;
+    jd:
         if (j < 3) {
-            if (data_ov008_02139b60.h[0] == 0 && data_ov008_02139b60.h[1] == 0 && data_ov008_02139b60.h[2] == 0) continue;
-            if (data_ov008_02139b60.h[0] != 0 && data_ov008_02139b60.h[0] != buf[0]) continue;
-            if (data_ov008_02139b60.h[1] != 0 && data_ov008_02139b60.h[1] != buf[1]) continue;
-            if (data_ov008_02139b60.h[2] != 0 && data_ov008_02139b60.h[2] != buf[2]) continue;
+            if (data_ov008_02139b60.h[0] == 0 && data_ov008_02139b60.h[1] == 0 && data_ov008_02139b60.h[2] == 0) goto next;
+            if (data_ov008_02139b60.h[0] != 0 && data_ov008_02139b60.h[0] != buf[0]) goto next;
+            if (data_ov008_02139b60.h[1] != 0 && data_ov008_02139b60.h[1] != buf[1]) goto next;
+            if (data_ov008_02139b60.h[2] != 0 && data_ov008_02139b60.h[2] != buf[2]) goto next;
             data_ov008_02139b60.flag1 = 1;
             data_ov008_02139b60.f14 |= 1 << (cnt[i] - 1);
         } else {
@@ -139,6 +147,10 @@ void func_ov008_02137bdc(u32 a0, u32 a1)
             func_020a2b30(0x1b);
         }
     }
+next:
+    i++;
+cond:
+    if (i < 10) goto body;
     if (data_ov008_02139b60.f8 == 0) {
         v = (u16)(data_ov008_02139b60.f6 + 0x5dc0);
     } else if (func_020f151c(data_ov008_02139b60.f8) == 0) {
@@ -149,3 +161,4 @@ void func_ov008_02137bdc(u32 a0, u32 a1)
     func_02102d6c(data_ov008_02139b90, v, data_ov008_02139c6c[0xb], data_ov008_02139c6c[0xc], 3, data_ov008_02139ba0, 0);
     func_ov008_021378d0(data_ov008_02139b60.f8);
 }
+#pragma opt_strength_reduction reset

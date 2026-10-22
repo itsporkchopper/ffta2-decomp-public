@@ -1,3 +1,4 @@
+#pragma opt_strength_reduction off
 #include "types.h"
 
 typedef struct { u8 type; u8 b1; u16 cnt; u16 f4; u16 f6; u16 *ptr; } E;
@@ -14,10 +15,11 @@ void func_ov007_02137fc4(u8 *p, u16 *arr)
 {
     u32 r;
     s32 i;
+    u32 m = p[0x84];
     if (data_ov007_02142970[0] == 0) {
-        r = func_020f872c(p[0x84]);
+        r = func_020f872c(m);
     } else {
-        r = func_021064cc(p[0x84]);
+        r = func_021064cc(m);
     }
     func_ov007_02137d14(*(G **)(p + 0xa8), p[0x84]);
     switch (p[0x84]) {

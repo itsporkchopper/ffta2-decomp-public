@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 
 extern void func_020f5520(u32 a);
@@ -39,3 +40,5 @@ c2:
     }
 }
 #pragma opt_strength_reduction reset
+
+#pragma opt_lifetimes reset

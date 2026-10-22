@@ -77,9 +77,9 @@ extern void func_020e50b8(u32 a);
 
 u32 func_ov007_0214116c(P *p, M *m)
 {
+    u32 z;
     s32 i;
     u32 ok;
-    u32 z;
     u32 r4;
     switch (m->kind) {
     case 1: {
@@ -119,12 +119,12 @@ u32 func_ov007_0214116c(P *p, M *m)
     }
     case 7:
         func_ov007_021407ac(p);
-        p->f86 = p->cells[p->f704];
+        p->f86 = *(u16 *)&p->cells[p->f704];
         func_020b25c8(p);
         break;
     case 3: {
-        Fl loc;
         s16 rc[4];
+        Fl loc;
         s16 nx, ny;
         p->f84 = 0;
         r4 = func_020e51f0(p->f730, data_ov007_02142930);

@@ -55,11 +55,11 @@ u32 func_ov008_02133898(S *s, u32 a, u32 b, u32 idx)
     q = G + 0x334;
     e = q + idx * 0x30;
     func_020b020c(s->o90, (u16)(*(u16 *)(q + idx * 0x30) + 0x5dc0), 0);
-    if (*(u16 *)(q + idx * 0x30) == *(u16 *)(G + 0x18bc)) {
+    {u32 t = *(u16 *)(q + idx * 0x30); if (t == *(u16 *)(G + 0x18bc)) {
         s->o90->f27 = 1;
     } else {
         s->o90->f27 = 0;
-    }
+    }}
     if (s->x88 == 0) {
         v = 0;
     } else {

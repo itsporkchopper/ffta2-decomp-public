@@ -153,3 +153,13 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Reusing the incoming pointer param as the loop variable
   (`if (a == 0 || (a = a->f) == 0)`) and `u8` params (no extra `and #255`
   before bitfield stores) fixed several register diffs.
+- `#pragma opt_common_subs off` ... `#pragma opt_common_subs reset` makes
+  mwcc recompute `a+m` after calls instead of caching it in a register.
+- `movne r0,#0; moveq r0,#1` (the open conditional-move-order problem) after
+  an early `moveq r0,#1; bxeq lr` matched as
+  `switch (x) { default: return 0; case 0: return 1; }`.
+  `if (x==2||x==5) return 0; return 1;` without predicated movs is
+  `switch (v) { case 2: case 5: return 0; } return 1;`.
+- A constant register shared with a preceding `str` can mean the callee
+  takes a hidden extra arg (`f(p, 1)`). `x/2` on a u8 gives `lsr`, `x>>1`
+  gives `asr`.

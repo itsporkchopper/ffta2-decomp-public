@@ -7,17 +7,19 @@ void func_ov007_0213d9bc(u8 *a, u16 *p, u16 *q, u16 v)
 {
     u32 f;
     u8 buf[2];
+    u8 *b;
 
     f = func_020ca450();
-    if (a == 0 || (a = *(u8 **)(a + 0xf4)) == 0) return;
+    b = a;
+    if (b == 0 || (b = *(u8 **)(b + 0xf4)) == 0) return;
     if ((f & 0xc) == 0) return;
     if (func_020ca3f8(buf + 1, buf) == 0) return;
-    if (func_020ca7b4(a + 0x84, buf[1], buf[0], 2) < 0) return;
-    if ((f & 4) == 0) {
-        *q = v;
-    } else {
+    if (func_020ca7b4(b + 0x84, buf[1], buf[0], 2) < 0) return;
+    if (f & 4) {
         *p = v;
         *q = *p;
+    } else {
+        *q = v;
     }
     func_020ca4bc();
 }

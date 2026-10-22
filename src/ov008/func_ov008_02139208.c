@@ -34,7 +34,7 @@ typedef struct {
     u8 pad1[7];
     B b[3];
     u8 pad2[0x6a0 - 0x88 - 3 * 0x208];
-    T t[1];
+    T t[16];
 } A;
 
 typedef struct X X;
@@ -98,14 +98,16 @@ extern void func_020b278c();
 extern void func_020b4c24();
 
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 void func_ov008_02139208(O *o)
 {
     A *a;
     T *t;
     D *d;
+    B *b;
+    s32 i;
     s32 n;
     s32 m;
-    s32 i;
 
     o->f80 = func_0201f134(5, 0x6f4, 2, 0);
     func_02009594(o->f80, 0, 0x6f4);
@@ -120,7 +122,6 @@ void func_ov008_02139208(O *o)
     goto cond;
 body:
     {
-        B *b;
         m = i * 12;
         d->f4 = *(u16 *)((u8 *)a + m + 0x6d4);
         d->f0 = func_020850f8((u16)(d->f4 + 0x3b8 + 0x800), 0, 0);
@@ -159,4 +160,5 @@ cond:
     if (o->f7c != 0) o->f7c->flags &= ~0x20;
     o->f1d6 = 6;
 }
+#pragma opt_common_subs reset
 #pragma opt_strength_reduction reset

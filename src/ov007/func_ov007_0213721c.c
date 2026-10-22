@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #pragma opt_strength_reduction off
 #include "types.h"
 
@@ -79,3 +80,4 @@ cond:
     }
     return 1;
 }
+#pragma opt_propagation reset

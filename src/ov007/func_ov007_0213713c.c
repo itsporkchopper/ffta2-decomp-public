@@ -8,7 +8,6 @@ extern B *func_020b1888(void *p, u32 i);
 extern R data_ov007_021423e0[];
 void func_ov007_0213713c(void *p, u32 idx)
 {
-    E *e;
     s32 i;
     s32 j;
     R *r;
@@ -17,12 +16,11 @@ void func_ov007_0213713c(void *p, u32 idx)
     goto c1;
 b1:
     j = 0;
-    e = &r->e[i];
     goto c2;
 b2:
     {
-        B *b = func_020b1888(p, e->l->ids[j]);
-        if (e->l->ids[j] == 6) {
+        B *b = func_020b1888(p, r->e[i].l->ids[j]);
+        if (r->e[i].l->ids[j] == 6) {
             b->f = 0;
         } else {
             b->f = r->e[i].v;
@@ -30,7 +28,7 @@ b2:
         j++;
     }
 c2:
-    if (j < e->l->n) goto b2;
+    if (j < r->e[i].l->n) goto b2;
     i++;
 c1:
     if (i < 3) goto b1;

@@ -21,11 +21,13 @@ void func_ov008_021387d0(void)
 {
     s32 i;
     u32 id;
+    s32 r;
     i = 0;
     goto c1;
 b1:
     id = (u16)(data_ov008_02139b6a[i] + 0x4687);
-    func_02102d6c(&data_ov008_02139b78[i], id, (s16)(data_ov008_02139c6c[0] - func_02085498(id, 0)), data_ov008_02139c6e[i], 1, &data_ov008_02139b94[i], 0);
+    r = func_02085498(id, 0);
+    func_02102d6c(&data_ov008_02139b78[i], id, (s16)(data_ov008_02139c6c[0] - r), data_ov008_02139c6e[i], 1, &data_ov008_02139b94[i], 0);
     i++;
 c1:
     if (i < data_ov008_02139b60.f11) goto b1;

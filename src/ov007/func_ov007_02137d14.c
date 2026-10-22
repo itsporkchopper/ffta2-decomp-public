@@ -26,6 +26,10 @@ void func_ov007_02137d14(G *g, u32 mode)
     u16 *ptr;
     u32 rem;
     u8 t;
+    u32 idx;
+    E *e;
+    u32 ofs;
+    u8 *eb;
     if (mode >= 6) {
         return;
     }
@@ -35,8 +39,9 @@ void func_ov007_02137d14(G *g, u32 mode)
     i = 0;
     goto cond;
 body:
-    t = func_ov007_021361a4(mode, (u8)i);
-    g->e[i].type = t;
+    e = g->e;
+    e[i].type = func_ov007_021361a4(mode, (u8)i);
+    t = e[i].type;
     rem = 0x200 - off;
     switch (t) {
     case 0:
@@ -59,7 +64,8 @@ c0:
         j = 0;
         goto c1;
 b1:
-        func_020f5508(g->buf[off + j]);
+        idx = off + j;
+        func_020f5508(g->buf[idx]);
         j++;
 c1:
         if (j < cnt) goto b1;
@@ -69,7 +75,8 @@ c1:
         j = 0;
         goto c2;
 b2:
-        func_020f5508(g->buf[off + j]);
+        idx = off + j;
+        func_020f5508(g->buf[idx]);
         j++;
 c2:
         if (j < cnt) goto b2;
@@ -88,7 +95,8 @@ c2:
         j = 0;
         goto c6;
 b6:
-        func_020f5508(g->buf[off + j]);
+        idx = off + j;
+        func_020f5508(g->buf[idx]);
         j++;
 c6:
         if (j < cnt) goto b6;

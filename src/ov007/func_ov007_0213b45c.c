@@ -60,7 +60,7 @@ typedef struct L {
     u16 h[2];
     Arr arr;
     u16 pad;
-    u8 buf[0x20];
+    struct { u8 a; u8 b; u8 pad[2]; u32 w; } buf[4];
     struct { u8 a; u8 b; u8 pad[2]; u32 w; } m;
     u8 rest[0x18];
 } L;
@@ -110,7 +110,11 @@ extern u32 func_020b27f8(void *, u32);
 #pragma opt_strength_reduction off
 u32 func_ov007_0213b45c(O *o, Ev *ev)
 {
-    L l;
+    struct { u8 a; u8 b; u8 pad[2]; u32 w; } m[4];
+    struct { u8 a; u8 b; u8 pad[2]; u32 w; } buf[4];
+    u16 arr[8];
+    u16 lh[2];
+    u8 lb[2];
     switch (ev->f0) {
     case 1: {
         Cfg *c;
@@ -118,10 +122,10 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         D *d;
         u8 cnt;
         u32 i;
-        l.h[0] = *(u16 *)(data_ov007_0214260c + 0xca);
-        l.h[1] = *(u16 *)(data_ov007_0214260c + 0xcc);
-        l.b[0] = data_ov007_0214230c[0x3ce];
-        l.b[1] = data_ov007_0214230c[0x3cf];
+        lh[0] = *(u16 *)(data_ov007_0214260c + 0xca);
+        lh[1] = *(u16 *)(data_ov007_0214260c + 0xcc);
+        lb[0] = data_ov007_0214230c[0x3ce];
+        lb[1] = data_ov007_0214230c[0x3cf];
         cnt = 0;
         d = (D *)ev->f4;
         func_02009594((u8 *)o + 0x3e4, cnt, 0x10);
@@ -147,14 +151,20 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         else c = func_020b1084((u8 *)o + 0x24, v, 2, o);
         func_020b278c(o, c->f4, c->f6, c->f8, c->fa);
         func_020b1888((u8 *)o + 0x24, 0x15)[2] &= ~0x400000;
-        for (i = 0; i < 2; i++) {
+        i = 0;
+        goto lc;
+    lb1:
+        {
+            void *r = func_020b1888((u8 *)o + 0x24, lh[i]);
             u32 fl = 0;
-            void *r = func_020b1888((u8 *)o + 0x24, l.h[i]);
-            if (d->f0 == 0 && l.b[i] == data_ov007_02142970[1]) {
+            if (d->f0 == 0 && lb[i] == data_ov007_02142970[1]) {
                 fl = 1;
             }
             func_020afb64(r, (u8)fl);
         }
+        i++;
+    lc:
+        if (i < 2) goto lb1;
         o->f7c = 6;
         *(u32 *)((u8 *)o + 0x80) = 0;
         o->f2ec_5 = 0;
@@ -180,7 +190,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         o->f2ec_2 = 0;
         if (o->f84 == 1) {
             o->f2e8 = 0;
-            cnt = func_ov007_02136894(d->f4, l.buf + 0x20, l.buf, 4);
+            cnt = func_ov007_02136894(d->f4, m, buf, 4);
         } else {
             void *t;
             if (o->f86 == 0 || o->f86 == 7) {
@@ -189,12 +199,12 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
                 t = (void *)func_0201f134(5, 0x300, 5);
             }
             o->f2e8 = t;
-            l.m.a = 0xb;
-            l.m.b = 0xff;
-            l.m.w = 5;
+            m[0].a = 0xb;
+            m[0].b = 0xff;
+            m[0].w = 5;
             cnt++;
         }
-        o->f400 = func_020e501c(&l.m, cnt, o);
+        o->f400 = func_020e501c(m, cnt, o);
         if (o->f404 == 0) {
             o->f404 = o->f400;
         }
@@ -207,8 +217,8 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
             func_020e0ac0(0, o->f1d5, 0, 0);
         }
         func_ov007_0213b340(o);
-        l.arr = *(Arr *)data_ov007_021426dc;
-        func_020b2574(o, &l.arr);
+        *(Arr *)arr = *(Arr *)data_ov007_021426dc;
+        func_020b2574(o, arr);
         func_020b25c8(o);
         break;
     }

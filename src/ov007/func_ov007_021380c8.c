@@ -10,8 +10,8 @@ extern u8 data_ov007_021428e4[];
 
 void func_ov007_021380c8(u8 *p)
 {
-    u16 a[3];
     u16 b[3];
+    u16 a[3];
     s32 i;
     s32 d;
     s32 row;
@@ -25,8 +25,8 @@ void func_ov007_021380c8(u8 *p)
         goto c1;
 b1:
         e = &g->e[i];
-        a[i] = e->ptr[e->f6];
         b[i] = e->b1;
+        a[i] = e->ptr[e->f6];
         i++;
 c1:
         g = *(G **)(p + 0xa8);
@@ -38,8 +38,8 @@ c1:
         goto c2;
 b2:
         e = &g->e[i];
-        a[i] = ((u16 *)e->ptr)[e->f6];
         b[i] = e->b1;
+        a[i] = ((u16 *)e->ptr)[e->f6];
         i++;
 c2:
         g = *(G **)(p + 0xa8);

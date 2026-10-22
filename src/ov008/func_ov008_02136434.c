@@ -56,7 +56,7 @@ static inline s32 calc2(X *x)
 
 u32 func_ov008_02136434(O *o, u32 r1, u32 r2, s32 idx)
 {
-    u16 v;
+    u32 v;
     s32 d;
     u32 t;
     u32 u;

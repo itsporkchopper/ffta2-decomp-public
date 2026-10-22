@@ -51,7 +51,6 @@ extern u32 func_ov007_0213a3bc(void);
 
 void func_ov007_0213a578(S *a) {
     u8 *t;
-    u32 r;
     s32 i;
     Src *s;
     Ent *e;
@@ -70,9 +69,9 @@ void func_ov007_0213a578(S *a) {
     if (a->f84 != 0) {
         return;
     }
-    r = func_020e524c(a->f400);
+    s = (Src *)func_020e524c(a->f400);
     t = a->p3ec ? a->p3ec->p7c : 0;
-    func_020b0c04(func_020b1888(t + 0x24, 3), r);
+    func_020b0c04(func_020b1888(t + 0x24, 3), (u32)s);
     a->f308 = 0;
     a->f0 = 0;
     n = a->p2f0->w0;

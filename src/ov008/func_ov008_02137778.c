@@ -1,0 +1,53 @@
+#include "types.h"
+
+extern u32 data_ov008_02139b54[];
+extern u32 func_020a51d4(void *buf, u32 a);
+extern void *func_02030214(u32 a, u32 b);
+extern void func_02085c0c(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
+extern void func_020a21fc(u32 a, void *b, u32 c, u32 d, u32 e);
+extern void func_020835f8(u32 a, u32 b, void *c, u32 d);
+extern void func_ov008_02137748(u32 i);
+
+void func_ov008_02137778(u32 idx, u32 a1)
+{
+    u8 buf[0x80];
+    u8 q;
+    void *p;
+    u32 r6;
+    u32 r7;
+    u16 *h1;
+    u16 *h2;
+    if (a1 == 0) {
+        func_ov008_02137748(idx);
+        return;
+    }
+    q = func_020a51d4(buf, a1);
+    p = func_02030214(0x80, 0);
+    func_02085c0c(p, buf, 0, 3, 16, 16, 0);
+    func_020a21fc(1, p, data_ov008_02139b54[idx], 0x80, 1);
+    switch (idx) {
+    case 0:
+        r6 = 0xd2;
+        r7 = r6 + 0x40;
+        break;
+    case 1:
+        r6 = 0x1d2;
+        r7 = r6 + 0x40;
+        break;
+    case 2:
+        r6 = 0x2d2;
+        r7 = r6 + 0x40;
+        break;
+    default:
+        r7 = r6 = 0;
+        break;
+    }
+    h1 = func_02030214(4, 0);
+    h2 = func_02030214(4, 0);
+    h1[0] = (data_ov008_02139b54[idx] >> 5) | ((q + 13) << 12);
+    h1[1] = h1[0] + 1;
+    h2[0] = h1[0] + 2;
+    h2[1] = h1[0] + 3;
+    func_020835f8(0x19, r6, h1, 4);
+    func_020835f8(0x19, r7, h2, 4);
+}

@@ -13,8 +13,9 @@ extern void func_0210cd8c(u32 a, u32 b, u32 c);
 void func_ov008_02134cfc(u32 a)
 {
     s32 i;
-    u16 *t;
+    s32 j;
     S30 *s;
+    u16 *t;
     s32 v;
     s = (S30 *)((u8 *)(G + 0x334) + G[0x1715] * 0x30);
     i = 0;
@@ -24,13 +25,13 @@ b1:
     i++;
 c1:
     if (i < G[0x18b3]) goto b1;
-    i = 0;
+    j = 0;
     goto c2;
 b2:
-    v = s->k[i];
+    v = s->k[j];
     if (v != 1 && v != 2) goto n2;
     {
-        switch (i) {
+        switch (j) {
         case 0: t = func_020cb648(((u16 *)s->f4)[2]); break;
         case 1: t = func_020cb648(((u16 *)s->f4)[4]); break;
         case 2: t = func_020cb648(((u16 *)s->f4)[6]); break;
@@ -42,12 +43,12 @@ b2:
         case 8: t = func_020cb648(((u16 *)s->f4)[18]); break;
         case 9: t = func_020cb648(((u16 *)s->f4)[20]); break;
         }
-        func_0210cd8c(a, t[0], 0);
+        func_0210cd8c(a, t[0], 1);
         func_0210cd8c(a, t[1], 1);
         func_0210cd8c(a, t[2], 1);
     }
 n2:
-    i++;
+    j++;
 c2:
-    if (i < 10) goto b2;
+    if (j < 10) goto b2;
 }

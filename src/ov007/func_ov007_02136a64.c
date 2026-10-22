@@ -17,7 +17,7 @@ void func_ov007_02136a64(u8 *p, u32 idx)
     i = 0;
     goto cond;
 body:
-    ((B *)arr[i])->f = (i != idx) ? 1 : 0;
+    { u32 v = 0; if (i != idx) v = 1; ((B *)arr[i])->f = v; }
     i++;
 cond:
     if (i < (s32)n) goto body;

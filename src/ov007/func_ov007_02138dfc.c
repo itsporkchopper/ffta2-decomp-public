@@ -29,8 +29,7 @@ extern u32 data_ov007_02142974;
 #pragma opt_strength_reduction off
 void func_ov007_02138dfc(u8 *a, s32 b)
 {
-    u32 r5;
-    u8 *c;
+    u8 *r5;
     O *o;
     u32 i;
     u32 r4;
@@ -38,8 +37,7 @@ void func_ov007_02138dfc(u8 *a, s32 b)
 
     switch (func_ov007_021361d8(a[0x84])) {
     case 0:
-        r5 = (u32)func_020cb288(*(u16 *)(a + 0x86));
-        c = (u8 *)r5;
+        r5 = func_020cb288(*(u16 *)(a + 0x86));
         if (r5 == 0) {
             return;
         }
@@ -51,7 +49,7 @@ void func_ov007_02138dfc(u8 *a, s32 b)
         t = G(0x30);
         func_020afb64(t, b);
         if (b != 0) {
-            func_020afc78(t, 0, c[2]);
+            func_020afc78(t, 0, r5[2]);
         }
         i = 0;
         goto c1;
@@ -63,7 +61,7 @@ c1:
         if (b != 0) {
             if (data_ov007_02142970[0] != 2) {
                 if (func_020f4f08(*(u16 *)(a + 0x86)) == 2) {
-                    r4 = c[0x10];
+                    r4 = r5[0x10];
                 } else {
                     r4 = func_020f4f30(*(u16 *)(a + 0x86));
                 }
@@ -87,7 +85,7 @@ c2:
         }
         r5 = 0;
         o = G(0x3c);
-        o->f = r5;
+        o->f = (u32)r5;
         switch (a[0x84]) {
         case 1:
         case 2:
@@ -100,7 +98,7 @@ c2:
             t = G(0x33);
             func_020afb64(t, b);
             if (b != 0) {
-                func_020afc78(t, r5, func_020f4f40(*(u16 *)(a + 0x86), *(u32 *)(data_ov007_02142970 + 4)));
+                func_020afc78(t, (u32)r5, func_020f4f40(*(u16 *)(a + 0x86), *(u32 *)(data_ov007_02142970 + 4)));
             }
             break;
         }
@@ -108,9 +106,9 @@ c2:
         if (b == 0) {
             r5 = 0;
         } else {
-            r5 = func_020d0bf8((u16)(*(u16 *)(a + 0x86) + 0x2e0));
+            r5 = (u8 *)func_020d0bf8((u16)(*(u16 *)(a + 0x86) + 0x2e0));
         }
-        o->f = r5;
+        o->f = (u32)r5;
         return;
     case 1:
         o = G(0x2f);

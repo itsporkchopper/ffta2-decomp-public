@@ -25,16 +25,16 @@ void func_ov007_0213bb5c(u8 a, u8 b, u16 c, u32 d, u32 e, u8 f, u32 g, u32 h, u3
     struct { u32 x; Msg *p; u32 y; } w;
     Msg m;
     func_02009594(&m, 0, 0x20);
-    m.f10 = f;
-    m.f14 = g;
-    m.fc = e;
-    m.f18 = h;
+    m.f0 = 0;
     m.f1 = a;
     m.f2 = b;
     m.f4 = c;
     m.f8 = d;
+    m.fc = e;
+    m.f10 = f;
+    m.f14 = g;
+    m.f18 = h;
     m.f1c = i;
-    m.f0 = 0;
     w.p = &m;
     func_020b1cfc(0, 0x408, func_ov007_0213b45c, &w);
 }

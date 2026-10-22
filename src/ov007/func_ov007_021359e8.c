@@ -6,9 +6,10 @@ extern u32 func_02085498(u32 id, u32 v);
 u8 func_ov007_021359e8(u16 id, s32 n)
 {
     u32 b, a;
-    s32 i = 0;
-    u32 max = 0;
+    s32 i;
+    u32 max;
     u32 w;
+    i = max = 0;
     goto cond;
 body:
     func_020850f8(id, &b, &a);
@@ -16,11 +17,11 @@ body:
     if (w > max) {
         max = w;
     }
-    id++;
     i++;
+    id++;
 cond:
     if (i < n) goto body;
-    max = (u16)(max + 12);
+    max += 12; max &= 0xffff;
     if (max > 0xff) {
         max = 0xff;
     }

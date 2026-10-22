@@ -1,0 +1,199 @@
+#include "types.h"
+
+typedef struct { u8 pad[3]; s8 f3; } E;
+typedef struct { u16 h[0x15]; } R;
+typedef struct { u16 a; u16 b; u16 c; } Q;
+typedef struct { u16 id; u16 pad; R *r; s32 k[10]; } Ent;
+typedef struct {
+    u8 pad[0x9e];
+    s16 h9e;
+} X;
+typedef struct {
+    u8 pad[0x80];
+    u32 w80;
+    u32 pad84;
+    X *x88;
+} S;
+
+extern u8 *data_ov008_02139b40;
+extern u32 func_020d3a5c(void);
+extern u32 func_020f1494(u32 a);
+extern void func_02009594(void *p, u32 v, u32 n);
+extern R *func_020cb60c(u32 a);
+extern u32 func_020d0bf8(u32 a);
+extern Q *func_020cb648(u32 a);
+extern u32 func_020f2058(u32 a);
+extern void *func_02086094(u32 a, u32 b);
+extern void func_020110d0(void *base, u32 n, u32 size, void *cmp, void *buf);
+extern void func_0208610c(void *p);
+extern void func_020b37c4(void *a, s32 b, u32 c, u32 d);
+extern u32 func_020b3968(void *a);
+extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
+extern void func_ov008_021336c0(u32 a);
+extern s32 func_ov008_02134284(void *a, void *b);
+
+#define G data_ov008_02139b40
+#define ENT(i) ((Ent *)(G + 0x334))[i]
+
+void func_ov008_0213429c(S *s)
+{
+    u16 arr[10] = {0};
+    u32 lim;
+    u32 i;
+    u32 j;
+    u32 flag;
+    R *r;
+    Q *q;
+    E *e;
+    void *buf;
+    u32 sz;
+    u32 lg;
+    u32 x, y, z;
+
+    lim = func_020d3a5c();
+    for (i = 0; i < 0xcc; i++) {
+        ((u32 *)(G + 4))[i] = func_020f1494((u16)(i + 0x1af));
+    }
+    func_02009594(G + 0x334, 0, 0x13e0);
+    G[0x1714] = 0;
+    i = 0;
+    goto c0;
+b0:
+    flag = 1;
+    r = func_020cb60c(i);
+    if (r == 0) goto n0;
+    if (r->h[0] != 0 && r->h[0] > lim) goto n0;
+    if (r->h[1] != 0 && func_020d0bf8(r->h[1]) == 0) goto n0;
+    arr[0] = r->h[2];
+    arr[1] = r->h[4];
+    arr[2] = r->h[6];
+    arr[3] = r->h[8];
+    arr[4] = r->h[10];
+    arr[5] = r->h[12];
+    arr[6] = r->h[14];
+    arr[7] = r->h[16];
+    arr[8] = r->h[18];
+    arr[9] = r->h[20];
+    j = 0;
+    goto c1;
+b1:
+    if (arr[j] == 0) goto n1;
+    q = func_020cb648(arr[j]);
+    if (q == 0) goto n1;
+    x = q->a;
+    y = q->b;
+    z = q->c;
+    if (x != 0) {
+        e = ((E **)(G + 4))[x - 0x1af];
+        if (e != 0 && e->f3 > 0) goto hit;
+    }
+    if (y != 0) {
+        e = ((E **)(G + 4))[y - 0x1af];
+        if (e != 0 && e->f3 > 0) goto hit;
+    }
+    if (z == 0) goto n1;
+    e = ((E **)(G + 4))[z - 0x1af];
+    if (e == 0 || e->f3 <= 0) goto n1;
+hit:
+    if (flag == 0) goto n1;
+    flag = 0;
+    ENT(G[0x1714]).id = i;
+    ENT(G[0x1714]).r = r;
+    G[0x1714]++;
+    goto after;
+n1:
+    j++;
+c1:
+    if (j < 10) goto b1;
+after:
+    if (flag != 0) goto n0;
+    j = 0;
+    goto c2;
+b2:
+    if (arr[j] == 0) goto n2;
+    q = func_020cb648(arr[j]);
+    if (q == 0) goto n2;
+    ENT(G[0x1714] - 1).k[j] = 1;
+    x = q->a;
+    y = q->b;
+    z = q->c;
+    if (x != 0) {
+        e = ((E **)(G + 4))[x - 0x1af];
+        if (e == 0 || e->f3 <= 0) goto t2;
+    }
+    if (y != 0) {
+        e = ((E **)(G + 4))[y - 0x1af];
+        if (e == 0 || e->f3 <= 0) goto t2;
+    }
+    if (z != 0) {
+        e = ((E **)(G + 4))[z - 0x1af];
+        if (e == 0 || e->f3 <= 0) goto t2;
+    }
+    ENT(G[0x1714] - 1).k[j] = 2;
+t2:
+    if (func_020f2058(arr[j]) != 0) {
+        ENT(G[0x1714] - 1).k[j] = 3;
+    }
+n2:
+    j++;
+c2:
+    if (j < 10) goto b2;
+    j = 0;
+    goto c3;
+b3:
+    if (ENT(G[0x1714] - 1).k[j] != 0 && ENT(G[0x1714] - 1).k[j] != 3) goto d3;
+    j++;
+c3:
+    if (j < 10) goto b3;
+d3:
+    if (j == 10) {
+        if (i != *(u16 *)(G + 0x18bc)) {
+            G[0x1714]--;
+            func_02009594(&ENT(G[0x1714]), 0, 0x30);
+        }
+    } else {
+        if (i == *(u16 *)(G + 0x18bc)) {
+            *(u16 *)(G + 0x18bc) = 0;
+        }
+    }
+n0:
+    i++;
+c0:
+    if (i < 0x6a) goto b0;
+    lg = 31 - __clz(G[0x1714]);
+    if (lg > 0) {
+        sz = (31 - __clz(G[0x1714]) + 1) * 4 * 2;
+    } else {
+        sz = 4;
+    }
+    buf = func_02086094(5, sz);
+    func_020110d0(G + 0x334, G[0x1714], 0x30, func_ov008_02134284, buf);
+    func_0208610c(buf);
+    func_020b37c4(s->x88, s->x88->h9e, G[0x1714], 0);
+    if (*(u16 *)(G + 0x1718) != 0) {
+        i = 0;
+        goto c4;
+b4:
+        if (*(u16 *)(G + 0x1718) == ENT(i).id) {
+            G[0x1715] = i;
+            goto d4;
+        }
+        i++;
+c4:
+        if (i < G[0x1714]) goto b4;
+d4:
+        if (i == G[0x1714]) {
+            G[0x1715] = 0;
+            G[0x1716] = 0;
+            *(u16 *)(G + 0x1718) = 0;
+        }
+    } else {
+        G[0x1715] = 0;
+        G[0x1716] = 0;
+    }
+    if (G[0x1716] > G[0x1714] - func_020b3968(s->x88)) {
+        G[0x1716] = G[0x1714] - func_020b3968(s->x88);
+    }
+    func_020b3be0(s->x88, G[0x1716], G[0x1715], 0);
+    func_ov008_021336c0(s->w80);
+}

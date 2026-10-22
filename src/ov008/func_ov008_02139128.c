@@ -1,0 +1,69 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad[4];
+    s16 f4;
+    s16 f6;
+    u16 f8;
+    u16 fa;
+} W;
+
+typedef struct {
+    W *f0;
+    u32 f4;
+    u32 f8;
+    u32 fc;
+    u32 f10;
+    u16 f14;
+} G;
+
+typedef struct {
+    u8 pad0[0x24];
+    u8 base[0x58];
+    u32 f7c;
+    u32 f80;
+    u32 f84;
+    u32 f88;
+    u8 pad1[0x1d0 - 0x8c];
+    u16 f1d0;
+    u16 f1d2;
+    u16 f1d4;
+    u8 f1d6;
+    u8 f1d7;
+} O;
+
+extern G *data_ov008_02139d10;
+extern u8 data_ov008_02139ad0[];
+
+extern void func_020b18dc(void *p, u32 a);
+extern W *func_020b1084(void *p, W *w, u32 a, void *o);
+extern u32 *func_020b1888(void *p, u32 a);
+extern void func_020b48f4(u32 a, u32 b);
+extern void func_020b3790(u32 a, void *f);
+extern void func_020b2574(void *o, void *p);
+extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
+extern void func_ov008_02138fb4(void);
+
+void func_ov008_02139128(O *o)
+{
+    W *w;
+    w = data_ov008_02139d10->f0;
+    o->f1d0 = data_ov008_02139d10->f14;
+    o->f88 = data_ov008_02139d10->f4;
+    o->f84 = data_ov008_02139d10->f8;
+    o->f1d4 = 0xffff;
+    o->f1d7 = 1;
+    if (o != 0) {
+        func_020b18dc(o->base, 0);
+    }
+    if (o == 0) {
+        w = 0;
+    } else {
+        w = func_020b1084(o->base, w, 0x10, o);
+    }
+    o->f7c = func_020b1888(o->base, 0xb)[5];
+    func_020b48f4(o->f7c, 0);
+    func_020b3790(o->f7c, func_ov008_02138fb4);
+    func_020b2574(o, data_ov008_02139ad0);
+    func_020b278c(o, w->f4, w->f6, w->f8, w->fa);
+}

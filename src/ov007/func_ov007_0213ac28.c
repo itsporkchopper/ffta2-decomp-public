@@ -52,6 +52,7 @@ void func_ov007_0213ac28(S *a) {
     s32 i;
     P *p;
     u32 r;
+    u32 v;
     p = func_020b1888((u8 *)a + 0x24, 0x6e);
     a->p3f0 = p->p14;
     a->f310 = p->f10;
@@ -72,7 +73,7 @@ void func_ov007_0213ac28(S *a) {
     i = 0;
     goto cond;
 body:
-    if (a->f314[i].f8 != 0) {
+    if ((v = a->f314[i].f8) != 0) {
         r = func_020e5260(a->f404);
         a->f394[i] = r;
         if (r != 0) {

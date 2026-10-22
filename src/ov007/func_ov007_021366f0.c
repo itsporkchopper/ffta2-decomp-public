@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 
 typedef struct {
@@ -13,10 +14,10 @@ extern s32 func_ov007_02136648(u32 a, u32 b, u32 c);
 #pragma opt_strength_reduction off
 void func_ov007_021366f0(S *s, u32 mode, u32 key)
 {
-    u16 *a;
     s32 x;
     s32 n;
     s32 j;
+    u16 *a;
     s32 z;
     if (s == 0) {
         return;
@@ -63,3 +64,4 @@ fcond:
     if (n < s->cnt) goto fbody;
 }
 #pragma opt_strength_reduction reset
+#pragma opt_lifetimes reset
