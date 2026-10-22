@@ -12,10 +12,10 @@ extern u8 data_ov013_0213f5c8[];
 
 s32 func_ov013_021360a0(u16 id, u16 n, ...)
 {
-    u16 *p;
-    s32 r;
-    s32 i;
     va_list ap;
+    u16 *p;
+    s32 i;
+    s32 r;
     p = func_ov013_02136048();
     if (p == 0) return 8;
     p[0] = id;

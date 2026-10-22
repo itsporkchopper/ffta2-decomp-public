@@ -111,11 +111,11 @@ s32 func_ov011_0213f408(Self *self) {
     func_02084e74(id, buf);
     func_02009594(&s, 0, 0x24);
     s.w1c = 1;
-    s.h10 = 0x7fff;
+    s.wc = 0;
     s.w0 = 1;
     s.w4 = 0;
     s.w8 = 1;
-    s.wc = 0;
+    s.h10 = 0x7fff;
     s.h12 = 0x10;
     s.w18 = 0;
     s.f1 = 1;

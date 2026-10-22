@@ -20,6 +20,11 @@ s32 func_ov013_021361e8(void)
     s32 r = func_ov013_021361cc();
     if (r != 0) return r;
     func_02007b44(data_ov013_0213f5c0.p->f4, 2);
-    if (*data_ov013_0213f5c0.p->f4 > 1) return 0;
-    return 3;
+    switch (*data_ov013_0213f5c0.p->f4) {
+    case 0:
+    case 1:
+        return 3;
+    default:
+        return 0;
+    }
 }
