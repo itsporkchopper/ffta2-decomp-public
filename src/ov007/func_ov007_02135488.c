@@ -1,16 +1,21 @@
 #include "types.h"
 
-extern u8 *data_ov007_02142960;
+typedef struct {
+    u8 pad[0xa8];
+    s32 b0 : 1;
+    s32 b1 : 1;
+    s32 b2 : 1;
+} S;
+extern S *data_ov007_02142960;
 
 u8 func_ov007_02135488(void)
 {
-    u32 f;
-    if (data_ov007_02142960 == 0) {
+    S *p = data_ov007_02142960;
+    if (p == 0) {
         return 1;
     }
-    f = *(u32 *)(data_ov007_02142960 + 0xa8);
-    if (((s32)(f << 29)) >> 31 == 0) {
+    if (p->b2 == 0) {
         return 0;
     }
-    return (((s32)(f << 30)) >> 31) ? 2 : 1;
+    return p->b1 ? 2 : 1;
 }

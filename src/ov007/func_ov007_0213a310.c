@@ -1,0 +1,48 @@
+#include "types.h"
+typedef struct {
+    u8 pad[0x7c];
+    u8 *p7c;
+} Q;
+typedef struct {
+    u8 pad[0x14];
+    Q *p14;
+} P;
+typedef struct {
+    u8 pad[0x84];
+    u8 f84;
+    u8 pad2[0x1d6 - 0x85];
+    u8 f1d6;
+    u8 pad3[0x1dc - 0x1d7];
+    u32 f1dc;
+    u8 f1e0[0x40];
+    u8 pad4[0x3e4 - 0x220];
+    Q *p3e4;
+    u8 pad5[0x3f4 - 0x3e8];
+    u8 f3f4;
+} S;
+extern P *func_020b1888(void *a, u32 b);
+extern u32 func_020b3968(Q *q);
+extern void func_020b38ec(Q *q);
+extern void func_020b18dc(void *a, u32 b);
+extern void func_020b3790(Q *q, void *cb);
+extern u32 func_ov007_021367d8(u32 a, void *b, u32 c);
+extern u32 func_ov007_0213a280(void);
+void func_ov007_0213a310(S *a, u32 b, u32 c) {
+    u8 *t;
+    P *p = func_020b1888((u8 *)a + 0x24, 0x16);
+    a->p3e4 = p->p14;
+    if (a->f3f4 == 0) {
+        a->f3f4 = func_020b3968(a->p3e4);
+        *(u16 *)((u8 *)a->p3e4 + 0x98) = 0;
+        func_020b38ec(a->p3e4);
+    }
+    t = a->p3e4 ? a->p3e4->p7c : 0;
+    if (t != 0) {
+        func_020b18dc(t + 0x24, 0x3e);
+    }
+    func_020b3790(a->p3e4, func_ov007_0213a280);
+    if (a->f84 == 0) {
+        a->f1d6 = func_ov007_021367d8(b, a->f1e0, 0x40);
+        a->f1dc = c;
+    }
+}

@@ -1,0 +1,153 @@
+#include "types.h"
+
+typedef struct O {
+    u32 pad[2];
+    u32 lo : 22;
+    u32 f : 1;
+    u32 hi : 9;
+} O;
+typedef struct A {
+    u8 pad0[0x7c];
+    u8 f7c;
+    u8 pad1[3];
+    s32 b0 : 1;
+    s32 b1 : 1;
+    s32 b2 : 1;
+    s32 b3 : 1;
+    s32 b4 : 1;
+    s32 b5 : 1;
+} A;
+typedef struct T {
+    u8 pad[4];
+    s16 s4;
+    s16 s6;
+    u16 u8;
+    u16 ua;
+} T;
+typedef struct B {
+    u16 a[8];
+} B;
+
+extern u32 func_020f86fc(void);
+extern u32 func_0210649c(void);
+extern u32 func_ov007_02135614(void);
+extern T *func_020b1084(void *a, u32 b, u32 c, void *d);
+extern O *func_020b1888(void *a, u32 b);
+extern void func_020afb64(O *o, u8 a);
+extern u32 func_ov000_01ffcf68(void);
+extern void func_020e6550(O *o, u32 a, u32 b);
+extern void func_ov007_0213916c(A *a, u32 b, u32 c);
+extern void func_ov007_021391fc(A *a);
+extern void func_020b278c(A *a, s32 b, s32 c, u32 d, u32 e);
+extern void func_020b2574(A *a, B *b);
+extern void func_020b27c4(A *a, u32 b);
+extern void func_020b25c8(A *a);
+extern void func_020b2658(A *a);
+extern void func_020afd68(O *o);
+extern void func_020b2910(A *a);
+extern void func_020b293c(A *a);
+extern void func_020b1fdc(A *a);
+extern u32 func_020b27f8(A *a, u32 b);
+extern u8 data_ov007_02142970[];
+extern u16 data_ov007_0214260e[];
+extern u8 data_ov007_02142784[];
+extern B data_ov007_02142612;
+
+#define G(id) func_020b1888((u8 *)a + 0x24, id)
+
+#pragma opt_strength_reduction off
+u32 func_ov007_0213921c(A *a, u32 *m)
+{
+    switch (m[0]) {
+    case 1: {
+        u8 *d = (u8 *)m[1];
+        T *t;
+        u32 r1;
+        u32 i;
+        B buf;
+        a->f7c = 5;
+        switch (data_ov007_02142970[0]) {
+        case 0:
+            r1 = func_020f86fc();
+            break;
+        case 1:
+            r1 = func_0210649c();
+            break;
+        case 2:
+            r1 = func_ov007_02135614();
+            break;
+        default:
+            r1 = 0;
+            break;
+        }
+        if (a == 0) {
+            t = 0;
+        } else {
+            t = func_020b1084((u8 *)a + 0x24, r1, 10, a);
+        }
+        i = 0;
+        goto cnd;
+bdy:
+        {
+            u32 fl;
+            O *o = G(data_ov007_0214260e[i]);
+            fl = 0;
+            if (data_ov007_02142784[i] == data_ov007_02142970[1]) {
+                fl = 1;
+            }
+            func_020afb64(o, fl);
+            if (fl != 0 && data_ov007_02142970[0] != 2) {
+                func_020e6550(o, 2, func_ov000_01ffcf68());
+            }
+        }
+        i++;
+cnd:
+        if (i < 2) goto bdy;
+        G(0x52)->f = 0;
+        *(u32 *)((u8 *)a + 0x80) = 0;
+        func_ov007_0213916c(a, d[0], *(u16 *)(d + 2));
+        func_ov007_021391fc(a);
+        func_020b278c(a, t->s4, t->s6, t->u8, t->ua);
+        buf = data_ov007_02142612;
+        func_020b2574(a, &buf);
+        if (data_ov007_02142970[0] != 2) {
+            func_020b27c4(a, 0x63);
+        } else {
+            func_020b27c4(a, 0x65);
+        }
+        func_020b25c8(a);
+        break;
+    }
+    case 5:
+        a->b0 = 1;
+        break;
+    case 8:
+        if (a->b1) {
+            func_020b2658(a);
+            a->b1 = 0;
+        }
+        break;
+    case 10:
+        if (data_ov007_02142970[0] == 2) {
+            func_020afd68(G(0x40));
+        } else {
+            func_020b2910(a);
+        }
+        break;
+    case 11:
+        if (data_ov007_02142970[0] != 2) {
+            func_020b293c(a);
+        }
+        break;
+    case 6:
+        a->b3 = 1;
+        if (a->b4) {
+            func_020b1fdc(a);
+        }
+        break;
+    default:
+        return func_020b27f8(a, 0);
+    }
+    return 0;
+}
+#pragma opt_strength_reduction reset

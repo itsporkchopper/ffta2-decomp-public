@@ -1,0 +1,75 @@
+#pragma opt_strength_reduction off
+#include "types.h"
+
+typedef struct { u8 pad[0xe]; s16 y; } B2;
+typedef struct { u8 pad[0x12]; u16 w; } B1;
+
+extern void *func_020b1888(void *p, u32 i);
+extern void *func_020f86fc(void);
+extern void *func_0210649c(void);
+extern void *func_ov007_02135614(void);
+extern u8 *func_020a3ad8(void *p, u32 v);
+extern u8 data_ov007_0214230c[];
+extern u8 data_ov007_02142970[];
+
+void func_ov007_02137724(u8 *p)
+{
+    B1 *o1[3];
+    B2 *o2[3];
+    u8 a[3];
+    u8 b[3];
+    u8 *r;
+    s32 i;
+    s32 d;
+    r = 0;
+    a[0] = data_ov007_0214230c[0x2ec];
+    a[1] = data_ov007_0214230c[0x2ed];
+    a[2] = data_ov007_0214230c[0x2ee];
+    b[0] = data_ov007_0214230c[0x2ef];
+    b[1] = data_ov007_0214230c[0x2f0];
+    b[2] = data_ov007_0214230c[0x2f1];
+    switch (p[0x84]) {
+    case 0:
+    case 3:
+    case 4:
+        switch (data_ov007_02142970[0]) {
+        case 0:
+            r = func_020f86fc();
+            break;
+        case 1:
+            r = func_0210649c();
+            break;
+        case 2:
+            r = func_ov007_02135614();
+            break;
+        }
+        r = func_020a3ad8(r, 9);
+        break;
+    case 1:
+    case 2:
+    case 5:
+        return;
+    }
+    i = 0;
+    goto c1;
+b1:
+    o1[i] = func_020b1888(p + 0x24, a[i]);
+    o2[i] = func_020b1888(p + 0x24, b[i]);
+    i++;
+c1:
+    if (i < 3) goto b1;
+    if (r == 0) {
+        return;
+    }
+    d = *(u16 *)(r + 0xa) - 4;
+    *(s16 *)(p + 0x1e) -= d;
+    *(u16 *)(p + 0x22) += d;
+    i = 0;
+    goto c2;
+b2:
+    o1[i]->w += d;
+    o2[i]->y += d;
+    i++;
+c2:
+    if (i < 3) goto b2;
+}

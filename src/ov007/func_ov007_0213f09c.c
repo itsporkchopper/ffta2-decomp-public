@@ -1,0 +1,64 @@
+#include "types.h"
+
+typedef struct Fl { s32 f0 : 1; s32 f1 : 1; s32 f2 : 1; s32 f3 : 1; s32 f4 : 1; s32 f5 : 1; } Fl;
+typedef struct Arg { u16 a; u16 pad; u32 b; } Arg;
+typedef struct Tbl { u16 v[8]; } Tbl;
+
+extern Tbl data_ov007_021427b8;
+extern void func_020e0ac0(u32 a, u32 b, u32 c, u32 d);
+extern void func_020e0b90(u32 a);
+extern void func_ov007_0213f03c(u8 *p, u32 v);
+extern void func_ov007_0213f050(u8 *p, u32 v);
+extern void func_020b2574(u8 *p, Tbl *t);
+extern void func_020b25c8(u8 *p);
+extern void func_020b1fdc(u8 *p);
+extern void func_020b2658(u8 *p);
+extern s32 func_020b27f8(u8 *p, u32 v);
+
+s32 func_ov007_0213f09c(u8 *p, u32 *m)
+{
+    Fl *fl = (Fl *)(p + 0x80);
+    switch (m[0]) {
+    case 1: {
+        Arg *a = (Arg *)m[1];
+        Tbl t;
+        p[0x7c] = 0x11;
+        *(u32 *)(p + 0x80) = 0;
+        func_020e0ac0(0, 0x70, 0x233b, 0);
+        func_ov007_0213f03c(p, a->a);
+        func_ov007_0213f050(p, a->b);
+        t = data_ov007_021427b8;
+        func_020b2574(p, &t);
+        func_020b25c8(p);
+        break;
+    }
+    case 5:
+        fl->f0 = 1;
+        break;
+    case 8:
+        if (fl->f1) {
+            func_020b2658(p);
+            fl->f1 = 0;
+            if (fl->f5) {
+                Fl *g = (Fl *)(p + 0x80);
+                g->f3 = 1;
+                if (g->f4) {
+                    func_020b1fdc(p);
+                }
+            }
+        }
+        break;
+    case 4:
+        func_020e0b90(0x70);
+        break;
+    case 6:
+        fl->f3 = 1;
+        if (fl->f4) {
+            func_020b1fdc(p);
+        }
+        break;
+    default:
+        return func_020b27f8(p, 0);
+    }
+    return 0;
+}

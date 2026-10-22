@@ -1,0 +1,43 @@
+#include "types.h"
+
+extern u8 *func_020cb288(void);
+extern u32 func_020f4f20(u32 a);
+extern u32 func_020f4f30(u32 a);
+
+s32 func_ov007_02136648(u32 a, u32 b, u32 c)
+{
+    s32 r = 0;
+    u8 *p = func_020cb288();
+    switch (c) {
+    case 1:
+        r = 0xff - func_020f4f20(a);
+        switch (p[0]) {
+        case 1:
+            r = -2;
+            break;
+        case 4:
+            r = -1;
+            break;
+        }
+        break;
+    case 3:
+        switch (b) {
+        case 1:
+        case 2:
+        case 6:
+            r = p[0x10];
+            break;
+        default:
+            r = func_020f4f30(a);
+            break;
+        }
+        break;
+    case 4:
+        r = p[2];
+        break;
+    case 5:
+        r = p[0x13];
+        break;
+    }
+    return r;
+}

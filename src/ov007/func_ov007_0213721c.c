@@ -1,0 +1,81 @@
+#pragma opt_strength_reduction off
+#include "types.h"
+
+typedef struct { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } B;
+
+extern B *func_020b1888(void *p, u32 i);
+extern u8 *func_020cb288(u32 id);
+extern u32 func_020f513c(u32 id);
+extern void func_020b020c(B *b, u32 id, u32 z);
+extern void func_020afc78(B *b, u32 a, u32 v);
+extern u32 func_020f4f08(u32 id);
+extern u32 func_020f4f30(u32 id);
+extern u32 func_020f4f40(u32 id, u32 a);
+extern void func_020b0b90(B *b, u32 v);
+extern u32 func_ov007_021364c0(u32 id);
+extern u32 func_020f5268(u32 id);
+extern u8 data_ov007_0214276c[];
+extern u32 data_ov007_02142970[];
+
+u32 func_ov007_0213721c(u8 *p, void *l, u32 unused, u32 idx)
+{
+    B *b;
+    u32 id;
+    u8 *info;
+    u32 v;
+    s32 i;
+    id = ((u16 *)*(u32 *)(p + 0x90))[idx];
+    info = func_020cb288(id);
+    if (info == 0) {
+        return 0;
+    }
+    b = func_020b1888(l, 4);
+    b->f = func_020f513c(id) != 0;
+    b = func_020b1888(l, 5);
+    func_020b020c(b, (u16)(id + 0x1770), 0);
+    b = func_020b1888(l, 7);
+    func_020afc78(b, 0, info[2]);
+    if (func_020f4f08(id) == 2) {
+        v = info[0x10];
+    } else {
+        v = func_020f4f30(id);
+    }
+    if (v != 0) {
+        b = func_020b1888(l, 0xa);
+        func_020afc78(b, 0, v);
+    } else {
+        i = 0;
+        goto cond;
+body:
+        b = func_020b1888(l, data_ov007_0214276c[i]);
+        func_020b0b90(b, 0x23);
+        i++;
+cond:
+        if ((u32)i < 3) goto body;
+    }
+    v = 0;
+    b = func_020b1888(l, 6);
+    b->f = v;
+    switch (p[0x88]) {
+    case 1:
+    case 2:
+    case 3:
+    case 6:
+        v = func_020f4f40(id, data_ov007_02142970[1]);
+        b = func_020b1888(l, 0xe);
+        func_020afc78(b, 0, v);
+        break;
+    case 4:
+    case 5:
+        if (func_ov007_021364c0(id) != 0) {
+            b = func_020b1888(l, 0x13);
+            b->f = 1;
+            func_020b0b90(b, 8);
+            if (func_020f5268(id) != 0) {
+                func_020b0b90(b, 7);
+            }
+        }
+        break;
+    }
+    return 1;
+}

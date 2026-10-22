@@ -1,0 +1,17 @@
+#include "types.h"
+
+typedef struct A {
+    u8 pad[0x24];
+    u8 o24[0x5c];
+    u32 f80_0 : 5;
+    u32 f80_5 : 1;
+} A;
+
+extern void *func_020b1888(void *a, u32 b);
+extern void func_020afb64(void *a, u8 b);
+
+void func_ov007_0213953c(A *a, s32 b)
+{
+    a->f80_5 = (b == 0);
+    func_020afb64(func_020b1888(a->o24, 0xb), b != 0);
+}

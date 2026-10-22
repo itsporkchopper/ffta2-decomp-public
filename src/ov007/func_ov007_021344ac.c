@@ -1,0 +1,45 @@
+#include "types.h"
+
+typedef struct E {
+    u16 id;
+    u8 pad2[2];
+    u8 n;
+    u8 f5;
+    u8 pad6[2];
+    u32 ptr[6];
+    u8 padx[0x7c - 0x20];
+} E;
+typedef struct Sx {
+    u8 pad0[0x82];
+    u8 count;
+    u8 idx;
+    u8 pad1[0x8c - 0x84];
+    u16 ids[10];
+    u8 pad5[0xa8 - 0xa0];
+    s32 b0 : 1;
+    s32 b1 : 1;
+    s32 b2 : 1;
+    s32 b3 : 1;
+    s32 b4 : 1;
+    s32 b5 : 1;
+    u8 pad3[0xcc - 0xac];
+    E ents[1];
+} Sx;
+
+extern E *func_ov007_02133f48(Sx *a);
+extern void func_020f5618(u32 id);
+extern void func_020cba08(void);
+extern u32 func_ov007_02132fc0(u32 id);
+extern void func_020a0670(u32 a);
+
+void func_ov007_021344ac(Sx *a)
+{
+    E *e = func_ov007_02133f48(a);
+    func_020f5618(e->id);
+    if (a->b0 != 0) {
+        func_020cba08();
+        a->b0 = 0;
+    }
+    a->b0 = func_ov007_02132fc0(e->id);
+    func_020a0670(0);
+}

@@ -1,0 +1,41 @@
+#include "types.h"
+
+typedef struct O {
+    u32 pad[2];
+    u32 lo : 22;
+    u32 f : 1;
+    u32 hi : 9;
+    s16 s;
+    s16 t;
+} O;
+typedef struct P {
+    u32 pad[3];
+    s16 s;
+    s16 t;
+} P;
+
+extern O *func_020b1888(void *a, u32 b);
+extern void func_ov007_02136964(O *o, u32 v);
+
+void func_ov007_0213916c(u8 *a, u32 b, u32 c)
+{
+    s32 f = 0;
+    O *o;
+    if (a == 0) {
+        return;
+    }
+    a[0x84] = b;
+    *(u16 *)(a + 0x86) = c;
+    o = func_020b1888(a + 0x24, 0x51);
+    if (b == 7) {
+        func_ov007_02136964(o, c);
+        f = 1;
+    }
+    o->f = f;
+    if (f != 0) {
+        P *p = (P *)func_020b1888(a + 0x24, 0x2f);
+        P *q = (P *)func_020b1888(a + 0x24, 0x52);
+        p->s = q->s;
+        p->t = q->t;
+    }
+}

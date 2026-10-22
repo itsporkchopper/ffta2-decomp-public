@@ -1,0 +1,78 @@
+#include "types.h"
+
+typedef struct Src { u8 pad[5]; u8 n; struct { u16 v; u8 b; u8 c; } e[4]; } Src;
+typedef struct Dst { u16 a; u16 b; u8 c; u8 d; } Dst;
+typedef struct Ent { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } Ent;
+
+extern u8 data_ov007_02142868[];
+extern u8 data_ov007_02142870[];
+extern u32 func_020f513c(u32 a);
+extern u8 *func_020cb288(u32 a);
+extern Ent *func_020b1888(u8 *p, u32 n);
+extern void func_020b020c(Ent *e, u32 a, u32 b);
+extern void func_020afb64(Ent *e, u32 a);
+extern void func_020afc78(Ent *e, u32 a, u32 b);
+extern u32 func_ov007_0213e2a4(u32 a);
+extern void func_020b0b90(Ent *e, u32 a);
+extern void func_020b0b7c(Ent *e, u32 a);
+extern void func_020f5ad4(u32 a, u8 *b);
+extern void func_020b37c4(u32 a, s32 b, u32 c, u32 d);
+
+#pragma opt_strength_reduction off
+void func_ov007_0213f250(u8 *p, u32 id)
+{
+    u8 buf[0x20];
+    u32 on = 1;
+    u32 a6 = 0;
+    u8 *r5;
+    Ent *e;
+    Ent *e2;
+
+    *(u16 *)(p + 0x84) = id;
+    if (id == 0xffff) {
+        on = 0;
+    } else {
+        a6 = func_020f513c(id);
+    }
+    r5 = func_020cb288(id);
+    e = func_020b1888(p + 0x24, 0xf);
+    e->f = on;
+    if (on) {
+        func_020b020c(e, (u16)(id + 0x1770), 0);
+    }
+    func_020b1888(p + 0x24, 0x14)->f = on;
+    e2 = func_020b1888(p + 0x24, 0x11);
+    func_020afb64(e2, (u8)on);
+    if (on) {
+        func_020afc78(e2, 0, r5[2]);
+    }
+    e2 = func_020b1888(p + 0x24, 0x10);
+    r5 = (u8 *)func_ov007_0213e2a4(id);
+    on = (r5 != 0);
+    e2->f = on;
+    if (on) {
+        func_020b0b90(e2, data_ov007_02142868[(u32)r5]);
+        func_020b0b7c(e2, data_ov007_02142870[(u32)r5]);
+    }
+    func_020b1888(p + 0x24, 0x19)->f = (on && a6 != 0);
+    func_020b1888(p + 0x24, 9)->f = 0;
+    p[0x86] = 0;
+    if (on) {
+        s32 i = 0;
+        func_020f5ad4(*(u16 *)(p + 0x84), buf);
+        goto cond;
+    body:
+        {
+            Dst *q = (Dst *)(p + 0x88) + p[0x86];
+            q->a = *(u16 *)(buf + 6 + i * 4) + 0x2af8;
+            q->b = *(u16 *)(buf + 6 + i * 4);
+            q->c = 1;
+            q->d = buf[8 + i * 4];
+            i++;
+            p[0x86] = p[0x86] + 1;
+        }
+    cond:
+        if (i < buf[5]) goto body;
+    }
+    func_020b37c4(*(u32 *)(p + 0xac), *(s16 *)(*(u8 **)(p + 0xac) + 0x9e), p[0x86], 0);
+}

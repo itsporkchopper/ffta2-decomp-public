@@ -1,0 +1,32 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad[0x21];
+    u8 v;
+} S;
+extern S *func_020cb288(void);
+extern s32 func_020caed0(u32 a);
+extern u8 *func_020cb1d4(u32 a);
+
+u8 func_ov007_0213681c(void)
+{
+    S *s = func_020cb288();
+    s32 i;
+    if (func_020caed0(0xb) == 0 || func_020caed0(8) == 0) {
+        return 0;
+    }
+    i = 1;
+    goto cond;
+body:
+    {
+        u8 *e = func_020cb1d4(i);
+        u8 v = s->v;
+        if (v >= e[1] && v <= e[2]) {
+            return i;
+        }
+    }
+    i++;
+cond:
+    if (i < 0x15) goto body;
+    return 0;
+}

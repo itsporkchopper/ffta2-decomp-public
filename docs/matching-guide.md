@@ -127,3 +127,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   (`tools/find_fragments.py --merge` folds such fragments back).
 - `cmp r0,#2; beq A; cmp r0,#6; b end` is a `switch` with an empty
   `case 6: break;`, not an if/else.
+- `*(u8 *)(idx + base)` vs `base[idx]` flips the `ldrb rX, [a, b]` operand
+  order. Declaring a callee with fewer args than it really takes can free
+  r1 and line up the caller's registers. A `static inline` helper with its
+  own null check reproduces a redundant `moveq/bxeq` double check.

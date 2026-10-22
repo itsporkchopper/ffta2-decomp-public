@@ -1,0 +1,47 @@
+#include "types.h"
+
+typedef struct E {
+    u16 id;
+    u8 pad2[2];
+    u8 n;
+    u8 f5;
+    u8 pad6[2];
+    u32 ptr[6];
+} E;
+
+extern void func_02009594(void *p, u32 v, u32 n);
+extern void func_ov007_02133708(u8 *r, u32 id, u32 *ptrs, u32 cnt);
+extern u8 *func_020cbac8(void);
+extern u8 *func_020cbab8(void);
+extern void func_ov007_02133a28(u8 *out, u32 id, u8 *ent, u8 *arr, u32 cnt);
+
+void func_ov007_021341d4(u8 *a, s32 idx)
+{
+    s32 off;
+    E *e;
+    u8 *r;
+    u8 *t;
+    u8 *q;
+    if (a == 0) {
+        return;
+    }
+    off = idx * 0x7c;
+    e = (E *)(a + 0xcc + off);
+    if (e->id == 0) {
+        return;
+    }
+    r = a + 0xec + off;
+    func_02009594(r, 0, 0x54);
+    if (e->n != 0) {
+        func_ov007_02133708(r, e->id, e->ptr, 6);
+        e->f5 = r[0xb];
+    }
+    a += 0x140;
+    func_02009594(a + off, 0, 6);
+    if (e->n == 0) {
+        return;
+    }
+    t = func_020cbac8();
+    q = func_020cbab8();
+    func_ov007_02133a28(a + off, e->id, r, t, q != 0 ? q[1] : 0);
+}

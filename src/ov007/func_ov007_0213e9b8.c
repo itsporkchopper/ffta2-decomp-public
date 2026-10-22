@@ -1,0 +1,68 @@
+#include "types.h"
+
+typedef struct Fl { s32 f0 : 1; s32 f1 : 1; s32 f2 : 1; s32 f3 : 1; s32 f4 : 1; } Fl;
+typedef struct Cfg { u8 pad[4]; s16 a; s16 b; u16 c; u16 d; } Cfg;
+
+extern Cfg *func_020b1084(u8 *p, u32 a, u32 b, u8 *c);
+extern u8 *func_020b1888(u8 *p, u32 n);
+extern void func_02009594(void *p, u32 v, u32 n);
+extern void func_020b278c(u8 *p, s32 a, s32 b, u32 c, u32 d);
+extern void func_020b25c8(u8 *p);
+extern void func_020b27c4(u8 *p, u32 v);
+extern void func_020b1fdc(u8 *p);
+extern void func_020b2658(u8 *p);
+extern s32 func_020b27f8(u8 *p, u32 v);
+extern void func_ov007_0213e8a4(u8 *p);
+extern void func_ov007_0213e764(u8 *p);
+
+s32 func_ov007_0213e9b8(u8 *p, u32 *m)
+{
+    Fl *fl = (Fl *)(p + 0x80);
+    switch (m[0]) {
+    case 1: {
+        u32 *ip = (u32 *)m[1];
+        u32 id;
+        Cfg *c;
+        u8 *r;
+        p[0x7c] = 0xf;
+        id = *ip;
+        if (p == 0) {
+            c = 0;
+        } else {
+            c = func_020b1084(p + 0x24, id, 8, p);
+        }
+        func_02009594(p + 0xb8, 0, 6);
+        r = func_020b1888(p + 0x24, 0);
+        *(s16 *)(p + 0xb8) = *(s16 *)(r + 0xc);
+        *(s16 *)(p + 0xba) = *(s16 *)(r + 0xe);
+        *(u32 *)(p + 0x80) = 0;
+        func_020b278c(p, c->a, c->b, c->c, c->d);
+        func_020b25c8(p);
+        func_020b27c4(p, 0x63);
+        if (p != 0) {
+            *(u32 *)(p + 0x70) = 0x4e20;
+        }
+        break;
+    }
+    case 5:
+        fl->f0 = 1;
+        break;
+    case 8:
+        func_ov007_0213e8a4(p);
+        func_ov007_0213e764(p);
+        if (fl->f1) {
+            func_020b2658(p);
+            fl->f1 = 0;
+        }
+        break;
+    case 6:
+        fl->f3 = 1;
+        if (fl->f4) {
+            func_020b1fdc(p);
+        }
+        break;
+    default:
+        return func_020b27f8(p, 0);
+    }
+    return 0;
+}

@@ -1,0 +1,89 @@
+#include "types.h"
+typedef struct {
+    u8 pad[0x7c];
+    u8 *p7c;
+} Q;
+typedef struct {
+    u8 pad[0x10];
+    u16 f10;
+    u16 f12;
+    Q *p14;
+} P;
+typedef struct {
+    u8 pad[8];
+    u32 f8;
+    u8 pad2[0x14];
+} Ee;
+typedef struct {
+    u8 pad[0x88];
+    u16 f88;
+    u8 pad2[0x309 - 0x8a];
+    u8 f309;
+    u8 pad3[0x30c - 0x30a];
+    s16 f30c;
+    s16 f30e;
+    u16 f310;
+    u16 f312;
+    Ee f314[4];
+    u32 f394[4];
+    u8 pad4[0x3f0 - 0x3a4];
+    Q *p3f0;
+    u8 pad5[0x3f7 - 0x3f4];
+    u8 f3f7;
+    u8 pad6[0x404 - 0x3f8];
+    u32 f404;
+} S;
+extern P *func_020b1888(void *a, u32 b);
+extern u32 func_020b3968(Q *q);
+extern void func_020b38ec(Q *q);
+extern void func_020b18dc(void *a, u32 b);
+extern void func_020b3790(Q *q, void *cb);
+extern void func_0208fac0(void *a, void *b);
+extern u8 func_ov007_0213e440(u32 a, void *b, u32 c);
+extern void func_02009594(void *a, u32 b, u32 c);
+extern u32 func_020e5260(u32 a);
+extern u32 func_0206d78c(u32 a);
+extern void func_02040720(u32 a, u32 b);
+extern u32 func_ov007_0213a70c(void);
+
+#pragma opt_strength_reduction off
+void func_ov007_0213ac28(S *a) {
+    u8 *t;
+    s32 i;
+    P *p;
+    u32 r;
+    p = func_020b1888((u8 *)a + 0x24, 0x6e);
+    a->p3f0 = p->p14;
+    a->f310 = p->f10;
+    a->f312 = p->f12;
+    if (a->f3f7 == 0) {
+        a->f3f7 = func_020b3968(a->p3f0);
+        *(u16 *)((u8 *)a->p3f0 + 0x98) = 0;
+        func_020b38ec(a->p3f0);
+    }
+    t = a->p3f0 ? a->p3f0->p7c : 0;
+    if (t != 0) {
+        func_020b18dc(t + 0x24, 0x3e);
+    }
+    func_020b3790(a->p3f0, func_ov007_0213a70c);
+    func_0208fac0(&a->f30c, &a->f30e);
+    a->f309 = func_ov007_0213e440(a->f88, a->f314, 4);
+    func_02009594(a->f394, 0, 0x10);
+    i = 0;
+    goto cond;
+body:
+    if (a->f314[i].f8 != 0) {
+        r = func_020e5260(a->f404);
+        a->f394[i] = r;
+        if (r != 0) {
+            r = func_0206d78c(r);
+            if (r != 0) {
+                func_02040720(r, 0);
+            }
+        }
+    }
+    i++;
+cond:
+    if (i < a->f309) goto body;
+}
+#pragma opt_strength_reduction reset

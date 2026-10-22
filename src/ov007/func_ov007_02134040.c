@@ -1,0 +1,34 @@
+#include "types.h"
+
+typedef struct Ent7c { u32 w0; u32 w4; u32 w8; u8 pad[0x7c - 12]; } Ent7c;
+typedef struct Sx {
+    u8 pad0[0xa8];
+    s32 b0 : 1;
+    s32 b1 : 1;
+    s32 b2 : 1;
+    s32 b3 : 1;
+    s32 b4 : 1;
+    s32 b5 : 1;
+    u8 pad1[0x2bc - 0xac];
+    u32 f2bc;
+} Sx;
+
+extern Ent7c *func_ov007_02133f48(Sx *a);
+extern BOOL func_020acea4(u32 a);
+
+void func_ov007_02134040(Sx *a)
+{
+    Ent7c *p = func_ov007_02133f48(a);
+    if (p == 0) {
+        a->b3 = 0;
+        return;
+    }
+    if (p->w8 != 0) {
+        a->f2bc = p->w8;
+        if (func_020acea4(p->w8) == 0) {
+            a->b3 = 1;
+        }
+    } else {
+        a->b3 = 0;
+    }
+}

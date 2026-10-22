@@ -1,0 +1,30 @@
+#include "types.h"
+extern u32 func_020f4f08(u32 a);
+extern u32 func_020f5268(u32 a);
+u32 func_ov007_0213e2a4(u32 a)
+{
+    if (a == 0xffff) return 0;
+    switch (func_020f4f08(a)) {
+    case 1:
+    case 2:
+        return 1;
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 10:
+    case 11:
+        if (func_020f5268(a) != 0) return 3;
+        return 2;
+    case 7:
+    case 8:
+    case 12:
+        return 3;
+    case 9:
+        return 4;
+    case 13:
+        return 5;
+    default:
+        return 0;
+    }
+}

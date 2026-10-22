@@ -1,12 +1,22 @@
 #include "types.h"
 
-extern u8 *data_ov007_02142960;
+typedef struct {
+    u8 pad[0x7b];
+    u8 f;
+} E;
+typedef struct {
+    u8 pad0[0x80];
+    u8 b80, b81, b82, b83;
+    u8 pad1[0xcc - 0x84];
+    E e[1];
+} S;
+extern S *data_ov007_02142960;
 
 u32 func_ov007_02135730(void)
 {
-    u8 *p = data_ov007_02142960;
+    S *p = data_ov007_02142960;
     if (p == 0) {
         return 6;
     }
-    return p[p[0x83] * 0x7c + 0xcf];
+    return p->e[p->b83].pad[3];
 }

@@ -1,0 +1,94 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad0[0x84];
+    u8 f84;
+    u8 pad85;
+    u16 f86;
+    u8 f88;
+    u8 f89;
+    u8 pad8a[2];
+    u32 f8c;
+    u8 f90[2];
+    u8 pad92[0xd0 - 0x92];
+    u8 fd0;
+    u8 padd1[0xfc - 0xd1];
+    u32 ffc_pad : 4;
+    s32 ffc_4 : 1;
+    void *f100;
+} O;
+
+typedef struct {
+    u8 a;
+    u8 b;
+    u8 pad[2];
+    u32 w;
+} Msg;
+
+extern u8 data_ov007_02142970;
+extern void func_02009650(void *, void *, u32);
+extern void func_02009594(void *, u32, u32);
+extern u8 func_ov007_021362b4(u32);
+extern void func_020f5ad4(u32, void *, u32);
+extern u8 func_ov007_0213df34(u32, void *, u32);
+extern void func_ov007_0213c9ec(void *);
+extern void func_020e50b8(void *);
+extern u32 func_ov007_02136894(u32, void *, void *, u32);
+extern void *func_020e501c(void *, u32, void *);
+
+u32 func_ov007_0213ca5c(O *o, u32 a1, u32 a2, void *src)
+{
+    struct { u8 a[0x20]; Msg m; u8 b[0x20]; } L;
+    u8 cnt = 0;
+    u32 w;
+    u32 r5;
+    if (src != 0) {
+        func_02009650(src, o->f90, 2);
+    } else {
+        func_02009594(o->f90, cnt, 2);
+    }
+    o->f84 = a1;
+    o->f86 = a2;
+    o->f89 = func_ov007_021362b4(o->f84);
+    o->f88 = o->f90[0];
+    o->fd0 = 9;
+    switch (o->f84) {
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 8:
+    case 9:
+        func_020f5ad4(o->f86, (u8 *)o + 0x92, 0);
+        o->fd0 = func_ov007_0213df34(o->f86, (u8 *)o + 0xb0, 0);
+        r5 = 3;
+        break;
+    case 0:
+        r5 = 4;
+        break;
+    case 7:
+        r5 = 5;
+        break;
+    }
+    func_ov007_0213c9ec(o);
+    if (o->f100 != 0) {
+        func_020e50b8(o->f100);
+        o->f100 = 0;
+    }
+    if (o->ffc_4) {
+        return 0;
+    }
+    w = r5 | (o->f86 << 16);
+    L.m.a = 6;
+    L.m.b = 0xff;
+    L.m.w = w;
+    cnt++;
+    if (o->f84 == 5 && data_ov007_02142970 != 2) {
+        cnt = cnt + func_ov007_02136894(o->f86, L.b, L.a, 4);
+    }
+    o->f100 = func_020e501c(&L.m, cnt, o);
+    o->f8c = L.m.w;
+    return 1;
+}
