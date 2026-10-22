@@ -186,3 +186,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - A variable assigned more than once splits into separate register webs;
   using a call result directly as an expression (`a->p = f(x, 0x10)->w14`)
   instead of reusing a local fixed an r5/r6 swap.
+- `0x7fff` emitted as `rsb rX, ip, #0x8000` (not a pool load) appears only
+  when a 1 was stored to a struct earlier; ordering a `t.a = 1` store first
+  reproduced it and fixed a param register swap.

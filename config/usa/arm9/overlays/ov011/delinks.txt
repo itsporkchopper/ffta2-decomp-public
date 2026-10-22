@@ -63,3 +63,27 @@ src/ov011/func_ov011_02133f08.c:
 src/ov011/func_ov011_02133f78.c:
     complete
     .text       start:0x02133f78 end:0x021345dc
+
+src/ov011/func_ov011_021345dc.c:
+    complete
+    .text       start:0x021345dc end:0x021345f4
+
+src/ov011/func_ov011_021345f4.c:
+    complete
+    .text       start:0x021345f4 end:0x02134638
+
+src/ov011/func_ov011_02134638.c:
+    complete
+    .text       start:0x02134638 end:0x02134688
+
+src/ov011/func_ov011_02134688.c:
+    complete
+    .text       start:0x02134688 end:0x021346bc
+
+src/ov011/func_ov011_021346bc.c:
+    complete
+    .text       start:0x021346bc end:0x0213471c
+
+src/ov011/func_ov011_0213471c.c:
+    complete
+    .text       start:0x0213471c end:0x02134744

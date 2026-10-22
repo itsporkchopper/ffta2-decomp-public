@@ -1,0 +1,68 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad[0xc];
+    void (*cb)(s32);
+} Self;
+
+extern u8 *data_ov010_021357a0;
+
+extern void func_020b26d8(u32 a);
+extern s32 func_020b204c(u32 a);
+extern void func_0201dcb8(u32 a);
+extern void func_02101f00(void *a, s32 b);
+extern void func_0210221c(void *a, s32 b, s32 c);
+extern void func_021025a8(void *a, s32 b, s32 c);
+extern void func_02026e88(void);
+extern void func_02083d20(void);
+extern void func_020a3924(u32 a);
+extern void func_020a2c4c(void);
+extern void func_020a3cb8(void);
+extern void func_020b1950(void);
+extern void func_02042534(u32 a, s32 b, s32 c);
+extern void func_020423a0(u32 a);
+extern void func_0201f188(void *a);
+extern void func_020a152c(void);
+
+#define Q (data_ov010_021357a0)
+#define W32(o) (*(s32 *)(Q + (o)))
+#define WAITH(o) { u32 h = W32(o); for (;;) { if (func_020b204c(h)) break; ((Self *)self)->cb(1); } }
+
+void func_ov010_02134704(u8 *self)
+{
+    s32 i;
+
+    func_020b26d8(W32(0x1c));
+    func_020b26d8(W32(0x20));
+    func_020b26d8(W32(0x24));
+    func_020b26d8(W32(0x28));
+    func_020b26d8(W32(0x2c));
+    WAITH(0x1c);
+    WAITH(0x20);
+    WAITH(0x24);
+    WAITH(0x28);
+    WAITH(0x2c);
+    i = 0;
+    goto cond;
+body:
+    func_0201dcb8(((u32 *)Q)[i]);
+    i++;
+cond:
+    if (i < 6) goto body;
+    func_02101f00(Q + 0x30, 1);
+    func_0210221c(Q + 0x54, 0, 1);
+    func_0210221c(Q + 0x78, 2, 1);
+    func_021025a8(Q + 0x9c, 0, 1);
+    func_021025a8(Q + 0xc4, 2, 1);
+    func_02026e88();
+    func_02083d20();
+    func_020a3924(W32(0x18));
+    func_020a2c4c();
+    func_020a3cb8();
+    func_020b1950();
+    func_02042534(W32(0x10c), 2, 0);
+    ((Self *)self)->cb(2);
+    func_020423a0(W32(0x10c));
+    func_0201f188(Q);
+    func_020a152c();
+}
