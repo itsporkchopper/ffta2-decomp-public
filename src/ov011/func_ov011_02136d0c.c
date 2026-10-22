@@ -77,7 +77,7 @@ extern u32 func_020850f8(u16, s32, s32);
 extern u32 func_020a51d4(void *, u32);
 extern u8 *func_ov011_021345dc(Self *);
 extern s32 func_020efde8(u8 *, u32, s32, u8 *);
-extern u32 func_02019f48(u32, u32);
+extern u32 _u32_div_f(u32, u32);
 extern void func_02009594(void *, s32, s32);
 extern void func_020a5450(void *, u32);
 extern void func_020b37c4(void *, s32, s16, s32);
@@ -150,7 +150,7 @@ body: {
             e->b16 = 1;
             e->mid = 100;
         } else {
-            e->mid = func_02019f48((v & 0x7f) * 100, e->lo);
+            e->mid = _u32_div_f((v & 0x7f) * 100, e->lo);
         }
         sub = (Sub *)(tab + 0x88) + i;
         sub->f204 = 1;

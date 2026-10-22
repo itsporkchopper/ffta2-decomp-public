@@ -400,3 +400,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   an s32 temp (else `rsbs`).
 - A pool-loaded literal 0 with no relocation (`ldr r0,=0`) is another
   absolute-symbol case (main's call to func_02041e44).
+- `_u32_div_f` (u32 `/` and `%`, quotient r0, remainder r1) is now named
+  (was func_02019f48). A u64-returning extern of a div helper reads both.
+  MSL-style printf: va_arg is `*(s32 *)((ap += 4) - 4)` on `char *ap`;
+  `opt_common_subs off` stops the loop-top `*fmt` reload being CSE'd.

@@ -2,7 +2,7 @@
 
 typedef struct E12 { u32 v; u32 b; u32 c; } E12;
 extern u32 func_020b4e18(u32 a, u32 b);
-extern u32 func_02019f48(u32 a, u32 b);
+extern u32 _u32_div_f(u32 a, u32 b);
 
 #pragma opt_strength_reduction off
 u8 func_ov007_021339c4(E12 *a)
@@ -20,6 +20,6 @@ body:
     i++;
 cond:
     if (i < 6) goto body;
-    return func_02019f48(sum, n);
+    return _u32_div_f(sum, n);
 }
 #pragma opt_strength_reduction reset

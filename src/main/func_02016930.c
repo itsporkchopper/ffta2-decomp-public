@@ -3,7 +3,6 @@
 #define HI(x) (*(1 + (s32 *)&(x)))
 #define LO(x) (*(u32 *)&(x))
 
-#pragma opt_lifetimes off
 double func_02016930(double x)
 {
     u32 i;
@@ -66,4 +65,3 @@ double func_02016930(double x)
     LO(x) = i1;
     return x;
 }
-#pragma opt_lifetimes reset
