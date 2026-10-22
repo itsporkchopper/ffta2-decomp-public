@@ -1307,3 +1307,51 @@ src/main/func_0200ab2c.c:
 src/main/func_0200c148.c:
     complete
     .text       start:0x0200c148 end:0x0200c170
+
+src/main/func_0200c120.c:
+    complete
+    .text       start:0x0200c120 end:0x0200c148
+
+src/main/func_0200ac2c.c:
+    complete
+    .text       start:0x0200ac2c end:0x0200ac78
+
+src/main/func_0200ac78.c:
+    complete
+    .text       start:0x0200ac78 end:0x0200ac9c
+
+src/main/func_0200ac9c.c:
+    complete
+    .text       start:0x0200ac9c end:0x0200ad24
+
+src/main/func_0200d9c8.c:
+    complete
+    .text       start:0x0200d9c8 end:0x0200da40
+
+src/main/func_0200e084.c:
+    complete
+    .text       start:0x0200e084 end:0x0200e08c
+
+src/main/func_0200ea7c.c:
+    complete
+    .text       start:0x0200ea7c end:0x0200ea94
+
+src/main/func_0200ea94.c:
+    complete
+    .text       start:0x0200ea94 end:0x0200eaac
+
+src/main/func_0200eaac.c:
+    complete
+    .text       start:0x0200eaac end:0x0200eac4
+
+src/main/func_0200eb30.c:
+    complete
+    .text       start:0x0200eb30 end:0x0200eba4
+
+src/main/func_0200e008.c:
+    complete
+    .text       start:0x0200e008 end:0x0200e044
+
+src/main/func_0200eba4.c:
+    complete
+    .text       start:0x0200eba4 end:0x0200ebdc

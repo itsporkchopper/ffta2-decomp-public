@@ -1,13 +1,12 @@
 #include "types.h"
 
-extern struct { u32 a; u32 b; } data_02120958;
-extern void func_0200c6d8(void);
+extern u32 data_02120958;
+extern void func_0200c6d8(u32);
 
-void func_0200c120(void)
+void func_0200c120(u32 a)
 {
-    if (data_02120958.a != 0) {
-        return;
+    if (data_02120958 == 0) {
+        data_02120958 = 1;
+        func_0200c6d8(a);
     }
-    data_02120958.a = 1;
-    func_0200c6d8();
 }

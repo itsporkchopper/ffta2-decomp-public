@@ -366,3 +366,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   non-volatile u32 stores.
 - s64 `/` calls `_ll_sdiv`, a secondary entry at 0x02019b44 inside
   func_02019b34 (integrator: needs a symbol).
+- Variadic functions (`push {r0-r3}` prologue) match with hand-written
+  va_start (`(char *)&n + 4`) and va_arg (`*(T *)((ap += 4) - 4)`) macros.
+  `if ((p = f()) == 0) return;` fixed a param/local register swap.
