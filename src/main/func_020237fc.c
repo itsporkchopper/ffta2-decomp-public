@@ -1,0 +1,49 @@
+#include "types.h"
+
+typedef struct {
+    u32 a;
+    u32 b;
+    u32 c;
+    u32 d;
+    u32 e;
+    u32 f;
+    u32 g;
+} E;
+
+extern E data_02127f28[8];
+extern s32 func_02023b74(u32, E *);
+extern void func_020275a0(u32);
+extern void func_020276fc(u32);
+
+#pragma opt_strength_reduction off
+void func_020237fc(u32 key)
+{
+    s32 i = 0;
+    E *e;
+    goto cond;
+body:
+    e = &data_02127f28[i];
+    if (e->a == 0) {
+        return;
+    }
+    if (e->d == key) {
+        if (func_02023b74(e->b, e) == 0) {
+            func_020275a0(e->c);
+        } else {
+            func_020276fc(e->d);
+        }
+        goto cond2;
+    body2:
+        data_02127f28[i] = data_02127f28[i + 1];
+        i++;
+        if (data_02127f28[i - 1].a == 0) goto done;
+    cond2:
+        if (i < 7) goto body2;
+    done:
+        data_02127f28[7].a = 0;
+        return;
+    }
+    i++;
+cond:
+    if (i < 8) goto body;
+}

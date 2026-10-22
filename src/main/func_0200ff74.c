@@ -21,8 +21,15 @@ extern void func_0200fea4(void);
 extern void func_0200fe50(void);
 BOOL func_0200ff74(S *a) {
     G *g = &data_02120b20;
-    u32 r6, r7, r8, r1;
-    u32 r9, r10, r5;
+
+    u32 r1;
+    u32 r5;
+    u32 r6;
+    u32 r7;
+    u32 r8;
+    u32 r9;
+    u32 r10;
+
     r1 = r8 = r7 = r6 = 0;
     r9 = g->f20;
     r10 = r9 & 0x1f;
@@ -45,8 +52,8 @@ BOOL func_0200ff74(S *a) {
     if (r8 != 0) {
         if (((g->f1c | r5) & 0x1ff) == 0) r7 = 1;
     }
-    a->f4 = (data_0211bac8->f60 & ~0x7000000) | 0xa1000000;
     if (r7 != 0 && r5 != 0) r6 = 1;
+    a->f4 = (data_0211bac8->f60 & ~0x7000000) | 0xa1000000;
     if (r6 != 0) {
         u32 irq = func_02008b2c();
         if (r5 < g->f118) {

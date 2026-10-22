@@ -35,6 +35,7 @@ extern u32 func_02036aac(u32, u32, u32);
 Obj *func_02022060(u8 *src, u32 flag)
 {
     s32 i;
+    u32 *q;
     s32 k;
     s32 j;
     Obj *o;
@@ -114,8 +115,9 @@ Obj *func_02022060(u8 *src, u32 flag)
             j = 0;
             goto c5;
         b5:
+            q = s->p;
             k = j * 2 + 1;
-            s->p[k] += 0x1555;
+            q[k] += 0x1555;
             j++;
         c5:
             if (j < s->c) goto b5;

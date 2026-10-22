@@ -24,8 +24,8 @@ void func_0201e698(T *t, u32 a, u32 b, u32 c, s32 d, u32 e, u32 f)
     T2 t2;
     S s;
     u32 h;
-    u8 b0;
     u8 b1;
+    u8 b0;
     u32 q;
     u32 w;
     if (d > 0) {
@@ -54,7 +54,8 @@ void func_0201e698(T *t, u32 a, u32 b, u32 c, s32 d, u32 e, u32 f)
     h = func_02054da8(&s, &t2);
     func_0205370c();
     if (q == 0) {
-        while (func_0205355c(h) != 2) {
+        for (;;) {
+            if (func_0205355c(h) == 2) break;
             t->f0c(1);
         }
         for (;;) {
