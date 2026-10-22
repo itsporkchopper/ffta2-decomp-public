@@ -1299,3 +1299,11 @@ src/main/func_0200ab20.c:
 src/main/func_02009ffc.c:
     complete
     .text       start:0x02009ffc end:0x0200a084
+
+src/main/func_0200ab2c.c:
+    complete
+    .text       start:0x0200ab2c end:0x0200ac2c
+
+src/main/func_0200c148.c:
+    complete
+    .text       start:0x0200c148 end:0x0200c170

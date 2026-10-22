@@ -358,3 +358,11 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `extern const T tab[]` (const on extern tables too) lets loads schedule
   before a preceding global store. A constant base kept in a register across
   a branch needs `u32 base = K;` plus `#pragma opt_propagation off`.
+- mwcc will not CSE loads across stores to another pointer: hoist shared
+  operands (a matrix column) into locals; 64-bit products then take the
+  ROM's `umull+mla` form. `s += (s64)v->y * v->y;` as separate statements
+  can match where one summed expression does not. A struct return of two
+  s32 is `s64` (ldm). `stm` over hardware registers needs plain
+  non-volatile u32 stores.
+- s64 `/` calls `_ll_sdiv`, a secondary entry at 0x02019b44 inside
+  func_02019b34 (integrator: needs a symbol).
