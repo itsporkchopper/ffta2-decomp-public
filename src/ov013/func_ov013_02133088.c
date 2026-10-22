@@ -1,39 +1,45 @@
 #include "types.h"
 
 typedef struct { u32 w[48]; } E;
+typedef struct { u8 p[4]; u8 k0, k1, k2, k3, k4, k5; } A;
 extern E data_ov013_0213c24c[];
-extern u8 data_ov013_0213c250[][0xc0];
-extern u8 data_ov013_0213c251[][0xc0];
-extern u8 data_ov013_0213c252[][0xc0];
-extern u8 data_ov013_0213c253[][0xc0];
-extern u8 data_ov013_0213c254[][0xc0];
-extern u8 data_ov013_0213c255[][0xc0];
+extern u8 data_ov013_0213c250[];
+extern u8 data_ov013_0213c251[];
+extern u8 data_ov013_0213c252[];
+extern u8 data_ov013_0213c253[];
+extern u8 data_ov013_0213c254[];
+extern u8 data_ov013_0213c255[];
 extern s32 data_ov013_0213d14c;
 extern s32 data_ov013_0213d16c;
 
 #pragma opt_strength_reduction off
-void func_ov013_02133088(E *a)
+#pragma opt_lifetimes off
+void func_ov013_02133088(A *a)
 {
-    s32 n = data_ov013_0213d14c;
-    s32 i = 0;
-    u8 *k = (u8 *)a;
+    s32 i;
+s32 m4;
+s32 m3;
+s32 m2;
+s32 m1;
+s32 m0;
+s32 n;
+    n = data_ov013_0213d14c;
+    i = 0;
     goto cond;
 body:
-    {
-        s32 m0 = 0, m1 = 0, m2 = 0, m3 = 0, m4 = 0;
-        if (data_ov013_0213c250[i][0] == k[4] && data_ov013_0213c251[i][0] == k[5]) m0 = 1;
-        if (m0) { if (data_ov013_0213c252[i][0] == k[6]) m1 = 1; }
-        if (m1) { if (data_ov013_0213c253[i][0] == k[7]) m2 = 1; }
-        if (m2) { if (data_ov013_0213c254[i][0] == k[8]) m3 = 1; }
-        if (m3) { if (data_ov013_0213c255[i][0] == k[9]) m4 = 1; }
-        if (m4) goto done;
-    }
+    m4 = 0; m3 = 0; m2 = 0; m1 = 0; m0 = 0;
+    if (data_ov013_0213c250[i * 0xc0] == a->k0 && data_ov013_0213c251[i * 0xc0] == a->k1) m0 = 1;
+    if (m0) { if (data_ov013_0213c252[i * 0xc0] == a->k2) m1 = 1; }
+    if (m1) { if (data_ov013_0213c253[i * 0xc0] == a->k3) m2 = 1; }
+    if (m2) { if (data_ov013_0213c254[i * 0xc0] == a->k4) m3 = 1; }
+    if (m3) { if (data_ov013_0213c255[i * 0xc0] == a->k5) m4 = 1; }
+    if (m4) goto done;
     i++;
 cond:
     if (i < n) goto body;
 done:
     if (i < n) return;
     data_ov013_0213d16c = 0;
-    data_ov013_0213c24c[n] = *a;
+    data_ov013_0213c24c[n] = *(E *)a;
     data_ov013_0213d14c++;
 }

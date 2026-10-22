@@ -4,7 +4,7 @@ extern void func_0201d8b4(void);
 extern void func_02040630(u32);
 extern void func_0201d9b0(void);
 extern void func_0201e0ac(u32);
-extern void func_02041e44(u32, u32);
+extern void func_02041e44(void *, u32);
 extern void func_020065f4(u32, void *);
 extern void func_02020818(void);
 extern void func_0201f5bc(void);
@@ -29,7 +29,7 @@ void main(void) {
     func_02040630(0);
     func_0201d9b0();
     func_0201e0ac(0x100);
-    func_02041e44(0, 1);
+    func_02041e44((void *)0, 1);
     func_020065f4(1, func_0201d6c0);
     func_02020818();
     func_0201f5bc();

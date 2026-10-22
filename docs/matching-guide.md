@@ -295,3 +295,14 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   reproduces a separately hoisted +1 base for stride-3 arrays.
 - A bitfield flag stored as `if (c == 0) f = 0; else f = 1;` gives the
   `biceq; bicne; orrne` order.
+- Literal-pool order equals the source order of first reference; keep
+  pointer-assignment order fixed when permuting. `status = create(...);
+  self->slot = status; a = self->slot;` (store then reload into a local)
+  fixed an r4/r5 swap that statement-order search could not.
+- Open: case-8 style `cmp r0,#1` selects with `moveq #0 ... movne #1` in
+  func_ov011_0213c79c, 021367e4, 021385e8, 0213b864, 0213fd48 (one fix would
+  unblock all).
+- `tst r0,#0x200; movne #1; moveq #0; cmp #0` needs a static inline BOOL
+  helper wrapping the call and the mask test, not a local flag.
+- Store-scheduling diffs around a local struct init: a scripted random
+  shuffle (with duplicated stores allowed) found matches manual tries missed.
