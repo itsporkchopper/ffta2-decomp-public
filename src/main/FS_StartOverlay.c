@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_common_subs off
+#pragma opt_propagation off
 
 typedef struct { u8 b[0x14]; } T;
 
@@ -31,9 +33,9 @@ void FS_StartOverlay(O *o)
     if (*(u16 *)0x027ffc40 == 2) {
         BOOL ok = 0;
         if (o->hi & 2) {
-            T *s = data_0211e8d4;
             T *t = data_0211e8d4;
-            u32 cnt = ((u32)s - (u32)t) / sizeof(T);
+            T *s = data_0211e8d4;
+            s32 cnt = t - s;
             if (o->f0 < cnt) {
                 ok = func_0200cb24(&s[o->f0], o->f4, n);
             }

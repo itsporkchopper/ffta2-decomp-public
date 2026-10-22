@@ -745,7 +745,7 @@ func_02019cf4 kind:function(arm,size=0x48) addr:0x02019cf4
 func_02019d00 kind:label(arm) addr:0x02019d00
 _s32_div_f kind:function(arm,size=0x20c) addr:0x02019d3c
 func_02019f48 kind:function(arm,size=0x1e4) addr:0x02019f48
-.L_02019f50 kind:label(arm) addr:0x02019f50
+func_02019f50 kind:label(arm) addr:0x02019f50
 func_0201a144 kind:function(arm,size=0x544) addr:0x0201a144
 func_0201a688 kind:function(arm,size=0x4) addr:0x0201a688
 func_0201a68c kind:function(arm,size=0x2c) addr:0x0201a68c
@@ -915,9 +915,9 @@ func_0201ddf0 kind:function(arm,size=0x8) addr:0x0201ddf0
 func_0201ddf8 kind:function(arm,size=0x8) addr:0x0201ddf8
 func_0201de00 kind:function(arm,size=0x40) addr:0x0201de00
 func_0201de40 kind:function(arm,size=0xb0) addr:0x0201de40
-.L_0201de78 kind:label(arm) addr:0x0201de78
-.L_0201de84 kind:label(arm) addr:0x0201de84
-.L_0201deb4 kind:label(arm) addr:0x0201deb4
+func_0201de78 kind:label(arm) addr:0x0201de78
+func_0201de84 kind:label(arm) addr:0x0201de84
+func_0201deb4 kind:label(arm) addr:0x0201deb4
 func_0201def8 kind:function(arm,size=0x98) addr:0x0201def8
 func_0201df90 kind:function(arm,size=0x1c) addr:0x0201df90
 func_0201dfac kind:function(arm,size=0x100) addr:0x0201dfac

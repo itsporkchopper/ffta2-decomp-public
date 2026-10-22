@@ -13,17 +13,25 @@ void func_02012e04(Dec *dec, s32 new_length)
     char c;
     char *p;
     s32 carry;
+    char *t;
+    s32 len;
 
     if (new_length < 0) {
-        goto zero;
-    }
-    if (new_length >= dec->length) {
+zero:
+        dec->exp = 0;
+        dec->length = 1;
+        dec->text[0] = '0';
         return;
     }
-    p = dec->text + new_length;
-    c = *p - '0';
+    len = dec->length;
+    if (new_length >= len) {
+        return;
+    }
+    t = dec->text;
+    p = t + new_length + 1;
+    c = *--p - '0';
     if (c == 5) {
-        char *q = dec->text + dec->length;
+        char *q = t + len;
         do {
             q--;
         } while (q > p && *q == '0');
@@ -57,9 +65,4 @@ void func_02012e04(Dec *dec, s32 new_length)
         goto zero;
     }
     dec->length = new_length;
-    return;
-zero:
-    dec->exp = 0;
-    dec->length = 1;
-    dec->text[0] = '0';
 }
