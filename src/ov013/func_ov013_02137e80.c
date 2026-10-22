@@ -27,9 +27,9 @@ extern void func_ov013_02137abc(void);
 void func_ov013_02137e80(B *p, s32 v)
 {
     u32 old;
-    s32 ok;
-    s32 h;
     s32 n;
+    s32 h;
+    s32 ok;
     s32 idx;
     s32 r;
 

@@ -309,3 +309,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - A dead `mov r3,rX` right before a call is a hidden 4th arg. Re-reading a
   byte after a store through another char array needs a volatile cast to
   stop CSE.
+- A hoisted `mov rN,#1` before a shift-test needs `u32 one = 1;` with
+  `#pragma opt_propagation off`. Paired 2D-indexed buffer accesses need
+  `#pragma opt_common_subs off` to stop a `b+(h<<9)` pointer CSE.

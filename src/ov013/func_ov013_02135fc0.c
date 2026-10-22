@@ -1,0 +1,33 @@
+#include "types.h"
+
+typedef struct {
+    u16 flag;
+    u16 pad;
+    u32 p;
+} G;
+
+extern u32 func_02008b2c(void);
+extern void func_02008b40(u32 v);
+extern s32 func_ov013_021361cc(void);
+extern s32 func_ov013_02136230(s32 a, s32 b);
+extern void func_ov013_02136670(void);
+extern void func_0200ac2c(s32 a, s32 b);
+extern G data_ov013_0213f5c0;
+
+s32 func_ov013_02135fc0(void)
+{
+    u32 s = func_02008b2c();
+    s32 r;
+    if (func_ov013_021361cc() != 0) {
+        func_02008b40(s);
+        return 3;
+    }
+    r = func_ov013_02136230(1, 0);
+    if (r != 0) return r;
+    func_ov013_02136670();
+    func_0200ac2c(10, 0);
+    data_ov013_0213f5c0.p = 0;
+    data_ov013_0213f5c0.flag = 0;
+    func_02008b40(s);
+    return 0;
+}

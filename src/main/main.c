@@ -23,8 +23,6 @@ extern void func_0201d6c0(void);
 extern u32 data_02126000;
 
 void main(void) {
-    u32 *p;
-    u32 z, one;
     func_0201d8b4();
     func_02040630(0);
     func_0201d9b0();
@@ -37,17 +35,14 @@ void main(void) {
     func_0201d990();
     func_0201f3a8();
     func_0201d968();
-    z = 0;
-    one = 1;
-    p = &data_02126000;
     for (;;) {
         func_02004d64();
         func_0201e8a8();
         func_020ca554();
         func_02113d8c();
-        func_0201d9d0(z, z);
+        func_0201d9d0(0, 0);
         func_0201edbc();
-        *p = *p + 1;
-        func_0201e25c(one);
+        data_02126000++;
+        func_0201e25c(1);
     }
 }
