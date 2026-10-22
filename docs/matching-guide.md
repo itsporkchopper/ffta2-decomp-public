@@ -263,3 +263,11 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   (`u32 n`) and casts `(u16)n` at the use. A missing struct pad can turn
   field offsets into `base+0x500` forms. `switch (x - 0x60)` with explicit
   empty/duplicate cases gives a 6-entry jump table.
+- `c ? z : 1` is eq-first (`moveq rX,rZ; movne rX,#1`) only when z is not
+  provably constant; a local `z = 0` flips it to ne-first.
+- Message handlers: if the ROM uses r2 for a switch or fn-pointer temp while
+  r1 looks dead, r1 (the msg param) is still live as an argument; declare
+  callees and fn-pointer fields as `(self, msg)`. A duplicated store
+  (`b->f = 0; b->f = 0;`) stops mwcc folding a +8 base into the displacement.
+- Params-in-lowest-registers (params r4-r6, locals higher in ROM) is not
+  fixable by declaration order; open.
