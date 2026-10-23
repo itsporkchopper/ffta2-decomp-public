@@ -4,6 +4,7 @@ typedef struct {
     u8 b[0x44];
 } E;
 
+#pragma opt_strength_reduction off
 void func_0203dc10(u8 *o)
 {
     u32 i = 0;

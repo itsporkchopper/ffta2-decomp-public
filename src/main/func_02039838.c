@@ -74,10 +74,16 @@ extern void func_02030454(void *);
 extern void func_02039ce8(O *, void *, s32);
 extern s32 func_02029e7c(s32);
 
+#pragma opt_lifetimes off
 s32 func_02039838(O *o, s32 dt)
 {
-    s32 ret = 0;
+    s32 k;
+    s32 n;
+    s32 c;
     s32 i;
+    E *e;
+    s32 h;
+    s32 ret = 0;
     s32 sec;
     data_02128f3c = o;
     o->f68 = (o->f68 + dt) & 0x7fffffff;
@@ -86,14 +92,13 @@ s32 func_02039838(O *o, s32 dt)
     goto c0;
 b0:
     {
-        E *e = o->a[i];
+        e = o->a[i];
         if (e != 0) {
-            s32 h = e->f4;
-            s32 c = e->fc;
+            h = e->f4;
+            c = e->fc;
             if (func_0203a58c(e, dt, i) == 0) {
                 if (func_0202f804(h, (s8)c) == 0) {
-                    s32 k;
-                    s32 n = e->f0->f3;
+                    n = e->f0->f3;
                     k = 1;
                     goto ck;
 bk:
@@ -143,12 +148,12 @@ b1:
         S *s = o->f60;
         u32 k = s->f2[i];
         if (k != 0 && s->f1a[i] > o->f64) {
-            if (s->f1a[i] > sec) {
-                ret |= 2;
-            } else {
+            if (s->f1a[i] <= sec) {
                 func_02039ce8(o, s->p[k], -1);
                 if (i == 0) data_021289dc->f1fc = o->f6e - 1;
                 ret |= 1;
+            } else {
+                ret |= 2;
             }
         }
     }

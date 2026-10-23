@@ -505,3 +505,9 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Dead empty or sum-only loops the ROM keeps need a volatile bound
   (`((volatile O *)o)->h14`) plus the goto-cond form. A chained pointer bump
   matches as `a = p; p += n; b = p; p += n;`.
+- `n->x = f(); r = n->x;` instead of `r = f(); n->x = r;` fixed a compare
+  register. A function returning an unmodified r1 on its default path takes
+  it as an unused 2nd param.
+- `#pragma opt_lifetimes off` makes the ROM's spilled locals appear at the
+  right slots (`volatile` locals land at the wrong offsets). Two loads from
+  one base in reverse order: read through a `volatile` struct pointer.

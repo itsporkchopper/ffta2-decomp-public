@@ -4,10 +4,14 @@ typedef struct { u8 pad[0xc]; s16 n; } H;
 extern E *func_0203c160(H *);
 u32 func_0203c16c(H *h)
 {
-    E *p = func_0203c160(h);
-    s32 n = h->n;
-    s32 i = 0;
-    u32 sum = n * 4;
+    E *p;
+    s32 i;
+    u32 sum;
+    s32 n;
+    p = func_0203c160(h);
+    n = h->n;
+    i = 0;
+    sum = n * 4;
     goto cond;
 body:
     sum += (*(u32 *)((u8 *)p + p[i].b) - 1) * 8 + 0x10;
