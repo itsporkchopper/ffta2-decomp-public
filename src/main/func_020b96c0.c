@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 
 typedef struct {
     u8 p0[0xc];
@@ -26,16 +27,18 @@ static inline BOOL nz4(U *u)
 void func_020b96c0(U *u, s32 flag)
 {
     u16 buf[0x2a];
-    s32 cnt = 0;
-    s32 found = 0;
-    s32 i;
-    s32 j;
-    s32 k;
     s32 r;
+    U *pp;
+    s32 k;
     U *p;
+    s32 i;
     u8 *q;
+    s32 cnt;
+    s32 found;
     u16 v;
 
+    cnt = 0;
+    found = 0;
     if (z6(u)) return;
     if (nz4(u)) return;
     if (u->fc & 0x8000) return;
@@ -60,12 +63,12 @@ c1:
         i = 0;
         goto c2;
     b2:
-        p = func_020b5278((U *)q, 0x4a);
-        r = func_020b95c0(u, p);
+        pp = func_020b5278((U *)q, 0x4a);
+        r = func_020b95c0(u, pp);
         if (r == 1) {
             found = 1;
         } else if (r == 0) {
-            buf[cnt] = func_020b4e18(p, 9);
+            buf[cnt] = func_020b4e18(pp, 9);
             cnt++;
         }
         i++;
@@ -79,16 +82,16 @@ c1:
 b3:
     v = func_020b92f4(u);
     found = 0;
-    j = 0;
+    i = 0;
     goto c4;
 b4:
-    if (v == buf[j]) {
+    if (v == buf[i]) {
         found = 1;
         goto e4;
     }
-    j++;
+    i++;
 c4:
-    if (j < cnt) goto b4;
+    if (i < cnt) goto b4;
 e4:
     if (found == 0) {
         u->fc = v;

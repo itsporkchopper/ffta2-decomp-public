@@ -1,0 +1,79 @@
+#include "types.h"
+extern u8 *func_020bd280(void);
+extern u32 func_020b4e18(u8 *o, u32 m);
+extern u32 func_020b5980(u8 *o, u32 k);
+extern s32 func_020bb4e0(u32 *a, u32 *b);
+extern void func_02009594(void *, u32, u32);
+extern void func_0208a780(void *buf, void *base, s32 size, s32 n, s32 (*cmp)(u32 *, u32 *));
+static inline BOOL z(u8 *o) {
+    return func_020b4e18(o, 6) == 0;
+}
+static inline BOOL has(u8 *o, u32 m) {
+    return (func_020b4e18(o, 8) & m) != 0;
+}
+#pragma opt_strength_reduction off
+s32 func_020bb50c(u32 *out, s32 max, s32 mode) {
+    u8 buf[100];
+    u32 arr[24];
+    u8 *o;
+    s32 n;
+    s32 i;
+    s32 a;
+    s32 b;
+    o = func_020bd280();
+    n = 0;
+    i = 0;
+    goto cond;
+body:
+    if (z(o)) goto next;
+    a = 0;
+    b = 0;
+    if (!has(o, 1)) {
+        if (!has(o, 4)) b = 1;
+    }
+    if (b != 0) {
+        if (!has(o, 0x20)) a = 1;
+    }
+    if (a == 0) goto next;
+    if (mode == 0) {
+        if (has(o, 0x200)) goto next;
+        if (func_020b5980(o, 1) != 0) goto next;
+    } else if (mode == 2) {
+        if (func_020b4e18(o, 4) != 0) goto next;
+        if (has(o, 0x200)) goto next;
+    }
+    if (out != 0) out[n] = (u32)o;
+    n++;
+    if (n > max) {
+        n = max;
+        goto end;
+    }
+next:
+    i++;
+    o += 0x11c;
+cond:
+    if (i < max) goto body;
+end:
+    if (out != 0 && mode != 1) {
+        if (n > 2) {
+            func_02009594(arr, 0, 0x60);
+            if (n > 0x18) n = 0x18;
+            i = 0;
+            goto c1;
+b1:
+            arr[i] = out[i];
+            i++;
+c1:
+            if (i < n) goto b1;
+            func_0208a780(buf, arr, 4, n, func_020bb4e0);
+            i = 0;
+            goto c2;
+b2:
+            out[i] = arr[i];
+            i++;
+c2:
+            if (i < n) goto b2;
+        }
+    }
+    return n;
+}

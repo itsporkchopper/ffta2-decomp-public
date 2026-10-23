@@ -1,0 +1,24 @@
+#include "types.h"
+extern u32 func_020b4e18(u32 o, u32 m);
+extern u32 func_020b51d4(u32 o);
+static inline BOOL has(u32 o, u32 m) {
+    return (func_020b4e18(o, 8) & m) != 0;
+}
+BOOL func_020bb32c(u32 o) {
+    s32 a;
+    s32 b;
+    if (has(o, 4)) goto yes;
+    a = 0;
+    b = 0;
+    if (!has(o, 1)) {
+        if (!has(o, 4)) b = 1;
+    }
+    if (b != 0) {
+        if (!has(o, 0x20)) a = 1;
+    }
+    if (a == 0) goto no;
+yes:
+    if (func_020b51d4(o) != 0) return 1;
+no:
+    return 0;
+}

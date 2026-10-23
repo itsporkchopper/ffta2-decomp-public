@@ -4,7 +4,7 @@
 extern s32 func_020b4e18(void *o, s32 n);
 extern u8 *func_020bca94(void);
 extern void *func_020b5278(void *p, s32 n);
-extern s32 func_02019d3c(s32 a, s32 b);
+extern s32 _s32_div_f(s32 a, s32 b);
 
 static inline BOOL z6(void *o) { return func_020b4e18(o, 6) == 0; }
 static inline BOOL t1(void *o) { return (func_020b4e18(o, 8) & 1) != 0; }
@@ -26,7 +26,9 @@ u8 func_020b8dcc(void)
     cnt = 0;
     i = 0;
 
-    for (; i < 0x12; i++, p += 0x48) {
+    goto cond;
+body:
+
         e = func_020b5278(p, 0x4a);
         if (!z6(e)) {
             s9 = 0;
@@ -46,11 +48,15 @@ u8 func_020b8dcc(void)
                 cnt++;
             }
         }
-    }
+    
+    i++;
+    p += 0x48;
+cond:
+    if (i < 0x12) goto body;
     if (cnt == 0) {
         sum = 1;
     } else {
-        sum = func_02019d3c(sum, cnt);
+        sum = _s32_div_f(sum, cnt);
     }
     if (sum > 99) {
         sum = 99;

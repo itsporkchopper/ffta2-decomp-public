@@ -6,8 +6,9 @@ extern s32 func_020b6140(s32 o, s32 n);
 
 s32 func_020b8ee0(s32 a, s32 sel, s32 c, s32 d, s32 mn, s32 mx)
 {
-    u32 m3;
     s32 base;
+    s32 w;
+    u32 m3;
     s32 lvl;
     s32 q;
     s32 v;
@@ -15,7 +16,7 @@ s32 func_020b8ee0(s32 a, s32 sel, s32 c, s32 d, s32 mn, s32 mx)
 
     m3 = func_0201eb88(0) % 3;
     base = func_020b4e18(a, sel);
-    c = func_020b6140(a, c) * 10;
+    w = func_020b6140(a, c) * 10;
     lvl = func_020b4e18(a, 0xe);
     if (sel == 0x11) {
         if (lvl == 1) {
@@ -25,9 +26,9 @@ s32 func_020b8ee0(s32 a, s32 sel, s32 c, s32 d, s32 mn, s32 mx)
         }
         if (func_0201eb88(0) % 100 < q) {
             if (lvl > 1) {
-                c = 10;
+                w = 10;
             }
-            base += c / 10;
+            base += w / 10;
         }
     } else {
         if (lvl == 1) {
@@ -45,9 +46,10 @@ s32 func_020b8ee0(s32 a, s32 sel, s32 c, s32 d, s32 mn, s32 mx)
             t -= v;
         }
         if (lvl > 1) {
-            c = 0;
+            w = 0;
         }
-        base += (c + t) / 10;
+        t += w;
+        base += t / 10;
     }
     if (base > mx) {
         base = mx;

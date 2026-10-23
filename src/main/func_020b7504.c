@@ -37,12 +37,14 @@ static inline BOOL c20(void *w)
 
 s32 func_020b7504(s32 n, E *out, void *w, Fl *f)
 {
-    E *tmp = 0;
+    s32 j;
+    s32 found;
+    s32 i;
     s32 half;
     u32 cnt;
-    s32 i, j;
-    s32 found;
     Rec *rec;
+    E *tmp = 0;
+    s32 total;
 
     if (n <= 0) {
         return 0;
@@ -55,7 +57,7 @@ s32 func_020b7504(s32 n, E *out, void *w, Fl *f)
         return 0;
     }
     half = n / 2;
-    n = func_020b6f68((s16)half, tmp, w, f);
+    total = func_020b6f68((s16)half, tmp, w, f);
     cnt = 0;
     i = 0;
     goto icond;
@@ -87,7 +89,7 @@ ibody:
 next:
     i++;
 icond:
-    if (i < n) goto ibody;
+    if (i < total) goto ibody;
 done:
     if (tmp != 0) {
         func_02009594(tmp, 0, half << 3);

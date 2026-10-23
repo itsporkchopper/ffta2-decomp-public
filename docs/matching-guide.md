@@ -786,3 +786,13 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   at 2 diffs. Leave such drafts unregistered and move on.
 - `x = c ? t->h4 : (u16)0` into a u16 local avoids an lsl/lsr truncation
   that a plain 0 produced.
+- Under `opt_lifetimes off`, a temp declared inside a block
+  (`{ s32 xx = base + i; ... }`) gets a scratch register like the ROM.
+  `(u8)(i + 253) <= 1` gives `add #0xfd; and #255` where `(u8)(i - 3)`
+  folds to `sub`.
+- Giant jump-table switches match straight when the case bodies are
+  emitted in ROM address order (script it). `push {r0-r3}` with a callee
+  getting `&param`: a param whose address is taken.
+- Splitting `v = (h * n) / 100` into `t = h; t = t * n; v = t / 100` fixed
+  an ip/r3 swap. `((volatile El *)e)->f29 = 0` stops adjacent bitfield-store
+  merging.

@@ -3,7 +3,7 @@
 
 extern s32 func_020b4e18(void *o, s32 n);
 extern u8 *func_020bd280(void);
-extern s32 func_02019d3c(s32 a, s32 b);
+extern s32 _s32_div_f(s32 a, s32 b);
 
 static inline BOOL z6(void *o) { return func_020b4e18(o, 6) == 0; }
 static inline BOOL t20(void *o) { return (func_020b4e18(o, 8) & 0x20) != 0; }
@@ -20,18 +20,24 @@ u8 func_020b8c88(u32 flags)
     cnt = 0;
     i = 0;
 
-    for (; i < 0x18; i++, p += 0x11c) {
+    goto cond;
+body:
+
         if (!z6(p)) {
             if (!t20(p)) {
                 sum += func_020b4e18(p, 0xe);
                 cnt++;
             }
         }
-    }
+    
+    i++;
+    p += 0x11c;
+cond:
+    if (i < 0x18) goto body;
     if (cnt == 0) {
         sum = 1;
     } else {
-        sum = func_02019d3c(sum, cnt);
+        sum = _s32_div_f(sum, cnt);
     }
     if (flags & 4) {
         sum += 2;
