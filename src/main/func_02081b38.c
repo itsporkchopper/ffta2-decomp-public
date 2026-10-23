@@ -72,8 +72,7 @@ c7c:
     if (func_020620c4(o) != 0) goto adv;
     if (func_020ad8fc(o) != 0) goto adv;
     b[i] = c[i] = 0;
-    p[i] = o;
-    i++;
+    p[i++] = o;
 adv:
     n = next;
 cond:

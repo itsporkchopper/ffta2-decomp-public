@@ -668,3 +668,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   instructions that differ after aligning both listings (0 = MATCH, 99999 =
   compile error). Use it to rank variants in declaration/statement-order
   searches instead of writing a scorer or counting `!` lines.
+- Big drivers: locals the ROM keeps at consecutive sp slots (flag words,
+  counters) go in one local struct in slot order; other address-taken
+  stack objects work better as separate locals declared in reverse memory
+  order. In goto loops `if (c) a = x; else a = y;` fixed a cmov schedule
+  that the ternary did not.

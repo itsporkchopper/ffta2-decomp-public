@@ -1,0 +1,153 @@
+#include "types.h"
+
+typedef struct { float x, y, z, w; } V4;
+typedef struct { s32 x, y, z; } I3;
+typedef struct { u8 pad[0x3c]; float f3c; float f40; } Pd;
+typedef struct { u8 pad[0x1b]; u8 b1b : 4; u8 pad1b : 4; u8 pad2[0x4e]; u16 h6a; } Ent;
+typedef struct { u8 pad[0xc]; u32 f0c; u8 pad2[2]; } Dummy;
+typedef struct { u8 pad[0x10]; u32 f10; u8 pad2[0x5a]; u16 h6a; } Q;
+typedef struct { u8 pad[0x12]; u16 h12_0 : 3; u16 h12_3 : 5; u8 pad2[0x18]; u16 h2c; u16 h2e; } Fc;
+typedef struct { u8 pad[8]; u8 *f08; Fc *f0c; Pd *f10; u8 *f14; u8 pad2[0x10]; u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 brest : 28; } O6;
+typedef struct { u8 pad[8]; O6 *f08; void (*f0c)(s32); } O;
+typedef struct { u8 pad[8]; u16 h8; } Vv;
+
+extern V4 func_0204304c(void *obj, s32 mode, float t);
+extern I3 *func_020eca98(I3 *a, I3 *b);
+extern s32 func_020ecb28(s32 a, s32 b);
+extern void func_0206dc30(void);
+extern void func_0206dc48(s32 a, s32 b, s32 c, u32 d, u32 e, u32 f);
+extern Ent *func_0207b998(Fc *f);
+extern Ent *func_0207b9b0(Fc *f);
+extern u32 func_0205d828(void *a, u32 b);
+extern u32 func_020b4e18(u32 a, u32 b);
+extern void func_0207db8c(O6 *o, u32 id, u32 a, u32 b);
+extern void func_0206e6ac(u32 id, u32 a, u32 b, u32 c, u32 d);
+extern void func_02021c9c(u32 v);
+extern u8 *func_020672ec(void);
+extern s32 func_020643cc(void *a, u32 b);
+extern u32 func_0205913c(void *a, u32 b);
+extern s32 func_0207c654(void *a, u32 b, u32 c);
+extern Vv *func_0207c150(u32 a, u8 *b);
+extern void func_020a2b0c(u32 v);
+extern void func_0206e100(u32 id);
+extern s32 func_020591ec(u32 a);
+
+static inline s32 fxr(float *p) {
+    float v;
+    if (*p > 0.0f) v = 0.5f + 4096.0f * *p;
+    else v = 4096.0f * *p - 0.5f;
+    return (s32)v;
+}
+
+void func_0207e270(O *o) {
+    O6 *s = o->f08;
+    V4 vb, va;
+    I3 ia, ib;
+    V4 sb, sa;
+    u8 buf[0x20];
+    s32 r8, sp8;
+    float t;
+    s32 r9;
+    Ent *e;
+    u32 r8h;
+    s32 r11;
+    s32 i;
+    s32 iy, iz;
+
+    if (s->b0) o->f0c(3);
+    va = func_0204304c(s->f10, 3, 0.0f);
+    vb = func_0204304c(s->f10, 3, s->f10->f40);
+    sb.x = 100.0f * vb.x;
+    sb.y = 100.0f * vb.y;
+    sb.z = 100.0f * vb.z;
+    sa.x = 100.0f * va.x;
+    sa.y = 100.0f * va.y;
+    sa.z = 100.0f * va.z;
+    iz = fxr(&sa.z);
+    iy = fxr(&sa.y);
+    ia.x = fxr(&sa.x);
+    ia.y = iy;
+    ia.z = iz;
+    iz = fxr(&sb.z);
+    iy = fxr(&sb.y);
+    ib.x = fxr(&sb.x);
+    ib.y = iy;
+    ib.z = iz;
+    r8 = (s32)func_020eca98(&ia, &ib);
+    t = 0.0f;
+    goto cond;
+body:
+    vb = func_0204304c(s->f10, 3, t);
+    iz = fxr(&va.z);
+    iy = fxr(&va.y);
+    ia.x = fxr(&va.x);
+    ia.y = iy;
+    ia.z = iz;
+    iz = fxr(&vb.z);
+    iy = fxr(&vb.y);
+    ib.x = fxr(&vb.x);
+    ib.y = iy;
+    ib.z = iz;
+    if (0.0f != t) {
+        sp8 = (s32)func_020eca98(&ia, &ib);
+        r8 = func_020ecb28(r8, sp8);
+    }
+    func_0206dc30();
+    func_0206dc48((s16)(s32)(100.0f * vb.x), (s16)(s32)(100.0f * vb.y), (s16)(s32)(100.0f * vb.z), 0x1f, 0, r8);
+    o->f0c(1);
+    va = vb;
+    t = t + s->f10->f40;
+cond:
+    if (t < s->f10->f3c) goto body;
+    e = func_0207b998(s->f0c);
+    if (s->f0c->h2c & 2) {
+        if (!s->b3) {
+            r8h = func_0205d828(s->f14 + 0x1b8 + 0x9c00, *(u32 *)((u8 *)e + 0x10));
+            {
+                Ent *e2 = func_0207b9b0(s->f0c);
+                s->b3 = 1;
+                *(u32 *)((u8 *)s + 0x10) = (u32)e2 + 0x1c;
+                func_0207db8c(s, 0, func_020b4e18(*(u32 *)((u8 *)e2 + 0x10), 2) & 0xff, 0);
+            }
+            func_0206e6ac(*(u32 *)((u8 *)e + 0x10), e->h6a, 0, e->b1b, 0);
+            func_0206dc30();
+            func_02021c9c(func_020b4e18(*(u32 *)((u8 *)e + 0x10), 2) & 0xff);
+            do {
+                o->f0c(1);
+            } while (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, *(u32 *)((u8 *)e + 0x10)) == 0);
+            {
+                for (;;) {
+                    if (func_0207c654(buf, func_0205913c(buf, r8h), 0) != 0) {
+                        Vv *v = func_0207c150(s->f0c->h2e, s->f08 + 0xc);
+                        if (s->f0c->h12_3 == 0 && v != 0) func_020a2b0c(v->h8);
+                        func_0206e100(*(u32 *)((u8 *)e + 0x10));
+                        break;
+                    }
+                    o->f0c(1);
+                    if (func_020591ec(r8h) != 0) break;
+                }
+            }
+            s->b0 = 0;
+            func_0207e270(o);
+            return;
+        }
+        e = func_0207b9b0(s->f0c);
+    }
+    if (*(u32 *)((u8 *)e + 0x10) != 0) {
+        func_0207db8c(s, func_020b4e18(*(u32 *)((u8 *)e + 0x10), 2) & 0xff, 0, 0);
+        func_0206dc30();
+    } else {
+        func_020a2b0c(0x20);
+        r11 = (r8 - sp8 >= 0) ? -1 : 1;
+        for (i = 0; i < 0xc; i++) {
+            func_0206dc30();
+            func_0206dc48((s16)(s32)(100.0f * vb.x), (s16)(s32)(100.0f * vb.y), (s16)(s32)(100.0f * vb.z), 0x1f, 0, r8 & 0xff);
+            o->f0c(1);
+            r8 = r8 + r11;
+            if (r8 < 0) r8 = 15;
+            if (r8 > 15) r8 = 0;
+        }
+    }
+    func_0206dc30();
+    s->b2 = 0;
+}

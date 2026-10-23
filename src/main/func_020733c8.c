@@ -44,42 +44,44 @@ extern s32 func_02071d24(u8 *g, s32 obj, s32 v2, u16 k, u8 a, u8 b, s32 c, s32 d
 extern void func_020caa18(s32 h);
 extern void func_020e06b0(void);
 extern void func_0206d6bc(void);
+#pragma opt_propagation off
+
 s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, s32 p6, s32 p7, s32 p8, s32 p9, s32 p10, s32 p11)
 {
-    u32 arr138[18];
-    u8 buf88[0xb0];
-    s32 s78[4];
-    S2 s70;
     s16 s6c;
+    u32 arr138[18];
+    S2 s70;
+    u8 buf88[0xb0];
     s16 s6a;
+    void *ent;
+    s32 bf;
     s16 s68;
     s16 s66;
+    s32 s78[4];
     s16 s64;
     s16 s62;
     s16 s60;
+    s32 i9;
+    u8 s57;
+    Hd *hd;
     s16 s5e;
     s16 s5c;
-    s16 s5a;
-    s16 s58;
-    u8 s57;
+    s32 r10;
     u8 s56;
+    s32 bg;
+    s16 s5a;
     u8 s55;
-    u8 s54;
-    Hd *hd;
     s32 cnt4c;
     s32 irq;
     s32 cnt44;
+    s32 flag34;
     s32 t40;
+    u8 s54;
     s32 h3c;
     s32 flag38;
+    s16 s58;
     s32 flag30;
-    s32 flag34;
-    s32 i9;
-    s32 r10;
     s32 v2;
-    void *ent;
-    s32 bg;
-    s32 bf;
     func_02009594(arr138, 0, 0x48);
     irq = func_020a0788();
     if (*(u32 *)(g + 0xc930) & 1) {

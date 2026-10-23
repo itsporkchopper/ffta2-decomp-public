@@ -1,0 +1,34 @@
+#include "types.h"
+
+typedef struct {
+    u8 f0;
+    u8 f1;
+    u16 f2;
+    u8 *f4;
+    u32 f8;
+    u8 fc : 1;
+} S;
+
+extern s32 func_02084a98(s32);
+extern void func_02084844(u16);
+extern u8 func_02084d58(u16, u8 *, s32);
+
+void func_02084fe0(u8 *str, s32 a, S *o)
+{
+    o->fc = 0;
+    if (func_02084a98(a) != 2) {
+        return;
+    }
+    func_02084844(a * 1000);
+    o->f2 = 0;
+    goto cond;
+body:
+    ((volatile S *)o)->f2 = ((volatile S *)o)->f2 + 1;
+cond:
+    if (str[o->f2] != 0) goto body;
+    o->f2 = o->f2 * 2;
+    o->f1 = 3;
+    o->f4 = str;
+    o->f8 = 0;
+    o->f0 = func_02084d58(o->f2, o->f4, o->f8);
+}

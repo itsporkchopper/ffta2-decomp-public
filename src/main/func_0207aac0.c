@@ -50,15 +50,15 @@ extern u8 data_0211c8f4[];
 static inline BOOL chk400(E *e) { return (func_020b4e18(e->f10, 8) & 0x400) != 0; }
 static inline BOOL chk1(E *e) { return (func_020b4e18(e->f10, 8) & 1) != 0; }
 
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
 void func_0207aac0(u8 *a, u8 *b, C *c)
 {
-    u8 *t;
+    u8 *g;
     N *n;
     N *m;
-    N *nx;
     E *e;
-    Z *z;
-    u8 *g;
+    u8 *t;
     if (c->l0c == 0) return;
     t = func_0207b898(b);
     t[0x35] = 2;
@@ -81,7 +81,7 @@ c1:
     g = a + 0x6c;
     goto c3;
 b3:
-    nx = n->next;
+    m = n->next;
     c->l0c = func_020415ec(c->l0c, n);
     if (n->h14 == 3) goto next;
     if (n->h14 == 0 && func_020b5980(n->f10, 1) == 0) goto next;
@@ -101,14 +101,14 @@ work:
     e->h1c = func_02070478(g + 0xc400, 4, 0x4007, data_0211c8f4, e->f10);
     if (e->h1c != 0) {
         func_020f1358(e->h1c, 1);
-        z = func_020427b8(0x20);
-        func_02009594(z, 0, 0x20);
-        z->h10 = e->h1c;
-        z->b1c = 0;
-        *(u32 *)(b + 0x18) = func_020415a0(*(u32 *)(b + 0x18), z);
+        n = func_020427b8(0x20);
+        func_02009594(n, 0, 0x20);
+        ((Z *)n)->h10 = e->h1c;
+        ((Z *)n)->b1c = 0;
+        *(u32 *)(b + 0x18) = func_020415a0(*(u32 *)(b + 0x18), n);
     }
 next:
-    n = nx;
+    n = m;
 c3:
     if (n != 0) goto b3;
 }

@@ -1,0 +1,102 @@
+#include "types.h"
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
+typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
+typedef struct { u8 pad[0xc93d]; s8 f93d; } S;
+extern s32 func_020672ec(void);
+extern void func_020660f4(s32, s32, s32);
+extern void func_02057d30(s32, s32);
+extern void func_0206f0bc(s32);
+extern s32 func_0206f124(void);
+extern void func_02022e8c(s32);
+extern void func_0206d6d8(void);
+extern void func_020478e4(s32, s32, s32, s32);
+extern s32 func_020e02d4(s32);
+extern s32 func_020e0934(void);
+extern s32 func_02020014(void);
+extern s32 func_020e032c(void);
+extern void func_02027f10(s32);
+extern s32 func_020a2840(s32);
+extern void func_020a2824(void);
+extern void func_0206ed34(T *);
+extern void func_02063e84(s32);
+extern void func_02059a8c(s32, s32);
+extern s32 func_020643e8(s32);
+void func_02082154(S *s, s32 flag, T *t)
+{
+    s32 i;
+    s32 ok;
+    s32 v;
+    s->f93d = s->f93d + 1;
+    if (s->f93d > 1) return;
+    func_020660f4(func_020672ec() + 0x9db8, 1, 1);
+    func_02057d30((s32)s + 0x9db8, 0);
+    func_0206f0bc(0);
+    goto c1;
+b1:
+    t->f0c(1);
+c1:
+    if (func_0206f124() == 0) goto b1;
+    func_02022e8c(1);
+    func_0206d6d8();
+    func_020478e4(0, 0, 0, 0);
+    func_020478e4(0, 0, 1, 0);
+w1:
+    ok = 1;
+    i = 0;
+    goto c2;
+b2:
+    if (func_020e02d4(i) == 6) goto n2;
+    if (func_020e02d4(i) != 0) {
+        ok = 0;
+        goto e2;
+    }
+n2:
+    i++;
+c2:
+    if (i < 2) goto b2;
+e2:
+    if (ok == 0) {
+        t->f0c(1);
+        goto w1;
+    }
+    for (;;) {
+        if (func_020e0934() == 6) break;
+        if (func_020e0934() == 0) break;
+        t->f0c(1);
+    }
+    goto c3;
+b3:
+    t->f0c(1);
+c3:
+    if (func_02020014() == 0) goto b3;
+    goto c4;
+b4:
+    t->f0c(1);
+c4:
+    if (func_020e032c() == 0) goto b4;
+    if (flag == 0) {
+        func_02027f10(0);
+    } else {
+        func_02027f10(flag);
+    }
+w5:
+    if (func_020a2840(0) == 0) {
+        t->f0c(1);
+        goto w5;
+    }
+    func_020a2824();
+    func_0206ed34(t);
+    func_02063e84((s32)s + 0x9db8);
+    func_02059a8c((s32)s + 0x9db8, 0);
+    for (;;) {
+        if (func_020672ec() == 0) {
+            v = 1;
+        } else {
+            v = func_020643e8(func_020672ec() + 0x9db8);
+        }
+        if (v != 0) return;
+        t->f0c(1);
+    }
+}

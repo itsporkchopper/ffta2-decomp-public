@@ -10,18 +10,26 @@ extern s32 func_020636dc(s32 a, s32 b, u8 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u3
 typedef struct { u32 pad : 10; u32 b10 : 1; } F28;
 typedef struct { u32 w[4]; u32 f10[3]; u32 f1c[3]; F28 f28; } E;
 #pragma opt_strength_reduction off
+
+#pragma opt_propagation off
+
 s32 func_02072af0(E *arr, s32 n, s32 p2, s32 p3, u8 a, u8 b, s8 pc, s8 pd, u16 e, u16 *p)
 {
-    volatile s32 a3;
-    volatile s32 a2;
-    s8 c;
-    s8 d;
-    s32 r;
-    s32 x2, x3;
     u32 fl;
+    s32 x3;
+    E *ep;
+    u32 m;
     u32 buf[3];
+    volatile s32 a3;
     s32 i;
+    u32 t;
     u32 j;
+    s32 r;
+    volatile s32 a2;
+    s32 x2;
+    s8 d;
+    s8 c;
+    s32 v;
     c = pc;
     d = pd;
     a2 = p2;
@@ -34,9 +42,11 @@ s32 func_02072af0(E *arr, s32 n, s32 p2, s32 p3, u8 a, u8 b, s8 pc, s8 pd, u16 e
         func_02009650(func_020b4e18(a3, 0x27), buf, 12);
         i = 0;
         goto c1;
-b1:     j = 0;
+b1:     ep = &arr[i];
+        j = 0;
         goto c2;
-b2:     buf[j] &= ~arr[i].f10[j];
+b2:     t = buf[j];
+        buf[j] = t & ~ep->f10[j];
         j++;
 c2:     if (j < 3) goto b2;
         i++;
@@ -46,21 +56,25 @@ c1:     if (i < n) goto b1;
         r = func_020636dc(x2, x3, a, b, c, d, e, p, buf);
     }
     if (r != 0) {
-        switch (*p - 0x336) {
+        v = *p;
+        m = fl & 7;
+        v -= 0x36;
+        v -= 0x300;
+        switch (v) {
+        case 12:
+            if (!((fl & 0x100) && m == 1)) {
+                r = 0;
+                break;
+            }
+            r = 0;
+            i = 0;
+            goto c3;
+b3:         if (arr[i].f28.b10) { r = 1; break; }
+            i++;
+c3:         if (i < n) goto b3;
+            break;
         case 0: case 1: case 2: case 11: case 13: case 16: case 18: case 20: case 21: case 22:
             if (fl & 0x1000) r = 0;
-            break;
-        case 12:
-            if ((fl & 0x100) && (fl & 7) == 1) {
-                r = 0;
-                i = 0;
-                goto c3;
-b3:             if (arr[i].f28.b10) { r = 1; break; }
-                i++;
-c3:             if (i < n) goto b3;
-            } else {
-                r = 0;
-            }
             break;
         default:
             break;
