@@ -89,6 +89,7 @@ c##K: \
     break
 
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 u32 func_0202dd74(O *o, u8 *a1, Kd *a2, u32 a3, u32 a4, u32 a5, u32 a6, u8 *a7)
 {
     u8 *base;
@@ -118,6 +119,16 @@ u32 func_0202dd74(O *o, u8 *a1, Kd *a2, u32 a3, u32 a4, u32 a5, u32 a6, u8 *a7)
     switch (a2->k) {
     case 0: POOL(0x1f8, 0);
     case 2: POOL(0x260, 2);
+    case 5: POOL(0x274, 5);
+    case 0xa2: POOL(0x270, 0xa2);
+    case 13: POOL(0x218, 13);
+    case 14: POOL(0x214, 14);
+    case 0xd2: POOL(0x204, 0xd2);
+    case 0xd4: POOL(0x384, 0xd4);
+    case 0xd5: POOL(0x228, 0xd5);
+    case 0xd6: POOL(0x200, 0xd6);
+    case 15: POOL(0x4a8, 15);
+    case 16: POOL(0x214, 16);
     default:
         break;
     }

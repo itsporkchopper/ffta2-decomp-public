@@ -479,3 +479,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Handle-slot lookup `find(h)` (idx = low 6 bits, stride 0x28, compare w0):
   copy the `static inline` from func_02024344. `match.py check` takes about
   0.25 s; cap brute-force order searches near 300 variants.
+- Large functions with params in low regs and locals in r4-r11:
+  `#pragma opt_lifetimes off` plus copying params into locals declared in
+  the ROM's register order (r4 first) gave an exact 0x600-byte match.
+- 64-byte struct returns (`M44 f(...)`) reproduce a hidden r0 return
+  pointer. `(float)f() > 0.001f` gives `_fflt` + `_fgr`.

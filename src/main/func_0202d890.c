@@ -49,6 +49,7 @@ extern void func_02001ec0(void *);
 extern u32 func_02013f88(void);
 extern u32 func_02002cc0(u32, u32);
 
+#pragma opt_propagation off
 void func_0202d890(u8 *o, s32 t)
 {
     V16 vb;
@@ -70,7 +71,6 @@ void func_0202d890(u8 *o, s32 t)
     K *p;
     K *p2;
     H *h;
-    s32 fr;
     s32 w;
     /*E*/
 
@@ -105,7 +105,7 @@ void func_0202d890(u8 *o, s32 t)
         if (p1 != 0) {
             n = ((K **)((u8 *)r + 0x324))[w + 1];
             if (n != 0) {
-                fr = w - idx;
+                w = w - idx;
                 if (p1->f14 <= n->f14) p2 = n;
             }
         }
@@ -130,14 +130,14 @@ void func_0202d890(u8 *o, s32 t)
             if (*(u16 *)(o + 0x16) >= p->f14) *(u16 *)(o + 0x16) = 0;
             break;
         }
-        if (p2 == 0) {
-            s = p->f20[v];
-        } else {
+        if (p2 != 0) {
             s = p->f20[v];
             b = p2->f20[v];
-            func_ov000_01ffe444(&s, 0x1000 - fr);
-            func_ov000_01ffe444(&b, fr);
+            func_ov000_01ffe444(&s, 0x1000 - w);
+            func_ov000_01ffe444(&b, w);
             func_ov000_01ffe94c(&s, &b);
+        } else {
+            s = p->f20[v];
         }
     }
     if (h->f4a0 != 0) {

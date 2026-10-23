@@ -33,8 +33,8 @@ void func_020283a0(u8 *a, void *b, void *c, V *d, V *out)
     func_ov000_01ffd224(&m);
     x = func_ov000_01ffeff4(a + 0x10, b);
     y = func_ov000_01ffeff4(a + 0x20, b);
-    idx = ((u16)y >> 4) * 2;
     v50.x = 0;
+    idx = ((u16)y >> 4) * 2;
     v50.y = (x * data_02114774[idx]) >> 12;
     v50.z = (x * data_02114774[idx + 1]) >> 12;
     func_ov000_01ffd29c(&v50, &v50);
