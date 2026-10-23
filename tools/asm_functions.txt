@@ -103,3 +103,4 @@ _f2d
 _ffixu
 _fflt
 _ffltu
+_ddiv
