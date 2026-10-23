@@ -471,3 +471,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `return f() != 0` with the wrong cmov order: write
   `if (f() == 0) return 0; return 1;`. A u16 param read back as a byte
   (`strh r0,[sp]; ldrb`) needs `u16 t = a; *(u8 *)&t`.
+- Large matrix/quaternion functions with many stack buffers matched from one
+  local struct holding every buffer (u32 arrays for ldm/stm-copied blocks,
+  byte arrays for strb loops; no pad for the outgoing 5th-arg slot).
+- `if (d != 1 && d != 2 && d == 3)` reproduces
+  `cmp 1; cmpne 2; beq; cmp 3; bne`.

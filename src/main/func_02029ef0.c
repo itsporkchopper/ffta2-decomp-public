@@ -1,6 +1,7 @@
 #include "types.h"
 #define MINIT m->a[0] = 0x1000; m->a[1] = 0; m->a[2] = 0; m->a[3] = 0; m->a[4] = 0; m->a[5] = 0x1000; m->a[6] = 0; m->a[7] = 0; m->a[8] = 0; m->a[9] = 0; m->a[10] = 0x1000; m->a[11] = 0;
 typedef struct { s32 x, y, z, w; } V;
+typedef struct { s32 c[4]; } Row;
 typedef struct { s32 a[12]; s32 x, y, z, w; s32 p0, p1; u8 fl : 1; } M;
 typedef struct { u8 pad[0x3c]; u8 type; u8 sub; u8 f3e : 1; } A;
 typedef struct { u8 pad[0xf0]; s32 f0f0; u8 pad2[2]; s8 f0f6; u8 f0f7; u8 f0f8; } S;
@@ -12,8 +13,8 @@ typedef struct {
 extern G *data_021289dc;
 extern V func_ov000_01fff130(A *a, s32 b);
 extern s32 func_0208f200(void);
-extern void func_0208a5f0(s16 *a, s16 *b, s16 *c, s32 d, ...);
-extern void func_02092234(s16 *a, s16 *b, s16 *c, s32 d, s32 e);
+extern void func_0208a5f0(s16 *a, s16 *b, s16 *c, u8 d, u8 e);
+extern void func_02092234(s16 *a, s16 *b, s16 *c, u8 d, u8 e);
 extern void func_02091fe4(s16 *a, s16 *b, s16 *c, s32 d, s32 e, s32 f);
 extern s32 func_020f97d8(void);
 extern void func_0208fac0(s16 *a, s16 *b);
@@ -74,18 +75,19 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
         if (func_020f97d8() == 0) goto L_6;
         {
             M *src = func_020f9acc();
-            s32 i, j;
-            for (i = 0; i < 4; i++)
-                for (j = 0; j < 4; j++)
-                    m->a[i * 4 + j] = src->a[i * 4 + j];
+            s32 i = 0, j;
+            s32 z = 0;
+            for (; i < 4; i++)
+                for (j = z; j < 4; j++)
+                    ((Row *)m)[i].c[j] = ((Row *)src)[i].c[j];
             TAIL;
         }
     case 5:
     L_5:
         if (m->fl == 0 || data_021289dc->b3 == 1) {
             if (func_0208f200()) {
-                u8 p = self->f0f7, q;
-                s16 vx, vy, vz;
+                u32 p = self->f0f7, q;
+                s16 vx, vy, vz, tx, ty, tz;
                 if (p == 0 && self->f0f8 == 0) {
                     p = data_021289dc->f21c;
                     q = data_021289dc->f21d;
@@ -93,12 +95,11 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
                     q = self->f0f8;
                 }
                 if (data_021289dc->b3 || data_021289dc->b4) {
-                    G *g = data_021289dc;
-                    func_02092234(&vx, &vy, &vz, p, q);
-                    vx += g->s21e;
-                    vy += g->s220;
-                    vz += g->s222;
-                    func_02091fe4(&vx, &vy, &vz, vx, vy, vz);
+                    func_02092234(&tx, &ty, &tz, p, q);
+                    tx += data_021289dc->s21e;
+                    ty += data_021289dc->s220;
+                    tz += data_021289dc->s222;
+                    func_02091fe4(&vx, &vy, &vz, tx, ty, tz);
                 } else {
                     func_0208a5f0(&vx, &vy, &vz, p, q);
                 }
@@ -116,15 +117,14 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
             u8 n = a->sub + 1;
             if (func_0208f200()) {
                 u8 p, q;
-                s16 vx, vy, vz;
+                s16 vx, vy, vz, tx, ty, tz;
                 func_02026268(n, &p, &q);
                 if (data_021289dc->b3 || data_021289dc->b4) {
-                    G *g = data_021289dc;
-                    func_02092234(&vx, &vy, &vz, q, p);
-                    vx += g->s21e;
-                    vy += g->s220;
-                    vz += g->s222;
-                    func_02091fe4(&vx, &vy, &vz, vx, vy, vz);
+                    func_02092234(&tx, &ty, &tz, p, q);
+                    tx += data_021289dc->s21e;
+                    ty += data_021289dc->s220;
+                    tz += data_021289dc->s222;
+                    func_02091fe4(&vx, &vy, &vz, tx, ty, tz);
                 } else {
                     func_0208a5f0(&vx, &vy, &vz, p, q);
                 }
@@ -147,6 +147,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
             if (func_0208f200()) {
                 u8 *h = func_0205d828((u8 *)(func_020672ec() + 0x1b8 + 0x9c00), r7);
                 s8 q1 = 0, q0 = 0;
+                s32 neg = -1;
                 s32 k = func_0206deac(r7);
                 s16 v54, v56, v58;
                 if (h == 0) goto L_5;
@@ -179,7 +180,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
                 case 4:
                     func_0206df28(r7, &v54);
                     func_02029d1c(0, &q1, &q0);
-                    q1 = q1 * -1;
+                    q1 = q1 * neg;
                     break;
                 }
                 {
@@ -190,7 +191,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
                     v56 = y - q0;
                     if (g->b3 || g->b4) {
                         s16 s30, s2e, s2c, s2a, s28, s26;
-                        func_02091fe4(&s30, &s2e, &s2c, g->s21e, g->s220, g->s222);
+                        func_02091fe4(&s30, &s2e, &s2c, data_021289dc->s21e, data_021289dc->s220, data_021289dc->s222);
                         func_02091fe4(&s2a, &s28, &s26, 0, 0, 0);
                         s30 -= s2a;
                         s2e -= s28;

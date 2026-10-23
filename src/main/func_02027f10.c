@@ -1,0 +1,34 @@
+#include "types.h"
+
+typedef struct G { s32 f0; s32 f4; s32 f8; } G;
+extern G data_021289cc;
+extern void func_020ab8b0(void);
+extern s32 func_02020e98(void);
+extern void func_02020ef0(u32 a, s32 b);
+extern void func_02023200(u32 a);
+extern void func_02023f58(u32 a, u32 b);
+extern void func_0209083c(void);
+extern s32 func_02090f08(void);
+extern void func_0201db30(u32 a, void *f, u32 c, u32 d);
+extern void func_02027ee4(void);
+
+void func_02027f10(u32 p)
+{
+    s32 r;
+    func_020ab8b0();
+    if (p < 0x289 || p > 0x289 + 0xc) {
+        r = func_02020e98();
+        data_021289cc.f4 = r;
+        func_02020ef0(0x3c, r / 2);
+    } else {
+        data_021289cc.f4 = 0x288 - 0x289;
+    }
+    func_02023200(1);
+    func_02023f58(1, 1);
+    func_0209083c();
+    if (func_02090f08() != 0) {
+        func_0201db30(5, func_02027ee4, 0x400, 0xad);
+    } else {
+        data_021289cc.f8 = 0;
+    }
+}

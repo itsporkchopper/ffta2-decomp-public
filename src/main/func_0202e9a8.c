@@ -58,7 +58,7 @@ extern void *func_020290b4(u32);
 extern void func_ov000_01ffd224(void *);
 extern void func_ov000_01ffd29c(void *, void *);
 extern void func_ov000_01ffe980(void *, void *);
-extern float func_0201955c(s32);
+extern float _fflt(s32);
 extern s32 func_ov000_01ffed38(void *, s32);
 extern void func_0202ed64(void *, s32, s32);
 
@@ -81,6 +81,7 @@ u32 func_0202e9a8(O *o, s32 t)
     s32 i, cnt, base;
     u32 x;
     u8 k;
+    u8 *p;
 
     if (o->fec == 0) return 0;
     n = o->ff8;
@@ -109,9 +110,6 @@ after:
         case 2:
         case 5:
             x = o->fec->f226;
-            goto chk;
-        case 7:
-            x = func_0202ec9c(o);
         chk:
             if (x != 0) {
                 void *m = func_020290b4(o->f10);
@@ -121,24 +119,28 @@ after:
                 }
             }
             break;
+        case 7:
+            x = func_0202ec9c(o);
+            goto chk;
         default:
             break;
         }
         if (o->f24 != 0) {
             *(s64 *)&d = *(s64 *)&va;
             func_ov000_01ffe980(&d, &o->f10c);
-            if (0.0f != func_0201955c(d.x) || 0.0f != func_0201955c(d.y) || 0.0f != func_0201955c(d.z)) {
+            if (0.0f != _fflt(d.x) || 0.0f != _fflt(d.y) || 0.0f != _fflt(d.z)) {
                 *(s64 *)&o->f11c = *(s64 *)&d;
                 *(s64 *)&o->f10c = *(s64 *)&va;
             }
         } else {
-            if (o->f104 == 0) {
-                o->f11c.a = 0;
-                o->f11c.b = 0;
-            } else {
-                *(s64 *)&d = *(s64 *)(o->f104 + 0x50);
+            p = o->f104;
+            if (p != 0) {
+                *(s64 *)&d = *(s64 *)(p + 0x50);
                 func_ov000_01ffe980(&d, o->f104 + 0x60);
                 *(s64 *)&o->f11c = *(s64 *)&d;
+            } else {
+                o->f11c.a = 0;
+                o->f11c.b = 0;
             }
             o->f10c = va;
             o->f12c = 0;

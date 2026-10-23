@@ -27,7 +27,7 @@ extern s32 func_0202f388(void *a, void *b);
 
 s32 func_020313d0(Q *o, X *x, s32 dt)
 {
-    s32 n, m7, r4, r8, r10, fv, t;
+    s32 m7, r4, r8, n, r10, fv, t;
     u8 *p;
     V4 s;
     P *pp;
