@@ -1,0 +1,25 @@
+#include "types.h"
+typedef struct { u8 pad[0x208]; s32 f208; } S;
+extern const char data_0211c068[];
+extern void func_01ff9218(void *, const char *, ...);
+extern s32 func_020bc680(s32, s32);
+s32 func_0203bef4(S *s)
+{
+    s32 a, b;
+    func_01ff9218(s, data_0211c068, &a, &b);
+    switch (b) {
+    case 0: b = 0; break;
+    case 1: b = 1; break;
+    case 2: b = 2; break;
+    case 3: b = 3; break;
+    case 4: b = 4; break;
+    case 5: b = 5; break;
+    case 6: b = 6; break;
+    case 7: b = 7; break;
+    case 8: b = 8; break;
+    case 9: b = 9; break;
+    default: b = 0; break;
+    }
+    s->f208 = func_020bc680(a, b);
+    return 2;
+}

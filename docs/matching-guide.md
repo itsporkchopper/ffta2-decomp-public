@@ -495,3 +495,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   stores did not.
 - Open: a mul-indexed loop where the ROM keeps `i` in a lower register than
   the mul result (func_02031c98, func_02032bb8); nothing tried fixes it.
+- `-x + K` as `rsb; add #K` (no pool load for 0x7fff): split into separate
+  statements (`*p = -v; *p += 0xff; *p += 0x7f00;`). A u16 flag read as
+  `((u32)h << N) >> 31` gives lsr; plain `(u16 << N) >> 31` gives asr.

@@ -67,22 +67,49 @@ extern u32 func_0202e9a8(O *, s32);
     o->ff8 = 0; \
     o->f100 = 0; \
     o->ff4 = (u8 *)o->ffc; \
-    i = 0; \
+    i = 0; zp = 0; zn = 0; kd = (K); \
     goto c##K; \
 b##K: \
     if (i == 0) { \
         off = i * (SZ); \
-        *(E **)(base + off + 0x14) = 0; \
+        *(E **)(base + off + 0x14) = zp; \
     } else { \
         off = i * (SZ); \
         *(E **)(base + off + 0x14) = (E *)(base + (i - 1) * (SZ)); \
     } \
     if (i == o->f14 - 1) { \
-        *(E **)(base + off + 0x18) = 0; \
+        *(E **)(base + off + 0x18) = zn; \
     } else { \
         *(E **)(base + off + 0x18) = (E *)(base + (i + 1) * (SZ)); \
     } \
-    *(u8 *)(base + off) = (K); \
+    *(u8 *)(base + off) = kd; \
+    i++; \
+c##K: \
+    if (i < o->f14) goto b##K; \
+    break
+
+#define POOLP(SZ, K) \
+    base = func_02030338(o->f14 * (SZ), 0); \
+    if (base == 0) goto fail; \
+    func_02009594(base, 0, o->f14 * (SZ)); \
+    o->ffc = (E *)base; \
+    o->ff8 = 0; \
+    o->f100 = 0; \
+    o->ff4 = (u8 *)o->ffc; \
+    i = 0; zp = 0; zn = 0; kd = (K); \
+    goto c##K; \
+b##K: \
+    if (i == 0) { \
+        *(E **)(base + i * (SZ) + 0x14) = zp; \
+    } else { \
+        *(E **)(base + i * (SZ) + 0x14) = (E *)(base + (i - 1) * (SZ)); \
+    } \
+    if (i == o->f14 - 1) { \
+        *(E **)(base + i * (SZ) + 0x18) = zn; \
+    } else { \
+        *(E **)(base + i * (SZ) + 0x18) = (E *)(base + (i + 1) * (SZ)); \
+    } \
+    *(u8 *)(base + i * (SZ)) = kd; \
     i++; \
 c##K: \
     if (i < o->f14) goto b##K; \
@@ -90,11 +117,16 @@ c##K: \
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
+#pragma opt_propagation off
+#pragma opt_lifetimes off
 u32 func_0202dd74(O *o, u8 *a1, Kd *a2, u32 a3, u32 a4, u32 a5, u32 a6, u8 *a7)
 {
-    u8 *base;
     s32 i;
+    u8 kd;
     s32 off;
+    E *zn;
+    E *zp;
+    u8 *base;
 
     data_02128b7c = o;
     func_0202e8c8(o, o->f0d);
@@ -126,7 +158,7 @@ u32 func_0202dd74(O *o, u8 *a1, Kd *a2, u32 a3, u32 a4, u32 a5, u32 a6, u8 *a7)
     case 0xd2: POOL(0x204, 0xd2);
     case 0xd4: POOL(0x384, 0xd4);
     case 0xd5: POOL(0x228, 0xd5);
-    case 0xd6: POOL(0x200, 0xd6);
+    case 0xd6: POOLP(0x200, 0xd6);
     case 15: POOL(0x4a8, 15);
     case 16: POOL(0x214, 16);
     case 1:
