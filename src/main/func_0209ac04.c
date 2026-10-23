@@ -1,0 +1,26 @@
+#include "types.h"
+typedef struct { u8 pad[8]; u32 f8; u8 pad2; u8 fd; u8 pad3[2]; u32 f10; u8 pad4[0x38]; u8 f4c, f4d, f4e, f4f; } O;
+typedef struct { u8 pad[8]; O *o; } R;
+extern R *func_02099128(u32 a, void *b, s32 c, u32 *d);
+extern u32 func_02094160(u32 a);
+extern u8 func_0206deac(u32 a);
+extern void func_0209ac94(void);
+R *func_0209ac04(u32 *a, u8 *b)
+{
+    R *r = func_02099128(0x50, func_0209ac94, *(s16 *)a[1], a);
+    O *o = r->o;
+    u32 v = func_02094160(b[2]);
+    o->f8 = v;
+    o->fd = 0;
+    o->f4c = b[3];
+    o->f10 = 0;
+    o->f4d = b[4];
+    o->f4f = 0;
+    if (o->f4c == 0x1f) {
+        o->f4c = func_0206deac(v);
+    } else if (o->f4c == 0x20) {
+        o->f4f = 1;
+        o->f4c = func_0206deac(v);
+    }
+    return r;
+}

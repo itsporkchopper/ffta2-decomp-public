@@ -9,12 +9,14 @@ extern const D data_0211a2fc[];
 extern N *func_02092808();
 extern void func_02009594();
 extern s32 func_02011d18();
-extern s32 func_02090384();
-extern s32 func_0205d774();
+extern s32 func_02090384(void *, u8, u8);
+extern s32 func_0205d774(u8, u8);
 extern s32 func_020428e0();
 extern s32 func_020928bc();
 extern E *func_02092c9c();
 extern s32 func_02092cfc();
+#pragma opt_strength_reduction off
+static inline BOOL isb2(O *o) { return ((volatile O *)o)->b15 == 2; }
 void func_02092dbc(O *o)
 {
     T t;
@@ -24,66 +26,71 @@ void func_02092dbc(O *o)
     s32 v28, v24, v20;
     s32 flag;
     s32 head;
-    E *e;
-    N *n;
-    E *r;
-    s32 cost;
-    s32 nx, ny;
-    s32 adx, ady, dist;
-    u32 d;
     u8 *p;
+    s32 q;
     s32 i;
+    s32 cost;
+    u32 d;
+    E *r;
+    E *e;
+    E *e0;
+    N *n0;
+    s32 adx;
+    s32 nx, ny;
+    N *n;
     t.tail = 0;
     func_02009594(t.q, 0xff, 0x800);
     i = t.tail++;
+    e0 = &t.q[i];
     t.q[i].x = o->sx;
-    t.q[i].y = o->sy;
-    t.q[i].px = o->sx;
-    t.q[i].py = o->sy;
-    t.q[i].cost = 0;
-    t.q[i].h6 = 0;
-    n = func_02092808(o, t.q[i].x, t.q[i].y);
+    e0->y = o->sy;
+    e0->px = o->sx;
+    e0->py = o->sy;
+    e0->cost = 0;
+    e0->h6 = 0;
+    n0 = func_02092808(o, t.q[i].x, e0->y);
     head = 0;
-    n->h0 = 0;
-    n->b2 = o->sx;
-    n->b3 = o->sy;
-    n->h4 = head;
+    n0->h0 = 0;
+    n0->b2 = o->sx;
+    n0->b3 = o->sy;
+    n0->h4 = head;
     if (o->f18 & 1) return;
 top:
     e = &t.q[head];
     if (e->cost == -1) return;
+    d = 0;
     head++;
     if (head >= 0x100) head = 0;
-    d = 0;
     p = (u8 *)o + 0x14;
     goto cond;
 body:
     nx = e->x + data_0211a2fc[d].x;
     ny = e->y + data_0211a2fc[d].y;
-    ady = func_02011d18(data_0211a2fc[d].y);
+    n = (N *)func_02011d18(data_0211a2fc[d].y);
     adx = func_02011d18(data_0211a2fc[d].x);
-    dist = adx + ady;
-    if (o->mode == 2 || o->mode == 3) {
-        if (adx > 1 || ady > 1) goto next;
-    }
+    r = (E *)(adx + (s32)n);
+    if (o->mode != 2 && o->mode != 3) goto okm;
+    if (adx > 1 || (s32)n > 1) goto next;
+okm:
     if (nx < 0 || ny < 0 || !(nx < o->w && ny < o->h)) goto next;
     if (nx == e->px && ny == e->py) goto next;
     n = func_02092808(o, nx, ny);
-    if (func_02090384(&b2, (u8)nx, (u8)ny) == 0 || b2.valid == 0) goto next;
+    if (func_02090384(&b2, nx, ny) == 0 || b2.valid == 0) goto next;
+    q = func_0205d774(nx, ny);
     flag = 0;
-    if (func_0205d774((u8)nx, (u8)ny) != 0) flag = 1;
+    if (q != 0) flag = 1;
     func_02090384(&b1, e->x, e->y);
     if (func_020928bc(&b2, &b1, e->x, e->y, nx, ny, p, o->f18) == 0) goto next;
-    cost = e->cost + dist;
+    cost = e->cost + (s32)r;
     if (!(b2.flags & 2)) goto acc;
     if (o->b15 == 4 || o->b15 == 3) goto acc;
-    if (o->b15 == 2) goto acc;
+    if (isb2(o)) goto acc;
     if (o->mode != 3) goto next;
 acc:
     r = func_02092c9c(&t, head, nx, ny);
     if (r != 0) {
-        cp.b2 = r->py;
-        cp.b3 = r->px;
+        cp.b2 = r->px;
+        cp.b3 = r->py;
         cp.h4 = r->h6;
         cp.h0 = r->cost;
         v20 = func_020428e0(p, &b2);

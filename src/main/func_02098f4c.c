@@ -1,0 +1,38 @@
+#include "types.h"
+
+extern s32 func_020bae00(s32, s32);
+extern u8 *func_020bd270(void);
+extern s32 func_020b4e18(void *, s32);
+extern void func_020f160c(s32);
+extern void func_02009650(s32, void *, s32);
+extern void func_020b998c(s32);
+
+static inline BOOL zero6(s32 t)
+{
+    return func_020b4e18((void *)t, 6) == 0;
+}
+
+static inline BOOL bit8(s32 t, s32 m)
+{
+    return (func_020b4e18((void *)t, 8) & m) != 0;
+}
+
+static inline BOOL nz4(void *p)
+{
+    return func_020b4e18(p, 4) != 0;
+}
+
+#pragma opt_lifetimes off
+void func_02098f4c(s32 a)
+{
+    u8 *r4;
+    s32 r5;
+    r5 = func_020bae00(4, a);
+    r4 = func_020bd270() + 0xaa0;
+    if (zero6(r5)) return;
+    if (bit8(r5, 8)) return;
+    if (nz4(r4 + 0x1000)) return;
+    func_020f160c(r5);
+    func_02009650(r5, r4 + 0x1000, 0x11c);
+    func_020b998c(r5);
+}

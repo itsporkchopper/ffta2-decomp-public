@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 
 typedef struct { u8 pad[0xc]; s32 f0c; } G;
 extern G *data_0212eea8;
@@ -26,6 +27,7 @@ void func_0208c858(A *a, P *p, s32 x, s32 y, Opt *o)
 {
     s32 ip;
     s32 i;
+    u32 hc;
     if (p != 0) {
         ip = 1;
         if (o != 0) {
@@ -48,8 +50,9 @@ void func_0208c858(A *a, P *p, s32 x, s32 y, Opt *o)
     body1:
         *(vu32 *)0x4000480 = a->g[i];
         *(vu32 *)0x4000488 = (u16)((a->v[i].x << 8) >> 16) | ((u16)((a->v[i].y << 8) >> 16) << 16);
+        hc = a->h[i].c;
         *(vu32 *)0x400048c = a->h[i].a | (a->h[i].b << 16);
-        *(vu32 *)0x400048c = a->h[i].c;
+        *(vu32 *)0x400048c = hc;
         i++;
     cond1:
         if (i < 4) goto body1;
@@ -64,8 +67,9 @@ void func_0208c858(A *a, P *p, s32 x, s32 y, Opt *o)
     body2:
         *(vu32 *)0x4000480 = a->g[i];
         *(vu32 *)0x4000488 = (u16)((a->v[i].x << 8) >> 16) | ((u16)((a->v[i].y << 8) >> 16) << 16);
+        hc = a->h[i].c;
         *(vu32 *)0x400048c = a->h[i].a | (a->h[i].b << 16);
-        *(vu32 *)0x400048c = a->h[i].c;
+        *(vu32 *)0x400048c = hc;
         i++;
     cond2:
         if (i < 4) goto body2;

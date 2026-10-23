@@ -1,0 +1,50 @@
+#include "types.h"
+typedef struct { u8 pad[8]; u32 f8; u8 pad2[1]; u8 fd; u8 pad3[2]; u8 e0[0x16]; u8 e1[0x16]; u8 e2[0x16]; u32 f54; s16 f58; s16 f5a; s16 f5c; u16 f5e; } O;
+typedef struct { u32 pad; u32 pad2; O *o; } S;
+extern void func_0206e078(u32 a, s16 *b, s16 *c, s16 *d);
+extern void func_0206e0bc(u32 a, s32 b, s32 c, s32 d);
+extern s32 func_02002b70(s32 a);
+extern s32 _s32_div_f(s32 a, s32 b);
+extern void func_0201ebc8(void *p, s32 a, s32 b, s32 c, s32 d);
+extern void func_0201ec58(void *p);
+extern s32 func_0201ecf0(void *p);
+extern void func_020991a8(S *s);
+void func_0209a774(S *s)
+{
+    O *o = s->o;
+    s16 x, y, z;
+    if (o == 0) return;
+    switch (o->fd) {
+    case 0: {
+        s16 tx, ty, tz;
+        s16 d;
+        func_0206e078(o->f8, &x, &y, &z);
+        tx = x + o->f58;
+        ty = y + o->f5a;
+        tz = z + o->f5c;
+        if (o->f54 == 0) {
+            d = o->f5e;
+        } else {
+            s32 dist = func_02002b70(((tx - x) * (tx - x) + (ty - y) * (ty - y) + (tz - z) * (tz - z)) << 12);
+            d = _s32_div_f(dist / 4096, o->f5e);
+        }
+        func_0201ebc8(o->e0, x, 0, tx, d);
+        func_0201ebc8(o->e1, y, 0, ty, d);
+        func_0201ebc8(o->e2, z, 0, tz, d);
+        o->fd = 1;
+        break;
+    }
+    case 1:
+        func_0201ec58(o->e0);
+        func_0201ec58(o->e1);
+        func_0201ec58(o->e2);
+        func_0206e0bc(o->f8, *(s16 *)o->e0, *(s16 *)o->e1, *(s16 *)o->e2);
+        if (func_0201ecf0(o->e0) == 0) return;
+        if (func_0201ecf0(o->e1) == 0) return;
+        if (func_0201ecf0(o->e2) != 0) o->fd = 2;
+        break;
+    case 2:
+        func_020991a8(s);
+        break;
+    }
+}

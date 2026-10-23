@@ -1,0 +1,35 @@
+#include "types.h"
+typedef struct { u8 pad[13]; u8 fd; u8 pad2[0x36]; u8 f44, f45, f46, f47, f48, f49, f4a, f4b, f4c, f4d; } O;
+typedef struct { u8 pad[8]; O *o; } R;
+extern R *func_02099128(u32 a, void *b, s32 c, u32 *d);
+extern u32 func_020d0c50(u32 a);
+extern u32 func_020967dc(void);
+extern u32 func_02096a58(u32 a);
+extern void func_0209b344(void);
+R *func_0209b214(u32 *a, u8 *b)
+{
+    R *r = func_02099128(0x50, func_0209b344, *(s16 *)a[1], a);
+    O *o = r->o;
+    u32 v;
+    o->fd = 0;
+    o->f44 = b[2];
+    v = b[3];
+    if (v >= 0xc4) func_020d0c50(v);
+    v = func_020967dc();
+    o->f45 = v;
+    if ((v & 0xff) == 0xff) o->f45 = 0;
+    o->f46 = b[4];
+    o->f47 = b[5];
+    o->f48 = b[6];
+    o->f49 = b[7];
+    o->f4c = b[8] & 1;
+    o->f4b = (b[8] >> 1) & 1;
+    if ((u8)((b[8] >> 2) & 1)) o->f4d = b[9] | 0x80;
+    if (o->f46 >= 0xc4) o->f46 = func_020d0c50(o->f46);
+    if (o->f47 >= 0xc4) o->f47 = func_020d0c50(o->f47);
+    if (o->f48 >= 0xc4) o->f48 = func_020d0c50(o->f48);
+    if (o->f49 >= 0xc4) o->f49 = func_020d0c50(o->f49);
+    v = func_02096a58(2) & 0xff;
+    if (o->f45 > (s32)v - 1) o->f45 = v - 1;
+    return r;
+}

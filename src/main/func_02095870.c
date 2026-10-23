@@ -50,9 +50,10 @@ void *func_02095870(u32 c)
     L l;
     B *b;
     s32 q;
-    u32 id;
     u32 end;
-    //D1
+    u32 id;
+    
+//D1
 
     func_02009594(&l, 0, 8);
     switch (c) {

@@ -42,7 +42,6 @@ void func_0209a46c(S *s)
     case 1: {
         W w;
         u32 b[4];
-        u32 t;
         u32 n = 0x909b;
         switch (o->f10) {
         case 0:
@@ -74,8 +73,7 @@ void func_0209a46c(S *s)
             break;
         }
         if (o->f10 == 0x400) {
-            t = func_02093c0c();
-            func_02085078(t, func_02093c1c(), n, b);
+            func_02085078(func_02093c0c(), func_02093c1c(), n, b);
         } else {
             func_02084e74(n, b);
         }

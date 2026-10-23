@@ -1,0 +1,316 @@
+#include "types.h"
+
+typedef s32 (*Fn)();
+typedef void (*Vf)();
+typedef struct {
+    u32 f0;
+    s32 f4;
+    u32 f8;
+    u8 fc;
+    u8 fd;
+    u8 pe[0xe];
+    Fn f1c;
+} T;
+typedef struct { u8 pad[8]; T *f8; } A;
+typedef struct { u32 p0 : 10; s32 f10 : 1; } F;
+
+extern u32 data_0212f28c;
+extern u32 data_0212f280;
+extern const char data_0211ce74[];
+extern const char data_0211ce80[];
+extern const char data_0211ce88[];
+extern const char data_0211ce94[];
+
+extern s32 func_0209c888(T *);
+extern void func_020914b4(s32);
+extern s32 func_020917cc(void);
+extern s32 func_02091458(u32);
+extern s32 func_0209179c(u32);
+extern s32 func_02042268(s32);
+extern s32 func_020425c8(s32, s32);
+extern void func_0209178c(s32, s32);
+extern s32 func_02020ae4(void);
+extern void func_02020b14(void);
+extern s32 func_02020e98(void);
+extern s32 func_020a2a14(s32);
+extern s32 func_020cad54(void);
+extern s32 func_02089508(void);
+extern void func_0209475c(void);
+extern void func_020a0670(s32);
+extern void func_020a06a0(s16 *, s32, s16 *);
+extern void func_02091a04(u8, u8);
+extern void func_0208fac0(s16 *, s16 *);
+extern void func_02091a4c(s16, s16);
+extern void func_02096050(void);
+extern void func_0208580c(s32);
+extern void func_0209c6ec(void);
+extern u8 *func_020672ec(void);
+extern F *func_020bca7c(void);
+extern void func_0206d94c(s32);
+extern void func_02094458(u32, u32);
+extern s32 func_020643e8(u8 *);
+extern s32 func_020643cc(u8 *, u32);
+extern void func_0206eb8c(u32);
+extern s32 func_0206da64(u32);
+extern void func_0206d9d4(u32);
+extern void func_0201dcb8(u32);
+extern s32 func_020894c8(void);
+extern s32 func_020907c0(u32);
+extern s32 func_020cae38(void);
+extern s32 func_02088a04(void);
+extern s32 func_02088a1c(void);
+extern void func_020887f8(void);
+extern s32 func_020888c0(void);
+extern u32 func_020a4850(const char *, s32);
+extern s32 func_020a3ef4(void);
+extern void func_020dfe44(s32);
+extern s32 func_02098e98(void);
+extern u32 func_02091750(void);
+extern s32 func_020575b8(void);
+extern void func_02091a7c(void);
+extern s32 func_02020014(void);
+extern void func_02020070(u32);
+
+void func_020992b4(A *a)
+{
+    T *t = a->f8;
+    s32 r;
+    switch (t->fd) {
+    case 1:
+        t->f0 = 0;
+        t->f8 = 0;
+        t->fc = 0;
+        t->f1c = 0;
+        t->fd = 0;
+    case 0:
+        r = func_0209c888(t);
+        if (r == 0x2d || r == 0x2f) {
+            if (t->f4 == -1) return;
+            func_020914b4(t->f4);
+            return;
+        }
+        t->fd = r;
+        return;
+    case 24:
+        if (func_020917cc() == 2) t->fd = 1;
+        return;
+    case 17:
+        if (func_02091458(t->fc) == 0) t->fd = 1;
+        return;
+    case 18:
+        if (t->f8 != 0) t->f8 = t->f8 - 1;
+        if (t->f8 == 0) t->fd = 1;
+        return;
+    case 37:
+        if (func_0209179c(t->f8) != 0) {
+            if (func_02042268(func_0209179c(t->f8)) == 0) return;
+            if (t->f8 == 1) {
+                func_0209178c(2, func_020425c8(0xa, 1));
+            }
+            t->fd = 1;
+        } else {
+            t->fd = 1;
+        }
+        return;
+    case 38:
+        if (func_02020ae4() == 0) return;
+        func_02020b14();
+        t->fd = 1;
+        return;
+    case 39:
+        r = func_02020e98();
+        if (t->fc == (u8)r) t->fd = 1;
+        return;
+    case 40:
+        if (func_020a2a14(t->f8) != 0) t->fd = 1;
+        return;
+    case 41:
+        if (func_020cad54() != 0) t->fd = 1;
+        return;
+    case 21: {
+        Fn fn = t->f1c;
+        Vf cb = (Vf)t->f8;
+        if (fn != 0) {
+            if (fn() == 0) return;
+            if (cb != 0) cb();
+            t->fd = 1;
+        } else {
+            if (cb != 0) cb();
+            t->fd = 1;
+        }
+        return;
+    }
+    case 20: {
+        Fn fn = t->f1c;
+        Vf cb = (Vf)t->f8;
+        if (fn != 0) {
+            if (fn() == 0) return;
+            if (cb != 0) cb(t->fc);
+            t->fd = 1;
+        } else {
+            if (cb != 0) cb(t->fc);
+            t->fd = 1;
+        }
+        return;
+    }
+    case 22:
+        if (t->f1c != 0) {
+            if (t->f1c(t->f8) != 0) t->fd = 1;
+        } else {
+            t->fd = 1;
+        }
+        return;
+    case 23:
+        if (t->f1c != 0) {
+            if (t->f1c(t->f8) != 0) t->fd = 1;
+        } else {
+            t->fd = 1;
+        }
+        return;
+    case 35:
+        r = func_02089508();
+        if (r == 0) {
+            func_0209475c();
+            func_020a0670(1);
+            t->fd = 1;
+        } else if (r == 0xe) {
+            s16 s0, s2, s4, s6;
+            func_020a06a0(&s6, 0, &s4);
+            func_02091a04(s6, s4);
+            func_0208fac0(&s2, &s0);
+            func_02091a4c(s2, s0);
+            func_02096050();
+            func_0208580c(0);
+            if (t->f4 == -1) return;
+            func_020914b4(t->f4);
+        }
+        return;
+    case 36:
+        if (func_02089508() != 0) return;
+        func_0209c6ec();
+        t->fd = 1;
+        return;
+    case 25:
+        if (func_020672ec() != 0) {
+            t->fd = 1;
+            return;
+        }
+        func_0206d94c(func_020bca7c()->f10);
+        return;
+    case 30:
+        if (t->f1c != 0) {
+            if (t->f1c() == 0) return;
+            func_02094458(t->f8, t->fc);
+            t->fd = 1;
+        } else {
+            t->fd = 1;
+        }
+        return;
+    case 28:
+        if (t->f8 == 0) {
+            if (func_020672ec() == 0) r = 1;
+            else r = func_020643e8(func_020672ec() + 0x1b8 + 0x9c00);
+            if (r != 0) t->fd = 1;
+        } else {
+            if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, t->f8) == 0) return;
+            if (t->fc == 2) func_0206eb8c(t->f8);
+            t->fd = 1;
+        }
+        return;
+    case 29: {
+        u32 p = t->f8;
+        if (p == 0) return;
+        if (func_0206da64(p) == 0) return;
+        func_0206d9d4(p);
+        func_0206eb8c(p);
+        t->fd = 1;
+        return;
+    }
+    case 19:
+        if (t->fc == 0) return;
+        if (t->f8 != 0) func_0201dcb8(t->f8);
+        t->fd = 1;
+        return;
+    case 26:
+        if (func_020894c8() == 0) t->fd = 1;
+        return;
+    case 27:
+        if (func_020907c0(t->fc) != 0) t->fd = 1;
+        return;
+    case 32:
+        if (func_020cae38() == 0) return;
+        if (func_020a2a14(2) != 0) t->fd = 1;
+        return;
+    case 31:
+        switch (t->fc) {
+        case 0:
+            if (func_02088a04() != 0) t->fc = 1;
+            return;
+        case 1:
+            if (func_02088a1c() == 0) return;
+            func_020887f8();
+            t->fc = 2;
+            return;
+        case 2:
+            if (func_020888c0() == 0) return;
+            if (data_0212f28c == 0) data_0212f28c = func_020a4850(data_0211ce74, 2);
+            if (data_0212f280 == 0) data_0212f280 = func_020a4850(data_0211ce80, 2);
+            t->fc = 3;
+            return;
+        case 3:
+            if (func_020a3ef4() == 0) return;
+            func_020dfe44(0);
+            t->fd = 1;
+            return;
+        }
+        return;
+    case 33:
+        switch (t->fc) {
+        case 0:
+            if (func_02098e98() != 0) t->fc = 1;
+            return;
+        case 1:
+            if (func_020cae38() == 0) return;
+            if (func_020a2a14(2) == 0) return;
+            func_020887f8();
+            t->fc = 2;
+            return;
+        case 2:
+            if (func_020888c0() == 0) return;
+            if (data_0212f28c == 0) data_0212f28c = func_020a4850(data_0211ce88, 2);
+            if (data_0212f280 == 0) data_0212f280 = func_020a4850(data_0211ce94, 2);
+            t->fc = 3;
+            return;
+        case 3:
+            if (func_020a3ef4() == 0) return;
+            func_020dfe44(0);
+            t->fd = 1;
+            return;
+        }
+        return;
+    case 34:
+        if (t->f8 != 0) {
+            if (t->f8 == func_02091750()) t->fd = 1;
+        } else {
+            t->fd = 1;
+        }
+        return;
+    case 42:
+        if (t->f1c != 0) {
+            if (t->f1c() != 0) t->fd = 1;
+        } else {
+            t->fd = 1;
+        }
+        return;
+    case 43:
+        if (func_020575b8() == 0) return;
+        func_02091a7c();
+        t->fd = 1;
+        return;
+    case 44:
+        if (func_02020014() == 0) return;
+        func_02020070(t->f8);
+        t->fd = 1;
+        return;
+    }
+}

@@ -23,22 +23,26 @@ static inline void set1(u16 a, u8 *b)
 #pragma opt_strength_reduction off
 void func_0208f100(u16 a, u8 *b)
 {
+    G *g;
     s32 i;
+    T *t;
     if (func_0208f048() == 0) return;
     if (func_0208f268() == 0) return;
     set1(a, b);
-    i = 0;
     if (data_0212eea8->f5 == 4) data_0212eea8->f5 = 0;
+    i = 0;
+    t = data_0212eec0;
     ((u16 *)((u8 *)data_0212eea8 + 0x100))[0xa8 / 2] = i;
+    g = data_0212eea8;
     goto cond;
 body:
-    if (data_0212eea8->f2 == ((T *)((u8 *)data_0212eec0 + i * 0x14))->f14) {
-        ((u16 *)((u8 *)data_0212eea8 + 0x100))[0xa8 / 2] = i;
+    if (g->f2 == ((T *)((u8 *)t + i * 0x14))->f14) {
+        ((u16 *)((u8 *)g + 0x100))[0xa8 / 2] = i;
         goto done;
     }
     i++;
 cond:
-    if (i < ((volatile T *)data_0212eec0)->f11) goto body;
+    if (i < ((volatile T *)t)->f11) goto body;
 done:
     data_0212eea8->f0 = 3;
 }

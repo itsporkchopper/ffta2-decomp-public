@@ -114,7 +114,7 @@ s32 func_0208e6cc(void)
             r6 = data_0212eea8.p->fa8;
             func_02006be8(b90, data_0211cc68, r6);
             r5 = (s32)data_0212eea8.p;
-            data_0212eea8.p->f1bc = func_0208adfc(((G *)r5)->f1c8, 6, data_0212eebc, data_0211cc7c, r6, r4);
+            data_0212eea8.p->f1bc = func_0208adfc(((G *)r5)->f1c8, 6, data_0212eebc, data_0211cc7c, r6, 0);
         }
         break;
     case 6:
