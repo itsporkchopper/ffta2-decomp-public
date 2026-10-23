@@ -17,8 +17,8 @@ void func_ov004_0213a350(B *arg)
     int h;
     int i;
 
-    {int m = s->f4 * 0x1a + 0x34;
-    h = func_020e7c90((s->f8 == 3 ? 0x18 : 0x20) + ((u32)(s->f4 + 1) << 31 >> 28), m);}
+    {s32 a = s->f4; s32 b = s->f8; int x; if (b == 3) x = 0x18; else x = 0x20;
+    h = func_020e7c90(x + ((u32)(a + 1) << 31 >> 28), a * 0x1a + 0x34);}
     for (;;) {
         if (func_020e7d08(h) == 1) break;
         if (s->f14 != 0) break;

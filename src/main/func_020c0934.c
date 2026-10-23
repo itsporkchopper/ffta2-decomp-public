@@ -4,10 +4,9 @@ extern s32 func_0205d2f4(u32 a, u32 b, u32 c, u32 d, u32 e);
 #pragma opt_strength_reduction off
 s32 func_020c0934(u8 *p, s32 n, u32 o)
 {
-    u8 b, a;
     s32 i;
-    a = func_020b5424(o, 0x2e);
-    b = func_020b5424(o, 0x2f);
+    u32 a = func_020b5424(o, 0x2e) & 0xff;
+    u32 b = func_020b5424(o, 0x2f) & 0xff;
     i = 0;
     goto cond;
 body:

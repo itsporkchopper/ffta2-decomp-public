@@ -1,5 +1,7 @@
 #pragma opt_common_subs off
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 
 typedef struct O {
     u32 pad[2];
@@ -30,11 +32,11 @@ extern u32 data_ov007_02142974;
 #pragma opt_strength_reduction off
 void func_ov007_02138dfc(u8 *a, s32 b)
 {
+    u32 r4;
+    O *t;
     u8 *r5;
     O *o;
     u32 i;
-    u32 r4;
-    O *t;
 
     switch (func_ov007_021361d8(a[0x84])) {
     case 0:
@@ -132,3 +134,6 @@ c2:
     }
 }
 #pragma opt_strength_reduction reset
+
+#pragma opt_lifetimes reset
+#pragma opt_propagation reset

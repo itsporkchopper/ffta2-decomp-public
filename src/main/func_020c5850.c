@@ -19,7 +19,8 @@ void func_020c5850(S *s, s8 *buf, u32 c, u32 d, Pr *list, s32 count)
     s32 k;
     s32 t;
     O *o;
-    s32 n;
+    volatile s32 n;
+    u32 flag;
     u32 cx;
     cx = func_020b5424(c, 0x2e) & 0xff;
     cy = func_020b5424(c, 0x2f) & 0xff;
@@ -36,7 +37,7 @@ body:
     if (list[k].y >= s->h) goto next;
     if (func_020c56fc(s, buf, list[k].x, list[k].y) < 0) goto next;
     {
-        u32 flag = 1;
+        flag = 1;
         if (o->f20 & 0x10) {
             s32 dx = func_02011d18(cx - list[k].x);
             s32 dy = func_02011d18(cy - list[k].y);

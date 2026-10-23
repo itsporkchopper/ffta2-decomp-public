@@ -60,8 +60,8 @@ extern void func_020b4c84(void *, void *, s32, s32);
 extern void func_ov011_02134c28(Self *);
 
 s32 func_ov011_02137a00(Self *self) {
-    u16 out;
     In *in;
+    u16 out;
     Rec *r;
     u32 r4;
     s32 r5;

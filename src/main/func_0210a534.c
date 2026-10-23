@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 func_020d0c50(u32 a);
+extern u8 func_020d0c50(u32 a);
 extern void func_020d0c78(u32 a, u32 b);
 void func_0210a534(s32 a, s32 on)
 {

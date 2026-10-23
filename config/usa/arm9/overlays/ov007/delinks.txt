@@ -1043,3 +1043,27 @@ src/ov007/func_ov007_02140bd0.c:
 src/ov007/func_ov007_0213f8f0.c:
     complete
     .text       start:0x0213f8f0 end:0x0213fb80
+
+src/ov007/func_ov007_021358a0.c:
+    complete
+    .text       start:0x021358a0 end:0x02135928
+
+src/ov007/func_ov007_02133368.c:
+    complete
+    .text       start:0x02133368 end:0x021333f4
+
+src/ov007/func_ov007_02139d30.c:
+    complete
+    .text       start:0x02139d30 end:0x02139e80
+
+src/ov007/func_ov007_02137468.c:
+    complete
+    .text       start:0x02137468 end:0x0213751c
+
+src/ov007/func_ov007_02136a64.c:
+    complete
+    .text       start:0x02136a64 end:0x02136af8
+
+src/ov007/func_ov007_0213e65c.c:
+    complete
+    .text       start:0x0213e65c end:0x0213e6b4

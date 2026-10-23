@@ -20,10 +20,10 @@ E *func_020e4dd8(u8 *o, u32 type, u32 key)
     s32 i;
     u32 ty;
     if (o == 0) return 0;
-    t = (E *)(o + 0x94);
     i = 0;
     goto cond;
 body:
+    t = (E *)(o + 0x94);
     e = &t[i];
     ty = t[i].type;
     if (ty == type) {

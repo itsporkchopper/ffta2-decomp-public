@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 #pragma opt_lifetimes off
 typedef struct { u8 a, b, c; } R;
 extern void *data_0211b1d8[];

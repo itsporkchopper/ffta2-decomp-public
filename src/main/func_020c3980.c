@@ -13,9 +13,9 @@ u32 func_020c3980(u8 *o, u32 id)
     s32 z;
     E *q;
     z = i = 0;
-    g = (G *)(o + 0xf8 + 0xf800);
     goto c1;
 b1:
+    g = (G *)(o + 0xf8 + 0xf800);
     gi = &g[i];
     j = z;
     goto c2;

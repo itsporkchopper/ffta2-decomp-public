@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 
 extern s8 data_021318a6;
 extern int func_020e88e8(int);

@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 extern u8 *func_020cb288(u32 a);
 extern void *func_020b1888(void *a, u32 b);
 extern void func_020b020c(void *a, u32 b, u32 c);

@@ -6,7 +6,7 @@ typedef struct { u32 pad; Ch **arr; } X;
 typedef struct { D *d; X *x; Fl fl; u8 pad[0x12]; u16 f1e; } O;
 void func_020afbc0(O *o, u32 v)
 {
-    u32 n = v & 0x1f;
+    u8 n = v & 0x1f;
     X *x;
     s32 i;
     s32 base;

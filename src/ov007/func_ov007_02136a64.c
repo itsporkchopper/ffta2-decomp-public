@@ -3,6 +3,7 @@
 extern u32 func_ov007_02136180(u32 a);
 extern u32 func_ov007_021369cc(u8 *p, u32 *out);
 
+#pragma opt_propagation off
 typedef struct { u32 pad[2]; u32 pad2 : 27; u32 f : 1; } B;
 
 void func_ov007_02136a64(u8 *p, u32 idx)
@@ -17,7 +18,7 @@ void func_ov007_02136a64(u8 *p, u32 idx)
     i = 0;
     goto cond;
 body:
-    { u32 v = 0; if (i != idx) v = 1; ((B *)arr[i])->f = v; }
+    { u32 v = i == idx ? 0 : (v = 0, 1); ((B *)arr[i])->f = v; }
     i++;
 cond:
     if (i < (s32)n) goto body;

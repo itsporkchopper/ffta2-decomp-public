@@ -8,7 +8,7 @@ extern void func_020af508(void *);
 extern void func_020af5f4(void *);
 extern void func_020af750(void *);
 extern void func_020a9190(void);
-extern void func_021144c8(s32);
+extern void func_021144c8(s32, s32);
 extern void func_02102a44(s32, s32);
 extern u32 func_02102a10(void);
 extern void func_02007b7c(u32, u32);
@@ -45,7 +45,7 @@ s32 func_020ab6e8(void)
     func_020a9190();
     v = data_02130174.f4;
     if (v != 0) {
-        func_021144c8(4);
+        func_021144c8(4, v);
         data_02130174.f4 = 0;
     }
     func_02102a44(0, -1);

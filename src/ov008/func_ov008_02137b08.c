@@ -41,7 +41,7 @@ body:
     if (buf[i] != 0) {
         u8 *p = func_020cb444(buf[i]);
         list[data_ov008_02139b60.f11] = p[4];
-        data_ov008_02139b60.f11 = data_ov008_02139b60.f11 + 1;
+        data_ov008_02139b60.f11 = ((volatile S *)&data_ov008_02139b60)->f11 + 1;
     }
     i++;
 cond:

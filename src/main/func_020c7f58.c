@@ -14,7 +14,6 @@ s32 func_020c7f58(u8 *self, s32 a, s32 b, s32 c, s32 d, u8 *e, u8 *f, u8 *g, u8 
 {
     s32 n;
     u32 q;
-    u8 *k;
     s32 i;
     u8 *p;
     R *r;
@@ -28,7 +27,6 @@ s32 func_020c7f58(u8 *self, s32 a, s32 b, s32 c, s32 d, u8 *e, u8 *f, u8 *g, u8 
     if (n <= 0) return -1;
     func_020c4c18(self, c, d);
     i = 0;
-    k = self + 0x11000;
     goto cd;
 bd:
     p = func_020c4c64(self, i);
@@ -40,7 +38,7 @@ bd:
 L1:
     if (g[0] == p[0] && g[1] == p[1]) {
         if (e == 0) goto nx;
-        if ((*(u32 *)(k + 8) & 1) == 0) goto nx;
+        if ((*(u32 *)(self + 0x11008) & 1) == 0) goto nx;
         e[0] = p[2];
         e[1] = p[3];
         return 2;
@@ -51,23 +49,23 @@ L1:
             h[0] = t0;
             h[1] = t1;
         }
-        if (e == 0 || (*(u32 *)(k + 8) & 1) == 0) return -2;
+        if (e == 0 || (*(u32 *)(self + 0x11008) & 1) == 0) return -2;
         goto nx;
     }
-    if (f != 0 && e != 0 && (*(u32 *)(k + 8) & 1) && (*(u32 *)(k + 8) & 2)) {
+    if (f != 0 && e != 0 && (*(u32 *)(self + 0x11008) & 1) && (*(u32 *)(self + 0x11008) & 2)) {
         f[0] = p[0];
         f[1] = p[1];
         e[0] = p[2];
         e[1] = p[3];
         return 1;
     }
-    if (f != 0 && (*(u32 *)(k + 8) & 2)) {
+    if (f != 0 && (*(u32 *)(self + 0x11008) & 2)) {
         if (h[0] == 0xff) {
             h[0] = t0;
             h[1] = t1;
         }
     }
-    if (e == 0 || (*(u32 *)(k + 8) & 1) == 0) return -2;
+    if (e == 0 || (*(u32 *)(self + 0x11008) & 1) == 0) return -2;
 nx:
     i++;
 cd:

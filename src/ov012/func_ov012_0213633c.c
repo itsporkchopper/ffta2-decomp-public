@@ -12,24 +12,28 @@ extern void func_ov012_02134fd0(void *, u32);
 extern void func_ov012_021362d0(O *, u8);
 extern void func_020a2ae8(u32);
 
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 void func_ov012_0213633c(O *o, u32 v)
 {
+    O *oo = o;
+    u8 vv = v;
     u8 *p;
-    u32 m;
-    if (*((u8 *)o + 0x86) == v) return;
+    u8 m;
+    if (*((u8 *)oo + 0x86) == vv) return;
     func_020a2ae8(9);
-    if (o->a != 0) {
-        func_ov012_0213467c(o->a, v);
-        if (o->a->f9c != 0 && (p = o->a->f9c->f7c) != 0) {
+    if (oo->a != 0) {
+        func_ov012_0213467c(oo->a, vv);
+        if (oo->a->f9c != 0 && (p = oo->a->f9c->f7c) != 0) {
             func_020b1834(p + 0x24);
         }
     }
-    if (o->b != 0) {
-        func_ov012_02134fd0(o->b, v);
+    if (oo->b != 0) {
+        func_ov012_02134fd0(oo->b, vv);
     }
-    m = ((u8)v < 3) ? data_ov012_02137494[(u8)v].b : 0;
-    *((u8 *)o + 0x86) = v;
-    if (*((u8 *)o + 0x87) >= (u8)m) {
-        func_ov012_021362d0(o, 0);
+    m = ((u8)vv < 3) ? data_ov012_02137494[(u8)vv].b : 0;
+    *((u8 *)oo + 0x86) = vv;
+    if (*((u8 *)oo + 0x87) >= (u8)m) {
+        func_ov012_021362d0(oo, 0);
     }
 }

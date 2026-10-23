@@ -48,8 +48,8 @@ s32 func_020b8ee0(s32 a, s32 sel, s32 c, s32 d, s32 mn, s32 mx)
         if (lvl > 1) {
             w = 0;
         }
-        t += w;
-        base += t / 10;
+        w += t;
+        base += w / 10;
     }
     if (base > mx) {
         base = mx;

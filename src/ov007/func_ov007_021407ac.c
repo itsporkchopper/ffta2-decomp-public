@@ -9,9 +9,11 @@ extern u8 data_ov007_02142820[];
 extern u8 data_ov007_02142822[];
 
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
 #pragma opt_lifetimes off
 void func_ov007_021407ac(u8 *p)
 {
+    s32 k;
     s32 i;
     E *e;
     s32 x;
@@ -28,8 +30,9 @@ void func_ov007_021407ac(u8 *p)
     goto c1;
 b1:
     e = &b0[i];
+    k = i << 2;
     func_02009594(e, 0, 4);
-    b0[i].id = 0xffff;
+    *(u16 *)((u8 *)b0 + k) = 0xffff;
     e->lo = 0xb;
     i++;
 c1:
@@ -99,4 +102,5 @@ c3:
     *(u16 *)(p + 0x6c8) = mnIdx;
     *(u16 *)(p + 0x6ca) = mxIdx;
 }
+#pragma opt_propagation reset
 #pragma opt_strength_reduction reset

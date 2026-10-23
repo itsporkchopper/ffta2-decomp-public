@@ -38,17 +38,19 @@ void func_ov013_02134fd0(A *a)
     case 4:
         break;
     case 5: {
+        s32 ok;
         func_02007b44(data_ov013_0213e4a0, 0xc0);
-        if (chk(a)) {
+        ok = 0; if (a->f36 >= 0x10) { ok = (a->f38 == 1); }
+        if (ok) {
             if (a->f3c == data_ov013_0213e580[2]) {
-                if ((a->f43 & 3) == 1) {
+                switch (a->f43 & 3) { case 1: {
                     if (data_ov013_0213e464 != 0) data_ov013_0213e464(data_ov013_0213e4a0);
                     if (data_ov013_0213e460 != 0) {
                         if (func_ov013_02135124() != 0) return;
                         func_ov013_02134a04(9);
                         return;
                     }
-                }
+                }}
             }
         }
         break;

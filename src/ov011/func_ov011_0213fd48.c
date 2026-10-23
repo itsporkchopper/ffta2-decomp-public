@@ -41,7 +41,11 @@ void func_ov011_0213fd48(Self *self, s32 mode) {
     if (mode == 4) {
         func_02095660(x, y, 4, 8);
     } else {
-        func_02095660(x, y, self->f10 ? 0 : 1, mode == 3 ? 0x18 : 0xc);
+        u32 fl;
+        u32 sz;
+        sz = mode == 3 ? 0x18 : 0xc;
+        switch (self->f10) { default: fl = 0; break; case 0: fl = 1; }
+        func_02095660(x, y, fl, sz);
     }
     self->f10 = 0;
 }

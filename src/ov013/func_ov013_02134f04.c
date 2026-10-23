@@ -23,11 +23,13 @@ s32 func_ov013_02134f04(void)
         return 0;
     }
     if (data_ov013_0213e462 == 0) {
-        for (;;) {
+        while (1) {
             data_ov013_0213e480.f4++;
             if (data_ov013_0213e480.f4 > 0x10) data_ov013_0213e480.f4 = 1;
-            if (r & (1 << (data_ov013_0213e480.f4 - 1))) break;
+            if (r & (1 << (data_ov013_0213e480.f4 - 1))) { goto dn; }
+            else { r = r; }
         }
+        dn: ;
     } else {
         data_ov013_0213e480.f4 = data_ov013_0213e462;
     }

@@ -52,7 +52,8 @@ s32 func_ov004_02136420(T *self, s32 *msg)
                 self->f7c = 0;
                 self->f7d = self->f7d ^ 1;
             }
-            func_020afb64(func_020b1888(self->sub, 0), self->f7d == 0);
+            { s8 fl; void *o = func_020b1888(self->sub, 0); switch (self->f7d) { default: fl = 0; break; case 0: fl = 1; }
+            func_020afb64(o, fl); }
             func_020afb64(func_020b1888(self->sub, 7), self->f7d != 0);
         }
         break;

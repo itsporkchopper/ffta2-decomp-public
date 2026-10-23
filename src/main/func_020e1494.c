@@ -39,14 +39,15 @@ void func_020e1494(A *a)
     }
     func_02009594(&w.s, 0, 0x24);
     w.s.f8 = 1;
+    w.s.f4 = 0;
     w.s.fc = 0;
     w.s.f18 = 0;
     w.s.f1c = 1;
-w.s.fl |= 8;
+    w.s.fl |= 8;
     w.s.h10 = 0x7fff;
     w.s.h12 = 0x7fff;
     w.s.f0 = 0;
-    w.s.f4 = 0;
+    w.s.f8 = 1;
     w.s.h12 = a->s3 + 0x14;
     w.s.b14 = 0xfc;
     if (a->f4_0 == 1) w.s.b15 = 0x38; else w.s.b15 = 0x48;

@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 
 typedef struct { u8 pad[3]; s8 f3; } E;
 typedef struct { u8 pad[4]; u16 f4; } H;
@@ -51,3 +52,5 @@ c2:
     if (i < 0xcc) goto b2;
     func_0210aca0(G + 0x171a, G[0x18b3]);
 }
+
+#pragma opt_lifetimes reset

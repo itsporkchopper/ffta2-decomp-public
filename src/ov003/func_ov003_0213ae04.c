@@ -14,9 +14,9 @@ void func_ov003_0213ae04(void)
     s32 i;
     u8 *g = func_020e89a0();
     i = 0;
-    f = g + 0x6c;
     goto cond;
 body:
+    f = g + 0x6c;
     if (f[i] & 2) {
         f[i] &= ~2;
         f[i] |= 1;

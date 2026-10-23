@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct M { s32 type; s32 v; } M;
-typedef struct Pc { u8 pad[0xb8]; u8 b8; u8 b9; u8 pad2[5]; u8 bf; } Pc;
+typedef struct Pc { u8 pad[0xb8]; s8 b8; s8 b9; u8 pad2[5]; u8 bf; } Pc;
 typedef struct T { u8 p0[4]; s16 s4; s16 s6; u16 u8; u16 ua; } T;
 typedef struct O { u8 pad[0x7c]; Pc *p; u8 p80[1]; } O;
 typedef struct G { u8 pad0[0x38]; s32 v38; u8 pad1[0x3f3 - 0x3c]; u8 f3f3; } G;
@@ -25,8 +25,20 @@ extern s32 func_ov005_02137384(void);
 
 s32 func_ov005_021376b8(O *o, M *m)
 {
-    switch (m->type) {
-    case 1:
+    s32 c = m->type;
+    if (c > 5) goto hi;
+    if (c < 1) goto Ldef;
+    switch (c) { case 1: goto L1; }
+    switch (c) { case 4: goto L4; }
+    switch (c) { case 5: goto L5; }
+    goto Ldef;
+hi:
+    if (c > 13) goto Ldef;
+    if (c < 12) goto Ldef;
+    switch (c) { case 12: goto L12; }
+    switch (c) { case 13: goto L13; }
+    goto Ldef;
+L1:
     {
         T *t;
         s32 v;
@@ -40,40 +52,40 @@ s32 func_ov005_021376b8(O *o, M *m)
         func_020b278c(o, t->s4, t->s6, t->u8, t->ua);
         o->p = *(Pc **)(func_020b1888((u8 *)o + 0x24, 0x15) + 0x14);
         func_020b3790(o->p, func_ov005_02137384);
-        if (o->p != 0) o->p->b9 = 0xff;
-        if (o->p != 0) o->p->b8 = 0xff;
+        if (o->p != 0) o->p->b9 = -1;
+        if (o->p != 0) o->p->b8 = -1;
         func_020b4c24(o->p, (u8 *)o + 0x80, 0xffff, 0);
         if (o->p != 0) o->p->bf = 0x81;
         func_ov005_02137504(o);
         func_020b25c8(o);
-        break;
+        goto Lend;
     }
-    case 5:
-        func_020ca9bc((u8 *)o + 0x80);
-        break;
-    case 4:
-        func_020caa18((u8 *)o + 0x80);
-        break;
-    case 0xc:
+L5:
+    func_020ca9bc((u8 *)o + 0x80);
+    goto Lend;
+L4:
+    func_020caa18((u8 *)o + 0x80);
+    goto Lend;
+L12:
     {
         Pc *p;
-        u32 a, b, c;
+        u32 a, b, c2;
         data_ov005_02138dc0->f3f3 = 0;
         p = o->p;
         a = func_0201ead8();
         b = func_0201eae8();
-        c = func_0201eac8();
-        func_020b472c(p, a, b, c, func_020ca450());
-        break;
+        c2 = func_0201eac8();
+        func_020b472c(p, a, b, c2, func_020ca450());
+        goto Lend;
     }
-    case 0xd:
-        func_ov005_02137504(o);
-        if (m->v != 0x8001) {
-            if (m->v == 0x8002) data_ov005_02138dc0->f3f3 = 1;
-        }
-        break;
-    default:
-        return func_020b27f8(o, 0);
+L13:
+    func_ov005_02137504(o);
+    if (m->v != 0x8001) {
+        if (m->v == 0x8002) data_ov005_02138dc0->f3f3 = 1;
     }
+    goto Lend;
+Ldef:
+    return func_020b27f8(o, 0);
+Lend:
     return 0;
 }

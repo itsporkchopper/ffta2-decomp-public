@@ -34,9 +34,9 @@ struct Self {
     u8 x88[0x1dc - 0x88];
     void (*cb1dc)(Self *);
     u8 pad1e0[4];
-    s32 (*cb1e4)(Self *);
+    s32 (*cb1e4)(Self *, u32 *);
     void (*cb1e8)(Self *);
-    s32 (*cb1ec)(Self *);
+    s32 (*cb1ec)(Self *, u32 *);
     s32 (*cb1f0)(Self *, u8);
     s32 w1f4;
     u32 w1f8;
@@ -141,7 +141,7 @@ s32 func_ov011_021367e4(Self *self, u32 *msg) {
         break;
     }
     case 8: {
-        u32 v = func_02112334() != 1;
+        u32 v = (func_02112334() == 1) ^ 1;
         if (self->rec != 0) {
             self->rec->f5 = v;
         }
@@ -202,7 +202,7 @@ s32 func_ov011_021367e4(Self *self, u32 *msg) {
             break;
         case 1:
             if (self->cb1e4 != 0) {
-                s32 r = self->cb1e4(self);
+                s32 r = self->cb1e4(self, msg);
                 if (r >= 0) {
                     return r;
                 }
@@ -229,7 +229,7 @@ s32 func_ov011_021367e4(Self *self, u32 *msg) {
             break;
         case 5:
             if (self->cb1ec != 0) {
-                if (self->cb1ec(self) != 0) {
+                if (self->cb1ec(self, msg) != 0) {
                     func_ov011_02134d94(self);
                 }
             }

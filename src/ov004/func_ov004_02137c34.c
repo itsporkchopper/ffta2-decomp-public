@@ -11,14 +11,15 @@ typedef struct { u32 a; u32 b; D *d; } G;
 extern G data_ov004_0213e0c8;
 
 #pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 int func_ov004_02137c34(void)
 {
     int i, j;
     D *d;
     i = 0;
-    d = data_ov004_0213e0c8.d;
     goto cond;
 body:
+    d = data_ov004_0213e0c8.d;
     {
         E *e = &d->ents[i];
         if (e->active != 0) {

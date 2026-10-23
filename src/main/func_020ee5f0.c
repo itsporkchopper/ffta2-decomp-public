@@ -15,8 +15,8 @@ void func_020ee5f0(G *g, u8 *q)
         if (r != 0) {
             r->f8 = r->f8 - 1;
             if (r->f8 <= 0) {
-                r->f8 = 0;
                 g->f6b8 = func_020415ec(g->f6b8, r);
+                r->f8 = 0;
                 func_020a18a4(8, (u8 *)r + 0x10, 0);
             }
         }

@@ -20,6 +20,7 @@ u32 func_0210533c(S *s)
     u16 a[2];
     u32 r6;
     u32 x;
+    s32 t;
     s32 r7;
     s32 r4;
     u32 r5;
@@ -38,7 +39,8 @@ u32 func_0210533c(S *s)
     }
     r6 = func_ov007_021420ac(s->fa0);
     if (r5 == r6) {
-        if (func_ov007_02142070(s->fa0) == r6) return 0xffff;
+        t = func_ov007_02142070(s->fa0);
+        if (t == r6) return 0xffff;
     }
     r6 = func_020f5e4c(r6);
     x = func_020f5e4c(r5);
@@ -53,7 +55,7 @@ u32 func_0210533c(S *s)
             if (x < r6) {
                 if (a[1] & 0x100) r4 = 1;
             } else {
-                r4 = 1;
+                r4 = t = 1;
             }
         }
     }

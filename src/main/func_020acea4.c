@@ -26,12 +26,12 @@ s32 func_020acea4(s32 a) {
             i = 1;
         }
     } else {
-        u8 n;
-        i = 0;
+        u8 n; s32 w;
         n = data_02130510.f76c;
+        i = 0;
         goto cond;
     body:
-        if (a == data_02130c04[i]) goto out;
+        w = data_02130c04[i]; if (w == a) goto out;
         i++;
     cond:
         if (i < n) goto body;

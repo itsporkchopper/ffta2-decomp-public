@@ -6,9 +6,7 @@ u8 func_020fc1b4(s32 a, void *b, u32 c)
 {
     P *p;
     if (a == 0) return 0;
-    if (c != 4 && c != 5 && c != 6) goto go;
-    return 0;
-go:
+    switch (c) { case 4: case 5: case 6: return 0; }
     p = func_020cbac8();
     if (p != 0) {
         u32 v = func_020b4e18(b, 0xe) & 0xff;

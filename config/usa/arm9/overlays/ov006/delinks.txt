@@ -95,3 +95,11 @@ src/ov006/func_ov006_02134638.c:
 src/ov006/func_ov006_0213399c.c:
     complete
     .text       start:0x0213399c end:0x02133be8
+
+src/ov006/func_ov006_02132fc0.c:
+    complete
+    .text       start:0x02132fc0 end:0x02133038
+
+src/ov006/func_ov006_02133fcc.c:
+    complete
+    .text       start:0x02133fcc end:0x02134074

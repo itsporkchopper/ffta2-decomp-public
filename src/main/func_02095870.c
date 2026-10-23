@@ -49,7 +49,7 @@ void *func_02095870(u32 c)
     L l;
     B *b;
     s32 q;
-    u32 end;
+    u16 end;
     u32 id;
     
 

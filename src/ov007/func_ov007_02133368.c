@@ -1,5 +1,6 @@
 #pragma opt_lifetimes off
 #include "types.h"
+#pragma opt_loop_invariants off
 
 typedef struct Ent {
     u32 key;
@@ -14,10 +15,10 @@ extern u32 func_020b4e18(u32 a, u32 b);
 BOOL func_ov007_02133368(u32 a, u32 key)
 {
     u32 v;
-    u32 z;
-    Ent *p;
     u32 i;
+    u32 z;
     u32 j;
+    Ent *p;
     if (a == 0) {
         return 0;
     }
@@ -47,3 +48,5 @@ cond:
 }
 #pragma opt_strength_reduction reset
 #pragma opt_lifetimes reset
+
+#pragma opt_loop_invariants reset

@@ -47,7 +47,7 @@ extern s32 func_020b397c(W *w);
 extern void func_020ca730(void *dst, Rc *r, s32 n);
 
 #pragma opt_lifetimes off
-void func_020b4ad4(W *w, void *dst, u32 id, s32 flags)
+void func_020b4ad4(W *w, void *dst, u32 id, u8 flags)
 {
     s32 yb;
     s32 n;

@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_loop_invariants off
 
 extern u8 *data_ov005_02138dc0;
 extern u8 *func_020e89a0(void);
@@ -7,17 +8,17 @@ extern void func_ov005_02134c70(s32, s32, u8 *, s32);
 
 void func_ov005_02134e30(void)
 {
-    u8 *q;
+    u8 *q, *q0;
     s32 i;
     s32 n = 0;
     s32 base = *(s32 *)(data_ov005_02138dc0 + 0x3e8);
-    q = func_020e89a0();
+    q0 = func_020e89a0();
     i = 0;
-    q += base * 5;
     goto c1;
 b1:
-    if (*(s8 *)(q + i + 0x74) != 0) {
-        u8 *s = func_020cb688(*(s8 *)(q + i + 0x74));
+    q = q0 + base * 5;
+    if (*(s8 *)(q + 0x74 + i) != 0) {
+        u8 *s = func_020cb688(*(s8 *)(q + 0x74 + i));
         func_ov005_02134c70(s[0xa], n, s, 0);
         func_ov005_02134c70(s[0xb], n, s, 1);
         func_ov005_02134c70(s[0xc], n, s, 2);

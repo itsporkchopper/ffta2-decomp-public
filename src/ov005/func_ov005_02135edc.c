@@ -8,7 +8,7 @@ extern s32 func_020d0c50(u16);
 #pragma opt_strength_reduction off
 void func_ov005_02135edc(void)
 {
-    s32 i, j;
+    s32 i, j, x;
     i = 0;
     goto c1;
 b1:
@@ -22,8 +22,9 @@ b2:
     j = 0xaa;
     goto c3;
 b3:
-    if (func_020d0c50(j) == i) {
-        u8 *p = data_ov005_02138dc0; p += 0x10; p[i]++;
+    x = func_020d0c50(j);
+    if (x == i) {
+        u32 b = (u32)data_ov005_02138dc0 + 0x10; *(u8 *)(b + i) += 1;
     }
     j++;
 c3:

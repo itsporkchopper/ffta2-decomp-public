@@ -4,6 +4,8 @@ extern u8 *func_02083330(void);
 extern u8 *func_02083348(void);
 extern s32 func_020845d8(void);
 
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 void func_ov009_02134248(void)
 {
     u8 *p;
@@ -29,3 +31,7 @@ b2:
 c2:
     if (i < 0x14) goto b2;
 }
+
+#pragma opt_lifetimes reset
+
+#pragma opt_propagation reset

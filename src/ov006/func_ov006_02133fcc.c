@@ -1,4 +1,7 @@
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+#pragma opt_common_subs off
 
 typedef struct G {
     u8 pad0[0x100];
@@ -18,22 +21,22 @@ extern void func_ov006_02133f64(u16 *, s32, s32);
 void func_ov006_02133fcc(void)
 {
     //DECL
-    u8 *w;
-    s32 k;
-    s32 j;
     u16 *p;
-    s32 id;
+    s32 j;
+    s32 x;
+    s32 k;
     s32 v;
+    u8 *w;
+    s32 y;
+    s32 id;
     //ENDDECL
     w = func_020e89a0();
     j = k = 0;
     p = data_ov006_02136200->f4a8;
     goto cond;
 body:
-    id = *(s8 *)(w + data_ov006_02136200->f100 * 5 + j + 0x74);
+    id = *(s8 *)(w + data_ov006_02136200->f100 * 5 + 0x74 + j);
     if (id != 0) {
-        s32 x;
-        s32 y;
         v = 8;
         x = func_020e8a70(func_020e89b4(id));
         y = func_020e8ab8(id);
@@ -49,3 +52,7 @@ body:
 cond:
     if (j < 5) goto body;
 }
+
+#pragma opt_lifetimes reset
+#pragma opt_propagation reset
+#pragma opt_common_subs reset

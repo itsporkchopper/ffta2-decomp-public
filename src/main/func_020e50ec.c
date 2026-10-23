@@ -32,9 +32,9 @@ O *func_020e50ec(O *o)
     }
     i = cnt;
     key = o->f7c;
-    t = (E *)((u8 *)o + 0x94);
     goto cond;
 body:
+    t = (E *)((u8 *)o + 0x94);
     {
         E *e = &t[i];
         if (t[i].type == 9 && e->x != 0) {

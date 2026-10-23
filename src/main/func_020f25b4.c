@@ -29,14 +29,18 @@ s32 func_020f25b4(u16 id, S *o, u16 *src)
         o->st = q->f;
         return 1;
     }
-    i = 0;
     if (((u8 *)src)[0x21] & 8) *(u32 *)((u8 *)o + 0x14) |= 2;
-    for (; i < 8; i++) {
-        v = src[i];
-        if (v == 0) break;
-        o->ids[o->n] = v;
-        o->n++;
-    }
+    i = 0;
+    goto cond;
+body:
+    v = src[i];
+    if (v == 0) goto done;
+    o->ids[o->n] = v;
+    o->n++;
+    i++;
+cond:
+    if (i < 8) goto body;
+done:
     o->f2 = o->ids[0];
     func_020f2354(o);
     return o->n;

@@ -18,7 +18,7 @@ u32 func_ov007_02137468(u8 *p, void *l, u32 unused, u32 idx)
     a->x = b->x;
     a->y = b->y;
     c = func_020b1888(l, 0x17);
-    c->f = func_020f5ff8(v) ? 0 : 1;
+    { u32 q; switch (func_020f5ff8(v)) { default: q = 0; break; case 0: q = 1; } c->f = q; }
     b = func_020b1888(l, 0x16);
     b->f = 1;
     func_ov007_02136964(b, v);

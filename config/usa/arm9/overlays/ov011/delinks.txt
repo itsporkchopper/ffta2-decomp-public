@@ -851,3 +851,15 @@ src/ov011/func_ov011_02143900.c:
 src/ov011/func_ov011_02142c84.c:
     complete
     .text       start:0x02142c84 end:0x02142d54
+
+src/ov011/func_ov011_0213ff40.c:
+    complete
+    .text       start:0x0213ff40 end:0x02140174
+
+src/ov011/func_ov011_02137098.c:
+    complete
+    .text       start:0x02137098 end:0x021370e0
+
+src/ov011/func_ov011_0213fd48.c:
+    complete
+    .text       start:0x0213fd48 end:0x0213fe90

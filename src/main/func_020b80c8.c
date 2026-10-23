@@ -20,9 +20,11 @@ s32 func_020b80c8(s32 a, s32 b, s32 c, s32 d, s32 e, s32 *f)
     s32 i;
     s32 flag;
     s32 sel;
+    u32 one;
     s32 j;
     P2 *tp;
 
+    one = 1;
     sel = 0x60;
     if (b == 0 || d == 0) {
         return 0;
@@ -32,7 +34,7 @@ s32 func_020b80c8(s32 a, s32 b, s32 c, s32 d, s32 e, s32 *f)
         sel = (u8)func_020b6140(a, 0x7a);
     }
     k = e;
-    i = 1;
+    i = one;
     tp = &tmp;
     goto cond;
 body:
@@ -56,7 +58,7 @@ jbody:
                 *f = 1;
             }
         }
-        return 1;
+        return one;
     }
     j++;
 jcond:

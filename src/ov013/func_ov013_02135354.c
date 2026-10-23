@@ -10,6 +10,7 @@ extern void func_ov013_02135cc0(void);
 extern s32 func_ov013_02135440(void);
 extern s32 func_ov013_021374d8(void *a, s32 b, s32 c, s32 d, s32 e);
 
+#pragma opt_propagation off
 void func_ov013_02135354(u8 *a)
 {
     u16 v = *(u16 *)(a + 2);
@@ -31,7 +32,7 @@ void func_ov013_02135354(u8 *a)
             }
             goto def;
         } else if (data_ov013_0213e57c == 5) {
-            r = func_ov013_021374d8(data_ov013_0213dc40, 0xd, 3, 0xc, 1);
+            { s32 a3=3; r = func_ov013_021374d8(data_ov013_0213dc40, 0xd, a3, 0xc, 1);}
             if (r != 0) {
                 func_ov013_02134a14(r);
                 func_ov013_02135cc0();

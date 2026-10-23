@@ -74,11 +74,13 @@ s32 func_020b3490(S *s, s32 *msg)
         w.fe = t->fac;
         w.ff = t->fad;
         w.f0 = -t->fb0;
-        nx = -s->f1c;
         if (t->lo == 0) {
             x += t->h20 - 7;
         }
-        w.f4 = nx + (x + t->fae);
+        x += t->fae;
+        nx = -s->f1c;
+        nx += x;
+        w.f4 = nx;
         w.f6 = -s->f1e;
         w.fa = t->f9c;
         v = func_020b3968(t);

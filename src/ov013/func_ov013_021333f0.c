@@ -12,11 +12,13 @@ extern void func_ov013_02135cc0(void);
 extern void func_ov013_02132fdc(s32 a);
 extern void func_ov013_02135bac(s32 a, void *b);
 
+#pragma opt_propagation off
 s32 func_ov013_021333f0(s32 a)
 {
     if (data_ov013_021381e0.f6 < a) {
+        s32 t = data_ov013_0213d168;
         data_ov013_021381e0.f6++;
-        if (data_ov013_0213d168 != 0) return 0;
+        if (t != 0) return 0;
     }
     if (data_ov013_0213d168 != 0) {
         if (func_ov013_02135668() == 2) func_ov013_021350f8();

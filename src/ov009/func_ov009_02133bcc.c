@@ -35,6 +35,7 @@ extern s32 func_020e0cc0(s32 a);
 extern void func_0210ceb4(s32 a);
 extern void func_020caa18(void *a);
 
+#pragma opt_propagation off
 s32 func_ov009_02133bcc(C *c, s32 mode, s32 sel)
 {
     s32 prev = sel;
@@ -106,3 +107,5 @@ s32 func_ov009_02133bcc(C *c, s32 mode, s32 sel)
     func_020caa18(o->o80);
     return sel;
 }
+
+#pragma opt_propagation reset

@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 
 typedef struct {
     u8 pad0[0xd4];
@@ -13,11 +14,11 @@ extern S *data_ov007_02142960;
 #pragma opt_strength_reduction off
 u32 func_ov007_021358a0(u32 id)
 {
-    S *p;
     E *q;
+    s32 z;
     s32 i;
     s32 j;
-    s32 z;
+    S *p;
     if (id == 0) {
         return 0;
     }
@@ -46,3 +47,5 @@ ocond:
     return 0;
 }
 #pragma opt_strength_reduction reset
+
+#pragma opt_propagation reset

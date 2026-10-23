@@ -1011,3 +1011,56 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `opt_common_subs off`). After that, a random-swap hill climb over statement
   chunks scored with `match.py score`, with a +30 penalty when `check`
   reports a size mismatch, found the rest.
+- Scheduling-only diffs (batch 329): try narrow types per local before
+  reordering. `u8 x = b3 & 0xf` for nibble args, `u8 c = (b5>>1)&0x1f; u8 d
+  = b5&1;` before a call, and similar per-variable u8/u16/u32/s32 searches
+  scored with `match.py score` fixed four functions. Flag args written
+  `(b >> k & 1) ? 1 : 0` instead of `!= 0` reproduced right-to-left flag
+  evaluation; swapping if/else arms changes which arm mwcc predicates.
+- Batch 333: a bare `popeq` that returns an unmodified r0 from a search loop
+  means the function returns the pointer, not the index. A real `/` (`sum =
+  sum / cnt`) gives a different register web than calling `_s32_div_f`
+  directly. `f = g() == K ? 0 : (f = 0, 1);` plus file-level `#pragma
+  opt_propagation off` matched a `moveq/movne` order.
+- Permuter wins on near misses (cleaned up by hand): a constant held in a
+  temp (`one = 1; i = one; ... return one;`, `six = 6; n = six;`), a call
+  result stored in a temp before the compare, `r4 = t = 1;` to reuse a
+  register, a self-assignment `b = b;` after a loop, an `int` return type on a
+  function with no return statement, an extern declared `u8` instead of
+  `u32` (the caller then skips an `and #0xff`), and `if (p) return 0; else
+  return 0;`. Confirm each output with
+  `match.py check` before porting it.
+- Batch 335: for store sequences under `opt_propagation off`, hold each
+  constant in its own local (`z = 0; two = 2; three = 3; v = 0x90;`) and
+  search over declaration order and where each assignment sits among the
+  stores; that fixed a register choice no pragma did.
+- Batch 338: a `void f(void)` whose first pool load lands in r1/r2 instead
+  of r0/r1 takes a hidden pass-through arg (`void f(s32 a) { g(a); ... }`).
+  Write every store through one pointer (`u16 *p = map + idx; p[0] = ...;
+  p[32] = ...;`) rather than mixing `map[idx]` with `p[32]`. A scripted
+  32-combo pragma sweep costs about a minute per function and settled four
+  of seven matches.
+- Batch 337: a register that holds a just-loaded value at a call
+  (`ldr r1,[r0,#36]; cmp r1; bl`) means the callee takes it as an argument;
+  an r1 left over from the caller and tested before a `bl` is `f(p, a)`.
+  Declaring all locals up front, then running a random declaration-order x
+  pragma-pair search, matched three functions; reusing one loop counter for
+  two loops and copying params into fresh locals were part of two of them.
+  Reading a global into a local before `a - *p` flipped load and register
+  order. On big functions `score` and `check`'s unit count can disagree;
+  rank by both.
+- Batch 331: a callee result still in r0 across trailing stores means the
+  function returns it (`s32 r = f(v); store; return r;`). Mul-indexed loops
+  with a base/mul register swap matched with repeated `tab[i].x` instead of
+  a local pointer, plus pragma subsets of size up to 3 (propagation +
+  lifetimes/loop_invariants). Pool-load order diffs matched by taking both
+  addresses into locals first (`s = &data_A; pp = &data_B; a = s->f; *pp =
+  q;`) with propagation and common_subs off.
+- Batch 334: a named hoisted-base local (`k = self + 0x11000`) can take the
+  wrong colour; writing `self + 0x11008` inline at each use fixed it. A flag
+  the ROM keeps in r0 matched when each arm stored straight into the struct
+  (`s->f = 0;` / `s->f = 1;`) instead of through a shared local.
+- Batch 313: `if (flag) ...; i = 0; goto cond;` keeps mwcc from turning the
+  if-block into a branch over the loop setup. A `u8 r` temp before an add
+  fixed one function. On these near misses the pragma sweep helped none of
+  14; reading the asm (hidden args, assignments moved after loop labels) did.

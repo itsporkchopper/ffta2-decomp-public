@@ -7,6 +7,9 @@ BOOL func_020eea1c(u8 *p)
     v = *(s32 *)(p + 0xc);
     if (v == 3) return 0;
     if (v == 6) return 0;
-    if (v >= 2) return 0;
+    if (v >= 2) {
+        if (p) return 0;
+        else return 0;
+    }
     return 1;
 }

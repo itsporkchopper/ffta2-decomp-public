@@ -50,8 +50,20 @@ extern s32 func_020b27f8(Obj *, s32);
 
 s32 func_ov004_0213b380(Obj *o, s32 *msg)
 {
-    switch (msg[0]) {
-    case 1: {
+    s32 c = msg[0];
+    if (c > 5) goto hi;
+    if (c < 1) goto Ldef;
+    switch (c) { case 1: goto L1; }
+    switch (c) { case 4: goto L4; }
+    switch (c) { case 5: goto L5; }
+    goto Ldef;
+hi:
+    if (c > 13) goto Ldef;
+    if (c < 12) goto Ldef;
+    switch (c) { case 12: goto L12; }
+    switch (c) { case 13: goto L13; }
+    goto Ldef;
+L1: {
         Rec *r;
         Item *it;
         void *f2c = data_ov004_0213e0c8.ctx->f2c;
@@ -64,44 +76,44 @@ s32 func_ov004_0213b380(Obj *o, s32 *msg)
         func_020b278c(o, r->f4, r->f6, r->f8, r->fa);
         it = func_020b1888(o->sub + 0, 0x15);
         o->f7c = it->f14;
-        func_020b3790(it, func_ov004_0213b090);
-        if (o->f7c != 0) o->f7c[0xb9] = -1;
-        if (o->f7c != 0) o->f7c[0xb8] = -1;
+        func_020b3790(o->f7c, func_ov004_0213b090);
+        if (o->f7c != 0) *(s8 *)(o->f7c + 0xb9) = -1;
+        if (o->f7c != 0) *(s8 *)(o->f7c + 0xb8) = -1;
         func_020b4c24(o->f7c, o->f80, 0xffff, 0);
         if (o->f7c != 0) o->f7c[0xbf] = 0x81;
         func_ov004_0213b1cc(o);
         func_020b25c8(o);
-        break;
+        goto Lend;
     }
-    case 5:
-        func_020ca9bc(o->f80);
-        break;
-    case 4:
-        func_020caa18(o->f80);
-        break;
-    case 12: {
+L5:
+    func_020ca9bc(o->f80);
+    goto Lend;
+L4:
+    func_020caa18(o->f80);
+    goto Lend;
+L12: {
         u8 *p;
-        s32 a, b, c;
+        s32 a, b, cc;
         *(u8 *)((u8 *)data_ov004_0213e0c8.ctx + 0xd63) = 0;
         p = o->f7c;
         a = func_0201ead8();
         b = func_0201eae8();
-        c = func_0201eac8();
-        func_020b472c(p, a, b, c, func_020ca450());
+        cc = func_0201eac8();
+        func_020b472c(p, a, b, cc, func_020ca450());
+        goto Lend;
+    }
+L13:
+    func_ov004_0213b1cc(o);
+    switch (msg[1]) {
+    case 0x8001:
+        break;
+    case 0x8002:
+        *(u8 *)((u8 *)data_ov004_0213e0c8.ctx + 0xd63) = 1;
         break;
     }
-    case 13:
-        func_ov004_0213b1cc(o);
-        switch (msg[1]) {
-        case 0x8001:
-            break;
-        case 0x8002:
-            *(u8 *)((u8 *)data_ov004_0213e0c8.ctx + 0xd63) = 1;
-            break;
-        }
-        break;
-    default:
-        return func_020b27f8(o, 0);
-    }
+    goto Lend;
+Ldef:
+    return func_020b27f8(o, 0);
+Lend:
     return 0;
 }

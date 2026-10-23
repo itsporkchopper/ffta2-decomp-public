@@ -39,11 +39,11 @@ void *func_02098554(void *a, u8 b, u8 c, u8 d)
     R *r;
     s32 fl;
     func_02009594(&s, 0, 0x24);
-    s.fe = 1;
-    s.f1 = 0x80;
-    s.f1c = b;
     s.f1d = c;
+    s.f1 = 0x80;
     s.f1e = d;
+    s.fe = 1;
+    s.f1c = b;
     s.f1f = 1;
     s.f20 = 0;
     s.f3 = func_020b4e18(a, 0xe);

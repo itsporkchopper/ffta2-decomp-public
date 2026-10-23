@@ -28,6 +28,7 @@ s32 func_ov003_0213cd84(H *h, s32 a, s32 b, s32 mode, s32 off) {
         i++;
     c0:
         if (i < h->n) goto b0;
+        o = 0;
         goto done;
     } else {
         o = off;

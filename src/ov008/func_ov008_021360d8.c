@@ -11,6 +11,7 @@ extern G data_ov008_02139b40;
 extern u32 func_0201ead8(void);
 extern void func_020a2ae8(u32 a);
 
+#pragma opt_loop_invariants off
 void func_ov008_021360d8(u32 dir, s32 sel)
 {
     P *p;
@@ -21,9 +22,9 @@ void func_ov008_021360d8(u32 dir, s32 sel)
     u8 n;
     i = n = cur = 0;
     ok = 1;
-    p = data_ov008_02139b40.p;
     goto cond;
 body:
+    p = data_ov008_02139b40.p;
     if (p->e[i] == 0) {
         list[n] = i;
         if (i == p->f19e) {

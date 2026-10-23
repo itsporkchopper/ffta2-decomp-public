@@ -20,6 +20,7 @@ U *func_020b98a0(s32 arg)
 {
     s32 sel = arg;
     U *a = 0;
+    s32 six;
     U *b = 0;
     s32 n = 0;
 
@@ -34,7 +35,8 @@ U *func_020b98a0(s32 arg)
         break;
     case 2:
         a = func_020bcab8();
-        n = 6;
+        six = 6;
+        n = six;
         break;
     }
     if (sel == 2) {
@@ -46,6 +48,7 @@ U *func_020b98a0(s32 arg)
         a = (U *)((u8 *)a + 0x14);
     c1:
         if (sel < n) goto b1;
+        b = b;
     } else {
         sel = 0;
         goto c2;

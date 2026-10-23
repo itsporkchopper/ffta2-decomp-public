@@ -6,6 +6,7 @@ extern s32 func_02020000(void);
 extern void func_02009650(u32, void *, u32);
 extern void func_020a9250(void);
 #pragma opt_common_subs off
+#pragma opt_loop_invariants off
 s32 func_020a929c(void)
 {
     u32 h[4];

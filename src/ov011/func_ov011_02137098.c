@@ -1,5 +1,6 @@
 #include "types.h"
 
+#pragma opt_propagation off
 typedef struct {
     u32 w0;
     u16 h4;
@@ -18,5 +19,6 @@ extern s32 func_ov011_0213dcd8(void *, s32, u16, s32, s32);
 
 s32 func_ov011_02137098(Self *self, u32 *msg) {
     Ent *e = (Ent *)((u8 *)self->tab + 0x6a0) + (msg[2] + 1);
-    return func_ov011_0213dcd8(self->in, 0xd, e->h4, msg[1] != 0x8000 ? 1 : 0, 0);
+    s32 fl; fl = msg[1] == 0x8000 ? 0 : (e = e, 1);
+    return func_ov011_0213dcd8(self->in, 0xd, e->h4, fl, 0);
 }
