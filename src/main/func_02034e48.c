@@ -11,14 +11,16 @@ extern void func_02034d14(Out *);
 extern void func_02009650(void *, void *, u32);
 extern void *func_02030214(u32, u32);
 extern s32 func_02036aac(s32, s32, s32);
-u8 *func_02034e48(Out *o, u8 *in) {
-    u8 *p = in;
+u8 *func_02034e48(Out *o, u8 *p) {
+
     s32 i;
+    s32 f;
     u32 n;
     func_02034d14(o);
-    o->a = ((In *)p)->a;
-    o->b = ((In *)p)->b;
-    o->c = ((In *)p)->c;
+    f = p[0];
+    o->a = f & 1;
+    o->b = f >> 1;
+    o->c = f >> 2;
     func_02009650(p + 2, &o->h10, 2);
     func_02009650(p + 4, &o->h12, 2);
     func_02009650(p + 6, &o->h14, 2);
@@ -37,7 +39,10 @@ u8 *func_02034e48(Out *o, u8 *in) {
             func_02009650(p, (void *)o->f20, n);
         }
         p += n;
-        for (i = 0; i < o->h14; i++) {}
+        n = 0;
+        goto c14;
+        b14: n++;
+        c14: if ((s32)n < ((volatile Out *)o)->h14) goto b14;
     }
     if (o->h16 != 0) {
         n = o->h16 << 4;

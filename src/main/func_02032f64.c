@@ -4,7 +4,7 @@ typedef struct { u32 w[16]; } M64;
 typedef struct { s32 a, b; } P2;
 typedef struct { s32 a, b, c; } P3;
 typedef struct { u32 f0; u32 f4; s64 f8; } GG;
-typedef struct { u8 pad[0x14]; u16 h14; u8 pad2[0x1c - 0x16]; u16 h1c; u8 pad3[0x184 - 0x1e]; s32 **f184; } S;
+typedef struct { u8 pad[0x14]; u16 h14; u8 pad2[0x1c - 0x16]; u16 h1c; u8 pad3[0x184 - 0x1e]; s32 *f184; } S;
 typedef struct {
     u8 f0[0x10];
     u8 f10[0x24];
@@ -119,7 +119,7 @@ void func_02032f64(u8 *o)
             k = p->h1c;
             if (k == 0) continue;
             if (k == 1) {
-                if (**p->f184 == 0) continue;
+                if (*p->f184 == 0) continue;
                 t.a_f8[j] = 2;
             }
             break;

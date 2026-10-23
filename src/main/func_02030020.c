@@ -9,26 +9,22 @@ extern s32 func_02036aac(s32 a, s32 b);
 #pragma opt_propagation off
 u8 *func_02030020(u8 *o, s32 t)
 {
-    s32 b;
     s32 a;
     u8 *p;
     s32 i;
-    s32 z;
     func_0202dc34(o);
     func_ov000_01fff638(o + 0x27c, t);
     func_ov000_01fff638(o + 0x2b0, t);
     func_ov000_01fff110(o + 0x2e4, t);
     i = 0;
     p = o + 0x2f4;
-    z = 0;
     a = 0;
-    b = 0x54;
     goto c;
 bl:
     if (p[i] == 0) {
-        *(s32 *)(o + 0x324 + i * 4) = z;
+        *(s32 *)(o + 0x324 + i * 4) = 0;
     } else {
-        *(s32 *)(o + 0x324 + i * 4) = func_02036aac(a, b);
+        *(s32 *)(o + 0x324 + i * 4) = func_02036aac(a, 0x54);
     }
     i++;
 c:

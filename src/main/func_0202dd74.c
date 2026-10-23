@@ -61,7 +61,7 @@ extern u32 func_0202e9a8(O *, s32);
 
 #define POOL(SZ, K) \
     base = func_02030338(o->f14 * (SZ), 0); \
-    if (base == 0) return 0; \
+    if (base == 0) goto fail; \
     func_02009594(base, 0, o->f14 * (SZ)); \
     o->ffc = (E *)base; \
     o->ff8 = 0; \
@@ -129,9 +129,21 @@ u32 func_0202dd74(O *o, u8 *a1, Kd *a2, u32 a3, u32 a4, u32 a5, u32 a6, u8 *a7)
     case 0xd6: POOL(0x200, 0xd6);
     case 15: POOL(0x4a8, 15);
     case 16: POOL(0x214, 16);
+    case 1:
+    case 3:
+    case 4:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
     default:
         break;
     }
     func_0202e9a8(o, 0);
     return 1;
+fail:
+    return 0;
 }

@@ -484,3 +484,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   the ROM's register order (r4 first) gave an exact 0x600-byte match.
 - 64-byte struct returns (`M44 f(...)`) reproduce a hidden r0 return
   pointer. `(float)f() > 0.001f` gives `_fflt` + `_fgr`.
+- Blocks of global stores that mwcc schedules differently: a random-swap
+  hill climb over the source order of the stores (scored on `!` diff lines)
+  found exact matches. Moving a store above the call that produces the next
+  value fixed r0/r1 swaps. Write `o->a = (o->a + d) & m; o->b = o->a >> 12;`
+  directly instead of through a temp.
