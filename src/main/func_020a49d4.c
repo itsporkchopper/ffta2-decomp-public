@@ -7,12 +7,13 @@ extern R *func_020a38e8(O *o, u32 i);
 extern void func_020a42d0(O *o, B *b, u32 c, u32 d);
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-void func_020a49d4(O *o, s32 x, s32 y, u32 a3, u32 unused, u32 a4)
+void func_020a49d4(O *o, s32 x, s32 y, s32 a3, u32 unused, u32 a4)
 {
     B b;
-    u32 n;
-    s32 i;
+    u8 n;
     s16 v;
+    u16 w;
+    u16 h;
     R *s;
     R *d;
     if (o == 0) return;
@@ -23,11 +24,11 @@ void func_020a49d4(O *o, s32 x, s32 y, u32 a3, u32 unused, u32 a4)
     b.f1c = 0x1f;
     b.f18 = 0x7fff;
     b.f1b = 0x1f;
-    i = 0;
+    a3 = 0;
     goto cond;
 body:
-    s = func_020a38e8(o, i);
-    d = func_020a38e8(o, i + (n >> 1));
+    s = func_020a38e8(o, a3);
+    d = func_020a38e8(o, a3 + (n / 2));
     if ((o->fc & 0x8000) == 0) {
         v = d->x + x;
     } else {
@@ -35,14 +36,16 @@ body:
     }
     b.s.x = s->x;
     b.s.y = s->y;
-    b.s.w = s->w;
-    b.d.w = s->w;
+    w = s->w;
+    b.s.w = w;
+    b.d.w = w;
     b.d.x = v;
-    b.s.h = s->h;
-    b.d.h = s->h;
+    h = s->h;
+    b.s.h = h;
+    b.d.h = h;
     b.d.y = y - d->y;
     func_020a42d0(o, &b, a4, 0);
-    i++;
+    a3++;
 cond:
-    if (i < (n >> 1)) goto body;
+    if (a3 < (n / 2)) goto body;
 }

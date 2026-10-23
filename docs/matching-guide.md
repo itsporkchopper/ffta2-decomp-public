@@ -1153,3 +1153,13 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   != 0)` with `#pragma opt_common_subs off`. Structural fixes in far drafts:
   hardware pointers held in `vu32 *` locals, a signed `s32 f:3` bitfield,
   `/ 2` on a u8, separate length variables per branch.
+- Batch 353: a `volatile` local reproduces a flag the ROM keeps on the
+  stack. `p->h -= 2` (not `p->h = p->h - 2`) gives a predicated
+  mov/strh/bcc. `n + 0xffff` stored into a u16 bitfield gives the `add
+  #0xff; add #0xff00` pair. Reordering switch case bodies (not the tests)
+  fixes compare-chain layout. Never run itertools.permutations over more
+  than 8 items in a search script (it ran out of memory).
+- Batch 362: give one switch case its own block-local pointer and the loop
+  a different variable (separate register webs); write a global inline
+  (`data_X + off`) instead of through a local copy. `switch (nv & 0xff)`
+  closed a 4-byte size gap.

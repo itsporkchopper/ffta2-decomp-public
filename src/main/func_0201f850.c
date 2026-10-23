@@ -1,3 +1,4 @@
+#pragma opt_strength_reduction off
 #include "types.h"
 
 typedef struct {

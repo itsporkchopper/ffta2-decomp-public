@@ -5,28 +5,28 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
 
-- Matching decomp: 6471/7626 functions (84.9%), 879,096/1,508,502 bytes
-  (58.3%). `ninja` rebuilds a ROM with the original SHA-1
+- Matching decomp: 6754/7626 functions (88.6%), 968,548/1,508,502 bytes
+  (64.2%). `ninja` rebuilds a ROM with the original SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
 - Per module (`python3 tools/progress.py`):
 
   | module | funcs | notes |
   |---|---|---|
-  | main | 5386/6243 | first pass over every batch done (round 1 ended at batch 207) |
-  | itcm | 47/60 | leftovers only |
-  | ov000 | 47/81 | 34 unmatched, all without drafts (check: stubs or asm?) |
-  | ov002 | 0/1 | |
-  | ov003 | 66/116 | leftovers only |
-  | ov004 | 98/157 | leftovers only |
-  | ov005 | 51/74 | leftovers only |
-  | ov006 | 19/37 | leftovers only |
-  | ov007 | 260/295 | first pass done |
-  | ov008 | 59/70 | first pass done |
-  | ov009 | 14/18 | first pass done |
+  | main | 5574/6243 | first pass over every batch done (round 1 ended at batch 207) |
+  | itcm | 51/60 | leftovers only |
+  | ov000 | 60/81 | leftovers only |
+  | ov002 | 1/1 | complete |
+  | ov003 | 84/116 | leftovers only |
+  | ov004 | 117/157 | leftovers only |
+  | ov005 | 59/74 | leftovers only |
+  | ov006 | 25/37 | leftovers only |
+  | ov007 | 268/295 | first pass done |
+  | ov008 | 61/70 | first pass done |
+  | ov009 | 16/18 | first pass done |
   | ov010 | 14/15 | first pass done |
-  | ov011 | 210/237 | first pass done |
+  | ov011 | 219/237 | first pass done |
   | ov012 | 70/76 | first pass done |
-  | ov013 | 121/137 | first pass done |
+  | ov013 | 126/137 | first pass done |
   | ov014 | 4/4 | complete |
   | ov015 | 5/5 | complete |
 
@@ -105,23 +105,21 @@ Round 1 (2026-10-23) dispatched every batch from one `batches.py` run
 (000-207) except the leftovers 000-038 in itcm/ov000-ov006 and early `main`.
 All dispatched batches reported and were integrated.
 
-Round 2 plan (`python3 tools/batches_by_score.py 300` writes these groups): do not reuse `batches.py` output as is (it mixes 2-diff near
-misses with huge never-attempted functions in address order). Build custom
-batch files from a fresh score scan instead:
-1. No draft, size below ~0x400: 30-40 per batch, normal prompt (fresh code
-   converts at 70-90%).
-2. Score 4 or less: ~15 per batch, prompt told these are near misses: run
-   the pragma-subset sweep first, then a declaration/statement order search
-   scored with `match.py score`; stop quickly if the diff is one of the
-   open patterns below.
-3. Score 5-20: same, ~15 per batch.
-4. No draft, size 0x800 and up: 2-4 per batch so they get a real attempt
-   (bytes are well behind functions).
-5. Score above 20 last.
-Exclude the Thumb BIOS stubs at 0x02000000-0x02000800. Spot-check the
-ov000/ov003 no-draft functions with `match.py asm` first; they may be stubs
-or hand-written asm. Run `tools/permute.py sweep` on score-4-or-less
-stragglers after the agent pass, not instead of it.
+Round 2 (2026-10-23, `batches_by_score.py 300`): done through batch 362.
+- 300-302 new-small: all SDK asm (listed in tools/asm_functions.txt).
+- 303-305 new-small, 306-317 near (score 1-4), 318-343 mid (5-20),
+  344-351 new-mid/new-big, 352-362 far (>20) dispatched and integrated.
+  Matched per batch: new-small 40-70%, near 14-80%, mid about 25-50%,
+  new-big 0, far 0-33%.
+- Not dispatched: 351 (new-big, two ov003 functions), far 363-378.
+- 390/391: callers of the alloc wrapper func_0201f134 (abs-flag recipe).
+- Permuter sweep over 32 score-4-or-less drafts matched 6 (ported by hand;
+  see the guide's "Permuter wins" lesson).
+Next: rerun `batches_by_score.py` for a fresh scan (it skips matched and
+asm functions), then a near/mid pass with the newest guide lessons, which
+solved several patterns earlier agents had marked open. Keep at most 8
+agents: 11 at once pushed the load average past 200 on 10 cores and
+stalled every agent's searches.
 
 Integrator notes:
 - `sh tools/integrate.sh` exits non-zero unless the build prints the OK
@@ -160,14 +158,24 @@ Solved this session (recipes in docs/matching-guide.md):
 - The `n >= 0` flag next to `abs(n)` (alloc wrapper func_0201f134 callers):
   `m = n; f = n < 0 ? 0 : (m = n, 1); if (m < 0) m = -m;`.
 
+Solved late in round 2 (recipes in the guide):
+- Eq-first cmov (`moveq #0; movne #1`): `fl = g() == K ? 0 : (fl = 0, 1);`
+  with file-level `#pragma opt_propagation off`.
+- Loop-init `mov rI,#0` order: sometimes fixed by re-assigning the base
+  after the loop label plus `opt_loop_invariants off` +
+  `opt_strength_reduction off`, or by moving `p = global` into the body.
+- `add rX,base,#K; ldrb [rX,idx]`: `opt_propagation off` plus `u8 *q =
+  (u8 *)s + K; q[i]` (reported by batch 354).
+
 Still open:
 - Register allocation where the ROM gives an earlier-defined local or a
   param the lower callee-saved register; declaration permutation does not
   fix it.
-- Loop-init `mov rI,#0` scheduled before an lsl/orr or address add in the
-  ROM and after it in mwcc output.
-- `add r0,base,#K; ldrb [r0,idx]` for a small array at an offset with a
-  variable index (mwcc folds the offset).
+- Loop-init order where the recipes above do not help.
+- Sort comparators that load `*a` first by ldrh but `*b` first by ldrb
+  (func_020c0450 family).
+- A jump-table entry targeting a `b end` that mwcc threads straight to the
+  end (func_ov012_02135218).
 - Large spill-heavy functions (0x800+ bytes) whose stack slot choice and
   callee-saved assignment differ throughout.
 
