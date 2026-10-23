@@ -13,9 +13,9 @@ void func_0204a418(void)
 {
     u8 *p;
     u32 vc;
+    vc = *(vu16 *)0x4000006;
     data_02129960.f1c = data_02129960.f1c + data_02129960.fc;
     p = data_02129960.p;
-    vc = *(vu16 *)0x4000006;
     if (p != 0 && (s32)vc < 0xc0) {
         s32 fx = FXC(100.0f * (float)(s32)vc);
         s32 m = (s32)(((s64)data_02129960.f10 * fx + 0x800) >> 12);

@@ -1,0 +1,163 @@
+#include "types.h"
+
+typedef struct {
+    s32 type;
+    u8 mode;
+    u8 pad[3];
+    void *f8;
+    s32 fc;
+    s32 pad10[2];
+} P;
+
+extern s32 func_0204ab30(u8 *s);
+extern s32 func_0204ac60(u8 *d, u8 *s, u8 *t);
+extern s32 func_0204abc8(u8 *d, u8 *s);
+extern u8 func_0204a9a8(s32 v);
+extern u8 func_0204a9b4(s32 v);
+extern u8 func_0204a9c8(s32 v);
+extern u8 func_0204aa4c(s32 v);
+extern u8 func_0204aa58(s32 a, s32 b);
+extern s32 func_020859ac(s32 h, s32 i);
+extern s32 func_02085960(s32 h);
+extern void func_02009594(void *p, s32 v, s32 n);
+extern u8 *func_020fa2ac(void *p, s32 n);
+
+#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
+s32 func_0204af24(u8 *dst, P *p)
+{
+    u8 buf[0x100];
+    P sub;
+    s32 n;
+    s32 i;
+    u8 *out;
+    s32 h;
+    s32 flag;
+    s32 j;
+    s32 base;
+    s32 t;
+
+    out = 0;
+    n = 0;
+    if (p->mode == 0) {
+        base = 0;
+        out = dst;
+    } else if (p->mode == 1) {
+        base = func_0204ab30(dst);
+        out = buf;
+    }
+    t = p->type;
+    switch (t) {
+    default:
+        return base;
+    case 0:
+    case 1:
+        h = *(s32 *)p->f8;
+        n = p->fc;
+        i = n - 1;
+        flag = 1;
+        j = 0;
+        if (t == 1) flag = j;
+        goto c01;
+b01:
+        {
+            s32 r = func_020859ac(h, i + 1);
+            if (r != 0) flag = 0;
+            if (flag == 0) {
+                out[j] = func_0204a9a8(r);
+                j++;
+            } else if (h == 0 && i == 0) {
+                out[j] = func_0204a9a8(r);
+                j++;
+            } else {
+                func_02009594(&sub, 0, 0x18);
+                sub.type = 6;
+                j += func_0204af24(out + j, &sub) - 1;
+            }
+            i--;
+        }
+c01:
+        if (i >= 0) goto b01;
+        out[j] = 0;
+        if (p->mode == 1) func_0204ac60(dst, dst, out);
+        return j + 1 + base;
+    case 2:
+        h = *(s32 *)p->f8;
+        n = func_02085960(h);
+        i = n - 1;
+        flag = i;
+        goto c2;
+b2:
+        out[flag - i] = func_0204a9a8(func_020859ac(h, i + 1));
+        i--;
+c2:
+        if (i >= 0) goto b2;
+        out[n] = 0;
+        if (p->mode == 1) func_0204ac60(dst, dst, out);
+        return n + 1 + base;
+    case 5:
+    case 6:
+    case 7:
+        if (t == 5) goto l5;
+        if (t == 6) goto l6;
+        if (t == 7) {
+            out[0] = 1;
+            n += 1;
+        }
+        goto join;
+l5:
+        out[0] = func_0204aa4c(0xd);
+        out[1] = func_0204aa58(0xd, (s32)p->f8);
+        n += 2;
+        goto join;
+l6:
+        out[0] = func_0204aa4c(0xd);
+        out[1] = func_0204aa58(0xd, 6);
+        n += 2;
+join:
+        out[n] = 0;
+        if (p->mode == 1) func_0204ac60(dst, dst, out);
+        return n + 1 + base;
+    case 3:
+        i = (s32)p->f8;
+        goto c3;
+b3:
+        out[n] = func_0204a9b4(((s8 *)i)[n]);
+        n++;
+c3:
+        if (((s8 *)i)[n] != 0) goto b3;
+        out[n] = 0;
+        if (p->mode == 1) func_0204ac60(dst, dst, out);
+        return n + 1 + base;
+    case 4:
+        i = (s32)p->f8;
+        goto c4;
+b4:
+        {
+            s32 c = ((s8 *)i)[n];
+            if (c >= 0x30 && c <= 0x39) {
+                out[n] = func_0204a9a8(c - 0x30);
+            } else if ((c >= 0x61 && c <= 0x7a) || (c >= 0x41 && c <= 0x5a)) {
+                out[n] = func_0204a9b4(c);
+            } else {
+                out[n] = func_0204a9c8(c);
+            }
+            n++;
+        }
+c4:
+        if (((s8 *)i)[n] != 0) goto b4;
+        out[n] = 0;
+        if (p->mode == 1) func_0204ac60(dst, dst, out);
+        return n + 1 + base;
+    case 8:
+        func_0204abc8(out, func_020fa2ac(p->f8, 0));
+        if (p->mode == 1) func_0204ac60(dst, dst, out);
+        return func_0204ab30(dst) + 1;
+    case 9:
+        out[0] = func_0204aa4c(0xb);
+        out[1] = func_0204aa58(0xb, (s32)p->f8);
+        out[2] = 0;
+        if (p->mode == 1) func_0204ac60(dst, dst, out);
+        return func_0204ab30(dst) + 1;
+    }
+}

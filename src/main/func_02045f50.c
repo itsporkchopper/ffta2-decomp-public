@@ -36,8 +36,10 @@ extern u8 data_02119bd6[][16];
 extern u8 data_02119bd7[][16];
 extern u8 data_02119bd8[][16];
 extern u8 data_02119bd9[][16];
+#define PR(o, k) (((u8 (*)[2])(o))[k])
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+#pragma opt_propagation off
 s32 func_02045f50(u8 *out, s32 ptr, s32 pA, s32 pB, u32 flags, s32 a5, s32 a6, s32 a7, s32 a8)
 {
     u8 v39, v38, v37, v36, v35, v34, v33, v32, v31, v30;
@@ -50,7 +52,8 @@ s32 func_02045f50(u8 *out, s32 ptr, s32 pA, s32 pB, u32 flags, s32 a5, s32 a6, s
     s32 i12;
     u8 *pp;
     u8 u8o, u8p;
-    s32 cnt18, i18;
+    s32 t11;
+    s32 i18, cnt18;
     m = flags & 0xf;
     if (m > 1) return 0;
     s = func_020cb068(pB);
@@ -154,12 +157,11 @@ s32 func_02045f50(u8 *out, s32 ptr, s32 pA, s32 pB, u32 flags, s32 a5, s32 a6, s
             j = 0;
             goto d11;
         e11:
-            t = data_02119bd8[i][j * 2];
-            if (t == 0xff) goto n11;
+            t11 = data_02119bd8[i][j * 2];
+            if (t11 == 0xff) goto n11;
             if (out != 0) {
-                u8o = data_02119bd9[i][j * 2];
-                out[cnt * 2] = t;
-                out[cnt * 2 + 1] = u8o;
+                PR(out, cnt)[0] = t11;
+                PR(out, cnt)[1] = data_02119bd9[i][j * 2];
             }
             cnt++;
             j++;
@@ -214,8 +216,8 @@ s32 func_02045f50(u8 *out, s32 ptr, s32 pA, s32 pB, u32 flags, s32 a5, s32 a6, s
             if (out != 0) {
                 u8o = data_02119bd6[i18][0];
                 u8p = data_02119bd7[i18][0];
-                out[cnt18 * 2] = u8o;
-                out[cnt18 * 2 + 1] = u8p;
+                PR(out, cnt18)[0] = u8o;
+                PR(out, cnt18)[1] = u8p;
             }
             cnt18++;
         }
@@ -252,16 +254,16 @@ s32 func_02045f50(u8 *out, s32 ptr, s32 pA, s32 pB, u32 flags, s32 a5, s32 a6, s
         if (func_0209698c(i, &v31, &v30) != 0) {
             if (m == 0) {
                 if (out != 0) {
-                    out[cnt * 2] = v31;
-                    out[cnt * 2 + 1] = v30;
+                    PR(out, cnt)[0] = v31;
+                    PR(out, cnt)[1] = v30;
                 }
                 cnt++;
             } else {
                 if (a5 == v31 && a6 == v30) goto n19;
                 if (v31 == a7 && v30 == a8) {
                     if (out != 0) {
-                        out[cnt * 2] = a7;
-                        out[cnt * 2 + 1] = a8;
+                        PR(out, cnt)[0] = a7;
+                        PR(out, cnt)[1] = a8;
                     }
                     cnt++;
                     goto e19;

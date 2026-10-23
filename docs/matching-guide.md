@@ -543,3 +543,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Pragma sweep: try `opt_common_subs off` + `opt_lifetimes off` together
   (with `opt_strength_reduction off` and goto-cond loops). Stack-arg copies
   declared as separate locals in reverse slot order fixed another.
+- Soft-float: `(s32)(c ? a : b)` with one cast gives one shared `_ffix`;
+  the FX rounding `0.5f + 4096.0f * x` matched. A call whose r0 is a
+  leftover zero takes it as a real argument (`f(0)`).

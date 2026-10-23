@@ -26,9 +26,11 @@ u32 func_02049b38(u32 a, s32 b, O *o)
     A x;
     u32 h;
     u32 r;
-    u32 k, w, t, s;
+    u32 k, w, s, t;
     if (a == 0x9098 || a == 0x90ce || a == 0x90e7) {
-        do { o->f(1); } while (func_0204bb00((u16)func_02091a8c(), 0) == 0);
+        goto c1;
+    l1: o->f(1);
+    c1: if (func_0204bb00((u16)func_02091a8c(), 0) == 0) goto l1;
         k = 1;
     } else {
         k = 0;
@@ -36,16 +38,16 @@ u32 func_02049b38(u32 a, s32 b, O *o)
     w = func_02085774((u16)a);
     func_02084e74((u16)a, B);
     func_02009594(&x, 0, 0x24);
+    x.f18 = 0;
+    x.f1c = 1;
+    x.f4 = 0;
     x.b3 = 1;
     x.f10 = 0x7fff;
-    x.f1c = 1;
     x.f0 = 1;
-    x.f8 = 1;
-    x.f12 = 0x40;
-    x.b0 = (b >= 0);
-    x.f18 = 0;
-    x.f4 = 0;
     x.fc = 0;
+    x.f12 = 0x40;
+    x.f8 = 1;
+    x.b0 = (b >= 0);
     h = func_02054da8(&x, B);
     func_0205370c(h);
     do { o->f(1); } while (func_0205355c(h) != 3);
