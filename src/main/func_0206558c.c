@@ -1,0 +1,16 @@
+#include "types.h"
+extern void func_020622f8(u32, u32);
+extern BOOL func_02040740(void);
+extern BOOL func_02065fb4(u32);
+extern BOOL func_02065ea8(u32);
+extern BOOL func_02065d94(u32);
+extern BOOL func_02065ec4(u32);
+BOOL func_0206558c(u32 a)
+{
+    func_020622f8(a, 0);
+    if (func_02040740()) return 1;
+    if (func_02065fb4(a)) return 1;
+    if (func_02065ea8(a)) return 1;
+    if (func_02065d94(a)) return 1;
+    return func_02065ec4(a) != 0;
+}

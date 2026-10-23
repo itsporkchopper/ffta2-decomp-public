@@ -41,29 +41,30 @@ extern void func_0203ed50(u32, I *, u32, u32);
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 void func_02058e9c(W *w)
 {
     O *o;
     E *e;
     s32 i;
-    u32 z;
+    const s8 *tab;
     if (w->f5ac == 0 || (o = w->f5a8) == 0) return;
-    i = z = 0;
+    i = 0;
+    tab = data_02119c8a;
     goto cond;
 body:
     e = (E *)((u8 *)w->f5ac + i * 0x54);
-    e->h14 = o->h30;
-    e->h16 = o->h32;
+    { u16 a = o->h30; u16 b = o->h32; e->h14 = a; e->h16 = b; }
     e->h18 = o->h34;
     ((E *)((u8 *)w->f5ac + i * 0x54))->f30 = o->f4c;
     ((E *)((u8 *)w->f5ac + i * 0x54))->f34 = o->f50;
     ((E *)((u8 *)w->f5ac + i * 0x54))->b3e = o->b5a;
     ((E *)((u8 *)w->f5ac + i * 0x54))->h44 = o->h60;
-    *(s16 *)((u8 *)w->f5ac + 0x14 + i * 0x54) += data_02119c8a[i * 2] << 5;
-    *(s16 *)((u8 *)w->f5ac + 0x18 + i * 0x54) += data_02119c8a[i * 2 + 1] << 5;
+    *(s16 *)((u8 *)w->f5ac + 0x14 + i * 0x54) += tab[i * 2] << 5;
+    *(s16 *)((u8 *)w->f5ac + 0x18 + i * 0x54) += tab[i * 2 + 1] << 5;
     ((E *)((u8 *)w->f5ac + i * 0x54))->f10 = o->f2c;
     if (o->f74 != 0 && w->f5b0[i] != 0) {
-        func_0203ed50(w->f5a4, w->f5b0[i]->p10, z, o->f74->p10->f4c);
+        func_0203ed50(w->f5a4, w->f5b0[i]->p10, 0, o->f74->p10->f4c);
     }
     i++;
 cond:

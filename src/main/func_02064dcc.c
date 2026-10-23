@@ -1,0 +1,49 @@
+#include "types.h"
+extern u32 func_020635d0(u32, u32);
+extern void func_02064f50(u32, u32, u32);
+extern s32 func_020bb9e0(u32, u32, u32 *, u32);
+extern u32 func_020b4e18(u32, u32);
+extern u32 func_02062228(u32, u32);
+extern u32 func_020b5424(u32, u32);
+extern void func_020475bc(s32, s32);
+void func_02064dcc(u32 a, s32 b, s32 c)
+{
+    u32 buf[12];
+    u32 found;
+    s32 n, i;
+    s32 dx, dy;
+    if (func_020635d0(a, 0x1d) != 0 || func_020635d0(a, 0x1e) != 0) {
+        func_02064f50(a, b, c);
+        return;
+    }
+    n = func_020bb9e0(5, 0, buf, 0xc);
+    found = 0;
+    i = 0;
+    goto cond;
+body:
+    {
+        u32 flag = (func_020b4e18(buf[i], 8) & 2) != 0 ? 1 : 0;
+        if (flag != 0) {
+            if (func_02062228(a, buf[i]) == 0) {
+                found = buf[i];
+                goto done;
+            }
+        }
+    }
+    if (func_02062228(a, buf[i]) == 0 && found == 0) found = buf[i];
+    i++;
+cond:
+    if (i < n) goto body;
+done:
+    if (found == 0) {
+        func_02064f50(a, b, c);
+        return;
+    }
+    if (found == a) {
+        func_02064f50(a, b, c);
+        return;
+    }
+    dx = (s8)((s8)func_020b5424(found, 0x2e) - (s8)b);
+    dy = (s8)((s8)func_020b5424(found, 0x2f) - (s8)c);
+    func_020475bc(dx, dy);
+}

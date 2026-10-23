@@ -599,3 +599,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `static inline BOOL z(a) { return f(a, 6) == 0; }`.
 - A u8 stack arg passed on to a callee: declare the callee's param u8 so
   mwcc does not cache it in a callee-saved register.
+- A block-local load pair `{ u16 a = o->h30; u16 b = o->h32; e->h14 = a;
+  e->h16 = b; }` fixed a store/load interleave nothing else did.
+- Open: a loop-init `mov rI,#0` that the ROM schedules before an lsl/orr
+  and mwcc after it (func_0205848c, func_020585b4, func_020594dc; 2 diffs
+  each).

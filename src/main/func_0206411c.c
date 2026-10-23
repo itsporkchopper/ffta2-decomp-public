@@ -1,0 +1,55 @@
+#include "types.h"
+typedef struct { u8 pad[0x10]; u8 b10; u8 b11; u16 h12; u16 h14; } T;
+typedef struct { u8 pad[0xda]; u16 f; } O;
+extern u32 func_0205d820(O *);
+extern u32 func_020623ec(u32);
+extern u32 func_020624c8(O *);
+extern u32 func_020591cc(O *);
+extern void func_02063e1c(O *, u32);
+extern T *func_02064358(u32, O *);
+extern u8 func_02064d9c(O *);
+extern void func_02063f04(O *);
+extern u32 func_020b5424(u32, u32);
+void func_0206411c(u32 a, O *o, u32 c, u32 d)
+{
+    u32 m;
+    T *t;
+    if (c != 0) {
+        u32 r7 = func_020623ec(func_0205d820(o));
+        if (d == 0 && r7 != func_020624c8(o)) goto other;
+        if (func_020591cc(o) != 0) {
+            func_02063e1c(o, 0);
+            return;
+        }
+        t = func_02064358(a, o);
+        t->h14 = func_020624c8(o);
+        t->h12 = 3;
+        t->b10 = 4;
+        t->b11 = func_02064d9c(o);
+        return;
+    }
+other:
+    m = (c != 0 ? 2 : 0) | 5 | 0x800;
+    m = (u16)m;
+    func_02063f04(o);
+    {
+        u32 f = o->f;
+        if (f & 0x800) m = (u16)(m | 0x200);
+        if (f & 0x1000) m = (u16)(m | 0x400);
+        if (f & 0x400) m = (u16)(m | 2);
+    }
+    t = func_02064358(a, o);
+    t->h14 = func_020623ec(func_0205d820(o));
+    t->h12 = m;
+    t->b10 = 0x10;
+    t->b11 = func_02064d9c(o);
+    t = func_02064358(a, o);
+    if (d != 0) {
+        t->h14 = func_020624c8(o);
+    } else {
+        t->h14 = func_020623ec(func_0205d820(o));
+    }
+    t->h12 = 1;
+    t->b10 = 2;
+    t->b11 = func_020b5424(func_0205d820(o), 0x30);
+}

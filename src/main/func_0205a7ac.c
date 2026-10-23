@@ -22,7 +22,7 @@ extern void func_0205e984(void *o, u32 v);
 extern void func_0205e974(void *o, u32 v);
 extern BOOL func_0205a4c4(void *o);
 extern void func_020a2b0c(s32 n);
-extern void func_020b6140(void *o, s32 n);
+extern s32 func_020b6140(void *o, s32 n);
 extern void func_0206ee84(void *a, s32 b, s32 c, s32 d);
 extern void func_0206edd0(s32 a, void *p, u32 b);
 extern void func_0201f188(void *s);
@@ -43,27 +43,26 @@ void func_0205a7ac(Ctx *c)
     St *s = *(St **)((u8 *)c + 8);
     u32 t;
     u8 b11, b10;
-    s32 ang, r7, r4, r6, r8, r9;
-    s32 bx, by;
-    s32 k, v;
+    s32 r7, r4, r6, r8, r9;
+    s32 bx;
     u16 h[3];
-    V dst, cur, pos, dir;
+    V cur, dst, pos, dir;
     //ENDDECL
 
     s->obj->ff4 |= 0x80;
     t = func_020b5424(func_0205d820(s->obj), 0x45);
     func_0205d9f8(s->obj, &b11, &b10);
-    ang = func_020475bc((s8)(s->x - b11), (s8)(s->y - b10));
-    r7 = func_02064510(ang, func_02064d9c(s->obj));
+    r4 = func_020475bc((s8)(s->x - b11), (s8)(s->y - b10));
+    r7 = func_02064510(r4, func_02064d9c(s->obj));
     r4 = func_02062464(func_0205d820(s->obj));
     func_02059be4(s->a, s->obj, r4, func_02064d9c(s->obj), (r7 | 0x82) & 0xff, 0, 1);
     r9 = (s16)(s->x * 32 + 16);
     r4 = (s16)(s->y * 32 + 16);
     bx = (s16)(b11 * 32 + 16);
-    by = (s16)(b10 * 32 + 16);
-    r7 = func_020429d8(bx, by, r9, r4, (void *)t);
+    r8 = (s16)(b10 * 32 + 16);
+    r7 = func_020429d8(bx, r8, r9, r4, (void *)t);
     cur.x = bx << 12;
-    cur.z = by << 12;
+    cur.z = r8 << 12;
     dst.x = r9 << 12;
     dst.z = r4 << 12;
     cur.y = 0;
@@ -91,16 +90,19 @@ lc:
         func_02059b60(s->a, s->obj, 1);
         goto end;
     }
-    r7 = 0;
-    h[0] = s->obj->f3c;
-    h[1] = s->obj->f3e;
-    h[2] = s->obj->f40;
+    {
+        Obj *o = s->obj;
+        r7 = 0;
+        h[0] = o->f3c;
+        h[1] = o->f3e;
+        h[2] = o->f40;
+    }
     r8 = s->obj->z << 12;
     if (s->m < 0) {
         r9 = r8 - (r6 << 12);
-        func_020b6140(func_0205d820(s->obj), 0x7d);
-        func_020a2b0c(0);
+        func_020a2b0c(func_020b6140(func_0205d820(s->obj), 0x7d));
         while (r6 < (r8 >> 12)) {
+            s32 v;
             r7 += 0xfae;
             s->obj->z = r8 >> 12;
             r8 -= r7;
@@ -132,12 +134,12 @@ lc:
             if (r9 > 8) { func_020a2b0c(0x31); r9 = 0; }
             r9++;
         }
-        k = 0xfae;
         r7 -= 0xfae;
+        r4 = 0xfae;
         while (r6 < (r8 >> 12)) {
             s->obj->z = r8 >> 12;
-            r7 -= k;
-            if (r7 < k) r7 = k;
+            r7 -= r4;
+            if (r7 < r4) r7 = r4;
             r8 -= r7;
             c->yield(1);
             if (r9 > 8) { func_020a2b0c(0x31); r9 = 0; }

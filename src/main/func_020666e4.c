@@ -1,0 +1,28 @@
+#include "types.h"
+extern void func_02090140(u8 *, u8 *);
+extern u32 func_020b4e18(u32, u32);
+extern s32 func_020ba3b4(u32, u32, u32, u32);
+extern s32 func_020663d0(u8 *, u32);
+extern void func_02097344(u32, u32, u32, u32, u32, u32, u32);
+static inline BOOL fl(u32 a) { return (func_020b4e18(a, 8) & 1) != 0; }
+void func_020666e4(u32 a)
+{
+    struct { u8 b0; u8 b1; u8 buf[0xc0]; } l;
+    u8 *e;
+    s32 n, i, v, cnt;
+    func_02090140(&l.b1, &l.b0);
+    cnt = func_020ba3b4((u8)(fl(a) ? 2 : 5), 1, 0, 1);
+    if (cnt > 1) v = 9; else v = 10;
+    n = func_020663d0(l.buf, a);
+    func_02097344(2, 1, v, 0, 0, l.b1, l.b0);
+    e = l.buf;
+    i = 0;
+    goto cond;
+body:
+    func_02097344(2, 0, 0, e[0], e[1], e[0], e[1]);
+    func_02097344(2, 1, e[2], e[0], e[1], e[0], e[1]);
+    i++;
+    e += 4;
+cond:
+    if (i < n) goto body;
+}

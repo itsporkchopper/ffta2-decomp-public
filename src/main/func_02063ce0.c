@@ -1,0 +1,15 @@
+#include "types.h"
+typedef struct { u8 a, b; } P;
+typedef struct { P y; u8 pad1[0x10]; P x; u8 pad2[0x10]; } L;
+extern u32 func_0205d368(P *, u32, u32, u32);
+extern void func_02045b18(P *, u32, P *);
+void func_02063ce0(u32 a, u32 b, P *c, P *d, P *e, P *f)
+{
+    L l;
+    u32 r = func_0205d368(&l.x, a, c->a, c->b);
+    u32 s = func_0205d368(&l.y, b, d->a, d->b);
+    func_02045b18(&l.x, r, d);
+    func_02045b18(&l.y, s, c);
+    *e = l.x;
+    *f = l.y;
+}

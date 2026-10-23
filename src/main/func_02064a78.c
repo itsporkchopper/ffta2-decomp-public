@@ -1,0 +1,46 @@
+#include "types.h"
+typedef struct {
+    u32 a, b, c;
+    u16 h0, h1;
+    u8 b0, b1, b2, b3;
+    u32 w14;
+    u32 f0 : 1;
+    u32 f1 : 1;
+    u32 f2 : 1;
+    u32 f3 : 1;
+    u32 f4 : 1;
+} S;
+typedef struct { S s; u8 buf[0xb0]; } L;
+extern void func_02009594(void *, u32, u32);
+extern u32 func_020b5424(u32, u32);
+extern u32 func_020672ec(void);
+extern u32 func_02070acc(void *, S *);
+extern void func_02070abc(void *, u32);
+void func_02064a78(u32 a, u32 b, u16 c)
+{
+    L l;
+    u32 r7, r6, r5, r4, r;
+    func_02009594(l.buf, 0, 0xb0);
+    r7 = func_020b5424(a, 0x2f);
+    r6 = func_020b5424(a, 0x2e);
+    r5 = func_020b5424(b, 0x2f);
+    r4 = func_020b5424(b, 0x2e);
+    r = func_020672ec();
+    func_02009594(&l.s, 0, 0x1c);
+    l.s.w14 = 0x1000;
+    l.s.f0 = 1;
+    l.s.f1 = 0;
+    l.s.f2 = 0;
+    l.s.f3 = 0;
+    l.s.f4 = 0;
+    l.s.a = r;
+    l.s.b = b;
+    l.s.c = a;
+    l.s.b0 = r4;
+    l.s.b1 = r5;
+    l.s.b2 = r6;
+    l.s.b3 = r7;
+    l.s.h0 = c;
+    l.s.h1 = c;
+    func_02070abc(l.buf, func_02070acc(l.buf, &l.s));
+}

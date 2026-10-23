@@ -1,0 +1,29 @@
+#include "types.h"
+typedef struct { u8 pad[0x10]; u8 name[4]; s16 f14; u8 f16; u8 f17; u8 f18; u8 f19; } E;
+typedef struct { u8 pad[0x70]; u32 f70; u8 pad2[4]; u8 f78 : 1; } O;
+extern u32 func_02089508(void);
+extern void func_020a2b0c(u32);
+extern E *func_02066134(O *);
+extern void func_02092234(u8 *, u8 *, u8 *, u32, u32);
+extern void func_02092058(u8 *, u8 *);
+extern s32 func_0208fb5c(u8 *);
+extern u32 func_020415d8(u32, E *);
+void func_020662ac(O *o, u32 b, u32 c, u32 d, u32 e)
+{
+    E *p;
+    struct { u8 buf[8]; } s;
+    if (func_02089508() == 2) return;
+    if (o->f78) return;
+    if (e) func_020a2b0c(0x2d); else func_020a2b0c(0x2e);
+    p = func_02066134(o);
+    if (p == 0) return;
+    func_02092234(s.buf, s.buf + 2, s.buf + 4, b, c);
+    func_02092058((u8 *)p + 0x10, s.buf);
+    p->f14 = p->f14 + (func_0208fb5c(s.buf) + 6);
+    p->f17 = 0;
+    p->f18 = 0;
+    p->f16 = 0;
+    p->f19 = 1;
+    if (d) p->f19 |= 2;
+    o->f70 = func_020415d8(o->f70, p);
+}

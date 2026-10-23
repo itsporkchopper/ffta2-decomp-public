@@ -7,9 +7,11 @@ typedef struct { u8 p[0x2000]; S s; } A;
 
 void func_020595a8(A *a, s32 f)
 {
+    void *p;
     s32 i;
-    if (a->s.f5a8 == 0) return;
-    func_02059618(a, f);
+    p = a->s.f5a8;
+    if (p == 0) return;
+    func_02059618(p, f);
     i = 0;
     goto cond;
 body:

@@ -83,12 +83,12 @@ void func_0205e280(u8 *self)
     }
     nf = (SS(self)->b1 == 0);
     t = func_0204925c();
-    if (t % 60 >= 30) {
-        SS(self)->b3 = 1;
-        r7 = 0x1f;
-    } else {
+    if (t % 60 < 30) {
         SS(self)->b3 = 0;
         r7 = 0;
+    } else {
+        SS(self)->b3 = 1;
+        r7 = 0x1f;
     }
     t = func_0204925c();
     rem2 = t % func_020416a4(SS(self)->head);
