@@ -1,0 +1,139 @@
+#include "types.h"
+#pragma opt_strength_reduction off
+typedef struct {
+    void *f0;
+    void *f4;
+    void *f8;
+    u16 fc;
+    u16 fe;
+    u8 f10, f11, f12, f13;
+    s32 f14;
+    u32 a : 1;
+    u32 b : 1;
+    u32 c : 1;
+    u32 d : 1;
+    u32 e : 1;
+} P;
+typedef struct { u32 pad : 10; u32 b10 : 1; u32 pad2 : 1; u32 b12 : 1; } F28;
+typedef struct { u32 f0; s32 f4; s32 f8; u8 pad[0x1c]; F28 f28; } E;
+typedef struct { u8 pad[8]; u8 f8; u8 f9; } Q;
+extern void func_0206e018(s32 o, u8 *x, u8 *y);
+extern Q *func_020b4e18(s32 o, s32 k);
+extern s32 func_0205d828(void *a, s32 b);
+extern s32 func_020b5424(s32 o, s32 k);
+extern void func_020709c0(void *g, s32 o, s32 b, s32 c, s32 d, u16 e);
+extern void func_02009594(void *p, s32 v, s32 n);
+extern s32 func_02070acc(void *buf, void *p);
+void func_02072ffc(u8 *g, u16 k, s32 obj, s32 obj2, u16 *p5, u16 *p6, u8 p7, u8 p8, s32 p9, E *buf, s32 cnt)
+{
+    P m;
+    P m2;
+    u8 x27;
+    u8 y26;
+    u8 x25;
+    u8 y24;
+    Q *q;
+    u8 s18, s14;
+    s32 sz;
+    s32 n;
+    s32 i;
+    s32 acc;
+    s32 found;
+    E *e;
+    *p6 = 0;
+    *p5 = 0;
+    if (k == 0x15f) {
+        *p6 = 0x2710;
+        *p5 = 0xff;
+        return;
+    }
+    func_0206e018(obj, &x27, &y26);
+    q = func_020b4e18(obj, 1);
+    if (func_0205d828(g + 0x1b8 + 0x9c00, obj2) != 0) {
+        func_0206e018(obj2, &x25, &y24);
+    } else {
+        x25 = p7;
+        y24 = p8;
+    }
+    s18 = func_020b5424(obj, 0x2e);
+    s14 = func_020b5424(obj, 0x2f);
+    q->f8 = x27;
+    q->f9 = y26;
+    func_020709c0(g, obj, p9, 0, 0, k);
+    sz = cnt * 0x2c;
+    func_02009594(buf, 0, sz);
+    func_02009594(&m, 0, 0x1c);
+    m.f0 = g;
+    m.f4 = (void *)obj;
+    m.f8 = (void *)obj2;
+    m.fc = k;
+    m.fe = k;
+    m.f10 = x27;
+    m.f11 = y26;
+    m.f12 = x25;
+    m.f13 = y24;
+    m.f14 = 0x1000;
+    m.a = 1;
+    m.b = (p9 == 0);
+    m.c = 0;
+    m.d = 0;
+    m.e = 0;
+    n = func_02070acc(buf, &m);
+    *p5 = 0;
+    i = 0;
+    goto c1;
+b1: if (*(s32 *)((u8 *)buf + i * 0x2c + 4) > *(s16 *)p5) *p5 = *(s32 *)((u8 *)buf + i * 0x2c + 4);
+    i++;
+c1: if (i < n) goto b1;
+    acc = 0;
+    found = 0;
+    *p6 = 0;
+    i = 0;
+    goto c2;
+b2: e = (E *)((u8 *)buf + i * 0x2c);
+    if (e->f28.b10) found = 1;
+    acc |= e->f0;
+    if (e->f0 & 0xc) {
+        if (*(s16 *)p6 == 0) *p6 = e->f8;
+        if (e->f28.b12) *p6 = -*(s16 *)p6;
+        goto d2;
+    }
+    i++;
+c2: if (i < n) goto b2;
+d2:
+    if ((acc & 0xc) == 0) *p6 = 0x2711;
+    i = 0;
+    goto c3;
+b3: if (*(u32 *)((u8 *)buf + i * 0x2c) & 0x100) {
+        *p6 = 0x2710;
+        *p5 = 0xff;
+    }
+    i++;
+c3: if (i < n) goto b3;
+    q->f8 = s18;
+    q->f9 = s14;
+    func_020709c0(g, obj, p9, 0, 0, k);
+    func_02009594(buf, 0, sz);
+    func_02009594(&m2, 0, 0x1c);
+    m2.f0 = g;
+    m2.f4 = (void *)obj;
+    m2.f8 = (void *)obj2;
+    m2.fc = k;
+    m2.fe = k;
+    m2.f10 = x27;
+    m2.f11 = y26;
+    m2.f12 = x25;
+    m2.f13 = y24;
+    m2.f14 = 0x1000;
+    m2.a = 1;
+    m2.b = 0;
+    m2.c = 0;
+    m2.d = 0;
+    m2.e = 0;
+    n = func_02070acc(buf, &m2);
+    i = 0;
+    goto c4;
+b4: buf[i].f28.b10 = found;
+    i++;
+c4: if (i < n) goto b4;
+}

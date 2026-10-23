@@ -7,13 +7,19 @@ extern void *func_0205d820(void *a);
 extern s32 func_02071c1c(void *g, s32 a, s32 b, void *c);
 extern void func_0205e984(void *a, s32 b);
 typedef struct { u8 pad[0x90c]; struct { u8 pad[0xc]; void (*cb)(s32); } *f90c; } T;
-void func_02072368(u8 *buf, s32 n, s32 a, s32 b, u8 *g)
+void func_02072368(u8 *buf, s32 n, s32 pa, s32 pb, u8 *g)
 {
-    volatile s32 irq;
     s32 t;
     s32 i;
     s32 cnt;
     void *p;
+    void *q;
+    s32 aa, bb;
+    volatile s32 irq;
+    volatile s32 b;
+    volatile s32 a;
+    a = pa;
+    b = pb;
     t = func_020a0788();
     irq = t;
     if (t == 1 || irq == 4) {
@@ -27,7 +33,10 @@ void func_02072368(u8 *buf, s32 n, s32 a, s32 b, u8 *g)
 body:
     p = func_0205d784(g + 0x1b8 + 0x9c00, buf[i * 2], buf[i * 2 + 1]);
     if (p == 0) goto next;
-    if (func_02071c1c(g, a, b, func_0205d820(p)) == 0) {
+    q = func_0205d820(p);
+    aa = a;
+    bb = b;
+    if (func_02071c1c(g, aa, bb, q) == 0) {
         func_0205e984(p, 0x4210);
     }
     cnt++;

@@ -1,0 +1,18 @@
+#include "types.h"
+
+typedef struct { u8 pad[0x1a]; u8 cnt : 4; } S;
+
+extern s32 func_0208a674(void *p, s32 i);
+
+#pragma opt_strength_reduction off
+s32 func_0207da14(S *s) {
+    s32 i = 0;
+    goto cond;
+body:
+    if (func_0208a674((u8 *)s + 0x88 + i * 0x38, 0xb) != 0 || func_0208a674((u8 *)s + 0x7c + i * 0x38, 0xb) != 0) return 1;
+    i++;
+cond:
+    if (i < s->cnt) goto body;
+    return 0;
+}
+#pragma opt_strength_reduction reset

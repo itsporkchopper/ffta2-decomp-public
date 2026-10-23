@@ -1,0 +1,30 @@
+#include "types.h"
+
+typedef struct { u8 pad[0xc]; void (*wait)(u32 n); } V;
+
+extern void func_0206e8f8(u32 a, u32 c, u32 n);
+extern void func_0206e6ac(u32 a, u32 b, u32 c, u32 z, u32 y);
+extern u32 func_0206deac(u32 a);
+extern u8 *func_020672ec(void);
+extern s32 func_020643cc(void *p, u32 a);
+extern u32 func_020b4e18(u32 a, u32 k);
+extern u32 func_02021c9c(u32 a);
+extern s32 func_02021cc4(u32 h);
+
+void func_0207c49c(u32 a, u32 b, u32 c, V *v)
+{
+    u32 h;
+    if (c != 0xff) {
+        func_0206e8f8(a, c, 4);
+        func_0206e6ac(a, b, c, 0, 0);
+    } else {
+        func_0206e6ac(a, b, func_0206deac(a), 0, 0);
+    }
+    do {
+        v->wait(1);
+    } while (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, a) == 0);
+    h = func_02021c9c((u8)func_020b4e18(a, 2));
+    do {
+        v->wait(1);
+    } while (func_02021cc4(h) == 0);
+}

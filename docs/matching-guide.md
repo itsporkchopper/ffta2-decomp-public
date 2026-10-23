@@ -656,3 +656,5 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - A callee called with different arg counts at different sites needs an
   old-style `extern s32 f();`. An s16 callee param fed `r >> 12` gives one
   lsl/asr pair; do not cast again.
+- A two-case `switch (a) { case 0: ...; case 4: ...; }` avoids the
+  if-conversion (ldrcc/strcc) that an if/else on the same test produces.

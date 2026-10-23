@@ -1,0 +1,24 @@
+#include "types.h"
+#pragma opt_strength_reduction off
+typedef struct { void *p; u32 b; u32 c; } E;
+typedef struct { s32 n; E e[1]; } L;
+
+extern s32 func_02027cec(void *p, u32 k);
+
+s32 func_0207c340(L *l)
+{
+    s32 i;
+    i = 0;
+    goto cond;
+body:
+    if (func_02027cec(*(void **)((u8 *)l + 4 + i * 12), 1) != 0) return 0;
+    if (func_02027cec(*(void **)((u8 *)l + 4 + i * 12), 2) != 0) return 0;
+    if (func_02027cec(*(void **)((u8 *)l + 4 + i * 12), 3) != 0) return 0;
+    if (func_02027cec(*(void **)((u8 *)l + 4 + i * 12), 4) != 0) return 0;
+    if (func_02027cec(*(void **)((u8 *)l + 4 + i * 12), 5) != 0) return 0;
+    if (func_02027cec(*(void **)((u8 *)l + 4 + i * 12), 6) != 0) return 0;
+    i++;
+cond:
+    if (i < ((volatile L *)l)->n) goto body;
+    return 1;
+}

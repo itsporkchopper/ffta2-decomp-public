@@ -9,6 +9,7 @@ typedef struct { u8 pad[0x10]; union { u32 w; u16 h; } v; u8 pad2[8]; u8 kind; u
 typedef struct { u8 pad[0x18]; void *list; } O;
 
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 
 void func_02075690(O *o, u8 *e, s32 n, u32 z, u32 arg)
 {

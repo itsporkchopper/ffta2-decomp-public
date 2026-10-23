@@ -1,0 +1,26 @@
+#include "types.h"
+extern s32 func_0205c53c(u32 a, u32 b, u32 c);
+extern u32 func_0205d774(u32 a, u32 b);
+extern s32 func_02071c1c(u32 a, u32 b, u32 c, u32 d);
+s32 func_0207702c(u32 a, u8 *b, u8 *c, s32 d, u32 e, u16 f)
+{
+    s32 i = 0;
+    u32 t;
+    goto cond;
+body:
+    if (func_0205c53c(a, c[0], c[1]) != 0) {
+        t = func_0205d774(c[0], c[1]);
+        if (t != 0) {
+            if (func_02071c1c(e, f, a, t) != 0) {
+                b[0] = c[0];
+                b[1] = c[1];
+                return 1;
+            }
+        }
+    }
+    i++;
+    c += 2;
+cond:
+    if (i < d) goto body;
+    return 0;
+}

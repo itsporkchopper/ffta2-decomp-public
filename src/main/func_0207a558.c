@@ -1,0 +1,41 @@
+#include "types.h"
+
+extern s32 func_020b5424(s32, s32);
+extern s32 func_0205d570(u8 *, u32, u32);
+
+s32 func_0207a558(u8 *a, s32 key, s32 *arr, s32 unused, s32 pdx, s32 pdy)
+{
+    s8 x = func_020b5424(key, 0x2e) + *(s8 *)&pdx;
+    s8 y = func_020b5424(key, 0x2f) + *(s8 *)&pdy;
+    s32 n = 0;
+    s32 r;
+    s32 i;
+    s32 add;
+    s32 t;
+    for (;;) {
+        r = func_0205d570(a + 0x1b8 + 0x9c00, (u8)x, (u8)y);
+        if (r == 0) break;
+        if (r != key) {
+            add = 1;
+            i = 0;
+            goto cond;
+        body:
+            t = arr[i];
+            if (t == r) {
+                add = 0;
+                goto done;
+            }
+            i++;
+        cond:
+            if (i < n) goto body;
+        done:
+            if (add) {
+                arr[n] = r;
+                n++;
+            }
+        }
+        x += *(s8 *)&pdx;
+        y += *(s8 *)&pdy;
+    }
+    return n;
+}

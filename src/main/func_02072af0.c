@@ -12,16 +12,23 @@ typedef struct { u32 w[4]; u32 f10[3]; u32 f1c[3]; F28 f28; } E;
 #pragma opt_strength_reduction off
 s32 func_02072af0(E *arr, s32 n, s32 p2, s32 p3, u8 a, u8 b, s8 pc, s8 pd, u16 e, u16 *p)
 {
-    volatile s32 a3 = p3;
-    volatile s32 a2 = p2;
-    s8 c = pc;
-    s8 d = pd;
+    volatile s32 a3;
+    volatile s32 a2;
+    s8 c;
+    s8 d;
     s32 r;
+    s32 x2, x3;
     u32 fl;
     u32 buf[3];
     s32 i;
     u32 j;
-    r = func_02063d78(a2, a3, a, b, c, d, e, p);
+    c = pc;
+    d = pd;
+    a2 = p2;
+    a3 = p3;
+    x2 = a2;
+    x3 = a3;
+    r = func_02063d78(x2, x3, a, b, c, d, e, p);
     fl = func_020709b0(arr, n);
     if (func_02048da8(*p) == 0) {
         func_02009650(func_020b4e18(a3, 0x27), buf, 12);
@@ -34,7 +41,9 @@ b2:     buf[j] &= ~arr[i].f10[j];
 c2:     if (j < 3) goto b2;
         i++;
 c1:     if (i < n) goto b1;
-        r = func_020636dc(a2, a3, a, b, c, d, e, p, buf);
+        x2 = a2;
+        x3 = a3;
+        r = func_020636dc(x2, x3, a, b, c, d, e, p, buf);
     }
     if (r != 0) {
         switch (*p - 0x336) {

@@ -1,0 +1,19 @@
+#include "types.h"
+#pragma opt_strength_reduction off
+
+typedef struct { void *p; u32 b; u32 c; } E;
+typedef struct { s32 n; E e[1]; } L;
+
+extern s32 func_020496fc(void *p);
+
+s32 func_0207c2d0(L *l)
+{
+    s32 i = 0;
+    goto cond;
+body:
+    if (func_020496fc(l->e[i].p) == 0) return 0;
+    i++;
+cond:
+    if (i < ((volatile L *)l)->n) goto body;
+    return 1;
+}
