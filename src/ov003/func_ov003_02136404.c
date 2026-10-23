@@ -25,7 +25,7 @@ u32 func_ov003_02136404(Obj *o, u32 *ev)
 {
     S s;
     s16 r4;
-    s16 r5;
+    s32 r5;
     switch (ev[0]) {
     case 1:
         if (o != 0) o->f70 = 0x20000;

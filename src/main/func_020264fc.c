@@ -64,7 +64,7 @@ extern void func_02009594(void *, u32, u32);
 extern void func_0202833c(void);
 extern u32 func_020a2804(u32);
 extern s32 func_020836e8(u32, u32);
-extern s32 func_02019d3c(s32, s32);
+extern s32 _s32_div_f(s32, s32);
 
 void func_020264fc(void)
 {
@@ -225,9 +225,9 @@ void func_020264fc(void)
                         s32 bl = (col & 0x7c00) >> 10;
                         V3 *p588 = data_02128588[oi].v;
                         V3 *p58c = data_0212858c[oi].v;
-                        p588[k].x = func_02019d3c(p58c[k].x - (r << 12), data_02128340.h0);
-                        p588[k].y = func_02019d3c(p58c[k].y - (g << 12), data_02128340.h0);
-                        p588[k].z = func_02019d3c(p58c[k].z - (bl << 12), data_02128340.h0);
+                        p588[k].x = _s32_div_f(p58c[k].x - (r << 12), data_02128340.h0);
+                        p588[k].y = _s32_div_f(p58c[k].y - (g << 12), data_02128340.h0);
+                        p588[k].z = _s32_div_f(p58c[k].z - (bl << 12), data_02128340.h0);
                         k++;
                         p58c[k - 1].x = r << 12;
                         p58c[k - 1].y = g << 12;

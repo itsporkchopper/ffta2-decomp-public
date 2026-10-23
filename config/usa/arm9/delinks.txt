@@ -21707,3 +21707,23 @@ src/main/func_02002f9c.c:
 src/main/func_02000c9c.c:
     complete
     .text       start:0x02000c9c end:0x02000d4c
+
+src/main/func_020067f8.c:
+    complete
+    .text       start:0x020067f8 end:0x02006834
+
+src/main/func_020067c4.c:
+    complete
+    .text       start:0x020067c4 end:0x020067f8
+
+src/main/func_02000ff0.c:
+    complete
+    .text       start:0x02000ff0 end:0x020012e0
+
+src/main/func_020016b8.c:
+    complete
+    .text       start:0x020016b8 end:0x02001a44
+
+src/main/func_020040e8.c:
+    complete
+    .text       start:0x020040e8 end:0x02004190

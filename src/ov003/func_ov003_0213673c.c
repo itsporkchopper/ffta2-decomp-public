@@ -1,0 +1,57 @@
+#include "types.h"
+
+typedef struct Obj {
+    u8 pad0[0x24]; u8 f24[0x47 - 0x24];
+    u8 f6b_pad[0x6b - 0x47]; u8 f6b; u8 pad6c[3]; u32 f70;
+} Obj;
+typedef struct R {
+    u8 pad0[4]; s16 h4, h6; u16 h8, ha;
+} R;
+typedef struct G {
+    u8 pad0[0x18c]; u32 f18c;
+    u8 pad1[0x8378 - 0x190]; u32 f8378;
+} G;
+extern G *data_ov003_0213f0a0;
+extern R *func_020b1084(void *, u32, s32, Obj *);
+extern void *func_020b1888(void *, s32);
+extern void func_020afd00(void *, s32);
+extern void func_020b278c(Obj *, s32, s32, u32, u32);
+extern void func_020afbc0(void *, u32);
+extern void func_020afb64(void *, u32);
+extern void func_020afd68(void *);
+extern u32 func_020b27f8(Obj *, u32);
+
+u32 func_ov003_0213673c(Obj *o, u32 *ev)
+{
+    R *r;
+    void *h;
+    u32 v;
+    u32 fl;
+    u32 m;
+    switch (ev[0]) {
+    case 1:
+        v = data_ov003_0213f0a0->f18c;
+        if (o == 0) {
+            r = 0;
+        } else {
+            r = func_020b1084(o->f24, v, 2, o);
+        }
+        if (o != 0) o->f70 = 0x40000;
+        if (o != 0) o->f6b = 1;
+        func_020afd00(func_020b1888(o->f24, 0), 1);
+        func_020b278c(o, r->h4, r->h6, r->h8, r->ha);
+        break;
+    case 8:
+        v = data_ov003_0213f0a0->f8378;
+        m = v & 0xff;
+        switch (v) { default: fl = 1; break; case 0: fl = 0; }
+        h = func_020b1888(o->f24, 0);
+        func_020afbc0(h, m);
+        func_020afb64(h, fl & 0xff);
+        if (fl != 0) func_020afd68(h);
+        break;
+    default:
+        return func_020b27f8(o, 0);
+    }
+    return 0;
+}

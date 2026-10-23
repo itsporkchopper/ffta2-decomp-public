@@ -7,7 +7,7 @@ extern u8 *func_020e89a0(void);
 extern E *func_020cb818(s32);
 extern s32 func_020d0bf8(s32);
 extern s32 func_0201eb88(s32);
-extern u32 func_02019f48(u32, u32);
+extern u32 _u32_div_f(u32, u32);
 
 #define ENT(k) \
     if (p[k].flag == 0) { \

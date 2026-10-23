@@ -12,24 +12,30 @@ Q *func_01ffa5b4(Q *q, R *rects, s32 n, Q *o)
 {
     s32 i; /*D*/
     Q p2; /*D*/
-    Q p1; /*D*/
-    s32 den; /*D*/
-    s32 t; /*D*/
-    s32 bn; /*D*/
-    s32 an; /*D*/
-    s32 b2n; /*D*/
-    s32 a2n; /*D*/
     s16 rx0; /*D*/
+    s32 an; /*D*/
+    s32 bn; /*D*/
+    s32 a2n; /*D*/
     s16 ry0; /*D*/
+    Q p1; /*D*/
     s16 rx1; /*D*/
+    s32 den; /*D*/
+    s32 b2n; /*D*/
     s16 ry1; /*D*/
+    s32 t; /*D*/
 
     i = 0;
     goto c1;
 b1:
     {
+        s16 ax = rects[i].x0;
         R *r = &rects[i];
-        if (r->x0 <= q->x0 && q->x2 <= r->x1 && r->y0 <= q->y0 && q->y2 <= r->y1) return o;
+        s16 bx = r->x1;
+        if (ax <= q->x0 && q->x2 <= bx) {
+            s16 ay = r->y0;
+            s16 by = r->y1;
+            if (ay <= q->y0 && q->y2 <= by) return o;
+        }
     }
     i++;
 c1:

@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 
 typedef struct { s32 x, y, z; } V3;
 typedef struct { s32 x, y, z, w; } V16;
@@ -58,7 +60,7 @@ extern s32 func_02023f9c(void);
 extern P4 *func_020573b0(void *);
 extern P4 *func_020573d0(void);
 extern u8 *func_ov000_01fffb84(void *, void *, void *, s32);
-extern V16 func_ov000_01fff130(void *, s32);
+extern void func_ov000_01fff130(V16 *, void *, s32);
 extern s32 func_020f97d8(void);
 extern s32 func_02002b60(s32, s32);
 extern s32 func_ov000_01ffeff4(void *, s32);
@@ -70,23 +72,21 @@ extern void func_02000ff0(void *, void *);
 extern void func_02002d30(void *, void *, void *);
 extern void func_02002cfc(void *, void *, void *);
 extern void func_02001500(void *, void *, void *);
-extern void func_ov000_01ffbbf8(void *, void *, void *, s32, u32, void *, u32);
-extern void func_ov000_01ffbfac(void *, void *, void *, s32, u32, void *, u32, void *, u32);
+extern void func_ov000_01ffbbf8(void *, void *, void *, s32, s32, u32, void *, u32);
+extern void func_ov000_01ffbfac(void *, void *, void *, s32, s32, u32, void *, u32, void *, u32);
 
-static inline s32 fxm(s32 a, s32 b)
-{
-    return (s32)(((s64)a * b + 0x800) >> 12);
-}
+#define fxm(a, b) ((s32)(((s64)(a) * (b) + 0x800) >> 12))
 
-void func_02031dbc(u8 *self)
+void func_02031dbc(u8 *self0)
 {
     L l;
-    u8 *c;
-    s32 i;
-    s32 j;
+    u8 *self = self0;
     P4 *p;
     P4 *q;
+    u8 *c;
+    s32 j;
     s32 o34;
+    s32 i;
     u8 *r;
     s32 ang;
     s32 idx;
@@ -138,6 +138,10 @@ body:
     switch (c[l.off + 0x274]) {
     case 0:
         goto next;
+    case 5:
+        l.t168.w0 = 0;
+        l.t168.wc = 0;
+        break;
     case 1:
         return;
     case 2:
@@ -208,13 +212,9 @@ body:
         break;
     case 4:
         break;
-    case 5:
-        l.t168.w0 = 0;
-        l.t168.wc = 0;
-        break;
     }
     o34 = i * 0x34;
-    l.v1b8 = func_ov000_01fff130(c + 0x94 + o34, *(s32 *)(self + 0x28));
+    func_ov000_01fff130(&l.v1b8, c + 0x94 + o34, *(s32 *)(self + 0x28));
     if (func_020f97d8() != 0) {
         l.p138.x = l.v1b8.x >> 8;
         l.p138.y = l.v1b8.y >> 8;
@@ -242,21 +242,21 @@ body:
         if (data_021289dc->b5 == 1 && data_021289dc->b6 == 1) {
             idx = (u16)ang >> 4;
             func_02000e80(&l.m9c, data_02114774[idx * 2], data_02114774[idx * 2 + 1]);
-            l.v1b8 = func_ov000_01fff130(c + 0x11c + o34, *(s32 *)(self + 0x28));
+            func_ov000_01fff130(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
             func_02000dac(&l.m144, -l.v1b8.x, -l.v1b8.y, l.v1b8.z);
         } else if (data_021289dc->b5 == 1) {
             ang = -l.v1b8.z;
             idx = (u16)ang >> 4;
             l.v1b8.z = ang;
             func_02000e80(&l.m9c, data_02114774[idx * 2], data_02114774[idx * 2 + 1]);
-            l.v1b8 = func_ov000_01fff130(c + 0x11c + o34, *(s32 *)(self + 0x28));
+            func_ov000_01fff130(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
             func_02000dac(&l.m144, -l.v1b8.x, l.v1b8.y, l.v1b8.z);
         } else if (data_021289dc->b6 == 1) {
             ang = -l.v1b8.z;
             idx = (u16)ang >> 4;
             l.v1b8.z = ang;
             func_02000e80(&l.m9c, data_02114774[idx * 2], data_02114774[idx * 2 + 1]);
-            l.v1b8 = func_ov000_01fff130(c + 0x11c + o34, *(s32 *)(self + 0x28));
+            func_ov000_01fff130(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
             func_02000dac(&l.m144, l.v1b8.x, -l.v1b8.y, l.v1b8.z);
         }
         func_020012e0(&l.m144, &l.m9c, &l.m144);
@@ -265,12 +265,12 @@ body:
         idx = (u16)ang >> 4;
         l.v1b8.z = ang;
         func_02000e80(&l.m144, data_02114774[idx * 2], data_02114774[idx * 2 + 1]);
-        l.v1b8 = func_ov000_01fff130(c + 0x11c + o34, *(s32 *)(self + 0x28));
+        func_ov000_01fff130(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
         func_02000dc0(&l.m144, &l.m144, l.v1b8.x, l.v1b8.y, l.v1b8.z);
     }
     goto after;
 flagset:
-    l.v1b8 = func_ov000_01fff130(c + 0x11c + o34, *(s32 *)(self + 0x28));
+    func_ov000_01fff130(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
     func_02000dac(&l.m144, l.v1b8.x, l.v1b8.y, l.v1b8.z);
     if (data_021289dc != 0 && data_021289dc->b5 == 1) {
         func_02000dc0(&l.m144, &l.m144, -0x1000, 0x1000, 0x1000);
@@ -304,7 +304,7 @@ after:
         idx = (u16)((u16)ang * m) >> 4;
         func_02000e80(&l.me4, data_02114774[idx * 2], data_02114774[idx * 2 + 1]);
         func_02000ff0(&l.me4, &l.mc0);
-        l.v1b8 = func_ov000_01fff130(c + 0x184 + o34, *(s32 *)(self + 0x28));
+        func_ov000_01fff130(&l.v1b8, c + 0x184 + o34, *(s32 *)(self + 0x28));
         func_02002d30(&l.t108[1], &l.t108[0], &l.t6c[0]);
         func_02002d30(&l.t108[3], &l.t108[0], &l.t6c[1]);
         l.t6c[0].x = fxm(l.t6c[0].x, l.v1b8.x);
@@ -339,7 +339,7 @@ after:
             if (j < 4) goto b4;
         }
     } else {
-        l.v1b8 = func_ov000_01fff130(c + 0x184 + o34, *(s32 *)(self + 0x28));
+        func_ov000_01fff130(&l.v1b8, c + 0x184 + o34, *(s32 *)(self + 0x28));
         l.t108[1].y = fxm(l.t108[1].y, l.v1b8.y);
         l.t108[2].x = fxm(l.t108[2].x, l.v1b8.x);
         l.t108[2].y = fxm(l.t108[2].y, l.v1b8.y);
@@ -350,7 +350,7 @@ after:
         float fb = 0.01f * (float)(1 << l.v1ac.b[2]);
         float v;
         s32 xs;
-        l.v1b8 = func_ov000_01fff130(c + 0x1ec + l.off, *(s32 *)(self + 0x28));
+        func_ov000_01fff130(&l.v1b8, c + 0x1ec + l.off, *(s32 *)(self + 0x28));
         xs = l.v1b8.x;
         if (fa > 0.0f) v = 0.5f + 4096.0f * fa;
         else v = 4096.0f * fa - 0.5f;
@@ -371,9 +371,9 @@ after:
         if (j < 4) goto b5;
     }
     if (l.flag == 0) {
-        func_ov000_01ffbbf8(&l.t168, &l.m144, &l.p138, 0x1000, l.col24, l.t108, l.b20);
+        func_ov000_01ffbbf8(&l.t168, &l.m144, &l.p138, 0x1000, 0x1000, l.col24, l.t108, l.b20);
     } else {
-        func_ov000_01ffbfac(&l.t168, &l.m144, &l.p138, 0x1000, l.col24, l.t108, l.b20, q, l.n28);
+        func_ov000_01ffbfac(&l.t168, &l.m144, &l.p138, 0x1000, 0x1000, l.col24, l.t108, l.b20, q, l.n28);
     }
 next:
     i++;
