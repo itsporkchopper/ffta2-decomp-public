@@ -1,0 +1,74 @@
+#include "types.h"
+typedef struct {
+    u32 w[3];
+    u32 f0c;
+    u32 f10;
+    u8 b14;
+    u8 b15;
+    u8 b16;
+    u8 b17;
+    u8 b18;
+} S;
+extern u32 func_020b5980(void *w, u32 b);
+extern s32 func_020e6e58(s32 id, void *w);
+extern s32 func_02019d3c(s32 a, s32 b);
+void func_020e6bf0(void *a, S *p, s32 flag)
+{
+    s32 i;
+    s32 ok;
+    s32 v;
+    p->w[0] = 0;
+    p->w[1] = 0;
+    p->w[2] = 0;
+    p->b14 = 0;
+    ok = 1;
+    i = 0;
+    goto c1;
+b1:
+    if (func_020b5980(a, i) != 0) {
+        s32 wi = i >> 5;
+        s32 bi = i & 0x1f;
+        if (flag != 0) {
+            if (func_020e6e58(i, a) == -1) {
+                goto n1;
+            }
+        }
+        p->w[wi] |= 1 << bi;
+        p->b14 = p->b14 + 1;
+        if (i == p->b15) {
+            ok = 0;
+        }
+    }
+n1:
+    i++;
+c1:
+    if (i < 0x49) {
+        goto b1;
+    }
+    if (p->b14 != 0 && ok != 0) {
+        i = 0;
+        goto c2;
+b2:
+        if (p->w[i >> 5] & (1 << (i & 0x1f))) {
+            p->b15 = i;
+            goto out;
+        }
+        i++;
+c2:
+        if (i < 0x49) {
+            goto b2;
+        }
+    }
+out:
+    if (p->b14 == 0) {
+        return;
+    }
+    v = func_02019d3c(0xb4, p->b14);
+    p->b17 = v;
+    if ((u8)v < 0x2d) {
+        p->b17 = 0x2d;
+    } else if ((u8)v > 0x5a) {
+        p->b17 = 0x5a;
+    }
+    p->b18 = p->b17 >> 2;
+}

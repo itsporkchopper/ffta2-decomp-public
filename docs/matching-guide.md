@@ -849,3 +849,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `v == 0 || v == 5 || v == 6` emitted as cmp/cmpne/cmpne needs nested ifs:
   `if (s != 0) { if (s != 5) { if (s != 6) goto go; } } return; go:;`
   (`||` and switch both merge 5..6 into a range test).
+- Few-instruction drafts: sweep single and paired `#pragma opt_*` off
+  (common_subs, loop_invariants, propagation, lifetimes, strength_reduction)
+  before anything else. A local used in a compare may need s32 not u32.

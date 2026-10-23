@@ -48,7 +48,7 @@ extern void func_020e50b8(s32);
 extern void func_020b26d8(O *);
 extern void func_020db9a0(O *);
 extern void func_02009594(void *, s32, s32);
-extern u32 func_020daa00(u32, s32);
+extern u8 func_020daa00(u32, s32);
 extern s32 func_02106a38(s32);
 extern s32 func_02093bb8(void);
 extern void func_020d0c78(s32, s32);
@@ -149,23 +149,22 @@ s32 func_020dbac8(O *o, Msg *m)
             func_02009594(p, 0, 0x4c);
             v = 0x90;
             three = 3;
-            p->f24 = 0;
+            p->b1b = 0;
             p->f4 = three;
             p->f8 = three;
-            p->f20 = 0;
+            p->f24 = 0;
             p->h18 = v;
             p->f10 = 2;
             p->h14 = (0x100 - v) / 2;
             p->h16 = three + 0x18;
             p->h16 = p->h16 + 1;
             p->b1a = 6;
-            p->b1b = 0;
+            p->f20 = 0;
             p->f48 |= 0xc;
             return o->b7f;
         }
         case 2: {
             P0 *p = (P0 *)m->f8;
-            u32 r;
             func_02009594(p, 0, 0x24);
             p->f0 = 1;
             p->f4 = 0;
@@ -179,9 +178,8 @@ s32 func_020dbac8(O *o, Msg *m)
             p->f8 = 1;
             p->f4 = 2;
             p->f0 = 0;
-            r = func_020daa00(0xa7f8, 0x41);
-            p->b14 = r;
-            if ((u8)r < 0xfc) p->b14 = 0xfc;
+            p->b14 = func_020daa00(0xa7f8, 0x41);
+            if (p->b14 < 0xfc) p->b14 = 0xfc;
             p->b15 = 0x38;
             p->h12 = -4;
             p->f20 |= 2;
