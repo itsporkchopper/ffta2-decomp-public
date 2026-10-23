@@ -1,0 +1,82 @@
+#include "types.h"
+
+typedef struct { s32 x, y, z; } V;
+typedef struct { float f[0x1a]; s32 n; } O;
+
+extern s32 func_02092234(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
+extern s32 func_020ed594(s32 a, s32 b, V *arr, s32 n, V *e, s32 *f, s32 *g, s32 h);
+extern s32 func_02003124(V *a, V *b);
+extern s32 func_02002b60(s32 a, s32 b);
+extern void func_02002d30(V *a, V *b, V *r);
+extern void func_020030c8(s32 k, V *a, V *b, V *r);
+
+void func_020edd7c(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, O *o, s32 h)
+{
+    s32 r, i;
+    V out;
+    V p[2];
+    V dl;
+    V q[3];
+    s16 s0[3];
+    s16 s1[3];
+    s32 fl[2];
+
+    func_02092234(&s0[0], &s0[1], &s0[2], c, d);
+    func_02092234(&s1[0], &s1[1], &s1[2], e, f);
+    p[0].x = s0[0] << 12;
+    p[0].y = (s0[1] + 0x18) << 12;
+    p[0].z = s0[2] << 12;
+    p[1].x = s1[0] << 12;
+    p[1].y = (s1[1] + 0x18) << 12;
+    p[1].z = s1[2] << 12;
+    r = func_020ed594(a, b, p, 2, &out, &fl[0], &fl[1], 0);
+    if (b == fl[0]) {
+        s32 t, u;
+        t = func_02002b60(func_02003124(&p[1], &p[0]), 0x8000);
+        u = func_02002b60(0x1000, t);
+        o->f[0x18] = (float)r / 4096.0f;
+        o->f[0x19] = (float)u / 4096.0f;
+        o->f[0x18] = o->f[0x18] + o->f[0x19];
+        o->f[0x18] = o->f[0x18] + o->f[0x19];
+        o->n = 2;
+        if (o->f[0x18] >= 1.0f) o->f[0x18] = 1.0f;
+        for (i = 0; i < 2; i++) {
+            o->f[i * 4] = (float)p[i].x / 4096.0f / 100.0f;
+            o->f[i * 4 + 1] = (float)p[i].y / 4096.0f / 100.0f;
+            o->f[i * 4 + 2] = (float)p[i].z / 4096.0f / 100.0f;
+        }
+        return;
+    }
+    func_02002d30(&p[1], &p[0], &dl);
+    func_020030c8(0x99a, &dl, &p[0], &q[2]);
+    func_020030c8(0x4cd, &dl, &p[0], &q[1]);
+    func_020030c8(0x19a, &dl, &p[0], &q[0]);
+    q[2].y += 0x30000;
+    q[0].y += 0x50000;
+    q[1].y += 0x80000;
+    o->f[0] = (float)p[0].x / 4096.0f / 100.0f;
+    o->f[1] = (float)p[0].y / 4096.0f / 100.0f;
+    o->f[2] = (float)p[0].z / 4096.0f / 100.0f;
+    o->f[4] = (float)q[2].x / 4096.0f / 100.0f;
+    o->f[5] = (float)q[2].y / 4096.0f / 100.0f;
+    o->f[6] = (float)q[2].z / 4096.0f / 100.0f;
+    o->f[8] = (float)q[1].x / 4096.0f / 100.0f;
+    o->f[9] = (float)q[1].y / 4096.0f / 100.0f;
+    o->f[10] = (float)q[1].z / 4096.0f / 100.0f;
+    o->f[12] = (float)q[0].x / 4096.0f / 100.0f;
+    o->f[13] = (float)q[0].y / 4096.0f / 100.0f;
+    o->f[14] = (float)q[0].z / 4096.0f / 100.0f;
+    o->f[16] = (float)p[1].x / 4096.0f / 100.0f;
+    o->f[17] = (float)p[1].y / 4096.0f / 100.0f;
+    o->f[18] = (float)p[1].z / 4096.0f / 100.0f;
+    o->f[0x18] = 4.0f;
+    o->n = 5;
+    {
+        s32 s, t;
+        s = func_02003124(&q[2], &p[0]);
+        s += func_02003124(&q[1], &q[2]);
+        s += func_02003124(&q[0], &q[1]);
+        t = func_02002b60(s + func_02003124(&p[1], &q[0]), 0x8000);
+        o->f[0x19] = (float)func_02002b60(0x5000, t) / 4096.0f;
+    }
+}

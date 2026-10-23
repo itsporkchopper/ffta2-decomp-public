@@ -852,3 +852,12 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Few-instruction drafts: sweep single and paired `#pragma opt_*` off
   (common_subs, loop_invariants, propagation, lifetimes, strength_reduction)
   before anything else. A local used in a compare may need s32 not u32.
+- A skipped call arg that leaves r1 untouched: pass an uninitialised local
+  (`u32 u; f(0, u, p, d);`).
+- `switch (f()) { case 0: goto fail; } goto next;` matches `beq fail; b next`
+  polarity. `switch (type) { case K: cnt += f(); break; default: cnt += 1; }`
+  stops mwcc predicating the else arm.
+- `b = 0; if (c) { r = call(); if (r != 0) b = 1; } if (b != 0)` with a
+  separate `r` keeps a non-threaded `cmp rb,#0`.
+- Byte flag ops on a plain u8 (`p->f &= ~3; p->f |= 1;`) match bic/orr
+  shapes better than 1-bit bitfields in some functions.

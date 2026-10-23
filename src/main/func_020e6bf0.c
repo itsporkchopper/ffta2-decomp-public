@@ -12,7 +12,7 @@ typedef struct {
 } S;
 extern u32 func_020b5980(void *w, u32 b);
 extern s32 func_020e6e58(s32 id, void *w);
-extern s32 func_02019d3c(s32 a, s32 b);
+extern s32 _s32_div_f(s32 a, s32 b);
 void func_020e6bf0(void *a, S *p, s32 flag)
 {
     s32 ok;
@@ -66,7 +66,7 @@ out:
     if (p->b14 == 0) {
         return;
     }
-    v = func_02019d3c(0xb4, p->b14);
+    v = _s32_div_f(0xb4, p->b14);
     p->b17 = v;
     if (p->b17 < 0x2d) {
         p->b17 = 0x2d;

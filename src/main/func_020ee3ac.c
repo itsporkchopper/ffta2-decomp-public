@@ -1,0 +1,61 @@
+#include "types.h"
+
+typedef struct { u16 h0, h2, h4, h6; } D;
+typedef struct { u8 pad[0xc]; void (*cb)(s32); } CB;
+typedef struct {
+    u8 pad[0x6d0];
+    D *f6d0;
+    D *f6d4;
+    s32 f6d8, f6dc;
+    s32 f6e0, f6e4, f6e8;
+} S;
+
+extern const char data_0211e468[];
+extern const s32 data_0211e448[];
+extern void func_02009594(void *p, s32 v, s32 n);
+extern s32 func_0201d65c(void);
+extern void func_02006be8(char *buf, const char *fmt, s32 a, s32 b);
+extern s32 func_02049018(char *name, u32 *sz, CB *c);
+extern s32 func_020427b8(u32 sz);
+extern void func_0201ff60(s32 a, s32 b, u32 c);
+extern s32 func_020ee278(s32 *a, s32 n);
+extern s32 func_020a1768(s32 a, s32 b);
+extern void func_020e8b7c(D *a, s32 b);
+extern void func_020e8ba8(D *a, s32 b);
+extern s32 func_020ee310(S *s, s32 b);
+
+s32 func_020ee3ac(S *s, CB *c)
+{
+    u32 v;
+    s32 h[8];
+    char buf[0x30];
+    s32 i;
+    s32 x;
+
+    func_02009594(s, 0, 0x6ec);
+    i = 0;
+    goto cond;
+body:
+    func_02006be8(buf, data_0211e468, func_0201d65c(), data_0211e448[i]);
+    h[i] = func_02049018(buf, &v, c);
+    x = func_020427b8(v);
+    func_0201ff60(h[i], x, v);
+    ((s32 *)((u8 *)s + 0x6bc))[i] = x;
+    i++;
+cond:
+    if (i < 8) goto body;
+    for (;;) {
+        if (func_020ee278(h, 8) != 0) break;
+        c->cb(1);
+    }
+    v = s->f6d0->h2 << 4;
+    s->f6e0 = func_020a1768(8, v);
+    func_020e8b7c(s->f6d0, s->f6e0);
+    v = s->f6d0->h6 << 4;
+    s->f6e4 = func_020a1768(9, v);
+    func_020e8ba8(s->f6d0, s->f6e4);
+    v = s->f6d4->h6 << 4;
+    s->f6e8 = func_020a1768(9, v);
+    func_020e8ba8(s->f6d4, s->f6e8);
+    return func_020ee310(s, 0x54);
+}

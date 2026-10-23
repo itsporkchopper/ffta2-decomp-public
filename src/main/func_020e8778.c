@@ -19,13 +19,7 @@ body:
         s16 cr = c & 0x1f;
         s16 cg = (c >> 5) & 0x1f;
         s16 cb = (c >> 10) & 0x1f;
-        s32 r = cr * rgb[0];
-        s32 g = cg * rgb[1];
-        s32 b = cb * rgb[2];
-        u16 rr = r / 31;
-        u16 gg = g / 31;
-        u16 bb = b / 31;
-        *dst++ = rr | (gg << 5) | (bb << 10);
+        *dst++ = (u16)(cr * rgb[0] / 31) | ((u16)(cb * rgb[2] / 31) << 10) | ((u16)(cg * rgb[1] / 31) << 5);
     }
     i++;
 cond:
