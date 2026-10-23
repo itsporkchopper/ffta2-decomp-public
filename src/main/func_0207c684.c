@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 
 typedef struct { u32 f0; u16 h4; } P;
@@ -9,14 +10,21 @@ extern s32 func_0205913c(void *buf, u32 a);
 extern s32 func_0207c654(s16 *p, s32 n, s32 v);
 extern void func_020a2b0c(u32 a);
 
-void func_0207c684(V *v)
+void func_0207c684(V *vv)
 {
     u8 buf[0x20];
+    u8 *bp;
+    s32 r7;
+    u32 r8;
+    u32 r9;
+    u32 r10;
+    P *p;
     u32 r4;
-    u32 r8, r9, r10, r7;
-    P *p = v->f8;
+    V *v;
     r8 = 0;
     r9 = r8;
+    v = vv;
+    p = v->f8;
     r4 = p->f0;
     switch (*func_020cb3bc(p->h4)) {
     case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10:
@@ -29,16 +37,17 @@ void func_0207c684(V *v)
         r10 = 0x57;
         break;
     }
+    bp = (u8 *)buf;
     for (;;) {
-        r7 = func_0205913c(buf, r4);
+        r7 = func_0205913c(bp, r4);
         if (r8 == 0) {
-            if (func_0207c654((s16 *)buf, 0xb, r7) != 0) {
+            if (func_0207c654((s16 *)bp, r7, 0xb) != 0) {
                 r8 = 1;
                 func_020a2b0c(r10);
             }
         }
         if (r9 == 0) {
-            if (func_0207c654((s16 *)buf, 0x10, r7) != 0) {
+            if (func_0207c654((s16 *)bp, r7, 0x10) != 0) {
                 func_020a2b0c(0x57);
                 r9 = 1;
             }

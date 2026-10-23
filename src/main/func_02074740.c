@@ -16,7 +16,6 @@ extern void func_02090550(u32 a);
 extern u32 func_02071d24(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k, s16 *l);
 extern u32 func_02074614(u32 a, u32 b, u32 c, u32 d, u32 *e, u32 s, u32 f, u32 g, u32 h, u32 i, u32 j, u32 l, u32 k);
 
-#pragma opt_common_subs off
 
 typedef struct { u8 pad[0x30]; s16 x; s16 pad2; s16 y; } P;
 typedef struct { u8 pad[0x18]; u8 b18; u8 b19; } Q;

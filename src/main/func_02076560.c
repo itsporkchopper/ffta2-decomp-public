@@ -10,10 +10,10 @@ extern s32 func_0205d5e0(u32 a);
 s32 func_02076560(u32 a, u32 b, u32 c)
 {
     u32 v;
-    u32 r;
-    N *p;
     N *n;
+    N *p;
     N *m;
+    u32 r;
     if (a != 0) {
         v = func_0205d618(b);
         p = 0;
@@ -34,7 +34,7 @@ s32 func_02076560(u32 a, u32 b, u32 c)
             m = func_0207b9a0(a, m);
         cond2:
             if (m != 0) goto body2;
-            return -1;
+            if (m == 0) return -1;
         }
         p = n;
         n = func_0207b9a0(a, n);

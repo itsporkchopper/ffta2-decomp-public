@@ -46,8 +46,8 @@ extern void func_02070acc(void *, void *);
 
 s32 func_0207a228(u32 a, Ent *e, s32 key, s8 dx, s32 pdy)
 {
-    Loc *p;
     u8 *q;
+    Loc *p;
     struct {
         Req r;
         u8 buf[0xb0];
@@ -60,7 +60,7 @@ s32 func_0207a228(u32 a, Ent *e, s32 key, s8 dx, s32 pdy)
     q[0x114] = p->x;
     q[0x115] = p->y;
     if (func_020901dc(p->x, p->y) == 0 || (func_02090298(p->x, p->y) & 4) != 0) {
-        u8 y, x;
+        u8 x, y;
         u32 owner;
         s32 t, u;
         *(s16 *)(q + 0xee) = -1;
@@ -74,15 +74,15 @@ s32 func_0207a228(u32 a, Ent *e, s32 key, s8 dx, s32 pdy)
         owner = e->owner;
         func_02009594(&w.r, 0, 0x1c);
         w.r.h0c = 0xe5;
+        w.r.w14 = 0x1000;
         w.r.f0 = 0;
         w.r.f1 = 0;
         w.r.f2 = 0;
-        w.r.h0e = 0xe5;
-        w.r.f3 = 1;
-        w.r.f4 = 1;
-        w.r.w14 = 0x1000;
         w.r.a = a;
+        w.r.f4 = 1;
+        w.r.f3 = 1;
         w.r.key = key;
+        w.r.h0e = 0xe5;
         w.r.owner = owner;
         w.r.b10 = u;
         w.r.b11 = t;

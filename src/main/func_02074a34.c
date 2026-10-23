@@ -27,8 +27,9 @@ extern void func_02090640(void);
 extern void func_02090550(u32 a);
 extern void func_02047f38(void *a);
 
-typedef struct { s8 x; s8 y; } E;
-typedef struct { E e[4]; } T4;
+#pragma opt_strength_reduction off
+
+typedef struct { s8 v[8]; } T4;
 extern const T4 data_0211a170;
 
 typedef struct { u32 w0; s16 h4; s16 h6; s16 h8; u8 dir; u8 pad; u32 w; } X;
@@ -39,11 +40,12 @@ typedef struct { u8 pad[0x18]; u8 b18; u8 b19; } Q;
 
 u32 func_02074a34(u32 a, u8 *b, u32 c, u32 *d, u32 x, u32 f8, u32 t)
 {
-    X xx;
     T4 tab;
+    u8 *w;
     u32 v3c;
-    u8 b38;
     u8 b39;
+    u8 b38;
+    u32 x2;
     u32 dir0;
     u32 tk;
     u32 z28;
@@ -51,18 +53,22 @@ u32 func_02074a34(u32 a, u8 *b, u32 c, u32 *d, u32 x, u32 f8, u32 t)
     u32 r6;
     u32 r2;
     u32 rr;
-    s32 i;
+    u32 ui;
     u32 kind;
-    u8 *w;
+    X xx;
 
     tab = data_0211a170;
     kind = func_020cb068((u16)*d)[0xb];
-    if (kind == 0x10 || kind == 0x11) {
-        for (i = 0; i < 4; i++) {
-            tab.e[i].x = tab.e[i].x * 2;
-            tab.e[i].y = tab.e[i].y * 2;
-        }
-    }
+    if (kind != 0x10 && kind != 0x11) goto skip;
+    ui = 0;
+    goto lc;
+lb:
+    tab.v[ui * 2] = tab.v[ui * 2] * 2;
+    (&tab.v[1])[ui * 2] = (&tab.v[1])[ui * 2] * 2;
+    ui++;
+lc:
+    if (ui < 4) goto lb;
+skip:
     func_02009594(&xx, 0, 0x10);
     p = func_0205d828(b + 0x1b8 + 0x9c00, c);
     dir0 = func_0206deac(c);
@@ -80,13 +86,14 @@ u32 func_02074a34(u32 a, u8 *b, u32 c, u32 *d, u32 x, u32 f8, u32 t)
     func_020727a0(t, (u16)*d, 0);
     r2 = f8 ? 0 : func_0205ea6c(c, 0);
     if (func_02072480((u32)b, c, r2, (u16)*d, (u8)(*(s16 *)(p + 0x30) / 32), (u8)(*(s16 *)(p + 0x34) / 32),
-                      R(tab.e[dir0].x + *(s16 *)(p + 0x30) / 32), R(tab.e[dir0].y + *(s16 *)(p + 0x34) / 32), 1) == 0) return 0;
+                      R(tab.v[dir0 * 2] + *(s16 *)(p + 0x30) / 32), R((&tab.v[1])[dir0 * 2] + *(s16 *)(p + 0x34) / 32), 1) == 0) return 0;
     if (func_020c37a8(t) != 0) {
         func_02049518(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
     } else {
         func_020e0ac0(0, 3, 0x23de, 0);
         ((W *)(b + 0xc000))->t->f(1);
     }
+    x2 = x;
     w = b + 0xc000;
     for (;;) {
         if (func_020c37a8(t) != 0) {
@@ -122,7 +129,7 @@ norm:
             func_0206e8f8(c, xx.dir, 0);
             r2 = f8 ? 0 : func_0205ea6c(c, 0);
             func_02072480((u32)b, c, r2, (u16)*d, (u8)(*(s16 *)(p + 0x30) / 32), (u8)(*(s16 *)(p + 0x34) / 32),
-                          R(tab.e[xx.dir].x + *(s16 *)(p + 0x30) / 32), R(tab.e[xx.dir].y + *(s16 *)(p + 0x34) / 32), 1);
+                          R(tab.v[xx.dir * 2] + *(s16 *)(p + 0x30) / 32), R((&tab.v[1])[xx.dir * 2] + *(s16 *)(p + 0x34) / 32), 1);
             if (func_020c37a8(t) != 0) func_02049518(((W *)w)->w920 * 0 + *(u32 *)(w + 0x90c), 8, 1, 0xa9, 0);
         } else if (r6 & 2) {
             func_020a2ae8(4);
@@ -133,7 +140,7 @@ norm:
         } else if (r6 & 1) {
             r2 = f8 ? 0 : func_0205ea6c(c, 0);
             r6 = func_02071d24((u32)b, c, r2, (u16)*d, (u8)(*(s16 *)(p + 0x30) / 32), (u8)(*(s16 *)(p + 0x34) / 32),
-                               (u8)R(tab.e[xx.dir].x + *(s16 *)(p + 0x30) / 32), (u8)R(tab.e[xx.dir].y + *(s16 *)(p + 0x34) / 32), 1, 0, f8, &v3c);
+                               (u8)R(tab.v[xx.dir * 2] + *(s16 *)(p + 0x30) / 32), (u8)R((&tab.v[1])[xx.dir * 2] + *(s16 *)(p + 0x34) / 32), 1, 0, f8, &v3c);
             if (func_020c37a8(t) != 0) r6 = 1;
             if (r6 == 0) {
                 func_020a2ae8(10);
@@ -141,12 +148,12 @@ norm:
                 func_020e0bc8(0);
                 func_020a2ae8(1);
                 ((W *)w)->w920 = 0;
-                r6 = func_02074614(a, b, c, p, d, x, (u8)R(tab.e[xx.dir].x + *(s16 *)(p + 0x30) / 32), (u8)R(tab.e[xx.dir].y + *(s16 *)(p + 0x34) / 32), 1, f8, v3c, 0, t);
+                r6 = func_02074614(a, b, c, p, d, x2, (u8)R(tab.v[xx.dir * 2] + *(s16 *)(p + 0x30) / 32), (u8)R((&tab.v[1])[xx.dir * 2] + *(s16 *)(p + 0x34) / 32), 1, f8, v3c, 0, t);
                 if (r6 != 0) goto out;
                 if (func_0206558c(c) == 0) ((W *)w)->w920 = (u32)&xx;
                 r2 = f8 ? 0 : func_0205ea6c(c, 0);
                 func_02072480((u32)b, c, r2, (u16)*d, (u8)(*(s16 *)(p + 0x30) / 32), (u8)(*(s16 *)(p + 0x34) / 32),
-                              R(tab.e[xx.dir].x + *(s16 *)(p + 0x30) / 32), R(tab.e[xx.dir].y + *(s16 *)(p + 0x34) / 32), 1);
+                              R(tab.v[xx.dir * 2] + *(s16 *)(p + 0x30) / 32), R((&tab.v[1])[xx.dir * 2] + *(s16 *)(p + 0x34) / 32), 1);
                 if (func_020c37a8(t) == 0) func_020e0ac0(0, 3, 0x23de, 0);
             }
         }

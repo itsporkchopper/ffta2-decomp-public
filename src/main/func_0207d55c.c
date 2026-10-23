@@ -29,11 +29,13 @@ void func_0207d55c(O *o, u32 a, u32 b, u32 c, u32 flag, u8 dir) {
         w.d[0] = w.c4[2] - w.c4[0];
         r = func_020475bc(w.d[1], w.d[0]);
     } else {
-        s32 m, t0, t1;
+        s32 t0, t1, m;
         func_02047564(dir, &w.d[1], &w.d[0]);
+        t1 = w.d[1];
         m = -1;
-        t1 = w.d[1] * m;
-        t0 = w.d[0] * m;
+        t0 = w.d[0];
+        t1 = t1 * m;
+        t0 = t0 * m;
         w.d[0] = t0;
         w.d[1] = t1;
         r = func_020475bc(w.d[1], w.d[0]);

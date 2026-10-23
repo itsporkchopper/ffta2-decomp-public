@@ -32,13 +32,15 @@ typedef struct {
     struct { u16 flags; u8 pad[0x36]; } e[1];
 } Ent;
 
-s32 func_02076bb8(u8 *g, s32 p1, s32 p2, u32 d, u32 e, u32 id, u8 *ent, u32 a8, u32 a9, u8 a10, s32 a11, s32 a12, void *a13)
+s32 func_02076bb8(u8 *g, s32 x, s32 y, u32 d, u32 e, u32 id, u8 *ent, u32 a8, u32 a9, u8 a10, s32 a11, s32 a12, void *a13)
 {
     s32 result = 0;
     u32 v1c = func_020634ec(id);
     u32 px = (u8)func_020b5424(id, 0x2e);
     u32 py = (u8)func_020b5424(id, 0x2f);
     s8 dx;
+    s32 nx;
+    s32 ny;
     s8 dy;
     u32 ux;
     u32 uy;
@@ -50,20 +52,21 @@ s32 func_02076bb8(u8 *g, s32 p1, s32 p2, u32 d, u32 e, u32 id, u8 *ent, u32 a8, 
     s32 tmp;
     u32 flag;
     s32 rr;
+    s32 w;
 
     if (a11 != 0) {
         func_02047564(a10, &dx, &dy);
     } else {
-        dx = px - p1;
-        dy = py - p2;
+        dx = px - x;
+        dy = py - y;
         func_02047564(func_020475bc(dx, dy), &dx, &dy);
     }
-    p2 = (s8)(px + dx);
-    p1 = (s8)(py + dy);
+    nx = (s8)(px + dx);
+    ny = (s8)(py + dy);
     func_020831d8(a13);
-    if (func_0205cb4c(id, (s8)px, (s8)py, p2, p1) != 0) {
-        ux = (u8)p2;
-        uy = (u8)p1;
+    if (func_0205cb4c(id, (s8)px, (s8)py, nx, ny) != 0) {
+        ux = (u8)nx;
+        uy = (u8)ny;
         k = ((Ent *)ent)->n - 1;
         if (k < 0) k = 0;
         ent[0x174] = ux;
@@ -74,10 +77,12 @@ s32 func_02076bb8(u8 *g, s32 p1, s32 p2, u32 d, u32 e, u32 id, u8 *ent, u32 a8, 
         }
         t6 = func_020b4e18(id, 1);
         f24 = func_020b5424(id, 0x45);
-        ax = (s16)((func_020b5278(t6, 0x2e) << 5) + 0x10);
-        bx = (s16)((p2 << 5) + 0x10);
-        by = (s16)((p1 << 5) + 0x10);
-        cy = (s16)((func_020b5278(t6, 0x2f) << 5) + 0x10);
+        w = func_020b5278(t6, 0x2e);
+        ax = (s16)((w << 5) + 0x10);
+        w = func_020b5278(t6, 0x2f);
+        bx = (s16)((nx << 5) + 0x10);
+        by = (s16)((ny << 5) + 0x10);
+        cy = (s16)((w << 5) + 0x10);
         if (func_020429d8(ax, cy, bx, by, f24) == 0) {
             r4 = func_02042924(bx, by, f24);
             tmp = func_02042924(ax, cy, f24);

@@ -24,10 +24,12 @@ extern s32 func_020b5424(s32 o, s32 k);
 extern void func_020709c0(void *g, s32 o, s32 b, s32 c, s32 d, u16 e);
 extern void func_02009594(void *p, s32 v, s32 n);
 extern s32 func_02070acc(void *buf, void *p);
-void func_02072ffc(u8 *g, u16 k, s32 obj, s32 obj2, u16 *p5, u16 *p6, u8 p7, u8 p8, s32 p9, E *buf, s32 cnt)
+void func_02072ffc(u8 *pg, u16 k, s32 obj, s32 pobj2, u16 *p5, u16 *p6, u8 p7, u8 p8, s32 p9, E *buf, s32 cnt)
 {
     P m;
     P m2;
+    volatile s32 obj2;
+    u8 *volatile g;
     u8 x27;
     u8 y26;
     u8 x25;
@@ -40,6 +42,8 @@ void func_02072ffc(u8 *g, u16 k, s32 obj, s32 obj2, u16 *p5, u16 *p6, u8 p7, u8 
     s32 acc;
     s32 found;
     E *e;
+    g = pg;
+    obj2 = pobj2;
     *p6 = 0;
     *p5 = 0;
     if (k == 0x15f) {

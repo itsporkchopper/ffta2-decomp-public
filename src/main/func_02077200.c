@@ -49,16 +49,16 @@ extern u32 func_0207631c(void *self, s32 bit);
 #pragma opt_lifetimes off
 R *func_02077200(void *self_, u32 a1, u32 a2_, P3 *a3, X *a4_, u8 a5, u8 a6, u8 a7, u8 a8, u32 a9, u32 a10, u32 a11)
 {
-    u16 h;
-    s32 v30;
-    u32 bit;
+    X *a4 = a4_;
     void *self = self_;
+    u32 bit;
     R *ret = 0;
+    u32 a2 = a2_;
+    u16 h;
+    s32 s2;
     u32 ent;
     L s;
-    u32 a2 = a2_;
-    X *a4 = a4_;
-    s32 s2;
+    s32 v30;
     v30 = func_020621f8(a4->f38);
     s2 = func_020b5980(a4->f38, 2);
     bit = a3->bt;
