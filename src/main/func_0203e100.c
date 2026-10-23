@@ -106,6 +106,7 @@ mb:
 mc:
     n = r->f5c;
     if (m < n) goto mb;
+    p = 0;
     goto onext;
 rel:
     func_0203d78c(g->fa0, v);

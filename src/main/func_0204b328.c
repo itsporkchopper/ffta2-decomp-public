@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_common_subs off
 
 extern s32 func_0204a954(void);
 extern s32 func_0204a968(u32 c, s32 m);

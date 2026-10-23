@@ -10,23 +10,28 @@ typedef struct {
     P *fa4;
 } G;
 
+typedef struct {
+    u32 w[0x11];
+} Ent;
+
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
+
 void func_0203e404(u32 a, G *g)
 {
-    P *p = g->fa4;
+    P *p;
     s32 j;
-    u8 *b;
+    u32 z;
+    p = g->fa4;
+    z = 0;
     goto co;
 bo:
-    j = 0;
-    b = (u8 *)p + 0x3c;
+    j = z;
     goto ci;
 bi:
-    {
-        u32 *q = (u32 *)(b + j * 0x44);
-        j++;
-        if (a == *q) *q = 0;
-    }
+    if (a == *(u32 *)((u8 *)p + 0x3c + j * 0x44)) *(u32 *)((u8 *)p + 0x3c + j * 0x44) = z;
+    j++;
 ci:
     if (j < *(s16 *)((u8 *)p + 0x140)) goto bi;
     p = p->next;

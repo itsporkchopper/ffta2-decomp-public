@@ -560,3 +560,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   index as `((u8 (*)[2])out)[k][0]` / `[1]`, not `out[k*2+1]`.
 - `push {r0-r3}` with args 3 and 4 never moved to registers: a by-value
   struct param (`struct {u8 a; u8 b; s16 c;}`) used via `P *q = &pp;`.
+- `switch (v) { default: o->f = 1; break; case 0: o->f = 0; }` fixed an
+  `add`-before-`moveq` order on a bool store. A sub-struct pointer
+  (`T *t = &o->t`) assigned after the first load fixed `add r0,#0x318`
+  placement.

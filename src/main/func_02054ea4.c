@@ -1,0 +1,38 @@
+#include "types.h"
+typedef struct { u8 n; u8 pad[3]; u8 *s[1]; } Lst;
+typedef struct { u8 pad[8]; s32 id; u8 pad1[0x384 - 0xc]; s32 f384; } Obj;
+
+extern Obj *func_020544b4(void *p, s32 a, s32 b);
+extern s32 func_02085318(u8 *s, s32 z);
+extern s32 func_0204a954(s32 c);
+extern void func_02050438(Obj *o, Lst *l);
+
+s32 func_02054ea4(void *p, Lst *l)
+{
+    u32 maxw = 0;
+    u32 i = 0;
+    u32 z = 0;
+    u32 w, j;
+    u8 *str;
+    Obj *o;
+    goto cond;
+body:
+    w = 0;
+    j = w;
+    goto icond;
+ibody:
+    w = (u8)(w + func_02085318(str + j, z));
+    if (func_0204a954(str[j]) != 0) j++;
+    j++;
+icond:
+    str = l->s[i];
+    if (str[j] != 0) goto ibody;
+    if (w > maxw) maxw = w;
+    i++;
+cond:
+    if (i < l->n) goto body;
+    o = func_020544b4(p, maxw, l->n);
+    o->f384 = 1;
+    func_02050438(o, l);
+    return o->id;
+}

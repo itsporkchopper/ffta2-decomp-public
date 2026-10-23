@@ -1,13 +1,15 @@
 #include "types.h"
 #pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 
 typedef struct {
-    u8 p0[0xc]; s32 fc; u8 p1[0x190]; s32 f19c; u8 p2[4]; s32 f1a4;
+    u8 p0[0xc]; s32 fc; u8 p1[0x18c]; s32 f19c; u8 p2[4]; s32 f1a4;
     u8 p3[0xc8]; u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1; u32 b6 : 1; u32 b7 : 1; u32 b8 : 1; u32 b9 : 1; u32 b10 : 1;
 } O;
 
 typedef struct { s32 type; s16 f4; u8 f6; u8 f7; } E;
 typedef struct { u32 b0 : 1; } F;
+typedef struct { u8 n; u8 pa; u8 sel; u8 pb; s16 s4; s16 s6; s16 h[4]; F fl[4]; } Q;
 typedef struct M M;
 struct M {
     O *ow; s32 f4; s32 f8; s32 fc; s32 f10; s32 state; s32 timer; s32 f1c;
@@ -37,17 +39,18 @@ extern void func_0204a944(s32 v);
 s32 func_0204efb4(M *pp)
 {
     //DECL
-    M *p = pp;
-    u32 k;
-    u32 t;
     s32 i;
     O *ow;
-    s32 a;
-    E *e;
     s32 b;
     struct { volatile s32 fl; u8 xy[2]; } l;
+    u32 k;
     s32 r;
-    //ENDDECL
+    u32 t;
+    M *p = pp;
+    s32 a;
+    E *e;
+    Q *q;
+//ENDDECL
     a = 0;
     b = a;
     l.fl = 0;
@@ -85,7 +88,7 @@ s32 func_0204efb4(M *pp)
                 e->f4 = 0;
                 func_0204ea78(ow, 1);
                 data_021299e0.a = i;
-                return 0;
+                goto done;
             }
             break;
         case 14:
@@ -124,7 +127,7 @@ s32 func_0204efb4(M *pp)
             p->s6 = p->sel;
             break;
         }
-        if (ow->fc == 1 && (*(u32 *)((u8 *)p->ow + 0x38c) & 1) == 0) {
+        if (ow->fc == 1 && ((F *)((u8 *)p->ow + 0x38c))->b0 == 0) {
             p->timer = 0;
             break;
         }
@@ -178,32 +181,33 @@ s32 func_0204efb4(M *pp)
         break;
     case 7:
         if (ow->b4 == 0) break;
+        q = (Q *)&p->n;
         if (ow->f19c != 0 && k == 0 && t != 0) {
             if (func_020ca3f8(&l.xy[1], &l.xy[0]) != 0) {
                 if (t & 1) {
                     r = func_020ca7b4(ow->f19c, l.xy[1], l.xy[0], 1);
-                    if (r != -1) p->s6 = r;
-                    if (p->sel != p->s6) {
-                        ow->f1a4 = (p->sel > p->s6) ? 0xa : 0xb;
-                        p->s4 = -1;
+                    if (r != -1) q->s6 = r;
+                    if (q->sel != q->s6) {
+                        ow->f1a4 = (q->sel > q->s6) ? 0xa : 0xb;
+                        q->s4 = -1;
                         k = 0;
                         func_020a2ae8(8);
                     }
                 } else if (t & 2) {
                     r = func_020ca7b4(ow->f19c, l.xy[1], l.xy[0], 1);
                     if (r == -1) k = 2;
-                    else if (r == p->s4) k = 1;
+                    else if (r == q->s4) k = 1;
                     else {
-                        p->s6 = r;
+                        q->s6 = r;
                         k = 0;
-                        p->s4 = p->s6;
+                        q->s4 = q->s6;
                     }
                 }
             }
-            p->sel = p->s6;
+            q->sel = q->s6;
         }
         if (k & 1) {
-            if (p->fl[p->sel].b0 == 0) {
+            if (q->fl[q->sel].b0 == 0) {
                 func_020caa18(ow->f19c);
                 ow->f19c = 0;
                 ow->f1a4 = 7;
@@ -230,17 +234,17 @@ s32 func_0204efb4(M *pp)
             }
         }
         if (k & 0x40) {
-            if (p->sel == 0) p->sel = p->n;
-            p->sel = p->sel - 1;
-            p->s6 = p->sel;
-            p->s4 = p->s6;
+            if (q->sel == 0) q->sel = q->n;
+            q->sel = q->sel - 1;
+            q->s6 = q->sel;
+            q->s4 = q->s6;
             func_020a2ae8(8);
             ow->f1a4 = 10;
         } else if (k & 0x80) {
-            if (p->sel == p->n - 1) p->sel = 0;
-            else p->sel = p->sel + 1;
-            p->s6 = p->sel;
-            p->s4 = p->s6;
+            if (q->sel == q->n - 1) q->sel = 0;
+            else q->sel = q->sel + 1;
+            q->s6 = q->sel;
+            q->s4 = q->s6;
             func_020a2ae8(8);
             ow->f1a4 = 11;
         } else if (k & 0x20) {
@@ -250,5 +254,6 @@ s32 func_0204efb4(M *pp)
         }
         break;
     }
+done:
     return 0;
 }

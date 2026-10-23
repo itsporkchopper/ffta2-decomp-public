@@ -98,23 +98,22 @@ c2:
     case 5:
     case 6:
     case 7:
-        if (t == 5) goto l5;
-        if (t == 6) goto l6;
-        if (t == 7) {
+        switch (t) {
+        case 5:
+            out[0] = func_0204aa4c(0xd);
+            out[1] = func_0204aa58(0xd, (s32)p->f8);
+            n += 2;
+            break;
+        case 6:
+            out[0] = func_0204aa4c(0xd);
+            out[1] = func_0204aa58(0xd, 6);
+            n += 2;
+            break;
+        case 7:
             out[0] = 1;
             n += 1;
+            break;
         }
-        goto join;
-l5:
-        out[0] = func_0204aa4c(0xd);
-        out[1] = func_0204aa58(0xd, (s32)p->f8);
-        n += 2;
-        goto join;
-l6:
-        out[0] = func_0204aa4c(0xd);
-        out[1] = func_0204aa58(0xd, 6);
-        n += 2;
-join:
         out[n] = 0;
         if (p->mode == 1) func_0204ac60(dst, dst, out);
         return n + 1 + base;
