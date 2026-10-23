@@ -16,7 +16,7 @@ typedef struct O {
 } O;
 extern void func_02050748(O *o, s32 v);
 extern s32 func_0204efb4(void *p);
-extern void func_0204eabc(O *o, s32 v);
+extern void func_0204eabc(O *o);
 extern void func_0204ea48(O *o, s32 v);
 extern void func_0204ea60(O *o, s32 v);
 
@@ -25,6 +25,8 @@ s32 func_02050074(O *o)
     if (o->b1 == 0) return 0;
     if (o->f1a4 == 5) return 0;
     switch (o->f1a0) {
+    case 0:
+        break;
     case 1:
         o->f1a4 = 1;
         o->h194 -= 1;
@@ -50,7 +52,7 @@ s32 func_02050074(O *o)
         o->f1a4 = 3;
         if (func_0204efb4((u8 *)o + 0x274) != 0) {
             o->h194 = 0;
-            func_0204eabc(o, 0);
+            func_0204eabc(o);
         }
         break;
     case 3:
