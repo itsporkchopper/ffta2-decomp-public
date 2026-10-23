@@ -741,3 +741,12 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Reassigning a u32 param (`p = ((u8 *)p)[2]`) reproduces the ROM reusing
   the incoming param register. `if (c != 0) { body; return X; } return K;`
   avoids a predicated early return.
+- Script handlers `s32 f(u8 *self, u8 *cmd)` with operands at cmd[2..]
+  match directly. `u8 i; i++` avoids `& 0xff` and the fold of i = 0.
+- Two loops sharing the ROM's index register but with different counter
+  registers: give each loop its own counter, reuse one index variable.
+- A local 3-word zero-init that hoists the zero register too early:
+  `s32 *p = (s32 *)&z; p[0] = 0; p[1] = 0; p[2] = 0;`.
+- `if (a < 0 || b < 0) {A} else {B}` gives `cmp; cmpge; bge B`.
+- One variable for a value that is 0 on one path and a call result on
+  another: `v = 0; if (c) { v = f(); ... } g((u16)(v | 0xf000));`.
