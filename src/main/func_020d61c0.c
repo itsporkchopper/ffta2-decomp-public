@@ -1,0 +1,10 @@
+#include "types.h"
+extern u8 *func_020d4bb0(u32 k);
+u16 func_020d61c0(u32 k)
+{
+    u8 *p = func_020d4bb0(k);
+    if (p == 0) {
+        return 0;
+    }
+    return p[0] | (p[1] << 5) | (p[2] << 10);
+}

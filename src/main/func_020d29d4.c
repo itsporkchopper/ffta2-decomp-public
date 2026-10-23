@@ -94,20 +94,21 @@ extern void func_020835f8(s32, void *, void *, u32);
 
 #define SEL(self) ((self)->p4[0x10b])
 
+#pragma opt_lifetimes off
 void func_020d29d4(S *self)
 {
-    L l;
-    u8 *g;
     F *f;
-    E *e;
-    void *o;
+    u8 *g;
+    u16 *d;
     N *it;
-    u8 i;
+    L l;
+    void *t2;
+    void *o;
     u8 idx;
     u8 j;
-    u16 *d;
+    E *e;
+    u8 i;
     void *t;
-    void *t2;
 
     g = func_020672ec();
     f = self->p10;

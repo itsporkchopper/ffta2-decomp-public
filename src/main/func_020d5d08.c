@@ -1,0 +1,125 @@
+#include "types.h"
+
+typedef struct { s32 f0 : 1; s32 f1 : 1; } Fl;
+typedef struct { u8 p[2]; u16 h2; u16 h4; u16 h6; } Ent;
+typedef struct { Fl fl; } Er;
+typedef struct { u8 p[0x28]; Er *p28; } Ee;
+typedef struct { u8 p[0xc]; Ent e[1]; } Tab;
+typedef struct {
+    Tab *tab;
+    u8 p4[0x36];
+    u8 f3a;
+    u8 p3b[9];
+    u8 f44;
+    u8 f45;
+    u8 p46[0x2a];
+    Ee *p70;
+    Ee *p74;
+    u8 p78[8];
+    void *p80;
+    void *p84;
+} G;
+
+extern G *data_021315e4;
+extern const char data_0211dbb4[];
+extern const char data_0211dbc8[];
+extern s32 func_020d3d18(void);
+extern void func_02006be8(u8 *, const char *);
+extern void *func_020d3d48(u8 *);
+extern s32 func_0208f8b8(void);
+extern s32 func_020d4a44(G *);
+extern void func_020d3e28(G *);
+extern u8 *func_020d4b58(u32);
+extern void func_020d47f8(G *, Ee *);
+extern void func_020d4934(Ee *);
+
+void func_020d5d08(void)
+{
+    u8 buf[0x40];
+    G *g;
+    Ent *ent;
+    s32 a, b;
+    s32 i;
+    Ee *e;
+    u8 *q;
+
+    if (func_020d3d18() == 0) {
+        return;
+    }
+    g = data_021315e4;
+    switch (g->f44) {
+    case 1:
+        a = 0;
+        ent = &g->tab->e[g->f45];
+        b = 0;
+        if (ent->h2 != 0xffff) {
+            if (g->p80 == 0) {
+                func_02006be8(buf, data_0211dbb4);
+                data_021315e4->p80 = func_020d3d48(buf);
+            }
+            g = data_021315e4;
+            if (g->p80 != 0) {
+                a = 1;
+            }
+        } else {
+            a = 1;
+        }
+        if (ent->h4 != 0xffff) {
+            if (g->p84 == 0) {
+                func_02006be8(buf, data_0211dbc8);
+                data_021315e4->p84 = func_020d3d48(buf);
+            }
+            g = data_021315e4;
+            if (g->p84 != 0) {
+                b = 1;
+            }
+        } else {
+            b = 1;
+        }
+        if (a != 0 && b != 0) {
+            g->f44 = 2;
+        }
+        break;
+    case 2:
+        if (func_0208f8b8() == 0) {
+            return;
+        }
+        data_021315e4->f44 = 3;
+        break;
+    case 3:
+        if (func_020d4a44(g) == 0) {
+            return;
+        }
+        func_020d3e28(data_021315e4);
+        data_021315e4->f44 = 4;
+        break;
+    case 5:
+        if (g->p74 == 0) {
+            return;
+        }
+        q = func_020d4b58(1);
+        if (q == 0) {
+            return;
+        }
+        if (q[6] <= 1) {
+            return;
+        }
+        i = 0;
+        e = data_021315e4->p74;
+        goto c;
+    b:
+        if (e->p28 != 0) {
+            if (e->p28->fl.f0) {
+                func_020d47f8(data_021315e4, e);
+            }
+            if (e->p28->fl.f1) {
+                func_020d4934(e);
+            }
+        }
+        i++;
+        e++;
+    c:
+        if (i < data_021315e4->f3a) goto b;
+        break;
+    }
+}

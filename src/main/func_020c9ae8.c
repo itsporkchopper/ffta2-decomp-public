@@ -16,18 +16,14 @@ extern s32 func_02046e6c(u32);
 extern s32 func_02045728(u32);
 extern s32 func_02045d94(void *, void *, u32, s32);
 
-#pragma opt_lifetimes off
-s32 func_020c9ae8(E *pout, s32 max, void *x, void *t, T *ptab, s32 pcnt, u16 *flags, s32 pd, s32 h)
+#pragma opt_strength_reduction off
+s32 func_020c9ae8(E *out, s32 max, void *x, void *t, T *tab, s32 cnt, u16 *flags, s32 d, s32 h)
 {
-    s32 d = pd;
-    s32 n = 0;
     u16 fl = 0;
+    s32 n = 0;
     s32 i = 0;
-    s32 o;
-    T *tab = ptab;
-    E *out = pout;
-    s32 cnt = pcnt;
     s32 v;
+    s32 o;
     volatile s32 vh = h;
     goto cond;
 body:
@@ -48,14 +44,15 @@ body:
     if (func_0204588c(tab[i].id) != 0) goto next;
     if (func_02046e6c(tab[i].id) != 0) goto next;
     if (d != 0 && func_02045728(tab[i].id) == 0) goto next;
-    out[n].f10 = *(u32 *)&tab[i];
-    out[n].f14 = tab[i].w4;
-    out[n].f0c = tab[i].id;
+    o = n * 0x1c;
+    *(u32 *)((u8 *)out + o + 0x10) = *(u32 *)&tab[i];
+    *(u32 *)((u8 *)out + o + 0x14) = tab[i].w4;
+    *(u32 *)((u8 *)out + o + 0xc) = tab[i].id;
     v = func_02045d94(x, t, tab[i].id, vh);
     if (v > 0xff) v = 0xff;
     if (v < 0) v = 0;
-    out[n].b18 = v;
-    if (func_02045764(tab[i].id) != 0) out[n].b19 = 1;
+    *((u8 *)out + o + 0x18) = v;
+    if (func_02045764(tab[i].id) != 0) *((u8 *)out + o + 0x19) = 1;
     n++;
 next:
     i++;

@@ -8,7 +8,7 @@ typedef struct {
 typedef struct { u8 pad[0x28]; Er *p28; } S;
 
 extern const s16 data_02114774[];
-extern s32 func_02019d3c(s32, s32);
+extern s32 _s32_div_f(s32, s32);
 
 void func_020d4934(S *s)
 {
@@ -17,7 +17,7 @@ void func_020d4934(S *s)
     s16 t, v;
     s32 a, b;
 
-    ang = func_02019d3c(r->h42 * 0xffff, r->h40);
+    ang = _s32_div_f(r->h42 * 0xffff, r->h40);
     t = data_02114774[(ang >> 4) * 2];
     b = r->h3a;
     a = r->h38;
@@ -26,7 +26,7 @@ void func_020d4934(S *s)
     v = t / 2;
     r->h48 = b + (a * v) / 4096;
 
-    ang = func_02019d3c(r->h46 * 0xffff, r->h44);
+    ang = _s32_div_f(r->h46 * 0xffff, r->h44);
     t = data_02114774[(ang >> 4) * 2];
     b = r->h3e;
     a = r->h3c;

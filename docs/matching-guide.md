@@ -818,3 +818,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `g->e[(u32)i]` turns smlabb into mla for an s16 loop variable.
 - An s16 local used as a multiplier gives smulbb. `u8 f:1` bitfields read
   with ldrb; `u32 f:1` uses a 4-byte ldr and shifts later offsets.
+- A u16 counter stored in an array and used as its own index
+  (`t[t[0x400]++] = v` on a `u16 *`) gives `ldrh; mov r0,r1; add r1,#1;
+  strh`. For declaration-order searches, split multi-variable declaration
+  lines first and match only type-led lines.

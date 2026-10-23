@@ -79,29 +79,26 @@ c0:
     if (t == 0) {
         return i;
     }
-    {
-        n = t->n;
-        if (n != 0) {
-            e = t->e;
-            goto c1;
-        b1:
-            if (k->c == 0xff && e->g != 0xff) goto nx;
-            if (e->g != 0xff && e->g != k->c) goto nx;
-            if (e->a == k->a && e->b == k->b) {
-                ((u8 *)data_021315e4)[0x45] = i;
-                goto done;
-            }
-        nx:
-            i++;
-            e++;
-        c1:
-            if (i < n) goto b1;
-        }
-    done:
-        if (i < t->n) {
-            ((u8 *)data_021315e4)[0x44] = 1;
-            return 1;
-        }
+    n = t->n;
+    if (n == 0) goto out;
+    e = t->e;
+    goto c1;
+b1:
+    if (k->c == 0xff && e->g != 0xff) goto nx;
+    if (e->g != 0xff && e->g != k->c) goto nx;
+    if (e->a == k->a && e->b == k->b) {
+        ((u8 *)data_021315e4)[0x45] = i;
+        goto done;
     }
+nx:
+    i++;
+    e++;
+c1:
+    if (i < n) goto b1;
+done:
+    if (i >= t->n) goto out;
+    ((u8 *)data_021315e4)[0x44] = 1;
+    return 1;
+out:
     return 0;
 }

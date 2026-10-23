@@ -1,0 +1,241 @@
+#include "types.h"
+
+typedef struct { s32 f0 : 1; s32 f1 : 1; s32 f2 : 1; s32 f3 : 1; } Fl;
+typedef struct { u8 id; u8 p1; s16 h2; s16 h4, h6, h8, ha; } Ec;
+typedef struct { Fl fl; s16 h4, h6, h8, ha; u8 pad[0x3c]; s16 h48, h4a; } Er;
+typedef struct {
+    u8 id; u8 b1; u8 b2; u8 f3 : 5; u8 m3 : 3;
+    s16 h4, h6;
+    s16 v[4][2];
+    u16 h18, h1a;
+    u16 k[4];
+    s16 h24, h26;
+    Er *p28;
+} Ee;
+typedef struct { s16 h0, h2; u16 h4; u8 b6; u8 b7; u32 f8; } R;
+typedef struct { u8 c0, c1, c2; } Cr;
+typedef struct { u16 h0, h2; } Sp;
+typedef struct { u8 pad[6]; u8 b6; u8 p7[9]; u8 b10, b11; u8 p12[0x26]; u32 f38; } Pt;
+typedef struct {
+    u8 p0[0xc];
+    s16 hc, he;
+    u8 p10[0x2a];
+    u8 f3a;
+    u8 p3b[3];
+    u8 f3e;
+    u8 p3f;
+    Fl fl;
+    u8 p44[0x2c];
+    Pt *p70;
+    Ee *p74;
+    u8 p78[4];
+    Ec *p7c;
+    u32 f80;
+} S;
+typedef struct { s16 s[8]; u16 c[4]; s32 w[8]; } Q;
+
+extern R *func_020d4b58(u32);
+extern Cr *func_020d4bb0(u32);
+extern void func_0208fac0(s16 *, s16 *);
+extern void func_ov000_01ffd06c(s32, s32, s32, s32);
+extern u32 func_020a37dc(Pt *);
+extern Sp *func_020a38e8(Pt *, u32);
+extern s32 func_02090f08(void);
+extern void *func_02090f8c(void);
+extern s32 func_02090f60(void);
+extern u32 func_020d70e0(Cr *, u32);
+extern Q *func_01ff98bc(Q *, void *, s32, Q *);
+
+#define W(a, v) (*(vu32 *)(a) = (v))
+#define PK(v) ((u32)(u16)((s32)((v) << 8) >> 16) << 16)
+
+void func_020d4be0(S *s)
+{
+    R *r9;
+    Cr *r11;
+    Q out[20];
+    s32 xs[4];
+    s32 ys[4];
+    Q q;
+    s16 sx, sy;
+    s32 flag;
+    s32 idx;
+    s32 i;
+    s32 j;
+    Ec *ec;
+    Ee *e;
+    s32 ox, oy;
+    s32 alpha;
+    Sp *sp;
+    s16 sc, sc2;
+    u32 col;
+    s32 k;
+    Q *o;
+    Q *oe;
+
+    if (s->f80 == 0 || s->p70 == 0) {
+        return;
+    }
+    r9 = func_020d4b58(1);
+    if (r9 == 0) {
+        return;
+    }
+    if (r9->b6 <= 1) {
+        return;
+    }
+    func_0208fac0(&sx, &sy);
+    func_ov000_01ffd06c(r9->h0, r9->h2, r9->h4, 0);
+    W(0x4000440, 3);
+    W(0x4000454, 0);
+    W(0x4000440, 2);
+    W(0x4000444, 0);
+    W(0x400046c, 0x1000);
+    W(0x400046c, 0x1000);
+    W(0x400046c, 0x40000);
+    W(0x40004a8, (s->p70->b6 << 26) | (s->p70->f38 >> 3) | 0x40000000
+        | (s->p70->b10 << 20) | (s->p70->b11 << 23) | 0x20000000);
+    {
+        u32 t = s->p70->b6;
+        u32 v = func_020a37dc(s->p70);
+        W(0x40004ac, v >> (4 - (t == 2)));
+    }
+    if (s->fl.f3) {
+        flag = 0x8000;
+    } else {
+        flag = 0;
+    }
+    r11 = func_020d4bb0(1);
+    ec = s->p7c;
+    idx = 0;
+    goto oc;
+ob:
+    k = ec->h2;
+    if (k <= 1) {
+        k = 0;
+    }
+    k = 100 - k;
+    ox = (s->hc * k) / 100;
+    oy = (s->he * k) / 100;
+    e = s->p74;
+    i = 0;
+    goto ic;
+ib:
+    if (e->b1 != ec->id) goto nx;
+    sp = func_020a38e8(s->p70, e->b2);
+    if (sp == 0) goto nx;
+    alpha = e->f3;
+    if (r9->b6 != 0x1f) {
+        alpha = (alpha * r9->b6) / 31;
+        if (alpha <= 0) goto nx;
+    }
+    W(0x4000444, 0);
+    W(0x40004a4, (flag | (r9->f8 << 4 | 0xc0)) | ((e->b1 % 4 + 0x17) << 24) | (alpha << 16));
+    {
+        s32 x0 = sp != 0 ? sp->h0 : 0;
+        s32 y0;
+        sc = e->h24;
+        x0 = x0 << 12;
+        y0 = (sp != 0 ? sp->h2 : 0) << 12;
+        sc2 = e->h26;
+        xs[0] = x0;
+        xs[1] = x0;
+        xs[2] = x0 + (e->h18 << 12);
+        xs[3] = xs[2];
+        ys[0] = y0;
+        ys[3] = y0;
+        ys[1] = y0 + (e->h1a << 12);
+        ys[2] = ys[1];
+    }
+    if (e->p28 != 0) {
+        Er *r = e->p28;
+        if (r->fl.f1) {
+            sc = (s16)((sc * r->h48) << 4 >> 16);
+            sc2 = (s16)((sc2 * r->h4a) << 4 >> 16);
+        }
+        if (r->fl.f0 != 0 && sc != 0x1000) {
+            sc = (s16)(sc + r->ha);
+        }
+    }
+    if (r9->f8 != 0) {
+        col = (u16)(r11->c0 | (r11->c1 << 5) | (r11->c2 << 10));
+    }
+    j = 0;
+    if (func_02090f08() == 0) {
+        W(0x4000470, e->h4 + ox);
+        W(0x4000470, e->h6 + oy);
+        W(0x4000470, ec->h2);
+        W(0x400046c, sc);
+        W(0x400046c, sc2);
+        W(0x400046c, 0x1000);
+        W(0x4000500, 1);
+        goto vc;
+    vb:
+        if (r9->f8 == 0) {
+            col = func_020d70e0(r11, e->k[j]);
+        }
+        W(0x4000480, col);
+        W(0x4000488, PK(ys[j]) | ((u32)((s32)(xs[j] << 8) >> 16) << 16 >> 16));
+        W(0x400048c, (u16)e->v[j][0] | ((u32)(u16)e->v[j][1] << 16));
+        W(0x400048c, 0);
+        j++;
+    vc:
+        if (j < 4) goto vb;
+        W(0x4000504, 0);
+        goto pop;
+    }
+    W(0x4000470, 0);
+    W(0x4000470, 0);
+    W(0x4000470, ec->h2);
+    goto sc_;
+sb:
+    q.s[j] = ox + (e->h4 + (sc * e->v[j][0]) / 4096);
+    q.s[4 + j] = oy + (e->h6 + (sc2 * e->v[j][1]) / 4096);
+    if (j == 0) {
+        if (q.s[0] >= sx + 0x100) goto sdone;
+        if (q.s[4] >= sy + 0xc0) goto sdone;
+    } else if (j == 2) {
+        if (q.s[2] <= sx) goto sdone;
+        if (q.s[6] <= sy) goto sdone;
+    }
+    if (r9->f8 == 0) {
+        col = func_020d70e0(r11, e->k[j]);
+    }
+    q.c[j] = col;
+    q.w[j] = xs[j];
+    q.w[4 + j] = ys[j];
+    j++;
+sc_:
+    if (j < 4) goto sb;
+sdone:
+    if (j == 4) {
+        void *rc = func_02090f8c();
+        s32 cnt = func_02090f60();
+        oe = func_01ff98bc(&q, rc, cnt, out);
+        if (oe != out) {
+            W(0x4000500, 1);
+            o = out;
+            do {
+                for (j = 0; j < 4; j++) {
+                    W(0x4000480, o->c[j]);
+                    W(0x4000488, PK(o->w[4 + j]) | ((u32)((s32)(o->w[j] << 8) >> 16) << 16 >> 16));
+                    W(0x400048c, (u16)o->s[j] | ((u32)(u16)o->s[4 + j] << 16));
+                    W(0x400048c, 0);
+                }
+                o++;
+            } while (o != oe);
+            W(0x4000504, 0);
+        }
+    }
+pop:
+    W(0x4000448, 1);
+nx:
+    i++;
+    e++;
+ic:
+    if (i < s->f3a) goto ib;
+    idx++;
+    ec++;
+oc:
+    if (idx < s->f3e) goto ob;
+    W(0x4000448, 1);
+}
