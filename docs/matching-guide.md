@@ -796,3 +796,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Splitting `v = (h * n) / 100` into `t = h; t = t * n; v = t / 100` fixed
   an ip/r3 swap. `((volatile El *)e)->f29 = 0` stops adjacent bitfield-store
   merging.
+- A local pointer to a global declared inside the block that uses it
+  (`{ Z *g = &data_X; ... }`) puts the base in r1 and the value in r0.
+  `(u32)i * 0x30` as the index stops mwcc CSEing a repeated mul.

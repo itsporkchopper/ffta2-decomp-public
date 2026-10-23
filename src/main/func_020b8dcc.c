@@ -1,4 +1,3 @@
-#pragma opt_lifetimes off
 #include "types.h"
 
 extern s32 func_020b4e18(void *o, s32 n);

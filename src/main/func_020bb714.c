@@ -11,6 +11,7 @@ static inline BOOL has(u32 o, u32 m) {
     return (func_020b4e18(o, 8) & m) != 0;
 }
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 s32 func_020bb714(u32 *out, s32 max) {
     u32 arr[12];
     s32 f;

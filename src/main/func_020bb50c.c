@@ -8,16 +8,20 @@ extern void func_0208a780(void *buf, void *base, s32 size, s32 n, s32 (*cmp)(u32
 static inline BOOL z(u8 *o) {
     return func_020b4e18(o, 6) == 0;
 }
+static inline BOOL nz4(u8 *o) {
+    return func_020b4e18(o, 4) != 0;
+}
 static inline BOOL has(u8 *o, u32 m) {
     return (func_020b4e18(o, 8) & m) != 0;
 }
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 s32 func_020bb50c(u32 *out, s32 max, s32 mode) {
-    u8 buf[100];
     u32 arr[24];
+    u8 buf[100];
     u8 *o;
-    s32 n;
     s32 i;
+    s32 n;
     s32 a;
     s32 b;
     o = func_020bd280();
@@ -39,7 +43,7 @@ body:
         if (has(o, 0x200)) goto next;
         if (func_020b5980(o, 1) != 0) goto next;
     } else if (mode == 2) {
-        if (func_020b4e18(o, 4) != 0) goto next;
+        if (nz4(o)) goto next;
         if (has(o, 0x200)) goto next;
     }
     if (out != 0) out[n] = (u32)o;
