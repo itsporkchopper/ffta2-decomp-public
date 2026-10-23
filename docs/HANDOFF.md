@@ -131,6 +131,9 @@ Integrator notes:
   finished batches per build, in the background, never two at once.
 - Agents sometimes leave background work running after reporting; stop
   them with TaskStop. Delete stray `src/**/* *` files (now gitignored).
+- Never `git commit -a` while agents run: it commits their `delinks.txt`
+  registrations without the new source files. Commit with `git add -A`
+  right after a passing integrate, or commit named paths only.
 - `match.py add` takes several names; earlier it silently ignored all but
   the first, which left exact matches unregistered. After a round, scan
   drafts with `match.py score` and `add` any that score 0.

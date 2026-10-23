@@ -949,3 +949,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   adjacent stores scored with `match.py score`.
 - `cmp; moveq 1; movne r0,r4` flag ladders: `fl = (x == 0) ? 1 : r;` with r
   a live zero-valued variable.
+- `s32 v; v = f(); v = (s16)v;` gives one lsl/asr and `smulbb` on
+  `(s16)v * K`. Calls with stack args scheduled differently: mix
+  `v = (s16)f(); g(v, ...)` for one call with a block-local
+  `{ s32 t = f(); g((s16)t, ...); }` for another.
