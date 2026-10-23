@@ -9,6 +9,8 @@ extern s32 func_02046a84(s32 a, s32 x, s32 y, s32 bx, s32 by);
 extern s32 func_02046b28(s8 *a, s8 *b);
 extern void func_020110d0(u8 *base, s32 n, s32 size, void *cmp, s32 z);
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 s32 func_02046b68(u8 *out, s32 ptr, s32 x, s32 y, u16 mode)
 {
     s32 arr[12];
@@ -82,7 +84,7 @@ s32 func_02046b68(u8 *out, s32 ptr, s32 x, s32 y, u16 mode)
             r8 = 1;
             goto c4;
         b4:
-            if (func_02011d18(((s8 *)out)[0] + ((s8 *)out)[r8 * 2]) + func_02011d18(((s8 *)out)[1] + ((s8 *)out)[r8 * 2 + 1]) == 0) {
+            if (func_02011d18(((s8 *)out)[0] + ((s8 *)out)[r8 * 2]) + func_02011d18(((s8 *)out)[1] + ((s8 *)(out + r8 * 2))[1]) == 0) {
                 r8 = (r8 == 1) ? 2 : 1;
                 q = &out[r8 * 2];
                 c0 = q[0];

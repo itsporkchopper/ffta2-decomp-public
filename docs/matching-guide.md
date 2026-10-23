@@ -546,3 +546,13 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Soft-float: `(s32)(c ? a : b)` with one cast gives one shared `_ffix`;
   the FX rounding `0.5f + 4096.0f * x` matched. A call whose r0 is a
   leftover zero takes it as a real argument (`f(0)`).
+- Rounded FX multiply (`smull; adds #0x800; adc`) needs a helper:
+  `static inline s32 fxm(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }`
+  called as `fxm(value, scale)`; the same expression inline does not match.
+- mwcc evaluates the right operand of `+` first: put calls in separate
+  statements (`q = f(c); r = g();`) when the ROM calls them in order.
+- `ok = (t < 0xff) ? one : zero;` with `u32 zero; u32 one;` locals under
+  `opt_propagation off` gives `movcc r1,r5; movcs r1,r4`.
+- For struct fills, a random shuffle of store order scored with a
+  difflib-aligned diff (not a `!` count) found the exact order.
+- zsh does not word-split `$p`; generate variant files with python.

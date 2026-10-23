@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 extern u32 *func_02053b38(void);
 extern void func_0204cdb4(s32 h, s32 c);
@@ -6,9 +7,9 @@ extern s32 func_0204cd80(s32 h);
 extern s32 func_0204cb50(s32 h);
 
 #define R(a) (*(vu32 *)(a))
-#define PK(hi, lo) \
-    ((u32)(u16)(((s32)((hi) << 8)) >> 16) << 16 | (u16)(((s32)((lo) << 8)) >> 16))
+static inline u32 PK(u32 hi, u32 lo){ s32 h = (s32)(hi << 8) >> 16; s32 l = (s32)(lo << 8) >> 16; return ((h & 0xffff) << 16) | (l & 0xffff); }
 
+typedef struct { u32 b : 1; } F;
 typedef struct {
     u8 n; u8 pad1; u8 sel; u8 pad3; u8 pad4[4];
     s16 h[4];
@@ -17,13 +18,17 @@ typedef struct {
 
 void func_0204ebe0(u8 *o, s32 a)
 {
-    u32 *g;
     u8 i;
+    u32 *g;
     s32 hh;
+    u32 t0, t1, t2, t3;
     s32 x;
     g = func_02053b38();
-    for (i = 0; i < o[0]; i++) {
-        if ((((u32 *)(o + 0x10))[i] & 1) == 1) {
+    i = 0;
+    goto c1;
+b1:
+    {
+        if (((F *)(o + 0x10))[i].b == 1) {
             func_0204cdb4(((s16 *)(o + 8))[i], 0x4210);
             func_0204ccb4(((s16 *)(o + 8))[i], 0);
         } else {
@@ -32,12 +37,22 @@ void func_0204ebe0(u8 *o, s32 a)
             else func_0204ccb4(((s16 *)(o + 8))[i], 0);
         }
     }
-    R(0x40004a8) = (g[0] << 26) | (g[3] >> 3) | (g[1] << 20) | (g[2] << 23) | 0x20000000;
+    i++;
+c1:
+    if (i < o[0]) goto b1;
+    t0 = g[0];
+    t3 = g[3];
+    t1 = g[1];
+    t2 = g[2];
+    R(0x40004a8) = (t0 << 26) | (t3 >> 3) | (t1 << 20) | (t2 << 23) | 0x20000000;
     R(0x40004a4) = 0x1f00c0;
     R(0x40004ac) = g[4] >> (4 - (g[0] == 2));
     R(0x4000480) = 0x7fff;
     R(0x4000500) = 1;
-    for (i = 0; i < o[0]; i++) {
+    i = 0;
+    goto c2;
+b2:
+    {
         hh = ((s16 *)(o + 8))[i];
         R(0x4000444) = 0;
         x = func_0204cd80(hh) + 4;
@@ -73,5 +88,8 @@ void func_0204ebe0(u8 *o, s32 a)
         }
         R(0x4000448) = 1;
     }
+    i++;
+c2:
+    if (i < o[0]) goto b2;
     R(0x4000504) = 0;
 }

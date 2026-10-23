@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 func_0204aa60(u8 *p);
+extern u32 func_0204aa60(u8 *p);
 extern u8 *func_02086094(s32 n);
 extern s32 func_0204a954(s32 c);
 extern s32 func_0204a968(s32 c, s32 k);
@@ -17,17 +17,25 @@ extern void func_020a1670(void *a, void *b, s32 n, s32 f);
 
 u8 *func_0204d4f8(void *x, u8 *p, s32 unused, s32 flag)
 {
-    s32 n = func_0204aa60(p);
-    s32 size = n << 6;
-    u8 *buf = func_02086094(5);
-    u8 *dst = buf;
-    s32 k = 0;
-    s32 i = 0;
-    u8 *t;
-    u32 cnt;
-    s32 h;
+//DECL_BEGIN
     u32 j;
     s32 c;
+    s32 i;
+    s32 size;
+    u32 k;
+    u8 *dst;
+    u8 *buf;
+    s32 h;
+    u8 *t;
+    u32 n;
+    u32 cnt;
+//DECL_END
+    n = func_0204aa60(p);
+    size = n << 6;
+    buf = func_02086094(5);
+    dst = buf;
+    k = 0;
+    i = 0;
     goto cond;
 body:
     c = p[i];

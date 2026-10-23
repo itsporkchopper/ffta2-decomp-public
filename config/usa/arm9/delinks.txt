@@ -6523,3 +6523,35 @@ src/main/func_0204eb18.c:
 src/main/func_0204fa24.c:
     complete
     .text       start:0x0204fa24 end:0x0204fc38
+
+src/main/func_0204fc38.c:
+    complete
+    .text       start:0x0204fc38 end:0x0204fcb8
+
+src/main/func_0204fd9c.c:
+    complete
+    .text       start:0x0204fd9c end:0x0204fde0
+
+src/main/func_0204fde0.c:
+    complete
+    .text       start:0x0204fde0 end:0x0204fe28
+
+src/main/func_0204fe28.c:
+    complete
+    .text       start:0x0204fe28 end:0x0204fe68
+
+src/main/func_0204fe68.c:
+    complete
+    .text       start:0x0204fe68 end:0x0204feb4
+
+src/main/func_0204feb4.c:
+    complete
+    .text       start:0x0204feb4 end:0x0204ff0c
+
+src/main/func_0204ff0c.c:
+    complete
+    .text       start:0x0204ff0c end:0x0204ff50
+
+src/main/func_0204fcb8.c:
+    complete
+    .text       start:0x0204fcb8 end:0x0204fd9c
