@@ -1,0 +1,8 @@
+#include "types.h"
+typedef struct { u8 p0[0xb]; u8 b; u8 c; u8 p1[0x12]; u32 pad:1; u32 f:1; } S;
+extern S *func_020cb068(void);
+BOOL func_02045cc4(void) {
+    S *s = func_020cb068();
+    if (s->b == 0 && s->f == 0 && s->c == 1) return 1;
+    return 0;
+}

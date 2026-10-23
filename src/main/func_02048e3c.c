@@ -1,17 +1,30 @@
 #include "types.h"
 typedef struct { u8 p[4]; u16 a; } S;
 extern S *func_020cb59c(s32 i);
+#pragma opt_propagation off
 BOOL func_02048e3c(u32 v)
 {
+    u32 zero;
+    u32 one;
     s32 i;
-    for (i = 0; i < 0x49; i++) {
+    i = 0; zero = i; one = 1;
+    goto cond;
+body:
+    {
         S *s = func_020cb59c(i);
         u32 t;
-        if (s == 0) break;
+        u32 ok;
+        if (s == 0) goto end;
         t = s->a;
-        if (t < 0xff) {
+        ok = (t < 0xff) ? one : zero;
+        if (ok) {
             if (t == v) return 1;
         }
+        i++;
     }
+cond:
+    if (i < 0x49) goto body;
+end:
     return 0;
 }
+#pragma opt_propagation reset

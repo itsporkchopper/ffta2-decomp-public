@@ -533,3 +533,5 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   sign-extensions that turn `smull` into `umull` + `mla`.
 - Write `abs` as the inline ternary in the call argument
   (`f(n >= 0 ? n : -n)`); a `static inline` abs helper broke a match.
+- `sub r1,ip,#1; mul` / `mvn; mul` negations: `s32 m = -1; x = x * m;` in a
+  block under `#pragma opt_propagation off` (plain `-x` folds to rsb).
