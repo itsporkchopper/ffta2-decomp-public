@@ -5,9 +5,11 @@ extern E12 data_021301fc[];
 E12 *func_020a6ec0(u32 id)
 {
     s32 i = 0;
+    E12 *e;
     goto cond;
 body:
-    if (id == data_021301fc[i].id) return &data_021301fc[i];
+    e = &data_021301fc[i];
+    if (id == e->id) return e;
     i++;
 cond:
     if (i < 12) goto body;

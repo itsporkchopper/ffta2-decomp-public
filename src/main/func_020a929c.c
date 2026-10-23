@@ -20,7 +20,7 @@ body:
         i++;
 cond:
         if (i < 4) goto body;
-        func_02009650((u32)data_021301f4.f4 + (h[2] + (h[0] + h[1]) + 0x10), data_02130ef4, h[3]);
+        { u32 t = h[2] + (h[0] + h[1]) + 0x10; func_02009650(t + (u32)data_021301f4.f4, data_02130ef4, h[3]); }
         func_020a9250();
         return 1;
     }

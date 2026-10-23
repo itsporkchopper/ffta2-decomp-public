@@ -1,0 +1,54 @@
+#include "types.h"
+
+typedef struct W {
+    u8 pad1[0x7c];
+    u8 *f7c;
+    u8 pad2[0x1e];
+    s16 f9e;
+    s16 fa0;
+    s16 fa2;
+    s16 fa4;
+    s16 fa6;
+    s16 fa8;
+} W;
+
+typedef struct O {
+    u8 pad[8];
+    u32 f8;
+} O;
+
+extern void func_020afb64(void *p, u32 f);
+extern O *func_020afe8c(void *p, s32 a);
+extern u32 func_020b0b98(O *o);
+extern void func_020b0b90(O *o, u32 v);
+
+static inline s32 pos(W *w)
+{
+    if (w == 0) {
+        return 0;
+    }
+    return w->f9e * (w->fa6 + w->fa4) + (w->fa8 + w->fa2);
+}
+
+void func_020b491c(W *w, s32 unused, s32 k)
+{
+    u8 *lr = w != 0 ? w->f7c : 0;
+    u32 v = 0;
+    u8 *q;
+    void *s;
+    O *o;
+
+    if (k == pos(w)) {
+        v = 1;
+    }
+    q = lr + 0x24;
+    s = q != 0 ? **(void ***)(lr + 0x28) : 0;
+    func_020afb64(s, v);
+    o = func_020afe8c(s, 3);
+    v = func_020b0b98(o);
+    if (k == pos(w)) {
+        v = (u8)(v + 1);
+    }
+    func_020b0b90(o, v);
+    o->f8 |= 0x400000;
+}

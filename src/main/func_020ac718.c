@@ -62,23 +62,23 @@ s32 func_020ac718(s32 mode) {
             base = data_02130510.f6c0 - 4;
             goto c1;
         b1:
-            x = base + i;
+            { s32 xx = base + i;
             if (n > 6) goto wa;
-            if (x < 0 || x >= n) goto n1;
+            if (xx < 0 || xx >= n) goto n1;
             goto st1;
         wa:
             goto wb;
         wc:
-            x += n;
+            xx += n;
         wb:
-            if (x < 0) goto wc;
+            if (xx < 0) goto wc;
             goto we;
         wd:
-            x -= n;
+            xx -= n;
         we:
-            if (x >= n) goto wd;
+            if (xx >= n) goto wd;
         st1:
-            b[i] = data_02130c04[x];
+            b[i] = data_02130c04[xx]; }
         n1:
             i++;
         c1:
@@ -126,23 +126,23 @@ s32 func_020ac718(s32 mode) {
             base = data_02130510.f6c0 - 6;
             goto c4;
         b4:
-            x = base + i;
+            { s32 xx = base + i;
             if (n > 6) goto xa;
-            if (x < 0 || x >= n) goto n4;
+            if (xx < 0 || xx >= n) goto n4;
             goto st4;
         xa:
             goto xb;
         xc:
-            x += n;
+            xx += n;
         xb:
-            if (x < 0) goto xc;
+            if (xx < 0) goto xc;
             goto xe;
         xd:
-            x -= n;
+            xx -= n;
         xe:
-            if (x >= n) goto xd;
+            if (xx >= n) goto xd;
         st4:
-            b[i] = data_02130c04[x];
+            b[i] = data_02130c04[xx]; }
         n4:
             i++;
         c4:
@@ -216,8 +216,9 @@ s32 func_020ac718(s32 mode) {
             i = 0;
             goto c8;
         b8:
-            x = i * 0x30;
-            *(s16 *)((u8 *)data_0213051c + x) = _ffix(_fmul(_fflt(*(s16 *)((u8 *)data_0213051c + x)), 2.0f));
+            { s32 xx = i * 0x30;
+            u8 *q = (u8 *)data_0213051c;
+            *(s16 *)(q + xx) = _ffix(_fmul(_fflt(*(s16 *)(q + xx)), 2.0f)); }
             i++;
         c8:
             if (i < 9) goto b8;
@@ -260,8 +261,9 @@ s32 func_020ac718(s32 mode) {
             i = 0;
             goto c10;
         b10:
-            x = i * 0x30;
-            *(s16 *)((u8 *)data_0213051c + x) = _ffix(_fmul(_fflt(*(s16 *)((u8 *)data_0213051c + x)), 2.0f));
+            { s32 xx = i * 0x30;
+            u8 *q = (u8 *)data_0213051c;
+            *(s16 *)(q + xx) = _ffix(_fmul(_fflt(*(s16 *)(q + xx)), 2.0f)); }
             i++;
         c10:
             if (i < 9) goto b10;

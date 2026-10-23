@@ -10,16 +10,16 @@ void func_020a4600(u16 *a, u16 b, u16 c, s32 d, s32 e, u8 f, u8 g, s32 h) {
     s.f18 = 0x7fff;
     s.f1c = 0x1f;
     x = a[1];
-    y = a[2];
     s.f14 = x;
+    y = a[2];
     s.fc = x;
-    s.f0 = e;
     s.f16 = y;
-    s.fe = y;
+    s.f1a = f;
     s.f8 = b;
     s.fa = c;
     s.f4 = d;
-    s.f1a = f;
+    s.fe = y;
+    s.f0 = e;
     s.f1b = g;
     func_020a42d0(a, &s, h, 1);
 }

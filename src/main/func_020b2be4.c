@@ -23,12 +23,13 @@ extern s32 func_020b2b94(T *t);
 extern T *func_020b1d90(T *t, T **out);
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void func_020b2be4(u32 a)
 {
     T *n;
+    Tab *tb = &data_02130fc8;
     s32 flag = 0;
     s32 i;
-    Tab *tb = &data_02130fc8;
     T *o;
     i = flag;
     goto c1;
@@ -74,3 +75,4 @@ c2:
     if (i < 0x1c) goto b2;
 }
 #pragma opt_strength_reduction reset
+#pragma opt_lifetimes reset

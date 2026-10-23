@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { s16 x, y; u8 z; } Out;
-typedef struct { u8 kind; u8 fl : 1; u16 pad; s16 a; s16 b; } E;
+typedef struct { u8 kind; u8 fl; u16 pad; s16 a; s16 b; } E;
 typedef struct {
     u8 pad0[0x48];
     E e[1];
@@ -31,7 +31,7 @@ void func_020b2d28(u8 *o, Out *out)
         out->x = a - (a * sc) / 4096;
         out->y = b - (b * sc) / 4096;
     }
-    if ((e->fl & 1) == 0) {
+    if (((u32)(e->fl << 31) >> 31) == 0) {
         return;
     }
     out->z = (out->z * sc) / 4096;

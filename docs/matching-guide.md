@@ -769,3 +769,9 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   stride-0x2f4 entries at +0x90 (func_020a5524, func_020a5bb4). Unused 5th/
   6th stack args show up as stack offsets 4 higher than expected; add dummy
   params.
+- A stray `ldr base` before a global load: declare the global as an array
+  (`extern s32 data_X[]`, index it). `func_020b4e18` is the
+  (obj, mask-index) flag getter.
+- Open: a hoisted `mov rX,#stride` the ROM schedules before
+  `add rB,rP,#K` with pointer and stride in different registers
+  (func_020ad82c, func_020ad8fc, func_020ad9e4, func_020ade84).

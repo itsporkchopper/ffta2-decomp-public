@@ -6,42 +6,48 @@ extern u32 func_02086658(u32 a, u32 b);
 extern u32 func_02086644(u32 a, u32 b, u32 c, u32 d);
 extern void func_020a64fc(Out *o);
 #pragma opt_strength_reduction off
-void func_020a652c(Grp *g, s32 x, s32 y0, s32 fl0, u8 a, s8 b0)
+void func_020a652c(Grp *g, s32 x, s32 y, s32 fl, u8 a, s8 b)
 {
-    volatile s32 y = y0;
-    volatile s32 fl = fl0;
-    volatile s32 b = b0;
-    Out o;
+//DECL
     u32 i;
+    s32 bb;
+    Out o;
+    Ent *e;
+    u32 v8;
+    u32 u9;
+    s32 X;
+    s32 Y;
+    u32 r;
+    u32 hh;
+//ENDDECL
     i = 0;
+    bb = b;
     goto cond;
 body:
-    {
-        Ent *e = &g->tab[i];
-        u32 v8 = func_02086658(e->fb, e->fc);
-        u32 u9 = e->fd;
-        s32 X, Y;
-        if (b != -1) u9 = b;
-        if (fl != -1) {
-            X = (s16)(e->x + x);
-            Y = (s16)(e->y + y);
-            if (Y > 0x100) goto next;
-            o.w = (Y & 0xff) | (fl << 25) | v8 | (((u32)(X << 23)) >> 7) | 0x100;
-            o.h = e->fe | (a << 10) | (u9 << 12);
+    e = &g->tab[i];
+    v8 = func_02086658(e->fb, e->fc);
+    u9 = e->fd;
+    if (bb != -1) u9 = bb;
+    if (fl != -1) {
+        X = (s16)(e->x + x);
+        Y = (s16)(e->y + y);
+        if (Y > 0x100) goto next;
+        o.w = (Y & 0xff) | (fl << 25) | v8 | (((u32)(X << 23)) >> 7) | 0x100;
+        o.h = e->fe | (a << 10) | (u9 << 12);
+    } else {
+        r = func_02086644(e->f4, e->f6, e->f7, e->f8);
+        Y = (s16)(e->y + y);
+        X = (s16)(e->x + x);
+        if (Y > 0x100) goto next;
+        hh = e->fe;
+        if (r == 0x100 || r == 0x300) {
+            o.w = r | ((Y & 0xff) | 0x8000000 | v8 | (((u32)(X << 23)) >> 7));
         } else {
-            u32 r = func_02086644(e->f4, e->f6, e->f7, e->f8);
-            Y = (s16)(e->y + y);
-            X = (s16)(e->x + x);
-            if (Y > 0x100) goto next;
-            if (r == 0x100 || r == 0x300) {
-                o.w = r | ((Y & 0xff) | 0x8000000 | v8 | (((u32)(X << 23)) >> 7));
-            } else {
-                o.w = r | (v8 | (Y & 0xff) | (((u32)(X << 23)) >> 7));
-            }
-            o.h = e->fe | (a << 10) | (u9 << 12);
+            o.w = r | (v8 | (Y & 0xff) | (((u32)(X << 23)) >> 7));
         }
-        func_020a64fc(&o);
+        o.h = hh | (a << 10) | (u9 << 12);
     }
+    func_020a64fc(&o);
 next:
     i++;
 cond:

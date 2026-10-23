@@ -1,0 +1,22 @@
+#include "types.h"
+
+extern u32 func_020b4e18(void *r, s32 id);
+
+static inline BOOL isz(void *r)
+{
+    return func_020b4e18(r, 6) == 0;
+}
+
+extern void func_0206e018(void *r, u8 *a, u8 *b);
+extern u32 func_02090298(u32 a, u32 b);
+
+BOOL func_020b517c(void *r, u32 m)
+{
+    u8 a, b;
+
+    if (isz(r)) {
+        return 0;
+    }
+    func_0206e018(r, &a, &b);
+    return (m & func_02090298(a, b)) != 0;
+}

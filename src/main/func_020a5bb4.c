@@ -4,8 +4,8 @@ typedef struct { u8 e[0x90]; B b[0x18]; } G;
 extern G *data_0213050c;
 u32 func_020a5bb4(void *k)
 {
-    u8 i;
     G *t;
+    u8 i;
     if (k == 0) return 0;
     i = 0;
     t = data_0213050c;
