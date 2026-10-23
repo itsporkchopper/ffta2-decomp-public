@@ -46,7 +46,6 @@ u32 func_020241e0(u32 a0, u16 a1, u32 a2)
         if (nx != 0) {
             nx->prev = 0;
         }
-        i = 0;
         n->prev = data_02128068.last;
         if (data_02128068.last != 0) {
             data_02128068.last->next = n;
@@ -66,6 +65,7 @@ u32 func_020241e0(u32 a0, u16 a1, u32 a2)
         }
         n->b20 = a2;
         n->w24 = a0;
+        i = 0;
         goto cond;
     body:
         if (a1 == v) {

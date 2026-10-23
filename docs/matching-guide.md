@@ -1123,3 +1123,33 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Batch 342: a callee called with r0 untouched since entry takes the
   incoming self as a hidden arg (`func_ov011_0213f0b8(self)`). Message
   handler callbacks called through r2 with r1 live take `(self, msg)`.
+- Batch 352: replace an extern u64 div-helper call with plain u32 `/` and
+  `%` (same ROM call), then `opt_lifetimes off` with locals declared in the
+  ROM's register order. `e = &tab[i]; e->x = ...` instead of `e[i].x` eased
+  register pressure. Statement-swap hill climbs that score only the aligned
+  diff count can accept reorders that change behaviour (a store before its
+  pointer is set); read every improved variant before keeping it.
+- Batch 359: an 8-byte stack struct that mwcc packs at 2-byte alignment but
+  the ROM places 4-aligned matches once the struct has a u32 member.
+  Spilled hoisted temps take stack slots in declaration order: declare them
+  as explicit locals in the ROM's slot order.
+- Batch 357: a negated param hoisted out of a loop (`-a`) matched only with
+  the param declared u32, which changed the preheader hoist order and spill
+  slots. Packed s16 pair: `return (u32)(u16)l | ((u32)(u16)h << 16);` with
+  the low half written first reproduces the ROM's sequence.
+- Batch 354: `add rX,base,#2; ldrb [rX,idx]` (small array at a fixed offset,
+  variable index) came out right with `#pragma opt_propagation off` plus
+  `u8 *q = (u8 *)s + 2; q[i]` (func_02039838, whose remaining diffs are a
+  register rotation elsewhere). An early return emitted as a duplicate
+  epilogue: route it through `goto end`. In sums of shifted fields,
+  brute-force the term order and `*16` vs `<<4` spelling.
+- Batch 360: for store-order and declaration-order searches, a hill climb
+  that moves one statement at a time and accepts equal scores found matches
+  that random shuffles missed. GX packed s16 helper: `s16 h = hv >> 8; s16 l
+  = lv >> 8; return (u16)l | ((u16)h << 16);` (the `(x << 8) >> 16` spelling
+  gives different registers).
+- Batch 356: stride-16 tables matched as extern 2D arrays (`u8 tab[][16]`,
+  `tab[i][k * 2]`). A loop test that loads then branches: `c = s[i]; if (c
+  != 0)` with `#pragma opt_common_subs off`. Structural fixes in far drafts:
+  hardware pointers held in `vu32 *` locals, a signed `s32 f:3` bitfield,
+  `/ 2` on a u8, separate length variables per branch.

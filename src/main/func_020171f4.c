@@ -39,11 +39,11 @@ void func_020171f4(decimal *result, const decimal *x, const decimal *y)
             j = i - 1;
         }
         n = j + 1;
+        ip = x->sig.text + k;
+        jp = y->sig.text + j;
         if (n > x->sig.length - k) {
             n = x->sig.length - k;
         }
-        ip = x->sig.text + k;
-        jp = y->sig.text + j;
         for (; n > 0; n--) {
             accumulator += *ip++ * *jp--;
         }

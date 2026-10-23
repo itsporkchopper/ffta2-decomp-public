@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_propagation off
+#pragma opt_loop_invariants off
 typedef struct { u16 x, y, w, h; } Rect;
 typedef struct { u8 pad0[6]; u8 b6; u8 pad1[9]; u8 b10; u8 b11; u16 h12; u8 pad2[0x24]; s32 f38; } Tab;
 typedef struct {

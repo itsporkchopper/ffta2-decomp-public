@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 
 typedef struct A {
     s32 w0;

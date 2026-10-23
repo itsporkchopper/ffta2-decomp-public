@@ -36,7 +36,7 @@ typedef struct N {
     u8 f126;
     u8 f127;
     E8 e8[4];
-    u32 f148_0 : 3;
+    s32 f148_0 : 3;
     u32 f148_3 : 1;
     u32 f148_4 : 1;
     u32 f148_5 : 1;
@@ -105,24 +105,26 @@ extern u8 func_02085414(u8 *h);
 extern void func_02085864(N *n, L *l);
 
 #pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 N *func_0204c124(A *a)
 {
-    E8 *q;
     u32 v5;
+    s32 t;
     u16 acc = 0;
-    s8 sh = 0;
-    u8 cnt = 0;
-    N *n;
-    u32 k;
     u8 buf1[0x3e];
     u8 buf2[0x3e];
+    u32 cap;
+    E8 *q;
     P pp;
     s32 h;
-    u32 len;
-    s32 t;
-    u8 *str;
-    u32 cap;
     s32 m;
+    u32 len;
+    u8 *str;
+    N *n;
+    s8 sh = 0;
+    u32 k;
+    u8 cnt = 0;
+    u32 len2;
 
     if (a->b15c_3 == 1) {
         n = func_02086094(a->f158, 0x158);
@@ -164,14 +166,14 @@ l10b:
                         sh = 0;
                     } else {
                         m = cnt - 1;
-                        n->e[cnt].b0 = (func_02085318(buf1 + m, 0) & 0xff) + n->e[m].b0;
+                        { u32 tt = func_02085318(buf1 + m, 0) & 0xff; n->e[cnt].b0 = tt + n->e[m].b0; }
                     }
-                    v5++;
                     acc = acc + a->b108[k];
                     n->e[cnt].cnt = acc;
                     n->e[cnt].mid = (u16)a->f10[k];
+                    v5++;
+                    n->e[cnt].flag = 1;
                     cnt = cnt + 1;
-                    n->e[cnt - 1].flag = 1;
 l10c:
                     if (v5 < cap) goto l10b;
                 }
@@ -215,9 +217,9 @@ l10c:
             acc = acc + a->b108[k];
             n->e[cnt].cnt = acc;
             n->e[cnt].mid = (u16)a->f10[k];
+            n->e[cnt].flag = 1;
             cnt = cnt + 1;
             sh = 0;
-            n->e[cnt - 1].flag = 1;
         }
         k++;
 lc:
@@ -237,31 +239,34 @@ lc:
         h = (s32)n->f11c;
         pp.f8 = &h;
         func_0204af24(buf2, &pp);
-        len = func_0204ab30(buf2);
-        n->f11c = (u8 *)func_02086094(3, len + 1);
+        len2 = func_0204ab30(buf2);
+        n->f11c = (u8 *)func_02086094(3, len2 + 1);
         n->f148_4 = 1;
         func_0204abc8(n->f11c, buf2);
         goto ld;
 le:
         n->e[k].flag = 1;
         if (k == 0) {
-            n->e[0].b0 = 0;
+            n->e[k].b0 = 0;
         } else {
-            n->e[k].b0 = func_02085318(n->f11c + k - 1, 0) + n->e[k - 1].b0;
+            m = k - 1;
+            { s32 tt = func_02085318(n->f11c + m, 0); n->e[k].b0 = tt + n->e[m].b0; }
         }
         k++;
 ld:
-        if (k < len) goto le;
+        if (k < len2) goto le;
     }
     n->f8 = data_021299d0.sa;
     n->f120 = a->f14c;
     n->f126 = a->b150;
     n->f124 = a->h152;
     n->f127 = func_02085414(n->f11c);
-    n->f148_0 = a->f154 & 7;
+    n->f148_0 = a->f154;
     switch (n->f148_0) {
+    case 0:
+        break;
     case 1:
-        n->fa = n->fa - (n->f127 >> 1);
+        n->fa = n->fa - n->f127 / 2;
         break;
     case 2:
         n->fa = n->fa - n->f127;

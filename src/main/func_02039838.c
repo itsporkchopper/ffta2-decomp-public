@@ -75,6 +75,7 @@ extern void func_02030454(void *);
 extern void func_02039ce8(O *, void *, s32);
 extern s32 func_02029e7c(s32);
 
+#pragma opt_propagation off
 #pragma opt_lifetimes off
 s32 func_02039838(O *o, s32 dt)
 {
@@ -147,7 +148,8 @@ c0:
 b1:
     {
         S *s = o->f60;
-        u32 k = s->f2[i];
+        u8 *q2 = (u8 *)s + 2;
+        u32 k = q2[i];
         if (k != 0 && s->f1a[i] > o->f64) {
             if (s->f1a[i] <= sec) {
                 func_02039ce8(o, s->p[k], -1);
@@ -214,8 +216,8 @@ b4c:
             u32 mask;
             s32 sh;
             u32 fb;
-            sh = (u8)nxt - 1;
             mask = g->f224;
+            sh = (u8)nxt - 1;
             if (((mask & (1 << sh)) >> sh) != 0) {
                 void (*fn)(u32, u32, u32, u32) = g->f204;
                 if (fn != 0) {

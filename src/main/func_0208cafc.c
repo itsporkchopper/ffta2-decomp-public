@@ -78,7 +78,7 @@ s32 func_0208cafc(O *a)
     if (e == 0 || tabB == 0 || tabC == 0) return 0;
     func_0208c688(&X_, a);
     n = X_.f30;
-    *(vu32 *)0x40004a4 = ((a->fac << 4) | 0xc0) | (a->flag ? 0x8000 : 0) | 0x1f0000 | 0x1000000;
+    { u32 v2 = a->flag ? 0x8000 : 0; u32 v1 = (a->fac << 4) | 0xc0; *(vu32 *)0x40004a4 = (v2 | v1) | 0x1f0000 | 0x1000000; }
     prev = 0;
     *(vu32 *)0x4000444 = 0;
     *(vu32 *)0x400046c = 0x1000;
@@ -100,9 +100,9 @@ outer_body:
     *(vu32 *)0x4000500 = 1;
     *(vu32 *)0x4000480 = X_.f30;
     j = 0;
-    g = A_.g;
     goto inner_cond;
 inner_body:
+    g = A_.g;
     {
         BOOL vis;
         u8 k = e->f36;

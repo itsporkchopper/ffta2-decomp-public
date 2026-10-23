@@ -66,13 +66,13 @@ extern void func_020237fc(P *);
 
 void func_02026fa0(u32 idx)
 {
-    volatile u32 a;
-    u32 b;
-    P *p;
     P *next;
-    u32 f;
-    u32 n;
     u8 *q;
+    u32 n;
+    P *p;
+    volatile u32 a;
+    u32 f;
+    u32 b;
 
     a = 0;
     b = a;
@@ -91,16 +91,16 @@ body:
         goto skip;
     }
     q = (u8 *)p->t;
-    data_02128f1c = q + 0x10;
+    data_021289dc = p;
+    data_02128b60 = (u8 *)p + 0x38;
+    data_02128b80 = (u8 *)p + 0x88;
     data_021289d8 = q;
-    data_02128f34 = q + 0x1c;
     data_02128b64 = q + 0x220;
     data_02128b84 = q + 0x224;
-    data_02128b74 = q + 0x228;
-    data_02128b60 = (u8 *)p + 0x38;
     data_02128f30 = (u8 *)p + 0x40;
-    data_02128b80 = (u8 *)p + 0x88;
-    data_021289dc = p;
+    data_02128f34 = q + 0x1c;
+    data_02128f1c = q + 0x10;
+    data_02128b74 = q + 0x228;
     func_02027a78(p);
     switch (p->b1ed) {
     case 0:
@@ -117,13 +117,13 @@ body:
             if (p->h1e8 < 2) {
                 p->h1e8 = 0;
             } else {
-                p->h1e8 = p->h1e8 - 2;
+                p->h1e8 -= 2;
             }
             goto skip;
         }
         if (p->b1ea != 0) {
             p->b1eb++;
-            if (p->b1eb <= p->b1ea) {
+            if (((volatile P *)p)->b1eb <= p->b1ea) {
                 goto skip;
             }
             p->b1eb = 0;
@@ -163,12 +163,12 @@ body:
         break;
     case 3:
         switch (p->b0) {
-        case 1:
-            func_02025338(p);
-            break;
         case 2:
             func_02021a78(p);
             func_020276fc(p);
+            break;
+        case 1:
+            func_02025338(p);
             break;
         case 3:
             func_020237fc(p);
@@ -185,7 +185,7 @@ body:
     case 5:
         n = p->mid1f2;
         if (n != 0) {
-            p->mid1f2 = n - 1;
+            p->mid1f2 = n + 0xffff;
             p->b1ed = 1;
         }
         break;

@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x90c]; struct { u8 pad[0xc]; void (*f)(s32); } *p; } Hd;
 typedef struct { u8 pad[0x30]; s16 h30; u8 pad2[2]; s16 h34; } Pp;
 typedef struct { u32 f0; u32 f4; u8 f8; u8 pad9[3]; u32 fc; } H;
-typedef struct { u16 a; u8 b2; u8 pad2[5]; } S2;
+typedef struct { u16 a; u8 b2; u8 pad2; u32 pad3; } S2;
 typedef struct { u8 a; u8 b; u16 w; } Out;
 typedef struct { u16 pad : 3; u16 f3 : 5; } Out2;
 extern void func_02009594(void *p, s32 v, s32 n);

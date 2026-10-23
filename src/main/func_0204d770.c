@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 
 #define U8(p, o) (*(u8 *)((u8 *)(p) + (o)))
 #define S8(p, o) (*(s8 *)((u8 *)(p) + (o)))

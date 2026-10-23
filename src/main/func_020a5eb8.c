@@ -27,19 +27,18 @@ extern void func_020489fc(void *a, void *b, u32 c, u32 d);
 extern void func_02048a1c(void *a, void *b, u32 c, u32 d);
 extern s32 func_02048a78(void *k);
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 void func_020a5eb8(void)
 {
-//DECL
-    u8 *g;
+    s32 i;
     Cur *cur;
     void *key;
-    s32 i;
-    u8 sp0;
+    u8 *g;
+    s32 nv;
     E16 *e;
     B *b;
-    u32 lim;
-    s32 nv;
-//ENDDECL
+    u8 sp0;
     g = data_0213050c;
     cur = (Cur *)(g + 0x4778) + *(u8 *)(g + 0x4770);
     key = func_020adb74();
@@ -59,9 +58,11 @@ void func_020a5eb8(void)
             break;
         case 3:
             {
-                e = func_020a5b6c(key);
+                E16 *e3;
+                u32 lim;
+                e3 = func_020a5b6c(key);
                 lim = 0xc;
-                if (e == 0) break;
+                if (e3 == 0) break;
                 if (func_020b5980(key, 0x16) != 0) lim >>= 1;
                 else if (func_020b5980(key, 0x17) != 0) lim <<= 1;
                 if (*(s32 *)(data_0213050c + 0x56d8) != 0) {
@@ -78,8 +79,8 @@ void func_020a5eb8(void)
                 }
                 if (cur->f518 != cur->f519) {
                     u32 c = data_0211d304[cur->f518];
-                    if (c == 0) func_020a5c04(e);
-                    else func_020835a4(0x23, e->f8, cur->f8 + (c - 1) * 0x280, 0x280);
+                    if (c == 0) func_020a5c04(e3);
+                    else func_020835a4(0x23, e3->f8, cur->f8 + (c - 1) * 0x280, 0x280);
                     cur->f519 = cur->f518;
                 }
             }
@@ -88,11 +89,10 @@ void func_020a5eb8(void)
     } else {
         void *r = func_020a59c8();
         i = 0;
-        g = data_0213050c;
         goto c0;
 b0:
-        if (r == (void *)(g + 0x4778 + i * 0x520)) {
-            *(u8 *)(g + 0x4770) = i;
+        if (r == (void *)((Cur *)(data_0213050c + 0x4778) + i)) {
+            *(u8 *)(data_0213050c + 0x4770) = i;
             goto done;
         }
         i++;
@@ -116,7 +116,7 @@ b1:
                 func_02009650(b->f280, b->f2a0, 0x20);
             } else {
                 b->f2f0 = nv;
-                switch (nv) {
+                switch (nv & 0xff) {
                 case 1:
                     func_02048978(b->f2c0, b->f280, sp0, 0x10);
                     func_02009650(b->f2c0, b->f2a0, 0x20);

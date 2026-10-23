@@ -65,8 +65,8 @@ extern s32 func_020d6320(void);
 #define CALC(t) { \
     u16 p = (t)->pal[j]; \
     s32 r = p & 0x1f; \
-    s32 g = (p & 0x3e0) >> 5; \
-    s32 b = (p & 0x7c00) >> 10; \
+    u8 g = (p & 0x3e0) >> 5; \
+    u8 b = (p & 0x7c00) >> 10; \
     func_02085a18(func_020859f0(r, g, b), -11563, 0x1bbb, &cr, &cg, &cb); \
     (t)->r[j] = (((cr - r) << 12) * data_0212eb3c.sc / data_0212ed3c.hb4) / 100; \
     (t)->g[j] = (((cg - g) << 12) * data_0212eb3c.sc / data_0212ed3c.hb4) / 100; \
@@ -91,13 +91,15 @@ void func_020866b4(void)
     s32 *tgt;
     G *g;
     s8 *last;
-    s32 i;
     s32 k;
     Nd *node;
     T *t;
     s32 j;
+    s32 i;
     U *u;
-    u8 cr, cg, cb;
+    u8 cr;
+    u8 cg;
+    u8 cb;
 
     g = &data_0212eb3c;
     tgt = data_0212eb44;
@@ -143,16 +145,30 @@ b1:
         t = &data_0212eb58[i];
         if (t->b0 == 0 && func_020836e8(func_020a2804(t->id), t->pal) == 0) {
             t->b0 = 1;
-            for (j = 0; (u32)j < t->n / 2; j++) {
+            j = 0;
+            goto cd1;
+            bd1:
                 CALC(t)
-            }
+            
+            nx1:
+            j++;
+            cd1:
+            if ((u32)j < t->n / 2) goto bd1;
+            ex1:;
             goto l2;
         }
         if (t->b0 == 0) goto skip1;
 l2:
-        for (j = 0; (u32)j < t->n / 2; j++) {
+        j = 0;
+        goto cd2;
+        bd2:
             APPLY(t)
-        }
+        
+        nx2:
+        j++;
+        cd2:
+        if ((u32)j < t->n / 2) goto bd2;
+        ex2:;
         func_020835a4(1, t->id, t->out);
 skip1:
         node = node->next;
@@ -161,26 +177,54 @@ c1:
         if (i < data_0212eb3c.n) goto b1;
     }
 done1:
-    for (k = 0; k < 2; k++) {
+    k = 0;
+    goto cd5;
+    bd5:
         if (k == 1 && func_020d6320() == 0) {
-            continue;
+            goto nx5;
         }
         t = &data_0212ed98[k];
         if (t->b0 == 0 && func_020836e8(func_020a2804(t->id), t->pal) == 0) {
             t->b0 = 1;
-            for (j = 0; (u32)j < t->n / 2; j++) {
+            j = 0;
+            goto cd3;
+            bd3:
                 CALC(t)
-            }
+            
+            nx3:
+            j++;
+            cd3:
+            if ((u32)j < t->n / 2) goto bd3;
+            ex3:;
         }
         if (t->b0 == 1) {
-            for (j = 0; (u32)j < t->n / 2; j++) {
+            j = 0;
+            goto cd4;
+            bd4:
                 APPLY(t)
-            }
+            
+            nx4:
+            j++;
+            cd4:
+            if ((u32)j < t->n / 2) goto bd4;
+            ex4:;
             func_020835a4(1, t->id, t->out);
         }
-    }
+    
+    nx5:
+    k++;
+    cd5:
+    if (k < 2) goto bd5;
+    ex5:;
     u = &data_0212edd8;
-    for (j = 0; j < u->n; j++) {
+    j = 0;
+    goto cd6;
+    bd6:
         APPLY(u)
-    }
+    
+    nx6:
+    j++;
+    cd6:
+    if (j < u->n) goto bd6;
+    ex6:;
 }

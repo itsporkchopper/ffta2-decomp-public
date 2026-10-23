@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 typedef struct { s32 a; s32 b; } P;
 typedef struct { u8 pad[0x4d0]; u8 pad4 : 4; u8 b4 : 1; u8 f4d1; } X;

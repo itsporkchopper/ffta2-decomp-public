@@ -6,22 +6,22 @@ extern void func_02085b60(u8 *, u8 *, s32, s32, u8, u8, u32);
 
 void func_02085c0c(u8 *dst, u8 *src, s32 a, s32 b, u8 w, u8 h, u32 pal)
 {
-    s32 r4;
-    u8 tw = w >> 3;
-    u8 th = h >> 3;
-    u8 s1c = (a << 5) + 0x20;
-    s32 cy;
-    u8 v = 0x10;
-    u8 r5;
-    u8 *d24;
-    u8 *r7;
-    s32 r11;
-    u8 r6;
-    s32 ry;
-    u8 *s20;
-    s32 m34;
     s32 m38;
+    s32 r4;
+    s32 m34;
+    u8 tw = w >> 3;
+    u8 r5;
+    s32 ry;
+    u8 r6;
+    u8 th = h >> 3;
+    u8 *r7;
     u8 *r8;
+    u8 v = 0x10;
+    s32 cy;
+    u8 *s20;
+    s32 r11;
+    u8 s1c = (a << 5) + 0x20;
+    u8 *d24;
     ry = 0;
     goto c1;
 b1:

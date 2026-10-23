@@ -35,26 +35,29 @@ extern void *func_0201f134(s32, s32, s32, s32);
 extern void func_0201f188(void *);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-void func_0208b840(S *s0)
+void func_0208b840(S *s)
 {
-    u32 a, b, t;
+    u32 a;
+    u32 b;
+    u32 t;
     u16 *hp;
     E *e1;
-    S *s;
     u32 n;
     E *buf;
-    u32 j, k;
-    u16 *p;
+    u32 k;
+    u32 j;
     u8 ub[8];
     u8 ua[8];
     u16 *arr;
     u32 off;
     u32 i;
     F2 *f2;
+    u16 *p;
     s32 cnt;
     u16 *pp;
-    s32 sz, sz2, q;
-    s = s0;
+    s32 sz;
+    s32 sz2;
+    s32 q;
     n = s->fd0->n;
     sz2 = n * 0x3c;
     sz = sz2 + n * 2;
@@ -86,7 +89,7 @@ bB:
 cB:
         if (i < n) goto bB;
     }
-    j = s->h16 - 1;
+    i = s->h16 - 1;
     goto cC;
 oC:
     k = 0;
@@ -102,10 +105,10 @@ bC:
         arr[t] = b;
     }
 cC2:
-    if ((s32)k < (s32)j) goto bC;
-    j--;
+    if ((s32)k < (s32)i) goto bC;
+    i--;
 cC:
-    if ((s32)j >= 0) goto oC;
+    if ((s32)i >= 0) goto oC;
     i = 0;
     goto cD;
 bD:
@@ -114,7 +117,7 @@ bD:
     i++;
 cD:
     if ((s32)i < s->h16) goto bD;
-    j = s->h2a - 1;
+    i = s->h2a - 1;
     goto cE;
 oE:
     k = 0;
@@ -130,10 +133,10 @@ bE:
         arr[t] = b;
     }
 cE2:
-    if ((s32)k < (s32)j) goto bE;
-    j--;
+    if ((s32)k < (s32)i) goto bE;
+    i--;
 cE:
-    if ((s32)j >= 0) goto oE;
+    if ((s32)i >= 0) goto oE;
     i = s->h16;
     goto cF;
 bF:

@@ -1,3 +1,6 @@
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
+#pragma opt_common_subs off
 #include "types.h"
 typedef struct { u8 w, h; u8 pad2[2]; u8 b4, b5, b6, b7; u8 b8, b9; u8 pada[2]; void *fc; } O;
 typedef struct { u8 pad[8]; u8 w, h; } I;
@@ -9,15 +12,19 @@ extern u32 func_02090250(u32, u32);
 extern void *func_0201f134(s32, s32, s32, s32);
 void func_0208bef0(O *o, I *in)
 {
-    u32 minx = 0x20;
-    u32 maxx = 0;
-    u32 miny = 0x20;
-    u32 maxy = 0;
     u8 x;
     u8 y;
-    u32 v;
+    u32 minx;
+    u32 maxx;
+    u32 miny;
+    u32 maxy;
     s32 size;
+    u32 v;
     void *buf;
+    minx = 0x20;
+    maxx = 0;
+    miny = minx;
+    maxy = maxx;
     if (func_0208b00c() == 0) return;
     func_02009594(o, 0, 0x10);
     o->w = in->w;

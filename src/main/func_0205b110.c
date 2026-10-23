@@ -54,14 +54,16 @@ extern void func_0201f188(void *);
 #pragma opt_strength_reduction off
 void func_0205b110(S *self)
 {
-    s32 x1, z2, x2;
-    A *a;
     s32 i;
-    s32 z1;
+    s32 x1;
     V v2;
-    V v1;
+    s32 x2;
+    s32 z2;
     s8 d[2];
+    A *a;
     u8 e[2];
+    s32 z1;
+    V v1;
 
     a = self->f8;
     func_02047564(a->f12, &d[1], &d[0]);

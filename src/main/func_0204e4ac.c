@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_strength_reduction off
 #define R(a) (*(vu32 *)(a))
 
 extern void func_02009594(void *p, int v, int n);
@@ -20,7 +21,7 @@ static inline u32 PK(u32 hi, u32 lo)
 {
     s32 h = (s32)(hi << 8) >> 16;
     s32 l = (s32)(lo << 8) >> 16;
-    return ((h & 0xffff) << 16) | (l & 0xffff);
+    return (u32)(u16)l | ((u32)(u16)h << 16);
 }
 
 void func_0204e4ac(O *o, s32 a)

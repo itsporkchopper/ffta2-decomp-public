@@ -1,5 +1,7 @@
 #include "types.h"
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
 
 typedef struct { s16 v; u16 f0 : 1; u16 f1 : 1; } Cell;
 typedef struct {

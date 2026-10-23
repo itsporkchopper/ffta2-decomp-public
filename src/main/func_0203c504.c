@@ -4,7 +4,17 @@ typedef struct { s32 n; u16 blk; u16 pad; Ent e[1]; } Rec;
 typedef struct { u16 id; u16 off; } Te;
 typedef struct { u16 kind; u16 cnt; u8 *f4; s32 f8; Te t[1]; } Pk;
 typedef struct {
-    s32 f64; u8 b68; u8 p68[3]; s32 f6c, f70, f74, f78, f7c, f80, f84, f88, f8c, f90, f94;
+    s32 f64; u8 b68; u8 p68[3]; s32 f6c;
+    s32 f70;
+    s32 f74;
+    s32 f78;
+    s32 f7c;
+    s32 f80;
+    s32 f84;
+    s32 f88;
+    s32 f8c;
+    s32 f90;
+    s32 f94;
 } D;
 typedef struct {
     u8 *base;
@@ -21,12 +31,23 @@ void func_0203c504(Pk *p, s32 id, s32 c, s32 d, s16 e, s32 sx, s32 sy, u32 flags
 {
     L s;
     vu32 *gx;
-    s32 cnt, idx, z, k2, off;
-    s32 xo, yo, w, vw, vh;
-    s16 xb, yb;
+    s32 cnt;
+    s32 idx;
+    s32 z;
+    s32 k2;
+    s32 off;
+    s32 xo;
+    s32 yo;
+    s32 w;
+    s32 vw;
+    s32 vh;
+    s16 xb;
+    s16 yb;
     Rec *rec;
     Ent *en;
-    s32 ip, t, zz;
+    s32 ip;
+    s32 t;
+    s32 zz;
     if ((flags & 1) == 0 || i == 0) return;
     cnt = p->cnt;
     idx = 0;
@@ -82,30 +103,30 @@ void func_0203c504(Pk *p, s32 id, s32 c, s32 d, s16 e, s32 sx, s32 sy, u32 flags
             vw = w << 12;
             vh = en->h << 12;
             if (flags & 2) {
+                xo = 1 - (en->x + w);
                 s.v[0][0] = vw - 0x1000;
                 s.v[1][0] = vw - 0x1000;
                 s.v[2][0] = -0x1000;
                 s.v[3][0] = -0x1000;
-                xo = 1 - (en->x + w);
             } else {
+                xo = en->x;
                 s.v[0][0] = 0;
                 s.v[1][0] = 0;
                 s.v[2][0] = vw;
                 s.v[3][0] = vw;
-                xo = en->x;
             }
             if (flags & 4) {
+                yo = 1 - (en->y + en->h);
                 s.v[0][1] = vh - 0x1000;
                 s.v[3][1] = vh - 0x1000;
                 s.v[1][1] = -0x1000;
                 s.v[2][1] = -0x1000;
-                yo = 1 - (en->y + en->h);
             } else {
+                yo = en->y;
                 s.v[1][1] = vh;
                 s.v[2][1] = vh;
                 s.v[0][1] = 0;
                 s.v[3][1] = 0;
-                yo = en->y;
             }
             yb = yo + en->h;
             xb = xo + en->w;

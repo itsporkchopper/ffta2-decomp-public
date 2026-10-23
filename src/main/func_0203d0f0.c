@@ -50,14 +50,22 @@ extern s32 func_0203d054(void *c, u32 n);
 extern u32 func_0203d08c(void *c, void *a, u32 b, void *out, void *outb);
 void func_0203d0f0(C *c)
 {
-    T *t, *nx;
-    s32 again, i, j, k;
-    u32 id, key;
-    N *r, *o, *n;
-    E8 *e8;
+    T *t;
+    T *nx;
+    s32 again;
+    s32 i;
+    s32 j;
     E16 *e;
+    u32 id;
+    u32 key;
+    N *r;
+    N *o;
+    N *n;
+    E8 *e8;
+    s32 k;
     u32 sz;
-    void *buf, *bufb;
+    void *buf;
+    void *bufb;
     t = c->f3dd0;
     goto ocond;
 obody:
