@@ -8,5 +8,8 @@ s32 func_020faf54(void *o)
     if (func_02064bb4(o) != 0) return 0;
     if (func_020621f8(o) != 0) return 0;
     if (func_020634a4(o) != 0) return 0;
-    return func_020b4e18(o, 0x29) != 0x372;
+    switch (func_020b4e18(o, 0x29)) {
+    default: return 1;
+    case 0x372: return 0;
+    }
 }

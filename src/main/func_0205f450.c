@@ -18,7 +18,7 @@ extern s32 func_020428e0(void *a, void *b);
 extern void func_02042e4c(void *out, void *p, void *q, s32 t);
 extern s32 func_02042924(s32 x, s32 y, void *p);
 extern void func_0203f438(void *p, s32 x);
-extern float func_020195a4(u32 v);
+extern float _ffltu(u32 v);
 extern void func_0204304c(void *out, void *p, s32 n, float t);
 extern void func_02059018(void *a, u8 *b, s32 c, s32 d);
 extern void func_02059618(u8 *b, s32 x);
@@ -139,7 +139,7 @@ top:
             U8(0x87) = 2;
             func_02090384(L.l58, cmd->b2, cmd->b3);
             v = func_020428e0(func_020b5424(*(u8 **)(b + 0xc), 0x45), L.l58);
-            fa = func_020195a4(v);
+            fa = _ffltu(v);
             FL(0x9c) = 1.0f;
             FL(0xac) = 1.0f;
             fb = fa;
@@ -179,7 +179,7 @@ top:
         case 2:
             S16(0x84) = S16(0x84) + S16(0x82);
             if (S16(0x84) >= 0x20) S16(0x84) = 0x20;
-            func_0204304c(L.l38, b + 0x90, 3, func_020195a4(S16(0x84) * 3) / 32.0f);
+            func_0204304c(L.l38, b + 0x90, 3, _ffltu(S16(0x84) * 3) / 32.0f);
             S16(0x30) = (s32)(100.0f * L.l38[0]);
             S16(0x32) = (s32)(100.0f * L.l38[1]);
             S16(0x34) = (s32)(100.0f * L.l38[2]);

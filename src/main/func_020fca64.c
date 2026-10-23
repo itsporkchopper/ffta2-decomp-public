@@ -10,8 +10,8 @@ extern u32 func_0204b328(u32 a);
 void func_020fca64(O *o, u32 a, u32 idx)
 {
     s32 flag = 0;
-    u32 sel;
     s32 i;
+    u32 sel;
     E *ob1, *ob2, *e, *e2;
     u16 t[6];
     u32 x, y;

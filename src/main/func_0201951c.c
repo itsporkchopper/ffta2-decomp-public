@@ -1,6 +1,6 @@
 #include "types.h"
 
-u32 func_0201951c(u32 x)
+u32 _ffixu(u32 x)
 {
     if ((x & 0x80000000) == 0) {
         s32 sh = 0x9e - (x >> 23);

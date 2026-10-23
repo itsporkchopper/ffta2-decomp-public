@@ -5,13 +5,13 @@ extern u8 *func_020cb288(u32 id);
 extern void func_02009594(void *p, u32 v, u32 n);
 extern u32 func_ov007_021339c4(u8 *e);
 extern BOOL func_ov007_02133120(u16 *p, s32 a, s32 lim);
-extern u32 func_020195a4(u32 v);
+extern u32 _ffltu(u32 v);
 extern u32 _fdiv(u32 a, u32 b);
 extern u32 func_ov007_021334e8(u32 a, u32 id, s32 flag);
 extern u32 _fflt(s32 v);
 extern u32 _fmul(u32 a, u32 b);
 extern u32 _fadd(u32 a, u32 b);
-extern u32 func_0201951c(u32 a);
+extern u32 _ffixu(u32 a);
 extern u32 func_020b4e18(u32 a, u32 b);
 extern u16 func_ov007_0213300c(u8 *a, u8 *b);
 extern s32 _ffix(u32 a);
@@ -58,7 +58,7 @@ b2:
         e = ent + i * 12;
         v = *(u32 *)e;
         if (v != 0) {
-            a = _fdiv(func_020195a4(ent[0x48]), func_020195a4(ent[0x49]));
+            a = _fdiv(_ffltu(ent[0x48]), _ffltu(ent[0x49]));
             a = _fmul(a, _fflt(func_ov007_021334e8(v, id, i == 0)));
             a = _fmul(a, data_ov007_02142254[e[0xb]]);
             sum = _fadd(sum, a);
@@ -67,7 +67,7 @@ b2:
     i++;
 c2:
     if (i < 6) goto b2;
-    *(u16 *)out = func_0201951c(_fdiv(sum, func_020195a4(ent[0x48])));
+    *(u16 *)out = _ffixu(_fdiv(sum, _ffltu(ent[0x48])));
     if (*(u32 *)ent != 0) {
         *(u16 *)out += func_020b4e18(*(u32 *)ent, 0x10);
     }

@@ -10,11 +10,11 @@ extern BOOL func_ov007_021335f8(u8 *r, u8 *q);
 extern BOOL func_ov007_02133624(u8 *r, u32 id);
 extern u8 func_ov007_021336ac(u32 a);
 extern u8 func_ov007_021336bc(u32 a, u32 id);
-extern u32 func_020195a4(u32 a);
+extern u32 _ffltu(u32 a);
 extern u32 _fmul(u32 a, u32 b);
 extern u32 _fadd(u32 a, u32 b);
 extern u32 _fdiv(u32 a, u32 b);
-extern u32 func_0201951c(u32 a);
+extern u32 _ffixu(u32 a);
 extern u32 func_020b4e18(u32 a, u32 b);
 extern u16 func_ov007_0213300c(u8 *a, u32 b);
 extern s32 func_ov007_021334e8(u32 a, u32 id, s32 flag);
@@ -51,7 +51,7 @@ void func_ov007_02133708(u8 *r, u32 id, u32 *ptrs, u32 cnt)
         } else {
             r[0xb] = 2;
         }
-        sum = _fmul(func_020195a4(r[8]), data_ov007_02142244[r[0xb]]);
+        sum = _fmul(_ffltu(r[8]), data_ov007_02142244[r[0xb]]);
         n++;
     }
     i = 1;
@@ -107,7 +107,7 @@ wd:
             }
             e[0xb] = idx;
         }
-        sum = _fadd(sum, _fmul(func_020195a4(e[8]), data_ov007_02142244[e[0xb]]));
+        sum = _fadd(sum, _fmul(_ffltu(e[8]), data_ov007_02142244[e[0xb]]));
         n++;
     }
 next:
@@ -119,6 +119,6 @@ cond:
     if (n == 0) {
         return;
     }
-    *(u16 *)(r + 0x4a) = func_0201951c(_fdiv(sum, func_020195a4(n)));
+    *(u16 *)(r + 0x4a) = _ffixu(_fdiv(sum, _ffltu(n)));
 }
 #pragma opt_strength_reduction reset

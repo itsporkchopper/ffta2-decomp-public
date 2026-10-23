@@ -11,12 +11,11 @@ void func_020f7164(u8 *o)
     func_ov007_0213e530(o + 0x88);
     if (data_02131b7c.p->b0 != 6) return;
     data_02131b7c.p->b0 = 4;
-    e = (E *)(o + 0x8a);
     i = 0;
     goto cond;
 body:
-    if (e[i].f) {
-        data_02131b7c.p->b0 = e[i].b;
+    if (((E *)(o + 0x8a))[i].f) {
+        data_02131b7c.p->b0 = ((E *)(o + 0x8a))[i].b;
         return;
     }
     i++;

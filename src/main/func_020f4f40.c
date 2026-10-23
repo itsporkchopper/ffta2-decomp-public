@@ -6,8 +6,8 @@ extern void *func_020caed0(s32 n);
 extern u8 *func_020bd270(void);
 extern D *func_020cb2cc(u32 id);
 extern s32 func_0210ac3c(void);
-extern float func_020195a4(u32 v);
-extern u32 func_0201951c(float v);
+extern float _ffltu(u32 v);
+extern u32 _ffixu(float v);
 u32 func_020f4f40(u32 id, s32 flag)
 {
     C *c;
@@ -35,9 +35,9 @@ u32 func_020f4f40(u32 id, s32 flag)
         }
         if (func_0210ac3c() != 0) f *= 0.5f;
         if (f != 1.0f) {
-            x = func_020195a4(v);
+            x = _ffltu(v);
             x *= f;
-            v = func_0201951c(x);
+            v = _ffixu(x);
             if (v == 0) v = 1;
         }
     }

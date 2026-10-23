@@ -1,0 +1,53 @@
+#include "types.h"
+typedef struct { u8 pad[0x85]; u8 b85; u16 h86[3]; } O;
+extern const u16 data_0211b650[];
+extern const u16 data_0211b658[];
+extern u32 func_020d3a5c(void);
+extern u32 func_020f6458(void);
+extern u32 func_020d0c50(u32 a);
+extern void func_020d0c78(u32 a, u8 b);
+extern u32 func_0201eb88(u32 a);
+extern u16 *func_020cb930(u32 a);
+extern void func_020f1358(u32 a, u32 b);
+void func_020fecf0(O *o)
+{
+    u32 i = 0;
+    u32 n;
+    u32 id;
+    u32 v;
+    u16 *p;
+    u32 w;
+    u16 x;
+    goto c1;
+b1:
+    if (func_020d3a5c() <= data_0211b650[i]) goto e1;
+    i++;
+c1:
+    if (i < 4) goto b1;
+e1:
+    n = ((i + 1) * 10) & 0xff;
+    w = func_020f6458();
+    o->b85 = w;
+    if ((w & 0xff) > 3) o->b85 = 3;
+    i = 0;
+    goto c2;
+b2:
+    id = data_0211b658[i];
+    v = func_020d0c50(id);
+    if ((s32)v >= (s32)n) {
+        v = (func_0201eb88(0) >> 16) % n;
+    } else {
+        func_020d0c78(id, v + 1);
+    }
+    p = func_020cb930(v);
+    switch (i) {
+    case 0: x = p[0]; break;
+    case 1: x = p[1]; break;
+    default: x = p[2]; break;
+    }
+    o->h86[i] = x;
+    func_020f1358(id, 1);
+    i++;
+c2:
+    if ((s32)i < (s32)o->b85) goto b2;
+}

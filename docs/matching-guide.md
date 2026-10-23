@@ -890,3 +890,11 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Shift-only bitfield tests (`lsl N; lsr M`) are `u8 lo:4; u8 f:3` structs.
   Assigning a loop base pointer inside the loop body (after the label)
   matched where assigning it before the loop did not.
+- Soft-float unsigned conversions are now named: `_ffltu` (u32 to float,
+  0x020195a4) and `_ffixu` (float to u32, 0x0201951c); plain C casts work.
+- Loop-init order diffs (`mov rI,#0` after `add rP,sp,#4`): assign the loop
+  base pointer inside the loop body after the label, or permute the init
+  statements under `opt_propagation off`.
+- A shared `bl; pop` tail in the ROM: hold the differing argument in a
+  local and make one call after the if/else.
+- `match.py add` takes one function name per call.

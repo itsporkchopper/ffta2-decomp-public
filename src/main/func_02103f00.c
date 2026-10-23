@@ -1,0 +1,67 @@
+#include "types.h"
+typedef struct { u8 a, b; } Pr;
+typedef struct { Pr p[10]; } Tab;
+typedef struct { u32 pad0; u16 *f4; u8 pad8[0x2a]; u8 b32; u8 b33; u32 f34; } G;
+typedef struct { u32 pos; s8 dir; } A;
+typedef struct { u32 pad[3]; u8 *f0c; } H;
+extern G data_02132208;
+extern A data_0211e770;
+extern H *data_02132280;
+extern const Tab data_0211b710;
+extern s32 func_020978fc(void);
+extern s32 func_020d3a5c(void);
+extern void func_020835a4(s32 a, s32 b, void *c, s32 d);
+extern s32 func_02086dfc(s32 a);
+extern void func_02102a88(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
+extern void func_02004b68(u32 a, s32 b, s32 c, s32 d, s32 e);
+void func_02103f00(void)
+{
+    s32 m = func_020978fc();
+    u16 *p;
+    u32 pos;
+    u32 idx;
+    u32 c;
+    u32 b33;
+    Tab t;
+    if ((m & 1) == 0 && m != 4) return;
+    if (m == 4 && func_020d3a5c() != 0x6e) return;
+    p = data_02132208.f4;
+    if (p == 0) return;
+    pos = data_0211e770.pos + data_0211e770.dir;
+    data_0211e770.pos = pos;
+    if (m == 3) {
+        if (pos == 0x20) {
+            data_0211e770.dir = -1;
+            data_0211e770.pos = 0x1b;
+        } else if (pos == 0) {
+            data_0211e770.dir = 1;
+            data_0211e770.pos = pos + 1;
+        }
+        idx = (data_0211e770.pos >> 2) << 4;
+    } else {
+        c = data_02132208.b32;
+        if (c < 3) {
+            if (pos == 0x18) {
+                data_0211e770.dir = -1;
+                data_0211e770.pos = 0x14;
+            } else if (pos == 0) {
+                data_0211e770.dir = 1;
+                data_0211e770.pos = 2;
+                data_02132208.b32 = c + 1;
+            }
+        } else if (pos == 0x30) {
+            data_0211e770.pos = pos - 1;
+        }
+        idx = (data_0211e770.pos / 3) << 4;
+    }
+    func_020835a4(0x1f, 0x1e0, p + idx, 0x20);
+    if (data_02132208.f34++ <= 0x14) return;
+    if (func_02086dfc(2) == 0) return;
+    b33 = data_02132208.b33;
+    if (b33 >= 0x6e) return;
+    if (m == 3) return;
+    t = data_0211b710;
+    func_02102a88(-1, data_02132280->f0c + (b33 / 2 + 5) * 8, m > 0x14 ? 0xc8 : 0x58, ((u8 *)&t)[(m - 1) / 2], 0, 1, -1, 1);
+    data_02132208.b33++;
+    func_02004b68(0x4001050, 0, 0x1f, 6, 8);
+}

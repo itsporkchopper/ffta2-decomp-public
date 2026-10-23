@@ -1,0 +1,19 @@
+#include "types.h"
+typedef struct { u32 f0; u8 *f4; u32 f8, fc, f10; u8 *f14; s32 f18; u32 f1c, f20; } O;
+extern void func_02007b7c(u8 *a, u32 b);
+extern void func_0200542c(u8 *a, s32 b, u32 c);
+extern void func_0208610c(u8 *a);
+void func_02101d4c(O *o)
+{
+    if (o->f18 != -1) {
+        return;
+    }
+    o->f18 = 0;
+    func_02007b7c(o->f14, o->f10);
+    func_0200542c(o->f14, o->f18, o->f10);
+    if (o->f20 & 1) {
+        return;
+    }
+    func_0208610c(o->f14);
+    o->f14 = 0;
+}

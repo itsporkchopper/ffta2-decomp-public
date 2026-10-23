@@ -18,22 +18,22 @@ void func_020f6824(O *o, s32 idx)
 {
     s32 i;
     E *e;
-    Q *sq;
+    Q *s;
     Q *d;
     if (o->state != 0) return;
     e = &data_0211b248[idx];
     o->f84 = idx;
     o->f89 = e->b0;
-    sq = e->q;
     i = 0;
-    d = o->q;
     goto cond;
 body:
-    d[i].a = sq[i].a;
-    d[i].b = sq[i].b;
-    d[i].c = sq[i].c;
-    d[i].d = sq[i].d;
+    s = &e->q[i];
+    d = &o->q[i];
+    d->a = s->a;
     i++;
+    d->b = s->b;
+    d->c = s->c;
+    d->d = s->d;
 cond:
     if (i < o->f89) goto body;
     o->f85 = 0;

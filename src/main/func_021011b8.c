@@ -1,0 +1,32 @@
+#include "types.h"
+
+typedef struct {
+    u32 pad[3];
+    void (*cb)(s32);
+} Cb;
+
+extern s32 data_0213210c;
+extern s32 data_02132108;
+extern s32 data_02132104;
+extern void func_02101108(Cb *);
+extern void func_02100fa0(void);
+extern s32 func_0201f53c(void);
+extern s32 func_02100f10(s32);
+extern void func_021010a0(void);
+
+void func_021011b8(Cb *p)
+{
+    data_0213210c = 0;
+    data_02132108 = 0;
+    data_02132104 = 0;
+    func_02101108(p);
+    func_02100fa0();
+    for (;;) {
+        if (data_02132104 != 0) {
+            if (data_0213210c == func_02100f10(func_0201f53c())) {
+                func_021010a0();
+            }
+        }
+        p->cb(1);
+    }
+}
