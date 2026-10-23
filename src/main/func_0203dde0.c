@@ -26,7 +26,7 @@ typedef struct {
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 
-#pragma opt_loop_invariants off
+
 u32 func_0203dde0(G *g, E *e, u32 x, u16 a, u16 b, u32 c, u32 d)
 {
     u32 all;
@@ -128,9 +128,9 @@ l1:
         s->b[0x5a] = 0xff;
         *(u16 *)(s->b + 0x58) = 0xffff;
         s->b[0x5b] = all;
-        s->b[0x60] = all;
         *(u16 *)(s->b + 0x5c) = a;
         *(u16 *)(s->b + 0x5e) = b;
+        s->b[0x60] = all;
         *(u16 *)(s->b + 0x62) = all;
         *(u16 *)(s->b + 0x64) = all;
         all = x + 1;

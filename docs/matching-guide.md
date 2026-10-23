@@ -576,3 +576,10 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   params matched a 3-store GX group.
 - Open: a pool-loaded constant with no relocation (`ldr r0,=0xd`) where
   mwcc emits `mov r0,#13` (func_020574dc); needs an absolute symbol.
+- An unprototyped `extern void f();` lets a call leave a leftover r1/r2
+  argument untouched. `buf[n++] = v` with `u8 n` matched a compaction loop.
+- `d * 2` instead of `d << 1` removed a hoisted ldrb; `w / 2` on a u16 gives
+  lsr. Range test on one index:
+  `if (i != 3 && i != 4 && i != 5) goto go; return; go:`.
+- Spill slot order: use a separate variable set per block and order their
+  declarations.

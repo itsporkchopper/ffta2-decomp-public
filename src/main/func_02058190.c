@@ -7,15 +7,25 @@ typedef struct { u8 pad[0x2000]; u8 pad2[0x5a0]; S *f5a0; } W;
 
 extern N *func_02058160(N *, u32);
 
-u32 func_02058190(W *w, u32 v)
+I *func_02058190(W *w, u32 v)
 {
-    S *s = w->f5a0;
+    I *i;
     N *n;
-    for (; s != 0; s = s->next) {
-        n = func_02058160(s->f78, v);
-        if (n != 0 && (n->p10->f144 & 0x100000)) return n;
-        n = func_02058160(s->f7c, v);
-        if (n != 0 && (n->p10->f144 & 0x100000)) return n;
+    S *s = w->f5a0;
+    goto cond;
+body:
+    n = func_02058160(s->f78, v);
+    if (n != 0) {
+        i = n->p10;
+        if (i->f144 & 0x100000) return i;
     }
+    n = func_02058160(s->f7c, v);
+    if (n != 0) {
+        i = n->p10;
+        if (i->f144 & 0x100000) return i;
+    }
+    s = s->next;
+cond:
+    if (s != 0) goto body;
     return 0;
 }

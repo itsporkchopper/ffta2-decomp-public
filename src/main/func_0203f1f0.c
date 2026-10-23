@@ -1,48 +1,63 @@
 #include "types.h"
 
 typedef struct {
-    u8 pad[0x10];
-    s32 f10[8];
-    u8 pad2[0x140 - 0x30];
-    s16 f140;
-    u8 pad3;
-    u8 f143;
-    u32 f144;
-} E;
+    u8 b[0x44];
+} Slot;
+
+typedef struct {
+    u8 pad[0x40];
+    s16 f40;
+} T;
+
+typedef struct {
+    u8 pad[0x143];
+    u8 f43;
+    u32 f44;
+} T2;
 
 #pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
+
 void func_0203f1f0(u8 *e, u32 v)
 {
-    u32 i = 0;
-    u8 w = v & 1;
-    s32 *row = (s32 *)(e + w * 16);
     s32 s;
-    u8 *p;
-    u8 *q = e + 0x66;
+    s16 *cnt;
     s32 off;
-    ((E *)e)->f140 = 0;
+    u8 *q;
+    s32 *row;
+    u32 i;
+    Slot *p;
+    u32 z;
+    u8 w;
+    i = 0;
+    q = e + 0x66;
+    w = v & 1;
+    row = (s32 *)(e + w * 16);
+    cnt = (s16 *)(e + 0x140);
+    z = 0;
+    ((T *)(e + 0x100))->f40 = 0;
     goto c;
 b:
     s = row[4 + i];
     if (s != -1) {
         if (s != 0) {
-            *(s32 *)(e + ((E *)e)->f140 * 0x44 + 0x30) = s;
+            *(s32 *)(e + ((T *)(e + 0x100))->f40 * 0x44 + 0x30) = s;
         }
         off = i * 0x44;
-        p = e + off;
-        p[0x60] = 0;
-        p[0x61] = 0;
-        *(u16 *)(p + 0x62) = 0;
+        p = (Slot *)(e + off);
+        p->b[0x60] = z;
+        p->b[0x61] = z;
+        *(u16 *)(p->b + 0x62) = z;
         *(u16 *)(q + off) &= ~8;
-        *(u16 *)(p + 0x64) = 0;
-        p[0x5a] = 0xff;
-        *(u16 *)(p + 0x58) = 0xffff;
-        ((E *)e)->f140 = ((E *)e)->f140 + 1;
+        *(u16 *)(p->b + 0x64) = z;
+        p->b[0x5a] = 0xff;
+        *(u16 *)(p->b + 0x58) = 0xffff;
+        *cnt = *cnt + 1;
     }
     i++;
 c:
     if (i < 4) goto b;
-    if (((E *)e)->f143 == v) return;
-    ((E *)e)->f144 &= 0xffffae7f;
-    ((E *)e)->f143 = v;
+    if (((T2 *)e)->f43 == v) return;
+    ((T2 *)e)->f44 &= 0xffffae7f;
+    ((T2 *)e)->f43 = v;
 }
