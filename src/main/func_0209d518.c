@@ -9,7 +9,7 @@ s32 func_0209d518(u32 *o, u8 *p)
     s32 f;
     f = p[3] != 0;
     if (p[2] == 0xff) {
-        r4 = func_020944dc(f);
+        func_020944dc(f);
     } else {
         r4 = func_02094494(func_02094160(p[2]), f);
         if (r4 == 0) return 0x10;

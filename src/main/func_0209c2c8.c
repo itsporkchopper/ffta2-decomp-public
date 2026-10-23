@@ -1,0 +1,76 @@
+#include "types.h"
+typedef struct { u8 pad[8]; u32 f8; } E;
+typedef struct { u8 pad[4]; s16 h4; s16 h6; u16 h8; u16 ha; } P;
+typedef struct { u16 h[7]; } Tab;
+typedef struct { s32 k; u8 *p; u32 f8; } M;
+extern const u8 data_0211a31c[];
+extern const u8 data_0211a32a[];
+extern P *func_020b1084(void *a, u32 b, s32 c, void *d);
+extern void func_02009594(void *p, s32 v, s32 n);
+extern u32 func_02093c0c(void);
+extern u32 func_02093c1c(void);
+extern void func_02085078(u32 a, u32 b, u32 c, void *d);
+extern E *func_020b1888(void *a, u32 b);
+extern void func_020b02dc(E *e, u32 a, u32 b);
+extern u32 func_0204b328(u32 a);
+extern void func_020b2574(void *o, const u8 *p);
+extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
+extern void func_020b25c8(void *o);
+extern s32 func_020b27f8(void *o, s32 a);
+#pragma opt_lifetimes off
+s32 func_0209c2c8(u8 *o, M *m)
+{
+    u32 buf[4];
+    Tab tab;
+    s32 i;
+    u32 r7, r8;
+    P *p;
+    if (m->k == 1) {
+        u32 x = *(u32 *)(m->p + 0x10);
+        if (o == 0) p = 0;
+        else p = func_020b1084(o + 0x24, x, 0, o);
+        tab = *(Tab *)data_0211a31c;
+        func_02009594(buf, 0, 0x10);
+        {
+            u32 a = func_02093c0c();
+            func_02085078(a, func_02093c1c(), m->f8, buf);
+        }
+        r7 = buf[1];
+        r8 = buf[2];
+        func_020b02dc(func_020b1888(o + 0x24, 0), r7, r8);
+        i = 0;
+        goto c1;
+    b1:
+        {
+            E *e = func_020b1888(o + 0x24, tab.h[i]);
+            e->f8 &= ~0x400000;
+            func_020b02dc(e, 0, 0);
+            i++;
+        }
+    c1:
+        if (i < 7) goto b1;
+        if (r7 != 0) {
+            i = 0;
+            goto c2;
+        b2:
+            {
+                E *e;
+                r7 = func_0204b328(r7);
+                e = func_020b1888(o + 0x24, tab.h[i]);
+                if (r7 == 0) goto done;
+                e->f8 |= 0x400000;
+                func_020b02dc(e, r7, r8);
+                i++;
+            }
+        c2:
+            if (i < 7) goto b2;
+        }
+    done:
+        func_020b2574(o, data_0211a32a);
+        func_020b278c(o, p->h4, p->h6, p->h8, p->ha);
+        func_020b25c8(o);
+    } else {
+        return func_020b27f8(o, 0);
+    }
+    return 0;
+}

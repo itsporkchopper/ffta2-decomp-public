@@ -1,0 +1,86 @@
+#include "types.h"
+typedef struct S {
+    u8 pad0[0x10];
+    s32 f10;
+    u8 *f14;
+    s32 flag : 1;
+} S;
+extern s32 func_0209c8e8(u8 *cmd, void *fn);
+extern void func_0209d284(void);
+extern u8 *func_0201f134(s32 a, s32 b, s32 c, s32 d);
+extern void func_02009650(u8 *cmd, u8 *p, s32 v);
+extern void func_020919dc(u8 *a, u8 *b);
+extern void func_020a06e4(s32 a, s32 b);
+extern void func_02091a18(s16 *a, s16 *b);
+extern void func_0208fa4c(s32 a, s32 b);
+extern void func_02093b84(s32 a);
+extern void func_02089558(void);
+extern void func_02093e0c(void);
+extern void func_02089518(void);
+extern void func_02093bdc(void);
+extern void func_02093acc(s32 a);
+extern u32 *func_020bca7c(void);
+extern void func_020bce78(void);
+extern void func_0206f000(void);
+extern void func_0201f188(u8 *p);
+extern void func_020d3b0c(void);
+extern s32 func_02091914(void);
+extern void func_020d3a80(s32 a);
+extern u32 *func_02093bec(void);
+extern s32 func_020d3aec(void);
+extern s32 func_020918f4(void);
+extern void func_0209194c(s32 a);
+extern void func_020894f8(s32 a);
+extern void func_020a0670(s32 a);
+s32 func_0209f178(S *self, u8 *cmd) {
+    switch (cmd[2]) {
+    case 0: {
+        u8 b[2];
+        s16 c[2];
+        s32 r = func_0209c8e8(cmd, (void *)func_0209d284);
+        s32 fl = r >= 0;
+        self->f14 = func_0201f134(2, r >= 0 ? r : -r, 2, fl);
+        func_02009650(cmd, self->f14, r);
+        self->f10 = 0;
+        self->flag = 1;
+        func_020919dc(&b[1], &b[0]);
+        func_020a06e4(b[1], b[0]);
+        func_02091a18(&c[1], &c[0]);
+        func_0208fa4c(c[1], c[0]);
+        func_02093b84(0);
+        func_02089558();
+        func_02093e0c();
+        func_02089518();
+        func_02093bdc();
+        func_02093acc(0);
+        break;
+    }
+    case 1: {
+        u32 *p = func_020bca7c();
+        *p &= ~0x200;
+        func_020bce78();
+        func_0206f000();
+        break;
+    }
+    case 2: {
+        u32 *t;
+        u32 *p;
+        if (self->flag) {
+            func_0201f188(self->f14);
+            self->flag = 0;
+        }
+        func_020d3b0c();
+        func_020d3a80((s16)func_02091914());
+        t = func_02093bec();
+        self->f14 = (u8 *)t + t[func_020d3aec()];
+        self->f10 = func_020918f4();
+        p = func_020bca7c();
+        *p &= ~0x200;
+        func_0209194c(1);
+        func_020894f8(2);
+        func_020a0670(0);
+        return 0x23;
+    }
+    }
+    return 0x10;
+}

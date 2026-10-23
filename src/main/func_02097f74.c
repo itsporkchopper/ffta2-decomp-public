@@ -1,0 +1,27 @@
+#include "types.h"
+
+extern u32 func_020b4e18(void *, s32);
+extern u32 func_020b5278(void *, s32);
+
+static inline BOOL z6(void *o) { return func_020b4e18(o, 6) == 0; }
+static inline BOOL t20(void *o) { return (func_020b4e18(o, 8) & 0x20) != 0; }
+static inline BOOL t1000(void *o) { return (func_020b4e18(o, 8) & 0x1000) != 0; }
+
+void func_02097f74(void *a, u8 *p1, u8 *p2)
+{
+    s32 fl;
+    void *o;
+    if (z6(a)) return;
+    fl = 0;
+    if (t20(a)) {
+        if (t1000(a)) fl = 1;
+    }
+    if (fl == 0) return;
+    o = (void *)func_020b4e18(a, 1);
+    if (o == 0) return;
+    if (p1 != 0) {
+        *p1 = func_020b5278(o, 0x36);
+    }
+    if (p2 == 0) return;
+    *p2 = func_020b5278(o, 0x37);
+}

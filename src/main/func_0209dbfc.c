@@ -1,0 +1,19 @@
+#include "types.h"
+extern s32 func_02091608();
+extern void func_02026024(void);
+extern void func_02091624(u32 a);
+extern void func_02091658(void);
+extern s32 func_0208890c(void);
+extern void func_020887f8(void);
+extern void func_020888c0(void);
+s32 func_0209dbfc(u8 *self) {
+    if (func_02091608() == 0) return 0x10;
+    func_02026024();
+    func_02091608(0);
+    func_02091624(0);
+    func_02091658();
+    if (func_0208890c() == 0) return 0x10;
+    func_020887f8();
+    *(void **)(self + 0x1c) = (void *)func_020888c0;
+    return 0x15;
+}

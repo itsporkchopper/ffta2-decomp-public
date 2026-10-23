@@ -12,12 +12,17 @@ extern void func_0208947c(u32 a, u32 b, u32 c, u32 d);
 extern void func_020894b8(s32 a);
 s32 func_0209c930(void *self, u32 c)
 {
-    u8 *p = (u8 *)c;
-    T *t = func_020bcb88();
-    u32 id = (u16)(p[2] | (p[3] << 8));
-    u32 hi = (p[5] >> 4) & 1;
-    u32 lo = p[5] & 0xf;
+    T *t;
+    u8 *p;
+    u32 id;
+    u32 lo;
+    u32 hi;
     u32 w;
+    t = func_020bcb88();
+    p = (u8 *)c;
+    id = (u16)(p[2] | (p[3] << 8));
+    hi = (p[5] >> 4) & 1;
+    lo = p[5] & 0xf;
     c = p[4];
     w = func_020d0c50(0x16);
     if (func_020bca7c()->f == 0) func_020bcf10();

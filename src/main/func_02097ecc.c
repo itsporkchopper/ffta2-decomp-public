@@ -1,0 +1,27 @@
+#include "types.h"
+
+typedef struct { u8 pad[4]; u16 h4; u8 pad2[7]; u8 bd; u8 be; } T;
+extern u32 func_020b4e18(void *, s32);
+extern void func_02097bf0(void *);
+
+static inline BOOL z6(void *o) { return func_020b4e18(o, 6) == 0; }
+static inline BOOL t20(void *o) { return (func_020b4e18(o, 8) & 0x20) != 0; }
+static inline BOOL t1000(void *o) { return (func_020b4e18(o, 8) & 0x1000) != 0; }
+
+void func_02097ecc(void *a, u32 b, u32 c, u32 d)
+{
+    s32 fl;
+    T *t;
+    if (z6(a)) return;
+    fl = 0;
+    if (t20(a)) {
+        if (t1000(a)) fl = 1;
+    }
+    if (fl == 0) return;
+    t = (T *)func_020b4e18(a, 1);
+    if (t == 0) return;
+    t->bd = b;
+    t->be = c;
+    t->h4 = d;
+    func_02097bf0(a);
+}

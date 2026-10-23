@@ -1,0 +1,59 @@
+#include "types.h"
+typedef struct { u8 pad[8]; u32 f8; u8 b0c; u8 st; u8 pad2[2]; u32 f10; u16 h14; u8 b16; u8 b17; } O;
+typedef struct { u8 pad[8]; O *o; } R;
+extern struct { u32 f0, f4, f8; R *fc; u32 f10, f14; } data_0212eff8;
+extern R *func_02099128(s32 a, void *b, s32 c, s32 d);
+extern void func_0209bcb4(void);
+extern u32 func_020b4e18(u32 o, u32 m);
+extern s32 func_020b6140(u32 o, u32 k);
+extern s32 func_0206deac(u32 o);
+extern u32 func_020a48b0(u32 o);
+extern void func_02099e50(u32 a, u32 b);
+extern u32 func_0201eb88(s32 a);
+static inline BOOL zero6(u32 o) {
+    return func_020b4e18(o, 6) == 0;
+}
+static inline BOOL nz4(u32 o) {
+    return func_020b4e18(o, 4) != 0;
+}
+void func_0209bacc(u32 arg)
+{
+    R *r;
+    O *o;
+    u8 fl;
+    u32 a;
+    u32 f;
+    u32 q;
+    if (data_0212eff8.fc != 0) return;
+    r = func_02099128(0x18, func_0209bcb4, 0x84, 0);
+    data_0212eff8.fc = r;
+    o = r->o;
+    o->st = 0;
+    o->f8 = arg;
+    o->f10 = 0x28;
+    o->b17 = 1;
+    o->b16 = 1;
+    fl = (func_020b4e18(arg, 8) & 1) != 0;
+    if (!zero6(arg)) {
+        switch (func_0206deac(arg)) {
+        case 0: o->b16 = 1; break;
+        case 2: o->b16 = 0; break;
+        case 3: o->b16 = 2; break;
+        case 1: o->b16 = 3; break;
+        default: o->b16 = 1; break;
+        }
+    }
+    if (o->b17 != 0) {
+        if (func_020b6140(arg, fl ? 0x50 : 0x4f) == 0) o->b17 = 0;
+    }
+    if (o->b17 != 0) {
+        f = (o->b16 & 1) != 0; q = func_020a48b0(arg); func_02099e50(q, f);
+    }
+    o->h14 = 0x9c40;
+    a = func_020b6140(arg, 0xb5) & 0xff;
+    if (!nz4(arg)) {
+        u32 x = func_0201eb88(0);
+        a = (a + (u8)(x % 3)) & 0xff;
+    }
+    o->h14 = o->h14 + a;
+}

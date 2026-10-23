@@ -1,0 +1,11 @@
+#include "types.h"
+extern u32 func_020d0bf8(u32 a);
+s32 func_0209dfb0(u8 *self, u8 *p) {
+    u32 v = (u16)(p[2] | (p[3] << 8));
+    s32 flag = ((s32)v >> 15) & 1;
+    flag = flag != 0;
+    if (flag == func_020d0bf8((u16)(v & 0x7fff))) {
+        *(s32 *)(self + 0x10) += (s16)(p[4] | (p[5] << 8));
+    }
+    return 0x10;
+}

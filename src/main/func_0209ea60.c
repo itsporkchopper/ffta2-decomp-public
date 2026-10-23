@@ -1,0 +1,43 @@
+#include "types.h"
+extern s32 func_0209163c(void);
+extern s32 func_02091608(void);
+extern void func_02009594(void *p, u32 v, u32 n);
+extern s32 func_020916a8(u32 i);
+extern s32 func_02094160(u32 a);
+extern s32 func_020b4e18(s32 o, s32 m);
+extern void func_02025cbc(void *p);
+extern void func_02091624(u32 a);
+extern void func_02091658(void);
+s32 func_0209ea60(void *s, u8 *a) {
+    u8 buf[0x12];
+    s32 n = func_0209163c();
+    u32 i, j;
+    s32 k;
+    if (func_02091608() == 0) return 0x10;
+    func_02009594(buf, 0, 0x12);
+    buf[0] = a[3];
+    buf[2] = 1;
+    buf[3] = 1;
+    buf[4] = a[2];
+    if (buf[0] == 1) {
+        i = 0;
+        buf[5] = n - 1;
+        buf[1] = func_020b4e18(func_02094160(func_020916a8(0)), 2);
+        i = (i + 1) & 0xff;
+        k = 0;
+        goto cond;
+    body:
+        buf[6 + k] = func_020b4e18(func_02094160(func_020916a8(i)), 2);
+        i = (i + 1) & 0xff;
+        k++;
+    cond:
+        if (k < buf[5]) goto body;
+    } else {
+        buf[5] = func_020916a8(0);
+        buf[6] = func_020916a8(1);
+    }
+    func_02025cbc(buf);
+    func_02091624(0);
+    func_02091658();
+    return 0x10;
+}

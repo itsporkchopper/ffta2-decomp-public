@@ -1,0 +1,60 @@
+#include "types.h"
+
+extern u32 func_020b4e18(void *, s32);
+extern void func_0206e018(void *, u8 *, u8 *);
+extern void *func_020ba268(u32, u32);
+extern s32 func_020455fc(void *, s32, s32, s32, s32, s32, s32);
+
+static inline BOOL z6(void *o) { return func_020b4e18(o, 6) == 0; }
+static inline BOOL t20(void *o) { return (func_020b4e18(o, 8) & 0x20) != 0; }
+static inline BOOL t1000(void *o) { return (func_020b4e18(o, 8) & 0x1000) != 0; }
+
+void *func_02098118(void *a)
+{
+    u8 pr[2];
+    void *t;
+    s32 fl;
+    if (z6(a)) return 0;
+    func_0206e018(a, &pr[1], &pr[0]);
+    t = func_020ba268((u8)(pr[1] - 1), pr[0]);
+    if (!z6(a)) {
+        fl = 0;
+        if (t20(t)) {
+            if (t1000(t)) fl = 1;
+        }
+        if (fl != 0) {
+            if (func_020455fc(a, 0, 0x31f, pr[1], pr[0], (s8)(u8)(pr[1] - 1), (s8)pr[0]) != 0) return t;
+        }
+    }
+    t = func_020ba268((u8)(pr[1] + 1), pr[0]);
+    if (!z6(a)) {
+        fl = 0;
+        if (t20(t)) {
+            if (t1000(t)) fl = 1;
+        }
+        if (fl != 0) {
+            if (func_020455fc(a, 0, 0x31f, pr[1], pr[0], (s8)(u8)(pr[1] + 1), (s8)pr[0]) != 0) return t;
+        }
+    }
+    t = func_020ba268(pr[1], (u8)(pr[0] - 1));
+    if (!z6(a)) {
+        fl = 0;
+        if (t20(t)) {
+            if (t1000(t)) fl = 1;
+        }
+        if (fl != 0) {
+            if (func_020455fc(a, 0, 0x31f, pr[1], pr[0], (s8)pr[1], (s8)(u8)(pr[0] - 1)) != 0) return t;
+        }
+    }
+    t = func_020ba268(pr[1], (u8)(pr[0] + 1));
+    if (!z6(a)) {
+        fl = 0;
+        if (t20(t)) {
+            if (t1000(t)) fl = 1;
+        }
+        if (fl != 0) {
+            if (func_020455fc(a, 0, 0x31f, pr[1], pr[0], (s8)pr[1], (s8)(u8)(pr[0] + 1)) != 0) return t;
+        }
+    }
+    return 0;
+}

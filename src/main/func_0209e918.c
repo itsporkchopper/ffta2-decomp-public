@@ -1,0 +1,12 @@
+#include "types.h"
+extern s32 func_02094160(u32 a);
+extern s32 func_020b4e18(s32 o, s32 m);
+typedef struct { u8 p[0xa]; u16 h; } T;
+static inline BOOL z(s32 o) { return func_020b4e18(o, 6) == 0; }
+s32 func_0209e918(void *s, u8 *a) {
+    T *t = (T *)func_02094160(a[2]);
+    if (!z((s32)t)) {
+        t->h = t->h | (u16)(a[3] | (a[4] << 8));
+    }
+    return 0x10;
+}

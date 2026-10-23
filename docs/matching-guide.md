@@ -734,3 +734,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `cmp 0; beq; cmp 0xe; beq; ret` where if/else does not.
 - A big goto loop indexing a data table: `#pragma opt_strength_reduction
   off` (stops the table address being hoisted and spilled).
+- ROM bugs are reproduced literally (func_02094ca0 writes through the loop
+  pointer, not the returned object); do not "fix" the source.
+- A result that must stay in the callee-saved web: `opt_lifetimes off`
+  with `r = 2; ...; return r;` in every branch.
