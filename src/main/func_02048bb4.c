@@ -1,0 +1,13 @@
+#include "types.h"
+typedef struct { u16 a; } S;
+extern S *func_020cb3bc(void);
+BOOL func_02048bb4(void)
+{
+    switch (func_020cb3bc()->a) {
+    case 0xf: case 0x10: case 0x11: case 0x13: case 0x14: case 0x18:
+        return 1;
+    case 0x12: case 0x15: case 0x16: case 0x17:
+    default:
+        return 0;
+    }
+}

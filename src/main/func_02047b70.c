@@ -7,7 +7,6 @@ extern u32 func_0201eb88(s32 a);
 void func_02047b70(s32 kind, s32 dir, s32 x, s32 y, s8 *dx, s8 *dy)
 {
     s32 a, b, c, d1, d2;
-    s32 m = -1;
     switch (kind) {
     case 0:
     case 3:
@@ -49,8 +48,7 @@ void func_02047b70(s32 kind, s32 dir, s32 x, s32 y, s8 *dx, s8 *dy)
     a = func_0209235c(x * 32 + 16, y * 32 + 16);
     b = func_0209235c((x + *dx) * 32 + 16, (y + *dy) * 32 + 16);
     if (b <= 0) {
-        *dx = *dx * m;
-        *dy = *dy * m;
+        { s32 m1 = -1; s32 t = *dx; *dx = t * m1; t = *dy; *dy = t * m1; }
         return;
     }
     d1 = b - a;
@@ -66,19 +64,16 @@ void func_02047b70(s32 kind, s32 dir, s32 x, s32 y, s8 *dx, s8 *dy)
             return;
         }
         if (p > q) {
-            *dx = *dx * m;
-            *dy = *dy * m;
+            { s32 m1 = -1; s32 t = *dx; *dx = t * m1; t = *dy; *dy = t * m1; }
             return;
         }
         if (func_0201eb88(0) % 100 < 50) {
-            *dx = *dx * m;
-            *dy = *dy * m;
+            { s32 m1 = -1; s32 t = *dx; *dx = t * m1; t = *dy; *dy = t * m1; }
         }
     } else {
         if (d1 > d2) {
             return;
         }
-        *dx = *dx * m;
-        *dy = *dy * m;
+        { s32 m1 = -1; s32 t = *dx; *dx = t * m1; t = *dy; *dy = t * m1; }
     }
 }

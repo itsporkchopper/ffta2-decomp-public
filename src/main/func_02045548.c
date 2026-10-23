@@ -1,0 +1,11 @@
+#include "types.h"
+typedef struct { u8 p0[0xb]; u8 b; } S;
+extern S *func_020cb068(void);
+BOOL func_02045548(void) {
+    switch (func_020cb068()->b) {
+    case 4:
+        return 1;
+    default:
+        return 0;
+    }
+}

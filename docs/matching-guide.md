@@ -531,3 +531,5 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Float `v *= 10.0f` puts the variable in r0 for `_fmul`; `v = c * v` puts
   the constant there. `#pragma opt_common_subs off` removes hoisted
   sign-extensions that turn `smull` into `umull` + `mla`.
+- Write `abs` as the inline ternary in the call argument
+  (`f(n >= 0 ? n : -n)`); a `static inline` abs helper broke a match.

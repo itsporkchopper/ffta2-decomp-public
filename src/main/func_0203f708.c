@@ -45,8 +45,7 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
     s16 xb, yb;
     Rec *rec;
     Ent *en;
-    s32 sx, sy, tx, ty;
-    s32 m1;
+    s32 sx, sy, tx, ty, z0;
     if (x->f36 & 4) return p2;
     if (x->f4 == 0 || x->f8 == 0) return p2;
     if (x->f0 == 0) return p2;
@@ -75,20 +74,20 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
         s.col[1] = f44;
         s.col[0] = f44;
     }
-    m1 = -1;
     sx = ((s16 *)x->f8)[5];
     sy = ((s16 *)x->f8)[6];
-    if (flags & 2) sx = sx * m1;
-    if (flags & 4) sy = sy * m1;
-    if (flags & 0x200000) sx = sx * m1;
-    if (flags & 0x400000) sy = sy * m1;
+    if (flags & 2) { s32 m1 = -1; sx = sx * m1; }
+    if (flags & 4) { s32 m1 = -1; sy = sy * m1; }
+    if (flags & 0x200000) { s32 m1 = -1; sx = sx * m1; }
+    if (flags & 0x400000) { s32 m1 = -1; sy = sy * m1; }
     if (flags & 0x800000) {
         s32 tmp = sx;
         sx = sy;
         sy = tmp;
     }
     gx = (vu32 *)0x4000444;
-    gx[0] = 0;
+    z0 = 0;
+    gx[0] = z0;
     gx[11] = v->x + sx;
     gx[11] = v->y + 8 + sy;
     gx[11] = lr << 7;
@@ -96,11 +95,12 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
     ty = f34;
     ang = f3c;
     if (flags & 2) {
-        tx = tx * -1;
+        tx = tx * (z0 - 1);
         ang = (u16)(0x10000 - ang);
     }
     if (flags & 4) {
-        ty = ty * -1;
+        s32 m2 = -1;
+        ty = ty * m2;
         ang = (u16)(0x10000 - ang);
     }
     i = (ang >> 4) * 2;
@@ -108,11 +108,13 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
     *(vu32 *)0x4000470 = ty;
     *(vu32 *)0x4000470 = 0;
     func_020052ec(data_02114774[i], data_02114774[i + 1], 0);
-    *(vu32 *)0x400046c = f38;
-    *(vu32 *)0x400046c = f39;
-    *(vu32 *)0x400046c = ip;
-    *(vu32 *)0x4000470 = 0;
-    gx[0] = 0;
+    gx = (vu32 *)0x400046c;
+    gx[0] = f38;
+    gx[0] = f39;
+    gx[0] = ip;
+    gx[1] = -tx;
+    gx[1] = -ty;
+    gx[1] = 0;
     {
         Rec *rc = x->f4;
         s32 cnt;
