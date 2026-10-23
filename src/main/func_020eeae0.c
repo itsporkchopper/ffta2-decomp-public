@@ -10,6 +10,8 @@ extern u8 *func_02041624(u32, u32);
 extern T *func_020e8d64(S *, u32);
 extern void func_020ee96c();
 extern void func_020ee974();
+typedef struct { u16 a, b; } Pt;
+typedef struct { u16 a, b, c; } Pt3;
 BOOL func_020eeae0(G *g, u32 v, u16 *p, u32 c)
 {
     s16 off[3];
@@ -17,8 +19,8 @@ BOOL func_020eeae0(G *g, u32 v, u16 *p, u32 c)
     u32 t;
     E *e;
     if (v < 13) {
-        t = (v == 2) ? 7 : 4;
         id = v + 71;
+        if (v == 2) t = 7; else t = 4;
     } else {
         id = v - 13;
         switch (id) {
@@ -37,8 +39,7 @@ BOOL func_020eeae0(G *g, u32 v, u16 *p, u32 c)
     e = func_020ee7b8(g, v, 0, t, 6);
     if (e == 0) return 0;
     e->f30 = c;
-    e->f20 = p[0];
-    e->f22 = p[1];
+    *(Pt *)&e->f20 = *(Pt *)p;
     e->f24 = p[2];
     e->f20 = e->f20 + off[0];
     e->f22 = e->f22 + off[1];

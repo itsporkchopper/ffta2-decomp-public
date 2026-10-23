@@ -6,6 +6,7 @@ extern M *func_020eee24(G *);
 extern M *func_020415a0(M *, M *);
 extern s32 func_02011d18(s32);
 #pragma opt_propagation off
+typedef struct { u16 a, b; } Pt;
 void func_020eeebc(G *g, u16 *b, u32 c, u32 d, u8 s1, u8 s2)
 {
     M *e;
@@ -14,8 +15,7 @@ void func_020eeebc(G *g, u16 *b, u32 c, u32 d, u8 s1, u8 s2)
     N *p;
     s32 v;
     e = func_020eee24(g);
-    e->f18 = b[0];
-    e->f1a = b[1];
+    *(Pt *)&e->f18 = *(Pt *)b;
     e->f1c = b[2];
     e->f11 = s1;
     e->f10 = d;
@@ -49,8 +49,7 @@ b2:
 c2:
     if (q != 0) goto b2;
     if (n != 0) {
-        s32 w = (n - 1) * 8;
-        w += n * 16;
+        s32 w = n * 16 + (n - 1) * 8;
         if (e->f14 < w) e->f14 = w;
     }
     g->f6b4 = func_020415a0(g->f6b4, e);

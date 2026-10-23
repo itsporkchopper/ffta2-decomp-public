@@ -1,0 +1,87 @@
+#include "types.h"
+typedef struct { u8 st : 4; u8 m : 4; u8 b1; u8 b2; } R;
+typedef struct { u8 p[0x21]; u8 b21; } P;
+typedef struct { u16 h0, h2; u16 l[8]; s32 f0 : 1; s32 f1 : 1; u8 b18; } W;
+typedef struct { u8 p[0x90]; u16 h90; } G;
+extern s16 data_0211e482[];
+extern u8 data_02131b78[];
+extern R *func_020f21b8(u32 id);
+extern void func_020f2d3c(u32 i);
+extern void func_020f2e58(u32 i);
+extern s32 func_020f222c(R *r);
+extern void func_020f6208(void);
+extern s32 func_020f2314(R *r);
+extern s32 func_020f22b0(R *r);
+extern s32 func_020f28a0(u32 a, u32 id, u32 b, P *p);
+extern u8 *func_02083330(void);
+extern s32 func_020f2478(u32 id, W *w);
+extern void func_020f5ad4(u32 id, void *buf, u32 n);
+extern s32 func_020f2824(void *buf);
+s32 func_020f2ec0(u32 id, u32 state, P *p)
+{
+    u8 buf[0x20];
+    W w;
+    R *r;
+    s32 v, a, n;
+    u32 i, cur;
+    r = func_020f21b8(id);
+    i = 5;
+    v = -1;
+    if (state >= 0xf) return -1;
+    cur = r->st;
+    if (cur == state) return -1;
+    switch (state) {
+    case 2:
+        i = 0;
+        break;
+    case 3:
+        if (cur != 7) i = 1;
+        break;
+    case 7:
+        if (cur != 3) i = 1;
+        break;
+    case 8:
+        i = 2;
+        break;
+    case 9:
+        i = 3;
+        break;
+    }
+    if (i != 5) {
+        if (data_0211e482[i] == -1) func_020f2d3c(i);
+        v = data_0211e482[i];
+    }
+    if (v != -1) {
+        v = v + 1;
+        if (v > 0xff) {
+            func_020f2e58(i);
+            v = 0xff;
+        }
+        r->b2 = v;
+        data_0211e482[i] = v;
+        data_02131b78[i] = 1;
+    }
+    a = func_020f222c(r);
+    r->st = state;
+    if (func_020f222c(r) != 0 || a != 0) func_020f6208();
+    if (func_020f2314(r) != 0) {
+        if (func_020f28a0(0x200, id, 0, p) == 0) return;
+        ((G *)(func_02083330() + 0x3300))->h90 |= 0x2000;
+        return;
+    }
+    if (func_020f22b0(r) == 0) return;
+    if (func_020f28a0(0x19c00, id, 1, p) == 0) return;
+    n = 0;
+    if (p != 0) {
+        if (p->b21 & 1) n = 1;
+    } else {
+        func_020f2478(id, &w);
+        func_020f5ad4(w.h2, buf, 1);
+        if (func_020f2824(buf) == 0) n = 1;
+    }
+    if (n != 0) {
+        ((G *)(func_02083330() + 0x3300))->h90 |= 0x4000;
+    } else {
+        ((G *)(func_02083330() + 0x3300))->h90 |= 0x8000;
+    }
+}

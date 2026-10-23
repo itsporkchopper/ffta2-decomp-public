@@ -1,30 +1,37 @@
+#pragma opt_lifetimes off
 #include "types.h"
 typedef struct { u16 a, b; } E;
 extern E *func_020f1234(u32 id, s32 *n);
 void func_020f1f18(E *a, E *b)
 {
-    s32 n;
     E s;
-    E *p, *q;
-    s32 i1, i2, i;
-    u32 x, y;
+    s32 n;
+    s32 i;
+    s32 m;
+    s32 i1;
+    u32 y;
+    s32 i2;
+    E *p;
+    u32 x;
+    E *q;
     if (a == 0 || b == 0) return;
     p = func_020f1234(a->a, &n);
     i1 = -1;
     i2 = i1;
     q = p;
     i = 0;
+    m = n;
     goto c0;
 b0:
     {
         u32 id = q->a;
-        q++;
         if (id == b->a) i1 = i;
         if (id == a->a) i2 = i;
+        q++;
         i++;
     }
 c0:
-    if (i < n) goto b0;
+    if (i < m) goto b0;
     if (i1 < 0 || i2 < 0) return;
     if (i1 == i2) return;
     x = b->a;

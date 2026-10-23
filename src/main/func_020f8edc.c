@@ -1,0 +1,220 @@
+#include "types.h"
+#define CAT2(a, b) a##b
+#define CAT(a, b) CAT2(a, b)
+typedef struct { u32 a, b, c; void (*w)(s32); } S;
+typedef struct { u32 next; u32 p4; u32 p8; u32 c; u8 pad[0x4a]; u8 b5a; } N;
+extern struct { u16 h0; u16 p2; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; } data_02131bb8;
+extern struct { u32 f0; u32 f4; u8 *f8; s32 fc; } data_02131bd4;
+extern u32 data_0211e4b0;
+extern void func_02004fd4(s32, s32, s32, s32, s32);
+extern u8 *func_020672ec(void);
+extern u32 func_02086670(u32);
+extern void func_0205e974(void *, u32);
+extern u32 func_0208ffd0(s32);
+extern void func_0208ffa4(s32, u32);
+extern void func_0208fac0(s16 *, s16 *);
+extern void func_02090b20(s32);
+extern void func_020880d8(s32, s32);
+extern s32 func_02090e34(void);
+extern s32 func_02086dfc(s32);
+extern s32 func_02020e98(void);
+extern void func_02020ef0(s32, s32);
+extern void func_02089214(s32);
+extern void func_020ab8f0(void);
+extern void func_020040c8(s32);
+extern void func_020f8c7c(S *);
+extern u32 func_020a193c(s32, s32);
+extern void func_02009650(u32, u32, s32);
+extern void func_02003cd4(s32);
+extern void func_020a1a1c(void);
+extern void func_020f8ba0(void *);
+extern void func_02083460(s32);
+extern void func_020f8dc8(void);
+extern s32 func_020f8df0(void);
+extern s32 func_02042268(void);
+extern void func_020f8e20(void);
+extern s32 func_020f8eac(void);
+extern void func_020880bc(s32, s32);
+extern s32 func_020f8e6c(void);
+extern void func_02088108(s32, s32);
+extern s32 func_020a1734(s32);
+extern void func_020425a8(u32, s32);
+extern void func_020f8cc4(S *);
+extern void func_02003584(s32, s32, s32);
+extern void func_020a1b3c(s32);
+extern void func_020883e4(s32, s32);
+extern void func_02090e90(void);
+extern void func_0208fa4c(s32, s32);
+extern void func_02004190(s32);
+extern void func_020a1ac0(void);
+extern void func_02089308(s32);
+extern void func_0206f724(void);
+extern s32 func_0206f714(void);
+extern void func_020ab928(void);
+extern s32 func_020abb44(void);
+extern void func_02090aa4(void);
+extern s32 func_02090ae8(void);
+extern s32 func_0208f200(void);
+extern s32 func_020f8cd8(void);
+extern void func_020880f0(s32, s32);
+extern s32 func_020f8d00(void);
+
+#define WAIT(n) (self->w)(n)
+#define UNTIL(c) goto CAT(e, __LINE__); CAT(b, __LINE__): WAIT(1); CAT(e, __LINE__): if ((c) == 0) goto CAT(b, __LINE__);
+#define WHILE(c) goto CAT(e, __LINE__); CAT(b, __LINE__): WAIT(1); CAT(e, __LINE__): if ((c) != 0) goto CAT(b, __LINE__);
+
+void func_020f8edc(S *self)
+{
+    u8 buf[0x400];
+    s16 se, sc;
+    u8 *st;
+    u32 ok, flag2;
+    N *p;
+    u32 r6, r7, n;
+    s32 r9, v;
+    data_02131bb8.f4 = 0;
+    for (;;) {
+        if (data_02131bb8.f14 >= 1) {
+            func_02004fd4(0, 0, 0x7fff, 0x3f, 0);
+            break;
+        }
+        WAIT(1);
+    }
+    WAIT(0x1e);
+    st = func_020672ec();
+    for (;;) {
+        ok = 1;
+        flag2 = 1;
+        p = *(N **)(st + 0xc358);
+        goto lc;
+    lb:
+        r6 = p->c;
+        r7 = p->b5a;
+        if (r6 != 0 && r7 > 1) {
+            r9 = 0;
+            goto ic;
+        ib:
+            if (r6 == func_02086670(data_02131bd4.f8[r9])) goto id;
+            r9++;
+        ic:
+            if (r9 < data_02131bd4.fc) goto ib;
+        id:
+            if (r9 == data_02131bd4.fc) {
+                func_0205e974(p, (u8)(r7 - 1));
+                ok = 0;
+            }
+        }
+        p = (N *)p->next;
+    lc:
+        if (p != 0) goto lb;
+        n = func_0208ffd0(1);
+        if (n > 1) {
+            func_0208ffa4(1, (u8)(n - 1));
+            flag2 = 0;
+        }
+        if (ok != 0 && flag2 != 0) break;
+        WAIT(1);
+    }
+    func_0208fac0(&se, &sc);
+    func_02090b20(0x3c);
+    WAIT(0x32);
+    func_020880d8(3, 0x3c);
+    WHILE(func_02090e34());
+    UNTIL(func_02086dfc(3));
+    v = func_02020e98();
+    func_02020ef0(0x78, v / 4);
+    func_02089214(0);
+    func_020ab8f0();
+    WAIT(1);
+    func_020040c8(4);
+    *(vu32 *)0x4000064 = 0x81320010;
+    func_020f8c7c(self);
+    WAIT(1);
+    func_02089214(1);
+    WAIT(1);
+    func_020040c8(0xf);
+    func_02009650(func_020a193c(0xb, 0x54000), 0x6858000, 0x4000);
+    func_02009650(func_020a193c(2, 0x2a000), 0x685c000, 0x4000);
+    func_02009650(0x6840000, 0x6800000, 0x18000);
+    func_02003cd4(3);
+    func_020a1a1c();
+    func_02004fd4(0, 0x1f, 0x7fff, 0x3f, 0);
+    func_020f8ba0(buf);
+    WAIT(1);
+    data_02131bb8.f4 = 1;
+    func_02083460(1);
+    func_020f8dc8();
+    for (;;) {
+        if (func_020f8df0() != 0 && data_02131bb8.fc != 0 && func_02042268() != 0) {
+            func_02083460(0);
+            func_020f8e20();
+            break;
+        }
+        WAIT(1);
+    }
+    do { WAIT(1); } while (func_020f8eac() == 0);
+    func_020880bc(3, 0xa);
+    for (;;) {
+        if (func_020f8e6c() != 0) {
+            func_02088108(3, 0);
+            func_02020ef0(0x78, v);
+            break;
+        }
+        WAIT(1);
+    }
+    for (;;) {
+        if (func_020a1734(1) == 0) {
+            func_020425a8(data_02131bb8.fc, 4);
+            WAIT(6);
+            func_020f8cc4(self);
+            break;
+        }
+        WAIT(1);
+    }
+    data_02131bb8.f14 = 0;
+    data_02131bb8.f18 = 0;
+    data_02131bb8.f4 = 0;
+    data_02131bb8.h0 = 0;
+    WAIT(1);
+    {
+        vu16 *r = (vu16 *)0x4000304;
+        *r = *r & ~0x8000;
+    }
+    func_02003584(1, 5, 1);
+    func_020a1b3c(0);
+    func_020883e4(2, 1);
+    func_020883e4(3, 1);
+    func_02090e90();
+    func_0208fa4c(se, sc);
+    func_020040c8(0xe);
+    func_02009650(0x6858000, func_020a193c(0xb, 0x54000), 0x4000);
+    func_02009650(0x685c000, func_020a193c(2, 0x2a000), 0x4000);
+    func_02003cd4(0xb);
+    func_02004190(0x100);
+    func_020a1ac0();
+    func_02083460(1);
+    func_02089308(2);
+    func_0206f724();
+    func_02089308(3);
+    UNTIL(func_0206f714());
+    func_020ab928();
+    UNTIL(func_020abb44());
+    func_02090aa4();
+    UNTIL(func_02090ae8());
+    UNTIL(func_0208f200());
+    UNTIL(func_020f8cd8());
+    st = func_020672ec();
+    p = *(N **)(st + 0xc358);
+    goto lc2;
+lb2:
+    if (p->c != 0) func_0205e974(p, 0x1f);
+    p = (N *)p->next;
+lc2:
+    if (p != 0) goto lb2;
+    func_0208ffa4(1, 0x1f);
+    func_02083460(0);
+    func_020880f0(3, 0x3c);
+    UNTIL(func_02086dfc(3));
+    WHILE(func_020f8d00());
+    data_0211e4b0 = 5;
+}

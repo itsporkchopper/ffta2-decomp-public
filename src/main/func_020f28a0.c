@@ -1,3 +1,4 @@
+#pragma opt_common_subs off
 #include "types.h"
 typedef struct { u8 lo : 4; u8 f : 3; } F;
 typedef struct {
@@ -26,14 +27,17 @@ extern s32 func_020f513c(u32 id);
 
 #define COUNT() (src != 0 ? func_020f25b4(id, &buf, src) : func_020f2478(id, &buf))
 
-s32 func_020f28a0(u32 mask, u32 id, s32 flag, u16 *src)
+s32 func_020f28a0(u32 mask, s32 id, s32 flag, u16 *src)
 {
     S buf;
-    C2 *c;
+    s32 found;
+    u32 m2000;
     F *q;
     s32 n;
-    s32 found;
-    u32 m100, m2000;
+    s32 i;
+    u32 m100;
+    u16 *ids;
+    C2 *c;
     c = 0;
     q = func_020f21b8(id);
     if (src == 0) c = func_020cb288(id);
@@ -47,25 +51,27 @@ s32 func_020f28a0(u32 mask, u32 id, s32 flag, u16 *src)
     if (mask & 0x400) {
         if (q->lo == 5) return 1;
         n = COUNT();
-        flag = 0;
+        ids = buf.ids;
+        i = 0;
         goto c1;
     b1:
-        if (func_020f21b8(buf.ids[flag])->lo == 0xa) return 1;
-        flag++;
+        if (func_020f21b8(ids[i])->lo == 0xa) return 1;
+        i++;
     c1:
-        if (flag < n) goto b1;
+        if (i < n) goto b1;
     }
     if (mask & 0x4000) {
         if (q->lo == 8) return 1;
         n = COUNT();
         if (buf.flag == 0) {
-            flag = 0;
+            ids = buf.ids;
+            i = 0;
             goto c2;
         b2:
-            if (func_020f21b8(buf.ids[flag])->lo == 8) return 1;
-            flag++;
+            if (func_020f21b8(ids[i])->lo == 8) return 1;
+            i++;
         c2:
-            if (flag < n) goto b2;
+            if (i < n) goto b2;
         }
     }
     if (q->lo == 6) {
@@ -108,10 +114,11 @@ s32 func_020f28a0(u32 mask, u32 id, s32 flag, u16 *src)
     if (mask & 0x2100) {
         n = COUNT();
         found = 0;
+        ids = buf.ids;
         id = 0;
         goto c3;
     b3:
-        if (func_020f2330(func_020f21b8(buf.ids[id])) != 0) {
+        if (func_020f2330(func_020f21b8(ids[id])) != 0) {
             found = 1;
             goto e3;
         }
@@ -119,13 +126,14 @@ s32 func_020f28a0(u32 mask, u32 id, s32 flag, u16 *src)
     c3:
         if (id < n) goto b3;
     e3:
+        ids = buf.ids;
         id = 0;
         m100 = mask & 0x100;
         m2000 = mask & 0x2000;
         goto c4;
     b4:
         {
-            F *t = func_020f21b8(buf.ids[id]);
+            F *t = func_020f21b8(ids[id]);
             if (found == 0 && m100 != 0) {
                 if (t->lo == 3) return 1;
             }

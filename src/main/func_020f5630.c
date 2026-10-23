@@ -17,6 +17,7 @@ extern void func_020f3aa4(void *, s32);
 extern void func_020d0c20(u32, s32);
 
 #pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 s32 func_020f5630(u32 id, u16 *list, s32 flag)
 {
     u16 loc[0x12];

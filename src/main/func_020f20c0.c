@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_strength_reduction off
 extern u32 func_020d0c50(u32 v);
 extern const u8 data_0211b1d0[];
 s32 func_020f20c0(u32 *tab, s32 cnt)

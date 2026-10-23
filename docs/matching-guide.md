@@ -878,3 +878,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   of a named local before the loop; mwcc hoists it itself with the ROM's
   init order. Put a call result used as an argument in its own statement
   first when the ROM calls it before the other argument loads.
+- `cmp 2; popne; ldr; cmp` chains in a void function:
+  `switch (f()) { default: return; case 2: break; }` then the rest
+  (`||` gives a predicated ldreq form).

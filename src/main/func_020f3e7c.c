@@ -22,9 +22,9 @@ void func_020f3e7c(u32 id, s32 flag)
     if (t->h58 != 0) func_020d0c20(t->h58, 0);
     n = func_020f2478(id, &w);
     k = 0;
-    p = w.l;
     goto c0;
 b0:
+    p = w.l;
     {
         s32 fl = 1;
         if (w.f != 0) {

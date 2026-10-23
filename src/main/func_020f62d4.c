@@ -1,0 +1,29 @@
+#include "types.h"
+extern struct { s8 b0; u8 pad; s16 h2; u16 h4; } data_0211e47c;
+extern u8 *func_020bd280(void);
+extern u32 func_020b4e18(u8 *, s32);
+extern void *func_020f21b8(u32);
+extern s32 func_020f2330(void *);
+static inline s32 z6(u8 *p) { return func_020b4e18(p, 6) == 0; }
+static inline s32 t8(u8 *p) { return (func_020b4e18(p, 8) & 0x20) != 0; }
+void func_020f62d4(void)
+{
+    u8 *p;
+    s32 i;
+    u32 v;
+    p = func_020bd280();
+    data_0211e47c.b0 = 0;
+    i = 0;
+    goto cond;
+body:
+    if (z6(p)) goto next;
+    if (t8(p)) goto next;
+    v = (u16)func_020b4e18(p, 0x12);
+    if (v == 0) goto next;
+    if (func_020f2330(func_020f21b8(v)) != 0) data_0211e47c.b0++;
+next:
+    i++;
+    p += 0x11c;
+cond:
+    if (i < 0x18) goto body;
+}

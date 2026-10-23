@@ -26,11 +26,13 @@ extern S *func_020cb288(u32);
 extern void func_020f26a0(S *, void *, s32);
 extern s32 func_020f2824(void *);
 
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 void func_020f5b60(D *d, S *s)
 {
     u8 tmp[0x20];
-    u8 cnt;
     u16 i;
+    u8 cnt;
     S *p;
     u16 t;
 
@@ -44,13 +46,14 @@ void func_020f5b60(D *d, S *s)
     if (s->b1 == 0) {
         p = s;
     } else {
-        i = 0;
         if (s->b62 != 0) {
             d->b21 |= 8;
         }
+        i = 0;
         goto c1;
 b1:
-        if (func_020cb288(i)->b1 == s->b1) {
+        p = func_020cb288(i);
+        if (p->b1 == s->b1) {
             d->h[cnt] = i;
             cnt++;
             if (cnt > 8) {
@@ -99,9 +102,12 @@ e2:
     if (func_020f2824(tmp) == 0) {
         d->b21 |= 1;
     }
-    if (s->b0 == 3) {
+    switch (s->b0) {
+    case 3:
         d->b21 |= 2;
-    } else if (s->b0 == 4) {
+        break;
+    case 4:
         d->b21 |= 4;
+        break;
     }
 }

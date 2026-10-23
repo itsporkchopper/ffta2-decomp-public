@@ -10,13 +10,14 @@ extern float func_020195a4(u32 v);
 extern u32 func_0201951c(float v);
 u32 func_020f4f40(u32 id, s32 flag)
 {
-    C *c = func_020cb288(id);
-    u32 t;
-    s16 m;
-    u32 v;
+    C *c;
     float f;
-    float x;
+    u32 v;
+    u32 t;
     D *d;
+    s16 m;
+    float x;
+    c = func_020cb288(id);
     if (c == 0) return 0;
     t = c->b0;
     m = t == 4 ? 10 : 100;

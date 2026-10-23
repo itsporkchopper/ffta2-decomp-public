@@ -15,10 +15,10 @@ void func_020f448c(u32 id, s32 v)
     n = func_020f2478(id, &w);
     if (id != w.h2) return;
     func_020f4044(id, v);
-    p = w.l;
     k = 0;
     goto c0;
 b0:
+    p = w.l;
     func_020f4178(p[k]);
     if (id != p[k]) func_020f2ec0(p[k], 0, 0);
     k++;

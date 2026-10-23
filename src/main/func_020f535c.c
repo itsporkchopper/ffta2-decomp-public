@@ -1,0 +1,82 @@
+#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
+#include "types.h"
+typedef struct { u16 h; u8 b2; u8 b3; } Q;
+extern s16 data_0211e482[];
+extern struct { u8 n; u8 p[11]; } data_02131b60;
+extern u16 data_02131b6c[];
+extern u8 data_02131b78[];
+extern u8 *func_02083330(void);
+extern void *func_020caed0(s32 n);
+extern void func_020f4334(u32 id, u32 v);
+extern void func_020f52e8(void);
+extern void func_020f4838(u32 id);
+extern void func_020f3870(u32 a, u32 b, u32 c);
+extern void func_020f2d3c(u32 i);
+extern void func_020f6208(void);
+extern void func_020f62d4(void);
+void func_020f535c(void)
+{
+    u32 i;
+    u8 *p = func_02083330() + 0x390 + 0x3000;
+    u32 z;
+    if (func_020caed0(11) == 0) return;
+    i = 0;
+    goto c0;
+b0:
+    data_0211e482[i] = -1;
+    i++;
+c0:
+    if ((s32)i < 4) goto b0;
+    if (data_02131b60.n != 0) {
+        i = 0;
+        goto c1;
+b1:
+        func_020f4334(data_02131b6c[i], 1);
+        i++;
+c1:
+        if ((s32)i < data_02131b60.n) goto b1;
+        data_02131b60.n = 0;
+    }
+    i = 0;
+    if (p[2] != 0) {
+        goto c2;
+b2:
+        func_020f52e8();
+        i++;
+c2:
+        if ((s32)i < p[2]) goto b2;
+        p[2] = 0;
+    } else {
+        goto c3;
+b3:
+        func_020f4838((u16)i);
+        i++;
+c3:
+        if ((s32)i < 0x200) goto b3;
+    }
+    if (p[3] != 0) {
+        Q *q;
+        i = 0;
+        q = (Q *)(p + 4);
+        goto c4;
+b4:
+        func_020f3870(q[i].h, q[i].b2, q[i].b3);
+        i++;
+c4:
+        if ((s32)i < p[3]) goto b4;
+        p[3] = 0;
+    }
+    i = z = 0;
+    goto c5;
+b5:
+    if (data_02131b78[i] != 0) {
+        func_020f2d3c((u8)i);
+        data_02131b78[i] = z;
+    }
+    i++;
+c5:
+    if ((s32)i < 4) goto b5;
+    func_020f6208();
+    func_020f62d4();
+}

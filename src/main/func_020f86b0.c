@@ -1,0 +1,9 @@
+#include "types.h"
+extern u8 *data_02131b7c;
+u32 func_020f86b0(void)
+{
+    u8 *p = data_02131b7c;
+    if (p == 0) return 0;
+    if (p[0x7c] != 0x19) return 3;
+    return p[0x81];
+}

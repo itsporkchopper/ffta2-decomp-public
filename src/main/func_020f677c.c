@@ -1,0 +1,36 @@
+#include "types.h"
+typedef struct {
+    u8 pad0[0x7c];
+    u8 state;
+    u8 pad7d[3];
+    u32 f80_0 : 1;
+    u32 f80_1 : 1;
+    s32 f80_2 : 1;
+    s32 f80_3 : 1;
+    u8 pad84[0x8];
+    s32 f8c;
+    u8 pad90[0xc];
+    s32 f9c;
+} O;
+extern void func_020e61d0(s32, s32);
+extern void func_020e552c(s32);
+void func_020f677c(O *o)
+{
+    if (o == 0) return;
+    if (o->f80_2) return;
+    if (o->f80_3) return;
+    switch (o->state) {
+    case 0:
+        func_020e61d0(o->f9c, 0xffff);
+        func_020e552c(o->f9c);
+        break;
+    case 1:
+        func_020e552c(o->f8c);
+        break;
+    case 2:
+        break;
+    }
+    o->f80_0 = 0;
+    o->f80_1 = 1;
+    o->f80_2 = 1;
+}
