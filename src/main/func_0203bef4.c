@@ -5,7 +5,7 @@ extern void func_01ff9218(void *, const char *, ...);
 extern s32 func_020bc680(s32, s32);
 s32 func_0203bef4(S *s)
 {
-    s32 a, b;
+    s32 b, a;
     func_01ff9218(s, data_0211c068, &a, &b);
     switch (b) {
     case 0: b = 0; break;

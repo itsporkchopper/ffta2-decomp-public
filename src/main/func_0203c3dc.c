@@ -1,0 +1,38 @@
+#include "types.h"
+extern const s16 data_02114774[];
+extern void func_020052ec(s32 a, s32 b, s32 c);
+extern s32 func_02004f78(void *p);
+extern void func_02001eec(void *p, s32 q);
+extern void func_0203c118(void);
+extern void func_02004bac(void);
+void func_0203c3dc(s32 p, s32 b, s32 c, s32 d, s32 e, s32 f, u32 flags, u16 ang)
+{
+    u32 buf[16];
+    u16 t = ang;
+    s32 i;
+    if (p != 0) {
+        *(vu32 *)0x4000440 = 0;
+        *(vu32 *)0x4000454 = 0;
+        *(vu32 *)0x4000440 = 2;
+        *(vu32 *)0x4000444 = 0;
+        *(vu32 *)0x4000454 = 0;
+    }
+    if (flags & 2) t = 0x10000 - ang;
+    if (flags & 4) t = 0x10000 - t;
+    i = (t >> 4) * 2;
+    *(vu32 *)0x4000470 = b;
+    *(vu32 *)0x4000470 = c;
+    *(vu32 *)0x4000470 = 0;
+    func_020052ec(data_02114774[i], data_02114774[i + 1], 0);
+    *(vu32 *)0x400046c = e;
+    *(vu32 *)0x400046c = f;
+    *(vu32 *)0x400046c = 0x80000;
+    if (p == 0) return;
+    while (func_02004f78(buf) != 0) {}
+    func_02001eec(buf, p);
+    *(vu32 *)0x4000448 = 1;
+    *(vu32 *)0x4000440 = 0;
+    func_0203c118();
+    func_02004bac();
+    *(vu32 *)0x4000440 = 2;
+}

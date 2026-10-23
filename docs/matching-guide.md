@@ -498,3 +498,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `-x + K` as `rsb; add #K` (no pool load for 0x7fff): split into separate
   statements (`*p = -v; *p += 0xff; *p += 0x7f00;`). A u16 flag read as
   `((u32)h << N) >> 31` gives lsr; plain `(u16 << N) >> 31` gives asr.
+- `#pragma opt_propagation off` stops `w - idx` folding to 0 (keeps
+  `sub r8,r8,r8`). Pool-init loops: raw `base + off` arithmetic under
+  `opt_strength_reduction off` + `opt_common_subs off` gives per-branch
+  `mul` and hoisted size registers. An 8-byte copy as s64 gives ldm/stm.
