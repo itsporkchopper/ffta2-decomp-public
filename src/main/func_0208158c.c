@@ -1,0 +1,78 @@
+#include "types.h"
+typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
+extern s32 func_020b4e18(void *, s32);
+extern s32 func_0206d828(void *);
+extern s32 func_0209b99c(void *);
+extern void func_0209bacc(void *);
+extern s32 func_0209bc98(void);
+extern s32 func_0206deac(void *);
+extern void func_0206e6ac(void *, s32, s32, s32, s32);
+extern s32 func_020672ec(void);
+extern s32 func_020643cc(s32, void *);
+extern s32 func_020b6140(void *, s32);
+extern void func_020a2b0c(s32);
+extern s32 func_02021c5c(s32);
+extern s32 func_02021c94(s32);
+extern void func_02027e44(s32);
+extern void func_0206e718(void *, s32);
+extern void func_020642b0(s32, void *, s32);
+extern void func_02024948(s32, s32);
+extern s32 func_020249b8(s32);
+void func_0208158c(void *p, s32 q, u32 flags, T *t)
+{
+    s32 k = func_020b4e18(p, 2) & 0xff;
+    s32 h;
+    switch (flags & 0x7f) {
+    case 0:
+        if (func_0206d828(p) == 0) return;
+        if (func_0209b99c(p) != 0 && (flags & 0x80) == 0 && func_0206d828(p) != 0) {
+            func_0209bacc(p);
+            q = 1;
+            goto c1;
+b1:
+            t->f0c(q);
+c1:
+            if (func_0209bc98() == 0) goto b1;
+        }
+        func_0206e6ac(p, 0x13, func_0206deac(p), 2, 0);
+        q = 1;
+        do {
+            t->f0c(q);
+        } while (func_020643cc(func_020672ec() + 0x9db8, p) == 0);
+        func_020a2b0c(func_020b6140(p, 0x7d));
+        h = func_02021c5c(k);
+        k = 1;
+        do {
+            t->f0c(k);
+        } while (func_02021c94(h) == 0);
+        t->f0c(0x1e);
+        func_02027e44(h);
+        func_0206e718(p, 0);
+        return;
+    case 1:
+        flags = 1;
+        goto c2;
+b2:
+        t->f0c(flags);
+c2:
+        if (func_020643cc(func_020672ec() + 0x9db8, p) == 0) goto b2;
+        func_020642b0(func_020672ec() + 0x9db8, p, 0);
+        flags = 1;
+        goto c3;
+b3:
+        t->f0c(flags);
+c3:
+        if (func_020643cc(func_020672ec() + 0x9db8, p) == 0) goto b3;
+        func_020a2b0c(func_020b6140(p, 0x7d));
+        func_02024948(q, k);
+        k = 1;
+        goto c4;
+b4:
+        t->f0c(k);
+c4:
+        if (func_020249b8(q) != 0) goto b4;
+        return;
+    default:
+        return;
+    }
+}

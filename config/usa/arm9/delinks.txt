@@ -9975,3 +9975,31 @@ src/main/func_0207d2a4.c:
 src/main/func_0207a874.c:
     complete
     .text       start:0x0207a874 end:0x0207aac0
+
+src/main/func_0207ad14.c:
+    complete
+    .text       start:0x0207ad14 end:0x0207af50
+
+src/main/func_02080e44.c:
+    complete
+    .text       start:0x02080e44 end:0x02080edc
+
+src/main/func_02080edc.c:
+    complete
+    .text       start:0x02080edc end:0x02080f38
+
+src/main/func_02081af8.c:
+    complete
+    .text       start:0x02081af8 end:0x02081b38
+
+src/main/func_02080f38.c:
+    complete
+    .text       start:0x02080f38 end:0x020812dc
+
+src/main/func_020812dc.c:
+    complete
+    .text       start:0x020812dc end:0x0208158c
+
+src/main/func_0208158c.c:
+    complete
+    .text       start:0x0208158c end:0x020817a0

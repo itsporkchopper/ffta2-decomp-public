@@ -1,0 +1,102 @@
+#include "types.h"
+typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
+typedef struct { u8 pad[0xc000 + 0x90c]; T *f90c; } S;
+typedef struct { u8 pad[0x30]; u16 f30; u16 f32; u8 f34; u8 pad2[3]; void *f38; } A;
+extern void func_0206ee28(void *, s32);
+extern void func_0206e6ac(void *, s32, s32, s32, s32);
+extern s32 func_020672ec(void);
+extern s32 func_020643cc(s32, void *);
+extern void func_020a2b0c(s32);
+extern void func_02080edc(S *, A *);
+extern s32 func_02024a94(s32);
+extern s32 func_020242f0(s32, s32);
+extern void func_0206dcc8(void *);
+extern void func_0206dcf8(void *);
+extern void func_020496cc(s32, void *);
+extern s32 func_020b4e18(void *, s32);
+extern void func_02024ad4(s32, s32);
+extern s32 func_0205d828(s32, void *);
+extern void func_0205967c(s32, s32);
+extern void func_02027e44(s32);
+extern void func_02049674(s32, void *);
+void func_02080f38(S *s, A *a)
+{
+    s32 v;
+    s32 r4;
+    switch (a->f30) {
+    case 0x336: case 0x337: case 0x338: case 0x348:
+        switch (a->f30) {
+        case 0x336: v = 0x11; break;
+        case 0x337: v = 0x23; break;
+        case 0x338: v = 0x17; break;
+        case 0x348: v = 0x46; break;
+        }
+        func_0206ee28(a->f38, v);
+        return;
+    case 0x344: case 0x346: case 0x34a: case 0x34c:
+        if (a->f30 == 0x34a) {
+            func_0206e6ac(a->f38, 0x19, a->f34, 2, 0);
+            do {
+                s->f90c->f0c(1);
+            } while (func_020643cc(func_020672ec() + 0x9db8, a->f38) == 0);
+        }
+        func_020a2b0c(0x50);
+        func_02080edc(s, a);
+        return;
+    case 0x341: case 0x343: case 0x34b:
+        switch (a->f30) {
+        case 0x341:
+            r4 = func_02024a94(0);
+            func_0206e6ac(a->f38, a->f32, a->f34, 2, 0);
+            break;
+        case 0x343:
+            r4 = func_02024a94(1);
+            func_0206e6ac(a->f38, a->f32, a->f34, 2, 0);
+            func_0206dcc8(a->f38);
+            break;
+        case 0x34b:
+            r4 = func_02024a94(2);
+            func_0206e6ac(a->f38, a->f32, a->f34, 2, 0);
+            func_0206dcc8(a->f38);
+            break;
+        case 0x344:
+            r4 = func_020242f0(0x50, 1);
+            func_0206e6ac(a->f38, a->f32, a->f34, 2, 0);
+            break;
+        }
+        func_020496cc(r4, s->f90c);
+        func_02024ad4(r4, func_020b4e18(a->f38, 2) & 0xff);
+        if (a->f30 == 0x34b) {
+            s->f90c->f0c(0x82);
+            func_0206ee28(a->f38, 0x1b);
+            s->f90c->f0c(0x82);
+            func_0205967c(func_0205d828(func_020672ec() + 0x9db8, a->f38), 1);
+            func_02027e44(r4);
+            func_0206dcf8(a->f38);
+        } else {
+            func_02049674(r4, s->f90c);
+        }
+        do {
+            s->f90c->f0c(1);
+        } while (func_020643cc(func_020672ec() + 0x9db8, a->f38) == 0);
+        switch (a->f30) {
+        case 0x344:
+        case 0x34a:
+            func_020a2b0c(0x50);
+            func_02080edc(s, a);
+            break;
+        case 0x343:
+            func_0206ee28(a->f38, 0x13);
+            break;
+        case 0x341:
+            func_0206ee28(a->f38, 0x12);
+            break;
+        case 0x342:
+        case 0x345: case 0x346: case 0x347: case 0x348: case 0x349:
+            break;
+        }
+        return;
+    default:
+        return;
+    }
+}

@@ -95,8 +95,8 @@ body:
     x = func_020b5424(e->f10, 0x2e);
     y2 = func_020b5424(e->f10, 0x2f);
     x2 = func_020b5424(e->f10, 0x2e);
-    h = (u16)t->f1c;
     owner = e->f10;
+    h = (u16)t->f1c;
     func_02009594(&req, 0, 0x1c);
     req.b12 = x;
     req.b10 = x2;
