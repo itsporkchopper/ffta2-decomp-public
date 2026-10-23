@@ -1,0 +1,9 @@
+#include "types.h"
+
+extern s32 data_02131644;
+
+s32 func_020df94c(void)
+{
+    if (data_02131644 != 0) return 0;
+    return 1;
+}

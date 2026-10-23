@@ -835,3 +835,5 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `*(Pr *)(e + 4) = *(Pr *)q` reproduces ldrb/ldrb/strb/strb pairing.
 - Thunks with `and r0,r0,#0xff` before `bx`: declare the param u32 and
   write the mask in the call.
+- Stack layout: arrays of at most 64 bytes go lowest, in reverse
+  declaration order; arrays over 64 bytes go above them.

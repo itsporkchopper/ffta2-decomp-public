@@ -11,17 +11,27 @@ static inline BOOL fl(void *e, u32 m)
     return (func_020b4e18(e, 8) & m) != 0;
 }
 
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 s32 func_020d75b0(void **out, u32 m)
 {
-    s32 n = 0;
-    N *p = *(N **)(func_020672ec() + 0xc358);
-    u32 m20 = m & 0x20;
-    u32 m2 = m & 2;
-    u32 m1 = m & 1;
-    u32 m10 = m & 0x10;
-    u32 m8 = m & 8;
-    u32 m4 = m & 4;
+    u32 m20;
+    u32 m2;
+    u32 m1;
+    u32 m10;
+    u32 m8;
+    u32 m4;
     void *e;
+    N *p;
+    s32 n;
+    n = 0;
+    p = *(N **)(func_020672ec() + 0xc358);
+    m20 = m & 0x20;
+    m2 = m & 2;
+    m1 = m & 1;
+    m10 = m & 0x10;
+    m8 = m & 8;
+    m4 = m & 4;
     goto c;
 b:
     e = func_0205d820(p);

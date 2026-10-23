@@ -12,7 +12,7 @@ u16 func_020d70e0(C *c, s32 key)
         g = c->g;
         b = c->b;
     } else {
-        s32 kr = key & 0x1f;
+        u8 kr = key & 0x1f;
         u8 kg = (key & 0x3e0) >> 5;
         u8 kb = (key & 0x7c00) >> 10;
         b = kb * c->b / 31;
