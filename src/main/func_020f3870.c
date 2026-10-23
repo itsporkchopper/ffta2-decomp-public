@@ -1,0 +1,62 @@
+#include "types.h"
+typedef struct { u16 id; u8 v, f; } Ent;
+typedef struct { u8 p[3]; u8 n; Ent e[4]; } S;
+typedef struct { u8 p[3]; u8 b3; } R;
+typedef struct { u8 p[0x20]; u8 b20; } T;
+extern u8 *func_02083330(void);
+extern s32 func_020caed0(u32 v);
+extern R *func_020f21b8(u32 id);
+extern T *func_020cb288(u32 id);
+extern u32 func_020f3764(u32 v, u16 *out);
+extern u32 func_020f37a8(u32 id, s32 f);
+extern void func_020d0c78(u16 a, u32 b);
+extern void func_020d0c20(u16 a, u32 b);
+void func_020f3870(u32 id, u32 val, s32 flag)
+{
+    S *s = (S *)(func_02083330() + 0x3390);
+    R *r;
+    u16 buf[6];
+    u16 a, b;
+    u32 k, cnt, x, m;
+    if (func_020caed0(0xb) == 0) {
+        u32 n = s->n;
+        Ent *e;
+        if (n >= 4) return;
+        e = s->e;
+        *(u16 *)((u8 *)e + n * 4) = id;
+        e[n].v = val;
+        e[n].f = flag;
+        s->n++;
+        return;
+    }
+    r = func_020f21b8(id);
+    if (flag != 0) {
+        if (r->b3 != 0) func_020f3870(id, val, 0);
+    } else {
+        r->b3 = 0;
+    }
+    k = 0;
+    cnt = func_020f3764(val, buf);
+    goto c0;
+b0:
+    x = buf[k];
+    a = x + 0xe4;
+    b = x + 0x58d;
+    m = func_020f37a8(x, 1);
+    if (flag != 0) {
+        if (id < m) {
+            func_020d0c78(a, func_020cb288(id)->b20);
+            func_020d0c20(b, 1);
+        }
+    } else if (m == 0xffff) {
+        func_020d0c78(a, 0);
+        func_020d0c20(b, 0);
+    } else {
+        func_020d0c78(a, func_020cb288(m)->b20);
+        func_020d0c20(b, 1);
+    }
+    k++;
+c0:
+    if ((s32)k < (s32)cnt) goto b0;
+    if (flag != 0) r->b3 = val;
+}

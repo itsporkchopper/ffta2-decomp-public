@@ -1,0 +1,20 @@
+#include "types.h"
+#pragma opt_lifetimes off
+typedef struct { u8 a, b, c; } R;
+extern void *data_0211b1d8[];
+extern s32 func_020f28a0(void *p, u16 id, s32 a, s32 b);
+extern R *func_020f21b8(u16 id);
+void func_020f2e58(u32 n)
+{
+    void *p; s32 i, z;
+    i = 0; z = i; p = data_0211b1d8[n];
+    goto cond;
+body:
+    if (func_020f28a0(p, i, z, z) != 0) {
+        R *r = func_020f21b8(i);
+        if (r->c > 1) r->c--;
+    }
+    i++;
+cond:
+    if (i < 0x200) goto body;
+}

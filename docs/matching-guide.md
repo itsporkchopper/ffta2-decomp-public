@@ -864,3 +864,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `(s16)(w >> 1)` on a u32 gives `lsl #15; asr #16`; write the s16 store as
   `r5 = w >> 1`. Two same-type loads swapped in the ROM: swap the source
   statement order, not the index expression.
+- `p->b17 = v; if (p->b17 < K)` gives `and r1,r0; strb r0; cmp r1` (store
+  forwarding). `(s8)(u8)(x + 2)` gives `and #255` before sign extension.
+- A float constant used for both a compare and a store needs a `float lim`
+  local declared after the first call; use `+=` so `_fadd` operand order
+  matches. `d *= -1` on an s16 under `opt_lifetimes off` gives mvn+smulbb.

@@ -1,0 +1,9 @@
+#include "types.h"
+extern u8 *func_020bd270(void);
+extern void func_0208a674(void *p, u32 n);
+void func_020f2058(u32 n)
+{
+    u8 *b = func_020bd270();
+    if (n > 0x19b) n = 0x19b;
+    func_0208a674(b + 0x1a8 + 0x2400, n);
+}

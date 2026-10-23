@@ -1,0 +1,43 @@
+#include "types.h"
+typedef struct { u8 type; u8 p1[3]; u16 h4, h6, h8; u8 b10, b11, b12, b13; u16 h14; } T;
+extern T *func_020cb288(u32 id);
+extern u32 func_020d3a5c(u16 v);
+extern u32 func_020d0bf8(u16 v);
+extern u32 func_020d0c50(u16 v);
+extern u32 func_020ef450(u8 v);
+extern u32 func_020ef41c(u8 v);
+extern u32 func_020bb110(u16 v, u32 f);
+u32 func_020f3124(u32 id)
+{
+    T *t;
+    u32 flag;
+    flag = 0;
+    if (id >= 0x200) return 0;
+    t = func_020cb288(id);
+    if (t->type == 5) return 0;
+    if (t->h4 != 0) {
+        if (func_020d3a5c(t->h4) < t->h4) return 0;
+        flag = 1;
+    }
+    if (t->h6 != 0) {
+        if (func_020d0bf8(t->h6) == 0) return 0;
+        flag = 1;
+    }
+    if (t->h8 != 0) {
+        if (func_020d0c50(t->h8) < t->b10) return 0;
+        flag = 1;
+    }
+    if (t->b11 != 0) {
+        if (t->b11 != func_020ef450(t->b11)) return 0;
+        flag = 1;
+    }
+    if (t->b12 != 0) {
+        if (t->b12 != func_020ef41c(t->b12)) return 0;
+        flag = 1;
+    }
+    if (t->h14 != 0) {
+        if (func_020bb110(t->h14, 1) == 0) return 0;
+        flag = 1;
+    }
+    return flag == 0 ? 2 : 1;
+}

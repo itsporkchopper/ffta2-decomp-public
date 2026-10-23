@@ -108,9 +108,9 @@ void func_020eae64(O *o)
     s32 x14;
     u32 cnt;
     s32 i;
-    s32 v;
     s32 flag;
     s32 n;
+    s32 v;
     s32 m;
     s32 xo;
     s32 yo;

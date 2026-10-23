@@ -1,0 +1,37 @@
+#include "types.h"
+typedef struct { u8 p[3]; u8 b3; } R;
+typedef struct { u8 p[0x21]; u8 b21; } T;
+extern R *func_020f21b8(u32 id);
+extern T *func_020cb288(u32 id);
+extern s32 func_020f2330(R *r);
+extern u32 func_020f3764(u32 v, u16 *out);
+u32 func_020f37a8(u32 id, s32 flag)
+{
+    u16 buf[6];
+    R *r;
+    T *t;
+    u32 n, k;
+    u16 i;
+    if (id == 0) return 0xffff;
+    i = 0;
+    goto c0;
+b0:
+    r = func_020f21b8(i);
+    t = func_020cb288(i);
+    if (func_020f2330(r) == 0) {
+        if (flag != 0 || r->b3 == t->b21) {
+            n = func_020f3764(r->b3, buf);
+            k = 0;
+            goto c1;
+b1:
+            if (id == buf[k]) return i;
+            k++;
+c1:
+            if ((s32)k < (s32)n) goto b1;
+        }
+    }
+    i++;
+c0:
+    if (i < 0x200) goto b0;
+    return 0xffff;
+}

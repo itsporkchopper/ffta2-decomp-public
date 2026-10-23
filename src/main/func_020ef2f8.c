@@ -1,0 +1,17 @@
+#include "types.h"
+typedef struct N { struct N *next; u8 p[0x10]; float f14; float f18; float f1c; } N;
+typedef struct { u8 p[0x6ac]; N *f6ac; } G;
+extern void func_020ee5f0(G *, N *);
+extern void func_020ef014(G *);
+void func_020ef2f8(G *g)
+{
+    N *n = g->f6ac;
+    goto cond;
+body:
+    if (n->f14 < n->f18) n->f14 = n->f14 + n->f1c;
+    else func_020ee5f0(g, n);
+    n = n->next;
+cond:
+    if (n != 0) goto body;
+    func_020ef014(g);
+}

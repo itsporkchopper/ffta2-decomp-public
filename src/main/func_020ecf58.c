@@ -40,7 +40,7 @@ s32 func_020ecf58(s32 a, s32 b, V *c, V *d, V *e, s32 *f, s32 *g, s32 h)
     s32 step;
     s32 lim;
     s32 k18, k14;
-    s32 x, t, bound, w, n, z, i, dist;
+    s32 n, bound, t, w, x, z, i, dist;
 
     func_02002d30(d, c, &V1);
     x = func_02002e24(&V1);
