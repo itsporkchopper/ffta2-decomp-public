@@ -49,6 +49,7 @@ extern void func_02009650(void *, void *, u32);
     func_01ff8fbc(o, &B, &A, (void *)f); \
     break;
 
+#pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 s32 func_0203aab4(S *o) {
     u8 *p;
@@ -65,7 +66,7 @@ top:
     b = o->code;
     pc = o->pc;
     p = b + pc;
-    switch (((s8 *)b)[pc]) {
+    switch (*(s8 *)p) {
     case -1:
         break;
     case 0: case 1: case 2: case 3: case 4: case 5:
@@ -291,8 +292,9 @@ top:
         o->stk[o->sp + ((I *)p)->h2] = v;
         break;
     case 51:
+        r = (s32)&o->stk[o->sp2 + ((I *)p)->h4];
         e = &o->st[o->dep++];
-        e->v = (u32)&o->stk[o->sp2 + ((I *)p)->h4];
+        e->v = r;
         switch (((I *)p)->h6) {
         case 1: case 3: case 4:
             e->t = 0x36;
@@ -303,8 +305,9 @@ top:
         }
         break;
     case 52:
+        r = (s32)&o->f2c8[((I *)p)->h4];
         e = &o->st[o->dep++];
-        e->v = (u32)&o->f2c8[((I *)p)->h4];
+        e->v = r;
         switch (((I *)p)->h6) {
         case 1: case 3: case 4:
             e->t = 0x36;

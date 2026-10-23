@@ -53,6 +53,7 @@ extern void func_020b0b7c(void *o, void *p);
 extern E *func_020cb3bc(u32 id);
 extern s32 func_0210a4d8(u32 id);
 
+typedef struct { u8 b[256]; } Row;
 static inline s32 inr(u32 id) { if (id != 0 && id < 0x19c) return 1; return 0; }
 s32 func_02107ae4(O *o, s32 x, s32 y, u32 idx)
 {
@@ -102,7 +103,7 @@ s32 func_02107ae4(O *o, s32 x, s32 y, u32 idx)
         }
     } else if (data_02132410.f8->f4 == 2) {
         r6 = func_0210ab28(id);
-        if (func_02107140(id, r6, r8) == 2 || (((u8 *)data_02132410.f8 + data_02132410.f8->fa10 * 256 + idx)[0x208] & 1)) {
+        if (func_02107140(id, r6, r8) == 2 || (((Row *)((u8 *)data_02132410.f8 + 0x208))[data_02132410.f8->fa10].b[idx] & 1)) {
             o->f1f0->f8.b27 = 1;
         } else {
             o->f1f0->f8.b27 = 0;

@@ -86,6 +86,7 @@ extern void func_020caa18(void *);
 extern void func_ov011_0213471c(Self *);
 extern s32 func_020b27f8(Self *, s32);
 
+#pragma opt_propagation off
 s32 func_ov011_021385e8(Self *self, Msg *m) {
     s32 r;
     switch (m->w0) {
@@ -108,7 +109,7 @@ s32 func_ov011_021385e8(Self *self, Msg *m) {
         func_ov011_021383ac(self);
         break;
     case 8: {
-        s32 v = func_02112334() != 1;
+        s32 v = func_02112334() == 1 ? 0 : (v = 0, 1);
         Msg st;
         s32 w;
         if (self->map != 0) {

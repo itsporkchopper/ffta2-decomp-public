@@ -17,7 +17,7 @@ typedef struct {
     u32 b;
 } E;
 
-extern E *data_02126e30;
+extern u8 *data_02126e30;
 extern struct {
     u32 pad;
     u32 f4;
@@ -50,7 +50,7 @@ void func_0201fa3c(u8 *a, u32 *o0, u32 *o1, u32 *o2)
     *(u32 *)((u8 *)pl + 8) = 0;
     n = func_02013fbc();
     idx = func_0201f590(a, data_02126194.f4);
-    func_02009650(data_02126e30->base + 8 + idx * 9, pl, 9);
+    func_02009650(data_02126e30 + 8 + idx * 9, pl, 9);
     if (pl->flag == 0) {
         *o1 = pl->off << 2;
         a1 = pl->f1;
@@ -60,10 +60,10 @@ void func_0201fa3c(u8 *a, u32 *o0, u32 *o1, u32 *o2)
         return;
     }
     j = 0;
-    p = data_02126e30->base + pl->off;
+    p = data_02126e30 + pl->off;
     v = (pl->f1 << 6) + pl->hi;
     lr = pl->f2;
-    cnt = data_02126e30->base[pl->off];
+    cnt = data_02126e30[pl->off];
     q = p + 1;
     goto cond;
 body:

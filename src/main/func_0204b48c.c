@@ -50,6 +50,7 @@ body:
     e = &o->e[i];
     if (e->cnt == 0) {
         u32 r;
+        s32 idx;
         s16 x0;
         s16 x1;
         u32 v0;

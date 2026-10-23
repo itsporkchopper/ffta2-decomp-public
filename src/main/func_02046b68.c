@@ -72,9 +72,9 @@ s32 func_02046b68(u8 *out, s32 ptr, s32 x, s32 y, u16 mode)
     }
     if (out != 0 && count != 0) {
         r8 = 0;
-        o1 = out + 1;
         goto c3;
     b3:
+        o1 = out + 1;
         out[r8 * 2] -= x;
         o1[r8 * 2] -= y;
         r8++;
@@ -89,8 +89,8 @@ s32 func_02046b68(u8 *out, s32 ptr, s32 x, s32 y, u16 mode)
                 q = &out[r8 * 2];
                 c0 = q[0];
                 c1 = q[1];
-                d1 = out[1];
                 d0 = out[0];
+                d1 = out[1];
                 tmp0 = c0;
                 tmp1 = c1;
                 out[r8 * 2] = d0;
@@ -102,14 +102,15 @@ s32 func_02046b68(u8 *out, s32 ptr, s32 x, s32 y, u16 mode)
             r8++;
         c4:
             if (r8 < count) goto b4;
+            r8 = r8;
         e4:;
         } else {
             func_020110d0(out, count, 2, func_02046b28, 0);
         }
         r8 = 0;
-        o1 = out + 1;
         goto c5;
     b5:
+        o1 = out + 1;
         out[r8 * 2] += x;
         o1[r8 * 2] += y;
         r8++;

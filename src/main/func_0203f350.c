@@ -10,15 +10,16 @@ typedef struct {
     u8 f142; u8 f143; u8 p3[0]; u32 f144;
 } S;
 
+#pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 s32 func_0203f350(S *a, s32 b, u8 c)
 {
-    s32 empty; u32 i; s32 any;
+    u32 i; s32 any; s32 empty; u32 ci = c & 1;
     i = any = 0;
     empty = 1;
     goto cond;
 body:
-    if (a->tab[c & 1][i] != -1) {
+    if (a->tab[ci][i] != -1) {
         E *e = &a->e[i];
         empty = 0;
         if (c == a->f142 && e->f30 == b) {

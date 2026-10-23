@@ -25,13 +25,14 @@ extern u32 func_0201f1bc(u32);
 extern s32 func_02036df0(N *);
 
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 u8 *func_02036f48(N *n, s8 *p) {
     u32 sz;
     s32 t;
     func_02036d10(n);
     t = *p++;
     n->a0 = t;
-    if ((t & 0xff) == 0xff) return p;
+    if ((t & 0xff) == 0xff) goto end;
     n->a2 = p[1];
     func_02009650(p + 3, &n->a4, 2);
     func_02009650(p + 5, &n->a6, 2);
@@ -65,8 +66,8 @@ u8 *func_02036f48(N *n, s8 *p) {
     case 2: sz = n->a4 * n->a6 * 2; break;
     case 3: sz = n->a4 * n->a6 * 3; break;
     case 4: sz = n->a4 * n->a6 * 4; break;
-    case 0xff: return p;
-    default: return p;
+    case 0xff: goto end;
+    default: goto end;
     }
     if (n->fl) {
         n->b0 = (u32)p;
@@ -84,5 +85,6 @@ u8 *func_02036f48(N *n, s8 *p) {
     default: n->c4 = 0; break;
     }
     func_02036df0(n);
+end:
     return p;
 }

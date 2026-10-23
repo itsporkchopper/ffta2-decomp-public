@@ -16,6 +16,7 @@ extern s32 func_020b4e18(void *, s32);
 extern s32 func_020bae78(void *, s32);
 extern u16 func_ov011_0214107c(void *, u16 *, s32, s32, s32);
 
+#pragma opt_lifetimes off
 s32 func_ov011_02141340(Self *self, u16 *out) {
     Obj *o;
     s32 r;

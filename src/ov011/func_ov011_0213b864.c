@@ -81,6 +81,7 @@ extern void func_020e0c78(s32, s32);
 extern void func_021114e8(u32);
 extern void func_021114bc(s32);
 
+#pragma opt_propagation off
 s32 func_ov011_0213b864(Self *self, Msg *msg) {
     switch (msg->w0) {
     case 1:
@@ -142,11 +143,7 @@ s32 func_ov011_0213b864(Self *self, Msg *msg) {
     case 8: {
         s32 v;
         Obj *o;
-        if (func_02112334() == 1) {
-            v = 0;
-        } else {
-            v = 1;
-        }
+        v = func_02112334() == 1 ? 0 : (v = 0, 1);
         o = self->o;
         if (o != 0) {
             o->f5 = v;

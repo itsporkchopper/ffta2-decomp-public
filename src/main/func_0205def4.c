@@ -2,7 +2,7 @@
 
 extern void func_02048528(u32 a, u32 b, u32 c, u32 d);
 extern void func_0205eca8(void *o);
-extern void func_0205deb0(void *o);
+extern void func_0205deb0(void);
 extern void func_0205ba54(void *o);
 extern void func_020489bc(u32 a);
 extern void func_020489dc(u32 a);
@@ -25,7 +25,9 @@ void func_0205def4(O *o, u32 x)
     u32 a = o->e4;
     u32 b = x;
     u32 t;
+    u32 y = x;
     if (a == 0 || (b = o->e8) == 0) return;
+    y = y;
     if (o->da & 0x80) {
         t = (u16)((s32)o->ec >> 1);
         if (t != 0) {
@@ -39,7 +41,7 @@ void func_0205def4(O *o, u32 x)
         switch (o->d8) {
         case 1:
             if (t == 0) break;
-            func_0205deb0(o);
+            func_0205deb0();
             func_0205ba54(o);
             o->da |= 0x200;
             break;

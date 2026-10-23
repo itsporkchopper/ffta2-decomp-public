@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_common_subs off
 typedef struct {
     u32 f0, f4, f8, fc;
     s16 f10, f12;
@@ -32,14 +33,20 @@ u32 func_ov007_02135a68(u8 *a, u32 sel, u16 b)
     s.f24 = b;
     func_02009594(&s, 0, 0x24);
     s.f1c = 1;
-    s.f18 = 0;
+    s.f1c = 1;
+    s.g1 = 1;
+    s.fc = 0;
     s.f8 = 1;
+    s.f18 = 0;
+    s.f0 = 0;
+    s.fc = 0;
+    s.f18 = 0;
+    s.f1c = 1;
     s.f10 = 0x7fff;
     s.f4 = 2;
-    s.fc = 0;
+    s.f8 = 1;
     s.f0 = 0;
     s.f12 = -24;
-    s.g1 = 1;
     s.g3 = 1;
     switch (sel) {
     case 0:

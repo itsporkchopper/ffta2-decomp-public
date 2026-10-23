@@ -13,7 +13,8 @@ void func_0208bef0(O *o, I *in)
     u32 maxx = 0;
     u32 miny = 0x20;
     u32 maxy = 0;
-    u8 x, y;
+    u8 x;
+    u8 y;
     u32 v;
     s32 size;
     void *buf;

@@ -1064,3 +1064,48 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   if-block into a branch over the loop setup. A `u8 r` temp before an add
   fixed one function. On these near misses the pragma sweep helped none of
   14; reading the asm (hidden args, assignments moved after loop labels) did.
+- Batch 311: `u32 a = f(..) & 0xff;` initialised at the declaration fixed a
+  u8 local coloured in swapped callee-saved registers; u8 locals and u8
+  stack-arg params fixed two scheduling diffs. When `t = a + b` comes out
+  with operands swapped, accumulate into the other operand (`w += t; base +=
+  w / 10;`). Open: sort comparators that load `*a` first by ldrh but `*b`
+  first by ldrb (func_020c0450 family); mwcc ties the two orders together.
+- Batch 339: `*(s8 *)(p + 0xb9) = -1` emits `mvn`; a u8 store emits `mov
+  #255`. Block-local temps fix an `add rA,rB` operand order: `{ s32 q =
+  p[off]; q = q + add; p[off] = q; }`. Using a global pointer inline instead
+  of a local copy can swap callee-saved order.
+- Batch 343: a dummy `else { r = r; }` on a `for (;;)` break test flips
+  `beq top; b out` into `bne out; b top`. Constant arg order (`mov r2,#3`
+  before `mov r1,#13`): `{ s32 a3 = 3; f(p, 0xd, a3, 0xc, 1); }` under
+  `opt_propagation off`. `ok = 0; if (c1) ok = (c2 == K); if (ok)` keeps the
+  `mov r1,#0; moveq r1,#1; cmp` shape, and `switch (x & 3) { case 1: ... }`
+  stops a predicated `ldrbeq`.
+- Batch 340: hoisting block locals to function level and shuffling their
+  declaration order under `opt_lifetimes off` + `opt_propagation off` took
+  two digit-drawing loops from 10-20 diffs to 0. The "hoisted mov stride"
+  loop-init pattern matched once with the loop base re-assigned after the
+  label plus `opt_loop_invariants off` + `opt_strength_reduction off`
+  (func_ov006_02132fc0); try that pair before calling it open.
+- Batch 315 (12 of 15 near misses matched): a `blt body; b done` loop tail
+  takes a dead `o = 0;` before `goto done`. `*(s8 *)(q + 0x74 + i)` gives
+  `add r0,q,i` operand order. A cmov-order flag arg: `{ u32 fl; void *o =
+  f1(); switch (x) { default: fl = 0; break; case 0: fl = 1; } f2(o, fl); }`
+  with f1's result in its own local. Each `score` call is about 0.2 s, so
+  declaration-form x pragma-subset sweeps are cheap.
+- Batch 317: a flag from a signed 1-bit bitfield (`f10 ? 0 : 1`) passed to a
+  call matched as `switch (self->f10) { default: fl = 0; break; case 0: fl =
+  1; }` with the other computed arg (`sz = mode == 3 ? 0x18 : 0xc`) first.
+  Open: `return f() != 0` / `v = f() != 1` where the ROM has moveq before
+  movne; a jump-table entry that targets a `b end` mwcc threads straight to
+  the end (func_ov012_02135218).
+- Batch 314: `switch (c) { case 4: case 5: case 6: return 0; }` instead of
+  `if (c != 4 && c != 5 && c != 6) goto go; return 0;` gives a `bne` to a
+  separate return instead of a predicated one. A byte index with swapped add
+  operands (`(u8 *)p + a * 256 + idx`) matched through a row struct:
+  `typedef struct { u8 b[256]; } Row; ((Row *)((u8 *)p + 0x208))[a].b[idx]`.
+- Batch 312 (9 of 13): write a loop-invariant expression inline in the loop
+  body instead of a pre-loop local so mwcc hoists it where the ROM does
+  (`if ((u16)(b + 0x22 + 0xdc00) <= 1)`). Search param types too (u8 stack
+  params changed an ldr schedule). A store-order diff matched with the
+  register-creating first store written twice (`w.s.f8 = 1;` duplicated)
+  and the real stores reordered.

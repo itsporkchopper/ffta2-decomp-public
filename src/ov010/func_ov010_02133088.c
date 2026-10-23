@@ -55,13 +55,17 @@ extern void func_020ca704(void *a);
 extern void func_020ca730(void *a, void *b, u32 c);
 extern u32 func_020b27f8(void *a, u32 b);
 
+#pragma opt_lifetimes off
 u32 func_ov010_02133088(O *o, u32 *b)
 {
+    G **gp;
+    s32 i;
+    u16 *tbl;
+    W *w;
     switch (*b) {
     case 1: {
         R *r;
         s32 rect[4];
-        s32 i;
         u32 v = data_ov010_021357a0->w18;
         if (o == 0) {
             r = 0;
@@ -88,10 +92,6 @@ u32 func_ov010_02133088(O *o, u32 *b)
         break;
     }
     case 8: {
-        G **gp;
-        s32 i;
-        u16 *tbl;
-        W *w;
         if (data_ov010_021357a0->wec == 0) {
             SET(1, 0);
             SET(3, 1);

@@ -1,6 +1,7 @@
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 #include "types.h"
+#pragma opt_loop_invariants off
 typedef struct N { struct N *next; u8 p[0xc]; u16 h; } N;
 typedef struct { N *head; s16 h4; } L;
 typedef struct { u32 pad : 24; u32 b24 : 1; u32 b25 : 1; u32 b26 : 1; } R;
@@ -35,7 +36,6 @@ s32 func_020c3f30(O *o, u32 fl)
         func_020ca080(l);
     }
     n = l->head;
-    hi = hi & 0x200;
     goto cond;
 body:
     nx = n->next;
@@ -45,7 +45,7 @@ body:
             goto next;
         }
     }
-    if (hi == 0) {
+    if ((hi & 0x200) == 0) {
         if (func_02045748(n->h) != 0) {
             func_020c9f28(l, n);
             goto next;

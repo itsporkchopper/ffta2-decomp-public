@@ -15,17 +15,15 @@ extern s32 func_020dea24(Obj *o);
 
 Obj *func_020df214(s32 a, u32 b)
 {
-    u32 t;
     Obj *o;
     s32 i;
 
     if (data_02131644.f14 == 0) return 0;
-    t = (u16)(b + 0x22 + 0xdc00);
     i = 0;
     goto cond;
 body:
     o = ((Obj **)(data_02131644.f14 + 0x8c))[i];
-    if (t <= 1) {
+    if ((u16)(b + 0x22 + 0xdc00) <= 1) {
         if (i != 2) goto next;
     } else {
         if (o->f86 != a) goto next;

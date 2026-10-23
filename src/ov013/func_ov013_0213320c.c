@@ -16,6 +16,7 @@ extern void func_ov013_02132fdc(s32 a);
 extern void func_ov013_02134e80(void *f, void *d);
 extern void func_ov013_021331d0(void);
 
+#pragma opt_propagation off
 void func_ov013_0213320c(s32 mode)
 {
     switch (mode) {
@@ -35,8 +36,11 @@ void func_ov013_0213320c(s32 mode)
         break;
     case 1:
     {
-        data_ov013_0213d14c = 0;
-        data_ov013_0213d16c = -1;
+        s32 z = 0;
+        s32 *p = &data_ov013_0213d14c;
+        s32 *q = &data_ov013_0213d16c;
+        s32 m = z - 1;
+        *p = z; *q = m;
         func_ov013_02134e80(func_ov013_021331d0, data_ov013_021381b0);
         data_ov013_021381e0.f14 = func_0201eb88(0) % 30 + 0xb4;
         func_ov013_02132fdc(3);

@@ -10,7 +10,7 @@ void func_0210221c(O *o, u32 a, s32 c)
 {
     u32 n;
     u32 r;
-    if (o->f1c != -1) {
+    if (o->f1c + 1 != 0) {
         if (c != 0) {
             n = o->f14;
             r = func_020a22e8(a);

@@ -6,6 +6,7 @@ typedef struct { u32 pad[3]; void (*cb)(int); } A;
 typedef struct { s32 f0; s32 f4; s32 f8; s32 fc; s32 f10; s32 f14; } S;
 typedef struct { u32 pad[2]; S *s; void (*cb)(int); } B;
 
+#pragma opt_propagation off
 extern int func_020e7c90(s16, s16);
 extern int func_020e7d08(int);
 extern void func_020e7dac(int);
@@ -17,8 +18,16 @@ void func_ov004_0213a350(B *arg)
     int h;
     int i;
 
-    {s32 a = s->f4; s32 b = s->f8; int x; if (b == 3) x = 0x18; else x = 0x20;
-    h = func_020e7c90(x + ((u32)(a + 1) << 31 >> 28), a * 0x1a + 0x34);}
+    {
+    s32 k;
+    s32 a;
+    s32 b;
+    s32 x;
+    k = 0x1a;
+    b = s->f8;
+    x = (b == 3) ? 0x18 : 0x20;
+    a = s->f4;
+    h = func_020e7c90(x + ((u32)(a + 1) << 31 >> 28), a * k + 0x34);}
     for (;;) {
         if (func_020e7d08(h) == 1) break;
         if (s->f14 != 0) break;

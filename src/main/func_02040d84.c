@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 typedef struct { u32 pad[5]; u32 f14; u16 *f18; s32 f1c; u16 *f20; } S;
 extern void func_020835a4(s32 a, s32 b, u16 *c);
 

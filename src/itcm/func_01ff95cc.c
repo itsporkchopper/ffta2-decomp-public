@@ -34,6 +34,7 @@ extern s32 func_01ff958c(R *r);
 extern void func_01ff94dc(E *e);
 extern void func_02004ab8(u32 a, void *b, s32 c, s32 d, s32 e, s32 f);
 #define VCOUNT (*(volatile u16 *)0x4000006)
+#pragma opt_lifetimes off
 void func_01ff95cc(void)
 {
     s32 v;
@@ -49,15 +50,15 @@ void func_01ff95cc(void)
     if (v < 0xbf) {
         return;
     }
-    if (g->rb.count != 0) {
-        e = func_01ff9574(&g->rb);
+    if (rb->count != 0) {
+        e = func_01ff9574(rb);
         goto cond1;
 body1:
         if (e->c != 0) {
             func_01ff94dc(e);
         }
-        g->rb.total -= e->c;
-        e = func_01ff9574(&g->rb);
+        rb->total -= e->c;
+        e = func_01ff9574(rb);
         v = VCOUNT;
         if (v > 0xd1) {
             return;
@@ -66,7 +67,7 @@ body1:
             return;
         }
 cond1:
-        if (func_01ff958c(&g->rb) != 0) goto body1;
+        if (func_01ff958c(rb) != 0) goto body1;
     }
     if (g->ra.count != 0) {
         e = func_01ff9574(&g->ra);

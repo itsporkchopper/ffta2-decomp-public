@@ -35,6 +35,8 @@ extern u8 data_0211e9c8[];
 extern u8 data_0211e9d8[];
 extern u8 data_0211ec20[];
 extern u8 data_027e0000[];
+extern char abs_00001000[];
+extern char abs_00000400[];
 
 extern void func_02007584(u32);
 extern void func_020075ac(void);
@@ -57,13 +59,13 @@ void func_02006eec(void)
     data_0211e9a4.f168 = 0;
     data_0211e9a4.f2c = (u32)data_0211ea98;
     data_0211e9a4.f28 = (u32)data_0211ea98;
-    sz = 0x1000;
+    sz = (s32)abs_00001000;
     if (sz > 0) {
-        top = (u32)data_027e0000 + 0x3f80 - 0x400;
+        top = (u32)data_027e0000 + 0x3f80 - (u32)abs_00000400;
     } else {
         top = 0x27e1380;
     }
-    data_0211e9a4.f188 = (u32)data_027e0000 + 0x3f80 - 0x400;
+    data_0211e9a4.f188 = (u32)data_027e0000 + 0x3f80 - (u32)abs_00000400;
     data_0211e9a4.f184 = top - sz;
     data_0211e9a4.f18c = 0;
     *(u32 *)(data_0211e9a4.f188 - 4) = 0xfddb597d;

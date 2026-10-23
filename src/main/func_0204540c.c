@@ -18,7 +18,7 @@ s32 func_0204540c(u8 *out, s32 a, s32 x, s32 y, s32 e, s32 f) {
 body:
     dx = data_02119bcc[i * 2];
     dy = data_02119bcd[i * 2];
-    n += func_02045218(out == 0 ? 0 : out + n * 2, a, sx, sy, x + dx, y + dy, e, f, sz[1], sz[0]);
+    { s32 tx = x + dx; s32 ty = y + dy; n += func_02045218(out == 0 ? 0 : out + n * 2, a, sx, sy, tx, ty, e, f, sz[1], sz[0]); }
     i++;
 cond:
     if (i < 4) goto body;

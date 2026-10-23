@@ -9,14 +9,18 @@ extern u8 func_020475bc(s32, s32);
 u8 func_02064f50(u32 a, s32 b, s32 c)
 {
     u32 arr[12];
-    s32 yo, xo, cnt, i, best;
+    s32 cnt;
     s32 f1e;
+    s32 i;
+    s32 best;
+    s32 xo;
+    s32 yo;
     if (func_020635d0(a, 0x1d)) return func_02049d5c() % 4;
     f1e = func_020635d0(a, 0x1e);
     yo = 0;
     xo = 0;
-    cnt = func_020bb9e0(5, 0, arr, 12);
     best = 0x400;
+    cnt = func_020bb9e0(5, 0, arr, 12);
     i = 0;
     goto cond;
 body:

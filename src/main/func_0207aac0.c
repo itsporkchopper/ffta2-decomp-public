@@ -78,7 +78,6 @@ b1:
 c1:
     if (n != 0) goto b1;
     n = c->l0c;
-    g = a + 0x6c;
     goto c3;
 b3:
     m = n->next;
@@ -110,5 +109,6 @@ work:
 next:
     n = m;
 c3:
+    g = a + 0x6c;
     if (n != 0) goto b3;
 }

@@ -8,7 +8,7 @@ typedef struct {
 extern G *data_021315e4;
 extern const char data_0211dbdc[];
 extern s32 func_020d3d18(void);
-extern void func_02006be8(char *buf, const char *fmt);
+extern void func_02006be8(char *buf, const char *fmt, u32 v);
 extern u32 func_02013fbc(const char *s);
 extern void func_02013fd8(char *d, const char *s);
 extern void func_020140a0(char *d, const char *s, u32 n);
@@ -28,7 +28,7 @@ BOOL func_020d6364(char *out, u32 *n)
     if (n == 0) {
         return 0;
     }
-    func_02006be8(buf, data_0211dbdc);
+    func_02006be8(buf, data_0211dbdc, data_021315e4->f38);
     len = func_02013fbc(buf) + 1;
     if (out != 0) {
         if (*n < len) {

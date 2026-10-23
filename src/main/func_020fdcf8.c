@@ -14,9 +14,9 @@ void func_020fdcf8(O *o)
     u32 w;
     E *e;
     i = 0;
-    t = (u8 *)o + 0x8a;
     goto c;
 b:
+    t = (u8 *)o + 0x8a;
     w = *(u16 *)(t + (i << 2));
     e = (E *)(t + (i << 2));
     v = 0;

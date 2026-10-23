@@ -7,7 +7,7 @@ extern F data_02131170;
 extern P data_02131168;
 extern B *func_020672ec(void);
 extern void func_02070174(void *);
-extern void func_0201dfac(void);
+extern void func_0201dfac(u32);
 extern void func_0201ffe8(s32);
 extern void func_0201f188(void *);
 extern void func_0203a800(s32);
@@ -15,7 +15,7 @@ void func_020c2e84(void)
 {
     func_02070174((u8 *)func_020672ec() + 0xc46c);
     if ((u32)data_02131170.f0 != 0) {
-        func_0201dfac();
+        func_0201dfac(*(u32 *)&data_02131170);
         data_02131170.f0 = 0;
     }
     if (data_02131168.p != 0) {

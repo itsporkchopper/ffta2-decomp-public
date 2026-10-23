@@ -1067,3 +1067,11 @@ src/ov007/func_ov007_02136a64.c:
 src/ov007/func_ov007_0213e65c.c:
     complete
     .text       start:0x0213e65c end:0x0213e6b4
+
+src/ov007/func_ov007_021407ac.c:
+    complete
+    .text       start:0x021407ac end:0x021409f0
+
+src/ov007/func_ov007_02135a68.c:
+    complete
+    .text       start:0x02135a68 end:0x02135ba8

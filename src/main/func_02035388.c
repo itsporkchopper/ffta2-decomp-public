@@ -48,16 +48,16 @@ extern void func_02009650(void *, void *, u32);
 s32 func_02035388(O *o, I *in) {
     L l;
     u8 *a, *b, *c, *d;
-    s32 w, iw;
     O2 *p;
+    s32 iw, w;
     w = in->f1ac;
     iw = 0x1000 - w;
     p = in->f44;
-    a = func_021146c8(o->h18 * 8 + o->h16 * 32 + o->h14 * 16 + o->h18 * 16);
+    a = func_021146c8(o->h18 * 8 + (o->h16 << 5) + o->h14 * 16 + o->h18 * 16);
     b = a + o->h16 * 16 + o->h16 * 16;
     c = b + o->h14 * 16;
-    data_02128b8c.f350 = b;
     d = c + o->h18 * 8;
+    data_02128b8c.f350 = b;
     l.sv = data_02128e9c;
     switch (in->m) {
     case 4:

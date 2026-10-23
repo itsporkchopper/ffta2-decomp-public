@@ -200,3 +200,7 @@ src/itcm/func_01ff8aa0.c:
 src/itcm/func_01ff9218.c:
     complete
     .text       start:0x01ff9218 end:0x01ff92cc
+
+src/itcm/func_01ff95cc.c:
+    complete
+    .text       start:0x01ff95cc end:0x01ff97b4

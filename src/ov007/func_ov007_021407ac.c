@@ -54,6 +54,7 @@ b3:
     x = 0;
     goto c4;
 b4:
+    b = p + 0x88;
     idx = x + yoff;
     e = (E *)(b + idx * 4);
     if (*(u16 *)(b + idx * 4) == 0xffff) {

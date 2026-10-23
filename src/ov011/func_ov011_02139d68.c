@@ -148,6 +148,7 @@ extern s32 func_02112928(u32, u32, u32);
 extern void func_ov011_0213471c(Obj *);
 extern s32 func_020b27f8(Obj *, u32);
 
+#pragma opt_propagation off
 s32 func_ov011_02139d68(Obj *o, Msg *m)
 {
     St *st = o->st;
@@ -256,7 +257,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
         break;
     }
     case 8: {
-        s32 r = (func_02112334() == 1) ? 0 : 1;
+        s32 r = (func_02112334() == 1) ? z : 1;
         if (o->sub != 0) {
             o->sub->f5 = r;
         }
@@ -329,7 +330,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
                 s32 r = o->f1e4(o, m);
                 if (r == 2) {
                     o->f14 = 1;
-                    *(u32 *)o->f1f4 = func_ov011_0213f1fc(o->h212, &o->f1f8, 1, z, 0);
+                    *(u32 *)o->f1f4 = func_ov011_0213f1fc(o->h212, &o->f1f8, 1, 0, 0);
                     func_020b48f4(o->sub, z);
                 }
                 return r;
@@ -358,7 +359,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
             func_020a2ae8(0xb);
             o->h212 = 0xcb92;
             o->f14 = 1;
-            *(u32 *)o->f1f4 = func_ov011_0213f1fc(o->h212, &o->f1f8, 1, z, 0);
+            *(u32 *)o->f1f4 = func_ov011_0213f1fc(o->h212, &o->f1f8, 1, 0, 0);
             func_020b48f4(o->sub, z);
             break;
         case 4:

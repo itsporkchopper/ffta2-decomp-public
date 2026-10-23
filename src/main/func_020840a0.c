@@ -21,8 +21,9 @@ void func_020840a0(void)
     V3 c;
     V3 b;
     V3 a;
-    V3 *q = &c;
+    V3 *q;
     func_0200523c(0, 0xc0, 0, 0x100, 0, 0x80000, 0x1000, 1, func_0203c118());
+    q = &c;
     b = data_0211a220;
     q->a = 0;
     q->b = 0;

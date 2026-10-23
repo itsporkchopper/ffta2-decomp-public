@@ -1,7 +1,7 @@
 #include "types.h"
 extern u32 func_0205ea6c(u32 a, s32 b);
 extern s32 func_02045f50(u8 *p, u32 a, u32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
-s32 func_020c7ea8(u32 *self, s32 a, s32 b, s32 c, s32 d, s32 e)
+s32 func_020c7ea8(u32 *self, s32 a, s32 b, s32 c, u8 d, u8 e)
 {
     u8 *p = (u8 *)self + 8 + 0x10000;
     u32 n;

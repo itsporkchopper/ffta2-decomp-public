@@ -24,10 +24,10 @@ void func_ov012_02133638(u8 *self) {
     ta = data_ov012_0213745c[self[0x24] * 2];
     tb = data_ov012_0213745e[self[0x24] * 2];
     *(u16 *)(self + 0x1c) = ta;
-    *(u16 *)(self + 0x1e) = tb;
-    *(u16 *)(self + 0x20) = 0xffff;
     key = z + self[0x22] * 100;
     key += self[0x23] * 10;
+    *(u16 *)(self + 0x1e) = tb;
+    *(u16 *)(self + 0x20) = 0xffff;
     key += self[0x24];
     i = 0;
     goto cond;

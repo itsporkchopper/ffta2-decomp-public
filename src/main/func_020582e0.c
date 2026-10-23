@@ -31,13 +31,14 @@ BOOL func_020582e0(W *w, u32 msg, u32 a2, u32 a3, u32 a4, u32 a5)
     u32 r6;
     N *n;
     N *p;
+    const u16 *tab = data_02119c70;
     if (msg != 0x91) return 1;
     ok = 1;
     i = 0;
     goto cond;
 body:
     r6 = func_020582bc((u16)a2, i);
-    buf[i] = func_02041624(w->f5b4[i], r6 | (data_02119c70[i] << 16));
+    buf[i] = func_02041624(w->f5b4[i], r6 | (tab[i] << 16));
     if (buf[i] == 0) {
         ok = 0;
         buf[i] = func_02057fb0(w, 0);
@@ -56,10 +57,10 @@ body:
             if (buf[i] == 0) goto next;
         }
         n = buf[i];
-        n->p10 = func_0203dc74(w->f5a4, data_02119c70[i], r6, a3 == 0, a4);
+        n->p10 = func_0203dc74(w->f5a4, tab[i], r6, a3 == 0, a4);
         func_0203f2f8(n->p10, a5);
         func_0203f330(n->p10, 1);
-        n->fc = r6 | (data_02119c70[i] << 16);
+        n->fc = r6 | (tab[i] << 16);
         func_0203e0e0(w->f5a4, n->p10);
         n->p10->f144 &= ~1;
         w->f5b4[i] = func_020415d8(w->f5b4[i], n);
