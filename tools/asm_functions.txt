@@ -104,3 +104,11 @@ _ffixu
 _fflt
 _ffltu
 _ddiv
+_fmul
+func_020197cc
+_fsub
+func_02019b34
+_ll_udiv
+_s32_div_f
+_u32_div_f
+func_0201de40
