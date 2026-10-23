@@ -1,0 +1,24 @@
+#include "types.h"
+typedef struct { u8 f0, f1; u8 pad[2]; u32 f4; u8 f8[4]; } O;
+extern s32 func_0208b00c();
+extern void func_02009594();
+extern BOOL func_020901dc();
+extern u8 func_02090250();
+extern u32 func_02090298();
+extern BOOL func_020902ec();
+BOOL func_02090384(O *o, s32 a, s32 b)
+{
+    func_02009594(o, 0, 0xc);
+    if (func_0208b00c() == 0) return 0;
+    if (func_020901dc(a, b) == 0) {
+        func_02009594(o, 0, 0xc);
+        return 0;
+    }
+    o->f0 = 1;
+    o->f1 = func_02090250(a, b);
+    o->f4 = func_02090298(a, b);
+    if (o->f4 & 0x40) {
+        func_020902ec(o->f8, a, b);
+    }
+    return 1;
+}

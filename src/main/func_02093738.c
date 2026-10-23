@@ -1,0 +1,59 @@
+#include "types.h"
+typedef struct { s32 f[8]; } G;
+typedef struct { s32 f[5]; } H;
+extern G data_0212ef38;
+extern H data_0212ef24;
+extern u8 data_0211cdfc[];
+extern s32 func_0201d63c();
+extern void func_02006be8();
+extern s32 func_0201fce4();
+extern s32 func_0201fea0();
+extern s32 func_0201f134();
+extern void func_0201ffa4();
+extern void func_0201ffe8();
+extern s32 func_0203a760();
+extern void func_02009594();
+extern void func_0203a788();
+extern void func_02100e34();
+#pragma opt_lifetimes off
+void func_02093738(s32 a)
+{
+    u8 buf[0x20];
+    s32 *base;
+    s32 n;
+    s32 h;
+    s32 p;
+    s32 q;
+    s32 fl;
+    base = (s32 *)data_0212ef38.f[0];
+    if ((s32)base == -1) return;
+    data_0212ef38.f[5] = (s32)base + base[0];
+    data_0212ef38.f[6] = (s32)base + base[1];
+    n = data_0212ef24.f[1];
+    data_0212ef38.f[3] = (s32)base + base[2];
+    data_0212ef38.f[4] = (s32)base + base[3];
+    func_02006be8(buf, data_0211cdfc, func_0201d63c());
+    h = func_0201fce4(n, buf, a, 1);
+    n = func_0201fea0();
+    if (n > 0) {
+        p = func_0201f134(2, n >= 0 ? n : -n, 2, 0);
+        func_0201ffa4(h, p, n);
+    }
+    func_0201ffe8(h);
+    if (n > 0) {
+        data_0212ef38.f[1] = p;
+        data_0212ef38.f[5] = p;
+    } else {
+        data_0212ef38.f[1] = -1;
+        data_0212ef38.f[5] = -1;
+    }
+    if (data_0212ef38.f[6] == data_0212ef38.f[3]) data_0212ef38.f[6] = -1;
+    q = data_0212ef38.f[2];
+    if (q == -1) return;
+    n = func_0203a760(q, 0x200);
+    fl = n >= 0;
+    p = func_0201f134(2, n >= 0 ? n : -n, 2, fl);
+    func_02009594(p, 0, n);
+    func_0203a788(p, q, 0x200, func_02100e34);
+    data_0212ef38.f[7] = p;
+}

@@ -1,0 +1,18 @@
+#include "types.h"
+typedef struct { u8 p0[6]; u16 n6; u8 sz; u8 p9[7]; u16 off; } H;
+typedef struct { H *h; u8 b4; } S;
+extern void func_0208c474(void *, u32, void *);
+void func_0208c50c(S *s, u32 i, void *m)
+{
+    s32 k = 0;
+    u8 *p = (u8 *)s->h + s->h->off;
+    goto cond;
+body:
+    func_0208c474(p, i, m);
+    s = s;
+    k++;
+    p += s->h->sz;
+cond:
+    if (k < s->h->n6) goto body;
+    s->b4 = i;
+}

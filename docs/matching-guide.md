@@ -703,3 +703,13 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   Several drafts are blocked only by this (func_0208a94c, func_0208aac4,
   func_020574dc). Two pool entries for one data symbol that mwcc merges
   (data_0211c9a8 in func_02084284, func_02084560) are also open.
+- Absolute pool constants (SOLVED): when the ROM loads a bare constant from
+  the literal pool with no relocation (`ldr r0,=0xb` where mwcc would emit
+  `mov r0,#11`), declare `extern char abs_0000000b[];` (8 hex digits, the
+  exact word) and pass `(s32)abs_0000000b`. mwcc emits the pool load;
+  `match.py check` accepts the relocation when the original word equals the
+  value, and the build defines the symbol in the LCF (tools/lcf_abs.py).
+  Example: src/main/func_0208aac4.c.
+- Signed 1-bit bitfield getters (`lsl; asr #31`) need `s32 f:1`; setters
+  match with `u32 f:1`. `(e->f4 & 0x80000000) == 0` gives `tst`; `>= 0`
+  gives `cmp`.

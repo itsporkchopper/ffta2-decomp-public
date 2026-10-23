@@ -8,6 +8,7 @@ wibo) -> generate LCF (dsd) -> link (mwldarm) -> rom config + rom build (dsd)
 Usage: python3 tools/configure.py && ninja
 """
 import json
+import re
 import os
 import shlex
 import subprocess
@@ -106,6 +107,23 @@ class Ninja:
         return "\n".join(self.lines) + "\n"
 
 
+ABS_SYMS = "build/abs_syms.txt"
+
+
+def write_abs_syms(srcs) -> None:
+    """Collect abs_XXXXXXXX names used by built sources (see tools/lcf_abs.py).
+    The file is rewritten only when the set changes, so the LCF step reruns
+    only then."""
+    names = set()
+    for src in srcs:
+        names.update(re.findall(r"\babs_[0-9a-f]{8}\b", Path(src).read_text(errors="replace")))
+    text = "".join(f"{n}\n" for n in sorted(names))
+    p = Path(ABS_SYMS)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    if not p.exists() or p.read_text() != text:
+        p.write_text(text)
+
+
 def main() -> int:
     for tool in (WIBO, DSD, CC, LD):
         if not Path(tool).exists():
@@ -127,7 +145,8 @@ def main() -> int:
     n.rule("mwasm", f"{WIBO} {MWCC_DIR}/mwasmarm.exe -proc arm5te $in -o $out",
            description="mwasm $in")
     n.rule("delink", f"{DSD} delink --config-path {CONFIG}", description="delink")
-    n.rule("lcf", f"{DSD} lcf --config-path {CONFIG}", description="lcf")
+    n.rule("lcf", f"{DSD} lcf --config-path {CONFIG} && {PYTHON} tools/lcf_abs.py "
+                  f"{delinks['arm9_lcf_file']} {ABS_SYMS}", description="lcf")
     n.rule("mwld", f"{WIBO} {LD} {' '.join(LD_FLAGS)} @{delinks['arm9_objects_file']} "
                    f"{delinks['arm9_lcf_file']} -o $out", description="link")
     n.rule("rom_config", f"{DSD} rom config --elf $in --config {CONFIG}", description="rom config")
@@ -140,10 +159,11 @@ def main() -> int:
     n.build(["build.ninja"], "configure", implicit=["tools/configure.py", *cfgs, *map(str, sources())])
     n.build(delink_objs, "delink", inputs=cfgs, implicit=[f"{EXTRACT}/config.yaml"])
     n.build([delinks["arm9_lcf_file"], delinks["arm9_objects_file"]], "lcf",
-            inputs=config_files("delinks.txt"))
+            inputs=config_files("delinks.txt"), implicit=[ABS_SYMS, "tools/lcf_abs.py"])
 
     # Only registered (complete) files are built; unmatched drafts may sit in src/.
     wanted = set(link_objs)
+    write_abs_syms([src for src in sources() if f"{BUILD}/{src.with_suffix('.o')}" in wanted])
     for src in sources():
         obj = f"{BUILD}/{src.with_suffix('.o')}"
         if obj not in wanted:

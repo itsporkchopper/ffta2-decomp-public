@@ -16,7 +16,7 @@ typedef struct { u8 pad[4]; u32 f4; } I;
 
 s32 func_0208df08(O *o, I *in)
 {
-    s32 a, b;
+    s32 b, a;
     u16 *r;
     func_02009594(o, 0, 0x30);
     o->f8 = 0x7fff;

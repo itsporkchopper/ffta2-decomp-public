@@ -1,0 +1,45 @@
+#include "types.h"
+typedef struct { u8 p0[0x37]; u8 f37; } G;
+extern G data_0212eed0;
+typedef struct { u8 p0[0x10]; u8 f10; } Q;
+extern s32 func_020d0bf8(s32);
+extern Q *func_020bcb88(void);
+extern s32 func_020ba3b4(s32, s32, s32, s32);
+s32 func_02091c6c(s32 a)
+{
+    u32 t;
+    Q *q = func_020bcb88();
+    t = 0;
+    if (q != 0) t = q->f10;
+    data_0212eed0.f37 = 0;
+    if (func_020d0bf8(0x61a) != 0 || func_020ba3b4(1, 1, 1, 1) <= 0) {
+        data_0212eed0.f37 = 2;
+        return 0x10;
+    }
+    switch (t) {
+    case 0:
+    case 8:
+        if (func_020ba3b4(2, 1, 1, 1) <= 0) {
+            data_0212eed0.f37 = 1;
+            return 0x10;
+        }
+        break;
+    case 1:
+    case 10:
+        if (func_020ba3b4(8, 1, 1, 1) <= 0) {
+            data_0212eed0.f37 = 1;
+            return 0x10;
+        }
+        break;
+    case 2: case 3: case 4: case 5: case 6: case 7: case 9:
+        break;
+    default:
+        goto ret;
+    }
+    if (func_020d0bf8(0x61b) != 0) {
+        data_0212eed0.f37 = 1;
+        return 0x10;
+    }
+ret:
+    return a;
+}

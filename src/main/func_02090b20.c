@@ -1,0 +1,89 @@
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
+#include "types.h"
+typedef struct { u8 a; u8 b; u8 pad[2]; u32 flags; u32 x; } E;
+typedef struct { u8 pad[0xa8]; u8 f_a8[0x18]; u32 c0; s32 b0 : 1; s32 b1 : 1; s32 b2 : 1; s32 b3 : 1; } G;
+typedef struct { u8 pad[0xc4]; u32 w; } G2;
+typedef struct { u32 pad : 10; s32 f : 1; } Q;
+extern G *data_0212eea8;
+extern s32 func_0208f200();
+extern void func_0208fb04(s16 *);
+extern s32 func_02090184(u8 *);
+extern s32 func_02090384(E *, u32, u32);
+extern void func_020921c0();
+extern Q *func_020bca7c();
+extern u32 _u32_div_f(u32, u32);
+extern s32 _s32_div_f(s32, s32);
+extern void func_0208fa4c(s32, s32);
+extern void func_0208fc00(u32);
+extern void func_02009594();
+extern void func_0209001c();
+extern void func_0201ebc8();
+
+void func_02090b20(u32 a0)
+{
+    struct { s16 o0c, o0e, o10; s16 r[4]; u8 b[4]; u8 pad[2]; E e; } L;
+    s16 mn;
+    u32 x, y;
+    u32 sc;
+    s32 t;
+
+    if (func_0208f200() == 0) return;
+    func_0208fb04(L.r);
+    mn = 0x300;
+    if (func_02090184(L.b) != 0) {
+        y = L.b[1];
+        goto ycond;
+ybody:
+        x = L.b[0];
+        goto xcond;
+xbody:
+        if (func_02090384(&L.e, x & 0xff, y & 0xff) != 0) {
+            if ((L.e.flags & 0xd) == 0) {
+                func_020921c0(&L.o10, &L.o0e, &L.o0c, (s16)x, L.e.b, (s16)y);
+                if (L.o0e < mn) mn = L.o0e;
+            }
+        }
+        x++;
+xcond:
+        if (x < (u32)(L.b[0] + L.b[2])) goto xbody;
+        y++;
+ycond:
+        if (y < (u32)(L.b[1] + L.b[3])) goto ybody;
+    }
+    if (mn != 0x300) {
+        if (func_020bca7c()->f != 0) mn -= 0x40;
+        else mn -= 0x20;
+        if (mn < L.r[1]) L.r[1] = mn;
+    }
+    L.r[3] += 4;
+    x = L.r[2] - L.r[0];
+    y = L.r[3] - L.r[1];
+    sc = _u32_div_f(0x100000, x);
+    t = _u32_div_f(0xc0000, y);
+    if (sc >= (u32)t) sc = t;
+    t = 0x100 - ((x * sc) >> 12);
+    L.r[0] = L.r[0] - _s32_div_f((t / 2) << 12, sc);
+    t = 0xc0 - ((y * sc) >> 12);
+    L.r[1] = L.r[1] - _s32_div_f((t / 2) << 12, sc);
+    ((G2 *)data_0212eea8)->w = 0;
+    if (a0 <= 1) {
+        func_0208fa4c(L.r[0], L.r[1]);
+        func_0208fc00(sc);
+        func_02009594(data_0212eea8->f_a8, 0, 0x16);
+    } else {
+        data_0212eea8->b0 = 1;
+        if (data_0212eea8->b0 != 0) {
+            func_0209001c(L.r[0], L.r[1], a0, 0, 1);
+            func_0201ebc8(data_0212eea8->f_a8, 0x1000, 0, (s16)sc, (s16)a0);
+            data_0212eea8->c0 = 0;
+        } else {
+            func_0209001c(L.r[0], L.r[1], a0, 0, 0);
+            func_0201ebc8(data_0212eea8->f_a8, 0, 0, 0x4000, (s16)a0);
+            data_0212eea8->c0 = 0x1000 - sc;
+        }
+        data_0212eea8->b3 = 1;
+        data_0212eea8->b1 = 1;
+    }
+    data_0212eea8->b2 = 1;
+}

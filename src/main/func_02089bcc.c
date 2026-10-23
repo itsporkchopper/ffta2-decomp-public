@@ -1,0 +1,87 @@
+#include "types.h"
+
+typedef struct T { u8 pad[0xc]; void (*f0c)(u32); } T;
+typedef struct P { u8 pad[0xf]; u8 f0f; } P;
+
+extern void func_0208a404(void);
+extern u32 func_02093e18(void);
+extern s32 func_0208959c(T *t, u32 a);
+extern s32 func_0210cf04(void);
+extern s32 func_02020014(void);
+extern s32 func_0206f084(void);
+extern void func_02093e0c(u32 a);
+extern u32 *func_020bca7c(void);
+extern u8 *func_020672ec(void);
+extern void func_020bcea8(u32 a);
+extern void func_0208fac0(s16 *a, s16 *b);
+extern void func_02091a4c(s32 a, s32 b);
+extern void func_02096050(void);
+extern s32 func_02091b04(void);
+extern void func_02020ef0(u32 a, u32 b);
+extern s32 func_02020e98(void);
+extern void func_02020b00(void);
+extern s32 func_02020ae4(void);
+extern void func_02020b14(void);
+extern s32 func_02089b4c(T *t);
+extern void func_02093b84(u32 a);
+extern void func_02093acc(u32 a);
+extern void func_020d3a80(u32 a);
+extern P *func_020bcb88(void);
+extern void func_02098db0(u32 a, u32 b);
+
+s32 func_02089bcc(T *t)
+{
+    s16 pr[2];
+    u32 r4;
+    s32 r;
+    u32 *p;
+
+    func_0208a404();
+    r4 = func_02093e18();
+    r = func_0208959c(t, 0x90bd);
+    if (r != 0) return r;
+    if (func_0210cf04() != 0) {
+        r = func_0208959c(t, 0x90c1);
+        if (r != 0) return r;
+    }
+    for (;;) {
+        if (func_02020014() != 0 && func_0206f084() != 0) break;
+        t->f0c(1);
+    }
+    func_02093e0c(0x28);
+    p = func_020bca7c();
+    *p |= 0x200;
+    func_020bcea8(*(u32 *)(func_020672ec() + 0xc918));
+    func_0208fac0(&pr[1], &pr[0]);
+    func_02091a4c(pr[1], pr[0]);
+    func_02096050();
+    if (func_02091b04() != 0) {
+        func_02020ef0(0x20, 0);
+        for (;;) {
+            if (func_02020e98() == 0) break;
+            t->f0c(1);
+        }
+        func_02020b00();
+        for (;;) {
+            if (func_02020ae4() != 0) break;
+            t->f0c(1);
+        }
+        func_02020b14();
+    }
+    t->f0c(1);
+    r = func_02089b4c(t);
+    t->f0c(1);
+    p = func_020bca7c();
+    *p &= ~0x200;
+    if (r == 0) {
+        func_02093b84(0);
+        func_02093e0c(0x28);
+        func_02093acc(0);
+        func_020d3a80(2);
+    } else {
+        func_02093e0c(r4);
+        t->f0c(1);
+        func_02098db0(func_020bcb88()->f0f, 0x64);
+    }
+    return r;
+}

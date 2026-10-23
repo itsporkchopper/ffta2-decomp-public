@@ -240,6 +240,9 @@ def check(func: str, src: Path | None, mwcc: str, quiet: bool = False) -> bool:
             elif tgt is None:
                 if ours[off:off + step] != orig[off:off + step] and o is None:
                     bad_offsets.add(off)
+            elif o is None and re.fullmatch(r"abs_[0-9a-f]{8}", rs["name"]) and rtype == 2 \
+                    and struct.unpack_from("<I", orig, off)[0] == tgt:
+                pass  # absolute symbol defined by tools/lcf_abs.py: links to the same word
             elif o is None:
                 problems.append(f"{addr:#x}: we relocate to {rs['name']}, original has no relocation")
                 bad_offsets.add(off)

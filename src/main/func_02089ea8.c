@@ -41,7 +41,7 @@ s32 func_02089ea8(T *t, u16 b)
     Q q;
     u32 h;
     s32 r;
-    u32 n = 5;
+    u8 n;
     s32 i;
     u16 *hp;
 
@@ -65,16 +65,16 @@ s32 func_02089ea8(T *t, u16 b)
     a.w[3] = func_020850f8(0x2348, 0, 0);
     a.h[3] = 3;
     a.w[4] = func_020850f8(0x23d4, 0, 0);
-    bb.f20 = 7;
     a.h[4] = 4;
-    a.b0 = n;
+    n = 5;
     bb.b1a = n;
     bb.b1b = 0;
-    bb.b1c = 0;
+    bb.f20 = 7;
     bb.b38 = 0x48;
-    hp = a.h;
-    for (i = 0; i < (u8)n; i++) {
-        if (b == hp[i]) {
+    bb.b1c = 0;
+    a.b0 = n;
+    for (i = 0; i < n; i++) {
+        if (b == a.h[i]) {
             bb.b1b = i;
             break;
         }

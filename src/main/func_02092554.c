@@ -1,0 +1,23 @@
+#include "types.h"
+typedef struct { u32 f0 : 1; } F;
+extern s32 data_0212ef14;
+extern F data_0212ef1c;
+extern s32 func_0201e3a8();
+extern s32 func_0201e36c();
+extern s32 func_0201e2a0();
+extern void func_02092514();
+extern void func_02092804();
+void func_02092554(void)
+{
+    volatile s32 t;
+    s32 r;
+    if (data_0212ef14 == 0) return;
+    if (data_0212ef1c.f0 != 0) {
+        if (func_0201e3a8() != 0) return;
+    }
+    data_0212ef1c.f0 = 0;
+    if (func_0201e36c(1) >= 0x20) return;
+    r = func_0201e2a0(func_02092514, 1, 0, func_02092804);
+    t = r;
+    *(s32 *)&data_0212ef1c = r;
+}

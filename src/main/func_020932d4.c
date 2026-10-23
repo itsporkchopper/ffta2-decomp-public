@@ -1,0 +1,21 @@
+#include "types.h"
+typedef struct { u8 pad[0x10]; u8 w; u8 h; u8 pad2[2]; u8 e[1]; } S;
+typedef struct { u16 h0; u8 b2; u8 b3; } E;
+extern E *func_02092808();
+extern s32 func_02042d8c();
+extern u8 *func_020672ec(void);
+extern void *func_0205d570();
+BOOL func_020932d4(S *s, s32 x, s32 y, u32 h)
+{
+    E *e;
+    if (x < 0 || y < 0 || !(x < s->w && y < s->h)) return 0;
+    e = func_02092808(s, x, y);
+    if (e->h0 > h) return 0;
+    if (e->h0 == 0) return 1;
+    if (e->b2 == x && e->b3 == y) return 1;
+    if (func_02042d8c(s->e, (s8)x, (s8)y) == 0) return 0;
+    switch ((s32)func_0205d570(func_020672ec() + 0x1b8 + 0x9c00, (u8)x, (u8)y)) {
+    default: return 0;
+    case 0: return 1;
+    }
+}
