@@ -25,6 +25,7 @@ extern s32 func_0203c30c(u32, u32, s32, s32, s32, u32, u32, u32, u32, u32, u32);
 extern BOOL func_02040740(u32);
 extern u16 func_02065d80(u32);
 typedef struct { u8 pad[4]; u32 f4; u8 b0, b1; u8 pad2[2]; } SB;
+#pragma opt_common_subs off
 void func_02065780(u8 *a, O *o)
 {
     s32 x, z, tx, tz, y, r6;

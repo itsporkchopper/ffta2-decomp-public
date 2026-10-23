@@ -622,3 +622,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   pointer when the flag test folds otherwise.
 - A 4-byte struct copy (`p[1] = p[0]`, `struct {u8 a,b,c,d;}`) fixed byte
   load/store scheduling.
+- Pointer-typed locals (`void *s4`, `void **tab`) fixed a
+  `cmpne r0,r1` vs `cmpne r1,r0` operand order that integer types could not.
+- `cmp 1; cmpne 2; bne` needs `if (r != 1 && r != 2) goto no;`;
+  `r == 1 || r == 2` becomes a sub/cmp range test.

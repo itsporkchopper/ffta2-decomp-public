@@ -1,0 +1,75 @@
+#include "types.h"
+typedef struct { u8 pad[0xc]; void (*f)(s32); } Vt;
+typedef struct { u8 pad[0xc90c]; Vt *vt; u8 pad2[0xc]; u32 f91c; } G;
+typedef struct {
+    u8 a;
+    u8 b;
+    u16 pad : 9;
+    u16 fl : 1;
+    u16 pad2 : 6;
+    u8 pad3[8];
+    u32 c;
+    u32 d;
+    u8 pad4[0x38 - 0x14];
+} T;
+extern const char data_0211c6b4[];
+extern void func_01ff9218(void *, const char *, ...);
+extern void func_02009594(void *, u32, u32);
+extern G *func_020672ec(void);
+extern u8 *func_020b4e18(s32, s32);
+extern s32 func_020b5424(s32, s32);
+extern u8 func_020475bc(s8, s8);
+extern void func_020700dc(void *);
+extern s32 func_020701f8(void *);
+extern void func_02070174(void *);
+extern u32 func_0207b874(void);
+extern void func_0207bbfc(u32, void *, void *, s32, s32, s32, s32, s32);
+extern void func_020827f8(void *, u32, s32, s32);
+extern void func_0206d530(void);
+s32 func_0206c458(void *s)
+{
+    T t;
+    s32 v24;
+    s32 v20;
+    s32 v1c;
+    s32 v18;
+    s32 v14;
+    s32 v10;
+    u8 *h;
+    s32 x, y;
+    func_02009594(&t, 0, 0x38);
+    func_01ff9218(s, data_0211c6b4, &v24, &v18, &v14, &v20, &v1c, &v10);
+    t.a = v18;
+    t.b = v14;
+    t.c = v1c;
+    t.d = v20;
+    t.fl = (u16)v10;
+    h = func_020b4e18(v24, 1);
+    x = v18 - func_020b5424(v24, 0x2e);
+    y = v14 - func_020b5424(v24, 0x2f);
+    h[0xa] = func_020475bc((s8)x, (s8)y);
+    func_020700dc((u8 *)func_020672ec() + 0xc46c);
+    for (;;) {
+        if (func_020701f8((u8 *)func_020672ec() + 0xc46c) != 0) break;
+        func_020672ec()->vt->f(1);
+    }
+    {
+        G *g = func_020672ec();
+        g->f91c = func_0207b874();
+    }
+    {
+        G *g1 = func_020672ec();
+        G *g2 = func_020672ec();
+        u32 p = func_020b5424(v24, 0x2e);
+        u32 q = func_020b5424(v24, 0x2f);
+        func_0207bbfc(g1->f91c, g2, &t, 1, v24, (u8)p, (u8)q, 1);
+    }
+    func_02070174((u8 *)func_020672ec() + 0xc46c);
+    {
+        G *g1 = func_020672ec();
+        G *g2 = func_020672ec();
+        func_020827f8(g1, g2->f91c, 0, 0);
+    }
+    func_0206d530();
+    return 2;
+}

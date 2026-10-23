@@ -1,0 +1,15 @@
+#include "types.h"
+extern void func_02047564(s32 a, s8 *b, s8 *c);
+extern void func_0206e018(s32 a, u8 *b, u8 *c);
+extern void func_0206e414(s32 a, s32 b, s32 c);
+
+void func_0206e460(s32 a, s32 b)
+{
+    s8 x, y;
+    u8 p, q;
+    func_02047564(b, &x, &y);
+    func_0206e018(a, &p, &q);
+    p = p + x;
+    q = q + y;
+    func_0206e414(a, p, q);
+}
