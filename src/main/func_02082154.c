@@ -25,9 +25,11 @@ extern void func_02059a8c(s32, s32);
 extern s32 func_020643e8(s32);
 void func_02082154(S *s, s32 flag, T *t)
 {
+/*D0*/
     s32 i;
     s32 ok;
     s32 v;
+/*D1*/
     s->f93d = s->f93d + 1;
     if (s->f93d > 1) return;
     func_020660f4(func_020672ec() + 0x9db8, 1, 1);

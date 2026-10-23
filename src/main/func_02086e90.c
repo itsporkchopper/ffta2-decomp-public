@@ -1,0 +1,92 @@
+#include "types.h"
+
+typedef struct G {
+    u8 pad0[8];
+    s32 f8;
+    s32 fc;
+    s32 f10;
+    s32 f14;
+    u8 pad1[0x2d0 - 0x18];
+    u32 b0 : 1;
+    u32 b1 : 1;
+    u32 b2 : 1;
+} G;
+
+typedef struct A {
+    u32 flags;
+    u32 mode;
+    u8 vol;
+    u8 p9;
+    u16 fa;
+    u8 fc;
+} A;
+
+extern G data_0212eb3c;
+extern s32 func_02086e60(s32 a, s32 b);
+
+s32 func_02086e90(A *a)
+{
+    G *g;
+
+    u32 v = a->vol;
+    if (v > 100) {
+        v = 100;
+    }
+    a->vol = v;
+    if (a->flags & 1) {
+        g = &data_0212eb3c;
+        if (g->b1 == 0) {
+            switch (a->mode) {
+            case 1:
+            case 2:
+                g->f8 = ((a->vol - 100) << 16) / 100;
+                break;
+            case 3:
+            case 4:
+                g->f8 = (a->vol << 16) / 100;
+                break;
+            }
+            data_0212eb3c.f10 = func_02086e60(1, a->fa);
+            data_0212eb3c.b0 = a->fc & 1;
+            if (a->mode == 1 || a->mode == 4) {
+                if (data_0212eb3c.f10 < 0) {
+                    goto n1;
+                }
+            }
+            if (a->mode == 2) {
+            }
+n1:
+            ;
+        } else {
+            g->b1 = 0;
+        }
+    }
+    if (a->flags & 2) {
+        g = &data_0212eb3c;
+        if (g->b2 == 0) {
+            switch (a->mode) {
+            case 1:
+            case 2:
+                g->fc = ((a->vol - 100) << 16) / 100;
+                break;
+            case 3:
+            case 4:
+                g->fc = (a->vol << 16) / 100;
+                break;
+            }
+            data_0212eb3c.f14 = func_02086e60(2, a->fa);
+            if (a->mode == 1 || a->mode == 4) {
+                if (data_0212eb3c.f14 < 0) {
+                    goto n2;
+                }
+            }
+            if (a->mode == 2) {
+            }
+n2:
+            ;
+        } else {
+            g->b2 = 0;
+        }
+    }
+    return 1;
+}

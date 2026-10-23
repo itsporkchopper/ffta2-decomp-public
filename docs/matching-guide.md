@@ -673,3 +673,5 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   stack objects work better as separate locals declared in reverse memory
   order. In goto loops `if (c) a = x; else a = y;` fixed a cmov schedule
   that the ternary did not.
+- A stack s8 param the ROM loads with ldrsb: declare `s32 p` and read
+  `*(s8 *)&p`.

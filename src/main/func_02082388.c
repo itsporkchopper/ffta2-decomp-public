@@ -1,0 +1,89 @@
+#include "types.h"
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
+typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
+typedef struct { u8 pad[0xc93d]; s8 f93d; } S;
+typedef struct { u8 pad0[0xc000 + 0x90c]; T *f90c; } Z;
+extern s32 func_020672ec(void);
+extern void func_02059a8c(s32, s32);
+extern void func_0206ed84(void);
+extern void func_020660f4(s32, s32, s32);
+extern s32 func_020643e8(s32);
+extern void func_02081b38(s32, s32, T *);
+extern void func_020a2824(void);
+extern s32 func_020a2840(s32);
+extern void func_02027fb8(void);
+extern void func_0206dbec(void);
+extern void func_0205ece8(s32, s32);
+extern void func_02067174(s32, void *);
+extern void func_0206ec2c(void);
+extern void func_02022e8c(s32);
+extern void func_02057d30(s32, s32);
+extern void func_0206e2d8(void);
+extern void func_0206f0bc(s32);
+extern s32 func_0206f124(void);
+extern void func_0206dd60(s32);
+extern void func_0205ec30(s32, s32);
+extern s32 func_020adbe4(void);
+extern void func_020ad788(void);
+void func_02082388(S *s, T *t, s32 a, s32 b, s32 e)
+{
+    s32 v;
+    s->f93d = s->f93d - 1;
+    if (s->f93d > 0) return;
+    if (s->f93d < 0) {
+        s->f93d = 0;
+        return;
+    }
+    func_02059a8c((s32)s + 0x9db8, 1);
+    func_0206ed84();
+    if (a == 0) {
+        func_020660f4(func_020672ec() + 0x9db8, b, 0);
+        for (;;) {
+            if (func_020672ec() == 0) {
+                v = 1;
+            } else {
+                v = func_020643e8(func_020672ec() + 0x9db8);
+            }
+            if (v != 0) break;
+            t->f0c(1);
+        }
+    }
+    for (;;) {
+        if (*(s32 *)(func_020672ec() + 0x3dd0) == 0) break;
+        t->f0c(1);
+    }
+    func_02081b38((s32)s + 0x9db8, e, t);
+    func_020a2824();
+    for (;;) {
+        if (func_020a2840(1) != 0) break;
+        t->f0c(1);
+    }
+    func_02027fb8();
+    func_0206dbec();
+    func_0205ece8((s32)s + 0x9db8, 1);
+    func_02067174((s32)s + 0x9db8, ((Z *)s)->f90c);
+    func_0206ec2c();
+    do {
+        t->f0c(1);
+        if (func_020672ec() == 0) {
+            v = 1;
+        } else {
+            v = func_020643e8(func_020672ec() + 0x9db8);
+        }
+    } while (v == 0);
+    func_02022e8c(0);
+    func_02057d30((s32)s + 0x9db8, 1);
+    func_0206e2d8();
+    func_0206f0bc(1);
+    goto c3;
+b3:
+    t->f0c(1);
+c3:
+    if (func_0206f124() == 0) goto b3;
+    func_0206dd60(0x1f);
+    func_0205ec30((s32)s + 0x9db8, 1);
+    if (func_020adbe4() == 0) return;
+    func_020ad788();
+}
