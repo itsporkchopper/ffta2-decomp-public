@@ -489,3 +489,9 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   found exact matches. Moving a store above the call that produces the next
   value fixed r0/r1 swaps. Write `o->a = (o->a + d) & m; o->b = o->a >> 12;`
   directly instead of through a temp.
+- A dead stack store of a call result (`str r0,[sp]`) needs a `volatile`
+  local plus a separate temp (`rr = f(); a0 = rr; o->f = rr;`). A local
+  struct initialised with `V s = {0, 0, 0, 0};` matched where explicit zero
+  stores did not.
+- Open: a mul-indexed loop where the ROM keeps `i` in a lower register than
+  the mul result (func_02031c98, func_02032bb8); nothing tried fixes it.

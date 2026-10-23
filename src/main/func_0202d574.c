@@ -52,8 +52,12 @@ void func_0202d574(u8 *o, s32 t)
     V16 vd;
     M4 m2;
     M4 m1;
-    s32 w0, w1, w4;
+    /*S*/
+    s32 w0;
+    s32 w1;
+    s32 w4;
     s32 v;
+    /*E*/
 
     va = func_ov000_01fff130((u8 *)r + 0xa4, q);
     w0 = func_ov000_01ffeff4((u8 *)r + 0x27c, q);

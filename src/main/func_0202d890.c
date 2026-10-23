@@ -50,6 +50,7 @@ extern u32 func_02013f88(void);
 extern u32 func_02002cc0(u32, u32);
 
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 void func_0202d890(u8 *o, s32 t)
 {
     V16 vb;
@@ -61,17 +62,18 @@ void func_0202d890(u8 *o, s32 t)
     M4 m2;
     M4 m1;
     /*S*/
-    u32 v;
-    s32 q;
-    s32 w4;
-    s32 idx;
+    /*S*/
     R *r;
-    K *n;
-    K *p1;
-    K *p;
+    s32 idx;
     K *p2;
-    H *h;
+    s32 q;
     s32 w;
+    s32 w4;
+    H *h;
+    K *p;
+    K *p1;
+    K *n;
+    u32 v;
     /*E*/
 
     r = *(R **)(o + 0xec);

@@ -1,0 +1,88 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad0[0xa0];
+    u8 a0, a1, a2;
+    u8 fl : 1;
+    u16 a4, a6, a8, aa;
+    u8 pad2[4];
+    u32 b0, b4;
+    u8 pad3[0xc4 - 0xb8];
+    u32 c4;
+} N;
+
+typedef struct {
+    u8 pad[2];
+    u8 lo : 3;
+    u8 bit : 1;
+} G;
+
+extern G *data_021289d8;
+extern void func_02036d10(N *);
+extern void func_02009650(void *, void *, u32);
+extern u32 func_02030214(u32, u32);
+extern u32 func_0201f1bc(u32);
+extern s32 func_02036df0(N *);
+
+#pragma opt_propagation off
+u8 *func_02036f48(N *n, s8 *p) {
+    u32 sz;
+    s32 t;
+    func_02036d10(n);
+    t = *p++;
+    n->a0 = t;
+    if ((u8)t == 0xff) return p;
+    n->a2 = p[1];
+    func_02009650(p + 3, &n->a4, 2);
+    func_02009650(p + 5, &n->a6, 2);
+    func_02009650(p + 7, &n->a8, 2);
+    func_02009650(p + 9, &n->aa, 2);
+    p += 0xf;
+    if (data_021289d8->bit != 0) n->fl = 1;
+    else n->fl = 0;
+    if (n->a2 != 0) {
+        switch (n->a0) {
+        case 0: case 0x80: sz = n->a2 << 6; break;
+        case 1: case 0x81: sz = n->a2 << 10; break;
+        case 6: case 7: case 8: sz = n->a2 << 1; break;
+        default: return 0;
+        }
+        if (n->fl) {
+            n->b4 = (u32)p;
+            p += sz;
+        } else {
+            n->b4 = func_02030214(sz, 2);
+            func_02009650(p, (void *)n->b4, sz);
+            p += sz;
+        }
+    }
+    switch (n->a0) {
+    case 0: sz = (n->a4 * n->a6) / 2; break;
+    case 1: case 6: case 7: sz = n->a4 * n->a6; break;
+    case 8: sz = (n->a4 * n->a6) / 4; break;
+    case 0x80: sz = n->a4 * n->a6 * 4; break;
+    case 0x81: sz = n->a4 * n->a6 * 4; break;
+    case 2: sz = n->a4 * n->a6 * 2; break;
+    case 3: sz = n->a4 * n->a6 * 3; break;
+    case 4: sz = n->a4 * n->a6 * 4; break;
+    case 0xff: return p;
+    default: return p;
+    }
+    if (n->fl) {
+        n->b0 = (u32)p;
+        p += sz;
+    } else {
+        if (sz > func_0201f1bc(5)) n->b0 = func_02030214(sz, 0);
+        else n->b0 = func_02030214(sz, 2);
+        func_02009650(p, (void *)n->b0, sz);
+        p += sz;
+    }
+    switch (n->a0) {
+    case 6: n->c4 = 6; break;
+    case 7: n->c4 = 1; break;
+    case 8: n->c4 = 5; break;
+    default: n->c4 = 0; break;
+    }
+    func_02036df0(n);
+    return p;
+}

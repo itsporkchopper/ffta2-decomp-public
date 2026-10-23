@@ -1,0 +1,20 @@
+#include "types.h"
+
+extern void func_020387e8(void *, void *);
+extern void func_02039200(void *, void *);
+extern void func_020375dc(void *, void *);
+
+void func_020387f0(u8 *p, void *q)
+{
+    switch (p[1]) {
+    case 0:
+        func_020387e8(p, q);
+        return;
+    case 1:
+        func_02039200(p, q);
+        return;
+    case 2:
+        func_020375dc(p, q);
+        return;
+    }
+}

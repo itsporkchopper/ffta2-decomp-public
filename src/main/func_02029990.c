@@ -19,8 +19,14 @@ extern void func_02028874(S *s, V *v);
 s32 func_02029990(S *self, u32 unused)
 {
     V Dv, C, B, A, out;
-    s32 l3, l2, a, t, e, r;
-    u8 *d = self->d;
+    s32 l2;
+    s32 a;
+    s32 t;
+    u8 *d;
+    s32 e;
+    s32 l3;
+    s32 r;
+    d = self->d;
 
     if (func_020286b0(self) == 0) return 1;
     if (func_02029ee4(d + 0xac, self, (u8 *)self + 0xfc, &A) == 0) return 0;

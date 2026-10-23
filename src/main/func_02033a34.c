@@ -89,7 +89,7 @@ void func_02033a34(O *o, void *arg)
             *(s32 *)((u8 *)o + 0xf8) = *(s32 *)((u8 *)o + 0x250);
         } else {
             y = func_020031a0();
-            y = -y + (s32)0xffffc001;
+            y = -y; y += (s32)0xffffc001;
             *(s32 *)((u8 *)o + 0xf8) = y;
             *(s32 *)((u8 *)o + 0x250) = y;
         }

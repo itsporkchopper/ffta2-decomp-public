@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 typedef struct { u8 a : 1; u8 b : 1; u8 c : 1; } In;
 typedef struct {
@@ -11,12 +12,14 @@ extern void func_02034d14(Out *);
 extern void func_02009650(void *, void *, u32);
 extern void *func_02030214(u32, u32);
 extern s32 func_02036aac(s32, s32, s32);
-u8 *func_02034e48(Out *o, u8 *p) {
-
+u8 *func_02034e48(Out *o, u8 *in) {
+    u8 *p;
+    u32 n;
     s32 i;
     s32 f;
-    u32 n;
+
     func_02034d14(o);
+    p = in;
     f = p[0];
     o->a = f & 1;
     o->b = f >> 1;
@@ -83,11 +86,13 @@ u8 *func_02034e48(Out *o, u8 *p) {
         p += n;
     }
     if (o->a) {
-        n = (o->h10 * 3 + (o->h12 << 2)) << 1;
+        n = o->h10 * 3;
+        n = (n + (o->h12 << 2)) << 1;
         if (o->d) {
             o->f170 = (u32)p;
-            o->f174 = (u32)p + n;
-            p += n + n;
+            p += n;
+            o->f174 = (u32)p;
+            p += n;
         } else {
             o->f170 = (u32)func_02030214(n, 0);
             func_02009650(p, (void *)o->f170, n);
@@ -115,9 +120,13 @@ u8 *func_02034e48(Out *o, u8 *p) {
         }
         p += n;
         o->f184 = (u32)func_02030214(o->h1c << 2, 0);
-        for (i = 0; i < o->h1c; i++) {
-            ((u32 *)o->f184)[i] = func_02036aac(o->fc, 0x52, ((u8 *)o->f180)[i]);
+        n = 0;
+        goto c1c;
+        b1c: {
+            ((u32 *)o->f184)[n] = func_02036aac(o->fc, 0x52, ((u8 *)o->f180)[n]);
+            n++;
         }
+        c1c: if ((s32)n < o->h1c) goto b1c;
     }
     return p;
 }

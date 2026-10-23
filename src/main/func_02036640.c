@@ -6,8 +6,14 @@ void func_02036640(P *in, P *out, P *p, s32 n) {
     s32 i = 0;
     goto cond;
 body:
-    out->x = ((in->x * p->x) >> 12) - 0x800;
-    out->y = ((in->y * p->y) >> 12) - 0x800;
+    {
+        u32 a = in->x;
+        u32 b = in->y;
+        u32 c = a * p->x;
+        u32 d = b * p->y;
+        out->x = (c >> 12) - 0x800;
+        out->y = (d >> 12) - 0x800;
+    }
     i++;
     in++;
     out++;
