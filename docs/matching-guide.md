@@ -502,3 +502,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `sub r8,r8,r8`). Pool-init loops: raw `base + off` arithmetic under
   `opt_strength_reduction off` + `opt_common_subs off` gives per-branch
   `mul` and hoisted size registers. An 8-byte copy as s64 gives ldm/stm.
+- Dead empty or sum-only loops the ROM keeps need a volatile bound
+  (`((volatile O *)o)->h14`) plus the goto-cond form. A chained pointer bump
+  matches as `a = p; p += n; b = p; p += n;`.

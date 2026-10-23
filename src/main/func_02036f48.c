@@ -31,7 +31,7 @@ u8 *func_02036f48(N *n, s8 *p) {
     func_02036d10(n);
     t = *p++;
     n->a0 = t;
-    if ((u8)t == 0xff) return p;
+    if ((t & 0xff) == 0xff) return p;
     n->a2 = p[1];
     func_02009650(p + 3, &n->a4, 2);
     func_02009650(p + 5, &n->a6, 2);

@@ -1,8 +1,7 @@
 #include "types.h"
-typedef struct { u32 id; s32 (*fn)(void *); } T;
-s32 func_0203c094(void *a, u32 id, T *t0, s32 n)
+typedef struct { u32 id; u32 fn; } T;
+s32 func_0203c094(void *a, u32 id, T *t, s32 n)
 {
-    T *t = t0;
     s32 i;
     s32 r;
     r = -1;
@@ -10,7 +9,8 @@ s32 func_0203c094(void *a, u32 id, T *t0, s32 n)
     goto cond;
 body:
     if (t->id == id) {
-        r = t->fn(a);
+        t = (T *)t->fn;
+        r = ((s32 (*)(void *))t)(a);
         goto done;
     }
     i++;

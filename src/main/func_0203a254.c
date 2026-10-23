@@ -16,7 +16,7 @@ typedef struct { S *s; s16 id; u16 f6; u32 f8; s8 fc; u8 fd, fe, ff; } C;
 typedef struct { u8 pad[0xc]; u32 f0c; } G;
 typedef struct { u8 pad[0x223]; } X;
 extern C *data_02128f44;
-extern C ***data_02128f3c;
+extern C **data_02128f3c;
 extern G *data_021289dc;
 extern X ***data_02128b84;
 extern s32 func_020290b4(s32, s32);
@@ -25,30 +25,32 @@ extern void func_0203761c(E *, s32, s32, s32);
 extern void func_0203a4cc(C *, X *, s32);
 extern void func_0202fac0(s32, s32, s32, s32, s32, s32, s32);
 
-s32 func_0203a254(C *c, s32 idx) {
-    s32 i;
+#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
+s32 func_0203a254(C *c, s32 idx0) {
+    s32 idx;
+    X *x;
     S *s;
+    s32 i;
+    E *e;
     s32 n;
     s32 z;
-    s32 r;
-    E *e;
-    X *x;
     s32 v;
 
     data_02128f44 = c;
-    z = 0;
-    c->f6 = z;
-    c->f8 = z;
+    idx = idx0;
+    i = 0;
+    c->f6 = i;
+    c->f8 = i;
     s = c->s;
     if (s->f1 == 1) {
-        s32 id = c->id;
-        u8 *p = s->d;
-        r = z;
-        i = z;
+        n = c->id;
+        e = (E *)s->d;
+        x = (X *)i;
         goto c1;
     b1:
-        if (func_020290b4(id, p[i]) == 0) {
-            func_02029174(p[i], r, id, c->fc, c->fe, c->ff);
+        if (func_020290b4(n, ((u8 *)e)[i]) == 0) {
+            func_02029174(((u8 *)e)[i], (s32)x, n, c->fc, c->fe, c->ff);
         }
         i++;
     c1:
@@ -57,12 +59,13 @@ s32 func_0203a254(C *c, s32 idx) {
     n = c->s->f3;
     i = 1;
     if (n == 0) n = 0x10;
+    x = (X *)&data_02128f3c;
     goto c2;
 b2:
     e = s->e[i];
     if (e != 0 && e->b0 && e->f1 == 2) {
         func_0203761c(e, c->id, c->f6, c->f8);
-        if ((*data_02128f3c)[idx] == 0) return 0;
+        if ((*(C ***)x)[idx] == 0) return 0;
     }
     i++;
 c2:

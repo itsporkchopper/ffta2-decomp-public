@@ -32,6 +32,7 @@ extern void func_02030454(void *);
 extern void func_02039ce8(O *, void *, s32);
 extern s32 func_02029e7c(s32);
 
+#pragma opt_lifetimes off
 void func_020396a4(O *o)
 {
     s32 i;
@@ -61,7 +62,7 @@ c1:
 b2:
     {
         S *s = o->f60;
-        u32 k = s->f2[i];
+        u32 k = ((u8 *)s + 2)[i];
         if (k != 0 && s->f1a[i] == 0) {
             func_02039ce8(o, s->p[k], -1);
             if (i == 0) data_021289dc->f1fc = o->f6e - 1;
