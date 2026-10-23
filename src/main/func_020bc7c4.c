@@ -11,9 +11,9 @@ static inline BOOL has(u8 *o, u32 m) {
 }
 s32 func_020bc7c4(u32 a, s32 b) {
     u8 *p;
+    u8 *o;
     s32 n;
     s32 i;
-    u8 *o;
     s32 f;
     s32 g;
     p = func_020bca94();

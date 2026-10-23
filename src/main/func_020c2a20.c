@@ -1,0 +1,19 @@
+#include "types.h"
+extern s32 func_020b5424(void *, s32);
+extern s32 func_020635d0(void *, s32);
+s32 func_020c2a20(void *s)
+{
+    s32 r = func_020b5424(s, 0x39);
+    switch (r) {
+    case 2:
+    case 3:
+    case 0x12:
+    case 0x13:
+        break;
+    default:
+        if (func_020635d0(s, 0xa) != 0) r = 0;
+        if (func_020635d0(s, 0x1d) != 0 || func_020635d0(s, 0x1e) != 0) r = 0xff;
+        break;
+    }
+    return r;
+}

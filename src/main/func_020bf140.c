@@ -1,0 +1,143 @@
+#include "types.h"
+
+typedef struct {
+    u32 lo : 8;
+    u32 state : 7;
+    u32 x15 : 1;
+    u32 nib : 4;
+    u32 x20 : 8;
+    u32 fA : 1;
+    u32 fB : 1;
+    u32 fC : 1;
+    u32 fD : 1;
+} W;
+
+typedef struct {
+    u32 type : 6;
+    u32 rest : 26;
+} Ty;
+
+typedef struct {
+    u32 a400;
+    u32 a404;
+    u32 a408;
+    u32 a40c;
+    Ty a410;
+} R;
+
+typedef struct {
+    u16 a;
+    u16 b;
+    u32 c;
+} T;
+
+typedef struct {
+    u8 p0[0x7c];
+    u32 f7c;
+    u32 f80;
+    u32 f84;
+    u8 p1[0x598 - 0x88];
+    R r;
+    u32 f5ac;
+    u32 f5b0;
+    u32 f5b4;
+    u32 f5b8;
+    u8 f5bc;
+    u8 p2[3];
+    u32 f5c0;
+    T t[8];
+    u8 p3[0x7e0 - 0x5c4 - 64];
+    W w;
+} S;
+
+typedef struct {
+    u16 a;
+    u16 b;
+    u32 c;
+} D;
+
+extern u32 data_02131100;
+extern struct { u16 a; u16 b; u16 c; } data_02131130;
+extern u32 func_020566ec(u32 h);
+extern void func_02053924(u32 h);
+extern void func_02084d38(s32 a);
+extern void func_020a2ae8(s32 a);
+extern void func_020e0834(void);
+extern void func_020e0b90(s32 a);
+extern void func_020e086c(u32 a);
+extern void func_020e10c8(void);
+extern void func_020e639c(void);
+extern u32 func_020b4e18(u32 a, u32 b);
+
+s32 func_020bf140(S *s)
+{
+    u32 f = 0;
+    R *r = &s->r;
+    if (func_020566ec(s->f84) & 0x100) {
+        f = 1;
+        goto L1c8;
+    }
+    switch (s->w.state) {
+    case 0:
+        func_02084d38(0x2f);
+        func_02084d38(0x1e);
+        func_02084d38(0x1f);
+    case 6:
+    case 11:
+    case 12:
+    L1c8:
+        if ((s->f5ac & 4) == 0) {
+            func_020a2ae8(10);
+            return 0;
+        }
+        if (f != 0) {
+            func_02084d38(0x2f);
+            func_02084d38(0x1e);
+            func_02084d38(0x1f);
+            data_02131100 = 0;
+        }
+        func_02053924(s->f84);
+        s->w.fA = 1;
+        s->f5b8 = 0;
+        s->f5b4 = (func_020566ec(s->f84) & 0x100) ? 0x10000002 : 0x10000001;
+        func_020e639c();
+        func_020e0b90(0x10);
+        func_020e0b90(0x20);
+        func_020e086c(data_02131100);
+        func_020e10c8();
+        return 1;
+    case 1:
+    case 2:
+    case 4:
+        *(u32 *)&r->a410 = f;
+        r->a410.type = s->w.state - 1;
+        r->a408 = f;
+        if (s->w.state == 1) {
+            func_020e0834();
+        }
+        break;
+    case 3:
+    case 5:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+        *(u32 *)&r->a410 = f;
+        r->a410.type = 2;
+        r->a408 = f;
+        switch (data_02131130.c) {
+        case 6: r->a408 = func_020b4e18(s->f7c, 10); break;
+        case 7: r->a408 = func_020b4e18(s->f7c, 11); break;
+        case 8: r->a408 = 0x56; break;
+        case 9: r->a408 = 0x58; break;
+        }
+        func_020e639c();
+        break;
+    }
+    s->w.fA = 0;
+    s->w.fC = 1;
+    r->a400 = s->f80;
+    r->a404 = s->f5ac;
+    func_02053924(s->f84);
+    return 1;
+}

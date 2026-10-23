@@ -1,0 +1,12 @@
+#include "types.h"
+extern u8 data_0211d390[];
+extern u8 *data_02131168;
+extern void func_01ff9218(u8 *o, u8 *fmt, u32 *a, u32 *b, u32 *c, u32 *d, u32 *e);
+extern u32 func_020c7ea8(u8 *g, u32 a, u32 b, u32 c, u32 d, u32 e);
+s32 func_020c1508(u8 *o)
+{
+    u32 a, b, c, d, e;
+    func_01ff9218(o, data_0211d390, &a, &b, &c, &d, &e);
+    *(u32 *)(o + 0x208) = func_020c7ea8(data_02131168, (u16)a, (u8)b, (u8)c, (u8)d, (u8)e);
+    return 2;
+}

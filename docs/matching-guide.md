@@ -799,3 +799,9 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - A local pointer to a global declared inside the block that uses it
   (`{ Z *g = &data_X; ... }`) puts the base in r1 and the value in r0.
   `(u32)i * 0x30` as the index stops mwcc CSEing a repeated mul.
+- `n + f()` where f returns `void *` gives `add rX, r0, rN`; `f() + n` on
+  u32 does not. `%` on u32 calls func_02019f48 (`_u32_div_f`, remainder in
+  r1).
+- Stack args on top of an in-register param: `opt_propagation off` +
+  `opt_lifetimes off` with locals declared in ascending target-register
+  order (including a hoisted `&tmp` local).

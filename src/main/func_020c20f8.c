@@ -1,0 +1,81 @@
+#include "types.h"
+typedef struct { u8 pad[0x208]; s32 f208; } S;
+typedef struct { u16 id; u8 pad[0x1a]; } E;
+typedef struct { u8 pad0[6]; s16 n; } H;
+extern void *data_02131168;
+extern const char data_0211d464[];
+extern void func_01ff9218(void *, const char *, ...);
+extern H *func_020c9ef4(void *);
+extern s32 func_020458a8(s32);
+extern s32 func_02047104(s32);
+extern s32 func_02045764(s32);
+#pragma opt_strength_reduction off
+s32 func_020c20f8(S *s)
+{
+    s32 i = (s32)data_02131168;
+    H *h;
+    E *b;
+    s32 mode;
+    func_01ff9218(s, data_0211d464, &mode);
+    h = func_020c9ef4((void *)i);
+    switch (mode) {
+    case 0:
+        i = 0;
+        s->f208 = 0;
+        b = (E *)((u8 *)h + 0x18);
+        goto c0;
+    t0:
+        if (func_020458a8(b[i].id) != 0) {
+            s->f208 = b[i].id;
+            goto end;
+        }
+        i++;
+    c0:
+        if (i < h->n) goto t0;
+        goto end;
+    case 1:
+        i = 0;
+        s->f208 = 0;
+        b = (E *)((u8 *)h + 0x18);
+        goto c1;
+    t1:
+        if (b[i].id == 0x25a) {
+            s->f208 = b[i].id;
+            goto end;
+        }
+        i++;
+    c1:
+        if (i < h->n) goto t1;
+        goto end;
+    case 2:
+        i = 0;
+        s->f208 = 0;
+        b = (E *)((u8 *)h + 0x18);
+        goto c2;
+    t2:
+        if (func_02047104(b[i].id) != 0) {
+            s->f208 = b[i].id;
+            goto end;
+        }
+        i++;
+    c2:
+        if (i < h->n) goto t2;
+        goto end;
+    case 3:
+        i = 0;
+        s->f208 = 0;
+        b = (E *)((u8 *)h + 0x18);
+        goto c3;
+    t3:
+        if (func_02045764(b[i].id) != 0) {
+            s->f208 = b[i].id;
+            goto end;
+        }
+        i++;
+    c3:
+        if (i < h->n) goto t3;
+        goto end;
+    }
+end:
+    return 2;
+}

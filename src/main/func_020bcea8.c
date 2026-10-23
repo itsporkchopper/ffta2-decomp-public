@@ -1,0 +1,19 @@
+#include "types.h"
+extern u8 *func_020bca7c(void);
+extern u8 *func_020bca94(void);
+extern u8 *func_020b5278(u8 *o, u32 k);
+typedef struct { u32 idx : 8; } S;
+void func_020bcea8(u8 *a) {
+    S *s = (S *)func_020bca7c();
+    u8 *p = func_020bca94();
+    s32 i;
+    if (a == 0) return;
+    i = 0;
+    goto cond;
+body:
+    if (func_020b5278(p, 0x4a) == a) s->idx = i;
+    i++;
+    p += 0x48;
+cond:
+    if (i < 0x12) goto body;
+}

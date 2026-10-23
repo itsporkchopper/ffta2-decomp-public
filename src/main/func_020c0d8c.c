@@ -4,16 +4,12 @@ extern u16 *func_020c0d74(u32 o);
 s32 func_020c0d8c(u32 o, u32 v)
 {
     u16 *t = func_020c0d74(o);
-    volatile u16 *lim;
-    s32 i;
-    i = 0;
-    lim = t + 0x400;
+    s32 i = 0;
     goto cond;
 body:
     if (v == t[i]) return 1;
     i++;
 cond:
-    if (i < *lim) goto body;
+    if (i < ((volatile u16 *)t)[0x400]) goto body;
     return 0;
 }
-#pragma opt_strength_reduction reset

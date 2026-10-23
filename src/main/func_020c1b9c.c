@@ -1,0 +1,17 @@
+#include "types.h"
+typedef struct { s32 f0; u8 f4, f5; u8 pad[4]; u16 fa : 16; } G;
+typedef struct { u16 pad0[5]; u16 pad : 2; u16 f4 : 1; } X;
+extern const char data_0211d41c[];
+extern G *data_02131168;
+extern void func_01ff9218(void *, const char *, ...);
+s32 func_020c1b9c(void *s)
+{
+    s32 a;
+    func_01ff9218(s, data_0211d41c, &a);
+    if (a != 0) {
+        ((X *)data_02131168)->f4 = 1;
+    } else {
+        ((X *)data_02131168)->f4 = 0;
+    }
+    return 2;
+}

@@ -1,0 +1,33 @@
+#include "types.h"
+typedef struct { u8 pad[0xa]; u16 h; } O;
+extern u8 *func_020bca7c(void);
+extern u32 func_020b4e18(O *o, u32 m);
+static inline BOOL z(O *o) {
+    return func_020b4e18(o, 6) == 0;
+}
+static inline BOOL has(O *o, u32 m) {
+    return (func_020b4e18(o, 8) & m) != 0;
+}
+void func_020bd0cc(O *o) {
+    s32 i;
+    s32 slot;
+    u8 *p;
+    p = func_020bca7c() + 0x15d0;
+    slot = -1;
+    if (z(o)) return;
+    if (has(o, 0x100)) return;
+    o->h |= 0x100;
+    i = 0;
+    goto cond;
+body:
+    if (p[i] == 0) {
+        slot = i;
+        goto done;
+    }
+    i++;
+cond:
+    if (i < 8) goto body;
+done:
+    if (slot < 0) return;
+    p[slot] = func_020b4e18(o, 2) + 1;
+}

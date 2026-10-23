@@ -1,0 +1,34 @@
+#include "types.h"
+extern u32 func_020c0dd0(u32 *s, u32 a, u32 b);
+extern u32 func_020cb068(u32 a);
+extern s32 func_020c0df0(u32 *s, u32 a, u32 b, u32 o);
+extern s32 func_02062228(u32 a, u32 b);
+typedef struct { u32 pad[8]; u32 f20; } O;
+typedef struct { u32 pad[8]; u32 b0 : 1; u32 b1 : 1; } P;
+s32 func_020c0e98(u32 *s, u32 a, u32 b)
+{
+    O *t;
+    P *r;
+    s32 fl;
+    t = (O *)func_020c0dd0(s, b, a);
+    if (t == 0) return 0;
+    if (t->f20 & 0x200) return -2;
+    if (t->f20 & 8) return 0;
+    r = (P *)func_020cb068(b);
+    fl = func_020c0df0(s, b, a, (u32)t) == 0 ? 1 : 0;
+    if (r->b1 == 0 && *s == a) return 0;
+    if (fl != 0) {
+        if (t != 0) {
+            if ((t->f20 & 1) == 0) return -1;
+        } else {
+            if (func_02062228(a, *s) == 0) return -1;
+        }
+    } else {
+        if (t != 0) {
+            if (t->f20 & 1) return -1;
+        } else {
+            if (func_02062228(a, *s) != 0) return -1;
+        }
+    }
+    return 1;
+}

@@ -1,0 +1,136 @@
+#include "types.h"
+extern struct { u32 pad[1]; u32 f4; } data_02131104;
+extern u32 func_020850f8(u32 a, s32 b, s32 c);
+extern void func_02009594(void *p, s32 v, s32 n);
+extern s32 func_020b5980(u32 a, s32 b);
+extern u32 func_020b7504(s32 a, u8 *b, u32 c, void *w);
+extern u32 func_020b6b4c(s32 a, u8 *b, u32 c, void *w);
+extern s32 func_020b5254(u32 a);
+extern u32 func_020b5278(u32 a, s32 b);
+extern s32 func_020d0bf8(s32 a);
+extern void func_0208a6a4(u8 *p, s32 i, s32 v);
+extern void func_020bd444(void *self, s32 i);
+typedef struct {
+    u8 pad0[0x7c];
+    u32 f7c;
+    u32 f80;
+    u8 pad1[0x5b0 - 0x84];
+    u32 f5b0;
+    u8 pad2[0x7da - 0x5b4];
+    u16 h7da;
+    u16 h7dc;
+    u8 pad3[0x7e0 - 0x7de];
+    u32 lo : 8;
+} S;
+typedef struct {
+    u32 f0;
+    u8 pad4[0x1a - 4];
+    u8 f1a;
+    u8 pad1b[0x20 - 0x1b];
+    u32 f20;
+    u8 pad24[0x2c - 0x24];
+    u32 f2c;
+    u8 f30;
+    u8 f31;
+    u8 pad32[0x34 - 0x32];
+    u32 f34;
+} A;
+typedef struct {
+    u32 b0 : 8;
+    u32 b1 : 8;
+    u32 b2 : 8;
+    u32 f24 : 1;
+    u32 f25 : 1;
+} W;
+typedef struct {
+    u16 id;
+    u8 pad[2];
+    u8 v;
+    u8 k0 : 1;
+    u8 k1 : 1;
+    u8 k2 : 1;
+    u8 k3 : 1;
+    u8 k4 : 1;
+    u8 pad2[2];
+} E;
+typedef struct {
+    u8 pad[0x400];
+    u8 f400 : 1;
+} Bit;
+#pragma opt_strength_reduction off
+s32 func_020bdd30(S *self, A *a, u8 *b, s32 mode)
+{
+    u8 *base = (u8 *)self + 0x1c4;
+    s32 flag;
+    s32 sp4;
+    W w;
+    s32 n;
+    s32 i;
+    u32 r5;
+    sp4 = func_020b5980(self->f7c, 0x1c);
+    n = 0;
+    r5 = self->h7da;
+    a->f0 = n;
+    flag = n;
+    func_02009594(&w, 0, 4);
+    w.f24 = 1;
+    w.f25 = 0;
+    w.b1 = 3;
+    switch (mode) {
+    case 1:
+        w.b2 = 1;
+        self->lo = func_020b7504(0x40, base + 0x400, self->f7c, &w);
+        a->f0 = 2;
+        a->f34 = func_020850f8((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
+        break;
+    case 0:
+        w.b0 = self->f5b0;
+        self->lo = func_020b6b4c(0x40, base + 0x400, self->f7c, &w);
+        a->f0 = 2;
+        a->f34 = func_020850f8((u16)(self->f5b0 + 0x7d0), 0, 0);
+        break;
+    case 2:
+        w.b2 = 0;
+        self->lo = func_020b7504(0x40, base + 0x400, self->f7c, &w);
+        a->f0 = 2;
+        a->f34 = func_020850f8((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
+        break;
+    }
+    if (func_020b5254(self->f7c) != 0) {
+        r5 = self->h7dc;
+        flag = 1;
+    }
+    i = 0;
+    goto cond;
+body:
+    {
+        E *e = (E *)(base + 0x400) + i;
+        *(u32 *)(b + n * 4 + 4) = func_020850f8((u16)(e->id + 0x3b8 + 0x800), 0, 0);
+        *(u16 *)(b + n * 2 + 0x408) = i + 10;
+        if (e->k2) {
+            a->f2c = 2;
+            a->f30 = 8;
+            a->f31 = 0;
+            ((Bit *)(b + 0x10c))->f400 = 1;
+            *(u32 *)(b + n * 4 + 0x204) = e->v;
+            if (e->v == 0) func_020bd444(self, n);
+        }
+        if (flag) {
+            if (e->k4 || (e->k0 && r5 <= e->v)) func_020bd444(self, n);
+        } else {
+            if (e->k4 || (e->k0 && r5 < e->v)) func_020bd444(self, n);
+        }
+        if (!e->k1 && sp4 != 0) func_020bd444(self, n);
+        if (e->k3) {
+            if (func_020b5278(self->f80, 0x38) & (1 << ((u16)e->id - 0x289))) func_020bd444(self, n);
+        }
+        if (func_020d0bf8(0x33) != 0 && e->id != 0x3f) func_0208a6a4((u8 *)self + 0x3c4 + 0x400, n, 1);
+        n++;
+        i++;
+    }
+cond:
+    if (i < self->lo) goto body;
+    a->f20 = 0;
+    a->f1a = n > 5 ? 5 : n;
+    return n;
+}

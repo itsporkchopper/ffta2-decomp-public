@@ -1,0 +1,40 @@
+#include "types.h"
+typedef struct { u8 p[6]; s16 cnt; } H;
+typedef struct { u32 f0; u8 p4[6]; u16 ha; u8 pc[0xc]; u32 f18; u32 f1c; u8 *f20; u8 p24[0x54]; u8 f78[4]; u16 h7c; u8 p7e[0x10f8a]; u32 f11008; } G;
+extern G *data_02131168;
+extern u8 data_0211d4e4[];
+extern void func_020c2a00();
+extern void func_020c27ec();
+extern void func_020c31d8(G *g, u32 a);
+extern H *func_020c9ef4(G *g);
+extern s32 func_020c9e0c(u32 a, void *b, s32 c, s32 d, s32 e, void *f);
+extern s32 func_020c9d98(void *a, s32 b, s32 c);
+extern void func_020c3300(G *g);
+extern void func_020c3554(G *g);
+extern s32 func_020b4e18(u32 a, s32 b);
+extern u8 *func_020672ec(void);
+extern void func_02009594(u8 *a, s32 b, s32 c);
+extern void func_0203a788(u8 *a, u32 b, s32 c, void *d);
+extern void func_0203a97c(u8 *a, void *b, u32 c, u32 d);
+extern void func_0203b6cc(u8 *a);
+void func_020c35c4(void)
+{
+    G *g = data_02131168;
+    H *h;
+    s32 fl;
+    g->ha |= 1;
+    func_020c31d8(g, 0);
+    fl = (g->f11008 & 2) != 0;
+    h = func_020c9ef4(g);
+    h->cnt = func_020c9e0c(g->f0, (u8 *)func_020c9ef4(g) + 8, 0x20, 0, fl, g->f78);
+    func_020c9ef4(g)->cnt = func_020c9d98((u8 *)func_020c9ef4(g) + 8, func_020c9ef4(g)->cnt, func_020c9ef4(g)->cnt);
+    func_020c3300(g);
+    func_020c3554(g);
+    g->h7c = func_020b4e18(g->f0, 0x1f);
+    *(void **)(*(u8 **)(func_020672ec() + 0xc494) + 0x21c) = func_020c2a00;
+    func_02009594(g->f20, 0, 0x2dc);
+    func_0203a788(g->f20, g->f18, 0x1000, func_020c27ec);
+    func_0203a97c(g->f20, data_0211d4e4, g->f0, g->f11008);
+    g->f20[0x2d8] = 1;
+    func_0203b6cc(g->f20);
+}

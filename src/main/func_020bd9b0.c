@@ -1,0 +1,114 @@
+#include "types.h"
+extern s32 data_02131100;
+extern void func_02009594(void *p, s32 v, s32 n);
+extern void func_020e06e4(s32 a, void *b);
+extern void func_020e086c(s32 v);
+extern s32 func_02084a98(s32 a);
+extern void func_02084af8(s32 a, s32 b, s32 c);
+extern u32 func_020b6140(u32 a, s32 b);
+extern u32 func_020850f8(u32 a, s32 b, s32 c);
+extern s32 func_020d0bf8(s32 a);
+extern void func_0208a6a4(u8 *p, s32 i, s32 v);
+extern u32 func_020b4e18(u32 a, s32 b);
+extern s32 func_020b6f4c(u32 a, void *w);
+extern void func_020bd444(void *self, s32 i);
+extern s32 func_020b5110(u32 a);
+extern s32 func_020bc1e8(u32 a);
+extern s32 func_020bc250(u32 a);
+extern s32 func_020bc2f8(u32 a);
+extern s32 func_020b5980(u32 a, s32 b);
+typedef struct {
+    u8 pad0[0x7c];
+    u32 f7c;
+    u8 pad1[0x7d4 - 0x80];
+    u8 f7d4[3];
+} S;
+typedef struct {
+    u32 f0;
+    u8 pad4[0x1a - 4];
+    u8 f1a;
+    u8 pad1b[0x20 - 0x1b];
+    u32 f20;
+    u8 pad24[0x34 - 0x24];
+    u32 f34;
+} A;
+typedef struct {
+    u32 b0 : 8;
+    u32 b1 : 8;
+    u32 b2 : 8;
+    u32 f24 : 1;
+    u32 f25 : 1;
+} W;
+static inline s32 nz(u32 v)
+{
+    switch (v) { default: return 1; case 0: return 0; }
+}
+s32 func_020bd9b0(S *self, A *a, u8 *b)
+{
+    u8 buf[12];
+    W w;
+    u32 v;
+    s32 n = 0;
+    func_02009594(buf, 0, 12);
+    func_020e06e4(n, buf);
+    func_020e086c(n);
+    data_02131100 = n;
+    func_02009594(&w, n, 4);
+    w.f24 = 1;
+    w.f25 = 0;
+    w.b1 = 3;
+    if (func_02084a98(0x2f) == 0) {
+        self->f7d4[0] = 0x2f;
+        func_02084af8(5, 0x2f, 1);
+    }
+    if (func_02084a98(0x1e) == 0) {
+        self->f7d4[1] = 0x1e;
+        func_02084af8(5, 0x1e, 1);
+    }
+    if (func_02084a98(0x1f) == 0) {
+        self->f7d4[2] = 0x1f;
+        func_02084af8(5, 0x1f, 1);
+    }
+    if (func_020b6140(self->f7c, 0x8f) == 0) {
+        *(u32 *)(b + 4) = func_020850f8(0xed7, 0, 0);
+        *(u16 *)(b + 0x408) = 5;
+        if (func_020d0bf8(0x33) != 0) func_0208a6a4((u8 *)self + 0x3c4 + 0x400, 0, 1);
+        n++;
+    }
+    v = func_020b4e18(self->f7c, 0xa) & 0xff;
+    if (v != 0) {
+        *(u32 *)(b + n * 4 + 4) = func_020850f8((u16)(v + 0x7d0), 0, 0);
+        *(u16 *)(b + n * 2 + 0x408) = 6;
+        w.b0 = v;
+        if (func_020b6f4c(self->f7c, &w) == 0) func_020bd444(self, n);
+        n++;
+    }
+    v = func_020b4e18(self->f7c, 0xb) & 0xff;
+    if (v != 0) {
+        *(u32 *)(b + n * 4 + 4) = func_020850f8((u16)(v + 0x7d0), 0, 0);
+        *(u16 *)(b + n * 2 + 0x408) = 7;
+        w.b0 = v;
+        if (func_020b6f4c(self->f7c, &w) == 0) func_020bd444(self, n);
+        if (func_020b5110(self->f7c) != 0) func_020bd444(self, n);
+        n++;
+    }
+    if (func_020bc1e8(self->f7c) != 0) {
+        *(u32 *)(b + n * 4 + 4) = func_020850f8(0x826, 0, 0);
+        *(u16 *)(b + n * 2 + 0x408) = 8;
+        w.b0 = 0x56;
+        if (func_020b6f4c(self->f7c, &w) == 0) func_020bd444(self, n);
+        n++;
+    }
+    if (nz(func_020bc250(self->f7c))) {
+        *(u32 *)(b + n * 4 + 4) = func_020850f8(0x828, 0, 0);
+        *(u16 *)(b + n * 2 + 0x408) = 9;
+        if (func_020bc2f8(self->f7c) == 0) func_020bd444(self, n);
+        if (func_020b5980(self->f7c, 0x21) != 0) func_020bd444(self, n);
+        n++;
+    }
+    a->f34 = func_020850f8(0x2336, 0, 0);
+    a->f0 = 2;
+    a->f20 = 0;
+    a->f1a = n;
+    return n;
+}

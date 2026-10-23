@@ -1,0 +1,33 @@
+#include "types.h"
+extern u32 func_020b4e18(u8 *o, u32 m);
+extern u32 func_020b5278(u8 *o, u32 k);
+extern u32 func_020bc250(u8 *o);
+static inline BOOL z(u8 *o) {
+    return func_020b4e18(o, 6) == 0;
+}
+static inline BOOL has(u8 *o, u32 m) {
+    return (func_020b4e18(o, 8) & m) != 0;
+}
+#pragma opt_strength_reduction off
+BOOL func_020bc2f8(u8 *o) {
+    u8 *p;
+    u32 m;
+    u32 w;
+    s32 k;
+    if (z(o) || !has(o, 8)) return 0;
+    p = (u8 *)func_020b4e18(o, 1);
+    if (p == 0) return 0;
+    if (func_020b5278(p, 0x35) < 0x1e) return 0;
+    m = func_020bc250(o);
+    w = func_020b5278(p, 0x38);
+    k = 0;
+    goto cond;
+body:
+    if (m & (1 << k)) {
+        if (!(w & (1 << k))) return 1;
+    }
+    k++;
+cond:
+    if (k < 13) goto body;
+    return 0;
+}
