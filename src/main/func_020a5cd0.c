@@ -4,31 +4,38 @@ extern E16 *data_0213050c;
 typedef struct { u8 pad[0x14]; s32 f14; } H;
 extern H data_02130174;
 extern void func_020835a4(s32 a, u32 b, void *c, u32 d);
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void func_020a5cd0(void *key)
 {
-    E16 *ent = 0;
-    u8 *b;
     u8 *c;
+    u8 *b;
+    E16 *ent;
     E16 *t;
-    u8 *base;
     s32 i;
+    ent = 0;
     if (key == 0) return;
     t = data_0213050c;
     i = 0;
     goto c1;
 b1:
-    if (t[i].used == 0) {
+    {
         E16 *e = &t[i];
-        e->used = 1;
-        ent = e;
-        e->key = key;
-        goto d1;
+        if (*((u8 *)t + (i << 4)) == 0) {
+            e->used = 1;
+            ent = e;
+            e->key = key;
+            goto d1;
+        }
     }
     i++;
 c1:
     if (i < 9) goto b1;
 d1:
-    base = (u8 *)data_0213050c + 0x90;
+    {
+    u8 *base;
+    t = data_0213050c;
+    base = (u8 *)t + 0x90;
     i = 0;
     goto c2;
 b2:
@@ -43,6 +50,7 @@ b2:
     i++;
 c2:
     if (i < 0x18) goto b2;
+    }
 d2:
     if (data_02130174.f14 == 10 || ent == 0) return;
     func_020835a4(0x23, ent->f8, b, 0x280);

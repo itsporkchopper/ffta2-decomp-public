@@ -1,0 +1,43 @@
+#include "types.h"
+typedef struct { u8 pad[0xc]; u16 fc; u8 pad2[0x2a]; s32 f38; } T;
+typedef struct { s32 f0; s32 f4; u8 f8; u8 f9; u8 fa; u8 fb; u8 fc; u8 pad[3]; s32 f10; T *f14; } E;
+typedef struct { u8 pad[0x18]; void *f18; } T2;
+extern T *func_020a370c(s32);
+extern T *func_020a2c7c(s32);
+extern s32 func_020a287c(s32);
+extern s32 func_0201d65c(void);
+extern void func_02006be8(void *, const char *, ...);
+extern E *func_020a3ce8(void *, s32);
+extern s32 func_020a2d50(u32);
+extern s32 func_020a1810(s32, s32);
+extern const char data_0211d10c[];
+extern const char data_0211d128[];
+T *func_020a41dc(s32 a, s32 name, u32 c, s32 d) {
+    u8 buf[0x80];
+    T *t;
+    E *e;
+    t = func_020a370c(name);
+    if (t != 0) {
+        return t;
+    }
+    t = func_020a2c7c(name);
+    if (func_020a287c(name) != 0) {
+        func_02006be8(buf, data_0211d10c, func_0201d65c(), name);
+    } else {
+        func_02006be8(buf, data_0211d128, name);
+    }
+    e = func_020a3ce8(buf, 5);
+    if (e == 0) {
+        return 0;
+    }
+    e->fa = 1;
+    e->f14 = t;
+    e->fc = c;
+    e->f10 = a;
+    if (d > 0 && t->f38 == -1) {
+        t->f38 = func_020a1810(func_020a2d50(c), d);
+    }
+    t->fc |= 8;
+    ((T2 *)t)->f18 = e;
+    return t;
+}

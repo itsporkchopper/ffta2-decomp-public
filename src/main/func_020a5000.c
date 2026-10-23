@@ -5,8 +5,9 @@ extern void func_0201ffe8(void *p);
 extern void func_0201f188(u32 p);
 void func_020a5000(u32 idx)
 {
-    E *e = &data_0212f2cc[idx];
-    if (data_0212f2cc[idx].f0 != 0) {
+    E *e;
+    e = &data_0212f2cc[idx];
+    if (e->f0 != 0) {
         func_0201ffe8(e->f0);
         e->f0 = 0;
     }

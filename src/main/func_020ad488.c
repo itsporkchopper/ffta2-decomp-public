@@ -1,0 +1,55 @@
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
+#include "types.h"
+typedef struct { u32 f0; s16 f4; u8 p6[4]; s16 fa; s16 fc; u8 pe[0x1f]; u8 fl : 1; u8 pad[2]; } Slot;
+extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } data_02130174;
+extern struct { Slot s[9]; s32 f1b0; s32 f1b4; s32 f1b8; s32 f1bc; s32 f1c0; s32 f1c4; u8 pad[0x864 - 0x1c8]; u32 b0:1; u32 b1:1; u32 b2:1; u32 b3:1; } data_02130510;
+extern struct { u32 w; u8 pad[0x2c]; } data_02130540[];
+extern s16 data_0211d2be[];
+extern u32 func_020b4e18(u32, s32);
+extern s32 func_02002c84(s32, s32);
+extern void func_020a9190(void);
+extern void func_020a6b64(s32);
+extern void func_020adc24(void);
+extern void func_020ada80(void);
+s32 func_020ad488(void) {
+    u32 i;
+    if (data_02130174.fc == 0 || data_02130174.f14 == 0 || data_02130174.f14 == 6) {
+        return 0;
+    }
+    if (data_02130510.f1b0 != 1) {
+        return 0;
+    }
+    i = 0;
+    goto cond;
+body:
+    {
+        Slot *p = &data_02130510.s[i];
+        if (i == 8) {
+            p->f0 = 0;
+        } else {
+            p->f0 = data_02130540[i].w;
+            p->fl = (func_020b4e18(p->f0, 8) & 1) != 0;
+        }
+        p->f4 = data_0211d2be[i];
+        p->fa = -0x32;
+        p->fc = func_02002c84(-0x100, 0x19);
+    }
+    i++;
+cond:
+    if (i < 9) goto body;
+    data_02130510.f1b0 = 4;
+    data_02130510.f1b8 = 0x1000;
+    data_02130510.f1bc = 0x500;
+    data_02130510.f1c0 = 0x2000;
+    data_02130510.f1c4 = 0x200;
+    func_020a9190();
+    data_02130510.b0 = 0;
+    func_020a6b64(0);
+    data_02130510.b2 = 0;
+    data_02130510.b1 = 0;
+    data_02130510.b3 = 0;
+    func_020adc24();
+    func_020ada80();
+    return 1;
+}

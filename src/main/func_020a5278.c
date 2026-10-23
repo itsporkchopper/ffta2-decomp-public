@@ -1,0 +1,44 @@
+#include "types.h"
+typedef struct { u16 f0, f2, f4; u8 f6, f7; u8 pad[4]; u16 fc; u8 pad2[0xa]; void *f18; u8 pad3[0x24]; void *f40; } T;
+typedef struct { s32 f0; u8 *f4; u8 f8; u8 f9; u8 fa; u8 fb; u8 fc; u8 pad[3]; s32 f10; T *f14; } E;
+extern T *func_020a370c(s32);
+extern T *func_020a2c7c(s32);
+extern E *func_020a3bac(void);
+extern void func_020a3250(T *, s32, u32);
+extern void *func_020a5268(void);
+extern s32 func_020a31b0(T *);
+extern u8 *func_0201f134(s32, s32, s32, s32);
+extern void func_02009594(void *, s32, s32);
+T *func_020a5278(s32 name, u8 a, u8 c)
+{
+    T *t;
+    T *q;
+    E *e;
+    s32 n;
+    s32 sg;
+    u8 *buf;
+    q = func_020a370c(name);
+    if (q != 0) return q;
+    t = func_020a2c7c(name);
+    e = func_020a3bac();
+    e->f8 = 2;
+    e->fa = 3;
+    e->f14 = t;
+    e->fc = c;
+    t->f2 = 0x10;
+    t->f4 = a << 4;
+    t->f0 = 0x60;
+    t->f6 = 3;
+    t->f7 = a;
+    t->f40 = func_020a5268();
+    t->fc |= 0x40;
+    t->fc &= ~4;
+    n = func_020a31b0(t);
+    sg = n >= 0;
+    buf = func_0201f134(5, n >= 0 ? n : -n, 2, sg);
+    func_02009594(buf, 0, n);
+    e->f4 = buf;
+    func_020a3250(e->f14, (s32)buf, e->fc);
+    t->f18 = e;
+    return t;
+}

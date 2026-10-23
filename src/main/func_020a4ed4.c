@@ -12,12 +12,14 @@ void func_020a4ed4(u32 idx, u32 b)
     u8 buf[0x40];
     E *e = &data_0212f2cc[idx];
     O *o;
+    void *p;
     if (e->f0 != 0 || e->f8 != 0) return;
     func_02009594(buf, 0, 0x40);
     func_02006be8(buf, data_0211d224, idx);
     o = func_020a3f8c(buf, b, 1);
     e->f0 = o;
+    p = o->f10;
     e->f4 = data_0212f290[idx];
-    e->f8 = o->f10;
+    e->f8 = p;
     e->fc = 1;
 }

@@ -753,3 +753,11 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `u32 r = 0; switch (...) { case K: r = ...; break; } return r;` hoists
   `mov r0,#0` above the jump table. NDS BGxCNT/DISPCNT setup matches as
   separate `*(vu32 *)R = (*(vu32 *)R & mask) | v;` statements.
+- Two pool entries for one data symbol (SOLVED in func_020ab68c): reference
+  the second use through a neighbouring symbol plus an offset, e.g.
+  `data_0211d2b4 - 8` for data_0211d2ac. mwcc keeps them as separate pool
+  words; the relocation resolves to the same address.
+- A callee return type s32 vs u32 flips a following switch between
+  `bgt/bge` and `bhi/bcs`.
+- For if/else that differs only in branch direction (bgt vs ble), swap
+  the arms and invert the condition.

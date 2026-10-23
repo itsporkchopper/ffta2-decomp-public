@@ -1,0 +1,69 @@
+#include "types.h"
+typedef struct { s32 id; s16 f4; s16 f6; u16 f8; s16 fa; s16 fc; u8 pad[2]; u8 sub[0x1c]; u8 f2c; u8 b2d : 1; u8 pad3[2]; } Ent;
+extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } data_02130174;
+typedef struct { Ent e[9]; s32 f1b0; u8 pad[0x6c0 - 0x1b4]; u8 f6c0; u8 pad2[0x864 - 0x6c1]; u32 pad3 : 10; u32 b10 : 1; u32 pad4 : 21; } G5;
+extern G5 data_02130510;
+extern struct { u8 pad[0x10]; s16 f10; u8 pad2[6]; s16 f18; } data_0211d2ac;
+extern s16 data_0211d2bc[];
+extern s16 data_0211d2be[];
+extern s32 func_020adb74(void);
+extern void func_02061300(void *, s32, s32);
+extern void func_020ada44(void);
+extern void func_020a6bd4(void);
+extern void func_020ada80(void);
+extern s32 func_020a5e30(s32, void *, s32);
+extern void func_020a5e60(s32);
+extern void func_020a5dec(void *);
+extern s32 func_020b4e18(s32, s32);
+extern s32 func_02002c84(s32, s32);
+extern void func_020a6c08(void *, s32);
+extern void func_020ac4c8(s32);
+#pragma opt_strength_reduction off
+s32 func_020ac54c(void) {
+    s32 buf[9];
+    s32 id;
+    u32 i;
+    Ent *e;
+    if (data_02130174.fc == 0 || data_02130174.f14 == 0 || data_02130174.f14 == 6) {
+        return 0;
+    }
+    if (data_02130510.f1b0 != 1) {
+        return 0;
+    }
+    id = func_020adb74();
+    func_02061300(buf, -4, 9);
+    buf[0] = id;
+    if (data_02130510.b10 == 1) {
+        data_02130510.b10 = 0;
+        func_020ada44();
+        func_020a6bd4();
+        func_020ada80();
+        return 1;
+    }
+    i = 0;
+    goto c1;
+b1:
+    if (func_020a5e30(*(s32 *)((u8 *)&data_02130510 + i * 0x30), buf, 9) == 0) {
+        func_020a5e60(*(s32 *)((u8 *)&data_02130510 + i * 0x30));
+    }
+    i++;
+c1:
+    if (i < 9) goto b1;
+    func_020a5dec(buf);
+    i = 0;
+    goto c2;
+b2:
+    *(s32 *)((u8 *)&data_02130510 + i * 0x30) = buf[i];
+    e = (Ent *)((u8 *)&data_02130510 + i * 0x30);
+    e->b2d = (func_020b4e18(e->id, 8) & 1) != 0;
+    e->f4 = i == 0 ? data_0211d2ac.f18 : data_0211d2be[i];
+    e->fa = i == 0 ? data_0211d2ac.f10 : data_0211d2bc[i];
+    e->fc = func_02002c84(e->fa - e->f4, 10);
+    func_020a6c08(e->sub, e->id);
+    i++;
+c2:
+    if (i < 9) goto b2;
+    data_02130510.f6c0 = 1;
+    func_020ac4c8(0);
+    return 1;
+}

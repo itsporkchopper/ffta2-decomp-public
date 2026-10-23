@@ -1,0 +1,23 @@
+#include "types.h"
+typedef struct { u16 id; u16 p; u32 sz; void *buf; } E12;
+extern E12 data_021301fc[];
+extern void func_021144c8(u32 a);
+#pragma opt_strength_reduction off
+void func_020a6f78(void)
+{
+    s32 i = 0;
+    goto cond;
+body:
+    {
+        E12 *e = &data_021301fc[i];
+        e->id = 0;
+        e->sz = 0;
+        if (e->buf != 0) {
+            func_021144c8(4);
+            e->buf = 0;
+        }
+    }
+    i++;
+cond:
+    if (i < 12) goto body;
+}
