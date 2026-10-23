@@ -1,0 +1,37 @@
+#pragma opt_common_subs off
+#include "types.h"
+typedef struct { u8 p[4]; u8 b4; } C;
+extern struct { u32 p; u32 f4; u32 f8; } data_02131b60;
+extern s32 func_020f4d04(u32 id);
+extern s32 func_020f216c(s32 r, u32 a);
+extern C *func_020cb344(u32 id);
+s32 func_020f4d88(u32 a, u8 *out, s32 max)
+{
+    u32 fl;
+    s32 i;
+    s32 n;
+    i = n = 0;
+    fl = a & 0x80000000;
+    goto cond;
+body:
+    {
+        s32 r = func_020f4d04((u16)i);
+        if (r == 0 || r == 2) {
+            if (data_02131b60.f8 != 0) goto next;
+        }
+        if (func_020f216c(r, a) == 0) goto next;
+        if (fl != 0) {
+            if (func_020cb344((u16)i)->b4 != 4) goto next;
+        }
+        if (out != 0) out[n] = i;
+        n++;
+        if (max != 0) {
+            if (n == max) return n;
+        }
+    }
+next:
+    i++;
+cond:
+    if (i < 0x80) goto body;
+    return n;
+}

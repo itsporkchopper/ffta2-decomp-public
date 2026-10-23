@@ -869,3 +869,12 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - A float constant used for both a compare and a store needs a `float lim`
   local declared after the first call; use `+=` so `_fadd` operand order
   matches. `d *= -1` on an s16 under `opt_lifetimes off` gives mvn+smulbb.
+- `mov r1,r3; add r1,r1,#1; strh` is `e->c++` on an s16 field (not
+  `e->c = e->c + 1`). A loop `lsl r1,i,#1; mov r0,#12; mul` needs
+  `k = i << 1;` as its own statement under `opt_strength_reduction off` +
+  `opt_propagation off`. `c / x` puts the float constant in r0 for `_fdiv`;
+  `ldr r0,=const; bl _fmul` is `100.0f * x`.
+- Write a hoisted base inline in the loop (`(u8 *)t + 0x1c + off`) instead
+  of a named local before the loop; mwcc hoists it itself with the ROM's
+  init order. Put a call result used as an argument in its own statement
+  first when the ROM calls it before the other argument loads.

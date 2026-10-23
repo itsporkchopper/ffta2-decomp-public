@@ -35,8 +35,8 @@ void func_020f3870(u32 id, u32 val, s32 flag)
     } else {
         r->b3 = 0;
     }
-    k = 0;
     cnt = func_020f3764(val, buf);
+    k = 0;
     goto c0;
 b0:
     x = buf[k];

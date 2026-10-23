@@ -1,0 +1,60 @@
+#include "types.h"
+typedef struct { u8 lo : 4; u8 f : 3; } F;
+typedef struct {
+    u8 f0;
+    u8 n;
+    u16 f2;
+    u16 ids[8];
+    s32 flag : 1;
+    u32 f1 : 1;
+    u32 pad : 30;
+    u8 st;
+} S;
+typedef struct { u8 a; u8 b; u8 pad[0x60]; u8 c; } C;
+extern C *func_020cb288(u32 id);
+extern void func_02009594(void *p, u32 v, u32 n);
+extern F *func_020f21b8(u32 id);
+extern s32 func_020f22b0(F *p);
+extern void func_020f2354(S *o);
+s32 func_020f2478(u16 id, S *o)
+{
+    C *c = func_020cb288(id);
+    C *d;
+    F *q;
+    s32 i;
+    s32 k;
+    func_02009594(o, 0, 0x1c);
+    if (c->b == 0) {
+        q = func_020f21b8(id);
+        o->n = 1;
+        o->f2 = id;
+        o->ids[0] = id;
+        o->flag = func_020f22b0(q) == 0;
+        o->st = q->f;
+        return 1;
+    }
+    o->f0 = c->b;
+    k = -1;
+    o->f1 = c->c != 0;
+    i = 0;
+    goto cond;
+body:
+    d = func_020cb288((u16)i);
+    if (d->b == o->f0) {
+        if (o->n < 8) o->ids[o->n] = i;
+        if (d->a != 5) {
+            o->f2 = i;
+            k = o->n;
+        }
+        o->n++;
+    }
+    i++;
+cond:
+    if (i < 0x200) goto body;
+    if (k != 0) {
+        o->ids[k] = o->ids[0];
+        o->ids[0] = o->f2;
+    }
+    func_020f2354(o);
+    return o->n;
+}

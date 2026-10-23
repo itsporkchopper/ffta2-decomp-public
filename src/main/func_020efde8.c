@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 typedef struct {
     u8 p0[0x12];
     u8 b12;
@@ -15,9 +16,18 @@ extern u32 func_020b82c8(u32, u32);
 extern u8 *func_020bbde8(u32, u32, u32, u32, s32 *, s32 *, u32);
 u32 func_020efde8(u32 a, u32 b, u32 c, u8 *d)
 {
-    u32 cnt;
-    s32 i;
     E *e;
+    u8 *d10;
+    u32 r11;
+    u8 *row;
+    u8 *r;
+    u32 x10;
+    u32 off;
+    u32 t;
+    u32 id;
+    s32 i;
+    u32 f;
+    u32 cnt;
     s32 v34;
     s32 v30;
     u16 ids[3];
@@ -34,10 +44,9 @@ u32 func_020efde8(u32 a, u32 b, u32 c, u8 *d)
     vals[0] = e->b1b;
     vals[1] = e->b1c;
     vals[2] = e->b1d;
+    d10 = d + 10;
     for (i = 0; i < 3; i++) {
-        u32 id = ids[i];
-        u8 *r;
-        u32 f, x10, r11;
+        id = ids[i];
         if (id == 0 || d == 0) continue;
         f = 0;
         if (e->b12 >= 0x45 && e->b12 <= 0x51) {
@@ -50,26 +59,25 @@ u32 func_020efde8(u32 a, u32 b, u32 c, u8 *d)
                 x10 = vals[i];
                 r11 = func_020b4e18(a, 6) & 0xff;
             } else {
-                u32 t = ids[i];
+                t = ids[i];
                 r11 = func_020b7f70(t, vals[i]);
                 x10 = func_020b82c8(t, r11);
             }
             r = func_020bbde8(a, id, x10, r11, &v34, &v30, 0);
         }
-        {
-            u8 *row = d + cnt * 12;
-            *(u16 *)(row + 4) = id;
-            row[9] = vals[i];
-            row[10] = v34;
-            *(u8 **)row = r;
-            row[7] = f;
-            if (r != 0) {
-                row[0xb] = *r;
-                row[8] = 1;
-                row[6] = v30;
-            } else if (a != 0) {
-                row[10] = 0;
-            }
+        off = cnt * 12;
+        row = d + off;
+        *(u16 *)(row + 4) = id;
+        row[9] = vals[i];
+        d10[off] = v34;
+        *(u8 **)(d + off) = r;
+        row[7] = f;
+        if (r != 0) {
+            row[0xb] = *r;
+            row[8] = 1;
+            row[6] = v30;
+        } else if (a != 0) {
+            d10[off] = 0;
         }
         cnt = (cnt + 1) & 0xff;
     }

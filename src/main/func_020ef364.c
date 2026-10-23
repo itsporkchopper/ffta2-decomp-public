@@ -10,15 +10,17 @@ extern void func_020ea930(u32, B *, u32, u32, u32, u32);
 void func_020ef364(G *g)
 {
     B b;
+    u32 k;
     N *n;
     func_0200157c(&b);
     func_02001650(&b, 0x1000, 0x1000, 0x80000);
+    k = (u32)abs_0007b800;
     n = g->f6ac;
     goto cond;
 body:
     b.x = n->f20;
     b.y = n->f22;
-    func_020ea930(n->f10, &b, n->f28, n->f14, 1, func_020ee9f8(n) ? (u32)abs_0007b800 + 0x4000 : (u32)abs_0007b800);
+    func_020ea930(n->f10, &b, n->f28, n->f14, 1, func_020ee9f8(n) ? k + 0x4000 : k);
     n = n->next;
 cond:
     if (n != 0) goto body;
