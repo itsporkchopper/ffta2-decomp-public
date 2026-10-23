@@ -86,12 +86,17 @@ typedef struct {
 
 typedef struct {
     u16 a;
-    u8 b;
-    u8 c;
+    u16 pad;
 } E;
+
+typedef struct {
+    u8 b;
+    u8 pad[3];
+} E2;
 
 extern u32 data_021310fc;
 extern E data_02131130[];
+extern E2 data_02131132[];
 extern V4 data_0213110c;
 extern G data_0213111c;
 extern void func_020bd45c(void);
@@ -138,9 +143,9 @@ s32 func_020bf890(S *s, u32 *msg)
     switch (kind) {
     case 1: {
         Q *q = (Q *)msg[1];
-        u32 t = q->f0;
-        u32 idx;
+        u32 t;
         data_021310fc = (u32)s;
+        t = q->f0;
         s->f80 = t;
         s->f7c = func_020b5278(t, 0x4a);
         s->w.state = q->idx;
@@ -166,9 +171,9 @@ s32 func_020bf890(S *s, u32 *msg)
         if (q->b6) {
             func_020bd45c();
         }
-        if (q->m1 != 0 && (idx = q->idx) != 11 && idx != 12) {
-            data_02131130[idx].a = q->m1;
-            data_02131130[idx].b = q->m2;
+        if (q->m1 != 0 && q->idx != 11 && q->idx != 12) {
+            data_02131130[q->idx].a = q->m1;
+            data_02131132[q->idx].b = q->m2;
         }
         data_0213110c = s->v5b4;
         func_020be910(s, q->b7);
@@ -177,22 +182,27 @@ s32 func_020bf890(S *s, u32 *msg)
         }
         func_020b278c(s, 0, 0, 0x100, 0xc0);
         func_020b25c8(s);
-        return 0;
+        break;
     }
     case 7:
         func_0205370c(s->f84);
         s->f7d4 = 0xff;
         s->f7d5 = 0xff;
         s->f7d6 = 0xff;
-        return 0;
+        break;
     case 13:
-        if (msg[1] == 0x8000) {
+        switch (msg[1]) {
+        case 0x8000:
             func_020bf788(s);
             if (func_020e0cf0(0x10) == 4) {
-                func_020e0bfc(0x10, func_020bf400(s) != 0xffff);
+                s32 f;
+                if (func_020bf400(s) == 0xffff) f = 0; else f = 1;
+                func_020e0bfc(0x10, f);
             }
-        } else if (msg[1] != 0x8003) {
-            return 0;
+        case 0x8003:
+            break;
+        default:
+            goto end;
         }
         s->w2.st = func_020bf5e8(s, msg[1] == 0x8000);
         if (s->w2.st != 0) {
@@ -200,11 +210,11 @@ s32 func_020bf890(S *s, u32 *msg)
                 func_02053924(s->f84);
             }
         }
-        return 0;
+        goto end;
     case 8:
-        if (s->f7d4 != 0xff && func_02084a98(s->f7d4) != 2) return 0;
-        if (s->f7d5 != 0xff && func_02084a98(s->f7d5) != 2) return 0;
-        if (s->f7d6 != 0xff && func_02084a98(s->f7d6) != 2) return 0;
+        if (s->f7d4 != 0xff && func_02084a98(s->f7d4) != 2) goto end;
+        if (s->f7d5 != 0xff && func_02084a98(s->f7d5) != 2) goto end;
+        if (s->f7d6 != 0xff && func_02084a98(s->f7d6) != 2) goto end;
         if (s->f7d4 != 0xff || s->f7d5 != 0xff || s->f7d6 != 0xff) {
             func_020b281c(s, 0, 0);
         }
@@ -217,7 +227,7 @@ s32 func_020bf890(S *s, u32 *msg)
                     func_020538e0(s->f84);
                 }
             }
-            return 0;
+            goto end;
         }
         if (s->w.x15 != 0) {
             if ((func_0201ead8() & 0x800) || func_020e0cc0(0x10) == 3) {
@@ -231,14 +241,14 @@ s32 func_020bf890(S *s, u32 *msg)
                 } else if (st == 3) {
                     func_020919bc(1);
                 }
-                return 0;
+                goto end;
             }
         }
         if (s->w.x15 != 0) {
             if ((func_0201ead8() & 0x400) || func_020e0cc0(0x20) == 3) {
                 if ((s->f5ac & 1) != 0) {
-                    if (func_020bf380(s) == 0) goto next;
-                    goto fe34;
+                    if (func_020bf380(s) != 0) goto fe34;
+                    goto next;
                 } else {
                     func_020a2ae8(10);
                 }
@@ -253,7 +263,7 @@ s32 func_020bf890(S *s, u32 *msg)
                 func_020a2ae8(1);
                 func_020bebe0(s);
                 data_02131130[s->w.state].a = func_02053aa8(s->f84);
-                data_02131130[s->w.state].b = func_02053d5c(s->f84, func_02053a58(s->f84));
+                data_02131132[s->w.state].b = func_02053d5c(s->f84, func_02053a58(s->f84));
                 func_0205373c(s->f84);
                 s->w.x15 = 0;
             }
@@ -266,7 +276,7 @@ s32 func_020bf890(S *s, u32 *msg)
             fe34:
                 func_020a2ae8(4);
                 data_02131130[s->w.state].a = 0;
-                data_02131130[s->w.state].b = 0;
+                data_02131132[s->w.state].b = 0;
                 func_0205373c(s->f84);
                 s->w.x15 = 0;
             }
@@ -305,21 +315,23 @@ s32 func_020bf890(S *s, u32 *msg)
                 data_0213110c = s->v5b4;
             }
             data_0213111c.m1 = data_02131130[s->w.state].a;
-            data_0213111c.m2 = data_02131130[s->w.state].b;
+            data_0213111c.m2 = data_02131132[s->w.state].b;
             func_020b26d8(s);
             if (s != 0) {
                 s->f78 |= 0x80;
             }
             break;
         }
-        return 0;
+        goto end;
     case 2:
         data_021310fc = 0;
         if (s->w.fC != 0) {
             func_020c0064(&s->r);
         }
-        return 0;
+        goto end;
     default:
         return func_020b27f8(s, 0);
     }
+end:
+    return 0;
 }

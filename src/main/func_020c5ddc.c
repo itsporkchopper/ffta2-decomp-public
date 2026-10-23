@@ -1,0 +1,58 @@
+#include "types.h"
+
+typedef struct { u8 pad[0x18]; u32 f18; u32 f1c; u32 f20; } R;
+typedef struct { u8 pad[0xb]; u8 b; u8 pad2[0x14]; u32 b0 : 1; u32 b1 : 1; } T;
+
+extern R *func_020c0dd0(u32 *a, u32 b, u32 c);
+extern T *func_020cb068(u32 b);
+extern s32 func_020c4c84(u32 *a, u32 b, u32 c);
+extern s32 func_020c4e50(u32 *a, u32 b, u32 c);
+extern s32 func_02046ea8(u32 b);
+extern s32 func_02046ec4(u32 b);
+extern s32 func_020c59e4(u32 *a, u32 b, s32 c);
+extern s32 func_020c52a0(u32 *a, u32 b, u32 c, u32 d);
+extern s32 func_020c4f6c(u32 *a, u32 b, u32 c, u32 d);
+
+s32 func_020c5ddc(u32 *a, u32 b, u32 c, u32 d)
+{
+    R *r;
+    T *t;
+    u32 v;
+    r = func_020c0dd0(a, b, c);
+    t = func_020cb068(b);
+    if (!t->b1) {
+        if (*a == c) {
+            return 0;
+        }
+    } else if (*a == c && r != 0) {
+        if (r->f20 & 8) {
+            return 0;
+        }
+        v = r->f18;
+        if ((v & 7) == 1 || (v & 0x40)) {
+            return 0;
+        }
+    }
+    if (r != 0 && (r->f20 & 0x100)) {
+        return 0;
+    }
+    if (t->b == 0xb) {
+        return func_020c4c84(a, b, c);
+    }
+    if (t->b == 5) {
+        return func_020c4e50(a, b, c);
+    }
+    if (func_02046ea8(b) != 0) {
+        if (*a == c) {
+            return func_020c59e4(a, b, -1);
+        }
+        return func_020c52a0(a, b, c, d);
+    }
+    if (func_02046ec4(b) == 0) {
+        return func_020c4f6c(a, b, c, d);
+    }
+    if (*a == c) {
+        return func_020c59e4(a, b, -1);
+    }
+    return func_020c52a0(a, b, c, d);
+}

@@ -805,3 +805,14 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Stack args on top of an in-register param: `opt_propagation off` +
   `opt_lifetimes off` with locals declared in ascending target-register
   order (including a hoisted `&tmp` local).
+- A huge offset kept in a register (`add r6,r5,#0x198; str [r6,#0x410]`)
+  means a nested struct at s+0x198: declare it there and use `&s->sub`.
+  A struct reached via `add rX,base,#0x11000; ldr [rX,#8]` needs padding to
+  0x11000 in its declaration, not a cast.
+- A single-case `switch (x) { case 0: ...; return 1; default: return 0; }`
+  stops mwcc if-converting an early return.
+- `p = f() + A; q = p + B;` keeps two separate adds where `f() + A + B`
+  folds them.
+- `s->f *= -1` gives `mvn; mul`. A switch listing `case 1: case 2:` before
+  `case 0:` gives `ands; beq; cmp 1; cmpne 2`.
+- `g->e[(u32)i]` turns smlabb into mla for an s16 loop variable.

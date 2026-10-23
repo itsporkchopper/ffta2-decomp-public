@@ -1,0 +1,69 @@
+#include "types.h"
+typedef struct { u8 pad[0x208]; s32 f208; } S;
+typedef struct { u8 pad0[4]; u8 f4, f5; u8 pad1[0x22]; s32 arr[18]; s16 f70; } G;
+extern const char data_0211d450[];
+extern G *data_02131168;
+extern void func_01ff9218(void *, const char *, ...);
+extern s32 func_020c8240(G *, u16, s32, s32, s32, u8 *, u8 *, u8 *, u8 *);
+s32 func_020c1f2c(S *s)
+{
+    G *g = data_02131168;
+    s32 A, B, C, D;
+    s32 *E, *F, *G_, *H;
+    s32 flag;
+    u8 pd[2];
+    u8 pc[2];
+    u8 pb[2];
+    u8 pa[2];
+    s32 i, res;
+    u8 *r6;
+    u8 *r7;
+    u8 *r8;
+    pd[0] = g->f4;
+    pd[1] = g->f5;
+    func_01ff9218(s, data_0211d450, &A, &B, &C, &D, &E, &F, &G_, &H);
+    r8 = 0;
+    r7 = r8;
+    r6 = r8;
+    if (E != 0 && F != 0) r7 = pb;
+    if (G_ != 0 && H != 0) {
+        r8 = pa;
+        r6 = pc;
+    }
+    pc[1] = 0xff;
+    pc[0] = 0xff;
+    s->f208 = 0;
+    flag = 1;
+    i = 0;
+    goto cond;
+body:
+    res = func_020c8240(g, (u16)A, g->arr[i], B, C, r7, r8, pd, r6);
+    if (res < -1) goto after;
+    if (res == -1) goto next;
+    s->f208 = res;
+    if (res == 2) {
+        *E = r7[0];
+        flag = 0;
+        *F = r7[1];
+        goto after;
+    }
+    if (res == 1) {
+        *E = r7[0];
+        flag = 0;
+        *F = r7[1];
+        *G_ = r8[0];
+        *H = r8[1];
+        goto after;
+    }
+next:
+    i++;
+cond:
+    if (i < D && i < g->f70) goto body;
+after:
+    if (flag != 0 && pc[0] != 0xff) {
+        *G_ = pc[0];
+        *H = pc[1];
+        s->f208 = 3;
+    }
+    return 2;
+}

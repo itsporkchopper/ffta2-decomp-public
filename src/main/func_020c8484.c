@@ -1,0 +1,20 @@
+#include "types.h"
+typedef struct N { struct N *next; u8 p0[0xc]; u32 f10; u32 f14; u32 f18; u32 f1c; u32 f20; } N;
+extern N **func_020ca0dc(void);
+extern s32 func_020b4e18(u32 a, s32 b);
+static inline BOOL chk(u32 p) { return (func_020b4e18(p, 8) & 4) != 0; }
+void func_020c8484(void *a, s32 mode, s32 on)
+{
+    N *n;
+    if (mode != 1) return;
+    n = *func_020ca0dc();
+    goto c;
+b:
+    if (chk(n->f10)) {
+        if (on != 0) n->f20 |= 2;
+        else n->f20 &= ~2;
+    }
+    n = n->next;
+c:
+    if (n != 0) goto b;
+}

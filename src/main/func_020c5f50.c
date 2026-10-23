@@ -1,0 +1,62 @@
+#include "types.h"
+
+typedef struct { u8 x, y; } Pr;
+typedef struct { u32 f0; u8 pad4[4]; u8 w; } S;
+typedef struct { u16 arr[0x400]; u16 cnt; } W;
+
+extern W *func_020c0d74(S *s);
+extern u8 *func_020672ec(void);
+extern u8 *func_0205d828(u8 *p, u32 a);
+extern u32 func_0205ea6c(u32 a, u32 b);
+extern s32 func_02045f50(u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h);
+extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 func_020b5278(u32 a, u32 b);
+extern s32 func_020c09ec(u8 *q, u32 x, u32 y, u32 n);
+extern s32 func_020c09ac(u8 *b, s32 m, u32 x, u32 y);
+
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+BOOL func_020c5f50(S *s, u32 a, u32 x, u32 y, u32 flag)
+{
+    u32 id;
+    u8 *q;
+    s32 n;
+    u32 lim;
+    u8 *base2;
+    u16 *cp;
+    s32 i;
+    u8 *base;
+    W *w;
+    s32 sy;
+    s32 sx;
+    w = func_020c0d74(s);
+    q = func_0205d828(func_020672ec() + 0x9db8, s->f0);
+    id = func_0205ea6c(s->f0, 0);
+    base = (u8 *)s + 8 + 0x10000;
+    base2 = (u8 *)s + 8;
+    sy = (s8)y;
+    sx = (s8)x;
+    n = func_02045f50(base, s->f0, id, a, 0x10, x, y, sx, sy);
+    cp = &w->cnt;
+    *cp = 0;
+    lim = func_020b4e18(s->f0, 1);
+    if (flag == 0) {
+        lim = 0xff;
+    } else {
+        lim = func_020b5278(lim, 0x34);
+    }
+    lim = (u16)lim;
+    i = 0;
+    goto cond;
+body:
+    if (func_020c09ec(q, ((Pr *)base)[i].x, ((Pr *)base)[i].y, lim) != 0) {
+        s32 m = func_02045f50(base2 + 0x10800, s->f0, id, a, 1, ((Pr *)base)[i].x, ((Pr *)base)[i].y, sx, sy);
+        if (m != 0 && func_020c09ac(base2 + 0x10800, m, ((Pr *)base)[i].x, ((Pr *)base)[i].y) == 0) {
+            w->arr[(*cp)++] = s->w * ((Pr *)base)[i].y + ((Pr *)base)[i].x;
+        }
+    }
+    i++;
+cond:
+    if (i < n) goto body;
+    return *cp != 0;
+}

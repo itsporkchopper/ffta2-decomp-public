@@ -1,0 +1,45 @@
+#include "types.h"
+
+typedef struct { u8 x, y; } Pr;
+typedef struct { u32 f0; u8 pad[0x10004]; u8 t[1]; } S;
+
+extern u32 func_0205ea6c(u32 a, u32 b);
+extern s32 func_0205d368(u8 *buf, u32 a, u32 b, u32 c);
+extern s32 func_02045f50(u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h);
+extern u32 func_02045bc4(u32 a, u32 b, u32 c, u32 d, u32 e);
+
+#pragma opt_strength_reduction off
+u32 func_020c5758(S *s, u32 a, u32 idx, u32 b, u32 c, u8 d, u8 e)
+{
+    u8 buf[0x14];
+    s32 cnt;
+    u32 id;
+    s32 k;
+    u32 acc;
+    s32 n;
+    s32 m;
+    u8 *base;
+    id = func_0205ea6c(s->f0, 0);
+    base = (u8 *)s + 8 + 0x10000 + idx * 2;
+    cnt = func_0205d368(buf, b, d, e);
+    acc = 0;
+    k = 0;
+    goto kc;
+kb:
+    {
+        u8 y = ((Pr *)(buf + 1))[k].x;
+        u8 x = ((Pr *)buf)[k].x;
+        n = func_02045f50(base, s->f0, id, c, 0x11, x, y, (s8)x, (s8)y);
+    }
+    m = 0;
+    goto mc;
+mb:
+    acc = func_02045bc4(a, ((Pr *)base)[m].x, ((Pr *)base)[m].y, acc, idx);
+    m++;
+mc:
+    if (m < n) goto mb;
+    k++;
+kc:
+    if (k < cnt) goto kb;
+    return acc;
+}

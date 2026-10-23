@@ -1,0 +1,56 @@
+#include "types.h"
+
+typedef struct { u8 pad[8]; u8 w; u8 h; } S;
+typedef struct { u8 x, y; } Pr;
+typedef struct { u8 pad[0x20]; u32 f20; } O;
+
+extern s32 func_020b5424(u32 a, u32 b);
+extern O *func_020c0dd0(S *s, u32 a, u32 b);
+extern s32 func_020c0e98(S *s, u32 a, u32 b);
+extern s32 func_020c56fc(S *s, s8 *buf, u32 x, u32 y);
+extern s32 func_02011d18(s32 v);
+extern void func_020c5714(S *s, s8 *buf, u32 x, u32 y, s32 v, u32 add);
+
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
+void func_020c5850(S *s, s8 *buf, u32 c, u32 d, Pr *list, s32 count)
+{
+    u32 cx, cy;
+    O *o;
+    s32 t;
+    s32 k;
+    cx = func_020b5424(c, 0x2e) & 0xff;
+    cy = func_020b5424(c, 0x2f) & 0xff;
+    o = func_020c0dd0(s, d, c);
+    t = func_020c0e98(s, c, d);
+    if (t == -2) {
+        return;
+    }
+    k = 0;
+    goto cond;
+body:
+    if (list[k].x >= s->w) goto next;
+    if (list[k].y >= s->h) goto next;
+    if (func_020c56fc(s, buf, list[k].x, list[k].y) < 0) goto next;
+    {
+        u32 flag = 1;
+        if (o->f20 & 0x10) {
+            s32 dx = func_02011d18(cx - list[k].x);
+            s32 dy = func_02011d18(cy - list[k].y);
+            if (dx + dy <= 2) {
+                if (dx == 0 || dy == 0) {
+                    flag = 0;
+                }
+            }
+        }
+        if (flag != 0 && t > 0) {
+            func_020c5714(s, buf, list[k].x, list[k].y, 2, 1);
+        } else {
+            func_020c5714(s, buf, list[k].x, list[k].y, -1, 0);
+        }
+    }
+next:
+    k++;
+cond:
+    if (k < count) goto body;
+}

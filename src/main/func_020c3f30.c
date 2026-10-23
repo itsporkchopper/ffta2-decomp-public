@@ -1,0 +1,85 @@
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+#include "types.h"
+typedef struct N { struct N *next; u8 p[0xc]; u16 h; } N;
+typedef struct { N *head; s16 h4; } L;
+typedef struct { u32 pad : 24; u32 b24 : 1; u32 b25 : 1; u32 b26 : 1; } R;
+typedef struct { u8 p[0x20]; R r; } Q;
+typedef struct { u32 u; u8 p[6]; u16 ha; u8 pc[0x70]; u16 h7c; } O;
+extern L *func_020c9ef4(O *o);
+extern void func_020c9f40(L *l);
+extern void func_020c9f64(u32 a, L *l, u32 b);
+extern void func_020ca010(L *l);
+extern void func_020ca080(L *l);
+extern void func_020c9f28(L *l, N *n);
+extern s32 func_02045728(u32 a);
+extern s32 func_02045748(u32 a);
+extern Q *func_020cb068(u32 a);
+extern s16 func_020416a4(N *n);
+s32 func_020c3f30(O *o, u32 fl)
+{
+    u32 hi;
+    u32 m;
+    L *l;
+    N *n;
+    N *nx;
+    hi = fl & ~0xff;
+    m = fl & 0xff;
+    l = func_020c9ef4(o);
+    func_020c9f40(l);
+    if (hi & 0x100) {
+        func_020c9f64(o->u, l, o->h7c);
+    } else if (hi & 0x400) {
+        func_020ca010(l);
+    } else {
+        func_020ca080(l);
+    }
+    n = l->head;
+    hi = hi & 0x200;
+    goto cond;
+body:
+    nx = n->next;
+    if (o->ha & 0x10) {
+        if (func_02045728(n->h) == 0) {
+            func_020c9f28(l, n);
+            goto next;
+        }
+    }
+    if (hi == 0) {
+        if (func_02045748(n->h) != 0) {
+            func_020c9f28(l, n);
+            goto next;
+        }
+    } else {
+        if (func_02045748(n->h) == 0) {
+            func_020c9f28(l, n);
+            goto next;
+        }
+    }
+    switch (m) {
+    case 1:
+        if (func_020cb068(n->h)->r.b24 == 0) func_020c9f28(l, n);
+        break;
+    case 2:
+        if (n->h != 0x31f) func_020c9f28(l, n);
+        break;
+    case 3:
+        if (func_020cb068(n->h)->r.b25 == 0) func_020c9f28(l, n);
+        break;
+    case 4:
+        if (func_020cb068(n->h)->r.b26 == 0) func_020c9f28(l, n);
+        break;
+    case 5:
+        {
+            Q *q = func_020cb068(n->h);
+            if (q->r.b26 == 0 && q->r.b25 == 0) func_020c9f28(l, n);
+        }
+        break;
+    }
+next:
+    n = nx;
+cond:
+    if (n != 0) goto body;
+    l->h4 = func_020416a4(l->head);
+    return l->h4;
+}

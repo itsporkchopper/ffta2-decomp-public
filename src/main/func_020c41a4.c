@@ -1,0 +1,13 @@
+#include "types.h"
+typedef struct { u8 p[8]; u8 d; } O;
+extern u8 *func_020c0d74(void);
+u32 func_020c41a4(O *o, s32 i, u8 *r, u8 *q)
+{
+    u8 *t = func_020c0d74();
+    s32 v;
+    if (i >= *(u16 *)(t + 0x800)) return 0;
+    v = ((u16 *)t)[i];
+    *q = v / o->d;
+    *r = v % o->d;
+    return 1;
+}

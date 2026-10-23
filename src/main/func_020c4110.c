@@ -1,0 +1,31 @@
+#include "types.h"
+typedef struct { u32 head; } H;
+extern H *func_020c9ef4(u32 o);
+extern void func_020c9f28(H *h, u32 n);
+extern void func_0208a780(void *a, void *b, s32 c, s32 d, u32 e);
+extern u32 func_020415d8(u32 a, u32 b);
+extern u32 data_0211aa7c[];
+void func_020c4110(u32 o, s32 k)
+{
+    u32 buf[32];
+    u8 tmp[0x64];
+    H *h = func_020c9ef4(o);
+    s32 n = 0;
+    u32 cmp;
+    goto c1;
+b1:
+    buf[n] = h->head;
+    func_020c9f28(h, h->head);
+    n++;
+c1:
+    if (h->head != 0) goto b1;
+    cmp = data_0211aa7c[k];
+    func_0208a780(tmp, buf, 4, n, cmp);
+    n--;
+    goto c2;
+b2:
+    h->head = func_020415d8(h->head, buf[n]);
+    n--;
+c2:
+    if (n >= 0) goto b2;
+}

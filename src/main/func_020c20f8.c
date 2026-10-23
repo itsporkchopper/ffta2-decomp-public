@@ -10,12 +10,14 @@ extern s32 func_020458a8(s32);
 extern s32 func_02047104(s32);
 extern s32 func_02045764(s32);
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 s32 func_020c20f8(S *s)
 {
-    s32 i = (s32)data_02131168;
+    s32 mode;
+    s32 i;
     H *h;
     E *b;
-    s32 mode;
+    i = (s32)data_02131168;
     func_01ff9218(s, data_0211d464, &mode);
     h = func_020c9ef4((void *)i);
     switch (mode) {

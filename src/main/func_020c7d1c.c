@@ -1,0 +1,47 @@
+#include "types.h"
+extern u32 func_020b5424(u32 id, u32 k);
+extern u32 func_020c4200(void *o, s32 k, u32 n);
+extern u8 *func_020672ec(void);
+extern u32 func_0205d828(u8 *p, u32 id);
+extern u32 func_020c41a4(void *o, s32 i, u8 *r, u8 *q);
+extern u32 func_020c09ec(u32 h, u32 a, u32 b, u32 c);
+extern u32 func_020c610c(void *o, u32 a, u32 b, u8 *c, u8 *d);
+s32 func_020c7d1c(u32 *o, s32 k, s32 lim, u8 *out)
+{
+    u32 h;
+    s32 lm;
+    s32 n;
+    s32 i;
+    u32 x0;
+    u32 y0;
+    u8 a, b, c, d;
+    x0 = func_020b5424(o[0], 0x2e) & 0xff;
+    y0 = func_020b5424(o[0], 0x2f) & 0xff;
+    n = func_020c4200(o, k, 1);
+    lm = func_020b5424(o[0], 0x34) & 0xff;
+    if (lim < 0) lm = 0xff;
+    else if (lm > lim) lm = lim & 0xff;
+    h = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, o[0]);
+    i = 0;
+    goto cd;
+bd:
+    if (func_020c41a4(o, i, &a, &b) == 0) goto nx;
+    if (lim >= 0) {
+        if (func_020c09ec(h, a, b, lm) == 0) goto nx;
+        if (x0 == a && y0 == b) return 0;
+        out[0] = a;
+        out[1] = b;
+        return 1;
+    } else {
+        if (func_020c610c(o, a, b, &c, &d) == 0) goto nx;
+        if (x0 == c && y0 == d) return 0;
+        out[0] = c;
+        out[1] = d;
+        return 1;
+    }
+nx:
+    i++;
+cd:
+    if (i < n) goto bd;
+    return 0;
+}

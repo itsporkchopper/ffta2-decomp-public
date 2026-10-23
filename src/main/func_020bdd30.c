@@ -58,15 +58,17 @@ typedef struct {
     u8 f400 : 1;
 } Bit;
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
 s32 func_020bdd30(S *self, A *a, u8 *b, s32 mode)
 {
     u8 *base = (u8 *)self + 0x1c4;
-    s32 flag;
-    s32 sp4;
-    W w;
     s32 n;
-    s32 i;
+    W w;
+    s32 sp4;
     u32 r5;
+    s32 i;
+    s32 flag;
     sp4 = func_020b5980(self->f7c, 0x1c);
     n = 0;
     r5 = self->h7da;

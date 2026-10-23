@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 extern u8 *func_020bca94(void);
 extern u32 func_020b5278(u8 *o, u32 k);
@@ -10,11 +11,12 @@ static inline BOOL has(u8 *o, u32 m) {
 }
 #pragma opt_strength_reduction off
 void func_020bc3bc(u16 val) {
+    s32 c;
     u8 *p;
     u8 *o;
     s32 i;
-    s32 a;
     s32 b;
+    s32 a;
     s32 zero;
     p = func_020bca94();
     i = 0;
@@ -43,11 +45,11 @@ b2:
     o = (u8 *)func_020b5278(p, 0x4a);
     if (z(o)) goto n2;
     if (has(o, 0x40)) goto n2;
-    b = 0;
+    c = 0;
     if (has(o, 0x20)) {
-        if (has(o, 0x1000)) b = 1;
+        if (has(o, 0x1000)) c = 1;
     }
-    if (b != 0) goto n2;
+    if (c != 0) goto n2;
     *(u16 *)(p + 4) = func_020b4e18(o, 0x1d);
     *(u16 *)(p + 6) = zero;
 n2:

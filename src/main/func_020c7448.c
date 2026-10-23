@@ -1,0 +1,214 @@
+#include "types.h"
+typedef struct Ent {
+    struct Ent *next; u8 pad4[0xc]; u32 f10; s32 f14; u32 f18; u32 f1c; u32 f20;
+    u16 f24; s16 f26; s16 f28; s16 f2a; s16 f2c; s16 f2e; u8 pad30[0x18];
+} Ent;
+typedef struct { Ent *head; } L;
+typedef struct { u8 p[4]; u8 f4; u8 f5; } G;
+extern G *data_02131168;
+extern u32 func_020635d0(u32 o, u32 n);
+extern L *func_020ca0dc(u32 *a);
+extern s32 func_02045748(u32 id);
+extern s32 func_02049d5c(void);
+extern void func_020c7334(void *a, Ent *e);
+extern s32 func_020c72e8(u32 *a, Ent *e);
+extern void func_020c7128(Ent *e, s32 *x, s32 *y);
+extern u32 func_020b4e18(u32 o, u32 n);
+extern u32 func_020b5424(u32 o, u32 n);
+extern s32 func_02011d18(s32 v);
+extern s32 func_020c72a0(u32 *a, s32 n);
+extern Ent *func_020415ec(Ent *h, Ent *e);
+extern Ent *func_020415d8(Ent *h, Ent *e);
+extern void func_0208a780(void *buf, void *base, u32 sz, u32 n, void *cmp);
+extern void func_020c08e4(void);
+static inline BOOL fl4(Ent *e) { return (func_020b4e18(e->f10, 8) & 4) != 0; }
+
+void func_020c7448(u32 *a, u32 mode)
+{
+    Ent *list[384];
+    s32 r8;
+    s32 y6;
+    u32 buf[25];
+    u32 B3;
+    s32 cnt;
+    Ent *e;
+    s32 y5;
+    s32 x4c;
+    s32 c;
+    s32 x48;
+    u32 fa;
+    s32 r7;
+    s32 x44;
+    u32 A4;
+    s32 xx;
+    L *l;
+    u32 B4;
+    G *g;
+    s32 x40;
+    u32 k;
+    u32 A3;
+
+    fa = func_020635d0(a[0], 0x10);
+    cnt = 0;
+    l = func_020ca0dc(a);
+    k = (u8)mode;
+    e = l->head;
+    goto cond;
+body:
+    {
+        if (func_02045748(e->f24) != 0) {
+            e->f14 = 1;
+            goto push;
+        }
+        switch (k) {
+        case 0:
+            e->f14 = func_02049d5c() % 256 + 1;
+            func_020c7334(a, e);
+            break;
+        case 1:
+        case 2:
+            switch (e->f18 & 7) {
+            case 1:
+            case 2:
+                func_020c7128(e, &x4c, &x48);
+                e->f14 = x4c + x48;
+                break;
+            case 0:
+                e->f14 = func_020c72e8(a, e);
+                break;
+            }
+            if (k == 2) {
+                if (e->f14 < 0) e->f14 = e->f14 << 8;
+                e->f14 *= -1;
+                if (e->f20 & 1) e->f14 *= -1;
+            } else {
+                if (e->f14 > 0) e->f14 = e->f14 << 8;
+                if (!(e->f20 & 1)) e->f14 *= -1;
+            }
+            if (mode & 0x100) {
+                if (fl4(e)) e->f14 = e->f14 << 8;
+            }
+            if (e->f14 == 0) e->f14 = -4000;
+            break;
+        case 3:
+        case 4:
+            func_020c7128(e, &x44, &x40);
+            r8 = 0;
+            r7 = 0;
+            if (k == 3) {
+                A3 = func_020b4e18(e->f10, 0x1e);
+                B3 = func_020b4e18(e->f10, 0x20);
+                if (x44 != 0) r7 = 100 * x44 / (s32)A3;
+                if (x40 != 0) r8 = 100 * x40 / (s32)B3;
+            } else {
+                A4 = func_020b4e18(e->f10, 0x1d);
+                B4 = func_020b4e18(e->f10, 0x1f);
+                if (A4 != 0 && x44 != 0) r7 = 100 * x44 / (s32)A4;
+                if (B4 != 0 && x40 != 0) r8 = 100 * x40 / (s32)B4;
+            }
+            if (r7 == 0 && x44 != 0) {
+                if (x44 > 0) r7 = 1; else r7 = -1;
+            }
+            if (r8 == 0 && x40 != 0) {
+                if (x40 > 0) r8 = 1; else r8 = -1;
+            }
+            c = 0;
+            if (e->f18 & 0x40) c = func_020c72a0(a, e->f26);
+            else if (e->f18 & 0x80) c = -func_020c72a0(a, e->f26);
+            if (!(e->f20 & 1)) {
+                r7 *= -1;
+                r8 *= -1;
+                c *= -1;
+            }
+            e->f14 = c + (r7 + r8);
+            if (mode & 0x100) {
+                if (fl4(e)) e->f14 = e->f14 << 8;
+            }
+            break;
+        case 5:
+            g = data_02131168;
+            xx = (u8)func_020b5424(e->f10, 0x2e);
+            y5 = (u8)func_020b5424(e->f10, 0x2f);
+            e->f14 = (s16)(func_02011d18(xx - g->f4) + func_02011d18(y5 - g->f5));
+            func_020c7334(g, e);
+            if (mode & 0x100) {
+                if (fl4(e)) e->f14 = 0x400;
+            }
+            break;
+        case 6:
+            g = data_02131168;
+            xx = (u8)func_020b5424(e->f10, 0x2e);
+            y6 = (u8)func_020b5424(e->f10, 0x2f);
+            e->f14 = (s16)(0x400 - (func_02011d18(xx - g->f4) + func_02011d18(y6 - g->f5)));
+            func_020c7334(g, e);
+            if (mode & 0x100) {
+                if (fl4(e)) e->f14 = 0x400;
+            }
+            break;
+        case 7:
+            e->f14 = 9999 - func_020b4e18(e->f10, 0x1d);
+            if (e->f14 > 0 && (mode & 0x100)) {
+                if (fl4(e)) e->f14 = 0x2710;
+            }
+            func_020c7334(a, e);
+            break;
+        case 8:
+            e->f14 = func_020b4e18(e->f10, 0x1d);
+            if (e->f14 > 0 && (mode & 0x100)) {
+                if (fl4(e)) e->f14 = 0x2710;
+            }
+            func_020c7334(a, e);
+            break;
+        case 10:
+            if (e->f2c >= 0) {
+                e->f14 = -1;
+            } else {
+                e->f14 = func_02011d18(e->f2c);
+                if (mode & 0x100) {
+                    if (fl4(e)) e->f14 = 0x2710;
+                }
+            }
+            break;
+        default:
+            break;
+        }
+        if (mode & 0x800) {
+            if (e->f14 > 0 && e->f28 == 0) e->f14 = -1;
+        }
+        if (mode & 0x1000) {
+            if (e->f14 > 0 && e->f2a == 0) e->f14 = -1;
+        }
+        if ((mode & 0x200) || (e->f18 & 0x800)) {
+            if (e->f14 > 0) e->f14 = 0x2710;
+        }
+        if (mode & 0x400) {
+            if (e->f14 > 0) e->f14 = func_02049d5c() % e->f14 + 1;
+        }
+        if (e->f20 & 0x20) {
+            if (e->f14 > 0) {
+                e->f14 = e->f14 >> 1;
+                if (e->f14 == 0) e->f14 = 1;
+            }
+        }
+        if (e->f20 & 0x80) {
+            if (e->f14 > 0) e->f14 = e->f14 * 2 + 0x1388;
+        }
+        if (fa != 0) {
+            if (e->f24 == 0x31f) {
+                if (e->f14 > 0) e->f14 = 0x3a98;
+            }
+        }
+    push:
+        list[cnt] = e;
+        cnt++;
+        l->head = func_020415ec(l->head, e);
+        e = l->head;
+    }
+cond:
+    if (e != 0) goto body;
+    func_0208a780(buf, list, 4, cnt, func_020c08e4);
+    if (cnt == 0) return;
+    for (k = cnt - 1; (s32)k >= 0; k--) {
+        l->head = func_020415d8(l->head, list[k]);
+    }
+}

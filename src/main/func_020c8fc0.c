@@ -1,0 +1,48 @@
+#include "types.h"
+typedef struct { u8 p0[4]; u8 b4, b5; u8 p1[2]; u8 b8, b9; } S;
+extern s32 func_020984d8(s32 a);
+extern s32 func_020967dc(s32 a);
+extern s32 func_02045f50(u8 *p, u32 a, u32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
+extern u32 func_0205d774(u32 a, u32 b);
+extern s32 func_02049d5c(void);
+extern void func_020c4200(u8 *s, s32 k, u32 n);
+extern void func_020c41a4(u8 *s, s32 i, u8 *r, u8 *q);
+s32 func_020c8fc0(u8 *self, s32 a, s32 b, u8 *c)
+{
+    u8 *p;
+    u8 *base;
+    u16 *cnt;
+    s32 n;
+    s32 i;
+    u32 x, y;
+    if (func_020984d8(-1) == 0) return 0;
+    if (func_020967dc(0x7f) == 0xff) return 0;
+    y = self[5];
+    x = self[4];
+    p = self + 8 + 0x10000;
+    n = func_02045f50(p, *(u32 *)self, 0, a, 0, x, y, (s8)x, (s8)y);
+    if (n == 0) return 0;
+    base = self + 0x80 + *(s32 *)(self + 0x74) * 0x802;
+    cnt = (u16 *)(base + 0x800);
+    *cnt = 0;
+    i = 0;
+    goto cd;
+bd:
+    if (func_0205d774(p[0], p[1]) == 0) {
+        u32 k = *cnt;
+        *cnt = k + 1;
+        *(u16 *)(base + k * 2) = self[8] * p[1] + p[0];
+    }
+    i++;
+    p += 2;
+cd:
+    if (i < n) goto bd;
+    if (*cnt == 0) return 0;
+    {
+        s32 q = *cnt >> 2;
+        s32 r = func_02049d5c() % q;
+        func_020c4200(self, b, 0);
+        func_020c41a4(self, r, c, c + 1);
+    }
+    return 2;
+}

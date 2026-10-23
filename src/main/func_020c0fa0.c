@@ -1,0 +1,97 @@
+#include "types.h"
+typedef struct { u32 pad[8]; u32 f20; } O;
+typedef struct { u32 pad[8]; u32 b0 : 1; u32 b1 : 1; } P;
+extern P *func_020cb068(u32 a);
+extern u32 func_020672ec(void);
+extern u32 func_0205d828(u32 a, u32 b);
+extern u32 func_020c0c70(u32 self, u32 a, u32 b, u32 c, u32 e);
+extern O *func_020c0dd0(u32 *s, u32 a, u32 b);
+extern s32 func_020c0df0(u32 *s, u32 a, u32 b, O *o);
+extern s32 func_020c0b90(u32 *s, u32 a, u8 *p, u32 n);
+extern s32 func_02062228(u32 a, u32 b);
+extern s32 func_02063414(u32 a, u32 b);
+extern u32 func_020b5424(u32 a, u32 b);
+extern s32 func_020475bc(s32 a, s32 b);
+extern void func_02047564(s32 t, s8 *x, s8 *y);
+extern s32 func_02011d18(s32 v);
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+s32 func_020c0fa0(u32 *s, u8 *a, s32 n, u32 d3, u8 e0, u8 f0, u32 g0)
+{
+    u32 g;
+    u32 w;
+    s32 total;
+    P *r;
+    u32 e, f;
+    u32 t;
+    O *o;
+    s32 i;
+    s32 k, fl;
+    s8 dx, dy, vx, vy;
+    i = 0;
+    r = func_020cb068(d3);
+    w = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, *s);
+    total = 0;
+    e = e0;
+    f = f0;
+    g = g0;
+    goto cond;
+body:
+    {
+        t = func_020c0c70(g, a[i * 2], a[i * 2 + 1], e, f);
+        if (t == 0) goto next;
+        o = func_020c0dd0(s, d3, t);
+        if (o == 0) goto next;
+        if (o->f20 & 0x200) goto next;
+        if (o->f20 & 8) return 0;
+        if (r->b1 == 0 && t == *s) return 0;
+        fl = func_020c0df0(s, d3, t, o) == 0 ? 1 : 0;
+        if (t == *s && fl) {
+            if (func_020c0b90(s, w, a, n) == 0) return 0;
+        }
+        if (o->f20 & 2) return 0;
+        k = 0;
+        if (fl != 0) {
+            if ((o->f20 & 1) == 0 && (o->f20 & 0x100) == 0) return 0;
+            if (func_02062228(t, *s) != 0) {
+                if (func_02063414(*s, t) == 0) goto next;
+            }
+            {
+                u8 m = func_020b5424(t, 0x30);
+                s32 tt;
+                dx = a[i * 2] - e;
+                dy = a[i * 2 + 1] - f;
+                tt = func_020475bc(dx, dy);
+                if (tt == m) {
+                    k = 3;
+                } else {
+                    func_02047564(tt, &dx, &dy);
+                    func_02047564(m, &vx, &vy);
+                    if (!(dx == vx && dy == vy)) k = 2;
+                }
+            }
+        } else {
+            if (o->f20 & 1) return 0;
+            if (func_02062228(t, *s) != 0) {
+                if (func_02063414(*s, t) != 0) return 0;
+            }
+            k = 1;
+        }
+        if (o != 0 && (o->f20 & 0x10)) {
+            s32 ax = func_02011d18(func_020b5424(t, 0x2e) - e);
+            s32 ay = func_02011d18(func_020b5424(t, 0x2f) - f);
+            if (ax + ay <= 2 && !(ax != 0 && ay != 0)) {
+                if (d3 != 0x31f) return 0;
+                k = 0;
+            }
+        }
+        total = total + k + 1;
+    }
+next:
+    i++;
+cond:
+    if (i < n) goto body;
+    return total;
+}

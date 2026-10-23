@@ -1,0 +1,60 @@
+#include "types.h"
+typedef struct { u32 pad : 12; u32 m : 4; u32 pad2 : 1; u32 b17 : 1; } Q;
+typedef struct { u8 pad[0xc0]; u32 fc0; } S;
+typedef struct { u32 f0; u8 f4; u8 f5; } G;
+extern G *data_02131168;
+extern u32 func_0205d820(S *s);
+extern s32 func_020635d0(u32 o, u32 n);
+extern u32 func_020672ec(void);
+extern u32 func_020fae00(u32 a, u32 b, u32 c);
+extern u32 func_020fae50(u32 a, u32 b, u32 c);
+extern Q *func_020fad98(u32 a);
+extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 func_020b5424(u32 a, u32 b);
+extern s32 func_020932d4(u32 a, u32 b, u32 c, u32 d);
+static inline BOOL flag(u32 o, u32 n) { return (func_020b4e18(o, n) & 1) != 0; }
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
+s32 func_020c09ec(S *s, u32 b, u32 c, u32 d)
+{
+    u32 y;
+    u32 x;
+    u32 p;
+    Q *q;
+    u32 o;
+    u32 f;
+    o = func_0205d820(s);
+    if (func_020635d0(o, 0x1d) == 0) {
+        p = func_020fae00(func_020672ec() + 0x328 + 0xc400, (u8)b, (u8)c);
+        x = (u8)b;
+        y = (u8)c;
+        goto cond;
+    body:
+        q = func_020fad98(p);
+        if (flag(o, 8)) {
+            if (q->m == 2) return 0;
+        } else {
+            switch (q->m) {
+            case 1: return 0;
+            case 2: break;
+            default: break;
+            }
+            if (q->b17) return 0;
+        }
+        p = func_020fae50(p, x, y);
+    cond:
+        if (p != 0) goto body;
+    }
+    f = s->fc0;
+    if (f == 0) {
+        if (b == func_020b5424(o, 0x2e) || c == func_020b5424(o, 0x2f)) return 1;
+        return 0;
+    }
+    {
+        G *g = data_02131168;
+        if (g->f0 == o && d == 0) {
+            return (g->f4 == b && g->f5 == c) ? 1 : 0;
+        }
+        return func_020932d4(f, b, c, d);
+    }
+}
