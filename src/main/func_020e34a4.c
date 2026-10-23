@@ -1,0 +1,171 @@
+#include "types.h"
+extern void func_020e33a0(s32, void *);
+extern void func_02009650(void *, void *, s32);
+extern void func_02009594(void *, s32, s32);
+extern void *func_020e501c(void *, s32, void *);
+extern void *func_020e51f0(void *, void *);
+extern void *func_020b1084(void *, void *, s32, void *);
+extern void *func_020b1888(void *, u32);
+extern void func_020afb64(void *, u32);
+extern void func_020e3468(void *);
+extern void func_020b278c(void *, s32, s32, u32, u32);
+extern void func_020b2574(void *, void *);
+extern void func_020b25c8(void *);
+extern void func_020d7280(void *);
+extern u8 *func_020bd270(void);
+extern void func_020bd2fc(s32);
+extern void func_020bd290(s32);
+extern void func_020e3494(void *);
+extern void func_020b26d8(void *);
+extern void func_020e50b8(void *);
+extern s32 func_020b27f8(void *, s32);
+extern u32 data_0211b12c[2];
+extern u8 data_0211e1e8[];
+extern u32 data_0211b134[];
+extern u16 data_0211b144[8];
+
+typedef struct { s32 f0 : 1; u32 r : 31; } C4;
+typedef struct { u32 w[2]; } W2;
+typedef struct { u16 h[8]; } B;
+
+typedef struct {
+    u8 pad0[0x78]; u32 f78; u32 f7c; s32 f80; s32 f84; u32 f88; s32 f8c; s16 h90; s16 h92;
+    u32 f94; u8 pad1[0x24]; s32 fbc; u32 fc0; C4 fc4; void *fc8;
+} O;
+
+s32 func_020e34a4(O *o, u32 *m) {
+    switch (m[0]) {
+    case 1: {
+        W2 loc = *(W2 *)data_0211b12c;
+        *(u32 *)&o->fc4 = 0;
+        {
+            u32 t = m[1];
+            o->f7c = t;
+            func_020e33a0(t, o);
+        }
+        if (m[2] != 0) func_02009650((void *)m[2], (u8 *)o + 0x84, 0x10);
+        else func_02009594((u8 *)o + 0x84, 0, 0x10);
+        if (o->f7c == 4 && o->f84 == 0) o->f84 = 2;
+        o->f80 = 1;
+        func_02009594((u8 *)o + 0x94, 0, 0x2c);
+        o->fc8 = func_020e501c(&loc, 1, o);
+        break;
+    }
+    case 7: {
+        void *r;
+        u8 *p;
+        s32 k, i;
+        s16 a, b, c, d;
+        B bb;
+        r = func_020e51f0(o->fc8, data_0211e1e8);
+        if (o == 0) p = 0;
+        else p = func_020b1084((u8 *)o + 0x24, r, 6, o);
+        switch (o->f7c) {
+        case 1: k = 0; break;
+        case 0: case 2: k = 1; break;
+        case 3: k = 2; break;
+        case 4: k = 3; break;
+        default: break;
+        }
+        i = 0;
+        goto c7;
+    b7:
+        {
+            void *q = func_020b1888((u8 *)o + 0x24, data_0211b134[i]);
+            func_020afb64(q, (u8)(i == k ? 1 : 0));
+        }
+        i++;
+    c7:
+        if ((u32)i < 4) goto b7;
+        func_020e3468(o);
+        {
+            s32 mode = o->f8c;
+            a = *(s16 *)(p + 4);
+            b = *(s16 *)(p + 6);
+            c = *(s16 *)(p + 8);
+            d = *(s16 *)(p + 10);
+            switch (mode) {
+            case 1: case 2:
+                if (o->h90 > 0x800) o->h90 = a + (o->h90 - 0xfff);
+                if (o->h92 > 0x800) o->h92 = b + (o->h92 - 0xfff);
+                a = o->h90;
+                b = o->h92;
+                if (o->f8c == 2) b = b - d;
+                break;
+            case 3:
+                if (o->h90 > 0x800) o->h90 = o->h90 - 0xfff;
+                if (o->h92 > 0x800) o->h92 = o->h92 - 0xfff;
+                a = a + o->h90;
+                b = b + o->h92;
+                break;
+            case 0:
+            default:
+                break;
+            }
+        }
+        func_020b278c(o, a, b, (u16)c, (u16)d);
+        bb = *(B *)data_0211b144;
+        if (o->f7c == 4) {
+            bb.h[1] = 0x40;
+            bb.h[5] = 0x40;
+        }
+        func_020b2574(o, &bb);
+        o->f80 = 3;
+        func_020b25c8(o);
+        break;
+    }
+    case 5:
+        o->f80 = 4;
+        break;
+    case 8:
+        if (o->f80 == 4) {
+            u32 cur;
+            if (o->fbc > 0) {
+                func_020d7280((u8 *)o + 0x94);
+                switch (o->f84) {
+                case 0:
+                    {
+                        u32 v = *(u32 *)(func_020bd270() + 0x25dc);
+                        func_020bd2fc(o->f94 - v);
+                    }
+                    break;
+                case 2:
+                    {
+                        u32 v = *(u16 *)(func_020bd270() + 0x25e0);
+                        func_020bd290(o->f94 - v);
+                    }
+                    break;
+                default:
+                    o->f88 = o->f94;
+                    break;
+                }
+                func_020e3468(o);
+                if (o->fbc <= 0) func_020e3494(o);
+            } else {
+                switch (o->f84) {
+                case 0: cur = *(u32 *)(func_020bd270() + 0x25dc); break;
+                case 2: cur = *(u16 *)(func_020bd270() + 0x25e0); break;
+                default: cur = o->f88; break;
+                }
+                if (o->fc0 != cur) func_020e3468(o);
+                if (o->fc4.f0) {
+                    func_020b26d8(o);
+                    o->f80 = 5;
+                    if (o != 0) o->f78 |= 0x80;
+                    o->fc4.f0 = 0;
+                }
+            }
+        }
+        break;
+    case 2:
+        if (o->fc8) {
+            func_020e50b8(o->fc8);
+            o->fc8 = 0;
+        }
+        func_020e33a0(o->f7c, 0);
+        break;
+    default:
+        return func_020b27f8(o, 0);
+    }
+    return 0;
+}

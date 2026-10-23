@@ -841,3 +841,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `(m & 4)` hoists in use order. If the ROM hoists in reverse use order,
   use explicit mask locals. `arr[n++] = t` fixed an add/and order that
   `k = n + 1; arr[k] = t; n = k;` did not.
+- A bitfield getter the ROM compiles to a real branch needs
+  `if (c) x = c->f; else x = 0;` (a ternary or inline helper predicates).
+- `n >= 0 ? n : -n` gives movpl before rsbmi; `n < 0 ? -n : n` gives the
+  reverse. A fall-through `case 8: x |= 1; case 7:` fixes duplicated
+  switch bodies.

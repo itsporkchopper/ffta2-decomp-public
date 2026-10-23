@@ -1,0 +1,67 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad[0x7c];
+    u8 st;
+    u8 st2;
+    u8 b7e;
+    u8 pad2[0x45];
+    s32 fc4;
+    u8 pad3[8];
+    s32 fd0;
+    s32 fd4;
+} O;
+extern struct { s32 f0; s32 f4; } data_02131644;
+extern s32 func_020e5540(void);
+extern void func_020e5560(s32);
+extern void func_020dafbc(s32);
+extern s32 func_020afa64(void);
+extern s32 func_020e50ec(s32);
+extern void func_020b26d8(O *);
+
+void func_020db9a0(O *o)
+{
+    switch (o->st) {
+    case 0:
+    case 1:
+        break;
+    case 2:
+        if (o->fd0 == 0) return;
+        if (func_020e5540() == 0) return;
+        func_020e5560(o->fd0);
+        o->fd0 = 0;
+        if (o->b7e == 0) {
+            o->st = 1;
+            func_020dafbc(0);
+            return;
+        }
+        o->fc4 = 0x3c;
+        o->st = 3;
+        break;
+    case 3:
+        if (o->fc4 != 0) o->fc4--;
+        if (func_020afa64() == 2) {
+            o->st = 4;
+        }
+        break;
+    case 4:
+        if (o->fc4 != 0) o->fc4--;
+        if (o->fc4 == 0) {
+            o->st = 5;
+        }
+        break;
+    case 5:
+        if (data_02131644.f4 != 0) return;
+        if (o->fd4 != 0) {
+            o->fd4 = func_020e50ec(o->fd4);
+        }
+        if (o->fd4 != 0) {
+            o->st2 = 2;
+            return;
+        }
+        o->st = 6;
+        func_020b26d8(o);
+        o->st2 = 3;
+        break;
+    }
+}

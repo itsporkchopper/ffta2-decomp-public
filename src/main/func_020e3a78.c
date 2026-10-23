@@ -1,0 +1,175 @@
+#include "types.h"
+extern void func_020b26d8(void *);
+extern s32 func_020672ec(void);
+extern s32 func_020643e8(void *);
+extern s32 func_02084a98(u32);
+extern s32 func_020a370c(u32);
+extern s32 func_020a3f2c(u32);
+extern s32 func_020cae38(void);
+extern s32 func_020a2a14(u32);
+extern s32 func_020a5178(void);
+extern s32 func_020cba64(void);
+extern s32 func_020a3ef4(void);
+extern s32 func_02020000(u32);
+extern void func_0201ffe8(u32);
+extern s32 func_02042268(u32);
+extern u32 func_020a5278(void *, u32, s32);
+extern void func_020a5000(s32);
+extern void func_020b2800(u32, void *);
+extern u8 data_0211b164[];
+extern u8 data_0211e1ec[];
+extern u32 data_021316b4[];
+
+typedef struct { u32 a, b, c; } L;
+typedef struct { u8 type; u8 state; u8 b2; u8 b3; u32 f4; u32 f8; u32 fc; } E;
+typedef struct { s32 f0 : 1; u32 r : 31; } F;
+typedef struct {
+    u8 pad0[0x78]; u32 f78; u32 f7c; F f80; u8 b84; u8 b85; u8 pad1[2]; u32 f88; u32 f8c; u32 f90; E e[1];
+} O;
+
+#pragma opt_strength_reduction off
+void func_020e3a78(O *o) {
+    L loc = *(L *)data_0211b164;
+    E *r5;
+    s32 i;
+    if (o->b84 == 1) {
+        if (o->f80.f0 == 0) return;
+        func_020b26d8(o);
+        if (o != 0) o->f78 |= 0x80;
+        o->f80.f0 = 0;
+        return;
+    }
+    if (o->f8c & 0x1000) {
+        s32 t;
+        if (func_020672ec() == 0) t = 1;
+        else t = func_020643e8((u8 *)func_020672ec() + 0x1b8 + 0x9c00);
+        if (t != 0) {
+            o->f90 |= 0x1000;
+            o->f8c &= ~0x1000;
+        }
+    }
+    r5 = o->e;
+    i = 0;
+    goto cond1;
+body1:
+    {
+        E *e = r5 + i;
+        switch (e->state) {
+        case 1:
+            switch (e->type) {
+            case 3:
+                if (func_02084a98(e->f4) == 2) e->state = 0;
+                break;
+            case 0: case 1:
+                e->state = 0;
+                break;
+            case 2:
+                if (func_020a370c(e->f4) == 0) {
+                    e->state = 4;
+                } else if (func_020a3f2c(e->f8) != 0) {
+                    e->state = 0;
+                }
+                break;
+            case 4:
+                if (func_020cae38() != 0) e->state = 0;
+                break;
+            case 5:
+                e->state = 0;
+                break;
+            case 6:
+                if ((data_021316b4[0] & (1 << (u16)e->f4)) == 0) e->state = 0;
+                break;
+            case 9:
+                if (func_020a2a14(e->f4) != 0) e->state = 0;
+                break;
+            case 10:
+                if (func_020a5178() != 0) e->state = 0;
+                break;
+            case 13:
+                if (func_020cba64() != 0) e->state = 0;
+                break;
+            default:
+                break;
+            }
+            break;
+        case 2:
+            switch (e->type) {
+            case 3:
+                if (func_02084a98(e->f4) == 2) e->state = 3;
+                break;
+            case 4:
+                if (func_020cae38() != 0) e->state = 3;
+                break;
+            case 5:
+                if (func_020a3ef4() != 0) e->state = 3;
+                break;
+            case 6:
+                if (func_02020000(e->fc) != 0) {
+                    u32 idx = (u16)e->f4;
+                    func_0201ffe8(e->fc);
+                    e->fc = 0;
+                    e->state = 3;
+                    if (idx < 3) data_021316b4[0] &= ~(1 << idx);
+                }
+                break;
+            case 7:
+                if (func_02020000(e->fc) != 0) {
+                    func_0201ffe8(e->fc);
+                    e->fc = 0;
+                    e->state = 3;
+                }
+                break;
+            case 8:
+                if (func_02042268(e->f8) != 0) e->state = 3;
+                break;
+            case 9:
+                if (func_020a2a14(e->f4) != 0) e->state = 3;
+                break;
+            case 10:
+                if (func_020a5178() != 0) e->state = 3;
+                break;
+            case 11:
+                if ((e->b3 >> 1) & 1) {
+                    if (func_020a5178() != 0) {
+                        e->f8 = func_020a5278(data_0211e1ec, (u16)e->f4, 3);
+                        e->b3 &= ~2;
+                    }
+                } else if (func_020a3f2c(e->f8) != 0) {
+                    if (e->b3 & 1) func_020a5000(3);
+                    e->state = 3;
+                }
+                break;
+            case 12:
+                if (o->f90 & 0x1000) e->state = 3;
+                break;
+            case 13:
+                if (func_020cba64() != 0) e->state = 3;
+                break;
+            default:
+                break;
+            }
+            break;
+        case 0: case 3: case 4:
+        default:
+            break;
+        }
+    }
+    i++;
+cond1:
+    if (i < o->b85) goto body1;
+    i = 0;
+    goto cond2;
+body2:
+    {
+        u8 s = r5[i].state;
+        if (s != 0 && s != 3 && s != 4) goto out2;
+        i++;
+    }
+cond2:
+    if (i < o->b85) goto body2;
+out2:
+    if (i < o->b85) return;
+    loc.b = o->f88;
+    func_020b2800(o->f7c, &loc);
+    o->b84 = 1;
+}

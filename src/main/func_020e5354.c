@@ -1,0 +1,98 @@
+#include "types.h"
+
+typedef struct M {
+    u8 pad0[8];
+    u32 pad : 19;
+    u32 t : 3;
+    u32 rest : 10;
+} M;
+
+typedef struct R {
+    u8 pad0[4];
+    s16 h4;
+    s16 h6;
+    u16 h8;
+    u16 ha;
+} R;
+
+typedef struct O {
+    u8 pad0[0x1c];
+    s16 f1c;
+    s16 f1e;
+    u8 pad20[0x24 - 0x20];
+    u8 f24[8];
+    u32 f2c;
+    u8 pad30[0x6a - 0x30];
+    u8 f6a;
+    u8 pad6b[0x80 - 0x6b];
+    u8 f80, f81, f82, f83;
+    s16 f84;
+    s16 f86;
+    u8 pad88[0x98 - 0x88];
+    u32 f98;
+    u8 pad9c[0xa3 - 0x9c];
+    u8 fa3;
+    u32 fa4;
+    u32 fa8;
+} O;
+
+extern void func_020e1cf4(O *o);
+extern void func_020e1fb0(O *o);
+extern void func_020e2464(O *o);
+extern void func_020e29b4(O *o);
+extern void func_020e3048(O *o);
+extern R *func_020b1084(void *p, u32 a, u32 b, O *o);
+extern M *func_020b1888(void *p, u32 i);
+extern void func_020b0b84(M *m, u32 v);
+extern void func_020b278c(O *o, s32 a, s32 b, u32 c, u32 d);
+extern void func_020b25c8(O *o);
+
+static inline R *lk(O *o, u32 a, u32 b)
+{
+    if (o == 0) return 0;
+    return func_020b1084(o->f24, a, b, o);
+}
+
+void func_020e5354(O *o)
+{
+    R *r;
+    u32 i;
+    o->fa8 &= ~2;
+    switch (o->f80 - 0x80) {
+    case 0:
+        func_020e1cf4(o);
+        return;
+    case 1:
+        func_020e1fb0(o);
+        return;
+    case 2:
+        func_020e2464(o);
+        return;
+    case 3:
+        func_020e29b4(o);
+        return;
+    case 4:
+        func_020e3048(o);
+        return;
+    }
+    o->f84 = o->f1c;
+    o->f86 = o->f1e;
+    r = lk(o, o->f98, o->f81);
+    if (o->f82 != 0xff) {
+        i = 0;
+        goto cond;
+    body:
+        {
+            M *m = func_020b1888(o->f24, i);
+            if (m->t == 2) func_020b0b84(m, o->f82);
+            i++;
+        }
+    cond:
+        if (i < o->f2c) goto body;
+    }
+    o->fa3 = 1;
+    o->fa4 = 0;
+    o->f6a = 0;
+    func_020b278c(o, r->h4, r->h6, r->h8, r->ha);
+    func_020b25c8(o);
+}

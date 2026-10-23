@@ -38,21 +38,21 @@ void func_020e1494(A *a)
         func_02084f5c(p, func_0204ab94(p), 0, w.buf);
     }
     func_02009594(&w.s, 0, 0x24);
-    w.s.fl |= 8;
-    w.s.f4 = 0;
+    w.s.f8 = 1;
     w.s.fc = 0;
     w.s.f18 = 0;
     w.s.f1c = 1;
+w.s.fl |= 8;
     w.s.h10 = 0x7fff;
     w.s.h12 = 0x7fff;
     w.s.f0 = 0;
-    w.s.f8 = 1;
+    w.s.f4 = 0;
     w.s.h12 = a->s3 + 0x14;
     w.s.b14 = 0xfc;
     if (a->f4_0 == 1) w.s.b15 = 0x38; else w.s.b15 = 0x48;
     w.s.fl = (w.s.fl & ~1) | 3;
-    w.s.fl = (w.s.fl & ~0x200) | ((data_0211e0ec.b0 & 1) << 9);
     w.s.f18 = 0;
+    w.s.fl = (w.s.fl & ~0x200) | ((data_0211e0ec.b0 & 1) << 9);
     if (func_0201f53c() != 3) w.s.fl |= 0x1000;
     func_020a19d0(-1, 0);
     if (data_0211e0ec.f4 != -1) {
