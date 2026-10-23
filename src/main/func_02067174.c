@@ -1,0 +1,77 @@
+#include "types.h"
+typedef struct B { u8 pad0[0x12]; u8 f12; u8 f13; } B;
+typedef struct N {
+    struct N *next;
+    u8 pad4[0xbc];
+    B *c0;
+    u8 pad_c4[0x20];
+    void *e4;
+    u32 e8;
+    u16 ec;
+} N;
+typedef struct { u8 pad[0x25a0]; N *head; void *p5a4; } O;
+extern void *func_020427d8(u32 n);
+extern void func_02009650(void *src, void *dst, u32 n);
+extern void func_0201f188(void *p);
+extern void func_020925ec(void *p);
+extern void func_020407b0(void *p, u32 a);
+extern void func_0205ee10(void *o, N *n);
+extern void func_02090140(u8 *a, u8 *b);
+extern B *func_02092664(u32 a, u32 b);
+extern u32 func_0205d820(N *n);
+extern void func_020926cc(B *b, u32 a);
+extern u32 func_020b5424(u32 a, u32 b);
+extern void func_0209277c(B *b);
+#pragma opt_lifetimes off
+void func_02067174(O *o, u32 arg)
+{
+    void *buf;
+    N *n;
+    u8 pr[2];
+    n = o->head;
+    goto c1;
+b1:
+    if (n->e4 != 0) {
+        buf = func_020427d8(n->ec);
+        func_02009650(n->e4, buf, n->ec);
+        func_0201f188(n->e4);
+        n->e4 = buf;
+        n->e8 = 0;
+    }
+    if (n->c0 != 0) {
+        func_020925ec(n->c0);
+        func_0201f188(n->c0);
+        n->c0 = 0;
+    }
+    n = n->next;
+c1:
+    if (n != 0) goto b1;
+    func_020407b0(o->p5a4, arg);
+    n = o->head;
+    goto c2;
+b2:
+    if (n->e4 != 0) {
+        func_0201f188(n->e4);
+        n->e4 = 0;
+    }
+    func_0205ee10(o, n);
+    n = n->next;
+c2:
+    if (n != 0) goto b2;
+    n = o->head;
+    goto c3;
+b3:
+    if (n->c0 != 0) {
+        func_0201f188(n->c0);
+        n->c0 = 0;
+        func_02090140(&pr[1], &pr[0]);
+        n->c0 = func_02092664(pr[1], pr[0]);
+        func_020926cc(n->c0, func_0205d820(n));
+        n->c0->f12 = func_020b5424(func_0205d820(n), 0x2e);
+        n->c0->f13 = func_020b5424(func_0205d820(n), 0x2f);
+        func_0209277c(n->c0);
+    }
+    n = n->next;
+c3:
+    if (n != 0) goto b3;
+}

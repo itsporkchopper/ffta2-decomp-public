@@ -1,0 +1,32 @@
+#include "types.h"
+typedef struct { u8 pad[0x208]; s32 f208; } S;
+extern const char data_0211c534[];
+extern void func_01ff9218(void *, const char *, ...);
+extern u8 *func_020672ec(void);
+extern void func_020477b8(u32 a);
+extern void func_0206d5e0();
+extern s32 func_020616cc(u8 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, u32 g);
+extern void func_0206e018(s32 a, u8 *b, u8 *c);
+extern void func_020fb4c4(u8 *p, s32 a, s32 b, s32 c, u32 d);
+extern void func_02057958(u8 *p, s32 a);
+extern void func_0206764c(u32 a);
+s32 func_020692bc(S *self)
+{
+    s32 a, b, c, d, e, f;
+    u8 x, y;
+    u8 *g;
+    func_01ff9218(self, data_0211c534, &a, &b, &c, &d, &e, &f);
+    func_020477b8(*(u32 *)(func_020672ec() + 0xc000 + 0x90c));
+    func_0206d5e0(0);
+    g = func_020672ec();
+    self->f208 = func_020616cc(g + 0x1b8 + 0x9c00, a, b, c, d, e, f, *(u32 *)(func_020672ec() + 0xc000 + 0x90c));
+    if (self->f208 != 0) {
+        func_0206e018(a, &x, &y);
+        g = func_020672ec();
+        func_020fb4c4(g + 0x328 + 0xc400, a, x, y, *(u32 *)(func_020672ec() + 0xc000 + 0x90c));
+        func_0206d5e0();
+        func_02057958(func_020672ec() + 0x1b8 + 0x9c00, 0x1e);
+        func_0206764c(*(u32 *)(func_020672ec() + 0xc000 + 0x90c));
+    }
+    return 2;
+}

@@ -8,14 +8,17 @@ typedef struct T {
     u8 b11;
     u16 h12;
     union {
-        u16 h14;
-        u8 b14;
         s32 f14;
-    };
-    u16 h16_;
+        struct { u16 h14; u16 h16; } hh;
+        u8 b14;
+    } u;
     s32 f18;
     u16 h1c;
 } T;
+#define h14 u.hh.h14
+#define h16_ u.hh.h16
+#define b14 u.b14
+#define f14 u.f14
 typedef struct {
     u8 pad[0x74];
     R *p74;
@@ -64,13 +67,15 @@ extern T *func_020415ec(T *, T *);
 void func_02064524(u32 a, O *o)
 {
     T *t;
+    u32 x;
     func_020b4e18(func_0205d820(o), 8);
     t = o->list;
     goto cond;
 body:
     switch (t->b10) {
     case 16:
-        if (func_020624c8(o) != t->h14) {
+        x = func_020624c8(o);
+        if (x != t->h14) {
             t->b10 = 0;
         } else {
             func_02064420(a, o, t->h12);
@@ -79,8 +84,9 @@ body:
     case 0:
         if (t->b10 != 0xc) {
             u32 hh = t->h12;
-            u32 f40 = (hh & 0x40) != 0;
-            u32 f80 = (hh & 0x80) != 0;
+            u32 f40, f80;
+            f40 = (hh & 0x40) ? 1 : 0;
+            f80 = (hh & 0x80) ? 1 : 0;
             if (func_0205f014(a, o, t->h14, t->b11, 0, f80, f40) == 0) return;
             func_02064420(a, o, t->h12);
         }
@@ -103,8 +109,9 @@ body:
         if (func_0205d21c(a, o, t->h14) != 0) break;
         {
             u32 hh = t->h12;
-            u32 f40 = (hh & 0x40) != 0;
-            u32 f80 = (hh & 0x80) != 0;
+            u32 f40, f80;
+            f40 = (hh & 0x40) ? 1 : 0;
+            f80 = (hh & 0x80) ? 1 : 0;
             if (func_0205f014(a, o, t->h14, t->b11, 0, f80, f40) == 0) return;
         }
         func_02064420(a, o, t->h12);
@@ -190,12 +197,10 @@ body:
             func_020486b0(o->we4, o->we4, t->h1c, t->f14 >> 12, r7);
             func_0205eca8(o);
         }
-        if (t->f18 != 0) {
-            if (t->f14 > 0) {
-                t->f14 = t->f14 - t->f18;
-                if (t->f14 < 0) t->f14 = 0;
-            }
-        }
+        if (t->f18 == 0) break;
+        if (t->f14 <= 0) break;
+        t->f14 = t->f14 - t->f18;
+        if (t->f14 < 0) t->f14 = 0;
         return;
     }
     default:

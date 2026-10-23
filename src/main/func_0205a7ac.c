@@ -37,17 +37,23 @@ typedef struct { u8 p[0xc]; void (*yield)(s32); } Ctx;
 
 static inline s32 fxm(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
 
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 void func_0205a7ac(Ctx *c)
 {
-    //DECL
+    s32 r4;
     St *s = *(St **)((u8 *)c + 8);
     u32 t;
-    u8 b11, b10;
-    s32 r7, r4, r6, r8, r9;
+    s32 r6;
     s32 bx;
+    s32 r7;
+    s32 r8;
+    s32 r9;
+    u8 b11, b10;
     u16 h[3];
     V cur, dst, pos, dir;
-    //ENDDECL
+    s32 z;
+
 
     s->obj->ff4 |= 0x80;
     t = func_020b5424(func_0205d820(s->obj), 0x45);
@@ -102,11 +108,12 @@ lc:
         r9 = r8 - (r6 << 12);
         func_020a2b0c(func_020b6140(func_0205d820(s->obj), 0x7d));
 l1:
-        if (r6 < (r8 >> 12)) {
+        z = r8 >> 12;
+        if (r6 < z) {
             s32 v;
             r7 += 0xfae;
-            s->obj->z = r8 >> 12;
             r8 -= r7;
+            s->obj->z = z;
             v = func_02002b60(r8 - (r6 << 12), r9);
             v = (s32)(((s64)v * 0x1f000 + 0x800) >> 12);
             if (v < 0) v = 0;
@@ -122,8 +129,9 @@ l1:
     if (s->m == 0 && *(u8 *)t == 2) goto special;
     r4 = 1;
 l2:
-    if (r6 < (r8 >> 12)) {
-        s->obj->z = r8 >> 12;
+    z = r8 >> 12;
+    if (r6 < z) {
+        s->obj->z = z;
         r7 += 0xfae;
         r8 -= r7;
         c->yield(r4);
@@ -131,17 +139,17 @@ l2:
     }
     s->obj->z = func_02042924(s->obj->x, s->obj->y, (void *)t);
     r4 = s->m;
-    if (r4 == 0 && s->fn == 0) {
-        func_02059b60(s->a, s->obj, 1);
-        func_02059be4(s->a, s->obj, 3, func_02064d9c(s->obj), 0, 0, 1);
-        goto end;
-    }
+    if (r4 == 0 && s->fn == 0) goto ac00;
     if (s->fn == 0) func_0206ee84(func_0205d820(s->obj), r4, 0, 0);
     func_02059264(s->obj, 0);
     func_020a2b0c(0x12);
     r4 = func_020623ec(func_0205d820(s->obj));
     func_02059be4(s->a, s->obj, r4, func_02064d9c(s->obj), 2, 0, 1);
     func_02059b60(s->a, s->obj, 1);
+    goto end;
+ac00:
+    func_02059b60(s->a, s->obj, 1);
+    func_02059be4(s->a, s->obj, 3, func_02064d9c(s->obj), 0, 0, 1);
     goto end;
 special:
     r4 = ((r8 - (r6 << 12)) >> 1) + (r6 << 12);
@@ -165,9 +173,10 @@ l3:
     r7 -= 0xfae;
     r4 = 0xfae;
 l4:
-    if (r6 < (r8 >> 12)) {
-        s->obj->z = r8 >> 12;
+    z = r8 >> 12;
+    if (r6 < z) {
         r7 -= r4;
+        s->obj->z = z;
         if (r7 < r4) r7 = r4;
         r8 -= r7;
         c->yield(1);

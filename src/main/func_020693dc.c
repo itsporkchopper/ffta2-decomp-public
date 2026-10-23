@@ -1,0 +1,20 @@
+#include "types.h"
+typedef struct { u8 pad[0x12]; s16 f12; } T;
+extern const char data_0211c544[];
+extern void func_01ff9218(void *, const char *, ...);
+extern T *func_020b4e18(s32 a, s32 b);
+extern u8 *func_020672ec(void);
+static inline s32 z(s32 a) { return func_020b4e18(a, 6) == 0; }
+s32 func_020693dc(void *self)
+{
+    s32 a, b;
+    T *t;
+    func_01ff9218(self, data_0211c544, &a, &b);
+    if (!z(a)) {
+        t = func_020b4e18(a, 1);
+        t->f12 = t->f12 - b;
+        if (t->f12 < 0) t->f12 = 0;
+        *(s32 *)(func_020672ec() + 0xc000 + 0x914) = a;
+    }
+    return 2;
+}

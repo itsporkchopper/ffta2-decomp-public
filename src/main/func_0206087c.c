@@ -87,10 +87,10 @@ void func_0206087c(s32 a, O *b, u8 *c, s32 d, E *e)
         w.s12 -= 0x78;
         if (st == 0) {
             if (w.s10 != w.s8 || w.s12 != w.s6) {
-                w.v30.y = w.s12 << 12;
                 w.v30.z = 0;
                 w.v24.z = 0;
                 w.v30.x = w.s10 << 12;
+                w.v30.y = w.s12 << 12;
                 w.v24.x = w.s8 << 12;
                 w.v24.y = w.s6 << 12;
                 st = 1;

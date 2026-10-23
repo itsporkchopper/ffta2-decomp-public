@@ -1,0 +1,104 @@
+#include "types.h"
+typedef struct { s8 x, y, f2, f3; } E;
+extern s32 func_020bb9e0(u32, u32, u32 *, u32);
+extern void func_02009594(void *, u32, u32);
+extern s32 func_020b5424(u32, u32);
+extern s32 func_020b5980(u32, u32);
+extern BOOL func_02063414(u32, u32);
+extern s32 func_0205d368(u8 *, u32, u32, u32);
+extern BOOL func_02062228(u32, u32);
+extern void func_02047564(u32, s8 *, s8 *);
+extern BOOL func_0205d2f4(u32, u32, u32, u32, u32);
+extern BOOL func_0205cc84(u32, s32, s32);
+extern BOOL func_02046a84(u32, u32, u32, u32, u32);
+extern E *func_02066398(E *, s32, u32, u32);
+#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
+s32 func_020663d0(E *a, u32 o)
+{
+    E buf[0x30];
+    u32 arr[12];
+    u8 pair[0x12];
+    s8 s2d, s2c;
+    u8 *pr;
+    u8 k;
+    s32 n;
+    u32 uy, ux;
+    s8 dy, dx;
+    E *ent;
+    s32 cnt, i, cntj, j;
+    u32 x, y, v10, e, flag;
+    cnt = func_020bb9e0(5, 0, arr, 0xc);
+    n = 0;
+    func_02009594(buf, n, 0xc0);
+    if (a == 0) a = buf;
+    v10 = func_020b5424(o, 0x45);
+    i = 0;
+    goto icond;
+ibody:
+    e = arr[i];
+    if (e == o) goto inext;
+    if (func_020b5980(e, 2) != 0) goto inext;
+    if (!func_02063414(o, e)) goto inext;
+    x = (u8)func_020b5424(e, 0x2e);
+    y = (u8)func_020b5424(e, 0x2f);
+    cntj = func_0205d368(pair, e, x, y);
+    flag = func_02062228(o, e);
+    j = 0;
+    goto jcond;
+jbody:
+    {
+        pr = pair + j * 2;
+        k = 0;
+        goto kcond;
+kbody:
+        {
+            func_02047564(k, &s2d, &s2c);
+            dx = pr[0] + s2d;
+            dy = pr[1] + s2c;
+            uy = (u8)dy;
+            ux = (u8)dx;
+            if (func_0205d2f4(e, x, y, ux, uy)) goto knext;
+            if (!func_0205cc84(o, dx, dy)) goto knext;
+            if (!func_02046a84(v10, ux, uy, pr[0], pr[1])) goto knext;
+            ent = func_02066398(a, n, ux, uy);
+            if (ent == 0) {
+                a[n].x = ux;
+                ent = &a[n];
+                a[n].y = uy;
+                ent->f2 = 0;
+                ent->f3 = 0;
+                n++;
+            }
+            if (flag) {
+                if (ent->f3 < 0) ent->f3 = 0;
+                ent->f3 = ent->f3 + 1;
+            } else {
+                if (ent->f3 <= 0) ent->f3 = ent->f3 - 1;
+            }
+            switch (ent->f3 + 4) {
+            case 8: ent->f2 = 1; break;
+            case 7: ent->f2 = 2; break;
+            case 6: ent->f2 = 3; break;
+            case 5: ent->f2 = 4; break;
+            case 0: ent->f2 = 5; break;
+            case 1: ent->f2 = 6; break;
+            case 2: ent->f2 = 7; break;
+            case 3: ent->f2 = 8; break;
+            default: ent->f2 = 0; break;
+            }
+        }
+knext:
+        k = k + 1;
+kcond:
+        if (k < 4) goto kbody;
+    }
+    j++;
+jcond:
+    if (j < cntj) goto jbody;
+inext:
+    i++;
+icond:
+    if (i < cnt) goto ibody;
+    return n;
+}

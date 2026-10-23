@@ -607,3 +607,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Float tables at 0x90/0x94/0x98: point into them as `float (*q)[4]`. An
   extra loop's counter matched only when it reused an existing variable.
   `if (c) { A; return 1; } return 0;` fixed an out-of-line return block.
+- `t->f14 = c ? (void *)fnA : (void *)fnB;` fixed callee-saved register
+  order where if/else did not. A nested float conditional with one shared
+  `_ffix`: assign a `float v` in both arms, then `(s32)v` after the join.
