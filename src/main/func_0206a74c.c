@@ -1,0 +1,71 @@
+#include "types.h"
+typedef struct { u8 pad[0x208]; s32 f208; } S;
+extern void func_01ff9218(void *, const char *, ...);
+extern const char data_0211c5fc[];
+extern s32 func_020ca450(void);
+extern s32 func_020ca3f8(u8 *, u8 *);
+extern s32 func_020ca90c(s32, s32, s32);
+extern void func_020a0708(s16 *, s16 *);
+extern s32 func_020e0cc0(void);
+s32 func_0206a74c(S *s)
+{
+    s32 a;
+    func_01ff9218(s, data_0211c5fc, &a);
+    if (a >= 0x400) {
+        s32 f;
+        f = func_020ca450();
+        s->f208 = 0;
+        if (!(f & 2)) goto end;
+        {
+            u8 x, y;
+            if (func_020ca3f8(&x, &y) != 0) {
+                if (func_020ca90c(0, x, y) == 0) {
+                    s16 px, py;
+                    s32 lx, ly, hx, hy;
+                    s32 in;
+                    func_020a0708(&px, &py);
+                    lx = px - 0x10;
+                    ly = py - 8;
+                    hx = lx + 0x20;
+                    hy = ly + 0x10;
+                    if (x < lx || x > hx) {
+                        in = 0;
+                    } else if (y < ly || y > hy) {
+                        in = 0;
+                    } else {
+                        in = 1;
+                    }
+                    if (in != 0) {
+                        s->f208 = 3;
+                    }
+                }
+            }
+        }
+        return 2;
+    }
+    switch (func_020e0cc0()) {
+    case 1:
+        s->f208 = 1;
+        break;
+    case 2:
+        s->f208 = 2;
+        break;
+    case 3:
+        s->f208 = 3;
+        break;
+    case 4:
+        s->f208 = 4;
+        break;
+    case 5:
+        s->f208 = 4;
+        break;
+    case 6:
+        s->f208 = 4;
+        break;
+    default:
+        s->f208 = 0;
+        break;
+    }
+end:
+    return 2;
+}

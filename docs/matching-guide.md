@@ -612,3 +612,13 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `_ffix`: assign a `float v` in both arms, then `(s32)v` after the join.
 - Two u8 out-params on the stack whose sp offsets will not follow
   declaration order: use `u8 pr[2]` and pass `&pr[1], &pr[0]`.
+- Jump-table switch: write case bodies in the ROM's body order, not table
+  index order.
+- A hidden 0 in r1 before the first call means the callee takes a
+  trailing 0 arg (`f(b, 0)`). Narrowing param types (u16/u8) changes how
+  stack-passed args are loaded.
+- A bool helper `static inline chk(id) { return (f(id, 8) & M) != 0; }`
+  reproduced `tst; movne 1; moveq 0; cmp 0`; read through a `volatile`
+  pointer when the flag test folds otherwise.
+- A 4-byte struct copy (`p[1] = p[0]`, `struct {u8 a,b,c,d;}`) fixed byte
+  load/store scheduling.

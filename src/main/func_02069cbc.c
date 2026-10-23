@@ -24,7 +24,7 @@ s32 func_02069cbc(S *self)
     id = a;
     if (id == 0) {
         self->f208 = 0;
-        return 2;
+        goto out;
     }
     if (func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, id) != 0) {
         tt = func_020b4e18(a, 1);
@@ -58,5 +58,6 @@ s32 func_02069cbc(S *self)
         func_0205e974(p, (u8)e);
     }
     self->f208 = 1;
+out:
     return 2;
 }

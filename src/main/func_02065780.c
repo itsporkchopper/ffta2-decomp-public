@@ -1,12 +1,12 @@
 #include "types.h"
 typedef struct { u8 pad[0xa]; s16 f0a; s16 f0c; } S38;
-typedef struct { u8 pad[0x38]; S38 *f38; u8 pad2[0x28]; s8 f60; u8 pad3[0xe1]; u8 f142; u8 pad4; u32 f144; } P;
+typedef struct { u8 pad[0x38]; S38 *f38; u8 pad2[0x24]; s8 f60; u8 pad3[0xe1]; u8 f142; u8 pad4; u32 f144; } P;
 typedef struct { u8 pad[0x10]; P *p; } Q;
 typedef struct {
     u8 pad0[0x2c]; u32 f2c; s16 f30; s16 f32; s16 f34; u8 pad1[0x16];
     u32 f4c; u8 pad2[0x0a]; u8 f5a; u8 pad3; s16 f5c; u8 pad4[2]; u16 f60; u8 pad5[2]; u32 f64;
-    u8 pad6[0xc]; Q *f74; u8 pad7[0x4c]; s16 fc8; s16 fca; s16 fcc; s16 fce; u8 pad8[0xa];
-    u16 fda; u8 pad9[0x14]; u8 fef; u8 padA[4]; u8 ff4;
+    u8 pad6[0xc]; Q *f74; u8 pad7[0x50]; s16 fc8; s16 fca; s16 fcc; s16 fce; u8 pad8[0xa];
+    u16 fda; u8 pad9[0x13]; u8 fef; u8 padA[4]; u8 ff4;
 } O;
 extern const u16 data_02119ce0[];
 extern const u16 data_02119ce8[];
@@ -24,26 +24,28 @@ extern s32 func_0203c504(u32, u32, s32, s32, s32, u32, u32, u32, u32, u32, u32, 
 extern s32 func_0203c30c(u32, u32, s32, s32, s32, u32, u32, u32, u32, u32, u32);
 extern BOOL func_02040740(u32);
 extern u16 func_02065d80(u32);
+typedef struct { u8 pad[4]; u32 f4; u8 b0, b1; u8 pad2[2]; } SB;
 void func_02065780(u8 *a, O *o)
 {
     s32 x, z, tx, tz, y, r6;
     u32 fl;
-    struct { u8 pad[4]; u32 f4; u8 b0, b1; u8 pad2[10]; } sb;
+    SB sb1;
+    SB sb;
     if (func_02065efc(func_0205d820(o))) return;
     x = o->f30;
     z = o->f34;
-    tx = x / 32;
     tz = z / 32;
-    func_02090384((u8 *)&sb, (u8)tx, (u8)tz);
+    tx = x / 32;
+    func_02090384((u8 *)&sb1, (u8)tx, (u8)tz);
     r6 = func_0209235c(x, z);
-    if (sb.f4 & 4) return;
+    if (sb1.f4 & 4) return;
     y = o->f32;
     fl = o->fda;
     if (!(fl & 0x4000)) {
         if (!(o->f2c & 1)) return;
     }
     if (fl & 4) {
-        u32 r5, r7;
+        u32 r5, r7, m;
         const u16 *tab;
         func_02065600(o, x, r6, z, 1, 0);
         r5 = 1;
@@ -57,17 +59,17 @@ void func_02065780(u8 *a, O *o)
         r5 = (fl & 0x100) != 0;
         switch (func_020622f8(func_0205d820(o), r5)) {
         case 0x68: case 0x6a: case 0x86:
-            tab = data_02119ce0; break;
+            tab = data_02119ce0; m = 4; break;
         case 0x6e: case 0x70: case 0x71: case 0x77: case 0x81: case 0x82: case 0x83: case 0x84: case 0x85: case 0x8b: case 0x8c:
-            tab = data_02119ce8; break;
+            tab = data_02119ce8; m = 4; break;
         case 0x6b: case 0x6c: case 0x78: case 0x79: case 0x8a:
-            tab = data_02119cf0; break;
+            tab = data_02119cf0; m = 4; break;
         default:
-            tab = data_02119cd8; break;
+            tab = data_02119cd8; m = 4; break;
         }
         {
             u32 idx = o->f74->p->f60;
-            while (idx >= 4) idx = (u16)(idx - 4);
+            while (idx >= m) idx = (u16)(idx - m);
             r7 = 1;
             if (func_0205eb20(o)) r7 |= 0x40000;
             if (o->f74->p->f142 == 2 || o->f74->p->f142 == 3) r7 |= 2;
@@ -76,7 +78,8 @@ void func_02065780(u8 *a, O *o)
         return;
     } else {
         u32 r8, r7, r9, r11, r5;
-        s32 s34, r3;
+        volatile s32 s34;
+        s32 r3;
         if (y < r6) r6 = y;
         s34 = 0;
         func_02065600(o, x, r6, z, 0, &o->fce);

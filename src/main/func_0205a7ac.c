@@ -32,6 +32,7 @@ typedef struct { u8 p[0x12]; u16 f12; } Fc;
 typedef struct {
     u8 p0[0x30]; s16 x, z, y; u8 p1[6]; u16 f3c, f3e, f40; u8 p2[0xc4 - 0x42]; Fc *fc4; u8 p3[0xf4 - 0xc8]; u8 ff4;
 } Obj;
+typedef struct { u16 a, b, c; } H3;
 typedef struct { void *a; Obj *obj; s8 x; s8 y; s16 m; void (*fn)(void *, void *, void *); void *f10; } St;
 typedef struct { u8 p[0xc]; void (*yield)(s32); } Ctx;
 
@@ -68,9 +69,9 @@ void func_0205a7ac(Ctx *c)
     r8 = (s16)(b10 * 32 + 16);
     r7 = func_020429d8(bx, r8, r9, r4, (void *)t);
     cur.x = bx << 12;
+    dst.z = r4 << 12;
     cur.z = r8 << 12;
     dst.x = r9 << 12;
-    dst.z = r4 << 12;
     cur.y = 0;
     dst.y = 0;
     func_02002d30(&dst, &cur, &dir);
@@ -99,9 +100,7 @@ lc:
     {
         Obj *o = s->obj;
         r7 = 0;
-        h[0] = o->f3c;
-        h[1] = o->f3e;
-        h[2] = o->f40;
+        *(H3 *)h = *(H3 *)&o->f3c;
     }
     r8 = s->obj->z << 12;
     if (s->m < 0) {
