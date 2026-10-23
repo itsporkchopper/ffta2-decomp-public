@@ -54,10 +54,11 @@ void func_0203e100(G *g, E *e, s32 idx)
     u16 x, y;
     u32 key;
     R *r;
-    s32 m;
+    s32 m, n;
     u8 *p;
     u32 off;
     u8 *p44;
+    u8 *q;
     u8 *p50;
 
     i = 0;
@@ -68,12 +69,11 @@ ob:
     if (v != 0) goto rel;
     func_0203dbc4(e, idx, &x, &y);
     if (idx > 0 && (e->f144 & 0x20000000)) {
-        key = (((i & 3) << 4) | (y << 8) | 1) | (x << 16);
+        key = ((y << 8) | ((i & 3) << 4) | 1) | (x << 16);
     } else {
-        key = (idx | (((i & 3) << 4) | (y << 8))) | (x << 16);
+        key = (idx | ((y << 8) | ((i & 3) << 4))) | (x << 16);
     }
-    v = (u32)func_02041624(g->fa0->f3dc0, key);
-    *(u32 *)((u8 *)e + i * 16 + idx * 4 + 0x10) = v;
+    *(u32 *)((u8 *)e + i * 16 + idx * 4 + 0x10) = v = (u32)func_02041624(g->fa0->f3dc0, key);
     if (v != 0) goto rel;
     r = (R *)func_02041624(g->fa0->f3dd0, x);
     if (r == 0) goto onext;
@@ -91,7 +91,7 @@ more:
     goto mc;
 mb:
     if (*(u16 *)((u8 *)e + 0x14a) == r->a[m]) {
-        func_02009650(&r->a[m + 1], &r->a[m], (r->f5c - m - 1) * 2);
+        func_02009650(&r->a[m + 1], &r->a[m], (n - m - 1) * 2);
         r->f5c = r->f5c - 1;
         goto onext;
     }
@@ -101,23 +101,25 @@ mb:
     }
     m++;
 mc:
-    if (m < r->f5c) goto mb;
+    n = r->f5c;
+    if (m < n) goto mb;
     goto onext;
 rel:
     func_0203d78c(g->fa0, v);
 onext:
     i++;
 oc:
-    if (i < 2) goto ob;
+    if (i <= 1) goto ob;
     if (e->f140 <= idx) return;
     off = idx * 0x44;
-    *(u16 *)((u8 *)e + off + 0x5c) = 0xffff;
+    q = (u8 *)e + off;
+    *(u16 *)(q + 0x5c) = 0xffff;
     p44 = (u8 *)e + 0x44;
     if (*(u32 *)(p44 + off) != 0) {
         if ((e->f144 & 0x100000) == 0) {
-            (*(Fn *)((u8 *)g + 0x5fc0))(*(u32 *)((u8 *)e + off + 0x40));
+            (*(Fn *)((u8 *)g + 0x5fc0))(*(u32 *)(q + 0x40));
         } else {
-            func_0203d9dc(g, *(u32 *)((u8 *)e + off + 0x40));
+            func_0203d9dc(g, *(u32 *)(q + 0x40));
         }
         *(u32 *)(p44 + off) = 0;
     }

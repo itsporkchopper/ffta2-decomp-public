@@ -22,10 +22,11 @@ void func_0203c504(Pk *p, s32 id, s32 c, s32 d, s16 e, s32 sx, s32 sy, u32 flags
     L s;
     vu32 *gx;
     s32 cnt, idx, z, k2, off;
-    s32 xo, yo, xb, yb, w, hh;
+    s32 xo, yo, w, vw, vh;
+    s16 xb, yb;
     Rec *rec;
     Ent *en;
-    s32 ip, t;
+    s32 ip, t, zz;
     if ((flags & 1) == 0 || i == 0) return;
     cnt = p->cnt;
     idx = 0;
@@ -40,10 +41,7 @@ void func_0203c504(Pk *p, s32 id, s32 c, s32 d, s16 e, s32 sx, s32 sy, u32 flags
     gx[11] = 0;
     gx[11] = n << 7;
     func_0203c3dc(0, c, (s16)(d + m), e, sx, sy, flags, l);
-    s.col[0] = col;
-    s.col[1] = col;
-    s.col[2] = col;
-    s.col[3] = col;
+    s.col[0] = s.col[1] = s.col[2] = s.col[3] = col;
     switch (p->kind) {
     case 0:
         s.d.f70 = 1;
@@ -58,6 +56,7 @@ void func_0203c504(Pk *p, s32 id, s32 c, s32 d, s16 e, s32 sx, s32 sy, u32 flags
         s.d.f88 = 1;
         break;
     }
+    off = 0;
     s.d.b68 = i;
     s.d.f90 = s.d.f70;
     s.d.f64 = 0;
@@ -69,8 +68,7 @@ void func_0203c504(Pk *p, s32 id, s32 c, s32 d, s16 e, s32 sx, s32 sy, u32 flags
     s.d.f80 = 3;
     s.d.f94 = p->f8;
     rec = (Rec *)((u8 *)p + 0xc + p->t[idx].off);
-    k2 = 0;
-    off = 0;
+    k2 = off;
     z = e;
     s.base = p->f4 + (rec->blk << 4);
     if (rec->n > 0) {
@@ -80,36 +78,37 @@ void func_0203c504(Pk *p, s32 id, s32 c, s32 d, s16 e, s32 sx, s32 sy, u32 flags
             off += en->w * en->h;
             s.d.f78 = func_02047600(en->w);
             s.d.f7c = func_020476b4(en->h);
-            w = en->w << 12;
-            hh = en->h << 12;
+            w = en->w;
+            vw = w << 12;
+            vh = en->h << 12;
             if (flags & 2) {
-                s.v[0][0] = w - 0x1000;
-                s.v[1][0] = w - 0x1000;
+                s.v[0][0] = vw - 0x1000;
+                s.v[1][0] = vw - 0x1000;
                 s.v[2][0] = -0x1000;
                 s.v[3][0] = -0x1000;
-                xo = 1 - (en->x + en->w);
+                xo = 1 - (en->x + w);
             } else {
                 s.v[0][0] = 0;
                 s.v[1][0] = 0;
-                s.v[2][0] = w;
-                s.v[3][0] = w;
+                s.v[2][0] = vw;
+                s.v[3][0] = vw;
                 xo = en->x;
             }
             if (flags & 4) {
-                s.v[0][1] = hh - 0x1000;
-                s.v[3][1] = hh - 0x1000;
+                s.v[0][1] = vh - 0x1000;
+                s.v[3][1] = vh - 0x1000;
                 s.v[1][1] = -0x1000;
                 s.v[2][1] = -0x1000;
                 yo = 1 - (en->y + en->h);
             } else {
-                s.v[1][1] = hh;
-                s.v[2][1] = hh;
+                s.v[1][1] = vh;
+                s.v[2][1] = vh;
                 s.v[0][1] = 0;
                 s.v[3][1] = 0;
                 yo = en->y;
             }
-            yb = (s16)(yo + en->h);
-            xb = (s16)(xo + en->w);
+            yb = yo + en->h;
+            xb = xo + en->w;
             if (j != 0 && k2 > 0) {
                 ip = 0;
                 switch (k2 - 1) {
@@ -129,15 +128,18 @@ void func_0203c504(Pk *p, s32 id, s32 c, s32 d, s16 e, s32 sx, s32 sy, u32 flags
                 z = k[ip];
             }
             s.pts[11] = z;
-            s.pts[5] = xb;
-            s.pts[8] = xb;
+            s.pts[6] = xb;
+            s.pts[9] = xb;
+            zz = s.pts[11];
             s.pts[0] = (s16)xo;
             s.pts[3] = (s16)xo;
             s.pts[1] = (s16)yo;
             s.pts[10] = (s16)yo;
-            s.pts[2] = z;
             s.pts[4] = yb;
             s.pts[7] = yb;
+            s.pts[8] = zz;
+            s.pts[5] = zz;
+            s.pts[2] = zz;
             func_ov000_01ffb8bc(&s.d, 0, s.pts, s.col, s.v, h);
             k2++;
             en++;

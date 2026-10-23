@@ -14,3 +14,4 @@ __pycache__/
 extern/
 build.ninja
 .ninja_*
+*-E

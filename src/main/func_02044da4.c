@@ -39,19 +39,19 @@ b2:
     i++;
 c2:
     if (i < 2) goto b2;
-    t = y - 2;
     i = -1;
     goto c3;
 b3:
+    t = y - 2;
     t2 = x - i;
     if (func_02044cd4(out == 0 ? 0 : out + n * 2, t2, t, sz[1], sz[0], thr, ang) != 0) n++;
     i++;
 c3:
     if (i < 2) goto b3;
     i = -1;
-    t2 = x - 2;
     goto c4;
 b4:
+    t2 = x - 2;
     t = y - i;
     if (func_02044cd4(out == 0 ? 0 : out + n * 2, t2, t, sz[1], sz[0], thr, ang) != 0) n++;
     i++;

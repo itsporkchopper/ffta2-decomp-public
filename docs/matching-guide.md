@@ -523,3 +523,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `static inline s32 f(P *p) { return ((volatile P *)p)->b1 == 2; }`.
 - A tail call `add r0,r0,#N; bx ip` that leaves r1 untouched while a zero is
   built in r2: the caller passes a hidden 2nd param straight through.
+- `__alloca(n)` (`extern void *__alloca(u32)`) gives the dynamic `sub sp` +
+  `mov fp,sp` frame. Variadic va_start is
+  `ap = (char *)((u32)&fmt & ~3) + 4` (`bic r2,r2,#3`).
+- macOS sed: `sed -i -E` treats `-E` as the backup suffix and leaves
+  `FILE-E` copies; use `sed -i '' -E`.
