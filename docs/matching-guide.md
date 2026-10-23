@@ -594,3 +594,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   that function's unreachable epilogue; `find_fragments.py --merge` folds it.
 - A loop test re-reading a field the body just stored needs a
   `((volatile T *)o)->f` read in the test.
+- A ne-first final bool return:
+  `switch (f()) { default: return 0; case 0: return 1; }`; eq-first:
+  `static inline BOOL z(a) { return f(a, 6) == 0; }`.
+- A u8 stack arg passed on to a callee: declare the callee's param u8 so
+  mwcc does not cache it in a callee-saved register.

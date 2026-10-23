@@ -161,18 +161,18 @@ top:
                 float (*q2)[4];
                 float (*q1)[4];
                 float (*q0)[4];
-                n = 0;
+                v = 0;
                 q0 = (float (*)[4])(b + 0x90);
                 q1 = (float (*)[4])(b + 0x94);
                 q2 = (float (*)[4])(b + 0x98);
                 goto lc;
             lb:
-                q0[n][0] = q0[n][0] / 100.0f;
-                q1[n][0] = q1[n][0] / 100.0f;
-                q2[n][0] = q2[n][0] / 100.0f;
-                n++;
+                q0[v][0] = q0[v][0] / 100.0f;
+                q1[v][0] = q1[v][0] / 100.0f;
+                q2[v][0] = q2[v][0] / 100.0f;
+                v++;
             lc:
-                if (n < 3) goto lb;
+                if (v < 3) goto lb;
             }
             S16(0x84) = 0;
             break;
