@@ -1,20 +1,20 @@
 # Handoff
 
-State as of commit `docs: update handoff after cloud session` (2026-10-22).
+State as of 2026-10-23 (local session, sonnet batch agents).
 Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
 
-- Matching decomp: 2004/7629 functions (26.3%), 312,844/1,508,502 bytes
-  (20.7%). `ninja` rebuilds a ROM with the original SHA-1
+- Matching decomp: 6471/7626 functions (84.9%), 879,096/1,508,502 bytes
+  (58.3%). `ninja` rebuilds a ROM with the original SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
 - Per module (`python3 tools/progress.py`):
 
   | module | funcs | notes |
   |---|---|---|
-  | main | 919/6246 | batches 050-080 done (0x02000000-0x02024b00); 081-250 not started |
-  | itcm | 47/60 | leftovers only (register-allocation near misses) |
-  | ov000 | 47/81 | leftovers only |
+  | main | 5386/6243 | first pass over every batch done (round 1 ended at batch 207) |
+  | itcm | 47/60 | leftovers only |
+  | ov000 | 47/81 | 34 unmatched, all without drafts (check: stubs or asm?) |
   | ov002 | 0/1 | |
   | ov003 | 66/116 | leftovers only |
   | ov004 | 98/157 | leftovers only |
@@ -30,10 +30,11 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
   | ov014 | 4/4 | complete |
   | ov015 | 5/5 | complete |
 
-- About 290 unregistered drafts sit in `src/` (files whose function is not
-  marked `complete`). They are not built. Each is the best attempt so far;
-  the next agent on that function should start from it. Most differ only
-  in register allocation or conditional-move order.
+- Remaining unmatched functions over 4 bytes, by best-draft score
+  (`match.py score`, aligned instruction diffs): about 237 without a draft
+  (mostly large functions agents skipped), 183 at score 4 or less, 387 at
+  5-20, 314 above 20. Drafts sit unregistered in `src/`; the next agent on a
+  function starts from its draft.
 - Headless player works on the original and the rebuilt ROM (see Playing).
 - Native macOS target (spec Task 6) not started.
 
@@ -98,83 +99,83 @@ score-0 output in `build/permuter/FUNC/output-0-*/source.c` still has to pass
 `match.py check FUNC that/source.c`; then clean it up into `src/` and `add`.
 Only the integrator runs it (CPU heavy); batch agents are told not to.
 
-### Batches left unfinished
+### Round status and next steps
 
-The 2026-10-22 cloud session ran a full first pass over ov007-ov015 and
-`main` batches 050-080 (batch numbers from the `batches.py` run at the start
-of that session). Every dispatched batch reported and was integrated; none
-is mid-run. Batches 000-017 (itcm, ov000-ov006 leftovers, all near misses)
-were not re-dispatched. Regenerate with `python3 tools/batches.py` before the
-next round: it drops matched functions and renumbers, so the remaining
-`main` functions above 0x02024b00 come first after the leftovers.
+Round 1 (2026-10-23) dispatched every batch from one `batches.py` run
+(000-207) except the leftovers 000-038 in itcm/ov000-ov006 and early `main`.
+All dispatched batches reported and were integrated.
 
-Suggested order: `main` (about 5300 functions left, mostly game code above
-0x02024b00), then a second pass over the near-miss drafts with
-`tools/permute.py sweep`. The permuter was not run this session.
+Round 2 plan: do not reuse `batches.py` output as is (it mixes 2-diff near
+misses with huge never-attempted functions in address order). Build custom
+batch files from a fresh score scan instead:
+1. No draft, size below ~0x400: 30-40 per batch, normal prompt (fresh code
+   converts at 70-90%).
+2. Score 4 or less: ~15 per batch, prompt told these are near misses: run
+   the pragma-subset sweep first, then a declaration/statement order search
+   scored with `match.py score`; stop quickly if the diff is one of the
+   open patterns below.
+3. Score 5-20: same, ~15 per batch.
+4. No draft, size 0x800 and up: 2-4 per batch so they get a real attempt
+   (bytes are well behind functions).
+5. Score above 20 last.
+Exclude the Thumb BIOS stubs at 0x02000000-0x02000800. Spot-check the
+ov000/ov003 no-draft functions with `match.py asm` first; they may be stubs
+or hand-written asm. Run `tools/permute.py sweep` on score-4-or-less
+stragglers after the agent pass, not instead of it.
 
-Integrator notes from that session:
-- Agents can register a function while the integrator builds; a half-written
-  file can make one `ninja` run abort with no error text. Rebuild once
-  before investigating, and never commit unless the `OK ... 7ec7646c...`
-  line printed.
-- Agents leave drafts and registrations uncommitted while running; an
-  integrate + commit at any point is safe if the SHA-1 line is OK.
-- When `check` says `X is not a symbol` for a compiler runtime name, the
-  original `bl` target on that diff line is the address to name. Named so
-  far: `_ll_sdiv`, `_ll_udiv`, `_ull_mod`, `_u32_div_f`, `_dadd`, `_dsub`,
-  `_dmul`, `_ddiv`, `_dgr`, `_deq`, `_dls` (see tools/renames.txt). dsd
-  labels inside functions are exported, so a secondary entry point can be
-  renamed in symbols.txt directly; the remaining entry labels are named
-  `func_XXXXXXXX` (kind:label).
-- `_ll_ufrom_d` (probably 0x02017f6c) and the int/double converters
-  func_02017ff8 / func_02017f20 are still unnamed.
-- In `docs/agent-prompt.md` replace the repo path with the local checkout
-  path (`/home/user/ffta2-decomp` in the cloud container).
+Integrator notes:
+- `sh tools/integrate.sh` exits non-zero unless the build prints the OK
+  SHA-1 line; run `(sh tools/integrate.sh || sh tools/integrate.sh) && git
+  commit ...`. A run can fail once when it catches an agent mid-write.
+- A full build now takes 6-10 minutes (link step). Integrate several
+  finished batches per build, in the background, never two at once.
+- Agents sometimes leave background work running after reporting; stop
+  them with TaskStop. Delete stray `src/**/* *` files (now gitignored).
+- `match.py add` takes several names; earlier it silently ignored all but
+  the first, which left exact matches unregistered. After a round, scan
+  drafts with `match.py score` and `add` any that score 0.
+- Runtime helpers named so far (tools/renames.txt): `_ll_sdiv`, `_ll_udiv`,
+  `_ull_mod`, `_u32_div_f`, `_dadd`, `_dsub`, `_dmul`, `_ddiv`, `_dgr`,
+  `_deq`, `_dls`, `_ffltu`, `_ffixu`. Still unnamed: `_ll_ufrom_d`
+  (probably 0x02017f6c), func_02017ff8, func_02017f20.
 
-## Known failure patterns (open problems)
+## Known failure patterns
 
-- Register allocation only. Most unmatched drafts have correct structure
-  and scheduling but a different register assignment (callee-saved order,
-  ip vs r2, etc.). Agents tried declaration-order permutation scripts
-  (`match.py check FUNC /path/variant.c` checks an alternate file) with
-  partial success. `#pragma opt_lifetimes off` plus a declaration-order
-  search fixed many more in the 2026-10-22 session. decomp-permuter is
-  wired up (`tools/permute.py`) but has only had one short sweep.
-- Switch decision trees: `switch` on {1,4,5,12,13} compiles to a split at
-  12, while the ROM splits at 5 (`func_ov004_0213b380`,
-  `func_ov005_02137160`, `func_ov005_021376b8`). No case order or compiler
-  version tried so far reproduces it. Possibly a different source form
-  (nested switch or if-chain around a switch); unresolved.
-- Conditional-move order: partly solved.
-  `switch (x) { default: return 0; case 0: return 1; }` and the other
-  switch-with-default spellings in the matching guide give the ROM's order;
-  a straight-line `f = (x != C)` still cannot. Original note: 34 ROM
-  functions have `movne rX, #0; moveq rX, #1`; mwcc emits
-  `moveq #1; movne #0` for every plain source form tried (`== 0`, `!x`, `? :`, if/else assign, pointer compare, `> 0`
-  on u32) and with every compiler version in `tools/bin/mwccarm`. Example:
-  `func_ov003_0213ec1c`. Also `movmi #0` before `movpl #1` and abs/sign
-  sequences (`func_ov004_02132fe0`, `func_ov004_021369a4`,
-  `func_ov004_02136d70`).
-- Absolute constants: the ROM sometimes loads a bare constant (0, 0x400,
-  0x1000; SDK stack sizes) from the literal pool with no relocation, which
-  mwcc always folds into `mov`. These need absolute linker symbols
-  (func_020067c4, func_020067f8, func_02006eec, func_02007dd4, main).
-- Two pool entries for one address that mwcc merges (func_0201f5bc).
-  Sometimes `data_before + 4` works around it.
-- The `n >= 0` flag next to `abs(n)` (alloc wrapper func_0201f134): the ROM
-  has `movmi #0` before `movpl #1`; open in several ov011 and main drafts.
-- Sparse-switch split pivot (func_020040e8, func_0201368c printf core).
-- Large functions (e.g. `func_ov004_02134948` at 0xc80,
-  `func_ov004_0213d284` at 0x9e0) have full drafts that differ
-  in stack spill layout.
+Solved this session (recipes in docs/matching-guide.md):
+- Absolute literal-pool constants with no relocation: `extern char
+  abs_0000000b[]; f((s32)abs_0000000b);` (tools/lcf_abs.py defines the
+  symbols in the LCF; `check` accepts them).
+- Two pool entries for one data symbol: refer to the second through a
+  neighbouring symbol plus an offset (`data_0211d2b4 - 8`).
+- Sparse switch with a different split pivot: write the dispatch as
+  explicit gotos in the ROM's compare order.
+- dsd missed relocations after a mid-function literal pool
+  (func_020cceb0): add `arm_call` lines to relocs.txt after verifying the
+  `bl` targets.
+- Split `bx lr` epilogue symbols after a function ending in `b`:
+  `find_fragments.py --merge` now detects them.
+
+Still open:
+- Register allocation where the ROM gives an earlier-defined local or a
+  param the lower callee-saved register; declaration permutation does not
+  fix it.
+- The `n >= 0` flag next to `abs(n)` in calls to the alloc wrapper
+  func_0201f134: the ROM emits the `#0` conditional move first. Every
+  compiler version and ~35 spellings were tried (2 diffs remain).
+- Loop-init `mov rI,#0` scheduled before an lsl/orr or address add in the
+  ROM and after it in mwcc output.
+- `add r0,base,#K; ldrb [r0,idx]` for a small array at an offset with a
+  variable index (mwcc folds the offset).
+- Large spill-heavy functions (0x800+ bytes) whose stack slot choice and
+  callee-saved assignment differ throughout.
 
 ## Symbol-table fixes
 
-`dsd` occasionally splits a function's epilogue (`add sp; pop` after a
-backward `b` loop) into its own symbol, which makes the function impossible
+`dsd` occasionally splits a function's epilogue (`add sp; pop`, or a lone
+unreachable `bx lr` after a backward `b`) into its own symbol, which makes the function impossible
 to match. `python3 tools/find_fragments.py` lists them;
-`--merge` folds them back. 18 were merged already (total function count went
-from 7647 to 7629). Rerun it if new symbols are added.
+`--merge` folds them back. 21 were merged so far (total function count went
+from 7647 to 7626). Rerun it if new symbols are added.
 
 ## Playing (agent test surface)
 
