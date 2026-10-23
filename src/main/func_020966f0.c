@@ -16,17 +16,15 @@ extern s32 func_02096a58(s32 a);
 extern s32 func_0209648c(u32 i, u32 b, u32 c, u32 d, u32 e);
 extern void func_02095be4(s32 p);
 
+#pragma opt_common_subs off
 s32 func_020966f0(u32 a)
 {
-    //D0
-    s32 fl;
     s32 p;
-    
     u32 m;
     Q *q;
     s32 i;
     s32 n;
-//D1
+    s32 fl;
 
     p = func_020cbab8();
     q = func_020cbac8();

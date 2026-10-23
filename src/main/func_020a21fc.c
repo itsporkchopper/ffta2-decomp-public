@@ -1,0 +1,20 @@
+#include "types.h"
+extern void func_020835f8(u32, u32, u32);
+extern void func_020835a4(u32, u32, u32);
+void func_020a21fc(u32 k, u32 a, u32 b, u32 flag) {
+    if (flag != 0) {
+        switch (k) {
+        case 0: func_020835f8(0x14, b, a); return;
+        case 1: func_020835f8(0x15, b, a); return;
+        case 2: func_020835f8(0x16, b, a); return;
+        case 3: func_020835f8(0x17, b, a); return;
+        }
+    } else {
+        switch (k) {
+        case 0: func_020835a4(0x14, b, a); return;
+        case 1: func_020835a4(0x15, b, a); return;
+        case 2: func_020835a4(0x16, b, a); return;
+        case 3: func_020835a4(0x17, b, a); return;
+        }
+    }
+}

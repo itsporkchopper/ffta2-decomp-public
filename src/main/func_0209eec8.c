@@ -22,7 +22,6 @@ s32 func_0209eec8(S *s, u8 *a) {
         func_0206e100(o);
     }
     s->f8 = o;
-    if (m < 2) return 0x1c;
-    s->f1c = func_0206d4e8;
-    return 0x17;
+    if (m >= 2) { s->f1c = func_0206d4e8; return 0x17; }
+    return 0x1c;
 }

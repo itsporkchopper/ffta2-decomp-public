@@ -1,9 +1,9 @@
 #include "types.h"
 typedef struct { u32 p0[2]; u32 f8; u32 pc[4]; void *f1c; } S;
-extern void func_02087fbc(S *s, u32 a, u32 b);
+extern void func_02087fbc(u32 a, u32 b, u32 c);
 extern s32 func_0208a5a4(u32 a);
 s32 func_0209ede8(S *s, u8 *a) {
-    func_02087fbc(s, a[2], a[4], a[3]);
+    func_02087fbc(a[2], a[4], a[3]);
     if (func_0208a5a4(1) != 0) return 0x10;
     s->f1c = func_0208a5a4;
     s->f8 = 1;

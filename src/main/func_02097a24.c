@@ -18,15 +18,20 @@ extern void func_02059a0c(u8 *, void *);
 
 static inline BOOL t800(void *o) { return (func_020b4e18(o, 8) & 0x800) != 0; }
 
+#pragma opt_lifetimes off
 s32 func_02097a24(void)
 {
     u8 buf[0x64];
     void *arr[12];
     u8 pr[2];
     s32 res;
-    s32 n, i, k, found, c;
+    s32 c;
     u32 key;
     u8 *q;
+    s32 i;
+    s32 k;
+    s32 n;
+    s32 found;
     c = func_020cbab8();
     n = 0;
     res = 0;

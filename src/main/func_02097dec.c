@@ -23,10 +23,10 @@ s32 func_02097dec(A *a, s32 flag)
     void *p;
     func_02009594(&s, 0, 0x24);
     s.b1 = a->b3;
-    s.h |= 0x20;
-    s.h |= 0x1000;
     s.b1c = a->b2 & 0xf;
     s.b1d = (a->b2 >> 4) & 0xf;
+    s.h |= 0x20;
+    s.h |= 0x1000;
     s.b1e = 0;
     s.b1f = 4;
     s.b20 = 0;

@@ -3,11 +3,14 @@ typedef struct { u8 pad[8]; u32 f8; u8 pad2[0x10]; void *f1c; } O;
 extern void func_02009594(void *p, s32 v, s32 n);
 extern void func_02086e90(void *p);
 extern s32 func_0208a5a4(u32 a);
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+
 s32 func_0209cb80(O *o, u8 *p)
 {
     struct { u32 a, b; u8 c; u8 pad; u16 d; u32 e; } s;
-    u32 c, d, a, b;
-    s32 t;
+    u32 b;    u32 a;    u32 d;    u32 c;    s32 t;
+
     t = p[2];
     d = p[3];
     c = p[4];

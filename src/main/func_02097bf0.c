@@ -9,13 +9,16 @@ static inline BOOL z6(void *o) { return func_020b4e18(o, 6) == 0; }
 static inline BOOL t20(void *o) { return (func_020b4e18(o, 8) & 0x20) != 0; }
 static inline BOOL t1000(void *o) { return (func_020b4e18(o, 8) & 0x1000) != 0; }
 
+#pragma opt_common_subs off
+#pragma opt_lifetimes off
 void func_02097bf0(void *a)
 {
     s32 fl;
+    u8 x;
     s32 m;
-    void *o;
-    u8 x, y;
-    s32 sx, sy;
+    s32 sy;
+    s32 sx;
+    u8 y;
     if (z6(a)) return;
     fl = 0;
     if (t20(a)) {
@@ -26,8 +29,8 @@ void func_02097bf0(void *a)
     if (m == 0) return;
     x = func_020b5278((void *)m, 0x2e);
     y = func_020b5278((void *)m, 0x2f);
-    sx = (s8)x;
     sy = (s8)y;
+    sx = (s8)x;
     m = x - 1;
     if (func_020455fc(a, 0, 0x31f, (u8)m, y, sx, sy) != 0) {
         func_020bccc8(0xf, (u8)m, y);

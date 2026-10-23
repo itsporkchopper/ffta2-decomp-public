@@ -15,6 +15,7 @@ static inline BOOL zero6(u32 o) {
 static inline BOOL nz4(u32 o) {
     return func_020b4e18(o, 4) != 0;
 }
+#pragma opt_lifetimes off
 void func_0209bed8(u32 arg, u32 unused, s32 flag)
 {
     R *r;
@@ -22,6 +23,7 @@ void func_0209bed8(u32 arg, u32 unused, s32 flag)
     u32 f;
     u32 q;
     u16 a;
+    u32 t;
     if (data_0212eff8.fc != 0) return;
     r = func_02099128(0x18, func_0209c0ec, 0x84, 0);
     data_0212eff8.fc = r;
@@ -50,13 +52,15 @@ void func_0209bed8(u32 arg, u32 unused, s32 flag)
     }
     a = func_020b6140(arg, 0xb5);
     if (!nz4(arg)) {
-        a = (u16)(a / 3) * 2;
+        a = a / 3;
+        a = a * 2;
         if (flag == 0) a = a + 1;
-        a = a + 0x39 + 0xc700;
+        t = a + 0x39;
     } else {
-        a = (u16)(a - 0x16) * 2;
+        a = a - 0x16;
+        a = a * 2;
         if (flag == 0) a = a + 1;
-        a = a + 0x47 + 0xc700;
+        t = a + 0x47;
     }
-    o->h14 = a;
+    a = t + 0xc700; o->h14 = a; o->h14 = a; o->h14 = a;
 }

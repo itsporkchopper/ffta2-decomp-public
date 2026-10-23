@@ -1,0 +1,162 @@
+#pragma opt_lifetimes off
+#include "types.h"
+extern u32 *func_020a0c74(void);
+extern s32 func_020ca3f8(u8 *a, u8 *b);
+extern s32 func_020ca90c(s32 a, u32 b, u32 c);
+extern void func_020a0708(s16 *x, s16 *y);
+extern s32 func_0209ffd4(u32 x, u32 y);
+extern void func_020ca4bc(void);
+extern void func_020a2ae8(s32 a);
+extern void func_020904ec(u32 a, u32 b);
+static inline s32 inrect(s32 px, s32 py, s32 rx, s32 ry, s32 rw, s32 rh) {
+    if (px < rx || px > rx + rw) return 0;
+    if (py < ry || py > ry + rh) return 0;
+    return 1;
+}
+void func_020a0024(u8 *self, u32 k1, u32 k2, s32 x) {
+    s32 f = 0;
+    s32 ka, kb, kc, kd;
+    s32 ox, oy, minx, miny;
+    s32 y;
+    s32 maxx, maxy;
+    s32 found;
+    s16 hx, hy;
+    u8 tb[2];
+    s32 (*cb)(void);
+    u32 bit;
+    ox = (s8)self[6];
+    oy = (s8)self[8];
+    bit = *func_020a0c74() & 1;
+    if (bit == 0) {
+        kb = 0x10; kc = 0x80; kd = 0x40; ka = 0x20;
+    } else if (bit == 1) {
+        kb = 0x80; kc = 0x20; kd = 0x10; ka = 0x40;
+    }
+    minx = self[0x12];
+    maxx = self[0x14];
+    maxy = self[0x15];
+    miny = self[0x13];
+    if ((x & 0xc) && func_020ca3f8(&tb[1], &tb[0]) != 0 && func_020ca90c(0, tb[1], tb[0]) == 0) {
+        s32 inside;
+        func_020a0708(&hx, &hy);
+        y = hy;
+        inside = inrect(tb[1], tb[0], hx - 0x10, y - 8, 0x20, 0x10);
+        if (!inside) {
+            if (tb[1] > hx) {
+                if (tb[0] > y) {
+                    if (x & 8) k1 = kb;
+                    if (x & 4) k2 = kb;
+                } else {
+                    if (x & 8) k1 = kd;
+                    if (x & 4) k2 = kd;
+                }
+            } else {
+                if (tb[0] > y) {
+                    if (x & 8) k1 = kc;
+                    if (x & 4) k2 = kc;
+                } else {
+                    if (x & 8) k1 = ka;
+                    if (x & 4) k2 = ka;
+                }
+            }
+            f = 1;
+        }
+    }
+    x = ox;
+    y = oy;
+    if (k1 & ka) {
+        if (self[5] != 0 && (k2 & ka)) {
+            cb = *(s32 (**)(void))(self + 0x18);
+            if (cb != 0) { if (cb() == 0) return; }
+            found = 0;
+            goto c1;
+        b1:
+            x--;
+            if (func_0209ffd4(x, oy) != 0) { found = 1; x = ox; goto e1; }
+        c1:
+            if (x > minx) goto b1;
+        e1:
+            if (found == 0) x = maxx;
+        }
+        goto c2;
+    b2:
+        x--;
+        if (func_0209ffd4(x, oy) != 0) { ox = x; goto done_x; }
+    c2:
+        if (x > minx) goto b2;
+    } else if (k1 & kb) {
+        if (self[5] != 0 && (k2 & kb)) {
+            cb = *(s32 (**)(void))(self + 0x18);
+            if (cb != 0) { if (cb() == 0) return; }
+            found = 0;
+            ka = maxx - 1;
+            goto c3;
+        b3:
+            x++;
+            if (func_0209ffd4(x, oy) != 0) { found = 1; x = ox; goto e3; }
+        c3:
+            if (ka > x) goto b3;
+        e3:
+            if (found == 0) x = minx - 1;
+        }
+        minx = maxx - 1;
+        goto c4;
+    b4:
+        x++;
+        if (func_0209ffd4(x, oy) != 0) { ox = x; goto done_x; }
+    c4:
+        if (minx > x) goto b4;
+    }
+done_x:
+    if (k1 & kc) {
+        if (self[5] != 0 && (k2 & kc)) {
+            cb = *(s32 (**)(void))(self + 0x18);
+            if (cb != 0) { if (cb() == 0) return; }
+            found = 0;
+            minx = maxy - 1;
+            goto c5;
+        b5:
+            y++;
+            if (func_0209ffd4(ox, y) != 0) { found = 1; y = oy; goto e5; }
+        c5:
+            if (minx > y) goto b5;
+        e5:
+            if (found == 0) y = miny - 1;
+        }
+        minx = maxy - 1;
+        goto c6;
+    b6:
+        y++;
+        if (func_0209ffd4(ox, y) != 0) { oy = y; goto done_y; }
+    c6:
+        if (minx > y) goto b6;
+    } else if (k1 & kd) {
+        if (self[5] != 0 && (k2 & kd)) {
+            cb = *(s32 (**)(void))(self + 0x18);
+            if (cb != 0) { if (cb() == 0) return; }
+            found = 0;
+            goto c7;
+        b7:
+            y--;
+            if (func_0209ffd4(ox, y) != 0) { found = 1; y = oy; goto e7; }
+        c7:
+            if (y > miny) goto b7;
+        e7:
+            if (found == 0) y = maxy;
+        }
+        goto c8;
+    b8:
+        y--;
+        if (func_0209ffd4(ox, y) != 0) { oy = y; goto done_y; }
+    c8:
+        if (y > miny) goto b8;
+    }
+done_y:
+    if ((s8)self[6] != ox || (s8)self[8] != oy) {
+        if (f != 0) func_020ca4bc();
+        func_020a2ae8(6);
+    }
+    self[6] = ox;
+    self[8] = oy;
+    func_020904ec(self[6], oy & 0xff);
+}

@@ -38,7 +38,8 @@ s32 func_0209f178(S *self, u8 *cmd) {
         u8 b[2];
         s16 c[2];
         s32 r = func_0209c8e8(cmd, (void *)func_0209d284);
-        s32 fl = r >= 0;
+        s32 fl = 0;
+        if (r >= 0) fl = 1;
         self->f14 = func_0201f134(2, r >= 0 ? r : -r, 2, fl);
         func_02009650(cmd, self->f14, r);
         self->f10 = 0;

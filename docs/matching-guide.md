@@ -738,3 +738,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   pointer, not the returned object); do not "fix" the source.
 - A result that must stay in the callee-saved web: `opt_lifetimes off`
   with `r = 2; ...; return r;` in every branch.
+- Reassigning a u32 param (`p = ((u8 *)p)[2]`) reproduces the ROM reusing
+  the incoming param register. `if (c != 0) { body; return X; } return K;`
+  avoids a predicated early return.

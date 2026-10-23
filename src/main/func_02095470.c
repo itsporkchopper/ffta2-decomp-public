@@ -12,14 +12,13 @@ extern void func_0206d990(s32 a, s32 b, u8 *p, s32 c);
 #pragma opt_lifetimes off
 s32 func_02095470(u8 *p, s32 a1, s32 a2, s32 a3, s32 e4, s32 e5, s32 e6)
 {
-        //D0
-    u8 *e;
-    s32 i;
-    s32 m;
-    s32 n;
-    s32 q;
     u32 f;
-    //D1
+    s32 n;
+    s32 i;
+    s32 q;
+    u8 *e;
+    s32 m;
+    
 
     q = func_02094160(a1);
     if (q == 0) {
