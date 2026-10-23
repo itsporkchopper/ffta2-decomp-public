@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u16 x, y, w, h; } Rect;
-typedef struct { u8 pad0[4]; u8 b6; u8 pad1[9]; u8 b10; u8 b11; u8 pad2[0x26]; s32 f38; } Tab;
+typedef struct { u8 pad0[6]; u8 b6; u8 pad1[9]; u8 b10; u8 b11; u8 pad2[0x26]; s32 f38; } Tab;
 typedef struct {
     u8 a0, a1, a2, a3, a4, a5, a6, a7;
     s32 w8, wc, w10, w14, w18, w1c, w20, w24;
@@ -56,14 +56,23 @@ extern void func_02085864(Obj *, void *);
 extern void func_0204fcb8(Obj *, u8 *, s32);
 extern s32 func_020a37dc(Tab *, s32);
 
-s32 func_02054034(Par *p, u8 *q)
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+s32 func_02054034(Par *p0, u8 *q0)
 {
-    Tab *t = func_020a370c(data_0211c3cc);
-    Rect *r5 = func_020a38e8(t, 0);
-    Rect *r6 = func_020a38e8(t, 1);
-    Obj *o = (Obj *)func_02086094(3, 0x368);
+    Tab *t;
+    Rect *r5;
+    Rect *r6;
+    Obj *o;
+    u8 *q = q0;
+    Par *p = p0;
     s32 i;
-    s32 a, b, c, d, e;
+    s32 a, b, c, d;
+    t = func_020a370c(data_0211c3cc);
+    r5 = func_020a38e8(t, 0);
+    r6 = func_020a38e8(t, 1);
+    o = (Obj *)func_02086094(3, 0x368);
     func_02009594(o, 0, 0x368);
     o->f35c = p->f0;
     o->f360 = p->f8;
@@ -96,7 +105,13 @@ s32 func_02054034(Par *p, u8 *q)
         o->x12 = 0xc0 - o->b16 + p->f4;
         break;
     }
-    for (i = 0; i < 2; i++) o->e[i].a0 = 1;
+    i = 0;
+    goto c1;
+b1:
+    o->e[i].a0 = 1;
+    i++;
+c1:
+    if (i < 2) goto b1;
     o->e[0].a3 = r6 ? r6->w : 0;
     o->e[0].a4 = r6 ? r6->h : 0;
     o->e[1].a3 = r5 ? r5->w : 0;
@@ -121,8 +136,8 @@ s32 func_02054034(Par *p, u8 *q)
     o->e[1].a2 = 0;
     a = (r6 ? r6->x : 0) << 12;
     b = (r6 ? r6->y : 0) << 12;
-    c = (r6 ? r6->w : 0);
-    d = (r6 ? r6->h : 0);
+    c = r6 ? r6->w : 0;
+    d = r6 ? r6->h : 0;
     o->e[0].w8 = a;
     o->e[0].wc = a;
     o->e[0].w10 = a + (c << 12);
@@ -132,18 +147,17 @@ s32 func_02054034(Par *p, u8 *q)
     o->e[0].w24 = b;
     a = (r5 ? r5->x : 0) << 12;
     b = (r5 ? r5->y : 0) << 12;
-    c = (r5 ? r5->w : 0);
-    d = (r5 ? r5->h : 0);
+    c = r5 ? r5->w : 0;
+    d = r5 ? r5->h : 0;
     o->e[1].w18 = b;
     o->e[1].w1c = b + (d << 12);
     o->e[1].w20 = b + (d << 12);
     o->e[1].w24 = b;
-    e = a + (c << 12);
     switch (o->f35c) {
     case 0:
     case 2:
-        o->e[1].w8 = e;
-        o->e[1].wc = e;
+        o->e[1].w8 = a + (c << 12);
+        o->e[1].wc = a + (c << 12);
         o->e[1].w10 = a;
         o->e[1].w14 = a;
         break;
@@ -151,8 +165,8 @@ s32 func_02054034(Par *p, u8 *q)
     case 3:
         o->e[1].w8 = a;
         o->e[1].wc = a;
-        o->e[1].w10 = e;
-        o->e[1].w14 = e;
+        o->e[1].w10 = a + (c << 12);
+        o->e[1].w14 = a + (c << 12);
         break;
     }
     o->f180 = t->b6;

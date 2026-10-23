@@ -558,3 +558,5 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - zsh does not word-split `$p`; generate variant files with python.
 - Byte-pair stores `add r0,out,k lsl 1; strb [out,k lsl 1]; strb [r0,#1]`:
   index as `((u8 (*)[2])out)[k][0]` / `[1]`, not `out[k*2+1]`.
+- `push {r0-r3}` with args 3 and 4 never moved to registers: a by-value
+  struct param (`struct {u8 a; u8 b; s16 c;}`) used via `P *q = &pp;`.

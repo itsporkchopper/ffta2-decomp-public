@@ -13,23 +13,25 @@ extern s32 func_0204af24(u8 *out, St *st);
 extern void func_02009594(void *p, s32 v, s32 n);
 extern void func_0204cdf4(O *o, u32 cnt, u8 *buf, s32 flag);
 
+static inline void gx3(vu32 *P, s16 a, s16 b, u32 c){ P[0x30/4]=a; P[0x30/4]=b; P[0x30/4]=c; }
+static inline void gx3b(vu32 *P, u32 a, u32 b, u32 c){ P[0x2c/4]=a; P[0x2c/4]=b; P[0x2c/4]=c; }
 void func_0204d344(O *o)
 {
     u8 buf[0x40];
     St st;
-//DECL_BEGIN
-    u32 i;
-    u32 pos;
+    u32 a2;
+    s32 a1;
+    u32 k;
     u32 cnt;
     u32 len;
-    s32 flag;
     s32 r;
-    s32 a0;
-    s32 a1;
-    u32 a2;
-    u32 a3;
     vu32 *P;
-//DECL_END
+    u32 a3;
+    u32 i;
+    s32 flag;
+    u32 j;
+    s32 a0;
+    u32 pos;
     i = 0;
     pos = 0;
     cnt = 0;
@@ -49,20 +51,16 @@ body:
             i += 2;
             goto cond;
         case 1:
-            buf[pos] = o->s[i];
-            buf[pos + 1] = o->s[i + 1];
-            i += 2;
-            pos += 2;
+            buf[pos++] = o->s[i++];
+            buf[pos++] = o->s[i++];
             flag = 1;
             cnt++;
             goto cond;
         case 2:
         case 3:
         case 5:
-            buf[pos] = o->s[i];
-            buf[pos + 1] = o->s[i + 1];
-            i += 2;
-            pos += 2;
+            buf[pos++] = o->s[i++];
+            buf[pos++] = o->s[i++];
             cnt++;
             goto cond;
         default:
@@ -80,16 +78,11 @@ cond:
     P = (vu32 *)0x4000440;
     P[0] = 1;
     P[1] = 0;
-    a1 = o->f06;
-    a0 = o->f04;
-    a2 = o->f08;
-    P[0x30 / 4] = a0;
-    P[0x30 / 4] = a1;
-    P[0x30 / 4] = a2;
+    gx3(P, o->f04, o->f06, o->f08);
     a3 = o->f18;
     P[0x2c / 4] = a3;
     P[0x2c / 4] = a3;
     P[0x2c / 4] = 0x1000;
     func_0204cdf4(o, cnt, buf, flag);
-    P[2] = 1;
+    *(vu32 *)0x4000448 = 1;
 }

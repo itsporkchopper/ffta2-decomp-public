@@ -4,7 +4,7 @@ extern void func_02009594(void *p, s32 v, s32 n);
 extern s32 func_02085414(s32 a, s32 b);
 extern s32 func_020855cc(s32 a);
 extern void *func_020a1768(s32 a, s32 b);
-extern s32 func_02019d3c(s32 a, s32 b);
+extern s32 _s32_div_f(s32 a, s32 b);
 extern void *func_0204c878(void *d);
 extern s32 func_02051760(void *h);
 extern void func_02051684(void *s);
@@ -93,7 +93,6 @@ typedef struct {
     s16 c;
 } P;
 
-#pragma opt_lifetimes off
 void func_02051794(S *s_, C *c_, s32 mode_, P pp)
 {
     P *q = &pp;
@@ -114,6 +113,7 @@ void func_02051794(S *s_, C *c_, s32 mode_, P pp)
     D d;
     s32 r4;
 
+    mode = mode_;
     cc = q->c;
     maxb = -1;
     mw = 0;
@@ -128,7 +128,7 @@ void func_02051794(S *s_, C *c_, s32 mode_, P pp)
     s->f198 = c->f404;
     s->f68c = c->f0;
     if (s->f67c == 2) off = 6;
-    mode = mode_;
+
     goto c1;
 b1:
     {
@@ -210,18 +210,25 @@ c2:
         if (maxa <= 0) maxa = 1;
         sz = maxa << 6;
         i = 0;
-        for (; i < n; i++) {
-            if (big || (i != 0 && i != n - 1)) {
-                s->f81c[i] = (s32)func_020a1768(1, sz);
-            }
+        goto l1c;
+l1b:
+        if (big || (i != 0 && i != n - 1)) {
+            s->f81c[i] = (s32)func_020a1768(1, sz);
         }
+        i++;
+l1c:
+        if (i < n) goto l1b;
         if (maxb > 0) {
             sz = (maxb + 1) << 6;
-            for (i = 0; i < n; i++) {
-                if (big || (i != 0 && i != n - 1)) {
-                    s->f81c[i + n] = (s32)func_020a1768(1, sz);
-                }
+            i = 0;
+            goto l2c;
+l2b:
+            if (big || (i != 0 && i != n - 1)) {
+                s->f81c[i + n] = (s32)func_020a1768(1, sz);
             }
+            i++;
+l2c:
+            if (i < n) goto l2b;
         }
         func_02051684(s);
         if (big == 0) {
@@ -229,6 +236,6 @@ c2:
             return;
         }
         s->f698 = 1;
-        s->f69a = func_02019d3c(s->f68d * s->f699, s->f68c);
+        s->f69a = _s32_div_f(s->f68d * s->f699, s->f68c);
     }
 }
