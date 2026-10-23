@@ -32,6 +32,8 @@ b1:
                 id++;
 c1:
                 if (id < 0x80) goto b1;
+                t = 0;
+                goto out;
             }
         } else {
             func_02038dd0(id);

@@ -23,7 +23,7 @@ extern s32 func_02029d7c(s32 a);
 extern s32 func_02029dd8(s32 a);
 extern s32 func_02086670(s32 a);
 extern s32 func_020672ec(void);
-extern double func_02017ff8(s32 a);
+extern double _dflt(s32 a);
 extern s32 func_02017f20(double d);
 extern u8 *func_0205d828(u8 *a, s32 b);
 extern s32 func_0206deac(s32 a);
@@ -54,7 +54,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
             func_0208a5f0(&sx, &sy, &sz, 7, 7);
             out->x += (sx << 12) / 100;
             out->y -= (sy << 12) / 100;
-            out->z = func_02017f20(func_02017ff8(out->z) + 128.0 * (0.2 * func_02017ff8(sz)));
+            out->z = func_02017f20(_dflt(out->z) + 128.0 * (0.2 * _dflt(sz)));
         }
         return 1;
     case 4:
@@ -120,7 +120,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
                 MINIT;
                 m->x = (vx << 12) / 100;
                 m->y = ((-vy) << 12) / 100;
-                m->z = func_02017f20(0.2 * func_02017ff8(vz << 7));
+                m->z = func_02017f20(0.2 * _dflt(vz << 7));
                 m->w = 0x1000;
                 m->fl = 1;
             }
@@ -145,7 +145,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
                 MINIT;
                 m->x = (vx << 12) / 100;
                 m->y = ((-vy) << 12) / 100;
-                m->z = func_02017f20(0.2 * func_02017ff8(vz << 7));
+                m->z = func_02017f20(0.2 * _dflt(vz << 7));
                 m->w = 0x1000;
                 m->fl = 1;
             }
@@ -217,7 +217,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
                 MINIT;
                 m->x = (vv[0] << 12) / 100;
                 m->y = ((-vv[1]) << 12) / 100;
-                m->z = func_02017f20(128.0 * (0.2 * func_02017ff8(vv[2])));
+                m->z = func_02017f20(128.0 * (0.2 * _dflt(vv[2])));
                 m->w = 0x1000;
             }
             m->fl = 1;
@@ -269,7 +269,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
             MINIT;
             m->x = (sx << 12) / 100;
             m->y = ((-sy) << 12) / 100;
-            m->z = func_02017f20(0.2 * func_02017ff8(maxz << 7));
+            m->z = func_02017f20(0.2 * _dflt(maxz << 7));
             m->w = 0x1000;
             m->fl = 1;
         }

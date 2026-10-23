@@ -34,76 +34,81 @@ void func_0201f850(void)
     s32 src;
     s32 rem;
     s32 n;
+    u8 *o;
+top:
+    i = 0;
+    goto cond;
+body:
+    if (data_02127704[i] == 0xff) goto next;
+    e = &data_0212622c[data_02127704[i]];
+    if (e->state != 2) goto next;
+    data_02127704[i] = 0xff;
+    if (e->type == 0) {
+        src = e->f10;
+    } else {
+        src = e->f1c;
+    }
+    rem = e->f18;
+    o = data_0212619c;
+    func_0200c57c(o, e->f4 + e->f14, 0);
     for (;;) {
-        for (i = 0; i < 0x60; i++) {
-            if (data_02127704[i] == 0xff) {
-                continue;
-            }
-            e = &data_0212622c[data_02127704[i]];
-            if (e->state != 2) {
-                continue;
-            }
-            data_02127704[i] = 0xff;
-            if (e->type == 0) {
-                src = e->f10;
-            } else {
-                src = e->f1c;
-            }
-            rem = e->f18;
-            func_0200c57c(data_0212619c, e->f4 + e->f14, 0);
-            for (;;) {
-                data_02126194 = 1;
-                n = data_0211be18;
-                if (rem > n) {
-                    rem -= n;
-                } else {
-                    n = rem;
-                    rem = 0;
-                }
-                func_0200c56c(data_0212619c, src, n);
-                if (data_02126194 == 2) {
-                    data_02126194 = 0;
-                    func_02020900();
-                }
-                data_02126194 = 0;
-                if (rem <= 0) {
-                    break;
-                }
-                src += n;
-            }
-            switch (e->type) {
-            case 0:
-                break;
-            case 1:
+        data_02126194 = 1;
+        n = data_0211be18;
+        if (rem > n) {
+            rem -= n;
+        } else {
+            n = rem;
+            rem = 0;
+        }
+        func_0200c56c(o, src, n);
+        if (data_02126194 == 2) {
+            data_02126194 = 0;
+            func_02020900();
+        }
+        data_02126194 = 0;
+        if (rem <= 0) {
+            break;
+        }
+        src += n;
+    }
+    if (e->type != 0) {
+        switch (e->type) {
+        case 0:
+            break;
+        case 1:
+            func_020097d8(e->f1c, e->f10);
+            break;
+        case 2:
+            func_0200996c(e->f1c, e->f10);
+            break;
+        case 3:
+        case 4:
+            func_02009874(e->f1c, e->f10);
+            break;
+        case 5:
+        case 6:
+        case 7:
+            break;
+        case 8:
+            switch (*(u32 *)e->f1c & 0xf0) {
+            case 0x10:
                 func_020097d8(e->f1c, e->f10);
                 break;
-            case 2:
-                func_0200996c(e->f1c, e->f10);
-                break;
-            case 3:
-            case 4:
+            case 0x20:
                 func_02009874(e->f1c, e->f10);
                 break;
-            case 5:
-            case 6:
-            case 7:
-                break;
-            case 8:
-                switch (*(u32 *)e->f1c & 0xf0) {
-                case 0x10:
-                    func_020097d8(e->f1c, e->f10);
-                    break;
-                case 0x20:
-                    func_02009874(e->f1c, e->f10);
-                    break;
-                case 0x30:
-                    func_0200996c(e->f1c, e->f10);
-                    break;
-                }
+            case 0x30:
+                func_0200996c(e->f1c, e->f10);
                 break;
             }
-            e->state = 3;
+            break;
         }
-        func_0201df90();
     }
+    e->state = 3;
+next:
+    i++;
+cond:
+    if (i < 0x60) goto body;
+    func_0201df90();
+    goto top;
 }

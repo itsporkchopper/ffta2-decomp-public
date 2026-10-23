@@ -11,7 +11,7 @@ extern void func_02092234(s16 *x, s16 *y, s16 *z, s32 a, s32 b);
 extern void func_02091fe4(s16 *x, s16 *y, s16 *z, s32 a, s32 b, s32 c);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-void func_0204717c(s16 *out, s32 a, s32 b, s32 c, u16 e, s8 f, s8 g)
+void func_0204717c(s16 *out, s32 a, u8 b, s32 c, u16 e, s8 f, s8 g)
 {
     u8 *buf;
     s16 v[3];

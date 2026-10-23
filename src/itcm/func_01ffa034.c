@@ -1,173 +1,190 @@
 #include "types.h"
-typedef struct {
-    s16 s[8];
-    u16 c[4];
-    u32 w[8];
-} Q;
-typedef struct {
-    s16 l;
-    s16 t;
-    s16 r;
-    s16 b;
-} Rc;
-extern u32 func_01ff9808(u32 a, u32 b, s32 c, s32 d);
-extern void func_02009650(void *src, void *dst, u32 n);
-extern Q *func_01ffa034(Q *q, Rc *rects, s32 n, Q *out);
 
-Q *func_01ffa034(Q *q, Rc *rects, s32 n, Q *out)
+typedef struct { s16 x0, y0, x1, y1; } R;
+typedef struct { s16 x0, x1, x2, x3, y0, y1, y2, y3; u16 c0, c1, c2, c3; u32 w0, w1, w2, w3, w4, w5, w6, w7; } Q;
+
+extern void func_02009650(void *a, void *b, u32 n);
+extern u32 func_01ff9808(s32 a, s32 b, s32 c, s32 d);
+extern Q *func_01ffa034(Q *q, R *rects, s32 n, Q *out);
+
+#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
+#pragma opt_propagation off
+Q *func_01ffa034(Q *q, R *rects, s32 n, Q *o)
 {
-    Q a, b;
-    s32 i = 0;
+    s32 den;
+    s32 t;
+    s16 rx0;
+    s16 ry0;
+    s16 rx1;
+    Q p2;
+    s16 ry1;
+    u32 c3n;
+    s32 i;
+    u32 c2n;
+    Q p1;
+    u32 c1n;
+
+    i = 0;
     goto c1;
-l1:
-    if (rects[i].l <= q->s[0] && q->s[2] <= rects[i].r &&
-        rects[i].t <= q->s[4] && q->s[6] <= rects[i].b) {
-        return out;
+b1:
+    {
+        s16 ax = rects[i].x0;
+        R *r = &rects[i];
+        s16 bx = r->x1;
+        if (ax <= q->x0 && q->x2 <= bx) {
+            s16 ay = r->y0;
+            s16 by = r->y1;
+            if (ay <= q->y0 && q->y2 <= by) return o;
+        }
     }
     i++;
 c1:
-    if (i < n) goto l1;
+    if (i < n) goto b1;
+
     i = 0;
     goto c2;
-l2:
-    {
-        s16 rl = rects[i].l;
-        s16 rr = rects[i].r;
-        s16 rt = rects[i].t;
-        s16 rb = rects[i].b;
-        if (q->s[2] <= rl) goto nx;
-        if (q->s[0] >= rr) goto nx;
-        if (q->s[6] <= rt) goto nx;
-        if (q->s[4] >= rb) goto nx;
-        if (q->s[4] < rt) {
-            s32 part = rt - q->s[4];
-            s32 total = q->s[5] - q->s[4];
-            u16 m1 = func_01ff9808(q->c[0], q->c[1], total, part);
-            u16 m2 = func_01ff9808(q->c[3], q->c[2], total, part);
-            a.c[0] = q->c[0];
-            a.c[1] = m1;
-            a.c[2] = m2;
-            a.c[3] = q->c[3];
-            a.s[0] = q->s[0];
-            a.s[1] = q->s[1];
-            a.s[2] = q->s[2];
-            a.s[3] = q->s[3];
-            a.s[4] = q->s[4];
-            a.s[5] = rt;
-            a.s[6] = rt;
-            a.s[7] = q->s[7];
-            b.c[0] = m1;
-            b.c[1] = q->c[1];
-            b.c[2] = q->c[2];
-            b.c[3] = m2;
-            b.s[0] = q->s[0];
-            b.s[1] = q->s[1];
-            b.s[2] = q->s[2];
-            b.s[3] = q->s[3];
-            b.s[4] = rt;
-            b.s[5] = q->s[5];
-            b.s[6] = q->s[6];
-            b.s[7] = rt;
-            return func_01ffa034(&b, rects, n, func_01ffa034(&a, rects, n, out));
-        }
-        if (q->s[6] > rb) {
-            s32 part = rb - q->s[4];
-            s32 total = q->s[5] - q->s[4];
-            u16 m1 = func_01ff9808(q->c[0], q->c[1], total, part);
-            u16 m2 = func_01ff9808(q->c[3], q->c[2], total, part);
-            a.c[0] = q->c[0];
-            a.c[1] = m1;
-            a.c[2] = m2;
-            a.c[3] = q->c[3];
-            a.s[0] = q->s[0];
-            a.s[1] = q->s[1];
-            a.s[2] = q->s[2];
-            a.s[3] = q->s[3];
-            a.s[4] = q->s[4];
-            a.s[5] = rb;
-            a.s[6] = rb;
-            a.s[7] = q->s[7];
-            b.c[0] = m1;
-            b.c[1] = q->c[1];
-            b.c[2] = q->c[2];
-            b.c[3] = m2;
-            b.s[0] = q->s[0];
-            b.s[1] = q->s[1];
-            b.s[2] = q->s[2];
-            b.s[3] = q->s[3];
-            b.s[4] = rb;
-            b.s[5] = q->s[5];
-            b.s[6] = q->s[6];
-            b.s[7] = rb;
-            return func_01ffa034(&b, rects, n, func_01ffa034(&a, rects, n, out));
-        }
-        if (q->s[0] < rl) {
-            s32 part = rl - q->s[0];
-            s32 total = q->s[3] - q->s[0];
-            u16 m1 = func_01ff9808(q->c[0], q->c[3], total, part);
-            u16 m2 = func_01ff9808(q->c[1], q->c[2], total, part);
-            a.c[0] = q->c[0];
-            a.c[1] = q->c[1];
-            a.c[2] = m2;
-            a.c[3] = m1;
-            a.s[0] = q->s[0];
-            a.s[1] = q->s[1];
-            a.s[2] = rl;
-            a.s[3] = rl;
-            a.s[4] = q->s[4];
-            a.s[5] = q->s[5];
-            a.s[6] = q->s[6];
-            a.s[7] = q->s[7];
-            b.c[0] = m1;
-            b.c[1] = m2;
-            b.c[2] = q->c[2];
-            b.c[3] = q->c[3];
-            b.s[0] = rl;
-            b.s[1] = rl;
-            b.s[2] = q->s[2];
-            b.s[3] = q->s[3];
-            b.s[4] = q->s[4];
-            b.s[5] = q->s[5];
-            b.s[6] = q->s[6];
-            b.s[7] = q->s[7];
-            return func_01ffa034(&b, rects, n, func_01ffa034(&a, rects, n, out));
-        }
-        if (q->s[2] > rr) {
-            s32 part = rr - q->s[0];
-            s32 total = q->s[3] - q->s[0];
-            u16 m1 = func_01ff9808(q->c[0], q->c[3], total, part);
-            u16 m2 = func_01ff9808(q->c[1], q->c[2], total, part);
-            a.c[0] = q->c[0];
-            a.c[1] = q->c[1];
-            a.c[2] = m2;
-            a.c[3] = m1;
-            a.s[0] = q->s[0];
-            a.s[1] = q->s[1];
-            a.s[2] = rr;
-            a.s[3] = rr;
-            a.s[4] = q->s[4];
-            a.s[5] = q->s[5];
-            a.s[6] = q->s[6];
-            a.s[7] = q->s[7];
-            b.c[0] = m1;
-            b.c[1] = m2;
-            b.c[2] = q->c[2];
-            b.c[3] = q->c[3];
-            b.s[0] = rr;
-            b.s[1] = rr;
-            b.s[2] = q->s[2];
-            b.s[3] = q->s[3];
-            b.s[4] = q->s[4];
-            b.s[5] = q->s[5];
-            b.s[6] = q->s[6];
-            b.s[7] = q->s[7];
-            return func_01ffa034(&b, rects, n, func_01ffa034(&a, rects, n, out));
-        }
+b2:
+    rx0 = rects[i].x0;
+    if (q->x2 <= rx0) goto next;
+    rx1 = rects[i].x1;
+    if (q->x0 >= rx1) goto next;
+    ry0 = rects[i].y0;
+    if (q->y2 <= ry0) goto next;
+    ry1 = rects[i].y1;
+    if (q->y0 >= ry1) goto next;
+    if (q->y0 < ry0) {
+    t = ry0 - q->y0;
+    den = q->y1 - q->y0;
+    c1n = func_01ff9808(q->c0, q->c1, den, t);
+    c2n = func_01ff9808(q->c3, q->c2, den, t);
+    p1.c0 = q->c0;
+    p1.c1 = c1n;
+    p1.c2 = c2n;
+    p1.c3 = q->c3;
+    p1.x0 = q->x0;
+    p1.y0 = q->y0;
+    p1.x1 = q->x1;
+    p1.y1 = ry0;
+    p1.x2 = q->x2;
+    p1.y2 = ry0;
+    p1.x3 = q->x3;
+    p1.y3 = q->y3;
+    p2.c0 = c1n;
+    p2.c1 = q->c1;
+    p2.c2 = q->c2;
+    p2.c3 = c2n;
+    p2.x0 = q->x0;
+    p2.y0 = ry0;
+    p2.x1 = q->x1;
+    p2.y1 = q->y1;
+    p2.x2 = q->x2;
+    p2.y2 = q->y2;
+    p2.x3 = q->x3;
+    p2.y3 = ry0;
+    o = func_01ffa034(&p1, rects, n, o);
+    return func_01ffa034(&p2, rects, n, o);
     }
-nx:
+    if (q->y2 > ry1) {
+    t = ry1 - q->y0;
+    den = q->y1 - q->y0;
+    c1n = func_01ff9808(q->c0, q->c1, den, t);
+    c2n = func_01ff9808(q->c3, q->c2, den, t);
+    p1.c0 = q->c0;
+    p1.c1 = c1n;
+    p1.c2 = c2n;
+    p1.c3 = q->c3;
+    p1.x0 = q->x0;
+    p1.y0 = q->y0;
+    p1.x1 = q->x1;
+    p1.y1 = ry1;
+    p1.x2 = q->x2;
+    p1.y2 = ry1;
+    p1.x3 = q->x3;
+    p1.y3 = q->y3;
+    p2.c0 = c1n;
+    p2.c1 = q->c1;
+    p2.c2 = q->c2;
+    p2.c3 = c2n;
+    p2.x0 = q->x0;
+    p2.y0 = ry1;
+    p2.x1 = q->x1;
+    p2.y1 = q->y1;
+    p2.x2 = q->x2;
+    p2.y2 = q->y2;
+    p2.x3 = q->x3;
+    p2.y3 = ry1;
+    o = func_01ffa034(&p1, rects, n, o);
+    return func_01ffa034(&p2, rects, n, o);
+    }
+    if (q->x0 < rx0) {
+    t = rx0 - q->x0;
+    den = q->x3 - q->x0;
+    c3n = func_01ff9808(q->c0, q->c3, den, t);
+    c2n = func_01ff9808(q->c1, q->c2, den, t);
+    p1.c0 = q->c0;
+    p1.c1 = q->c1;
+    p1.c2 = c2n;
+    p1.c3 = c3n;
+    p1.x0 = q->x0;
+    p1.y0 = q->y0;
+    p1.x1 = q->x1;
+    p1.y1 = q->y1;
+    p1.x2 = rx0;
+    p1.y2 = q->y2;
+    p1.x3 = rx0;
+    p1.y3 = q->y3;
+    p2.c0 = c3n;
+    p2.c1 = c2n;
+    p2.c2 = q->c2;
+    p2.c3 = q->c3;
+    p2.x0 = rx0;
+    p2.y0 = q->y0;
+    p2.x1 = rx0;
+    p2.y1 = q->y1;
+    p2.x2 = q->x2;
+    p2.y2 = q->y2;
+    p2.x3 = q->x3;
+    p2.y3 = q->y3;
+    o = func_01ffa034(&p1, rects, n, o);
+    return func_01ffa034(&p2, rects, n, o);
+    }
+    if (q->x2 > rx1) {
+    t = rx1 - q->x0;
+    den = q->x3 - q->x0;
+    c3n = func_01ff9808(q->c0, q->c3, den, t);
+    c2n = func_01ff9808(q->c1, q->c2, den, t);
+    p1.c0 = q->c0;
+    p1.c1 = q->c1;
+    p1.c2 = c2n;
+    p1.c3 = c3n;
+    p1.x0 = q->x0;
+    p1.y0 = q->y0;
+    p1.x1 = q->x1;
+    p1.y1 = q->y1;
+    p1.x2 = rx1;
+    p1.y2 = q->y2;
+    p1.x3 = rx1;
+    p1.y3 = q->y3;
+    p2.c0 = c3n;
+    p2.c1 = c2n;
+    p2.c2 = q->c2;
+    p2.c3 = q->c3;
+    p2.x0 = rx1;
+    p2.y0 = q->y0;
+    p2.x1 = rx1;
+    p2.y1 = q->y1;
+    p2.x2 = q->x2;
+    p2.y2 = q->y2;
+    p2.x3 = q->x3;
+    p2.y3 = q->y3;
+    o = func_01ffa034(&p1, rects, n, o);
+    return func_01ffa034(&p2, rects, n, o);
+    }
+next:
     i++;
 c2:
-    if (i < n) goto l2;
-    func_02009650(q, out, 0x38);
-    return out + 1;
+    if (i < n) goto b2;
+    func_02009650(q, o, 0x38);
+    return o + 1;
 }

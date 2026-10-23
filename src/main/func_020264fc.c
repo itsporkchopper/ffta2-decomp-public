@@ -1,5 +1,5 @@
 #include "types.h"
-#pragma opt_loop_invariants off
+#pragma opt_propagation off
 #pragma opt_strength_reduction off
 
 typedef struct { s32 x, y, z; } V3;
@@ -68,14 +68,13 @@ extern s32 _s32_div_f(s32, s32);
 
 void func_020264fc(void)
 {
-    u32 *list;
-    u8 *base;
-    u8 *q;
-    u32 i;
-    u8 k;
     u8 n;
-    u32 sp8;
     u8 oi;
+    u32 *list;
+    u32 sp8;
+    u32 i;
+    u8 *base;
+    u32 k;
     u32 cnt;
 
     func_02036c8c(2);
@@ -177,19 +176,21 @@ void func_020264fc(void)
             i = 0;
             goto dc;
         db:
-            if (data_02128588[i].v != 0) {
-                func_02030454(data_02128588[i].v);
-                data_02128588[i].v = 0;
+            {
+                if (data_02128588[i].v != 0) {
+                    func_02030454(data_02128588[i].v);
+                    data_02128588[i].v = 0;
+                }
+                if (data_0212858c[i].v != 0) {
+                    func_02030454(data_0212858c[i].v);
+                    data_0212858c[i].v = 0;
+                }
+                if (data_02128590[i].h != 0) {
+                    func_02030454(data_02128590[i].h);
+                    data_02128590[i].h = 0;
+                }
+                func_02009594(&data_02128584[i], 0, 0x14);
             }
-            if (data_0212858c[i].v != 0) {
-                func_02030454(data_0212858c[i].v);
-                data_0212858c[i].v = 0;
-            }
-            if (data_02128590[i].h != 0) {
-                func_02030454(data_02128590[i].h);
-                data_02128590[i].h = 0;
-            }
-            func_02009594(&data_02128584[i], 0, 0x14);
             i++;
         dc:
             if (i < 0x12) goto db;
@@ -202,10 +203,14 @@ void func_020264fc(void)
         eb:
             {
                 s32 dt = data_0211bf80;
-                s32 a = data_02128348[oi].v = data_02128344[oi].v * dt + data_02128348[oi].v;
-                s32 b = data_02128350[oi].v = data_0212834c[oi].v * dt + data_02128350[oi].v;
-                s32 c = data_02128358[oi].v = data_02128354[oi].v * dt + data_02128358[oi].v;
-                s32 d = data_02128360[oi].v = data_0212835c[oi].v * dt + data_02128360[oi].v;
+                s32 a = dt * data_02128344[oi].v + data_02128348[oi].v;
+                s32 b = dt * data_0212834c[oi].v + data_02128350[oi].v;
+                s32 c = dt * data_02128354[oi].v + data_02128358[oi].v;
+                s32 d = dt * data_0212835c[oi].v + data_02128360[oi].v;
+                data_02128348[oi].v = a;
+                data_02128350[oi].v = b;
+                data_02128358[oi].v = c;
+                data_02128360[oi].v = d;
                 func_0205e984(list, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
                 func_0205e974(list, (d >> 12) & 0xff);
             }
@@ -220,21 +225,19 @@ void func_020264fc(void)
                 fb:
                     {
                         u16 col = data_02128590[oi].h[k];
-                        s32 r = col & 0x1f;
-                        s32 g = (col & 0x3e0) >> 5;
-                        s32 bl = (col & 0x7c00) >> 10;
-                        V3 *p588 = data_02128588[oi].v;
-                        V3 *p58c = data_0212858c[oi].v;
-                        p588[k].x = _s32_div_f(p58c[k].x - (r << 12), data_02128340.h0);
-                        p588[k].y = _s32_div_f(p58c[k].y - (g << 12), data_02128340.h0);
-                        p588[k].z = _s32_div_f(p58c[k].z - (bl << 12), data_02128340.h0);
-                        k++;
-                        p58c[k - 1].x = r << 12;
-                        p58c[k - 1].y = g << 12;
-                        p58c[k - 1].z = bl << 12;
+                        u8 r = col & 0x1f;
+                        u8 g = (col & 0x3e0) >> 5;
+                        u8 bl = (col & 0x7c00) >> 10;
+                        data_02128588[oi].v[k].x = (data_0212858c[oi].v[k].x - (r << 12)) / data_02128340.h0;
+                        data_02128588[oi].v[k].y = (data_0212858c[oi].v[k].y - (g << 12)) / data_02128340.h0;
+                        data_02128588[oi].v[k].z = (data_0212858c[oi].v[k].z - (bl << 12)) / data_02128340.h0;
+                        data_0212858c[oi].v[k].x = r << 12;
+                        data_0212858c[oi].v[k].y = g << 12;
+                        data_0212858c[oi].v[k].z = bl << 12;
                     }
+                    k++;
                 fc:
-                    if (k < (data_02128584[oi].n >> 1)) goto fb;
+                    if (k < (((volatile u32 *)&data_02128584[oi].n)[0] >> 1)) goto fb;
                     data_02128594[oi].b = 2;
                 } else if (data_02128594[oi].b == 2) {
                     s32 dt = data_0211bf80;
@@ -242,17 +245,15 @@ void func_020264fc(void)
                     goto gc;
                 gb:
                     {
-                        V3 *p588 = data_02128588[oi].v;
-                        V3 *p58c = data_0212858c[oi].v;
-                        s32 x = dt * p588[k].x + p58c[k].x;
-                        s32 y = dt * p588[k].y + p58c[k].y;
-                        s32 z = dt * p588[k].z + p58c[k].z;
-                        p58c[k].x = x;
-                        p58c[k].y = y;
-                        p58c[k].z = z;
+                        s32 x = dt * data_02128588[oi].v[k].x + data_0212858c[oi].v[k].x;
+                        s32 y = dt * data_02128588[oi].v[k].y + data_0212858c[oi].v[k].y;
+                        s32 z = dt * data_02128588[oi].v[k].z + data_0212858c[oi].v[k].z;
+                        data_0212858c[oi].v[k].x = x;
+                        data_0212858c[oi].v[k].y = y;
+                        data_0212858c[oi].v[k].z = z;
                         data_02128590[oi].h[k] = (u16)((x >> 12 & 0x1f) | ((y >> 12 & 0x1f) << 5) | ((z >> 12 & 0x1f) << 10));
-                        k++;
                     }
+                    k++;
                 gc:
                     cnt = data_02128584[oi].n;
                     if (k < (cnt >> 1)) goto gb;
@@ -265,20 +266,37 @@ void func_020264fc(void)
             if (list != 0) goto eb;
             {
                 s32 dt = data_0211bf80;
-                s32 a = data_02128340.w[1] = data_02128340.w[0] * dt + data_02128340.w[1];
-                s32 b = data_02128340.w[9] = data_02128340.w[8] * dt + data_02128340.w[9];
-                s32 c = data_02128340.w[17] = data_02128340.w[16] * dt + data_02128340.w[17];
+                s32 a = data_02128340.w[0] * dt + data_02128340.w[1];
+                s32 b = data_02128340.w[8] * dt + data_02128340.w[9];
+                s32 c = data_02128340.w[16] * dt + data_02128340.w[17];
+                data_02128340.w[1] = a;
+                data_02128340.w[9] = b;
+                data_02128340.w[17] = c;
                 func_0208fdc4(0, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
-                a = data_02128340.w[3] = data_02128340.w[2] * dt + data_02128340.w[3];
-                b = data_02128340.w[11] = data_02128340.w[10] * dt + data_02128340.w[11];
-                c = data_02128340.w[19] = data_02128340.w[18] * dt + data_02128340.w[19];
+            }
+            {
+                s32 dt = data_0211bf80;
+                s32 a = data_02128340.w[2] * dt + data_02128340.w[3];
+                s32 b = data_02128340.w[10] * dt + data_02128340.w[11];
+                s32 c = data_02128340.w[18] * dt + data_02128340.w[19];
+                data_02128340.w[3] = a;
+                data_02128340.w[11] = b;
+                data_02128340.w[19] = c;
                 func_0208fdc4(2, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
-                a = data_02128340.w[5] = data_02128340.w[4] * dt + data_02128340.w[5];
-                b = data_02128340.w[13] = data_02128340.w[12] * dt + data_02128340.w[13];
-                c = data_02128340.w[21] = data_02128340.w[20] * dt + data_02128340.w[21];
+            }
+            {
+                s32 dt = data_0211bf80;
+                s32 a = data_02128340.w[4] * dt + data_02128340.w[5];
+                s32 b = data_02128340.w[12] * dt + data_02128340.w[13];
+                s32 c = data_02128340.w[20] * dt + data_02128340.w[21];
+                s32 d;
+                data_02128340.w[5] = a;
+                data_02128340.w[13] = b;
+                data_02128340.w[21] = c;
+                d = data_02128340.w[28] * dt + data_02128340.w[29];
+                data_02128340.w[29] = d;
                 func_0208fdc4(1, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
-                a = data_02128340.w[29] = data_02128340.w[28] * dt + data_02128340.w[29];
-                func_0208ffa4(1, (a >> 12) & 0xff);
+                func_0208ffa4(1, (d >> 12) & 0xff);
             }
         }
     }

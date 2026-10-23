@@ -14,7 +14,7 @@ extern s32 func_0208f200(void);
 extern void func_02092234(s16 *, s16 *, s16 *, u32, u32);
 extern void func_02091fe4(s16 *, s16 *, s16 *, s32, s32, s32);
 extern s32 func_0208fb5c(V3 *);
-extern double func_02017ff8(s32);
+extern double _dflt(s32);
 extern s32 func_02017f20(double);
 
 s32 func_02022fac(u8 key, u32 a, u32 b, s32 c, s8 d, s8 e)
@@ -38,7 +38,7 @@ s32 func_02022fac(u8 key, u32 a, u32 b, s32 c, s8 d, s8 e)
         n->fc = (ox << 12) / 100;
         n->f10 = (-oy << 12) / 100;
         oz = oz + func_0208fb5c(&t);
-        n->f14 = func_02017f20(128.0 * (0.2 * func_02017ff8(oz)));
+        n->f14 = func_02017f20(128.0 * (0.2 * _dflt(oz)));
     }
     return 1;
 }

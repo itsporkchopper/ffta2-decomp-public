@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_common_subs off
 
 typedef struct { s32 x, y, z, w; } V4;
 typedef struct { s32 x, y, z; } P3;

@@ -92,9 +92,9 @@ b2:
             s.fc = n->f10;
             s.f12 = n->f124;
             i = 0;
-            e = n->e;
             goto c3;
 b3:
+            e = n->e;
             ep = &e[i];
             if (ep->f6 != 0) {
                 s.f0 = ep->w0;

@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 typedef struct {
     u8 pad0[0x200]; s16 pos; u8 pad1[0x12]; s16 save;
     u8 pad2[0xb4]; s32 *f2cc;
@@ -31,7 +33,7 @@ void func_0203a838(S *o, const char *fmt, char **ap) {
     k = 0;
     goto cond;
 body:
-    o->f2cc[o->pos + n - 1 - k] = buf[k];
+    {s32 j = o->pos + n - k; j -= 1; o->f2cc[j] = buf[k];}
     k++;
 cond:
     if (k < n) goto body;

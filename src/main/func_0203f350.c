@@ -20,8 +20,9 @@ s32 func_0203f350(S *a, s32 b, u8 c)
     goto cond;
 body:
     if (a->tab[ci][i] != -1) {
-        E *e = &a->e[i];
+        E *e;
         empty = 0;
+        e = &a->e[i];
         if (c == a->f142 && e->f30 == b) {
             goto next;
         }

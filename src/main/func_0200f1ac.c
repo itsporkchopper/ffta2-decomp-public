@@ -1,5 +1,3 @@
 #include "types.h"
-extern vu32 data_02120a78;
-void func_0200f1ac(void) {
-    while (data_02120a78 == 1) {}
-}
+extern u32 data_02120a78;
+void func_0200f1ac(void) { volatile u32 *p = (volatile u32 *)&data_02120a78; while (*p == 1) {} }

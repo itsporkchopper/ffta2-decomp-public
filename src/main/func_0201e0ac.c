@@ -1,7 +1,6 @@
-#pragma opt_strength_reduction off
-#pragma opt_loop_invariants off
-#pragma opt_common_subs off
 #include "types.h"
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 
 extern s32 data_02125fd0;
 extern u32 data_02125fd4;
@@ -21,23 +20,19 @@ extern void func_02007034(void *t, void *fn, u32 arg, void *stk, u32 size, u32 p
 
 void func_0201e0ac(u32 a)
 {
-    u8 *b44 = data_02125a44;
-    u8 *b3c = data_02125a3c;
-    u8 *b40 = data_02125a40;
     s32 j;
-    s32 i = 0;
-    u32 off;
+    s32 i;
     data_02125fd0 = 0;
     data_02125fd4 = 0;
+    i = 0;
     goto ocond;
 obody:
-    off = i * 0x208;
-    *(u32 *)(b3c + off) = 0;
-    *(u32 *)(b40 + off) = 0;
+    *(volatile u32 *)(data_02125a3c + i * 0x208) = 0;
+    *(volatile u32 *)(data_02125a40 + i * 0x208) = 0;
     j = 0;
     goto icond;
 ibody:
-    *(u32 *)(b44 + off + j * 16) = 0;
+    *(u32 *)(data_02125a44 + i * 0x208 + j * 16) = 0;
     j++;
 icond:
     if (j < 0x20) goto ibody;

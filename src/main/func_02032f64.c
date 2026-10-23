@@ -77,6 +77,9 @@ extern GG data_02128b8c;
 #define F(T, off) (*(T *)((u8 *)o + (off)))
 
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
+#pragma opt_lifetimes off
+
 void func_02032f64(u8 *o)
 {
     T t;
@@ -104,8 +107,11 @@ void func_02032f64(u8 *o)
     t.b3_1 = q->f4d3_1;
     j = 0;
     t.cnt = 0;
-    for (i = 0; i < 4; i++) {
-        if (q->e[i].type == 0) continue;
+    i = 0;
+    goto cond;
+body:
+    {
+        if (q->e[i].type == 0) goto next;
         t.a_f8[j] = q->e[i].type;
         t.a_16c[j] = q->e[i].h3;
         t.a_170[j] = q->e[i].f8f;
@@ -115,22 +121,26 @@ void func_02032f64(u8 *o)
             u16 k;
             if (q->f4d0_4) p = q->slot[F(s32, 0x250)];
             else p = q->e[i].f98;
-            if (p == 0) continue;
+            if (p == 0) goto next;
             k = p->h1c;
-            if (k == 0) continue;
+            if (k == 0) goto next;
             if (k == 1) {
-                if (*p->f184 == 0) continue;
+                if (*p->f184 == 0) goto next;
                 t.a_f8[j] = 2;
+            } else {
+                s32 x;
+                for (x = 0; x < k; x++) {
+                }
             }
             break;
         }
         case 2:
         case 4:
-            if (func_ov000_01fffb84(q->e[i].f0, &t.f68[j], 0, F(s32, 0x28)) == 0) continue;
+            if (func_ov000_01fffb84(q->e[i].f0, &t.f68[j], 0, F(s32, 0x28)) == 0) goto next;
             break;
         case 3: {
             u8 *r = func_ov000_01fffb84(q->e[i].f0, &t.f68[j], &t.a_110[j], F(s32, 0x28));
-            if (r == 0) continue;
+            if (r == 0) goto next;
             t.a_16c[j] |= 2;
             t.a_178[j] = *(P2 *)(r + 0x64);
             break;
@@ -153,6 +163,10 @@ void func_02032f64(u8 *o)
         t.cnt++;
         j++;
     }
+next:
+    i++;
+cond:
+    if (i < 4) goto body;
     if (t.cnt == 0) return;
     if (q->f4d0_4 == 0) {
         F(s32, 0x250) = 0;

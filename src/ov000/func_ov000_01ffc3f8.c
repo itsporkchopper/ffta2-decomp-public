@@ -81,7 +81,7 @@ extern u32 func_ov000_01ffcf68(void);
 extern void func_02000d70(u32, void *);
 extern void func_0208fac0(s16 *, s16 *);
 extern u32 func_020f97d8(void);
-extern double func_02017ff8(s32);
+extern double _dflt(s32);
 extern void func_02004be4(void *);
 extern u32 func_020050fc(void *, void *);
 extern u32 func_02004f78(void *);
@@ -114,7 +114,7 @@ void func_ov000_01ffc3f8(Src *p, u32 a1, s32 *pos, u16 *a2, u16 a3, s32 *a4, u32
     r4->f48 = pos[1];
     if (func_020f97d8() != 0) {
         v = pos[2];
-        if (func_02017ff8(v) != 81920.0) goto add;
+        if (_dflt(v) != 81920.0) goto add;
     }
     r4->f4c = pos[2];
     goto done;

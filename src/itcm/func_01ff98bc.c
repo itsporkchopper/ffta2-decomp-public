@@ -9,6 +9,7 @@ extern Q *func_01ff98bc(Q *q, R *rects, s32 n, Q *out);
 
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
 Q *func_01ff98bc(Q *q, R *rects, s32 n, Q *o)
 {
     s32 den;
@@ -58,13 +59,12 @@ b2:
     den = q->y1 - q->y0;
     c1n = func_01ff9808(q->c0, q->c1, den, t);
     c2n = func_01ff9808(q->c3, q->c2, den, t);
-    p1.c1 = c1n;
     p1.c0 = q->c0;
+    p1.c1 = c1n;
     p1.c2 = c2n;
     p1.c3 = q->c3;
     wn = q->w4 + t * (q->w5 - q->w4) / den;
     p1.w0 = q->w0;
-    p2.x2 = q->x2;
     p1.w4 = q->w4;
     p1.w1 = q->w1;
     p1.w5 = wn;
@@ -75,30 +75,31 @@ b2:
     p1.x0 = q->x0;
     p1.y0 = q->y0;
     p1.x1 = q->x1;
+    p1.y1 = ry0;
     p1.x2 = q->x2;
+    p1.y2 = ry0;
     p1.x3 = q->x3;
     p1.y3 = q->y3;
     p2.c0 = c1n;
     p2.c1 = q->c1;
     p2.c2 = q->c2;
-    p1.y2 = ry0;
+    p2.c3 = c2n;
     p2.w0 = q->w0;
     p2.w4 = wn;
     p2.w1 = q->w1;
     p2.w5 = q->w5;
     p2.w2 = q->w2;
     p2.w6 = q->w6;
-    p2.y3 = ry0;
     p2.w3 = q->w3;
-    p2.c3 = c2n;
     p2.w7 = wn;
     p2.x0 = q->x0;
+    p2.y3 = ry0;
     p2.y0 = ry0;
     p2.x1 = q->x1;
     p2.y1 = q->y1;
+    p2.x2 = q->x2;
     p2.y2 = q->y2;
     p2.x3 = q->x3;
-    p1.y1 = ry0;
     o = func_01ff98bc(&p1, rects, n, o);
     return func_01ff98bc(&p2, rects, n, o);
     }
@@ -107,13 +108,12 @@ b2:
     den = q->y1 - q->y0;
     c1n = func_01ff9808(q->c0, q->c1, den, t);
     c2n = func_01ff9808(q->c3, q->c2, den, t);
-    p1.c1 = c1n;
     p1.c0 = q->c0;
+    p1.c1 = c1n;
     p1.c2 = c2n;
     p1.c3 = q->c3;
     wn = q->w4 + t * (q->w5 - q->w4) / den;
     p1.w0 = q->w0;
-    p2.x2 = q->x2;
     p1.w4 = q->w4;
     p1.w1 = q->w1;
     p1.w5 = wn;
@@ -124,30 +124,31 @@ b2:
     p1.x0 = q->x0;
     p1.y0 = q->y0;
     p1.x1 = q->x1;
+    p1.y1 = ry1;
     p1.x2 = q->x2;
+    p1.y2 = ry1;
     p1.x3 = q->x3;
     p1.y3 = q->y3;
     p2.c0 = c1n;
     p2.c1 = q->c1;
     p2.c2 = q->c2;
-    p1.y2 = ry1;
+    p2.c3 = c2n;
     p2.w0 = q->w0;
     p2.w4 = wn;
     p2.w1 = q->w1;
     p2.w5 = q->w5;
     p2.w2 = q->w2;
     p2.w6 = q->w6;
-    p2.y3 = ry1;
     p2.w3 = q->w3;
-    p2.c3 = c2n;
     p2.w7 = wn;
     p2.x0 = q->x0;
+    p2.x3 = q->x3;
     p2.y0 = ry1;
     p2.x1 = q->x1;
     p2.y1 = q->y1;
+    p2.x2 = q->x2;
     p2.y2 = q->y2;
-    p2.x3 = q->x3;
-    p1.y1 = ry1;
+    p2.y3 = ry1;
     o = func_01ff98bc(&p1, rects, n, o);
     return func_01ff98bc(&p2, rects, n, o);
     }
@@ -165,7 +166,6 @@ b2:
     p1.w4 = q->w4;
     p1.w1 = q->w1;
     p1.w5 = q->w5;
-    p1.x2 = rx0;
     p1.w2 = wn;
     p1.w6 = q->w6;
     p1.w3 = wn;
@@ -174,12 +174,12 @@ b2:
     p1.y0 = q->y0;
     p1.x1 = q->x1;
     p1.y1 = q->y1;
+    p1.x2 = rx0;
     p1.y2 = q->y2;
     p1.x3 = rx0;
     p1.y3 = q->y3;
     p2.c0 = c3n;
     p2.c1 = c2n;
-    p2.y3 = q->y3;
     p2.c2 = q->c2;
     p2.c3 = q->c3;
     p2.w0 = wn;
@@ -192,6 +192,7 @@ b2:
     p2.w7 = q->w7;
     p2.x0 = rx0;
     p2.y0 = q->y0;
+    p2.y3 = q->y3;
     p2.x1 = rx0;
     p2.y1 = q->y1;
     p2.x2 = q->x2;
@@ -204,7 +205,7 @@ b2:
     t = rx1 - q->x0;
     den = q->x3 - q->x0;
     c3n = func_01ff9808(q->c0, q->c3, den, t);
-    c2n = func_01ff9808(q->c1, q->c2, den, t);
+    c2n = func_01ff9808(q->c1, q->c1, den, t);
     p1.c0 = q->c0;
     p1.c1 = q->c1;
     p1.c2 = c2n;
@@ -214,7 +215,6 @@ b2:
     p1.w4 = q->w4;
     p1.w1 = q->w1;
     p1.w5 = q->w5;
-    p1.x2 = rx1;
     p1.w2 = wn;
     p1.w6 = q->w6;
     p1.w3 = wn;
@@ -223,12 +223,12 @@ b2:
     p1.y0 = q->y0;
     p1.x1 = q->x1;
     p1.y1 = q->y1;
+    p1.x2 = rx1;
     p1.y2 = q->y2;
     p1.x3 = rx1;
     p1.y3 = q->y3;
     p2.c0 = c3n;
     p2.c1 = c2n;
-    p2.y3 = q->y3;
     p2.c2 = q->c2;
     p2.c3 = q->c3;
     p2.w0 = wn;
@@ -246,6 +246,7 @@ b2:
     p2.x2 = q->x2;
     p2.y2 = q->y2;
     p2.x3 = q->x3;
+    p2.y3 = q->y3;
     o = func_01ff98bc(&p1, rects, n, o);
     return func_01ff98bc(&p2, rects, n, o);
     }

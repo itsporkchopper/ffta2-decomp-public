@@ -25,8 +25,7 @@ u32 func_020262f8(u32 a, u32 b)
 body:
     e = &data_02128030[i];
     if (e->b6 == a) {
-        e->b7 = b;
-        t = (u8)b;
+        t = e->b7 = b;
         if (func_02025b48(0, e->w0, t) == 0) {
             return 0;
         }

@@ -5,8 +5,8 @@ typedef struct { u8 pad[4]; s32 f4; s32 f8; } B;
 extern u8 data_0211c128[];
 extern s32 func_0201fa04(void);
 extern s32 func_0201fe38(void *p);
-extern s32 func_0201fea0(void);
-extern A *func_020427d8(void);
+extern s32 func_0201fea0(s32 h);
+extern A *func_020427d8(s32 n);
 extern void func_0201ff60(s32 a, A *b, s32 c);
 extern s32 func_02020000(s32 a);
 extern void func_0201ffe8(s32 a);
@@ -27,15 +27,16 @@ void func_02047dd8(B **out, W *w)
     s32 r7;
     B *r4;
     A *r5;
+    s32 sz;
 w1:
     if (func_0201fa04() <= 0) {
         w->fn(1);
         goto w1;
     }
     r6 = func_0201fe38(data_0211c128);
-    r4 = (B *)func_0201fea0();
-    r5 = func_020427d8();
-    func_0201ff60(r6, r5, (s32)r4);
+    sz = func_0201fea0(r6);
+    r5 = func_020427d8(sz);
+    func_0201ff60(r6, r5, sz);
 w2:
     if (func_02020000(r6) == 0) {
         w->fn(1);

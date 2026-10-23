@@ -27,7 +27,7 @@ extern s32 func_02029d7c(s32 a);
 extern s32 func_02029dd8(s32 a);
 extern s32 func_02086670(s32 a);
 extern s32 func_020672ec(void);
-extern double func_02017ff8(s32 a);
+extern double _dflt(s32 a);
 extern s32 func_02017f20(double d);
 extern u8 *func_0205d828(u8 *a, s32 b);
 extern s32 func_0206deac(s32 a);
@@ -61,7 +61,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
             func_0208a5f0(&sx, &sy, &sz, 7, 7);
             loc.x += (sx << 12) / 100;
             loc.y -= (sy << 12) / 100;
-            loc.z = func_02017f20(func_02017ff8(loc.z) + 128.0 * (0.2 * func_02017ff8(sz)));
+            loc.z = func_02017f20(_dflt(loc.z) + 128.0 * (0.2 * _dflt(sz)));
         }
         func_02001ec0(out);
         FIN;
@@ -105,7 +105,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
             func_0208a5f0(&vx, &vy, &vz, p, q);
             loc.x += (vx << 12) / 100;
             loc.y -= (vy << 12) / 100;
-            loc.z = func_02017f20(func_02017ff8(loc.z) + 0.2 * func_02017ff8(vz));
+            loc.z = func_02017f20(_dflt(loc.z) + 0.2 * _dflt(vz));
         }
         *out = *m;
         ADD;
@@ -118,7 +118,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
             func_0208a5f0(&vx, &vy, &vz, p, q);
             loc.x += (vx << 12) / 100;
             loc.y -= (vy << 12) / 100;
-            loc.z = func_02017f20(func_02017ff8(loc.z) + 0.2 * func_02017ff8(vz));
+            loc.z = func_02017f20(_dflt(loc.z) + 0.2 * _dflt(vz));
         }
         *out = *m;
         ADD;
@@ -184,7 +184,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
             }
             loc.x += (vv[0] << 12) / 100;
             loc.y -= (vv[1] << 12) / 100;
-            loc.z = func_02017f20(func_02017ff8(loc.z) + 128.0 * (0.2 * func_02017ff8(vv[2])));
+            loc.z = func_02017f20(_dflt(loc.z) + 128.0 * (0.2 * _dflt(vv[2])));
         }
         *out = *m;
         if (a->type == 1) {
@@ -266,7 +266,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
         sz = maxz;
         loc.x += (sx << 12) / 100;
         loc.y += ((-sy) << 12) / 100;
-        loc.z += func_02017f20(0.2 * func_02017ff8(maxz << 7));
+        loc.z += func_02017f20(0.2 * _dflt(maxz << 7));
         *out = *m;
         ADD;
     }

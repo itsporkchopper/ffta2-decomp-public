@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #include "types.h"
 
 typedef struct H {
@@ -58,5 +59,5 @@ BOOL func_020250f4(u32 h, s32 k)
     if (n->w8 == 0) {
         return 0;
     }
-    return func_02027b58(n->w8, k) != 0;
+    { s32 fl; fl = func_02027b58(n->w8, k) == 0 ? 0 : (fl = 0, 1); return fl; }
 }

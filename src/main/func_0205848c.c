@@ -29,8 +29,11 @@ void func_0205848c(W *w, void *o, u32 msg, u32 a3)
     N *n;
     const u16 *tab = data_02119c70;
     if (msg != 0x91) return;
-    i = z = 0;
-    t = (u16)a3;
+    t = a3;
+    t <<= 16;
+    t >>= 16;
+    i = 0;
+    z = i;
     goto cond;
 body:
     n = func_02041624(w->f5b4[i], func_020582bc(t, i) | (tab[i] << 16));

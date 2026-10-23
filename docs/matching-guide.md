@@ -1163,3 +1163,13 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   a different variable (separate register webs); write a global inline
   (`data_X + off`) instead of through a local copy. `switch (nv & 0xff)`
   closed a 4-byte size gap.
+- Batch 401: the open loop-init `mov rI,#0` order matched twice by
+  splitting a u16 truncation into separate shift statements (`t = a3; t <<=
+  16; t >>= 16; i = 0; z = i;` or `t = v << 16; i = 0; t >>= 16;`). Read
+  the callee's asm for hidden args before permuting: func_02002cc0 is the
+  divider `(a, b)`; func_0201fea0(h) and func_020427d8(size) take the r0
+  left by the previous call. A base/mul swap in a mul-indexed loop: name
+  the offset (`o = j * 0x44;`) and let a hill climb place `j++` before the
+  compare. A dead `t = 0; goto out;` after a goto loop gives `blt body; b
+  out`. func_0200f1ac (leaf wait loop holding the pool address in ip) may
+  be SDK RTC code.

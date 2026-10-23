@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #include "types.h"
 extern s32 func_02011d18(s32 a);
 extern s32 func_02042924(s16 x, s16 y, void *p);
@@ -11,5 +12,5 @@ BOOL func_02046a84(void *p, s32 x1, s32 y1, s32 x2, u8 y2)
     if (d1 + d2 > 1) return 0;
     a = func_02042924(x1 * 32 + 16, y1 * 32 + 16, p);
     b = func_0209235c(x2 * 32 + 16, yy * 32 + 16);
-    return func_02011d18(b - a) > 0x30 ? 0 : 1;
+    { s32 fl; fl = func_02011d18(b - a) > 0x30 ? 0 : (fl = 0, 1); return fl; }
 }

@@ -13,7 +13,7 @@ typedef struct {
 extern u32 *data_02128b80;
 extern void func_0202fc14(s32 a, void *o);
 extern void func_02031abc(void *o, void *x);
-extern s32 func_02002cc0(s32 a);
+extern s32 func_02002cc0(s32 a, u32 b);
 extern s32 func_ov000_01ffeff4(void *a, s32 b);
 extern s32 func_02002b60(s32 a, s32 b);
 extern void func_ov000_01ffe94c(V4 *a, V4 *b);
@@ -48,7 +48,7 @@ s32 func_020313d0(Q *o, X *x, s32 dt)
     o->f24 = o->f20 >> 12;
     pp = o->p10;
     if (pp->b47 != 0 && pp->h40 != 0) {
-        o->f28 = func_02002cc0(o->f24);
+        o->f28 = func_02002cc0(o->f24, pp->h40);
     } else {
         o->f28 = o->f24;
     }

@@ -20,9 +20,10 @@ typedef struct {
 
 void func_0203e404(u32 a, G *g)
 {
+    s32 o;
     P *p;
-    s32 j;
     u32 z;
+    s32 j;
     p = g->fa4;
     z = 0;
     goto co;
@@ -30,8 +31,9 @@ bo:
     j = z;
     goto ci;
 bi:
-    if (a == *(u32 *)((u8 *)p + 0x3c + j * 0x44)) *(u32 *)((u8 *)p + 0x3c + j * 0x44) = z;
+    o = j * 0x44;
     j++;
+    if (a == *(u32 *)((u8 *)p + 0x3c + o)) *(u32 *)((u8 *)p + 0x3c + o) = z;
 ci:
     if (j < *(s16 *)((u8 *)p + 0x140)) goto bi;
     p = p->next;

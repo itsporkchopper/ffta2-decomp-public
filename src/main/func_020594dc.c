@@ -15,8 +15,9 @@ void func_020594dc(W *w, u32 v)
     s32 i;
     if (w->f5a8 == 0) return;
     func_02063e1c(w->f5a8, (u16)v);
+    t = v << 16;
     i = 0;
-    t = (u16)v;
+    t >>= 16;
     goto cond;
 body:
     if (w->f5b0[i] != 0) {

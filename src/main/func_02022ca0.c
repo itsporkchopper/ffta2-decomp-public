@@ -16,7 +16,7 @@ extern void func_020223c0(u32);
 extern Node *func_02030214(u32, u32);
 extern s32 func_0208f200(void);
 extern void func_0208a5f0(s16 *, s16 *, s16 *, u32, u32);
-extern double func_02017ff8(s32);
+extern double _dflt(s32);
 extern s32 func_02017f20(double);
 extern void func_02085864(Node *, u8 *);
 
@@ -33,7 +33,7 @@ s32 func_02022ca0(u32 a, u32 b, u32 c)
         func_0208a5f0(&x, &y, &z, b, c);
         n->f10 = (x << 12) / 100;
         n->f14 = (-y << 12) / 100;
-        n->f18 = func_02017f20(128.0 * (0.2 * func_02017ff8(z)));
+        n->f18 = func_02017f20(128.0 * (0.2 * _dflt(z)));
     }
     func_02085864(n, data_02127d04);
     return n->fc;

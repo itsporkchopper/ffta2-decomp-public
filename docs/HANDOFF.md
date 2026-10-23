@@ -137,8 +137,8 @@ Integrator notes:
   drafts with `match.py score` and `add` any that score 0.
 - Runtime helpers named so far (tools/renames.txt): `_ll_sdiv`, `_ll_udiv`,
   `_ull_mod`, `_u32_div_f`, `_dadd`, `_dsub`, `_dmul`, `_ddiv`, `_dgr`,
-  `_deq`, `_dls`, `_ffltu`, `_ffixu`, `_dneq`, `_ll_ufrom_d`. Still unnamed:
-  func_02017ff8, func_02017f20.
+  `_deq`, `_dls`, `_ffltu`, `_ffixu`, `_dneq`, `_ll_ufrom_d`, `_dflt`, `_dleq`. Still
+  unnamed: func_02017f20.
 
 ## Known failure patterns
 

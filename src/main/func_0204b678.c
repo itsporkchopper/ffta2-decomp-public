@@ -31,9 +31,9 @@ void func_0204b678(Obj *o, s32 n)
         return;
     }
     i = 0;
-    p = o->e;
     goto cond;
 body:
+    p = o->e;
     if (p[i].cnt != 0 && n != 0) {
         p[i].cnt = (u16)(p[i].cnt + 0xffff);
         if (p[i].cnt == 0) {
