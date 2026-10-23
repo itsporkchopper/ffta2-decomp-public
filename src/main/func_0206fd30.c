@@ -11,8 +11,8 @@ void func_0206fd30(A *a, B *b, M *c)
     BOOL r4 = a->f10 == 0xb;
     func_020c0064(a);
     c->cb(1);
-    func_020c00d4(b);
     for (;;) {
+        func_020c00d4(b);
         func_020c011c(a);
         if (b->f0 != 0) return;
         if (r4) func_020479fc(b->fc, 0);

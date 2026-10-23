@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 typedef struct N {
     struct N *f0;
@@ -15,7 +16,6 @@ u32 func_02076404(N *a, N *b, u32 c)
 {
     u32 v;
     u32 r;
-    N *p;
     if (b->flag) return 0;
     goto cond;
 body:
@@ -30,20 +30,20 @@ cond:
         return b->f14;
     }
     if ((r = func_02083234(c, v)) != 0) {
-        p = b->f0;
+        a = b->f0;
         goto c1;
     l1:
-        if (p->f10 == r) return 0;
-        p = p->f0;
+        if (a->f10 == r) return 0;
+        a = a->f0;
     c1:
-        if (p != 0) goto l1;
-        p = b->f4;
+        if (a != 0) goto l1;
+        a = b->f4;
         goto c2;
     l2:
-        if (p->f10 == r) return 0;
-        p = p->f4;
+        if (a->f10 == r) return 0;
+        a = a->f4;
     c2:
-        if (p != 0) goto l2;
+        if (a != 0) goto l2;
         return r;
     }
     return b->f10;

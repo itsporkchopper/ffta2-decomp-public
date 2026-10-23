@@ -1,0 +1,66 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad0[0x12];
+    u16 pad12a : 3;
+    u16 f12b : 5;
+    u16 pad12c : 8;
+    u8 pad1[0x1c - 0x14];
+    u32 f1c;
+} N;
+typedef struct { u8 pad[0x10]; void *f10; u16 h14; u16 h16; u8 pad2[4]; u8 b1c; } Q;
+typedef struct { u8 pad[0x18]; void *f18; } O;
+
+extern N *func_0207b980(O *o);
+extern N *func_0207b990(O *o, N *n);
+extern Q *func_0207b998(N *n);
+extern Q *func_0207b9a0(N *n, Q *q);
+extern s32 func_0207ba74(Q *q);
+extern u16 func_020474f8(u32 a);
+extern u32 func_020b4e18(void *a, u32 b);
+extern s32 func_020621f8(void *a);
+extern s32 func_020635d0(void *a, u32 b);
+extern s32 func_020bae78(void *a, u32 b);
+extern void func_020b84c0(void *a, u32 b);
+extern Q *func_020427d8(u32 a);
+extern void func_02009594(void *p, u32 v, u32 n);
+extern void *func_020415a0(void *a, void *b);
+
+void func_0207bac4(O *o)
+{
+    N *n;
+    Q *q;
+    u16 r9;
+    Q *r6;
+    n = func_0207b980(o);
+    goto ncond;
+nbody:
+    if (n->f12b == 0) {
+        r9 = func_020474f8((u16)n->f1c);
+        if (r9 != 0) {
+            q = func_0207b998(n);
+            goto qcond;
+qbody:
+            if (func_0207ba74(q) != 0
+                && (u16)func_020b4e18(q->f10, 0x29) == 0x360
+                && func_020621f8(q->f10) == 0
+                && func_020635d0(q->f10, 9) == 0
+                && func_020bae78(q->f10, r9) == 0) {
+                func_020b84c0(q->f10, r9);
+                r6 = func_020427d8(0x20);
+                func_02009594(r6, 0, 0x20);
+                r6->f10 = q->f10;
+                r6->h14 = r9;
+                r6->h16 = 0xb;
+                r6->b1c = 8;
+                o->f18 = func_020415a0(o->f18, r6);
+            }
+            q = func_0207b9a0(n, q);
+qcond:
+            if (q != 0) goto qbody;
+        }
+    }
+    n = func_0207b990(o, n);
+ncond:
+    if (n != 0) goto nbody;
+}

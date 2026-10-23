@@ -1,0 +1,46 @@
+#include "types.h"
+#pragma opt_lifetimes off
+typedef struct N N;
+extern N *func_0207b998(u32 a);
+extern N *func_0207b9a0(u32 a, N *n);
+extern u32 func_02076404(N *a, N *b, u32 c);
+extern s32 func_0205d58c(u32 a);
+extern u32 func_0205d618(u32 a);
+extern s32 func_0205d5e0(u32 a);
+s32 func_02076560(u32 a, u32 b, u32 c)
+{
+    u32 v;
+    u32 r;
+    N *p;
+    N *n;
+    N *m;
+    if (a != 0) {
+        v = func_0205d618(b);
+        p = 0;
+        n = func_0207b998(a);
+        goto cond;
+    body:
+        r = func_02076404(p, n, c);
+        if (r != 0 && r == v) {
+            p = n;
+            m = func_0207b9a0(a, n);
+            goto cond2;
+        body2:
+            r = func_02076404(p, m, c);
+            if (r != 0) {
+                return func_0205d58c(r);
+            }
+            p = m;
+            m = func_0207b9a0(a, m);
+        cond2:
+            if (m != 0) goto body2;
+            return -1;
+        }
+        p = n;
+        n = func_0207b9a0(a, n);
+    cond:
+        if (n != 0) goto body;
+        return -1;
+    }
+    return func_0205d5e0(b);
+}

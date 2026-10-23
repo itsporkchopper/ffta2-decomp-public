@@ -1,0 +1,67 @@
+#include "types.h"
+extern s32 func_02063d78(s32 a, s32 b, u8 c, u8 d, s8 e, s8 f, u16 g, u16 *h);
+extern u32 func_020709b0(void *arr, s32 n);
+extern s32 func_02048da8(u32 a);
+extern s32 func_02048d08(u32 a);
+extern s32 func_02048d88(u32 a);
+extern u32 func_020b4e18(s32 a, s32 b);
+extern void func_02009650(u32 src, void *dst, s32 n);
+extern s32 func_020636dc(s32 a, s32 b, u8 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u32 *buf);
+typedef struct { u32 pad : 10; u32 b10 : 1; } F28;
+typedef struct { u32 w[4]; u32 f10[3]; u32 f1c[3]; F28 f28; } E;
+#pragma opt_strength_reduction off
+s32 func_02072af0(E *arr, s32 n, s32 p2, s32 p3, u8 a, u8 b, s8 pc, s8 pd, u16 e, u16 *p)
+{
+    volatile s32 a3 = p3;
+    volatile s32 a2 = p2;
+    s8 c = pc;
+    s8 d = pd;
+    s32 r;
+    u32 fl;
+    u32 buf[3];
+    s32 i;
+    u32 j;
+    r = func_02063d78(a2, a3, a, b, c, d, e, p);
+    fl = func_020709b0(arr, n);
+    if (func_02048da8(*p) == 0) {
+        func_02009650(func_020b4e18(a3, 0x27), buf, 12);
+        i = 0;
+        goto c1;
+b1:     j = 0;
+        goto c2;
+b2:     buf[j] &= ~arr[i].f10[j];
+        j++;
+c2:     if (j < 3) goto b2;
+        i++;
+c1:     if (i < n) goto b1;
+        r = func_020636dc(a2, a3, a, b, c, d, e, p, buf);
+    }
+    if (r != 0) {
+        switch (*p - 0x336) {
+        case 0: case 1: case 2: case 11: case 13: case 16: case 18: case 20: case 21: case 22:
+            if (fl & 0x1000) r = 0;
+            break;
+        case 12:
+            if ((fl & 0x100) && (fl & 7) == 1) {
+                r = 0;
+                i = 0;
+                goto c3;
+b3:             if (arr[i].f28.b10) { r = 1; break; }
+                i++;
+c3:             if (i < n) goto b3;
+            } else {
+                r = 0;
+            }
+            break;
+        default:
+            break;
+        }
+    }
+    if (r != 0) {
+        if (func_02048d08(*p) != 0 || func_02048d88(*p) != 0) {
+            if ((fl & 7) != 1 || (fl & 0x100) == 0) r = 0;
+            if (func_02048d88(*p) != 0 && (fl & 0x40)) r = 1;
+        }
+    }
+    return r;
+}

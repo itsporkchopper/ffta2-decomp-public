@@ -27,6 +27,7 @@ extern s32 func_02047518(s32);
 extern s32 func_02063204(u32 *, s32, Pt *, s32);
 extern void func_0201f188(void *);
 #pragma opt_lifetimes off
+#pragma opt_propagation off
 s32 func_02071d24(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k, u32 *out)
 {
     u32 tabA[12];

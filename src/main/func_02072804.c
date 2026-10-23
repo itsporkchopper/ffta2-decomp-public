@@ -22,15 +22,15 @@ static inline s32 chk(s32 v)
 }
 s32 func_02072804(s32 *out, u8 *g, s32 obj, void *cmp, u32 *wp, s8 h, s8 k, s32 fl)
 {
-    Inf *info;
-    u8 x, y;
-    s32 v24;
-    s32 n;
-    s32 *buf;
     s32 i;
-    s32 cnt;
+    s32 n;
+    s32 v24;
+    u8 x, y;
+    s32 *buf;
     void *p;
+    s32 cnt;
     s32 t;
+    Inf *info;
     info = (Inf *)func_020cb068(*wp);
     func_0206e018(obj, &x, &y);
     v24 = func_0205ea6c(obj, 0);

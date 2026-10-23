@@ -1,0 +1,111 @@
+#include "types.h"
+
+typedef struct { u8 pad[0x1c]; u32 f1c; u8 pad2[0xc]; u16 h2c; u8 pad4[6]; u8 f34; u8 p35; u16 f36; u32 f38; } X;
+typedef struct { u8 pad[0x1c]; } Dummy;
+typedef struct { u32 f10; u16 h14; u16 h16; } R;
+
+typedef struct {
+    u32 a;
+    u32 b;
+    u32 c;
+    u16 h0;
+    u16 h1;
+    u8 b0, b1, b2, b3;
+    u32 k;
+    u32 f0 : 1;
+    u32 f1 : 1;
+    u32 f2 : 1;
+    u32 f3 : 1;
+    u32 f4 : 1;
+} L;
+
+typedef struct { u16 h0; u16 lo : 8; u16 bt : 1; } P3;
+
+typedef struct {
+    u8 pad0[0x10];
+    u32 f10;
+    u8 pad14[4];
+    u16 h18;
+    u8 b1a : 4;
+    u8 b1a_hi : 4;
+    u8 b1b_lo : 4;
+    u8 b1b_hi : 4;
+} O;
+
+extern s32 func_020621f8(u32 e);
+extern s32 func_020b5980(u32 e, s32 n);
+extern void func_02009594(void *p, s32 v, s32 n);
+extern s32 func_02070acc(void *self, void *s);
+extern s32 func_02075604(void *self, s32 id);
+extern O *func_0207b8dc(void *x, s32 a, s32 b);
+extern s32 func_0207563c(void *self, s32 id);
+extern void func_020758d8(u32 a, void *b, void *c, s32 d, ...);
+extern void func_02075690(u32 a, void *self, s32 id, u32 e);
+extern s32 func_020763d4(void *self, s32 id);
+extern R *func_02075578(u32 a);
+extern u32 func_02076354(void *self, s32 id);
+extern u32 func_0207631c(void *self, s32 id);
+
+#pragma opt_lifetimes off
+R *func_02077200(void *self_, u32 a1, u32 a2_, P3 *a3, X *a4_, u8 a5, u8 a6, u8 a7, u8 a8, u32 a9, u32 a10, u32 a11)
+{
+    X *a4 = a4_;
+    void *self = self_;
+    R *ret = 0;
+    u16 h;
+    u32 bit;
+    u32 ent;
+    u32 a2 = a2_;
+    s32 s2;
+    s32 v30;
+    L s;
+    s32 id;
+    v30 = func_020621f8(a4->f38);
+    s2 = func_020b5980(a4->f38, 2);
+    bit = a3->bt;
+    h = a4->f1c;
+    ent = a4->f38;
+    func_02009594(&s, 0, 0x1c);
+    s.b0 = a5;
+    s.b1 = a6;
+    s.b2 = a7;
+    s.b3 = a8;
+    s.k = 0x1000;
+    s.f0 = a9;
+    s.f1 = 0;
+    s.f2 = 1;
+    s.f3 = a10;
+    s.f4 = bit;
+    s.a = a2;
+    s.b = ent;
+    s.c = ent;
+    s.h0 = h;
+    s.h1 = h;
+    id = func_02070acc(self, &s);
+    if (v30 == 0 && func_020621f8(a4->f38) != 0) ent = 1; else ent = 0;
+    if (s2 == 0 && func_020b5980(a4->f38, 2) != 0) s2 = 1; else s2 = 0;
+    if (func_02075604(self, id) != 0) {
+        O *o = func_0207b8dc(a4, 1, 0);
+        s32 r8;
+        o->f10 = a4->f38;
+        o->h18 = 0xfffe;
+        o->b1b_lo = a4->f34;
+        func_020758d8(a2, (u8 *)o + 0x60, self, id,
+                      func_0207563c(self, id) ? 0x13 : 0xfffe, 0xfffe, 1, 0, 0, o->f10, 0, 0, 0, a11, 1);
+        func_02075690(a1, self, id, a4->f38);
+        a4->h2c |= 8;
+        o->b1a = 1;
+        r8 = func_020763d4(self, id);
+        if (ent != 0 || s2 != 0 || r8 != 0) {
+            ret = func_02075578(a11);
+            ret->f10 = a4->f38;
+            if (r8 != 0) ret->h14 = 2;
+            else if (s2 != 0) ret->h14 = 1;
+            else ret->h14 = 0;
+            ret->h16 = (ret->h16 & ~1) | (func_02076354(self, id) & 1);
+            ret->h16 = (ret->h16 & ~2) | ((func_0207631c(self, id) & 1) << 1);
+            ret->h16 |= 4;
+        }
+    }
+    return ret;
+}

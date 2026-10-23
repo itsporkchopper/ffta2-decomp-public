@@ -8,21 +8,31 @@ typedef struct {
     u32 on : 1;
 } E;
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 void func_020706b8(E *e, s32 n, s16 *x, s16 *y)
 {
     s32 i;
+    s32 off;
+    E *p;
     *x = 0;
     *y = 0;
-    for (i = 0; i < n; i++) {
-        if (!e[i].on) {
-            if (e[i].flags & 1) {
-                if (e[i].flags & 4) *x += e[i].f8;
-                if (e[i].flags & 8) *y += e[i].f8;
-            }
-            if (e[i].flags & 2) {
-                if (e[i].flags & 4) *x -= e[i].f8;
-                if (e[i].flags & 8) *y -= e[i].f8;
-            }
+    i = 0;
+    goto cond;
+body:
+    off = i * 0x2c;
+    p = (E *)((u8 *)e + off);
+    if (!p->on) {
+        if (p->flags & 1) {
+            if (p->flags & 4) *x += p->f8;
+            if (p->flags & 8) *y += *(s32 *)((u8 *)e + 8 + off);
+        }
+        if (p->flags & 2) {
+            if (p->flags & 4) *x -= *(s32 *)((u8 *)e + 8 + off);
+            if (p->flags & 8) *y -= *(s32 *)((u8 *)e + 8 + off);
         }
     }
+    i++;
+cond:
+    if (i < n) goto body;
 }

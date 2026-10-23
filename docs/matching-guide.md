@@ -647,3 +647,12 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - A callee param declared u32 instead of u16 removes an lsl/lsr truncation
   at the call; swapping an extern's trailing param order fixes the order
   of two stack args.
+- Sparse switch whose decision tree splits at a different pivot than mwcc
+  picks: write the dispatch as explicit gotos in the ROM's compare order
+  (`if (c > 12) goto A; if (c >= 12) goto L6; ...`), keep each leaf test
+  as a tiny `switch (c) { case K: goto L; }` (a plain `if (c == K) goto`
+  flips beq/bne), and put the case bodies in labelled blocks ending in
+  `goto Lend` (func_0206a5c4 and neighbours).
+- A callee called with different arg counts at different sites needs an
+  old-style `extern s32 f();`. An s16 callee param fed `r >> 12` gives one
+  lsl/asr pair; do not cast again.

@@ -11,23 +11,25 @@ extern s32 func_020cceb0(void);
 extern void func_01ff9218(void *, const char *, ...);
 extern const char data_0211c824[], data_0211c830[];
 #pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 s32 func_02070224(S *self, s32 msg)
 {
     Q *q = self->q;
-    s32 a11, b11, c11, d11, e11;
+    s32 a11, b11, c11, d11, ev11;
     s32 a12, b12, c12, d12;
     switch (msg) {
     case 4:
         self->f208 = func_0206f264();
         return 2;
     case 0x11:
-        func_01ff9218(self, data_0211c824, &a11, &b11, &c11, &d11, &e11);
-        if (a11 != 0) {
-            if (a11 == 4) q->f84 = e11;
-        } else {
-            if (c11 < 0) return 2;
-            if ((u32)c11 >= 8) return 2;
-            q->arr[c11] = e11;
+        func_01ff9218(self, data_0211c824, &a11, &b11, &c11, &d11, &ev11);
+        switch (a11) {
+        case 0:
+            if (c11 >= 0 && (u32)c11 < 8) q->arr[c11] = ev11;
+            break;
+        case 4:
+            q->f84 = ev11;
+            break;
         }
         return 2;
     case 0x12:
@@ -54,12 +56,13 @@ s32 func_02070224(S *self, s32 msg)
         }
         case 3: {
             s32 i = 0;
+            s32 p;
             self->f208 = 0;
             goto cond;
         body: {
                 R *r = (R *)((u8 *)q->f3c + i * 0x2c);
                 if (r->f28 == c12) {
-                    switch (d12) {
+                    switch (b12) {
                     case 1: self->f208 = r->f0; break;
                     case 2: self->f208 = r->f4; break;
                     case 3: self->f208 = r->f8; break;
@@ -69,14 +72,17 @@ s32 func_02070224(S *self, s32 msg)
             }
             i++;
         cond:
-            if (i <= q->f40) goto body;
-            break;
+            if (i <= ((volatile Q *)q)->f40) goto body;
+            p = 0;
+            goto fin;
         }
+        fin:
+            break;
         case 4:
             self->f208 = q->f80;
             break;
         case 5:
-            if (d12 == 0) {
+            if (b12 == 0) {
                 self->f208 = q->f44 & (1 << c12);
             } else {
                 self->f208 = (*(u32 *)(func_020672ec() + 0xc930) & 0x20000000) != 0;

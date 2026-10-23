@@ -33,6 +33,7 @@ static inline s32 nz(u32 v){ switch (v) { default: return 1; case 0x10000001: re
 
 u32 func_020743ac(u32 *a, u8 *b, u32 c, u32 z, u32 *d, S *src, u32 m, u32 n)
 {
+    u32 v;
     u32 tk;
     u32 r6;
     S s;
@@ -41,7 +42,6 @@ u32 func_020743ac(u32 *a, u8 *b, u32 c, u32 z, u32 *d, S *src, u32 m, u32 n)
     Ent *q;
     s32 i;
     s32 cnt;
-    u32 v;
     T *t;
 
     tk = func_020a0788();
