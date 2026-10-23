@@ -1,0 +1,106 @@
+#include "types.h"
+
+typedef struct {
+    u8 b0;
+    u8 b1;
+    u16 pad2;
+    const void *f4;
+    u8 b8;
+    u8 b9;
+    u16 padA;
+    u32 fc;
+} T;
+
+typedef struct {
+    u8 pad[0xac];
+    s32 a : 1;
+    s32 b : 1;
+    s32 rest : 30;
+    void *fb0;
+    u32 fb4;
+    u8 padb8[0x190 - 0xb8];
+    T t;
+} O;
+
+typedef struct {
+    u32 f0;
+    void *f4;
+} Msg;
+
+typedef struct { u32 pad[12]; void *f30; } G1;
+
+extern G1 data_02131644;
+extern const u8 data_0211e080[];
+
+extern void func_020e52fc(void *o);
+extern void func_02009650(void *src, void *dst, s32 n);
+extern void *func_020e501c(void *a, s32 b, void *c);
+extern void func_020e50b8(void *p);
+extern s32 func_02091b04(void);
+extern void func_02020ef0(s32 a, s32 b);
+extern void func_020dca44(void *o);
+extern s32 func_02020e98(void);
+extern void func_02020b00(void);
+extern s32 func_02020ae4(void);
+extern void func_02020b14(void);
+extern void func_020e55f8(void *o);
+extern void func_020bc9d0(void);
+extern u32 func_020b27f8(void *o, s32 v);
+
+u32 func_020dcb84(O *o, Msg *m)
+{
+    switch (m->f0) {
+    case 1:
+        func_020e52fc(o);
+        func_02009650(m->f4, &o->fb4, 8);
+        o->t.b0 = 1;
+        o->t.b1 = 0xff;
+        o->t.f4 = data_0211e080;
+        {
+            u32 v;
+            if (o->fb4 == 0) v = 0x31; else v = 0x32;
+            o->t.b8 = 8;
+            o->t.b9 = 0xff;
+            o->t.fc = v;
+        }
+        o->fb0 = func_020e501c(&o->t, 2, o);
+        o->a = 0;
+        o->b = 0;
+        if (func_02091b04() != 0) {
+            func_02020ef0(0x1e, 0);
+            o->a = -1;
+        }
+        data_02131644.f30 = o;
+        break;
+    case 7:
+        func_020dca44(o);
+        break;
+    case 8:
+        if (o->a != 0) {
+            if (func_02020e98() != 0) break;
+            o->a = 0;
+            func_02020b00();
+            o->b = -1;
+        }
+        if (o->b != 0) {
+            if (func_02020ae4() == 0) break;
+            func_02020b14();
+            o->b = 0;
+        }
+        func_020e55f8(o);
+        break;
+    case 2:
+        if (o->fb0 != 0) {
+            func_020e50b8(o->fb0);
+            o->fb0 = 0;
+        }
+        if (o->fb4 == 1) {
+            func_020bc9d0();
+        }
+        data_02131644.f30 = 0;
+        break;
+    default:
+        return func_020b27f8(o, 0);
+    }
+    return 0;
+}

@@ -1,0 +1,43 @@
+#include "types.h"
+extern void func_01ff9218(void *, const char *, ...);
+extern const char data_0211ddfc[];
+extern void func_02009594(void *, s32, u32);
+extern void func_020d76f0(u32 *, s32, s32 *, s32 *);
+extern void func_020110d0(u32 *, s32, s32, void *, s32);
+extern s32 func_020d99a8(u32 *, s32);
+extern s32 func_020d77c0();
+extern u16 data_0213163e;
+extern u16 data_0213163c;
+typedef struct S { u8 pad0[0x208]; s32 f208; u8 pad1[0xc4]; u8 *f2d0; } S;
+typedef struct T { u8 pad[0x114]; u16 h114; u8 pad2[0xe]; u32 *f124; } T;
+s32 func_020d9a68(S *s)
+{
+    T *t;
+    u32 buf[12];
+    s32 mode, x, y;
+    t = (T *)s->f2d0;
+    func_01ff9218(s, data_0211ddfc, &mode);
+    func_02009594(buf, 0, 0x30);
+    switch (mode) {
+    case 0:
+        func_020d76f0(t->f124, t->h114, &x, &y);
+        data_0213163e = x;
+        data_0213163c = y;
+        func_020110d0(t->f124, t->h114, 4, func_020d77c0, 0);
+        s->f208 = t->h114;
+        break;
+    case 1: {
+        s32 n = func_020d99a8(buf, 12);
+        s32 i = 0;
+        goto c;
+    b:
+        t->f124[i] = buf[i];
+        i++;
+    c:
+        if (i < n) goto b;
+        s->f208 = n;
+        break;
+    }
+    }
+    return 2;
+}

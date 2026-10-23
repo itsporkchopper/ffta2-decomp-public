@@ -7,10 +7,14 @@ extern void func_020e6550(s32 a, s32 b, s32 c);
 
 void func_020df524(u8 *self)
 {
-    u32 i;
+    u32 i = 0;
+    s32 h;
 
-    for (i = 0; i < 5; i++) {
-        s32 h = func_020b1888(self + 0x24, data_0211b0d0[i]);
-        func_020e6550(h, 2, func_ov000_01ffcf68());
-    }
+    goto cond;
+body:
+    h = func_020b1888(self + 0x24, data_0211b0d0[i]);
+    func_020e6550(h, 2, func_ov000_01ffcf68());
+    i++;
+cond:
+    if (i < 5) goto body;
 }

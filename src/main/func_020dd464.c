@@ -1,0 +1,105 @@
+#include "types.h"
+
+typedef struct {
+    u32 f0;
+    u8 b4;
+    u8 pad5[3];
+    s32 flag : 1;
+    s32 rest : 31;
+} E;
+
+typedef struct {
+    u32 f0;
+    u8 b4;
+    u8 pad5[3];
+    u32 f8;
+} E2;
+
+typedef struct {
+    u8 pad[0x7c];
+    E e[2];
+} S;
+
+typedef struct {
+    u8 pad[0x7c];
+    E2 e[2];
+} S2;
+
+typedef struct {
+    u8 pad[0x24];
+    S *f24;
+} G;
+
+typedef struct {
+    u32 f0;
+} Msg;
+
+extern G data_02131644;
+
+extern void func_020b278c(void *o, u16 a, u16 b, s32 c, u16 d);
+extern void func_020b25c8(void *o);
+extern s32 func_020a3f2c(u32 h);
+extern void func_020a49c0(u32 h);
+extern void func_020dd2a0(E *e);
+extern u32 func_020b27f8(void *o, s32 v);
+
+#pragma opt_strength_reduction off
+u32 func_020dd464(S2 *o, Msg *m)
+{
+    s32 i;
+    E *e;
+    S *s;
+    u32 z;
+
+    switch (m->f0) {
+    case 1:
+        data_02131644.f24 = (S *)o;
+        i = 0;
+        z = 0;
+        goto c1;
+    b1:
+        o->e[i].f0 = z;
+        o->e[i].b4 = z;
+        o->e[i].f8 = z;
+        i++;
+    c1:
+        if (i < 2) goto b1;
+        func_020b278c(o, 0, 0, 0x100, 0xc0);
+        func_020b25c8(o);
+        break;
+    case 8:
+        i = 0;
+        goto c2;
+    b2:
+        e = &data_02131644.f24->e[i];
+        if (e->f0 != 0) {
+            if (e->flag != 0) {
+                if (func_020a3f2c(e->f0) == 0) {
+                    e->flag = 0;
+                }
+            }
+            func_020dd2a0(e);
+        }
+        i++;
+    c2:
+        if (i < 2) goto b2;
+        break;
+    case 2:
+        i = z = 0;
+        goto c3;
+    b3:
+        e = &data_02131644.f24->e[i];
+        if (e->f0 != 0) {
+            func_020a49c0(e->f0);
+            e->f0 = z;
+        }
+        i++;
+    c3:
+        if (i < 2) goto b3;
+        data_02131644.f24 = 0;
+        break;
+    default:
+        return func_020b27f8(o, 0);
+    }
+    return 0;
+}

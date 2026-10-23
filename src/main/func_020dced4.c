@@ -1,0 +1,55 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad[0xac];
+    u8 bac;
+    u8 pad_ad[0x1ac - 0xad];
+    void *f1ac;
+} O;
+
+typedef struct {
+    u32 f0;
+} Msg;
+
+typedef struct { u32 pad[11]; void *f2c; } G1;
+
+extern G1 data_02131644;
+
+extern void *func_020e501c(const void *a, s32 b, void *c);
+extern void func_020e50b8(void *p);
+extern void func_020e52fc(void *o);
+extern void func_020e55f8(void *o);
+extern void func_020dcd3c(void *o);
+extern u32 func_020b27f8(void *o, s32 v);
+
+u32 func_020dced4(O *o, Msg *m)
+{
+    switch (m->f0) {
+    case 1:
+        func_020e52fc(o);
+        o->bac = 0;
+        o->f1ac = func_020e501c(0, 0, o);
+        data_02131644.f2c = o;
+        break;
+    case 7:
+        func_020dcd3c(o);
+        o->bac = 1;
+        break;
+    case 8:
+        func_020e55f8(o);
+        break;
+    case 4:
+        o->bac = 3;
+        break;
+    case 2:
+        if (o->f1ac != 0) {
+            func_020e50b8(o->f1ac);
+            o->f1ac = 0;
+        }
+        data_02131644.f2c = 0;
+        break;
+    default:
+        return func_020b27f8(o, 0);
+    }
+    return 0;
+}

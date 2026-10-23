@@ -1,0 +1,95 @@
+#include "types.h"
+
+typedef struct { u16 a, b; } Pt;
+
+typedef struct { Pt p[4]; } L;
+
+typedef struct {
+    u8 pad[0x24];
+    u8 f24[0x58];
+    u8 b7c;
+    u8 b7d;
+    u8 b7e;
+} O;
+
+typedef struct {
+    u32 f0;
+    u32 f4;
+    u32 f8;
+} Msg;
+
+typedef struct {
+    u8 pad[4];
+    s16 h4;
+    s16 h6;
+    u16 h8;
+    u16 ha;
+} Z;
+
+typedef struct { u32 pad[10]; void *f28; } G1;
+
+extern G1 data_02131644;
+extern Z *data_0212f28c;
+extern const L data_0211b054;
+
+extern Z *func_020b1084(void *a, Z *b, s32 c, void *d);
+extern void *func_020b1888(void *p, s32 v);
+extern void func_020b0b84(void *p, s32 v);
+extern void func_020b0c0c(void *p, s32 a, s32 b, s32 c, s32 d);
+extern void func_020b278c(void *o, s16 a, s16 b, s32 c, u16 d);
+extern void func_020b2574(void *o, void *p);
+extern void func_020b25c8(void *o);
+extern void func_020b1fdc(void *o);
+extern u32 func_020b27f8(void *o, s32 v);
+
+u32 func_020dcfa0(O *o, Msg *m)
+{
+    switch (m->f0) {
+    case 1: {
+        Z *z;
+        L l;
+        void *p;
+        void *q;
+        Z *g;
+        g = data_0212f28c;
+        if (o == 0) {
+            z = 0;
+        } else {
+            z = func_020b1084(o->f24, g, 0, o);
+        }
+        data_02131644.f28 = o;
+        o->b7c = 0;
+        o->b7e = m->f4;
+        o->b7d = m->f8;
+        p = func_020b1888(o->f24, 2);
+        func_020b0b84(p, 0);
+        func_020b0c0c(p, 3, 1, 0, o->b7e);
+        func_020b0b84(func_020b1888(o->f24, 4), 0);
+        q = func_020b1888(o->f24, 3);
+        func_020b0b84(q, 0);
+        func_020b0c0c(q, 3, 1, 0, o->b7d);
+        func_020b0b84(func_020b1888(o->f24, 5), 0);
+        func_020b278c(o, z->h4, z->h6, z->h8, z->ha);
+        l = data_0211b054;
+        func_020b2574(o, &l);
+        func_020b25c8(o);
+        break;
+    }
+    case 3:
+        o->b7c = 1;
+        break;
+    case 5:
+        o->b7c = 2;
+        break;
+    case 6:
+        o->b7c = 3;
+        func_020b1fdc(o);
+        break;
+    case 2:
+        data_02131644.f28 = 0;
+        break;
+    default:
+        return func_020b27f8(o, 0);
+    }
+    return 0;
+}

@@ -1,0 +1,167 @@
+#include "types.h"
+
+typedef struct {
+    u8 p0[0x7c];
+    u32 f7c;
+    u8 f80;
+    u8 p1[0x22];
+    u8 fa3;
+    s32 fa4;
+    u32 fa8_0 : 1;
+    s32 fa8_1 : 1;
+    u32 fa8_2 : 3;
+    s32 fa8_5 : 1;
+    u32 fa8_6 : 1;
+    u32 fa8_r : 25;
+    u8 pac[0x4c];
+    u16 ff8;
+    u16 ffa;
+    u8 ffc;
+    u8 pfd[3];
+    s32 f100;
+} O;
+
+typedef struct {
+    u8 p0[0x1b];
+    u8 f1b;
+    u8 p1[0x30];
+    u16 f4c;
+    u8 f4e;
+    u8 p2;
+    u32 f50;
+} D;
+
+typedef struct {
+    u32 cmd;
+    D *d;
+} M;
+
+typedef struct {
+    u32 cmd;
+    u32 a;
+    u32 b;
+} Req;
+
+typedef struct {
+    u32 cmd;
+    u32 a;
+} Req2;
+
+extern void func_020e52fc(O *o);
+extern void func_02009650(void *src, void *dst, s32 n);
+extern s32 func_0205355c(s32 h);
+extern void func_020538e0(s32 h);
+extern s32 func_02053a58(s32 h);
+extern void func_020b2800(u32 a, void *r);
+extern void func_020e2184(O *o);
+extern void func_020e2130(O *o);
+extern void func_020e1cc0(s32 h);
+extern void func_0205373c(s32 h);
+extern void func_0205361c(s32 *h);
+extern s32 func_020ca450(void);
+extern s32 func_020e0cc0(s32 v);
+extern void func_020a2ae8(s32 v);
+
+s32 func_020e21d8(O *o, M *m)
+{
+    Req p;
+    Req q;
+    D *d;
+    s32 r;
+    s32 h;
+    switch (m->cmd) {
+    case 1:
+        d = m->d;
+        func_020e52fc(o);
+        func_02009650(d, o->pac, 0x4c);
+        o->ff8 = d->f4c;
+        o->ffa = d->f1b;
+        o->f100 = -1;
+        o->ffc = d->f4e;
+        o->f80 = 0x81;
+        o->f7c = d->f50;
+        o->fa8_6 = 1;
+        break;
+    case 5:
+        o->fa8_5 = 1;
+        break;
+    case 8:
+        switch (o->fa3) {
+        case 1:
+            if (o->fa8_5) {
+                r = func_0205355c(o->f100);
+                if (r != 2 && r != 3) {
+                    goto e1;
+                }
+                func_020538e0(o->f100);
+                if (o->f7c != 0) {
+                    p.cmd = 0xf;
+                    p.a = o->ffa;
+                    func_020b2800(o->f7c, &p);
+                }
+                o->fa3 = 2;
+            e1:;
+            }
+            break;
+        case 2:
+            if (o->fa8_1) {
+                func_020e2184(o);
+            } else if (o->f7c != 0) {
+                h = func_02053a58(o->f100);
+                q.a = h;
+                q.b = 0;
+                if (h != o->ffa) {
+                    o->ffa = h;
+                    q.cmd = 0xf;
+                    func_020b2800(o->f7c, &q);
+                }
+                r = func_0205355c(o->f100);
+                if (o->ffc != 0 && r == 3) {
+                    if (func_020ca450() & 2) {
+                        if (func_020e0cc0(o->ffc) == 3) {
+                            func_020a2ae8(4);
+                            r = 9;
+                        }
+                    }
+                }
+                q.cmd = 0;
+                switch (r) {
+                case 9:
+                    q.cmd = 0x11;
+                    break;
+                case 8:
+                    q.b |= 1;
+                case 7:
+                    q.cmd = 0x10;
+                    break;
+                }
+                if (q.cmd != 0) {
+                    func_020b2800(o->f7c, &q);
+                }
+            }
+            break;
+        case 3:
+            if (o->f100 != -1) {
+                r = func_0205355c(o->f100);
+                if (r != 5 && r != 6) {
+                    goto e2;
+                }
+                func_020e2130(o);
+            e2:;
+            }
+            break;
+        }
+        break;
+    case 6:
+        func_020e1cc0(o->f100);
+        break;
+    case 2:
+        if (o->f100 != -1) {
+            func_0205373c(o->f100);
+            func_0205361c(&o->f100);
+            o->f100 = -1;
+        }
+        break;
+    }
+    return 0;
+}

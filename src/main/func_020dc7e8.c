@@ -1,0 +1,72 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad[0xac];
+    u8 bac;
+    u8 pad_ad[0x1a4 - 0xad];
+    void *f1a4;
+} O;
+
+typedef struct {
+    u32 f0;
+} Msg;
+
+typedef struct { u32 pad[13]; void *f34; } G1;
+
+extern G1 data_02131644;
+extern const u8 data_0211b04c[];
+
+extern void *func_020e501c(const void *a, s32 b, void *c);
+extern void func_020e50b8(void *p);
+extern void *func_020e50ec(void *p);
+extern void func_020e52fc(void *o);
+extern s32 func_020e55f8(void *o);
+extern void func_020dc6c4(void *o);
+extern void func_020b26d8(void *o);
+extern u32 func_020b27f8(void *o, s32 v);
+
+u32 func_020dc7e8(O *o, Msg *m)
+{
+    switch (m->f0) {
+    case 1:
+        func_020e52fc(o);
+        o->bac = 0;
+        o->f1a4 = func_020e501c(data_0211b04c, 1, o);
+        data_02131644.f34 = o;
+        break;
+    case 7:
+        if (o->bac == 0) {
+            func_020dc6c4(o);
+            o->bac = 1;
+        } else {
+            if (o->f1a4 != 0) {
+                func_020e50b8(o->f1a4);
+                o->f1a4 = 0;
+            }
+            func_020b26d8(o);
+            o->bac = 3;
+        }
+        break;
+    case 8:
+        if (o->bac == 1) {
+            if (func_020e55f8(o) != 0) {
+                if (o->f1a4 != 0) {
+                    o->f1a4 = func_020e50ec(o->f1a4);
+                }
+                if (o->f1a4 != 0) {
+                    o->bac = 2;
+                } else {
+                    func_020b26d8(o);
+                    o->bac = 3;
+                }
+            }
+        }
+        break;
+    case 2:
+        data_02131644.f34 = 0;
+        break;
+    default:
+        return func_020b27f8(o, 0);
+    }
+    return 0;
+}

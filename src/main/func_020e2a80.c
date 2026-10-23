@@ -1,0 +1,46 @@
+#include "types.h"
+
+typedef struct {
+    u8 p0[0x78];
+    u32 f78_0 : 7;
+    u32 f78_7 : 1;
+    u32 f78_r : 24;
+    u8 p1[0x27];
+    u8 fa3;
+    s32 fa4;
+    u32 fa8_0 : 4;
+    s32 fa8_4 : 1;
+    u32 fa8_5 : 1;
+    u32 fa8_6 : 1;
+    s32 fa8_7 : 1;
+    u32 fa8_r : 24;
+    void *fac;
+    u32 fb0;
+    u16 fb4;
+    u8 pb6[2];
+    u8 fb8[0xc];
+    u8 fc4[0x18];
+    s32 fdc;
+    void *fe0;
+} O;
+
+extern void func_020b2658(O *o);
+extern void func_020e61d0(O *o, u32 v);
+extern void func_020e1cc0(s32 h);
+extern void func_020e2a14(O *o);
+
+void func_020e2a80(O *o)
+{
+    if (o == 0) {
+        return;
+    }
+    func_020b2658(o);
+    func_020e61d0(o, 0xffff);
+    if (o->fa8_4) {
+        func_020e1cc0(o->fdc);
+        func_020e2a14(o);
+        o->fa8_4 = 0;
+    }
+    o->fa8_5 = 0;
+    o->fa3 = 3;
+}

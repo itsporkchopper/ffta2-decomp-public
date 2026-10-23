@@ -1,0 +1,90 @@
+#include "types.h"
+
+typedef union Fl {
+    struct { u32 a : 1; u32 b : 1; u32 pad1 : 1; u32 c : 1; } x;
+    u32 raw;
+} Fl;
+
+typedef struct Obj {
+    u8 pad0[0x7c];
+    u16 f7c;
+    u8 f7e;
+    u8 pad7f;
+    s32 f80;
+    s32 f84;
+} Obj;
+
+typedef struct Gl {
+    u8 pad[0x1c];
+    Obj *f1c;
+} Gl;
+
+typedef struct Spec {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fc;
+    s16 f10;
+    s16 f12;
+    u8 f14;
+    u8 f15;
+    s32 f18;
+    s32 f1c;
+    Fl f20;
+    u16 f24;
+    Obj *f28;
+} Spec;
+
+extern Gl data_02131644;
+
+extern void func_02009594(void *p, s32 v, s32 n);
+extern s32 func_020e5e08(Spec *s);
+extern void func_020b278c(Obj *o, s32 a, s32 b, s32 c, s32 d);
+extern void func_020b25c8(Obj *o);
+extern void func_020b1fdc(s32 h);
+extern s32 func_020b27f8(Obj *o, s32 a);
+
+s32 func_020de3a4(Obj *self, s32 *msg)
+{
+    Spec s;
+
+    switch (*msg) {
+    case 1:
+        data_02131644.f1c = self;
+        self->f7c = 0xffff;
+        s.f24 = self->f7c;
+        s.f28 = self;
+        func_02009594(&s, 0, 0x24);
+        s.f1c = 1;
+        s.fc = 0;
+        s.f18 = 0;
+        s.f1c = 1;
+        s.f10 = 0x7fff;
+        s.f4 = 0;
+        s.f8 = 0;
+        s.f0 = 0;
+        s.f14 = 0xfc;
+        s.f15 = 0x18;
+        s.f20.x.c = 1;
+        s.f20.x.a = 0;
+        s.f20.raw |= 3;
+        s.f12 = 0xc;
+        self->f80 = func_020e5e08(&s);
+        self->f84 = func_020e5e08(&s);
+        self->f7e = 0xff;
+        func_020b278c(self, 0, 0, 0x100, 0xc0);
+        func_020b25c8(self);
+        break;
+    case 2:
+        func_020b1fdc(self->f80);
+        self->f80 = 0;
+        func_020b1fdc(self->f84);
+        self->f84 = 0;
+        self->f7e = 0xff;
+        data_02131644.f1c = 0;
+        break;
+    default:
+        return func_020b27f8(self, 0);
+    }
+    return 0;
+}

@@ -1,0 +1,38 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad[0x24];
+    u8 f24[0x88];
+    u32 fac;
+} O;
+
+typedef struct {
+    u32 pad[2];
+    u32 f8;
+} P;
+
+extern const u8 data_0211df10[];
+
+extern void func_020e5d14(void *o, s32 v);
+extern void func_020e5d1c(void *o, const void *p, s32 n);
+extern void func_020e5354(void *o);
+extern P *func_020b1888(void *p, s32 v);
+
+void func_020dc91c(O *o)
+{
+    P *p;
+
+    func_020e5d14(o, 0);
+    func_020e5d1c(o, data_0211df10, 4);
+    func_020e5354(o);
+    switch (o->fac) {
+    case 0:
+        p = func_020b1888(o->f24, 0);
+        p->f8 &= ~0x400000;
+        break;
+    case 1:
+        p = func_020b1888(o->f24, 1);
+        p->f8 &= ~0x400000;
+        break;
+    }
+}

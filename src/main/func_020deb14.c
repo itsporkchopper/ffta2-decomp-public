@@ -1,0 +1,141 @@
+#include "types.h"
+
+typedef struct Rec {
+    u8 pad0[4];
+    s16 f4;
+    s16 f6;
+    u16 f8;
+    u16 fa;
+} Rec;
+
+typedef struct Obj {
+    u8 pad0[0x24];
+    u8 f24[0x58];
+    u32 f7c;
+    u8 f80;
+    u8 f81;
+    u16 f82;
+    u16 f84;
+    s8 f86;
+    u8 f87;
+    u32 f88_a : 8;
+    u32 f88_b : 8;
+    s32 f88_16 : 1;
+    s32 f88_17 : 1;
+    s32 f88_18 : 1;
+    s32 f88_19 : 1;
+    s32 f88_20 : 1;
+    s32 f88_21 : 1;
+} Obj;
+
+typedef struct Msg {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+} Msg;
+
+extern void *data_0212f280;
+extern const u8 data_0211b0b0[];
+extern const u8 data_0211b0c0[];
+
+extern Rec *func_020b1084(void *p, void *g, s32 n, Obj *o);
+extern void *func_020b1888(void *p, s32 n);
+extern void func_020b0b7c(void *p, s32 v);
+extern void func_020b2574(Obj *o, const void *t);
+extern void func_020b278c(Obj *o, s32 a, s32 b, s32 c, s32 d);
+extern void func_020b27c4(Obj *o, s32 a);
+extern s32 func_020b27f8(Obj *o, s32 a);
+extern void func_020de61c(Obj *o);
+extern void func_020dedb8(Obj *o, void *buf);
+extern void func_020ca704(void *p);
+extern void func_020ca730(void *p, void *q, s32 n);
+extern void func_020ca9bc(void *p);
+extern void func_020caa18(void *p);
+
+s32 func_020deb14(Obj *self, Msg *msg)
+{
+    Rec *r;
+    void *h;
+    u32 buf[4];
+    void *g;
+    s32 n;
+
+    switch (msg->f0) {
+    case 1:
+        n = msg->f8;
+        g = data_0212f280;
+        if (self == 0) {
+            r = 0;
+        } else {
+            r = func_020b1084(self->f24, g, n, self);
+        }
+        self->f7c = 0;
+        self->f80 = 0;
+        self->f81 = 0;
+        self->f82 = 0;
+        self->f86 = msg->f4;
+        self->f84 = msg->f8;
+        *(u32 *)((u8 *)self + 0x88) = 0;
+        self->f88_a = 0;
+        self->f88_21 = 1;
+        if (self->f84 == 0xb) self->f88_19 = 1;
+        self->f88_17 = 1;
+        func_020de61c(self);
+        func_020b27c4(self, 0x5a);
+        func_020b278c(self, r->f4, r->f6, r->f8, r->fa);
+        break;
+    case 3:
+        if (self->f86 != 0) {
+            func_020b2574(self, data_0211b0b0);
+        } else {
+            func_020b2574(self, data_0211b0c0);
+        }
+        if (self->f7c & 0x80) func_020b2574(self, 0);
+        self->f80 = 1;
+        break;
+    case 5:
+        func_020dedb8(self, buf);
+        func_020ca704((u8 *)self + 0x8c);
+        func_020ca730((u8 *)self + 0x8c, buf, 1);
+        func_020ca9bc((u8 *)self + 0x8c);
+        self->f88_16 = 1;
+        self->f80 = 2;
+        break;
+    case 8:
+        if (self->f88_21 == 0) break;
+        switch (self->f88_a) {
+        case 1:
+            h = func_020b1888(self->f24, 0);
+            func_020b0b7c(h, 3);
+            h = func_020b1888(self->f24, 1);
+            func_020b0b7c(h, 3);
+            self->f88_a = 2;
+            self->f88_b = 0;
+            break;
+        case 2:
+            self->f88_b = self->f88_b + 1;
+            if (self->f88_b >= 4) {
+                h = func_020b1888(self->f24, 0);
+                func_020b0b7c(h, self->f87);
+                h = func_020b1888(self->f24, 1);
+                func_020b0b7c(h, self->f87);
+                self->f88_a = 0;
+                self->f88_b = 0;
+            }
+            break;
+        }
+        break;
+    case 4:
+        func_020caa18((u8 *)self + 0x8c);
+        self->f80 = 3;
+        break;
+    case 6:
+        func_020de61c(self);
+        self->f88_17 = 1;
+        self->f88_18 = 0;
+        break;
+    default:
+        return func_020b27f8(self, 0);
+    }
+    return 0;
+}

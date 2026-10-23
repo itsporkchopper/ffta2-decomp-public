@@ -1,0 +1,85 @@
+#include "types.h"
+
+typedef struct Rec {
+    u8 pad0[4];
+    s16 f4;
+    s16 f6;
+    u16 f8;
+    u16 fa;
+    s16 fc;
+} Rec;
+
+typedef struct Tbl {
+    u16 h[8];
+} Tbl;
+
+typedef struct Obj {
+    u8 pad0[0x24];
+    u8 f24[0x58];
+    u8 f7c;
+    u8 f7d;
+    u16 f7e;
+    s16 f80;
+} Obj;
+
+typedef struct Gl {
+    u8 pad[0x20];
+    Obj *f20;
+} Gl;
+
+extern Gl data_02131644;
+extern void *data_0212f28c;
+extern Tbl data_0211b084;
+
+extern Rec *func_020b1084(void *p, void *g, s32 n, Obj *o);
+extern Rec *func_020b1888(void *p, s32 n);
+extern void func_020b278c(Obj *o, s32 a, s32 b, s32 c, s32 d);
+extern void func_020b2574(Obj *o, void *t);
+extern s32 func_020b27f8(Obj *o, s32 a);
+
+s32 func_020de1e4(Obj *self, s32 *msg)
+{
+    Rec *r;
+    Rec *a;
+    Rec *b;
+    Tbl t;
+    void *g;
+
+    switch (*msg) {
+    case 1:
+        g = data_0212f28c;
+        if (self == 0) {
+            r = 0;
+        } else {
+            r = func_020b1084(self->f24, g, 3, self);
+        }
+        data_02131644.f20 = self;
+        self->f7d = 0;
+        self->f7e = 0;
+        a = func_020b1888(self->f24, 0xe);
+        b = func_020b1888(self->f24, 0xb);
+        self->f80 = b->fc - a->fc;
+        func_020b278c(self, r->f4, r->f6, r->f8, r->fa);
+        t = data_0211b084;
+        func_020b2574(self, &t);
+        break;
+    case 3:
+        self->f7c = 3;
+        break;
+    case 5:
+        self->f7c = 4;
+        break;
+    case 4:
+        self->f7c = 5;
+        break;
+    case 6:
+        self->f7c = 6;
+        break;
+    case 2:
+        data_02131644.f20 = 0;
+        break;
+    default:
+        return func_020b27f8(self, 0);
+    }
+    return 0;
+}

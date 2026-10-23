@@ -1,0 +1,18 @@
+#include "types.h"
+extern void func_01ff9218(void *, const char *, ...);
+extern const char data_0211de1c[];
+extern u32 func_020b4e18(s32, s32);
+extern void func_02024750(s32, s32, u32, u8 *, s32, s32);
+typedef struct T { u8 pad[0x110]; s32 f110; } T;
+s32 func_020d9dc8(u8 *s)
+{
+    T *t = *(T **)(s + 0x2d0);
+    s32 a, b, c;
+    u32 r;
+    u8 v;
+    func_01ff9218(s, data_0211de1c, &a, &b, &c);
+    r = func_020b4e18(a, 2) & 0xff;
+    v = func_020b4e18(b, 2);
+    func_02024750(t->f110, c, r, &v, 1, 0);
+    return 2;
+}

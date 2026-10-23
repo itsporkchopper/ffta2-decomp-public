@@ -1,0 +1,69 @@
+#pragma opt_common_subs off
+#pragma opt_lifetimes off
+#include "types.h"
+typedef struct {
+    u16 h0; u8 pad2[2]; u8 f4; u8 pad5[0x12 - 5]; u8 f12;
+    u8 pad13[0x24 - 0x13]; u8 fl : 1;
+} R;
+extern R *func_020cb3bc(u32);
+extern u8 *func_020850f8(u16, u32, u32);
+extern void func_0204abc8(u8 *, u8 *);
+extern s32 func_02048a78(u32);
+extern void func_0204ac60(u8 *, u8 *, u8 *);
+extern void func_0204adf8(u8 *, u8 *, u8 *);
+extern u32 func_0204ab94(u8 *);
+extern u32 func_0204ab30(u8 *);
+extern u8 func_0204aa4c(u32);
+extern u8 func_0204aa58(u32, u32);
+
+#define TAIL(s, n) do { u8 *q; u8 c; (s)[n] = func_0204aa4c(0); c = func_0204aa58(0, 0); q = (s) + (n); q[1] = c; q[2] = 0; } while (0)
+
+static inline BOOL rng1(u32 v)
+{
+    if (v != 0 && v < 0x19c) return 1;
+    return 0;
+}
+static inline BOOL rng2(u32 v)
+{
+    if (v >= 0x19c && v < 0x1af) return 1;
+    return 0;
+}
+
+void func_020e11dc(u8 *s, u32 id)
+{
+    R *rec = 0;
+    u8 *t;
+    s32 n;
+    u32 len;
+    if (rng1(id)) rec = func_020cb3bc(id);
+    if (id == 0) {
+        s[0] = 0;
+    } else if (rec != 0) {
+        func_0204abc8(s, func_020850f8(rec->h0 + 0x4662, 0, 0));
+        if (func_02048a78(id) != 0) {
+            if (rec->fl == 1) {
+                func_0204ac60(s, s, func_020850f8(0x4661, 0, 0));
+            } else {
+                func_0204ac60(s, s, func_020850f8(0x4660, 0, 0));
+            }
+        }
+        if (rec->f4 != 0) {
+            func_0204ac60(s, s, func_020850f8(0x465f, 0, 0));
+            func_0204ac60(s, s, func_020850f8(rec->f4 + 0x46bc, 0, 0));
+        }
+        n = func_0204ab94(s) - 1;
+        TAIL(s, n);
+        if (rec->f12 != 0) {
+            func_0204adf8(s, s, func_020850f8(rec->f12 + 0x46c4, 0, 0));
+            n = func_0204ab94(s) - 1;
+            TAIL(s, n);
+        }
+    } else if (rng2(id)) {
+        func_0204abc8(s, func_020850f8(0x4686, 0, 0));
+        n = func_0204ab94(s) - 1;
+        TAIL(s, n);
+    }
+    t = func_020850f8(id + 0x9858, 0, 0);
+    len = func_0204ab94(s);
+    if (len + func_0204ab30(t) <= 0xc8) func_0204adf8(s, s, t);
+}

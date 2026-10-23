@@ -1,0 +1,104 @@
+#include "types.h"
+
+typedef struct {
+    u8 p0[0x7c];
+    u32 f7c;
+    u8 f80;
+    u8 p1[0x22];
+    u8 fa3;
+    s32 fa4;
+    u32 fa8_0 : 1;
+    s32 fa8_1 : 1;
+    u32 fa8_2 : 3;
+    s32 fa8_5 : 1;
+    u32 fa8_6 : 1;
+    u32 fa8_r : 25;
+    u8 pac[0x24];
+    u8 fd0;
+    u8 pd1[0x23];
+    s32 ff4;
+} O;
+
+typedef struct {
+    u8 p0[0x24];
+    u16 f24;
+    u8 p1[2];
+    u32 f28;
+} D;
+
+typedef struct {
+    u32 cmd;
+    D *d;
+} M;
+
+extern void func_020e52fc(O *o);
+extern void func_02009650(void *src, void *dst, s32 n);
+extern void func_020e5efc(O *o, u16 v);
+extern s32 func_0205355c(s32 h);
+extern void func_020e1df4(O *o);
+extern void func_020e1da0(O *o);
+extern void func_020e1cc0(s32 h);
+extern void func_0205373c(s32 h);
+extern void func_0205361c(s32 *h);
+
+s32 func_020e1e48(O *o, M *m)
+{
+    D *d;
+    s32 r;
+    switch (m->cmd) {
+    case 1:
+        d = m->d;
+        func_020e52fc(o);
+        func_02009650(d, o->pac, 0x24);
+        o->fd0 = 0;
+        o->ff4 = -1;
+        o->f80 = 0x80;
+        o->f7c = d->f28;
+        o->fa8_6 = 1;
+        func_020e5efc(o, d->f24);
+        break;
+    case 5:
+        o->fa8_5 = 1;
+        break;
+    case 8:
+        switch (o->fa3) {
+        case 1:
+            if (o->fa8_5) {
+                r = func_0205355c(o->ff4);
+                if (r != 2 && r != 3) {
+                    goto e1;
+                }
+                o->fa3 = 2;
+            e1:;
+            }
+            break;
+        case 2:
+            if (o->fa8_1) {
+                func_020e1df4(o);
+            }
+            break;
+        case 3:
+            if (o->ff4 != -1) {
+                r = func_0205355c(o->ff4);
+                if (r != 5 && r != 6) {
+                    goto e2;
+                }
+                func_020e1da0(o);
+            e2:;
+            }
+            break;
+        }
+        break;
+    case 6:
+        func_020e1cc0(o->ff4);
+        break;
+    case 2:
+        if (o->ff4 != -1) {
+            func_0205373c(o->ff4);
+            func_0205361c(&o->ff4);
+            o->ff4 = -1;
+        }
+        break;
+    }
+    return 0;
+}

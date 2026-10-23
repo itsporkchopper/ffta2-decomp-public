@@ -1,0 +1,26 @@
+#include "types.h"
+
+extern s32 data_02131690[2][2];
+extern s32 data_02131644[];
+extern void func_020b1754(s32 p, s32 a);
+
+void func_020dffe4(s32 a)
+{
+    s32 i, j;
+
+    i = 0;
+    goto c1;
+b1:
+    j = 0;
+    goto c2;
+b2:
+    if (data_02131690[i][j] != 0) func_020b1754(data_02131690[i][j] + 0x24, a);
+    j++;
+c2:
+    if (j < 2) goto b2;
+    i++;
+c1:
+    if (i < 2) goto b1;
+    if (data_02131644[8] != 0) func_020b1754(data_02131644[8] + 0x24, a);
+    if (data_02131644[6] != 0) func_020b1754(data_02131644[6] + 0x24, a);
+}
