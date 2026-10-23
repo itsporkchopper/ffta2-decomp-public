@@ -39,11 +39,7 @@ typedef struct V {
     u16 x, y, z;
 } V;
 
-typedef struct W {
-    u8 e0, e1;
-    s8 d0, d1;
-    V v1, v2;
-} W;
+
 
 extern void func_02047564(u8, s8 *, s8 *);
 extern void func_02059694(O *, s32);
@@ -58,11 +54,17 @@ extern void func_0201f188(void *);
 #pragma opt_strength_reduction off
 void func_0205b110(S *self)
 {
-    A *a = self->f8;
-    W w;
+    s32 x1, z2, x2;
+    A *a;
     s32 i;
+    s32 z1;
+    V v2;
+    V v1;
+    s8 d[2];
+    u8 e[2];
 
-    func_02047564(a->f12, &w.d1, &w.d0);
+    a = self->f8;
+    func_02047564(a->f12, &d[1], &d[0]);
     func_02059694(a->f8, 0);
     goto cond;
 body:
@@ -71,28 +73,38 @@ cond:
     if (func_0205f014(a->f0, a->f8, 3, a->f12, 0, 0, 0) == 0) goto body;
     a->f8->f32 += 0x30;
     self->fc(1);
-    a->f8->f30 = a->f4->f30 + w.d1 * 8;
-    a->f8->f34 = a->f4->f34 + w.d0 * 8;
-    w.v1 = *(V *)&a->f4->f30;
-    func_0205d9f8(a->f4, &w.e1, &w.e0);
-    a->f8->f32 = func_0205f3d4(func_0205d820(a->f8), w.e1, w.e0);
-    w.v2 = *(V *)&a->f8->f30;
+    a->f8->f30 = a->f4->f30 + d[1] * 8;
+    a->f8->f34 = a->f4->f34 + d[0] * 8;
+    v1 = *(V *)&a->f4->f30;
+    func_0205d9f8(a->f4, &e[1], &e[0]);
+    a->f8->f32 = func_0205f3d4(func_0205d820(a->f8), e[1], e[0]);
+    v2 = *(V *)&a->f8->f30;
     func_02059694(a->f8, 1);
     func_0205e974(a->f8, 0);
-    for (i = 0; i < 6; i++) {
+    i = 0;
+    x2 = (s16)v2.x;
+    z2 = (s16)v2.z;
+    x1 = (s16)v1.x;
+    z1 = (s16)v1.z;
+    goto lc;
+lb:
+    {
         func_0205e974(a->f8, i * 31 / 6);
-        a->f8->f30 = (s16)w.v2.x + (6 - i) * w.d0 * 2;
-        a->f8->f34 = (s16)w.v2.z + (6 - i) * w.d1 * 2;
-        a->f4->f30 = (s16)w.v1.x - (i * w.d1 * 8) / 6;
-        a->f4->f34 = (s16)w.v1.z - (i * w.d0 * 8) / 6;
+        a->f8->f30 = x2 + (6 - i) * d[0] * 2;
+        a->f8->f34 = z2 + (6 - i) * d[1] * 2;
+        a->f4->f30 = x1 - (i * d[1] * 8) / 6;
+        a->f4->f34 = z1 - (i * d[0] * 8) / 6;
         self->fc(1);
+        i++;
     }
+lc:
+    if (i < 6) goto lb;
     func_0205e974(a->f8, 0x1f);
-    a->f8->f30 = w.v2.x;
-    a->f8->f32 = w.v2.y;
-    a->f8->f34 = w.v2.z;
-    a->f4->f30 = (s16)w.v1.x - w.d1 * 8;
-    a->f4->f34 = (s16)w.v1.z - w.d0 * 8;
+    a->f8->f30 = v2.x;
+    a->f8->f32 = v2.y;
+    a->f8->f34 = v2.z;
+    a->f4->f30 = (s16)v1.x - d[1] * 8;
+    a->f4->f34 = (s16)v1.z - d[0] * 8;
     a->f8->fc4->f12 = 0;
     a->f8->fc4 = func_020415ec(a->f8->fc4, a->f8->fc4);
     func_0201f188(a);

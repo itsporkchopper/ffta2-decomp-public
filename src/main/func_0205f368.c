@@ -1,0 +1,21 @@
+#include "types.h"
+
+extern void func_02090384(void *b);
+extern void *func_0205d784(void *a, s32 b, s32 c);
+extern void *func_0205d820(void *a);
+extern s32 func_020621f8(void *a);
+extern s32 func_020428b4(void *b);
+
+s32 func_0205f368(void *a, s32 b, s32 c, void *d)
+{
+    u32 buf[3];
+    s32 x;
+    void *r;
+    func_02090384(buf);
+    x = 0;
+    r = func_0205d784(a, b, c);
+    if (r != 0 && r != d) {
+        if (func_020621f8(func_0205d820(d)) == 0) x = 0x40;
+    }
+    return x + func_020428b4(buf) + 0x40;
+}

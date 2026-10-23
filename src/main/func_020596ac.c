@@ -9,6 +9,7 @@ typedef struct { u8 p[0x2000]; S s; } A;
 BOOL func_020596ac(A *a, u32 id)
 {
     N *n = a->s.f5a0;
+    u8 *base;
     s32 i;
     goto c1;
 b1:
@@ -20,7 +21,7 @@ b1:
 c1:
     if (n != 0) goto b1;
     if (a->s.f5ac != 0) {
-        u8 *base = a->s.f5ac + 0x48;
+        base = a->s.f5ac + 0x48;
         i = 0;
         goto c2;
 b2:

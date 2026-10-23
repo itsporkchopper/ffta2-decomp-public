@@ -1,0 +1,50 @@
+#include "types.h"
+
+typedef struct { u8 pad[0x144]; u32 f144; } I;
+typedef struct N { struct N *next; u8 pad[0xc]; I *p10; } N;
+typedef struct {
+    u8 pad[0x2000];
+    u8 pad2[0x5a4];
+    u32 f5a4;
+    u8 pad3[0x8];
+    N **f5b0;
+    N *f5b4[5];
+} W;
+
+extern const u16 data_02119c70[];
+extern u32 func_020582bc(u32, u32);
+extern N *func_02041624(N *, u32);
+extern N *func_020415ec(N *, N *);
+extern N *func_020415d8(N *, N *);
+extern void func_0203f4bc(u32, I *, I *);
+extern void func_02065e5c(void *, N *, u32, u32);
+extern void func_0203ed18(I *, u32, u32);
+
+void func_0205848c(W *w, void *o, u32 msg, u32 a3)
+{
+    s32 i;
+    s32 z;
+    N *n;
+    u32 t;
+    const u16 *tab = data_02119c70;
+    if (msg != 0x91) return;
+    i = z = 0;
+    t = (u16)a3;
+    goto cond;
+body:
+    n = func_02041624(w->f5b4[i], func_020582bc(t, i) | (tab[i] << 16));
+    w->f5b4[i] = func_020415ec(w->f5b4[i], n);
+    w->f5b4[i] = func_020415d8(w->f5b4[i], n);
+    if (w->f5b0[i] != 0) {
+        w->f5b0[i]->p10->f144 &= ~1;
+        func_0203f4bc(w->f5a4, n->p10, w->f5b0[i]->p10);
+    }
+    n->p10->f144 |= 1;
+    n->p10->f144 &= ~0x80;
+    func_02065e5c(o, n, 0, 0);
+    func_0203ed18(n->p10, z, 1);
+    w->f5b0[i] = n;
+    i++;
+cond:
+    if (i < 5) goto body;
+}

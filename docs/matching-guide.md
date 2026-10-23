@@ -583,3 +583,12 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `if (i != 3 && i != 4 && i != 5) goto go; return; go:`.
 - Spill slot order: use a separate variable set per block and order their
   declarations.
+- `#pragma opt_loop_invariants off` stops mwcc hoisting `e + x*4` out of a
+  loop. Typed 2D tables (`e->tab[w][j]`) fixed hoist order where raw row
+  pointers did not. A dead `p = 0;` before `goto exit` keeps the ROM's
+  `blt body; b exit` loop tail.
+- `c ? 0 : (A, 1)` (comma operand) gave eq-first conditional moves.
+- A stack flag below a small array: put both in one local struct, flag
+  first.
+- A lone `bx lr` symbol after a function ending in an unconditional `b` is
+  that function's unreachable epilogue; `find_fragments.py --merge` folds it.

@@ -1,0 +1,64 @@
+#include "types.h"
+
+typedef struct Q {
+    u8 pad[0x12];
+    u16 f12;
+} Q;
+
+typedef struct O {
+    u8 pad[0x5a];
+    u8 f5a;
+    u8 pad2[0xc4 - 0x5b];
+    Q *fc4;
+} O;
+
+typedef struct X {
+    O *o;
+    u32 cnt;
+} X;
+
+typedef struct S {
+    u8 pad[8];
+    X *f8;
+    void (*fc)(s32);
+} S;
+
+extern void func_0205e930(O *, s32);
+extern void func_0205e974(O *, u8);
+extern void func_02059694(O *, s32);
+extern void *func_020415ec(void *, void *);
+extern void func_0201f188(void *);
+
+void func_0205b74c(S *self)
+{
+    X *x = self->f8;
+    s32 v;
+    s32 step;
+    u32 i;
+    func_0205e930(x->o, 1);
+    v = x->o->f5a << 12;
+    if (x->cnt != 0 && v != 0) {
+        step = v / x->cnt;
+        if (step <= 0) step = 1;
+        i = 0;
+        goto lc;
+    lb:
+        {
+            v -= step;
+            if (v < 0) v = 0;
+            func_0205e930(x->o, 0);
+            func_0205e974(x->o, v >> 12);
+            func_0205e930(x->o, 1);
+            self->fc(1);
+            i++;
+        }
+    lc:
+        if (i < x->cnt) goto lb;
+    }
+    func_0205e930(x->o, 0);
+    func_0205e974(x->o, 0);
+    func_02059694(x->o, 0);
+    x->o->fc4->f12 = 0;
+    x->o->fc4 = func_020415ec(x->o->fc4, x->o->fc4);
+    func_0201f188(x);
+}
