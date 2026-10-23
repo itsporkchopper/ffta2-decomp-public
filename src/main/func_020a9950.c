@@ -1,6 +1,7 @@
 #include "types.h"
 typedef struct { u32 f0; u32 f4; u32 f8; void (*cb)(s32); } T;
-extern struct { u16 h0; u16 h2; u8 a : 1; u8 b : 1; u8 c : 1; } data_021301ec;
+typedef struct { u16 h0; u16 h2; u8 a : 1; u8 b : 1; u8 c : 1; } ZZ;
+extern ZZ data_021301ec;
 extern struct { u8 pad[0x14]; u32 f14; } data_02130174;
 extern struct { u8 pad[0x1b0]; s32 f1b0; } data_02130510;
 extern s32 func_020a9804(s32);
@@ -10,9 +11,9 @@ extern s32 func_020aa05c(void);
 extern void func_020af770(s32);
 extern s32 func_02084af8(s32, s32, s32);
 extern s32 func_02084a98(s32);
-extern void func_020af834(void);
+extern void func_020af834(u32);
 extern void func_02084d38(s32);
-extern void func_020af900(void);
+extern void func_020af900(u32);
 extern s32 func_020ac110(void);
 extern s32 func_020ac100(void);
 extern void func_020883f4(s32, s32, s32);
@@ -50,9 +51,9 @@ c3: if (func_02084a98(0xe) != 2) goto b3;
 goto c4;
 b4: s->cb(1);
 c4: if (func_02084a98(0xf) != 2) goto b4;
-    if (data_021301ec.h0 != 0 && data_021301ec.b == 0) func_020af834();
+    { ZZ *g = &data_021301ec; if (g->h0 != 0 && g->b == 0) func_020af834(g->h0); }
     if (r4 != 0) func_02084d38(0xe);
-    if (data_021301ec.h2 != 0 && data_021301ec.b == 0) func_020af900();
+    { ZZ *g = &data_021301ec; u32 hh = g->h2; if (hh != 0 && g->b == 0) func_020af900(hh); }
     if (r5 != 0) func_02084d38(0xf);
     if (data_021301ec.c == 1) {
 goto c5;

@@ -78,7 +78,6 @@ H *func_020b1084(C *c, u32 a, u32 id, u32 arg)
     s32 n;
     s32 i;
     s32 k;
-    s32 hsz;
 
     h = func_020a3ad8(a, id);
     k = 0;
@@ -87,7 +86,6 @@ H *func_020b1084(C *c, u32 a, u32 id, u32 arg)
     }
     n = h->n;
     sz = n * 4;
-    hsz = sz;
     p = func_020afa98(h);
     i = 0;
     goto c1;
@@ -106,7 +104,7 @@ c1:
     c->a = a;
     c->f1c_2 = 0;
     p = func_020afa98(h);
-    e = (El *)((u8 *)c->arr + hsz);
+    e = (El *)((u8 *)c->arr + n * 4);
     i = 0;
     goto c2;
 b2:

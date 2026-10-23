@@ -5,7 +5,7 @@ extern s32 func_02087e78(s32);
 extern void func_020880d8(s32, s32);
 extern s32 func_02086dfc(s32);
 extern void func_02101304(void);
-extern void func_020a1b3c(void);
+extern void func_020a1b3c(s32);
 extern void func_021013f4(void);
 extern void func_020a6ad0(void);
 extern u16 *func_021143f0(s32, s32);
@@ -28,7 +28,7 @@ s32 func_020a9804(s32 a)
     data_02130174.h0 = 0;
     data_02130174.h2 = 0;
     data_02130174.f10 = 0;
-    func_020a1b3c();
+    func_020a1b3c(0);
     func_021013f4();
     func_020a6ad0();
     data_0211d2ac.fc = -1;

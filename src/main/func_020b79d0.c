@@ -1,0 +1,50 @@
+#include "types.h"
+
+typedef struct {
+    u32 a : 8;
+    u32 b : 8;
+    u32 c : 8;
+    u32 d : 1;
+    u32 e : 1;
+    u32 rest : 6;
+} W;
+
+extern u32 func_020b4e18(s32 o, s32 n);
+extern void func_02009594(void *p, s32 v, s32 n);
+extern s32 func_020b7504(s16 n, void *p, s32 o, W *w);
+extern s32 func_020b7218(s16 n, void *p, void *b, s32 o, s32 d, W *w);
+
+static inline BOOL t1(s32 o) { return (func_020b4e18(o, 8) & 1) != 0; }
+static inline BOOL t4(s32 o) { return (func_020b4e18(o, 8) & 4) != 0; }
+
+s32 func_020b79d0(s32 n, void *buf, s32 obj, s32 d)
+{
+    void *p = 0;
+    s32 ok = 1;
+    W w;
+    s32 r;
+
+    if (!t1(obj)) {
+        if (!t4(obj)) {
+            ok = 0;
+        }
+    }
+    if (ok == 0) {
+        return 0;
+    }
+    if (buf != 0) {
+        func_02009594(buf, 0, n * 8);
+        p = (u8 *)buf + (n / 2) * 8;
+    }
+    func_02009594(&w, 0, 4);
+    w.e = 1;
+    w.d = 1;
+    w.b = 3;
+    w.c = 1;
+    n = n / 2;
+    r = func_020b7218(func_020b7504(n, p, obj, &w), p, buf, obj, d, &w);
+    if (p != 0) {
+        func_02009594(p, 0, n * 8);
+    }
+    return r;
+}

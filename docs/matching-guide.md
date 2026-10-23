@@ -775,3 +775,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Open: a hoisted `mov rX,#stride` the ROM schedules before
   `add rB,rP,#K` with pointer and stride in different registers
   (func_020ad82c, func_020ad8fc, func_020ad9e4, func_020ade84).
+- A switch on 0x4000xxxx/0x8000xxxx/0xc000xxxx constants needs a signed
+  s32 switch variable. Soft-float int->float math reproduces from plain C
+  (`_fflt/_fdiv/_fmul/_fsub/_ffix`).

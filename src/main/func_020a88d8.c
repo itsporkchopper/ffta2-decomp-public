@@ -69,13 +69,18 @@ void func_020a88d8(void)
     u8 kk;
     s32 j;
     s32 v;
-    s32 i;
+    s32 i0;
+    s32 i1;
+    s32 i2;
+    s32 i3;
+    s32 i4;
+    s32 i5;
 //ENDDECL
     if (func_020a87e8() == 0) return;
-    i = 0;
+    i0 = 0;
     goto cq;
 bq:
-    q = &data_0213050c->q[i];
+    q = &data_0213050c->q[i0];
     if (q->h != 0) {
         if (func_02020000() != 0) {
             func_0201ffe8(q->h);
@@ -86,9 +91,9 @@ bq:
             }
         }
     }
-    i++;
+    i0++;
 cq:
-    if (i < 0x18) goto bq;
+    if (i0 < 0x18) goto bq;
     switch (data_02130510.f1b0) {
     case 0:
         return;
@@ -110,22 +115,22 @@ c1:
             if (j < n1) goto b1;
             goto L3;
         }
-        i = 0;
+        i1 = 0;
         goto c1b;
 b1b:
-        if (data_0213073c[i * 0x30] != 0) {
-            u8 s0 = data_02130768[i * 0x30];
-            u8 s1 = data_02130769[i * 0x30];
+        if (data_0213073c[i1 * 0x30] != 0) {
+            u8 s0 = data_02130768[i1 * 0x30];
+            u8 s1 = data_02130769[i1 * 0x30];
             s32 n;
             if (s1 < s0 / 2) n = s1 + 1; else n = s0 - s1;
             if (s1 == s0 - 1) data_02130510.f6bc = 1; else data_02130510.f6bc = 0;
-            func_020ac1bc(*(u32 *)(data_02130740 + (u32)i * 0x30), data_02130744 + (u32)i * 0x30, n << 12);
-            data_0213073c[i * 0x30] = 0;
+            func_020ac1bc(*(u32 *)(data_02130740 + (u32)i1 * 0x30), data_02130744 + (u32)i1 * 0x30, n << 12);
+            data_0213073c[i1 * 0x30] = 0;
             goto L2;
         }
-        i++;
+        i1++;
 c1b:
-        if (i < 0x18) goto b1b;
+        if (i1 < 0x18) goto b1b;
         if (data_02130510.b6d5 != 0) {
             data_02130510.b6d5--;
         } else if (data_02130510.fb7 == 0) {
@@ -141,13 +146,13 @@ c1b:
     case 2:
     L2:
         res = 1;
-        i = 0;
+        i2 = 0;
         goto c2;
 b2:
-        e = &data_02130510.e[i];
+        e = &data_02130510.e[i2];
         v = e->fc;
         if (v == 0) {
-            if (i == 4 && data_02130510.f6bc != 0) {
+            if (i2 == 4 && data_02130510.f6bc != 0) {
                 res = 0;
                 data_02130510.f1b8 += data_02130510.f1bc;
                 if (data_02130510.f1b8 >= 0x2000 && data_02130510.f1bc >= 0) {
@@ -167,9 +172,9 @@ b2:
                 e->f4 = v;
             }
         }
-        i++;
+        i2++;
 c2:
-        if (i < 9) goto b2;
+        if (i2 < 9) goto b2;
         if (res != 0) {
             data_02130510.f6bc = 1;
             data_02130510.f1b0 = 1;
@@ -187,18 +192,18 @@ c2:
         goto c3;
 b3:
         h = x->ids[j];
-        i = 0;
+        i3 = 0;
         goto c3b;
 b3b:
-        e = &data_02130510.e[i];
+        e = &data_02130510.e[i3];
         if (e->key == h) {
             e->f6 += e->f8;
             e->f8 += 1;
             if (e->f6 < 0xe8) found = 0;
         }
-        i++;
+        i3++;
 c3b:
-        if (i < 9) goto b3b;
+        if (i3 < 9) goto b3b;
         if (h == data_02130510.e[4].key) {
             data_02130510.fb1 = 0;
             func_020a6bd4();
@@ -215,15 +220,15 @@ c3:
         }
     L3b:
         x = &data_021306d8;
-        i = 0;
+        i4 = 0;
         goto c3c;
 b3c:
-        e = &data_02130510.e[i];
+        e = &data_02130510.e[i4];
         e->f6 = 0xb8;
         e->f8 = 0;
-        i++;
+        i4++;
 c3c:
-        if (i < 9) goto b3c;
+        if (i4 < 9) goto b3c;
         j = 0;
         goto c3d;
 b3d:
@@ -238,22 +243,22 @@ b3d:
         j++;
 c3d:
         if (j < x->b1) goto b3d;
-        i = 0;
+        i4 = 0;
         goto c3e;
 b3e:
-        if (func_020a5e30(data_02130510.e[i].key, x->n34, 9) == 0) {
-            func_020a5e60(data_02130510.e[i].key);
+        if (func_020a5e30(data_02130510.e[i4].key, x->n34, 9) == 0) {
+            func_020a5e60(data_02130510.e[i4].key);
         }
-        i++;
+        i4++;
 c3e:
-        if (i < 9) goto b3e;
+        if (i4 < 9) goto b3e;
         func_020a5dec(x->n34);
         kk = 0;
-        i = 0;
+        i4 = 0;
         goto c3f;
 b3f:
-        e = &data_02130510.e[i];
-        if (i < 4) {
+        e = &data_02130510.e[i4];
+        if (i4 < 4) {
             e->key = 0;
         } else {
             j = 0;
@@ -261,17 +266,17 @@ b3f:
             goto c3g;
 b3g:
             h = x->ids[j];
-            if (kk + i < 9) {
-                if (data_02130510.e[kk + i].key == h) kk = kk + 1;
+            if (kk + i4 < 9) {
+                if (data_02130510.e[kk + i4].key == h) kk = kk + 1;
             }
             j++;
 c3g:
             if (j < n1) goto b3g;
-            e->key = x->n34[i];
+            e->key = x->n34[i4];
             e->f2d = (func_020b4e18(e->key, 8) & 1) != 0;
-            e->f4 = data_0211d2bc[i + kk];
-            e->fa = data_0211d2bc[i];
-            if (i == 4) {
+            e->f4 = data_0211d2bc[i4 + kk];
+            e->fa = data_0211d2bc[i4];
+            if (i4 == 4) {
                 e->fc = func_02002c84((e->fa - e->f4) * 2, 10);
             } else {
                 e->fc = func_02002c84(e->fa - e->f4, 10);
@@ -279,9 +284,9 @@ c3g:
             e->b2c = 0;
             func_020a6c08(e->f10, e->key);
         }
-        i++;
+        i4++;
 c3f:
-        if (i < 9) goto b3f;
+        if (i4 < 9) goto b3f;
         data_02130510.f1b0 = 2;
         x->b0 = 0;
         if (data_02130510.f6bc != 0) {
@@ -294,10 +299,10 @@ c3f:
         return;
     case 4:
         res = 1;
-        i = 0;
+        i5 = 0;
         goto c4;
 b4:
-        e = &data_02130510.e[i];
+        e = &data_02130510.e[i5];
         if (e->fc != 0) {
             s32 v = e->f4 + e->fc;
             res = 0;
@@ -308,9 +313,9 @@ b4:
                 e->f4 = v;
             }
         }
-        i++;
+        i5++;
 c4:
-        if (i < 9) goto b4;
+        if (i5 < 9) goto b4;
         if (res != 0) {
             data_02130510.f6bc = 1;
             data_02130510.f1b0 = 0;

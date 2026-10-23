@@ -18,7 +18,10 @@ typedef struct {
 
 void func_020b0d4c(O *o, u32 n)
 {
-    u16 v = (n * o->d->h0c) / 100;
+    u32 t = o->d->h0c;
+    u16 v;
+    t = t * n;
+    v = t / 100;
     o->h10 = v;
     o->f = (v != 0);
     o->h = 1;

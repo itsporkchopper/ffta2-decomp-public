@@ -61,14 +61,12 @@ s32 func_020b3490(S *s, s32 *msg)
     T *t;
     s32 x;
     s32 m = *msg;
-    if (m == 1) goto end;
-    if (m != 0xb) {
-        return func_020b27f8(s, 0);
-    }
+    if (m != 1) {
+        if (m == 0xb) {
     t = s->f4;
     x = 0;
     func_020b3208(s, t, s->f44);
-    if (t->b7 == 0 && t->faa != 0) {
+    if (t->b7 != 0 && t->faa != 0) {
         u32 v;
         s32 n;
         s32 nx;
@@ -76,10 +74,10 @@ s32 func_020b3490(S *s, s32 *msg)
         w.fe = t->fac;
         w.ff = t->fad;
         w.f0 = -t->fb0;
+        nx = -s->f1c;
         if (t->lo == 0) {
             x += t->h20 - 7;
         }
-        nx = -s->f1c;
         w.f4 = nx + (x + t->fae);
         w.f6 = -s->f1e;
         w.fa = t->f9c;
@@ -94,6 +92,9 @@ s32 func_020b3490(S *s, s32 *msg)
         w.fc = func_02019d3c(n, t->f9e);
         func_020508f0(&w);
     }
-end:
+        } else {
+            return func_020b27f8(s, 0);
+        }
+    }
     return 0;
 }
