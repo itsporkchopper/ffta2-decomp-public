@@ -1,0 +1,54 @@
+#include "types.h"
+typedef struct { u8 n; u8 p1; u16 f2; void *f4; u32 f8; u32 fc; u32 f10; void *f14; void *f18; u32 f1c; void *f20; } G;
+extern G data_0212e4b0;
+extern s32 data_0211c9a8;
+extern u8 data_0211c9ec[];
+extern u8 data_0211ca0c[];
+extern void *func_02086094();
+extern void func_02009594(void *, u32, u32);
+extern void func_02009650(void *, void *, u32);
+extern void func_020842f0(void);
+extern void func_0208433c(void);
+extern u32 func_0201fe38();
+extern u32 func_0201fea0(void);
+extern void *func_02084244();
+extern void func_0201ffa4();
+extern void func_0201ffe8();
+extern void func_0208610c();
+void func_02084408(void)
+{
+    u32 h, sz;
+    u8 *p;
+    void *t;
+    u32 c;
+    data_0212e4b0.f20 = func_02086094(9, 0x2400);
+    func_02009594(data_0212e4b0.f20, 0, 0x2400);
+    data_0212e4b0.f2 = 0;
+    data_0212e4b0.f10 = 0;
+    data_0212e4b0.fc = 0;
+    data_0212e4b0.f8 = 0;
+    data_0212e4b0.f1c = 0;
+    func_020842f0();
+    func_0208433c();
+    data_0212e4b0.f14 = data_0212e4b0.f18 = data_0212e4b0.n = 0;
+    data_0211c9a8 = data_0212e4b0.n - 1;
+    data_0212e4b0.f4 = 0;
+    h = func_0201fe38(data_0211c9ec);
+    sz = func_0201fea0();
+    t = func_02084244();
+    data_0212e4b0.f4 = t;
+    func_0201ffa4(h, t, sz);
+    func_0201ffe8(h);
+    h = func_0201fe38(data_0211ca0c);
+    sz = func_0201fea0();
+    p = func_02086094(5, sz);
+    func_0201ffa4(h, p, sz);
+    func_0201ffe8(h);
+    c = p[0];
+    data_0212e4b0.n = c;
+    data_0212e4b0.f18 = func_02084244(c << 5);
+    data_0212e4b0.f14 = func_02084244(data_0212e4b0.n << 5);
+    func_02009650(p + 1, data_0212e4b0.f18, data_0212e4b0.n << 5);
+    func_02009650(p + 1, data_0212e4b0.f14, data_0212e4b0.n << 5);
+    func_0208610c(p);
+}

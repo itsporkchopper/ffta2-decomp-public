@@ -1,0 +1,61 @@
+#include "types.h"
+
+typedef struct { u8 pad[8]; s32 state; } S;
+extern s32 func_02020014(void);
+extern void func_02020070(s32);
+extern s32 func_02091b04(void);
+extern void func_0208871c(void);
+extern void func_020912b8(s32);
+extern void func_020894b8(s32);
+extern s32 func_020885bc(void);
+extern void func_02088798(void);
+extern s32 func_02088b58(void);
+extern s32 func_020ab6e8(void);
+extern void func_020887b0(void);
+extern void func_020912e4(void);
+extern u16 func_020894e8(void);
+extern void func_0201f4f8(u16);
+extern void func_021013d4(s32);
+
+void func_02088db0(S *s)
+{
+    switch (s->state) {
+    case 0:
+        if (func_02020014() == 0) return;
+        if (func_02091b04() == 0) {
+            func_02020070(0x40000);
+        } else {
+            func_02020070(0x800);
+        }
+        func_0208871c();
+        func_020912b8(0x82);
+        func_020894b8(0);
+        s->state = 1;
+        return;
+    case 1:
+        if (func_020885bc() == 0) return;
+        func_02088798();
+        s->state = 2;
+        return;
+    case 2:
+        s->state = func_02088b58();
+        return;
+    case 3:
+        if (func_020ab6e8() != 0) s->state = 4;
+        return;
+    case 4:
+        func_020887b0();
+        func_020912e4();
+        s->state = 5;
+        return;
+    case 5: {
+        u32 v = func_020894e8();
+        func_0201f4f8(v & 0x7fff);
+        if (v & 0x8000) func_021013d4(0x14);
+        s->state = 6;
+        return;
+    }
+    case 6:
+        return;
+    }
+}

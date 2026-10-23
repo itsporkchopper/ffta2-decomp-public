@@ -1,0 +1,24 @@
+#include "types.h"
+
+extern struct { u8 pad[9]; u8 f9; } data_0212ee1e;
+extern u32 data_0212f28c;
+extern u32 data_0212f280;
+extern void func_020dff30(s32 a);
+extern void func_020a3924(u32 a);
+extern void func_02088864(void);
+extern void func_0206d530(void);
+
+void func_02088994(void)
+{
+    if (data_0212ee1e.f9 == 0) {
+        return;
+    }
+    func_020dff30(0);
+    func_020a3924(data_0212f28c);
+    data_0212f28c = 0;
+    func_020a3924(data_0212f280);
+    data_0212f280 = 0;
+    func_02088864();
+    func_0206d530();
+    data_0212ee1e.f9 = 0;
+}

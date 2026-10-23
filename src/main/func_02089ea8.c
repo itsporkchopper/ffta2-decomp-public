@@ -1,0 +1,114 @@
+#include "types.h"
+
+typedef struct T { u8 pad[0xc]; void (*f0c)(u32); } T;
+typedef struct A {
+    u8 b0; u8 p1[3]; u32 w[5]; u8 pad[0x3f0]; u16 h[5]; u8 pad2[0xfe];
+} A;
+typedef struct B {
+    u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; u16 h14; u16 h16; u8 pad18[2];
+    u8 b1a; u8 b1b; u8 b1c; u8 pad1d[3]; u32 f20; u32 f24; u8 pad28[0x10];
+    u8 b38; u8 pad39[0x13];
+} B;
+typedef struct F { u32 lo : 12; s32 f : 1; u32 rest : 19; } F;
+typedef struct P { u8 pad[0x11]; u8 f11; } P;
+typedef struct Q { u32 w[3]; u16 h10; u16 h12; } Q;
+
+extern P *func_020bcb88(void);
+extern F *func_020bca7c(void);
+extern void func_02009594(void *p, u32 v, u32 n);
+extern u32 func_020e0ea0(void);
+extern u32 func_020850f8(u32 a, u32 b, u32 c);
+extern u32 func_02055ab0(B *b, A *a);
+extern void func_020538e0(u32 h);
+extern void func_0205370c(u32 h);
+extern void func_0205668c(u32 h, u32 f);
+extern s32 func_0201d61c(void);
+extern s32 func_0201d62c(void);
+extern s32 func_020f1aac(void);
+extern s32 func_020f1b68(void);
+extern void func_020e6338(Q *q);
+extern u32 func_0205355c(u32 h);
+extern void func_020e639c(void);
+extern void func_0205373c(u32 h);
+extern s32 func_02053aa8(u32 h);
+extern void func_0205361c(u32 *h);
+
+s32 func_02089ea8(T *t, u16 b)
+{
+    P *p;
+    B bb;
+    A a;
+    Q q;
+    u32 h;
+    s32 r = -1;
+    u32 n = 5;
+    s32 i;
+    u16 *hp;
+
+    p = func_020bcb88();
+    func_02009594(&bb, 0, 0x4c);
+    bb.f20 = 0;
+    bb.f24 = 0;
+    func_02009594(&a, 0, 0x510);
+    bb.f4 = 1;
+    bb.f8 = 1;
+    bb.fc = 3;
+    bb.h14 = 0;
+    bb.h16 = func_020e0ea0() - 0xd4;
+    a.w[0] = func_020850f8(0x23c4, 0, 0);
+    a.h[0] = 0;
+    a.w[1] = func_020850f8(0x2399, 0, 0);
+    a.h[1] = 1;
+    a.w[2] = func_020850f8((u16)(p->f11 != 0 ? 0x23c7 : 0x239a), 0, 0);
+    a.h[2] = 2;
+    a.w[3] = func_020850f8(0x2348, 0, 0);
+    a.h[3] = 3;
+    a.w[4] = func_020850f8(0x23d4, 0, 0);
+    bb.f20 = 7;
+    a.h[4] = 4;
+    a.b0 = n;
+    bb.b1a = n;
+    bb.b1b = 0;
+    bb.b1c = 0;
+    bb.b38 = 0x48;
+    hp = a.h;
+    for (i = 0; i < (u8)n; i++) {
+        if (b == hp[i]) {
+            bb.b1b = i;
+            break;
+        }
+    }
+    h = func_02055ab0(&bb, &a);
+    func_020538e0(h);
+    func_0205370c(h);
+    if (func_020bca7c()->f == 0) func_0205668c(h, 0);
+    if (func_0201d61c() != 0) func_0205668c(h, 1);
+    if (func_0201d62c() != 0) func_0205668c(h, 1);
+    if (func_0201d61c() != 0) func_0205668c(h, 2);
+    if (func_020f1aac() + func_020f1b68() == 0) func_0205668c(h, 4);
+    func_02009594(&q, 0, 0x10);
+    q.w[2] = 0;
+    q.h10 = 0xfff;
+    q.h12 = 0xfff;
+    func_020e6338(&q);
+    for (;;) {
+        switch (func_0205355c(h)) {
+        case 7:
+            func_020e639c();
+            func_0205373c(h);
+            r = func_02053aa8(h);
+            break;
+        case 9:
+            r = -1;
+            func_020e639c();
+            func_0205373c(h);
+            break;
+        case 5:
+            func_0205361c(&h);
+            break;
+        case 6:
+            return r;
+        }
+        t->f0c(1);
+    }
+}

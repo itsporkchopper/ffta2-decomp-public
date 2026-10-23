@@ -1,0 +1,51 @@
+#include "types.h"
+typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
+typedef struct { u8 pad[0xc90c]; T *f90c; } S;
+typedef struct { u8 pad[0x10]; u8 f10, f11; u8 pad2[0x23]; u8 f35; u16 f36; u32 f38; } N;
+typedef struct { u32 pad : 17; u32 fl : 1; u32 pad2 : 6; u32 hi : 8; } R;
+extern N *func_0207b980(void *);
+extern N *func_0207b990(void *, N *);
+extern void func_02081f24(S *, N *, T *);
+extern void func_02081af8(S *, N *, u32);
+extern void func_020812dc(S *, N *);
+extern u32 func_020fae00(void *, u32, u32);
+extern u32 func_020face4(void *, u32);
+extern void func_020ba308(u32);
+extern u32 func_020b4e18(u32, u32);
+extern void func_020fab54(void *, u32, u32, u32, u32);
+extern R *func_020fad98(void);
+extern void func_02064028(void *);
+static inline BOOL bit(u32 h)
+{
+    return (func_020b4e18(h, 8) & 1) != 0;
+}
+void func_020826a0(S *self, void *list)
+{
+    R *r;
+    N *n = func_0207b980(list);
+    goto cond;
+body:
+    if (n->f35 == 2) goto A;
+    if (n->f35 != 0xc) goto L2;
+    func_02081f24(self, n, self->f90c);
+    goto tail;
+A:
+    func_02081af8(self, n, 0);
+    goto tail;
+L2:
+    if (n->f35 == 0xa) {
+        func_020ba308(func_020face4((u8 *)self + 0x328 + 0xc400, func_020fae00((u8 *)self + 0x328 + 0xc400, n->f10, n->f11)));
+    } else if (n->f35 == 0xb) {
+        u32 t = bit(n->f38);
+        func_020fab54((u8 *)self + 0x328 + 0xc400, (u8)n->f36, n->f10, n->f11, t);
+        r = func_020fad98();
+        r->fl = (bit(n->f38) == 0);
+        r->hi = (n->f36 & 0xff00) >> 8;
+    }
+    func_020812dc(self, n);
+tail:
+    func_02064028((u8 *)self + 0x1b8 + 0x9c00);
+    n = func_0207b990(list, n);
+cond:
+    if (n != 0) goto body;
+}

@@ -35,9 +35,9 @@ void func_02081f24(u8 *s, void *list, T *t)
     W w;
 /*D0*/
     s32 h;
-    N *n;
     s32 v;
     s32 cnt;
+    N *n;
     s32 k;
     s32 r;
 /*D1*/
@@ -52,14 +52,14 @@ b0:
     func_020496cc(h, t);
     func_02009594(&w.o, 0, 0x30);
     w.o.f08 = 1;
-    w.o.f00 = w.b2;
     w.o.f04 = &w.b2;
-    w.o.f0c = (void *)h;
-    w.o.f10 = (void *)func_02081e54;
-    w.o.f14 = n;
-    w.o.f18 = (void *)func_02081e54;
-    w.o.f1c = n;
     w.o.f20 = w.b1;
+    w.o.f0c = (void *)h;
+    w.o.f14 = n;
+    w.o.f1c = n;
+    w.o.f00 = w.b2;
+    w.o.f10 = (void *)func_02081e54;
+    w.o.f18 = (void *)func_02081e54;
     w.o.f21 = w.b0;
     func_020250a8(w.o.f24, func_0206deac(n->f10));
     func_0202443c(&w.o);

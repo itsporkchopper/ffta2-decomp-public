@@ -1,0 +1,92 @@
+#include "types.h"
+
+typedef struct T { u8 pad[0xc]; void (*f0c)(u32); } T;
+typedef struct E { u8 pad[4]; u8 f4; u8 f5; u8 f6; u8 f7; u8 pad2[0x24]; } E;
+typedef struct R { u8 pad0[4]; s32 f4; u8 pad8[0x24]; E e[1]; } R;
+
+extern s32 func_0210d9f0(u32 *p);
+extern u8 *func_0210da74(void);
+extern s32 func_0210d52c(T *t, u8 *b, u32 *p);
+extern s32 func_0210d550(u8 *b);
+extern s32 func_0210d59c(R *r, u32 *o);
+extern void func_0210d874(R *r, s32 a, s32 b);
+extern s32 func_0210d674(R *r, s32 a);
+extern s32 func_0210d6c4(R *r);
+extern u32 func_02089700(T *t, u32 a, u32 b);
+extern void func_0210d798(u8 *e, s32 a);
+extern u32 func_02083330(void);
+extern u32 func_0208333c(void);
+extern void func_0210d6f4(u8 *a, u32 b);
+extern void func_02089840(u8 *a, u32 b);
+extern s32 func_0210d770(T *t, s32 i, u8 *a, u32 *p);
+extern s32 func_020898bc(T *t, s32 i, u8 *a, u32 *p);
+extern s32 func_0210d828(T *t, R *r, s32 i, u32 *p);
+extern void func_0201e80c(T *t, u32 *h, u32 f);
+extern void func_0210ceb4(s32);
+
+#pragma opt_lifetimes off
+s32 func_020898e8(T *t, u32 *p)
+{
+    u32 x;
+    u32 h;
+    s32 r4;
+    s32 r5;
+    s32 r6;
+    R *r7;
+    u8 *r8;
+    s32 r11;
+    E *q;
+
+    if (func_0210d9f0(p) == 0) return 1;
+    r8 = func_0210da74();
+    if (func_0210d52c(t, r8, p) == 1) return 1;
+    r6 = 0;
+    r5 = func_0210d550(r8);
+    r7 = (R *)(r8 + r5 * 0xdc);
+    if (func_0210d59c(r7, &x) == 0) {
+        func_0210d874(r7, 2, r5);
+        r4 = r6;
+        r6 = 1;
+    } else {
+        r11 = func_0210d674(r7, 2);
+        r4 = func_0210d6c4(r7);
+        if (r11 >= 0) r7->e[r11].f5 = 1;
+        q = &((E *)((u8 *)r7 + 0x2c))[r4];
+        q->f4 = 1;
+        q->f5 = 0;
+        q->f6 = 2;
+        q->f7 = r5;
+        r7->f4 += 1;
+        if (r7->f4 == 0) {
+            r6 = 1;
+            r7->f4 = 1;
+        }
+    }
+    h = func_02089700(t, 0x90a5, 0x48);
+    func_0210d798((u8 *)r7 + 0x34 + r4 * 0x2c, 2);
+    func_0210d6f4(r8 + 0x1b8, func_02083330());
+    func_02089840(r8 + 0x35c0, func_0208333c());
+    if (func_0210d770(t, r4, r8 + 0x1b8, p) == 1) {
+        func_0201e80c(t, &h, 0);
+        return 1;
+    }
+    if (func_020898bc(t, r5, r8 + 0x35c0, p) == 1) {
+        func_0201e80c(t, &h, 0);
+        return 1;
+    }
+    if (func_0210d828(t, r7, (r5 + 1) & 1, p) == 1) {
+        func_0201e80c(t, &h, 0);
+        return 1;
+    }
+    if (r6 != 0) {
+        r4 = 0;
+        r7->f4 = r4;
+        if (func_0210d828(t, r7, r5, p) == 1) {
+            func_0201e80c(t, &h, r4);
+            return 1;
+        }
+    }
+    func_0201e80c(t, &h, 0);
+    func_0210ceb4(0);
+    return 0;
+}

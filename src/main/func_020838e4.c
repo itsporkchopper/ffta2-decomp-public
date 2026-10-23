@@ -1,0 +1,78 @@
+#include "types.h"
+extern void func_02084398(s32);
+extern void func_020882c4(void);
+extern void func_0204bed4(void);
+extern void func_02053260(void);
+extern s32 func_0201f568(void);
+extern void func_02084af8();
+extern void func_020e1010(void);
+extern void func_020e6694(void);
+extern void func_02088168();
+void func_020838e4(s32 r4)
+{
+    func_02084398(r4);
+    func_020882c4();
+    func_0204bed4();
+    func_02053260();
+    switch (r4) {
+    case 9:
+        func_02084af8(8, 0x34, 1);
+    case 7:
+        func_02084af8(8, 0x25, 1);
+        break;
+    case 3:
+        func_02084af8(8, 2, 1); func_02084af8(8, 3, 1); func_02084af8(8, 0xc, 1); func_02084af8(8, 0x25, 1); func_02084af8(8, 0xb, 1);
+        func_020e1010();
+        break;
+    case 2:
+        switch (func_0201f568()) {
+        case 0:
+            func_02084af8(8, 2, 1); func_02084af8(8, 3, 1); func_02084af8(8, 0xc, 1); func_02084af8(8, 0x25, 1); func_02084af8(8, 0xb, 1);
+            break;
+        case 2:
+            func_02084af8(8, 0x10, 1); func_02084af8(8, 0x2c, 1); func_02084af8(8, 4, 1); func_02084af8(8, 0xd, 1); func_02084af8(8, 0xb, 1); func_02084af8(8, 7, 1);
+            break;
+        case 3:
+            func_02084af8(8, 0x12, 1); func_02084af8(8, 0x32, 1); func_02084af8(8, 0xb, 1); func_02084af8(8, 0x27, 1); func_02084af8(8, 7, 1); func_02084af8(8, 2, 1); func_02084af8(8, 3, 1); func_02084af8(8, 0x18, 1);
+            break;
+        case 5:
+            func_02084af8(8, 7, 1); func_02084af8(8, 0xb, 1); func_02084af8(8, 0x25, 1);
+            break;
+        case 4:
+            func_02084af8(8, 7, 1);
+            break;
+        case 6:
+            func_02084af8(8, 7, 1);
+            break;
+        case 7:
+            func_02084af8(8, 0x34, 1); func_02084af8(8, 0x25, 1);
+            break;
+        case 1:
+        case 8:
+            break;
+        }
+        func_020e1010();
+        break;
+    case 4: case 5: case 6:
+        func_02084af8(8, 4, 1); func_02084af8(8, 0xd, 1); func_02084af8(8, 5, 1); func_02084af8(8, 7, 1);
+        if (r4 == 5) {
+            func_02084af8(8, 0x2c, 1); func_02084af8(8, 0x10, 1); func_02084af8(8, 0xb, 1); func_02084af8(8, 0x36, 1);
+        } else if (r4 == 6) {
+            func_02084af8(8, 0x10, 1); func_02084af8(8, 0xb, 1); func_02084af8(8, 0x36, 1);
+        } else if (r4 == 4) {
+            func_02084af8(8, 0x2c, 1); func_02084af8(8, 0x23, 1);
+            func_02084af8(6, 0x20, 1);
+            func_02084af8(6, 0x21, 1);
+            func_02084af8(6, 0x25, 1);
+            func_02084af8(6, 0xb, 1);
+        }
+        break;
+    case 8:
+        func_02084af8(8, 0x25, 1); func_02084af8(8, 6, 1); func_02084af8(8, 0x34, 1);
+        break;
+    case 10:
+        break;
+    }
+    func_020e6694();
+    func_02088168(0, 0x4650);
+}

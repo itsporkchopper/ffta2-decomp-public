@@ -39,21 +39,35 @@ static inline s32 fxr(float *p) {
     return (s32)v;
 }
 
+
+static inline void conv3(I3 *d, V4 *v) {
+    s32 z = fxr(&v->z);
+    s32 y = fxr(&v->y);
+    d->x = fxr(&v->x);
+    d->y = y;
+    d->z = z;
+}
+
+#pragma opt_propagation off
 void func_0207e270(O *o) {
-    O6 *s = o->f08;
     V4 vb, va;
     I3 ia, ib;
     V4 sb, sa;
     u8 buf[0x20];
-    s32 r8, sp8;
+    O6 *s;
     float t;
-    s32 r9;
+    s32 sp8;
+    s32 r8;
     Ent *e;
     u32 r8h;
     s32 r11;
     s32 i;
-    s32 iy, iz;
+    s32 iy;
+    u32 id;
+    s32 ly, lz;
+    s32 iz;
 
+    s = o->f08;
     if (s->b0) o->f0c(3);
     va = func_0204304c(s->f10, 3, 0.0f);
     vb = func_0204304c(s->f10, 3, s->f10->f40);
@@ -63,31 +77,15 @@ void func_0207e270(O *o) {
     sa.x = 100.0f * va.x;
     sa.y = 100.0f * va.y;
     sa.z = 100.0f * va.z;
-    iz = fxr(&sa.z);
-    iy = fxr(&sa.y);
-    ia.x = fxr(&sa.x);
-    ia.y = iy;
-    ia.z = iz;
-    iz = fxr(&sb.z);
-    iy = fxr(&sb.y);
-    ib.x = fxr(&sb.x);
-    ib.y = iy;
-    ib.z = iz;
+    conv3(&ia, &sa);
+    conv3(&ib, &sb);
     r8 = (s32)func_020eca98(&ia, &ib);
     t = 0.0f;
     goto cond;
 body:
     vb = func_0204304c(s->f10, 3, t);
-    iz = fxr(&va.z);
-    iy = fxr(&va.y);
-    ia.x = fxr(&va.x);
-    ia.y = iy;
-    ia.z = iz;
-    iz = fxr(&vb.z);
-    iy = fxr(&vb.y);
-    ib.x = fxr(&vb.x);
-    ib.y = iy;
-    ib.z = iz;
+    conv3(&ia, &va);
+    conv3(&ib, &vb);
     if (0.0f != t) {
         sp8 = (s32)func_020eca98(&ia, &ib);
         r8 = func_020ecb28(r8, sp8);
@@ -109,7 +107,7 @@ cond:
                 *(u32 *)((u8 *)s + 0x10) = (u32)e2 + 0x1c;
                 func_0207db8c(s, 0, func_020b4e18(*(u32 *)((u8 *)e2 + 0x10), 2) & 0xff, 0);
             }
-            func_0206e6ac(*(u32 *)((u8 *)e + 0x10), e->h6a, 0, e->b1b, 0);
+            func_0206e6ac(*(u32 *)((u8 *)e + 0x10), e->h6a, e->b1b, 0, 0);
             func_0206dc30();
             func_02021c9c(func_020b4e18(*(u32 *)((u8 *)e + 0x10), 2) & 0xff);
             do {
@@ -134,19 +132,24 @@ cond:
         e = func_0207b9b0(s->f0c);
     }
     if (*(u32 *)((u8 *)e + 0x10) != 0) {
-        func_0207db8c(s, func_020b4e18(*(u32 *)((u8 *)e + 0x10), 2) & 0xff, 0, 0);
+        id = func_020b4e18(*(u32 *)((u8 *)e + 0x10), 2) & 0xff;
+        func_0207db8c(s, id, 0, 0);
         func_0206dc30();
     } else {
-        func_020a2b0c(0x20);
         r11 = (r8 - sp8 >= 0) ? -1 : 1;
-        for (i = 0; i < 0xc; i++) {
-            func_0206dc30();
-            func_0206dc48((s16)(s32)(100.0f * vb.x), (s16)(s32)(100.0f * vb.y), (s16)(s32)(100.0f * vb.z), 0x1f, 0, r8 & 0xff);
-            o->f0c(1);
-            r8 = r8 + r11;
-            if (r8 < 0) r8 = 15;
-            if (r8 > 15) r8 = 0;
-        }
+        func_020a2b0c(0x20);
+        i = 0;
+        goto c2;
+    b2:
+        func_0206dc30();
+        func_0206dc48((s16)(s32)(100.0f * vb.x), (s16)(s32)(100.0f * vb.y), (s16)(s32)(100.0f * vb.z), 0x1f, 0, r8 & 0xff);
+        o->f0c(1);
+        r8 = r8 + r11;
+        if (r8 < 0) r8 = 15;
+        if (r8 > 15) r8 = 0;
+        i++;
+    c2:
+        if (i < 0xc) goto b2;
     }
     func_0206dc30();
     s->b2 = 0;

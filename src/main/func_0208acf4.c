@@ -1,0 +1,49 @@
+#include "types.h"
+
+typedef struct { s32 a; s32 b; } E;
+
+extern void func_0208ac30(E *);
+extern s32 func_0201fa04(void);
+extern s32 func_0201fe38(s32);
+extern s32 func_0201fea0(void);
+extern s32 func_0201f134(s32, s32, s32, s32);
+extern void func_0201ff60(s32, s32, s32);
+
+#pragma opt_strength_reduction off
+s32 func_0208acf4(E *e, s32 kind, s32 x, s32 *out)
+{
+    s32 i;
+    E *p;
+    s32 r;
+    s32 v;
+    func_0208ac30(e);
+    if (func_0201fa04() < 1) return 0;
+    i = 0;
+    goto cond;
+body:
+    p = &e[i];
+    if (e[i].a == 0) goto found;
+    i++;
+cond:
+    if (i < 4) goto body;
+found:
+    if (i == 4) return 0;
+    p->b = 0;
+    p->a = func_0201fe38(x);
+    v = func_0201fea0();
+    switch (kind) {
+    case 6:
+        r = func_0201f134(6, v >= 0 ? v : -v, 5, 1);
+        break;
+    case 5:
+        r = func_0201f134(5, v >= 0 ? v : -v, 5, 0);
+        break;
+    default:
+        r = func_0201f134(kind, v >= 0 ? v : -v, 5, 0);
+        break;
+    }
+    func_0201ff60(p->a, r, v);
+    if (out != 0) *out = v;
+    return r;
+}
+#pragma opt_strength_reduction reset

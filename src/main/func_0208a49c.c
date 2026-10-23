@@ -1,0 +1,29 @@
+#include "types.h"
+
+extern void func_020880bc(s32, u32);
+extern void func_020880d8(s32, u32);
+extern void func_020880f0(s32, u32);
+extern void func_02088108(s32, u32);
+extern u8 data_0212ee94;
+extern s32 data_0211cb68;
+
+void func_0208a49c(s32 a, s32 b, u32 c)
+{
+    s32 t = b;
+    if ((a & 0x30) == 0x30) {
+        t = 3;
+    } else if ((a & 0x20) == 0x20) {
+        t = 1;
+    } else if ((a & 0x10) == 0x10) {
+        t = 2;
+    }
+    a &= 0xf;
+    switch (a) {
+    case 0: func_020880bc(t, (u16)c); break;
+    case 1: func_020880d8(t, (u16)c); break;
+    case 2: func_020880f0(t, (u16)c); break;
+    case 3: func_02088108(t, (u16)c); break;
+    }
+    data_0212ee94 = a;
+    data_0211cb68 = t;
+}

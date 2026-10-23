@@ -1,23 +1,22 @@
 #include "types.h"
 extern u8 *data_0212e4a4;
+#pragma opt_loop_invariants off
 BOOL func_020837b8(u32 add)
 {
     u8 *p = data_0212e4a4;
     s32 i;
-    s32 idx;
     u32 sum;
-    u8 *q;
+    s32 idx;
     sum = 0;
     if (p == 0) return 1;
-    q = p + 0x1000;
-    i = sum = 0;
-    idx = q[0xd];
+    i = sum;
+    idx = p[0x100d];
     goto cond;
 body:
     sum += *(u32 *)(p + idx * 16 + 0x810);
-    idx = (u8)((idx + 1) % q[0xc]);
+    idx = (u8)((idx + 1) % p[0x100c]);
     i++;
 cond:
-    if (i < ((volatile u8 *)q)[0xf]) goto body;
+    if (i < p[0x100f]) goto body;
     return sum + add <= 0xbc98;
 }

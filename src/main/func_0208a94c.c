@@ -1,0 +1,78 @@
+#include "types.h"
+
+typedef struct { u8 b0; u8 pad[3]; s32 f4; } E9C;
+typedef struct { u8 pad[8]; s32 f8; } T;
+extern E9C data_0212ee9c;
+extern void func_0208ac00(s32);
+extern void func_0208ac20(s32);
+extern void func_020bd280(void);
+extern void func_0208abe0(void);
+extern void func_02041e44(s32, s32);
+extern void func_02041e74(s32);
+extern u16 *func_0201f54c(void);
+extern s32 func_020918d4(void);
+extern void func_020918e4(s32);
+extern void func_02091984(s32);
+extern s32 func_02093c6c(s32);
+extern void func_020d3aa4(void);
+extern void func_020d3a80(s32);
+extern void func_0201f4f8(s32);
+extern void func_ov011_02143858(void);
+
+void func_0208a94c(T *t)
+{
+    u16 *p;
+    s32 r;
+
+    switch (t->f8) {
+    case 0:
+        func_0208ac00(1);
+        if (data_0212ee9c.b0 == 3 || data_0212ee9c.b0 == 7) {
+            func_0208ac20(0);
+        }
+        if (data_0212ee9c.b0 == 0 || data_0212ee9c.b0 == 5) {
+            func_020bd280();
+            func_0208abe0();
+        }
+        if ((u8)(data_0212ee9c.b0 + 0xfc) <= 1) {
+            func_0208ac00(0);
+        }
+        t->f8 = 3;
+        func_02041e44(0xb, 1);
+        return;
+    case 1:
+        p = func_0201f54c();
+        r = *p;
+        t->f8 = 2;
+        if (func_020918d4() == 10) {
+            r = 4;
+            func_020918e4(0);
+        } else if (r == 2) {
+            switch (p[1]) {
+            case 3:
+                func_02091984(1);
+                r = func_02093c6c(3);
+                break;
+            case 4:
+                func_02091984(1);
+                r = func_02093c6c(4);
+                func_020d3aa4();
+                func_020d3a80(8);
+                break;
+            case 6:
+                func_02091984(1);
+                r = func_02093c6c(6);
+                func_020d3aa4();
+                func_020d3a80(8);
+                break;
+            }
+        }
+        func_02041e74(0xb);
+        func_0208ac20(0);
+        func_0201f4f8(r);
+        return;
+    default:
+        func_ov011_02143858();
+        return;
+    }
+}

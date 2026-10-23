@@ -679,3 +679,16 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   constants as case labels with the raw u16 as the switch expression.
 - Params the ROM spills at entry and reloads at each use: `volatile` local
   copies assigned in slot order, plus plain temps at the use sites.
+- `id = f(x, 2) & 0xff; g(p, id, 0, 0);` with `u32 id` (not a u8 cast)
+  matched a masked byte arg. s16 callee params drop the caller's lsl/asr:
+  declare them s32 and cast `(s16)x` at the call when the ROM extends.
+- Soft-float values the ROM keeps in stack memory: declare them as small
+  structs (`V4 sa, sb;`), and factor a repeated rounding block into one
+  `static inline` helper.
+- `(a << 8) | (b << 28)` gives `lsl b; orr a<<8` (right operand first).
+- A u16 stack arg at a big offset shows as `add r0,sp,#0xf8; ldrh [r0,#0x14]`
+  (ldrh offsets cap at 0xff); it is a plain param. `func_02019d3c` is
+  `_s32_div_f` (signed `%`).
+- `static inline BOOL eq(u32 x, u32 y)` called as `eq(x.f, a)` flips a cmp
+  operand order. A global pointer loaded into r4 before the first call
+  needs `G *g = &sym;` declared first.

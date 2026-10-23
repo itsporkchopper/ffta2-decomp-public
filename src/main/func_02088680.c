@@ -1,0 +1,39 @@
+#include "types.h"
+
+typedef struct {
+    u32 b0 : 8;
+    u32 b8 : 1;
+    u32 b9 : 2;
+    u32 b11 : 1;
+    u32 b12 : 1;
+    u32 b13 : 1;
+    u32 b14 : 1;
+} P;
+typedef struct { u8 pad[0x14cc]; u16 f14cc; u16 f14ce; } Q;
+
+extern void func_020bd0ac(void);
+extern void func_020bd174(void);
+extern void func_020bd1e0(void);
+extern void func_020bcf10(void);
+extern void *func_020bca7c(void);
+extern void func_020bd24c(s32 a);
+extern void func_02091b88(s32 a);
+extern void func_020bc948(void);
+
+void func_02088680(void)
+{
+    func_020bd0ac();
+    func_020bd174();
+    func_020bd1e0();
+    func_020bcf10();
+    ((P *)func_020bca7c())->b8 = 0;
+    ((P *)func_020bca7c())->b11 = 0;
+    ((P *)func_020bca7c())->b12 = 0;
+    ((P *)func_020bca7c())->b13 = 0;
+    ((P *)func_020bca7c())->b14 = 0;
+    func_020bd24c(0);
+    ((Q *)func_020bca7c())->f14cc = 0;
+    ((Q *)func_020bca7c())->f14ce = 0;
+    func_02091b88(0);
+    func_020bc948();
+}

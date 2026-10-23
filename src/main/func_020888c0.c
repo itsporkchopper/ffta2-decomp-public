@@ -1,0 +1,23 @@
+#include "types.h"
+
+typedef struct { u8 pad[0x60]; s32 f60; } G;
+extern G data_0212ee2c;
+extern s32 func_0201f568(void);
+extern s32 func_020a3ef4(void);
+extern void func_020dffe4(s32 a);
+
+s32 func_020888c0(void)
+{
+    G *g = &data_0212ee2c;
+    if (func_0201f568() == 8) {
+        return 1;
+    }
+    if (g->f60 == 0) {
+        return 1;
+    }
+    if (func_020a3ef4() == 0) {
+        return 0;
+    }
+    func_020dffe4(1);
+    return 1;
+}
