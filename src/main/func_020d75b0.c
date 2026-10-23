@@ -15,16 +15,22 @@ s32 func_020d75b0(void **out, u32 m)
 {
     s32 n = 0;
     N *p = *(N **)(func_020672ec() + 0xc358);
+    u32 m20 = m & 0x20;
+    u32 m2 = m & 2;
+    u32 m1 = m & 1;
+    u32 m10 = m & 0x10;
+    u32 m8 = m & 8;
+    u32 m4 = m & 4;
     void *e;
     goto c;
 b:
     e = func_0205d820(p);
-    if (fl(e, 0x20) && (m & 4) == 0) goto nx;
-    if (func_020b5980(e, 1) != 0 && (m & 8) == 0) goto nx;
-    if (func_020b5980(e, 2) != 0 && (m & 0x10) == 0) goto nx;
-    if (fl(e, 1) && (m & 1) == 0) goto nx;
-    if (!fl(e, 1) && (m & 2) == 0) goto nx;
-    if (func_020635d0(e, 0xe) != 0 && (m & 0x20) == 0) goto nx;
+    if (fl(e, 0x20) && m4 == 0) goto nx;
+    if (func_020b5980(e, 1) != 0 && m8 == 0) goto nx;
+    if (func_020b5980(e, 2) != 0 && m10 == 0) goto nx;
+    if (fl(e, 1) && m1 == 0) goto nx;
+    if (!fl(e, 1) && m2 == 0) goto nx;
+    if (func_020635d0(e, 0xe) != 0 && m20 == 0) goto nx;
     if (out != 0) {
         out[n] = e;
     }

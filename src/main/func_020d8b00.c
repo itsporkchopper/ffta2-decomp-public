@@ -1,0 +1,71 @@
+#include "types.h"
+extern void func_01ff9218(void *, const char *, ...);
+extern u8 *func_020672ec(void);
+extern const char data_0211dd00[];
+extern void *func_0205d828(void *, s32);
+extern void func_0206e6ac(s32, u32, u32, u32, u32);
+extern s32 func_020643cc(void *, s32);
+extern s32 func_0205911c(s16 *, void *, s32);
+extern void func_02059248(void *, s32, s32);
+extern s32 func_020591ec(void *);
+extern void func_02059454(void *, void *, s32);
+typedef struct { struct { u8 pad[0xc]; void (*f)(s32); } *vt; } W;
+typedef struct { u8 pad[0x2d0]; W *f2d0; } S;
+s32 func_020d8b00(S *s)
+{
+    s16 buf[8];
+    s32 a, b, c, d, e;
+    W *w;
+    void *o;
+    s32 i;
+    s32 j;
+    s32 n;
+    w = s->f2d0;
+    func_01ff9218(s, data_0211dd00, &a, &b, &c, &d, &e);
+    o = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, a);
+    if (b != 0xff) func_0206e6ac(a, (u16)b, c & 0xff, 0, 0);
+w0:
+    w->vt->f(1);
+    if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, a) == 0) goto w0;
+    goto test;
+top:
+    i = 0;
+    goto icond;
+ibody:
+    if (e & (1 << i)) {
+        n = func_0205911c(buf, o, i);
+        if (n != 0) {
+            j = 0;
+            goto jcond;
+jbody:
+            if ((s16)d == buf[j]) {
+                e = e & ~(1 << i);
+                func_02059248(o, i, 1);
+                goto inext;
+            }
+            j++;
+jcond:
+            if (j < n) goto jbody;
+        }
+    }
+inext:
+    i++;
+icond:
+    if (i < 4) goto ibody;
+    if (e == 0) goto end;
+    if (func_020591ec(o) != 0) goto end;
+    w->vt->f(1);
+test:
+    if (e != 0) goto top;
+end:
+    i = 0;
+    j = 0;
+    goto fcond;
+fbody:
+    func_02059248(o, i, j);
+    i++;
+fcond:
+    if (i < 4) goto fbody;
+    func_02059454(func_020672ec() + 0x1b8 + 0x9c00, o, 1);
+    return 2;
+}

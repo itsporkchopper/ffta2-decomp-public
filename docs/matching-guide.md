@@ -826,3 +826,12 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   both ldrsh and ldrh reads of one slot. For a big repeated block, a macro
   with `XCAT(label, __LINE__)` loop labels matched where a `static inline`
   hoisted a bound reload.
+- If a draft is byte-identical but `check` reports "original relocates to
+  X, we don't" style problems at `bl` sites, dsd may have missed relocations
+  (seen after a literal pool in the middle of a function). Report the
+  addresses and targets; the integrator adds them to relocs.txt.
+- A pair buffer as `Pr buf[N]` with `Pr *q = &buf[j]` and field compares
+  gives ldrbeq/cmpeq without hoisting. A 2-byte copy as
+  `*(Pr *)(e + 4) = *(Pr *)q` reproduces ldrb/ldrb/strb/strb pairing.
+- Thunks with `and r0,r0,#0xff` before `bx`: declare the param u32 and
+  write the mask in the call.

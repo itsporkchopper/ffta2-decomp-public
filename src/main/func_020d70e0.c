@@ -1,8 +1,8 @@
 #include "types.h"
 typedef struct { u8 r, g, b, a; } C;
-u16 func_020d70e0(C *c, u32 key)
+u16 func_020d70e0(C *c, s32 key)
 {
-    s32 r, g, b;
+    u8 r, g, b;
     s32 a;
     if (c == 0) {
         return 0;
@@ -13,11 +13,11 @@ u16 func_020d70e0(C *c, u32 key)
         b = c->b;
     } else {
         s32 kr = key & 0x1f;
-        s32 kg = (key & 0x3e0) >> 5;
-        s32 kb = (key & 0x7c00) >> 10;
-        r = (u8)(kr * c->r / 31);
-        g = (u8)(kg * c->g / 31);
-        b = (u8)(kb * c->b / 31);
+        u8 kg = (key & 0x3e0) >> 5;
+        u8 kb = (key & 0x7c00) >> 10;
+        b = kb * c->b / 31;
+        g = kg * c->g / 31;
+        r = kr * c->r / 31;
     }
     a = c->a;
     if (a == 0x1f) {

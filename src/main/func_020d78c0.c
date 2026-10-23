@@ -8,10 +8,11 @@ extern s32 func_02041624(void *, void *);
 extern void *func_020415ec(void *, void *);
 extern void func_0201f188(void *);
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 void func_020d78c0(S *s)
 {
-    s32 i = 0;
     u32 off;
+    s32 i = 0;
     In *in = s->f10->f74->f10;
     goto cond;
 body:

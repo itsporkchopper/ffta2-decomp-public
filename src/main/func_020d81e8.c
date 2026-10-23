@@ -11,11 +11,17 @@ typedef struct { u8 pad[0x2d0]; W *f2d0; } S;
 s32 func_020d81e8(S *s)
 {
     s32 a, b;
+    W *w;
     void *p;
-    W *w = s->f2d0;
+    u8 *g;
+    s32 q;
+    w = s->f2d0;
     func_01ff9218(s, data_0211dc80, &a, &b);
     p = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, a);
-    while (func_0205f014(func_020672ec() + 0x1b8 + 0x9c00, p, func_02059280(p), (u8)b, 0, 0, 0) == 0) {
+    for (;;) {
+        g = func_020672ec();
+        q = func_02059280(p);
+        if (func_0205f014(g + 0x1b8 + 0x9c00, p, q, (u8)b, 0, 0, 0) != 0) break;
         w->v->f[3](1);
     }
     return 2;

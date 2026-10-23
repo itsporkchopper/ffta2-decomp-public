@@ -1,0 +1,28 @@
+#include "types.h"
+extern void func_01ff9218(void *, const char *, ...);
+extern const char data_0211dd3c[];
+typedef struct { u8 pad[0x10]; u32 f10; } E;
+typedef struct { u8 pad[8]; void *f8; u8 pad2[2]; u8 lo : 4; u8 hi : 4; } W;
+typedef struct { u8 pad[0x208]; u32 f208; u8 pad2[0xc4]; W *f2d0; } S;
+extern E *func_0207b9f0(void *, s32);
+s32 func_020d8f90(S *s)
+{
+    s32 a;
+    W *w;
+    s32 i;
+    w = s->f2d0;
+    func_01ff9218(s, data_0211dd3c, &a);
+    i = 0;
+    s->f208 = 0;
+    goto cond;
+body:
+    {
+        E *e = func_0207b9f0(w->f8, i);
+        if (e == 0 || (e != 0 && e->f10 == a)) { s->f208 = 1; goto done; }
+    }
+    i++;
+cond:
+    if (i < w->lo) goto body;
+done:
+    return 2;
+}
