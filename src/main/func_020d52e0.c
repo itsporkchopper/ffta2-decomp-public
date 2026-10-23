@@ -87,9 +87,15 @@ void func_020d52e0(S *s)
         b = (sc * (rc[3] - rc[1])) / 4096;
         a = 0x1000;
         if (b < 0xc0) {
-            a = (b << 12) / 0xc0;
+            limx = b << 12;
+            a = limx / 0xc0;
         }
-        sc = (sc * (m < a ? m : a)) / 4096;
+        if (m < a) {
+            a = sc * m;
+        } else {
+            a = a * sc;
+        }
+        sc = a / 4096;
         limx = _s32_div_f(0x101000, sc);
         limy = _s32_div_f(0xc1000, sc);
     }
