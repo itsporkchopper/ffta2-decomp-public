@@ -713,3 +713,11 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Signed 1-bit bitfield getters (`lsl; asr #31`) need `s32 f:1`; setters
   match with `u32 f:1`. `(e->f4 & 0x80000000) == 0` gives `tst`; `>= 0`
   gives `cmp`.
+- `mov r0,#K` shared by a store and a following call means the callee takes
+  K as an arg. A 1-bit bitfield written through a global extern struct must
+  be declared in that extern struct (a `G *g` local folds the offset).
+- An s16 min value kept in a callee-saved register: declare `s16 mn` and
+  write `mn -= 0x40`. `#pragma opt_loop_invariants off` + `opt_lifetimes
+  off` took a 0x300 function from 126 diffs to 0.
+- `switch (r) { default: A; break; case 2: case 7: B; }` gives the ROM's
+  test-then-fallthrough block order.

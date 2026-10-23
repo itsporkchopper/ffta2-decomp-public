@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 
 
 typedef struct { u8 lo : 4; u8 hi : 4; } N;
@@ -44,15 +45,13 @@ void func_0208dfec(Hd *a, void *b)
     u8 *np;
     C12 *cp;
     u8 y, row, col;
-    s32 t;
-    s16 px0, px1;
 
     count = 0;
     r = func_0208dde0(&o, a);
     if (r == 0) return;
-    *(vu32 *)0x40004a8 = (o.f0c << 26) | (o.f28 >> 3) | (o.f10 << 30) | (o.f14 << 20)
+    *(vu32 *)0x40004a8 = (o.f28 >> 3) | (o.f0c << 26) | (o.f10 << 30) | (o.f14 << 20)
         | (o.f18 << 23) | (o.f1c << 16) | (o.f20 << 18) | (o.f24 << 29);
-    *(vu32 *)0x40004a4 = ((o.f0 << 4) | 0xc0) | (o.f4 << 16);
+    *(vu32 *)0x40004a4 = (o.f4 << 16) | ((o.f0 << 4) | 0xc0);
     *(vu32 *)0x4000480 = 0x7fff;
     y = 0;
     goto ycond;
@@ -71,15 +70,13 @@ xbody:
     func_02092154(&l.av, &l.bb, &l.c, x, ret, y);
     cp = func_0208b124(b, x, y);
     ret = func_0208df08(&s, cp, ((N *)np)->lo);
-    px0 = (x << 5) + 0x10;
-    px1 = ((x + 1) << 5) + 0x10;
     row = 0;
     goto rowcond;
 rowbody:
     col = 0;
     goto colcond;
 colbody:
-    l.av = (((N *)&cp->d[row])->lo & (1 << col)) ? px1 : px0;
+    l.av = (((N *)&cp->d[row])->lo & (1 << col)) ? (s16)(((x + 1) << 5) + 0x10) : (s16)((x << 5) + 0x10);
     s.c[col][row].v = l.av + l.c;
     if (((N *)&cp->d[row])->hi & (1 << col)) {
         s.c[col][row].f = 1;
