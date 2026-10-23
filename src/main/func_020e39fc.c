@@ -1,0 +1,21 @@
+#include "types.h"
+extern const u16 data_0211b154[];
+extern u8 **func_020b1888(void *, u32);
+extern void func_020b0ba4(void *, u32, u32, u32);
+#pragma opt_lifetimes off
+void func_020e39fc(u8 *o, s32 a, s32 b, u32 c) {
+    u32 y, x, i; y = (u8)b; i = 0; x = (u8)a;
+    goto cond;
+body:
+    {
+        u8 **q = func_020b1888(o + 0x24, data_0211b154[i]);
+        u8 *p = *q;
+        u32 s, t;
+        if (a == -1) s = p[0x10]; else s = x;
+        if (b == -1) t = p[0x11]; else t = y;
+        func_020b0ba4(q, s, t, c);
+        i++;
+    }
+cond:
+    if (i < 8) goto body;
+}

@@ -837,3 +837,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   write the mask in the call.
 - Stack layout: arrays of at most 64 bytes go lowest, in reverse
   declaration order; arrays over 64 bytes go above them.
+- Mask locals hoisted out of a loop follow declaration order; inline
+  `(m & 4)` hoists in use order. If the ROM hoists in reverse use order,
+  use explicit mask locals. `arr[n++] = t` fixed an add/and order that
+  `k = n + 1; arr[k] = t; n = k;` did not.

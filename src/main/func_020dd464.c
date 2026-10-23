@@ -46,16 +46,15 @@ extern u32 func_020b27f8(void *o, s32 v);
 #pragma opt_strength_reduction off
 u32 func_020dd464(S2 *o, Msg *m)
 {
-    s32 i;
     E *e;
-    S *s;
     u32 z;
+    s32 i;
+    S *s;
 
     switch (m->f0) {
     case 1:
         data_02131644.f24 = (S *)o;
-        i = 0;
-        z = 0;
+        z = i = 0;
         goto c1;
     b1:
         o->e[i].f0 = z;

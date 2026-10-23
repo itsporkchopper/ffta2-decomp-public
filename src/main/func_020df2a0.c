@@ -1,0 +1,45 @@
+#include "types.h"
+
+typedef struct Obj {
+    u8 pad0[0x7c];
+    s32 f7c;
+    s32 f80;
+    u8 pad84;
+    u8 f85;
+} Obj;
+
+extern const u8 data_0211b124[];
+extern const u8 data_0211b120[];
+
+extern s32 func_020bc680(s32 a, s32 b);
+extern s32 func_020f0078(s32 a, s32 b);
+extern s32 func_020b4e18(s32 a, s32 b);
+extern s32 func_020b5278(s32 a, s32 b);
+
+s32 func_020df2a0(Obj *o, u32 idx, s32 *out)
+{
+    s32 r;
+    s32 h;
+    s32 x;
+
+    r = func_020bc680(o->f80, data_0211b124[idx]);
+    h = func_020f0078(r, o->f85);
+    x = func_020b4e18(o->f80, 1);
+    *out = 0;
+    switch (idx) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+        if ((u32)func_020b5278(x, 0x3d) >= 4) *out = 1;
+        break;
+    case 4:
+        if (func_020b5278(x, 0x3c) != 0) *out = 1;
+        break;
+    case 5:
+        if (func_020b5278(x, 0x3e) != 0) *out = 1;
+        break;
+    }
+    if ((data_0211b120[o->f7c] & (1 << idx)) == 0) h = 0xffff;
+    return h;
+}

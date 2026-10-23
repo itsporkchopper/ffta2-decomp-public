@@ -13,22 +13,21 @@ typedef struct {
 } O;
 
 extern void func_020e2948(O *o);
-extern void func_020b25c8(void *o);
+extern s32 func_020b25c8(void *o);
 
-void func_020e29b4(O *o)
+s32 func_020e29b4(O *o)
 {
     u32 w;
     if (o->fac == 0 && o->fb4 == 0xffff) {
-        return;
+        return 0xffff;
     }
-    w = o->fa8;
-    if (((s32)(w << 23) >> 31) == 0) {
-        o->fa8 = w | 0x80;
+    if (((s32)(o->fa8 << 23) >> 31) == 0) {
+        o->fa8 |= 0x80;
     } else {
         func_020e2948(o);
     }
     if (o != 0) {
         o->f78_7 = 0;
     }
-    func_020b25c8(o);
+    return func_020b25c8(o);
 }

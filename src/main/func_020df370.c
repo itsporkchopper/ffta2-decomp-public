@@ -1,0 +1,45 @@
+#include "types.h"
+
+typedef struct Obj {
+    u8 pad0[0x80];
+    s32 f80;
+} Obj;
+
+typedef struct Ent {
+    u8 pad0[8];
+    u32 f8_0 : 27;
+    u32 f8_27 : 1;
+} Ent;
+
+extern s32 data_02131b8c;
+
+extern Ent *func_020b1888(void *p, s32 n);
+extern void func_020b020c(Ent *e, u32 a, s32 z);
+extern s32 func_020df2a0(Obj *o, u32 idx, s32 *out);
+extern s32 func_020b4e18(s32 a, s32 b);
+
+s32 func_020df370(Obj *o, void *p, s32 unused, u32 id)
+{
+    s32 flag;
+    Ent *e;
+    s32 r;
+    u32 n;
+
+    e = func_020b1888(p, 2);
+    func_020b020c(e, (u16)(id + 0x23b7), 0);
+    r = func_020df2a0(o, id, &flag);
+    e->f8_27 = (flag != 0);
+    e = func_020b1888(p, 3);
+    n = 0x23bd;
+    if (func_020b4e18(o->f80, 6) != 0x80 && r != 0xffff) {
+        if (id == 5) {
+            n = n + 1;
+            data_02131b8c = r;
+        } else {
+            n = (u16)(r + 0x2af8);
+        }
+    }
+    func_020b020c(e, n, 0);
+    e->f8_27 = (flag != 0);
+    return 1;
+}

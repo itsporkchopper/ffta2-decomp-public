@@ -15,13 +15,13 @@ extern s32 func_020dea24(Obj *o);
 
 Obj *func_020df214(s32 a, u32 b)
 {
-    s32 i;
-    Obj *o;
     u32 t;
+    Obj *o;
+    s32 i;
 
     if (data_02131644.f14 == 0) return 0;
-    i = 0;
     t = (u16)(b + 0x22 + 0xdc00);
+    i = 0;
     goto cond;
 body:
     o = ((Obj **)(data_02131644.f14 + 0x8c))[i];

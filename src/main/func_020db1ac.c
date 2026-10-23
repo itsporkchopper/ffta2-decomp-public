@@ -28,6 +28,7 @@ void func_020db1ac(O *o)
     Ar *a = &o->ar;
     E *e;
     func_02009594(a, 0, 0x20);
+    e = &o->e;
     a->f0 = data_0211dee8.f10;
     a->f4 = data_0211dee8.f14;
     a->b8 = 1;
@@ -35,7 +36,6 @@ void func_020db1ac(O *o)
     a->hc = 9;
     a->f1c = o;
     o->e.b0 = 0;
-    e = &o->e;
     e->f4 = func_020daa9c;
     e->f8 = 0;
     e->hc = 0;

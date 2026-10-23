@@ -17719,3 +17719,87 @@ src/main/func_020def9c.c:
 src/main/func_020dd3b4.c:
     complete
     .text       start:0x020dd3b4 end:0x020dd464
+
+src/main/func_020dd5b8.c:
+    complete
+    .text       start:0x020dd5b8 end:0x020dd620
+
+src/main/func_020df578.c:
+    complete
+    .text       start:0x020df578 end:0x020df8fc
+
+src/main/func_020dd620.c:
+    complete
+    .text       start:0x020dd620 end:0x020dd648
+
+src/main/func_020e1a00.c:
+    complete
+    .text       start:0x020e1a00 end:0x020e1ba8
+
+src/main/func_020dd648.c:
+    complete
+    .text       start:0x020dd648 end:0x020dd6b4
+
+src/main/func_020df128.c:
+    complete
+    .text       start:0x020df128 end:0x020df1ac
+
+src/main/func_020df1ac.c:
+    complete
+    .text       start:0x020df1ac end:0x020df214
+
+src/main/func_020df2a0.c:
+    complete
+    .text       start:0x020df2a0 end:0x020df370
+
+src/main/func_020df370.c:
+    complete
+    .text       start:0x020df370 end:0x020df488
+
+src/main/func_020db1ac.c:
+    complete
+    .text       start:0x020db1ac end:0x020db338
+
+src/main/func_020e29b4.c:
+    complete
+    .text       start:0x020e29b4 end:0x020e2a14
+
+src/main/func_020e1cc0.c:
+    complete
+    .text       start:0x020e1cc0 end:0x020e1cf4
+
+src/main/func_020e391c.c:
+    complete
+    .text       start:0x020e391c end:0x020e3938
+
+src/main/func_020e3938.c:
+    complete
+    .text       start:0x020e3938 end:0x020e39fc
+
+src/main/func_020e3a70.c:
+    complete
+    .text       start:0x020e3a70 end:0x020e3a78
+
+src/main/func_020e33a0.c:
+    complete
+    .text       start:0x020e33a0 end:0x020e33bc
+
+src/main/func_020e33bc.c:
+    complete
+    .text       start:0x020e33bc end:0x020e33d8
+
+src/main/func_020e33d8.c:
+    complete
+    .text       start:0x020e33d8 end:0x020e3424
+
+src/main/func_020e3424.c:
+    complete
+    .text       start:0x020e3424 end:0x020e3468
+
+src/main/func_020e3468.c:
+    complete
+    .text       start:0x020e3468 end:0x020e3494
+
+src/main/func_020e3494.c:
+    complete
+    .text       start:0x020e3494 end:0x020e34a4
