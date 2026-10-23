@@ -1,0 +1,24 @@
+#include "types.h"
+extern u32 data_0211c710[];
+extern void func_02049018(u32 a, s32 *b, s32 c);
+extern void func_0201ffe8(void);
+s32 func_0206f140(s32 a)
+{
+    u32 i;
+    s32 m;
+    u32 *p;
+    s32 v;
+    m = 0;
+    i = m;
+    p = data_0211c710;
+    goto cond;
+body:
+    func_02049018(*p, &v, a);
+    func_0201ffe8();
+    i++;
+    if (m < v) m = v;
+    p++;
+cond:
+    if (i < 3) goto body;
+    return m;
+}

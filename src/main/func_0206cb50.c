@@ -1,0 +1,65 @@
+#include "types.h"
+extern void func_02009594(void *, u32, u32);
+extern u8 *func_020b4e18(s32, s32);
+extern void func_02021c9c(u32);
+extern void func_0205b930(void *);
+extern void func_0207d508(s32, s32, s32);
+extern s32 func_0208a674(s32, s32);
+extern void func_0206e37c(s32, s32, s32);
+extern void *func_020672ec(void);
+extern void func_020642b0(void *, s32, s32);
+extern void func_0206e2f0(s32, s32);
+extern void func_0206ec8c(s32, s32);
+extern void func_0206d858(s32, s32);
+extern void func_0206e718(s32, s32);
+extern u32 func_020b5424(s32, s32);
+extern void func_0206ca10(s32, s32, s32, u32, u16, s32, s32);
+extern void func_0206e4c4(s32, s32, s32);
+extern void func_0206ee28(s32, s32);
+s32 func_0206cb50(u8 *g, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, u32 a6, s32 a7, u16 a8, s32 a9, s32 a10, s32 *o)
+{
+    s32 r = 0;
+    func_02009594(o, r, 8);
+    if (a10 != 0) func_02021c9c((u8)func_020b4e18(a1, 2));
+    if (a6 & 0x80) func_0205b930(g + 0x1b8 + 0x9c00);
+    if (!(a5 & 0x4000)) {
+        func_0207d508(a3, a1, a2);
+        if (func_0208a674(a3, 0xb) != 0) {
+            func_0206e37c(a1, 1, a7);
+            o[0] = 1;
+        }
+        if (func_0208a674(a4, 0xb) != 0) func_0206e37c(a1, 0, a7);
+        if (func_0208a674(a3, 9) != 0) {
+            func_020642b0((u8 *)func_020672ec() + 0x1b8 + 0x9c00, a1, 1);
+            func_0206e2f0(a1, 1);
+            o[1] = 1;
+        }
+        if (func_0208a674(a4, 9) != 0) {
+            func_0206e2f0(a1, 0);
+            o[1] = 1;
+        }
+        if (func_0208a674(a4, 0xe) != 0) {
+            func_0206ec8c(a1, 0);
+            func_0206d858(a1, 0x1f);
+            func_0206e718(a1, 1);
+        }
+    }
+    if (a5 & 0x8000) {
+        u32 c;
+        r = 1;
+        c = func_020b5424(a1, 0x30);
+        func_0206ca10(a2, a1, 0, (u8)c, a8, 0, r);
+        func_0206e4c4(a1, 0x10, 0);
+    }
+    if (a5 & 0x1000) func_0206ee28(a1, 4);
+    if (a5 & 0x800) func_0206ee28(a1, 5);
+    if (a9 == 0 && (a5 & 0x80)) func_0206ee28(a1, 2);
+    if (a6 & 0x80000) func_0206ee28(a1, 6);
+    if (a6 & 0x100000) func_0206ee28(a1, 7);
+    if (a6 & 0x200000) func_0206ee28(a1, 8);
+    if (a6 & 0x400000) func_0206ee28(a1, 9);
+    if (a6 & 0x800000) func_0206ee28(a2, 0xa);
+    if (a6 & 0x1000000) func_0206ee28(a1, 0xb);
+    if (a6 & 0x2000000) func_0206ee28(a1, 0xc);
+    return r;
+}

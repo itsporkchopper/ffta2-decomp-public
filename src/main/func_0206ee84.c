@@ -1,0 +1,21 @@
+#include "types.h"
+extern u8 *func_020672ec(void);
+extern s32 func_02089508(void);
+static inline BOOL chk(void) { return func_02089508() == 0x10; }
+extern void func_0206dfac(s32 a, s16 *b);
+extern s32 func_020b4e18(s32 a, s32 b);
+extern void func_020eeebc(u8 *a, s16 *b, u16 c, u8 d, u8 e, u8 f);
+
+void func_0206ee84(s32 a, s32 b, s32 c, s32 d)
+{
+    s16 v[4];
+    u8 *g;
+    s32 fc, fd;
+    if (chk()) return;
+    func_0206dfac(a, v);
+    v[1] -= 0x20;
+    fc = (c != 0) ? 1 : 0;
+    fd = (d != 0) ? 1 : 0;
+    g = func_020672ec();
+    func_020eeebc(*(u8 **)(g + 0xc000 + 0x924), v, b, fd, fc, func_020b4e18(a, 2));
+}

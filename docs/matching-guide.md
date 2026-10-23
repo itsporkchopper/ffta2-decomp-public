@@ -626,3 +626,11 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `cmpne r0,r1` vs `cmpne r1,r0` operand order that integer types could not.
 - `cmp 1; cmpne 2; bne` needs `if (r != 1 && r != 2) goto no;`;
   `r == 1 || r == 2` becomes a sub/cmp range test.
+- A pool constant with no relocation that is an address can be written as
+  `*(u32 *)0x027ffc3c`. `#pragma opt_common_subs off` took one spill-heavy
+  function from 317 diffs to 10.
+- `if (c < 0xff)` flag shapes (`cmp; movcc 1; movcs 0; cmp 0`):
+  `switch (c < 0xff) { case 0: return; }` or
+  `switch (c < 0xff) { default: A; break; case 0: B; break; }`.
+- A callee arg left in r0 after a null test is the tested value itself
+  (`p = a->f; if (!p) return; g(p, ...)`).

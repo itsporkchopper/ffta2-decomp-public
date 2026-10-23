@@ -8,6 +8,6 @@ u32 func_0206da0c(u32 a, u8 *out)
     r = func_0205d828(func_020672ec() + 0x9db8, a);
     *out = 0;
     if (r == 0) return 0;
-    *out = ((F *)(func_020672ec() + 0xc465))->f ? 0x1f : 0;
+    if (((F *)(func_020672ec() + 0xc465))->f) *out = 0x1f; else *out = 0;
     return *(u16 *)(r + 0xd8);
 }

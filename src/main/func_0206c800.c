@@ -1,0 +1,46 @@
+#include "types.h"
+typedef struct { u8 pad[0xc90c]; struct { u8 pad[0xc]; void (*f)(s32); } *vt; u8 pad2[0xc]; u32 f91c; } G;
+typedef struct {
+    u8 a;
+    u8 b;
+    u16 f0 : 1;
+    u16 f1 : 1;
+    u16 pad : 13;
+    u16 f15 : 1;
+    u8 pad2[8];
+    u32 c;
+    u32 d;
+    u8 pad3[0x1c - 0x14];
+} T;
+extern void func_02009594(void *, u32, u32);
+extern G *func_020672ec(void);
+extern u8 func_020b5424(s32, s32);
+extern u32 func_0207b874(void);
+extern void func_0208328c(s32);
+extern void func_0207bbfc(u32, void *, void *, s32, s32, s32, s32, s32);
+extern u8 *func_0207b980(u32);
+void func_0206c800(s32 a, s32 b, s32 c, u8 d)
+{
+    T t;
+    func_02009594(&t, 0, 0x1c);
+    t.f0 = 0;
+    t.a = func_020b5424(a, 0x2e);
+    t.b = func_020b5424(a, 0x2f);
+    t.c = b;
+    t.d = c;
+    t.f15 = 1;
+    t.f1 = 1;
+    {
+        G *g = func_020672ec();
+        g->f91c = func_0207b874();
+    }
+    func_0208328c(1);
+    {
+        G *g1 = func_020672ec();
+        G *g2 = func_020672ec();
+        func_0207bbfc(g1->f91c, g2, &t, 1, a, t.a, t.b, 0);
+    }
+    func_0207b980(func_020672ec()->f91c)[0x35] = d;
+    func_0208328c(0);
+    func_020672ec()->vt->f(1);
+}

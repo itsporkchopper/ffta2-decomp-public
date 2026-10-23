@@ -1,7 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[0xc]; void (*f)(s32); } Vt;
 typedef struct { u8 pad[0x3dd0]; s32 f3dd0; u8 pad2[0x9db8 - 0x3dd4]; u8 f9db8[0xc000 + 0x90c - 0x9db8]; Vt *vt; u8 pad3[0x30]; s32 *f940; } G;
-typedef struct { u8 pr[2]; u8 b2[6]; u32 fl[6]; } L;
 extern G *func_020672ec(void);
 extern void func_02009594(void *, s32, s32);
 extern void func_02009650(void *, void *, s32);
@@ -19,24 +18,29 @@ extern void func_02059694(s32, s32);
 extern void func_0205e974(s32, s32);
 extern void func_0206e544(s32, u32, s32, s32);
 extern void func_0206bcec(s32, s32);
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
 void func_0206b928(void)
 {
-    L l;
+    u32 fl[6];
+    u8 b2[6];
+    u8 pr[2];
+    s32 i;
     s32 *g;
     s32 *p;
-    s32 i;
     s32 x;
     s32 r;
-    func_02009594(l.fl, 0, 0x18);
-    func_ov007_02135800(func_020672ec()->f940 + 6, l.b2, 6);
-    g = func_020672ec()->f940;
+    func_02009594(fl, 0, 0x18);
+    func_ov007_02135800(func_020672ec()->f940 + 6, b2, 6);
     i = 0;
+    g = func_020672ec()->f940;
     goto c1;
 b1: x = g[i];
     if (x != 0 && x != func_020672ec()->f940[i + 6]) {
         func_0206e4c4(x, 16, 1);
         func_020adca4(g[i], 0);
-        l.fl[i] = 1;
+        fl[i] = 1;
     }
     i++;
 c1: if ((u32)i < 6) goto b1;
@@ -48,7 +52,7 @@ c2: if (func_020672ec() == 0) r = 1; else r = func_020643e8(func_020672ec()->f9d
     i = 0;
     goto c3;
 b3: x = g[i];
-    if (x != 0 && l.fl[i] != 0) {
+    if (x != 0 && fl[i] != 0) {
         x = func_0205d828(func_020672ec()->f9db8, x);
         func_0205cddc(func_020672ec()->f9db8, x);
         func_020baa44(g[i]);
@@ -58,13 +62,13 @@ c3: if ((u32)i < 6) goto b3;
     p = func_020672ec()->f940 + 6;
     i = 0;
     goto c4;
-b4: if (p[i] != 0 && (l.fl[i] != 0 || p[i] != func_020672ec()->f940[i])) {
-        func_020441e0(i, &l.pr[1], &l.pr[0]);
-        func_020ba9f8(p[i], l.pr[1], l.pr[0], 0);
+b4: if (p[i] != 0 && (fl[i] != 0 || p[i] != func_020672ec()->f940[i])) {
+        func_020441e0(i, &pr[1], &pr[0]);
+        func_020ba9f8(p[i], pr[1], pr[0], 0);
         x = func_02059a0c(func_020672ec()->f9db8, p[i]);
         func_02059694(x, 1);
         func_0205e974(x, 0);
-        func_0206e544(p[i], l.b2[i], i == 0, 1);
+        func_0206e544(p[i], b2[i], i == 0, 1);
     }
     i++;
 c4: if ((u32)i < 6) goto b4;

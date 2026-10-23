@@ -1,0 +1,42 @@
+#include "types.h"
+typedef struct { u8 pad[0xc]; void (*f)(s32); } Vt;
+extern void func_020e0bc8(s32);
+extern u8 func_020a0788(void);
+extern void func_020a0798(s32);
+extern s32 func_02047a68(void);
+extern u8 func_02047abc(void);
+extern void func_02047808(u8 *, s32);
+extern s32 func_0204782c(s32);
+extern void func_020478e4(s32, s32, s32, s32);
+extern void func_0206d6d8(void);
+extern s32 func_02047b10(void);
+void func_0206c90c(Vt *vt, u8 *b, u8 *c, u8 *d, s32 *s0, s32 *s1)
+{
+    func_020e0bc8(0);
+    func_020e0bc8(1);
+    *b = func_020a0788();
+    func_020a0798(0);
+    goto c1;
+b1:
+    vt->f(1);
+c1:
+    if (func_02047a68() != 0) goto b1;
+    *c = func_02047abc();
+    func_02047808(d, 0);
+    func_02047808(d + 8, 1);
+    *s0 = func_0204782c(0);
+    *s1 = func_0204782c(1);
+    func_020478e4(0, 0, 0, 0);
+    func_020478e4(0, 0, 1, 0);
+    func_0206d6d8();
+    goto c2;
+b2:
+    vt->f(1);
+c2:
+    if (func_02047b10() == 0) goto b2;
+    goto c3;
+b3:
+    vt->f(1);
+c3:
+    if (func_02047abc() != 0) goto b3;
+}
