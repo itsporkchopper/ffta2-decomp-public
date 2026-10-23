@@ -7023,3 +7023,31 @@ src/main/func_02057ca8.c:
 src/main/func_020573dc.c:
     complete
     .text       start:0x020573dc end:0x02057430
+
+src/main/func_02057e7c.c:
+    complete
+    .text       start:0x02057e7c end:0x02057fb0
+
+src/main/func_02057fb0.c:
+    complete
+    .text       start:0x02057fb0 end:0x02058054
+
+src/main/func_02058054.c:
+    complete
+    .text       start:0x02058054 end:0x020580dc
+
+src/main/func_020580dc.c:
+    complete
+    .text       start:0x020580dc end:0x02058110
+
+src/main/func_02058110.c:
+    complete
+    .text       start:0x02058110 end:0x02058160
+
+src/main/func_02058160.c:
+    complete
+    .text       start:0x02058160 end:0x02058190
+
+src/main/func_02058200.c:
+    complete
+    .text       start:0x02058200 end:0x02058248

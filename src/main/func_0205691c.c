@@ -15,18 +15,24 @@ extern void func_020835f8(s32 a, s32 b, void *c, s32 d);
 extern void func_020835a4(s32 a, s32 b, void *c, s32 d);
 void func_0205691c(u8 *o, s32 p1, s32 p2, u8 *p3, u8 *p5)
 {
-    u8 src[0x80];
-    u8 dst[0x80];
-    u8 tmp[9];
-    u8 *buf;
+    s32 r4, r5, r6;
     u8 *r7;
-    s32 r4, r5, r6, r8, r3;
-    s32 w4, v8, sz;
-    s32 sp24, sp20, sp18, sp14, sp2c;
+    s32 r8, r3;
+    s32 w4;
+    s32 sp2c;
+    u8 *buf;
+    s32 sp24;
+    s32 sp20;
+    u32 *g;
+    s32 sp18;
+    s32 sp14;
+    s32 v8;
+    u8 tmp[9];
+    u8 dst[0x80];
+    u8 src[0x80];
     u8 *ip;
     w4 = o[0x370] << 2;
-    sz = w4 * (o[0x371] << 3);
-    *(s32 *)(o + 0x38c) = sz;
+    *(s32 *)(o + 0x38c) = w4 * (o[0x371] << 3);
     if (p5 == 0) {
         buf = func_02030214(*(s32 *)(o + 0x38c) * 2, 0);
         *(u8 **)(o + 0x390) = buf;
@@ -37,6 +43,7 @@ void func_0205691c(u8 *o, s32 p1, s32 p2, u8 *p3, u8 *p5)
         r6 = *(s16 *)(o + 0x12) & 7;
         if (r6 < 4) v8 = r6 * w4;
         else v8 = (r6 - 8) * w4;
+        g = (u32 *)(o + 0x274);
         sp24 = *(s16 *)(o + 0x10) & 7;
         r5 = 0;
         goto cond;
@@ -62,7 +69,7 @@ body:
         }
         goto next;
 plain:
-        func_020846c8(p3[r5], src, sp20, *(u32 *)(o + 0x278 + r5 * 4) & 0xff);
+        func_020846c8(p3[r5], src, sp20, g[r5 + 1] & 0xff);
         r6 = 0;
         goto c1;
 b1:
@@ -142,7 +149,7 @@ done:
 next:
         r5++;
 cond:
-        if (r5 < *(u8 *)(o + 0x274)) goto body;
+        if (r5 < *(u8 *)g) goto body;
         r4 = 0;
         goto c6;
 b6:

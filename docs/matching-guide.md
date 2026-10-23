@@ -568,3 +568,11 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `switch (t)` for a sub-chain of cases reproduced cmp/beq/moveq shapes
   that goto/if chains did not. `f(*out = g(), a, c, 0)` reproduces a store
   scheduled after the argument setup.
+- `if (c == 0) { call path } else { load fields }` vs the `!=` form decides
+  register colouring; try both arm orders.
+- Store of a param into a 1-bit bitfield: declare the param `u8`; u32/s32
+  add an extra `and`. Bit test `lsl #(31-N); lsrs #31` is bit N.
+- GX writes are `*(vu32 *)ADDR = v`; a `static inline` helper with s16
+  params matched a 3-store GX group.
+- Open: a pool-loaded constant with no relocation (`ldr r0,=0xd`) where
+  mwcc emits `mov r0,#13` (func_020574dc); needs an absolute symbol.

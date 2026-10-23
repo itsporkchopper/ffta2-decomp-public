@@ -80,15 +80,22 @@ extern void *func_020a370c(const u8 *);
 extern Rect *func_020a38e8(void *, s32);
 extern void func_02085864(Obj *, void *);
 
-Obj *func_020544b4(Par *p, s32 a, s32 b)
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
+#pragma opt_lifetimes off
+Obj *func_020544b4(Par *p, u32 a, s32 b)
 {
     Obj *o;
+    s32 x;
     Sub *s;
-    Tab *t;
+    Tab *t1;
+    s32 h;
+    s32 w;
+    s32 y, hs, q, hh;
     Rect *r;
-    Rect *arr[9];
-    s32 x, y, w, h, hs, q, hh;
     s32 i, j, k;
+    Tab *t;
+    Rect *arr[9];
     o = (Obj *)func_02086094(3, 0x390);
     func_02009594(o, 0, 0x390);
     o->f37c = p->f0;
@@ -99,20 +106,20 @@ Obj *func_020544b4(Par *p, s32 a, s32 b)
     o->s1.h = p->f18;
     if (o->s1.h != 0) {
         s = &o->s1;
-        t = func_02085850(o->s1.h);
+        t1 = func_02085850(o->s1.h);
         r = func_0208582c(o->s1.h);
         x = (r ? r->x : 0) << 12;
         y = (r ? r->y : 0) << 12;
         w = (r ? r->w : 0) << 12;
         h = r ? r->h : 0;
         hs = h << 12;
-        s->w24 = t->b6;
-        s->w28 = t->b10;
-        s->w2c = t->b11;
-        s->w30 = t->f38;
+        s->w24 = t1->b6;
+        s->w28 = t1->b10;
+        s->w2c = t1->b11;
+        s->w30 = t1->f38;
         q = func_02053f8c();
-        hh = t->h12;
-        s->w34 = q * hh + func_020a37dc(t, 0);
+        hh = t1->h12;
+        s->w34 = q * hh + func_020a37dc(t1, 0);
         s->w38 = x;
         s->w48 = y;
         s->w3c = x;
