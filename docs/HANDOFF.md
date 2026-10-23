@@ -115,6 +115,12 @@ Round 2 (2026-10-23, `batches_by_score.py 300`): done through batch 362.
 - 390/391: callers of the alloc wrapper func_0201f134 (abs-flag recipe).
 - Permuter sweep over 32 score-4-or-less drafts matched 6 (ported by hand;
   see the guide's "Permuter wins" lesson).
+Model A/B (batches 401-402 near, 430-431 far; same prompts, balanced by
+score): Opus matched 11/15 near and 3/12 far (far scores cut 66%); Sonnet
+matched 5/15 near and 0/12 far (1%). Use Opus for remaining batches.
+Round 3 batches from `batches_by_score.py 400`: 401-408 near, 409-427 mid,
+428-429 new-mid/new-big, 430-455 far; 401, 402, 430, 431 are done.
+
 Next: rerun `batches_by_score.py` for a fresh scan (it skips matched and
 asm functions), then a near/mid pass with the newest guide lessons, which
 solved several patterns earlier agents had marked open. Keep at most 8
