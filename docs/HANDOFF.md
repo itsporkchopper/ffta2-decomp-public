@@ -105,7 +105,7 @@ Round 1 (2026-10-23) dispatched every batch from one `batches.py` run
 (000-207) except the leftovers 000-038 in itcm/ov000-ov006 and early `main`.
 All dispatched batches reported and were integrated.
 
-Round 2 plan: do not reuse `batches.py` output as is (it mixes 2-diff near
+Round 2 plan (`python3 tools/batches_by_score.py 300` writes these groups): do not reuse `batches.py` output as is (it mixes 2-diff near
 misses with huge never-attempted functions in address order). Build custom
 batch files from a fresh score scan instead:
 1. No draft, size below ~0x400: 30-40 per batch, normal prompt (fresh code
