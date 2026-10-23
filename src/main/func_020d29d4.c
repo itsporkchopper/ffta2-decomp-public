@@ -1,0 +1,329 @@
+#include "types.h"
+
+typedef struct F {
+    u8 p0[0xfc];
+    u8 st;
+    u8 fd;
+    u8 b0 : 1;
+    u8 b1 : 1;
+} F;
+
+typedef struct E {
+    void *p0;
+    u16 *p4;
+    void *p8;
+    u32 c;
+    void *p10;
+} E;
+
+typedef struct N {
+    struct N *next;
+} N;
+
+typedef struct S {
+    u8 p0[4];
+    u8 *p4;
+    u8 pad8[8];
+    F *p10;
+    u8 pad14[0x21c - 0x14];
+    E a[18];
+} S;
+
+typedef struct { u8 p[2]; u8 b0 : 1; } D;
+typedef struct { u8 p[0x1ef]; u8 n; } Cnt;
+
+typedef struct L {
+    void *tgt;
+    u16 *bufs[18];
+} L;
+
+extern u32 data_0211db74;
+extern D data_02128340;
+extern Cnt *data_021289dc;
+extern u8 *func_020672ec(void);
+extern s32 func_02029d7c(s32);
+extern s32 func_02029dd8(s32);
+extern s32 func_02086670(s32);
+extern void *func_0205d828(u8 *, s32);
+extern E *func_020d0fe0(S *, void *);
+extern void func_0205e984(void *, s32);
+extern void func_0205e974(void *, s32);
+extern void func_0205e9c0(void *, s32);
+extern void func_0205eaec(void *, s32, s32);
+extern void func_0205ec60(void *, s32);
+extern u16 *func_02030214(u32, s32);
+extern void func_02030454(void *);
+extern void func_020835f8(s32, void *, void *, u32);
+
+#define BLK_HEAD(e, f) \
+    if ((f)->b0 == 1 && (f)->b1 == 0) { \
+        func_0205e984((e)->p0, 0x7fff); \
+        func_0205e974((e)->p0, 0x1f); \
+        if ((f)->fd == 1) {
+
+#define CAT(a, b) a##b
+#define XCAT(a, b) CAT(a, b)
+#define COPY(e, d, bound) \
+            {   u8 j = 0; \
+                goto XCAT(cc, __LINE__); \
+            XCAT(cb, __LINE__): \
+                d[j] = (e)->p4[j]; \
+                j++; \
+            XCAT(cc, __LINE__): \
+                if (j < (bound) >> 1) goto XCAT(cb, __LINE__); \
+            }
+
+#define BLK_SHOW(e, k) \
+            if (data_0211db74 != 0) { \
+                func_020835f8(1, (e)->p10, l.bufs[k], (e)->c); \
+            } else { \
+                func_02030454(l.bufs[k]); \
+            }
+
+#define BLK_TAIL(e, f) \
+        } \
+    } \
+    func_0205e9c0((e)->p0, 0); \
+    func_0205eaec((e)->p0, 0x1000, 0x1000); \
+    if ((f)->b1 == 0 && data_02128340.b0 == 0) { \
+        func_0205ec60((e)->p0, 1); \
+    }
+
+#define OBJ(fn, ex) \
+    func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(fn(ex)))
+
+#define SEL(self) ((self)->p4[0x10b])
+
+void func_020d29d4(S *self)
+{
+    L l;
+    u8 *g;
+    F *f;
+    E *e;
+    void *o;
+    N *it;
+    u8 i;
+    u8 idx;
+    u8 j;
+    u16 *d;
+    void *t;
+    void *t2;
+
+    g = func_020672ec();
+    f = self->p10;
+    switch (f->st) {
+    case 0:
+        i = 0;
+        goto c0;
+    b0_:
+        e = (E *)((u8 *)self + 0x21c + i * 0x14);
+        if (e == 0 || e->p0 == 0) goto fin;
+        BLK_HEAD(e, f)
+            l.bufs[i] = func_02030214(e->c, 2);
+            d = l.bufs[i];
+            COPY(e, d, *(u32 *)((u8 *)self + i * 0x14 + 0x228))
+            BLK_SHOW(e, i)
+        BLK_TAIL(e, f)
+        i++;
+    c0:
+        if (i < 0x12) goto b0_;
+        goto fin;
+    case 1:
+        o = OBJ(func_02029d7c, (s8)SEL(self));
+        if (o == 0) goto fin;
+        e = func_020d0fe0(self, o);
+        if (e == 0) goto fin;
+        BLK_HEAD(e, f)
+            l.bufs[0] = func_02030214(e->c, 2);
+            d = l.bufs[0];
+            COPY(e, d, e->c)
+            BLK_SHOW(e, 0)
+        BLK_TAIL(e, f)
+        goto fin;
+    case 2:
+        o = OBJ(func_02029dd8, (s8)SEL(self));
+        if (o == 0) goto fin;
+        e = func_020d0fe0(self, o);
+        if (e == 0) goto fin;
+        BLK_HEAD(e, f)
+            l.bufs[0] = func_02030214(e->c, 2);
+            d = l.bufs[0];
+            COPY(e, d, e->c)
+            BLK_SHOW(e, 0)
+        BLK_TAIL(e, f)
+        goto fin;
+    case 3:
+        {
+            s32 a = func_02029d7c((s8)SEL(self));
+            s32 b = func_02029dd8((s8)SEL(self));
+            a = func_02086670(a);
+            b = func_02086670(b);
+            t = func_0205d828(g + 0x1b8 + 0x9c00, a);
+            t2 = func_0205d828(g + 0x1b8 + 0x9c00, b);
+        }
+        if (t == 0) goto fin;
+        e = func_020d0fe0(self, t);
+        if (e == 0) goto fin;
+        BLK_HEAD(e, f)
+            l.bufs[0] = func_02030214(e->c, 2);
+            d = l.bufs[0];
+            COPY(e, d, e->c)
+            BLK_SHOW(e, 0)
+        BLK_TAIL(e, f)
+        if (t2 == 0) goto fin;
+        e = func_020d0fe0(self, t2);
+        if (e == 0) goto fin;
+        BLK_HEAD(e, f)
+            l.bufs[1] = func_02030214(e->c, 2);
+            d = l.bufs[1];
+            COPY(e, d, e->c)
+            BLK_SHOW(e, 1)
+        BLK_TAIL(e, f)
+        goto fin;
+    case 4:
+        l.tgt = OBJ(func_02029d7c, (s8)SEL(self));
+        it = *(N **)(g + 0xc000 + 0x358);
+        idx = 0;
+        goto c4;
+    b4:
+        if (it == l.tgt) {
+            it = it->next;
+            goto c4;
+        }
+        j = 0;
+        goto cj;
+    bj:
+        {
+            s32 v = func_02086670(func_02029dd8(j));
+            if (v == 0) {
+                j = data_021289dc->n;
+                goto xj;
+            }
+            if (it == func_0205d828(g + 0x1b8 + 0x9c00, v)) goto xj;
+            j++;
+        }
+    cj:
+        if (j < data_021289dc->n) goto bj;
+    xj:
+        if (j < data_021289dc->n) {
+            it = it->next;
+            goto c4;
+        }
+        e = func_020d0fe0(self, it);
+        if (e == 0) goto fin;
+        BLK_HEAD(e, f)
+            l.bufs[idx] = func_02030214(e->c, 2);
+            d = l.bufs[idx];
+            COPY(e, d, e->c)
+            BLK_SHOW(e, idx)
+            idx++;
+        BLK_TAIL(e, f)
+        it = it->next;
+    c4:
+        if (it != 0) goto b4;
+        goto fin;
+    case 5:
+        i = 0;
+        goto c5;
+    b5:
+        o = OBJ(func_02029dd8, i);
+        if (o == 0) goto fin;
+        e = func_020d0fe0(self, o);
+        if (e == 0) goto fin;
+        BLK_HEAD(e, f)
+            l.bufs[i] = func_02030214(e->c, 2);
+            d = l.bufs[i];
+            COPY(e, d, e->c)
+            BLK_SHOW(e, i)
+        BLK_TAIL(e, f)
+        i++;
+    c5:
+        if (i < data_021289dc->n) goto b5;
+        goto fin;
+    case 6:
+        o = OBJ(func_02029d7c, (s8)SEL(self));
+        if (o == 0) goto fin;
+        e = func_020d0fe0(self, o);
+        if (e == 0) goto fin;
+        BLK_HEAD(e, f)
+            l.bufs[0] = func_02030214(e->c, 2);
+            d = l.bufs[0];
+            COPY(e, d, e->c)
+            BLK_SHOW(e, 0)
+        BLK_TAIL(e, f)
+        i = 0;
+        goto c6;
+    b6:
+        o = OBJ(func_02029dd8, i);
+        if (o == 0) goto fin;
+        e = func_020d0fe0(self, o);
+        if (e == 0) goto fin;
+        BLK_HEAD(e, f)
+            l.bufs[i + 1] = func_02030214(e->c, 2);
+            d = l.bufs[i + 1];
+            COPY(e, d, e->c)
+            BLK_SHOW(e, i + 1)
+        BLK_TAIL(e, f)
+        i++;
+    c6:
+        if (i < data_021289dc->n) goto b6;
+        goto fin;
+    case 7:
+        t = OBJ(func_02029d7c, (s8)SEL(self));
+        it = *(N **)(g + 0xc000 + 0x358);
+        idx = 0;
+        goto c7;
+    b7:
+        if (it != t) {
+            e = func_020d0fe0(self, it);
+            if (e == 0) goto fin;
+            BLK_HEAD(e, f)
+                l.bufs[idx] = func_02030214(e->c, 2);
+                d = l.bufs[idx];
+                COPY(e, d, e->c)
+                BLK_SHOW(e, idx)
+                idx++;
+            BLK_TAIL(e, f)
+        }
+        it = it->next;
+    c7:
+        if (it != 0) goto b7;
+        goto fin;
+    case 8:
+        t = OBJ(func_02029dd8, (s8)SEL(self));
+        it = *(N **)(g + 0xc000 + 0x358);
+        idx = 0;
+        goto c8;
+    b8:
+        if (it != t) {
+            e = func_020d0fe0(self, it);
+            if (e == 0) goto fin;
+            BLK_HEAD(e, f)
+                l.bufs[idx] = func_02030214(e->c, 2);
+                d = l.bufs[idx];
+                COPY(e, d, e->c)
+                BLK_SHOW(e, idx)
+                idx++;
+            BLK_TAIL(e, f)
+        }
+        it = it->next;
+    c8:
+        if (it != 0) goto b8;
+        goto fin;
+    }
+fin:
+    i = 0;
+    while (i < 0x12) {
+        u32 off = i * 0x14;
+        if (*(u32 *)((u8 *)self + 0x220 + off) != 0) {
+            func_02030454((void *)*(u32 *)((u8 *)self + 0x220 + off));
+            *(u32 *)((u8 *)self + 0x220 + off) = 0;
+        }
+        if (*(u32 *)((u8 *)self + 0x224 + off) != 0) {
+            off = i * 0x14;
+            func_02030454((void *)*(u32 *)((u8 *)self + 0x224 + off));
+            *(u32 *)((u8 *)self + 0x224 + off) = 0;
+        }
+        i++;
+    }
+}

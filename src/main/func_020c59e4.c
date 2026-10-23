@@ -30,24 +30,25 @@ extern u8 func_0201eb88(u32 a);
 typedef struct { s32 lim; u8 *q; W *w; s32 total; u8 *base; s32 t; s32 cnt2; s32 ij; u8 b2c; u8 b2d; } L;
 
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 s32 func_020c59e4(S *s, u32 id, s32 flag)
 {
-    L l;
-    s8 *buf;
-    s32 y;
+    u8 *e;
+    u32 rx;
+    u16 *cp;
     s32 x;
-    s32 k;
     Ent *ent;
     u32 o;
-    u16 *cp;
-    s32 wd;
-    u32 rx;
-    u32 ry;
+    s32 k;
+    s8 *buf;
+    L l;
     u8 *e2;
+    s32 y;
     s32 m;
+    s32 wd;
     Pr *p;
     u8 *q2;
-    u8 *e;
+    u32 ry;
 
     if (flag >= 0) {
         l.lim = flag & 0xff;

@@ -17,18 +17,31 @@ extern N *func_020c96a4(A *, s32);
 extern s32 func_020c9648(A *, s32, s32);
 extern s32 func_020c8240(A *, u32, s32, s32, s32, s32, u8 *, u8 *, u8 *);
 
-s32 func_020c96dc(A *a, s32 b, s32 c, u32 *d, s32 e, u8 *f, s32 g, s32 h)
+#pragma opt_lifetimes off
+s32 func_020c96dc(A *pa, s32 pb, s32 c, u32 *d, s32 e, u8 *pf, s32 pg, s32 ph)
 {
     u8 l[4];
-    N *n;
+    s32 h;
     s32 idx;
+    N *n;
+    u8 *f;
+    s32 b;
+    A *a;
+    s32 g;
     s32 r;
     u32 m;
+    volatile s32 ve;
+    a = pa;
+    b = pb;
+    f = pf;
     l[3] = 0xff;
     l[2] = 0xff;
     l[0] = a->b4;
     l[1] = a->b5;
     idx = func_020c965c(a, b);
+    ve = e;
+    h = ph;
+    g = pg;
     goto cond;
 body:
     n = func_020c96a4(a, idx);
@@ -58,7 +71,7 @@ body:
         }
     }
 act:
-    r = func_020c8240(a, n->h24, b, 6, c, e, f, &l[0], &l[2]);
+    r = func_020c8240(a, n->h24, b, 6, c, ve, f, &l[0], &l[2]);
     if (r < -1) return 0;
     if (r != -1 && r != 0) {
         *d = n->h24;

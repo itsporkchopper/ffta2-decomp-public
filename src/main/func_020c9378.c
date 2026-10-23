@@ -4,18 +4,18 @@ extern G *data_02131168;
 extern s32 func_02011d18(s32 v);
 s32 func_020c9378(u16 *a, u16 *b)
 {
-    u32 pa = *a;
-    G *g = data_02131168;
-    u32 pb = *b;
-    u32 w = g->b8;
-    s8 ax;
     s8 ay;
-    s8 bx;
-    s8 by;
-    s32 cx;
+    u32 pb = *b;
     s32 cy;
     s32 da;
+    G *g = data_02131168;
+    s8 by;
+    s32 cx;
+    u32 pa = *a;
+    s8 bx;
     s32 db;
+    u32 w = g->b8;
+    s8 ax;
     ax = pa % w;
     ay = pa / w;
     bx = pb % w;

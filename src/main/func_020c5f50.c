@@ -16,18 +16,19 @@ extern s32 func_020c09ac(u8 *b, s32 m, u32 x, u32 y);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+#pragma opt_lifetimes off
 BOOL func_020c5f50(S *s, u32 a, u32 x, u32 y, u32 flag)
 {
-    u32 id;
-    u8 *q;
-    s32 n;
-    u32 lim;
     u8 *base2;
+    u32 lim;
+    s32 n;
+    u8 *q;
+    s32 sy;
     u16 *cp;
+    u32 id;
     s32 i;
     u8 *base;
     W *w;
-    s32 sy;
     s32 sx;
     w = func_020c0d74(s);
     q = func_0205d828(func_020672ec() + 0x9db8, s->f0);
@@ -52,11 +53,11 @@ body:
     if (func_020c09ec(q, ((Pr *)base)[i].x, ((Pr *)base)[i].y, lim) != 0) {
         s32 m = func_02045f50(base2 + 0x10800, s->f0, id, a, 1, ((Pr *)base)[i].x, ((Pr *)base)[i].y, sx, sy);
         if (m != 0 && func_020c09ac(base2 + 0x10800, m, ((Pr *)base)[i].x, ((Pr *)base)[i].y) == 0) {
-            w->arr[(*cp)++] = s->w * ((Pr *)base)[i].y + ((Pr *)base)[i].x;
+            w->arr[w->cnt++] = s->w * ((Pr *)base)[i].y + ((Pr *)base)[i].x;
         }
     }
     i++;
 cond:
     if (i < n) goto body;
-    return *cp != 0;
+    return w->cnt != 0;
 }

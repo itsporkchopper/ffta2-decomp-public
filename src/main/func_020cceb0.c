@@ -293,9 +293,10 @@ extern s32 func_020f00f8();
 extern s32 func_020f1358();
 extern s32 func_020f151c();
 extern s32 func_020f1644();
+
 s32 func_020cceb0(S *s, u32 op)
 {
-    struct { s32 l_c8, l_cc, l_d0, l_d4, l_d8; s32 bufw[3]; s32 l_e8, l_ec, l_f0; } G;
+    struct { s32 l_c8, l_cc, l_d0, l_d4, l_d8; s32 bufw[3]; s32 bufx[3]; } G;
     switch (op) {
     case 0x600: {
         func_01ff9218(s, data_0211d6ec, &G.l_d8);
@@ -767,9 +768,9 @@ s32 func_020cceb0(S *s, u32 op)
     case 0x662: {
         s32 l_a4;
         s32 l_a0;
-        func_01ff9218(s, data_0211d89c, &G.l_d8, &l_a4);
+        func_01ff9218(s, data_0211d89c, &G.l_d8, &l_a4, &l_a0);
         *(s32 *)((u8 *)l_a4 + 0x0) = func_020b5424(G.l_d8, 46);
-        *(s32 *)((u8 *)l_a0 + 0x0) = func_020b5424(G.l_d8, 47, l_a4);
+        *(s32 *)((u8 *)l_a0 + 0x0) = func_020b5424(G.l_d8, 47);
         return 2;
     }
     case 0x663: {
@@ -878,7 +879,7 @@ s32 func_020cceb0(S *s, u32 op)
         return 2;
     }
     case 0x682: {
-        func_01ff9218(s, data_0211d908, &G.l_d8, &G.l_cc);
+        func_01ff9218(s, data_0211d908, &G.l_d8, &G.l_cc, &G.l_c8);
         *(u8 *)((u8 *)func_020b4e18(G.l_d8, 1) + 0x8) = G.l_cc;
         *(u8 *)((u8 *)func_020b4e18(G.l_d8, 1) + 0x9) = G.l_c8;
         return 2;
@@ -951,7 +952,7 @@ s32 func_020cceb0(S *s, u32 op)
         s32 l_80;
         s32 l_7c;
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d960, &G.l_d8, &l_80);
+        func_01ff9218(s, data_0211d960, &G.l_d8, &l_80, &l_7c);
         ((u8 *)func_020b5424(G.l_d8, 64))[l_80] = l_7c;
         return 2;
     }
@@ -1019,11 +1020,11 @@ s32 func_020cceb0(S *s, u32 op)
         s32 l_6c;
         s32 l_68;
         s32 l_64;
-        func_01ff9218(s, data_0211d9a4, &G.l_d8, &l_74);
-        func_02090384(&G.l_e8, (l_74 & 0xff), (l_70 & 0xff));
-        *(s32 *)((u8 *)l_68 + 0x0) = func_020428e0(func_020b5424(G.l_d8, 69), &G.l_e8);
-        *(s32 *)((u8 *)l_6c + 0x0) = ((l_74 << 5) + 0x10);
-        *(s32 *)((u8 *)l_64 + 0x0) = ((l_70 << 5) + 0x10);
+        func_01ff9218(s, data_0211d9a4, &G.l_d8, &l_74, &l_70, &l_6c, &l_68, &l_64);
+        func_02090384(G.bufx, (u8)l_74, (u8)l_70);
+        *(s32 *)l_68 = func_020428e0(func_020b5424(G.l_d8, 0x45), G.bufx);
+        *(s32 *)l_6c = (l_74 << 5) + 0x10;
+        *(s32 *)l_64 = (l_70 << 5) + 0x10;
         return 2;
     }
     case 0x6a2: {
@@ -1137,7 +1138,7 @@ s32 func_020cceb0(S *s, u32 op)
         return 2;
     }
     case 0x6b1: {
-        func_01ff9218(s, data_0211d9f4, &G.l_d8, &G.l_cc);
+        func_01ff9218(s, data_0211d9f4, &G.l_d8, &G.l_cc, &G.l_c8);
         s->f208 = func_0205cc84(G.l_d8, (((G.l_cc & 0xff) << 24) >> 24));
         return 2;
     }

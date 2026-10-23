@@ -2,6 +2,7 @@
 
 typedef struct { void *p; } A;
 typedef struct { u8 pad[0x20]; u32 f20; } K;
+typedef u8 P2[2];
 
 extern K *func_020cb068(s32);
 extern void *func_0205ea6c(void *, s32);
@@ -16,16 +17,16 @@ extern s32 func_020c09ec(void *, u32, u32, u32);
 s32 func_020ca254(A *a, s32 b, s32 c, s32 d, s32 e)
 {
     K *k;
-    u8 *p;
     void *t;
+    P2 *p;
     s32 n;
-    u8 *q;
     u32 h;
-    void *w;
     s32 i, j, cnt;
+    P2 *q;
+    void *w;
     u32 x, y;
     k = func_020cb068(e);
-    p = (u8 *)a + 8 + 0x10000;
+    p = (P2 *)((u8 *)a + 8 + 0x10000);
     t = func_0205ea6c(a->p, 0);
     if (((k->f20 << 30) >> 31) != 0) {
         n = func_0205d368(p, b, c, d);
@@ -33,19 +34,19 @@ s32 func_020ca254(A *a, s32 b, s32 c, s32 d, s32 e)
         n = func_020c5758(a, p, 0x200, b, e, c, d);
     }
     if (n == 0) return 0;
-    q = p + n * 2;
+    q = p + n;
     h = (u16)func_020b5424(a->p, 0x34);
     w = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, a->p);
     i = 0;
     goto icond;
 ibody:
-    y = p[i * 2 + 1];
-    x = p[i * 2];
+    y = p[i][1];
+    x = p[i][0];
     cnt = func_02045f50(q, a->p, t, e, 0x10, x, y, (s8)x, (s8)y);
     j = 0;
     goto jcond;
 jbody:
-    if (func_020c09ec(w, q[i * 2], q[i * 2 + 1], h) != 0) return 1;
+    if (func_020c09ec(w, q[i][0], q[i][1], h) != 0) return 1;
     j++;
 jcond:
     if (j < cnt) goto jbody;
