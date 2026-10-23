@@ -85,8 +85,28 @@ s32 func_0206a9d4(void *self)
         if (func_020701f8(func_020672ec() + 0x6c + 0xc400) != 0) break;
         (*(T **)(func_020672ec() + 0xc90c))->f0c(1);
     }
+    if (cmd > 12) goto A;
+    if (cmd >= 12) goto L6;
+    if (cmd > 6) goto Lend;
+    if (cmd < 2) goto Lend;
     switch (cmd) {
-    case 2: {
+    case 2: goto L2;
+    case 6: goto L6;
+    }
+    goto Lend;
+A:
+    if (cmd > 0x15) goto B;
+    switch (cmd) {
+    case 0x15: goto L15;
+    }
+    goto Lend;
+B:
+    switch (cmd) {
+    case 0x35: goto L35;
+    }
+    goto Lend;
+    {
+    L2: {
         func_02070174(func_020672ec() + 0x6c + 0xc400);
         func_020a2b0c(0x2a);
         tmp = func_0206deac(a);
@@ -108,19 +128,19 @@ s32 func_0206a9d4(void *self)
         (*(T **)(func_020672ec() + 0xc90c))->f0c(1);
     c2:
         if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, a) == 0) goto b2;
-        break;
+        goto Lend;
     }
-    case 0x35: {
+    L35: {
         s32 r5, r4;
         St st;
         s16 pos[4];
-        if (a == 0) break;
-        if (func_0205ea6c(a, 0) == 0) break;
-        if (func_020621f8(a) != 0) break;
-        if (func_0205d8b0(a) == 0) break;
+        if (a == 0) goto Lend;
+        if (func_0205ea6c(a, 0) == 0) goto Lend;
+        if (func_020621f8(a) != 0) goto Lend;
+        if (func_0205d8b0(a) == 0) goto Lend;
         r5 = func_0205d8b0(a);
         r4 = func_020635d0(a, 0x33);
-        if (func_02071c1c(func_020672ec(), 0x31f, a, r5) == 0) break;
+        if (func_02071c1c(func_020672ec(), 0x31f, a, r5) == 0) goto Lend;
         func_02009594(&st, 0, 0x1c);
         func_020e7098();
         st.f0 = 0;
@@ -165,10 +185,9 @@ s32 func_0206a9d4(void *self)
         func_020e70fc();
         func_020e70ac();
         done = 1;
-        break;
+        goto Lend;
     }
-    case 6:
-    case 0xc: {
+    L6: {
         s32 r4, r7, r9, r10, r11, q6, q5, q4;
         func_020ada80();
         func_020e7098();
@@ -200,13 +219,14 @@ s32 func_0206a9d4(void *self)
         func_020e70fc();
         func_020e70ac();
         func_020adb38();
-        break;
+        goto Lend;
     }
-    case 0x15:
+    L15:
         func_0206c760(a, 0xe5, (u16)func_020b82c8(0x3b, 0x1d), 4);
         done = 1;
-        break;
+        goto Lend;
     }
+    Lend:
     if (done != 0) {
         func_020660f4(func_020672ec() + 0x1b8 + 0x9c00, 0, 0);
         for (;;) {

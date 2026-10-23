@@ -1,0 +1,17 @@
+#include "types.h"
+extern void func_0206e018(s32 a, u8 *b, u8 *c);
+#pragma opt_strength_reduction off
+s32 func_02072a84(s32 *a, s32 n, u32 x, u32 y)
+{
+    u8 buf[2];
+    s32 i;
+    i = 0;
+    goto cond;
+body:
+    func_0206e018(a[i], &buf[1], &buf[0]);
+    if (buf[1] == x && buf[0] == y) return i;
+    i++;
+cond:
+    if (i < n) goto body;
+    return -1;
+}

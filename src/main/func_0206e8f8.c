@@ -18,7 +18,7 @@ s32 func_0206e8f8(s32 a, s32 b, s32 c)
 {
     u8 *h;
     s32 r6;
-    E *e, *n;
+    E *n;
     s32 r9, r10;
 
     h = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, a);
@@ -50,37 +50,35 @@ s32 func_0206e8f8(s32 a, s32 b, s32 c)
         n = n->prev;
     }
     if (c == 0) {
-        e = func_02064358(func_020672ec() + 0x1b8 + 0x9c00, h);
-        e->kind = 0;
-        e->arg = r6;
-        e->fl = (u8)((r9 ? 2 : 0) | 1 | (r10 ? 4 : 0));
-        e->val = b;
+        n = func_02064358(func_020672ec() + 0x1b8 + 0x9c00, h);
+        n->kind = 0;
+        n->arg = r6;
+        n->fl = (u8)((r9 ? 2 : 0) | 1 | (r10 ? 4 : 0));
+        n->val = b;
     } else {
-        s32 p, last, q, step, x, y;
+        s32 p, last, q, step;
         p = func_0206de38(0, func_02064d9c(h), 1);
         last = func_0206de38(p, b, 1);
         q = func_0206de38(p, b, -1);
-        x = func_02011d18(last - p);
-        y = func_02011d18(q - p);
-        if (x < y) {
+        step = func_02011d18(last - p);
+        if (step < func_02011d18(q - p)) {
             step = 1;
         } else {
             step = -1;
             last = q;
         }
-        p += step;
         for (;;) {
-            e = func_02064358(func_020672ec() + 0x1b8 + 0x9c00, h);
-            e->kind = 0;
-            e->arg = r6;
-            e->fl = (u8)((r9 ? 2 : 0) | 1 | (r10 ? 4 : 0));
-            e->val = data_0211a188[func_0206de14(p)];
-            if (p == last) break;
-            e = func_02064358(func_020672ec() + 0x1b8 + 0x9c00, h);
-            e->kind = 5;
-            e->arg = c;
-            e->fl = (u8)((r9 ? 2 : 0) | 1 | (r10 ? 4 : 0));
             p += step;
+            n = func_02064358(func_020672ec() + 0x1b8 + 0x9c00, h);
+            n->kind = 0;
+            n->arg = r6;
+            n->fl = (u8)((r9 ? 2 : 0) | 1 | (r10 ? 4 : 0));
+            n->val = data_0211a188[func_0206de14(p)];
+            if (p == last) break;
+            n = func_02064358(func_020672ec() + 0x1b8 + 0x9c00, h);
+            n->kind = 5;
+            n->arg = c;
+            n->fl = (u8)((r9 ? 2 : 0) | 1 | (r10 ? 4 : 0));
         }
     }
     return 1;

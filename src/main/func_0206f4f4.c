@@ -1,0 +1,57 @@
+#include "types.h"
+typedef struct { u32 f0; u8 f4; u8 pad[3]; u32 f8; u32 fc; } G;
+extern G data_02129a74;
+typedef struct { u8 pad[0xc]; void (*cb)(s32); } M;
+extern void *func_02042798(u32 a);
+extern void func_02009594(void *p, s32 v, s32 n);
+extern void func_02049108(void *a, void *b, s32 c);
+extern void func_020477e0(void);
+extern void func_020440a0(void);
+extern void func_02049168(void *a, void *b, void *c, void *d, s32 e, s32 f);
+extern void func_0203c95c(void *a, void *b, void *c, void *d);
+extern void func_0203da7c(void *a, void *b);
+extern void func_02057918(void *a, void *b);
+extern void func_020fa8e0(void *a, void *b);
+extern void func_02022e8c(s32 a);
+extern void func_020491e4(void *a, void *b);
+extern u8 data_0211c734[], data_0211c74c[], data_0211c768[], data_0211c77c[], data_0211c790[];
+extern void func_0206f2c4(void), func_0206f360(void), func_0206f388(void), func_0206f3f4(void), func_0206f474(void);
+extern void func_02042700(void), func_020427d8(void), func_020427b8(void);
+void func_0206f4f4(M *m)
+{
+    struct { u8 st[12]; u8 buf[0x140]; } l;
+    u8 *r4;
+    u8 f;
+    data_02129a74.f0 = 0;
+    func_02009594(l.buf, 0, 0x140);
+    func_02049108(l.st, l.buf, 8);
+    data_02129a74.f8 = 0;
+    func_020477e0();
+    func_020440a0();
+    func_020440a0();
+    r4 = func_02042798(0xc950);
+    func_02009594(r4, 0, 0xc950);
+    *(u32 *)(r4 + 0xc944) = *(u32 *)0x027ffc3c;
+    *(u32 *)(r4 + 0xc948) = 0x5d588b65;
+    *(u32 *)(r4 + 0xc94c) = 0x269ec3;
+    func_02049168(l.st, data_0211c734, func_0206f2c4, r4, 0xa9, 0x1000);
+    func_02049168(l.st, data_0211c74c, func_0206f360, r4, 0xa9, 0x1000);
+    func_02049168(l.st, data_0211c768, func_0206f388, r4, 0xa9, 0x1000);
+    func_02049168(l.st, data_0211c77c, func_0206f3f4, r4, 0xa9, 0x1000);
+    func_0203c95c(r4, func_02042700, func_020427d8, func_020427b8);
+    func_0203da7c(r4 + 0x3dec, r4);
+    func_02057918(r4 + 0x9db8, r4 + 0x3dec);
+    for (;;) {
+        f = data_02129a74.f4;
+        if (f & 1) break;
+        m->cb(1);
+    }
+    if (f & 2) {
+        func_02049168(l.st, data_0211c790, func_0206f474, r4, 0xa9, 0x1000);
+    }
+    func_020fa8e0(r4 + 0xc728, m);
+    func_02022e8c(0);
+    func_020491e4(l.st, m);
+    *(void **)(r4 + 0xc90c) = m;
+    *(u8 **)&data_02129a74 = r4;
+}

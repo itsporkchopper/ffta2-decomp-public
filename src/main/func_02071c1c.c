@@ -1,0 +1,52 @@
+#include "types.h"
+typedef struct {
+    void *f0;
+    void *f4;
+    void *f8;
+    u16 fc;
+    u16 fe;
+    u8 f10, f11, f12, f13;
+    s32 f14;
+    u32 a : 1;
+    u32 b : 1;
+    u32 c : 1;
+    u32 d : 1;
+    u32 e : 1;
+} P;
+extern s32 func_020b5424(void *, s32);
+extern void func_02009594(void *, s32, s32);
+extern s32 func_02070acc(void *, void *);
+extern s32 func_02071be8(void *, s32);
+extern s32 func_02071bb4(void *, s32);
+s32 func_02071c1c(void *a, u16 b, void *c, void *d)
+{
+    P p;
+    u8 buf[0xb0];
+    s32 n;
+    u8 q6, q5, q4, q11;
+    q6 = func_020b5424(d, 0x2f);
+    q5 = func_020b5424(d, 0x2e);
+    q4 = func_020b5424(c, 0x2f);
+    q11 = func_020b5424(c, 0x2e);
+    func_02009594(&p, 0, 0x1c);
+    p.a = 1;
+    p.b = 1;
+    p.c = 0;
+    p.d = 0;
+    p.e = 0;
+    p.f14 = 0x1000;
+    p.f0 = a;
+    p.f4 = c;
+    p.f8 = d;
+    p.f10 = q11;
+    p.f11 = q4;
+    p.f12 = q5;
+    p.f13 = q6;
+    p.fc = b;
+    p.fe = b;
+    n = func_02070acc(buf, &p);
+    if (n == 0) return 0;
+    if (func_02071be8(buf, n) != 0) return 2;
+    if (func_02071bb4(buf, n) != 0) return 3;
+    return 1;
+}

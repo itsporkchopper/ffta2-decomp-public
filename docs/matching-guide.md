@@ -634,3 +634,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `switch (c < 0xff) { default: A; break; case 0: B; break; }`.
 - A callee arg left in r0 after a null test is the tested value itself
   (`p = a->f; if (!p) return; g(p, ...)`).
+- `if (flag) *out = 0x1f; else *out = 0;` (not a ternary) let the ROM reuse
+  the first-param register. A loop back to the function entry is
+  `top: ... goto top;`.

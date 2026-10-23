@@ -4,7 +4,7 @@ typedef struct {
     s32 f4;
     u8 pad[0x24];
 } E;
-extern s32 func_02019d3c(s32, s32);
+extern s32 _s32_div_f(s32, s32);
 #pragma opt_strength_reduction off
 u8 func_02070630(E *e, s32 n)
 {
@@ -24,7 +24,7 @@ body:
 cond:
     if (i < n) goto body;
     if (cnt != 0) {
-        v = func_02019d3c(sum * 100, cnt);
+        v = _s32_div_f(sum * 100, cnt);
         if (v < 100) sum = 1;
         else sum = v / 100;
     }
