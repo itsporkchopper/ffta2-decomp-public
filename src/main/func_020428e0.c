@@ -31,9 +31,7 @@ typedef struct {
 
 static inline s32 is2(P *p)
 {
-    s32 t;
-    switch (p->b1) { default: t = 0; break; case 2: t = 1; break; }
-    return t;
+    return ((volatile P *)p)->b1 == 2;
 }
 
 s32 func_020428e0(P *a, P *b)

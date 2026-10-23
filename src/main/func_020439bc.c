@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_common_subs off
 typedef struct { s32 x, y, z, w; } Q;
 extern s32 func_02002b60(s32 a, s32 b);
 #define FM(a, b) ((s32)(((s64)(a) * (b) + 0x800) >> 12))

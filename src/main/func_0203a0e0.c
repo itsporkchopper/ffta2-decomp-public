@@ -1,19 +1,24 @@
 #include "types.h"
-extern void func_0203a1ec(void *, s32);
-void func_0203a0e0(u8 *o, s32 v) {
-    u8 n = 0x10;
-    s32 i = 0;
-    o[3] = n;
+typedef struct { u8 a, b, c, f3; u32 pad[4]; u8 *e[16]; } S;
+extern void func_0203a1ec(S *, s32);
+void func_0203a0e0(S *o, s32 v) {
+    s32 i, n;
+    s32 z;
+    o->f3 = 0x10;
+    n = o->f3;
+    i = 0;
+    if (n == 0) n = 0x10;
+    z = i;
     goto cond;
 body:
-    if (((u8 **)(o + 0x14))[i] != 0) {
-        func_0203a1ec(o, *((u8 **)(o + 0x14))[i]);
-        ((u8 **)(o + 0x14))[i] = 0;
+    if (o->e[i] != 0) {
+        func_0203a1ec(o, *o->e[i]);
+        o->e[i] = (u8 *)z;
     }
     i++;
 cond:
     if (i < n) goto body;
-    o[0] = v;
-    o[1] = 0;
-    o[2] = 0;
+    o->a = v;
+    o->b = 0;
+    o->c = 0;
 }

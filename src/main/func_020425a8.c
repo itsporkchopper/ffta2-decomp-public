@@ -21,12 +21,12 @@ typedef struct {
 
 extern S data_0212903c[];
 
-extern void func_0201b458(void *);
+extern void func_0201b458(void *, s32);
 
-void func_020425a8(S *s, s32 x, s32 y, s32 z)
+void func_020425a8(S *s, s32 x)
 {
     s->aa8 = 0;
     s->ab0 = 0;
     s->aac = 0;
-    func_0201b458(s->h94);
+    func_0201b458(s->h94, x);
 }

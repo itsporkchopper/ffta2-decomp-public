@@ -34,16 +34,7 @@ extern s32 func_02090384(void *, u32, u32);
 
 static inline s32 is2(P *p)
 {
-    s32 t;
-    switch (p->b1) {
-    default:
-        t = 0;
-        break;
-    case 2:
-        t = 1;
-        break;
-    }
-    return t;
+    return ((volatile P *)p)->b1 == 2;
 }
 
 s32 func_02042924(s32 x, s32 y, P *p)
