@@ -1,0 +1,126 @@
+#include "types.h"
+
+typedef struct E {
+    u8 kind;
+    u8 pad1[0x13];
+    struct E *prev;
+    struct E *next;
+} E;
+
+typedef struct { u8 pad[0x44]; u8 k; } Kd;
+typedef struct { u8 pad[0x6c]; s8 b0 : 1; } S6c;
+
+typedef struct {
+    u8 pad0[0x8];
+    u32 f8;
+    u32 pad_c;
+} Dummy;
+
+typedef struct O {
+    u8 pad0[0x8];
+    u32 f8;
+    u8 f0c;
+    u8 f0d;
+    u8 f0e;
+    u8 f0f;
+    u32 f10;
+    u16 f14;
+    u16 f16;
+    u32 f18;
+    u32 f1c;
+    u32 f20;
+    s32 f24;
+    u8 pad28[0xec - 0x28];
+    u8 *fec;
+    Kd *ff0;
+    u8 *ff4;
+    u32 ff8;
+    E *ffc;
+    u32 f100;
+    u8 *f104;
+    u8 b0 : 1;
+    u8 b1 : 1;
+    u8 b2 : 1;
+    u8 pad108b : 5;
+    u8 f109;
+    u8 pad10a;
+    s8 f10b;
+} O;
+
+typedef struct { u8 pad[0xc]; s8 f0c; } Sc;
+
+extern O *data_02128b7c;
+extern u32 data_021289dc;
+extern Sc *data_02128f44;
+extern S6c *data_02128f3c;
+
+extern void func_0202e8c8(O *, u32);
+extern void *func_02030338(u32, u32);
+extern void func_02009594(void *, u32, u32);
+extern u32 func_0202e9a8(O *, s32);
+
+#define POOL(SZ, K) \
+    base = func_02030338(o->f14 * (SZ), 0); \
+    if (base == 0) return 0; \
+    func_02009594(base, 0, o->f14 * (SZ)); \
+    o->ffc = (E *)base; \
+    o->ff8 = 0; \
+    o->f100 = 0; \
+    o->ff4 = (u8 *)o->ffc; \
+    i = 0; \
+    goto c##K; \
+b##K: \
+    if (i == 0) { \
+        off = i * (SZ); \
+        *(E **)(base + off + 0x14) = 0; \
+    } else { \
+        off = i * (SZ); \
+        *(E **)(base + off + 0x14) = (E *)(base + (i - 1) * (SZ)); \
+    } \
+    if (i == o->f14 - 1) { \
+        *(E **)(base + off + 0x18) = 0; \
+    } else { \
+        *(E **)(base + off + 0x18) = (E *)(base + (i + 1) * (SZ)); \
+    } \
+    *(u8 *)(base + off) = (K); \
+    i++; \
+c##K: \
+    if (i < o->f14) goto b##K; \
+    break
+
+#pragma opt_strength_reduction off
+u32 func_0202dd74(O *o, u8 *a1, Kd *a2, u32 a3, u32 a4, u32 a5, u32 a6, u8 *a7)
+{
+    u8 *base;
+    s32 i;
+    s32 off;
+
+    data_02128b7c = o;
+    func_0202e8c8(o, o->f0d);
+    o->f8 = data_021289dc;
+    o->f10 = a5;
+    o->f0e = a6;
+    o->f14 = *(u16 *)(a1 + 0x252);
+    o->f0f = *(u16 *)(a1 + 0x220);
+    o->fec = a1;
+    o->f104 = a7;
+    o->f0c = 1;
+    o->f24 = 0;
+    o->f20 = a4;
+    o->f1c = a3;
+    o->ff0 = a2;
+    if (a7 != 0) {
+        o->f10b = *(s8 *)(*(u8 **)(o->f104 + 4) + 0x10b);
+    } else {
+        o->f10b = data_02128f44->f0c;
+        o->b2 = data_02128f3c->b0;
+    }
+    switch (a2->k) {
+    case 0: POOL(0x1f8, 0);
+    case 2: POOL(0x260, 2);
+    default:
+        break;
+    }
+    func_0202e9a8(o, 0);
+    return 1;
+}

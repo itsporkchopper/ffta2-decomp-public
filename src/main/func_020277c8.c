@@ -9,17 +9,15 @@ void func_020277c8(B *a)
     B *n;
     B *nx;
     u8 t;
-    B **tab;
     if (a == 0) return;
     t = a->type;
-    tab = data_021289f0;
-    n = tab[t];
+    n = data_021289f0[t];
     goto test;
 body:
     nx = n->next;
     if (n->owner == a) {
         if (n->prev == 0) {
-            tab[t] = nx;
+            data_021289f0[t] = nx;
         } else {
             n->prev->next = nx;
         }

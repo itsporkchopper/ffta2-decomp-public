@@ -476,3 +476,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   byte arrays for strb loops; no pad for the outgoing 5th-arg slot).
 - `if (d != 1 && d != 2 && d == 3)` reproduces
   `cmp 1; cmpne 2; beq; cmp 3; bne`.
+- Handle-slot lookup `find(h)` (idx = low 6 bits, stride 0x28, compare w0):
+  copy the `static inline` from func_02024344. `match.py check` takes about
+  0.25 s; cap brute-force order searches near 300 variants.

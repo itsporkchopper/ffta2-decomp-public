@@ -36,12 +36,16 @@ extern void func_02026268(s32 a, u8 *b, u8 *c);
 extern void func_02009594(void *p, s32 v, s32 n);
 extern void func_02001ec0(void *p);
 
+#pragma opt_lifetimes off
 #define TAIL out->x += m->x; out->y += m->y; out->z += m->z; return 1
 s32 func_02029ef0(A *a, S *self, M *m, V *out)
 {
-    s32 lr0 = self->f0f0;
-    s32 idx = self->f0f6;
+    s16 vv[4];
     s32 r7;
+    s32 idx;
+    s32 lr0;
+    lr0 = self->f0f0;
+    idx = self->f0f6;
     *out = func_ov000_01fff130(a, lr0);
     switch (a->type) {
     default:
@@ -75,11 +79,21 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
         if (func_020f97d8() == 0) goto L_6;
         {
             M *src = func_020f9acc();
-            s32 i = 0, j;
+            s32 j;
+            s32 i = 0;
             s32 z = 0;
-            for (; i < 4; i++)
-                for (j = z; j < 4; j++)
-                    ((Row *)m)[i].c[j] = ((Row *)src)[i].c[j];
+            goto C1;
+        B1:
+            j = z;
+            goto C2;
+        B2:
+            ((Row *)m)[i].c[j] = ((Row *)src)[i].c[j];
+            j++;
+        C2:
+            if (j < 4) goto B2;
+            i++;
+        C1:
+            if (i < 4) goto B1;
             TAIL;
         }
     case 5:
@@ -146,49 +160,48 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
         if (m->fl == 0 || data_021289dc->b3 == 1 || a->f3e == 1) {
             if (func_0208f200()) {
                 u8 *h = func_0205d828((u8 *)(func_020672ec() + 0x1b8 + 0x9c00), r7);
+                u8 p, q;
                 s8 q1 = 0, q0 = 0;
                 s32 neg = -1;
                 s32 k = func_0206deac(r7);
-                s16 v54, v56, v58;
                 if (h == 0) goto L_5;
                 switch (a->sub) {
                 case 0:
-                    func_0206deec(r7, &v54);
+                    func_0206deec(r7, vv);
                     q1 = func_020b6140(r7, 0x83);
                     if ((u8)(k + 0xfe) <= 1) q1 = -q1;
                     q0 = func_020b6140(r7, 0x84);
                     break;
                 case 1: {
-                    u8 p, q;
                     func_0205d9b0(h, &p, &q);
-                    func_0208a5f0(&v54, &v56, &v58, p, q);
+                    func_0208a5f0(&vv[0], &vv[1], &vv[2], p, q);
                     break;
                 }
                 case 2:
-                    func_0206df28(r7, &v54);
+                    func_0206df28(r7, vv);
                     q1 = func_020b6140(r7, 0x85);
                     if ((u8)(k + 0xfe) <= 1) q1 = -q1;
                     q0 = func_020b6140(r7, 0x86);
                     break;
                 case 3:
-                    func_0206df28(r7, &v54);
+                    func_0206df28(r7, vv);
                     q1 = func_020b6140(r7, 0x81);
                     if ((u8)(k + 0xfe) <= 1) q1 = -q1;
                     q0 = func_020b6140(r7, 0x82);
                     if (k == 1 || k == 3) q0 += 8;
                     break;
                 case 4:
-                    func_0206df28(r7, &v54);
+                    func_0206df28(r7, vv);
                     func_02029d1c(0, &q1, &q0);
-                    q1 = q1 * neg;
+                    q1 *= -1;
                     break;
                 }
                 {
-                    s16 x = v54, y = v56;
+                    s16 x = vv[0];
                     G *g = data_021289dc;
                     if (g->b5 == 1) q1 = -q1;
-                    v54 = x - q1;
-                    v56 = y - q0;
+                    vv[0] = x - q1;
+                    vv[1] = vv[1] - q0;
                     if (g->b3 || g->b4) {
                         s16 s30, s2e, s2c, s2a, s28, s26;
                         func_02091fe4(&s30, &s2e, &s2c, data_021289dc->s21e, data_021289dc->s220, data_021289dc->s222);
@@ -196,15 +209,15 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
                         s30 -= s2a;
                         s2e -= s28;
                         s2c -= s26;
-                        v54 += s30;
-                        v56 += s2e;
-                        v58 += s2c;
+                        vv[0] += s30;
+                        vv[1] += s2e;
+                        vv[2] += s2c;
                     }
                 }
                 MINIT;
-                m->x = (v54 << 12) / 100;
-                m->y = ((-v56) << 12) / 100;
-                m->z = func_02017f20(128.0 * (0.2 * func_02017ff8(v58)));
+                m->x = (vv[0] << 12) / 100;
+                m->y = ((-vv[1]) << 12) / 100;
+                m->z = func_02017f20(128.0 * (0.2 * func_02017ff8(vv[2])));
                 m->w = 0x1000;
             }
             m->fl = 1;
@@ -220,19 +233,24 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
         if (m->fl == 0) {
             u8 cnt = 0;
             s32 i;
-            s32 base = func_020672ec() + 0x1b8;
-            s32 minx = 0, maxx = 0, miny = 0, maxy = 0, maxz = 0;
+            s32 base;
+            s32 minx, maxx, miny, maxy, maxz;
             s16 sx, sy, sz;
-            for (i = 0; (u32)i < data_021289dc->f1ef; i++) {
+            base = func_020672ec();
+            base += 0x1b8;
+            i = 0;
+            goto L3c;
+        L3b:
+            {
                 u8 *h = func_0205d828((u8 *)(base + 0x9c00), func_02086670(func_02029dd8(i)));
                 if (h != 0) {
                     u8 p, q;
                     func_0205d9b0(h, &p, &q);
                     func_0208a5f0(&sx, &sy, &sz, p, q);
-                    cnt++;
-                    if (cnt - 1 == 0) {
-                        maxx = sx; maxy = sy; maxz = sz;
-                        minx = sx; miny = sy;
+                    if (cnt++ == 0) {
+                        minx = maxx = sx;
+                        miny = maxy = sy;
+                        maxz = sz;
                     } else {
                         if (sx < minx) minx = sx;
                         else if (sx > maxx) maxx = sx;
@@ -242,13 +260,16 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
                     }
                 }
             }
-            sy = miny + (maxy - miny) / 2;
+            i++;
+        L3c:
+            if ((u32)i < data_021289dc->f1ef) goto L3b;
             sx = minx + (maxx - minx) / 2;
+            sy = miny + (maxy - miny) / 2;
             sz = maxz;
             MINIT;
             m->x = (sx << 12) / 100;
             m->y = ((-sy) << 12) / 100;
-            m->z = func_02017f20(0.2 * func_02017ff8(sz << 7));
+            m->z = func_02017f20(0.2 * func_02017ff8(maxz << 7));
             m->w = 0x1000;
             m->fl = 1;
         }

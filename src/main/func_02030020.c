@@ -9,11 +9,11 @@ extern s32 func_02036aac(s32 a, s32 b);
 #pragma opt_propagation off
 u8 *func_02030020(u8 *o, s32 t)
 {
-    s32 i;
-    u8 *p;
-    s32 z;
-    s32 a;
     s32 b;
+    s32 a;
+    u8 *p;
+    s32 i;
+    s32 z;
     func_0202dc34(o);
     func_ov000_01fff638(o + 0x27c, t);
     func_ov000_01fff638(o + 0x2b0, t);

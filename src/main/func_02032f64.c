@@ -1,0 +1,186 @@
+#include "types.h"
+typedef struct { u32 w[4]; } V16;
+typedef struct { u32 w[16]; } M64;
+typedef struct { s32 a, b; } P2;
+typedef struct { s32 a, b, c; } P3;
+typedef struct { u32 f0; u32 f4; s64 f8; } GG;
+typedef struct { u8 pad[0x14]; u16 h14; u8 pad2[0x1c - 0x16]; u16 h1c; u8 pad3[0x184 - 0x1e]; s32 **f184; } S;
+typedef struct {
+    u8 f0[0x10];
+    u8 f10[0x24];
+    u8 f34[0x44];
+    u8 f78[0x10];
+    u8 type;
+    u8 pad89[6];
+    u8 f8f;
+    u8 pad90;
+    s8 f91;
+    u16 h0 : 3; u16 h3 : 1; u16 h4 : 2; u16 h6 : 1; u16 h7 : 1; u16 h8 : 1;
+    s32 f94;
+    S *f98;
+    u8 pad9c[0xd8 - 0x9c];
+} E;
+typedef struct {
+    u8 pad0[0x30]; u8 f30[0x10];
+    u8 pad40[0x49 - 0x40]; u8 f49;
+    u8 f4a_a : 2; u8 f4a_m : 3; u8 pad4a : 3;
+    u8 pad4b[0x50 - 0x4b];
+    u8 f50[0xe0];
+    u8 f130[0x20];
+    E e[4];
+    u8 pad4b0[1];
+    u8 b4b1[0x1f];
+    u8 f4d0_0 : 1; u8 f4d0_1 : 1; u8 f4d0_2 : 1; u8 f4d0_3 : 1; u8 f4d0_4 : 1; u8 f4d0_5 : 1; u8 f4d0_6 : 1; u8 f4d0_7 : 1;
+    u8 pad4d1[2];
+    u8 f4d3_0 : 1; u8 f4d3_1 : 1; u8 pad4d3 : 6;
+    u8 pad4d4[0x4e0 - 0x4d4];
+    S *slot[0x20];
+} Q;
+typedef struct {
+    M64 mat;
+    s32 f40;
+    s32 f44;
+    P2 f48[4];
+    P3 f68[4];
+    u8 pad98[0xf8 - 0x98];
+    u8 a_f8[4];
+    u8 a_fc[4];
+    s32 a_100[4];
+    V16 a_110[4];
+    s32 a_150[4];
+    u8 a_160[4];
+    u8 a_164[4];
+    u8 a_168[4];
+    u8 a_16c[4];
+    u8 a_170[4];
+    u8 a_174[4];
+    P2 a_178[4];
+    s32 a_198[4];
+    s32 f1a8;
+    s32 f1ac;
+    u8 cnt;
+    u8 b1_m : 3; u8 b1_3 : 1; u8 b1_4 : 1; u8 b1_5 : 1; u8 b1_6 : 1; u8 b1_7 : 1;
+    u8 b2_0 : 1;
+    u8 pad1b3;
+    s32 f1b4;
+    u8 b3_0 : 1; u8 b3_1 : 1;
+} T;
+extern void func_02031bf8(void *o, void *x, u8 *out);
+extern void func_ov000_01ffeb28(void *a, void *b, void *c);
+extern s32 func_ov000_01fff668(void *p, s32 n);
+extern s32 func_ov000_01ffeff4(void *p, s32 n);
+extern s32 func_ov000_01ffed38(void *p, s32 n);
+extern u8 *func_ov000_01fffb84(void *a, void *b, void *c, s32 d);
+extern void func_02035660(S *s, T *t, Q *q);
+extern GG data_02128b8c;
+
+#define F(T, off) (*(T *)((u8 *)o + (off)))
+
+#pragma opt_strength_reduction off
+void func_02032f64(u8 *o)
+{
+    T t;
+    u8 sc[4];
+    Q *q;
+    s32 i, j, n;
+    if (o[0] == 0) return;
+    q = F(Q *, 0x10);
+    if (q->f4a_m == 3 && F(s32, 0x24) == 0) return;
+    if (q->slot[0] == 0) return;
+    func_02031bf8(o, o + 0x1f8, sc);
+    func_ov000_01ffeb28(&t.f40, o + 0x208, sc);
+    t.mat = F(M64, 0x20c);
+    t.b1_m = q->f4a_m;
+    t.b1_3 = q->f4d0_5 | q->f4d0_0;
+    t.b1_4 = q->f4d0_1;
+    t.b1_5 = q->f4d0_2;
+    t.b1_6 = q->f4d0_3;
+    t.b1_7 = q->f4d0_6;
+    t.b2_0 = q->f4d0_7;
+    t.f1a8 = 0;
+    t.f44 = 0;
+    t.f1b4 = F(s32, 0x24c);
+    t.b3_0 = q->f4d3_0;
+    t.b3_1 = q->f4d3_1;
+    j = 0;
+    t.cnt = 0;
+    for (i = 0; i < 4; i++) {
+        if (q->e[i].type == 0) continue;
+        t.a_f8[j] = q->e[i].type;
+        t.a_16c[j] = q->e[i].h3;
+        t.a_170[j] = q->e[i].f8f;
+        switch (q->e[i].type) {
+        case 1: {
+            S *p;
+            u16 k;
+            if (q->f4d0_4) p = q->slot[F(s32, 0x250)];
+            else p = q->e[i].f98;
+            if (p == 0) continue;
+            k = p->h1c;
+            if (k == 0) continue;
+            if (k == 1) {
+                if (**p->f184 == 0) continue;
+                t.a_f8[j] = 2;
+            }
+            break;
+        }
+        case 2:
+        case 4:
+            if (func_ov000_01fffb84(q->e[i].f0, &t.f68[j], 0, F(s32, 0x28)) == 0) continue;
+            break;
+        case 3: {
+            u8 *r = func_ov000_01fffb84(q->e[i].f0, &t.f68[j], &t.a_110[j], F(s32, 0x28));
+            if (r == 0) continue;
+            t.a_16c[j] |= 2;
+            t.a_178[j] = *(P2 *)(r + 0x64);
+            break;
+        }
+        case 5:
+            break;
+        }
+        t.a_174[j] = q->e[i].h8;
+        t.a_160[j] = q->e[i].h4;
+        t.a_164[j] = q->e[i].f91;
+        t.a_150[j] = q->e[i].f94;
+        t.a_fc[j] = q->e[i].h0;
+        t.a_168[j] = q->e[i].h7;
+        t.a_100[j] = func_ov000_01fff668(q->e[i].f34, F(s32, 0x28));
+        t.f48[j].a = func_ov000_01ffeff4(q->e[i].f0, F(s32, 0x28));
+        t.f48[j].b = func_ov000_01ffeff4(q->e[i].f10, F(s32, 0x28));
+        t.f48[j].a = t.f48[j].a + F(P2, 0x254 + i * 8).a;
+        t.f48[j].b = t.f48[j].b + F(P2, 0x254 + i * 8).b;
+        t.a_198[j] = func_ov000_01ffeff4(q->e[i].f78, F(s32, 0x28));
+        t.cnt++;
+        j++;
+    }
+    if (t.cnt == 0) return;
+    if (q->f4d0_4 == 0) {
+        F(s32, 0x250) = 0;
+        n = func_ov000_01ffeff4(q->f130, F(s32, 0x28));
+        t.f1ac = n;
+        if (n > 0) {
+            F(s32, 0x250) = n;
+            if (n >= 0x20) {
+                F(s32, 0x250) = 0;
+                t.f1ac = 0;
+            } else if (q->slot[n] == 0) {
+                F(s32, 0x250) = 0;
+            } else if (q->slot[n + 1] != 0) {
+                if (q->slot[n]->h14 <= q->slot[n + 1]->h14) {
+                    t.f1a8 = q->b4b1[n];
+                    t.f44 = (s32)q->slot[F(s32, 0x250) + 1];
+                }
+                t.f1ac = t.f1ac - F(s32, 0x250);
+            }
+        } else {
+            F(s32, 0x250) = 0;
+            t.f1ac = 0;
+        }
+    } else {
+        t.f1ac = 0;
+    }
+    n = func_ov000_01ffed38(q->f30, F(s32, 0x28));
+    data_02128b8c.f0 = q->f49 >> 5;
+    data_02128b8c.f8 = n;
+    func_02035660(q->slot[F(s32, 0x250)], &t, q);
+}
