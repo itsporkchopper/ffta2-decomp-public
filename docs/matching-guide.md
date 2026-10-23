@@ -968,3 +968,20 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Open: a large constant or global address the ROM loads into r1/r2 where
   mwcc uses r0 (`ldr r1,=0x32e8; cmp rN,r1`), in func_020850f8,
   func_02085258, func_02085498, func_02083470, func_020a4b40.
+- To keep `sym + 0x3f80` out of the literal pool: `u32 b = (u32)data_X;` as
+  its own statement, then add the offset. A register swap inside a big
+  expression: give the first loaded operand its own temp.
+- Returning a 16-byte struct by value (`typedef struct {s32 v[4];} V4;
+  V4 f(O *, s32)`) reproduces a hidden r0 return pointer plus ldm/stm.
+  A table at `0x8000 + 0x3a0` needs two separate pointer adds; a plain
+  field at 0x83a0 gives `0x8300 + #0xa0`.
+- Double `!=` calls `_dneq` (0x02018dc8, named now).
+- SOLVED: the `n >= 0` flag next to `abs(n)` (calls to the alloc wrapper
+  func_0201f134; ROM emits `movmi/movlt #0` before `movpl/movge #1`):
+  `m = n; f = n < 0 ? 0 : (m = n, 1); if (m < 0) m = -m;`
+  then pass `m` and `f`. When m is the same variable as n, write `sz = sz`
+  inside the comma. Matched func_0201fe48, func_0201f6a8, func_0201db30.
+- Two pool entries for one bss symbol: reference the second through another
+  bss array plus offset (`extern u8 data_02126e30[]; data_02126e30 + 0x804`).
+- A store-order hill climb needs a size-mismatch penalty, or dead-store
+  elimination makes shorter wrong code score well.

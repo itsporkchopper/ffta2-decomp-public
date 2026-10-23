@@ -80,7 +80,7 @@ func_020110d0
 _dadd
 _d2f
 func_02017f20
-func_02017f6c
+_ll_ufrom_d
 func_02017ff8
 func_02018038
 _dmul
@@ -115,3 +115,4 @@ func_0201de40
 func_0200213c
 func_02002160
 func_02002184
+func_02008c78

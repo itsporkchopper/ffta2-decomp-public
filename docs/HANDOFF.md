@@ -139,8 +139,8 @@ Integrator notes:
   drafts with `match.py score` and `add` any that score 0.
 - Runtime helpers named so far (tools/renames.txt): `_ll_sdiv`, `_ll_udiv`,
   `_ull_mod`, `_u32_div_f`, `_dadd`, `_dsub`, `_dmul`, `_ddiv`, `_dgr`,
-  `_deq`, `_dls`, `_ffltu`, `_ffixu`. Still unnamed: `_ll_ufrom_d`
-  (probably 0x02017f6c), func_02017ff8, func_02017f20.
+  `_deq`, `_dls`, `_ffltu`, `_ffixu`, `_dneq`, `_ll_ufrom_d`. Still unnamed:
+  func_02017ff8, func_02017f20.
 
 ## Known failure patterns
 
@@ -157,14 +157,13 @@ Solved this session (recipes in docs/matching-guide.md):
   `bl` targets.
 - Split `bx lr` epilogue symbols after a function ending in `b`:
   `find_fragments.py --merge` now detects them.
+- The `n >= 0` flag next to `abs(n)` (alloc wrapper func_0201f134 callers):
+  `m = n; f = n < 0 ? 0 : (m = n, 1); if (m < 0) m = -m;`.
 
 Still open:
 - Register allocation where the ROM gives an earlier-defined local or a
   param the lower callee-saved register; declaration permutation does not
   fix it.
-- The `n >= 0` flag next to `abs(n)` in calls to the alloc wrapper
-  func_0201f134: the ROM emits the `#0` conditional move first. Every
-  compiler version and ~35 spellings were tried (2 diffs remain).
 - Loop-init `mov rI,#0` scheduled before an lsl/orr or address add in the
   ROM and after it in mwcc output.
 - `add r0,base,#K; ldrb [r0,idx]` for a small array at an offset with a
