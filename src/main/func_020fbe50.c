@@ -7,8 +7,10 @@ extern u32 func_020b4e18(void *, u32);
 static inline s32 z6(void *p) { return func_020b4e18(p, 6) == 0; }
 static inline s32 f2(void *p) { return (func_020b4e18(p, 8) & 2) != 0; }
 #pragma opt_lifetimes off
-void *func_020fbe50(s32 a, s32 b)
+#pragma opt_common_subs off
+void *func_020fbe50(s32 a0, s32 b)
 {
+    s32 a = a0;
     u32 s[6];
     s32 r5 = -1;
     u8 *r6 = 0;

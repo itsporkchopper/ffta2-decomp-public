@@ -49,9 +49,12 @@ extern void func_020e70ac(void);
 extern void *data_0211e610;
 extern void *data_0211e618;
 extern void *data_0211e624;
+static inline s32 z6(u32 p) { return func_020b4e18(p, 6) == 0; }
+static inline s32 f20(u32 p) { return (func_020b4e18(p, 8) & 0x20) != 0; }
 #define G(o) (*(u32 *)(func_020672ec() + 0xc000 + (o)))
 #define SYS (func_020672ec() + 0x6c + 0xc400)
 #define SYS2 (func_020672ec() + 0x1b8 + 0x9c00)
+#pragma opt_lifetimes off
 s32 func_020fb4c4(u32 A, u32 B, u32 C, u32 D, DD *d)
 {
     E w[8];
@@ -89,8 +92,8 @@ s32 func_020fb4c4(u32 A, u32 B, u32 C, u32 D, DD *d)
     goto fc;
 fb:
     if (func_020bca88()[i] == 0) goto fnx;
-    if (func_020b4e18(func_020bca88()[i], 6) == 0) goto fnx;
-    if ((func_020b4e18(func_020bca88()[i], 8) & 0x20) != 0) goto fnx;
+    if (z6(func_020bca88()[i]) != 0) goto fnx;
+    if (f20(func_020bca88()[i]) != 0) goto fnx;
     arr[n] = func_020bca88()[i];
     n++;
 fnx:
@@ -128,17 +131,17 @@ qb:
     }
     f38 = f38 | func_020634ec(h);
     off = cnt * 0x30;
-    ((E *)((u8 *)w + off))->b14 = f38;
-    ((E *)((u8 *)w + off))->s10 = func_02062464(h);
+    *(u8 *)((u8 *)w + off + 0x14) = f38;
+    *(u16 *)((u8 *)w + off + 0x10) = func_02062464(h);
     x = func_02070478(SYS, 4, 0x4001, &data_0211e610, h, func_020fad98(q), 0);
     y = func_02070478(SYS, 0, 0x4001, &data_0211e618, h, func_020fad98(q), x, 0);
-    func_02009650(func_020672ec() + 0x4c0 + 0xc000, ((E *)((u8 *)w + off))->f18, 0xc);
-    func_02009650(func_020672ec() + 0xb4 + 0xc400, ((E *)((u8 *)w + off))->f24, 0xc);
-    ((E *)((u8 *)w + off))->s12 = func_020623ec(h);
-    ((E *)((u8 *)w + off))->h = h;
-    ((E *)((u8 *)w + off))->q = q;
-    ((E *)((u8 *)w + off))->x = x;
-    ((E *)((u8 *)w + off))->y = y;
+    func_02009650(func_020672ec() + 0x4c0 + 0xc000, (void *)((u8 *)w + off + 0x18), 0xc);
+    func_02009650(func_020672ec() + 0xb4 + 0xc400, (void *)((u8 *)w + off + 0x24), 0xc);
+    *(u16 *)((u8 *)w + off + 0x12) = func_020623ec(h);
+    *(u32 *)((u8 *)w + off) = h;
+    *(u32 *)((u8 *)w + off + 4) = q;
+    *(u32 *)((u8 *)w + off + 8) = x;
+    *(u32 *)((u8 *)w + off + 12) = y;
     cnt++;
 qn:
     q = nxt;

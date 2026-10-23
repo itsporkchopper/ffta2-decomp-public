@@ -33,16 +33,16 @@ void func_020fb060(A *a, u32 b, u32 c, D *d)
     r4 = func_020242f0(func_02022f10(), 1);
     func_020496cc(r4, d);
     func_02009594(&t, 0, 0x30);
-    t.f8 = 1;
-    t.f20 = b;
-    t.f21 = c;
-    t.fc = r4;
-    t.f14 = a;
-    t.f1c = a;
     t.f0 = loc;
     t.f4 = &loc;
+    t.f8 = 1;
+    t.f20 = b;
     t.f10 = (void *)func_020fafb8;
+    t.fc = r4;
+    t.f14 = a;
+    t.f21 = c;
     t.f18 = (void *)func_020fafb8;
+    t.f1c = a;
     func_020250a8(t.f24, func_0206deac(a->f0));
     func_0202443c(&t);
 loop:

@@ -1,0 +1,199 @@
+#include "types.h"
+
+typedef struct {
+    u8 f0;
+    u8 f1;
+    u8 f2;
+    u8 f3;
+    u8 pad4[2];
+    u16 f6;
+    u8 pad8[4];
+    u8 fc[0x448];
+    s32 f454;
+    u8 pad458[4];
+    s32 f45c;
+    u8 pad460[8];
+    s32 f468;
+} G;
+
+typedef struct {
+    u32 f0;
+    u32 f4;
+    G *f8;
+} H;
+
+typedef struct {
+    u32 b0 : 1;
+} F;
+
+typedef struct {
+    u8 pad[0x7c];
+    u8 f7c;
+    u8 f7d;
+    u8 pad7e[2];
+    s32 b0 : 1;
+    u8 pad84[0x10];
+    s32 f94;
+    s32 f98;
+    s32 f9c;
+    s32 fa0;
+    s32 fa4;
+} S;
+
+extern H data_02132400;
+extern u8 data_0211e7f4[];
+
+extern void func_02104ba0(void *);
+extern s32 func_02105064(u8, void *);
+extern void func_02104d24(s32);
+extern void func_ov007_0213dedc(s32);
+extern s32 func_ov007_0213d7bc(u8, void *, s32);
+extern s32 func_020e51f0(s32, void *);
+extern s32 func_0210ce04(s32, s32);
+extern s32 func_ov007_02136058(u8);
+extern void func_ov007_0213dda4(s32);
+extern void func_0210cc84(s32);
+extern void func_ov007_021360b4(s32);
+extern void func_02009594(void *, s32, s32);
+extern s32 func_021050fc(S *);
+extern s32 func_ov007_0213d91c(u8, u16, void *, s32);
+extern s32 func_ov007_02141ca0(void *, s32);
+extern void func_ov007_0213d79c(s32);
+extern void func_ov007_02141e88(s32, s32);
+extern void func_ov007_02141d7c(s32);
+extern void func_0208a49c(s32, s32, s32, s32);
+
+s32 func_02105460(S *s, u32 st)
+{
+    F b9;
+    F b13;
+    s32 v;
+    if (s == 0) return 0;
+    if (s->f7c == st) return 1;
+    switch (st) {
+    case 2:
+    case 3:
+        func_02104ba0(&s->pad84);
+        s->f94 = func_02105064(data_02132400.f8->f0, &s->pad84);
+        break;
+    case 5:
+        func_02104d24(s->f94);
+        break;
+    case 6:
+        if (s->f98 != 0) {
+            func_ov007_0213dedc(s->f98);
+        }
+        switch (data_02132400.f8->f1) {
+        case 0:
+            if (data_02132400.f8->f0 == 0) {
+                v = 2;
+            } else {
+                v = 5;
+            }
+            data_02132400.f8->f2 = v;
+            s->f98 = func_ov007_0213d7bc(data_02132400.f8->f2, data_02132400.f8->fc, data_02132400.f8->f454);
+            break;
+        case 1:
+            s->f98 = func_0210ce04(func_020e51f0(s->fa4, data_0211e7f4), 0);
+            break;
+        case 2:
+            if (data_02132400.f8->f0 == 5) {
+                v = 0;
+            } else {
+                v = 1;
+            }
+            data_02132400.f8->f2 = v;
+            s->f98 = func_ov007_02136058(data_02132400.f8->f2);
+            break;
+        case 3:
+        case 4:
+            return 0;
+        }
+        break;
+    case 8:
+        switch (data_02132400.f8->f1) {
+        case 0:
+            func_ov007_0213dda4(s->f98);
+            break;
+        case 1:
+            func_0210cc84(s->f98);
+            break;
+        case 2:
+            func_ov007_021360b4(s->f98);
+            break;
+        case 3:
+        case 4:
+            return 0;
+        }
+        break;
+    case 9:
+    case 18:
+        if (s->f9c != 0) {
+            func_ov007_0213dedc(s->f9c);
+        }
+        func_02009594(&b9, 0, 4);
+        if (func_021050fc(s) != 0) {
+            b9.b0 = 1;
+        }
+        switch (data_02132400.f8->f1) {
+        case 0:
+            s->f9c = func_ov007_0213d91c(data_02132400.f8->f3, data_02132400.f8->f6, &b9, data_02132400.f8->f45c);
+            break;
+        case 1:
+        case 2:
+            return 0;
+        case 3:
+            s->f9c = func_ov007_0213d91c(data_02132400.f8->f3, data_02132400.f8->f6, &b9, data_02132400.f8->f45c);
+            break;
+        case 4:
+            return 0;
+        }
+        break;
+    case 11:
+    case 20:
+        switch (data_02132400.f8->f1) {
+        case 0:
+            func_ov007_0213dda4(s->f9c);
+            break;
+        case 1:
+        case 2:
+            return 0;
+        case 3:
+            func_ov007_0213dda4(s->f9c);
+            break;
+        case 4:
+            return 0;
+        }
+        break;
+    case 12:
+        s->fa0 = func_ov007_02141ca0(0, data_02132400.f8->f468);
+        break;
+    case 13:
+        func_02009594(&b13, 0, 4);
+        b13.b0 = 1;
+        func_ov007_0213d79c(1);
+        s->fa0 = func_ov007_02141ca0(&b13, data_02132400.f8->f468);
+        break;
+    case 16:
+        func_ov007_02141e88(s->fa0, 1);
+        break;
+    case 17:
+        func_ov007_02141e88(s->fa0, 0);
+        break;
+    case 15:
+        func_ov007_02141d7c(s->fa0);
+        break;
+    case 21:
+        if (s->b0 != 0) {
+            s32 m = 3;
+            if (s->f7d == 2) m = 1;
+            func_0208a49c(1, m, 0x10, 0);
+        }
+        func_02104d24(s->f94);
+        break;
+    case 24:
+        break;
+    }
+    s->f7c = st;
+    return 1;
+}

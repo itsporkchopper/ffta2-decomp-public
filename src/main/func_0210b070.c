@@ -1,0 +1,30 @@
+#include "types.h"
+
+typedef struct { u8 pad[4]; u8 b4; } R;
+extern s32 func_020f151c(u32 a);
+extern R *func_020cb444(u32 a);
+
+u32 func_0210b070(u32 a, u16 *buf, s32 max)
+{
+    u32 n = 0;
+    s32 i = 0;
+    R *r;
+    goto cond;
+body:
+    if (func_020f151c((u16)(i + 0x1af)) == 0) goto next;
+    if (a != 0xff) {
+        r = func_020cb444(i + 0x1af);
+        if (r == 0) goto next;
+        if (r->b4 != a) goto next;
+    }
+    if (buf != 0 && max != 0) buf[n] = i + 0x1af;
+    n = (n + 1) & 0xff;
+    if (max == 0) goto next;
+    if ((s32)n >= max) goto done;
+next:
+    i++;
+cond:
+    if (i < 0xcc) goto body;
+done:
+    return n;
+}

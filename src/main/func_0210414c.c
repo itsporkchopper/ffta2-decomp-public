@@ -13,16 +13,27 @@ extern void func_02009594(void *p, s32 v, s32 n);
 #pragma opt_propagation off
 void func_0210414c(void)
 {
-    u8 *a = data_021322cc.f68;
-    s32 m;
-    u8 *b = data_021322cc.f90;
     s32 lim;
-    s32 i, j, off, k;
+    const u8 *ta;
+    const u8 *tb;
+    const u8 *tc;
+    s32 off;
+    s32 i;
+    s32 j;
+    s32 k;
+    u8 *b;
     u8 *dst;
+    s32 m;
+    u8 *a;
+    a = data_021322cc.f68;
+    b = data_021322cc.f90;
     if (a == 0 || b == 0) return;
     m = func_020978fc();
     if (m == 0) return;
     lim = (m + 1) / 2 - 1;
+    tc = (const u8 *)data_0211e776;
+    tb = (const u8 *)data_0211e778;
+    ta = (const u8 *)data_0211e77a;
     i = 0;
     goto c1;
 b1:
@@ -32,10 +43,10 @@ b1:
         j = 0;
         goto c2;
 b2:
-        func_02009594(dst + (T(data_0211e776, off) + j * 32) * 2, 0, T(data_0211e778, off) * 2);
+        func_02009594(dst + (T(tc, off) + j * 32) * 2, 0, T(tb, off) * 2);
         j++;
 c2:
-        if (j < T(data_0211e77a, off)) goto b2;
+        if (j < T(ta, off)) goto b2;
     }
     i++;
 c1:

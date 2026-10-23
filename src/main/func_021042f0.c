@@ -1,0 +1,155 @@
+#include "types.h"
+typedef struct { u32 pad0; u32 f4; u32 f8; u32 fc; u32 f10; } G;
+typedef struct { u8 pad[0xc]; void (*wait)(s32); } W;
+extern G data_02132208;
+extern u8 data_021322cc[], data_021322e8[], data_021322ec[], data_021322f4[], data_0213231c[], data_02132344[];
+extern u8 data_021322a8[], data_02132280[], data_0213236c[], data_02132390[], data_021323b4[], data_021323d8[];
+extern u8 data_02132244[], data_02132262[];
+#define I(sym, off) (*(s32 *)((sym) + (off)))
+#define U(sym, off) (*(u8 **)((sym) + (off)))
+extern void func_02009594(void *p, s32 v, s32 n);
+extern void func_02009650(void *d, void *s, s32 n);
+extern void func_020a1b3c(s32 a);
+extern void func_021013f4(void);
+extern void func_02101bc0(void *o, s32 id, s32 n);
+extern s32 func_020978fc(void);
+extern s32 func_020f61ec(void);
+extern s32 func_02101c54(void *o);
+extern s32 func_02101f58(void *o);
+extern s32 func_021022bc(void *o);
+extern s32 func_021026a4(void *o);
+extern void func_0210414c(void);
+extern void func_02101df8(void *o);
+extern void *func_02086094(s32 a, s32 b);
+extern void func_02101f00(void *o, s32 a);
+extern void func_02007b7c(s32 a, s32 b);
+extern void func_02005940(s32 a, s32 b, s32 c);
+extern void func_02005ac0(s32 a, s32 b, s32 c);
+extern void func_0208610c(s32 a);
+extern void func_0210241c(void *o, s32 a);
+extern void func_02101d4c(void *o);
+extern void func_0210289c(void *o);
+extern void func_02102a44(s32 a, s32 b);
+extern void func_02103f00(void);
+extern void func_02103e7c(void);
+extern void func_02102a88(s32 a, u8 *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
+extern void func_02102d24(void);
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+void func_021042f0(W *w)
+{
+    s32 i;
+    s32 off;
+    s32 t;
+    s32 n;
+    s32 m;
+    s32 r9;
+    s32 neg;
+    s32 one;
+    if (data_02132208.fc != 0) return;
+    data_02132208.fc = 1;
+    data_02132208.f8 = 0;
+    w->wait(2);
+    data_02132208.f10 = 0;
+    func_020a1b3c(1);
+    func_021013f4();
+    func_02009594(data_021323d8, 0, 0x24);
+    I(data_021323d8, 0x18) = -1;
+    I(data_021323d8, 0x1c) = 5;
+    func_02009594(data_021323b4, 0, 0x24);
+    I(data_021323b4, 0x18) = -1;
+    I(data_021323b4, 0x1c) = 5;
+    func_02009594(data_02132390, 0, 0x24);
+    I(data_02132390, 0x1c) = -1;
+    func_02009594(data_0213236c, 0, 0x24);
+    I(data_0213236c, 0x1c) = -1;
+    i = 0;
+    goto c1;
+b1:
+    off = i * 0x28;
+    func_02009594(data_021322cc + off, 0, 0x28);
+    I(data_021322e8, off) = -1;
+    I(data_021322ec, off) = 5;
+    i++;
+c1:
+    if (i < 4) goto b1;
+    func_02009594(data_021322a8, 0, 0x24);
+    I(data_021322a8, 0x18) = -1;
+    I(data_021322a8, 0x1c) = 5;
+    func_02009594(data_02132280, 0, 0x28);
+    I(data_02132280, 0x1c) = -1;
+    I(data_02132280, 0x20) = 5;
+    func_02101bc0(data_021323d8, 0x11, 2);
+    func_02101bc0(data_021323b4, 0x12, 2);
+    func_02101bc0(data_02132390, 0x13, 2);
+    func_02101bc0(data_0213236c, 0x14, 2);
+    if (func_020978fc() == 0) {
+        func_02101bc0(data_021322cc, 0x15, 2);
+        *(vu32 *)0x4001000 = (*(vu32 *)0x4001000 & ~0x1f00) | 0x100;
+    } else {
+        func_02101bc0(data_021322cc, 0x16, 2);
+        *(vu32 *)0x4001000 = (*(vu32 *)0x4001000 & ~0x1f00) | 0x1f00;
+    }
+    m = func_020f61ec();
+    if ((u32)m >= 0x12c) {
+        r9 = 9;
+    } else {
+        r9 = (u8)((m % 50) / 5);
+    }
+    if (r9 != 0) func_02101bc0(data_021322f4, r9 + 0x16, 2);
+    func_02101bc0(data_0213231c, 0x21, 2);
+    func_02101bc0(data_02132344, 0x22, 2);
+    func_02101bc0(data_021322a8, 0x23, 2);
+    func_02101bc0(data_02132280, 0x24, 2);
+top:
+    if (func_02101c54(data_021323d8) == 0
+        || func_02101c54(data_021323b4) == 0
+        || func_02101f58(data_02132390) == 0
+        || func_02101f58(data_0213236c) == 0
+        || func_021022bc(data_021322cc) == 0
+        || func_021022bc(data_021322f4) == 0
+        || func_021022bc(data_0213231c) == 0
+        || func_021022bc(data_02132344) == 0
+        || func_02101c54(data_021322a8) == 0
+        || func_021026a4(data_02132280) == 0) {
+        w->wait(1);
+        goto top;
+    }
+    func_0210414c();
+    func_02009650(U(data_021323d8, 0x14) + 0x1a2, data_02132244, 0x1e);
+    func_02009650(U(data_021323d8, 0x14) + 0x1a2, data_02132262, 0x1e);
+    func_02101df8(data_021323d8);
+    data_02132208.f4 = (u32)func_02086094(3, I(data_021323b4, 0x10));
+    func_02009650(U(data_021323b4, 0x14), (void *)data_02132208.f4, I(data_021323b4, 0x10));
+    func_02101f00(data_021323b4, 0);
+    func_02007b7c(I(data_02132390, 0x18), I(data_02132390, 0x14));
+    func_02005940(I(data_02132390, 0x18), 0, I(data_02132390, 0x14));
+    func_0208610c(I(data_02132390, 0x18));
+    I(data_02132390, 0x18) = 0;
+    func_02007b7c(I(data_0213236c, 0x18), I(data_0213236c, 0x14));
+    func_02005ac0(I(data_0213236c, 0x18), 0, I(data_0213236c, 0x14));
+    func_0208610c(I(data_0213236c, 0x18));
+    I(data_0213236c, 0x18) = 0;
+    func_0210241c(data_021322cc, 0);
+    if (r9 != 0) func_0210241c(data_021322f4, 1);
+    func_0210241c(data_0213231c, 2);
+    func_0210241c(data_02132344, 3);
+    func_02101d4c(data_021322a8);
+    func_0210289c(data_02132280);
+    data_02132208.f8 = 1;
+    m = (u8)(m / 50);
+    neg = -1;
+    one = 1;
+    goto c2;
+b2:
+    func_02102a44(0, neg);
+    func_02103f00();
+    func_02103e7c();
+    n = m;
+    if ((u32)m > 5) n = 5;
+    if (n != 0) func_02102a88(neg, U(data_02132280, 0xc) + (n - 1) * 8, 0x80, 0x60, 0, one, neg, 0);
+    func_02102d24();
+    w->wait(1);
+c2:
+    if (data_02132208.f10 == 0) goto b2;
+}

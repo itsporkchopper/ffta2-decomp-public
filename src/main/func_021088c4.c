@@ -1,0 +1,46 @@
+#include "types.h"
+typedef struct { u32 f0; u32 f4; } G8;
+extern struct { u32 f0; u32 f4_unused; G8 *f8; } data_02132410;
+typedef struct { u8 pad[0xc]; void (*fc)(s32); } C;
+extern void func_020e639c(void);
+extern s32 func_020e649c(void);
+extern void func_0210aa58(void);
+extern s32 func_0210aa68(void);
+extern void func_020b26d8(void *p);
+extern void func_020b2658(void *p);
+extern void func_020a2ae8(s32 a);
+
+void func_021088c4(s32 a, s32 b, C *c, void *d, void *e, void *f, void *g)
+{
+    if (data_02132410.f8 != 0) {
+        if (data_02132410.f8->f4 != 2) {
+            func_020e639c();
+            goto c1;
+            b1:
+            c->fc(1);
+            c1:
+            if (func_020e649c() != 6) goto b1;
+        } else {
+            func_0210aa58();
+            goto c2;
+            b2:
+            c->fc(1);
+            c2:
+            if (func_0210aa68() == 0) goto b2;
+        }
+    }
+    if (b != 0) {
+        func_020b26d8(d);
+        func_020b26d8(e);
+        func_020b26d8(f);
+        func_020b26d8(g);
+    } else {
+        func_020b2658(d);
+        func_020b2658(e);
+        func_020b2658(f);
+        func_020b2658(g);
+    }
+    if (a != 0) {
+        func_020a2ae8(5);
+    }
+}

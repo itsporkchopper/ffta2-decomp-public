@@ -3,8 +3,8 @@
 typedef struct {
     u16 id;
     u8 pad[0x22];
-    u8 a0 : 1;
     u8 pad24 : 7;
+    u8 a7 : 1;
     u8 b0 : 1;
     u8 b1 : 1;
     u8 b2 : 1;
@@ -29,7 +29,7 @@ u32 func_0210a3d0(u32 a)
     }
     if (e->b0 == 1 || e->b1 == 1) return 0;
     if (e->b2 == 1 || e->b4 == 1) return 1;
-    if (e->b3 == 1 || e->a0 == 1) return 2;
+    if (e->b3 == 1 || e->a7 == 1) return 2;
     id = e->id;
     if (id != 0x1b && id != 0x1c && id != 0x1d) goto n1;
     return 3;

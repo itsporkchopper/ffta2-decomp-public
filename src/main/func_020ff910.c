@@ -5,39 +5,37 @@ typedef struct { u8 pad[4]; u16 h4; u16 h6; u32 f8; } T;
 extern T data_0211b494[];
 extern const u8 data_0211b70c[];
 extern s16 data_02114774[];
-extern s32 func_02019d3c(s32 a, s32 b);
+extern s32 _s32_div_f(s32 a, s32 b);
 extern u8 *func_020b1888(void *a, s32 b);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 void func_020ff910(O *op)
 {
-    u32 n;
-    s32 i;
-    E *eb;
-    E *e;
     u8 *r;
+    s32 i;
+    E *e;
     T *t;
     O *o;
-    s32 h;
     s32 v;
     u32 u;
+    u32 n;
+    s32 h;
     o = op;
     i = 0;
-    eb = (E *)((u8 *)o + 0xc4);
     goto cond;
 body:
     h = o->hb2[i];
     if (h == 0) goto next;
-    e = &eb[i];
+    e = &((E *)((u8 *)o + 0xc4))[i];
     if (e->b2 == 4) goto next;
     t = &data_0211b494[i];
     n = data_0211b70c[e->b2];
     switch (e->b2) {
     case 0:
-        u = (u16)func_02019d3c(e->b3 << 14, n);
+        u = (u16)_s32_div_f(e->b3 << 14, n);
         break;
     case 1:
-        u = (u16)func_02019d3c((n - e->b3) << 14, n);
+        u = (u16)_s32_div_f((n - e->b3) << 14, n);
         break;
     case 2:
         u = 0;

@@ -1,0 +1,20 @@
+#include "types.h"
+
+extern u8 data_02132440[];
+extern void func_020f2088(u32 a, s32 b);
+extern void func_0210a534(u32 a, s32 b);
+
+void func_0210a8b8(u32 a)
+{
+    u32 n = ((data_02132440[a] & 0x3f) - 1) & 0xff;
+    data_02132440[a] = (data_02132440[a] & 0xc0) | (n & 0x3f);
+    if (n != 0) return;
+    if (data_02132440[a] & 0x40) {
+        func_020f2088(a, 1);
+        data_02132440[a] &= ~0x40;
+    }
+    if (data_02132440[a] & 0x80) {
+        func_0210a534(a, 1);
+        data_02132440[a] &= ~0x80;
+    }
+}

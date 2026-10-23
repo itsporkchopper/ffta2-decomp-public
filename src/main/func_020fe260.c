@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 typedef struct { u32 b0 : 1; u32 b1 : 1; u32 rest : 30; } Fu;
 typedef struct { s32 b0 : 1; s32 rest : 31; } Fs;
@@ -47,10 +48,11 @@ s32 func_020fe260(O *o, M *m)
     S s[2];
     u8 pr[2];
     D *d;
-    u32 v, k, w;
+    s32 a, b;
+    O *q;
+    u32 v, k, w, h;
     u8 n;
-    u32 nn;
-    u32 r4, r6;
+    s32 nn;
     s32 i;
     switch (m->type) {
     case 1:
@@ -80,16 +82,17 @@ s32 func_020fe260(O *o, M *m)
             break;
         }
         o->b87 = v;
-        w = o->b87;
+        w = ((volatile O *)o)->b87;
         s[0].a = 8;
         s[0].b = 0xff;
         s[0].c = w;
+        h = o->h82;
         n++;
-        if (o->h82 != 0) {
-            n++;
+        if (h != 0) {
+            n = n + 1;
             s[1].a = 0xd;
             s[1].b = 0xff;
-            s[1].c = o->h82;
+            s[1].c = h;
         }
         o->fb0 = func_020e501c(s, n, o);
         break;
@@ -113,16 +116,16 @@ s32 func_020fe260(O *o, M *m)
         if (o->h88 != 0) o->h88--;
         o->f90 = func_020fc424(o->f90);
         if (o->f90 != 0) break;
-        i = 0;
+        a = 0;
         goto c1;
     b1:
-        o->f94[i] = func_020fc424(o->f94[i]);
-        if (o->f94[i] != 0) goto d1;
-        i++;
+        o->f94[a] = func_020fc424(o->f94[a]);
+        if (o->f94[a] != 0) goto d1;
+        a++;
     c1:
-        if (i < o->b86) goto b1;
+        if (a < o->b86) goto b1;
     d1:
-        if (o->h88 == 0 && i == o->b86) {
+        if (o->h88 == 0 && a == o->b86) {
             *(u32 *)&o->f8c &= ~2;
             func_020b2658(o);
         }
@@ -133,37 +136,39 @@ s32 func_020fe260(O *o, M *m)
             o->h88--;
             break;
         }
-        r6 = func_0201ead8();
-        r4 = func_020ca450();
+        b = func_0201ead8();
+        a = func_020ca450();
         if (func_020ca3f8(&pr[1], &pr[0]) != 0) {
-            if (r4 & 2) r6 = 3;
+            if (a & 2) b = 3;
         }
-        if ((r6 & 3) == 0) break;
-        i = 0;
+        if ((b & 3) == 0) break;
+        a = 0;
         goto c2;
     b2:
-        if (o->f94[i] != 0) k = o->f94[i]->b7c == 4;
+        if (o->f94[a] != 0) k = o->f94[a]->b7c == 4;
         else k = 1;
         if (k == 0) goto d2;
-        i++;
+        a++;
     c2:
-        nn = o->b86;
-        if (i < nn) goto b2;
+        b = o->b86;
+        if (a < b) goto b2;
     d2:
-        if (i < nn) break;
-        i = 0;
+        if (a < b) break;
+        a = 0;
         goto c3;
     b3:
-        if (o->f94[i] != 0) {
-            o->f94[i]->b7c = 5;
-            func_020b2658(o->f94[i]);
+        q = o->f94[a];
+        if (q != 0) {
+            q->b7c = 5;
+            func_020b2658(q);
         }
-        i++;
+        a++;
     c3:
-        if (i < o->b86) goto b3;
-        if (o->f90 != 0) {
-            o->f90->b7c = 5;
-            func_020b2658(o->f90);
+        if (a < o->b86) goto b3;
+        q = o->f90;
+        if (q != 0) {
+            q->b7c = 5;
+            func_020b2658(q);
         }
         *(u32 *)&o->f8c |= 2;
         func_02042534(func_020e5238(o->fb0, o->b87), 0x1e, 0);
@@ -171,15 +176,15 @@ s32 func_020fe260(O *o, M *m)
         o->b7c = 5;
         break;
     case 10:
-        r4 = 0;
-        if (o->f90 != 0) r4 = func_020fd808(o->f90);
-        i = 0;
+        a = 0;
+        if (o->f90 != 0) a = func_020fd808(o->f90);
+        b = 0;
         goto c4;
     b4:
-        if (o->f94[i] != 0) func_020fdb9c(o->f94[i], r4);
-        i++;
+        if (o->f94[b] != 0) func_020fdb9c(o->f94[b], a);
+        b++;
     c4:
-        if (i < o->b86) goto b4;
+        if (b < o->b86) goto b4;
         break;
     case 6:
         o->b7c = 6;

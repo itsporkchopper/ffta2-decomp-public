@@ -9,15 +9,17 @@ extern void func_020d0c78(u32 a, u8 b);
 extern u32 func_0201eb88(u32 a);
 extern u16 *func_020cb930(u32 a);
 extern void func_020f1358(u32 a, u32 b);
+#pragma opt_lifetimes off
 void func_020fecf0(O *o)
 {
-    u32 i = 0;
+    u32 i;
     u32 n;
     u32 id;
     u32 v;
     u16 *p;
     u32 w;
     u16 x;
+    i = 0;
     goto c1;
 b1:
     if (func_020d3a5c() <= data_0211b650[i]) goto e1;

@@ -1,0 +1,180 @@
+#include "types.h"
+
+typedef struct { u32 f0; } M;
+
+typedef struct {
+    u8 pad[8];
+    u32 f8;
+    s16 fc;
+    s16 fe;
+    u16 f10;
+    u16 f12;
+} E;
+
+typedef struct {
+    u8 pad[0xa10];
+    s32 fa10;
+    u8 pad2[0x10];
+    u8 fa24[8];
+} G;
+
+typedef struct { u32 f0; u32 f4; G *f8; } H;
+
+typedef struct { s16 x; s16 y; } Pt;
+
+typedef struct { u8 pad[4]; s16 f4; s16 f6; u16 f8; u16 fa; } P;
+
+typedef struct {
+    u8 pad0[0x1c];
+    s16 f1c;
+    s16 f1e;
+    u8 pad1[0x24 - 0x20];
+    u8 f24[0x84 - 0x24];
+    u8 f84;
+    u8 pad2[3];
+    E *e88[8];
+    E *ea8[8];
+    E *fc8;
+    E *fcc;
+    E *fd0;
+    u8 fd4[0x218 - 0xd4];
+    s32 f218;
+} S;
+
+typedef struct { Pt p[4]; } Q;
+typedef struct { u8 b0 : 1; } Fl;
+
+extern H data_02132410;
+extern const Q data_0211b7f8;
+extern P *func_020b1084(void *, u32, u32, void *);
+extern void func_020b278c(S *, s32, s32, u32, u32);
+extern E *func_020b1888(void *, u32);
+extern void func_020ca704(void *);
+extern void func_020b2574(S *, Q *);
+extern void func_020b25c8(S *);
+extern void func_020ca724(void *, u32);
+extern void func_020ca9bc(void *);
+extern void func_020caa18(void *);
+extern void func_020b020c(E *, u32, u32);
+extern u16 func_020afaa0(E *);
+extern void func_020ca730(void *, s32 *, u32);
+extern s32 func_020b27f8(S *, u32);
+
+s32 func_021071ac(S *self, M *msg)
+{
+    switch (msg->f0) {
+    case 1: {
+        P *p;
+        Q q;
+        u32 k = data_02132410.f4;
+        if (self == 0) {
+            p = 0;
+        } else {
+            p = func_020b1084(self->f24, k, 2, self);
+        }
+        func_020b278c(self, p->f4, p->f6, p->f8, p->fa);
+        self->e88[0] = func_020b1888(self->f24, 0xf);
+        self->ea8[0] = func_020b1888(self->f24, 0x10);
+        self->e88[1] = func_020b1888(self->f24, 0x12);
+        self->ea8[1] = func_020b1888(self->f24, 0x13);
+        self->e88[2] = func_020b1888(self->f24, 0x15);
+        self->ea8[2] = func_020b1888(self->f24, 0x16);
+        self->e88[3] = func_020b1888(self->f24, 0x18);
+        self->ea8[3] = func_020b1888(self->f24, 0x19);
+        self->e88[4] = func_020b1888(self->f24, 0x1b);
+        self->ea8[4] = func_020b1888(self->f24, 0x1c);
+        self->e88[5] = func_020b1888(self->f24, 0x1e);
+        self->ea8[5] = func_020b1888(self->f24, 0x1f);
+        self->e88[6] = func_020b1888(self->f24, 0x21);
+        self->ea8[6] = func_020b1888(self->f24, 0x22);
+        self->e88[7] = func_020b1888(self->f24, 0x24);
+        self->ea8[7] = func_020b1888(self->f24, 0x25);
+        self->fc8 = func_020b1888(self->f24, 0x26);
+        self->fcc = func_020b1888(self->f24, 8);
+        self->fd0 = func_020b1888(self->f24, 9);
+        func_020ca704(self->fd4);
+        self->f218 = 1;
+        q = data_0211b7f8;
+        func_020b2574(self, &q);
+        self->f84 &= ~2;
+        func_020b25c8(self);
+        break;
+    }
+    case 5:
+        func_020ca724(self->fd4, 1);
+        func_020ca9bc(self->fd4);
+        self->f84 |= 2;
+        break;
+    case 8: {
+        s32 i;
+        u8 cnt;
+        u8 n;
+        s32 buf[4];
+        if (((Fl *)&self->f84)->b0 != 1) break;
+        self->f84 &= ~1;
+        cnt = 0;
+        i = 7;
+        goto cond1;
+    body1:
+        {
+            E *a = self->e88[i];
+            E *b = self->ea8[i];
+            if (data_02132410.f8->fa24[i] == 1) {
+                a->f8 &= ~0x400000;
+                b->f8 &= ~0x400000;
+                goto next1;
+            }
+            if (i == data_02132410.f8->fa10) {
+                a->f8 |= 0x400000;
+                b->f8 &= ~0x400000;
+                func_020b020c(self->fc8, (u16)(i + 0x4656), 0);
+            } else {
+                a->f8 &= ~0x400000;
+                b->f8 |= 0x400000;
+            }
+            a->fc = func_020afaa0(self->e88[7 - cnt]);
+            b->fc = func_020afaa0(self->ea8[7 - cnt]);
+            cnt++;
+        }
+    next1:
+        i--;
+    cond1:
+        if (i >= 0) goto body1;
+        n = 0;
+        for (i = 0; i < 8; i++) {
+            if (data_02132410.f8->fa24[i] == 0) {
+                n++;
+                if (self->f218 != 0) {
+                    E *e = self->e88[i];
+                    buf[0] = self->f1c + e->fc;
+                    buf[1] = self->f1e + e->fe;
+                    buf[2] = buf[0] + e->f10;
+                    buf[3] = buf[1] + e->f12;
+                    func_020ca730(self->fd4, buf, 4);
+                }
+            }
+        }
+        self->f218 = 0;
+        if (n <= 1) {
+            self->fcc->f8 &= ~0x400000;
+            self->fd0->f8 &= ~0x400000;
+        } else {
+            self->fcc->f8 |= 0x400000;
+            self->fd0->f8 |= 0x400000;
+        }
+        break;
+    }
+    case 4:
+        func_020ca724(self->fd4, 0);
+        func_020caa18(self->fd4);
+        self->f84 &= ~2;
+        self->f84 &= ~4;
+        break;
+    case 6:
+        self->f84 |= 4;
+        break;
+    default:
+        return func_020b27f8(self, 0);
+    }
+    return 0;
+}

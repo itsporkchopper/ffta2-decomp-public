@@ -902,3 +902,12 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   tested byte): an unprototyped `extern s32 f();` called with no args.
   A message-handler default ending in `add sp; pop` returns the callee's
   result (`return f(o, 0)`); other cases break to a shared `return 0`.
+- A 12-byte struct by value (`typedef struct {s32 x,y,z;} Vec;
+  f(Vec a, Vec b)`) reproduces split r0-r2 / r3+stack args and a
+  `push {r0-r3}` prologue.
+- `cmp 2; cmpne 3; bne`: `switch (v) { case 2: case 3: return A; }
+  return B;`. Mixed signed/unsigned 1-bit flag access: read through
+  `s32 b:1`, set through a `u32 b0:1` struct cast, and use
+  `*(u32 *)&fl |= N` for single orr/bic.
+- A value read before a call and reused after it forces a callee-saved
+  copy; put the read and each call in separate statements in ROM order.

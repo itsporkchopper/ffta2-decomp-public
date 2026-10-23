@@ -1,0 +1,38 @@
+#include "types.h"
+
+typedef struct {
+    u32 f0;
+    u32 f4;
+    u8 *f8;
+    u32 fc;
+    u8 f10;
+    u8 f11;
+    u8 f12;
+    u8 pad13;
+    u32 f14;
+    u32 pad18;
+    u32 pad1c;
+    u32 f20;
+    u32 f24;
+    u32 f28;
+} G;
+
+extern G data_02132410;
+
+typedef struct { u32 a; u32 b; u32 c; u16 d; u16 e; } Msg;
+extern void func_02009594(void *p, s32 v, s32 n);
+extern void func_020e6338(s32 a, Msg *m);
+extern void func_0210a9b0(void);
+
+void func_0210a9e0(u16 a, u16 b)
+{
+    Msg m;
+    func_02009594(&m, 0, 0x10);
+    m.a = 1;
+    m.b = data_02132410.f28;
+    m.c = 3;
+    m.d = a;
+    m.e = b;
+    func_020e6338(3, &m);
+    func_0210a9b0();
+}

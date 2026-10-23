@@ -15,15 +15,14 @@ extern u32 func_ov007_021420ac(s32);
 extern u32 func_ov007_02142070(s32);
 extern u32 func_020f5e4c(u32);
 
-#pragma opt_lifetimes off
 u32 func_0210533c(S *s)
 {
     u16 a[2];
-    u32 r5;
     u32 r6;
     u32 x;
     s32 r7;
     s32 r4;
+    u32 r5;
     a[1] = func_0201ead8();
     a[0] = func_0201eae8();
     r7 = 0;

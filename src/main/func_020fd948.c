@@ -1,0 +1,82 @@
+#pragma opt_lifetimes off
+#include "types.h"
+typedef struct { s32 b0 : 1; s32 b1 : 1; s32 rest : 30; } Fs;
+typedef struct { u32 pad[2]; u32 f8; } El;
+typedef struct { u16 h; u8 b; u8 pad; } E;
+typedef struct { u8 pad[0x14]; u8 b14; } W;
+typedef struct {
+    u8 pad[0x80];
+    W *f80;
+    u8 pad84;
+    u8 b85;
+    u8 pad86;
+    u8 b87;
+    u16 h88;
+    E e[3];
+    u8 pad96[2];
+    Fs f98;
+} O;
+extern El *func_020b1888(void *p, u32 id);
+extern void func_020afb64(El *e, u32 v);
+extern void func_020afc78(El *e, u32 a, u32 b);
+extern u32 func_020b4e18(void *o, u32 a);
+extern void func_020b020c(El *e, u32 a, u32 b);
+extern void func_020b9268(void *o, u32 a);
+void func_020fd948(O *o)
+{
+    u8 *t;
+    s32 j;
+    u32 r5;
+    s32 i;
+    El *e;
+    u32 r6;
+    if (o->f98.b0 != 0) {
+        W *w = o->f80;
+        if (w->b14 < 0x14) w->b14++;
+        e = func_020b1888((u8 *)o + 0x24, 0);
+        i = 0;
+        t = (u8 *)o + 0x8a;
+        goto c;
+    b:
+        j = i + 1;
+        o->e[i].h = j * 12;
+        *(u16 *)(t + (i << 2)) += o->b85;
+        o->e[i].b = (i + o->b85) % 3;
+        i = j;
+    c:
+        if (i < 3) goto b;
+    } else {
+        e = func_020b1888((u8 *)o + 0x24, 8);
+    }
+    func_020afb64(e, 0);
+    r5 = (u16)func_020b4e18(o->f80, 9);
+    func_020b020c(func_020b1888((u8 *)o + 0x24, 0x2a), r5, 0);
+    func_020afc78(func_020b1888((u8 *)o + 0x24, 0x1a), 0, o->b87);
+    if (o->f98.b1 != 0) {
+        func_020afb64(func_020b1888((u8 *)o + 0x24, 0x1d), 0);
+    } else {
+        func_020afc78(func_020b1888((u8 *)o + 0x24, 0x36), 0, o->h88);
+        e = func_020b1888((u8 *)o + 0x24, 0x1e);
+        e->f8 &= ~0x400000;
+        e = func_020b1888((u8 *)o + 0x24, 0x1f);
+        e->f8 &= ~0x400000;
+        e = func_020b1888((u8 *)o + 0x24, 0x20);
+        e->f8 &= ~0x400000;
+    }
+    r6 = func_020b4e18(o->f80, 0xe) & 0xff;
+    if (r6 > 0x63) r6 = 0x63;
+    func_020afc78(func_020b1888((u8 *)o + 0x24, 0x22), 0, r6);
+    func_020b9268(o->f80, o->b87 + o->h88);
+    r5 = func_020b4e18(o->f80, 0xe) & 0xff;
+    if ((s32)r5 > (s32)r6) {
+        if (r5 > 0x63) r5 = 0x63;
+        func_020afc78(func_020b1888((u8 *)o + 0x24, 0x3a), 0, r5);
+        e = func_020b1888((u8 *)o + 0x24, 0x26);
+        e->f8 &= ~0x400000;
+        e = func_020b1888((u8 *)o + 0x24, 0x27);
+        e->f8 &= ~0x400000;
+        *(u32 *)&o->f98 |= 4;
+        return;
+    }
+    func_020afb64(func_020b1888((u8 *)o + 0x24, 0x25), 0);
+}

@@ -1,0 +1,24 @@
+#include "types.h"
+
+typedef struct { u32 f0; u32 f4; u32 f8; void (*fc)(s32); } S;
+extern u32 func_02106fdc(u32, u32, s32, u32);
+extern void func_020b48f4(u32, u32);
+extern s32 func_0205355c(u32);
+extern void func_0205361c(u32 *);
+
+void func_02107098(S *a, u32 b, u32 c, u32 d, s8 e, u32 f)
+{
+    volatile u32 h;
+    s32 t;
+    h = func_02106fdc(c, d, e, f);
+    if (b != 0) func_020b48f4(b, 0);
+    t = 1;
+    goto cond;
+body:
+    a->fc(t);
+cond:
+    if (func_0205355c(h) != 5) goto body;
+    func_0205361c((u32 *)&h);
+    if (b == 0) return;
+    func_020b48f4(b, 1);
+}

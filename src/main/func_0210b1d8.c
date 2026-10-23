@@ -1,0 +1,47 @@
+#include "types.h"
+
+typedef struct {
+    u32 f0;
+    u32 f4;
+    u32 pad : 22;
+    u32 f : 1;
+} E;
+
+typedef struct {
+    u8 pad[0x24];
+    u8 sub[0x1a5];
+    u8 b1c9;
+    u8 b1ca;
+    u8 b1cb[8];
+} O;
+
+extern E *func_020b1888(void *p, u32 id);
+extern void func_020b020c(void *p, u32 v, u32 z);
+extern const u8 data_0211b82a[];
+extern const u8 data_0211b82c[];
+
+void func_0210b1d8(O *o, u32 sel)
+{
+    s32 i;
+    s32 n;
+
+    if (o == 0) return;
+    if (sel >= o->b1ca) return;
+    o->b1c9 = sel;
+    func_020b020c(func_020b1888(o->sub, 0x26), (u16)(o->b1cb[o->b1c9] + 0x46b4), 0);
+    i = 0;
+    n = 8 - o->b1ca;
+    goto cond;
+body:
+    {
+        s32 off = (i + n) * 6;
+        s32 v;
+        v = i == sel;
+        func_020b1888(o->sub, *(const u16 *)(data_0211b82a + off))->f = v;
+        v = i != sel;
+        func_020b1888(o->sub, *(const u16 *)(data_0211b82c + off))->f = v;
+    }
+    i++;
+cond:
+    if (i < o->b1ca) goto body;
+}
