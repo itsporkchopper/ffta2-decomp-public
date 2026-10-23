@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 #pragma opt_strength_reduction off
 extern void func_020915b8();
@@ -5,14 +6,14 @@ extern u8 *func_0209157c();
 extern void func_02009594();
 void func_02094eb4(u32 a, u8 b, u8 c, u8 d, u8 e)
 {
+    s32 bb;
+    u8 *q;
     u8 *p;
-    s32 n;
     s32 r1;
     s32 r2;
     s32 dist;
-    s32 bb;
     s8 cur;
-    u8 *q;
+    s32 n;
     if (b != d && c != e) return;
     if (b == d && c == e) return;
     func_020915b8(a);

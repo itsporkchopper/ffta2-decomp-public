@@ -1,0 +1,45 @@
+#include "types.h"
+
+typedef struct { u8 pad[0xa]; u16 h; } O;
+extern u8 *func_020bca94(void);
+extern O *func_020b5278(void *, s32);
+extern u32 func_020b4e18(void *, s32);
+
+static inline BOOL z6(void *o) { return func_020b4e18(o, 6) == 0; }
+static inline BOOL t20(void *o) { return (func_020b4e18(o, 8) & 0x20) != 0; }
+static inline BOOL t1(void *o) { return (func_020b4e18(o, 8) & 1) != 0; }
+static inline BOOL t4(void *o) { return (func_020b4e18(o, 8) & 4) != 0; }
+
+void func_0209790c(void)
+{
+    u8 *p;
+    O *o;
+    s32 i;
+    s32 a;
+    s32 b;
+    p = func_020bca94();
+    i = 0;
+    goto cond;
+body:
+    {
+        o = func_020b5278(p, 0x4a);
+        if (z6(o)) goto next;
+        if (t20(o)) goto next;
+        a = 0;
+        b = 0;
+        if (!t1(o)) {
+            if (!t4(o)) b = 1;
+        }
+        if (b) {
+            if (!t20(o)) a = 1;
+        }
+        if (a) {
+            o->h |= 0x800;
+        }
+    }
+next:
+    i++;
+    p += 0x48;
+cond:
+    if (i < 0x12) goto body;
+}

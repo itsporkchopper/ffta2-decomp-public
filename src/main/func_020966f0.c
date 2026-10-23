@@ -19,13 +19,14 @@ extern void func_02095be4(s32 p);
 s32 func_020966f0(u32 a)
 {
     //D0
-    s32 p;
-    Q *q;
     s32 fl;
-    s32 n;
-    s32 i;
+    s32 p;
+    
     u32 m;
-    //D1
+    Q *q;
+    s32 i;
+    s32 n;
+//D1
 
     p = func_020cbab8();
     q = func_020cbac8();

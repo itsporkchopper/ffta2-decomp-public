@@ -1,0 +1,35 @@
+#include "types.h"
+extern void func_020894f8(u32);
+extern void func_020bc570(void);
+extern void func_02091904(u32);
+extern u32 func_020d3aec(void);
+extern void func_02091924(u32);
+extern void func_0209194c(u32);
+extern void func_020a0670(u32);
+extern void func_0209c728(void);
+extern void func_02089508(void);
+extern u32 func_02095870(void);
+s32 func_0209d348(u32 *o, u8 *p)
+{
+    func_020894f8(p[2]);
+    if (p[2] == 2) {
+        func_020bc570();
+        func_02091904(o[4]);
+        func_02091924((u16)func_020d3aec());
+        func_0209194c(0);
+        func_020a0670(0);
+        return 0x23;
+    }
+    if (p[2] == 0x10) {
+        func_0209c728();
+        return 0x24;
+    }
+    func_02089508();
+    o[7] = func_02095870();
+    o[2] = (u32)func_020894f8;
+    if (o[7] != 0) return 0x14;
+    func_020894f8(((u8 *)o)[0xc]);
+    o[2] = 0;
+    ((u8 *)o)[0xc] = 0;
+    return 0x10;
+}

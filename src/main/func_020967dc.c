@@ -16,14 +16,14 @@ extern s32 func_020967b0(s32 a);
 extern u32 func_0201eb88(s32 a);
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 u32 func_020967dc(u32 a)
 {
     Q *q;
     s32 n;
-    s32 cnt;
     s32 i;
     s32 k;
-    u32 rem;
+    u32 cnt;
     Q *e;
 
     q = func_020cbac8();
@@ -45,7 +45,7 @@ body1:
     i++;
 cond1:
     if (i < n) goto body1;
-    rem = func_0201eb88(0) % cnt;
+    cnt = func_0201eb88(0) % cnt;
     k = 0;
     i = 0;
     goto cond2;
@@ -53,7 +53,7 @@ body2:
     e = q + i;
     if (e->f1 == 0) {
         if (func_020967b0(e->b1) == 0) {
-            if (k == rem) {
+            if (k == cnt) {
                 a = (u8)i;
                 goto end;
             }
@@ -63,6 +63,7 @@ body2:
     i++;
 cond2:
     if (i < n) goto body2;
+    a = a;
     goto end;
 c7f:
     if (q == 0) { a = 0xff; goto end; }
@@ -82,7 +83,7 @@ body3:
     i++;
 cond3:
     if (i < n) goto body3;
-    rem = func_0201eb88(0) % cnt;
+    cnt = func_0201eb88(0) % cnt;
     k = 0;
     i = 0;
     goto cond4;
@@ -91,7 +92,7 @@ body4:
     if (e->f2 != 0) {
         if (e->f1 == 0) {
             if (func_020967b0(e->b1) == 0) {
-                if (k == rem) {
+                if (k == cnt) {
                     a = (u8)i;
                     goto end;
                 }

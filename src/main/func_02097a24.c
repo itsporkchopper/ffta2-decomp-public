@@ -1,0 +1,87 @@
+#include "types.h"
+
+typedef struct { u8 pad[0xa]; u16 h; } O;
+extern s32 func_020cbab8(void);
+extern u32 func_02096a58(s32);
+extern u8 *func_020bd280(void);
+extern void func_02009594(void *, s32, s32);
+extern u32 func_020b4e18(void *, s32);
+extern void func_0208a780(void *, void *, s32, s32, void *);
+extern void func_02097a0c(void);
+extern void func_0208a6a4(u32, s32, s32);
+extern void func_02096bec(s32, u8 *, u8 *);
+extern s32 func_02096b14(void);
+extern s32 func_020ba268(u32, u32);
+extern void func_020ba9f8(void *, u32, u32, u32);
+extern u8 *func_020672ec(void);
+extern void func_02059a0c(u8 *, void *);
+
+static inline BOOL t800(void *o) { return (func_020b4e18(o, 8) & 0x800) != 0; }
+
+s32 func_02097a24(void)
+{
+    u8 buf[0x64];
+    void *arr[12];
+    u8 pr[2];
+    s32 res;
+    s32 n, i, k, found, c;
+    u32 key;
+    u8 *q;
+    c = func_020cbab8();
+    n = 0;
+    res = 0;
+    if (c == 0) {
+        return n;
+    }
+    key = func_02096a58(c) & 0xff;
+    q = func_020bd280();
+    func_02009594(arr, 0, 0x30);
+    i = 0;
+    goto c1;
+b1:
+    if (t800(q)) {
+        arr[n] = q;
+        n++;
+    }
+    i++;
+    q += 0x11c;
+c1:
+    if (i < 0x18) goto b1;
+    func_0208a780(buf, arr, 4, n, (void *)func_02097a0c);
+    i = 0;
+    goto c2;
+b2:
+    q = arr[i];
+    ((O *)q)->h &= ~0x800;
+    *(q + 4) = 0;
+    func_0208a6a4(func_020b4e18(q, 0x27), 1, 0);
+    found = 0;
+    k = 0;
+    pr[1] = 0;
+    pr[0] = 0;
+    goto c3;
+b3:
+    func_02096bec(k, &pr[1], &pr[0]);
+    if (func_020ba268(pr[1], pr[0]) == 0) {
+        found = 1;
+        goto after;
+    }
+    k++;
+c3:
+    if (k < func_02096b14()) goto b3;
+after:
+    if (found != 0) {
+        u32 a = func_020b4e18(q, 0x1d);
+        u32 b = func_020b4e18(q, 0x1e);
+        if (a < (b >> 2)) {
+            func_0208a6a4(func_020b4e18(q, 0x27), 3, 1);
+        }
+        func_020ba9f8(q, pr[1], pr[0], key);
+        func_02059a0c(func_020672ec() + 0x1b8 + 0x9c00, q);
+        res = 1;
+    }
+    i++;
+c2:
+    if (i < n) goto b2;
+    return res;
+}

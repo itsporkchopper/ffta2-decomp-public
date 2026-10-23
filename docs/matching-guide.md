@@ -723,3 +723,14 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   test-then-fallthrough block order.
 - A stack param the ROM reloads after a call: read it through
   `*(volatile s16 *)&d`.
+- Big state-machine switch functions: try `#pragma opt_lifetimes off` (+
+  `opt_propagation off`) on the whole file first; it took two functions
+  from 61 diffs to 0.
+- A ctor that ends with the callee result still in r0 returns it.
+- An if/else that stores one variable in both arms where the ROM keeps
+  separate stores: `if (c) { x = A; return; } x = B; return;`.
+- A nested inner switch ending in `break` (shared epilogue) while the outer
+  cases `return`. `switch (f()) { case 0: ...; case 0xe: ...; }` gives
+  `cmp 0; beq; cmp 0xe; beq; ret` where if/else does not.
+- A big goto loop indexing a data table: `#pragma opt_strength_reduction
+  off` (stops the table address being hoisted and spilled).

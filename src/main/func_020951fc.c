@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
 extern u8 *func_0209157c();
 extern void func_02095120();
 extern void func_02009650();
@@ -17,6 +18,7 @@ void func_020951fc(u32 a, u32 b, u32 c)
     E *t;
     s32 n;
     s32 i;
+    s32 j;
     s32 e1;
     s32 e2;
     s = (E *)func_0209157c(b);
@@ -50,16 +52,16 @@ void func_020951fc(u32 a, u32 b, u32 c)
         n += e2 - 1;
     } else {
         E *q = l.b2;
-        i = e2 - 2;
+        j = e2 - 2;
         goto c2;
     b2:
         d = &p[n];
         n++;
-        d->c = q[i].c;
-        d->d = q[i].d;
-        i--;
+        d->c = q[j].c;
+        d->d = q[j].d;
+        j--;
     c2:
-        if (i >= 0) goto b2;
+        if (j >= 0) goto b2;
     }
     s = &p[n - 1];
     d = &p[n];
