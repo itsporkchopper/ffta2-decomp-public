@@ -16,7 +16,7 @@ typedef struct {
     u32 w;
     Cell c[4][2];
 } S;
-typedef struct { u8 w, h; u16 pad; u16 pad2; u16 cnt; } Hd;
+typedef struct { u8 w, h; u16 pad[4]; u16 cnt; } Hd;
 typedef struct { u8 p[0x20]; } Pp;
 typedef struct { Pp *p; } Gp;
 typedef struct { u8 pad[8]; u8 d[2]; u8 pad2[2]; } C12;
@@ -27,7 +27,7 @@ extern u8 *func_0208b158(void *, u32, u32);
 extern void func_0208de6c(void *, void *, OO *, s32);
 extern void func_02009594(void *, s32, s32);
 extern u8 func_02090250(s32, s32);
-extern void func_02092154(s16 *, s16 *, s16 *, s32, s16, s16);
+extern void func_02092154(s16 *, s16 *, s16 *, s32, s32, s32);
 extern C12 *func_0208b124(void *, u32, u32);
 extern s32 func_0208df08(S *, C12 *, s32);
 extern BOOL func_0208b0bc(void *, void *);

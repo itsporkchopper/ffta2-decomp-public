@@ -31,7 +31,10 @@ u8 *func_02053b38(void)
         data_021299e8.list->f10 = h[0x10];
         data_021299e8.list->f14 = h[0x11];
         data_021299e8.list->f18 = *(u32 *)(h + 0x38);
-        for (i = 0; i < 2; i++) {
+        i = 0;
+        goto cond;
+    body:
+        {
             u16 *p = s[i];
             s32 x, y, w, hh;
             if (p != 0) x = p[0]; else x = 0;
@@ -51,6 +54,9 @@ u8 *func_02053b38(void)
             data_021299e8.list->x[i].d = w;
             data_021299e8.list->y[i].d = y;
         }
+        i++;
+    cond:
+        if (i < 2) goto body;
         data_021299e8.list->f60 = 1;
     }
     return (u8 *)data_021299e8.list + 0xc;

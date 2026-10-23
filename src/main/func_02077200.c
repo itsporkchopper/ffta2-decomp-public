@@ -62,8 +62,8 @@ R *func_02077200(void *self_, u32 a1, u32 a2_, P3 *a3, X *a4_, u8 a5, u8 a6, u8 
     v30 = func_020621f8(a4->f38);
     s2 = func_020b5980(a4->f38, 2);
     bit = a3->bt;
-    h = a4->f1c;
     ent = a4->f38;
+    h = a4->f1c;
     func_02009594(&s, 0, 0x1c);
     s.b0 = a5;
     s.b1 = a6;

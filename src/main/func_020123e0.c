@@ -14,12 +14,13 @@ typedef struct Fmt {
 
 extern u64 _u32_div_f(u32 a, u32 b);
 
+#pragma opt_lifetimes off
 char *func_020123e0(s32 num, char *buff, Fmt f)
 {
-    char *p;
     u32 base;
-    s32 n;
+    char *p;
     s32 digits;
+    s32 n;
     s32 minus;
     u32 u;
 
@@ -57,10 +58,8 @@ char *func_020123e0(s32 num, char *buff, Fmt f)
     }
 
     do {
-        u = num;
-        n = _u32_div_f(u, base) >> 32;
-        u = _u32_div_f(u, base);
-        num = u;
+        n = (u32)num % base;
+        num = (u32)num / base;
         if (n < 10) {
             n += '0';
         } else if (f.conv == 'x') {
@@ -85,7 +84,7 @@ char *func_020123e0(s32 num, char *buff, Fmt f)
 
     if (buff - p + f.prec > 509) return 0;
 
-    for (n = digits; n < f.prec; n++) *--p = '0';
+    for (; digits < f.prec; digits++) *--p = '0';
 
     if (base == 16 && f.alt) {
         *--p = f.conv;

@@ -5,11 +5,12 @@ extern s32 func_02002b60(s32 a, s32 b);
 #define FM(a, b) ((s32)(((s64)(a) * (b) + 0x800) >> 12))
 void func_020439bc(s32 *m, Q *q) {
     s32 x = q->x, y = q->y, z = q->z, w = q->w;
-    s32 n = FM(x, x) + FM(y, y) + FM(z, z) + FM(w, w);
     s32 s = 0;
+    s32 n, tx, ty, tz;
     s32 qx, qy, qz;
     s32 wx, wy, wz;
     s32 xx, xy, xz, yy, yz, zz;
+ty = FM(y, y); tx = FM(x, x); n = tx + ty; n = FM(z, z) + n; n = FM(w, w) + n;
     if (n > 0) s = func_02002b60(0x2000, n);
     qx = FM(x, s);
     qy = FM(y, s);

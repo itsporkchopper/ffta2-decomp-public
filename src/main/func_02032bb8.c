@@ -7,11 +7,14 @@ extern void func_02032ce4(O *o);
 extern s32 func_ov000_01ffe3bc(s32 a);
 extern s32 func_ov000_01ffe35c(void);
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 s32 func_02032bb8(O *o)
 {
-    s32 i;
+    u8 *pb;
+    u8 *pa;
     u8 *d;
-    u8 *pa, *pb;
+    s32 i;
+    s32 off;
     if (func_02030e0c(o) == 0) return 0;
     func_02032ce4(o);
     d = o->d;
@@ -21,7 +24,7 @@ s32 func_02032bb8(O *o)
     goto cond;
 body:
     {
-        s32 off = i * 0xd8;
+        off = i * 0xd8;
         if (*(s32 *)(pa + off) == 0) o->p[i].a = 0;
         else o->p[i].a = func_ov000_01ffe3bc(*(s32 *)(pa + off));
         if (*(s32 *)(pb + off) == 0) o->p[i].b = 0;

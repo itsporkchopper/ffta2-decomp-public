@@ -68,6 +68,7 @@ s32 func_0208cafc(O *a)
     T12 *vp;
     T6 *hp;
     Ent *s;
+    u32 hc;
 
     e = (Ent *)a->fd0;
     tabB = (TB *)a->fd8;
@@ -150,8 +151,9 @@ inner_body:
             lo = (u16)((*(s32 *)((u8 *)vb + m2 * 12) << 8) >> 16);
             hi = (u16)((*(s32 *)((u8 *)vb + m2 * 12 + 4) << 8) >> 16);
             *(vu32 *)0x4000488 = lo | (hi << 16);
+            hc = e->f3a;
             *(vu32 *)0x400048c = *(u16 *)((u8 *)hb + m2 * 6) | (*(u16 *)((u8 *)hb + m2 * 6 + 2) << 16);
-            *(vu32 *)0x400048c = e->f3a;
+            *(vu32 *)0x400048c = hc;
             m2++;
         ccond:
             if (m2 < 4) goto cbody;

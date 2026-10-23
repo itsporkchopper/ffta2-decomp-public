@@ -1,4 +1,7 @@
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+#pragma opt_loop_invariants off
 typedef struct { u8 b0; u8 pad[6]; u8 b7; u8 pad2[8]; } E16;
 typedef struct { s16 n; s16 pad; E16 e[1]; } A;
 typedef struct { u16 h0; u16 h2; u32 w4; } E8;

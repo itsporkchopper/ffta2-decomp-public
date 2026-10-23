@@ -16,24 +16,24 @@ typedef struct {
 } T2;
 
 #pragma opt_strength_reduction off
-#pragma opt_loop_invariants off
+
 
 void func_0203f1f0(u8 *e, u32 v)
 {
+    u32 k;
+    u32 z;
+    Slot *p;
     s32 s;
-    s16 *cnt;
-    s32 off;
     u8 *q;
     s32 *row;
+    s32 off;
     u32 i;
-    Slot *p;
-    u32 z;
     u8 w;
+    k = 0xff;
     i = 0;
     q = e + 0x66;
     w = v & 1;
     row = (s32 *)(e + w * 16);
-    cnt = (s16 *)(e + 0x140);
     z = 0;
     ((T *)(e + 0x100))->f40 = 0;
     goto c;
@@ -50,9 +50,9 @@ b:
         *(u16 *)(p->b + 0x62) = z;
         *(u16 *)(q + off) &= ~8;
         *(u16 *)(p->b + 0x64) = z;
-        p->b[0x5a] = 0xff;
+        p->b[0x5a] = k;
         *(u16 *)(p->b + 0x58) = 0xffff;
-        *cnt = *cnt + 1;
+        *(s16 *)(e + 0x140) += 1;
     }
     i++;
 c:

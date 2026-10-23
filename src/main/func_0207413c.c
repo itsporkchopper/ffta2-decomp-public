@@ -20,22 +20,26 @@ static inline s32 nz(u32 v){ switch (v) { default: return 1; case 0x10000001: re
 
 u32 func_0207413c(O *out, u8 *b, u32 c, P *d, u32 *e, S *src, u8 f, u8 g, u32 h)
 {
-    u32 tk;
-    u32 flag;
+    s32 gg;
+    s32 ff;
     S s;
-    u32 buf[4];
     u32 r;
+    u32 tk;
+    u32 buf[4];
+    u32 flag;
 
     tk = func_020a0788();
     func_020cb068((u16)*e);
     ((W *)(b + 0xc000))->f930 &= ~1;
     flag = ((W *)(b + 0xc000))->f930 != 0;
+    gg = (s8)g;
+    ff = (s8)f;
 
     for (;;) {
         func_020727a0(c, (u16)*e, 4);
         func_0206d8f4(0);
         r = func_0205ea6c(c, 0);
-        if (func_02072480((u32)b, c, r, (u16)*e, (u8)(d->x / 32), (u8)(d->y / 32), (s8)f, (s8)g, 1) == 0) {
+        if (func_02072480((u32)b, c, r, (u16)*e, (u8)(d->x / 32), (u8)(d->y / 32), ff, gg, 1) == 0) {
             func_0206d8f4(flag);
             func_020727a0(c, (u16)*e, tk);
             func_020479fc(0, 1);

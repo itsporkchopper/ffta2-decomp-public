@@ -31,15 +31,15 @@ typedef struct {
 
 static inline u32 tex(s32 hv, s32 lv)
 {
-    s32 h = (hv << 8) >> 16;
-    s32 l = (lv << 8) >> 16;
+    s16 h = hv >> 8;
+    s16 l = lv >> 8;
     return (u16)l | ((u16)h << 16);
 }
 
 static inline u32 vtx(s32 hv, s32 lv)
 {
-    s32 h = (hv << 4) >> 16;
-    s32 l = (lv << 4) >> 16;
+    s16 h = hv >> 12;
+    s16 l = lv >> 12;
     return (u16)l | ((u16)h << 16);
 }
 
@@ -50,7 +50,7 @@ void func_02085df8(Q *q)
     if (q->f20 == 0) {
         W(0x040004a8) = 0x20000000;
     } else {
-        u32 v = (q->f20 << 26) | (q->f2c >> 3);
+        u32 v = (q->f2c >> 3) | (q->f20 << 26);
         v = v | (q->f24 << 20) | (q->f28 << 23);
         W(0x040004a8) = v | 0x30000 | 0x20000000;
         W(0x040004ac) = q->f30 >> (4 - (q->f20 == 2));

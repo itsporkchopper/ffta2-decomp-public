@@ -66,7 +66,7 @@ extern void func_020237fc(P *);
 
 void func_02026fa0(u32 idx)
 {
-    u32 a;
+    volatile u32 a;
     u32 b;
     P *p;
     P *next;

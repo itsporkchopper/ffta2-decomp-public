@@ -1109,3 +1109,17 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   params changed an ldr schedule). A store-order diff matched with the
   register-creating first store written twice (`w.s.f8 = 1;` duplicated)
   and the real stores reordered.
+- Batch 316 (10 of 15): the eq-first cmov order (`moveq #0; movne #1`) is
+  NOT open: `fl = g() == K ? 0 : (fl = 0, 1);` with file-level `#pragma
+  opt_propagation off` matched four functions (`v = i == idx ? 0 : (v = 0,
+  1)` for a compare of locals). The ne-first form is `switch (f()) {
+  default: q = 0; break; case 0: q = 1; }`. When file-level propagation off
+  adds instructions at a call site, pass a literal 0 there instead of the
+  shared zero local. Moving `p = global` into the loop body under
+  `opt_loop_invariants off` fixed a loop-init order.
+- Batch 355: `u32 ci = c & 1;` as its own local turns `lsl #31; lsr #27`
+  into `and #1` for an index off a u8 param. Sum order in a sum of four
+  products does not change which smull mwcc emits first.
+- Batch 342: a callee called with r0 untouched since entry takes the
+  incoming self as a hidden arg (`func_ov011_0213f0b8(self)`). Message
+  handler callbacks called through r2 with r1 live take `(self, msg)`.

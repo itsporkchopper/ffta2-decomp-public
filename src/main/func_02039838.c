@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_common_subs off
 
 typedef struct {
     u8 pad0;
@@ -81,8 +82,8 @@ s32 func_02039838(O *o, s32 dt)
     s32 n;
     s32 c;
     s32 i;
-    s32 h;
     E *e;
+    s32 h;
     s32 ret = 0;
     s32 sec;
     data_02128f3c = o;

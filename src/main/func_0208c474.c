@@ -6,21 +6,21 @@ typedef struct { u8 pad[8]; u16 n; u16 p; E e[1]; } M;
 void func_0208c474(A *a, u32 i, M *m)
 {
     E *e;
-    s32 dx, dy;
+    s32 dx, dy, xv;
     Pt *p, *q;
     if (a->n >= m->n) return;
     p = a->pt;
+    q = p + i;
     e = &m->e[a->n];
     dx = e->h1e - e->h6;
     dy = e->h20 - e->h8;
-    q = p + i;
 #define X *(s16 *)((u8 *)p + i * 4)
     e->h6 = X;
     e->h8 = q->y;
     e->h12 = X;
     e->h14 = q->y + dy;
-    e->h1e = X + dx;
+    xv = X; e->h1e = xv + dx;
     e->h20 = q->y + dy;
-    e->h2a = X + dx;
+    xv = X; e->h2a = xv + dx;
     e->h2c = q->y;
 }

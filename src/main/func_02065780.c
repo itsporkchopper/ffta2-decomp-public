@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 typedef struct { u8 pad[0xa]; s16 f0a; s16 f0c; } S38;
 typedef struct { u8 pad[0x38]; S38 *f38; u8 pad2[0x24]; s8 f60; u8 pad3[0xe1]; u8 f142; u8 pad4; u32 f144; } P;
 typedef struct { u8 pad[0x10]; P *p; } Q;

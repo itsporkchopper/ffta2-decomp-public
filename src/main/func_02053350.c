@@ -81,16 +81,16 @@ body:
         y1 = r->y1;
         x1 = (x1 - x0) << 15;
         y1 = (y1 - y0) << 15;
-        x0 = x0 + (x1 >> 16);
+        cx = x0 + (x1 >> 16);
         hx = x1 >> 16;
-        y0 = y0 + (y1 >> 16);
+        cy = y0 + (y1 >> 16);
         hy = y1 >> 16;
         p = hx * scale >> 12;
         q = hy * scale >> 12;
-        r->x0 = (s16)x0 - p;
-        r->x1 = p + (s16)x0;
-        r->y0 = (s16)y0 - q;
-        r->y1 = q + (s16)y0;
+        r->x0 = cx - p;
+        r->x1 = p + cx;
+        r->y0 = cy - q;
+        r->y1 = q + cy;
     }
     o = next;
 cond:

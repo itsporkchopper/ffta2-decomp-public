@@ -42,21 +42,24 @@ extern void func_02007584(u32);
 extern void func_020075ac(void);
 extern void func_02007034(void *, void *, u32, void *, u32, u32);
 
+#pragma opt_propagation off
 void func_02006eec(void)
 {
     s32 sz;
+    u32 zero;
     u32 top;
 
     if (data_0211e9a4.fc != 0) {
         return;
     }
+    zero = 0;
     data_0211e9a4.fc = 1;
     data_0211e9a4.f8 = (u32)data_0211e9cc;
     data_0211e9a4.f164 = 0x10;
-    data_0211e9a4.f160 = 0;
+    data_0211e9a4.f160 = zero;
     data_0211e9a4.f158 = 1;
-    data_0211e9a4.f15c = 0;
-    data_0211e9a4.f168 = 0;
+    data_0211e9a4.f15c = zero;
+    data_0211e9a4.f168 = zero;
     data_0211e9a4.f2c = (u32)data_0211ea98;
     data_0211e9a4.f28 = (u32)data_0211ea98;
     sz = (s32)abs_00001000;
@@ -65,8 +68,8 @@ void func_02006eec(void)
     } else {
         top = 0x27e1380;
     }
-    data_0211e9a4.f188 = (u32)data_027e0000 + 0x3f80 - (u32)abs_00000400;
     data_0211e9a4.f184 = top - sz;
+    data_0211e9a4.f188 = (u32)data_027e0000 + 0x3f80 - (u32)abs_00000400;
     data_0211e9a4.f18c = 0;
     *(u32 *)(data_0211e9a4.f188 - 4) = 0xfddb597d;
     *(u32 *)data_0211e9a4.f184 = 0x7bf9dd5b;

@@ -1,3 +1,4 @@
+#pragma opt_strength_reduction off
 #include "types.h"
 typedef struct { u16 x, y, w, h; } Rect;
 typedef struct { u8 pad0[6]; u8 b6; u8 pad1[9]; u8 b10; u8 b11; u8 pad2[0x26]; s32 f38; } Tab;
@@ -56,17 +57,12 @@ extern void func_02085864(Obj *, void *);
 extern void func_0204fcb8(Obj *, u8 *, s32);
 extern s32 func_020a37dc(Tab *, s32);
 
-#pragma opt_strength_reduction off
-#pragma opt_lifetimes off
-#pragma opt_propagation off
-s32 func_02054034(Par *p0, u8 *q0)
+s32 func_02054034(Par *p, u8 *q)
 {
     Tab *t;
     Rect *r5;
     Rect *r6;
     Obj *o;
-    u8 *q = q0;
-    Par *p = p0;
     s32 i;
     s32 a, b, c, d;
     t = func_020a370c(data_0211c3cc);
@@ -182,7 +178,13 @@ c1:
     o->f1a0 = 0;
     func_0204ea90(o);
     o->f1a8 = 0x1000;
-    for (i = 0; i < 3; i++) o->x354[i] = -1;
+    i = 0;
+    goto c3;
+b3:
+    o->x354[i] = -1;
+    i++;
+c3:
+    if (i < 3) goto b3;
     func_02085864(o, data_021299e8.list);
     data_021299e8.list->cnt++;
     func_0204fcb8(o, q, p->fc);

@@ -26,52 +26,47 @@ extern s32 func_02086e60(s32 a, s32 b);
 
 s32 func_02086e90(A *a)
 {
-    G *g;
-
     u32 v = a->vol;
     if (v > 100) {
         v = 100;
     }
     a->vol = v;
     if (a->flags & 1) {
-        g = &data_0212eb3c;
-        if (g->b1 == 0) {
+        if (data_0212eb3c.b1 == 0) {
             switch (a->mode) {
             case 1:
             case 2:
-                g->f8 = ((a->vol - 100) << 16) / 100;
+                data_0212eb3c.f8 = ((a->vol - 100) << 16) / 100;
                 break;
             case 3:
             case 4:
-                g->f8 = (a->vol << 16) / 100;
+                data_0212eb3c.f8 = (a->vol << 16) / 100;
                 break;
             }
             data_0212eb3c.f10 = func_02086e60(1, a->fa);
-            data_0212eb3c.b0 = a->fc & 1;
+            data_0212eb3c.b0 = a->fc;
             if (a->mode == 1 || a->mode == 4) {
                 if (data_0212eb3c.f10 < 0) {
                     goto n1;
                 }
             }
-            if (a->mode == 2) {
-            }
+            if (a->mode == 2) goto n1;
 n1:
             ;
         } else {
-            g->b1 = 0;
+            data_0212eb3c.b1 = 0;
         }
     }
     if (a->flags & 2) {
-        g = &data_0212eb3c;
-        if (g->b2 == 0) {
+        if (data_0212eb3c.b2 == 0) {
             switch (a->mode) {
             case 1:
             case 2:
-                g->fc = ((a->vol - 100) << 16) / 100;
+                data_0212eb3c.fc = ((a->vol - 100) << 16) / 100;
                 break;
             case 3:
             case 4:
-                g->fc = (a->vol << 16) / 100;
+                data_0212eb3c.fc = (a->vol << 16) / 100;
                 break;
             }
             data_0212eb3c.f14 = func_02086e60(2, a->fa);
@@ -80,12 +75,11 @@ n1:
                     goto n2;
                 }
             }
-            if (a->mode == 2) {
-            }
+            if (a->mode == 2) goto n2;
 n2:
             ;
         } else {
-            g->b2 = 0;
+            data_0212eb3c.b2 = 0;
         }
     }
     return 1;

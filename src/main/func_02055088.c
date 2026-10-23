@@ -72,8 +72,7 @@ b1:
         if (l->t[i] != 0 && c->f2c == 2) {
             if (l->b50c0 == 1) t = func_020855cc(l->t[i]);
             else t = func_02085414(l->t[i], 0);
-            w = (u8)(w + t);
-            w = (u8)(w + (c->b30 + c->b31));
+            w = (u8)((c->b30 + c->b31) + (u8)(w + t));
         }
         if ((s32)w > (s32)maxw) maxw = w;
     }

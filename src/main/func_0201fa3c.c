@@ -61,9 +61,11 @@ void func_0201fa3c(u8 *a, u32 *o0, u32 *o1, u32 *o2)
     }
     j = 0;
     p = data_02126e30 + pl->off;
-    v = (pl->f1 << 6) + pl->hi;
-    lr = pl->f2;
+    a1 = pl->f1;
     cnt = data_02126e30[pl->off];
+    a0 = pl->hi;
+    v = (a1 << 6) + a0;
+    lr = pl->f2;
     q = p + 1;
     goto cond;
 body:

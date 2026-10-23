@@ -1,4 +1,7 @@
 #include "types.h"
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 extern void *func_02030214(s32 n, s32 i);
 extern void func_02009594(void *p, s32 v, s32 n);

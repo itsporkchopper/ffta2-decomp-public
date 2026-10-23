@@ -55,7 +55,7 @@ void func_020a3250(O *o, E *src, u32 k) {
         i = 0;
         goto c1;
     b1:
-        { E *e = o->f8; e[i].a = 0; e += i; e->b = i << 4; e->c = 0x10; e->d = 0x10; }
+        { E *e = o->f8 + i; e->a = 0; e->b = i << 4; e->c = 0x10; e->d = 0x10; }
         i++;
     c1:
         if (i < o->cnt) goto b1;
@@ -68,7 +68,7 @@ void func_020a3250(O *o, E *src, u32 k) {
         i = 0;
         goto c2;
     b2:
-        { E *e = o->f8; e[i].a = 0; e += i; e->b = i << 4; e->c = 0x40; e->d = 0x10; }
+        { E *e = o->f8 + i; e->a = 0; e->b = i << 4; e->c = 0x40; e->d = 0x10; }
         i++;
     c2:
         if (i < o->cnt) goto b2;

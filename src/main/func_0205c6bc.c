@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_loop_invariants off
 extern s32 func_020bb9e0(s32 a, s32 b, void *c, s32 d);
 extern u8 *func_02042724(u32 n);
 extern void func_02090140(u8 *a, u8 *b);
@@ -15,14 +16,21 @@ extern void func_0201f188(void *p);
 void func_0205c6bc(void *o, s32 ax, s32 ay, u8 *outx, u8 *outy)
 {
     u32 tmp[12];
-    s32 cnt;
-    u8 *buf;
+    u8 cols;
+    u8 y;
 #define P ((s8 (*)[2])buf)
-    u8 cols, rows;
+    s32 i;
+    u8 x;
+    s32 k;
     s32 n;
-    u8 x, y;
-    s8 dy, yy;
-    s32 k, sum, first, last, i;
+    s8 dy;
+    s32 first;
+    s8 yy;
+    s32 sum;
+    s32 cnt;
+    u8 rows;
+    s32 last;
+    u8 *buf;
 
     cnt = func_020bb9e0(5, 0, tmp, 0xc);
     buf = func_02042724(0x800);
@@ -63,14 +71,19 @@ cy:
         sum = func_02011d18(P[k][0]) + func_02011d18(P[k][1]);
         first = -1;
         last = -1;
-        for (i = 0; i < n; i++) {
-            if (func_02011d18(P[i][0]) + func_02011d18(P[i][1]) == sum) {
-                if (first < 0) first = i;
-            } else if (first >= 0) {
-                last = i;
-                break;
-            }
+        i = 0;
+        goto c3;
+b3:
+        if (func_02011d18(P[i][0]) + func_02011d18(P[i][1]) == sum) {
+            if (first < 0) first = i;
+        } else if (first >= 0) {
+            last = i;
+            goto d3;
         }
+        i++;
+c3:
+        if (i < n) goto b3;
+d3:
         if (last < 0) last = n;
         k = first + func_02049d5c() % (last - first);
         if (k >= n) k = n - 1;

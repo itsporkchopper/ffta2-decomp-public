@@ -1,4 +1,5 @@
 #pragma opt_lifetimes off
+#pragma opt_propagation off
 #include "types.h"
 extern u32 *func_02053b38(void);
 extern void func_0204cdb4(s32 h, s32 c);
@@ -7,7 +8,7 @@ extern s32 func_0204cd80(s32 h);
 extern s32 func_0204cb50(s32 h);
 
 #define R(a) (*(vu32 *)(a))
-static inline u32 PK(u32 hi, u32 lo){ s32 h = (s32)(hi << 8) >> 16; s32 l = (s32)(lo << 8) >> 16; return ((h & 0xffff) << 16) | (l & 0xffff); }
+static inline u32 PK(u32 hi, u32 lo){ s32 h = (s32)(hi << 8) >> 16; s32 l = (s32)(lo << 8) >> 16; return (u32)(u16)l | ((u32)(u16)h << 16); }
 
 typedef struct { u32 b : 1; } F;
 typedef struct {
@@ -18,11 +19,14 @@ typedef struct {
 
 void func_0204ebe0(u8 *o, s32 a)
 {
+    s32 na;
+    u32 t4;
+    vu32 *pa;
+    s32 hh;
+    s32 x;
     u8 i;
     u32 *g;
-    s32 hh;
     u32 t0, t1, t2, t3;
-    s32 x;
     g = func_02053b38();
     i = 0;
     goto c1;
@@ -40,25 +44,24 @@ b1:
     i++;
 c1:
     if (i < o[0]) goto b1;
-    t0 = g[0];
-    t3 = g[3];
-    t1 = g[1];
-    t2 = g[2];
-    R(0x40004a8) = (t0 << 26) | (t3 >> 3) | (t1 << 20) | (t2 << 23) | 0x20000000;
+    R(0x40004a8) = (g[3] >> 3) | (g[0] << 26) | (g[1] << 20) | (g[2] << 23) | 0x20000000;
     R(0x40004a4) = 0x1f00c0;
-    R(0x40004ac) = g[4] >> (4 - (g[0] == 2));
+    t4 = g[4] >> (4 - (g[0] == 2));
+    R(0x40004ac) = t4;
     R(0x4000480) = 0x7fff;
     R(0x4000500) = 1;
+    pa = (vu32 *)0x4000444;
+    na = -a;
     i = 0;
     goto c2;
 b2:
     {
         hh = ((s16 *)(o + 8))[i];
-        R(0x4000444) = 0;
+        *pa = 0;
         x = func_0204cd80(hh) + 4;
         R(0x4000470) = func_0204cb50(hh) - 0xc;
         R(0x4000470) = x;
-        R(0x4000470) = -a;
+        R(0x4000470) = na;
         if (i == o[2]) {
             R(0x4000488) = PK(g[0x44 / 4], g[0x24 / 4]);
             R(0x400048c) = 0;

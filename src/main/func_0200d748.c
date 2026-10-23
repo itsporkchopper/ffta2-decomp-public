@@ -38,7 +38,7 @@ void func_0200d748(u32 tag, u32 data, u32 err)
 {
     u16 d = data;
     u32 cmd = (u32)((d & 0x7f00) << 8) >> 16;
-    u8 v;
+    u32 v;
     U u1;
     U u2;
     if (err != 0) {
@@ -58,15 +58,11 @@ void func_0200d748(u32 tag, u32 data, u32 err)
         }
         u1.p = *(Pt *)0x27fffaa;
         i = data_021209d0.f10;
-        e = data_021209d0.f14;
-        x = u1.b.x;
-        y = u1.b.y;
-        t = u1.b.t;
-        w = u1.b.v;
-        e[i].x = x;
-        e[i].y = y;
-        e[i].t = (u8)t;
-        e[i].v = (u8)w;
+        e = &data_021209d0.f14[i];
+        e->x = u1.b.x;
+        e->y = u1.b.y;
+        e->t = (u8)u1.b.t;
+        e->v = (u8)u1.b.v;
         if (data_021209d0.cb != 0) {
             data_021209d0.cb(cmd, 0, data_021209d0.f10 & 0xff);
         }
@@ -113,7 +109,7 @@ void func_0200d748(u32 tag, u32 data, u32 err)
     data_021209d0.f38 |= 1 << cmd;
     data_021209d0.f3a &= ~(1 << cmd);
     if (data_021209d0.cb != 0) {
-        data_021209d0.cb(cmd, v, 0);
+        data_021209d0.cb(cmd, (u8)v, 0);
     }
     return;
 def:

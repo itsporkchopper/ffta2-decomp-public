@@ -26,12 +26,11 @@ extern void func_020835f8(s32 a, s32 b, u8 *c, u32 d);
 extern s32 data_0211c110;
 
 #pragma opt_strength_reduction off
-#pragma opt_propagation off
 u8 *func_02041af8(S *s, u8 *p)
 {
-    u8 *c;
     s32 i;
     s32 j;
+    u8 *c;
     u32 n;
     u32 ten;
     u32 three;

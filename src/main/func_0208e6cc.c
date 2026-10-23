@@ -146,8 +146,9 @@ s32 func_0208e6cc(void)
             if (idle(data_0212eea8.p, r4) == 0) r4 = 1;
             else data_0212eea8.p->f0 = 8;
         } else {
-            s32 i = r4;
+            s32 i;
             r5 = r4;
+            i = r4;
             r6 = (s32)data_0212eec0;
             goto c7;
         l7:
@@ -155,7 +156,7 @@ s32 func_0208e6cc(void)
             i++;
         c7:
             if (i < ((volatile G *)data_0212eea8.p)->fa8) goto l7;
-            if (data_0212eea8.p->f4 < data_0212eec0->e[i].f3) r5 += data_0212eea8.p->f4;
+            if (data_0212eea8.p->f4 < (*(T * volatile *)&data_0212eec0)->e[i].f3) r5 += data_0212eea8.p->f4;
             func_02006be8(b10, data_0211cccc, r5);
             r6 = (s32)data_0212eea8.p;
             data_0212eea8.p->f1c4 = func_0208adfc(((G *)r6)->f1c8, 5, data_0212eeb4, data_0211cce0, r5, &v8);

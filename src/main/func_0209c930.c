@@ -11,18 +11,19 @@ extern void func_02089458(u32 a);
 extern void func_0208947c(u32 a, u32 b, u32 c, u32 d);
 extern void func_020894b8(s32 a);
 #pragma opt_lifetimes off
-s32 func_0209c930(void *self, u32 c)
+s32 func_0209c930(void *self, u32 c0)
 {
     T *t;
     u32 id;
+    u32 c;
     u32 hi;
     u32 w;
     u32 lo;
     t = func_020bcb88();
-    id = (u16)(((u8 *)c)[2] | (((u8 *)c)[3] << 8));
-    hi = (((u8 *)c)[5] >> 4) & 1;
-    lo = ((u8 *)c)[5] & 0xf;
-    c = ((u8 *)c)[4];
+    id = (u16)(((u8 *)c0)[2] | (((u8 *)c0)[3] << 8));
+    hi = (((u8 *)c0)[5] >> 4) & 1;
+    lo = ((u8 *)c0)[5] & 0xf;
+    c = ((u8 *)c0)[4];
     w = func_020d0c50(0x16);
     if (func_020bca7c()->f == 0) func_020bcf10();
     if (id == 0xffff) {

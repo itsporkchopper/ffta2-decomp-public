@@ -19,15 +19,15 @@ s32 func_02068c58(u8 *self)
     if (h != 0) {
         func_02042858(L.s14, &L.s7, &L.s6);
         func_0205d83c(h, &L.s5, &L.s4);
-        L.buf[5] = 0xff;
         z = 0;
-        x = L.s5 + L.s7;
         L.buf[1] = z;
-        y = L.s4 + L.s6;
+        x = L.s5 + L.s7;
         L.buf[6] = (u8)x;
+        y = L.s4 + L.s6;
+        L.buf[3] = y;
         L.buf[7] = (u8)y;
         L.buf[2] = x;
-        L.buf[3] = y;
+        L.buf[5] = 0xff;
         func_0205dac0(h, L.buf, L.s5, L.s4, z);
         {
             u8 *a = func_020672ec();

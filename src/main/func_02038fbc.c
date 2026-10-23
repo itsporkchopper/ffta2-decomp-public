@@ -26,17 +26,26 @@ extern s32 func_02039838(void *, s32);
 extern void func_0203965c(void *);
 extern void func_02030454(void *);
 
+#pragma opt_lifetimes off
 s32 func_02038fbc(s32 dt)
 {
+    u32 z = 0;
+    H **pp = &data_02128f30;
     s32 i;
-    s32 r = 0;
     G *g;
+    s32 r = 0;
+    s32 one2 = 1;
+    s32 one = 1;
     if (data_021289dc->flag2) {
         data_021289dc->f1de -= dt >> 12;
         if (data_021289dc->f1de == 0) {
-            for (i = 0; i < 16; i++) {
-                if (data_02128f30->a[i]) func_02039fb0(data_02128f30->a[i], (s16)data_021289dc->f1f8);
-            }
+            i = 0;
+            goto c1;
+b1:
+            if ((*pp)->a[i]) func_02039fb0((*pp)->a[i], (s16)data_021289dc->f1f8);
+            i++;
+c1:
+            if (i < 16) goto b1;
             data_021289dc->flag2 = 0;
         } else {
             data_021289dc->f1e0 = data_021289dc->f1de << 12;
@@ -47,9 +56,13 @@ s32 func_02038fbc(s32 dt)
     if (data_021289dc->flag3) {
         data_021289dc->f1de -= dt >> 12;
         if (data_021289dc->f1de == 0) {
-            for (i = 0; i < 16; i++) {
-                if (data_02128f30->a[i]) func_02039ef8(data_02128f30->a[i], (s16)data_021289dc->f1f8);
-            }
+            i = 0;
+            goto c2;
+b2:
+            if ((*pp)->a[i]) func_02039ef8((*pp)->a[i], (s16)data_021289dc->f1f8);
+            i++;
+c2:
+            if (i < 16) goto b2;
             data_021289dc->flag3 = 0;
         } else {
             data_021289dc->f1e0 = data_021289dc->f1de << 12;
@@ -58,20 +71,24 @@ s32 func_02038fbc(s32 dt)
         }
     }
     func_0202fdec(dt);
-    data_02128f30->f44 = (data_02128f30->f44 + dt) & 0x7fffffff;
-    for (i = 0; i < 16; i++) {
-        if (data_02128f30->a[i] != 0) {
-            if (func_02039838(data_02128f30->a[i], dt) != 0) {
-                r = 1;
-            } else {
-                func_0203965c(data_02128f30->a[i]);
-                func_02030454(data_02128f30->a[i]);
-                r = 1;
-                data_02128f30->a[i] = 0;
-            }
+    (*pp)->f44 = ((*pp)->f44 + dt) & 0x7fffffff;
+    i = 0;
+    goto c3;
+b3:
+    if ((*pp)->a[i] != 0) {
+        if (func_02039838((*pp)->a[i], dt) != 0) {
+            r = one;
+        } else {
+            func_0203965c((*pp)->a[i]);
+            func_02030454((*pp)->a[i]);
+            r = one2;
+            (*pp)->a[i] = (void *)z;
         }
     }
-    data_02128f30->f40 = data_02128f30->f44 >> 12;
+    i++;
+c3:
+    if (i < 16) goto b3;
+    (*pp)->f40 = (*pp)->f44 >> 12;
     if (data_02128b80->f4 != 0) r = 1;
     return r != 0;
 }
