@@ -17,7 +17,8 @@ build/batches/NNN.txt starting at FIRST_NUMBER (default 300) in this order:
 Within a group, functions stay in module/address order. Existing files with
 numbers >= FIRST_NUMBER are removed first; lower-numbered batch files are
 left alone. Prints one line per batch: number, group, count. The Thumb BIOS
-stubs at 0x02000000-0x02000800 are skipped.
+stubs at 0x02000000-0x02000800 and the names in tools/asm_functions.txt
+(confirmed hand-written assembly) are skipped.
 """
 import contextlib
 import io
@@ -60,6 +61,9 @@ def main(argv: list[str]) -> int:
 
     syms = load_symbols()
     done = matched_functions()
+    asm_list = Path(__file__).resolve().parent / "asm_functions.txt"
+    asm = {l.strip() for l in asm_list.read_text().splitlines()
+           if l.strip() and not l.startswith("#")} if asm_list.exists() else set()
     cached = {}
     if scores_file:
         for line in scores_file.read_text().splitlines():
@@ -69,7 +73,7 @@ def main(argv: list[str]) -> int:
 
     buckets = {g: [] for g, _ in GROUPS}
     for s in sorted(syms.values(), key=lambda s: (s.module, s.addr)):
-        if s.kind != "function" or s.name in done or s.size <= 4:
+        if s.kind != "function" or s.name in done or s.size <= 4 or s.name in asm:
             continue
         if s.module == "main" and s.mode == "thumb" and s.addr < 0x02000800:
             continue
