@@ -1,0 +1,10 @@
+#include "types.h"
+typedef struct { u8 pad[0x208]; s32 f208; } S;
+extern void func_01ff9218(void *, const char *, ...);
+extern s32 func_020672ec(void);
+extern s32 func_020ba3b4(s32, s32, s32, s32);
+s32 func_0206a190(S *s)
+{
+    s->f208 = (u8)func_020ba3b4(1, 0, 0, 0);
+    return 2;
+}

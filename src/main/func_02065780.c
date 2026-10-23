@@ -1,0 +1,143 @@
+#include "types.h"
+typedef struct { u8 pad[0xa]; s16 f0a; s16 f0c; } S38;
+typedef struct { u8 pad[0x38]; S38 *f38; u8 pad2[0x28]; s8 f60; u8 pad3[0xe1]; u8 f142; u8 pad4; u32 f144; } P;
+typedef struct { u8 pad[0x10]; P *p; } Q;
+typedef struct {
+    u8 pad0[0x2c]; u32 f2c; s16 f30; s16 f32; s16 f34; u8 pad1[0x16];
+    u32 f4c; u8 pad2[0x0a]; u8 f5a; u8 pad3; s16 f5c; u8 pad4[2]; u16 f60; u8 pad5[2]; u32 f64;
+    u8 pad6[0xc]; Q *f74; u8 pad7[0x4c]; s16 fc8; s16 fca; s16 fcc; s16 fce; u8 pad8[0xa];
+    u16 fda; u8 pad9[0x14]; u8 fef; u8 padA[4]; u8 ff4;
+} O;
+extern const u16 data_02119ce0[];
+extern const u16 data_02119ce8[];
+extern const u16 data_02119cf0[];
+extern const u16 data_02119cd8[];
+extern u32 func_0205d820(O *);
+extern BOOL func_02065efc(u32);
+extern BOOL func_02090384(u8 *, u32, u32);
+extern s32 func_0209235c(s32, s32);
+extern void func_02065600(O *, s32, s32, s32, u32, s16 *);
+extern BOOL func_02058200(u32);
+extern s32 func_020622f8(u32, u32);
+extern BOOL func_0205eb20(O *);
+extern s32 func_0203c504(u32, u32, s32, s32, s32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, s32);
+extern s32 func_0203c30c(u32, u32, s32, s32, s32, u32, u32, u32, u32, u32, u32);
+extern BOOL func_02040740(u32);
+extern u16 func_02065d80(u32);
+void func_02065780(u8 *a, O *o)
+{
+    s32 x, z, tx, tz, y, r6;
+    u32 fl;
+    struct { u8 pad[4]; u32 f4; u8 b0, b1; u8 pad2[10]; } sb;
+    if (func_02065efc(func_0205d820(o))) return;
+    x = o->f30;
+    z = o->f34;
+    tx = x / 32;
+    tz = z / 32;
+    func_02090384((u8 *)&sb, (u8)tx, (u8)tz);
+    r6 = func_0209235c(x, z);
+    if (sb.f4 & 4) return;
+    y = o->f32;
+    fl = o->fda;
+    if (!(fl & 0x4000)) {
+        if (!(o->f2c & 1)) return;
+    }
+    if (fl & 4) {
+        u32 r5, r7;
+        const u16 *tab;
+        func_02065600(o, x, r6, z, 1, 0);
+        r5 = 1;
+        if (o->f74) {
+            if (func_02058200(*(u16 *)((u8 *)o->f74->p + 0x14a))) r5 = 0;
+        }
+        fl = o->fda;
+        if (fl & 0x400) r5 = 0;
+        if (o->ff4 & 0x80) r5 = 0;
+        if (r5) return;
+        r5 = (fl & 0x100) != 0;
+        switch (func_020622f8(func_0205d820(o), r5)) {
+        case 0x68: case 0x6a: case 0x86:
+            tab = data_02119ce0; break;
+        case 0x6e: case 0x70: case 0x71: case 0x77: case 0x81: case 0x82: case 0x83: case 0x84: case 0x85: case 0x8b: case 0x8c:
+            tab = data_02119ce8; break;
+        case 0x6b: case 0x6c: case 0x78: case 0x79: case 0x8a:
+            tab = data_02119cf0; break;
+        default:
+            tab = data_02119cd8; break;
+        }
+        {
+            u32 idx = o->f74->p->f60;
+            while (idx >= 4) idx = (u16)(idx - 4);
+            r7 = 1;
+            if (func_0205eb20(o)) r7 |= 0x40000;
+            if (o->f74->p->f142 == 2 || o->f74->p->f142 == 3) r7 |= 2;
+            func_0203c504(*(u32 *)(a + 0x269c), tab[idx], o->fc8, o->fca, o->fcc, o->f4c, 0x1000, r7, 0, 0x15, o->f5a, 0, 0, 0, 8, o->f60, (s16)(o->f64 - 5 + o->f5c));
+        }
+        return;
+    } else {
+        u32 r8, r7, r9, r11, r5;
+        s32 s34, r3;
+        if (y < r6) r6 = y;
+        s34 = 0;
+        func_02065600(o, x, r6, z, 0, &o->fce);
+        r8 = 1;
+        r5 = func_02065d80(func_0205d820(o));
+        if (r5 <= 1) {
+            r9 = *(u32 *)(a + 0x26a4);
+            r11 = 0;
+            func_02090384((u8 *)&sb, (u8)tx, (u8)tz);
+            if (r5 == 0) {
+                r7 = r11;
+                if (sb.f4 & 0x40) {
+                    if (sb.b0 == 1) r7 = 1; else r7 = 2;
+                    if (sb.b1 == 3) r8 |= 2;
+                }
+            } else {
+                r7 = 3;
+                if (sb.f4 & 0x40) {
+                    if (sb.b0 == 1) r7 = 4; else r7 = 5;
+                    if (sb.b1 == 3) r8 |= 2;
+                }
+            }
+        } else {
+            r9 = *(u32 *)(a + 0x26a8);
+            r11 = 1;
+            r7 = 0;
+            if (o->f74 && o->f74->p->f38) {
+                P *p = o->f74->p;
+                u32 f2;
+                s32 s5, s6;
+                f2 = p->f144;
+                if (p->f142 > 1) f2 ^= 2;
+                f2 ^= o->f2c & 0xe00006;
+                s5 = p->f38->f0a;
+                s6 = p->f38->f0c;
+                if (func_02040740(*(u16 *)((u8 *)p + 0x148))) f2 &= ~6;
+                if (f2 & 2) s5 = (s16)(s5 * -1);
+                if (f2 & 4) s6 = (s16)(s6 * -1);
+                if (f2 & 0x200000) s5 = (s16)(s5 * -1);
+                if (f2 & 0x400000) s6 = (s16)(s6 * -1);
+                if (f2 & 0x800000) s5 = s6;
+                s34 = s5;
+            }
+            if (!func_02040740(func_020622f8(func_0205d820(o), 1))) {
+                if (o->f74) {
+                    if (o->f74->p->f142 >= 2) r8 |= 2;
+                }
+            }
+        }
+        fl = o->fda;
+        if (fl & 0x4000) r3 = o->fef;
+        else if (fl & 0x40) r3 = o->fef;
+        else r3 = (o->fef * o->f5a) / 31;
+        if (r9 == 0) return;
+        if (r3 <= 0) return;
+        {
+            s32 r6b = o->f5c;
+            s32 c = o->fcc;
+            u32 r5b = (fl & 2) ? 0x16 : 0x15;
+            if (r6b >= 0) r6b = 0;
+            func_0203c30c(r9, r7, (s16)(o->fc8 + s34), o->fca, (s16)(c + r6b), r8, 0, r5b, (u8)r3, r11, (u32)&o->fce);
+        }
+    }
+}

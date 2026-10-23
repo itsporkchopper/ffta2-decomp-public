@@ -610,3 +610,5 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `t->f14 = c ? (void *)fnA : (void *)fnB;` fixed callee-saved register
   order where if/else did not. A nested float conditional with one shared
   `_ffix`: assign a `float v` in both arms, then `(s32)v` after the join.
+- Two u8 out-params on the stack whose sp offsets will not follow
+  declaration order: use `u8 pr[2]` and pass `&pr[1], &pr[0]`.

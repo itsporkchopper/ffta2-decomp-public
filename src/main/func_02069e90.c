@@ -1,0 +1,57 @@
+#include "types.h"
+typedef struct { u8 pad[0x5a]; u8 f5a; } H;
+typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
+extern const char data_0211c598[];
+extern void func_01ff9218(void *, const char *, ...);
+extern u8 *func_020672ec(void);
+extern H *func_0205d828(u8 *a, s32 b);
+extern void func_0205e974(void *p, s32 a);
+extern s32 func_020e0300(s32 a);
+extern s32 func_020e02d4(s32 a);
+extern void func_020478e4(s32 a, s32 b, s32 c, s32 d);
+extern void func_0205cddc(u8 *p, void *h);
+extern void func_020baa44(s32 a);
+s32 func_02069e90(void *self)
+{
+    s32 a, b;
+    H *h;
+    s32 v, i, t, z;
+    s32 r;
+    func_01ff9218(self, data_0211c598, &a, &b);
+    h = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, a);
+    v = h->f5a;
+    if (h != 0) {
+        t = 1;
+    w:
+        v -= b;
+        if (v > 0) {
+            func_0205e974(h, (u8)v);
+            ((V *)*(u32 *)(func_020672ec() + 0xc000 + 0x90c))->f0c(t);
+            goto w;
+        }
+        i = 0;
+        t = 1;
+        z = 0;
+        v = 1;
+        goto cond;
+    body:
+        r = func_020e0300(i);
+        if (r != 0 && r == a) {
+            if (func_020e02d4(i) != 6 && func_020e02d4(i) != 0) {
+                func_020478e4(z, z, i, z);
+                ((V *)*(u32 *)(func_020672ec() + 0xc000 + 0x90c))->f0c(v);
+            }
+        w2:
+            if (func_020e02d4(i) != 6 && func_020e02d4(i) != 0) {
+                ((V *)*(u32 *)(func_020672ec() + 0xc000 + 0x90c))->f0c(t);
+                goto w2;
+            }
+        }
+        i++;
+    cond:
+        if (i < 2) goto body;
+        func_0205cddc(func_020672ec() + 0x1b8 + 0x9c00, h);
+        func_020baa44(a);
+    }
+    return 2;
+}

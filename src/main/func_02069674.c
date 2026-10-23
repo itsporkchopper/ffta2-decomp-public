@@ -1,0 +1,43 @@
+#include "types.h"
+typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
+extern const char data_0211c564[];
+extern void func_01ff9218(void *, const char *, ...);
+extern u8 *func_020672ec(void);
+extern void func_02063e84(u8 *p);
+extern void func_0206d6d8(void);
+extern void func_02091ba8(void);
+extern s32 func_02091bfc(void);
+extern s32 func_020894e8(void);
+extern void func_0206d6bc(void);
+s32 func_02069674(void *self)
+{
+    s32 a;
+    s32 f, t;
+    func_01ff9218(self, data_0211c564, &a);
+    switch (a) {
+    case 0:
+    case 1:
+    case 2:
+        break;
+    case 3:
+        func_02063e84(func_020672ec() + 0x1b8 + 0x9c00);
+        f = (*(u32 *)(func_020672ec() + 0xc000 + 0x930) & 2) != 0;
+        func_0206d6d8();
+        func_02091ba8();
+        t = 1;
+    w1:
+        if (func_02091bfc() != 0) {
+            ((V *)*(u32 *)(func_020672ec() + 0xc000 + 0x90c))->f0c(t);
+            goto w1;
+        }
+        t = 1;
+    w2:
+        if (func_020894e8() != 2) {
+            ((V *)*(u32 *)(func_020672ec() + 0xc000 + 0x90c))->f0c(t);
+            goto w2;
+        }
+        if (f != 0) func_0206d6bc();
+        break;
+    }
+    return 2;
+}

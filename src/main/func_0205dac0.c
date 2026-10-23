@@ -1,0 +1,148 @@
+#include "types.h"
+#pragma opt_lifetimes off
+
+extern u32 func_020b5424(u32 o, s32 k);
+extern void *func_0205d820();
+extern void func_02090384(void *v, u32 a, u32 b);
+extern s32 func_020428e0(void *r, void *v);
+extern u32 func_020b6140(void *o, u32 k);
+extern s32 func_02011d18(s32 a);
+extern void *func_020672ec(void);
+extern u32 func_0205d784(void *a, u32 b, u32 c);
+extern u32 func_020b4e18(void *o, u32 k);
+extern s32 func_020621f8(void *a);
+extern s32 func_02062228(void *a, void *b);
+extern s32 func_020429d8(s16 a, s16 b, s16 c, s16 d, void *r);
+extern void func_0205da50(void *s, void *buf);
+
+typedef struct {
+    u32 a, b, c;
+} V;
+
+typedef struct {
+    u8 pad[0xc];
+    u32 fc;
+} O;
+
+static inline BOOL bit20(void *t)
+{
+    return (func_020b4e18(t, 8) & 0x20) != 0;
+}
+
+void func_0205dac0(O *self, u8 *buf, s32 x, s32 y, s32 flag)
+{
+    u8 *p;
+    s32 r5, r6;
+    u32 r7;
+    s32 r8;
+    u8 *rec;
+    V nxt, cur;
+    u32 sp18;
+    s32 sp14, sp10, sp0c;
+    u8 b2, b3;
+
+    rec = (u8 *)func_020b5424(self->fc, 0x45);
+    sp18 = (u8)func_020b5424((u32)func_0205d820(self), 0x30);
+    func_02090384(&cur, x, y);
+    sp14 = func_020428e0(rec, &cur);
+    r8 = 0;
+    r7 = rec[0];
+    if (flag != 0) {
+        r7 = func_020b6140(func_0205d820(self), 0x5b);
+    }
+    p = buf;
+    goto cond;
+body:
+    b2 = p[2];
+    b3 = p[3];
+    sp0c = 0;
+    r5 = (s8)(b2 - x);
+    r6 = (s8)(b3 - y);
+    func_02090384(&nxt, b2, b3);
+    sp10 = func_020428e0(rec, &nxt);
+    if (r5 == 0 && r6 == 0 && r7 != 3) {
+        p[1] = (p == buf) ? 0x50 : 0x51;
+        p[0] = sp18;
+        goto L54;
+    }
+    if (func_02011d18(r5) > 1 || func_02011d18(r6) > 1) {
+        sp0c = 1;
+    }
+    if (r5 < 0) {
+        p[0] = 1;
+    } else if (r5 > 0) {
+        p[0] = 2;
+    } else if (r6 < 0) {
+        p[0] = 3;
+    } else if (r6 > 0) {
+        p[0] = 0;
+    }
+    sp18 = p[0];
+    switch (r7) {
+    case 2:
+        if (r8 == 0) {
+            if (func_0205d784((u8 *)func_020672ec() + 0x1b8 + 0x9c00, x, y) != 0) {
+                void *r5v = func_0205d820();
+                if (bit20(r5v) || (func_020621f8(r5v) == 0 && func_02062228(func_0205d820(self), r5v) != 0)) {
+                    p[1] = 2;
+                    r8 = 1;
+                }
+            }
+            if (rec[1] == 4) {
+                if (nxt.b & 0x20000005) r8 = 1;
+            } else {
+                if (nxt.b & 0x20000215) r8 = 1;
+            }
+        }
+    case 0:
+    case 1:
+        if (rec[1] == 4) {
+            p[1] = sp0c ? 0x20 : 0;
+            if (r7 == 2) {
+                if (func_02011d18(sp10 - sp14) > 0x20) r8 = 1;
+            }
+        } else if (sp0c != 0) {
+            if (r7 != 2) {
+                p[1] = 1;
+            } else {
+                p[1] = 0x10;
+                r8 = 1;
+            }
+        } else if (r8 != 0) {
+            p[1] = 0x11;
+        } else if (func_020429d8(x * 32 + 0x10, y * 32 + 0x10, p[2] * 32 + 0x10, p[3] * 32 + 0x10, rec) != 0) {
+            p[1] = 0;
+        } else if (func_02011d18((sp10 - sp14) / 16) <= 1) {
+            p[1] = 2;
+        } else if (r7 != 2) {
+            p[1] = 4;
+        } else {
+            p[1] = 0x10;
+            r8 = 1;
+        }
+        break;
+    case 3:
+        if (p == buf) {
+            p[1] = 0x30;
+        } else if (p[5] == 0xff) {
+            p[1] = 0x31;
+        } else {
+            p[1] = 0x32;
+        }
+        break;
+    default:
+        return;
+    }
+L54:
+    sp14 = sp10;
+    x = p[2];
+    y = p[3];
+    cur = nxt;
+    p += 4;
+cond:
+    if (p[1] != 0xff) goto body;
+    p[0] = sp18;
+    if (r8 != 0) {
+        func_0205da50(self, buf);
+    }
+}

@@ -1,0 +1,81 @@
+#include "types.h"
+typedef struct { u8 pad[0xc0]; void *f0c0; } H;
+typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
+extern const char data_0211c56c[];
+extern void func_01ff9218(void *, const char *, ...);
+extern u8 *func_020672ec(void);
+extern void func_0206d8f4(s32 a);
+extern s32 func_020a0788(void);
+extern void func_020a0798(s32 a);
+extern H *func_0205d828(u8 *a, s32 b);
+extern void func_02090140(u8 *a, u8 *b);
+extern void *func_02092664(u8 a, u8 b);
+extern void func_020926cc(void *p, s32 x);
+extern void func_0209277c(void *p);
+extern s32 func_020927b4(void *p);
+extern s32 func_020b5424(s32 a, s32 b);
+extern s32 func_02066f5c(s32 a);
+extern void func_02093240(void *p, s32 a, s32 b);
+extern void func_020607ec(u8 *p, s32 a);
+extern s32 func_0201eac8(void);
+extern void func_0205e128(u8 *p, s32 a);
+extern void func_02090640(void);
+extern void func_02090550(s32 a);
+extern void func_0201f188(void *p);
+s32 func_02069778(void *self)
+{
+    s32 a;
+    u8 x, y;
+    u32 fl;
+    s32 st;
+    s32 id;
+    H *h;
+    void *c;
+    void *p;
+    s32 t;
+    func_01ff9218(self, data_0211c56c, &a);
+    fl = *(u32 *)(func_020672ec() + 0xc000 + 0x930);
+    func_0206d8f4(0);
+    st = func_020a0788();
+    func_020a0798(3);
+    id = a;
+    c = 0;
+    if (id != 0) {
+        h = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, id);
+        if (h != 0) {
+            if (h->f0c0 == 0) {
+                func_02090140(&x, &y);
+                c = func_02092664(x, y);
+                func_020926cc(c, a);
+                func_0209277c(c);
+            }
+            t = 1;
+            p = 0;
+        w:
+            if (func_020927b4(p) != 0) {
+                ((V *)*(u32 *)(func_020672ec() + 0xc000 + 0x90c))->f0c(t);
+                goto w;
+            }
+            if (c != 0) p = c; else p = h->f0c0;
+            t = func_020b5424(a, 0x34);
+            func_02093240(p, (u8)func_02066f5c(a), (u16)t);
+        }
+    }
+    func_020607ec(func_020672ec() + 0x1b8 + 0x9c00, 4);
+    ((V *)*(u32 *)(func_020672ec() + 0xc000 + 0x90c))->f0c(1);
+    t = 1;
+w2:
+    if (func_0201eac8() & 2) {
+        ((V *)*(u32 *)(func_020672ec() + 0xc000 + 0x90c))->f0c(t);
+        goto w2;
+    }
+    func_020607ec(func_020672ec() + 0x1b8 + 0x9c00, 0);
+    func_0205e128(func_020672ec() + 0x1b8 + 0x9c00, 1);
+    func_02090640();
+    func_02090550(0);
+    if (c != 0) func_0201f188(c);
+    func_020a0798(st);
+    *(u32 *)(func_020672ec() + 0xc000 + 0x930) = fl;
+    func_0206d8f4((*(u32 *)(func_020672ec() + 0xc000 + 0x930) & 1) != 0);
+    return 2;
+}
