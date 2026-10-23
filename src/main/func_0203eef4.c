@@ -29,53 +29,56 @@ typedef struct {
 } E;
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+
 
 void func_0203eef4(G *g, E *e)
 {
     u32 flags = e->f144;
     u32 w;
-    u32 ok2; 
-    u32 *row; 
-    s32 j; 
-    u32 k; 
-    u32 ok1; 
-    u32 i; 
-    u32 v; 
+    s32 n2;
+    u32 ok2;
+    u32 C;
+    u32 B;
+    u32 A;
+    u32 ok1;
+    u32 v;
     u16 x, y;
     u32 key;
-    u32 r6, r8, res;
+    u32 res;
 
     w = func_0203ee80(e, e->f143);
     if ((e->f144 & 0x1000) == 0) {
-        row = (u32 *)((u8 *)e + w * 16);
-        j = i = 0;
+        C = (u32)((u8 *)e + w * 16);
+        B = A = 0;
         ok1 = 1;
         goto lc;
     lb:
-        v = row[4 + j];
+        v = ((u32 *)C)[4 + B];
         if (v == 0xffffffff) goto lnext;
         if (v == 0) {
-            func_0203dbc4(e, i, &x, &y);
-            if (j > 0 && (e->f144 & 0x20000000)) {
+            func_0203dbc4(e, A, &x, &y);
+            if ((s32)B > 0 && (e->f144 & 0x20000000)) {
                 key = ((y << 8) | ((w & 3) << 4) | 1) | (x << 16);
             } else {
-                key = (j | ((y << 8) | ((w & 3) << 4))) | (x << 16);
+                key = (B | ((y << 8) | ((w & 3) << 4))) | (x << 16);
             }
-            v = func_02041624(g->fa0->f3dc0, key);
-            row[4 + j] = v;
+            ((u32 *)C)[4 + B] = (u32)func_02041624(g->fa0->f3dc0, key);
+            v = ((u32 *)C)[4 + B];
             if (v == 0) ok1 = 0;
         }
         if (v != 0) {
-            u8 *p = (u8 *)e + i * 0x44;
+            u8 *p = (u8 *)e + A * 0x44;
             *(u32 *)(p + 0x30) = v;
             *(u16 *)(p + 0x58) = 0xffff;
             p[0x5a] = 0xff;
         }
-        i++;
+        A++;
     lnext:
-        j++;
+        B++;
     lc:
-        if (j < 4) goto lb;
+        if (B < 4) goto lb;
         if (ok1 == 0) return;
         e->f144 = (e->f144 | 0x1000) & ~0x10000000;
     }
@@ -83,29 +86,31 @@ void func_0203eef4(G *g, E *e)
     if (func_0209171c() == 0 && (e->f144 & 0x18000000) == 0x18000000) {
         goto done;
     }
+    n2 = e->f140;
     ok2 = 1;
-    k = 0;
+    if (n2 < 2) ok2 = 1;
+    B = 0;
     goto kc;
 kb:
-    r6 = flags;
-    if (k != 0) r6 = r6 & ~0x20000;
-    r8 = ((e->f144 & 0xc000000) == 0x4000000) ? 1 : 0;
-    if (func_0209171c() != 0) r8 = 0;
+    C = flags;
+    if (B != 0) C = C & ~0x20000;
+    A = ((e->f144 & 0xc000000) == 0x4000000) ? 1 : 0;
+    if (func_0209171c() != 0) A = 0;
 again:
-    res = func_0203e4e0(g, (u8 *)e + 0x30 + k * 0x44, (e->f144 & 0x800) ? 1 : 0, (k == 0) ? 0 : 1,
-                        r6 | ((k == 0) ? 0x10000 : 0), (k == 0) ? e->f14c : 0, r8);
-    if (r8 != 0) {
-        r8 = 0;
+    res = func_0203e4e0(g, (u8 *)e + 0x30 + B * 0x44, (e->f144 & 0x800) ? 1 : 0, (B == 0) ? 0 : 1,
+                        C | ((B == 0) ? 0x10000 : 0), (B != 0) ? 0 : e->f14c, A);
+    if (A != 0) {
+        A = 0;
         goto again;
     }
-    if (k == 0 && (res & 1)) {
+    if (B == 0 && (res & 1)) {
         e->f144 |= 0x100;
         e->f142 = e->f143;
     }
     if ((res & 2) == 0) ok2 = 0;
-    k++;
+    B++;
 kc:
-    if ((s32)k < e->f140) goto kb;
+    if ((s32)B < e->f140) goto kb;
     if (ok2 != 0) e->f144 |= 0x80;
 done:
     e->f144 ^= 0x10000000;

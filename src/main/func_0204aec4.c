@@ -2,7 +2,7 @@
 extern u32 func_0204ab30(u8 *s);
 BOOL func_0204aec4(u8 *a, u8 *b)
 {
-    u32 n = func_0204ab30(a) & 0xff;
+    s32 n = func_0204ab30(a) & 0xff;
     s32 i;
     if (n != (func_0204ab30(b) & 0xff)) return 0;
     i = 0;

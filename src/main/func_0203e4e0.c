@@ -2,7 +2,7 @@
 
 extern u32 func_0203e460(u32 a);
 extern u8 *func_02041624(void *l, u32 k);
-extern u8 *func_0203cd18(void *c, u32 a, u32 b);
+extern u8 *func_0203cd18(void *c, u32 a, u32 b, void *d);
 extern s32 func_020837b8(u32 a);
 extern s32 func_0208364c(u32 a, u32 b, u32 c, u32 d);
 extern void func_0203d9dc(void *g, u32 v);
@@ -20,6 +20,11 @@ typedef struct {
     s16 *f10;
 } Tab;
 
+static inline BOOL hibit(u32 k)
+{
+    return (k & 0x80000000) != 0;
+}
+
 typedef struct {
     u8 pad[0x10];
     u8 *f10;
@@ -28,7 +33,7 @@ typedef struct {
 typedef struct {
     u8 pad[0x10];
     u8 *f10;
-    u8 pad2[8];
+    u8 pad2[4];
     Arr *f18;
     u16 f1c;
 } Scr;
@@ -81,17 +86,20 @@ typedef struct {
     void *f68;
 } Obj;
 
+
+#pragma opt_propagation off
+
 u32 func_0203e4e0(G *g, P *p, u32 a2, u32 a3, u32 flags, u32 x6, u32 x7)
 {
-    u32 ret = 0;
+    u32 r2;
     u8 *cur;
+    Obj *obj;
+    u32 ret = 0;
+    u8 *r6;
     u32 r7;
     u32 loaded;
-    Obj *obj;
-    u32 key;
-    u8 *r6;
     u32 r4;
-    u32 r2;
+    u32 key;
 
     if ((flags & 1) == 0) return 0;
     if (p->s32_ < p->s34) {
@@ -109,7 +117,10 @@ l56c:
         if ((flags & 0x200) == 0 && (p->f36 & 1) == 0) {
             p->s32_ = p->s32_ + 1;
             if (p->s32_ >= p->s34) p->s32_ = p->s34;
-            if (p->s34 != 0 && p->s34 > p->s32_) goto l664;
+            if (p->s34 != 0) {
+                if (p->s34 == 0) goto l664;
+                if (p->s34 > p->s32_) goto l664;
+            }
             if ((flags & 0x400) == 0) {
                 if (*(s16 *)p->f0->f10 <= p->b31 + 1) ret |= 2;
             }
@@ -120,12 +131,12 @@ l56c:
             p->s34 = *(u16 *)(cur + 2);
             p->b30 = p->b30 + 1;
             if (*(s16 *)p->f0->f10 > p->b30) goto l664;
-            if ((flags & 0x400) == 0) {
-                p->b30 = *(s16 *)p->f0->f10 - 1;
+            if ((flags & 0x400) != 0) {
+                p->b30 = 0;
+                ret |= 4;
                 goto l664;
             }
-            p->b30 = 0;
-            ret |= 4;
+            p->b30 = *(s16 *)p->f0->f10 - 1;
         }
     }
 l664:
@@ -135,13 +146,13 @@ l664:
         if (p->f28 == cur[7] && (flags & 0x100)) goto l918;
         loaded = 0;
         if (p->fc != 0) return ret;
-        key = r7 | (p->f0->f1c << 16);
+        key = cur[7] | (p->f0->f1c << 16);
         obj = (Obj *)func_02041624(g->fa0->f3dc4, key);
         if (obj == 0) {
-            key = (cur[7] | (p->f0->f1c << 16)) | 0x80000000;
+            key = ((p->f0->f1c << 16) | cur[7]) | 0x80000000;
             obj = (Obj *)func_02041624(g->fa0->f3dc4, key);
             if (obj == 0) {
-                p->fc = func_0203cd18(g->fa0, p->f0->f1c, cur[7]);
+                p->fc = func_0203cd18(g->fa0, p->f0->f1c, cur[7], p->f0);
                 if (((Obj *)p->fc)->f64 == 0) {
                     ((Obj *)p->fc)->f64 = (void *)func_0203e404;
                     ((Obj *)p->fc)->f68 = g;
@@ -181,7 +192,7 @@ l664:
             }
         }
         p->f36 &= ~0x10;
-        if (key & 0x80000000) {
+        if (hibit(key)) {
             obj->f8 = obj->f8 - 1;
         }
         p->f4 = p->f0->f18->f10 + *(u16 *)r6;

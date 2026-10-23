@@ -1,0 +1,79 @@
+#include "types.h"
+typedef struct { u8 p[0xc]; void (*f)(u32); } O;
+typedef struct {
+    u32 f0; u32 f4; u32 f8; u32 fc;
+    s16 f10; s16 f12; u32 f14; u32 f18; u32 f1c;
+    u32 b0 : 1; u32 b1 : 2; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1;
+} A;
+extern u32 func_02091a8c(void);
+extern s32 func_0204bb00(u16 a, u32 b);
+extern u32 func_02085774(u16 a);
+extern void func_02084e74(u16 a, void *b);
+extern void func_02009594(void *p, u32 v, u32 n);
+extern u32 func_02054da8(A *a, void *b);
+extern void func_0205370c(u32 h);
+extern u32 func_0205355c(u32 h);
+extern void func_0203b700(s32 a);
+extern u32 func_02053a58(u32 h);
+extern void func_0205361c(u32 *h);
+extern void func_0205373c(u32 h);
+extern u32 func_0201ead8(void);
+extern u32 func_020ca450(void);
+extern void func_0204bce8(u32 a);
+u32 func_02049b38(u32 a, s32 b, O *o)
+{
+    u8 B[0x10];
+    A x;
+    u32 h;
+    u32 r;
+    u32 k, w, t, s;
+    if (a == 0x9098 || a == 0x90ce || a == 0x90e7) {
+        do { o->f(1); } while (func_0204bb00((u16)func_02091a8c(), 0) == 0);
+        k = 1;
+    } else {
+        k = 0;
+    }
+    w = func_02085774((u16)a);
+    func_02084e74((u16)a, B);
+    func_02009594(&x, 0, 0x24);
+    x.b3 = 1;
+    x.f10 = 0x7fff;
+    x.f1c = 1;
+    x.f0 = 1;
+    x.f8 = 1;
+    x.f12 = 0x40;
+    x.b0 = (b >= 0);
+    x.f18 = 0;
+    x.f4 = 0;
+    x.fc = 0;
+    h = func_02054da8(&x, B);
+    func_0205370c(h);
+    do { o->f(1); } while (func_0205355c(h) != 3);
+    func_0203b700(b);
+    r = 1;
+    for (;;) {
+        o->f(1);
+        s = func_0205355c(h);
+        if (w == 0) {
+            t = func_0201ead8();
+            if (func_020ca450() & 2) t = 1;
+        } else {
+            t = 0;
+        }
+        if ((t & 3) != 0 || s == 9 || s == 7) break;
+    }
+    if (s == 7) {
+        r = func_02053a58(h);
+    } else if (s == 9) {
+        r = 0xfe;
+    } else {
+        r = 0xff;
+        func_0205373c(h);
+    }
+    do { o->f(1); } while (func_0205355c(h) != 5);
+    o->f(1);
+    func_0205361c(&h);
+    o->f(1);
+    if (k != 0) func_0204bce8(0);
+    return r;
+}

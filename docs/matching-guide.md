@@ -540,3 +540,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - A `for` loop entered with `b cond` that uses `continue`:
   `goto cond; body: ...; next: i++; cond: if (...) goto body;` with
   `goto next` for continue.
+- Pragma sweep: try `opt_common_subs off` + `opt_lifetimes off` together
+  (with `opt_strength_reduction off` and goto-cond loops). Stack-arg copies
+  declared as separate locals in reverse slot order fixed another.

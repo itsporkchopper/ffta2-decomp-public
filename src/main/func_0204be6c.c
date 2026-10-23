@@ -1,0 +1,24 @@
+#include "types.h"
+
+typedef struct N { u8 pad0[4]; struct N *next; } N;
+typedef struct { N *head; N *head2; u8 c8; u8 c9; } L;
+extern L data_021299d0;
+extern u8 data_021299d4[];
+extern void func_02085914(N *n, void *l);
+
+void func_0204be6c(void)
+{
+    N *n;
+    u8 *q = data_021299d4;
+    L *l = &data_021299d0;
+    N *nx;
+    n = l->head2;
+    goto cond;
+body:
+    nx = n->next;
+    func_02085914(n, q);
+    l->c9--;
+    n = nx;
+cond:
+    if (n != 0) goto body;
+}

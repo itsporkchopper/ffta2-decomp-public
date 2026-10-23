@@ -1,0 +1,70 @@
+#include "types.h"
+
+extern s32 func_0204aa60(u8 *p);
+extern u8 *func_02086094(s32 n);
+extern s32 func_0204a954(s32 c);
+extern s32 func_0204a968(s32 c, s32 k);
+extern u8 *func_0204a9a0(u8 *p);
+extern u8 *func_020fa2ac(u8 *p, s32 v);
+extern u32 func_0204ab30(void);
+extern s32 func_020845c8(void);
+extern void func_020845e8(s32 c, u8 *dst, s32 n, s32 h);
+extern void func_02009594(void *p, s32 v, s32 n);
+extern void func_02083460(s32 v);
+extern void func_020835a4(s32 a, void *b, void *c, s32 d);
+extern void func_0208610c(void *p);
+extern void func_020a1670(void *a, void *b, s32 n, s32 f);
+
+u8 *func_0204d4f8(void *x, u8 *p, s32 unused, s32 flag)
+{
+    s32 n = func_0204aa60(p);
+    s32 size = n << 6;
+    u8 *buf = func_02086094(5);
+    u8 *dst = buf;
+    s32 k = 0;
+    s32 i = 0;
+    u8 *t;
+    u32 cnt;
+    s32 h;
+    u32 j;
+    s32 c;
+    goto cond;
+body:
+    c = p[i];
+    if (func_0204a954(c) != 0) {
+        if (func_0204a968(c, 10) != 0) {
+            t = func_020fa2ac(func_0204a9a0(p + i), 0);
+            cnt = func_0204ab30();
+            h = func_020845c8();
+            j = 0;
+            goto jc;
+        jb:
+            func_020845e8(t[j], dst, 0x40, h);
+            dst += 0x40;
+            k++;
+            j++;
+        jc:
+            if (j < cnt) goto jb;
+        } else if (func_0204a968(c, 11) != 0) {
+            func_02009594(dst, 0, 0x40);
+            k++;
+        }
+        i++;
+    } else {
+        func_020845e8(c, dst, 0x40, func_020845c8());
+        k++;
+        dst += 0x40;
+    }
+    i++;
+cond:
+    if (k < n) goto body;
+    if (flag != 0) {
+        func_02083460(1);
+        func_020835a4(0, x, buf, size);
+        func_02083460(0);
+        func_0208610c(buf);
+    } else {
+        func_020a1670(buf, x, size, 1);
+    }
+    return buf;
+}

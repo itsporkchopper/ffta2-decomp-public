@@ -14,6 +14,7 @@ s32 func_02045088(u8 *out, s32 a, s32 x, s32 y, s8 ax, s8 ay, s32 thr) {
     u32 i;
     s32 n;
     s8 *tab;
+    s32 dx, dy;
     if (func_02090384(cell, x, y) == 0) return 0;
     ang = func_020428e0(func_020b5424(a, 0x45), cell);
     tab = data_0211c118[func_020475bc((s8)(ax - x), (s8)(ay - y))];
@@ -22,7 +23,9 @@ s32 func_02045088(u8 *out, s32 a, s32 x, s32 y, s8 ax, s8 ay, s32 thr) {
     i = 0;
     goto cond;
 body:
-    if (func_02044cd4(out == 0 ? 0 : out + n * 2, x + tab[i * 2], y + tab[i * 2 + 1], sz[1], sz[0], thr, ang) != 0) n++;
+    dy = tab[i * 2 + 1];
+    dx = tab[i * 2];
+    if (func_02044cd4(out == 0 ? 0 : out + n * 2, x + dx, y + dy, sz[1], sz[0], thr, ang) != 0) n++;
     i++;
 cond:
     if (i < 4) goto body;
