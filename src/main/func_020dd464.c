@@ -44,15 +44,15 @@ extern void func_020dd2a0(E *e);
 extern u32 func_020b27f8(void *o, s32 v);
 
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 u32 func_020dd464(S2 *o, Msg *m)
 {
-    E *e;
-    u32 z;
-    s32 i;
-    S *s;
 
     switch (m->f0) {
     case 1:
+    {
+        s32 i;
+        u32 z;
         data_02131644.f24 = (S *)o;
         z = i = 0;
         goto c1;
@@ -66,7 +66,11 @@ u32 func_020dd464(S2 *o, Msg *m)
         func_020b278c(o, 0, 0, 0x100, 0xc0);
         func_020b25c8(o);
         break;
+    }
     case 8:
+    {
+        s32 i;
+        E *e;
         i = 0;
         goto c2;
     b2:
@@ -83,7 +87,12 @@ u32 func_020dd464(S2 *o, Msg *m)
     c2:
         if (i < 2) goto b2;
         break;
+    }
     case 2:
+    {
+        s32 i;
+        E *e;
+        u32 z;
         i = z = 0;
         goto c3;
     b3:
@@ -97,6 +106,7 @@ u32 func_020dd464(S2 *o, Msg *m)
         if (i < 2) goto b3;
         data_02131644.f24 = 0;
         break;
+    }
     default:
         return func_020b27f8(o, 0);
     }

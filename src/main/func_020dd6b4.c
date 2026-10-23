@@ -19,6 +19,7 @@ extern void *func_020b1888(void *p, s32 v);
 extern void func_020b039c(void *p);
 extern void func_020dd620(void *o);
 
+#pragma opt_propagation off
 void func_020dd6b4(O *o)
 {
     T *t;

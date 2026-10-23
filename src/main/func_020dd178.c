@@ -25,6 +25,7 @@ extern u32 func_020a48b0(u32 id);
 extern u32 func_020a48ec(u32 a, s32 b);
 
 #pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 #pragma opt_lifetimes off
 u32 func_020dd178(u32 id, u32 *out)
 {

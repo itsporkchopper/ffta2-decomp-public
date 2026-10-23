@@ -64,15 +64,21 @@ static inline BOOL fl(s32 h, u32 m)
     return (func_020b4e18(h, 8) & m) != 0;
 }
 
+#pragma opt_lifetimes off
+static inline void set458(P *p, O *o)
+{
+    func_020b0458(p, o->a0 != 0 ? 0xd : 0);
+}
+
+#pragma opt_lifetimes off
 void func_020dd6f8(O *o)
 {
+    P *p;
+    u32 r5;
+    s32 i;
+    s32 n;
     T *t;
     s32 v;
-    s32 i;
-    P *p;
-    u32 n;
-    u32 r5;
-    u32 r6;
     u16 *w;
 
     if (o->f80 == 0) {
@@ -101,11 +107,11 @@ void func_020dd6f8(O *o)
     i = 0;
     goto c1;
 b1:
-        func_020b0b7c(func_020b1888(o->f24, t->h8[i]), v);
+    func_020b0b7c(func_020b1888(o->f24, t->h8[i]), v);
     i++;
 c1:
     if (i < 2) goto b1;
-    func_020b0458(func_020b1888(o->f24, t->h30), o->a0 != 0 ? 0xd : 0);
+    set458(func_020b1888(o->f24, t->h30), o);
     if (o->a0 != 0) {
         v = 1;
     } else {
@@ -114,7 +120,7 @@ c1:
     i = 0;
     goto c2;
 b2:
-        func_020b0b7c(func_020b1888(o->f24, ((u16 *)t)[7 + i]), v);
+    func_020b0b7c(func_020b1888(o->f24, ((u16 *)t)[7 + i]), v);
     i++;
 c2:
     if (i < 2) goto b2;
@@ -124,16 +130,16 @@ c2:
     i = 0;
     goto c3;
 b3:
-        p = func_020b1888(o->f24, t->h12[i]);
-        func_020b0b7c(p, v);
-        if ((s32)n > 0x3e7) {
-            func_020b0b90(p, 10);
-            p->f8_22 = 1;
-        i++;
+    r5 = (u32)func_020b1888(o->f24, t->h12[i]);
+    func_020b0b7c((P *)r5, v);
+    if (n > 0x3e7) {
+        func_020b0b90((P *)r5, 10);
+        ((P *)r5)->f8_22 = 1;
+    }
+    i++;
 c3:
     if (i < 3) goto b3;
-    }
-    if ((s32)n <= 0x3e7) {
+    if (n <= 0x3e7) {
         p = func_020b1888(o->f24, t->h12[0]);
         func_020b0c0c(p, 0, 3, 0, n);
     }
@@ -142,23 +148,23 @@ c3:
     i = 0;
     goto c4;
 b4:
-        p = func_020b1888(o->f24, t->h1a[i]);
-        func_020b0b7c(p, v);
-        if ((s32)n > 0x3e7) {
-            func_020b0b90(p, 0x16);
-            p->f8_22 = 1;
-        i++;
+    r5 = (u32)func_020b1888(o->f24, t->h1a[i]);
+    func_020b0b7c((P *)r5, v);
+    if (n > 0x3e7) {
+        func_020b0b90((P *)r5, 0x16);
+        ((P *)r5)->f8_22 = 1;
+    }
+    i++;
 c4:
     if (i < 3) goto b4;
-    }
-    if ((s32)n <= 0x3e7) {
+    if (n <= 0x3e7) {
         p = func_020b1888(o->f24, t->h1a[0]);
         func_020b0c0c(p, 0xc, 3, 0, n);
     }
     i = 0;
     goto c5;
 b5:
-        func_020b0b7c(func_020b1888(o->f24, t->h20[i]), v);
+    func_020b0b7c(func_020b1888(o->f24, t->h20[i]), v);
     i++;
 c5:
     if (i < 3) goto b5;
@@ -168,7 +174,7 @@ c5:
     i = 0;
     goto c6;
 b6:
-        func_020b0b7c(func_020b1888(o->f24, t->h28[i]), v);
+    func_020b0b7c(func_020b1888(o->f24, t->h28[i]), v);
     i++;
 c6:
     if (i < 3) goto b6;
@@ -204,14 +210,21 @@ c6:
     }
     p = func_020b1888(o->f24, t->hc);
     w = func_020a38e8(p->f14, p->b1a);
-    r6 = (o->h96 * r5) / 100;
-    if (r6 == 0) {
-        if (r5 != 0) {
-            r6 = 1;
+    {
+        u32 a = o->h96;
+        u16 k;
+        u32 b;
+        i = (a * r5) / 100;
+        if (i == 0) {
+            if (r5 != 0) {
+                i = 1;
+            }
         }
+        b = a - i;
+        k = i;
+        *(u16 *)((u8 *)p + 0xe) = o->h90 + b;
+        *(u16 *)((u8 *)p + 0x12) = k;
+        w[1] = o->h94 + b;
+        w[3] = k;
     }
-    *(u16 *)((u8 *)p + 0xe) = o->h90 + (o->h96 - r6);
-    *(u16 *)((u8 *)p + 0x12) = r6;
-    w[1] = o->h94 + (o->h96 - r6);
-    w[3] = r6;
 }

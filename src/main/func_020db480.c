@@ -33,12 +33,11 @@ extern void func_020b25c8(O *);
 extern void func_020daa9c(void);
 extern void func_020daa80(void);
 
-#define PP ((P *)e)
-
 void func_020db480(O *o)
 {
     Ar *a = &o->ar;
     E *e;
+    P *p;
     func_02009594(a, 0, 0x20);
     a->f0 = data_0211dee8.f18;
     a->f4 = data_0211dee8.f1c;
@@ -60,23 +59,23 @@ void func_020db480(O *o)
     func_02009594(&o->p, 0, 0x34);
     o->p.o28 = o;
     o->p.h24 = o->fb8 + 0xa410;
-    e = (E *)&o->p;
-    func_02009594(e, 0, 0x24);
-    PP->f0 = 1;
-    PP->f4 = 0;
-    PP->f8 = 0;
-    PP->fc = 0;
-    PP->f18 = 0;
-    PP->f1c = 1;
-    PP->f20 |= 8;
-    PP->h10 = 0x7fff;
-    PP->h12 = 0x7fff;
-    PP->f4 = 0;
-    PP->f8 = 1;
-    PP->f0 = 2;
-    PP->b14 = 0xc8;
-    PP->b15 = 0x38;
-    PP->h12 = 0x6e;
+    func_02009594(&o->p, 0, 0x24);
+    p = &o->p;
+    p->f0 = 1;
+    p->f4 = 0;
+    p->f8 = 0;
+    p->fc = 0;
+    p->f18 = 0;
+    p->f1c = 1;
+    p->f20 |= 8;
+    p->h10 = 0x7fff;
+    p->h12 = 0x7fff;
+    p->f4 = 0;
+    p->f8 = 1;
+    p->f0 = 2;
+    p->b14 = 0xc8;
+    p->b15 = 0x38;
+    p->h12 = 0x6e;
     o->e2.b0 = 1;
     e = &o->e2;
     e->f4 = func_020daa80;

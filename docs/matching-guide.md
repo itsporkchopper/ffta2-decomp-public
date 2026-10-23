@@ -846,3 +846,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `n >= 0 ? n : -n` gives movpl before rsbmi; `n < 0 ? -n : n` gives the
   reverse. A fall-through `case 8: x |= 1; case 7:` fixes duplicated
   switch bodies.
+- `v == 0 || v == 5 || v == 6` emitted as cmp/cmpne/cmpne needs nested ifs:
+  `if (s != 0) { if (s != 5) { if (s != 6) goto go; } } return; go:;`
+  (`||` and switch both merge 5..6 into a range test).

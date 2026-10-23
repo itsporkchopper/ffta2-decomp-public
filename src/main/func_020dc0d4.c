@@ -55,6 +55,7 @@ extern void func_020daf58(void *o, void *p);
 extern u32 func_020daa00(u16 a, s32 b);
 extern void func_02009594(void *p, s32 v, s32 n);
 
+#pragma opt_propagation off
 u32 func_020dc0d4(O *o, Msg *m)
 {
     switch (m->f0) {
@@ -63,7 +64,7 @@ u32 func_020dc0d4(O *o, Msg *m)
         o->h7e = o->b7c * 5;
         o->f80 = func_020e501c(data_0211b034, 2, o);
         func_020b278c(o, 0, 0, 0x100, 0xc0);
-        { s32 k = -1; data_02131644.f10 = o; data_0211dee8.f4 = k; }
+        { s32 k = -1; G1 *g = &data_02131644; G2 *h = &data_0211dee8; g->f10 = o; h->f4 = k; }
         break;
     case 7: {
         struct { u8 n; Pr x[3]; Pr y[3]; } s;

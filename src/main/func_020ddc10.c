@@ -109,15 +109,6 @@ extern void func_020b0b7c(void *p, s32 v);
 extern s32 func_020b27f8(Obj *o, s32 a);
 extern void func_020dd5b8();
 
-static inline s32 chk(Obj *o)
-{
-    s32 r = 0;
-    if (o->f98_5 == 0) {
-        if (func_020bc2f8(o->f80) != 0) r = 1;
-    }
-    return r;
-}
-
 s32 func_020ddc10(Obj *o, s32 *msg)
 {
     Ent *ent;
@@ -129,6 +120,10 @@ s32 func_020ddc10(Obj *o, s32 *msg)
     s32 loc;
     s32 b;
     s32 b2;
+    s32 BB;
+    s32 rr;
+    s32 fl;
+    void *BBp;
     s16 k;
     s32 off;
     s32 h0;
@@ -227,7 +222,12 @@ s32 func_020ddc10(Obj *o, s32 *msg)
                 }
             }
             if (o->f80 != 0) {
-                if (chk(o) != 0) {
+                BB = 0;
+                if (o->f98_5 == 0) {
+                    rr = func_020bc2f8(o->f80);
+                    if (rr != 0) BB = 1;
+                }
+                if (BB != 0) {
                     o->f8c = o->f8c + 1;
                     if (o->f8c == 0x40) o->f8c = 0;
                 }
@@ -239,7 +239,12 @@ s32 func_020ddc10(Obj *o, s32 *msg)
             ent = (Ent *)((u8 *)data_0211af78 + o->f85 * 0x32);
             p2 = func_020b1888(o->f24, ent->hc);
             func_020a38e8(p2->f14, p2->f1a);
-            if (chk(o) != 0) {
+            BB = 0;
+            if (o->f98_5 == 0) {
+                rr = func_020bc2f8(o->f80);
+                if (rr != 0) BB = 1;
+            }
+            if (BB != 0) {
                 func_020b0b7c(p2, data_0211b118[(u32)o->f8c >> 3]);
             } else {
                 func_020b0b7c(p2, 1);

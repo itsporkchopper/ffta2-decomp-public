@@ -8,7 +8,7 @@ extern void func_020e52fc(O *);
 extern void func_02009650(s32, void *, s32);
 extern s32 func_020e501c(const char *, s32, O *);
 extern void func_020db1ac(O *);
-extern s32 func_020e55f8(void);
+extern s32 func_020e55f8(O *);
 extern void func_020e50b8(s32);
 extern s32 func_020e50ec(s32);
 extern void func_020b26d8(O *);
@@ -39,7 +39,7 @@ s32 func_020db338(O *self, Msg *m)
         break;
     case 8:
         if (self->st == 1) {
-            if (func_020e55f8() != 0) {
+            if (func_020e55f8(self) != 0) {
                 if (self->fb0 != 0) {
                     self->fb0 = func_020e50ec(self->fb0);
                 }

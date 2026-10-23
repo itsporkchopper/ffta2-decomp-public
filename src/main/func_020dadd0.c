@@ -6,10 +6,10 @@ typedef struct { u8 pad[0x7c]; s32 f7c; u8 pad2[0x10]; s32 f90; } O;
 extern struct { s32 f0; O *f4; } data_02131644;
 extern void func_020e52fc(O *);
 extern void func_020daac8(O *, s32);
-extern void func_020e55f8(void);
+extern void func_020e55f8(O *);
 extern s32 func_020b2800(s32, Cfg *);
 extern void func_020e605c(s32, s32);
-extern s32 func_020e5c78(void);
+extern s32 func_020e5c78(O *);
 extern void func_020e5cb8(O *);
 extern s32 func_020b27f8(O *, s32);
 
@@ -28,7 +28,7 @@ s32 func_020dadd0(O *self, Msg *m)
         func_020daac8(self, m->f8);
         break;
     case 8:
-        func_020e55f8();
+        func_020e55f8(self);
         break;
     case 0xe:
         ca.f0 = 0xe;
@@ -46,7 +46,7 @@ s32 func_020dadd0(O *self, Msg *m)
         break;
     case 0x10:
     case 0x11:
-        if (func_020e5c78() == 4) {
+        if (func_020e5c78(self) == 4) {
             if (((volatile Msg *)m)->f0 == 0x10) {
                 cc.f0 = 0x10;
             } else {
