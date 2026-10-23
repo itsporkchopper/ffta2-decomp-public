@@ -1,0 +1,13 @@
+#include "types.h"
+typedef struct { void *f0; } O;
+extern const char data_0211e328[];
+extern u32 func_020b4e18(u32, u32);
+extern void func_0203a94c(void *, const char *, u32, u32, u32);
+extern s32 func_0203a9c4(void *, u32, u32);
+static inline BOOL c8(u32 id, u32 m) { return (func_020b4e18(id, 8) & m) != 0; }
+s32 func_020ec144(O *o, u32 id, u32 b, u32 c)
+{
+    if (c8(id, 1)) return 0;
+    func_0203a94c(o->f0, data_0211e328, id, b, c);
+    return func_0203a9c4(o->f0, 5, 1);
+}

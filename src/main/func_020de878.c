@@ -15,29 +15,36 @@ typedef struct Obj {
     u32 f88_18 : 1;
 } Obj;
 
-static inline void setc(Child *c, u32 v)
+static inline void setb(Child *c, u32 v)
 {
     c->f8_27 = v;
-}
-
-static inline void seto(Obj *o, u32 v)
-{
-    o->f88_18 = v;
 }
 
 void func_020de878(Obj *o, s32 flag)
 {
     u32 i;
+    u32 z;
+    u32 one;
+    u32 t;
 
-    seto(o, flag == 0);
+    t = (flag == 0);
+    o->f88_18 = t;
     i = 0;
+    z = i;
+    one = 1;
     if (flag != 0) {
-        for (; i < o->f2c; i++) {
-            setc(o->f28[i], 0);
-        }
+        goto c0;
+    b0:
+        setb(o->f28[i], z);
+        i++;
+    c0:
+        if (i < o->f2c) goto b0;
     } else {
-        for (; i < o->f2c; i++) {
-            setc(o->f28[i], 1);
-        }
+        goto c1;
+    b1:
+        setb(o->f28[i], one);
+        i++;
+    c1:
+        if (i < o->f2c) goto b1;
     }
 }

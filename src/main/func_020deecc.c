@@ -32,7 +32,7 @@ s32 func_020deecc(Obj *o)
             return 3;
         }
         if ((r5 & 0xc) != 0) {
-            if (r != 0) o->f88_a = 1;
+            if (o->f88_20 != 0) o->f88_a = 1;
             return 4;
         }
         return 1;

@@ -1,0 +1,18 @@
+#include "types.h"
+typedef struct { u32 f0; s32 f4; u32 f8; } O;
+typedef struct { u8 pad[8]; O *f8; } Task;
+typedef struct { u8 pad[0x2d0]; O *f2d0; } R;
+extern u32 func_020427d8(u32);
+extern u32 func_020ebdbc(s32, void *, Task *);
+extern R *func_020ebe60(u32, void *);
+void func_020ebeac(Task *self)
+{
+    O *o = self->f8;
+    u32 r = func_020ebdbc((s16)o->f4, func_020427d8, self);
+    if (r != 0) {
+        R *n = func_020ebe60(r, func_020427d8);
+        o->f0 = (u32)n;
+        n->f2d0 = o;
+    }
+    o->f8 = 0;
+}

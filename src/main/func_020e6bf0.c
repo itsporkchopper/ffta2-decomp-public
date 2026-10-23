@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 typedef struct {
     u32 w[3];
@@ -14,8 +15,10 @@ extern s32 func_020e6e58(s32 id, void *w);
 extern s32 func_02019d3c(s32 a, s32 b);
 void func_020e6bf0(void *a, S *p, s32 flag)
 {
-    s32 i;
     s32 ok;
+    s32 bi;
+    s32 i;
+    s32 wi;
     s32 v;
     p->w[0] = 0;
     p->w[1] = 0;
@@ -26,8 +29,8 @@ void func_020e6bf0(void *a, S *p, s32 flag)
     goto c1;
 b1:
     if (func_020b5980(a, i) != 0) {
-        s32 wi = i >> 5;
-        s32 bi = i & 0x1f;
+        wi = i >> 5;
+        bi = i & 0x1f;
         if (flag != 0) {
             if (func_020e6e58(i, a) == -1) {
                 goto n1;
@@ -65,9 +68,9 @@ out:
     }
     v = func_02019d3c(0xb4, p->b14);
     p->b17 = v;
-    if ((u8)v < 0x2d) {
+    if (p->b17 < 0x2d) {
         p->b17 = 0x2d;
-    } else if ((u8)v > 0x5a) {
+    } else if (p->b17 > 0x5a) {
         p->b17 = 0x5a;
     }
     p->b18 = p->b17 >> 2;

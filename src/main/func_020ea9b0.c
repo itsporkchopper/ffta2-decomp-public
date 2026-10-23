@@ -1,0 +1,35 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad[0xc];
+    u8 *f0c;
+} G;
+
+extern G data_021319bc;
+extern void func_02102a88(s32 a, u8 *b, s16 c, s32 d, s32 e, s32 f, s32 g, s32 h);
+
+void func_020ea9b0(u32 a, s32 b, s32 c, s32 d, u8 e, s32 f, s32 g)
+{
+    u8 i;
+    u8 j;
+    u32 p;
+    s32 q = -1;
+
+    i = 0;
+    goto ocond;
+obody:
+    p = 10;
+    j = 0;
+    goto icond;
+ibody:
+    p = p * 10;
+    j++;
+icond:
+    if (j < i) goto ibody;
+    if (a >= p / 10 || f != 0 || (i == 0 && a == 0)) {
+        func_02102a88(q, data_021319bc.f0c + ((a % p) * 10 / p + 0x10) * 8, (s16)(b - d * i), c, 0, 0, g, 0);
+    }
+    i++;
+ocond:
+    if (i < e) goto obody;
+}

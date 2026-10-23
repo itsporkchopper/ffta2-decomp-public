@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 
 typedef struct V4 { s32 a, b, c, d; } V4;
 typedef struct Gl { u8 pad[0x228]; u32 lo : 5; u32 b5 : 1; u32 b6 : 1; } Gl;
@@ -25,22 +26,28 @@ extern void func_02083834(V4 v, s16 a, s16 b, s16 c, s16 d);
 void func_020e81bc(O *o)
 {
     V4 v;
-    s32 m[4];
-    s16 px;
-    s16 py;
-    s16 r5, r6, r7, r8;
-    K *k;
-    s32 a, b, cs, sn;
-    s32 idx;
     T *t;
+    s32 m[4];
+    s32 cs;
+    s32 b;
+    s16 px;
+    s16 r5;
+    s32 a;
+    s16 r6;
+    s16 py;
+    K *k;
+    s32 sn;
+    s16 r7;
+    s16 r8;
+    s32 idx;
 
-    r6 = r5 = 0;
     if (o->f0 == 0 || (k = o->k)->f150 == 0) return;
     func_02004b68(0x4000050, 8, 1, o->f20c, o->f210);
     a = o->f1f8 * 100;
     b = -o->f1fc * 100;
     r7 = -(s16)(a / 4096);
     r8 = -(s16)(b / 4096);
+    r6 = r5 = 0;
     if (func_0208f048() != 0 && func_020f97d8() == 0) {
         func_0208fac0(&px, &py);
         r7 = r7 + px;
@@ -59,12 +66,12 @@ void func_020e81bc(O *o)
         u32 h = t->h;
         r7 = r7 + (w >> 1);
         r8 = r8 + (h >> 1);
-        r5 = (s32)(w << 15) >> 16;
-        r6 = (s32)(h << 15) >> 16;
+        r5 = w >> 1;
+        r6 = h >> 1;
     }
     idx = ((u16)o->f0f8) >> 4;
-    cs = data_02114774[idx * 2 + 1];
     sn = data_02114774[idx * 2];
+    cs = data_02114774[idx * 2 + 1];
     v.a = func_02002b60(cs, o->f100);
     v.b = func_02002b60(sn, o->f100);
     v.c = func_02002b60(-sn, o->f104);

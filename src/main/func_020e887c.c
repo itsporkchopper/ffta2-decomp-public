@@ -1,0 +1,31 @@
+#include "types.h"
+
+#pragma opt_strength_reduction off
+extern void func_020cad6c(s32 a, s32 b);
+extern s32 func_020cae38(void);
+extern void func_0201e21c(s32 a);
+extern u8 *func_020cb688(s32 a);
+extern void func_020e8948(s32 i, u32 v);
+extern void func_020cae98(s32 a);
+
+void func_020e887c(void)
+{
+    u8 *e;
+    s32 i;
+    s32 one;
+    func_020cad6c(0x1b, 0x1b - 0x1c);
+    one = 1;
+    for (;;) {
+        if (func_020cae38() != 0) break;
+        func_0201e21c(one);
+    }
+    e = func_020cb688(0);
+    i = 0;
+    goto cond;
+body:
+    func_020e8948(i, e[i * 0x1c + 6]);
+    i++;
+cond:
+    if (i < 0x15) goto body;
+    func_020cae98(0x1b);
+}
