@@ -1,0 +1,266 @@
+#include "types.h"
+typedef struct { u8 p0[0xb]; u8 b0b; u8 b0c; u8 b0d; u8 b0e; u8 p1[0x11]; u32 f0:1; u32 f1:1; u32 f2:30; } S;
+typedef struct { u8 p0[5]; u8 b5; } S2;
+extern S *func_020cb068(s32 b);
+extern S2 *func_020cb3bc(s32 a);
+extern s32 func_02045cc4(s32 b);
+extern s32 func_020456c8(s32 b);
+extern s32 func_02045cfc(s32 b, s32 *p);
+extern s32 func_020444c0(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+extern s32 func_02044c4c(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d);
+extern s32 func_02044b74(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+extern s32 func_020449c0(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
+extern s32 func_02044da4(u8 *out, s32 ptr, s32 a, s32 b, s32 c);
+extern s32 func_02044f84(u8 *out, s32 ptr, s32 a, s32 b, s32 c);
+extern s32 func_02045178(u8 *out, s32 ptr, s32 a, s32 b, s32 c);
+extern s32 func_02045088(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e);
+extern s32 func_02048bb4(s32 a);
+extern s32 func_02045c74(s32 ptr, s32 b, s32 a);
+extern s32 func_020448fc(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d);
+extern s32 func_02044748(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+extern s32 func_0204540c(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d);
+extern void func_02090140(u8 *a, u8 *b);
+extern s32 func_020b5424(s32 a, s32 b);
+extern s32 func_020b4e18(s32 a, s32 b);
+extern void func_02047564(s32 d, s8 *x, s8 *y);
+extern s32 func_02045218(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
+extern s32 func_020bb9e0(s32 a, s32 b, s32 *c, s32 d);
+extern s32 func_02065ec4(s32 a);
+extern s32 func_020d0bf8(s32 a);
+extern s32 func_020967dc(s32 a);
+extern s32 func_0209698c(s32 a, u8 *b, u8 *c);
+extern s32 func_02011d18(s32 a);
+extern s32 _s32_div_f(s32 a, s32 b);
+extern u8 data_02119bd4[];
+extern u8 data_02119bd6[];
+extern u8 data_02119bd7[];
+extern u8 data_02119bd8[];
+extern u8 data_02119bd9[];
+#pragma opt_strength_reduction off
+s32 func_02045f50(u8 *out, s32 ptr, s32 pA, s32 pB, u32 flags, s32 a5, s32 a6, s32 a7, s32 a8)
+{
+    u8 v39, v38, v37, v36, v35, v34, v33, v32, v31, v30;
+    s32 arr[12];
+    s32 loc;
+    u32 m;
+    s32 sw, fl, n, cnt, i, j, dx, dy, t, v;
+    S *s;
+    S2 *s2;
+    u8 *pp;
+    m = flags & 0xf;
+    if (m > 1) return 0;
+    s = func_020cb068(pB);
+    fl = s->f1;
+    sw = s->b0b;
+    if (flags & 0x20) fl = 1;
+    if (func_02045cc4(pB) != 0) {
+        pA = 0;
+        sw = 7;
+    }
+    switch (sw) {
+    case 8:
+        a7 = (s8)a5;
+        a8 = (s8)a6;
+        m = 1;
+    case 0:
+        if (m == 0) {
+            t = s->b0c;
+            if (t == 0) t = 1;
+            return func_020444c0(out, ptr, t, 0xff0, a5, a6, fl, func_020456c8(pB));
+        } else {
+            a6 = func_02045cfc(pB, &loc);
+            return func_020444c0(out, 0, loc, s->b0e << 4, (u8)a7, (u8)a8, a6, func_020456c8(pB));
+        }
+    case 1:
+        if (m == 0) {
+            return func_02044c4c(out, ptr, a5, a6, 0xff, s->b0e << 4);
+        }
+        dy = a8 - a6;
+        dx = a7 - a5;
+        if (dx != 0 && dy != 0) return 0;
+        if (dx == 0 && dy == 0) return 0;
+        if (dx != 0) dx = _s32_div_f(dx, func_02011d18(dx));
+        if (dy != 0) dy = _s32_div_f(dy, func_02011d18(dy));
+        return func_02044b74(out, ptr, a5, a6, (s8)dx, (s8)dy, 0xff, s->b0e << 4);
+    case 2:
+        if (m == 0) {
+            return func_02044c4c(out, ptr, a5, a6, 0xff, s->b0e << 4);
+        }
+        dx = a7 - a5;
+        dy = a8 - a6;
+        if (dx != 0) dx = _s32_div_f(dx, func_02011d18(dx));
+        if (dy != 0) dy = _s32_div_f(dy, func_02011d18(dy));
+        return func_020449c0(out, ptr, (s8)a5, (s8)a6, (s8)dx, (s8)dy, s->b0c, s->b0e << 4, -1, a5, a6);
+    case 4:
+    case 13:
+    case 14:
+        return func_02044da4(out, ptr, a5, a6, s->b0e << 4);
+    case 5:
+        if (m == 0) {
+            return func_020444c0(out, ptr, 0xc8, 0xff0, a5, a6, 1, 0);
+        }
+        return func_02044f84(out, ptr, a5, a6, fl);
+    case 6:
+        if (m == 0) {
+            return func_02045178(out, ptr, a5, a6, s->b0e << 4);
+        }
+        return func_02045088(out, ptr, a5, a6, a7, a8, s->b0e << 4);
+    case 7:
+        s2 = func_020cb3bc(pA);
+        if (m == 0) {
+            if (func_02048bb4(pA) != 0) {
+                if (fl != 0 || func_02045c74(ptr, pB, pA) != 0) v = 1;
+                else v = 0;
+                return func_020444c0(out, ptr, s2->b5, 0xff0, a5, a6, v, 0);
+            }
+            t = (flags & 0x10) ? 1 : 0;
+            return func_020448fc(out, ptr, a5, a6, s2->b5, t);
+        }
+        if (func_02048bb4(pA) != 0) {
+            if (func_02045c74(ptr, pB, pA) != 0) {
+                return func_020444c0(out, 0, 1, 0x30, (u8)a7, (u8)a8, 1, 0);
+            }
+            return func_020444c0(out, 0, 0, 0xff0, (u8)a7, (u8)a8, 1, 0);
+        }
+        ptr = func_020b5424(ptr, 0x45);
+        dx = a7 - a5;
+        dy = a8 - a6;
+        if (dx != 0) dx = _s32_div_f(dx, func_02011d18(dx));
+        if (dy != 0) dy = _s32_div_f(dy, func_02011d18(dy));
+        m = (flags & 0x10) ? 1 : 0;
+        return func_02044748(out, ptr, a5, a6, (s8)dx, (s8)dy, s2->b5, m);
+    case 9:
+        if (m == 0) {
+            return func_0204540c(out, ptr, a5, a6, 0xff, s->b0e << 4);
+        }
+        func_02090140(&v39, &v38);
+        v = func_020b5424(ptr, 0x30) & 0xff;
+        if (v == 1) v = 0;
+        else if (v == 3) v = 2;
+        func_02047564(v, (s8 *)&v37, (s8 *)&v36);
+        return func_02045218(out, ptr, (s8)a5, (s8)a6, (s8)(a5 + (s8)v37), (s8)(a6 + (s8)v36), 0xff, s->b0e << 4, v39, v38);
+    case 11:
+        cnt = 0;
+        i = 0;
+        goto c11;
+    b11:
+        if (func_020d0bf8(*(u16 *)(data_02119bd4 + i * 16)) != 0) {
+            j = 0;
+            goto d11;
+        e11:
+            t = data_02119bd8[i * 16 + j * 2];
+            if (t == 0xff) goto n11;
+            if (out != 0) {
+                out[cnt * 2] = t;
+                out[cnt * 2 + 1] = data_02119bd9[i * 16 + j * 2];
+            }
+            cnt++;
+            j++;
+        d11:
+            if ((u32)j < 6) goto e11;
+        }
+    n11:
+        i++;
+    c11:
+        if ((u32)i < 7) goto b11;
+        return cnt;
+    case 12:
+        n = func_020bb9e0(5, 0, arr, 12);
+        cnt = 0;
+        pp = out;
+        a6 = (s32)arr;
+        i = 0;
+        goto c12;
+    b12:
+        if (func_02065ec4(((s32 *)a6)[i]) != 0) {
+            if (m == 0) {
+                if (out != 0) {
+                    pp[0] = func_020b5424(((s32 *)a6)[i], 0x2e);
+                    pp[1] = func_020b5424(((s32 *)a6)[i], 0x2f);
+                    pp += 2;
+                }
+                cnt++;
+            } else {
+                if (a7 == (func_020b5424(((s32 *)a6)[i], 0x2e) & 0xff)) {
+                    if (a8 == (func_020b5424(((s32 *)a6)[i], 0x2f) & 0xff)) {
+                        if (out != 0) {
+                            pp[0] = a7;
+                            pp[1] = a8;
+                        }
+                        cnt++;
+                        return cnt;
+                    }
+                }
+            }
+        }
+        i++;
+    c12:
+        if (i < n) goto b12;
+        return cnt;
+    case 18:
+        cnt = 0;
+        i = 0;
+        goto c18;
+    b18:
+        if (func_020d0bf8(*(u16 *)(data_02119bd4 + i * 16)) == 0) {
+            if (out != 0) {
+                out[cnt * 2] = data_02119bd6[i * 16];
+                out[cnt * 2 + 1] = data_02119bd7[i * 16];
+            }
+            cnt++;
+        }
+        i++;
+    c18:
+        if ((u32)i < 7) goto b18;
+        return cnt;
+    case 15:
+        return func_020444c0(out, ptr, 4, s->b0e << 4, a5, a6, fl, 0);
+    case 10:
+    case 16:
+    case 17:
+        if (m == 0) {
+            return func_0204540c(out, ptr, a5, a6, s->b0d, s->b0e << 4);
+        }
+        func_02090140(&v35, &v34);
+        t = func_020b5424(ptr, 0x30) & 0xff;
+        if (func_020b4e18(ptr, 6) == 0x85) t = 2;
+        if (t == 1) t = 0;
+        else if (t == 3) t = 2;
+        func_02047564(t, (s8 *)&v33, (s8 *)&v32);
+        return func_02045218(out, ptr, (s8)a5, (s8)a6, (s8)(a5 + (s8)v33), (s8)(a6 + (s8)v32), s->b0d, s->b0e << 4, v35, v34);
+    case 19:
+        if (func_020967dc(0x7f) == 0xff) return 0;
+        cnt = 0;
+        i = 4;
+        goto c19;
+    b19:
+        if (func_0209698c(i, &v31, &v30) != 0) {
+            if (m == 0) {
+                if (out != 0) {
+                    out[cnt * 2] = v31;
+                    out[cnt * 2 + 1] = v30;
+                }
+                cnt++;
+            } else {
+                if (a5 == v31 && a6 == v30) goto n19;
+                if (v31 == a7 && v30 == a8) {
+                    if (out != 0) {
+                        out[cnt * 2] = a7;
+                        out[cnt * 2 + 1] = a8;
+                    }
+                    cnt++;
+                    return cnt;
+                }
+            }
+        }
+    n19:
+        i++;
+    c19:
+        if (i <= 7) goto b19;
+        return cnt;
+    default:
+        return 0;
+    case 3:
+        return 0;
+    }
+}

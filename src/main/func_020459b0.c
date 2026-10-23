@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 typedef struct { u16 v; u8 pad[14]; } E;
 extern u8 data_02119bd6[];
 extern u8 data_02119bd7[];

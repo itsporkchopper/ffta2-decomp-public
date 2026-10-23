@@ -535,3 +535,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   (`f(n >= 0 ? n : -n)`); a `static inline` abs helper broke a match.
 - `sub r1,ip,#1; mul` / `mvn; mul` negations: `s32 m = -1; x = x * m;` in a
   block under `#pragma opt_propagation off` (plain `-x` folds to rsb).
+- Identical branches the ROM keeps (`if (c) {A} else {A}`) survive only as
+  `switch (x) { case K1: case K2: A; break; default: A; }`.
+- A `for` loop entered with `b cond` that uses `continue`:
+  `goto cond; body: ...; next: i++; cond: if (...) goto body;` with
+  `goto next` for continue.

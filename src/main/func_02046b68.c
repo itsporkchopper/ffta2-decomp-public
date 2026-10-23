@@ -4,17 +4,21 @@ extern s32 func_020bb9e0(s32 a, s32 b, s32 *c, s32 d);
 extern s32 func_020b5424(s32 a, s32 b);
 extern s32 func_020b5980(s32 a, s32 b);
 extern s32 func_02062228(s32 a, s32 b);
-extern s32 func_0205d368(s8 *buf, s32 t, s32 a, s32 b);
+extern s32 func_0205d368(u8 *buf, s32 t, s32 a, s32 b);
 extern s32 func_02046a84(s32 a, s32 x, s32 y, s32 bx, s32 by);
 extern s32 func_02046b28(s8 *a, s8 *b);
-extern void func_020110d0(s8 *base, s32 n, s32 size, void *cmp, s32 z);
-s32 func_02046b68(s8 *out, s32 ptr, s32 x, s32 y, u16 mode)
+extern void func_020110d0(u8 *base, s32 n, s32 size, void *cmp, s32 z);
+#pragma opt_strength_reduction off
+s32 func_02046b68(u8 *out, s32 ptr, s32 x, s32 y, u16 mode)
 {
-    s32 arr[3];
-    s8 tmp[2];
-    s8 buf[16];
+    s32 arr[12];
+    u8 buf[18];
+    volatile u8 tmp1, tmp0;
+    u8 *o1;
+    u8 c0, c1, d0, d1;
+    s32 a1, a2;
     s32 n, count, flag, idx, found, r8, t, m, j, i, k;
-    s8 *q;
+    u8 *q;
     n = func_020bb9e0(5, 0, arr, 12);
     flag = count = 0;
     switch (mode) {
@@ -27,58 +31,88 @@ s32 func_02046b68(s8 *out, s32 ptr, s32 x, s32 y, u16 mode)
         flag = 1;
     case 1: case 2: case 3: case 4:
         r8 = func_020b5424(ptr, 0x45);
-        for (idx = 0; idx < n; idx++) {
-            t = arr[idx];
-            if (func_020b5980(t, 2) != 0) continue;
-            if (flag != 0) {
-                if (func_02062228(ptr, t) != 0) continue;
-            } else {
-                if (func_02062228(ptr, t) == 0) continue;
-            }
-            m = func_0205d368(buf, t, func_020b5424(t, 0x2e) & 0xff, func_020b5424(t, 0x2f) & 0xff);
-            found = 0;
-            for (j = 0; j < m; j++) {
-                q = &buf[j * 2];
-                if (func_02046a84(r8, x, y, q[0], q[1]) != 0) {
-                    found = 1;
-                    break;
-                }
-            }
-            if (found != 0) {
-                if (out != 0) {
-                    out[count * 2] = q[0];
-                    out[count * 2 + 1] = q[1];
-                }
-                count++;
-            }
+        idx = 0;
+        goto c1;
+    b1:
+        t = arr[idx];
+        if (func_020b5980(t, 2) != 0) goto n1;
+        if (flag != 0) {
+            if (func_02062228(ptr, t) != 0) goto n1;
+        } else {
+            if (func_02062228(ptr, t) == 0) goto n1;
         }
+        a1 = func_020b5424(t, 0x2e) & 0xff;
+        a2 = func_020b5424(t, 0x2f) & 0xff;
+        found = 0;
+        m = func_0205d368(buf, t, a1, a2);
+        j = 0;
+        goto c2;
+    b2:
+        q = &buf[j * 2];
+        if (func_02046a84(r8, x, y, q[0], q[1]) != 0) {
+            found = 1;
+            goto e2;
+        }
+        j++;
+    c2:
+        if (j < m) goto b2;
+    e2:
+        if (found == 0) goto n1;
+        if (out != 0) {
+            out[count * 2] = q[0];
+            out[count * 2 + 1] = q[1];
+        }
+        count++;
+    n1:
+        idx++;
+    c1:
+        if (idx < n) goto b1;
     }
     if (out != 0 && count != 0) {
-        for (i = 0; i < count; i++) {
-            out[i * 2] -= x;
-            out[i * 2 + 1] -= y;
-        }
+        r8 = 0;
+        o1 = out + 1;
+        goto c3;
+    b3:
+        out[r8 * 2] -= x;
+        o1[r8 * 2] -= y;
+        r8++;
+    c3:
+        if (r8 < count) goto b3;
         if (mode == 2) {
-            for (k = 1; k < count; k++) {
-                if (func_02011d18(out[0] + out[k * 2]) + func_02011d18(out[1] + out[k * 2 + 1]) == 0) {
-                    k = (k == 1) ? 2 : 1;
-                    q = &out[k * 2];
-                    tmp[0] = q[0];
-                    tmp[1] = q[1];
-                    out[k * 2] = out[0];
-                    q[1] = out[1];
-                    out[0] = tmp[0];
-                    out[1] = tmp[1];
-                    break;
-                }
+            r8 = 1;
+            goto c4;
+        b4:
+            if (func_02011d18(((s8 *)out)[0] + ((s8 *)out)[r8 * 2]) + func_02011d18(((s8 *)out)[1] + ((s8 *)out)[r8 * 2 + 1]) == 0) {
+                r8 = (r8 == 1) ? 2 : 1;
+                q = &out[r8 * 2];
+                c0 = q[0];
+                c1 = q[1];
+                d1 = out[1];
+                d0 = out[0];
+                tmp0 = c0;
+                tmp1 = c1;
+                out[r8 * 2] = d0;
+                q[1] = d1;
+                out[0] = c0;
+                out[1] = c1;
+                goto e4;
             }
+            r8++;
+        c4:
+            if (r8 < count) goto b4;
+        e4:;
         } else {
             func_020110d0(out, count, 2, func_02046b28, 0);
         }
-        for (i = 0; i < count; i++) {
-            out[i * 2] += x;
-            out[i * 2 + 1] += y;
-        }
+        r8 = 0;
+        o1 = out + 1;
+        goto c5;
+    b5:
+        out[r8 * 2] += x;
+        o1[r8 * 2] += y;
+        r8++;
+    c5:
+        if (r8 < count) goto b5;
     }
     return count;
 }

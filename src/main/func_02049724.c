@@ -1,0 +1,91 @@
+#include "types.h"
+typedef struct { u8 p[0xc]; void (*f)(u32); } O;
+typedef struct N { struct N *next; u8 p0[0xc]; u32 f10; u32 f14; u8 p1[4]; u8 type; } N;
+extern void func_02049b38(u32 a, u32 b, O *o);
+extern void func_02091a9c(u32 a);
+extern void func_020e0fa0(u32 a, u32 b);
+extern s32 func_020e0ff4(void);
+extern u32 func_020b5424(u32 a, u32 b);
+extern void func_020922fc(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
+extern void func_0206ddd4(s32 a, s32 b, u32 c);
+extern s32 func_0206dd80(void);
+extern void func_02049578(u32 a, O *o);
+extern u8 *func_020672ec(void);
+extern void func_020642b0(u8 *p, u32 a, u32 b);
+extern s32 func_020643cc(u8 *p, u32 a);
+void func_02049724(N *n, O *o)
+{
+    goto cond;
+body:
+    switch (n->type) {
+    case 4:
+        func_02049b38(0x90cf, 6, o);
+        break;
+    case 0:
+        func_02091a9c(*(u16 *)((u8 *)n + 0x10));
+        func_02049b38(0x9098, 5, o);
+        break;
+    case 1:
+        func_02091a9c(*(u16 *)((u8 *)n + 0x10));
+        func_02049b38(0x9099, 5, o);
+        break;
+    case 2: {
+        u32 i;
+        func_020e0fa0(0, n->f10);
+        o->f(1);
+        i = 1;
+        goto c2;
+    l2: o->f(i);
+    c2: if (func_020e0ff4() == 0) goto l2;
+        break;
+    }
+    case 3: {
+        u32 i;
+        func_020e0fa0(1, n->f10);
+        o->f(1);
+        i = 1;
+        goto c3;
+    l3: o->f(i);
+    c3: if (func_020e0ff4() == 0) goto l3;
+        break;
+    }
+    case 5:
+        func_02091a9c(*(u16 *)((u8 *)n + 0x10));
+        func_02049b38(0x90ce, 5, o);
+        break;
+    case 6:
+        func_02049b38(0x90e5, 5, o);
+        break;
+    case 7:
+        func_02049b38(0x90e4, 5, o);
+        break;
+    case 8: {
+        u32 a, b, i;
+        s16 p[3];
+        a = func_020b5424(n->f10, 0x2e);
+        b = func_020b5424(n->f10, 0x2f);
+        func_020922fc(&p[2], &p[1], &p[0], (u8)a, (u8)b);
+        func_0206ddd4(p[2] - 0x80, p[1] - 0x78, 0x10);
+        i = 1;
+        goto c8;
+    l8: o->f(i);
+    c8: if (func_0206dd80() != 0) goto l8;
+        func_02049578(n->f10, o);
+        func_02091a9c(*(u16 *)((u8 *)n + 0x14));
+        func_02049b38(0x90e6, 5, o);
+        func_020642b0(func_020672ec() + 0x9db8, n->f10, 0);
+        i = 1;
+        goto d8;
+    m8: o->f(i);
+    d8: if (func_020643cc(func_020672ec() + 0x9db8, n->f10) == 0) goto m8;
+        break;
+    }
+    case 9:
+        func_02091a9c(*(u16 *)((u8 *)n + 0x10));
+        func_02049b38(0x90e7, 5, o);
+        break;
+    }
+    n = n->next;
+cond:
+    if (n != 0) goto body;
+}

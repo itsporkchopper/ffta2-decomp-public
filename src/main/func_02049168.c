@@ -4,6 +4,7 @@ typedef struct { u32 head; Q *arr; u16 n; u16 fl; } S;
 extern void func_02049120(void);
 extern Q *func_0201db30(u32 a, void (*f)(void), u32 b, s32 c);
 extern u32 func_020415a0(u32 a, Q *q);
+#pragma opt_strength_reduction off
 void func_02049168(S *s, u32 a, u32 b, u32 c, s16 d, u32 e)
 {
     s32 i = 0;
@@ -25,5 +26,6 @@ body:
         i++;
     }
 cond:
-    if (i < s->n) goto body;
+    if (i < ((volatile S *)s)->n) goto body;
 }
+#pragma opt_strength_reduction reset

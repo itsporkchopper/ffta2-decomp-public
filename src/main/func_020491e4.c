@@ -9,9 +9,14 @@ void func_020491e4(S *s, B *b)
     for (;;) {
         N *p;
         u32 ok = 1;
-        for (p = s->head; p != 0; p = p->next) {
-            if (p->f1c != 0) { ok = 0; break; }
-        }
+        p = s->head;
+        goto c;
+    l:
+        if (p->f1c != 0) { ok = 0; goto d; }
+        p = p->next;
+    c:
+        if (p != 0) goto l;
+    d:
         if (ok != 0) break;
         b->f(1);
     }
