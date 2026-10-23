@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_strength_reduction off
 
 typedef struct O {
     u32 f00; u8 pad04[0xc]; u32 f10; u8 pad14[8]; u8 f1c; u8 pad1d; u16 f1e; u8 f20_0 : 1;
@@ -17,22 +18,26 @@ extern u32 func_02084590(void);
 
 void func_0204cdf4(O *o, u32 count, u8 *str, s32 flag)
 {
-    u32 acc = 0;
-    u32 k = 0;
-    u32 i = 0;
-    u32 j = 0;
-    s32 sh;
-    s32 sh2;
-    u32 A;
-    u32 B;
     Pk pk;
+    s32 sh;
+    u32 k;
+    u32 B;
+    u32 j;
+    u32 A;
+    s32 sh2;
+    u32 i;
+    u8 acc;
+    acc = 0;
     if (o->f20_0 == 1) {
         W(0x4000444, 0);
         W(0x4000470, 0);
         W(0x4000470, 0);
         W(0x4000470, 0x64);
     }
+    k = 0;
     if (flag != 0) {
+        j = 0;
+        i = 0;
         goto cond_a;
     body_a:
         sh = j << 16;
@@ -47,7 +52,7 @@ void func_0204cdf4(O *o, u32 count, u8 *str, s32 flag)
                 pk.h = o->f1e;
                 func_0204b7cc(&pk);
             }
-            acc = (acc + func_02085318(str + i, 0)) & 0xff;
+            acc = acc + func_02085318(str + i, 0);
             i++;
         } else {
             W(0x40004a8, 0x2b900000 | (o->f00 >> 3));
@@ -62,7 +67,7 @@ void func_0204cdf4(O *o, u32 count, u8 *str, s32 flag)
             if (o->f20_0 == 1) {
                 A = PK(sh);
                 W(0x4000488, A);
-                W(0x400048c, 0x1000);
+                W(0x400048c, 0x10001);
                 W(0x400048c, 0xff9c);
                 B = PK(sh2);
                 W(0x4000488, B);
@@ -91,7 +96,7 @@ void func_0204cdf4(O *o, u32 count, u8 *str, s32 flag)
             W(0x400048c, 0);
             W(0x4000448, 1);
             W(0x4000504, 0);
-            acc = (acc + func_02085318(str + i, 0)) & 0xff;
+            acc = acc + func_02085318(str + i, 0);
             j++;
         }
         k++;
@@ -104,6 +109,8 @@ void func_0204cdf4(O *o, u32 count, u8 *str, s32 flag)
         W(0x40004ac, (func_02084590() + (o->f10 << 3)) >> 3);
         W(0x4000480, o->f1e);
         W(0x4000500, 1);
+        j = 0;
+        i = 0;
         goto cond_b;
     body_b:
         W(0x4000444, 0);
@@ -115,7 +122,7 @@ void func_0204cdf4(O *o, u32 count, u8 *str, s32 flag)
         if (o->f20_0 == 1) {
             A = PK(sh);
             W(0x4000488, A);
-            W(0x400048c, 0x1000);
+            W(0x400048c, 0x10001);
             W(0x400048c, 0xff9c);
             B = PK(sh2);
             W(0x4000488, B);
@@ -143,7 +150,7 @@ void func_0204cdf4(O *o, u32 count, u8 *str, s32 flag)
         W(0x400048c, 0x10);
         W(0x400048c, 0);
         W(0x4000448, 1);
-        acc = (acc + func_02085318(str + i, 0)) & 0xff;
+        acc = acc + func_02085318(str + i, 0);
         if (func_0204a954(str[i]) != 0) i++;
         j++;
         k++;

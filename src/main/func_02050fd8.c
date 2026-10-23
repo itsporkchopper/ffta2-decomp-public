@@ -54,12 +54,18 @@ extern void func_0204ccb4(s32 a, s32 b);
 extern void func_0204cc08(s32 a, s32 b);
 extern void func_0204cd38(T *t, s32 v);
 
+#pragma opt_lifetimes off
 s32 func_02050fd8(O *o)
 {
     s32 v = 0;
-    u32 i;
     s32 a, b;
     s32 four;
+    T *t;
+    s32 sel;
+    u32 i;
+    s32 ty;
+    u32 col;
+    s32 oy;
     if (o->b1 == 0) return 0;
     if (o->f67c == 2) v = 6;
     switch (o->f1a0) {
@@ -169,8 +175,6 @@ s32 func_02050fd8(O *o)
     goto c1;
 b1:
     {
-        u32 col;
-        s32 sel;
         if (o->b79c[i] & 1) {
             col = 0x4210;
             sel = 0;
@@ -205,9 +209,9 @@ go:
     goto c2;
 b2:
     {
-        T *t = o->a274[i];
-        s32 oy = o->y;
-        s32 ty = t->y;
+        t = o->a274[i];
+        oy = o->y;
+        ty = t->y;
         if (ty >= oy + a && ty + 0x10 <= oy + o->b16 - b) {
             t->b0 = 1;
             if (o->a474[i] != 0) o->a474[i]->b0 = 1;

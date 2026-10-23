@@ -108,20 +108,20 @@ extern void func_02085864(N *n, L *l);
 N *func_0204c124(A *a)
 {
     E8 *q;
-    s32 v5;
+    u32 v5;
     u16 acc = 0;
     s8 sh = 0;
     u8 cnt = 0;
     N *n;
-    s32 k;
+    u32 k;
     u8 buf1[0x3e];
     u8 buf2[0x3e];
     P pp;
     s32 h;
-    s32 len;
+    u32 len;
     s32 t;
     u8 *str;
-    s32 cap;
+    u32 cap;
     s32 m;
 
     if (a->b15c_3 == 1) {

@@ -49,12 +49,13 @@ void func_0204b48c(N *o)
 body:
     e = &o->e[i];
     if (e->cnt == 0) {
-        s16 idx = i;
-        u32 r = func_02084590();
+        u32 r;
         s16 x0;
         s16 x1;
         u32 v0;
         u32 v1;
+        idx = i;
+        r = func_02084590();
         *(vu32 *)0x40004ac = (r + (e->mid << 3)) >> 3;
         x0 = (s16)(idx << 8);
         x1 = (s16)((idx + 1) << 8);

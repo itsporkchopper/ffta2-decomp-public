@@ -30,6 +30,8 @@ void func_02050e28(O *o)
     s32 rc[4];
     s16 out[2];
     s32 x1;
+    s32 z;
+    s16 *po;
     s32 i;
     s32 x0;
     o->f1a0 = 4;
@@ -40,10 +42,12 @@ void func_02050e28(O *o)
         x0 = o->x;
         if (o->b698 != 0) w -= 0x12;
         x1 = x0 + w;
+        po = out;
         i = 0;
+        z = 0;
         goto cond;
     body:
-        func_0204c98c((u8 *)o + 0x274, o->b68c, i + (o->b68e - o->b68f), 0, out);
+        func_0204c98c((u8 *)o + 0x274, o->b68c, i + (o->b68e - o->b68f), z, po);
         rc[0] = x0;
         rc[2] = x1;
         rc[1] = out[0];

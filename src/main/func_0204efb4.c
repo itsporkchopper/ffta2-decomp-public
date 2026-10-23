@@ -234,9 +234,10 @@ s32 func_0204efb4(M *pp)
             }
         }
         if (k & 0x40) {
-            if (q->sel == 0) q->sel = q->n;
-            q->sel = q->sel - 1;
-            q->s6 = q->sel;
+            r = q->sel;
+            if (r == 0) r = q->n;
+            q->sel = r - 1;
+            q->s6 = ((volatile Q *)q)->sel;
             q->s4 = q->s6;
             func_020a2ae8(8);
             ow->f1a4 = 10;

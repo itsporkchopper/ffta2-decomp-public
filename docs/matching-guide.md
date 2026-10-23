@@ -564,3 +564,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `add`-before-`moveq` order on a bool store. A sub-struct pointer
   (`T *t = &o->t`) assigned after the first load fixed `add r0,#0x318`
   placement.
+- Loop vars compared unsigned (`bcc`) need u32. A nested inner
+  `switch (t)` for a sub-chain of cases reproduced cmp/beq/moveq shapes
+  that goto/if chains did not. `f(*out = g(), a, c, 0)` reproduces a store
+  scheduled after the argument setup.

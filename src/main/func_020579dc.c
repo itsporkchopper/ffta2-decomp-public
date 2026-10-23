@@ -1,0 +1,19 @@
+#include "types.h"
+typedef struct { u8 pad[0x26a8]; u32 *f; } A;
+extern const u8 data_0211c470[];
+extern u32 func_020490e8(const void *a, u32 *b, u32 c, s32 d);
+extern void func_02057988(u32 a, u32 *b);
+extern void func_020579a0(A *o, u32 a, u32 b, u32 c);
+extern void func_02057994(u32 a, u32 b, u32 c);
+extern void func_0201f188(u32 a);
+void func_020579dc(A *o, u32 b, u32 c, s32 d)
+{
+    u32 s4, s0;
+    u32 r = func_020490e8(data_0211c470, &s4, b, 1);
+    if (d == 0) {
+        func_02057988(r, &s0);
+        func_020579a0(o, r, s0, c);
+    }
+    func_02057994(r, o->f[1], b);
+    func_0201f188(r);
+}

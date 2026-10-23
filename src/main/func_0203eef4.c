@@ -18,7 +18,7 @@ typedef struct {
 
 typedef struct {
     u8 pad[0x10];
-    u32 f10[8];
+    u32 tab[2][4];
     u8 pad2[0x140 - 0x30];
     s16 f140;
     u8 f142;
@@ -31,6 +31,8 @@ typedef struct {
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
+#pragma opt_loop_invariants off
+
 
 
 void func_0203eef4(G *g, E *e)
@@ -39,9 +41,9 @@ void func_0203eef4(G *g, E *e)
     u32 w;
     s32 n2;
     u32 ok2;
-    u32 C;
     u32 B;
     u32 A;
+    u32 C;
     u32 ok1;
     u32 v;
     u16 x, y;
@@ -50,12 +52,11 @@ void func_0203eef4(G *g, E *e)
 
     w = func_0203ee80(e, e->f143);
     if ((e->f144 & 0x1000) == 0) {
-        C = (u32)((u8 *)e + w * 16);
         B = A = 0;
         ok1 = 1;
         goto lc;
     lb:
-        v = ((u32 *)C)[4 + B];
+        v = e->tab[w][B];
         if (v == 0xffffffff) goto lnext;
         if (v == 0) {
             func_0203dbc4(e, A, &x, &y);
@@ -64,8 +65,8 @@ void func_0203eef4(G *g, E *e)
             } else {
                 key = (B | ((y << 8) | ((w & 3) << 4))) | (x << 16);
             }
-            ((u32 *)C)[4 + B] = (u32)func_02041624(g->fa0->f3dc0, key);
-            v = ((u32 *)C)[4 + B];
+            e->tab[w][B] = (u32)func_02041624(g->fa0->f3dc0, key);
+            v = e->tab[w][B];
             if (v == 0) ok1 = 0;
         }
         if (v != 0) {

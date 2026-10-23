@@ -17,7 +17,6 @@ extern void func_020a1670(void *a, void *b, s32 n, s32 f);
 
 u8 *func_0204d4f8(void *x, u8 *p, s32 unused, s32 flag)
 {
-//DECL_BEGIN
     u32 j;
     s32 c;
     s32 i;
@@ -29,7 +28,6 @@ u8 *func_0204d4f8(void *x, u8 *p, s32 unused, s32 flag)
     u8 *t;
     u32 n;
     u32 cnt;
-//DECL_END
     n = func_0204aa60(p);
     size = n << 6;
     buf = func_02086094(5);

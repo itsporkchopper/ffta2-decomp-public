@@ -1,0 +1,352 @@
+#include "types.h"
+#pragma opt_common_subs off
+#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
+typedef struct { u16 x, y, w, h; } Q;
+typedef struct { u8 b0, b1, b2, b3, b4, b5, b6, b7; s32 w8, wc, w10, w14, w18, w1c, w20, w24; } E;
+typedef struct {
+    u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1; u32 b6 : 1; u32 b7 : 1;
+    u32 b8 : 1; u32 b9 : 1; u32 b10 : 1;
+} Fl;
+typedef struct {
+    u8 pad0[8];
+    s32 f8, fc;
+    s16 x10, x12;
+    u16 w14;
+    u8 b16;
+    u8 pad17;
+    E e[9];
+    s32 f180, f184, f188, f18c, f190;
+    u16 h194;
+    u8 pad196[0x1a0 - 0x196];
+    s32 f1a0, f1a4, f1a8;
+    u8 pad1ac[4];
+    s32 f1b0;
+    u8 pad1b4[0x270 - 0x1b4];
+    Fl fl;
+    s32 a[128];
+    s32 b[128];
+    s16 h674;
+    u8 pad676[2];
+    s32 f678, f67c, f680, f684;
+    u8 pad688[5];
+    u8 b68d, b68e, b68f;
+    s32 f690;
+    u8 pad694[4];
+    u8 b698, b699;
+    u8 pad69a[0x81c - 0x69a];
+    s32 f81c, f820, f824, f828;
+    u16 h82c, h82e;
+    u8 pad830[4];
+    E f[3];
+    E g[2];
+    u8 pad8fc[0x907 - 0x8fc];
+    u8 b907;
+} O;
+typedef struct {
+    u8 p0[6]; u8 b6; u8 p7[9]; u8 b10; u8 b11; u16 h12; u8 p14[0x24]; s32 f38;
+} R;
+typedef struct { u8 p0[8]; u32 id; } L;
+typedef struct { u32 f0; L *list; } G;
+typedef struct {
+    s32 f0, f4, f8, fc, f10;
+    u8 p14[6];
+    u8 b1a, b1b;
+    s8 b1c;
+    u8 p1d[0x2c - 0x1d];
+    s32 f2c, f30, f34;
+    u8 p38[4];
+    s32 f3c, f40, f44;
+    u32 f48b0 : 1; u32 f48b1 : 1; u32 f48b2 : 1; u32 f48b3 : 1; u32 f48b4 : 1;
+} A;
+typedef struct {
+    s16 a; s16 b; u32 c; u32 d; u32 e; u8 pad[0x140]; u8 f150; u8 p1; s16 f152; u8 p2[8]; u8 g : 1; u8 h : 1; u8 p3[3];
+} W;
+extern G data_021299e8;
+extern const u8 data_0211c41c[], data_0211c428[];
+extern void *func_020a370c(const u8 *p);
+extern void *func_020a38e8(void *t, s32 i);
+extern void *func_02086094(s32 a, s32 b);
+extern void func_02009594(void *p, s32 v, s32 n);
+extern s32 func_0201eac8(void);
+extern s32 func_0201ead8(void);
+extern s32 func_0201eae8(void);
+extern R *func_02055550(Q **o);
+extern void func_0204e430(O *o);
+extern s32 func_0205575c(O *o, A *a);
+extern void func_02055088(O *o, A *a, u8 *b, s32 c);
+extern void func_020552a8(O *o, A *a);
+extern void func_02054fa8(O *o, s32 i);
+extern void func_02055018(O *o, s32 i);
+extern s32 func_02053f8c(void);
+extern s32 func_020a37dc(R *r, s32 v);
+extern void func_0204ea48(O *o, s32 v);
+extern void func_0204ea60(O *o, s32 v);
+extern void func_02085864(O *o, L *l);
+extern void func_02051794(O *o, u8 *b, s32 c, s32 d);
+extern s32 func_0204c7f0(W *w);
+extern void func_02052f38(O *o, s32 v);
+#define LB(n, v) v = 0; goto c##n; b##n:
+#define LE(n, v, st, cond) st; c##n: if (cond) goto b##n;
+#define QW(q) ((q) ? (q)->w : 0)
+#define QH(q) ((q) ? (q)->h : 0)
+#define QX(q) ((q) ? (q)->x : 0)
+#define QY(q) ((q) ? (q)->y : 0)
+s32 func_02055ab0(A *a, u8 *b)
+{
+    s32 i, j;
+    O *o;
+    Q *p20[9];
+    Q *p14[3];
+    Q *pc[2];
+    R *r;
+    o = func_020a370c(data_0211c41c);
+    i = (s32)func_020a370c(data_0211c428);
+    p14[0] = func_020a38e8(o, 0);
+    p14[1] = func_020a38e8(o, 1);
+    p14[2] = func_020a38e8(o, 2);
+    pc[0] = func_020a38e8((void *)i, 6);
+    pc[1] = func_020a38e8((void *)i, 7);
+    o = func_02086094(3, 0x908);
+    func_02009594(o, 0, 0x908);
+    o->h674 = -1;
+    o->f820 = (s32)func_0201eac8;
+    o->f824 = (s32)func_0201ead8;
+    o->f828 = (s32)func_0201eae8;
+    o->h82c = 1;
+    o->h82e = 2;
+    o->f684 = a->f10;
+    r = func_02055550(p20);
+    o->b907 = a->f48b4 & 1;
+    o->f67c = a->f0;
+    o->f678 = a->f4;
+    o->f680 = a->f8;
+    {
+        s32 t = a->b1a;
+        o->b68d = t;
+        o->f81c = (s32)func_02086094(3, (t + 2) << 3);
+    }
+    i = 0;
+    goto cx;
+bx:
+    ((s32 *)o->f81c)[i] = -1;
+    i++;
+cx:
+    if (i < (o->b68d + 2) * 2) goto bx;
+    {
+        u32 t = *b;
+        if (a->b1b >= t) a->b1b = t - 1;
+    }
+    o->b68e = a->b1b;
+    if (a->b1c > 0 && a->b1c < a->b1a) {
+        o->b68f = a->b1c;
+    } else {
+        u32 w = o->b68d;
+        u32 x = o->b68e;
+        if (x < w) {
+            o->b68f = x;
+        } else {
+            s32 d = *b - x;
+            if (d < (s32)w) o->b68f = w - d;
+            else o->b68f = 0;
+        }
+    }
+    o->f690 = 0;
+    o->f1a4 = 0;
+    o->fl.b4 = 0;
+    if (a->f40) o->f824 = a->f40;
+    if (a->f44) o->f828 = a->f44;
+    if (a->f3c) o->f820 = a->f3c;
+    func_0204e430(o);
+    {
+        s32 c = func_0205575c(o, a);
+        o->f8 = data_021299e8.list->id;
+        o->fc = 2;
+        func_02055088(o, a, b, c);
+    }
+    func_020552a8(o, a);
+    LB(1, i) {
+        o->e[i].b0 = 1;
+        o->e[i].b3 = QW(p20[i]);
+        o->e[i].b4 = QH(p20[i]);
+    } LE(1, i, i++, i < 9)
+    LB(2, i) {
+        if (i != 4) {
+            o->e[i].b5 = o->e[i].b3;
+            o->e[i].b6 = o->e[i].b4;
+        }
+    } LE(2, i, i += 2, i < 9)
+    {
+        s32 t3, d;
+        t3 = (s16)(o->w14 - o->e[0].b5 * 2);
+        if (t3 < 0) t3 = 0;
+        d = (s16)(o->b16 - (o->e[0].b6 + o->e[6].b6));
+        if (d < 0) {
+            o->e[0].b6 = o->b16 - o->e[6].b6;
+            o->e[2].b6 = o->e[0].b6;
+            d = 0;
+        }
+        o->e[4].b5 = t3;
+        o->e[4].b6 = d;
+        o->e[1].b5 = t3;
+        o->e[1].b6 = o->e[0].b6;
+        o->e[3].b5 = o->e[0].b5;
+        o->e[3].b6 = d;
+        o->e[5].b5 = o->e[2].b5;
+        o->e[5].b6 = d;
+        o->e[7].b5 = t3;
+        o->e[7].b6 = o->e[6].b6;
+    }
+    if (o->f67c == 1) {
+        LB(3, i) {
+            o->e[i + 3].b6 -= QH(p14[i]);
+        } LE(3, i, i++, i < 3)
+        LB(4, i) {
+            o->f[i].b3 = QW(p14[i]);
+            o->f[i].b4 = QH(p14[i]);
+            o->f[i].b5 = o->e[i].b5;
+            o->f[i].b6 = o->f[i].b4;
+        } LE(4, i, i++, i < 3)
+    }
+    if (o->f67c == 2) {
+        LB(5, i) {
+            o->g[i].b3 = QW(pc[i]);
+            o->g[i].b4 = QH(pc[i]);
+            o->g[i].b6 = QH(pc[i]);
+        } LE(5, i, i++, i < 2)
+        o->g[0].b5 = o->g[0].b3;
+        o->g[1].b5 = o->w14 - o->g[0].b3;
+    }
+    LB(6, i) {
+        for (j = 0; j < 3; j++) {
+            if (j == 0) o->e[j + i * 3].b1 = 0;
+            else o->e[j + i * 3].b1 = o->e[j + i * 3 - 1].b1 + o->e[j + i * 3 - 1].b5;
+            if (i == 0) o->e[j + i * 3].b2 = 0;
+            else o->e[j + i * 3].b2 = o->e[j + i * 3 - 3].b2 + o->e[j + i * 3 - 3].b6;
+        }
+    } LE(6, i, i++, i < 3)
+    if (o->f67c == 1) {
+        LB(7, i) {
+            o->e[i + 3].b2 += QH(p14[i]);
+            o->e[i + 6].b2 += QH(p14[i]);
+        } LE(7, i, i++, i < 3)
+        LB(8, i) {
+            if (i == 0) o->f[i].b1 = 0;
+            else o->f[i].b1 = o->f[i - 1].b1 + o->f[i - 1].b5;
+            o->f[i].b2 = o->e[0].b2 + o->e[0].b6;
+        } LE(8, i, i++, i < 3)
+    }
+    if (o->f67c == 2) {
+        o->g[0].b1 = 0;
+        o->g[1].b1 = o->g[0].b5;
+        o->g[0].b2 = 1;
+        o->g[1].b2 = 1;
+    }
+    LB(9, i) {
+        E *e = &o->e[i];
+        s32 x = QX(p20[i]) << 12;
+        s32 y = QY(p20[i]) << 12;
+        e->w8 = x;
+        e->w18 = y;
+        e->wc = x;
+        e->w1c = y + (e->b4 << 12);
+        e->w10 = x + (e->b3 << 12);
+        e->w20 = e->w1c;
+        e->w14 = e->w10;
+        e->w24 = y;
+    } LE(9, i, i++, i < 9)
+    LB(10, i) {
+        E *e = &o->f[i];
+        s32 x = QX(p14[i]) << 12;
+        s32 y = QY(p14[i]) << 12;
+        e->w8 = x;
+        e->w18 = y;
+        e->wc = x;
+        e->w1c = y + (e->b4 << 12);
+        e->w10 = x + (e->b3 << 12);
+        e->w20 = e->w1c;
+        e->w14 = e->w10;
+        e->w24 = y;
+    } LE(10, i, i++, i < 3)
+    LB(11, i) {
+        E *e = &o->g[i];
+        s32 x = QX(pc[i]) << 12;
+        s32 y = QY(pc[i]) << 12;
+        e->w8 = x;
+        e->w18 = y;
+        e->wc = x;
+        e->w1c = y + (e->b4 << 12);
+        e->w10 = x + (e->b3 << 12);
+        e->w20 = e->w1c;
+        e->w14 = e->w10;
+        e->w24 = y;
+    } LE(11, i, i++, i < 2)
+    if (a->f10 == 0 && a->f8 == 2) {
+        LB(12, i) { func_02054fa8(o, i); } LE(12, i, i++, i < 9)
+        LB(13, i) {
+            s32 *w = (s32 *)((u8 *)o + i * 4);
+            s32 t;
+            t = w[8]; w[8] = w[0x1c]; w[0x1c] = t;
+            t = w[0x26]; w[0x26] = w[0x3a]; w[0x3a] = t;
+            t = w[0x44]; w[0x44] = w[0x58]; w[0x58] = t;
+        } LE(13, i, i++, i < 4)
+    }
+    if (o->f684 == 2) {
+        func_02054fa8(o, 2);
+        func_02054fa8(o, 5);
+        func_02054fa8(o, 8);
+        func_02055018(o, 6);
+        func_02055018(o, 7);
+        func_02055018(o, 8);
+    }
+    o->f180 = r->b6;
+    o->f184 = r->b10;
+    o->f188 = r->b11;
+    o->f18c = r->f38;
+    {
+        s32 k = func_02053f8c();
+        s32 w = r->h12;
+        o->f190 = k * w + func_020a37dc(r, 0);
+    }
+    func_0204ea48(o, 0);
+    func_0204ea60(o, 0);
+    o->h194 = 5;
+    o->f1a0 = 0;
+    if (o->f680 == 3) o->f1a8 = 0;
+    else o->f1a8 = 0x1000;
+    o->fl.b9 = a->f48b2;
+    o->fl.b10 = a->f48b3;
+    o->fl.b5 = a->f48b0;
+    o->fl.b6 = a->f48b1;
+    LB(14, i) {
+        o->a[i] = 0;
+        o->b[i] = 0;
+    } LE(14, i, i++, i < 0x80)
+    func_02085864(o, data_021299e8.list);
+    o->b698 = 0;
+    if (o->f67c == 2) {
+        o->b699 = o->b16 - 0x17;
+    } else if (o->f1b0 == 0) {
+        o->b699 = o->b16 - 8;
+    } else if (o->f684 == 0) {
+        o->b699 = o->b16 - 0x14;
+    } else {
+        o->b699 = o->b16 - 0x11;
+    }
+    data_021299e8.list->id++;
+    func_02051794(o, b, a->f2c, a->f30);
+    if (o->f67c == 2 && a->f34 != 0) {
+        W w;
+        func_02009594(&w, 0, 0x160);
+        w.g = 1;
+        w.f150 = 0x1f;
+        w.f152 = 0x7fff;
+        w.g = 1;
+        w.e = a->f34;
+        w.a = o->x10 + 0xf;
+        w.b = o->x12 + 1;
+        o->h674 = func_0204c7f0(&w);
+    }
+    func_02052f38(o, 0);
+    return o->f8;
+}
