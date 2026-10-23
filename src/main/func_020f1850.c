@@ -1,0 +1,59 @@
+#include "types.h"
+extern u32 func_020b4e18(void *o, u32 i);
+extern u32 func_020f16a0(void *o, u32 idx, s32 flag);
+extern s32 func_020f002c(u32 id);
+extern s32 func_020f180c(u32 id);
+typedef struct { u8 pad[0x24]; u8 f : 1; } Fl;
+extern Fl *func_020cb3bc(u32 x);
+#pragma opt_common_subs off
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+u32 func_020f1850(u8 *o, u32 idx, u32 x, s32 flag)
+{
+    u32 r = 0;
+    s32 i;
+    u32 v;
+    if (o == 0) return r;
+    v = (u16)func_020b4e18(o, 0x29);
+    func_020f16a0(o, idx, flag);
+    r |= 1 << idx;
+    if (v == 0x35c) {
+        if (v != (u16)func_020b4e18(o, 0x29)) {
+            if (func_020f002c(x) != 0) {
+                i = 0;
+                goto c1;
+            b1:
+                if (i != idx) {
+                    if (func_020f002c(*(u16 *)(o + i * 2 + 0x44)) != 0) {
+                        func_020f16a0(o, i & 0xff, flag);
+                        r |= 1 << i;
+                    }
+                }
+                i++;
+            c1:
+                if (i < 5) goto b1;
+            }
+        }
+    }
+    if (v == 0x35a) {
+        if (v != (u16)func_020b4e18(o, 0x29)) {
+            if (func_020f002c(x) != 0) {
+                if (func_020cb3bc(x)->f != 0) {
+                    i = 0;
+                    goto c2;
+                b2:
+                    if (i != idx) {
+                        if (func_020f180c(*(u16 *)(o + i * 2 + 0x44)) != 0) {
+                            func_020f16a0(o, i & 0xff, flag);
+                            r |= 1 << i;
+                        }
+                    }
+                    i++;
+                c2:
+                    if (i < 5) goto b2;
+                }
+            }
+        }
+    }
+    return r;
+}

@@ -1,0 +1,23 @@
+#include "types.h"
+typedef struct { u16 id; u8 pad; s8 n; } E;
+extern E *func_020f1220(void);
+E *func_020f1a50(s32 k)
+{
+    E *p = func_020f1220();
+    s32 i;
+    s32 c;
+    i = c = 0;
+    goto cond;
+body:
+    if (p->id != 0) {
+        if (p->n > 0) {
+            if (k == c) return p;
+            c++;
+        }
+    }
+    i++;
+    p++;
+cond:
+    if (i < 0x27b) goto body;
+    return 0;
+}

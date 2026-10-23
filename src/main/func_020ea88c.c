@@ -13,7 +13,6 @@ extern void func_020a18a4(s32 a, void *b);
 
 void func_020ea88c(T *t)
 {
-    u8 *base;
     u32 n;
     u32 i;
     if (t->f8 != 0) {
@@ -22,13 +21,12 @@ void func_020ea88c(T *t)
     }
     i = 0;
     n = (u16)t->f4;
-    base = (u8 *)t + 0x1c;
     goto cond;
 body:
     {
         u32 off = i * 0x38;
-        if (*(s32 *)(base + off) != -1) {
-            func_020a18a4(1, base + off);
+        if (*(s32 *)((u8 *)t + 0x1c + off) != -1) {
+            func_020a18a4(1, (u8 *)t + 0x1c + off);
         }
     }
     i = (u16)(i + 1);

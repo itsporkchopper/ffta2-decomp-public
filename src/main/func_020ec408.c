@@ -49,12 +49,12 @@ void func_020ec408(T *self)
     u32 sz1, sz2;
     u32 v1, v2;
     Tk *t2;
+    s32 r8;
+    u32 r11;
     Tk *r4;
     Obj *r5;
     Tbl *r6;
     Tbl *r7;
-    s32 r8;
-    u32 r11;
     func_02009594(&w, 0, 0x1c);
     w.fc = (self->f8 & 1) != 0;
     w.f10 = (self->f8 & 2) != 0;

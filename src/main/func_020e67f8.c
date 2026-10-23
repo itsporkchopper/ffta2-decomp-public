@@ -1,4 +1,8 @@
 #pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 #include "types.h"
 typedef struct {
     u8 pad0[6];
@@ -91,12 +95,12 @@ body:
         Q *q;
         u32 hq4;
         u32 hq6;
-        u32 hq0;
-        u32 hq2;
+        volatile u32 hq0;
+        volatile u32 hq2;
         u32 X;
         u32 Y;
         u32 A;
-        u32 B;
+        volatile u32 B;
         s16 buf[3];
         u16 xa;
         u16 xb;

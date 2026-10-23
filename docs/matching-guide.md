@@ -861,3 +861,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   separate `r` keeps a non-threaded `cmp rb,#0`.
 - Byte flag ops on a plain u8 (`p->f &= ~3; p->f |= 1;`) match bic/orr
   shapes better than 1-bit bitfields in some functions.
+- `(s16)(w >> 1)` on a u32 gives `lsl #15; asr #16`; write the s16 store as
+  `r5 = w >> 1`. Two same-type loads swapped in the ROM: swap the source
+  statement order, not the index expression.

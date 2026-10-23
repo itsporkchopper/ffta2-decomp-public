@@ -1,6 +1,7 @@
 #include "types.h"
 
 typedef struct { s32 x, y, z; } V;
+typedef struct { float a, b, c, d; } F4;
 typedef struct { float f[0x1a]; s32 n; } O;
 
 extern s32 func_02092234(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
@@ -10,6 +11,7 @@ extern s32 func_02002b60(s32 a, s32 b);
 extern void func_02002d30(V *a, V *b, V *r);
 extern void func_020030c8(s32 k, V *a, V *b, V *r);
 
+#pragma opt_strength_reduction off
 void func_020edd7c(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, O *o, s32 h)
 {
     s32 r, i;
@@ -40,11 +42,15 @@ void func_020edd7c(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, O *o, s32 h)
         o->f[0x18] = o->f[0x18] + o->f[0x19];
         o->n = 2;
         if (o->f[0x18] >= 1.0f) o->f[0x18] = 1.0f;
-        for (i = 0; i < 2; i++) {
-            o->f[i * 4] = (float)p[i].x / 4096.0f / 100.0f;
-            o->f[i * 4 + 1] = (float)p[i].y / 4096.0f / 100.0f;
-            o->f[i * 4 + 2] = (float)p[i].z / 4096.0f / 100.0f;
-        }
+        i = 0;
+        goto cond;
+body:
+        ((F4 *)o)[i].a = (float)*(s32 *)((u8 *)&p[0].x + i * 12) / 4096.0f / 100.0f;
+        ((F4 *)o)[i].b = (float)*(s32 *)((u8 *)&p[0].y + i * 12) / 4096.0f / 100.0f;
+        ((F4 *)o)[i].c = (float)*(s32 *)((u8 *)&p[0].z + i * 12) / 4096.0f / 100.0f;
+        i++;
+cond:
+        if (i < 2) goto body;
         return;
     }
     func_02002d30(&p[1], &p[0], &dl);

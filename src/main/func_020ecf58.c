@@ -1,0 +1,189 @@
+#include "types.h"
+
+typedef struct { s32 x, y, z; } V;
+
+extern void func_02002d30(V *a, V *b, V *r);
+extern s32 func_02002e24(V *v);
+extern s32 func_02002b60(s32 a, s32 b);
+extern void func_020030c8(s32 k, V *a, V *b, V *r);
+extern u8 *func_020672ec(void);
+extern s32 func_0205d570(void *a, s32 x, s32 z);
+extern s32 func_02063414(s32 a, s32 b);
+extern u32 func_020b5424(s32 w, s32 id);
+extern s32 func_0205d368(u8 *buf, s32 w, u32 a, u32 b);
+extern s32 func_02065d94(s32 w);
+extern s32 func_02065fb4(s32 w);
+extern u32 func_020b4e18(s32 w, s32 id);
+extern s32 func_02092234(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
+extern s16 func_0209235c(s32 a, s32 b);
+extern s32 func_02003124(V *a, V *b);
+extern void func_0204269c(s32 *o, s32 *a, s32 *b);
+extern s32 func_020b5980(s32 w, s32 id);
+
+static inline BOOL fl20(s32 w)
+{
+    return (func_020b4e18(w, 8) & 0x20) != 0;
+}
+
+#pragma opt_lifetimes off
+s32 func_020ecf58(s32 a, s32 b, V *c, V *d, V *e, s32 *f, s32 *g, s32 h)
+{
+    V P;
+    V V1;
+    V R;
+    V T;
+    u8 buf[20];
+    s32 Q[4];
+    s32 Q2[4];
+    s16 sa[3];
+    s16 sb[3];
+    s32 step;
+    s32 lim;
+    s32 k18, k14;
+    s32 x, t, bound, w, n, z, i, dist;
+
+    func_02002d30(d, c, &V1);
+    x = func_02002e24(&V1);
+    n = func_02002b60(x, 0x4000);
+    if (n == 0) {
+        step = 0x1000;
+    } else {
+        step = func_02002b60(0x1000, n);
+        if (step == 0) step = 1;
+    }
+    k18 = 0xff;
+    k14 = 0xff;
+    w = 0;
+    n = 0;
+    t = 0;
+loop:
+    if (t > 0x1000) t = 0x1000;
+    func_020030c8(t, &V1, c, &P);
+    x = ((P.x >> 12) / 32) & 0xff;
+    z = ((P.z >> 12) / 32) & 0xff;
+    if (k18 == x && k14 == z) goto after;
+    w = func_0205d570(func_020672ec() + 0x1b8 + 0x9c00, x, z);
+    if (w == a) w = 0;
+    if (w != 0) {
+        if (func_02063414(a, w) == 0) w = 0;
+    }
+    k18 = x;
+    k14 = z;
+    n = 0;
+    if (w == 0) goto after;
+    {
+        u32 q1, q2;
+        q1 = func_020b5424(w, 0x2e);
+        q2 = func_020b5424(w, 0x2f);
+        n = func_0205d368(buf, w, q1 & 0xff, q2 & 0xff);
+    }
+    if (func_02065d94(w) != 0) {
+        bound = 0x80000;
+    } else if (func_02065fb4(w) != 0) {
+        lim = 0x2c000;
+        bound = 0x80000;
+    } else if (fl20(w)) {
+        lim = 0x10000;
+        bound = 0x20000;
+    } else {
+        lim = 0xe000;
+        bound = 0x30000;
+    }
+    {
+        u32 q1, q2;
+        q1 = func_020b5424(w, 0x2e);
+        q2 = func_020b5424(w, 0x2f);
+        func_02092234(&sa[2], &sa[1], &sa[0], q1 & 0xff, q2 & 0xff);
+    }
+    R.z = sa[0] << 12;
+    R.x = sa[2] << 12;
+    R.y = 0;
+    bound += sa[1] << 12;
+after:
+    dist = func_0209235c((s16)(P.x << 4 >> 16), (s16)(P.z << 4 >> 16));
+    if (P.y <= dist << 12) {
+        *f = 0;
+        *e = P;
+        return t;
+    }
+    if (*g == 0) {
+        if ((dist << 12) + 0x10000 > P.y) *g = 1;
+    }
+    if (n <= 1 || n >= 9) {
+        if (w != 0 && bound > P.y) {
+            T = P;
+            T.y = 0;
+            if (func_02003124(&T, &R) >= lim) goto next;
+            *f = w;
+            if (fl20(w)) *f = 0;
+            if (h != 0) {
+                if (func_020b5980(w, 2) != 0) *f = 0;
+            }
+            *e = P;
+            return t;
+        }
+        if (*g != 0) goto next;
+        if (w == 0 || w == b) goto next;
+        if (bound + 0x10000 <= P.y) goto next;
+        T = P;
+        T.y = 0;
+        if (func_02003124(&T, &R) < lim + 0x4000) *g = 1;
+        goto next;
+    }
+    func_02092234(&sb[2], &sb[1], &sb[0], buf[1], buf[0]);
+    Q[0] = sb[2];
+    Q[1] = sb[2];
+    Q[2] = sb[0];
+    Q[3] = sb[0];
+    i = 1;
+    goto c1;
+b1:
+    func_02092234(&sb[2], &sb[1], &sb[0], buf[i * 2 + 1], buf[i * 2]);
+    Q2[0] = sb[2];
+    Q2[1] = sb[2];
+    Q2[2] = sb[0];
+    Q2[3] = sb[0];
+    func_0204269c(Q, Q, Q2);
+    i++;
+c1:
+    if (i < n) goto b1;
+    Q[0] -= 0x10;
+    Q[1] += 0x10;
+    Q[2] -= 0x10;
+    Q[3] += 0x10;
+    if (Q[0] >= P.x >> 12) goto next;
+    if (Q[1] <= P.x >> 12) goto next;
+    if (Q[2] >= P.z >> 12) goto next;
+    if (Q[3] <= P.z >> 12) goto next;
+    i = 1;
+    goto c2;
+b2:
+    func_02092234(&sb[2], &sb[1], &sb[0], buf[i * 2 + 1], buf[i * 2]);
+    i++;
+c2:
+    if (i < n) goto b2;
+    if (bound > P.y) {
+        *f = w;
+        if (fl20(w)) *f = 0;
+        if (h != 0) {
+            if (func_020b5980(w, 2) != 0) *f = 0;
+        }
+        *e = P;
+        return t;
+    }
+    if (*g == 0) {
+        if (w != 0 && w != b && bound + 0x10000 > P.y) *g = 1;
+    }
+next:
+    if (t < 0x1000) {
+        t += step;
+        goto loop;
+    }
+    *f = b;
+    if (fl20(b)) *f = 0;
+    if (h != 0) {
+        if (func_020b5980(b, 2) != 0) *f = 0;
+    }
+    *e = *d;
+    return 0x1000;
+}

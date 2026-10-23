@@ -18623,3 +18623,167 @@ src/main/func_020ea514.c:
 src/main/func_020ea770.c:
     complete
     .text       start:0x020ea770 end:0x020ea7c8
+
+src/main/func_020edd7c.c:
+    complete
+    .text       start:0x020edd7c end:0x020ee214
+
+src/main/func_020f002c.c:
+    complete
+    .text       start:0x020f002c end:0x020f0078
+
+src/main/func_020f0078.c:
+    complete
+    .text       start:0x020f0078 end:0x020f00d4
+
+src/main/func_020f00d4.c:
+    complete
+    .text       start:0x020f00d4 end:0x020f00f8
+
+src/main/func_020f00f8.c:
+    complete
+    .text       start:0x020f00f8 end:0x020f011c
+
+src/main/func_020f011c.c:
+    complete
+    .text       start:0x020f011c end:0x020f018c
+
+src/main/func_020f0314.c:
+    complete
+    .text       start:0x020f0314 end:0x020f0338
+
+src/main/func_020f160c.c:
+    complete
+    .text       start:0x020f160c end:0x020f1644
+
+src/main/func_020ee598.c:
+    complete
+    .text       start:0x020ee598 end:0x020ee5d8
+
+src/main/func_020f1220.c:
+    complete
+    .text       start:0x020f1220 end:0x020f1234
+
+src/main/func_020f1234.c:
+    complete
+    .text       start:0x020f1234 end:0x020f12a4
+
+src/main/func_020f151c.c:
+    complete
+    .text       start:0x020f151c end:0x020f1534
+
+src/main/func_020f1534.c:
+    complete
+    .text       start:0x020f1534 end:0x020f154c
+
+src/main/func_020ec408.c:
+    complete
+    .text       start:0x020ec408 end:0x020ec72c
+
+src/main/func_020f1644.c:
+    complete
+    .text       start:0x020f1644 end:0x020f16a0
+
+src/main/func_020ebef4.c:
+    complete
+    .text       start:0x020ebef4 end:0x020ebf50
+
+src/main/func_020f018c.c:
+    complete
+    .text       start:0x020f018c end:0x020f0214
+
+src/main/func_020f16a0.c:
+    complete
+    .text       start:0x020f16a0 end:0x020f180c
+
+src/main/func_020f180c.c:
+    complete
+    .text       start:0x020f180c end:0x020f1850
+
+src/main/func_020f154c.c:
+    complete
+    .text       start:0x020f154c end:0x020f15c4
+
+src/main/func_020f15c4.c:
+    complete
+    .text       start:0x020f15c4 end:0x020f160c
+
+src/main/func_020f1850.c:
+    complete
+    .text       start:0x020f1850 end:0x020f19b0
+
+src/main/func_020f1494.c:
+    complete
+    .text       start:0x020f1494 end:0x020f151c
+
+src/main/func_020f19b0.c:
+    complete
+    .text       start:0x020f19b0 end:0x020f1a04
+
+src/main/func_020ed764.c:
+    complete
+    .text       start:0x020ed764 end:0x020edd7c
+
+src/main/func_020ee96c.c:
+    complete
+    .text       start:0x020ee96c end:0x020ee974
+
+src/main/func_020f1358.c:
+    complete
+    .text       start:0x020f1358 end:0x020f1494
+
+src/main/func_020ee990.c:
+    complete
+    .text       start:0x020ee990 end:0x020ee9d4
+
+src/main/func_020ee6c8.c:
+    complete
+    .text       start:0x020ee6c8 end:0x020ee7b8
+
+src/main/func_020f1a04.c:
+    complete
+    .text       start:0x020f1a04 end:0x020f1a50
+
+src/main/func_020f1a50.c:
+    complete
+    .text       start:0x020f1a50 end:0x020f1aac
+
+src/main/func_020ee7b8.c:
+    complete
+    .text       start:0x020ee7b8 end:0x020ee894
+
+src/main/func_020f1aac.c:
+    complete
+    .text       start:0x020f1aac end:0x020f1afc
+
+src/main/func_020f1afc.c:
+    complete
+    .text       start:0x020f1afc end:0x020f1b68
+
+src/main/func_020f1b68.c:
+    complete
+    .text       start:0x020f1b68 end:0x020f1bb8
+
+src/main/func_020f1bb8.c:
+    complete
+    .text       start:0x020f1bb8 end:0x020f1c18
+
+src/main/func_020f1c18.c:
+    complete
+    .text       start:0x020f1c18 end:0x020f1cc8
+
+src/main/func_020f1cc8.c:
+    complete
+    .text       start:0x020f1cc8 end:0x020f1d94
+
+src/main/func_020ea88c.c:
+    complete
+    .text       start:0x020ea88c end:0x020ea920
+
+src/main/func_020f1d94.c:
+    complete
+    .text       start:0x020f1d94 end:0x020f1de8
+
+src/main/func_020f1de8.c:
+    complete
+    .text       start:0x020f1de8 end:0x020f1f18
