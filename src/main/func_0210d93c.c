@@ -1,0 +1,30 @@
+#include "types.h"
+
+extern void func_02009594(void *p, u32 v, u32 n);
+extern u32 func_0210d03c(u32 a, u32 b, void *c, u32 d, u32 e);
+extern u32 func_0210d568(void *p, u32 n);
+extern void func_0210cf6c(s32 a);
+extern u32 func_0210cf7c(void);
+
+#pragma opt_strength_reduction off
+s32 func_0210d93c(u32 a, u32 idx, u8 *buf, u32 d)
+{
+    u32 i;
+    u8 *q;
+    u32 sum;
+    func_02009594(buf, 0, 0x3408);
+    if (func_0210d03c(a, d, buf, 0x3408, idx * 0x3408 + 0x1b8) != 0) return 1;
+    func_0210cf6c((s8)buf[6]);
+    q = buf + 8;
+    i = 0;
+    goto c;
+b:
+    q[i] = q[i] - func_0210cf7c();
+    i++;
+c:
+    if (i < 0x3400) goto b;
+    sum = *(u32 *)buf;
+    *(u32 *)buf = 0;
+    if (sum == func_0210d568(buf, 0x3408) && *(u16 *)(buf + 4) == 2) return 0;
+    return 2;
+}

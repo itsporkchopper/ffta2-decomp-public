@@ -6,9 +6,10 @@ extern R *func_020cb444(u32 a);
 
 u32 func_0210b070(u32 a, u16 *buf, s32 max)
 {
-    u32 n = 0;
-    s32 i = 0;
+    s32 i;
+    u32 n;
     R *r;
+    i = n = 0;
     goto cond;
 body:
     if (func_020f151c((u16)(i + 0x1af)) == 0) goto next;

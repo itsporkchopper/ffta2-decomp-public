@@ -1,0 +1,92 @@
+#include "types.h"
+
+typedef struct { u16 a, b; } Pt;
+
+typedef struct { Pt p[4]; } L;
+
+typedef struct {
+    u8 pad[0x24];
+    u8 f24[0x58];
+    u8 b7c;
+    u8 pad7d[3];
+    u32 f80_0 : 1;
+    s32 f80_1 : 1;
+    u32 f80_2 : 1;
+    u32 f80_3 : 1;
+    s32 f80_4 : 1;
+} O;
+
+typedef struct {
+    u32 f0;
+    u32 f4;
+} Msg;
+
+typedef struct {
+    u16 h0;
+    u16 pad;
+    void *f4;
+} A;
+
+typedef struct {
+    u8 pad[4];
+    s16 h4;
+    s16 h6;
+    u16 h8;
+    u16 ha;
+} Z;
+
+extern const L data_0211b8a8;
+
+extern Z *func_020b1084(void *a, void *b, s32 c, void *d);
+extern void func_0210bdd0(void *o, u32 v);
+extern void func_020b278c(void *o, s16 a, s16 b, s32 c, u16 d);
+extern void func_020b2574(void *o, void *p);
+extern void func_020b25c8(void *o);
+extern void func_020b1fdc(void *o);
+extern void func_020b2658(void *o);
+extern u32 func_020b27f8(void *o, s32 v);
+
+u32 func_0210beac(O *o, Msg *m)
+{
+    switch (m->f0) {
+    case 1: {
+        A *a;
+        Z *z;
+        L l;
+        void *fp;
+        a = (A *)m->f4;
+        o->b7c = 0x16;
+        fp = a->f4;
+        if (o == 0) {
+            z = 0;
+        } else {
+            z = func_020b1084(o->f24, fp, 0x14, o);
+        }
+        *(u32 *)((u8 *)o + 0x80) = 0;
+        func_0210bdd0(o, a->h0);
+        func_020b278c(o, z->h4, z->h6, z->h8, z->ha);
+        l = data_0211b8a8;
+        func_020b2574(o, &l);
+        func_020b25c8(o);
+        break;
+    }
+    case 5:
+        o->f80_0 = 1;
+        break;
+    case 8:
+        if (o->f80_1) {
+            func_020b2658(o);
+            o->f80_1 = 0;
+        }
+        break;
+    case 6:
+        o->f80_3 = 1;
+        if (o->f80_4) {
+            func_020b1fdc(o);
+        }
+        break;
+    default:
+        return func_020b27f8(o, 0);
+    }
+    return 0;
+}

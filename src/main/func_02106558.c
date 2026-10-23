@@ -1,0 +1,172 @@
+#include "types.h"
+
+typedef struct { u32 f0; u32 f4; s32 f8; } S;
+
+typedef struct {
+    u8 f0;
+    u8 pad1;
+    u8 pad2[4];
+    u16 f6;
+    u8 pad3[0x434 - 8];
+    u8 f434;
+    u8 f435;
+    u8 pad4[0x684 - 0x436];
+    void *f684;
+} G;
+
+typedef struct { u32 f0; u32 f4; G *f8; } H;
+
+extern H data_02132400;
+extern u32 data_0211e7f0;
+extern u8 data_0211e824[];
+extern u8 data_0211b72c[];
+extern u32 data_0212f280;
+extern s32 func_020917cc(void);
+extern void func_02041dd0(u32);
+extern u32 func_020a4850(void *, u32);
+extern s32 func_02084a98(u32);
+extern void func_02084af8(u32, u32, u32);
+extern s32 func_020a3ef4(void);
+extern void func_020e0f28(void);
+extern G *func_0201f134(u32, u32, u32, u32);
+extern void func_02009594(void *, u32, u32);
+extern void func_02009650(void *, void *, u32);
+extern void func_020917dc(u32);
+extern u16 *func_0201f54c(void);
+extern s32 func_02091bfc(void);
+extern void func_0210641c(void);
+extern s32 func_02106450(void);
+extern u8 *func_020cb288(u32);
+extern void func_0210647c(void);
+extern void func_0201f188(void *);
+extern void func_020e0f6c(void);
+extern void func_020a3924(u32);
+extern void func_02084d38(u32);
+extern void func_02041e10(void);
+extern void func_02088120(u32, u32);
+extern void func_02093d0c(u32);
+extern s32 func_020a9904(void);
+extern void func_020af770(u32);
+extern s32 func_020a9fd4(void);
+extern void func_ov007_02135440(u32, void *);
+extern u8 func_ov007_02135488(void);
+extern void func_ov007_021354cc(void *);
+extern void func_ov007_0213554c(void);
+extern s32 func_020ab878(void);
+
+static inline void fr(void *p)
+{
+    if (p != 0) func_0201f188(p);
+}
+
+void func_02106558(S *self)
+{
+    s32 r4;
+    u32 r5;
+    u32 v;
+    switch (self->f8) {
+    case 0:
+        if (func_020917cc() != 1) return;
+        func_02041dd0(data_0211e7f0);
+        data_0212f280 = func_020a4850(data_0211e824, 2);
+        if (func_02084a98(0x11) == 0) func_02084af8(6, 0x11, 1);
+        self->f8 = 1;
+    case 1:
+        if (func_02084a98(0x11) != 2) return;
+        if (func_020a3ef4() == 0) return;
+        func_020e0f28();
+        if (data_02132400.f8 == 0) {
+            data_02132400.f8 = func_0201f134(0, 0x688, 5, 1);
+            func_02009594(data_02132400.f8, 0, 0x688);
+            func_02009650(data_0211b72c, data_02132400.f8, 10);
+            func_020917dc(2);
+            self->f8 = 2;
+            if (*func_0201f54c() == 6) data_02132400.f8->f0 = 2;
+            return;
+        }
+        self->f8 = 6;
+        return;
+    case 2:
+        if (func_02091bfc() != 0) return;
+        self->f8 = 3;
+    case 3:
+        if (func_02091bfc() != 0) return;
+        func_0210641c();
+        self->f8 = 4;
+    case 4:
+        r5 = 1;
+        r4 = func_02106450();
+        if (r4 == 4) return;
+        switch (r4) {
+        case 0:
+            self->f8 = 10;
+            break;
+        case 1:
+            data_02132400.f8->f435 = func_020cb288(data_02132400.f8->f6)[0x2d];
+            self->f8 = 5;
+            r5 = 8;
+            break;
+        case 2:
+            self->f8 = 10;
+            r5 = 4;
+            break;
+        }
+        func_0210647c();
+        if (r4 != 1) {
+            if (data_02132400.f8 != 0) {
+                fr(data_02132400.f8);
+                data_02132400.f8 = 0;
+            }
+            func_020e0f6c();
+            func_020a3924(data_0212f280);
+            data_0212f280 = 0;
+            func_02084d38(0x11);
+            func_02041e10();
+            func_02088120(2, 1);
+        }
+        func_02093d0c(r5);
+        return;
+    case 5:
+        if (func_020a9904() == 0) return;
+        func_020af770((u16)(data_02132400.f8->f435 + 0x428b));
+        self->f8 = 7;
+        return;
+    case 6:
+        if (func_020a9904() == 0) return;
+        func_020af770((u16)(data_02132400.f8->f435 + 0x428b));
+        func_020917dc(2);
+        self->f8 = 7;
+    case 7:
+        if (func_020a9fd4() == 0) return;
+        if (func_02091bfc() != 0) return;
+        func_ov007_02135440(data_02132400.f8->f6, data_02132400.f8->f684);
+        self->f8 = 8;
+    case 8:
+        data_02132400.f8->f434 = func_ov007_02135488();
+        if (data_02132400.f8->f434 == 0) return;
+        func_ov007_021354cc((u8 *)data_02132400.f8 + 0x46c);
+        func_ov007_0213554c();
+        self->f8 = 9;
+    case 9:
+        if (func_020ab878() == 0) return;
+        if (data_02132400.f8->f434 == 2) {
+            data_02132400.f8->f684 = (u8 *)data_02132400.f8 + 0x46c;
+            func_020e0f6c();
+            func_020a3924(data_0212f280);
+            data_0212f280 = 0;
+            func_02084d38(0x11);
+            func_02041e10();
+            v = 10;
+            self->f8 = v;
+        } else {
+            data_02132400.f8->f684 = 0;
+            v = 3;
+            self->f8 = v;
+            v = 9;
+        }
+        func_02093d0c(v);
+        return;
+    case 10:
+        return;
+    }
+}

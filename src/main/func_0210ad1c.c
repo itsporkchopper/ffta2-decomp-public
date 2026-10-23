@@ -1,0 +1,107 @@
+#pragma opt_lifetimes off
+#include "types.h"
+
+typedef struct {
+    u16 h0;
+    u8 pad2[2];
+    u8 b4;
+    u8 pad5[0xd];
+    u8 b12;
+    u8 pad13[0x11];
+    u8 b24 : 1;
+} Ent;
+
+typedef struct {
+    u8 pad0[8];
+    u32 f8;
+    u8 padc[0xc];
+    u32 f18;
+    u8 pad1c[0xb];
+    u8 b27;
+} Obj;
+
+extern Ent *func_020cb3bc(u32 a);
+extern u32 func_020850f8(u32 a, u32 b, u32 *c);
+extern void func_020b02dc(Obj *o, u32 h, u32 sz);
+extern s32 func_0204aa60(u32 h);
+extern u32 func_0204b328(u32 h);
+extern void func_0204abc8(u8 *d, u32 s);
+extern void func_0204ac60(u8 *d, u8 *s, u32 t);
+extern BOOL func_02048a78(u32 id);
+
+void func_0210ad1c(u32 base, u32 h, u32 id, u8 *dst)
+{
+    Obj *d;
+    s32 ok;
+    Ent *e = 0;
+    s32 i;
+    u32 x;
+    Obj *b;
+    Obj *a;
+    u32 sz = 0;
+    Obj *c;
+    Obj *p;
+    if (id != 0 && id < 0x19c) ok = 1; else ok = 0;
+    if (ok != 0) e = func_020cb3bc(id);
+    for (i = 0; i < 4; i++) ((Obj **)h)[i]->b27 = 1;
+    a = ((Obj **)h)[0];
+    b = ((Obj **)h)[1];
+    c = ((Obj **)h)[2];
+    d = ((Obj **)h)[3];
+    p = a;
+    if (id != 0 && e != 0 && e->b12 != 0) {
+        p = b;
+        b = d;
+        d = a;
+    }
+    h = func_020850f8((u16)(id + 0x9858), 0, &sz);
+    p->f18 = base;
+    func_020b02dc(p, h, sz);
+    p->f8 |= 0x400000;
+    if (h != 0) base += func_0204aa60(h) << 6;
+    if (h != 0) h = func_0204b328(h);
+    b->f18 = base;
+    func_020b02dc(b, h, 0);
+    b->f8 |= 0x400000;
+    if (h != 0) base += func_0204aa60(h) << 6;
+    if (h != 0) h = func_0204b328(h);
+    d->f18 = base;
+    func_020b02dc(d, h, 0);
+    d->f8 |= 0x400000;
+    if (id != 0 && e != 0) {
+        x = func_020850f8((u16)(e->h0 + 0x4662), 0, &sz);
+        func_0204abc8(dst, x);
+        if (func_02048a78(id) != 0) {
+            if (e->b24 == 1) {
+                x = func_020850f8(0x4661, 0, &sz);
+                func_0204ac60(dst, dst, x);
+            } else {
+                x = func_020850f8(0x4660, 0, &sz);
+                func_0204ac60(dst, dst, x);
+            }
+        }
+        if (e->b4 != 0) {
+            x = func_020850f8(0x465f, 0, &sz);
+            func_0204ac60(dst, dst, x);
+            x = func_020850f8((u16)(e->b4 + 0x46bc), 0, &sz);
+            func_0204ac60(dst, dst, x);
+        }
+        if (e->b12 != 0) {
+            h = func_020850f8((u16)(e->b12 + 0x46c4), 0, &sz);
+            func_020b02dc(d, h, sz);
+        }
+        if (h != 0) base += func_0204aa60(h) << 6;
+        c->f18 = base;
+        func_020b02dc(c, dst, sz);
+    } else {
+        if (id >= 0x19c && id < 0x1af) ok = 1; else ok = 0;
+        if (ok != 0) {
+            if (h != 0) base += func_0204aa60(h) << 6;
+            c->f18 = base;
+            func_020b02dc(c, func_020850f8(0x4686, 0, &sz), sz);
+        } else {
+            func_020b02dc(c, 0, 0);
+        }
+    }
+    c->f8 |= 0x400000;
+}

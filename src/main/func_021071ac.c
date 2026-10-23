@@ -107,6 +107,8 @@ s32 func_021071ac(S *self, M *msg)
         break;
     case 8: {
         s32 i;
+        E *a;
+        E *b;
         u8 cnt;
         u8 n;
         s32 buf[4];
@@ -117,8 +119,8 @@ s32 func_021071ac(S *self, M *msg)
         goto cond1;
     body1:
         {
-            E *a = self->e88[i];
-            E *b = self->ea8[i];
+            a = self->e88[i];
+            b = self->ea8[i];
             if (data_02132410.f8->fa24[i] == 1) {
                 a->f8 &= ~0x400000;
                 b->f8 &= ~0x400000;
@@ -141,19 +143,23 @@ s32 func_021071ac(S *self, M *msg)
     cond1:
         if (i >= 0) goto body1;
         n = 0;
-        for (i = 0; i < 8; i++) {
-            if (data_02132410.f8->fa24[i] == 0) {
-                n++;
-                if (self->f218 != 0) {
-                    E *e = self->e88[i];
-                    buf[0] = self->f1c + e->fc;
-                    buf[1] = self->f1e + e->fe;
-                    buf[2] = buf[0] + e->f10;
-                    buf[3] = buf[1] + e->f12;
-                    func_020ca730(self->fd4, buf, 4);
-                }
+        i = 0;
+        goto cond2;
+    body2:
+        if (data_02132410.f8->fa24[i] == 0) {
+            n++;
+            if (self->f218 != 0) {
+                E *e = self->e88[i];
+                buf[0] = self->f1c + e->fc;
+                buf[1] = self->f1e + e->fe;
+                buf[2] = buf[0] + e->f10;
+                buf[3] = buf[1] + e->f12;
+                func_020ca730(self->fd4, buf, 4);
             }
         }
+        i++;
+    cond2:
+        if (i < 8) goto body2;
         self->f218 = 0;
         if (n <= 1) {
             self->fcc->f8 &= ~0x400000;

@@ -911,3 +911,12 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `*(u32 *)&fl |= N` for single orr/bic.
 - A value read before a call and reused after it forces a callee-saved
   copy; put the read and each call in separate statements in ROM order.
+- A param the ROM keeps in r4 ahead of the locals: copy it into a local
+  declared first (`s32 a = a0;`) under `opt_lifetimes off` +
+  `opt_common_subs off`; it works when the copy is reassigned later.
+- A void-looking function whose early-out returns a stale r0 (`popeq` with
+  no `mov r0`) returns a pointer: declare the param type and `return o`.
+- Open: the ROM gives the earlier-defined local or param the lower
+  callee-saved register (id=r4, i=r6) where mwcc gives the reverse;
+  declaration permutations do not close it (func_020fdb9c, func_020fe260,
+  func_020fdfdc, func_020fd948).

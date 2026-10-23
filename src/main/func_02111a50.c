@@ -1,0 +1,18 @@
+#include "types.h"
+
+extern struct { u8 f0, f1; u8 pad_a[2]; u16 h4; u8 pad_b[2]; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u32 f1c; u32 f20; u32 f24; u32 f28; u32 f2c; u32 f30; u32 f34; u32 f38; u8 pad_c[0x5a]; u16 h96; u8 pad_d[4]; u32 f9c; } data_02132634;
+extern struct { u8 pad[0x9c]; s16 h9c; s16 h9e; } data_02132c14;
+extern u8 data_0211e88c[];
+extern void func_02111a24(void);
+extern void func_02102d6c(void *p, u32 v, s32 a, s32 b, s32 c, s32 d, s32 e);
+extern void func_0210de50(s32 a, s32 b, s32 c);
+
+void func_02111a50(void)
+{
+    if (data_02132634.h4 == 0) {
+        func_02111a24();
+        return;
+    }
+    func_02102d6c(data_0211e88c, (u16)(data_02132634.h4 + 0x2af8), data_02132c14.h9c, data_02132c14.h9e, 1, 0, 0);
+    func_0210de50(6, data_02132634.h4, 1);
+}

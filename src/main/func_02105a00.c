@@ -196,8 +196,12 @@ s32 func_02105a00(S *s)
         case 0:
             s->f98 = func_ov007_0213deb0(s->f98);
             if (s->f98 != 0) break;
-            if (data_02132400.f8->f4 == 1) return 9;
-            return 3;
+            switch (data_02132400.f8->f4) {
+            case 1:
+                return 9;
+            default:
+                return 3;
+            }
         case 1:
             s->f98 = func_0210cd40(s->f98);
             if (s->f98 != 0) break;
@@ -216,8 +220,13 @@ s32 func_02105a00(S *s)
         switch (data_02132400.f8->f1) {
         case 0:
             return 0xa;
+        case 1:
+        case 2:
+            break;
         case 3:
             return 0x13;
+        case 4:
+            break;
         }
         break;
     case 10:
@@ -268,6 +277,10 @@ s32 func_02105a00(S *s)
             r4 = func_02105844(s);
             if (r4 != 0) return r4;
             break;
+        case 1:
+        case 2:
+        case 4:
+            break;
         }
         break;
     case 11:
@@ -283,6 +296,10 @@ s32 func_02105a00(S *s)
             if (s->f9c != 0) break;
             if (s->f7d != 1) return 0x11;
             return 0x16;
+        case 1:
+        case 2:
+        case 4:
+            break;
         }
         break;
     case 12:

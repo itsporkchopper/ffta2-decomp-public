@@ -1,0 +1,95 @@
+#include "types.h"
+
+typedef struct { u32 f0; } M;
+typedef struct { s16 x; s16 y; } Pt;
+typedef struct { Pt p[4]; } Q;
+typedef struct { u8 pad[4]; s16 f4; s16 f6; u16 f8; u16 fa; } P;
+
+typedef struct {
+    u8 pad0[0x24];
+    u8 f24[0x80 - 0x24];
+    s32 f80;
+    u8 f84;
+    u8 pad2[0xc8 - 0x85];
+    s32 fc8;
+} S;
+
+typedef struct { u8 b0 : 1; } Fl;
+typedef struct { u32 f0; s32 f4; } G;
+typedef struct { u32 f0; u32 f4; G *f8; } H;
+
+extern char abs_000023de[];
+extern H data_02132410;
+extern const Q data_0211b808;
+extern P *func_020b1084(void *, u32, u32, void *);
+extern void func_020b278c(S *, s32, s32, u32, u32);
+extern void func_020b2574(S *, Q *);
+extern s32 func_020a1768(u32, u32);
+extern void func_02107854(u32, u32);
+extern void func_0210a9e0(u32, u32);
+extern void func_020e0efc(u32, u32, u32);
+extern void func_020e0ac0(u32, u32, s32, u32);
+extern void func_020e0b90(u32);
+extern void func_020b25c8(s32);
+extern void func_020a18a4(u32, s32 *);
+extern void func_021077b0(S *);
+extern s32 func_020b27f8(S *, u32);
+
+s32 func_021078a0(S *self, M *msg)
+{
+    switch (msg->f0) {
+    case 1: {
+        P *p;
+        Q q;
+        u32 k = data_02132410.f4;
+        if (self == 0) {
+            p = 0;
+        } else {
+            p = func_020b1084(self->f24, k, 5, self);
+        }
+        func_020b278c(self, p->f4, p->f6, p->f8, p->fa);
+        q = data_0211b808;
+        func_020b2574(self, &q);
+        self->f84 &= ~2;
+        self->fc8 = -1;
+        break;
+    }
+    case 3:
+        if (self->fc8 == -1) self->fc8 = func_020a1768(1, 0x3200);
+        if (data_02132410.f8 != 0) {
+            if (data_02132410.f8->f4 != 2) {
+                func_02107854(0, -0x4a);
+            } else {
+                func_0210a9e0(0, -0x4a);
+            }
+            func_020e0efc(0, 0, 0);
+            func_020e0efc(2, 0, 0xad);
+            func_020e0ac0(0, 0x4a, (s32)abs_000023de, 0);
+        }
+        if (self->f80 != 0) func_020b25c8(self->f80);
+        ((Fl *)&self->f84)->b0 = 1;
+        break;
+    case 5:
+        self->f84 |= 2;
+        break;
+    case 8:
+        func_021077b0(self);
+        break;
+    case 4:
+        func_020e0b90(0x4a);
+        self->f84 &= ~2;
+        self->f84 &= ~4;
+        break;
+    case 6:
+        if (self->fc8 != -1) {
+            func_020a18a4(1, &self->fc8);
+            self->fc8 = -1;
+        }
+        func_020e0efc(2, 0, 0);
+        self->f84 |= 4;
+        break;
+    default:
+        return func_020b27f8(self, 0);
+    }
+    return 0;
+}

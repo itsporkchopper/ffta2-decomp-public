@@ -1,0 +1,108 @@
+#include "types.h"
+
+typedef struct {
+    u32 pad : 22;
+    u32 f : 1;
+} B8;
+
+typedef struct {
+    u8 pad[8];
+    u32 f8_pad : 22;
+    u32 b22 : 1;
+    u32 f8_pad2 : 4;
+    u32 b27 : 1;
+} E;
+
+typedef struct {
+    u8 pad[0x9e];
+    s16 h9e;
+    u8 pad2[2];
+    s16 ha2;
+    s16 ha4;
+    s16 ha6;
+    s16 ha8;
+} A;
+
+typedef struct {
+    u8 pad[0x90];
+    u16 *f90;
+    u8 *f94;
+    u8 pad2[0x1e4 - 0x98];
+    u8 *f1e4;
+    A *f1e8;
+} O;
+
+typedef struct { u8 pad[5]; u8 b5; } R;
+
+typedef struct { u32 a, b, c; } Row;
+typedef struct { Row r[4]; } Tab;
+
+extern const Tab data_0211b868;
+
+extern R *func_020cb444(u32 a);
+extern E *func_020b1888(void *p, u32 id);
+extern u8 func_020a51d4(void *a, u32 b);
+extern void func_020b0dd4(void *p, s32 a, void *b, s32 c);
+extern void func_020b0b7c(void *p, s32 v);
+extern void func_020b020c(void *p, u32 v, u32 z);
+extern s32 func_020f151c(u32 id);
+extern void func_020afc78(void *p, s32 a, s32 b);
+extern void func_020afb64(void *p, s32 v);
+
+u32 func_0210b5e4(O *o, void *sub, s32 unused, u32 idx)
+{
+    Tab t;
+    s32 a;
+    u32 fl;
+    u32 id;
+    s32 z;
+    R *p;
+    s32 k;
+    s32 i1;
+    s32 i2;
+    void *addr;
+    E *e;
+    u32 r;
+
+    t = data_0211b868;
+    z = 0;
+    id = o->f90[idx];
+    fl = o->f94[idx];
+    a = 0;
+    p = func_020cb444(id);
+    if (p == 0) return z;
+    if (fl & 1) a = 1;
+    func_020b1888(sub, 0x2c)->b22 = (fl & 2) != 0;
+    if (o->f1e8 == 0) {
+        i1 = 0;
+    } else {
+        i1 = o->f1e8->h9e * o->f1e8->ha6 + (o->f1e8->ha8 + o->f1e8->ha2);
+    }
+    addr = o->f1e4 + ((idx - i1) << 7);
+    r = func_020a51d4(addr, id);
+    e = func_020b1888(sub, 0x10);
+    func_020b0dd4(e, 0, addr, 0x80);
+    func_020b0b7c(e, r);
+    e = func_020b1888(sub, 4);
+    func_020b020c(e, (u16)(id + 0x2af8), 0);
+    e->b27 = a;
+    func_020afc78(func_020b1888(sub, 5), 0, func_020f151c(id));
+    k = p->b5 >= 2 ? p->b5 - 2 : 0;
+    func_020b1888(sub, 9)->b22 = t.r[k].a;
+    func_020b1888(sub, 10)->b22 = t.r[k].b;
+    func_020b1888(sub, 11)->b22 = t.r[k].c;
+    if (o->f1e8 == 0) {
+        i2 = 0;
+    } else {
+        i2 = o->f1e8->h9e * (o->f1e8->ha6 + o->f1e8->ha4) + (o->f1e8->ha8 + o->f1e8->ha2);
+    }
+    if (idx == i2) z = 1;
+    func_020b1888(sub, 0xd)->b22 = z == 0;
+    func_020b1888(sub, 0xe)->b22 = z;
+    func_020b1888(sub, 1)->b22 = z;
+    func_020b1888(sub, 2)->b22 = z;
+    func_020b1888(sub, 3)->b22 = z;
+    func_020afb64(func_020b1888(sub, 0x11), 0);
+    func_020afb64(func_020b1888(sub, 0x17), 0);
+    return 1;
+}

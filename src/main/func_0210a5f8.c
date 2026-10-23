@@ -1,0 +1,39 @@
+#include "types.h"
+
+typedef struct {
+    u32 f0;
+    u32 f4;
+    u8 *f8;
+    u32 fc;
+    u8 f10;
+    u8 f11;
+    u8 f12;
+    u8 pad13;
+    u32 f14;
+    u32 pad18;
+    u32 pad1c;
+    u32 f20;
+} G;
+
+typedef struct {
+    u32 f0;
+    u32 lo : 16;
+    u32 fl : 1;
+} P;
+
+extern G data_02132410;
+extern s32 func_020f151c(u32 a);
+
+u32 func_0210a5f8(P *p)
+{
+    u8 *t;
+    if (p != 0 && (t = data_02132410.f8) != 0) {
+        p->lo = *(u16 *)(t + t[0xa09] * 2 + 8);
+        p->f0 = *(u32 *)(data_02132410.f8 + 0xa10);
+        if (data_02132410.f20 == 8 || data_02132410.f20 == 0xa) {
+            if (func_020f151c((u16)p->lo) == 99) p->fl = 1;
+            else p->fl = 0;
+        }
+    }
+    return data_02132410.f20;
+}

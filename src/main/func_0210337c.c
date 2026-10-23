@@ -15,11 +15,11 @@ void func_0210337c(O *o)
     float t, r8, r9;
     s32 i;
     a = (float)s->h10 / 100.0f;
-    pts[2].x = pts[1].x = pts[0].x = a;
+    pts[0].x = pts[1].x = pts[2].x = a;
     c = (float)s->h14 / 100.0f;
-    pts[2].z = pts[1].z = pts[0].z = c;
+    pts[0].z = pts[1].z = pts[2].z = c;
     b = (float)s->h12 / 100.0f;
-    pts[2].y = pts[0].y = b;
+    pts[0].y = pts[2].y = b;
     pts[1].y = 0.64f + b;
     s->f24 = 0x1000;
     s->f28 = 0x1000;

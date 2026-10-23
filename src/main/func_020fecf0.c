@@ -18,6 +18,7 @@ void func_020fecf0(O *o)
     u32 v;
     u16 *p;
     u32 w;
+    u32 k;
     u16 x;
     i = 0;
     goto c1;
@@ -31,10 +32,10 @@ e1:
     w = func_020f6458();
     o->b85 = w;
     if ((w & 0xff) > 3) o->b85 = 3;
-    i = 0;
+    k = 0;
     goto c2;
 b2:
-    id = data_0211b658[i];
+    id = data_0211b658[k];
     v = func_020d0c50(id);
     if ((s32)v >= (s32)n) {
         v = (func_0201eb88(0) >> 16) % n;
@@ -42,14 +43,14 @@ b2:
         func_020d0c78(id, v + 1);
     }
     p = func_020cb930(v);
-    switch (i) {
+    switch (k) {
     case 0: x = p[0]; break;
     case 1: x = p[1]; break;
     default: x = p[2]; break;
     }
-    o->h86[i] = x;
+    o->h86[k] = x;
     func_020f1358(id, 1);
-    i++;
+    k++;
 c2:
-    if ((s32)i < (s32)o->b85) goto b2;
+    if ((s32)k < (s32)o->b85) goto b2;
 }

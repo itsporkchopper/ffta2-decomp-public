@@ -1,0 +1,26 @@
+#include "types.h"
+
+extern void func_0201ee98(u32 a);
+extern void func_0201f698(u32 a);
+extern void func_02113fac(void);
+extern void func_02113fc0(void);
+extern void func_0201ee78(u32 a);
+extern void func_0210cf14(u32 a);
+extern u32 func_0210db3c(u32 a, void *p);
+extern void func_0210da34(void *p);
+
+u32 func_0210dca4(u32 a)
+{
+    u32 r;
+    u32 t;
+    func_0201ee98(1);
+    func_0201f698(1);
+    func_02113fac();
+    r = func_0210db3c(a, &t);
+    func_0210da34(&t);
+    func_02113fc0();
+    func_0201f698(0);
+    func_0201ee78(1);
+    func_0210cf14(0);
+    return r;
+}

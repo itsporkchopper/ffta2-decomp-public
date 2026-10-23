@@ -23,7 +23,7 @@ extern void func_0201db30(s32 a, void *b, s32 c, s32 d);
 
 void func_0210a690(u32 a, u8 b)
 {
-    u32 st = data_0211e82c.f4;
+    u32 st = ((volatile typeof(data_0211e82c) *)&data_0211e82c)->f4;
     data_02132410.f20 = 1;
     if (st != 9) return;
     data_02132410.fc = a;

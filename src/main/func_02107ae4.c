@@ -1,0 +1,140 @@
+#include "types.h"
+typedef struct { u32 pad : 27; u32 b27 : 1; u32 rest : 4; } F8;
+typedef struct { u32 pad : 22; u32 b22 : 1; u32 rest : 9; } F9;
+typedef struct { u32 f0; u32 f4; F8 *dummy; } X;
+typedef struct { u8 pad[8]; F8 f8; } B;
+typedef struct { u8 pad[8]; F9 f8; } C;
+typedef struct { u8 pad[0x9e]; s16 f9e; s16 fa0; s16 fa2; s16 fa4; s16 fa6; s16 fa8; } W;
+typedef struct {
+    u8 pad0[0x84];
+    u8 f84 : 1;
+    u8 pad85[3];
+    W *f88;
+    u8 pad8c[0x148];
+    s32 *f1d4;
+    u8 pad1d8[4];
+    void *f1dc;
+    void *f1e0;
+    void *f1e4;
+    void *f1e8;
+    void *f1ec;
+    B *f1f0;
+    u8 pad1f4[8];
+    C *f1fc;
+    void *f200;
+    u8 pad204[8];
+    void *f20c;
+} O;
+typedef struct {
+    u32 f0;
+    u32 f4;
+    u16 h8[0x500];
+    u8 ba08;
+    u8 ba09;
+    u8 pada[2];
+    u16 *fa0c;
+    s32 fa10;
+} Q;
+typedef struct { u8 pad[0x24]; u8 lo : 5; u8 f5 : 1; u8 rest : 2; } E;
+extern struct { u32 f0; u32 f4_unused; Q *f8; } data_02132410;
+extern void func_020afb64(void *o, s32 f);
+extern void func_020afc78(void *o, s32 a, s32 b);
+extern void func_020b020c(void *o, u32 a, s32 b);
+extern u32 func_020f1534(u32 id);
+extern u32 func_020f151c(u32 id);
+extern s32 func_0210ab28(u32 id);
+extern s32 func_02106eec(u32 id);
+extern s32 func_02107140(u32 id, s32 a, u32 b);
+extern s32 func_02107174(u32 id, u32 a, u32 b);
+extern void func_020b0dd4(void *o, s32 a, s32 b, s32 c);
+extern u32 func_020b3968(W *w);
+extern void *func_020a51d4(s32 a, u32 id);
+extern void func_020b0b7c(void *o, void *p);
+extern E *func_020cb3bc(u32 id);
+extern s32 func_0210a4d8(u32 id);
+
+static inline s32 inr(u32 id) { if (id != 0 && id < 0x19c) return 1; return 0; }
+s32 func_02107ae4(O *o, s32 x, s32 y, u32 idx)
+{
+    s32 r6;
+    u32 r8;
+    s32 base;
+    u32 r7;
+    s32 cur;
+    s32 r9;
+    u32 id;
+    W *w;
+
+    w = o->f88;
+    if (w == 0) {
+        base = 0;
+    } else {
+        base = w->fa8 + w->fa2 + w->f9e * w->fa6;
+    }
+    id = data_02132410.f8->h8[idx];
+    r9 = idx - base;
+    if (w == 0) {
+        cur = 0;
+    } else {
+        cur = w->fa8 + w->fa2 + w->f9e * (w->fa6 + w->fa4);
+    }
+    if (idx == cur) {
+        func_020afb64(o->f1dc, 1);
+    } else {
+        func_020afb64(o->f1dc, 0);
+    }
+    func_020b020c(o->f1f0, (u16)(data_02132410.f8->h8[idx] + 0x2af8), 0);
+    r7 = func_020f1534(id) & 0xff;
+    r8 = func_020f151c(id) & 0xff;
+    if (data_02132410.f8->f4 == 0) {
+        r6 = func_0210ab28(id);
+        if (func_02107140(id, r6, r8) != 0) {
+            o->f1f0->f8.b27 = 1;
+        } else {
+            o->f1f0->f8.b27 = 0;
+        }
+    } else if (data_02132410.f8->f4 == 1) {
+        r6 = func_02106eec(id);
+        if (func_02107174(id, r7, r8) != 0) {
+            o->f1f0->f8.b27 = 1;
+        } else {
+            o->f1f0->f8.b27 = 0;
+        }
+    } else if (data_02132410.f8->f4 == 2) {
+        r6 = func_0210ab28(id);
+        if (func_02107140(id, r6, r8) == 2 || (((u8 *)data_02132410.f8 + data_02132410.f8->fa10 * 256)[idx + 0x208] & 1)) {
+            o->f1f0->f8.b27 = 1;
+        } else {
+            o->f1f0->f8.b27 = 0;
+        }
+    }
+    func_020afb64(o->f200, 0);
+    func_020afb64(o->f1ec, 1);
+    func_020afb64(o->f1e8, 1);
+    func_020afb64(o->f1e4, 1);
+    func_020afc78(o->f1ec, 0, r6);
+    func_020afc78(o->f1e8, 0, r7);
+    func_020afc78(o->f1e4, 0, r8);
+    if (o->f84 == 1) {
+        func_020b0dd4(o->f20c, 0, o->f1d4[r9], 0x80);
+        if (r9 == (s32)func_020b3968(o->f88) - 1 || r9 == data_02132410.f8->ba08 - 1) {
+            o->f84 = 0;
+        }
+    }
+    func_020b0b7c(o->f20c, func_020a51d4(o->f1d4[r9], id));
+    if (inr(id) != 0) {
+        if (func_020cb3bc(id)->f5 == 1) {
+            func_020afb64(o->f1e0, 1);
+        } else {
+            func_020afb64(o->f1e0, 0);
+        }
+    } else {
+        func_020afb64(o->f1e0, 0);
+    }
+    if (data_02132410.f8->f4 != 1 && func_0210a4d8(id) != 0) {
+        o->f1fc->f8.b22 = 1;
+    } else {
+        o->f1fc->f8.b22 = 0;
+    }
+    return 1;
+}

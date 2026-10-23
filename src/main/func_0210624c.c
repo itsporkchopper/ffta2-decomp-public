@@ -1,0 +1,101 @@
+#include "types.h"
+
+typedef struct { u32 f0; } M;
+typedef struct {
+    u8 pad[0x7c];
+    u8 f7c;
+    u8 f7d;
+    u8 pad2[2];
+    u32 f80;
+    u8 pad3[0x94 - 0x84];
+    u32 f94;
+    u32 f98;
+    u32 f9c;
+    u32 fa0;
+    u32 fa4;
+} S;
+typedef struct { u8 f0; u8 pad; u8 pad2[4]; u16 f6; } G;
+typedef struct { void *f0; u32 f4; G *f8; } H;
+
+extern H data_02132400;
+extern u8 data_0211b738[];
+extern u32 func_020e501c(void *, u32, void *);
+extern void func_020b278c(S *, s32, s32, u32, u32);
+extern void func_ov007_0213d78c(u32);
+extern void func_ov007_0213d7ac(u32);
+extern void func_0210cc20(u32);
+extern void func_020f54d0(void);
+extern void func_020b25c8(S *);
+extern s32 func_020f5268(u32);
+extern void func_02105460(S *, u32);
+extern u32 func_02105a00(void);
+extern void func_020b1fdc(u32);
+extern void func_ov007_0213dedc(u32);
+extern void func_020e50b8(u32);
+extern s32 func_020b27f8(S *, u32);
+
+static inline void fr(u32 x)
+{
+    if (x != 0) func_020b1fdc(x);
+}
+
+s32 func_0210624c(S *self, M *msg)
+{
+    switch (msg->f0) {
+    case 1:
+        self->f7d = 0;
+        self->f80 = 0;
+        self->f94 = 0;
+        self->f98 = 0;
+        self->f9c = 0;
+        self->fa0 = 0;
+        self->fa4 = func_020e501c(data_0211b738, 0x17, self);
+        self->f7c = 1;
+        func_020b278c(self, 0, 0, 0x100, 0xc0);
+        func_ov007_0213d78c(1);
+        func_ov007_0213d7ac(0);
+        func_0210cc20(1);
+        data_02132400.f0 = self;
+        break;
+    case 7:
+        func_020f54d0();
+        func_020b25c8(self);
+        break;
+    case 5: {
+        u32 k = 2;
+        if (data_02132400.f8->f6 != 0) {
+            if (func_020f5268(data_02132400.f8->f6) != 0) {
+                if (data_02132400.f8->f0 == 0) k = 6; else k = 0xc;
+            } else {
+                if (data_02132400.f8->f0 == 0) k = 9; else k = 0xd;
+            }
+        }
+        func_02105460(self, k);
+        break;
+    }
+    case 8: {
+        u32 r = func_02105a00();
+        if (r != 0) func_02105460(self, r);
+        break;
+    }
+    case 2:
+        if (self->f94 != 0) {
+            fr(self->f94);
+            self->f94 = 0;
+        }
+        if (self->f98 != 0) {
+            func_ov007_0213dedc(self->f98);
+            self->f98 = 0;
+        }
+        if (self->f9c != 0) {
+            func_ov007_0213dedc(self->f9c);
+            self->f9c = 0;
+        }
+        func_020e50b8(self->fa4);
+        data_02132400.f0 = 0;
+        break;
+    default:
+        return func_020b27f8(self, 0);
+    }
+    return 0;
+}
