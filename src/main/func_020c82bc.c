@@ -10,12 +10,12 @@ extern s32 func_020c8240(u8 *s, s32 a, s32 b, s32 c, s32 d, u8 *e, u8 *f, u8 *g,
 s32 func_020c82bc(u8 *self, s32 a, s32 b, s32 c, u16 *out, u8 *e, u8 *f)
 {
     struct { u8 pr[4]; u16 h; u32 id; } w;
-    L *l;
+    u8 *e2;
     s32 i;
+    L *l;
     s32 j;
     s32 r;
     R *x;
-    u8 *e2;
     u8 *f2 = f;
     w.pr[0] = self[4];
     w.pr[1] = self[5];

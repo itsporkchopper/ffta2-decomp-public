@@ -816,3 +816,5 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `s->f *= -1` gives `mvn; mul`. A switch listing `case 1: case 2:` before
   `case 0:` gives `ands; beq; cmp 1; cmpne 2`.
 - `g->e[(u32)i]` turns smlabb into mla for an s16 loop variable.
+- An s16 local used as a multiplier gives smulbb. `u8 f:1` bitfields read
+  with ldrb; `u32 f:1` uses a 4-byte ldr and shifts later offsets.

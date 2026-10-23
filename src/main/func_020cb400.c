@@ -1,0 +1,17 @@
+#include "types.h"
+
+extern u8 *func_020caed0(u32 id);
+
+u8 *func_020cb400(s32 idx)
+{
+    u8 *t = func_020caed0(17);
+    if (t == 0) {
+        return 0;
+    }
+    if (idx < 412) {
+        idx = 412;
+    } else if (idx > 430) {
+        idx = 430;
+    }
+    return t + (idx - 412) * 8;
+}

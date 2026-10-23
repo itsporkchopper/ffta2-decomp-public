@@ -1,4 +1,9 @@
 #include "types.h"
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+#pragma opt_loop_invariants off
 typedef struct N { struct N *next; u8 p0[0xc]; u32 f10; u32 f14; u32 f18; u32 f1c; u32 f20; u16 f24; } N;
 typedef struct { u32 f0; u16 h4; u16 pad; } E;
 typedef struct { u32 f0; u8 f4, f5, f6, f7, f8, f9, pa, pb; } R;

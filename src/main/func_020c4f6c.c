@@ -25,24 +25,24 @@ extern u8 func_0201eb88(u32 a);
 #pragma opt_strength_reduction off
 s32 func_020c4f6c(S *s, u32 a, u32 c, s32 flag)
 {
-    u32 lim;
-    u8 *q;
-    u32 id;
-    u8 *base0;
-    u8 *base1;
-    s32 cnt;
-    s32 n1;
-    s32 k;
     s32 j;
-    Pr buf[10];
-    Res res;
-    Pr *p;
-    Pr *r7;
+    u8 *base0;
     s32 m;
-    s32 r;
+    s32 cnt;
+    Pr buf[10];
     u8 *q2;
+    u32 lim;
     u8 *e;
+    Res res;
     s32 x;
+    s32 r;
+    s32 k;
+    Pr *r7;
+    u32 id;
+    u8 *q;
+    Pr *p;
+    s32 n1;
+    u8 *base1;
     s32 y;
 
     if (flag >= 0) {
@@ -85,10 +85,8 @@ jb:
     if (e == 0) {
         return s->n;
     }
-    e[4] = q2[0];
-    e[5] = q2[1];
-    e[6] = q2[2];
-    e[7] = q2[3];
+    *(Pr *)(e + 4) = *(Pr *)q2;
+    *(Pr *)(e + 6) = *(Pr *)(q2 + 2);
     e[6] = r;
     e[7] = func_0201eb88(0);
     e[2] = p->x;

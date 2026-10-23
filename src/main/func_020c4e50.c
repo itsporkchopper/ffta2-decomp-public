@@ -2,6 +2,7 @@
 
 typedef struct { u32 f0; u8 pad4[4]; u8 w; u8 h; u8 pad[0x1084 - 0xa]; s32 n; } S;
 typedef struct { u8 f[8]; } E;
+typedef struct { u8 x, y; } Pr;
 
 extern s32 func_020b5424(u32 a, u32 b);
 extern s32 func_020c0300(u32 a, u32 b, u32 x, u32 y);
@@ -39,10 +40,8 @@ ib:
         if (e == 0) {
             return s->n;
         }
-        e->f[4] = q[0];
-        e->f[5] = q[1];
-        e->f[6] = q[2];
-        e->f[7] = q[3];
+        *(Pr *)(e->f + 4) = *(Pr *)q;
+        *(Pr *)(e->f + 6) = *(Pr *)(q + 2);
         e->f[7] = func_0201eb88(0);
         e->f[0] = i;
         e->f[1] = jj;

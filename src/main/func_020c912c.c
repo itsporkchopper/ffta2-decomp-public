@@ -12,13 +12,17 @@ s32 func_020c912c(u8 *self, u32 id, u8 *out)
 {
     u8 *base;
     u16 *cnt;
-    s32 x, y;
+    s32 x;
+    s32 y;
     s32 i;
     u8 *e;
-    s32 dx, dy;
+    s32 dx;
+    s32 dy;
     s32 r;
-    s32 fx, fy;
+    s32 fx;
+    s32 fy;
     s32 ys;
+    u32 yy;
     u8 pr[2];
     if ((*(u32 *)(self + 0x11008) & 2) == 0 || out == 0) return 0;
     base = self + 0x80 + *(s32 *)(self + 0x74) * 0x802;
@@ -29,23 +33,20 @@ s32 func_020c912c(u8 *self, u32 id, u8 *out)
     goto cy;
 by:
     {
-        u32 yy = y & 0xff;
+        yy = y & 0xff;
         ys = (s8)yy;
         x = 0;
         cnt = (u16 *)(base + 0x800);
         goto cx;
     bx:
         if (func_0205cc84(*(u32 *)self, (s8)(x & 0xff), ys) != 0) {
-            u32 k;
             e = func_020c2910(self, x & 0xff, yy);
             dx = func_02011d18(pr[1] - x);
             dy = func_02011d18(pr[0] - y);
             dx += dy;
             if (dx > 0xff) dx = 0xff;
             e[2] = dx;
-            k = *cnt;
-            *cnt = k + 1;
-            *(u16 *)(base + k * 2) = self[8] * yy + (x & 0xff);
+            ((u16 *)base)[((u16 *)base)[0x400]++] = self[8] * yy + (x & 0xff);
         }
         x++;
     cx:

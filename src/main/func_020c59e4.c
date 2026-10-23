@@ -16,7 +16,7 @@ extern s32 func_020c968c(S *s, s32 k, u32 id);
 extern s32 func_020c5758(S *s, u8 *list, u32 idx, u32 b, u32 c, u32 d, u32 e);
 extern void func_020c5850(S *s, s8 *buf, u32 c, u32 d, u8 *list, s32 count);
 extern W *func_020c0d74(S *s);
-extern s32 func_02019d3c(s32 a, s32 b);
+extern s32 _s32_div_f(s32 a, s32 b);
 extern u8 *func_020c2910(S *s, u32 x, u32 y);
 extern s32 func_020c56fc(S *s, s8 *buf, u32 x, u32 y);
 extern u32 func_020c41a4(S *s, s32 i, u8 *r, u8 *q);
@@ -34,13 +34,15 @@ s32 func_020c59e4(S *s, u32 id, s32 flag)
 {
     L l;
     s8 *buf;
-    s32 y, x;
+    s32 y;
+    s32 x;
     s32 k;
     Ent *ent;
     u32 o;
     u16 *cp;
     s32 wd;
-    u32 rx, ry;
+    u32 rx;
+    u32 ry;
     u8 *e2;
     s32 m;
     Pr *p;

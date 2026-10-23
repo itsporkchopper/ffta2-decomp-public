@@ -1,0 +1,36 @@
+#include "types.h"
+typedef struct { u8 p[0x9c]; u8 f9c : 1; u8 q[4]; u8 fa1; } S;
+extern S *func_020e89a0(void);
+extern void func_020ef480(void);
+extern s32 func_020ef450(void);
+extern s32 func_020d0c50(s32 n);
+void func_020cac64(s32 n)
+{
+    S *s = func_020e89a0();
+    s32 k = 0xc3;
+    u32 on = s->f9c;
+    s32 i = 0;
+    s32 k2 = k;
+    s32 r;
+    goto cond;
+body:
+    func_020ef480();
+    if (func_020d0c50(k2) != 0) {
+        if (on == 0) {
+            r = func_020d0c50(k);
+            if (r == func_020ef450()) {
+                on = 1;
+                s->fa1 |= 8;
+            }
+        } else {
+            r = func_020d0c50(0xc3);
+            if (r != func_020ef450()) {
+                on = 0;
+                s->fa1 &= ~8;
+            }
+        }
+    }
+    i++;
+cond:
+    if (i < n) goto body;
+}

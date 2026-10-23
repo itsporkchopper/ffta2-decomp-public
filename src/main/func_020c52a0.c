@@ -21,33 +21,34 @@ extern u8 *func_020c4bec(S *s);
 extern u8 func_0201eb88(u32 a);
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 s32 func_020c52a0(S *s, u32 a, u32 c, s32 flag)
 {
-    O *o;
-    u32 id;
-    u32 lim;
-    u8 *q;
-    s32 cnt;
     u8 *base0;
-    u8 *base1;
-    u8 *base2;
-    s32 k;
+    O *o;
     s32 n1;
     s32 j;
-    s32 m;
+    u8 *q;
     s32 n2;
-    s32 i;
-    Pr buf[10];
-    Pr *bk;
+    s32 y;
+    u8 *q2;
     Pr *p;
-    Pr *p2;
+    u8 *base1;
+    s32 i;
     s32 v;
     s32 r;
-    s32 r7;
-    u8 *q2;
-    u8 *e;
     s32 x;
-    s32 y;
+    Pr *bk;
+    u8 *base2;
+    u32 id;
+    Pr buf[10];
+    s32 m;
+    u32 lim;
+    s32 k;
+    s32 r7;
+    s32 cnt;
+    Pr *p2;
+    u8 *e;
 
     o = func_020c0dd0(s, a, c);
     if (o == 0) {
@@ -114,10 +115,8 @@ ib:
     if (e == 0) {
         return s->n;
     }
-    e[4] = q2[0];
-    e[5] = q2[1];
-    e[6] = q2[2];
-    e[7] = q2[3];
+    *(Pr *)(e + 4) = *(Pr *)q2;
+    *(Pr *)(e + 6) = *(Pr *)(q2 + 2);
     e[6] = r7;
     e[7] = func_0201eb88(0);
     e[2] = p->x;

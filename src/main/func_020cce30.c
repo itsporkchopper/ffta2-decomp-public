@@ -1,0 +1,20 @@
+#include "types.h"
+extern const char data_0211d6e4[];
+extern void func_01ff9218(void *, const char *, ...);
+extern s32 func_020ba3b4(s32, s32, s32, s32);
+extern void func_02096bec(s32, u8 *, u8 *);
+void func_020cce30(void *s)
+{
+    s32 a;
+    s32 *b;
+    s32 *c;
+    u8 pr[2];
+    func_01ff9218(s, data_0211d6e4, &a, &b, &c);
+    if (a < 0) {
+        a = (u8)func_020ba3b4(1, 0, 0, 0);
+        return;
+    }
+    func_02096bec(a, &pr[1], &pr[0]);
+    *b = pr[1];
+    *c = pr[0];
+}

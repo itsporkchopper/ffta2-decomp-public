@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 typedef struct { u8 p0[4]; u8 b4, b5; u8 p1[2]; u8 b8, b9; } S;
 extern s32 func_020984d8(s32 a);
 extern s32 func_020967dc(s32 a);
@@ -9,12 +10,12 @@ extern void func_020c4200(u8 *s, s32 k, u32 n);
 extern void func_020c41a4(u8 *s, s32 i, u8 *r, u8 *q);
 s32 func_020c8fc0(u8 *self, s32 a, s32 b, u8 *c)
 {
-    u8 *p;
-    u8 *base;
+    u32 x, y;
     u16 *cnt;
+    u8 *p;
     s32 n;
     s32 i;
-    u32 x, y;
+    u8 *base;
     if (func_020984d8(-1) == 0) return 0;
     if (func_020967dc(0x7f) == 0xff) return 0;
     y = self[5];
@@ -29,18 +30,20 @@ s32 func_020c8fc0(u8 *self, s32 a, s32 b, u8 *c)
     goto cd;
 bd:
     if (func_0205d774(p[0], p[1]) == 0) {
-        u32 k = *cnt;
-        *cnt = k + 1;
-        *(u16 *)(base + k * 2) = self[8] * p[1] + p[0];
+        u16 *t = (u16 *)base;
+        t[t[0x400]++] = self[8] * p[1] + p[0];
     }
     i++;
     p += 2;
 cd:
     if (i < n) goto bd;
-    if (*cnt == 0) return 0;
     {
-        s32 q = *cnt >> 2;
-        s32 r = func_02049d5c() % q;
+        u32 v = *(u16 *)(base + 0x800);
+        s32 q;
+        s32 r;
+        if (v == 0) return 0;
+        q = v >> 2;
+        r = func_02049d5c() % q;
         func_020c4200(self, b, 0);
         func_020c41a4(self, r, c, c + 1);
     }

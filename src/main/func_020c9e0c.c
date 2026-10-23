@@ -1,0 +1,29 @@
+#include "types.h"
+
+extern void *func_0205ea6c(void *, s32);
+extern s32 func_020b5424(void *, s32);
+extern s32 func_020b7378(s32, void *, void *);
+extern s32 func_020b7afc(s32, void *, void *);
+extern s32 func_020c9ae8(void *, s32, void *, void *, void *, s32, u16 *, s32, s32);
+
+s32 func_020c9e0c(void *x, u8 *list, s32 max, s32 d, s32 flag, u16 *out)
+{
+    u8 buf[0x400];
+    s32 n = 0;
+    s32 h;
+    void *t;
+    s32 cnt;
+    *out = 0;
+    t = func_0205ea6c(x, 0);
+    h = 0;
+    if (flag != 0) {
+        h = (u16)func_020b5424(x, 0x34);
+    }
+    cnt = func_020b7378(0x80, buf, x);
+    n += func_020c9ae8(list, max, x, t, buf, cnt, out, d, h);
+    if (*out & 0x80) {
+        cnt = func_020b7afc(0x80, buf, x);
+        n += func_020c9ae8(list + n * 0x1c, max - n, x, t, buf, cnt, out, d, h);
+    }
+    return n;
+}

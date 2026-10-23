@@ -37,8 +37,7 @@ BOOL func_020c5f50(S *s, u32 a, u32 x, u32 y, u32 flag)
     sy = (s8)y;
     sx = (s8)x;
     n = func_02045f50(base, s->f0, id, a, 0x10, x, y, sx, sy);
-    cp = &w->cnt;
-    *cp = 0;
+    w->cnt = 0;
     lim = func_020b4e18(s->f0, 1);
     if (flag == 0) {
         lim = 0xff;
@@ -46,6 +45,7 @@ BOOL func_020c5f50(S *s, u32 a, u32 x, u32 y, u32 flag)
         lim = func_020b5278(lim, 0x34);
     }
     lim = (u16)lim;
+    cp = &w->cnt;
     i = 0;
     goto cond;
 body:
