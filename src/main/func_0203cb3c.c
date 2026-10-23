@@ -6,7 +6,7 @@ typedef struct {
 } C;
 extern void func_0201f188(void *p);
 extern E *func_020415ec(E *a, E *b);
-extern void func_0203d78c(void *p);
+extern void func_0203d78c(void *p, s32 v);
 extern void func_0203cafc(void *p);
 void func_0203cb3c(C *p)
 {
@@ -21,7 +21,7 @@ void func_0203cb3c(C *p)
     }
     goto c2;
 b2:
-    func_0203d78c(p);
+    func_0203d78c(p, v);
 c2:
     v = p->f3dc0;
     if (v != 0) goto b2;

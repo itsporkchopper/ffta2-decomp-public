@@ -515,3 +515,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   locals' stack slots follow declaration order, so swap declarations to fix
   sp offsets. `if (self->f2d8) *(s32 *)0 = 1;` is the
   `mov r1,#0; strne r2,[r1]` assert.
+- Open: `add r0,base,#2; ldrb [r0,idx]` for a u8 array at a small offset
+  with a variable index (`s->f2[i]`); mwcc emits `add r0,base,idx;
+  ldrb [r0,#2]` for every spelling tried (func_020396a4, func_02039838).

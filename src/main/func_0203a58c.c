@@ -17,9 +17,17 @@ extern C **data_02128f3c;
 extern G *data_021289dc;
 extern s32 func_0203882c(E *, C *);
 
-s32 func_0203a58c(C *c, s32 d, s32 idx) {
-    s32 i, n, fl, mv;
+#pragma opt_lifetimes off
+s32 func_0203a58c(C *c0, s32 d, s32 idx0) {
+    s32 idx;
+    s32 mv;
     E *e;
+    s32 i;
+    s32 fl;
+    s32 n;
+    C *c;
+    c = c0;
+    idx = idx0;
     data_02128f44 = c;
     i = 1;
     c->f8 += d;
@@ -65,5 +73,6 @@ n2:
 c2:
     if (i < n) goto b2;
     c->f6 = c->f8 >> 12;
-    return mv != 0;
+    if (mv == 0) return 0;
+    return 1;
 }

@@ -81,8 +81,8 @@ s32 func_02039838(O *o, s32 dt)
     s32 n;
     s32 c;
     s32 i;
-    E *e;
     s32 h;
+    E *e;
     s32 ret = 0;
     s32 sec;
     data_02128f3c = o;
@@ -209,14 +209,21 @@ b4c:
         if (func_02029e7c(o->f6d) != -1) {
             s32 idx = o->f6d;
             G *g = data_021289dc;
-            s32 sh = (u8)(idx + 1) - 1;
-            if (((g->f224 & (1 << sh)) >> sh) != 0) {
-                if (g->f204 != 0) {
+            s32 nxt = idx + 1;
+            u32 mask;
+            s32 sh;
+            u32 fb;
+            sh = (u8)nxt - 1;
+            mask = g->f224;
+            if (((mask & (1 << sh)) >> sh) != 0) {
+                void (*fn)(u32, u32, u32, u32) = g->f204;
+                if (fn != 0) {
                     s32 cnt = g->f1ef;
+                    fb = g->f10[idx];
                     if (cnt == 1 || idx == cnt - 1) {
-                        g->f204(data_021289dc->f208, g->f10[idx], 0, cnt - 1);
+                        fn((*(G *volatile *)&data_021289dc)->f208, fb, 0, cnt - 1);
                     } else {
-                        g->f204(g->f208, g->f10[idx], g->f10[idx + 1], idx);
+                        fn(g->f208, fb, g->f10[nxt], idx);
                     }
                 }
                 o->f74 = o->f74 + (o->f70 - 0x28);

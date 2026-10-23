@@ -20,14 +20,18 @@ typedef struct {
 } S;
 
 extern S data_0212903c[];
-extern s32 func_02019d3c(s32, s32);
+extern s32 _s32_div_f(s32, s32);
 extern void func_0201b4f0(void *, s32);
 extern void func_0201b284(void);
 
+#pragma opt_strength_reduction off
 void func_02041fa4(void)
 {
     s32 i;
-    for (i = 0; i < 11; i++) {
+    i = 0;
+    goto cond;
+body:
+    {
         S *s = &data_0212903c[i];
         if (s->f4) {
             if (s->ab0 > 0) {
@@ -37,7 +41,7 @@ void func_02041fa4(void)
                     s->aa8 = s->ab8;
                 } else {
                     s32 b = s->ab4;
-                    s->aa8 = b + func_02019d3c((s->abc - t) * (s->ab8 - b), s->abc);
+                    s->aa8 = b + _s32_div_f((s->abc - t) * (s->ab8 - b), s->abc);
                 }
             }
             if (s->aac != s->aa8) {
@@ -46,5 +50,8 @@ void func_02041fa4(void)
             }
         }
     }
+    i++;
+cond:
+    if (i < 11) goto body;
     func_0201b284();
 }
