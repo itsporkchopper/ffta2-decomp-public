@@ -16,3 +16,13 @@ UNMATCHED: <name - one-line reason>, ...
 ASM: <names>
 NOTES: <at most 3 lines of reusable lessons>
 ```
+
+## Near-miss variant (second pass)
+
+For batches built by `tools/batches_by_score.py` from existing drafts
+(groups `near`, `mid`, `far`), use the prompt above with this paragraph
+added after the batch line:
+
+```
+Every function in this batch already has an unregistered draft in src/ that does not match yet. Start each one with `python3 tools/match.py score FUNC` and `check FUNC` to see the remaining diff. First run a pragma-subset sweep (every combination of up to 3 of `#pragma opt_lifetimes off`, `opt_propagation off`, `opt_common_subs off`, `opt_loop_invariants off`, `opt_strength_reduction off`), then a declaration-order and statement-order search, each variant scored with `match.py score FUNC variant.c` and written to a unique scratch file name. Also re-read the draft against the guide's lessons (hidden pass-through args, goto-cond loops, abs_ pool constants, neighbour-symbol pool entries, switch spellings). If the remaining diff is one of the open patterns in docs/HANDOFF.md ("Still open"), say so and move on after a few minutes. Keep the lowest-scoring version in src/.
+```
