@@ -8,7 +8,7 @@
     match.py score FUNC [SRC]     one number: instructions that differ after
                                   aligning both listings (0 = MATCH); use it
                                   to rank variants in order/permutation searches
-    match.py add FUNC             register SRC as a complete delinks file
+    match.py add FUNC...          register each FUNC's source as a complete delinks file
     match.py next [MODULE] [N]    list unmatched functions, smallest first
 
 A function matches when every byte equals the original, except at relocation
@@ -414,7 +414,8 @@ def main(argv):
     elif op == "score":
         print(score(argv[1], Path(argv[2]) if len(argv) > 2 else None, mwcc))
     elif op == "add":
-        add(argv[1], mwcc)
+        for name in argv[1:]:
+            add(name, mwcc)
     elif op == "remove":
         remove(argv[1])
     elif op == "next":
