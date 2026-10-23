@@ -1,0 +1,52 @@
+#include "types.h"
+extern s32 func_020bb9e0(s32 a, s32 b, u32 *c, s32 d);
+extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 func_020b5424(u32 a, u32 b);
+extern void func_02090140(u8 *a, u8 *b);
+static inline BOOL bit(u32 o)
+{
+    return (func_020b4e18(o, 8) & 1) != 0;
+}
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+BOOL func_02066c00(s32 flag, u8 *outx, u8 *outy)
+{
+    u32 list[12];
+    u8 pr[2];
+    u32 o;
+    s32 n;
+    s32 i;
+    s32 sx;
+    s32 sy;
+    s32 cnt;
+    s32 qx, qy;
+    n = func_020bb9e0(5, 0, list, 12);
+    sy = 0;
+    cnt = i = sx = sy;
+    goto cond;
+body:
+    o = list[i];
+    if (flag != 0) {
+        if (!bit(o)) goto next;
+    } else {
+        if (bit(o)) goto next;
+    }
+    sx += func_020b5424(o, 0x2e);
+    sy += func_020b5424(o, 0x2f);
+    cnt++;
+next:
+    i++;
+cond:
+    if (i < n) goto body;
+    if (cnt == 0) {
+        func_02090140(&pr[1], &pr[0]);
+        *outx = pr[1] >> 1;
+        *outy = pr[0] >> 1;
+        return 1;
+    }
+    qy = sx / cnt;
+    qx = sy / cnt;
+    *outx = qy;
+    *outy = qx;
+    return 1;
+}

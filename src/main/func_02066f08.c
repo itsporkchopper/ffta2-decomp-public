@@ -1,0 +1,10 @@
+#include "types.h"
+extern u32 func_02066eb0(u32 a);
+extern void func_020ba9f8(u32 a, s32 b, s32 c, s32 d);
+extern u32 func_020597e8(u32 a, u32 b, u32 c, u32 d, u32 e);
+u32 func_02066f08(u32 a, u32 b, u32 c, u32 d, u32 e)
+{
+    u32 p = func_02066eb0(b);
+    func_020ba9f8(p, 0xff, 0xff, 0);
+    return func_020597e8(a, p, c, d, e);
+}

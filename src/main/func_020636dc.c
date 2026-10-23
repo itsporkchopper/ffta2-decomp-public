@@ -22,7 +22,7 @@ typedef struct {
     s8 y0, y1;
     u8 z0, z1;
 } Loc;
-extern u32 func_0205ea6c(u32, ...);
+extern u32 func_0205ea6c(u32, u32);
 extern u32 func_020b4e18(u32, u32);
 extern u32 func_0208a674(u32, u32);
 extern u32 func_020d0c50(u32);
@@ -39,16 +39,15 @@ extern u32 func_02048c08(u32, u32);
 extern u32 func_02048b50(u32);
 extern void func_02063ce0(u32, u32, u8 *, u8 *, u8 *, u8 *);
 extern u32 func_020455fc(u32, u32, u32, u32, u32, s32, s32);
-u32 func_020636dc(u32 a, u32 b, u32 c, u32 d, s8 e, s8 f, u32 g, u16 *h, u32 i)
+u32 func_020636dc(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u32 i)
 {
     Loc l;
     Obj *o;
     u32 v14, v10, r10, r4;
-    void *z = 0;
-    *h = (u32)z;
-    if (a == b) return (u32)z;
-    if (b == 0) return (u32)z;
-    v14 = func_0205ea6c(b);
+    *h = 0;
+    if (a == b) return 0;
+    if (b == 0) return 0;
+    v14 = func_0205ea6c(b, 0);
     *h = func_020b4e18(b, 0x28);
     if (func_0208a674(i, 0x3a) != 0) *h = 0x33d;
     if (*h == 0) {

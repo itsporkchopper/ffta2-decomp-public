@@ -604,3 +604,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - Open: a loop-init `mov rI,#0` that the ROM schedules before an lsl/orr
   and mwcc after it (func_0205848c, func_020585b4, func_020594dc; 2 diffs
   each).
+- Float tables at 0x90/0x94/0x98: point into them as `float (*q)[4]`. An
+  extra loop's counter matched only when it reused an existing variable.
+  `if (c) { A; return 1; } return 0;` fixed an out-of-line return block.

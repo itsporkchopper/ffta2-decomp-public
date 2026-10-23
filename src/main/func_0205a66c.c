@@ -10,7 +10,7 @@ void func_0205a66c(O *o, s32 col, s32 w, s32 mode)
     s32 r0;
     s32 tr;
     s32 g;
-    s32 half;
+    u16 half;
     s32 c;
     s32 g0;
     s32 b0;
@@ -20,10 +20,10 @@ void func_0205a66c(O *o, s32 col, s32 w, s32 mode)
     s32 tb;
     s32 b;
     if (o->dst == 0 || o->src == 0) return;
-    half = (s32)o->n >> 1;
     tr = col & 0x1f;
     tg = (col >> 5) & 0x1f;
     tb = (col >> 10) & 0x1f;
+    half = (s32)o->n >> 1;
     fn = data_02119c98[mode];
     i = 0;
     goto cond;
@@ -40,6 +40,6 @@ body:
     o->dst[i] = r | (g << 5) | (b << 10);
     i++;
 cond:
-    if (i < (u16)half) goto body;
+    if (i < half) goto body;
     func_0205eca8(o);
 }

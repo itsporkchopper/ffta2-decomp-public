@@ -45,15 +45,21 @@ extern void func_0205e974(O *, u8);
 extern void *func_020415ec(void *, void *);
 extern void func_0201f188(void *);
 
+#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 void func_0205b37c(S *self)
 {
-    A *a = self->f8;
-    s32 gx, gz;
+    s32 z1;
+    s32 dz;
+    s32 dx;
+    s32 x1;
+    A *a;
     s32 i;
-    s32 dx, dz;
-    s32 x1, z1;
+    s32 gx;
+    s32 gz;
     V v1;
 
+    a = self->f8;
     gx = (s16)(((s16)(a->f4->f30 / 32) << 5) + 0x10);
     gz = (s16)(((s16)(a->f4->f34 / 32) << 5) + 0x10);
     goto c1;
