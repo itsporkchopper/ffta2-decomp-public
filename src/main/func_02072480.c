@@ -12,7 +12,8 @@ extern void func_02090588(u32 a, u32 b, u32 c);
 extern void func_02072368(void *buf, s32 n, s32 a, s32 b, void *g);
 extern void func_0201f188(void *p);
 #pragma opt_strength_reduction off
-#pragma opt_lifetimes off
+#pragma opt_propagation off
+#pragma opt_common_subs off
 extern void func_02090550(s32 a);
 s32 func_02072480(u8 *g0, s32 a0, s32 b0, s32 c0, u8 e, u8 f, s8 h, s8 k, s32 d)
 {
@@ -21,10 +22,10 @@ s32 func_02072480(u8 *g0, s32 a0, s32 b0, s32 c0, u8 e, u8 f, s8 h, s8 k, s32 d)
     u8 *info;
     s32 dd;
     s32 n;
-    u8 *buf;
     s32 c = c0;
-    s32 i;
     s32 b = b0;
+    s32 i;
+    u8 *buf;
     info = func_020cb068(c);
     func_02090640();
     func_0207244c(g + 0x1b8 + 0x9c00);

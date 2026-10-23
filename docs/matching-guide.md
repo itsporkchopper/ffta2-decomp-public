@@ -637,3 +637,13 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `if (flag) *out = 0x1f; else *out = 0;` (not a ternary) let the ROM reuse
   the first-param register. A loop back to the function entry is
   `top: ... goto top;`.
+- `func_020672ec()` returns the main game-state struct: f3dd0 (s32),
+  f9db8 (u8 area), a vtable pointer at 0xc90c (fn at +0xc is the wait
+  callback `f(1)`), f940 (s32 *). `add rX,#0xc000; ldr [rX,#0x90c]` is the
+  field at 0xc90c. Wrappers around `func_020672ec() + 0x1b8 + 0x9c00`
+  match with the call written out each time (no cached base).
+- Script-command handlers are `s32 f(S *s)`: they call
+  `func_01ff9218(s, fmt, &a, ...)`, store into `s->f208` and return 2.
+- A callee param declared u32 instead of u16 removes an lsl/lsr truncation
+  at the call; swapping an extern's trailing param order fixes the order
+  of two stack args.

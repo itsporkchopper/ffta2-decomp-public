@@ -25,8 +25,8 @@ void func_0206fa3c(M *m)
     u8 buf[0x218];
     s32 r;
     u8 *b;
-    void *r4;
     s32 r7;
+    void *r4;
     func_020c28e8();
     func_0209247c();
     func_0206f4f4(m);

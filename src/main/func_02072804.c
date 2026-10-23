@@ -1,0 +1,70 @@
+#include "types.h"
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
+extern u8 *func_020cb068(s32 a);
+extern void func_0206e018(s32 a, u8 *b, u8 *c);
+extern s32 func_0205ea6c(s32 a, s32 b);
+extern s32 func_02046b68(void *buf, s32 o, s32 x, s32 y, s32 fl);
+extern s32 func_02045f50(void *buf, s32 o, s32 v, s32 w, s32 one, u8 x, u8 y, s8 h, s8 k);
+extern void *func_020427d8(s32 n);
+extern void *func_0205d784(void *a, u32 b, u32 c);
+extern s32 func_0205d820(void *a);
+extern s32 func_020b4e18(s32 a, s32 b);
+extern s32 func_02045c74(s32 o, u32 w, s32 v);
+extern s32 func_02072774(s32 *a, s32 n, s32 v);
+extern s32 func_02071c1c(void *g, u32 w, s32 o, s32 t);
+extern void func_0201f188(void *p);
+typedef struct { u32 pad : 1; u32 b1 : 1; } Fl;
+typedef struct { u8 pad[0x20]; Fl f20; } Inf;
+static inline s32 chk(s32 v)
+{
+    return (func_020b4e18(v, 8) & 0x20) != 0;
+}
+s32 func_02072804(s32 *out, u8 *g, s32 obj, void *cmp, u32 *wp, s8 h, s8 k, s32 fl)
+{
+    Inf *info;
+    u8 x, y;
+    s32 v24;
+    s32 n;
+    s32 *buf;
+    s32 i;
+    s32 cnt;
+    void *p;
+    s32 t;
+    info = (Inf *)func_020cb068(*wp);
+    func_0206e018(obj, &x, &y);
+    v24 = func_0205ea6c(obj, 0);
+    if (fl != 0) {
+        n = func_02046b68(0, obj, x, y, fl);
+    } else {
+        n = func_02045f50(0, obj, v24, (u16)*wp, 1, x, y, h, k);
+    }
+    if (n == 0) return 0;
+    buf = func_020427d8(n * 2);
+    if (fl != 0) {
+        func_02046b68(buf, obj, x, y, fl);
+    } else {
+        func_02045f50(buf, obj, v24, (u16)*wp, 1, x, y, h, k);
+    }
+    cnt = 0;
+    i = 0;
+    goto cond;
+body:
+    p = func_0205d784(g + 0x1b8 + 0x9c00, ((u8 *)buf)[i * 2], ((u8 *)buf)[i * 2 + 1]);
+    if (p == 0) goto next;
+    if (chk(func_0205d820(p))) goto next;
+    if (p == cmp) {
+        if (func_02045c74(obj, (u16)*wp, v24) == 0 && info->f20.b1 == 0) goto next;
+    }
+    t = func_0205d820(p);
+    if (func_02072774(out, cnt, t) != 0) goto next;
+    if (func_02071c1c(g, (u16)*wp, obj, t) == 0) goto next;
+    out[cnt] = func_0205d820(p);
+    cnt++;
+next:
+    i++;
+cond:
+    if (i < n) goto body;
+    func_0201f188(buf);
+    return cnt;
+}

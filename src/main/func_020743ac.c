@@ -1,0 +1,104 @@
+#include "types.h"
+
+extern u32 func_020a0788(void);
+extern void func_0207244c(u8 *a);
+extern u32 func_0205d570(u8 *a, u32 b, u32 c);
+extern void func_02090640(void);
+extern void func_020727a0(u32 a, u32 b, u32 c);
+extern void func_020a06e4(u32 a, u32 b);
+extern void func_0206d8f4(u32 a);
+extern void func_0206dfac(u32 a, s16 *b);
+extern void func_0206ddd4(s32 a, s32 b, s32 c);
+extern s32 func_0206dd80(void);
+extern void func_020479fc(u32 a, u32 b);
+extern void func_02009594(void *a, u32 b, u32 c);
+extern u32 func_020c37a8(u32 a);
+extern void func_020c0064(void *a);
+extern void func_0206fd30(void *a, void *b, u32 c);
+extern void func_02082ac4(u8 *a);
+extern void *func_020427d8(u32 a);
+extern s32 func_020b7378(u32 a, void *b, u32 c);
+extern void func_0201f188(void *a);
+extern u32 func_020751f8(u32 a, u8 *b, u32 c, u32 d, void *e, void *f, u32 g, u32 h);
+
+#pragma opt_strength_reduction off
+
+typedef struct { u32 w[4]; u32 lo : 6; u32 mid : 26; } S;
+typedef struct { u32 a; u32 b; u8 c; u8 pad[3]; u32 d; } B;
+typedef struct { u16 id; u16 v; u32 pad; } Ent;
+typedef struct { u8 pad[0x14]; u16 h14; u16 h16; u8 pad2[8]; u8 b20; u8 pad3[3]; } T;
+typedef struct { u8 pad[0x90c]; struct { u32 p[3]; void (*f)(u32); } *t; u8 pad2[0x1c]; T *q; } W;
+
+static inline s32 nz(u32 v){ switch (v) { default: return 1; case 0x10000001: return 0; } }
+
+u32 func_020743ac(u32 *a, u8 *b, u32 c, u32 z, u32 *d, S *src, u32 m, u32 n)
+{
+    u32 tk;
+    u32 r6;
+    S s;
+    B buf;
+    s16 pos[3];
+    Ent *q;
+    s32 i;
+    s32 cnt;
+    u32 v;
+    T *t;
+
+    tk = func_020a0788();
+    func_0207244c(b + 0x1b8 + 0x9c00);
+    r6 = func_0205d570(b + 0x1b8 + 0x9c00, m, n);
+    if (r6 == 0) return 0;
+    for (;;) {
+        func_02090640();
+        func_020727a0(c, (u16)*d, 4);
+        func_020a06e4(m, n);
+        func_0206d8f4(0);
+        func_0206dfac(r6, pos);
+        func_0206ddd4(pos[0] - 0x80, pos[1] - 0x78, 0x10);
+        goto cond;
+body:
+        ((W *)(b + 0xc000))->t->f(1);
+cond:
+        if (func_0206dd80() != 0) goto body;
+        s = *src;
+        s.w[2] = r6;
+        s.lo = 0xc;
+        func_020479fc(r6, 1);
+        func_02009594(&buf, 0, 0x10);
+        if (func_020c37a8(c) == 0) {
+            func_020c0064(&s);
+            func_0206fd30(&s, &buf, *(u32 *)(b + 0xc000 + 0x90c));
+            if (!nz(buf.a)) {
+                func_020727a0(c, (u16)*d, tk);
+                func_0206d8f4(1);
+                return 0;
+            }
+        } else {
+            func_02082ac4(b);
+            t = ((W *)(b + 0xc000))->q;
+            buf.a = t->h16;
+            buf.b = t->h14;
+            buf.c = t->b20;
+            buf.d = *(u32 *)((u8 *)t + 0x1c);
+            q = func_020427d8(0x400);
+            cnt = func_020b7378(0x20, q, r6);
+            i = 0;
+            v = buf.a;
+            goto lc;
+lb:
+            if (v == q[i].id) {
+                buf.b = q[i].v;
+                goto ld;
+            }
+            i++;
+lc:
+            if (i < cnt) goto lb;
+ld:
+            func_0201f188(q);
+        }
+        if (func_020751f8((u32)a, b, r6, 0, &buf, &s, 0, c) != 0) {
+            a[2] = r6;
+            return 1;
+        }
+    }
+}

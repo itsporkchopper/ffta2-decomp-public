@@ -1,0 +1,50 @@
+#include "types.h"
+typedef struct N {
+    struct N *f0;
+    struct N *f4;
+    u8 pad8[8];
+    u32 f10;
+    u32 f14;
+    u8 pad18[2];
+    u8 pad1a : 4;
+    u8 flag : 1;
+} N;
+extern s32 func_02083260(u32 a, u32 b);
+extern u32 func_02083234(u32 a, u32 b);
+u32 func_02076404(N *a, N *b, u32 c)
+{
+    u32 v;
+    u32 r;
+    N *p;
+    if (b->flag) return 0;
+    goto cond;
+body:
+    if (a->flag) return 0;
+    a = a->f4;
+cond:
+    if (a != 0) goto body;
+    v = b->f10;
+    if (func_02083260(c, v) != 0) return v;
+    if (b->f14 != 0) {
+        if (func_02083234(c, b->f14) != 0) return 0;
+        return b->f14;
+    }
+    if ((r = func_02083234(c, v)) != 0) {
+        p = b->f0;
+        goto c1;
+    l1:
+        if (p->f10 == r) return 0;
+        p = p->f0;
+    c1:
+        if (p != 0) goto l1;
+        p = b->f4;
+        goto c2;
+    l2:
+        if (p->f10 == r) return 0;
+        p = p->f4;
+    c2:
+        if (p != 0) goto l2;
+        return r;
+    }
+    return b->f10;
+}
