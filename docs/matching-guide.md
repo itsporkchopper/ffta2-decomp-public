@@ -938,3 +938,9 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   one-field-off diff pattern means the padding count is wrong.
 - Do not run a full permutation over 8+ declarations (40320 variants);
   sample a few hundred or move one line at a time.
+- Read a field into a local before comparing (`w = e->ids[j]; if (w == id)`)
+  to fix a cmp operand order. `f(g(a, b), c)` vs separate statements decides
+  which call is emitted first.
+- A large frame holding two outgoing blocks plus a 5th-arg slot (callers of
+  func_020b1cfc): one local struct `{S s; u32 x; S *p; u32 y;}` with `&w.x`
+  as arg 4.

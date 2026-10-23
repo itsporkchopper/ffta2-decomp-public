@@ -4,7 +4,7 @@ typedef struct { u8 pad[0xc]; u32 fc; } G;
 extern G data_02132ae0;
 
 extern void func_02102a88(s32 a, u32 b, s32 c, u32 d, u32 e, u32 f, u32 g, u32 h);
-extern u32 func_02019f48(u32 a, u32 b);
+extern u32 _u32_div_f(u32 a, u32 b);
 
 void func_0210ea44(u32 a, s32 b, u32 c, s32 d, u32 e, s32 f, u32 g, u32 h, u32 i, u32 j, u32 k)
 {
@@ -50,7 +50,7 @@ b3:
 c3:
     if (m < n) goto b3;
     if ((u32)b >= pw / 10 || g != 0 || (n == 0 && b == 0)) {
-        digit = func_02019f48((func_02019f48(b, pw), 0), pw);
+        digit = _u32_div_f((_u32_div_f(b, pw), 0), pw);
         func_02102a88(-1, data_02132ae0.fc + (base + digit) * 8, (s16)(d - f * n), e, j, 0, i, 0);
     } else if (a != 0 && i == 5) {
         func_02102a88(-1, data_02132ae0.fc + 0xc0, (s16)(d - f * n), e, j, 0, i, 0);
