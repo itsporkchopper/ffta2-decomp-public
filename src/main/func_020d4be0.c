@@ -51,27 +51,27 @@ extern Q *func_01ff98bc(Q *, void *, s32, Q *);
 
 void func_020d4be0(S *s)
 {
-    R *r9;
     Cr *r11;
-    Q out[20];
-    s32 xs[4];
-    s32 ys[4];
-    Q q;
-    s16 sx, sy;
-    s32 flag;
-    s32 idx;
-    s32 i;
-    s32 j;
-    Ec *ec;
-    Ee *e;
-    s32 ox, oy;
     s32 alpha;
+    Q *o;
+    s32 i;
+    Q q;
+    s32 idx;
     Sp *sp;
     s16 sc, sc2;
-    u32 col;
+    s32 flag;
+    Ec *ec;
+    Ee *e;
+    s32 xs[4];
+    s32 ys[4];
     s32 k;
-    Q *o;
     Q *oe;
+    s32 j;
+    u32 col;
+    Q out[20];
+    s32 ox, oy;
+    R *r9;
+    s16 sx, sy;
 
     if (s->f80 == 0 || s->p70 == 0) {
         return;

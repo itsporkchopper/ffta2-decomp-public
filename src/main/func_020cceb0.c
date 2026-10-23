@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct { u8 pad[0x208]; s32 f208; u8 pad2[0xc8]; u8 f2d8; } S;
+typedef struct { u8 pad[0x208]; s32 f208; u8 pad2[0xcc]; u8 f2d8; } S;
 typedef struct { u32 v : 1; } BF_u32_0_1;
 typedef struct { u32 p : 10; u32 v : 1; } BF_u32_10_1;
 typedef struct { u32 p : 11; u32 v : 1; } BF_u32_11_1;
@@ -252,7 +252,7 @@ extern s32 func_020428e0();
 extern s32 func_02042924();
 extern s32 func_02048e20();
 extern s32 func_0205cac4();
-extern s32 func_0205cc84();
+extern s32 func_0205cc84(s32, s8, s8);
 extern s32 func_0205d820();
 extern s32 func_0205d878();
 extern s32 func_0205d8b0();
@@ -290,10 +290,11 @@ extern s32 func_020cce30();
 extern s32 func_020f0078();
 extern s32 func_020f00d4();
 extern s32 func_020f00f8();
-extern s32 func_020f1358();
+extern s32 func_020f1358(u16, s8);
 extern s32 func_020f151c();
 extern s32 func_020f1644();
-
+static inline s32 hf(s32 o, s32 m) { return (func_020b4e18(o, 8) & m) != 0; }
+static inline s32 hz(s32 o, s32 k) { return func_020b4e18(o, k) == 0; }
 s32 func_020cceb0(S *s, u32 op)
 {
     struct { s32 l_c8, l_cc, l_d0, l_d4, l_d8; s32 bufw[3]; s32 bufx[3]; } G;
@@ -445,7 +446,7 @@ s32 func_020cceb0(S *s, u32 op)
         s32 l_c4;
         s32 l_c0;
         func_01ff9218(s, data_0211d758, &l_c4, &l_c0);
-        s->f208 = ((s16 *)func_020b4e18(l_c4, 37))[(l_c0 << 1)];
+        s->f208 = ((s16 *)func_020b4e18(l_c4, 37))[l_c0];
         return 2;
     }
     case 0x61f: {
@@ -680,7 +681,7 @@ s32 func_020cceb0(S *s, u32 op)
     }
     case 0x625: {
         func_01ff9218(s, data_0211d868, &G.l_d8);
-        s->f208 = (func_020b4e18(G.l_d8, 8) & 1) == 0;
+        s->f208 = !hf(G.l_d8, 1);
         return 2;
     }
     case 0x626: {
@@ -695,7 +696,7 @@ s32 func_020cceb0(S *s, u32 op)
     }
     case 0x628: {
         func_01ff9218(s, data_0211d874, &G.l_d8);
-        if (func_020b4e18(G.l_d8, 6) == 0) s->f208 = 0;
+        if (hz(G.l_d8, 6)) s->f208 = 0;
         else s->f208 = (func_020b4e18(G.l_d8, 8) & 8) != 0;
         return 2;
     }
@@ -729,17 +730,17 @@ s32 func_020cceb0(S *s, u32 op)
         return 2;
     }
     case 0x6b3: {
-        s32 a, t7, res, t8;
+        s32 a, res, t7, t8;
         func_01ff9218(s, data_0211d88c, &G.l_d8);
         a = G.l_d8;
         t7 = 0;
         res = 1;
         t8 = 0;
-        if ((func_020b4e18(a, 8) & 1) == 0) {
-            if ((func_020b4e18(a, 8) & 4) == 0) t8 = 1;
+        if (!hf(a, 1)) {
+            if (!hf(a, 4)) t8 = 1;
         }
         if (t8 != 0) {
-            if ((func_020b4e18(a, 8) & 0x20) == 0) t7 = 1;
+            if (!hf(a, 0x20)) t7 = 1;
         }
         if (t7 == 0) {
             if (func_020b4e18(a, 4) != 2) res = 0;
@@ -879,9 +880,11 @@ s32 func_020cceb0(S *s, u32 op)
         return 2;
     }
     case 0x682: {
+        s32 t2;
         func_01ff9218(s, data_0211d908, &G.l_d8, &G.l_cc, &G.l_c8);
-        *(u8 *)((u8 *)func_020b4e18(G.l_d8, 1) + 0x8) = G.l_cc;
-        *(u8 *)((u8 *)func_020b4e18(G.l_d8, 1) + 0x9) = G.l_c8;
+        t2 = func_020b4e18(G.l_d8, 1);
+        *(u8 *)((u8 *)t2 + 0x8) = G.l_cc;
+        *(u8 *)((u8 *)t2 + 0x9) = G.l_c8;
         return 2;
     }
     case 0x683: {
@@ -941,8 +944,8 @@ s32 func_020cceb0(S *s, u32 op)
     case 0x68f: {
         s32 l_84;
         func_01ff9218(s, data_0211d958, &G.l_d8, &G.l_d0, &l_84);
-        if (func_020b4e18(G.l_d8, 6) != 0) {
-            if ((func_020b4e18(G.l_d8, 8) & 0x20) == 0) {
+        if (!hz(G.l_d8, 6)) {
+            if (!hf(G.l_d8, 0x20)) {
                 ((u8 *)G.l_d0)[func_020b5424(G.l_d8, 0x41)] = l_84;
             }
         }
@@ -1001,12 +1004,12 @@ s32 func_020cceb0(S *s, u32 op)
         p = *(s32 **)(func_020672ec() + 0xc000 + 0x358);
         goto cond;
     body:
-        if ((func_020b4e18(func_0205d820(p), 8) & 0x20) == 0) {
+        if (hf(func_0205d820(p), 0x20) == 0) {
             if (l_78 & 1) {
-                if ((func_020b4e18(func_0205d820(p), 8) & 1) == 0) s->f208 += 1;
+                if (hf(func_0205d820(p), 1) == 0) s->f208 += 1;
             }
             if (l_78 & 2) {
-                if ((func_020b4e18(func_0205d820(p), 8) & 1) != 0) s->f208 += 1;
+                if (hf(func_0205d820(p), 1) != 0) s->f208 += 1;
             }
         }
         p = (s32 *)*p;
@@ -1109,9 +1112,9 @@ s32 func_020cceb0(S *s, u32 op)
         s32 o, x, y, r;
         func_01ff9218(s, data_0211d9ec, &G.l_d8, &l_4c);
         o = func_020b5424(G.l_d8, 0x45);
-        x = (s16)((func_020b5424(G.l_d8, 0x2e) << 5) + 0x10);
-        y = (s16)((func_020b5424(G.l_d8, 0x2f) << 5) + 0x10);
-        r = func_02042924(x, y, o);
+        x = (func_020b5424(G.l_d8, 0x2e) << 5) + 0x10;
+        y = (func_020b5424(G.l_d8, 0x2f) << 5) + 0x10;
+        r = func_02042924((s16)x, (s16)y, o);
         if (r < (l_4c << 4)) s->f208 = -1;
         else if (r > (l_4c << 4)) s->f208 = 1;
         else s->f208 = 0;
@@ -1139,7 +1142,7 @@ s32 func_020cceb0(S *s, u32 op)
     }
     case 0x6b1: {
         func_01ff9218(s, data_0211d9f4, &G.l_d8, &G.l_cc, &G.l_c8);
-        s->f208 = func_0205cc84(G.l_d8, (((G.l_cc & 0xff) << 24) >> 24));
+        s->f208 = func_0205cc84(G.l_d8, (u8)G.l_cc, (u8)G.l_c8);
         return 2;
     }
     case 0x900: {
@@ -1577,8 +1580,9 @@ s32 func_020cceb0(S *s, u32 op)
         return 2;
     }
     case 0xb01: {
-        s32 v = 0;
+        s32 v;
         func_01ff9218(s, data_0211db4c, &G.l_d0);
+        v = 0;
         if ((u8)G.l_d0 >= 0x3d) {
             if ((u8)G.l_d0 <= 0x50) v = 1;
         }
@@ -1610,7 +1614,7 @@ s32 func_020cceb0(S *s, u32 op)
         s32 l_14;
         s32 l_10;
         func_01ff9218(s, data_0211db68, &l_14, &l_10);
-        func_020f1358(((u32)(l_14 << 16) >> 16), ((l_10 << 24) >> 24));
+        func_020f1358(l_14, l_10);
         return 2;
     }
     case 0xb06: {

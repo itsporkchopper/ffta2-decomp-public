@@ -1,0 +1,99 @@
+#include "types.h"
+typedef struct N { struct N *next; } N;
+typedef struct { u8 p[0xa4]; u8 fa4; } R;
+typedef struct {
+    u8 p0[0x10];
+    R *f10;
+    u8 p14[0x14];
+    u32 f28;
+    u8 p2c[0x1cc];
+    struct { u8 r, g, b, a; } c;
+    s32 f1fc;
+} O;
+extern u32 data_021315f0[];
+extern u32 func_ov000_01fff668(void *p, u32 v);
+extern s32 func_ov000_01ffeff4(void *p, u32 v);
+extern void func_02004fa8(void *p);
+extern void func_0208ff48(s32 a, s32 b);
+extern u8 *func_020672ec(void);
+extern void func_0205eb34(N *n, s32 v);
+void func_020d6d4c(O *o)
+{
+    R *r = o->f10;
+    volatile u32 sv;
+    u32 col;
+    u32 t;
+    u8 i;
+    N *n;
+    s32 v;
+    s32 x;
+
+    col = func_ov000_01fff668((u8 *)r + 0x50, o->f28);
+    *(u32 *)&o->c = col;
+    sv = col;
+    o->c.r <<= 1;
+    if (o->c.r > 0x1f) {
+        o->c.r = 0x1f;
+    }
+    o->c.g <<= 1;
+    if (o->c.g > 0x1f) {
+        o->c.g = 0x1f;
+    }
+    o->c.b <<= 1;
+    if (o->c.b > 0x1f) {
+        o->c.b = 0x1f;
+    }
+    o->c.a <<= 1;
+    if (o->c.a > 0x1f) {
+        o->c.a = 0x1f;
+    }
+    *(vu32 *)0x4000358 = (o->c.a << 16) | (u16)(o->c.r | (o->c.g << 5) | (o->c.b << 10));
+    x = func_ov000_01ffeff4((u8 *)r + 0x94, o->f28) >> 12;
+    o->f1fc = x;
+    if (x > 0x7f) {
+        o->f1fc = 0x7f;
+    }
+    i = 0;
+    goto c;
+b:
+    v = o->f1fc;
+    data_021315f0[i] = v | (v << 8) | (v << 16) | (v << 24);
+    i++;
+c:
+    if (i < 8) goto b;
+    func_02004fa8(data_021315f0);
+    if (r->fa4 & 1) {
+        func_0208ff48(0, 1);
+    } else {
+        func_0208ff48(0, 0);
+    }
+    if (r->fa4 & 2) {
+        func_0208ff48(2, 1);
+    } else {
+        func_0208ff48(2, 0);
+    }
+    if (r->fa4 & 4) {
+        func_0208ff48(1, 1);
+    } else {
+        func_0208ff48(1, 0);
+    }
+    if (r->fa4 & 8) {
+        n = *(N **)(func_020672ec() + 0xc358);
+        v = 1;
+        goto c2;
+    b2:
+        func_0205eb34(n, v);
+        n = n->next;
+    c2:
+        if (n != 0) goto b2;
+        return;
+    }
+    n = *(N **)(func_020672ec() + 0xc358);
+    v = 0;
+    goto c3;
+b3:
+    func_0205eb34(n, v);
+    n = n->next;
+c3:
+    if (n != 0) goto b3;
+}

@@ -6,7 +6,7 @@ extern u32 func_020d3f10(S *s, void *rd);
 u32 func_020d47a8(S *s, u32 a, u32 *rd)
 {
     if (*rd == 0) {
-        func_020d3be4(rd);
+        func_020d3be4(rd, a);
     }
     do {
         if (func_020d3f10(s, rd) != 0) {

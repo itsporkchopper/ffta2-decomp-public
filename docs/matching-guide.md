@@ -822,3 +822,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   (`t[t[0x400]++] = v` on a `u16 *`) gives `ldrh; mov r0,r1; add r1,#1;
   strh`. For declaration-order searches, split multi-variable declaration
   lines first and match only type-led lines.
+- An anonymous union `{ s16 h[7]; u16 u[7]; }` over a stack buffer gives
+  both ldrsh and ldrh reads of one slot. For a big repeated block, a macro
+  with `XCAT(label, __LINE__)` loop labels matched where a `static inline`
+  hoisted a bound reload.
