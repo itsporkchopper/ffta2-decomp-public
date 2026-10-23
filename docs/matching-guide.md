@@ -765,3 +765,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   declare `G *g = &sym; s32 i = 0; s32 z1 = 0;` in that order. An
   out-of-line `mov r0,r3; b top` tail is
   `if (c == 0 || c->count == 0) { ...; return n; } n = c; goto top;`.
+- `data_0213050c` is a G* with stride-0x520 entries at +0x4778 and
+  stride-0x2f4 entries at +0x90 (func_020a5524, func_020a5bb4). Unused 5th/
+  6th stack args show up as stack offsets 4 higher than expected; add dummy
+  params.

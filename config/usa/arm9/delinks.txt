@@ -14483,3 +14483,31 @@ src/main/func_020a5a88.c:
 src/main/func_020aecb4.c:
     complete
     .text       start:0x020aecb4 end:0x020af1cc
+
+src/main/func_020b28f0.c:
+    complete
+    .text       start:0x020b28f0 end:0x020b2910
+
+src/main/func_020b2910.c:
+    complete
+    .text       start:0x020b2910 end:0x020b293c
+
+src/main/func_020b293c.c:
+    complete
+    .text       start:0x020b293c end:0x020b2968
+
+src/main/func_020b13b4.c:
+    complete
+    .text       start:0x020b13b4 end:0x020b15b0
+
+src/main/func_020b15b0.c:
+    complete
+    .text       start:0x020b15b0 end:0x020b1708
+
+src/main/func_020b2aac.c:
+    complete
+    .text       start:0x020b2aac end:0x020b2b94
+
+src/main/func_020b2968.c:
+    complete
+    .text       start:0x020b2968 end:0x020b2aac

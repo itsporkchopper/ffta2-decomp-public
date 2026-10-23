@@ -72,10 +72,11 @@ extern void func_020b0734(El *e, B *b, W *w);
 void func_020b13b4(A *a, B *b, s32 dx, s32 dy, s32 mode)
 {
     L l;
+    El *e;
     u32 i;
+    s32 m;
     s32 x;
     s32 y;
-    El *e;
 
     if (b->b3c <= 4) {
         return;
@@ -87,6 +88,7 @@ void func_020b13b4(A *a, B *b, s32 dx, s32 dy, s32 mode)
     l.w.h2e = 0;
     x = b->f24 + dx;
     y = b->f28 + dy;
+    m = *(volatile s32 *)&mode;
     goto cond;
 body:
     e = a->arr[i];
@@ -95,7 +97,7 @@ body:
     l.r.y = y + e->se;
     l.r.w = l.r.x + e->h10;
     l.r.h = l.r.y + e->h12;
-    if (mode == 0x1000) {
+    if (m == 0x1000) {
         if (l.r.x < 0x100 && l.r.y < 0xc0 && l.r.w > 0 && l.r.h > 0) goto draw;
         b->f38++;
         b->f34 -= 100;

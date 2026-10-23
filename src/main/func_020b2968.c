@@ -1,0 +1,73 @@
+#include "types.h"
+
+typedef struct T {
+    u8 pad0[4];
+    u32 f4;
+    u8 pad8[0x10];
+    u8 f18;
+    u8 pad19[0x27];
+    u32 h0 : 1;
+    u32 h1 : 1;
+    u32 h2 : 1;
+    u32 h3 : 29;
+    u8 pad44[0x1e];
+    u8 f62;
+    u8 pad63[8];
+    u8 f6b;
+    u8 pad6c[0xc];
+    u32 g0 : 6;
+    u32 g6 : 1;
+    u32 g7 : 1;
+} T;
+
+typedef struct { u32 a, b, c; } V3;
+typedef struct { u8 pad[0x70]; T *t[0x1c]; } Tab;
+
+extern const V3 data_0211a9d4;
+extern Tab data_02130fc8;
+extern s32 func_020b2800(T *t, void *v);
+extern T *func_020b1d90(T *t, T **out);
+extern void func_020b1f68(T *t);
+extern void func_020b15b0(void *p);
+
+#pragma opt_strength_reduction off
+void func_020b2968(u32 a)
+{
+    T *n;
+    V3 v = data_0211a9d4;
+    Tab *tb = &data_02130fc8;
+    s32 i = 0;
+    T *o;
+    goto cond;
+body:
+    o = tb->t[i];
+    if (o == 0) goto next;
+    if (o->f4 != 0) return;
+    if (o->g6 != 0) {
+        func_020b1f68(o);
+        goto next;
+    }
+    if (o->g7 == 0 && o->f6b == a) {
+        func_020b2800(o, &v);
+        if (o->h0 != 0 && o->h2 != 0) {
+            func_020b15b0((u8 *)o + 0x24);
+        }
+    }
+    if (o->f18 == 0) goto next;
+    for (;;) {
+        o = func_020b1d90(o, &n);
+        if (o == 0) break;
+        if (n == 0) continue;
+        if (n->g7 == 0 && n->f6b == a) {
+            func_020b2800(n, &v);
+            if (n->h0 != 0 && n->h2 != 0) {
+                func_020b15b0((u8 *)n + 0x24);
+            }
+        }
+    }
+next:
+    i++;
+cond:
+    if (i < 0x1c) goto body;
+}
+#pragma opt_strength_reduction reset
