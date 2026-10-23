@@ -52,7 +52,7 @@ extern void func_020b3208(S *s, T *t, void *p);
 extern void func_02050890(W *w, s32 x);
 extern void func_020508f0(W *w);
 extern u32 func_020b3968(T *t);
-extern s32 func_02019d3c(s32 a, s32 b);
+extern s32 _s32_div_f(s32 a, s32 b);
 extern s32 func_020b27f8(S *s, s32 x);
 
 s32 func_020b3490(S *s, s32 *msg)
@@ -89,7 +89,7 @@ s32 func_020b3490(S *s, s32 *msg)
         } else {
             n = t->f9e * t->fa6 + (t->fa8 + t->fa2);
         }
-        w.fc = func_02019d3c(n, t->f9e);
+        w.fc = _s32_div_f(n, t->f9e);
         func_020508f0(&w);
     }
         } else {

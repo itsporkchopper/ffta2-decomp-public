@@ -36,21 +36,21 @@ extern void func_020ca730(void *dst, Rc *r, s32 n);
 void func_020b49e8(W *w, void *dst)
 {
     Rc r;
-    s32 x, ex, y, y2;
+    s32 x, y, y2;
 
     if (!w->b7 || w->faa == 0) {
         return;
     }
-    y2 = func_020b3968(w);
+    y2 = w->f96 * func_020b3968(w);
     x = w->f80->f1c + w->f1c - 2;
+    y = w->f80->f1e + w->f1e - 2;
     if (w->b0 == 0) {
         x += w->f20 - 7;
     }
-    ex = x + w->fae;
-    y = w->f80->f1e + w->f1e - 2;
-    y2 = y + w->f96 * y2 - 6;
-    r.a = ex;
-    r.c = ex + 0xc;
+    y2 = y + y2 - 6;
+    x += w->fae;
+    r.a = x;
+    r.c = x + 0xc;
     r.b = y + 0xa;
     r.d = y2;
     func_020ca730(dst, &r, 2);

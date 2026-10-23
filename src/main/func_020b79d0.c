@@ -23,6 +23,7 @@ s32 func_020b79d0(s32 n, void *buf, s32 obj, s32 d)
     s32 ok = 1;
     W w;
     s32 r;
+    s32 h;
 
     if (!t1(obj)) {
         if (!t4(obj)) {
@@ -41,10 +42,10 @@ s32 func_020b79d0(s32 n, void *buf, s32 obj, s32 d)
     w.d = 1;
     w.b = 3;
     w.c = 1;
-    n = n / 2;
-    r = func_020b7218(func_020b7504(n, p, obj, &w), p, buf, obj, d, &w);
+    h = n / 2;
+    r = func_020b7218(func_020b7504(h, p, obj, &w), p, buf, obj, d, &w);
     if (p != 0) {
-        func_02009594(p, 0, n * 8);
+        func_02009594(p, 0, h * 8);
     }
     return r;
 }

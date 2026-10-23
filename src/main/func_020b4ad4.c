@@ -46,25 +46,28 @@ extern s32 func_020b3968(W *w);
 extern s32 func_020b397c(W *w);
 extern void func_020ca730(void *dst, Rc *r, s32 n);
 
+#pragma opt_lifetimes off
 void func_020b4ad4(W *w, void *dst, u32 id, s32 flags)
 {
-    s32 x = w->f80->f1c + w->f1c;
-    s32 ybase = w->f80->f1e + w->f1e;
-    s32 cw;
-    s32 ch;
-    s32 n;
-    s32 row;
-    s32 col;
-    s32 y;
     s32 yb;
+    s32 n;
+    s32 y;
+    s32 col;
+    s32 x;
+    s32 cw;
+    s32 row;
+    s32 ybase;
+    s32 ch;
     Rc r;
     I *p;
 
+    x = w->f80->f1c + w->f1c;
+    ybase = w->f80->f1e + w->f1e;
     if (id != 0xffff) {
         p = func_020b1888(w->f7c + 0x24, id);
         x += p->fc;
-        w->fbc = id;
         ybase += p->fe;
+        w->fbc = id;
         cw = p->f10;
         ch = p->f12;
     } else {

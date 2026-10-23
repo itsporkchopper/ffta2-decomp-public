@@ -1,0 +1,117 @@
+#include "types.h"
+
+typedef struct B {
+    u8 m[0x38];
+    s32 f38;
+    u8 f3c;
+    u8 f3d;
+    u8 pad[2];
+} B;
+
+typedef struct E {
+    void *p;
+    B b;
+} E;
+
+typedef struct T {
+    u8 pad0[4];
+    struct T *f4;
+    u8 pad8[0x10];
+    u8 f18;
+    u8 pad19[0x52];
+    u8 f6b;
+    u8 pad6c[0xc];
+    u32 g0 : 2;
+    u32 g2 : 1;
+} T;
+
+typedef struct { T *a[0x1c]; T *t[0x1c]; } Tab;
+
+extern Tab data_02130fc8;
+extern void func_0200157c(B *b);
+extern void func_02009544(B *src, B *dst);
+extern B *func_020b2dc0(T *t, B *b);
+extern T *func_020b1d90(T *t, T **out);
+
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+void func_020b2ff0(u32 a)
+{
+    E e[4];
+    T *n;
+    volatile s32 i;
+    volatile u32 av = a;
+    s32 flag;
+    s32 k;
+    T *o;
+    s32 idx;
+    s32 cnt;
+    T *cur;
+    B *u;
+    func_0200157c(&e[0].b);
+    e[0].p = 0;
+    e[0].b.f3c = 0x80;
+    e[0].b.f3d = 0x80;
+    i = 0;
+    e[0].b.f38 = 0;
+    goto icond;
+ibody:
+    o = data_02130fc8.t[i];
+    if (o == 0) goto inext;
+    if (o->f4 != 0) goto inext;
+    if (o->g2 == 0) goto inext;
+    if (o->f6b != av) goto inext;
+    u = func_020b2dc0(o, &e[0].b);
+    e[0].b.f38 = u->f38;
+    if (o->f18 == 0) goto inext;
+    e[1].p = o;
+    func_02009544(u, &e[1].b);
+    e[1].b.f3c = u->f3c;
+    e[1].b.f3d = u->f3d;
+    e[1].b.f38 = u->f38;
+    cur = o;
+    cnt = 2;
+    idx = 1;
+    for (;;) {
+        o = func_020b1d90(cur, &n);
+        if (o == 0) break;
+        flag = 0;
+        if (o != cur) {
+            k = 0;
+            goto kcond;
+kbody:
+            if (e[k].p == n->f4) {
+                idx = k;
+                goto kdone;
+            }
+            k++;
+kcond:
+            if (k < cnt) goto kbody;
+kdone:
+            if (k == cnt) {
+                idx = cnt - 1;
+            }
+            cnt = k + 1;
+            cur = o;
+            flag = 1;
+        }
+        if (n == 0) continue;
+        u = func_020b2dc0(n, &e[idx].b);
+        e[cnt].b.f38 = u->f38;
+        e[0].b.f38 = u->f38;
+        if (flag == 0) continue;
+        if (cnt >= 4) continue;
+        e[cnt].p = n;
+        func_02009544(u, &e[cnt].b);
+        idx = cnt;
+        cnt++;
+        e[idx].b.f3c = u->f3c;
+        e[idx].b.f3d = u->f3d;
+        e[idx].b.f38 = u->f38;
+    }
+inext:
+    i++;
+icond:
+    if (i < 0x1c) goto ibody;
+}
+#pragma opt_strength_reduction reset

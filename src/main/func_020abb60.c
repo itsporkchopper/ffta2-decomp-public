@@ -34,16 +34,13 @@ extern void func_020adbf4(s32);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 s32 func_020abb60(s32 mode) {
-    s32 buf[9];
     Ent *e;
     u32 i;
+    E *p;
+    s32 j;
     s32 ofs;
     s32 *list;
-    s32 j;
-    E *p;
-    s32 x;
-    Slot *s;
-    G5 *g;
+    s32 buf[9];
     if (data_02130174.fc == 0) {
         return 0;
     }
@@ -99,9 +96,9 @@ c0:
         data_02130510.f6d6 = 1;
         ofs = 0x100;
         j = func_020bb9e0(func_020990c0(), 0, data_02130c04, 0x18);
-        g = &data_02130510;
+        list = (s32 *)&data_02130510;
         i = 0;
-        g->f76c = j;
+        ((G5 *)list)->f76c = j;
         goto c1;
     b1:
         p = &data_0213050c->e[i];
@@ -109,15 +106,15 @@ c0:
         p->f2ec = func_020a5524(p->f2e0, &p->f2e4, &p->f2e8, 0);
         i++;
     c1:
-        if (i < g->f76c) goto b1;
+        if (i < ((G5 *)list)->f76c) goto b1;
         break;
     case 2:
-        g = &data_02130510;
-        g->f6d6 = 2;
+        data_02130510.f6d6 = 2;
         ofs = 0x100;
         j = func_020bb9e0(7, 0, data_02130c04, 0x18);
+        list = (s32 *)&data_02130510;
         i = 0;
-        g->f76c = j;
+        ((G5 *)list)->f76c = j;
         goto c2;
     b2:
         p = &data_0213050c->e[i];
@@ -125,11 +122,11 @@ c0:
         p->f2ec = func_020a5524(p->f2e0, &p->f2e4, &p->f2e8, 0);
         i++;
     c2:
-        if (i < g->f76c) goto b2;
+        if (i < ((G5 *)list)->f76c) goto b2;
         break;
     case 1:
-        func_02102954(data_02130d78, 0);
         ofs = 0x80;
+        func_02102954(data_02130d78, 0);
         if (data_02130da0.f18 != 0) {
             func_0208610c(data_02130da0.f18);
             data_02130da0.f18 = 0;
@@ -143,19 +140,20 @@ c0:
         list = func_020bca88();
         j = 0;
         i = 0;
-        x = 0;
+        e = 0;
         goto c3;
     b3:
         p = &data_0213050c->e[j];
-        if (list[i] != 0) {
-            p->f2e0 = list[i];
-            p->f2ec = func_020a5524(list[i], &p->f2e4, &p->f2e8, 0);
+        { s32 v = list[i];
+        if (v != 0) {
+            p->f2e0 = v;
+            p->f2ec = func_020a5524(v, &p->f2e4, &p->f2e8, 0);
             if (p->f2ec != 0) {
                 j = (j + 1) & 0xff;
             } else {
-                p->f2e0 = 0;
+                p->f2e0 = (s32)e;
             }
-        }
+        } }
         i++;
     c3:
         if (i < 0x12) goto b3;
@@ -174,42 +172,44 @@ b4:
     e->fa = data_0211d2bc[i];
     e->fc = func_02002c84(0xb8 - 0x1b8, 0x19);
     if (i == 0) goto n4;
-    if (mode == 0 || mode == 2) {
-        x = i - 4;
-        goto wrap;
-    }
-    if (mode == 1) {
+    switch (mode) {
+    case 0:
+    case 2:
+        { s32 xx = i - 4;
+        if (data_02130510.f76c > 6) goto wa;
+        if (xx < 0 || xx >= data_02130510.f76c) goto n4;
+        goto st;
+    wa:
+        goto wb;
+    wc:
+        xx += data_02130510.f76c;
+    wb:
+        if (xx < 0) goto wc;
+        goto we;
+    wd:
+        xx -= data_02130510.f76c;
+    we:
+        if (xx >= data_02130510.f76c) goto wd;
+    st:
+        e->id = data_02130c04[xx];
+        e->b2d = (func_020b4e18(e->id, 8) & 1) != 0; }
+        break;
+    case 1:
         e->id = buf[i];
         e->b2d = (func_020b4e18(e->id, 8) & 1) != 0;
+        break;
     }
-    goto fin;
-wrap:
-    if (data_02130510.f76c > 6) goto wa;
-    if (x < 0 || x >= data_02130510.f76c) goto n4;
-    goto st;
-wa:
-    goto wb;
-wc:
-    x += data_02130510.f76c;
-wb:
-    if (x < 0) goto wc;
-    goto we;
-wd:
-    x -= data_02130510.f76c;
-we:
-    if (x >= data_02130510.f76c) goto wd;
-st:
-    e->id = data_02130c04[x];
-    e->b2d = (func_020b4e18(e->id, 8) & 1) != 0;
-fin:
     if (func_020a5da0(e->id) == 0) {
+        Slot *s;
+        Slot *q;
         j = 0;
         s = (Slot *)*(u8 **)&data_0213050c;
         goto c5;
     b5:
-        if (s[j].b0 == 0) {
-            s[j].b0 = 1;
-            s[j].f4 = e->id;
+        q = &s[j];
+        if (q->b0 == 0) {
+            q->b0 = 1;
+            q->f4 = e->id;
             goto d5;
         }
         j++;

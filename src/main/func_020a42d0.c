@@ -48,19 +48,19 @@ void func_020a42d0(O *o, S *s, P *p, s32 flag) {
         }
         b = p->f3f;
     }
-    xb = x1 << 12;
-    xc = xb;
-    fe = s->fe;
-    y1 = s->f12 + s->f16;
-    x1 = s->f10 + s->f14;
-    if ((o->fc & 0x8000) != 0) {
-    x0 = s->f10;
-    y0 = y0 << 12;
     y0 = s->f12;
+    y1 = s->f12 + s->f16;
+    x0 = s->f10;
+    x1 = s->f10 + s->f14;
+    y0 = y0 << 12;
+    fe = s->fe;
     fc = s->fc;
-        xc = xa - 0x800;
+    xb = x1 << 12;
     y1 = y1 << 12;
+    xc = xb;
     xa = x0 << 12;
+    if ((o->fc & 0x8000) != 0) {
+        xc = xa - 0x800;
         xa = xb - 0x800;
         xb = xc;
     }

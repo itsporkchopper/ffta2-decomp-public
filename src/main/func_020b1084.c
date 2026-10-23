@@ -68,16 +68,20 @@ extern void func_020b0e4c(El *e, u32 a, u32 x);
 extern u16 func_020afe18(El *e);
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 
-H *func_020b1084(C *c, u32 a, u32 id, u32 arg)
+H *func_020b1084(C *c_, u32 a_, u32 id, u32 arg)
 {
-    H *h;
+    El *e2;
     Sr *p;
+    u32 a = a_;
+    s32 k;
+    H *h;
+    C *c = c_;
     El *e;
+    s32 i;
     s32 sz;
     s32 n;
-    s32 i;
-    s32 k;
 
     h = func_020a3ad8(a, id);
     k = 0;
@@ -97,7 +101,15 @@ c1:
     if (i < n) goto b1;
     c->h = h;
     c->n = n;
-    c->arr = func_0201f134(3, sz >= 0 ? sz : -sz, 2, sz >= 0);
+    {
+        s32 fl;
+        if (sz < 0) {
+            fl = 0;
+        } else {
+            fl = 1;
+        }
+        c->arr = func_0201f134(3, sz >= 0 ? sz : -sz, 2, fl);
+    }
     func_02009594(c->arr, 0, sz);
     c->f1c_0 = 1;
     c->f14 = h->b1 << 15;
@@ -126,7 +138,7 @@ b2:
         e->f23 = p->b6 >> 1;
         e->f24 = p->b6 >> 2;
         e->f26 = p->b6 >> 4;
-        e->f29 = 0;
+        ((volatile El *)e)->f29 = 0;
         switch (p->b5) {
         case 1:
             func_020afac4(e, a);
@@ -151,9 +163,9 @@ c2:
     i = 0;
     goto c3;
 b3:
-    e = c->arr[i];
-    if (e->t == 1) {
-        e->h1e = func_020afe18(e);
+    e2 = c->arr[i];
+    if (e2->t == 1) {
+        e2->h1e = func_020afe18(e2);
     }
     i++;
 c3:

@@ -76,15 +76,13 @@ static inline BOOL c20(void *w)
 
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-s32 func_020b6b4c(s32 n, Out *pout, void *pw, Fl *f)
+s32 func_020b6b4c(s32 n, Out *out, void *w, Fl *f)
 {
     Ent *e;
     Rec *rec;
     u32 cnt;
     s32 i;
     s32 s25;
-    void *w = pw;
-    Out *out = pout;
     s32 s24;
     Range *t;
     s32 b1c, b14, b10, b0c;

@@ -1,0 +1,59 @@
+#include "types.h"
+
+extern s32 func_020b4e18(s32 o, s32 n);
+extern void func_02009650(s32 src, void *dst, s32 n);
+extern void func_02009594(void *p, s32 v, s32 n);
+extern u32 func_020ef574(s32 a, void *buf, u32 mask, s8 idx);
+
+u32 func_020b87b0(s32 a, s32 b)
+{
+    u32 mask = 0;
+    s32 i;
+    u16 buf[5];
+    u16 buf2[5];
+    u16 cur;
+    u32 r;
+    u32 bit;
+
+    if (a == 0) {
+        return 0;
+    }
+    cur = func_020b4e18(a, 0x29);
+    if (b == cur) {
+        return mask;
+    }
+    *(u16 *)(a + 0x50) = b;
+    func_02009650(func_020b4e18(a, 0x25), buf, 10);
+    r = func_020ef574(a, buf, mask, -1);
+    if (r & 1) {
+        mask |= 0x80000000;
+        i = 0;
+        goto cond;
+body:
+        if (buf[i] >= 1 && buf[i] <= 0x19b) {
+            bit = 1 << i;
+            r = func_020ef574(a, buf, bit, i);
+            if (r & 1) {
+                if (r & 2) {
+                    buf[i] = 0;
+                    i = 0;
+                    mask |= bit;
+                } else if (r & 4) {
+                    func_02009594(buf2, 0, 10);
+                    buf2[i] = buf[i];
+                    r = func_020ef574(a, buf2, bit, i);
+                    if (r & 2) {
+                        buf[i] = 0;
+                        i = 0;
+                        mask |= bit;
+                    }
+                }
+            }
+        }
+        i++;
+cond:
+        if (i < 5) goto body;
+    }
+    *(u16 *)(a + 0x50) = cur;
+    return mask;
+}

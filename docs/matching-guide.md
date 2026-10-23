@@ -778,3 +778,11 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - A switch on 0x4000xxxx/0x8000xxxx/0xc000xxxx constants needs a signed
   s32 switch variable. Soft-float int->float math reproduces from plain C
   (`_fflt/_fdiv/_fmul/_fsub/_ffix`).
+- Open, do not spend long on it: the alloc-wrapper call
+  `func_0201f134(5, abs(n), 4, n >= 0)` where the ROM emits `movmi #0`
+  before `movpl #1` (or `movlt/movge`). Every compiler version in
+  tools/bin/mwccarm and ~35 spellings (ternaries, if/else, switch, inline
+  helpers, `> -1`, `0 <= x`, sign-bit masks) give `#1` first; the best stays
+  at 2 diffs. Leave such drafts unregistered and move on.
+- `x = c ? t->h4 : (u16)0` into a u16 local avoids an lsl/lsr truncation
+  that a plain 0 produced.

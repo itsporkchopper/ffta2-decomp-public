@@ -23,7 +23,7 @@ typedef struct O {
     u8 padac[0x12];
 } O;
 
-extern s32 func_02019d3c(s32 a, s32 b);
+extern s32 _s32_div_f(s32 a, s32 b);
 extern void func_020b278c(T *t, s32 a, s32 b, u32 c, u32 d);
 extern u32 func_020b3968(O *o);
 extern s32 func_020b379c(O *o, s32 n);
@@ -42,7 +42,7 @@ void func_020b37c4(O *o, s32 a, s32 b, s32 c)
     t = o->f7c;
     o->ha0 = b;
     o->h9e = a;
-    o->h9c = func_02019d3c(b + o->h9e - 1, o->h9e);
+    o->h9c = _s32_div_f(b + o->h9e - 1, o->h9e);
     func_020b278c(t, 0, 0, (u16)(o->h94 * o->h9e), (u16)(o->h96 * o->h9c));
     v = func_020b3968(o) & 0xff;
     if (o->h92 > t->h22) {
