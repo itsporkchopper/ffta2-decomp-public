@@ -9,10 +9,12 @@ extern void func_02009594(void *d, u32 v, u32 n);
 extern O *func_020cb3bc(u32 id);
 extern s32 func_02048a78(u32 id);
 extern void func_020a6c48(O *o);
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void func_020a6ce8(u32 a, s32 b)
 {
-    u16 *q;
     s32 i;
+    u16 *q;
     u8 buf[9];
     if (a == 0) return;
     if (b == 0 && a == data_02130510.f6b8) return;

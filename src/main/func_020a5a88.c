@@ -1,0 +1,26 @@
+#include "types.h"
+typedef struct { u8 pad[0x6d6]; u8 f6d6; u8 f6d7; } H;
+typedef struct { u8 f0 : 1; } F;
+extern H data_02130510;
+extern F data_02130beb[];
+extern void func_02061300(u32 *out, u32 i, u32 n);
+extern u32 func_020b4e18(u32 o, u32 n);
+static inline s32 f1(u32 o) { return (func_020b4e18(o, 8) & 1) != 0; }
+void func_020a5a88(void)
+{
+    u32 o;
+    u8 i;
+    if (data_02130510.f6d6 != 0) return;
+    i = 0;
+    goto cond;
+body:
+    func_02061300(&o, i, 1);
+    if (f1(o)) {
+        data_02130beb[i].f0 = 1;
+    } else {
+        data_02130beb[i].f0 = 0;
+    }
+    i++;
+cond:
+    if (i < data_02130510.f6d7) goto body;
+}

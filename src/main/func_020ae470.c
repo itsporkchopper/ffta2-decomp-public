@@ -1,0 +1,84 @@
+#include "types.h"
+typedef struct { s32 f0; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u32 f1c; u32 f20; u8 pad[4]; } Ent;
+typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; } P;
+extern Ent data_02130c80[];
+extern Ent data_02130c84[];
+extern struct { u8 pad[0x1c]; u32 f1c; } data_02130da0;
+extern struct { u8 pad[0x18]; u32 f18; } data_02130dec;
+extern u32 func_020a5524(u32, u32 *, u32 *, s32);
+extern s32 func_020a5778(u32 *, u32, s32, u32);
+extern void func_020a57e0(u8 *, u32 *, s32, s32);
+extern void func_02085d84(u8 *);
+extern void func_02009650(void *, void *, s32);
+extern s32 func_020835a4(u32, u32, void *, u32);
+extern s32 func_020836e8(u32, u32);
+extern void func_020a5c04(P *);
+#pragma opt_strength_reduction off
+s32 func_020ae470(u8 *a, u32 b) {
+    u8 buf[0x280];
+    P p;
+    s32 r;
+    s32 i;
+    s32 k;
+    r = 1;
+    i = 0;
+    goto cond;
+body:
+    {
+        Ent *e = &data_02130c80[i];
+        if (e->f0 == 2) {
+            r = 0;
+            goto next;
+        }
+        if (e->f0 == 3) {
+            if (e->f10 == 0) {
+                e->f18 = func_020a5524(e->f4, &e->f10, &e->f14, 0);
+            } else if (func_020a5778(&e->f10, b, 0, e->f18) != 0) {
+                func_020a57e0(a, &e->f18, 3, 1);
+                k = 0;
+                goto c1;
+            b1:
+                func_02085d84(a + k * 0x20);
+                k++;
+            c1:
+                if (k < 0x14) goto b1;
+                k = 0;
+                goto c2;
+            b2:
+                {
+                    s32 j = k * 4;
+                    func_02009650(a + (j + 3) * 0x20, buf + k * 0x80, 0x20);
+                    func_02009650(a + (j + 2) * 0x20, buf + (j + 1) * 0x20, 0x20);
+                    func_02009650(a + (j + 1) * 0x20, buf + (j + 2) * 0x20, 0x20);
+                    func_02009650(a + k * 0x80, buf + (j + 3) * 0x20, 0x20);
+                }
+                k++;
+            c2:
+                if (k < 5) goto b2;
+                func_02009650(buf, a, 0x280);
+                func_020835a4(0x16, e->f1c, a, 0x280);
+                func_020835a4(0x1f, (i + 2) << 5, (void *)b, 0x20);
+                e->f0 = 4;
+            }
+            r = 0;
+            goto next;
+        }
+        if (e->f0 == 4) {
+            if (func_020836e8((u32)a, e->f1c) != 0) goto next;
+            if (func_020836e8(b, (i + 2) << 5) != 0) goto next;
+            e->f0 = 5;
+            if (i >= 5) goto next;
+            if (data_02130c80[i + 1].f0 != 1) goto next;
+            data_02130c80[i + 1].f0 = 2;
+            p.f4 = data_02130c84[i + 1].f0;
+            p.f8 = data_02130da0.f1c + 0x1680;
+            p.fc = data_02130dec.f18 + 0xa0;
+            func_020a5c04(&p);
+        }
+    }
+next:
+    i++;
+cond:
+    if (i < 6) goto body;
+    return r;
+}

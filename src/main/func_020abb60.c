@@ -1,0 +1,242 @@
+#include "types.h"
+typedef struct { s32 id; s16 f4; s16 f6; u16 f8; s16 fa; s16 fc; u8 pad[2]; u8 sub[0x1c]; u8 f2c; u8 b2d : 1; u8 pad3[2]; } Ent;
+typedef struct { Ent e[9]; s32 f1b0; s32 f1b4; s32 f1b8; s32 f1bc; s32 f1c0; s32 f1c4; u8 pad[0x6c0 - 0x1c8]; u8 f6c0; u8 f6c1; u8 pad2[0x14]; u8 f6d6; u8 pad3[0x95]; u8 f76c; } G5;
+typedef struct { u8 pad[0x2e0]; s32 f2e0; s32 f2e4; s32 f2e8; s32 f2ec; u8 pad2[0x2f4 - 0x2f0]; } E;
+typedef struct { u8 b0; u8 pad[3]; s32 f4; u8 pad2[8]; } Slot;
+extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; u8 pad3[4]; s32 f1c; } data_02130174;
+extern G5 data_02130510;
+extern struct { u8 pad[0x90]; E e[0x18]; } *data_0213050c;
+extern s32 data_02130c04[];
+extern u8 data_02130d78[];
+extern struct { u8 pad[0x18]; void *f18; } data_02130da0;
+extern u8 data_02130dc8[];
+extern struct { u8 pad[0x14]; void *f14; } data_02130dec;
+extern s16 data_0211d2bc[];
+extern s16 data_0211d2be[];
+extern void func_020af770(s32);
+extern s32 func_020af7e0(void);
+extern s32 func_020af8a4(void);
+extern void func_020a8748(void);
+extern s32 func_020990c0(void);
+extern s32 func_020bb9e0(s32, s32, void *, s32);
+extern s32 func_020a5524(s32, void *, void *, s32);
+extern void func_02102954(void *, s32);
+extern void func_0208610c(void *);
+extern void func_02101ea8(void *, s32);
+extern void *func_020bca88(void);
+extern void func_02061300(void *, s32, s32);
+extern s32 func_02002c84(s32, s32);
+extern s32 func_020b4e18(s32, s32);
+extern s32 func_020a5da0(s32);
+extern void func_020a6c08(void *, s32);
+extern void func_020adb38(void);
+extern void func_020adbf4(s32);
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+s32 func_020abb60(s32 mode) {
+    s32 buf[9];
+    Ent *e;
+    u32 i;
+    s32 ofs;
+    s32 *list;
+    s32 j;
+    E *p;
+    s32 x;
+    Slot *s;
+    G5 *g;
+    if (data_02130174.fc == 0) {
+        return 0;
+    }
+    switch (data_02130174.f14) {
+    case 0:
+        func_020af770(0);
+        return 0;
+    case 1:
+        if (func_020af7e0() == 2) {
+            data_02130174.f14 = 5;
+            *(s16 *)((u8 *)&data_02130174 + 2) = -30;
+        }
+        return 0;
+    case 2:
+    case 3:
+        if (func_020af8a4() == 2) {
+            data_02130174.f14 = 5;
+            *(s16 *)((u8 *)&data_02130174 + 2) = -30;
+        }
+        return 0;
+    case 4:
+    case 5:
+        return 0;
+    case 6:
+        if (data_02130174.f1c != 0) {
+            func_020a8748();
+            data_02130174.f1c = 0;
+        }
+        break;
+    case 12:
+        func_020a8748();
+        ofs = 0;
+        break;
+    case 13:
+        func_020a8748();
+        break;
+    default:
+        return 1;
+    }
+    data_02130174.f14 = 7;
+    i = 0;
+    data_02130510.f6c0 = 1;
+    data_02130510.f6c1 = 0xff;
+    goto c0;
+b0:
+    ((Slot *)*(u8 **)&data_0213050c)[i].b0 = 0;
+    ((Slot *)*(u8 **)&data_0213050c)[i].f4 = 0;
+    i++;
+c0:
+    if (i < 9) goto b0;
+    switch (mode) {
+    case 0:
+        data_02130510.f6d6 = 1;
+        ofs = 0x100;
+        j = func_020bb9e0(func_020990c0(), 0, data_02130c04, 0x18);
+        g = &data_02130510;
+        i = 0;
+        g->f76c = j;
+        goto c1;
+    b1:
+        p = &data_0213050c->e[i];
+        p->f2e0 = data_02130c04[i];
+        p->f2ec = func_020a5524(p->f2e0, &p->f2e4, &p->f2e8, 0);
+        i++;
+    c1:
+        if (i < g->f76c) goto b1;
+        break;
+    case 2:
+        g = &data_02130510;
+        g->f6d6 = 2;
+        ofs = 0x100;
+        j = func_020bb9e0(7, 0, data_02130c04, 0x18);
+        i = 0;
+        g->f76c = j;
+        goto c2;
+    b2:
+        p = &data_0213050c->e[i];
+        p->f2e0 = data_02130c04[i];
+        p->f2ec = func_020a5524(p->f2e0, &p->f2e4, &p->f2e8, 0);
+        i++;
+    c2:
+        if (i < g->f76c) goto b2;
+        break;
+    case 1:
+        func_02102954(data_02130d78, 0);
+        ofs = 0x80;
+        if (data_02130da0.f18 != 0) {
+            func_0208610c(data_02130da0.f18);
+            data_02130da0.f18 = 0;
+        }
+        func_02101ea8(data_02130dc8, 0);
+        if (data_02130dec.f14 != 0) {
+            func_0208610c(data_02130dec.f14);
+            data_02130dec.f14 = 0;
+        }
+        data_02130510.f6d6 = 0;
+        list = func_020bca88();
+        j = 0;
+        i = 0;
+        x = 0;
+        goto c3;
+    b3:
+        p = &data_0213050c->e[j];
+        if (list[i] != 0) {
+            p->f2e0 = list[i];
+            p->f2ec = func_020a5524(list[i], &p->f2e4, &p->f2e8, 0);
+            if (p->f2ec != 0) {
+                j = (j + 1) & 0xff;
+            } else {
+                p->f2e0 = 0;
+            }
+        }
+        i++;
+    c3:
+        if (i < 0x12) goto b3;
+        func_02061300(buf, -4, 9);
+        break;
+    }
+    i = 0;
+    goto c4;
+b4:
+    e = &data_02130510.e[i];
+    e->f4 = ofs + data_0211d2be[i];
+    if (e->f4 > 0x1f0) {
+        e->f4 = 0x1f0;
+    }
+    e->f6 = 0xb8;
+    e->fa = data_0211d2bc[i];
+    e->fc = func_02002c84(0xb8 - 0x1b8, 0x19);
+    if (i == 0) goto n4;
+    if (mode == 0 || mode == 2) {
+        x = i - 4;
+        goto wrap;
+    }
+    if (mode == 1) {
+        e->id = buf[i];
+        e->b2d = (func_020b4e18(e->id, 8) & 1) != 0;
+    }
+    goto fin;
+wrap:
+    if (data_02130510.f76c > 6) goto wa;
+    if (x < 0 || x >= data_02130510.f76c) goto n4;
+    goto st;
+wa:
+    goto wb;
+wc:
+    x += data_02130510.f76c;
+wb:
+    if (x < 0) goto wc;
+    goto we;
+wd:
+    x -= data_02130510.f76c;
+we:
+    if (x >= data_02130510.f76c) goto wd;
+st:
+    e->id = data_02130c04[x];
+    e->b2d = (func_020b4e18(e->id, 8) & 1) != 0;
+fin:
+    if (func_020a5da0(e->id) == 0) {
+        j = 0;
+        s = (Slot *)*(u8 **)&data_0213050c;
+        goto c5;
+    b5:
+        if (s[j].b0 == 0) {
+            s[j].b0 = 1;
+            s[j].f4 = e->id;
+            goto d5;
+        }
+        j++;
+    c5:
+        if (j < 9) goto b5;
+    d5:
+        ;
+    }
+    func_020a6c08(e->sub, e->id);
+n4:
+    i++;
+c4:
+    if (i < 9) goto b4;
+    data_02130510.f1b0 = 2;
+    data_02130510.f1b8 = 0x1000;
+    data_02130510.f1bc = 0x500;
+    data_02130510.f1c0 = 0x2000;
+    data_02130510.f1c4 = 0x200;
+    func_020adb38();
+    switch (mode) {
+    case 0:
+    case 2:
+        func_020adbf4(data_02130510.f76c);
+        break;
+    case 1:
+        func_020adbf4(0x14);
+        break;
+    }
+    return 1;
+}

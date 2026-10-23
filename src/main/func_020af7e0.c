@@ -1,0 +1,18 @@
+#include "types.h"
+extern struct { u32 pad[5]; u32 f14; } data_02130174;
+extern struct { u32 pad[3]; u32 fc; } data_0211d2ac;
+extern s32 func_02057344(u32);
+s32 func_020af7e0(void)
+{
+    switch (data_02130174.f14) {
+    case 0:
+        return 0;
+    case 1:
+        if (func_02057344(data_0211d2ac.fc) == 1) {
+            return 2;
+        }
+        return 1;
+    default:
+        return 2;
+    }
+}

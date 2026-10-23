@@ -19,6 +19,7 @@ extern s32 func_02002c84(s32, s32);
 extern void func_020a6c08(void *, s32);
 extern void func_020ac4c8(s32);
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 s32 func_020ac54c(void) {
     s32 buf[9];
     s32 id;
@@ -43,8 +44,8 @@ s32 func_020ac54c(void) {
     i = 0;
     goto c1;
 b1:
-    if (func_020a5e30(*(s32 *)((u8 *)&data_02130510 + i * 0x30), buf, 9) == 0) {
-        func_020a5e60(*(s32 *)((u8 *)&data_02130510 + i * 0x30));
+    if (func_020a5e30(data_02130510.e[i].id, buf, 9) == 0) {
+        func_020a5e60(data_02130510.e[i].id);
     }
     i++;
 c1:
@@ -53,8 +54,9 @@ c1:
     i = 0;
     goto c2;
 b2:
-    *(s32 *)((u8 *)&data_02130510 + i * 0x30) = buf[i];
-    e = (Ent *)((u8 *)&data_02130510 + i * 0x30);
+    e = &data_02130510.e[i];
+    e->id = buf[i];
+    e = &data_02130510.e[i];
     e->b2d = (func_020b4e18(e->id, 8) & 1) != 0;
     e->f4 = i == 0 ? data_0211d2ac.f18 : data_0211d2be[i];
     e->fa = i == 0 ? data_0211d2ac.f10 : data_0211d2bc[i];

@@ -1,0 +1,69 @@
+#include "types.h"
+typedef struct { u8 pad[0xa]; u16 fa; } Obj;
+typedef struct { s32 f0; Obj *f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u32 f1c; u32 f20; u8 pad[4]; } Ent;
+extern Ent data_02130c80[];
+extern s32 func_020a5778(u32 *, u8 *, s32, u32);
+extern void func_020a57e0(u8 *, u32 *, s32, s32);
+extern void func_02085d84(u8 *);
+extern void func_02009650(void *, void *, s32);
+extern s32 func_020835a4(u32, u32, void *, u32);
+extern s32 func_020836e8(u32, u32);
+#pragma opt_strength_reduction off
+s32 func_020ae6a0(u8 *a, u8 *b) {
+    u8 buf[0x280];
+    u8 *tgt;
+    s32 j;
+    s32 i;
+    u8 *blk;
+    s32 k;
+    Ent *e;
+    s32 r;
+    r = 1;
+    i = 0;
+    goto cond;
+body:
+    e = &data_02130c80[i];
+    blk = a + i * 0x280;
+    tgt = b + i * 0x20;
+    if (e->f4 == 0) goto next;
+    if ((e->f4->fa & 0x100) == 0) goto next;
+    if (e->f0 == 3) {
+        if (func_020a5778(&e->f10, tgt, 0, e->f18) != 0) {
+            func_020a57e0(blk, &e->f18, 3, 1);
+            k = 0;
+            goto c1;
+        b1:
+            func_02085d84(blk + k * 0x20);
+            k++;
+        c1:
+            if (k < 0x14) goto b1;
+            k = 0;
+            goto c2;
+        b2:
+            j = k * 4;
+            func_02009650(blk + (j + 3) * 0x20, buf + k * 0x80, 0x20);
+            func_02009650(blk + (j + 2) * 0x20, buf + (j + 1) * 0x20, 0x20);
+            func_02009650(blk + (j + 1) * 0x20, buf + (j + 2) * 0x20, 0x20);
+            func_02009650(blk + k * 0x80, buf + (j + 3) * 0x20, 0x20);
+            k++;
+        c2:
+            if (k < 5) goto b2;
+            func_02009650(buf, blk, 0x280);
+            func_020835a4(0x16, e->f1c, blk, 0x280);
+            func_020835a4(0x1f, (i + 2) << 5, tgt, 0x20);
+            e->f0 = 4;
+        }
+        r = 0;
+    } else if (e->f0 == 4) {
+        if (func_020836e8((u32)blk, e->f1c) == 0 && func_020836e8((u32)tgt, (i + 2) << 5) == 0) {
+            e->f0 = 6;
+            goto next;
+        }
+        r = 0;
+    }
+next:
+    i++;
+cond:
+    if (i < 6) goto body;
+    return r;
+}

@@ -1,0 +1,164 @@
+#include "types.h"
+
+typedef struct {
+    u8 n;
+    u8 b1;
+    u8 pad2[2];
+    s16 s4;
+    s16 s6;
+} H;
+
+typedef struct {
+    u8 pad0[5];
+    u8 b5;
+    u8 b6;
+    u8 pad7;
+    s16 s8;
+    s16 sa;
+    s16 sc;
+    s16 se;
+} Sr;
+
+typedef struct {
+    Sr *src;
+    void *owner;
+    u32 f8_0 : 8;
+    u32 f8_1 : 8;
+    u32 f8_2 : 3;
+    u32 t : 3;
+    u32 f22 : 1;
+    u32 f23 : 1;
+    u32 f24 : 2;
+    u32 f26 : 1;
+    u32 f27 : 1;
+    u32 f28 : 1;
+    u32 f29 : 1;
+    u32 f30 : 2;
+    s16 sc;
+    s16 se;
+    s16 s10;
+    s16 s12;
+    u8 pad14[0xa];
+    u16 h1e;
+} El;
+
+typedef struct {
+    H *h;
+    El **arr;
+    s32 n;
+    u32 a;
+    u8 pad10[4];
+    u32 f14;
+    u8 pad18[4];
+    u32 f1c_0 : 1;
+    u32 f1c_1 : 1;
+    u32 f1c_2 : 1;
+} C;
+
+extern H *func_020a3ad8(u32 a, u32 b);
+extern Sr *func_020afa98();
+extern s32 func_020b103c(u32 t);
+extern s32 func_020b0ff4(u32 t);
+extern El **func_0201f134(s32 a, s32 b, s32 c, s32 d);
+extern void func_02009594(void *p, s32 v, s32 n);
+extern void func_020afac4(El *e, u32 a);
+extern void func_020afea8(El *e, u32 a);
+extern void func_020b04a4(El *e, u32 a, s32 k);
+extern void func_020b0e4c(El *e, u32 a, u32 x);
+extern u16 func_020afe18(El *e);
+
+#pragma opt_strength_reduction off
+
+H *func_020b1084(C *c, u32 a, u32 id, u32 arg)
+{
+    H *h;
+    Sr *p;
+    El *e;
+    s32 sz;
+    s32 n;
+    s32 i;
+    s32 k;
+    s32 hsz;
+
+    h = func_020a3ad8(a, id);
+    k = 0;
+    if (h == 0) {
+        return 0;
+    }
+    n = h->n;
+    sz = n * 4;
+    hsz = sz;
+    p = func_020afa98(h);
+    i = 0;
+    goto c1;
+b1:
+    sz += func_020b103c(p->b5);
+    p = (Sr *)((u8 *)p + func_020b0ff4(p->b5));
+    i++;
+c1:
+    if (i < n) goto b1;
+    c->h = h;
+    c->n = n;
+    c->arr = func_0201f134(3, sz >= 0 ? sz : -sz, 2, sz >= 0);
+    func_02009594(c->arr, 0, sz);
+    c->f1c_0 = 1;
+    c->f14 = h->b1 << 15;
+    c->a = a;
+    c->f1c_2 = 0;
+    p = func_020afa98(h);
+    e = (El *)((u8 *)c->arr + hsz);
+    i = 0;
+    goto c2;
+b2:
+    {
+        c->arr[i] = e;
+        e->src = p;
+        *(u32 *)((u8 *)e + 8) = 0;
+        e->t = p->b5;
+        e->f22 = p->b6;
+        e->sc = p->s8 - h->s4;
+        e->se = p->sa - h->s6;
+        e->s10 = p->sc;
+        e->s12 = p->se;
+        e->owner = c;
+        e->f8_0 = 0x1f;
+        e->f8_1 = 0x1f;
+        e->f27 = 0;
+        e->f28 = 0;
+        e->f23 = p->b6 >> 1;
+        e->f24 = p->b6 >> 2;
+        e->f26 = p->b6 >> 4;
+        e->f29 = 0;
+        switch (p->b5) {
+        case 1:
+            func_020afac4(e, a);
+            break;
+        case 3:
+            func_020afea8(e, a);
+            break;
+        case 2:
+            func_020b04a4(e, a, k);
+            k++;
+            break;
+        case 4:
+            func_020b0e4c(e, a, arg);
+            break;
+        }
+        e = (El *)((u8 *)e + func_020b103c(p->b5));
+        p = (Sr *)((u8 *)p + func_020b0ff4(p->b5));
+        i++;
+    }
+c2:
+    if (i < n) goto b2;
+    i = 0;
+    goto c3;
+b3:
+    e = c->arr[i];
+    if (e->t == 1) {
+        e->h1e = func_020afe18(e);
+    }
+    i++;
+c3:
+    if (i < n) goto b3;
+    return h;
+}

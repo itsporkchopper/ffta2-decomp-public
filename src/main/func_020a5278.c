@@ -34,7 +34,8 @@ T *func_020a5278(s32 name, u8 a, u8 c)
     t->fc |= 0x40;
     t->fc &= ~4;
     n = func_020a31b0(t);
-    sg = n >= 0;
+    sg = 0;
+    if (n >= 0) sg = 1;
     buf = func_0201f134(5, n >= 0 ? n : -n, 2, sg);
     func_02009594(buf, 0, n);
     e->f4 = buf;

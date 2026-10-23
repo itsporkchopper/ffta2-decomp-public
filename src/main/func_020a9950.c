@@ -2,7 +2,6 @@
 typedef struct { u32 f0; u32 f4; u32 f8; void (*cb)(s32); } T;
 extern struct { u16 h0; u16 h2; u8 a : 1; u8 b : 1; u8 c : 1; } data_021301ec;
 extern struct { u8 pad[0x14]; u32 f14; } data_02130174;
-extern struct { u8 pad[0x76d]; u8 f76d; } data_02130510x;
 extern struct { u8 pad[0x1b0]; s32 f1b0; } data_02130510;
 extern s32 func_020a9804(s32);
 extern void func_020adf88(void);
@@ -56,20 +55,32 @@ c4: if (func_02084a98(0xf) != 2) goto b4;
     if (data_021301ec.h2 != 0 && data_021301ec.b == 0) func_020af900();
     if (r5 != 0) func_02084d38(0xf);
     if (data_021301ec.c == 1) {
-w5:     if (func_020ac110() == 0) { s->cb(1); goto w5; }
+goto c5;
+b5: s->cb(1);
+c5: if (func_020ac110() == 0) goto b5;
     } else {
-w6:     if (func_020ac100() == 0) { s->cb(1); goto w6; }
+goto c6;
+b6: s->cb(1);
+c6: if (func_020ac100() == 0) goto b6;
     }
     if (data_021301ec.b == 1) {
-w7:     if (data_02130510.f1b0 != 1) { s->cb(1); goto w7; }
+goto c7;
+b7: s->cb(1);
+c7: if (data_02130510.f1b0 != 1) goto b7;
         func_020883f4(2, -4, 0);
         func_020bb9e0(2, 0, buf, 6);
-        for (i = 0; i < 6; i++) {
-            if (buf[i] != 0) func_020ae200(buf[i]);
-        }
+        i = 0;
+        goto ci;
+bi:
+        if (buf[i] != 0) func_020ae200(buf[i]);
+        i++;
+ci:
+        if (i < 6) goto bi;
         p = func_02086094(5, 0xf00);
         q = func_02086094(5, 0xc0);
-w8:     if (func_020ae6a0(p, q) == 0) { s->cb(1); goto w8; }
+goto c8;
+b8: s->cb(1);
+c8: if (func_020ae6a0(p, q) == 0) goto b8;
         func_0208610c(p);
         func_0208610c(q);
     }

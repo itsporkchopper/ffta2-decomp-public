@@ -1,0 +1,11 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad[0x24];
+    u16 h24;
+} O;
+
+void func_020b0460(O *o, u16 v)
+{
+    o->h24 = v;
+}

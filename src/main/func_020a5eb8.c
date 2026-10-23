@@ -1,0 +1,154 @@
+#include "types.h"
+typedef struct { u32 f0; void *f4; u8 f8[0x500]; u32 f508; u32 f50c; u32 f510; u32 f514; u8 f518; u8 f519; u8 pad[6]; } Cur;
+typedef struct {
+    u8 d[0x280]; u8 f280[0x20]; u8 f2a0[0x20]; u8 f2c0[0x20]; void *key; u8 pad[0x0c]; u8 f2f0; u8 f2f1; u8 pad2[2];
+} B;
+typedef struct { u8 p0[0x90]; B b[0x18]; } GG;
+typedef struct { u32 id; void *key; u32 f8; u32 fc; } E16;
+extern u8 *data_0213050c;
+typedef struct { u8 pad[0x14]; s32 f14; } H;
+extern H data_02130174;
+extern u8 data_0211d304[];
+extern void *func_020adb74(void);
+extern void *func_020a5b6c(void *k);
+extern void *func_020a59c8(void);
+extern s32 func_020b5980(void *o, u32 b);
+extern void func_020a5c04(void *p);
+extern void func_020835a4(s32 a, u32 b, void *c, u32 d);
+extern u32 func_020a5524(void *k, void *a, void *b, u32 c);
+extern s32 func_020a5778(void *h, u32 a, u32 b, u32 c);
+extern void func_020a57e0(void *a, void *b, u32 c, u32 d);
+extern s32 func_0206da0c(void *k, u8 *out);
+extern void func_02009650(void *d, void *s, u32 n);
+extern void func_02048978(void *a, void *b, u32 c, u32 d);
+extern void func_020489bc(void *a, void *b, u32 c, u32 d);
+extern void func_020489dc(void *a, void *b, u32 c, u32 d);
+extern void func_020489fc(void *a, void *b, u32 c, u32 d);
+extern void func_02048a1c(void *a, void *b, u32 c, u32 d);
+extern s32 func_02048a78(void *k);
+#pragma opt_strength_reduction off
+void func_020a5eb8(void)
+{
+//DECL
+    u8 *g;
+    Cur *cur;
+    void *key;
+    s32 i;
+    u8 sp0;
+    E16 *e;
+    B *b;
+    u32 lim;
+    s32 nv;
+//ENDDECL
+    g = data_0213050c;
+    cur = (Cur *)(g + 0x4778) + *(u8 *)(g + 0x4770);
+    key = func_020adb74();
+    if (data_0213050c == 0 || data_02130174.f14 == 10 || cur == 0) return;
+    if (cur->f4 == key) {
+        switch (cur->f0) {
+        case 1:
+            cur->f510 = func_020a5524(cur->f4, &cur->f508, &cur->f50c, 0);
+            cur->f0 = 2;
+            break;
+        case 2:
+            if (func_020a5778(&cur->f508, 0, 0, cur->f510) != 0) {
+                func_020a57e0(cur->f8, &cur->f510, 1, 0);
+                func_020a57e0(cur->f8 + 0x280, &cur->f510, 2, 1);
+                cur->f0 = 3;
+            }
+            break;
+        case 3:
+            {
+                e = func_020a5b6c(key);
+                lim = 0xc;
+                if (e == 0) break;
+                if (func_020b5980(key, 0x16) != 0) lim >>= 1;
+                else if (func_020b5980(key, 0x17) != 0) lim <<= 1;
+                if (*(s32 *)(data_0213050c + 0x56d8) != 0) {
+                    cur->f514++;
+                    if (cur->f514 > lim) {
+                        cur->f514 = 0;
+                        cur->f518++;
+                        if (cur->f518 == 4) cur->f518 = 0;
+                    }
+                }
+                if (func_020b5980(key, 0x18) != 0 || func_020b5980(key, 3) != 0 || func_020b5980(key, 9) != 0) {
+                    cur->f518 = 0;
+                    cur->f514 = 0;
+                }
+                if (cur->f518 != cur->f519) {
+                    u32 c = data_0211d304[cur->f518];
+                    if (c == 0) func_020a5c04(e);
+                    else func_020835a4(0x23, e->f8, cur->f8 + (c - 1) * 0x280, 0x280);
+                    cur->f519 = cur->f518;
+                }
+            }
+            break;
+        }
+    } else {
+        void *r = func_020a59c8();
+        i = 0;
+        g = data_0213050c;
+        goto c0;
+b0:
+        if (r == (void *)(g + 0x4778 + i * 0x520)) {
+            *(u8 *)(g + 0x4770) = i;
+            goto done;
+        }
+        i++;
+c0:
+        if (i < 3) goto b0;
+done:
+        ;
+    }
+    i = 0;
+    goto c1;
+b1:
+    {
+        b = &((GG *)data_0213050c)->b[i];
+        if (b->key == 0) goto nx;
+        e = func_020a5b6c(b->key);
+        if (e == 0 || e->fc == 0) goto nx;
+        nv = func_0206da0c(b->key, &sp0) & 0xff;
+        if (nv != b->f2f0) {
+            b->f2f1 = sp0;
+            if (sp0 == 0 || nv == 0) {
+                func_02009650(b->f280, b->f2a0, 0x20);
+            } else {
+                b->f2f0 = nv;
+                switch (nv) {
+                case 1:
+                    func_02048978(b->f2c0, b->f280, sp0, 0x10);
+                    func_02009650(b->f2c0, b->f2a0, 0x20);
+                    break;
+                case 2:
+                    func_020489bc(b->f2c0, b->f280, sp0, 0x10);
+                    func_02009650(b->f2c0, b->f2a0, 0x20);
+                    break;
+                case 3:
+                    func_020489dc(b->f2c0, b->f280, sp0, 0x10);
+                    func_02009650(b->f2c0, b->f2a0, 0x20);
+                    break;
+                case 4:
+                    func_020489fc(b->f2c0, b->f280, sp0, 0x10);
+                    func_02009650(b->f2c0, b->f2a0, 0x20);
+                    break;
+                case 5:
+                    func_02048a1c(b->f2c0, b->f280, sp0, 0x10);
+                    func_02009650(b->f2c0, b->f2a0, 0x20);
+                    break;
+                }
+            }
+        } else {
+            if (sp0 == b->f2f1 || nv == 0) goto nx;
+            b->f2f1 = sp0;
+            if (sp0 == 0) func_02009650(b->f280, b->f2a0, 0x20);
+            else func_02009650(b->f2c0, b->f2a0, 0x20);
+        }
+        func_020835a4(0x1e, e->fc, b->f2a0, 0x20);
+    }
+nx:
+    i++;
+c1:
+    if (i < 0x18) goto b1;
+}

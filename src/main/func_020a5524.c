@@ -1,0 +1,65 @@
+#include "types.h"
+typedef struct { u8 pad[0x2f2]; u8 f2f2 : 1; u8 pad2[0x2f4 - 0x2f3]; } B;
+typedef struct { u8 e[0x90]; B b[0x18]; } G;
+extern G *data_0213050c;
+extern char data_02130174[];
+extern char data_0211d30c[];
+extern char abs_00000101[];
+extern char abs_00000102[];
+extern char abs_00000103[];
+extern u32 func_020b4e18(void *o, u32 b);
+extern s32 func_020b5980(void *o, u32 b);
+extern s32 func_020b6140(void *o, u32 b);
+extern u32 func_020a5bb4(void *o);
+extern void func_0201ffe8(void *p);
+extern void *func_0201fce4(void *a, void *b, s32 c, s32 d);
+extern u32 func_0201fea0(void);
+extern s32 func_02086094(s32 a, s32 b);
+extern void func_0201ff60(void *a, s32 b, s32 c);
+static inline s32 f80(void *o) { return (func_020b4e18(o, 8) & 0x80) != 0; }
+static inline s32 f1(void *o) { return (func_020b4e18(o, 8) & 1) != 0; }
+s32 func_020a5524(void *o, void **hp, s32 *szp, s32 a3)
+{
+    s32 r4;
+    if (!f80(o)) return 0;
+    if (f1(o)) {
+        r4 = func_020b6140(o, 0xb4);
+    } else {
+        r4 = func_020b6140(o, 0xb3);
+    }
+    if (r4 != 0) r4--;
+    if (func_020b5980(o, 2) != 0) {
+        switch (func_020b4e18(o, 6)) {
+        case 0x68: r4 = 0xfe; break;
+        case 0x69: r4 = 0xff; break;
+        case 0x6a: r4 = (s32)abs_00000101; break;
+        case 0x6b: r4 = (s32)abs_00000102; break;
+        case 0x6c: r4 = (s32)abs_00000103; break;
+        case 0x6d: r4 = 0x104; break;
+        }
+    } else if (func_020b5980(o, 0xb) != 0) {
+        r4 = f1(o) ? 0xfa : 0xf9;
+    } else if (func_020b5980(o, 0xe) != 0) {
+        if (func_020b6140(o, 0x7e) == 0) {
+            r4 = 0xfc;
+        } else if (func_020b6140(o, 0x7e) == 1) {
+            r4 = 0xfd;
+        }
+    }
+    if (func_020b5980(o, 3) != 0) {
+        data_0213050c->b[func_020a5bb4(o)].f2f2 = 1;
+    } else {
+        data_0213050c->b[func_020a5bb4(o)].f2f2 = 0;
+    }
+    if (*hp != 0) {
+        func_0201ffe8(*hp);
+        *hp = 0;
+    }
+    *hp = func_0201fce4(*(void **)(data_02130174 + 8), data_0211d30c, r4, 1);
+    *szp = func_0201fea0();
+    if (a3 == 0) {
+        a3 = func_02086094(5, *szp);
+    }
+    func_0201ff60(*hp, a3, *szp);
+    return a3;
+}

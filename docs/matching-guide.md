@@ -761,3 +761,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `bgt/bge` and `bhi/bcs`.
 - For if/else that differs only in branch direction (bgt vs ble), swap
   the arms and invert the condition.
+- A pool load before zero copies (`ldr lr,=sym` before `mov ip,r4`):
+  declare `G *g = &sym; s32 i = 0; s32 z1 = 0;` in that order. An
+  out-of-line `mov r0,r3; b top` tail is
+  `if (c == 0 || c->count == 0) { ...; return n; } n = c; goto top;`.
