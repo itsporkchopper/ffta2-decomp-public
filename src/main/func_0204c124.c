@@ -51,8 +51,9 @@ typedef struct {
     s32 f8;
     u8 *fc;
     u32 f10[0x3c];
+    u8 pad100[8];
     u8 b108[0x40];
-    s32 pad148[2];
+    s32 pad148;
     s32 f14c;
     u8 b150;
     u8 pad151;
@@ -103,24 +104,25 @@ extern s32 func_0204af24(u8 *dst, P *p);
 extern u8 func_02085414(u8 *h);
 extern void func_02085864(N *n, L *l);
 
+#pragma opt_lifetimes off
 N *func_0204c124(A *a)
 {
+    E8 *q;
+    s32 v5;
+    u16 acc = 0;
+    s8 sh = 0;
+    u8 cnt = 0;
+    N *n;
+    s32 k;
     u8 buf1[0x3e];
     u8 buf2[0x3e];
     P pp;
     s32 h;
-    N *n;
-    u16 acc = 0;
-    u8 cnt = 0;
-    s8 sh = 0;
-    s32 k;
     s32 len;
     s32 t;
-    s32 r5;
-    s32 j;
-    s32 cap;
     u8 *str;
-    E8 *q;
+    s32 cap;
+    s32 m;
 
     if (a->b15c_3 == 1) {
         n = func_02086094(a->f158, 0x158);
@@ -146,55 +148,57 @@ N *func_0204c124(A *a)
         goto lc;
 lb:
         if (func_0204a954(a->fc[k]) != 0) {
-            r5 = func_0204a9a0(a->fc + k);
+            v5 = func_0204a9a0(a->fc + k);
             t = func_0204a984(a->fc[k]);
             switch (t - 10) {
             case 0:
-                str = func_020fa2ac(r5, 0);
+                str = func_020fa2ac(v5, 0);
                 cap = func_0204ab30(str);
                 if (str != 0) {
-                    j = 0;
+                    v5 = 0;
                     goto l10c;
 l10b:
-                    buf1[cnt] = str[j];
+                    buf1[cnt] = str[v5];
                     if (cnt == 0) {
                         n->e[cnt].b0 = sh;
                         sh = 0;
                     } else {
-                        n->e[cnt].b0 = (func_02085318(buf1 + cnt - 1, 0) & 0xff) + n->e[cnt - 1].b0;
+                        m = cnt - 1;
+                        n->e[cnt].b0 = (func_02085318(buf1 + m, 0) & 0xff) + n->e[m].b0;
                     }
-                    j++;
+                    v5++;
                     acc = acc + a->b108[k];
                     n->e[cnt].cnt = acc;
                     n->e[cnt].mid = (u16)a->f10[k];
                     cnt = cnt + 1;
                     n->e[cnt - 1].flag = 1;
 l10c:
-                    if (j < cap) goto l10b;
+                    if (v5 < cap) goto l10b;
                 }
                 break;
             case 1:
                 q = func_0204baac(n);
                 if (q != 0) {
-                    q->w0 = r5;
+                    q->w0 = v5;
                     if (cnt == 0) {
                         q->b4 = sh;
                         sh = 0;
                     } else {
-                        q->b4 = sh + ((func_02085318(buf1 + cnt - 1, 0) & 0xff) + n->e[cnt - 1].b0);
+                        v5 = cnt - 1;
+                        q->b4 = sh + ((func_02085318(buf1 + v5, 0) & 0xff) + n->e[v5].b0);
                     }
                     q->b5 = 0;
                     sh = sh + func_0204ba74(q->w0);
                 }
                 break;
             case 2:
-                sh = sh - r5;
+                sh = sh - v5;
                 break;
             case 3:
-                sh = sh + r5;
+                sh = sh + v5;
                 break;
             case 5:
-                if (r5 == 0) sh = sh + 6;
+                if (v5 == 0) sh = sh + 6;
                 break;
             default:
                 break;
@@ -205,7 +209,8 @@ l10c:
             if (cnt == 0) {
                 n->e[cnt].b0 = sh;
             } else {
-                n->e[cnt].b0 = sh + ((func_02085318(buf1 + cnt - 1, 0) & 0xff) + n->e[cnt - 1].b0);
+                q = (E8 *)(cnt - 1);
+                n->e[cnt].b0 = sh + ((func_02085318(buf1 + (s32)q, 0) & 0xff) + n->e[(s32)q].b0);
             }
             acc = acc + a->b108[k];
             n->e[cnt].cnt = acc;

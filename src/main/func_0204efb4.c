@@ -14,7 +14,7 @@ struct M {
     u8 count; u8 p21[3];
     E ent[16];
     u8 n; u8 pa; u8 sel; u8 pb; s16 s4; s16 s6; s16 h[4]; F fl[4];
-    s32 (*cbc4)(O *); s32 (*cbc8)(O *); s32 (*cbcc)(O *); s32 (*cbd0)(O *);
+    s32 (*cbc4)(O *); s32 (*cbc8)(O *); s32 (*cbcc)(O *); s32 (*cbd0)(O *, s32);
     s32 (*cbd4)(O *, u32, u32); s32 (*cbd8)(O *);
     u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 1;
 };
@@ -70,7 +70,7 @@ s32 func_0204efb4(M *pp)
         if (p->timer > 0) break;
         p->timer = -1;
         p->state = 1;
-        p->cbd0(p->ow);
+        p->cbd0(p->ow, 1);
         break;
     case 1:
     l1:

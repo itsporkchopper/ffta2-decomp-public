@@ -1,0 +1,67 @@
+#include "types.h"
+
+typedef struct I { u8 pad0[2]; u16 h2; s32 w4; s32 w8; u8 b : 1; } I;
+typedef struct O {
+    u8 pad0[0x198];
+    s32 f198;
+    u8 pad19c[0x26c - 0x19c];
+    s32 f26c;
+    u8 pad270[4];
+    void *f274;
+    u8 pad278[0x28c - 0x278];
+    s32 f28c;
+    s32 f290;
+    u8 pad294[0x338 - 0x294];
+    void *f338, *f33c, *f340, *f344, *f348, *f34c;
+    u32 fl0 : 1;
+    u32 fl1 : 1;
+    u32 fl2 : 1;
+    u32 fl3 : 1;
+    u32 fl4 : 1;
+    u8 pad354[0x38c - 0x354];
+    u32 pad_b : 1;
+    u32 g1 : 1;
+} O;
+typedef struct A { O *o; I *in; s32 w8; u32 c0 : 1; u32 c1 : 1; u32 c2 : 1; } A;
+extern void func_0204eb18(void *p);
+extern void func_0204d770(O *o, void *sub, s32 a, s32 b, s32 c, s32 d);
+extern void func_0204ccb4(s32 id, s32 v);
+extern void func_02050630(void);
+extern void func_020506b4(void);
+extern void func_020506fc(void);
+extern void func_02050748(void);
+extern void func_020507a0(void);
+extern void func_020507e4(void);
+
+typedef struct L { u8 pad0[0x300]; s16 pad300[0x54 / 2]; s16 ids[10]; s16 ids2[10]; } L;
+
+void func_020502c0(A *a)
+{
+    O *o = a->o;
+    I *in = a->in;
+    s32 i;
+    func_0204eb18(&o->f274);
+    o->f28c = 0;
+    o->f274 = o;
+    o->f198 = in->w8;
+    o->fl0 = in->b;
+    o->f338 = func_02050630;
+    o->f33c = func_020506b4;
+    o->f340 = func_020506fc;
+    o->f344 = func_02050748;
+    o->f348 = func_020507a0;
+    o->f34c = func_020507e4;
+    o->f290 = a->w8;
+    o->fl1 = a->c0;
+    o->fl2 = a->c1;
+    o->fl4 = a->c2;
+    func_0204d770(o, &o->f274, in->w4, in->h2, 1, o->g1);
+    i = 0;
+    goto cond;
+body:
+    if (((L *)o)->ids[i] != -1) func_0204ccb4(((L *)o)->ids[i], o->f26c);
+    if (((L *)o)->ids2[i] != -1) func_0204ccb4(((L *)o)->ids2[i], o->f26c);
+    i++;
+cond:
+    if (i < 10) goto body;
+}
