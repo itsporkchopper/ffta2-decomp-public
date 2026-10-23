@@ -5,13 +5,15 @@ BOOL func_02092834(S *s, s32 x, s32 y)
 {
     s8 d;
     s8 a;
+    BOOL r;
     if (s->f1 == 5) return 1;
     d = (s8)(y / 16) - (s8)(x / 16);
     if (d < 0) {
         a = func_02011d18(s->f3);
-        return func_02011d18(d) <= a;
+        if (func_02011d18(d) > a) r = 0; else r = 1;
     } else {
         a = func_02011d18(s->f2);
-        return func_02011d18(d) <= a;
+        if (func_02011d18(d) > a) r = 0; else r = 1;
     }
+    return r;
 }

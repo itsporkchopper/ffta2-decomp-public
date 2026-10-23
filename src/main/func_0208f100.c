@@ -29,7 +29,7 @@ void func_0208f100(u16 a, u8 *b)
     if (func_0208f048() == 0) return;
     if (func_0208f268() == 0) return;
     set1(a, b);
-    if (data_0212eea8->f5 == 4) data_0212eea8->f5 = 0;
+    if (((volatile G *)data_0212eea8)->f5 == 4) data_0212eea8->f5 = 0;
     i = 0;
     t = data_0212eec0;
     ((u16 *)((u8 *)data_0212eea8 + 0x100))[0xa8 / 2] = i;

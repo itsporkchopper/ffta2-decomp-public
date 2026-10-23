@@ -1,0 +1,48 @@
+#include "types.h"
+
+extern s32 func_020b4e18(s32, s32);
+extern void func_0206e018(s32, u8 *, u8 *);
+extern s32 func_020ba268(u32, u32);
+
+static inline BOOL z6(s32 o) { return func_020b4e18(o, 6) == 0; }
+
+#pragma opt_lifetimes off
+s32 func_020976e0(s32 a, u32 x0, u32 y0, u32 x1, u32 y1)
+{
+    u8 pr[2];
+    u32 x, y;
+    s32 fl = 0;
+    if (z6(a)) {
+        fl = 1;
+    } else {
+        func_0206e018(a, &pr[1], &pr[0]);
+    }
+    if (x0 > x1) {
+        x = x0;
+        x0 = x1;
+        x1 = x;
+    }
+    if (y0 > y1) {
+        y = y0;
+        y0 = y1;
+        y1 = y;
+    }
+    y = y0;
+    goto cy;
+by:
+    x = x0;
+    goto cx;
+bx:
+    if (fl != 0) {
+        if (func_020ba268(x, y) != 0) return 1;
+    } else {
+        if (x == pr[1] && y == pr[0]) return 1;
+    }
+    x = (x + 1) & 0xff;
+cx:
+    if (x <= x1) goto bx;
+    y = (y + 1) & 0xff;
+cy:
+    if (y <= y1) goto by;
+    return 0;
+}

@@ -721,3 +721,5 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   off` took a 0x300 function from 126 diffs to 0.
 - `switch (r) { default: A; break; case 2: case 7: B; }` gives the ROM's
   test-then-fallthrough block order.
+- A stack param the ROM reloads after a call: read it through
+  `*(volatile s16 *)&d`.

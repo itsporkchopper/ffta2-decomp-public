@@ -1,0 +1,61 @@
+#include "types.h"
+typedef struct { u8 pad[0xd]; u8 st; u8 pad2[2]; u32 f10; u8 b14; u8 pad3; s16 h16; } O;
+typedef struct { u8 pad[8]; O *o; } R;
+extern struct { u32 f0, f4; R *f8; u32 fc, f10, f14; } data_0212eff8;
+extern const char data_0211cecc[];
+extern u32 func_0209c718(void);
+extern void func_02024d9c(s32 a);
+extern u32 func_020a4850(const char *a, s32 b);
+extern s32 func_02024dd8(void);
+extern s32 func_020a3ef4(void);
+extern void func_0209c488(O *o);
+extern void func_02024e08(void);
+extern void func_0209c4c8(O *o);
+extern void func_02024e78(void);
+extern s32 func_0209c4e0(O *o);
+extern s32 func_02024ea0(void);
+extern void func_020a3924(u32 a);
+extern void func_020991a8(R *r);
+extern void func_0201dcb8(R *r);
+void func_0209c510(R *r)
+{
+    O *o = r->o;
+    if (o == 0) return;
+    switch (o->st) {
+    case 0:
+        if (func_0209c718() != 0) {
+            o->st = 4;
+            return;
+        }
+        func_02024d9c(o->b14 + 1);
+        o->f10 = func_020a4850(data_0211cecc, 2);
+        o->st = 1;
+        return;
+    case 1:
+        if (func_02024dd8() == 0) return;
+        if (func_020a3ef4() == 0) return;
+        func_0209c488(o);
+        func_02024e08();
+        o->st = 2;
+        return;
+    case 2:
+        if (o->h16 < 0x1c0) {
+            o->h16++;
+            if (func_0209c718() == 0) return;
+        }
+        o->st = 3;
+        func_0209c4c8(o);
+        func_02024e78();
+        return;
+    case 3:
+        if (func_0209c4e0(o) == 0) return;
+        if (func_02024ea0() != 0) o->st = 4;
+        return;
+    case 4:
+        func_020a3924(o->f10);
+        func_020991a8(r);
+        func_0201dcb8(r);
+        data_0212eff8.f8 = 0;
+        return;
+    }
+}

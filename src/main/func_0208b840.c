@@ -34,29 +34,34 @@ extern void func_02009650(void *, void *, s32);
 extern void *func_0201f134(s32, s32, s32, s32);
 extern void func_0201f188(void *);
 #pragma opt_strength_reduction off
-void func_0208b840(S *s)
+#pragma opt_lifetimes off
+void func_0208b840(S *s0)
 {
-    u32 n, i, j, k;
-    s32 sz, sz2, q;
+    u32 a, b, t;
+    u16 *hp;
+    E *e1;
+    S *s;
+    u32 n;
     E *buf;
-    u16 *arr;
+    u32 j, k;
+    u16 *p;
     u8 ub[8];
     u8 ua[8];
+    u16 *arr;
     u32 off;
-    u16 *hp;
-    s32 cnt;
-    E *e1;
-    u16 *pp;
-    u32 a, b, t;
+    u32 i;
     F2 *f2;
-    u16 *p;
+    s32 cnt;
+    u16 *pp;
+    s32 sz, sz2, q;
+    s = s0;
     n = s->fd0->n;
     sz2 = n * 0x3c;
     sz = sz2 + n * 2;
     buf = func_0201f134(5, sz >= 0 ? sz : -sz, 5, 0);
     func_02009594(buf, 0, sz);
-    func_02009650(s->fd0->e, buf, sz2);
     arr = (u16 *)((u8 *)buf + sz2);
+    func_02009650(s->fd0->e, buf, sz2);
     s->h16 = 0;
     i = 0;
     goto cA;

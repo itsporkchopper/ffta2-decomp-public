@@ -13,10 +13,11 @@ extern void func_020972e0(void);
 #pragma opt_lifetimes off
 void func_02097344(s32 a, s32 b, s32 c, u32 x0, u32 y0, u32 x1, u32 y1)
 {
-    u32 x, y;
-    F2 f2 = 0;
+    u32 x;
     F3 f3 = 0;
+    F2 f2 = 0;
     s32 flag = 0;
+    u32 y;
     if (x0 > x1) {
         x = x0;
         x0 = x1;

@@ -1,0 +1,48 @@
+#include "types.h"
+
+extern char abs_0000056d[];
+extern char abs_0000061a[];
+extern char abs_00000171[];
+extern void func_020d0c20(u32, s32);
+extern void func_020d0c78(u32, s32);
+
+void func_020977d0(void)
+{
+    u32 i;
+    u32 n;
+    u32 lim;
+    i = (u32)abs_0000056d;
+    n = 0;
+    lim = i + 0x1f;
+    goto c1;
+b1:
+    func_020d0c20(i, n);
+    i = (u16)(i + 1);
+c1:
+    if (i <= lim) goto b1;
+    i = (u32)abs_0000061a;
+    n = 0;
+    lim = i + 0x1f;
+    goto c2;
+b2:
+    func_020d0c20(i, n);
+    i = (u16)(i + 1);
+c2:
+    if (i <= lim) goto b2;
+    i = 0xc4;
+    n = 0;
+    goto c3;
+b3:
+    func_020d0c78(i, n);
+    i = (u16)(i + 1);
+c3:
+    if (i <= 0xe3) goto b3;
+    i = (u32)abs_00000171;
+    n = 0;
+    goto c4;
+b4:
+    func_020d0c78(i, n);
+    i = (u16)(i + 1);
+c4:
+    if (i <= 0x190) goto b4;
+}

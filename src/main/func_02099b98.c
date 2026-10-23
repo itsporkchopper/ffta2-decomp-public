@@ -1,0 +1,91 @@
+#include "types.h"
+
+typedef struct { u8 pad[0x10]; u16 f10; u8 f12, f13, f14; } T;
+typedef struct { u32 f0; u32 f4; T *f8; } S;
+typedef struct { u8 pad[0xa]; u16 fa; } P;
+typedef struct { u8 pad[4]; s16 **f4; } A;
+
+extern S *func_02099128(s32, s32, s32, void *);
+extern void func_02099f1c(void);
+extern s32 func_020b59a8(u8, u8, s32);
+extern void func_02099e50(s32, s32);
+extern P *func_02094160(u8);
+extern s32 func_020b4e18(void *, s32);
+extern void func_020bc948(void);
+extern s32 func_0206deac(void *);
+extern s32 func_020b6140(void *, s32);
+
+static inline BOOL zero6(void *t)
+{
+    return func_020b4e18(t, 6) == 0;
+}
+
+static inline BOOL bit8(void *t, s32 m)
+{
+    return (func_020b4e18(t, 8) & m) != 0;
+}
+
+S *func_02099b98(A *a, u8 *b, s32 c)
+{
+    S *s;
+    T *t;
+    s = func_02099128(0x18, (s32)func_02099f1c, **(s16 **)((u8 *)a + 4), a);
+    t = s->f8;
+    t->f10 = b[2] | (b[3] << 8);
+    if (c != 0) {
+        s32 r;
+        t->f12 = b[6] & 0xf;
+        t->f13 = (b[6] >> 4) & 1;
+        r = func_020b59a8(b[4], b[5], (((b[6] >> 5) & 3) == 1) ? 0x50 : 0x4f);
+        if (t->f13 != 0) {
+            if (r == 0) t->f13 = 0;
+        }
+        if (t->f13 != 0) {
+            func_02099e50(r, (t->f12 & 1) != 0);
+        }
+    } else {
+        P *p;
+        u8 fl;
+        t->f12 = b[5] & 0xf;
+        t->f13 = (b[5] >> 4) & 1;
+        t->f14 = (b[5] >> 5) & 1;
+        p = func_02094160(b[4]);
+        fl = bit8(p, 1);
+        if (b[4] >= 0xf8) {
+            s32 r7 = 0;
+            s32 r8 = 0;
+            if (!bit8(p, 1)) {
+                if (!bit8(p, 4)) r8 = 1;
+            }
+            if (r8 != 0) {
+                if (!bit8(p, 0x20)) r7 = 1;
+            }
+            if (r7 != 0) {
+                func_020bc948();
+                p->fa |= 2;
+            }
+        }
+        if ((b[5] >> 7) & 1) fl = (b[5] >> 6) & 1;
+        if (t->f12 == 0xf) {
+            if (zero6(p)) goto one;
+            switch (func_0206deac(p)) {
+            case 0: t->f12 = 1; break;
+            case 2: t->f12 = 0; break;
+            case 3: t->f12 = 2; break;
+            case 1: t->f12 = 3; break;
+            default: t->f12 = 1; break;
+            }
+            goto done;
+        one:
+            t->f12 = 1;
+        done:;
+        }
+        if (t->f13 != 0) {
+            if (func_020b6140(p, fl ? 0x50 : 0x4f) == 0) t->f13 = 0;
+        }
+        if (t->f13 != 0) {
+            func_02099e50(func_020b6140(p, fl ? 0x50 : 0x4f), (t->f12 & 1) != 0);
+        }
+    }
+    return s;
+}

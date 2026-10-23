@@ -54,8 +54,8 @@ void func_02092dbc(O *o)
     n0->b2 = o->sx;
     n0->b3 = o->sy;
     n0->h4 = head;
-    if (o->f18 & 1) return;
 top:
+    if (o->f18 & 1) return;
     e = &t.q[head];
     if (e->cost == -1) return;
     d = 0;

@@ -168,13 +168,14 @@ void func_020992b4(A *a)
         }
         return;
     case 35:
-        r = func_02089508();
-        if (r == 0) {
+        switch (func_02089508()) {
+        case 0:
             func_0209475c();
             func_020a0670(1);
             t->fd = 1;
-        } else if (r == 0xe) {
-            s16 s0, s2, s4, s6;
+            return;
+        case 0xe: {
+            s16 s6, s4, s2, s0;
             func_020a06a0(&s6, 0, &s4);
             func_02091a04(s6, s4);
             func_0208fac0(&s2, &s0);
@@ -183,6 +184,8 @@ void func_020992b4(A *a)
             func_0208580c(0);
             if (t->f4 == -1) return;
             func_020914b4(t->f4);
+            return;
+        }
         }
         return;
     case 36:
@@ -207,7 +210,7 @@ void func_020992b4(A *a)
         }
         return;
     case 28:
-        if (t->f8 == 0) {
+        if (((volatile T *)t)->f8 == 0) {
             if (func_020672ec() == 0) r = 1;
             else r = func_020643e8(func_020672ec() + 0x1b8 + 0x9c00);
             if (r != 0) t->fd = 1;
@@ -263,7 +266,7 @@ void func_020992b4(A *a)
             t->fd = 1;
             return;
         }
-        return;
+        break;
     case 33:
         switch (t->fc) {
         case 0:
@@ -287,7 +290,7 @@ void func_020992b4(A *a)
             t->fd = 1;
             return;
         }
-        return;
+        break;
     case 34:
         if (t->f8 != 0) {
             if (t->f8 == func_02091750()) t->fd = 1;

@@ -1,3 +1,5 @@
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 #include "types.h"
 typedef struct {
     u8 pad[8]; u8 *f8; u8 pad2; u8 fd; u8 pad3[2];
@@ -55,7 +57,8 @@ void func_0209ac94(S *s)
         }
         o->f10 = func_020946c4(h, o->f4c);
         if (o->f10 == 0) {
-            if (o->f4d == 0) o->fd = 9; else o->fd = 6;
+            if (o->f4d == 0) { o->fd = 9; return; }
+            o->fd = 6;
             return;
         }
         o->fd = 4;
@@ -134,7 +137,7 @@ void func_0209ac94(S *s)
         h = o->f8;
         f = 1;
         if (func_020941b8() == 0) return;
-        t = chk(h, 0x40) ? f : 0;
+        t = (func_020b4e18(h, 8) & 0x40) ? f : 0;
         if (t != 0) f = 0;
         if (f != 0 && func_020adbe4() == 1) {
             func_0208a6a4(func_020b4e18(h, 0x27), 1, 1);
