@@ -9,10 +9,11 @@ extern u32 func_020838c4(void);
 #define FXC(x) ((s32)((x) > 0.0f ? (0.5f + 4096.0f * (x)) : (4096.0f * (x) - 0.5f)))
 #define SETD(v) *(vu32 *)0x4000000 = (*(vu32 *)0x4000000 & ~0x1f00) | (v)
 #pragma opt_propagation off
+#pragma opt_common_subs off
 void func_0204a418(void)
 {
-    u8 *p;
     u32 vc;
+    u8 *p;
     vc = *(vu16 *)0x4000006;
     data_02129960.f1c = data_02129960.f1c + data_02129960.fc;
     p = data_02129960.p;

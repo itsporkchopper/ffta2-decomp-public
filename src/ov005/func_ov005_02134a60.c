@@ -1,0 +1,66 @@
+#include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
+
+typedef struct G {
+    u8 pad0[0xb4];
+    u8 fb4[0x14];
+    u32 fc8;
+    void *fcc;
+    u8 padd0[0x3e8 - 0xd0];
+    s32 f3e8;
+} G;
+
+extern G *data_ov005_02138dc0;
+extern u8 *func_020e89a0(void);
+extern s32 func_ov005_021335f8(void);
+extern s32 func_020e88e8();
+extern void func_ov005_02134864(void *, s32, s32);
+extern void func_021023e4(void *, s32);
+extern void func_02102670(void *, s32);
+
+void func_ov005_02134a60(s32 sel, s32 flag)
+{
+    void *h;
+    s32 i;
+    s32 n;
+    G *g;
+    s32 v;
+    s32 r;
+    s32 k;
+    u8 *d;
+
+    g = data_ov005_02138dc0;
+    d = func_020e89a0();
+    n = 0;
+    h = g->fcc;
+    r = func_ov005_021335f8();
+    i = 0;
+    goto cond;
+body:
+    if (*(s8 *)(d + data_ov005_02138dc0->f3e8 * 5 + i + 0x74) == 0) goto next;
+    v = 8;
+    if (r != 0) {
+        if (*(s8 *)((u8 *)data_ov005_02138dc0 + i + 0x3d9) != 0) {
+            if (func_020e88e8() == 0x20) v = 9;
+        }
+    } else {
+        if (func_020e88e8() == 0x20) v = 9;
+    }
+    func_ov005_02134864(h, n, v);
+    if (flag != 0) {
+        if (sel == i) {
+            func_ov005_02134864(h, n, 0xb);
+        }
+    }
+    n++;
+next:
+    i++;
+cond:
+    if (i < 5) goto body;
+    if (g->fc8 == 0) {
+        func_021023e4(g->fb4, 0);
+        return;
+    }
+    func_02102670(g->fb4, 0);
+}

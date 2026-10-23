@@ -19,6 +19,7 @@ T *func_020a5354(u8 c)
     E *e;
     s32 n;
     s32 sg;
+    s32 m;
     u8 *buf;
     char *src;
     void *dst;
@@ -45,10 +46,10 @@ T *func_020a5354(u8 c)
     t->fc |= 0x200;
     t->fc &= ~4;
     n = func_020a31b0(t);
-    sg = 0;
-    if (n >= 0) sg = 1;
-    buf = func_0201f134(5, n >= 0 ? n : -n, 2, sg);
-    func_02009594(buf, 0, n);
+    m = n;
+    sg = n < 0 ? 0 : (m = n, 1);
+    buf = func_0201f134(5, m >= 0 ? m : -m, 2, sg);
+    func_02009594(buf, 0, m);
     e->f4 = buf;
     func_020a3250(e->f14, (s32)buf, e->fc);
     t->f18 = e;

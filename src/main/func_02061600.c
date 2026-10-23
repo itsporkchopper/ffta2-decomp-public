@@ -14,8 +14,10 @@ static inline s32 inb(s32 cx, s32 cy, W *p)
     s32 t = cy - 8;
     s32 r = l + 0x20;
     s32 b = t + 0x10;
-    if (p->x < l || p->x > r) return 0;
-    if (p->y < t || p->y > b) return 0;
+    s32 yy = p->y;
+    s32 xx = p->x;
+    if (xx < l || xx > r) return 0;
+    if (yy < t || yy > b) return 0;
     return 1;
 }
 

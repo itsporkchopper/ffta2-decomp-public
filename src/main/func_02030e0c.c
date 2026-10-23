@@ -136,8 +136,7 @@ s32 func_02030e0c(O *o, S *s, s32 t)
     o->vc0 = s->vac;
     o->vd0 = s->vbc;
     o->ve0 = s->vcc;
-    if (o->f10->b49_1) v = s->fdc; else v = 0x10101010;
-    o->f1d0 = v;
+    if (o->f10->b49_1) o->f1d0 = s->fdc; else o->f1d0 = 0x10101010;
     if (data_0212876c.f34 != 0x10101010) {
         func_020363b0(&o->f1d0, data_021287a0, &o->f1d0, 1);
     }

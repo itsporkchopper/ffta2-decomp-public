@@ -22,7 +22,7 @@ typedef struct P {
 } P;
 
 typedef struct V {
-    u16 x, y, z;
+    u16 x; s16 y; u16 z;
 } V;
 
 typedef struct A {

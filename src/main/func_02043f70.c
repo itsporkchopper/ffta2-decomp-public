@@ -10,10 +10,8 @@ typedef struct {
 extern const V3 data_02119b80;
 extern void func_02043f20(O *o, s32 *a, V3 *b, s32 *c);
 void func_02043f70(O *o, V3 *p, V3 *q, s32 n, s32 m) {
-    V3 up = data_02119b80;
-    o->ax = p->x; o->ay = p->y; o->az = p->z;
-    o->bx = q->x; o->by = q->y; o->bz = q->z;
+    V3 up = data_02119b80; s32 a,b,c,d,e,f;
+    a=p->x;b=p->y;c=p->z; o->ax=a;o->ay=b;o->az=c;
+    d=q->x;e=q->y;f=q->z; o->bx=d;o->by=e;o->bz=f;
     func_02043f20(o, &o->bx, &up, &o->ax);
-    o->n = n;
-    o->m = m;
-}
+    o->n = n; o->m = m; }

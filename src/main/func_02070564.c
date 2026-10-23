@@ -8,8 +8,7 @@ typedef struct {
     u32 on : 1;
 } E;
 #pragma opt_strength_reduction off
-#pragma opt_lifetimes off
-#pragma opt_propagation off
+#pragma opt_common_subs off
 void func_02070564(E *e, s32 n, s16 *x, s16 *y)
 {
     s32 i;

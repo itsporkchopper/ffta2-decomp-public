@@ -29,12 +29,12 @@ s32 func_02071c1c(void *a, u16 b, void *c, void *d)
     q4 = func_020b5424(c, 0x2f);
     q11 = func_020b5424(c, 0x2e);
     func_02009594(&p, 0, 0x1c);
+    p.f14 = 0x1000;
     p.a = 1;
     p.b = 1;
     p.c = 0;
     p.d = 0;
     p.e = 0;
-    p.f14 = 0x1000;
     p.f0 = a;
     p.f4 = c;
     p.f8 = d;

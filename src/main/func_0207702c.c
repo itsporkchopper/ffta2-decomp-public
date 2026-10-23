@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_propagation off
+#pragma opt_loop_invariants off
 extern s32 func_0205c53c(u32 a, u32 b, u32 c);
 extern u32 func_0205d774(u32 a, u32 b);
 extern s32 func_02071c1c(u32 a, u32 b, u32 c, u32 d);

@@ -21,8 +21,8 @@ BOOL func_0208c2cc(M *m, s16 *ox, s16 *oy)
         t = data_02114774[(t >> 4) * 2];
         px = dx * t;
         py = dy * t;
-        *ox = x + (px >> 12);
-        *oy = m->b + (py >> 12);
+        *ox = x + (px / 4096);
+        *oy = (py / 4096) + m->b;
     } else {
         func_0201ec58((u8 *)m + 0x14);
         func_0201ec58((u8 *)m + 0x2a);

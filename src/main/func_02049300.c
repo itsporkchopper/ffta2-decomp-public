@@ -4,9 +4,15 @@ typedef struct { u32 start; u32 end; u32 f8; N *head; } S;
 extern N *func_0204926c(S *s);
 s32 func_02049300(S *s, u32 size)
 {
-    N *n = func_0204926c(s);
-    N *p;
+    N *n;
     N *last;
+    N *top;
+    u32 base;
+    N *p;
+    u32 sz;
+    u32 gap;
+    u32 nt;
+    n = func_0204926c(s);
     if (n == 0) return -1;
     last = s->head;
     if (last == 0) {
@@ -20,13 +26,13 @@ s32 func_02049300(S *s, u32 size)
     goto cond;
 body:
     {
-        u32 top = (u32)p->prev;
-        u32 base = p->f10;
-        u32 sz, gap;
-        if (top == 0) { sz = p->f14; top = s->end; } else { sz = p->f14; top = ((N *)top)->f10; }
-        gap = top - (base + sz);
+        top = p->prev;
+        base = p->f10;
+        if (top == 0) { sz = p->f14; top = (N *)s->end; } else { sz = *(u32 *)((u8 *)p + 0x14); top = (N *)top->f10; }
+        nt = (u32)top - size;
+        gap = (u32)top - (base + sz);
         if ((s32)gap >= (s32)size) {
-            n->f10 = top - size;
+            n->f10 = nt;
             n->f14 = size;
             n->next = p;
             n->prev = p->prev;

@@ -985,3 +985,21 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   bss array plus offset (`extern u8 data_02126e30[]; data_02126e30 + 0x804`).
 - A store-order hill climb needs a size-mismatch penalty, or dead-store
   elimination makes shorter wrong code score well.
+- Run pragma sweeps that KEEP the draft's existing pragmas and combine them
+  with declaration moves; stripping existing pragmas missed a match.
+  `if (a - b == 0) return 0;` gives `subs; moveq`.
+- Loop-init `mov rI,#0` order (partly solved): re-assign the loop's base
+  pointers after the loop label (`lb: q0 = ...;`) or assign a skip pointer in
+  the loop test (`if (arr[i] != (s = skip))`). Fixed func_0205f450-style
+  diffs.
+- A local `S *s = (S *)(o + 0x2000)` that misallocates: type the param as a
+  struct with a pad array up to the field instead.
+- abs-flag recipe details: it only flips the movmi/movpl order when every
+  later use of n (the next callee's size arg, stored values) is written as
+  m. When the ROM re-tests `cmp rN,#0; movge; rsblt`, write the abs as the
+  ternary `m >= 0 ? m : -m` (the if form gives `mov r1,rN; cmp r1`). Use a
+  separate `m = n` local; `sz = sz` inside the comma did not always work.
+- A pointer-to-stack-struct copy (`ldm` then three `str`): load in the
+  order mwcc picks, e.g. `a = p->x; c = p->z; b = p->y;` then store x/y/z
+  (found by permutation search). Integer math emitted as umull+mla inside
+  loops: `opt_loop_invariants off` + `opt_common_subs off`.

@@ -26,6 +26,7 @@ extern void func_0203a4cc(C *, X *, s32);
 extern void func_0202fac0(s32, s32, s32, s32, s32, s32, s32);
 
 #pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 s32 func_0203a254(C *c, s32 idx0) {
     s32 idx;

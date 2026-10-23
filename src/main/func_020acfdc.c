@@ -2,10 +2,13 @@
 extern struct { u8 pad[0x50]; s32 f50; } data_0211d2ac;
 extern void func_02061474(s32 *, s32);
 extern s32 func_020acea4(s32);
-void func_020acfdc(void) {
-    s32 v;
+#pragma opt_propagation off
+s32 func_020acfdc(void) {
+    s32 v; s32 r; s32 t;
     func_02061474(&v, 1);
+    t = v;
     data_0211d2ac.f50 = 0;
-    func_020acea4(v);
+    r = func_020acea4(t);
     data_0211d2ac.f50 = 1;
+    return r;
 }

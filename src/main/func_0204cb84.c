@@ -8,20 +8,21 @@ extern N *data_021299d0;
 s32 func_0204cb84(s32 id)
 {
     N *n = data_021299d0;
-    E *b;
+    u8 *b;
     s32 i;
     goto pc;
 pb:
     if (id == n->id) {
         if (n->f1c != 0) return 0;
         i = 0;
-        b = (E *)(n->e + 2);
+        b = (u8 *)n;
+        b += 0x26;
         goto lc;
     body:
-        if (b[i].low != 0) return 0;
+        if (((E *)(b + i * 4))->low != 0) return 0;
         i++;
     lc:
-        if (b[i].flag == 1) goto body;
+        if (((E *)(b + i * 4))->flag == 1) goto body;
         return 1;
     }
     n = n->next;

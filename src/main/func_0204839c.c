@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 extern void func_0204867c(u32 c, s32 *r, s32 *g, s32 *b);
 extern s32 func_02002b60(s32 a, s32 b);
 extern s32 func_0204820c(u32 c);

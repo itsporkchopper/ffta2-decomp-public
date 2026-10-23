@@ -162,11 +162,11 @@ top:
                 float (*q1)[4];
                 float (*q0)[4];
                 v = 0;
+                goto lc;
+            lb:
                 q0 = (float (*)[4])(b + 0x90);
                 q1 = (float (*)[4])(b + 0x94);
                 q2 = (float (*)[4])(b + 0x98);
-                goto lc;
-            lb:
                 q0[v][0] = q0[v][0] / 100.0f;
                 q1[v][0] = q1[v][0] / 100.0f;
                 q2[v][0] = q2[v][0] / 100.0f;

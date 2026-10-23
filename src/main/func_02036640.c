@@ -9,8 +9,10 @@ body:
     {
         u32 a = in->x;
         u32 b = in->y;
-        u32 c = a * p->x;
-        u32 d = b * p->y;
+        u32 px = p->x;
+        u32 py = p->y;
+        u32 c = a * px;
+        u32 d = b * py;
         out->x = (c >> 12) - 0x800;
         out->y = (d >> 12) - 0x800;
     }

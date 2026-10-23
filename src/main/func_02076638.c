@@ -1,6 +1,6 @@
 #include "types.h"
 #pragma opt_strength_reduction off
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 typedef struct { u8 pad[0x1a]; u8 n : 4; } H;
 void func_02076638(H *o)
 {
@@ -21,4 +21,4 @@ cond:
     }
 }
 #pragma opt_strength_reduction reset
-#pragma opt_lifetimes reset
+#pragma opt_propagation reset

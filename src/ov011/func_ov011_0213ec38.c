@@ -35,8 +35,9 @@ extern void func_0208a780(void *, void *, s32, s32, s32 (*)(void *, void *));
 extern s32 func_ov011_0213d448(void *, void *);
 
 static inline void *alloc(s32 sz) {
-    s32 ge = sz >= 0;
+    s32 ge;
     s32 a = sz;
+    ge = sz < 0 ? 0 : (a = sz, 1);
     if (a < 0) {
         a = -a;
     }

@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 
 typedef struct {
@@ -23,9 +24,9 @@ Ent *func_0201fe48(u32 a, u32 b)
 {
     Ent *e = func_0201fc38(a, 0);
     s32 n = func_0201fea0(e);
-    s32 f = 0;
+    s32 f;
     s32 m = n;
-    if (n >= 0) f = 1;
+    f = n < 0 ? 0 : (m = n, 1);
     if (m < 0) m = -m;
     e->f10 = func_0201f134(b, m, 1, f);
     func_0201ff60(e, e->f10, n);

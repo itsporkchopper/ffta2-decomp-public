@@ -14,12 +14,14 @@ extern void *func_020415a0(void *l, void *n);
 extern void func_02009594(void *p, s32 v, s32 n);
 void func_0203ce04(C *c, u32 a, u32 b, s32 flag, s32 g)
 {
-    s32 found = 0;
-    s32 i, j;
+    s32 i;
+    s32 j;
+    s32 found;
     void *r;
     U *t;
     s32 s;
     i = 0;
+    found = 0;
     goto ocond;
 obody:
     j = 0;

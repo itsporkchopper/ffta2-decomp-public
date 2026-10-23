@@ -49,7 +49,7 @@ b2:
     func_ov000_01ff85b8(3, data_027e1070->a[i].a, data_027e1070->a[i].b);
     i++;
 c2:
-    if (i < data_027e1070->na) goto b2;
+    if (i < (*(Ctx *volatile *)&data_027e1070)->na) goto b2;
     i = 0;
     goto c3;
 b3:

@@ -121,8 +121,9 @@ extern s32 func_020b28f0(s32 a);
 
 static inline void *alloc(s32 sz)
 {
-    s32 ge = sz >= 0;
+    s32 ge;
     s32 a = sz;
+    ge = sz < 0 ? 0 : (a = sz, 1);
     if (a < 0) {
         a = -a;
     }

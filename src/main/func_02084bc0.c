@@ -24,7 +24,7 @@ s32 func_02084bc0(u32 a, s32 b)
     e->f8 = func_0201fce4(data_0212e4b0.f28, buf, b, 1);
     sz = func_0201fea0();
     e->fc = sz;
-    e->f10 = func_0201f134(a, sz >= 0 ? sz : -sz, 1, sz >= 0);
+    { s32 m = sz; s32 f; f = sz < 0 ? 0 : (m = sz, 1); if (m < 0) m = -m; e->f10 = func_0201f134(a, m, 1, f); }
     e->f0 = a;
     func_0201ffa4(e->f8, e->f10, e->fc);
     func_0201ffe8(e->f8);

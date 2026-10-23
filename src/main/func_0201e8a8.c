@@ -35,8 +35,8 @@ void func_0201e8a8(void)
     k->f0 = keys;
     if (keys != 0 && k->f8 == keys) {
         if ((k->fb & 3) == 0) {
-            k->fb |= 1;
             k->f10 = k->fc;
+            k->fb |= 1;
         } else if (k->fb & 1) {
             if (k->f10 > 0) k->f10--;
             if (k->f10 == 0) {

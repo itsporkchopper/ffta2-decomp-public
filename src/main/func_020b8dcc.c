@@ -55,10 +55,8 @@ cond:
     if (cnt == 0) {
         sum = 1;
     } else {
-        sum = _s32_div_f(sum, cnt);
+        sum = sum / cnt;
     }
-    if (sum > 99) {
-        sum = 99;
-    }
+    if (sum > 99) sum = 99;
     return sum;
 }

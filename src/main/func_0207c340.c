@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
 typedef struct { void *p; u32 b; u32 c; } E;
 typedef struct { s32 n; E e[1]; } L;
 

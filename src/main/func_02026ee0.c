@@ -27,7 +27,6 @@ extern void func_02009594(void *, u32, u32);
 void func_02026ee0(void)
 {
     s32 i;
-    s32 j;
 
     func_02009594(&data_021289e0, 0, 0x58);
     i = 0;
@@ -44,13 +43,13 @@ c1:
     data_021289e0.h2e = 0;
     data_021289e0.h30 = 0;
     data_021289e0.w34 = 0;
-    j = 0;
+    i = 0;
     goto c2;
 b2:
-    data_02128a00[j] = 0;
-    j++;
+    data_02128a00[i] = 0;
+    i++;
 c2:
-    if (j < 2) goto b2;
+    if (i < 2) goto b2;
     data_021289e0.w38 = 0;
     data_021289e0.b3c = 0;
     data_021289e0.b3d = 0;

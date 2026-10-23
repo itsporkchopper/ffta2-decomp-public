@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_loop_invariants off
 extern u16 func_02048948(u32 c, s32 t);
 void func_02048978(u16 *dst, u16 *src, s32 t, u32 n)
 {

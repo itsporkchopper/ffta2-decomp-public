@@ -44,6 +44,7 @@ b2:
         j++;
 c2:
         if (j < n) goto b2;
+        i = i;
         goto next;
     }
     if (f & 0x10) {

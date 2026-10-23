@@ -21,8 +21,7 @@ s32 func_ov004_021369a4(s32 id, s32 *out, s32 *sz)
     }
     *out = func_0201fe38(buf);
     n = func_0201fea0();
-    neg = n >= 0;
-    a = n; if (a < 0) a = -a;
+    a = n; neg = n < 0 ? 0 : (a = n, 1); if (a < 0) a = -a;
     h = func_0201f134(6, a, 3, neg);
     if (n != 0) *sz = n;
     func_0201ff60(*out, h, n);

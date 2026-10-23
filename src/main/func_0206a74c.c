@@ -23,14 +23,17 @@ s32 func_0206a74c(S *s)
                     s16 px, py;
                     s32 lx, ly, hx, hy;
                     s32 in;
+                    s32 xx, yy;
                     func_020a0708(&px, &py);
                     lx = px - 0x10;
                     ly = py - 8;
                     hx = lx + 0x20;
                     hy = ly + 0x10;
-                    if (x < lx || x > hx) {
+                    yy = y;
+                    xx = x;
+                    if (xx < lx || xx > hx) {
                         in = 0;
-                    } else if (y < ly || y > hy) {
+                    } else if (yy < ly || yy > hy) {
                         in = 0;
                     } else {
                         in = 1;

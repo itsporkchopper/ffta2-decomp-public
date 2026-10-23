@@ -1,5 +1,6 @@
 #include "types.h"
 typedef struct { s16 x, y; u16 w, h; } R;
+#pragma opt_lifetimes off
 s32 func_020a4d00(R *a, R *b)
 {
     R *lo, *hi;

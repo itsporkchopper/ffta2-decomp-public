@@ -234,7 +234,7 @@ ld:
     func_0201f188(W32(0x990));
     func_ov004_0213dc64(self, r5);
     sg = func_0203a760(v2, 0x400);
-    { s32 neg, a; if (sg < 0) neg = 0; else neg = 1; a = sg; if (a < 0) a = -a; W32(0x5c) = (s32)func_0201f134(6, a, 3, neg); }
+    { s32 neg, a; a = sg; neg = sg < 0 ? 0 : (a = sg, 1); if (a < 0) a = -a; W32(0x5c) = (s32)func_0201f134(6, a, 3, neg); }
     func_02009594((void *)W32(0x5c), 0, sg);
     func_0203a788(W32(0x5c), v2, 0x400, func_ov004_02134948);
     func_0203a97c(W32(0x5c), data_ov004_0213e0b8);

@@ -19,7 +19,8 @@ void func_020a4ed4(u32 idx, u32 b)
     o = func_020a3f8c(buf, b, 1);
     e->f0 = o;
     p = o->f10;
-    e->f4 = data_0212f290[idx];
     e->f8 = p;
+    e->f4 = data_0212f290[idx];
     e->fc = 1;
+
 }

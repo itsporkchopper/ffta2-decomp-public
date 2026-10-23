@@ -11,9 +11,11 @@ s32 func_0200b918(F *f) {
     P *p = f->p;
     u32 t = f->w34;
     s32 r;
-    if (p->f30 > t * 8) {
+    u32 off = t << 3;
+    if (off >= p->f30) return 1;
+    {
         x.p = p;
-        x.pos = p->f2c + t * 8;
+        x.pos = p->f2c + off;
         r = func_0200b078(&x, &b, 8);
         if (r != 0) return r;
         f->w30 = b.w0;

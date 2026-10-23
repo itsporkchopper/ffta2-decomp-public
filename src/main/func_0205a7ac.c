@@ -68,8 +68,8 @@ void func_0205a7ac(Ctx *c)
     bx = (s16)(b11 * 32 + 16);
     r8 = (s16)(b10 * 32 + 16);
     r7 = func_020429d8(bx, r8, r9, r4, (void *)t);
-    cur.x = bx << 12;
     dst.z = r4 << 12;
+    cur.x = bx << 12;
     cur.z = r8 << 12;
     dst.x = r9 << 12;
     cur.y = 0;

@@ -81,7 +81,7 @@ extern u32 func_0201f53c(void);
 extern u32 func_020f97d8(void);
 extern void func_0208fac0(s16 *, s16 *);
 extern double func_02018038(u32);
-extern s32 func_02018dc8(double, double);
+extern s32 _dneq(double, double);
 extern void func_02004be4(void *);
 extern void func_02004bac(u32);
 extern void func_02004bc8(u32);

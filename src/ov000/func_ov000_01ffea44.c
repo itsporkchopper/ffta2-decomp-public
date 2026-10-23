@@ -18,11 +18,11 @@ void func_ov000_01ffea44(V4 *o, V4 *a, V4 *b, s32 s, s32 t, s32 n)
     goto cond;
 body:
     u = fxm(b[i].x, t);
-    o[i].x = fxm(a[i].x, s) + u;
+    o[i].x = u + fxm(a[i].x, s);
     u = fxm(b[i].y, t);
-    o[i].y = fxm(a[i].y, s) + u;
+    o[i].y = u + fxm(a[i].y, s);
     u = fxm(b[i].z, t);
-    o[i].z = fxm(a[i].z, s) + u;
+    o[i].z = u + fxm(a[i].z, s);
     i++;
 cond:
     if (i < n) goto body;

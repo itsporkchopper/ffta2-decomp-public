@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #include "types.h"
 
 typedef struct E { void (*fn)(u32); void (*fn2)(u32); u32 arg; u32 id; } E;
@@ -19,11 +20,13 @@ void func_0201dfac(Hd s0)
     Q *q = &data_02125a3c[qi];
     E *e = &q->e[(x << 24) >> 27];
     E *ee;
+    u32 off;
     s32 h;
     u32 s;
     if ((e->id >> 8) != (x >> 8)) return;
     if (e->fn == 0) return;
-    func_02007240((data_02125e50 + qi * 0xc0));
+    off = qi * 0xc0;
+    func_02007240(data_02125e50 + off);
     s = func_02008b2c();
     h = q->head;
     ee = q->e;
@@ -32,5 +35,5 @@ void func_0201dfac(Hd s0)
         q->head = (h + 1) % 32;
     }
     func_02008b40(s);
-    func_02007034((data_02125e50 + qi * 0xc0), func_0201def8, qi, data_027e0068 + (qi << 11) + 0x800, 0x800, qi + 0x14);
+    func_02007034(data_02125e50 + off, func_0201def8, qi, data_027e0068 + (qi << 11) + 0x800, 0x800, qi + 0x14);
 }

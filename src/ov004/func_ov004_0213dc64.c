@@ -32,8 +32,8 @@ void func_ov004_0213dc64(Arg *arg, s32 idx)
     u8 buf[0x80];
     d = func_020e89a0();
     if (func_020e8a70(idx) == 0) return;
-    n = 0;
     blk = func_0201f134(6, 0x200, 3, 1);
+    n = 0;
     k = n;
     goto c;
 b:

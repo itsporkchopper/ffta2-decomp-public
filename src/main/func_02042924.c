@@ -44,7 +44,7 @@ s32 func_02042924(s32 x, s32 y, P *p)
         u32 fl;
         u32 c;
     } buf;
-    s32 h = func_0209235c();
+    s16 h = func_0209235c();
     if (p == 0) {
         return h;
     }
@@ -57,5 +57,7 @@ s32 func_02042924(s32 x, s32 y, P *p)
     if (buf.fl & 4) {
         return h;
     }
-    if (!(buf.fl & 2)) { return h; } else { h = (s16)(h - 16); } return h;
+    if (!(buf.fl & 2)) { return h; }
+    h -= 16;
+    return h;
 }

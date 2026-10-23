@@ -1,3 +1,4 @@
+#pragma opt_loop_invariants off
 #include "types.h"
 typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; } P;
 typedef struct { P *f0; u8 pad4[0x18]; u32 f1c; u32 f20; u32 f24; u32 f28; u32 f2c; u32 f30; u32 f34; void (*f38)(u32); u32 f3c; u32 f40; u32 o44[0x30]; u32 f104; u32 f108; u32 f10c; u32 f110; u32 f114; u8 pad118[8]; u8 f120[1]; } G;

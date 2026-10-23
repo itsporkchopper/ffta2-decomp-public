@@ -1,0 +1,165 @@
+#include "types.h"
+#pragma opt_propagation off
+
+typedef struct {
+    u32 f0;
+    u32 f4;
+    u32 f8;
+} Pool;
+
+typedef struct {
+    u32 w[22];
+} Blk;
+
+typedef struct {
+    u32 f0;
+    u8 b4;
+    u8 pad5[7];
+    u32 fc;
+    u32 f10;
+    u32 f14;
+    u32 f18;
+    u32 f1c;
+    u32 f20;
+    u32 f24;
+    u32 f28;
+    u32 f2c;
+    u32 f30;
+} Src;
+
+typedef struct {
+    u32 f0;
+    u32 f4;
+    u32 f8;
+    u32 fc;
+    u32 f10;
+    u32 pad14[(0x44 - 0x14) / 4];
+    s32 f44;
+    s32 f48;
+    s32 f4c;
+    u32 pad50;
+    u32 f54;
+    u32 f58;
+    u32 f5c;
+    u32 f60;
+    u32 f64;
+    u32 f68;
+    u32 f6c;
+    u32 f70;
+    u32 f74;
+    u32 f78;
+    u32 f7c;
+    u32 f80;
+    u32 f84;
+    u32 f88;
+    u32 f8c;
+    u32 f90;
+    u32 f94;
+    u32 f98;
+    u32 f9c;
+} Cmd;
+
+typedef struct {
+    u32 a;
+    u32 b;
+    u32 c;
+} Tmp;
+
+static inline u32 pk(s32 hi, s32 lo)
+{
+    s32 h = (hi << 8) >> 16;
+    s32 l = (lo << 8) >> 16;
+    return ((u16)h << 16) | (u16)l;
+}
+
+extern Pool *data_027e1070;
+extern Blk data_027e117c;
+extern u32 data_027e1174[];
+extern u32 func_ov000_01ffcf68(void);
+extern void func_02009568(u32, void *);
+extern u32 func_0201f53c(void);
+extern u32 func_020f97d8(void);
+extern void func_0208fac0(s16 *, s16 *);
+extern double func_02018038(u32);
+extern s32 _dneq(double, double);
+extern void func_02004be4(void *);
+extern void func_02004bac(u32);
+extern void func_02004bc8(u32);
+extern u32 func_020050fc(void *, void *);
+extern u32 func_02004f78(void *);
+extern void func_ov000_01ffaecc(void *, u32, u32);
+extern u32 func_0203c118(void);
+
+void func_ov000_01ffc76c(Src *p, u32 a1, u16 *a2, u32 a3, u32 a5, u32 a6, u32 a9, u32 a10, u32 a11)
+{
+    Cmd *r4;
+    u32 flag = 0;
+    u32 al;
+    s16 x, y;
+    u32 q;
+    Tmp t;
+
+    r4 = (Cmd *)data_027e1070->f8;
+    data_027e1070->f8 = (u32)r4 + 0x8c;
+    if (data_027e1070->f8 - data_027e1070->f0 > data_027e1070->f4) return;
+    *(Blk *)r4 = data_027e117c;
+    al = (a5 == 0x20) ? func_ov000_01ffcf68() : a5;
+    if (p->b4 <= 1) return;
+    if (p->b4 > 0x1f) p->b4 = 0x1f;
+    r4->f4 = (al << 24) | 0xc0 | (p->b4 << 16);
+    func_02009568(a1, (u8 *)r4 + 0x14);
+    if (a9 == 0 && a10 == 0) {
+        if (func_0201f53c() == 2 || func_0201f53c() == 3) {
+            if (func_020f97d8() == 0) {
+                func_0208fac0(&x, &y);
+                r4->f44 -= ((x + 0x80) << 12) / 100;
+                r4->f48 += ((y + 0x60) << 12) / 100;
+            } else {
+                s32 v = r4->f4c;
+                if (func_02018038(v) != 81920.0) {
+                    r4->f4c = v + 0xcccc;
+                }
+            }
+        }
+        *(vu32 *)0x4000444 = 0;
+        func_02004be4((u8 *)r4 + 0x14);
+        { u32 w2 = a2[2]; u32 w0 = a2[0]; u32 w1 = a2[1];
+        *(vu32 *)0x40005c4 = w0 | (w1 << 16);
+        *(vu32 *)0x40005c4 = w2; }
+    } else {
+        *(vu32 *)0x4000444 = 0;
+        *(vu32 *)0x4000440 = 0;
+        func_02004bac(a9);
+        *(vu32 *)0x4000440 = 2;
+        *(vu32 *)0x4000444 = 0;
+        func_02004bc8(a10);
+        func_02004be4((u8 *)r4 + 0x14);
+        { u32 w2 = a2[2]; u32 w0 = a2[0]; u32 w1 = a2[1];
+        *(vu32 *)0x40005c4 = w0 | (w1 << 16);
+        *(vu32 *)0x40005c4 = w2; }
+        flag = 1;
+    }
+    r4->f54 = a11;
+    r4->f58 = 0x23232320;
+    r4->f78 = 0x23;
+    r4->f5c = a3;
+    r4->f60 = a2[0] | (a2[1] << 16);
+    r4->f64 = a2[2];
+    r4->f68 = a2[3] | (a2[4] << 16);
+    r4->f6c = a2[5];
+    r4->f70 = a2[6] | (a2[7] << 16);
+    r4->f74 = a2[8];
+    r4->f7c = a2[9] | (a2[10] << 16);
+    r4->f80 = a2[11];
+    { u32 e0 = data_027e1174[0]; u32 e1 = data_027e1174[1];
+    r4->f84 = e0;
+    r4->f88 = e1; }
+    do { } while (func_020050fc(&t, &q) != 0);
+    func_ov000_01ffaecc(r4, 0x8c, t.c - a6);
+    do { } while (func_02004f78((u8 *)r4 + 0x14) != 0);
+    *(vu32 *)0x4000448 = 1;
+    if (flag == 0) return;
+    *(vu32 *)0x4000440 = 0;
+    func_02004bac(func_0203c118());
+    *(vu32 *)0x4000440 = 2;
+}

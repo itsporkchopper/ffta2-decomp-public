@@ -1,4 +1,8 @@
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 
 extern u32 func_020b5424(u32 a, u32 b);
 extern u32 func_020b4e18(u32 a, u32 b);
@@ -64,6 +68,7 @@ typedef struct {
     u32 f28;
 } E;
 typedef struct { u8 pad[0x20]; u32 f20; } V40;
+typedef struct { u32 a, b, c; } Bf;
 
 static inline s32 chk(u32 id)
 {
@@ -74,31 +79,55 @@ static inline s32 fxm(s32 a, s32 b)
     return (s32)(((s64)a * b + 0x800) >> 12);
 }
 
-#define G32(off) (*(u32 *)(g + (off)))
+#define G32(off) (*(u32 *)(b->g + (off)))
 
 s32 func_02070acc(u8 *a, B *b)
 {
-    u32 r5 = b->fl.f0;
-    u32 v54, v50, v4c, v48;
-    u32 v38;
-    s32 n;
-    u16 h;
-    u32 v40p;
-    u32 v74, v60, v6c, v18, v58;
-    s32 i;
-    u8 *p8c, *r11;
-    u32 r6, r10, r4, v80, v7c;
-    u32 v68, v70, v64, v5c;
-    s32 v78;
+    u32 r10;
+    u32 r4;
+    u32 r6;
+    u32 r5;
     u32 r7;
     E *r8;
+    u8 *r11;
+    s32 K = 999;
+    Bf buf;
+    u16 h;
+    u8 *p8c;
+    s32 n;
+    s32 i;
+    u32 v80;
+    u32 v7c;
+    s32 v78;
+    u32 v74;
+    u32 v70;
+    u32 v6c;
+    u32 v68;
+    u32 v64;
+    u32 v60;
+    u32 v5c;
+    u32 v58;
+    u32 v54;
+    u32 v50;
+    u32 v4c;
+    u32 v48;
+    u32 v44;
+    u32 v40p;
+    u32 v3c;
+    u32 v38;
+    u32 v34;
+    u32 v30;
+    u32 v2c;
+    u32 v28;
     u32 *p24;
-    u32 v2c, v44, v3c, v20, v28, v30, v34;
-    u8 buf[12];
+    u32 v20;
+    E *e1;
+    u32 v18;
     u8 *g;
     u32 ok;
     s32 t;
 
+    r5 = b->fl.f0;
     if (b->o1 != 0) {
         v54 = (u8)func_020b5424(b->o1, 0x2e);
         v50 = (u8)func_020b5424(b->o1, 0x2f);
@@ -137,12 +166,11 @@ s32 func_02070acc(u8 *a, B *b)
     r11 = a + 8;
     goto lcond;
 lbody:
-    g = b->g;
     v68 = v6c;
     r6 = b->o2;
     v70 = 0;
     v64 = 0;
-    *(u8 *)(g + 0xc000 + 0x4b3) = i;
+    *(u8 *)(b->g + 0xc000 + 0x4b3) = i;
     v5c = 0;
     switch (i) {
     case 0:
@@ -190,7 +218,7 @@ lbody:
         r8->f28 &= ~0x10;
     }
     if (func_02047068(b->id) != 0) func_02062f00(r6, 0xe, 0);
-    v78 = func_02070478(g + 0x6c + 0xc400, 2, r10, data_0211c83c, b->o1, r6, b->id, r5);
+    v78 = func_02070478(b->g + 0x6c + 0xc400, 2, r10, data_0211c83c, b->o1, r6, b->id, r5);
     if (r5 != 0) {
         if (func_02047068(b->id) != 0) func_02062f00(r6, 0xe, v58);
     }
@@ -203,7 +231,7 @@ lbody:
             if (v2c != 0 || v44 != 0) {
                 func_02062f00(r6, 1, 0);
                 func_02062f00(r6, 2, 0);
-                v78 = func_02070478(g + 0x6c + 0xc400, 2, r10, data_0211c848, b->o1, r6, b->id, 1);
+                v78 = func_02070478(b->g + 0x6c + 0xc400, 2, r10, data_0211c848, b->o1, r6, b->id, 1);
                 if (v78 != 0) v70 = 1;
                 func_02062f00(r6, 1, v2c);
                 func_02062f00(r6, 2, v44);
@@ -224,7 +252,7 @@ lbody:
             func_02062f00(r6, 2, 0);
         }
         p24 = (u32 *)(p8c + r7);
-        *(u32 *)(p8c + r7) = func_02070478(g + 0x6c + 0xc400, 1, v80, data_0211c854, b->o1, r6, b->id, r5);
+        *(u32 *)(p8c + r7) = func_02070478(b->g + 0x6c + 0xc400, 1, v80, data_0211c854, b->o1, r6, b->id, r5);
         if (v70 != 0) {
             func_02062f00(r6, 1, v2c);
             func_02062f00(r6, 2, v44);
@@ -240,25 +268,25 @@ lbody:
     *(u32 *)(r11 + r7) = 0;
     if (b->fl.f7) v7c = 2;
     if (v7c != 0) {
-        *(u32 *)(r11 + r7) = func_02070478(g + 0x6c + 0xc400, 4, v7c, data_0211c860, b->o1, r6, b->id, r5);
+        *(u32 *)(r11 + r7) = func_02070478(b->g + 0x6c + 0xc400, 4, v7c, data_0211c860, b->o1, r6, b->id, r5);
         if (v70 != 0 && (s32)*(u32 *)(r11 + r7) < 0) *(u32 *)(r11 + r7) = 0;
     }
     v20 = *(u32 *)(r11 + n * 0x2c);
-    v3c = func_02070478(g + 0x6c + 0xc400, 0, r4, data_0211c86c, b->o1, r6, b->id, 1, v20);
+    v3c = func_02070478(b->g + 0x6c + 0xc400, 0, r4, data_0211c86c, b->o1, r6, b->id, 1, v20);
     if ((v3c & 0xc) != 0) {
         s32 x = fxm(*(u32 *)(r11 + n * 0x2c) << 12, b->scale) >> 12;
         *(s32 *)(r11 + n * 0x2c) = x;
-        if (x < -999) x = -999;
-        else if (x > 999) x = 999;
+        if (-K > x) x = -K;
+        else if (x > K) x = K;
         *(s32 *)(r11 + r7) = x;
     }
     if (b->fl.f1 != 0 && r10 == 0xa) {
         r8->f28 &= ~0x400;
         if (v60 != 0) {
-            switch (h) {
-            case 0x339: case 0x33a: case 0x33c:
+            switch (h - (K - 0xae)) {
+            case 0: case 1: case 3:
                 goto l1358;
-            case 0x33b: case 0x33e: case 0x345:
+            case 2: case 5: case 12:
                 if (b->fl.f8 != 0) goto l14ac;
 l1358:
                 if (*p24 == 0x64) goto l14ac;
@@ -269,18 +297,18 @@ l1358:
                     func_020670a8(b->o1);
                 }
                 goto l14ac;
-            case 0x342: case 0x347:
+            case 9: case 14:
                 if (r4 != 0 && (v3c & 0xc) != 0) {
                     if (!(((v3c & 1) && (s32)*(u32 *)(r11 + r7) > 0) || ((v3c & 2) && (s32)*(u32 *)(r11 + r7) < 0))) goto l14ac;
                     if ((v3c & 4) && (v3c & 8)) goto l14ac;
-                    if (h == 0x342) {
+                    if (h == K - 0xa5) {
                         if (r4 != 1) goto l14ac;
                         if ((v3c & 4) == 0) goto l14ac;
                         if (r5 == 0) v64 = 1;
                         v74 = 1;
                         r8->f28 |= 0x400;
                         v5c = 1;
-                    } else if (h == 0x347) {
+                    } else if (h == K - 0xa0) {
                         if ((v3c & 4) == 0) goto l14ac;
                         ((E *)(a + n * 0x2c))->f28 |= 0x400;
                         *p24 = 0;
@@ -318,19 +346,19 @@ l14ac:
     if (r4 == 0) goto l197c;
     if (ok == 0) {
         if (r5 != 0) goto l197c;
-        func_02009594(g + 0x4c0 + 0xc000, 0, 0xc);
-        func_02009594(g + 0xb4 + 0xc400, 0, 0xc);
-        if (func_02070478(g + 0x6c + 0xc400, 0, r4, data_0211c878, b->o1, r6, b->id, 1, *(u32 *)(r11 + r7)) & 0x2000)
+        func_02009594(b->g + 0x4c0 + 0xc000, 0, 0xc);
+        func_02009594(b->g + 0xb4 + 0xc400, 0, 0xc);
+        if (func_02070478(b->g + 0x6c + 0xc400, 0, r4, data_0211c878, b->o1, r6, b->id, 1, *(u32 *)(r11 + r7)) & 0x2000)
             r8->f0 |= 0x2000;
         goto l197c;
     } else if (ok != 0) {
-        *(u16 *)(g + 0xc400 + 0xae) = 1 << i;
+        *(u16 *)(b->g + 0xc400 + 0xae) = 1 << i;
     }
     r8->f0 = 0;
     v30 = func_020635d0(r6, 1);
-    func_02009594(g + 0x4c0 + 0xc000, 0, 0xc);
-    func_02009594(g + 0xb4 + 0xc400, 0, 0xc);
-    func_0205d62c(buf, r6);
+    func_02009594(b->g + 0x4c0 + 0xc000, 0, 0xc);
+    func_02009594(b->g + 0xb4 + 0xc400, 0, 0xc);
+    func_0205d62c(&buf, r6);
     if (v64 != 0 && r4 == 1) {
         s32 d;
         r4 = 3;
@@ -347,17 +375,17 @@ l14ac:
         r8->f28 |= 0x200;
     } else if (v58 != 0 && r5 == 0 && func_02047068(b->id) != 0) {
         v58 = 0;
-        func_0208a6a4(g + 0xb4 + 0xc400, 0xe, 1);
+        func_0208a6a4(b->g + 0xb4 + 0xc400, 0xe, 1);
         r8->f0 |= 0x10;
     }
     if (r4 == 0xa8) r8->f28 |= 0x100;
     v34 = 0;
     if (v68 == 0) v34 = func_020634ec(r6);
-    r8->f0 |= func_02070478(g + 0x6c + 0xc400, 0, r4, data_0211c884, b->o1, r6, b->id, r5, v20);
+    r8->f0 |= func_02070478(b->g + 0x6c + 0xc400, 0, r4, data_0211c884, b->o1, r6, b->id, r5, v20);
     if (v64 != 0) {
         if ((s32)v28 > 0) {
             u32 o94 = n * 0x2c;
-            u32 x = func_02070478(g + 0x6c + 0xc400, 0, 1, data_0211c890, b->o1, r6, b->id, r5, v28);
+            u32 x = func_02070478(b->g + 0x6c + 0xc400, 0, 1, data_0211c890, b->o1, r6, b->id, r5, v28);
             *(u32 *)(a + o94) = (*(u32 *)(a + o94) | x) & ~8;
         }
     }
@@ -382,13 +410,13 @@ l14ac:
     }
 l18ac:
     {
-        E *e1 = (E *)(a + n * 0x2c);
-        func_02009650(g + 0x4c0 + 0xc000, (u8 *)e1 + 0x1c, 0xc);
-        func_02009650(g + 0xb4 + 0xc400, (u8 *)e1 + 0x10, 0xc);
+        e1 = (E *)(a + n * 0x2c);
+        func_02009650(b->g + 0x4c0 + 0xc000, (u8 *)e1 + 0x1c, 0xc);
+        func_02009650(b->g + 0xb4 + 0xc400, (u8 *)e1 + 0x10, 0xc);
     }
     if ((G32(0xc930) & 0x40000000) == 0) {
         if (b->fl.f5 == 0 && r5 == 0 && b->fl.f1 != 0) {
-            if (func_020ebfb4(g + 0x94 + 0xc400, b->o1, r6, b->id, *(u32 *)(r11 + r7), r8->f0 & ~0x1000, h, r4) != 0)
+            if (func_020ebfb4(b->g + 0x94 + 0xc400, b->o1, r6, b->id, *(u32 *)(r11 + r7), r8->f0 & ~0x1000, h, r4) != 0)
                 G32(0xc930) |= 8;
         }
     }
@@ -396,7 +424,7 @@ l197c:
     if (r5 != 0 && r10 == 0x25) {
         if (v7c == 0x60 || v7c == 0x17 || v7c == 0x13) r8->f28 |= 0x1000;
     }
-    func_02070478(g + 0x6c + 0xc400, 0, 0x4005, data_0211c89c, b->o1, r6);
+    func_02070478(b->g + 0x6c + 0xc400, 0, 0x4005, data_0211c89c, b->o1, r6);
     if (r5 == 0 && ((V40 *)v40p)->f20 != 0 && r6 != 0) {
         if (func_02062228(b->o1, r6) != 0) {
             if ((func_020709b0(a + r7, 1) & 7) == 2) {
@@ -417,12 +445,11 @@ lnext:
 lcond:
     if (i < 4) goto lbody;
 lexit:
-    g = b->g;
     if (r5 == 0 && v74 != 0) {
-        if (func_020ec1ac(g + 0x94 + 0xc400, r6) != 0) G32(0xc930) |= 8;
+        if (func_020ec1ac(b->g + 0x94 + 0xc400, r6) != 0) G32(0xc930) |= 8;
     }
     if (r5 == 0 && b->fl.f2 == 0) {
-        func_02070478(g + 0x6c + 0xc400, 0, 0x4006, data_0211c8a4, b->o1, r6, b->id);
+        func_02070478(b->g + 0x6c + 0xc400, 0, 0x4006, data_0211c8a4, b->o1, r6, b->id);
     }
     if (b->o1 != 0) {
         u8 *p = (u8 *)func_020b4e18(b->o1, 1);

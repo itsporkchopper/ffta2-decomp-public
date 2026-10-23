@@ -25,6 +25,7 @@ void func_02093738(s32 a)
     s32 p;
     s32 q;
     s32 fl;
+    s32 m;
     base = (s32 *)data_0212ef38.f[0];
     if ((s32)base == -1) return;
     data_0212ef38.f[5] = (s32)base + base[0];
@@ -51,9 +52,10 @@ void func_02093738(s32 a)
     q = data_0212ef38.f[2];
     if (q == -1) return;
     n = func_0203a760(q, 0x200);
-    fl = n >= 0;
-    p = func_0201f134(2, n >= 0 ? n : -n, 2, fl);
-    func_02009594(p, 0, n);
+    m = n;
+    fl = n < 0 ? 0 : (m = n, 1);
+    p = func_0201f134(2, m >= 0 ? m : -m, 2, fl);
+    func_02009594(p, 0, m);
     func_0203a788(p, q, 0x200, func_02100e34);
     data_0212ef38.f[7] = p;
 }

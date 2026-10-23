@@ -79,3 +79,19 @@ src/ov006/func_ov006_02134234.c:
 src/ov006/func_ov006_02133edc.c:
     complete
     .text       start:0x02133edc end:0x02133f20
+
+src/ov006/func_ov006_0213444c.c:
+    complete
+    .text       start:0x0213444c end:0x021344fc
+
+src/ov006/func_ov006_02134690.c:
+    complete
+    .text       start:0x02134690 end:0x021346dc
+
+src/ov006/func_ov006_02134638.c:
+    complete
+    .text       start:0x02134638 end:0x02134690
+
+src/ov006/func_ov006_0213399c.c:
+    complete
+    .text       start:0x0213399c end:0x02133be8

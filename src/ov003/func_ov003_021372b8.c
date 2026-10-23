@@ -36,7 +36,7 @@ extern void func_020d0f0c(s32, s32);
 extern void func_020d0f1c(s32, s32);
 extern void func_0200157c(void *);
 extern void func_020015a4(void *, void *, s32, s32, s32);
-extern void func_02001668(void *, void *, s32, s32);
+extern void func_02001668(void *, void *, s32, s32, s32);
 extern u32 func_0204d720(void);
 extern void func_0204c9c8(void *, s32, s32, s32);
 
@@ -99,7 +99,7 @@ body:
         break;
     }
     func_020015a4((u8 *)s + 0x14, (u8 *)s + 0x14, x / 100, -(y + s->fc) / 100, -s->f48);
-    func_02001668((u8 *)s + 0x14, (u8 *)s + 0x14, s->f54 * s->f44, 0x1000);
+    func_02001668((u8 *)s + 0x14, (u8 *)s + 0x14, s->f54 * s->f44, s->f44, 0x1000);
 next:
     i++;
 cond:

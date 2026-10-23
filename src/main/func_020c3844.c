@@ -1,0 +1,48 @@
+#include "types.h"
+
+typedef struct { u8 pad[0xc0]; s32 fc0; } T;
+typedef struct { u8 pad[0x10]; u32 f10; u32 pad14; u8 f18; u8 f19; u8 pad2[1]; u8 f1b; } E;
+
+extern u32 func_020b4e18(void *, s32);
+extern u8 *func_020672ec(void);
+extern void *func_0205d828(void *, void *);
+extern u32 func_020b5424(void *, s32);
+extern void *func_020c7c54(void *);
+extern void func_020c3940(void *, void *);
+extern u32 func_020b5278(u32, s32);
+extern u32 func_020c09ec(T *, u32, u32, u32);
+extern E *func_02082a50(u8 *);
+extern void func_02082a30(u8 *, E *);
+
+#pragma opt_lifetimes off
+u32 func_020c3844(void **o, u32 x, u32 y)
+{
+    u32 a;
+    u32 b;
+    void *t;
+    u32 id;
+    E *e;
+    t = *o;
+    id = func_020b4e18(t, 1);
+    t = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, t);
+    a = func_020b5424(*o, 0x2e) & 0xff;
+    b = func_020b5424(*o, 0x2f) & 0xff;
+    if (a == x && b == y) {
+        func_020c3940(o, func_020c7c54(o));
+        return 1;
+    }
+    if (((T *)t)->fc0 == 0) {
+        id = 0;
+    } else {
+        id = func_020c09ec((T *)t, x, y, (u16)func_020b5278(id, 0x34));
+        if (id != 0) {
+            e = func_02082a50(func_020672ec());
+            e->f1b |= 1;
+            func_02082a30(func_020672ec(), e);
+            e->f10 = 0x40000000;
+            e->f18 = x;
+            e->f19 = y;
+        }
+    }
+    return id;
+}

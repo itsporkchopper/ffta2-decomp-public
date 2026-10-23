@@ -12,8 +12,9 @@ extern s8 data_ov003_0213ee2c[];
 void func_ov003_02137264(s32 a)
 {
     s32 i = data_ov003_0213ee2c[a];
-    P *p = (P *)(data_ov003_0213f0a0->fd8 + 8);
+    u8 *b = data_ov003_0213f0a0->fd8 + 8;
     D *d = data_ov003_0213f0a0->f1bc;
-    d->f4 = p[i].x << 12;
-    data_ov003_0213f0a0->f1bc->f8 = p[i].y << 12;
+    P *p = (P *)b + i;
+    d->f4 = *(s16 *)(b + (i << 2)) << 12;
+    data_ov003_0213f0a0->f1bc->f8 = p->y << 12;
 }

@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } O;
 extern u8 *data_ov005_02138dc0;

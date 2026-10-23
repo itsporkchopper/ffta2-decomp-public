@@ -1,13 +1,14 @@
 #include "types.h"
-extern BOOL func_0204a954(u32 v);
+#pragma opt_common_subs off
+extern BOOL func_0204a954();
 s32 func_0204ac60(u8 *d, u8 *s, u8 *t)
 {
     s32 i;
     s32 j;
-    i = j = 0;
+    j = i = 0;
     goto cond1;
 body1:
-    if (func_0204a954(s[i])) {
+    if (func_0204a954()) {
         d[i] = s[i];
         i++;
     }
@@ -17,7 +18,7 @@ cond1:
     if (s[i] != 0) goto body1;
     goto cond2;
 body2:
-    if (func_0204a954(t[j])) {
+    if (func_0204a954()) {
         d[i] = t[j];
         j++;
         i++;

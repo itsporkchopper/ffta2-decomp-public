@@ -16,6 +16,7 @@ extern void func_020275a0(u32);
 extern void func_020276fc(u32);
 
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 void func_020237fc(u32 key)
 {
     s32 i = 0;

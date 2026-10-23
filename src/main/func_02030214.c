@@ -7,9 +7,10 @@ extern s32 data_0211bf8c;
 static inline s32 ab(s32 k, s32 n)
 {
     s32 f;
-    if (n < 0) f = 0; else f = 1;
-    if (n < 0) n = -n;
-    return func_0201f134(k, n, 7, f);
+    s32 m = n;
+    f = n < 0 ? 0 : (m = n, 1);
+    if (m < 0) m = -m;
+    return func_0201f134(k, m, 7, f);
 }
 s32 func_02030214(s32 n, s32 i)
 {

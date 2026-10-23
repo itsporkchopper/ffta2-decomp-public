@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_propagation off
+#pragma opt_strength_reduction off
 
 typedef struct Slot {
     s16 h0, h2;
@@ -24,7 +26,7 @@ extern void func_020d0f0c(s32, s32);
 
 void func_ov003_021376d8(void)
 {
-    u32 id;
+    s32 id;
     s32 i;
     s32 v;
     P *tab;
@@ -33,8 +35,8 @@ void func_ov003_021376d8(void)
     P *q;
     id = 0x63a;
     i = 0;
-    data_ov003_0213f0a0->f2d4 = 0;
     tab = (P *)(data_ov003_0213f0a0->fd8 + 8);
+    data_ov003_0213f0a0->f2d4 = 0;
     goto cond;
 body:
     if (func_020d0bf8((u16)id) != 0) {

@@ -1,12 +1,12 @@
 #include "types.h"
 extern u8 *func_020bca7c(void);
-s32 func_020bcd80(void) {
+u8 *func_020bcd80(void) {
     s32 i;
     u8 *p = func_020bca7c() + 0x133c;
     i = 0;
     goto cond;
 body:
-    if (*p == 0) return i;
+    if (*p == 0) return p;
     i++;
     p += 8;
 cond:

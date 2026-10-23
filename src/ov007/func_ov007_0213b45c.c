@@ -81,7 +81,7 @@ extern u32 *func_020b1888(void *, u32);
 extern void func_020afb64(void *, u32);
 extern void func_ov007_0213b2e4(void *, void *);
 extern u8 func_ov007_02136894(u32, void *, void *, u32);
-extern u32 func_0201f134(u32, u32, u32);
+extern u32 func_0201f134(u32, u32, u32, u32);
 extern void func_0201f188(void *);
 extern void *func_020e501c(void *, u32, void *);
 extern void func_020e0efc(u32, u32, u32);
@@ -205,7 +205,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
                 t = 0;
                 break;
             default:
-                t = (void *)func_0201f134(5, 0x300, 5);
+                t = (void *)func_0201f134(5, 0x300, 5, 0);
                 break;
             }
             o->f2e8 = t;

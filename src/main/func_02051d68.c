@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 
 typedef u32 (*Fn)(void);
 typedef struct {
@@ -46,25 +47,28 @@ extern s32 func_020ca85c(u8 *, u32, u32, u32);
 extern void func_020a2ae8(u32);
 extern void func_02051d2c(S *, s32);
 extern void func_02051684(S *);
-extern s32 func_02019d3c(s32, s32);
+extern s32 _s32_div_f(s32, s32);
 
-void func_02051d68(S *s)
+void func_02051d68(S *s0)
 {
+    /* decls */
     u8 pr[2];
     s32 c;
-    s32 v8;
-    s32 v4;
     u8 *h;
-    u32 r5;
-    u32 r6;
-    u32 r9;
-    u32 r11;
-    s32 r4;
-    s16 r1;
-    s32 r0;
+    s32 v4;
     s32 r7;
     s32 r8;
+    u32 r9;
+    u32 r5;
+    u32 r11;
+    s16 r1;
+    s32 r4;
+    s32 v8;
+    u32 r6;
+    s32 r0;
+    S *s = s0;
 
+    /* enddecls */
     s->f1a4 = 3;
     switch (s->f690) {
     case 0:
@@ -90,15 +94,15 @@ top:
                     s->b906 = 0;
                 }
                 if (r9 & 4) {
-                    if (r4 == -1 && c == -1) {
-                        if (func_020ca90c(s->f19c, pr[1], pr[0]) == 0) {
-                            s->b906 = 1;
-                        } else {
-                            s->b906 = 0;
-                        }
-                    } else {
-                        s->b906 = 0;
+                    if (r4 != -1) goto z;
+                    if (c != -1) goto z;
+                    if (func_020ca90c(s->f19c, pr[1], pr[0]) == 0) {
+                        s->b906 = 1;
+                        goto zz;
                     }
+                z:
+                    s->b906 = 0;
+                zz:;
                 }
                 if (s->b68f != s->h900) {
                     if (s->b68f > s->h900) s->f1a4 = 0xa;

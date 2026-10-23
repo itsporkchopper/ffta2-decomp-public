@@ -35,16 +35,14 @@ void func_0201f6a8(void)
     s32 m;
     data_021276f8 = 0;
     n = func_0201f7e4(data_0211be1c);
-    f = 0;
     m = n;
-    if (n >= 0) f = 1;
+    f = n < 0 ? 0 : (m = n, 1);
     if (m < 0) m = -m;
     data_02126e30 = func_0201f134(0, m, 1, f);
     func_0201f814(data_0211be2c, data_02126e30, n);
     n = func_0201f7e4(data_0211be3c);
-    f = 0;
     m = n;
-    if (n >= 0) f = 1;
+    f = n < 0 ? 0 : (m = n, 1);
     if (m < 0) m = -m;
     data_02126e2c = func_0201f134(0, m, 1, f);
     func_0201f814(data_0211be54, data_02126e2c, n);

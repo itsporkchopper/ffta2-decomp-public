@@ -24,7 +24,7 @@ void func_02087eb8(s32 arg)
     s32 m[16];
     s16 v[12];
     s32 c;
-    s32 vol;
+    u32 vol;
     s32 t;
 
     if (data_0212eb3c.b0 != 1) {
@@ -37,7 +37,7 @@ void func_02087eb8(s32 arg)
     vol = t + 1;
     p.a = 0;
     p.b = vol;
-    if ((u8)vol > 0x1f) {
+    if ((vol & 0xff) > 0x1f) {
         p.b = 0x1f;
     }
     p.c = 0;

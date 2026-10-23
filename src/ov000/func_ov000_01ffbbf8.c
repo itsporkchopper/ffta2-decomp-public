@@ -1,0 +1,148 @@
+#include "types.h"
+
+typedef struct {
+    u32 f0;
+    u32 f4;
+    u32 f8;
+} Pool;
+
+typedef struct {
+    u32 w[22];
+} Blk;
+
+typedef struct {
+    u32 f0;
+    u8 b4;
+    u8 pad5[3];
+    u32 f8;
+    u32 fc;
+    u32 f10;
+    u32 f14;
+    u32 f18;
+    u32 f1c;
+    u32 f20;
+    u32 f24;
+    u32 f28;
+    u32 f2c;
+    u32 f30;
+} Src;
+
+typedef struct {
+    u32 f0;
+    u32 f4;
+    u32 f8;
+    u32 fc;
+    u32 f10;
+    u32 pad14[(0x44 - 0x14) / 4];
+    s32 f44;
+    s32 f48;
+    s32 f4c;
+    u32 pad50;
+    u32 f54;
+    u32 f58;
+    u32 f5c;
+    u32 f60;
+    u32 f64;
+    u32 f68;
+    u32 f6c;
+    u32 f70;
+    u32 f74;
+    u32 f78;
+    u32 f7c;
+    u32 f80;
+    u32 f84;
+    u32 f88;
+    u32 f8c;
+    u32 f90;
+    u32 f94;
+    u32 f98;
+    u32 f9c;
+} Cmd;
+
+typedef struct {
+    u32 a;
+    u32 b;
+    u32 c;
+} Tmp;
+
+typedef struct { s32 x, y, z; } V3;
+
+static inline u32 pk(s32 hi, s32 lo)
+{
+    s32 h = (hi << 8) >> 16;
+    s32 l = (lo << 8) >> 16;
+    return ((u16)h << 16) | (u16)l;
+}
+
+typedef struct { u8 pad[8]; u32 f8; } Q;
+extern Pool *data_027e1070;
+extern Blk data_027e117c;
+extern u32 data_027e1174[];
+typedef struct { u32 w[4]; } L4;
+extern L4 data_ov000_01fffd34;
+extern u8 data_027e10b4[];
+extern u8 data_027e1274[];
+extern u8 data_027e1244[];
+extern u32 func_ov000_01ffcf68(void);
+extern BOOL func_020f97d8(void);
+extern BOOL func_020f97e8(void);
+extern void func_02004bac(void *);
+extern void func_02004bc8(void *);
+extern void func_02004c1c(u32, Q *);
+extern void *func_0203c118(void);
+extern u32 func_02004f78(void *);
+extern void func_ov000_01ffaf1c(void *, u32, u32, u32);
+
+void func_ov000_01ffbbf8(Src *p, u32 a1, Q *q, s32 v, s16 w0, u16 w1, s32 *a4, u32 idx)
+{
+    L4 L;
+    Cmd *r4;
+    s16 x;
+    s16 w;
+    L = data_ov000_01fffd34;
+    r4 = (Cmd *)data_027e1070->f8;
+    data_027e1070->f8 = (u32)r4 + 0xa0;
+    if (data_027e1070->f8 - data_027e1070->f0 > data_027e1070->f4) return;
+    *(Blk *)r4 = data_027e117c;
+    r4->f4 = (p->f0 << 4) | 0xc0 | (func_ov000_01ffcf68() << 24) | (p->b4 << 16);
+    r4->f8 = (p->f28 >> 3) | (p->fc << 26) | (p->f10 << 30) | (p->f14 << 20)
+           | (p->f18 << 23) | (p->f1c << 16) | (p->f20 << 18) | (p->f24 << 29);
+    r4->fc = p->f30 >> (4 - (p->f2c == 2));
+    *(vu32 *)0x4000444 = 0;
+    *(vu32 *)0x4000440 = 0;
+    if (func_020f97d8() && !func_020f97e8()) func_02004bac(data_027e10b4);
+    else func_02004bac(data_027e1274);
+    *(vu32 *)0x4000440 = 2;
+    *(vu32 *)0x4000444 = 0;
+    func_02004bc8(data_027e1244);
+    q->f8 += L.w[idx];
+    func_02004c1c(a1, q);
+    r4->f54 = 1;
+    x = (s16)((((s64)v << 11) + 0x800) >> 12);
+    w = (s16)((((s64)w0 << 11) + 0x800) >> 12);
+    r4->f58 = 0x22232220;
+    r4->f70 = 0x22232223;
+    r4->f5c = w1;
+    r4->f60 = pk(a4[1], a4[0]);
+    r4->f64 = (u16)(-x) | ((u16)w << 16);
+    r4->f7c = pk(a4[7], a4[6]);
+    r4->f6c = pk(a4[4], a4[3]);
+    r4->f88 = pk(a4[10], a4[9]);
+    r4->f74 = (u16)(-x) | ((u16)(-w) << 16);
+    r4->f84 = 0;
+    r4->f8c = 0x23;
+    r4->f90 = (u16)x | ((u16)w << 16);
+    r4->f68 = 0;
+    r4->f80 = (u16)x | ((u16)(-w) << 16);
+    r4->f94 = 0;
+    r4->f98 = data_027e1174[0];
+    r4->f9c = data_027e1174[1];
+    r4->f78 = 0;
+    func_ov000_01ffaf1c(r4, 0xa0, q->f8, idx);
+    do { } while (func_02004f78((u8 *)r4 + 0x14) != 0);
+    *(vu32 *)0x4000448 = 1;
+    *(vu32 *)0x4000440 = 0;
+    func_02004bac(func_0203c118());
+    *(vu32 *)0x4000440 = 2;
+    *(vu32 *)0x4000448 = 1;
+}

@@ -81,6 +81,7 @@ H *func_020b1084(C *c_, u32 a_, u32 id, u32 arg)
     El *e;
     s32 i;
     s32 sz;
+    s32 m;
     s32 n;
 
     h = func_020a3ad8(a, id);
@@ -103,14 +104,11 @@ c1:
     c->n = n;
     {
         s32 fl;
-        if (sz < 0) {
-            fl = 0;
-        } else {
-            fl = 1;
-        }
-        c->arr = func_0201f134(3, sz >= 0 ? sz : -sz, 2, fl);
+        m = sz;
+        fl = sz < 0 ? 0 : (m = sz, 1);
+        c->arr = func_0201f134(3, m >= 0 ? m : -m, 2, fl);
     }
-    func_02009594(c->arr, 0, sz);
+    func_02009594(c->arr, 0, m);
     c->f1c_0 = 1;
     c->f14 = h->b1 << 15;
     c->a = a;

@@ -36,7 +36,9 @@ void func_ov004_021339e0(s32 arg) {
     func_02009594((u8 *)t + 0x48, 0, 0x28);
     t->f64 = -1;
     t->f68 = 5;
-    { T *u = data_ov004_0213e0c8; u->f6c = 1; data_ov004_0213e0c8->f68 = arg; t = u; }
+    t = data_ov004_0213e0c8;
+    t->f6c = 1;
+    data_ov004_0213e0c8->f68 = arg;
     t = data_ov004_0213e0c8;
     func_02009594((u8 *)t + 0x70, 0, 0x28);
     t->f8c = -1;

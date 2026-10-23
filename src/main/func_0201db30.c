@@ -33,7 +33,7 @@ T *func_0201db30(u32 a, u32 fn, s32 stk, s16 id)
         t->f10 = fn;
     } else {
         sz = (stk + 0x77) & ~0x1f;
-        if (sz < 0) fl = 0; else fl = 1;
+        fl = sz < 0 ? 0 : (sz = sz, 1);
         if (sz < 0) sz = -sz;
         t = func_0201f134(a, sz, 1, fl);
         t->type = 1;

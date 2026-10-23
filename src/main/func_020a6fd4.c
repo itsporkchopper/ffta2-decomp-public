@@ -326,7 +326,7 @@ after:
         }
         if (data_02130510.f6d6 != 0) {
             base = FC;
-            func_020a652c(base + 0x188, XP(data_02130510.f6c0 - 1), s[1], -1, 3, -1);
+            func_020a652c(base + 0x188, XP((s16)(data_02130510.f6c0 - 1)), s[1], -1, 3, -1);
             if (s[0] > 1) {
                 w.ok = 1;
                 i = 0;
@@ -388,22 +388,22 @@ after:
                         if (s[0] <= 8) {
                             func_020a652c(base + 0x190, XP(idx), s[1], -1, 3, -1);
                         } else {
-                            func_020a652c(base + 0x1a8, XP(idx), s[1], -1, 3, -1);
+                            func_020a652c(FC + 0x1a8, XP(idx), s[1], -1, 3, -1);
                         }
                     }
                     idx = (s16)(data_02130510.f6c0 + 3);
-                    if (s[0] > idx) {
-                        if (s[0] <= 8) {
-                            func_020a652c(base + 0x190, XP(idx), s[1], -1, 3, -1);
-                        } else {
-                            func_020a652c(base + 0x198, XP(idx), s[1], -1, 3, -1);
-                        }
-                    } else {
+                    if (s[0] <= idx) {
                         n = (s16)(idx - s[0]);
                         if (s[0] <= 8) {
                             func_020a652c(base + 0x190, XP(n), s[1], -1, 3, -1);
                         } else {
                             func_020a652c(base + 0x1a0, XP(n), s[1], -1, 3, -1);
+                        }
+                    } else {
+                        if (s[0] <= 8) {
+                            func_020a652c(base + 0x190, XP(idx), s[1], -1, 3, -1);
+                        } else {
+                            func_020a652c(FC + 0x198, XP(idx), s[1], -1, 3, -1);
                         }
                     }
                     if (s[0] > 8) {

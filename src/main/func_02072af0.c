@@ -20,12 +20,12 @@ s32 func_02072af0(E *arr, s32 n, s32 p2, s32 p3, u8 a, u8 b, s8 pc, s8 pd, u16 e
     E *ep;
     u32 m;
     u32 buf[3];
-    volatile s32 a3;
+    s32 a3;
     s32 i;
     u32 t;
     u32 j;
     s32 r;
-    volatile s32 a2;
+    s32 a2;
     s32 x2;
     s8 d;
     s8 c;
@@ -72,6 +72,7 @@ c1:     if (i < n) goto b1;
 b3:         if (arr[i].f28.b10) { r = 1; break; }
             i++;
 c3:         if (i < n) goto b3;
+            fl = fl;
             break;
         case 0: case 1: case 2: case 11: case 13: case 16: case 18: case 20: case 21: case 22:
             if (fl & 0x1000) r = 0;

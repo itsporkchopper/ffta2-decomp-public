@@ -52,7 +52,7 @@ void func_ov011_02142ffc(s32 arg) {
     u8 buf[0x64];
     s32 size;
     s32 i;
-    s32 sg;
+    s32 sg, m;
     Ent *e;
     g->b145 = func_020bb9e0(6, 0, src, 0x18);
     g->b144 = 0;
@@ -65,8 +65,8 @@ b1:
 c1:
     if (i < g->b145) goto b1;
     func_0208a780(buf, dst, 4, g->b145, func_ov011_02140778(1));
-    size = (g->b145 + 2) * 0x70;
-    sg = size >= 0;
+    m = (g->b145 + 2) * 0x70;
+    size = m; sg = m < 0 ? 0 : (size = m, 1);
     g->e8 = func_0201f134(7, size >= 0 ? size : -size, 2, sg);
     func_02009594(g->e8, 0, size);
     g->p10 = func_ov011_02143b98();

@@ -17,25 +17,28 @@ extern u32 func_02011d18(u32 x);
 
 u32 func_0201af68(Heap *h, u32 x)
 {
-    u32 align = func_02011d18(x);
-    u32 best = 0;
-    u32 bestOff = best - 1;
-    Blk *b;
-
-    for (b = h->head; b != 0; b = b->next) {
-        u32 start = (u32)b + 0x10;
-        u32 addr = ((align - 1) + start) & ~(align - 1);
-        u32 end = b->size + start;
-
-        if (addr < end) {
-            u32 avail = end - addr;
-            u32 off = addr - start;
-
-            if (best < avail || (best == avail && bestOff > off)) {
-                best = avail;
-                bestOff = off;
-            }
-        }
-    }
-    return best;
+ u32 align;
+ u32 best;
+ u32 bestOff;
+ Blk *b;
+ u32 m;
+ align = func_02011d18(x);
+ best = 0;
+ bestOff = best - 1;
+ b = h->head;
+ if (b != 0) {
+  m = align - 1;
+  do {
+   u32 start = (u32)b + 0x10;
+   u32 addr = (m + start) & ~m;
+   u32 end = b->size + start;
+   if (addr < end) {
+    u32 avail = end - addr;
+    u32 off = addr - start;
+    if (best < avail || (best == avail && bestOff > off)) { best = avail; bestOff = off; }
+   }
+   b = b->next;
+  } while (b != 0);
+ }
+ return best;
 }

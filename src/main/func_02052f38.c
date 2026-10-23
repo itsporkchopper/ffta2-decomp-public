@@ -7,7 +7,7 @@ typedef struct {
     E *b[128];
     u8 p1[0x68c - 0x674 - 0x4 + 0x4 - 0x0];
 } O;
-extern void func_0204cc08(s32 v);
+extern void func_0204cc08(s32 v, s32 w);
 void func_02052f38(O *o, u8 v)
 {
     s32 i;
@@ -20,5 +20,5 @@ body:
     i++;
 cond:
     if (i < *((u8 *)o + 0x68c)) goto body;
-    func_0204cc08(*(s16 *)((u8 *)o + 0x674));
+    func_0204cc08(*(s16 *)((u8 *)o + 0x674), v);
 }
