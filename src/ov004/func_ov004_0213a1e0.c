@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_common_subs off
+#pragma opt_lifetimes off
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G data_ov004_0213e0c8;

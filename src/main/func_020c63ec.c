@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
 extern s32 func_0206708c(u32 a);
 extern u32 func_020b4e18(u32 a, u32 b);
 extern s32 func_02048da8(void);

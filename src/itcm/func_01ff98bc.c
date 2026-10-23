@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { s16 x0, y0, x1, y1; } R;
-typedef struct { s16 x0, x1, x2, x3, y0, y1, y2, y3; u16 c0, c1, c2, c3; s32 w0, w1, w2, w3, w4, w5, w6, w7; } Q;
+typedef struct { s16 x0, x1, x2, x3, y0, y1, y2, y3; u16 c0, c1, c2, c3; u32 w0, w1, w2, w3, w4, w5, w6, w7; } Q;
 
 extern void func_02009650(void *a, void *b, u32 n);
 extern u32 func_01ff9808(s32 a, s32 b, s32 c, s32 d);
@@ -11,19 +11,19 @@ extern Q *func_01ff98bc(Q *q, R *rects, s32 n, Q *out);
 #pragma opt_strength_reduction off
 Q *func_01ff98bc(Q *q, R *rects, s32 n, Q *o)
 {
-    s32 den; /*D*/
-    s32 wn; /*D*/
-    s32 t; /*D*/
-    s16 rx0; /*D*/
-    s16 ry0; /*D*/
-    s16 rx1; /*D*/
-    Q p2; /*D*/
-    s16 ry1; /*D*/
-    u32 c3n; /*D*/
-    s32 i; /*D*/
-    u32 c2n; /*D*/
-    Q p1; /*D*/
-    u32 c1n; /*D*/
+    s32 den;
+    u32 wn;
+    s32 t;
+    s16 rx0;
+    s16 ry0;
+    s16 rx1;
+    Q p2;
+    s16 ry1;
+    u32 c3n;
+    s32 i;
+    u32 c2n;
+    Q p1;
+    u32 c1n;
 
     i = 0;
     goto c1;

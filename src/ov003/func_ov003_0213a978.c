@@ -4,9 +4,12 @@ extern u8 *data_ov003_0213f0a0;
 extern s32 func_020d0c50(u32 a);
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+
 void func_ov003_0213a978(void)
 {
-    s32 i, j, t;
+    s32 t, j, i, k;
     i = 0;
     goto c1;
 b1:
@@ -23,7 +26,7 @@ b3:
     t = func_020d0c50((u16)j);
     if (t == i) {
         u8 *c = data_ov003_0213f0a0 + 0x888a;
-        c[i]++;
+        (*(u8 (*)[1])(c + i))[0]++;
     }
     j++;
 c3:

@@ -2,13 +2,13 @@
 
 typedef struct { u32 a; u8 *p; u8 *q; } G;
 extern G data_ov004_0213e0c8;
-extern s32 func_020e8a70(void);
+extern s32 func_020e8a70(s32);
 
-void func_ov004_02134844(void)
+void func_ov004_02134844(s32 a)
 {
     u16 b;
     *(u16 *)(data_ov004_0213e0c8.q + 0x8d00 + 0xa0) = 0xabea;
-    if (func_020e8a70() == 0) {
+    if (func_020e8a70(a) == 0) {
         b = 0xabe9;
         *(u16 *)(data_ov004_0213e0c8.q + 0x8d00 + 0x9e) = b;
         *(u16 *)(data_ov004_0213e0c8.q + 0x8d00 + 0xa2) = b + 2;

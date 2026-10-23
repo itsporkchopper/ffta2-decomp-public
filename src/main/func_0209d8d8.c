@@ -1,5 +1,4 @@
 #include "types.h"
-#pragma opt_lifetimes off
 extern s32 func_02094160(u32 a);
 extern s32 func_02094a18(s32 a, u16 b, s32 c, s32 d, s32 e, s32 f);
 s32 func_0209d8d8(u8 *a0, u8 *a1) {
@@ -11,7 +10,7 @@ s32 func_0209d8d8(u8 *a0, u8 *a1) {
     pp = a1; b5 = pp[5]; ss = a0;
     flag = (b5 >> 7) & 1;
     r = func_02094160(pp[2]);
-    r = func_02094a18(r, pp[3] | (pp[4] << 8), (b5 >> 1) & 0x1f, b5 & 1, 0, 0);
+    { u8 c = (b5 >> 1) & 0x1f; u8 d = b5 & 1; r = func_02094a18(r, pp[3] | (pp[4] << 8), c, d, 0, 0); }
     if (r == 0) return 0x10;
     if (flag != 0) return 0x10;
     *(s32 *)(ss + 8) = r;

@@ -9,7 +9,7 @@ extern s32 func_0208a5a4(u32 a);
 s32 func_0209cb80(O *o, u8 *p)
 {
     struct { u32 a, b; u8 c; u8 pad; u16 d; u32 e; } s;
-    u32 b;    u32 a;    u32 d;    u32 c;    s32 t;
+    u32 b;    u8 a;    u32 d;    u32 c;    s32 t;
 
     t = p[2];
     d = p[3];

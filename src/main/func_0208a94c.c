@@ -18,7 +18,7 @@ extern s32 func_02093c6c(s32);
 extern void func_020d3aa4(void);
 extern void func_020d3a80(s32);
 extern void func_0201f4f8(s32);
-extern void func_ov011_02143858(void);
+extern void func_ov011_02143858(T *);
 
 void func_0208a94c(T *t)
 {
@@ -73,7 +73,7 @@ void func_0208a94c(T *t)
         func_0201f4f8(r);
         return;
     default:
-        func_ov011_02143858();
+        func_ov011_02143858(t);
         return;
     }
 }

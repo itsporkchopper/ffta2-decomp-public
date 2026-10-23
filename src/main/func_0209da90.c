@@ -25,20 +25,20 @@ s32 func_0209da90(u8 *self, u8 *p) {
     func_02009594(buf, 0, 0x12);
     t = p[2] & 0xf;
     if (t == 4) {
-        t = 1;
         first = 0;
+        t = 1;
     }
     buf[0] = t;
     buf[2] = (p[2] >> 4) & 1;
     if (buf[0] == 1) {
         i = 0;
-        if (first == 0) {
-            buf[1] = 0xff;
-            buf[5] = n;
-        } else {
+        if (first != 0) {
             buf[5] = n - 1;
             buf[1] = func_020b4e18(func_02094160(func_020916a8(i)), 2);
             i = (i + 1) & 0xff;
+        } else {
+            buf[1] = 0xff;
+            buf[5] = n;
         }
         j = 0;
         q = buf + 6;

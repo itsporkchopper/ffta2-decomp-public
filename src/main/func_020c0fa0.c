@@ -30,10 +30,9 @@ s32 func_020c0fa0(u32 *s, u8 *a, s32 n, u32 d3, u8 e0, u8 f0, u32 g0)
     s32 i;
     s32 k, fl;
     s8 dx, dy, vx, vy;
-    i = 0;
     r = func_020cb068(d3);
     w = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, *s);
-    total = 0;
+    i = total = 0;
     e = e0;
     f = f0;
     g = g0;

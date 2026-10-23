@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 
 typedef struct { u8 b[4]; } T4;
 typedef struct { u8 pad[0xc]; void (*cb)(u32); } Obj;

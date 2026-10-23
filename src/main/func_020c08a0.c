@@ -6,7 +6,6 @@ s32 func_020c08a0(u16 *a, u16 *b)
 {
     G *g = data_02131168;
     E *t = g->e;
-    if (t[*b].d > t[*a].d) return -1;
-    if (t[*b].d < t[*a].d) return 1;
-    return 0;
+    u32 da = t[*a].d; u32 db = t[*b].d;
+    if (da < db) return -1; if (da > db) return 1; return 0;
 }

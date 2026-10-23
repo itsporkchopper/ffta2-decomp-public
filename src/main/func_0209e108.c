@@ -6,7 +6,7 @@ static inline s32 z(s32 a) { return func_020b4e18(a, 6) == 0; }
 s32 func_0209e108(u8 *self, u8 *p) {
     s32 b5 = p[5];
     s32 r = func_02094160(p[2]);
-    r = func_02094a18(r, p[3] | (p[4] << 8), (b5 >> 1) & 0x1f, b5 & 1, 1, 0);
+    { u8 c = (b5 >> 1) & 0x1f; u8 d = b5 & 1; r = func_02094a18(r, p[3] | (p[4] << 8), c, d, 1, 0); }
     if (z(r)) return 0x10;
     *(s32 *)(self + 8) = r;
     return 0x1c;

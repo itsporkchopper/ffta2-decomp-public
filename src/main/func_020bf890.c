@@ -137,6 +137,7 @@ extern void func_020bebe0(S *s);
 extern void func_020919bc(s32 a);
 extern s32 func_020919a4(void);
 
+#pragma opt_propagation off
 s32 func_020bf890(S *s, u32 *msg)
 {
     s32 kind = msg[0];
@@ -196,7 +197,7 @@ s32 func_020bf890(S *s, u32 *msg)
             func_020bf788(s);
             if (func_020e0cf0(0x10) == 4) {
                 s32 f;
-                if (func_020bf400(s) == 0xffff) f = 0; else f = 1;
+                f = func_020bf400(s) == 0xffff ? 0 : (f = 0, 1);
                 func_020e0bfc(0x10, f);
             }
         case 0x8003:

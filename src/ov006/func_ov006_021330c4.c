@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 
 typedef struct R {
     u8 pad0[4];
@@ -96,3 +97,5 @@ s32 func_ov006_021330c4(u8 *a, u32 *b)
     }
     return 0;
 }
+
+#pragma opt_lifetimes reset

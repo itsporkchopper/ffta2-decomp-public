@@ -3,6 +3,7 @@ typedef struct { u32 a; u32 b; } Ent;
 extern void func_02007b7c(void *, u32);
 extern void func_020054d8(void *, s32, u32);
 #pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 void func_020f8ba0(Ent *p)
 {
     s32 i, x, y, n;

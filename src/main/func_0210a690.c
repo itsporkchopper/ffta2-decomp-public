@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 
 typedef struct {
     u32 f0;
@@ -23,8 +24,9 @@ extern void func_0201db30(s32 a, void *b, s32 c, s32 d);
 
 void func_0210a690(u32 a, u8 b)
 {
+    u32 one = 1;
     u32 st = ((volatile typeof(data_0211e82c) *)&data_0211e82c)->f4;
-    data_02132410.f20 = 1;
+    data_02132410.f20 = one;
     if (st != 9) return;
     data_02132410.fc = a;
     data_02132410.f10 = b;

@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_common_subs off
 
 void func_ov005_02134b74(u16 *buf, s32 a, s32 b, s32 n, s32 pal)
 {
@@ -7,3 +8,5 @@ void func_ov005_02134b74(u16 *buf, s32 a, s32 b, s32 n, s32 pal)
     buf += i;
     buf[1] = (base + 1) | (pal << 12); buf[32] = (base + 2) | (pal << 12); buf[33] = (base + 3) | (pal << 12);
 }
+
+#pragma opt_common_subs reset

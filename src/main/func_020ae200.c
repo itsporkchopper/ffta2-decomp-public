@@ -9,6 +9,7 @@ extern u32 func_02004774(void);
 extern void func_02009650(void *, u32, s32);
 static inline BOOL t1(Obj *a) { return (func_020b4e18(a, 8) & 1) != 0; }
 #pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 void func_020ae200(Obj *a) {
     u16 m[5][4];
     s32 i;

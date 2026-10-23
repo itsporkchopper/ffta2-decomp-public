@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
 
 typedef struct { u16 tbl[0x400]; u16 cnt; } S;
 typedef struct { u8 p0[8]; u8 b8; u8 b9; u8 pad[0x1a - 0xa]; u8 pad2[0x24 - 0x1a]; u8 b24; u8 b25; u8 pad3[0x74 - 0x26]; s32 f74; u8 pad4[8]; S s[1]; } A;

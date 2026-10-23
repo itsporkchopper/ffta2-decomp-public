@@ -99,7 +99,7 @@ u32 func_0210b2c0(O *o, Msg *m)
         Rc rc;
         L l;
         void *fp;
-        u16 n16;
+        u32 n16;
         s32 i;
         s32 n;
         s32 off;
@@ -122,7 +122,7 @@ u32 func_0210b2c0(O *o, Msg *m)
         o->b1c8 = a->b0;
         n16 = a->f4->h0;
         o->b1ca = n16;
-        n = 8 - (u8)n16;
+        n = 8 - (n16 & 0xff);
         goto c1;
 b1:
         func_020afb64(func_020b1888(o->f24, *(const u16 *)(data_0211b828 + i * 6)), 0);

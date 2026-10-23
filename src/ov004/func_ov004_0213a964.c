@@ -14,12 +14,12 @@ extern void func_ov004_02139164(void);
 #pragma opt_strength_reduction off
 void func_ov004_0213a964(Arg *arg)
 {
-    u8 buf[120];
     u8 *pa;
-    u8 *pa2;
-    u8 *pa3;
+    u8 buf[120];
     u8 *pb;
     int i;
+    u8 *pa3;
+    u8 *pa2;
     int any = 0;
     int busy;
 

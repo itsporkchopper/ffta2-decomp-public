@@ -89,19 +89,19 @@ extern Q *func_01ffa5b4(Q *q, R *rects, s32 n, Q *out);
 #pragma opt_strength_reduction off
 void func_ov000_01ffbfac(Src *p, u32 a1, Qd *q, s32 hw, s16 hh, u32 w1, Uv *uv, u32 idx, R *rects, u8 n)
 {
-    L4 L; /*D*/
-    s32 nx; /*D*/
-    s32 y; /*D*/
-    s32 x; /*D*/
-    s32 ny; /*D*/
-    V3 c[4]; /*D*/
-    Cmd *r4; /*D*/
-    Q *r5; /*D*/
-    Cmd *r6; /*D*/
-    Q out[20]; /*D*/
-    Q *end; /*D*/
-    Q in; /*D*/
-    s32 i; /*D*/
+    L4 L;
+    s32 nx;
+    s32 y;
+    s32 x;
+    s32 ny;
+    V3 c[4];
+    Cmd *r4;
+    Q *r5;
+    Cmd *r6;
+    Q out[20];
+    Q *end;
+    Q in;
+    s32 i;
 
     L = data_ov000_01fffd44;
     r4 = (Cmd *)data_027e1070->f8;

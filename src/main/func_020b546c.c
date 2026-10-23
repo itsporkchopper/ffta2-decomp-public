@@ -28,6 +28,8 @@ static inline BOOL has(void *r, u32 m)
     return (func_020b4e18(r, 8) & m) != 0;
 }
 
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
 u32 func_020b546c(s32 id)
 {
     void *list[18];

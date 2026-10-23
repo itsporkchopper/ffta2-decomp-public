@@ -18,13 +18,13 @@ extern u32 func_0201eb88(int);
 #pragma opt_strength_reduction off
 void func_ov004_0213ad30(void)
 {
-    T *tbl;
     int d;
-    int k;
     u32 r;
+    u8 v;
     int q;
     int i;
-    u8 v;
+    T *tbl;
+    int k;
 
     tbl = *(T **)(data_ov004_0213e0c8.p + 0x958);
     if (*(s8 *)(data_ov004_0213e0c8.p + 0x96d) >= *(s32 *)(data_ov004_0213e0c8.p + 0xcc)) return;

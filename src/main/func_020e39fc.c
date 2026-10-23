@@ -4,7 +4,7 @@ extern u8 **func_020b1888(void *, u32);
 extern void func_020b0ba4(void *, u32, u32, u32);
 #pragma opt_lifetimes off
 void func_020e39fc(u8 *o, s32 a, s32 b, u32 c) {
-    u32 y, x, i; y = (u8)b; i = 0; x = (u8)a;
+    u32 y, x, i; i = 0; x = (u8)a; y = (u8)b;
     goto cond;
 body:
     {

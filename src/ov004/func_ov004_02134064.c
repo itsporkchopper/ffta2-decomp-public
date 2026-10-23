@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_loop_invariants off
 extern u8 *data_ov004_0213e0c8;
 extern u8 data_021318ac[];
 extern u8 data_021318ad[];

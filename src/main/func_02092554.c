@@ -13,7 +13,7 @@ void func_02092554(void)
     s32 r;
     if (data_0212ef14 == 0) return;
     if (data_0212ef1c.f0 != 0) {
-        if (func_0201e3a8() != 0) return;
+        if (func_0201e3a8(data_0212ef1c) != 0) return;
     }
     data_0212ef1c.f0 = 0;
     if (func_0201e36c(1) >= 0x20) return;

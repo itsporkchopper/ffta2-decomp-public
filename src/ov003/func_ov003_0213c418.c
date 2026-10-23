@@ -1,15 +1,19 @@
 #include "types.h"
+#pragma opt_loop_invariants off
 typedef struct { u8 pad0; u8 first; u8 last; u8 pad3[5]; } A8;
 typedef struct { u8 pad[3]; u8 link; u8 pad2[20]; } B18;
 typedef struct { u8 pad[0x13c]; A8 *a; B18 *b; } St;
 extern St *data_ov003_0213f0a0;
 extern u32 func_ov003_0213380c(u32 x);
 #pragma opt_strength_reduction off
-BOOL func_ov003_0213c418(s32 p, s32 q) {
-    s32 i;
+#pragma opt_lifetimes off
+BOOL func_ov003_0213c418(s32 p0, s32 q0) {
+    s32 q;
+    s32 p;
     volatile A8 *pa;
-    p = p + 1;
-    q = q + 1;
+    s32 i;
+    p = p0 + 1;
+    q = q0 + 1;
     pa = &data_ov003_0213f0a0->a[p];
     i = pa->first;
     goto cond;

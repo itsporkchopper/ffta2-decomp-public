@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 
 typedef struct Q { u8 pad[8]; u32 a : 22; u32 f : 1; u32 b : 9; } Q;
 typedef struct Z { u8 pad[0xc]; s16 s; } Z;
@@ -60,3 +61,5 @@ s32 func_ov005_02136fd8(void *unused, void *w, void *unused2, u32 idx)
     func_020afb64(func_020b1888(w, 0xf), 0);
     return 1;
 }
+
+#pragma opt_propagation reset

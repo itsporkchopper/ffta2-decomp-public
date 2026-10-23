@@ -1003,3 +1003,11 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   order mwcc picks, e.g. `a = p->x; c = p->z; b = p->y;` then store x/y/z
   (found by permutation search). Integer math emitted as umull+mla inside
   loops: `opt_loop_invariants off` + `opt_common_subs off`.
+- Signed `x / 4096` (not `x >> 12`) when the ROM has
+  `asr #11; add r0,r1,r0,lsr #20; asr #12`. `(py / 4096) + m->b` vs
+  `m->b + (py / 4096)` decides a mul/register order.
+- Mid-miss drafts (batch 332): a pragma-subset sweep often closes the last
+  diffs on its own (`opt_loop_invariants off`, or `opt_lifetimes off` plus
+  `opt_common_subs off`). After that, a random-swap hill climb over statement
+  chunks scored with `match.py score`, with a +30 penalty when `check`
+  reports a size mismatch, found the rest.

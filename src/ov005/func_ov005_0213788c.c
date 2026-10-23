@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 
 typedef struct C { u8 pad[0xc]; void (*cb)(s32); } C;
 typedef struct O { u8 pad[0x7c]; void *p; } O;
@@ -93,3 +94,5 @@ w2:
         goto w2;
     }
 }
+
+#pragma opt_lifetimes reset

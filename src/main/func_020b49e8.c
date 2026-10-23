@@ -47,11 +47,11 @@ void func_020b49e8(W *w, void *dst)
     if (w->b0 == 0) {
         x += w->f20 - 7;
     }
-    y2 = y + y2 - 6;
     x += w->fae;
     r.a = x;
     r.c = x + 0xc;
     r.b = y + 0xa;
+    y2 = y + y2 - 6;
     r.d = y2;
     func_020ca730(dst, &r, 2);
     r.b = y;

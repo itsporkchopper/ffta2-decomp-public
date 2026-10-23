@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 
 typedef struct {
     u32 f0;
@@ -27,9 +28,11 @@ extern void func_0210a9b0(void);
 void func_0210a9e0(u16 a, u16 b)
 {
     Msg m;
+    G *g;
     func_02009594(&m, 0, 0x10);
+    g = &data_02132410;
     m.a = 1;
-    m.b = data_02132410.f28;
+    m.b = g->f28;
     m.c = 3;
     m.d = a;
     m.e = b;

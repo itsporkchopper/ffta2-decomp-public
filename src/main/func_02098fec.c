@@ -21,7 +21,7 @@ static inline BOOL nz4(void *p)
 void func_02098fec(void)
 {
     u8 *r4;
-    s32 r5;
+    u8 r5;
     r4 = func_020bd270() + 0xaa0;
     if (zero6(r4 + 0x1000)) return;
     if (!nz4(r4 + 0x1000)) return;

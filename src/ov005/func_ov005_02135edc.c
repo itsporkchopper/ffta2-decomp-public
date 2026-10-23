@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 
 extern u8 *data_ov005_02138dc0;
 extern s32 func_020d0c50(u16);
@@ -31,3 +33,6 @@ c2:
     if (i <= 0x1f) goto b2;
 }
 #pragma opt_strength_reduction reset
+
+#pragma opt_lifetimes reset
+#pragma opt_propagation reset

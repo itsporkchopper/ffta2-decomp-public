@@ -13,6 +13,7 @@ extern void func_020bd0cc(u32);
 static inline BOOL t1(u32 a) { return (func_020b4e18(a, 8) & 1) != 0; }
 static inline BOOL t4(u32 a) { return (func_020b4e18(a, 8) & 4) != 0; }
 #pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 void func_020adfb0(u32 a, s32 b) {
     u16 m[5][4];
     P p;

@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 
 typedef struct { u16 h0; u16 pad[2]; u16 h6; } D;
 typedef struct { u8 pad[0x9c]; u8 f9c : 1; } Q;

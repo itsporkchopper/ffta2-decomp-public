@@ -10,19 +10,19 @@ extern Q *func_01ffa5b4(Q *q, R *rects, s32 n, Q *out);
 #pragma opt_strength_reduction off
 Q *func_01ffa5b4(Q *q, R *rects, s32 n, Q *o)
 {
-    s32 i; /*D*/
-    Q p2; /*D*/
-    s16 rx0; /*D*/
-    s32 an; /*D*/
-    s32 bn; /*D*/
-    s32 a2n; /*D*/
-    s16 ry0; /*D*/
-    Q p1; /*D*/
-    s16 rx1; /*D*/
-    s32 den; /*D*/
-    s32 b2n; /*D*/
-    s16 ry1; /*D*/
-    s32 t; /*D*/
+    s32 i;
+    Q p2;
+    s16 rx0;
+    s32 an;
+    s32 bn;
+    s32 a2n;
+    s16 ry0;
+    Q p1;
+    s16 rx1;
+    s32 den;
+    s32 b2n;
+    s16 ry1;
+    s32 t;
 
     i = 0;
     goto c1;

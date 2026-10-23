@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 typedef struct { u32 a; u32 b; u8 *q; } GG;
 extern GG data_ov004_0213e0c8;
 extern u8 data_021318ac[][8];
@@ -9,7 +10,7 @@ extern s32 func_020e8b6c(void);
 #pragma opt_strength_reduction off
 void func_ov004_02136ad8(void)
 {
-    s32 j; s32 i; s32 k; s32 z1; s32 z2; 
+    s32 j; s32 i; s32 z1; s32 z2; 
     i = 0; z1 = 0; z2 = 0;
     goto c1;
 b1:
@@ -24,19 +25,19 @@ c3:
     i++;
 c1:
     if (i < 6) goto b1;
-    k = 0;
+    i = 0;
     goto c2;
 b2:
-    EB(k, 0x124) = 1;
-    EB(k, 0x125) = 4;
-    EB(k, 0x127) = data_021318e4[k];
-    EB(k, 0x126) = z1;
-    EP(k, 0x114) = &data_021318ac[k][0];
-    EP(k, 0x118) = &data_021318ac[k][1];
-    EP(k, 0x11c) = &data_021318ac[k][2];
-    EP(k, 0x120) = &data_021318ac[k][3];
-    k++;
+    EB(i, 0x124) = 1;
+    EB(i, 0x125) = 4;
+    EB(i, 0x127) = data_021318e4[i];
+    EB(i, 0x126) = z1;
+    EP(i, 0x114) = &data_021318ac[i][0];
+    EP(i, 0x118) = &data_021318ac[i][1];
+    EP(i, 0x11c) = &data_021318ac[i][2];
+    EP(i, 0x120) = &data_021318ac[i][3];
+    i++;
 c2:
-    if (k < func_020e8b6c()) goto b2;
+    if (i < func_020e8b6c()) goto b2;
 }
 #pragma opt_strength_reduction reset

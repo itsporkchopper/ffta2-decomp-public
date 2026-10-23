@@ -51,7 +51,7 @@ s32 func_020fc46c(A *a)
     c = func_020cb288(a->f86);
     k = a->f91;
     if (k >= 2) return 0;
-    t = &(a->f8c != 0 ? data_0211b53c : data_0211b4c4)[a->f92].e[k];
+    if (a->f8c != 0) t = &data_0211b53c[a->f92].e[k]; else t = &data_0211b4c4[a->f92].e[k];
     switch (t->f1) {
     case 0:
         APP(w.a, t->f2, (u16)func_020b4e18(a->f80, 9))
