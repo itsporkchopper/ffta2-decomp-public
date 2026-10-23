@@ -1,0 +1,23 @@
+#include "types.h"
+
+extern void func_0204c8d8(void *a, u32 b, s32 c, s32 d);
+extern void func_0204c918(void *a, u32 b, s32 c, s32 d);
+
+typedef struct {
+    u8 pad0[0x10];
+    s16 x;
+    s16 y;
+    u8 pad1[0x274 - 0x14];
+    u8 a[0x400];
+    u8 b[0x18];
+    u8 f68c;
+} S;
+
+void func_02051614(S *s, s32 dx, s32 dy)
+{
+    s->x = s->x + dx;
+    s->y = s->y + dy;
+    func_0204c8d8(&s->a[0], s->f68c, dx, dy);
+    func_0204c8d8((u8 *)s + 0x474, s->f68c, dx, dy);
+    func_0204c918((u8 *)s + 0x674, 1, dx, dy);
+}

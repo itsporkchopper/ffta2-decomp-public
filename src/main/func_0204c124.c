@@ -1,0 +1,269 @@
+#include "types.h"
+
+typedef struct {
+    u8 b0;
+    u8 pad1;
+    u16 cnt : 10;
+    u16 mid : 5;
+    u16 flag : 1;
+} Ent;
+
+typedef struct {
+    u32 w0;
+    u8 b4;
+    u8 b5;
+    u8 f6 : 1;
+    u8 pad7;
+} E8;
+
+typedef struct N {
+    u8 pad0[8];
+    s16 f8;
+    s16 fa;
+    s16 fc;
+    u8 padE[2];
+    s32 f10;
+    s32 f14;
+    u8 pad18[4];
+    s32 f1c;
+    u8 f20_0 : 1;
+    u8 pad21[3];
+    Ent e[4];
+    u8 pad34[0x11c - 0x34];
+    u8 *f11c;
+    s32 f120;
+    u16 f124;
+    u8 f126;
+    u8 f127;
+    E8 e8[4];
+    u32 f148_0 : 3;
+    u32 f148_3 : 1;
+    u32 f148_4 : 1;
+    u32 f148_5 : 1;
+    u32 f148_6 : 1;
+    u8 pad14c[0x158 - 0x14c];
+} N;
+
+typedef struct {
+    s16 f0;
+    s16 f2;
+    s32 f4;
+    s32 f8;
+    u8 *fc;
+    u32 f10[0x3c];
+    u8 b108[0x40];
+    s32 pad148[2];
+    s32 f14c;
+    u8 b150;
+    u8 pad151;
+    u16 h152;
+    u32 f154;
+    u32 f158;
+    u8 b15c_0 : 1;
+    u8 b15c_1 : 1;
+    u8 b15c_2 : 1;
+    u8 b15c_3 : 1;
+    u8 b15c_4 : 1;
+} A;
+
+typedef struct {
+    s32 type;
+    u8 mode;
+    u8 pad[3];
+    void *f8;
+    s32 fc;
+    s32 pad10[2];
+} P;
+
+typedef struct {
+    N *head;
+    N *head2;
+    u8 c8;
+    u8 c9;
+    s16 sa;
+} L;
+
+extern L data_021299d0;
+
+extern N *func_02086094(s32 heap, s32 size);
+extern void func_02009594(void *p, s32 v, s32 n);
+extern s32 func_0204ab30(u8 *s);
+extern s32 func_0204a954(u32 c);
+extern u8 func_0204a9a0(u8 *p);
+extern s32 func_0204a984(u32 c);
+extern u8 *func_020fa2ac(s32 v, s32 z);
+extern s32 func_02085318(u8 *p, s32 z);
+extern E8 *func_0204baac(N *n);
+extern s32 func_0204ba74(u32 w);
+extern s32 func_0204aec4(u8 *a, u8 *b);
+extern void func_0208610c(u8 *p);
+extern s32 func_0204ab94(u8 *s);
+extern void func_0204abc8(u8 *d, u8 *s);
+extern s32 func_0204af24(u8 *dst, P *p);
+extern u8 func_02085414(u8 *h);
+extern void func_02085864(N *n, L *l);
+
+N *func_0204c124(A *a)
+{
+    u8 buf1[0x3e];
+    u8 buf2[0x3e];
+    P pp;
+    s32 h;
+    N *n;
+    u16 acc = 0;
+    u8 cnt = 0;
+    s8 sh = 0;
+    s32 k;
+    s32 len;
+    s32 t;
+    s32 r5;
+    s32 j;
+    s32 cap;
+    u8 *str;
+    E8 *q;
+
+    if (a->b15c_3 == 1) {
+        n = func_02086094(a->f158, 0x158);
+    } else {
+        n = func_02086094(3, 0x158);
+    }
+    func_02009594(n, 0, 0x158);
+    func_02009594((u8 *)n + 8, 0, 0x1c);
+    n->f14 = -1;
+    n->f148_3 = 1;
+    n->f20_0 = a->b15c_0;
+    n->fa = a->f0;
+    n->fc = a->f2;
+    n->f10 = a->f4;
+    n->f1c = a->f8;
+    n->f11c = (u8 *)a->fc;
+    n->f148_4 = a->b15c_1;
+    n->f148_5 = a->b15c_2;
+    n->f148_6 = a->b15c_4;
+    k = 0;
+    if (n->f148_5 == 0) {
+        len = func_0204ab30(a->fc);
+        goto lc;
+lb:
+        if (func_0204a954(a->fc[k]) != 0) {
+            r5 = func_0204a9a0(a->fc + k);
+            t = func_0204a984(a->fc[k]);
+            switch (t - 10) {
+            case 0:
+                str = func_020fa2ac(r5, 0);
+                cap = func_0204ab30(str);
+                if (str != 0) {
+                    j = 0;
+                    goto l10c;
+l10b:
+                    buf1[cnt] = str[j];
+                    if (cnt == 0) {
+                        n->e[cnt].b0 = sh;
+                        sh = 0;
+                    } else {
+                        n->e[cnt].b0 = (func_02085318(buf1 + cnt - 1, 0) & 0xff) + n->e[cnt - 1].b0;
+                    }
+                    j++;
+                    acc = acc + a->b108[k];
+                    n->e[cnt].cnt = acc;
+                    n->e[cnt].mid = (u16)a->f10[k];
+                    cnt = cnt + 1;
+                    n->e[cnt - 1].flag = 1;
+l10c:
+                    if (j < cap) goto l10b;
+                }
+                break;
+            case 1:
+                q = func_0204baac(n);
+                if (q != 0) {
+                    q->w0 = r5;
+                    if (cnt == 0) {
+                        q->b4 = sh;
+                        sh = 0;
+                    } else {
+                        q->b4 = sh + ((func_02085318(buf1 + cnt - 1, 0) & 0xff) + n->e[cnt - 1].b0);
+                    }
+                    q->b5 = 0;
+                    sh = sh + func_0204ba74(q->w0);
+                }
+                break;
+            case 2:
+                sh = sh - r5;
+                break;
+            case 3:
+                sh = sh + r5;
+                break;
+            case 5:
+                if (r5 == 0) sh = sh + 6;
+                break;
+            default:
+                break;
+            }
+            k++;
+        } else {
+            buf1[cnt] = a->fc[k];
+            if (cnt == 0) {
+                n->e[cnt].b0 = sh;
+            } else {
+                n->e[cnt].b0 = sh + ((func_02085318(buf1 + cnt - 1, 0) & 0xff) + n->e[cnt - 1].b0);
+            }
+            acc = acc + a->b108[k];
+            n->e[cnt].cnt = acc;
+            n->e[cnt].mid = (u16)a->f10[k];
+            cnt = cnt + 1;
+            sh = 0;
+            n->e[cnt - 1].flag = 1;
+        }
+        k++;
+lc:
+        if (k < len) goto lb;
+        buf1[cnt] = 0;
+        if (func_0204aec4(buf1, n->f11c) == 0) {
+            if (n->f148_4 != 0) {
+                func_0208610c(n->f11c);
+            }
+            n->f11c = (u8 *)func_02086094(3, func_0204ab94(buf1));
+            n->f148_4 = 1;
+            func_0204abc8(n->f11c, buf1);
+        }
+    } else {
+        func_02009594(&pp, 0, 0x18);
+        pp.type = 2;
+        h = (s32)n->f11c;
+        pp.f8 = &h;
+        func_0204af24(buf2, &pp);
+        len = func_0204ab30(buf2);
+        n->f11c = (u8 *)func_02086094(3, len + 1);
+        n->f148_4 = 1;
+        func_0204abc8(n->f11c, buf2);
+        goto ld;
+le:
+        n->e[k].flag = 1;
+        if (k == 0) {
+            n->e[0].b0 = 0;
+        } else {
+            n->e[k].b0 = func_02085318(n->f11c + k - 1, 0) + n->e[k - 1].b0;
+        }
+        k++;
+ld:
+        if (k < len) goto le;
+    }
+    n->f8 = data_021299d0.sa;
+    n->f120 = a->f14c;
+    n->f126 = a->b150;
+    n->f124 = a->h152;
+    n->f127 = func_02085414(n->f11c);
+    n->f148_0 = a->f154 & 7;
+    switch (n->f148_0) {
+    case 1:
+        n->fa = n->fa - (n->f127 >> 1);
+        break;
+    case 2:
+        n->fa = n->fa - n->f127;
+        break;
+    }
+    func_02085864(n, &data_021299d0);
+    data_021299d0.c8++;
+    data_021299d0.sa++;
+    return n;
+}

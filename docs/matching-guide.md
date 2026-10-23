@@ -556,3 +556,5 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - For struct fills, a random shuffle of store order scored with a
   difflib-aligned diff (not a `!` count) found the exact order.
 - zsh does not word-split `$p`; generate variant files with python.
+- Byte-pair stores `add r0,out,k lsl 1; strb [out,k lsl 1]; strb [r0,#1]`:
+  index as `((u8 (*)[2])out)[k][0]` / `[1]`, not `out[k*2+1]`.

@@ -1,0 +1,42 @@
+#include "types.h"
+
+extern void func_0204c8cc(void *p);
+extern void func_0204c884(s32 v);
+
+typedef struct {
+    u8 pad0[0x274];
+    void *a[0x80];
+    void *b[0x80];
+    u8 pad1[0x674 - 0x674];
+    s16 f674;
+    u8 pad2[0x16];
+    u8 f68c;
+} S;
+
+#pragma opt_lifetimes off
+void func_02051ca0(S *a)
+{
+    s32 i = 0;
+    S *s = a;
+    s32 z = i;
+    goto c1;
+b1:
+    if (s->a[i] == 0) goto e1;
+    func_0204c8cc(s->a[i]);
+    s->a[i] = (void *)z;
+    i++;
+c1:
+    if (i < s->f68c) goto b1;
+e1:
+    i = 0;
+    z = i;
+    goto c2;
+b2:
+    func_0204c8cc(s->b[i]);
+    s->b[i] = (void *)z;
+    i++;
+c2:
+    if (i < s->f68c) goto b2;
+    func_0204c884(s->f674);
+    s->f674 = -1;
+}

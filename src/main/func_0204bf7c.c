@@ -57,23 +57,26 @@ extern u32 data_04000440;
 extern void func_0204b48c(N *n, s32 v);
 extern void func_0204b7cc(S *s);
 
+#pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 void func_0204bf7c(void)
 {
-    N *n;
     S s;
+    E *e;
+    E *ep;
     s32 i;
     s32 v;
-    E *e;
+    N *n;
+    s32 z;
+    z = 0;
     *(vu32 *)0x04000440 = 1;
     n = data_021299d0;
-    i = 0;
     goto c1;
 b1:
     v = 1;
     if (n->q != 0) {
         if (n->q->b1 == 0 || n->q->b3 != 0) {
-            v = i;
+            v = z;
         }
     }
     func_0204b48c(n, v);
@@ -88,14 +91,15 @@ b2:
             s.f10 = n->f126;
             s.fc = n->f10;
             s.f12 = n->f124;
-            e = n->e;
             i = 0;
+            e = n->e;
             goto c3;
 b3:
-            if (e[i].f6 != 0) {
-                s.f0 = e[i].w0;
-                s.f4 = n->fa + e[i].a4;
-                s.f8 = n->fc + e[i].a5;
+            ep = &e[i];
+            if (ep->f6 != 0) {
+                s.f0 = ep->w0;
+                s.f4 = n->fa + ep->a4;
+                s.f8 = n->fc + ep->a5;
                 func_0204b7cc(&s);
             }
             i++;
