@@ -1,0 +1,21 @@
+#include "types.h"
+typedef struct N { struct N *next; u8 pad[0xc]; u32 f10, f14; u8 f18, f19, f1a, f1b; } N;
+typedef struct { u8 pad[0xa8]; N *list; } S;
+typedef struct { u8 pad[8]; u8 f8, f9; } T;
+extern T *func_020b4e18(u32, u32);
+void func_0208317c(S *s)
+{
+    N *n = s->list;
+    T *t;
+    goto cond;
+body:
+    t = func_020b4e18(n->f14, 1);
+    t->f8 = n->f18;
+    t->f9 = n->f19;
+    t = func_020b4e18(n->f10, 1);
+    t->f8 = n->f1a;
+    t->f9 = n->f1b;
+    n = n->next;
+cond:
+    if (n != 0) goto body;
+}

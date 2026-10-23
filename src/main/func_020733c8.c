@@ -166,7 +166,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, s32 p6, s32 p7, s32 p8
         if (func_020e0274(s78) != 0) func_020ca730(h3c, s78, 0x10);
         func_020ca9bc(h3c);
     } else {
-        switch (wp->f0) {
+        switch ((s32)wp->f0) {
         case 0x198: case 0x199: case 0x19a: case 0x19b: case 0x1c5:
             if (func_020e0274(s78) != 0) {
                 s78[2] >>= 1;
@@ -228,7 +228,7 @@ L3c50:
             } else {
                 func_020a2ae8(4);
                 func_02072a50(arr138, cnt44, 0);
-                hd->p->f(1);
+                ((Hd *)(g + 0xc000))->p->f(1);
                 func_020727a0(p11, wp->f0, irq);
                 if (irq != 0 && p8 != 0) {
                     func_020a06a0(&s5c, &s5a, &s58);

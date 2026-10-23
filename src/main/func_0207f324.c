@@ -11,8 +11,8 @@ typedef struct { u8 pad[2]; u16 h2; } R68;
 typedef struct { u32 f0; u16 h4; u16 h6; u32 f8; u32 fc; } A;
 typedef struct { u8 pad[8]; u32 f8; } Tk;
 typedef struct {
-    u32 f0, f4, f8, f10, f14;
-    u8 pad[0x1b - 0x14 - 4];
+    u32 f0, f4, f8, fc, f10, f14;
+    u8 pad[3];
     u8 p1b_0 : 1; u8 p1b_1 : 1; u8 p1b_2 : 1; u8 p1b_3 : 1; u8 p1b_4 : 1; u8 p1b_5 : 1; u8 p1b_6 : 1; u8 p1b_7 : 1;
 } Nd;
 typedef struct {
@@ -136,30 +136,31 @@ extern struct { u8 b0, b1; u8 b2 : 1; } data_02128340;
 #define sp5c (l.s5c)
 #define sp60 (l.s60)
 #define sp64 (l.s64)
+static inline s32 ltff(A *a) { return ((volatile A *)a)->h4 < 0xff; }
 #define YIELD(n) (ctx->vt->fc(n))
 #define OTHER ((u8 *)ctx + 0x1b8 + 0x9c00)
-#define WAITLOOP(x) while (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, (x)) == 0) YIELD(1)
+#define WAITLOOP(x, LB, LC) goto LC; LB: YIELD(1); LC: if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, (x)) == 0) goto LB
 
 #define UNPACK(yy) \
     fA = (u8)(yy).f11a.b7; fB = (u8)(yy).f11a.b0; fC = (u8)(yy).f11a.b1; fD = (u8)(yy).f11a.b2; \
     fE = (u8)(yy).f11a.b3; fF = (u8)(yy).f11a.b4; fG = (u8)(yy).f11a.b5; fH = (u8)(yy).f11a.b6; \
     fI = (u8)(yy).f11a.b9; fJ = (u8)(yy).f11a.b10; fK = (u8)(yy).f11a.b11; fL = (u8)(yy).f11a.b8
 
-#define BLOCKX \
-    if (w->f38 != 0 && l.q.a->h4 < 0xff) { \
+#define BLOCKX(N) \
+    if (w->f38 != 0 && ltff(a)) { \
         if (w->b35 == 1) { \
             func_0205e754(r5, a->h4, 1, 1); \
             func_0205e754(r5, a->h4, 2, 0); \
         } \
         if (w->b35 != 7 && w->b35 != 8) { \
             if (w->v12 == 0 || w->v12 > 4) { \
-                WAITLOOP(w->f38); \
+                WAITLOOP(w->f38, wa##N, wb##N); \
                 fl = 0; \
                 if (l.q.f28.b1 && l.q.h20 != 0) fl = 0x40; \
                 fl |= 2; \
                 func_0206e6ac(w->f38, a->h4, w->b34, (u8)fl, 0); \
                 if (w->v12 == 0 && l.q.f28.b1 && func_02048b88(l.q.h20) != 0 && rec68->h2 != 0xfffb) func_020a2b0c(0x4c); \
-                WAITLOOP(w->f38); \
+                WAITLOOP(w->f38, wc##N, wd##N); \
                 func_02059264(r5, 0); \
             } \
             l.y.b12 |= 0x40; \
@@ -220,7 +221,6 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         func_020d3a2c(1);
     }
     if (a->f8 != 0) {
-        u8 *p = (u8 *)a->f8;
         Tk *tk;
         l.y.f11c = (u32)&a->fc;
         l.y.f114 = a->f0;
@@ -229,7 +229,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         l.y.w2 = w;
         l.y.f21c = (u32)a;
         l.y.f0 = (u32)w;
-        *(void **)(p + 0x21c) = (void *)func_0207ec14;
+        *(void **)((u8 *)a->f8 + 0x21c) = (void *)func_0207ec14;
         tk = func_0201db30(5, func_0207f1e0, 0x1400, 0xa9);
         tk->f8 = (u32)&l.y;
         l.y.f4 = (u32)tk;
@@ -283,7 +283,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         func_0207db8c(&l.q, l.buf124[0], sp1c, sp1c);
         r11 = func_0207b998(w);
         if (r11 != 0 && r11->f14 != 0) {
-            WAITLOOP(r11->f10);
+            WAITLOOP(r11->f10, wl1, wl2);
         }
     }
     if (w->f38 == 0) r5 = 0;
@@ -291,7 +291,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     switch (a->h4 < 0xff) {
     default:
         if (r4->b6 == 0xfe && r4->b7 != 0) break;
-        BLOCKX
+        BLOCKX(1)
         break;
     case 0:
         break;
@@ -300,7 +300,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         if (fC == 0 && r4->b6 == 0xfe && r4->b7 != 0) {
             fC = 1;
             YIELD(1);
-            BLOCKX
+            BLOCKX(2)
         }
     } else {
         fB = 1;
@@ -310,7 +310,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         if (fC == 0 && r4->b6 == 0xfe && r4->b7 != 0) {
             fC = 1;
             YIELD(1);
-            BLOCKX
+            BLOCKX(3)
         }
         if (fC == 0 && r4->b6 == 0xff && r4->b7 != 0) {
             fC = 1;
@@ -375,7 +375,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         if (fC == 0 && r4->b6 == 0xfe && r4->b7 != 0) {
             fC = 1;
             YIELD(1);
-            BLOCKX
+            BLOCKX(4)
         }
         if (fC == 0 && r4->b6 == 0xff && r4->b7 != 0) {
             if (r5) func_02059264(r5, 1);

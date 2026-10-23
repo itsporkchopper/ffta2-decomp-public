@@ -658,3 +658,9 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   lsl/asr pair; do not cast again.
 - A two-case `switch (a) { case 0: ...; case 4: ...; }` avoids the
   if-conversion (ldrcc/strcc) that an if/else on the same test produces.
+- Two spellings of the same address (`p = (E *)((u8 *)e + off)` and
+  `*(s32 *)((u8 *)e + 8 + off)`) keep mwcc from CSEing them. Every loop
+  entered with `b cond` needs the goto form, including inner search loops.
+- A redundant `if (m == 0) return -1;` after an inner loop keeps a variable
+  live and fixed a register-sharing mismatch. A thunk `mov r2,#K; bx` is a
+  tail call with a constant trailing arg.

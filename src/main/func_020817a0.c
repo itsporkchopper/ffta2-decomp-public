@@ -1,0 +1,123 @@
+#include "types.h"
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
+typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
+typedef struct { u8 pad0[0x9db8]; u8 f9db8[8]; u8 pad[0xc000 + 0x90c - 0x9dc0]; T *f90c; } S;
+typedef struct { u8 pad[0x10]; void *f10; u32 pad3; u16 f18; u8 pad2; u8 lo : 7; u8 hi : 1; u16 f1c; } N;
+typedef struct { u8 pad[0xf4]; u8 f4; } Q;
+extern void func_021031b8(void *);
+extern s32 func_02024904(void);
+extern void func_020496cc(s32, void *);
+extern void func_02024918(s32);
+extern N *func_0207b998(void *);
+extern N *func_0207b9a0(void *, N *);
+extern s32 func_020b4e18(void *, s32);
+extern s32 func_020672ec(void);
+extern Q *func_0205d828(s32, void *);
+extern s32 func_02059654(void);
+extern void func_0206dfac(void *, void *);
+extern void func_0206ddd4(s32, s32, s32);
+extern s32 func_0206dd80(void);
+extern void func_0208158c(void *, s32, s32, void *);
+extern s32 func_0206d828(void *);
+extern s32 func_0206d7fc(void *);
+extern void func_0206e4c4(void *, s32, s32);
+extern s32 func_020643cc(s32, void *);
+extern s32 func_02103248(void *);
+extern void func_0206e018(void *, void *, void *);
+extern s32 func_0210364c(void *, s32, s32);
+extern void func_020249c8(s32);
+extern s32 func_02103368(void *);
+extern void func_02103204(void *);
+static inline BOOL hasf(void *p) { return (func_020b4e18(p, 8) & 0x400) != 0; }
+void func_020817a0(S *s, void *list, void *unused, s32 flag)
+{
+    struct { u8 b0; u8 b1; s16 x; s16 y; s16 pad; u8 obj[0xf0]; } w;
+    s32 k;
+    N *n;
+    s32 sel;
+    u32 f;
+    func_021031b8(w.obj);
+    k = func_02024904();
+    func_020496cc(k, s->f90c);
+    func_02024918(k);
+    n = func_0207b998(list);
+    goto next;
+top:
+    sel = 0;
+    func_020b4e18(n->f10, 2);
+    {
+        Q *q = func_0205d828(func_020672ec() + 0x9db8, n->f10);
+        if (q != 0) {
+            if (func_02059654() == 0) sel = 1;
+        }
+    }
+    if (flag == 0) {
+        if (n->hi == 0 && hasf(n->f10)) goto adv;
+    } else {
+        if (n->hi != 0) goto adv;
+        if (!hasf(n->f10)) goto adv;
+    }
+    if ((n->f18 & 0x7f) != 2 && sel == 0) {
+        func_0206dfac(n->f10, &w.x);
+        func_0206ddd4(w.x - 0x80, w.y - 0x78, 0x10);
+        goto c1;
+b1:
+        s->f90c->f0c(1);
+c1:
+        if (func_0206dd80() != 0) goto b1;
+    }
+    f = n->f18;
+    switch (f & 0x7f) {
+    case 0:
+        func_0208158c(n->f10, k, f | (sel != 0 ? 0x80 : 0), s->f90c);
+        break;
+    case 1:
+        func_0208158c(n->f10, k, f | (sel != 0 ? 0x80 : 0), s->f90c);
+        break;
+    case 2: {
+        Q *q = func_0205d828((s32)s->f9db8, n->f10);
+        if (q != 0) {
+            q->f4 |= 1;
+            if (func_0206d828(n->f10) != 0 && func_0206d7fc(n->f10) != 0) {
+                func_0206e4c4(n->f10, 0x10, 1);
+                goto c2;
+b2:
+                s->f90c->f0c(1);
+c2:
+                if (func_020643cc(func_020672ec() + 0x9db8, n->f10) == 0) goto b2;
+            }
+        }
+        break;
+    }
+    }
+    if (n->f1c == 0) goto adv;
+    goto c3;
+b3:
+    s->f90c->f0c(1);
+c3:
+    if (func_02103248(w.obj) == 0) goto b3;
+    func_0206e018(n->f10, &w.b1, &w.b0);
+    goto c4;
+b4:
+    s->f90c->f0c(1);
+c4:
+    if (func_0210364c(w.obj, w.b1, w.b0) == 0) goto b4;
+adv:
+    n = func_0207b9a0(list, n);
+next:
+    if (n != 0) goto top;
+    func_020249c8(k);
+    goto c5;
+b5:
+    s->f90c->f0c(1);
+c5:
+    if (func_02103248(w.obj) == 0) goto b5;
+    goto c6;
+b6:
+    s->f90c->f0c(1);
+c6:
+    if (func_02103368(w.obj) != 0) goto b6;
+    func_02103204(w.obj);
+    return;
+}
