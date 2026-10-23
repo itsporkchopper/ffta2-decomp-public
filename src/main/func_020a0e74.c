@@ -1,4 +1,5 @@
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 #include "types.h"
 typedef struct { u32 a, b, c, d, e; } E;
 typedef struct { u32 a, b; u8 *c; } N;
@@ -74,17 +75,15 @@ c0:
         func_02085864(r, (u8 *)data_0212f048[1] + 8);
         {
             A z, a;
-            u32 *zp, *ap;
             a = *(const A *)data_0211a934;
-            zp = z.v; ap = a.v;
-            zp[0] = 0; zp[1] = 0; zp[2] = 0; zp[3] = 0;
+            z.v[0] = 0; z.v[1] = 0; z.v[2] = 0; z.v[3] = 0;
             i = 0;
             goto c1;
 b1:
             func_02009594(&data_0212f0dc[i], 0, 0x14);
             func_020a20fc(i);
-            data_0212f0dc[i].a = zp[i];
-            data_0212f0e0[i].a = ap[i];
+            data_0212f0dc[i].a = z.v[i];
+            data_0212f0e0[i].a = a.v[i];
             r = func_020861a0(data_0212f054, 3, 0x14);
             r->f8 = data_0212f0dc[i].a;
             r->fc = data_0212f0e0[i].a;
@@ -133,17 +132,15 @@ c2:
         if (i <= 14) goto b2;
         {
             A z, a;
-            u32 *zp, *ap;
             a = *(const A *)data_0211a944;
-            zp = z.v; ap = a.v;
-            zp[0] = 0; zp[1] = 0; zp[2] = 0; zp[3] = 0;
+            z.v[0] = 0; z.v[1] = 0; z.v[2] = 0; z.v[3] = 0;
             i = 0;
             goto c3;
 b3:
             func_02009594(&data_0212f0dc[i], 0, 0x14);
             func_020a20fc(i);
-            data_0212f0dc[i].a = zp[i];
-            data_0212f0e0[i].a = ap[i];
+            data_0212f0dc[i].a = z.v[i];
+            data_0212f0e0[i].a = a.v[i];
             r = func_020861a0(data_0212f054, 3, 0x14);
             r->f8 = data_0212f0dc[i].a;
             r->fc = data_0212f0e0[i].a;
@@ -171,17 +168,15 @@ c3:
     case 9:
         {
             A z, a;
-            u32 *zp, *ap;
             a = *(const A *)data_0211a954;
-            zp = z.v; ap = a.v;
-            zp[0] = 0; zp[1] = 0; zp[2] = 0; zp[3] = 0;
+            z.v[0] = 0; z.v[1] = 0; z.v[2] = 0; z.v[3] = 0;
             i = 0;
             goto c4;
 b4:
             func_02009594(&data_0212f0dc[i], 0, 0x14);
             func_020a20fc(i);
-            data_0212f0dc[i].a = zp[i];
-            data_0212f0e0[i].a = ap[i];
+            data_0212f0dc[i].a = z.v[i];
+            data_0212f0e0[i].a = a.v[i];
             r = func_020861a0(data_0212f054, 3, 0x14);
             r->f8 = data_0212f0dc[i].a;
             r->fc = data_0212f0e0[i].a;

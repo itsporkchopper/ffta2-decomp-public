@@ -1,0 +1,50 @@
+#include "types.h"
+typedef struct { u8 used; u8 p1[3]; void *key; u32 f8; u32 fc; } E16;
+extern E16 *data_0213050c;
+typedef struct { u8 pad[0x14]; s32 f14; } H;
+extern H data_02130174;
+extern void func_020835a4(s32 a, u32 b, void *c, u32 d);
+void func_020a5cd0(void *key)
+{
+    E16 *ent = 0;
+    u8 *b;
+    u8 *c;
+    E16 *t;
+    u8 *base;
+    s32 i;
+    if (key == 0) return;
+    t = data_0213050c;
+    i = 0;
+    goto c1;
+b1:
+    if (t[i].used == 0) {
+        E16 *e = &t[i];
+        e->used = 1;
+        ent = e;
+        e->key = key;
+        goto d1;
+    }
+    i++;
+c1:
+    if (i < 9) goto b1;
+d1:
+    base = (u8 *)data_0213050c + 0x90;
+    i = 0;
+    goto c2;
+b2:
+    {
+        u8 *p = base + i * 0x2f4;
+        if (*(void **)(p + 0x2e0) == key) {
+            b = p;
+            c = p + 0x2a0;
+            goto d2;
+        }
+    }
+    i++;
+c2:
+    if (i < 0x18) goto b2;
+d2:
+    if (data_02130174.f14 == 10 || ent == 0) return;
+    func_020835a4(0x23, ent->f8, b, 0x280);
+    func_020835a4(0x1e, ent->fc, c, 0x20);
+}

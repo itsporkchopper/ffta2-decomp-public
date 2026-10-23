@@ -1,0 +1,20 @@
+#include "types.h"
+extern u8 *data_0213050c;
+typedef struct { u8 pad[0x14]; s32 f14; } H;
+extern H data_02130174;
+typedef struct { u32 f0; void *k; u32 f8; u32 fc; } S;
+extern u32 func_020a5bb4(void *k);
+extern void func_020835a4(s32 a, u32 b, void *c, u32 d);
+extern s32 func_020836e8(void *a, u32 b);
+
+s32 func_020a5c70(S *s)
+{
+    u32 off = func_020a5bb4(s->k) * 0x2f4;
+    u8 *g = data_0213050c;
+    u8 *p;
+    p = g + 0x330;
+    if (func_020836e8(g + 0x90 + off, s->f8) == 0) {
+        if (func_020836e8(p + off, s->fc) == 0) return 1;
+    }
+    return 0;
+}

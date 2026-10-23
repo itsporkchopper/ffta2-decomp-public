@@ -750,3 +750,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `if (a < 0 || b < 0) {A} else {B}` gives `cmp; cmpge; bge B`.
 - One variable for a value that is 0 on one path and a call result on
   another: `v = 0; if (c) { v = f(); ... } g((u16)(v | 0xf000));`.
+- `u32 r = 0; switch (...) { case K: r = ...; break; } return r;` hoists
+  `mov r0,#0` above the jump table. NDS BGxCNT/DISPCNT setup matches as
+  separate `*(vu32 *)R = (*(vu32 *)R & mask) | v;` statements.

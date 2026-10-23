@@ -1,0 +1,58 @@
+#include "types.h"
+extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; u8 pad3[0x3c]; s32 f54; } data_02130174;
+extern struct { u8 pad[0x50]; s32 f50; } data_0211d2ac;
+extern struct { u8 pad[0x6c0]; u8 f6c0; u8 pad2[0x15]; u8 f6d6; u8 pad3[0x95]; u8 f76c; } data_02130510;
+extern s32 data_02130c04[];
+extern s32 func_020adb74(void);
+extern void func_020a6bd4(void);
+extern s32 func_02061414(s32, s32);
+extern s32 func_020ad014(s32, s32);
+s32 func_020acea4(s32 a) {
+    s32 i;
+    s32 d;
+    if (data_02130174.fc == 0 || data_02130174.f14 == 0 || data_02130174.f14 == 6) {
+        return 0;
+    }
+    if (data_0211d2ac.f50 != 0) {
+        if (a == func_020adb74()) {
+            return 0;
+        }
+    }
+    data_02130174.f54 = a;
+    func_020a6bd4();
+    if (data_02130510.f6d6 == 0) {
+        i = func_02061414(a, 0) + 1;
+        if (i > 0x14 || i == 0) {
+            i = 1;
+        }
+    } else {
+        u8 n;
+        i = 0;
+        n = data_02130510.f76c;
+        goto cond;
+    body:
+        if (a == data_02130c04[i]) goto out;
+        i++;
+    cond:
+        if (i < n) goto body;
+    out:
+        if (i >= n) {
+            return 0;
+        }
+        i++;
+    }
+    d = (s8)(i - data_02130510.f6c0);
+    if (d == 0) {
+        return 1;
+    }
+    if (d > 0) {
+        if (func_020ad014(6, d & 0xff) != 0) {
+            return 1;
+        }
+    } else {
+        if (func_020ad014(5, -d & 0xff) != 0) {
+            return 1;
+        }
+    }
+    return 0;
+}

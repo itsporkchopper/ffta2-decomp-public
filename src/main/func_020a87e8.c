@@ -1,0 +1,44 @@
+#include "types.h"
+typedef struct { u8 pad[0x280]; u8 f280[0x20]; u8 f2a0[0x40]; u32 f2e0; u32 h; u32 f2e8; u32 g; u8 b2f0; u8 b2f1; u8 fl : 1; u8 pad2 : 7; u8 b2f3; } A;
+typedef struct { u8 pad[0x90]; A a[0x18]; } G;
+extern G *data_0213050c;
+extern s32 func_020a5778(void *, void *, s32, u32);
+extern u32 func_020a5b6c(u32);
+extern void func_02009650(void *, void *, s32);
+extern void func_020a57e0(void *, void *, s32, s32);
+extern void func_020a5c04(u32);
+#pragma opt_strength_reduction off
+s32 func_020a87e8(void)
+{
+    s32 i;
+    s32 res;
+    A *a;
+    u32 r;
+    res = 0;
+    if (data_0213050c == 0) return res;
+    i = 0;
+    goto cond;
+body:
+    a = &data_0213050c->a[i];
+    if (a->h != 0) {
+        if (func_020a5778(&a->h, a->f280, 0, a->g) != 0) {
+            r = func_020a5b6c(a->f2e0);
+            func_02009650(a->f280, a->f2a0, 0x20);
+            a->b2f0 = 0;
+            if (a->fl == 1) {
+                func_020a57e0(a, &a->g, 3, 1);
+            } else {
+                func_020a57e0(a, &a->g, 0, 1);
+            }
+            if (r != 0) {
+                func_020a5c04(r);
+            }
+        } else {
+            res = 1;
+        }
+    }
+    i++;
+cond:
+    if (i < 0x18) goto body;
+    return res == 0;
+}

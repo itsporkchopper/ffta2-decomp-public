@@ -1,0 +1,34 @@
+#include "types.h"
+typedef struct { u8 pad[0x2e0]; s32 f2e0; s32 f2e4; s32 f2e8; s32 f2ec; u8 pad2[0x2f4 - 0x2f0]; } E;
+extern struct { u8 pad[0xc]; s32 fc; } data_02130174;
+extern u8 *data_0213050c;
+extern s32 func_020a5524(s32, void *, void *, s32);
+#pragma opt_strength_reduction off
+s32 func_020ac130(s32 a) {
+    u32 i;
+    E *e;
+    E *p;
+    if (data_02130174.fc == 0) {
+        return 0;
+    }
+    i = 0;
+    e = (E *)(data_0213050c + 0x90);
+    goto cond;
+body:
+    p = &e[i];
+    if (p->f2e0 == 0) {
+        p->f2e0 = a;
+        p->f2ec = func_020a5524(a, &p->f2e4, &p->f2e8, 0);
+        p->f2e0 = a;
+        goto done;
+    }
+    i++;
+cond:
+    if (i < 0x18) goto body;
+done:
+    if (i == 0x18) {
+        return 0;
+    }
+    return 1;
+}
+#pragma opt_strength_reduction reset

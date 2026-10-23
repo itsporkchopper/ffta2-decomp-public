@@ -1,0 +1,107 @@
+#include "types.h"
+typedef struct { u16 a, b, c, d; } E;
+typedef struct {
+    u16 w, h, d4;
+    u8 fmt, cnt;
+    E *f8;
+    u16 fc, fe;
+    u8 f10, f11;
+    u16 f12;
+    u8 pad[0x20];
+    E *f34;
+    u8 pad2[4];
+    u8 f3c[4];
+    u32 f40;
+} O;
+extern void func_0201f188(void *);
+extern E *func_0201f134(u32, u32, u32, u32);
+extern u32 func_020a2f38(O *);
+extern u32 func_020a2f90(O *);
+extern u32 func_020a30d8(O *);
+extern u32 func_020a31e8(O *);
+extern s32 func_020a31b0(O *);
+extern void func_020a2e68(O *, u32);
+extern void func_020a2dc0(O *, u32, s32);
+extern void func_020a2f04(void *, u32);
+extern void func_020a2eb4(void *, u32, u32);
+void func_020a3250(O *o, E *src, u32 k) {
+    s32 i;
+    s32 n;
+    s32 sz;
+    if (o == 0 || src == 0) {
+        return;
+    }
+    o->fc |= 2;
+    o->fe = k;
+    if (o->f8 != 0) {
+        func_0201f188(o->f8);
+        o->f8 = 0;
+    }
+    if (o->fc & 0x10) {
+        o->fmt = func_020a2f38(o);
+        o->f8 = 0;
+        o->f34 = src;
+        o->f40 = 0;
+    } else if (o->fc & 0x40) {
+        o->f34 = src;
+        n = o->cnt << 3;
+        o->f8 = func_0201f134(3, n >= 0 ? n : -n, 2, n < 0 ? 0 : 1);
+        i = 0;
+        goto c1;
+    b1:
+        o->f8[i].a = 0;
+        o->f8[i].b = i << 4;
+        o->f8[i].c = 0x10;
+        o->f8[i].d = 0x10;
+        i++;
+    c1:
+        if (i < o->cnt) goto b1;
+    } else if (o->fc & 0x200) {
+        o->f34 = src;
+        n = o->cnt << 3;
+        o->f8 = func_0201f134(3, n >= 0 ? n : -n, 2, n < 0 ? 0 : 1);
+        i = 0;
+        goto c2;
+    b2:
+        o->f8[i].a = 0;
+        o->f8[i].b = i << 4;
+        o->f8[i].c = 0x40;
+        o->f8[i].d = 0x10;
+        i++;
+    c2:
+        if (i < o->cnt) goto b2;
+    } else {
+        o->w = src->a;
+        o->h = src->b;
+        o->d4 = src->c;
+        *(u16 *)&o->fmt = src->d;
+        o->fmt = func_020a2f38(o);
+        if (o->fc & 0x20) {
+            o->cnt <<= 1;
+        }
+        n = o->cnt << 3;
+        o->f8 = func_0201f134(3, n >= 0 ? n : -n, 2, n < 0 ? 0 : 1);
+        {
+            E *s = src + 1;
+            E *d = o->f8;
+            i = 0;
+            goto c3;
+        b3:
+            *d++ = *s++;
+            i++;
+        c3:
+            if (i < o->cnt) goto b3;
+        }
+        o->f34 = src + 1 + o->cnt;
+        o->f40 = (u32)o->f34 + func_020a31b0(o);
+    }
+    o->f10 = func_020a2f90(o);
+    o->f11 = func_020a30d8(o);
+    o->f12 = func_020a31e8(o);
+    sz = func_020a31b0(o);
+    func_020a2e68(o, k);
+    func_020a2dc0(o, k, sz);
+    sz = o ? o->w : 0;
+    func_020a2f04(o->f3c, k);
+    func_020a2eb4(o->f3c, k, sz);
+}

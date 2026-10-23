@@ -1,0 +1,61 @@
+#include "types.h"
+extern s32 func_0201f53c(void);
+extern s32 func_0201f568(void);
+extern s32 func_02087e78(s32);
+extern void func_020880d8(s32, s32);
+extern s32 func_02086dfc(s32);
+extern void func_020af508(void *);
+extern void func_020af5f4(void *);
+extern void func_020af750(void *);
+extern void func_020a9190(void);
+extern void func_021144c8(s32);
+extern void func_02102a44(s32, s32);
+extern u32 func_02102a10(void);
+extern void func_02007b7c(u32, u32);
+extern void func_020054d8(u32, u32, u32);
+extern s32 func_020a978c(void);
+extern void func_020a6f78(void);
+extern void func_020a6ba0(void);
+extern struct { u32 pad0; s32 f4; u32 pad[3]; s32 f14; u32 pad2[4]; s32 f28; } data_02130174;
+extern struct { u32 pad[18]; s32 f48; } data_0211d2ac;
+extern char data_0211d2b4[];
+extern char data_0211d2b8[];
+extern struct { u8 pad[0x1b0]; u32 f1b0; } data_02130510;
+
+s32 func_020ab6e8(void)
+{
+    s32 v;
+    if (func_0201f53c() == 2) {
+        if (func_0201f568() != 0) {
+            if (data_02130174.f28 == 0) {
+                return 1;
+            }
+        }
+    }
+    if (data_0211d2ac.f48 != 0) {
+        if (func_02087e78(2) <= 0) {
+            func_020880d8(2, 0x1e);
+        }
+        data_0211d2ac.f48 = 0;
+    }
+    if (func_02086dfc(2) == 0) return 0;
+    func_020af508(data_0211d2b4);
+    func_020af5f4(data_0211d2b4 - 8);
+    func_020af750(data_0211d2b8);
+    func_020a9190();
+    v = data_02130174.f4;
+    if (v != 0) {
+        func_021144c8(4);
+        data_02130174.f4 = 0;
+    }
+    func_02102a44(0, -1);
+    func_02007b7c(func_02102a10(), 0x400);
+    func_020054d8(func_02102a10(), 0, 0x400);
+    if (func_020a978c() == 0) return 0;
+    func_020a6f78();
+    func_020a6ba0();
+    data_02130174.f14 = 0;
+    data_02130510.f1b0 = 0;
+    data_0211d2ac.f48 = 1;
+    return 1;
+}

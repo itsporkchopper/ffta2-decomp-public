@@ -1,0 +1,20 @@
+#include "types.h"
+extern struct { u8 pad[0x4c]; s32 f4c; } data_0211d2ac;
+extern s32 func_020ab6e8(void);
+extern void func_0210137c(void);
+extern s32 func_02104b90(void);
+s32 func_020ab820(void) {
+    if (data_0211d2ac.f4c != 0) {
+        if (func_020ab6e8() == 0) {
+            return 0;
+        }
+        func_0210137c();
+        data_0211d2ac.f4c = 0;
+        return 0;
+    }
+    if (func_02104b90() == 0) {
+        return 0;
+    }
+    data_0211d2ac.f4c = 1;
+    return 1;
+}

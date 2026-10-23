@@ -1,0 +1,26 @@
+#include "types.h"
+typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; } E16;
+typedef struct { E16 e[9]; u8 pad[0x4770 - 0x90]; u8 f4770; } G;
+extern G *data_0213050c;
+extern struct { u32 pad[5]; u32 f14; u32 f18; u32 f1c; } data_02130da0;
+extern struct { u32 pad[4]; u32 f10; u32 f14; u32 f18; } data_02130dec;
+extern void func_020a8564(void);
+extern void *func_021143f0(s32, s32);
+extern void func_02009594(void *, s32, s32);
+#pragma opt_strength_reduction off
+void func_020a8748(void)
+{
+    u32 i;
+    func_020a8564();
+    data_0213050c = func_021143f0(4, 0x579c);
+    func_02009594(data_0213050c, 0, 0x579c);
+    i = 0;
+    goto cond;
+body:
+    data_0213050c->e[i].f8 = data_02130da0.f1c + i * 0x280;
+    data_0213050c->e[i].fc = data_02130dec.f18 + i * 0x20 + 0xe0;
+    i++;
+cond:
+    if (i < 9) goto body;
+    data_0213050c->f4770 = 0;
+}

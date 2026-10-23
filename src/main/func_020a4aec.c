@@ -1,0 +1,16 @@
+#include "types.h"
+extern struct { s32 f0; s32 f4; s32 f8; s32 fc; } data_0212f31c;
+extern s32 func_0201f53c(void);
+extern s32 func_020a1768(s32 a, s32 b);
+void func_020a4aec(void)
+{
+    s32 n;
+    s32 r;
+    if (func_0201f53c() == 2) n = 2; else n = 1;
+    if (data_0212f31c.f0 != -1) return;
+    r = func_020a1768(1, n * 9 * 0x400);
+    data_0212f31c.f0 = r;
+    data_0212f31c.f4 = -1;
+    data_0212f31c.f8 = -1;
+    data_0212f31c.fc = n;
+}
