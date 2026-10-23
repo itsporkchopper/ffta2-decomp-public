@@ -528,3 +528,6 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `ap = (char *)((u32)&fmt & ~3) + 4` (`bic r2,r2,#3`).
 - macOS sed: `sed -i -E` treats `-E` as the backup suffix and leaves
   `FILE-E` copies; use `sed -i '' -E`.
+- Float `v *= 10.0f` puts the variable in r0 for `_fmul`; `v = c * v` puts
+  the constant there. `#pragma opt_common_subs off` removes hoisted
+  sign-extensions that turn `smull` into `umull` + `mla`.

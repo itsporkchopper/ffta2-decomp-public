@@ -29,16 +29,18 @@ typedef struct {
 } E;
 
 #pragma opt_strength_reduction off
+
 void func_0203eef4(G *g, E *e)
 {
     u32 flags = e->f144;
     u32 w;
-    u32 i;
-    s32 j;
-    u32 k;
-    u32 ok;
-    u32 *row;
-    u32 v;
+    u32 ok2; 
+    u32 *row; 
+    s32 j; 
+    u32 k; 
+    u32 ok1; 
+    u32 i; 
+    u32 v; 
     u16 x, y;
     u32 key;
     u32 r6, r8, res;
@@ -47,7 +49,7 @@ void func_0203eef4(G *g, E *e)
     if ((e->f144 & 0x1000) == 0) {
         row = (u32 *)((u8 *)e + w * 16);
         j = i = 0;
-        ok = 1;
+        ok1 = 1;
         goto lc;
     lb:
         v = row[4 + j];
@@ -61,7 +63,7 @@ void func_0203eef4(G *g, E *e)
             }
             v = func_02041624(g->fa0->f3dc0, key);
             row[4 + j] = v;
-            if (v == 0) ok = 0;
+            if (v == 0) ok1 = 0;
         }
         if (v != 0) {
             u8 *p = (u8 *)e + i * 0x44;
@@ -74,14 +76,14 @@ void func_0203eef4(G *g, E *e)
         j++;
     lc:
         if (j < 4) goto lb;
-        if (ok == 0) return;
+        if (ok1 == 0) return;
         e->f144 = (e->f144 | 0x1000) & ~0x10000000;
     }
     if ((e->f144 & 1) == 0) return;
     if (func_0209171c() == 0 && (e->f144 & 0x18000000) == 0x18000000) {
         goto done;
     }
-    ok = 1;
+    ok2 = 1;
     k = 0;
     goto kc;
 kb:
@@ -100,11 +102,11 @@ again:
         e->f144 |= 0x100;
         e->f142 = e->f143;
     }
-    if ((res & 2) == 0) ok = 0;
+    if ((res & 2) == 0) ok2 = 0;
     k++;
 kc:
     if ((s32)k < e->f140) goto kb;
-    if (ok != 0) e->f144 |= 0x80;
+    if (ok2 != 0) e->f144 |= 0x80;
 done:
     e->f144 ^= 0x10000000;
 }

@@ -5,15 +5,19 @@ extern s32 func_02002b70(s32 x);
 extern s32 func_02002b60(s32 a, s32 b);
 #define FM(a, b) ((s32)(((s64)(a) * (b) + 0x800) >> 12))
 void func_020437f0(s32 *out, R *m) {
-    s32 tr = m[0].v[0] + m[1].v[1] + m[2].v[2];
-    s32 s, inv, i, j, k;
+    volatile R *vm = (volatile R *)m;
+    s32 tr = vm[0].v[0] + vm[1].v[1] + vm[2].v[2];
+    s32 s, inv, i, j, k, d0, d1, d2;
     if (tr >= 0) {
         s = func_02002b70(tr + 0x1000);
         out[3] = (s32)((((s64)s << 11) + 0x800) >> 12);
         inv = func_02002b60(0x800, s);
-        out[0] = FM(m[2].v[1] - m[1].v[2], inv);
-        out[1] = FM(m[0].v[2] - m[2].v[0], inv);
-        out[2] = FM(m[1].v[0] - m[0].v[1], inv);
+        d0 = m[2].v[1] - m[1].v[2];
+        out[0] = FM(d0, inv);
+        d1 = m[0].v[2] - m[2].v[0];
+        out[1] = FM(d1, inv);
+        d2 = m[1].v[0] - m[0].v[1];
+        out[2] = FM(d2, inv);
     } else {
         i = 0;
         if (m[1].v[1] > m[0].v[0]) i = 1;

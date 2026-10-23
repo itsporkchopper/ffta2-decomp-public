@@ -1,0 +1,15 @@
+#include "types.h"
+s32 func_02047600(s32 v)
+{
+    switch (v) {
+    case 8: return 0;
+    case 0x10: return 1;
+    case 0x20: return 2;
+    case 0x40: return 3;
+    case 0x80: return 4;
+    case 0x100: return 5;
+    case 0x201: return 6;
+    case 0x400: return 7;
+    default: return 0;
+    }
+}

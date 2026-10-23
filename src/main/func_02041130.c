@@ -119,7 +119,10 @@ void func_02041130(S *o)
     if (t == 0) {
         t = q->f14;
     }
-    for (i = 0; i < t->f0; i++) {
+    i = 0;
+    goto cond;
+body:
+    {
         It *it = &t->f4[i];
         u32 a6;
         u32 a7;
@@ -154,11 +157,11 @@ void func_02041130(S *o)
         y = ay + (dy + (it->y + oy));
         if (func_020f97d8() != 0) {
             if (y >= 0xc0) {
-                continue;
+                goto next;
             }
             if (y >= 0) {
                 if (func_020f97e8() == 0) {
-                    continue;
+                    goto next;
                 }
                 if (y >= 0x80) {
                     func_020f9b58(3);
@@ -169,25 +172,26 @@ void func_02041130(S *o)
                 y += 0xc0;
                 if (y >= 0x80) {
                     func_020f9b58(1);
-                } else if (y > 0) {
-                    func_020f9b58(0);
-                } else {
+                } else if (y <= 0) {
                     func_020f9b58(2);
+                } else {
+                    func_020f9b58(0);
                 }
             } else {
                 if (y < -128) {
-                    continue;
+                    goto next;
                 }
                 func_020f9b58(4);
             }
         }
         {
             u32 ang;
-            u32 fa, fd, fe;
+            s32 k;
+            u32 fa, fe, fd;
             s32 idx;
             s32 sn, cs;
-            fe = it->fe;
             fd = it->fd;
+            fe = it->fe;
             fa = it->fa;
             switch (a7) {
             case 0x100:
@@ -202,8 +206,9 @@ void func_02041130(S *o)
             func_02041934(&oam);
             ang = o->ff8;
             idx = ((u16)ang) >> 4;
-            sn = data_02114774[idx * 2];
-            cs = data_02114774[idx * 2 + 1];
+            k = idx * 2;
+            sn = *(s16 *)((u8 *)data_02114774 + k * 2);
+            cs = *(s16 *)((u8 *)data_02114774 + (k + 1) * 2);
             m[0] = func_02002b60(cs, o->f100);
             m[1] = func_02002b60(sn, o->f100);
             m[2] = func_02002b60(-sn, o->f104);
@@ -211,4 +216,8 @@ void func_02041130(S *o)
             func_02041994(m);
         }
     }
+next:
+    i++;
+cond:
+    if (i < t->f0) goto body;
 }

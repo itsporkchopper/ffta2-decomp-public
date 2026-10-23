@@ -7,12 +7,11 @@ static inline BOOL has(u32 o, u32 m) {
 }
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-#pragma opt_lifetimes off
 s32 func_02044f84(u8 *out, u32 a, u8 x, u8 y, s32 flag) {
-    s32 fl = flag;
-    s32 i = 0;
-    s32 n = 0;
     u32 o;
+    s32 i;
+    s32 n;
+    i = n = 0;
     goto cond;
 body:
     o = func_020bca88()[i];
@@ -21,7 +20,7 @@ body:
     if (has(o, 0x20)) goto next;
     if (func_020b5424(o, 0x2e) == 0xff) goto next;
     if (func_020b5424(o, 0x2f) == 0xff) goto next;
-    if (a == o && fl == 0) goto next;
+    if (a == o && flag == 0) goto next;
     if (out != 0) {
         if (a == o) {
             out[n * 2] = x;

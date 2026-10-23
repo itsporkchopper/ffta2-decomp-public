@@ -47,6 +47,7 @@ typedef struct {
 } R;
 
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 void func_0203e100(G *g, E *e, s32 idx)
 {
     u32 i;
@@ -56,9 +57,10 @@ void func_0203e100(G *g, E *e, s32 idx)
     R *r;
     s32 m, n;
     u8 *p;
-    u32 off;
     u8 *p44;
+    u32 off;
     u8 *q;
+    u8 *t;
     u8 *p50;
 
     i = 0;
@@ -73,7 +75,8 @@ ob:
     } else {
         key = (idx | ((y << 8) | ((i & 3) << 4))) | (x << 16);
     }
-    *(u32 *)((u8 *)e + i * 16 + idx * 4 + 0x10) = v = (u32)func_02041624(g->fa0->f3dc0, key);
+    *(u32 *)((u8 *)e + i * 16 + idx * 4 + 0x10) = (u32)func_02041624(g->fa0->f3dc0, key);
+    v = *(u32 *)((u8 *)e + i * 16 + idx * 4 + 0x10);
     if (v != 0) goto rel;
     r = (R *)func_02041624(g->fa0->f3dd0, x);
     if (r == 0) goto onext;
@@ -111,10 +114,10 @@ onext:
 oc:
     if (i <= 1) goto ob;
     if (e->f140 <= idx) return;
+    p44 = (u8 *)e + 0x44;
     off = idx * 0x44;
     q = (u8 *)e + off;
     *(u16 *)(q + 0x5c) = 0xffff;
-    p44 = (u8 *)e + 0x44;
     if (*(u32 *)(p44 + off) != 0) {
         if ((e->f144 & 0x100000) == 0) {
             (*(Fn *)((u8 *)g + 0x5fc0))(*(u32 *)(q + 0x40));

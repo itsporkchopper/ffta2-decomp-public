@@ -1,0 +1,20 @@
+#include "types.h"
+extern s32 func_020e0e70(s32 a, s32 b);
+extern s32 func_020e0cf0();
+BOOL func_02047b10(void)
+{
+    u8 i = 0;
+    s32 a = 0, b;
+    b = a;
+    goto cond;
+body:
+    if (func_020e0cf0(func_020e0e70(a, i)) != 0) {
+        if (func_020e0cf0(func_020e0e70(b, i)) != 6) {
+            return 0;
+        }
+    }
+    i++;
+cond:
+    if (i < 3) goto body;
+    return 1;
+}
