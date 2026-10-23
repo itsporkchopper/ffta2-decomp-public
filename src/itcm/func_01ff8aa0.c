@@ -4,7 +4,7 @@ typedef union { s32 i; float f; } Val;
 
 extern double func_02017014(double, double);
 
-void func_01ff8aa0(Out *o, int mode, volatile Val a, volatile Val b) {
+void func_01ff8aa0(Out *o, int mode, Val a, Val b) {
     if (mode != 2) {
         o->kind = 0;
         o->val = a.i % b.i;

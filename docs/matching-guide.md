@@ -953,3 +953,18 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `(s16)v * K`. Calls with stack args scheduled differently: mix
   `v = (s16)f(); g(v, ...)` for one call with a block-local
   `{ s32 t = f(); g((s16)t, ...); }` for another.
+- Near-miss drafts often carry a leftover `volatile` from an earlier
+  attempt; removing them one at a time fixed scheduling diffs in four
+  functions (stack-param unions, a 64-bit MMIO store). Try that before
+  permuting. `ldr r0,=0` with no relocation as a call arg is
+  `(void *)abs_00000000`.
+- Declaring a global as `extern u32 g[]` and indexing it (`g[2]`, `g[0x7d]`)
+  fixed pool and register order where a padded struct did not. A
+  `->e[idx]` read through `extern TT *g` loads the index before the pointer.
+- Second-pass finding: the pragma-subset sweep rarely helps drafts already
+  within a few diffs; wins came from reading the asm for a pass-through arg
+  (`f(z + x, k, x)` with `u32 z = 0` under `opt_propagation off`) or a
+  store/reload order (`o[0] = f(); a = o[0]; if (a == -1)`).
+- Open: a large constant or global address the ROM loads into r1/r2 where
+  mwcc uses r0 (`ldr r1,=0x32e8; cmp rN,r1`), in func_020850f8,
+  func_02085258, func_02085498, func_02083470, func_020a4b40.

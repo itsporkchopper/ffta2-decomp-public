@@ -5,5 +5,11 @@ void func_02091340(void)
 {
     s32 i;
     if (data_0212eec8 == 0) return;
-    for (i = 0; i < 12; i++) data_0212eec8->s[i] = -1;
+    i = 0;
+    goto cond;
+body:
+    data_0212eec8->s[i] = -1;
+    i++;
+cond:
+    if (i < 12) goto body;
 }

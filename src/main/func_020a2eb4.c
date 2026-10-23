@@ -8,8 +8,8 @@ void func_020a2eb4(s32 *o, u32 k, u32 n) {
     if (n == 0) {
         return;
     }
-    a = func_020a1768(r, (n + 0xf) & ~0xf);
-    o[0] = a;
+    o[0] = func_020a1768(r, (n + 0xf) & ~0xf);
+    a = o[0];
     if (a == -1) {
         return;
     }

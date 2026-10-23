@@ -4,6 +4,8 @@ extern char *func_02014234(char *, s32);
 void func_01ff9218(Ctx *c, char *fmt, ...) {
     s32 **ap = (s32 **)(((u32)&fmt & ~3) + 4);
     s32 i = 1;
+    s32 *d;
+    s32 v;
     char *p = fmt;
     goto cond;
 body:
@@ -12,11 +14,13 @@ body:
     switch (*++p) {
     case 'd':
         ap++;
-        ap[-1][0] = c->loc[c->top - i];
+        d = ((s32 *volatile *)ap)[-1];
+        d[0] = c->loc[c->top - i];
         break;
     case 'f':
         ap++;
-        ap[-1][0] = c->loc[c->top - i];
+        d = ((s32 *volatile *)ap)[-1];
+        d[0] = c->loc[c->top - i];
         break;
     }
     i++;

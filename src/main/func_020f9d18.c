@@ -1,0 +1,71 @@
+#include "types.h"
+
+typedef struct { s32 x, y, z, w; } V16;
+typedef struct { s32 x, y, z; } V12;
+typedef struct { u8 r, g, b, a; } Col;
+
+extern V16 func_ov000_01fff130(void *, s32);
+extern void func_ov000_01ffe94c(void *, void *);
+extern void func_ov000_01ffe9b4(void *, void *);
+extern void func_ov000_01ffd224(void);
+extern void func_ov000_01ffd29c(void *, void *);
+extern u32 func_ov000_01fff668(void *, s32);
+extern void func_ov000_01ffeb28(void *, void *, void *);
+extern s32 func_ov000_01ffed38(void *, s32);
+extern void func_02004fd4(u32, s32, s32, s32, s32);
+extern void func_020f999c(V12, V12, V12);
+extern void func_020f9ad8(s32);
+extern void func_020f9ae8(u32, u32, u32, u32);
+extern void func_020f9b34(s32, s32);
+extern void func_0202fc14(s32, void *);
+
+typedef struct { u32 b0 : 1; } F1;
+typedef struct { u8 pad[0x49]; u8 f49_0 : 1; u8 f49_1 : 1; u8 f49_2 : 1; u8 f49_3 : 1; } T;
+
+void func_020f9d18(u8 *s)
+{
+    u8 *c = *(u8 **)(s + 0x10);
+    V12 v1, v2, v3;
+    V16 a, b, d;
+    u32 w1c;
+    volatile u32 d18, d14;
+    u32 r1, r2;
+    a = func_ov000_01fff130(c + 0x10c, *(s32 *)(s + 0x28));
+    *(V16 *)(s + 0x1f8) = a;
+    func_ov000_01ffe94c(s + 0x1f8, s + 0x40);
+    if (*(s32 *)(s + 8) != 0) {
+        func_ov000_01ffd224();
+        func_ov000_01ffd29c(s + 0x1f8, s + 0x1f8);
+    }
+    *(V16 *)(s + 0x60) = *(V16 *)(s + 0x50);
+    *(V16 *)(s + 0x50) = *(V16 *)(s + 0x1f8);
+    b = func_ov000_01fff130(c + 0x94, *(s32 *)(s + 0x28));
+    *(V16 *)(s + 0xf0) = b;
+    if (((T *)c)->f49_3) func_ov000_01ffe94c(s + 0xf0, s + 0xc0);
+    d = func_ov000_01fff130(c + 0xc8, *(s32 *)(s + 0x28));
+    *(V16 *)(s + 0x100) = d;
+    if (((T *)c)->f49_2) func_ov000_01ffe9b4(s + 0x100, s + 0xe0);
+    r1 = func_ov000_01fff668(c + 0x50, *(s32 *)(s + 0x28));
+    *(u32 *)(s + 0x1d4) = r1;
+    d18 = r1;
+    if (*(u32 *)(s + 0x1d0) != 0x10101010) {
+        func_ov000_01ffeb28(s + 0x1d4, s + 0x1d4, s + 0x1d0);
+    }
+    *(s32 *)(s + 0x208) = func_ov000_01ffed38(c + 0xfc, *(s32 *)(s + 0x28));
+    *(s32 *)(s + 0x20c) = func_ov000_01ffed38(c + 0x140, *(s32 *)(s + 0x28));
+    *(s32 *)(s + 0x210) = func_ov000_01ffed38(c + 0x150, *(s32 *)(s + 0x28));
+    if (!((F1 *)(c + 0x1a4))->b0) {
+        r2 = func_ov000_01fff668(c + 0x160, *(s32 *)(s + 0x28));
+        w1c = r2;
+        d14 = r2;
+        func_02004fd4((u16)(((u8 *)&w1c)[0] | (((u8 *)&w1c)[1] << 5) | (((u8 *)&w1c)[2] << 10)), 0x1f, 0x7fff, 0x3f, 0);
+        v1.x = *(s32 *)(s + 0x1f8); v1.y = *(s32 *)(s + 0x1fc); v1.z = *(s32 *)(s + 0x200);
+        v2.x = *(s32 *)(s + 0xf0); v2.y = *(s32 *)(s + 0xf4); v2.z = *(s32 *)(s + 0xf8);
+        v3.x = *(s32 *)(s + 0x100); v3.y = *(s32 *)(s + 0x104); v3.z = *(s32 *)(s + 0x108);
+        func_020f999c(v1, v2, v3);
+        func_020f9ad8(*(s32 *)(s + 0x208));
+        func_020f9ae8(s[0x1d4], s[0x1d5], s[0x1d6], s[0x1d7]);
+        func_020f9b34(*(s32 *)(s + 0x20c) & 0xff, *(s32 *)(s + 0x210) & 0xff);
+    }
+    func_0202fc14(2, s);
+}

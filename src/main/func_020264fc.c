@@ -1,0 +1,307 @@
+#include "types.h"
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
+
+typedef struct { s32 x, y, z; } V3;
+typedef struct { u8 pad[0x14]; } Pad14;
+
+extern u32 data_02128768;
+extern u32 data_02128300;
+extern struct {
+    u8 b0;
+    u8 pad[0x33];
+    s8 b34;
+} data_02128308;
+extern u32 data_0212830c[];
+extern struct {
+    s16 h0;
+    u8 f0 : 1;
+    u8 f1 : 1;
+    u8 pad[0x3a9];
+    s32 w[30];
+} data_02128340;
+extern s32 data_0211bf80;
+extern struct { u32 n; u32 p[4]; } data_02128584[];
+extern struct { V3 *v; u32 p[4]; } data_02128588[];
+extern struct { V3 *v; u32 p[4]; } data_0212858c[];
+extern struct { u16 *h; u32 p[4]; } data_02128590[];
+extern struct { u8 b; u8 p[0x13]; } data_02128594[];
+extern struct { s32 v; u32 p[7]; } data_02128344[];
+extern struct { s32 v; u32 p[7]; } data_02128348[];
+extern struct { s32 v; u32 p[7]; } data_0212834c[];
+extern struct { s32 v; u32 p[7]; } data_02128350[];
+extern struct { s32 v; u32 p[7]; } data_02128354[];
+extern struct { s32 v; u32 p[7]; } data_02128358[];
+extern struct { s32 v; u32 p[7]; } data_0212835c[];
+extern struct { s32 v; u32 p[7]; } data_02128360[];
+
+extern void func_02036c8c(u32);
+extern void func_020304b8(u32);
+extern void func_02023c1c(void);
+extern void func_02036c9c(void);
+extern void func_020304c8(void);
+extern void func_02025924(void);
+extern s32 func_02021c4c(void);
+extern void func_02026fa0(u32);
+extern void func_020228ac(void);
+extern void func_0206dcc8(void);
+extern void func_0206dcf8(void);
+extern void func_0206dd60(s32);
+extern u8 *func_020672ec(void);
+extern void func_0205e984(void *, u32);
+extern void func_0205e974(void *, u32);
+extern u32 func_0205eb7c(void *, void *, void *);
+extern u32 func_0205ebfc(void *);
+extern void func_020835a4(u32, u32, u32, u32);
+extern void func_0205ec60(void *, u32);
+extern void func_0208fdc4(u32, u32);
+extern void func_0208fea4(u32, u32);
+extern void func_0208fd7c(u32, u32);
+extern void func_0208ffa4(u32, u32);
+extern s32 func_0208ffd0(u32);
+extern void func_02030454(void *);
+extern void func_02009594(void *, u32, u32);
+extern void func_0202833c(void);
+extern u32 func_020a2804(u32);
+extern s32 func_020836e8(u32, u32);
+extern s32 func_02019d3c(s32, s32);
+
+void func_020264fc(void)
+{
+    u32 *list;
+    u8 *base;
+    u8 *q;
+    u32 i;
+    u8 k;
+    u8 n;
+    u32 sp8;
+    u8 oi;
+    u32 cnt;
+
+    func_02036c8c(2);
+    func_020304b8(4);
+    func_02023c1c();
+    func_02036c9c();
+    func_020304c8();
+    func_02025924();
+    data_02128768 = 1;
+    if (func_02021c4c() != 0) {
+        func_02036c8c(0);
+        func_020304b8(6);
+        func_02026fa0(2);
+        func_020228ac();
+        func_02036c9c();
+        func_020304c8();
+    }
+    func_02026fa0(1);
+    func_02036c8c(2);
+    func_020304b8(4);
+    func_02026fa0(3);
+    func_02036c9c();
+    func_020304c8();
+
+    if (data_02128308.b0 == 1) {
+        n = 0;
+        goto c1;
+    b1:
+        func_0206dcc8();
+        n++;
+    c1:
+        if (data_0212830c[n] != 0) goto b1;
+        data_02128308.b34 = data_02128308.b34 - 1;
+        if (data_02128308.b34 < 1) {
+            data_02128308.b34 = 1;
+            data_02128308.b0 = 0;
+        }
+        func_0206dd60(data_02128308.b34);
+        n = 0;
+        goto c2;
+    b2:
+        func_0206dcf8();
+        n++;
+    c2:
+        if (data_0212830c[n] != 0) goto b2;
+    } else if (data_02128308.b0 == 2) {
+        n = 0;
+        goto c3;
+    b3:
+        func_0206dcc8();
+        n++;
+    c3:
+        if (data_0212830c[n] != 0) goto b3;
+        data_02128308.b34 = data_02128308.b34 + 1;
+        if (data_02128308.b34 > 0x1f) {
+            data_02128308.b34 = 0x1f;
+            data_02128308.b0 = 0;
+        }
+        func_0206dd60(data_02128308.b34);
+        n = 0;
+        goto c4;
+    b4:
+        func_0206dcf8();
+        n++;
+    c4:
+        if (data_0212830c[n] != 0) goto b4;
+    }
+
+    if (data_02128340.f0 == 1) {
+        if (data_02128308.b0 == 0 && data_02128308.b34 == 1) {
+            data_02128308.b0 = 2;
+        }
+        data_02128340.h0 = data_02128340.h0 - data_0211bf80;
+        if (data_02128340.h0 <= 0) {
+            base = func_020672ec();
+            list = *(u32 **)(base + 0xc358);
+            goto lc;
+        lb:
+            func_0205e984(list, 0x7fff);
+            func_0205e974(list, 0x1f);
+            if (data_02128340.f1 == 1) {
+                u32 r6 = func_0205eb7c(base + 0x1b8 + 0x9c00, list, &sp8);
+                func_020835a4(1, func_0205ebfc(list), sp8, r6);
+                func_0205ec60(list, 1);
+            }
+            list = (u32 *)*list;
+        lc:
+            if (list != 0) goto lb;
+            func_0208fdc4(0, 0x7fff);
+            func_0208fea4(0, 0x1f);
+            func_0208fd7c(0, 0);
+            func_0208fdc4(2, 0x7fff);
+            func_0208fea4(2, 0x1f);
+            func_0208fd7c(2, 0);
+            func_0208fdc4(1, 0x7fff);
+            func_0208ffa4(1, 0x1f);
+            func_0208fea4(1, 0x1f);
+            func_0208fd7c(1, 0);
+            i = 0;
+            goto dc;
+        db:
+            if (data_02128588[i].v != 0) {
+                func_02030454(data_02128588[i].v);
+                data_02128588[i].v = 0;
+            }
+            if (data_0212858c[i].v != 0) {
+                func_02030454(data_0212858c[i].v);
+                data_0212858c[i].v = 0;
+            }
+            if (data_02128590[i].h != 0) {
+                func_02030454(data_02128590[i].h);
+                data_02128590[i].h = 0;
+            }
+            func_02009594(&data_02128584[i], 0, 0x14);
+            i++;
+        dc:
+            if (i < 0x12) goto db;
+            data_02128340.f0 = 0;
+            func_0202833c();
+        } else {
+            oi = 0;
+            list = *(u32 **)(func_020672ec() + 0xc358);
+            goto ec;
+        eb:
+            {
+                s32 dt = data_0211bf80;
+                s32 a = data_02128348[oi].v = data_02128344[oi].v * dt + data_02128348[oi].v;
+                s32 b = data_02128350[oi].v = data_0212834c[oi].v * dt + data_02128350[oi].v;
+                s32 c = data_02128358[oi].v = data_02128354[oi].v * dt + data_02128358[oi].v;
+                s32 d = data_02128360[oi].v = data_0212835c[oi].v * dt + data_02128360[oi].v;
+                func_0205e984(list, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
+                func_0205e974(list, (d >> 12) & 0xff);
+            }
+            if (data_02128340.f1 == 1) {
+                if (data_02128594[oi].b == 0) {
+                    if (func_020836e8(func_020a2804(func_0205ebfc(list)), (u32)data_02128590[oi].h) == 0) {
+                        data_02128594[oi].b = 1;
+                    }
+                } else if (data_02128594[oi].b == 1) {
+                    k = 0;
+                    goto fc;
+                fb:
+                    {
+                        u16 col = data_02128590[oi].h[k];
+                        s32 r = col & 0x1f;
+                        s32 g = (col & 0x3e0) >> 5;
+                        s32 bl = (col & 0x7c00) >> 10;
+                        V3 *p588 = data_02128588[oi].v;
+                        V3 *p58c = data_0212858c[oi].v;
+                        p588[k].x = func_02019d3c(p58c[k].x - (r << 12), data_02128340.h0);
+                        p588[k].y = func_02019d3c(p58c[k].y - (g << 12), data_02128340.h0);
+                        p588[k].z = func_02019d3c(p58c[k].z - (bl << 12), data_02128340.h0);
+                        k++;
+                        p58c[k - 1].x = r << 12;
+                        p58c[k - 1].y = g << 12;
+                        p58c[k - 1].z = bl << 12;
+                    }
+                fc:
+                    if (k < (data_02128584[oi].n >> 1)) goto fb;
+                    data_02128594[oi].b = 2;
+                } else if (data_02128594[oi].b == 2) {
+                    s32 dt = data_0211bf80;
+                    k = 0;
+                    goto gc;
+                gb:
+                    {
+                        V3 *p588 = data_02128588[oi].v;
+                        V3 *p58c = data_0212858c[oi].v;
+                        s32 x = dt * p588[k].x + p58c[k].x;
+                        s32 y = dt * p588[k].y + p58c[k].y;
+                        s32 z = dt * p588[k].z + p58c[k].z;
+                        p58c[k].x = x;
+                        p58c[k].y = y;
+                        p58c[k].z = z;
+                        data_02128590[oi].h[k] = (u16)((x >> 12 & 0x1f) | ((y >> 12 & 0x1f) << 5) | ((z >> 12 & 0x1f) << 10));
+                        k++;
+                    }
+                gc:
+                    cnt = data_02128584[oi].n;
+                    if (k < (cnt >> 1)) goto gb;
+                    func_020835a4(1, func_0205ebfc(list), (u32)data_02128590[oi].h, cnt);
+                }
+            }
+            list = (u32 *)*list;
+            oi++;
+        ec:
+            if (list != 0) goto eb;
+            {
+                s32 dt = data_0211bf80;
+                s32 a = data_02128340.w[1] = data_02128340.w[0] * dt + data_02128340.w[1];
+                s32 b = data_02128340.w[9] = data_02128340.w[8] * dt + data_02128340.w[9];
+                s32 c = data_02128340.w[17] = data_02128340.w[16] * dt + data_02128340.w[17];
+                func_0208fdc4(0, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
+                a = data_02128340.w[3] = data_02128340.w[2] * dt + data_02128340.w[3];
+                b = data_02128340.w[11] = data_02128340.w[10] * dt + data_02128340.w[11];
+                c = data_02128340.w[19] = data_02128340.w[18] * dt + data_02128340.w[19];
+                func_0208fdc4(2, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
+                a = data_02128340.w[5] = data_02128340.w[4] * dt + data_02128340.w[5];
+                b = data_02128340.w[13] = data_02128340.w[12] * dt + data_02128340.w[13];
+                c = data_02128340.w[21] = data_02128340.w[20] * dt + data_02128340.w[21];
+                func_0208fdc4(1, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
+                a = data_02128340.w[29] = data_02128340.w[28] * dt + data_02128340.w[29];
+                func_0208ffa4(1, (a >> 12) & 0xff);
+            }
+        }
+    }
+
+    switch (data_02128300) {
+    case 0:
+        return;
+    case 1: {
+        s8 v = func_0208ffd0(1);
+        v = v - 1;
+        if (v <= 1) v = 1;
+        func_0208ffa4(1, (u8)v);
+        break;
+    }
+    case 2: {
+        s8 v = func_0208ffd0(1);
+        v = v + 1;
+        if (v > 0x1f) {
+            data_02128300 = 0;
+            v = 0x1f;
+        }
+        func_0208ffa4(1, (u8)v);
+        break;
+    }
+    }
+}

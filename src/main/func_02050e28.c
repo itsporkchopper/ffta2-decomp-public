@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #include "types.h"
 
 typedef struct O {
@@ -40,10 +41,10 @@ void func_02050e28(O *o)
     if (o->f19c != 0) {
         s32 w = o->w14;
         x0 = o->x;
+        i = 0;
         if (o->b698 != 0) w -= 0x12;
         x1 = x0 + w;
         po = out;
-        i = 0;
         z = 0;
         goto cond;
     body:

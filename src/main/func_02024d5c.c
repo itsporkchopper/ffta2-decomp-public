@@ -1,0 +1,16 @@
+#include "types.h"
+
+extern u32 data_02128014;
+extern s32 func_02027de8(u32);
+
+BOOL func_02024d5c(void)
+{
+    if (data_02128014 == 0) {
+        return 1;
+    }
+    if (func_02027de8(data_02128014) != 5) {
+        return 0;
+    }
+    data_02128014 = 0;
+    return 1;
+}

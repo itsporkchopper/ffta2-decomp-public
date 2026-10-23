@@ -106,8 +106,8 @@ void func_0206087c(s32 a, O *b, u8 *c, s32 d, E *e)
             else w.p[11] = func_02002e24(w.buf18) / 8;
             if (w.p[11] >= 0x4000) w.p[11] = 0x4000;
             r6 = func_02043fe4(w.p, 0x2000);
-            w.s6 = w.p[8] >> 12;
             w.s8 = w.p[7] >> 12;
+            w.s6 = w.p[8] >> 12;
             if ((w.p[7] & 0xfff) >= 0x800) w.s8++;
             if ((w.p[8] & 0xfff) >= 0x800) w.s6++;
             func_0208fa4c(w.s8, w.s6);

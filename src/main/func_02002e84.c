@@ -13,7 +13,7 @@ void func_02002e84(V *v, V *out)
     *(volatile u64 *)0x04000290 = (u64)0x1000000 << 32;
     *(volatile u64 *)0x04000298 = (u64)s;
     *(volatile u16 *)0x040002b0 = 1;
-    *(volatile u64 *)0x040002b8 = (u64)s << 2;
+    *(u64 *)0x040002b8 = (u64)s << 2;
     while (*(volatile u16 *)0x040002b0 & 0x8000) {
     }
     sq = *(volatile s32 *)0x040002b4;

@@ -1,0 +1,50 @@
+#include "types.h"
+#pragma opt_common_subs off
+
+typedef struct { u16 id, flag; } E;
+
+extern u8 *func_020e89a0(void);
+extern E *func_020cb818(s32);
+extern s32 func_020d0bf8(s32);
+extern s32 func_0201eb88(s32);
+extern u32 func_02019f48(u32, u32);
+
+#define ENT(k) \
+    if (p[k].flag == 0) { \
+        buf[n] = p[k].id; \
+        n++; \
+    } else if (func_020d0bf8(p[k].flag) != 0) { \
+        buf[n] = p[k].id; \
+        n++; \
+    }
+
+void func_ov003_02133c04(s32 idx)
+{
+    u16 buf[8];
+    u8 *g;
+    E *p;
+    u32 n;
+    u32 i;
+    u32 r;
+
+    g = func_020e89a0();
+    *(u16 *)(g + idx * 2 + 0x5c) = 0;
+    p = func_020cb818(idx);
+    n = 0;
+    ENT(0)
+    ENT(1)
+    ENT(2)
+    ENT(3)
+    ENT(4)
+    ENT(5)
+    ENT(6)
+    ENT(7)
+    r = func_0201eb88(0);
+    *(u16 *)(g + idx * 2 + 0x5c) = buf[(u32)r % n];
+    i = 0;
+    goto cond;
+body:
+    i++;
+cond:
+    if (i < n) goto body;
+}

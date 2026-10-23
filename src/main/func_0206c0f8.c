@@ -1,0 +1,79 @@
+#include "types.h"
+
+typedef struct { u8 pad[0xc]; void (*f)(s32); } Vt;
+typedef struct { u8 pad[0xc90c]; Vt *vt; } G;
+
+extern const char data_0211c6a0[];
+extern const char data_0211c6a4[];
+extern void func_01ff9218(void *, const char *, ...);
+extern void func_0206e018(u32, u8 *, u8 *);
+extern u32 func_020b4e18(u32, s32);
+extern s32 func_020b5980(u32, s32);
+extern G *func_020672ec(void);
+extern void func_020700dc(void *);
+extern s32 func_020701f8(void *);
+extern u32 func_02070478(void *, s32, s32, const char *, u32);
+extern void func_02070174(void *);
+extern u32 func_02024904(void);
+extern void func_02024918(u32);
+extern void func_020496cc(u32, Vt *);
+extern void func_0208158c(u32, u32, u32, Vt *);
+extern void func_020249c8(u32);
+extern void func_020611b8(void *, s32, s32, s32, u32 *, s32, s32);
+extern s32 func_020adbe4(void);
+extern void func_020ad2dc(u32 *, s32, s32);
+extern void *func_0205d828(void *, u32);
+extern void func_0205cddc(void *, void *);
+extern void func_0205d69c(u32);
+extern void func_0206cea0(u32, s32, s32, Vt *);
+
+static inline BOOL chk(u32 id)
+{
+    return (func_020b4e18(id, 8) & 1) != 0;
+}
+
+s32 func_0206c0f8(void *s)
+{
+    u32 id;
+    u8 pr[2];
+    u32 r4;
+    u32 r5;
+    u32 r6;
+
+    func_01ff9218(s, data_0211c6a0, &id);
+    r4 = 0;
+    func_0206e018(id, &pr[1], &pr[0]);
+    if (chk(id)) {
+        func_020700dc((u8 *)func_020672ec() + 0x6c + 0xc400);
+        r4 = 1;
+        for (;;) {
+            if (func_020701f8((u8 *)func_020672ec() + 0x6c + 0xc400) != 0) break;
+            func_020672ec()->vt->f(r4);
+        }
+        r4 = (u16)func_02070478((u8 *)func_020672ec() + 0x6c + 0xc400, 4, 0x4007, data_0211c6a4, id);
+        func_02070174((u8 *)func_020672ec() + 0x6c + 0xc400);
+    }
+    r5 = func_02024904();
+    func_020496cc(r5, func_020672ec()->vt);
+    func_02024918(r5);
+    r6 = func_020b5980(id, 2) != 0;
+    func_0208158c(id, r5, r6, func_020672ec()->vt);
+    func_020249c8(r5);
+    if (func_020b5980(id, 2) == 0) {
+        func_020611b8((u8 *)func_020672ec() + 0x380 + 0xc000, 0, 0x18, 0, &id, 1, 0x32);
+        if (func_020adbe4() != 0) {
+            func_020ad2dc(&id, 1, 1);
+            r5 = 1;
+            do {
+                func_020672ec()->vt->f(r5);
+            } while (func_020adbe4() != 1);
+        }
+        r5 = (u32)func_020672ec();
+        func_0205cddc((u8 *)r5 + 0x1b8 + 0x9c00, func_0205d828((u8 *)func_020672ec() + 0x1b8 + 0x9c00, id));
+        func_0205d69c(id);
+    }
+    if (r4 != 0) {
+        func_0206cea0(r4, pr[1], pr[0], func_020672ec()->vt);
+    }
+    return 2;
+}

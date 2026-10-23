@@ -21,13 +21,14 @@ extern void func_0201edbc(void);
 extern void func_0201e25c(u32);
 extern void func_0201d6c0(void);
 extern u32 data_02126000;
+extern char abs_00000000[];
 
 void main(void) {
     func_0201d8b4();
     func_02040630(0);
     func_0201d9b0();
     func_0201e0ac(0x100);
-    func_02041e44((void *)0, 1);
+    func_02041e44((void *)abs_00000000, 1);
     func_020065f4(1, func_0201d6c0);
     func_02020818();
     func_0201f5bc();
