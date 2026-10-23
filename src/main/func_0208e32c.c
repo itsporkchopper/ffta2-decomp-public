@@ -4,25 +4,31 @@ typedef struct { u8 pad[0xc]; s32 f0c, f10, f14, f18, f1c, f20, f24, f28, f2c, f
 typedef struct { u8 p0[6]; u8 f6; u8 p7[9]; u8 f10; u8 f11; u16 f12; u8 p14[0x24]; s32 f38; } R;
 extern u8 data_0211cbec[];
 extern R *func_020a370c(void *);
-extern u8 *func_020a37dc(R *);
+extern u8 *func_020a37dc(R *, s32);
 
 s32 func_0208e32c(s32 *q)
 {
     R *r = func_020a370c(data_0211cbec);
     Q *o = (Q *)q;
     u32 n;
+    s32 v;
     if (r == 0) return 0;
-    o->f0c = r->f6;
+    v = r->f6;
+    o->f0c = v;
     o->f10 = 1;
-    o->f14 = r->f10;
-    o->f18 = r->f11;
+    v = r->f10;
+    o->f14 = v;
+    v = r->f11;
+    o->f18 = v;
     o->f1c = 0;
     o->f20 = 0;
     o->f24 = 1;
-    o->f28 = r->f38;
-    o->f2c = o->f0c;
+    v = r->f38;
+    o->f28 = v;
+    v = o->f0c;
+    o->f2c = v;
     n = r->f12;
-    o->f30 = (s32)(func_020a37dc(r) + n * 5);
+    o->f30 = (s32)(func_020a37dc(r, 0) + n * 5);
     q[0] = 0;
     *(u8 *)&q[1] = 0x1f;
     return 1;

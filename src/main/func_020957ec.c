@@ -1,0 +1,31 @@
+#include "types.h"
+
+typedef struct { u32 f0; } R;
+extern u8 data_0212ef60;
+extern s32 func_020af2e8(void);
+extern R *func_020bca7c(void);
+extern void func_020ec800(s32 a, s32 b);
+extern s32 func_020ec85c(void);
+
+s32 func_020957ec(void)
+{
+    R *r;
+
+    switch (data_0212ef60) {
+    case 0:
+        if (func_020af2e8() != 0) {
+            r = func_020bca7c();
+            r->f0 &= ~0x100;
+            func_020ec800(1, 0);
+            data_0212ef60 = 1;
+        }
+        break;
+    case 1:
+        if (func_020ec85c() != 0) {
+            data_0212ef60 = 2;
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}

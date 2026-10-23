@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_strength_reduction off
 
 typedef struct { s16 v; u16 f0 : 1; u16 f1 : 1; } Cell;
 typedef struct {
@@ -24,38 +25,34 @@ extern void func_02009650(void *, void *, u32);
     q[3].x += (DX); \
     q[3].u OP (DX)
 
-void func_0208d128(s32 unused, S *s, s32 unused2)
+void func_0208d128(s32 unused, S *sp0, s32 unused2)
 {
     Q q[4];
-    s32 state;
-    u32 total;
-    u8 cnt;
+    volatile u32 total;
+    volatile s32 state;
     u8 col;
-    s32 em;
     s32 fl;
-    u8 m;
+    S *s;
+    s16 cv;
     s32 h;
     s32 r1;
-    s16 cv;
-    u8 row;
-    u32 k;
-    u32 cw;
-    FW *fw, *fp, *fp2;
+    s32 em;
     s16 t;
     s32 c8;
+    FW *fw, *fp, *fp2;
+    u8 cnt;
+    u8 row;
 
+    s = sp0;
     cnt = 0;
     state = 0;
     total = (u8)(s->fb * 2);
-    col = 0;
     do {
-        r1 = 0;
-        em = 0;
+        em = r1 = 0;
         switch (state) {
         case 0:
             cv = s->c[0][0].v;
             fl = s->c[0][0].f0;
-            r1 = 0;
             row = 0;
             goto s0_rc;
         s0_rb:
@@ -99,7 +96,6 @@ void func_0208d128(s32 unused, S *s, s32 unused2)
         case 1:
             cv = s->c[0][0].v;
             fl = s->c[0][0].f0;
-            r1 = 0;
             col = 0;
             fw = (FW *)((u8 *)s + 0x12);
             goto s1_cc;
@@ -146,7 +142,6 @@ void func_0208d128(s32 unused, S *s, s32 unused2)
         case 2:
             cv = s->c[0][1].v;
             fl = s->c[0][1].f0;
-            r1 = 0;
             col = 0;
             fw = (FW *)((u8 *)s + 0x16);
             goto s2_cc;

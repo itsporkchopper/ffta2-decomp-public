@@ -1,0 +1,101 @@
+#include "types.h"
+typedef struct {
+    u32 f0, f4, f8, fc;
+    s16 f10, f12;
+    u8 f14, f15, f16, f17;
+    u32 f18, f1c;
+    u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1;
+} W;
+typedef struct { u32 pad; u32 pad2; u32 f8; u8 pad3[1]; u8 fd; u8 pad4[2]; u16 f10; u16 f12; u8 f14; u8 pad5; u16 f16; } O;
+typedef struct { u32 pad; u32 pad2; O *o; } S;
+extern void func_02091a9c(u32 a);
+extern void func_02091b20(u32 a);
+extern u32 func_02091894();
+extern s32 func_0204bb00(u32 a, u32 b);
+extern void func_0204bce8(u32 a);
+extern void func_02009594(void *p, u32 v, u32 n);
+extern u32 func_02093c0c(void);
+extern u32 func_02093c1c(void);
+extern void func_02085078(u32 a, u32 b, u32 c, void *d);
+extern void func_02084e74(u32 a, void *b);
+extern u32 func_02054da8(void *a, void *b);
+extern void func_0205370c();
+extern s32 func_0205355c(u32 a);
+extern void func_0205361c(void *p);
+extern void func_020991a8(S *s);
+void func_0209a46c(S *s)
+{
+    O *o = s->o;
+    if (o == 0) return;
+    switch (o->fd) {
+    case 0:
+        if (o->f10 == 0 || o->f10 == 1 || o->f10 == 0x400) {
+            if (o->f12 == 0xffff) o->f12 = func_02091894();
+            o->fd = 3;
+            break;
+        }
+        o->fd = 1;
+        break;
+    case 3:
+        if (func_0204bb00(o->f12, 0) != 0) o->fd = 1;
+        break;
+    case 1: {
+        W w;
+        u32 b[4];
+        u32 t;
+        u32 n = 0x909b;
+        switch (o->f10) {
+        case 0:
+            func_02091a9c(o->f12);
+            func_02091b20(o->f14);
+            if (o->f14 != 1) n += 1;
+            break;
+        case 1:
+            func_02091a9c(o->f12);
+            func_02091b20(o->f14);
+            if (o->f14 == 1) n += 2; else n += 3;
+            break;
+        case 2:
+            func_02091a9c(o->f12);
+            n += 5;
+            break;
+        case 3:
+            func_02091a9c(o->f12);
+            n += 6;
+            break;
+        case 4:
+            func_02091a9c(o->f12);
+            n += 4;
+            break;
+        case 0x400:
+            func_02091a9c(o->f12);
+            func_02091b20(o->f14);
+            n = o->f16;
+            break;
+        }
+        if (o->f10 == 0x400) {
+            t = func_02093c0c();
+            func_02085078(t, func_02093c1c(), n, b);
+        } else {
+            func_02084e74(n, b);
+        }
+        func_02009594(&w, 0, 0x24);
+        w.f18 = 0; w.f1c = 1; w.f10 = 0x7fff; w.f0 = 1; w.f4 = 0; w.f8 = 1; w.fc = 0; w.f12 = 0x40;
+        w.b3 = 1; w.b3 = 0; w.b5 = 1;
+        o->f8 = func_02054da8(&w, b);
+        func_0205370c();
+        o->fd = 2;
+        break;
+    }
+    case 2:
+        switch (func_0205355c(o->f8)) {
+        case 5: func_0205361c(&o->f8); break;
+        case 6: o->fd = 4; break;
+        }
+        break;
+    case 4:
+        func_0204bce8(0);
+        func_020991a8(s);
+        break;
+    }
+}

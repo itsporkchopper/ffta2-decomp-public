@@ -1,0 +1,49 @@
+#include "types.h"
+typedef struct { u32 f0; u16 f4; u16 f6; u32 f8; u32 fc; u32 f10; u32 f14 : 1; } W;
+typedef struct { u8 pad[8]; u32 f8; u8 pad2[1]; u8 fd; u8 pad3[4]; u8 f12; u8 f13; u8 f14; } O;
+typedef struct { u32 pad; u32 pad2; O *o; } S;
+extern void func_02009594(void *p, u32 v, u32 n);
+extern void func_020916d0();
+extern u32 func_02093c0c(void);
+extern u32 func_02093c1c(void);
+extern void func_02085078(u32 a, u32 b, u32 c, void *d);
+extern u32 func_02054034(void *a, void *b);
+extern s32 func_0205355c(u32 a);
+extern void func_02053a58(u32 a);
+extern void func_02099e94(void);
+extern void func_020991a8(S *s);
+void func_02099f1c(S *s)
+{
+    O *o = s->o;
+    if (o == 0) return;
+    switch (o->fd) {
+    case 0: {
+        W w;
+        u32 b[4];
+        u32 t;
+        func_02009594(&w, 0, 0x18);
+        w.fc = 0;
+        func_02009594(b, 0, 0x10);
+        w.f0 = o->f12;
+        w.f8 = o->f13 != 0;
+        if (o->f14 != 0) w.f14 = 1;
+        if (w.f0 <= 1) w.f4 = 0x12;
+        func_020916d0(0);
+        t = func_02093c0c();
+        func_02085078(t, func_02093c1c(), *(u16 *)((u8 *)o + 0x10), b);
+        o->f8 = func_02054034(&w, b);
+        o->fd = 2;
+        break;
+    }
+    case 2:
+        switch (func_0205355c(o->f8)) {
+        case 6: o->fd = 4; break;
+        case 7: func_02053a58(o->f8); func_020916d0(); break;
+        }
+        break;
+    case 4:
+        func_02099e94();
+        func_020991a8(s);
+        break;
+    }
+}

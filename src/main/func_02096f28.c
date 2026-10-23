@@ -1,0 +1,38 @@
+#include "types.h"
+
+extern s32 func_02094160(s32);
+extern void func_0206e078(s32, s16 *, s16 *, s16 *);
+extern s32 func_02002b70(s32);
+extern s32 func_0206deac(s32);
+extern void func_0206e6ac(s32, s32, s32, s32, s32);
+extern void func_0206e140(s32, s32, s32, s32, s32);
+
+s32 func_02096f28(s32 a, s32 f1, s32 f2, s32 n, s16 y0, s16 d, s32 last)
+{
+    s32 h;
+    s16 lx, lu, ly;
+    s16 x, y, r;
+    h = func_02094160(a);
+    if (h == 0) {
+        return 0;
+    }
+    func_0206e078(h, &lx, &lu, &ly);
+    if (f2 != 0) {
+        x = n * 32 + 16;
+        y = y0 * 32 + 16;
+    } else {
+        x = lx + n;
+        y = ly + y0;
+    }
+    if (f1 == 0) {
+        r = d;
+    } else {
+        s32 q = (x - lx) * (x - lx);
+        q += (y - ly) * (y - ly);
+        q = func_02002b70(q << 12);
+        r = (q / 4096) / d;
+    }
+    func_0206e6ac(h, 1, func_0206deac(h), 2, 0);
+    func_0206e140(h, x, y, r, last);
+    return h;
+}

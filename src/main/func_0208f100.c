@@ -5,24 +5,28 @@ extern G *data_0212eea8;
 extern T *data_0212eec0;
 extern s32 func_0208f048(void);
 extern s32 func_0208f268(void);
-#pragma opt_strength_reduction off
-void func_0208f100(u16 a, u8 *b)
+
+static inline void set1(u16 a, u8 *b)
 {
-    s32 i;
-    u32 c;
-    if (func_0208f048() == 0) return;
-    if (func_0208f268() == 0) return;
     data_0212eea8->f2 = a;
     if (b != 0) {
         data_0212eea8->f4 = b[0];
         data_0212eea8->f5 = b[1];
-        c = b[2];
+        data_0212eea8->f6 = b[2];
     } else {
         data_0212eea8->f4 = 0;
         data_0212eea8->f5 = 0;
-        c = 0xff;
+        data_0212eea8->f6 = 0xff;
     }
-    data_0212eea8->f6 = c;
+}
+
+#pragma opt_strength_reduction off
+void func_0208f100(u16 a, u8 *b)
+{
+    s32 i;
+    if (func_0208f048() == 0) return;
+    if (func_0208f268() == 0) return;
+    set1(a, b);
     i = 0;
     if (data_0212eea8->f5 == 4) data_0212eea8->f5 = 0;
     ((u16 *)((u8 *)data_0212eea8 + 0x100))[0xa8 / 2] = i;

@@ -1,0 +1,94 @@
+#include "types.h"
+typedef struct { u8 valid; u8 pad[3]; u32 flags; u32 w8; } B;
+typedef struct { u8 b0; u8 b1; } S;
+extern u8 *func_020672ec(void);
+extern s32 func_0205d570(void *, u8, u8);
+extern s32 func_02065fb4();
+extern s32 func_020b4e18();
+extern s32 func_02061d90();
+extern s32 func_020428e0();
+extern s32 func_02011d18();
+extern s32 func_02092834();
+extern s32 func_02042ae0();
+extern s32 func_02092820();
+extern void func_02090384(void *, u8, u8);
+static inline BOOL is2(S *s) { return ((volatile S *)s)->b1 == 2; }
+static inline BOOL bit(void *h, s32 m) { return (func_020b4e18(h, 8) & m) != 0; }
+BOOL func_020928bc(B *a, B *b, s32 c, s32 d, s32 x, s32 y, S *s, u32 fl)
+{
+    s32 dx, dy;
+    s32 sa, sb, sm, k, mx, my, m;
+    s32 h;
+    s32 h2;
+    s32 q1, q2;
+    B loc;
+    if (a->valid == 0) return 0;
+    switch (s->b0) {
+    case 0:
+    case 1:
+        if (a->flags & 0x2000000d) return 0;
+        if (a->flags & 0x10) {
+            if (s->b1 != 4 && s->b1 != 3) return 0;
+        }
+        if (a->flags & 0x200) {
+            if (s->b1 != 4) return 0;
+        }
+        h = func_0205d570(func_020672ec() + 0x1b8 + 0x9c00, x, y);
+        if (h != 0) {
+            if (func_02065fb4() != 0) return 0;
+            if (bit(h, 0x20)) return 0;
+            q1 = bit(h, 1) ? 1 : 0;
+            q2 = (fl & 2) ? 1 : 0;
+            if (q2 != q1) {
+                if (func_02061d90(h) != 0) return 0;
+            }
+        }
+        dx = x - c;
+        dy = y - d;
+        sa = func_020428e0(s, a);
+        sb = func_020428e0(s, b);
+        if (func_02011d18(dx) <= 1 && func_02011d18(dy) <= 1) {
+            if (func_02092834(s, sb, sa) != 0) goto one;
+            m = func_02042ae0(a, b, (s8)dx, (s8)dy);
+            if ((m & ~0xc000) == 0) return 0;
+            if (!is2(s)) goto one;
+            q1 = (m & ~0x8000) != 0 ? 1 : 0;
+            q2 = (m & ~0x4000) != 0 ? 1 : 0;
+            if (q2 == q1) goto one;
+            return 0;
+        }
+        if ((u32)sa > (u32)sb) return 0;
+        k = func_02092820(s) << 4;
+        if ((u32)k < (u32)func_02011d18(sb - sa)) return 0;
+        c += dx >> 1;
+        k = d + (dy >> 1);
+        func_02090384(&loc, c, k);
+        if (loc.valid == 0) return 0;
+        if (loc.flags & 8) return 0;
+        h = func_020428e0(s, &loc);
+        if ((u32)h > (u32)sb) return 0;
+        h2 = func_0205d570(func_020672ec() + 0x1b8 + 0x9c00, c, k);
+        if (h2 != 0) {
+            if (func_02065fb4() != 0) return 0;
+            q1 = bit(h2, 1) ? 1 : 0;
+            q2 = (fl & 2) ? 1 : 0;
+            if (q2 != q1) goto c08;
+            if (!bit(h2, 0x20)) goto one;
+c08:
+            if ((u32)(h + 0x40) > (u32)sb) return 0;
+        }
+one:
+        return 1;
+    case 2:
+        if (a->flags & 8) return 0;
+        h = func_0205d570(func_020672ec() + 0x1b8 + 0x9c00, x, y);
+        if (h != 0) {
+            if (func_02065fb4() != 0) return 0;
+        }
+        return 1;
+    case 3:
+        return 1;
+    default:
+        return 0;
+    }
+}

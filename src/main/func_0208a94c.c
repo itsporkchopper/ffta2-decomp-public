@@ -1,4 +1,5 @@
 #include "types.h"
+extern char abs_0000000b[];
 
 typedef struct { u8 b0; u8 pad[3]; s32 f4; } E9C;
 typedef struct { u8 pad[8]; s32 f8; } T;
@@ -38,7 +39,7 @@ void func_0208a94c(T *t)
             func_0208ac00(0);
         }
         t->f8 = 3;
-        func_02041e44(0xb, 1);
+        func_02041e44((s32)abs_0000000b, 1);
         return;
     case 1:
         p = func_0201f54c();
@@ -67,7 +68,7 @@ void func_0208a94c(T *t)
                 break;
             }
         }
-        func_02041e74(0xb);
+        func_02041e74((s32)abs_0000000b);
         func_0208ac20(0);
         func_0201f4f8(r);
         return;

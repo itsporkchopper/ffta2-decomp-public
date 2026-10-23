@@ -1,0 +1,51 @@
+#include "types.h"
+
+typedef struct { u32 pad : 14; s32 f : 1; } Fl;
+extern u8 func_02096a58(s32);
+extern u8 *func_020bca94(void);
+extern Fl *func_020bca7c(void);
+extern void *func_020b5278(void *, s32);
+extern u32 func_020b4e18(void *, s32);
+
+static inline BOOL z6(void *o) { return func_020b4e18(o, 6) == 0; }
+static inline BOOL t40(void *o) { return (func_020b4e18(o, 8) & 0x40) != 0; }
+static inline BOOL nz4(void *o) { return func_020b4e18(o, 4) != 0; }
+static inline BOOL t1(void *o) { return (func_020b4e18(o, 8) & 1) != 0; }
+static inline BOOL t4(void *o) { return (func_020b4e18(o, 8) & 4) != 0; }
+static inline BOOL t20(void *o) { return (func_020b4e18(o, 8) & 0x20) != 0; }
+
+u32 func_02096d40(void)
+{
+    u32 r = func_02096a58(1) & 0xff;
+    u8 *p = func_020bca94();
+    s32 i;
+    if (func_020bca7c()->f) {
+        i = 0;
+        goto cond;
+    body:
+        {
+            void *o = func_020b5278(p, 0x4a);
+            s32 a, b;
+            if (z6(o)) goto next;
+            if (t40(o)) goto next;
+            if (!nz4(o)) goto next;
+            a = 0;
+            b = 0;
+            if (!t1(o)) {
+                if (!t4(o)) b = 1;
+            }
+            if (b) {
+                if (!t20(o)) a = 1;
+            }
+            if (a) {
+                if (r > 1) r = (r - 1) & 0xff;
+            }
+        }
+    next:
+        i++;
+        p += 0x48;
+    cond:
+        if (i < 0x12) goto body;
+    }
+    return r;
+}
