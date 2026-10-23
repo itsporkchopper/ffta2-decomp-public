@@ -692,3 +692,14 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `static inline BOOL eq(u32 x, u32 y)` called as `eq(x.f, a)` flips a cmp
   operand order. A global pointer loaded into r4 before the first call
   needs `G *g = &sym;` declared first.
+- Try reusing a param as the result/temp variable before permuting
+  declarations; it fixes param register rotations. A callee-pointer param
+  called in a loop must be called directly, not copied to a local.
+- `if (x < n) return 0; return 1;` gave movcc-then-movcs where
+  `return x >= n` did not. `if (a || b) return;` avoids predicated early
+  returns. `u8 i = r4 - 1; ... i * 4` gives `and #0xff; lsl #2`.
+- Open: absolute pool constants with no relocation (`ldr r0,=0xb`, `=0xd`)
+  passed to func_02041dd0/func_02041e44/func_02041e74; mwcc emits `mov`.
+  Several drafts are blocked only by this (func_0208a94c, func_0208aac4,
+  func_020574dc). Two pool entries for one data symbol that mwcc merges
+  (data_0211c9a8 in func_02084284, func_02084560) are also open.

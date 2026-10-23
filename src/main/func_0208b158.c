@@ -1,0 +1,12 @@
+#include "types.h"
+typedef struct { u8 w, h; u8 pad[10]; u8 *d; } G;
+extern s32 func_020901dc(u32, u32);
+extern s32 func_0208b00c(void);
+u8 *func_0208b158(G *g, u32 x, u32 y)
+{
+    if (func_020901dc(x, y) == 0) return 0;
+    if (func_0208b00c() == 0) return 0;
+    if (x >= g->w) return 0;
+    if (y >= g->h) return 0;
+    return g->d + g->w * y + x;
+}

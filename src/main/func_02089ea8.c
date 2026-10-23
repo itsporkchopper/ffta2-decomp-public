@@ -26,7 +26,7 @@ extern s32 func_0201d61c(void);
 extern s32 func_0201d62c(void);
 extern s32 func_020f1aac(void);
 extern s32 func_020f1b68(void);
-extern void func_020e6338(Q *q);
+extern void func_020e6338(u32 z, Q *q);
 extern u32 func_0205355c(u32 h);
 extern void func_020e639c(void);
 extern void func_0205373c(u32 h);
@@ -40,12 +40,13 @@ s32 func_02089ea8(T *t, u16 b)
     A a;
     Q q;
     u32 h;
-    s32 r = -1;
+    s32 r;
     u32 n = 5;
     s32 i;
     u16 *hp;
 
     p = func_020bcb88();
+    r = -1;
     func_02009594(&bb, 0, 0x4c);
     bb.f20 = 0;
     bb.f24 = 0;
@@ -90,7 +91,7 @@ s32 func_02089ea8(T *t, u16 b)
     q.w[2] = 0;
     q.h10 = 0xfff;
     q.h12 = 0xfff;
-    func_020e6338(&q);
+    func_020e6338(0, &q);
     for (;;) {
         switch (func_0205355c(h)) {
         case 7:

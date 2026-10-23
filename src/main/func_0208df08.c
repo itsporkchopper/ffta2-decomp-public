@@ -1,0 +1,49 @@
+#include "types.h"
+
+extern void func_02009594(void *, s32, s32);
+extern u8 data_0211cbd8[];
+extern u16 *func_020a370c(u8 *);
+extern u16 *func_020a38e8(u16 *, s32);
+
+typedef struct {
+    u8 pad0[4];
+    u16 f4, f6, f8;
+    u8 fa, fb;
+    u32 flag : 1;
+} O;
+
+typedef struct { u8 pad[4]; u32 f4; } I;
+
+s32 func_0208df08(O *o, I *in)
+{
+    s32 a, b;
+    u16 *r;
+    func_02009594(o, 0, 0x30);
+    o->f8 = 0x7fff;
+    o->fa = 0x1f;
+    if (in->f4 & 0x40) {
+        if (in->f4 & 0x100) {
+            o->fb = 4;
+            a = 0x14;
+            b = 2;
+        } else {
+            o->fb = 3;
+            a = 0x13;
+            b = 1;
+        }
+        if (in->f4 & 0x80) {
+            o->flag = 1;
+        }
+    } else {
+        o->fb = 2;
+        a = 0x12;
+        b = 0;
+    }
+    r = func_020a370c(data_0211cbd8);
+    if (r == 0) return 7;
+    r = func_020a38e8(r, a);
+    if (r == 0) return 7;
+    o->f4 = r ? r[0] : 0;
+    o->f6 = r ? r[1] : 0;
+    return b;
+}
