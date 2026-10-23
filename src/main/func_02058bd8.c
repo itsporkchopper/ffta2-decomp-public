@@ -1,0 +1,83 @@
+#include "types.h"
+
+typedef struct { u8 pad[0x150]; u8 *f150; } I;
+typedef struct N { struct N *next; u8 pad[0xc]; I *p10; } N;
+typedef struct O { u8 pad[0x74]; N *f74; u8 pad2[0x62]; u16 fda; } O;
+typedef struct {
+    u8 pad[0x2000];
+    u8 pad2[0x5ac];
+    u8 *f5ac;
+    N **f5b0;
+    N *f5b4[5];
+} W;
+
+extern u32 func_020585b4(W *, O *, u32, u32, u32, u32, u32, u32, u32, u32);
+extern void func_02059454(W *, O *, u32);
+extern N *func_02058ba4(O *);
+extern u8 *func_02041624(u8 *, u8 *);
+extern u8 *func_020415ec(u8 *, u8 *);
+extern u8 *func_020415a0(u8 *, u8 *);
+extern void *func_0205d820(O *);
+extern u32 func_02065d94(void *);
+extern void func_02040658(I *, u8 *);
+extern void func_02040640(I *, u8 *);
+
+#pragma opt_common_subs off
+#pragma opt_strength_reduction off
+u32 func_02058bd8(W *w, O *o, u32 a, u32 b, u32 p4, u32 p5, u8 p6, u32 p7, u32 p8)
+{
+    u32 r;
+    N *q;
+    s32 i;
+    N *p;
+    u32 off;
+    if (o->fda & 0x100) {
+        r = func_020585b4(w, o, a, b, p4, p5, p6, (o->fda & 4) != 0, p7, p8);
+    } else {
+        r = func_020585b4(w, o, a, b, p4, p5, p6, (o->fda & 4) != 0, p7, p8);
+        if (p5 != 0) {
+            func_020585b4(w, o, a, b, 1, p5, p6, (o->fda & 4) == 0, p7, p8);
+        }
+    }
+    if (p4 != 0) return r;
+    if (r != 0) func_02059454(w, o, 0);
+    if (o->f74 != 0) {
+        if (o->f74->p10->f150 == 0) {
+            q = func_02058ba4(o);
+            if (q != 0) {
+                q->p10->f150 = func_020415ec(q->p10->f150, (u8 *)o + 0x1c);
+            }
+            o->f74->p10->f150 = (u8 *)o + 0x1c;
+        } else if (func_02041624(o->f74->p10->f150, (u8 *)o + 0x1c) == 0) {
+            q = func_02058ba4(o);
+            if (q != 0) {
+                q->p10->f150 = func_020415ec(q->p10->f150, (u8 *)o + 0x1c);
+            }
+            o->f74->p10->f150 = func_020415a0(o->f74->p10->f150, (u8 *)o + 0x1c);
+        }
+    }
+    if (func_02065d94(func_0205d820(o)) != 0) {
+        i = 0;
+        goto cond;
+    body:
+        if (w->f5b0[i] != 0) {
+            off = i * 0x54;
+            if (func_02041624(w->f5b0[i]->p10->f150, w->f5ac + off) == 0) {
+                p = w->f5b4[i];
+                goto icond;
+            ibody:
+                if (func_02041624(w->f5b4[i]->p10->f150, w->f5ac + off) != 0) {
+                    func_02040658(w->f5b4[i]->p10, w->f5ac + off);
+                }
+                p = p->next;
+            icond:
+                if (p != 0) goto ibody;
+                func_02040640(w->f5b0[i]->p10, w->f5ac + off);
+            }
+        }
+        i++;
+    cond:
+        if (i < 5) goto body;
+    }
+    return r;
+}

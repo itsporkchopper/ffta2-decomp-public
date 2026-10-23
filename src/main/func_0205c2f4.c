@@ -1,0 +1,48 @@
+#include "types.h"
+
+typedef struct T {
+    u8 pad[0x10];
+    u8 f10;
+    u8 f11;
+    u16 f12;
+    void *f14;
+    void *f18;
+} T;
+
+typedef struct A {
+    u16 f0;
+    u16 f2;
+    s32 f4;
+    s32 f8;
+    void *fc;
+} A;
+
+extern T *func_02064358(void *, void *);
+extern u8 func_02064d9c(void *);
+extern A *func_020427d8(u32);
+extern void func_02059e2c(void);
+
+void func_0205c2f4(void *a, void *b, u16 c, u16 d, s32 e, u8 f)
+{
+    T *t = func_02064358(a, b);
+    A *p;
+    float v;
+    t->f10 = 6;
+    t->f12 = 1;
+    t->f11 = func_02064d9c(b);
+    t->f14 = func_02059e2c;
+    p = t->f18 = func_020427d8(0x10);
+    p->fc = b;
+    p->f0 = c;
+    p->f2 = d;
+    if (1.0f / (float)e > 0) {
+        v = 0.5f + 4096.0f * (1.0f / (float)e);
+    } else {
+        v = 4096.0f * (1.0f / (float)e) - 0.5f;
+    }
+    p->f4 = (s32)v;
+    p->f8 = f;
+    t = func_02064358(a, b);
+    t->f10 = 7;
+    t->f12 = 1;
+}

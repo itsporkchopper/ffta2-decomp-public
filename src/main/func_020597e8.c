@@ -1,0 +1,91 @@
+#include "types.h"
+extern void *func_0205d828(void *a);
+extern void *func_02057dcc(void *a);
+extern u32 func_0201eb88(s32 z);
+extern void func_0205e984(void *n, s32 v);
+extern void func_0205e974(void *n, s32 v);
+extern void func_0203f468(void *p);
+extern u32 func_020b4e18(u32 id, s32 n);
+extern s32 func_0205975c(void *a);
+extern void func_02059a48(void *n, s32 f);
+extern s32 func_02065d94(u32 id);
+extern void *func_02042798(s32 n);
+extern void func_02009594(void *p, s32 v, s32 n);
+extern void func_020406bc(void *p);
+extern void func_0205cce4(void *n);
+extern void *func_020415d8(void *l, void *n);
+extern void func_02059be4(void *a, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
+extern void func_020642a0(void *a, void *n, s32 z);
+extern void *func_02064358(void *a, void *n);
+extern void func_020e6f78(u32 id);
+
+static inline BOOL fl(u32 id) { return (func_020b4e18(id, 8) & 0x20) != 0; }
+static inline BOOL lt(u32 c) { return c < 0xff; }
+typedef struct N {
+    u8 p0[0xc]; u32 fc; u32 f10; u32 f14; u32 f18; u8 f1c[0xc]; u8 p1[0x28 - 0x28 + 0]; 
+} N;
+typedef struct { u8 p[0xc]; u32 fc; u32 f10; u32 f14; u32 f18; u8 f1c[0x0c]; void *f28; u8 q[0x64 - 0x2c]; u32 f64; u8 r[0xef - 0x68]; u8 fef; } M;
+typedef struct { u8 q[0x48]; u32 f48; u8 r[0x54 - 0x4c]; } E;
+typedef struct { u8 q[0x5a0]; void *f5a0; u32 f5a4; void *f5a8; E *f5ac; void *f5b0; } S;
+typedef struct { u8 p[0x2000]; S s; } A;
+typedef struct { u8 p[0x10]; u8 f10; u8 f11; u16 f12; } O;
+
+#pragma opt_strength_reduction off
+void *func_020597e8(A *a, u32 id, u32 c, u32 d, u32 e)
+{
+    M *n;
+    s32 v;
+    u32 base;
+    s32 i;
+    void *t = func_0205d828(a);
+    if (t != 0) return t;
+    n = func_02057dcc(a);
+    base = *(u32 *)0x027ffc3c;
+    n->f10 = base + func_0201eb88(0);
+    n->f14 = 0x5d588b65;
+    n->f18 = 0x269ec3;
+    func_0205e984(n, 0x7fff);
+    func_0205e974(n, 0x1f);
+    n->fc = id;
+    func_0203f468(n->f1c);
+    if (fl(id)) v = 5; else v = func_0205975c(a);
+    n->f64 = v;
+    n->f28 = n->f1c;
+    func_02059a48(n, 1);
+    n->fef = 0x1f;
+    if (func_02065d94(id) != 0) {
+        if (a->s.f5ac == 0) {
+            a->s.f5ac = func_02042798(0x1a4);
+            func_02009594(a->s.f5ac, 0, 0x1a4);
+            i = 0;
+            goto cond;
+body:
+            func_020406bc((u8 *)a->s.f5ac + i * 0x54);
+            *(void **)((u8 *)a->s.f5ac + i * 0x54 + 0xc) = (u8 *)a->s.f5ac + i * 0x54;
+            *(s32 *)((u8 *)a->s.f5ac + i * 0x54 + 0x48) = func_0205975c(a);
+            i++;
+cond:
+            if (i < 5) goto body;
+        }
+        a->s.f5b0 = func_02042798(0x14);
+        func_02009594(a->s.f5b0, 0, 0x14);
+        a->s.f5a8 = n;
+    }
+    func_0205cce4(n);
+    a->s.f5a0 = func_020415d8(a->s.f5a0, n);
+    switch (c < 0xff) {
+    default:
+        func_02059be4(a, n, c, d, e, 0, 0);
+        break;
+    case 0:
+        func_020642a0(a, n, 0);
+        {
+            O *o = func_02064358(a, n);
+            o->f10 = 0xc;
+            o->f12 = 0x101;
+        }
+        break;
+    }
+    func_020e6f78(id);
+    return n;
+}

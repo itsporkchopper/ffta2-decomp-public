@@ -1,0 +1,62 @@
+#include "types.h"
+typedef struct { u8 pad[4]; u16 h4; } A;
+typedef struct { u8 pad[0x20]; u32 lo : 21; u32 f : 1; } B;
+typedef struct { u8 pad[0xc]; void (*cb)(s32); } V;
+extern A *func_020cb14c(u32 h);
+extern B *func_020cb068(u32 h);
+extern u32 func_020624e4(u8 *o, s32 op, u32 id, u8 mode, u16 *a, u16 *b);
+extern u8 *func_0205d820(u8 *o);
+extern u32 func_020622f8(u8 *o, s32 x);
+extern void func_02059018(u32 a, u8 *o, u32 r, s32 z);
+extern s32 func_0205e880(u32 a, u8 *o, s32 b, u32 r, u32 h1, u32 h2, s32 z);
+extern s32 func_0205e7b4(u32 a, u8 *o, s32 b, u32 r, u32 h1, u32 h2, s32 z, s32 y, s32 x);
+extern void func_020628dc(u8 *o, u32 r, u32 id, s32 i, BOOL f);
+u32 func_02062ab4(u32 a, u8 *o, u32 id, u32 k, u16 h, u8 mode, s32 flag, V *v)
+{
+    u16 b1;
+    u16 b2;
+    u16 b3;
+    u16 b4;
+    u32 r;
+    s32 op;
+    op = func_020cb14c(h)->h4;
+    if (op == 0xffff) {
+        if (func_020cb068(h)->f && flag != 0) op = 0xfffd;
+    }
+    if (flag != 0) {
+        r = func_020624e4(o, op, k, mode, &b1, &b2);
+    } else {
+        r = func_020624e4(o, op, id, mode, &b1, &b2);
+    }
+    if ((u16)(func_020622f8(func_0205d820(o), 0) + 0xff86) <= 1) {
+        if (r == 0x36) r = 7;
+    }
+    if (r == 0xff) goto end;
+    func_02059018(a, o, r, 0);
+    if (id == 0 || b1 == 0) goto end;
+    if (flag != 0) {
+        func_020624e4(o, op, id, mode, &b3, &b4);
+w1:
+        if (func_0205e7b4(a, o, 1, r, b3, b4, 0, 1, 1) == 0) {
+            v->cb(1);
+            goto w1;
+        }
+        func_020628dc(o, r, id, 1, (*(u16 *)(o + 0xda) & 4) != 0);
+        if (b3 == b1) goto end;
+w2:
+        if (func_0205e7b4(a, o, 2, r, b1, b2, 0, 1, 1) == 0) {
+            v->cb(1);
+            goto w2;
+        }
+        func_020628dc(o, r, k, 2, (*(u16 *)(o + 0xda) & 4) != 0);
+    } else {
+w3:
+        if (func_0205e880(a, o, 1, r, b1, b2, 0) == 0) {
+            v->cb(1);
+            goto w3;
+        }
+        func_020628dc(o, r, id, 1, (*(u16 *)(o + 0xda) & 4) != 0);
+    }
+end:
+    return r;
+}

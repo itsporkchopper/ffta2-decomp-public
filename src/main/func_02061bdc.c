@@ -1,0 +1,59 @@
+#include "types.h"
+
+typedef struct Q {
+    u8 p0[0xc];
+    s32 fc;
+} Q;
+
+extern u32 func_0201ead8(void);
+extern u32 func_0201eae8(void);
+extern s32 func_02044108(void);
+extern void func_02044158(u8 *x, u8 *y);
+extern Q *func_0205d784(s32 a, s32 x, s32 y);
+extern void func_020479fc(s32 a, s32 b);
+extern s32 func_020adb74(void);
+extern void func_02061b44(s32 a, s32 b, s32 c);
+extern void func_020ac718(s32 a);
+extern s32 func_020b4e18(s32 a, s32 b);
+
+static inline s32 chk(s32 id)
+{
+    return (func_020b4e18(id, 8) & 0x20) != 0;
+}
+
+s32 func_02061bdc(s32 a, s32 b, s32 c, s32 unused, s32 d)
+{
+    u8 xy[2];
+    u32 k1, k2;
+    s32 r;
+    Q *p;
+
+    k1 = func_0201ead8();
+    k2 = func_0201eae8();
+    if (d != 0) k1 = (u16)(k1 | 0x100);
+    if (((k1 | k2) & 0x300) == 0) {
+        if (func_02044108() != 0) {
+            func_02044158(&xy[1], &xy[0]);
+            p = func_0205d784(a, xy[1], xy[0]);
+            if (p != 0) r = p->fc;
+            else r = 0;
+            func_020479fc(r, 1);
+            return r;
+        }
+        return b;
+    }
+    if (b == 0) {
+        func_02061b44(a, func_020adb74(), 1);
+        return c;
+    }
+    if (k1 & 0x200) r = 1;
+    else if (k2 & 0x200) r = 3;
+    else if (k1 & 0x100) r = 2;
+    else if (k2 & 0x100) r = 4;
+    func_020ac718(r);
+    r = func_020adb74();
+    if (b != r) {
+        if (!chk(r)) func_02061b44(a, r, 0);
+    }
+    return r;
+}

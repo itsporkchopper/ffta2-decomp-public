@@ -1,0 +1,67 @@
+#include "types.h"
+
+extern u8 *func_020bca94(void);
+extern s32 func_02061da8(s32 a);
+extern void func_0205d8f0(s32 a, s32 b);
+extern void func_02062f00(s32 a, s32 b, s32 c);
+extern void func_0205d878(s32 a, s32 b);
+extern s32 func_020b5278(u8 *p, s32 b);
+extern s32 func_020b4e18(s32 a, s32 b);
+extern s32 func_0205d8d0(s32 a);
+extern s32 func_0205d8b0(s32 a);
+
+static inline s32 isz(s32 id)
+{
+    return func_020b4e18(id, 6) == 0;
+}
+
+static inline s32 chk(s32 id, s32 m)
+{
+    return (func_020b4e18(id, 8) & m) != 0;
+}
+
+#pragma opt_lifetimes off
+
+s32 func_02061ec0(s32 a)
+{
+    s32 res;
+    s32 i;
+    s32 o;
+    u8 *p;
+    s32 flag;
+
+    p = func_020bca94();
+    res = func_02061da8(a);
+    func_0205d8f0(a, 0);
+    func_02062f00(a, 0x3b, 0);
+    func_0205d878(a, 0);
+    func_02062f00(a, 0x35, 0);
+    i = 0;
+    goto cond;
+body:
+    o = func_020b5278(p, 0x4a);
+    if (o == 0) goto next;
+    if (isz(o)) goto next;
+    if (chk(o, 0x20)) goto next;
+    flag = 0;
+    if (chk(o, 0x20)) {
+        if (chk(o, 0x1000)) flag = 1;
+    }
+    if (flag != 0) goto next;
+    flag = func_0205d8d0(o);
+    if (flag == a) {
+        func_0205d8f0(o, 0);
+        func_02062f00(o, 0x3b, 0);
+    }
+    flag = func_0205d8b0(o);
+    if (flag == a) {
+        func_0205d878(o, 0);
+        func_02062f00(o, 0x35, 0);
+    }
+next:
+    i++;
+    p += 0x48;
+cond:
+    if (i < 0x12) goto body;
+    return res;
+}

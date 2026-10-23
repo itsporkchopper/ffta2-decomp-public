@@ -592,3 +592,5 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   first.
 - A lone `bx lr` symbol after a function ending in an unconditional `b` is
   that function's unreachable epilogue; `find_fragments.py --merge` folds it.
+- A loop test re-reading a field the body just stored needs a
+  `((volatile T *)o)->f` read in the test.

@@ -1,0 +1,39 @@
+#include "types.h"
+
+typedef struct P {
+    u8 p0[0x74];
+    void *f74;
+} P;
+
+extern s32 func_020a0788(void);
+extern void func_020a0798(s32 a);
+extern s32 func_020b4e18(s32 a, s32 b);
+extern void func_020479fc(s32 a, s32 b);
+extern u8 *func_0205d828(s32 a, s32 b);
+extern s32 func_020b5424(s32 a, s32 b);
+extern void func_02092114(u8 *out, u8 *in);
+extern void func_020a06e4(s32 a, s32 b);
+
+void func_02061b44(s32 a, s32 id, s32 c)
+{
+    u8 buf[4];
+    s32 y, x, s;
+    u8 *p;
+
+    x = c;
+    s = func_020a0788();
+    func_020a0798(0);
+    func_020b4e18(id, 1);
+    func_020479fc(id, x);
+    p = func_0205d828(a, id);
+    if (p == 0) {
+        x = (u8)func_020b5424(id, 0x2e);
+        y = (u8)func_020b5424(id, 0x2f);
+    } else {
+        func_02092114(buf, p + 0x30);
+        x = buf[0];
+        y = buf[2];
+    }
+    func_020a06e4(x, y);
+    func_020a0798(s);
+}

@@ -20,12 +20,13 @@ extern void func_0203f4bc(u32, I *, I *);
 extern void func_02065e5c(void *, N *, u32, u32);
 extern void func_0203ed18(I *, u32, u32);
 
+#pragma opt_lifetimes off
 void func_0205848c(W *w, void *o, u32 msg, u32 a3)
 {
     s32 i;
     s32 z;
-    N *n;
     u32 t;
+    N *n;
     const u16 *tab = data_02119c70;
     if (msg != 0x91) return;
     i = z = 0;

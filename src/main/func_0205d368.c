@@ -13,6 +13,9 @@ s32 func_0205d368(u8 *out, void *o, u32 x, u32 y)
     u32 i;
     const s8 *t;
     u8 *q;
+    u32 i2, i3;
+    const s8 *t2, *t3;
+    u8 *q2, *q3;
     if (x == 0xff) x = (u8)func_020b5424(o, 0x2e);
     if (y == 0xff) y = (u8)func_020b5424(o, 0x2f);
     if (func_02065d94(o) != 0) {
@@ -21,12 +24,16 @@ s32 func_0205d368(u8 *out, void *o, u32 x, u32 y)
             out[1] = y;
             q = out + 2;
             t = data_02119c8a;
-            for (i = 0; i < 5; i++) {
-                q[0] = x + t[0];
-                q[1] = y + t[1];
-                t += 2;
-                q += 2;
-            }
+            i = 0;
+            goto c5;
+        b5:
+            q[0] = x + t[0];
+            q[1] = y + t[1];
+            t += 2;
+            q += 2;
+            i++;
+        c5:
+            if (i < 5) goto b5;
         }
         return 6;
     }
@@ -34,14 +41,18 @@ s32 func_0205d368(u8 *out, void *o, u32 x, u32 y)
         if (out != 0) {
             out[0] = x;
             out[1] = y;
-            q = out + 2;
-            t = data_02119c7a;
-            for (i = 0; i < 8; i++) {
-                q[0] = x + t[0];
-                q[1] = y + t[1];
-                t += 2;
-                q += 2;
-            }
+            q2 = out + 2;
+            t2 = data_02119c7a;
+            i2 = 0;
+            goto c8;
+        b8:
+            q2[0] = x + t2[0];
+            q2[1] = y + t2[1];
+            t2 += 2;
+            q2 += 2;
+            i2++;
+        c8:
+            if (i2 < 8) goto b8;
         }
         return 9;
     }
@@ -49,14 +60,18 @@ s32 func_0205d368(u8 *out, void *o, u32 x, u32 y)
         if (out != 0) {
             out[0] = x;
             out[1] = y;
-            q = out + 2;
-            t = data_02119c94;
-            for (i = 0; i < 2; i++) {
-                q[0] = x + t[0];
-                q[1] = y + t[1];
-                t += 2;
-                q += 2;
-            }
+            q3 = out + 2;
+            t3 = data_02119c94;
+            i3 = 0;
+            goto c2;
+        b2:
+            q3[0] = x + t3[0];
+            q3[1] = y + t3[1];
+            t3 += 2;
+            q3 += 2;
+            i3++;
+        c2:
+            if (i3 < 2) goto b2;
         }
         return 3;
     }

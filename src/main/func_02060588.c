@@ -50,8 +50,8 @@ s32 func_02060588(u8 *self, R *r)
     cur = &r->f88[r->h80];
     if (cur->b1 != 0xff) nxt = &r->f88[r->h80 + 1];
     else nxt = cur;
-    if (r->h80 == 0) prv = cur;
-    else prv = &r->f88[r->h80 - 1];
+    if (r->h80 != 0) prv = &r->f88[r->h80 - 1];
+    else prv = cur;
 
     if (cur->b1 != 0x30 && cur->b1 != 0x31 && cur->b1 != 0x32 &&
         cur->b1 != 0x10 && cur->b1 != 0x11 && cur->b1 != 0x12) goto go;

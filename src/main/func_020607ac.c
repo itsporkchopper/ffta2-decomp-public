@@ -1,0 +1,14 @@
+#include "types.h"
+
+extern s32 func_0205f450(void);
+extern s32 func_02091bfc(void);
+extern s32 func_02060588(s32 a, s32 b);
+
+s32 func_020607ac(s32 a, s32 b)
+{
+    s32 r = func_0205f450();
+    if (func_02091bfc() == 0) {
+        if (func_02060588(a, b) == 0) return 0;
+    }
+    return r;
+}

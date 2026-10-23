@@ -1,0 +1,64 @@
+#include "types.h"
+
+extern s32 func_02062228(void *);
+extern void func_02090140(u8 *, u8 *);
+extern u32 func_020b5424(void *, s32);
+extern u32 func_02090298(u8, u8);
+extern s32 func_0205d774(u8, u8);
+extern s32 func_0205cc84(void *, s8, s8);
+
+#pragma opt_lifetimes off
+s32 func_0205c400(void *a, void *b, u8 *c, u8 *d)
+{
+    u8 buf[2];
+    s8 sr;
+    u8 r;
+    u8 x;
+    s32 cnt;
+    s32 k;
+    s32 col;
+    s32 j;
+    s32 base;
+    s32 row;
+    u8 y;
+    if (func_02062228(a) == 0) {
+        return 0;
+    }
+    func_02090140(&buf[1], &buf[0]);
+    x = func_020b5424(a, 0x2e);
+    y = func_020b5424(a, 0x2f);
+    base = (u8)(y + 2);
+    j = 0;
+    goto cj;
+bj:
+    row = base + j;
+    if (row > buf[0]) {
+        goto done;
+    }
+    r = row;
+    sr = r;
+    cnt = 0;
+    k = -1;
+    goto ck;
+bk:
+    col = x - k;
+    if (func_02090298(col, r) & 4) {
+        cnt++;
+    }
+    if (func_0205d774(col, r) == 0) {
+        if (func_0205cc84(b, (u8)col, sr) != 0) {
+            *c = col;
+            *d = row;
+            return 1;
+        }
+    }
+    k++;
+ck:
+    if (k <= 1) goto bk;
+    if (cnt >= 3) goto done;
+    j++;
+cj:
+    if (j < 0x20) goto bj;
+done:
+    return 0;
+}

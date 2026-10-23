@@ -1,0 +1,188 @@
+#include "types.h"
+typedef struct { s32 x, y, z; } V;
+extern void *func_0205d820(void *o);
+extern u32 func_020b5424(void *o, s32 n);
+extern u32 func_020b4e18(void *o, s32 n);
+extern void func_0205d9f8(void *o, u8 *a, u8 *b);
+extern s32 func_020475bc(s32 a, s32 b);
+extern s32 func_02064d9c(void *o);
+extern s32 func_02064510(s32 a, s32 b);
+extern s32 func_02062464(void *o);
+extern s32 func_020623ec(void *o);
+extern void func_02059be4(void *a, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
+extern void func_02059b60(void *a, void *n, s32 f);
+extern void func_02059264(void *o, s32 v);
+extern void func_02059694(void *o, s32 v);
+extern s32 func_020429d8(s32 a, s32 b, s32 c, s32 d, void *t);
+extern s32 func_02042924(s32 x, s32 y, void *t);
+extern void func_02002d30(V *a, V *b, V *out);
+extern void func_020030c8(s32 t, V *dir, V *base, V *out);
+extern s32 func_02002b60(s32 a, s32 b);
+extern void func_0205e984(void *o, u32 v);
+extern void func_0205e974(void *o, u32 v);
+extern BOOL func_0205a4c4(void *o);
+extern void func_020a2b0c(s32 n);
+extern void func_020b6140(void *o, s32 n);
+extern void func_0206ee84(void *a, s32 b, s32 c, s32 d);
+extern void func_0206edd0(s32 a, void *p, u32 b);
+extern void func_0201f188(void *s);
+extern void *func_020415ec(void *a, void *b);
+
+typedef struct { u8 p[0x12]; u16 f12; } Fc;
+typedef struct {
+    u8 p0[0x30]; s16 x, z, y; u8 p1[6]; u16 f3c, f3e, f40; u8 p2[0xc4 - 0x42]; Fc *fc4; u8 p3[0xf4 - 0xc8]; u8 ff4;
+} Obj;
+typedef struct { void *a; Obj *obj; s8 x; s8 y; s16 m; void (*fn)(void *, void *, void *); void *f10; } St;
+typedef struct { u8 p[0xc]; void (*yield)(s32); } Ctx;
+
+static inline s32 fxm(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
+
+void func_0205a7ac(Ctx *c)
+{
+    //DECL
+    St *s = *(St **)((u8 *)c + 8);
+    u32 t;
+    u8 b11, b10;
+    s32 ang, r7, r4, r6, r8, r9;
+    s32 bx, by;
+    s32 k, v;
+    u16 h[3];
+    V dst, cur, pos, dir;
+    //ENDDECL
+
+    s->obj->ff4 |= 0x80;
+    t = func_020b5424(func_0205d820(s->obj), 0x45);
+    func_0205d9f8(s->obj, &b11, &b10);
+    ang = func_020475bc((s8)(s->x - b11), (s8)(s->y - b10));
+    r7 = func_02064510(ang, func_02064d9c(s->obj));
+    r4 = func_02062464(func_0205d820(s->obj));
+    func_02059be4(s->a, s->obj, r4, func_02064d9c(s->obj), (r7 | 0x82) & 0xff, 0, 1);
+    r9 = (s16)(s->x * 32 + 16);
+    r4 = (s16)(s->y * 32 + 16);
+    bx = (s16)(b11 * 32 + 16);
+    by = (s16)(b10 * 32 + 16);
+    r7 = func_020429d8(bx, by, r9, r4, (void *)t);
+    cur.x = bx << 12;
+    cur.z = by << 12;
+    dst.x = r9 << 12;
+    dst.z = r4 << 12;
+    cur.y = 0;
+    dst.y = 0;
+    func_02002d30(&dst, &cur, &dir);
+    r8 = 0;
+    goto lc;
+lb:
+    func_020030c8(r8, &dir, &cur, &pos);
+    s->obj->x = pos.x >> 12;
+    s->obj->y = pos.z >> 12;
+    r6 = func_02042924(s->obj->x, s->obj->y, (void *)t);
+    if (r7 != 0 || r6 > s->obj->z) s->obj->z = r6;
+    c->yield(1);
+    r8 += 0x333;
+lc:
+    if (r8 <= 0x1000) goto lb;
+    s->obj->x = r9;
+    s->obj->y = r4;
+    if (r7 != 0) {
+        r4 = 1;
+        w1:
+        if (func_0205a4c4(s->obj) == 0) { c->yield(r4); goto w1; }
+        func_02059264(s->obj, 0);
+        func_02059b60(s->a, s->obj, 1);
+        goto end;
+    }
+    r7 = 0;
+    h[0] = s->obj->f3c;
+    h[1] = s->obj->f3e;
+    h[2] = s->obj->f40;
+    r8 = s->obj->z << 12;
+    if (s->m < 0) {
+        r9 = r8 - (r6 << 12);
+        func_020b6140(func_0205d820(s->obj), 0x7d);
+        func_020a2b0c(0);
+        while (r6 < (r8 >> 12)) {
+            r7 += 0xfae;
+            s->obj->z = r8 >> 12;
+            r8 -= r7;
+            v = func_02002b60(r8 - (r6 << 12), r9);
+            v = (s32)(((s64)v * 0x1f000 + 0x800) >> 12);
+            if (v < 0) v = 0;
+            r4 = v >> 12;
+            func_0205e984(s->obj, (u16)(r4 | (r4 << 5) | (r4 << 10)));
+            if (r4 < 8) r4 = 8;
+            func_0205e974(s->obj, r4 & 0xff);
+            c->yield(1);
+        }
+        goto end;
+    }
+    if (s->m == 0 && *(u8 *)t == 2) {
+        r4 = ((r8 - (r6 << 12)) >> 1) + (r6 << 12);
+        func_02059be4(s->a, s->obj, 5, func_02064d9c(s->obj), 4, r7, 1);
+        func_020a2b0c(0x30);
+        r9 = 1;
+        w2:
+        if (func_0205a4c4(s->obj) == 0) { c->yield(r9); goto w2; }
+        c->yield(0x10);
+        r9 = 0;
+        while (r4 < r8) {
+            s->obj->z = r8 >> 12;
+            r7 += 0xfae;
+            r8 -= r7;
+            c->yield(1);
+            if (r9 > 8) { func_020a2b0c(0x31); r9 = 0; }
+            r9++;
+        }
+        k = 0xfae;
+        r7 -= 0xfae;
+        while (r6 < (r8 >> 12)) {
+            s->obj->z = r8 >> 12;
+            r7 -= k;
+            if (r7 < k) r7 = k;
+            r8 -= r7;
+            c->yield(1);
+            if (r9 > 8) { func_020a2b0c(0x31); r9 = 0; }
+            r9++;
+        }
+        s->obj->z = r6;
+        func_02059b60(s->a, s->obj, 1);
+        func_02059be4(s->a, s->obj, 3, func_02064d9c(s->obj), 0, 0, 1);
+        r4 = 1;
+        w3:
+        if (func_0205a4c4(s->obj) == 0) { c->yield(r4); goto w3; }
+        goto end;
+    }
+    r4 = 1;
+    while (r6 < (r8 >> 12)) {
+        s->obj->z = r8 >> 12;
+        r7 += 0xfae;
+        r8 -= r7;
+        c->yield(r4);
+    }
+    s->obj->z = func_02042924(s->obj->x, s->obj->y, (void *)t);
+    r4 = s->m;
+    if (r4 == 0 && s->fn == 0) {
+        func_02059b60(s->a, s->obj, 1);
+        func_02059be4(s->a, s->obj, 3, func_02064d9c(s->obj), 0, 0, 1);
+        goto end;
+    }
+    if (s->fn == 0) func_0206ee84(func_0205d820(s->obj), r4, 0, 0);
+    func_02059264(s->obj, 0);
+    func_020a2b0c(0x12);
+    r4 = func_020623ec(func_0205d820(s->obj));
+    func_02059be4(s->a, s->obj, r4, func_02064d9c(s->obj), 2, 0, 1);
+    func_02059b60(s->a, s->obj, 1);
+end:
+    if (s->fn != 0) s->fn(func_0205d820(s->obj), s->f10, c);
+    s->obj->z = func_02042924(s->obj->x, s->obj->y, (void *)t);
+    if (s->m < 0) {
+        func_02059694(s->obj, 0);
+        func_0206edd0(0xe, h, func_020b4e18(func_0205d820(s->obj), 2) & 0xff);
+    }
+    r4 = 1;
+    w4:
+        if (func_0205a4c4(s->obj) == 0) { c->yield(r4); goto w4; }
+    s->obj->fc4->f12 = 0;
+    s->obj->fc4 = func_020415ec(s->obj->fc4, s->obj->fc4);
+    s->obj->ff4 &= ~0x80;
+    func_0201f188(s);
+}

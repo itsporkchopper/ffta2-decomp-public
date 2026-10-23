@@ -1,0 +1,22 @@
+#include "types.h"
+extern u8 *func_020b5424(u32 o, s32 k);
+s32 func_02062fc8(u32 *a, u32 *b)
+{
+    u32 x = *a;
+    u32 y = *b;
+    u8 *p, *q;
+    s32 u, v;
+    if (x == y) return 0;
+    if (x == 0) return 1;
+    if (y == 0) return -1;
+    p = func_020b5424(x, 0x45);
+    q = func_020b5424(y, 0x45);
+    v = q[1];
+    u = p[1];
+    if (u == v) return 0;
+    if (u == 3) return -1;
+    if (v == 3) return 1;
+    if (u == 4) return -1;
+    if (v == 4) return 1;
+    return 0;
+}

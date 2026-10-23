@@ -1,0 +1,27 @@
+#include "types.h"
+
+typedef struct O {
+    u8 pad[0xd8];
+    u16 fd8;
+    u16 fda;
+    u8 padd[8];
+    void *fe4;
+    void *fe8;
+    u16 fec;
+} O;
+
+extern void func_0205def4(O *, s32);
+extern void func_020486b0(void *, void *, s32, void *, s32);
+extern void func_0205ba54(O *);
+
+void func_0205bac4(O *o, void *b)
+{
+    void *x = o->fe8;
+    if (o->fd8 == 1) {
+        o->fda &= ~0x200;
+        func_0205def4(o, 0x1f);
+        x = o->fe4;
+    }
+    func_020486b0(o->fe4, x, 0x7fff, b, o->fec >> 1);
+    func_0205ba54(o);
+}

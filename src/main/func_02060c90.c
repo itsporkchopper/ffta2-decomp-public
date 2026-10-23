@@ -1,0 +1,26 @@
+#include "types.h"
+
+typedef struct O {
+    u32 id;
+    s16 h4;
+    u8 b6, b7, b8, b9, ba;
+} O;
+
+extern s32 func_020b5424(s32 a, s32 b);
+extern s32 func_020635d0(s32 a, s32 b);
+extern u8 *func_020672ec(void);
+extern u8 *func_020cb59c(s32 a);
+extern s32 func_02060c2c(s32 a, s32 b, s32 c);
+
+void func_02060c90(O *o, s32 id)
+{
+    s32 t;
+    o->id = id;
+    o->h4 = func_020b5424(id, 0x32);
+    o->b9 = func_020635d0(id, 4);
+    t = *(s32 *)(func_020672ec() + 0xc918);
+    o->ba = (t == id);
+    o->b6 = func_02060c2c(id, 0x16, func_020cb59c(0x16)[7]);
+    o->b7 = func_02060c2c(id, 0x17, func_020cb59c(0x17)[7]);
+    o->b8 = func_02060c2c(id, 0x18, func_020cb59c(0x18)[7]);
+}

@@ -1,0 +1,74 @@
+#include "types.h"
+
+extern void func_02048528(u32 a, u32 b, u32 c, u32 d);
+extern void func_0205eca8(void *o);
+extern void func_0205deb0(void *o);
+extern void func_0205ba54(void *o);
+extern void func_020489bc(u32 a);
+extern void func_020489dc(u32 a);
+extern void func_020489fc(u32 a);
+extern void func_02048a1c(u32 a);
+extern void func_02009650(u32 a, u32 b, u32 c);
+
+typedef struct {
+    u8 pad[0xd8];
+    u16 d8;
+    u16 da;
+    u8 pad2[0xe4 - 0xdc];
+    u32 e4;
+    u32 e8;
+    u16 ec;
+} O;
+
+void func_0205def4(O *o, u32 x)
+{
+    u32 a = o->e4;
+    u32 b = x;
+    u32 t;
+    if (a == 0 || (b = o->e8) == 0) return;
+    if (o->da & 0x80) {
+        t = (u16)((s32)o->ec >> 1);
+        if (t != 0) {
+            func_02048528(a, b, t, 0x7fff);
+            func_0205eca8(o);
+            o->da &= ~0x200;
+        }
+    } else if (!(o->da & 0x200)) {
+        u32 e = o->ec;
+        t = (e << 15) >> 16;
+        switch (o->d8) {
+        case 1:
+            if (t == 0) break;
+            func_0205deb0(o);
+            func_0205ba54(o);
+            o->da |= 0x200;
+            break;
+        case 2:
+            if (t == 0) break;
+            func_020489bc(a);
+            func_0205ba54(o);
+            break;
+        case 3:
+            if (t == 0) break;
+            func_020489dc(a);
+            func_0205ba54(o);
+            break;
+        case 4:
+            if (t == 0) break;
+            func_020489fc(a);
+            func_0205ba54(o);
+            break;
+        case 5:
+            if (t == 0) break;
+            func_02048a1c(a);
+            func_0205ba54(o);
+            break;
+        default:
+            func_02009650(b, a, e);
+            func_0205ba54(o);
+            o->da |= 0x200;
+            break;
+        }
+    }
+    o->da &= ~0x2000;
+}

@@ -1,0 +1,33 @@
+#include "types.h"
+#pragma opt_lifetimes off
+
+extern u32 func_02065f28(void *o);
+extern u16 *func_020b4e18(void *o, u32 k);
+extern u32 func_02048a78(u32 a);
+
+u32 func_0205ea6c(void *o, s32 n)
+{
+    u32 res;
+    u16 *p;
+    s32 i;
+    s32 cnt;
+    if (func_02065f28(o) != 0) return 0;
+    p = func_020b4e18(o, 0x25);
+    res = 0;
+    cnt = 0;
+    i = 0;
+    goto cond;
+body:
+    if (p[i] != 0 && func_02048a78(p[i]) != 0) {
+        if (cnt == n) {
+            res = p[i];
+            goto end;
+        }
+        cnt++;
+    }
+    i++;
+cond:
+    if (i < 5) goto body;
+end:
+    return res;
+}

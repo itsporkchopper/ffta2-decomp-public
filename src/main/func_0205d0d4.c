@@ -1,0 +1,29 @@
+#include "types.h"
+typedef struct Nd { struct Nd *next; u32 f4, f8; u32 fc; u32 f10; } Nd;
+typedef struct { u8 pad[0x74]; Nd *f74; Nd *f78; } O;
+extern Nd *func_020415ec(Nd *l, Nd *n);
+extern void func_0205cff8(void *a, u32 b);
+extern void func_0203e398(u32 a, u32 b);
+extern void func_02009594(void *a, s32 b, s32 c);
+
+s32 func_0205d0d4(u8 *a, O *o)
+{
+    Nd *n = o->f78;
+    Nd *r;
+    goto c1;
+b1:
+    if (n == (Nd *)o->f74) return 0;
+    n = n->next;
+c1:
+    if (n != 0) goto b1;
+    goto c2;
+b2:
+    r = o->f78;
+    o->f78 = func_020415ec(r, r);
+    if (*(O **)(a + 0x2000 + 0x5a8) == o) func_0205cff8(a, (u16)r->fc);
+    func_0203e398(*(u32 *)(a + 0x2000 + 0x5a4), r->f10);
+    func_02009594(r, 0, 0x14);
+c2:
+    if (((volatile O *)o)->f78 != 0) goto b2;
+    return 1;
+}

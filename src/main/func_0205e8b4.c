@@ -1,0 +1,33 @@
+#include "types.h"
+
+extern void func_02009650(u32 a, u32 b, u32 c);
+extern void func_0205eca8(void *o);
+extern void func_0205def4(void *o, u32 a);
+
+typedef struct {
+    u8 pad[0xd8];
+    u16 d8;
+    u16 da;
+    u8 pad2[0xe4 - 0xdc];
+    u32 e4;
+    u32 e8;
+    u16 ec;
+} O;
+
+void func_0205e8b4(O *o, u32 x)
+{
+    u32 a, b;
+    if (x != 0) {
+        o->da |= 0x80;
+        return;
+    }
+    o->da &= ~0x80;
+    a = o->e4;
+    if (a == 0 || (b = o->e8) == 0) return;
+    if (o->d8 != 1) {
+        func_02009650(b, a, o->ec);
+        func_0205eca8(o);
+        return;
+    }
+    func_0205def4(o, 0x1f);
+}
