@@ -5,6 +5,9 @@
     match.py asm FUNC             original disassembly with symbol names
     match.py check FUNC [SRC]     compile SRC (default: its source path) and
                                   compare against the original bytes
+    match.py score FUNC [SRC]     one number: instructions that differ after
+                                  aligning both listings (0 = MATCH); use it
+                                  to rank variants in order/permutation searches
     match.py add FUNC             register SRC as a complete delinks file
     match.py next [MODULE] [N]    list unmatched functions, smallest first
 
@@ -359,6 +362,38 @@ def next_unmatched(module: str | None, count: int):
         print(f"{s.name} {s.module} {s.addr:#010x} size={s.size:#x} {s.mode}")
 
 
+def _norm_insn(x: str) -> str:
+    x = re.sub(r"\s*@ 0x[0-9a-f]+", "", x)
+    x = re.sub(r"\b(b[a-z]*)\s+0x[0-9a-f]+", r"\1 T", x)
+    return re.sub(r"\[pc, #\d+\]", "[pc]", x)
+
+
+def score(func: str, src: Path | None, mwcc: str) -> int:
+    """Aligned diff size; 0 for a match, 99999 if it does not compile."""
+    import contextlib
+    import difflib
+    import io
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        ok = check(func, src, mwcc)
+    if ok:
+        return 0
+    out = buf.getvalue()
+    if out.startswith("COMPILE ERROR") or "does not define" in out:
+        return 99999
+    left, right = [], []
+    for line in out.splitlines():
+        m = re.match(r"^[! ]\s*[0-9a-f]+ (.*?)\s*\| ?(.*)$", line)
+        if m:
+            a, b = m.group(1).strip(), m.group(2).strip()
+            if a:
+                left.append(_norm_insn(a))
+            if b:
+                right.append(_norm_insn(b))
+    sm = difflib.SequenceMatcher(None, left, right, autojunk=False)
+    return max(1, sum(max(i2 - i1, j2 - j1) for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag != "equal"))
+
+
 def main(argv):
     if len(argv) < 1:
         print(__doc__)
@@ -373,6 +408,8 @@ def main(argv):
         show_asm(argv[1])
     elif op == "check":
         return 0 if check(argv[1], Path(argv[2]) if len(argv) > 2 else None, mwcc) else 1
+    elif op == "score":
+        print(score(argv[1], Path(argv[2]) if len(argv) > 2 else None, mwcc))
     elif op == "add":
         add(argv[1], mwcc)
     elif op == "remove":

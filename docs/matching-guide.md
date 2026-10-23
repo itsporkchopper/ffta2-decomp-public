@@ -664,3 +664,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - A redundant `if (m == 0) return -1;` after an inner loop keeps a variable
   live and fixed a register-sharing mismatch. A thunk `mov r2,#K; bx` is a
   tail call with a constant trailing arg.
+- `python3 tools/match.py score FUNC [variant.c]` prints one number: the
+  instructions that differ after aligning both listings (0 = MATCH, 99999 =
+  compile error). Use it to rank variants in declaration/statement-order
+  searches instead of writing a scorer or counting `!` lines.
