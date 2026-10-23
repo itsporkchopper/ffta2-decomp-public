@@ -112,3 +112,6 @@ _ll_udiv
 _s32_div_f
 _u32_div_f
 func_0201de40
+func_0200213c
+func_02002160
+func_02002184
