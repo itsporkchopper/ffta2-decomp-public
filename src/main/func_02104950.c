@@ -1,0 +1,68 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad[0x1c];
+    s32 f1c;
+    s32 f20;
+    u8 pad2[4];
+} E;
+
+extern E data_021322cc[];
+extern E data_0213231c[];
+extern E data_02132344[];
+extern s32 data_02132240;
+
+extern void func_02009594(void *, s32, s32);
+extern s32 func_020978fc(void);
+extern void func_02101bc0(void *, s32, s32);
+extern s32 func_021022bc(void *);
+extern void func_0210414c(void);
+extern void func_021023e4(void *, s32);
+extern s32 func_02102514(void *);
+
+typedef struct {
+    u32 pad : 8;
+    u32 f : 5;
+} R;
+
+typedef struct {
+    u8 pad[0xc];
+    void (*cb)(s32);
+} W;
+
+void func_02104950(W *w)
+{
+    func_02009594(data_021322cc, 0, 0x28);
+    data_021322cc[0].f1c = -1;
+    data_021322cc[0].f20 = 5;
+    func_02009594(data_0213231c, 0, 0x28);
+    data_021322cc[2].f1c = -1;
+    data_021322cc[2].f20 = 5;
+    func_02009594(data_02132344, 0, 0x28);
+    data_021322cc[3].f1c = -1;
+    data_021322cc[3].f20 = 5;
+    if (func_020978fc() == 0) {
+        func_02101bc0(data_021322cc, 0x15, 2);
+        ((volatile R *)0x4001000)->f = 1;
+    } else {
+        func_02101bc0(data_021322cc, 0x16, 2);
+        ((volatile R *)0x4001000)->f = 0x1f;
+    }
+    func_02101bc0(data_0213231c, 0x21, 2);
+    func_02101bc0(data_02132344, 0x22, 2);
+w1:
+    if (func_021022bc(data_021322cc) == 0 || func_021022bc(data_0213231c) == 0 || func_021022bc(data_02132344) == 0) {
+        w->cb(1);
+        goto w1;
+    }
+    func_0210414c();
+    func_021023e4(data_021322cc, 0);
+    func_021023e4(data_0213231c, 2);
+    func_021023e4(data_02132344, 3);
+w2:
+    if (func_02102514(data_021322cc) == 0 || func_02102514(data_0213231c) == 0 || func_02102514(data_02132344) == 0) {
+        w->cb(1);
+        goto w2;
+    }
+    data_02132240 = 1;
+}

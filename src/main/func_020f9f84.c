@@ -26,6 +26,7 @@ extern void func_02001f20(void *, void *, s32, s32, s32);
 extern void func_020021a8(M44 *, void *, void *);
 extern void func_02002018(void *, void *, s32, s32, s32);
 extern void func_ov000_01ffcab4(SA *, void *, SB *, u32, SC *, u32, u32, u32, u32, u32, u32, u32);
+#pragma opt_propagation off
 void func_020f9f84(O *o)
 {
     SA a;

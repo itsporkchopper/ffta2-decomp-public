@@ -1,0 +1,26 @@
+#include "types.h"
+typedef struct { u16 a, b, c, d; } T;
+extern s32 func_0210a3d0(void);
+extern u32 func_020d3a5c(void);
+extern T *func_020cb400(u32 id);
+extern s32 func_020f2058(u32 id);
+s32 func_02108450(u16 id, s32 k)
+{
+    u32 v;
+    T *t;
+    if (k != func_0210a3d0()) {
+        return 0;
+    }
+    if (k == 7) {
+        v = func_020d3a5c();
+        t = func_020cb400(id);
+        if (id == 0x19f || id == 0x1a0 || (u16)(id - 0x1ab) <= 3) {
+            return 0;
+        }
+        if (t->d == 0 || v >= t->d) {
+            return 1;
+        }
+        return 0;
+    }
+    return func_020f2058(id);
+}

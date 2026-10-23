@@ -22,9 +22,11 @@ static inline s32 done(S *p)
 }
 
 #pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 void func_020fee04(S *o)
 {
     s32 i;
+    s32 nn;
     u32 r6;
     u32 r4;
     u8 sa;
@@ -52,7 +54,8 @@ void func_020fee04(S *o)
             o->h82 = 8;
             return;
         }
-        o->h82 = 0x3c - 0x10;
+        o->h82 = 0x3c;
+        o->h82 = o->h82 - 0x10;
         o->h82 = o->h82 - ((o->b85 - 1) << 3);
         o->b7c = 4;
         break;
@@ -64,9 +67,10 @@ void func_020fee04(S *o)
         if (done(o->f94[i]) == 0) goto e1;
         i++;
     c1:
-        if (i < o->b85) goto b1;
+        nn = o->b85;
+        if (i < nn) goto b1;
     e1:
-        if (i < o->b85) return;
+        if (i < nn) return;
         r6 = func_0201ead8();
         r4 = func_020ca450();
         if (func_020ca3f8(&sa, &sb) != 0) {

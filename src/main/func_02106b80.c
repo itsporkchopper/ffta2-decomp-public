@@ -1,0 +1,59 @@
+#include "types.h"
+
+typedef struct { u32 f0; u32 f4; u32 f8; void (*fc)(s32); } S;
+typedef struct { u32 f0; u32 f4; u8 f8; u8 f9; } L;
+extern u8 data_0211e838[];
+extern u8 data_0211e844[];
+extern u32 data_0212f280;
+extern void func_0211431c(void);
+extern void func_0211426c(void);
+extern void func_020a4768(void *);
+extern void func_020a477c(void *);
+extern void func_02107130(void);
+extern u32 func_020a4850(void *, u32);
+extern void func_020a4ed4(s32, s32);
+extern void func_020a512c(s32);
+extern void func_020cad6c(s32, s32);
+extern s32 func_020a3ef4(void);
+extern s32 func_020a5178(void);
+extern s32 func_020cae38(void);
+extern void func_020e0f28(void);
+
+void func_02106b80(S *a, s32 b)
+{
+    L l;
+    s32 i;
+    if (b == 0) {
+        func_0211431c();
+        func_0211426c();
+    }
+    func_020a4768(&l);
+    l.f4 = (u32)data_0211e838;
+    l.f8 = 2;
+    l.f9 = 3;
+    func_020a477c(&l);
+    func_02107130();
+    if (b == 0) {
+        data_0212f280 = func_020a4850(data_0211e844, 2);
+    }
+    if (b == 0) {
+        i = 0;
+        goto cond;
+    body:
+        func_020a4ed4(i, 4);
+        i++;
+    cond:
+        if (i < 3) goto body;
+        func_020a512c(5);
+    }
+    if (b == 0) {
+        func_020cad6c(0x19, -1);
+        func_020cad6c(0x1a, -1);
+    }
+    for (;;) {
+        if (func_020a3ef4() != 0 && func_020a5178() != 0 && func_020cae38() != 0) break;
+        a->fc(1);
+    }
+    if (b != 0) return;
+    func_020e0f28();
+}

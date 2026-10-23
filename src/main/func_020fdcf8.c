@@ -1,0 +1,37 @@
+#pragma opt_strength_reduction off
+#include "types.h"
+typedef struct { u16 h; u8 b; u8 pad; } E;
+typedef struct { u8 pad[0x8a]; E e[3]; } O;
+extern const s16 data_02114774[];
+extern const u16 data_0211b614[];
+extern void *func_020b1888(void *p, u32 id);
+extern void func_020b0bb8(void *e, u32 v);
+void func_020fdcf8(O *o)
+{
+    u8 *t;
+    s32 i;
+    u32 v;
+    u32 w;
+    E *e;
+    i = 0;
+    t = (u8 *)o + 0x8a;
+    goto c;
+b:
+    w = *(u16 *)(t + (i << 2));
+    e = (E *)(t + (i << 2));
+    v = 0;
+    if (w == 0) {
+        e->h = 0x24;
+    } else {
+        e->h = w - 1;
+    }
+    if (e->h < 0x18) {
+        s32 x = (s32)e->h << 15;
+        s32 s = data_02114774[(u16)(x / 24) >> 4 << 1];
+        v = ((s * 31) / 4096) & 0xff;
+    }
+    func_020b0bb8(func_020b1888((u8 *)o + 0x24, data_0211b614[e->b]), v);
+    i++;
+c:
+    if (i < 3) goto b;
+}

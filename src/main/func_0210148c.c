@@ -1,0 +1,204 @@
+#include "types.h"
+
+typedef struct {
+    u32 pad[2];
+    s32 mode;
+    void (*cb)(s32);
+} Cb;
+
+extern s32 data_0211e718;
+extern struct { u32 f0; u32 f4; u32 f8; u32 fc; } data_02131cf0;
+
+#define XC2(a, b) a##b
+#define XC(a, b) XC2(a, b)
+#define WAIT_Z(f) goto XC(c, __LINE__); XC(b, __LINE__): p->cb(1); XC(c, __LINE__): if (f() == 0) goto XC(b, __LINE__)
+#define WAIT_NZ(f) goto XC(c, __LINE__); XC(b, __LINE__): p->cb(1); XC(c, __LINE__): if (f() != 0) goto XC(b, __LINE__)
+
+extern s32 func_02086dfc(s32);
+extern s32 func_02087e78(s32);
+extern void func_020880d8(s32, s32);
+extern void func_02088108(s32, s32);
+extern void func_020880bc(s32, s32);
+extern void func_020880f0(s32, s32);
+extern void func_021013f4(void);
+extern void func_02101304(void);
+extern void func_0210137c(void);
+extern void func_020a1b3c(s32);
+extern void func_020ab9d0(void);
+extern void func_020ab9e0(void);
+extern void func_020aba4c(void);
+extern void func_020aba5c(void);
+extern void func_020abad0(void);
+extern s32 func_020abb44(void);
+extern s32 func_020ebcf8(void);
+extern void func_021120f4(void);
+extern void func_02112114(void);
+extern s32 func_021121c0(void);
+extern s32 func_02112374(void);
+extern void func_02112884(void);
+extern void func_021128b4(void);
+extern void func_021113b4(void);
+extern void func_02111394(void);
+extern void func_ov008_02138c64(void);
+extern s32 func_ov008_02138cb0(void);
+extern void func_ov008_02138cc0(void);
+
+void func_0210148c(Cb *p)
+{
+    s32 mode = p->mode;
+    goto c0;
+b0:
+    p->cb(1);
+c0:
+    if (func_02086dfc(2) == 0) goto b0;
+    if (func_02087e78(2) != 0) goto b0;
+    if (data_0211e718 != 0) {
+        func_020880d8(2, 0xa);
+    } else {
+        func_02088108(2, 0xa);
+    }
+    goto c3;
+b3:
+    p->cb(1);
+c3:
+    if (func_02086dfc(2) == 0) goto b3;
+    func_021013f4();
+    switch (mode) {
+    case 0:
+        func_020ab9d0();
+        WAIT_Z(func_021121c0);
+        break;
+    case 1:
+        func_020ab9e0();
+        WAIT_Z(func_020abb44);
+        break;
+    case 2:
+        func_020aba4c();
+        WAIT_Z(func_021121c0);
+        break;
+    case 3:
+        func_020aba5c();
+        WAIT_Z(func_020abb44);
+        break;
+    case 4:
+        func_020abad0();
+        WAIT_Z(func_020abb44);
+        break;
+    case 5:
+        func_02101304();
+        func_021120f4();
+        WAIT_Z(func_021121c0);
+        break;
+    case 6:
+        func_02112114();
+        func_020a1b3c(2);
+        func_0210137c();
+        WAIT_Z(func_020ebcf8);
+        break;
+    case 7:
+        func_02112114();
+        WAIT_NZ(func_02112374);
+        p->cb(1);
+        func_020a1b3c(4);
+        func_02112884();
+        WAIT_Z(func_021121c0);
+        break;
+    case 8:
+        func_021128b4();
+        WAIT_NZ(func_02112374);
+        p->cb(1);
+        func_020a1b3c(4);
+        func_021120f4();
+        WAIT_Z(func_021121c0);
+        break;
+    case 9:
+        func_021128b4();
+        WAIT_NZ(func_02112374);
+        p->cb(1);
+        func_020a1b3c(2);
+        func_0210137c();
+        WAIT_Z(func_020ebcf8);
+        break;
+    case 10:
+        func_02101304();
+        func_020a1b3c(4);
+        func_ov008_02138c64();
+        WAIT_Z(func_ov008_02138cb0);
+        break;
+    case 11:
+        func_ov008_02138cc0();
+        func_020a1b3c(2);
+        func_0210137c();
+        WAIT_Z(func_020ebcf8);
+        break;
+    case 12:
+        func_ov008_02138cc0();
+        func_021120f4();
+        WAIT_Z(func_021121c0);
+        break;
+    case 13:
+        func_02112114();
+        WAIT_NZ(func_02112374);
+        p->cb(1);
+        func_ov008_02138c64();
+        WAIT_Z(func_ov008_02138cb0);
+        break;
+    case 14:
+        func_021128b4();
+        WAIT_NZ(func_02112374);
+        p->cb(1);
+        func_020a1b3c(4);
+        func_ov008_02138c64();
+        WAIT_Z(func_ov008_02138cb0);
+        break;
+    case 15:
+        func_021113b4();
+        WAIT_NZ(func_02112374);
+        p->cb(1);
+        func_020a1b3c(4);
+        func_02112884();
+        WAIT_Z(func_021121c0);
+        break;
+    case 16:
+        func_021128b4();
+        WAIT_NZ(func_02112374);
+        p->cb(1);
+        func_020a1b3c(4);
+        func_02111394();
+        WAIT_Z(func_021121c0);
+        break;
+    case 17:
+        func_021113b4();
+        WAIT_NZ(func_02112374);
+        p->cb(1);
+        func_020a1b3c(4);
+        func_021120f4();
+        WAIT_Z(func_021121c0);
+        break;
+    case 18:
+        func_02112114();
+        WAIT_NZ(func_02112374);
+        p->cb(1);
+        func_020a1b3c(4);
+        func_02111394();
+        WAIT_Z(func_021121c0);
+        break;
+    }
+    goto e1;
+b1:
+    p->cb(1);
+e1:
+    if (data_02131cf0.fc != 0) goto b1;
+    if (data_0211e718 != 0) {
+        func_020880bc(2, 0xa);
+    } else {
+        func_020880f0(2, 0xa);
+        data_0211e718 = 1;
+    }
+    goto e2;
+b2:
+    p->cb(1);
+e2:
+    if (func_02086dfc(2) == 0) goto b2;
+    data_02131cf0.f8 = 0;
+}

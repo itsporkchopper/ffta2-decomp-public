@@ -1,0 +1,68 @@
+#include "types.h"
+typedef struct { u8 pad[0x68]; u8 *f68; u8 pad2[0x24]; u8 *f90; } G;
+extern G data_021322cc;
+extern const u16 data_0211e776[];
+extern const u16 data_0211e778[];
+extern const u16 data_0211e77a[];
+extern s32 func_020978fc(void);
+extern s32 func_020d3a5c(void);
+extern void func_02009594(void *p, s32 v, s32 n);
+#define T(t, o) (*(const u16 *)((const u8 *)(t) + (o)))
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+void func_0210414c(void)
+{
+    u8 *a = data_021322cc.f68;
+    s32 m;
+    u8 *b = data_021322cc.f90;
+    s32 lim;
+    s32 i, j, off, k;
+    u8 *dst;
+    if (a == 0 || b == 0) return;
+    m = func_020978fc();
+    if (m == 0) return;
+    lim = (m + 1) / 2 - 1;
+    i = 0;
+    goto c1;
+b1:
+    if (i > lim) {
+        off = i * 6;
+        dst = (i & 1) ? b : a;
+        j = 0;
+        goto c2;
+b2:
+        func_02009594(dst + (T(data_0211e776, off) + j * 32) * 2, 0, T(data_0211e778, off) * 2);
+        j++;
+c2:
+        if (j < T(data_0211e77a, off)) goto b2;
+    }
+    i++;
+c1:
+    if (i < 0x14) goto b1;
+    if ((m & 1) == 0) {
+        if (m != 4) return;
+        if (func_020d3a5c() != 0x6e) return;
+    }
+    i = 0;
+    k = (m - 1) / 2;
+    if (k & 1) a = b;
+    off = k * 6;
+    dst = a;
+    j = 0;
+    goto c3;
+b3:
+    j = 0;
+    goto c4;
+b4:
+    {
+        u16 *q = (u16 *)dst + (T(data_0211e776, off) + i * 32 + j);
+        *q = (*q & 0xfff) | 0xf000;
+        j++;
+    }
+c4:
+    if (j < T(data_0211e778, off)) goto b4;
+    i++;
+c3:
+    if (i < T(data_0211e77a, off)) goto b3;
+}

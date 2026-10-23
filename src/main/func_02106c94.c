@@ -1,0 +1,56 @@
+#include "types.h"
+
+typedef struct { u32 f0; u32 f4; u32 f8; void (*fc)(s32); } S;
+extern u32 data_0211e82c;
+extern s32 func_020917cc(void);
+extern void func_02041dd0(u32);
+extern void func_02106b80(S *, s32);
+extern void func_02106ae0(S *, s32);
+extern void func_020917dc(s32);
+extern s32 func_02091bfc(void);
+extern s32 func_ov008_02133234(S *);
+extern void func_0210a300(S *);
+extern s32 func_020d0bf8(s32);
+extern void func_02099e94(void);
+extern void func_02093d0c(s32);
+extern void func_02094160(s32);
+extern u32 func_020a48b0(void);
+extern void func_02099e50(u32, s32);
+extern s32 func_020a3ef4(void);
+extern void func_02041e10(void);
+
+void func_02106c94(S *a)
+{
+    S *s = a;
+    s32 t;
+    t = 1;
+w1:
+    if (func_020917cc() != 1) { s->fc(t); goto w1; }
+    func_02041dd0(data_0211e82c);
+    func_02106b80(s, 0);
+    func_020917dc(2);
+    t = 1;
+w2:
+    if (func_02091bfc() != 0) { s->fc(t); goto w2; }
+    if (func_ov008_02133234(s) != 0) func_0210a300(s);
+    func_02106ae0(s, 0);
+    if (func_020d0bf8(0x4c) == 0) {
+        func_02099e94();
+        func_02093d0c(7);
+        t = 1;
+    w3:
+        if (func_02091bfc() != 0) { s->fc(t); goto w3; }
+        func_02094160(0x1a);
+        func_02099e50(func_020a48b0(), 1);
+        t = 1;
+    w4:
+        if (func_020a3ef4() == 0) { s->fc(t); goto w4; }
+        func_02106b80(s, 0);
+        if (func_ov008_02133234(s) != 0) func_0210a300(s);
+        func_02106ae0(s, 0);
+    }
+    func_02041e10();
+    func_02093d0c(1);
+    t = 1;
+    for (;;) s->fc(t);
+}

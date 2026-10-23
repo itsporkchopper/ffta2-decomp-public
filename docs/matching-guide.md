@@ -898,3 +898,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - A shared `bl; pop` tail in the ROM: hold the differing argument in a
   local and make one call after the if/else.
 - `match.py add` takes one function name per call.
+- A callee called right after a test with no `mov r0` (r0 still holds the
+  tested byte): an unprototyped `extern s32 f();` called with no args.
+  A message-handler default ending in `add sp; pop` returns the callee's
+  result (`return f(o, 0)`); other cases break to a shared `return 0`.

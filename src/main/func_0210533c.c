@@ -1,0 +1,63 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad[0x9c];
+    s32 f9c;
+    s32 fa0;
+} S;
+
+extern u16 func_0201ead8(void);
+extern u16 func_0201eae8(void);
+extern void func_ov007_0213d9bc(s32, u16 *, u16 *, s32);
+extern u32 func_ov007_021420d0(s32);
+extern u32 func_ov007_02142100(s32);
+extern u32 func_ov007_021420ac(s32);
+extern u32 func_ov007_02142070(s32);
+extern u32 func_020f5e4c(u32);
+
+#pragma opt_lifetimes off
+u32 func_0210533c(S *s)
+{
+    u16 a[2];
+    u32 r5;
+    u32 r6;
+    u32 x;
+    s32 r7;
+    s32 r4;
+    a[1] = func_0201ead8();
+    a[0] = func_0201eae8();
+    r7 = 0;
+    r4 = r7;
+    func_ov007_0213d9bc(s->f9c, &a[1], &a[0], 0x100);
+    if (a[0] & 0x200) {
+        r5 = func_ov007_021420d0(s->fa0);
+        r7 = 1;
+    } else if (a[0] & 0x100) {
+        r5 = func_ov007_02142100(s->fa0);
+    } else {
+        return 0xffff;
+    }
+    r6 = func_ov007_021420ac(s->fa0);
+    if (r5 == r6) {
+        if (func_ov007_02142070(s->fa0) == r6) return 0xffff;
+    }
+    r6 = func_020f5e4c(r6);
+    x = func_020f5e4c(r5);
+    if (x != 0xffff) {
+        if (r7 != 0) {
+            if (x > r6) {
+                if (a[1] & 0x200) r4 = 1;
+            } else {
+                r4 = 1;
+            }
+        } else {
+            if (x < r6) {
+                if (a[1] & 0x100) r4 = 1;
+            } else {
+                r4 = 1;
+            }
+        }
+    }
+    if (r4 == 0) r5 = 0xffff;
+    return r5;
+}

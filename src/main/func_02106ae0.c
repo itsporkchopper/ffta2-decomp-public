@@ -1,0 +1,40 @@
+#include "types.h"
+
+typedef struct { u32 f0; u32 f4; u32 f8; void (*fc)(s32); } S;
+extern u32 data_0212f280;
+extern void func_020e0f6c(void);
+extern void func_02099e94(void);
+extern u32 func_02107120(void);
+extern void func_020a3924(u32);
+extern void func_020a5000(s32);
+extern void func_020cae98(s32);
+extern void func_0211431c(void);
+extern void func_0211408c(void);
+
+void func_02106ae0(S *a, s32 b)
+{
+    s32 i;
+    if (b == 0) func_020e0f6c();
+    func_02099e94();
+    func_020a3924(func_02107120());
+    if (b == 0) {
+        func_020a3924(data_0212f280);
+        data_0212f280 = 0;
+    }
+    if (b == 0) {
+        i = 0;
+        goto cond;
+    body:
+        func_020a5000(i);
+        i++;
+    cond:
+        if (i < 3) goto body;
+        func_020a5000(3);
+    }
+    if (b != 0) return;
+    func_020cae98(0x19);
+    func_020cae98(0x1a);
+    func_0211431c();
+    a->fc(1);
+    func_0211408c();
+}

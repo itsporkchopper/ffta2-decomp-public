@@ -6,7 +6,7 @@ typedef struct { u32 pos; s8 dir; } A;
 typedef struct { u32 pad[3]; u8 *f0c; } H;
 extern G data_02132208;
 extern A data_0211e770;
-extern H *data_02132280;
+extern H data_02132280;
 extern const Tab data_0211b710;
 extern s32 func_020978fc(void);
 extern s32 func_020d3a5c(void);
@@ -61,7 +61,11 @@ void func_02103f00(void)
     if (b33 >= 0x6e) return;
     if (m == 3) return;
     t = data_0211b710;
-    func_02102a88(-1, data_02132280->f0c + (b33 / 2 + 5) * 8, m > 0x14 ? 0xc8 : 0x58, ((u8 *)&t)[(m - 1) / 2], 0, 1, -1, 1);
+    {
+        s32 v = 0x58;
+        if ((u32)m > 0x14) v = 0xc8;
+        func_02102a88(-1, data_02132280.f0c + (b33 / 2 + 5) * 8, v, ((u8 *)&t)[(m - 1) / 2], 0, 1, -1, 1);
+    }
     data_02132208.b33++;
     func_02004b68(0x4001050, 0, 0x1f, 6, 8);
 }

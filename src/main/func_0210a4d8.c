@@ -1,0 +1,16 @@
+#include "types.h"
+
+extern u32 func_020d0c50(u32 a);
+
+u32 func_0210a4d8(u32 a)
+{
+    u32 r = func_020d0c50((u16)(((s32)a >> 3) + 1 + 0x200));
+    s32 ok;
+    if (a != 0 && a < 0x19c) ok = 1; else ok = 0;
+    if (ok == 0) return 0;
+    {
+        u32 one = 1;
+        if (!(r & (one << (a & 7)))) one = 0;
+        return one;
+    }
+}

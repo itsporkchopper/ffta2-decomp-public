@@ -1,0 +1,13 @@
+#include "types.h"
+
+typedef struct { u8 pad[0xa4]; u32 fa4; } G;
+typedef struct { G *f0; } H;
+extern H data_02132400;
+extern u8 data_0211e818[];
+extern s32 func_020e51f0(u32, void *);
+
+s32 func_0210649c(void)
+{
+    if (data_02132400.f0 == 0) return 0;
+    return func_020e51f0(data_02132400.f0->fa4, data_0211e818);
+}

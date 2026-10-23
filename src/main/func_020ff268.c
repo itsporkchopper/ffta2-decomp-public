@@ -1,0 +1,39 @@
+#include "types.h"
+typedef struct { u8 pad[0x24]; u8 b24[0x58]; u8 b7c; } O;
+typedef struct { u32 id; u32 *p; } M;
+typedef struct { u8 pad[4]; s16 h4; s16 h6; u16 h8; u16 ha; } R;
+extern R *func_020b1084(void *a, u32 b, s32 c, void *d);
+extern void *func_020b1888(void *a, s32 b);
+extern void func_020b020c(void *a, u32 b, s32 c);
+extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
+extern void func_020b25c8(void *o);
+extern void func_020b27f8(void *o, s32 a);
+s32 func_020ff268(O *o, M *m)
+{
+    R *r;
+    u32 k;
+    switch (m->id) {
+    case 1:
+        k = m->p[0];
+        if (o == 0) {
+            r = 0;
+        } else {
+            r = func_020b1084(o->b24, k, 3, o);
+        }
+        func_020b020c(func_020b1888(o->b24, 7), 0xaff9, 0);
+        o->b7c = 3;
+        func_020b278c(o, r->h4, r->h6, r->h8, r->ha);
+        func_020b25c8(o);
+        break;
+    case 5:
+        o->b7c = 4;
+        break;
+    case 6:
+        o->b7c = 6;
+        break;
+    default:
+        func_020b27f8(o, 0);
+        return;
+    }
+    return 0;
+}

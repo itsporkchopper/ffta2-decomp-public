@@ -1,0 +1,73 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad[0x7c];
+    u8 st;
+    u8 cnt;
+    u8 pad7e[0x26];
+    s32 fa4;
+    s32 fa8;
+    s32 fac;
+    s32 fb0;
+    s32 fb4;
+} W;
+
+typedef struct {
+    s32 code;
+} M;
+
+extern struct { u32 pad[1]; W *f4; } data_02131ce0;
+extern const char data_0211b660[];
+extern s32 func_020e501c(const char *, s32, W *);
+extern void func_020b278c(W *, s32, s32, s32, s32);
+extern void func_020b25c8(W *);
+extern void func_020b26d8(W *);
+extern void func_020e50b8(s32);
+extern void func_020fff5c(W *, s32);
+extern s32 func_02100300(W *);
+extern s32 func_020b27f8(W *, s32);
+
+s32 func_02100734(W *self, M *m)
+{
+    switch (m->code) {
+    case 1:
+        self->cnt = 0;
+        self->fa4 = 0;
+        self->fa8 = 0;
+        self->fac = 0;
+        self->fb0 = 0;
+        self->fb4 = func_020e501c(data_0211b660, 0x11, self);
+        self->st = 1;
+        func_020b278c(self, 0, 0, 0x100, 0xc0);
+        data_02131ce0.f4 = self;
+        break;
+    case 7:
+        if (self->st == 1) {
+            func_020b25c8(self);
+        } else {
+            if (self->fb4 != 0) {
+                func_020e50b8(self->fb4);
+                self->fb4 = 0;
+            }
+            func_020b26d8(self);
+            self->st = 0x14;
+        }
+        break;
+    case 5:
+        func_020fff5c(self, 2);
+        break;
+    case 8: {
+        s32 r = func_02100300(self);
+        if (r != 0) {
+            func_020fff5c(self, r);
+        }
+        break;
+    }
+    case 2:
+        data_02131ce0.f4 = 0;
+        break;
+    default:
+        return func_020b27f8(self, 0);
+    }
+    return 0;
+}

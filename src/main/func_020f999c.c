@@ -10,6 +10,7 @@ extern void func_02001ec0(void *);
 extern void func_02001f20(void *, void *, s32, s32, s32);
 extern void func_020021a8(M44 *, void *, void *);
 extern void func_02002018(void *, void *, s32, s32, s32);
+#pragma opt_propagation off
 void func_020f999c(Vec s, Vec r, Vec t)
 {
     M44 mx, my, mz;

@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_loop_invariants off
 
 extern s32 func_020f60cc(void);
 extern s32 func_020f52dc(s32, u16 *, s32);
@@ -14,8 +15,8 @@ s32 func_02100c70(void)
 {
     u16 buf[16];
     s32 r4 = 0;
-    s32 i;
     s32 n;
+    s32 i;
     s32 r5;
     if (func_020f60cc() != 0) {
         for (;;) {

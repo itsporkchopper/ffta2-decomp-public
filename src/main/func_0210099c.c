@@ -1,0 +1,87 @@
+#include "types.h"
+
+typedef struct {
+    s32 b0 : 1;
+    s32 b1 : 1;
+    s32 b2 : 1;
+    s32 b3 : 1;
+    s32 b4 : 1;
+} Fl;
+
+typedef struct {
+    u8 pad[0x7c];
+    u8 st;
+    u8 cnt;
+    u16 h7e;
+    u8 b80;
+    u8 b81;
+    u16 pad82;
+    Fl fl;
+    s32 f88;
+    s32 f8c;
+    s32 f90;
+} W;
+
+extern s32 func_02020e98(void);
+extern void func_02020b00(void);
+extern s32 func_02020ae4(void);
+extern void func_02020b14(void);
+extern s32 func_020fc424(s32);
+
+s32 func_0210099c(W *self)
+{
+    switch (self->st) {
+    case 1:
+        if (self->fl.b1 != 0) {
+            if (func_02020e98() != 0) {
+                break;
+            }
+            *(u32 *)&self->fl &= ~2;
+            func_02020b00();
+            *(u32 *)&self->fl |= 4;
+        }
+        if (self->fl.b2 != 0) {
+            if (func_02020ae4() == 0) {
+                break;
+            }
+            func_02020b14();
+            *(u32 *)&self->fl &= ~4;
+        }
+        if (self->fl.b1 != 0) {
+            break;
+        }
+        if (self->fl.b2 != 0) {
+            break;
+        }
+        return 2;
+    case 2:
+        self->f88 = func_020fc424(self->f88);
+        if (self->f88 != 0) {
+            break;
+        }
+        return 3;
+    case 3:
+        if (self->fl.b4 == 0) {
+            return 5;
+        }
+        if (self->cnt != 0) {
+            self->cnt--;
+        }
+        if (self->cnt != 0) {
+            break;
+        }
+        return 4;
+    case 4:
+        self->f8c = func_020fc424(self->f8c);
+        if (self->f8c != 0) {
+            break;
+        }
+        return 5;
+    case 5:
+        return 0x14;
+    case 0:
+    case 6:
+        break;
+    }
+    return 0;
+}

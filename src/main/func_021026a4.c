@@ -11,11 +11,13 @@ extern void func_02030454(void *p);
 #pragma opt_strength_reduction off
 s32 func_021026a4(O *o)
 {
-    u32 k;
+    u32 i;
+    u32 j;
     u32 pos = 0;
-    u32 i, j;
+    u32 k;
     E *e;
-    u8 *s, *d;
+    u8 *d;
+    u8 *s;
     if (o->f0 == 0) {
         return 1;
     }

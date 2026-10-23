@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #include "types.h"
 typedef struct { u32 b0 : 1; u32 rest : 31; } Fu;
 typedef struct { s32 b0 : 1; s32 rest : 31; } Fs;
@@ -43,9 +44,13 @@ extern void func_020e50b8(u32 a);
 s32 func_020fd510(O *o, M *m)
 {
     D *d;
+    u32 z;
+    u32 fl;
     switch (m->type) {
     case 1:
         d = m->p;
+        z = 0;
+        fl = z & ~4;
         o->b92 = d->b0;
         o->f80 = d->f4;
         o->h84 = d->f8->h0;
@@ -53,16 +58,13 @@ s32 func_020fd510(O *o, M *m)
         o->b88 = d->f8->b4;
         o->b89 = d->f8->b5;
         o->f8c.b0 = d->f8->f8.b0;
-        o->f120 = 0;
-        o->f9c = 0;
-        if (o->b92 == 0 || o->b92 == 2 || o->b92 == 3) {
-            if (o->b89 == 4 || o->b89 == 5 || o->b89 == 6) {
-                o->f9c = (o->f9c & ~1) | 1;
-            }
-        }
-        if (o->b92 != 4 && o->b92 != 5 && o->b92 != 6) {
-            o->f9c |= 4;
-        }
+        o->f120 = z;
+        o->f9c = fl;
+        if (o->b92 != 0) { if (o->b92 != 2) { if (o->b92 != 3) goto skip1; } }
+        if (o->b89 != 4) { if (o->b89 != 5) { if (o->b89 != 6) goto skip1; } }
+        o->f9c = (o->f9c & ~1) | 1;
+    skip1:
+        if (o->b92 != 4) { if (o->b92 != 5) { if (o->b92 != 6) o->f9c |= 4; } }
         o->b7c = 1;
         if (((s32)(o->f9c << 31) >> 31) != 0) {
             o->f124 = func_020e501c(data_0211b5f4, 2, o);
@@ -73,11 +75,12 @@ s32 func_020fd510(O *o, M *m)
         }
         break;
     case 7:
-        if (o->b92 == 4 || o->b92 == 5 || o->b92 == 6) {
-            func_020fd1ec(o);
-        } else {
-            func_020fd074(o, func_020e51f0(o->f124, data_0211e63c));
-        }
+        if (o->b92 != 4) { if (o->b92 != 5) { if (o->b92 != 6) goto old; } }
+        func_020fd1ec(o);
+        goto done7;
+    old:
+        func_020fd074(o, func_020e51f0(o->f124, data_0211e63c));
+    done7:
         func_020b278c(o, 0, 0, 0x100, 0xc0);
         func_020b25c8(o);
         break;

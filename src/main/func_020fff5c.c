@@ -1,0 +1,184 @@
+#include "types.h"
+
+typedef struct {
+    s32 b0 : 1;
+    s32 b1 : 1;
+    s32 b2 : 1;
+    s32 b3 : 1;
+} Fl;
+
+typedef struct {
+    u32 b0 : 1;
+} FlU;
+
+typedef struct {
+    u8 pad[0x7c];
+    u8 st;
+    u8 cnt;
+    u8 b7e;
+    u8 b7f;
+    u16 arr[10];
+    s32 f94;
+    u16 h98;
+    u16 h9a;
+    u8 b9c;
+    u8 pad9d[3];
+    FlU fa0;
+    Fl fl;
+    s32 fa8;
+    s32 fac;
+    s32 fb0;
+    s32 fb4;
+} W;
+
+typedef struct {
+    u8 pad[0x2b];
+    u8 b2b;
+    u8 pad2c[0x32];
+    u8 b5e;
+} X;
+
+extern const u16 data_0211b65e[];
+extern const char data_0211e678[];
+extern const char data_0211e688[];
+extern const char data_0211e698[];
+extern s32 func_020ffe08(W *, s32);
+extern void func_020f5b0c(u16);
+extern s32 func_020f5904(u16);
+extern s32 func_020fbfc0(u16);
+extern s32 func_020fbe50(u32, s32);
+extern s32 func_020fd7cc(s32, u16 *, s32);
+extern s32 func_020e51f0(s32, const char *);
+extern s32 func_020ffdcc(u16, s32, s32);
+extern void func_020f5574(u16);
+extern X *func_020cb288(u16);
+extern u16 *func_020cb248(u16);
+extern s32 func_020fe6a0(u16, s32, s32, s32, s32, s32);
+extern s32 func_020f52dc(s32, u16 *, s32);
+extern void func_020f5970(u16);
+
+void func_020fff5c(W *self, s32 st)
+{
+    if (self->st == st) {
+        return;
+    }
+    switch (st) {
+    case 2: {
+        s32 i;
+        self->fa0.b0 = 0;
+        if (func_020ffe08(self, 0) == 0) {
+            break;
+        }
+        i = 0;
+        goto c2;
+    b2:
+        func_020f5b0c(self->arr[i]);
+        i++;
+    c2:
+        if (i < self->b7f) goto b2;
+        break;
+    }
+    case 3: {
+        s32 t;
+        s32 v;
+        u32 i;
+        s32 r2;
+        self->h9a = self->arr[self->b7e];
+        self->b9c = func_020f5904(self->h9a);
+        if (self->fl.b2 != 0) {
+            t = func_020fbfc0(self->h98);
+            if (t == 0xffff) {
+                t = self->h9a;
+            }
+        } else {
+            t = self->h9a;
+        }
+        r2 = func_020fbe50(t, 0);
+        if (self->fl.b0 == 0) goto z3;
+        if (self->fl.b2 == 0) goto nz3;
+    z3:
+        v = 0;
+        goto e3;
+    nz3:
+        if (self->b7e == self->b7f - 1) {
+            if (self->fl.b1 != 0) {
+                v = 3;
+            } else {
+                v = 1;
+            }
+        } else {
+            v = 1;
+        }
+    e3:
+        i = 0;
+        goto c3;
+    b3:
+        if (self->h9a == data_0211b65e[i]) goto d3;
+        i++;
+    c3:
+        if (i < 1) goto b3;
+    d3:
+        if (i < 1) {
+            self->fa8 = 0;
+            break;
+        }
+        self->fa8 = func_020fd7cc(v, &self->h98, r2);
+        break;
+    }
+    case 5:
+        self->fac = func_020ffdcc(self->h98, 0, func_020e51f0(self->fb4, data_0211e678));
+        break;
+    case 7:
+        self->fa0.b0 = 1;
+        self->f94 = 0;
+        *(u32 *)&self->fl &= ~8;
+        if (func_020ffe08(self, 1) != 0) {
+            func_020f5574(self->h98);
+        }
+        break;
+    case 8:
+        self->fa8 = func_020fd7cc(4, &self->h98, 0);
+        self->cnt = 10;
+        break;
+    case 9:
+        self->h9a = self->arr[self->b7e];
+        self->b9c = func_020f5904(self->h9a);
+        self->f94 = func_020fbe50(self->h9a, 1);
+        self->fa8 = func_020fd7cc(1, &self->h98, self->f94);
+        break;
+    case 10: {
+        u16 h = self->arr[self->b7e];
+        X *x = func_020cb288(h);
+        u16 *p = func_020cb248(h);
+        s32 b = x->b5e;
+        s32 s = func_020e51f0(self->fb4, data_0211e688);
+        self->fb0 = func_020fe6a0(h, *p, 0, b, 1, s);
+        break;
+    }
+    case 12:
+        self->fa8 = func_020fd7cc(2, &self->h98, self->f94);
+        break;
+    case 13:
+        self->fac = func_020ffdcc(self->h98, 1, func_020e51f0(self->fb4, data_0211e698));
+        break;
+    case 14:
+        if (func_020cb288(self->h98)->b2b != 0) {
+            *(u32 *)&self->fl |= 8;
+            self->cnt = 10;
+        }
+        break;
+    case 15:
+        self->fa8 = func_020fd7cc(6, &self->h98, 0);
+        break;
+    case 17:
+        self->b7f = func_020f52dc(0x200, &self->h98, 1);
+        break;
+    case 18:
+        self->fa8 = func_020fd7cc(5, &self->h98, 0);
+        func_020f5970(self->h98);
+        break;
+    case 20:
+        break;
+    }
+    self->st = st;
+}
