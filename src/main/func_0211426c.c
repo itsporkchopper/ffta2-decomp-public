@@ -1,0 +1,36 @@
+#include "types.h"
+typedef struct { u32 f0; u32 f4; } P;
+typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; } E;
+extern P data_02132ea0;
+extern P data_02132f3c;
+extern char data_02132eb4[];
+extern char data_02132f44[];
+extern s32 func_02086094(s32 a, u32 b);
+extern void func_02114000(s32 a);
+extern void func_021143b8(s32 a);
+extern u32 func_02113fd4(u32 a);
+extern E *func_020861a0(void *a, s32 b, s32 c);
+extern void func_02085864(void *a, void *b);
+extern void func_0211465c(void);
+void func_0211426c(void)
+{
+    u8 i;
+    E *e;
+    data_02132ea0.f4 = 0x10a00;
+    data_02132ea0.f0 = func_02086094(4, 0x10a00);
+    func_02114000(0x80);
+    i = 0;
+    goto cond;
+body:
+    if (i != 4) func_021143b8(i);
+    i++;
+cond:
+    if (i < 5) goto body;
+    data_02132f3c.f0 = func_02113fd4(0x10000);
+    data_02132f3c.f4 = 0x10000;
+    e = func_020861a0(data_02132eb4, 4, 0x14);
+    e->f8 = data_02132f3c.f0;
+    e->fc = data_02132f3c.f4;
+    func_02085864(e, data_02132f44);
+    func_0211465c();
+}

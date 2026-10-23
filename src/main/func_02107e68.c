@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 typedef struct { u32 pad : 22; u32 b22 : 1; u32 mid : 8; u32 b31 : 1; } F8;
 typedef struct { u8 pad[8]; F8 f8; } B;
 typedef struct { u8 pad[0x7c]; void *f7c; u8 pad80[0x44]; u32 fc4; } W0;
@@ -8,6 +9,7 @@ typedef struct { u8 pad[8]; u32 f8; } Bu;
 typedef struct { u8 pad[0x14]; void *f14; } E;
 typedef struct { u8 pad[4]; s16 h4; s16 h6; u16 h8; u16 ha; } T;
 typedef struct { u16 a, b; } Pt;
+typedef struct { Pt p[4]; } P4;
 typedef struct {
     u8 pad0[0x7c];
     S *f7c;
@@ -79,16 +81,17 @@ extern void func_02107ae4(void);
 
 s32 func_02107e68(O *o, s32 *m)
 {
+    s32 i;
     switch (m[0]) {
     case 1: {
         T *t;
         void *w;
-        Pt buf[4];
-        s32 i;
+        P4 buf;
+        u32 k = data_02132410.f4;
         if (o == 0) {
             t = 0;
         } else {
-            t = func_020b1084((u8 *)o + 0x24, data_02132410.f4, 3, o);
+            t = func_020b1084((u8 *)o + 0x24, k, 3, o);
         }
         func_020b278c(o, t->h4, t->h6, t->h8, t->ha);
         w = func_020b1888((u8 *)o + 0x24, 0x3f)->f14;
@@ -116,20 +119,21 @@ s32 func_02107e68(O *o, s32 *m)
         }
         o->f1f4->f8.b22 = 0;
         o->f1f8->f8.b22 = 0;
-        o->f200->f8.b31 = 0;
         o->f200->f8.b31 = 1;
         o->b8d = func_020b3968(o->f88);
         o->f1d4 = func_02030214(o->b8d << 2, 0);
-        for (i = 0; i < o->b8d; i++) {
-            o->f1d4[i] = func_02030214(0x80, 0);
-            func_02009594(o->f1d4[i], 0, 0x80);
-        }
+        i = 0;
+        goto lc1;
+        lb1:
+        o->f1d4[i] = func_02030214(0x80, 0);
+        func_02009594(o->f1d4[i], 0, 0x80);
+        i++;
+        lc1:
+        if (i < o->b8d) goto lb1;
         o->f1d8 = func_020a5278(data_0211e1ec, o->b8d, 3);
         func_020b0c04(o->f20c, o->f1d8);
-        for (i = 0; i < 4; i++) {
-            buf[i] = data_0211b818[i];
-        }
-        func_020b2574(o, buf);
+        buf = *(P4 *)data_0211b818;
+        func_020b2574(o, buf.p);
         o->b84 &= ~2;
         func_020b25c8(o);
         func_020a2ae8(0xc);
@@ -179,8 +183,7 @@ s32 func_02107e68(O *o, s32 *m)
                 func_0211213c(*data_02132410.f8->fa0c);
             }
             func_020a2ae8(8);
-            o->b84 &= ~1;
-            o->b84 |= 1;
+            ((S *)o)->f = 1;
             o->f7c->f = 1;
             o->f80->f = 1;
             break;
@@ -198,10 +201,13 @@ s32 func_02107e68(O *o, s32 *m)
         o->b84 &= ~4;
         break;
     case 2: {
-        s32 i;
-        for (i = 0; i < o->b8d; i++) {
-            func_02030454(o->f1d4[i]);
-        }
+        i = 0;
+        goto lc2;
+        lb2:
+        func_02030454(o->f1d4[i]);
+        i++;
+        lc2:
+        if (i < o->b8d) goto lb2;
         func_02030454(o->f1d4);
         o->f1d4 = 0;
         func_020a2d04(o->f1d8);

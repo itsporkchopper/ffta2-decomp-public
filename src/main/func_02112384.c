@@ -1,0 +1,120 @@
+#include "types.h"
+
+typedef struct {
+    u8 pad0[0x14];
+    s32 f14;
+    s32 f18;
+    s32 f1c;
+    u8 pad1[0x1c];
+    s32 f3c;
+    s32 f40;
+    s32 f44;
+} G;
+
+extern struct { u8 pad[4]; u16 f4; } data_02132634;
+extern G data_02132704;
+extern const u8 data_0211e894[];
+extern u16 *func_020cb3bc(u32);
+extern u8 *func_020cb888(u32);
+extern u8 *func_020cb494(u32);
+extern u32 func_020b59a8(s32, u32, u32);
+extern s32 func_020bae00(s32, u32);
+extern s32 func_020d0bf8(u32);
+extern u8 *func_02030214(s32, s32);
+extern void func_02009650(s32, void *, s32);
+extern void func_020835f8(s32, s32, void *, s32);
+
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
+void func_02112384(void)
+{
+    u8 *B;
+    u8 *pp[2];
+    u32 i;
+    u32 t;
+    u32 id, ch;
+    u32 w;
+    s32 m;
+    u16 hd;
+    u8 *q;
+    u32 q0, q4;
+    s32 sel;
+    u32 o0, o1;
+    s32 ok;
+    s32 v;
+    u32 j;
+    u8 *arr;
+
+    hd = *func_020cb3bc(data_02132634.f4);
+    pp[0] = func_02030214(data_02132704.f14, 0);
+    func_02009650(data_02132704.f18, pp[0], data_02132704.f14);
+    B = func_02030214(data_02132704.f3c, 0);
+    pp[1] = B;
+    func_02009650(data_02132704.f40, B, data_02132704.f3c);
+    i = 0;
+    goto cond;
+body:
+    {
+        ch = *func_020cb888(t);
+        w = func_020b59a8(0, ch, 0x87) & 0xff;
+        q = func_020cb494(w);
+        q0 = *(u16 *)q;
+        q = func_020cb494(w);
+        q4 = q[4];
+        if (((s32)i >> 2) & 1) {
+            m = ((s32)i >> 3) * 0xc0;
+            o0 = m + ((i << 29) >> 25) + 0x40;
+            sel = 1;
+        } else {
+            m = ((s32)i >> 3) * 0xc0;
+            o0 = m + ((i << 29) >> 25);
+            sel = 0;
+        }
+        o1 = o0 + 0x40;
+        if (ch == 0x91) {
+            ok = func_020bae00(4, 7) != 0;
+        } else {
+            if (q0 != 0) {
+                if (func_020d0bf8(q0) == 0) goto zero;
+            }
+            if (q4 != 0) {
+                if (func_020bae00(4, q4) == 0) goto zero;
+            }
+            ok = 1;
+            goto done;
+zero:
+            ok = 0;
+done:;
+        }
+        if (ok != 0) {
+            v = func_020b59a8(0, ch, hd + 0x8f);
+            if (data_02132634.f4 == 0) v = 0;
+            v = 3 - v;
+            arr = pp[sel];
+            j = 0;
+            goto c1;
+b1:
+            *(u16 *)&arr[o0 + j * 2] = (*(u16 *)&arr[o0 + j * 2] & 0xfff) | (v << 12);
+            *(u16 *)&arr[o1 + j * 2] = (*(u16 *)&arr[o1 + j * 2] & 0xfff) | (v << 12);
+            j++;
+c1:
+            if ((s32)j < 8) goto b1;
+        } else {
+            arr = pp[sel];
+            j = 0;
+            goto c2;
+b2:
+            *(u16 *)&arr[o0 + j * 2] = (0x3c0 + j + sel * 8) | 0x3000;
+            *(u16 *)&arr[o1 + j * 2] = (0x3e0 + j + sel * 8) | 0x3000;
+            j++;
+c2:
+            if ((s32)j < 8) goto b2;
+        }
+    }
+    i++;
+cond:
+    t = data_0211e894[i];
+    if (t != 0) goto body;
+    func_020835f8(0x18, data_02132704.f1c, pp[0], data_02132704.f14);
+    func_020835f8(0x1a, data_02132704.f44, B, data_02132704.f3c);
+}

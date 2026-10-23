@@ -17,11 +17,11 @@ void func_0210e034(u32 sel, u32 v1, u32 v2)
     u8 *buf;
     u32 off;
     s32 n;
-    s32 start;
+    u32 start;
     s32 half;
     u32 q;
     u32 rem;
-    u32 *p;
+    u8 *z;
     u32 w;
 
     switch (sel) {
@@ -36,9 +36,9 @@ void func_0210e034(u32 sel, u32 v1, u32 v2)
     default: return;
     }
     if (v2 == 0) {
-        buf = func_02030214(0x100, 0);
-        func_02009594(buf, 0, 0x100);
-        func_020835f8(0x23, data_02132ae0.f1c + off, buf, 0x100);
+        z = func_02030214(0x100, 0);
+        func_02009594(z, 0, 0x100);
+        func_020835f8(0x23, data_02132ae0.f1c + off, z, 0x100);
         return;
     }
     if (v1 >= v2) {
@@ -48,24 +48,28 @@ void func_0210e034(u32 sel, u32 v1, u32 v2)
     n = (s32)((v2 - v1) * 0x3e) / (s32)v2 + 1;
     buf = func_02030214(0x100, 0);
     q = (u32)n >> 3;
-    rem = n & 7;
     start = 7 - q;
+    rem = n & 7;
     if (rem == 0) start++;
     func_02009650(data_02132d50, buf, 0x100);
     i = start + 1;
-    while (i < 8) {
-        func_02009594(buf + i * 0x20, 0, 0x20);
-        i++;
-    }
+    goto c1;
+b1:
+    func_02009594(buf + i * 0x20, 0, 0x20);
+    i++;
+c1:
+    if (i < 8) goto b1;
     if (q + start == 8) {
         func_02009594(buf + start * 0x20, 0, 0x20);
     } else {
-        half = rem >> 1;
-        p = (u32 *)(buf + start * 0x20);
-        odd = n & 1;
         i = 0;
-        while (i < 8) {
-            w = p[i];
+        half = rem >> 1;
+        start = (u32)(buf + start * 0x20);
+        odd = n & 1;
+        goto c2;
+b2:
+        {
+            w = ((u32 *)start)[i];
             if (odd == 0) {
                 switch (half) {
                 case 1: w &= 0x00ffffff; break;
@@ -81,9 +85,11 @@ void func_0210e034(u32 sel, u32 v1, u32 v2)
                 case 3: w &= 0xf; break;
                 }
             }
-            p[i] = w;
+            ((u32 *)start)[i] = w;
             i++;
         }
+c2:
+        if (i < 8) goto b2;
     }
     func_020835f8(0x23, data_02132ae0.f1c + off, buf, 0x100);
 }

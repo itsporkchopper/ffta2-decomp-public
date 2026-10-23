@@ -1,0 +1,322 @@
+#include "types.h"
+
+typedef struct {
+    u8 a;
+    u8 b;
+    u16 pad;
+    u32 c;
+} Rec;
+
+typedef struct {
+    u8 b0;
+    u8 b1;
+    u16 h2;
+    u16 h4;
+    u16 h6;
+    u16 *f8;
+    u8 *fc;
+} Row;
+
+typedef struct {
+    u8 pad[0x78];
+    u32 f78;
+    u8 pad7c[0x80 - 0x7c];
+    u32 f80_0 : 1;
+    s32 f80_1 : 1;
+    u32 f80_2 : 1;
+    u32 f80_3 : 1;
+    s32 f80_4 : 1;
+    s32 f80_5 : 1;
+    u8 pad84[0x374 - 0x84];
+    u16 h374;
+    u16 h376;
+    Row rows[1];
+} O;
+
+typedef struct {
+    u32 f0;
+    u32 f4;
+    u32 f8;
+} Msg;
+
+typedef struct {
+    u8 b0;
+    u8 pad[3];
+    u32 f4;
+} A;
+
+extern const u8 data_0211e858[];
+extern const u8 data_0211e864[];
+extern const u8 data_021325dc;
+extern char abs_000023de[];
+
+extern void func_02009650(void *src, void *dst, s32 n);
+extern void func_02009594(void *p, s32 v, s32 n);
+extern s32 func_020caed0(s32 v);
+extern void func_0210c044(void *out, s32 a, void *buf, void *buf2, void *p);
+extern s32 func_020e501c(void *tbl, s32 n, void *o);
+extern void func_020b278c(void *o, s32 a, s32 b, s32 c, s32 d);
+extern void *func_020e51f0(void *a, const void *b);
+extern void func_020b25c8(void *o);
+extern void *func_0210b5a8(s32 a, void *b, s32 c);
+extern void *func_0210bca4(s32 a, void *b, s32 c, void *d, s32 e);
+extern void *func_0210c00c(u32 a, s32 b);
+extern void func_020e0efc(s32 a, s32 b, s32 c);
+extern void func_020e0ac0(s32 a, s32 b, s32 c, s32 d);
+extern void func_020e0b90(s32 a);
+extern void func_0210cc84(void *p);
+extern void *func_0210b118(void *p);
+extern s32 func_0210cc30(void *p);
+extern void func_020b2658(void *o);
+extern void func_020b1fdc(void *o);
+extern s32 func_0201ead8(void);
+extern s32 func_0201eae8(void);
+extern s32 func_020ca450(void);
+extern s32 func_020ca3f8(u8 *a, u8 *b);
+extern s32 func_020ca7b4(void *p, u32 a, u32 b, s32 c);
+extern void func_0210b1d8(void *o, u32 v);
+extern void func_0210b8fc(void *o, void *row);
+extern void func_0210c2a0(void *o);
+extern void func_020a2ae8(s32 v);
+extern s32 func_020e0cc0(s32 v);
+extern void func_0210b9c8(void *p);
+extern s32 func_0210bd5c(void *p);
+extern void func_020e50b8(void *p);
+extern u32 func_020b27f8(void *o, s32 v);
+
+#define F(o, off, T) (*(T *)((u8 *)(o) + (off)))
+
+u32 func_0210c2d0(O *o, Msg *m)
+{
+    switch (m->f0) {
+    case 1: {
+        A *a;
+        Rec *t;
+        s32 n;
+        a = (A *)m->f4;
+        if (m->f8 != 0) {
+            func_02009650((void *)m->f8, (u8 *)o + 0x86, 0x88);
+        } else {
+            func_02009594((u8 *)o + 0x86, 0, 0x88);
+        }
+        F(o, 0x7c, u8) = 0x13;
+        F(o, 0x80, u32) = 0;
+        F(o, 0x85, u8) = 0;
+        F(o, 0x84, u8) = a->b0;
+        F(o, 0x404, u32) = a->f4;
+        F(o, 0x3f8, u32) = 0;
+        F(o, 0x3fc, u32) = 0;
+        F(o, 0x400, u32) = 0;
+        F(o, 0x44c, u32) &= ~1;
+        F(o, 0x44c, u32) &= ~2;
+        F(o, 0x408, u8) = 0x4a;
+        func_02009594((u8 *)o + 0x10e, 0, 0x198);
+        if (func_020caed0(0x12) != 0) {
+            func_0210c044((u8 *)o + 0x374, F(o, 0x84, u8), (u8 *)o + 0x10e, (u8 *)o + 0x2a6, (u8 *)o + 0x86);
+            F(o, 0x44c, u32) |= 2;
+        }
+        F(o, 0x409, u8) = 0;
+        t = (Rec *)((u8 *)o + 0x40c);
+        if (F(o, 0x404, u32) != 0) {
+            t[F(o, 0x409, u8)].a = 0xf;
+            t[F(o, 0x409, u8)].b = 0xff;
+            t[F(o, 0x409, u8)].c = F(o, 0x404, u32);
+        } else {
+            t[F(o, 0x409, u8)].a = 1;
+            t[F(o, 0x409, u8)].b = 0xff;
+            t[F(o, 0x409, u8)].c = (u32)data_0211e858;
+        }
+        n = ++F(o, 0x409, u8);
+        t[n].a = 3; t[n].b = 6; t[n].c = 0xb;
+        n = ++F(o, 0x409, u8);
+        t[n].a = 3; t[n].b = 6; t[n].c = 0x12;
+        n = ++F(o, 0x409, u8);
+        t[n].a = 3; t[n].b = 6; t[n].c = 0x27;
+        n = ++F(o, 0x409, u8);
+        t[n].a = 4; t[n].b = 6; t[n].c = 0x12;
+        n = ++F(o, 0x409, u8);
+        t[n].a = 0xb; t[n].b = 0xff; t[n].c = 8;
+        n = ++F(o, 0x409, u8);
+        F(o, 0x450, s32) = func_020e501c(t, n, o);
+        func_020b278c(o, 0, 0, 0x100, 0xc0);
+        break;
+    }
+    case 7:
+        if (F(o, 0x404, u32) == 0) {
+            F(o, 0x404, void *) = func_020e51f0(F(o, 0x450, void *), data_0211e864);
+        }
+        if (!((F(o, 0x44c, s32) << 30) >> 31)) {
+            func_0210c044((u8 *)o + 0x374, F(o, 0x84, u8), (u8 *)o + 0x10e, (u8 *)o + 0x2a6, (u8 *)o + 0x86);
+            F(o, 0x44c, u32) |= 2;
+        }
+        func_020b25c8(o);
+        break;
+    case 3: {
+        Row *r;
+        u32 v;
+        F(o, 0x85, u8) = 0;
+        F(o, 0x3f8, void *) = func_0210b5a8(F(o, 0x84, u8), (u8 *)o + 0x374, F(o, 0x404, s32));
+        r = &o->rows[o->h376];
+        F(o, 0x3fc, void *) = func_0210bca4(F(o, 0x84, u8), r, F(o, 0x404, s32), o, F(o, 0x450, s32));
+        r = &o->rows[o->h376];
+        if (r->h2 == 0) {
+            v = 0xffff;
+        } else {
+            v = r->f8[r->h6];
+        }
+        F(o, 0x400, void *) = func_0210c00c(v, F(o, 0x404, s32));
+        if (o != 0) o->f78 &= ~0x80;
+        func_020e0efc(0, 0, 0);
+        func_020e0efc(2, 0, 0xb0);
+        func_020e0ac0(0, F(o, 0x408, u8), (s32)abs_000023de, 0);
+        break;
+    }
+    case 8:
+        if (o->f80_1) {
+            if (F(o, 0x3f8, void *) != 0) func_0210cc84(F(o, 0x3f8, void *));
+            if (F(o, 0x3fc, void *) != 0) func_0210cc84(F(o, 0x3fc, void *));
+            if (F(o, 0x400, void *) != 0) func_0210cc84(F(o, 0x400, void *));
+            func_020e0b90(F(o, 0x408, u8));
+            o->f80_1 = 0;
+            F(o, 0x44c, u32) &= ~1;
+            F(o, 0x44c, u32) |= 1;
+        } else if (F(o, 0x44c, s32) << 31 >> 31) {
+            if (F(o, 0x3f8, void *) != 0) F(o, 0x3f8, void *) = func_0210b118(F(o, 0x3f8, void *));
+            if (F(o, 0x3fc, void *) != 0) F(o, 0x3fc, void *) = func_0210b118(F(o, 0x3fc, void *));
+            if (F(o, 0x400, void *) != 0) F(o, 0x400, void *) = func_0210b118(F(o, 0x400, void *));
+            if (F(o, 0x3f8, void *) == 0 && F(o, 0x3fc, void *) == 0 && F(o, 0x400, void *) == 0) {
+                F(o, 0x44c, u32) &= ~1;
+                func_020b2658(o);
+            }
+        } else if (!o->f80_0) {
+            s32 ok = 1;
+            if (F(o, 0x3f8, void *) != 0) {
+                if (func_0210cc30(F(o, 0x3f8, void *)) == 0) ok = 0;
+            }
+            if (F(o, 0x3fc, void *) != 0) {
+                if (func_0210cc30(F(o, 0x3fc, void *)) == 0) ok = 0;
+            }
+            if (F(o, 0x400, void *) != 0) {
+                if (func_0210cc30(F(o, 0x400, void *)) == 0) ok = 0;
+            }
+            o->f80_0 = ok;
+        }
+        break;
+    case 12: {
+        s32 a, b, c, ch;
+        u8 x0, x1;
+        a = func_0201ead8();
+        b = func_0201eae8();
+        c = func_020ca450();
+        ch = 0;
+        if (!o->f80_0) break;
+        if (o->f80_5 || F(o, 0x85, u8) != 0) break;
+        if (o->h374 >= 2) {
+            void *w;
+            if ((c & 5) != 0 && (w = F(o, 0x3f8, void *)) != 0) {
+                if (func_020ca3f8(&x1, &x0) != 0) {
+                    s32 r = func_020ca7b4((u8 *)w + 0x84, x1, x0, 4);
+                    if (r != -1 && r != o->h376) {
+                        a = ch;
+                        b = a;
+                        o->h376 = (u8)r;
+                        ch = 1;
+                    }
+                }
+            }
+            if (b & 0x20) {
+                if (o->h376 != 0) {
+                    o->h376 = o->h376 - 1;
+                    ch = 1;
+                } else if (a & 0x20) {
+                    ch = 1;
+                    o->h376 = (u8)(o->h374 - 1);
+                }
+            } else if (b & 0x10) {
+                if (o->h376 < o->h374 - 1) {
+                    o->h376 = o->h376 + 1;
+                    ch = 1;
+                } else if (a & 0x10) {
+                    o->h376 = 0;
+                    ch = 1;
+                }
+            }
+            if (ch != 0) {
+                if (F(o, 0x3f8, void *) != 0) func_0210b1d8(F(o, 0x3f8, void *), (u8)o->h376);
+                if (F(o, 0x3fc, void *) != 0) func_0210b8fc(F(o, 0x3fc, void *), &o->rows[o->h376]);
+                func_0210c2a0(o);
+                F(o, 0x85, u8) = 3;
+                func_020a2ae8(8);
+                break;
+            }
+        }
+        if (o->rows[o->h376].h2 == 0) {
+            if (c & 2) {
+                if (func_020e0cc0(F(o, 0x408, u8)) == 3) a = 2;
+            }
+            if (a & 2) {
+                F(o, 0x85, u8) = 2;
+                func_020a2ae8(4);
+            }
+        } else {
+            if (F(o, 0x85, u8) == 0) func_0210b9c8(F(o, 0x3fc, void *));
+        }
+        break;
+    }
+    case 13: {
+        u32 id = m->f4;
+        if (id == 0x8000) {
+            Row *r = &o->rows[o->h376];
+            func_0210c2a0(o);
+            r->h6 = m->f8;
+            r->h4 = func_0210bd5c(F(o, 0x3fc, void *));
+            r->b1 = r->h6 - r->h4;
+            F(o, 0x85, u8) = 4;
+        } else if (id == 0x8001) {
+            Row *r = &o->rows[o->h376];
+            u8 v = r->fc[m->f8];
+            if (data_021325dc == 1) break;
+            if (v & 1) return 1;
+            if (r->h2 != 0) {
+                F(o, 0x85, u8) = 1;
+                break;
+            }
+            return 1;
+        } else if (id == 0x8002) {
+            F(o, 0x85, u8) = 2;
+        }
+        break;
+    }
+    case 4:
+        if (o != 0) o->f78 |= 0x80;
+        break;
+    case 6:
+        o->f80_3 = 1;
+        if (o->f80_4) {
+            func_020b1fdc(o);
+            o->f80_4 = 0;
+        }
+        break;
+    case 2:
+        if (F(o, 0x3f8, void *) != 0) {
+            func_020b1fdc(F(o, 0x3f8, void *));
+            F(o, 0x3f8, u32) = 0;
+        }
+        if (F(o, 0x3fc, void *) != 0) {
+            func_020b1fdc(F(o, 0x3fc, void *));
+            F(o, 0x3fc, u32) = 0;
+        }
+        if (F(o, 0x400, void *) != 0) {
+            func_020b1fdc(F(o, 0x400, void *));
+            F(o, 0x400, u32) = 0;
+        }
+        if (F(o, 0x450, void *) != 0) {
+            func_020e50b8(F(o, 0x450, void *));
+            F(o, 0x450, u32) = 0;
+        }
+        break;
+    default:
+        return func_020b27f8(o, 0);
+    }
+    return 0;
+}

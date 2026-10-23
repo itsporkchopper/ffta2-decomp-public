@@ -1,0 +1,77 @@
+#include "types.h"
+
+extern char abs_0000000a[];
+extern struct { s8 f0; s8 f1; } data_02132e50;
+extern void func_0201ee98(s32);
+extern void func_02041dd0(s32);
+extern s32 func_ov010_02134a4c(u8 *);
+extern void func_02041e10(void);
+extern void func_0201eb38(void);
+extern s32 func_020da914(u8 *, s32);
+extern s32 func_0210ce84(void);
+extern void func_020d0c20(s32, s32);
+extern void func_0210cec4(s32);
+extern void func_0201f558(s32);
+extern s32 func_0210dca4(u8 *);
+extern void func_0201e544(s32);
+extern void func_020849c0(void);
+extern void func_02093694(void);
+extern void func_02101108(u8 *);
+extern s32 func_02093c6c(s32);
+extern void func_0201ee78(s32);
+extern void func_0201f4f8(u32);
+
+void func_021129c8(u8 *o)
+{
+    s32 s;
+    s32 r;
+    func_0201ee98(1);
+    func_02041dd0((s32)abs_0000000a);
+    s = func_ov010_02134a4c(o);
+    func_02041e10();
+    func_0201eb38();
+    switch (s) {
+    case 0:
+        r = func_020da914(o, data_02132e50.f1);
+        if (func_0210ce84() != 0) {
+            func_020d0c20(0x37, 1);
+            func_020d0c20(0x74a, 1);
+        }
+        break;
+    case 1:
+        func_0210cec4(0);
+        func_0201f558(0);
+        r = 8;
+        break;
+    case 2:
+        if (func_0210dca4(o) != 0) {
+            func_0201e544(1);
+            func_0201f558(0);
+            r = 9;
+        } else {
+            func_0201f558(0);
+            r = 2;
+        }
+        break;
+    case 3:
+        func_0210cec4(3);
+        func_0201f558(0);
+        r = 8;
+        break;
+    case 4:
+        func_020849c0();
+        func_02093694();
+        func_02101108(o);
+        func_0201f558(0);
+        r = 9;
+        break;
+    case 6:
+        r = func_02093c6c(0xc);
+        break;
+    }
+    func_0201ee78(1);
+    func_0201f4f8((u16)r);
+    for (;;) {
+        (*(void (**)(s32))(o + 0xc))(1);
+    }
+}

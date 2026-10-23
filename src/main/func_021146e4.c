@@ -1,0 +1,26 @@
+#include "types.h"
+extern u32 data_02132fa4;
+extern char abs_0000000f[];
+extern void func_02041dd0(s32);
+extern void func_02041e10(void);
+extern void func_0201f4f8(s32);
+extern void func_ov007_0213300c();
+void func_021146e4(u8 *o)
+{
+    switch (*(u32 *)(o + 8)) {
+    case 0:
+        *(u32 *)(o + 8) = 3;
+        func_02041dd0((s32)abs_0000000f);
+        return;
+    case 1:
+        *(u32 *)(o + 8) = 2;
+        func_02041e10();
+        if (data_02132fa4 == 0) func_0201f4f8(8);
+        else func_0201f4f8(9);
+        data_02132fa4 = 0;
+        return;
+    default:
+        func_ov007_0213300c();
+        return;
+    }
+}

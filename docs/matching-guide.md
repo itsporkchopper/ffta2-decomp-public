@@ -920,3 +920,11 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   callee-saved register (id=r4, i=r6) where mwcc gives the reverse;
   declaration permutations do not close it (func_020fdb9c, func_020fe260,
   func_020fdfdc, func_020fd948).
+- 3-way bool return `cmp 2; cmpne 3; cmpne 4; moveq 1; movne 0`:
+  `if (v != 2 && v != 3 && v != 4) goto no; return 1; no: return 0;`.
+- `f *= c ? 0.8f : 1.0f; x = (float)h; x *= f; return (u32)x;` fixed
+  `_fmul` operand order where `(float)h * f` did not.
+- `0x2aaaaaab` multiply is `/6`; `0xaaaaaaab` is u32 `/3`. A `data_X` read as
+  `ldr rN,=X; ldr [rN,#0xc]` is a struct, not a pointer.
+- A test that uses an old value after the variable is reassigned needs two
+  variables (one for the test, one for the value).

@@ -57,9 +57,9 @@ static inline s32 inr(u32 id) { if (id != 0 && id < 0x19c) return 1; return 0; }
 s32 func_02107ae4(O *o, s32 x, s32 y, u32 idx)
 {
     s32 r6;
-    u32 r8;
     s32 base;
     u32 r7;
+    u32 r8;
     s32 cur;
     s32 r9;
     u32 id;
@@ -102,7 +102,7 @@ s32 func_02107ae4(O *o, s32 x, s32 y, u32 idx)
         }
     } else if (data_02132410.f8->f4 == 2) {
         r6 = func_0210ab28(id);
-        if (func_02107140(id, r6, r8) == 2 || (((u8 *)data_02132410.f8 + data_02132410.f8->fa10 * 256)[idx + 0x208] & 1)) {
+        if (func_02107140(id, r6, r8) == 2 || (((u8 *)data_02132410.f8 + data_02132410.f8->fa10 * 256 + idx)[0x208] & 1)) {
             o->f1f0->f8.b27 = 1;
         } else {
             o->f1f0->f8.b27 = 0;

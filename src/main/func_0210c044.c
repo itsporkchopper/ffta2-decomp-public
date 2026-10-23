@@ -1,4 +1,7 @@
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
+#pragma opt_strength_reduction off
 
 typedef struct { u8 a, b; } Pr;
 typedef struct { Pr p[4]; } L;
@@ -19,11 +22,13 @@ typedef struct {
     E e[1];
 } Out;
 
+typedef struct { u16 h0, h2, h4, h6; } Q;
+
 typedef struct {
     u16 h0;
     u16 h2;
     u16 h4;
-    struct { u16 h0, h2, h4, h6; } t[1];
+    Q t[1];
 } P;
 
 extern const L data_0211b8b8;
@@ -44,18 +49,20 @@ void func_0210c044(Out *o0, s32 unused, u16 *buf, u8 *buf2, P *p0)
     E *base;
     u16 *dst;
     E *e;
-    s32 ii;
     s32 j;
     u32 k;
     u32 t;
+    u32 h2v;
+    Q *tb;
+    Q *q;
 
     l = data_0211b8b8;
     off = 0;
     out->h0 = 0;
     out->h2 = 0;
     i = 0;
-    base = out->e;
     mask = *(u16 *)((u8 *)p + 0x86);
+    base = out->e;
     goto c1;
 b1:
     if (mask != 0) {
@@ -82,34 +89,37 @@ next:
     i++;
 c1:
     if (i < 8) goto b1;
-    out->h2 = p->h2;
-    if (p->h2 >= out->h0) {
+    h2v = p->h2;
+    out->h2 = h2v;
+    if (h2v >= out->h0) {
         out->h2 = (u8)(out->h0 - 1);
     }
-    ii = 0;
+    i = 0;
     goto c2;
 b2:
-    if (p->h0 == out->e[ii].b0) {
-        out->h2 = (u8)ii;
+    if (p->h0 == out->e[i].b0) {
+        out->h2 = (u8)i;
         goto d2;
     }
-    ii++;
+    i++;
 c2:
-    if (ii < out->h0) goto b2;
+    if ((s32)i < ((volatile Out *)out)->h0) goto b2;
 d2:
-    ii = 0;
+    i = 0;
     goto c3;
 b3:
-    e = &out->e[ii];
+    e = &out->e[i];
     j = 0;
+    tb = p->t;
     goto c4;
 b4:
-    if (e->b0 == p->t[j].h0) {
-        e->h4 = p->t[j].h2;
-        e->b1 = p->t[j].h6;
-        e->h6 = p->t[j].h2 + p->t[j].h6;
+    if (e->b0 == tb[j].h0) {
+        q = &tb[j];
+        e->h4 = q->h2;
+        e->b1 = q->h6;
+        e->h6 = q->h2 + q->h6;
         if (e->h6 >= e->h2) e->h6 = e->h2 - 1;
-        t = p->t[j].h4;
+        t = q->h4;
         if (t != 0) {
             k = 0;
             goto c5;
@@ -128,7 +138,7 @@ n4:
     j++;
 c4:
     if (j < p->h4) goto b4;
-    ii++;
+    i++;
 c3:
-    if (ii < out->h0) goto b3;
+    if ((s32)i < out->h0) goto b3;
 }
