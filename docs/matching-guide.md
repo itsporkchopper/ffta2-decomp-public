@@ -928,3 +928,13 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   `ldr rN,=X; ldr [rN,#0xc]` is a struct, not a pointer.
 - A test that uses an old value after the variable is reassigned needs two
   variables (one for the test, one for the value).
+- Pool loads of a const and a data address in swapped registers before a
+  call: the callee takes the const as a hidden arg (`f(4, 0x10a00)`).
+- `if (++g.b1c > 1)` gives `strb` unmasked then `and; cmp`. A range test
+  `id + 0xfe55` split as `w = id; w += 0x55; w += 0xfe00` gives add/add.
+- 64-bit tick math matches from plain u64 C (`u64 f()` extern for r0:r1,
+  `(u64)((s64)n * K) >> 6`).
+- Global struct padding must put every field at its exact ROM offset; a
+  one-field-off diff pattern means the padding count is wrong.
+- Do not run a full permutation over 8+ declarations (40320 variants);
+  sample a few hundred or move one line at a time.

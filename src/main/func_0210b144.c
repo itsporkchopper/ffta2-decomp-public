@@ -18,13 +18,12 @@ typedef struct {
 
 void func_0210b144(P *p, u32 id, u32 mask, u32 set)
 {
-    /*D*/
     s32 j;
     s32 z;
+    u32 w;
     E *b;
     E *e;
     s32 i;
-/*E*/
 
     if (p == 0) return;
     b = p->e;
@@ -36,7 +35,8 @@ b1:
     e = &b[i];
     goto c2;
 b2:
-    if (e->ids[j] == id) {
+    w = e->ids[j];
+    if (w == id) {
         if (set != 0) {
             e->flags[j] |= mask;
         } else {

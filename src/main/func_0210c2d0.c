@@ -92,6 +92,10 @@ u32 func_0210c2d0(O *o, Msg *m)
     case 1: {
         A *a;
         Rec *t;
+        Rec *rp;
+        u8 *bp;
+        u32 v;
+        u32 idx;
         s32 n;
         a = (A *)m->f4;
         if (m->f8 != 0) {
@@ -116,26 +120,37 @@ u32 func_0210c2d0(O *o, Msg *m)
             F(o, 0x44c, u32) |= 2;
         }
         F(o, 0x409, u8) = 0;
-        t = (Rec *)((u8 *)o + 0x40c);
-        if (F(o, 0x404, u32) != 0) {
-            t[F(o, 0x409, u8)].a = 0xf;
-            t[F(o, 0x409, u8)].b = 0xff;
-            t[F(o, 0x409, u8)].c = F(o, 0x404, u32);
+        v = F(o, 0x404, u32);
+        idx = *(volatile u8 *)((u8 *)o + 0x409);
+        bp = (u8 *)o + 0xc;
+        if (v != 0) {
+            rp = (Rec *)(bp + 0x400) + idx;
+            rp->a = 0xf;
+            rp->b = 0xff;
+            rp->c = v;
         } else {
-            t[F(o, 0x409, u8)].a = 1;
-            t[F(o, 0x409, u8)].b = 0xff;
-            t[F(o, 0x409, u8)].c = (u32)data_0211e858;
+            rp = (Rec *)(bp + 0x400) + idx;
+            rp->a = 1;
+            rp->b = 0xff;
+            rp->c = (u32)data_0211e858;
         }
+        bp = (u8 *)o + 0xc;
+        t = (Rec *)(bp + 0x400);
         n = ++F(o, 0x409, u8);
-        t[n].a = 3; t[n].b = 6; t[n].c = 0xb;
+        rp = &t[n];
+        rp->a = 3; rp->b = 6; rp->c = 0xb;
         n = ++F(o, 0x409, u8);
-        t[n].a = 3; t[n].b = 6; t[n].c = 0x12;
+        rp = &t[n];
+        rp->a = 3; rp->b = 6; rp->c = 0x12;
         n = ++F(o, 0x409, u8);
-        t[n].a = 3; t[n].b = 6; t[n].c = 0x27;
+        rp = &t[n];
+        rp->a = 3; rp->b = 6; rp->c = 0x27;
         n = ++F(o, 0x409, u8);
-        t[n].a = 4; t[n].b = 6; t[n].c = 0x12;
+        rp = &t[n];
+        rp->a = 4; rp->b = 6; rp->c = 0x12;
         n = ++F(o, 0x409, u8);
-        t[n].a = 0xb; t[n].b = 0xff; t[n].c = 8;
+        rp = &t[n];
+        rp->a = 0xb; rp->b = 0xff; rp->c = 8;
         n = ++F(o, 0x409, u8);
         F(o, 0x450, s32) = func_020e501c(t, n, o);
         func_020b278c(o, 0, 0, 0x100, 0xc0);

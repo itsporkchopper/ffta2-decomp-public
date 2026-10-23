@@ -41,7 +41,7 @@ extern const Tab data_0211b868;
 
 extern R *func_020cb444(u32 a);
 extern E *func_020b1888(void *p, u32 id);
-extern u8 func_020a51d4(void *a, u32 b);
+extern u32 func_020a51d4(void *a, u32 b);
 extern void func_020b0dd4(void *p, s32 a, void *b, s32 c);
 extern void func_020b0b7c(void *p, s32 v);
 extern void func_020b020c(void *p, u32 v, u32 z);
@@ -51,11 +51,11 @@ extern void func_020afb64(void *p, s32 v);
 
 u32 func_0210b5e4(O *o, void *sub, s32 unused, u32 idx)
 {
-    Tab t;
-    s32 a;
-    u32 fl;
-    u32 id;
-    s32 z;
+    Tab t = data_0211b868;
+    u32 id = o->f90[idx];
+    s32 z = 0;
+    u32 fl = o->f94[idx];
+    s32 a = 0;
     R *p;
     s32 k;
     s32 i1;
@@ -64,11 +64,6 @@ u32 func_0210b5e4(O *o, void *sub, s32 unused, u32 idx)
     E *e;
     u32 r;
 
-    t = data_0211b868;
-    z = 0;
-    id = o->f90[idx];
-    fl = o->f94[idx];
-    a = 0;
     p = func_020cb444(id);
     if (p == 0) return z;
     if (fl & 1) a = 1;
@@ -79,18 +74,22 @@ u32 func_0210b5e4(O *o, void *sub, s32 unused, u32 idx)
         i1 = o->f1e8->h9e * o->f1e8->ha6 + (o->f1e8->ha8 + o->f1e8->ha2);
     }
     addr = o->f1e4 + ((idx - i1) << 7);
-    r = func_020a51d4(addr, id);
+    r = func_020a51d4(addr, id) & 0xff;
     e = func_020b1888(sub, 0x10);
     func_020b0dd4(e, 0, addr, 0x80);
     func_020b0b7c(e, r);
     e = func_020b1888(sub, 4);
     func_020b020c(e, (u16)(id + 0x2af8), 0);
     e->b27 = a;
-    func_020afc78(func_020b1888(sub, 5), 0, func_020f151c(id));
-    k = p->b5 >= 2 ? p->b5 - 2 : 0;
-    func_020b1888(sub, 9)->b22 = t.r[k].a;
-    func_020b1888(sub, 10)->b22 = t.r[k].b;
-    func_020b1888(sub, 11)->b22 = t.r[k].c;
+    r = func_020f151c(id);
+    func_020afc78(func_020b1888(sub, 5), 0, r);
+    k = (s32)p->b5 >= 2 ? (s32)p->b5 - 2 : 0;
+    e = func_020b1888(sub, 9);
+    e->b22 = t.r[k].a;
+    e = func_020b1888(sub, 10);
+    e->b22 = t.r[k].b;
+    e = func_020b1888(sub, 11);
+    e->b22 = t.r[k].c;
     if (o->f1e8 == 0) {
         i2 = 0;
     } else {

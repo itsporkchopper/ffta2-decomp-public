@@ -46,15 +46,14 @@ void func_0210c044(Out *o0, s32 unused, u16 *buf, u8 *buf2, P *p0)
     u32 n;
     u32 off;
     u32 b;
-    E *base;
     u16 *dst;
     E *e;
-    s32 j;
     u32 k;
-    u32 t;
-    u32 h2v;
     Q *tb;
+    s32 j;
+    u32 t;
     Q *q;
+    u32 h2v;
 
     l = data_0211b8b8;
     off = 0;
@@ -62,7 +61,6 @@ void func_0210c044(Out *o0, s32 unused, u16 *buf, u8 *buf2, P *p0)
     out->h2 = 0;
     i = 0;
     mask = *(u16 *)((u8 *)p + 0x86);
-    base = out->e;
     goto c1;
 b1:
     if (mask != 0) {
@@ -72,7 +70,7 @@ b1:
     dst = buf + off;
     n = func_0210b070(b, dst, (u16)(0xcc - off));
     if (mask == 0 && n == 0) goto next;
-    e = &base[out->h0];
+    e = &out->e[out->h0];
     e->b0 = b;
     e->h2 = n;
     e->h4 = 0;

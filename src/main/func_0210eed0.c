@@ -59,7 +59,7 @@ void func_0210eed0(u32 a)
     s32 x, y;
     u32 t, v;
     L l;
-    u32 vv;
+    u16 vv;
     s32 n;
     E8 *e8;
     s32 idx;

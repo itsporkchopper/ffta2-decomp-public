@@ -1,0 +1,67 @@
+#include "types.h"
+
+typedef struct { u8 pad[0xc]; u32 fc; } G;
+extern G data_02132ae0;
+
+extern void func_02102a88(s32 a, u32 b, s32 c, u32 d, u32 e, u32 f, u32 g, u32 h);
+extern u32 func_02019f48(u32 a, u32 b);
+
+void func_0210ea44(u32 a, s32 b, u32 c, s32 d, u32 e, s32 f, u32 g, u32 h, u32 i, u32 j, u32 k)
+{
+    u32 base;
+    u32 n;
+    u32 m;
+    u32 pw;
+    u32 digit;
+    s16 neg = -1;
+
+    if (a != 0 && b == 0) return;
+    if (h != 0) base = 4;
+    else base = 0xe;
+    if (a != 0 && b > 0) {
+        i = 5;
+    } else if (a != 0 && b < 0) {
+        b = (s16)((s16)b * neg);
+        i = 6;
+    }
+    if (b > 0x3e7) {
+        if (k != 0) {
+            n = 0;
+            b = 0;
+            goto c1;
+b1:
+            func_02102a88(-1, data_02132ae0.fc + 0x1e8, (s16)(d - f * n), e, j, 0, i, 0);
+            n = (u8)(n + 1);
+c1:
+            if (n < c) goto b1;
+            return;
+        }
+        b = 0x3e7;
+    }
+    n = 0;
+    goto c2;
+b2:
+    pw = 10;
+    m = 0;
+    goto c3;
+b3:
+    pw = pw * 10;
+    m = (u8)(m + 1);
+c3:
+    if (m < n) goto b3;
+    if ((u32)b >= pw / 10 || g != 0 || (n == 0 && b == 0)) {
+        digit = func_02019f48((func_02019f48(b, pw), 0), pw);
+        func_02102a88(-1, data_02132ae0.fc + (base + digit) * 8, (s16)(d - f * n), e, j, 0, i, 0);
+    } else if (a != 0 && i == 5) {
+        func_02102a88(-1, data_02132ae0.fc + 0xc0, (s16)(d - f * n), e, j, 0, i, 0);
+        return;
+    } else {
+        if (a == 0) return;
+        if (i != 6) return;
+        func_02102a88(-1, data_02132ae0.fc + 0xc8, (s16)(d - f * n), e, j, 0, i, 0);
+        return;
+    }
+    n = (u8)(n + 1);
+c2:
+    if (n < c) goto b2;
+}

@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 
 extern s32 data_02132bd8[];
 extern u16 data_02132c00[];
