@@ -944,3 +944,8 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - A large frame holding two outgoing blocks plus a 5th-arg slot (callers of
   func_020b1cfc): one local struct `{S s; u32 x; S *p; u32 y;}` with `&w.x`
   as arg 4.
+- Large state machines: one local struct holding every stack object, goto
+  loops, `opt_lifetimes off` + `opt_common_subs off`, then a shuffle of
+  adjacent stores scored with `match.py score`.
+- `cmp; moveq 1; movne r0,r4` flag ladders: `fl = (x == 0) ? 1 : r;` with r
+  a live zero-valued variable.
