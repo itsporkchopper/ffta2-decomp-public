@@ -1,0 +1,15 @@
+#include "types.h"
+typedef struct { u8 pad[0x10]; u32 f10; u8 pad2[4]; } E;
+typedef struct { u8 pad[0x3970]; E a[0x2e]; } C;
+#pragma opt_strength_reduction off
+E *func_0203d00c(C *p)
+{
+    u32 i = 0;
+    goto cond;
+body:
+    if (p->a[i].f10 == 0) return &p->a[i];
+    i++;
+cond:
+    if (i < 0x2e) goto body;
+    return 0;
+}

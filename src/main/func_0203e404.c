@@ -10,18 +10,26 @@ typedef struct {
     P *fa4;
 } G;
 
-typedef struct {
-    u8 b[0x44];
-} E;
-
+#pragma opt_strength_reduction off
 void func_0203e404(u32 a, G *g)
 {
-    P *p;
+    P *p = g->fa4;
     s32 j;
-    for (p = g->fa4; p != 0; p = p->next) {
-        for (j = 0; j < *(s16 *)((u8 *)p + 0x140); j++) {
-            u32 *q = (u32 *)((u8 *)p + 0x3c + j * 0x44);
-            if (a == *q) *q = 0;
-        }
+    u8 *b;
+    goto co;
+bo:
+    j = 0;
+    b = (u8 *)p + 0x3c;
+    goto ci;
+bi:
+    {
+        u32 *q = (u32 *)(b + j * 0x44);
+        j++;
+        if (a == *q) *q = 0;
     }
+ci:
+    if (j < *(s16 *)((u8 *)p + 0x140)) goto bi;
+    p = p->next;
+co:
+    if (p != 0) goto bo;
 }

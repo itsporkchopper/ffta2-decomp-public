@@ -20,8 +20,12 @@ void func_0203e398(G *g, N *n)
     n->f8 = n->f8 - 1;
     if (n->f8 > 0) return;
     g->fa4 = func_020415ec(g->fa4, n);
-    for (i = 0; i < 4; i++) {
-        func_0203e100(g, n, i);
-    }
+    i = 0;
+    goto c;
+b:
+    func_0203e100(g, n, i);
+    i++;
+c:
+    if (i < 4) goto b;
     func_02009594(n, 0, 0x154);
 }

@@ -13,12 +13,14 @@ typedef struct {
 #pragma opt_strength_reduction off
 s32 func_0203f350(S *a, s32 b, u8 c)
 {
+    s32 *row = a->tab[c & 1];
+    E *ee = a->e;
     i = any = 0;
     empty = 1;
     goto cond;
 body:
-    if (a->tab[c & 1][i] != -1) {
-        E *e = &a->e[i];
+    if (row[i] != -1) {
+        E *e = &ee[i];
         empty = 0;
         if (c == a->f142 && e->f30 == b) {
             goto next;

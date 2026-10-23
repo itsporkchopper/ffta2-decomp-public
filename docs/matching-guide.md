@@ -511,3 +511,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `#pragma opt_lifetimes off` makes the ROM's spilled locals appear at the
   right slots (`volatile` locals land at the wrong offsets). Two loads from
   one base in reverse order: read through a `volatile` struct pointer.
+- Script-command handlers call `func_01ff9218(self, fmt, &a, &b, ...)`;
+  locals' stack slots follow declaration order, so swap declarations to fix
+  sp offsets. `if (self->f2d8) *(s32 *)0 = 1;` is the
+  `mov r1,#0; strne r2,[r1]` assert.

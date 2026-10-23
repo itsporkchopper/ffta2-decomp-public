@@ -170,10 +170,28 @@ c2:
         if (i < 0x18) goto b2;
         return 0;
     }
-    if ((ret == 0 && !o->b0) ||
-        (ret <= 1 && o->f60->f15 != 0 && o->f6d == data_021289dc->f1ef)) {
-        goto L2;
+    if (ret != 0 || o->b0) {
+        if (ret > 1 || o->f60->f15 == 0 || o->f6d != data_021289dc->f1ef) goto b4c;
     }
+L2:
+    i = 0;
+    goto c3;
+b3:
+    if (o->a[i] != 0) goto finish;
+    i++;
+c3:
+    if (i < 0x18) goto b3;
+    if (data_02128b80->f4 != 0) goto finish;
+    {
+        S *s = o->f60;
+        if (s->f8 != 0) {
+            func_02039ce8(o, s->p[s->f8], -1);
+            o->b1 = 1;
+            goto finish;
+        }
+        return 0;
+    }
+b4c:
     if (o->f6d != 0) {
         o->f74 += dt >> 12;
         if (o->f74 < o->f70) goto finish;
@@ -196,7 +214,7 @@ c2:
                 if (g->f204 != 0) {
                     s32 cnt = g->f1ef;
                     if (cnt == 1 || idx == cnt - 1) {
-                        g->f204(g->f208, g->f10[idx], 0, cnt - 1);
+                        g->f204(data_021289dc->f208, g->f10[idx], 0, cnt - 1);
                     } else {
                         g->f204(g->f208, g->f10[idx], g->f10[idx + 1], idx);
                     }
@@ -210,24 +228,6 @@ c2:
         }
         o->f6d++;
         if (o->f6d == data_021289dc->f1ef) goto L2;
-    }
-L2:
-    i = 0;
-    goto c3;
-b3:
-    if (o->a[i] != 0) goto finish;
-    i++;
-c3:
-    if (i < 0x18) goto b3;
-    if (data_02128b80->f4 != 0) goto finish;
-    {
-        S *s = o->f60;
-        if (s->f8 != 0) {
-            func_02039ce8(o, s->p[s->f8], -1);
-            o->b1 = 1;
-            goto finish;
-        }
-        return 0;
     }
 finish:
     o->f64 = sec;
