@@ -1,0 +1,131 @@
+#include "types.h"
+typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
+typedef struct { u32 f0, f4, f8; } S12;
+typedef struct { u32 f0, f4; u8 pad[0x108]; u32 f110; u8 pad2[0x104]; } W;
+typedef struct { u8 pad[8]; S12 *f8; } Task;
+extern void func_020a0798(u32);
+extern void func_02009594(void *, u32, u32);
+extern void func_020477b8(T *);
+extern void func_02082154(u8 *, u32, T *);
+extern void func_0205ece8(void *, u32);
+extern u32 func_02024a34(void);
+extern u32 func_020249d4(void);
+extern void func_02024a48(u32, u32);
+extern void func_020249e8(u32, u32);
+extern void func_020496cc(u32, T *);
+extern void func_0206e018(u32, u8 *, u8 *);
+extern s32 func_020475bc(s32, s32);
+extern s32 func_0206deac(u32);
+extern u32 func_020490e8(const void *, u32 *, T *, u32);
+extern u32 func_0203a760(u32, u32);
+extern u8 *func_020427d8(void);
+extern void func_0203a788(void *, u32, u32, void *);
+extern Task *func_0201db30(u32, void *, u32, u32);
+extern void func_02082afc(void);
+extern void func_020da5b8(void);
+extern void func_0203a97c(void *, const void *, u32, u32, s32);
+extern void func_0201dcf4(T *);
+extern u32 func_020b4e18(u32, u32);
+extern u8 *func_020672ec(void);
+extern s32 func_020643e8(void *);
+extern void func_02049674(u32, T *);
+extern u32 func_0205d828(void *);
+extern void func_0205cddc(void *, u32);
+extern void func_020611b8(void *, u32, u32, u32, u32 *, u32, u32);
+extern s32 func_020adbe4(void);
+extern void func_020ad2dc(u32 *, u32, u32);
+extern void func_020baa44(u32);
+extern void func_02062034(void);
+extern void func_0206eb8c(u32);
+extern void func_02082388(u8 *, T *, u32, u32, u32);
+extern const u8 data_0211c968[];
+extern const u8 data_0211c984[];
+extern const u8 data_0211c9a0[];
+void func_02082b24(u8 *self, T *r9, u32 r8, u32 d, u32 e)
+{
+    u32 (*fa)(void) = e ? func_02024a34 : func_020249d4;
+    void (*fb)(u32, u32) = e ? func_02024a48 : func_020249e8;
+    u8 bf, be, bd, bc;
+    u32 sz;
+    S12 st;
+    W w;
+    u32 h;
+    s32 ang;
+    u32 r7;
+    u8 *buf;
+    Task *task;
+    s32 one;
+    func_020a0798(0);
+    func_02009594(&st, 0, 0xc);
+    func_02009594(&w, 0, 0x218);
+    func_020477b8(r9);
+    func_02082154(self, 0, r9);
+    func_0205ece8(self + 0x1b8 + 0x9c00, 1);
+    h = fa();
+    w.f110 = h;
+    func_020496cc(h, r9);
+    func_0206e018(r8, &bf, &be);
+    if (d != 0) {
+        func_0206e018(d, &bd, &bc);
+        ang = func_020475bc((s8)(bd - bf), (s8)(bc - be));
+    } else {
+        ang = func_0206deac(r8);
+    }
+    if (e != 0) {
+        r7 = func_020490e8(data_0211c968, &sz, r9, 1);
+    } else {
+        r7 = func_020490e8(data_0211c984, &sz, r9, 1);
+    }
+    sz = func_0203a760(r7, 0x800);
+    buf = func_020427d8();
+    func_02009594(buf, 0, sz);
+    func_0203a788(buf, r7, 0x800, func_020da5b8);
+    task = func_0201db30(5, func_02082afc, 0x1000, 0xa9);
+    task->f8 = &st;
+    st.f4 = (u32)&w;
+    w.f0 = (u32)task;
+    w.f4 = (u32)r9;
+    st.f0 = (u32)buf;
+    func_0203a97c(buf, data_0211c9a0, r8, d, ang);
+    func_0201dcf4(r9);
+    r9->f0c(1);
+    fb(h, (u8)func_020b4e18(d ? d : r8, 2));
+    one = 1;
+    goto c1;
+b1:
+    r9->f0c(one);
+c1:
+    if (((volatile S12 *)&st)->f8 == 0) goto b1;
+    goto c2;
+b2:
+    r9->f0c(one);
+c2:
+    {
+        u8 *t = func_020672ec();
+        s32 v;
+        if (t == 0) v = one;
+        else v = func_020643e8(func_020672ec() + 0x1b8 + 0x9c00);
+        if (v == 0) goto b2;
+    }
+    r9->f0c(1);
+    func_02049674(h, r9);
+    goto c3;
+b3:
+    r9->f0c(one);
+c3:
+    if (*(u32 *)(func_020672ec() + 0x3000 + 0xdd0) != 0) goto b3;
+    if (d != 0) {
+        func_0205cddc(self + 0x1b8 + 0x9c00, func_0205d828(self + 0x1b8 + 0x9c00));
+        func_020611b8(self + 0x380 + 0xc000, 0, 0x18, 0, &d, 1, *(u16 *)(self + 0xc400 + 0x66));
+        if (func_020adbe4() != 0) {
+            func_020ad2dc(&d, 1, 1);
+            do {
+                r9->f0c(1);
+            } while (func_020adbe4() != 1);
+        }
+        func_020baa44(d);
+        func_02062034();
+    }
+    func_0206eb8c(r8);
+    func_02082388(self, r9, 0, 0, 0);
+}

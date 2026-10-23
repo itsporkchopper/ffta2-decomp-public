@@ -3,9 +3,9 @@ extern u8 *data_0212e4a4;
 BOOL func_020837b8(u32 add)
 {
     u8 *p = data_0212e4a4;
-    u32 sum;
     s32 i;
     s32 idx;
+    u32 sum;
     u8 *q;
     sum = 0;
     if (p == 0) return 1;

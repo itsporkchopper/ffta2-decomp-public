@@ -10383,3 +10383,31 @@ src/main/func_02086dfc.c:
 src/main/func_02086e60.c:
     complete
     .text       start:0x02086e60 end:0x02086e90
+
+src/main/func_02087b14.c:
+    complete
+    .text       start:0x02087b14 end:0x02087b3c
+
+src/main/func_02087e5c.c:
+    complete
+    .text       start:0x02087e5c end:0x02087e78
+
+src/main/func_02085d84.c:
+    complete
+    .text       start:0x02085d84 end:0x02085df8
+
+src/main/func_02087e78.c:
+    complete
+    .text       start:0x02087e78 end:0x02087eb8
+
+src/main/func_02087fbc.c:
+    complete
+    .text       start:0x02087fbc end:0x02088008
+
+src/main/func_02088008.c:
+    complete
+    .text       start:0x02088008 end:0x02088020
+
+src/main/func_02088020.c:
+    complete
+    .text       start:0x02088020 end:0x020880bc

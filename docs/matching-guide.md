@@ -675,3 +675,7 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   that the ternary did not.
 - A stack s8 param the ROM loads with ldrsb: declare `s32 p` and read
   `*(s8 *)&p`.
+- A switch biased by sub immediates (`sub #0x36; sub #0x300`): use the full
+  constants as case labels with the raw u16 as the switch expression.
+- Params the ROM spills at entry and reloads at each use: `volatile` local
+  copies assigned in slot order, plus plain temps at the use sites.

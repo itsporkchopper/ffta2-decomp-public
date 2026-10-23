@@ -1,0 +1,18 @@
+#include "types.h"
+
+extern struct { u8 pad[0x2b6]; u8 f2b6; u8 p[5]; s32 f2bc; } data_0212eb3c;
+extern struct { s32 k; u8 pad[28]; } data_0212eb70[];
+
+void func_02087ce0(s32 key)
+{
+    s32 i = 0;
+    goto cond;
+body:
+    if (key == data_0212eb70[i].k) {
+        return;
+    }
+    i++;
+cond:
+    if (i < data_0212eb3c.f2b6) goto body;
+    data_0212eb3c.f2bc = key;
+}
