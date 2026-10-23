@@ -1,0 +1,18 @@
+#include "types.h"
+typedef struct { u8 pad[0x7c]; u8 state; } O;
+extern struct { u32 pad; u8 *p; } data_02131b7c;
+extern s32 func_020e6380(O *);
+extern void func_020e6328(s32);
+extern void func_020e64d0(s32);
+void func_020f710c(O *o)
+{
+    s32 v = 2;
+    if (func_020e6380(o) != 0) return;
+    if (o->state != 3 && o->state != 4 && o->state != 5) goto go;
+    goto end;
+go:
+    if (data_02131b7c.p[0] == 3) v = 4;
+end:
+    func_020e6328(v);
+    func_020e64d0(0x5a);
+}

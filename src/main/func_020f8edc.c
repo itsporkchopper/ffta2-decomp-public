@@ -67,11 +67,15 @@ void func_020f8edc(S *self)
 {
     u8 buf[0x400];
     s16 se, sc;
-    u8 *st;
-    u32 ok, flag2;
     N *p;
-    u32 r6, r7, n;
-    s32 r9, v;
+    u8 *st;
+    u32 n;
+    u32 r6;
+    u32 flag2;
+    u32 r7;
+    s32 v;
+    u32 ok;
+    s32 r9;
     data_02131bb8.f4 = 0;
     for (;;) {
         if (data_02131bb8.f14 >= 1) {

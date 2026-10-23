@@ -20,21 +20,21 @@ extern u32 func_0208a674(void *, u32);
 #pragma opt_lifetimes off
 u32 func_020ef63c(u32 a0, u32 b0, u32 c, u32 d0, u16 *e0, u32 m0, s8 sidx)
 {
-    u32 m = m0;
-    u32 d = d0;
-    u16 *e = e0;
-    R *r;
-    u32 f = 1;
-    s32 i;
     u32 a = a0;
     u32 b = b0;
+    u16 *e = e0;
+    u32 f = 1;
+    u32 m = m0;
+    R *r;
+    u32 d = d0;
+    s32 i;
     u16 list[5];
     u32 out[2];
     u8 cnt[7];
-    s32 w;
     u32 x;
-    u32 v;
+    s32 w;
     u32 save;
+    u32 v;
     func_02009594(cnt, 0, 7);
     i = 0;
     if (sidx >= 0) {

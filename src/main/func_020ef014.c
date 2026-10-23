@@ -10,16 +10,20 @@ extern void func_020ee6c8(G *, void *, u32, s16 *);
 extern E *func_020ee894(G *, u32, u32, u32);
 extern BOOL func_020eeae0(G *, u32, void *, u32);
 extern M *func_020415ec(M *, M *);
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+typedef struct { u16 a, b; } Pt;
 void func_020ef014(G *g)
 {
     s16 off[3];
-    M *m;
-    M *q;
-    N *p;
-    E *e;
     u32 zero = 0;
-    u32 one = 1;
     u32 z2 = 0;
+    u32 one = 1;
+    N *p;
+    M *q;
+    s16 *po = off;
+    M *m;
+    E *e;
     float acc = 0.0f;
     float t;
     float x;
@@ -28,12 +32,11 @@ void func_020ef014(G *g)
 b0:
     if (func_020ee598(g) != 0) {
         if (func_020eea60(g, m->f16) == 0) {
-            func_020ee6c8(g, &m->f18, m->f16, off);
+            func_020ee6c8(g, &m->f18, m->f16, po);
             e = func_020ee894(g, m->f12, (m->f10 == 1) ? one : zero, m->f11);
             if (e != 0) {
                 e->f30 = m->f16;
-                e->f20 = m->f18;
-                e->f22 = m->f1a;
+                *(Pt *)&e->f20 = *(Pt *)&m->f18;
                 e->f24 = m->f1c;
                 e->f20 = e->f20 + off[0];
                 e->f22 = e->f22 + off[1];

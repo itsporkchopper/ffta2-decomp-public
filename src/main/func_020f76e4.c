@@ -1,0 +1,45 @@
+#include "types.h"
+typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; u16 h4; } T;
+typedef struct {
+    u8 pad0[0x80];
+    u8 b80;
+    u8 pad81[3];
+    u32 f84;
+    u8 pad88[0x40];
+    void *fc8;
+} O;
+extern struct { u32 pad; T *p; } data_02131b7c;
+extern s32 func_020f6c50(void *);
+extern void func_020f5514(u32, u32);
+extern void func_020f5624(u32);
+extern s32 func_020d0bf8(s32);
+extern s32 func_ov007_0213e6b4();
+extern void func_020e639c(void);
+static inline s32 flag(void) { return func_020d0bf8(0x39) != 0; }
+s32 func_020f76e4(O *o)
+{
+    u32 r = 0;
+    T *p;
+    if (func_020f6c50(o->fc8) == 0) return r;
+    p = data_02131b7c.p;
+    switch (p->b3) {
+    case 3:
+        if (o->b80 == 0) func_020f5514(p->h4, r);
+        r = 1;
+        break;
+    case 4:
+        func_020f5624(p->h4);
+        r = 1;
+        break;
+    }
+    if (flag()) {
+        if (data_02131b7c.p->b0 == 1) {
+            if (func_ov007_0213e6b4() == 0) {
+                o->f84 |= 4;
+                r = 1;
+            }
+        }
+    }
+    if (r != 0) func_020e639c();
+    return 1;
+}

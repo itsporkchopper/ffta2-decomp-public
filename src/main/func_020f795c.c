@@ -1,0 +1,386 @@
+#include "types.h"
+typedef struct { u16 a; u16 cnt; } Pe;
+typedef struct { u16 a, b, c, d; } Ent;
+typedef struct { u8 b0; u8 b1; u16 h2; u16 h4; u8 pad[6]; } R;
+typedef struct {
+    u8 b0, b1, b2, b3;
+    u16 h4;
+    u8 p6[7];
+    u8 b0d;
+    u8 p0e[0x410 - 0xe];
+    R r[1];
+    u8 p41c[0x454 - 0x41c];
+    void *f454;
+    u32 pad458;
+    u32 f45c;
+} Q;
+typedef struct { u8 a; u8 b; u16 h; } T4;
+typedef struct { s32 b0 : 1; s32 b1 : 1; s32 b2 : 1; s32 b3 : 1; s32 b4 : 1; s32 b5 : 1; } Fl;
+typedef struct {
+    u8 p0[0x7c];
+    u8 b7c, b7d, b7e, b7f;
+    u8 p80;
+    u8 b81, b82, p83;
+    Fl f84;
+    u8 f88[0xac - 0x88];
+    s32 fac;
+    u8 b0;
+    u8 pb1;
+    struct { u16 h2; u8 b4; u8 p5; } e[8];
+    u8 pend[0xc8 - 0xd0 + 0x20];
+} Sx;
+typedef struct { u32 b0 : 1; u32 rest : 31; } Fb;
+typedef struct { u32 f0, f4, f8, fc; u16 h10, h12; u32 f14, f18, f1c; Fb f20; u16 h24, p26; u32 f28; u16 h2c, p2e; u32 f30; } W;
+extern struct { u32 p; Q *q; } data_02131b7c;
+extern u32 func_020f6c08(u32, void *);
+extern u32 func_020d0bf8(s32);
+extern void func_020d0c20(s32, s32);
+extern u32 func_ov007_0213e6b4(s32);
+extern u32 func_ov007_0213deb0(u32);
+extern void func_ov007_0213dd6c(u32, s32);
+extern void func_ov007_0213dd40(u32, s32);
+extern u32 func_020f6d08(u32);
+extern u32 func_020f7090(u32, void *);
+extern u32 func_ov007_0213e65c(void *, u32);
+extern void func_020e639c(void);
+extern u32 func_020f67f8(u32);
+extern u32 func_ov007_0213dc8c(u32);
+extern u32 func_ov007_0213dca8(u32, void *);
+extern void func_ov007_0213d7f8(u32, void *);
+extern u32 func_ov007_0213db68(u32);
+extern void func_ov007_0213db9c(u32, s32);
+extern void func_ov007_0213dbe4(u32, void *);
+extern u32 func_ov007_0213da58(u32);
+extern s32 func_020f77b4(void *);
+extern void func_ov007_0213daf0(u32, u32, u32, void *);
+extern void func_020a2ae8(s32);
+extern void func_020e63cc(s32);
+extern void func_020f1358(u32, s32);
+extern u32 func_020f76e4(void *);
+extern u32 func_020e6448(void);
+extern u32 func_020e5540(u32);
+extern void func_020e5560(u32);
+extern void func_02009594(void *, s32, s32);
+extern u32 func_020e6010(void *);
+extern void func_020e5354(void);
+extern s32 func_020e649c(void);
+extern u32 func_0208a5bc(void);
+
+typedef struct { u16 h0, h2, h4, h6; T4 t8, tc, t10; W w; } L;
+
+s32 func_020f795c(Sx *self)
+{
+    L l;
+    switch (self->b7c) {
+    case 0:
+    case 1:
+        break;
+    case 2: {
+        if (func_020f6c08(*(u32 *)((u8 *)self + 0xc8), &l.h6) == 0) break;
+        if (func_020d0bf8(0x7a4) == 0 && func_ov007_0213e6b4(3) != 0) {
+            data_02131b7c.q->b0 = 3;
+            func_020d0c20(0x7a4, 1);
+            self->b82 = 1;
+            return 0x13;
+        }
+        return 3;
+    }
+    case 19:
+        return 0x14;
+    case 20:
+        *(u32 *)((u8 *)self + 0xd8) = func_ov007_0213deb0(*(u32 *)((u8 *)self + 0xd8));
+        if (*(u32 *)((u8 *)self + 0xd8) != 0) break;
+        switch (self->b82) {
+        case 1:
+            return 3;
+        case 2:
+            func_ov007_0213dd6c(*(u32 *)((u8 *)self + 0xd0), 1);
+            func_ov007_0213dd40(*(u32 *)((u8 *)self + 0xd0), 1);
+            return 9;
+        }
+        break;
+    case 3:
+        return 6;
+    case 4:
+        if (func_020f6d08(*(u32 *)((u8 *)self + 0xc8)) == 0) break;
+        return 5;
+    case 5:
+        return 6;
+    case 6: {
+        if (func_020f7090(*(u32 *)((u8 *)self + 0xcc), &l.t10) == 0) break;
+        data_02131b7c.q->b0 = l.t10.b;
+        data_02131b7c.q->b1 = func_ov007_0213e65c((u8 *)self + 0x88, data_02131b7c.q->b0);
+        switch (l.t10.a) {
+        case 1:
+            data_02131b7c.q->h4 = l.t10.h;
+            if (data_02131b7c.q->h4 != 0xffff) {
+                switch (data_02131b7c.q->b1) {
+                case 0:
+                    data_02131b7c.q->b2 = 0;
+                    break;
+                case 1:
+                case 2:
+                case 3:
+                    data_02131b7c.q->b2 = 4;
+                    break;
+                case 4:
+                    data_02131b7c.q->b2 = 7;
+                    break;
+                }
+            }
+            func_020e639c();
+            return 7;
+        case 2:
+            data_02131b7c.q->b0 = 6;
+            return 0x15;
+        }
+        break;
+    }
+    case 7:
+        *(u32 *)((u8 *)self + 0xcc) = func_020f67f8(*(u32 *)((u8 *)self + 0xcc));
+        *(u32 *)((u8 *)self + 0xc8) = func_020f67f8(*(u32 *)((u8 *)self + 0xc8));
+        if (*(u32 *)((u8 *)self + 0xcc) == 0 && *(u32 *)((u8 *)self + 0xc8) == 0) {
+            return data_02131b7c.q->h4 != 0xffff ? 0xb : 8;
+        }
+        break;
+    case 8:
+        return 9;
+    case 9: {
+        if (data_02131b7c.q->b0 == 3 && func_020d0bf8(0x4b) == 0 && func_ov007_0213dc8c(*(u32 *)((u8 *)self + 0xd0)) != 0) {
+            func_ov007_0213dd40(*(u32 *)((u8 *)self + 0xd0), 0);
+            func_020d0c20(0x4b, 1);
+            self->b82 = 2;
+            return 0x13;
+        }
+        if (func_ov007_0213dca8(*(u32 *)((u8 *)self + 0xd0), &l.tc) == 0) break;
+        data_02131b7c.q->b3 = l.tc.a;
+        data_02131b7c.q->b2 = l.tc.b;
+        data_02131b7c.q->h4 = l.tc.h;
+        func_ov007_0213d7f8(*(u32 *)((u8 *)self + 0xd0), (u8 *)data_02131b7c.q + 0x436);
+        if (data_02131b7c.q->b3 == 1) {
+            data_02131b7c.q->f454 = (u8 *)data_02131b7c.q + 0x436;
+        } else {
+            data_02131b7c.q->f454 = 0;
+            if (data_02131b7c.q->b0 == 3) func_020e639c();
+        }
+        return 0xa;
+    }
+    case 10:
+        *(u32 *)((u8 *)self + 0xd0) = func_ov007_0213deb0(*(u32 *)((u8 *)self + 0xd0));
+        if (*(u32 *)((u8 *)self + 0xd0) != 0) break;
+        switch (data_02131b7c.q->b3) {
+        case 1:
+            return 0xb;
+        case 2:
+            return 4;
+        }
+        break;
+    case 11:
+        return 0xc;
+    case 12:
+        if (self->f84.b4 != 0) {
+            if (func_ov007_0213db68(*(u32 *)((u8 *)self + 0xd4)) == 0) break;
+            func_ov007_0213db9c(*(u32 *)((u8 *)self + 0xd4), 1);
+            self->f84.b4 = 0;
+            break;
+        } else {
+            u32 r4;
+            if (func_ov007_0213dca8(*(u32 *)((u8 *)self + 0xd4), &l.t8) != 0) {
+                data_02131b7c.q->b3 = l.t8.a;
+                r4 = 0;
+                data_02131b7c.q->b2 = l.t8.b;
+                data_02131b7c.q->h4 = l.t8.h;
+                func_ov007_0213dbe4(*(u32 *)((u8 *)self + 0xd4), (u8 *)data_02131b7c.q + 0x458);
+                if (data_02131b7c.q->b3 == 5) {
+                    data_02131b7c.q->f45c = (u32)data_02131b7c.q + 0x458;
+                    r4 = 1;
+                } else {
+                    data_02131b7c.q->f45c = r4;
+                    if (data_02131b7c.q->b3 != 4 && data_02131b7c.q->b0 == 3) {
+                        if (func_ov007_0213e6b4(3) == 0) r4 = 1;
+                    }
+                }
+                if (r4 != 0) func_020e639c();
+                return 0xd;
+            } else {
+                s32 v;
+                if (func_ov007_0213da58(*(u32 *)((u8 *)self + 0xd4)) == 0) break;
+                v = func_020f77b4(self);
+                if (v == -1) break;
+                func_ov007_0213dbe4(*(u32 *)((u8 *)self + 0xd4), &l.h4);
+                func_ov007_0213db9c(*(u32 *)((u8 *)self + 0xd4), 0);
+                v = (u16)v;
+                func_ov007_0213daf0(*(u32 *)((u8 *)self + 0xd4), data_02131b7c.q->b2, v, &l.h4);
+                self->f84.b4 = 1;
+                {
+                    Pe *p = (Pe *)data_02131b7c.q->f454;
+                    if (p != 0) {
+                        R *e = &data_02131b7c.q->r[data_02131b7c.q->b0d];
+                        Ent *d = (Ent *)((u8 *)p + 6 + p->cnt * 8);
+                        d->b = e->h4;
+                        d->c = v;
+                        d->d = e->b1;
+                    }
+                }
+                func_020a2ae8(8);
+                break;
+            }
+        }
+    case 13:
+        *(u32 *)((u8 *)self + 0xd4) = func_ov007_0213deb0(*(u32 *)((u8 *)self + 0xd4));
+        if (*(u32 *)((u8 *)self + 0xd4) != 0) break;
+        switch (data_02131b7c.q->b3) {
+        case 1:
+        case 3:
+        case 4:
+            return 0xe;
+        case 5:
+            self->b81 = 1;
+            return 0x18;
+        case 2:
+            if (func_ov007_0213e6b4(data_02131b7c.q->b0) != 0) return 8;
+            data_02131b7c.q->f454 = 0;
+            return 4;
+        }
+        break;
+    case 14:
+        self->b7f = 0xc;
+        self->f84.b0 = 0;
+        self->f84.b1 = 0;
+        return 0xf;
+    case 15: {
+        u32 v2;
+        if (func_020f6c08(*(u32 *)((u8 *)self + 0xc8), &l.h2) == 0) break;
+        v2 = ((T4 *)&l.h2)->b;
+        switch (v2) {
+        case 4:
+            if (self->f84.b0 == 0) {
+                func_020e63cc(-self->fac);
+                self->f84.b0 = 1;
+            }
+            break;
+        case 5:
+            if (self->f84.b1 == 0) {
+                s32 i;
+                i = 0;
+                goto c5;
+            b5:
+                func_020f1358(self->e[i].h2, (s8)-self->e[i].b4);
+                i++;
+            c5:
+                if (i < self->b0) goto b5;
+                self->f84.b1 = 1;
+            }
+            break;
+        case 10:
+            if (self->f84.b1 == 0) {
+                s32 i;
+                i = 0;
+                goto c10;
+            b10:
+                func_020f1358(self->e[i].h2, (s8)self->e[i].b4);
+                i++;
+            c10:
+                if (i < self->b0) goto b10;
+                self->f84.b1 = 1;
+            }
+            break;
+        }
+        v2 = ((T4 *)&l.h2)->b;
+        self->b7f = v2;
+        if (v2 == 4) {
+            self->b7d = 0x1e;
+            return 0x10;
+        }
+        if (func_020f76e4(self) == 0) break;
+        return 0x12;
+    }
+    case 16:
+        if (self->b7f == 4) {
+            if (func_020e6448() == 0) break;
+        }
+        if (self->b7f == 5) {
+            if (func_020e5540(*(u32 *)((u8 *)self + 0xdc)) == 0) break;
+            func_020e5560(*(u32 *)((u8 *)self + 0xdc));
+            *(u32 *)((u8 *)self + 0xdc) = 0;
+        }
+        if (self->b7d != 0) {
+            self->b7d--;
+            break;
+        }
+        if (func_020f76e4(self) != 0) return 0x12;
+        return 0xf;
+    case 17:
+        if (self->b7f == 5) {
+            if (func_020e5540(*(u32 *)((u8 *)self + 0xdc)) == 0) break;
+            func_020e5560(*(u32 *)((u8 *)self + 0xdc));
+            *(u32 *)((u8 *)self + 0xdc) = 0;
+        }
+        if (data_02131b7c.q->b0 == 3) {
+            if (self->b7e != 1) return 4;
+        }
+        if (func_ov007_0213e6b4(data_02131b7c.q->b0) == 0) {
+            if (self->f84.b2 != 0) return 0x17;
+            data_02131b7c.q->f454 = 0;
+            return 4;
+        }
+        return 8;
+    case 18:
+        *(u32 *)((u8 *)self + 0xc8) = func_020f67f8(*(u32 *)((u8 *)self + 0xc8));
+        if (*(u32 *)((u8 *)self + 0xc8) != 0) break;
+        if (self->b7f == 5) {
+            func_02009594(&l.w, 0, 0x34);
+            l.w.f28 = (u32)self;
+            l.w.h24 = 0xafee;
+            if (self->b0 >= 2) l.w.h24 = 0xafef;
+            l.w.h2c = 3;
+            func_02009594(&l.w, 0, 0x24);
+            {
+            u32 fl;
+            l.w.f0 = 1;
+            fl = *(u32 *)&l.w.f20; fl |= 8; fl &= ~1; fl |= 1;
+            l.w.fc = 0;
+            l.w.f18 = 0;
+            l.w.f1c = 1;
+            l.w.h10 = 0x7fff;
+            l.w.h12 = 0x7fff;
+            l.w.f4 = 0;
+            l.w.f8 = 1;
+            l.w.f0 = 1;
+            *(u32 *)&l.w.f20 = fl;
+            }
+            *(u32 *)((u8 *)self + 0xdc) = func_020e6010(&l.w);
+            func_020e5354();
+            return 0x11;
+        }
+        if (data_02131b7c.q->b0 == 3) {
+            if (self->b7e != 1) return 4;
+        }
+        if (func_ov007_0213e6b4(data_02131b7c.q->b0) == 0) {
+            if (self->f84.b2 != 0) return 0x17;
+            data_02131b7c.q->f454 = 0;
+            return 4;
+        }
+        return 8;
+    case 21: {
+        *(u32 *)((u8 *)self + 0xcc) = func_020f67f8(*(u32 *)((u8 *)self + 0xcc));
+        if (*(u32 *)((u8 *)self + 0xcc) != 0) break;
+        if (func_020e649c() != 6) break;
+        if (func_020f6c08(*(u32 *)((u8 *)self + 0xc8), &l.h0) == 0) break;
+        return 0x16;
+    }
+    case 22:
+        *(u32 *)((u8 *)self + 0xc8) = func_020f67f8(*(u32 *)((u8 *)self + 0xc8));
+        if (*(u32 *)((u8 *)self + 0xc8) != 0) break;
+        return 0x19;
+    case 23:
+    case 24:
+        if (self->f84.b5 != 0) {
+            if (func_0208a5bc() == 0) break;
+            self->f84.b5 = 0;
+        }
+        if (func_020e649c() == 6) return 0x19;
+        break;
+    }
+    return 0;
+}

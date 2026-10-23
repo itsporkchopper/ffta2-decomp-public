@@ -881,3 +881,12 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 - `cmp 2; popne; ldr; cmp` chains in a void function:
   `switch (f()) { default: return; case 2: break; }` then the rest
   (`||` gives a predicated ldreq form).
+- First step on any near-miss: a pragma-subset sweep (every combination of
+  up to 3 of opt_lifetimes / propagation / common_subs / loop_invariants /
+  strength_reduction off), scored with `match.py score`. It took 6
+  functions in one batch from 30+ diffs to 0.
+- Typed struct with s16 arrays (`a->C[i]`) gives `add base,idx lsl 1;
+  add #0x400; ldrsh [..,#0x28]` where raw offset macros do not.
+- Shift-only bitfield tests (`lsl N; lsr M`) are `u8 lo:4; u8 f:3` structs.
+  Assigning a loop base pointer inside the loop body (after the label)
+  matched where assigning it before the loop did not.
