@@ -245,6 +245,8 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
             buff_ptr = buff;
             num_chars = 1;
             break;
+        case 'h':
+        case 0xff:
         default:
         conversion_error:
             n = func_02013fbc(curr_format);

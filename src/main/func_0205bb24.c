@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 
 typedef struct O {
     u8 pad[0x56];
@@ -28,7 +29,7 @@ typedef struct S {
 void func_0205bb24(S *self)
 {
     X *x = self->f8;
-    s32 i, j;
+    s32 i;
     s8 a, b;
     x->f4->ff4 |= 4;
     a = x->f4->f56;
@@ -64,14 +65,14 @@ b3:
     self->fc(i);
 c3:
     if (x->f18 != 0) goto b3;
-    j = 0;
+    i = 0;
     goto c4;
 b4:
-    x->f4->f5a = j;
+    x->f4->f5a = i;
     self->fc(1);
-    j += 2;
+    i += 2;
 c4:
-    if (j < 0x1f) goto b4;
+    if (i < 0x1f) goto b4;
     x->f4->f5a = 0x1f;
     x->f4->ff4 &= ~4;
     x->f1c = 1;

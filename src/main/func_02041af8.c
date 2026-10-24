@@ -26,14 +26,18 @@ extern void func_020835f8(s32 a, s32 b, u8 *c, u32 d);
 extern s32 data_0211c110;
 
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
+#pragma opt_lifetimes off
 u8 *func_02041af8(S *s, u8 *p)
 {
+    u32 ten;
     s32 i;
     s32 j;
+    E *base;
     u8 *c;
+    E *e;
+    u8 *it;
     u32 n;
-    u32 ten;
-    u32 three;
     func_02041a68(s);
     func_02009650(p, &s->f10, 1);
     c = p + 1;
@@ -41,12 +45,11 @@ u8 *func_02041af8(S *s, u8 *p)
     func_02009594(s->f14, 0, s->f10 << 3);
     i = 0;
     ten = 10;
-    three = 3;
     goto icond;
 ibody:
     {
-        E *base = s->f14;
-        E *e = base + i;
+        base = s->f14;
+        e = base + i;
         func_02009650(c, e, 1);
         c++;
         e->f4 = func_02030214(base[i].f0 << 4, 0);
@@ -55,9 +58,9 @@ ibody:
         goto jcond;
     jbody:
         {
-            u8 *it = e->f4 + j * 16;
+            it = e->f4 + j * 16;
             func_02009650(c, it, ten);
-            func_02009650(c + 11, it + 10, three);
+            func_02009650(c + 11, it + 10, 3);
             func_02009650(c + 15, it + 13, 3);
             c += 0x14;
             j++;

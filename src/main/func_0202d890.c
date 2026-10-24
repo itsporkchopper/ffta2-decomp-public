@@ -50,7 +50,7 @@ extern u32 func_02013f88(void);
 extern u32 func_02002cc0(u32, u32);
 
 #pragma opt_propagation off
-void func_0202d890(u8 *o, s32 t)
+void func_0202d890(u8 *o, s32 t, s32 w)
 {
     V16 vb;
     V16 va;
@@ -70,7 +70,6 @@ void func_0202d890(u8 *o, s32 t)
     u32 v;
     K *p2;
     K *n;
-    s32 w;
     s32 q;
     /*E*/
 

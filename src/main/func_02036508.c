@@ -3,7 +3,7 @@
 typedef struct { u32 x, y; } P;
 void func_02036508(P *a, P *b, P *out, s32 n, s32 t) {
     s32 i;
-    s32 u;
+    u32 u;
     u32 bx, by;
     u32 ax, ay;
     s32 x, y;
@@ -12,9 +12,9 @@ void func_02036508(P *a, P *b, P *out, s32 n, s32 t) {
     goto cond;
 body:
     bx = b->x;
-    x = bx * u;
     ax = a->x;
-    x = ax * t + x;
+    x = ax * t;
+    x = bx * u + x;
     ay = a->y;
     by = b->y;
     y = ay * t;
@@ -28,3 +28,4 @@ body:
 cond:
     if (i < n) goto body;
 }
+

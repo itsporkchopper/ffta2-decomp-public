@@ -1,27 +1,42 @@
 #include "types.h"
-extern void func_0204e4ac(void *o, int n);
-extern void func_0204ebe0(void *o, int n);
-extern void func_0204f6c0(void *o, s32 a, s32 b);
+typedef struct { u8 b0; } Q;
+typedef struct {
+    u8 pad0[0x10];
+    s16 h10;
+    s16 h12;
+    u16 h14;
+    u8 b16;
+    u8 pad17[0x284 - 0x17];
+    s32 f284;
+    s32 f288;
+    u8 pad28c[0x318 - 0x28c];
+    Q q;
+    u8 pad319[0x35c - 0x319];
+    s32 f35c;
+    s32 f360;
+} O;
+extern void func_0204e4ac(O *o, int n);
+extern void func_0204ebe0(Q *o, int n);
+extern void func_0204f6c0(O *o, s32 a, s32 b);
 extern void func_02099ec0(s32 a, s32 b, int c);
-void func_0204f944(u8 *o)
+void func_0204f944(O *o)
 {
     s32 x;
-    u8 *q;
-    q = o + 0x318;
+    Q *q = &o->q;
     func_0204e4ac(o, 0x2bc);
-    if (*(s32 *)(o + 0x288) == 7) func_0204ebe0(q, 0x1f4);
-    if (*(s32 *)(o + 0x284) == 1 && *(s32 *)(o + 0x288) == 2 && q[0] == 0)
-        func_0204f6c0(o, *(s32 *)(o + 0x360), *(s32 *)(o + 0x35c));
-    if (*(s32 *)(o + 0x360) == 0) return;
-    switch (*(s32 *)(o + 0x35c)) {
+    if (o->f288 == 7) func_0204ebe0(q = &o->q, 0x1f4);
+    if (o->f284 == 1 && o->f288 == 2 && q->b0 == 0)
+        func_0204f6c0(o, o->f360, o->f35c);
+    if (o->f360 == 0) return;
+    switch (o->f35c) {
     case 0:
     case 2:
-        x = *(s16 *)(o + 0x10);
+        x = o->h10;
         break;
     case 1:
     case 3:
-        x = (s16)(*(s16 *)(o + 0x10) + *(u16 *)(o + 0x14));
+        x = (s16)(o->h10 + o->h14);
         break;
     }
-    func_02099ec0(x, (s16)(*(s16 *)(o + 0x12) + o[0x16] - 6), 0x258);
+    func_02099ec0(x, (s16)(o->h12 + o->b16 - 6), 0x258);
 }

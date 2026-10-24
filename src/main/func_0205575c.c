@@ -1,15 +1,31 @@
 #include "types.h"
+#pragma opt_common_subs off
+
 typedef struct { u16 x, y, w, h; } Rect;
 typedef struct { u8 pad0[6]; u8 b6; u8 pad1[9]; u8 b10; u8 b11; u16 h12; u8 pad2[0x24]; s32 f38; } Tab;
 typedef struct {
     u8 pad0[4];
     s16 w4, w6;
-    s32 w8, wc;
-    s32 w10, w14;
+    s32 w8;
+    s32 wc;
+    s32 w10;
+    s32 w14;
     s16 h18, h1a, h1c, h1e;
     u8 b20;
     u8 pad21[3];
-    s32 w24, w28, w2c, w30, w34, w38, w3c, w40, w44, w48, w4c, w50, w54;
+    s32 w24;
+    s32 w28;
+    s32 w2c;
+    s32 w30;
+    s32 w34;
+    s32 w38;
+    s32 w3c;
+    s32 w40;
+    s32 w44;
+    s32 w48;
+    s32 w4c;
+    s32 w50;
+    s32 w54;
     u8 b58;
 } Sub;
 typedef struct {
@@ -40,13 +56,23 @@ s32 func_0205575c(O *o, C *c)
     Sub *s;
     Tab *t;
     Rect *r;
-    s32 x, y, w, h, hs;
-    s32 q, hh;
+    s32 x;
+    s32 y;
+    s32 w;
+    s32 h;
+    s32 hs;
+    s32 q;
     Sub *s2;
     Tab *t2;
     Rect *r2;
-    s32 x2, y2, w2, h2, hs2;
-    s32 q2, hh2;
+    s32 x2;
+    s32 y2;
+    s32 w2;
+    s32 h2;
+    s32 hs2;
+    s32 hh;
+    s32 q2;
+    s32 hh2;
     o->f1b0 = c->f20;
     o->f20c = c->f24;
     o->b264 = c->b28;

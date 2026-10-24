@@ -12,28 +12,25 @@ extern void func_0201dcb8(u32 p);
 extern void func_020925ec(u32 p);
 extern void func_02009594(void *a, s32 b, s32 c);
 
-#pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 void func_0205cddc(u8 *a, u8 *o)
 {
     Nd *n;
     Nd *nx;
-    Nd **slot;
     s32 i;
     if (func_02065d94(func_0205d820(o)) != 0) {
         i = 0;
         goto c1;
     b1:
-        slot = (Nd **)(a + i * 4 + 0x2000);
-        n = slot[0x5b4 / 4];
+        n = ((Nd **)(a + 0x25b4))[i];
         goto c2;
     b2:
-        slot[0x5b4 / 4] = func_020415ec(slot[0x5b4 / 4], n);
+        ((Nd **)(a + 0x25b4))[i] = func_020415ec(((Nd **)(a + 0x25b4))[i], n);
         func_0203e398(*(u32 *)(a + 0x25a4), n->f10);
         n->f10 = 0;
         n->fc = 0;
-        n = slot[0x5b4 / 4];
+        n = ((Nd **)(a + 0x25b4))[i];
     c2:
         if (n != 0) goto b2;
         i++;
@@ -88,6 +85,5 @@ c4:
     if (*(u32 *)(o + 0xe4) != 0) func_0201f188(*(void **)(o + 0xe4));
     func_02009594(o, 0, 0xf8);
 }
-#pragma opt_strength_reduction reset
 #pragma opt_common_subs reset
 #pragma opt_lifetimes reset

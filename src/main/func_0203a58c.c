@@ -30,12 +30,12 @@ s32 func_0203a58c(C *c0, s32 d, s32 idx0) {
     c = c0;
     idx = idx0;
     data_02128f44 = c;
-    i = 1;
     c->f8 += d;
     n = c->s->f3;
     mv = 0;
     fl = mv;
     if (n == 0) n = 0x10;
+    i = 1;
     goto c1;
 b1:
     e = c->s->e[i];

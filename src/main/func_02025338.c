@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #include "types.h"
 
 typedef struct Q {
@@ -42,6 +43,7 @@ u32 func_02025338(O *o)
     N *n;
     N *nx;
     Q *p;
+    u32 off;
 
     if (o->b1f4 != 0) {
         o->b1f4 = o->b1f4 - 1;
@@ -53,7 +55,8 @@ body:
     nx = n->next;
     if (n->o == o) {
         if (o->b1f1 != o->b1ef) {
-            p = (Q *)((u8 *)o + 0xf1);
+            off = 0xf1;
+            p = (Q *)((u8 *)o + off);
             goto lc;
 lb:
             p->b100++;

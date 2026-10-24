@@ -1246,3 +1246,17 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   ROM keeps in a callee-saved register shared with a later variable
   (func_ov007_02136304, func_ov011_0213bd20); mwcc 1.2 to 2.0sp2p4 all
   split the web.
+- Batch 410 (10/15): SDK/MSL source shapes matched where hand-rolled
+  flags did not: NNS SetOptForHeap inline (store 0, then read-modify-write
+  the attribute word), a CARDi_IsInTcm-style `static inline BOOL` with
+  `dtcm < buf + len && dtcm + 0x4000 > buf` operand order, MSL ctz as
+  `static inline s32 ctz64(u64 x){ return popcount((x & -x) - 1); }`.
+  Register colour: declaration order combined with a pragma pair (`s32
+  a, b;` + opt_lifetimes/opt_common_subs off); a `u32 z; z = 0;` local
+  before the first store under opt_propagation off. For the "base below
+  mul" loop, test `data.t[i].a` directly and assign `e = &data.t[i]`
+  after, with opt_lifetimes + opt_propagation off. A constant offset
+  mwcc folds into the addressing mode stays a separate add only when held
+  in a variable under opt_propagation off. Open: func_0201368c's switch
+  builds a d..u jump table (9 cases in 18 slots) where every mwcc version
+  tried builds d..o.
