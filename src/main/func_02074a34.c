@@ -1,9 +1,11 @@
 #include "types.h"
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 
 extern u8 *func_020cb068(u32 a);
 extern void func_02009594(void *p, u32 v, u32 n);
 extern u8 *func_0205d828(u8 *a, u32 b);
-extern u32 func_0206deac(u32 a);
+extern u8 func_0206deac(u32 a);
 extern void func_02059280(u8 *a);
 extern u32 func_020a0788(void);
 extern void func_02047dd8(void *a, u32 b);
@@ -27,89 +29,92 @@ extern void func_02090640(void);
 extern void func_02090550(u32 a);
 extern void func_02047f38(void *a);
 
-#pragma opt_strength_reduction off
-
-typedef struct { s8 v[8]; } T4;
+typedef struct { s8 x; s8 y; } Pr;
+typedef struct { Pr e[4]; } T4;
 extern const T4 data_0211a170;
 
 typedef struct { u32 w0; s16 h4; s16 h6; s16 h8; u8 dir; u8 pad; u32 w; } X;
-typedef struct { u8 pad[0x90c]; struct { u32 p[3]; void (*f)(u32); } *t; u8 pad2[0x10]; u32 w920; u8 pad3[8]; u8 *q; } W;
+typedef struct { u8 pad[0x30]; s16 s30; s16 pad32; s16 s34; u8 pad36[6]; u16 h3c; u16 h3e; u16 h40; } P;
 typedef struct { u8 pad[0x18]; u8 b18; u8 b19; } Q;
+typedef struct { u32 p[3]; void (*f)(u32); } Vt;
+typedef struct { u32 b0 : 1; } Fl;
+typedef struct { u8 pad[0xb]; u8 b0b; } CB;
 
-#define R(v) ((s8)(v))
+#define PX (p->s30 / 32)
+#define PY (p->s34 / 32)
 
 u32 func_02074a34(u32 a, u8 *b, u32 c, u32 *d, u32 x, u32 f8, u32 t)
 {
+    X xx;
     T4 tab;
-    u8 *w;
     u32 v3c;
     u8 b39;
     u8 b38;
     u32 x2;
-    u32 dir0;
+    u8 dir0;
     u32 tk;
     u32 z28;
-    u8 *p;
+    P *p;
     u32 r6;
     u32 r2;
     u32 rr;
     u32 ui;
-    u32 kind;
-    X xx;
 
     tab = data_0211a170;
-    kind = func_020cb068((u16)*d)[0xb];
-    if (kind != 0x10 && kind != 0x11) goto skip;
-    ui = 0;
-    goto lc;
-lb:
-    tab.v[ui * 2] = tab.v[ui * 2] * 2;
-    (&tab.v[1])[ui * 2] = (&tab.v[1])[ui * 2] * 2;
-    ui++;
-lc:
-    if (ui < 4) goto lb;
-skip:
+    switch (((CB *)func_020cb068((u16)*d))->b0b) {
+    case 0x10:
+    case 0x11:
+        ui = 0;
+        goto lc;
+    lb:
+        tab.e[ui].x *= 2;
+        tab.e[ui].y *= 2;
+        ui++;
+    lc:
+        if (ui < 4) goto lb;
+    }
     func_02009594(&xx, 0, 0x10);
-    p = func_0205d828(b + 0x1b8 + 0x9c00, c);
+    p = (P *)func_0205d828(b + 0x1b8 + 0x9c00, c);
     dir0 = func_0206deac(c);
-    func_02059280(p);
+    func_02059280((u8 *)p);
     tk = func_020a0788();
     func_02047dd8(&xx, *(u32 *)(b + 0xc000 + 0x90c));
-    if (func_0206558c(c) == 0) ((W *)(b + 0xc000))->w920 = (u32)&xx;
-    xx.h4 = *(u16 *)(p + 0x3c);
-    xx.h6 = *(u16 *)(p + 0x3e);
-    xx.h8 = *(u16 *)(p + 0x40);
+    if (func_0206558c(c) == 0) *(X **)(b + 0xc000 + 0x920) = &xx;
+    {
+        u16 h4 = p->h3c;
+        u16 h6 = p->h3e;
+        xx.h6 = h6;
+        xx.h4 = h4;
+    }
+    xx.h8 = p->h40;
     xx.h6 -= 0x20;
     xx.dir = dir0;
     b39 = dir0;
     b38 = dir0;
     func_020727a0(t, (u16)*d, 0);
     r2 = f8 ? 0 : func_0205ea6c(c, 0);
-    if (func_02072480((u32)b, c, r2, (u16)*d, (u8)(*(s16 *)(p + 0x30) / 32), (u8)(*(s16 *)(p + 0x34) / 32),
-                      R(tab.v[dir0 * 2] + *(s16 *)(p + 0x30) / 32), R((&tab.v[1])[dir0 * 2] + *(s16 *)(p + 0x34) / 32), 1) == 0) return 0;
+    if (func_02072480((u32)b, c, r2, (u16)*d, (u8)PX, (u8)PY, (s8)(tab.e[dir0].x + PX), (s8)(tab.e[dir0].y + PY), 1) == 0) return 0;
     if (func_020c37a8(t) != 0) {
         func_02049518(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
     } else {
         func_020e0ac0(0, 3, 0x23de, 0);
-        ((W *)(b + 0xc000))->t->f(1);
+        (*(Vt **)(b + 0xc000 + 0x90c))->f(1);
     }
     x2 = x;
-    w = b + 0xc000;
     for (;;) {
         if (func_020c37a8(t) != 0) {
-            Q *q = (Q *)((W *)w)->q;
             r6 = 0;
-            rr = func_020475bc(R(q->b18 - *(s16 *)(p + 0x30) / 32), R(q->b19 - *(s16 *)(p + 0x34) / 32));
+            rr = func_020475bc((s8)((*(Q **)(b + 0xc000 + 0x92c))->b18 - PX), (s8)((*(Q **)(b + 0xc000 + 0x92c))->b19 - PY));
             if (rr != b39) b39 = rr;
             else r6 = 1;
         } else {
             r6 = func_0201ead8();
-            if ((r6 & 0xf0) == 0) z28 = func_02064c54(0, p, &b39, &b38);
+            if ((r6 & 0xf0) == 0) z28 = func_02064c54(0, (u8 *)p, &b39, &b38);
             if (z28 != 0) {
                 r6 = z28;
                 goto norm;
             }
-            if ((*func_020a0c74() & 1) == 0) {
+            if (((Fl *)func_020a0c74())->b0 == 0) {
 norm:
                 if (r6 & 0x20) b39 = 1;
                 else if (r6 & 0x10) b39 = 2;
@@ -128,9 +133,8 @@ norm:
             func_020a2ae8(6);
             func_0206e8f8(c, xx.dir, 0);
             r2 = f8 ? 0 : func_0205ea6c(c, 0);
-            func_02072480((u32)b, c, r2, (u16)*d, (u8)(*(s16 *)(p + 0x30) / 32), (u8)(*(s16 *)(p + 0x34) / 32),
-                          R(tab.v[xx.dir * 2] + *(s16 *)(p + 0x30) / 32), R((&tab.v[1])[xx.dir * 2] + *(s16 *)(p + 0x34) / 32), 1);
-            if (func_020c37a8(t) != 0) func_02049518(((W *)w)->w920 * 0 + *(u32 *)(w + 0x90c), 8, 1, 0xa9, 0);
+            func_02072480((u32)b, c, r2, (u16)*d, (u8)PX, (u8)PY, (s8)(tab.e[xx.dir].x + PX), (s8)(tab.e[xx.dir].y + PY), 1);
+            if (func_020c37a8(t) != 0) func_02049518(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
         } else if (r6 & 2) {
             func_020a2ae8(4);
             func_0206e8f8(c, dir0, 0);
@@ -139,30 +143,28 @@ norm:
             goto out;
         } else if (r6 & 1) {
             r2 = f8 ? 0 : func_0205ea6c(c, 0);
-            r6 = func_02071d24((u32)b, c, r2, (u16)*d, (u8)(*(s16 *)(p + 0x30) / 32), (u8)(*(s16 *)(p + 0x34) / 32),
-                               (u8)R(tab.v[xx.dir * 2] + *(s16 *)(p + 0x30) / 32), (u8)R((&tab.v[1])[xx.dir * 2] + *(s16 *)(p + 0x34) / 32), 1, 0, f8, &v3c);
+            r6 = func_02071d24((u32)b, c, r2, (u16)*d, (u8)PX, (u8)PY, (u8)(s8)(tab.e[xx.dir].x + PX), (u8)(s8)(tab.e[xx.dir].y + PY), 1, 0, f8, &v3c);
             if (func_020c37a8(t) != 0) r6 = 1;
             if (r6 == 0) {
                 func_020a2ae8(10);
             } else {
                 func_020e0bc8(0);
                 func_020a2ae8(1);
-                ((W *)w)->w920 = 0;
-                r6 = func_02074614(a, b, c, p, d, x2, (u8)R(tab.v[xx.dir * 2] + *(s16 *)(p + 0x30) / 32), (u8)R((&tab.v[1])[xx.dir * 2] + *(s16 *)(p + 0x34) / 32), 1, f8, v3c, 0, t);
+                *(u32 *)(b + 0xc000 + 0x920) = 0;
+                r6 = func_02074614(a, b, c, (u8 *)p, d, x2, (u8)(s8)(tab.e[xx.dir].x + PX), (u8)(s8)(tab.e[xx.dir].y + PY), 1, f8, v3c, 0, t);
                 if (r6 != 0) goto out;
-                if (func_0206558c(c) == 0) ((W *)w)->w920 = (u32)&xx;
+                if (func_0206558c(c) == 0) *(X **)(b + 0xc000 + 0x920) = &xx;
                 r2 = f8 ? 0 : func_0205ea6c(c, 0);
-                func_02072480((u32)b, c, r2, (u16)*d, (u8)(*(s16 *)(p + 0x30) / 32), (u8)(*(s16 *)(p + 0x34) / 32),
-                              R(tab.v[xx.dir * 2] + *(s16 *)(p + 0x30) / 32), R((&tab.v[1])[xx.dir * 2] + *(s16 *)(p + 0x34) / 32), 1);
+                func_02072480((u32)b, c, r2, (u16)*d, (u8)PX, (u8)PY, (s8)(tab.e[xx.dir].x + PX), (s8)(tab.e[xx.dir].y + PY), 1);
                 if (func_020c37a8(t) == 0) func_020e0ac0(0, 3, 0x23de, 0);
             }
         }
-        ((W *)w)->t->f(1);
+        (*(Vt **)(b + 0xc000 + 0x90c))->f(1);
     }
 out:
     func_02090640();
     func_02090550(0);
-    ((W *)w)->w920 = 0;
+    *(u32 *)(b + 0xc000 + 0x920) = 0;
     func_02047f38(&xx);
     func_020727a0(t, (u16)*d, tk);
     return r6;

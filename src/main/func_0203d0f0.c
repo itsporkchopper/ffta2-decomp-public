@@ -48,20 +48,24 @@ extern N *func_0203cfd8(void *c);
 extern N *func_0203d00c(void *c);
 extern s32 func_0203d054(void *c, u32 n);
 extern u32 func_0203d08c(void *c, void *a, u32 b, void *out, void *outb);
+#define X x
+#define XR ((N *)x)
+#define XE ((E16 *)x)
+#define AN ((N *)again)
+#define IN ((N *)i)
+#define JE ((E8 *)j)
+#define IO ((N *)id)
 void func_0203d0f0(C *c)
 {
     T *t;
-    T *nx;
-    s32 again;
     s32 i;
     s32 j;
-    E16 *e;
     u32 id;
-    u32 key;
-    N *r;
+    s32 again;
+    u32 x;
+    T *nx;
     N *o;
-    N *n;
-    E8 *e8;
+    N *o2;
     s32 k;
     u32 sz;
     void *buf;
@@ -114,10 +118,10 @@ b1:
         j = 0;
         goto c2;
 b2:
-        key = i | (((j & 3) << 4) | (id << 8));
-        r = func_02041624(c->f3dc0, key | (t->fc << 16));
-        if (r != 0) {
-            func_0203cc04(r, c, t->fc);
+        X = (t->fc << 16) | (i | (((j & 3) << 4) | (id << 8)));
+        o2 = func_02041624(c->f3dc0, X);
+        if (o2 != 0) {
+            func_0203cc04(o2, c, t->fc);
             again = 0;
         }
         j++;
@@ -137,62 +141,62 @@ b3:
         goto c4;
 b4:
         if (func_0203cbb4(c, t->fc, id, j, i)) {
-            key = i | (((j & 3) << 4) | (id << 8));
-            again = func_0203d08c(c, t->f10, (u16)key, &buf, &bufb);
+            X = i | (((j & 3) << 4) | (id << 8));
+            again = func_0203d08c(c, t->f10, (u16)X, &buf, &bufb);
             if (again != 0) {
                 o = func_0203cfd8(c);
                 o->f10 = buf;
                 o->f24 = again;
-                o->fc = key | (t->fc << 16);
+                o->fc = X | (t->fc << 16);
                 o->f1c = t->fc;
                 o->b1e = j;
                 o->b1f = i;
                 o->f8++;
-                r = func_02041624(c->f3dcc, t->fc);
-                if (r == 0) {
+                x = (u32)func_02041624(c->f3dcc, t->fc);
+                if (XR == 0) {
                     again = func_0203d08c(c, t->f10, 0xf0, &buf, &bufb);
-                    r = func_0203d00c(c);
-                    r->f10 = buf;
-                    r->f14 = (void *)again;
-                    r->fc = t->fc;
-                    c->f3dcc = func_020415d8(c->f3dcc, r);
+                    x = (u32)func_0203d00c(c);
+                    XR->f10 = buf;
+                    XR->f14 = (void *)again;
+                    XR->fc = t->fc;
+                    c->f3dcc = func_020415d8(c->f3dcc, XR);
                 }
-                r->f8++;
-                o->f14 = r;
-                r = func_02041624(c->f3dc8, t->fc);
-                if (r == 0) {
+                XR->f8++;
+                o->f14 = XR;
+                x = (u32)func_02041624(c->f3dc8, t->fc);
+                if (XR == 0) {
                     again = func_0203d08c(c, t->f10, 0xff, &buf, &bufb);
-                    r = func_0203cf90(c);
-                    r->f10 = buf;
-                    r->f14 = (void *)again;
-                    r->fc = t->fc;
-                    c->f3dc8 = func_020415d8(c->f3dc8, r);
+                    x = (u32)func_0203cf90(c);
+                    XR->f10 = buf;
+                    XR->f14 = (void *)again;
+                    XR->fc = t->fc;
+                    c->f3dc8 = func_020415d8(c->f3dc8, XR);
                 }
-                r->f8++;
-                o->f18 = r;
+                XR->f8++;
+                o->f18 = XR;
                 if (t->b5e & 1) {
                     A *a = (A *)((N *)o->f10);
                     k = 0;
-                    e = a->e;
+                    x = (u32)a->e;
                     goto c5;
 b5:
-                    if (e->b0 == 1) {
-                        r = func_02041624(c->f3dc4, e->b7 | (t->fc << 16));
-                        if (r != 0) {
-                            r->f8++;
+                    if (XE->b0 == 1) {
+                        o2 = func_02041624(c->f3dc4, (t->fc << 16) | XE->b7);
+                        if (o2 != 0) {
+                            o2->f8++;
                         } else {
-                            n = func_02041624(t->f18, e->b7);
-                            if (n == 0) {
-                                n = c->f3de0(0x18);
-                                func_02009594(n, 0, 0x18);
-                                n->fc = e->b7;
-                                t->f18 = func_020415a0(t->f18, n);
+                            again = (s32)func_02041624(t->f18, XE->b7);
+                            if (AN == 0) {
+                                again = (s32)c->f3de0(0x18);
+                                func_02009594(AN, 0, 0x18);
+                                AN->fc = XE->b7;
+                                t->f18 = func_020415a0(t->f18, AN);
                             }
-                            n->f8++;
+                            AN->f8++;
                         }
                     }
                     k++;
-                    e++;
+                    x += sizeof(E16);
 c5:
                     if (k < ((A *)o->f10)->n) goto b5;
                     t->b5f = 1;
@@ -212,29 +216,29 @@ c3:
     case 2:
         if (t->f18 != 0) {
             if (func_0201fa04() <= 0) break;
-            n = t->f18;
-            e8 = (E8 *)((u8 *)((P8 *)t->f60->f18)->tab + 0) + n->fc;
-            if (n->f14 == 0) {
-                n->f10 = (void *)c->f3de0(e8->h2);
-                n->f14 = (void *)func_0201fce4(c->f3de4, data_0211c0f4, t->fc & ~0x80000000, 1);
-                func_0201ff84((u32)n->f14, n->f10, e8->w4, e8->h2);
+            i = (s32)t->f18;
+            j = (s32)((E8 *)((u8 *)((P8 *)t->f60->f18)->tab + 0) + IN->fc);
+            if (IN->f14 == 0) {
+                IN->f10 = (void *)c->f3de0(JE->h2);
+                IN->f14 = (void *)func_0201fce4(c->f3de4, data_0211c0f4, t->fc & ~0x80000000, 1);
+                func_0201ff84((u32)IN->f14, IN->f10, JE->w4, JE->h2);
                 break;
             }
-            if (func_02020000((u32)n->f14) == 0) break;
-            func_0201ffe8((u32)n->f14);
-            n->f14 = 0;
-            o = func_0203cf54(c);
-            if (t->b5e & 2) o->f10 = (void *)c->f3ddc(e8->h2);
-            else o->f10 = (void *)func_0203d054(c, e8->h2);
-            o->f14 = (void *)(u32)e8->h2;
-            func_020097d8(n->f10, o->f10);
-            t->f18 = func_020415ec(t->f18, n);
-            if (fl(t->fc)) o->fc = n->fc | (t->fc << 16) | 0x80000000;
-            else o->fc = n->fc | (t->fc << 16);
-            c->f3dc4 = func_020415a0(c->f3dc4, o);
-            o->f8 = n->f8;
-            if (n->f10 != 0) func_0201f188(n->f10);
-            func_0201f188(n);
+            if (func_02020000((u32)IN->f14) == 0) break;
+            func_0201ffe8((u32)IN->f14);
+            IN->f14 = 0;
+            id = (u32)func_0203cf54(c);
+            if (t->b5e & 2) IO->f10 = (void *)c->f3ddc(JE->h2);
+            else IO->f10 = (void *)func_0203d054(c, JE->h2);
+            IO->f14 = (void *)(u32)JE->h2;
+            func_020097d8(IN->f10, IO->f10);
+            t->f18 = func_020415ec(t->f18, IN);
+            if (fl(t->fc)) IO->fc = IN->fc | (t->fc << 16) | 0x80000000;
+            else IO->fc = IN->fc | (t->fc << 16);
+            c->f3dc4 = func_020415a0(c->f3dc4, IO);
+            IO->f8 = IN->f8;
+            if (IN->f10 != 0) func_0201f188(IN->f10);
+            func_0201f188(IN);
         }
         if (t->f18 != 0) break;
         if (t->b5f != 2) {

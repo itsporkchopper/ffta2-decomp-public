@@ -6,8 +6,12 @@ extern s32 func_02002b60(s32 a, s32 b);
 #define FM(a, b) ((s32)(((s64)(a) * (b) + 0x800) >> 12))
 void func_020437f0(s32 *out, R *m) {
     volatile R *vm = (volatile R *)m;
-    s32 tr = vm[0].v[0] + vm[1].v[1] + vm[2].v[2];
+    s32 a = vm[0].v[0];
+    s32 b = vm[1].v[1];
+    s32 c = vm[2].v[2];
+    s32 tr;
     s32 s, inv, i, j, k, d0, d1, d2;
+    tr = a + b + c;
     if (tr >= 0) {
         s = func_02002b70(tr + 0x1000);
         out[3] = (s32)((((s64)s << 11) + 0x800) >> 12);

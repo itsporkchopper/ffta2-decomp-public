@@ -1437,3 +1437,21 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   value to fp. `(h = g->h106, h != idx)` gives `cmp r2,r6`; `(h =
   g->h106) != idx` gives `cmp r6,r2`. `x = pts[i].x; pts = &pts[i];` (one
   reused pointer) fixed a coalescing diff.
+- Batch 434 (far, 5/12): under opt_lifetimes off a `*p++` inside an
+  expression pushes that pointer to the highest callee-saved register;
+  `*p; p++;` restores declaration-order registers (23 -> 2). Reusing dead
+  function-level variables for later-block locals plus `m = *(volatile
+  s32 *)&param;` just before the loop reproduces a param reloaded from its
+  stack slot only when needed. GX: texcoord pack `(u16)l | ((u32)(u16)h
+  << 16)` with `s16 h = hi >> 8`; TEXIMAGE OR order
+  `(addr>>3)|(fmt<<26)|(s<<20)|(t<<23)|K`; `static inline Tr(x,y,z)` for
+  MTX_TRANS triples; block-scoped field temps when sibling branches put
+  the same fields in different registers. Assign both branch results
+  straight into the u16 so one truncation sits at the join. `t = buf[i]
+  = f()` keeps the stored value for a later null test. `*(V *)&o->f30 =
+  v2` for a 3-u16 restore.
+- Batch 433 (far, 3/12): branch-local loop counters fixed a stuck
+  register swap: give the second loop its own i2/j2, init them from the
+  shared zero variable (`j2 = k; i2 = k;`), then run a declaration x
+  pragma climb. A struct-init store order with one duplicated store,
+  found by a statement climb with a size penalty, took one from 27 to 0.

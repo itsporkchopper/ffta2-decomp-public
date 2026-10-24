@@ -36,9 +36,9 @@ u32 func_02056fb4(A *a)
     u32 r4;
     u8 *o;
     u8 *r6;
-    u8 *r9;
     u32 hi;
     u32 n;
+    u8 *r9;
     volatile s32 line;
     u32 vals[62];
     o = func_021143f0(4, 0x3a0);
@@ -96,14 +96,14 @@ ibody:
     case 12:
     case 13:
     case 15:
-        data_02129a28[n] = *r6++;
+        data_02129a28[n] = *r6; r6++;
         vals[n] = hi | func_02002cc0(*(u32 *)(o + 0x384), 4);
         n = (u8)(n + 1);
         goto plain;
     }
     goto icond;
 plain:
-    data_02129a28[n] = *r6++;
+    data_02129a28[n] = *r6; r6++;
     vals[n] = hi | func_02002cc0(*(u32 *)(o + 0x384), 4);
     n = (u8)(n + 1);
 icond:

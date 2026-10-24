@@ -107,23 +107,23 @@ static inline s32 ge(u32 a, u32 b)
 s32 func_0206776c(u8 *self)
 {
     u32 B;
-    u32 r4;
     u32 A0;
-    u32 r5;
+    u8 r5;
     u32 st;
     s32 r6;
     s32 r7;
     u32 C;
     u32 fl20;
-    T t74;
     u32 A;
     s32 r8;
+    T t74;
     u8 b2d;
     s32 r9;
     En en[6];
     u32 v1c;
     s16 pos[2];
-    u32 v18;
+    u8 v18;
+    u32 r4;
     u8 b2c;
     W w[2];
     T t40;
@@ -239,10 +239,12 @@ top:
         func_02084d38(0x1f);
         func_02070174(func_020672ec() + 0x6c + 0xc400);
         if (r4 == 0) goto top;
-        r5 = (u32)func_020672ec();
-        r4 = (u32)func_020672ec();
-        func_0205d784(func_020672ec() + 0x1b8 + 0x9c00, en[0].b0, en[0].b1);
-        func_02082b24((u8 *)r5, *(u32 *)((u8 *)r4 + 0xc90c), A, func_0205d820(), 0);
+        {
+            u8 *g5 = func_020672ec();
+            r4 = (u32)func_020672ec();
+            func_0205d784(func_020672ec() + 0x1b8 + 0x9c00, en[0].b0, en[0].b1);
+            func_02082b24(g5, *(u32 *)((u8 *)r4 + 0xc90c), A, func_0205d820(), 0);
+        }
         *(u32 *)(self + 0x208) = 0x80000000;
         return 2;
     case 15:
@@ -306,13 +308,11 @@ e78:
             ((En *)r6)->fl.a0 = 1;
         } else if (r5 == 4) {
             En *e4 = &en[r7];
-            r7++;
             e4->fl.a0 = 0;
-            r8 = (u32)&en[r7];
-            r6 = r8;
+            r7++;
             en[r7] = *e4;
+            en[r7].fl.a0 = 0;
             en[0].fl.a2 = 1;
-            ((En *)r6)->fl.a0 = 0;
         }
         if (r7 == 0 && st != 0 && ((u8 (*)[16])((u8 *)w + 8))[r7][0] == 9) {
             r7++;
@@ -324,15 +324,18 @@ e78:
             r6 = (r7 - 1) * 0x1c;
             t40.lo = 6;
             r4 = func_020b4e18(A, 0x1f);
-            r9 = r4 - func_020b8664(A, (u16)*(u32 *)((u8 *)en + 0xc + r6));
-            if (r9 < 0) r9 = 0;
-            t40.h0c = r9;
+            {
+                s32 d = r4 - func_020b8664(A, (u16)*(u32 *)((u8 *)en + 0xc + r6));
+                if (d < 0) d = 0;
+                t40.h0c = d;
+            }
             r4 = func_020b4e18(A, 0x1d);
-            r9 = r4 - func_020b8664(A, (u16)*(u32 *)((u8 *)en + 0xc + r6));
-            if (r9 < 0) r9 = 0;
-            r11 = (u32)&w[r7];
+            {
+                s32 d = r4 - func_020b8664(A, (u16)*(u32 *)((u8 *)en + 0xc + r6));
+                if (d < 0) d = 0;
+                t40.h0e = d;
+            }
             r4 = r7 * 0x1c;
-            t40.h0e = r9;
             goto l18c;
 l18c:
             r6 = 0;
@@ -345,7 +348,7 @@ l18c:
             r9 = A;
             {
                 u32 ok;
-                ok = func_020751f8((u8 *)en + r4, func_020672ec(), r9, r5, (void *)r11, &t74, r6, r9);
+                ok = func_020751f8((u8 *)en + r4, func_020672ec(), r9, r5, &w[r7], &t74, 0, r9);
                 if (r5 == 0) ((En *)r8)->fl.a0 = 1;
                 if (ok == 0) r6 = 1;
             }
@@ -434,14 +437,14 @@ wend:
 cp1b:
                 r10 = (u32)&en[r11];
                 r8 = (u32)&en[r7 + r11];
-                r11++;
                 *(En *)r8 = *(En *)r10;
+                r11++;
                 ((En *)r8)->fl.a2 = 1;
                 ((En *)r10)->fl.a2 = 1;
 cp1c:
                 if (r11 < r7) goto cp1b;
-                r11 = 1;
                 r7 = r7 << 1;
+                r11 = 1;
                 goto cp2c;
 cp2b:
                 en[r11].fl.a10 = 1;
@@ -458,7 +461,7 @@ cp2c:
             v18 = (u8)(*(s16 *)((u8 *)h + 0x34) / 32);
             en[0].b0 = v1c;
             en[0].b1 = v18;
-            en[0].fl.f3 = r5;
+            en[0].fl.f3 = (u8)r5;
         }
         if (r5 != 0 && r5 < 0xc) {
             if (func_020ec228(func_020672ec() + 0x94 + 0xc400, A) != 0) F(u32, 0xc930) |= 8;

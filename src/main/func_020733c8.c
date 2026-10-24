@@ -142,10 +142,9 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, s32 p6, s32 p7, s32 p8
             func_020e035c(s64, s62);
         }
     }
+    flag30 = 0;
     if (cnt44 > 1 && func_020c37a8(p11) == 0) {
         flag30 = 1;
-    } else {
-        flag30 = 0;
     }
     bg = (p10 != 0);
     r10 = (wp->f8 == 2);

@@ -1,4 +1,7 @@
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+#pragma opt_strength_reduction off
 
 typedef struct {
     u8 b0;
@@ -104,27 +107,25 @@ extern s32 func_0204af24(u8 *dst, P *p);
 extern u8 func_02085414(u8 *h);
 extern void func_02085864(N *n, L *l);
 
-#pragma opt_lifetimes off
-#pragma opt_strength_reduction off
 N *func_0204c124(A *a)
 {
-    u32 v5;
-    s32 t;
-    u16 acc = 0;
-    u8 buf1[0x3e];
-    u8 buf2[0x3e];
+    u32 len2;
     u32 cap;
-    E8 *q;
-    P pp;
     s32 h;
+    u8 buf1[0x3e];
     s32 m;
+    u8 buf2[0x3e];
+    P pp;
+    u32 v5;
     u32 len;
-    u8 *str;
-    N *n;
+    u16 acc = 0;
     s8 sh = 0;
+    N *n;
+    s32 t;
+    u8 *str;
     u32 k;
     u8 cnt = 0;
-    u32 len2;
+    E8 *q;
 
     if (a->b15c_3 == 1) {
         n = func_02086094(a->f158, 0x158);

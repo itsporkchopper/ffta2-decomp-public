@@ -67,7 +67,7 @@ typedef struct {
     u32 p10[6];
     u32 f28;
 } E;
-typedef struct { u8 pad[0x20]; u32 f20; } V40;
+typedef struct { u8 pad[0x20]; union { u32 f20; struct { u32 lo : 24; u32 b24 : 1; } s; } u; } V40;
 typedef struct { u32 a, b, c; } Bf;
 
 static inline s32 chk(u32 id)
@@ -84,11 +84,9 @@ static inline s32 fxm(s32 a, s32 b)
 s32 func_02070acc(u8 *a, B *b)
 {
     u32 r10;
-    u32 r4;
     u32 r6;
     u32 r5;
     u32 r7;
-    E *r8;
     u8 *r11;
     s32 K = 999;
     Bf buf;
@@ -110,6 +108,7 @@ s32 func_02070acc(u8 *a, B *b)
     u32 v54;
     u32 v50;
     u32 v4c;
+    E *r8;
     u32 v48;
     u32 v44;
     u32 v40p;
@@ -117,14 +116,15 @@ s32 func_02070acc(u8 *a, B *b)
     u32 v38;
     u32 v34;
     u32 v30;
+    u32 ok;
+    u8 *g;
     u32 v2c;
     u32 v28;
     u32 *p24;
     u32 v20;
     E *e1;
     u32 v18;
-    u8 *g;
-    u32 ok;
+    u32 r4;
     s32 t;
 
     r5 = b->fl.f0;
@@ -137,8 +137,7 @@ s32 func_02070acc(u8 *a, B *b)
         v48 = (u8)func_020b5424(b->o2, 0x2f);
     }
     v38 = func_0205ea6c(b->o1, 0);
-    n = 0;
-    h = 0;
+    h = n = 0;
     if (b->fl.f2 == 0) {
         *(u16 *)(b->g + 0xc400 + 0xae) = n;
         *(u32 *)(b->g + 0xc000 + 0x4a8) = (u32)a;
@@ -168,9 +167,9 @@ s32 func_02070acc(u8 *a, B *b)
 lbody:
     v68 = v6c;
     r6 = b->o2;
-    v70 = 0;
     v64 = 0;
     *(u8 *)(b->g + 0xc000 + 0x4b3) = i;
+    v70 = 0;
     v5c = 0;
     switch (i) {
     case 0:
@@ -209,8 +208,8 @@ lbody:
         r7 = n * 0x2c;
         r6 = b->o1;
         r8 = (E *)(a + r7);
-        v68 = 0;
         r8->f28 |= 0x10;
+        v68 = 0;
     } else {
         if (b->fl.f2 != 0) goto lnext;
         r7 = n * 0x2c;
@@ -271,13 +270,12 @@ lbody:
         *(u32 *)(r11 + r7) = func_02070478(b->g + 0x6c + 0xc400, 4, v7c, data_0211c860, b->o1, r6, b->id, r5);
         if (v70 != 0 && (s32)*(u32 *)(r11 + r7) < 0) *(u32 *)(r11 + r7) = 0;
     }
-    v20 = *(u32 *)(r11 + n * 0x2c);
+    v20 = ((E *)r11)[n].f0;
     v3c = func_02070478(b->g + 0x6c + 0xc400, 0, r4, data_0211c86c, b->o1, r6, b->id, 1, v20);
     if ((v3c & 0xc) != 0) {
         s32 x = fxm(*(u32 *)(r11 + n * 0x2c) << 12, b->scale) >> 12;
         *(s32 *)(r11 + n * 0x2c) = x;
-        if (-K > x) x = -K;
-        else if (x > K) x = K;
+        x = (-K > x) ? -K : (K < x) ? K : x;
         *(s32 *)(r11 + r7) = x;
     }
     if (b->fl.f1 != 0 && r10 == 0xa) {
@@ -290,8 +288,8 @@ lbody:
                 if (b->fl.f8 != 0) goto l14ac;
 l1358:
                 if (*p24 == 0x64) goto l14ac;
-                *p24 = 0;
                 v74 = 1;
+                *p24 = 0;
                 if (r5 == 0) {
                     func_0206706c(r6);
                     func_020670a8(b->o1);
@@ -301,38 +299,43 @@ l1358:
                 if (r4 != 0 && (v3c & 0xc) != 0) {
                     if (!(((v3c & 1) && (s32)*(u32 *)(r11 + r7) > 0) || ((v3c & 2) && (s32)*(u32 *)(r11 + r7) < 0))) goto l14ac;
                     if ((v3c & 4) && (v3c & 8)) goto l14ac;
-                    if (h == K - 0xa5) {
-                        if (r4 != 1) goto l14ac;
-                        if ((v3c & 4) == 0) goto l14ac;
-                        if (r5 == 0) v64 = 1;
-                        v74 = 1;
-                        r8->f28 |= 0x400;
-                        v5c = 1;
-                    } else if (h == K - 0xa0) {
-                        if ((v3c & 4) == 0) goto l14ac;
-                        ((E *)(a + n * 0x2c))->f28 |= 0x400;
-                        *p24 = 0;
-                        ((E *)(a + n * 0x2c))->f28 |= 0x800;
-                        if (r5 == 0) {
-                            func_0206706c(r6);
-                            func_020670a8(b->o1);
-                        }
-                        if (r5 != 0) r8->f0 = v3c;
-                        v74 = 1;
+                    if (h == K - 0xa5) goto la5;
+                    if (h == K - 0xa0) goto la0;
+                    goto l14ac;
+                la5:
+                    if (r4 != 1) goto l14ac;
+                    if ((v3c & 4) == 0) goto l14ac;
+                    if (r5 == 0) v64 = 1;
+                    r8->f28 |= 0x400;
+                    v74 = 1;
+                    v5c = 1;
+                    goto l14ac;
+                la0:
+                    if ((v3c & 4) == 0) goto l14ac;
+                    ((E *)(a + n * 0x2c))->f28 |= 0x400;
+                    *p24 = 0;
+                    ((E *)(a + n * 0x2c))->f28 |= 0x800;
+                    if (r5 == 0) {
+                        func_0206706c(r6);
+                        func_020670a8(b->o1);
                     }
+                    if (r5 != 0) r8->f0 = v3c;
+                    v74 = 1;
                 }
                 goto l14ac;
             }
         }
     }
 l14ac:
-    if (r5 != 0) ok = 1;
-    else {
-        t = *p24;
-        if (t >= 0x64) ok = 1;
-        else if (t != 0 && func_0206f204(r6) != 0) ok = 1;
-        else ok = 0;
-    }
+    if (r5 != 0) { ok = 1; goto lok; }
+    t = *p24;
+    if (t >= 0x64) { ok = 1; goto lok; }
+    if (t != 0) { if (func_0206f204(r6) != 0) goto lone; }
+    ok = 0;
+    goto lok;
+lone:
+    ok = 1;
+lok:
     if (b->fl.f9 == 0) {
         t = *p24;
         if (t == 0) ok = 0;
@@ -340,8 +343,8 @@ l14ac:
     }
     if (ok == 0 && v5c != 0) {
         v74 = 0;
-        v64 = 0;
         r8->f28 &= ~0x400;
+        v64 = 0;
     }
     if (r4 == 0) goto l197c;
     if (ok == 0) {
@@ -397,7 +400,7 @@ l14ac:
         }
         if (func_020635d0(r6, 1) != 0) {
             u32 t28 = r8->f28;
-            if (((t28 >> 6) & 1) == 0) {
+            if (((t28 << 25) >> 31) == 0) {
                 r8->f28 = t28 | 0x40;
                 if (v34 == 0) {
                     if (func_02063524(r6) != 0) {
@@ -425,7 +428,7 @@ l197c:
         if (v7c == 0x60 || v7c == 0x17 || v7c == 0x13) r8->f28 |= 0x1000;
     }
     func_02070478(b->g + 0x6c + 0xc400, 0, 0x4005, data_0211c89c, b->o1, r6);
-    if (r5 == 0 && ((V40 *)v40p)->f20 != 0 && r6 != 0) {
+    if (r5 == 0 && ((V40 *)v40p)->u.s.b24 != 0 && r6 != 0) {
         if (func_02062228(b->o1, r6) != 0) {
             if ((func_020709b0(a + r7, 1) & 7) == 2) {
                 func_02066fd4(r6);

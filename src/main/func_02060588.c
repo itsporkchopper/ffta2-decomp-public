@@ -1,7 +1,9 @@
 #include "types.h"
-
-#pragma opt_lifetimes off
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
+#pragma opt_propagation off
+
 
 typedef struct E { u8 b0, b1, b2, b3; } E;
 
@@ -39,19 +41,20 @@ extern s32 func_02011d18(s32 v);
 s32 func_02060588(u8 *self, R *r)
 {
     E *cur;
-    E *nxt;
+    s32 v;
     E *prv;
-    T *t;
-    s32 res;
     u8 xy[2];
-    s32 a, v, h;
+    E *nxt;
+    s32 res;
+    s32 h;
+    s32 a;
+    T *t;
 
     res = 1;
     cur = &r->f88[r->h80];
+    nxt = cur;
     if (cur->b1 != 0xff) nxt = &r->f88[r->h80 + 1];
-    else nxt = cur;
-    if (r->h80 != 0) prv = &r->f88[r->h80 - 1];
-    else prv = cur;
+    prv = r->h80 != 0 ? &r->f88[r->h80 - 1] : cur;
 
     if (cur->b1 != 0x30 && cur->b1 != 0x31 && cur->b1 != 0x32 &&
         cur->b1 != 0x10 && cur->b1 != 0x11 && cur->b1 != 0x12) goto go;

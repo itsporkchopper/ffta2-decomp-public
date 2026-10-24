@@ -1,6 +1,8 @@
 #include "types.h"
 typedef struct { u8 x, y; } Pt;
-typedef struct { u8 pad[0xb]; u8 b0b; u8 pad2[3]; u8 b0f; u8 b10; u8 pad3[0xf]; u32 f20; } Rec;
+typedef struct { u32 b0 : 1; u32 b1 : 1; } F20;
+typedef struct { u32 pad : 17; u32 b17 : 1; } B17;
+typedef struct { u8 pad[0xb]; u8 b0b; u8 pad2[3]; u8 b0f; u8 b10; u8 pad3[0xf]; F20 f20; } Rec;
 typedef struct { u8 pad[0x90c]; struct { u8 pad[0xc]; void (*f)(s32); } *p; } Hd;
 extern s32 func_020a0788(void);
 extern void func_020a0798(s32);
@@ -28,26 +30,40 @@ extern s32 func_02063204(u32 *, s32, Pt *, s32);
 extern void func_0201f188(void *);
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-s32 func_02071d24(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k, u32 *out)
+s32 func_02071d24(s32 a, s32 b, u16 c, u16 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k, u32 *out)
 {
-    u32 tabA[12];
     u32 tabB[12];
+    u32 tabA[12];
+    s32 p1b8;
+    s32 p328;
+    s32 ii;
+    s32 kk;
+    s32 n;
+    s32 s38;
+    s32 s34;
+    s32 s30;
+    s32 s2c;
+    s32 mode;
+    u32 s24;
     Rec *rec;
     Pt *buf;
-    s32 ent, idx, r7, r11;
-    s32 mode, n, cnt, s24, s2c, s30, s34, s38;
-    s32 kk, ii;
+    s32 ent;
+    s32 idx;
+    s32 r7;
+    s32 r11;
+    s32 cnt;
     n = 0;
     mode = func_020a0788();
     if (func_02048e08(d) != 0) return 1;
     *out = 0;
     func_0203a770(*(s32 *)(a + 0xc000 + 0x4a4), 0x10);
     rec = func_020cb068(d);
-    n = func_02045f50(0, b, c, d, i, e, f, (s8)g, (s8)h);
+    idx = i;
+    n = func_02045f50(0, b, c, d, idx, e, f, (s8)g, (s8)h);
     if (n == 0) return 0;
     if (func_020470b4(d) != 0) return 1;
     buf = func_020427d8(n * 2);
-    func_02045f50(buf, b, c, d, i, e, f, (s8)g, (s8)h);
+    func_02045f50(buf, b, c, d, idx, e, f, (s8)g, (s8)h);
     s34 = 0;
     s38 = 0;
     s30 = 0;
@@ -55,19 +71,21 @@ s32 func_02071d24(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i,
     r11 = 0;
     if (mode == 1 || mode == 4) func_020a0798(4);
     else func_020a0798(s34);
-    s24 = 0;
+    p1b8 = a + 0x1b8;
+    idx = 0;
+    s24 = idx;
+    p328 = a + 0x328;
     kk = k;
     ii = i;
-    idx = 0;
     goto lc;
 lb:
     {
-        ent = func_0205d784(a + 0x1b8 + 0x9c00, buf[idx].x, buf[idx].y);
-        if (func_020fae00(a + 0x328 + 0xc400, buf[idx].x, buf[idx].y) != 0) {
+        ent = func_0205d784(p1b8 + 0x9c00, buf[idx].x, buf[idx].y);
+        if (func_020fae00(p328 + 0xc400, buf[idx].x, buf[idx].y) != 0) {
             u32 *q = func_020fad98();
             BOOL bb = (func_020b4e18(b, 8) & 1) != 0;
-            if (bb) r11 |= (*q >> 17) & 1;
-            else r11 |= func_020fad24(q);
+            if (!bb) r11 |= func_020fad24(q);
+            else r11 |= ((B17 *)q)->b17;
         }
         if (g == buf[idx].x && h == buf[idx].y) {
             s30 = 1;
@@ -77,8 +95,9 @@ lb:
         if (kk != 0) {
             if (func_0209877c(b, func_020475bc((s8)(buf[idx].x - e), (s8)(buf[idx].y - f))) != 0) r7 = 1;
         } else if (ii == 1 || (g == buf[idx].x && h == buf[idx].y)) {
-            s32 t = 0;
-            if (ent != 0) t = func_0205d820(ent);
+            s32 t;
+            if (ent == 0) t = 0;
+            else t = func_0205d820(ent);
             r7 = func_02071c1c(a, d, b, t);
             s24 = (u8)(s24 + 1);
             if (s24 >= 8) {
@@ -99,7 +118,7 @@ lb:
     idx++;
 lc:
     if (idx < n) goto lb;
-    if (s2c != 0 && ((rec->f20 >> 1) & 1) == 0) {
+    if (s2c != 0 && rec->f20.b1 == 0) {
         if (d != 0x31f) { r7 = 0; goto end; }
         if (func_02045c74(b, d, c) == 0) { r7 = 0; goto end; }
     }
@@ -129,10 +148,15 @@ lc:
         if (rec->b0b != 5) cnt = func_02063204(tabA, cnt, buf, n);
         if (cnt != 0) {
             r7 = 0;
-            for (idx = 0; idx < cnt; idx++) {
-                r7 = func_02071c1c(a, d, b, tabA[idx]);
-                if (r7 != 0) goto end;
-            }
+            idx = r7;
+            goto c2;
+        b2:
+            r7 = func_02071c1c(a, d, b, tabA[idx]);
+            if (r7 != 0) goto end;
+            idx++;
+        c2:
+            if (idx < cnt) goto b2;
+            idx = 0;
             goto end;
         }
     }

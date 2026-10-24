@@ -28,64 +28,75 @@ extern s32 func_02039838(void *, s32);
 extern void func_0203965c(void *);
 extern void func_02030454(void *);
 
-s32 func_02038fbc(s32 dt)
+#define GP (*(G **)g)
+#define GG ((G *)g)
+
+s32 func_02038fbc(s32 dt0)
 {
-    void *z;
+    void *g;
     s32 i;
-    G *g;
-    s32 one;
     s32 r;
+    s32 one;
+    s32 dt;
     s32 one2;
+    H **pp;
+    dt = dt0;
+    g = &data_021289dc;
     r = 0;
-    if (data_021289dc->flag2) {
-        data_021289dc->f1de -= dt >> 12;
-        if (data_021289dc->f1de == 0) {
+    if (GP->flag2) {
+        GP->f1de -= dt >> 12;
+        if (GP->f1de == 0) {
             i = r;
+            pp = &data_02128f30;
             goto c1;
 b1:
-            if (data_02128f30->a[i]) func_02039fb0(data_02128f30->a[i], (s16)data_021289dc->f1f8);
+            if ((*pp)->a[i]) func_02039fb0((*pp)->a[i], (s16)GP->f1f8);
             i++;
 c1:
             if (i < 16) goto b1;
             data_021289dc->flag2 = 0;
         } else {
-            data_021289dc->f1e0 = data_021289dc->f1de << 12;
-            g = data_021289dc;
-            g->f1e0 = _s32_div_f(g->f1e0, g->f1dc);
+            GP->f1e0 = GP->f1de << 12;
+            g = GP;
+            GG->f1e0 = _s32_div_f(GG->f1e0, GG->f1dc);
         }
     }
-    if (data_021289dc->flag3) {
-        data_021289dc->f1de -= dt >> 12;
-        if (data_021289dc->f1de == 0) {
+    g = &data_021289dc;
+    if (GP->flag3) {
+        GP->f1de -= dt >> 12;
+        if (GP->f1de == 0) {
             i = 0;
+            pp = &data_02128f30;
             goto c2;
 b2:
-            if (data_02128f30->a[i]) func_02039ef8(data_02128f30->a[i], (s16)data_021289dc->f1f8);
+            if ((*pp)->a[i]) func_02039ef8((*pp)->a[i], (s16)GP->f1f8);
             i++;
 c2:
             if (i < 16) goto b2;
             data_021289dc->flag3 = 0;
         } else {
-            data_021289dc->f1e0 = data_021289dc->f1de << 12;
-            g = data_021289dc;
-            g->f1e0 = _s32_div_f(g->f1e0, g->f1dc);
+            GP->f1e0 = GP->f1de << 12;
+            g = GP;
+            GG->f1e0 = _s32_div_f(GG->f1e0, GG->f1dc);
         }
     }
     func_0202fdec(dt);
+    pp = &data_02128f30;
     i = 0;
-    one2 = one = 1;
-    z = (void *)i;
-    data_02128f30->f44 = (data_02128f30->f44 + dt) & 0x7fffffff;
+    one = 1;
+    g = (void *)i;
+    one2 = one;
+    (*pp)->f44 = ((*pp)->f44 + dt) & 0x7fffffff;
     goto c3;
 b3:
-    if (data_02128f30->a[i] != 0) {
-        if (func_02039838(data_02128f30->a[i], dt) != 0) {
+    if ((*pp)->a[i] != 0) {
+        if (func_02039838((*pp)->a[i], dt) != 0) {
             r = one;
         } else {
-            func_0203965c(data_02128f30->a[i]);
-            func_02030454(data_02128f30->a[i]);
+            func_0203965c((*pp)->a[i]);
+            func_02030454((*pp)->a[i]);
             r = one2;
-            data_02128f30->a[i] = z;
+            (*pp)->a[i] = g;
         }
     }
     i++;

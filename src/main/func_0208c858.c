@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 
@@ -49,7 +51,7 @@ void func_0208c858(A *a, P *p, s32 x, s32 y, Opt *o)
         goto cond1;
     body1:
         *(vu32 *)0x4000480 = a->g[i];
-        *(vu32 *)0x4000488 = (u16)((a->v[i].x << 8) >> 16) | ((u16)((a->v[i].y << 8) >> 16) << 16);
+        { s16 h = a->v[i].y >> 8; s16 l = a->v[i].x >> 8; *(vu32 *)0x4000488 = (u16)l | ((u32)(u16)h << 16); }
         hc = a->h[i].c;
         *(vu32 *)0x400048c = a->h[i].a | (a->h[i].b << 16);
         *(vu32 *)0x400048c = hc;
@@ -66,7 +68,7 @@ void func_0208c858(A *a, P *p, s32 x, s32 y, Opt *o)
         goto cond2;
     body2:
         *(vu32 *)0x4000480 = a->g[i];
-        *(vu32 *)0x4000488 = (u16)((a->v[i].x << 8) >> 16) | ((u16)((a->v[i].y << 8) >> 16) << 16);
+        { s16 h = a->v[i].y >> 8; s16 l = a->v[i].x >> 8; *(vu32 *)0x4000488 = (u16)l | ((u32)(u16)h << 16); }
         hc = a->h[i].c;
         *(vu32 *)0x400048c = a->h[i].a | (a->h[i].b << 16);
         *(vu32 *)0x400048c = hc;

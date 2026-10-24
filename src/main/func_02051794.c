@@ -1,6 +1,7 @@
 #include "types.h"
-#pragma opt_propagation off
+#pragma opt_lifetimes off
 #pragma opt_loop_invariants off
+#pragma opt_propagation off
 #pragma opt_strength_reduction off
 
 extern void func_02009594(void *p, s32 v, s32 n);
@@ -98,19 +99,18 @@ typedef struct {
 
 void func_02051794(S *s, C *c, s32 mode, P pp)
 {
-    s32 z;
-    u32 mw;
-    u32 pb;
-    s32 i;
-    s32 off;
-    s32 cc;
-    s32 maxb;
-    s32 maxa;
-    u32 pa;
-    s32 tmp;
-    u8 *flags;
     D d;
-    s32 r4;
+    s32 maxa;
+    s32 maxb;
+    u32 pa;
+    u32 mw;
+    s32 i;
+    s32 m;
+    s32 cc;
+    s32 z;
+    s32 off;
+    s32 tmp;
+    u32 pb;
 
     cc = pp.c;
     maxb = -1;
@@ -122,7 +122,7 @@ void func_02051794(S *s, C *c, s32 mode, P pp)
     z = i;
     maxa = -1;
     if (cc != 0) maxb = cc;
-    s->f688 = 0;
+    s->f688 = mw;
     s->f198 = c->f404;
     s->f68c = c->f0;
     if (s->f67c == 2) off = 6;
@@ -136,12 +136,12 @@ b1:
     i++;
 c1:
     if (i < s->f68c) goto b1;
-    flags = &s->fl[0];
+    m = *(volatile s32 *)&mode;
     i = 0;
     goto c2;
 b2:
     {
-        r4 = s->f68e - s->f68f;
+        z = s->f68e - s->f68f;
         func_02009594(&d, 0, 0x160);
         d.f150 = 0x1f;
         d.f152 = 0x7fff;
@@ -155,24 +155,31 @@ b2:
         }
         d.f8 = 0;
         d.fc = c->p[i];
-        d.f14c = s;
         d.f148 = s->f198;
+        d.f14c = s;
         d.x = s->x + 0x10 + off;
         if (s->f67c == 0) {
-            s32 t1 = (s->f684 == 0) ? 2 : 4;
-            s32 t0 = (s->f684 == 0) ? 0xe : 0xd;
-            if (s->f1b0 == 0) {
-                d.y = s->y + t1 + i * 16 - r4 * 16;
-            } else if (s->f20c == 0 || i < s->f264) {
-                d.y = s->y + t0 + i * 16 - r4 * 16;
+            s32 t1;
+            s32 t0;
+            if (s->f684 == 0) {
+                t1 = 2;
+                t0 = 0xe;
             } else {
-                d.y = s->y + t0 * 2 + i * 16 - r4 * 16;
+                t1 = 4;
+                t0 = 0xd;
+            }
+            if (s->f1b0 == 0) {
+                d.y = s->y + t1 + i * 16 - z * 16;
+            } else if (s->f20c == 0 || i < s->f264) {
+                d.y = s->y + t0 + i * 16 - z * 16;
+            } else {
+                d.y = s->y + t0 * 2 + i * 16 - z * 16;
             }
         } else if (s->f67c == 1) {
-            if (i == 0) d.y = s->y + 0xe - r4 * 16;
-            else d.y = s->y + 0x12 + i * 16 - r4 * 16;
+            if (i == 0) d.y = s->y + 0xe - z * 16;
+            else d.y = s->y + 0x12 + i * 16 - z * 16;
         } else if (s->f67c == 2) {
-            d.y = s->y + 0x11 + i * 16 - r4 * 16;
+            d.y = s->y + 0x11 + i * 16 - z * 16;
         }
         d.f4 = -300;
         s->a[i] = func_0204c878(&d);
@@ -182,17 +189,21 @@ b2:
             d.fc = c->q[i];
             d.f15c.f2 = c->f50c.f0;
             d.f15c.f0 = 1;
-            if (mode == 1) {
+            switch (m) {
+            case 1:
                 d.x = s->x + 0x10 + off + mw + pa;
-            } else if (mode == 2) {
+                break;
+            case 2: {
                 s32 v;
                 if (d.f15c.f2 == 1) v = func_020855cc(c->q[i]);
                 else v = func_02085414(c->q[i], 0);
                 if (s->f68d < c->f0) d.x = s->x + s->w - 0x12 - pb - v;
                 else d.x = s->x + s->w - 8 - pb - v;
+                break;
+            }
             }
             s->b[i] = func_0204c878(&d);
-            flags[i] |= 2;
+            s->fl[i] |= 2;
             tmp = func_02051760(s->b[i]);
             if (maxb < tmp) maxb = tmp;
         }
@@ -202,34 +213,33 @@ b2:
 c2:
     if (i < s->f68c) goto b2;
     {
-        s32 n = s->f68d + 2;
-        s32 big = s->f68c > s->f68d;
-        s32 sz;
         if (maxa <= 0) maxa = 1;
-        sz = maxa << 6;
+        z = s->f68d + 2;
+        mw = s->f68c > s->f68d;
+        pb = maxa << 6;
         i = 0;
         goto l1c;
 l1b:
-        if (big || (i != 0 && i != n - 1)) {
-            s->f81c[i] = (s32)func_020a1768(1, sz);
+        if (mw || (i != 0 && i != z - 1)) {
+            s->f81c[i] = (s32)func_020a1768(1, pb);
         }
         i++;
 l1c:
-        if (i < n) goto l1b;
+        if (i < z) goto l1b;
         if (maxb > 0) {
-            sz = (maxb + 1) << 6;
+            pb = (maxb + 1) << 6;
             i = 0;
             goto l2c;
 l2b:
-            if (big || (i != 0 && i != n - 1)) {
-                s->f81c[i + n] = (s32)func_020a1768(1, sz);
+            if (mw || (i != 0 && i != z - 1)) {
+                s->f81c[i + z] = (s32)func_020a1768(1, pb);
             }
             i++;
 l2c:
-            if (i < n) goto l2b;
+            if (i < z) goto l2b;
         }
         func_02051684(s);
-        if (big == 0) {
+        if (mw == 0) {
             s->f698 = 0;
             return;
         }

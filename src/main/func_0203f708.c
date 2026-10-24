@@ -6,24 +6,6 @@ typedef struct {
     s32 f64; u8 b68; u8 p68[3]; s32 f6c, f70, f74, f78, f7c, f80, f84, f88, f8c, f90, f94;
 } D;
 typedef struct {
-    s32 slots[2];
-    u16 col[4];
-    s16 pts[12];
-    s32 v[4][3];
-    D d;
-} L;
-typedef struct { u8 pad[0x10]; u8 *f10; u8 p1[8]; struct Obj *f18; u16 f1c; } Obj;
-typedef struct { u8 pad[0x10]; u8 *f10; } Obj2;
-typedef struct {
-    Obj *f0; Rec *f4; u8 *f8; u8 p0[0x1c]; u8 *f10_unused;
-} X;
-extern const s16 data_02114774[];
-extern void func_020052ec(s32 a, s32 b, s32 c);
-extern s32 func_02047600(s32 a);
-extern s32 func_020476b4(s32 a);
-extern void func_ov000_01ffb8bc(void *d, s32 a, void *pts, void *col, void *v, s32 h);
-
-typedef struct {
     struct { u8 pad[0x10]; u8 *f10; } *f0;
     Rec *f4;
     u8 *f8;
@@ -32,20 +14,38 @@ typedef struct {
     u8 p0[0x36 - 0x14];
     u16 f36;
 } XX;
+extern const s16 data_02114774[];
+extern void func_020052ec(s32 a, s32 b);
+extern s32 func_0203f6f0(s32 a);
+extern s32 func_0203f6fc(s32 a);
+extern void func_ov000_01ffb8bc(void *d, s32 a, void *pts, void *col, void *v, s32 h);
 
-#pragma opt_propagation off
-s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 f38, s32 f39,
-                  s32 f30, s32 f34, u16 f3c, s32 pz, s16 *tab, s32 lr, s32 ip)
+s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 tx0, s32 ty0,
+                  s32 scx, s32 scy, u16 rot, s32 pz, s16 *tab, s32 zz0, s32 scz)
 {
-    L s;
-    vu32 *gx;
+    D d;
+    s32 vv[4][3];
+    s16 pts[12];
+    u16 col[4];
+    s32 w;
+    s32 h;
+    s32 ty;
+    s32 k2;
+    s32 sc;
+    s32 sx;
+    s32 ang;
+    s32 z;
+    s32 cnt;
+    s32 tx;
     u8 *r2;
-    u8 *rec8;
-    s32 t, sc, ang, i, off, n, z, xo, yo, w, vw, vh, zz, k2;
-    s16 xb, yb;
-    Rec *rec;
+    s32 sy;
+    s32 off;
+    s32 t;
+    s32 xo;
+    s32 i;
     Ent *en;
-    s32 sx, sy, tx, ty, z0;
+    s32 yo;
+    s32 z0;
     if (x->f36 & 4) return p2;
     if (x->f4 == 0 || x->f8 == 0) return p2;
     if (x->f0 == 0) return p2;
@@ -64,15 +64,15 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
         if (c < 0) c = 0;
         if (c1 < 0) c1 = 0;
         if (c2 < 0) c2 = 0;
-        s.col[3] = c | (c1 << 5) | (c2 << 10);
-        s.col[2] = s.col[3];
-        s.col[1] = s.col[3];
-        s.col[0] = s.col[3];
+        col[3] = c | (c1 << 5) | (c2 << 10);
+        col[2] = col[3];
+        col[1] = col[3];
+        col[0] = col[3];
     } else {
-        s.col[3] = f44;
-        s.col[2] = f44;
-        s.col[1] = f44;
-        s.col[0] = f44;
+        col[3] = f44;
+        col[2] = f44;
+        col[1] = f44;
+        col[0] = f44;
     }
     sx = ((s16 *)x->f8)[5];
     sy = ((s16 *)x->f8)[6];
@@ -85,15 +85,14 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
         sx = sy;
         sy = tmp;
     }
-    gx = (vu32 *)0x4000444;
     z0 = 0;
-    gx[0] = z0;
-    gx[11] = v->x + sx;
-    gx[11] = v->y + 8 + sy;
-    gx[11] = lr << 7;
-    tx = f30;
-    ty = f34;
-    ang = f3c;
+    *(vu32 *)0x4000444 = z0;
+    *(vu32 *)0x4000470 = v->x + sx;
+    *(vu32 *)0x4000470 = v->y + 8 + sy;
+    *(vu32 *)0x4000470 = zz0 << 7;
+    tx = tx0;
+    ty = ty0;
+    ang = rot;
     if (flags & 2) {
         tx = tx * (z0 - 1);
         ang = (u16)(0x10000 - ang);
@@ -107,123 +106,126 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
     *(vu32 *)0x4000470 = tx;
     *(vu32 *)0x4000470 = ty;
     *(vu32 *)0x4000470 = 0;
-    func_020052ec(data_02114774[i], data_02114774[i + 1], 0);
-    gx = (vu32 *)0x400046c;
-    gx[0] = f38;
-    gx[0] = f39;
-    gx[0] = ip;
-    gx[1] = -tx;
-    gx[1] = -ty;
-    gx[1] = 0;
+    func_020052ec(data_02114774[i], data_02114774[i + 1]);
+    *(vu32 *)0x400046c = scx;
+    *(vu32 *)0x400046c = scy;
+    *(vu32 *)0x400046c = scz;
+    *(vu32 *)0x4000470 = -tx;
+    *(vu32 *)0x4000470 = -ty;
+    *(vu32 *)0x4000470 = 0;
+    switch (x->f0->f10[3]) {
+    case 0:
+        d.f70 = 1;
+        d.f88 = 0;
+        break;
+    case 1:
+        d.f70 = 6;
+        d.f88 = 0;
+        break;
+    case 2:
+        d.f70 = 4;
+        d.f88 = 1;
+        break;
+    }
+    d.f90 = d.f70;
+    off = 0;
     {
-        Rec *rc = x->f4;
-        s32 cnt;
-        s.d.f80 = 3;
-        switch (x->f0->f10[3]) {
-        case 0:
-            s.d.f70 = 1;
-            s.d.f88 = 0;
-            break;
-        case 1:
-            s.d.f70 = 6;
-            s.d.f88 = 0;
-            break;
-        case 2:
-            s.d.f70 = 4;
-            s.d.f88 = 1;
-            break;
-        }
-        s.d.f90 = s.d.f70;
-        s.d.f64 = 0;
-        t = 0;
-        if (flags & 0x40000) t = 1;
-        s.d.f6c = t;
-        s.d.b68 = sc;
-        s.d.f74 = 1;
-        s.d.f84 = 0;
-        s.d.f94 = p1;
-        off = 0;
-        k2 = 0;
-        cnt = rc->n;
-        if (flags & 0x40) cnt = 1;
-        z = v->z + ((s16 *)x->f8)[2];
-        if (cnt > 0) do {
+        s32 q = 0;
+        d.f64 = q;
+        if (flags & 0x40000) q = 1;
+        d.f6c = q;
+    }
+    d.b68 = sc;
+    d.f74 = 1;
+    d.f80 = 3;
+    d.f84 = off;
+    d.f94 = p1;
+    k2 = 0;
+    cnt = x->f4->n;
+    if (flags & 0x40) cnt = 1;
+    z = (s16)(v->z + ((s16 *)x->f8)[2]);
+    vv[3][2] = k2;
+    vv[2][2] = k2;
+    vv[1][2] = k2;
+    vv[0][2] = k2;
+    if (cnt > 0) do {
         en = (Ent *)((u8 *)x->f4 + 4 + k2 * 8);
-        s.d.f8c = (s32)(x->f10 + off);
-        off += en->w * en->h;
-        s.d.f78 = func_02047600(en->w);
-        s.d.f7c = func_020476b4(en->h);
-        w = en->w;
-        vw = w << 12;
-        vh = en->h << 12;
-        if (flags & 2) {
-            s.v[0][0] = vw - 0x1000;
-            s.v[1][0] = vw - 0x1000;
-            s.v[2][0] = -0x1000;
-            s.v[3][0] = -0x1000;
-            xo = 1 - (en->x + w);
+        d.f8c = (s32)(x->f10 + off);
+        d.f78 = func_0203f6f0(en->w);
+        d.f7c = func_0203f6fc(en->h);
+        w = en->w << 12;
+        h = en->h << 12;
+        if (t & 2) {
+            w -= 0x1000;
+            xo = 1 - (en->x + en->w);
+            vv[0][0] = w;
+            vv[1][0] = w;
+            vv[2][0] = -0x1000;
+            vv[3][0] = -0x1000;
         } else {
-            s.v[0][0] = 0;
-            s.v[1][0] = 0;
-            s.v[2][0] = vw;
-            s.v[3][0] = vw;
             xo = en->x;
+            vv[0][0] = 0;
+            vv[1][0] = 0;
+            vv[2][0] = w;
+            vv[3][0] = w;
         }
-        if (flags & 4) {
-            s.v[0][1] = vh - 0x1000;
-            s.v[3][1] = vh - 0x1000;
-            s.v[1][1] = -0x1000;
-            s.v[2][1] = -0x1000;
+        if (t & 4) {
+            h -= 0x1000;
             yo = 1 - (en->y + en->h);
+            vv[0][1] = h;
+            vv[3][1] = h;
+            vv[1][1] = -0x1000;
+            vv[2][1] = -0x1000;
         } else {
-            s.v[1][1] = vh;
-            s.v[2][1] = vh;
-            s.v[0][1] = 0;
-            s.v[3][1] = 0;
             yo = en->y;
+            vv[1][1] = h;
+            vv[2][1] = h;
+            vv[0][1] = 0;
+            vv[3][1] = 0;
         }
-        yb = yo + en->h;
-        xb = xo + en->w;
         if (pz != 0 && k2 > 0) {
             s32 ix = 0;
             switch (k2 - 1) {
             case 0:
-                if (flags & 2) ix = 1;
+                if (t & 2) ix = 1;
                 break;
             case 1:
-                if ((flags & 2) == 0) ix = 1;
+                if ((t & 2) == 0) ix = 1;
                 break;
             case 2:
-                ix = (flags & 2) ? 3 : 2;
+                ix = (t & 2) ? 3 : 2;
                 break;
             case 3:
-                ix = (flags & 2) ? 2 : 3;
+                ix = (t & 2) ? 2 : 3;
                 break;
             }
-            z = ((s16 *)tab)[ix] + ((s16 *)x->f8)[2];
+            z = (s16)(((s16 *)x->f8)[2] + tab[ix]);
         }
         if (pz == 0 && k2 != 0) {
-            s.d.f84 = 2;
+            d.f84 = 2;
         }
-        s.pts[11] = z;
-        s.pts[6] = xb;
-        s.pts[9] = xb;
-        zz = s.pts[11];
-        s.pts[0] = (s16)xo;
-        s.pts[3] = (s16)xo;
-        s.pts[1] = (s16)yo;
-        s.pts[10] = (s16)yo;
-        s.pts[4] = yb;
-        s.pts[7] = yb;
-        s.pts[8] = zz;
-        s.pts[5] = zz;
-        s.pts[2] = zz;
-        func_ov000_01ffb8bc(&s.d, 0, s.pts, s.col, s.v, p2);
+        {
+            s16 xb = xo + en->w;
+            s16 yb = yo + en->h;
+            pts[1] = (s16)yo;
+            pts[10] = (s16)yo;
+            pts[4] = yb;
+            pts[7] = yb;
+            pts[6] = xb;
+            pts[9] = xb;
+            pts[0] = (s16)xo;
+            pts[3] = (s16)xo;
+            pts[11] = z;
+            pts[8] = pts[11];
+            pts[5] = pts[11];
+            pts[2] = pts[11];
+        }
+        off += en->w * en->h;
+        func_ov000_01ffb8bc(&d, 0, pts, col, vv, p2);
         k2++;
-        } while (k2 < cnt);
-    }
-    *(vu32 *)0x4000448 = 1;
+    } while (k2 < cnt);
     p2 = p2 + 1;
+    *(vu32 *)0x4000448 = 1;
     if (p2 > 0x14) p2 = 0x11;
     return p2;
 }

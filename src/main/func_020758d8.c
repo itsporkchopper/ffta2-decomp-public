@@ -1,5 +1,7 @@
 #include "types.h"
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
+#pragma opt_loop_invariants off
 extern s32 func_020635d0(u32 id, u32 k);
 extern s32 func_020755dc(u32 a, u32 id);
 extern s32 func_02011d18(s32 a);
@@ -7,7 +9,8 @@ extern s32 func_020758a4(u32 a, u32 b);
 extern s16 func_02070478(void *p, u32 a, u32 b, const void *c, u32 d, u32 e, u32 f, u32 g, u32 h);
 extern void func_02009650(void *d, void *s, u32 n);
 extern u32 func_020709b0(void *a, s32 n);
-extern u8 *func_020cb068(u32 a);
+typedef struct { u8 pad[0x20]; u32 b0 : 2; u32 b2 : 1; } CB;
+extern CB *func_020cb068(u32 a);
 extern s32 func_020b6140(u32 id, u32 k);
 extern s32 func_020ec144(void *p, u32 a, u32 id, u32 b);
 extern const u8 data_0211c8b0[];
@@ -39,15 +42,15 @@ void func_020758d8(u8 *g, O *out, E *arr, s32 count, u16 a5, u16 a6, u32 a7, u32
 {
     s32 i;
     s32 j;
-    s32 flagA = 0;
-    s32 flagB;
-    s32 flagC;
     s32 neg;
+    s32 flagC;
+    s32 flagB;
+    s32 flagA = 0;
     E *e;
     u32 r4;
-    u8 *p;
+    CB *p;
     s32 k;
-    s32 m;
+    u32 m;
 
     if (func_020635d0(id, 0x18) != 0 || func_020635d0(id, 9) != 0) flagA = 1;
     i = 0;
@@ -102,8 +105,10 @@ body:
         k = ((IX *)&out->h8)->idx;
         if (out->a[k].v < 0) neg = 1;
         if (neg != 0) {
-            if (out->a[k].b0d == 1) out->a[k].b0d = 2;
-            else if (out->a[k].b0d == 2) out->a[k].b0d = 1;
+            switch (out->a[k].b0d) {
+            case 1: out->a[k].b0d = 2; break;
+            case 2: out->a[k].b0d = 1; break;
+            }
             k = ((IX *)&out->h8)->idx;
             out->a[k].v = func_02011d18(out->a[k].v);
         }
@@ -130,8 +135,20 @@ body:
         func_02009650(e->w1c, out->w28, 0xc);
         func_02009650(e->w10, out->w1c, 0xc);
     } else {
-        for (m = 0; m < 3; m++) out->w28[m] |= e->w1c[m];
-        for (m = 0; m < 3; m++) out->w1c[m] |= e->w10[m];
+        m = 0;
+        goto m1;
+    mb1:
+        out->w28[m] |= e->w1c[m];
+        m++;
+    m1:
+        if (m < 3) goto mb1;
+        m = 0;
+        goto m2;
+    mb2:
+        out->w1c[m] |= e->w10[m];
+        m++;
+    m2:
+        if (m < 3) goto mb2;
     }
 next:
     i++;
@@ -140,28 +157,30 @@ cond:
 done:
     out->ha = a5;
     r4 = func_020709b0(arr, count);
-    if (a5 < 0xff) {
+    switch (a5 < 0xff) {
+    default:
         p = func_020cb068(a12);
         switch (r4 & 7) {
-        case 1:
-            if ((r4 & 8) == 0) out->ha = 0x13;
-            break;
         case 2:
             if (r4 & 8) {
                 out->ha = 0x18;
                 if (r4 & 0x40) out->ha = 3;
             }
-            if (((*(u32 *)(p + 0x20) >> 2) & 1) == 0) {
+            if (p->b2 == 0) {
                 if (func_020b6140(id, 0x8b) != 0) {
                     if (out->ha == 0x13) out->ha = 0x18;
                 }
             }
             if (a12 >= 0x289 && a12 <= 0x289 + 0xc) out->ha = 0x18;
             break;
-        default:
+        case 1:
+            if ((r4 & 8) == 0) out->ha = 0x13;
             break;
         }
         if (flagA != 0) out->ha = 0xff;
+            break;
+    case 0:
+        break;
     }
     if (flagC == 0) return;
     out->h4 |= 0x80;

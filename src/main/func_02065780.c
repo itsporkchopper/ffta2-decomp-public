@@ -29,10 +29,15 @@ typedef struct { u8 pad[4]; u32 f4; u8 b0, b1; u8 pad2[2]; } SB;
 #pragma opt_common_subs off
 void func_02065780(u8 *a, O *o)
 {
-    s32 x, z, tx, tz, y, r6;
-    u32 fl;
     SB sb1;
+    s32 x;
+    s32 z;
+    s32 tz;
+    s32 y;
+    s32 r6;
+    u32 fl;
     SB sb;
+    s32 tx;
     if (func_02065efc(func_0205d820(o))) return;
     x = o->f30;
     z = o->f34;
@@ -47,8 +52,8 @@ void func_02065780(u8 *a, O *o)
         if (!(o->f2c & 1)) return;
     }
     if (fl & 4) {
-        u32 r5, r7, m;
         const u16 *tab;
+        u32 r5, r7, m;
         func_02065600(o, x, r6, z, 1, 0);
         r5 = 1;
         if (o->f74) {
@@ -84,8 +89,8 @@ void func_02065780(u8 *a, O *o)
         return;
     } else {
         u32 r8, r7, r9, r11, r5;
-        volatile s32 s34;
         s32 r3;
+        volatile s32 s34;
         if (y < r6) r6 = y;
         s34 = 0;
         func_02065600(o, x, r6, z, 0, &o->fce);
@@ -110,17 +115,17 @@ void func_02065780(u8 *a, O *o)
             }
         } else {
             r9 = *(u32 *)(a + 0x26a8);
-            r11 = 1;
             r7 = 0;
+            r11 = 1;
             if (o->f74 && o->f74->p->f38) {
-                P *p = o->f74->p;
-                u32 f2;
                 s16 s5, s6;
+                u32 f2;
+                P *p = o->f74->p;
                 f2 = p->f144;
                 if (p->f142 > 1) f2 ^= 2;
+                s6 = p->f38->f0c;
                 f2 ^= o->f2c & 0xe00006;
                 s5 = p->f38->f0a;
-                s6 = p->f38->f0c;
                 if (func_02040740(*(u16 *)((u8 *)p + 0x148))) f2 &= ~6;
                 if (f2 & 2) s5 *= -1;
                 if (f2 & 4) s6 *= -1;
@@ -142,8 +147,8 @@ void func_02065780(u8 *a, O *o)
         if (r9 == 0) return;
         if (r3 <= 0) return;
         {
-            s32 r6b = o->f5c;
             s32 c = o->fcc;
+            s32 r6b = o->f5c;
             u32 r5b = (fl & 2) ? 0x16 : 0x15;
             if (r6b >= 0) r6b = 0;
             func_0203c30c(r9, r7, (s16)(o->fc8 + s34), o->fca, (s16)(c + r6b), r8, 0, r5b, (u8)r3, r11, (u32)&o->fce);

@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 #pragma opt_strength_reduction off
 
 typedef struct O {
@@ -18,13 +19,15 @@ extern u32 func_02084590(void);
 
 void func_0204cdf4(O *o, u32 count, u8 *str, s32 flag)
 {
-    Pk pk;
-    s32 sh;
     u32 k;
-    u32 B;
+    s32 sh;
     u32 j;
     u32 A;
+    Pk pk;
+    u32 B;
     s32 sh2;
+    u32 i2;
+    u32 j2;
     u32 i;
     u8 acc;
     acc = 0;
@@ -109,15 +112,15 @@ void func_0204cdf4(O *o, u32 count, u8 *str, s32 flag)
         W(0x40004ac, (func_02084590() + (o->f10 << 3)) >> 3);
         W(0x4000480, o->f1e);
         W(0x4000500, 1);
-        j = 0;
-        i = 0;
+        j2 = k;
+        i2 = k;
         goto cond_b;
     body_b:
         W(0x4000444, 0);
         W(0x4000470, acc);
         W(0x4000470, 0);
         W(0x4000470, 0);
-        sh = j << 16;
+        sh = j2 << 16;
         sh2 = sh + 0x10000;
         if (o->f20_0 == 1) {
             A = PK(sh);
@@ -150,11 +153,11 @@ void func_0204cdf4(O *o, u32 count, u8 *str, s32 flag)
         W(0x400048c, 0x10);
         W(0x400048c, 0);
         W(0x4000448, 1);
-        acc = acc + func_02085318(str + i, 0);
-        if (func_0204a954(str[i]) != 0) i++;
-        j++;
+        acc = acc + func_02085318(str + i2, 0);
+        if (func_0204a954(str[i2]) != 0) i2++;
+        j2++;
         k++;
-        i++;
+        i2++;
     cond_b:
         if (k < count) goto body_b;
         W(0x4000504, 0);
