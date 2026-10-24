@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 typedef struct N {
     u8 pad[0x21];
     u8 f;

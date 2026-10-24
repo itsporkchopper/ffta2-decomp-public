@@ -1,4 +1,7 @@
 #include "types.h"
+#pragma opt_common_subs off
+#pragma opt_propagation off
+#pragma opt_strength_reduction off
 
 typedef struct { u16 id; u16 pad; u32 w4; } T;
 typedef struct { u8 p0[0xc]; u32 f0c; u32 f10; u32 f14; u8 b18; u8 b19; u8 p1[2]; } E;
@@ -16,15 +19,18 @@ extern s32 func_02046e6c(u32);
 extern s32 func_02045728(u32);
 extern s32 func_02045d94(void *, void *, u32, s32);
 
-#pragma opt_strength_reduction off
 s32 func_020c9ae8(E *out, s32 max, void *x, void *t, T *tab, s32 cnt, u16 *flags, s32 d, s32 h)
 {
-    u16 fl = 0;
-    s32 n = 0;
-    s32 i = 0;
+    s32 n;
+    s32 vh;
     s32 v;
+    u16 fl;
+    s32 i;
     s32 o;
-    volatile s32 vh = h;
+    fl = 0;
+    n = fl;
+    vh = h;
+    i = fl;
     goto cond;
 body:
     if (func_0204570c(tab[i].id) != 0) fl |= 1;
@@ -45,8 +51,7 @@ body:
     if (func_02046e6c(tab[i].id) != 0) goto next;
     if (d != 0 && func_02045728(tab[i].id) == 0) goto next;
     o = n * 0x1c;
-    *(u32 *)((u8 *)out + o + 0x10) = *(u32 *)&tab[i];
-    *(u32 *)((u8 *)out + o + 0x14) = tab[i].w4;
+    *(T *)((u8 *)out + o + 0x10) = tab[i];
     *(u32 *)((u8 *)out + o + 0xc) = tab[i].id;
     v = func_02045d94(x, t, tab[i].id, vh);
     if (v > 0xff) v = 0xff;

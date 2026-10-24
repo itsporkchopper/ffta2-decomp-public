@@ -54,6 +54,7 @@ extern s32 func_0201db30(s32, void *, s32, s32);
 extern void func_020aea28(void);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 void func_020a88d8(void)
 {
     //DECL

@@ -3,6 +3,7 @@ typedef struct { s32 f0; s32 f4; s16 f8; s16 fa; s16 fc; s16 fe; u16 f10; u16 f1
 typedef struct { u8 pad0[6]; u8 f6; u8 pad1[5]; u16 fc; u8 pad2[2]; u8 f10; u8 f11; u16 f12; u8 pad3[0x24]; u32 f38; } O;
 typedef struct { u8 pad[0x34]; s32 f34; s32 f38; u8 f3c; u8 f3d; u8 f3e; u8 f3f; } P;
 extern s32 func_020a37dc(O *, s32);
+#pragma opt_common_subs off
 void func_020a42d0(O *o, S *s, P *p, s32 flag) {
     u32 v4;
     u16 vD;

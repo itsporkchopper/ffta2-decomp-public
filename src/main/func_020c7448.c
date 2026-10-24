@@ -50,8 +50,8 @@ void func_020c7448(u32 *a, u32 mode)
 
     fa = func_020635d0(a[0], 0x10);
     cnt = 0;
-    l = func_020ca0dc(a);
     k = (u8)mode;
+    l = func_020ca0dc(a);
     e = l->head;
     goto cond;
 body:
@@ -208,7 +208,14 @@ cond:
     if (e != 0) goto body;
     func_0208a780(buf, list, 4, cnt, func_020c08e4);
     if (cnt == 0) return;
-    for (k = cnt - 1; (s32)k >= 0; k--) {
-        l->head = func_020415d8(l->head, list[k]);
+    {
+        s32 j;
+        j = cnt - 1;
+        goto jc;
+    jb:
+        l->head = func_020415d8(l->head, list[j]);
+        j--;
+    jc:
+        if (j >= 0) goto jb;
     }
 }

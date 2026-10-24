@@ -25,7 +25,7 @@ typedef struct {
 extern G data_0211e0ec;
 extern P data_021316a8;
 extern void func_020e168c(void);
-extern void func_0205384c(void);
+extern void func_0205384c(s32 w);
 extern void func_02084e74(u16 id, void *buf);
 extern void func_020a19d0(s32 h, s32 n);
 extern void func_02053788(s32 w, void *buf);
@@ -41,7 +41,8 @@ void func_020e1708(P *p)
 {
     u8 buf[16];
     void *r5;
-    if (data_0211e0ec.w == -1) {
+    s32 w = data_0211e0ec.w;
+    if (w == -1) {
         return;
     }
     if (p->f4.b.b0 == 0 && p->f4.b.b1 == 0) {
@@ -52,13 +53,13 @@ void func_020e1708(P *p)
     }
     data_0211e0ec.f1 = 0;
     if (data_021316a8.f4.b.b0 == 1 && p->f4.b.b0 == 1) {
-        func_0205384c();
+        func_0205384c(w);
         func_02084e74(p->f0, buf);
         func_020a19d0(data_0211e0ec.h, 0x3200);
         func_02053788(data_0211e0ec.w, buf);
         data_0211e0ec.f1 = 1;
     } else if (data_021316a8.f4.b.b1 == 1 && p->f4.b.b1 == 1) {
-        func_0205384c();
+        func_0205384c(w);
         r5 = func_02086094(5, 0xc8);
         func_02009594(r5, 0, 0xc8);
         func_020e11dc(r5, p->f0);
@@ -71,7 +72,5 @@ void func_020e1708(P *p)
         func_0201db30(5, func_020e168c, 0x1000, 0xaf);
         data_0211e0ec.f1 = 0;
     }
-    data_021316a8.f0 = p->f0;
-    data_021316a8.f2 = p->f2;
-    data_021316a8.f4.w = p->f4.w;
+    data_021316a8 = *p;
 }

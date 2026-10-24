@@ -55,6 +55,7 @@ extern E12 *func_020a6ec0(u32);
 #pragma opt_strength_reduction off
 #define XP(idx) ((s16)((((idx) << 3) + 0x7c) - ((data_02130510.f6c0 - 1) << 3)))
 #define FC (data_02130da0.fc)
+#pragma opt_propagation off
 void func_020a6fd4(void)
 {
     struct {

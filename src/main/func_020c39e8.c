@@ -1,4 +1,7 @@
 #include "types.h"
+#pragma opt_common_subs off
+#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 typedef struct { u8 p[0x10]; u32 f10; u16 h14; u16 h16; u8 b18; u8 b19; u8 b1a; u8 b1b; u32 f1c; u8 b20; } T;
 typedef struct { u8 p[0x20]; u32 f20; u16 h24; } E;
 typedef struct { u8 p[0x20]; u32 bits; } R;
@@ -62,41 +65,64 @@ s32 func_020c39e8(O *o, u32 id, u32 x, u32 y)
     if (t->b20 == 6) *(u16 *)&t->f1c = func_020b791c(o->u);
     if (o->ha & 4) {
         t->b20 = 9;
-        return 1;
+        goto end;
     }
-    if ((func_020c7c4c(o) & 0x40) == 0) return 1;
-    if ((o->ha & 8) == 0) return 1;
-    if (func_02046e88(id) == 0) return 1;
+    if ((func_020c7c4c(o) & 0x40) == 0) goto end;
+    if ((o->ha & 8) == 0) goto end;
+    if (func_02046e88(id) == 0) goto end;
     {
-        u8 *pp = (u8 *)o + 8 + 0x10000;
-        s32 r = func_0205ea6c(o->u, 0);
-        s32 cnt = func_02045f50(pp, o->u, r, id, 1, x, y, (s8)x, (s8)y);
-        s32 fl = 1;
-        u8 *q = func_020b4e18(o->u, 1);
-        u32 sx = func_020b5424(o->u, 0x2e) & 0xff;
-        u32 sy = func_020b5424(o->u, 0x2f) & 0xff;
-        LN *n = *(LN **)(func_020672ec() + 0xc000 + 0x92c);
+        s32 cnt;
+        u32 sx;
+        u32 sy;
+        u8 *pp;
         s32 i;
-        for (; n != 0; n = *(LN **)n) {
-            if (n->f10 == 0x40000000) {
-                q[8] = n->b18;
-                q[9] = n->b19;
-            }
+        s32 fl;
+        s32 k;
+        u8 *q;
+        s32 nb;
+        s32 r;
+        LN *n;
+        E *e;
+        pp = (u8 *)o + 8 + 0x10000;
+        r = func_0205ea6c(o->u, 0);
+        cnt = func_02045f50(pp, o->u, r, id, 1, x, y, (s8)x, (s8)y);
+        fl = 1;
+        q = func_020b4e18(o->u, 1);
+        sx = func_020b5424(o->u, 0x2e) & 0xff;
+        sy = func_020b5424(o->u, 0x2f) & 0xff;
+        n = *(LN **)(func_020672ec() + 0xc000 + 0x92c);
+        goto c0;
+    b0:
+        if (n->f10 == 0x40000000) {
+            q[8] = n->b18;
+            q[9] = n->b19;
         }
-        for (i = 0; i < cnt && fl != 0; i++) {
-            s32 nb = func_0205d774(pp[i * 2], pp[i * 2 + 1]);
-            s32 k;
-            if (nb == 0) continue;
-            for (k = func_020c965c(o, nb); k >= 0; k = func_020c9648(o, k, nb)) {
-                E *e = func_020c96a4(o, k);
-                if (e->h24 == id) {
-                    if ((e->f20 & 4) == 0) { fl = 0; break; }
-                }
-            }
+        n = *(LN **)n;
+    c0:
+        if (n != 0) goto b0;
+        i = 0;
+        goto c1;
+    b1:
+        nb = func_0205d774(pp[i * 2], pp[i * 2 + 1]);
+        if (nb == 0) goto n1;
+        k = func_020c965c(o, nb);
+        goto c2;
+    b2:
+        e = func_020c96a4(o, k);
+        if (e->h24 == id) {
+            if ((e->f20 & 4) == 0) { fl = 0; goto n1; }
         }
+        k = func_020c9648(o, k, nb);
+    c2:
+        if (k >= 0) goto b2;
+    n1:
+        i++;
+    c1:
+        if (i < cnt && fl != 0) goto b1;
         q[8] = sx;
         q[9] = sy;
         if (fl != 0) t->b20 = 2;
     }
+    end:
     return 1;
 }

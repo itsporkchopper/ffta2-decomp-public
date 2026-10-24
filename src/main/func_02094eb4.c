@@ -1,6 +1,6 @@
 #include "types.h"
-#pragma opt_common_subs off
-#pragma opt_loop_invariants off
+#pragma opt_propagation off
+#pragma opt_strength_reduction off
 extern void func_020915b8();
 extern u8 *func_0209157c();
 extern void func_02009594();
@@ -44,14 +44,16 @@ void func_02094eb4(u32 a, u8 b, u8 c, u8 d, u8 e)
             q = p + n * 4;
             q[2] = b;
             q[3] = cur;
-            r1 = b;
+            r1 = (b & 0xff);
             r2 = cur;
             n++;
             cur++;
         c2:
             if (cur <= e) goto b2;
         }
-    } else if (c == c) {
+    } else {
+    e = c;
+    if (c == e) {
         dist = d - b;
         if (dist < 0) dist = -dist;
         if (dist > 15) return;
@@ -75,12 +77,13 @@ void func_02094eb4(u32 a, u8 b, u8 c, u8 d, u8 e)
             q[2] = cur;
             q[3] = c;
             r1 = cur;
-            r2 = c;
+            r2 = (c & 0xff);
             n++;
             cur++;
         c4:
             if (cur <= d) goto b4;
         }
+    }
     }
     q = p + n * 4;
     q[2] = r1;

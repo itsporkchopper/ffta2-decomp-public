@@ -10,15 +10,12 @@ void func_020e0d94(s32 a, u32 b)
     u32 i;
     E *e;
     if (p == 0) return;
-    i = 0;
-    e = (E *)i;
-    if (&p->sub == 0) goto c2;
-    goto c1;
-b1: e = p->sub.arr[i]; i++; e->f = b;
-c1: if (i < p->sub.n) goto b1;
-    goto end;
-b2: i++; e->f = b;
-c2: if (i < p->sub.n) goto b2;
-end:;
+    i = 0; e = 0;
+    goto c;
+body:
+    if (&p->sub != 0) e = p->sub.arr[i];
+    i++;
+    e->f = b;
+c:  if (i < p->sub.n) goto body;
     func_020ca724((u8 *)p + 0x8c, b & 0xff);
 }
