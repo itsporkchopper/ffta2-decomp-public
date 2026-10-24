@@ -1358,3 +1358,22 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   ROM schedules loads-first matched with typed struct-pointer locals plus
   `z = 0; one = 1;` under opt_propagation off and a statement climb. `w =
   field; if (w == key)` flips the cmp operand order.
+- Batch 423 (9/15): `extern T sym[]` indexed arrays instead of a scalar
+  or struct extern fixed pool-order and register diffs in two functions.
+  A dead `if (i < n) return;` after an empty goto-cond loop stops mwcc
+  deleting the loop. opt_lifetimes off kept a reassigned call result in
+  its callee-saved register. Moving a loop-invariant assignment (`odd =
+  n & 1`) to just after the loop label fixed the hoisted-constant order.
+  Cross product with separate rounding: `#define fxm(a,b)
+  ((s32)(((s64)(a)*(b)+0x800LL)>>12))` with `t = fxm(B); t = fxm(A) - t;
+  o->x = t;`. A u64 shifted the ROM's way (`lsl hi; orr lo lsr`) is `(x <<
+  12) >> 32`.
+- Batch 421 (9/15): read which scratch register the ROM avoids across a
+  block: r0/r1 kept live to a later call was a hidden pass-through arg
+  (func_020dd648(p), func_02027b58(h, b)). A random declaration-order x
+  pragma-subset search closed two where the plain pragma sweep did not.
+  To place a hoisted loop base or constant after the counter init, assign
+  it after `i = 0;` (or inside the loop body under opt_propagation off) so
+  LICM appends it to the preheader in that order. `u32 s = (u16)(a << 1)`
+  reproduces a kept `a<<17` + `lsr #16`. Reusing an existing pointer
+  variable as a scratch temp fixed an mla operand order.

@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 typedef struct Node { s16 v; u8 p2; u8 flag; struct Node *kid[8]; } Node;
 extern u8 *data_ov003_0213f0a0;
 extern void func_02011e04(void *a, void *b);
@@ -27,7 +28,7 @@ cond:
     if (i < 8) goto body;
     if (found) return;
     if (n->flag == 0) return;
-    { s32 dd = *(volatile s32 *)(data_ov003_0213f0a0 + 0x7df4); if (MX > dd) {
+    { s32 dd = D; if (MX > dd) {
         func_02011e04(data_ov003_0213f0a0 + 0x7df8, data_ov003_0213f0a0 + 0x7e18);
         MX = D;
     } }

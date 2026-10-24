@@ -23139,3 +23139,19 @@ src/main/func_02104da0.c:
 src/main/func_020a4600.c:
     complete
     .text       start:0x020a4600 end:0x020a4698
+
+src/main/func_0210e034.c:
+    complete
+    .text       start:0x0210e034 end:0x0210e294
+
+src/main/func_020f4f40.c:
+    complete
+    .text       start:0x020f4f40 end:0x020f5038
+
+src/main/func_020f999c.c:
+    complete
+    .text       start:0x020f999c end:0x020f9acc
+
+src/main/func_020f9bec.c:
+    complete
+    .text       start:0x020f9bec end:0x020f9c7c

@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 
@@ -130,15 +131,15 @@ b1:
 c1:
         if (i < n) goto b1;
         func_020ca704(o->f84);
-        cb = o->b1cb;
         i = 0;
         goto c2;
 b2:
+        cb = o->b1cb;
         off = (i + n) * 6;
         v = ((Row *)a->f4)[i].b4;
         tid = *(const u16 *)(data_0211b82a + off);
         cb[i] = v;
-        id = (u8)(0x34 + (v - 1) * 2);
+        { u32 k = 0x34; id = (u8)(k + (v - 1) * 2); }
         e = func_020b1888(o->f24, tid);
         func_020b0b90(e, id);
         {

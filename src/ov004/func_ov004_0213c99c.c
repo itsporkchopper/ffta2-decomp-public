@@ -34,7 +34,7 @@ extern s32 func_02053d0c(u32 h);
 extern void func_02053e70(u32 h, s32 a, s32 b);
 extern void func_02053cdc(u32 h, s32 v);
 extern void func_020880d8(s32, s32);
-extern void func_020880bc(s32);
+extern void func_020880bc(s32, s32);
 extern void func_0205370c(u32 h);
 extern s32 func_0205355c(u32 h);
 extern s32 func_02053a58(u32 h);
@@ -99,7 +99,7 @@ w2:
         self->cb(1);
     } else {
         set_en();
-        func_020880bc(2);
+        func_020880bc(2, 0);
         func_02053cdc(h, 0);
     }
     func_0201e80c(self, &h, 0);

@@ -11,15 +11,15 @@ s32 func_ov005_021355c8(O *o, s32 unused, u8 *out, s32 arg)
     L l;
     s32 r;
     u8 *dp;
-    s32 off;
+    u8 *dp2;
     l.a = 0;
     l.b = o->x;
     l.c = o->y;
     dp = o->data;
     l.d = o->z;
     l.e = 1;
-    off = o->off;
+    dp2 = dp + o->off;
     r = func_020a4120(&l, dp, arg, 3);
-    *out = func_020a3828(r, dp + off, o->w);
+    *out = func_020a3828(r, dp2, o->w);
     return r;
 }

@@ -56,8 +56,8 @@ s32 func_ov005_02133bd8(Obj *a)
                 t.b[2] = x2;
                 x3 = data_021318ac.b[3];
                 t.b[0] = x0;
-                t.b[1] = x1;
-                t.b[3] = x3;
+                ((volatile T4 *)&t)->b[1] = x1;
+                ((volatile T4 *)&t)->b[3] = x3;
                 if (t.b[sel2] >= p->b1) {
                     func_0201e698(a, 0xac18, 0x40, z, 0, 0, 0);
                 } else if (func_0201e554(a, 0xac1c + sel2, 0x40, z, 0, 0) == 0) {

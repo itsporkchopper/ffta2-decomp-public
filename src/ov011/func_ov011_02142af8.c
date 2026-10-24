@@ -7,14 +7,15 @@ typedef struct {
     u8 b6f;
 } Self;
 
-extern s32 func_02090250(void);
+extern s32 func_02090250(u32, u32);
 extern void func_0204068c(void *, s32, s32, s32);
 
+#pragma opt_propagation off
 void func_ov011_02142af8(Self *self) {
     u32 a = self->b6e;
     u32 b = self->b6f;
     s16 x = a * 32 + 16;
     s16 y = b * 32 + 16;
-    s16 z = (s16)(func_02090250() << 4);
+    s16 z = (s16)(func_02090250(a, b) << 4);
     func_0204068c(self->b4, x, z, y);
 }

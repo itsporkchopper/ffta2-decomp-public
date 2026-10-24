@@ -18,7 +18,7 @@ typedef struct {
 } Req;
 
 extern void func_02009594(void *, u32, u32);
-extern u32 func_020fa2ac(u32);
+extern u32 func_020fa2ac(u32, u32 *);
 extern void func_020850f8(u16, void *, void *);
 extern void func_02056fb4(void *);
 
@@ -28,13 +28,13 @@ void func_ov005_02134618(int a, u32 b, int c)
 
     func_02009594(&r, 0, 0x28);
     r.f18 = 1;
-    r.x = b << 3;
     r.f10 = 0;
+    r.x = b << 3;
     r.y = c << 3;
     r.z = 0;
     r.b6 = 0;
     if (a == 1) {
-        r.f8 = func_020fa2ac(a);
+        r.f8 = func_020fa2ac(a, 0);
     } else {
         func_020850f8(a, &r.f8, &r.f14);
         r.h1c = a;

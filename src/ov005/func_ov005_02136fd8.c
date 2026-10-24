@@ -12,7 +12,6 @@ extern void *func_020b1888(void *, s32);
 extern void func_020b020c(void *, u16, s32);
 extern H *func_020e89a0(void);
 extern void func_020afc78(void *, s32, s32);
-extern s32 _s32_div_f(s32);
 extern void func_020afb64(void *, s32);
 
 s32 func_ov005_02136fd8(void *unused, void *w, void *unused2, u32 idx)
@@ -51,7 +50,7 @@ s32 func_ov005_02136fd8(void *unused, void *w, void *unused2, u32 idx)
     if (n >= lim) {
         n = 1;
     } else {
-        v = _s32_div_f(v * n);
+        v = v * n / lim;
         n = 0;
     }
     r->s10 = v;

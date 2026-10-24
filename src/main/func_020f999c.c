@@ -32,5 +32,5 @@ void func_020f999c(Vec s, Vec r, Vec t)
     func_020021a8(&mx, data_02131bec, data_02131bec);
     func_020021a8(&my, data_02131bec, data_02131bec);
     func_020021a8(&mz, data_02131bec, data_02131bec);
-    func_02002018(data_02131bec, data_02131bec, t.x, t.y, t.z);
+    { u8 *p = data_02131bec; func_02002018(p, p, t.x, t.y, t.z); }
 }

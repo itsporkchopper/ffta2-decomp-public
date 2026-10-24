@@ -1,4 +1,3 @@
-#pragma opt_lifetimes off
 #include "types.h"
 typedef struct { u32 b0 : 1; u32 b1 : 1; u32 rest : 30; } Fu;
 typedef struct { s32 b0 : 1; s32 rest : 31; } Fs;
@@ -89,10 +88,10 @@ s32 func_020fe260(O *o, M *m)
         h = o->h82;
         n++;
         if (h != 0) {
-            n = n + 1;
             s[1].a = 0xd;
             s[1].b = 0xff;
             s[1].c = h;
+            n++;
         }
         o->fb0 = func_020e501c(s, n, o);
         break;
@@ -150,7 +149,7 @@ s32 func_020fe260(O *o, M *m)
         if (k == 0) goto d2;
         a++;
     c2:
-        b = o->b86;
+        b = ((volatile O *)o)->b86;
         if (a < b) goto b2;
     d2:
         if (a < b) break;

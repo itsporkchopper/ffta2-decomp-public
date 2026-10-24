@@ -68,9 +68,9 @@ c1:
         i = 0;
         half = rem >> 1;
         start = (u32)(buf + start * 0x20);
-        odd = n & 1;
         goto c2;
 b2:
+        odd = n & 1;
         {
             w = ((u32 *)start)[i];
             if (odd == 0) {

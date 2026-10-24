@@ -15,13 +15,11 @@ u32 func_020f4f40(u32 id, s32 flag)
     u32 v;
     u32 t;
     D *d;
-    s16 m;
     float x;
     c = func_020cb288(id);
     if (c == 0) return 0;
     t = c->b0;
-    m = t == 4 ? 10 : 100;
-    v = c->b13 * m;
+    if (t == 4) v = c->b13 * 10; else v = c->b13 * 100;
     if (v > 9999) v = 9999;
     if (t == 4) return v;
     if (v == 0) return 0;
