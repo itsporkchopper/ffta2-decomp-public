@@ -63,9 +63,41 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
         }
         format_ptr = func_02011e50(curr_format, &arg, &format);
 
-        switch (format.conv) {
-        case 'd':
-        case 'i':
+        if ((s32)format.conv > 'a') goto above_a;
+        if ((s32)format.conv >= 'a') goto c_97;
+        if ((s32)format.conv > 'G') goto above_G;
+        switch ((s32)format.conv) {
+        case 'A': goto c_65;
+        case 'B': case 'C': case 'D': goto conversion_error;
+        case 'E': case 'F': case 'G': goto c_101;
+        default: goto below_A;
+        }
+    below_A:
+        switch ((s32)format.conv) { case '%': goto c_37; default: goto conversion_error; }
+    above_G:
+        switch ((s32)format.conv) { case 'X': goto c_111; default: goto conversion_error; }
+    above_a:
+        if ((s32)format.conv > 'u') goto above_u;
+        switch ((s32)format.conv) {
+        case 'd': goto c_100;
+        case 'e': case 'f': case 'g': goto c_101;
+        case 'h': case 'j': case 'k': case 'l': case 'm': case 'p': case 'q': case 'r': case 't': goto conversion_error;
+        case 'i': goto c_100;
+        case 'n': goto c_110;
+        case 'o': goto c_111;
+        case 's': goto c_115;
+        case 'u': goto c_111;
+        default: goto below_d;
+        }
+    below_d:
+        switch ((s32)format.conv) { case 'c': goto c_99; default: goto conversion_error; }
+    above_u:
+        if ((s32)format.conv > 'x') goto above_x;
+        switch ((s32)format.conv) { case 'x': goto c_111; default: goto conversion_error; }
+    above_x:
+        switch ((s32)format.conv) { case 0xff: goto conversion_error; default: goto conversion_error; }
+        c_100:
+        c_105:
             if (format.len == 3) {
                 long_num = *(long *)((arg += 4) - 4);
             } else if (format.len == 4) {
@@ -100,11 +132,11 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
             }
         ok_0:
             num_chars = buff + 511 - buff_ptr;
-            break;
-        case 'o':
-        case 'u':
-        case 'x':
-        case 'X':
+            goto conversion_done;
+        c_111:
+        c_117:
+        c_120:
+        c_88:
             if (format.len == 3) {
                 long_num = *(long *)((arg += 4) - 4);
             } else if (format.len == 4) {
@@ -139,13 +171,13 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
             }
         ok_1:
             num_chars = buff + 511 - buff_ptr;
-            break;
-        case 'e':
-        case 'E':
-        case 'f':
-        case 'F':
-        case 'g':
-        case 'G': {
+            goto conversion_done;
+        c_101:
+        c_69:
+        c_102:
+        c_70:
+        c_103:
+        c_71: {
             long double ldn;
             if (format.len == 9) {
                 ldn = *(long double *)((arg += 8) - 8);
@@ -157,10 +189,10 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
                 goto conversion_error;
             }
             num_chars = buff + 511 - buff_ptr;
-            break;
+            goto conversion_done;
         }
-        case 'a':
-        case 'A': {
+        c_97:
+        c_65: {
             long double ldn;
             if (format.len == 9) {
                 ldn = *(long double *)((arg += 8) - 8);
@@ -172,9 +204,9 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
                 goto conversion_error;
             }
             num_chars = buff + 511 - buff_ptr;
-            break;
+            goto conversion_done;
         }
-        case 's':
+        c_115:
             if (format.len == 5) {
                 const void *ws = (const void *)VA32(arg);
                 if (ws == 0) {
@@ -207,8 +239,8 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
             } else {
                 num_chars = func_02013fbc(buff_ptr);
             }
-            break;
-        case 'n': {
+            goto conversion_done;
+        c_110: {
             void *np = (void *)VA32(arg);
             switch (format.len) {
             case 0:
@@ -235,19 +267,17 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
             }
             continue;
         }
-        case 'c':
+        c_99:
             buff_ptr = buff;
             buff[0] = VA32(arg);
             num_chars = 1;
-            break;
-        case '%':
+            goto conversion_done;
+        c_37:
             buff[0] = '%';
             buff_ptr = buff;
             num_chars = 1;
-            break;
-        case 'h':
-        case 0xff:
-        default:
+            goto conversion_done;
+        c_104:
         conversion_error:
             n = func_02013fbc(curr_format);
             if (n != 0) {
@@ -256,8 +286,7 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
                 }
             }
             return chars_written + n;
-
-        }
+    conversion_done:
 
         n = num_chars;
         if (format.just != 0) {

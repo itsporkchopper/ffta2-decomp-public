@@ -16,7 +16,7 @@ Q *func_01ffa5b4(Q *q, R *rects, s32 n, Q *o)
     s16 rx0;
     s32 an;
     s32 bn;
-    s32 a2n;
+    enum { a2n_MIN = (-2147483647 - 1), a2n_MAX = 2147483647 } a2n;
     s16 ry0;
     Q p1;
     s16 rx1;
@@ -169,13 +169,15 @@ b2:
     p2.a3 = q->a3;
     p2.b3 = q->b3;
     p2.x0 = rx0;
-    p2.y3 = q->y3;
     p2.y0 = q->y0;
     p2.x1 = rx0;
     p2.y1 = q->y1;
     p2.x2 = q->x2;
     p2.y2 = q->y2;
-    p2.x3 = q->x3;
+    a2n = q->x3;
+    p2.x3 = a2n;
+    a2n = q->y3;
+    p2.y3 = a2n;
     o = func_01ffa5b4(&p1, rects, n, o);
     return func_01ffa5b4(&p2, rects, n, o);
     }
@@ -214,10 +216,12 @@ b2:
     p2.y0 = q->y0;
     p2.x1 = rx1;
     p2.y1 = q->y1;
-    p2.x3 = q->x3;
     p2.x2 = q->x2;
     p2.y2 = q->y2;
-    p2.y3 = q->y3;
+    a2n = q->x3;
+    p2.x3 = a2n;
+    a2n = q->y3;
+    p2.y3 = a2n;
     o = func_01ffa5b4(&p1, rects, n, o);
     return func_01ffa5b4(&p2, rects, n, o);
     }

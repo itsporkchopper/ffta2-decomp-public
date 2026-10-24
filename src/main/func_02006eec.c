@@ -38,7 +38,7 @@ extern u8 data_027e0000[];
 extern char abs_00001000[];
 extern char abs_00000400[];
 
-extern void func_02007584(u32);
+extern u32 func_02007584(u32);
 extern void func_020075ac(void);
 extern void func_02007034(void *, void *, u32, void *, u32, u32);
 

@@ -15,9 +15,11 @@ typedef struct O {
     u8 b1f4;
 } O;
 
+struct A;
+
 typedef struct N {
     u32 w0;
-    u32 w4;
+    struct A *w4;
     O *o;
     u32 pad[2];
     u16 h14;
@@ -36,7 +38,7 @@ typedef struct {
 } G;
 
 extern G data_02128068;
-extern void func_020275a0(u32);
+extern void func_020275a0(struct A *);
 
 u32 func_02025338(O *o)
 {

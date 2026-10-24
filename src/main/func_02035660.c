@@ -11,7 +11,7 @@ typedef struct {
 } S;
 typedef struct {
     u8 p0[0x10]; u16 h10, h12, h14, h16, h18, h1a, h1c, h1e;
-    Vt *f20; u8 p1[0x170 - 0x24]; u16 *f170; u8 p2[0x188 - 0x174]; u32 f188;
+    Vt *f20; u8 p1[0x170 - 0x24]; u16 *f170; u8 p2[0x188 - 0x174]; u8 *f188;
     s32 a : 1; s32 b : 1; s32 c : 1; s32 d : 1;
 } O;
 typedef struct {
@@ -54,7 +54,7 @@ extern G data_02128b8c;
 extern u8 *func_021146c8(u32);
 extern s32 func_02035388(O *, I *);
 extern s32 func_020351ec(O *, I *);
-extern u32 func_ov000_01ffcf68(void);
+extern u8 func_ov000_01ffcf68(void);
 extern void func_020363b0(void *, void *, void *, s32);
 extern void func_02036564(void *, void *, s32);
 extern void func_02036590(void *, void *, void *, s32);
@@ -81,7 +81,7 @@ s32 func_02035660(O *o, I *in, P *p3) {
     s32 *p30;
     s32 *p2c;
     s32 i;
-    u32 s24;
+    u8 s24;
     s32 t;
     s32 sum;
     u8 *buf;
@@ -122,6 +122,7 @@ body:
     w.s.f18 = e->c10 - 3;
     { E *pe = (E *)((u8 *)p3 + 0x204); if (pe[i].t == 0) w.s.f1c = 3; else if (pe[i].t == 1) w.s.f1c = 2; else if (pe[i].t == 4) w.s.f1c = 1; else if (pe[i].t == 5) w.s.f1c = 0; }
     w.s.f20 = 0;
+    w.s.f24 = 0;
     w.s.f28 = e->a;
     w.s.f2c = e->c8;
     w.s.f30 = e->b;
@@ -204,7 +205,7 @@ body:
         }
     } else if (t == 1) {
         if (data_02128b8c.f0 != 0) {
-            sum = o->f188;
+            sum = (s32)o->f188;
             r6 = k;
             r5 = k;
             goto cc1;
@@ -215,7 +216,7 @@ body:
         bc2: sum++; r5 += 4; r6 += 8; k++;
         cc2: if (k < ((volatile O *)o)->h12) goto bc2;
         } else {
-            sum = o->f188;
+            sum = (s32)o->f188;
             r6 = k;
             r5 = k;
             goto cd1;

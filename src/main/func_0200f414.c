@@ -10,7 +10,7 @@ extern void func_02007034(u32 *, void *, u32, u8 *, u32, u32);
 extern void func_0200738c(u32 *);
 extern void func_0200ac2c(u32, void *);
 extern void func_0201048c(void);
-extern void func_02010458(void);
+extern void func_02010458(u32, u32, u32);
 extern void func_0200f54c(u32);
 static inline BOOL isNormal(void) {
     return *(vu16 *)0x027ffc40 == 2;

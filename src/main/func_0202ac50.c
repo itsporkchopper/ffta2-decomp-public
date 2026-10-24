@@ -15,13 +15,13 @@ extern SP data_02115774;
 extern SP data_02116774;
 extern s16 data_02117674[];
 extern s16 data_02114774[];
-extern void func_ov000_01fff130(V *out, A *a, s32 b);
+extern V func_ov000_01fff130(A *a, s32 b);
 extern s32 func_0208f200(void);
 extern void func_0208a5f0(s16 *a, s16 *b, s16 *c, u8 d, u8 e);
-extern void func_02092234(s16 *a, s16 *b, s16 *c, u8 d, u8 e);
-extern void func_02091fe4(s16 *a, s16 *b, s16 *c, s32 d, s32 e, s32 f);
+extern s32 func_02092234(s16 *a, s16 *b, s16 *c, s32 d, u8 e);
+extern void func_02091fe4(s16 *a, s16 *b, s16 *c, s16 d, s16 e, s16 f);
 extern s32 func_020f97d8(void);
-extern void func_0208fac0(s16 *a, s16 *b);
+extern s32 func_0208fac0(s16 *a, s16 *b);
 extern Mt *func_020f9acc(void);
 extern s32 func_02029d7c(s32 a);
 extern s32 func_02029dd8(s32 a);
@@ -33,7 +33,7 @@ extern u8 *func_0205d828(u8 *a, s32 b);
 extern s32 func_0206deac(s32 a);
 extern void func_0206deec(s32 a, s16 *v);
 extern void func_0206df28(s32 a, s16 *v);
-extern s8 func_020b6140(s32 a, s32 b);
+extern s32 func_020b6140(s32 a, s32 b);
 extern void func_0205d9b0(u8 *h, u8 *a, u8 *b);
 extern void func_02029d1c(s32 i, s8 *a, s8 *b);
 extern void func_02026268(s32 a, u8 *b, u8 *c);
@@ -53,7 +53,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
     Mt mc, m8, m4;
     s16 vv[4];
     s32 r7;
-    func_ov000_01fff130(&loc, a, self->f0f0);
+    loc = func_ov000_01fff130(a, self->f0f0);
     switch (a->type) {
     default:
         if (func_0208f200()) {

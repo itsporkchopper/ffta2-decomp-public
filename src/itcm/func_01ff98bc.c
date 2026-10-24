@@ -14,7 +14,7 @@ Q *func_01ff98bc(Q *q, R *rects, s32 n, Q *o)
 {
     s32 den;
     u32 wn;
-    s32 t;
+    enum { T_MIN=(-2147483647 - 1), T_MAX=2147483647 } t;
     s16 rx0;
     s16 ry0;
     s16 rx1;
@@ -93,13 +93,13 @@ b2:
     p2.w3 = q->w3;
     p2.w7 = wn;
     p2.x0 = q->x0;
-    p2.y3 = ry0;
     p2.y0 = ry0;
     p2.x1 = q->x1;
     p2.y1 = q->y1;
     p2.x2 = q->x2;
     p2.y2 = q->y2;
     p2.x3 = q->x3;
+    p2.y3 = ry0;
     o = func_01ff98bc(&p1, rects, n, o);
     return func_01ff98bc(&p2, rects, n, o);
     }
@@ -142,12 +142,12 @@ b2:
     p2.w3 = q->w3;
     p2.w7 = wn;
     p2.x0 = q->x0;
-    p2.x3 = q->x3;
     p2.y0 = ry1;
     p2.x1 = q->x1;
     p2.y1 = q->y1;
     p2.x2 = q->x2;
     p2.y2 = q->y2;
+    p2.x3 = q->x3;
     p2.y3 = ry1;
     o = func_01ff98bc(&p1, rects, n, o);
     return func_01ff98bc(&p2, rects, n, o);
@@ -192,12 +192,12 @@ b2:
     p2.w7 = q->w7;
     p2.x0 = rx0;
     p2.y0 = q->y0;
-    p2.y3 = q->y3;
     p2.x1 = rx0;
     p2.y1 = q->y1;
     p2.x2 = q->x2;
     p2.y2 = q->y2;
     p2.x3 = q->x3;
+    p2.y3 = q->y3;
     o = func_01ff98bc(&p1, rects, n, o);
     return func_01ff98bc(&p2, rects, n, o);
     }

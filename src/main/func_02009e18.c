@@ -8,7 +8,7 @@ extern u8 data_02120848[];
 extern u8 data_0211ede0[];
 extern u8 *data_021208c0;
 extern void func_0200a418(void);
-extern void func_0200a640(void);
+extern void func_0200a640(void *);
 extern u32 *func_02009ffc(u32);
 extern void func_0200a084(u32 *);
 extern void func_0200a0bc(u32);
@@ -35,7 +35,7 @@ cond:
     data_0211ed80.f20 = 1;
     data_0211ed80.f4 = 0;
     data_021208c0 = data_0211ede0;
-    func_0200a640();
+    func_0200a640(data_0211ede0);
     p = func_02009ffc(1);
     if (p == 0) return;
     p[1] = 0x1d;

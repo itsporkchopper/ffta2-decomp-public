@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_strength_reduction off
 
 extern u8 data_02128050[][3];
 extern u8 data_02128051[][3];

@@ -44,17 +44,17 @@ extern struct {
     u32 w14;
     u8 b18;
     u8 b19;
-} data_02128014;
+} data_02128014[];
 extern struct {
     u8 pad[0x80];
     u32 w80;
 } data_0211bedc;
 extern void func_0209083c(void);
 extern u32 func_02021668(u32, void *, u32, u32);
-extern void func_020217f8(u32, u32, u32);
-extern s32 func_02027de8(u32);
+extern void func_020217f8(u32, u8, u8);
+extern u32 func_02027de8(u32);
 extern void func_02009594(void *, u32, u32);
-extern void func_0202443c(Req *);
+extern u32 func_0202443c(Req *);
 
 u32 func_02025cbc(M *m)
 {
@@ -95,15 +95,15 @@ c0:
         if (i < 4) goto b0;
         return 0;
     }
-    if (data_02128014.w14 == 0) {
+    if (data_02128014[0].w14 == 0) {
         return 0;
     }
     if (data_0211bedc.w80 != 0) {
-        if (func_02027de8(data_02128014.w14) != 2) {
+        if (func_02027de8(data_02128014[0].w14) != 2) {
             return 0;
         }
     }
-    data_02128014.b18 = m->b2;
+    data_02128014[0].b18 = m->b2;
     if (m->b0 == 1) {
         i = 0;
         goto c2;
@@ -114,7 +114,7 @@ c2:
         if (i < m->b5) goto b2;
         switch (data_0211bedc.w80) {
         case 0:
-            data_02128014.w14 = func_02021668(m->b1, buf, m->b5, data_02128014.w14);
+            data_02128014[0].w14 = func_02021668(m->b1, buf, m->b5, data_02128014[0].w14);
             return 1;
         case 1:
         case 3:
@@ -122,15 +122,15 @@ c2:
             q2.b0 = m->b1;
             q2.w4 = (u32)buf;
             q2.w8 = m->b5;
-            q2.h = data_02128014.w14;
+            q2.h = data_02128014[0].w14;
             func_0202443c(&q2);
             return 1;
         }
     } else if (m->b0 == 2) {
         switch (data_0211bedc.w80) {
         case 0:
-            data_02128014.w14 = func_02021668(m->b1, 0, 0, data_02128014.w14);
-            func_020217f8(data_02128014.w14, m->b5, m->data[0]);
+            data_02128014[0].w14 = func_02021668(m->b1, 0, 0, data_02128014[0].w14);
+            func_020217f8(data_02128014[0].w14, m->b5, m->data[0]);
             return 1;
         case 1:
         case 3:
@@ -138,7 +138,7 @@ c2:
             q1.b0 = m->b1;
             q1.b20 = m->b5;
             q1.b21 = m->data[0];
-            q1.h = data_02128014.w14;
+            q1.h = data_02128014[0].w14;
             func_0202443c(&q1);
             return 1;
         }
