@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_common_subs off
 
 typedef struct { u8 pad[3]; u8 a; u8 b; u8 c; } E;
 
@@ -11,6 +12,7 @@ s32 func_020b7e14(s32 a, s32 b, s32 c, s32 d, s32 *out)
     u8 *p;
     E *e;
     u8 v;
+    u8 eb;
     s32 i;
     s32 found;
 
@@ -35,11 +37,12 @@ body:
     e = func_020cb494(i);
     v = e->a;
     if (a == func_020b59a8(0, v, 0x5a)) {
-        if (e->b == 0 && e->c == 0) {
+        eb = e->b;
+        if (eb == 0 && e->c == 0) {
             goto hit;
         }
         if (b != 0) {
-            if (b == 0xff || b == e->b || b == e->c) {
+            if (b == 0xff || b == eb || b == e->c) {
 hit:
                 if (p[0] == v) found = 1;
                 if (p[1] == v) found = 1;

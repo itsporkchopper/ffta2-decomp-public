@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 
 typedef struct Nd {
     struct Nd *next;
@@ -95,15 +96,15 @@ static inline s32 fxm(s32 a, s32 b)
     return (s32)(((s64)a * b + 0x800) >> 12);
 }
 
-#pragma opt_propagation off
-#pragma opt_common_subs off
+
 void func_0207af50(u8 *a, u8 *b, s32 c, s32 d, s32 e, F *f)
 {
     Nd *n;
+    s32 v34;
     Nd *prev;
     s32 flag;
-    s32 v34;
-    s32 x, y;
+    s32 x;
+    s32 y;
     struct {
         u8 p74[2];
         u8 p76[2];
@@ -112,9 +113,7 @@ void func_0207af50(u8 *a, u8 *b, s32 c, s32 d, s32 e, F *f)
         u32 o7c;
         R r;
     } L;
-    s32 A = 0x1d5;
-    s32 B = 0x31f;
-    s32 C = -999;
+
     n = f->head;
     prev = 0;
     goto cond;
@@ -130,16 +129,16 @@ body:
     if (func_02063d78(n->f14, n->f10, c, d, (s8)x, (s8)y, n->h1a, &L.o7c) == 0) goto next;
     func_02009594(&L.r, 0, 0x1c);
     if (e == 0) func_02063674(n->f10, n->h18);
-    switch (n->h18 - (B + 0x17)) {
-    case 9:
+    switch (n->h18) {
+    case 0x33f:
         v34 = 0x1800;
-    case 6:
-    case 7:
-    case 19:
+    case 0x33c:
+    case 0x33d:
+    case 0x349:
         L.r.w10 = 0;
         L.q7a[0] = x;
         L.q7a[1] = y;
-        L.r.w0c = B;
+        L.r.w0c = 0x31f;
         L.q78[0] = c;
         L.q78[1] = d;
         func_02063ce0(n->f10, n->f14, L.q7a, L.q78, L.p76, L.p74);
@@ -154,13 +153,13 @@ body:
         func_0207a444(a, b, &L.r, n->f10, x, y, n->h18, e, (s32)f, 1, 0, n->h18 != 0x33c, v34, 0);
         flag = 1;
         break;
-    case 10: {
+    case 0x340: {
         s32 t;
         L.r.w0c = n->h1a;
-        L.r.raw = (L.r.raw & ~1) | 1;
         L.r.w10 = n->h1c;
         L.r.b0 = c;
         L.r.b1 = d;
+        ((RB *)&L.r.raw)->f0 = 1;
         if (e == 0) {
             if (n->f14 != 0) func_020670a8(n->f14);
             func_0206706c(n->f10);
@@ -170,22 +169,24 @@ body:
         flag = 1;
         break;
     }
-    case 11:
-    case 13:
-    case 21: {
-        s32 h;
+    case 0x341:
+    case 0x343:
+    case 0x34b:
         L.r.raw |= 0x8000;
-        h = n->h18;
-        if (h == A + 0x16c) {
+        switch (n->h18) {
+        case 0x341:
             L.r.w0c = 0x3d;
             L.r.w10 = (u16)func_020b82c8(0x3d, 3);
             *(u32 *)(func_020b4e18(n->f10, 1) + 0x14) |= 0x2000;
-        } else if (h == B + 0x24) {
-            L.r.w0c = A;
-            L.r.w10 = (u16)func_020b82c8(A, 0x8f);
-        } else if (h == 0x520 - A) {
+            break;
+        case 0x343:
+            L.r.w0c = 0x1d5;
+            L.r.w10 = (u16)func_020b82c8(0x1d5, 0x8f);
+            break;
+        case 0x34b:
             L.r.w0c = 0x154;
             L.r.w10 = (u16)func_020b82c8(0x154, 0x2b);
+            break;
         }
         L.r.b0 = x;
         L.r.b1 = y;
@@ -193,23 +194,25 @@ body:
         func_0207a444(a, b, &L.r, n->f10, x, y, n->h18, e, (s32)f, 1, 1, 1, 0x1000, 0);
         flag = 1;
         break;
-    }
-    case 0:
-    case 1:
-    case 2:
-    case 18: {
-        s32 h;
+    case 0x336:
+    case 0x337:
+    case 0x338:
+    case 0x348:
         L.r.raw |= 0x100;
         L.r.w10 = n->h1c;
-        h = n->h18;
-        if (h <= 0x338) {
-            if (h >= B + 0x17) {
-                if (h == B + 0x17) L.r.w0c = 0xda;
-                else if (h == B + 0x18) L.r.w0c = 0xc7;
-                else if (h == 0x338) L.r.w0c = A + 0x58;
-            }
-        } else {
-            if (h == 0x348) L.r.w0c = A - 0x40;
+        switch (n->h18) {
+        case 0x336:
+            L.r.w0c = 0xda;
+            break;
+        case 0x337:
+            L.r.w0c = 0xc7;
+            break;
+        case 0x338:
+            L.r.w0c = 0x22d;
+            break;
+        case 0x348:
+            L.r.w0c = 0x195;
+            break;
         }
         L.r.b0 = x;
         L.r.b1 = y;
@@ -218,11 +221,10 @@ body:
         func_0207a444(a, b, &L.r, n->f10, x, y, n->h18, e, (s32)f, 1, 1, 1, 0x1000, 0);
         flag = 1;
         break;
-    }
-    case 14:
-    case 16:
-    case 20:
-    case 22: {
+    case 0x344:
+    case 0x346:
+    case 0x34a:
+    case 0x34c: {
         Tk *t;
         Ek *k;
         L.r.raw |= 0x100;
@@ -236,10 +238,10 @@ body:
         k->nib = 1;
         k->h64 = 1;
         k->s6e = n->s1e;
-        k->lo8 = k->lo8 + 1;
+        k->lo8++;
         ((u8 *)t)[0x34] = func_020b5424(n->f10, 0x30);
-        switch (n->h18 - 0x344) {
-        case 0: {
+        switch (n->h18) {
+        case 0x344:
             if (e == 0) {
                 Pl *p = (Pl *)n->f10;
                 s32 v = p->h38 + n->s1e;
@@ -249,9 +251,8 @@ body:
             ((u8 *)k)[0x6d] = 2;
             ((u8 *)k)[0x6c] = 2;
             break;
-        }
-        case 2: {
-            k->s6e = fxm(n->s1e << 12, A - 0x3b);
+        case 0x346:
+            k->s6e = fxm(n->s1e << 12, 0x19a) >> 12;
             if (k->s6e <= 0) k->s6e = 1;
             if (e == 0) {
                 Pl *p = (Pl *)n->f10;
@@ -262,13 +263,12 @@ body:
             ((u8 *)k)[0x6d] = 2;
             ((u8 *)k)[0x6c] = 1;
             break;
-        }
-        case 8: {
+        case 0x34c: {
             s32 v;
-            k->s6e = fxm(n->s1e << 12, B + 0x14);
+            k->s6e = fxm(n->s1e << 12, 0x333) >> 12;
             v = k->s6e;
-            if (v < C) v = C;
-            else if (v > -C) v = B + 0xc8;
+            if (v < -999) v = -999;
+            else if (v > 999) v = 999;
             k->s6e = v;
             if (k->s6e <= 0) k->s6e = 1;
             if (e == 0) {
@@ -281,7 +281,7 @@ body:
             ((u8 *)k)[0x6c] = 2;
             break;
         }
-        case 6: {
+        case 0x34a: {
             s32 v;
             Z *z;
             t->h2c &= ~4;
@@ -289,8 +289,8 @@ body:
             ((u8 *)k)[0x6c] = 0;
             k->s6e = func_02011d18(n->s1e * 10);
             v = k->s6e;
-            if (v < C) v = C;
-            else if (v > -C) v = B + 0xc8;
+            if (v < -999) v = -999;
+            else if (v > 999) v = 999;
             k->s6e = v;
             z = func_020427b8(0x20);
             func_02009594(z, 0, 0x20);
@@ -304,8 +304,6 @@ body:
         flag = 1;
         break;
     }
-    default:
-        break;
     }
     if (flag != 0) {
         if (func_020ec1ac(b + 0x94 + 0xc400, n->f10) != 0) {

@@ -27,25 +27,28 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
     s32 vv[4][3];
     s16 pts[12];
     u16 col[4];
-    s32 w;
+    s32 f2;
     s32 h;
-    s32 ty;
-    s32 k2;
-    s32 sc;
-    s32 sx;
     s32 ang;
-    s32 z;
-    s32 cnt;
-    s32 tx;
-    u8 *r2;
     s32 sy;
+    s32 ty;
+    s32 z;
+    u8 *r2;
+    s32 k2;
     s32 off;
-    s32 t;
-    s32 xo;
+    s32 z0;
+    s32 sc;
+    s32 tx;
+    s32 f4;
+    s32 cnt;
     s32 i;
     Ent *en;
+    s32 w;
+    s32 sx;
+    s32 xo;
     s32 yo;
-    s32 z0;
+    s32 q;
+    s32 t;
     if (x->f36 & 4) return p2;
     if (x->f4 == 0 || x->f8 == 0) return p2;
     if (x->f0 == 0) return p2;
@@ -59,7 +62,7 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
     if (sc < 0) sc = 0;
     if (sc == 0) return p2;
     if (flags & 0x2000000) {
-        s32 c = (s16)(f44 & 0x1f);
+        s32 c = (s16)(*(volatile u16 *)&f44 & 0x1f);
         s32 c1 = c, c2 = c;
         if (c < 0) c = 0;
         if (c1 < 0) c1 = 0;
@@ -69,15 +72,20 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
         col[1] = col[3];
         col[0] = col[3];
     } else {
-        col[3] = f44;
-        col[2] = f44;
-        col[1] = f44;
-        col[0] = f44;
+        {
+            u16 cc = *(volatile u16 *)&f44;
+            col[3] = cc;
+            col[2] = cc;
+            col[1] = cc;
+            col[0] = cc;
+        }
     }
     sx = ((s16 *)x->f8)[5];
     sy = ((s16 *)x->f8)[6];
-    if (flags & 2) { s32 m1 = -1; sx = sx * m1; }
-    if (flags & 4) { s32 m1 = -1; sy = sy * m1; }
+    f2 = flags & 2;
+    if (f2) { s32 m1 = -1; sx = sx * m1; }
+    f4 = flags & 4;
+    if (f4) { s32 m1 = -1; sy = sy * m1; }
     if (flags & 0x200000) { s32 m1 = -1; sx = sx * m1; }
     if (flags & 0x400000) { s32 m1 = -1; sy = sy * m1; }
     if (flags & 0x800000) {
@@ -93,11 +101,11 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
     tx = tx0;
     ty = ty0;
     ang = rot;
-    if (flags & 2) {
+    if (f2) {
         tx = tx * (z0 - 1);
         ang = (u16)(0x10000 - ang);
     }
-    if (flags & 4) {
+    if (f4) {
         s32 m2 = -1;
         ty = ty * m2;
         ang = (u16)(0x10000 - ang);
@@ -127,27 +135,25 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
         d.f88 = 1;
         break;
     }
-    d.f90 = d.f70;
-    off = 0;
-    {
-        s32 q = 0;
-        d.f64 = q;
-        if (flags & 0x40000) q = 1;
-        d.f6c = q;
-    }
-    d.b68 = sc;
-    d.f74 = 1;
-    d.f80 = 3;
-    d.f84 = off;
-    d.f94 = p1;
+    q = 0;
     k2 = 0;
+    d.f64 = q;
+    vv[2][2] = k2;
+    vv[0][2] = k2;
+    if (flags & 0x40000) q = 1;
+    d.f6c = q;
+    d.b68 = sc;
+    d.f90 = d.f70;
+    d.f74 = 1;
+    d.f94 = p1;
+    d.f80 = 3;
+    off = 0;
+    d.f84 = off;
     cnt = x->f4->n;
     if (flags & 0x40) cnt = 1;
-    z = (s16)(v->z + ((s16 *)x->f8)[2]);
     vv[3][2] = k2;
-    vv[2][2] = k2;
+    z = (s16)(v->z + ((s16 *)x->f8)[2]);
     vv[1][2] = k2;
-    vv[0][2] = k2;
     if (cnt > 0) do {
         en = (Ent *)((u8 *)x->f4 + 4 + k2 * 8);
         d.f8c = (s32)(x->f10 + off);

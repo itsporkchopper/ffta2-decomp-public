@@ -181,6 +181,8 @@ Still open:
 - Loop-init order where the recipes above do not help.
 - A jump-table entry targeting a `b end` that mwcc threads straight to the
   end (func_ov012_02135218).
+- func_0206e8f8 matches only with mwcc 2.0/sp1p6 or later (sp1p5 leaves
+  one register swap); the build has no per-file compiler override.
 - Large spill-heavy functions (0x800+ bytes) whose stack slot choice and
   callee-saved assignment differ throughout.
 

@@ -150,6 +150,7 @@ extern s32 func_0207680c(u32, u8 *, void *, s32);
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
 static inline s32 flg(u32 h, u32 m)
 {
     return (func_020b4e18(h, 8) & m) != 0;

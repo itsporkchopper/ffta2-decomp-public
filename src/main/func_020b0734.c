@@ -67,17 +67,24 @@ typedef struct {
 extern X *func_020a38e8(A *a, u32 b);
 extern u32 func_020b060c(O *o);
 extern u32 func_020b05dc(O *o);
-extern u32 func_020a4e88(u32 a);
-extern u16 func_020b0654(u32 a, u32 b, u32 c);
+extern u16 func_020a4e88(s32 a);
+extern u16 func_020b0654(u16 a, u8 b, u16 c);
+
+static inline void Tr(s32 x, s32 y, s32 z)
+{
+    *(vu32 *)0x04000470 = x;
+    *(vu32 *)0x04000470 = y;
+    *(vu32 *)0x04000470 = z;
+}
 
 void func_020b0734(O *o, B *b, W *w)
 {
-    A *a = o->a;
-    u32 b3f = b->b3f;
+    u8 b3f = b->b3f;
     D *d = o->d;
-    u32 c1, c2, c3, c4;
-    u32 col;
-    u32 h9;
+    A *a = o->a;
+    u16 c1, c2, c3;
+    u16 col;
+    u16 h9;
 
     w->h16 = o->h12;
     w->h20 = o->h10;
@@ -121,7 +128,18 @@ void func_020b0734(O *o, B *b, W *w)
             w->f1c = t0 - 0x800;
             w->f28 = t1 - 0x800;
         }
-        *(vu32 *)0x040004a8 = (a->b6 << 26) | (func_020b060c(o) >> 3) | (a->b10 << 20) | (a->b11 << 23) | ((o->f28 == 0) << 29);
+        {
+            u32 tex = func_020b060c(o);
+            u32 fl;
+            switch (o->f28) {
+            default:
+                fl = 0;
+                break;
+            case 0:
+                fl = 1;
+            }
+            *(vu32 *)0x040004a8 = (tex >> 3) | (a->b6 << 26) | (a->b10 << 20) | (a->b11 << 23) | (fl << 29);
+        }
         {
             u32 t = a->b6;
             *(vu32 *)0x040004ac = func_020b05dc(o) >> (4 - (t == 2));
@@ -137,39 +155,30 @@ void func_020b0734(O *o, B *b, W *w)
         w->f28 = 0;
         *(vu32 *)0x040004a8 = 0x20000000;
     }
-    *(vu32 *)0x040004a4 = (o->b1b << 24) | 0xc0 | (b->b3e << 16);
+    *(vu32 *)0x040004a4 = (b->b3e << 16) | ((o->b1b << 24) | 0xc0);
     *(vu32 *)0x04000440 = 1;
     *(vu32 *)0x04000444 = 0;
-    {
-        s32 t = b->f34;
-        s32 u = b->s32;
-        *(vu32 *)0x04000470 = (s16)o->h0c;
-        *(vu32 *)0x04000470 = u + (s16)o->h0e;
-        *(vu32 *)0x04000470 = -t;
-    }
+    Tr((s16)o->h0c, b->s32 + (s16)o->h0e, -b->f34);
     *(vu32 *)0x0400046c = 0x1000;
     *(vu32 *)0x0400046c = 0x1000;
     *(vu32 *)0x0400046c = 0x1000;
     h9 = o->h1e;
     c1 = func_020b0654(func_020a4e88(((u8 *)o)[0x18]), b3f, h9);
     switch (((u8 *)o)[0x20]) {
-    case 1:
-        c2 = func_020b0654(func_020a4e88(((u8 *)o)[0x19]), b3f, h9);
+    case 0:
+    default:
+        col = c1;
+        c2 = c1;
         c3 = c1;
-        c4 = c2;
-        col = c2;
+        break;
+    case 1:
+        c3 = c1;
+        c2 = col = func_020b0654(func_020a4e88(((u8 *)o)[0x19]), b3f, h9);
         break;
     case 2:
-        col = func_020b0654(func_020a4e88(((u8 *)o)[0x19]), b3f, h9);
         c2 = c1;
         c3 = c1;
-        c1 = col;
-        c4 = col;
-        break;
-    default:
-        c2 = c1;
-        c3 = c1;
-        c4 = c1;
+        c1 = col = func_020b0654(func_020a4e88(((u8 *)o)[0x19]), b3f, h9);
         break;
     }
     *(vu32 *)0x04000500 = 1;
@@ -181,7 +190,7 @@ void func_020b0734(O *o, B *b, W *w)
     *(vu32 *)0x04000488 = (u16)(s16)(w->fc >> 8) | ((u16)(s16)(w->f10 >> 8) << 16);
     *(vu32 *)0x0400048c = w->h14 | (w->h16 << 16);
     *(vu32 *)0x0400048c = 0;
-    *(vu32 *)0x04000480 = c4;
+    *(vu32 *)0x04000480 = col;
     *(vu32 *)0x04000488 = (u16)(s16)(w->f18 >> 8) | ((u16)(s16)(w->f1c >> 8) << 16);
     *(vu32 *)0x0400048c = w->h20 | (w->h22 << 16);
     *(vu32 *)0x0400048c = 0;

@@ -1,19 +1,25 @@
 #include "types.h"
 
-extern struct {
+typedef struct {
     struct { s32 f0; u8 pad[0x2c]; } e[9];
     s32 f1b0, f1b4, f1b8, f1bc, f1c0;
     u8 pad[0x76d - 0x1c4];
     u8 f76d;
     u8 pad2[0x864 - 0x76e];
     u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1; u32 b6 : 1; u32 b7 : 1; u32 b8 : 1;
-} data_02130510;
+} T510;
+extern u32 data_02130510[];
 
-extern struct {
+
+typedef struct {
     s16 f0; s16 f2; u8 pad[0x10]; s32 f14; u8 pad2[0x14]; u32 f2c; u32 f30; s32 f34; s32 f38; s32 f3c; void *f40; void *f44;
-} data_02130174;
+} T74;
+extern u32 data_02130174[];
 
-extern struct { s32 f0; s32 f4; s32 f8; s32 fc; u8 pad[0x28]; s32 f38; } data_0211d2ac;
+
+typedef struct { s32 f0; s32 f4; s32 f8; s32 fc; u8 pad[0x28]; s32 f38; } Tac;
+extern u32 data_0211d2ac[];
+
 extern u8 data_0211d2b4[], data_0211d2b8[];
 
 extern s32 func_02057344(s32 a);
@@ -62,59 +68,59 @@ void func_020aa33c(void)
     s32 r4;
     s32 t;
 
-    if (data_02130510.b6 == 1 && data_02130510.b8 == 0 && data_02130174.f14 != 9) return;
-    if (data_02130174.f14 == 10) return;
-    switch (data_02130174.f14) {
+    if (((T510 *)data_02130510)->b6 == 1 && ((T510 *)data_02130510)->b8 == 0 && ((T74 *)data_02130174)->f14 != 9) return;
+    if (((T74 *)data_02130174)->f14 == 10) return;
+    switch (((T74 *)data_02130174)->f14) {
     case 1:
-        data_02130174.f2 += 2;
-        if (data_02130174.f2 < 0) return;
-        data_02130174.f2 = 0;
-        if (func_02057344(data_0211d2ac.fc) == 1) return;
-        x4 = data_0211d2ac.fc;
+        ((T74 *)data_02130174)->f2 += 2;
+        if (((T74 *)data_02130174)->f2 < 0) return;
+        ((T74 *)data_02130174)->f2 = 0;
+        if (func_02057344(((Tac *)data_0211d2ac)->fc) == 1) return;
+        x4 = ((Tac *)data_0211d2ac)->fc;
         func_020af650(1, 0);
         func_020af750(&x4);
         return;
     case 2:
-        data_02130174.f0 -= 4;
-        if (data_02130174.f0 > 0) return;
-        data_02130174.f0 = 0;
-        t = data_02130174.f30;
-        data_02130174.f30 = t + 1;
+        ((T74 *)data_02130174)->f0 -= 4;
+        if (((T74 *)data_02130174)->f0 > 0) return;
+        ((T74 *)data_02130174)->f0 = 0;
+        t = ((T74 *)data_02130174)->f30;
+        ((T74 *)data_02130174)->f30 = t + 1;
         if ((u32)t <= 0x14) return;
-        data_02130174.f30 = 0;
-        data_02130174.f0 = 0x100;
-        data_02130174.f14 = 3;
+        ((T74 *)data_02130174)->f30 = 0;
+        ((T74 *)data_02130174)->f0 = 0x100;
+        ((T74 *)data_02130174)->f14 = 3;
         return;
     case 3:
-        data_02130174.f0 -= 0xc;
-        if (data_02130174.f0 > 0) return;
-        r4 = func_02057330(data_0211d2ac.f8);
-        data_02130174.f0 = 0;
-        if (func_02057344(data_0211d2ac.f8) == 1) return;
-        x0 = data_0211d2ac.f8;
+        ((T74 *)data_02130174)->f0 -= 0xc;
+        if (((T74 *)data_02130174)->f0 > 0) return;
+        r4 = func_02057330(((Tac *)data_0211d2ac)->f8);
+        ((T74 *)data_02130174)->f0 = 0;
+        if (func_02057344(((Tac *)data_0211d2ac)->f8) == 1) return;
+        x0 = ((Tac *)data_0211d2ac)->f8;
         func_020af478(1, r4);
         func_020af508(&x0);
         return;
     case 5: {
-        s32 a = data_02130174.f2;
+        s32 a = ((T74 *)data_02130174)->f2;
         s32 b;
         if (a != 0) {
             b = 0x1000 - (a << 6);
-            data_02130510.f1b8 = b;
-            data_02130510.f1c0 = -b;
-            data_02130174.f2 = a + 1;
-            if (data_02130174.f2 > 0) data_02130174.f2 = 0;
+            ((T510 *)data_02130510)->f1b8 = b;
+            ((T510 *)data_02130510)->f1c0 = -b;
+            ((T74 *)data_02130174)->f2 = a + 1;
+            if (((T74 *)data_02130174)->f2 > 0) ((T74 *)data_02130174)->f2 = 0;
         } else {
             b = 0x1000;
-            data_02130510.f1b8 = b;
-            data_02130510.f1c0 = -b;
+            ((T510 *)data_02130510)->f1b8 = b;
+            ((T510 *)data_02130510)->f1c0 = -b;
         }
         return;
     }
     case 7:
         func_020a88d8();
         func_020a90f8(0);
-        func_020a6ce8(data_02130510.e[4].f0, 0);
+        func_020a6ce8(((T510 *)data_02130510)->e[4].f0, 0);
         return;
     case 10:
         func_020a88d8();
@@ -123,21 +129,21 @@ void func_020aa33c(void)
         break;
     case 9:
     case 11:
-        if (data_0211d2ac.f38 != 0) {
-            data_02130174.f38 = func_02084af8(5, 0xe, 1);
-            data_02130174.f3c = func_02084af8(5, 0xf, 1);
-            data_0211d2ac.f38 = 0;
+        if (((Tac *)data_0211d2ac)->f38 != 0) {
+            ((T74 *)data_02130174)->f38 = func_02084af8(5, 0xe, 1);
+            ((T74 *)data_02130174)->f3c = func_02084af8(5, 0xf, 1);
+            ((Tac *)data_0211d2ac)->f38 = 0;
         }
-        if (data_02130174.f38 != 0) {
+        if (((T74 *)data_02130174)->f38 != 0) {
             if (func_02084a98(0xe) != 2) return;
         }
-        if (data_02130174.f3c != 0) {
+        if (((T74 *)data_02130174)->f3c != 0) {
             if (func_02084a98(0xf) != 2) return;
         }
-        t = data_02130174.f34;
+        t = ((T74 *)data_02130174)->f34;
         if (t == 0) {
-            r4 = data_02130174.f2c;
-            data_02130174.f2c = r4 + 1;
+            r4 = ((T74 *)data_02130174)->f2c;
+            ((T74 *)data_02130174)->f2c = r4 + 1;
             if (r4 == 1) {
                 func_020040c8(4);
                 func_02009594((void *)0x6840000, 0, 0x20000);
@@ -146,9 +152,9 @@ void func_020aa33c(void)
                 return;
             }
         }
-        if (t == 0 && data_02130174.f2c > 1) {
+        if (t == 0 && ((T74 *)data_02130174)->f2c > 1) {
             if (func_020aa05c() == 0) return;
-            data_02130174.f34 = 1;
+            ((T74 *)data_02130174)->f34 = 1;
             func_020aa068();
             func_020af528();
             func_020af614();
@@ -157,38 +163,38 @@ void func_020aa33c(void)
             i = 0;
             goto c1;
         b1:
-            if (func_020a5b6c(data_02130510.e[i].f0) != 0) func_020a5c04();
+            if (func_020a5b6c(((T510 *)data_02130510)->e[i].f0) != 0) func_020a5c04();
             i++;
         c1:
             if (i < 9) goto b1;
-            if (data_0211d2ac.f8 != -1) {
-                r4 = func_02057330(data_0211d2ac.f8);
+            if (((Tac *)data_0211d2ac)->f8 != -1) {
+                r4 = func_02057330(((Tac *)data_0211d2ac)->f8);
                 func_020af508((u32 *)data_0211d2b4);
                 func_020af478(1, r4);
             }
-            if (data_0211d2ac.fc != -1) {
+            if (((Tac *)data_0211d2ac)->fc != -1) {
                 func_020af750((u32 *)data_0211d2b8);
                 func_020af650(1, 0);
             }
-            if (data_0211d2ac.f0 != -1) {
-                r4 = func_02057330(data_0211d2ac.f0);
+            if (((Tac *)data_0211d2ac)->f0 != -1) {
+                r4 = func_02057330(((Tac *)data_0211d2ac)->f0);
                 func_020af5f4(data_0211d2b4 - 8);
                 func_020af564(1, r4);
             }
-            if (data_02130174.f38 != 0) {
+            if (((T74 *)data_02130174)->f38 != 0) {
                 func_02084d38(0xe);
-                data_02130174.f38 = 0;
+                ((T74 *)data_02130174)->f38 = 0;
             }
-            if (data_02130174.f3c == 0) return;
+            if (((T74 *)data_02130174)->f3c == 0) return;
             func_02084d38(0xf);
-            data_02130174.f3c = 0;
+            ((T74 *)data_02130174)->f3c = 0;
             return;
         }
         if (t == 0) return;
         i = 0;
         goto c2;
     b2:
-        if (func_020a5b6c(data_02130510.e[i].f0) != 0) {
+        if (func_020a5b6c(((T510 *)data_02130510)->e[i].f0) != 0) {
             if (func_020a5c70() == 0) goto d2;
         }
         i++;
@@ -196,10 +202,10 @@ void func_020aa33c(void)
         if (i < 9) goto b2;
     d2:
         if (i != 9) return;
-        if (data_02130510.f76d == 1) {
-            if (data_02130174.f40 == 0 && data_02130174.f44 == 0) {
-                data_02130174.f40 = func_02086094(5, 0xf00);
-                data_02130174.f44 = func_02086094(5, 0xc0);
+        if (((T510 *)data_02130510)->f76d == 1) {
+            if (((T74 *)data_02130174)->f40 == 0 && ((T74 *)data_02130174)->f44 == 0) {
+                ((T74 *)data_02130174)->f40 = func_02086094(5, 0xf00);
+                ((T74 *)data_02130174)->f44 = func_02086094(5, 0xc0);
                 func_020adf88();
                 func_020883f4(2, 2 - 6, 0);
                 func_020bb9e0(2, 0, arr, 6);
@@ -211,17 +217,17 @@ void func_020aa33c(void)
             c3:
                 if (i < 6) goto b3;
             }
-            if (func_020ae6a0(data_02130174.f40, data_02130174.f44) == 0) return;
-            func_0208610c(data_02130174.f40);
-            data_02130174.f40 = 0;
-            func_0208610c(data_02130174.f44);
-            data_02130174.f44 = 0;
+            if (func_020ae6a0(((T74 *)data_02130174)->f40, ((T74 *)data_02130174)->f44) == 0) return;
+            func_0208610c(((T74 *)data_02130174)->f40);
+            ((T74 *)data_02130174)->f40 = 0;
+            func_0208610c(((T74 *)data_02130174)->f44);
+            ((T74 *)data_02130174)->f44 = 0;
         }
-        data_02130174.f14 = 7;
+        ((T74 *)data_02130174)->f14 = 7;
         func_020a90f8(1);
         func_020aa964();
-        data_02130174.f34 = 0;
-        data_0211d2ac.f38 = 1;
+        ((T74 *)data_02130174)->f34 = 0;
+        ((Tac *)data_0211d2ac)->f38 = 1;
         return;
     }
 }

@@ -1,4 +1,7 @@
 #include "types.h"
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 
 typedef struct { u32 f0, f4, f8; void (*fc)(u32); } Vt;
 typedef struct { u8 pad[0xc90c]; Vt *vt; } Ctx;

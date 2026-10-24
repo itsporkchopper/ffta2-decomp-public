@@ -1455,3 +1455,23 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   shared zero variable (`j2 = k; i2 = k;`), then run a declaration x
   pragma climb. A struct-init store order with one duplicated store,
   found by a statement climb with a size penalty, took one from 27 to 0.
+- Batch 435 (far, 0/12): func_0206e8f8's draft (unregistered) checks
+  MATCH with MWCC=2.0/sp1p6 and every later 2.0 version but stays at 7
+  with the project's sp1p5; the build has no per-file compiler override,
+  so it stays unregistered. Spill-heavy functions (97 -> 22): under
+  opt_lifetimes off declare spilled locals in ROM slot order; turn
+  hoisted `a+K` bases into explicit locals, leaving one inline so the
+  slots line up; hold a stack param passed twice in a reused local; u16
+  params fixed prologue/arg scheduling. The copy form `nxt = cur; if
+  (...) nxt = ...;` changes colouring where if/else does not.
+- Batch 432 (far, 3/12): under opt_lifetimes off, a ROM register that
+  holds several different values is one source variable: merge them with
+  casts (one function 58 -> 0); keep a separate temp only where a value
+  must not clobber a live one. `p += sz` duplicated into both arms keeps
+  the add ahead of a following loop. A 6-byte struct copy `v = *(V
+  *)&q->f20` gives ldrh/ldrh/strh/strh/ldrh/strh. `(s16)(((0x1000 - h) <<
+  5) >> 12)` is the `lsl #9; asr #16` FX shape. `*(volatile s16 *)&param`
+  reproduces stack-param reloads after a call; `t = 0; d.f = t; if (c) t
+  = 1; d.g = t;` and `k2 = off = 0` give the ROM's zero copies.
+  func_0203761c passes an uninitialised r5 as the 4th arg to fn204 in one
+  branch (the draft passes 0).

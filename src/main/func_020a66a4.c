@@ -9,15 +9,22 @@ extern s32 func_020a6348(u32 v);
 extern s32 func_020a6420(u32 v);
 extern void func_020a64fc(Out *o);
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
 void func_020a66a4(Grp *g, s32 x, s32 y, s32 fl)
 {
 //DECL
-    Out o;
     u32 i;
-    s32 r7, w, q, Y;
-    s32 a, b, nw, gg;
-    u32 v6;
     Ent *e;
+    u32 v6;
+    s32 r7;
+    s32 w;
+    s32 q;
+    s32 Y;
+    s32 a;
+    s32 b;
+    s32 nw;
+    s32 gg;
+    Out o;
 //ENDDECL
     i = 0;
     goto cond;
@@ -34,8 +41,9 @@ body:
     Y = (s16)(y + (nw + q / 4096));
     if (i == 0 && gg != 0x2000) Y = (s16)(Y + 1);
     if (Y <= 0x100) {
-        o.w = (Y & 0xff) | (fl << 25) | v6 | (((u32)((x + (e->x - (r7 >> 1))) << 23)) >> 7) | 0x300;
-        o.h = e->fe | 0x400 | (e->fd << 12);
+        { u32 xx = (((u32)((x + (e->x - (r7 >> 1))) << 23)) >> 7); u32 ww = (Y & 0xff) | (fl << 25) | v6 | xx | 0x300;
+        u16 hh = e->fe | 0x400 | (e->fd << 12);
+        o.w = ww; o.h = hh; }
         func_020a64fc(&o);
     }
     i++;

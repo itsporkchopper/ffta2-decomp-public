@@ -53,9 +53,9 @@ body:
         g->fl[i].b2 = 0;
     }
     f->b4 = flag;
-    if (cur == list[i]) {
+    { u32 w = list[i]; if (w == cur) {
         data_02130510.f864 |= 0x400;
-    }
+    }}
     i++;
 cond:
     if (i < n) goto body;

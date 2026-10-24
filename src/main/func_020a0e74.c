@@ -74,9 +74,9 @@ c0:
         r->fc = data_0212f048[1]->b;
         func_02085864(r, (u8 *)data_0212f048[1] + 8);
         {
-            A z, a;
+            A z = {0, 0, 0, 0};
+            A a;
             a = *(const A *)data_0211a934;
-            z.v[0] = 0; z.v[1] = 0; z.v[2] = 0; z.v[3] = 0;
             i = 0;
             goto c1;
 b1:
@@ -131,9 +131,9 @@ b2:
 c2:
         if (i <= 14) goto b2;
         {
-            A z, a;
+            A z = {0, 0, 0, 0};
+            A a;
             a = *(const A *)data_0211a944;
-            z.v[0] = 0; z.v[1] = 0; z.v[2] = 0; z.v[3] = 0;
             i = 0;
             goto c3;
 b3:
@@ -167,9 +167,9 @@ c3:
         break;
     case 9:
         {
-            A z, a;
+            A z = {0, 0, 0, 0};
+            A a;
             a = *(const A *)data_0211a954;
-            z.v[0] = 0; z.v[1] = 0; z.v[2] = 0; z.v[3] = 0;
             i = 0;
             goto c4;
 b4:

@@ -14,6 +14,8 @@ extern s32 func_02002c84(s32, s32);
 extern void func_020a6c08(void *, u32);
 extern void func_020ac4c8(s32);
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
+#pragma opt_lifetimes off
 s32 func_020ad5d4(s32 a) {
     s32 buf[9];
     s32 n;
@@ -50,15 +52,12 @@ c1:
 b2:
     {
         Slot *p = &data_02130510.s[i];
-        s16 v;
         p->f0 = buf[i];
-        p->fl = (func_020b4e18(buf[i], 8) & 1) != 0;
-        v = data_0211d2bc[i];
-        p->f4 = v;
-        p->fa = v;
-        p->fc = func_02002c84(v - p->f4, 10);
-        func_020a6c08(p->f10, p->f0);
     }
+    data_02130510.s[i].fl = (func_020b4e18(buf[i], 8) & 1) != 0;
+    data_02130510.s[i].fa = data_02130510.s[i].f4 = data_0211d2bc[i];
+    data_02130510.s[i].fc = func_02002c84(data_0211d2bc[i] - data_02130510.s[i].f4, 10);
+    func_020a6c08(data_02130510.s[i].f10, data_02130510.s[i].f0);
     i++;
 c2:
     if (i < 9) goto b2;

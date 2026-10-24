@@ -1,19 +1,18 @@
-#pragma opt_lifetimes off
 #include "types.h"
-#pragma opt_strength_reduction off
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
 extern void func_020915b8();
 extern u8 *func_0209157c();
 extern void func_02009594();
 void func_02094eb4(u32 a, u8 b, u8 c, u8 d, u8 e)
 {
-    s32 bb;
-    u8 *q;
-    u8 *p;
-    s32 r1;
-    s32 r2;
-    s32 dist;
     s8 cur;
+    u8 *p;
+    u8 *q;
+    s8 r1;
+    s8 r2;
     s32 n;
+    s32 dist;
     if (b != d && c != e) return;
     if (b == d && c == e) return;
     func_020915b8(a);
@@ -28,66 +27,62 @@ void func_02094eb4(u32 a, u8 b, u8 c, u8 d, u8 e)
         if (dist > 15) return;
         cur = c;
         if (c > e) {
-            bb = (s8)b;
             goto c1;
         b1:
-            q = (u8 *)p + n * 4;
+            q = p + n * 4;
             q[2] = b;
             q[3] = cur;
-            r1 = bb;
+            r1 = b;
             r2 = cur;
             n++;
-            cur = cur - 1;
+            cur--;
         c1:
             if (cur >= e) goto b1;
         } else {
-            bb = (s8)b;
             goto c2;
         b2:
-            q = (u8 *)p + n * 4;
+            q = p + n * 4;
             q[2] = b;
             q[3] = cur;
-            r1 = bb;
+            r1 = b;
             r2 = cur;
             n++;
-            cur = cur + 1;
+            cur++;
         c2:
             if (cur <= e) goto b2;
         }
-    } else if (c == e) {
+    } else if (c == c) {
         dist = d - b;
         if (dist < 0) dist = -dist;
         if (dist > 15) return;
         cur = b;
         if (b > d) {
-            bb = (s8)c;
             goto c3;
         b3:
-            q = (u8 *)p + n * 4;
+            q = p + n * 4;
             q[2] = cur;
             q[3] = c;
             r1 = cur;
-            r2 = bb;
+            r2 = c;
             n++;
-            cur = cur - 1;
+            cur--;
         c3:
             if (cur >= d) goto b3;
         } else {
-            bb = (s8)c;
             goto c4;
         b4:
-            q = (u8 *)p + n * 4;
+            q = p + n * 4;
             q[2] = cur;
             q[3] = c;
             r1 = cur;
-            r2 = bb;
+            r2 = c;
             n++;
-            cur = cur + 1;
+            cur++;
         c4:
             if (cur <= d) goto b4;
         }
     }
-    q = (u8 *)p + n * 4;
+    q = p + n * 4;
     q[2] = r1;
     q[3] = r2;
     q[1] = 0xff;
