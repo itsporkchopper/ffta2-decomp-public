@@ -168,6 +168,8 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Register swap under opt_lifetimes off
 
+- Adding an unused local changes colouring under lifetimes off (one went
+  4 -> 46), so dummy declarations are a search lever (batch 461).
 - `#pragma opt_lifetimes off`: first-declared locals get the lowest
   callee-saved registers, register params after the locals (last param
   lowest) (batch 440). Hoist block-scoped temps to function level, then
@@ -398,6 +400,10 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Switch and jump-table shape
 
+- A jump-table entry that targets another case's trailing `b end` (which
+  mwcc normally threads straight to the end): `case 12: if (o == 0)
+  break; break;` keeps the case block alive (func_ov012_02135218, batch
+  461). An empty `if (x) {}` or a dead goto does not.
 - `cmp r0,#2; beq A; cmp r0,#6; b end` is a switch with an empty
   `case 6: break;`. A table with more entries than used cases needs an
   explicit empty `case N: break;` at the top index.
@@ -541,10 +547,12 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   func_02036590, func_02036640, func_02036690 (batch 412).
 - A value loaded after a call, kept in a callee-saved register shared with
   a later variable; mwcc 1.2 to 2.0sp2p4 all split the web:
-  func_ov007_02136304, func_ov011_0213bd20 (batch 408).
+  func_ov007_02136304 (func_ov011_0213bd20 matched in batch 461 by
+  search.py: lifetimes, propagation and loop_invariants off plus one
+  declaration moved to the end).
 - Loop-init `mov rI,#0` before an lsl/orr where the recipes above fail:
-  func_020585b4, func_02056fb4 (batch 401's truncation split solved two
-  others).
+  func_02056fb4 (batch 401's truncation split and batch 458's inline
+  hoisted local solved others).
 - A stack-param spill placed before/after other prologue copies:
   func_020c5758, func_020ea9b0, func_020743ac, func_020934d0,
   func_0203dde0, func_020455fc, func_020a652c, func_020a67a4.
@@ -555,8 +563,6 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   func_02072ffc.
 - `and #255` kept before `strb` of asr'd bytes: func_02087d20,
   func_020e72e0 (batch 437).
-- A jump-table entry targeting a `b end` that mwcc threads to the end:
-  func_ov012_02135218 (batch 317).
 - A jump table spanning d..u (9 cases in 18 slots) where every mwcc
   version builds d..o: func_0201368c (batch 410).
 - Matches only with mwcc 2.0/sp1p6 or later; no per-file compiler

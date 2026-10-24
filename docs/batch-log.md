@@ -1491,3 +1491,17 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   `ents[(u32)i].f` stops CSE of a repeated `i*stride` mul (76 -> 8).
   Hoisted non-immediate constants from one pool word matched with the loop
   in goto form under strength_reduction + lifetimes + common_subs off.
+- Batch 458 (near, 5/15): a pre-loop local the ROM hoists (`&w.x13`,
+  `(u8 *)o + 0x14`, `a | (b << 16)`) matched written inline at each use
+  (one also needed opt_loop_invariants off). A spill store the ROM places
+  right after a `bl`: check the callee's real return width
+  (func_020a0788 does `ldrb`, so `extern u8`). `r5 = t; r5 &= 0xffff;`
+  keeps lsl/lsr in place where `(u16)t` does not. `match.py args` found
+  `func_0205d828(p, d)`.
+- Batch 461 (near, 2/5): a jump-table entry targeting another case's
+  trailing `b end` matched with `case 12: if (o == 0) break; break;`
+  (func_ov012_02135218); an empty `if (x) {}` or a dead goto does not.
+  func_ov011_0213bd20 (split web) matched by search.py: opt_loop_invariants
+  off added to lifetimes+propagation off and one unrelated declaration
+  (p10) moved to the end. Under lifetimes off an unused local changed
+  colouring (4 -> 46).
