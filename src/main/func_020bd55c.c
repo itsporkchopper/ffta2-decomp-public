@@ -43,7 +43,7 @@ s32 func_020bd55c(S *self, A *a, u8 *b)
 {
     s32 m;
     s32 k;
-    s32 r4;
+    u8 r4;
     u8 pr1 = 0;
     u32 h;
     u8 pr0 = 0;
@@ -104,10 +104,9 @@ s32 func_020bd55c(S *self, A *a, u8 *b)
         data_02131132[self->id].b = 0;
     }
     k = 0;
-    m = n + 3;
     goto cond;
 body:
-    if (m == 4 && k == 0) goto next;
+    if (n + 3 == 4 && k == 0) goto next;
     if (func_0208a674((u8 *)self + 0x3c4 + 0x400, k) != 0) goto next;
     data_02131130[self->id].h = *(u16 *)(b + k * 2 + 0x408);
     data_02131132[self->id].b = 0;
@@ -115,7 +114,7 @@ body:
 next:
     k++;
 cond:
-    if (k < m) goto body;
+    if (k < n + 3) goto body;
 done:
     return n + 3;
 }

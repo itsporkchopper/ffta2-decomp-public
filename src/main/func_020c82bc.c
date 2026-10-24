@@ -17,10 +17,15 @@ s32 func_020c82bc(u8 *self, s32 a, s32 b, s32 c, u16 *out, u8 *e, u8 *f)
     s32 r;
     R *x;
     u8 *f2 = f;
-    w.pr[0] = self[4];
-    w.pr[1] = self[5];
-    w.pr[3] = 0xff;
-    w.pr[2] = 0xff;
+    u8 t;
+    u8 ff;
+    ff = 0xff;
+    t = self[4];
+    w.pr[0] = t;
+    t = self[5];
+    w.pr[1] = t;
+    w.pr[3] = ff;
+    w.pr[2] = ff;
     l = func_020ca0dc();
     j = i = 0;
     e2 = e;
@@ -53,8 +58,10 @@ cd:
 end:
     if (w.pr[0] == w.pr[2] && w.pr[1] == w.pr[3]) return 0;
     if (w.pr[2] != 0xff && (*(u32 *)(self + 0x11008) & 2) && f2 != 0) {
-        f2[0] = w.pr[2];
-        f2[1] = w.pr[3];
+        u8 q2 = ((volatile u8 *)w.pr)[2];
+        u8 q3 = w.pr[3];
+        f2[0] = q2;
+        f2[1] = q3;
         return 3;
     }
     return 0;

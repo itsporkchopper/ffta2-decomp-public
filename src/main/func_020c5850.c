@@ -15,13 +15,13 @@ extern void func_020c5714(S *s, s8 *buf, u32 x, u32 y, s32 v, u32 add);
 #pragma opt_common_subs off
 void func_020c5850(S *s, s8 *buf, u32 c, u32 d, Pr *list, s32 count)
 {
-    u32 cy;
+    u32 cx;
     s32 k;
     s32 t;
     O *o;
     volatile s32 n;
     u32 flag;
-    u32 cx;
+    u32 cy;
     cx = func_020b5424(c, 0x2e) & 0xff;
     cy = func_020b5424(c, 0x2f) & 0xff;
     o = func_020c0dd0(s, d, c);

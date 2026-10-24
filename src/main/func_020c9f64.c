@@ -12,7 +12,7 @@ void func_020c9f64(void *x, A *a, s32 y)
     u8 buf[0x400];
     s32 n;
     s32 i;
-    u8 *ee;
+    E *ee;
     u32 id;
     E *ent;
     s32 j;
@@ -20,13 +20,13 @@ void func_020c9f64(void *x, A *a, s32 y)
     i = 0;
     goto ocond;
 obody:
-    ee = (u8 *)a + i * 0x1c;
+    ee = &a->e[i];
     id = *(u16 *)(buf + i * 8);
     j = 0;
     goto icond;
 ibody:
     ent = &a->e[j];
-    if (ent->h10 == id && ee[0x21] == 0) {
+    if (ent->h10 == id && ee->b19 == 0) {
         a->head = func_020415d8(a->head, ent);
         goto next;
     }

@@ -17,6 +17,10 @@ extern void func_02004fa8(void *p);
 extern void func_0208ff48(s32 a, s32 b);
 extern u8 *func_020672ec(void);
 extern void func_0205eb34(N *n, s32 v);
+static inline void setfog(u16 rgb, s32 a)
+{
+    *(vu32 *)0x4000358 = (u32)(rgb | (a << 16));
+}
 void func_020d6d4c(O *o)
 {
     R *r = o->f10;
@@ -27,6 +31,7 @@ void func_020d6d4c(O *o)
     N *n;
     s32 v;
     s32 x;
+    u16 rgb;
 
     col = func_ov000_01fff668((u8 *)r + 0x50, o->f28);
     *(u32 *)&o->c = col;
@@ -43,11 +48,12 @@ void func_020d6d4c(O *o)
     if (o->c.b > 0x1f) {
         o->c.b = 0x1f;
     }
+    rgb = (o->c.r | (o->c.g << 5) | (o->c.b << 10));
     o->c.a <<= 1;
     if (o->c.a > 0x1f) {
         o->c.a = 0x1f;
     }
-    *(vu32 *)0x4000358 = (o->c.a << 16) | (u16)(o->c.r | (o->c.g << 5) | (o->c.b << 10));
+    setfog(rgb, o->c.a);
     x = func_ov000_01ffeff4((u8 *)r + 0x94, o->f28) >> 12;
     o->f1fc = x;
     if (x > 0x7f) {

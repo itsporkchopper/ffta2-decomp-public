@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 typedef struct { u8 st : 4; u8 m : 4; } R;
 typedef struct { u8 type; u8 p1[0xf]; u8 b10; u8 p2[0x47]; u16 h58; } T;
 typedef struct { u16 h0, h2; u16 l[8]; s32 pad : 1; s32 f : 1; u32 x; } W;
@@ -11,7 +12,7 @@ extern void func_020f3e1c(u32 id, u32 v, s32 c);
 void func_020f3e7c(u32 id, s32 flag)
 {
     W w;
-    u16 *p; R *r; T *t; s32 n, k;
+    R *r; T *t; s32 n, k;
     r = func_020f21b8(id);
     t = func_020cb288(id);
     if (r->st == 3) return;
@@ -24,13 +25,12 @@ void func_020f3e7c(u32 id, s32 flag)
     k = 0;
     goto c0;
 b0:
-    p = w.l;
     {
         s32 fl = 1;
         if (w.f != 0) {
-            if (w.h2 != p[k]) fl = 0;
+            if (w.h2 != w.l[k]) fl = 0;
         }
-        func_020f3e1c(p[k], t->b10, fl);
+        func_020f3e1c(w.l[k], t->b10, fl);
         k++;
     }
 c0:

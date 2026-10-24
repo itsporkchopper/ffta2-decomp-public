@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 
 typedef struct O {
     u8 pad0[8];

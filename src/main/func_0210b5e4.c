@@ -96,7 +96,8 @@ u32 func_0210b5e4(O *o, void *sub, s32 unused, u32 idx)
         i2 = o->f1e8->h9e * (o->f1e8->ha6 + o->f1e8->ha4) + (o->f1e8->ha8 + o->f1e8->ha2);
     }
     if (idx == i2) z = 1;
-    func_020b1888(sub, 0xd)->b22 = z == 0;
+    e = func_020b1888(sub, 0xd);
+    { u32 f; switch (z) { default: f = 0; break; case 0: f = 1; } e->b22 = f; }
     func_020b1888(sub, 0xe)->b22 = z;
     func_020b1888(sub, 1)->b22 = z;
     func_020b1888(sub, 2)->b22 = z;

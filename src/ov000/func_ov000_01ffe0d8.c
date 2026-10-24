@@ -2,14 +2,18 @@
 
 typedef struct { s32 x, y, z; } V3;
 
-static inline s32 fxm(s32 a, s32 b)
-{
-    return (s32)(((s64)a * b + 0x800) >> 12);
-}
+#define fxm(a, b) ((s32)(((s64)(a) * (b) + 0x800LL) >> 12))
 
 void func_ov000_01ffe0d8(V3 *a, V3 *b, V3 *o)
 {
-    o->x = fxm(a->y, b->z) - fxm(a->z, b->y);
-    o->y = fxm(a->z, b->x) - fxm(a->x, b->z);
-    o->z = fxm(a->x, b->y) - fxm(a->y, b->x);
+    s32 t;
+    t = fxm(b->y, a->z);
+    t = fxm(a->y, b->z) - t;
+    o->x = t;
+    t = fxm(b->z, a->x);
+    t = fxm(a->z, b->x) - t;
+    o->y = t;
+    t = fxm(b->x, a->y);
+    t = fxm(a->x, b->y) - t;
+    o->z = t;
 }

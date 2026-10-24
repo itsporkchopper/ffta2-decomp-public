@@ -56,8 +56,8 @@ void func_020fdfdc(O *o)
     u32 x;
     Cd *c;
     Q *q;
-    u32 r7;
     u32 id;
+    u32 r7;
     s32 i;
     St *p;
     s32 k;
@@ -70,8 +70,8 @@ void func_020fdfdc(O *o)
     i = 0;
     goto c1;
 b1:
-    p = &st[i];
     id = arr1[i];
+    p = &st[i];
     p->f0 = id;
     p->b4 = o->b86;
     p->b5 = i;

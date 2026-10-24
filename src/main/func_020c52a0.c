@@ -25,14 +25,14 @@ extern u8 func_0201eb88(u32 a);
 s32 func_020c52a0(S *s, u32 a, u32 c, s32 flag)
 {
     u8 *base0;
-    u8 *q;
+    s32 k;
     s32 i;
     s32 y;
     Pr buf[10];
     s32 n1;
     s32 r;
     s32 j;
-    s32 k;
+    u8 *q;
     s32 m;
     s32 n2;
     Pr *bk;
@@ -46,7 +46,7 @@ s32 func_020c52a0(S *s, u32 a, u32 c, s32 flag)
     u8 *e;
     O *o;
     s32 cnt;
-    u32 lim;
+    u8 lim;
     s32 v;
     Pr *p2;
 

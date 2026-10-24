@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_propagation off
+#pragma opt_common_subs off
 
 typedef struct {
     u32 f0;
@@ -22,8 +24,8 @@ extern const u8 data_0211b82c[];
 
 void func_0210b1d8(O *o, u32 sel)
 {
-    s32 i;
     s32 n;
+    s32 i;
 
     if (o == 0) return;
     if (sel >= o->b1ca) return;
@@ -35,11 +37,11 @@ void func_0210b1d8(O *o, u32 sel)
 body:
     {
         s32 off = (i + n) * 6;
-        s32 v;
-        v = i == sel;
-        func_020b1888(o->sub, *(const u16 *)(data_0211b82a + off))->f = v;
-        v = i != sel;
-        func_020b1888(o->sub, *(const u16 *)(data_0211b82c + off))->f = v;
+        E *e;
+        e = func_020b1888(o->sub, *(const u16 *)(data_0211b82a + off));
+        e->f = i == sel;
+        e = func_020b1888(o->sub, *(const u16 *)(data_0211b82c + off));
+        e->f = i == sel ? 0 : (i = i, 1);
     }
     i++;
 cond:

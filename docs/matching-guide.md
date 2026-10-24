@@ -1319,3 +1319,32 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   5). Pragma sweeps combined with declaration moves can close what
   neither does alone. Hill-climb wins that reorder a call or volatile
   store are not valid.
+- Batch 419 (13/15): the hoisted `mov` stride / loop-init order pattern
+  matched in eight functions with `#pragma opt_loop_invariants off` and
+  the global written inline in the loop (`&data_0213050c->b[i]`, `i <
+  data_X.f76c`) instead of a hoisted local. Also sweep pragma sets that
+  replace the draft's pragmas (one matched only after dropping
+  opt_lifetimes). A pool or field load the ROM schedules above stores to
+  another global matched once the globals were declared `extern u32 X[]`
+  and indexed. A byte copy interleaved through one register matched with
+  `volatile` on both the source pointer and the local buffer, read
+  through a `(u8 *)buf` cast. Two loops sharing one index register need
+  one reused counter variable.
+- Batch 413 (9/15): the string helpers func_0204a954/func_0204a968 take
+  the tested byte: write `if ((c = s[i]) != 0)` with `u8 c` and pass c
+  (other unmatched callers may close the same way). A spilled param the
+  ROM stores at entry and reloads on first use is usually a narrow type
+  (u8 x/y with a u8 callee prototype, or u16). Using a stack param
+  directly instead of a local copy fixed a load order; copying a param
+  into a local declared last (`th = thr`) fixed a param/local rotation.
+  `match.py score` now adds one per relocation pointing at the wrong
+  target (before, any number of pool-order swaps scored as 1).
+- Batch 420 (5/15): run the pragma sweep on the untouched draft first
+  (plain opt_propagation off matched one). Two fixes can work only
+  together: `n + 3` written inline at each use, then the local retyped
+  `u8`; a type search before the first fix found nothing. A missing
+  reload or wrong store order can be source statement order (`h14 |= X`
+  before the adjacent `h16 =` store). A block-local `u8 q2 = ((volatile
+  u8 *)w.pr)[2]` fixed a tail reload. The func_020c0450 comparator recipe
+  matched two more (020c0628/06a4). Open: swapped spill slots for two
+  locals (func_020c4f6c, func_020c52a0).

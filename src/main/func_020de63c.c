@@ -69,7 +69,7 @@ extern void func_0204abc8(void *p, s32 a);
 extern void func_0204acf4(void *p, void *q, s32 a);
 extern s32 func_02085414(void *p, s32 a);
 
-void func_020de63c(Obj *o, s32 a1, P *p)
+void func_020de63c(Obj *o, u8 a1, P *p)
 {
     Rec *rec;
     s32 j;
@@ -123,10 +123,7 @@ void func_020de63c(Obj *o, s32 a1, P *p)
             o->f1c = o->f1c + d;
         } else {
             o->f1c = o->f1c - d;
-            t = p->f0->f8;
-            w = t - rec->f4;
-            if (w < 0) w = -w;
-            p->fc = d + w;
+            p->fc = d + ((rec->f4 - p->f0->f8) < 0 ? -(rec->f4 - p->f0->f8) : (rec->f4 - p->f0->f8));
         }
     }
     o->f81 = a1;

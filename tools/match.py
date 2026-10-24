@@ -394,7 +394,9 @@ def score(func: str, src: Path | None, mwcc: str) -> int:
             if b:
                 right.append(_norm_insn(b))
     sm = difflib.SequenceMatcher(None, left, right, autojunk=False)
-    return max(1, sum(max(i2 - i1, j2 - j1) for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag != "equal"))
+    diff = sum(max(i2 - i1, j2 - j1) for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag != "equal")
+    # Relocations pointing at the wrong target do not show up as text diffs.
+    return max(1, diff + out.count("we point to"))
 
 
 def main(argv):

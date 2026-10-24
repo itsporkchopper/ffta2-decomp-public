@@ -35,9 +35,9 @@ void func_020fd948(O *o)
         if (w->b14 < 0x14) w->b14++;
         e = func_020b1888((u8 *)o + 0x24, 0);
         i = 0;
-        t = (u8 *)o + 0x8a;
         goto c;
     b:
+        t = (u8 *)o + 0x8a;
         j = i + 1;
         o->e[i].h = j * 12;
         *(u16 *)(t + (i << 2)) += o->b85;
