@@ -16,13 +16,18 @@ matches; the integrator builds, commits, pushes, and feeds lessons back into
 
 1. **Batches.** `python3 tools/batches_by_score.py N` scans every unmatched
    function and writes `build/batches/NNN.txt` from N (groups: new-small,
-   near, mid, new-mid, new-big, far). It deletes batch files >= N, so pick
-   an N above any batch an agent is still working on.
+   near, mid, new-mid, new-big, far, far-big), plus `index.txt` (batch ->
+   group) and `scores.txt`. It deletes batch files >= N, so pick an N above
+   any batch an agent is still working on.
 2. **Dispatch.** One background `Agent` per batch, `model: "opus"` (never
    fable), prompt from `docs/agent-prompt.md` (header + group variant +
    reply format). Cap: 4-6 Opus agents (8 absolute max).
-3. **On each report.** Append reusable NOTES to the end of
-   `docs/matching-guide.md` (lessons only, no unverified explanations). If
+3. **On each report.** Append the NOTES to `docs/batch-log.md` as a
+   `- Batch NNN (group, matched/total): ...` bullet; when a note is a new
+   recipe or solves a "Still open" item, also edit the matching section of
+   `docs/matching-guide.md` (lessons only, no unverified explanations).
+   Add or replace one line per UNMATCHED function in `docs/attempts.tsv`
+   (func, date, score, scorer v2, batch, what is left and what was tried). If
    the notification says the agent is "waiting on its own background work",
    `TaskStop` it. Add reported ASM functions to `tools/asm_functions.txt`.
    Refill the slot unless the user said to stop.
@@ -48,7 +53,8 @@ find src -name "* *" -delete; (sh tools/integrate.sh || sh tools/integrate.sh) &
 | `Undefined : "_fxxx"` at link | `python3 tools/fix_undefined.py` |
 | Agent says a helper needs a name | Confirm the ROM `bl` target in `match.py asm`, then add to `tools/renames.txt` |
 | SHA-1 mismatch | `python3 tools/match.py remove FUNC` on that batch's new entries until it returns |
-| Score-4-or-less stragglers | `python3 tools/permute.py sweep SECS JOBS FUNC...`; port score-0 outputs by hand, `check`, `add` |
+| Score-4-or-less stragglers | `python3 tools/search.py FUNC` first; then `python3 tools/permute.py sweep SECS JOBS FUNC...`, port score-0 outputs by hand, `check`, `add` |
+| Agent reports a likely hidden arg | `python3 tools/match.py args FUNC` shows it per call (`<<` rows) |
 | Load average far above core count | Stop refilling slots until agents drop below the cap |
 
 ## Common mistakes
