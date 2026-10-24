@@ -22,12 +22,12 @@ matches; the integrator builds, commits, pushes, and feeds lessons back into
 2. **Dispatch.** One background `Agent` per batch, `model: "opus"` (never
    fable), prompt from `docs/agent-prompt.md` (header + group variant +
    reply format). Cap: 4-6 Opus agents (8 absolute max).
-3. **On each report.** Append the NOTES to `docs/batch-log.md` as a
-   `- Batch NNN (group, matched/total): ...` bullet; when a note is a new
-   recipe or solves a "Still open" item, also edit the matching section of
-   `docs/matching-guide.md` (lessons only, no unverified explanations).
-   Add or replace one line per UNMATCHED function in `docs/attempts.tsv`
-   (func, date, score, scorer v2, batch, what is left and what was tried). If
+3. **On each report.** Run `python3 tools/ingest.py NNN`: it reads the
+   agent's `build/reports/NNN.json`, appends the batch-log bullet, updates
+   `docs/attempts.tsv`, and warns about unregistered "matched" names and
+   asm names to verify. When a note is a new recipe or solves a "Still
+   open" item, also edit the matching section of `docs/matching-guide.md`
+   (lessons only, no unverified explanations). If
    the notification says the agent is "waiting on its own background work",
    `TaskStop` it. Add reported ASM functions to `tools/asm_functions.txt`.
    Refill the slot unless the user said to stop.

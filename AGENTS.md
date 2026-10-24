@@ -18,7 +18,9 @@ next steps.
 - `tools/`: `match.py` (per-function check/score/register), `search.py`
   (variant search), `callargs.py` (`match.py args`), `batches_by_score.py`
   (batch generation), `integrate.sh` (full build + SHA-1 gate),
-  `records.py`, `board.py` (shared feed of confirmed fixes for agents
+  `records.py`, `ingest.py` (folds batch reports from build/reports/ into
+  the records), `diffkind.py` and `siblings.py` (`match.py diff`,
+  `match.py siblings`), `board.py` (shared feed of confirmed fixes for agents
   running at the same time), `permute.py`, `configure.py`, `renames.txt` (runtime
   helper names), `asm_functions.txt` (hand-written asm, never decompile).
 - `docs/`: `HANDOFF.md` (state), `matching-guide.md` (recipes by symptom
@@ -41,9 +43,11 @@ and builds. Needs python3, ninja, arm-none-eabi binutils, git, curl.
 python3 tools/match.py info FUNC      # module, address, size, mode, source path
 python3 tools/match.py asm FUNC       # original disassembly
 python3 tools/match.py args FUNC      # per call: registers the ROM sets vs what the callee reads and the draft passes
+python3 tools/match.py diff FUNC      # kind of difference left: size, pool, registers, slots, schedule, mixed
+python3 tools/match.py siblings FUNC  # matched functions with similar callees and shape
 python3 tools/match.py check FUNC     # compile and diff against the ROM
 python3 tools/match.py score FUNC [variant.c]   # one number; 0 = match
-python3 tools/search.py FUNC          # pragma/type/order/declaration search -> build/search/FUNC/best.c
+python3 tools/search.py FUNC          # pragma/type/order/declaration/rewrite search -> build/search/FUNC/best.c
 python3 tools/match.py add FUNC       # register; refuses unless it matches
 ```
 
