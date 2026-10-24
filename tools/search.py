@@ -365,8 +365,12 @@ class Evaluator:
     def many(self, texts: list[str]) -> list[int]:
         keys = [hashlib.sha1(t.encode()).hexdigest()[:16] for t in texts]
         todo = list({k: t for k, t in zip(keys, texts) if k not in self.cache}.values())
-        if todo and self.time_left() > 0:
-            for h, s, d in self.pool.imap_unordered(_eval, todo):
+        batch_size = max(1, self.jobs * 2)
+        for start in range(0, len(todo), batch_size):
+            if self.time_left() <= 0:
+                break
+            batch = todo[start:start + batch_size]
+            for h, s, d in self.pool.imap_unordered(_eval, batch):
                 self.cache[h] = (s, d)
                 self.count += 1
         return [self.cost(*self.cache[k]) if k in self.cache else 10 ** 9 for k in keys]
