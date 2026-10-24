@@ -36,12 +36,13 @@ s32 func_ov011_0213f1fc(s32 a, s32 *out, u32 f, u32 flags, u32 e) {
     }
     func_02009594(&s, 0, 0x24);
     s.w1c = 1;
+    s.w4 = 0;
+    s.f3 = 1;
+    s.h10 = 0x7fff;
     s.w0 = 1;
     s.w4 = 0;
     s.w8 = 1;
     s.wc = 0;
-    s.f3 = 1;
-    s.h10 = 0x7fff;
     s.h12 = 0x10;
     s.w18 = e;
     if (flags & 4) {

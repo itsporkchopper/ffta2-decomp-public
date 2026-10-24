@@ -23,7 +23,7 @@ extern void func_0206ed34(T *);
 extern void func_02063e84(s32);
 extern void func_02059a8c(s32, s32);
 extern s32 func_020643e8(s32);
-void func_02082154(S *s, s32 flag, T *t)
+void func_02082154(S *s, u8 flag, T *t)
 {
 /*D0*/
     s32 i;

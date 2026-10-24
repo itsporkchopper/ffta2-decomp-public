@@ -9,7 +9,7 @@ extern void func_020a1b3c(s32);
 extern void func_021013f4(void);
 extern void func_020a6ad0(void);
 extern u16 *func_021143f0(s32, s32);
-s32 func_020a9804(s32 a)
+u8 func_020a9804(s32 a)
 {
     u16 *p;
     if (a == 0) {

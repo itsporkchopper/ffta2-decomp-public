@@ -8,7 +8,7 @@ extern s32 func_020fa2ac(s32, s32);
 extern s32 func_0204ab30(void);
 extern s32 func_0208481c(void);
 extern s32 func_02084a98(void);
-extern s32 func_02084844(void);
+extern s32 func_02084844(s32);
 extern u32 func_02002cc0(s32, s32);
 extern void func_02009650(u8 *, void *, u32);
 
@@ -27,7 +27,7 @@ s32 func_02085258(s32 id)
         func_020fa2ac(1, 0);
         return func_0204ab30();
     }
-    n = func_02084844();
+    n = func_02084844(id);
     func_0208481c();
     if (func_02084a98() != 2) {
         return 0;

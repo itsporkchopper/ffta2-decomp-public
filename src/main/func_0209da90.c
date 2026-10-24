@@ -12,10 +12,10 @@ extern void func_02091658(void);
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 s32 func_0209da90(u8 *self, u8 *p) {
     u8 buf[0x12];
     u8 first = 1;
-    u8 *q;
     s32 j;
     u8 i;
     u32 n;
@@ -41,10 +41,9 @@ s32 func_0209da90(u8 *self, u8 *p) {
             buf[5] = n;
         }
         j = 0;
-        q = buf + 6;
         goto cond;
     body:
-        q[j] = func_020b4e18(func_02094160(func_020916a8(i)), 2);
+        (buf + 6)[j] = func_020b4e18(func_02094160(func_020916a8(i)), 2);
         i = (i + 1) & 0xff;
         j++;
     cond:

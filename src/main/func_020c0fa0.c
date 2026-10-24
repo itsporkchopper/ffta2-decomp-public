@@ -18,7 +18,7 @@ extern s32 func_02011d18(s32 v);
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-s32 func_020c0fa0(u32 *s, u8 *a, s32 n, u32 d3, u8 e0, u8 f0, u32 g0)
+s32 func_020c0fa0(u32 *s, u8 *a, s32 n, u16 d3, u8 e0, u8 f0, u32 g0)
 {
     u32 g;
     u32 w;

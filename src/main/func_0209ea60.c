@@ -8,10 +8,12 @@ extern s32 func_020b4e18(s32 o, s32 m);
 extern void func_02025cbc(void *p);
 extern void func_02091624(u32 a);
 extern void func_02091658(void);
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 s32 func_0209ea60(void *s, u8 *a) {
     u8 buf[0x12];
     s32 n = func_0209163c();
-    u8 *p; s32 k; u8 i; u32 two = 2;
+    s32 k; u8 i;
     if (func_02091608() == 0) return 0x10;
     func_02009594(buf, 0, 0x12);
     buf[0] = a[3];
@@ -24,10 +26,9 @@ s32 func_0209ea60(void *s, u8 *a) {
         buf[1] = func_020b4e18(func_02094160(func_020916a8(i)), 2);
         i++;
         k = 0;
-        p = buf + 6;
         goto cond;
     body:
-        p[k] = func_020b4e18(func_02094160(func_020916a8(i)), two);
+        (buf + 6)[k] = func_020b4e18(func_02094160(func_020916a8(i)), 2);
         i++;
         k++;
     cond:

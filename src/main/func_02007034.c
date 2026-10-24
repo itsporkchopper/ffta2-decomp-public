@@ -17,8 +17,8 @@ typedef struct T {
     u32 f84;
     u32 f88;
     u32 f8c;
-    u8 *f90;
-    u8 *f94;
+    u32 f90;
+    u32 f94;
     u32 f98;
     u32 f9c;
     u32 fa0;
@@ -38,28 +38,25 @@ extern void func_02008b40(u32);
 void func_02007034(T *t, void *fn, u32 arg, u8 *top, u32 size, u32 prio)
 {
     u32 s;
-    u32 id;
-    u8 *bottom;
+    s32 id;
 
     s = func_02008b2c();
     id = func_02006c34();
     t->prio = prio;
-    t->id = id;
+    t->id = (u32)id;
     t->state = 0;
     t->f74 = 0;
     func_02006d7c(t);
-    t->f94 = top;
-    t->f90 = top - size;
-    bottom = t->f90;
+    t->f94 = (u32)top;
+    t->f90 = (u32)top - size;
     t->f98 = 0;
     *(u32 *)(t->f94 - 4) = 0xfddb597d;
     *(u32 *)t->f90 = 0x7bf9dd5b;
-    t->fa0 = 0;
-    t->f9c = 0;
-    func_0200762c(t, fn, top - 4);
+    t->f9c = t->fa0 = 0;
+    func_0200762c(t, fn, (u8 *)((u32)top - 4));
     t->f4 = arg;
     t->f3c = (u32)func_02007130;
-    func_02009414(0, bottom + 4, size - 8);
+    func_02009414(0, (void *)((u32)top - size + 4), size - 8);
     t->f84 = 0;
     t->f88 = 0;
     t->f8c = 0;

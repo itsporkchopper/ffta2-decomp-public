@@ -38,7 +38,7 @@ s32 func_02097a24(void)
     if (c == 0) {
         return n;
     }
-    key = func_02096a58(c) & 0xff;
+    key = func_02096a58(0) & 0xff;
     q = func_020bd280();
     func_02009594(arr, 0, 0x30);
     i = 0;

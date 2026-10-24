@@ -15,7 +15,7 @@ typedef struct {
     u8 b;
 } Buf;
 
-extern s32 func_020efae0(void *, void *, u32);
+extern s32 func_020efae0(void *, void *, u32, u32 *);
 extern s32 func_ov011_02139660(s32, u16);
 
 s32 func_ov011_02133d18(Self *self) {
@@ -27,6 +27,6 @@ s32 func_ov011_02133d18(Self *self) {
     buf.a = 0;
     buf.b = 1;
     return func_ov011_02139660(
-        func_020efae0(**(void ***)(self->ctx + 0x6c), &buf, (u8)self->w90),
+        func_020efae0(**(void ***)(self->ctx + 0x6c), &buf, (u8)self->w90, 0),
         (u16)self->lo);
 }

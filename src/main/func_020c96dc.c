@@ -29,6 +29,8 @@ s32 func_020c96dc(A *a, s32 b, s32 c, u32 *d, s32 pe, u8 *f, s32 pg, s32 ph)
     N *n;
     u8 t2;
     u8 t3;
+    u32 fl;
+    u32 f7;
     l[3] = 0xff;
     l[2] = 0xff;
     l[0] = a->b4;
@@ -42,22 +44,24 @@ body:
     n = func_020c96a4(a, idx);
     if (n->f14 <= 0) goto after;
     if ((n->f20 & 0x108) != 0) goto next;
+    fl = n->f18;
+    f7 = fl & 7;
     if (lg != 0) {
-        if ((n->f18 & 7) == 1) goto next;
+        if (f7 == 1) goto next;
         if (lh == 0) {
-            if ((n->f18 & 7) != 2) goto next;
-            if ((n->f18 & 0x100) == 0) goto next;
+            if (f7 != 2) goto next;
+            if ((fl & 0x100) == 0) goto next;
         } else {
-            if ((n->f18 & 0x40) != 0) goto next;
-            if ((n->f18 & 0x10) != 0) goto next;
-            if ((n->f18 & 0x400) != 0) goto next;
+            if ((fl & 0x40) != 0) goto next;
+            if ((fl & 0x10) != 0) goto next;
+            if ((fl & 0x400) != 0) goto next;
         }
     } else {
-        if ((n->f18 & 7) == 2) goto next;
+        if (f7 == 2) goto next;
         if (lh == 0) {
-            if ((n->f18 & 7) == 1 && (n->f18 & 0x100) == 0) goto next;
+            if (f7 == 1 && (fl & 0x100) == 0) goto next;
         } else {
-            if ((n->f18 & 0x80) != 0) goto next;
+            if ((fl & 0x80) != 0) goto next;
         }
     }
     r = func_020c8240(a, n->h24, b, 6, c, le, f, &l[0], &l[2]);

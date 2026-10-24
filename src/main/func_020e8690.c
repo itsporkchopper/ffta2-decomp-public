@@ -21,10 +21,11 @@ u8 *func_020e8690(O *o, u8 *out)
         out += 0x200;
         o->f28 = (u32)func_02030338(o->f1c, 2);
         func_02009650(out, (void *)o->f28, o->f1c);
+        out += o->f1c;
     } else {
         o->f2c = (u32)func_02030338(o->f1c, 2);
         func_02009650(out, (void *)o->f2c, o->f1c);
+        out += o->f1c;
     }
-    out += o->f1c;
     return out;
 }

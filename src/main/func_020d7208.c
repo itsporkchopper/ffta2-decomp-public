@@ -18,8 +18,8 @@ void func_020d7208(L *l, s32 x0, s32 y0, s32 x1, s32 y1)
     } else {
         x0 = 1;
     }
-    l->sx = x0;
-    x0 = y1 - y0;
+    ((volatile L *)l)->sx = x0;
+    x0 = *(volatile s32 *)&y1 - y0;
     l->dy = x0;
     if (l->dy < 0) {
         l->dy = -l->dy;

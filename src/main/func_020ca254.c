@@ -14,17 +14,21 @@ extern void *func_0205d828(void *, void *);
 extern s32 func_02045f50(void *, void *, void *, s32, s32, s32, s32, s32, s32);
 extern s32 func_020c09ec(void *, u32, u32, u32);
 
+#pragma opt_lifetimes off
 s32 func_020ca254(A *a, s32 b, s32 c, s32 d, s32 e)
 {
+    s32 cnt;
+    s32 j;
     K *k;
     void *t;
     P2 *p;
     s32 n;
     u32 h;
-    s32 i, j, cnt;
+    s32 i;
     P2 *q;
     void *w;
-    u32 x, y;
+    u32 x;
+    u32 y;
     k = func_020cb068(e);
     p = (P2 *)((u8 *)a + 8 + 0x10000);
     t = func_0205ea6c(a->p, 0);

@@ -6,7 +6,7 @@ extern void func_02009650(void *dst, void *src, u32 n);
 u32 func_020a51d4(void *a, u32 b)
 {
     E *e;
-    u32 r;
+    u8 r;
     u8 *p;
     u8 *q;
     s32 t;

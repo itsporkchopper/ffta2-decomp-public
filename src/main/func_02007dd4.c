@@ -8,7 +8,6 @@ extern char abs_00001000[];
 extern char abs_00000400[];
 extern char abs_027e1380[];
 
-#pragma opt_propagation off
 u32 func_02007dd4(u32 n)
 {
     switch (n) {
@@ -22,21 +21,19 @@ u32 func_02007dd4(u32 n)
     case 3:
         return 0x2000000;
     case 4: {
-        u32 a = (u32)data_027e0000;
-        s32 k = (s32)abs_00001000;
-        s32 m = (s32)abs_00000400;
-        u32 e = a + 0x3f80 - m;
-
-        if (k == 0) {
-            if (a < (u32)abs_027e1380) {
-                a = (u32)abs_027e1380;
+        u32 irq = (u32)data_027e0000 + 0x3f80 - (s32)abs_00000400;
+        u32 sys;
+        if ((s32)abs_00001000 == 0) {
+            sys = (u32)data_027e0000;
+            if (sys < (u32)abs_027e1380) {
+                sys = (u32)abs_027e1380;
             }
-            return a;
+        } else if ((s32)abs_00001000 < 0) {
+            sys = (u32)abs_027e1380 - (s32)abs_00001000;
+        } else {
+            sys = irq - (s32)abs_00001000;
         }
-        if (k < 0) {
-            return (u32)abs_027e1380 - k;
-        }
-        return e - k;
+        return sys;
     }
     case 5:
         return 0x27ff680;
@@ -45,4 +42,3 @@ u32 func_02007dd4(u32 n)
     }
     return 0;
 }
-#pragma opt_propagation reset

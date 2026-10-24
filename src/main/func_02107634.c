@@ -17,6 +17,7 @@ extern u16 func_0201ead8(void);
 extern void func_020a2ae8(s32);
 
 #pragma opt_common_subs off
+#pragma opt_loop_invariants off
 void func_02107634(s32 a, s32 b)
 {
     s32 arr[8];
@@ -29,10 +30,10 @@ void func_02107634(s32 a, s32 b)
     n = 0;
     f = 1;
     if (data_02132410.f8->f4 == 2) func_0210a3b0(10);
-    g = data_02132410.f8;
     i = 0;
     goto cond;
 body:
+    g = data_02132410.f8;
     if (g->fa24[i] == 0) {
         arr[n] = i;
         if (i == g->fa10) cur = n;

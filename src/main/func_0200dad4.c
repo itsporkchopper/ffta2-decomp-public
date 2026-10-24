@@ -8,21 +8,26 @@ typedef struct {
 
 typedef struct { s16 a, b, c, d; } P;
 
-typedef struct {
-    u16 cnt;
-    u16 pad2;
-    u32 pad4[3];
-    u32 numer;
-    u32 numer_h;
-    u32 denom;
-    u32 denom_h;
-    u32 res;
-} D;
-
 extern T data_021209d0;
 extern u32 func_02008b2c(void);
 extern void func_02008b40(u32);
 
+static inline void setdiv(u32 n, u32 d)
+{
+    *(vu16 *)0x4000280 = 0;
+    *(vu32 *)0x4000290 = n;
+    *(volatile u64 *)0x4000298 = d;
+}
+static inline void waitdiv(void)
+{
+    while (*(vu16 *)0x4000280 & 0x8000) {
+    }
+}
+static inline s32 divres(void)
+{
+    waitdiv();
+    return *(volatile s32 *)0x40002a0;
+}
 void func_0200dad4(P *p)
 {
     u32 s;
@@ -32,30 +37,20 @@ void func_0200dad4(P *p)
     }
     s = func_02008b2c();
     if (p->c != 0) {
-        ((D *)0x4000280)->cnt = 0;
-        ((D *)0x4000280)->numer = 0x10000000;
-        ((D *)0x4000280)->denom = p->c;
-        ((D *)0x4000280)->denom_h = 0;
+        setdiv(0x10000000, (u32)p->c);
         data_021209d0.f1c = p->a;
         data_021209d0.f20 = p->c;
-        while (((volatile D *)0x4000280)->cnt & 0x8000) {
-        }
-        data_021209d0.f24 = ((D *)0x4000280)->res;
+        data_021209d0.f24 = divres();
     } else {
         data_021209d0.f1c = 0;
         data_021209d0.f20 = 0;
         data_021209d0.f24 = 0;
     }
     if (p->d != 0) {
-        ((D *)0x4000280)->cnt = 0;
-        ((D *)0x4000280)->numer = 0x10000000;
-        ((D *)0x4000280)->denom = p->d;
-        ((D *)0x4000280)->denom_h = 0;
+        setdiv(0x10000000, (u32)p->d);
         data_021209d0.f28 = p->b;
         data_021209d0.f2c = p->d;
-        while (((volatile D *)0x4000280)->cnt & 0x8000) {
-        }
-        data_021209d0.f30 = ((D *)0x4000280)->res;
+        data_021209d0.f30 = divres();
     } else {
         data_021209d0.f28 = 0;
         data_021209d0.f2c = 0;

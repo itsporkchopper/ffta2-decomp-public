@@ -1,11 +1,13 @@
 #include "types.h"
+#pragma opt_propagation off
 typedef struct { u8 a, b, c, d; } E;
 typedef struct { u8 pad[0x1100c]; E e[1]; } G;
 extern G *data_02131168;
 s32 func_020c08a0(u16 *a, u16 *b)
 {
-    G *g = data_02131168;
-    E *t = g->e;
-    u32 da = t[*a].d; u32 db = t[*b].d;
-    if (da < db) return -1; if (da > db) return 1; return 0;
+    E *pa = &data_02131168->e[*a];
+    E *pb = &data_02131168->e[*b];
+    if (pa->d < pb->d) return -1;
+    if (pa->d > pb->d) return 1;
+    return 0;
 }

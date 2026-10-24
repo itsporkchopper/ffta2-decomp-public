@@ -5,19 +5,19 @@ typedef struct { u16 f0; u16 n; u32 pad; E e[1]; } S;
 extern void func_02009650(void *dst, void *src, u32 n);
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void func_020ecd60(S *s)
 {
-    s32 j = 0;
-    s32 i;
+    s32 i = 0;
     goto c1;
 b1:
     {
-        E *e = &s->e[j];
-        j++;
+        E *e = &s->e[i];
+        i++;
         if (e->b1 != 0) e->b1--;
     }
 c1:
-    if (j < s->n) goto b1;
+    if (i < s->n) goto b1;
     i = 0;
     goto c2;
 b2:

@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x10]; u8 *f10; u8 pad2[0x0c]; } E;
 extern E data_0212e4e8[];
 
 extern s32 func_020fa2ac(s32, s32);
-extern void func_02084888(void);
+extern void func_02084888(s32);
 extern s32 func_02084a98(void);
 extern s32 func_02084844(s32);
 extern u32 func_02002cc0(s32, s32);
@@ -35,7 +35,7 @@ s32 func_020850f8(s32 id, s32 *out1, s32 *out2)
         }
         return func_020fa2ac(1, 0);
     }
-    func_02084888();
+    func_02084888(id);
     if (func_02084a98() != 2) {
         return 0;
     }

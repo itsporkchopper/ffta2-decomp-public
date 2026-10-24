@@ -1,7 +1,5 @@
 #include "types.h"
-
-extern void func_0208a49c(s32, s32, s32, s32);
-
+extern void func_0208a49c(u8, s32, s32, s32);
 void func_0208a55c(s32 a, s32 b, s32 c)
 {
     s32 t = 3;

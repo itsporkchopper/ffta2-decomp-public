@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_common_subs off
+#pragma opt_strength_reduction off
 extern struct { u32 pad[1]; u32 f4; } data_02131104;
 extern u32 func_020850f8(u32 a, s32 b, s32 c);
 extern u32 func_020b7818(u32 a, s32 b, u8 *c, s32 d);
@@ -27,15 +29,10 @@ typedef struct {
 typedef struct {
     u8 pad : 1;
 } Bit;
-#pragma opt_strength_reduction off
-#pragma opt_propagation off
-#pragma opt_common_subs off
 s32 func_020be22c(S *self, A *a, u8 *b)
 {
-    s32 z;
     s32 j;
     s32 i;
-    u8 *p;
     u32 r;
     a->f2c = 2;
     a->f30 = 8;
@@ -43,15 +40,13 @@ s32 func_020be22c(S *self, A *a, u8 *b)
     a->f31 = 0;
     self->lo = func_020b7818(self->f7c, 0x80, (u8 *)self + 0x1c4 + 0x400, (self->f5b0 + 0x81) & 0xff);
     j = i;
-    p = b + 0x10c;
-    z = 0;
     goto cond;
 body:
     {
-        *(u32 *)(b + i * 4 + 4) = func_020850f8((u16)(*(u16 *)((u8 *)self + j * 2 + 0x500 + 0xc4) + 0x2f8 + 0x2800), z, z);
+        *(u32 *)(b + i * 4 + 4) = func_020850f8((u16)(*(u16 *)((u8 *)self + j * 2 + 0x500 + 0xc4) + 0x2f8 + 0x2800), 0, 0);
         *(u16 *)(b + i * 2 + 0x408) = j + 0xa;
         r = func_020b77a4(self->f7c, *(u16 *)((u8 *)self + j * 2 + 0x500 + 0xc4));
-        ((Bit *)(p + 0x400))->pad = 1;
+        ((Bit *)(b + 0x10c + 0x400))->pad = 1;
         *(u32 *)(b + i * 4 + 0x204) = r;
         i++;
         j++;

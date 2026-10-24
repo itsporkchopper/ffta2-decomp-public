@@ -6,7 +6,7 @@ typedef struct K {
 } K;
 extern K data_02125fe4;
 extern void func_02009594(void *p, u32 v, u32 n);
-extern void func_0201eab4(void);
+extern void func_0201eab4(s32 a);
 
 void func_0201e858(void)
 {
@@ -18,5 +18,5 @@ void func_0201e858(void)
     k->fe = 0xff0;
     k->f8 = 0x2fff;
     k->f14 = 0;
-    func_0201eab4();
+    func_0201eab4(0);
 }

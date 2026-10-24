@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 
 typedef struct {
     u16 h0;
@@ -22,10 +24,8 @@ typedef struct {
 
 extern R *func_020cb3bc(u32 h);
 
-#pragma opt_strength_reduction off
 s32 func_020b63c0(u8 *o, u32 id)
 {
-    u32 m;
     s32 i;
     R *r;
     u32 v;
@@ -33,7 +33,6 @@ s32 func_020b63c0(u8 *o, u32 id)
     if (id == 0 || id == 0x80) {
         return 1;
     }
-    m = id & 0x80;
     i = 0;
     goto cond;
 body:
@@ -49,7 +48,7 @@ body:
         if (r->h0 == id) {
             return 1;
         }
-        if (m == 0) goto next;
+        if ((id & 0x80) == 0) goto next;
         v = 0;
         switch (id - 0x81) {
         case 0: v = r->a7; break;

@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_propagation off
+#pragma opt_loop_invariants off
 
 typedef struct {
     u16 h0;
@@ -27,7 +29,6 @@ u32 func_020b7218(s32 n, E *buf, E *out, void *w, u16 sel, void *unused)
 {
     u32 a;
     s32 b;
-    s32 s;
     s32 flag;
     u32 i;
     u32 cnt;
@@ -40,16 +41,15 @@ u32 func_020b7218(s32 n, E *buf, E *out, void *w, u16 sel, void *unused)
         sel = func_020b4e18(w, 0x1d);
         flag = 1;
     }
-    s = sel;
     i = 0;
     goto cond;
 body:
     if (flag != 0) {
         if (buf->f4) goto next;
-        if (buf->f0 && s <= buf->b4) goto next;
+        if (buf->f0 && sel <= buf->b4) goto next;
     } else {
         if (buf->f4) goto next;
-        if (buf->f0 && s < buf->b4) goto next;
+        if (buf->f0 && sel < buf->b4) goto next;
     }
     if (!buf->f1 && b != 0) goto next;
     if (buf->f3) {

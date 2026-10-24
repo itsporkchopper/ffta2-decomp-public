@@ -19,9 +19,9 @@ extern Q *func_0207b9a0(S *s, Q *q);
 extern void *func_0207c150(u32 id, L *l);
 extern s32 func_0207c0e0(u32 id, E *e);
 
+#pragma opt_propagation off
 void func_0207c194(S *s, L *l)
 {
-    u8 *b;
     s32 i;
     Q *q;
     u32 t = s->b35;
@@ -32,11 +32,10 @@ go:
     goto qcond;
 qbody:
     i = 0;
-    b = (u8 *)q + 0x66;
     goto icond;
 ibody:
-    if (func_0207c150(*(u16 *)(b + i * 0x38), l) == 0) {
-        if (func_0207c0e0(*(u16 *)(b + i * 0x38), &l->e[l->n]) != 0) l->n++;
+    if (func_0207c150(*(u16 *)((u8 *)q + 0x66 + i * 0x38), l) == 0) {
+        if (func_0207c0e0(*(u16 *)((u8 *)q + 0x66 + i * 0x38), &l->e[l->n]) != 0) l->n++;
     }
     i++;
 icond:

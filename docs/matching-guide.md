@@ -1173,3 +1173,43 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   compare. A dead `t = 0; goto out;` after a goto loop gives `blt body; b
   out`. func_0200f1ac (leaf wait loop holding the pool address in ip) may
   be SDK RTC code.
+- Batch 403 (14/15): the open "ROM loads a constant/global into r1 where
+  mwcc uses r0" pattern was a hidden pass-through arg in four functions
+  (r0 still held the param at the next `bl`): func_02084844(id),
+  func_02084888(id), func_01ff92cc(buf). Run the pragma sweep on
+  alternate spellings too: `m->f18 * t` scored worse alone but matched
+  with opt_propagation off; a base/mul swap matched with the base inline
+  (`*(u16 *)((u8 *)q + 0x66 + i * 0x38)`) plus opt_propagation off; a
+  global inline (`data_X->s[i]`) with opt_loop_invariants off fixed a
+  pool/mvn init order; a u8 stack param fixed an entry param-copy order.
+  `(u32)(u8)a` as a call arg puts the `and #0xff` before the other arg
+  setup (`(u8)a` and `a & 0xff` do not). `u32 t = (u16)(o->ec >> 1)`
+  gives `lsl #15; lsr #16`.
+- Batch 405 (15/15): sort comparators that load `*a` by ldrh but `*b` by
+  ldrb (func_020c0450 family) match with two pointer locals `E *pa =
+  &data_02131168->e[*a]; E *pb = &data_02131168->e[*b];` comparing
+  `pa->X` with `pb->X`, plus file-level `#pragma opt_propagation off`.
+  Writing the global or base inline at each use instead of a hoisted
+  local, dropping the draft's pragmas and re-sweeping fixed five
+  loop-init/register diffs (usually opt_loop_invariants and/or
+  opt_strength_reduction off). Also try narrow function return types
+  (u8) in the type search; a pool register live at a `bl` was a hidden
+  pointer arg.
+- Batch 404 (11/15): read args left in r0/r1 at a `bl`: `mov r0,r9`
+  before popeq meant the callee takes 0; `mov r0,#0` live into a call
+  meant `f(0)`; a bitfield word left in r0 meant the callee takes the
+  struct by value. Copy matched siblings' extern signatures (u8/s8
+  params). The hoisted `mov rK,#2` before `add rB,sp,#6` loop-init order
+  matched as `(buf + 6)[k]` inline with opt_loop_invariants and
+  opt_strength_reduction off. A u8 temp for a 5th (stack) arg closed two
+  functions. On macOS, search scripts using multiprocessing must use the
+  'fork' context (or an `if __name__ == "__main__"` guard): the default
+  spawn re-runs an unguarded script and forks without limit.
+- Batch 407 (9/15): store order and a register swap can need two edits
+  at once: the right store order alone scored worse until a dead
+  duplicate constant store (`t.f0 = 1;`) was added before it, which
+  one-move hill climbs miss. Computing a call arg into its own variable
+  first (`cx = cx - px;`) fixed operand and register order. A param
+  reused as the loop counter with `if (flag) { flag = 0; goto c2; } flag
+  = 0;` fixed a load register. Block-local `G *g` plus the eq-first
+  comma ternary under propagation off fixed a cmov.

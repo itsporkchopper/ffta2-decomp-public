@@ -1,10 +1,10 @@
 #include "types.h"
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 typedef struct { u8 pad[0x2e0]; u32 key; u8 pad2[0x2f2 - 0x2e4]; u8 :2; u8 f2f2 : 1; u8 : 5; u8 pad3[1]; } B;
 typedef struct { u8 e[0x90]; B b[0x18]; } G;
 extern G *data_0213050c;
 extern struct { u8 pad[0x14]; s32 f14; } data_02130174;
-#pragma opt_strength_reduction off
-#pragma opt_lifetimes off
 void func_020ad95c(u32 *list, s32 n) {
     s32 j;
     s32 i;
@@ -13,13 +13,12 @@ void func_020ad95c(u32 *list, s32 n) {
     goto cond;
 body:
     {
-        G *g = data_0213050c;
         u32 k = list[i];
         j = 0;
         goto cond2;
     body2:
         {
-            B *b = &g->b[j];
+            B *b = &data_0213050c->b[j];
             if (b->key == k) {
                 b->f2f2 = 0;
                 goto next;

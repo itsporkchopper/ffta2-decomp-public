@@ -16,7 +16,8 @@ extern s32 func_020928bc();
 extern E *func_02092c9c();
 extern s32 func_02092cfc();
 #pragma opt_strength_reduction off
-static inline BOOL isb2(O *o) { return ((volatile O *)o)->b15 == 2; }
+static inline BOOL isb2(u8 v) { return v == 2; }
+#pragma opt_propagation off
 void func_02092dbc(O *o)
 {
     T t;
@@ -58,9 +59,9 @@ top:
     if (o->f18 & 1) return;
     e = &t.q[head];
     if (e->cost == -1) return;
-    d = 0;
     head++;
     if (head >= 0x100) head = 0;
+    d = 0;
     p = (u8 *)o + 0x14;
     goto cond;
 body:
@@ -84,7 +85,7 @@ okm:
     cost = e->cost + (s32)r;
     if (!(b2.flags & 2)) goto acc;
     if (o->b15 == 4 || o->b15 == 3) goto acc;
-    if (isb2(o)) goto acc;
+    if (isb2(o->b15)) goto acc;
     if (o->mode != 3) goto next;
 acc:
     r = func_02092c9c(&t, head, nx, ny);

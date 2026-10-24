@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 typedef struct { s16 h0; u8 p2[0x16]; s32 f18; s32 f : 1; } M;
 extern s16 data_02114774[];
 extern s32 func_0201ecf0(void *);
@@ -12,7 +13,7 @@ BOOL func_0208c608(M *m)
         func_0208fc00(m->h0);
     } else {
         s32 t = data_02114774[((u16)m->h0 >> 4) * 2];
-        func_0208fc00(0x1000 - ((u32)(t * m->f18) >> 12));
+        func_0208fc00(0x1000 - ((u32)(m->f18 * t) >> 12));
     }
     return func_0201ecf0(m) != 0;
 }

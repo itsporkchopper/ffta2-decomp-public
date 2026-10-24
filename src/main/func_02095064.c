@@ -11,7 +11,8 @@ body:
         func_020951fc(p[0] & 0xf, p[1] & 0xf, (p[1] >> 4) & 0xf);
         p += 2;
     } else {
-        func_02094eb4(p[0], p[1] & 0xf, (p[1] >> 4) & 0xf, p[2] & 0xf, (p[2] >> 4) & 0xf);
+        u8 a4 = (p[2] >> 4) & 0xf;
+        func_02094eb4(p[0], p[1] & 0xf, (p[1] >> 4) & 0xf, p[2] & 0xf, a4);
         p += 3;
     }
     if (p[0] == 0xff) return;

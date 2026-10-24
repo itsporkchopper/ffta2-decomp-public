@@ -28,7 +28,8 @@ body:
     p++;
     if (cx == x) return cy;
     if (cx > x) {
-        return py + func_02002c84((cy - py) * (x - px), cx - px);
+        cx = cx - px;
+        return py + func_02002c84((cy - py) * (x - px), cx);
     }
     px = cx;
     py = cy;

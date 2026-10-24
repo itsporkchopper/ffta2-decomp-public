@@ -9,6 +9,6 @@ void func_02093b84(s32 a)
     func_020938d0();
     data_0212ef38.h20 = 0;
     if (a == 0) return;
-    func_020bcae0();
+    func_020bcae0(0);
     func_020d3b50(0);
 }

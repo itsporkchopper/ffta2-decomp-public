@@ -179,8 +179,6 @@ Still open:
   param the lower callee-saved register; declaration permutation does not
   fix it.
 - Loop-init order where the recipes above do not help.
-- Sort comparators that load `*a` first by ldrh but `*b` first by ldrb
-  (func_020c0450 family).
 - A jump-table entry targeting a `b end` that mwcc threads straight to the
   end (func_ov012_02135218).
 - Large spill-heavy functions (0x800+ bytes) whose stack slot choice and

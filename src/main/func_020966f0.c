@@ -17,10 +17,10 @@ extern s32 func_0209648c(u32 i, u32 b, u32 c, u32 d, u32 e);
 extern void func_02095be4(s32 p);
 
 #pragma opt_common_subs off
+#pragma opt_loop_invariants off
 s32 func_020966f0(u32 a)
 {
     s32 p;
-    u32 m;
     Q *q;
     s32 i;
     s32 n;
@@ -34,10 +34,9 @@ s32 func_020966f0(u32 a)
     }
     n = func_02096a58(2);
     i = 0;
-    m = a & 0x3f;
     goto cond;
 body:
-    if (m == 0) {
+    if ((a & 0x3f) == 0) {
         if (q->f2) goto next;
     } else {
         if (q->f3 == 0) goto next;

@@ -10,8 +10,6 @@ extern BOOL func_020f3234(u32 id);
 extern s32 func_020d0bf8(u16 id);
 u32 func_020f32c0(u32 id)
 {
-    u16 k;
-    const E *tab;
     u32 i;
     R *r;
     T *t;
@@ -26,13 +24,11 @@ r8:
     return 8;
 ok:
     i = 0;
-    k = id + 0x2e0;
-    tab = data_0211b1e8;
     goto cond;
 body:
-    e = &tab[i];
+    e = &data_0211b1e8[i];
     if (t->type == e->type) {
-        if (e->flag != 0 || func_020d0bf8(k) == 0) {
+        if (e->flag != 0 || func_020d0bf8(id + 0x2e0) == 0) {
             if (e->th == 0xff) goto found;
             if (r->st != 2) goto found;
             if ((s32)(t->b0d - r->b1) >= e->th) goto next;

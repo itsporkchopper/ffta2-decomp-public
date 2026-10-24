@@ -34,9 +34,10 @@ u32 func_02106fdc(u32 a, u32 b, s32 c, u32 d)
     Q q;
     u32 r;
     func_02009594(&t, 0, 0x24);
-    t.f1c = 1;
-    t.fc = 0;
+    t.f0 = 1;
     t.f4 = 0;
+    t.fc = 0;
+    t.f1c = 1;
     t.f10 = 0x7fff;
     t.f12 = 0x7fff;
     t.f0 = 1;

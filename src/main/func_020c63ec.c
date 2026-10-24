@@ -3,7 +3,7 @@
 #pragma opt_loop_invariants off
 extern s32 func_0206708c(u32 a);
 extern u32 func_020b4e18(u32 a, u32 b);
-extern s32 func_02048da8(void);
+extern s32 func_02048da8(u32);
 extern s32 func_02063d78(u32 a, u32 b, u32 c, u32 d, s32 e, s32 f, u32 g, void *h);
 extern s32 func_020636dc(u32 a, u32 b, u32 c, u32 d, s32 e, s32 f, u32 g, void *h, void *i);
 extern void func_02009650(u32 a, void *b, u32 n);
@@ -18,13 +18,15 @@ void func_020c63ec(u32 *a, S *s, s32 c, E *d, s32 n)
     u16 v;
     s32 i;
     u32 j;
+    u32 t;
     if (c != 0) {
         if (func_0206708c(s->f10) == 0) return;
     }
     if (s->f20 & 8) return;
     v = func_020b4e18(s->f10, 0x28);
-    if (v == 0) return;
-    switch (v) {
+    t = v;
+    if (t == 0) return;
+    switch (t) {
     case 0x336: case 0x337: case 0x338: case 0x339:
     case 0x341: case 0x343: case 0x344: case 0x346:
     case 0x348: case 0x34a: case 0x34b: case 0x34c:
@@ -32,7 +34,7 @@ void func_020c63ec(u32 *a, S *s, s32 c, E *d, s32 n)
     default:
         break;
     }
-    if (func_02048da8() != 0) {
+    if (func_02048da8(t) != 0) {
         if (func_02063d78(a[0], s->f10, 0xff, 0xff, -1, -1, s->f24, &v) == 0) return;
     } else {
         func_02009650(func_020b4e18(s->f10, 0x27), buf, 0xc);

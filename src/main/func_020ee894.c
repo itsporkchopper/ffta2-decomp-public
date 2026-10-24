@@ -13,7 +13,10 @@ E *func_020ee894(u8 *g, u32 b, u32 c, u8 d)
     T *t;
     s32 r;
     u32 k = 4; u32 z, o;
-    switch (c) { default: z = 0; break; case 0: z = 1; } e = func_020ee7b8(g, c != 0, d, z, 5);
+    o = c;
+    if (o) o = c;
+    switch (o) { default: z = 0; break; case 0: z = 1; }
+    e = func_020ee7b8(g, c != 0, d, z, 5);
     if (e == 0) return 0;
     e->f10->f10 = *(u32 *)(g + 0x6e0);
     e->f10->f14 = *(u32 *)(g + 0x6e4);
