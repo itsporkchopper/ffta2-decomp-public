@@ -22,17 +22,17 @@ void func_ov006_021344fc(u32 a, s32 x, s32 y, u32 f)
 {
     S s;
     func_02009594(&s, 0, 0x28);
+    s.f18 = 1;
+    s.f10 = 0;
     s.h0 = x << 3;
     s.h2 = y << 3;
     s.h4 = 0;
     s.b6 = 0;
     s.f24 = f;
     if (a == 1) { s.f8 = func_020fa2ac(a); } else { func_020850f8((u16)a, &s.f8, &s.f14); s.h1c = a; }
-    s.f10 = 0;
     s.bc = 0;
     s.bd = 0;
     s.f10 = 0;
-    s.f18 = 1;
     s.f18 = 1;
     func_02056fb4(&s);
 }

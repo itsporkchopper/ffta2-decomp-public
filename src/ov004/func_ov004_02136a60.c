@@ -1,12 +1,15 @@
 #include "types.h"
 extern u32 data_ov004_0213dee4[];
-extern s32 func_020a4120(void *a, void *b, u32 c);
+extern s32 func_020a4120(void *a, void *b, u32 c, s32 d);
 extern u8 func_020a3828(s32 a, void *b, s32 c);
 typedef struct { s16 a; s16 b; s8 c; u8 pad; s16 d; s32 e; u32 pad2; } S;
 typedef struct { s16 a, b; s16 c; s8 d, e; } Loc;
 s32 func_ov004_02136a60(S *p, s32 unused, u8 *out, s32 idx)
 {
-    u8 *q; u32 t; s32 r; Loc l; s32 off;
+    u8 *q;
+    u32 t;
+    s32 r;
+    Loc l;
     l.a = 0;
     t = data_ov004_0213dee4[idx];
     l.b = p->a;
@@ -14,8 +17,8 @@ s32 func_ov004_02136a60(S *p, s32 unused, u8 *out, s32 idx)
     l.d = p->c;
     l.e = 1;
     q = (u8 *)p + 0x10;
-    off = p->e;
-    r = func_020a4120(&l, q, t);
-    *out = func_020a3828(r, q + off, p->d);
+    q += p->e;
+    r = func_020a4120(&l, (u8 *)p + 0x10, t, 1);
+    *out = func_020a3828(r, q, p->d);
     return r;
 }

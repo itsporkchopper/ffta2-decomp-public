@@ -1,7 +1,8 @@
 #include "types.h"
 extern s32 func_020f5e4c(u32 id);
-#pragma opt_strength_reduction off
 #pragma opt_common_subs off
+#pragma opt_propagation off
+#pragma opt_strength_reduction off
 u32 func_ov007_02141b2c(u8 *s, s32 flag)
 {
     s32 lim;
@@ -21,9 +22,9 @@ u32 func_ov007_02141b2c(u8 *s, s32 flag)
     if (flag != 0) lim = 0;
     else lim = 0x200;
     i = 0;
-    b = s + 0x88;
     goto cond;
 body:
+    b = s + 0x88;
     v = func_020f5e4c(*(u16 *)(b + i * 4));
     if (v == 0xffff) goto next;
     if (flag != 0) {
@@ -39,8 +40,8 @@ next:
     i++;
 cond:
     if (i < 400) goto body;
+    if (best != 400) { b = s + 0x88; return *(u16 *)(b + best * 4); }
     b = s + 0x88;
-    if (best != 400) return *(u16 *)(b + best * 4);
     if (flag != 0) i = *(u16 *)(s + 0x6ca);
     else i = *(u16 *)(s + 0x6c8);
     return *(u16 *)(b + i * 4);

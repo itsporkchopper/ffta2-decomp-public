@@ -1,4 +1,8 @@
 #include "types.h"
+#pragma opt_common_subs off
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 
 typedef struct {
     u8 a, b, c;
@@ -8,10 +12,8 @@ extern u8 *func_020cb344(u32 a);
 extern void func_020b0b90(u32 a, u32 b);
 extern void func_020b0b7c(u32 a, u32 b);
 
-#pragma opt_strength_reduction off
-void func_ov007_02136964(u32 a, u32 b)
+void func_ov007_02136964(u32 a, u32 b, u32 i)
 {
-    u32 i;
     E *t;
     u8 *p;
     p = func_020cb344(b);
@@ -33,4 +35,3 @@ body:
 cond:
     if (i < 9) goto body;
 }
-#pragma opt_strength_reduction reset

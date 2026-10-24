@@ -9,7 +9,7 @@ typedef struct {
 } S;
 extern S *data_ov003_0213f0a0;
 extern void func_ov003_02133760(u32 a);
-extern void func_ov003_02133740(void);
+extern void func_ov003_02133740(s32 v);
 extern void func_ov003_02137538(s32 a, u32 b);
 extern u32 func_020d3a5c(void);
 extern void func_0204d684(u32 a, Buf *b);
@@ -78,7 +78,7 @@ void func_ov003_0213cf94(u8 *p, u32 x)
         func_020b02dc(o4, t, 0);
         data_ov003_0213f0a0->f390 = 1;
         data_ov003_0213f0a0->f392 = 1;
-        func_ov003_02133740();
+        func_ov003_02133740(1);
         func_ov003_02137538(data_ov003_0213f0a0->cur, x);
     }
     if (data_ov003_0213f0a0->cur < 0) {
@@ -86,7 +86,7 @@ void func_ov003_0213cf94(u8 *p, u32 x)
         if (data_ov003_0213f0a0->f390 != 0) {
             data_ov003_0213f0a0->f390 = 0;
             data_ov003_0213f0a0->f392 = 0;
-            func_ov003_02133740();
+            func_ov003_02133740(0);
         }
         data_ov003_0213f0a0->prev = -1;
     }

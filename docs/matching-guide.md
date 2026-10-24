@@ -1377,3 +1377,22 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   LICM appends it to the preheader in that order. `u32 s = (u16)(a << 1)`
   reproduces a kept `a<<17` + `lsr #16`. Reusing an existing pointer
   variable as a scratch temp fixed an mla operand order.
+- Batch 422 (9/15): run the pragma sweep on every alternative spelling:
+  `d = &dst; s = &src; *d = *s;` after the early return plus
+  opt_propagation off gave a dest-first pool order; `e->f = i == sel ? 0
+  : (i = i, 1)` plus propagation and common_subs off matched with `s32 n`
+  declared before `s32 i`. A cmov-chosen multiplier with the clamp
+  constant loaded after the multiply: `if (t == 4) v = x * 10; else v = x
+  * 100;` (mwcc merges into one smulbb). A stack arg the ROM loads into a
+  free callee-saved register needs a block-local pointer `{ u8 *p =
+  data_X; f(p, p, ...); }`. A local in the wrong callee-saved register
+  was fixed by reusing the param as the later temp (`id = f();`).
+- Batch 424 (15/15): five were hidden args (func_020a4120 takes 4,
+  func_020e7c90 takes 3 with b passed through, func_020fa2ac is (a, 0),
+  func_020880bc is (2, 0), func_ov003_02133740(v) takes the value just
+  stored). Raw offset arithmetic rewritten as a typed struct array (`E
+  e[6]; e[i].busy`) under opt_lifetimes + loop_invariants +
+  strength_reduction off fixed a two-loop counter register. `q = base; q
+  += p->e;` instead of a separate off local fixed a q/off swap. A dead
+  duplicate store (`t.h = 1;` twice) or `((volatile T4 *)&t)->b[k]` on two
+  byte stores fixed store-order swaps.

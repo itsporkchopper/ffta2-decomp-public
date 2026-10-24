@@ -44,30 +44,28 @@ void func_ov004_021355c8(C *self, s32 id)
     u8 bytes[2];
     u32 r;
 
-    s32 one = 1;
-    s32 zero = 0;
-    s32 two = 2;
     func_02084e74((u16)id, &u);
     func_02009594(&t, 0, 0x24);
     t.f3 = 1;
     t.f0 = 0;
     t.f1 = 0;
-    t.d = two;
-    t.g = zero;
-    t.h = one;
+    t.h = 1;
+    t.g = 0;
+    t.h = 1;
     t.e = 0x7fff;
     t.f = 0x7fff;
-    t.b = zero;
-    t.a = one;
-    t.c = one;
+    t.b = 0;
+    t.d = 2;
+    t.a = 1;
+    t.c = 1;
     h = func_02054da8(&t, &u);
-    func_02054f48(h, zero);
+    func_02054f48(h, 0);
     func_0205370c(h);
     {
-        
+        s32 k = 1;
         for (;;) {
             if (func_0205355c(h) == 2) break;
-            self->cb(one);
+            self->cb(k);
         }
     }
     self->cb(0x1e);
