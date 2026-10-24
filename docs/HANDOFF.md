@@ -1,37 +1,37 @@
 # Handoff
 
-State as of 2026-10-23 (local session, sonnet batch agents).
+State as of 2026-10-24 (local session, opus batch agents).
 Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
 
-- Matching decomp: 6754/7626 functions (88.6%), 968,548/1,508,502 bytes
-  (64.2%). `ninja` rebuilds a ROM with the original SHA-1
+- Matching decomp: 7080/7626 functions (92.8%), 1,091,640/1,508,502 bytes
+  (72.4%). `ninja` rebuilds a ROM with the original SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
 - Per module (`python3 tools/progress.py`):
 
   | module | funcs | notes |
   |---|---|---|
-  | main | 5574/6243 | first pass over every batch done (round 1 ended at batch 207) |
-  | itcm | 51/60 | leftovers only |
-  | ov000 | 60/81 | leftovers only |
+  | main | 5839/6243 | rounds 1-3 done; round 3 stopped after far batch 444 |
+  | itcm | 53/60 | leftovers only |
+  | ov000 | 64/81 | leftovers only |
   | ov002 | 1/1 | complete |
-  | ov003 | 84/116 | leftovers only |
-  | ov004 | 117/157 | leftovers only |
-  | ov005 | 59/74 | leftovers only |
-  | ov006 | 25/37 | leftovers only |
-  | ov007 | 268/295 | first pass done |
-  | ov008 | 61/70 | first pass done |
-  | ov009 | 16/18 | first pass done |
-  | ov010 | 14/15 | first pass done |
-  | ov011 | 219/237 | first pass done |
-  | ov012 | 70/76 | first pass done |
-  | ov013 | 126/137 | first pass done |
+  | ov003 | 89/116 | leftovers only |
+  | ov004 | 129/157 | leftovers only |
+  | ov005 | 67/74 | leftovers only |
+  | ov006 | 33/37 | leftovers only |
+  | ov007 | 274/295 | leftovers only |
+  | ov008 | 62/70 | leftovers only |
+  | ov009 | 16/18 | leftovers only |
+  | ov010 | 15/15 | complete |
+  | ov011 | 228/237 | leftovers only |
+  | ov012 | 72/76 | leftovers only |
+  | ov013 | 129/137 | leftovers only |
   | ov014 | 4/4 | complete |
   | ov015 | 5/5 | complete |
 
-- Remaining unmatched functions over 4 bytes, by best-draft score
-  (`match.py score`, aligned instruction diffs): about 237 without a draft
+- Remaining unmatched functions over 4 bytes, by best-draft score at the
+  start of round 2 (`match.py score`, aligned instruction diffs): about 237 without a draft
   (mostly large functions agents skipped), 183 at score 4 or less, 387 at
   5-20, 314 above 20. Drafts sit unregistered in `src/`; the next agent on a
   function starts from its draft.
@@ -119,10 +119,14 @@ Round 2 (2026-10-23, `batches_by_score.py 300`): done through batch 362.
 Model A/B (batches 401-402 near, 430-431 far; same prompts, balanced by
 score): Opus matched 11/15 near and 3/12 far (far scores cut 66%); Sonnet
 matched 5/15 near and 0/12 far (1%). Use Opus for remaining batches.
-Round 3 batches from `batches_by_score.py 400`: 401-408 near, 409-427 mid,
-428-429 new-mid/new-big, 430-455 far; 401, 402, 430, 431 are done.
+Round 3 (2026-10-23/24, `batches_by_score.py 400`, opus): 401-444 done and
+integrated (6773 -> 7080). Matched per batch: near 8-15 of 15, mid 3-15 of
+15, new-mid/new-big 1 of 4, far 0-10 of 12 (most 2-5). Not dispatched: far
+445-455 (stopped at the user's request). `match.py score` changed on
+2026-10-24: it now counts mismatched relocation targets and ignores pool
+words check accepts, so the score bands in the batch files are stale.
 
-Next: rerun `batches_by_score.py` for a fresh scan (it skips matched and
+Next: dispatch far 445-455, or rerun `batches_by_score.py` (pick N above 455) for a fresh scan (it skips matched and
 asm functions), then a near/mid pass with the newest guide lessons, which
 solved several patterns earlier agents had marked open. Keep at most 8
 agents: 11 at once pushed the load average past 200 on 10 cores and
