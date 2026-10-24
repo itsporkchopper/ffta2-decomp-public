@@ -6,7 +6,7 @@ typedef struct { u32 f0; u16 h4, h6; u8 b8, b9, b10, b11; } R;
 typedef struct { u8 p[0x44]; u16 h44[5]; } G;
 extern u32 func_020b4e18(G *, u32);
 extern s32 func_020efde8(G *, u32, u32, R *);
-u32 func_020efb70(G *g, u32 idx0)
+u32 func_020efb70(G *g, u8 idx0)
 {
     s32 k;
     u32 idx;
@@ -16,13 +16,9 @@ u32 func_020efb70(G *g, u32 idx0)
     s32 n;
     s32 j;
     u32 v;
-    idx = idx0;
     if (g == 0) return f;
-    {
-        u32 t = idx;
-        if (t >= 5) return f;
-        v = g->h44[t];
-    }
+    if (idx0 >= 5) return f;
+    v = g->h44[idx0];
     if (v < 1 || v > 0x19b) return 0;
     n = func_020efde8(g, v, 3, buf);
     j = f;
@@ -44,7 +40,7 @@ c1:
     j = 0;
     goto c2;
 b2:
-    if (j == idx) goto n2;
+    if (j == idx0) goto n2;
     v = g->h44[j];
     if (v < 1 || v > 0x19b) goto n2;
     n = func_020efde8(g, v, 3, buf);

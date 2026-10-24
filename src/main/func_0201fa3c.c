@@ -23,7 +23,7 @@ extern struct {
     u32 f4;
 } data_02126194;
 
-extern s32 func_02013fbc(void);
+extern s32 func_02013fbc(const u8 *s);
 extern s32 func_0201f590(u8 *a, u32 b);
 extern void func_02009650(void *src, void *dst, u32 n);
 
@@ -48,7 +48,7 @@ void func_0201fa3c(u8 *a, u32 *o0, u32 *o1, u32 *o2)
     u32 key;
     pl = &l;
     *(u32 *)((u8 *)pl + 8) = 0;
-    n = func_02013fbc();
+    n = func_02013fbc(a);
     idx = func_0201f590(a, data_02126194.f4);
     func_02009650(data_02126e30 + 8 + idx * 9, pl, 9);
     if (pl->flag == 0) {

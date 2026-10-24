@@ -40,7 +40,7 @@ extern const u8 data_02119bd9[][16];
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-s32 func_02045f50(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, s32 a5, s32 a6, s32 a7, s32 a8)
+s32 func_02045f50(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 a5, s32 a6, s8 a7, s32 a8)
 {
     u8 v39, v38, v37, v36, v35, v34, v33, v32, v31, v30;
     s32 arr[12];

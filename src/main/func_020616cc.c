@@ -116,9 +116,8 @@ c2:
         func_020a0798(1);
         func_0206d8f4(1);
         cb->fn(1);
-        r5 = (u16)t34;
-        px = &w.x13;
-        py = &w.y12;
+        r5 = t34;
+        r5 &= 0xffff;
         for (;;) {
             r4 = func_02061600(func_0201ead8());
             if (r4 & 2) {
@@ -128,7 +127,7 @@ c2:
                 break;
             }
             if (r4 & 1) {
-                func_0209050c(px, py);
+                func_0209050c(&w.x13, &w.y12);
                 if (func_020932d4(p->c0, w.x13, w.y12, r5) != 0) {
                     r6 = 1;
                     func_020a2ae8(1);

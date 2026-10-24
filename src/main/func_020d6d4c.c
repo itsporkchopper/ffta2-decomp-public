@@ -54,9 +54,9 @@ void func_020d6d4c(O *o)
         o->c.a = 0x1f;
     }
     setfog(rgb, o->c.a);
-    x = func_ov000_01ffeff4((u8 *)r + 0x94, o->f28) >> 12;
-    o->f1fc = x;
-    if (x > 0x7f) {
+    o->f1fc = func_ov000_01ffeff4((u8 *)r + 0x94, o->f28);
+    o->f1fc >>= 12;
+    if (o->f1fc > 0x7f) {
         o->f1fc = 0x7f;
     }
     i = 0;

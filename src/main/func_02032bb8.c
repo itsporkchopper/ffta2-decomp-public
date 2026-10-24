@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #pragma opt_lifetimes off
 #include "types.h"
 typedef struct { s32 a; s32 b; } P;
@@ -12,6 +13,7 @@ extern s32 func_ov000_01ffe35c(void);
 s32 func_02032bb8(O *o)
 {
     u8 *pb;
+    s32 z1;
     u8 *pa;
     u8 *d;
     s32 i;
@@ -22,11 +24,12 @@ s32 func_02032bb8(O *o)
     pa = d + 0x1fc;
     pb = d + 0x200;
     i = 0;
+    z1 = 0;
     goto cond;
 body:
     {
         off = i * 0xd8;
-        if (*(s32 *)(pa + off) == 0) o->p[i].a = 0;
+        if (*(s32 *)(pa + off) == 0) o->p[i].a = z1;
         else o->p[i].a = func_ov000_01ffe3bc(*(s32 *)(pa + off));
         if (*(s32 *)(pb + off) == 0) o->p[i].b = 0;
         else o->p[i].b = func_ov000_01ffe3bc(*(s32 *)(pb + off));

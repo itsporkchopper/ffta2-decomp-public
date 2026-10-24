@@ -34,9 +34,10 @@ void func_02010100(S *a) {
         if (buf == (u32 *)g->f20) {
             data_02120b20.f1c += 0x200;
             data_02120b20.f20 += 0x200;
-            if ((data_02120b20.f24 -= 0x200) == 0) return;
+            if ((data_02120b20.f24 -= 0x200) != 0) continue;
         } else {
-            if (func_0200fd64(a) == 0) return;
+            if (func_0200fd64(a) != 0) continue;
         }
+        return;
     }
 }

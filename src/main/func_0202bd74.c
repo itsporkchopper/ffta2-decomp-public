@@ -9,7 +9,7 @@ typedef struct { u16 id; s8 kind; } H;
 
 void *func_0202bd74(u8 *p, s32 n)
 {
-    s32 k = ((H *)p)->kind;
+    u16 k = ((H *)p)->kind;
     u32 id = ((H *)p)->id;
     u8 *o;
     s32 n2 = n;

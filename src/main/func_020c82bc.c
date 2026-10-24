@@ -2,7 +2,7 @@
 #pragma opt_propagation off
 typedef struct { u8 pad[4]; s16 h4; } L;
 typedef struct { u8 pad[0x20]; u32 f20; } R;
-extern L *func_020ca0dc(void);
+extern L *func_020ca0dc(u8 *s);
 extern s32 func_020c7be8(u8 *s, s32 i, u32 *id, u16 *h);
 extern R *func_020cb068(u32 h);
 extern s32 func_020c7d1c(u8 *s, s32 a, s32 b, u8 *c);
@@ -17,16 +17,13 @@ s32 func_020c82bc(u8 *self, s32 a, s32 b, s32 c, u16 *out, u8 *e, u8 *f)
     s32 r;
     R *x;
     u8 *f2 = f;
-    u8 t;
-    u8 ff;
+    u32 ff;
+    w.pr[0] = self[4];
+    w.pr[1] = self[5];
     ff = 0xff;
-    t = self[4];
-    w.pr[0] = t;
-    t = self[5];
-    w.pr[1] = t;
     w.pr[3] = ff;
     w.pr[2] = ff;
-    l = func_020ca0dc();
+    l = func_020ca0dc(self);
     j = i = 0;
     e2 = e;
     goto cd;

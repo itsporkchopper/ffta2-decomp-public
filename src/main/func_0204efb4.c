@@ -39,10 +39,11 @@ extern void func_0204a944(s32 v);
 s32 func_0204efb4(M *pp)
 {
     //DECL
+    u8 xy[2];
+    s32 fl;
     s32 i;
     O *ow;
     s32 b;
-    struct { volatile s32 fl; u8 xy[2]; } l;
     u32 k;
     s32 r;
     u32 t;
@@ -53,14 +54,14 @@ s32 func_0204efb4(M *pp)
 //ENDDECL
     a = 0;
     b = a;
-    l.fl = 0;
+    fl = 0;
     ow = p->ow;
     k = func_0201ead8();
     func_0201eae8();
     t = func_020ca450();
     if (p->state != 7 && p->b4 == 0 && (t & 4)) {
-        if (func_020ca3f8(&l.xy[1], &l.xy[0]) != 0) {
-            if (func_020ca90c(a, l.xy[1], l.xy[0]) == 0) k = 1;
+        if (func_020ca3f8(&xy[1], &xy[0]) != 0) {
+            if (func_020ca90c(a, xy[1], xy[0]) == 0) k = 1;
         }
     }
     if ((k & 1) || (p->b3 == 1 && (k & 2))) a = 1;
@@ -112,7 +113,7 @@ s32 func_0204efb4(M *pp)
         if (p->cbcc(p->ow) != 0) {
             p->state = 2;
             if (p->f10 == 0) {
-                if (l.fl == 0) p->timer = 0x3c;
+                if (fl == 0) p->timer = 0x3c;
                 else p->timer = 1;
             }
         }
@@ -173,8 +174,8 @@ s32 func_0204efb4(M *pp)
     case 8:
     s8:
         if (func_0204a934() != 0) {
-            l.fl = 1;
-            p->state = l.fl;
+            fl = 1;
+            p->state = fl;
             func_0204a944(0);
             goto l1;
         }
@@ -183,9 +184,9 @@ s32 func_0204efb4(M *pp)
         if (ow->b4 == 0) break;
         q = (Q *)&p->n;
         if (ow->f19c != 0 && k == 0 && t != 0) {
-            if (func_020ca3f8(&l.xy[1], &l.xy[0]) != 0) {
+            if (func_020ca3f8(&xy[1], &xy[0]) != 0) {
                 if (t & 1) {
-                    r = func_020ca7b4(ow->f19c, l.xy[1], l.xy[0], 1);
+                    r = func_020ca7b4(ow->f19c, xy[1], xy[0], 1);
                     if (r != -1) q->s6 = r;
                     if (q->sel != q->s6) {
                         ow->f1a4 = (q->sel > q->s6) ? 0xa : 0xb;
@@ -194,7 +195,7 @@ s32 func_0204efb4(M *pp)
                         func_020a2ae8(8);
                     }
                 } else if (t & 2) {
-                    r = func_020ca7b4(ow->f19c, l.xy[1], l.xy[0], 1);
+                    r = func_020ca7b4(ow->f19c, xy[1], xy[0], 1);
                     if (r == -1) k = 2;
                     else if (r == q->s4) k = 1;
                     else {

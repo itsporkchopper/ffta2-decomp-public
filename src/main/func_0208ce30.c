@@ -1,5 +1,4 @@
 #include "types.h"
-#pragma opt_lifetimes off
 
 extern void func_0208c688(void *, void *);
 extern void func_0208c6f4(void *, void *, s32);
@@ -101,9 +100,9 @@ s32 func_0208ce30(O *a)
     e = (Ent *)(base + 0xc + a->f16 * 0x3c);
     goto outer_cond;
 outer_body:
+    j = 0;
     func_0208c6f4(&P_, &tabB->e[e->f32], *(s32 *)((u8 *)a + 0xb4));
     func_0208c7f4(&P_, &tabC->e[e->f33], a->fc0);
-    j = 0;
     goto inner_cond;
 inner_body:
     {

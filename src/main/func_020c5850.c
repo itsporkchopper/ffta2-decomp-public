@@ -11,15 +11,16 @@ extern s32 func_020c56fc(S *s, s8 *buf, u32 x, u32 y);
 extern s32 func_02011d18(s32 v);
 extern void func_020c5714(S *s, s8 *buf, u32 x, u32 y, s32 v, u32 add);
 
-#pragma opt_strength_reduction off
+#pragma opt_propagation off
 #pragma opt_common_subs off
 void func_020c5850(S *s, s8 *buf, u32 c, u32 d, Pr *list, s32 count)
 {
+    s32 n;
+    s32 m1;
     u32 cx;
     s32 k;
     s32 t;
     O *o;
-    volatile s32 n;
     u32 flag;
     u32 cy;
     cx = func_020b5424(c, 0x2e) & 0xff;
@@ -29,6 +30,7 @@ void func_020c5850(S *s, s8 *buf, u32 c, u32 d, Pr *list, s32 count)
     if (t == -2) {
         return;
     }
+    m1 = -1;
     n = count;
     k = 0;
     goto cond;
@@ -50,7 +52,7 @@ body:
         if (flag != 0 && t > 0) {
             func_020c5714(s, buf, list[k].x, list[k].y, 2, 1);
         } else {
-            func_020c5714(s, buf, list[k].x, list[k].y, -1, 0);
+            func_020c5714(s, buf, list[k].x, list[k].y, m1, 0);
         }
     }
 next:

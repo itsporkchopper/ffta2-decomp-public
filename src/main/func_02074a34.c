@@ -7,7 +7,7 @@ extern void func_02009594(void *p, u32 v, u32 n);
 extern u8 *func_0205d828(u8 *a, u32 b);
 extern u8 func_0206deac(u32 a);
 extern void func_02059280(u8 *a);
-extern u32 func_020a0788(void);
+extern u8 func_020a0788(void);
 extern void func_02047dd8(void *a, u32 b);
 extern u32 func_0206558c(u32 a);
 extern void func_020727a0(u32 a, u32 b, u32 c);
@@ -52,7 +52,7 @@ u32 func_02074a34(u32 a, u8 *b, u32 c, u32 *d, u32 x, u32 f8, u32 t)
     u8 b38;
     u32 x2;
     u8 dir0;
-    u32 tk;
+    u8 tk;
     u32 z28;
     P *p;
     u32 r6;

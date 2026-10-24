@@ -96,6 +96,7 @@ s32 func_ov012_02135218(O *o, M *m)
             o->f1 = 0;
         }
     case 12:
+        if (o == 0) break;
         break;
     case 6:
         o->f3 = 1;

@@ -27,7 +27,6 @@ void func_02092dbc(O *o)
     s32 v28, v24, v20;
     s32 flag;
     s32 head;
-    u8 *p;
     s32 q;
     s32 i;
     s32 cost;
@@ -62,7 +61,6 @@ top:
     head++;
     if (head >= 0x100) head = 0;
     d = 0;
-    p = (u8 *)o + 0x14;
     goto cond;
 body:
     nx = e->x + data_0211a2fc[d].x;
@@ -81,7 +79,7 @@ okm:
     flag = 0;
     if (q != 0) flag = 1;
     func_02090384(&b1, e->x, e->y);
-    if (func_020928bc(&b2, &b1, e->x, e->y, nx, ny, p, o->f18) == 0) goto next;
+    if (func_020928bc(&b2, &b1, e->x, e->y, nx, ny, (u8 *)o + 0x14, o->f18) == 0) goto next;
     cost = e->cost + (s32)r;
     if (!(b2.flags & 2)) goto acc;
     if (o->b15 == 4 || o->b15 == 3) goto acc;
@@ -94,16 +92,16 @@ acc:
         cp.b3 = r->py;
         cp.h4 = r->h6;
         cp.h0 = r->cost;
-        v20 = func_020428e0(p, &b2);
-        if (func_02092cfc(&cp, e, flag, nx, ny, cost, &data_0211a2fc[d], v20, func_020428e0(p, &b1)) == 0) goto next;
+        v20 = func_020428e0((u8 *)o + 0x14, &b2);
+        if (func_02092cfc(&cp, e, flag, nx, ny, cost, &data_0211a2fc[d], v20, func_020428e0((u8 *)o + 0x14, &b1)) == 0) goto next;
     }
-    v24 = func_020428e0(p, &b2);
-    if (func_02092cfc(n, e, flag, nx, ny, cost, &data_0211a2fc[d], v24, func_020428e0(p, &b1)) == 0) goto next;
+    v24 = func_020428e0((u8 *)o + 0x14, &b2);
+    if (func_02092cfc(n, e, flag, nx, ny, cost, &data_0211a2fc[d], v24, func_020428e0((u8 *)o + 0x14, &b1)) == 0) goto next;
     n->b2 = e->x;
     n->b3 = e->y;
     n->h0 = cost;
-    v28 = func_020428e0(p, &b2);
-    n->h4 = e->h6 + func_02011d18(v28 - func_020428e0(p, &b1));
+    v28 = func_020428e0((u8 *)o + 0x14, &b2);
+    n->h4 = e->h6 + func_02011d18(v28 - func_020428e0((u8 *)o + 0x14, &b1));
     if (flag != 0) n->h4 += 0x40;
     if (t.tail >= 0x100) t.tail = 0;
     if (r == 0) r = &t.q[t.tail++];

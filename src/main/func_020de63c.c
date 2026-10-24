@@ -123,7 +123,7 @@ void func_020de63c(Obj *o, u8 a1, P *p)
             o->f1c = o->f1c + d;
         } else {
             o->f1c = o->f1c - d;
-            p->fc = d + ((rec->f4 - p->f0->f8) < 0 ? -(rec->f4 - p->f0->f8) : (rec->f4 - p->f0->f8));
+            { s32 q = rec->f4; q = p->f0->f8 - q; p->fc = d + (q < 0 ? -q : q); }
         }
     }
     o->f81 = a1;

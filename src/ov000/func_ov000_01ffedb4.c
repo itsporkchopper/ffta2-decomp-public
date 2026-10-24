@@ -1,39 +1,40 @@
 #include "types.h"
 #pragma opt_loop_invariants off
-typedef struct { s32 a; s32 b; } P;
-typedef struct { P *p[2]; u16 n[2]; u8 c[2]; } T;
+
+typedef struct { s32 x, y; } Pt;
+typedef struct {
+    Pt *p0;
+    Pt *p4;
+    u16 lim[2];
+    u8 n[2];
+} Curve;
 extern s32 func_02002cc0(s32, s32);
 extern s32 func_02002c84(s32, s32);
 
-s32 func_ov000_01ffedb4(T *t, s32 x, s32 k)
-{
-    P *e;
-    s32 px;
-    s32 py;
-    s32 cy;
-    s32 i;
+s32 func_ov000_01ffedb4(Curve *c, s32 x, s32 sel) {
+    Pt *p;
+    s32 px, py, i, cx, cy;
     s32 lim;
-    s32 v;
-    if (k == 0) e = t->p[0]; else e = t->p[1];
-    lim = t->n[k];
+    if (sel == 0) p = c->p0; else p = c->p4;
+    lim = c->lim[sel];
     if (lim != 0 && x > lim) {
         x = func_02002cc0(x, lim);
     }
-    cy = 0;
-    i = 0;
+    i = cy = 0;
     goto cond;
 body:
-    v = e->a;
-    cy = e->b;
-    e++;
-    if (v == x) return cy;
-    if (v > x) {
-        return py + func_02002c84((cy - py) * (x - px), v - px);
+    cx = p->x;
+    cy = p->y;
+    p++;
+    if (cx == x) return cy;
+    if (cx > x) {
+        cx = cx - px;
+        return py + func_02002c84((cy - py) * (x - px), cx);
     }
-    px = v;
+    px = cx;
     py = cy;
     i++;
 cond:
-    if (i < t->c[k]) goto body;
+    if (i < ((volatile Curve *)c)->n[sel]) goto body;
     return cy;
 }

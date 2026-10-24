@@ -23,7 +23,6 @@ void func_0209bed8(u32 arg, u32 unused, s32 flag)
     u32 f;
     u32 q;
     u16 a;
-    u32 t;
     if (data_0212eff8.fc != 0) return;
     r = func_02099128(0x18, func_0209c0ec, 0x84, 0);
     data_0212eff8.fc = r;
@@ -55,12 +54,12 @@ void func_0209bed8(u32 arg, u32 unused, s32 flag)
         a = a / 3;
         a = a * 2;
         if (flag == 0) a = a + 1;
-        t = a + 0x39;
+        a = a + 0xc739;
     } else {
         a = a - 0x16;
         a = a * 2;
         if (flag == 0) a = a + 1;
-        t = a + 0x47;
+        a = a + 0xc747;
     }
-    a = t + 0xc700; o->h14 = a; o->h14 = a; o->h14 = a;
+    o->h14 = a;
 }

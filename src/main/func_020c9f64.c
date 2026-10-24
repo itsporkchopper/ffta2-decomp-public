@@ -9,24 +9,26 @@ extern u16 func_020416a4(void *);
 #pragma opt_strength_reduction off
 void func_020c9f64(void *x, A *a, s32 y)
 {
+    E *base;
     u8 buf[0x400];
     s32 n;
     s32 i;
-    E *ee;
+    A *ee;
     u32 id;
     E *ent;
     s32 j;
     n = func_020b79d0(0x80, buf, x, y);
+    base = a->e;
     i = 0;
     goto ocond;
 obody:
-    ee = &a->e[i];
+    ee = (A *)((u8 *)a + i * sizeof(E));
     id = *(u16 *)(buf + i * 8);
     j = 0;
     goto icond;
 ibody:
-    ent = &a->e[j];
-    if (ent->h10 == id && ee->b19 == 0) {
+    ent = &base[j];
+    if (ent->h10 == id && ee->e[0].b19 == 0) {
         a->head = func_020415d8(a->head, ent);
         goto next;
     }

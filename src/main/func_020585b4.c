@@ -40,14 +40,14 @@ extern I *func_0203dc74(u32, u32, u32, u32, u32);
 
 static inline BOOL bit20(O *o) { return (func_020b4e18(func_0205d820(o), 8) & 0x20) != 0; }
 
-#pragma opt_common_subs off
 #pragma opt_lifetimes off
+#pragma opt_loop_invariants off
+#pragma opt_common_subs off
 u32 func_020585b4(W *w, O *o, u32 a, u32 b, u32 p4, u32 p5, u32 p6, u32 p7, u32 p8, u32 p9)
 {
     u32 one;
     u32 r11;
     u32 lc;
-    u32 key;
     s32 r5;
     N *r6;
     u32 r4;
@@ -68,13 +68,12 @@ u32 func_020585b4(W *w, O *o, u32 a, u32 b, u32 p4, u32 p5, u32 p6, u32 p7, u32 
     lc = func_020582e0(w, r11, a, b, p5, p8);
     if (lc == 0 && p4 == 0) return 0;
     r5 = 0;
-    key = a | (r11 << 16);
     goto lcond;
 lbody:
     if (r5 == 0) {
-        r6 = func_02041624(o->f78, key);
+        r6 = func_02041624(o->f78, a | (r11 << 16));
     } else {
-        r6 = func_02041624(o->f7c, key);
+        r6 = func_02041624(o->f7c, a | (r11 << 16));
     }
     if (r6 == 0) goto lnext;
     if (o->bf4 & 2) {

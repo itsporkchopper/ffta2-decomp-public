@@ -76,6 +76,7 @@ extern void func_020b3be0(Cur *, s32, s32, s32);
 
 #pragma opt_lifetimes off
 #pragma opt_propagation off
+#pragma opt_loop_invariants off
 s32 func_ov011_0213bd20(Self *self) {
     Item *it;
     Obj *obj;
@@ -85,11 +86,11 @@ s32 func_ov011_0213bd20(Self *self) {
     s32 cnt;
     u8 c;
     s32 a;
-    u32 p10;
     s32 p14;
     s16 buf[9];
     u8 name[10];
     u16 sz[2];
+    u32 p10;
 
     it = self->p218;
     obj = func_ov011_021345dc(self);

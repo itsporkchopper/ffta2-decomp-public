@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u32 func_0204aa60(u8 *p);
-extern u8 *func_02086094(s32 n);
+extern u8 *func_02086094(s32 n, s32 size);
 extern s32 func_0204a954(s32 c);
 extern s32 func_0204a968(s32 c, s32 k);
 extern u8 *func_0204a9a0(u8 *p);
@@ -30,7 +30,7 @@ u8 *func_0204d4f8(void *x, u8 *p, s32 unused, s32 flag)
     u32 cnt;
     n = func_0204aa60(p);
     size = n << 6;
-    buf = func_02086094(5);
+    buf = func_02086094(5, size);
     dst = buf;
     k = 0;
     i = 0;

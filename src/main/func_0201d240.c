@@ -39,6 +39,8 @@ void func_0201d240(void)
     const s16 *t;
     s32 i;
     s32 v;
+    s32 idx;
+    s32 w;
     S *o;
     o = data_0212544c;
     t = data_021189e8;
@@ -60,7 +62,9 @@ void func_0201d240(void)
         }
         func_0201d5ec(o->sub);
         v = t[o->w154];
-        v = t[o->w158] + (v + t[func_0201d5b8(o->sub) >> 8]);
+        idx = func_0201d5b8(o->sub) >> 8;
+        w = t[idx];
+        v = t[o->w158] + (w + v);
         if (v != o->w15c) {
             func_0201bc8c(o, v);
             o->w15c = v;
