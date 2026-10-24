@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 
 typedef struct {
     u8 b0, b1, b2, b3;
@@ -26,7 +27,6 @@ void func_020b89a0(s32 a, u8 b)
     u8 c;
     u16 w;
     s32 i;
-    s32 j;
 
     if (a == 0) {
         return;
@@ -88,13 +88,13 @@ c1:
         if (i < 5) goto b1;
         func_02009650((s32)buf2, buf, 10);
     }
-    j = 0;
+    i = 0;
     goto c2;
 b2:
-    if (buf[j] >= 1 && buf[j] <= 0x19b) {
-        func_020f19b0(a, j, buf[j], 1);
+    if (buf[i] >= 1 && buf[i] <= 0x19b) {
+        func_020f19b0(a, i, buf[i], 1);
     }
-    j++;
+    i++;
 c2:
-    if (j < 5) goto b2;
+    if (i < 5) goto b2;
 }

@@ -1307,3 +1307,15 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   t`. Narrow param types (u16) and `w.d[i] *= -1` closed small diffs.
   Adding a new local (px/py pointers) changed registers where permuting
   existing declarations did not.
+- Batch 416 (9/15): hidden-arg chains (func_02084844(x) ->
+  func_0208481c(k) -> func_02084a98(r); func_02084d58(f2,f4,0);
+  func_020e0ea0(0); func_0204b328 fed its own result). An abs flag with a
+  store between movmi/movpl: `e->fc = f(); m = e->fc;` plus
+  opt_propagation off. u32 locals (not s32) stop mwcc folding `x +=
+  0x80; x - 0x200` into one sub. A GX 0x470 three-store group matched
+  only as `static inline tr(x,y,z)` with `z = -a; z += b;` before the
+  call. Each switch case written as `s.c[i] = v` with no pointer local
+  plus opt_loop_invariants off stopped a base hoist across cases (20 ->
+  5). Pragma sweeps combined with declaration moves can close what
+  neither does alone. Hill-climb wins that reorder a call or volatile
+  store are not valid.

@@ -31,19 +31,19 @@ void func_020ca554(void)
             return;
         }
         d->hc = d->h0;
-        if (d->h16 > 0) d->h16--;
         d->he = d->h2;
+        if (d->h16 > 0) d->h16--;
         d->b11 = 2;
         if (d->h16 != 0) return;
-        d->h16 = 4;
         d->h14 |= 8;
+        d->h16 = 4;
         return;
     }
     if (d->b11 != 0 && d->b13 == 0) {
         d->h14 = 2;
         if (d->b12 != 0) {
-            d->b12 = 0;
             d->h14 &= ~2;
+            d->b12 = 0;
         }
     }
     d->b13 = 0;

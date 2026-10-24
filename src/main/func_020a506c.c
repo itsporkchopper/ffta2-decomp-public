@@ -26,8 +26,8 @@ body:
 cond:
     if (b >= 0x100) goto body;
     t = (data_0212f290[idx] + ((s32)b >> 1))[4];
-    if (b & 1) t = t >> 4;
-    idx = t & 3;
+    if (b & 1) idx = (t >> 4) & 3;
+    else idx = t & 3;
     func_0201ff84(g->h, a, b << 7, 0x80);
     return idx;
 }

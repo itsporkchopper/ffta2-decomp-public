@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 extern s32 func_0201f53c(void);
 extern s32 func_0201f568(void);
 extern s32 func_02087e78(s32);
@@ -16,11 +17,14 @@ extern void func_020054d8(u32, u32, u32);
 extern s32 func_020a978c(void);
 extern void func_020a6f78(void);
 extern void func_020a6ba0(void);
-extern struct { u32 pad0; s32 f4; u32 pad[3]; s32 f14; u32 pad2[4]; s32 f28; } data_02130174;
-extern struct { u32 pad[18]; s32 f48; } data_0211d2ac;
+typedef struct { u32 pad0; s32 f4; u32 pad[3]; s32 f14; u32 pad2[4]; s32 f28; } GA;
+extern GA data_02130174;
+typedef struct { u32 pad[18]; s32 f48; } GC;
+extern GC data_0211d2ac;
 extern char data_0211d2b4[];
 extern char data_0211d2b8[];
-extern struct { u8 pad[0x1b0]; u32 f1b0; } data_02130510;
+typedef struct { u8 pad[0x1b0]; u32 f1b0; } GB;
+extern GB data_02130510;
 
 s32 func_020ab6e8(void)
 {
@@ -54,8 +58,20 @@ s32 func_020ab6e8(void)
     if (func_020a978c() == 0) return 0;
     func_020a6f78();
     func_020a6ba0();
-    data_02130174.f14 = 0;
-    data_02130510.f1b0 = 0;
-    data_0211d2ac.f48 = 1;
-    return 1;
+    {
+    GA *pa;
+    GB *pb;
+    GC *pc;
+    s32 z;
+    s32 one;
+    z = 0;
+    pa = &data_02130174;
+    pb = &data_02130510;
+    pc = &data_0211d2ac;
+    one = 1;
+    pa->f14 = z;
+    pb->f1b0 = z;
+    pc->f48 = one;
+    return one;
+    }
 }

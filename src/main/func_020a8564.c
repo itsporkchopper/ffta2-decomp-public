@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x508]; u32 h; u32 f50c; u32 g; u8 p2[0x520 - 0x514]; } 
 typedef struct { u32 h; u32 g; } C;
 typedef struct { u8 p0[0x90]; A a[0x18]; u8 p1[0x4778 - 0x90 - 0x18 * 0x2f4]; B b[3]; u8 p2[0x56dc - 0x4778 - 3 * 0x520]; C c[0x18]; } G;
 extern G *data_0213050c;
-extern s32 func_02020000(void);
+extern s32 func_02020000(u32);
 extern void func_0201ffe8(u32);
 extern void func_0208610c(u32);
 extern void func_021144c8(s32, void *);
@@ -16,15 +16,14 @@ s32 func_020a8564(void)
     B *b;
     C *c;
     s32 i;
-    G **pp = &data_0213050c;
-    if (*pp == 0) return 1;
+    if (data_0213050c == 0) return 1;
     i = 0;
     goto cond_a;
 body_a:
     {
-        a = &(*pp)->a[i];
+        a = &data_0213050c->a[i];
         if (a->h != 0) {
-            if (func_02020000() != 0) {
+            if (func_02020000(a->h) != 0) {
             func_0201ffe8(a->h);
             a->h = 0;
             if (a->g != 0) {
@@ -46,7 +45,7 @@ body_b:
     {
         b = &data_0213050c->b[i];
         if (b->h != 0) {
-            if (func_02020000() != 0) {
+            if (func_02020000(b->h) != 0) {
             func_0201ffe8(b->h);
             b->h = 0;
             if (b->g != 0) {
@@ -68,7 +67,7 @@ body_c:
     {
         c = &data_0213050c->c[i];
         if (c->h != 0) {
-            if (func_02020000() != 0) {
+            if (func_02020000(c->h) != 0) {
             func_0201ffe8(c->h);
             c->h = 0;
             if (c->g != 0) {

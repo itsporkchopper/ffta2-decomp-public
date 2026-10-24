@@ -5,7 +5,7 @@ extern struct { u8 pad[0x4774]; u32 cnt; S s[3]; } *data_0213050c;
 extern struct { u8 pad[0x14]; s32 f14; } data_02130174;
 extern struct { u8 pad[0x1b0]; s32 f1b0; } data_02130510;
 extern u32 *func_020a5970(u32);
-extern s32 func_020a5778(void *, s32, s32);
+extern s32 func_020a5778(void *, s32, s32, u32);
 extern void func_0208610c(u32);
 extern void func_02009594(void *, s32, s32);
 #pragma opt_loop_invariants off
@@ -30,7 +30,7 @@ body:
         if (s->f0 != 2 && s->f0 != 1) goto skip;
         {
             if (s->f510 != 0) {
-                if (func_020a5778((u8 *)s + 0x508, 0, 0) != 0) {
+                if (func_020a5778((u8 *)s + 0x508, 0, 0, s->f510) != 0) {
                     func_0208610c(s->f510);
                     s->f510 = 0;
                 }

@@ -1,6 +1,6 @@
 #include "types.h"
-extern struct { s16 f0; s16 f2; u32 pad[4]; s32 f14; u32 pad2; u32 f1c; u32 f20; } data_02130174;
-extern struct { u32 pad; u32 f4; } data_0211d2ac;
+extern u32 data_02130174[];
+extern u32 data_0211d2ac[];
 extern struct { u32 pad[3]; u8 *fc; } data_02130d78;
 extern void func_020883f4(s32, s32, s32);
 extern void func_020af564(s32, u32);
@@ -22,19 +22,19 @@ void func_020af900(u32 a)
     s32 r6;
     s32 r7;
     vu16 *vc;
-    if (data_02130174.f14 != 6) {
-        data_0211d2ac.f4 = 0;
+    if (data_02130174[5] != 6) {
+        data_0211d2ac[1] = 0;
     } else {
-        data_0211d2ac.f4 = 1;
+        data_0211d2ac[1] = 1;
     }
     r5 = 4;
-    data_02130174.f14 = r5;
+    data_02130174[5] = r5;
     func_020883f4(2, 0x100, 0xc0);
-    data_02130174.f0 = 0x100;
-    data_02130174.f2 = 0;
+    ((s16 *)data_02130174)[0] = 0x100;
+    ((s16 *)data_02130174)[1] = 0;
     func_020af564(2, a);
-    data_02130174.f20 = 1;
-    if (data_0211d2ac.f4 == 0) {
+    data_02130174[8] = 1;
+    if (data_0211d2ac[1] == 0) {
         return;
     }
     vc = (vu16 *)0x4000006;

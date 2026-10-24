@@ -30,9 +30,11 @@ void func_02084408(void)
     data_0212e4b0.f1c = 0;
     func_020842f0();
     func_0208433c();
-    data_0212e4b0.f14 = data_0212e4b0.f18 = data_0212e4b0.n = 0;
+    data_0212e4b0.n = 0;
+    data_0212e4b0.f4 = (void *)(u32)data_0212e4b0.n;
+    data_0212e4b0.f14 = (void *)(u32)data_0212e4b0.n;
     data_0211c9a8 = data_0212e4b0.n - 1;
-    data_0212e4b0.f4 = 0;
+    data_0212e4b0.f18 = (void *)(u32)data_0212e4b0.n;
     h = func_0201fe38(data_0211c9ec);
     sz = func_0201fea0();
     t = func_02084244();

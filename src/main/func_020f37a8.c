@@ -5,13 +5,15 @@ extern R *func_020f21b8(u32 id);
 extern T *func_020cb288(u32 id);
 extern s32 func_020f2330(R *r);
 extern u32 func_020f3764(u32 v, u16 *out);
+#pragma opt_common_subs off
 u32 func_020f37a8(u32 id, s32 flag)
 {
-    u16 buf[6];
-    R *r;
+    u32 n;
     T *t;
-    u32 n, k;
+    u16 buf[6];
     u16 i;
+    u32 k;
+    R *r;
     if (id == 0) return 0xffff;
     i = 0;
     goto c0;

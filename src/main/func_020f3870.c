@@ -11,13 +11,18 @@ extern u32 func_020f3764(u32 v, u16 *out);
 extern u32 func_020f37a8(u32 id, s32 f);
 extern void func_020d0c78(u16 a, u32 b);
 extern void func_020d0c20(u16 a, u32 b);
+#pragma opt_loop_invariants off
 void func_020f3870(u32 id, u32 val, s32 flag)
 {
     S *s = (S *)(func_02083330() + 0x3390);
     R *r;
+    u32 x;
+    u16 a;
     u16 buf[6];
-    u16 a, b;
-    u32 k, cnt, x, m;
+    u16 b;
+    u32 cnt;
+    u32 m;
+    u32 k;
     if (func_020caed0(0xb) == 0) {
         u32 n = s->n;
         Ent *e;

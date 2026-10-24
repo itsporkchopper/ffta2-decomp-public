@@ -1,27 +1,27 @@
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
 typedef struct { u8 used; u8 p1[3]; void *key; u32 f8; u32 fc; } E16;
 extern E16 *data_0213050c;
 typedef struct { u8 pad[0x14]; s32 f14; } H;
 extern H data_02130174;
 extern void func_020835a4(s32 a, u32 b, void *c, u32 d);
-#pragma opt_strength_reduction off
-#pragma opt_lifetimes off
 void func_020a5cd0(void *key)
 {
     u8 *c;
     u8 *b;
     E16 *ent;
-    E16 *t;
     s32 i;
     ent = 0;
     if (key == 0) return;
-    t = data_0213050c;
     i = 0;
     goto c1;
 b1:
     {
-        E16 *e = &t[i];
-        if (*((u8 *)t + (i << 4)) == 0) {
+        E16 *e = &data_0213050c[i];
+        if (*((u8 *)data_0213050c + (i << 4)) == 0) {
             e->used = 1;
             ent = e;
             e->key = key;
@@ -33,14 +33,11 @@ c1:
     if (i < 9) goto b1;
 d1:
     {
-    u8 *base;
-    t = data_0213050c;
-    base = (u8 *)t + 0x90;
     i = 0;
     goto c2;
 b2:
     {
-        u8 *p = base + i * 0x2f4;
+        u8 *p = (u8 *)data_0213050c + 0x90 + i * 0x2f4;
         if (*(void **)(p + 0x2e0) == key) {
             b = p;
             c = p + 0x2a0;

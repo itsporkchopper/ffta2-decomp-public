@@ -236,8 +236,8 @@ s32 func_020ddc10(Obj *o, s32 *msg)
         break;
     case 10:
         if (o->f80 != 0) {
-            ent = (Ent *)((u8 *)data_0211af78 + o->f85 * 0x32);
-            p2 = func_020b1888(o->f24, ent->hc);
+            p2 = (Part2 *)((u8 *)data_0211af78 + o->f85 * 0x32);
+            p2 = func_020b1888(o->f24, ((Ent *)p2)->hc);
             func_020a38e8(p2->f14, p2->f1a);
             BB = 0;
             if (o->f98_5 == 0) {

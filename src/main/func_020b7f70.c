@@ -7,21 +7,23 @@ extern s32 func_020bc620(s32 a, s32 b);
 
 s32 func_020b7f70(s32 a, s32 b)
 {
-    u8 buf[4];
-    u8 *p;
-    s32 i = 0;
-    s32 z = 0;
+    volatile u8 buf[4];
+    volatile u8 *p;
+    s32 i;
+    s32 z;
     u8 v;
     s32 r;
 
-    p = func_020cb888(b);
+    p = (volatile u8 *)func_020cb888(b);
     buf[0] = p[0];
     buf[1] = p[1];
     buf[2] = p[2];
     buf[3] = p[3];
+    i = 0;
+    z = 0;
     goto cond;
 body:
-    v = buf[i];
+    v = ((u8 *)buf)[i];
     r = (u8)func_020b59a8(z, v, 0x7a);
     if (r != 0) {
         r = func_020bc620(r, a);
