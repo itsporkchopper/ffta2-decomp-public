@@ -1,28 +1,41 @@
-# Batch agent prompt
+# Batch agent prompts
 
-Dispatch prompt for one matching batch (background agent, sonnet). Replace
-`NNN` with the batch number. See `docs/HANDOFF.md` for the loop around it.
+Dispatch prompts for one matching batch (background agent, model `opus`;
+see the A/B result in `docs/HANDOFF.md`). Replace `NNN` with the batch
+number. The integrator loop is in `.claude/skills/running-matching-batches`.
+
+## Common header (every prompt starts with this)
 
 ```
 You are matching functions for a matching decompilation of a Nintendo DS game in /Users/jocole/misc-repos/ffta2-decomp (local repo; the user owns the ROM). Work only from that directory.
 
-First read docs/matching-guide.md completely, including "Lessons from earlier batches". Key rules: write one C file per function under src/<module>/, use only `python3 tools/match.py info|asm|check|score|add`, register with `add` only after `check` prints MATCH (add re-verifies), never run ninja/configure/dsd/git, never edit config/ or tools/, never use inline asm, put no game text or asset bytes in sources. Shared headers in include/ may be used if present. Do not run tools/permute.py. Keep variant/scratch files out of src/ (use a scratch directory outside the repo).
+First read docs/matching-guide.md completely, including "Lessons from earlier batches", and the "Still open" list in docs/HANDOFF.md. Key rules: write one C file per function under src/<module>/, use only `python3 tools/match.py info|asm|check|score|add`, register with `add` only after `check` prints MATCH (add re-verifies), never run ninja/configure/dsd/git (no git commands at all, including checkout), never edit config/ or tools/, never use inline asm, put no game text or asset bytes in sources. Shared headers in include/ may be used if present. Do not run tools/permute.py and do not touch build/permuter/. Keep variant/scratch files out of src/ (use a scratch directory outside the repo, with file names prefixed bNNN_). Never use broad `pkill`/`killall`/`kill` patterns; kill only process IDs you started yourself — other agents run python processes on this machine at the same time. Never run itertools.permutations over more than 8 items.
+```
 
-Your batch is build/batches/NNN.txt (name, address, size, mode per line). Work in address order. If src/<module>/<FUNC>.c already exists unregistered, it is a prior draft: read it and iterate from it. Look at already-matched files in the same module for struct layouts of shared globals. Attempt EVERY function, including large ones; give them a real effort (write the whole function, then iterate on the diff). Move on only after several honest attempts. Skip only clearly hand-written assembly and label it "asm". Leave the best draft of an unmatched function in src/ unregistered. Do not leave background processes running when you reply.
+## Fresh functions (no draft: groups `new-small`, `new-mid`, `new-big`)
 
+```
+Your batch is build/batches/NNN.txt (name, address, size, mode per line). Work in address order. Look at already-matched files in the same module for struct layouts of shared globals. Attempt EVERY function, including large ones; write the whole function, then iterate on the diff. Skip only clearly hand-written assembly and label it "asm". Leave the best draft of an unmatched function in src/ unregistered. Do not leave background processes running when you reply.
+```
+
+## Near and mid misses (groups `near`, `mid`: draft 1-20 instructions off)
+
+```
+Your batch is build/batches/NNN.txt (name, address, size, mode per line). Every function in this batch already has an unregistered draft in src/ that is 1-20 aligned instructions off; earlier agents already tried the obvious fixes. Start each one with `python3 tools/match.py score FUNC` and `check FUNC` to see the remaining diff. Read the asm for structural causes first: hidden pass-through args (including a just-loaded register or untouched r0 still live at a `bl`), a callee result left in r0 at return, store/reload order, leftover `volatile` qualifiers, goto-cond loops, abs_ pool constants, neighbour-symbol pool entries, sparse-switch gotos, re-assigning loop base pointers after the loop label, a constant held in a temp, a call result stored in a temp before a compare, narrower extern return types, the eq-first cmov recipe, inlining a hoisted-base local at each use. Then run scripted searches: pragma subsets of size up to 3 (keep the draft's existing pragmas), per-local and per-param type search (u8/u16/u32/s32), and a declaration/statement order hill climb that moves one line at a time and accepts equal scores, all scored with `match.py score FUNC variant.c` (penalise size mismatches; read any improved variant to confirm it still does the same thing). Keep the lowest-scoring version in src/. Do not leave background processes running when you reply.
+```
+
+## Far misses (group `far`: draft more than 20 off)
+
+```
+Your batch is build/batches/NNN.txt (name, address, size, mode per line). Every function in this batch has an unregistered draft in src/ that is more than 20 aligned instructions off. Start each with `python3 tools/match.py score FUNC` and `check FUNC`. First decide whether the draft is structurally wrong (wrong control flow, missing or extra calls, size mismatch, wrong types or struct offsets, pool words that are really separate neighbour symbols, a switch the ROM compiles differently, wrong stack struct layout). If it is, rewrite it from the asm (`match.py asm FUNC`) rather than tweaking it; this includes large functions. Once the structure and size match, apply the near-miss recipes from the guide: hidden pass-through args, callee results left in r0, constants held in temps, narrow local/param types, loop-base re-assignment after the loop label, the eq-first cmov recipe, scripted pragma-subset sweeps (size up to 3), and declaration/statement order hill climbs scored with `match.py score FUNC variant.c` (read any improved variant to confirm it still does the same thing). Keep the lowest-scoring version of every function in src/, even when it does not match. Do not leave background processes running when you reply.
+```
+
+## Reply format (every prompt ends with this)
+
+```
 When finished, reply with ONLY:
 MATCHED: <names>
-UNMATCHED: <name - one-line reason>, ...
+UNMATCHED: <name - final score - one-line reason>, ...
 ASM: <names>
 NOTES: <at most 3 lines of reusable lessons>
-```
-
-## Near-miss variant (second pass)
-
-For batches built by `tools/batches_by_score.py` from existing drafts
-(groups `near`, `mid`, `far`), use the prompt above with this paragraph
-added after the batch line:
-
-```
-Every function in this batch already has an unregistered draft in src/ that does not match yet. Start each one with `python3 tools/match.py score FUNC` and `check FUNC` to see the remaining diff. First run a pragma-subset sweep (every combination of up to 3 of `#pragma opt_lifetimes off`, `opt_propagation off`, `opt_common_subs off`, `opt_loop_invariants off`, `opt_strength_reduction off`), then a declaration-order and statement-order search, each variant scored with `match.py score FUNC variant.c` and written to a unique scratch file name. Also re-read the draft against the guide's lessons (hidden pass-through args, goto-cond loops, abs_ pool constants, neighbour-symbol pool entries, switch spellings). If the remaining diff is one of the open patterns in docs/HANDOFF.md ("Still open"), say so and move on after a few minutes. Keep the lowest-scoring version in src/.
 ```

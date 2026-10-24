@@ -65,13 +65,14 @@ Per-function workflow and compiler idioms: `docs/matching-guide.md`. Read
 all of it, including "Lessons from earlier batches"; every batch has added
 to that list.
 
-Orchestration (what the previous sessions did):
+Orchestration: the current integrator procedure is the project skill
+`.claude/skills/running-matching-batches/SKILL.md`. Round-1 history:
 
 1. `python3 tools/batches.py` writes `build/batches/NNN.txt` (unmatched
    functions over 4 bytes, grouped per module, max 40 functions or 0x1800
    bytes). It deletes the old batch files and renumbers, so regenerate only
    between rounds, never while agents are running.
-2. Dispatch one background agent per batch (sonnet; up to 8 at once) with
+2. Dispatch one background agent per batch (round 1 used sonnet; use opus now, 4-6 at once) with
    the prompt in `docs/agent-prompt.md`, substituting the batch number.
 3. When an agent reports: `sh tools/integrate.sh`. It applies
    `tools/renames.txt`, regenerates `build.ninja`, builds, and prints the
