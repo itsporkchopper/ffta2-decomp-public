@@ -18,7 +18,8 @@ next steps.
 - `tools/`: `match.py` (per-function check/score/register), `search.py`
   (variant search), `callargs.py` (`match.py args`), `batches_by_score.py`
   (batch generation), `integrate.sh` (full build + SHA-1 gate),
-  `records.py`, `permute.py`, `configure.py`, `renames.txt` (runtime
+  `records.py`, `board.py` (shared feed of confirmed fixes for agents
+  running at the same time), `permute.py`, `configure.py`, `renames.txt` (runtime
   helper names), `asm_functions.txt` (hand-written asm, never decompile).
 - `docs/`: `HANDOFF.md` (state), `matching-guide.md` (recipes by symptom
   and the "Still open" list), `batch-log.md` (per-batch lessons archive),

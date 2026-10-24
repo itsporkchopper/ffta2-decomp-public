@@ -44,7 +44,9 @@ find src -name "* *" -delete; (sh tools/integrate.sh || sh tools/integrate.sh) &
 
 5. **End of round.** Run one more build after the last agent reports: the
    final `git add -A` of a build also commits registrations made while it
-   ran, which no build has verified yet. Update HANDOFF progress, then run
+   ran, which no build has verified yet. Fold the round's posts from
+   `python3 tools/board.py all` into the guide, then `board.py clear`.
+   Update HANDOFF progress, then run
    `python3 tools/records.py prune` (drops matched rows from
    `docs/attempts.tsv`) and `python3 tools/records.py open` (matched names
    still listed under the guide's "Still open"; edit those items).
