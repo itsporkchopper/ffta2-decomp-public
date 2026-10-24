@@ -122,15 +122,27 @@ matched 5/15 near and 0/12 far (1%). Use Opus for remaining batches.
 Round 3 (2026-10-23/24, `batches_by_score.py 400`, opus): 401-444 done and
 integrated (6773 -> 7080). Matched per batch: near 8-15 of 15, mid 3-15 of
 15, new-mid/new-big 1 of 4, far 0-10 of 12 (most 2-5). Not dispatched: far
-445-455 (stopped at the user's request). `match.py score` changed on
-2026-10-24: it now counts mismatched relocation targets and ignores pool
-words check accepts, so the score bands in the batch files are stale.
+445-455 were never dispatched; the 2026-10-24 rescan replaced them.
 
-Next: dispatch far 445-455, or rerun `batches_by_score.py` (pick N above 455) for a fresh scan (it skips matched and
-asm functions), then a near/mid pass with the newest guide lessons, which
-solved several patterns earlier agents had marked open. Keep at most 8
-agents: 11 at once pushed the load average past 200 on 10 cores and
-stalled every agent's searches.
+Process changes on 2026-10-24 (after round 3):
+- `match.py score` counts relocations pointing at the wrong target and
+  ignores pool words check accepts; earlier scores are not comparable.
+- `match.py args FUNC`: per call, registers the ROM sets up vs what the
+  callee reads and what the draft passes (flags likely hidden arguments).
+- `tools/search.py FUNC`: shared pragma/type/order/declaration search with
+  move-safety rules; replaces each agent's own scripts.
+- `docs/matching-guide.md` is now recipes by symptom plus "Still open";
+  the per-batch lessons moved verbatim to `docs/batch-log.md`.
+- `docs/attempts.tsv`: per-function record of best score and what was
+  tried; the integrator updates it from every UNMATCHED report.
+- `batches_by_score.py` puts far drafts of 0x800+ bytes in their own
+  `far-big` batches and writes `build/batches/index.txt` and `scores.txt`.
+
+Round 4 batches (`batches_by_score.py 456`, 376 functions over 4 bytes):
+456 new-small (4), 457-461 near (65), 462-468 mid (102), 469-482 far
+(170), 483-521 far-big (39, one each). Next: dispatch near and mid first.
+Keep at most 8 agents (4-6 Opus): 11 at once pushed the load average past
+200 on 10 cores and stalled every agent's searches.
 
 Integrator notes:
 - `sh tools/integrate.sh` exits non-zero unless the build prints the OK
@@ -178,17 +190,7 @@ Solved late in round 2 (recipes in the guide):
 - `add rX,base,#K; ldrb [rX,idx]`: `opt_propagation off` plus `u8 *q =
   (u8 *)s + K; q[i]` (reported by batch 354).
 
-Still open:
-- Register allocation where the ROM gives an earlier-defined local or a
-  param the lower callee-saved register; declaration permutation does not
-  fix it.
-- Loop-init order where the recipes above do not help.
-- A jump-table entry targeting a `b end` that mwcc threads straight to the
-  end (func_ov012_02135218).
-- func_0206e8f8 matches only with mwcc 2.0/sp1p6 or later (sp1p5 leaves
-  one register swap); the build has no per-file compiler override.
-- Large spill-heavy functions (0x800+ bytes) whose stack slot choice and
-  callee-saved assignment differ throughout.
+Still open: see "Still open" at the end of `docs/matching-guide.md`.
 
 ## Symbol-table fixes
 
