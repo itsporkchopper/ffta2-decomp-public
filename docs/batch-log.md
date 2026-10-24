@@ -1551,3 +1551,14 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   score 43 to 39; 48m37s from first worker start to last finish,
   overlapping batch 601 linking. Different functions and changing tools
   prevent a controlled comparison with mixed-model batch 601.
+- Batch 603 (near, 1/8): A signed enum loop/threshold local with full
+  signed-32 extrema fixed the long-open split register web in
+  func_ov007_02136304. Verified full struct layout alone stayed4; enum
+  matched with lifetimes and strength_reduction off; signed long/register
+  stayed4. Default mode selection does not guarantee mutate receives time
+  after order/decl; selected follow-ups used pragma,mutate directly.
+  Actual byte/pointer callee contracts retained on tied scores in
+  ov011_02137a00 and ov008_02137bdc. GPT-6.1-Sol High:1/8,6812 bytes,total
+  score26 to22; 39m06s from first worker start to last finish, overlapping
+  batch602 linking. Different functions and search modes make model
+  comparisons uncontrolled.

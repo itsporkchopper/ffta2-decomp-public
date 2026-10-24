@@ -1,18 +1,18 @@
 # Handoff
 
-State as of 2026-10-24 (local matching session, batches 601 and 602).
+State as of 2026-10-24 (local matching session, batches 601-603).
 Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
 
-- Matching decomp: 7109/7626 functions (93.2%), 1,112,436/1,508,502 bytes
-  (73.7%). `ninja` rebuilds a ROM with the original SHA-1
+- Matching decomp: 7110/7626 functions (93.2%), 1,112,812/1,508,502 bytes
+  (73.8%). `ninja` rebuilds a ROM with the original SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
 - Per module (`python3 tools/progress.py`):
 
   | module | funcs | notes |
   |---|---|---|
-  | main | 5863/6243 | rounds 1-3 done; near batches 601 and 602 done |
+  | main | 5863/6243 | rounds 1-3 done; near batches 601-603 done |
   | itcm | 53/60 | leftovers only |
   | ov000 | 65/81 | leftovers only |
   | ov002 | 1/1 | complete |
@@ -20,7 +20,7 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
   | ov004 | 130/157 | leftovers only |
   | ov005 | 67/74 | leftovers only |
   | ov006 | 33/37 | leftovers only |
-  | ov007 | 275/295 | leftovers only |
+  | ov007 | 276/295 | leftovers only |
   | ov008 | 62/70 | leftovers only |
   | ov009 | 16/18 | leftovers only |
   | ov010 | 15/15 | complete |
@@ -145,10 +145,10 @@ replaced by the following rescan.
 
 Current batches (`batches_by_score.py 600`, 349 functions over 4 bytes
 before batch 601): 600 new-small (4), 601-603 near (38), 604-610 mid
-(102), 611-624 far (166), 625-663 far-big (39, one each). Batches 601 and
-602 are complete: func_02084408 and func_ov004_021339e0 matched. Next:
-603 (near, 8), followed by mid batches 604-610. Keep the new-small/far/
-far-big groups for later.
+(102), 611-624 far (166), 625-663 far-big (39, one each). Near batches
+601-603 are complete: func_02084408, func_ov004_021339e0 and
+func_ov007_02136304 matched. Next: 604 (mid, 15), followed by 605-610.
+Keep the new-small/far/far-big groups for later.
 
 The user requested a model comparison, with a GPT-6.1-Sol integrator:
 
@@ -156,13 +156,18 @@ The user requested a model comparison, with a GPT-6.1-Sol integrator:
 |---|---|---|---|
 | 601 | inherited, then GPT-6-Astra High | 1/15 | 42 to 40 |
 | 602 | GPT-6.1-Sol High throughout | 1/15 | 43 to 39 |
+| 603 | GPT-6.1-Sol High throughout | 1/8 | 26 to 22 |
 
 Astra handled the final five functions of 601; none of those five matched.
 Batch 602 took 48m37s from first worker start to last finish
 (18:51:57-19:40:34 UTC), overlapping batch 601 linking. Its match came
 from `match.py siblings` and the matched sibling's nested struct layout.
-Different functions, mixed workers in 601, shared machine load and tool
-changes committed by another session prevent a controlled A/B conclusion.
+Batch 603 took 39m06s (19:44:57-20:24:03 UTC); a signed enum local fixed
+the long-open reused-register case in func_ov007_02136304. Selected 603
+follow-ups used `--modes pragma,mutate` to reserve time for rewrites after
+default order/decl stages could consume a pragma set's deadline.
+Different functions, mixed workers in 601, shared machine load, focused
+search modes and tool changes prevent a controlled A/B conclusion.
 Keep one active `search.py` process per worker, with `--time 600 -j 4`.
 Earlier sessions exceeded a
 load average of 200 on 10 cores with 11 agents and stalled their searches.

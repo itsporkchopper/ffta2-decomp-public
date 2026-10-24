@@ -179,6 +179,12 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Register swap under opt_lifetimes off
 
+- A reused signed loop/threshold local can match as
+  `enum { I_MIN = -2147483647, I_MAX = 2147483647 } i;` instead of s32.
+  In func_ov007_02136304 this kept the later loads in r4: the verified
+  full struct layout alone scored 4, then the enum matched with lifetimes
+  and strength_reduction off. Signed long and register spellings stayed
+  4 (batch 603).
 - Adding an unused local changes colouring under lifetimes off (one went
   4 -> 46), so dummy declarations are a search lever (batch 461).
 - `#pragma opt_lifetimes off`: first-declared locals get the lowest
@@ -568,11 +574,6 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   func_02031c98, func_02032bb8.
 - Register rotation of mul-loop temps, instruction order already right:
   func_02036590, func_02036640, func_02036690 (batch 412).
-- A value loaded after a call, kept in a callee-saved register shared with
-  a later variable; mwcc 1.2 to 2.0sp2p4 all split the web:
-  func_ov007_02136304 (a sibling case matched in batch 461 by search.py:
-  lifetimes, propagation and loop_invariants off plus one declaration
-  moved to the end).
 - Loop-init `mov rI,#0` before an lsl/orr where the recipes above fail:
   func_02056fb4 (batch 401's truncation split and batch 458's inline
   hoisted local solved others).
