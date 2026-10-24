@@ -25,9 +25,8 @@ extern void func_020972e0(void);
 static inline BOOL t20(void *o) { return (func_020b4e18(o, 8) & 0x20) != 0; }
 static inline BOOL t80(void *o) { return (func_020b4e18(o, 8) & 0x80) != 0; }
 
-void func_020970d8(void)
+void func_020970d8(s32 i)
 {
-    s32 i;
     P *p = func_020bca94();
     i = 0;
     goto cond;

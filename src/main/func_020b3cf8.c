@@ -30,6 +30,7 @@ typedef struct O {
     s32 b10 : 1;
     s32 b11 : 1;
 } O;
+typedef struct { u8 pad[0xc4]; s32 lo : 8; s32 b8 : 1; } OS;
 
 extern u32 func_020b3968(O *o);
 extern u32 func_020b397c(O *o);
@@ -44,28 +45,41 @@ extern s32 func_020b39dc(O *o, s32 a, s32 b);
 extern s32 func_020b3c50(O *o, s32 r);
 extern s32 _s32_div_f(s32 a, s32 b);
 
+static inline s32 posf(O *o)
+{
+    if (o == 0) return 0;
+    return o->fa8 + o->fa2 + o->f9e * (o->fa6 + o->fa4);
+}
+static inline s32 limf(O *o)
+{
+    if (o != 0) return o->fa0;
+    return 0;
+}
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 s32 func_020b3cf8(O *o, u16 *p9, u16 k8, s32 flag, u16 k5)
 {
     u8 pr[2];
-    s32 v7 = (s16)func_020b3968(o);
-    s32 v4 = (s16)func_020b397c(o);
+    s32 v4;
     s32 r5;
     s32 r6;
-    s32 s10;
+    s32 v7;
     s32 old20;
     s32 old1c;
     s32 old18;
     s32 old14;
+    s32 s10;
     s32 n;
     s32 lim;
     s32 t;
     s32 s;
 
+    v7 = (s16)func_020b3968(o);
+    v4 = (s16)func_020b397c(o);
     if (v7 > o->f9c) {
         v7 = o->f9c;
     }
-    if (v4 > o->f9e) {
+    if (o->f9e < v4) {
         v4 = o->f9e;
     }
     r5 = 0;
@@ -93,12 +107,7 @@ s32 func_020b3cf8(O *o, u16 *p9, u16 k8, s32 flag, u16 k5)
     }
     if (r6 == -1) goto L3fc4;
     n = func_020b3ce8(o);
-    if (o == 0) {
-        t = 0;
-    } else {
-        t = o->fa8 + o->fa2 + o->f9e * (o->fa6 + o->fa4);
-    }
-    if (n + r6 != t) {
+    if (n + r6 != posf(o)) {
         r5 = 1;
         if (func_020b3a44(o, n, n + r6) != 0) {
             func_020b39dc(o, 0, 0);
@@ -116,7 +125,7 @@ L3f0c:
     if ((k5 & 2) == 0) goto L3fc4;
     t = func_020ca7b4(o->f8c, pr[1], pr[0], 1);
     if (t != -1) {
-        if (o->b9 == 0) {
+        if (((OS *)o)->b8 == 0) {
             *p9 = o->hb4;
         }
     } else {
@@ -145,37 +154,41 @@ L3fc4:
         o->b11 = 0;
     }
     if (o->faa != 0 && r6 == 0) {
-        s32 s4 = o->f9c;
-        s32 sc = o->f96 * v7 - 0x18;
-        s32 s8 = v7 * sc / s4;
+        s32 sc;
+        s32 s8;
+        s32 s4;
         s32 q;
         s32 a1;
         s32 hh;
         s32 ip;
         s32 a0;
+        u8 *p4;
+        sc = o->f96 * v7 - 0x18;
+        s4 = o->f9c;
+        s8 = v7 * sc / s4;
         if (o == 0) {
             n = 0;
         } else {
             n = o->fa8 + o->fa2 + o->f9e * o->fa6;
         }
         q = _s32_div_f(n, o->f9e);
-        if (q >= s4 - v7) {
-            q = sc - s8;
-        } else {
+        if (q < s4 - v7) {
             q = _s32_div_f(q * sc, s4);
+        } else {
+            q = sc - s8;
         }
         a1 = (u16)q;
-        hh = s8 / 2;
-        ip = *(s32 *)(o->f8c + 4 + s10 * 0x14);
-        a1 = a1 + hh;
-        a0 = a1 + hh;
+        p4 = o->f8c + 4;
+        ip = *(s32 *)(p4 + s10 * 0x14);
+        a1 = a1 + s8 / 2;
+        a0 = a1 + s8 / 2;
         s = pr[0] - ip;
         if (s > a0) {
             if ((o->c2 & 2) == 0) {
                 flag = 0x400;
                 r6 = 2;
             }
-        } else if (s < a1 - hh) {
+        } else if (s < a1 - s8 / 2) {
             if ((o->c2 & 1) == 0) {
                 flag = 0x400;
                 r6 = 1;
@@ -219,25 +232,14 @@ L41c0:
         } else if ((k8 & 0x80) != 0) {
             t = 1;
             if (v4 > 1) {
-                o->fa4 = o->fa4 + 1;
-                if (o == 0) {
-                    n = 0;
-                } else {
-                    n = o->fa8 + o->fa2 + o->f9e * (o->fa6 + o->fa4);
-                }
-                if (o != 0) {
-                    lim = o->fa0;
-                } else {
-                    lim = 0;
-                }
-                if (n > lim - 1) {
+                o->fa4++;
+                if (posf(o) > limf(o) - 1) {
                     t = 0;
                 }
                 o->fa4 = o->fa4 - 1;
             }
-            s = o->fa6 + v7;
-            if (o->f9c > s) {
-                o->fa6 = s;
+            if (o->f9c > o->fa6 + v7) {
+                o->fa6 += v7;
                 r5 = 1;
                 if (o->fa6 + v7 > o->f9c) {
                     o->fa6 = o->f9c - v7;
@@ -261,7 +263,6 @@ L41c0:
             o->b8 = 1;
             return r5;
         }
-        goto L4540;
     } else {
         if ((k8 & 0x40) != 0) {
             if (o->fa4 > 0) {
@@ -279,27 +280,17 @@ L41c0:
         } else if ((k8 & 0x80) != 0) {
             t = 1;
             if (v4 > 1) {
-                o->fa4 = o->fa4 + 1;
-                if (o == 0) {
-                    n = 0;
-                } else {
-                    n = o->fa8 + o->fa2 + o->f9e * (o->fa6 + o->fa4);
-                }
-                if (o != 0) {
-                    lim = o->fa0;
-                } else {
-                    lim = 0;
-                }
-                if (n > lim - 1) {
+                o->fa4++;
+                if (posf(o) > limf(o) - 1) {
                     t = 0;
                 }
                 o->fa4 = o->fa4 - 1;
             }
             if (t != 0 && v7 - 1 > o->fa4) {
-                o->fa4 = o->fa4 + 1;
+                o->fa4++;
                 r5 = 1;
             } else if (o->f9c - v7 > o->fa6) {
-                o->fa6 = o->fa6 + 1;
+                o->fa6++;
                 r5 = 1;
             } else if ((*p9 & 0x80) != 0) {
                 o->fa4 = 0;
@@ -308,9 +299,9 @@ L41c0:
             }
             r5 = func_020b3c50(o, r5);
         }
-        if (o->fa4 == old20 && o->fa6 == old18) {
-            r5 = 0;
-        }
+    }
+    if (o->fa4 == old20 && o->fa6 == old18) {
+        r5 = 0;
     }
 L4520:
     if (r5 != 0) {
@@ -344,41 +335,21 @@ lbody:
             goto L46f4;
         }
 lcond:
-        if (o == 0) {
-            n = 0;
-        } else {
-            n = o->fa8 + o->fa2 + o->f9e * (o->fa6 + o->fa4);
-        }
-        if (o != 0) {
-            lim = o->fa0;
-        } else {
-            lim = 0;
-        }
-        if (n > lim - 1) goto lbody;
-        goto L46f4;
+        if (posf(o) <= limf(o) - 1) goto L46f4;
+        goto lbody;
     } else if ((k8 & 0x10) != 0) {
         if (v4 - 1 > o->fa2) {
-            o->fa2 = o->fa2 + 1;
+            o->fa2++;
             r5 = 1;
         } else if (s - v4 > o->fa8) {
-            o->fa8 = o->fa8 + 1;
+            o->fa8++;
             r5 = 1;
         } else if ((*p9 & 0x10) != 0) {
             o->fa2 = 0;
             o->fa8 = 0;
             r5 = 1;
         }
-        if (o == 0) {
-            n = 0;
-        } else {
-            n = o->fa8 + o->fa2 + o->f9e * (o->fa6 + o->fa4);
-        }
-        if (o != 0) {
-            lim = o->fa0;
-        } else {
-            lim = 0;
-        }
-        if (n > lim - 1) {
+        if (posf(o) > limf(o) - 1) {
             o->fa8 = 0;
             o->fa2 = 0;
             r5 = 1;

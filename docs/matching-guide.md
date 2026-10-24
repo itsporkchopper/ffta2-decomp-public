@@ -1475,3 +1475,35 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   = 1; d.g = t;` and `k2 = off = 0` give the ROM's zero copies.
   func_0203761c passes an uninitialised r5 as the 4th arg to fn204 in one
   branch (the draft passes 0).
+- Batch 436 (far, 2/12): write non-immediate constants as plain literals
+  (0x195, 0x336, 999): mwcc builds them from one shared pool word with
+  add/sub/rsb and hoists them into spill slots in first-use order (305 ->
+  125); named constant locals do not reproduce this. Write `base + 0x4c0
+  + 0xc000` inline at each use instead of pointer locals; mwcc's partial
+  hoist then matches the ROM's spill temps (96 -> 4). `o->e[i].s[j].t`
+  through a typed struct array with propagation/loop_invariants/
+  strength_reduction off gives `add rB,base,#imm; ldrb [rB,j,lsl #2]`.
+  mwcc scalarizes small local flag structs, so field order does not move
+  their spill slots.
+- Batch 439 (far, 10/12): narrow natural types matched a colour blend
+  (u16 colour params, u8 alpha and u8 per-channel locals under
+  opt_propagation off). `y = data_X;` with `extern S4 data_X;` (a
+  struct-typed extern) gives the paired ldrb/ldrb/strb/strb copy where
+  the u8[] + cast form hoists all loads. A function leaving a global's
+  address in r0 at its tail returns it (func_020b2dc0 returns
+  &data_02130f58). GX packing in SDK order: POLYGON_ATTR
+  `(alpha<<16)|((id<<24)|0xc0)`; window regs as absolute-address
+  read-modify-write stores. An early init above an early return (`p =
+  1;` before `if (n == 0) return;`) fixed a loop variable's register.
+- Batch 440 (far, 5/12): under opt_lifetimes off, register params go
+  after locals (last param lowest) and a spilled variable stores to its
+  slot at every def; a ROM that spills a value in a block where it need
+  not means lifetimes off (plus spilled vars declared in ROM slot order,
+  160 -> 103). Repeated `if (o==0) n=0; else n=...;` blocks matched as a
+  static inline returning the value used in the compare; `o->f = o->f +
+  1` -> `o->f++` fixed a load register. Searching every placement of 2-4
+  chosen declaration lines (~1000 variants) beat random order climbs on
+  lifetimes-off functions (26 -> 7, 39 -> 14). A ROM branch into another
+  arm's trailing compare means that compare is shared code after the
+  if/else. A spilled 5th param read at each use needs `*(volatile u8
+  *)&e`. Caching one field plus opt_common_subs off matched one.

@@ -1,10 +1,13 @@
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 typedef struct { u16 a, b, c, d; } R;
 typedef struct { u8 p0[6]; u8 f6; u8 p7[9]; u8 f10; u8 f11; u8 p12[0x26]; u32 f38; } T;
 extern const u8 data_0211cf20[];
 extern T *func_020a370c(const void *p);
 extern R *func_020a38e8(T *t, s32 i);
 extern u32 func_020a37dc(T *t, s32 z);
+static inline void Tr(s32 x, s32 y, s32 z) { *(vu32 *)0x4000470 = x; *(vu32 *)0x4000470 = y; *(vu32 *)0x4000470 = z; }
 void func_020a0a68(u32 *pt) {
     T *t;
     R *r;
@@ -30,9 +33,7 @@ void func_020a0a68(u32 *pt) {
     y1 = (r5 + r7) << 4;
     *(vu32 *)0x4000440 = 1;
     *(vu32 *)0x4000444 = 0;
-    *(vu32 *)0x4000470 = pt[0] - (r6 >> 1);
-    *(vu32 *)0x4000470 = pt[1];
-    *(vu32 *)0x4000470 = 0x7b94c;
+    Tr(pt[0] - (r6 >> 1), pt[1], 0x7b94c);
     *(vu32 *)0x4000500 = 1;
     *(vu32 *)0x4000488 = (u16)x0 | ((u16)y0 << 16);
     *(vu32 *)0x400048c = 0;

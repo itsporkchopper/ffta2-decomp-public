@@ -29,12 +29,12 @@ extern void func_020ec9b0(void);
 extern s32 func_020ec9dc(void);
 #pragma opt_strength_reduction off
 void func_020aea28(Cb *cb) {
-    s32 first = 1;
     u32 t;
     u32 a5;
     u32 a6;
     s32 i;
-    volatile Dc *d = (volatile Dc *)0x4001000;
+    s32 first;
+    first = 1;
     if (func_020bca7c()->f) {
         func_020ec94c();
         goto c1;
@@ -58,11 +58,11 @@ top:
     }
     func_0208610c(a5);
     func_0208610c(a6);
-    d->m = 1;
-    d->w40 = 0xff;
-    d->w44 = 0x1e;
-    d->w48 = 0xf;
-    d->w4a = 0x1f;
+    *(vu32 *)0x04001000 = (*(vu32 *)0x04001000 & ~0xe000) | (1 << 13);
+    *(vu16 *)0x04001040 = 0xff;
+    *(vu16 *)0x04001044 = 0x1e;
+    *(vu16 *)0x04001048 = (*(vu16 *)0x04001048 & ~0x3f) | 0xf;
+    *(vu16 *)0x0400104a = (*(vu16 *)0x0400104a & ~0x3f) | 0x1f;
     i = 0;
     goto cf;
 bf:

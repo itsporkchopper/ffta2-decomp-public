@@ -1,6 +1,7 @@
 #include "types.h"
 #pragma opt_lifetimes off
 #pragma opt_propagation off
+#pragma opt_common_subs off
 #pragma opt_strength_reduction off
 typedef struct {
     u32 f0, f4, f8;

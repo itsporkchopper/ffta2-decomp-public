@@ -280,8 +280,8 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     }
     sp14 = 0;
     UNPACK(ly);
-    fM = sp14;
     sp18 = a->h4 < 0xff;
+    fM = sp14;
     sp1c = 0;
     sp20 = 0;
     lq.f28.b7 = 1;
@@ -463,17 +463,17 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         }
         if (r11 != 0 && r11->p1b_4) {
             Tk *tk;
-            lq.f10 = (u32)r11 + 0x1c;
             lq.f28.b2 = 1;
             lq.f28.b0 = 0;
+            lq.f10 = (u32)r11 + 0x1c;
             lq.f28.b0 = 1;
             tk = func_0201db30(5, func_0207e270, 0x1000, 0xa9);
             sp14 = (u32)tk;
             tk->f8 = (u32)&lq;
         } else if (func_02048c64(lq.h20, sp64) != 0) {
             Tk *tk;
-            lq.f10 = (u32)r11 + 0x1c;
             lq.f28.b2 = 1;
+            lq.f10 = (u32)r11 + 0x1c;
             tk = func_0201db30(5, func_0207ea24, 0x1000, 0xa9);
             sp14 = (u32)tk;
             tk->f8 = (u32)&lq;

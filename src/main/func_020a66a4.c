@@ -12,7 +12,6 @@ extern void func_020a64fc(Out *o);
 #pragma opt_propagation off
 void func_020a66a4(Grp *g, s32 x, s32 y, s32 fl)
 {
-//DECL
     u32 i;
     Ent *e;
     u32 v6;
@@ -25,7 +24,6 @@ void func_020a66a4(Grp *g, s32 x, s32 y, s32 fl)
     s32 nw;
     s32 gg;
     Out o;
-//ENDDECL
     i = 0;
     goto cond;
 body:
@@ -41,9 +39,11 @@ body:
     Y = (s16)(y + (nw + q / 4096));
     if (i == 0 && gg != 0x2000) Y = (s16)(Y + 1);
     if (Y <= 0x100) {
-        { u32 xx = (((u32)((x + (e->x - (r7 >> 1))) << 23)) >> 7); u32 ww = (Y & 0xff) | (fl << 25) | v6 | xx | 0x300;
-        u16 hh = e->fe | 0x400 | (e->fd << 12);
-        o.w = ww; o.h = hh; }
+        u32 fd = e->fd;
+        u32 B = 0x400 | e->fe;
+        u32 C = (x + (e->x - (r7 >> 1))) << 23;
+        o.w = v6 | ((Y & 0xff) | (fl << 25)) | (C >> 7) | 0x300;
+        o.h = B | (fd << 12);
         func_020a64fc(&o);
     }
     i++;

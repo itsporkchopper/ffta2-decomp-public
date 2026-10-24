@@ -1,4 +1,5 @@
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 #include "types.h"
 
 typedef struct {
@@ -27,14 +28,14 @@ extern void func_0208a780(void *work, void *base, u32 size, u32 n, void *cmp);
 
 void func_020b1a94(void)
 {
-    u8 work[0x68];
-    Item buf[28];
-    G *g = &data_02130fc8;
-    s32 n;
+    G *g;
     s32 i;
+    u8 work[0x68];
     s32 cnt;
+    Item buf[28];
     Ent *e;
-    s32 j;
+    s32 n;
+    g = &data_02130fc8;
 
     func_02009594(buf, 0, 0xe0);
     n = 0;
@@ -44,8 +45,8 @@ b1:
     e = g->a[i];
     if (e != 0 && e->f4 == 0) {
         buf[n].e = e;
-        buf[n].idx = n;
-        buf[n].key = e->f68;
+        *(s16 *)((u8 *)buf + 6 + n * 8) = n;
+        *(s16 *)((u8 *)buf + 4 + n * 8) = e->f68;
         n++;
     }
     i++;
@@ -58,8 +59,8 @@ b2:
     e = g->a[i];
     if (e != 0 && e->f4 != 0) {
         buf[n].e = e;
-        buf[n].idx = n;
-        buf[n].key = e->f68;
+        *(s16 *)((u8 *)buf + 6 + n * 8) = n;
+        *(s16 *)((u8 *)buf + 4 + n * 8) = e->f68;
         n++;
     }
     i++;
@@ -69,7 +70,7 @@ c2:
         func_0208a780(work, buf, 8, cnt, func_020b1a70);
     }
     func_02009594(g->b, 0, 0x70);
-    j = 0;
+    n = 0;
     i = 0;
     goto c3;
 b3:
@@ -77,8 +78,8 @@ b3:
         Ent *p = buf[i].e;
         i++;
         if (p != 0) {
-            g->b[j] = p;
-            j++;
+            g->b[n] = p;
+            n++;
         }
     }
 c3:

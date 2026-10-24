@@ -16,23 +16,23 @@ extern u32 data_0211aa3c[];
 static inline BOOL chk(u32 p) { return (func_020b4e18(p, 8) & 0x20) != 0; }
 s32 func_020c3d00(O *o, u32 fl, u32 mode)
 {
-    B buf[18];
-    u8 tmp[0x68];
-    u32 f1;
     u32 f8;
-    u32 p;
+    B buf[18];
+    u32 f1;
+    u8 tmp[0x68];
+    u32 f2;
     u32 f4;
     u32 f40;
     s32 i;
-    u32 f2;
+    u32 p;
     s32 n;
-    f1 = fl & 1;
-    f40 = fl & 0x40;
-    i = 0;
-    n = 0;
     f2 = fl & 2;
-    f4 = fl & 4;
     f8 = fl & 8;
+    n = 0;
+    f1 = fl & 1;
+    i = n;
+    f4 = fl & 4;
+    f40 = fl & 0x40;
     goto c1;
 b1:
     p = func_020bca88()[i];

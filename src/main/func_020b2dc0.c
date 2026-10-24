@@ -3,34 +3,37 @@
 typedef struct { s16 x, y; u8 z; } Out;
 typedef struct { u32 a, b, c; } V3;
 
+typedef struct B {
+    u8 m[0x34];
+    s32 f34;
+    s32 f38;
+    u8 f3c;
+    u8 f3d;
+} B;
+
 typedef struct O {
     u8 pad0[0x1c];
     s16 f1c;
     s16 f1e;
     u8 pad20[4];
-    u8 pad24[0x12];
+    u8 f24[0x12];
     u8 f36;
     u8 pad37[9];
-    u32 f40;
-    struct P *f44;
-    u8 pad48[0x18];
-    s32 f60_;
-    u8 pad_[0];
+    u32 f40 : 1;
+    u32 f40r : 31;
+    B *f44;
+    u8 pad48[0x1c];
+    s32 f64;
+    s16 f68;
+    s16 f6a;
+    s16 f6c;
+    s16 f6e;
+    s32 f70;
+    s32 f74;
 } O;
 
-typedef struct P {
-    u8 pad[0x34];
-    s32 f34;
-    s32 f38;
-    u8 f3c;
-    u8 f3d;
-} P;
-
 typedef struct {
-    u32 f0;
-    u32 pad4;
-    u32 pad8;
-    u8 pad_[0x30];
+    u8 pad0[0x3c];
     u16 f3c;
     u16 f3e;
     s32 f40;
@@ -39,18 +42,18 @@ typedef struct {
     u8 f49;
 } G;
 
-extern const V3 data_0211a9ec;
-extern const V3 data_0211a9f8;
+extern V3 data_0211a9ec;
+extern V3 data_0211a9f8;
 extern G data_02130f4c;
-extern u8 data_02130f58[];
-extern void func_02004c00(void);
+extern B data_02130f58;
+extern void func_02004c00(void *m);
 extern s32 func_02004f78(void *buf);
 extern void func_02001eec(void *src, void *dst);
 extern void func_0203c118(void);
 extern void func_02004bac(void);
-extern void func_020b2d28(void *o, Out *out);
-extern s32 func_020b2800(void *o, void *v);
-extern void func_020b13b4(void *a, void *b, s32 x, s32 y, s32 z);
+extern void func_020b2d28(O *o, Out *out);
+extern s32 func_020b2800(O *o, V3 *v);
+extern void func_020b13b4(void *a, B *b, s32 x, s32 y, s32 z);
 
 static inline void trans(s32 x, s32 y, s32 z)
 {
@@ -66,7 +69,7 @@ static inline void scale(s32 x, s32 y, s32 z)
     *(vu32 *)0x400046c = z;
 }
 
-void func_020b2dc0(u8 *o, P *p)
+B *func_020b2dc0(O *o, B *p)
 {
     V3 va = data_0211a9ec;
     V3 vb = data_0211a9f8;
@@ -75,7 +78,6 @@ void func_020b2dc0(u8 *o, P *p)
     s32 t;
     s32 sa;
     s32 sb;
-    s32 na;
 
     func_020b2d28(o, &out);
     data_02130f4c.f48 = (out.z * p->f3c) >> 7;
@@ -83,43 +85,43 @@ void func_020b2dc0(u8 *o, P *p)
     data_02130f4c.f3e = 0;
     t = p->f38;
     data_02130f4c.f44 = t;
-    data_02130f4c.f40 = *(s32 *)(o + 0x70) - t * 100;
+    data_02130f4c.f40 = o->f70 - t * 100;
     data_02130f4c.f49 = p->f3d;
-    sa = *(s16 *)(o + 0x6c);
-    sb = *(s16 *)(o + 0x6e);
-    na = -sa;
-    *(vu32 *)(0x4000440) = 0;
-    *(vu32 *)(0x4000454) = 0;
-    *(vu32 *)(0x4000440) = 2;
-    *(vu32 *)(0x4000444) = 0;
-    *(vu32 *)(0x4000454) = 0;
-    trans(*(s16 *)(o + 0x1c) + sa + out.x, *(s16 *)(o + 0x1e) + sb + out.y, 0);
-    scale(*(s32 *)(o + 0x64), *(s32 *)(o + 0x64), 0x1000);
-    trans(na, -sb, 0);
-    func_02004c00();
+    sa = o->f6c;
+    sb = o->f6e;
+    *(vu32 *)0x4000440 = 0;
+    *(vu32 *)0x4000454 = 0;
+    *(vu32 *)0x4000440 = 2;
+    *(vu32 *)0x4000444 = 0;
+    *(vu32 *)0x4000454 = 0;
+    trans(out.x + (o->f1c + sa), out.y + (o->f1e + sb), 0);
+    scale(o->f64, o->f64, 0x1000);
+    trans(-sa, -sb, 0);
+    func_02004c00(p);
     while (func_02004f78(buf) != 0) {
     }
-    func_02001eec(buf, data_02130f58);
+    func_02001eec(buf, &data_02130f58);
     *(vu32 *)0x4000448 = 1;
     *(vu32 *)0x4000440 = 0;
     func_0203c118();
     func_02004bac();
     *(vu32 *)0x4000440 = 2;
-    *(void **)(o + 0x44) = data_02130f58;
+    o->f44 = &data_02130f58;
     *(vu32 *)0x4000440 = 2;
     *(vu32 *)0x4000444 = 0;
-    func_02004c00();
+    func_02004c00(&data_02130f58);
     func_020b2800(o, &va);
-    if (*(u32 *)(o + 0x40) & 1) {
-        o[0x36] = 0;
-        func_020b13b4(o + 0x24, *(void **)(o + 0x44), 0, 0, *(s32 *)(o + 0x64));
+    if (o->f40) {
+        o->f36 = 0;
+        func_020b13b4(o->f24, o->f44, 0, 0, o->f64);
     }
-    ((P *)*(void **)(o + 0x44))->f38 += 1;
-    ((P *)*(void **)(o + 0x44))->f34 -= 100;
+    o->f44->f38 += 1;
+    o->f44->f34 -= 100;
     func_020b2800(o, &vb);
     *(vu32 *)0x4000448 = 1;
-    ((P *)*(void **)(o + 0x44))->f38 += 1;
-    ((P *)*(void **)(o + 0x44))->f34 -= 100;
-    *(s32 *)(o + 0x74) = ((P *)*(void **)(o + 0x44))->f34;
-    *(void **)(o + 0x44) = 0;
+    o->f44->f38 += 1;
+    o->f44->f34 -= 100;
+    o->f74 = o->f44->f34;
+    o->f44 = 0;
+    return &data_02130f58;
 }

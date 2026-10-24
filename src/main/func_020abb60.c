@@ -33,13 +33,15 @@ extern void func_020adb38(void);
 extern void func_020adbf4(s32);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
 s32 func_020abb60(s32 mode) {
     Ent *e;
     u32 i;
-    E *p;
-    s32 j;
     s32 ofs;
     s32 *list;
+    s32 j;
+    E *p;
     s32 buf[9];
     if (data_02130174.fc == 0) {
         return 0;
@@ -148,10 +150,10 @@ c0:
         if (v != 0) {
             p->f2e0 = v;
             p->f2ec = func_020a5524(v, &p->f2e4, &p->f2e8, 0);
-            if (p->f2ec != 0) {
-                j = (j + 1) & 0xff;
-            } else {
+            if (p->f2ec == 0) {
                 p->f2e0 = (s32)e;
+            } else {
+                j = (j + 1) & 0xff;
             }
         } }
         i++;
@@ -175,21 +177,21 @@ b4:
     switch (mode) {
     case 0:
     case 2:
-        { s32 xx = i - 4;
-        if (data_02130510.f76c > 6) goto wa;
-        if (xx < 0 || xx >= data_02130510.f76c) goto n4;
+        { s32 xx = i - 4; u8 n = data_02130510.f76c;
+        if (n > 6) goto wa;
+        if (xx < 0 || xx >= n) goto n4;
         goto st;
     wa:
         goto wb;
     wc:
-        xx += data_02130510.f76c;
+        xx += n;
     wb:
         if (xx < 0) goto wc;
         goto we;
     wd:
-        xx -= data_02130510.f76c;
+        xx -= n;
     we:
-        if (xx >= data_02130510.f76c) goto wd;
+        if (xx >= n) goto wd;
     st:
         e->id = data_02130c04[xx];
         e->b2d = (func_020b4e18(e->id, 8) & 1) != 0; }
@@ -202,19 +204,20 @@ b4:
     if (func_020a5da0(e->id) == 0) {
         Slot *s;
         Slot *q;
-        j = 0;
+        u32 k;
+        k = 0;
         s = (Slot *)*(u8 **)&data_0213050c;
         goto c5;
     b5:
-        q = &s[j];
+        q = &s[k];
         if (q->b0 == 0) {
             q->b0 = 1;
             q->f4 = e->id;
             goto d5;
         }
-        j++;
+        k++;
     c5:
-        if (j < 9) goto b5;
+        if (k < 9) goto b5;
     d5:
         ;
     }

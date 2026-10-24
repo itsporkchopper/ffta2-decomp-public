@@ -53,10 +53,11 @@ typedef struct {
         struct { u32 f0 : 1; } b;
     } w48;
 } L;
-#pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-s32 func_020be910(u8 *self, s32 flag)
+#pragma opt_strength_reduction off
+s32 func_020be910(u8 *self0, s32 flag)
 {
+    u8 *self;
     s32 idx;
     s32 r7;
     s32 val;
@@ -64,6 +65,7 @@ s32 func_020be910(u8 *self, s32 flag)
     u8 *p;
     s32 r;
     s32 r6;
+    self = self0;
     p = self + 0x88;
     r6 = 0xb0;
     func_02009594(&l, 0, 0x4c);
@@ -87,8 +89,8 @@ s32 func_020be910(u8 *self, s32 flag)
             r6 = 0xa0;
         }
     }
-    l.h16 = r6 - 0xc4;
     l.h14 = 0;
+    l.h16 = r6 - 0xc4;
     r7 = data_0211aa08[((IdBits *)self)->id](self, &l, p);
     if (flag == 0) l.w48.b.f0 = 1;
     l.w48.w |= 0xe;
@@ -100,10 +102,10 @@ s32 func_020be910(u8 *self, s32 flag)
     goto c1;
 b1:
     {
-        u32 id4 = ((IdBits *)self)->id;
-        if (*(u16 *)(p + r6 * 2 + 0x408) == data_02131130[id4].h) {
+        flag = ((IdBits *)self)->id;
+        if (*(u16 *)(p + r6 * 2 + 0x408) == data_02131130[flag].h) {
             idx = r6 & 0xff;
-            val = data_02131132[id4].b;
+            val = data_02131132[flag].b;
             goto d1;
         }
         r6++;

@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_lifetimes off
+
 typedef struct { u8 pad[0xa]; u16 fa; } Obj;
 typedef struct { s32 f0; Obj *f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u32 f1c; u32 f20; u8 pad[4]; } Ent;
 extern Ent data_02130c80[];
@@ -10,14 +12,14 @@ extern s32 func_020835a4(u32, u32, void *, u32);
 extern s32 func_020836e8(u32, u32);
 #pragma opt_strength_reduction off
 s32 func_020ae6a0(u8 *a, u8 *b) {
-    u8 buf[0x280];
-    u8 *tgt;
-    s32 j;
     s32 i;
-    u8 *blk;
     s32 k;
-    Ent *e;
+    u8 *tgt;
     s32 r;
+    u8 buf[0x280];
+    u8 *blk;
+    Ent *e;
+    s32 j;
     r = 1;
     i = 0;
     goto cond;

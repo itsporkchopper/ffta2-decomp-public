@@ -4,11 +4,11 @@ typedef struct { u8 r, g, b, a; } C;
 u16 func_020d70e0(C *c, s32 key)
 {
     u8 kg;
-    u8 g;
     u8 kb;
-    u8 r;
     s32 a;
     u8 kr;
+    u8 r;
+    u8 g;
     u8 b;
     if (c == 0) {
         return 0;
@@ -29,5 +29,8 @@ u16 func_020d70e0(C *c, s32 key)
     if (a == 0x1f) {
         return r | (g << 5) | (b << 10);
     }
-    return (u8)(r * a / 31) | ((u8)(g * a / 31) << 5) | ((u8)(b * a / 31) << 10);
+    r = r * a / 31;
+    g = g * a / 31;
+    b = b * a / 31;
+    return r | (g << 5) | (b << 10);
 }

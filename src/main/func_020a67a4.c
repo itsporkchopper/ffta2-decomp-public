@@ -8,38 +8,47 @@ extern u32 func_02086658(u32 a, u32 b);
 extern s32 func_020a6348(u32 v);
 extern s32 func_020a6420(u32 v);
 extern void func_020a64fc(Out *o);
-//PRAGMA
+#pragma opt_strength_reduction off
+#pragma opt_propagation off
 void func_020a67a4(Grp *g, s32 x, s32 y, s32 fl)
 {
-//DECL
-    u32 i;
-    Out o;
-    Ent *e;
-    Ent *t0;
     u32 v4;
-    s32 A, w, Y, X, yy, d;
-    float t, sc, yf;
-//ENDDECL
+    u32 off;
+    Ent *t0;
+    u32 i;
+    Ent *e;
+    s32 y0;
+    float yf;
+    s32 A;
+    s32 w;
+    s32 yy;
+    s32 d;
+    s32 Y;
+    s32 X;
+    Out o;
     i = 0;
     goto cond;
 body:
     t0 = g->tab;
+    off = i << 4;
     e = &t0[i];
     v4 = func_02086658(e->fb, e->fc);
     A = func_020a6348(v4);
     w = func_020a6420(v4);
-    yy = (s16)(e->y + (w >> 1));
+    y0 = e->y;
+    yy = (s16)(y0 + (w >> 1));
     yf = (float)yy;
-    sc = (float)data_02130510.f1c0;
-    sc = sc / 4096.0f;
-    t = yf * sc;
-    t = t - (float)yy;
-    d = (s32)t;
-    Y = (s16)(y + ((e->y - (w >> 1)) + (s16)d));
-    X = (s16)(x + (*(s16 *)((u8 *)t0 + (i << 4)) - (A >> 1)));
+    yf = yf * ((float)data_02130510.f1c0 / 4096.0f);
+    d = (s32)(yf - (float)yy);
+    X = (s16)(x + (*(s16 *)((u8 *)t0 + off) - (A >> 1)));
+    Y = (s16)(y + ((y0 - (w >> 1)) + (s16)d));
     if (Y <= 0x100) {
-        o.w = (Y & 0xff) | (fl << 25) | v4 | (((u32)(X << 23)) >> 7) | 0x300;
-        o.h = e->fe | 0x400 | (e->fd << 12);
+        u32 fd = e->fd;
+        u32 fe = e->fe;
+        u32 C = X << 23;
+        u32 D = C >> 7;
+        o.w = ((Y & 0xff) | (fl << 25)) | v4 | D | 0x300;
+        o.h = (0x400 | fe) | (fd << 12);
         func_020a64fc(&o);
     }
     i++;

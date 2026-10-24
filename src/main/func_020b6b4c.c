@@ -26,7 +26,7 @@ typedef struct {
 
 typedef struct {
     u16 h0;
-    s16 h2;
+    u16 h2;
 } Range;
 
 typedef struct {
@@ -74,8 +74,7 @@ static inline BOOL c20(void *w)
     return (func_020b4e18(w, 8) & 0x20) != 0;
 }
 
-#pragma opt_lifetimes off
-#pragma opt_propagation off
+#pragma opt_common_subs off
 s32 func_020b6b4c(s32 n, Out *out, void *w, Fl *f)
 {
     Ent *e;
@@ -107,8 +106,8 @@ s32 func_020b6b4c(s32 n, Out *out, void *w, Fl *f)
         return 0;
     }
     t = func_020cb02c();
-    s24 = f->b24;
     s25 = f->b25;
+    s24 = f->b24;
     i = t->h0;
     goto cond;
 body:

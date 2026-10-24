@@ -45,10 +45,8 @@ extern void func_020a90bc(void);
 extern void func_020a9190(void);
 extern s32 func_02002b60(s32, s32);
 #define HU(p, o) (*(u16 *)((u8 *)(p) + (o)))
-#pragma opt_strength_reduction off
-#pragma opt_common_subs off
-#pragma opt_lifetimes off
 #define H(p, o) (*(s16 *)((u8 *)(p) + (o)))
+#pragma opt_propagation off
 void func_020aa964(void)
 {
     struct { u32 sp8; V4 vt; V4 vb; V4 vc; V4 ve; } w;
@@ -232,14 +230,14 @@ void func_020aa964(void)
     case 7:
         if (data_02130510.b3 * data_02130510.b4 != 0) {
             if (data_02130510.f6d6 != 0) {
-                func_020a652c(data_02130da0.fc + 0x178, 0x60, 0xa9, -1, 1, -1);
-                func_020a652c(data_02130da0.fc + 0x180, 0x90, 0xa9, -1, 1, -1);
+                { u8 *q = data_02130da0.fc + 0x178; func_020a652c(q, 0x60, 0xa9, -1, 1, -1); }
+                { u8 *q = data_02130da0.fc + 0x180; func_020a652c(q, 0x90, 0xa9, -1, 1, -1); }
             } else {
                 if (data_02130510.f6c0 != 1) {
-                    func_020a652c(data_02130da0.fc + 0x178, 0x60, 0xa9, -1, 1, -1);
+                    { u8 *q = data_02130da0.fc + 0x178; func_020a652c(q, 0x60, 0xa9, -1, 1, -1); }
                 }
                 if (data_02130510.f6c0 != 0x14) {
-                    func_020a652c(data_02130da0.fc + 0x180, 0x90, 0xa9, -1, 1, -1);
+                    { u8 *q = data_02130da0.fc + 0x180; func_020a652c(q, 0x90, 0xa9, -1, 1, -1); }
                 }
             }
         }

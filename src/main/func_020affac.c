@@ -14,7 +14,6 @@ void func_020affac(O *o, P *p)
     s32 s;
     s32 x;
     s32 y;
-    u8 col;
     u16 pc;
     u32 packed;
     u8 r, g, b;
@@ -38,16 +37,15 @@ void func_020affac(O *o, P *p)
         x = (s16)(x + ((o->f10 - func_02085414(o->f20, o->f1c) - 1) >> 1));
         break;
     }
-    col = o->fl.b23;
     pc = o->f24;
+    b = (((pc & 0x7c00) >> 10) * s) / 31;
     r = ((pc & 0x1f) * s) / 31;
     g = (((pc & 0x3e0) >> 5) * s) / 31;
-    b = (((pc & 0x7c00) >> 10) * s) / 31;
-    packed = r | (g << 5) | (b << 10);
-    q.f20_0 = col;
+    q.f20_0 = o->fl.b23;
     q.f4 = x;
     q.f6 = y;
     q.f8 = -p->f34;
+    packed = r | (g << 5) | (b << 10);
     q.f18 = 0x1000;
     q.fc = o->f20;
     q.f14 = o->f1c;

@@ -8,10 +8,11 @@ typedef struct {
     u8 padc[0x18];
 } O;
 
-extern const u8 data_0211a98c[];
+
 
 typedef struct { u8 a[4]; } S4;
 typedef struct { u8 a[5]; } S5;
+extern S4 data_0211a98c;
 
 #pragma opt_strength_reduction off
 
@@ -26,12 +27,12 @@ void func_020b0c0c(O *o, s32 base, s32 n, u32 flag, s32 val)
     s32 p;
     s32 i;
 
-    y = *(const S4 *)data_0211a98c;
-    x = *(const S5 *)(data_0211a98c + 4);
+    y = data_0211a98c;
+    x = *(S5 *)((u8 *)&data_0211a98c + 4);
+    p = 1;
     if (n == 0) {
         return;
     }
-    p = 1;
     i = 0;
     goto c1;
 l1:

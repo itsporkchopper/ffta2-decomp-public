@@ -6,6 +6,7 @@ extern u32 func_02086658(u32 a, u32 b);
 extern u32 func_02086644(u32 a, u32 b, u32 c, u32 d);
 extern void func_020a64fc(Out *o);
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void func_020a652c(Grp *g, s32 x, s32 y, s32 fl, u8 a, s8 b)
 {
 //DECL
@@ -32,16 +33,15 @@ body:
         X = (s16)(e->x + x);
         Y = (s16)(e->y + y);
         if (Y > 0x100) goto next;
-        o.w = (Y & 0xff) | (fl << 25) | v8 | (((u32)(X << 23)) >> 7) | 0x100;
-        o.h = e->fe | (a << 10) | (u9 << 12);
+        { u32 xx = ((u32)(X << 23)) >> 7; u32 ww = (Y & 0xff) | (fl << 25) | v8 | xx; u16 h2 = e->fe; o.w = ww | 0x100; o.h = h2 | (a << 10) | (u9 << 12); }
     } else {
         r = func_02086644(e->f4, e->f6, e->f7, e->f8);
-        Y = (s16)(e->y + y);
         X = (s16)(e->x + x);
+        Y = (s16)(e->y + y);
         if (Y > 0x100) goto next;
         hh = e->fe;
         if (r == 0x100 || r == 0x300) {
-            o.w = r | ((Y & 0xff) | 0x8000000 | v8 | (((u32)(X << 23)) >> 7));
+            o.w = r | (v8 | ((Y & 0xff) | 0x8000000) | (((u32)(X << 23)) >> 7));
         } else {
             o.w = r | (v8 | (Y & 0xff) | (((u32)(X << 23)) >> 7));
         }

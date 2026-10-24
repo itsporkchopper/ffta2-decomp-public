@@ -59,6 +59,7 @@ extern s32 func_020ae6a0(void *a, void *b);
 extern void func_020aa964(void);
 
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
 void func_020aa33c(void)
 {
     u32 arr[6];
@@ -101,22 +102,20 @@ void func_020aa33c(void)
         func_020af478(1, r4);
         func_020af508(&x0);
         return;
-    case 5: {
-        s32 a = ((T74 *)data_02130174)->f2;
-        s32 b;
-        if (a != 0) {
-            b = 0x1000 - (a << 6);
-            ((T510 *)data_02130510)->f1b8 = b;
-            ((T510 *)data_02130510)->f1c0 = -b;
-            ((T74 *)data_02130174)->f2 = a + 1;
+    case 5:
+        r4 = ((T74 *)data_02130174)->f2;
+        if (r4 != 0) {
+            t = 0x1000 - (r4 << 6);
+            ((volatile T510 *)data_02130510)->f1b8 = t;
+            ((volatile T510 *)data_02130510)->f1c0 = -t;
+            ((volatile T74 *)data_02130174)->f2 = r4 + 1;
             if (((T74 *)data_02130174)->f2 > 0) ((T74 *)data_02130174)->f2 = 0;
         } else {
-            b = 0x1000;
-            ((T510 *)data_02130510)->f1b8 = b;
-            ((T510 *)data_02130510)->f1c0 = -b;
+            t = 0x1000;
+            ((T510 *)data_02130510)->f1b8 = t;
+            ((T510 *)data_02130510)->f1c0 = -t;
         }
         return;
-    }
     case 7:
         func_020a88d8();
         func_020a90f8(0);

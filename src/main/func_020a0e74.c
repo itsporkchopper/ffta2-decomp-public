@@ -9,7 +9,6 @@ extern E data_0212f12c[];
 extern E data_0212f130[];
 extern E data_0212f13c[];
 extern E data_0212f0dc[];
-extern E data_0212f0e0[];
 extern u8 data_0212f25c[];
 extern u8 data_0212f054[];
 extern N *data_0212f048[2];
@@ -83,10 +82,10 @@ b1:
             func_02009594(&data_0212f0dc[i], 0, 0x14);
             func_020a20fc(i);
             data_0212f0dc[i].a = z.v[i];
-            data_0212f0e0[i].a = a.v[i];
+            ((E *)&data_0212f0dc[0].b)[i].a = a.v[i];
             r = func_020861a0(data_0212f054, 3, 0x14);
             r->f8 = data_0212f0dc[i].a;
-            r->fc = data_0212f0e0[i].a;
+            r->fc = ((E *)&data_0212f0dc[0].b)[i].a;
             func_02085864(r, &data_0212f0dc[i].c);
             if (i != 0) {
                 u32 n = func_020a2120(i, 0x20);
@@ -140,10 +139,10 @@ b3:
             func_02009594(&data_0212f0dc[i], 0, 0x14);
             func_020a20fc(i);
             data_0212f0dc[i].a = z.v[i];
-            data_0212f0e0[i].a = a.v[i];
+            ((E *)&data_0212f0dc[0].b)[i].a = a.v[i];
             r = func_020861a0(data_0212f054, 3, 0x14);
             r->f8 = data_0212f0dc[i].a;
-            r->fc = data_0212f0e0[i].a;
+            r->fc = ((E *)&data_0212f0dc[0].b)[i].a;
             func_02085864(r, &data_0212f0dc[i].c);
             if (i != 0) {
                 u32 n = func_020a2120(i, 0x20);
@@ -176,10 +175,10 @@ b4:
             func_02009594(&data_0212f0dc[i], 0, 0x14);
             func_020a20fc(i);
             data_0212f0dc[i].a = z.v[i];
-            data_0212f0e0[i].a = a.v[i];
+            ((E *)&data_0212f0dc[0].b)[i].a = a.v[i];
             r = func_020861a0(data_0212f054, 3, 0x14);
             r->f8 = data_0212f0dc[i].a;
-            r->fc = data_0212f0e0[i].a;
+            r->fc = ((E *)&data_0212f0dc[0].b)[i].a;
             func_02085864(r, &data_0212f0dc[i].c);
             i++;
 c4:

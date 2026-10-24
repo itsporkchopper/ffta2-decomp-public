@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_propagation off
+#pragma opt_common_subs off
 typedef struct {
     s16 x0, h2, h4;
     u8 p6[0x2d];
@@ -44,20 +46,17 @@ void func_0208b840(S *s)
     E *e1;
     u32 n;
     E *buf;
-    u32 k;
-    u32 j;
+    s32 k;
     u8 ub[8];
     u8 ua[8];
     u16 *arr;
     u32 off;
     u32 i;
     F2 *f2;
-    u16 *p;
     s32 cnt;
     u16 *pp;
     s32 sz;
     s32 sz2;
-    s32 q;
     n = s->fd0->n;
     sz2 = n * 0x3c;
     sz = sz2 + n * 2;
@@ -96,14 +95,14 @@ oC:
     goto cC2;
 bC:
     t = k;
+    k++;
     a = arr[t];
     pp = &arr[t];
     b = pp[1];
-    k++;
-    if (buf[a].b37 > buf[b].b37) {
+    { E *ea = &buf[a]; E *eb = &buf[b]; if (ea->b37 > eb->b37) {
         pp[1] = a;
         arr[t] = b;
-    }
+    } }
 cC2:
     if ((s32)k < (s32)i) goto bC;
     i--;
@@ -123,15 +122,15 @@ oE:
     k = 0;
     goto cE2;
 bE:
-    t = s->h16 + k;
+    t = k + s->h16;
+    k++;
     a = arr[t];
     pp = &arr[t];
     b = pp[1];
-    k++;
-    if (buf[a].b33 > buf[b].b33) {
+    { E *ea = &buf[a]; E *eb = &buf[b]; if (ea->b33 > eb->b33) {
         pp[1] = a;
         arr[t] = b;
-    }
+    } }
 cE2:
     if ((s32)k < (s32)i) goto bE;
     i--;
@@ -149,45 +148,48 @@ cF:
     goto cG;
 bG:
     off = i * 0x3c;
-    j = 0;
+    k = 0;
     goto cG2;
 bG2:
-    if (ub[j] == ((u8 *)s->fd0)[off + 0x43]) goto dG;
-    j++;
+    if (ub[k] == ((u8 *)s->fd0)[off + 0x43]) goto dG;
+    k++;
 cG2:
-    cnt = s->b18;
-    if ((s32)j < cnt) goto bG2;
+    cnt = ((volatile S *)s)->b18;
+    if ((s32)k < cnt) goto bG2;
 dG:
-    if (j == cnt) {
-        s->h1a[j] = 1;
-        ub[j] = s->fd0->e[i].b37;
+    if (k == cnt) {
+        t = s->fd0->e[i].b37;
+        ub[k] = t;
+        s->h1a[k] = 1;
         s->b18++;
     } else {
         hp = s->h1a;
-        hp[j] = hp[j] + 1;
+        hp[k] = hp[k] + 1;
     }
     i++;
 cG:
     if ((s32)i < s->h16) goto bG;
+    i = s->h16;
     goto cH;
 bH:
     off = i * 0x3c;
-    j = 0;
+    k = 0;
     goto cH2;
 bH2:
-    if (ua[j] == ((u8 *)s->fd0)[off + 0x3f]) goto dH;
-    j++;
+    if (ua[k] == ((u8 *)s->fd0)[off + 0x3f]) goto dH;
+    k++;
 cH2:
-    cnt = s->b2c;
-    if ((s32)j < cnt) goto bH2;
+    cnt = ((volatile S *)s)->b2c;
+    if ((s32)k < cnt) goto bH2;
 dH:
-    if (j == cnt) {
-        s->h2e[j] = 1;
-        ua[j] = s->fd0->e[i].b33;
+    if (k == cnt) {
+        t = s->fd0->e[i].b33;
+        ua[k] = t;
+        s->h2e[k] = 1;
         s->b2c++;
     } else {
         hp = s->h2e;
-        hp[j] = hp[j] + 1;
+        hp[k] = hp[k] + 1;
     }
     i++;
 cH:
@@ -197,25 +199,25 @@ cH:
         goto cI;
 bI:
         f2 = (F2 *)(s->fe0 + ((F1 *)s->fe0)->off[i]);
-        p = (u16 *)((u8 *)f2 + f2->off);
-        q = 0;
+        pp = (u16 *)((u8 *)f2 + f2->off);
+        k = 0;
         goto cI2;
 bI2:
-        j = 0;
+        t = 0;
         goto cI3;
 bI3:
-        if (*p == arr[j]) {
-            *p = j;
+        if (*pp == arr[t]) {
+            *pp = t;
             goto dI;
         }
-        j++;
+        t++;
 cI3:
-        if (j < n) goto bI3;
+        if (t < n) goto bI3;
 dI:
-        p = (u16 *)((u8 *)p + f2->sz);
-        q++;
+        pp = (u16 *)((u8 *)pp + f2->sz);
+        k++;
 cI2:
-        if (q < f2->n6) goto bI2;
+        if (k < f2->n6) goto bI2;
         i++;
 cI:
         if ((s32)i < ((F1 *)s->fe0)->cnt) goto bI;

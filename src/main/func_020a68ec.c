@@ -17,25 +17,50 @@ void func_020a68ec(Grp *g, s32 x0, s32 y0, s32 fl0, u8 a)
     s32 fl;
     s32 y;
     s32 x;
-    s32 kk;
+    s16 kk;
     Out o;
     fl = fl0; y = y0; x = x0;
     e = g->tab;
     v5 = func_02086658(e->fb, e->fc);
-    kk = (((data_02130510.f1b8 - 0x1000) << 5) / 4096) << 4;
-    o.w = ((e->y + y - (kk >> 16)) & 0xff) | 0x400 | 0x2000000 | v5 | (((u32)((e->x + x - 0x41 - (kk >> 16)) << 23)) >> 7) | 0x300;
-    o.h = e->fe | (fl << 10) | (e->fd << 12);
+    kk = ((data_02130510.f1b8 - 0x1000) << 5) / 4096;
+    {
+        u32 fe = e->fe;
+        u32 C = (e->x + x - 0x41 - kk) << 23;
+        u32 fd = e->fd;
+        o.w = v5 | (((e->y + y - kk) & 0xff) | 0x400 | 0x2000000) | (C >> 7) | 0x300;
+        o.h = ((fl << 10) | fe) | (fd << 12);
+    }
     m = 0;
     func_020a64fc(&o);
-    o.w = ((e->y + y - (kk >> 16)) & 0xff) | 0x400 | 0xa000000 | v5 | (((u32)((e->x + x + (kk >> 16)) << 23)) >> 7) | 0x300;
-    o.h = e->fe | (fl << 10) | (e->fd << 12);
+    {
+        u32 fd = e->fd;
+        u32 D = ((u32)((e->x + x + kk) << 23)) >> 7;
+        u32 fe = e->fe;
+        o.w = (((e->y + y - kk) & 0xff) | 0x400 | 0xa000000) | v5 | D | 0x300;
+        o.h = (fd << 12) | ((fl << 10) | fe);
+    }
     func_020a64fc(&o);
     if (y != 0x7c) m = 1;
-    o.w = ((e->y + y + 0x3f + (kk >> 16)) & 0xff) | 0x400 | 0x4000000 | v5 | (((u32)((e->x + x + (kk >> 16) - m) << 23)) >> 7) | 0x300;
-    o.h = e->fe | (fl << 10) | (e->fd << 12);
+    {
+        u32 fd = e->fd;
+        u32 fe = e->fe;
+        u32 yl = (e->y + y + 0x3f + kk) & 0xff;
+        u32 C = (e->x + x + kk - m) << 23;
+        u32 B = fe | (fl << 10);
+        u32 D = C >> 7;
+        u32 W = v5 | (yl | 0x400 | 0x4000000) | D | 0x300;
+        o.w = W;
+        o.h = B | (fd << 12);
+    }
     func_020a64fc(&o);
-    o.w = ((e->y + y + 0x3f + (kk >> 16)) & 0xff) | 0x400 | 0xc000000 | v5 | (((u32)((e->x + x - 0x41 - (kk >> 16) + m) << 23)) >> 7) | 0x300;
-    o.h = e->fe | (fl << 10) | (e->fd << 12);
+    {
+        u32 fd = e->fd;
+        u32 fe = e->fe;
+        u32 C = (e->x + x - 0x41 - kk + m) << 23;
+        u32 W = v5 | (((e->y + y + 0x3f + kk) & 0xff) | 0x400 | 0xc000000) | (C >> 7) | 0x300;
+        o.w = W;
+        o.h = (fd << 12) | ((fl << 10) | fe);
+    }
     func_020a64fc(&o);
     func_02004b68((s32)abs_04001050, 0, 1, a, 0x10 - a);
 }

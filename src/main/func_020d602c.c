@@ -9,14 +9,12 @@ typedef struct {
     Fl f40;
     u8 f44;
 } G;
-typedef struct { u16 c; u8 p[0x2de]; u16 a; } R;
 extern G *data_021315e4;
 extern s32 func_020d3d18(void);
-extern void func_020d52e0(void);
-extern void func_020d4be0(void);
+extern void func_020d52e0(G *);
+extern void func_020d4be0(G *);
 void func_020d602c(void)
 {
-    R *r;
     G *g;
     if (func_020d3d18() == 0) {
         return;
@@ -31,14 +29,14 @@ void func_020d602c(void)
         }
     }
     if (g->f40.f5 != 0) {
-        func_020d52e0();
+        func_020d52e0(g);
     }
-    r = (R *)0x4000060;
-    r->c = (r->c & ~0x3000) | 4;
-    r->a = 0;
-    r->c = (r->c & ~0x3000) | 8;
-    if (data_021315e4->f40.f6 == 0) {
+    *(vu16 *)0x4000060 = (u16)((*(vu16 *)0x4000060 & ~0x3000) | 4);
+    *(vu16 *)0x4000340 = 0;
+    *(vu16 *)0x4000060 = (u16)((*(vu16 *)0x4000060 & ~0x3000) | 8);
+    g = data_021315e4;
+    if (g->f40.f6 == 0) {
         return;
     }
-    func_020d4be0();
+    func_020d4be0(g);
 }

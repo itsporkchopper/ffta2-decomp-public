@@ -45,7 +45,7 @@ typedef struct {
 typedef struct {
     u16 id;
     u8 pad[2];
-    u8 v;
+    u8 v : 8;
     u8 k0 : 1;
     u8 k1 : 1;
     u8 k2 : 1;
@@ -58,17 +58,20 @@ typedef struct {
     u8 f400 : 1;
 } Bit;
 #pragma opt_strength_reduction off
-#pragma opt_lifetimes off
 #pragma opt_common_subs off
 s32 func_020bdd30(S *self, A *a, u8 *b, s32 mode)
 {
-    u8 *base = (u8 *)self + 0x1c4;
-    s32 n;
+    E *e;
+    u8 *base;
     W w;
     s32 sp4;
-    u32 r5;
+    s32 r5;
     s32 i;
+    s32 n;
+    s32 md;
     s32 flag;
+    md = mode;
+    base = (u8 *)self + 0x1c4;
     sp4 = func_020b5980(self->f7c, 0x1c);
     n = 0;
     r5 = self->h7da;
@@ -78,7 +81,7 @@ s32 func_020bdd30(S *self, A *a, u8 *b, s32 mode)
     w.f24 = 1;
     w.f25 = 0;
     w.b1 = 3;
-    switch (mode) {
+    switch (md) {
     case 1:
         w.b2 = 1;
         self->lo = func_020b7504(0x40, base + 0x400, self->f7c, &w);
@@ -106,16 +109,19 @@ s32 func_020bdd30(S *self, A *a, u8 *b, s32 mode)
     goto cond;
 body:
     {
-        E *e = (E *)(base + 0x400) + i;
+        e = (E *)((u8 *)self + 0x1c4 + 0x400) + i;
         *(u32 *)(b + n * 4 + 4) = func_020850f8((u16)(e->id + 0x3b8 + 0x800), 0, 0);
         *(u16 *)(b + n * 2 + 0x408) = i + 10;
         if (e->k2) {
             a->f2c = 2;
             a->f30 = 8;
             a->f31 = 0;
-            ((Bit *)(b + 0x10c))->f400 = 1;
-            *(u32 *)(b + n * 4 + 0x204) = e->v;
-            if (e->v == 0) func_020bd444(self, n);
+            {
+                u32 v = e->v;
+                ((Bit *)(b + 0x10c))->f400 = 1;
+                *(u32 *)(b + n * 4 + 0x204) = v;
+                if (v == 0) func_020bd444(self, n);
+            }
         }
         if (flag) {
             if (e->k4 || (e->k0 && r5 <= e->v)) func_020bd444(self, n);

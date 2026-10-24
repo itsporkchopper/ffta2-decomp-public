@@ -1,4 +1,7 @@
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+
 
 typedef struct R { s16 x, y; u16 w, h; } R;
 typedef struct C {
@@ -62,13 +65,18 @@ void func_020b3208(S *self, T *o, C *p)
 {
     C c;
     R b;
-    R a;
-    struct { Cb cb; s32 maxB; s32 maxA; volatile s32 row; volatile s32 t14; } L;
-    s32 idx;
+    s32 row;
     s32 col;
     s32 px;
-    L.cb = o->fc8;
-    if (L.cb == 0 || o->fa0 == 0) {
+    s32 t14;
+    u8 *cnt;
+    s32 maxB;
+    Cb cb;
+    s32 maxA;
+    R a;
+    s32 idx;
+    cb = o->fc8;
+    if (cb == 0 || o->fa0 == 0) {
         return;
     }
     a.x = o->f1c;
@@ -83,22 +91,23 @@ void func_020b3208(S *self, T *o, C *p)
     idx = 0;
     self->f36 = 0;
     self->f3c = 0xffff;
-    L.maxA = p->f34;
-    L.maxB = p->f38;
-    L.row = 0;
+    maxA = p->f34;
+    maxB = p->f38;
+    row = 0;
     goto rowcond;
 rowbody:
+    cnt = &self->f36;
     b.x = self->f1c + a.x;
     col = 0;
     goto colcond;
 colbody:
     if (idx >= o->fa0) goto next;
-    L.t14 = o->f96 * L.row;
+    t14 = o->f96 * row;
     px = o->f94 * col;
     if (func_020a4d00(&a, &b) == 0) goto step;
     func_020b1708((u8 *)self + 0x24);
-    if (L.cb(o->f84, (u8 *)self + 0x24, &c, idx) == 0) {
-        self->f36++;
+    if (cb(o->f84, (u8 *)self + 0x24, &c, idx) == 0) {
+        (*cnt)++;
         goto next;
     }
     c.f32 = self->f44;
@@ -106,17 +115,17 @@ colbody:
     c.f38 = p->f38;
     HW_PUSH[0] = 0;
     HW_PUSH[0xb] = px;
-    HW_PUSH[0xb] = L.t14;
+    HW_PUSH[0xb] = t14;
     HW_PUSH[0xb] = 0;
-    func_020b13b4((u8 *)self + 0x24, &c, (s16)px, (s16)L.t14, 0x1000);
+    func_020b13b4((u8 *)self + 0x24, &c, (s16)px, (s16)t14, 0x1000);
     HW_PUSH[1] = 1;
-    if (L.maxB < c.f38) {
-        L.maxB = c.f38;
+    if (maxB < c.f38) {
+        maxB = c.f38;
     }
-    if (L.maxA > c.f34) {
-        L.maxA = c.f34;
+    if (maxA > c.f34) {
+        maxA = c.f34;
     }
-    self->f36++;
+    (*cnt)++;
     if (self->f3c != 0xffff) {
         o->fb0 = self->f3c;
     }
@@ -127,13 +136,13 @@ next:
     idx++;
 colcond:
     if (col < o->f9e) goto colbody;
-    L.row++;
+    row++;
     b.y = b.y + o->f96;
 rowcond:
-    if (L.row < o->f9c) goto rowbody;
-    p->f34 = L.maxA;
-    p->f38 = L.maxB;
+    if (row < o->f9c) goto rowbody;
+    p->f34 = maxA;
+    p->f38 = maxB;
     if (self->f3c == 0xffff) {
-        o->fb0 = L.maxA;
+        o->fb0 = maxA;
     }
 }

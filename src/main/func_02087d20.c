@@ -15,6 +15,7 @@ extern void func_02006230(void);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 void func_02087d20(u16 *src, u32 dst, u32 n)
 {
     s32 i;
@@ -27,7 +28,6 @@ void func_02087d20(u16 *src, u32 dst, u32 n)
         return;
     }
     i = 0;
-    n1 = data_0212eb3c.f2b6;
     goto c1;
 b1:
     if (dst == data_0212eb70[i].k) {
@@ -35,7 +35,7 @@ b1:
     }
     i++;
 c1:
-    if (i < n1) goto b1;
+    if (i < data_0212eb3c.f2b6) goto b1;
     func_02009594(data_0212ead0, 0, n);
     i = 0;
     goto c2;
