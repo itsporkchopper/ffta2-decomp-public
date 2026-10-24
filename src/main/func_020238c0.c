@@ -16,15 +16,16 @@ extern u32 func_02049dac(u32, u32);
 extern u32 func_0204a004(void);
 extern void func_0204a03c(u32, u32, u32, u32);
 
-void func_020238c0(E *e)
+s32 func_020238c0(E *e)
 {
     if (data_02127f28[0xe4] != 0) {
         e->st = 1;
-        return;
+        return 1;
     }
     e->f = func_02049dac(2, (u16)e->b);
     e->e = func_0204a004();
     func_0204a03c(2, (u16)e->b, e->f, e->e);
     e->st = 2;
-    *(volatile u8 *)&data_02127f28[0xe4] = 1;
+    data_02127f28[0xe4] = 1;
+    return 1;
 }

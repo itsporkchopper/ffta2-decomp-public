@@ -1,4 +1,3 @@
-#pragma opt_propagation off
 #include "types.h"
 
 typedef struct {
@@ -21,19 +20,17 @@ extern void func_02017414(decimal *, s32);
 extern void func_02017128(decimal *, u64);
 extern void func_020171f4(decimal *, const decimal *, const decimal *);
 
-#define HI(x) (*(1 + (s32 *)&(x)))
-#define LO(x) (*(u32 *)&(x))
 
+static inline s32 ctz64(u64 x) { return func_020179c0((x & -x) - 1); }
+static inline s32 ctz(double x) { return ctz64(0x0010000000000000ULL | *(u64 *)&x); }
 void func_02017798(decimal *d, double x)
 {
     s8 sign;
     double frac;
-    u64 m;
     s32 n;
     decimal int_d;
     decimal pow_d;
     s32 exp;
-    double t;
 
     sign = (func_02017a54(x) != 0);
     if (0.0 == x) {
@@ -54,9 +51,7 @@ void func_02017798(decimal *d, double x)
         x = -x;
     }
     frac = func_02016cf4(x, &exp);
-    t = frac;
-    m = ((u64)(HI(t) | 0x100000) << 32) | LO(t);
-    { u64 q = m & -m; s32 z = 0; q += (s64)(z - 1); n = 53 - func_020179c0(q); }
+    n = 53 - ctz(frac);
     func_02017414(&pow_d, exp - n);
     func_02017128(&int_d, _ll_ufrom_d(func_02016db0(frac, n)));
     func_020171f4(d, &int_d, &pow_d);

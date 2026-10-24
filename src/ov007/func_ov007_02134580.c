@@ -135,9 +135,10 @@ u32 func_ov007_02134580(S *a, u32 state)
         func_02009594(&q, 0, 0x34);
         func_02009594(&q, 0, 0x24);
         q.w1c = 1;
-        q.w18 = 0;
         q.b3 = 1;
         q.wc = 0;
+        q.w18 = 0;
+        q.w1c = 1;
         q.h10 = 0x7fff;
         q.h12 = 0x7fff;
         q.w4 = 0;

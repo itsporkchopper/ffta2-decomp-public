@@ -1,3 +1,5 @@
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
 #include "types.h"
 
 typedef struct { u8 b0; u8 pad; u16 h2; u32 w4; } T;

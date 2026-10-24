@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #include "types.h"
 
 typedef struct {
@@ -141,7 +142,7 @@ s32 func_ov011_021367e4(Self *self, u32 *msg) {
         break;
     }
     case 8: {
-        u32 v = (func_02112334() == 1) ^ 1;
+        u32 v = func_02112334() == 1 ? 0 : (v = 0, 1);
         if (self->rec != 0) {
             self->rec->f5 = v;
         }

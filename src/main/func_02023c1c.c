@@ -1,3 +1,5 @@
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 #include "types.h"
 
 typedef struct {
@@ -34,10 +36,10 @@ void func_02023c1c(void)
     i = 0;
     goto cond;
 body:
-    e = &data_02127f28.t[i];
-    if (e->a == 0) {
+    if (data_02127f28.t[i].a == 0) {
         return;
     }
+    e = &data_02127f28.t[i];
     switch (e->st) {
     case 1:
         if (data_02127f28.f == 0) {

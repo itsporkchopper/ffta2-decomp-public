@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #include "types.h"
 
 struct Self;
@@ -108,7 +109,7 @@ s32 func_ov011_0213c79c(Self *self, u32 *msg) {
     }
     case 8: {
         s32 v;
-        v = func_02112334() != 1;
+        v = func_02112334() == 1 ? 0 : (v = 0, 1);
         if (self->o7c != 0) {
             self->o7c->f5 = v;
         }

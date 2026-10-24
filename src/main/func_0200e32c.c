@@ -17,8 +17,8 @@ typedef struct {
 } E;
 
 extern T data_02120a0c;
-extern F data_02120a4c[];
-extern E data_02120a50[];
+extern volatile F data_02120a4c[];
+extern volatile E data_02120a50[];
 extern s32 func_0200e008(void);
 extern void func_0200e610(u32);
 

@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_loop_invariants off
 
 typedef struct T { u8 **p; } T;
 typedef struct Q {

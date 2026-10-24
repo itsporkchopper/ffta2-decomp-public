@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 
 typedef struct {

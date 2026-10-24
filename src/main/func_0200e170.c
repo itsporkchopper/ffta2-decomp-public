@@ -26,14 +26,14 @@ extern void func_0200e08c(u32);
 void func_0200e170(u32 a, u32 b, u32 c)
 {
     u32 t;
-    u32 v;
+    u16 v;
     u8 w;
     if (c != 0) {
         func_0200e08c(2);
         return;
     }
-    t = ((b & 0x7f00) << 8) >> 16;
-    v = (u8)b;
+    t = (u16)((b & 0x7f00) >> 8);
+    v = (u16)(b & 0xff);
     if (t >= 0x70 && t <= 0x74) {
         t -= 0x70;
         w = v;

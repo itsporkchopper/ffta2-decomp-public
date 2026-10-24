@@ -32,9 +32,8 @@ extern void func_02009650(void *, void *, u32);
 
 s32 func_020351ec(O *o, I *in) {
     L l;
-    u8 *b; u8 *a; u8 *c; u32 t;
-    t = o->h18;
-    a = func_021146c8(o->h16 * 32 + t * 8 + o->h14 * 16 + t * 16);
+    u8 *b; u8 *a; u8 *c;
+    a = func_021146c8(o->h16 * 16 + o->h16 * 16 + o->h18 * 8 + o->h14 * 16 + o->h18 * 16);
     b = a + o->h16 * 16 + o->h16 * 16 + o->h14 * 16;
     c = b + o->h18 * 8;
     switch (in->m) {

@@ -26,12 +26,18 @@ extern void func_02008b9c(u32);
 
 
 #pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 void func_0200e63c(u32 pa, u32 pb, u32 pc)
 {
     u32 flag;
     u32 n;
-    u32 t0, t1, d0, ime;
-    u32 b, a, c;
+    u32 t0;
+    u32 t1;
+    u32 d0;
+    u32 ime;
+    u32 b;
+    u32 a;
+    u32 c;
     struct {
         u32 sv, s1, s0;
         vu32 w;
@@ -82,8 +88,7 @@ void func_0200e63c(u32 pa, u32 pb, u32 pc)
         n = *(vu32 *)0x27ffc3c;
     } while (l.w == n);
     d0 = (u16)(a | (l.x << 5) | (l.y << 6));
-    b = (u16)(b | c);
-    while (func_0200e238(d0, b) != 0) {
+    while (func_0200e238(d0, (u16)(b | c)) != 0) {
     }
     func_02008ea8();
     if (a & 8) {

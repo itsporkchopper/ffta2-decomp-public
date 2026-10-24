@@ -1213,3 +1213,13 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   reused as the loop counter with `if (flag) { flag = 0; goto c2; } flag
   = 0;` fixed a load register. Block-local `G *g` plus the eq-first
   comma ternary under propagation off fixed a cmov.
+- Batch 406 (13/15): a hidden pass-through arg can fix scheduling far
+  from the call (`r = f(n)` through a function-pointer param fixed a
+  later pool-load order). Splitting a truncation fixed loop-init order
+  (`x = a; y = b; i = 0; x &= 0xff; y &= 0xff;`). `out += n` in both arms
+  gives the tail-merged `add r4; mov r0,r4`. Under opt_lifetimes off the
+  declaration order of loop temps sets their registers in order; a
+  one-move hill climb missed it because the first move scored worse, so
+  also try two-move steps. `o = c; if (o) o = c; switch (o)` reproduces a
+  dead leading `cmp`. Still open: a stack-param spill (`str r2,[sp,#N]`
+  or the entry ldr/str) placed before/after other prologue copies.
