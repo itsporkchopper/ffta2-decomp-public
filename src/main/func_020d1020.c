@@ -1,6 +1,6 @@
-#pragma opt_strength_reduction off
-#pragma opt_loop_invariants off
 #include "types.h"
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 
 typedef struct { u32 f0; u16 *f4; u16 *f8; u32 fc; u32 f10; } C;
 typedef struct O {
@@ -75,8 +75,8 @@ u32 func_020d1020(S *s, s32 a, s32 b)
 
     g = (u8 *)func_020672ec();
     if (func_02030e0c((u8 *)s, a, b) == 0) return 0;
-    func_02009594(s->e, 0, 0x168);
     o = s->f10;
+    func_02009594(s->e, 0, 0x168);
     func_02009594(data_021315cc, 0, 0x14);
     switch (o->f_fc) {
     case 0:

@@ -1,4 +1,7 @@
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 
 typedef struct F {
     u8 p0[0xfc];
@@ -75,9 +78,9 @@ extern void func_020835f8(s32, void *, void *, u32);
 
 #define BLK_SHOW(e, k) \
             if (data_0211db74 != 0) { \
-                func_020835f8(1, (e)->p10, l.bufs[k], (e)->c); \
+                func_020835f8(1, (e)->p10, ((u16 * volatile *)bufs)[k], (e)->c); \
             } else { \
-                func_02030454(l.bufs[k]); \
+                func_02030454(((u16 * volatile *)bufs)[k]); \
             }
 
 #define BLK_TAIL(e, f) \
@@ -94,14 +97,14 @@ extern void func_020835f8(s32, void *, void *, u32);
 
 #define SEL(self) ((self)->p4[0x10b])
 
-#pragma opt_lifetimes off
 void func_020d29d4(S *self)
 {
     F *f;
     u8 *g;
     u16 *d;
     N *it;
-    L l;
+    void *tgt;
+    u16 *bufs[18];
     void *t2;
     void *o;
     u8 idx;
@@ -120,14 +123,15 @@ void func_020d29d4(S *self)
         e = (E *)((u8 *)self + 0x21c + i * 0x14);
         if (e == 0 || e->p0 == 0) goto fin;
         BLK_HEAD(e, f)
-            l.bufs[i] = func_02030214(e->c, 2);
-            d = l.bufs[i];
+            bufs[i] = func_02030214(e->c, 2);
+            d = ((u16 * volatile *)bufs)[i];
             COPY(e, d, *(u32 *)((u8 *)self + i * 0x14 + 0x228))
             BLK_SHOW(e, i)
         BLK_TAIL(e, f)
         i++;
     c0:
         if (i < 0x12) goto b0_;
+        d = 0;
         goto fin;
     case 1:
         o = OBJ(func_02029d7c, (s8)SEL(self));
@@ -135,8 +139,8 @@ void func_020d29d4(S *self)
         e = func_020d0fe0(self, o);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
-            l.bufs[0] = func_02030214(e->c, 2);
-            d = l.bufs[0];
+            bufs[0] = func_02030214(e->c, 2);
+            d = bufs[0];
             COPY(e, d, e->c)
             BLK_SHOW(e, 0)
         BLK_TAIL(e, f)
@@ -147,8 +151,8 @@ void func_020d29d4(S *self)
         e = func_020d0fe0(self, o);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
-            l.bufs[0] = func_02030214(e->c, 2);
-            d = l.bufs[0];
+            bufs[0] = func_02030214(e->c, 2);
+            d = bufs[0];
             COPY(e, d, e->c)
             BLK_SHOW(e, 0)
         BLK_TAIL(e, f)
@@ -166,8 +170,8 @@ void func_020d29d4(S *self)
         e = func_020d0fe0(self, t);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
-            l.bufs[0] = func_02030214(e->c, 2);
-            d = l.bufs[0];
+            bufs[0] = func_02030214(e->c, 2);
+            d = bufs[0];
             COPY(e, d, e->c)
             BLK_SHOW(e, 0)
         BLK_TAIL(e, f)
@@ -175,19 +179,19 @@ void func_020d29d4(S *self)
         e = func_020d0fe0(self, t2);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
-            l.bufs[1] = func_02030214(e->c, 2);
-            d = l.bufs[1];
+            bufs[1] = func_02030214(e->c, 2);
+            d = bufs[1];
             COPY(e, d, e->c)
             BLK_SHOW(e, 1)
         BLK_TAIL(e, f)
         goto fin;
     case 4:
-        l.tgt = OBJ(func_02029d7c, (s8)SEL(self));
+        tgt = OBJ(func_02029d7c, (s8)SEL(self));
         it = *(N **)(g + 0xc000 + 0x358);
         idx = 0;
         goto c4;
     b4:
-        if (it == l.tgt) {
+        if (it == tgt) {
             it = it->next;
             goto c4;
         }
@@ -213,8 +217,8 @@ void func_020d29d4(S *self)
         e = func_020d0fe0(self, it);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
-            l.bufs[idx] = func_02030214(e->c, 2);
-            d = l.bufs[idx];
+            bufs[idx] = func_02030214(e->c, 2);
+            d = ((u16 * volatile *)bufs)[idx];
             COPY(e, d, e->c)
             BLK_SHOW(e, idx)
             idx++;
@@ -222,6 +226,7 @@ void func_020d29d4(S *self)
         it = it->next;
     c4:
         if (it != 0) goto b4;
+        d = 0;
         goto fin;
     case 5:
         i = 0;
@@ -232,14 +237,15 @@ void func_020d29d4(S *self)
         e = func_020d0fe0(self, o);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
-            l.bufs[i] = func_02030214(e->c, 2);
-            d = l.bufs[i];
+            bufs[i] = func_02030214(e->c, 2);
+            d = ((u16 * volatile *)bufs)[i];
             COPY(e, d, e->c)
             BLK_SHOW(e, i)
         BLK_TAIL(e, f)
         i++;
     c5:
         if (i < data_021289dc->n) goto b5;
+        d = 0;
         goto fin;
     case 6:
         o = OBJ(func_02029d7c, (s8)SEL(self));
@@ -247,8 +253,8 @@ void func_020d29d4(S *self)
         e = func_020d0fe0(self, o);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
-            l.bufs[0] = func_02030214(e->c, 2);
-            d = l.bufs[0];
+            bufs[0] = func_02030214(e->c, 2);
+            d = bufs[0];
             COPY(e, d, e->c)
             BLK_SHOW(e, 0)
         BLK_TAIL(e, f)
@@ -260,14 +266,15 @@ void func_020d29d4(S *self)
         e = func_020d0fe0(self, o);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
-            l.bufs[i + 1] = func_02030214(e->c, 2);
-            d = l.bufs[i + 1];
+            bufs[i + 1] = func_02030214(e->c, 2);
+            d = ((u16 * volatile *)bufs)[i + 1];
             COPY(e, d, e->c)
             BLK_SHOW(e, i + 1)
         BLK_TAIL(e, f)
         i++;
     c6:
         if (i < data_021289dc->n) goto b6;
+        d = 0;
         goto fin;
     case 7:
         t = OBJ(func_02029d7c, (s8)SEL(self));
@@ -279,8 +286,8 @@ void func_020d29d4(S *self)
             e = func_020d0fe0(self, it);
             if (e == 0) goto fin;
             BLK_HEAD(e, f)
-                l.bufs[idx] = func_02030214(e->c, 2);
-                d = l.bufs[idx];
+                bufs[idx] = func_02030214(e->c, 2);
+                d = ((u16 * volatile *)bufs)[idx];
                 COPY(e, d, e->c)
                 BLK_SHOW(e, idx)
                 idx++;
@@ -289,6 +296,7 @@ void func_020d29d4(S *self)
         it = it->next;
     c7:
         if (it != 0) goto b7;
+        d = 0;
         goto fin;
     case 8:
         t = OBJ(func_02029dd8, (s8)SEL(self));
@@ -300,8 +308,8 @@ void func_020d29d4(S *self)
             e = func_020d0fe0(self, it);
             if (e == 0) goto fin;
             BLK_HEAD(e, f)
-                l.bufs[idx] = func_02030214(e->c, 2);
-                d = l.bufs[idx];
+                bufs[idx] = func_02030214(e->c, 2);
+                d = ((u16 * volatile *)bufs)[idx];
                 COPY(e, d, e->c)
                 BLK_SHOW(e, idx)
                 idx++;

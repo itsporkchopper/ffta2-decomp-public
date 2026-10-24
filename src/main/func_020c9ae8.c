@@ -22,14 +22,12 @@ extern s32 func_02045d94(void *, void *, u32, s32);
 s32 func_020c9ae8(E *out, s32 max, void *x, void *t, T *tab, s32 cnt, u16 *flags, s32 d, s32 h)
 {
     s32 n;
-    s32 vh;
     s32 v;
     u16 fl;
     s32 i;
     s32 o;
     fl = 0;
     n = fl;
-    vh = h;
     i = fl;
     goto cond;
 body:
@@ -53,7 +51,7 @@ body:
     o = n * 0x1c;
     *(T *)((u8 *)out + o + 0x10) = tab[i];
     *(u32 *)((u8 *)out + o + 0xc) = tab[i].id;
-    v = func_02045d94(x, t, tab[i].id, vh);
+    v = func_02045d94(x, t, tab[i].id, h);
     if (v > 0xff) v = 0xff;
     if (v < 0) v = 0;
     *((u8 *)out + o + 0x18) = v;

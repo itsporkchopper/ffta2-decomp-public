@@ -12,10 +12,11 @@ extern void func_02061300(void *, s32, s32);
 static inline BOOL t1(u32 a) { return (func_020b4e18(a, 8) & 1) != 0; }
 static inline BOOL t4(u32 a) { return (func_020b4e18(a, 8) & 4) != 0; }
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 void func_020ad2dc(u32 *list, s32 n, u8 flag) {
     G *g = (G *)(u32)&data_021306d8;
-    s32 i;
     u32 cur;
+    s32 i;
     Fl *f;
     cur = data_02130510.fc0;
     if (data_02130174.fc == 0 || data_02130174.f14 == 0 || data_02130174.f14 == 6) return;
@@ -33,10 +34,11 @@ body:
     g->w[i] = list[i];
     if (t1(list[i])) {
         g->fl[i].b0 = 1;
+        f = &g->fl[i];
     } else {
         g->fl[i].b0 = 0;
+        f = &g->fl[i];
     }
-    f = &g->fl[i];
     if (t4(list[i])) {
         f->b1 = 1;
     } else {

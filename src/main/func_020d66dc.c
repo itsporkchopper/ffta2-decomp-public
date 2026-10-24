@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 typedef struct { u32 v[4]; } V4;
 typedef struct {
     u32 b0 : 5;
@@ -59,7 +61,6 @@ void func_020d66dc(O *o)
     u32 col;
     u32 t;
     u32 c5;
-    s32 x, y;
 
     r = o->f10;
     if (r->ff0 == 0) {
@@ -131,27 +132,31 @@ void func_020d66dc(O *o)
     }
     func_ov000_01fff130(&b2, (u8 *)r + 0xc8, o->f28);
     o->v2 = b2;
-    x = fxm(o->v1.v[1], data_0211dbec);
-    y = fxm(o->v1.v[0], data_0211dbec);
-    func_0208fc84(0, (y << 4) >> 16, ((-x) << 4) >> 16);
+    {
+        s32 x = fxm(o->v1.v[1], data_0211dbec);
+        s32 y = fxm(o->v1.v[0], data_0211dbec);
+        func_0208fc84(0, (s16)(y >> 12), (s16)(-x >> 12));
+    }
     func_0208fd1c(0, (u16)o->v2.v[2]);
     if (*((u8 *)r + 0x102) != 0) {
-        x = fxm(o->v1.v[1], data_0211dbec);
-        y = fxm(o->v1.v[0], data_0211dbec);
-        func_0208fc84(1, (y << 4) >> 16, ((-x) << 4) >> 16);
+        s32 x = fxm(o->v1.v[1], data_0211dbec);
+        s32 y = fxm(o->v1.v[0], data_0211dbec);
+        func_0208fc84(1, (s16)(y >> 12), (s16)(-x >> 12));
         func_0208fd1c(1, (u16)o->v2.v[2]);
     }
     if (*((u8 *)r + 0x100) != 0) {
-        x = fxm(o->v1.v[1], data_0211dbec);
-        y = fxm(o->v1.v[0], data_0211dbec);
-        func_0206fbdc((y << 4) >> 16, ((-x) << 4) >> 16);
+        s32 x = fxm(o->v1.v[1], data_0211dbec);
+        s32 y = fxm(o->v1.v[0], data_0211dbec);
+        func_0206fbdc((s16)(y >> 12), (s16)(-x >> 12));
         func_0206fc10((u16)o->v2.v[2]);
     }
     if (*((u8 *)r + 0x101) == 0) {
         return;
     }
-    x = fxm(o->v1.v[1], data_0211dbec);
-    y = fxm(o->v1.v[0], data_0211dbec);
-    func_020a0800(y >> 12, -x >> 12);
+    {
+        s32 x = fxm(o->v1.v[1], data_0211dbec);
+        s32 y = fxm(o->v1.v[0], data_0211dbec);
+        func_020a0800(y >> 12, -x >> 12);
+    }
     func_020a0810((u16)o->v2.v[2]);
 }

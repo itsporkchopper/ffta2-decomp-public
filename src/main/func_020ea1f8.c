@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_loop_invariants off
 
 typedef struct {
     u8 pad[0x2c];
@@ -82,17 +83,22 @@ extern void func_ov000_01ffb8bc(T2 *a, T1 *b, s16 *c, s16 *d, V *e, u32 f);
 #pragma opt_strength_reduction off
 void func_020ea1f8(T1 *a, X *ctx, M *c)
 {
+    s32 i;
+    s16 small[4];
     T2 t2;
     T1 t1;
     V v[4];
     s16 q[12];
-    s16 small[4];
     u32 ret0;
     B *w;
     u8 *p11;
     s32 acc;
-    s32 i;
     s32 z;
+    En *e;
+    s16 xw;
+    s16 yh;
+    s32 ww;
+    s32 hh;
 
     t1 = *a;
     t1.f2c = t1.f2c + c->f10;
@@ -149,11 +155,8 @@ void func_020ea1f8(T1 *a, X *ctx, M *c)
     goto cond;
 body:
     {
-        En *e;
-        s16 xw;
-        s16 yh;
-        t2.f28 = (s32)(p11 + acc);
         e = &c->f0->e[i];
+        t2.f28 = (s32)(p11 + acc);
         switch (c->f0->b1) {
         case 0:
             acc += (e->w * e->h) >> 2;
@@ -162,34 +165,36 @@ body:
             acc += (e->w * e->h) >> 1;
             break;
         default:
-            acc += e->w * e->h;
+            acc += (u32)e->w * e->h;
             break;
         }
         t2.f14 = func_02047600();
         t2.f18 = func_020476b4(e->h);
+        ww = e->w << 12;
+        hh = e->h << 12;
         v[0].x = z;
         v[1].x = z;
-        v[2].x = e->w << 12;
-        v[3].x = e->w << 12;
+        v[2].x = ww;
+        v[3].x = ww;
         v[0].y = z;
-        v[1].y = e->h << 12;
-        v[2].y = e->h << 12;
+        v[1].y = hh;
+        v[2].y = hh;
         v[3].y = z;
         xw = e->x + e->w;
         yh = e->y + e->h;
         q[0] = e->x;
         q[1] = e->y;
         q[2] = z;
-        q[3] = e->x;
-        q[4] = yh;
-        q[7] = yh;
-        q[5] = z;
-        q[6] = xw;
-        q[9] = xw;
-        q[8] = z;
-        q[10] = e->y;
-        q[11] = z;
-        func_ov000_01ffb8bc(&t2, &t1, q, small, v, ret0);
+        ((s16 *)(u32)q)[3] = e->x;
+        ((s16 *)(u32)q)[4] = yh;
+        ((s16 *)(u32)q)[7] = yh;
+        ((s16 *)(u32)q)[5] = z;
+        ((s16 *)(u32)q)[6] = xw;
+        ((s16 *)(u32)q)[9] = xw;
+        ((s16 *)(u32)q)[8] = z;
+        ((s16 *)(u32)q)[10] = e->y;
+        ((s16 *)(u32)q)[11] = z;
+        func_ov000_01ffb8bc(&t2, &t1, ((s16 *)(u32)q), small, v, ret0);
         i++;
     }
 cond:

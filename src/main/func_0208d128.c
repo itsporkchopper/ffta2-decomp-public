@@ -1,13 +1,12 @@
 #include "types.h"
-#pragma opt_strength_reduction off
-#pragma opt_lifetimes off
 #pragma opt_common_subs off
+#pragma opt_strength_reduction off
 
 typedef struct { s16 v; u16 f0 : 1; u16 f1 : 1; } Cell;
 typedef struct {
     s16 x, y, f4, f6, f8;
     u8 fa, fb;
-    u32 w;
+    u32 w : 1;
     Cell c[4][2];
 } S;
 typedef struct { s16 x, y, z, u, v, pad; } Q;
@@ -74,7 +73,7 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
                 state = 1;
                 break;
             }
-            if (s->w & 1) {
+            if (s->w) {
                 q[0].x = s->x;
                 q[0].y = s->y;
                 q[0].z = cv;
@@ -111,7 +110,7 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
                 state = 2;
                 break;
             }
-            if (s->w & 1) {
+            if (s->w) {
                 t = s->f4 + 0x10;
                 q[0].x = s->x;
                 q[0].y = s->y;
@@ -154,7 +153,7 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
         s2_cc:
             if (col < s->fb) goto s2_cb;
             if (r1 == s->fb) {
-                if (s->w & 1) {
+                if (s->w) {
                     q[0].x = s->x + 0x10;
                     q[0].y = s->y;
                     q[0].z = cv;
@@ -196,7 +195,7 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             if (fp->f0 != fp2->f0) goto s3_n;
             fl = fp->f0;
             c8 = col << 3;
-            if (s->w & 1) {
+            if (s->w) {
                 q[0].x = s->x;
                 q[0].y = s->y + c8;
                 q[0].z = cv;
@@ -228,7 +227,7 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             fl = fp->f0;
             cv = s->c[col][0].v;
             c8 = col << 3;
-            if (s->w & 1) {
+            if (s->w) {
                 t = s->f4 + 0x10;
                 q[0].x = s->x;
                 q[0].y = s->y + c8;
@@ -260,7 +259,7 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             fl = fp->f0;
             cv = s->c[col][1].v;
             c8 = col << 3;
-            if (s->w & 1) {
+            if (s->w) {
                 q[0].x = s->x + 0x10;
                 q[0].y = s->y + c8;
                 q[0].z = cv;

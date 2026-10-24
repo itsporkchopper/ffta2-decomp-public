@@ -26,6 +26,7 @@ static inline BOOL fl20(s32 w)
 }
 
 #pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 s32 func_020ecf58(s32 a, s32 b, V *c, V *d, V *e, s32 *f, s32 *g, s32 h)
 {
     V P;
@@ -39,12 +40,19 @@ s32 func_020ecf58(s32 a, s32 b, V *c, V *d, V *e, s32 *f, s32 *g, s32 h)
     s16 sb[3];
     s32 step;
     s32 lim;
-    s32 k18, k14;
-    s32 n, bound, t, w, x, z, i, dist;
+    u8 k18;
+    u8 k14;
+    s32 t;
+    s32 bound;
+    s32 w;
+    s32 n;
+    u8 x;
+    u8 z;
+    s32 i;
+    s32 dist;
 
     func_02002d30(d, c, &V1);
-    x = func_02002e24(&V1);
-    n = func_02002b60(x, 0x4000);
+    n = func_02002b60(func_02002e24(&V1), 0x4000);
     if (n == 0) {
         step = 0x1000;
     } else {
@@ -80,14 +88,14 @@ loop:
     if (func_02065d94(w) != 0) {
         bound = 0x80000;
     } else if (func_02065fb4(w) != 0) {
-        lim = 0x2c000;
         bound = 0x80000;
+        lim = 0x2c000;
     } else if (fl20(w)) {
-        lim = 0x10000;
         bound = 0x20000;
+        lim = 0x10000;
     } else {
-        lim = 0xe000;
         bound = 0x30000;
+        lim = 0xe000;
     }
     {
         u32 q1, q2;
@@ -95,12 +103,12 @@ loop:
         q2 = func_020b5424(w, 0x2f);
         func_02092234(&sa[2], &sa[1], &sa[0], q1 & 0xff, q2 & 0xff);
     }
-    R.z = sa[0] << 12;
-    R.x = sa[2] << 12;
-    R.y = 0;
     bound += sa[1] << 12;
+    R.x = sa[2] << 12;
+    R.z = sa[0] << 12;
+    R.y = 0;
 after:
-    dist = func_0209235c((s16)(P.x << 4 >> 16), (s16)(P.z << 4 >> 16));
+    dist = func_0209235c((s16)(P.x >> 12), (s16)(P.z >> 12));
     if (P.y <= dist << 12) {
         *f = 0;
         *e = P;
@@ -130,19 +138,19 @@ after:
         if (func_02003124(&T, &R) < lim + 0x4000) *g = 1;
         goto next;
     }
-    func_02092234(&sb[2], &sb[1], &sb[0], buf[1], buf[0]);
-    Q[0] = sb[2];
+    func_02092234(&sb[2], &sb[1], &sb[0], buf[0], buf[1]);
     Q[1] = sb[2];
-    Q[2] = sb[0];
+    Q[0] = sb[2];
     Q[3] = sb[0];
+    Q[2] = sb[0];
     i = 1;
     goto c1;
 b1:
-    func_02092234(&sb[2], &sb[1], &sb[0], buf[i * 2 + 1], buf[i * 2]);
-    Q2[0] = sb[2];
+    func_02092234(&sb[2], &sb[1], &sb[0], buf[i * 2], ((u8 (*)[2])(buf + 1))[i][0]);
     Q2[1] = sb[2];
-    Q2[2] = sb[0];
+    Q2[0] = sb[2];
     Q2[3] = sb[0];
+    Q2[2] = sb[0];
     func_0204269c(Q, Q, Q2);
     i++;
 c1:
@@ -158,7 +166,7 @@ c1:
     i = 1;
     goto c2;
 b2:
-    func_02092234(&sb[2], &sb[1], &sb[0], buf[i * 2 + 1], buf[i * 2]);
+    func_02092234(&sb[2], &sb[1], &sb[0], buf[i * 2], ((u8 (*)[2])(buf + 1))[i][0]);
     i++;
 c2:
     if (i < n) goto b2;

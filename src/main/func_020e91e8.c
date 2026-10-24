@@ -1,5 +1,8 @@
 #pragma opt_loop_invariants off
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+#pragma opt_dead_code off
 
 typedef struct M { s32 m[12]; } M;
 typedef struct Kf {

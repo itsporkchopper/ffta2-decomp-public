@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 
 typedef struct Child {
     u8 pad0[8];
@@ -23,8 +24,8 @@ static inline void setb(Child *c, u32 v)
 void func_020de878(Obj *o, s32 flag)
 {
     u32 i;
-    u32 z;
-    u32 one;
+    u8 z;
+    u8 one;
     u32 t;
 
     t = (flag == 0);
@@ -35,14 +36,14 @@ void func_020de878(Obj *o, s32 flag)
     if (flag != 0) {
         goto c0;
     b0:
-        setb(o->f28[i], z);
+        o->f28[i]->f8_27 = z;
         i++;
     c0:
         if (i < o->f2c) goto b0;
     } else {
         goto c1;
     b1:
-        setb(o->f28[i], one);
+        o->f28[i]->f8_27 = one;
         i++;
     c1:
         if (i < o->f2c) goto b1;

@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 
 typedef struct { u32 f0 : 1; u32 f1 : 1; s32 f2 : 1; } Fl;
 typedef struct { u8 t; u8 b1; union { s16 h[7]; u16 u[7]; }; } Cmd;
@@ -68,7 +70,8 @@ u32 func_020d3f10(S *s, void *rd)
     Sp *sp;
     Ec *ec;
     s32 i;
-    s32 n;
+    u8 n;
+    s32 j;
 
     if (func_020d3bf4(rd, &c) != 0) {
         return 1;
@@ -219,7 +222,7 @@ u32 func_020d3f10(S *s, void *rd)
         i = 0;
         goto c7;
     b7:
-        e->k[i] = *(u16 *)((u8 *)&c + 2 + i * 2);
+        e->k[i] = ((u16 *)c.h)[i];
         i++;
     c7:
         if (i < 4) goto b7;
@@ -295,31 +298,22 @@ u32 func_020d3f10(S *s, void *rd)
             }
         }
         {
-            s32 hv;
-            s32 k;
             s32 a;
             s32 b;
-            s32 d;
             s32 f;
-            s32 x4;
-            s32 x8;
-            s32 x6;
-            s32 xa;
-            hv = c.h[0];
-            xa = s->ha;
-            ec->h2 = hv;
-            x8 = s->h8;
-            f = xa - 0x100;
-            x4 = s->h4;
-            x6 = s->h6;
-            a = 0x200 - x4;
-            b = x8 - 0x200;
-            d = 0x100 - x6;
-            k = 100 - hv;
+            s32 d;
+            s32 k;
+            k = c.h[0];
+            a = 0x200 - s->h4;
+            ec->h2 = k;
+            b = s->h8 - 0x200;
+            k = 100 - k;
+            f = s->ha - 0x100;
+            d = 0x100 - s->h6;
             ec->h4 = 0x200 - (a + a * k / 100);
             ec->h8 = b + b * k / 100 + 0x200;
-            ec->h6 = 0x100 - (d + d * k / 100);
             ec->ha = f + f * k / 100 + 0x100;
+            ec->h6 = 0x100 - (d + d * k / 100);
         }
         break;
     case 15:
@@ -330,47 +324,42 @@ u32 func_020d3f10(S *s, void *rd)
         s->flags |= 4;
         break;
     case 16:
-        {
-            u32 v = c.u[0];
-            i = 0;
-            goto c1;
-        b1:
-            if (v == s->k[i]) goto x1;
-            i++;
-        c1:
-            n = s->f48;
-            if (i < n) goto b1;
-        x1:
-            if (i < n) {
-                s->v[i] = c.u[1];
-                break;
-            }
-            if (n >= 8) {
-                break;
-            }
-            i = 0;
-            goto c2;
-        b2:
-            if (v < s->k[i]) goto x2;
-            i++;
-        c2:
-            if (i < n) goto b2;
-        x2:
-            {
-                s32 j = i;
-                i = n - 1;
-                goto c3;
-            b3:
-                s->k[i + 1] = s->k[i];
-                s->v[i + 1] = s->v[i];
-                i--;
-            c3:
-                if (i >= j) goto b3;
-                s->k[j] = c.u[0];
-                s->v[j] = c.u[1];
-                s->f48 = s->f48 + 1;
-            }
+        i = 0;
+        goto c1;
+    b1:
+        if (c.u[0] == s->k[i]) goto x1;
+        i++;
+    c1:
+        n = s->f48;
+        if (i < n) goto b1;
+    x1:
+        if (i < n) {
+            s->v[i] = c.u[1];
+            break;
         }
+        if (n >= 8) {
+            break;
+        }
+        i = 0;
+        goto c2;
+    b2:
+        if (c.u[0] < s->k[i]) goto x2;
+        i++;
+    c2:
+        if (i < n) goto b2;
+    x2:
+        j = i;
+        i = n - 1;
+        goto c3;
+    b3:
+        s->k[i + 1] = s->k[i];
+        s->v[i + 1] = s->v[i];
+        i--;
+    c3:
+        if (i >= j) goto b3;
+        s->k[j] = c.u[0];
+        s->v[j] = c.u[1];
+        s->f48 = s->f48 + 1;
         break;
     case 17:
         s->f47 = c.b1;

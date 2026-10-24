@@ -1,11 +1,10 @@
 #include "types.h"
-#pragma opt_strength_reduction off
-#pragma opt_common_subs off
 #pragma opt_lifetimes off
-#pragma opt_propagation off
 #pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 typedef struct N { struct N *next; u8 p0[0xc]; u32 f10; u32 f14; u32 f18; u32 f1c; u32 f20; u16 f24; } N;
 typedef struct { u32 f0; u16 h4; u16 pad; } E;
+typedef struct { u8 a, b; } Pr;
 typedef struct { u32 f0; u8 f4, f5, f6, f7, f8, f9, pa, pb; } R;
 typedef struct { u8 p0[4]; u8 b4, b5; u8 p1[0x74]; u16 h7a; u8 p2[0x2008 - 0x7c + 0x80]; } S;
 extern N **func_020ca0dc(u32 s);
@@ -25,16 +24,19 @@ extern s32 func_020c82bc(u8 *s, s32 a, s32 b, s32 c, u16 *o, u8 *p, u8 *q);
 extern s32 func_020c8240(u8 *s, s32 a, s32 b, s32 c, s32 d, u8 *e, u8 *f, u8 *g, u8 *h);
 s32 func_020c84f4(u8 *self, s32 a, s32 b, s32 c, u16 *oa, u16 *ob, u8 *r9, u8 *r11, u8 *s4, u8 *s5)
 {
-    N *n;
     E *tab;
-    struct { u16 hh; u8 pr[2]; R rec[12]; } L;
-    s32 i;
-    s32 s28;
-    u32 fl;
     u8 *q;
-    u32 so;
     R *r8;
+    volatile s32 s28;
+    u8 pr[2];
+    s32 r;
+    u16 hh;
+    s32 i;
+    u32 fl;
     E *r6;
+    u32 so;
+    N *n;
+    R rec[12];
     *ob = 0;
     *oa = 0;
     *(u16 *)(self + 0x7a) = 0;
@@ -43,87 +45,86 @@ s32 func_020c84f4(u8 *self, s32 a, s32 b, s32 c, u16 *oa, u16 *ob, u8 *r9, u8 *r
     goto c1;
 b1:
     if (func_02045748(n->f24) != 0) {
-        i = *(u16 *)(self + 0x7a);
-        *(u16 *)(self + 0x7a) = i + 1;
+        i = (*(u16 *)(self + 0x7a))++;
         tab[i].f0 = n->f10;
         tab[i].h4 = n->f24;
     }
     n = n->next;
 c1:
     if (n != 0) goto b1;
-    s28 = 0;
-    L.pr[0] = self[4];
-    L.pr[1] = self[5];
+    pr[0] = self[4];
     i = 0;
+    s28 = 0;
+    tab = (E *)(self + 0x2088);
+    pr[1] = self[5];
     goto c2;
 b2:
-    r8 = &L.rec[i];
+    r8 = &rec[i];
     r8->f9 = 0xff;
     r8->f8 = 0xff;
-    r8->f0 = func_020c8240(self, tab[i].h4, tab[i].f0, b, c, r9 ? &r8->f4 : 0, r9 ? &r8->f6 : 0, L.pr, &r8->f8);
+    r6 = &tab[i];
+    r8->f0 = func_020c8240(self, r6->h4, r6->f0, b, c, r9 ? &r8->f4 : 0, r9 ? &r8->f6 : 0, pr, &r8->f8);
     i++;
 c2:
     if (i < *(u16 *)(self + 0x7a)) goto b2;
     fl = *(u32 *)(self + 0x11008);
     if ((fl & 1) == 0) {
-        if (r11 == 0) return 0;
-        if ((fl & 2) == 0) return 0;
+        if (r11 == 0) goto r0;
+        if ((fl & 2) == 0) goto r0;
         i = 0;
         goto c3;
     b3:
-        if (L.rec[i].f0 == 1 || L.rec[i].f0 == 3) {
-            if (L.rec[i].f8 != 0xff) {
-                r11[0] = L.rec[i].f8;
-                r11[1] = L.rec[i].f9;
+        r8 = &rec[i];
+        if (r8->f0 == 1 || r8->f0 == 3) {
+            if (r8->f8 != 0xff) {
+                r11[0] = r8->f8;
+                r11[1] = r8->f9;
                 return 3;
             }
         }
         i++;
     c3:
         if (i < *(u16 *)(self + 0x7a)) goto b3;
+    r0:
         return 0;
     }
     *(u32 *)(self + 0x11008) = 1;
     so = *(u32 *)self;
     q = func_020b4e18(so, 1);
     func_020c9f0c(self);
+    tab = (E *)(self + 0x2088);
     i = 0;
     goto c4;
 b4:
-    r8 = &L.rec[i];
     r6 = &tab[i];
+    r8 = &rec[i];
     func_020c9f40(func_020c9ef4(self));
     func_02009594(func_020ca0dc((u32)self), 0, 0x6c08);
-    *(u16 *)(func_020c9ef4(self) + 6) = func_020c9e0c(tab[i].f0, func_020c9ef4(self) + 8, 0x20, 1, 0, (u8 *)&L.hh);
+    *(u16 *)(func_020c9ef4(self) + 6) = func_020c9e0c(tab[i].f0, func_020c9ef4(self) + 8, 0x20, 1, 0, (u8 *)&hh);
     *(u32 *)self = tab[i].f0;
     self[4] = func_020b5424(tab[i].f0, 0x2e);
     self[5] = func_020b5424(tab[i].f0, 0x2f);
-    {
-        s32 r = 0;
-        switch (L.rec[i].f0) {
-        case 1:
-            q[8] = r8->f6;
-            q[9] = r8->f7;
-        case 2:
-            if (func_020c3f30(self, 0) <= 0) goto nx;
-            if (func_020c670c(self, 3, func_020635d0(so, 0x1e), func_020635d0(so, 0x1d), so) <= 0) goto nx;
-            func_020c7448(self, 0);
-            func_020c7448(self, a);
-            r = func_020c82bc(self, b, c, (s32)s5, ob, s4, 0);
-        }
-        if (r != 2) goto nx;
+    r = 0;
+    switch (rec[i].f0) {
+    case 1:
+        q[8] = r8->f6;
+        q[9] = r8->f7;
+    case 2:
+        if (func_020c3f30(self, 0) <= 0) goto nx;
+        if (func_020c670c(self, 3, func_020635d0(so, 0x1e), func_020635d0(so, 0x1d), so) <= 0) goto nx;
+        func_020c7448(self, 0);
+        func_020c7448(self, a);
+        r = func_020c82bc(self, b, c, (s32)s5, ob, s4, 0);
     }
+    if (r != 2) goto nx;
     s28 = r8->f0;
     if (s28 == 2) {
-        r9[0] = r8->f4;
-        r9[1] = r8->f5;
+        *(Pr *)r9 = *(Pr *)&r8->f4;
         *oa = r6->h4;
     }
     if (s28 == 1) {
-        r9[0] = r8->f4;
-        r9[1] = r8->f5;
-        r11[0] = r8->f6;
-        r11[1] = r8->f7;
+        *(Pr *)r9 = *(Pr *)&r8->f4;
+        *(Pr *)r11 = *(Pr *)&r8->f6;
         *oa = r6->h4;
     }
     if (s28 > 0) goto done;
@@ -133,20 +134,21 @@ c4:
     if (i < *(u16 *)(self + 0x7a)) goto b4;
 done:
     func_020c9f0c(self);
-    q[8] = L.pr[0];
-    q[9] = L.pr[1];
+    q[8] = pr[0];
+    q[9] = pr[1];
     *(u32 *)self = so;
-    self[4] = L.pr[0];
-    self[5] = L.pr[1];
+    self[4] = pr[0];
+    self[5] = pr[1];
     *(u32 *)(self + 0x11008) = fl;
     if (s28 == 0 && r11 != 0 && (*(u32 *)(self + 0x11008) & 2)) {
         i = 0;
         goto c5;
     b5:
-        if (L.rec[i].f0 == 1 || L.rec[i].f0 == 3) {
-            if (L.rec[i].f8 != 0xff) {
-                r11[0] = L.rec[i].f8;
-                r11[1] = L.rec[i].f9;
+        r8 = &rec[i];
+        if (r8->f0 == 1 || r8->f0 == 3) {
+            if (r8->f8 != 0xff) {
+                r11[0] = r8->f8;
+                r11[1] = r8->f9;
                 return 3;
             }
         }

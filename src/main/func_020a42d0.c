@@ -4,36 +4,38 @@ typedef struct { u8 pad0[6]; u8 f6; u8 pad1[5]; u16 fc; u8 pad2[2]; u8 f10; u8 f
 typedef struct { u8 pad[0x34]; s32 f34; s32 f38; u8 f3c; u8 f3d; u8 f3e; u8 f3f; } P;
 extern s32 func_020a37dc(O *, s32);
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 void func_020a42d0(O *o, S *s, P *p, s32 flag) {
-    u32 v4;
-    u16 vD;
-    s32 cb;
-    u16 vB;
-    s32 xb;
-    s32 cc;
-    s32 x1;
     s32 cg;
-    u32 f6;
-    s32 xc;
-    u32 v1;
-    u16 vE;
     s32 v;
-    u16 vA;
-    u32 t3;
-    s32 y1;
-    s32 a;
-    u32 h12;
-    s32 b;
-    u32 v2;
-    s32 col;
     u16 vC;
-    s32 x0;
-    u32 v3;
+    s32 cc;
     s32 fc;
-    s32 cr;
+    s32 cb;
+    u32 h12;
+    s32 xb;
+    s32 b;
+    u16 vD;
     s32 y0;
+    s32 x1;
+    u32 f6;
+    u16 vE;
+    s32 cr;
+    s32 xc;
+    u16 vA;
+    u32 v2;
+    u32 v4;
+    s32 x0;
+    s32 col;
     s32 fe;
     s32 xa;
+    u32 v3;
+    u32 t3;
+    s32 y1;
+    u32 v1;
+    u16 vB;
+    s32 a;
     if (o == 0) {
         return;
     }
@@ -104,7 +106,7 @@ void func_020a42d0(O *o, S *s, P *p, s32 flag) {
     cr = cr / 31;
     cg = cg / 31;
     cb = cb / 31;
-    cc = (u16)((cr & 0xff) | ((cg & 0xff) << 5) | ((cb & 0xff) << 10));
+    cc = (u16)((u8)cr | ((u8)cg << 5) | ((u8)cb << 10));
     *(vu32 *)0x04000480 = cc;
     *(vu32 *)0x04000488 = v1;
     *(vu32 *)0x0400048c = 0;

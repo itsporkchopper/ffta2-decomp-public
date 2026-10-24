@@ -1,6 +1,8 @@
 #include "types.h"
-#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 #pragma opt_propagation off
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
 
 typedef struct { u8 c; s32 v; } Cmd;
 typedef struct { u8 b0; s32 f4; s32 f8; u16 h; u8 b146; u8 b147; void *f10; } E;
@@ -24,7 +26,7 @@ typedef struct { s32 f0; s32 f4; void *f8; } Cfg;
 
 extern const Ids data_0211afdc;
 extern void func_02009594(void *, s32, s32);
-extern u16 func_020b2800(s32, Cfg *);
+extern s32 func_020b2800(s32, Cfg *);
 extern void func_020e5d1c(O *, Cmd *, s32);
 extern void func_020b278c(O *, s32, s32, s32, s32);
 extern void func_020b25c8(O *);
@@ -38,7 +40,6 @@ void func_020daac8(O *o, u8 *tbl)
     s32 *f = fl;
     s32 i;
     Cmd *p;
-    u8 *q;
 
     f[0] = 0;
     f[1] = 0;
@@ -48,14 +49,13 @@ void func_020daac8(O *o, u8 *tbl)
     p = o->cmds;
     goto c1;
 b1:
-    q = tbl + i * 2;
-    i++;
-    f[q[1]] = 1;
+    f[tbl[i * 2 + 1]] = 1;
     p[0].c = 5;
-    p[0].v = q[2];
+    p[0].v = tbl[i * 2 + 2];
     o->cnt++;
     p[1].c = 0xb;
-    p[1].v = (s32)&o->e[q[1]];
+    p[1].v = (s32)&o->e[tbl[i * 2 + 1]];
+    i++;
     p += 2;
     o->cnt++;
 c1:
@@ -68,13 +68,12 @@ c1:
     p++;
     goto c2;
 b2:
-    q = tbl + i * 2;
     p[0].c = 5;
-    i++;
-    p[0].v = q[8];
+    p[0].v = tbl[i * 2 + 8];
     o->cnt++;
     p[1].c = 0xc;
-    p[1].v = q[7];
+    p[1].v = tbl[i * 2 + 7];
+    i++;
     p += 2;
     o->cnt++;
 c2:
@@ -83,10 +82,9 @@ c2:
     i = 0;
     goto c3;
 b3:
-    q = tbl + i * 2;
     p->c = 0xd;
+    p->v = tbl[i * 2 + 7];
     i++;
-    p->v = q[7];
     p++;
     o->cnt++;
 c3:

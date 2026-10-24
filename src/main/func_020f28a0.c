@@ -14,7 +14,7 @@ typedef struct {
 typedef struct { u8 a; u8 p[2]; u8 f3 : 1; } C2;
 typedef struct { u32 w; u32 x; } W;
 typedef struct { u8 b; u8 p[7]; } B;
-extern const W data_0211b214[];
+extern const W data_0211b214[5];
 extern const B data_0211b218[];
 extern F *func_020f21b8(u32 id);
 extern C2 *func_020cb288(u32 id);
@@ -51,8 +51,8 @@ s32 func_020f28a0(u32 mask, s32 id, s32 flag, u16 *src)
     if (mask & 0x400) {
         if (q->lo == 5) return 1;
         n = COUNT();
-        ids = buf.ids;
         i = 0;
+        ids = buf.ids;
         goto c1;
     b1:
         if (func_020f21b8(ids[i])->lo == 0xa) return 1;
@@ -113,9 +113,8 @@ s32 func_020f28a0(u32 mask, s32 id, s32 flag, u16 *src)
     }
     if (mask & 0x2100) {
         n = COUNT();
-        found = 0;
+        id = found = 0;
         ids = buf.ids;
-        id = 0;
         goto c3;
     b3:
         if (func_020f2330(func_020f21b8(ids[id])) != 0) {
@@ -151,7 +150,7 @@ b5:
     }
     id++;
 c5:
-    if (id < 5) goto b5;
+    if (id < sizeof(data_0211b214) / sizeof(data_0211b214[0])) goto b5;
     if (mask & 0x40) {
         if (q->lo == 1 || q->lo == 2) {
             if (src != 0) {

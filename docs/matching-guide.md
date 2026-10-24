@@ -1507,3 +1507,33 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   arm's trailing compare means that compare is shared code after the
   if/else. A spilled 5th param read at each use needs `*(volatile u8
   *)&e`. Caching one field plus opt_common_subs off matched one.
+- Batch 437 (far, 3/12): a neighbour symbol 4 bytes after another
+  (f0e0 = f0dc+4) written as `((E *)&data_0212f0dc[0].b)[i].a` fixed a
+  load-order/register swap (aliasing, not pool). A local struct whose
+  address is never taken is scalarised: spilled scalars need separate
+  declarations permuted for slot order (147 -> 0 after the split plus one
+  statement swap). `e = c;` before `if (c == e)` on a path where an early
+  return guarantees equality, under opt_propagation off, reproduces `cmp
+  r6, r6`. A loop counter written as an unused param lands in r4 ahead of
+  hoisted constants. Separate variable sets per section under
+  opt_lifetimes off matched one section of a big function exactly. Open:
+  `and #255` kept before strb of asr'd bytes (func_02087d20,
+  func_020e72e0).
+- Batch 438 (far, 4/12): store-block random search: list each
+  intermediate as a temp, randomly inline it or keep it named, and
+  shuffle statement order; this matched two and cut a third to
+  prologue-only (each 4-byte sibling block needed its own spelling, one
+  a (u32) cast to keep lsr). Assigning a pointer in both arms of an
+  if/else (`f = &g->fl[i]`) instead of after the join fixed an i/f swap.
+  A fresh loop counter instead of reusing the param, with the store block
+  rewritten through temps, fixed a param/local rotation. Volatile stores
+  keep the ROM order across stores to different globals.
+- Batch 442 (far, 3/12): func_020d4be0/func_020d52e0 take data_021315e4
+  (G*) as a hidden r0 arg. Under lifetimes on, a copy `g = (u8 *)za;`
+  merges za into g's register, and `xa = *xa; goto cond;` copied into each
+  continue path gives ldreq/ldrcc loop tails. Under lifetimes off, index
+  a table inline (`tbl[i*2+1]`, no pointer) with opt_common_subs off; a
+  `u8 n` local gives `bcs` on `n >= 8`; pull a stack array out of its
+  struct and read variable-index slots through `(T * volatile *)arr` for
+  store-then-reload. Statement-order climbs must treat `x++`/`x--` as
+  writes to x.

@@ -65,7 +65,7 @@ extern void func_020a1b3c(s32 a);
 extern void func_021013f4(void);
 extern void func_020eaafc(void *o);
 extern s32 func_020d3a5c(void);
-extern s32 func_020fa2ac(s32 a);
+extern s32 func_020fa2ac(s32 a, s32 b);
 extern void func_0204abc8(void *a, s32 b);
 extern s32 func_020850f8(s32 a, s32 b, s32 c);
 extern s32 func_02056fb4(void *q);
@@ -149,7 +149,7 @@ c1:
     q.b = P[0x56 / 2];
     q.f8 = data_02131b0c;
     if ((u32)func_020d3a5c() >= 0x46) {
-        func_0204abc8(q.f8, func_020fa2ac(1));
+        func_0204abc8(q.f8, func_020fa2ac(1, 0));
     } else {
         func_0204abc8(q.f8, func_020850f8(0x23c2, 0, 0));
     }
@@ -218,7 +218,7 @@ c1:
             func_02102a88(-1, data_021319bc.f0c + (v % 10 + 2) * 8, (s16)(P[7] + P[12]), P[11], 0, 0, flag, 0);
 
             if (sbuf[0] != 0) {
-                func_02102a88(-1, data_021319bc.f0c + 96, (s16)(P[13] - 0x60 + (sbuf[0] * 0x44) / 0x63), P[17], 3, 0, -1, 0);
+                func_02102a88(-1, data_021319bc.f0c + 96, (s16)(P[13] - 0x60 + (((volatile s8 *)sbuf)[0] * 0x44) / 0x63), P[17], 3, 0, -1, 0);
             }
 
             if (sbuf[1] != 0) {
@@ -280,9 +280,11 @@ c1:
                 q.a = P[0x58 / 2];
                 q.b = P[0x5a / 2];
                 q.f8 = data_02131b0c;
-                while (func_02084a98(7) != 2) {
-                    o->f0c(1);
-                }
+                goto wc2;
+            wb2:
+                o->f0c(1);
+            wc2:
+                if (func_02084a98(7) != 2) goto wb2;
                 func_0204abc8(q.f8, func_020850f8((u16)(n + 0x358 + 0x1800), 0, 0));
                 if (data_0211e2d4[3] != -1) func_0205361c(data_0211e2e0);
                 cnt = n;
