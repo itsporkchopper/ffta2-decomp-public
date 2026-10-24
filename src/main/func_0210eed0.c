@@ -99,12 +99,11 @@ void func_0210eed0(u32 a)
         { u32 v_ = (u16)(data_02132634.f4 + 0x2af8); func_02102d6c(data_02132bd8, v_, data_02132c14[0x68 / 2], data_02132c14[0x6a / 2], 3, r6, 0); }
         func_0210de50(0, data_02132634.f4, 3);
         n = func_020efde8(data_02132634.f14, data_02132634.f4, 3, &l.cnt);
-        e = l.e;
         i = 0;
         goto c2;
     b2:
         if (i < n) {
-            { u32 v_ = (u16)(e[i].a + 0xbb8); func_02102d6c(&data_02132bd8[i + 1], v_, data_02132c14[0x6c / 2], data_02132c82[i], 3, r6 + (i + 1), 0); }
+            { u32 v_ = (u16)(((E12 *)l.e)[i].a + 0xbb8); func_02102d6c(&data_02132bd8[i + 1], v_, data_02132c14[0x6c / 2], data_02132c82[i], 3, r6 + (i + 1), 0); }
         } else {
             func_0210ea28(&data_02132bd8[i + 1], r6 + (i + 1));
         }

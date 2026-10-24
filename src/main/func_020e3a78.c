@@ -29,6 +29,7 @@ typedef struct {
 
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
 void func_020e3a78(O *o) {
     L loc = *(L *)data_0211b164;
     E *r5;
@@ -160,12 +161,13 @@ body1:
     i++;
 cond1:
     if (i < o->b85) goto body1;
-    q = o->e;
     i = 0;
     goto cond2;
 body2:
     {
-        u8 s = q[i].state;
+        u8 s;
+        q = o->e;
+        s = q[i].state;
         if (s != 0 && s != 3 && s != 4) goto out2;
         i++;
     }

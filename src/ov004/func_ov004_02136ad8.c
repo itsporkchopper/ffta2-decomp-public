@@ -18,7 +18,7 @@ b1:
     j = z1;
     goto c3;
 b3:
-    { u8 *e = (u8 *)data_ov004_0213e0c8.q + i * 0x118; e[j + 0x128] = z2; }
+    { u8 *e = (u8 *)data_ov004_0213e0c8.q; e += i * 0x118; e[j + 0x128] = z2; }
     j++;
 c3:
     if (j <= 3) goto b3;

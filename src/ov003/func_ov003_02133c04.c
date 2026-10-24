@@ -23,8 +23,8 @@ void func_ov003_02133c04(s32 idx)
     u16 buf[8];
     u8 *g;
     E *p;
-    u32 n;
-    u32 i;
+    s32 n;
+    s32 i;
     u32 r;
 
     g = func_020e89a0();
@@ -47,4 +47,5 @@ body:
     i++;
 cond:
     if (i < n) goto body;
+    if (i < n) return;
 }

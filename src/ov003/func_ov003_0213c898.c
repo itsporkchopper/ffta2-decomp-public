@@ -27,8 +27,8 @@ cond:
     if (i < 8) goto body;
     if (found) return;
     if (n->flag == 0) return;
-    if (MX > D) {
+    { s32 dd = *(volatile s32 *)(data_ov003_0213f0a0 + 0x7df4); if (MX > dd) {
         func_02011e04(data_ov003_0213f0a0 + 0x7df8, data_ov003_0213f0a0 + 0x7e18);
         MX = D;
-    }
+    } }
 }

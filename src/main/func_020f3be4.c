@@ -1,29 +1,30 @@
 #include "types.h"
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 typedef struct { u32 a : 12; u32 c : 10; u32 d : 2; u32 e : 8; } B;
 typedef struct { u16 list[8]; B b[4]; } O;
 typedef struct { u16 a, c; u8 d, e; } G;
 typedef struct { u8 p[0x34]; G g[4]; } T;
+typedef struct { u16 h0, h2; u16 l[8]; u32 f; u32 x; } W;
 extern T *func_020cb288(u32 id);
 extern void func_02009594(void *p, s32 v, u32 n);
-extern s32 func_020f2478(u32 id, u16 *buf);
+extern s32 func_020f2478(u32 id, W *w);
 void func_020f3be4(u32 id, O *o)
 {
-    u16 w[14];
+    W w;
     T *t;
-    u16 *p;
     s32 n, i, j;
     t = func_020cb288(id);
     func_02009594(o, 0, 0x24);
-    n = func_020f2478(id, w);
-    o->list[0] = w[1];
+    n = func_020f2478(id, &w);
+    o->list[0] = w.h2;
     j = i = 1;
-    p = &w[2];
     goto c0;
 b0:
     {
-        u16 v = p[i];
+        u16 v = w.l[i];
         i++;
-        if (w[1] != v) o->list[j++] = v;
+        if (w.h2 != v) o->list[j++] = v;
     }
 c0:
     if (i < n) goto b0;

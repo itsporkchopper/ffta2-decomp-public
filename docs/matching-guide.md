@@ -1348,3 +1348,13 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   u8 *)w.pr)[2]` fixed a tail reload. The func_020c0450 comparator recipe
   matched two more (020c0628/06a4). Open: swapped spill slots for two
   locals (func_020c4f6c, func_020c52a0).
+- Batch 418 (15/15): func_02020000 takes the Ent* just loaded (`f(g->f0)`,
+  `f(a->h)`); func_021144c8 takes `(4, ptr)`. A "neighbour symbol" pool
+  entry data_0212f098 was data_0212f054+0x44; writing
+  `((u32 *)((u8 *)&data_0212f054 + 0x44))[i]` kept the ROM's
+  store-then-reload order (store and load may alias). Byte-unpacking
+  script handlers: put each value in its own u8/u32 temp, then assign the
+  temps to the s8 locals or pass them as args. A tail of global stores the
+  ROM schedules loads-first matched with typed struct-pointer locals plus
+  `z = 0; one = 1;` under opt_propagation off and a statement climb. `w =
+  field; if (w == key)` flips the cmp operand order.

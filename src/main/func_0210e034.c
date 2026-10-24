@@ -1,4 +1,7 @@
 #include "types.h"
+#pragma opt_common_subs off
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 
 typedef struct { u8 pad[0x1c]; u8 *f1c; } G2;

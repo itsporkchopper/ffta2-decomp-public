@@ -22,8 +22,8 @@ void func_ov003_02138524(void)
     if (func_020918b4() != 0) return;
     if (func_020cad30(*(s16 *)(data_ov003_0213f0a0 + 0x100)) == 0) return;
     g = data_ov003_0213f0a0;
-    id = *(s16 *)(g + 0x100);
     d = *(u8 **)(g + 0xd8);
+    id = *(s16 *)(g + 0x100);
     k = data_ov003_0213ee2c[id];
     a = d + 8;
     k4 = k * 4;

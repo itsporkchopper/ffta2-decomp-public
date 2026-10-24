@@ -1,6 +1,10 @@
 #include "types.h"
+#pragma opt_propagation off
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 
-typedef struct { u32 a; u32 b; u8 *p; } G;
+typedef struct { u8 pad[0x80]; s8 np[6]; s8 op[6]; u8 pad2[0x98 - 0x8c]; s32 v[6]; s32 t[6]; u8 pad3[0x9a0 - 0xc8]; u32 f9a0; } P;
+typedef struct { u32 a; u32 b; P *p; } G;
 extern G data_ov004_0213e0c8;
 typedef struct { u32 pad[3]; void (*cb)(int); } A;
 
@@ -8,42 +12,37 @@ extern int func_020e8b6c(void);
 extern void func_ov004_0213a4c8(A *, int, int, int);
 extern void func_ov004_0213aad0(int);
 
-#pragma opt_strength_reduction off
+
 void func_ov004_0213abc8(A *arg)
 {
     int i;
-    int off;
-    s8 *np;
-    s8 *op;
     int n;
-    int o;
     int st;
+    int o;
 
     for (;;) {
-        if (*(u32 *)(data_ov004_0213e0c8.p + 0x9a0) == 0) {
+        if (data_ov004_0213e0c8.p->f9a0 == 0) {
             i = 0;
             goto cond;
 body:
             {
-                np = (s8 *)(data_ov004_0213e0c8.p + 0x80);
-                op = (s8 *)(data_ov004_0213e0c8.p + 0x86);
+                P *p = data_ov004_0213e0c8.p;
+                s8 *np = p->np;
                 n = np[i];
-                o = op[i];
+                o = p->op[i];
                 if (o != n) {
-                    op[i] = n;
-                    st = *(s8 *)(data_ov004_0213e0c8.p + i + 0x86);
+                    p->op[i] = n;
+                    st = data_ov004_0213e0c8.p->op[i];
                     if (i == 0) {
-                        if (st == 3) func_ov004_0213a4c8(arg, i, st, *(s32 *)(data_ov004_0213e0c8.p + i * 4 + 0x98));
+                        if (st == 3) func_ov004_0213a4c8(arg, i, st, data_ov004_0213e0c8.p->v[i]);
                     } else if (st != 0) {
-                        func_ov004_0213a4c8(arg, i, st, *(s32 *)(data_ov004_0213e0c8.p + i * 4 + 0x98));
+                        func_ov004_0213a4c8(arg, i, st, data_ov004_0213e0c8.p->v[i]);
                     }
                 }
             }
-            off = i << 2;
-            if (((s32 *)data_ov004_0213e0c8.p)[i + 44] != 0) {
-                s32 *c = (s32 *)(data_ov004_0213e0c8.p + 0xb0);
-                c[i]--;
-                if (*(s32 *)(data_ov004_0213e0c8.p + off + 0xb0) == 0) func_ov004_0213aad0(i);
+            if (data_ov004_0213e0c8.p->t[i] != 0) {
+                data_ov004_0213e0c8.p->t[i]--;
+                if (data_ov004_0213e0c8.p->t[i] == 0) func_ov004_0213aad0(i);
             }
             i++;
 cond:
