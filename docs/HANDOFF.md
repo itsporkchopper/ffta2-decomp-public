@@ -61,9 +61,9 @@ On macOS wibo is x86_64 and runs under Rosetta 2. No Wine.
 
 ## The matching loop
 
-Per-function workflow and compiler idioms: `docs/matching-guide.md`. Read
-all of it, including "Lessons from earlier batches"; every batch has added
-to that list.
+Per-function workflow and recipes by symptom: `docs/matching-guide.md`
+(read all of it). Per-batch lessons: `docs/batch-log.md` (grep it). What
+was tried per function: `docs/attempts.tsv`.
 
 Orchestration: the current integrator procedure is the project skill
 `.claude/skills/running-matching-batches/SKILL.md`. Round-1 history:
