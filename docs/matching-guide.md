@@ -1537,3 +1537,11 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   struct and read variable-index slots through `(T * volatile *)arr` for
   store-then-reload. Statement-order climbs must treat `x++`/`x--` as
   writes to x.
+- Batch 443 (far, 5/12): mwcc jump-threads a loop-invariant null test
+  inside a goto-cond loop into two loops; write one loop with `if (l !=
+  0) e = l->arr[i];`. `(u32)a * b` on two ldrsh operands gives `mla`
+  instead of `smlabb`; `((s16 *)(u32)q)[k]` makes `&q` a hoisted compiler
+  temp instead of a user variable (49 -> 19 with loop_invariants off). u8
+  locals for byte-masked values fixed a `mov #0xff` / `mov #0` init order
+  under lifetimes off. Check the ROM's real 4th arg to func_0201f134
+  before using the abs-flag recipe (it was a constant 1 once).

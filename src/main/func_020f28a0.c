@@ -64,8 +64,8 @@ s32 func_020f28a0(u32 mask, s32 id, s32 flag, u16 *src)
         if (q->lo == 8) return 1;
         n = COUNT();
         if (buf.flag == 0) {
-            ids = buf.ids;
             i = 0;
+            ids = buf.ids;
             goto c2;
         b2:
             if (func_020f21b8(ids[i])->lo == 8) return 1;
