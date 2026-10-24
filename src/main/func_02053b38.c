@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_common_subs off
 typedef struct { u32 a, b, c, d; } Q;
 typedef struct {
     u8 p0[0xc];
@@ -18,13 +19,19 @@ extern s32 func_020a37dc(u8 *h, s32 a);
 extern u16 *func_020a38e8(u8 *h, s32 a);
 u8 *func_02053b38(void)
 {
-    u8 *h = func_020a370c(data_0211c3c0);
-    s32 a = func_02053f8c();
-    u32 b = *(u16 *)(h + 0x12);
+    u8 *h;
+    s32 a;
+    u32 b;
+    u16 *s[2];
+    s32 i;
+    u16 *p;
+    s32 w;
+    s32 hh;
+    h = func_020a370c(data_0211c3c0);
+    a = func_02053f8c();
+    b = *(u16 *)(h + 0x12);
     data_021299e8.list->f1c = a * b + func_020a37dc(h, 0);
     if (data_021299e8.list->f60 == 0) {
-        u16 *s[2];
-        s32 i;
         s[0] = func_020a38e8(h, 0);
         s[1] = func_020a38e8(h, 1);
         data_021299e8.list->fc = h[6];
@@ -34,26 +41,21 @@ u8 *func_02053b38(void)
         i = 0;
         goto cond;
     body:
-        {
-            u16 *p = s[i];
-            s32 x, y, w, hh;
-            if (p != 0) x = p[0]; else x = 0;
-            x <<= 12;
-            if (p != 0) y = p[1]; else y = 0;
-            y <<= 12;
-            if (p != 0) w = p[2]; else w = 0;
-            w = x + (w << 12);
-            if (p != 0) hh = p[3]; else hh = 0;
-            hh = y + (hh << 12);
-            data_021299e8.list->x[i].a = x;
-            data_021299e8.list->y[i].a = y;
-            data_021299e8.list->x[i].b = x;
-            data_021299e8.list->y[i].b = hh;
-            data_021299e8.list->x[i].c = w;
-            data_021299e8.list->y[i].c = hh;
-            data_021299e8.list->x[i].d = w;
-            data_021299e8.list->y[i].d = y;
-        }
+        p = s[i];
+        a = (p ? p[0] : 0) << 12;
+        b = (p ? p[1] : 0) << 12;
+        w = p ? p[2] : 0;
+        hh = p ? p[3] : 0;
+        hh = b + (hh << 12);
+        w = a + (w << 12);
+        data_021299e8.list->x[i].a = a;
+        data_021299e8.list->y[i].a = b;
+        data_021299e8.list->x[i].b = a;
+        data_021299e8.list->y[i].b = hh;
+        data_021299e8.list->x[i].c = w;
+        data_021299e8.list->y[i].c = hh;
+        data_021299e8.list->x[i].d = w;
+        data_021299e8.list->y[i].d = b;
         i++;
     cond:
         if (i < 2) goto body;

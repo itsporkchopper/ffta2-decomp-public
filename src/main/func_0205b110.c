@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_common_subs off
 
 typedef struct Q {
     u8 pad[0x12];
@@ -54,16 +55,18 @@ extern void func_0201f188(void *);
 #pragma opt_strength_reduction off
 void func_0205b110(S *self)
 {
-    s32 i;
-    s32 x1;
+    s32 dx;
     V v2;
-    s32 x2;
-    s32 z2;
     s8 d[2];
-    A *a;
-    u8 e[2];
     s32 z1;
+    s32 x1;
+    u8 e[2];
+    s32 z2;
+    s32 x2;
     V v1;
+    A *a;
+    s32 i;
+    s32 dz;
 
     a = self->f8;
     func_02047564(a->f12, &d[1], &d[0]);
@@ -92,19 +95,19 @@ cond:
 lb:
     {
         func_0205e974(a->f8, i * 31 / 6);
-        a->f8->f30 = x2 + (6 - i) * d[0] * 2;
-        a->f8->f34 = z2 + (6 - i) * d[1] * 2;
-        a->f4->f30 = x1 - (i * d[1] * 8) / 6;
-        a->f4->f34 = z1 - (i * d[0] * 8) / 6;
+        dx = d[0];
+        a->f8->f30 = x2 + (6 - i) * dx * 2;
+        dz = d[1];
+        a->f8->f34 = z2 + (6 - i) * dz * 2;
+        a->f4->f30 = x1 - (i * dz * 8) / 6;
+        a->f4->f34 = z1 - (i * dx * 8) / 6;
         self->fc(1);
         i++;
     }
 lc:
     if (i < 6) goto lb;
     func_0205e974(a->f8, 0x1f);
-    a->f8->f30 = v2.x;
-    a->f8->f32 = v2.y;
-    a->f8->f34 = v2.z;
+    *(V *)&a->f8->f30 = v2;
     a->f4->f30 = (s16)v1.x - d[1] * 8;
     a->f4->f34 = (s16)v1.z - d[0] * 8;
     a->f8->fc4->f12 = 0;

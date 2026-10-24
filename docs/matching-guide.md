@@ -1421,3 +1421,19 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   matched only with the store order changed and opt_propagation off
   together. Scores before and after the 2026-10-24 04:36 match.py change
   are not comparable.
+- Batch 426 (10/15): declaring a global as a struct (`extern G data_X;`
+  with `.h0`) instead of `extern s16` plus a cast lets mwcc see fields as
+  disjoint and fixed a const/store schedule; `extern const` tables let
+  loads hoist above stores. Storing in each switch arm instead of at the
+  join, a `static inline` rect-hit helper, and a hidden pass-through arg
+  (`func_02090250(a, b)`) each closed one. A pragma that makes the score
+  worse (opt_lifetimes off: 6 -> 29) can still match after one
+  declaration move, so run an order climb under each pragma subset. Order
+  climbs must not move a line across a call or a label.
+- Batch 429 (0/2, both large ov003 functions now 8 and 19): in big drafts
+  under opt_lifetimes off, which variable a loop reuses (an existing
+  function-level variable vs a new one) changed colours more than
+  declaration order; giving a loop its own base pointer moved another
+  value to fp. `(h = g->h106, h != idx)` gives `cmp r2,r6`; `(h =
+  g->h106) != idx` gives `cmp r6,r2`. `x = pts[i].x; pts = &pts[i];` (one
+  reused pointer) fixed a coalescing diff.

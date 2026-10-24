@@ -1,6 +1,8 @@
+#pragma opt_propagation off
 #include "types.h"
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
 
@@ -109,23 +111,23 @@ extern void func_ov003_02134eb0(Self *, s32);
 
 void func_ov003_0213d528(Self *self0, s32 a1)
 {
+    s32 keys;
+    s32 none;
+    u32 keys2;
+    s32 i;
+    u16 fl;
+    u32 k;
     E8 *e;
+    u8 *hdr;
+    u8 *bb;
+    Self *self;
+    s32 out;
+    s32 res;
+    s32 sv;
+    s32 prev;
+    s32 cur;
     E18 *base;
     s32 idx;
-    Self *self;
-    s32 i;
-    s32 keys;
-    s32 cur;
-    u8 *hdr;
-    s32 sv;
-    s32 res;
-    u32 keys2;
-    s32 none;
-    s32 prev;
-    s32 r8v;
-    u16 fl;
-    s32 out;
-    u32 k;
     s32 h;
 
     self = self0;
@@ -148,23 +150,21 @@ void func_ov003_0213d528(Self *self0, s32 a1)
         }
         i++;
     }
+    keys = (s32)data_ov003_0213f0a0->f8360;
+    cur = data_ov003_0213f0a0->f8364;
+    bb = (u8 *)keys + 0x18;
+    i = 0;
+    goto c1;
+b1:
     {
-        E30 *t = data_ov003_0213f0a0->f8360;
-        s32 n = data_ov003_0213f0a0->f8364;
-        u8 *b = (u8 *)t + 0x18;
-        i = 0;
-        goto c1;
-    b1:
-        {
-            s32 off = i * 0x30;
-            if (idx != *(s32 *)(b + off) && *(s32 *)((u8 *)t + off + 0x14) == 9) {
-                func_ov003_021337f4(*(s32 *)(b + off), 1);
-            }
+        s32 off = i * 0x30;
+        if (idx != *(s32 *)(bb + off) && *(s32 *)((u8 *)keys + off + 0x14) == 9) {
+            func_ov003_021337f4(*(s32 *)(bb + off), 1);
         }
-        i++;
-    c1:
-        if (i < n) goto b1;
     }
+    i++;
+c1:
+    if (i < cur) goto b1;
     func_ov003_02138e10(1);
     func_ov003_02139924(idx);
     hdr = data_ov003_0213f0a0->fdc;
@@ -176,8 +176,8 @@ void func_ov003_0213d528(Self *self0, s32 a1)
     data_ov003_0213f0a0->h10a = -1;
     func_ov003_021352f4(self, a1, hdr + 8, idx);
     func_ov003_02137538(data_ov003_0213f0a0->h108, self);
-    r8v = func_02091f4c(0xc);
-    if (func_02100c54() == 1 || r8v != 0) {
+    i = func_02091f4c(0xc);
+    if (func_02100c54() == 1 || i != 0) {
         func_ov003_02133630(0);
     }
     func_ov003_0213d2dc();
@@ -190,7 +190,7 @@ void func_ov003_0213d528(Self *self0, s32 a1)
     data_ov003_0213f0a0->f2dc = 1;
     data_ov003_0213f0a0->f2d8 = 0;
     self->cb(2);
-    func_ov003_02139e78(self, 0xc, r8v);
+    func_ov003_02139e78(self, 0xc, i);
     func_ov003_0213d2dc();
     self->cb(1);
     data_ov003_0213f0a0->f1bc->f50 = 1;
@@ -212,10 +212,10 @@ void func_ov003_0213d528(Self *self0, s32 a1)
     for (;;) {
         func_ov003_0213b58c(self);
         if (func_ov003_021388c0() != 0) {
+            fl = 0;
+            keys = 0;
+            keys2 = 0;
             k = 0;
-            fl = k;
-            keys = k;
-            keys2 = k;
         } else {
             fl = func_0201ead8();
             keys = func_0201eac8();
@@ -268,7 +268,7 @@ void func_ov003_0213d528(Self *self0, s32 a1)
             }
         }
         func_ov003_0213cf94(e, self, 1);
-        if (res >= 0 && (h = data_ov003_0213f0a0->h106) != idx && (fl & 1)) {
+        if (res >= 0 && (h = data_ov003_0213f0a0->h106, h != idx) && (fl & 1)) {
             if (func_ov003_0213cd84(hdr, idx, h, 1, e->b1) == 1) {
                 func_ov003_02132fc0(1);
                 data_ov003_0213f0a0->f1bc->f50 = 0;
