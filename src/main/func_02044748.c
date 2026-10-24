@@ -13,7 +13,6 @@ s32 func_02044748(P *out, void *handle, u8 x, u8 y, s8 dx, s8 dy, s32 range, s32
     s32 ok;
     s32 res;
     s32 fl;
-    s32 rg;
     s32 cnt;
     s32 i;
     s32 ddy;
@@ -27,10 +26,9 @@ s32 func_02044748(P *out, void *handle, u8 x, u8 y, s8 dx, s8 dy, s32 range, s32
     v = func_020428e0(handle, L.buf);
     ddx = dx;
     ddy = dy;
-    i = 1;
     cnt = 0;
+    i = 1;
     fl = flag;
-    rg = range;
     goto cond;
 body:
     x2 = x + ddx * i;
@@ -46,9 +44,9 @@ body:
     }
     ar = func_02011d18(res);
     if (ok) {
-        if (func_02011d18(ar - v) > ((rg - i + 2) << 4)) goto done;
+        if (func_02011d18(ar - v) > ((range - i + 2) << 4)) goto done;
     } else {
-        if (func_02011d18(v - ar) > ((rg - i + 3) << 4)) goto next;
+        if (func_02011d18(v - ar) > ((range - i + 3) << 4)) goto next;
     }
     if (func_02044270(L.buf)) {
         if (out != 0) {
@@ -60,7 +58,7 @@ body:
 next:
     i++;
 cond:
-    if (i <= rg) goto body;
+    if (i <= range) goto body;
 done:
     return cnt;
 }

@@ -78,8 +78,17 @@ void func_0209a46c(S *s)
             func_02084e74(n, b);
         }
         func_02009594(&w, 0, 0x24);
-        w.f18 = 0; w.f1c = 1; w.f10 = 0x7fff; w.f0 = 1; w.f4 = 0; w.f8 = 1; w.fc = 0; w.f12 = 0x40;
-        w.b3 = 1; w.b3 = 0; w.b5 = 1;
+        w.b3 = 1;
+        w.f18 = 0;
+        w.f12 = 0x40;
+        w.f1c = 1;
+        w.f0 = 1;
+        w.f4 = 0;
+        w.f8 = 1;
+        w.fc = 0;
+        w.b3 = 0;
+        w.f10 = 0x7fff;
+        w.b5 = 1;
         o->f8 = func_02054da8(&w, b);
         func_0205370c();
         o->fd = 2;

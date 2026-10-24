@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_loop_invariants off
 
 typedef struct {
     u32 f0;
@@ -24,8 +25,6 @@ void func_0208817c(void)
     s32 i;
     u32 c;
     u16 t;
-    u16 *p;
-    u16 *q;
     u32 z;
     u32 d;
 
@@ -46,43 +45,39 @@ void func_0208817c(void)
     s.f10 = 0xc0000;
     switch (data_0212eacc.f44) {
     default:
-        p = s.c;
         d = 0x1f;
         goto c4;
     b4:
-        p[i] = d;
+        s.c[i] = d;
         i++;
     c4:
         if (i < 4) goto b4;
         s.f1c = 10;
         break;
     case 1:
-        q = s.c;
         goto c1;
     b1:
-        q[i] = c;
+        s.c[i] = c;
         i++;
     c1:
         if (i < 4) goto b1;
         s.f1c = 0x1f;
         break;
     case 2:
-        q = s.c;
         z = i;
         goto c2;
     b2:
-        q[i] = z;
+        s.c[i] = z;
         i++;
     c2:
         if (i < 4) goto b2;
         s.f1c = 0x1f;
         break;
     case 3:
-        p = s.c;
         z = i;
         goto c3;
     b3:
-        p[i] = z;
+        s.c[i] = z;
         i++;
     c3:
         if (i < 4) goto b3;

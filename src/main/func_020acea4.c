@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_loop_invariants off
 extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; u8 pad3[0x3c]; s32 f54; } data_02130174;
 extern struct { u8 pad[0x50]; s32 f50; } data_0211d2ac;
 extern struct { u8 pad[0x6c0]; u8 f6c0; u8 pad2[0x15]; u8 f6d6; u8 pad3[0x95]; u8 f76c; } data_02130510;
@@ -26,17 +27,16 @@ s32 func_020acea4(s32 a) {
             i = 1;
         }
     } else {
-        u8 n; s32 w;
-        n = data_02130510.f76c;
+        s32 w;
         i = 0;
         goto cond;
     body:
         w = data_02130c04[i]; if (w == a) goto out;
         i++;
     cond:
-        if (i < n) goto body;
+        if (i < data_02130510.f76c) goto body;
     out:
-        if (i >= n) {
+        if (i >= data_02130510.f76c) {
             return 0;
         }
         i++;

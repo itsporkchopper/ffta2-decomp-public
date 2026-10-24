@@ -45,6 +45,7 @@ static inline u32 vtx(s32 hv, s32 lv)
 
 #define W(a) (*(vu32 *)(a))
 
+static inline void tr(s32 x, s32 y, s32 z) { W(0x04000470) = x; W(0x04000470) = y; W(0x04000470) = z; }
 void func_02085df8(Q *q)
 {
     if (q->f20 == 0) {
@@ -59,18 +60,7 @@ void func_02085df8(Q *q)
     W(0x040004a4) = (q->f1c << 16) | ((q->f1d << 24) | 0xc0);
     W(0x04000440) = 1;
     W(0x04000444) = 0;
-    {
-        s32 a = q->f4;
-        s32 b = q->f8;
-        s32 y = q->f2;
-        s32 x = q->f0;
-        s32 z;
-        W(0x04000470) = x;
-        z = -a;
-        W(0x04000470) = y;
-        z = z + b;
-        W(0x04000470) = z;
-    }
+    { s32 z = -q->f4; z += q->f8; tr(q->f0, q->f2, z); }
     W(0x04000500) = 1;
     W(0x04000480) = q->f14;
     if (q->f20 != 0) {

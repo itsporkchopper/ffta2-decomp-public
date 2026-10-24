@@ -2,7 +2,7 @@
 extern s32 func_02045f50(u8 *buf, s32 a, s32 b, s32 c, s32 j, s32 d, s32 e, s32 f, s32 g);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-BOOL func_020455fc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
+BOOL func_020455fc(s32 a, s32 b, u16 c, u16 d, s32 e, s32 f, s32 g) {
     u8 buf[0x200];
     u8 *p1 = buf + 1;
     u32 ug = (u8)g;

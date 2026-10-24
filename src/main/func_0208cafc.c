@@ -50,6 +50,7 @@ typedef struct {
     u8 *fdc;
 } O;
 
+static inline u32 pack(s32 hv, s32 lv) { s16 h = hv >> 8; s16 l = lv >> 8; return (u16)l | ((u16)h << 16); }
 s32 func_0208cafc(O *a)
 {
     A A_;
@@ -64,7 +65,6 @@ s32 func_0208cafc(O *a)
     u16 *g;
     s32 j, prev, i;
     s32 m, m2, t;
-    u32 lo, hi;
     T12 *vp;
     T6 *hp;
     Ent *s;
@@ -148,9 +148,7 @@ inner_body:
             m2 = 0;
             goto ccond;
         cbody:
-            lo = (u16)((*(s32 *)((u8 *)vb + m2 * 12) << 8) >> 16);
-            hi = (u16)((*(s32 *)((u8 *)vb + m2 * 12 + 4) << 8) >> 16);
-            *(vu32 *)0x4000488 = lo | (hi << 16);
+            *(vu32 *)0x4000488 = pack(vb[m2].y, vb[m2].x);
             hc = e->f3a;
             *(vu32 *)0x400048c = *(u16 *)((u8 *)hb + m2 * 6) | (*(u16 *)((u8 *)hb + m2 * 6 + 2) << 16);
             *(vu32 *)0x400048c = hc;

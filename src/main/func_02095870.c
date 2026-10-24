@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 
 typedef struct {
     u32 pad : 8;
@@ -11,7 +12,6 @@ typedef struct {
 } B;
 typedef struct { s32 a; s32 b; } L;
 
-extern char abs_00000195[];
 extern u8 data_0212ef60;
 extern void func_02009594(void *d, s32 v, u32 n);
 extern void func_0206d530();
@@ -49,7 +49,6 @@ void *func_02095870(u32 c)
     L l;
     B *b;
     s32 q;
-    u16 end;
     u32 id;
     
 
@@ -64,14 +63,14 @@ void *func_02095870(u32 c)
         func_020bc3bc();
         func_020bc570();
         if (func_020bca7c()->f9 == 0) {
-            id = (u32)abs_00000195;
-            end = id + 0x11;
+            u16 k;
+            k = 0x195;
             goto cond;
         body:
-            func_020d0c78(id, 0);
-            id = (u16)(id + 1);
+            func_020d0c78(k, 0);
+            k++;
         cond:
-            if (id <= end) goto body;
+            if (k <= 0x1a6) goto body;
         }
         return 0;
     case 8:
@@ -108,11 +107,7 @@ void *func_02095870(u32 c)
         if (func_0209177c() == 2) {
             func_020bc9d0();
         }
-        if (func_0209177c() == 1) {
-            q = 0;
-        } else {
-            q = 1;
-        }
+        q = func_0209177c() == 1 ? 0 : (q = 0, 1);
         l.a = q;
         func_020dfc54(&l);
         return (void *)func_020dfca4;

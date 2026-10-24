@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 
 typedef struct T { u8 pad[0xc]; void (*f0c)(u32); } T;
 typedef struct A {
@@ -16,7 +18,7 @@ typedef struct Q { u32 w[3]; u16 h10; u16 h12; } Q;
 extern P *func_020bcb88(void);
 extern F *func_020bca7c(void);
 extern void func_02009594(void *p, u32 v, u32 n);
-extern u32 func_020e0ea0(void);
+extern u32 func_020e0ea0(s32);
 extern u32 func_020850f8(u32 a, u32 b, u32 c);
 extern u32 func_02055ab0(B *b, A *a);
 extern void func_020538e0(u32 h);
@@ -43,7 +45,6 @@ s32 func_02089ea8(T *t, u16 b)
     s32 r;
     u8 n;
     s32 i;
-    u16 *hp;
 
     p = func_020bcb88();
     r = -1;
@@ -55,7 +56,7 @@ s32 func_02089ea8(T *t, u16 b)
     bb.f8 = 1;
     bb.fc = 3;
     bb.h14 = 0;
-    bb.h16 = func_020e0ea0() - 0xd4;
+    bb.h16 = func_020e0ea0(0) - 0xd4;
     a.w[0] = func_020850f8(0x23c4, 0, 0);
     a.h[0] = 0;
     a.w[1] = func_020850f8(0x2399, 0, 0);
@@ -67,18 +68,23 @@ s32 func_02089ea8(T *t, u16 b)
     a.w[4] = func_020850f8(0x23d4, 0, 0);
     a.h[4] = 4;
     n = 5;
+    a.b0 = n;
     bb.b1a = n;
     bb.b1b = 0;
+    bb.b1c = 0;
     bb.f20 = 7;
     bb.b38 = 0x48;
-    bb.b1c = 0;
-    a.b0 = n;
-    for (i = 0; i < n; i++) {
-        if (b == a.h[i]) {
-            bb.b1b = i;
-            break;
-        }
+    i = 0;
+    goto cond;
+body:
+    if (b == a.h[i]) {
+        bb.b1b = i;
+        goto out;
     }
+    i++;
+cond:
+    if (i < a.b0) goto body;
+out:
     h = func_02055ab0(&bb, &a);
     func_020538e0(h);
     func_0205370c(h);

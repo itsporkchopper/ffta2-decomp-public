@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
 
 typedef struct { u8 pad[0xc]; void (*wait)(u32 n); } Vt;
 typedef struct { u8 pad[0xc90c]; Vt *vt; } G;
@@ -101,10 +102,11 @@ extern void func_0201dcb8(void *p);
 
 u32 func_0207c7a0(G *a0, S *s, O *o)
 {
-    struct { void *t; u8 pb[4]; s32 xx; u32 x; s32 flag; T tt; u8 buf[0x40]; } l;
+    struct { u8 pb[4]; s32 xx; u32 x; s32 flag; T tt; u8 buf[0x40]; } l;
+    void *volatile t;
     R *r;
-    u32 id;
     u32 h;
+    u32 id;
 
     l.flag = 0;
     id = func_0207c0b4(s);
@@ -112,7 +114,7 @@ u32 func_0207c7a0(G *a0, S *s, O *o)
     r = func_020cb14c(id);
     func_02009594(o, 0, 0xa0);
     *(u32 *)o->fc = 0;
-    l.t = 0;
+    t = 0;
     if (s->f38 != 0) {
         h = func_0205d828((u8 *)a0 + 0x1b8 + 0x9c00, s->f38);
         if (func_02059668(h) != 0) {
@@ -198,14 +200,13 @@ afterstr:
     }
     {
         u32 r5;
-        u32 r11;
         func_020cb190((u16)s->f20);
-        r11 = func_0205d828((u8 *)a0 + 0x1b8 + 0x9c00, s->f38);
-        if (r11 != 0 && s->b35 != 4 && s->b35 != 5 && s->b35 != 6) {
+        h = func_0205d828((u8 *)a0 + 0x1b8 + 0x9c00, s->f38);
+        if (h != 0 && s->b35 != 4 && s->b35 != 5 && s->b35 != 6) {
             if ((s->h2c & 1) && s->h30 == 0x340) {
                 r5 = 7;
             } else {
-                r5 = func_02062964((u8 *)a0 + 0x1b8 + 0x9c00, r11, s->h2e, (u16)s->f20, func_0207c0d0(s), &l.flag, a0->vt);
+                r5 = func_02062964((u8 *)a0 + 0x1b8 + 0x9c00, h, s->h2e, (u16)s->f20, func_0207c0d0(s), &l.flag, a0->vt);
             }
         } else {
             r5 = 0xff;
@@ -229,7 +230,7 @@ cA: if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, s->f38) == 0) goto bA;
                 th = func_0201db30(0xc, func_0207c684, 0x400, 0xa9);
                 ((T **)th)[2] = &l.tt;
                 l.tt.a = r9;
-                l.t = th;
+                t = th;
                 l.tt.b = s->h2e;
             }
         }
@@ -258,10 +259,10 @@ cA: if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, s->f38) == 0) goto bA;
     if (s->f38 != 0) {
         do { a0->vt->wait(1); } while (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, s->f38) == 0);
     }
-    if (l.t != 0) {
+    if (t != 0) {
         u8 *st;
         a0->vt->wait(1);
-        func_0201dcb8(l.t);
+        func_0201dcb8(t);
         st = func_020672ec();
         *(s8 *)(st + 0xc000 + 0x93c) = *(s8 *)(st + 0xc900 + 0x3c) - 1;
     }

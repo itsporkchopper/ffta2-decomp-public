@@ -8,16 +8,16 @@ extern u32 func_020a5524(u32, u32 *, u32 *, s32);
 extern s32 func_020a5970(u32);
 extern void func_020a5828(void);
 extern void func_020a6c08(void *);
+#pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 void func_020ad82c(u32 a) {
     s32 i;
-    G *g = data_0213050c;
     i = 0;
     goto cond;
 body:
     {
-        B *b = &g->b[i];
+        B *b = &data_0213050c->b[i];
         if (a == b->key && b->key != 0) {
             if (b->f2e4 == 0 && b->f2ec == 0) {
                 b->f2ec = func_020a5524(a, &b->f2e4, &b->f2e8, 0);

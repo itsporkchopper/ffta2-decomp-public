@@ -54,6 +54,7 @@ static inline s32 lt255(u32 v) { return v < 0xff; }
 static inline s32 tst400(u32 h) { return (func_020b4e18(h, 8) & 0x400) != 0; }
 
 #pragma opt_loop_invariants off
+#pragma opt_propagation off
 s32 func_0207db8c(O *o, u32 id, u32 a, u32 b) {
     s32 arr[2];
     struct { u32 p0; u32 p1; } buf;
@@ -62,7 +63,7 @@ s32 func_0207db8c(O *o, u32 id, u32 a, u32 b) {
     s32 s30;
     R *s2c;
     u32 s28;
-    u32 s24;
+    u8 s24;
     E *e;
     It *it1c;
     s32 flag18;
@@ -90,9 +91,9 @@ s32 func_0207db8c(O *o, u32 id, u32 a, u32 b) {
     if (!(e->b1a > o->b22)) goto after;
     s2c = func_020cb14c(r11);
     if (o->f0c->f38 != 0) s28 = func_020b4e18(o->f0c->f38, 2) & 0xff;
-    s24 = func_020b4e18(h, 2) & 0xff;
+    s24 = func_020b4e18(h, 2);
     it = &e->it[o->b22];
-    if (e->b1a - 1 >= o->b22) flag18 = 0; else flag18 = 1;
+    flag18 = e->b1a - 1 >= o->b22 ? 0 : (flag18 = 0, 1);
     r9 = it->h0a;
     it1c = it;
     switch (r9 < 0xff) { case 0: flag18 = 0; }

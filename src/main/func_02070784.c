@@ -24,36 +24,33 @@ u32 func_02070784(E *e, s32 n, s32 z)
     E *p;
     s16 x, y;
     u32 fl;
-    s32 off;
     func_020706b8(e, n, &x, &y);
     t = 0;
-    sum = 0;
     if (x > 0) t = t + x;
+    sum = 0;
     if (y > 0) t = t + y;
     r = sum;
     i = sum;
     goto cond;
 body:
-    off = i * 0x2c;
-    p = (E *)((u8 *)e + off);
+    p = (E *)((u8 *)e + i * 0x2c);
     sum += p->f4;
-    fl = *(u32 *)((u8 *)e + off);
-    if (fl & 0x4000) {
+    if (*(u32 *)((u8 *)e + i * 0x2c) & 0x4000) {
         r = 2;
         goto next;
     }
-    if (fl & 1) {
-        if (*(s32 *)((u8 *)e + 8 + off) > 0) r = (r & ~7) | 9;
-        else if (*(s32 *)((u8 *)e + 8 + off) < 0) r = (r & ~7) | 2;
+    if (*(u32 *)((u8 *)e + i * 0x2c) & 1) {
+        if (*(s32 *)((u8 *)e + 8 + i * 0x2c) > 0) r = (r & ~7) | 9;
+        else if (*(s32 *)((u8 *)e + 8 + i * 0x2c) < 0) r = (r & ~7) | 2;
         r |= 8;
     }
-    if (fl & 2) {
-        if (*(s32 *)((u8 *)e + 8 + off) < 0) r = (r & ~7) | 1;
-        else if (*(s32 *)((u8 *)e + 8 + off) > 0) r = (r & ~7) | 2;
+    if (*(u32 *)((u8 *)e + i * 0x2c) & 2) {
+        if (*(s32 *)((u8 *)e + 8 + i * 0x2c) < 0) r = (r & ~7) | 1;
+        else if (*(s32 *)((u8 *)e + 8 + i * 0x2c) > 0) r = (r & ~7) | 2;
     }
-    if (fl & 4) r |= 0x100;
-    if (fl & 8) r |= 0x200;
-    if ((fl & 4) && (fl & 8)) r |= 0x1000;
+    if (*(u32 *)((u8 *)e + i * 0x2c) & 4) r |= 0x100;
+    if (*(u32 *)((u8 *)e + i * 0x2c) & 8) r |= 0x200;
+    if ((*(u32 *)((u8 *)e + i * 0x2c) & 4) && (*(u32 *)((u8 *)e + i * 0x2c) & 8)) r |= 0x1000;
     if (func_0208a674((u8 *)p + 0x1c, 0x3b)) r |= 0x400;
     if (p->on) r |= 0x20;
     fl = p->flags;

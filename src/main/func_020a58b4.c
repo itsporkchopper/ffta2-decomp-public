@@ -1,38 +1,34 @@
 #include "types.h"
-typedef struct { u32 f0; u8 pad[0x520 - 4]; } S;
-typedef struct { u8 pad[0x378 + 0x4400]; S s[3]; } G;
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+typedef struct { u32 f0; u32 f4; u8 pad[0x514 - 8]; u32 f514; u8 f518; u8 pad2[3]; u32 f51c; } S;
+typedef struct { u8 pad[0x4774]; u32 cnt; S s[3]; } G;
 extern G *data_0213050c;
 extern void func_020a5828(void *p);
-#pragma opt_strength_reduction off
-#pragma opt_common_subs off
-#pragma opt_lifetimes off
-void *func_020a58b4(s32 unused, s32 best)
+S *func_020a58b4(s32 unused, s32 best)
 {
-    u8 *base;
     s32 i;
     u32 mn;
-    s32 off;
     mn = 0xffffffff;
-    base = (u8 *)data_0213050c + 0x378 + 0x4400;
     i = 0;
     goto c1;
 b1:
-    if (((S *)base)[i].f0 == 0) return &((S *)base)[i];
+    if (data_0213050c->s[i].f0 == 0) return &data_0213050c->s[i];
     i++;
 c1:
     if (i < 3) goto b1;
-    base = (u8 *)data_0213050c + 0x94 + 0x4c00;
     i = 0;
     goto c2;
 b2:
-    if (((S *)base)[i].f0 < mn) {
+    if (data_0213050c->s[i].f51c < mn) {
         best = i;
-        mn = ((S *)base)[i].f0;
+        mn = data_0213050c->s[i].f51c;
     }
     i++;
 c2:
     if (i < 3) goto b2;
-    off = best * 0x520;
-    func_020a5828((u8 *)data_0213050c + 0x378 + 0x4400 + off);
-    return (u8 *)data_0213050c + 0x378 + 0x4400 + off;
+    func_020a5828(&data_0213050c->s[best]);
+    return &data_0213050c->s[best];
 }

@@ -62,9 +62,15 @@ extern void func_0205cca8(P *p);
 
 s32 func_020616cc(s32 a, s32 b, s32 c, s32 d, s32 p5, s32 p6, s32 p7, C *cb)
 {
-    s32 x0, y0;
+    s32 x0;
+    s32 y0;
     struct { u8 c10, c11, y12, x13; s16 v14[3]; u8 buf[0x80]; } w;
-    s32 r6, r5, r4, t34;
+    s32 r6;
+    s32 r5;
+    u8 *py;
+    s32 r4;
+    s32 t34;
+    u8 *px;
     P *p;
     S *s;
     u8 *tb;
@@ -111,6 +117,8 @@ c2:
         func_0206d8f4(1);
         cb->fn(1);
         r5 = (u16)t34;
+        px = &w.x13;
+        py = &w.y12;
         for (;;) {
             r4 = func_02061600(func_0201ead8());
             if (r4 & 2) {
@@ -120,7 +128,7 @@ c2:
                 break;
             }
             if (r4 & 1) {
-                func_0209050c(&w.x13, &w.y12);
+                func_0209050c(px, py);
                 if (func_020932d4(p->c0, w.x13, w.y12, r5) != 0) {
                     r6 = 1;
                     func_020a2ae8(1);

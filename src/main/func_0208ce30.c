@@ -104,7 +104,6 @@ outer_body:
     func_0208c6f4(&P_, &tabB->e[e->f32], *(s32 *)((u8 *)a + 0xb4));
     func_0208c7f4(&P_, &tabC->e[e->f33], a->fc0);
     j = 0;
-    g = A_.g;
     goto inner_cond;
 inner_body:
     {
@@ -145,7 +144,7 @@ inner_body:
             m = 0;
             goto mcond;
         mbody:
-            g[m] = n;
+            ((u16 *)((u8 *)&A_ + 0x18))[m] = n;
             vp->x = ((s16 *)s)[3] << 12;
             vp->y = ((s16 *)s)[4] << 12;
             vp->z = 0x1000;

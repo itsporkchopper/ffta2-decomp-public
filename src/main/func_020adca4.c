@@ -4,12 +4,10 @@ extern u32 data_02130c04[];
 extern struct { u8 b0 : 1; } data_02130c64[];
 #pragma opt_loop_invariants off
 void func_020adca4(u32 a, s32 b) {
-    u8 n;
     s32 i;
     u32 v;
     if (data_02130510.f6d6 == 0) return;
     i = 0;
-    n = data_02130510.f76c;
     goto cond;
 body:
     v = data_02130c04[i];
@@ -22,5 +20,5 @@ body:
     }
     i++;
 cond:
-    if (i < n) goto body;
+    if (i < data_02130510.f76c) goto body;
 }

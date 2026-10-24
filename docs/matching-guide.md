@@ -1289,3 +1289,21 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   the ROM first (one draft had two stores swapped); moving a pure
   computation after a volatile store fixed registers. A spelling that
   only ties the score can still match after a full pragma sweep.
+- Batch 417 (8/15): separate symbols at sym/sym+1/sym+2 (data_0212ef62/
+  63/64) can be one struct `{u8 a; u8 b; u16 c;}` array at the first
+  symbol; mwcc emits base+1 as its own pool entry and check accepts it.
+  An abs_ pool constant (0x195) can just be a literal that is not an ARM
+  immediate: `u16 k; for (k = 0x195; k <= 0x1a6; k++)` builds the bound
+  with `add #17`. `s32 m = (u8)(x - 1)` fixed callee-saved colouring
+  where `u8 m` did not. Removing an unused extern or local can flip a
+  cmov order or register, so re-check after cleanup. Scripts importing
+  tools/match.py chdir to the repo root; use absolute output paths.
+- Batch 415 (8/15): a local holding a load or base (`b = s + 0xc000`)
+  often takes the wrong register; writing the expression inline at every
+  use fixed three (one also needed `off = i*0x2c` used twice under
+  opt_propagation off). A stored-value register needed both masked and
+  unmasked copies (u8 casts stored into s8 fields, plus one duplicated
+  store). A spilled local the ROM reloads around needed `void *volatile
+  t`. Narrow param types (u16) and `w.d[i] *= -1` closed small diffs.
+  Adding a new local (px/py pointers) changed registers where permuting
+  existing declarations did not.

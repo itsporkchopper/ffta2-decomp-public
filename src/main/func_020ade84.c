@@ -8,6 +8,7 @@ extern u32 *func_020a5970(u32);
 extern s32 func_020a5778(void *, s32, s32);
 extern void func_0208610c(u32);
 extern void func_02009594(void *, s32, s32);
+#pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 s32 func_020ade84(u32 a) {
     u32 *q;

@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 typedef struct { s32 id; s16 f4; s16 f6; u16 f8; s16 fa; s16 fc; u8 pad[2]; u8 sub[0x1c]; u8 f2c; u8 b2d : 1; u8 pad3[2]; } Ent;
 extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } data_02130174;
 typedef struct { Ent e[9]; s32 f1b0; u8 pad[0x6c0 - 0x1b4]; u8 f6c0; u8 pad2[0x864 - 0x6c1]; u32 pad3 : 10; u32 b10 : 1; u32 pad4 : 21; } G5;
@@ -19,7 +20,6 @@ extern s32 func_02002c84(s32, s32);
 extern void func_020a6c08(void *, s32);
 extern void func_020ac4c8(s32);
 #pragma opt_strength_reduction off
-#pragma opt_lifetimes off
 s32 func_020ac54c(void) {
     s32 buf[9];
     s32 id;
