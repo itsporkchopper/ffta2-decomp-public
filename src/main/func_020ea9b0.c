@@ -6,7 +6,7 @@ typedef struct {
 } G;
 
 extern G data_021319bc;
-extern void func_02102a88(s32 a, u8 *b, s16 c, s32 d, s32 e, s32 f, s32 g, s32 h);
+extern void func_02102a88(s32 a, u8 *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 
 void func_020ea9b0(u32 a, s32 b, s32 c, s32 d, u8 e, s32 f, s32 g)
 {
