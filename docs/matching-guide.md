@@ -151,6 +151,11 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Register swap between locals or params (lifetimes on)
 
+- A flat initializer's subobject cursor in ip instead of a callee-saved
+  register can need nested block types and separate typed pointers. In
+  func_ov004_021339e0, `match.py siblings` found
+  func_ov006_02133be8: its 0x24/0x28 blocks and separate pointers matched
+  after preserving the target's padding to fb0 (batch 602).
 - Default colouring (no loops): the first-defined local gets the highest
   of r4-r10, params highest of all; compiler temps are coloured first.
 - Assignment order, not declaration order, often decides: move a local's

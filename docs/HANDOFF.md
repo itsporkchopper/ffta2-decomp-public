@@ -1,23 +1,23 @@
 # Handoff
 
-State as of 2026-10-24 (local matching session, batch 601).
+State as of 2026-10-24 (local matching session, batches 601 and 602).
 Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
 
-- Matching decomp: 7108/7626 functions (93.2%), 1,112,072/1,508,502 bytes
+- Matching decomp: 7109/7626 functions (93.2%), 1,112,436/1,508,502 bytes
   (73.7%). `ninja` rebuilds a ROM with the original SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
 - Per module (`python3 tools/progress.py`):
 
   | module | funcs | notes |
   |---|---|---|
-  | main | 5863/6243 | rounds 1-3 done; batch 601 done, 602 in progress |
+  | main | 5863/6243 | rounds 1-3 done; near batches 601 and 602 done |
   | itcm | 53/60 | leftovers only |
   | ov000 | 65/81 | leftovers only |
   | ov002 | 1/1 | complete |
   | ov003 | 89/116 | leftovers only |
-  | ov004 | 129/157 | leftovers only |
+  | ov004 | 130/157 | leftovers only |
   | ov005 | 67/74 | leftovers only |
   | ov006 | 33/37 | leftovers only |
   | ov007 | 275/295 | leftovers only |
@@ -145,19 +145,33 @@ replaced by the following rescan.
 
 Current batches (`batches_by_score.py 600`, 349 functions over 4 bytes
 before batch 601): 600 new-small (4), 601-603 near (38), 604-610 mid
-(102), 611-624 far (166), 625-663 far-big (39, one each). Batch 601 is
-complete (1/15, func_02084408); total draft score 42 to 40. Batch 602
-(near, 15) is in progress. Next: 603 (near, 8), followed by mid batches
-604-610. Keep the
-new-small/far/far-big groups for later.
+(102), 611-624 far (166), 625-663 far-big (39, one each). Batches 601 and
+602 are complete: func_02084408 and func_ov004_021339e0 matched. Next:
+603 (near, 8), followed by mid batches 604-610. Keep the new-small/far/
+far-big groups for later.
 
-Batch 601 used inherited workers, then GPT-6-Astra High for its final five
-functions; those five did not match. The user selected GPT-6.1-Sol High
-for every batch 602 worker, with a GPT-6.1-Sol integrator. This is a rough
-comparison: different functions and tool changes committed by another
-session during the batches prevent a controlled A/B conclusion. Keep one
-active `search.py` process per worker, with `--time 600 -j 4`. Earlier sessions exceeded a
+The user requested a model comparison, with a GPT-6.1-Sol integrator:
+
+| batch | workers | matched | total draft score |
+|---|---|---|---|
+| 601 | inherited, then GPT-6-Astra High | 1/15 | 42 to 40 |
+| 602 | GPT-6.1-Sol High throughout | 1/15 | 43 to 39 |
+
+Astra handled the final five functions of 601; none of those five matched.
+Batch 602 took 48m37s from first worker start to last finish
+(18:51:57-19:40:34 UTC), overlapping batch 601 linking. Its match came
+from `match.py siblings` and the matched sibling's nested struct layout.
+Different functions, mixed workers in 601, shared machine load and tool
+changes committed by another session prevent a controlled A/B conclusion.
+Keep one active `search.py` process per worker, with `--time 600 -j 4`.
+Earlier sessions exceeded a
 load average of 200 on 10 cores with 11 agents and stalled their searches.
+
+One verified issue remains in func_02098fec: its score-1 draft truncates a
+returned pointer to u8, although the caller uses the full pointer for copy
+and a dereferencing callee. A full-pointer alternative scored 8 with a
+saved-register swap; the lowest-scoring draft remains unregistered. See
+docs/attempts.tsv for this and the other completed attempts.
 
 Integrator notes:
 - `sh tools/integrate.sh` exits non-zero unless the build prints the OK

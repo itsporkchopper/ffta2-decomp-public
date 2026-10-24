@@ -1541,3 +1541,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   initialized, not a fourth argument. Mixed inherited/Astra High workers;
   15 functions, 11600 bytes, total score 42 to 40. Not a controlled model
   comparison.
+- Batch 602 (near, 1/15): match.py siblings led func_ov004_021339e0 to
+  matched nested 0x24/0x28 block structs and separate typed pointers;
+  preserving fb0 padding fixed saved-register versus ip allocation without
+  pragmas. Actual callee contracts matter on tied scores: corrected
+  func_020ea9b0 extern to s32; func_02098fec caller uses the full returned
+  pointer, while its score-1 draft truncates to u8 and its full-pointer
+  alternative remains 8. GPT-6.1-Sol High workers: 1/15, 7380 bytes, total
+  score 43 to 39; 48m37s from first worker start to last finish,
+  overlapping batch 601 linking. Different functions and changing tools
+  prevent a controlled comparison with mixed-model batch 601.
