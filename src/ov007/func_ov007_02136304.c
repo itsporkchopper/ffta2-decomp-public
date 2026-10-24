@@ -16,7 +16,9 @@ typedef struct {
     s32 lim;
     u8 n1;
     u8 pad2;
-    A a[1];
+    A a[2];
+    u8 n2;
+    B b[4];
 } P;
 
 extern u8 data_ov007_0214230c[];
@@ -28,7 +30,7 @@ u32 func_ov007_02136304(P *p)
 {
     u8 t2[4];
     u8 t1[6];
-    s32 i;
+    enum { I_MIN = -2147483647, I_MAX = 2147483647 } i;
     u32 n;
     t1[0] = data_ov007_0214230c[0x2b4];
     t1[1] = data_ov007_0214230c[0x2b5];
@@ -62,10 +64,10 @@ c1:
     t2[2] = func_020bd270()[0x25e6];
     t2[3] = func_020bd270()[0x25e7];
     n = 0;
-    i = *((u8 *)p + 0x12) - 1;
+    i = p->n2 - 1;
     goto c2;
 b2:
-    if (t2[*((u8 *)p + 0x13 + i * 2)] < *((u8 *)p + 0x14 + i * 2)) {
+    if (t2[p->b[i].idx] < p->b[i].th) {
         n = (u8)(n + 1);
     }
     i--;

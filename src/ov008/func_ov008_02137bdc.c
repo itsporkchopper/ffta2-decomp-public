@@ -37,14 +37,14 @@ extern u8 data_ov008_02139b90[];
 extern u8 data_ov008_02139ba0[];
 
 extern R *func_020cb60c(u32 v);
-extern u32 func_020cb648(u32 v);
+extern u16 *func_020cb648(s32 v);
 extern void func_020a2b54(u32 v);
 extern void func_020a2ae8(u32 v);
 extern void func_020a2b30(u32 v);
 extern void func_0210cdcc(u32 a, u32 b, u32 c);
 extern void func_02102d6c(void *a, u32 b, s32 c, s32 d, u32 e, void *f, u32 g);
 extern void func_ov008_02137778(u32 a, u32 b);
-extern void func_ov008_021349f8(u16 *out, u32 v);
+extern void func_ov008_021349f8(u16 *out, u16 *v);
 extern void func_ov008_021378d0(u32 v);
 extern void func_02009594(void *p, u32 v, u32 n);
 extern u32 func_020f2058(u32 v);
@@ -68,7 +68,7 @@ void func_ov008_02137bdc(u32 a0, u32 a1)
     s32 j;
     u32 v;
     /*DECL-END*/
-    u32 vals[10];
+    u16 *vals[10];
     u8 cnt[10];
     u16 ids[10];
     u16 buf[3];
