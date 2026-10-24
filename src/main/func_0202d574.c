@@ -53,9 +53,9 @@ void func_0202d574(u8 *o, s32 t)
     M4 m2;
     M4 m1;
     /*S*/
-    s32 w0;
     s32 w1;
     s32 w4;
+    s32 w0;
     s32 v;
     /*E*/
 
@@ -83,11 +83,11 @@ void func_0202d574(u8 *o, s32 t)
     case 0:
     case 1:
     case 2:
+    default:
         v = func_ov000_01ffe35c(w1);
         break;
     case 3:
-        v = *(u16 *)(o + 0x16);
-        *(u16 *)(o + 0x16) = v + 1;
+        v = (*(u16 *)(o + 0x16))++;
         if (*(u16 *)(o + 0x16) >= w1) *(u16 *)(o + 0x16) = 0;
         break;
     }

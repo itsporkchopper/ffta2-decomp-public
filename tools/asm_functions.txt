@@ -118,3 +118,6 @@ func_02002184
 func_02008c78
 func_02006a6c
 func_0200d44c
+func_02007bd4
+func_0200d6cc
+func_0200d70c

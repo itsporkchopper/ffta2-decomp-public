@@ -1,5 +1,5 @@
 #include "types.h"
-
+#pragma opt_propagation off
 typedef struct { u32 x, y; } P;
 typedef struct { u32 x, y, s; } Q;
 
@@ -8,12 +8,15 @@ void func_02036590(P *in, P *out, Q *p, s32 n) {
     goto cond;
 body:
     {
+        u32 px = p->x;
+        u32 py = p->y;
         u32 a = in->x;
         u32 s = p->s;
         u32 b = in->y;
         u32 m = a * s;
-        out->x = p->x + (m >> 12);
-        out->y = (b & 0xfffff) + p->y;
+        u32 c = b & 0xfffff;
+        out->x = px + (m >> 12);
+        out->y = c + py;
     }
     i++;
     in++;

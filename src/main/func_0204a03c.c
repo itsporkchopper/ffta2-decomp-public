@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 typedef struct { u32 a, b, c, d; } E;
 typedef struct { char c[15]; } S15;
 typedef struct { char a, b; } P2;
@@ -27,7 +28,7 @@ BOOL func_0204a03c(u32 k, u32 arg, u32 x, u32 idx)
         func_020140f0(b, a);
         break;
     case 2:
-        *(S20 *)b = *(S20 *)data_0211c258;
+        { S20 *q = (S20 *)b; *q = *(S20 *)data_0211c258; }
         func_02013f5c(a, data_0211c26c, arg);
         func_020140f0(b, a);
         break;

@@ -18,6 +18,7 @@ extern G *data_021289dc;
 extern s32 func_0203882c(E *, C *);
 
 #pragma opt_lifetimes off
+#pragma opt_propagation off
 s32 func_0203a58c(C *c0, s32 d, s32 idx0) {
     s32 idx;
     s32 mv;
@@ -73,6 +74,5 @@ n2:
 c2:
     if (i < n) goto b2;
     c->f6 = c->f8 >> 12;
-    if (mv == 0) return 0;
-    return 1;
+    return mv == 0 ? 0 : (mv = 0, 1);
 }

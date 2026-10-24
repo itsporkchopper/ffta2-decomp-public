@@ -8,17 +8,24 @@ s32 func_0204540c(u8 *out, s32 a, s32 x, s32 y, s32 e, s32 f) {
     u8 sz[2];
     s32 n;
     u32 i;
-    s8 sx = x;
-    s8 sy = y;
-    s32 dx, dy;
+    s32 sy;
+    s32 sx;
+    s32 dx;
+    s32 dy;
+    s32 tx;
+    s32 ty;
     func_02090140(&sz[1], &sz[0]);
+    sx = (s8)x;
     n = 0;
+    sy = (s8)y;
     i = 0;
     goto cond;
 body:
     dx = data_02119bcc[i * 2];
     dy = data_02119bcd[i * 2];
-    { s32 tx = x + dx; s32 ty = y + dy; n += func_02045218(out == 0 ? 0 : out + n * 2, a, sx, sy, tx, ty, e, f, sz[1], sz[0]); }
+    tx = x + dx;
+    ty = y + dy;
+    n += func_02045218(out == 0 ? 0 : out + n * 2, a, sx, sy, tx, ty, e, f, sz[1], sz[0]);
     i++;
 cond:
     if (i < 4) goto body;

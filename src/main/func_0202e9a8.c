@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 
 typedef struct { s32 a, b; } P;
 typedef struct { s32 x, y, z, w; } V16;
@@ -54,7 +55,7 @@ typedef struct {
 extern void func_02031860(N *, void *, s32);
 extern V16 func_ov000_01fff130(void *, s32);
 extern u32 func_0202ec9c(void *);
-extern void *func_020290b4(u32);
+extern void *func_020290b4(u32, u32);
 extern void func_ov000_01ffd224(void *);
 extern void func_ov000_01ffd29c(void *, void *);
 extern void func_ov000_01ffe980(void *, void *);
@@ -64,21 +65,13 @@ extern void func_0202ed64(void *, s32, s32);
 
 typedef struct { u8 pad[0x264]; u8 a0 : 2; u8 a2 : 2; u8 a4 : 2; u8 a6 : 2; } Rb;
 
-static inline u32 nz(O *o)
-{
-    switch ((u32)o->ff8) {
-    default: return 1;
-    case 0: return 0;
-    }
-}
-
 u32 func_0202e9a8(O *o, s32 t)
 {
     N *n;
     N *nx;
     V16 va;
     V16 d;
-    s32 i, cnt, base;
+    s32 z, j, base;
     u32 x;
     u8 k;
     u8 *p;
@@ -94,8 +87,8 @@ body:
 cond:
     if (n != 0) goto body;
 after:
-    if (o->f109 != 0) return nz(o);
-    if (o->f1c != 0 && o->f20 >= (o->f1c << 12)) return nz(o);
+    if (o->f109 != 0) { u32 fl; fl = o->ff8 == 0 ? 0 : (fl = 0, 1); return fl; }
+    if (o->f1c != 0 && o->f20 >= (o->f1c << 12)) { u32 fl; fl = o->ff8 == 0 ? 0 : (fl = 0, 1); return fl; }
     o->f20 += t;
     if (o->f20 & 0x80000000) {
         o->f20 = t;
@@ -112,7 +105,7 @@ after:
             x = o->fec->f226;
         chk:
             if (x != 0) {
-                void *m = func_020290b4(o->f10);
+                void *m = func_020290b4(o->f10, x);
                 if (m != 0) {
                     func_ov000_01ffd224(m);
                     func_ov000_01ffd29c(&va, &va);
@@ -148,18 +141,18 @@ after:
             o->f134 = 0;
         }
     }
-    if (o->f104 != 0) return nz(o);
+    if (o->f104 != 0) { u32 fl; fl = o->ff8 == 0 ? 0 : (fl = 0, 1); return fl; }
     base = o->f20;
     if (func_ov000_01ffed38((u8 *)o->fec + 0x10, t) > (base - o->f28) >> 12) return 1;
     o->f28 = base;
-    cnt = func_ov000_01ffed38(o->fec, t);
-    i = 0;
-    t = 0;
+    base = func_ov000_01ffed38(o->fec, t);
+    j = 0;
+    z = 0;
     goto c2;
 b2:
-    func_0202ed64(o, o->f20, t);
-    i++;
+    func_0202ed64(o, o->f20, z);
+    j++;
 c2:
-    if (i < cnt) goto b2;
+    if (j < base) goto b2;
     return 1;
 }

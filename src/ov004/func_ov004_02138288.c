@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_lifetimes off
+#pragma opt_propagation off
 
 typedef struct {
     u8 pad0[0x28];
@@ -66,7 +67,8 @@ c1:
         goto c2;
 b2:
         {
-            int c = data_ov004_0213e0c8.d->c[i];
+            s8 *qq = data_ov004_0213e0c8.d->c;
+            int c = qq[i];
             if (c != 0) {
                 F *q = func_020afe8c(rv, c - 1);
                 int v;

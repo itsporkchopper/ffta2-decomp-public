@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 
 typedef struct E { u8 v; u8 p; u16 low : 10; u16 mid : 5; u16 flag : 1; } E;
@@ -7,18 +8,14 @@ extern N *data_021299d0;
 
 void func_0204ca68(s32 id, s32 i, s32 d)
 {
-    u8 *b;
-    s32 k;
     N *n = data_021299d0;
     goto pc;
 pb:
     if (id == n->id) {
-        b = (u8 *)n + 0x24;
         goto lc;
     body:
-        k = i * 4;
         if (n->e[i].flag == 1) {
-            b[k] += d;
+            n->e[i].v += d;
         }
         i++;
     lc:

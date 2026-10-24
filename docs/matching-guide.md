@@ -299,9 +299,10 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   pointer-assignment order fixed when permuting. `status = create(...);
   self->slot = status; a = self->slot;` (store then reload into a local)
   fixed an r4/r5 swap that statement-order search could not.
-- Open: case-8 style `cmp r0,#1` selects with `moveq #0 ... movne #1` in
-  func_ov011_0213c79c, 021367e4, 021385e8, 0213b864, 0213fd48 (one fix would
-  unblock all).
+- Case-8 style `cmp r0,#1` selects with `moveq #0 ... movne #1`
+  (func_ov011_0213c79c, 021367e4; also tried on 021385e8, 0213b864,
+  0213fd48): solved by the eq-first recipe `v = f() == 1 ? 0 : (v = 0,
+  1);` with file-level `#pragma opt_propagation off` (batch 408).
 - `tst r0,#0x200; movne #1; moveq #0; cmp #0` needs a static inline BOOL
   helper wrapping the call and the mask test, not a local flag.
 - Store-scheduling diffs around a local struct init: a scripted random
@@ -1223,3 +1224,25 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   also try two-move steps. `o = c; if (o) o = c; switch (o)` reproduces a
   dead leading `cmp`. Still open: a stack-param spill (`str r2,[sp,#N]`
   or the entry ldr/str) placed before/after other prologue copies.
+- Batch 409 (10/15): main 0x02000000-0x02010000 is NitroSDK; writing the
+  known SDK source shape matched where permutation had not (MTX_Concat33/43
+  with reused `register x,y,z / xx,yy,zz` locals, OS_CreateThread's
+  chained `head = tail = 0`, the CP divider as static inline
+  set/wait/result helpers with a volatile u64 denominator store). Two pool
+  words 4 bytes apart can be one struct array inside the neighbouring
+  global (`data_02120a0c.r[a].a / .p`); mwcc folds the field offset into
+  its own pool entry. A loop-invariant call arg written inline (`f(d0,
+  (u16)(b | c))`) with opt_loop_invariants off, not hoisted. By-value
+  union args declared in reverse slot order reproduced `add r1,sp,#0; ldr
+  r2,[r1]` arg loads. SDK asm found: CP_SaveContext/RestoreContext
+  (0200d6cc/0200d70c) and the IME-store VCOUNT wait at 02007bd4.
+- Batch 408 (8/15): callers of func_02054da8 share a Req init block
+  (w0..w1c, h10=0x7fff, h12); a beam search over the store order that
+  also allowed one duplicated store matched three (a repeated `s.w4 = 0;`
+  before `h10`, or a duplicated `w1c = 1`). func_020efae0 takes 4 args
+  (trailing `u32 *out`, pass 0). `s8 *q = d->c; q[i]` plus
+  opt_propagation off gives `add #0x91; ldrsb [r0,r8]`. Open: a value
+  loaded after a call and used without crossing another call, which the
+  ROM keeps in a callee-saved register shared with a later variable
+  (func_ov007_02136304, func_ov011_0213bd20); mwcc 1.2 to 2.0sp2p4 all
+  split the web.
