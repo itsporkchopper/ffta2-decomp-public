@@ -163,15 +163,7 @@ func_020f8434	2026-10-24	36	v2	444	param in lower callee-saved than local (self 
 func_020f2ec0	2026-10-24	60	v2	444	params p/state/id r4-r6 below locals, reversed here on every version
 func_020f0518	2026-10-24	679	v2	444	nested static inlines need `#pragma always_inline on`; frame 0x24 small, 0x38 short
 func_02098fec	2026-10-24	1	v2	458	no `and #255` in ROM but r4/r5 swap for every non-u8 spelling; tried return types, decl orders, lifetimes on/off, param-as-local, copy temp, inline body, split base
-func_0208ce30	2026-10-24	3	v2	458	tabC reload r0 vs r1; src has search best (lifetimes on, j = 0 before calls) which places mov sl,#0 early; tried address spellings, prototypes, j placements
-func_0208e6cc	2026-10-24	4	v2	458	eec0 pool temp register in cases 6-7; inline eec0 load and search found nothing
-func_0207680c	2026-10-24	4	v2	458	spilled x reload above the y store; tried array, volatile x/y, decl swap, index spellings, search
-func_0205b37c	2026-10-24	4	v2	458	6-byte struct copy loads x,z,y not x,y,z (base in r1); tried field types, union/nested V, field-wise/block copy, volatile, read order
-func_020743ac	2026-10-24	3	v2	458	stack-param prologue order (Still open); tried u8 tk return and search
 func_020934d0	2026-10-24	2	v2	458	y spill str r2,[sp] after param copies (Still open); tried y direct, s32/u32 y, address-taken y, search with pragmas
-func_02056fb4	2026-10-24	2	v2	458	spilled a reload before mov r7,#0 (Still open); tried every hi/line init order and chain, non-volatile line
-func_02084408	2026-10-24	2	v2	458	f4/f18 stores swapped; 384-variant order x value permutation, extern spellings, zero local, duplicate stores, G* local, store-reorder searches
-func_02050e28	2026-10-24	1	v2	458	ROM mov r6,r8 (z from i, after po); z = i schedules early, literal 0 / hoisted z swaps x1/z; tried loop_invariants off, decl/pragma searches
 func_ov009_02132fc0	2026-10-24	3	v2	461	ROM mov r4,r0 (w = func_020b1888(p,0x5b)) before ldr r1,=0xcb8c; tried all pragma sets, every 2.0 version, scheduling off, arg spellings, local constant, callee decl types, inline helpers, dead goto, search.py 3580 variants
 func_ov011_0213f77c	2026-10-24	3	v2	461	ROM add; add; ldr r1,=data_02131b86, mwcc ldr between adds; tried value spellings x4 types, global decl forms, pointer locals, inline helpers, return types, pragma sets, every version, scheduling off, dead goto, search.py
 func_ov011_02137a00	2026-10-24	4	v2	461	second o (0x14/0xf select) r4 vs ROM r7; tried o2 with/without copy, ternary/inline selector, unused param, flag type, shared h22, lifetimes off random decl orders + dummy locals, dead goto, search.py 4066 variants
@@ -193,10 +185,17 @@ func_ov005_0213563c	2026-10-24	2	v2	460	third func_020a41dc call: pool ldr befor
 func_ov007_02136304	2026-10-24	4	v2	460	split web: compare value r1, ROM loop-counter r4; optimization_level and pragmas, && 0 joins; integrator search.py 1631 variants no gain
 func_ov007_0213d4f4	2026-10-24	3	v2	460	entry bitfield temp ip vs ROM r6; pragma sets, merged loop vars under lifetimes off, search
 func_ov008_02137bdc	2026-10-24	3	v2	460	mov r6,#0 after ldr r0,[r0]; early i = 0, storing i, removing volatiles (worse 8), b40 pointer local at each position, search --allow-store-reorder
-func_0200f1ac	2026-10-24	3	v2	457	ROM keeps pool address in ip, mwcc r1; volatile pointer, struct extern, do/while, 4 dummy params, every pragma set and mwcc version; SDK RTC wait loop
-func_0201fa3c	2026-10-24	4	v2	457	loop init: ROM base r0, p r3, ldrb before q add; src passes real strlen arg func_02013fbc(a); named base at every decl position, q forms, cursor forms, pragma sets, 400s search
-func_02029ef0	2026-10-24	3	v2	457	case 3: spilled maxx str [sp,#8] right after sx load in ROM; 120 decl orders, 120 min/max assignment orders, chains, function-level hoists, 400s search
-func_02031c98	2026-10-24	2	v2	457	preheader mov z,i before pa/pb adds (Still open); literal zeros, opaque (u32)d+0x29c pb with decl perms
-func_02032bb8	2026-10-24	2	v2	457	same preheader issue; propagation off + z1 declared pb, z1, pa, d, i, off fixed registers; 120 preheader orders, z1 in body, opaque d+0x200, params as locals
-func_020459b0	2026-10-24	2	v2	457	lsl for ldrh index before first strb; struct-array spelling, sibling 5f50 spelling, inline helper, struct pair copy, pragma sets, search
-func_02049300	2026-10-24	3	v2	457	ROM nt = t - size before cmp gap; nt in each arm, unused local dropped, compare spellings, 300s search
+func_0200f1ac	2026-10-24	3	v2	601	Pool pointer ip in ROM vs r1; 26-variant baseline search and polled-u32 return loop forms remain 3; no evidence of hand asm.
+func_0201fa3c	2026-10-24	4	v2	601	Preheader base/p register swap and q add before count load; 6592-variant baseline search, volatile count, union cursor and base-first cursor did not improve. Copy-helper r3 warning is not an incoming arg.
+func_02029ef0	2026-10-24	3	v2	601	Case-3 maxx spill follows sy/sz loads; 5599-variant baseline search, pointer/u32 maxx, volatile reads/stores and separate min/max assignments did not improve.
+func_020459b0	2026-10-24	2	v2	601	lsl precedes first strb; baseline and neighbor-alias searches (89 variants each), const/scalar/array bases, output struct, explicit shift, volatile output and comma forms did not improve.
+func_02049300	2026-10-24	3	v2	601	Gap/next-address compare scheduled early; 6989-variant baseline search, arithmetic-local reuse, block-local/pointer nt, signed types, volatile field and inline predicate did not improve.
+func_02050e28	2026-10-24	1	v2	601	ROM copies zero from i, draft uses immediate zero; 7416-variant baseline search and pointer/narrow/inline/compound initialization or counter-init moves did not improve.
+func_02056fb4	2026-10-24	2	v2	601	Spilled a reload precedes zero initialization; 6094-variant baseline search, volatile reload, struct counter, switch and branch-local initialization did not improve.
+func_020743ac	2026-10-24	3	v2	601	Prologue fp load follows register-param copies; 6633-variant baseline search, m/n local copies, narrow unused z and pointer/integer stack-param representations did not improve.
+func_0207680c	2026-10-24	4	v2	601	Spilled x reload precedes y store; 8771-variant search on inline first-call wrapper, six inline arg orders and localized volatile spill/read casts did not improve; original retained.
+func_02031c98	2026-10-24	2	v2	601	Zero-copy precedes two base adds; forwarded verified r1/r2 arguments to func_02030e0c. Original/corrected searches 1068/1098 variants; body-base moves, alternate zero expressions/helpers and aggregate zeros did not improve.
+func_02032bb8	2026-10-24	2	v2	601	Same zero-copy/base-add preheader order; forwarded verified r1/r2 arguments and RNG f4d1 bound. Original/corrected searches 3382/7489 variants; body-base moves and alternate zero expressions did not improve.
+func_0205b37c	2026-10-24	4	v2	601	Initial six-byte copy loads x/z/y via r1 instead of x/y/z via r0; 10046-variant baseline search, inline copy helpers, temporary copy, volatility, local array, const, block scopes and assignment expressions did not improve.
+func_0208ce30	2026-10-24	3	v2	601	Early j init and tabC scratch-register setup; 8333-variant inline second-call/j-after-calls sweep only tied baseline by restoring early j init. Inline arg orders, element types and volatile tabC did not improve; original retained.
+func_0208e6cc	2026-10-24	4	v2	601	Two table-pool scratch-register pairs in cases 6/7; 7523-variant named volatile bound-pointer sweep stayed 4. Explicit address/stride reuse and +0x100 bound-base variants remained 18 after pragma sweeps; original retained.

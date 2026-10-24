@@ -1534,3 +1534,10 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   register (`lsl r1,r0,#1`, `add r0,r0,#0x960`) are plain literals; one
   `orr #0x1480` can be split `|=` statements. `popeq; b top` comes from
   `if (x) continue; ... return;` at the loop end.
+- Batch 601 (near, 1/15): Zero-store order f18/f14/global/f4 matched
+  func_02084408 with both intervening global and final f4 stores volatile.
+  Verified pass-through arguments and RNG bound corrected two score-2
+  drafts without improving score; func_02009650 r3 warning is internally
+  initialized, not a fourth argument. Mixed inherited/Astra High workers;
+  15 functions, 11600 bytes, total score 42 to 40. Not a controlled model
+  comparison.

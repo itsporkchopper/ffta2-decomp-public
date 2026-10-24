@@ -1,31 +1,31 @@
 # Handoff
 
-State as of 2026-10-24 (local session, opus batch agents).
+State as of 2026-10-24 (local matching session, batch 601).
 Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
 
-- Matching decomp: 7080/7626 functions (92.8%), 1,091,640/1,508,502 bytes
-  (72.4%). `ninja` rebuilds a ROM with the original SHA-1
+- Matching decomp: 7108/7626 functions (93.2%), 1,112,072/1,508,502 bytes
+  (73.7%). `ninja` rebuilds a ROM with the original SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
 - Per module (`python3 tools/progress.py`):
 
   | module | funcs | notes |
   |---|---|---|
-  | main | 5839/6243 | rounds 1-3 done; round 3 stopped after far batch 444 |
+  | main | 5863/6243 | rounds 1-3 done; batch 601 done, 602 in progress |
   | itcm | 53/60 | leftovers only |
-  | ov000 | 64/81 | leftovers only |
+  | ov000 | 65/81 | leftovers only |
   | ov002 | 1/1 | complete |
   | ov003 | 89/116 | leftovers only |
   | ov004 | 129/157 | leftovers only |
   | ov005 | 67/74 | leftovers only |
   | ov006 | 33/37 | leftovers only |
-  | ov007 | 274/295 | leftovers only |
+  | ov007 | 275/295 | leftovers only |
   | ov008 | 62/70 | leftovers only |
   | ov009 | 16/18 | leftovers only |
   | ov010 | 15/15 | complete |
-  | ov011 | 228/237 | leftovers only |
-  | ov012 | 72/76 | leftovers only |
+  | ov011 | 229/237 | leftovers only |
+  | ov012 | 73/76 | leftovers only |
   | ov013 | 129/137 | leftovers only |
   | ov014 | 4/4 | complete |
   | ov015 | 5/5 | complete |
@@ -138,11 +138,26 @@ Process changes on 2026-10-24 (after round 3):
 - `batches_by_score.py` puts far drafts of 0x800+ bytes in their own
   `far-big` batches and writes `build/batches/index.txt` and `scores.txt`.
 
-Round 4 batches (`batches_by_score.py 456`, 376 functions over 4 bytes):
-456 new-small (4), 457-461 near (65), 462-468 mid (102), 469-482 far
-(170), 483-521 far-big (39, one each). Next: dispatch near and mid first.
-Keep at most 8 agents (4-6 Opus): 11 at once pushed the load average past
-200 on 10 cores and stalled every agent's searches.
+Round 4 initially used `batches_by_score.py 456` (376 functions over 4
+bytes). Near batches 457-461 are integrated: 27/65 matched, bringing the
+total to 7107 before this session. The old undispatched batch numbers were
+replaced by the following rescan.
+
+Current batches (`batches_by_score.py 600`, 349 functions over 4 bytes
+before batch 601): 600 new-small (4), 601-603 near (38), 604-610 mid
+(102), 611-624 far (166), 625-663 far-big (39, one each). Batch 601 is
+complete (1/15, func_02084408); total draft score 42 to 40. Batch 602
+(near, 15) is in progress. Next: 603 (near, 8), followed by mid batches
+604-610. Keep the
+new-small/far/far-big groups for later.
+
+Batch 601 used inherited workers, then GPT-6-Astra High for its final five
+functions; those five did not match. The user selected GPT-6.1-Sol High
+for every batch 602 worker, with a GPT-6.1-Sol integrator. This is a rough
+comparison: different functions and tool changes committed by another
+session during the batches prevent a controlled A/B conclusion. Keep one
+active `search.py` process per worker, with `--time 600 -j 4`. Earlier sessions exceeded a
+load average of 200 on 10 cores with 11 agents and stalled their searches.
 
 Integrator notes:
 - `sh tools/integrate.sh` exits non-zero unless the build prints the OK

@@ -92,6 +92,9 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   460).
 - `match.py args FUNC`: check each callee's real arg count (`<<` rows)
   before permuting (hidden args matched six in batch 425, four in 411).
+  Confirm flagged reads against the callee's code: func_02009650 assigns
+  r3 internally before every reachable read, so its r3 warning does not
+  indicate a fourth argument (batch 601).
 - `tools/search.py FUNC` runs the pragma-subset sweep (up to 3 of the
   five off, the draft's own set kept and replaced) with type, order and
   declaration searches under each set. Run it on the untouched draft and
@@ -278,6 +281,10 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Load/store order across globals (aliasing)
 
+- Zero stores interleaved with another global's store: preserve the ROM's
+  field order and try making both that global store and the final struct
+  store volatile. In func_02084408, `f18`, `f14`, `data_0211c9a8`, `f4`
+  matched with the last two stores volatile (batch 601).
 - A neighbour array written as an offset of the previous symbol,
   `((u16 *)(data_02132bd8 + 10))[i]` instead of data_02132c00, kept the
   ROM's str-before-lsl order (two matches, batch 460).
@@ -565,7 +572,7 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   func_02056fb4 (batch 401's truncation split and batch 458's inline
   hoisted local solved others).
 - A stack-param spill placed before/after other prologue copies (batch
-  457 fixed func_02045f50 with narrow types on unused stack params, `u8
+  457 fixed one with narrow types on unused stack params, `u8
   a5, s8 a7`, found by search.py's type mode; try that first):
   func_020c5758, func_020ea9b0, func_020743ac, func_020934d0,
   func_0203dde0, func_020455fc, func_020a652c, func_020a67a4.
