@@ -36,8 +36,8 @@ u32 func_02056fb4(A *a)
     u32 r4;
     u8 *o;
     u8 *r6;
-    u32 hi;
     u8 *r9;
+    u32 hi;
     u32 n;
     volatile s32 line;
     u32 vals[62];
@@ -87,8 +87,8 @@ ibody:
     fbody:
         data_02129a28[n] = r9[r4];
         vals[n] = hi | func_02002cc0(*(u32 *)(o + 0x384), 4);
-        n = (u8)(n + 1);
         r6 += 2;
+        n = (u8)(n + 1);
         r4++;
     fcond:
         if (r4 < func_0204ab30(r9)) goto fbody;

@@ -144,7 +144,7 @@ body:
                 if (!(n->da & 4)) {
                     n->da |= 4;
                     func_0205d9f8(n, &a, &b);
-                    func_020662ac(r4 + 0x2400, a, b, func_02065d80(func_0205d820(n)) != 0, 1);
+                    func_020662ac(self + 0x228 + 0x2400, a, b, func_02065d80(func_0205d820(n)) != 0, 1);
                     n->d2 = 0;
                     n->d4 = 0;
                     n->d6 = 0;
@@ -153,7 +153,7 @@ body:
             } else if (n->da & 4) {
                 n->da &= ~4;
                 func_0205d9f8(n, &c, &d);
-                func_020662ac(r4 + 0x2400, c, d, func_02065d80(func_0205d820(n)) != 0, 0);
+                func_020662ac(self + 0x228 + 0x2400, c, d, func_02065d80(func_0205d820(n)) != 0, 0);
                 n->d2 = 0;
                 n->d4 = 0;
                 n->d6 = 0;

@@ -1,8 +1,7 @@
 #include "types.h"
-#pragma opt_common_subs off
-#pragma opt_loop_invariants off
-#pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+#pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 extern void *func_02030214(s32 n, s32 i);
 extern void func_02009594(void *p, s32 v, s32 n);
 extern void func_02009650(void *s, void *d, s32 n);
@@ -16,24 +15,31 @@ extern void func_020845a0(s32 v);
 extern u32 func_020a2148(s32 a, s32 b);
 extern void func_020835f8(s32 a, s32 b, void *c, s32 d);
 extern void func_020835a4(s32 a, s32 b, void *c, s32 d);
+typedef struct { u8 n; u8 pad[3]; u32 a[1]; } G;
+typedef struct { u8 tmp[9]; u8 dst[0x80]; u8 src[0x80]; } B;
 void func_0205691c(u8 *o, s32 p1, s32 p2, u8 *p3, u8 *p5)
 {
-    s32 r4, r5, r6;
+    s32 r4;
+    s32 r5;
+    s32 r6;
     u8 *r7;
-    s32 r8, r3;
+    s32 r8;
+    s32 r3;
     s32 w4;
     s32 sp2c;
     u8 *buf;
     s32 sp24;
     s32 sp20;
-    u32 *g;
+    G *g;
     s32 sp18;
     s32 sp14;
+    s32 a;
+    s32 b;
     s32 v8;
-    u8 tmp[9];
-    u8 dst[0x80];
-    u8 src[0x80];
     u8 *ip;
+    u8 tmp[9];
+    u8 src[0x80];
+    u8 dst[0x80];
     w4 = o[0x370] << 2;
     *(s32 *)(o + 0x38c) = w4 * (o[0x371] << 3);
     if (p5 == 0) {
@@ -46,7 +52,7 @@ void func_0205691c(u8 *o, s32 p1, s32 p2, u8 *p3, u8 *p5)
         r6 = *(s16 *)(o + 0x12) & 7;
         if (r6 < 4) v8 = r6 * w4;
         else v8 = (r6 - 8) * w4;
-        g = (u32 *)(o + 0x274);
+        g = (G *)(o + 0x274);
         sp24 = *(s16 *)(o + 0x10) & 7;
         r5 = 0;
         goto cond;
@@ -54,6 +60,9 @@ body:
         if (func_0204a954(p3[r5]) == 0) goto plain;
         r4 = func_0204a9a0(p3 + r5);
         switch (func_0204a984(p3[r5])) {
+        default:
+            r5++;
+            break;
         case 12:
             sp24 -= r4;
             r5++;
@@ -66,23 +75,22 @@ body:
             if (r4 == 0) sp24 += 6;
             r5++;
             break;
-        default:
-            r5++;
-            break;
         }
         goto next;
 plain:
-        func_020846c8(p3[r5], src, sp20, g[r5 + 1] & 0xff);
+        func_020846c8(p3[r5], src, sp20, g->a[r5] & 0xff);
         r6 = 0;
         goto c1;
 b1:
         r4 = r6 << 3;
         if (r6 < 8) {
-            func_02009650(src + r6 * 4, dst + r4, 4);
-            func_02009650(src + r6 * 4 + 0x20, dst + r4 + 4, 4);
+            a = r6 << 2;
+            func_02009650(&src[a], &dst[r4], 4);
+            func_02009650(&src[a + 0x20], &dst[r4 + 4], 4);
         } else {
-            func_02009650(src + (r6 - 8) * 4 + 0x40, dst + r4, 4);
-            func_02009650(src + (r6 - 8) * 4 + 0x60, dst + r4 + 4, 4);
+            b = (r6 - 8) << 2;
+            func_02009650(&src[b + 0x40], &dst[r4], 4);
+            func_02009650(&src[b + 0x60], &dst[r4 + 4], 4);
         }
         r6++;
 c1:
@@ -103,11 +111,11 @@ b2:
             goto c3;
 b3:
             {
-                u32 lr = dst[r3 + r6 * 8];
+                u32 lr = dst[(u32)(r3 + r6 * 8)];
                 u32 q = ip[r3];
                 if ((u32)(r8 + r3) >= *(u32 *)(o + 0x38c)) goto n2;
-                if ((lr & 3) && !(q & 0xf)) q = (q & 0xf0) | (lr & 0xf);
-                if ((lr & 0x30) && !(q & 0xf0)) q = ((q & 0xf) | (lr & 0xf0)) & 0xff;
+                if ((lr & 3) && !(q & 0xf)) q = (u8)(q & 0xf0) | (lr & 0xf);
+                if ((lr & 0x30) && !(q & 0xf0)) q = (u8)((q & 0xf) | (lr & 0xf0));
                 ip[r3] = q;
                 r3++;
             }
@@ -116,15 +124,15 @@ c3:
         } else {
             func_02009594(tmp, 0, 9);
             ip = r7 + r8;
-            tmp[0] = ip[0] & 0xf;
+            tmp[0] = r7[r8] & 0xf;
             r3 = 0;
             goto c4;
 b4:
             {
-                u32 t1 = dst[r3 + r6 * 8];
-                tmp[r3] = tmp[r3] | ((t1 << 28) >> 24);
+                u32 t1 = dst[(u32)(r3 + r6 * 8)];
+                tmp[r3] = tmp[r3] | (u8)((t1 & 0xf) << 4);
                 r3++;
-                tmp[r3] = (t1 & 0xf0) >> 4;
+                tmp[r3] = (s32)(t1 & 0xf0) >> 4;
             }
 c4:
             if (r3 < 8) goto b4;
@@ -135,8 +143,8 @@ b5:
                 u32 lr = tmp[r3];
                 u32 q = ip[r3];
                 if ((u32)(r8 + r3) >= *(u32 *)(o + 0x38c)) goto n2;
-                if ((lr & 3) && !(q & 0xf)) q = (q & 0xf0) | (lr & 0xf);
-                if ((lr & 0x30) && !(q & 0xf0)) q = ((q & 0xf) | (lr & 0xf0)) & 0xff;
+                if ((lr & 3) && !(q & 0xf)) q = (u8)(q & 0xf0) | (lr & 0xf);
+                if ((lr & 0x30) && !(q & 0xf0)) q = (u8)((q & 0xf) | (lr & 0xf0));
                 ip[r3] = q;
                 r3++;
             }
@@ -152,7 +160,7 @@ done:
 next:
         r5++;
 cond:
-        if (r5 < *(u8 *)g) goto body;
+        if (r5 < g->n) goto body;
         r4 = 0;
         goto c6;
 b6:
@@ -162,12 +170,9 @@ b7:
         r6 = 0;
         goto c8;
 b8:
-        {
-            s32 idx = ((o[0x370] * r4 + r5) << 5) + (r6 << 2);
-            u32 val = *(u32 *)(r7 + r6 * w4 + (r5 << 2) + ((r4 * w4) << 3));
-            *(u32 *)(buf + idx) = val;
-            r6++;
-        }
+        *(u32 *)(buf + ((o[0x370] * r4 + r5) << 5) + (r6 << 2)) =
+            *(u32 *)(r7 + r6 * w4 + ((r5 << 2) + ((r4 * w4) << 3)));
+        r6++;
 c8:
         if (r6 < 8) goto b8;
         r5++;
@@ -215,8 +220,8 @@ c9:
         goto c11;
 b11:
         {
-            s32 w = o[0x370];
-            func_020835a4(sp14, *(u16 *)(o + r4 * 2 + 0x37c) << 5, p5 + ((r4 * w) << 5), w << 5);
+            s32 ww = o[0x370];
+            func_020835a4(sp14, *(u16 *)(o + r4 * 2 + 0x37c) << 5, p5 + ((r4 * ww) << 5), ww << 5);
             r4++;
         }
 c11:
@@ -229,8 +234,8 @@ c11:
     goto c12;
 b12:
     {
-        s32 w = o[0x370];
-        func_020835a4(sp14, *(u16 *)(o + r4 * 2 + 0x37c) << 5, buf + ((r4 * w) << 5), w << 5);
+        s32 ww = o[0x370];
+        func_020835a4(sp14, *(u16 *)(o + r4 * 2 + 0x37c) << 5, buf + ((r4 * ww) << 5), ww << 5);
         r4++;
     }
 c12:

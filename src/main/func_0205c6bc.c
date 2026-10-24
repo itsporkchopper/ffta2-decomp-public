@@ -51,8 +51,8 @@ bx:
         void *p = func_0205d774(x, y);
         if (p != 0 && p != o) goto nx;
     }
-    ((u8 (*)[2])buf)[n][0] = x - ax;
-    ((u8 (*)[2])buf)[n][1] = dy;
+    P[n][0] = x - ax;
+    P[n][1] = dy;
     n++;
 nx:
     x++;

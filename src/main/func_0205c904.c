@@ -24,9 +24,9 @@ void func_0205c904(void *p, void *o, u32 px, u32 py, u8 *outx, u8 *outy)
     cnt = func_020bb9e0(5, 0, tmp, 0xc);
     cx = (u8)func_020b5424(p, 0x2e);
     cy = (u8)func_020b5424(p, 0x2f);
-    j = 0;
     best = 0xffff;
     t = data_02119ca8;
+    j = 0;
     goto cj;
 bj:
     k = 0;

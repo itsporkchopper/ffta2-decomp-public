@@ -96,17 +96,13 @@ typedef struct {
     s16 c;
 } P;
 
-void func_02051794(S *s_, C *c_, s32 mode_, P pp)
+void func_02051794(S *s, C *c, s32 mode, P pp)
 {
-    P *q = &pp;
     s32 z;
     u32 mw;
     u32 pb;
     s32 i;
     s32 off;
-    C *c = c_;
-    S *s = s_;
-    s32 mode;
     s32 cc;
     s32 maxb;
     s32 maxa;
@@ -116,12 +112,11 @@ void func_02051794(S *s_, C *c_, s32 mode_, P pp)
     D d;
     s32 r4;
 
-    mode = mode_;
-    cc = q->c;
+    cc = pp.c;
     maxb = -1;
     mw = 0;
-    pb = q->b;
-    pa = q->a;
+    pb = pp.b;
+    pa = pp.a;
     i = 0;
     off = mw;
     z = i;

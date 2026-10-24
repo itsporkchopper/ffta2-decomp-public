@@ -56,24 +56,29 @@ u32 func_0207bbfc(O *a, G *g, L *l, s32 n, u32 p5, u32 p6, u32 p7, u32 p8)
     u8 *buf;
     u32 found;
     s32 i;
+    s32 j;
     Q *q;
     u32 r4;
-    P *s30, *s2c, *x, *y;
+    P *s30;
+    P *s2c;
+    P *x;
+    P *y;
     u32 off;
     u8 *lp;
-    Nd *nd, *nx;
+    Nd *nd;
+    Nd *nx;
 
     buf = func_020427d8(0x3d8);
-    i = found = 0;
+    j = found = 0;
     goto c1;
 b1:
-    if (l[i].b14 == 9) {
+    if (l[j].b14 == 9) {
         found = 1;
         goto x1;
     }
-    i++;
+    j++;
 c1:
-    if (i < n) goto b1;
+    if (j < n) goto b1;
 x1:
     func_02009594(buf, 0, 0x3d8);
     func_02009594(a, 0, 0x20);

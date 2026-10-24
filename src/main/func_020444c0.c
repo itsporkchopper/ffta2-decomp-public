@@ -1,4 +1,7 @@
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
+#pragma opt_strength_reduction off
 typedef struct {
     u32 h;
     u8 x;
@@ -19,26 +22,32 @@ extern s32 func_020428e0(void *p, void *buf);
 extern s32 func_020428b4(void *buf);
 extern void func_02009594(void *p, s32 v, s32 n);
 extern BOOL func_02044344(S *s, s16 x, s16 y);
-s32 func_020444c0(P *out, u32 h, s32 range, s32 lim, s16 x, s16 y, u32 fa, u32 fb) {
-    u8 ww, hh;
+s32 func_020444c0(P *out, s32 h, s32 range, s32 lim, s16 x, s16 y, u32 fa, u32 fb) {
     u8 buf[12];
+    s32 x2;
     S s;
+    u8 ww;
+    s32 y2;
+    s32 v;
     s32 cnt = 0;
-    s32 r, k, x2, y2, v;
+    s32 r;
+    u8 hh;
+    s32 k;
     func_02090140(&ww, &hh);
     if (func_02090384(buf, x, y) == 0) return cnt;
     if (h != 0) v = func_020428e0(func_020b5424(h, 0x45), buf);
     else v = func_020428b4(buf);
     func_02009594(&s, 0, 0x10);
     s.h = h;
-    s.x = x;
-    s.y = y;
-    s.s6 = v;
-    s.r = range;
-    s.f1 = (u8)fa;
-    s.f0 = (u8)fb;
     s.w = ww;
+    s.x = x;
+    s.f1 = (u8)fa;
+    s.y = y;
+    s.h = h;
     s.hh = hh;
+    s.s6 = v;
+    s.f0 = (u8)fb;
+    s.r = range;
     s.lim = lim;
     if (func_02044344(&s, x, y)) {
         if (out != 0) {

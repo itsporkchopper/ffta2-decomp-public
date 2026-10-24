@@ -1,4 +1,9 @@
 #include "types.h"
+#pragma opt_common_subs off
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
+#pragma opt_propagation off
+#pragma opt_strength_reduction off
 
 extern void func_01ff9218(void *, const char *, ...);
 extern void func_02009594(void *p, s32 v, s32 n);
@@ -83,9 +88,6 @@ typedef struct { u8 b0, b1; Fl fl; u32 p4, p8; W w; } En;
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } M;
 typedef struct { u8 pad[0x1c]; s16 h30; u8 pb[2]; } Hh;
 
-#pragma opt_lifetimes off
-#pragma opt_common_subs off
-#pragma opt_propagation off
 #define GM() (func_020672ec() + 0xc000)
 #define F(T, off) (*(T *)(func_020672ec() + (off)))
 #define WAIT(x) ((*(M **)(func_020672ec() + 0xc90c))->cb(x))
@@ -104,31 +106,30 @@ static inline s32 ge(u32 a, u32 b)
 
 s32 func_0206776c(u8 *self)
 {
-    En en[6];
-    u32 A0;
-    u32 r4;
-    u32 st;
-    u8 r5;
-    s32 r11;
     u32 B;
-    s32 r9;
+    u32 r4;
+    u32 A0;
+    u32 r5;
+    u32 st;
+    s32 r6;
+    s32 r7;
     u32 C;
     u32 fl20;
+    T t74;
     u32 A;
-    s32 r6;
+    s32 r8;
     u8 b2d;
-    s32 r10;
+    s32 r9;
+    En en[6];
     u32 v1c;
     s16 pos[2];
     u32 v18;
-    T t74;
     u8 b2c;
     W w[2];
     T t40;
     u8 *p14;
-    En *eb;
-    s32 r7;
-    s32 r8;
+    s32 r10;
+    s32 r11;
     func_02009594(en, 0, 0xa8);
     func_01ff9218(self, data_0211c4cc, &A, &B, &C);
     A0 = A;
@@ -137,9 +138,9 @@ s32 func_0206776c(u8 *self)
     t74.lo = 0;
 top:
     r6 = 0;
-    func_02009594(&w[0], 0, 0x10);
-    r7 = 0;
-    r5 = 0;
+    r7 = r6;
+    func_02009594(&w[0], r6, 0x10);
+    r5 = r6;
     t74.h0c = func_020b4e18(A, 0x1f);
     t74.h0e = func_020b4e18(A, 0x1d);
     if (C == 0) {
@@ -161,8 +162,8 @@ top:
     switch (*(u32 *)(self + 0x208) & 0xff) {
     case 1: case 2: case 3: case 4:
         func_02009594(&w[0], 0, 0x10);
-        w[0].f0 = 0x31f;
         w[0].f4 = 0;
+        w[0].f0 = 0x31f;
         r5 = *(u32 *)(self + 0x208) & 0xff;
         break;
     case 5:
@@ -289,10 +290,9 @@ e78:
     }
     func_0206d6bc();
     if (func_020c37a8(A) != 0) func_02067668(F(u32, 0xc90c));
-    eb = en;
     for (;;) {
         fl20 = 0;
-        r6 = (u32)&eb[r7];
+        r6 = (u32)&en[r7];
         func_02009594((void *)r6, 0, 0x1c);
         if (func_020c37a8(A) != 0) {
             u32 ty = ((u8 (*)[16])((u8 *)w + 8))[r7][0];
@@ -305,23 +305,23 @@ e78:
         if (r5 == 0) {
             ((En *)r6)->fl.a0 = 1;
         } else if (r5 == 4) {
-            En *e4 = &eb[r7];
+            En *e4 = &en[r7];
             r7++;
-            r8 = (u32)&eb[r7];
             e4->fl.a0 = 0;
-            eb[r7] = *e4;
+            r8 = (u32)&en[r7];
             r6 = r8;
-            ((En *)r6)->fl.a0 = 0;
+            en[r7] = *e4;
             en[0].fl.a2 = 1;
+            ((En *)r6)->fl.a0 = 0;
         }
         if (r7 == 0 && st != 0 && ((u8 (*)[16])((u8 *)w + 8))[r7][0] == 9) {
             r7++;
-            r8 = (u32)&eb[r7];
+            r8 = (u32)&en[r7];
             func_02009594((void *)r8, 0, 0x1c);
             p14 = (u8 *)&w[r7];
             func_02009594(p14, 0, 0x10);
-            r6 = (r7 - 1) * 0x1c;
             t40 = t74;
+            r6 = (r7 - 1) * 0x1c;
             t40.lo = 6;
             r4 = func_020b4e18(A, 0x1f);
             r9 = r4 - func_020b8664(A, (u16)*(u32 *)((u8 *)en + 0xc + r6));
@@ -330,9 +330,9 @@ e78:
             r4 = func_020b4e18(A, 0x1d);
             r9 = r4 - func_020b8664(A, (u16)*(u32 *)((u8 *)en + 0xc + r6));
             if (r9 < 0) r9 = 0;
-            t40.h0e = r9;
-            r4 = r7 * 0x1c;
             r11 = (u32)&w[r7];
+            r4 = r7 * 0x1c;
+            t40.h0e = r9;
             goto l18c;
 l18c:
             r6 = 0;
@@ -341,11 +341,11 @@ l18c:
                 r7--;
                 goto f230;
             }
-            func_02009594((u8 *)eb + r4, r6, 0x1c);
+            func_02009594((u8 *)en + r4, r6, 0x1c);
             r9 = A;
             {
                 u32 ok;
-                ok = func_020751f8((u8 *)eb + r4, func_020672ec(), r9, r5, (void *)r11, &t74, r6, r9);
+                ok = func_020751f8((u8 *)en + r4, func_020672ec(), r9, r5, (void *)r11, &t74, r6, r9);
                 if (r5 == 0) ((En *)r8)->fl.a0 = 1;
                 if (ok == 0) r6 = 1;
             }
@@ -432,19 +432,19 @@ wend:
                 r11 = 0;
                 goto cp1c;
 cp1b:
-                r10 = (u32)&eb[r11];
-                r8 = (u32)&eb[r7 + r11];
+                r10 = (u32)&en[r11];
+                r8 = (u32)&en[r7 + r11];
                 r11++;
                 *(En *)r8 = *(En *)r10;
                 ((En *)r8)->fl.a2 = 1;
                 ((En *)r10)->fl.a2 = 1;
 cp1c:
                 if (r11 < r7) goto cp1b;
-                r7 = r7 << 1;
                 r11 = 1;
+                r7 = r7 << 1;
                 goto cp2c;
 cp2b:
-                eb[r11].fl.a10 = 1;
+                en[r11].fl.a10 = 1;
                 r11++;
 cp2c:
                 if (r11 < r7) goto cp2b;
@@ -506,7 +506,8 @@ fe:
     func_020e70fc();
     func_020e70ac();
     func_020660f4(func_020672ec() + 0x1b8 + 0x9c00, 0, 0);
-    r4 = r5 = 1;
+    r5 = 1;
+    r4 = r5;
     for (;;) {
         u8 *g = func_020672ec();
         s32 ret;

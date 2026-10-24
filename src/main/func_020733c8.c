@@ -232,7 +232,9 @@ L3c50:
                 func_02072a50(arr138, cnt44, 0);
                 ((Hd *)(g + 0xc000))->p->f(1);
                 func_020727a0(p11, wp->f0, irq);
-                if (irq != 0 && p8 != 0) {
+                if (irq == 0 || p8 == 0) {
+                    func_020479fc(0, 0);
+                } else {
                     func_020a06a0(&s5c, &s5a, &s58);
                     ent = func_0205d784(g + 0x1b8 + 0x9c00, (u8)s5c, (u8)s58);
                     if (ent == 0) {
@@ -244,8 +246,6 @@ L3c50:
                         func_020478e4(func_0205d820(ent), 1, 0, &s70);
                         func_0206d8f4(flag34);
                     }
-                } else {
-                    func_020479fc(0, 0);
                 }
                 r10 = 0;
                 break;

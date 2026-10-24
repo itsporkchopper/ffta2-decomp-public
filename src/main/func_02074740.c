@@ -37,54 +37,55 @@ u32 func_02074740(u32 a, u8 *b, u32 c, P *d, u32 *e, u32 s, u32 t)
     s16 v2c;
     s16 v38[2];
 
-    for (;;) {
-        if (func_02072480((u32)b, c, func_0205ea6c(c, 0), (u16)*e, (u8)(d->x / 32), (u8)(d->y / 32), 0, 0, 0) == 0) return 0;
-        if (func_020c37a8(t) != 0) {
-            q = ((W *)(b + 0xc000))->q;
-            func_020a06a0(&v36, &v34, &v32);
-            if (!(q->b18 == v36 && q->b19 == v32)) {
-                func_020a06e4(q->b18, q->b19);
-                func_020a2ae8(6);
-            }
-            x4 = q->b18;
-            x5 = q->b19;
-            func_02049518(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
-        } else {
-            func_020e0ac0(0, 3, 0x23de, 0);
+top:
+    if (func_02072480((u32)b, c, func_0205ea6c(c, 0), (u16)*e, (u8)(d->x / 32), (u8)(d->y / 32), 0, 0, 0) == 0) return 0;
+    if (func_020c37a8(t) != 0) {
+        q = ((W *)(b + 0xc000))->q;
+        func_020a06a0(&v36, &v34, &v32);
+        if (!(q->b18 == v36 && q->b19 == v32)) {
+            func_020a06e4(q->b18, q->b19);
+            func_020a2ae8(6);
         }
-        w = b + 0xc000;
-        if (func_020c37a8(t) != 0) {
-            k = 1;
-        } else {
-            func_0201ead8();
-            k = func_02061600();
-        }
-        if (k & 2) {
-            func_020a2ae8(4);
-            func_020e0bc8(0);
-            func_02090640();
-            func_02090550(0);
-            return 0;
-        }
-        if (k & 1) {
-            if (func_020c37a8(t) == 0) {
-                func_020a06a0(&v30, &v2e, &v2c);
-                x4 = v30;
-                x5 = v2c;
-            }
-            ok = func_02071d24((u32)b, c, func_0205ea6c(c, 0), (u16)*e, (u8)(d->x / 32), (u8)(d->y / 32), x4, x5, 0, 0, 0, v38);
-            if (func_020c37a8(t) != 0) ok = 1;
-            if (ok == 0) {
-                func_020a2ae8(10);
-                goto l10;
-            }
-            func_020a2ae8(1);
-            func_020e0bc8(0);
-            if (func_02074614(a, (u32)b, c, (u32)d, e, s, x4, x5, 1, 0, *(u32 *)v38, 0, t) != 0) return 1;
-            ((W *)(b + 0xc000))->t->f(1);
-            continue;
-        }
-l10:
-        ((W *)w)->t->f(1);
+        x4 = q->b18;
+        x5 = q->b19;
+        func_02049518(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
+    } else {
+        func_020e0ac0(0, 3, 0x23de, 0);
     }
+    w = b + 0xc000;
+mid:
+    if (func_020c37a8(t) != 0) {
+        k = 1;
+    } else {
+        func_0201ead8();
+        k = func_02061600();
+    }
+    if (k & 2) {
+        func_020a2ae8(4);
+        func_020e0bc8(0);
+        func_02090640();
+        func_02090550(0);
+        return 0;
+    }
+    if (k & 1) {
+        if (func_020c37a8(t) == 0) {
+            func_020a06a0(&v30, &v2e, &v2c);
+            x4 = v30;
+            x5 = v2c;
+        }
+        ok = func_02071d24((u32)b, c, func_0205ea6c(c, 0), (u16)*e, (u8)(d->x / 32), (u8)(d->y / 32), x4, x5, 0, 0, 0, v38);
+        if (func_020c37a8(t) != 0) ok = 1;
+        if (ok == 0) {
+            func_020a2ae8(10);
+            goto l10;
+        }
+        func_020a2ae8(1);
+        func_020e0bc8(0);
+        if (func_02074614(a, (u32)b, c, (u32)d, e, s, x4, x5, 1, 0, *(u32 *)v38, 0, t) != 0) return 1;
+        ((W *)(b + 0xc000))->t->f(1);
+        goto top;
+    }
+l10:
+    ((W *)w)->t->f(1);
+    goto mid;
 }

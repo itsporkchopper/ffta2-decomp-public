@@ -40,8 +40,8 @@ void func_02065780(u8 *a, O *o)
     tx = x / 32;
     func_02090384((u8 *)&sb1, (u8)tx, (u8)tz);
     r6 = func_0209235c(x, z);
-    if (sb1.f4 & 4) return;
     y = o->f32;
+    if (sb1.f4 & 4) return;
     fl = o->fda;
     if (!(fl & 0x4000)) {
         if (!(o->f2c & 1)) return;
@@ -71,7 +71,11 @@ void func_02065780(u8 *a, O *o)
         }
         {
             u32 idx = o->f74->p->f60;
-            while (idx >= m) idx = (u16)(idx - m);
+        lp:
+            if (idx >= m) {
+                idx = (u16)(idx - m);
+                goto lp;
+            }
             r7 = 1;
             if (func_0205eb20(o)) r7 |= 0x40000;
             if (o->f74->p->f142 == 2 || o->f74->p->f142 == 3) r7 |= 2;
@@ -111,17 +115,17 @@ void func_02065780(u8 *a, O *o)
             if (o->f74 && o->f74->p->f38) {
                 P *p = o->f74->p;
                 u32 f2;
-                s32 s5, s6;
+                s16 s5, s6;
                 f2 = p->f144;
                 if (p->f142 > 1) f2 ^= 2;
                 f2 ^= o->f2c & 0xe00006;
                 s5 = p->f38->f0a;
                 s6 = p->f38->f0c;
                 if (func_02040740(*(u16 *)((u8 *)p + 0x148))) f2 &= ~6;
-                if (f2 & 2) s5 = (s16)(s5 * -1);
-                if (f2 & 4) s6 = (s16)(s6 * -1);
-                if (f2 & 0x200000) s5 = (s16)(s5 * -1);
-                if (f2 & 0x400000) s6 = (s16)(s6 * -1);
+                if (f2 & 2) s5 *= -1;
+                if (f2 & 4) s6 *= -1;
+                if (f2 & 0x200000) s5 *= -1;
+                if (f2 & 0x400000) s6 *= -1;
                 if (f2 & 0x800000) s5 = s6;
                 s34 = s5;
             }

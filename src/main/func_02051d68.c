@@ -2,6 +2,7 @@
 #pragma opt_lifetimes off
 
 typedef u32 (*Fn)(void);
+typedef struct { s32 a; u8 pad[0x10]; } E;
 typedef struct {
     u8 pad0[0x19c];
     u8 *f19c;
@@ -52,21 +53,29 @@ extern s32 _s32_div_f(s32, s32);
 void func_02051d68(S *s0)
 {
     /* decls */
-    u8 pr[2];
+    s16 b1;
+    s32 t4;
     s32 c;
-    u8 *h;
-    s32 v4;
-    s32 r7;
-    s32 r8;
-    u32 r9;
-    u32 r5;
-    u32 r11;
-    s16 r1;
-    s32 r4;
     s32 v8;
-    u32 r6;
-    s32 r0;
+    u32 r11;
+    s32 r4;
     S *s = s0;
+    u32 r5;
+    u8 b7;
+    s32 d;
+    s32 t2;
+    u32 r6;
+    u16 t;
+    s32 r7;
+    s32 r0;
+    u8 pr[2];
+    s32 v4;
+    u8 *h;
+    s32 r8;
+    u8 d3;
+    u32 r9;
+    s32 t3;
+    s32 m;
 
     /* enddecls */
     s->f1a4 = 3;
@@ -94,15 +103,11 @@ top:
                     s->b906 = 0;
                 }
                 if (r9 & 4) {
-                    if (r4 != -1) goto z;
-                    if (c != -1) goto z;
-                    if (func_020ca90c(s->f19c, pr[1], pr[0]) == 0) {
+                    if (r4 != -1 || c != -1 || func_020ca90c(s->f19c, pr[1], pr[0]) != 0) {
+                        s->b906 = 0;
+                    } else {
                         s->b906 = 1;
-                        goto zz;
                     }
-                z:
-                    s->b906 = 0;
-                zz:;
                 }
                 if (s->b68f != s->h900) {
                     if (s->b68f > s->h900) s->f1a4 = 0xa;
@@ -165,25 +170,24 @@ top:
                 r8 = s->b68c;
                 v8 = s->b699 - 0x18;
                 v4 = (r7 * v8) / r8;
-                r1 = s->b68e - s->b68f;
-                if (r1 >= r8 - r7) {
-                    r0 = v8 - v4;
+                d = s->b68e - s->b68f;
+                if (d < r8 - r7) {
+                    t = (d * v8) / r8;
                 } else {
-                    r0 = (r1 * v8) / r8;
+                    t = v8 - v4;
                 }
-                {
-                    u16 t = r0;
-                    s32 half = v4 / 2;
-                    s32 d = pr[0] - *(s32 *)(h + 4 + c * 0x14);
-                    if (d > t + half + half) {
-                        r11 = 0x400;
-                        r4 = 2;
-                    } else if (d < t + half - half) {
-                        r11 = 0x400;
-                        r4 = 1;
-                    }
+                r7 = (s32)(h + 4);
+                r7 = *(s32 *)(r7 + c * 20);
+                m = t + v4 / 2;
+                if (pr[0] - r7 > m + v4 / 2) {
+                    r11 = 0x400;
+                    r4 = 2;
+                } else if (pr[0] - r7 < m - v4 / 2) {
+                    r11 = 0x400;
+                    r4 = 1;
                 }
             }
+
             if (r9 & 8) {
                 if (r4 == 1) r6 = (u16)(r6 | 0x40);
                 else if (r4 == 2) r6 = (u16)(r6 | 0x80);
@@ -197,9 +201,8 @@ top:
         r11 = 0;
     }
     if ((r11 & 0x400) && s->b698 != 0) {
-        u8 b7 = s->b68f;
-        s32 b1 = s->b68e;
-        u8 d3;
+        b7 = s->b68f;
+        b1 = s->b68e;
         r0 = 0;
         d3 = b1 - b7;
         if (r6 & 0x40) {
@@ -208,24 +211,23 @@ top:
                 else s->b68e = b7;
                 r0 = 2;
             } else if (b1 != 0) {
-                s->b68e = 0;
-                s->b68f = 0;
+                s->b68e = r0;
+                s->b68f = r0;
                 r0 = 1;
             } else if (r5 & 0x40) {
                 r0 = 2;
                 s->b68e = s->b68c - 1;
+                b1 = b1 + (s->b68d - 1);
                 s->b68f = s->b68d - 1;
-                r1 = b1 + (s->b68d - 1);
             }
             if (r0 != 0) s->f1a4 = 0xa;
         } else if (r6 & 0x80) {
-            s32 t4 = s->b68d;
-            s32 t2 = s->b68c;
-            s32 t3 = d3 + t4;
+            t4 = s->b68d;
+            t2 = s->b68c;
+            t3 = d3 + t4;
             if (t3 < t2) {
-                if (t3 <= t2 - t4) r0 = b1 + t4;
-                else r0 = b7 + (t2 - t4);
-                s->b68e = r0;
+                if (t3 <= t2 - t4) s->b68e = b1 + t4;
+                else s->b68e = b7 + (t2 - t4);
                 r0 = 2;
             } else if (b1 != t2 - 1) {
                 s->b68e = t2 - 1;
@@ -233,7 +235,7 @@ top:
                 r0 = 1;
             } else if (r5 & 0x80) {
                 s->b68e = r0;
-                r1 = b1 - (s->b68d - 1);
+                b1 = b1 - (s->b68d - 1);
                 s->b68f = r0;
                 r0 = 2;
             }
@@ -241,7 +243,7 @@ top:
         }
         if (r0 == 0) return;
         if ((u32)r0 > 1) {
-            func_02051d2c(s, (s16)((r1 - s->b68e) << 4));
+            func_02051d2c(s, (s16)((b1 - s->b68e) << 4));
             func_02051684(s);
         }
         s->h900 = s->b68f;

@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 
 typedef struct {
     u8 pad0[0x1dc];
@@ -26,23 +28,22 @@ extern s32 func_02039838(void *, s32);
 extern void func_0203965c(void *);
 extern void func_02030454(void *);
 
-#pragma opt_lifetimes off
 s32 func_02038fbc(s32 dt)
 {
-    u32 z = 0;
-    H **pp = &data_02128f30;
+    void *z;
     s32 i;
     G *g;
-    s32 r = 0;
-    s32 one2 = 1;
-    s32 one = 1;
+    s32 one;
+    s32 r;
+    s32 one2;
+    r = 0;
     if (data_021289dc->flag2) {
         data_021289dc->f1de -= dt >> 12;
         if (data_021289dc->f1de == 0) {
-            i = 0;
+            i = r;
             goto c1;
 b1:
-            if ((*pp)->a[i]) func_02039fb0((*pp)->a[i], (s16)data_021289dc->f1f8);
+            if (data_02128f30->a[i]) func_02039fb0(data_02128f30->a[i], (s16)data_021289dc->f1f8);
             i++;
 c1:
             if (i < 16) goto b1;
@@ -59,7 +60,7 @@ c1:
             i = 0;
             goto c2;
 b2:
-            if ((*pp)->a[i]) func_02039ef8((*pp)->a[i], (s16)data_021289dc->f1f8);
+            if (data_02128f30->a[i]) func_02039ef8(data_02128f30->a[i], (s16)data_021289dc->f1f8);
             i++;
 c2:
             if (i < 16) goto b2;
@@ -71,24 +72,26 @@ c2:
         }
     }
     func_0202fdec(dt);
-    (*pp)->f44 = ((*pp)->f44 + dt) & 0x7fffffff;
     i = 0;
+    one2 = one = 1;
+    z = (void *)i;
+    data_02128f30->f44 = (data_02128f30->f44 + dt) & 0x7fffffff;
     goto c3;
 b3:
-    if ((*pp)->a[i] != 0) {
-        if (func_02039838((*pp)->a[i], dt) != 0) {
+    if (data_02128f30->a[i] != 0) {
+        if (func_02039838(data_02128f30->a[i], dt) != 0) {
             r = one;
         } else {
-            func_0203965c((*pp)->a[i]);
-            func_02030454((*pp)->a[i]);
+            func_0203965c(data_02128f30->a[i]);
+            func_02030454(data_02128f30->a[i]);
             r = one2;
-            (*pp)->a[i] = (void *)z;
+            data_02128f30->a[i] = z;
         }
     }
     i++;
 c3:
     if (i < 16) goto b3;
-    (*pp)->f40 = (*pp)->f44 >> 12;
+    data_02128f30->f40 = data_02128f30->f44 >> 12;
     if (data_02128b80->f4 != 0) r = 1;
     return r != 0;
 }
