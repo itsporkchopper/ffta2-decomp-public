@@ -1,4 +1,7 @@
 #include "types.h"
+#pragma opt_propagation off
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
 
 typedef struct { u8 pad[0x144]; u32 f144; } I;
 typedef struct N { struct N *next; u8 pad[0x8]; u32 fc; I *p10; } N;
@@ -26,12 +29,13 @@ extern BOOL func_02040040(I *);
 BOOL func_020582e0(W *w, u32 msg, u32 a2, u32 a3, u32 a4, u32 a5)
 {
     N *buf[5];
-    s32 i;
+    N *t;
     BOOL ok;
     u32 r6;
     N *n;
-    N *p;
     const u16 *tab = data_02119c70;
+    N *p;
+    s32 i;
     if (msg != 0x91) return 1;
     ok = 1;
     i = 0;
@@ -41,20 +45,20 @@ body:
     buf[i] = func_02041624(w->f5b4[i], r6 | (tab[i] << 16));
     if (buf[i] == 0) {
         ok = 0;
-        buf[i] = func_02057fb0(w, 0);
-        if (buf[i] == 0) {
+        t = buf[i] = func_02057fb0(w, 0);
+        if (t == 0) {
             p = w->f5a0;
             goto c2;
         b2:
             if (w->f5a8 != p) {
-                buf[i] = func_02057fb0(w, p);
-                if (buf[i] != 0) goto d2;
+                t = buf[i] = func_02057fb0(w, p);
+                if (t != 0) goto d2;
             }
             p = p->next;
         c2:
             if (p != 0) goto b2;
         d2:
-            if (buf[i] == 0) goto next;
+            if (t == 0) goto next;
         }
         n = buf[i];
         n->p10 = func_0203dc74(w->f5a4, tab[i], r6, a3 == 0, a4);

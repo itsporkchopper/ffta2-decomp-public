@@ -1396,3 +1396,28 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   += p->e;` instead of a separate off local fixed a q/off swap. A dead
   duplicate store (`t.h = 1;` twice) or `((volatile T4 *)&t)->b[k]` on two
   byte stores fixed store-order swaps.
+- Batch 425 (14/15): read registered siblings' extern signatures first
+  (func_020fa2ac takes (a, 0); func_020850f8 takes 3 args, pass 0 for the
+  third; func_020e88e8 takes the s8 byte just tested); this alone matched
+  six. `x /= 2` on the param instead of new locals, `(a + 1)[j]` inline
+  instead of `b = a + 1`, an unused extra param used as the loop counter,
+  and a u16 param (moves a stack reload after a store) each fixed a
+  register or scheduling diff. `match.py score` no longer counts pool
+  words that check accepted through relocations (before, a 2-unit diff
+  could score 11).
+- Batch 428 (1/2): when the ROM computes a call arg into a callee-saved
+  reg, copies it to r0 and reuses that reg for a global loaded before the
+  call: `x = ...; r = x; a = i*4; x = (u32)data; ((G *)x)->f[((G
+  *)x)->n] = f(r, ...)` under opt_lifetimes off (placing `a = i*4` took
+  it from 93 to 0). `*(u16 *)((u8 *)map + ((i + K) << 1)) = v` stops mwcc
+  turning `map[i + K]` into `add base; strh [r,#imm]`. Block-local u16 sum
+  variables kept separate from reused function-level ones fixed a
+  whole-function register rotation.
+- Batch 427 (3/6): store/pool-order swap after a call: read the global
+  field into a local first, store the call result, then store the local,
+  with opt_propagation off. Eq-first cmov into a bitfield: `{ u8 fl; fl =
+  c == K ? 0 : (fl = 0, 1); t->a = fl; }` with file-level
+  opt_propagation off. Two adjacent stack stores with swapped registers
+  matched only with the store order changed and opt_propagation off
+  together. Scores before and after the 2026-10-24 04:36 match.py change
+  are not comparable.

@@ -123,3 +123,15 @@ src/ov006/func_ov006_021344fc.c:
 src/ov006/func_ov006_021330c4.c:
     complete
     .text       start:0x021330c4 end:0x021332b4
+
+src/ov006/func_ov006_021346dc.c:
+    complete
+    .text       start:0x021346dc end:0x02134cd0
+
+src/ov006/func_ov006_02135c48.c:
+    complete
+    .text       start:0x02135c48 end:0x02135ce8
+
+src/ov006/func_ov006_02133be8.c:
+    complete
+    .text       start:0x02133be8 end:0x02133e00

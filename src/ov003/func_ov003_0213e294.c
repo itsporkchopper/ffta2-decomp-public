@@ -1,5 +1,4 @@
 #include "types.h"
-#define j k
 #pragma opt_lifetimes off
 
 typedef struct Ed { s16 a, b, c, d; } Ed;
@@ -74,16 +73,16 @@ void func_ov003_0213e294(Self *self)
     flag = 0;
     fn = (float)n;
     lim = n * 0x1e0;
-    j = 1;
+    k = 1;
     goto cond;
 body:
     {
         float u, x, y, d;
         g = data_ov003_0213f0a0;
         if (g->s100 == 9) {
-            u = fn - (float)j / 480.0f;
+            u = fn - (float)k / 480.0f;
         } else {
-            u = (float)j / 480.0f;
+            u = (float)k / 480.0f;
         }
         x = 4096.0f * func_ov003_02139b78(u, n + 1, g->tabA);
         y = 4096.0f * func_ov003_02139b78(u, n + 1, data_ov003_0213f0a0->tabB);
@@ -98,7 +97,7 @@ body:
             data_ov003_0213f0a0->q->y = (s32)y;
             data_ov003_0213f0a0->p->y = data_ov003_0213f0a0->q->y;
             g = data_ov003_0213f0a0;
-            g->s8888 = (g->s8884 * j) / lim;
+            g->s8888 = (g->s8884 * k) / lim;
             func_ov003_0213dd74();
             func_ov003_02134d80();
             self->fn(1);
@@ -111,9 +110,9 @@ body:
             cnt++;
         }
     }
-    j++;
+    k++;
 cond:
-    if (j < lim) goto body;
+    if (k < lim) goto body;
     self->fn(0x78);
     func_020cac64(1);
     func_ov003_0213b58c(self);

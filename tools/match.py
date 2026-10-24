@@ -389,6 +389,9 @@ def score(func: str, src: Path | None, mwcc: str) -> int:
         m = re.match(r"^[! ]\s*[0-9a-f]+ (.*?)\s*\| ?(.*)$", line)
         if m:
             a, b = m.group(1).strip(), m.group(2).strip()
+            if line.startswith(" ") and a and not b:
+                # Pool words check accepted via relocation: ours disassembles blank.
+                b = a
             if a:
                 left.append(_norm_insn(a))
             if b:

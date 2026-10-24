@@ -9,7 +9,7 @@ typedef struct {
     void *p20;
 } G;
 
-extern s16 data_ov011_02143ca8;
+extern G data_ov011_02143ca8;
 extern u8 data_ov011_02143c84[];
 extern u8 data_ov011_02143c90[];
 extern void *data_0212f28c;
@@ -71,12 +71,12 @@ extern s32 func_0208f0d4(void);
 extern s32 func_ov011_02143b30(void);
 
 s32 func_ov011_02143350(void) {
-    G *g = (G *)&data_ov011_02143ca8;
+    G *g = &data_ov011_02143ca8;
     s32 a, b, c;
-    switch (data_ov011_02143ca8) {
+    switch (data_ov011_02143ca8.h0) {
     case 1:
         func_02088ebc(0);
-        data_ov011_02143ca8 = 4;
+        data_ov011_02143ca8.h0 = 4;
         break;
     case 4:
         if (func_0208f048() == 0) break;
@@ -89,7 +89,7 @@ s32 func_ov011_02143350(void) {
             func_0208fa14(1);
             func_0208f0f0(v);
         }
-        data_ov011_02143ca8 = 5;
+        data_ov011_02143ca8.h0 = 5;
         break;
     case 5:
         if (func_0208f200() == 0) break;
@@ -99,7 +99,7 @@ s32 func_ov011_02143350(void) {
             func_0208fb68(1, 0);
         }
         func_020a07cc();
-        data_ov011_02143ca8 = 9;
+        data_ov011_02143ca8.h0 = 9;
         break;
     case 9:
         g->w1c = func_021143f0(0, 0x18000);
@@ -114,7 +114,7 @@ s32 func_ov011_02143350(void) {
         data_0212f28c = func_020a4850(data_ov011_02143c84, 2);
         data_0212f280 = func_020a4850(data_ov011_02143c90, 2);
         func_ov011_02143ae0(6);
-        data_ov011_02143ca8 = 10;
+        data_ov011_02143ca8.h0 = 10;
         break;
     case 10:
         a = 0xd;
@@ -124,49 +124,49 @@ s32 func_ov011_02143350(void) {
         if (func_02112374() == 0 || c == 0) break;
         func_020dfe44(0);
         if (func_0208ac10() == 1) a = 0xb;
-        data_ov011_02143ca8 = a;
+        data_ov011_02143ca8.h0 = a;
         break;
     case 11:
         func_020cb968(0, 7);
-        data_ov011_02143ca8 = 0xc;
+        data_ov011_02143ca8.h0 = 0xc;
         break;
     case 12:
         if (func_020cba64() == 0) break;
         func_ov011_02142f60();
         func_020cba08();
-        data_ov011_02143ca8 = 0xd;
+        data_ov011_02143ca8.h0 = 0xd;
         break;
     case 13:
         if (func_ov011_02143b14() == 0) break;
         func_ov011_02142ffc(9);
         func_ov011_02143230();
-        data_ov011_02143ca8 = 0xe;
+        data_ov011_02143ca8.h0 = 0xe;
         break;
     case 14:
         if (func_ov011_02143b74() == 0) break;
         if (func_ov011_02143230() != 0) {
-            data_ov011_02143ca8 = 0xe;
+            data_ov011_02143ca8.h0 = 0xe;
         } else if (func_0208abf0() == 0) {
-            data_ov011_02143ca8 = 0x11;
+            data_ov011_02143ca8.h0 = 0x11;
         } else {
             void *t = func_02098ea4(0x27);
             g->p20 = t;
-            data_ov011_02143ca8 = 2;
-            if (t == 0) data_ov011_02143ca8 = 0x11;
+            data_ov011_02143ca8.h0 = 2;
+            if (t == 0) data_ov011_02143ca8.h0 = 0x11;
         }
         break;
     case 2:
         if (func_02042268(g->p20) == 0) break;
         func_02042460(g->p20, 0);
-        data_ov011_02143ca8 = 0x11;
+        data_ov011_02143ca8.h0 = 0x11;
         break;
     case 17:
         func_ov011_02143318();
-        data_ov011_02143ca8 = 0x12;
+        data_ov011_02143ca8.h0 = 0x12;
         break;
     case 18:
         if (func_0208abb8() == 0) break;
-        data_ov011_02143ca8 = 0xf;
+        data_ov011_02143ca8.h0 = 0xf;
         break;
     case 15:
         func_ov011_021432ac();
@@ -181,19 +181,19 @@ s32 func_ov011_02143350(void) {
         func_020a0798(0);
         func_020a0670(1);
         func_020a07e0(0);
-        data_ov011_02143ca8 = 6;
+        data_ov011_02143ca8.h0 = 6;
         break;
     case 6:
         func_0208f234();
-        data_ov011_02143ca8 = 7;
+        data_ov011_02143ca8.h0 = 7;
         break;
     case 7:
         if (func_0208f268() == 0) break;
         if (g->p20 != 0) {
             func_02042534(g->p20, 0x10, 0);
-            data_ov011_02143ca8 = 3;
+            data_ov011_02143ca8.h0 = 3;
         } else {
-            data_ov011_02143ca8 = 8;
+            data_ov011_02143ca8.h0 = 8;
         }
         break;
     case 3:
@@ -201,7 +201,7 @@ s32 func_ov011_02143350(void) {
             func_020423a0(g->p20);
             g->p20 = 0;
         }
-        if (g->p20 == 0) data_ov011_02143ca8 = 8;
+        if (g->p20 == 0) data_ov011_02143ca8.h0 = 8;
         break;
     case 8:
         if (func_02020014() == 0) break;
@@ -210,17 +210,17 @@ s32 func_ov011_02143350(void) {
         func_020a065c();
         func_0208f074();
         func_020a2a64(8);
-        data_ov011_02143ca8 = 0x10;
+        data_ov011_02143ca8.h0 = 0x10;
         break;
     case 16:
         if (func_020a2a14(g->b4) == 0) break;
         func_ov011_02142e90();
-        data_ov011_02143ca8 = 0x13;
+        data_ov011_02143ca8.h0 = 0x13;
         break;
     case 19:
         if (func_0208f0d4() == 0) break;
         if (func_ov011_02143b30() == 0) break;
-        data_ov011_02143ca8 = 0x14;
+        data_ov011_02143ca8.h0 = 0x14;
         return 4;
     case 20:
         break;

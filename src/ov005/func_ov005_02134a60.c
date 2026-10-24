@@ -14,7 +14,7 @@ typedef struct G {
 extern G *data_ov005_02138dc0;
 extern u8 *func_020e89a0(void);
 extern s32 func_ov005_021335f8(void);
-extern s32 func_020e88e8();
+extern s32 func_020e88e8(s32);
 extern void func_ov005_02134864(void *, s32, s32);
 extern void func_021023e4(void *, s32);
 extern void func_02102670(void *, s32);
@@ -29,6 +29,7 @@ void func_ov005_02134a60(s32 sel, s32 flag)
     s32 r;
     s32 k;
     u8 *d;
+    s32 c;
 
     g = data_ov005_02138dc0;
     d = func_020e89a0();
@@ -38,14 +39,15 @@ void func_ov005_02134a60(s32 sel, s32 flag)
     i = 0;
     goto cond;
 body:
-    if (*(s8 *)(d + data_ov005_02138dc0->f3e8 * 5 + i + 0x74) == 0) goto next;
+    c = *(s8 *)(d + 0x74 + data_ov005_02138dc0->f3e8 * 5 + i);
+    if (c == 0) goto next;
     v = 8;
     if (r != 0) {
         if (*(s8 *)((u8 *)data_ov005_02138dc0 + i + 0x3d9) != 0) {
-            if (func_020e88e8() == 0x20) v = 9;
+            if (func_020e88e8(c) == 0x20) v = 9;
         }
     } else {
-        if (func_020e88e8() == 0x20) v = 9;
+        if (func_020e88e8(c) == 0x20) v = 9;
     }
     func_ov005_02134864(h, n, v);
     if (flag != 0) {

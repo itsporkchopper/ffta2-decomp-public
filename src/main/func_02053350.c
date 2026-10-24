@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 typedef struct Obj Obj;
 struct Obj {
     s32 pad0; Obj *next; s32 id; s32 type;
@@ -86,8 +87,8 @@ body:
         cy = y0 + (y1 >> 16);
         hy = y1 >> 16;
         p = hx * scale >> 12;
-        q = hy * scale >> 12;
         r->x0 = cx - p;
+        q = hy * scale >> 12;
         r->x1 = p + cx;
         r->y0 = cy - q;
         r->y1 = q + cy;

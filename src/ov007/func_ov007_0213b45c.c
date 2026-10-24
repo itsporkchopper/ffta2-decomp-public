@@ -198,17 +198,15 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
             o->f2e8 = 0;
             cnt = func_ov007_02136894(d->f4, m, buf, 4);
         } else {
-            void *t;
             switch (o->f86) {
             case 0:
             case 7:
-                t = 0;
+                o->f2e8 = 0;
                 break;
             default:
-                t = (void *)func_0201f134(5, 0x300, 5, 0);
+                o->f2e8 = (void *)func_0201f134(5, 0x300, 5, 0);
                 break;
             }
-            o->f2e8 = t;
             m[0].a = 0xb;
             m[0].b = 0xff;
             m[0].w = 5;

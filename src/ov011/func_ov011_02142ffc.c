@@ -45,15 +45,17 @@ extern void func_02111490(void *);
 extern void func_021114bc(s32);
 extern u32 func_020b4e18(void *, s32);
 
+#pragma opt_lifetimes off
 void func_ov011_02142ffc(s32 arg) {
     G *g = &data_ov011_02143ca8;
     u32 src[24];
     u32 dst[24];
     u8 buf[0x64];
     s32 size;
-    s32 i;
-    s32 sg, m;
+    s32 sg;
+    s32 m;
     Ent *e;
+    s32 i;
     g->b145 = func_020bb9e0(6, 0, src, 0x18);
     g->b144 = 0;
     func_02009594(dst, 0, 0x60);

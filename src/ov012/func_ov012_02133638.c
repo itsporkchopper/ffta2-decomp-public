@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern u16 data_ov012_0213745c[];
-extern u16 data_ov012_0213745e[];
+extern const u16 data_ov012_0213745c[];
+extern const u16 data_ov012_0213745e[];
 extern void func_020b25c8(u32);
 extern u8 *func_020cb8f8(s32);
 extern void func_020bd3a0(u32);
@@ -24,10 +24,10 @@ void func_ov012_02133638(u8 *self) {
     ta = data_ov012_0213745c[self[0x24] * 2];
     tb = data_ov012_0213745e[self[0x24] * 2];
     *(u16 *)(self + 0x1c) = ta;
-    key = z + self[0x22] * 100;
-    key += self[0x23] * 10;
     *(u16 *)(self + 0x1e) = tb;
     *(u16 *)(self + 0x20) = 0xffff;
+    key = z + self[0x22] * 100;
+    key += self[0x23] * 10;
     key += self[0x24];
     i = 0;
     goto cond;

@@ -279,12 +279,15 @@ void func_ov003_02137820(Self *self)
         func_020a3828(data_ov003_0213f0a0->fe8, (s32)q, r->s6);
         WAIT(func_020a3ef4());
         {
-            s32 i = data_ov003_0213ee2c[9];
-            Pt *pts = data_ov003_0213f0a0->fd8->pts;
-            Pt *pp;
-            data_ov003_0213f0a0->h8880 = pts[i].x - 4;
-            pp = &pts[i];
-            data_ov003_0213f0a0->h8882 = pp->y - r->s2 + 4;
+            s32 i;
+            Pt *pts;
+            s32 x;
+            pts = data_ov003_0213f0a0->fd8->pts;
+            i = data_ov003_0213ee2c[9];
+            x = pts[i].x;
+            pts = &pts[i];
+            data_ov003_0213f0a0->h8880 = x - 4;
+            data_ov003_0213f0a0->h8882 = pts->y - r->s2 + 4;
         }
         data_ov003_0213f0a0->h8884 = 0xc8;
         data_ov003_0213f0a0->h8886 = r->s2;

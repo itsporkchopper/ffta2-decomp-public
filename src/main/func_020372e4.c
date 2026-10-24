@@ -21,11 +21,12 @@ u8 *func_020372e4(N *n, u8 *p) {
     sz = n->n10 << 4;
     if (n->fl != 0) {
         n->p18 = (E *)p;
+        p += sz;
     } else {
         n->p18 = func_02030214(sz, 0);
         func_02009650(p, n->p18, sz);
+        p += sz;
     }
-    p += sz;
     i = 0;
     goto cond;
 body:

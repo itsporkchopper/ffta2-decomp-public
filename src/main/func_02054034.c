@@ -1,5 +1,6 @@
 #pragma opt_strength_reduction off
 #include "types.h"
+#pragma opt_lifetimes off
 typedef struct { u16 x, y, w, h; } Rect;
 typedef struct { u8 pad0[6]; u8 b6; u8 pad1[9]; u8 b10; u8 b11; u8 pad2[0x26]; s32 f38; } Tab;
 typedef struct {
@@ -57,14 +58,18 @@ extern void func_02085864(Obj *, void *);
 extern void func_0204fcb8(Obj *, u8 *, s32);
 extern s32 func_020a37dc(Tab *, s32);
 
-s32 func_02054034(Par *p, u8 *q)
+s32 func_02054034(Par *p0, u8 *q0)
 {
+    s32 i;
+    s32 a, b, c, d;
     Tab *t;
     Rect *r5;
     Rect *r6;
     Obj *o;
-    s32 i;
-    s32 a, b, c, d;
+    u8 *q;
+    Par *p;
+    q = q0;
+    p = p0;
     t = func_020a370c(data_0211c3cc);
     r5 = func_020a38e8(t, 0);
     r6 = func_020a38e8(t, 1);
@@ -136,10 +141,10 @@ c1:
     d = r6 ? r6->h : 0;
     o->e[0].w8 = a;
     o->e[0].wc = a;
-    o->e[0].w10 = a + (c << 12);
-    o->e[0].w14 = a + (c << 12);
     o->e[0].w1c = b + (d << 12);
+    o->e[0].w10 = a + (c << 12);
     o->e[0].w20 = b + (d << 12);
+    o->e[0].w14 = a + (c << 12);
     o->e[0].w24 = b;
     a = (r5 ? r5->x : 0) << 12;
     b = (r5 ? r5->y : 0) << 12;
