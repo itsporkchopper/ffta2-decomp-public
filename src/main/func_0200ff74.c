@@ -19,6 +19,12 @@ extern void func_02006798(u32);
 extern void func_02006738(u32);
 extern void func_0200fea4(void);
 extern void func_0200fe50(void);
+static inline BOOL istcm(u32 buf, u32 len)
+{
+    u32 dtcm = func_020082bc();
+    return ((buf + len > (u32)&func_01ff8000) && (buf < 0x2000000)) ||
+           ((dtcm < buf + len) && (dtcm + 0x4000 > buf));
+}
 BOOL func_0200ff74(S *a) {
     G *g = &data_02120b20;
 
@@ -38,16 +44,7 @@ BOOL func_0200ff74(S *a) {
         if (g->f28 <= 3) r1 = 1;
     }
     if (r1 != 0) {
-        u32 r0 = func_020082bc();
-        u32 r3 = r9 + r5;
-        u32 r2;
-        r1 = 1;
-        r2 = 0;
-        if (r3 > (u32)&func_01ff8000) { r2 = (r9 < 0x2000000) ? r1 : 0; }
-        if (r2 == 0) {
-            if (r0 >= r3 || r0 + 0x4000 <= r9) r1 = 0;
-        }
-        if (r1 == 0) r8 = 1;
+        if (!istcm(r9, r5)) r8 = 1;
     }
     if (r8 != 0) {
         if (((g->f1c | r5) & 0x1ff) == 0) r7 = 1;

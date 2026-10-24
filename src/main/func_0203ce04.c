@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_loop_invariants off
 typedef struct T {
     u8 pad0[0xc]; u32 fc; u8 pad1[0xc]; void *f18; u8 pad2[0x2]; u16 arr[1];
 } T;
@@ -14,14 +15,14 @@ extern void *func_020415a0(void *l, void *n);
 extern void func_02009594(void *p, s32 v, s32 n);
 void func_0203ce04(C *c, u32 a, u32 b, s32 flag, s32 g)
 {
-    s32 i;
     s32 j;
+    s32 i;
     s32 found;
     void *r;
     U *t;
     s32 s;
-    i = 0;
     found = 0;
+    i = 0;
     goto ocond;
 obody:
     j = 0;

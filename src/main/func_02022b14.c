@@ -1,3 +1,5 @@
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
 #include "types.h"
 
 typedef struct {
@@ -37,7 +39,7 @@ extern void func_02022914(u32, S *, u32, u32);
 void func_02022b14(Obj *o, u32 *src, s32 idx, u32 flag)
 {
     S s;
-    s32 b, a;
+    s32 a, b;
 
     a = o->f4[idx];
     b = func_020228d4(o, o->f18[a]);

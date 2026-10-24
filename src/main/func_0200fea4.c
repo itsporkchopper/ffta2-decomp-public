@@ -16,12 +16,12 @@ void func_0200fea4(void) {
     void (*cb)(u32);
     u32 arg;
     u32 irq;
-    BOOL more;
+    u32 more;
     func_02009264(data_02120b20.f28);
     p = &data_02120b20;
-    more = ((((G *)p)->f24 -= 0x200) != 0) ? 1 : 0;
     ((G *)p)->f1c += 0x200;
     ((G *)p)->f20 += 0x200;
+    more = ((((G *)p)->f24 -= 0x200) != 0) ? 1 : 0;
     if (more == 0) {
         func_02006768(0x80000);
         func_02006798(0x80000);

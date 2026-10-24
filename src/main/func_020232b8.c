@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #include "types.h"
 
 typedef struct {
@@ -18,16 +19,18 @@ extern s32 func_020238c0(Slot *);
 u32 func_020232b8(u32 arg)
 {
     Slot *s;
+    u32 z;
 
     s = func_02023be0();
     if (s == 0) goto ret0;
+    z = 0;
     data_02127f28.e0++;
     s->type = 3;
     s->id = (u16)data_02127f28.e0;
     s->a = 0;
     s->f4 = arg;
-    s->f8 = 0;
-    s->f18 = 0;
+    s->f8 = z;
+    s->f18 = z;
     s->f8 = func_02023b74(arg);
     if (s->f8 != 0) {
         s->f18 = 5;

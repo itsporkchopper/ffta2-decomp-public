@@ -46,12 +46,11 @@ s32 func_0203a254(C *c, s32 idx0) {
     s = c->s;
     if (s->f1 == 1) {
         n = c->id;
-        e = (E *)s->d;
         x = (X *)i;
         goto c1;
     b1:
-        if (func_020290b4(n, ((u8 *)e)[i]) == 0) {
-            func_02029174(((u8 *)e)[i], (s32)x, n, c->fc, c->fe, c->ff);
+        if (func_020290b4(n, s->d[i]) == 0) {
+            func_02029174(s->d[i], (s32)x, n, c->fc, c->fe, c->ff);
         }
         i++;
     c1:

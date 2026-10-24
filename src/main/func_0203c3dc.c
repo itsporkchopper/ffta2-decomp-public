@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 extern const s16 data_02114774[];
 extern void func_020052ec(s32 a, s32 b, s32 c);
 extern s32 func_02004f78(void *p);
@@ -10,6 +11,7 @@ void func_0203c3dc(s32 p, s32 b, s32 c, s32 d, s32 e, s32 f, u32 flags, u16 ang)
     u32 buf[16];
     u16 t = ang;
     s32 i;
+    s32 j;
     if (p != 0) {
         *(vu32 *)0x4000440 = 0;
         *(vu32 *)0x4000454 = 0;
@@ -23,7 +25,8 @@ void func_0203c3dc(s32 p, s32 b, s32 c, s32 d, s32 e, s32 f, u32 flags, u16 ang)
     *(vu32 *)0x4000470 = b;
     *(vu32 *)0x4000470 = c;
     *(vu32 *)0x4000470 = 0;
-    func_020052ec(data_02114774[i], data_02114774[i + 1], 0);
+    j = data_02114774[i + 1];
+    func_020052ec(data_02114774[i], j, 0);
     *(vu32 *)0x400046c = e;
     *(vu32 *)0x400046c = f;
     *(vu32 *)0x400046c = 0x80000;

@@ -1,30 +1,27 @@
 #include "types.h"
+#pragma opt_strength_reduction off
 
-extern void func_0202dc34(u8 *o);
+extern void func_0202dc34(u8 *o, s32 t);
 extern void func_ov000_01fff638(u8 *p, s32 t);
 extern void func_ov000_01fff110(u8 *p, s32 t);
-extern s32 func_02036aac(s32 a, s32 b);
+extern s32 func_02036aac(s32 a, s32 b, s32 c);
 
-#pragma opt_strength_reduction off
-#pragma opt_propagation off
 u8 *func_02030020(u8 *o, s32 t)
 {
-    s32 a;
     u8 *p;
     s32 i;
-    func_0202dc34(o);
+    func_0202dc34(o, t);
     func_ov000_01fff638(o + 0x27c, t);
     func_ov000_01fff638(o + 0x2b0, t);
     func_ov000_01fff110(o + 0x2e4, t);
     i = 0;
     p = o + 0x2f4;
-    a = 0;
     goto c;
 bl:
-    if (p[i] == 0) {
-        *(s32 *)(o + 0x324 + i * 4) = 0;
+    if (p[i] != 0) {
+        *(s32 *)(o + 0x324 + i * 4) = func_02036aac(0, 0x54, p[i]);
     } else {
-        *(s32 *)(o + 0x324 + i * 4) = func_02036aac(a, 0x54);
+        *(s32 *)(o + 0x324 + i * 4) = 0;
     }
     i++;
 c:
