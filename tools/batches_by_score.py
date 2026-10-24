@@ -12,11 +12,14 @@ build/batches/NNN.txt starting at FIRST_NUMBER (default 300) in this order:
   mid        draft score 5-20              15 per batch
   new-mid    no draft, 0x400 <= size < 0x800   6 per batch
   new-big    no draft, size >= 0x800        3 per batch
-  far        draft score > 20              12 per batch
+  far        draft score > 20, size < 0x800    12 per batch
+  far-big    draft score > 20, size >= 0x800   1 per batch (rewrite from asm)
 
 Within a group, functions stay in module/address order. Existing files with
 numbers >= FIRST_NUMBER are removed first; lower-numbered batch files are
-left alone. Prints one line per batch: number, group, count. The Thumb BIOS
+left alone. Prints one line per batch: number, group, count, and writes the
+same lines to build/batches/index.txt and every score to
+build/batches/scores.txt (reusable with --scores). The Thumb BIOS
 stubs at 0x02000000-0x02000800 and the names in tools/asm_functions.txt
 (confirmed hand-written assembly) are skipped.
 """
@@ -35,6 +38,7 @@ GROUPS = [
     ("new-mid", 6),
     ("new-big", 3),
     ("far", 12),
+    ("far-big", 1),
 ]
 
 
@@ -45,7 +49,9 @@ def group_of(size: int, sc) -> str:
         return "new-mid" if size < 0x800 else "new-big"
     if sc <= 4:
         return "near"
-    return "mid" if sc <= 20 else "far"
+    if sc <= 20:
+        return "mid"
+    return "far" if size < 0x800 else "far-big"
 
 
 def main(argv: list[str]) -> int:
@@ -72,6 +78,7 @@ def main(argv: list[str]) -> int:
                 cached[parts[0]] = None if parts[3] == "nodraft" else int(parts[3])
 
     buckets = {g: [] for g, _ in GROUPS}
+    score_lines = []
     for s in sorted(syms.values(), key=lambda s: (s.module, s.addr)):
         if s.kind != "function" or s.name in done or s.size <= 4 or s.name in asm:
             continue
@@ -84,6 +91,7 @@ def main(argv: list[str]) -> int:
         else:
             with contextlib.redirect_stdout(io.StringIO()):
                 sc = score(s.name, None, MWCC_DEFAULT)
+        score_lines.append(f"{s.name} {s.module} {s.size:#x} {'nodraft' if sc is None else sc}\n")
         if sc == 0:
             print(f"note: {s.name} scores 0; run `match.py add {s.name}`", file=sys.stderr)
             continue
@@ -94,6 +102,8 @@ def main(argv: list[str]) -> int:
     for old in out.glob("*.txt"):
         if old.stem.isdigit() and int(old.stem) >= first:
             old.unlink()
+    (out / "scores.txt").write_text("".join(score_lines))
+    index = []
     n = first
     for g, per in GROUPS:
         items = buckets[g]
@@ -102,7 +112,9 @@ def main(argv: list[str]) -> int:
             (out / f"{n:03d}.txt").write_text(
                 "".join(f"{x.name} {x.addr:#010x} size={x.size:#x} {x.mode}\n" for x in chunk))
             print(f"{n:03d} {g} {len(chunk)}")
+            index.append(f"{n:03d} {g} {len(chunk)}\n")
             n += 1
+    (out / "index.txt").write_text("".join(index))
     return 0
 
 
