@@ -1,3 +1,4 @@
+#pragma opt_strength_reduction off
 #include "types.h"
 typedef struct { u8 p0; u8 p1; u8 f : 1; u8 b : 7; u8 p3; u16 h4; } E;
 typedef struct {
@@ -55,7 +56,7 @@ extern void func_020a2ae8(s32);
 extern void func_020e5560(void *);
 extern s32 func_020b27f8(O *, s32);
 
-#pragma opt_propagation off
+static inline BOOL chk39(void) { return func_020d0bf8(0x39) != 0; }
 s32 func_020f6d58(O *o, Msg *m)
 {
     W w;
@@ -75,20 +76,19 @@ s32 func_020f6d58(O *o, Msg *m)
         w.f50 = o;
         func_02009594(&w, 0, 0x4c);
         z = 0;
-        w.f14 = z;
-        w.f1b = z;
+        w.f20 = z;
+        w.f24 = z;
         w.f4 = 1;
         w.f8 = 2;
-        w.f20 = z;
         w.f38 = 0x48;
+        w.f10 = z;
         w.fc = 2;
-        w.f24 = z;
+        w.f14 = z;
         w.f16 = -6;
         w.f1a = *(u8 *)o->f88;
-        w.f10 = z;
+        w.f1b = z;
         w.f20 = 8;
-        b = func_020d0bf8(0x39) != 0 ? 1 : z;
-        if (b) w.f48 |= 8;
+        if (func_020d0bf8(0x39) != 0 ? 1 : z) w.f48 |= 8;
         r = func_ov007_0213e584(o->f88, p->b0);
         if (r == -1) r = 0;
         w.f1b = r;
@@ -131,7 +131,7 @@ s32 func_020f6d58(O *o, Msg *m)
         if (o->f88[m->f4].f) o->f84 = 1;
         break;
     case 17:
-        if (func_020d0bf8(0x39) == 0) {
+        if (!chk39()) {
             o->f84 = 2;
         } else {
             func_020a2ae8(10);

@@ -1,3 +1,6 @@
+#pragma opt_loop_invariants off
+#pragma opt_propagation off
+#pragma opt_lifetimes off
 #include "types.h"
 typedef struct {
     u16 h0;
@@ -17,24 +20,14 @@ extern void func_02009594(void *, u32, u32);
 extern void func_020ef514(u32, u32, void *);
 extern R *func_020cb3bc(u32);
 extern u32 func_0208a674(void *, u32);
-#pragma opt_lifetimes off
-u32 func_020ef63c(u32 a0, u32 b0, u32 c, u32 d0, u16 *e0, u32 m0, s8 sidx)
+u32 func_020ef63c(u32 a, u32 b, u32 c, u32 d, u16 *e, u32 m, s8 sidx)
 {
-    u32 a = a0;
-    u32 b = b0;
-    u16 *e = e0;
+    u32 v;
     u32 f = 1;
-    u32 m = m0;
-    R *r;
-    u32 d = d0;
     s32 i;
     u16 list[5];
     u32 out[2];
     u8 cnt[7];
-    u32 x;
-    s32 w;
-    u32 save;
-    u32 v;
     func_02009594(cnt, 0, 7);
     i = 0;
     if (sidx >= 0) {
@@ -46,24 +39,29 @@ b1:
 c1:
         if (i < 5) goto b1;
         m = 0;
-        w = 0;
-        i = 0;
-        while (i != 5) {
-            if (i == sidx) {
-                save = list[i];
-                i++;
-                continue;
+        i = m;
+        {
+            s32 j = m;
+top:
+            if (j == 5) goto out1;
+            if (j == sidx) {
+                v = list[j];
+                j++;
+                goto top;
             }
-            list[w++] = list[i];
+            list[i] = list[j];
             i++;
+            j++;
+            goto top;
         }
-        list[4] = save;
+out1:
+        list[4] = v;
         i = 0;
         goto c3;
 b3:
         if (list[i] & 0x8000) {
-            list[i] &= ~0x8000;
             m |= 1 << i;
+            list[i] &= ~0x8000;
         }
         i++;
 c3:
@@ -77,12 +75,18 @@ c2:
         if (i < 5) goto b2;
     }
     func_020ef514(a, b, out);
-    for (i = 0; i < 5; i++) {
-        v = list[i];
-        if (v == 0) continue;
-        if (m & (1 << i)) f |= 2; else f &= ~2;
-        if (v < 1 || v > 0x19b) continue;
-        r = func_020cb3bc(v);
+    i = 0;
+    goto c4;
+b4:
+    v = list[i];
+    if (v == 0) goto n4;
+    if (m & (1 << i)) f |= 2; else f &= ~2;
+    if (v < 1 || v > 0x19b) goto n4;
+    {
+        R *r;
+        u32 x;
+        v = (u32)func_020cb3bc(v);
+        r = (R *)v;
         x = func_0208a674(out, r->h0);
         if (r->b25_5) x = c;
         if (x == 0) {
@@ -102,11 +106,12 @@ c2:
         if (x == 0) return f | 4;
         switch (r->b6) {
         case 1: {
-            u32 y = cnt[1];
-            u32 q = y & 0x1f;
-            u32 s = r->b24_0;
-            u32 k;
+            s32 k;
+            s32 y = cnt[1];
+            u32 s;
+            s32 q = y & 0x1f;
             if (q > 2) return f | 0x100;
+            s = r->b24_0;
             k = 1;
             if (s) k = 2;
             if (d != 0x35c && r->h0 != 0x1a) {
@@ -128,8 +133,8 @@ c2:
                 }
                 if (r->b24_1) cnt[1] |= 0x20;
             }
-            if (r->h0 != 0x1a) cnt[1] |= 0x40;
-            else cnt[1] |= 0x80;
+            if (r->h0 == 0x1a) cnt[1] |= 0x80;
+            else cnt[1] |= 0x40;
             cnt[1] += k;
             q = cnt[1] & 0x1f;
             if (q > 2) {
@@ -152,5 +157,9 @@ c2:
             break;
         }
     }
+n4:
+    i++;
+c4:
+    if (i < 5) goto b4;
     return 0;
 }

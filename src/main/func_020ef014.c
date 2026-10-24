@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 typedef struct M { struct M *next; u32 f4; u32 f8; s32 fc; u8 f10, f11; u16 f12; s16 f14; u8 f16; u8 p17; u16 f18, f1a, f1c; } M;
 typedef struct N { struct N *next; u8 p[8]; s32 fc; u32 f10; float f14; float f18; float f1c; } N;
@@ -10,24 +11,24 @@ extern void func_020ee6c8(G *, void *, u32, s16 *);
 extern E *func_020ee894(G *, u32, u32, u32);
 extern BOOL func_020eeae0(G *, u32, void *, u32);
 extern M *func_020415ec(M *, M *);
-#pragma opt_lifetimes off
-#pragma opt_propagation off
 typedef struct { u16 a, b; } Pt;
 void func_020ef014(G *g)
 {
     s16 off[3];
-    u32 zero = 0;
-    u32 z2 = 0;
-    u32 one = 1;
-    N *p;
-    M *q;
-    s16 *po = off;
+    u32 zero;
+    u32 z2;
+    u32 one;
+    s16 *po;
     M *m;
     E *e;
-    float acc = 0.0f;
+    float acc;
     float t;
     float x;
+    N *p;
+    zero = 0;
     m = g->f6b0;
+    po = off;
+    one = 1;
     goto c0;
 b0:
     if (func_020ee598(g) != 0) {
@@ -40,7 +41,7 @@ b0:
                 e->f24 = m->f1c;
                 e->f20 = e->f20 + off[0];
                 e->f22 = e->f22 + off[1];
-                m->f8 = z2;
+                m->f8 = 0;
                 g->f6b0 = func_020415ec(g->f6b0, m);
             }
         }
@@ -49,30 +50,30 @@ b0:
 c0:
     if (m != 0) goto b0;
     if (g->h6de > 0) g->h6de = g->h6de - 1;
-    zero = 0;
     if (g->f6b4 == 0) g->h6de = 0;
-    q = g->f6b4;
+    zero = 0;
+    m = g->f6b4;
     goto c1;
 b1:
     {
-        M *nx = q->next;
-        if (q->f14 > 0) {
-            q->f14 = q->f14 - 1;
-        } else if ((q->fc >= 2 && g->h6de > 0)) {
-        } else if (func_020eeaa0(g, q->f16) != 0) {
-        } else if (func_020eeae0(g, q->f10, &q->f18, q->f16) != 0) {
-            q->f8 = zero;
-            g->f6b4 = func_020415ec(g->f6b4, q);
-            if (q->fc >= 2) {
-                if (q->next != 0) {
-                    if (q->next->f16 == q->f16) g->h6de = 30;
+        M *nx = m->next;
+        if (m->f14 > 0) {
+            m->f14 = m->f14 - 1;
+        } else if ((m->fc >= 2 && g->h6de > 0)) {
+        } else if (func_020eeaa0(g, m->f16) != 0) {
+        } else if (func_020eeae0(g, m->f10, &m->f18, m->f16) != 0) {
+            m->f8 = zero;
+            g->f6b4 = func_020415ec(g->f6b4, m);
+            if (m->fc >= 2) {
+                if (m->next != 0) {
+                    if (m->next->f16 == m->f16) g->h6de = 30;
                 }
             }
         }
-        q = nx;
+        m = nx;
     }
 c1:
-    if (q != 0) goto b1;
+    if (m != 0) goto b1;
     p = g->f6ac;
     acc = 0.0f;
     goto c2;
@@ -87,7 +88,7 @@ b2:
                 p->f1c = p->f1c + x;
                 if (t < p->f1c) p->f1c = t;
             }
-            acc = acc + 1.0f;
+            acc += 1.0f;
         }
     }
     p = p->next;

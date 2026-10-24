@@ -1545,3 +1545,12 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   locals for byte-masked values fixed a `mov #0xff` / `mov #0` init order
   under lifetimes off. Check the ROM's real 4th arg to func_0201f134
   before using the abs-flag recipe (it was a constant 1 once).
+- Batch 441 (far, 4/12): far drafts: rewrite from the asm with goto
+  loops and separate local arrays, run the pragma sweep, then order
+  declarations under opt_lifetimes off (sibling blocks share registers;
+  spilled locals mostly first-declared-highest): 198 -> 5, 141 -> 103,
+  329 -> 155. Before climbing a big function, diff check's output with
+  registers and branch targets normalised to separate structural diffs
+  from allocation diffs. Climbs must keep scalar data dependencies and
+  memory store order; an unchecked climb reported invalid reorders as
+  improvements.

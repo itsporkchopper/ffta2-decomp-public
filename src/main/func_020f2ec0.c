@@ -17,7 +17,7 @@ extern u8 *func_02083330(void);
 extern s32 func_020f2478(u32 id, W *w);
 extern void func_020f5ad4(u32 id, void *buf, u32 n);
 extern s32 func_020f2824(void *buf);
-s32 func_020f2ec0(u32 id, u32 state, P *p)
+s32 func_020f2ec0(u32 id, u8 state, P *p)
 {
     u8 buf[0x20];
     W w;

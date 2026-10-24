@@ -58,40 +58,40 @@ extern void func_02067100(u32 o, u32 v);
 static inline BOOL fl(u32 o, u32 n, u32 m) { return (func_020b4e18(o, n) & m) != 0; }
 s16 func_020c670c(A *a, u32 b, u32 c, u32 d, u32 e)
 {
-    L *l;
-    H *h;
-    s32 m;
     s32 fx;
-    s32 k;
-    u32 o;
+    H *h;
+    s32 sb;
     u32 r9;
-    u32 r4;
     Nd *nd;
     Ent *en;
     u8 buf[0xb0];
+    L *l;
     T t;
     u32 r7;
-    u32 x44;
-    u32 x48;
-    u32 c5;
+    s32 sv;
+    s32 k;
+    u32 o;
     u32 c4;
     u32 a0;
     u32 id;
-    u32 v4c;
-    s32 w;
-    s32 w2;
-    s32 t1;
-    s32 sv;
+    s32 m;
+    u32 r4;
     s32 rv;
+    s32 t1;
     s32 rv2;
-    s32 sb;
+    u32 v4c;
+    u32 x48;
+    u32 c5;
+    s32 w2;
+    s32 w;
+    u32 x44;
 
     l = func_020ca0dc(a);
     h = func_020c9ef4(a);
     m = func_020c6328(a->f0, h);
     goto c0;
 b0:
-    l->head = func_020415ec(l->head, l->head);
+    { Ent *hh = ((volatile L *)l)->head; l->head = func_020415ec(hh, hh); }
 c0:
     if (l->head != 0) goto b0;
     if (func_020635d0(a->f0, 0x1d) == 0 && func_020635d0(a->f0, 0xa) == 0) fx = 1; else fx = 0;
@@ -133,27 +133,27 @@ bnd:
     x44 = func_020b5424(o, 0x2f);
     x48 = func_020b5424(o, 0x2e);
     c5 = a->f5;
-    c4 = a->f4;
-    a0 = a->f0;
     id = nd->f10;
+    a0 = a->f0;
+    c4 = a->f4;
     v4c = func_020672ec();
     func_02009594(&t, 0, 0x1c);
     t.f0 = v4c;
+    t.fc = id;
     t.f4 = a0;
     t.f10 = c4;
     t.a = 1;
     t.f12 = x48;
     t.b = 0;
-    t.f13 = x44;
     t.c = 0;
     t.d = 0;
-    t.e = 0;
-    t.f11 = c5;
-    t.f8 = o;
-    t.fc = id;
-    t.f = 1;
-    t.fe = id;
     t.f14 = 0x1000;
+    t.f8 = o;
+    t.fe = id;
+    t.e = 0;
+    t.f13 = x44;
+    t.f11 = c5;
+    t.f = 1;
     r7 = func_02070acc(buf, &t);
     en->f10 = o;
     en->f24 = nd->f10;
@@ -236,10 +236,10 @@ bnd:
     if (en->f26 == 0) {
         if (sv != 0 || r9 == 0) en->f20 |= 0x100;
     }
-    if (func_02046f5c(en->f24) != 0) {
-        en->f2c = -en->f28;
-    } else {
+    if (func_02046f5c(en->f24) == 0) {
         func_02070564(buf, r7, &en->f2c, &en->f2e);
+    } else {
+        en->f2c = -en->f28;
     }
     if (en->f2c > 0) {
         if ((s32)func_020b4e18(o, 0x1d) <= en->f2c) en->f20 |= 8;
