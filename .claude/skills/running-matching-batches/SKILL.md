@@ -30,8 +30,12 @@ matches; the integrator builds, commits, pushes, and feeds lessons back into
    never two builds at once:
 
 ```
-find src -name "* *" -delete; (sh tools/integrate.sh || sh tools/integrate.sh) && git add -A && git commit -qm "src: match batches A, B, C" && git push -q origin main
+find src -name "* *" -delete; (sh tools/integrate.sh || sh tools/integrate.sh) && git add -A && (git diff --cached --quiet || git commit -qm "src: match batches A, B, C") && git push -q origin main
 ```
+
+   Commit your own `tools/` and `docs/` edits separately before starting
+   a build (`git add tools docs && git commit -qm "tools: ..."`); the
+   chain's `git add -A` would otherwise sweep them into the src commit.
 
 5. **End of round.** Run one more build after the last agent reports: the
    final `git add -A` of a build also commits registrations made while it
