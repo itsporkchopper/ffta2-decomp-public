@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_propagation off
+#pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 
@@ -6,13 +8,13 @@ extern void func_02009650(u8 *, u8 *, u32);
 
 void func_02085b60(u8 *dst, u8 *src, s32 a, s32 b, u8 size, s32 count, u32 pal)
 {
+    s32 i;
     s32 cc = count;
     u32 pp = pal;
     u32 v;
     u32 p0;
     u32 p2;
     u32 p1;
-    s32 i;
     u32 p3;
     s32 k;
     if (a + 1 == b - 2) {

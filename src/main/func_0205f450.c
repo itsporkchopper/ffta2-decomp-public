@@ -1,5 +1,7 @@
-#pragma opt_strength_reduction off
 #include "types.h"
+#pragma opt_propagation off
+#pragma opt_strength_reduction off
+
 
 typedef struct E { u8 b0, b1, b2, b3; } E;
 
@@ -86,8 +88,9 @@ top:
             S32(0x94) = S16(0x34) << 8;
             func_02090384(L.l70, cmd->b2, cmd->b3);
             p = func_020b5424(*(u8 **)(b + 0xc), 0x45);
+            i = cmd->b2 * 32 + 16;
             j = cmd->b3 * 32 + 16;
-            S32(0x98) = (cmd->b2 * 32 + 16) << 8;
+            S32(0x98) = i << 8;
             v = func_020428e0(p, L.l70);
             S32(0x9c) = v << 8;
             S32(0xa0) = j << 8;

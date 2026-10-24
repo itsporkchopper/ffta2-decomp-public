@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 typedef struct { u16 h0, h2; u8 b4; u8 b5; u8 pad[2]; u32 f8; } P;
 extern u32 data_0211a2bc[];
 extern u32 data_0211a2dc[];
@@ -44,6 +45,8 @@ d2:
         out[9] = c;
         out[10] = base + p->f8;
     } else {
-        *(vu32 *)0x040004a8 = ((base + p->f8) >> 3) | (data_0211a29c[i] << 26) | 0x40000000 | (a << 20) | (b << 23) | (c << 29);
+        u32 m = data_0211a29c[i];
+        u32 ad = base + p->f8;
+        *(vu32 *)0x040004a8 = (ad >> 3) | (m << 26) | 0x40000000 | (a << 20) | (b << 23) | (c << 29);
     }
 }

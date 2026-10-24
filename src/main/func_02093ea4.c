@@ -57,7 +57,7 @@ u32 func_02093ea4(S *a)
             f = 1;
             goto l1;
         } else {
-            h = func_020ba970(a);
+            h = func_020ba970(a->q.f0);
             if (h == 0) return h;
             goto end;
         }

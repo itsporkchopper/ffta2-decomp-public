@@ -10,14 +10,15 @@ extern void func_0206d990(s32 a, s32 b, u8 *p, s32 c);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+#pragma opt_common_subs off
 s32 func_02095470(u8 *p, s32 a1, s32 a2, s32 a3, s32 e4, s32 e5, s32 e6)
 {
     u32 f;
-    s32 n;
-    s32 i;
-    s32 q;
     u8 *e;
+    s32 i;
     s32 m;
+    s32 n;
+    s32 q;
     
 
     q = func_02094160(a1);

@@ -13,8 +13,8 @@ u8 func_02064f50(u32 a, s32 b, s32 c)
     s32 f1e;
     s32 i;
     s32 best;
-    s32 xo;
-    s32 yo;
+    s8 xo;
+    s8 yo;
     if (func_020635d0(a, 0x1d)) return func_02049d5c() % 4;
     f1e = func_020635d0(a, 0x1e);
     yo = 0;

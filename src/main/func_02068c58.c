@@ -10,7 +10,7 @@ extern void func_0205cca8(u8 *);
 extern const u8 data_0211c4fc[];
 s32 func_02068c58(u8 *self)
 {
-    struct { u8 s4, s5; s8 s6, s7; u8 buf[8]; u32 s10, s14, s18; } L;
+    struct { u8 s4, s5; s8 s6, s7; struct { u8 b0, b1; s8 b2, b3; u8 b4, b5; u8 b6, b7; } buf; u32 s10, s14, s18; } L;
     u8 *h;
     u32 x, y, z;
     func_01ff9218(self, data_0211c4fc, &L.s18, &L.s14, &L.s10);
@@ -20,19 +20,21 @@ s32 func_02068c58(u8 *self)
         func_02042858(L.s14, &L.s7, &L.s6);
         func_0205d83c(h, &L.s5, &L.s4);
         z = 0;
-        L.buf[1] = z;
+        L.buf.b1 = z;
         x = L.s5 + L.s7;
-        L.buf[6] = (u8)x;
         y = L.s4 + L.s6;
-        L.buf[3] = y;
-        L.buf[7] = (u8)y;
-        L.buf[2] = x;
-        L.buf[5] = 0xff;
-        func_0205dac0(h, L.buf, L.s5, L.s4, z);
+        L.buf.b6 = (u8)x;
+        L.buf.b6 = (u8)x;
+        L.buf.b3 = y;
+        L.buf.b7 = (u8)y;
+        L.buf.b7 = (u8)y;
+        L.buf.b2 = x;
+        L.buf.b5 = 0xff;
+        func_0205dac0(h, (u8 *)&L.buf, L.s5, L.s4, z);
         {
             u8 *a = func_020672ec();
             u8 *b = func_020672ec();
-            func_0206087c(a + 0x9db8, h, L.buf, L.s10, *(u32 *)(b + 0xc90c));
+            func_0206087c(a + 0x9db8, h, (u8 *)&L.buf, L.s10, *(u32 *)(b + 0xc90c));
         }
         *(u32 *)(self + 0x208) = 1;
         func_0205cca8(h);

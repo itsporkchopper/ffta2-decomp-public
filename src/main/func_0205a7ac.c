@@ -110,9 +110,9 @@ l1:
         z = r8 >> 12;
         if (r6 < z) {
             s32 v;
+            s->obj->z = z;
             r7 += 0xfae;
             r8 -= r7;
-            s->obj->z = z;
             v = func_02002b60(r8 - (r6 << 12), r9);
             v = (s32)(((s64)v * 0x1f000 + 0x800) >> 12);
             if (v < 0) v = 0;
@@ -152,7 +152,7 @@ ac00:
     goto end;
 special:
     r4 = ((r8 - (r6 << 12)) >> 1) + (r6 << 12);
-    func_02059be4(s->a, s->obj, 5, func_02064d9c(s->obj), 4, r7, 1);
+    func_02059be4(s->a, s->obj, 5, func_02064d9c(s->obj), 4, 0, 1);
     func_020a2b0c(0x30);
     r9 = 1;
 w2:

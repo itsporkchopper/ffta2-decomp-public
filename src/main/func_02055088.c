@@ -44,7 +44,7 @@ void func_02055088(Obj *o0, Cfg *c0, Lst *l0, s32 minw0)
     u32 maxw;
     u32 z;
     s32 minw = minw0;
-    s32 extra;
+    u8 extra;
     u32 t;
     switch (o->f678) {
     case 0:
@@ -65,12 +65,9 @@ void func_02055088(Obj *o0, Cfg *c0, Lst *l0, s32 minw0)
     b1:
         w = func_02085414(l->s[i], z);
         if (l->t[i] != 0 && c->f2c == 2) {
-            if (l->b50c0 == 1) t = func_020855cc(l->t[i]);
-            else t = func_02085414(l->t[i], 0);
-            w += t;
-            w &= 0xff;
+            if (l->b50c0 == 1) w += func_020855cc(l->t[i]);
+            else w += func_02085414(l->t[i], 0);
             w += c->b30 + c->b31;
-            w &= 0xff;
         }
         if ((s32)w > (s32)maxw) maxw = w;
         i++;
@@ -84,7 +81,8 @@ void func_02055088(Obj *o0, Cfg *c0, Lst *l0, s32 minw0)
             if (l->t[i] != 0) {
                 if (l->b50c0 == 1) w = func_020855cc(l->t[i]);
                 else w = func_02085414(l->t[i], 0);
-                t = (u8)(w + (c->b30 + c->b31));
+                w += c->b30 + c->b31;
+                t = w;
                 if (z < t) z = t;
             }
             i++;

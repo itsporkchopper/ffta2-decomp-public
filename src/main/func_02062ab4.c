@@ -11,7 +11,7 @@ extern void func_02059018(u32 a, u8 *o, u32 r, s32 z);
 extern s32 func_0205e880(u32 a, u8 *o, s32 b, u32 r, u32 h1, u32 h2, s32 z);
 extern s32 func_0205e7b4(u32 a, u8 *o, s32 b, u32 r, u32 h1, u32 h2, s32 z, s32 y, s32 x);
 extern void func_020628dc(u8 *o, u32 r, u32 id, s32 i, BOOL f);
-u32 func_02062ab4(u32 a, u8 *o, u32 id, u32 k, u16 h, u8 mode, s32 flag, V *v)
+u32 func_02062ab4(u32 a, u8 *o, u32 id, u16 k, u16 h, u8 mode, s32 flag, V *v)
 {
     u16 b1;
     u16 b2;

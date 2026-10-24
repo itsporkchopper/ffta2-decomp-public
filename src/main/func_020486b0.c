@@ -1,16 +1,19 @@
 #include "types.h"
+#pragma opt_propagation off
 extern void func_0204867c(u32 c, s32 *r, s32 *g, s32 *b);
 extern void func_0204856c(s32 *o0, s32 *o1, s32 *o2, s32 f0, s32 f1, s32 f2, s32 t0, s32 t1, s32 t2, s32 t);
 void func_020486b0(u16 *dst, u16 *src, u32 tint, s32 t, u32 n)
 {
+    s32 tt;
     s32 R0, G0, B0;
     s32 r, g, b;
     s32 a, c, d;
     u32 i;
-    s32 tt;
-    func_0204867c(tint, &R0, &G0, &B0);
-    tt = t << 12;
+    u32 cnt;
     i = 0;
+    func_0204867c(tint, &R0, &G0, &B0);
+    cnt = n;
+    tt = t << 12;
     goto cond;
 body:
     func_0204867c(src[i], &r, &g, &b);
@@ -36,5 +39,5 @@ body:
     dst[i] = (r >> 12) | ((g >> 12) << 5) | ((b >> 12) << 10);
     i++;
 cond:
-    if (i < n) goto body;
+    if (i < cnt) goto body;
 }

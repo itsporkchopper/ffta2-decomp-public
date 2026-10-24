@@ -71,7 +71,7 @@ extern float _fmul(float a, float b);
 extern s32 _ffix(float a);
 extern void *func_020490e8(void *a, void *b, Vt *v, u32 z);
 extern void *func_0203a7b8(void *a, u32 b, void *c);
-extern void func_02006be8(void *d, const void *s);
+extern void func_02006be8(void *d, const void *s, u32 a);
 extern const u8 data_0211c8f8[];
 extern const u8 data_0211c914[];
 extern const u8 data_0211c930[];
@@ -152,7 +152,7 @@ notgame:
     {
         u32 k = s->h12;
         if (k != 0 && k <= 4) {
-            func_02006be8(l.buf, data_0211c914);
+            func_02006be8(l.buf, data_0211c914, k);
             o->f8 = func_0203a7b8(func_020490e8(l.buf, &l.xx, a0->vt, 1), 0x800, func_020da5b8);
         }
     }

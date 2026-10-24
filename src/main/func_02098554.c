@@ -34,29 +34,28 @@ static inline BOOL bit(void *p, u32 m)
 void *func_02098554(void *a, u8 b, u8 c, u8 d)
 {
     S s;
-    void *p;
     void *q;
     R *r;
     s32 fl;
     func_02009594(&s, 0, 0x24);
+    s.f1c = b;
     s.f1d = c;
     s.f1 = 0x80;
     s.f1e = d;
     s.fe = 1;
-    s.f1c = b;
     s.f1f = 1;
     s.f20 = 0;
     s.f3 = func_020b4e18(a, 0xe);
     s.f3 = func_020b8d64(s.f3, s.fe);
-    p = func_020ba268(b, c);
+    a = func_020ba268(b, c);
     fl = 0;
-    if (bit(p, 0x20)) {
-        if (bit(p, 0x1000)) fl = 1;
+    if (bit(a, 0x20)) {
+        if (bit(a, 0x1000)) fl = 1;
     }
     if (fl != 0) {
-        func_020b4e18(p, 1);
-        s.f20 = ((R *)p)->f8;
-        ((R *)p)->f8 = 0;
+        func_020b4e18(a, 1);
+        s.f20 = ((R *)a)->f8;
+        ((R *)a)->f8 = 0;
     }
     q = func_02093ea4(&s);
     func_020ba740(q);

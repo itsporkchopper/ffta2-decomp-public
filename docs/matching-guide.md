@@ -1260,3 +1260,32 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   in a variable under opt_propagation off. Open: func_0201368c's switch
   builds a d..u jump table (9 cases in 18 slots) where every mwcc version
   tried builds d..o.
+- Batch 411 (10/15): check each callee's real arg count before permuting
+  (func_020290b4 is `(h, f226)`, func_02036aac is `(0, 0x54, p[i])`,
+  func_020140f0 is strcat(dst, src)); this fixed 4 of 15. When the ROM
+  colours a local like a param, add an unused param and use it as that
+  local (func_0202d890 `w` as a 3rd param). Merging same-type locals plus
+  opt_lifetimes off fixed a repeated-block register; `if (x != 0) {call}
+  else {store 0}` arm order decides which hoisted constant comes first.
+  Siblings d250/d574/d890: fix the switch default target first (`case 0:
+  case 1: case 2: default:`), then permute declarations. Write alloc-size
+  sums in layout order (`h16*16 + h16*16`, not `h16*32`).
+- Batch 412 (8/15): in a two-statement product sum `x = p1; x = p2 + x;`
+  mwcc emits p2 as the standalone `mul` and folds p1 into the `mla`, so
+  write the ROM's mla operand first. Then one u32/s32 flip on a local
+  that only feeds a multiply fixed a register swap; search signedness
+  exhaustively (greedy misses it). Moving `i = 1;` past a predicated
+  `if (n == 0) n = 0x10;` (right before a goto) fixed a constant-copy
+  order; statement hills that stop at the `if` cannot find this. A local
+  `E *e = (E *)(g + 0x5c)` for the first access plus the second written
+  inline (`((E *)(g + 0x5c))[i].b`) under opt_propagation off stopped an
+  unwanted mla fusion. Open: register rotation of mul-loop temps
+  (func_02036590/02036640/02036690) with the right instruction order.
+- Batch 414 (11/15): to keep a hoisted base+const pointer that mwcc
+  folds into each use, assign it again at the call (`Q *q = &o->q; ...
+  f(q = &o->q, ..)`). Indexing arrays and fields inline (`n->e[i].v`,
+  `((Nd **)(a + 0x25b4))[i]`) instead of through a hoisted local, then
+  re-sweeping pragmas, fixed 4. Check GX/volatile store sequences against
+  the ROM first (one draft had two stores swapped); moving a pure
+  computation after a volatile store fixed registers. A spelling that
+  only ties the score can still match after a full pragma sweep.

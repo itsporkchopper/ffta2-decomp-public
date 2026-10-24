@@ -35,9 +35,8 @@ b2:
         t = list[j];
         if (t != 0) {
             if (((u8 *)func_020b5424(t, 0x45))[1] == 4) {
-                out[w] = t;
+                out[w++] = t;
                 list[j] = 0;
-                w++;
                 goto next;
             }
         }
@@ -52,25 +51,22 @@ c2:
         t = list[0];
         if (t == 0) goto end;
         if (func_0205cc84(t, (s8)p[0], (s8)p[1]) == 0) goto next;
-        out[w] = t;
+        out[w++] = t;
         list[0] = 0;
-        w++;
     } else if (f & 0x2) {
         func_020110d0(list, n, 4, func_02063058, 0);
         t = list[0];
         if (t == 0) goto end;
         if (func_0205cc84(t, (s8)p[0], (s8)p[1]) == 0) goto next;
-        out[w] = t;
+        out[w++] = t;
         list[0] = 0;
-        w++;
     } else {
         func_020110d0(list, n, 4, func_02063100, 0);
         t = list[0];
         if (t == 0) goto end;
         if (func_0205cc84(t, (s8)p[0], (s8)p[1]) == 0) goto next;
-        out[w] = t;
+        out[w++] = t;
         list[0] = 0;
-        w++;
     }
 next:
     i++;
