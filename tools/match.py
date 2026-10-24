@@ -9,6 +9,8 @@
                                   aligning both listings (0 = MATCH); use it
                                   to rank variants in order/permutation searches
     match.py add FUNC...          register each FUNC's source as a complete delinks file
+    match.py args FUNC [SRC]      per call: registers the ROM sets up, what the
+                                  callee reads, and the draft's argument counts
     match.py next [MODULE] [N]    list unmatched functions, smallest first
 
 A function matches when every byte equals the original, except at relocation
@@ -280,9 +282,8 @@ def check(func: str, src: Path | None, mwcc: str, quiet: bool = False) -> bool:
     return False
 
 
-def show_asm(func: str):
-    syms = load_symbols()
-    sym = syms.get(func) or sys.exit(f"unknown symbol {func}")
+def asm_lines(func: str) -> list[str] | None:
+    """The function's reference disassembly lines, or None if not found."""
     ref = ROOT / "build/asm_ref"
     if not ref.exists():
         subprocess.run([str(TOOLS / "dsd"), "dis", "--config-path", str(CONFIG / "config.yaml"),
@@ -295,9 +296,17 @@ def show_asm(func: str):
                 j = i
                 while j < len(lines) and not re.match(rf"^\s+(arm|thumb)_func_end {re.escape(func)}$", lines[j]):
                     j += 1
-                print("\n".join(lines[i:j + 1]))
-                return
-    sys.exit(f"{func} not found in {ref}")
+                return lines[i:j + 1]
+    return None
+
+
+def show_asm(func: str):
+    syms = load_symbols()
+    syms.get(func) or sys.exit(f"unknown symbol {func}")
+    lines = asm_lines(func)
+    if lines is None:
+        sys.exit(f"{func} not found in {ROOT / 'build/asm_ref'}")
+    print("\n".join(lines))
 
 
 DELINK_FILE_RE = re.compile(r"^(\S.*):$")
@@ -423,6 +432,9 @@ def main(argv):
             add(name, mwcc)
     elif op == "remove":
         remove(argv[1])
+    elif op == "args":
+        import callargs
+        callargs.report(argv[1], Path(argv[2]) if len(argv) > 2 else None)
     elif op == "next":
         next_unmatched(argv[1] if len(argv) > 1 else None, int(argv[2]) if len(argv) > 2 else 20)
     else:
