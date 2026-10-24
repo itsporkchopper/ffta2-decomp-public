@@ -126,6 +126,9 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
     `p = a->f; if (!p) return; g(p, ...)`; `if ((c = s[i]) != 0)` with
     `u8 c` (func_0204a954, batch 413).
   - a constant shared with a preceding `str` or `mov r0,#K`: `f(p, 1)`;
+    a pointer shared with a preceding global store:
+    `func_0200a640(data_0211ede0)` fixed 20 differences in
+    func_02009e18 (batch 604);
     a hidden 0: `f(b, 0)` (func_020fa2ac, batch 424); a dead `mov r3,rX`:
     a hidden 4th arg; a pool register live at the `bl`: a pointer arg
     (batch 405); a bitfield word in r0: the struct by value (batch 404).
@@ -185,6 +188,12 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   full struct layout alone scored 4, then the enum matched with lifetimes
   and strength_reduction off. Signed long and register spellings stayed
   4 (batch 603).
+- Clipping coordinate stores can need both natural x/y store order and
+  an existing integer temporary declared as an enum with
+  `MIN = (-2147483647 - 1), MAX = 2147483647`. This matched
+  func_01ff98bc with enum t; func_01ffa5b4 also reuses enum a2n for the
+  final x3/y3 loads. Both use lifetimes, strength_reduction and
+  propagation off; natural order alone did not match (batch 604).
 - Adding an unused local changes colouring under lifetimes off (one went
   4 -> 46), so dummy declarations are a search lever (batch 461).
 - `#pragma opt_lifetimes off`: first-declared locals get the lowest
@@ -303,6 +312,9 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   `extern T sym[]` indexed (`g[2]`) instead of a scalar or padded struct
   fixed pool order and loads above stores to another global
   (batches 419, 423).
+  This also works for an anonymous struct: `data_02128014[]` with `[0]`
+  accesses fixed the request-handle load/base ordering in func_02025cbc
+  (batch 604).
 - A struct-typed extern (`extern G data_X;` with `.h0`, not `extern s16`
   plus a cast) makes fields disjoint (batch 426); `y = data_X;` with
   `extern S4 data_X;` gives the paired ldrb/strb copy (batch 439).
@@ -589,7 +601,10 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   func_02072ffc.
 - `and #255` kept before `strb` of asr'd bytes: func_02087d20,
   func_020e72e0 (batch 437).
-- A jump table spanning d..u (9 cases in 18 slots) where every mwcc
-  version builds d..o: func_0201368c (batch 410).
+- Formatter func_0201368c: ROM jump table spans d..u (9 cases in 18
+  slots); the earlier flat-switch draft built d..o across tested mwcc
+  versions (batch 410). Batch 604's explicit signed dispatch has the
+  correct 0x824 size and matching conversion bodies, with score 8 left
+  in the dispatch.
 - Matches only with mwcc 2.0/sp1p6 or later; no per-file compiler
   override: func_0206e8f8 (batch 435).

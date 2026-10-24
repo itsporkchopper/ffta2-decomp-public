@@ -1,19 +1,19 @@
 # Handoff
 
-State as of 2026-10-24 (local matching session, batches 601-603).
+State as of 2026-10-24 (local matching session, batches 601-604).
 Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
 
-- Matching decomp: 7110/7626 functions (93.2%), 1,112,812/1,508,502 bytes
-  (73.8%). `ninja` rebuilds a ROM with the original SHA-1
+- Matching decomp: 7114/7626 functions (93.3%), 1,117,492/1,508,502 bytes
+  (74.1%). `ninja` rebuilds a ROM with the original SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
 - Per module (`python3 tools/progress.py`):
 
   | module | funcs | notes |
   |---|---|---|
-  | main | 5863/6243 | rounds 1-3 done; near batches 601-603 done |
-  | itcm | 53/60 | leftovers only |
+  | main | 5865/6243 | near batches 601-603 and mid batch 604 done |
+  | itcm | 55/60 | two clipping routines matched in batch 604 |
   | ov000 | 65/81 | leftovers only |
   | ov002 | 1/1 | complete |
   | ov003 | 89/116 | leftovers only |
@@ -147,8 +147,13 @@ Current batches (`batches_by_score.py 600`, 349 functions over 4 bytes
 before batch 601): 600 new-small (4), 601-603 near (38), 604-610 mid
 (102), 611-624 far (166), 625-663 far-big (39, one each). Near batches
 601-603 are complete: func_02084408, func_ov004_021339e0 and
-func_ov007_02136304 matched. Next: 604 (mid, 15), followed by 605-610.
+func_ov007_02136304 matched. Mid batches 604-610 follow that near pass.
 Keep the new-small/far/far-big groups for later.
+
+Mid batch 604 is complete: 4/15 matched (func_01ff98bc, func_01ffa5b4,
+func_02009e18, func_02025cbc). Draft improvements: func_020261f4 14 to 11,
+func_0201368c 9 to 8, func_02035660 14 to 12. Next: 605 (mid, 15), then
+606-610. Source checks and reports use scorer v2.
 
 The user requested a model comparison, with a GPT-6.1-Sol integrator:
 
@@ -157,6 +162,7 @@ The user requested a model comparison, with a GPT-6.1-Sol integrator:
 | 601 | inherited, then GPT-6-Astra High | 1/15 | 42 to 40 |
 | 602 | GPT-6.1-Sol High throughout | 1/15 | 43 to 39 |
 | 603 | GPT-6.1-Sol High throughout | 1/8 | 26 to 22 |
+| 604 | GPT-6.1-Sol High throughout | 4/15 | 156 to 104 |
 
 Astra handled the final five functions of 601; none of those five matched.
 Batch 602 took 48m37s from first worker start to last finish
@@ -166,8 +172,14 @@ Batch 603 took 39m06s (19:44:57-20:24:03 UTC); a signed enum local fixed
 the long-open reused-register case in func_ov007_02136304. Selected 603
 follow-ups used `--modes pragma,mutate` to reserve time for rewrites after
 default order/decl stages could consume a pragma set's deadline.
+Batch 604 took 51m15s (20:39:17-21:30:32 UTC). Verified enum/store-order
+evidence transferred between workers and matched both ITCM clipping
+routines. A live pointer argument and global-array alias spelling matched
+the two main functions. Invalid byte truncation was rejected despite a
+lower automatic score; the valid func_0202d250 draft remains at 8.
 Different functions, mixed workers in 601, shared machine load, focused
-search modes and tool changes prevent a controlled A/B conclusion.
+search modes and tool changes (including the deadline fix during 604)
+prevent a controlled A/B conclusion.
 Keep one active `search.py` process per worker, with `--time 600 -j 4`.
 Earlier sessions exceeded a
 load average of 200 on 10 cores with 11 agents and stalled their searches.
@@ -179,6 +191,12 @@ saved-register swap; the lowest-scoring draft remains unregistered. See
 docs/attempts.tsv for this and the other completed attempts.
 
 Integrator notes:
+- `search.py` now checks its deadline between evaluation batches of at
+  most `2 * jobs` variants; one in-flight batch may finish after the
+  deadline. Previously a whole queued batch drained unchecked, causing
+  14-15 minute searches for `--time 600`. Two subsequent full-budget
+  baselines completed in 600.25 and 600.3 seconds. Regression suite:
+  `python3 -m unittest discover -s tools/tests -v` (two tests).
 - `sh tools/integrate.sh` exits non-zero unless the build prints the OK
   SHA-1 line; run `(sh tools/integrate.sh || sh tools/integrate.sh) && git
   commit ...`. A run can fail once when it catches an agent mid-write.

@@ -1562,3 +1562,15 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   score26 to22; 39m06s from first worker start to last finish, overlapping
   batch602 linking. Different functions and search modes make model
   comparisons uncontrolled.
+- Batch 604 (mid, 4/15): Both ITCM clipping routines matched natural
+  coordinate order plus full signed-range enum locals under
+  lifetimes/strength_reduction/propagation off; 01ffa5b4 also reuses an
+  existing enum temporary for final coordinate loads. Verified fix
+  transferred between workers. Passing the live startup pointer fixed
+  02009e18 (20->0); anonymous global struct array with [0] fixed 02025cbc
+  (7->0). Valid draft gains:020261f4 14->11,0201368c 9->8,02035660 14->12;
+  rejected d250 byte truncation despite lower score. Evaluator queued
+  whole batches past deadlines (14-15min for600s); bounded2*jobs dispatch
+  now checks between batches. Regression red->green,2tests pass, real600s
+  searches finish near600s. Sol High4/15,16232bytes,score156 to104,51m15s
+  recorded worker window.
