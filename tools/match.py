@@ -11,6 +11,9 @@
     match.py add FUNC...          register each FUNC's source as a complete delinks file
     match.py args FUNC [SRC]      per call: registers the ROM sets up, what the
                                   callee reads, and the draft's argument counts
+    match.py diff FUNC [SRC]      kind of difference left: size, pool, registers,
+                                  slots, schedule or mixed (see tools/diffkind.py)
+    match.py siblings FUNC [N]    matched functions with similar callees and shape
     match.py next [MODULE] [N]    list unmatched functions, smallest first
 
 A function matches when every byte equals the original, except at relocation
@@ -453,6 +456,12 @@ def main(argv):
             add(name, mwcc)
     elif op == "remove":
         remove(argv[1])
+    elif op == "diff":
+        import diffkind
+        diffkind.report(argv[1], Path(argv[2]) if len(argv) > 2 else None, mwcc)
+    elif op == "siblings":
+        import siblings
+        siblings.report(argv[1], int(argv[2]) if len(argv) > 2 else 8)
     elif op == "args":
         import callargs
         callargs.report(argv[1], Path(argv[2]) if len(argv) > 2 else None)
