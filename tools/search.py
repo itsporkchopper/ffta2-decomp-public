@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Search source variants of one function for a lower match score.
 
-    search.py FUNC [--src FILE] [--modes pragma,type,order,decl] [--time SECS]
+    search.py FUNC [--src FILE] [--modes pragma,type,order,decl,mutate] [--time SECS]
               [-j JOBS] [--allow-store-reorder] [--out DIR]
 
-Default: all four modes, 600 s, 2 jobs, input = the function's src/ draft.
+Default: all five modes, 600 s, 2 jobs, input = the function's src/ draft.
 Never writes src/ and never registers anything: the best variant goes to
 build/search/FUNC/best.c (plus a diff on stdout); `match.py check` it, read
 it, then copy it into src/ yourself.
@@ -19,6 +19,12 @@ Modes, in the order they run:
           two-move steps; equal scores are accepted (bounded plateau walk)
   decl    permutations of the top declaration block (multi-variable
           declarations are split one per line first)
+  mutate  behaviour-preserving rewrites, each followed by a short order
+          climb: an unused s32/u8 local at each declaration position;
+          inlining a temp assigned once and read on one later line (with
+          and without its declaration); a duplicate of a store, right
+          after it or copied earlier in its block; an `extern T x;` as
+          `extern T x[];` indexed [0]; an `|=`/`&=` constant split in two
 
 Cost = match.py score + 2 per 4 bytes of size difference. Moves keep
 semantics conservatively: a line never crosses braces, labels,
@@ -111,9 +117,25 @@ def _has_mem(expr: str, locals_: set[str]) -> bool:
     return False
 
 
+PATH_RE = re.compile(r"(?<![\w.>])([A-Za-z_]\w*(?:\.\w+)+)")
+
+
 def _idents(expr: str) -> set[str]:
-    return {n for n in IDENT_RE.findall(expr)
-            if n not in KEYWORDS and n not in TYPENAMES and not re.search(rf"\b{n}\s*\(", expr)}
+    """Variables an expression reads; `s.f` on a local struct counts as the
+    path `s.f`, so different fields of one struct do not conflict."""
+    paths = set(PATH_RE.findall(expr))
+    bare = PATH_RE.sub(" ", expr)
+    names = {n for n in IDENT_RE.findall(bare)
+             if n not in KEYWORDS and n not in TYPENAMES and not re.search(rf"\b{n}\s*\(", bare)}
+    return names | {p for p in paths if p.split(".")[0] not in KEYWORDS | TYPENAMES}
+
+
+def _overlap(a: set[str], b: set[str]) -> bool:
+    for x in a:
+        for y in b:
+            if x == y or x.startswith(y + ".") or y.startswith(x + "."):
+                return True
+    return False
 
 
 def typedef_names(text: str) -> set[str]:
@@ -171,8 +193,8 @@ def analyse(line: str, locals_: set[str]) -> Info:
                 inf.store_lhs.append(target)
                 inf.reads |= _idents(target)
             else:
-                inf.writes.add(target.split(".")[0])
-                inf.reads.add(target.split(".")[0])
+                inf.writes.add(target)
+                inf.reads.add(target)
         parts = ASSIGN_RE.split(stmt)
         # parts: lhs, op, lhs2, op2, ..., rhs
         lhss = parts[0:-1:2] if len(parts) > 1 else []
@@ -185,7 +207,9 @@ def analyse(line: str, locals_: set[str]) -> Info:
                 inf.reads |= _idents(lhs)
                 inf.memr |= op != "="
             else:
-                base = lhs.split(".")[0].strip("() ")
+                base = lhs.strip("() ")
+                if not re.fullmatch(r"[A-Za-z_]\w*(?:\.\w+)*", base):
+                    base = base.split(".")[0]
                 inf.writes.add(base)
                 if op != "=":
                     inf.reads.add(base)
@@ -197,7 +221,7 @@ def analyse(line: str, locals_: set[str]) -> Info:
 
 
 def conflict(a: Info, b: Info, allow_store_reorder: bool) -> bool:
-    if a.writes & (b.reads | b.writes) or b.writes & a.reads:
+    if _overlap(a.writes, b.reads | b.writes) or _overlap(b.writes, a.reads):
         return True
     if a.call or b.call:
         other = b if a.call else a
@@ -558,13 +582,158 @@ class Search:
         return best_t, best_c
 
 
+    # -- mutate: spelling rewrites that keep behaviour
+    def _decl_block(self, lines, infos, lo, hi) -> list[int]:
+        idx = []
+        for i in range(lo, hi):
+            if infos[i].blank:
+                continue
+            if infos[i].decl and not infos[i].barrier:
+                idx.append(i)
+            else:
+                break
+        return idx
+
+    def mutations(self, text: str) -> list[tuple[str, str]]:
+        m = self._model(text)
+        if m is None:
+            return []
+        src, lines, infos = m
+        lo, hi = src.body
+        out = []
+        decls = self._decl_block(lines, infos, lo, hi)
+        indent = "    "
+        if decls:
+            indent = lines[decls[0]][:len(lines[decls[0]]) - len(lines[decls[0]].lstrip())]
+        # 1. an unused local at each position of the declaration block
+        positions = [decls[0] + k for k in range(len(decls) + 1)] if decls else [lo]
+        for ty in ("s32", "u8"):
+            for pos in positions:
+                l2 = lines[:pos] + [f"{indent}{ty} dummy_;"] + lines[pos:]
+                out.append(("\n".join(l2), f"unused {ty} local at line {pos + 1}"))
+        # 2. inline a temp that is assigned once and read on one later line
+        params = set(params_of(src))
+        locs = local_names(lines, src.body, [])
+        body = range(lo, hi)
+        for i in body:
+            s = strip_comment(lines[i]).strip()
+            mm = re.fullmatch(r"([A-Za-z_]\w*)\s*=\s*([^=;][^;]*);", s)
+            if not mm or infos[i].barrier or infos[i].call:
+                continue
+            var, expr = mm.group(1), mm.group(2).strip()
+            if var in params or var not in locs or re.search(r"\+\+|--|(?<![=!<>])=(?!=)", expr):
+                continue
+            pat = re.compile(rf"\b{var}\b")
+            uses = [j for j in body if j != i and pat.search(strip_comment(lines[j]))
+                    and not infos[j].decl]
+            if len(uses) != 1 or uses[0] < i:
+                continue
+            j = uses[0]
+            # the definition must be movable down to the use without crossing anything
+            ok = all(not infos[k].barrier and not conflict(infos[i], infos[k], False)
+                     for k in range(i + 1, j))
+            if not ok or infos[j].barrier and not re.search(r"\b(if|while|return)\b", lines[j]):
+                continue
+            if re.match(rf"\s*{var}\s*(=[^=]|\+\+|--|[+\-*/%&|^]=)", strip_comment(lines[j]).strip()):
+                continue  # the use line also writes var
+            l2 = lines[:]
+            l2[j] = pat.sub(f"({expr})", lines[j])
+            del l2[i]
+            out.append(("\n".join(l2), f"inline {var} = {expr[:40]} into line {j + 1}"))
+            for d in decls:
+                if declared_names(strip_comment(lines[d]).strip().rstrip(";")) == [var] and "=" not in lines[d]:
+                    l3 = l2[:d] + l2[d + 1:] if d < i else l2
+                    out.append(("\n".join(l3), f"inline {var} into line {j + 1} and drop its declaration"))
+        # 3. a duplicate of a store, earlier in its block or right after itself
+        for s_i in body:
+            a = infos[s_i]
+            s_txt = strip_comment(lines[s_i]).strip()
+            plain = re.fullmatch(r"[^=;]+[^=!<>+\-*/%&|^]=[^=][^;]*;", s_txt) is not None
+            field = bool(a.writes) and all("." in w for w in a.writes) and not _overlap(a.writes, a.reads)
+            if a.barrier or a.call or a.memr or a.decl or not plain or not (
+                    (a.memw and not a.writes) or (field and not a.memw)):
+                continue
+            out.append(("\n".join(lines[:s_i + 1] + [lines[s_i]] + lines[s_i + 1:]),
+                        f"duplicate store at line {s_i + 1}"))
+            k = s_i - 1
+            while k >= lo and not infos[k].barrier and not infos[k].decl:
+                if not infos[k].blank and conflict(a, infos[k], self.asr):
+                    break
+                l2 = lines[:k] + [lines[s_i]] + lines[k:]
+                out.append(("\n".join(l2), f"copy store line {s_i + 1} to before line {k + 1}"))
+                k -= 1
+            k = s_i + 1
+            while k < hi and not infos[k].barrier:
+                if not infos[k].blank and conflict(a, infos[k], self.asr):
+                    break
+                l2 = lines[:k + 1] + [lines[s_i]] + lines[k + 1:]
+                out.append(("\n".join(l2), f"copy store line {s_i + 1} to after line {k + 1}"))
+                k += 1
+        # 4. a scalar or struct extern declared as an array and indexed [0]
+        for i in range(0, src.def_idx):
+            mm = re.match(r"^(\s*extern\s+(?:const\s+|volatile\s+)*[A-Za-z_]\w*\s+)([A-Za-z_]\w*)\s*;\s*$", lines[i])
+            if not mm:
+                continue
+            name = mm.group(2)
+            l2 = lines[:]
+            l2[i] = f"{mm.group(1)}{name}[];"
+            for k in range(lo, hi):
+                l2[k] = re.sub(rf"\b{name}\b(?!\s*\[)", f"{name}[0]", l2[k])
+            out.append(("\n".join(l2), f"extern {name} as an array"))
+        # 5. split an |= / &= constant into two statements
+        for i in body:
+            mm = re.match(r"^(\s*)(.+?)\s*(\|=|&=)\s*(0x[0-9a-fA-F]+|\d+)\s*;\s*$", lines[i])
+            if not mm or infos[i].barrier:
+                continue
+            c = int(mm.group(4), 0)
+            ind, lhs, op = mm.group(1), mm.group(2), mm.group(3)
+            if op == "&=":
+                c = ~c & 0xffffffff
+            seen = set()
+            for sh in range(0, 32, 2):
+                part = c & (0xff << sh) & 0xffffffff
+                rest = c & ~part & 0xffffffff
+                if not part or not rest or part in seen:
+                    continue
+                seen.add(part)
+                for x, y in ((part, rest), (rest, part)):
+                    vx, vy = (x, y) if op == "|=" else (~x & 0xffffffff, ~y & 0xffffffff)
+                    l2 = lines[:i] + [f"{ind}{lhs} {op} {vx:#x};", f"{ind}{lhs} {op} {vy:#x};"] + lines[i + 1:]
+                    out.append(("\n".join(l2), f"split {op} constant at line {i + 1}"))
+        return out
+
+    def mutate(self, text: str, cost: int, rounds: int = 3) -> tuple[str, int]:
+        """Try every single rewrite; keep strict improvements, and run a
+        short order climb on the best few even when they score worse alone."""
+        for _ in range(rounds):
+            if self.ev.time_left() <= 0:
+                break
+            ms = self.mutations(text)
+            if not ms:
+                break
+            costs = self.ev.many([m[0] for m in ms])
+            ranked = sorted(zip(costs, range(len(ms))))
+            improved = False
+            for c, k in ranked[:3]:
+                if self.ev.time_left() <= 0:
+                    break
+                t2, c2 = ms[k][0], c
+                self.consider(t2, c2, ms[k][1])
+                t3, c3 = self.order(t2, c2, plateau=5, pairs=40)
+                if c3 < cost:
+                    text, cost, improved = t3, c3, True
+                    break
+            if not improved:
+                break
+        return text, cost
+
 # --------------------------------------------------------------------------
 
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("func")
     ap.add_argument("--src")
-    ap.add_argument("--modes", default="pragma,type,order,decl")
+    ap.add_argument("--modes", default="pragma,type,order,decl,mutate")
     ap.add_argument("--time", type=float, default=600)
     ap.add_argument("-j", "--jobs", type=int, default=2)
     ap.add_argument("--allow-store-reorder", action="store_true")
@@ -613,6 +782,8 @@ def main(argv):
                 t, c = s.order(t, c)
             if "decl" in modes:
                 t, c = s.decl(t, c)
+            if "mutate" in modes:
+                t, c = s.mutate(t, c)
             if "type" in modes and "order" in modes and ev.time_left() > 0:
                 t, c = s.types(t, c)
             if s.best_cost == 0:
