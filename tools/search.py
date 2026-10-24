@@ -60,6 +60,7 @@ ASSIGN_RE = re.compile(r"(<<=|>>=|[+\-*/%&|^]=|(?<![=!<>])=(?!=))")
 IDENT_RE = re.compile(r"(?<![\w.>])([A-Za-z_]\w*)(?!\w)")
 
 WORKER = {}
+TYPENAMES: set[str] = set()  # typedef names of the file being searched
 
 
 # --------------------------------------------------------------------------
@@ -104,13 +105,21 @@ def _has_mem(expr: str, locals_: set[str]) -> bool:
         if ch == "*" and _is_unary_star(expr, i):
             return True
     for name in IDENT_RE.findall(expr):
-        if name not in KEYWORDS and name not in locals_ and not re.search(rf"\b{name}\s*\(", expr):
+        if name not in KEYWORDS and name not in TYPENAMES and name not in locals_ \
+                and not re.search(rf"\b{name}\s*\(", expr):
             return True  # a global
     return False
 
 
 def _idents(expr: str) -> set[str]:
-    return {n for n in IDENT_RE.findall(expr) if n not in KEYWORDS and not re.search(rf"\b{n}\s*\(", expr)}
+    return {n for n in IDENT_RE.findall(expr)
+            if n not in KEYWORDS and n not in TYPENAMES and not re.search(rf"\b{n}\s*\(", expr)}
+
+
+def typedef_names(text: str) -> set[str]:
+    names = set(re.findall(r"\}\s*([A-Za-z_]\w*)\s*;", text))
+    names |= set(re.findall(r"typedef\s+[^;{}]*?\b([A-Za-z_]\w*)\s*;", text))
+    return names
 
 
 def declared_names(stmt: str) -> list[str]:
@@ -265,14 +274,23 @@ def split_decls(lines: list[str], body: tuple[int, int]) -> list[str]:
     return out
 
 
+PRAGMA_RE = re.compile(r"\s*#pragma\s+opt_\w+\s+(off|on|reset)\s*$")
+
+
 def set_pragmas(lines: list[str], def_idx: int, offs: list[str]) -> tuple[list[str], int]:
-    """Replace file-level opt_* pragmas before the definition with `offs`."""
-    keep = [l for l in lines[:def_idx]
-            if not re.match(r"\s*#pragma\s+opt_\w+\s+(off|on|reset)\s*$", l)]
-    tail = [l for l in lines[def_idx:]
-            if not re.match(r"\s*#pragma\s+opt_\w+\s+(reset)\s*$", l)]
-    head = keep + [f"#pragma {p} off" for p in offs]
-    return head + tail, len(head)
+    """Replace file-level opt_* pragmas before the definition with `offs`,
+    placed where the draft had its first one (else after the last
+    #include, else just before the definition)."""
+    head = lines[:def_idx]
+    first = next((i for i, l in enumerate(head) if PRAGMA_RE.match(l)), None)
+    if first is None:
+        incs = [i for i, l in enumerate(head) if l.lstrip().startswith("#include")]
+        first = incs[-1] + 1 if incs else def_idx
+    before = [l for l in head[:first] if not PRAGMA_RE.match(l)]
+    after = [l for l in head[first:] if not PRAGMA_RE.match(l)]
+    tail = [l for l in lines[def_idx:] if not re.match(r"\s*#pragma\s+opt_\w+\s+reset\s*$", l)]
+    new_head = before + [f"#pragma {p} off" for p in offs] + after
+    return new_head + tail, len(new_head)
 
 
 def current_pragmas(lines: list[str], def_idx: int) -> list[str]:
@@ -367,6 +385,10 @@ class Search:
             lines, _ = set_pragmas(src.lines, src.def_idx, s)
             variants.append((s, "\n".join(lines)))
         costs = self.ev.many([v[1] for v in variants])
+        cur_cost = costs[[tuple(sorted(v[0])) for v in variants].index(tuple(sorted(cur)))]
+        if cur_cost != self.ev.one(text):
+            self.log(f"warning: the draft's own pragma set scores {cur_cost} once rewritten, "
+                     f"{self.ev.one(text)} as given (pragma placement or a reset matters)")
         ranked = sorted(zip(costs, [v[0] for v in variants], [v[1] for v in variants]), key=lambda x: x[0])
         for c, s, t in ranked[:1]:
             self.consider(t, c, f"pragmas {s or 'none'}")
@@ -412,6 +434,8 @@ class Search:
 
     # -- order
     def _model(self, text: str):
+        TYPENAMES.clear()
+        TYPENAMES.update(typedef_names(text))
         src = Source(text, self.func)
         if not src.body_ok:
             return None
