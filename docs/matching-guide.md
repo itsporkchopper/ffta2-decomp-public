@@ -1554,3 +1554,13 @@ call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
   from allocation diffs. Climbs must keep scalar data dependencies and
   memory store order; an unchecked climb reported invalid reorders as
   improvements.
+- Batch 444 (far, 4/12): under opt_lifetimes off, `list[i++] = x` pushes
+  i to the lowest register; `list[i] = x; i++;` restores declaration-order
+  registers. A loop base assigned right after the loop label (`body: d10
+  = d + 10;`) gets hoisted after the counter copy, fixing the preheader
+  order. A store-order climb also fixes the order constants are built.
+  mwcc does not inline a static inline called from inside another
+  inlined static inline; `#pragma always_inline on` or macros do.
+  `ents[(u32)i].f` stops CSE of a repeated `i*stride` mul (76 -> 8).
+  Hoisted non-immediate constants from one pool word matched with the loop
+  in goto form under strength_reduction + lifetimes + common_subs off.

@@ -1,3 +1,5 @@
+#pragma opt_strength_reduction off
+#pragma always_inline on
 #include "types.h"
 #pragma opt_common_subs off
 typedef struct { s16 x, y, z; } V3s;
@@ -113,10 +115,9 @@ static inline void mkquad(A *a, s32 i, s32 val, Pt *o, Quad *q)
     q->v[3].z = 0;
 }
 
-static inline s32 fxr(float x)
+static inline s32 fxr(float v)
 {
-    float v = 0.01f * x;
-    if (v > 0.0f) v = 4096.0f * v + 0.5f;
+    if (v > 0.0f) v = 0.5f + 4096.0f * v;
     else v = 4096.0f * v - 0.5f;
     return (s32)v;
 }
@@ -225,9 +226,9 @@ ca:         if (i < g[0x2b8] - 1) goto ba;
                 s32 vx, vy, z;
                 func_ov000_01fff130(&v8c, e, a->f28);
                 vx = v8c.x;
-                v8c.x = fxm(vx, fxr(1 << b));
+                v8c.x = fxm(vx, fxr(f1));
                 vy = v8c.y;
-                v8c.y = fxm(vy, fxr(1 << q144.b10));
+                v8c.y = fxm(vy, fxr(f2));
                 v8c.x = v8c.x + *(s32 *)((u8 *)a + 0x218 + j * 8);
                 v8c.y = v8c.y + *(s32 *)((u8 *)a + 0x21c + j * 8);
                 z = 1 << (q144.b10 + 12 + v8c.y);
