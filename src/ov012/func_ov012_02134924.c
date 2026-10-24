@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 
 typedef struct C {
     u8 pad0[0x1c];
@@ -176,8 +177,8 @@ s32 func_ov012_02134924(O *o, M *m)
             s32 v = m->w8;
             q = v / dv;
             r = v % dv;
-            buf[1] = q | (r << 16);
             buf[0] = 0x12;
+            buf[1] = q | (r << 16);
             func_020b2800(o->wa0, buf);
             break;
         }

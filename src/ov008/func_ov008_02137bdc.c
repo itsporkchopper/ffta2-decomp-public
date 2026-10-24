@@ -107,10 +107,10 @@ void func_ov008_02137bdc(u32 a0, u32 a1)
     FILL(7)
     FILL(8)
     FILL(9)
-    data_ov008_02139b6d[idx] = 0;
+    ((volatile u8 *)data_ov008_02139b6d)[idx] = 0;
+    ((volatile S *)&data_ov008_02139b60)->f8 = 0;
     data_ov008_02139b60.f13 = 0;
     *(u16 *)(data_ov008_02139b40 + 0x18ba) = 0;
-    data_ov008_02139b60.f8 = 0;
     data_ov008_02139b60.flag1 = 0;
     data_ov008_02139b60.f14 = 0;
     i = 0;

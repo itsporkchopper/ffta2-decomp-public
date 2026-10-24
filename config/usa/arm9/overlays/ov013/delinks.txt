@@ -511,3 +511,11 @@ src/ov013/func_ov013_02134fd0.c:
 src/ov013/func_ov013_02135498.c:
     complete
     .text       start:0x02135498 end:0x021354f0
+
+src/ov013/func_ov013_02133f30.c:
+    complete
+    .text       start:0x02133f30 end:0x02133fa0
+
+src/ov013/func_ov013_02133dc8.c:
+    complete
+    .text       start:0x02133dc8 end:0x02133f30

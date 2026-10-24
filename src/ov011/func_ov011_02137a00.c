@@ -135,8 +135,11 @@ s32 func_ov011_02137a00(Self *self) {
     }
     func_020b0b90(o, v);
     func_020b0b7c(o, r5);
-    r4 = self->h22;
-    func_020b278c(self, self->h1c, func_020e0ea0(0) - r4 - 1, self->h20, r4);
+    {
+        u16 h22 = self->h22;
+        s16 y = func_020e0ea0(0) - h22 - 1;
+        func_020b278c(self, self->h1c, y, self->h20, h22);
+    }
     func_020b4c84(self->rec, self->x88, 0xffff, 0);
     func_ov011_02134c28(self);
     return 0;

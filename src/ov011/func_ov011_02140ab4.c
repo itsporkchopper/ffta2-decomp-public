@@ -31,6 +31,12 @@ extern void func_020a2b54(s32);
 extern void func_ov011_02140904(Self *);
 extern void func_020a06a0(s16 *, s32, s16 *);
 
+static inline s32 hit(s32 x, s32 y, s32 l, s32 tp, s32 r, s32 bt)
+{
+    if (x < l || x > r) return 0;
+    if (y < tp || y > bt) return 0;
+    return 1;
+}
 s32 func_ov011_02140ab4(Self *self) {
     P *r4 = self->p6c;
     u32 r5 = func_0201ead8();
@@ -42,7 +48,6 @@ s32 func_ov011_02140ab4(Self *self) {
     s32 right;
     s32 top;
     s32 bottom;
-    s32 t;
     s16 s8;
     s16 s6;
     s16 s4;
@@ -61,14 +66,7 @@ s32 func_ov011_02140ab4(Self *self) {
                 top = s2 - 8;
                 right = left + 0x20;
                 bottom = top + 0x10;
-                if (b[1] < left || b[1] > right) {
-                    t = 0;
-                } else if (b[0] < top || b[0] > bottom) {
-                    t = 0;
-                } else {
-                    t = 1;
-                }
-                if (t != 0) {
+                if (hit(b[1], b[0], left, top, right, bottom)) {
                     r5 = 1;
                 }
             }

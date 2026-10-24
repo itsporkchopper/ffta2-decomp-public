@@ -47,54 +47,59 @@ extern void func_02102670(BG *, s32);
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
 void func_ov006_021346dc(s32 mode)
 {
+    s32 id;
+    s32 v;
+    s32 c;
+    u16 *map2;
+    u8 *w;
+    s32 i;
+    s32 a;
     s32 m1;
     BG *bg;
     s32 sv;
-    u8 *w;
-    u16 *map;
-    u16 *map2;
-    s32 a, b, c;
-    s32 i;
-    s32 flag;
-    s32 v;
-    s32 id;
-    s32 y;
-    u8 *q;
 
     w = func_020e89a0();
     sv = func_020e8ab8(func_020d0c50(0x16));
     func_ov006_02133edc(1);
     func_ov006_02133f20();
-    map = data_ov006_02136200->bg[0].f18;
+    id = (s32)data_ov006_02136200->bg[0].f18;
     if (mode == 0) {
         bg = &data_ov006_02136200->bg[1];
     } else {
         func_ov006_02134234();
         bg = &data_ov006_02136200->bg[2];
     }
-    a = 0;
-    b = a;
-    c = a;
-    i = a;
-    map2 = bg->f18;
-    goto c0;
-b0:
-    v = ((s8 *)(w + data_ov006_02136200->f100 * 5 + 0x74))[i];
-    if (v == 0) goto d0;
-    q = func_020cb688(v);
-    a = (u16)(a + q[5]);
-    b = (u16)(b + q[4]);
-    c = (u16)(c + q[3]);
-    i++;
-c0:
-    if (i < 5) goto b0;
-d0:
-    func_ov006_0213433c(map2, 0x10, 3, a);
-    func_ov006_0213433c(map2, 0x16, 3, b);
-    func_ov006_0213433c(map2, 0x1c, 3, c);
-    flag = func_020e8a70(data_ov006_02136200->f100);
+    {
+        u16 sa;
+        u16 sb;
+        u16 sc;
+        sa = 0;
+        sb = sa;
+        sc = sa;
+        i = sa;
+        map2 = bg->f18;
+        goto c0;
+    b0:
+        {
+            u8 *q;
+            if (((s8 *)(w + data_ov006_02136200->f100 * 5 + 0x74))[i] == 0) goto d0;
+            q = func_020cb688(((s8 *)(w + data_ov006_02136200->f100 * 5 + 0x74))[i]);
+            sa = (u16)(sa + q[5]);
+            sb = (u16)(sb + q[4]);
+            sc = (u16)(sc + q[3]);
+        }
+        i++;
+    c0:
+        if (i < 5) goto b0;
+    d0:
+        func_ov006_0213433c(map2, 0x10, 3, sa);
+        func_ov006_0213433c(map2, 0x16, 3, sb);
+        func_ov006_0213433c(map2, 0x1c, 3, sc);
+    }
+    c = func_020e8a70(data_ov006_02136200->f100);
     {
         u32 r = func_ov006_021343a8(0x3e91, 2, 3);
         data_ov006_02136200->f57c[data_ov006_02136200->f5bc++] = r;
@@ -102,7 +107,7 @@ d0:
     i = 1;
     goto c1;
 b1:
-    func_ov006_021345b8(map, i);
+    func_ov006_021345b8((u16 *)id, i);
     i++;
 c1:
     if (i < 4) goto b1;
@@ -115,12 +120,12 @@ c2:
     if (i < 5) goto b2;
     goto c3;
 b3:
-    func_ov006_02134638(map, i);
+    func_ov006_02134638((u16 *)id, i);
     i++;
 c3:
     if (i < 4) goto b3;
     i = 0;
-    if (flag == 0) {
+    if (c == 0) {
         goto c4;
     b4:
         *(u16 *)((u8 *)map2 + ((i + 0xa2) << 1)) = (i + 0x210) | 0x5000;
@@ -162,48 +167,56 @@ b8:
     if (v == 0) goto d8;
     {
         s32 k;
-        if (flag == 0) {
-            id = v + 0xfa0;
+        u32 x;
+        u32 r;
+        if (c == 0) {
+            x = v + 0xfa0;
             k = 3;
         } else {
-            id = ((u16 *)w)[v + 0x16] + 0x2af8;
+            x = ((u16 *)w)[v + 0x16] + 0x2af8;
             k = 5;
         }
-        y = i * 4;
-        { G *g = data_ov006_02136200; g->f57c[g->f5bc] = func_ov006_021343a8(id, k, y + 7); }
+        r = x;
+        a = i * 4;
+        x = (u32)data_ov006_02136200;
+        ((G *)x)->f57c[((G *)x)->f5bc] = func_ov006_021343a8(r, k, a + 7);
         data_ov006_02136200->f5bc++;
     }
     id = func_020e88e8(v);
-    if (id == 0x20 || (flag != 0 && func_020e8ab8(v) == 0 && ((W *)w)->b0)) {
+    if (id == 0x20 || (c != 0 && func_020e8ab8(v) == 0 && ((W *)w)->b0)) {
         id = 0x32e8;
-        func_ov006_0213444c(map2, 0, y + 7, 0);
+        func_ov006_0213444c(map2, 0, a + 7, 0);
     } else {
         id = id + 0x32c8;
-        func_ov006_0213444c(map2, 0, y + 7, m1);
+        func_ov006_0213444c(map2, 0, a + 7, m1);
     }
-    if (flag != 0) {
-        func_ov006_0213444c(map2, 0, i * 4 + 7, 0);
-        func_ov006_02134690(map2, 3, i * 4 + 7, i, data_ov006_02136200->f5cc[i]);
+    if (c != 0) {
+        v = i * 4;
+        func_ov006_0213444c(map2, 0, v + 7, 0);
+        func_ov006_02134690(map2, 3, v + 7, i, data_ov006_02136200->f5cc[i]);
     }
     if (mode == 0) {
-        if (((W *)w)->b0 && flag != 0) {
+        if (((W *)w)->b0 && c != 0) {
             if (sv == 0) id = 0x3ea2;
         }
-        { G *g = data_ov006_02136200; g->f57c[g->f5bc] = func_ov006_021344fc(id, 0x13, y + 7, 0); }
+        { G *g = data_ov006_02136200; g->f57c[g->f5bc] = func_ov006_021344fc(id, 0x13, a + 7, 0); }
         data_ov006_02136200->f5bc++;
     }
     i++;
 c8:
     if (i < 5) goto b8;
 d8:
+    v = 0;
+    id = -1;
     goto c9;
 b9:
-    func_ov006_0213444c(map2, 0, i * 4 + 7, -1);
+    func_ov006_0213444c(map2, v, i * 4 + 7, id);
     i++;
 c9:
     if (i < 4) goto b9;
     id = 0;
-    switch (func_020d0c50(0x16)) {
+    v = func_020d0c50(0x16);
+    switch (v) {
     case 2:
         id = 0x3ea3;
         break;

@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 
 typedef struct { u8 p0[4]; u16 f4; u16 f6; u8 f8; u8 a : 3; u8 g : 2; u8 h : 3; s8 name[22]; } T;
 typedef struct { u8 p0[8]; u16 f8; u8 pa[2]; s32 fc; u8 p10[8]; s32 f18; s32 f1c; } G;
@@ -20,7 +21,7 @@ void func_ov013_02133dc8(void)
     if (data_ov013_021381e0.fc != 0) return;
     data_ov013_021381e0.f8++;
     t = func_ov013_02133324();
-    t->a = (data_ov013_021381e0.f1c == 1) ? 0 : 1;
+    { u8 fl; fl = data_ov013_021381e0.f1c == 1 ? 0 : (fl = 0, 1); t->a = fl; }
     t->g = func_ov013_0213564c();
     t->h = 0;
     t->f6 = data_ov013_021381e0.f8;

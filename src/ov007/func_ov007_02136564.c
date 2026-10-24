@@ -1,5 +1,8 @@
-#pragma opt_lifetimes off
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
+#pragma opt_propagation off
+#pragma opt_strength_reduction off
 
 typedef struct {
     u8 b0;
@@ -11,11 +14,10 @@ typedef struct {
 } S;
 extern s32 func_ov007_021364f8(u32 a, u32 b, u32 c);
 
-#pragma opt_strength_reduction off
-void func_ov007_02136564(S *s, u32 mode, u32 key)
+void func_ov007_02136564(S *s, u32 mode, u16 key)
 {
+    s32 r;
     s32 z;
-    u8 *b;
     s32 n;
     s32 j;
     u8 *a;
@@ -31,16 +33,16 @@ void func_ov007_02136564(S *s, u32 mode, u32 key)
     a = s->arr;
     z = 0;
     n = s->cnt - 1;
-    b = a + 1;
     goto ocond;
 obody:
     j = z;
     goto icond;
 ibody:
-    if (func_ov007_021364f8(a[j], s->b0, mode) > func_ov007_021364f8(b[j], s->b0, mode)) {
+    r = func_ov007_021364f8(a[j], s->b0, mode);
+    if (r > func_ov007_021364f8((a + 1)[j], s->b0, mode)) {
         u8 t = a[j];
-        a[j] = b[j];
-        b[j] = t;
+        a[j] = (a + 1)[j];
+        (a + 1)[j] = t;
     }
     j++;
 icond:
@@ -63,5 +65,3 @@ fbody:
 fcond:
     if (n < s->cnt) goto fbody;
 }
-#pragma opt_strength_reduction reset
-#pragma opt_lifetimes reset

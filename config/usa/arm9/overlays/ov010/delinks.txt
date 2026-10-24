@@ -59,3 +59,7 @@ src/ov010/func_ov010_02134704.c:
 src/ov010/func_ov010_02134a4c.c:
     complete
     .text       start:0x02134a4c end:0x02135728
+
+src/ov010/func_ov010_02133088.c:
+    complete
+    .text       start:0x02133088 end:0x021336d8

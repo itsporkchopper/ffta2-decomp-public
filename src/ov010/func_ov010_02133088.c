@@ -58,9 +58,7 @@ extern u32 func_020b27f8(void *a, u32 b);
 #pragma opt_lifetimes off
 u32 func_ov010_02133088(O *o, u32 *b)
 {
-    G **gp;
     s32 i;
-    u16 *tbl;
     W *w;
     switch (*b) {
     case 1: {
@@ -178,12 +176,10 @@ u32 func_ov010_02133088(O *o, u32 *b)
             SET(0x46, 0);
         }
         i = 0;
-        tbl = data_ov010_02135728;
-        gp = &data_ov010_021357a0;
         goto cond8;
     body8: {
-            w = func_020b1888(o->sub, tbl[i]);
-            func_020afbc0(w, (*gp)->w108 & 0xff);
+            w = func_020b1888(o->sub, data_ov010_02135728[i]);
+            func_020afbc0(w, data_ov010_021357a0->w108 & 0xff);
             func_020afd68(w);
         }
         i++;
