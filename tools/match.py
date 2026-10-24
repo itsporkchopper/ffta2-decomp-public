@@ -17,6 +17,7 @@ A function matches when every byte equals the original, except at relocation
 sites, where the relocation must point to the same target address. The full
 build (ninja) remains the final proof.
 """
+import functools
 import os
 import re
 import struct
@@ -57,7 +58,17 @@ def module_dirs():
 SYM_RE = re.compile(r"^(\S+) kind:(\w+)(?:\(([^)]*)\))? addr:0x([0-9a-f]+)")
 
 
+_SYMS: dict[str, Sym] | None = None
+
+
 def load_symbols() -> dict[str, Sym]:
+    global _SYMS
+    if _SYMS is None:
+        _SYMS = _load_symbols()
+    return _SYMS
+
+
+def _load_symbols() -> dict[str, Sym]:
     out = {}
     for mod, d in module_dirs():
         for line in (d / "symbols.txt").read_text().splitlines():
@@ -76,6 +87,7 @@ def load_symbols() -> dict[str, Sym]:
     return out
 
 
+@functools.lru_cache(maxsize=None)
 def load_relocs(module: str) -> dict[int, tuple[str, int]]:
     d = dict(module_dirs())[module]
     out = {}
@@ -86,6 +98,7 @@ def load_relocs(module: str) -> dict[int, tuple[str, int]]:
     return out
 
 
+@functools.lru_cache(maxsize=None)
 def module_image(module: str) -> tuple[int, bytes]:
     import yaml_lite
     if module == "main":
@@ -149,6 +162,7 @@ def compile_src(src: Path, out: Path, mwcc: str, thumb: bool) -> tuple[bool, str
     return r.returncode == 0 and out.exists(), (r.stdout + r.stderr).strip()
 
 
+@functools.lru_cache(maxsize=64)
 def objdump_words(code: bytes, base: int, thumb: bool) -> list[str]:
     with tempfile.NamedTemporaryFile(suffix=".bin", delete=False) as f:
         f.write(code)
@@ -382,6 +396,11 @@ def _norm_insn(x: str) -> str:
 
 def score(func: str, src: Path | None, mwcc: str) -> int:
     """Aligned diff size; 0 for a match, 99999 if it does not compile."""
+    return score_detail(func, src, mwcc)[0]
+
+
+def score_detail(func: str, src: Path | None, mwcc: str) -> tuple[int, int]:
+    """(score, our size minus original size in bytes)."""
     import contextlib
     import difflib
     import io
@@ -389,10 +408,12 @@ def score(func: str, src: Path | None, mwcc: str) -> int:
     with contextlib.redirect_stdout(buf):
         ok = check(func, src, mwcc)
     if ok:
-        return 0
+        return 0, 0
     out = buf.getvalue()
     if out.startswith("COMPILE ERROR") or "does not define" in out:
-        return 99999
+        return 99999, 0
+    m = re.search(r"size (0x[0-9a-f]+) != original (0x[0-9a-f]+)", out)
+    size_delta = int(m.group(1), 16) - int(m.group(2), 16) if m else 0
     left, right = [], []
     for line in out.splitlines():
         m = re.match(r"^[! ]\s*[0-9a-f]+ (.*?)\s*\| ?(.*)$", line)
@@ -408,7 +429,7 @@ def score(func: str, src: Path | None, mwcc: str) -> int:
     sm = difflib.SequenceMatcher(None, left, right, autojunk=False)
     diff = sum(max(i2 - i1, j2 - j1) for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag != "equal")
     # Relocations pointing at the wrong target do not show up as text diffs.
-    return max(1, diff + out.count("we point to"))
+    return max(1, diff + out.count("we point to")), size_delta
 
 
 def main(argv):
