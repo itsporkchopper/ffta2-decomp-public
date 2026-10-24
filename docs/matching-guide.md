@@ -532,10 +532,9 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 ## Still open
 
 - ROM gives the earlier-defined local or param the lower callee-saved
-  register, mwcc the reverse; params kept above or below locals
-  (func_020fdb9c, func_020fdfdc and func_020fd948 were solved this way in
-  batch 422; still open: func_020fe260, func_020faea8, func_020f8434,
-  func_020f2ec0, func_ov012_0213633c, func_02082f30, func_02036f48).
+  register, mwcc the reverse, or params sit below locals (batch 422's
+  recipes solved three): func_020fe260, func_020faea8, func_020f8434,
+  func_020f2ec0, func_ov012_0213633c, func_02082f30, func_02036f48.
 - Mul-indexed loop with `i` in a lower register than the mul result:
   func_02031c98, func_02032bb8.
 - Register rotation of mul-loop temps, instruction order already right:
@@ -544,8 +543,8 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   a later variable; mwcc 1.2 to 2.0sp2p4 all split the web:
   func_ov007_02136304, func_ov011_0213bd20 (batch 408).
 - Loop-init `mov rI,#0` before an lsl/orr where the recipes above fail:
-  func_020585b4, func_02056fb4 (func_0205848c and func_020594dc matched
-  by splitting a u16 truncation, batch 401).
+  func_020585b4, func_02056fb4 (batch 401's truncation split solved two
+  others).
 - A stack-param spill placed before/after other prologue copies:
   func_020c5758, func_020ea9b0, func_020743ac, func_020934d0,
   func_0203dde0, func_020455fc, func_020a652c, func_020a67a4.
