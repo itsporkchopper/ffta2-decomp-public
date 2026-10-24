@@ -4,13 +4,13 @@
 typedef struct { s32 a; s32 b; } P;
 typedef struct { u8 pad[0x4d0]; u8 pad4 : 4; u8 b4 : 1; u8 f4d1; } X;
 typedef struct { u8 pad0[0x10]; u8 *d; u8 pad1[0x250 - 0x14]; s32 f250; P p[2]; } O;
-extern s32 func_02030e0c(O *o);
+extern s32 func_02030e0c(O *o, void *a, s32 b);
 extern void func_02032ce4(O *o);
 extern s32 func_ov000_01ffe3bc(s32 a);
-extern s32 func_ov000_01ffe35c(void);
+extern s32 func_ov000_01ffe35c(s32 n);
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-s32 func_02032bb8(O *o)
+s32 func_02032bb8(O *o, void *a, s32 b)
 {
     u8 *pb;
     s32 z1;
@@ -18,7 +18,7 @@ s32 func_02032bb8(O *o)
     u8 *d;
     s32 i;
     s32 off;
-    if (func_02030e0c(o) == 0) return 0;
+    if (func_02030e0c(o, a, b) == 0) return 0;
     func_02032ce4(o);
     d = o->d;
     pa = d + 0x1fc;
@@ -41,7 +41,7 @@ cond:
         if (((X *)d)->f4d1 <= 1) {
             o->f250 = 0;
         } else {
-            o->f250 = func_ov000_01ffe35c();
+            o->f250 = func_ov000_01ffe35c(((X *)d)->f4d1);
             if (*(s32 *)(d + 0x4e0 + o->f250 * 4) == 0) {
                 i = 0;
                 goto c2;

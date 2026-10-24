@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 n; u8 p1; u16 f2; void *f4; u32 f8; u32 fc; u32 f10; void *f14; void *f18; u32 f1c; void *f20; } G;
 extern G data_0212e4b0;
-extern s32 data_0211c9a8;
+extern volatile s32 data_0211c9a8;
 extern u8 data_0211c9ec[];
 extern u8 data_0211ca0c[];
 extern void *func_02086094();
@@ -31,10 +31,10 @@ void func_02084408(void)
     func_020842f0();
     func_0208433c();
     data_0212e4b0.n = 0;
-    data_0212e4b0.f4 = (void *)(u32)data_0212e4b0.n;
+    data_0212e4b0.f18 = (void *)(u32)data_0212e4b0.n;
     data_0212e4b0.f14 = (void *)(u32)data_0212e4b0.n;
     data_0211c9a8 = data_0212e4b0.n - 1;
-    data_0212e4b0.f18 = (void *)(u32)data_0212e4b0.n;
+    ((volatile G *)&data_0212e4b0)->f4 = (void *)(u32)data_0212e4b0.n;
     h = func_0201fe38(data_0211c9ec);
     sz = func_0201fea0();
     t = func_02084244();
