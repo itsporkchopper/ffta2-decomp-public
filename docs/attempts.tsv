@@ -1,14 +1,5 @@
 # func	date	score	scorer	batch	remaining diff / tried (scorer v1 = before 2026-10-24 04:36, v2 = after; not comparable)
-func_020c5758	2026-10-24	4	v1	406	prologue: ldr r0,[fp] (s->f0) before entry ldr/str spill of stack param c; types, pragmas, climbs, random decl orders failed
-func_020ea9b0	2026-10-24	3	v1	406	prologue: spill str r2,[sp,#16] of c before other param copies
-func_020f12a4	2026-10-24	4	v1	407	first loop under lifetimes off: hoisted bound r0 / ldrsb temp r1 swapped; second loop needs strength_reduction off
-func_020f4d88	2026-10-24	3	v1	407	prologue mov r7,#0 after mov sl,r0 (ROM before); 1 point is the pool word
 func_0210221c	2026-10-24	5	v1	407	o->f1c into r3 where ROM r1 (ROM copies a to r6 first); draft is the right-size `!= -1` form
-func_ov000_01ffea44	2026-10-24	3	v1	407	add operand order: ROM first operand a*s though b*t computed first
-func_ov004_021339e0	2026-10-24	4	v1	407	f6c bitfield store pointer in ip (ROM r5); lifetimes+propagation off puts r5 but swaps arg/t
-func_ov004_0213dc64	2026-10-24	4	v1	408	loop init: ROM computes idx*5 into r0 after mov r7,#0; mov r9,r0; mwcc hoists it first into r1; beam search failed
-func_ov007_02136304	2026-10-24	4	v1	408	value loaded after a call, never crossing one, kept in loop counter's r4 by ROM, r1 by mwcc (split web, every version)
-func_ov007_0213d4f4	2026-10-24	3	v1	408	entry bitfield temp (r->ok = 0) r6 in ROM, ip here
 func_02006834	2026-10-24	6	v1	409	NitroSDK OS_InitLock: ROM computes 1 into r4 and sinks both init stores below arg setup
 func_0200f414	2026-10-24	10	v1	409	CARDi_InitCommon-style: mwcc hoists mov r0,#0 above the pool load and -3
 func_02010c58	2026-10-24	7	v1	410	ROM schedules str r2,[r0] (flag) before tst r1,#1; all 32 pragma subsets and orders tried
@@ -53,14 +44,11 @@ func_0209a46c	2026-10-24	17	v1	417	n/t swap (ROM n=r6, t=r5)
 func_0209c930	2026-10-24	8	v1	417	byte read from c0[5] gets r5 where ROM uses r1
 func_020af900	2026-10-24	6	v1	419	ROM keeps constant 4 in callee-saved r5; mwcc ip; u32 array externs took 11->6
 func_020b7504	2026-10-24	12	v1	419	rotation: half r9, total r7, i r6 in ROM
-func_020c2aac	2026-10-24	5	v1	420	f7e and/strh after the call's arg setup
 func_020c4e50	2026-10-24	6	v1	420	jj/uy swapped r6/r9
 func_020c4f6c	2026-10-24	7	v1	420	base0 and q2 spill slots swapped
 func_020c52a0	2026-10-24	7	v1	420	q and m spill slots swapped (u8 lim fixed store order)
-func_020c5850	2026-10-24	4	v1	420	hoisted -1 spilled after n=count/k=0 loop init
 func_020c5f50	2026-10-24	13	v1	420	x/cp web r4 and base2 r5, reversed
 func_020c7d1c	2026-10-24	7	v1	420	ROM gives lm the dead param k's r4
-func_020c9f64	2026-10-24	4	v1	420	stride 28 and copy coloured reversed; outer mla base
 func_020d75b0	2026-10-24	5	v1	421	param copy order (out before m) + list-head ldr after mask ands
 func_020ecbb0	2026-10-24	14	v1	421	27-byte struct copy src/dst swap r3/r4
 func_020ee5f0	2026-10-24	12	v1	421	params q/g r4/r5, local r r6; mwcc 2.0 gives r r5 (1.2/sp4 gives ROM regs + reload)
@@ -70,13 +58,10 @@ func_020f9f84	2026-10-24	6	v1	422	second sin/cos block schedules data_02114774 p
 func_020faea8	2026-10-24	9	v1	422	o r4 / i r8 in ROM, reversed here
 func_020fe260	2026-10-24	6	v1	422	loop-3 counter and hoisted constant 5 swap r4/r6
 func_0210b2c0	2026-10-24	10	v1	422	loop body loads a->f4/v before tid pool load in ROM
-func_0210eed0	2026-10-24	16	v1	423	case 4: ROM loads data.f1c above the str to local bitfield l.f
 func_ov003_02134eb0	2026-10-24	13	v1	423	scratch regs rotated in one block (table base r0 vs r3)
 func_ov003_02136404	2026-10-24	7	v1	423	g in r3 vs ip, constant 1 in r2 vs r3, one store/arg load order
 func_ov003_0213c898	2026-10-24	7	v1	423	g and D temp r1/r2 swapped
-func_ov005_0213563c	2026-10-24	11	v1	425	third func_020a41dc call: ldr r1,=d94 before mov r0,#0 in ROM (v2 score 2)
 func_ov007_0213dca8	2026-10-24	11	v2	426	a/b/v rotated (r5/r4/r6 vs r6/r5/r4)
-func_ov008_02137bdc	2026-10-24	3	v2	426	mov r6,#0 after ldr r0,[r0]
 func_ov008_021389e8	2026-10-24	5	v2	426	ptr/-1 temps in c24/bfc init blocks coloured differently
 func_ov013_0213320c	2026-10-24	5	v2	427	case 1 mov r2,#0; sub lr,r2,#1 z/m regs swapped
 func_ov012_0213633c	2026-10-24	14	v2	427	o/v swapped r4/r5 (params-in-lowest pattern); size and order right
@@ -137,8 +122,6 @@ func_020a0024	2026-10-24	86	v2	437	ROM spills a copy of hx at sp+8 (frame 0x30)
 func_020866b4	2026-10-24	154	v2	437	section 1 matches; APPLY/CALC scheduling and colouring left
 func_02087060	2026-10-24	268	v2	437	structure matches; colouring across sections
 func_0208d128	2026-10-24	441	v2	437	state machine close; per-case scheduling and predication
-func_020a652c	2026-10-24	4	v2	438	prologue spill order (str r2,[sp] before mov fp,r1)
-func_020a67a4	2026-10-24	3	v2	438	prologue spill order (str r1; str r2; mov sl,r0; str r3); body matches
 func_020abb60	2026-10-24	5	v2	438	slot-search loop base/element pointers swapped
 func_020aa33c	2026-10-24	12	v2	438	case 5 b/-b r3/r2 + case 1 store/load order + tail add sp position
 func_020a42d0	2026-10-24	110	v2	438	GX quad routine tail scheduling/allocation
@@ -154,7 +137,6 @@ func_020c304c	2026-10-24	6	v2	440	(u8)y copy and d swapped r5/r7
 func_020bdd30	2026-10-24	14	v2	440	mode copy/base swap r4/r6 + two hoisted invariants in swapped slots
 func_020b3cf8	2026-10-24	19	v2	440	one load-order swap + s8/2 asr CSE'd (ROM folds per use)
 func_020be910	2026-10-24	27	v2	440	self copy merges with param (self r8 vs ROM r4)
-func_020c9ae8	2026-10-24	2	v2	441	spilled x/t params reloaded in opposite order at func_02045d94 call
 func_020c89d4	2026-10-24	5	v2	441	entry str r3 vs mov r4,#255 order; tail strb across epilogue
 func_020c9378	2026-10-24	21	v2	441	pa/g and bx/by pairs coloured differently
 func_020c7448	2026-10-24	91	v2	441	hoisted -4000/mask order, spill slots, k/l swap; lifetimes pragma no effect
@@ -162,7 +144,6 @@ func_020c84f4	2026-10-24	103	v2	441	ob/oa/s4 stack-param spill shape; s28 spille
 func_020c59e4	2026-10-24	124	v2	441	alloca function: `= 1` constant hoisted into r7 and y spilled (ROM keeps y in r7)
 func_020c670c	2026-10-24	155	v2	441	spill slots; last loop counter kept in memory
 func_020c4364	2026-10-24	163	v2	441	sx/sy spills, (s8) casts not hoisted, size +0x20
-func_020db480	2026-10-24	3	v2	442	o->b208 = 1 must be last; placing it last CSEs &o->p and recolours constants
 func_020de878	2026-10-24	31	v2	442	lsl rZ,#31 for bitfield value hoisted into loop preheader
 func_020d66dc	2026-10-24	40	v2	442	colouring of four fxm blocks
 func_020d1e80	2026-10-24	62	v2	442	lifetimes-on colouring: sw1 case 4 ia and hoisted &data_021289dc swapped
@@ -198,3 +179,21 @@ func_02050e28	2026-10-24	1	v2	458	ROM mov r6,r8 (z from i, after po); z = i sche
 func_ov009_02132fc0	2026-10-24	3	v2	461	ROM mov r4,r0 (w = func_020b1888(p,0x5b)) before ldr r1,=0xcb8c; tried all pragma sets, every 2.0 version, scheduling off, arg spellings, local constant, callee decl types, inline helpers, dead goto, search.py 3580 variants
 func_ov011_0213f77c	2026-10-24	3	v2	461	ROM add; add; ldr r1,=data_02131b86, mwcc ldr between adds; tried value spellings x4 types, global decl forms, pointer locals, inline helpers, return types, pragma sets, every version, scheduling off, dead goto, search.py
 func_ov011_02137a00	2026-10-24	4	v2	461	second o (0x14/0xf select) r4 vs ROM r7; tried o2 with/without copy, ternary/inline selector, unused param, flag type, shared h22, lifetimes off random decl orders + dummy locals, dead goto, search.py 4066 variants
+func_020a652c	2026-10-24	4	v2	459	prologue spill order (Still open); per-param type sweep; address-taken params give push {r0-r3}
+func_020a67a4	2026-10-24	3	v2	459	prologue spill order (str r1; str r2; mov sl,r0); type sweep, plain/volatile *&x reads, address-taken x/y
+func_020c5758	2026-10-24	4	v2	459	stack param c entry ldr/str after s->f0 load; type sweep vs callee param type (mismatch drops ldr/str), copies of c, volatile read
+func_020ea9b0	2026-10-24	3	v2	459	c spill str r2,[sp,#16] must precede param copies; c type vs callee 4th param type sweep
+func_020c2aac	2026-10-24	3	v2	459	(u8)avg temp r5 not r3, strh after arg setup; 600s search, & 0xff, u8/u16 locals, reused vars, inline u8 helper, u8 return
+func_020db480	2026-10-24	3	v2	459	o->b208 = 1 must be last; placing it last recolours constants (no stmib); volatile, chains, inline init, merged p/e, &o->p without CSE, search
+func_020c9ae8	2026-10-24	2	v2	459	spilled x/t reloaded in opposite order at func_02045d94; types vs callee, temp copies, inline wrapper, search
+func_020c9f64	2026-10-24	2	v2	459	stride 28 and copy swapped (mov r5,#28 ... mov r4,r5); mla base fixed with ee = (A *)((u8 *)a + i*sizeof(E)) and E *base first; two searches
+func_ov000_01ffea44	2026-10-24	1	v2	460	only z-block add operands swapped; x/y match with u32 u; s32 v; u = fxm(b); v = fxm(a); o = v + u; 12 block forms x 4 type pairs, third temp, pragma sets, search
+func_020f12a4	2026-10-24	4	v2	460	hoisted bound / ldrsb temp r1/r0 vs r0/r1; explicit temp at every decl position, 720 decl orders, bound from n, inline loop helper, search
+func_020f4d88	2026-10-24	3	v2	460	ROM mov r7,#0 before param copy; `and fl` puts sl copy first; init orders, dead n = 0, narrow params, flag in loop, pragmas, search; sibling func_020f4a6c lacks fl
+func_0210eed0	2026-10-24	4	v2	460	case 4: f1c load above bitfield store to memset'd address-taken local; any store to it blocks the hoist; local read positions, u32 RMW, const/volatile, struct copy, inline helper, search
+func_ov004_021339e0	2026-10-24	4	v2	460	f6c bitfield temp ip vs ROM r5; lifetimes/propagation off with param copy, separate vars, reload spellings, && 0 join, search
+func_ov004_0213dc64	2026-10-24	4	v2	460	idx*5 temp r1 vs ROM r0 (after mov r9,r0); siblings ov006_02134d80/ov005_02138b14 spellings, base placement, index forms, param types, search
+func_ov005_0213563c	2026-10-24	2	v2	460	third func_020a41dc call: pool ldr before mov r0,#0 (same in ov003_02137820); data types, arg spellings, one = 1 placement, search
+func_ov007_02136304	2026-10-24	4	v2	460	split web: compare value r1, ROM loop-counter r4; optimization_level and pragmas, && 0 joins; integrator search.py 1631 variants no gain
+func_ov007_0213d4f4	2026-10-24	3	v2	460	entry bitfield temp ip vs ROM r6; pragma sets, merged loop vars under lifetimes off, search
+func_ov008_02137bdc	2026-10-24	3	v2	460	mov r6,#0 after ldr r0,[r0]; early i = 0, storing i, removing volatiles (worse 8), b40 pointer local at each position, search --allow-store-reorder

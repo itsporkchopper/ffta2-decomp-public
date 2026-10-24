@@ -1505,3 +1505,22 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   off added to lifetimes+propagation off and one unrelated declaration
   (p10) moved to the end. Under lifetimes off an unused local changed
   colouring (4 -> 46).
+- Batch 459 (near, 7/15): a u8 param fixed "spilled param reloaded right
+  after its entry store"; a u16 callee prototype param made the
+  caller-side truncation a hoisted temp with the ROM's register. A clamp
+  of a call result matched as `o->f = f(); o->f >>= 12; if (o->f > K)`
+  instead of `x = f() >> 12; o->f = x; if (x > K)`. Two tail adds before a
+  truncation are one split constant tail-merged across both arms (`a +=
+  0xc739` / `a += 0xc747`). Abs subtraction operand order: `q = rec->f4; q
+  = p->f0->f8 - q;`. A temp in a callee-saved register where r0 looks
+  free: r0 is a hidden arg (`func_020ca0dc(self)`). Drop a hack volatile,
+  search, then an explicit `m1 = -1;` before the loop init fixed a hoisted
+  spilled constant's order.
+- Batch 460 (near, 5/15): copy a matched sibling with the same callees
+  (func_ov000_01ffedb4 matched as a copy of func_ov000_01fff070). A
+  neighbour array accessed as an offset of the previous symbol,
+  `((u16 *)(data_02132bd8 + 10))[i]` instead of data_02132c00, kept the
+  ROM's str-before-lsl order (two matches). `func_020e5274(o->f124, 0)`
+  as a hidden 0 arg reused a live r1=0. Under propagation off, `v = (u8
+  *)(v && 0);` in a predicated then-arm gives `moveq rX,#0` and keeps the
+  variable's register (replaces the `r - r` trick).

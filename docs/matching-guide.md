@@ -87,6 +87,9 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 ### Any near miss: first steps
 
 - `grep FUNC docs/attempts.tsv` for what earlier agents tried.
+- Look for a matched sibling with the same callees and copy its source
+  (func_ov000_01ffedb4 matched as a copy of func_ov000_01fff070, batch
+  460).
 - `match.py args FUNC`: check each callee's real arg count (`<<` rows)
   before permuting (hidden args matched six in batch 425, four in 411).
 - `tools/search.py FUNC` runs the pragma-subset sweep (up to 3 of the
@@ -275,6 +278,9 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Load/store order across globals (aliasing)
 
+- A neighbour array written as an offset of the previous symbol,
+  `((u16 *)(data_02132bd8 + 10))[i]` instead of data_02132c00, kept the
+  ROM's str-before-lsl order (two matches, batch 460).
 - `extern const T tab[]` lets loads hoist above a preceding store;
   `extern T sym[]` indexed (`g[2]`) instead of a scalar or padded struct
   fixed pool order and loads above stores to another global
@@ -334,6 +340,11 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Conditional moves and bool selects
 
+- A `moveq rX,#0` that must keep the variable's register: under
+  propagation off, `v = (u8 *)(v && 0);` in the predicated then-arm
+  (batch 460).
+- A clamp of a call result stored to a field: `o->f = f(); o->f >>= 12;
+  if (o->f > K)`, not a local (batch 459).
 - Log theory: a straight-line `f = (x != C)` diamond is always ne-first;
   eq-first appears when the join has an extra predecessor (loop with
   break, outer if, switch with a default).
@@ -547,9 +558,9 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   func_02036590, func_02036640, func_02036690 (batch 412).
 - A value loaded after a call, kept in a callee-saved register shared with
   a later variable; mwcc 1.2 to 2.0sp2p4 all split the web:
-  func_ov007_02136304 (func_ov011_0213bd20 matched in batch 461 by
-  search.py: lifetimes, propagation and loop_invariants off plus one
-  declaration moved to the end).
+  func_ov007_02136304 (a sibling case matched in batch 461 by search.py:
+  lifetimes, propagation and loop_invariants off plus one declaration
+  moved to the end).
 - Loop-init `mov rI,#0` before an lsl/orr where the recipes above fail:
   func_02056fb4 (batch 401's truncation split and batch 458's inline
   hoisted local solved others).
