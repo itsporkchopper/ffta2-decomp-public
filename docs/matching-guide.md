@@ -564,7 +564,9 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 - Loop-init `mov rI,#0` before an lsl/orr where the recipes above fail:
   func_02056fb4 (batch 401's truncation split and batch 458's inline
   hoisted local solved others).
-- A stack-param spill placed before/after other prologue copies:
+- A stack-param spill placed before/after other prologue copies (batch
+  457 fixed func_02045f50 with narrow types on unused stack params, `u8
+  a5, s8 a7`, found by search.py's type mode; try that first):
   func_020c5758, func_020ea9b0, func_020743ac, func_020934d0,
   func_0203dde0, func_020455fc, func_020a652c, func_020a67a4.
 - Swapped spill slots for two locals: func_020c4f6c, func_020c52a0

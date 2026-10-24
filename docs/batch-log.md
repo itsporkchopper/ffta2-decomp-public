@@ -1524,3 +1524,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   as a hidden 0 arg reused a live r1=0. Under propagation off, `v = (u8
   *)(v && 0);` in a predicated then-arm gives `moveq rX,#0` and keeps the
   variable's register (replaces the `r - r` trick).
+- Batch 457 (near, 8/15): narrow types on unused stack params (`u8 a5,
+  s8 a7`) fixed the Still-open "stack-param spill before/after prologue
+  copies" in func_02045f50 (search.py type mode found it). Under
+  lifetimes off a stack-resident spilled local must be a plain local
+  declared first, not a volatile struct member (3 -> 0). Commutative `+`:
+  a named local always goes first, so name the call-result temp (`idx =
+  f() >> 8; w = t[idx]; v = t[a] + (w + v)`). Constants mwcc builds from a
+  register (`lsl r1,r0,#1`, `add r0,r0,#0x960`) are plain literals; one
+  `orr #0x1480` can be split `|=` statements. `popeq; b top` comes from
+  `if (x) continue; ... return;` at the loop end.
