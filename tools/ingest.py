@@ -12,8 +12,9 @@ Reads build/reports/NNN.json, written by the batch agent:
      "notes": ["reusable lesson", ...]}
 
 and then
-  - appends `- Batch NNN (group, matched/total): notes` to docs/batch-log.md
-    (skipped if that batch already has a bullet),
+  - appends `- Batch NNN (group, matched/total): notes` to docs/batch-log.md,
+    or replaces that batch's bullet in place when it already has one (a
+    refined report supersedes the earlier summary),
   - adds or replaces one docs/attempts.tsv row per unmatched function,
   - drops attempts rows of functions that are now matched,
   - warns about "matched" names that are not registered and lists reported
@@ -63,14 +64,21 @@ def ingest(batch: int) -> int:
     total = batch_size(batch) or len(matched) + len(unmatched) + len(asm)
 
     log = ROOT / "docs" / "batch-log.md"
-    text = log.read_text()
-    head = f"- Batch {batch} ("
-    if head in text:
-        print(f"{batch}: batch-log already has a bullet; not appending")
-    elif notes:
+    if notes:
         body = f"Batch {batch} ({group_of(batch)}, {len(matched)}/{total}): " + " ".join(n.strip() for n in notes)
         wrapped = textwrap.fill(body, width=74, initial_indent="- ", subsequent_indent="  ")
-        log.write_text(text.rstrip("\n") + "\n" + wrapped + "\n")
+        lines = log.read_text().rstrip("\n").split("\n")
+        head = f"- Batch {batch} ("
+        start = next((i for i, l in enumerate(lines) if l.startswith(head)), None)
+        if start is None:
+            lines.append(wrapped)
+        else:
+            end = start + 1
+            while end < len(lines) and lines[end].startswith("  "):
+                end += 1
+            lines[start:end] = [wrapped]
+            print(f"{batch}: replaced its earlier batch-log bullet")
+        log.write_text("\n".join(lines) + "\n")
 
     att = ROOT / "docs" / "attempts.tsv"
     rows = att.read_text().splitlines()
