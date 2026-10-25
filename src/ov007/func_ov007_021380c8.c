@@ -1,4 +1,5 @@
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 #include "types.h"
 
 typedef struct { u8 type; u8 b1; u16 cnt; u16 f4; u16 f6; u8 *ptr; } E;
@@ -25,8 +26,14 @@ void func_ov007_021380c8(u8 *p)
         goto c1;
 b1:
         e = &g->e[i];
-        b[i] = e->b1;
-        a[i] = e->ptr[e->f6];
+        {
+            u16 index = e->f6;
+            u8 *payload = e->ptr;
+            u16 old_b = e->b1;
+            u16 old_a = payload[index];
+            b[i] = old_b;
+            a[i] = old_a;
+        }
         i++;
 c1:
         g = *(G **)(p + 0xa8);
@@ -38,8 +45,14 @@ c1:
         goto c2;
 b2:
         e = &g->e[i];
-        b[i] = e->b1;
-        a[i] = ((u16 *)e->ptr)[e->f6];
+        {
+            u16 index = e->f6;
+            u16 *payload = (u16 *)e->ptr;
+            u16 old_b = e->b1;
+            u16 old_a = payload[index];
+            b[i] = old_b;
+            a[i] = old_a;
+        }
         i++;
 c2:
         g = *(G **)(p + 0xa8);
@@ -51,8 +64,8 @@ c2:
     goto c3;
 b3:
     e = &g->e[i];
-    row = data_ov007_021428e4[p[0x84] * 10];
     d = e->f6 - b[i];
+    row = data_ov007_021428e4[p[0x84] * 10];
     if (d < 0 || e->cnt <= row) {
         e->f4 = 0;
     } else if (d + row >= e->cnt) {
