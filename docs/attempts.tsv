@@ -2,30 +2,6 @@
 func_02041e88	2026-10-24	25	v2	432	early ldr r3,=data_02129038 hoist + r4/r5 constants; old 23 draft read uninitialised vars
 func_020437f0	2026-10-24	39	v2	432	i/j r6/r5 vs ROM r5/r6
 func_02040d84	2026-10-24	35	v2	432	ROM puts loop vars in scratch regs before body temps
-func_0204d770	2026-10-24	267	v2	433	draft half size (0x660 vs 0xcc0); rewrite not attempted
-func_02045218	2026-10-24	35	v2	433	out/x/n rotated (ROM r6/sl/r9)
-func_0204b7cc	2026-10-24	87	v2	433	GX tail (ldmib f4/f8/fc, hoisted 0/1, x0..y1 schedule)
-func_0204c124	2026-10-24	51	v2	433	cnt/sh swap, spill slots 8/20 swapped, dead mov r1,#0 missing
-func_0204e4ac	2026-10-24	132	v2	433	zero/k share r1 in ROM; (e[6]<<16)|(u16)e[5] keeps lsl/lsr; 8 short
-func_020508f0	2026-10-24	262	v2	433	size 0x440 vs 0x434; registers differ throughout
-func_02051794	2026-10-24	29	v2	434	mw/off swap r5/r8
-func_0205691c	2026-10-24	120	v2	434	lifetimes off: buf in fp instead of spilled; lifetimes on spills outer index (205)
-func_0205e280	2026-10-24	21	v2	435	scaled value and loop flag swapped r7/r9 + r0/r1 at b3 store
-func_02071d24	2026-10-24	22	v2	435	prologue stores of a/c/d params + call-arg setup; slots 0x48/0x4c swapped
-func_02074740	2026-10-24	27	v2	435	x4 in r6 instead of r4, splits stmib (8 long)
-func_0205c904	2026-10-24	34	v2	435	params rotated (ROM p r4, py r5, px r6, o r7)
-func_0205c6bc	2026-10-24	42	v2	435	buf/x swap r5/r7, final k in scratch reg
-func_02065780	2026-10-24	111	v2	435	h in scratch, z/tx/tz wrong callee-saved, else path caches; 0x14 short
-func_02072ffc	2026-10-24	135	v2	435	spill choice differs (ROM spills q and x25 copy); 16 short
-func_02077200	2026-10-24	32	v2	436	s2 (should share a3's r4) / bit swap r4/r9
-func_0207bbfc	2026-10-24	27	v2	436	ROM keeps i in r5 for every loop
-func_02082f30	2026-10-24	43	v2	436	params in r4-r6 where ROM puts them r6-r8 (params-low pattern)
-func_02085c0c	2026-10-24	22	v2	436	r5-r8 rotation + th/s20 spill swap
-func_020a0024	2026-10-24	86	v2	437	ROM spills a copy of hx at sp+8 (frame 0x30)
-func_020866b4	2026-10-24	154	v2	437	section 1 matches; APPLY/CALC scheduling and colouring left
-func_020a42d0	2026-10-24	110	v2	438	GX quad routine tail scheduling/allocation
-func_020a88d8	2026-10-24	182	v2	438	callee-saved assignment throughout (first loop i=r9, pool=r4 in ROM)
-func_020b2ff0	2026-10-24	62	v2	439	ROM coalescing (flag/second result r9, u/0x44 r7) does not fit lifetimes off
 func_020b3208	2026-10-24	81	v2	439	frame 0x64 vs 0x68: ROM hoists &self->f36 into r5 per row
 func_020be910	2026-10-24	27	v2	440	self copy merges with param (self r8 vs ROM r4)
 func_020c9378	2026-10-24	21	v2	441	pa/g and bx/by pairs coloured differently
