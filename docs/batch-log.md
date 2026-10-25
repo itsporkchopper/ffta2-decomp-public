@@ -2048,3 +2048,9 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   retained score 27 after 10,012 search variants and seven additional
   manual variants; evidence is in
   build/reports/round_915_946/915/evidence.json.
+- Batch 916 (far-big, 0/1): Argument diagnostics can count double ABI
+  words as separate arguments: sqrt uses r0/r1 for one double, while
+  scalbn uses r0/r1 for its double and r2 for its integer. Check the
+  actual ABI before adding parameters. New variant scores and the
+  completed search are recorded in
+  build/reports/round_915_946/916/evidence.json.
