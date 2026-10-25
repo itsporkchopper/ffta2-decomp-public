@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_loop_invariants off
 
 typedef struct W { u8 pad[0x9c]; u8 f0 : 1; u8 f1 : 1; u8 f2 : 1; u8 f3 : 1; u8 f4 : 1; u8 f5 : 1; } W;
 typedef struct P { u8 pad[0xd]; u8 b[20]; } P;
@@ -19,20 +20,21 @@ extern void func_020d0c20(u32 a, u32 b);
 
 void func_ov003_0213b054(void)
 {
-    s32 r6;
-    s32 r5;
-    s32 r8;
+    s32 dummy_;
     u32 r9;
+    s32 r5;
+    s32 r6;
     s32 r7;
+    s32 r8;
     P *p;
     s32 t;
     u8 *f;
-    s32 neg;
-    u8 *row;
-    s32 j;
-    s32 sel;
-    W *base;
-    s32 i;
+    volatile s32 neg;
+    u8 * volatile row;
+    volatile s32 j;
+    volatile s32 sel;
+    W * volatile base;
+    volatile s32 i;
     base = func_020e89a0();
     i = 0;
     goto icond;

@@ -1,4 +1,5 @@
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 #include "types.h"
 
 typedef struct { u8 type; u8 b1; u16 cnt; u16 f4; u16 f6; u16 *ptr; } E;
@@ -15,7 +16,8 @@ void func_ov007_02137fc4(u8 *p, u16 *arr)
 {
     u32 r;
     s32 i;
-    u32 m = p[0x84];
+    u32 m;
+    m = p[0x84];
     if (data_ov007_02142970[0] == 0) {
         r = func_020f872c(m);
     } else {

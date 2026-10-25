@@ -2079,3 +2079,25 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   MATCH. Migrated positive-only guard/object-input repair preserved.
   Paired RAM loads verified against original ordering/disjoint regions;
   full return declarations and every repeated GX command retained.
+- Batch 812 (far, 2/12): All 12 functions audited and required searches
+  completed; final source hash/score/check and callee/layout verification
+  passed. Two new matches f8434(584 bytes) and fd510(700 bytes) already
+  passed the full ROM gate on main30982b3. Six mandatory semantic repairs
+  preserved: full-word state guard, live widget inputs, face4-to-ba308
+  ownership chain, branch-specific resource count1, signed-halfword fc330
+  input, and4096.0 animation scale. Seven unmatched drafts changed; three
+  valid baselines retained. One interrupted search has no completion
+  credit and unknown child termination/count; exact logged source replay
+  was reviewed and followed by a completed600-second run. Parent handoff
+  searches are separately recorded.
+- Batch 813 (far, 0/12): All 12 functions audited and required600-second-
+  budget searches completed, with final source hash/score/check
+  verification; no MATCH. Seven lower-scoring drafts and four same-score
+  arithmetic corrections retained; one valid baseline unchanged. Explicit
+  u64 division return pair preserves quotient/remainder and wrapped-zero
+  divisor behavior; unsigned coordinate promotion preserves full input
+  words. Numeric23df and actual ITCM symbol/handle inputs restored.
+  Original vertex read/write order, repeated GX commands and full word
+  packing retained. Original conditional uninitialized cursor-output paths
+  in c3f8/cab4 preserved; no invented initialization or unconditional
+  definedness claim.

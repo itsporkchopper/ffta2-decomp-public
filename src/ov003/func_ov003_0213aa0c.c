@@ -1,11 +1,8 @@
 #include "types.h"
 
 typedef struct G { u8 pad[0x88ac]; s32 w88ac; s32 w88b0; } G;
-typedef struct T { union { u16 h0; u8 b0; } u; u16 h2; u8 b4; u8 b5; u8 b6; u8 b7; u8 b8; u8 b9; u8 ba; u8 bb; u8 bc; u8 bd; u8 be; } T;
-#define A T
-#define B T
-#define h0 u.h0
-#define b0 u.b0
+typedef struct A { u16 h0,h2; u8 b4,b5,b6,b7,b8,b9; u8 rest[38]; } A;
+typedef struct B { u8 b0; u8 pad1[7]; u8 b8,b9,ba,bb,bc,bd,be,padf; } B;
 extern u8 *data_ov003_0213f0a0;
 extern s32 func_020e8b6c(void);
 extern B *func_020cb7a8(u32 a);
@@ -26,7 +23,8 @@ void func_ov003_0213aa0c(u32 a)
     s32 sc;
     B *r6;
     s32 pass;
-    T *p;
+    B *p;
+    A *gate;
     s32 idx;
     u32 lim;
     s32 found;
@@ -42,20 +40,20 @@ pbody:
         goto icond;
 ibody:
         {
-            p = func_020cb6c4(idx);
+            gate = func_020cb6c4(idx);
             t = 1;
-            if (p->h0 != 0 && p->h0 > lim) t = 0;
-            if (p->h2 != 0 && func_020d0bf8(p->h2 + 0x2e0) == 0) t = 0;
-            if (p->b4 != 0 && func_020cad30(p->b4) == 0) t = 0;
-            if (p->h0 == 0 && p->h2 == 0 && p->b4 == 0) t = 0;
+            if (gate->h0 != 0 && gate->h0 > lim) t = 0;
+            if (gate->h2 != 0 && func_020d0bf8(gate->h2 + 0x2e0) == 0) t = 0;
+            if (gate->b4 != 0 && func_020cad30(gate->b4) == 0) t = 0;
+            if (gate->h0 == 0 && gate->h2 == 0 && gate->b4 == 0) t = 0;
             if (t == 0) goto inext;
             sc = 0;
-            if (a == 2) sc = p->b5;
-            if (a == 5) sc = p->b6;
+            if (a == 2) sc = gate->b5;
+            if (a == 5) sc = gate->b6;
             found = 0;
-            if (a == 9) sc = p->b7;
-            if (a == 10) sc = p->b8;
-            if (a == 0x11) sc = p->b9;
+            if (a == 9) sc = gate->b7;
+            if (a == 10) sc = gate->b8;
+            if (a == 0x11) sc = gate->b9;
             for (t = 0; t < 8; t++) {
                 p = func_020cb7a8(t);
                 if (r6->b0 == p->bd) {
