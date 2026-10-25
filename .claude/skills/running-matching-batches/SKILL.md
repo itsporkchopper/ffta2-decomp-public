@@ -11,7 +11,10 @@ The integrator keeps agents matching functions while the ROM keeps its
 original SHA-1. Each agent (Claude subagent or Codex) works in its own git
 worktree on its own branch; the integrator commits, lands branches on main
 through the gated build, pushes, and keeps the records. The main checkout
-is the integrator's and stays clean. Read `docs/HANDOFF.md` first.
+is the integrator's and stays clean. Read `docs/HANDOFF.md` first, then
+`python3 tools/status.py` (progress, landing, branches ahead of main, the
+batch queue, running processes with elapsed time); rerun it to answer
+"what's the state" instead of assembling git/ps output by hand.
 
 ## The loop
 
@@ -20,11 +23,16 @@ is the integrator's and stays clean. Read `docs/HANDOFF.md` first.
    (groups: new-small, near, mid, new-mid, new-big, far, far-big), plus
    `index.txt` (batch -> group, earlier entries kept) and `scores.txt`. It
    deletes batch files >= N: pick N above every batch in use, and skip the
-   batches another agent (Codex) is still working.
+   batches another agent (Codex) is still working. It also writes
+   `queue.txt`, the order `claim.py` hands batches out; record assignments
+   made by hand with `claim.py set NNN NAME`. Sessions then take their
+   next batch themselves (`claim.py next --as NAME`), so nothing waits on
+   a chat message.
 2. **Prioritise by bytes.** Large functions hold most of the unmatched
    bytes (2026-10-25: 47 functions >= 0x800 were 46% of them). Keep one or
    two far-big agents (one function each) running alongside near/mid ones.
-3. **Dispatch.** For each batch: `sh tools/worktree.sh bNNN`, then one
+3. **Dispatch.** For each batch: `python3 tools/claim.py next --as claude
+   [--group G]`, `sh tools/worktree.sh bNNN`, then one
    background `Agent` with `model: "opus"` (never fable) and the prompt
    from `docs/agent-prompt.md` (header + group variant + reply format) with
    `NNN` and `WORKTREE` filled in. Cap: 4-6 Opus agents (8 absolute max).
@@ -32,6 +40,7 @@ is the integrator's and stays clean. Read `docs/HANDOFF.md` first.
    its own background work", `TaskStop` it. Then:
    - commit its work on its branch:
      `git -C ../ffta2-decomp-bNNN add src config && git -C ../ffta2-decomp-bNNN commit -qm "src: batch NNN"`;
+   - `python3 tools/claim.py done NNN --as claude`;
    - `python3 tools/ingest.py NNN` (batch-log bullet, attempts rows,
      warnings for unregistered "matched" names and asm to verify); verify
      asm names before adding them to `tools/asm_functions.txt`;
@@ -47,8 +56,10 @@ is the integrator's and stays clean. Read `docs/HANDOFF.md` first.
    `git worktree remove ../ffta2-decomp-bNNN` and delete its branch.
 6. **End of round.** Fold the round's posts from
    `python3 tools/board.py all` into the guide, then `board.py clear`.
-   Run `python3 tools/records.py prune` and `records.py open`, update
-   HANDOFF progress, and land those docs.
+   Run `python3 tools/records.py prune` and `records.py open`. Rewrite
+   HANDOFF's "Current round" for the next round and move the finished
+   round's notes to `docs/history.md`; `sh tools/selftest.sh` checks the
+   size budgets (merge or move text when one is over). Land those docs.
 7. **Between rounds.** Small functions that failed repeatedly go to the
    permuter in the background instead of another agent:
    `python3 tools/stragglers.py` lists them, then
@@ -59,7 +70,9 @@ is the integrator's and stays clean. Read `docs/HANDOFF.md` first.
 
 | Situation | Action |
 |---|---|
-| Changing `tools/` | `sh tools/selftest.sh` (Python 3.9 and default) before committing |
+| Changing `tools/` or the guide | `sh tools/selftest.sh` (Python 3.9 and default, doc size budgets) before committing |
+| "What's the state?" | `python3 tools/status.py` |
+| A session sits idle | `python3 tools/claim.py list`: give it the next open batch or regenerate |
 | `Undefined : "_fxxx"` at link | `python3 tools/fix_undefined.py` |
 | Agent says a helper needs a name | Confirm the ROM `bl` target in `match.py asm`, then add to `tools/renames.txt` |
 | land.sh build fails | Read `../ffta2-decomp-land-*.log`; `match.py remove FUNC` on that branch's new entries, land again |

@@ -2,10 +2,10 @@
 
 - Updated: 2026-10-25.
 - Worktree: `/Users/jocole/misc-repos/ffta2-decomp-codex-a`.
-- Branch: `agent/codex-a`; merged main `b14afce` cleanly.
+- Branch: `agent/codex-a`; merged main `7b1a460`; retained this session note.
 - Ownership: batches 900–914, 188 functions / 160,772 bytes.
 - Batches 900/901 are under review; 903 active; 904–914 queued.
-- Batch 902 reported and ingested; claim-done pending tool availability.
+- Batch 902 reported and ingested; claim marked done as codex-a.
 - One new match: `func_ov007_0213dca8`, 152 bytes, commit `83866c2`.
 - Checkpoint `6671c48` landed and pushed with golden ROM SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
@@ -20,7 +20,6 @@
 - Use `match.py brief FUNC` before starting each function when available.
 - After reporting each batch: `tools/claim.py done NNN --as codex-a`.
 - After finishing claims: `tools/claim.py next --as codex-a`.
-- At fetched main `b14afce`, brief is unsupported and status.py/claim.py
-  are absent; retry after the workflow tools reach main.
+- Main now includes brief/status/claim; use ctx-path msg.py until landed.
 - Keep this file at most 40 lines; overwrite rather than append.
 - Do not edit `docs/HANDOFF.md`.
