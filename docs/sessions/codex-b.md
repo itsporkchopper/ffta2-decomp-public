@@ -9,10 +9,10 @@ Current session state; overwrite this file, at most 40 lines.
 - Batches 915–925 are landed and pushed; latest gate: `b14afce`.
 - Every landing passed ROM SHA-1 `7ec7646c527be6af87e3c7ab0ed454f952842001`.
 - Batch 926 remains score 25, exact size/frame; records commits `b5f158a`/`ed87241` await the next landing; its extra permuter run also found no improvement.
-- Current claim: 927 (`func_02077520`); starting with `match.py brief`, then ROM/Ghidra review.
+- Current claim: 927 (`func_02077520`); reviewed repairs improve 1085 to 978, and its full 1,800-second/two-worker search is running.
 - Next: finish the 927 report, mark its claim done, then claim the next far-big batch; no unclaimed work.
 - Never start an unclaimed batch or edit `docs/HANDOFF.md`.
-- Read session messages before each batch and before idle; use the ctx `msg.py` until it lands on main.
+- Read `python3 tools/msg.py read --as codex-b` before each batch and before idle.
 
 ## Background sweep
 
