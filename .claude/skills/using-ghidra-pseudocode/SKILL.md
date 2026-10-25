@@ -14,6 +14,29 @@ machine code, not source: use it for control flow, calls and their
 arguments, constants and field offsets, then write the C in this project's
 style and match it with `match.py` and `search.py` as usual.
 
+## What it is good for (evaluated 2026-10-24)
+
+Three evaluation batches (700-702) on far drafts gave a modest, specific
+benefit, not a general one:
+- **Helps:** drafts whose semantics are wrong. For func_ov000_01ffd46c it
+  showed at once that the function returns a value (draft was void), that a
+  shift is signed (`asr`, draft had `lsr`) and the true statement order;
+  220 -> 41. Its `uint` typing of umull operands hinted at the u32-local
+  trick that reproduced an smull/umull split.
+- **Neutral:** drafts with the right structure already (700's four matched
+  without it, by the agent's own account; 01ffd29c and 02043c68 had correct
+  structure, their size gaps were codegen).
+- **Misleading at times:** it scalarised a 16-byte struct copy the ROM does
+  with ldm/stm, dropped most GX vertex writes in one function, swapped
+  multiply operand order, and gave callees too few arguments.
+- **No help** for what most remaining diffs are: register choice,
+  scheduling, spill slots, smull vs umull. A 4 KB function's 556-line output
+  was too large to diff usefully.
+
+So: read it once per structurally wrong draft or new function, as a cross
+-check on return type, signedness, statement order, calls and constants.
+Do not expect it to fix codegen-level differences.
+
 ## Reading the cache
 
 ```
