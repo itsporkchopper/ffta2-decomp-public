@@ -68,6 +68,7 @@ IDENT_RE = re.compile(r"(?<![\w.>])([A-Za-z_]\w*)(?!\w)")
 
 WORKER = {}
 TYPENAMES: set[str] = set()  # typedef names of the file being searched
+SHARED_TYPES = (ROOT / "include/types.h").read_text()
 
 
 # --------------------------------------------------------------------------
@@ -143,6 +144,27 @@ def typedef_names(text: str) -> set[str]:
     names = set(re.findall(r"\}\s*([A-Za-z_]\w*)\s*;", text))
     names |= set(re.findall(r"typedef\s+[^;{}]*?\b([A-Za-z_]\w*)\s*;", text))
     return names
+
+
+def volatile_context(text: str) -> bool:
+    """Find volatile qualifiers, including the shared and local typedef chains.
+
+    This line model cannot resolve every lvalue's C type. Once a volatile
+    type/object is present, keep executable statements fixed rather than
+    guessing whether a later bare name or pointer dereference is volatile.
+    """
+    text = re.sub(r"/\*.*?\*/|//[^\n]*", " ", text, flags=re.S)
+    aliases = {"volatile"}
+    declarations = re.findall(r"\btypedef\s+([^;{}]*?)\b([A-Za-z_]\w*)\s*;",
+                              SHARED_TYPES + "\n" + text)
+    changed = True
+    while changed:
+        changed = False
+        for definition, name in declarations:
+            if name not in aliases and aliases.intersection(re.findall(r"\b\w+\b", definition)):
+                aliases.add(name)
+                changed = True
+    return bool(aliases.intersection(re.findall(r"\b\w+\b", text)))
 
 
 def declared_names(stmt: str) -> list[str]:
@@ -464,13 +486,26 @@ class Search:
     # -- order
     def _model(self, text: str):
         TYPENAMES.clear()
-        TYPENAMES.update(typedef_names(text))
+        TYPENAMES.update(typedef_names(SHARED_TYPES + "\n" + text))
         src = Source(text, self.func)
         if not src.body_ok:
             return None
         lines = src.lines
         locs = local_names(lines, src.body, params_of(src))
         infos = {i: analyse(lines[i], locs) for i in range(*src.body)}
+        if volatile_context(text):
+            for i, info in infos.items():
+                # Pure declarations have no accesses to duplicate or move.
+                # Keep their allocation search; initialized declarations and
+                # executable statements may hide volatile accesses by name.
+                statement = strip_comment(lines[i])
+                literal_arrays = re.sub(r"\[\s*(?:0[xX][\da-fA-F]+|\d+)[uUlL]*\s*\]", "", statement)
+                pure_decl = (info.decl and not info.barrier and not info.call
+                             and statement.count(";") == 1 and statement.rstrip().endswith(";")
+                             and "=" not in statement and "[" not in literal_arrays)
+                if info.blank or pure_decl:
+                    continue
+                info.barrier = True
         return src, lines, infos
 
     def moves(self, text: str) -> list[tuple[str, str]]:
