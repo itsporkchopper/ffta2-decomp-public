@@ -49,7 +49,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from match import MWCC_DEFAULT, ROOT, load_symbols, score_detail, source_path  # noqa: E402
+from match import ROOT, compiler_for, load_symbols, score_detail, source_path  # noqa: E402
 
 PRAGMAS = ["opt_strength_reduction", "opt_lifetimes", "opt_propagation",
            "opt_loop_invariants", "opt_common_subs"]
@@ -789,7 +789,7 @@ def main(argv):
     text = src_path.read_text()
     outdir = Path(a.out) if a.out else ROOT / "build/search" / a.func
     outdir.mkdir(parents=True, exist_ok=True)
-    mwcc = os.environ.get("MWCC", MWCC_DEFAULT)
+    mwcc = compiler_for(a.func)
     modes = a.modes.split(",")
     ev = Evaluator(a.func, outdir, mwcc, a.jobs, time.time() + a.time)
     log = lambda s: print(s, flush=True)

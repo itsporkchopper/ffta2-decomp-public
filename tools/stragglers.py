@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from match import MWCC_DEFAULT, ROOT, load_symbols, matched_functions, score, source_path  # noqa: E402
+from match import ROOT, compiler_for, load_symbols, matched_functions, score, source_path  # noqa: E402
 
 
 def main(argv: list[str]) -> int:
@@ -38,7 +38,7 @@ def main(argv: list[str]) -> int:
         if s is None or name in done or name in asm or s.size >= max_size or not source_path(s).exists():
             continue
         with contextlib.redirect_stdout(io.StringIO()):
-            sc = score(name, None, MWCC_DEFAULT)
+            sc = score(name, None, compiler_for(name))
         if 1 <= sc <= max_score:
             rows.append((sc, s.size, name))
     for sc, size, name in sorted(rows):
