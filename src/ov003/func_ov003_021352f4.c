@@ -107,9 +107,11 @@ void func_ov003_021352f4(Self *self, s32 flag, P *tbl, s32 idx)
     s32 i;
     s32 w;
     s32 j;
+    s32 handle;
 
+    handle = func_020b1cfc(0, 0x7c, func_ov003_02136128, 0);
     g = data_ov003_0213f0a0;
-    g->f160 = func_020b1cfc(0, 0x7c, func_ov003_02136128, 0);
+    g->f160 = handle;
     func_020b25c8(data_ov003_0213f0a0->f160);
     g = data_ov003_0213f0a0;
     mi = g->mi;
@@ -141,10 +143,10 @@ void func_ov003_021352f4(Self *self, s32 flag, P *tbl, s32 idx)
     goto cond;
 body:
     w = 0x100 - i;
-    data_ov003_0213f0a0->ec = (ex0 * w + v14 * i) / 256;
-    data_ov003_0213f0a0->f0 = (ey0 * w + v10 * i) / 256;
-    data_ov003_0213f0a0->f118 = (a7 * w + a11 * i) / 256;
-    data_ov003_0213f0a0->f11c = (a8 * w + a6 * i) / 256;
+    data_ov003_0213f0a0->ec = (v14 * i + ex0 * w) / 256;
+    data_ov003_0213f0a0->f0 = (v10 * i + ey0 * w) / 256;
+    data_ov003_0213f0a0->f118 = (a11 * i + a7 * w) / 256;
+    data_ov003_0213f0a0->f11c = (a6 * i + a8 * w) / 256;
     data_ov003_0213f0a0->f114 = 0.5f + 0.5f * (float)i / 256.0f;
     data_ov003_0213f0a0->f110 = 1.0f + (float)i / 256.0f;
     H8(data_ov003_0213f0a0)->f378 = (i * 31) / 256;

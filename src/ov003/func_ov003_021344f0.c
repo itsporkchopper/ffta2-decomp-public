@@ -90,11 +90,11 @@ void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
     s32 a, b, c, d, e;
     u8 *buf;
     Z *z;
-    s32 k;
     u32 t;
     s32 i;
     u8 *r7;
     s32 r5;
+    s32 k;
 
     z = (Z *)func_020e89a0();
     a = -1;
