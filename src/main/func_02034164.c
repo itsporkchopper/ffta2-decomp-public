@@ -1,10 +1,11 @@
 #include "types.h"
+#pragma opt_strength_reduction off
 #pragma opt_common_subs off
 
 typedef struct { s32 x, y, z, w; } V4;
 typedef struct { s32 x, y, z; } P3;
 typedef struct { s16 x, y, z; } S3;
-typedef struct { s32 a, b; u8 c, d, e; } R;
+typedef struct { u32 a, b; u8 c, d, e; } R;
 typedef struct {
     s32 f0; u8 f4; u8 p5[7];
     s32 fc, f10, f14, f18, f1c, f20, f24, f28, f2c, f30;
@@ -15,27 +16,34 @@ typedef struct {
     u16 f40; u8 f42; u8 p43; s32 f44;
     u16 flags; u8 p4a[2]; s32 f4c, f50;
 } S;
+typedef struct { u16 b0 : 1; u16 rest : 15; } Flags;
+
 typedef struct {
     u8 p0[0x40]; u32 f40, f44, f48, f4c, f50, f54, f58, f5c; u8 p60[0xc]; u8 f6c;
     u8 p6d[0x80 - 0x6d];
 } E;
 
-extern const s16 data_02114774[];
+extern const volatile s16 data_02114774[];
 
-extern E *func_0203407c(void *o, u32 idx, s32 mode);
-extern u8 func_ov000_01ffcf68();
+extern E *func_0203407c(void *o, s32 idx, s32 mode);
+extern u8 func_ov000_01ffcf68(void);
 extern void func_ov000_01ffea18(void *o, void *a, void *b);
 extern void func_ov000_01ffeb28(void *o, void *a, void *b);
 extern void func_0203412c(void *o, void *e, void *r);
-extern s16 *func_ov000_01ffb4cc();
-extern s16 *func_ov000_01ffb4d8();
-extern s32 *func_ov000_01ffb4e4();
+extern s16 *func_ov000_01ffb4cc(void);
+extern s16 *func_ov000_01ffb4d8(void);
+extern s32 *func_ov000_01ffb4e4(void);
 extern void func_02000e98(void *m, void *v, s32 sn, s32 cs);
 extern void func_02001500(void *v, void *m, void *o);
 extern void func_02001ff8(void *m, s32 x, s32 y, s32 z);
 extern void func_02001ec0(void *m);
 extern void func_02002018(void *a, void *b, s32 x, s32 y, s32 z);
 extern void func_ov000_01ffcab4(void *a, void *b, void *c, u16 col, void *pts, s32 s2c, s32 s44, s32 s4c, s32 s50, s32 z1, s32 z2, s32 one);
+
+static inline s32 fxm(s32 a, s32 b)
+{
+    return (s32)(((s64)a * b + 0x800) >> 12);
+}
 
 s32 func_02034164(void *obj, S *s, s32 mode)
 {
@@ -57,7 +65,7 @@ s32 func_02034164(void *obj, S *s, s32 mode)
     s32 f24;
     E *e;
     u8 cnt;
-    s32 i;
+    s32 flipx;
 
     f28 = 0;
     f24 = 0;
@@ -92,50 +100,58 @@ top:
     func_ov000_01ffea18(&v[4], (u8 *)e + 0x10, (u8 *)s + 0x30);
     func_ov000_01ffea18(&v[8], (u8 *)e + 0x20, (u8 *)s + 0x30);
     func_ov000_01ffea18(&v[12], (u8 *)e + 0x30, (u8 *)s + 0x30);
-    if (((u32)s->flags << 27) >> 31 || ((u32)s->flags << 26) >> 31) {
-        if (((u32)s->flags << 27) >> 31) {
-            v[(0) * 4] = -v[(0) * 4]; v[(1) * 4] = -v[(1) * 4]; v[(2) * 4] = -v[(2) * 4]; v[(3) * 4] = -v[(3) * 4];
+    flipx = ((u32)s->flags << 27) >> 31;
+    if (flipx || ((u32)s->flags << 26) >> 31) {
+        if (flipx) {
+            v[0] = (s32)(0u - (u32)v[0]); v[4] = (s32)(0u - (u32)v[4]); v[8] = (s32)(0u - (u32)v[8]); v[12] = (s32)(0u - (u32)v[12]);
         }
         if (((u32)s->flags << 26) >> 31) {
-            v[(0) * 4 + 1] = -v[(0) * 4 + 1]; v[(1) * 4 + 1] = -v[(1) * 4 + 1]; v[(2) * 4 + 1] = -v[(2) * 4 + 1]; v[(3) * 4 + 1] = -v[(3) * 4 + 1];
+            v[1] = (s32)(0u - (u32)v[1]); v[5] = (s32)(0u - (u32)v[5]); v[9] = (s32)(0u - (u32)v[9]); v[13] = (s32)(0u - (u32)v[13]);
         }
     }
     func_ov000_01ffeb28(col, (u8 *)e + 0x60, (u8 *)s + 0x3c);
-    if (col[3] <= 1) return 1;
+    if (col[3] <= 1) goto done;
     func_0203412c(obj, e, &r);
-    if (((u32)s->flags << 31) >> 31) {
+    if (((Flags *)&s->flags)->b0) {
         s16 *r7 = func_ov000_01ffb4cc();
         s16 *r8 = func_ov000_01ffb4d8();
         s32 *axis = func_ov000_01ffb4e4();
         s64 sx, sy;
         s32 ang, a, b;
+        s32 cs;
+        s32 j;
         ta.f0 = 0;
-        ta.f10 = 0;
-        ta.f24 = 0;
         ta.f4 = 0x1f;
+        ta.fc = r.c;
+        ta.f10 = 0;
         ta.f14 = r.d - 3;
         ta.f18 = r.e - 3;
         ta.f1c = 3;
         ta.f20 = 3;
+        ta.f24 = 0;
         ta.f28 = r.a;
-        ta.fc = r.c;
         ta.f2c = r.c;
         ta.f30 = r.b;
         ang = (u16)s->f28 >> 4;
-        func_02000e98(m, axis, data_02114774[ang * 2], data_02114774[ang * 2 + 1]);
+        ang <<= 1;
+        cs = data_02114774[ang + 1];
+        func_02000e98(m, axis, data_02114774[ang], cs);
         sx = -0x1000;
         sy = -0x1000;
-        for (i = 0; i < 4; i++) {
+        j = 0;
+        goto rotate_cond;
+rotate_body:
+        {
             s32 ax, ay, x0, y0, z0;
             if (f28 != 0) {
-                ax = (s32)(((s64)(v[(i) * 4] - v[(0) * 4] / 2) * s->f10 + 0x800) >> 12);
-                ay = (s32)(((s64)(v[(i) * 4 + 1] - v[(0) * 4 + 1] / 2) * s->f14 + 0x800) >> 12);
+                ax = fxm(((s32)((u32)((V4 *)&v[0])[j].x - (u32)(v[0] / 2))), s->f10);
+                ay = fxm(((s32)((u32)((V4 *)&v[1])[j].x - (u32)(v[1] / 2))), s->f14);
             } else if (f24 != 0) {
-                ax = (s32)(((s64)(v[(i) * 4] - v[(0) * 4] / 2) * s->f10 + 0x800) >> 12);
-                ay = (s32)(((s64)v[(i) * 4 + 1] * s->f14 + 0x800) >> 12);
+                ax = fxm(((s32)((u32)((V4 *)&v[0])[j].x - (u32)(v[0] / 2))), s->f10);
+                ay = fxm(((V4 *)&v[1])[j].x, s->f14);
             } else {
-                ax = (s32)(((s64)v[(i) * 4] * s->f10 + 0x800) >> 12);
-                ay = (s32)(((s64)v[(i) * 4 + 1] * s->f14 + 0x800) >> 12);
+                ax = fxm(((V4 *)&v[0])[j].x, s->f10);
+                ay = fxm(((V4 *)&v[1])[j].x, s->f14);
             }
             x0 = (s16)(((s64)r7[0] * ax + 0x800) >> 12);
             v3[0] = x0;
@@ -147,12 +163,15 @@ top:
             v3[1] = y0 + (s16)(((s64)r8[1] * ay + 0x800) >> 12);
             v3[2] = z0 + (s16)(((s64)r8[2] * ay + 0x800) >> 12);
             func_02001500(v3, m, v3);
-            pa[i].x = v3[0];
-            pa[i].y = v3[1];
-            pa[i].z = v3[2];
-            pa[i].x = (s16)(((s64)pa[i].x * sx + 0x800) >> 12);
-            pa[i].y = (s16)(((s64)pa[i].y * sy + 0x800) >> 12);
+            ((S3 *)&pa[0].y)[j].x = v3[1];
+            ((S3 *)&pa[0].x)[j].x = v3[0];
+            ((S3 *)&pa[0].z)[j].x = v3[2];
+            ((S3 *)&pa[0].x)[j].x = (s16)(((s64)((S3 *)&pa[0].x)[j].x * sx + 0x800) >> 12);
+            ((S3 *)&pa[0].y)[j].x = (s16)(((s64)((S3 *)&pa[0].y)[j].x * sy + 0x800) >> 12);
         }
+        j++;
+rotate_cond:
+        if (j < 4) goto rotate_body;
         if (f28 != 0) {
             func_02001ff8(ma, 0x2000, 0x2000, 0x1000);
         } else if (f24 != 0) {
@@ -186,46 +205,61 @@ top:
         func_ov000_01ffcab4(&ta, ma, pa, col[0] | (col[1] << 5) | (col[2] << 10), pta, s2c, s->f44, s->f4c, s->f50, 0, 0, 1);
     } else {
         s32 a, b;
-        s32 d = r.d, ee = r.e, cc = r.c;
-        tb.f4 = 0x1f;
         tb.f0 = 0;
-        tb.fc = cc;
+        tb.f4 = 0x1f;
+        tb.fc = r.c;
         tb.f10 = 0;
-        tb.f14 = d - 3;
-        tb.f18 = ee - 3;
+        tb.f14 = r.d - 3;
+        tb.f18 = r.e - 3;
         tb.f1c = 3;
         tb.f20 = 3;
         tb.f24 = 0;
         tb.f28 = r.a;
-        tb.f2c = cc;
+        tb.f2c = r.c;
         tb.f30 = r.b;
+        mode = 0;
         if (f28 != 0) {
-            for (i = 0; i < 4; i++) {
-                pb[i].x = v[(i) * 4] - v[(0) * 4] / 2;
-                pb[i].y = v[(i) * 4 + 1] - v[(0) * 4 + 1] / 2;
-                pb[i].z = v[(i) * 4 + 2];
+            goto both_cond;
+both_body:
+            {
+                ((S3 *)&pb[0].x)[mode].x = (s32)((u32)((V4 *)&v[0])[mode].x - (u32)(v[0] / 2));
+                ((S3 *)&pb[0].y)[mode].x = (s32)((u32)((V4 *)&v[1])[mode].x - (u32)(v[1] / 2));
+                ((S3 *)&pb[0].z)[mode].x = ((V4 *)&v[2])[mode].x;
             }
+            mode++;
+both_cond:
+            if (mode < 4) goto both_body;
         } else if (f24 != 0) {
-            for (i = 0; i < 4; i++) {
-                pb[i].x = v[(i) * 4] - v[(0) * 4] / 2;
-                pb[i].y = v[(i) * 4 + 1];
-                pb[i].z = v[(i) * 4 + 2];
+            goto x_cond;
+x_body:
+            {
+                ((S3 *)&pb[0].x)[mode].x = (s32)((u32)((V4 *)&v[0])[mode].x - (u32)(v[0] / 2));
+                ((S3 *)&pb[0].y)[mode].x = ((V4 *)&v[1])[mode].x;
+                ((S3 *)&pb[0].z)[mode].x = ((V4 *)&v[2])[mode].x;
             }
+            mode++;
+x_cond:
+            if (mode < 4) goto x_body;
         } else {
-            for (i = 0; i < 4; i++) {
-                pb[i].x = v[(i) * 4];
-                pb[i].y = v[(i) * 4 + 1];
-                pb[i].z = v[(i) * 4 + 2];
+            goto plain_cond;
+plain_body:
+            {
+                ((S3 *)&pb[0].x)[mode].x = ((V4 *)&v[0])[mode].x;
+                ((S3 *)&pb[0].y)[mode].x = ((V4 *)&v[1])[mode].x;
+                ((S3 *)&pb[0].z)[mode].x = ((V4 *)&v[2])[mode].x;
             }
+            mode++;
+plain_cond:
+            if (mode < 4) goto plain_body;
         }
         mb[0] = s->f38[0];
         mb[1] = s->f38[1];
-        mb[3] = 0;
         mb[2] = s->f38[2];
+        mb[3] = 0;
         mb[4] = s->f38[4];
         mb[5] = s->f38[5];
-        mb[7] = 0;
         mb[6] = s->f38[6];
+        mb[7] = 0;
         mb[8] = s->f38[8];
         mb[9] = s->f38[9];
         mb[10] = s->f38[10];
@@ -247,7 +281,7 @@ top:
         } else if (f24 != 0) {
             a = 1;
         }
-        a = d + a;
+        a = r.d + a;
         b = r.e + b;
         ptb[0].x = e->f40 << a;
         ptb[0].y = e->f44 << b;
@@ -258,10 +292,10 @@ top:
         ptb[3].x = e->f58 << a;
         ptb[3].y = e->f5c << b;
         if (((u32)s->flags << 24) >> 31 == 1) {
-            ptb[0].x = e->f58 << d;
-            ptb[1].x = e->f50 << d;
-            ptb[2].x = e->f48 << d;
-            ptb[3].x = e->f40 << d;
+            ptb[0].x = e->f58 << r.d;
+            ptb[1].x = e->f50 << r.d;
+            ptb[2].x = e->f48 << r.d;
+            ptb[3].x = e->f40 << r.d;
         }
         tb.f4 = col[3];
         if (((u32)s->flags << 25) >> 31 == 1) mb[14] = 0x14000;
@@ -273,5 +307,6 @@ top:
             if (!(e->f6c & 1)) goto top;
         }
     }
+done:
     return 1;
 }
