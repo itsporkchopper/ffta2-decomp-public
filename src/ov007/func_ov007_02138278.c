@@ -33,13 +33,15 @@ typedef struct A {
 } A;
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 void func_ov007_02138278(A *a)
 {
     s32 i;
-    It *it;
     s32 j;
     u16 k;
     S *s;
+    It *it;
     Ent *en;
     a->s->cur = a->f8c;
     if (a->s->cur >= a->s->n) {
@@ -110,4 +112,3 @@ c2:
     s = a->s;
     if (i < s->n) goto b2;
 }
-#pragma opt_strength_reduction reset
