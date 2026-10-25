@@ -22,7 +22,7 @@ extern u32 func_020fc084(u32 a, u32 b);
 extern void func_020bd2fc(u32 a);
 extern void *func_0201f134(u32 a, s32 b, u32 c, u32 d);
 extern void func_020f1358(u32 a, s32 b);
-extern u8 func_020a51d4(void *a, u32 b);
+extern u32 func_020a51d4(void *a, u32 b);
 extern X *func_020b1888(void *a, s32 b);
 extern void func_020b020c(void *a, u32 b, s32 c);
 extern s32 func_02085498(u32 a, u32 b);
@@ -32,7 +32,7 @@ extern void func_020bd290(u32 a);
 extern u32 func_020b8978(u32 a);
 extern u32 func_020bc078(u32 a, u32 b);
 extern void func_020afb64(void *a, u8 b);
-extern u32 func_020fc330(u32 a);
+extern u32 func_020fc330(u32 a, u32 b);
 extern void func_020e655c(void *a, u32 b);
 extern void func_02009594(void *a, u32 b, u32 c);
 extern void func_020ebd08(void *a);
@@ -124,7 +124,7 @@ b2:
     } else {
         mode = 4;
         flag = 1;
-        if (func_020fc330(i & 0xff) != 0) cc->b2 = 0;
+        if (func_020fc330(i & 0xff, hh) != 0) cc->b2 = 0;
     }
     x = func_020b1888((u8 *)o + 0x24, t->h0);
     func_020afb64(x, flag);
