@@ -17,16 +17,16 @@ extern u8 *func_02083330(void);
 extern s32 func_020f2478(u32 id, W *w);
 extern void func_020f5ad4(u32 id, void *buf, u32 n);
 extern s32 func_020f2824(void *buf);
-s32 func_020f2ec0(u32 id, u8 state, P *p)
+s32 func_020f2ec0(u32 id, u32 state, P *p)
 {
-    u8 buf[0x20];
     W w;
     R *r;
     s32 v, a, n;
+    u8 buf[0x20];
     u32 i, cur;
     r = func_020f21b8(id);
-    i = 5;
     v = -1;
+    i = 5;
     if (state >= 0xf) return -1;
     cur = r->st;
     if (cur == state) return -1;
@@ -65,12 +65,11 @@ s32 func_020f2ec0(u32 id, u8 state, P *p)
     r->st = state;
     if (func_020f222c(r) != 0 || a != 0) func_020f6208();
     if (func_020f2314(r) != 0) {
-        if (func_020f28a0(0x200, id, 0, p) == 0) return;
-        ((G *)(func_02083330() + 0x3300))->h90 |= 0x2000;
-        return;
+        if (func_020f28a0(0x200, id, 0, p) == 0) return 0;
+        { G *g = (G *)(func_02083330() + 0x3300); g->h90 |= 0x2000; return (s32)g; }
     }
-    if (func_020f22b0(r) == 0) return;
-    if (func_020f28a0(0x19c00, id, 1, p) == 0) return;
+    if (func_020f22b0(r) == 0) return 0;
+    if (func_020f28a0(0x19c00, id, 1, p) == 0) return 0;
     n = 0;
     if (p != 0) {
         if (p->b21 & 1) n = 1;
@@ -80,8 +79,8 @@ s32 func_020f2ec0(u32 id, u8 state, P *p)
         if (func_020f2824(buf) == 0) n = 1;
     }
     if (n != 0) {
-        ((G *)(func_02083330() + 0x3300))->h90 |= 0x4000;
+        G *g = (G *)(func_02083330() + 0x3300); g->h90 |= 0x4000; return (s32)g;
     } else {
-        ((G *)(func_02083330() + 0x3300))->h90 |= 0x8000;
+        G *g = (G *)(func_02083330() + 0x3300); g->h90 |= 0x8000; return (s32)g;
     }
 }
