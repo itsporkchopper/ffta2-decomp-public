@@ -5,7 +5,8 @@
 
 Progress on main, main against origin/main (last fetch; nothing is
 fetched), the landing lock and the last landing, agent branches with
-commits not yet on main, the batch queue (claim.py) and the matching
+commits not yet on main, the batch queue (claim.py), unread messages per
+session (msg.py) and the matching
 processes running on this machine (search.py, permute.py, the permuter,
 land.sh/integrate.sh) with their elapsed time and working directory.
 Read-only.
@@ -106,6 +107,9 @@ def main() -> int:
                 print("  " + " ".join(l.split()))
     else:
         print("batch queue: none (build/batches/queue.txt missing)")
+
+    who = sh(sys.executable, "tools/msg.py", "who", cwd=here).splitlines()
+    print("messages (unread): " + (", ".join(" ".join(w.split()[:2]) for w in who) or "none yet"))
 
     rows = []
     for line in sh("ps", "-Ao", "pid=,ppid=,etime=,args=").splitlines():

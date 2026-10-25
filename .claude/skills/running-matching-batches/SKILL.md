@@ -72,6 +72,7 @@ batch queue, running processes with elapsed time); rerun it to answer
 |---|---|
 | Changing `tools/` or the guide | `sh tools/selftest.sh` (Python 3.9 and default, doc size budgets) before committing |
 | "What's the state?" | `python3 tools/status.py` |
+| Talking to Codex sessions | `python3 tools/msg.py send codex-a "..." --as claude`; keep `msg.py wait --as claude` running in the background (Bash `run_in_background`) so a reply wakes you, and restart it after each one |
 | A session sits idle | `python3 tools/claim.py list`: give it the next open batch or regenerate |
 | `Undefined : "_fxxx"` at link | `python3 tools/fix_undefined.py` |
 | Agent says a helper needs a name | Confirm the ROM `bl` target in `match.py asm`, then add to `tools/renames.txt` |

@@ -18,7 +18,8 @@ branches, the batch queue and running processes.
 - `include/types.h`: shared types (u8/u16/u32/s8/s16/s32/BOOL/fx32).
 - `tools/`: `match.py` (per-function check/score/register; `brief` gathers
   everything known about a function), `claim.py` (batch queue),
-  `status.py` (one-screen project state), `search.py`
+  `status.py` (one-screen project state), `msg.py` (messages between
+  sessions), `search.py`
   (variant search), `callargs.py` (`match.py args`), `batches_by_score.py`
   (batch generation), `integrate.sh` (full build + SHA-1 gate),
   `records.py`, `ingest.py` (folds batch reports from build/reports/ into
@@ -110,6 +111,17 @@ python3 tools/claim.py next --as NAME [--group far-big]   # claim the next open 
 python3 tools/claim.py done NNN --as NAME                 # after writing build/reports/NNN.json
 python3 tools/claim.py release NNN --as NAME              # giving it back unfinished
 python3 tools/claim.py list [--as NAME]                   # queue state; --as shows your open claims (resume with these)
+```
+
+Sessions talk through `tools/msg.py` (shared by every worktree). The
+Claude integrator is `claude`; Codex sessions use their branch name
+(`codex-a`, `codex-b`). Run `msg.py read --as NAME` when you start, before
+each batch and before going idle, and answer what is addressed to you:
+
+```
+python3 tools/msg.py read --as NAME              # unread messages to NAME or to all
+python3 tools/msg.py send TO "text" --as NAME    # TO: a session name or all
+python3 tools/msg.py wait --as NAME [SECONDS]    # block until a message arrives
 ```
 
 Commit drafts and matches on that branch as you go (`match.py add` updates
