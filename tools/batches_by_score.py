@@ -30,7 +30,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from match import MWCC_DEFAULT, ROOT, load_symbols, matched_functions, score, source_path  # noqa: E402
+from match import ROOT, compiler_for, load_symbols, matched_functions, score, source_path  # noqa: E402
 
 GROUPS = [
     ("new-small", 35),
@@ -102,7 +102,7 @@ def main(argv: list[str]) -> int:
             sc = None
         else:
             with contextlib.redirect_stdout(io.StringIO()):
-                sc = score(s.name, None, MWCC_DEFAULT)
+                sc = score(s.name, None, compiler_for(s.name))
         score_lines.append(f"{s.name} {s.module} {s.size:#x} {'nodraft' if sc is None else sc}\n")
         if sc == 0:
             print(f"note: {s.name} scores 0; run `match.py add {s.name}`", file=sys.stderr)

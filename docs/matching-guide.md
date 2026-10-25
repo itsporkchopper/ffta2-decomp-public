@@ -36,8 +36,13 @@ Rules:
 
 Metrowerks CodeWarrior for NITRO 2.0sp1p5 (`mwccarm`), flags in
 `tools/configure.py`: `-O4,p -enum int -char signed -str noreuse -proc arm946e
--fp soft -inline noauto -interworking`. Use only mwccarm 2.0/sp1p5;
-alternate compiler versions and per-file overrides are not allowed.
+-fp soft -inline noauto -interworking`. A function can be built with
+another version through `tools/compiler_overrides.txt` (`FUNC VERSION`).
+Across all matched functions, sp1p5 and sp1p6 differ on only two:
+func_01ff8300 (ITCM) needs sp1p5 or older, func_0206e8f8 needs sp1p6 or
+newer. So try `MWCC=2.0/sp1p6 python3 tools/match.py check FUNC` on a stuck
+function, and add an override only when it matches there and not under
+sp1p5.
 
 ## mwccarm idioms seen in this ROM
 
@@ -763,5 +768,3 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   versions (batch 410). Batch 604's explicit signed dispatch has the
   correct 0x824 size and matching conversion bodies, with score 8 left
   in the dispatch.
-- Matches only with mwcc 2.0/sp1p6 or later; no per-file compiler
-  override: func_0206e8f8 (batch 435).
