@@ -111,7 +111,7 @@ s32 func_ov006_0213365c(Obj *self, u32 *ev)
         if (i < func_020afe10(h)) goto b2;
         if (data_ov006_02136100 == 2) {
             for (i = 0; i < 5; i++) {
-                v = d->tab[data_ov006_02136200->f100 * 5 + i];
+                v = *(s8 *)((u32)d + (u32)data_ov006_02136200->f100 * 5 + (u32)i + 0x74);
                 if (v != 0) {
                     e = (F *)func_020afe8c(h, v - 1);
                     if (func_020e88e8(v) == 0x20) {
