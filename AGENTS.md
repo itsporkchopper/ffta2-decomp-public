@@ -75,19 +75,44 @@ for a function or pattern; it is too long to read whole.
 - The compiler is mwccarm 2.0/sp1p5 with the flags in `tools/configure.py`.
   Only that version is in `blobs/`; there is no per-file override.
 - Skip functions listed in `tools/asm_functions.txt`.
-- Full build: `sh tools/integrate.sh` applies `tools/renames.txt`,
-  configures, runs ninja, and exits non-zero unless the OK SHA-1 line
-  prints. It takes 6-15 minutes; never run two at once.
-- Commit only after a passing build, with terse conventional messages
-  (`src:`, `tools:`, `docs:`, `config:`). Commit `tools/` and `docs/`
-  changes separately from `src/` matches. No co-author or attribution
-  lines. Push only to `origin main`.
+- Commit messages are terse conventional plain English (`src:`, `tools:`,
+  `docs:`, `config:`). Commit `tools/` and `docs/` changes separately from
+  `src/` matches. No co-author or attribution lines.
+- The tools must run on Python 3.9 (macOS `/usr/bin/python3`) and newer.
+  Run `sh tools/selftest.sh` before committing a change to `tools/`.
 
-## Running batches of parallel agents
+## Branches, landing and records
+
+Every agent, Claude or Codex, works in its own worktree on its own branch,
+never in the main checkout:
+
+```
+sh tools/worktree.sh NAME     # ../ffta2-decomp-NAME on branch agent/NAME, shares the ROM, toolchain and build/ cache
+```
+
+Commit drafts and matches on that branch as you go (`match.py add` updates
+the branch's `delinks.txt`). Agents never run the full build or push.
+
+The integrator lands branches on main through the SHA-1-gated build:
+
+```
+sh tools/land.sh --push agent/NAME...   # merge in a scratch worktree, build, fast-forward main, push
+```
+
+`delinks.txt`, `docs/attempts.tsv`, `docs/batch-log.md` and
+`tools/asm_functions.txt` merge with git's union driver, so parallel
+branches that each append registrations or records merge cleanly. The main
+checkout belongs to the integrator and stays clean; `land.sh` cannot
+fast-forward it over local edits to the landed files.
+
+Records have one writer, the integrator. When a batch is done, write
+`build/reports/NNN.json` (format in `docs/agent-prompt.md`) instead of
+editing `docs/attempts.tsv` or `docs/batch-log.md`; the integrator folds it
+in with `python3 tools/ingest.py NNN`.
 
 The integrator procedure is `.claude/skills/running-matching-batches/
-SKILL.md`; the agent prompts are in `docs/agent-prompt.md`. Batch agents
-never run git, ninja, configure or dsd and never edit `config/`, `tools/`
-or `docs/`; the integrator builds, commits and keeps the docs and
-`docs/attempts.tsv` current. The machine has 10 cores: run 4-6 agents at
-most, with `search.py -j 2` each.
+SKILL.md`; batch agent prompts are in `docs/agent-prompt.md`. Batch agents
+never run git (except committing on their own branch when the integrator
+asks), ninja, configure or dsd, and never edit `config/`, `tools/` or
+`docs/`. The machine has 10 cores: run 4-6 agents at most, with
+`search.py -j 2` each.

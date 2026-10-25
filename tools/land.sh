@@ -24,6 +24,7 @@ for b in "$@"; do
 done
 ts=$(date +%Y%m%d-%H%M%S)
 wt=$(dirname "$root")/ffta2-decomp-land-$ts
+base=$(git -C "$root" rev-parse main)
 git -C "$root" worktree add -q -b "land/$ts" "$wt" main
 for d in extract roms extern baserom.nds; do
   [ -e "$root/$d" ] && ln -s "$root/$d" "$wt/$d"
@@ -50,8 +51,12 @@ if git -C "$root" merge -q --ff-only "$new"; then
   git -C "$root" branch -q -D "land/$ts"
   echo "main -> $(git -C "$root" rev-parse --short HEAD)"
   if [ $push -eq 1 ]; then git -C "$root" push -q origin main && echo pushed; fi
+elif [ "$(git -C "$root" rev-parse main)" != "$base" ]; then
+  echo "built OK, but main moved during the build (someone committed to it); the combination is unverified." >&2
+  echo "Run land.sh again. The result built on the old main is on branch land/$ts (delete it)." >&2
+  exit 1
 else
-  echo "built OK, but the main checkout could not fast-forward (local changes in landed files?)." >&2
-  echo "The verified result is on branch land/$ts; fast-forward main to it once the checkout is clean." >&2
+  echo "built OK, but the main checkout could not fast-forward: it has local changes in the landed files." >&2
+  echo "The verified result is on branch land/$ts; clean the checkout, then git merge --ff-only land/$ts." >&2
   exit 1
 fi
