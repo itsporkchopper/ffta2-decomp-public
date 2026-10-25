@@ -15,19 +15,20 @@ extern void func_ov005_02136c38(s32, u8 *, u8 *, u8 *, u8 *);
 extern B *func_020e89a0(void);
 extern E *func_020cb7a8(s32);
 
-#pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 void func_ov005_02136e74(void)
 {
     u8 a, b, c, d;
     B *p;
     {
         s32 i = 0;
+        s32 z = i;
         goto c1;
     b1:
-        data_021318ac[i].a = 0;
-        data_021318ad[i].a = 0;
-        data_021318ae[i].a = 0;
-        data_021318af[i].a = 0;
+        data_021318ac[i].a = z;
+        data_021318ad[i].a = z;
+        data_021318ae[i].a = z;
+        data_021318af[i].a = z;
         i++;
     c1:
         if (i < 6) goto b1;
@@ -52,4 +53,3 @@ void func_ov005_02136e74(void)
     if (p->f8) data_021318ac[0].d++;
     data_02131cd8 = func_020cb7a8(data_ov005_02138dc0->idx)->w4;
 }
-#pragma opt_strength_reduction reset
