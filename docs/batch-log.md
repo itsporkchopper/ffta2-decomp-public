@@ -1954,3 +1954,9 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   signed-byte bound; retain a counter that handles values through 255. Use
   raw match.py scores in records. Search cost also penalizes size and can
   prefer a candidate with a worse raw score.
+- Batch 826 (far-big, 0/1): Separate field-plane views plus strength
+  reduction off restored the ROM index strides and stack frame. The inline
+  rounded FX helper keeps signed products; explicit unsigned wrapping
+  preserves ARM negation and subtraction behavior. Canonical descriptor
+  and matrix initialization and a separate rotated counter reduced
+  allocation differences; no new exact match.
