@@ -32,7 +32,7 @@ extern u16 func_0201eac8(void);
 extern u32 func_020ca450(void);
 extern s32 func_020ca3f8(u8 *, u8 *);
 extern s32 func_020ca90c(s32, u8, u8);
-extern s32 func_020cad30(void);
+extern s32 func_020cad30(s32);
 extern s32 func_ov006_02135c48(s32, s32);
 
 void func_ov006_02135db8(void)
@@ -51,10 +51,10 @@ void func_ov006_02135db8(void)
                 s32 y = pp->y;
                 s32 tx = b[1];
                 s32 ty = b[0];
-                s32 lx = x - 8;
-                s32 ly = y - 8;
-                s32 hx = lx + 16;
-                s32 hy = ly + 16;
+                s32 lx = (s32)((u32)x - 8);
+                s32 ly = (s32)((u32)y - 8);
+                s32 hx = (s32)((u32)lx + 16);
+                s32 hy = (s32)((u32)ly + 16);
                 s32 inside;
                 if (tx < lx || tx > hx) {
                     inside = 0;
@@ -72,10 +72,10 @@ void func_ov006_02135db8(void)
             }
         }
     }
-    if (fl & 0x40) pp->y -= 3;
-    if (fl & 0x80) pp->y += 3;
-    if (fl & 0x10) pp->x += 3;
-    if (fl & 0x20) pp->x -= 3;
+    if (fl & 0x40) pp->y = (s32)((u32)pp->y - 3);
+    if (fl & 0x80) pp->y = (s32)((u32)pp->y + 3);
+    if (fl & 0x10) pp->x = (s32)((u32)pp->x + 3);
+    if (fl & 0x20) pp->x = (s32)((u32)pp->x - 3);
     if (pp->x > 0xf8) pp->x = 0xf8;
     if (pp->x < 8) pp->x = 8;
     if (pp->y < 0x14) pp->y = 0x14;
@@ -83,7 +83,7 @@ void func_ov006_02135db8(void)
     data_ov006_02136200->f24c = 0;
     t = func_ov006_02135c48(pp->x, pp->y);
     if (t <= 0) return;
-    if (func_020cad30() == 0) return;
+    if (func_020cad30(t) == 0) return;
     gg = data_ov006_02136200;
     q = gg->f444;
     if (q != 0) {
@@ -92,7 +92,7 @@ void func_ov006_02135db8(void)
         goto cond;
     body:
         {
-            s32 v = ((s8 *)(p + gg->f100 * 5 + 0x74))[i];
+            s32 v = *(s8 *)((u32)p + (u32)gg->f100 * 5 + 0x74 + (u32)i);
             if (v != 0 && t == v) goto done;
         }
         j++;
