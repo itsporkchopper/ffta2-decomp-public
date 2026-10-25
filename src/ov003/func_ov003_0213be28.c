@@ -20,6 +20,7 @@ extern void func_ov003_0213bd30(s32 *o);
 #define G data_ov003_0213f0a0
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 s32 func_ov003_0213be28(u32 keys, u32 keys2, u16 *flag, s32 off, s32 *out, s32 val) {
     s32 i;
     s32 bestDist = 0x7fffffff;
@@ -98,8 +99,8 @@ lc:
             moved = 1;
         }
         if ((keys & 0x10) != 0) {
-            o[1] += 0x3000;
             moved = 1;
+            o[1] += 0x3000;
         } else if ((keys & 0x20) != 0) {
             o[1] -= 0x3000;
             moved = 1;
@@ -124,12 +125,12 @@ lc:
                 G->hov = best;
             } else if (bestDist < 400) {
                 It *it = &G->items[best];
-                s32 ox = o[1];
                 s32 tx = it->x;
                 s32 ty = it->y;
+                s32 txf = tx << 12;
+                s32 ox = o[1];
                 s32 dxf = (tx << 12) - ox;
                 s32 ddx = dxf / 4096;
-                s32 txf = tx << 12;
                 s32 tyf = ty << 12;
                 s32 dyf = tyf - o[2];
                 if (ddx == 0) {
@@ -174,4 +175,3 @@ lc:
         return -1;
     }
 }
-#pragma opt_strength_reduction reset
