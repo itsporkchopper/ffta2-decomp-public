@@ -6,13 +6,27 @@
 #
 # Checks: every tools/*.py parses with that interpreter's grammar, the unit
 # tests in tools/tests pass, and match.py (score/check/args/diff/siblings/
-# info), search.py, records.py, board.py, ingest.py and progress.py run on a
-# matched function. Writes only under build/selftest/.
+# info/brief), search.py, records.py, board.py, ingest.py, progress.py,
+# claim.py and status.py run on a matched function. Also checks the size
+# budgets of the docs every agent reads whole (see BUDGETS). Writes only
+# under build/selftest/.
 cd "$(dirname "$0")/.." || exit 1
 pys="$*"
 [ -n "$pys" ] || pys="/usr/bin/python3 python3"
 F=func_020c0628
 fail=0
+# Docs every agent reads in full. Over budget: merge recipes, move history
+# to docs/history.md; do not raise the number.
+BUDGETS="docs/matching-guide.md 50000
+docs/HANDOFF.md 12000
+AGENTS.md 9000"
+echo "$BUDGETS" | while read -r f max; do
+  n=$(wc -c <"$f")
+  if [ "$n" -gt "$max" ]; then
+    echo "FAIL $f is $n bytes, over its $max budget"
+    exit 1
+  fi
+done || fail=1
 for py in $pys; do
   if ! command -v "$py" >/dev/null 2>&1; then
     echo "skip $py (not found)"
@@ -40,6 +54,10 @@ for py in $pys; do
   run 0 sh -c "\"$py\" -B tools/match.py diff $F | grep -qx match"
   run 0 "$py" -B tools/match.py siblings $F 2
   run 0 "$py" -B tools/match.py info $F
+  run 0 sh -c "\"$py\" -B tools/match.py brief $F | grep -q 'diff: match'"
+  run 0 "$py" -B tools/claim.py list
+  run 2 "$py" -B tools/claim.py next
+  run 0 "$py" -B tools/status.py
   run 0 "$py" -B tools/search.py $F --modes pragma --time 60 -j 2 --out build/selftest/search
   run 0 "$py" -B tools/records.py open
   run 0 "$py" -B tools/board.py all

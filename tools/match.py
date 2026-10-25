@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Per-function matching helper.
 
+    match.py brief FUNC           one screen: score, diff kind and its guide sections,
+                                  attempts row, board posts, flagged calls, siblings
     match.py info FUNC            module, address, size, mode, source path
     match.py asm FUNC             original disassembly with symbol names
     match.py check FUNC [SRC]     compile SRC (default: its source path) and
@@ -452,6 +454,9 @@ def main(argv):
         s = load_symbols()[argv[1]]
         print(f"{s.name} module={s.module} addr={s.addr:#010x} size={s.size:#x} mode={s.mode} "
               f"src={source_path(s).relative_to(ROOT)}")
+    elif op == "brief":
+        import brief
+        brief.report(argv[1])
     elif op == "asm":
         show_asm(argv[1])
     elif op == "check":
