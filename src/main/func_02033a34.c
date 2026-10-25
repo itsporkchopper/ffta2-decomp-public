@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 typedef struct { u32 w[4]; } V16;
 typedef struct { s32 f0, f4, f8, fc; } G;
 typedef struct { u8 pad[0x214]; s32 f214, f218; } D;
@@ -79,9 +80,11 @@ void func_02033a34(O *o, void *arg)
     q = o->q;
     if (q->b130 == 0) return;
     if ((((Qf *)q)->f5)) {
-        s32 fa = (s32)(((s64)o->f94 * 0xddb + 0x800) >> 12);
-        s32 fb = (s32)(((s64)o->f98 * 0x800 + 0x800) >> 12);
-        x = fa - fb;
+        s64 fb = (s64)o->f98 * 0x800;
+        s64 fa = (s64)o->f94 * 0xddb;
+        fb += 0x800;
+        fa += 0x800;
+        x = (s32)(fa >> 12) - (s32)(fb >> 12);
         if (x < 0) x = -x;
         c = o->f90;
         if (c < 0) x -= c; else x += c;

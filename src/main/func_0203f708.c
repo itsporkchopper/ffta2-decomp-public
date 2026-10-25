@@ -98,8 +98,8 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
     *(vu32 *)0x4000470 = v->x + sx;
     *(vu32 *)0x4000470 = v->y + 8 + sy;
     *(vu32 *)0x4000470 = zz0 << 7;
-    tx = tx0;
     ty = ty0;
+    tx = tx0;
     ang = rot;
     if (f2) {
         tx = tx * (z0 - 1);
@@ -107,8 +107,8 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
     }
     if (f4) {
         s32 m2 = -1;
-        ty = ty * m2;
         ang = (u16)(0x10000 - ang);
+        ty = ty * m2;
     }
     i = (ang >> 4) * 2;
     *(vu32 *)0x4000470 = tx;
@@ -211,8 +211,8 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
             d.f84 = 2;
         }
         {
-            s16 xb = xo + en->w;
             s16 yb = yo + en->h;
+            s16 xb = xo + en->w;
             pts[1] = (s16)yo;
             pts[10] = (s16)yo;
             pts[4] = yb;

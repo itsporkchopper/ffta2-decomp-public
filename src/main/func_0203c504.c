@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 typedef struct { s16 x, y, w, h; } Ent;
 typedef struct { s32 n; u16 blk; u16 pad; Ent e[1]; } Rec;
 typedef struct { u16 id; u16 off; } Te;
@@ -29,13 +30,14 @@ extern s32 func_020476b4(s32 a);
 extern void func_ov000_01ffb8bc(void *d, s32 a, void *pts, void *col, void *v, s32 h);
 void func_0203c504(Pk *p, s32 id, s32 c, s32 d, s16 e, s32 sx, s32 sy, u32 flags, s8 g, s32 h, u8 i, s32 j, s16 *k, u16 l, s16 m, u16 col, s32 n)
 {
+    s32 dummy_;
+    s32 off;
     L s;
     s32 t;
     s32 xo;
     s32 yo;
     s32 cnt;
     s32 zz;
-    s32 z;
     s16 xb;
     s32 vh;
     vu32 *gx;
@@ -46,8 +48,8 @@ void func_0203c504(Pk *p, s32 id, s32 c, s32 d, s16 e, s32 sx, s32 sy, u32 flags
     s32 w;
     s16 yb;
     Ent *en;
-    s32 off;
     s32 ip;
+    s32 z;
     if ((flags & 1) == 0 || i == 0) return;
     cnt = p->cnt;
     idx = 0;
@@ -127,8 +129,8 @@ void func_0203c504(Pk *p, s32 id, s32 c, s32 d, s16 e, s32 sx, s32 sy, u32 flags
                 s.v[0][1] = 0;
                 s.v[3][1] = 0;
             }
-            yb = yo + en->h;
             xb = xo + en->w;
+            yb = yo + en->h;
             if (j != 0 && k2 > 0) {
                 ip = 0;
                 switch (k2 - 1) {
