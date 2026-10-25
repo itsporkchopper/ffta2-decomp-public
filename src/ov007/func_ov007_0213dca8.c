@@ -10,11 +10,10 @@ typedef struct {
 } O;
 extern u32 func_ov007_02138ba4(u8 *a, u8 *b);
 extern u32 func_ov007_0213d28c(u8 *a, u8 *b);
-extern u16 func_ov007_0213bc98(u8 *a);
+extern u32 func_ov007_0213bc98(u8 *a);
 u32 func_ov007_0213dca8(O *a, u8 *b)
 {
     u8 v;
-    s16 r;
     if (a == 0) return 0;
     switch (a->type) {
     case 1:
@@ -30,11 +29,10 @@ u32 func_ov007_0213dca8(O *a, u8 *b)
         v = a->value;
         if (b != 0) {
             if (((O *)a)->b2 != 0) {
-                r = a->result;
+                *(u16 *)(b + 2) = a->result;
             } else {
-                r = func_ov007_0213bc98((u8 *)a);
+                *(u16 *)(b + 2) = func_ov007_0213bc98((u8 *)a);
             }
-            *(u16 *)(b + 2) = r;
             b[0] = v;
         }
         a->value = 0;

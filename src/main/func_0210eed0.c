@@ -1,6 +1,7 @@
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 #include "types.h"
 
 typedef struct { u16 a; u16 b; u8 c; u8 d; u8 e[2]; } E8;
@@ -28,8 +29,8 @@ typedef struct {
     u32 w : 1;
     u32 u : 1;
 } F;
-typedef struct { u16 a; u8 pad[10]; } E12;
-typedef struct { F f; u32 cnt; E12 e[2]; u8 tail[8]; } L;
+typedef struct { u32 handle; u16 a; u8 pad[6]; } E12;
+typedef struct { F f; E12 rows[3]; } L;
 
 extern G data_02132634;
 extern u16 data_02132c00[];
@@ -98,12 +99,12 @@ void func_0210eed0(u32 a)
     case 3: {
         { u32 v_ = (u16)(data_02132634.f4 + 0x2af8); func_02102d6c(data_02132bd8, v_, data_02132c14[0x68 / 2], data_02132c14[0x6a / 2], 3, r6, 0); }
         func_0210de50(0, data_02132634.f4, 3);
-        n = func_020efde8(data_02132634.f14, data_02132634.f4, 3, &l.cnt);
+        n = func_020efde8(data_02132634.f14, data_02132634.f4, 3, &l.rows[0]);
         i = 0;
         goto c2;
     b2:
         if (i < n) {
-            { u32 v_ = (u16)(((E12 *)l.e)[i].a + 0xbb8); func_02102d6c(&data_02132bd8[i + 1], v_, data_02132c14[0x6c / 2], data_02132c82[i], 3, r6 + (i + 1), 0); }
+            { u32 v_ = (u16)(l.rows[i].a + 0xbb8); func_02102d6c(&data_02132bd8[i + 1], v_, data_02132c14[0x6c / 2], data_02132c82[i], 3, r6 + (i + 1), 0); }
         } else {
             func_0210ea28(&data_02132bd8[i + 1], r6 + (i + 1));
         }
