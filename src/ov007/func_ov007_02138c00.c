@@ -27,12 +27,11 @@ extern u8 data_ov007_02142970[];
 
 #define G(id) func_020b1888(a + 0x24, id)
 
-#pragma opt_strength_reduction off
 void func_ov007_02138c00(u8 *a, s32 b)
 {
+    u32 r6;
     s32 r5;
     s32 i;
-    u32 r6;
     O *o;
     O *r4;
     u8 *p9;
@@ -73,7 +72,13 @@ c1:
     i = 0;
     goto c2;
 b2:
-    func_ov007_0213622c(a, q[i].p + 2, q[i].p[0], b != 0 ? q[i].a : 0);
+    {
+        u8 *descriptor = q[i].p;
+        u32 flag = b != 0 ? q[i].a : 0;
+        u32 count = descriptor[0];
+        descriptor += 2;
+        func_ov007_0213622c(a, descriptor, count, flag);
+    }
     i++;
 c2:
     if (i < 3) goto b2;
@@ -95,4 +100,3 @@ c2:
         G(0x3d)->f = 0;
     }
 }
-#pragma opt_strength_reduction reset
