@@ -1,6 +1,6 @@
 # Handoff
 
-State as of 2026-10-25 (batches 600-610 complete; 611-613 active).
+State as of 2026-10-25 (batches 600-611 complete; 612-614 active).
 Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
@@ -159,9 +159,9 @@ The user resumed dispatch for batches 600-632 using the Ghidra pseudocode
 skill and GPT-6.1-Sol High workers. Scope: 33 batches, 318 functions;
 601-604 already have completed reports and build-verified source commits.
 Preserve those results rather than repeating their recorded attempts.
-Current workers own 611, 612 and 613. Batches 600-610 have
+Current workers own 612, 613 and 614. Batches 600-611 have
 completed reports (the earlier 601-604 results were preserved); newly
-completed reports are audited and recorded. Next: 614-624 (far), then
+completed reports are audited and recorded. Next: 615-624 (far), then
 625-632 (far-big). New searches use `--time 600 -j 2`.
 All currently unmatched functions in scope have cached Ghidra pseudocode.
 Read the skill and pseudocode before structural rewrites/from-scratch work;
@@ -176,11 +176,11 @@ func_02036454 (611). Source/tools/docs through checkpoint 4 were pushed;
 the live manifest records checkpoint 5's integration commits.
 Batch 600 matched 4/4; 605-609 matched 2/15, 8/15, 2/15, 3/15 and 5/15.
 Batch 609's aligned total fell from 129 to 90; batch 610 completed 3/12
-with aligned 149 to 78. Records are current for all 144 completed
-functions across 600-610. Active 611-613 cover 36 functions; 614-632
-have 138 remaining. Batch files and the manifest agree on all 318 names.
-Batch 611 preserves two already-registered batch 701 fixes; count those
-as prior work and its new 02036454 match separately.
+with aligned 149 to 78. Records are current for all 156 completed
+functions across 600-611. Active 612-614 cover 36 functions; 615-632
+have 126 remaining. Batch files and the manifest agree on all 318 names.
+Batch 611 completed with one new match and two preserved batch 701
+fixes; keep those credits separate. Its valid aligned total is 652 to 336.
 Do not regenerate batch files.
 The live manifest and integration state are
 `build/reports/goal_600_632_state.json`.
@@ -396,6 +396,6 @@ manifests and work; preserve their uncommitted changes.
 
 - Scope is frozen at 29 batches and 277 distinct functions; do not regenerate these batch files.
 - GPT-6.1 Sol High workers run in `/Users/jocole/.codex/worktrees/7053/ffta2-decomp`, using real local copies of the main checkout’s current tools. Compiler/extract inputs are shared; mutable sources, reports and searches are isolated.
-- Batch 802 is independently audited, reviewed, reconciled and recorded: 9/9 attempts, score total 25→25, zero matches. Its sole source edit repairs the proven 20-byte array bounds in `func_ov009_02132fc0` without changing offsets or store order. Batches 800–801 are finishing; batch 803 is running. No matches have been registered by this pass.
+- Batches 800–802 are independently audited, reviewed, reconciled and recorded: 39/39 attempts, zero matches. Retained edits repair the proven 20-byte array bounds in `func_ov009_02132fc0` and the invalid pointer truncation in `func_02098fec` (correct score 8 replaces invalid score 1). All other sources are unchanged. Batches 803–805 are running. No matches have been registered by this pass.
 - All 277 immutable baseline snapshots were scored successfully (total 13115). State and per-function evidence: `build/reports/goal_800_828_state.json` and `build/reports/goal_800_828_baseline_scores.json`.
 - Parent must reconcile shared-source changes before copying candidates, independently verify each report, ingest lessons, and pass the full ROM SHA-1 gate before declaring the round complete. Other sessions are working on overlapping 600-series functions; preserve their changes. No push is authorized.

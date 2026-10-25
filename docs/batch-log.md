@@ -1894,3 +1894,31 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   did not. No narrowing was needed. For e4cc, inline global-base f24
   addressing fixed register allocation; volatile neighbouring f1c/f20/f24
   accesses then fixed scheduling. Both were necessary.
+- Batch 802 (near, 0/9): Corrected func_ov009_02132fc0 to a20-byte array
+  for the proven20-byte loop; offsets,store order and score3 unchanged.
+  Ghidra incorrectly marks callees noreturn in ov005_0213563c and
+  ov011_0213f77c; full ROM disassembly establishes omitted continuations.
+- Batch 800 (near, 0/15): All 15 functions attempted in address order
+  using cached Ghidra plus ROM asm/args and prior-attempt records; all
+  source hashes remain unchanged. Bounded search.py --time 90 -j 2
+  baseline sweeps and targeted safe manual candidates did not improve
+  total aligned score 42. Ghidra extra arguments on func_02056fb4 final
+  func_0205691c call are adjacent caller stack locals; callee ROM reads
+  only the fifth stack argument.
+- Batch 801 (near, 0/15): All15 functions received cached Ghidra, ROM
+  asm/args and history review, 90s/j2 bounded search, final aligned score
+  and fresh check. No new matches. func_02098fec must preserve a full
+  pointer: corrected u8 local and pointer-valued callee prototypes. ROM
+  preserves r0 in r5, copy uses it as destination and ba740 dereferences
+  it. Correct score8 supersedes invalid score1. RNG0201eb88 r3 is loaded
+  by ldmib before use; copy02009650 incoming r3 is overwritten on every
+  reading path. Neither warning justifies adding arguments.
+- Batch 611 (far, 3/12): One new match; two batch 701 matches were
+  already registered. Ghidra omitted the reachable r9 retry path
+  in26fa0 and many GX writes in3f708; ASM remains authoritative. 32f64
+  needs opt_dead_code off with the structured empty for-loop; goto form
+  deleted it. Typed header/offset/next-slot views preserve verified loads
+  and full indexes. MATCH36454: a full u32 inverse-weight word cast s32
+  before products, verified MUL/MLA operand order, delayed g definition
+  and explicit late u8 alpha input reproduce lr/ip reuse with propagation
+  off; no forwarded-word narrowing.
