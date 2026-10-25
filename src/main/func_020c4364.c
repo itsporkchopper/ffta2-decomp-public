@@ -2,6 +2,7 @@
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; } C;
 typedef struct { u8 p[0xb]; u8 b; u8 p2[0x14]; u32 pad0 : 1; u32 f1 : 1; u32 pad2 : 17; u32 f19 : 1; } R;
 typedef struct { u32 u; u8 b4; u8 b5; u8 p6[2]; u8 b8; u8 b9; } O;
@@ -24,16 +25,17 @@ extern s32 func_020c0fa0(O *o, u8 *p, s32 n, u32 b, u32 x, u32 y, s32 z);
 extern s32 func_020c0d8c(O *o, u32 w);
 s32 func_020c4364(O *o, u32 a, u32 b)
 {
-    u16 *t;
+    s32 dummy_;
     u32 q;
+    s32 cnt1;
+    u16 *t;
     s32 sx;
     s32 sy;
     s32 ax;
     s32 ay;
-    s32 cnt1;
     s32 r;
-    s32 n;
     s32 i;
+    s32 n;
     R *rr;
     u8 buf[0x14];
     t = func_020c0d74(o);
@@ -45,7 +47,7 @@ s32 func_020c4364(O *o, u32 a, u32 b)
     ay = func_020b5424(a, 0x2f) & 0xff;
     cnt1 = func_0205d368(buf, a, ax, ay);
     r = func_0205ea6c(o->u, 0);
-    n = o->b8 * o->b9;
+    n = (s16)o->b8 * (s16)o->b9;
     i = 0;
     goto ci;
 bi:
@@ -57,8 +59,8 @@ ci:
     rr = func_020cb068(b);
     if (a == o->u) goto end;
     if (rr->b == 5) {
-        u32 y;
-        u32 x;
+        s32 y;
+        s32 x;
         u32 yy;
         u16 *cp;
         y = 0;
@@ -84,15 +86,15 @@ ci:
         goto end;
     } else {
         u8 *base;
+        u16 *cp;
         u8 *p6;
         u8 *p7;
         s32 ii;
+        s32 j;
         s32 ax2;
         s32 ay2;
         s32 cnt2;
-        s32 j;
         s32 cnt3;
-        u16 *cp;
         base = (u8 *)o + 8;
         p6 = base + 0x10000;
         p7 = base + 0x10800;
