@@ -316,37 +316,51 @@ runs are deterministic. Known RAM addresses: `docs/ram-map.md` and
 Use the player to check that the rebuilt ROM still plays after large
 integrations; the SHA-1 check already proves byte identity.
 
-## Separate batches 633–663 session (resumed with Ghidra)
+## Separate batches 633–663 session
 
-The user resumed the remaining batches with the using-ghidra-pseudocode
-skill and GPT-6.1-Sol High workers. The previous stop is superseded.
-All remaining functions have cached Ghidra pseudocode. Prior completed
-attempts remain preserved; new workers cover the 24 deferred batches.
+All 31 batch attempts are complete. Three GPT-6.1-Sol High workers used
+cached Ghidra pseudocode for the 24 deferred functions, building on seven
+previously completed attempts. Original assembly and actual callees were
+authoritative where Ghidra omitted arguments or truncated control flow.
 
-The resumed Ghidra phase has completed 635, 637, 646, 647, 648, 652,
-656, 657 and 661. Batch661 matched func_ov004_0213d284 (0x9e0),
-independently checked and registered; its full ROM gate is pending.
-The live manifest tracks remaining assignments and current scores.
-Completed batch attempts: 633, 634, 636, 644, 645, 654 and 655.
-Batch 636 matched func_0206776c (0x12dc bytes); the integrator independently
-checked and registered it. The full ROM build passed the original SHA-1
-7ec7646c527be6af87e3c7ab0ed454f952842001.
+| batch | matched function | bytes |
+|---|---|---:|
+|636|func_0206776c|4,828|
+|661|func_ov004_0213d284|2,528|
+|662|func_ov005_02137bdc|3,312|
 
-Retained unmatched scores: 633 21→20, 634 156→52, 644 331→231,
-645 144→108, 654 143→122, 655 679→625. Reports are ingested into
-attempts.tsv and batch-log.md; the verified 636 recipe is in the guide.
-All other sources in 633–663 are unchanged from this session's baseline.
-Do not count scratch preinspection as completed batch attempts.
+All three matches are independently checked and registered (10,668 bytes).
+The full ROM build passed SHA-1 `7ec7646c527be6af87e3c7ab0ed454f952842001`;
+the ROM digest was independently rechecked. All 31 source hashes and build
+configuration stayed unchanged through the gate. The build reported
+7150/7626 functions (93.8%) and 1,147,924/1,508,502 bytes (76.1%).
+The 28 unmatched functions retain their best reviewed drafts, unregistered.
+Aligned scorer v2 totals: 7746 to 5252 across all 31 functions; the resumed
+24-function Ghidra phase alone was 6239 to 4094. Correctness fixes take
+priority over automatic scores.
 
-Manifest: build/reports/goal_633_663_state.json. Scratch-only findings for
-later batches are in build/reports/goal_633_663_work/, including
-preinspection_summary.json (635–643) and preflight_handoff.json (646–653).
-These include verified missing arguments and layout corrections that still
-need full batch work. 656 has a scratch fourth-zero-argument correction;
-662–663 were untouched before resumption. The other 605–632 session has
-its own independent manifest. Live ownership and phase baselines are in
-build/reports/goal_633_663_state.json. Workers do not register matches;
-the integrator registers and builds after coordinating shared build use.
+Fresh verification covers all 31 function identities, source hashes,
+scores, registrations, attempt rows and batch-log entries. Independent
+read-only review of all 24 new-phase diffs found no Critical/Important
+issue; the prior seven implementations were previously accepted. All
+matching workers and the reviewer stopped. Draft changes are committed.
+
+Important retained corrections: 652's hue is ROM 0xffffd2d5 (-0x2d2b),
+and its corrected score 15 supersedes the earlier score 16 report. 653
+preserves callback-context store timing because callbacks can retain its
+address across iterations. 662's unused register parameters have explicit
+entry-overwrite/dominance proofs, and its callback context at offset 8 is
+a pointer. Details are in the per-batch reports and
+build/reports/goal_633_663_ghidra_work/.
+
+Manifest: build/reports/goal_633_663_state.json. Fresh source verification:
+build/reports/goal_633_663_source_verification.json. Independent review:
+build/reports/goal_633_663_review.json. Passing build log:
+build/reports/goal_633_663_ghidra_integrate.log.
+The 28 open drafts and remaining differences are recorded in attempts.tsv;
+confirmed recipes are folded into matching-guide.md. The shared board is
+preserved for other active sessions. Other batch ranges have independent
+manifests and work; preserve their uncommitted changes.
 
 ## Other notes
 
