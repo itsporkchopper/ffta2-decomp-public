@@ -14,6 +14,9 @@ typedef struct { u8 b[0xd8]; } ED8;
 void *func_0202be28(u8 *p, u8 *a)
 {
     s32 i;
+    s32 store_zero;
+    enum { Z_MIN = (-2147483647 - 1), Z_MAX = 2147483647 } call_zero;
+    s32 kind;
     func_0202ba84(p, (s32)a);
     func_ov000_01fff9fc(p + 0x50, (s32)a);
     func_ov000_01fff638(p + 0x94, (s32)a);
@@ -29,13 +32,16 @@ b1:
 c1:
     if (i < 4) goto b1;
     a = p + 0x4b0;
+    store_zero = 0;
+    call_zero = 0;
+    kind = 0x54;
     i = 0;
     goto c2;
 b2:
     if (a[i] == 0) {
-        *(void **)(p + 0x4e0 + i * 4) = 0;
+        *(void **)(p + 0x4e0 + i * 4) = (void *)store_zero;
     } else {
-        *(void **)(p + 0x4e0 + i * 4) = func_02036aac(0, 0x54, a[i]);
+        *(void **)(p + 0x4e0 + i * 4) = func_02036aac(call_zero, kind, a[i]);
     }
     i++;
 c2:
