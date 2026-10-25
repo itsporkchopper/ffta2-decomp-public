@@ -2101,3 +2101,20 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   actual nested tail-wrapper arguments and alias-sensitive source-before-
   destination halfword accesses. Original conditional uninitialized-local
   paths in380c8/39868 remain explicit in evidence.
+- Batch 816 (far, 2/12): Two new matches: func_ov004_02135920 (0xb8) and
+  func_ov004_02136634 (0x288), total832bytes. All12 functions audited; ten
+  valid unmatched drafts retained. Twelve primary --time600 -j2 searches
+  plus one separately parent-authorized35920 refinement; 38,494
+  variants,5235.32316275 aggregate seconds. Each executor lane serial; all
+  jobs closed. Detailed immutable evidence:
+  build/reports/codex_a_work/816/investigation.json. Full ASM repaired
+  missing fourth rendererflag1 and live returned-word chains; cached
+  Ghidra false memset noreturn and dropped callee arguments rejected. Full
+  parameter/global domains, heap offsets, callbacks, ownership and MMIO
+  widths/order retained. Function37d90 has18 compiled staticcalls versus15
+  ROM from duplicated initial loop tests; dynamic count-getter
+  frequency/CFG verified. Other selected static call sequences equal.
+  Parent merged compiler-override workflow during running searches:
+  original launch hashes retained against snapshot; final current-tool
+  score/check/diff/hash passed for all12 using2.0/sp1p5. Source
+  copies/registrations/commits parent-only.
