@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 typedef struct { char a, b; } P2;
 typedef struct { P2 p[12]; } S24;
 typedef struct { char c[15]; } S15;
@@ -21,7 +22,7 @@ u32 func_02049dac(u32 k, u32 arg)
     u32 r5, r4;
     switch (k) {
     case 0:
-        *(S24 *)b = *(S24 *)data_0211c140;
+        { S24 *dst = (S24 *)b; const S24 *src = (const S24 *)data_0211c140; *dst = *src; }
         break;
     case 1:
         *(S15 *)b = *(S15 *)data_0211c158;
@@ -29,7 +30,7 @@ u32 func_02049dac(u32 k, u32 arg)
         func_020140f0(b, a);
         break;
     case 2:
-        *(S20 *)b = *(S20 *)data_0211c174;
+        { S20 *dst = (S20 *)b; const S20 *src = (const S20 *)data_0211c174; *dst = *src; }
         func_02013f5c(a, data_0211c188, arg);
         func_020140f0(b, a);
         break;
@@ -46,7 +47,7 @@ u32 func_02049dac(u32 k, u32 arg)
         func_02006be8(b, data_0211c1d4, func_0201d65c());
         break;
     case 7:
-        *(S30 *)b = *(S30 *)data_0211c1f8;
+        { S30 *dst = (S30 *)b; const S30 *src = (const S30 *)data_0211c1f8; *dst = *src; }
         break;
     case 8:
         func_02006be8(b, data_0211c218, func_0201d65c());
