@@ -21,7 +21,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from match import MWCC_DEFAULT, ROOT, check, load_symbols  # noqa: E402
+from match import ROOT, check, compiler_for, load_symbols  # noqa: E402
 
 BOARD = ROOT / "build" / "board.tsv"
 LOCK = ROOT / "build" / ".board.lock"
@@ -55,7 +55,7 @@ def post(func: str, text: str, by: str) -> int:
     if func not in load_symbols():
         sys.exit(f"unknown symbol {func}")
     with contextlib.redirect_stdout(io.StringIO()):
-        ok = check(func, None, MWCC_DEFAULT, quiet=True)
+        ok = check(func, None, compiler_for(func), quiet=True)
     if not ok:
         sys.exit(f"refusing: {func}'s src/ file does not match; post only fixes that matched")
     row = f"{time.strftime('%Y-%m-%d %H:%M')}\t{func}\t{by}\t{text}"

@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from match import ROOT, TOOLS, CC_FLAGS, MWCC_DEFAULT, include_dirs, load_symbols, source_path, show_asm  # noqa: E402
+from match import ROOT, TOOLS, CC_FLAGS, compiler_for, include_dirs, load_symbols, source_path, show_asm  # noqa: E402
 
 PERMUTER = ROOT / "extern" / "decomp-permuter"
 OUT = ROOT / "build" / "permuter"
@@ -76,7 +76,7 @@ def setup(func: str, src: Path | None) -> Path:
 
     (d / "base.c").write_text(preprocess(src))
 
-    cc = TOOLS / "mwccarm" / MWCC_DEFAULT / "mwccarm.exe"
+    cc = TOOLS / "mwccarm" / compiler_for(func) / "mwccarm.exe"
     flags = " ".join(CC_FLAGS).split() + (["-thumb"] if thumb else [])
     compile_sh = d / "compile.sh"
     compile_sh.write_text(
