@@ -18,11 +18,11 @@ extern void func_ov007_0213d79c(s32);
 extern void func_ov007_0213d7ac(s32);
 extern void func_ov007_0213dedc(u32);
 extern void func_020f54d0(void);
-extern s32 func_020f5268(void);
+extern s32 func_020f5268(u32);
 extern s32 func_020d0bf8(s32);
 extern void func_020f7164(u8 *);
 extern void func_020f7274(u8 *, s32);
-extern s32 func_020f795c(void);
+extern s32 func_020f795c(u8 *);
 static inline BOOL chk39(void) { return func_020d0bf8(0x39) != 0; }
 s32 func_020f8434(u8 *self, u32 *msg)
 {
@@ -58,7 +58,7 @@ s32 func_020f8434(u8 *self, u32 *msg)
         if (chk39()) {
             r5 = 4;
         } else if (data_02131b7c.q->h4 != 0) {
-            if (func_020f5268() != 0) {
+            if (func_020f5268(data_02131b7c.q->h4) != 0) {
                 Q *q = data_02131b7c.q;
                 t = q->b2;
                 if (t != 1 && t != 2) {
@@ -75,7 +75,7 @@ s32 func_020f8434(u8 *self, u32 *msg)
         func_020f7274(self, r5);
         break;
     case 8:
-        t = func_020f795c();
+        t = func_020f795c(self);
         if (t != 0) func_020f7274(self, t);
         break;
     case 2:
