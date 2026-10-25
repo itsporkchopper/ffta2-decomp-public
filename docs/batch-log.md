@@ -1939,3 +1939,18 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   func_0205c400 matched: actual full-word callee declarations plus
   explicit(s8)(u8)col preserve ROM and255/lsl24/asr24; cnt declared after
   col and loop_invariants off fix allocation.
+- Batch 821 (far-big, 0/1): A hoisted zero used by a 64-bit loop
+  comparison can spill the va-argument cursor across a whole formatter;
+  explicit high/low tests restored r11 and removed108 bytes in this draft.
+  Convert signed integer loads to an unsigned64 magnitude before
+  complement-plus-one: the inherited draft overflows for INT64_MIN, while
+  the revised draft passes the UBSan golden case. Reusing a dead radix
+  temporary in the hexadecimal loop changed scratch coloring throughout
+  the parser; preserve signed width handling when reviewing automatic type
+  suggestions.
+- Batch 825 (far-big, 0/1): A typed P4 cursor held across the four
+  coordinate-division calls reproduces the ROM loop shape and improves
+  register allocation. The rectangle count is a byte with no verified
+  signed-byte bound; retain a counter that handles values through 255. Use
+  raw match.py scores in records. Search cost also penalizes size and can
+  prefer a candidate with a worse raw score.
