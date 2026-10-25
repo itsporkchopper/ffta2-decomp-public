@@ -23613,3 +23613,7 @@ src/main/func_0206e8f8.c:
 src/main/func_020f4d88.c:
     complete
     .text       start:0x020f4d88 end:0x020f4e38
+
+src/main/func_020c2aac.c:
+    complete
+    .text       start:0x020c2aac end:0x020c2e84

@@ -133,9 +133,8 @@ c1:
     }
     avg = func_020c2a20(p0);
     t->f7e = (u8)avg;
-    n = func_020c292c(p1, data_0211d4cc, avg, &t->fc);
+    n = (t->f18 = func_020c292c(p1, data_0211d4cc, avg, &t->fc));
     i = 0;
-    t->f18 = n;
     cnt = func_0203a760(n, 0x1000);
     if (cnt > 0) i = cnt;
     t->f20 = func_02042724(i);
