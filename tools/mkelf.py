@@ -126,7 +126,12 @@ def build(modules: list[str], path: Path):
 
 
 def main(argv: list[str]) -> int:
-    overlays = argv or [m for m, _ in module_dirs() if m.startswith("ov")]
+    known = [m for m, _ in module_dirs() if m.startswith("ov")]
+    bad = [a for a in argv if a not in known]
+    if bad:
+        print(f"unknown overlay(s): {' '.join(bad)}\n{__doc__}", file=sys.stderr)
+        return 2
+    overlays = argv or known
     build(BASE_MODULES, OUT / "main.elf")
     for ov in overlays:
         build(BASE_MODULES + [ov], OUT / f"{ov}.elf")

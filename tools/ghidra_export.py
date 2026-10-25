@@ -54,7 +54,12 @@ def _in_project(program: str) -> bool:
 
 def main(argv: list[str]) -> int:
     every = "--all" in argv
-    mods = [a for a in argv if a != "--all"] or ["main"] + [m for m, _ in module_dirs() if m.startswith("ov")]
+    known = ["main"] + [m for m, _ in module_dirs() if m.startswith("ov")]
+    mods = [a for a in argv if a != "--all"] or known
+    bad = [m for m in mods if m not in known]
+    if bad:
+        print(f"unknown module(s): {' '.join(bad)}\n{__doc__}", file=sys.stderr)
+        return 2
     if not (GHIDRA / "support/analyzeHeadless").exists():
         sys.exit(f"no Ghidra at {GHIDRA}; set GHIDRA_INSTALL_DIR")
     PROJECT.mkdir(parents=True, exist_ok=True)

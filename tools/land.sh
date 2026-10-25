@@ -1,0 +1,57 @@
+#!/bin/sh
+# Integrator: land agent branches on main through the SHA-1-gated build.
+#
+#   sh tools/land.sh [--push] BRANCH...
+#
+# Merges each BRANCH onto main in a scratch worktree
+# (../ffta2-decomp-land-TIMESTAMP, its own build/), runs tools/integrate.sh
+# there and commits any renames it applied. Only if the build prints the OK
+# SHA-1 line does main move: the main checkout is fast-forwarded (git refuses
+# if its local changes touch the landed files; the result then stays on
+# branch land/TIMESTAMP) and, with --push, pushed to origin. Merged agent
+# branches are left in place; delete them yourself when the agent is done.
+# A failed merge or build keeps the scratch worktree for inspection.
+set -e
+root=$(cd "$(dirname "$0")/.." && pwd)
+push=0
+if [ "$1" = "--push" ]; then push=1; shift; fi
+if [ $# -eq 0 ]; then
+  echo "usage: sh tools/land.sh [--push] BRANCH..." >&2
+  exit 2
+fi
+for b in "$@"; do
+  git -C "$root" rev-parse --verify -q "$b^{commit}" >/dev/null || { echo "no such branch: $b" >&2; exit 2; }
+done
+ts=$(date +%Y%m%d-%H%M%S)
+wt=$(dirname "$root")/ffta2-decomp-land-$ts
+git -C "$root" worktree add -q -b "land/$ts" "$wt" main
+for d in extract roms extern baserom.nds; do
+  [ -e "$root/$d" ] && ln -s "$root/$d" "$wt/$d"
+done
+ln -s "$root/tools/bin" "$wt/tools/bin"
+for b in "$@"; do
+  if ! git -C "$wt" merge -q --no-edit "$b"; then
+    echo "merge of $b failed; resolve in $wt or rebase the branch" >&2
+    exit 1
+  fi
+done
+log=$wt.log
+if ! (cd "$wt" && (sh tools/integrate.sh || sh tools/integrate.sh)) >"$log" 2>&1; then
+  echo "build failed, main unchanged; see $log and $wt" >&2
+  grep -E "Undefined|MISMATCH|rror" "$log" | head -20 >&2
+  exit 1
+fi
+grep -E "^OK build|^total" "$log"
+git -C "$wt" add -A src config
+git -C "$wt" diff --cached --quiet || git -C "$wt" commit -q -m "config: apply symbol renames"
+new=$(git -C "$wt" rev-parse HEAD)
+git -C "$root" worktree remove --force "$wt"
+if git -C "$root" merge -q --ff-only "$new"; then
+  git -C "$root" branch -q -D "land/$ts"
+  echo "main -> $(git -C "$root" rev-parse --short HEAD)"
+  if [ $push -eq 1 ]; then git -C "$root" push -q origin main && echo pushed; fi
+else
+  echo "built OK, but the main checkout could not fast-forward (local changes in landed files?)." >&2
+  echo "The verified result is on branch land/$ts; fast-forward main to it once the checkout is clean." >&2
+  exit 1
+fi

@@ -20,6 +20,9 @@ from match import ROOT, load_relocs, load_symbols, module_dirs, read_elf  # noqa
 
 
 def main() -> int:
+    if sys.argv[1:]:
+        print(__doc__ or "fix_undefined.py takes no arguments", file=sys.stderr)
+        return 2
     out = subprocess.run(["ninja"], cwd=ROOT, capture_output=True, text=True).stdout
     pairs = re.findall(r'Undefined : "([^"]+)"\s*\n.*?Referenced from "([^"]+)"', out)
     if not pairs:

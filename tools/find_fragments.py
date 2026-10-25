@@ -34,6 +34,9 @@ def dead_bx_lr(code: bytes, base: int, prev, s) -> bool:
 
 
 def main() -> int:
+    if sys.argv[1:] not in ([], ["--merge"]):
+        print(__doc__ or "find_fragments.py takes only --merge", file=sys.stderr)
+        return 2
     merge = "--merge" in sys.argv
     syms = load_symbols()
     targets = set()

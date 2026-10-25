@@ -13,6 +13,9 @@ from match import load_symbols, matched_functions  # noqa: E402
 
 
 def main() -> int:
+    if sys.argv[1:]:
+        print(__doc__ or "progress.py takes no arguments", file=sys.stderr)
+        return 2
     syms = load_symbols()
     done = matched_functions()
     rows = {}

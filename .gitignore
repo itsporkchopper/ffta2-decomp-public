@@ -16,3 +16,9 @@ build.ninja
 .ninja_*
 *-E
 src/**/*\ *
+# symlinks into the main checkout from agent and land worktrees
+/extract
+/roms
+/extern
+/build
+/tools/bin

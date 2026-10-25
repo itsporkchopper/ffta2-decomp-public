@@ -126,6 +126,9 @@ def write_abs_syms(srcs) -> None:
 
 
 def main() -> int:
+    if sys.argv[1:]:
+        print(__doc__ or "configure.py takes no arguments", file=sys.stderr)
+        return 2
     for tool in (WIBO, DSD, CC, LD):
         if not Path(tool).exists():
             print(f"missing {tool}; run: python3 tools/setup.py", file=sys.stderr)
