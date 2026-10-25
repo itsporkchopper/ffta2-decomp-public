@@ -129,18 +129,24 @@ body:
             j = 0;
             goto c1;
         b1:
-            q[j].a = p[j].a - 0x80;
-            q[j].b = p[j].b - 0x60;
-            q[j].c = p[j].c - 0x80;
-            q[j].d = p[j].d - 0x60;
+            {
+                s32 a = p[j].a;
+                P4 *to = &q[j];
+                P4 *from = &p[j];
+                q[j].a = a - 0x80;
+                to->b = from->b - 0x60;
+                to->c = from->c - 0x80;
+                to->d = from->d - 0x60;
+            }
             j++;
         c1:
             if (j < l.n28) goto b1;
             if (l.n28 == 0) l.flag = 0;
         }
     }
-    l.off = i * 0xd8;
-    switch (c[l.off + 0x274]) {
+    idx = i * 0xd8;
+    l.off = idx;
+    switch ((c + idx)[0x274]) {
     case 0:
         goto next;
     case 5:
@@ -232,10 +238,13 @@ body:
         j = 0;
         goto c2;
     b2:
-        q[j].a = q[j].a - (l.p138.x >> 4);
-        q[j].b = q[j].b + (l.p138.y >> 4);
-        q[j].c = q[j].c - (l.p138.x >> 4);
-        q[j].d = q[j].d + (l.p138.y >> 4);
+        {
+            P4 *to = &q[j];
+            q[j].a = q[j].a - (l.p138.x >> 4);
+            to->b = to->b + (l.p138.y >> 4);
+            to->c = to->c - (l.p138.x >> 4);
+            to->d = to->d + (l.p138.y >> 4);
+        }
         j++;
     c2:
         if (j < l.n28) goto b2;
