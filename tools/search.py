@@ -3,7 +3,7 @@
 
     search.py FUNC [--src FILE] [--modes pragma,type,wide,order,decl,mutate] [--time SECS]
               [-j JOBS] [--allow-store-reorder] [--type-params] [--freeze NAME,...]
-              [--seed N] [--progress-interval SECS] [--out DIR]
+              [--seed N] [--progress-interval SECS] [--focus [W]] [--out DIR]
     search.py FUNC --history      every earlier run on FUNC, from any worktree
 
 Default: all six modes, 600 s, 2 jobs, input = the function's src/ draft.
@@ -35,6 +35,14 @@ Modes, in the order they run:
           and without its declaration); a duplicate of a store, right
           after it or copied earlier in its block; an `extern T x;` as
           `extern T x[];` indexed [0]; an `|=`/`&=` constant split in two
+
+Focus: --focus [W] runs `match.py lines` on the input first and lets the
+order mode move only lines within W (default 3) source lines of a line
+whose instructions differ; the other modes are unchanged. It is a quick
+first pass, not a replacement for an unfocused run: on three exact-size
+schedule drafts (order only, 180 s each) it reached the same best scores
+as unfocused runs, and on two it ran out of legal moves within seconds,
+which shows statement moves alone cannot fix those differences.
 
 History: every variant's score is kept per function and toolchain in
 build/search-history/FUNC/ of the main checkout (searchhist.py), so a later
@@ -463,6 +471,7 @@ class Search:
                  type_params: bool = False, freeze: set[str] | None = None):
         self.func, self.ev, self.asr, self.log = func, ev, allow_store_reorder, log
         self.type_params, self.freeze = type_params, freeze or set()
+        self.focus: set[str] | None = None  # stripped texts of lines order may move
         self.best_text, self.best_cost = text, ev.one(text)
         self.start_cost = self.best_cost
         self.mode = "start"
@@ -628,6 +637,9 @@ class Search:
         for i in range(lo, hi):
             a = infos[i]
             if a.barrier or a.blank:
+                continue
+            focus = getattr(self, "focus", None)
+            if focus is not None and lines[i].strip() not in focus:
                 continue
             for step in (-1, 1):
                 k = i + step
@@ -877,6 +889,29 @@ class Search:
                 break
         return text, cost
 
+def focus_lines(func: str, text: str, outdir: Path, mwcc: str, window: int) -> set[str]:
+    """Stripped texts of the lines within `window` of a line whose code differs."""
+    import srclines
+    syms = load_symbols()
+    f = outdir / "tmp" / "focus.c"
+    f.write_text(text)
+    try:
+        ok, diffs, _ = srclines.differing(func, f, mwcc)
+        if ok:
+            return set()
+        rows = srclines.line_table(func, f, mwcc, syms[func].mode == "thumb")
+    finally:
+        f.unlink(missing_ok=True)
+    lines = text.split("\n")
+    flagged = {srclines.line_at(rows, off) for off, _, _ in diffs} - {None}
+    out = set()
+    for ln in flagged:
+        for k in range(max(1, ln - window), min(len(lines), ln + window) + 1):
+            if lines[k - 1].strip():
+                out.add(lines[k - 1].strip())
+    return out
+
+
 # --------------------------------------------------------------------------
 
 def main(argv):
@@ -896,6 +931,8 @@ def main(argv):
                     help="default: 1 + earlier runs on this exact draft")
     ap.add_argument("--history", action="store_true", help="list earlier runs on FUNC and exit")
     ap.add_argument("--no-history", action="store_true", help="neither read nor write the shared history")
+    ap.add_argument("--focus", type=int, nargs="?", const=3, default=None, metavar="W",
+                    help="order moves only lines within W (default 3) of lines with differing code")
     ap.add_argument("--progress-interval", type=float, default=30,
                     help="seconds between best.c/progress.json checkpoints (default 30)")
     a = ap.parse_args(argv)
@@ -947,6 +984,10 @@ def main(argv):
                 os.replace(tmp, outdir / name)
 
         s.on_improve = lambda: checkpoint(force=True)
+        if a.focus is not None:
+            s.focus = focus_lines(a.func, text, outdir, mwcc, a.focus)
+            n_body = sum(1 for l in text.split("\n") if l.strip())
+            log(f"focus: order moves limited to {len(s.focus)} distinct line texts (of {n_body} non-blank lines)")
         ev.on_batch = checkpoint
         checkpoint(force=True)
         starts = [(s.best_cost, None, text)]

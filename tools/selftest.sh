@@ -6,7 +6,7 @@
 #
 # Checks: every tools/*.py parses with that interpreter's grammar, the unit
 # tests in tools/tests pass, and match.py (score/check/args/diff/siblings/
-# info/brief), search.py, records.py, board.py, ingest.py, progress.py,
+# info/brief/lines), search.py, census.py, records.py, board.py, ingest.py, progress.py,
 # claim.py, msg.py and status.py run on a matched function. Also checks the size
 # budgets of the docs every agent reads whole (see BUDGETS). Writes only
 # under build/selftest/.
@@ -56,6 +56,8 @@ for py in $pys; do
   run 0 "$py" -B tools/match.py info $F
   run 0 sh -c "\"$py\" -B tools/match.py brief $F | grep -q 'diff: match'"
   run 0 "$py" -B tools/claim.py list
+  run 0 sh -c "\"$py\" -B tools/match.py lines $F | grep -q MATCH"
+  run 0 "$py" -B tools/census.py --help
   run 2 "$py" -B tools/claim.py next
   run 0 "$py" -B tools/msg.py log 1
   run 0 "$py" -B tools/msg.py who
