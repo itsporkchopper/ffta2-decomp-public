@@ -38,7 +38,7 @@ extern R *func_020d4b58(u32);
 extern Cr *func_020d4bb0(u32);
 extern void func_0208fac0(s16 *, s16 *);
 extern void func_ov000_01ffd06c(s32, s32, s32, s32);
-extern u32 func_020a37dc(Pt *);
+extern u32 func_020a37dc(Pt *, s32);
 extern Sp *func_020a38e8(Pt *, u32);
 extern s32 func_02090f08(void);
 extern void *func_02090f8c(void);
@@ -99,7 +99,7 @@ void func_020d4be0(S *s)
         | (s->p70->b10 << 20) | (s->p70->b11 << 23) | 0x20000000);
     {
         u32 t = s->p70->b6;
-        u32 v = func_020a37dc(s->p70);
+        u32 v = func_020a37dc(s->p70, 0);
         W(0x40004ac, v >> (4 - (t == 2)));
     }
     if (s->fl.f3) {
