@@ -1,32 +1,32 @@
 # Handoff
 
-State as of 2026-10-24 (local matching session, batches 601-604).
+State as of 2026-10-24 (batches 601-604 integrated; 600-632 Ghidra pass in progress).
 Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
 
-- Matching decomp: 7114/7626 functions (93.3%), 1,117,492/1,508,502 bytes
-  (74.1%). `ninja` rebuilds a ROM with the original SHA-1
+- Matching decomp: 7149/7626 functions (93.7%), 1,146,984/1,508,502 bytes
+  (76.0%). `ninja` rebuilds a ROM with the original SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
 - Per module (`python3 tools/progress.py`):
 
   | module | funcs | notes |
   |---|---|---|
-  | main | 5865/6243 | near batches 601-603 and mid batch 604 done |
+  | main | 5892/6243 | near batches 601-603 and mid batch 604 done |
   | itcm | 55/60 | two clipping routines matched in batch 604 |
-  | ov000 | 65/81 | leftovers only |
+  | ov000 | 68/81 | leftovers only |
   | ov002 | 1/1 | complete |
-  | ov003 | 89/116 | leftovers only |
-  | ov004 | 130/157 | leftovers only |
-  | ov005 | 67/74 | leftovers only |
+  | ov003 | 90/116 | leftovers only |
+  | ov004 | 131/157 | leftovers only |
+  | ov005 | 68/74 | leftovers only |
   | ov006 | 33/37 | leftovers only |
   | ov007 | 276/295 | leftovers only |
-  | ov008 | 62/70 | leftovers only |
+  | ov008 | 63/70 | leftovers only |
   | ov009 | 16/18 | leftovers only |
   | ov010 | 15/15 | complete |
   | ov011 | 229/237 | leftovers only |
   | ov012 | 73/76 | leftovers only |
-  | ov013 | 129/137 | leftovers only |
+  | ov013 | 130/137 | leftovers only |
   | ov014 | 4/4 | complete |
   | ov015 | 5/5 | complete |
 
@@ -155,6 +155,37 @@ func_02009e18, func_02025cbc). Draft improvements: func_020261f4 14 to 11,
 func_0201368c 9 to 8, func_02035660 14 to 12. Next: 605 (mid, 15), then
 606-610. Source checks and reports use scorer v2.
 
+The user resumed dispatch for batches 600-632 using the Ghidra pseudocode
+skill and GPT-6.1-Sol High workers. Scope: 33 batches, 318 functions;
+601-604 already have completed reports and build-verified source commits.
+Preserve those results rather than repeating their recorded attempts.
+Current workers own 609, 611 and 612. Batches 600-608 and 610 have
+completed reports (the earlier 601-604 results were preserved); newly
+completed reports are audited and recorded. Next: 613-624 (far), then
+625-632 (far-big). New searches use `--time 600 -j 2`.
+All currently unmatched functions in scope have cached Ghidra pseudocode.
+Read the skill and pseudocode before structural rewrites/from-scratch work;
+confirm actual arguments, types and offsets against the ROM and sources.
+
+Twenty-seven new source matches have been independently checked. Of these,
+26 are registered and passed checkpoint 3's full ROM gate; the newest
+batch 610 match is queued for the next build. Checkpoint 3 rebuilt
+7149/7626 functions (93.7%), 1,146,984/1,508,502 bytes (76.0%) with the
+original SHA-1. All 7149 registered source hashes and the config remained
+unchanged through verification.
+Batch 600 matched 4/4; 605-608 matched 2/15, 8/15, 2/15 and 3/15.
+Batch 610 completed 3/12 with aligned score 149 to 78. Batch 609 has five
+frozen source matches. Batch 611 preserves two already-registered batch
+701 fixes and investigates its remaining ten functions; keep those fixes
+credited as prior work.
+Do not regenerate batch files.
+The live manifest and integration state are
+`build/reports/goal_600_632_state.json`.
+A separate authorized session owns 633-663; its coordination note is
+`build/reports/coordination_633_663.txt`. Preserve its live source/docs
+changes and processes. Shared build/commit ownership has been asked of
+the user; matching continues while that is resolved.
+
 The user requested a model comparison, with a GPT-6.1-Sol integrator:
 
 | batch | workers | matched | total draft score |
@@ -180,7 +211,7 @@ lower automatic score; the valid func_0202d250 draft remains at 8.
 Different functions, mixed workers in 601, shared machine load, focused
 search modes and tool changes (including the deadline fix during 604)
 prevent a controlled A/B conclusion.
-Keep one active `search.py` process per worker, with `--time 600 -j 4`.
+Keep one active `search.py` process per worker, with `--time 600 -j 2`.
 Earlier sessions exceeded a
 load average of 200 on 10 cores with 11 agents and stalled their searches.
 
@@ -191,6 +222,17 @@ saved-register swap; the lowest-scoring draft remains unregistered. See
 docs/attempts.tsv for this and the other completed attempts.
 
 Integrator notes:
+- `match.py args` now follows an unconditional register tail when its
+  target is a known function loaded from a symbolic literal pool in the
+  same block, with no intervening clobber. This exposes the verified r1
+  argument through func_0205d828 to func_02041624. Cache entries include
+  the recursion depth so a limited deep query does not mask a later root
+  query. Eight new tests cover forwarding, initialized arguments, uncertain
+  targets, writeback/range/doubleword clobbers, returns/data, cache order
+  and cycles. Four multiply tests cover the corrected unconditional MLA
+  destination handling while preserving explicit addends, long
+  accumulators and conservative conditional handling. All14 tool tests
+  pass.
 - `search.py` now checks its deadline between evaluation batches of at
   most `2 * jobs` variants; one in-flight batch may finish after the
   deadline. Previously a whole queued batch drained unchecked, causing
@@ -273,10 +315,17 @@ runs are deterministic. Known RAM addresses: `docs/ram-map.md` and
 Use the player to check that the rebuilt ROM still plays after large
 integrations; the SHA-1 check already proves byte identity.
 
-## Separate batches 633–663 session (stopped by user)
+## Separate batches 633–663 session (resumed with Ghidra)
 
-The user requested GPT-6.1-Sol High workers, then said "no new batches
-for now." All three workers stopped after their active batches finished.
+The user resumed the remaining batches with the using-ghidra-pseudocode
+skill and GPT-6.1-Sol High workers. The previous stop is superseded.
+All remaining functions have cached Ghidra pseudocode. Prior completed
+attempts remain preserved; new workers cover the 24 deferred batches.
+
+The resumed Ghidra phase has completed 635, 637, 646, 647, 648, 652,
+656, 657 and 661. Batch661 matched func_ov004_0213d284 (0x9e0),
+independently checked and registered; its full ROM gate is pending.
+The live manifest tracks remaining assignments and current scores.
 Completed batch attempts: 633, 634, 636, 644, 645, 654 and 655.
 Batch 636 matched func_0206776c (0x12dc bytes); the integrator independently
 checked and registered it. The full ROM build passed the original SHA-1
@@ -293,8 +342,10 @@ later batches are in build/reports/goal_633_663_work/, including
 preinspection_summary.json (635–643) and preflight_handoff.json (646–653).
 These include verified missing arguments and layout corrections that still
 need full batch work. 656 has a scratch fourth-zero-argument correction;
-662–663 were untouched. No new batches are authorized by the latest user
-instruction. The other 605–632 session has its own independent manifest.
+662–663 were untouched before resumption. The other 605–632 session has
+its own independent manifest. Live ownership and phase baselines are in
+build/reports/goal_633_663_state.json. Workers do not register matches;
+the integrator registers and builds after coordinating shared build use.
 
 ## Other notes
 

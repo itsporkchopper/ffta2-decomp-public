@@ -36,9 +36,8 @@ Rules:
 
 Metrowerks CodeWarrior for NITRO 2.0sp1p5 (`mwccarm`), flags in
 `tools/configure.py`: `-O4,p -enum int -char signed -str noreuse -proc arm946e
--fp soft -inline noauto -interworking`. Override per run with
-`MWCC=2.0/sp2p4 python3 tools/match.py check FUNC` only when you suspect a
-version difference; report it if a different version matches.
+-fp soft -inline noauto -interworking`. Use only mwccarm 2.0/sp1p5;
+alternate compiler versions and per-file overrides are not allowed.
 
 ## mwccarm idioms seen in this ROM
 
@@ -86,6 +85,11 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Any near miss: first steps
 
+- For a structurally wrong draft or a function written from scratch, read
+  `build/ghidra/c/FUNC.c` first (the using-ghidra-pseudocode skill). Use
+  its flow, calls, constants and offsets as evidence, then confirm them
+  against the ROM and actual callees. Keep the project's types and symbol
+  names; Ghidra signatures can omit live arguments.
 - `grep FUNC docs/attempts.tsv` for what earlier agents tried.
 - Look for a matched sibling with the same callees and copy its source
   (func_ov000_01ffedb4 matched as a copy of func_ov000_01fff070, batch
@@ -95,6 +99,16 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   Confirm flagged reads against the callee's code: func_02009650 assigns
   r3 internally before every reachable read, so its r3 warning does not
   indicate a fourth argument (batch 601).
+  Also inspect tail-call targets when no argument is flagged: the
+  func_0205d828 ROM wrapper only changes r0 before `bx` to func_02041624,
+  whose list search reads r1 as the key. The wrapper therefore forwards
+  a second argument despite its matched draft's one-argument declaration
+  (verified in batch 606). The tool now follows unconditional tails through
+  an unchanged literal-loaded register to a known function; other tail
+  forms still need manual inspection. Recursion is limited to three edges.
+  Check predicated-write paths too: func_020a42d0 reads its incoming r3
+  flag on a reachable branch even though the heuristic can miss it
+  (verified in batch 609).
 - `tools/search.py FUNC` runs the pragma-subset sweep (up to 3 of the
   five off, the draft's own set kept and replaced) with type, order and
   declaration searches under each set. Run it on the untouched draft and
@@ -106,6 +120,11 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   unused extern or local can flip a cmov or register (batch 417). Search
   narrow types per local, param and return, signedness exhaustively
   (batches 329, 405, 412).
+- A lower score from a narrowed type needs ROM/callee/caller evidence.
+  Reject a byte index when the ROM later uses its full value, even if a
+  shift count is masked (func_02039838). A local assigned only a byte
+  field can be u8: func_02051d68's t2 from b68c, together with moving the
+  independent `m = t + v4 / 2` before the h+4 load, matched (batch 605).
 - Report to the integrator, do not work around: "X is not a symbol" (name
   plus original `bl` target); a trailing `add sp; pop` or lone `bx lr`
   listed as its own symbol (`tools/find_fragments.py --merge`); a
@@ -113,6 +132,11 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Wrong register at a call: hidden and pass-through args
 
+- Task callback-context stores can need a typed pointer field: in
+  func_ov005_02137bdc, the callback proves the context at offset8 is a
+  pointer. Storing through `task->arg` instead of an integer-indexed word
+  fixed the final argument-setup differences. The setter still takes its
+  actual two arguments; no extra outgoing argument is needed (batch 662).
 - A value in r0-r3 at a `bl` that the draft does not set is an argument.
   The formerly open "constant or global loaded into r1 where mwcc uses
   r0" was this in four functions (func_02084844(id), func_01ff92cc(buf),
@@ -145,6 +169,11 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Callee result left in r0; return values
 
+- An `and #255` before storing a shifted channel byte can come from a
+  separate full-width argument to a later call. In func_02087d20, keep
+  s32 red/green/blue temporaries, copy them to the address-taken u8
+  outputs, and pass the full temporaries to func_020859f0. Its three
+  channel arguments were missing from the draft (batch 606).
 - `return func(...)`; a result still in r0 across trailing stores:
   `s32 r = f(v); store; return r;` (batch 331).
 - A stale r0 on an early out (`popeq`, no `mov r0`): the function returns
@@ -154,6 +183,14 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Register swap between locals or params (lifetimes on)
 
+- Replace raw byte offsets and integer list handles with a verified node
+  layout and typed list-head pointers. In func_020ee5f0, the Q layout
+  shared with func_020415ec/func_02041624, plus the exact two-argument
+  func_020a18a4 declaration, matched the g/r allocation (batch 608).
+- In a multiply loop, delaying the second input load until after the
+  first product can rotate the temporary registers without changing
+  instruction order. This matched func_02036640; no intervening store
+  occurs between the old and new load positions (batch 605).
 - A flat initializer's subobject cursor in ip instead of a callee-saved
   register can need nested block types and separate typed pointers. In
   func_ov004_021339e0, `match.py siblings` found
@@ -171,6 +208,10 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   param copy declared last (`th = thr`, batch 413).
 - When the ROM colours a local like a param, add an unused param and use
   it as that local (func_0202d890, batch 411).
+  First verify every use has an explicit preceding assignment on every
+  path, and that the original/generated prologues overwrite the incoming
+  register without reading it. Batch 662 verified this for p8/k in r2/r3;
+  adding a live, undefined incoming value is not an equivalent rewrite.
 - Spellings that recoloured: `g = (u8 *)za;` merges za into g (batch 442);
   `nxt = cur; if (...) nxt = ...;` (batch 435);
   `t->f14 = c ? (void *)fnA : (void *)fnB;`; `void *p = &glob;
@@ -234,6 +275,10 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Loop-init and preheader order
 
+- In func_020abb60's read-only slot search, inline the global base in
+  `q = &((Slot *)*(u8 **)&data_0213050c)[k]` instead of assigning a named
+  base before the loop. This matched with the draft's existing four
+  optimization pragmas (batch 607).
 - `mov rI,#0`, a hoisted `mov rX,#stride` or a base add in the wrong order
   (formerly open):
   - loop_invariants off with the global inline in the loop
@@ -269,6 +314,21 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Mul- or lsl-indexed table loops
 
+- Recompute an inner array field directly instead of using an outer
+  element pointer: `arr[i].f10[j]` instead of `ep->f10[j]` matched
+  func_02072af0's scratch rotation with strength_reduction, propagation
+  and loop_invariants off (batch 606).
+- A 2D cell array may need a flat element struct and direct field
+  indexing. In func_0208e49c, the verified sibling layout
+  `Cell { s16 x; u16 b0 : 1; }`, `o.v[j][i]` accesses, and
+  strength_reduction off with loop_invariants off matched the scratch
+  register rotation (batch 607).
+- To keep the byte offset saved and the element pointer in a scratch
+  register, spell a four-byte copy as `u32 off = (u32)i * 4; E *to =
+  (E *)((u8 *)p + off); *to = to[1];` (or `to[-1]`). This matched both
+  func_020f1f18 loops with strength_reduction off added to lifetimes and
+  loop_invariants off. Its verified counts keep the offset bounded
+  (batch 608).
 - Keep `lsl #N` / `mul` indexing: `#pragma opt_strength_reduction off`
   plus the goto form (every such loop in ov012).
 - Base/mul register swap (formerly open "base below mul", func_020237fc):
@@ -305,6 +365,11 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   r5 &= 255;` retained the ROM base-pointer reloads and store schedule
   across six repeated u8 result blocks, with the existing five
   optimization pragmas off (batch 636).
+- In func_02084284, make the result global store volatile, then load the
+  byte count and target word through volatile accesses in that order
+  before the final call. In func_0208817c, a volatile read of the local
+  struct's fourth byte and of the global f48 word, with the f4 store
+  delayed until after f20, matched the stack/global schedule (batch 606).
 - Zero stores interleaved with another global's store: preserve the ROM's
   field order and try making both that global store and the final struct
   store volatile. In func_02084408, `f18`, `f14`, `data_0211c9a8`, `f4`
@@ -417,6 +482,15 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Branch layout, early returns, predication
 
+- An outer `type == 8 || type == 12` guard can still retain an inner
+  `else if (type == 12)` comparison in the ROM. Keep that explicit arm
+  instead of reducing it to `else`: func_ov013_021362c4 matched with
+  that test, a bottom-tested 16-callback loop, and declarations `t`
+  before `r5`, `r11` before `src/r8/r9` under default pragmas (batch 610).
+- A redundant nested test can retain otherwise removed trailing mode
+  comparisons: `if (a->mode == 2) { if (a == 0) goto n; goto n; }`.
+  Both inner paths have the same destination; this matched both dispatch
+  blocks in func_02086e90 (batch 606).
 - Early returns: `if (c) { body } else { return X; } return 0;`;
   `if (c) { ...; return 0; } return 1;`; `if (a || b) return;` avoids
   predicated returns; a duplicate epilogue: route through `goto end`
@@ -526,6 +600,11 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Stack layout and spills
 
+- A stack-slot swap can depend on narrow callee parameters and the
+  local's declaration type together. In func_020663d0, y was already
+  assigned `(u8)`; use the verified byte callee arguments, then declare
+  `u32 x; u8 y; u32 v10, e, flag;` in that order. This removed redundant
+  call truncation and matched the x/y stack slots (batch 606).
 - Arrays of at most 64 bytes go lowest, in reverse declaration order;
   bigger arrays above. Spill-heavy functions match with locals declared
   in the ROM's slot order (first-declared highest).
@@ -546,6 +625,17 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Struct copies and by-value structs
 
+- In func_ov004_0213d284, copying the verified two-halfword struct as
+  `*dst = *src` loads both fields before either store; declare the copy
+  counter before its cursor pointers to match the loop allocation. With
+  the ROM switch-body order and loop-exit clamp store restored, adding
+  loop_invariants off to lifetimes and strength_reduction off fixed the
+  last mov-immediate/literal-load scheduling swaps (batch 661).
+- For a swapped source/destination cursor in a small struct copy, declare
+  the destination pointer before the source pointer in the branch, then
+  write `*dst = *src`. This matched func_020ecbb0's 27-byte copy with
+  propagation off; the reverse declaration order retained the swap
+  (batch 608).
 - 64-byte assignment gives 4x `ldm!/stm!`; 12 bytes ldm/stm; 8 bytes two
   ldr/str (as s64: ldm/stm); u16 pairs
   `typedef struct { u16 a, b; } Pt; *(Pt *)out = *(Pt *)in;`.
@@ -566,6 +656,12 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### SDK, MSL and GX source shapes
 
+- A transition from SMULL to UMULL can be signed64 operand lowering,
+  not unsigned trig values. In func_ov000_01ffd76c, keep signed32 trig
+  locals and the early32x32 rounded FX products, then introduce explicit
+  signed64 copies in the ROM's sign-extension order for the remaining
+  64x64 products. Propagation off matched the width transition; zero-
+  extending negative trig samples was rejected (batch 600).
 - main 0x02000000-0x02010000 is NitroSDK; write the known SDK shape
   (batch 409): MTX_Concat33/43 with reused `register x,y,z / xx,yy,zz`;
   OS_CreateThread's chained `head = tail = 0`; CP divider static inline
@@ -589,7 +685,7 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 - Mul-indexed loop with `i` in a lower register than the mul result:
   func_02031c98, func_02032bb8.
 - Register rotation of mul-loop temps, instruction order already right:
-  func_02036590, func_02036640, func_02036690 (batch 412).
+  func_02036590, func_02036690 (batch 412).
 - Loop-init `mov rI,#0` before an lsl/orr where the recipes above fail:
   func_02056fb4 (batch 401's truncation split and batch 458's inline
   hoisted local solved others).
@@ -603,8 +699,8 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 - Large spill-heavy functions whose slots and callee-saved assignment
   differ throughout: func_02077520, func_020a6fd4, func_0207f324,
   func_02072ffc.
-- `and #255` kept before `strb` of asr'd bytes: func_02087d20,
-  func_020e72e0 (batch 437).
+- `and #255` kept before `strb` of asr'd bytes: func_020e72e0
+  (batch 437; see the full-width channel-argument recipe from batch 606).
 - Formatter func_0201368c: ROM jump table spans d..u (9 cases in 18
   slots); the earlier flat-switch draft built d..o across tested mwcc
   versions (batch 410). Batch 604's explicit signed dispatch has the

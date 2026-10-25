@@ -1600,3 +1600,290 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
 - Batch 633 (far-big, 0/1): func_020525e8 improved21 to20 by splitting the
   angle call and addition; loop-counter/hardware-pointer r8/r9 allocation
   remains after the bounded search.
+- Batch 606 (mid, 8/15): Preserve full RGB temporaries alongside byte
+  output locals and pass all three verified luminance arguments to keep
+  AND-before-STRB. Pair verified byte callee parameters with already-
+  truncated locals; a score tie can change schedule differences into a
+  simple stack-slot order fixed by separate declarations. A redundant
+  null-test followed by repeated goto inside a dead mode arm preserves the
+  ROM compare chain.
+- Batch 607 (mid, 2/15): Inline a repeated Slot global base at its indexed
+  use under existing pragmas; verified abb60 MATCH. Verified sibling flat
+  Cell layout and direct2D indexing plus strength reduction off fixed e49c
+  scratch-register rotation; spelling alone was worse but pragma followup
+  matched.
+- Batch 646 (far-big, 0/1): ROM0x020c6814 calls func_020bca88
+  before0x020c681c zeroes r4; moving only the unaddressed, nonvolatile
+  local flag initialization after the lookup preserves all calls and
+  memory effects, reducing155 to154. RNG args r3 warning is false:
+  func_0201eb88 initializes r0/r3 with ldmib; no invented RNG argument
+  retained.
+- Batch 635 (far-big, 0/1): func_02055550 reads mode in r1; caller
+  supplies a->f10. Mode-2 quad loop loads QH once, then stores both b4 and
+  b6.
+- Batch 605 (mid, 2/15): Mul-loop second input load delayed until after
+  first product matched36640; no intervening store. Reject narrowing a
+  full index even when score improves:39838 keeps idx+1 full32 for
+  callback indexing and masks only shift count. Byte-only temporary t2
+  plus moving pure local midpoint calculation before a load matched51d68.
+- Batch 647 (far-big, 0/1): Case6 ROM null branch reaches0x020d18ec loop
+  initialization; an early break incorrectly suppressed the subsequent
+  loop. This behavior fix is retained. A local counter initialization
+  before the first list-head load, combined with propagation off and
+  declaration placement, reduced this large repeated-entry initializer
+  from202 to134. No argument narrowing or memory/call reordering retained.
+- Batch 656 (far-big, 0/1): func_020b3be0 consumes its fourth flag
+  argument; ROM sets it zero before loading row fields. Ghidra-derived
+  state cases and fa08/fa0c/rows field offsets were crosschecked against
+  asm; no narrow pointer/arithmetic search variants used.
+- Batch 648 (far-big, 0/1): The six-argument020d1d6c consumes separate RGB
+  values; Ghidra omits green/blue in its pseudocode, but ROM stack stores
+  and the callee source confirm both. The exact-size baseline remains62
+  after declaration/pragma/mutation and bounded narrow/enum variants; no
+  automatic type search or pointer narrowing retained.
+- Batch 637 (far-big, 0/1): func_0206f204 starts mov r4,r1 and tests
+  probability against100/0; r0 is object/context. Size-weighted search
+  cost can improve while raw aligned score worsens: duplicate-store
+  variant218 rejected for217.
+- Batch 700 (far, 4/4): A param spilled at entry and reloaded before its
+  first compare (str r0,[sp]; ...; ldr r0,[sp]; cmp r0,#0) is a narrow
+  param: s8 a in func_02102a88 (search.py type mode); its sibling
+  func_02102c24 matched by copying that body's temp order and u8 stack
+  params. Stack array stores with element 0 sp-relative and later elements
+  via add r3,sp,#N; strh [r3,#6..]: write element 0 directly (l.v[0].x)
+  and the rest through V3 *pv = l.v (pv[1].x ...) (func_021038b8). GX quad
+  blocks that resist raw register-write spellings can match with NitroSDK-
+  shaped static inlines: G3_TexImageParam with all 8 args,
+  G3_TexPlttBase(call, fmt), G3_TexCoord(fx32) as (u16)(s16)(s>>8) with
+  x<<12 args, G3_Vtx(s16 x,y,z), propagation off (func_020a0a68: 72 -> 0).
+- Batch 701 (far, 2/4): func_0200dce0 is NitroSDK TP_CalcCalibrateParam:
+  SDK shape with CP_SetDiv32_32/CP_WaitDiv/CP_GetDivResult32 inlines,
+  widths computed after OS_DisableInterrupts (ry/dy between SetDiv and
+  WaitDiv), non-volatile *(u64 *)DIV_DENOM store gives the stm; origin
+  scale must be (s16)((t << 2) >> 9) - same lsl9/asr16 as (t<<9)>>16 but
+  the s16 web fixes the tail r0/r1 colouring. func_02000e98 is
+  MTX_RotAxis33: s64 locals t,ss,xx,yy,zz initialised from s32 (mwcc still
+  emits smull), s32 results, operand order x*x*t and t*x*y, '- -cosVal'
+  for add order; then search.py order moves matched from 83. Lifetimes-on
+  colouring in fecf0: the variable whose first definition is earliest gets
+  the higher callee-saved register for its later web; reusing the id
+  variable as the first-loop counter fixed id/i2 (16 -> 5) together with
+  common_subs off.
+- Batch 702 (far, 0/4): Rounded FX products: the macro ((s32)(((s64)(a) *
+  (b) + 0x800) >> 12)) always compiles to smull. An inline FX_Mul-style
+  helper under #pragma opt_propagation off turns the LAST products of a
+  long straight-line block into umull + 2 mla (sign words often spilled).
+  The onset moves with how many other inline helpers the function expands:
+  making a sin-table lookup helper a macro moved it to the ROM's place in
+  func_02043c68 (61 -> 32). Count smull/umull in ROM vs ours first; that
+  tells you which form to use. In func_ov000_01ffd46c, u32 locals holding
+  s16 sin/cos values, passed to the inline s32 fxm, under propagation off,
+  reproduced the ROM's 4 smull + 10 umull split and its 52-byte spill
+  frame (236 -> 138). Then declaration order and statement order (P after
+  m[0]/m[4]) gave 41. In a loop, an inline fxm with loop_invariants on
+  hoists the operand sign-extensions -> umull+mla in the loop. Macro fxm
+  with propagation + loop_invariants off restores smull and the hoisted
+  0/0x800 constant registers (func_ov000_01ffd29c, 64 -> 17). Note:
+  search.py type mode can propose non-value-preserving narrowings (s8 for
+  a cosine), so check its best.c.
+- Batch 657 (far-big, 0/1): Full state cases and Row0x10 layout agree with
+  asm. Volatile index read is necessary to retain409 reload; plain field
+  worsens56→62. Branch-local pointers, common_subs and lifetimes do not
+  improve56. ROM extracts f80_0 with ASRS; declaring the boolean field
+  s32:1 removes two redundant word reloads56→48. All uses are stores or
+  boolean tests. Case8001 row prefix pointer(o+index*16) with verified
+  fc384/h237a byte offsets improves48→38; no calls or memory accesses
+  moved across calls.
+- Batch 652 (far-big, 0/1): G3_TexCoord takes full fx32 inputs and packs
+  (u16)(s16)(s>>8), as verified in matched020a0a68; passing the cached
+  full u0/v0 values fixed the large sprite mismatch while keeping every GX
+  write. The callee020859f0 computes luminance from three full s32 channel
+  arguments; independent u8 outputs retain the original masks and palette
+  stores. Declaring spilled b10,q14,q10,pal in ROM stack order at function
+  scope and ordering u0 before v0 fixed most remaining slots/register
+  rotation without narrowing arithmetic.
+  Full literal audit corrected inherited -11979 to ROM0xffffd2d5
+  (-0x2d2b); the superseding final score is15, independently rechecked.
+- Batch 661 (far-big, 1/1): Verified Pr{u16a,b} struct assignment; counter
+  declared before cursor pointers matches copy loop. Original G-pointer
+  reload at k2 store retained through a volatile global-pointer read;
+  unsigned bitfield reproduces original bit4 test. ROM switch bodies
+  in2,3,5,0,1,4 address order; counter clamp stores at loop exit. With
+  lifetimes and strength_reduction off, adding loop_invariants off fixes
+  the final two mov#24/literal-load scheduling swaps. All transformations
+  checked against ROM and Ghidra; check prints MATCH(0x9e0).
+- Batch 638 (far-big, 0/1): Ghidra omitted stack arguments; args
+  confirms9/8/11/14 argument call signatures. The third t40 call result
+  alone lacks target spill/reload; making entire local volatile reserves
+  an extra slot and worsens frame/code.
+- Batch 649 (far-big, 0/1): A distinct function-scope byte counter for
+  repeated COPY loops preserved the original byte wrap and all
+  calls/stores while improving scratch register allocation from156 to103.
+  Using the verified entry layout for the final cleanup cursor and an
+  explicit goto loop reduced aligned score to100; the exact-size103
+  alternative is preserved in hoisted_copy_counter.c.
+- Batch 658 (far-big, 0/1): Ghidra case4 and loops crosschecked; no
+  missing callargs. Scalar global changed to array[0] improves26→25; typed
+  buffer and struct constants stay26; duplicate G base load and four-byte
+  shortfall remain. 600s safe-width search2726 variants found propagation
+  off plus data_02132bc4 as S[0], improving25→19. Normalized diff confirms
+  only array[0] accesses and pragmas changed; no call/order/type changes.
+- Batch 650 (far-big, 0/1): The retained case14 rewrite moves only the
+  independent h6/ha loads before the h8 load and k subtraction, after
+  ec->h2 has already been stored; it preserves all calls and memory
+  writes. Actual matched callee sources confirm a u8 id for020d3de4 and
+  s16 coordinate parameters for0201ebc8; these declarations are preserved.
+- Batch 651 (far-big, 0/1): In the non-0xff branch, ROM leaves the byte
+  loaded into r1 and func020cb968 consumes it; that second argument is
+  required even though Ghidra omits it. The retained duplicate q->state=st
+  is immediate and idempotent on the plain RAM record; no calls or reads
+  intervene. The counter/address/declaration moves are independent and do
+  not cross call boundaries.
+- Batch 660 (far-big, 0/1): Restored case22 e89b4(e2) then e8a70(result);
+  callee sources and straight bl chain verify arguments. Random threshold
+  comparison is unsigned (bhs), fixed. Lifetimes off229→100; unsigned
+  fix100→99. Adding loop_invariants off improves99→91. Explicit goto scans
+  preserve one func_020e8b6c test at each loop decision: ROM call
+  sites2134c1c/2134c58 and callback-free body paths are saved in
+  call_evidence.json. Converted bounded scans/consumption loop retain
+  initial branches and identical iteration/call counts. Strength reduction
+  off preserves ROM stride8/118 addressing. Verified row-byte array
+  access128+row*118+column fixes add operand order; explicit case6 base
+  uses32-bit ARM address, with no narrowing. Reused full-width
+  cur/lim/entry and char-list temporaries improve91→12 at exactc80 size
+  before search. 600s search3546 variants plus300s focused follow-up1683
+  variants reached9; retained cleaner equivalent manual spelling of the
+  independent adjacent subtraction reorder. No call/store crosses a call.
+  Remaining register webs are confined to case7 guard loads and case16
+  char-list/key values.
+- Batch 639 (far-big, 0/1): A direct-call sequence can be correct while
+  fields and stores are wrong: all258 calls matched; independent ASM
+  review found wrong field, overlapping tail layout and extra store.
+  R.f174/f175 overlap final0x38-stride element padding; union preserves
+  layout and f178/f179 position. Ghidra simplified first sa4 OR and flag
+  stores; original ASM retained rather than copying simplifications.
+- Batch 600 (new-small, 4/4): Ghidra+ROM handle lookup and state-loop
+  structure matched with loop_invariants and strength_reduction off;
+  shared N entries are40bytes and func_02037604 takes an unsigned byte.
+  Euler SMULL-to-UMULL transition is signed64 operand lowering: keep early
+  signed32 FX products, then explicit signed64 copies in ROM sign-
+  extension order with propagation off. Every multiply still rounds+0x800
+  before>>12; each result truncates to signed32. Separate rounded products
+  before a sum/subtraction to reproduce scheduling; explicit signed32 zero
+  local fixed dd40 register lifetime. Reject u16 trig narrowing: negative
+  samples must remain sign-extended.
+- Batch 653 (far-big, 0/1): C.col must pack interpolated primary h24 RGB;
+  independent h26 channels remain reserved for palette blending. Scalar
+  raw-coordinate temporaries preserve the original s32 values. Rejected
+  automatically copying c.n=node before matrix/lookup calls: callbacks
+  receive &c on earlier iterations and can retain it, so later calls can
+  observe premature context updates. Original store timing is preserved in
+  the safe442 draft. The literal bx wrapper02017014 forwards a second
+  double in r2/r3 to02014eb0(double,double); retaining the two-argument
+  declaration is verified by both callee source and ROM saves/reads.
+- Batch 659 (far-big, 0/1): ROM stores final object at global+0x887c,
+  draft had0x87c; fixed. Loc fields are u16 (ROM ldrh at width call);
+  cache image sz8 before020a4120 as ROM does.
+  Lifetimes+strength_reduction, reused allocation-size local and
+  incrementing idx only on continuation improve432→214; loops/spills
+  remain. Adding loop_invariants off improves214→211. 600s search3360
+  variants improves211→171 through declaration order only; target function
+  body is byte-for-byte identical as source text to reviewed prepared
+  body.
+- Batch 642 (far-big, 0/1): Mode0 modifies the source palette in all three
+  STEP loops. ROM T+4/U+0 store destinations prove the inherited out-
+  buffer store was wrong even though correcting it leaves aligned score268
+  unchanged. The color-helper hue/saturation constants -11563 (0xffffd2d5)
+  and0x1bbb, byte RGB wrap, divide-by-duration then100, and
+  transfer/address constants were cross-checked against the ROM.
+- Batch 640 (far-big, 0/1): func_02048bb4 immediately calls func_020cb3bc
+  without changing r0, proving the preceding func_0205ea6c result is its
+  input. Full-width pointer-local alternative changed allocation but did
+  not beat125 under focused pragma/mutation search.
+- Batch 662 (far-big, 1/1): Restored020e8948(id,v18), verified callee
+  consumesr1 and ROM loads stored byte into r1 beforecall. Ghidra case9
+  mistakenly reports e88e8(1),(3), whereas ROM uses8,15,16; preserve
+  source constants. Strength reduction off with argfix212→147; full jump-
+  table dispatch rewrite and lifetime spelling were worse. Explicit goto
+  loops preserve exact dynamic test/callback execution: ROM condition
+  entries .L_021380c8/.L_0213816c branch to callback bodies
+  .L_021380bc/.L_02138160 on zero. Static duplicated C call sites were
+  alternative entry/backedge sites, not extra dynamic calls. Full
+  evidence: cfg_evidence.json. Restored initial branches of main5-unit and
+  reward4-unit/count scans; lifetimes+strength_reduction off gives
+  exact0xcf0 size and score79. Audited unused p8/k register parameters are
+  assigned before every use. Generated/original prologue overwrites
+  incomingr2 at+8 andr3 at+10, with no entry copies. First2 arguments
+  and36-byte local frame unchanged. Full audit:
+  unused_parameter_audit.json. This documented allocation lever
+  improves79→62→21; verified5-byte room/member array indexing fixes two
+  add operand swaps21→19. Retain exact-size19 source for search. Reused
+  existing pointerp as p8+6c before the reward flag update; no call or
+  observable store crosses a call. This preserves ROM base/index schedule
+  and reduces19→12. Final Task pointer-context view{pad8;void*arg} matches
+  callback func_ov005_02137b14 S7.p at offset8; assigning s1c as a pointer
+  instead of integer-indexed array store fixes four task-argument/call
+  setup differences12→0. Actual setter remains two arguments; no unused
+  extra outgoing arg retained.
+- Batch 608 (mid, 3/15): func_020c304c calls actual two-argument62228 with
+  live r1=q; verified against the callee definition and ROM. func_0201eb88
+  initialises r0/r3 internally via ldmib before UMULL; r3 is not an
+  additional argument. Actual func_0201eb88 returns full32 LCG output; u8
+  declarations in c4e50/c4f6c corrected to u32 on byte-identical ties. Use
+  verified common node/link types for the input node and global list
+  heads; ee5f0 allocation swap matched. For a byte-struct copy,
+  destination cursor declared before source plus propagation off matched
+  ecbb0. Explicit unsigned byte offset plus typed element cursor, with
+  strength reduction off, fixed f1f18 copy-loop scratch/saved allocation.
+- Batch 643 (far-big, 0/1): Ghidra case0/1 performs each shared state
+  transition after its optional emission block; spelling these joins
+  explicitly preserves all state/count behavior and improves control-flow
+  shape. ROM reads the fb height byte before each quad store block.
+  Capturing height before the known inline initq (which evaluates its
+  inputs before writing q) removed the48-byte size surplus while
+  preserving coordinate widths and all copy calls. Actual02009650 ASM
+  initializes r3 with loads or bics before every reachable read; it
+  consumes exactly source,destination,count, so the heuristic fourth-
+  argument warnings were rejected.
+- Batch 641 (far-big, 0/1): Callargs can miss swapped equally typed
+  arguments: direct ASM showed buf byte in r2 and zero in r1 at all3
+  func_0207db8c sites. Reversing equal-value assignment chains changed
+  logical spill allocation and fixed the later0x5c fallback loads/stores
+  without widths or call movement. Keeping flags as a local struct
+  scored264; separately declared flag locals remained307 after
+  pragma/declaration search.
+- Batch 610 (mid, 3/12): func_ov013_0213320c: verified third zero argument
+  to func_ov013_02134e80 plus m=z-1 declared before p/q pointer locals
+  matches the scratch allocation with propagation off.
+  func_ov008_021387d0: split signed16 position into existing full32bit r,
+  load byte bound through r in condition, then assign i=r at loop
+  transition; strength_reduction/lifetimes off matches.
+  func_ov013_021362c4: retain redundant type12 else-if and bottom-tested
+  callback loop; declare t before r5 and r11 before src/r8/r9 with default
+  pragmas.
+- Batch 663 (far-big, 0/1): Ghidra truncates case3 and later paths into
+  synthetic FUN calls; full asm was reviewed. Restored34c9c(o,h34)/(o,h30)
+  dialog handles. Corrected cleanup a=34f90(o,a) and02101b20(12,0);
+  combined222→216. Verified cleanup/dialog-call setup is preserved in
+  call_evidence.json; lifetimes+loop_invariants off improves216→211
+  without source changes. Unused a/i register parameters improve211 to204
+  to95. Final generated prologue overwrites incoming r1 at+0x14 and r2
+  at+0x20 without entry copies/reads; source definitions dominate every
+  use. Original r0 context input and0xcc-byte frame unchanged. Detailed
+  unused_parameter_audit.json. Typed only verified scalar D fields at
+  original0/1714..1717/18b2..18bc offsets; kept volatile counts, unknown
+  tables raw, and helper349ac actual void** cleanup-slot type. No
+  call/statement order changes;95→88. Detailed layout_audit.json. Verified
+  matched callee02084af8 takes3 meaningful inputs; removed artificial
+  fourth zero argument, matching entire startup prefix and improving88
+  to83. Callee asm/args evidence retained. Equivalent De Morgan group-mask
+  condition preserves short-circuit byte reads and call choice/count while
+  restoring ROM body ordering:83 to80, exact0xcc8 size. Search
+  budgets600+300+300 seconds;3142+1095+661 variants. Followup automatic
+  candidate rejected for moving calls across local flag assignments; final
+  pragma/declaration-only661 variants retained reviewed score80 unchanged.
+  No further searches. Full case3/late CFG from original asm was used
+  despite synthetic FUN/unreachable warnings in Ghidra; all call repairs
+  checked against original ROM and actual callees. Remaining differences
+  are register allocation/scheduling and their relocation-position
+  consequences.
