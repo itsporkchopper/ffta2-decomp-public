@@ -16,16 +16,16 @@ Current session state; overwrite this file, at most 40 lines.
 
 ## Background sweep
 
-- Original fixed 48-function near sweep, 600 seconds/function with three workers, remains active.
-- Last confirmed progress: 45/48; original process 72719, status helper 65804.
+- The fixed 48-function near sweep is complete (600 seconds/function, three workers).
+- All 48 finished; sweep and helper processes exited. Final audit: `near_sweep_final.json` in the evidence directory.
 - Four independently checked matches (1,652 bytes) are registered, committed and landed.
-- Preserve external edits; the remaining three sweep functions belong to Codex A batch 906, so forward results without adopting their sources.
+- Four external changes were preserved; the last three Codex A 906 functions produced no zero and had no source adoption.
 
 ## Evidence and next landing
 
 - Reports: `build/reports/NNN.json`; detailed evidence: `build/reports/round_915_946/NNN/`.
 - Manifest/audits: `build/reports/round_915_946/state.json` and each batch's `parent_audit.json`.
 - Near evidence: `near_sweep_progress.json`, `near_matches.json`, `near_external_changes.json` in that directory.
-- Batch 925 fixes the inverted type gate; its inherited entry-register limitation remains documented.
+- The 927 repair evidence preserves inherited conditional scalar paths without inventing initialization.
 - Commit sources and generated records separately; ingest/prune instead of hand-editing record tables.
 - Land every 3–4 completed claims through `tools/land.sh --push agent/codex-b`.
