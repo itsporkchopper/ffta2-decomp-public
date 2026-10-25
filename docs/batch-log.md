@@ -2043,3 +2043,12 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   variants), with final source hash/score/check verification. No matches
   or retained source changes; total aligned score remains 154. Existing
   migrated repairs preserved; automatic type narrowing excluded.
+- Batch 808 (far, 0/12): All 12 drafts audited against Ghidra, original
+  assembly and actual callee inputs; required searches and final source
+  hash/score/check verification completed. Four retained improvements:
+  0202be28 26 to 24; 02033a34 corrected missing angle inputs, invalid 28
+  to valid 22; 02040d84 explicit fourth copy-length argument and channel
+  order, 31 to 7; 02043c68 early signed64 weight copies, 23 to 18. No
+  MATCH. All full parameter and signed arithmetic domains retained;
+  repeated GX writes preserved. Protected-domain searches exhausted
+  naturally for the last two unchanged functions.
