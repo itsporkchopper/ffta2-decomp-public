@@ -190,7 +190,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
     s32 s74; s32 s70; s32 s6c; s32 s68; s32 s64; u32 s60; s32 s5c; s32 s58;
     s32 s54; u8 *s50; u32 s4c; u32 s48; u32 s44; s32 s40; s32 s3c; s32 s38; s32 s34;
     s32 i;
-    s32 cnt;
+    u32 cnt;
 
     func_02009594(wk308, 0, 0xac);
     s9c = 0;
@@ -902,7 +902,7 @@ l79d44:
             s50 = (u8 *)func_020b4e18(tl[r7], 1);
             if (scc->b1 == 0 && p9 == 0 && e->f38 == tl[r7]) goto n7a164;
             {
-                u32 tgt = tl[r7];
+                unsigned long tgt = tl[r7];
                 u32 own = e->f38;
                 func_02009594(&d14c, 0, 0x1c);
                 d14c.b = own;
