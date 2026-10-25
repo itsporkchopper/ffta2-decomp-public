@@ -8,9 +8,9 @@ Current session state; overwrite this file, at most 40 lines.
 - Reports 915–926 are complete and ingested into the branch records.
 - Batches 915–925 are landed and pushed; latest gate: `b14afce`.
 - Every landing passed ROM SHA-1 `7ec7646c527be6af87e3c7ab0ed454f952842001`.
-- Batch 926 remains score 25, exact size/frame; records commit `b5f158a` awaits the next landing.
-- Current claim: 926 (`func_020733c8`); its required report is complete and a 600-second/two-worker permuter follow-up is finishing.
-- Next: finalize 926, run `claim.py done 926 --as codex-b`, claim the next far-big batch and start with `match.py brief FUNC`.
+- Batch 926 remains score 25, exact size/frame; records commits `b5f158a`/`ed87241` await the next landing; its extra permuter run also found no improvement.
+- Current claim: 927 (`func_02077520`); starting with `match.py brief`, then ROM/Ghidra review.
+- Next: finish the 927 report, mark its claim done, then claim the next far-big batch; no unclaimed work.
 - Never start an unclaimed batch or edit `docs/HANDOFF.md`.
 - Read session messages before each batch and before idle; use the ctx `msg.py` until it lands on main.
 
