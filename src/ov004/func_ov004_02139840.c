@@ -12,7 +12,7 @@ extern int func_020e8b6c(void);
 extern u8 *func_020e89a0(void);
 extern int func_020e88e8(int);
 extern int func_020e89b4(int);
-extern int func_020e8a70(void);
+extern int func_020e8a70(int);
 extern u32 func_0201eb88(int);
 extern void func_02091a9c(int);
 extern void func_02091b20(int);
@@ -26,7 +26,6 @@ extern void func_ov004_02139824(int, int);
 #define B8(o) (*(s8 *)(P + (o)))
 #define B16(o) (*(u16 *)(P + (o)))
 
-#pragma opt_strength_reduction off
 void func_ov004_02139840(void *a, int b, int c)
 {
     int i;
@@ -49,7 +48,7 @@ c1:
         data_02131cd6 = 0x32e8;
         data_021318e0[B8(0x972)] = 1;
     } else {
-        data_02131cd6 = (u16)(P + 0x32c8);
+        data_02131cd6 = (u16)(B8(0x924) + 0x32c8);
         data_021318e0[B8(0x972)] = 0;
     }
     i = 0;
@@ -74,7 +73,7 @@ d2:
     } else {
         int t = B8(0x924);
         if (t == func_020e88e8(data_021318a6) ||
-            (t == 0x20 && (func_020e89b4(data_021318a6), func_020e8a70()))) {
+            (t == 0x20 && func_020e8a70(func_020e89b4(data_021318a6)))) {
             v = B16(0x8da2);
         } else {
             switch (func_0201eb88(0) % 3) {
@@ -88,8 +87,12 @@ d2:
     data_02131ccc = B8(0x972) + 1;
     if (b == 0) {
         *(u16 *)(P + i * 12 + 0xa12) = 0x19;
+        c = 0x19;
+        c -= 0x400;
+    } else {
+        c = 0x30;
     }
-    func_ov004_021356f0(a, v, b ? 0x30 : 0x19 - 0x400);
+    func_ov004_021356f0(a, v, c);
     func_ov004_02139314(r);
     func_ov004_02139824(data_021318a6, B8(0x924));
     q[0xa1] |= 0x10;
