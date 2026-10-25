@@ -5,8 +5,8 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
 
-- Matching decomp: 7149/7626 functions (93.7%), 1,146,984/1,508,502 bytes
-  (76.0%). `ninja` rebuilds a ROM with the original SHA-1
+- Matching decomp: 7150/7626 functions (93.8%), 1,147,924/1,508,502 bytes
+  (76.1%). `ninja` rebuilds a ROM with the original SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
 - Per module (`python3 tools/progress.py`):
 
@@ -26,7 +26,7 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
   | ov010 | 15/15 | complete |
   | ov011 | 229/237 | leftovers only |
   | ov012 | 73/76 | leftovers only |
-  | ov013 | 130/137 | leftovers only |
+  | ov013 | 131/137 | leftovers only |
   | ov014 | 4/4 | complete |
   | ov015 | 5/5 | complete |
 
@@ -167,12 +167,13 @@ All currently unmatched functions in scope have cached Ghidra pseudocode.
 Read the skill and pseudocode before structural rewrites/from-scratch work;
 confirm actual arguments, types and offsets against the ROM and sources.
 
-Twenty-seven new source matches have been independently checked. Of these,
-26 are registered and passed checkpoint 3's full ROM gate; the newest
-batch 610 match is queued for the next build. Checkpoint 3 rebuilt
-7149/7626 functions (93.7%), 1,146,984/1,508,502 bytes (76.0%) with the
-original SHA-1. All 7149 registered source hashes and the config remained
-unchanged through verification.
+Twenty-eight new source matches have been independently checked. Of these,
+27 are registered and passed shared checkpoint 4's full ROM gate; the
+newest batch 612 match is queued for the next build. Checkpoint 4 rebuilt
+7150/7626 functions (93.8%), 1,147,924/1,508,502 bytes (76.1%) with the
+original SHA-1. All 7150 registered source hashes and the config remained
+unchanged through verification. The checkpoint includes the three batch
+610 matches; its registration can now be committed.
 Batch 600 matched 4/4; 605-608 matched 2/15, 8/15, 2/15 and 3/15.
 Batch 610 completed 3/12 with aligned score 149 to 78. Batch 609 has five
 frozen source matches. Batch 611 preserves two already-registered batch
