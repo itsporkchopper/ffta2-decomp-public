@@ -180,7 +180,7 @@ with aligned 149 to 78. Records are current for all 156 completed
 functions across 600-611. Active 612-614 cover 36 functions; 615-632
 have 126 remaining. Batch files and the manifest agree on all 318 names.
 Batch 611 completed with one new match and two preserved batch 701
-fixes; keep those credits separate. Its valid aligned total is 652 to 336.
+fixes; keep those credits separate. Its aligned instruction score total is 652 to 336.
 Do not regenerate batch files.
 The live manifest and integration state are
 `build/reports/goal_600_632_state.json`.

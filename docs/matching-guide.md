@@ -671,7 +671,7 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 - In func_02032f64, `#pragma opt_dead_code off` retained the ROM's
   empty counting `for` loop; a goto form lost it. Typed header and
   neighbouring-slot views preserved full indexes and the original loads.
-  The retained draft still has six register differences (batch 611).
+  The retained draft remains unmatched at aligned score 6 (batch 611).
 - In func_02036454's byte blend, keep `iw` as a full u32 word and cast
   it to s32 at every product. Preserve signed sums and right shifts;
   a separate `u8 ab = b[3]` after the first alpha product, with
