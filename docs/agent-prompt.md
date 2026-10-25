@@ -2,13 +2,16 @@
 
 Dispatch prompts for one matching batch (background agent, model `opus`;
 see the A/B result in `docs/HANDOFF.md`). Replace `NNN` with the batch
-number; `build/batches/index.txt` gives each batch's group. The integrator
+number and `WORKTREE` with the agent's worktree from
+`sh tools/worktree.sh bNNN`; `build/batches/index.txt` gives each batch's
+group. The integrator commits the worktree's `src/` and `config/` changes
+on its branch after the report and lands it with `tools/land.sh`. The integrator
 loop is in `.claude/skills/running-matching-batches`.
 
 ## Common header (every prompt starts with this)
 
 ```
-You are matching functions for a matching decompilation of a Nintendo DS game in /Users/jocole/misc-repos/ffta2-decomp (local repo; the user owns the ROM). Work only from that directory.
+You are matching functions for a matching decompilation of a Nintendo DS game. Your working copy is WORKTREE, a git worktree of the project on its own branch (local; the user owns the ROM). Work only in that directory; its build/ directory is shared with other agents.
 
 First read docs/matching-guide.md completely (the recipes by symptom and the "Still open" list). docs/batch-log.md is the archive of every earlier batch's lessons: grep it for a function name or pattern, do not read it whole. Before starting each function, run `grep FUNC docs/attempts.tsv` to see what earlier agents already tried on it and do not repeat those attempts. Also run `python3 tools/board.py read --as bNNN` before each function: it prints fixes other agents confirmed this round that you have not seen yet. When a function matches through a spelling or trick that is not already in the guide or on the board, post it in one line: `python3 tools/board.py post FUNC "symptom | fix" --by bNNN` (it refuses unless FUNC matches).
 
@@ -32,13 +35,13 @@ Your batch is build/batches/NNN.txt (name, address, size, mode per line). Every 
 ## Far misses (group `far`: draft more than 20 off, size under 0x800)
 
 ```
-Your batch is build/batches/NNN.txt (name, address, size, mode per line). Every function in this batch has an unregistered draft in src/ that is more than 20 aligned instructions off. Start each with `python3 tools/match.py score FUNC`, `check FUNC` and `args FUNC`, and check docs/attempts.tsv. First decide whether the draft is structurally wrong (wrong control flow, missing or extra calls or arguments, size mismatch, wrong types or struct offsets, pool words that are really separate neighbour symbols, a switch the ROM compiles differently, wrong stack struct layout). If it is, rewrite it from the asm (`match.py asm FUNC`) rather than tweaking it. Once the structure and size match, apply the guide's recipes by symptom and run `python3 tools/search.py FUNC`, again after each manual change. Keep the lowest-scoring version of every function in src/, even when it does not match. Do not leave background processes running when you reply.
+Your batch is build/batches/NNN.txt (name, address, size, mode per line). Every function in this batch has an unregistered draft in src/ that is more than 20 aligned instructions off. Start each with `python3 tools/match.py score FUNC`, `check FUNC` and `args FUNC`, and check docs/attempts.tsv. First decide whether the draft is structurally wrong (wrong control flow, missing or extra calls or arguments, size mismatch, wrong types or struct offsets, pool words that are really separate neighbour symbols, a switch the ROM compiles differently, wrong stack struct layout). If it is, rewrite it from the asm (`match.py asm FUNC`) rather than tweaking it. For a draft whose size or control flow is wrong, read the Ghidra pseudocode in build/ghidra/c/FUNC.c first: it shows the original's control flow, calls, constants, field offsets, return type and signedness (not source; see .claude/skills/using-ghidra-pseudocode for its limits). Once the structure and size match, apply the guide's recipes by symptom and run `python3 tools/search.py FUNC`, again after each manual change. Keep the lowest-scoring version of every function in src/, even when it does not match. Do not leave background processes running when you reply.
 ```
 
 ## Large far misses (group `far-big`: one function of 0x800 bytes or more)
 
 ```
-Your batch is build/batches/NNN.txt: one large function whose draft in src/ is more than 20 aligned instructions off. Check docs/attempts.tsv for it, then run `python3 tools/match.py score FUNC`, `check FUNC` and `args FUNC`. If the size differs from the original or the control flow does not line up, rewrite the whole function from the asm (`match.py asm FUNC`) section by section: goto-form loops where the ROM has them, separate locals and arrays where the ROM keeps them apart, the callee signatures `args` reports. Get the size and control flow exact first, then decide opt_lifetimes on or off from the spill pattern (see the guide) and order declarations in the ROM's stack-slot order. Then run `python3 tools/search.py FUNC --time 1200`. Keep the lowest-scoring version in src/, even when it does not match. Do not leave background processes running when you reply.
+Your batch is build/batches/NNN.txt: one large function whose draft in src/ is more than 20 aligned instructions off. Check docs/attempts.tsv for it, then run `python3 tools/match.py score FUNC`, `check FUNC`, `args FUNC` and `diff FUNC`, and read the Ghidra pseudocode in build/ghidra/c/FUNC.c (the original's control flow, calls, constants, offsets, return type and signedness; not source, see .claude/skills/using-ghidra-pseudocode). If the size differs from the original or the control flow does not line up, rewrite the whole function from the asm (`match.py asm FUNC`) section by section: goto-form loops where the ROM has them, separate locals and arrays where the ROM keeps them apart, the callee signatures `args` reports. Get the size and control flow exact first, then decide opt_lifetimes on or off from the spill pattern (see the guide) and order declarations in the ROM's stack-slot order. Then run `python3 tools/search.py FUNC --time 1800`. Large functions hold most of the unmatched bytes, so a lower score is real progress even without a match. Keep the lowest-scoring version in src/, even when it does not match. Do not leave background processes running when you reply.
 ```
 
 ## Reply format (every prompt ends with this)
