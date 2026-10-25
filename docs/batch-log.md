@@ -2101,3 +2101,7 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   packing retained. Original conditional uninitialized cursor-output paths
   in c3f8/cab4 preserved; no invented initialization or unconditional
   definedness claim.
+- Batch 918 (far-big, 0/1): Detailed new-versus-prior attempts, source
+  hashes, full control-flow/ABI audit and complete search evidence are in
+  build/reports/round_915_946/918/evidence.json. No compiler override was
+  changed; this function uses sp1p5.
