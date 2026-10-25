@@ -1,5 +1,6 @@
-#pragma opt_common_subs off
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 #include "types.h"
 
 typedef struct { u8 type; u8 b1; u16 cnt; u16 f4; u16 f6; u16 *ptr; } E;
@@ -20,9 +21,9 @@ extern u8 data_ov007_02142970[];
 
 void func_ov007_02137d14(G *g, u32 mode)
 {
-    u32 off;
     s32 i;
     u32 cnt;
+    u32 off;
     u32 j;
     u16 *ptr;
     u32 rem;
@@ -42,8 +43,9 @@ void func_ov007_02137d14(G *g, u32 mode)
 body:
     ofs = i * 12;
     eb = (u8 *)g->e;
-    eb[ofs] = func_ov007_021361a4(mode, (u8)i);
-    t = eb[ofs];
+    e = (E *)(eb + ofs);
+    e->type = func_ov007_021361a4(mode, (u8)i);
+    t = e->type;
     rem = 0x200 - off;
     switch (t) {
     case 0:
