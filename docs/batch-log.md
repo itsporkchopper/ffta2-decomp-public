@@ -2152,3 +2152,6 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   original launch hashes retained against snapshot; final current-tool
   score/check/diff/hash passed for all12 using2.0/sp1p5. Source
   copies/registrations/commits parent-only.
+- Batch 922 (far-big, 0/1): Detailed initial/final hashes, distinct new-
+  versus-prior attempts, full search log, layout/call evidence and
+  independent review are in build/reports/round_915_946/922/evidence.json.
