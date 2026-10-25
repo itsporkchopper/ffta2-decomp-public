@@ -1922,6 +1922,12 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   before products, verified MUL/MLA operand order, delayed g definition
   and explicit late u8 alpha input reproduce lr/ip reuse with propagation
   off; no forwarded-word narrowing.
+- Batch 822 (far-big, 0/1): Full1800-second search retained baseline33;
+  exactsize and132calloffsets/targets verified.
+- Batch 823 (far-big, 0/1): Four key arguments now match actualROM
+  calleecontracts; preserve per-iteration palette-count reread.
+- Batch 824 (far-big, 0/1): All26calls and12allocation/init arms verified;
+  full1800-second search retained183.
 - Batch 803 (mid, 0/15): All15 functions have cached Ghidra, ROM
   asm/args/history review, completed bounded90s/j2 searches, fresh final
   score/check and current-source hashes. No newly found matches.
@@ -1960,3 +1966,8 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   preserves ARM negation and subtraction behavior. Canonical descriptor
   and matrix initialization and a separate rotated counter reduced
   allocation differences; no new exact match.
+- Batch 828 (far-big, 0/1): Read Ghidra first, then fullASM: it omitted
+  real signed delta and descriptor inputs. Full typed0x160descriptor and
+  Q0x10 layouts verified. Array/declaration and independentlocal-store
+  ordering reduced complete valid340seed to196, preserving43callsequence,
+  sixargs and ownershippaths.

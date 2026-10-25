@@ -1,6 +1,8 @@
 #include "types.h"
 #pragma opt_lifetimes off
 #pragma opt_propagation off
+#pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 
 #define U8(p, o) (*(u8 *)((u8 *)(p) + (o)))
 #define S8(p, o) (*(s8 *)((u8 *)(p) + (o)))
@@ -13,13 +15,13 @@
 typedef struct Ent { s32 kind; s16 x; u8 b2a; u8 b2b; } Ent;
 typedef struct Y {
     u8 *p0; s16 f4; u8 pad6[2]; void *f8; void *fc; s32 f10; u8 pad14[8]; s32 f1c; u8 cnt;
-    u8 pad21[3]; Ent e[1];
+    u8 pad21[3]; Ent e[16];
 } Y;
 
 extern s32 func_0204a954(s32 c);
 extern s32 func_0204a968(s32 c, s32 k);
 extern s32 func_0204a984(s32 c);
-extern u32 func_0204a9a0(u8 *p);
+extern u8 func_0204a9a0(u8 *p);
 extern u8 *func_020fa2ac(u32 v, s32 *out);
 extern u32 func_0204ab30(u8 *s);
 extern s32 func_020ca6e0(s32 v);
@@ -27,7 +29,7 @@ extern s32 func_02002cc0(s32 a, s32 b);
 extern u32 *func_020a0c74(void);
 extern void func_02009594(void *p, s32 v, s32 n);
 extern void func_02009650(void *src, void *dst, s32 n);
-extern void *func_02086094(s32 n);
+extern void *func_02086094(s32 heap, s32 size);
 extern void func_0208610c(void *p);
 extern s32 func_02085414(void *p, s32 v);
 extern void func_0204abc8(void *a, void *b);
@@ -37,23 +39,49 @@ extern void func_0204ccb4(s32 id, s32 v);
 extern void func_0204ca68(s32 id, s32 i, s32 d);
 extern void func_0204c9c8(void *ids, s32 n, s32 x, s32 y);
 extern void func_0204c918(void *ids, s32 n, s32 x, s32 y);
-extern void func_020ca730(s32 v);
+extern void func_020ca730(void *handle, void *rect, u32 flag);
 extern void func_0204d6dc(s32 id, s32 v);
 
-void func_0204d770(void *x, Y *y, u8 *s, u32 len)
+typedef struct D {
+    s16 x, y;
+    s32 z;
+    u32 accum;
+    u8 *text;
+    s32 values[62];
+    u8 flags[64];
+    u32 extra;
+    void *owner;
+    u8 dflt;
+    u8 pad151;
+    u16 max;
+    u32 f154;
+    u32 f158;
+    u8 b0 : 1;
+    u8 b1 : 1;
+    u8 b2 : 1;
+    u8 b3 : 1;
+    u8 b4 : 1;
+    u8 pad15c : 3;
+    u8 pad15d[3];
+} D;
+typedef struct Q { s32 x0, y0, x1, y1; } Q;
+
+void func_0204d770(void *x, Y *y, u8 *s, u32 len, s32 copy, s32 flag)
 {
     u8 buf92[0x3e];
-    s16 id3c;
     u8 buf54[0x3e];
-    s32 st[8];
-    u8 big[0x2d0];
+    D desc;
+    Q rect;
+    s32 i2c = 0, a28 = 0, n24 = 0, f20 = 0, f1c = 0, f18 = 0, f14 = 0, f10 = 0, c0 = 0;
+    s16 id3c;
+    s32 out40;
     u8 cnt;
     u8 *p;
-    u32 i;
-    u32 r7;
+    s32 values[62];
     s32 v6 = 0;
-    s32 a28 = 0, n24 = 0, f20 = 0, f1c = 0, f18 = 0, f14 = 0, f10 = 0, i2c = 0, c0 = 0;
+    s32 r7;
     u8 *s0 = s;
+    u32 i;
     p = s;
     goto outer_cond;
 outer_body:
@@ -84,15 +112,16 @@ inner_body:
         c0 = (u8)(c0 + 1);
         goto inner_exit;
     case 10: {
-        s32 o40 = 0;
-        u8 *t = func_020fa2ac(r7, &o40);
+        u8 *t;
         u32 cn;
+        out40 = 0;
+        t = func_020fa2ac(r7, &out40);
         if (t == 0) break;
-        if (U32(x, 0x198) == 0) U32(x, 0x198) = o40;
+        if (U32(x, 0x198) == 0) U32(x, 0x198) = out40;
         cn = func_0204ab30(t);
         for (i = 0; i < cn; i++) {
             buf92[cnt] = t[i];
-            ((s32 *)big)[cnt] = v6;
+            values[cnt] = v6;
             if (y->f1c == 0) {
                 if (((*func_020a0c74()) >> 1 & 1) == 1) buf54[cnt] = 2;
                 else buf54[cnt] = 0;
@@ -134,7 +163,7 @@ inner_body:
         if (cnt != 0) {
             y->e[y->cnt].b2a = i2c;
             y->e[y->cnt].b2b = cnt - 1;
-        } else if (n24 == 0) {
+        } else if (i2c == 0) {
             y->e[y->cnt].b2a = 0;
             y->e[y->cnt].b2b = 0;
         } else {
@@ -150,7 +179,7 @@ inner_body:
     goto inner_cond;
 plain:
     buf92[cnt] = *p;
-    ((s32 *)big)[cnt] = v6;
+    values[cnt] = v6;
     if (y->f1c == 0) {
         if (((*func_020a0c74()) >> 1 & 1) == 1) buf54[cnt] = 2;
         else buf54[cnt] = 0;
@@ -160,7 +189,7 @@ plain:
     if (func_0204a968(*p, 11) != 0) {
         cnt = cnt + 1;
         buf92[cnt] = p[1];
-        ((s32 *)big)[cnt] = v6;
+        values[cnt] = v6;
         if (y->f1c == 0) {
             if (((*func_020a0c74()) >> 1 & 1) == 1) buf54[cnt] = 2;
             else buf54[cnt] = 0;
@@ -176,24 +205,184 @@ inner_cond:
     if (func_0204a968(*p, 1) == 0) goto inner_body;
 inner_exit:
     if (cnt != 0) {
-        n24 = cnt;
+        s32 j;
         buf92[cnt] = 0;
+        n24 = cnt;
         id3c = -1;
-        func_02009594(big, 0, 0x160);
-        U32(big, 8) = a28;
-        U8(big, 0x150) = 0x1f;
-        func_0204abc8(buf92, big);
+        func_02009594(&desc, 0, 0x160);
+        desc.accum = a28;
+        desc.b0 = 1;
+        desc.dflt = 0x1f;
+        desc.b0 = 0;
+        desc.max = 0x7fff;
+        desc.text = func_02086094(3, cnt + 1);
+        desc.b1 = 1;
+        func_0204abc8(desc.text, buf92);
+        func_02009650(values, desc.values, 0xf8);
+        func_02009650(buf54, desc.flags, 0x3e);
+        desc.extra = U32(x, 0x198);
+        j = 0;
+        goto accum_cond;
+    accum_body:
+        a28 = (u16)(a28 + desc.flags[j]);
+        j++;
+    accum_cond:
+        if (j < cnt) goto accum_body;
+        desc.owner = x;
+        desc.b4 = (u8)flag;
+        if (S32(x, 0xc) == 0) {
+            switch (U32(y->p0, 0x35c)) {
+            case 0:
+            case 2:
+                if (U32(y->p0, 0x360) != 0) {
+                    f10 = 0x4c;
+                    desc.x = 0x40;
+                } else {
+                    f10 = 0x48;
+                    desc.x = 8;
+                }
+                break;
+            case 1:
+            case 3:
+                f10 = 0x4c;
+                desc.x = 0x114 - U16(x, 0x14);
+                break;
+            default:
+                break;
+            }
+            desc.y = S16(x, 0x12) + 7 + (i2c << 4);
+            desc.z = -500;
+            id3c = func_0204c7f0(&desc);
+            S16(y->p0, 0x354 + i2c * 2) = id3c;
+            func_0204ccb4(id3c, 8);
+        } else if (S32(x, 0xc) == 1) {
+            f10 = 0x10;
+            if (((U32(x, 0x270) >> 7) & 1) == 0) {
+                desc.x = S16(x, 0x10) + 8;
+            } else {
+                s32 width = func_02085414(desc.text, 0);
+                desc.x = S16(x, 0x10) + ((s32)(U16(x, 0x14) - width) / 2);
+            }
+            if (S32(x, 0x1b0) == 0) {
+                desc.y = S16(x, 0x12) + 4 + (i2c << 4);
+            } else {
+                desc.y = S16(x, 0x12) + 13 + (i2c << 4);
+            }
+            desc.z = -100;
+            if (((U32(x, 0x270) >> 12) & 1) != 0) {
+                id3c = func_0204c840(&desc);
+            } else {
+                id3c = func_0204c7f0(&desc);
+            }
+            S16(y->p0, 0x354 + i2c * 2) = id3c;
+        }
+        j = 0;
+        goto ent_cond;
+    ent_body:
+        if ((y->e[j].kind == 12 || y->e[j].kind == 13) && y->e[j].x != 0) {
+            s32 n;
+            func_0204ca68(S16(y->p0, 0x354 + i2c * 2), y->e[j].b2b, y->e[j].x);
+            n = j;
+            goto shift1_cond;
+        shift1_body:
+            y->e[n] = y->e[n + 1];
+            n++;
+        shift1_cond:
+            if (n < y->cnt - 1) goto shift1_body;
+            j--;
+            y->cnt--;
+        } else if (y->e[j].kind == 15 && y->e[j].x != 0) {
+            s32 n;
+            if (y->e[j].x == 1) {
+                func_0204ca68(S16(y->p0, 0x354 + i2c * 2), y->e[j].b2b, 6);
+            }
+            n = j;
+            goto shift2_cond;
+        shift2_body:
+            y->e[n] = y->e[n + 1];
+            n++;
+        shift2_cond:
+            if (n < y->cnt - 1) goto shift2_body;
+            j--;
+            y->cnt--;
+        }
+        j++;
+    ent_cond:
+        if (j < y->cnt) goto ent_body;
+        if (f20 == 1) {
+            S16(y, 0xac + ((u8)(U8(y, 0xa4) - f1c - 1)) * 2) = id3c;
+            if (((U32(x, 0x270) >> 7) & 1) == 1) {
+                if (f14 == 0) {
+                    f14 = desc.x;
+                } else {
+                    func_0204c9c8(&id3c, 1, f14, desc.y);
+                }
+            } else {
+                func_0204c918(&id3c, 1, 12, 0);
+            }
+            func_0204ccb4(id3c, 0);
+            if (f1c == 0) f20 = 0;
+            if (PTR(x, 0x19c) != 0) {
+                rect.x0 = desc.x;
+                rect.y0 = desc.y;
+                rect.x1 = rect.x0 + U16(x, 0x14) - f10;
+                rect.y1 = rect.y0 + 16;
+                func_020ca730(PTR(x, 0x19c), &rect, 1);
+            }
+        }
     }
     if (func_0204a968(*p, 1) != 0) {
-        /* wrap-up of a run of text */
-        p += 2;
+        if (copy != 0) {
+            u32 offset = (p + 2) - s0;
+            if (len != offset) {
+                y->f4 = len - offset;
+                if ((U32(y, 0xdc) & 1) == 0) {
+                    y->f8 = p + 2;
+                } else {
+                    y->f8 = func_02086094(3, y->f4);
+                    func_02009650(p + 2, y->f8, y->f4);
+                }
+                y->fc = y->f8;
+            }
+            if ((U32(y, 0xdc) & 1) != 0) func_0208610c(s0);
+        } else {
+            y->fc = p + 2;
+            if ((s32)((u8 *)y->fc - (u8 *)y->f8) >= y->f4) {
+                if ((U32(y, 0xdc) & 1) != 0) func_0208610c(y->f8);
+                y->f8 = 0;
+                y->fc = 0;
+                y->f4 = 0;
+            }
+        }
+        goto finish;
     } else {
         if (func_0204a954(*p) != 0) p++;
-        i2c = i2c + 1;
+        i2c++;
         p++;
+        if (S32(x, 0xc) == 0 && i2c >= c0 + 3) {
+            y->f10 = 1;
+            if (copy != 0) {
+                u32 offset = p - s0;
+                if (len != offset) {
+                    y->f4 = len - offset;
+                    if ((U32(y, 0xdc) & 1) == 0) {
+                        y->f8 = p;
+                    } else {
+                        y->f8 = func_02086094(3, y->f4);
+                        func_02009650(p, y->f8, y->f4);
+                    }
+                    y->fc = y->f8;
+                }
+                if ((U32(y, 0xdc) & 1) != 0) func_0208610c(s0);
+            } else {
+                y->fc = p;
+            }
+            goto finish;
+        }
     }
 outer_cond:
     if ((u32)(p - s0) <= len) goto outer_body;
+finish:
     if (f18 == 0) return;
     if (U32(x, 0xc) == 0) {
         for (i = 0; (s32)i < i2c + 1; i++) {
@@ -206,5 +395,5 @@ outer_cond:
             if (S16(U32(y, 0), 0x354 + i * 2) != -1) func_0204d6dc(S16(U32(y, 0), 0x354 + i * 2), 0);
         }
     }
-    (void)f14; (void)f10; (void)st; (void)id3c; (void)buf54;
+
 }
