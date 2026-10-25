@@ -4,6 +4,7 @@ typedef struct { float f0, f4, f8, fc; } T;
 
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
+#pragma opt_common_subs off
 void func_ov003_021399a4(s16 *in, s32 n, float *z, T *a)
 {
     s32 m = n - 1;
@@ -53,4 +54,3 @@ b5:
 t5:
     if (i < m) goto b5;
 }
-#pragma opt_strength_reduction reset

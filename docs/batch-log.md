@@ -2061,3 +2061,21 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   Detailed source hashes, new-versus-prior work, candidate rejection and
   full search evidence are in
   build/reports/round_915_946/917/evidence.json.
+- Batch 808 (far, 0/12): All 12 drafts audited against Ghidra, original
+  assembly and actual callee inputs; required searches and final source
+  hash/score/check verification completed. Four retained improvements:
+  0202be28 26 to 24; 02033a34 corrected missing angle inputs, invalid 28
+  to valid 22; 02040d84 explicit fourth copy-length argument and channel
+  order, 31 to 7; 02043c68 early signed64 weight copies, 23 to 18. No
+  MATCH. All full parameter and signed arithmetic domains retained;
+  repeated GX writes preserved. Protected-domain searches exhausted
+  naturally for the last two unchanged functions.
+- Batch 811 (far, 0/12): All 12 functions audited against original
+  assembly, Ghidra and actual callee bodies; 12 required 600-second-budget
+  searches completed (10 investigator, 2 parent), with final source
+  hash/score/check verification. Six retained improvements: b3208 81 to
+  68; c4364 valid163 to119; c59e4 124 to110; c84f4 103 to85; d4be0 missing
+  texture-index input repaired, invalid229 tovalid214; de878 31 to27. No
+  MATCH. Migrated positive-only guard/object-input repair preserved.
+  Paired RAM loads verified against original ordering/disjoint regions;
+  full return declarations and every repeated GX command retained.

@@ -16,12 +16,12 @@ extern s32 func_020701f8(void *);
 extern u32 func_020634ec(u32);
 extern u32 func_02062464(u32);
 extern u32 func_020fad98(u32);
-extern u32 func_02070478();
+extern u32 func_02070478(void *, s32, u32, const void *, ...);
 extern void func_02009650(void *, void *, u32);
 extern u32 func_020623ec(u32);
 extern void func_020fb060(E *, u32, u32, DD *);
-extern u32 func_020face4(u32, u32);
-extern void func_020ba308(void);
+extern void *func_020face4(u32, u32);
+extern void func_020ba308(void *);
 extern void func_020faa60(u32);
 extern s32 func_020b5980(u32, u32);
 extern s32 func_020621f8(u32);
@@ -39,8 +39,8 @@ extern void func_02063574(u32);
 extern void func_02049724(u32, DD *);
 extern u32 func_020415ec(u32, u32);
 extern void func_0201f188(u32);
-extern void func_02082388();
-extern void func_0203a94c(u32, void *);
+extern void func_02082388(u8 *, DD *, s32, s32, s32);
+extern void func_0203a94c(u32, const void *, ...);
 extern void func_0203a9c4(u32, u32, u32);
 extern void func_020642b0(u8 *, u32, u32);
 extern s32 func_020643e8(u8 *);
@@ -55,6 +55,7 @@ static inline s32 f20(u32 p) { return (func_020b4e18(p, 8) & 0x20) != 0; }
 #define SYS (func_020672ec() + 0x6c + 0xc400)
 #define SYS2 (func_020672ec() + 0x1b8 + 0x9c00)
 #pragma opt_lifetimes off
+#pragma opt_common_subs off
 s32 func_020fb4c4(u32 A, u32 B, u32 C, u32 D, DD *d)
 {
     E w[8];
@@ -64,6 +65,7 @@ s32 func_020fb4c4(u32 A, u32 B, u32 C, u32 D, DD *d)
     u32 nxt;
     s32 f3c;
     s32 f38;
+    u32 q;
     s32 f34;
     s32 f30;
     s32 j;
@@ -72,7 +74,6 @@ s32 func_020fb4c4(u32 A, u32 B, u32 C, u32 D, DD *d)
     s32 n;
     s32 cnt;
     u32 h;
-    u32 q;
     s32 i;
     s32 fl;
     u32 x;
@@ -151,12 +152,14 @@ qc:
 jc:
     if (j < n) goto jb;
     if (f3c == 0) return 0;
+    if (f3c != 0) {
     if (f34 != 0) {
         func_02070174(SYS);
         f34 = 0;
     }
     func_0206eb8c(h);
     func_02049b38(0x90e3, -1, d);
+    }
     if (B != 0 && cnt != 0) func_02082154(func_020672ec(), 0, d);
     fl = 0;
     i = 0;
@@ -164,7 +167,7 @@ jc:
 b3:
     off = i * 0x30;
     func_020fb060((E *)((u8 *)w + off), u1, u2, d);
-    func_020ba308();
+    func_020ba308(func_020face4(A, w[i].q));
     func_020faa60(2);
     func_020faa60(1);
     if (func_020b5980(w[i].h, 2) != 0) goto set;

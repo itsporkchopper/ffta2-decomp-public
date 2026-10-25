@@ -1,0 +1,7 @@
+# Functions compiled with a different mwccarm version than the project
+# default (tools/configure.py MWCC_VERSION). One `FUNC VERSION` per line.
+# Use only when a function matches under VERSION and not under the default;
+# configure.py, match.py, search.py and permute.py all read this file.
+# 2026-10-25: across all matched functions, 2.0/sp1p5 and 2.0/sp1p6 differ
+# only on func_01ff8300 (sp1p5 and older) and func_0206e8f8 (sp1p6 and newer).
+func_0206e8f8 2.0/sp1p6

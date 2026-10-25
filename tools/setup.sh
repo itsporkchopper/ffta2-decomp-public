@@ -48,6 +48,14 @@ if [ ! -f tools/bin/mwccarm/2.0/sp1p5/mwccarm.exe ]; then
     echo "missing tools/bin/mwccarm/2.0/sp1p5 (set FFTA2_MWCC)" >&2; exit 1
   fi
 fi
+# Other versions named in tools/compiler_overrides.txt (e.g. 2.0/sp1p6).
+for v in $(sed 's/#.*//' tools/compiler_overrides.txt | awk 'NF == 2 {print $2}' | sort -u); do
+  blob=blobs/mwccarm-$(echo "$v" | tr / -).tar.xz
+  if [ ! -f "tools/bin/mwccarm/$v/mwccarm.exe" ] && [ -f "$blob" ]; then
+    tar -C tools/bin -xJf "$blob"
+  fi
+  [ -f "tools/bin/mwccarm/$v/mwccarm.exe" ] || { echo "missing tools/bin/mwccarm/$v" >&2; exit 1; }
+done
 
 if [ ! -e baserom.nds ]; then
   if [ -n "$FFTA2_ROM" ]; then

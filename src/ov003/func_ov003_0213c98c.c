@@ -10,10 +10,10 @@ u32 func_ov003_0213c98c(s32 x, s32 y) {
     if (y < 0) return 0;
     if (x >= m->w * 2) return 0;
     if (y >= m->h * 2) return 0;
-    tab = (m->th > x / 2) ? m->tabA : m->tabB;
-    hy = y / 2;
-    hx = x / 2;
-    v = m->map[hy * m->w / 2 + hx / 2];
-    if (hx & 1) v = (u8)(v >> 4);
+    x = x / 2;
+    tab = (m->th > x) ? m->tabA : m->tabB;
+    y = y / 2;
+    v = m->map[y * m->w / 2 + x / 2];
+    if (x & 1) v = (u8)(v >> 4);
     return tab[v & 0xf];
 }

@@ -76,14 +76,13 @@ typedef struct {
 } F;
 
 extern const Ents data_0211b8c0;
-extern char abs_000023df[];
 extern s32 func_02085498(u32, s32);
 extern s32 func_020850f8(u32, s32, s32);
 extern s32 func_0204aa60(s32);
 extern F *func_020a0c74(void);
 extern void func_02009594(void *, s32, s32);
 extern s32 func_02055ab0(void *, void *);
-extern void func_0205370c(void);
+extern void func_0205370c(s32 id);
 extern void func_020538e0(s32);
 extern void func_02084e74(u32, void *);
 extern s32 func_02054da8(void *, void *);
@@ -100,7 +99,7 @@ extern void func_02053788(s32, void *);
 extern void func_020e0b90(s32);
 extern void func_0205361c(s32 *);
 
-#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 #pragma opt_common_subs off
 s32 func_02112d28(u8 *o)
 {
@@ -112,11 +111,11 @@ s32 func_02112d28(u8 *o)
     u32 bb;
     u32 cc;
     s32 v;
-    s32 last;
     s32 st;
     s32 d;
     s32 idx;
     s32 k;
+    s32 last;
     s32 *pB;
     s32 *pf;
     u16 *pe;
@@ -190,7 +189,7 @@ body2:
 cond2:
     if (i < w.s1.n) goto body2;
     w.h1 = func_02055ab0(&w.s2, &w.s1);
-    func_0205370c();
+    func_0205370c(w.h1);
     func_020538e0(w.h1);
     func_02084e74(w.ids[w.fl[0]], w.buf);
     func_02009594(&w.st, 0, 0x24);
@@ -199,6 +198,7 @@ cond2:
     w.st.f18 = 0;
     w.st.f0 = 0;
     w.st.fc = 0;
+    w.st.b0 = 0;
     w.st.f4 = 2;
     w.st.b3 = 1;
     w.st.b0 = 1;
@@ -208,8 +208,8 @@ cond2:
     w.st.f10 = 2;
     w.st.f15 = 0x28;
     w.h2 = func_02054da8(&w.st, w.buf);
-    func_0205370c();
-    func_020e0ac0(0, 1, (s32)abs_000023df, 0);
+    func_0205370c(w.h2);
+    func_020e0ac0(0, 1, 0x23df, 0);
     last = 0xfe;
     pbuf = w.buf;
     for (;;) {
@@ -227,9 +227,8 @@ cond2:
             break;
         }
         idx = func_02053a58(w.h1);
-        d = st - 0xc;
-        if (st == 7 || (u32)d <= 1) {
-            d = st - 0xc;
+        if (st == 7 || (d = (s32)((u32)st - 0xc), (u32)d <= 1)) {
+            d = (s32)((u32)st - 0xc);
             pf[idx] = pf[idx] ^ 1;
             if ((u32)d <= 1) func_020a2ae8(1);
             func_02056700(w.h1, idx, func_020850f8(*(u16 *)((u8 *)(pe + idx * 4) + pf[idx] * 2), 0, 0), 1);

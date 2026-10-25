@@ -38,7 +38,13 @@ TOOLS = ROOT / "tools/bin"
 MWCC_DEFAULT = "2.0/sp1p5"
 
 sys.path.insert(0, str(ROOT / "tools"))
-from configure import CC_FLAGS, include_dirs  # noqa: E402
+from configure import CC_FLAGS, compiler_overrides, include_dirs  # noqa: E402
+
+
+def compiler_for(func: str) -> str:
+    """mwccarm version for FUNC: $MWCC if set, else tools/compiler_overrides.txt,
+    else MWCC_DEFAULT."""
+    return os.environ.get("MWCC") or compiler_overrides().get(func, MWCC_DEFAULT)
 
 
 @dataclass
@@ -441,7 +447,7 @@ def main(argv):
         print(__doc__)
         return 2
     op = argv[0]
-    mwcc = os.environ.get("MWCC", MWCC_DEFAULT)
+    mwcc = compiler_for(argv[1]) if len(argv) > 1 else MWCC_DEFAULT
     if op == "info":
         s = load_symbols()[argv[1]]
         print(f"{s.name} module={s.module} addr={s.addr:#010x} size={s.size:#x} mode={s.mode} "
@@ -454,7 +460,7 @@ def main(argv):
         print(score(argv[1], Path(argv[2]) if len(argv) > 2 else None, mwcc))
     elif op == "add":
         for name in argv[1:]:
-            add(name, mwcc)
+            add(name, compiler_for(name))
     elif op == "remove":
         remove(argv[1])
     elif op == "diff":

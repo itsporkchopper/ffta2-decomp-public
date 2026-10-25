@@ -28,6 +28,19 @@ OBJDIFF = f"{TOOLS}/objdiff-cli"
 MWCC_VERSION = "2.0/sp1p5"
 MWCC_DIR = f"{TOOLS}/mwccarm/{MWCC_VERSION}"
 CC = f"{MWCC_DIR}/mwccarm.exe"
+OVERRIDES = "tools/compiler_overrides.txt"
+
+
+def compiler_overrides() -> dict[str, str]:
+    """FUNC -> mwccarm version for functions built with a non-default compiler."""
+    path = Path(__file__).resolve().parent / "compiler_overrides.txt"
+    out = {}
+    if path.exists():
+        for line in path.read_text().splitlines():
+            parts = line.split("#")[0].split()
+            if len(parts) == 2:
+                out[parts[0]] = parts[1]
+    return out
 LD = f"{MWCC_DIR}/mwldarm.exe"
 PYTHON = sys.executable
 
@@ -144,7 +157,8 @@ def main() -> int:
 
     n = Ninja()
     n.var("cc_flags", " ".join(CC_FLAGS) + " " + " ".join(f"-i {d}" for d in include_dirs()))
-    n.rule("mwcc", f"{WIBO} {CC} $cc_flags $extra_flags -c $in -o $out",
+    n.var("cc", CC)
+    n.rule("mwcc", f"{WIBO} $cc $cc_flags $extra_flags -c $in -o $out",
            description="mwcc $in")
     n.rule("mwasm", f"{WIBO} {MWCC_DIR}/mwasmarm.exe -proc arm5te $in -o $out",
            description="mwasm $in")
@@ -160,7 +174,7 @@ def main() -> int:
            description="check")
     n.rule("configure", f"{PYTHON} tools/configure.py", generator="1", description="configure")
 
-    n.build(["build.ninja"], "configure", implicit=["tools/configure.py", *cfgs, *map(str, sources())])
+    n.build(["build.ninja"], "configure", implicit=["tools/configure.py", OVERRIDES, *cfgs, *map(str, sources())])
     n.build(delink_objs, "delink", inputs=cfgs, implicit=[f"{EXTRACT}/config.yaml"])
     n.build([delinks["arm9_lcf_file"], delinks["arm9_objects_file"]], "lcf",
             inputs=config_files("delinks.txt"), implicit=[ABS_SYMS, "tools/lcf_abs.py"])
@@ -168,13 +182,19 @@ def main() -> int:
     # Only registered (complete) files are built; unmatched drafts may sit in src/.
     wanted = set(link_objs)
     write_abs_syms([src for src in sources() if f"{BUILD}/{src.with_suffix('.o')}" in wanted])
+    overrides = compiler_overrides()
     for src in sources():
         obj = f"{BUILD}/{src.with_suffix('.o')}"
         if obj not in wanted:
             continue
-        extra = "-thumb" if src.name.endswith(".thumb.c") else ""
+        variables = {}
+        if src.name.endswith(".thumb.c"):
+            variables["extra_flags"] = "-thumb"
+        version = overrides.get(src.name.split(".")[0])
+        if version:
+            variables["cc"] = f"{TOOLS}/mwccarm/{version}/mwccarm.exe"
         n.build([obj], "mwasm" if src.suffix == ".s" else "mwcc", inputs=[str(src)],
-                variables={"extra_flags": extra} if extra else None)
+                variables=variables or None)
 
     elf = f"{BUILD}/arm9.o"
     n.build([elf], "mwld", inputs=link_objs,

@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 
 typedef struct {
     u32 f0;
@@ -72,9 +73,9 @@ typedef struct { s32 x, y, z; } V3;
 
 static inline u32 pk(s32 hi, s32 lo)
 {
-    s32 h = (hi << 8) >> 16;
-    s32 l = (lo << 8) >> 16;
-    return ((u16)h << 16) | (u16)l;
+    u32 h = ((u32)hi >> 8) & 0xffff;
+    u32 l = ((u32)lo >> 8) & 0xffff;
+    return ((u32)(u16)h << 16) | (u16)l;
 }
 
 extern u32 *data_027e005c;
@@ -123,19 +124,19 @@ void func_ov000_01ffb53c(Src *p, u32 a1, V3 *a8, u16 *a2, u16 *a3, s32 *a4, u32 
     r4->f88 = 0x23222023;
     r4->f5c = a3[0];
     r4->f60 = pk(a4[1], a4[0]);
-    r4->f64 = a2[0] | (a2[1] << 16);
+    r4->f64 = a2[0] | ((u32)a2[1] << 16);
     r4->f68 = a2[2];
     r4->f6c = a3[1];
     r4->f74 = pk(a4[4], a4[3]);
-    r4->f78 = a2[3] | (a2[4] << 16);
+    r4->f78 = a2[3] | ((u32)a2[4] << 16);
     r4->f7c = a2[5];
     r4->f80 = a3[2];
     r4->f84 = pk(a4[7], a4[6]);
-    r4->f8c = a2[6] | (a2[7] << 16);
+    r4->f8c = a2[6] | ((u32)a2[7] << 16);
     r4->f90 = a2[8];
     r4->f94 = a3[3];
     r4->f98 = pk(a4[10], a4[9]);
-    r4->f9c = a2[9] | (a2[10] << 16);
+    r4->f9c = a2[9] | ((u32)a2[10] << 16);
     r4->fa0 = a2[11];
     r4->fa4 = data_027e1174[0];
     r4->fa8 = data_027e1174[1];

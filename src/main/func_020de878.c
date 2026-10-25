@@ -28,11 +28,11 @@ void func_020de878(Obj *o, s32 flag)
     u8 one;
     u32 t;
 
+    one = 1;
     t = (flag == 0);
     o->f88_18 = t;
     i = 0;
     z = i;
-    one = 1;
     if (flag != 0) {
         goto c0;
     b0:

@@ -2,6 +2,7 @@
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
 typedef struct N { struct N *next; u8 p0[0xc]; u32 f10; u32 f14; u32 f18; u32 f1c; u32 f20; u16 f24; } N;
 typedef struct { u32 f0; u16 h4; u16 pad; } E;
 typedef struct { u8 a, b; } Pr;
@@ -14,7 +15,7 @@ extern void func_020c9f0c(u8 *s);
 extern u8 *func_020c9ef4(u8 *s);
 extern void func_020c9f40(u8 *s);
 extern void func_02009594(void *p, s32 v, s32 n);
-extern u16 func_020c9e0c(u32 a, u8 *b, s32 c, s32 d, s32 e, u8 *f);
+extern s32 func_020c9e0c(u32 a, u8 *b, s32 c, s32 d, s32 e, u16 *f);
 extern u32 func_020b5424(u32 id, u32 k);
 extern s32 func_020c3f30(u8 *s, s32 a);
 extern s32 func_020635d0(u32 a, s32 b);
@@ -100,7 +101,7 @@ b4:
     r8 = &rec[i];
     func_020c9f40(func_020c9ef4(self));
     func_02009594(func_020ca0dc((u32)self), 0, 0x6c08);
-    *(u16 *)(func_020c9ef4(self) + 6) = func_020c9e0c(tab[i].f0, func_020c9ef4(self) + 8, 0x20, 1, 0, (u8 *)&hh);
+    *(u16 *)(func_020c9ef4(self) + 6) = func_020c9e0c(tab[i].f0, func_020c9ef4(self) + 8, 0x20, 1, 0, &hh);
     *(u32 *)self = tab[i].f0;
     self[4] = func_020b5424(tab[i].f0, 0x2e);
     self[5] = func_020b5424(tab[i].f0, 0x2f);
