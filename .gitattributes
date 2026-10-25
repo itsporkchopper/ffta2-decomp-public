@@ -1,0 +1,8 @@
+# Append-only records: concatenate both sides when merging agent branches.
+config/usa/arm9/delinks.txt merge=union
+config/usa/arm9/itcm/delinks.txt merge=union
+config/usa/arm9/dtcm/delinks.txt merge=union
+config/usa/arm9/overlays/*/delinks.txt merge=union
+docs/attempts.tsv merge=union
+docs/batch-log.md merge=union
+tools/asm_functions.txt merge=union
