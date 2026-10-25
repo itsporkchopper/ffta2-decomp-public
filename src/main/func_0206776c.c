@@ -170,42 +170,48 @@ top:
         func_02009594(&w[0], 0, 0x10);
         w[0].f0 = 0x39;
         w[0].f4 = (u16)func_020b82c8(0x39, 3);
-        r5 = *(u32 *)(self + 0x208) & 0xff;
+        r5 = *(u32 *)(self + 0x208);
+        r5 &= 0xff;
         *(u32 *)(self + 0x208) = 0x80000000;
         break;
     case 6:
         func_02009594(&w[0], 0, 0x10);
         w[0].f0 = 0xc1;
         w[0].f4 = (u16)func_020b82c8(0xc1, 0x1d);
-        r5 = *(u32 *)(self + 0x208) & 0xff;
+        r5 = *(u32 *)(self + 0x208);
+        r5 &= 0xff;
         *(u32 *)(self + 0x208) = 0x80000000;
         break;
     case 7:
         func_02009594(&w[0], 0, 0x10);
         w[0].f0 = 0xd9;
         w[0].f4 = (u16)func_020b82c8(0xd9, 0x1b);
-        r5 = *(u32 *)(self + 0x208) & 0xff;
+        r5 = *(u32 *)(self + 0x208);
+        r5 &= 0xff;
         *(u32 *)(self + 0x208) = 0x80000000;
         break;
     case 8:
         func_02009594(&w[0], 0, 0x10);
         w[0].f0 = 0xf9;
         w[0].f4 = (u16)func_020b82c8(0xf9, 0x20);
-        r5 = *(u32 *)(self + 0x208) & 0xff;
+        r5 = *(u32 *)(self + 0x208);
+        r5 &= 0xff;
         *(u32 *)(self + 0x208) = 0x80000000;
         break;
     case 9:
         func_02009594(&w[0], 0, 0x10);
         w[0].f0 = 0xbc;
         w[0].f4 = (u16)func_020b82c8(0xbc, 0x14);
-        r5 = *(u32 *)(self + 0x208) & 0xff;
+        r5 = *(u32 *)(self + 0x208);
+        r5 &= 0xff;
         *(u32 *)(self + 0x208) = 0x80000000;
         break;
     case 10:
         func_02009594(&w[0], 0, 0x10);
         w[0].f0 = 0x3d;
         w[0].f4 = (u16)func_020b82c8(0x3d, 3);
-        r5 = *(u32 *)(self + 0x208) & 0xff;
+        r5 = *(u32 *)(self + 0x208);
+        r5 &= 0xff;
         *(u32 *)(self + 0x208) = 0x80000000;
         break;
     case 12:
