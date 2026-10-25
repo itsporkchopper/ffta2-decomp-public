@@ -2160,3 +2160,6 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   log are in build/reports/round_915_946/923/evidence.json. Observed log
   wall time exceeds the requested search budget; exact timestamps and
   timing limitation are recorded in the local evidence.
+- Batch 924 (far-big, 0/1): Initial/intermediate/final hashes and scores,
+  distinct new-versus-prior variants, full search log and independent
+  semantic review are in build/reports/round_915_946/924/evidence.json.
