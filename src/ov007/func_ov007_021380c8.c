@@ -18,6 +18,7 @@ void func_ov007_021380c8(u8 *p)
     s32 row;
     E *e;
     G *g;
+    G *post_g;
     switch (p[0x84]) {
     case 0:
     case 4:
@@ -63,7 +64,7 @@ c2:
     i = 0;
     goto c3;
 b3:
-    e = &g->e[i];
+    e = &post_g->e[i];
     d = e->f6 - b[i];
     row = data_ov007_021428e4[p[0x84] * 10];
     if (d < 0 || e->cnt <= row) {
@@ -76,8 +77,8 @@ b3:
     e->b1 = e->f6 - e->f4;
     i++;
 c3:
-    g = *(G **)(p + 0xa8);
-    if (i < g->n) goto b3;
+    post_g = *(G **)(p + 0xa8);
+    if (i < post_g->n) goto b3;
     {
         u8 *t = *(u8 **)(p + 0xb4);
         if (t != 0) {
