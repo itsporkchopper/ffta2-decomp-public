@@ -1922,3 +1922,9 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   before products, verified MUL/MLA operand order, delayed g definition
   and explicit late u8 alpha input reproduce lr/ip reuse with propagation
   off; no forwarded-word narrowing.
+- Batch 822 (far-big, 0/1): Full1800-second search retained baseline33;
+  exactsize and132calloffsets/targets verified.
+- Batch 823 (far-big, 0/1): Four key arguments now match actualROM
+  calleecontracts; preserve per-iteration palette-count reread.
+- Batch 824 (far-big, 0/1): All26calls and12allocation/init arms verified;
+  full1800-second search retained183.
