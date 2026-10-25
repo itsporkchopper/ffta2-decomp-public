@@ -23579,3 +23579,7 @@ src/main/func_02049dac.c:
 src/main/func_02036454.c:
     complete
     .text       start:0x02036454 end:0x02036508
+
+src/main/func_020ea1f8.c:
+    complete
+    .text       start:0x020ea1f8 end:0x020ea514
