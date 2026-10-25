@@ -6,7 +6,7 @@ typedef struct { u8 pad[0x214]; s32 f214, f218; } D;
 extern G data_02128b8c;
 extern D *data_021289dc;
 extern void func_02033e2c(void *o, void *x);
-extern s32 func_020031a0();
+extern u16 func_020031a0(s32 a, s32 b);
 extern void func_02031bf8(void *o, void *a, void *b);
 extern void func_ov000_01ffeb28(void *a, void *b, void *c);
 extern s32 func_ov000_01ffed38(void *a, s32 b);
@@ -76,6 +76,7 @@ void func_02033a34(O *o, void *arg)
     W w;
     Q *q;
     s32 x, y, c;
+    s32 delta;
     if (o->b0 == 0) return;
     q = o->q;
     if (q->b130 == 0) return;
@@ -84,14 +85,14 @@ void func_02033a34(O *o, void *arg)
         s64 fa = (s64)o->f94 * 0xddb;
         fb += 0x800;
         fa += 0x800;
-        x = (s32)(fa >> 12) - (s32)(fb >> 12);
-        if (x < 0) x = -x;
+        delta = (s32)(fa >> 12) - (s32)(fb >> 12);
+        if (delta < 0) x = -delta; else x = delta;
         c = o->f90;
         if (c < 0) x -= c; else x += c;
         if (x < 5) {
             *(s32 *)((u8 *)o + 0xf8) = *(s32 *)((u8 *)o + 0x250);
         } else {
-            y = func_020031a0();
+            y = func_020031a0(c, delta);
             y = -y; y += (s32)0xffffc001;
             *(s32 *)((u8 *)o + 0xf8) = y;
             *(s32 *)((u8 *)o + 0x250) = y;
