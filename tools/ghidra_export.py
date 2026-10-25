@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Cache Ghidra pseudocode for unmatched functions in build/ghidra/c/FUNC.c.
+
+    ghidra_export.py [MODULE...]        default: main and every overlay
+    ghidra_export.py --all [MODULE...]  every function, matched ones too
+
+Builds the ELFs with tools/mkelf.py, imports each into a persistent headless
+Ghidra project (build/ghidra/project; auto-analysis runs once per module and
+is reused afterwards), then decompiles with tools/ghidra/DecompileFunctions.java.
+ITCM functions are covered by the `main` module's ELF.
+
+Needs Ghidra 12.1.x with native binaries for this host and JDK 21:
+GHIDRA_INSTALL_DIR (default ~/Applications/ghidra_12.1.4_PUBLIC); set
+JAVA_HOME_OVERRIDE in its support/launch.properties when JAVA_HOME points at an
+older JDK. Pseudocode is Ghidra's reading of the machine code, not source: use
+it for control flow, calls, constants and field offsets, then write the C in
+this project's style and match it with match.py/search.py as usual.
+"""
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mkelf  # noqa: E402
+from match import ROOT, load_symbols, matched_functions, module_dirs  # noqa: E402
+
+GHIDRA = Path(os.environ.get("GHIDRA_INSTALL_DIR", Path.home() / "Applications/ghidra_12.1.4_PUBLIC"))
+WORK = ROOT / "build" / "ghidra"
+PROJECT = WORK / "project"
+OUT = WORK / "c"
+
+
+def headless(elf: Path, listfile: Path, log: Path) -> int:
+    program = elf.name
+    exists = (PROJECT / "ffta2.rep").exists() and _in_project(program)
+    cmd = [str(GHIDRA / "support/analyzeHeadless"), str(PROJECT), "ffta2"]
+    if exists:
+        cmd += ["-process", program, "-noanalysis"]
+    else:
+        cmd += ["-import", str(elf), "-overwrite"]
+    cmd += ["-scriptPath", str(ROOT / "tools/ghidra"), "-postScript", "DecompileFunctions.java",
+            str(OUT), str(listfile)]
+    with open(log, "w") as f:
+        return subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT).returncode
+
+
+def _in_project(program: str) -> bool:
+    marker = WORK / "imported.txt"
+    return marker.exists() and program in marker.read_text().split()
+
+
+def main(argv: list[str]) -> int:
+    every = "--all" in argv
+    mods = [a for a in argv if a != "--all"] or ["main"] + [m for m, _ in module_dirs() if m.startswith("ov")]
+    if not (GHIDRA / "support/analyzeHeadless").exists():
+        sys.exit(f"no Ghidra at {GHIDRA}; set GHIDRA_INSTALL_DIR")
+    PROJECT.mkdir(parents=True, exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
+    syms = load_symbols()
+    done = set() if every else matched_functions()
+    for mod in mods:
+        covers = ["main", "itcm"] if mod == "main" else [mod]
+        names = sorted(s.name for s in syms.values()
+                       if s.kind == "function" and s.module in covers and s.name not in done)
+        if not names:
+            continue
+        elf = mkelf.OUT / f"{mod}.elf"
+        if not elf.exists():
+            mkelf.build(mkelf.BASE_MODULES + ([] if mod == "main" else [mod]), elf)
+        listfile = WORK / f"{mod}.list"
+        listfile.write_text("\n".join(names) + "\n")
+        log = WORK / f"{mod}.log"
+        t = time.time()
+        rc = headless(elf, listfile, log)
+        tail = [l for l in log.read_text().splitlines() if "decompiled" in l]
+        print(f"{mod}: {len(names)} functions, rc {rc}, {time.time() - t:.0f}s; {tail[-1].strip() if tail else 'see ' + str(log)}")
+        if rc == 0:
+            marker = WORK / "imported.txt"
+            prev = marker.read_text().split() if marker.exists() else []
+            if elf.name not in prev:
+                marker.write_text(" ".join(prev + [elf.name]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
