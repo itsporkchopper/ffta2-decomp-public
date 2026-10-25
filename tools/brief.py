@@ -1,7 +1,8 @@
 """`match.py brief FUNC`: everything known about one function, in one screen.
 
 Prints the function's info and score, the kind of difference left (and the
-guide sections for that kind, with line numbers), its attempts.tsv row,
+guide sections for that kind, with line numbers), the source lines whose
+code differs, its attempts.tsv row,
 board posts and guide mentions naming it, the batches in batch-log.md that
 mention it, the calls `args` flags as likely hidden arguments, the top
 three siblings, whether Ghidra pseudocode is cached and earlier search.py
@@ -84,6 +85,17 @@ def report(func: str):
                 if l.startswith("### ") and l[4:].startswith(want):
                     print(f"  guide: {l[4:]} (docs/matching-guide.md:{i})")
                     break
+        if v != "match":
+            import srclines
+            try:
+                _, diffs, _ = srclines.differing(func, None, mwcc)
+                rows = srclines.line_table(func, src, mwcc, s.mode == "thumb")
+                lns = sorted({srclines.line_at(rows, off) for off, _, _ in diffs} - {None})
+                shown = ", ".join(map(str, lns[:12])) + (", ..." if len(lns) > 12 else "")
+                print(f"  lines: {len(diffs)} differing instruction(s) on source lines {shown}"
+                      f" (match.py lines {func})")
+            except SystemExit:
+                pass
         if v == "size":
             g = ROOT / "build/ghidra/c" / f"{func}.c"
             print("  size differs: structural; read the asm" + (f" and {g.relative_to(ROOT)}" if g.exists() else ""))

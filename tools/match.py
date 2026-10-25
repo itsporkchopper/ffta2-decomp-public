@@ -16,6 +16,7 @@
     match.py diff FUNC [SRC]      kind of difference left: size, pool, registers,
                                   slots, schedule or mixed (see tools/diffkind.py)
     match.py siblings FUNC [N]    matched functions with similar callees and shape
+    match.py lines FUNC [SRC]     the source lines whose instructions differ from the ROM
     match.py next [MODULE] [N]    list unmatched functions, smallest first
 
 A function matches when every byte equals the original, except at relocation
@@ -164,9 +165,9 @@ def read_elf(path: Path):
 
 # --------------------------------------------------------------------------
 
-def compile_src(src: Path, out: Path, mwcc: str, thumb: bool) -> tuple[bool, str]:
+def compile_src(src: Path, out: Path, mwcc: str, thumb: bool, extra: tuple = ()) -> tuple[bool, str]:
     cc = TOOLS / "mwccarm" / mwcc / "mwccarm.exe"
-    flags = " ".join(CC_FLAGS).split() + [x for d in include_dirs() for x in ("-i", str(ROOT / d))]
+    flags = " ".join(CC_FLAGS).split() + [x for d in include_dirs() for x in ("-i", str(ROOT / d))] + list(extra)
     if thumb:
         flags.append("-thumb")
     cmd = [str(TOOLS / "wibo"), str(cc), *flags, "-c", str(src), "-o", str(out)]
@@ -454,6 +455,9 @@ def main(argv):
         s = load_symbols()[argv[1]]
         print(f"{s.name} module={s.module} addr={s.addr:#010x} size={s.size:#x} mode={s.mode} "
               f"src={source_path(s).relative_to(ROOT)}")
+    elif op == "lines":
+        import srclines
+        return srclines.report(argv[1], Path(argv[2]) if len(argv) > 2 else None, mwcc)
     elif op == "brief":
         import brief
         brief.report(argv[1])
