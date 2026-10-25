@@ -67,6 +67,7 @@ s32 func_02050fd8(O *o)
     s32 ty;
     u32 col;
     s32 oy;
+    s32 mode;
     if (o->b1 == 0) return 0;
     if (o->f67c == 2) v = 6;
     switch (o->f1a0) {
@@ -194,8 +195,9 @@ b1:
 c1:
     if (i < o->b68c) goto b1;
     func_0204cc08(*(s16 *)((u8 *)o + 0x674), 1);
-    if (o->f680 == 3 && o->f1a0 != 1 && o->f1a0 != 3 && o->f1a4 != 5) goto go;
-    if (o->f680 == 3 || o->f1a0 == 3) goto out;
+    mode = o->f680;
+    if (mode == 3 && o->f1a0 != 1 && o->f1a0 != 3 && o->f1a4 != 5) goto go;
+    if (mode == 3 || o->f1a0 == 3) goto out;
 go:
     if (o->f1b0 != 0) {
         if (o->f684 == 0) { a = 0xe; b = 6; } else { a = 0xd; b = 4; }
