@@ -16,9 +16,11 @@ typedef struct {
 extern Ctx *data_027e1070;
 extern void func_ov000_01ffad40(void);
 extern void func_02007b7c(u32, u32);
-extern void func_ov000_01ff85b8(s32, u32, u32);
+extern void func_01ff85b8(s32, u32, u32);
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 void func_ov000_01ffada4(void)
 {
     u32 i;
@@ -37,7 +39,7 @@ b1:
     e = data_027e1070->b + i;
     if (e->type == 0x11) goto n1;
     func_02007b7c(e->a, e->b);
-    func_ov000_01ff85b8(3, e->a, e->b);
+    func_01ff85b8(3, e->a, e->b);
 n1:
     i++;
 c1:
@@ -46,7 +48,7 @@ c1:
     goto c2;
 b2:
     func_02007b7c(data_027e1070->a[i].a, data_027e1070->a[i].b);
-    func_ov000_01ff85b8(3, data_027e1070->a[i].a, data_027e1070->a[i].b);
+    func_01ff85b8(3, data_027e1070->a[i].a, data_027e1070->a[i].b);
     i++;
 c2:
     if (i < (*(Ctx *volatile *)&data_027e1070)->na) goto b2;
@@ -56,7 +58,7 @@ b3:
     e = data_027e1070->b + i;
     if (e->type == 0x12) goto n3;
     func_02007b7c(e->a, e->b);
-    func_ov000_01ff85b8(3, e->a, e->b);
+    func_01ff85b8(3, e->a, e->b);
 n3:
     i++;
 c3:
