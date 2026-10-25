@@ -1,4 +1,5 @@
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 #include "types.h"
 typedef struct {
     u16 a;

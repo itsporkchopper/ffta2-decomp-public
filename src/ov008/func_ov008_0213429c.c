@@ -1,3 +1,5 @@
+#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 #include "types.h"
 
 typedef struct { u8 pad[3]; s8 f3; } E;
@@ -27,7 +29,7 @@ extern void *func_02086094(u32 a, u32 b);
 extern void func_020110d0(void *base, u32 n, u32 size, void *cmp, void *buf);
 extern void func_0208610c(void *p);
 extern void func_020b37c4(void *a, s32 b, u32 c, u32 d);
-extern u32 func_020b3968(void *a);
+extern s32 func_020b3968(void *a);
 extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
 extern void func_ov008_021336c0(u32 a);
 extern s32 func_ov008_02134284(void *a, void *b);
@@ -40,11 +42,8 @@ void func_ov008_0213429c(S *s)
     u16 arr[10] = {0};
     u32 lim;
     s32 i;
-    s32 i0;
-    s32 j1;
-    s32 j2;
+    s32 j;
     s32 j3;
-    s32 i4;
     u32 flag;
     Ent *ent;
     R *r;
@@ -52,12 +51,12 @@ void func_ov008_0213429c(S *s)
     E *e;
     void *buf;
     u32 sz;
-    u32 lg;
+    s32 lg;
     u32 x, y, z;
 
     lim = func_020d3a5c();
-    for (i0 = 0; i0 < 0xcc; i0++) {
-        ((u32 *)(G + 4))[i0] = func_020f1494((u16)(i0 + 0x1af));
+    for (i = 0; i < 0xcc; i++) {
+        ((u32 *)(G + 4))[i] = func_020f1494((u16)(i + 0x1af));
     }
     func_02009594(G + 0x334, 0, 0x13e0);
     G[0x1714] = 0;
@@ -79,11 +78,11 @@ b0:
     arr[7] = r->h[16];
     arr[8] = r->h[18];
     arr[9] = r->h[20];
-    j1 = 0;
+    j = 0;
     goto c1;
 b1:
-    if (arr[j1] == 0) goto n1;
-    q = func_020cb648(arr[j1]);
+    if (arr[j] == 0) goto n1;
+    q = func_020cb648(arr[j]);
     if (q == 0) goto n1;
     x = q->a;
     y = q->b;
@@ -107,19 +106,19 @@ hit:
     G[0x1714]++;
     goto after;
 n1:
-    j1++;
+    j++;
 c1:
-    if (j1 < 10) goto b1;
+    if (j < 10) goto b1;
 after:
     if (flag != 0) goto n0;
-    j2 = 0;
+    j = 0;
     goto c2;
 b2:
     ent = &ENT(G[0x1714] - 1);
-    if (arr[j2] == 0) goto n2;
-    q = func_020cb648(arr[j2]);
+    if (arr[j] == 0) goto n2;
+    q = func_020cb648(arr[j]);
     if (q == 0) goto n2;
-    ent->k[j2] = 1;
+    ent->k[j] = 1;
     x = q->a;
     y = q->b;
     z = q->c;
@@ -135,15 +134,15 @@ b2:
         e = ((E **)(G + 4))[(s32)(z - 0x1af)];
         if (e == 0 || e->f3 <= 0) goto t2;
     }
-    ent->k[j2] = 2;
+    ent->k[j] = 2;
 t2:
-    if (func_020f2058(arr[j2]) != 0) {
-        ent->k[j2] = 3;
+    if (func_020f2058(arr[j]) != 0) {
+        ent->k[j] = 3;
     }
 n2:
-    j2++;
+    j++;
 c2:
-    if (j2 < 10) goto b2;
+    if (j < 10) goto b2;
     j3 = 0;
     goto c3;
 b3:
@@ -177,18 +176,18 @@ c0:
     func_0208610c(buf);
     func_020b37c4(s->x88, s->x88->h9e, G[0x1714], 0);
     if (*(u16 *)(G + 0x1718) != 0) {
-        i4 = 0;
+        i = 0;
         goto c4;
 b4:
-        if (*(u16 *)(G + 0x1718) == ENT(i4).id) {
-            G[0x1715] = i4;
+        if (*(u16 *)(G + 0x1718) == ENT(i).id) {
+            G[0x1715] = i;
             goto d4;
         }
-        i4++;
+        i++;
 c4:
-        if (i4 < G[0x1714]) goto b4;
+        if (i < G[0x1714]) goto b4;
 d4:
-        if (i4 == G[0x1714]) {
+        if (i == G[0x1714]) {
             G[0x1715] = 0;
             G[0x1716] = 0;
             *(u16 *)(G + 0x1718) = 0;

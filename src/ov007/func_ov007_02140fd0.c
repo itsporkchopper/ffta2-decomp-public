@@ -29,8 +29,8 @@ extern void func_02009594(void *p, u32 v, u32 n);
 extern BOOL func_020f5120(u32 id);
 extern BOOL func_020f51f8(u32 id);
 extern u32 func_ov007_0213e2a4(u32 id);
-extern u32 func_020e6010(Q *q);
-extern void func_020e5354(void);
+extern u8 *func_020e6010(Q *q);
+extern void func_020e5354(u8 *object);
 
 void func_ov007_02140fd0(u8 *p)
 {
@@ -64,18 +64,21 @@ void func_ov007_02140fd0(u8 *p)
     q.h24 = t.v[r5][r6];
     q.h2c = 0x803;
     func_02009594(&q, 0, 0x24);
+    q.b3 = 1;
     q.h12 = 0x8b;
     q.h12 -= 0x10;
     q.h12 -= 0x28;
     q.wc = 0;
     q.w1c = 1;
-    q.b3 = 1;
     q.h10 = 0x7fff;
     q.w4 = 0;
     q.w8 = 1;
     q.w0 = 1;
     q.h12 /= 2;
     q.w18 = 0;
-    *(u32 *)(p + 0x728) = func_020e6010(&q);
-    func_020e5354();
+    {
+        u8 *object = func_020e6010(&q);
+        *(u8 **)(p + 0x728) = object;
+        func_020e5354(object);
+    }
 }

@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 typedef struct {
     u16 id;
     u8 mode;
@@ -42,7 +43,7 @@ typedef struct {
 extern u32 data_02131b8c;
 extern P *func_020b1888(void *a, u32 b);
 extern u32 func_020b3968(Q *q);
-extern void func_020b38ec(Q *q);
+extern void func_020b38ec(Q *q, s32 index);
 extern void func_020b18dc(void *a, u32 b);
 extern void func_020b3790(Q *q, void *cb);
 extern u32 func_020e524c(u32 a);
@@ -50,16 +51,16 @@ extern void func_020b0c04(void *a, u32 b);
 extern u32 func_ov007_0213a3bc(void);
 
 void func_ov007_0213a578(S *a) {
+    Ent *e;
     u8 *t;
     s32 i;
     Src *s;
-    Ent *e;
     u32 n;
     a->p3ec = func_020b1888((u8 *)a + 0x24, 0x65)->p14;
     if (a->f3f6 == 0) {
         a->f3f6 = func_020b3968(a->p3ec);
         *(u16 *)((u8 *)a->p3ec + 0x98) = 0;
-        func_020b38ec(a->p3ec);
+        func_020b38ec(a->p3ec, 0);
     }
     t = a->p3ec ? a->p3ec->p7c : 0;
     if (t != 0) {

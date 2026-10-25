@@ -1,3 +1,5 @@
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
 #include "types.h"
 
 typedef struct {
@@ -9,8 +11,8 @@ extern u32 data_ov008_02139b00;
 extern u16 data_ov008_02139b04[];
 extern void (*data_ov008_02139b10[])(S *s);
 
-extern void func_02094160(u32 a);
-extern u32 func_020a48b0(void);
+extern void *func_02094160(u32 a);
+extern u32 func_020a48b0(void *object);
 extern void func_02099e50(u32 a, u32 b);
 extern u32 func_020a3ef4(void);
 extern u32 func_0210a5a8(void);
@@ -39,18 +41,17 @@ u32 func_ov008_02133234(S *s)
     u32 fl1;
     u32 cn1;
     u32 pd1;
-    u32 fl2;
-    u32 cn2;
+    u16 cn2;
     u32 pd2;
     u32 r;
+    u32 fl2;
     u32 r2;
 
     h = -1;
     idx = 0;
     fl1 = idx;
     prev = 5;
-    func_02094160(0x1a);
-    func_02099e50(func_020a48b0(), 1);
+    func_02099e50(func_020a48b0(func_02094160(0x1a)), 1);
 w0:
     if (func_020a3ef4() == 0) {
         s->cb(1);

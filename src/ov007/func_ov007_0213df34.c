@@ -22,6 +22,7 @@ extern void func_02009650(void *src, void *dst, u32 n);
 
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
+#pragma opt_loop_invariants off
 u32 func_ov007_0213df34(u32 a, void *out, s32 flag)
 {
     u8 *d;
@@ -71,7 +72,7 @@ u32 func_ov007_0213df34(u32 a, void *out, s32 flag)
         goto c2;
     b2_:
         {
-            u8 t;
+            s8 t;
             pi[r.cnt2 * 2] = i;
             pv[r.cnt2 * 2] = q[i];
             t = r.cnt2 + 1;
@@ -111,9 +112,9 @@ c3:
             u8 *ev;
             u8 *ew;
             u8 *ev1;
+            ew1 = (u8 *)&r.e[1].w;
             ew = (u8 *)&r.e[0].w;
             ev = &r.e[0].v;
-            ew1 = (u8 *)&r.e[1].w;
             ev1 = &r.e[1].v;
             i = r.f8 - 1;
             goto cj1;
@@ -173,4 +174,3 @@ c3:
     if (out != 0) func_02009650(&r, out, 0x20);
     return ret;
 }
-#pragma opt_strength_reduction reset
