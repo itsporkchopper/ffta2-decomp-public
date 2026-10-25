@@ -4,7 +4,7 @@ typedef struct {
     u16 b0 : 1; u16 b1 : 1; u16 b2 : 1; u16 kind : 5;
     u16 b8 : 1; u16 b9 : 1; u16 b10 : 1; u16 b11 : 1; u16 b12 : 1; u16 b13 : 1; u16 b14 : 1; u16 b15 : 1;
     u32 f4; u32 f8; u32 fc; u32 f10;
-    u8 f14; u8 pad15[3]; u32 f18;
+    u8 f14; u8 pad15[3]; union { u32 word; u16 half; } t18;
 } A;
 typedef struct {
     u8 pad0[0x10]; A a;
@@ -21,7 +21,7 @@ typedef struct {
     u8 f178; u8 f179;
 } R;
 typedef struct {
-    u32 a; u32 b; u32 c; u16 h0; u16 h1; u8 b0, b1, b2, b3; s32 k;
+    u32 a; u32 b; u32 c; u16 h0; u16 h1; u8 b0, b1; s8 b2, b3; s32 k;
     u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; u32 f3 : 1; u32 f4 : 1; u32 f5 : 1; u32 f6 : 1; u32 f7 : 1; u32 f8 : 1;
 } L;
 typedef struct { u32 f0; u32 f4; u32 f8; u8 pad[0x20]; } Rs;
@@ -167,7 +167,6 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
     u32 r6;
     s32 r7;
     u32 id;
-    L d1ec;
     A *d = d0;
     Rs *res;
     u8 *g = g0;
@@ -177,13 +176,14 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
     B44 buf2c4;
     Rs res214[4];
     u8 buf208[12];
+    L d1ec;
     L d1d0;
     E *e;
     u32 tl[12];
     L d184;
     L d168;
     L d14c;
-    struct { u8 q134; u8 q135; s8 q136; s8 q137; u8 q138; u8 q139; u8 q13a; u8 q13b; s16 q13c; u16 q13e; u16 q140; u16 pad142; s32 q144; s32 q148; } q;
+    struct { u32 padding; u8 q134; u8 q135; s8 q136; s8 q137; u8 q138; u8 q139; u8 q13a; u8 q13b; s16 q13c; u16 q13e; u16 q140; u16 pad142; s32 q144; s32 q148; } q;
     Rec *scc; u8 *sc8; u8 *sc4; R *sc0;
     s32 sbc; s32 sb8; s32 sb4; s32 sb0; s32 sac; s32 sa8; s32 sa4; s32 sa0;
     u32 s9c; R *s98; s32 s94; s32 s90; u32 s8c; u32 s88; u32 s84; s32 s80; u32 x7c; u32 y78;
@@ -238,9 +238,9 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
             if (func_020b68b0(d->fc) != 0) {
                 func_020f1358(func_020b68b0(d->fc), -1);
             } else if (d->f14 == 6) {
-                func_020f1358((u16)d->f18, -1);
+                func_020f1358(d->t18.half, -1);
             }
-            if (d->f14 == 7) func_020bd2fc(-(s32)d->f18);
+            if (d->f14 == 7) func_020bd2fc(-(s32)d->t18.word);
         }
     }
     r5 = d->x;
@@ -278,7 +278,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
     } else if (d->kind != 0 && d->kind != 0xc) {
         sbc = func_02046b68(0, e->f38, p4, p5, d->kind);
     } else {
-        sbc = func_02045f50(0, e->f38, e->f2e, (u16)d->fc, (d->b11 ? 0x20 : 0) | 1, p4, p5, e->a.x, e->a.y);
+        sbc = func_02045f50(0, e->f38, e->f2e, (u16)d->fc, (d->b11 ? 0x20 : 0) | 1, p4, p5, (s8)e->a.x, (s8)e->a.y);
     }
     sc8 = func_020427d8(sbc << 1);
     if ((d->kind == 4 && func_0207b988(p0, e) != 0) || d->b10) {
@@ -297,7 +297,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
     } else if (d->kind != 0 && d->kind != 0xc) {
         func_02046b68(sc8, e->f38, p4, p5, d->kind);
     } else {
-        func_02045f50(sc8, e->f38, e->f2e, (u16)d->fc, (d->b11 ? 0x20 : 0) | 1, p4, p5, e->a.x, e->a.y);
+        func_02045f50(sc8, e->f38, e->f2e, (u16)d->fc, (d->b11 ? 0x20 : 0) | 1, p4, p5, (s8)e->a.x, (s8)e->a.y);
     }
     if (func_02047068((u16)d->fc) != 0) {
         func_02045a0c(sc8, sbc);
@@ -718,12 +718,12 @@ l7926c:
                 if (!flg(r6, 1)) {
                     O8 *bk = (O8 *)func_020427b8(0x20);
                     func_02009594(bk, 0, 0x20);
-                    *(u16 *)((u8 *)bk + 0x10) = (u16)d->f18;
+                    *(u16 *)((u8 *)bk + 0x10) = d->t18.half;
                     *(u8 *)((u8 *)bk + 0x1c) = 0;
                     *(u32 *)(p0 + 0x18) = func_020415a0(*(u32 *)(p0 + 0x18), bk);
                 }
             }
-            if (!flg(r6, 1)) func_020f1358((u16)d->f18, 1);
+            if (!flg(r6, 1)) func_020f1358(d->t18.half, 1);
             s58 = 1;
             goto n79a14;
         case 17:
