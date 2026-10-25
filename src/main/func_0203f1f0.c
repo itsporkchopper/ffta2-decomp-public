@@ -42,13 +42,13 @@ b:
             *(s32 *)(e + ((T *)(e + 0x100))->f40 * 0x44 + 0x30) = s;
         }
         off = i * 0x44;
-        ((Slot *)(e + off))->b[0x60] = z;
-        ((Slot *)(e + off))->b[0x61] = z;
-        *(u16 *)(((Slot *)(e + off))->b + 0x62) = z;
+        (e + off)[0x60] = z;
+        (e + off)[0x61] = z;
+        *(u16 *)((e + off) + 0x62) = z;
         *(u16 *)(e + 0x66 + off) &= ~8;
-        *(u16 *)(((Slot *)(e + off))->b + 0x64) = z;
-        ((Slot *)(e + off))->b[0x5a] = k;
-        *(u16 *)(((Slot *)(e + off))->b + 0x58) = 0xffff;
+        *(u16 *)((e + off) + 0x64) = z;
+        (e + off)[0x5a] = k;
+        *(u16 *)((e + off) + 0x58) = 0xffff;
         *(s16 *)(e + 0x140) += 1;
     }
     i++;
