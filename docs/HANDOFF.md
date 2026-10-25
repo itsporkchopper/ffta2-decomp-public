@@ -1,18 +1,18 @@
 # Handoff
 
-State as of 2026-10-24 (batches 601-604 integrated; 600-632 Ghidra pass in progress).
+State as of 2026-10-25 (batches 600-610 complete; 611-613 active).
 Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
 
-- Matching decomp: 7150/7626 functions (93.8%), 1,147,924/1,508,502 bytes
+- Matching decomp: 7152/7626 functions (93.8%), 1,148,688/1,508,502 bytes
   (76.1%). `ninja` rebuilds a ROM with the original SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
 - Per module (`python3 tools/progress.py`):
 
   | module | funcs | notes |
   |---|---|---|
-  | main | 5892/6243 | near batches 601-603 and mid batch 604 done |
+  | main | 5894/6243 | near batches 601-603 and mid batch 604 done |
   | itcm | 55/60 | two clipping routines matched in batch 604 |
   | ov000 | 68/81 | leftovers only |
   | ov002 | 1/1 | complete |
@@ -168,15 +168,17 @@ Read the skill and pseudocode before structural rewrites/from-scratch work;
 confirm actual arguments, types and offsets against the ROM and sources.
 
 Twenty-nine new source matches have been independently checked and
-registered. Of these, 27 passed shared checkpoint 4's full ROM gate;
-func_02049dac (612) and func_02036454 (611) await checkpoint 5.
-Checkpoint 4 rebuilt 7150/7626 functions (93.8%),
-1,147,924/1,508,502 bytes (76.1%) with the original SHA-1. All registered
-source hashes and config remained unchanged through verification.
-Checkpoint 3 source/docs and the checkpoint 4 callback registration are
-pushed through 7dfcb24. Batch 600 matched 4/4; 605-609 matched 2/15,
-8/15, 2/15, 3/15 and 5/15. Batch 609's aligned total fell from 129 to 90;
-batch 610 completed 3/12 with aligned 149 to 78. Records are current.
+registered. All 29 passed checkpoint 5's full ROM gate:
+7152/7626 functions (93.8%), 1,148,688/1,508,502 bytes (76.1%) with the
+original SHA-1. All 7152 registered source hashes and config remained
+unchanged through verification. This includes func_02049dac (612) and
+func_02036454 (611). Source/tools/docs through checkpoint 4 were pushed;
+the live manifest records checkpoint 5's integration commits.
+Batch 600 matched 4/4; 605-609 matched 2/15, 8/15, 2/15, 3/15 and 5/15.
+Batch 609's aligned total fell from 129 to 90; batch 610 completed 3/12
+with aligned 149 to 78. Records are current for all 144 completed
+functions across 600-610. Active 611-613 cover 36 functions; 614-632
+have 138 remaining. Batch files and the manifest agree on all 318 names.
 Batch 611 preserves two already-registered batch 701 fixes; count those
 as prior work and its new 02036454 match separately.
 Do not regenerate batch files.
@@ -184,8 +186,12 @@ The live manifest and integration state are
 `build/reports/goal_600_632_state.json`.
 A separate authorized session owns 633-663; its coordination note is
 `build/reports/coordination_633_663.txt`. Preserve its live source/docs
-changes and processes. Shared build/commit ownership has been asked of
-the user; matching continues while that is resolved.
+changes and processes. Shared builds are serialized by live-process
+checks. This session commits verified registered inputs and audited
+completed drafts under the original commit/push authorization. A separate
+800-828 pass uses the isolated 7053 worktree; consult
+`build/reports/coordination_800_828_from_600_632.json` before reconciling
+overlapping functions. Its search guard was verified current.
 
 The user requested a model comparison, with a GPT-6.1-Sol integrator:
 
@@ -385,3 +391,11 @@ manifests and work; preserve their uncommitted changes.
 - Spec: `docs/superpowers/specs/2026-10-12-ffta2-decomp-design.md`.
   Plan: `docs/superpowers/plans/2026-10-12-ffta2-decomp.md` (Task 4 is the
   matching loop above; Tasks 5-6 not started).
+
+## Batches 800–828: Ghidra pass (2026-10-25)
+
+- Scope is frozen at 29 batches and 277 distinct functions; do not regenerate these batch files.
+- GPT-6.1 Sol High workers run in `/Users/jocole/.codex/worktrees/7053/ffta2-decomp`, using real local copies of the main checkout’s current tools. Compiler/extract inputs are shared; mutable sources, reports and searches are isolated.
+- Batch 802 is independently audited, reviewed, reconciled and recorded: 9/9 attempts, score total 25→25, zero matches. Its sole source edit repairs the proven 20-byte array bounds in `func_ov009_02132fc0` without changing offsets or store order. Batches 800–801 are finishing; batch 803 is running. No matches have been registered by this pass.
+- All 277 immutable baseline snapshots were scored successfully (total 13115). State and per-function evidence: `build/reports/goal_800_828_state.json` and `build/reports/goal_800_828_baseline_scores.json`.
+- Parent must reconcile shared-source changes before copying candidates, independently verify each report, ingest lessons, and pass the full ROM SHA-1 gate before declaring the round complete. Other sessions are working on overlapping 600-series functions; preserve their changes. No push is authorized.
