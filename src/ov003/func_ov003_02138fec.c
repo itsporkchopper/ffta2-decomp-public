@@ -1,3 +1,6 @@
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 #include "types.h"
 
 typedef struct Obj {
@@ -42,9 +45,9 @@ typedef struct {
     u8 d[1];
 } Img;
 typedef struct {
-    s16 a;
-    s16 b;
-    s16 c;
+    u16 a;
+    u16 b;
+    u16 c;
     s8 d;
     u8 e;
 } Loc;
@@ -134,8 +137,8 @@ void func_ov003_02138fec(CB *cb)
 {
     u8 buf[0x30];
     Loc loc;
+    s32 i, k;
     s32 h1, h2, h3;
-    s32 v;
     Img *img;
     s32 start, end, idx, j;
     s32 n;
@@ -143,11 +146,11 @@ void func_ov003_02138fec(CB *cb)
     s32 off4;
     s32 *cnt;
     P2 *pts;
+    s32 v;
     u8 *p;
-    s32 r9, sz;
+    s32 r9;
     Obj *o;
     SK *arr;
-    s32 i, k;
     void *res;
 
     func_02013f5c(buf, data_ov003_0213f034, GP(s16, 0x100));
@@ -167,10 +170,10 @@ void func_ov003_02138fec(CB *cb)
     start = p[1];
     end = p[2];
     h3 = func_0201fe38(data_ov003_0213f064);
-    sz = (end - start + 1) * 0x810;
+    v = (end - start + 1) * 0x810;
     GP(void *, 0x8370) = func_0201f134(6, 0x600, 3, 1);
-    GP(void *, 0xe0) = alloc(sz);
-    func_0201ff84(h3, GP(void *, 0xe0), start * 0x810, sz);
+    GP(void *, 0xe0) = alloc(v);
+    func_0201ff84(h3, GP(void *, 0xe0), start * 0x810, v);
     while (func_02020014() == 0) {
         cb->cb(1);
     }
@@ -184,8 +187,9 @@ void func_ov003_02138fec(CB *cb)
     loc.d = img->b4;
     loc.e = 1;
     func_ov003_02138ecc(cb, img->d, loc.b, start, end, buf);
+    v = img->sz8;
     res = func_020a4120(&loc, img->d, data_ov003_0213f07c, 1);
-    func_020a3828(res, img->d + img->sz8, img->w6);
+    func_020a3828(res, img->d + v, img->w6);
     while (func_020a3ef4() == 0) {
         cb->cb(1);
     }
@@ -294,9 +298,11 @@ void func_ov003_02138fec(CB *cb)
         GP(E *, 0x8360)[j].f18 = idx;
         GP(E *, 0x8360)[j].f1f = 1;
         j++;
-    } while (idx++ != end);
+        if (idx == end) break;
+        idx++;
+    } while (1);
     o = func_ov003_02137158();
-    GP(Obj *, 0x87c) = o;
+    GP(Obj *, 0x887c) = o;
     o->f44 = 0x1000;
     o->s2 = 2;
     o->f4c = 0;

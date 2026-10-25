@@ -67,13 +67,13 @@ extern void func_020835f8(s32, void *, void *, u32);
 #define CAT(a, b) a##b
 #define XCAT(a, b) CAT(a, b)
 #define COPY(e, d, bound) \
-            {   u8 j = 0; \
+            {   copy_j = 0; \
                 goto XCAT(cc, __LINE__); \
             XCAT(cb, __LINE__): \
-                d[j] = (e)->p4[j]; \
-                j++; \
+                d[copy_j] = (e)->p4[copy_j]; \
+                copy_j++; \
             XCAT(cc, __LINE__): \
-                if (j < (bound) >> 1) goto XCAT(cb, __LINE__); \
+                if (copy_j < (bound) >> 1) goto XCAT(cb, __LINE__); \
             }
 
 #define BLK_SHOW(e, k) \
@@ -99,6 +99,7 @@ extern void func_020835f8(s32, void *, void *, u32);
 
 void func_020d29d4(S *self)
 {
+    u8 copy_j;
     F *f;
     u8 *g;
     u16 *d;
@@ -322,17 +323,20 @@ void func_020d29d4(S *self)
     }
 fin:
     i = 0;
-    while (i < 0x12) {
-        u32 off = i * 0x14;
-        if (*(u32 *)((u8 *)self + 0x220 + off) != 0) {
-            func_02030454((void *)*(u32 *)((u8 *)self + 0x220 + off));
-            *(u32 *)((u8 *)self + 0x220 + off) = 0;
+    goto cleanup_cond;
+cleanup_body:
+    {
+        E *free = &self->a[i];
+        if (free->p4 != 0) {
+            func_02030454(free->p4);
+            free->p4 = 0;
         }
-        if (*(u32 *)((u8 *)self + 0x224 + off) != 0) {
-            off = i * 0x14;
-            func_02030454((void *)*(u32 *)((u8 *)self + 0x224 + off));
-            *(u32 *)((u8 *)self + 0x224 + off) = 0;
+        if (free->p8 != 0) {
+            func_02030454(free->p8);
+            free->p8 = 0;
         }
-        i++;
     }
+    i++;
+cleanup_cond:
+    if (i < 0x12) goto cleanup_body;
 }

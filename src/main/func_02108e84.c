@@ -97,7 +97,7 @@ extern void *func_020a0c74(void);
 extern void func_020efae0(void *, void *, s32, void *);
 extern s32 func_020f151c(u32);
 extern s32 func_0210a3d0(u32);
-extern void func_020b3be0(void *, s32, s32);
+extern void func_020b3be0(void *, s32, s32, s32);
 extern s32 func_0210aa3c(void);
 extern void func_0210a3b0(s32);
 extern void func_020b48f4();
@@ -286,7 +286,7 @@ c_outer:
         data_02132410.f8->fa0c = &data_02132410.f8->h8[data_02132410.b12];
         data_02132410.f8->fa14[data_0211e82c.f4] = data_02132410.b12;
         data_02132410.f8->fa1c[data_0211e82c.f4] = data_02132410.b11;
-        func_020b3be0(r7->f88, data_02132410.b11, data_02132410.b12);
+        func_020b3be0(r7->f88, data_02132410.b11, data_02132410.b12, 0);
     }
     r4 = 1;
     WAITC(r4, func_0210aa3c() == 0)

@@ -1,6 +1,6 @@
 #include "types.h"
-#pragma opt_common_subs off
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 
 typedef struct { s16 v; u16 f0 : 1; u16 f1 : 1; } Cell;
 typedef struct {
@@ -26,11 +26,21 @@ extern void func_02009650(void *, void *, u32);
     q[3].x += (DX); \
     q[3].u OP (DX)
 
+static inline void initq(Q *q, s16 x, s16 y, s16 z, s16 u, s16 v)
+{
+    q->z = z;
+    q->x = x;
+    q->y = y;
+    q->u = u;
+    q->v = v;
+}
+
 void func_0208d128(s32 unused, S *sp0, s32 unused2)
 {
+    s32 dummy_;
     Q q[4];
-    volatile u32 total;
-    volatile s32 state;
+    u32 total;
+    s32 state;
     u8 col;
     s32 fl;
     S *s;
@@ -69,29 +79,19 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             row = (u8)(row + 1);
         s0_rc:
             if (row < 2) goto s0_rb;
-            if (r1 != total) {
-                state = 1;
-                break;
-            }
+            if (r1 == total) {
             if (s->w) {
-                q[0].x = s->x;
-                q[0].y = s->y;
-                q[0].z = cv;
-                q[0].u = s->f4 + 0x1e;
-                q[0].v = s->f6;
                 h = s->fb << 19;
+                initq(&q[0], s->x, s->y, cv, s->f4 + 0x1e, s->f6);
                 COPYMOD(h >> 16, 0x20, -=);
             } else {
-                q[0].x = s->x;
-                q[0].y = s->y;
-                q[0].z = cv;
-                q[0].u = s->f4;
-                q[0].v = s->f6;
                 h = s->fb << 19;
+                initq(&q[0], s->x, s->y, cv, s->f4, s->f6);
                 COPYMOD(h >> 16, 0x20, +=);
             }
             cnt = total;
             em = 1;
+            }
             state = 1;
             break;
         case 1:
@@ -106,26 +106,15 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             col = (u8)(col + 1);
         s1_cc:
             if (col < s->fb) goto s1_cb;
-            if (r1 != s->fb) {
-                state = 2;
-                break;
-            }
+            if (r1 == s->fb) {
             if (s->w) {
                 t = s->f4 + 0x10;
-                q[0].x = s->x;
-                q[0].y = s->y;
-                q[0].z = cv;
-                q[0].u = t + 0xe;
-                q[0].v = s->f6;
                 h = s->fb << 19;
+                initq(&q[0], s->x, s->y, cv, t + 0xe, s->f6);
                 COPYMOD(h >> 16, 0x10, -=);
             } else {
-                q[0].x = s->x;
-                q[0].y = s->y;
-                q[0].z = cv;
-                q[0].u = s->f4;
-                q[0].v = s->f6;
                 h = s->fb << 19;
+                initq(&q[0], s->x, s->y, cv, s->f4, s->f6);
                 COPYMOD(h >> 16, 0x10, +=);
             }
             em = 1;
@@ -138,6 +127,7 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
         s1_fc:
             if (col < s->fb) goto s1_fb;
             cnt = (u8)(cnt + s->fb);
+            }
             state = 2;
             break;
         case 2:
@@ -154,20 +144,12 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             if (col < s->fb) goto s2_cb;
             if (r1 == s->fb) {
                 if (s->w) {
-                    q[0].x = s->x + 0x10;
-                    q[0].y = s->y;
-                    q[0].z = cv;
-                    q[0].u = s->f4 + 0xe;
-                    q[0].v = s->f6;
                     h = s->fb << 19;
+                    initq(&q[0], s->x + 0x10, s->y, cv, s->f4 + 0xe, s->f6);
                     COPYMOD(h >> 16, 0x10, -=);
                 } else {
-                    q[0].x = s->x + 0x10;
-                    q[0].y = s->y;
-                    q[0].z = cv;
-                    q[0].u = s->f4 + 0x10;
-                    q[0].v = s->f6;
                     h = s->fb << 19;
+                    initq(&q[0], s->x + 0x10, s->y, cv, s->f4 + 0x10, s->f6);
                     COPYMOD(h >> 16, 0x10, +=);
                 }
                 em = 1;
@@ -181,8 +163,8 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
                 if (col < s->fb) goto s2_fb;
                 cnt = (u8)(cnt + s->fb);
             }
-            state = 3;
             col = 0;
+            state = 3;
             break;
         case 3:
             fw = (FW *)((u8 *)s + 0x12);
@@ -196,18 +178,10 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             fl = fp->f0;
             c8 = col << 3;
             if (s->w) {
-                q[0].x = s->x;
-                q[0].y = s->y + c8;
-                q[0].z = cv;
-                q[0].u = s->f4 + 0x1e;
-                q[0].v = s->f6 + c8;
+                initq(&q[0], s->x, s->y + c8, cv, s->f4 + 0x1e, s->f6 + c8);
                 COPYMOD(8, 0x20, -=);
             } else {
-                q[0].x = s->x;
-                q[0].y = s->y + c8;
-                q[0].z = cv;
-                q[0].u = s->f4;
-                q[0].v = s->f6 + c8;
+                initq(&q[0], s->x, s->y + c8, cv, s->f4, s->f6 + c8);
                 COPYMOD(8, 0x20, +=);
             }
             *(u16 *)fp |= 2;
@@ -217,30 +191,22 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
         s3_n:
             col = (u8)(col + 1);
             if (col == s->fb) {
-                state = 4;
                 col = 0;
+                state = 4;
             }
             break;
         case 4:
             fp = FWAT((FW *)((u8 *)s + 0x12), col);
             if (fp->f1 != 0) goto s4_n;
-            fl = fp->f0;
             cv = s->c[col][0].v;
             c8 = col << 3;
+            fl = fp->f0;
             if (s->w) {
                 t = s->f4 + 0x10;
-                q[0].x = s->x;
-                q[0].y = s->y + c8;
-                q[0].z = cv;
-                q[0].u = t + 0xe;
-                q[0].v = s->f6 + c8;
+                initq(&q[0], s->x, s->y + c8, cv, t + 0xe, s->f6 + c8);
                 COPYMOD(8, 0x10, -=);
             } else {
-                q[0].x = s->x;
-                q[0].y = s->y + c8;
-                q[0].z = cv;
-                q[0].u = s->f4;
-                q[0].v = s->f6 + c8;
+                initq(&q[0], s->x, s->y + c8, cv, s->f4, s->f6 + c8);
                 COPYMOD(8, 0x10, +=);
             }
             *(u16 *)fp |= 2;
@@ -249,29 +215,21 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
         s4_n:
             col = (u8)(col + 1);
             if (col == s->fb) {
-                state = 5;
                 col = 0;
+                state = 5;
             }
             break;
         case 5:
             fp = FWAT((FW *)((u8 *)s + 0x16), col);
             if (fp->f1 != 0) goto s5_n;
-            fl = fp->f0;
             cv = s->c[col][1].v;
             c8 = col << 3;
+            fl = fp->f0;
             if (s->w) {
-                q[0].x = s->x + 0x10;
-                q[0].y = s->y + c8;
-                q[0].z = cv;
-                q[0].u = s->f4 + 0xe;
-                q[0].v = s->f6 + c8;
+                initq(&q[0], s->x + 0x10, s->y + c8, cv, s->f4 + 0xe, s->f6 + c8);
                 COPYMOD(8, 0x10, -=);
             } else {
-                q[0].x = s->x + 0x10;
-                q[0].y = s->y + c8;
-                q[0].z = cv;
-                q[0].u = s->f4 + 0x10;
-                q[0].v = s->f6 + c8;
+                initq(&q[0], s->x + 0x10, s->y + c8, cv, s->f4 + 0x10, s->f6 + c8);
                 COPYMOD(8, 0x10, +=);
             }
             *(u16 *)fp |= 2;

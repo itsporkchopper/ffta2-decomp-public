@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_lifetimes off
+#pragma opt_propagation off
 #pragma opt_loop_invariants off
 
 typedef struct { u32 f0 : 1; u32 f1 : 1; s32 f2 : 1; } Fl;
@@ -52,13 +53,13 @@ extern const char data_0211db8c[];
 extern u32 func_020d3bf4(void *rd, Cmd *c);
 extern Ee *func_020d3d74(S *s, u32 id);
 extern Ec *func_020d3dac(S *s, u32 id);
-extern Ec *func_020d3de4(S *s, u32 id);
+extern Ec *func_020d3de4(S *s, u8 id);
 extern Er *func_020d3ed4(S *s, Ee *e);
 extern Er *func_020d3d48(u8 *buf);
 extern void func_02006be8(u8 *, const char *, u32);
 extern void *func_0201f134(s32, s32, s32, s32);
 extern void func_02009594(void *, s32, s32);
-extern void func_0201ebc8(void *p, s32 a, s32 b, s32 c, s32 d);
+extern void func_0201ebc8(void *p, s16 a, s16 b, s16 c, s16 d);
 extern Sp *func_020a38e8(void *, u32);
 
 u32 func_020d3f10(S *s, void *rd)
@@ -306,10 +307,10 @@ u32 func_020d3f10(S *s, void *rd)
             k = c.h[0];
             a = 0x200 - s->h4;
             ec->h2 = k;
+            d = 0x100 - s->h6;
+            f = s->ha - 0x100;
             b = s->h8 - 0x200;
             k = 100 - k;
-            f = s->ha - 0x100;
-            d = 0x100 - s->h6;
             ec->h4 = 0x200 - (a + a * k / 100);
             ec->h8 = b + b * k / 100 + 0x200;
             ec->ha = f + f * k / 100 + 0x100;

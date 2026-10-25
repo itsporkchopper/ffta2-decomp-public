@@ -21,7 +21,7 @@ typedef struct {
     u8 pad[0x78];
     u32 f78;
     u8 pad7c[0x80 - 0x7c];
-    u32 f80_0 : 1;
+    s32 f80_0 : 1;
     s32 f80_1 : 1;
     u32 f80_2 : 1;
     u32 f80_3 : 1;
@@ -288,11 +288,11 @@ u32 func_0210c2d0(O *o, Msg *m)
             r->b1 = r->h6 - r->h4;
             F(o, 0x85, u8) = 4;
         } else if (id == 0x8001) {
-            Row *r = &o->rows[o->h376];
-            u8 v = r->fc[m->f8];
+            u8 *row = (u8 *)o + o->h376 * 0x10;
+            u8 v = F(row, 0x384, u8 *)[m->f8];
             if (data_021325dc == 1) break;
             if (v & 1) return 1;
-            if (r->h2 != 0) {
+            if (F(row, 0x37a, u16) != 0) {
                 F(o, 0x85, u8) = 1;
                 break;
             }

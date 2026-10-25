@@ -2,7 +2,6 @@
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 #pragma opt_common_subs off
-#pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 typedef struct { u16 x, y, w, h; } Q;
 typedef struct { u8 b0, b1, b2, b3, b4, b5, b6, b7; s32 w8, wc, w10, w14, w18, w1c, w20, w24; } E;
@@ -73,7 +72,7 @@ extern void func_02009594(void *p, s32 v, s32 n);
 extern s32 func_0201eac8(void);
 extern s32 func_0201ead8(void);
 extern s32 func_0201eae8(void);
-extern R *func_02055550(Q **o);
+extern R *func_02055550(Q **o, s32 mode);
 extern void func_0204e430(O *o);
 extern s32 func_0205575c(O *o, A *a);
 extern void func_02055088(O *o, A *a, u8 *b, s32 c);
@@ -97,6 +96,8 @@ extern void func_02052f38(O *o, s32 v);
 s32 func_02055ab0(A *a, u8 *b)
 {
     s32 i, j;
+    s32 x;
+    s32 y;
     O *o;
     Q *p20[9];
     Q *p14[3];
@@ -117,8 +118,10 @@ s32 func_02055ab0(A *a, u8 *b)
     o->f828 = (s32)func_0201eae8;
     o->h82c = 1;
     o->h82e = 2;
-    o->f684 = a->f10;
-    r = func_02055550(p20);
+    { s32 mode = a->f10;
+    o->f684 = mode;
+    r = func_02055550(p20, mode); }
+    { s32 alloc_kind = 3;
     o->b907 = a->f48b4 & 1;
     o->f67c = a->f0;
     o->f678 = a->f4;
@@ -126,7 +129,8 @@ s32 func_02055ab0(A *a, u8 *b)
     {
         s32 t = a->b1a;
         o->b68d = t;
-        o->f81c = (s32)func_02086094(3, (t + 2) << 3);
+        o->f81c = (s32)func_02086094(alloc_kind, (t + 2) << 3);
+    }
     }
     i = 0;
     goto cx;
@@ -168,9 +172,10 @@ cx:
     }
     func_020552a8(o, a);
     LB(1, i) {
-        o->e[i].b0 = 1;
-        o->e[i].b3 = QW(p20[i]);
-        o->e[i].b4 = QH(p20[i]);
+        s32 off = i * 0x28;
+        ((E *)((u8 *)o + off + 0x18))->b0 = 1;
+        ((E *)((u8 *)o + off + 0x18))->b3 = QW(p20[i]);
+        ((E *)((u8 *)o + off + 0x18))->b4 = QH(p20[i]);
     } LE(1, i, i++, i < 9)
     LB(2, i) {
         if (i != 4) {
@@ -213,19 +218,25 @@ cx:
     if (o->f67c == 2) {
         LB(5, i) {
             o->g[i].b3 = QW(pc[i]);
-            o->g[i].b4 = QH(pc[i]);
-            o->g[i].b6 = QH(pc[i]);
+            { u32 h = QH(pc[i]);
+            o->g[i].b4 = h;
+            o->g[i].b6 = h; }
         } LE(5, i, i++, i < 2)
         o->g[0].b5 = o->g[0].b3;
         o->g[1].b5 = o->w14 - o->g[0].b3;
     }
     LB(6, i) {
-        for (j = 0; j < 3; j++) {
+        j = 0;
+        goto cj;
+bj: {
             if (j == 0) o->e[j + i * 3].b1 = 0;
-            else o->e[j + i * 3].b1 = o->e[j + i * 3 - 1].b1 + o->e[j + i * 3 - 1].b5;
+            else o->e[j + i * 3].b1 = o->e[j - 1 + i * 3].b1 + o->e[j - 1 + i * 3].b5;
             if (i == 0) o->e[j + i * 3].b2 = 0;
-            else o->e[j + i * 3].b2 = o->e[j + i * 3 - 3].b2 + o->e[j + i * 3 - 3].b6;
+            else o->e[j + i * 3].b2 = o->e[j + (i - 1) * 3].b2 + o->e[j + (i - 1) * 3].b6;
         }
+        j++;
+cj:
+        if (j < 3) goto bj;
     } LE(6, i, i++, i < 3)
     if (o->f67c == 1) {
         LB(7, i) {
@@ -246,41 +257,53 @@ cx:
     }
     LB(9, i) {
         E *e = &o->e[i];
-        s32 x = QX(p20[i]) << 12;
-        s32 y = QY(p20[i]) << 12;
+        Q *q = p20[i];
+        s32 w, h;
+        x = QX(q) << 12;
+        y = QY(q) << 12;
+        w = e->b3;
+        h = e->b4;
         e->w8 = x;
         e->w18 = y;
         e->wc = x;
-        e->w1c = y + (e->b4 << 12);
-        e->w10 = x + (e->b3 << 12);
-        e->w20 = e->w1c;
-        e->w14 = e->w10;
+        e->w1c = y + (h << 12);
+        e->w10 = x + (w << 12);
+        e->w20 = y + (h << 12);
+        e->w14 = x + (w << 12);
         e->w24 = y;
     } LE(9, i, i++, i < 9)
     LB(10, i) {
         E *e = &o->f[i];
-        s32 x = QX(p14[i]) << 12;
-        s32 y = QY(p14[i]) << 12;
+        Q *q = p14[i];
+        s32 w, h;
+        x = QX(q) << 12;
+        y = QY(q) << 12;
+        w = e->b3;
+        h = e->b4;
         e->w8 = x;
         e->w18 = y;
         e->wc = x;
-        e->w1c = y + (e->b4 << 12);
-        e->w10 = x + (e->b3 << 12);
-        e->w20 = e->w1c;
-        e->w14 = e->w10;
+        e->w1c = y + (h << 12);
+        e->w10 = x + (w << 12);
+        e->w20 = y + (h << 12);
+        e->w14 = x + (w << 12);
         e->w24 = y;
     } LE(10, i, i++, i < 3)
     LB(11, i) {
         E *e = &o->g[i];
-        s32 x = QX(pc[i]) << 12;
-        s32 y = QY(pc[i]) << 12;
+        Q *q = pc[i];
+        s32 w, h;
+        x = QX(q) << 12;
+        y = QY(q) << 12;
+        w = e->b3;
+        h = e->b4;
         e->w8 = x;
         e->w18 = y;
         e->wc = x;
-        e->w1c = y + (e->b4 << 12);
-        e->w10 = x + (e->b3 << 12);
-        e->w20 = e->w1c;
-        e->w14 = e->w10;
+        e->w1c = y + (h << 12);
+        e->w10 = x + (w << 12);
+        e->w20 = y + (h << 12);
+        e->w14 = x + (w << 12);
         e->w24 = y;
     } LE(11, i, i++, i < 2)
     if (a->f10 == 0 && a->f8 == 2) {
@@ -343,8 +366,8 @@ cx:
         w.g = 1;
         w.f150 = 0x1f;
         w.f152 = 0x7fff;
-        w.g = 1;
         w.e = a->f34;
+        w.g = 1;
         w.a = o->x10 + 0xf;
         w.b = o->x12 + 1;
         o->h674 = func_0204c7f0(&w);

@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #pragma opt_lifetimes off
 #include "types.h"
 
@@ -64,8 +65,8 @@ extern void *func_020a370c(void *);
 extern u32 func_020a37dc(void *, s32);
 extern void func_020835a4(s32, void *, u32, u32);
 extern s32 func_020836e8(u32, void *);
-extern void *func_020859f0(void);
-extern void func_02085a18(void *, s32, s32, void *, void *, void *);
+extern s32 func_020859f0(s32, s32, s32);
+extern void func_02085a18(s32, s32, s32, u8 *, u8 *, u8 *);
 extern void func_020a169c(void *, u32, u32, s32);
 extern void func_020e71b0(S *);
 extern s32 func_0208f048(void);
@@ -81,6 +82,12 @@ static inline u32 pk(s32 v)
     return (u16)(((v << 8) >> 16));
 }
 
+#define REG(a) (*(vu32 *)(a))
+static inline void TC(s32 s, s32 t) { REG(0x4000488) = (u32)(u16)(s16)(s >> 8) | ((u32)(u16)(s16)(t >> 8) << 16); }
+static inline void Vtx(s16 x, s16 y, s16 z) { REG(0x400048c) = (u32)(u16)x | ((u32)(u16)y << 16); REG(0x400048c) = (u32)(u16)z; }
+static inline void Trans(s32 x, s32 y, s32 z) { REG(0x4000470) = x; REG(0x4000470) = y; REG(0x4000470) = z; }
+static inline void Scale(s32 x, s32 y, s32 z) { REG(0x400046c) = x; REG(0x400046c) = y; REG(0x400046c) = z; }
+
 void func_020e72e0(A *a)
 {
     u32 hs[3];
@@ -89,12 +96,16 @@ void func_020e72e0(A *a)
     struct { C3 c; s16 y3c; s16 x3e; s16 bf[4]; } L;
     s32 i;
     s32 ok;
+    s32 red, green, blue;
     u32 h;
     u32 x;
     void *p;
+    u32 b10;
+    u32 q14;
+    u32 q10;
     u32 pal;
-    u16 *buf;
     u32 n;
+    u16 *buf;
     void *pp;
 
     void *g = data_021316e0;
@@ -191,10 +202,13 @@ c3:
         i = 0;
         goto c4;
     b4:
-        L.c.r = buf[i] & 0x1f;
-        L.c.g = (buf[i] & 0x3e0) >> 5;
-        L.c.b = (buf[i] & 0x7c00) >> 10;
-        func_02085a18(func_020859f0(), -11979, 0x1bbb, &L.c.r, &L.c.g, &L.c.b);
+        red = ((volatile u16 *)buf)[i] & 0x1f;
+        L.c.r = red;
+        green = ((((volatile u16 *)buf)[i] & 0x3e0) >> 5) & 0xff;
+        L.c.g = green;
+        blue = ((((volatile u16 *)buf)[i] & 0x7c00) >> 10) & 0xff;
+        L.c.b = blue;
+        func_02085a18(func_020859f0(red, green, blue), -0x2d2b, 0x1bbb, &L.c.r, &L.c.g, &L.c.b);
         buf[i] = L.c.r | (L.c.g << 5) | (L.c.b << 10);
         i++;
     c4:
@@ -206,15 +220,13 @@ bl:
     {
         Q *q;
         s32 z;
-        u32 q10, q14;
-        L.y3c = 0;
         L.x3e = 0;
+        L.y3c = 0;
         {
             u32 b6;
+            u32 b11;
             u32 w38;
             T *t;
-            u32 b11;
-            u32 b10;
             u32 v;
             if (a->f8->b8_0 == 0) t = func_020a370c(data_0211e298);
             else t = func_020a370c(data_0211e2a8);
@@ -227,7 +239,7 @@ bl:
             if (a->f8->b8_0 == 0) {
                 if (func_0208f048() != 0) func_0208fac0(&L.x3e, &L.y3c);
             }
-            *(vu32 *)0x40004a8 = (b6 << 26) | (w38 >> 3) | 0x40000000 | (b10 << 20) | (b11 << 23) | 0x20000000;
+            *(vu32 *)0x40004a8 = (w38 >> 3) | (b6 << 26) | 0x40000000 | (b10 << 20) | (b11 << 23) | 0x20000000;
             *(vu32 *)0x40004a4 = 0x1f1f00c0;
             *(vu32 *)0x4000480 = 0x7fff;
             *(vu32 *)0x4000500 = 1;
@@ -236,10 +248,10 @@ bl:
             else q = func_020a38e8(t, a->f8->f10 - 3);
         }
         {
-            u32 v0;
+            u32 u0;
             u32 w;
             u32 hh;
-            u32 u0;
+            u32 v0;
             w = q ? q->h4 : 0;
             hh = q ? q->h6 : 0;
             u0 = (q ? q->h0 : 0) << 12;
@@ -255,25 +267,17 @@ bl:
                 L.bf[1] = f;
                 L.bf[0] = (f & 0xffff0000) >> 16;
             }
-            *(vu32 *)0x4000444 = 0;
-            *(vu32 *)0x4000470 = L.bf[0] - L.x3e + (a->f8->fb0 >> 12);
-            *(vu32 *)0x4000470 = L.bf[1] - L.y3c - (a->f8->fb4 >> 12);
-            *(vu32 *)0x4000470 = z;
-            *(vu32 *)0x400046c = a->f8->fac;
-            *(vu32 *)0x400046c = a->f8->fac;
-            *(vu32 *)0x400046c = 0x1000;
-            *(vu32 *)0x4000488 = pk(u0) | (pk(v0) << 16);
-            *(vu32 *)0x400048c = (u16)(-q14) | ((u16)(-q10) << 16);
-            *(vu32 *)0x400048c = 0;
-            *(vu32 *)0x4000488 = pk(u0) | (pk(v0 + (hh << 12)) << 16);
-            *(vu32 *)0x400048c = (u16)(-q14) | ((u16)q10 << 16);
-            *(vu32 *)0x400048c = 0;
-            *(vu32 *)0x4000488 = pk(u0 + (w << 12)) | (pk(v0 + (hh << 12)) << 16);
-            *(vu32 *)0x400048c = (u16)q14 | ((u16)q10 << 16);
-            *(vu32 *)0x400048c = 0;
-            *(vu32 *)0x4000488 = pk(u0 + (w << 12)) | (pk(v0) << 16);
-            *(vu32 *)0x400048c = (u16)q14 | ((u16)(-q10) << 16);
-            *(vu32 *)0x400048c = 0;
+            REG(0x4000444) = 0;
+            Trans(L.bf[0] - L.x3e + (a->f8->fb0 >> 12), L.bf[1] - L.y3c - (a->f8->fb4 >> 12), z);
+            Scale(a->f8->fac, a->f8->fac, 0x1000);
+            TC(u0, v0);
+            Vtx(-q14, -q10, 0);
+            TC(u0, v0 + (hh << 12));
+            Vtx(-q14, q10, 0);
+            TC(u0 + (w << 12), v0 + (hh << 12));
+            Vtx(q14, q10, 0);
+            TC(u0 + (w << 12), v0);
+            Vtx(q14, -q10, 0);
             *(vu32 *)0x4000448 = 1;
             *(vu32 *)0x4000504 = 0;
         }

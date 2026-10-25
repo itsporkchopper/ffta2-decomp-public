@@ -118,6 +118,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, s32 p6, s32 p7, s32 p8
         s70.a = 0x235b;
     } else if (p10 != 0) {
         s70.a = p10 + 0x234d;
+        s70.a = p10 + 0x234d;
     } else {
         s70.a = wp->f0 + 0xbb8;
     }

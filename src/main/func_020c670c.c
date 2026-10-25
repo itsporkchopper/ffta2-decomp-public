@@ -104,8 +104,8 @@ c0:
 bk:
     if (func_020bca88()[k] == 0) goto nk;
     if (fl(func_020bca88()[k], 8, 0x20)) goto nk;
-    r4 = 0;
     o = func_020bca88()[k];
+    r4 = 0;
     r9 = func_02062228(*(volatile u32 *)&e, o);
     if (c != 0) r9 ^= 1;
     if (d != 0) {

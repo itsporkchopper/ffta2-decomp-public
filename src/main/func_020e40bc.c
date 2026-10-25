@@ -1,5 +1,7 @@
 #include "types.h"
+#pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+#pragma opt_common_subs off
 extern s32 func_020a370c(u32);
 extern s32 func_020a3b14(u32);
 extern s32 func_020a3f2c(u32);
@@ -35,7 +37,7 @@ extern u16 *func_0206d78c(u32);
 extern void func_0206d758(u32, void *);
 extern void func_020a3a70(void);
 extern s32 func_020cbab8(void);
-extern void func_020cb968();
+extern void func_020cb968(u32, u32);
 extern s32 func_020e19a0(u32, void *, s32);
 extern u32 func_020e502c(u32, void *);
 extern void func_020b278c(void *, s32, s32, u32, u32);
@@ -66,10 +68,10 @@ s32 func_020e40bc(O *op, u32 *mp) {
         s32 i;
         s32 b;
         s32 a = 0;
-        Ent *r6;
         void *pool;
         u8 xbuf[0x40];
         u8 buf98[0x40];
+        Ent *r6;
         u8 buf58[0x40];
         u8 buf18[0x40];
         u32 bufd8[20];
@@ -113,8 +115,8 @@ s32 func_020e40bc(O *op, u32 *mp) {
         goto cond2;
     body2:
         {
-            u32 n = o->b85;
             E *base = o->e;
+            u32 n = o->b85;
             E *q = base + n;
             func_02009594(q, 0, 0x10);
             base[n].type = r6->type;
@@ -166,6 +168,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
                     func_020cad6c(r6->f4, -1);
                     st = 2;
                 }
+                q->state = st;
                 q->state = st;
                 q->f8 = 0;
                 o->b85++;
@@ -303,8 +306,8 @@ s32 func_020e40bc(O *op, u32 *mp) {
             case 10: {
                 u32 v = q->f4;
                 u32 s = r6->b1;
-                u32 hi = (u16)(v >> 16);
                 u32 lo = (u16)v;
+                u32 hi = (u16)(v >> 16);
                 if (s == 0xff) s = 5;
                 switch (lo) {
                 case 0:
@@ -360,7 +363,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
                     q->state = 1;
                 } else {
                     if (r6->b1 == 0xff) func_020cb968((u16)r6->f4, 7);
-                    else func_020cb968((u16)r6->f4);
+                    else func_020cb968((u16)r6->f4, r6->b1);
                     q->state = 2;
                 }
                 q->f8 = 0;
@@ -368,8 +371,8 @@ s32 func_020e40bc(O *op, u32 *mp) {
                 break;
             case 15: {
                 s32 cnt = func_020e19a0(r6->f4, bufd8, 20);
-                s32 j = 0;
                 E *b2 = o->e;
+                s32 j = 0;
                 goto c15;
             b15:
                 {
@@ -386,8 +389,8 @@ s32 func_020e40bc(O *op, u32 *mp) {
                         q->f8 = func_020b4db4(pool, bufd8[j], 3);
                         q->state = 2;
                     }
-                    j++;
                     o->b85++;
+                    j++;
                 }
             c15:
                 if (j < cnt) goto b15;

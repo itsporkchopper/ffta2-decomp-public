@@ -249,9 +249,9 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     if (func_02065ee0(w->f38) != 0) func_020250a8(&fl70, 2);
     else func_020250a8(&fl70, w->b34);
     if (r4->p16_6) fl70 |= 8;
-    sp60 = sp5c = 0;
+    sp5c = sp60 = 0;
     if (w->f38 != 0) {
-        sp60 = sp5c = (u8)func_020b4e18(w->f38, 2);
+        sp5c = sp60 = (u8)func_020b4e18(w->f38, 2);
     }
     cnt = 0;
     n = func_0207b998(w);
@@ -266,14 +266,14 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     c1:
     if (n != 0) goto b1;
     lt.tcnt = cnt;
-    if (cnt != 0) func_0207db8c(&lq, buf124[0], 0, 0);
+    if (cnt != 0) func_0207db8c(&lq, 0, buf124[0], 0);
     lq.f28.b1 = 0;
     if (r4->h4 == 0xffff || r4->h4 == 0xfffd) lq.f28.b1 = 1;
     if (a->f0 != 0) {
         r10 = 0;
         goto c2;
         b2:
-        func_0207db8c(&lq, buf124[r10], 0, 0);
+        func_0207db8c(&lq, 0, buf124[r10], 0);
         r10++;
         c2:
         if ((s32)r10 < (s32)cnt && (s32)r10 < 5) goto b2;
@@ -286,7 +286,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     sp20 = 0;
     lq.f28.b7 = 1;
     if (cnt != 0) {
-        func_0207db8c(&lq, buf124[0], sp1c, sp1c);
+        func_0207db8c(&lq, sp1c, buf124[0], sp1c);
         r11 = func_0207b998(w);
         if (r11 != 0 && r11->f14 != 0) {
             WAITLOOP(r11->f10, wl1, wl2);

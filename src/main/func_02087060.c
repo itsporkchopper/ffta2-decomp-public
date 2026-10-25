@@ -109,7 +109,7 @@ extern u16 *func_020d62c4(void *a);
     if (cr > 0x1f) cr = 0x1f; \
     if (cg > 0x1f) cg = 0x1f; \
     if (cb > 0x1f) cb = 0x1f; \
-    (t)->out[jj] = cr | (cg << 5) | (cb << 10); \
+    (t)->pal[jj] = cr | (cg << 5) | (cb << 10); \
 }
 
 s32 func_02087060(A *a0)

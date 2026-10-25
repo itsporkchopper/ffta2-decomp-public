@@ -75,8 +75,8 @@ extern s32 func_02063d78(s32, s32, s32, s32, s32, s32, u32, void *);
 extern void func_02009594(void *, u32, u32);
 extern void func_02063674(s32, u32);
 extern void func_02063ce0(s32, s32, void *, void *, void *, void *);
-extern void func_0205ea6c(s32, s32);
-extern s32 func_02048bb4(void);
+extern u32 func_0205ea6c(s32, s32);
+extern s32 func_02048bb4(u32);
 extern void func_020670a8(s32);
 extern void func_0206706c(s32);
 extern s32 func_0207a444(void *, void *, void *, s32, s32, s32, u32, s32, s32, s32, s32, s32, s32, s32);
@@ -144,8 +144,7 @@ body:
         func_02063ce0(n->f10, n->f14, L.q7a, L.q78, L.p76, L.p74);
         L.r.b0 = L.p74[0];
         L.r.b1 = L.p74[1];
-        func_0205ea6c(n->f10, 0);
-        if (func_02048bb4() != 0) L.r.raw |= 0x1000;
+        if (func_02048bb4(func_0205ea6c(n->f10, 0)) != 0) L.r.raw |= 0x1000;
         if (e == 0) {
             if (n->f14 != 0) func_020670a8(n->f14);
             func_0206706c(n->f10);

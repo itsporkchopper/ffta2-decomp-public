@@ -1,7 +1,6 @@
 #pragma opt_loop_invariants off
 #include "types.h"
 #pragma opt_lifetimes off
-#pragma opt_propagation off
 #pragma opt_dead_code off
 
 typedef struct M { s32 m[12]; } M;
@@ -110,12 +109,16 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, volatile s16 lv
     s32 dd;
     s32 dv[5];
     s32 pA;
-    s32 pv[5];
+    s32 pv0;
+    s32 pv1;
+    s32 pv2;
+    s32 pv3;
+    s32 pv4;
     s32 amt;
-    s32 B;
+    u8 B;
     s32 pang;
-    s32 pB;
-    s32 pC;
+    u8 pB;
+    u8 pC;
     u16 *pp;
     s32 x, y, z, v3, v4, fx4, fx8;
     s32 cR, cG, cB, c2R, c2G, c2B;
@@ -152,7 +155,8 @@ body:
     if (k0->f0.f23) {
         mx = 0;
         r4 = k0;
-        while (r4 != 0) {
+    max_head:
+        if (r4 != 0) {
             r5 = r4;
             for (;;) {
                 if (r5 == 0) {
@@ -168,6 +172,7 @@ body:
                 r5 = func_020e8ce8(self->f4, r5->h38);
             }
             r4 = func_020e8ce8(self->f4, r4->h34);
+            goto max_head;
         }
         if (0.0f == mx) {
             tt = 0;
@@ -223,22 +228,22 @@ f2:
         if (w > 0x1000) w = 0x1000;
         if (w < 0) w = 0;
         pang = FX(r5->f1c);
-        pv[0] = r5->h0c;
-        pv[1] = r5->h0e;
-        pv[2] = r5->h10;
-        pv[3] = r5->h12;
-        pv[4] = r5->h14;
+        pv0 = r5->h0c;
+        pv1 = r5->h0e;
+        pv2 = r5->h10;
+        pv3 = r5->h12;
+        pv4 = r5->h14;
         pf4 = FX(r5->f4);
         pf8 = FX(r5->f8);
-        pc = r5->h24;
         pA = ((s32)r5->f0.a * lv) / 31;
         pB = r5->f0.b;
+        pc = r5->h24;
         pC = pB ? r5->f0.c : 0;
-        dx = (pv[0] << 12) - x;
-        dy = (pv[1] << 12) - y;
-        dv[0] = (pv[2] << 12) - z;
-        dv[1] = (pv[3] << 12) - v3;
-        dv[2] = (pv[4] << 12) - v4;
+        dx = (pv0 << 12) - x;
+        dy = (pv1 << 12) - y;
+        dv[0] = (pv2 << 12) - z;
+        dv[1] = (pv3 << 12) - v3;
+        dv[2] = (pv4 << 12) - v4;
         dv[3] = pf4 - fx4;
         dv[4] = pf8 - fx8;
         dr = (pc & 0x1f) * 4096 - cR;
@@ -296,7 +301,7 @@ f2:
     func_02001a44(&m, mat, &m);
     c.p0 = func_020e8cb4(self->f0, r6->f20 + node->h22);
     c.k = r6;
-    c.col = (c2R >> 12) | ((c2G >> 12) << 5) | ((c2B >> 12) << 10);
+    c.col = (cR >> 12) | ((cG >> 12) << 5) | ((cB >> 12) << 10);
     c.n = node;
     c.f10 = a20c;
     c.t = t;

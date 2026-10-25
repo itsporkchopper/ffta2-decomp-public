@@ -1,8 +1,7 @@
 #include "types.h"
-#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
-#pragma opt_strength_reduction off
 
 extern u32 func_020b5424(u32 a, u32 b);
 extern u32 func_020b4e18(u32 a, u32 b);
@@ -19,7 +18,7 @@ extern s32 func_02047068(u32 a);
 extern u32 func_02070478(void *q, s32 n, s32 x, const void *tab, ...);
 extern void func_02067154(u32 a);
 extern void func_020670a8(u32 a);
-extern s32 func_0206f204(u32 a);
+extern s32 func_0206f204(u32 a, s32 probability);
 extern void func_0206706c(u32 a);
 extern void func_0205d62c(void *a, u32 b);
 extern void func_0208a6a4(void *p, s32 i, s32 v);
@@ -165,9 +164,9 @@ s32 func_02070acc(u8 *a, B *b)
     r11 = a + 8;
     goto lcond;
 lbody:
+    v64 = 0;
     v68 = v6c;
     r6 = b->o2;
-    v64 = 0;
     *(u8 *)(b->g + 0xc000 + 0x4b3) = i;
     v70 = 0;
     v5c = 0;
@@ -330,7 +329,7 @@ l14ac:
     if (r5 != 0) { ok = 1; goto lok; }
     t = *p24;
     if (t >= 0x64) { ok = 1; goto lok; }
-    if (t != 0) { if (func_0206f204(r6) != 0) goto lone; }
+    if (t != 0) { if (func_0206f204(r6, t) != 0) goto lone; }
     ok = 0;
     goto lok;
 lone:

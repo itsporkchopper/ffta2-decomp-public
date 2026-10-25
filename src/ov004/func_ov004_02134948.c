@@ -1,3 +1,6 @@
+#pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
+#pragma opt_lifetimes off
 #include "types.h"
 
 typedef struct { u32 a; u8 *p; u8 *q; } G;
@@ -13,8 +16,8 @@ extern u32 func_0201eb88(u32 a);
 extern s32 func_020e8b6c(void);
 extern u32 func_020d0c50(u32 a);
 extern s32 func_020e88e8(s32 a);
-extern void func_020e89b4(void);
-extern s32 func_020e8a70(void);
+extern s32 func_020e89b4(s32);
+extern s32 func_020e8a70(s32);
 extern void func_ov004_02137fec(void);
 extern s32 func_ov004_02137cec(s32 a);
 extern s32 func_ov004_02137ca4(s32 a);
@@ -83,7 +86,7 @@ d01:
             break;
         case 2:
             r4 = func_ov004_02134750();
-            *(s8 *)(Q + r4 * 0x118 + a3 + 0x128) = a1;
+            ((u8 (*)[0x118])(Q + 0x128))[r4][a3] = a1;
             break;
         case 3:
             *(s32 *)(Q + 0x974) = a1;
@@ -94,7 +97,7 @@ d01:
             r6 = func_ov004_02134750();
             SLOT(r6) = 4;
             r8 = func_0201eb88(0) % 100;
-            if (r8 < *(s32 *)(Q + 0x974)) {
+            if ((u32)r8 < *(u32 *)(Q + 0x974)) {
                 if (func_ov004_02134554(r6, r5)) SLOT(r6) = r5;
             }
             if (SLOT(r6) == 4) {
@@ -111,25 +114,34 @@ d01:
             func_ov004_02137fec();
             if (func_ov004_02137cec(SEL) == 0) {
                 r10 = 0;
-                while (r10 < func_020e8b6c()) {
-                    if (SEL == TBL(r10)) {
-                        r4 = r10;
-                        break;
-                    }
-                    r10++;
+                goto scan1_cond;
+scan1_body:
+                if (SEL == TBL(r10)) {
+                    r4 = r10;
+                    goto scan1_done;
                 }
+                r10++;
+scan1_cond:
+                if (r10 < func_020e8b6c()) goto scan1_body;
+scan1_done:
                 r10 = 0;
-                while (r10 < func_020e8b6c()) {
-                    if (SEL != TBL(r10)) break;
-                    r10++;
-                }
+                goto scan2_cond;
+scan2_body:
+                if (SEL != TBL(r10)) goto scan2_done;
+                r10++;
+scan2_cond:
+                if (r10 < func_020e8b6c()) goto scan2_body;
+scan2_done:;
                 r4 = ENT(r4) - ENT(r10);
                 if (r4 < 6) {
                     r5 = 0;
-                    while (r5 < 6) {
-                        if (PAT(r5) == TBL(r10)) break;
-                        r5++;
-                    }
+                    goto pat1_cond;
+pat1_body:
+                    if (PAT(r5) == TBL(r10)) goto pat1_done;
+                    r5++;
+pat1_cond:
+                    if (r5 < 6) goto pat1_body;
+pat1_done:;
                     r6 = 4;
                     if (r4 == 5) {
                         if (func_ov004_0213459c(r5, 3)) r6 = 0;
@@ -183,7 +195,9 @@ d01:
         case 6:
             r4 = func_ov004_02134750();
             {
-                u8 *p = *(u8 **)(Q + r4 * 0x118 + a3 * 4 + 0x114);
+                u8 *p;
+                r3 = (s32)(Q + r4 * 0x118);
+                p = *(u8 **)(r3 + a3 * 4 + 0x114);
                 *p = *p + (s8)a1;
             }
             break;
@@ -191,26 +205,37 @@ d01:
             func_ov004_02137fec();
             r0 = func_ov004_02137ca4(SEL);
             if (r0 != 0) {
-                r5 = *(s32 *)(Q + 0xcc) - *(s8 *)(Q + 0x96d);
-                r4 = ENT(0) - ENT(r0);
+                r2 = *(s8 *)(Q + 0x96d);
+                r4 = ENT(r0);
+                r0 = *(s32 *)(Q + 0xcc);
+                r6 = ENT(0);
+                r4 = r6 - r4;
+                r5 = r0 - r2;
                 if (r4 < r5 * 3) {
                     r7 = 0;
-                    while (r7 < 6) {
-                        if (TBL(0) == PAT(r7)) break;
-                        r7++;
-                    }
+                    goto pat2_cond;
+pat2_body:
+                    if (TBL(0) == PAT(r7)) goto pat2_done;
+                    r7++;
+pat2_cond:
+                    if (r7 < 6) goto pat2_body;
+pat2_done:;
                     r11 = func_ov004_02134750();
                     r6 = r4;
                     r7 = func_ov004_0213459c(r11, 3);
                     r8 = func_ov004_0213459c(r11, 2);
                     r9 = func_ov004_0213459c(r11, 1);
                     r0 = func_ov004_0213459c(r11, 0);
-                    for (r10 = 0; r10 < r5; r10++) {
-                        if (r7 != 0) { r7--; r6 -= 5; }
-                        else if (r8 != 0) { r8--; r6 -= 3; }
-                        else if (r9 != 0) { r9--; r6 -= 2; }
-                        else if (r0 != 0) { r0--; r6 -= 1; }
-                    }
+                    r10 = 0;
+                    goto consume_cond;
+consume_body:
+                    if (r7 != 0) { r7--; r6 -= 5; }
+                    else if (r8 != 0) { r8--; r6 -= 3; }
+                    else if (r9 != 0) { r9--; r6 -= 2; }
+                    else if (r0 != 0) { r0--; r6 -= 1; }
+                    r10++;
+consume_cond:
+                    if (r10 < r5) goto consume_body;
                     if (r6 <= 0) {
                         r5 = 4;
                         if (r4 >= 3) {
@@ -263,9 +288,13 @@ d01:
             break;
         case 5:
             r2 = 0;
-            for (r4 = 0; r4 < 5; r4++) {
-                if (*(s8 *)(Q + r4 + 0xd8c) != 0) r2++;
-            }
+            r4 = 0;
+            goto count_cond;
+count_body:
+            if (*(s8 *)(Q + r4 + 0xd8c) != 0) r2++;
+            r4++;
+count_cond:
+            if (r4 < 5) goto count_body;
             *(s32 *)(self + 0x208) = r2 + 1;
             break;
         case 6:
@@ -301,9 +330,13 @@ d01:
             break;
         case 12:
             r5 = 0;
-            for (r4 = 0xa9; r4 <= 0xbd; r4++) {
-                if (SEL == func_020d0c50((u16)r4)) r5++;
-            }
+            r4 = 0xa9;
+            goto range_cond;
+range_body:
+            if (SEL == func_020d0c50((u16)r4)) r5++;
+            r4++;
+range_cond:
+            if (r4 <= 0xbd) goto range_body;
             *(s32 *)(self + 0x208) = r5;
             break;
         case 13:
@@ -316,29 +349,47 @@ d01:
             else *(s32 *)(self + 0x208) = 0;
             break;
         case 15:
-            for (r4 = 0; r4 < 5; r4++) {
-                if (*(s8 *)(Q + r4 + 0xd91) == 0) break;
-            }
+            r4 = 0;
+            goto last_cond;
+last_body:
+            if (*(s8 *)(Q + r4 + 0xd91) == 0) goto last_done;
+            r4++;
+last_cond:
+            if (r4 < 5) goto last_body;
+last_done:;
             r4--;
             if (r4 < 0) r4 = 0;
             if (data_021318a6 == *(s8 *)(Q + r4 + 0xd91)) *(s32 *)(self + 0x208) = 1;
             else *(s32 *)(self + 0x208) = 0;
             break;
-        case 16:
+        case 16: {
+            s32 ch;
             r3 = 0;
-            for (r4 = 0; r4 < 5; r4++) {
-                r0 = *(s8 *)(Q + r4 + 0xd91);
-                if (r0 == 0) break;
-                if (b1 == r0) { r3 = 1; break; }
-            }
+            r4 = 0;
+            r2 = (s32)(Q + 0xd91);
+            goto find_cond;
+find_body:
+            ch = ((s8 *)r2)[r4];
+            if (ch == 0) goto find_done;
+            if (b1 == ch) { r3 = 1; goto find_done; }
+            r4++;
+find_cond:
+            if (r4 < 5) goto find_body;
+find_done:;
             *(s32 *)(self + 0x208) = r3;
             break;
+        }
         case 17:
             r5 = 1;
-            for (r4 = 0; r4 < 5; r4++) {
-                if (*(s8 *)(Q + r4 + 0xd91) == 0) { r5 = 0; break; }
-                if (b1 == *(s8 *)(Q + r4 + 0xd8c)) break;
-            }
+            r4 = 0;
+            goto all_cond;
+all_body:
+            if (*(s8 *)(Q + r4 + 0xd91) == 0) { r5 = 0; goto all_done; }
+            if (b1 == *(s8 *)(Q + r4 + 0xd8c)) goto all_done;
+            r4++;
+all_cond:
+            if (r4 < 5) goto all_body;
+all_done:;
             *(s32 *)(self + 0x208) = r5;
             break;
         case 18:
@@ -355,8 +406,8 @@ d01:
             break;
         case 22:
             e2 = func_020d0c50(0x16);
-            func_020e89b4();
-            if (func_020e8a70() != 0) *(s32 *)(self + 0x208) = 0;
+            r0 = func_020e89b4(e2);
+            if (func_020e8a70(r0) != 0) *(s32 *)(self + 0x208) = 0;
             else *(s32 *)(self + 0x208) = 1;
             break;
         default:
