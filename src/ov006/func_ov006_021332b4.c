@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 
 typedef struct F {
     u8 pad0[8];
@@ -43,16 +44,18 @@ void func_ov006_021332b4(s32 id, u8 *obj, u32 k)
     B5 buf = data_ov006_021360d0;
     //DECL
     F *t;
-    s32 x;
     s32 y;
     u32 c;
     W *w;
     s32 im;
+    s32 x;
     //ENDDECL
     if (id == 0) {
         return;
     }
-    t = func_020afe8c(func_020b1888(obj + 0x24, 0), im = id - 1);
+    t = func_020b1888(obj + 0x24, 0);
+    im = (s32)((u32)id - 1);
+    t = func_020afe8c(t, im);
     x = func_020e8a70(func_020e89b4(id));
     y = func_020e88e8(id);
     if (y == 0x20 || x != 0) {
