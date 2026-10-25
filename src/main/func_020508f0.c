@@ -1,5 +1,5 @@
 #include "types.h"
-#pragma opt_propagation off
+#pragma opt_common_subs off
 
 typedef struct A {
     s32 w0;
@@ -29,6 +29,22 @@ extern R *func_020a38e8(T *t, s32 i);
 extern s32 func_020a37dc(T *t, s32 z);
 extern s32 func_020a4e88(s32 v);
 extern s32 _s32_div_f(s32 a, s32 b);
+
+#define REG(a) (*(vu32 *)(a))
+static inline void G3_TexImageParam(u32 fmt, u32 gen, u32 s, u32 t, u32 rep, u32 flip, u32 pl0, u32 addr)
+{ REG(0x40004a8) = (addr >> 3) | (fmt << 26) | (gen << 30) | (s << 20) | (t << 23) | (rep << 16) | (flip << 18) | (pl0 << 29); }
+static inline void G3_TexPlttBase(u32 addr, u32 fmt) { REG(0x40004ac) = addr >> (4 - (fmt == 2)); }
+static inline void G3_PolygonAttr(u32 light, u32 mode, u32 cull, u32 id, u32 alpha, u32 misc)
+{ REG(0x40004a4) = light | (mode << 4) | (cull << 6) | misc | (id << 24) | (alpha << 16); }
+static inline void G3_Color(u32 c) { REG(0x4000480) = c; }
+static inline void G3_MtxMode(u32 m) { REG(0x4000440) = m; }
+static inline void G3_PushMtx(void) { REG(0x4000444) = 0; }
+static inline void G3_PopMtx(s32 n) { REG(0x4000448) = n; }
+static inline void G3_Translate(s32 x, s32 y, s32 z) { REG(0x4000470) = x; REG(0x4000470) = y; REG(0x4000470) = z; }
+static inline void G3_Begin(u32 p) { REG(0x4000500) = p; }
+static inline void G3_End(void) { REG(0x4000504) = 0; }
+static inline void G3_TexCoord(s32 s, s32 t) { REG(0x4000488) = (u32)(u16)(s16)(s >> 8) | ((u32)(u16)(s16)(t >> 8) << 16); }
+static inline void G3_Vtx(s16 x, s16 y, s16 z) { REG(0x400048c) = (u32)(u16)x | ((u32)(u16)y << 16); REG(0x400048c) = (u32)(u16)z; }
 
 #define W(a, v) (*(vu32 *)(a) = (v))
 #define PK(v) ((u32)(u16)((s32)((v) << 8) >> 16))
@@ -74,48 +90,36 @@ void func_020508f0(A *a)
         t1 = (s16)(4 - (w >> 1));
         c = (s16)(-2 - h);
         u = (s16)(w + t1);
-        W(0x4000500, 1);
-        W(0x4000488, PK(xs) | (PK(ys) << 16));
-        W(0x400048c, (u16)t1 | ((u16)c << 16));
-        W(0x400048c, 0);
-        W(0x4000488, PK(xs) | (PK(ye) << 16));
-        W(0x400048c, 0xfffe0000 | (u16)t1);
-        W(0x400048c, 0);
-        W(0x4000488, PK(xe) | (PK(ye) << 16));
-        W(0x400048c, 0xfffe0000 | (u16)u);
-        W(0x400048c, 0);
-        W(0x4000488, PK(xe) | (PK(ys) << 16));
-        W(0x400048c, (u16)u | ((u16)c << 16));
-        W(0x400048c, 0);
-        W(0x4000504, 0);
-        W(0x4000500, 1);
+        G3_Begin(1);
+        G3_TexCoord(xs, ys);
+        G3_Vtx(t1, c, 0);
+        G3_TexCoord(xs, ye);
+        G3_Vtx(t1, -2, 0);
+        G3_TexCoord(xe, ye);
+        G3_Vtx(u, -2, 0);
+        G3_TexCoord(xe, ys);
+        G3_Vtx(u, c, 0);
+        G3_End();
+        G3_Begin(1);
         ya = (s16)(m + h + 2);
         yb = (s16)(ya - h);
-        W(0x4000488, PK(xs) | (PK(ye - 0x800) << 16));
-        W(0x400048c, (u32)u | ((u16)yb << 16));
-        W(0x400048c, 0);
-        W(0x4000488, PK(xs) | (PK(ys - 0x800) << 16));
-        W(0x400048c, (u32)u | ((u16)ya << 16));
-        W(0x400048c, 0);
-        W(0x4000488, PK(xe) | (PK(ys - 0x800) << 16));
-        W(0x400048c, (u16)u | ((u16)ya << 16));
-        W(0x400048c, 0);
-        W(0x4000488, PK(xe) | (PK(ye - 0x800) << 16));
-        W(0x400048c, (u16)u | ((u16)yb << 16));
-        W(0x400048c, 0);
-        W(0x4000504, 0);
+        G3_TexCoord(xs, ye - 0x800);
+        G3_Vtx(t1, yb, 0);
+        G3_TexCoord(xs, ys - 0x800);
+        G3_Vtx(t1, ya, 0);
+        G3_TexCoord(xe, ys - 0x800);
+        G3_Vtx(u, ya, 0);
+        G3_TexCoord(xe, ye - 0x800);
+        G3_Vtx(u, yb, 0);
+        G3_End();
     }
     W(0x40004a8, 0x20000000);
     W(0x4000480, func_020a4e88(a->be));
     W(0x4000500, 1);
-    W(0x400048c, 0);
-    W(0x400048c, 0xffb0);
-    W(0x400048c, (u32)(u16)m << 16);
-    W(0x400048c, 0xffb0);
-    W(0x400048c, ((u32)(u16)m << 16) | 8);
-    W(0x400048c, 0xffb0);
-    W(0x400048c, 8);
-    W(0x400048c, 0xffb0);
+    G3_Vtx(0, 0, -80);
+    G3_Vtx(0, m, -80);
+    G3_Vtx(8, m, -80);
+    G3_Vtx(8, 0, -80);
     W(0x4000504, 0);
     p9 = a->b9;
     q = a->ha;
@@ -131,14 +135,10 @@ void func_020508f0(A *a)
     W(0x40004a4, 0x1f00c0);
     W(0x4000480, func_020a4e88(a->bf));
     W(0x4000500, 1);
-    W(0x400048c, 0);
-    W(0x400048c, 0);
-    W(0x400048c, (u32)(u16)(s16)d << 16);
-    W(0x400048c, 0);
-    W(0x400048c, ((u32)(u16)(s16)d << 16) | 8);
-    W(0x400048c, 0);
-    W(0x400048c, 8);
-    W(0x400048c, 0);
+    G3_Vtx(0, 0, 0);
+    G3_Vtx(0, d, 0);
+    G3_Vtx(8, d, 0);
+    G3_Vtx(8, 0, 0);
     W(0x4000504, 0);
-    W(0x4000444, 1);
+    G3_PopMtx(1);
 }

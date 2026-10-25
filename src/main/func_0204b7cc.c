@@ -40,12 +40,28 @@ extern T *func_020a370c(const void *p);
 extern R *func_020a38e8(T *t, s32 i);
 extern s32 func_020a37dc(T *t, s32 z);
 
+#define REG(a) (*(vu32 *)(a))
+static inline void G3_TexImageParam(u32 fmt, u32 gen, u32 s, u32 t, u32 rep, u32 flip, u32 pl0, u32 addr)
+{ REG(0x40004a8) = (addr >> 3) | (fmt << 26) | (gen << 30) | (s << 20) | (t << 23) | (rep << 16) | (flip << 18) | (pl0 << 29); }
+static inline void G3_TexPlttBase(u32 addr, u32 fmt) { REG(0x40004ac) = addr >> (4 - (fmt == 2)); }
+static inline void G3_PolygonAttr(u32 light, u32 mode, u32 cull, u32 id, u32 alpha, u32 misc)
+{ REG(0x40004a4) = light | (mode << 4) | (cull << 6) | misc | (id << 24) | (alpha << 16); }
+static inline void G3_Color(u32 c) { REG(0x4000480) = c; }
+static inline void G3_MtxMode(u32 m) { REG(0x4000440) = m; }
+static inline void G3_PushMtx(void) { REG(0x4000444) = 0; }
+static inline void G3_PopMtx(s32 n) { REG(0x4000448) = n; }
+static inline void G3_Translate(s32 x, s32 y, s32 z) { REG(0x4000470) = x; REG(0x4000470) = y; REG(0x4000470) = z; }
+static inline void G3_Begin(u32 p) { REG(0x4000500) = p; }
+static inline void G3_End(void) { REG(0x4000504) = 0; }
+static inline void G3_TexCoord(s32 s, s32 t) { REG(0x4000488) = (u32)(u16)(s16)(s >> 8) | ((u32)(u16)(s16)(t >> 8) << 16); }
+static inline void G3_Vtx(s16 x, s16 y, s16 z) { REG(0x400048c) = (u32)(u16)x | ((u32)(u16)y << 16); REG(0x400048c) = (u32)(u16)z; }
+
 #pragma opt_lifetimes off
 void func_0204b7cc(S *s0)
 {
     u32 fmt;
     S *s = s0;
-    s32 pw;
+    u8 pw;
     s16 x0, x1, y0, y1;
     u32 a11;
     s32 idx;
@@ -56,7 +72,7 @@ void func_0204b7cc(S *s0)
     s32 id;
     u32 sz;
     R *r;
-    s32 ph;
+    u8 ph;
     u32 sza;
     u32 szb;
     s32 px;
@@ -100,36 +116,21 @@ void func_0204b7cc(S *s0)
         ph = (r ? r->h6 : 0) & 0xff;
         break;
     }
-    *(vu32 *)0x40004a8 = (tex >> 3) | (fmt << 26) | 0x40000000 | (a11 << 20) | (a9 << 23) | 0x20000000;
-    *(vu32 *)0x40004ac = sz >> (4 - (fmt == 2));
-    *(vu32 *)0x40004a4 = 0x1f0000c0 | (s->f10 << 16);
-    *(vu32 *)0x4000444 = 0;
-    {
-        s32 l4 = s->f4;
-        s32 l8 = s->f8;
-        s32 lc = s->fc;
-        *(vu32 *)0x4000470 = l4;
-        *(vu32 *)0x4000470 = l8;
-        *(vu32 *)0x4000470 = lc;
-    }
-    *(vu32 *)0x4000480 = s->f12;
-    *(vu32 *)0x4000500 = 1;
-    x0 = px << 4;
-    y1 = (py + ph) << 4;
-    y0 = py << 4;
-    x1 = (px + pw) << 4;
-    *(vu32 *)0x4000488 = (u16)x0 | ((u16)y0 << 16);
-    *(vu32 *)0x400048c = 0;
-    *(vu32 *)0x400048c = 0;
-    *(vu32 *)0x4000488 = (u16)x0 | ((u16)y1 << 16);
-    *(vu32 *)0x400048c = (u16)ph << 16;
-    *(vu32 *)0x400048c = 0;
-    *(vu32 *)0x4000488 = (u16)x1 | ((u16)y1 << 16);
-    *(vu32 *)0x400048c = ((u16)ph << 16) | (u16)pw;
-    *(vu32 *)0x400048c = 0;
-    *(vu32 *)0x4000488 = (u16)x1 | ((u16)y0 << 16);
-    *(vu32 *)0x400048c = (u16)pw;
-    *(vu32 *)0x400048c = 0;
-    *(vu32 *)0x4000504 = 0;
-    *(vu32 *)0x4000448 = 1;
+    G3_TexImageParam(fmt, 1, a11, a9, 0, 0, 1, tex);
+    G3_TexPlttBase(sz, fmt);
+    G3_PolygonAttr(0, 0, 3, 0x1f, s->f10, 0);
+    G3_PushMtx();
+    G3_Translate(s->f4, s->f8, s->fc);
+    G3_Color(s->f12);
+    G3_Begin(1);
+    G3_TexCoord(px << 12, py << 12);
+    G3_Vtx(0, 0, 0);
+    G3_TexCoord(px << 12, (py + ph) << 12);
+    G3_Vtx(0, ph, 0);
+    G3_TexCoord((px + pw) << 12, (py + ph) << 12);
+    G3_Vtx(pw, ph, 0);
+    G3_TexCoord((px + pw) << 12, py << 12);
+    G3_Vtx(pw, 0, 0);
+    G3_End();
+    G3_PopMtx(1);
 }

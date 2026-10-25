@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_propagation off
 typedef struct { u8 pad[0xa]; s16 f0a; s16 f0c; } S38;
-typedef struct { u8 pad[0x38]; S38 *f38; u8 pad2[0x24]; s8 f60; u8 pad3[0xe1]; u8 f142; u8 pad4; u32 f144; } P;
+typedef struct { u8 pad[0x38]; S38 *f38; u8 pad2[0x24]; s8 f60; u8 pad3[0xe1]; u8 f142; u8 pad4; u32 f144; u16 f148; u16 f14a; } P;
 typedef struct { u8 pad[0x10]; P *p; } Q;
 typedef struct {
     u8 pad0[0x2c]; u32 f2c; s16 f30; s16 f32; s16 f34; u8 pad1[0x16];
@@ -21,10 +21,10 @@ extern void func_02065600(O *, s32, s32, s32, u32, s16 *);
 extern BOOL func_02058200(u32);
 extern s32 func_020622f8(u32, u32);
 extern BOOL func_0205eb20(O *);
-extern s32 func_0203c504(u32, u32, s32, s32, s32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, s32);
-extern s32 func_0203c30c(u32, u32, s32, s32, s32, u32, u32, u32, u32, u32, u32);
+extern void func_0203c504(void *, s32, s32, s32, s16, s32, s32, u32, s8, s32, u8, s32, s16 *, u16, s16, u16, s32);
+extern s32 func_0203c30c(s32, s32, s32, s32, s16, s32, s8, s32, u8, s32, s32);
 extern BOOL func_02040740(u32);
-extern u16 func_02065d80(u32);
+extern u8 func_02065d80(u32);
 typedef struct { u8 pad[4]; u32 f4; u8 b0, b1; u8 pad2[2]; } SB;
 #pragma opt_common_subs off
 void func_02065780(u8 *a, O *o)
@@ -57,7 +57,7 @@ void func_02065780(u8 *a, O *o)
         func_02065600(o, x, r6, z, 1, 0);
         r5 = 1;
         if (o->f74) {
-            if (func_02058200(*(u16 *)((u8 *)o->f74->p + 0x14a))) r5 = 0;
+            if (func_02058200(o->f74->p->f14a)) r5 = 0;
         }
         fl = o->fda;
         if (fl & 0x400) r5 = 0;
@@ -84,7 +84,7 @@ void func_02065780(u8 *a, O *o)
             r7 = 1;
             if (func_0205eb20(o)) r7 |= 0x40000;
             if (o->f74->p->f142 == 2 || o->f74->p->f142 == 3) r7 |= 2;
-            func_0203c504(*(u32 *)(a + 0x269c), tab[idx], o->fc8, o->fca, o->fcc, o->f4c, 0x1000, r7, 0, 0x15, o->f5a, 0, 0, 0, 8, o->f60, (s16)(o->f64 - 5 + o->f5c));
+            func_0203c504(*(void **)(a + 0x269c), tab[idx], o->fc8, o->fca, o->fcc, o->f4c, 0x1000, r7, 0, 0x15, o->f5a, 0, 0, 0, 8, o->f60, (s16)(o->f64 - 5 + o->f5c));
         }
         return;
     } else {
@@ -123,10 +123,10 @@ void func_02065780(u8 *a, O *o)
                 P *p = o->f74->p;
                 f2 = p->f144;
                 if (p->f142 > 1) f2 ^= 2;
-                s6 = p->f38->f0c;
                 f2 ^= o->f2c & 0xe00006;
-                s5 = p->f38->f0a;
-                if (func_02040740(*(u16 *)((u8 *)p + 0x148))) f2 &= ~6;
+                s5 = o->f74->p->f38->f0a;
+                s6 = o->f74->p->f38->f0c;
+                if (func_02040740(o->f74->p->f148)) f2 &= ~6;
                 if (f2 & 2) s5 *= -1;
                 if (f2 & 4) s6 *= -1;
                 if (f2 & 0x200000) s5 *= -1;
