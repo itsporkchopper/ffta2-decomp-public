@@ -1,3 +1,4 @@
+#pragma opt_loop_invariants off
 #include "types.h"
 
 typedef struct Seg { s16 h0, h2, h4, h6; } Seg;
@@ -7,7 +8,7 @@ typedef struct Q { u32 w0; s32 w4; s32 w8; u8 pad[0x48 - 0xc]; s32 w48; } Q;
 typedef struct G {
     u8 p0[0x106]; s16 s106; s16 s108; s16 s10a; s16 s10c;
     u8 p1[0x1c4 - 0x10e]; Q *p1c4;
-    u8 p2[0x244 - 0x1c8]; s8 b244[0x2d8 - 0x244]; float w2d8;
+    u8 p2[0x244 - 0x1c8]; s8 b244[0x2d8 - 0x244]; s32 w2d8;
     u8 p3[0x7df0 - 0x2dc]; s32 cnt; u8 p4[4]; u8 seq[0x7e38 - 0x7df8];
     s16 sx[32]; s16 sy[32]; u8 tmp[0x7f3c - 0x7eb8]; u8 tabA[0x814c - 0x7f3c];
     u8 tabB[0x835c - 0x814c]; s32 n; E *ents;
@@ -16,7 +17,7 @@ extern G *data_ov003_0213f0a0;
 extern void func_ov003_02139e78(u32 *a, u32 b, u32 c);
 extern void func_ov003_021399a4(void *a, s32 b, void *c, void *d);
 extern float func_ov003_02139b78(float a, s32 b, void *c);
-extern float func_ov003_02139c14(float a, float b, float c, float d);
+extern s32 func_ov003_02139c14(float a, float b, float c, float d);
 extern void func_ov003_02139924(s32 a);
 extern void func_ov003_02132fc0(u32 a);
 extern void func_ov003_021337f4(u32 a, u32 b);
@@ -42,11 +43,11 @@ u32 func_ov003_0213a300(u32 *a, s32 *hdr, s32 *base, s32 cur, s32 unused, u32 ad
 ibody:
     {
         s32 n = 0;
-        Seg *sg;
+        s32 j, cm;
         s32 k;
+        Seg *sg;
         G *g;
         float px, py, acc;
-        s32 j, cm;
         s32 v;
         s32 c4;
         func_ov003_02139e78(a, 7, 0);
