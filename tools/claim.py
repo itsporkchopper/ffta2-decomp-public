@@ -155,6 +155,9 @@ def assign(batch: str, name: str) -> int:
 
 
 def show(name: str | None) -> int:
+    if not QUEUE.exists():
+        print(f"no queue: {QUEUE} is missing (batches_by_score.py writes it)")
+        return 0
     done = matched_functions()
     g = groups()
     st = states()
