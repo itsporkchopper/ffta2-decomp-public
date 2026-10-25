@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
 
 typedef struct Out {
     u32 n;
@@ -27,8 +28,8 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
     u32 radix;
     s32 letter;
     s32 n;
-    s64 sv;
     u64 v;
+    u64 q64;
 
     o.n = max;
     o.start = buf;
@@ -86,9 +87,11 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
         } else {
             goto wcond;
         wbody:
-            width = width * 10 + *fmt++ - '0';
+            c = *fmt++;
+            width = width * 10 + c - '0';
         wcond:
-            if (*fmt >= '0' && *fmt <= '9') goto wbody;
+            c = *fmt;
+            if (c >= '0' && c <= '9') goto wbody;
         }
         if (*fmt == '.') {
             prec = 0;
@@ -99,9 +102,11 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
             } else {
                 goto pcond;
             pbody:
-                prec = prec * 10 + *fmt++ - '0';
+                c = *fmt++;
+                prec = prec * 10 + c - '0';
             pcond:
-                if (*fmt >= '0' && *fmt <= '9') goto pbody;
+                c = *fmt;
+                if (c >= '0' && c <= '9') goto pbody;
             }
         }
         switch (*fmt) {
@@ -122,7 +127,8 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
             }
             break;
         }
-        switch (*fmt) {
+        ch = *fmt;
+        switch (ch) {
         case 'o':
             flags |= 0x1000;
             radix = 8;
@@ -195,7 +201,7 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
         case '%':
             if (pct + 1 == fmt) {
                 fmt++;
-                func_020113c0(&o, '%');
+                func_020113c0(&o, ch);
                 continue;
             }
             goto deflt;
@@ -208,22 +214,22 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
         flags |= 0x1000;
         radix = 16;
     number:
+        c = 0;
         if (flags & 8) flags &= ~0x10;
         if (prec >= 0) {
             flags &= ~0x10;
         } else {
             prec = 1;
         }
-        c = 0;
         if (flags & 0x1000) {
             if (flags & 0x100) {
                 v = *(u8 *)((ap += 4) - 4);
             } else if (flags & 0x40) {
                 v = *(u16 *)((ap += 4) - 4);
-            } else if (!(flags & 0x80)) {
-                v = *(u32 *)((ap += 4) - 4);
-            } else {
+            } else if (flags & 0x80) {
                 v = *(u64 *)((ap += 8) - 8);
+            } else {
+                v = *(u32 *)((ap += 4) - 4);
             }
             flags &= ~3;
             if (flags & 4) {
@@ -240,19 +246,20 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
             }
         } else {
             if (flags & 0x100) {
-                sv = *(s8 *)((ap += 4) - 4);
+                v = *(s8 *)((ap += 4) - 4);
             } else if (flags & 0x40) {
-                sv = *(s16 *)((ap += 4) - 4);
-            } else if (!(flags & 0x80)) {
-                sv = *(s32 *)((ap += 4) - 4);
+                v = *(s16 *)((ap += 4) - 4);
+            } else if (flags & 0x80) {
+                v = *(s64 *)((ap += 8) - 8);
             } else {
-                sv = *(s64 *)((ap += 8) - 8);
+                v = *(s32 *)((ap += 4) - 4);
             }
-            if ((sv & 0x8000000000000000LL) != 0) {
+            if ((v & 0x8000000000000000LL) != 0) {
+                u64 inverse = ~v;
                 pre[0] = '-';
-                sv = ~sv + 1;
+                v = inverse + 1;
                 c = 1;
-            } else if (!(sv == 0 && prec == 0)) {
+            } else if (!(v == 0 && prec == 0)) {
                 if (flags & 2) {
                     pre[0] = '+';
                     c = 1;
@@ -261,7 +268,6 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
                     c = 1;
                 }
             }
-            v = sv;
         }
         n = 0;
         switch (radix) {
@@ -280,16 +286,17 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
                 if (lo != 0) {
                     do {
                         u32 q = lo / 10;
-                        dig[n++] = lo - q * 10 + '0';
+                        u32 rem = lo - q * 10;
                         lo = q;
+                        dig[n++] = rem + '0';
                     } while (lo != 0);
                 }
             } else if (v != 0) {
                 do {
-                    u64 q = _ll_udiv(v, 10);
-                    dig[n++] = (u32)(v - q * 10) + '0';
-                    v = q;
-                } while (v != 0);
+                    q64 = _ll_udiv(v, 10);
+                    dig[n++] = (u32)(v - q64 * 10) + '0';
+                    v = q64;
+                } while ((u32)(q64 >> 32) != 0 || (u32)q64 != 0);
             }
             break;
         case 16:
@@ -297,8 +304,10 @@ s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
                 do {
                     s32 d = (u32)(v & 0xf);
                     v >>= 4;
-                    dig[n++] = d < 10 ? d + '0' : d + letter;
-                } while (v != 0);
+                    radix = d >= 10 ? d + letter : d + '0';
+                    dig[n++] = radix;
+                    radix = 0;
+                } while ((u32)(v >> 32) != radix || (u32)v != radix);
             }
             break;
         }
