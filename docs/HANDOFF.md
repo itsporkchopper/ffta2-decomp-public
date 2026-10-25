@@ -1,6 +1,6 @@
 # Handoff
 
-State as of 2026-10-25 (Codex A assignment complete).
+State as of 2026-10-25 (Codex A batches 900–914 active).
 Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
@@ -454,3 +454,20 @@ manifests and work; preserve their uncommitted changes.
   definitions and reports; obtain a new ownership split before starting
   another round. Use current attempts and the guide before revisiting a
   draft, and land through `tools/land.sh --push agent/codex-a`.
+
+## Codex A batches 900–914 (active)
+
+- New ownership: batches 900–914 only, 188 functions / 160,772 bytes,
+  in `agent/codex-a` at `/Users/jocole/misc-repos/ffta2-decomp-codex-a`.
+  Main `2a3d18e` was merged before the baseline was frozen. Five listed
+  functions were already registered and will be credited separately.
+- Order: near 900–902, mid 903–908, then far 909–914. Three GPT-6.1
+  Sol High investigators begin with the near batches; the parent owns
+  tracked source copies, registrations, records and gated landings.
+- Manifest/baselines: `build/reports/codex_a_900_914_state.json` and
+  `build/reports/codex_a_900_914_work/`. Coordination:
+  `build/reports/coordination_codex_a_900_914.json`. Preserve the frozen
+  definitions; do not overlap these functions or regenerate their batches.
+- The 800–828 pass above is complete. Its evidence remains unchanged.
+  New canonical batch reports are ingested mechanically; land on main
+  only through `tools/land.sh --push agent/codex-a`.
