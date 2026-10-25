@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_strength_reduction off
 
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
 
@@ -77,14 +78,16 @@ u32 func_ov009_0213456c(C *c)
     u32 local14;
     u32 local10;
     s32 idx;
-    s32 n;
     s32 x;
     s32 y;
     s32 k;
+    s32 n;
     Buf *b;
     Rec *r;
     D *d;
     u32 off;
+    u8 *saved;
+    s8 ci;
 
     func_0201e698(c, 0xcb94, 0x40, 1, 0, 0, 0);
     idx = func_0210cee4();
@@ -129,26 +132,28 @@ u32 func_ov009_0213456c(C *c)
             func_ov009_021341e0(c, &local10, idx, y == 1);
             continue;
         }
-        func_0208a6a4(data_ov009_02134e64 + 0x269c, 0xe, 1);
+        saved = data_ov009_02134e64;
+        func_0208a6a4(saved + 0x269c, 0xe, 1);
         k = func_0210d6c4(b);
         if (x >= 0) {
             b->rec[x].b5 = 1;
         }
         off = k * 0x2c;
         r = (Rec *)((u8 *)b + 0x2c + off);
+        ci = (s8)idx;
         r->b4 = 1;
         r->b5 = 0;
-        r->b6 = idx;
+        r->b6 = ci;
         r->b7 = -1;
         b->count++;
-        b->hA = idx;
+        b->hA = ci;
         data_ov009_02134e6c->w2c = 1;
         func_02091a9c(idx + 1);
         local10 = func_ov009_021349a4(c, 0x90a5, 0x40);
         d = (D *)((u8 *)b + 0x34 + off);
         *d = b->rec[x].d;
         *(u16 *)((u8 *)b + 0x50 + off) |= 0x8000;
-        func_0210d6f4(data_ov009_02134e68, data_ov009_02134e64 + 8);
+        func_0210d6f4(data_ov009_02134e68, saved + 8);
         if (func_0210d770(c, k, data_ov009_02134e68, data_ov009_02134e62) == 1) {
             func_ov009_02133ddc(c, &local10, k);
             return 4;
