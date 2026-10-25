@@ -14,11 +14,10 @@ extern s32 func_ov003_0213c418(s32 a, s32 b);
 extern s32 func_ov003_0213c4d0(s32 a);
 extern s32 func_ov003_0213dfd0(s32 a);
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 void func_ov003_0213e018(void)
 {
-    s32 j;
-    s32 i3;
     A *e2;
     A *e;
     s32 id2;
@@ -58,12 +57,12 @@ b1:
     i++;
 c1:
     if (i <= e->end) goto b1;
-    j = 1;
+    i = 1;
     goto c2;
 b2:
     {
-        e2 = &data_ov003_0213f0a0->a[j];
-        if (j == sel) {
+        e2 = &data_ov003_0213f0a0->a[i];
+        if (i == sel) {
             goto n2;
         }
         if (mode == 0 && !e2->b0) {
@@ -81,7 +80,7 @@ b3:
         {
             id2 = data_ov003_0213f0a0->b[k].id;
             if (id2 != 0) {
-                if (func_ov003_0213c418(data_ov003_0213ee2c[j], data_ov003_0213ee2c[id2]) == 1) {
+                if (func_ov003_0213c418(data_ov003_0213ee2c[i], data_ov003_0213ee2c[id2]) == 1) {
                     if (func_ov003_0213c4d0(data_ov003_0213ee2c[id2]) != 0) {
                         if (func_ov003_0213dfd0(id2) != 0) {
                             data_ov003_0213f0a0->sel[data_ov003_0213f0a0->cnt] = id2;
@@ -96,20 +95,20 @@ c3:
         if (k <= e2->end) goto b3;
     }
 n2:
-    j++;
+    i++;
 c2:
-    if (j <= 0x14) goto b2;
+    if (i <= 0x14) goto b2;
     {
         S *s = data_ov003_0213f0a0;
-        i3 = 0;
+        i = 0;
         goto c4;
 b4:
-        if (s->cur_id == s->sel[i3]) {
-            s->cur = i3;
+        if (s->cur_id == s->sel[i]) {
+            s->cur = i;
             return;
         }
-        i3++;
+        i++;
 c4:
-        if (i3 < s->cnt) goto b4;
+        if (i < s->cnt) goto b4;
     }
 }
