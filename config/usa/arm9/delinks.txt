@@ -23583,3 +23583,7 @@ src/main/func_02036454.c:
 src/main/func_0205c400.c:
     complete
     .text       start:0x0205c400 end:0x0205c53c
+
+src/main/func_02074740.c:
+    complete
+    .text       start:0x02074740 end:0x02074a34
