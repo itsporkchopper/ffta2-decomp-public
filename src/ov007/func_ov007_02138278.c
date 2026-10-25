@@ -41,6 +41,7 @@ void func_ov007_02138278(A *a)
     s32 j;
     u16 k;
     S *s;
+    S *post_s;
     It *it;
     Ent *en;
     a->s->cur = a->f8c;
@@ -62,7 +63,7 @@ d1:
     i = 0;
     goto c2;
 b2:
-    it = &s->e[i];
+    it = &post_s->e[i];
     j = 0;
     goto c3;
 b3:
@@ -109,6 +110,6 @@ c3:
     if (j < a->f8e) goto b3;
     i++;
 c2:
-    s = a->s;
-    if (i < s->n) goto b2;
+    post_s = a->s;
+    if (i < post_s->n) goto b2;
 }
