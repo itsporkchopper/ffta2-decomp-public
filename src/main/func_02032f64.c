@@ -79,7 +79,7 @@ extern s32 func_ov000_01fff668(void *p, s32 n);
 extern s32 func_ov000_01ffeff4(void *p, s32 n);
 extern s32 func_ov000_01ffed38(void *p, s32 n);
 extern u8 *func_ov000_01fffb84(void *a, void *b, void *c, s32 d);
-extern void func_02035660(S *s, T *t, Q *q);
+extern s32 func_02035660(S *s, T *t, Q *q);
 extern GG data_02128b8c;
 
 #define F(T, off) (*(T *)((u8 *)o + (off)))

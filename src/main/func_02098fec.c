@@ -2,9 +2,9 @@
 
 extern u8 *func_020bd270(void);
 extern s32 func_020b4e18(void *, s32);
-extern s32 func_020b98a0(s32);
-extern void func_02009650(void *, s32, s32);
-extern void func_020ba740(s32);
+extern void *func_020b98a0(s32);
+extern void func_02009650(const void *, void *, s32);
+extern void func_020ba740(void *);
 extern void func_020b998c(void *);
 
 static inline BOOL zero6(void *t)
@@ -21,7 +21,7 @@ static inline BOOL nz4(void *p)
 void func_02098fec(void)
 {
     u8 *r4;
-    u8 r5;
+    void *r5;
     r4 = func_020bd270() + 0xaa0;
     if (zero6(r4 + 0x1000)) return;
     if (!nz4(r4 + 0x1000)) return;
