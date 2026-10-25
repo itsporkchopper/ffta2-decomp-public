@@ -17,7 +17,7 @@ typedef struct {
     u32 b;
 } E;
 
-extern u8 *data_02126e30;
+extern u8 *data_02126e30[];
 extern struct {
     u32 pad;
     u32 f4;
@@ -27,7 +27,7 @@ extern s32 func_02013fbc(const u8 *s);
 extern s32 func_0201f590(u8 *a, u32 b);
 extern void func_02009650(void *src, void *dst, u32 n);
 
-#define LE32(p) ((p)[0] + ((p)[1] << 8) + ((p)[2] << 16) + ((p)[3] << 24))
+#define LE32(p) ((u32)(p)[0] + ((u32)(p)[1] << 8) + ((u32)(p)[2] << 16) + ((u32)(p)[3] << 24))
 
 void func_0201fa3c(u8 *a, u32 *o0, u32 *o1, u32 *o2)
 {
@@ -50,7 +50,7 @@ void func_0201fa3c(u8 *a, u32 *o0, u32 *o1, u32 *o2)
     *(u32 *)((u8 *)pl + 8) = 0;
     n = func_02013fbc(a);
     idx = func_0201f590(a, data_02126194.f4);
-    func_02009650(data_02126e30 + 8 + idx * 9, pl, 9);
+    func_02009650(data_02126e30[0] + 8 + (u32)idx * 9, pl, 9);
     if (pl->flag == 0) {
         *o1 = pl->off << 2;
         a1 = pl->f1;
@@ -60,9 +60,9 @@ void func_0201fa3c(u8 *a, u32 *o0, u32 *o1, u32 *o2)
         return;
     }
     j = 0;
-    p = data_02126e30 + pl->off;
+    p = data_02126e30[0] + pl->off;
     a1 = pl->f1;
-    cnt = data_02126e30[pl->off];
+    cnt = data_02126e30[0][pl->off];
     a0 = pl->hi;
     v = (a1 << 6) + a0;
     lr = pl->f2;
