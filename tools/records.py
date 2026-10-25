@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Keep the integrator's records in step with what is matched.
 
-    records.py prune     drop docs/attempts.tsv rows whose function is now matched
+    records.py prune     drop docs/attempts.tsv rows whose function is now matched,
+                         and older duplicate rows of one function
     records.py open      list func_ names in the guide's "Still open" section
                          that are now matched (edit those items by hand)
 """
@@ -18,9 +19,12 @@ def prune() -> int:
     path = ROOT / "docs/attempts.tsv"
     done = matched_functions()
     lines = path.read_text().splitlines()
-    kept = [l for l in lines if l.startswith("#") or l.split("\t", 1)[0] not in done]
+    # Union merges of agent branches can leave two rows for one function: keep the last.
+    last = {l.split("\t", 1)[0]: i for i, l in enumerate(lines) if l and not l.startswith("#")}
+    kept = [l for i, l in enumerate(lines) if l.startswith("#") or
+            (l and last.get(l.split("\t", 1)[0]) == i and l.split("\t", 1)[0] not in done)]
     path.write_text("\n".join(kept) + "\n")
-    print(f"removed {len(lines) - len(kept)} matched rows, {len(kept) - 1} left")
+    print(f"removed {len(lines) - len(kept)} matched or duplicate rows, {len(kept) - 1} left")
     return 0
 
 
