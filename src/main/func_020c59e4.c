@@ -24,17 +24,19 @@ extern s32 func_020c0300(u32 a, u32 b, u32 x, u32 y);
 extern s32 func_020c09ec(u8 *q, s32 x, s32 y, u32 n);
 extern s32 func_020c0fa0(void *s, u8 *base, u32 n, u32 b, u32 x, u32 y, u32 z);
 extern u8 *func_020c4bec(S *s);
-extern u8 func_0201eb88(u32 a);
+extern u32 func_0201eb88(u32 a);
 
 typedef struct { s32 lim; u8 *q; W *w; s32 total; u8 *base; s32 t; s32 cnt2; s32 ij; u8 b2c; u8 b2d; } L;
 
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
+#pragma opt_propagation off
 s32 func_020c59e4(S *s, u32 id, s32 flag)
 {
     s8 *buf;
     L l;
+    u16 *cp;
 
     if (flag >= 0) {
         l.lim = flag & 0xff;
@@ -94,7 +96,6 @@ s32 func_020c59e4(S *s, u32 id, s32 flag)
     {
         s32 wd;
         s32 rx;
-        u16 *cp;
         s32 ry;
         u8 *e2;
         l.w = func_020c0d74(s);
@@ -139,10 +140,8 @@ s32 func_020c59e4(S *s, u32 id, s32 flag)
         if (e == 0) {
             return s->n;
         }
-        e[4] = q2[0];
-        e[5] = q2[1];
-        e[6] = q2[2];
-        e[7] = q2[3];
+        { u8 a = q2[0], b = q2[1]; e[4] = a; e[5] = b; }
+        { u8 a = q2[2], b = q2[3]; e[6] = a; e[7] = b; }
         e[6] = l.t;
         e[7] = func_0201eb88(0);
         e[2] = l.b2d;
