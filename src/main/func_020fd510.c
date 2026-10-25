@@ -1,4 +1,5 @@
 #pragma opt_propagation off
+#pragma opt_common_subs off
 #include "types.h"
 typedef struct { u32 b0 : 1; u32 rest : 31; } Fu;
 typedef struct { s32 b0 : 1; s32 rest : 31; } Fs;
@@ -48,9 +49,9 @@ s32 func_020fd510(O *o, M *m)
     u32 fl;
     switch (m->type) {
     case 1:
-        d = m->p;
         z = 0;
         fl = z & ~4;
+        d = m->p;
         o->b92 = d->b0;
         o->f80 = d->f4;
         o->h84 = d->f8->h0;
@@ -69,7 +70,7 @@ s32 func_020fd510(O *o, M *m)
         if (((s32)(o->f9c << 31) >> 31) != 0) {
             o->f124 = func_020e501c(data_0211b5f4, 2, o);
         } else if (((s32)(o->f9c << 29) >> 31) != 0) {
-            o->f124 = func_020e501c(data_0211b5fc, 2, o);
+            o->f124 = func_020e501c(data_0211b5fc, 1, o);
         } else {
             o->f124 = func_020e501c(0, 0, o);
         }
