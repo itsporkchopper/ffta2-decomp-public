@@ -745,7 +745,7 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   recipes solved three): func_020fe260, func_020faea8,
   func_020f2ec0, func_ov012_0213633c, func_02036f48.
 - Mul-indexed loop with `i` in a lower register than the mul result:
-  func_02031c98, func_02032bb8.
+  func_02031c98.
 - Register rotation of mul-loop temps, instruction order already right:
   func_02036590, func_02036690 (batch 412).
 - Loop-init `mov rI,#0` before an lsl/orr where the recipes above fail:

@@ -1,30 +1,30 @@
 # Handoff
 
-State as of 2026-10-25 (batches 600-611 complete; 612-614 active).
+State as of 2026-10-25 (Codex A assignment complete).
 Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
 
-- Matching decomp: 7152/7626 functions (93.8%), 1,148,688/1,508,502 bytes
-  (76.1%). `ninja` rebuilds a ROM with the original SHA-1
+- Matching decomp: 7177/7626 functions (94.1%), 1,161,528/1,508,502 bytes
+  (77.0%). `ninja` rebuilds a ROM with the original SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
 - Per module (`python3 tools/progress.py`):
 
   | module | funcs | notes |
   |---|---|---|
-  | main | 5894/6243 | near batches 601-603 and mid batch 604 done |
+  | main | 5902/6243 | near batches 601-603 and mid batch 604 done |
   | itcm | 55/60 | two clipping routines matched in batch 604 |
-  | ov000 | 68/81 | leftovers only |
+  | ov000 | 69/81 | leftovers only |
   | ov002 | 1/1 | complete |
-  | ov003 | 90/116 | leftovers only |
-  | ov004 | 131/157 | leftovers only |
-  | ov005 | 68/74 | leftovers only |
-  | ov006 | 33/37 | leftovers only |
-  | ov007 | 276/295 | leftovers only |
-  | ov008 | 63/70 | leftovers only |
+  | ov003 | 93/116 | leftovers only |
+  | ov004 | 135/157 | leftovers only |
+  | ov005 | 69/74 | leftovers only |
+  | ov006 | 34/37 | leftovers only |
+  | ov007 | 281/295 | leftovers only |
+  | ov008 | 64/70 | leftovers only |
   | ov009 | 16/18 | leftovers only |
   | ov010 | 15/15 | complete |
-  | ov011 | 229/237 | leftovers only |
+  | ov011 | 230/237 | leftovers only |
   | ov012 | 73/76 | leftovers only |
   | ov013 | 131/137 | leftovers only |
   | ov014 | 4/4 | complete |
@@ -380,7 +380,7 @@ manifests and work; preserve their uncommitted changes.
 
 - REA (reverse-engineer-anything): the MCP `binary_session` hung twice;
   the CLI (`npx -y rea-agents@6.4.0`) works but has no usable engine here.
-  Ghidra is not installed. Hopper opens via a symlink
+  This pass used cached Ghidra pseudocode in `build/ghidra/c/`. Hopper opens via a symlink
   `/Applications/Hopper Disassembler.app` -> `~/Applications/...` (created
   last session; delete it to undo) but makes no procedures from ELF symbols.
   It was never needed: `match.py asm` gives the disassembly.
@@ -419,3 +419,38 @@ manifests and work; preserve their uncommitted changes.
 - Source/config and generated records are committed separately on the
   agent branch. Land through `tools/land.sh --push agent/codex-b`; never
   edit the main checkout or hand-edit the attempts/batch-log tables.
+
+## Codex A matching pass (2026-10-25)
+
+- Ownership: batches 800, 805, 806, 807, 808, 811, 812, 813, 815,
+  816, 818, 822, 823, 824 and 828, on `agent/codex-a` in
+  `/Users/jocole/misc-repos/ffta2-decomp-codex-a`. All fifteen assigned
+  batches and all 148 functions were attempted; all worker jobs are closed.
+- This pass added twelve exact matches, totaling 5,992 bytes. Sources and
+  registrations were committed separately from mechanically ingested batch
+  records. Reports are `build/reports/NNN.json`; detailed evidence is under
+  `build/reports/codex_a_work/`. The final source/hash/check audit is
+  `build/reports/codex_a_final_audit.json`.
+- Later upstream batches 915–917 matched `func_02032bb8` and improved
+  `func_020264fc` from 165 to 150. Their passing main was merged and both
+  changed sources were freshly checked; these are not credited to this
+  pass. The final owned scope has thirteen registered functions and 135
+  unmatched drafts.
+- Far-big drafts remain unregistered: batch 822 at 33, 823 at 150
+  (including the later upstream improvement), 824 at 183 and 828 at 196.
+  Their 1800-second searches and full-body/call-argument repairs are
+  recorded. Preserve the documented original conditional uninitialized
+  paths in the affected cursor/text drafts.
+- A pointer shared across sequential scan phases needed separate locals
+  to reproduce register allocation in two overlay-007 functions. Both
+  matched without moving the loop-condition reloads; the recipe is in
+  `docs/matching-guide.md` and on the shared board.
+- The upstream compiler-override workflow was merged during the last
+  batch. Original launch-tool snapshots and the old/new tool hashes are
+  preserved, rather than claiming unchanged files across that merge.
+  All owned functions still select sp1p5; fresh current-tool checks and
+  the Python 3.9 self-tests passed.
+- Next batch: none assigned to Codex A. Preserve the frozen 800–828
+  definitions and reports; obtain a new ownership split before starting
+  another round. Use current attempts and the guide before revisiting a
+  draft, and land through `tools/land.sh --push agent/codex-a`.
