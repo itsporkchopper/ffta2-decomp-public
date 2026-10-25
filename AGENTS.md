@@ -20,7 +20,9 @@ next steps.
   (batch generation), `integrate.sh` (full build + SHA-1 gate),
   `records.py`, `ingest.py` (folds batch reports from build/reports/ into
   the records), `diffkind.py` and `siblings.py` (`match.py diff`,
-  `match.py siblings`), `board.py` (shared feed of confirmed fixes for agents
+  `match.py siblings`), `mkelf.py` and `ghidra_export.py` (symbolised ELFs
+  of the original code; Ghidra pseudocode cache in `build/ghidra/c/`),
+  `board.py` (shared feed of confirmed fixes for agents
   running at the same time), `permute.py`, `configure.py`, `renames.txt` (runtime
   helper names), `asm_functions.txt` (hand-written asm, never decompile).
 - `docs/`: `HANDOFF.md` (state), `matching-guide.md` (recipes by symptom
@@ -49,7 +51,13 @@ python3 tools/match.py check FUNC     # compile and diff against the ROM
 python3 tools/match.py score FUNC [variant.c]   # one number; 0 = match
 python3 tools/search.py FUNC          # pragma/type/order/declaration/rewrite search -> build/search/FUNC/best.c
 python3 tools/match.py add FUNC       # register; refuses unless it matches
+cat build/ghidra/c/FUNC.c             # Ghidra pseudocode of the original (python3 tools/ghidra_export.py builds the cache)
 ```
+
+For a structurally wrong draft or a function written from scratch, read the
+Ghidra pseudocode first: control flow, calls, constants and field offsets
+(skill: `.claude/skills/using-ghidra-pseudocode`, also linked from
+`.agents/skills`). It is not source: keep this project's types and names.
 
 Before working on a function: `grep FUNC docs/attempts.tsv`, and read
 `docs/matching-guide.md` (recipes by symptom). `grep` `docs/batch-log.md`
