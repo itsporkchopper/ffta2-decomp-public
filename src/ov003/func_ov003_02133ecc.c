@@ -1,6 +1,6 @@
 #include "types.h"
-#pragma opt_lifetimes off
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 
 typedef struct {
     u8 b0;
@@ -30,11 +30,11 @@ extern void func_ov003_02133e80(E *, s32);
 
 void func_ov003_02133ecc(void)
 {
-    G *g;
     s32 i, j, k;
+    G *g;
     u32 n;
-    E *e;
     s32 fl;
+    E *e;
 
     g = func_020e89a0();
     g->f9c &= ~2;

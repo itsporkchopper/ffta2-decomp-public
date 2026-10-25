@@ -1,3 +1,5 @@
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 #include "types.h"
 typedef struct {
     u32 p0[2];
@@ -109,8 +111,8 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
         r7 = 0;
     }
     func_020afb64(sp0, r7);
-    r5 = func_020b1888(b, 0x13);
     r7 = 0;
+    r5 = func_020b1888(b, 0x13);
     sp0 = func_020b1888(b, 0x14);
     if (r4 != 0) {
         if (r4->f8 != 0) {
@@ -141,7 +143,10 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
     if (r4 != 0 && ((u32 *)((u8 *)a + 0x394))[d] != 0) {
         Q *q = func_0206d78c(((u32 *)((u8 *)a + 0x394))[d]);
         W1 *w = *(W1 **)((u8 *)a + 0x3f0);
-        q->f20 = a->f30c + w->f1c + ((d % 2 == 0) ? 0xe : 0x14);
+        s32 x = a->f30c + w->f1c;
+        if (d % 2 == 0) x += 0xe;
+        else x += 0x14;
+        q->f20 = x;
         q->f22 = a->f30e + w->f1e + a->f312 * (d + 1) - 0x10;
         if (a->f80) {
             q->f24 = d;
@@ -155,8 +160,8 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
             r5 = (Ob *)1;
         }
     }
-    r6 = func_020b1888(b, 0x18);
     r7 = 0;
+    r6 = func_020b1888(b, 0x18);
     if (r4 != 0) {
         u32 t7, t11, n5, n0;
         if (r5) {
@@ -199,8 +204,8 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
             r5->b22 = r7;
         }
     }
-    sp0 = func_020b1888(b, 0xa);
     r7 = 0;
+    sp0 = func_020b1888(b, 0xa);
     if (a->f84 == 1) {
         V *w = *(V **)((u8 *)a + 0x3f0);
         s32 v;

@@ -1,4 +1,7 @@
 #include "types.h"
+#pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
+#pragma opt_common_subs off
 
 typedef struct {
     u32 w0;
@@ -48,39 +51,42 @@ static inline BOOL chk(u32 r, s32 n, u32 m) {
     return (func_020b4e18(r, n) & m) != 0;
 }
 
-#define COPY(L, src, n) \
-    j = 0; \
+#define FIRSTCOPY(L, src, n) \
     goto L##c; \
     L##b: \
-    list[k++] = src[j++]; \
+    work.list[k++] = src[i++]; \
     L##c: \
-    if (j < n) goto L##b;
+    if (i < n) goto L##b;
+
+#define COPY(L, src, n) \
+    i = 0; \
+    goto L##c; \
+    L##b: \
+    work.list[k++] = src[i++]; \
+    L##c: \
+    if (i < n) goto L##b;
 
 void func_ov011_0213ec38(Self *self) {
-    u32 list[0x18];
-    u32 C[12];
-    u32 B[12];
-    u32 A[12];
-    u32 stk[25];
+    struct { u32 stk[25]; struct { u32 A[12]; u32 B[12]; u32 C[12]; } groups; u32 list[24]; } work;
     u32 cur;
-    s32 a, b, c;
-    s32 i, j, k;
+    s32 k, i, a, c, b;
+    s32 flag;
     Item *p;
 
     cur = func_0208abd0();
     self->f4 = 1;
     self->f5 = 1;
     self->f6 = 1;
-    self->n7 = func_020bb9e0(5, 0, list, 0x18);
+    self->n7 = func_020bb9e0(5, 0, work.list, 0x18);
     self->n8 = self->n7;
     self->w4 = alloc(0x70 * self->n7);
     func_02009594(self->w4, 0, (s8)self->n7 * 0x70);
-    func_02009594(A, 0, 0x90);
+    func_02009594(&work.groups, 0, 0x90);
     i = b = c = a = 0;
     goto cond;
 body:
     {
-        u32 v = list[i];
+        u32 v = work.list[i];
         s32 x = 0;
         s32 y = 0;
         if (chk(v, 8, 1) ? 1 : y) {
@@ -93,45 +99,57 @@ body:
             }
         }
         if (x) {
-            A[a++] = list[i];
-        } else if (chk(list[i], 8, 1)) {
-            B[b++] = list[i];
-        } else if (chk(list[i], 8, 4)) {
-            C[c++] = list[i];
+            work.groups.A[a] = work.list[i];
+            a++;
+        } else if (chk(work.list[i], 8, 1)) {
+            work.groups.B[b] = work.list[i];
+            b++;
+        } else if (chk(work.list[i], 8, 4)) {
+            work.groups.C[c] = work.list[i];
+            c++;
         }
     }
     i++;
 cond:
     if (i < self->n7) goto body;
-    if (a > 1) func_0208a780(stk, A, 4, a, func_ov011_0213d448);
-    if (b > 1) func_0208a780(stk, B, 4, b, func_ov011_0213d448);
-    if (c > 1) func_0208a780(stk, C, 4, c, func_ov011_0213d448);
-    func_02009594(list, 0, 0x60);
+    if (a > 1) func_0208a780(work.stk, work.groups.A, 4, a, func_ov011_0213d448);
+    if (b > 1) func_0208a780(work.stk, work.groups.B, 4, b, func_ov011_0213d448);
+    if (c > 1) func_0208a780(work.stk, work.groups.C, 4, c, func_ov011_0213d448);
+    func_02009594(work.list, 0, 0x60);
     k = 0;
-    if (chk(cur, 8, 1)) {
-        COPY(l1, B, b)
-        COPY(l2, A, a)
-        COPY(l3, C, c)
+    flag = chk(cur, 8, 1);
+    i = 0;
+    if (flag) {
+        FIRSTCOPY(l1, work.groups.B, b)
+        COPY(l2, work.groups.A, a)
+        COPY(l3, work.groups.C, c)
     } else if (chk(cur, 8, 4)) {
-        COPY(l4, C, c)
-        COPY(l5, A, a)
-        COPY(l6, B, b)
+        FIRSTCOPY(l4, work.groups.C, c)
+        COPY(l5, work.groups.A, a)
+        COPY(l6, work.groups.B, b)
     } else {
-        COPY(l7, A, a)
-        COPY(l8, C, c)
-        COPY(l9, B, b)
+        FIRSTCOPY(l7, work.groups.A, a)
+        COPY(l8, work.groups.C, c)
+        COPY(l9, work.groups.B, b)
     }
     p = self->w4;
-    for (i = 0; i < self->n7; i++, p++) {
+    i = 0;
+    goto final_cond;
+final_body:
+    {
         self->item[i] = p;
-        p->w0 = list[i];
+        p->w0 = work.list[i];
         p->b6e = func_020b5424(p->w0, 0x2e);
         p->b6f = func_020b5424(p->w0, 0x2f);
-        if (cur == list[i]) {
+        if (cur == work.list[i]) {
             self->w70 = p;
             self->w6c = p;
             self->cur = i;
         }
     }
+    i++;
+    p++;
+final_cond:
+    if (i < self->n7) goto final_body;
     self->w74 = 0;
 }

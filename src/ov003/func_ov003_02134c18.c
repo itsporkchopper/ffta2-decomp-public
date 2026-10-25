@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_strength_reduction off
+
 
 typedef struct { s16 x, y, w, h; } R;
 typedef struct { u8 pad[0xf4]; s32 lx; s32 ly; u8 pad2[0x83a0 - 0xfc]; R r[21]; } G;
@@ -7,8 +9,8 @@ extern u32 func_020cad30(u32 i);
 
 void func_ov003_02134c18(s32 *o0, s32 *o1, s32 *o2, s32 *o3)
 {
-    s32 minX, maxX, minY, maxY;
     u32 i;
+    s32 minX, maxX, minY, maxY;
     G *g;
     s32 lx, ly;
 
@@ -21,19 +23,27 @@ void func_ov003_02134c18(s32 *o0, s32 *o1, s32 *o2, s32 *o3)
     *o3 = zero;
     maxY = maxX;
     minY = minX;
-    for (i = 1; i < 0x15; i++) {
+    i = 1;
+    goto test;
+body:
+    {
         if (func_020cad30(i) == 1) {
             R *r = &data_ov003_0213f0a0->r[i];
             s32 x = r->x;
             s32 xe = x + r->w;
-            s32 y = r->y;
-            s32 ye = y + r->h;
+            s32 y;
+            s32 ye;
             if (maxX < xe) maxX = xe;
             if (minX > x) minX = x;
+            y = r->y;
+            ye = y + r->h;
             if (maxY < ye) maxY = ye;
             if (minY > y) minY = y;
         }
     }
+    i++;
+test:
+    if (i < 0x15) goto body;
     if (maxY == 0x80000001 || maxX == 0x80000001) return;
     if (minY == 0x7fffffff || minX == 0x7fffffff) return;
     g = data_ov003_0213f0a0;

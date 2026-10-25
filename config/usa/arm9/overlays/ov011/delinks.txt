@@ -919,3 +919,7 @@ src/ov011/func_ov011_02143350.c:
 src/ov011/func_ov011_0213bd20.c:
     complete
     .text       start:0x0213bd20 end:0x0213c404
+
+src/ov011/func_ov011_02140904.c:
+    complete
+    .text       start:0x02140904 end:0x02140ab4

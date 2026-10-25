@@ -8,6 +8,8 @@ extern u8 *func_0201db30(int, void *, int, int);
 extern void func_ov004_0213a350(void);
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
 void func_ov004_0213a4c8(Arg *arg, int key, int c, int d)
 {
     int i;
@@ -19,7 +21,8 @@ void func_ov004_0213a4c8(Arg *arg, int key, int c, int d)
     goto c1;
 b1:
     {
-        u8 *s = data_ov004_0213e0c8.p + i * 0x18;
+        u8 *s = data_ov004_0213e0c8.p;
+        s += i * 0x18;
         if (*(u32 *)(s + 0xa58) != 0) {
             if (key == *(s32 *)(s + 0xa5c)) *(u32 *)(s + 0xa6c) = 1;
         }
@@ -41,7 +44,10 @@ d2:
     *(u32 *)(data_ov004_0213e0c8.p + off + 0xa6c) = 0;
     h = func_0201db30(6, func_ov004_0213a350, 0x1000, arg->x);
     *(u8 **)(data_ov004_0213e0c8.p + off + 0xa58) = h;
-    *(u8 **)(*(u8 **)(data_ov004_0213e0c8.p + 0x258 + 0x800 + off) + 8) = data_ov004_0213e0c8.p + 0x258 + 0x800 + off;
+    {
+        u8 *q = data_ov004_0213e0c8.p + 0x258 + 0x800;
+        *(u8 **)(*(u8 **)(q + off) + 8) = q + off;
+    }
     *(s32 *)(data_ov004_0213e0c8.p + off + 0xa60) = c;
     *(s32 *)(data_ov004_0213e0c8.p + off + 0xa64) = d;
 }

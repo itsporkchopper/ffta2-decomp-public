@@ -44,8 +44,8 @@ void func_020b2ff0(u32 a)
     s32 flag;
     s32 k;
     T *o;
-    s32 idx;
     s32 cnt;
+    s32 idx;
     T *cur;
     B *u;
     B *pb;
@@ -118,4 +118,3 @@ inext:
 icond:
     if (i < 0x1c) goto ibody;
 }
-#pragma opt_strength_reduction reset

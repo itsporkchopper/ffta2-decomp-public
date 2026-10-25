@@ -1,5 +1,7 @@
 #include "types.h"
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 
 typedef struct { s32 a; s32 pad[4]; s32 b; } E;
 typedef struct { u8 pad0[0x9a0]; s32 f9a0; u8 pad1[0xa58 - 0x9a4]; E ents[32]; } D0;
@@ -57,11 +59,11 @@ c1:
         goto c2;
 b2:
         {
-            D0 *d = (D0 *)data_ov004_0213e0c8.d;
-            E *e = &d->ents[i];
-            if (e->a != 0) {
-                e->b = 1;
-                func_0201dd54(((D0 *)data_ov004_0213e0c8.d)->ents[i].a);
+            s32 off = i * 0x18;
+            D0 *d = (D0 *)((u8 *)data_ov004_0213e0c8.d + off);
+            if (d->ents[0].a != 0) {
+                d->ents[0].b = 1;
+                func_0201dd54(((D0 *)((u8 *)data_ov004_0213e0c8.d + off))->ents[0].a);
             }
         }
         i++;

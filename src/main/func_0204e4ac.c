@@ -1,6 +1,23 @@
 #include "types.h"
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
 #define R(a) (*(vu32 *)(a))
+#define REG(a) (*(vu32 *)(a))
+static inline void G3_TexImageParam(u32 fmt, u32 gen, u32 s, u32 t, u32 rep, u32 flip, u32 pl0, u32 addr)
+{ REG(0x40004a8) = (addr >> 3) | (fmt << 26) | (gen << 30) | (s << 20) | (t << 23) | (rep << 16) | (flip << 18) | (pl0 << 29); }
+static inline void G3_TexPlttBase(u32 addr, u32 fmt) { REG(0x40004ac) = addr >> (4 - (fmt == 2)); }
+static inline void G3_PolygonAttr(u32 light, u32 mode, u32 cull, u32 id, u32 alpha, u32 misc)
+{ REG(0x40004a4) = light | (mode << 4) | (cull << 6) | misc | (id << 24) | (alpha << 16); }
+static inline void G3_Color(u32 c) { REG(0x4000480) = c; }
+static inline void G3_MtxMode(u32 m) { REG(0x4000440) = m; }
+static inline void G3_PushMtx(void) { REG(0x4000444) = 0; }
+static inline void G3_PopMtx(s32 n) { REG(0x4000448) = n; }
+static inline void G3_Translate(s32 x, s32 y, s32 z) { REG(0x4000470) = x; REG(0x4000470) = y; REG(0x4000470) = z; }
+static inline void G3_Begin(u32 p) { REG(0x4000500) = p; }
+static inline void G3_End(void) { REG(0x4000504) = 0; }
+static inline void G3_TexCoord(s32 s, s32 t) { REG(0x4000488) = (u32)(u16)(s16)(s >> 8) | ((u32)(u16)(s16)(t >> 8) << 16); }
+static inline void G3_Vtx(s16 x, s16 y, s16 z) { REG(0x400048c) = (u32)(u16)x | ((u32)(u16)y << 16); REG(0x400048c) = (u32)(u16)z; }
+
 
 extern void func_02009594(void *p, int v, int n);
 extern void func_02085df8(void *p);
@@ -82,28 +99,29 @@ void func_0204e4ac(O *o, s32 a)
 body:
     {
         u8 *e = o->ent + j * 0x28;
-        s32 lr, r6, k;
+        s32 lr, r6;
+        u8 k;
         if (e[0] == 0) goto out;
-        R(0x4000444) = 0;
+        k = 0;
+        R(0x4000444) = k;
         sc = o->f1a8;
         if (sc == 0x1000) {
             lr = e[1]; r6 = e[2]; R(0x4000470) = lr; R(0x4000470) = r6; R(0x4000470) = 0;
-            R(0x4000488) = PK(*(u32 *)(e + 0x18), *(u32 *)(e + 8));
+            G3_TexCoord(*(s32 *)(e + 0x8), *(s32 *)(e + 0x18));
             R(0x400048c) = 0;
             R(0x400048c) = 0;
-            R(0x4000488) = PK(*(u32 *)(e + 0x1c), *(u32 *)(e + 0xc));
+            G3_TexCoord(*(s32 *)(e + 0xc), *(s32 *)(e + 0x1c));
             R(0x400048c) = e[6] << 16;
             R(0x400048c) = 0;
-            R(0x4000488) = PK(*(u32 *)(e + 0x20), *(u32 *)(e + 0x10));
+            G3_TexCoord(*(s32 *)(e + 0x10), *(s32 *)(e + 0x20));
             R(0x400048c) = (e[6] << 16) | e[5];
             R(0x400048c) = 0;
-            R(0x4000488) = PK(*(u32 *)(e + 0x24), *(u32 *)(e + 0x14));
+            G3_TexCoord(*(s32 *)(e + 0x14), *(s32 *)(e + 0x24));
             R(0x400048c) = e[5];
             R(0x400048c) = 0;
         } else {
             A[j] = (e[5] * sc) >> 12;
             B[j] = (e[6] * sc) >> 12;
-            lr = o->ent[1 - 0x18 + 0x18];
             lr = *((u8 *)o + 0x19);
             r6 = *((u8 *)o + 0x1a);
             if (j < 3) {
@@ -118,16 +136,16 @@ body:
             R(0x4000470) = lr;
             R(0x4000470) = r6;
             R(0x4000470) = 0;
-            R(0x4000488) = PK(*(u32 *)(e + 0x18), *(u32 *)(e + 8));
+            G3_TexCoord(*(s32 *)(e + 0x8), *(s32 *)(e + 0x18));
             R(0x400048c) = 0;
             R(0x400048c) = 0;
-            R(0x4000488) = PK(*(u32 *)(e + 0x1c), *(u32 *)(e + 0xc));
+            G3_TexCoord(*(s32 *)(e + 0xc), *(s32 *)(e + 0x1c));
             R(0x400048c) = (u16)B[j] << 16;
             R(0x400048c) = 0;
-            R(0x4000488) = PK(*(u32 *)(e + 0x20), *(u32 *)(e + 0x10));
+            G3_TexCoord(*(s32 *)(e + 0x10), *(s32 *)(e + 0x20));
             R(0x400048c) = ((u16)B[j] << 16) | (u16)A[j];
             R(0x400048c) = 0;
-            R(0x4000488) = PK(*(u32 *)(e + 0x24), *(u32 *)(e + 0x14));
+            G3_TexCoord(*(s32 *)(e + 0x14), *(s32 *)(e + 0x24));
             R(0x400048c) = (u16)A[j];
             R(0x400048c) = 0;
         }

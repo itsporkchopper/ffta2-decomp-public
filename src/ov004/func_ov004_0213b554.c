@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 
 typedef struct {
     u8 pad[8];
@@ -44,7 +45,7 @@ extern void *func_020b1888(void *, s32);
 extern void func_020b020c(void *, u16, s32);
 extern u16 *func_020e89a0(void);
 extern void func_020afc78(void *, s32, s32);
-extern s32 _s32_div_f(s32);
+extern s32 _s32_div_f(s32, s32);
 extern void func_020b0b90(void *, u8);
 
 s32 func_ov004_0213b554(void *unused, void *a, s32 unused2, s32 idx)
@@ -55,12 +56,12 @@ s32 func_ov004_0213b554(void *unused, void *a, s32 unused2, s32 idx)
     s32 fl;
     Item *it16;
     Item *it;
-    u8 *limits = *(u8 **)((u8 *)data_ov004_0213e0c8.ctx + 0x95c);
     Item11 *i11;
+    u8 *limits = *(u8 **)((u8 *)data_ov004_0213e0c8.ctx + 0x95c);
     Item *it13;
 
     it = func_020b1888(a, 0);
-    func_020b020c(it, (u16)(idx + 0x1bd8), 0);
+    func_020b020c(it, (u16)((u32)idx + 0x1bd8), 0);
     it->f22 = *(u32 *)((u8 *)data_ov004_0213e0c8.ctx + 0x8ef0) & 1;
     v = 0;
     tbl = func_020e89a0();
@@ -82,7 +83,7 @@ s32 func_ov004_0213b554(void *unused, void *a, s32 unused2, s32 idx)
     if ((s32)v >= limits[idx * 4]) {
         fl = 1;
     } else {
-        w = _s32_div_f(w * v);
+        w = _s32_div_f(w * v, limits[idx * 4]);
         fl = 0;
     }
     i11->f10 = w;

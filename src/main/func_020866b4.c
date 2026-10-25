@@ -58,7 +58,7 @@ extern u32 func_020a2804(u32 id);
 extern s32 func_020836e8(u32 a, u16 *p);
 extern s32 func_020859f0(s32 a, s32 b, s32 c);
 extern u16 func_02085a18(s32 y, s32 u, s32 v, u8 *ro, u8 *go, u8 *bo);
-extern void func_020835a4(u32 a, u32 b, u16 *c);
+extern s32 func_020835a4(u32 a, u32 b, u16 *c, u32 size);
 extern s32 func_020d6320(void);
 
 #define CALC(t, vr, vg, vb) { \
@@ -160,7 +160,7 @@ bd2:
     j++;
 cd2:
     if (j < t->n / 2) goto bd2;
-    func_020835a4(1, t->id, t->out);
+    func_020835a4(1, t->id, t->out, t->n);
 skip1:
     node = node->next;
     i++;
@@ -190,7 +190,7 @@ bd5:
         j++;
     cd4:
         if (j < t2->n / 2) goto bd4;
-        func_020835a4(1, t2->id, t2->out);
+        func_020835a4(1, t2->id, t2->out, t2->n);
     }
 nx5:
     k++;

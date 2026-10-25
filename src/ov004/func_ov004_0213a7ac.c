@@ -1,5 +1,6 @@
 #include "types.h"
 
+typedef struct { u8 pad[4]; s8 value; u8 tail[7]; } Row;
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G data_ov004_0213e0c8;
 typedef struct { s16 x; s16 pad; s32 p4; s32 p8; void (*cb)(int); } Arg;
@@ -9,14 +10,15 @@ extern u8 *func_0201db30(int, void *, int, int);
 extern void func_ov004_0213a670(void);
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void func_ov004_0213a7ac(Arg *arg)
 {
     u8 buf[120];
     u8 *pb;
     u8 *pa;
     int i;
-    int w;
     int f;
+    int w;
     int cur;
 
     i = 0;
@@ -31,7 +33,7 @@ c1:
     pb = buf;
     goto c2;
 b2:
-    cur = *(s8 *)(data_ov004_0213e0c8.p + 0xa10 + i * 12 + 4);
+    cur = ((Row *)(data_ov004_0213e0c8.p + 0xa10))[i].value;
     w = -1;
     f = 0;
     if (cur == 0) { w = 3; f = 1; }
@@ -50,7 +52,8 @@ b2:
     *(u8 *)(data_ov004_0213e0c8.p + 0x8c + i) = 0;
     if (f) {
         *(u8 *)(data_ov004_0213e0c8.p + 0x80 + i) = 3;
-        *(u32 *)(data_ov004_0213e0c8.p + 0xb0 + i * 4) = *(u32 *)(data_ov004_0213e0c8.p + 0x98 + i * 4) = 0x3c;
+        *(u32 *)(data_ov004_0213e0c8.p + 0x98 + i * 4) = 0x3c;
+        *(u32 *)(data_ov004_0213e0c8.p + 0xb0 + i * 4) = 0x3c;
         *(u8 *)(data_ov004_0213e0c8.p + 0x8c + i) = 1;
     }
     i++;

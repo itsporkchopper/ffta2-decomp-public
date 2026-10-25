@@ -78,20 +78,24 @@ void func_ov012_02136b54(O *o)
             }
             if (a != 0) {
                 s32 in;
+                s32 qy = y;
+                s32 qx = x;
+                s32 nx;
                 r4 = a->fa4;
-                if (x < r4 || x > a->fac) in = 0;
-                else if (y < a->fa8 || y > a->fb0) in = 0;
+                if (qx < r4 || qx > a->fac) in = 0;
+                else if (qy < a->fa8 || qy > a->fb0) in = 0;
                 else in = 1;
                 if (in != 0) {
                     D *d = a->f9c;
-                    r8 = (y - a->fa8) / d->h96;
-                    r4 = (x - r4) / d->h94;
+                    r8 = (qy - a->fa8) / d->h96;
+                    r4 = (qx - r4) / d->h94;
                     if (r8 > a->f87 - 1) r8 = a->f87 - 1;
+                    nx = a->f88 - 1;
                     a->f98 |= 4;
-                    if (r4 > a->f88 - 1) r4 = a->f88 - 1;
+                    if (r4 > nx) r4 = nx;
                     func_020b2844(a, 0x8000, r8 * a->f88 + r4);
                     func_020b2844(a, 0x8001, r8 * a->f88 + r4);
-                    func_ov012_021366c0(o, 0, r8 | (r4 << 16));
+                    func_ov012_021366c0(o, 0, (u32)r8 | ((u32)r4 << 16));
                     return;
                 }
             }

@@ -1,6 +1,5 @@
 #include "types.h"
 #pragma opt_strength_reduction off
-#pragma opt_common_subs off
 
 typedef struct G {
     u8 pad0[0xe0];
@@ -18,7 +17,7 @@ typedef struct Ent {
     u8 pad0[4]; s8 b4; u8 pad5[3];
     s32 f8;
     u8 padc[4];
-    s8 data[1];
+    s8 data[0x800];
 } Ent;
 typedef struct Hd {
     u16 h0, h2, h4;
@@ -31,7 +30,7 @@ extern void func_02009594(void *, u32, u32);
 extern void *func_020a4120(void *, void *, void *, s32);
 extern u32 func_020a3828(void *, void *, s32);
 extern s32 func_020a3ef4(void);
-extern void func_020a362c(void);
+extern void func_020a362c(void *, void *);
 extern void func_020a36ac(void *, void *, s32, u32);
 extern s32 func_020a34f8(void *, s32);
 
@@ -40,21 +39,21 @@ void func_ov003_02137538(s32 idx, Self *self)
     Hd s;
     G *g;
     Ent *e;
-    s8 *src;
     s32 off;
     s32 i, j, k;
     s32 one;
     void *h;
     u32 r;
+    s8 *src;
 
     g = data_ov003_0213f0a0;
     e = (Ent *)(g->fe0 + idx * 0x810);
     s.h4 = 0x30;
     s.h0 = 0;
     s.h2 = 0x20;
-    s.b7 = 1;
     s.b6 = e->b4;
     src = e->data;
+    s.b7 = 1;
     off = e->f8;
     func_02009594(g->f8370, 0, 0x600);
     i = 0;
@@ -83,7 +82,7 @@ c1:
         data_ov003_0213f0a0->b8374 = r;
         return;
     }
-    func_020a362c();
+    func_020a362c(data_ov003_0213f0a0->f836c, data_ov003_0213f0a0->f8370);
     func_020a36ac(data_ov003_0213f0a0->f836c, src + off, 0x200, data_ov003_0213f0a0->b8374);
     one = 1;
     j = 0;

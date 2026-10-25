@@ -1,8 +1,7 @@
 #include "types.h"
-#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 #pragma opt_propagation off
 #pragma opt_common_subs off
-#pragma opt_strength_reduction off
 typedef struct {
     u32 f0, f4, f8;
     u16 f0c, f0e;
@@ -15,8 +14,8 @@ typedef struct {
     u32 b4 : 1;
 } L;
 typedef struct { u8 pad[0x20]; u32 pad2 : 11; u32 fl : 1; } H;
-typedef struct { u8 pad[0xa8]; u32 list; } Sf;
-typedef struct { u8 pad[8]; s32 f8; u32 pad2; u32 f10; u32 f14; u8 f18, f19, f1a, f1b; } N;
+typedef struct N { struct N *next; struct N *prev; s32 f8; u32 pad2; u32 f10; u32 f14; u8 f18, f19, f1a, f1b; } N;
+typedef struct { N rows[6]; N *list; } Sf;
 extern void func_02009594(void *, u32, u32);
 extern H *func_020cb068(u32);
 extern u32 func_020b5424(u32, u32);
@@ -26,19 +25,19 @@ extern s32 func_02070acc(void *, void *);
 extern u32 func_020709b0(void *, s32);
 extern u32 func_020669c4(u32);
 extern N *func_02082efc(void *);
-extern u32 func_020415a0(u32, N *);
+extern N *func_020415a0(N *, N *);
 extern u8 *func_020b4e18(u32, u32);
 
 void func_02082f30(u32 self, Sf *out_, u32 r7_, u8 *r6_, s32 n, u16 h)
 {
     u8 buf[0xb0];
     L l;
+    u32 r9;
     u32 r4;
     s32 i;
     u8 *r6 = r6_;
     u32 r7 = r7_;
     Sf *out = out_;
-    u32 r9;
     u32 r10;
     N *e;
     u8 v8;

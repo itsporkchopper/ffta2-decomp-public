@@ -13,11 +13,11 @@ typedef struct {
 
 void func_ov004_0213aad0(int idx)
 {
-    int x;
     int y;
     u8 *P = data_ov004_0213e0c8.p;
     E *e = (E *)(P + 0xa10) + idx;
     int v;
+    int x;
 
     y = x = 0;
     switch (*(u32 *)(P + idx * 4 + 0x68)) {
@@ -27,7 +27,7 @@ void func_ov004_0213aad0(int idx)
     case 3:
         if (*(s8 *)(P + idx + 0x92) != 100) {
             y = 5;
-            x = *(s32 *)(P + *(s8 *)(P + 0x96d) * 4 + 0xf0) - *(s32 *)(P + 0x60);
+            x = (s32)(*(u32 *)(P + *(s8 *)(P + 0x96d) * 4 + 0xf0) - *(u32 *)(P + 0x60));
         }
         v = 6;
         break;

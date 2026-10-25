@@ -14,8 +14,10 @@ extern s32 func_02020000(H *h);
 extern void func_0201ffe8(H *h);
 extern void func_0201f188(void *p);
 
+#pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
+#pragma opt_propagation off
 void func_ov003_02138ecc(Obj *obj, s8 *dst, s32 w, s32 start, s32 end, void *buf)
 {
     goto test;
@@ -23,9 +25,9 @@ body:
     if (data_ov003_0213f0a0->t[start].f != 0 && func_020d0bf8(start + 0x6a) != 0) {
         H *h;
         Img *im;
+        s32 y;
         s8 *src;
         s32 half;
-        s32 y;
         func_02013f5c(buf, data_ov003_0213f014, start);
         h = func_0201fe48(buf, 6);
         im = h->img;
@@ -35,10 +37,10 @@ body:
             }
             obj->cb(1);
         }
+        y = 0;
         func_0201ffe8(h);
         half = w / 2;
         src = im->d;
-        y = 0;
         goto ytest;
 ybody:
         {
@@ -60,4 +62,3 @@ ytest:
 test:
     if (start <= end) goto body;
 }
-#pragma opt_strength_reduction reset

@@ -5,7 +5,7 @@ extern s8 data_021318a4;
 
 extern u8 *func_020e89a0(void);
 extern s32 func_020d0c50(s32);
-extern s32 func_020e8ab8(s32);
+extern u32 func_020e8ab8(s32);
 extern s32 func_020e88e8(s32);
 extern void func_ov005_02133038(s32);
 extern void func_ov005_02134778(s32);
@@ -29,19 +29,20 @@ extern void func_02102670(void *, s32);
     *(s32 *)(data_ov005_02138dc0 + 0x390 + nn * 4) = (r); \
 } while (0)
 
-#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 void func_ov005_02135004(s32 a, s32 b, s32 c)
 {
     u8 *g;
     u8 *r5;
     u8 *s0c;
-    s32 x8;
+    u32 x8;
     s32 i;
     s32 t;
-    s32 icon;
     s32 v;
     s32 off;
     s32 w;
+    s32 icon;
     u8 *q;
     s32 m1;
     u16 *r8;
@@ -67,12 +68,18 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
     if (b != 0) {
         icon = 0;
         t = func_020d0c50(0x16);
-        switch (t) {
-        case 2: icon = 0x3ea3; break;
-        case 5: icon = 0x3ea4; break;
-        case 9: icon = 0x3ea5; break;
-        case 10: icon = 0x3ea6; break;
-        case 0x11: icon = 0x3ea7; break;
+        if (t <= 10) {
+            switch (t) {
+            case 0: case 1: break;
+            case 2: icon = 0x3ea3; break;
+            case 3: case 4: break;
+            case 5: icon = 0x3ea4; break;
+            case 6: case 7: case 8: break;
+            case 9: icon = 0x3ea5; break;
+            case 10: icon = 0x3ea6; break;
+            }
+        } else if (t == 0x11) {
+            icon = 0x3ea7;
         }
         if (icon != 0) {
             s32 r = func_ov005_021346bc(icon, 0, 0, 1);
@@ -200,4 +207,3 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
         func_02102670(data_ov005_02138dc0 + 0xb4, 0);
     }
 }
-#pragma opt_strength_reduction reset
