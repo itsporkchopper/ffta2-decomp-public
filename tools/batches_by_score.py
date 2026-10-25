@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write second-pass batches grouped by how close each draft is.
 
-    batches_by_score.py [FIRST_NUMBER] [--scores FILE]
+    batches_by_score.py [FIRST_NUMBER] [--scores FILE] [--skip-batches A-B,C,...]
 
 Scores every unmatched function over 4 bytes with `match.py score` (or reads
 FILE, lines `name module size score|nodraft`), then writes
@@ -62,6 +62,17 @@ def main(argv: list[str]) -> int:
         i = args.index("--scores")
         scores_file = Path(args[i + 1])
         del args[i:i + 2]
+    skip = set()
+    if "--skip-batches" in args:
+        # Functions in batches another agent is still working on.
+        i = args.index("--skip-batches")
+        for part in args[i + 1].split(","):
+            a, _, b = part.partition("-")
+            for n in range(int(a), int(b or a) + 1):
+                f = ROOT / "build" / "batches" / f"{n:03d}.txt"
+                if f.exists():
+                    skip |= {l.split()[0] for l in f.read_text().splitlines() if l.strip()}
+        del args[i:i + 2]
     if args:
         first = int(args[0])
 
@@ -80,7 +91,7 @@ def main(argv: list[str]) -> int:
     buckets = {g: [] for g, _ in GROUPS}
     score_lines = []
     for s in sorted(syms.values(), key=lambda s: (s.module, s.addr)):
-        if s.kind != "function" or s.name in done or s.size <= 4 or s.name in asm:
+        if s.kind != "function" or s.name in done or s.size <= 4 or s.name in asm or s.name in skip:
             continue
         if s.module == "main" and s.mode == "thumb" and s.addr < 0x02000800:
             continue
@@ -114,7 +125,10 @@ def main(argv: list[str]) -> int:
             print(f"{n:03d} {g} {len(chunk)}")
             index.append(f"{n:03d} {g} {len(chunk)}\n")
             n += 1
-    (out / "index.txt").write_text("".join(index))
+    idx = out / "index.txt"
+    kept = [l + "\n" for l in (idx.read_text().splitlines() if idx.exists() else [])
+            if l.split() and l.split()[0].isdigit() and int(l.split()[0]) < first]
+    idx.write_text("".join(kept + index))
     return 0
 
 
