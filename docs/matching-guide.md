@@ -612,6 +612,28 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Runtime helpers and soft float
 
+- `_u32_div_f` at 02019f48 returns quotient in r0 and remainder in r1.
+  When both are live, an `extern u64 _u32_div_f(u32, u32)` view captures
+  the pair: low32 is quotient, high32 is remainder. Its zero-divisor
+  path returns the original dividend and remainder0. In 0210ea44,
+  retaining that behavior for a wrapped power of ten, byte counters,
+  and explicit unsigned coordinate arithmetic reached unmatched4/+4;
+  native modulo with a possibly zero divisor was rejected (batch813).
+- Narrowing a proven modulo256 local counter can still change arithmetic
+  promotions. Keep `f * (u32)n` when the ROM wraps full-word coordinate
+  multiplication; `f * n` with a byte n can introduce signed overflow
+  for full signed d/f inputs (0210ea44, batch813).
+- For LSL8/ASR16 results whose low16 bits alone are packed, those bits
+  are `((u32)v >> 8) & 0xffff`. Cast a u16 high half to u32 before
+  shifting16; its ordinary int promotion can otherwise overflow.
+  These full-domain spellings retained every MMIO write in the ov000
+  vertex builders; 01ffb53c reached unmatched74/+8 (batch813).
+- Check output-writing preconditions before assuming a getter initializes
+  stack locals. 0208fac0 leaves its two halfword outputs untouched when
+  data_0212eea8 is null or its header is below2. The original 01ffc3f8
+  and 01ffcab4 callers still read those slots. Preserve that inherited
+  path and record the active-cursor precondition; do not add zeros or
+  claim unconditional definedness (batch813).
 - Operators call helpers by name; calling one by its func_ name only
   reproduces plain add/sub/mul/div, and `sum = sum / cnt` gives a
   different register web than calling `_s32_div_f` (batch 333).
