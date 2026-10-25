@@ -9,9 +9,12 @@ s32 func_020f4d88(u32 a, u8 *out, s32 max)
 {
     u32 fl;
     s32 i;
+    u32 filter;
     s32 n;
     i = n = 0;
-    fl = a & 0x80000000;
+    fl = a;
+    fl = fl & 0x80000000;
+    filter = fl;
     goto cond;
 body:
     {
@@ -20,7 +23,7 @@ body:
             if (data_02131b60.f8 != 0) goto next;
         }
         if (func_020f216c(r, a) == 0) goto next;
-        if (fl != 0) {
+        if (filter != 0) {
             if (func_020cb344((u16)i)->b4 != 4) goto next;
         }
         if (out != 0) out[n] = i;
