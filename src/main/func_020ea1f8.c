@@ -142,12 +142,12 @@ void func_020ea1f8(T1 *a, X *ctx, M *c)
     if (w->fc != 0 && ((c->f4->bits << 23) >> 28) != 0) {
         t2.f30 = w->f10;
     } else {
-        t2.f30 = ctx->f14 + (c->f0->h2 << 4);
+        t2.f30 = (c->f0->h2 << 4) + ctx->f14;
     }
     if (w->f18 != 0) {
         p11 = w->f18(ctx, c);
     } else {
-        p11 = ctx->f10 + (c->f0->h4 << 4);
+        p11 = (c->f0->h4 << 4) + ctx->f10;
     }
     acc = 0;
     ret0 = func_ov000_01ffcf68();

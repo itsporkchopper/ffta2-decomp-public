@@ -5,9 +5,10 @@ extern void func_020835a4(s32 a, s32 b, u16 *c);
 
 void func_02040d84(S *s, u8 *m)
 {
+    s32 dummy_;
     u16 *src;
-    u16 *dst;
     u32 i;
+    u16 *dst;
     if (s == 0) {
         return;
     }
@@ -17,12 +18,13 @@ void func_02040d84(S *s, u8 *m)
     goto cond;
 body:
     {
-        s32 v = *src++;
-        s32 r = (v & 0x1f) * m[0];
-        s32 g = ((v >> 5) & 0x1f) * m[1];
-        s32 b = ((v >> 10) & 0x1f) * m[2];
-        *dst = (u16)(g / 31) << 5 | (u16)(b / 31) << 10 | (u16)(r / 31);
-        dst++;
+        u16 c;
+        u16 r, g, b;
+        c = *src++;
+        g = (s16)((c >> 5) & 0x1f) * m[1] / 31;
+        r = (s16)(c & 0x1f) * m[0] / 31;
+        b = (s16)((c >> 10) & 0x1f) * m[2] / 31;
+        *dst++ = r | ((b << 10) | (g << 5));
     }
     i++;
 cond:

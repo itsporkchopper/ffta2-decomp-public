@@ -44,8 +44,8 @@ extern void func_02025924(void);
 extern s32 func_02021c4c(void);
 extern void func_02026fa0(u32);
 extern void func_020228ac(void);
-extern void func_0206dcc8(void);
-extern void func_0206dcf8(void);
+extern void func_0206dcc8(u32);
+extern void func_0206dcf8(u32);
 extern void func_0206dd60(s32);
 extern u8 *func_020672ec(void);
 extern void func_0205e984(void *, u32);
@@ -68,6 +68,7 @@ extern s32 _s32_div_f(s32, s32);
 
 void func_020264fc(void)
 {
+    u32 key;
     u8 n;
     u8 oi;
     u32 *list;
@@ -103,10 +104,10 @@ void func_020264fc(void)
         n = 0;
         goto c1;
     b1:
-        func_0206dcc8();
+        func_0206dcc8(key);
         n++;
     c1:
-        if (data_0212830c[n] != 0) goto b1;
+        if ((key = data_0212830c[n]) != 0) goto b1;
         data_02128308.b34 = data_02128308.b34 - 1;
         if (data_02128308.b34 < 1) {
             data_02128308.b34 = 1;
@@ -116,18 +117,18 @@ void func_020264fc(void)
         n = 0;
         goto c2;
     b2:
-        func_0206dcf8();
+        func_0206dcf8(key);
         n++;
     c2:
-        if (data_0212830c[n] != 0) goto b2;
+        if ((key = data_0212830c[n]) != 0) goto b2;
     } else if (data_02128308.b0 == 2) {
         n = 0;
         goto c3;
     b3:
-        func_0206dcc8();
+        func_0206dcc8(key);
         n++;
     c3:
-        if (data_0212830c[n] != 0) goto b3;
+        if ((key = data_0212830c[n]) != 0) goto b3;
         data_02128308.b34 = data_02128308.b34 + 1;
         if (data_02128308.b34 > 0x1f) {
             data_02128308.b34 = 0x1f;
@@ -137,10 +138,10 @@ void func_020264fc(void)
         n = 0;
         goto c4;
     b4:
-        func_0206dcf8();
+        func_0206dcf8(key);
         n++;
     c4:
-        if (data_0212830c[n] != 0) goto b4;
+        if ((key = data_0212830c[n]) != 0) goto b4;
     }
 
     if (data_02128340.f0 == 1) {
@@ -255,7 +256,7 @@ void func_020264fc(void)
                     }
                     k++;
                 gc:
-                    cnt = data_02128584[oi].n;
+                    cnt = ((volatile u32 *)&data_02128584[oi].n)[0];
                     if (k < (cnt >> 1)) goto gb;
                     func_020835a4(1, func_0205ebfc(list), (u32)data_02128590[oi].h, cnt);
                 }
