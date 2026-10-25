@@ -2169,3 +2169,6 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   build/reports/round_915_946/925/evidence.json. When CMPNE follows LSRS,
   track the incoming Z flag: BEQ can skip both the flag-clear path and the
   equal-type path.
+- Batch 926 (far-big, 0/1): Detailed unchanged source hashes, new-versus-
+  prior variants, full call/layout audit and required search log are in
+  build/reports/round_915_946/926/evidence.json.
