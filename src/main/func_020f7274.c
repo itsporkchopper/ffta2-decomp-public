@@ -31,7 +31,7 @@ typedef struct {
     void *fd4;
     void *fd8;
 } O;
-extern struct { u32 pad; T *p; } data_02131b7c;
+extern struct { u32 pad; T *p; } data_02131b7c[];
 extern u8 data_0211b3ec[][3];
 extern char abs_0000b00a[];
 extern char abs_0000b05f[];
@@ -89,12 +89,12 @@ s32 func_020f7274(O *o, u32 st)
         break;
     }
     case 3:
-        o->fcc = func_020f7054(data_02131b7c.p->b0, o->b88 - 0, o->fc8);
+        o->fcc = func_020f7054(data_02131b7c[0].p->b0, o->b88 - 0, o->fc8);
         break;
     case 4: {
         s32 r;
         func_020f7164(o);
-        r = func_ov007_0213e5c0(o->b88, data_02131b7c.p->b0);
+        r = func_ov007_0213e5c0(o->b88, data_02131b7c[0].p->b0);
         func_02009594(&sb, 0, 8);
         sb.fl0 = 1;
         sb.fl1 = 1;
@@ -103,7 +103,7 @@ s32 func_020f7274(O *o, u32 st)
         break;
     }
     case 5:
-        o->fcc = func_020f7054(data_02131b7c.p->b0, o->b88, o->fc8);
+        o->fcc = func_020f7054(data_02131b7c[0].p->b0, o->b88, o->fc8);
         break;
     case 7:
         func_020f677c(o->fcc);
@@ -111,7 +111,7 @@ s32 func_020f7274(O *o, u32 st)
         break;
     case 8:
         if (o->fd0 != 0) func_ov007_0213dedc(o->fd0);
-        o->fd0 = func_ov007_0213d7bc(data_02131b7c.p->b1, (u8 *)data_02131b7c.p + 0xc, *(u32 *)((u8 *)data_02131b7c.p + 0x454));
+        o->fd0 = func_ov007_0213d7bc(data_02131b7c[0].p->b1, (u8 *)data_02131b7c[0].p + 0xc, *(u32 *)((u8 *)data_02131b7c[0].p + 0x454));
         break;
     case 10:
         func_ov007_0213dda4(o->fd0);
@@ -120,7 +120,7 @@ s32 func_020f7274(O *o, u32 st)
         if (o->fd4 != 0) func_ov007_0213dedc(o->fd4);
         func_02009594(&sc, 0, 4);
         o->f84_3 = func_020f71e4(o);
-        p = data_02131b7c.p;
+        p = data_02131b7c[0].p;
         sc.fl0 = o->f84_3;
         o->fd4 = func_ov007_0213d91c(p->b2, p->h4, &sc, p->f45c);
         break;
@@ -131,9 +131,9 @@ s32 func_020f7274(O *o, u32 st)
         s32 r4;
         u32 r5;
         r4 = 1;
-        o->b80 = func_ov007_0213df34(data_02131b7c.p->h4, o->b88 + 0x20 - 0 , 0);
-        if (data_02131b7c.p->b3 == 4) r4 = 0;
-        if (r4 != 0 && o->b80 != 0) func_ov007_0213df34(data_02131b7c.p->h4, (u8 *)o + 0xa8, 1);
+        o->b80 = func_ov007_0213df34(data_02131b7c[0].p->h4, o->b88 + 0x20 - 0 , 0);
+        if (data_02131b7c[0].p->b3 == 4) r4 = 0;
+        if (r4 != 0 && o->b80 != 0) func_ov007_0213df34(data_02131b7c[0].p->h4, (u8 *)o + 0xa8, 1);
         func_020f65f8((u8 *)o + 0xa8);
         if (r4 != 0) {
             switch (o->b80) {

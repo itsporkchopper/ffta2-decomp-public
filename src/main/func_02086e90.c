@@ -50,7 +50,7 @@ s32 func_02086e90(A *a)
                     goto n1;
                 }
             }
-            if (a->mode == 2) goto n1;
+            if (a->mode == 2) { if (a == 0) goto n1; goto n1; }
 n1:
             ;
         } else {
@@ -75,7 +75,7 @@ n1:
                     goto n2;
                 }
             }
-            if (a->mode == 2) goto n2;
+            if (a->mode == 2) { if (a == 0) goto n2; goto n2; }
 n2:
             ;
         } else {

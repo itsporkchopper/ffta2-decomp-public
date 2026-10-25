@@ -1,7 +1,10 @@
-#include "types.h"
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
+#include "types.h"
 
 typedef struct { u16 a, b; } Pr;
+typedef struct { u8 low : 4; u8 bit4 : 1; } FlagA1;
 typedef struct { s32 a; s32 pad[4]; s32 b; } E;
 typedef struct {
     u8 pad0[0x34];
@@ -146,12 +149,14 @@ wa:
     if (func_ov004_0213364c() == 0) goto wa1;
     p10 = &DD->pair[0].a;
     {
-        Pr *src = (Pr *)(func_02083330() + 0x1ec + 0x2800);
-        Pr *dst = (Pr *)p10;
-        u32 n = 5;
+        u32 n;
+        Pr *dst;
+        Pr *src;
+        src = (Pr *)(func_02083330() + 0x1ec + 0x2800);
+        dst = (Pr *)p10;
+        n = 5;
         do {
-            dst->a = src->a;
-            dst->b = src->b;
+            *dst = *src;
             src++;
             dst++;
         } while (--n);
@@ -165,7 +170,7 @@ bs:
 cs:
     if (i < 5) goto bs;
 fs:
-    DD->k2 = i;
+    ((volatile G *)&data_ov004_0213e0c8)->d->k2 = i;
     h14 = func_0201db30(6, func_ov004_0213a2c4, 0x1000, a->x);
     func_ov004_02133c7c(a);
     func_ov004_02133d98(data_021318a6);
@@ -176,7 +181,7 @@ top:
     if (func_ov004_0213932c(a) != 0) goto end;
     DD->cnt = 0;
     DD->h34 = func_020b1cfc(0, 0x7c, func_ov004_02135ca4, 0);
-    if (!((g[0xa1] >> 4) & 1)) {
+    if (((FlagA1 *)(g + 0xa1))->bit4 == 0) {
         DD->h38 = func_020b1cfc(0, 0x80, func_ov004_02136420, 0);
     }
     func_ov004_0213a02c(a);
@@ -234,17 +239,17 @@ loop:
             s32 x = func_020ca7b4((u8 *)DD + 0x8dac, b1d, b1c, 4);
             s32 v = 0;
             switch (x) {
-            case 0: v = 0x400; break;
-            case 1: v = 0x800; break;
             case 2: v = 1; break;
             case 3: v = 2; break;
+            case 5: v = 0x100; break;
+            case 0: v = 0x400; break;
+            case 1: v = 0x800; break;
             case 4:
                 if (s0 & 4) {
                     v = 8;
                     func_020ca4ac();
                 }
                 break;
-            case 5: v = 0x100; break;
             }
             if (v != 0) {
                 if (s0 & 4) keys |= v;
@@ -305,16 +310,14 @@ after:
     if (DD->f9f0 == 0) {
         if (s18 == 0) {
             u8 *e = DD->tbl + data_021318a6 * 0x1c;
+            s32 lim;
             for (;;) {
-                s32 lim;
                 DD->cnt++;
                 lim = *(u16 *)(e + 8);
-                if (DD->cnt >= lim) {
-                    DD->cnt = lim;
-                    break;
-                }
+                if (DD->cnt >= lim) break;
                 a->cb(1);
             }
+            DD->cnt = lim;
         }
         i = 0;
         goto c6;

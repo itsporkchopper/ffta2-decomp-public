@@ -20,7 +20,7 @@ extern s32 func_020ed764(u32 a, u32 b, u32 x, u32 y, u32 px, u32 py, u32 f5, Res
 extern s32 func_020c0fa0(void *s, u8 *base, u32 n, u32 b, u32 x, u32 y, u32 z);
 extern u8 *func_020c2910(S *s, u32 x, u32 y);
 extern u8 *func_020c4bec(S *s);
-extern u8 func_0201eb88(u32 a);
+extern u32 func_0201eb88(u32 a);
 
 #pragma opt_strength_reduction off
 s32 func_020c4f6c(S *s, u32 a, u32 c, s32 flag)

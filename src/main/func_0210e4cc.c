@@ -123,9 +123,9 @@ b1:
         off = i * 0x28;
         e = data_0213279c + off;
         func_02009594(e, 0, 0x28);
-        *(u32 *)(data_021327b8 + off) = -1;
-        *(u32 *)(data_021327bc + off) = 5;
-        *(u32 *)(e + 0x24) |= 2;
+        *(volatile u32 *)(data_021327b8 + off) = -1;
+        *(volatile u32 *)(data_021327bc + off) = 5;
+        *(volatile u32 *)(data_0213279c + off + 0x24) |= 2;
         func_02101bc0(e, i + 0x2c, 0);
         i++;
 c1:

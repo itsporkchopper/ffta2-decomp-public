@@ -8,7 +8,7 @@ extern s32 func_020b5424(u32 a, u32 b);
 extern s32 func_020c0300(u32 a, u32 b, u32 x, u32 y);
 extern u8 *func_020c2910(S *s, u32 x, u32 y);
 extern E *func_020c4bec(S *s);
-extern u8 func_0201eb88(u32 a);
+extern u32 func_0201eb88(u32 a);
 
 #pragma opt_lifetimes off
 #pragma opt_common_subs off

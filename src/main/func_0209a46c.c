@@ -19,7 +19,7 @@ extern u32 func_02093c1c(void);
 extern void func_02085078(u32 a, u32 b, u32 c, void *d);
 extern void func_02084e74(u32 a, void *b);
 extern u32 func_02054da8(void *a, void *b);
-extern void func_0205370c();
+extern void func_0205370c(s32);
 extern s32 func_0205355c(u32 a);
 extern void func_0205361c(void *p);
 extern void func_020991a8(S *s);
@@ -82,6 +82,7 @@ void func_0209a46c(S *s)
         w.f18 = 0;
         w.f12 = 0x40;
         w.f1c = 1;
+        w.f12 = 0x40;
         w.f0 = 1;
         w.f4 = 0;
         w.f8 = 1;
@@ -89,8 +90,9 @@ void func_0209a46c(S *s)
         w.b3 = 0;
         w.f10 = 0x7fff;
         w.b5 = 1;
-        o->f8 = func_02054da8(&w, b);
-        func_0205370c();
+        { u32 id = func_02054da8(&w, b);
+        o->f8 = id;
+        func_0205370c(id); }
         o->fd = 2;
         break;
     }

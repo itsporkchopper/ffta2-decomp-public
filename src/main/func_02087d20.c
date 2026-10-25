@@ -6,7 +6,7 @@ extern struct { u8 pad[0x2b6]; u8 f2b6; u8 f2b7; } data_0212eb3c;
 extern E data_0212eb70[];
 extern u16 data_0212ead0[];
 extern void func_02009594(void *p, u32 v, u32 n);
-extern s32 func_020859f0(void);
+extern s32 func_020859f0(s32 a, s32 b, s32 c);
 extern void func_02085a18(s32 a, s32 b, s32 c, u8 *r, u8 *g, u8 *bl);
 extern void func_02007b7c(void *p, u32 n);
 extern void func_02006190(void);
@@ -23,6 +23,7 @@ void func_02087d20(u16 *src, u32 dst, u32 n)
     u8 g;
     u8 b;
     s32 n1;
+    s32 red, green, blue;
 
     if (data_0212eb3c.f2b7 != 1 || n != 0x40) {
         return;
@@ -40,10 +41,13 @@ c1:
     i = 0;
     goto c2;
 b2:
-    r = ((volatile u16 *)src)[i] & 0x1f;
-    g = ((((volatile u16 *)src)[i] & 0x3e0) >> 5) & 0xff;
-    b = ((((volatile u16 *)src)[i] & 0x7c00) >> 10) & 0xff;
-    func_02085a18(func_020859f0(), -0x2d2b, 0x1bbb, &r, &g, &b);
+    red = ((volatile u16 *)src)[i] & 0x1f;
+    r = red;
+    green = ((((volatile u16 *)src)[i] & 0x3e0) >> 5) & 0xff;
+    g = green;
+    blue = ((((volatile u16 *)src)[i] & 0x7c00) >> 10) & 0xff;
+    b = blue;
+    func_02085a18(func_020859f0(red, green, blue), -0x2d2b, 0x1bbb, &r, &g, &b);
     data_0212ead0[i] = r | (g << 5) | (b << 10);
     i++;
 c2:

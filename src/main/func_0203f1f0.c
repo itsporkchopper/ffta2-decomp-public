@@ -23,7 +23,7 @@ void func_0203f1f0(u8 *e, u32 v)
 {
     u32 k;
     u32 z;
-    Slot *p;
+    u32 off;
     s32 s;
     s32 *row;
     u32 i;
@@ -41,13 +41,14 @@ b:
         if (s != 0) {
             *(s32 *)(e + ((T *)(e + 0x100))->f40 * 0x44 + 0x30) = s;
         }
-        ((Slot *)e)[i].b[0x60] = z;
-        ((Slot *)e)[i].b[0x61] = z;
-        *(u16 *)(((Slot *)e)[i].b + 0x62) = z;
-        *(u16 *)(e + 0x66 + i * 0x44) &= ~8;
-        *(u16 *)(((Slot *)e)[i].b + 0x64) = z;
-        ((Slot *)e)[i].b[0x5a] = k;
-        *(u16 *)(((Slot *)e)[i].b + 0x58) = 0xffff;
+        off = i * 0x44;
+        ((Slot *)(e + off))->b[0x60] = z;
+        ((Slot *)(e + off))->b[0x61] = z;
+        *(u16 *)(((Slot *)(e + off))->b + 0x62) = z;
+        *(u16 *)(e + 0x66 + off) &= ~8;
+        *(u16 *)(((Slot *)(e + off))->b + 0x64) = z;
+        ((Slot *)(e + off))->b[0x5a] = k;
+        *(u16 *)(((Slot *)(e + off))->b + 0x58) = 0xffff;
         *(s16 *)(e + 0x140) += 1;
     }
     i++;

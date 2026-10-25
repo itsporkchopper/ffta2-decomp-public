@@ -1,6 +1,6 @@
 #include "types.h"
 #pragma opt_lifetimes off
-extern u32 func_02062228(u32 a);
+extern u32 func_02062228(u32 a, u32 b);
 extern s32 func_02063414(u32 a, u32 b);
 extern s32 func_020635d0(u32 a, s32 b);
 extern u32 func_0201eb88(u32 a);
@@ -24,7 +24,7 @@ void func_020c304c(u32 *o0, u32 q0)
     u8 *e;
     o = o0;
     q = q0;
-    f = func_02062228(*o);
+    f = func_02062228(*o, q);
     if (f != 0) {
         if (func_02063414(*o, q) == 0) return;
     }

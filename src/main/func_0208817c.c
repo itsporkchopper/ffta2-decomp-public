@@ -27,6 +27,7 @@ void func_0208817c(void)
     u16 t;
     u32 z;
     u32 d;
+    u32 v4;
 
     if (data_0212eacc.f44 == 0) {
         return;
@@ -34,13 +35,14 @@ void func_0208817c(void)
     func_02009594(&s, 0, 0x54);
     c = 0x7fff;
     s.c[3] = c;
-    t = s.c[3];
-    s.f4 = data_0212eacc.f48;
+    t = ((volatile S *)&s)->c[3];
+    v4 = *(volatile u32 *)&data_0212eacc.f48;
     i = 0;
     s.c[2] = t;
     s.c[1] = t;
     s.c[0] = t;
     s.f20 = 0;
+    s.f4 = v4;
     s.fc = 0x100000;
     s.f10 = 0xc0000;
     switch (data_0212eacc.f44) {

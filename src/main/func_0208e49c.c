@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 f0; u8 f4; u8 p5[7]; u32 f0c, f10, f14, f18, f1c, f20, f24, f28, f2c, f30; } Q;
 typedef struct { u16 b0 : 1; u16 r : 15; } W;
-typedef struct { s16 x; W w; } V;
+typedef struct { s16 x; u16 b0 : 1; } V;
 typedef struct { s16 x, y; u16 f4, f6, f8; u8 fa, fb; u32 fc; V v[4][2]; } O;
 typedef struct { u8 lo : 4; u8 hi : 4; } N;
 extern s32 func_0208e32c(Q *);
@@ -11,6 +11,7 @@ extern void *func_0208b124(void *, s32, s32);
 extern s32 func_0208e3b8(O *, u8 *);
 extern void func_0208d128(s32, O *, s32);
 
+#pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 void func_0208e49c(u8 *a, void *b)
 {
@@ -44,8 +45,8 @@ b2:
         s32 c;
         if (((N *)((u8 *)r4 + 8))[i].lo & (1 << j)) vc = (a[0] + 1) * 32 + 0x10; else vc = a[0] * 32 + 0x10;
     }
-    ((V *)((u8 *)o.v + (j * 8 + i * 4)))->x = vc + v8;
-    if (((N *)((u8 *)r4 + 8))[i].hi & (1 << j)) ((W *)((u8 *)&o.v[0][0].w + j * 8 + i * 4))->b0 = 1;
+    o.v[j][i].x = vc + v8;
+    if (((N *)((u8 *)r4 + 8))[i].hi & (1 << j)) o.v[j][i].b0 = 1;
     j++;
 c2:
     if (j < o.fb) goto b2;

@@ -17,6 +17,7 @@ extern void func_02102d6c(void *a, u32 b, s32 c, s32 d, u32 e, void *f, u32 g);
 extern void func_0205361c(void *p);
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void func_ov008_021387d0(void)
 {
     s32 i;
@@ -27,11 +28,12 @@ void func_ov008_021387d0(void)
 b1:
     id = (u16)(data_ov008_02139b6a[i] + 0x4687);
     r = func_02085498(id, 0);
-    func_02102d6c(&data_ov008_02139b78[i], id, (s16)(data_ov008_02139c6c[0] - r), data_ov008_02139c6e[i], 1, &data_ov008_02139b94[i], 0);
+    r = (s16)(data_ov008_02139c6c[0] - r);
+    func_02102d6c(&data_ov008_02139b78[i], id, r, data_ov008_02139c6e[i], 1, &data_ov008_02139b94[i], 0);
     i++;
 c1:
-    if (i < data_ov008_02139b60.f11) goto b1;
-    i = data_ov008_02139b60.f11;
+    if (i < (r = data_ov008_02139b60.f11)) goto b1;
+    i = r;
     goto c2;
 b2:
     func_0205361c(&data_ov008_02139b78[i]);
@@ -40,4 +42,3 @@ b2:
 c2:
     if (i < 3) goto b2;
 }
-#pragma opt_strength_reduction reset

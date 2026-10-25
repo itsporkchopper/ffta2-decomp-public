@@ -5,10 +5,10 @@ extern void func_02048528(u32 a, u32 b, u32 c, u32 d);
 extern void func_0205eca8(void *o);
 extern void func_0205deb0(void *o, u32 b, u32 x);
 extern void func_0205ba54(void *o);
-extern void func_020489bc(u32 a);
-extern void func_020489dc(u32 a);
-extern void func_020489fc(u32 a);
-extern void func_02048a1c(u32 a);
+extern void func_020489bc(u32 a, u32 b, u32 c, u32 d);
+extern void func_020489dc(u32 a, u32 b, u32 c, u32 d);
+extern void func_020489fc(u32 a, u32 b, u32 c, u32 d);
+extern void func_02048a1c(u32 a, u32 b, u32 c, u32 d);
 extern void func_02009650(u32 a, u32 b, u32 c);
 
 typedef struct {
@@ -51,22 +51,22 @@ void func_0205def4(O *o, u32 x)
             break;
         case 2:
             if (t == 0) break;
-            func_020489bc(a);
+            func_020489bc(a, b, x, t);
             func_0205ba54(o);
             break;
         case 3:
             if (t == 0) break;
-            func_020489dc(a);
+            func_020489dc(a, b, x, t);
             func_0205ba54(o);
             break;
         case 4:
             if (t == 0) break;
-            func_020489fc(a);
+            func_020489fc(a, b, x, t);
             func_0205ba54(o);
             break;
         case 5:
             if (t == 0) break;
-            func_02048a1c(a);
+            func_02048a1c(a, b, x, t);
             func_0205ba54(o);
             break;
         default:

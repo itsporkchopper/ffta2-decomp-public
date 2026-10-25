@@ -10,8 +10,9 @@ extern s32 func_020636dc(s32 a, s32 b, u8 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u3
 typedef struct { u32 pad : 10; u32 b10 : 1; } F28;
 typedef struct { u32 w[4]; u32 f10[3]; u32 f1c[3]; F28 f28; } E;
 #pragma opt_strength_reduction off
-
 #pragma opt_propagation off
+#pragma opt_loop_invariants off
+
 
 s32 func_02072af0(E *arr, s32 n, s32 p2, s32 p3, u8 a, u8 b, s8 pc, s8 pd, u16 e, u16 *p)
 {
@@ -46,7 +47,7 @@ b1:     ep = &arr[i];
         j = 0;
         goto c2;
 b2:     t = buf[j];
-        buf[j] = t & ~ep->f10[j];
+        buf[j] = t & ~arr[i].f10[j];
         j++;
 c2:     if (j < 3) goto b2;
         i++;

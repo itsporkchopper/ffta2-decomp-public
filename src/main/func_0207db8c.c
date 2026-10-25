@@ -35,7 +35,7 @@ extern void func_020a2b0c(u32 v);
 extern void func_0206e334(u32 id);
 extern void func_0206e20c(u32 id);
 extern void func_0206e248(u32 id, u32 a, u32 b);
-extern void func_0206e7a8(u32 id, s32 a, s32 b);
+extern void func_0206e7a8(u32 id, s32 a, s32 b, s32 c);
 extern u32 *func_020427b8(u32 n);
 extern void func_0206e814(u32 id, s32 a, s32 b, void *fn, void *arg);
 extern void func_0207db24();
@@ -44,7 +44,7 @@ extern void func_0206e100(u32 id);
 extern void func_0207d55c(O *o, u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void func_0206e6ac(u32 id, u32 a, u32 b, u32 c, u32 d);
 extern s32 func_0207da14(E *e);
-extern void func_0206e668(u32 id);
+extern void func_0206e668(u32 id, s32 b);
 extern s32 func_0207da88(E *e);
 extern void func_02021c9c(u32 v);
 extern void func_0206deec(u32 a, s16 *b);
@@ -154,7 +154,7 @@ kbody:
     case 1:
         if (it1c->h4 & 0x400) {
             if (*(s16 *)((u8 *)e + 0x100 + 0x4e) <= 0) {
-                func_0206e7a8(h, *(s8 *)((u8 *)e + 0x100 + 0x74), *(s8 *)((u8 *)e + 0x100 + 0x75));
+                func_0206e7a8(h, *(s8 *)((u8 *)e + 0x100 + 0x74), *(s8 *)((u8 *)e + 0x100 + 0x75), *(s16 *)((u8 *)e + 0x100 + 0x4e));
             } else {
                 u32 *q = func_020427b8(0xc);
                 q[0] = (u32)o;
@@ -202,7 +202,7 @@ tail:
         E *e2 = func_0207d428(o->f0c, h2, b + 1);
         if (e2 == 0) return -1;
         if (func_0207da14(e2) == 0) {
-            switch (e2->it[0].h0a < 0xff) { default: func_0206e668(h2); case 0: break; }
+            switch (e2->it[0].h0a < 0xff) { default: func_0206e668(h2, e2->it[0].h0a); case 0: break; }
         }
         if ((o->f28 << 24) >> 31) {
             if (e2->f14 != 0) {

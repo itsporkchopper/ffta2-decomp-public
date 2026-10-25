@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 func_02062228(void *);
+extern s32 func_02062228(void *, void *);
 extern void func_02090140(u8 *, u8 *);
 extern u32 func_020b5424(void *, s32);
 extern u32 func_02090298(u8, u8);
@@ -21,7 +21,7 @@ s32 func_0205c400(void *a, void *b, u8 *c, u8 *d)
     s32 base;
     s32 row;
     u8 y;
-    if (func_02062228(a) == 0) {
+    if (func_02062228(a, b) == 0) {
         return 0;
     }
     func_02090140(&buf[1], &buf[0]);

@@ -4,8 +4,8 @@
 typedef struct E { struct E *next; struct E *prev; u8 pad[8]; u8 kind; u8 val; u16 fl; u16 arg; } E;
 extern u8 *func_020672ec(void);
 extern u8 *func_0205d828(u8 *a, s32 b);
-extern void func_020622f8(s32 a, s32 b);
-extern s32 func_02040740(void);
+extern s32 func_020622f8(s32 a, s32 b);
+extern s32 func_02040740(s32 v);
 extern s32 func_02064d9c(u8 *a);
 extern u16 func_020624c8(u8 *a);
 extern s32 func_020591cc(u8 *a);
@@ -30,8 +30,7 @@ s32 func_0206e8f8(s32 a, s32 b, u16 c)
 
     h = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, a);
     if (h == 0) return 0;
-    func_020622f8(a, 0);
-    if (func_02040740() != 0) return 0;
+    if (func_02040740(func_020622f8(a, 0)) != 0) return 0;
     if (b == func_02064d9c(h)) return 0;
     r6 = func_020624c8(h);
     n = *(E **)(h + 0xc4);

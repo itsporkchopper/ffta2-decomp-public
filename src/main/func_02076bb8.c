@@ -76,7 +76,7 @@ s32 func_02076bb8(u8 *g, s32 x, s32 y, u32 d, u32 e, u32 id, Ent *ent, u32 a8, u
     s32 k;
     u8 *t6;
     u32 f24;
-    s32 ax;
+    s16 ax;
     s32 bx;
     s32 by;
     s32 cy;
@@ -106,6 +106,7 @@ s32 func_02076bb8(u8 *g, s32 x, s32 y, u32 d, u32 e, u32 id, Ent *ent, u32 a8, u
         k = ent->n - 1;
         if (k < 0) k = 0;
         ent->b174 = ux;
+        ent->b175 = uy;
         ent->b175 = uy;
         ent->e[k].fl |= 0x400;
         if (func_020ec09c(g + 0x94 + 0xc400, e, id) != 0) {

@@ -16,8 +16,7 @@ extern s32 func_020c09ac(u8 *b, s32 m, u32 x, u32 y);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-#pragma opt_lifetimes off
-BOOL func_020c5f50(S *s, u32 a, u32 x, u32 y, u32 flag)
+BOOL func_020c5f50(S *s, u32 a, u8 x, u8 y, u32 flag)
 {
     u8 *base2;
     u32 lim;
@@ -51,8 +50,8 @@ BOOL func_020c5f50(S *s, u32 a, u32 x, u32 y, u32 flag)
     goto cond;
 body:
     if (func_020c09ec(q, ((Pr *)base)[i].x, ((Pr *)base)[i].y, lim) != 0) {
-        s32 m = func_02045f50(base2 + 0x10800, s->f0, id, a, 1, ((Pr *)base)[i].x, ((Pr *)base)[i].y, sx, sy);
-        if (m != 0 && func_020c09ac(base2 + 0x10800, m, ((Pr *)base)[i].x, ((Pr *)base)[i].y) == 0) {
+        s32 m = func_02045f50((u8 *)s + 8 + 0x10800, s->f0, id, a, 1, ((Pr *)base)[i].x, ((Pr *)base)[i].y, sx, sy);
+        if (m != 0 && func_020c09ac((u8 *)s + 8 + 0x10800, m, ((Pr *)base)[i].x, ((Pr *)base)[i].y) == 0) {
             w->arr[w->cnt++] = s->w * ((Pr *)base)[i].y + ((Pr *)base)[i].x;
         }
     }

@@ -15,8 +15,8 @@ static inline BOOL fl(void *e, u32 m)
 #pragma opt_propagation off
 s32 func_020d75b0(void **out, u32 m)
 {
-    u32 m20;
-    u32 m2;
+    volatile u32 m20;
+    volatile u32 m2;
     u32 m1;
     u32 m10;
     u32 m8;
@@ -25,7 +25,7 @@ s32 func_020d75b0(void **out, u32 m)
     N *p;
     s32 n;
     n = 0;
-    p = *(N **)(func_020672ec() + 0xc358);
+    p = *(N *volatile *)(func_020672ec() + 0xc358);
     m20 = m & 0x20;
     m2 = m & 2;
     m1 = m & 1;

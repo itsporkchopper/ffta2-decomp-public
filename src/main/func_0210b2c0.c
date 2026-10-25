@@ -134,24 +134,28 @@ c1:
         i = 0;
         goto c2;
 b2:
-        cb = o->b1cb;
-        off = (i + n) * 6;
-        v = ((Row *)a->f4)[i].b4;
-        tid = *(const u16 *)(data_0211b82a + off);
-        cb[i] = v;
-        { u32 k = 0x34; id = (u8)(k + (v - 1) * 2); }
-        e = func_020b1888(o->f24, tid);
-        func_020b0b90(e, id);
         {
-            Z *zz = (Z *)e;
-            rc.x0 = o->h1c + zz->hc;
-            rc.y0 = o->h1e + zz->he;
-            rc.x1 = rc.x0 + zz->h10;
-            rc.y1 = rc.y0 + zz->h12;
+            H *rows;
+            cb = o->b1cb;
+            rows = ((volatile A *)a)->f4;
+            off = (i + n) * 6;
+            v = ((Row *)rows)[i].b4;
+            tid = *(const volatile u16 *)(data_0211b82a + off);
+            cb[i] = v;
+            { u32 k = 0x34; id = (u8)(k + (v - 1) * 2); }
+            e = func_020b1888(o->f24, tid);
+            func_020b0b90(e, id);
+            {
+                Z *zz = (Z *)e;
+                rc.x0 = o->h1c + zz->hc;
+                rc.y0 = o->h1e + zz->he;
+                rc.x1 = rc.x0 + zz->h10;
+                rc.y1 = rc.y0 + zz->h12;
+            }
+            func_020ca730(o->f84, &rc, 4);
+            func_020b0b90(func_020b1888(o->f24, *(const u16 *)(data_0211b82c + off)), (u8)(id + 1));
+            i++;
         }
-        func_020ca730(o->f84, &rc, 4);
-        func_020b0b90(func_020b1888(o->f24, *(const u16 *)(data_0211b82c + off)), (u8)(id + 1));
-        i++;
 c2:
         if (i < o->b1ca) goto b2;
         func_0210b1d8(o, (u8)a->f4->h2);

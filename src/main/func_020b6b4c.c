@@ -54,7 +54,7 @@ extern void func_02009594(void *p, s32 v, u32 n);
 extern u32 func_020b4e18(void *w, s32 k);
 extern s32 func_020b6924(s32 n, Out *out, void *w, Fl *f);
 extern s32 func_020b6a38(s32 n, Out *out, void *w, Fl *f);
-extern Range *func_020cb02c(void);
+extern Range *func_020cb02c(s32);
 extern Ent *func_020cb190(s32 i);
 extern Rec *func_020cb068(s32 id);
 extern s32 func_020b671c(void *w, s32 id, s32 a, Fl *f, s32 *out);
@@ -75,7 +75,7 @@ static inline BOOL c20(void *w)
 }
 
 #pragma opt_common_subs off
-s32 func_020b6b4c(s32 n, Out *out, void *w, Fl *f)
+s32 func_020b6b4c(s16 n, Out *out, void *w, Fl *f)
 {
     Ent *e;
     Rec *rec;
@@ -105,7 +105,7 @@ s32 func_020b6b4c(s32 n, Out *out, void *w, Fl *f)
     if (f->lo == 0) {
         return 0;
     }
-    t = func_020cb02c();
+    t = func_020cb02c(f->lo);
     s25 = f->b25;
     s24 = f->b24;
     i = t->h0;

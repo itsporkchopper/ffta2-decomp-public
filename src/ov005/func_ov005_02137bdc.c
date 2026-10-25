@@ -1,6 +1,9 @@
+#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 #include "types.h"
 
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } O;
+typedef struct { u8 pad[8]; void *arg; } Task;
 typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; } Bits;
 
 extern u8 *data_ov005_02138dc0;
@@ -12,8 +15,8 @@ extern s32 func_ov005_021344ec(u8 *, s32, s32);
 extern void func_ov005_0213627c(O *);
 extern void func_ov005_02136334(O *);
 extern s32 func_ov005_021335f8(void);
-extern void func_020e8948(s32);
-extern u32 *func_0201db30(s32, void *, s32, s32);
+extern void func_020e8948(s32, u32);
+extern Task *func_0201db30(s32, void *, s32, s32);
 extern void func_ov005_02137b14(void);
 extern void func_ov005_02134a60(s32, s32);
 extern void func_ov005_02137b9c(s32);
@@ -42,17 +45,17 @@ extern void func_020d0c20(s32, s32);
 extern s32 func_ov005_0213402c(s32);
 extern s32 func_0205355c(s32);
 
-s32 func_ov005_02137bdc(O *obj, s32 a1)
+/* p8 and k are overwritten before use; their slots preserve allocation. */
+s32 func_ov005_02137bdc(O *obj, s32 a1, u8 *p8, s32 k)
 {
     s32 s1c[2];
     u8 v18;
     s32 cnt;
     s32 x10 = 0;
-    u8 *p8;
     s32 r11;
-    s32 i, k, r4, r5;
+    s32 i, r4, r5;
     u8 *p;
-    u32 *t;
+    Task *t;
 
     if (data_021318a4 == 0) return 0;
     data_021318a4 = 0;
@@ -81,15 +84,18 @@ s32 func_ov005_02137bdc(O *obj, s32 a1)
     i++;
     c2:
     if (i < 5) goto b2;
-    for (i = 0; i < 5; i++) {
-        s32 id = *(s8 *)(p8 + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 5 + i + 0x74);
+    i = 0;
+    goto unit_cond;
+unit_body:
+    {
+        s32 id = ((s8 (*)[5])(p8 + 0x74))[*(s32 *)(data_ov005_02138dc0 + 0x3e8)][i];
         if (id != 0) {
             v18 = p8[id + 0x14];
-            func_020e8948(id);
+            func_020e8948(id, v18);
             s1c[0] = 0;
             s1c[1] = i;
             t = func_0201db30(6, func_ov005_02137b14, 0x1000, *(s16 *)obj);
-            t[2] = (s32)s1c;
+            t->arg = s1c;
             func_ov005_02134a60(i, 1);
             k = 0;
             for (;;) {
@@ -108,6 +114,9 @@ s32 func_ov005_02137bdc(O *obj, s32 a1)
             if (v18 == 0x20) r11++;
         }
     }
+    i++;
+unit_cond:
+    if (i < 5) goto unit_body;
     p = func_020cb7a8(*(s32 *)(data_ov005_02138dc0 + 0x3e8));
     cnt = 0;
     if (p[8] != 0) cnt++;
@@ -145,9 +154,13 @@ s32 func_ov005_02137bdc(O *obj, s32 a1)
     if (i < 5) goto b3;
     if (func_ov005_021335f8()) {
         s32 n = 0;
-        for (i = 0; i < 4; i++) {
-            if (data_021318e0[i] != 0) n++;
-        }
+        i = 0;
+        goto reward_count_cond;
+reward_count_body:
+        if (data_021318e0[i] != 0) n++;
+        i++;
+reward_count_cond:
+        if (i < 4) goto reward_count_body;
         if (n == 0) {
             func_ov005_02136210(0xac26, 0);
             func_ov005_0213627c(obj);
@@ -157,21 +170,33 @@ s32 func_ov005_02137bdc(O *obj, s32 a1)
             func_ov005_02136210(0xac34, 0);
             func_ov005_0213627c(obj);
             func_ov005_02136334(obj);
-            for (i = 0; i < 4; i++) {
-                if (data_021318e0[i] != 0) {
-                    h = *(u16 *)(p8 + *(s8 *)(p8 + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 5 + i + 0x74) * 2 + 0x2c);
+            i = 0;
+            goto reward_cond;
+reward_body:
+            if (data_021318e0[i] != 0) {
+                    h = *(u16 *)(p8 + ((s8 (*)[5])(p8 + 0x74))[*(s32 *)(data_ov005_02138dc0 + 0x3e8)][i] * 2 + 0x2c);
                     func_02091a9c(h);
                     func_02091b20(1);
-                    while (func_0204bb00(h, 0) == 0) obj->cb(1);
+                    goto reward_wait_cond;
+reward_wait_body:
+                    obj->cb(1);
+reward_wait_cond:
+                    if (func_0204bb00(h, 0) == 0) goto reward_wait_body;
                     func_020f1358(h, 1);
                     func_0201e698(obj, 0xac35, 0x58, 0, 0, 0, 0);
                     func_0204bce8(0);
-                }
             }
+            i++;
+reward_cond:
+            if (i < 4) goto reward_body;
             if (cnt == r11) {
                 h = *(u16 *)(p8 + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 2 + 0x5c);
                 func_02091a9c(h);
-                while (func_0204bb00(h, 0) == 0) obj->cb(1);
+                goto bonus_wait_cond;
+bonus_wait_body:
+                obj->cb(1);
+bonus_wait_cond:
+                if (func_0204bb00(h, 0) == 0) goto bonus_wait_body;
                 func_020f1358(h, 1);
                 func_0201e698(obj, 0xac36, 0x58, 0, 0, 0, 0);
                 func_0204bce8(0);
@@ -184,9 +209,10 @@ s32 func_ov005_02137bdc(O *obj, s32 a1)
                 if (!((Bits *)(p8 + 0x9f))->b4) {
                     id += 8;
                 } else {
+                    p = p8 + 0x6c;
                     id += 4;
                     x10 = 1;
-                    p8[0x6c + *(s32 *)(data_ov005_02138dc0 + 0x3e8)] |= 2;
+                    p[*(s32 *)(data_ov005_02138dc0 + 0x3e8)] |= 2;
                 }
             } else {
                 if (r11 == 1) id += 1;

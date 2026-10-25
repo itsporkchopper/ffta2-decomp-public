@@ -46,9 +46,9 @@ extern s32 func_020aa05c(void);
 extern void func_020aa068(void);
 extern void func_020aa18c(void);
 extern void func_020aa2b8(void);
-extern s32 func_020a5b6c(s32 a);
-extern void func_020a5c04(void);
-extern s32 func_020a5c70(void);
+extern void *func_020a5b6c(void *a);
+extern void func_020a5c04(void *);
+extern s32 func_020a5c70(void *);
 extern void *func_02086094(s32 a, s32 b);
 extern void func_0208610c(void *a);
 extern void func_020adf88(void);
@@ -68,6 +68,7 @@ void func_020aa33c(void)
     s32 i;
     s32 r4;
     s32 t;
+    void *entry;
 
     if (((T510 *)data_02130510)->b6 == 1 && ((T510 *)data_02130510)->b8 == 0 && ((T74 *)data_02130174)->f14 != 9) return;
     if (((T74 *)data_02130174)->f14 == 10) return;
@@ -162,7 +163,7 @@ void func_020aa33c(void)
             i = 0;
             goto c1;
         b1:
-            if (func_020a5b6c(((T510 *)data_02130510)->e[i].f0) != 0) func_020a5c04();
+            if ((entry = func_020a5b6c((void *)((T510 *)data_02130510)->e[i].f0)) != 0) func_020a5c04(entry);
             i++;
         c1:
             if (i < 9) goto b1;
@@ -193,8 +194,8 @@ void func_020aa33c(void)
         i = 0;
         goto c2;
     b2:
-        if (func_020a5b6c(((T510 *)data_02130510)->e[i].f0) != 0) {
-            if (func_020a5c70() == 0) goto d2;
+        if ((entry = func_020a5b6c((void *)((T510 *)data_02130510)->e[i].f0)) != 0) {
+            if (func_020a5c70(entry) == 0) goto d2;
         }
         i++;
     c2:

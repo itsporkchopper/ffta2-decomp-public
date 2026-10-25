@@ -55,6 +55,7 @@ extern void func_0204cc08(s32 a, s32 b);
 extern void func_0204cd38(T *t, s32 v);
 
 #pragma opt_lifetimes off
+#pragma opt_common_subs off
 s32 func_02050fd8(O *o)
 {
     s32 v = 0;

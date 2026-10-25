@@ -15,29 +15,30 @@ extern void func_020afc78(Ent *e, u32 a, u32 b);
 extern u32 func_ov007_0213e2a4(u32 a);
 extern void func_020b0b90(Ent *e, u32 a);
 extern void func_020b0b7c(Ent *e, u32 a);
-extern void func_020f5ad4(u32 a, u8 *b);
+extern void func_020f5ad4(u32 a, u8 *b, u32 c);
 extern void func_020b37c4(u32 a, s32 b, u32 c, u32 d);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+#pragma opt_propagation off
 void func_ov007_0213f250(u8 *p, u32 id)
 {
     u8 buf[0x20];
     u32 on = 1;
-    u8 *r5;
+    u32 r5;
     u32 a6 = 0;
     Ent *e;
     Ent *e2;
     Dst *dd;
     s32 i;
-    u8 *bb;
+
     *(u16 *)(p + 0x84) = id;
     if (id == 0xffff) {
         on = 0;
     } else {
         a6 = func_020f513c(id);
     }
-    r5 = func_020cb288(id);
+    r5 = (u32)func_020cb288(id);
     e = func_020b1888(p + 0x24, 0xf);
     e->f = on;
     if (on) {
@@ -48,11 +49,11 @@ void func_ov007_0213f250(u8 *p, u32 id)
     e2 = func_020b1888(p + 0x24, 0x11);
     func_020afb64(e2, (u8)on);
     if (on) {
-        func_020afc78(e2, 0, r5[2]);
+        func_020afc78(e2, 0, ((u8 *)r5)[2]);
     }
     e2 = func_020b1888(p + 0x24, 0x10);
-    r5 = (u8 *)func_ov007_0213e2a4(id);
-    on = (r5 != 0);
+    r5 = func_ov007_0213e2a4(id);
+    on = (r5 == 0) ? 0 : (on = 0, 1);
     e2->f = on;
     if (on) {
         func_020b0b90(e2, data_ov007_02142868[(u32)r5]);
@@ -64,18 +65,21 @@ void func_ov007_0213f250(u8 *p, u32 id)
     e->f = 0;
     p[0x86] = 0;
     if (on) {
-        func_020f5ad4(*(u16 *)(p + 0x84), buf);
-        bb = buf + 8;
-        dd = (Dst *)(p + 0x88);
+        func_020f5ad4(*(u16 *)(p + 0x84), buf, 0);
         i = 0;
+        dd = (Dst *)(p + 0x88);
+        e2 = (Ent *)(buf + 8);
+        r5 = 6;
         goto cond;
     body:
         {
-            Dst *q = dd + p[0x86];
-            q->a = *(u16 *)(buf + 6 + i * 4) + 0x2af8;
-            q->b = *(u16 *)(buf + 6 + i * 4);
+            Dst *q = (Dst *)((u8 *)dd + p[0x86] * (u32)r5);
+            a6 = *(u16 *)(buf + 6 + i * 4);
+            q->a = a6 + 0x2af8;
+            a6 = *(u16 *)(buf + 6 + i * 4);
+            q->b = a6;
             q->c = 1;
-            q->d = bb[i * 4];
+            q->d = ((u8 *)e2)[i * 4];
             i++;
             p[0x86] = p[0x86] + 1;
         }

@@ -2,13 +2,13 @@
 extern u32 func_020b5424(u32 id, u32 k);
 extern u32 func_020c4200(void *o, s32 k, u32 n);
 extern u8 *func_020672ec(void);
-extern u32 func_0205d828(u8 *p, u32 id);
+extern u8 *func_0205d828(u8 *p, u32 id);
 extern u32 func_020c41a4(void *o, s32 i, u8 *r, u8 *q);
-extern u32 func_020c09ec(u32 h, u32 a, u32 b, u32 c);
+extern u32 func_020c09ec(u8 *h, u32 a, u32 b, u32 c);
 extern u32 func_020c610c(void *o, u32 a, u32 b, u8 *c, u8 *d);
 s32 func_020c7d1c(u32 *o, s32 k, s32 lim, u8 *out)
 {
-    u32 h;
+    u8 *h;
     s32 lm;
     s32 n;
     s32 i;

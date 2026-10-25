@@ -8,9 +8,9 @@ extern BOOL func_02063414(u32, u32);
 extern s32 func_0205d368(u8 *, u32, u32, u32);
 extern BOOL func_02062228(u32, u32);
 extern void func_02047564(u32, s8 *, s8 *);
-extern BOOL func_0205d2f4(u32, u32, u32, u32, u32);
+extern BOOL func_0205d2f4(u32, u32, u8, u8, u8);
 extern BOOL func_0205cc84(u32, s32, s32);
-extern BOOL func_02046a84(u32, u32, u32, u32, u32);
+extern BOOL func_02046a84(u32, u32, u32, u32, u8);
 extern E *func_02066398(E *, s32, u32, u32);
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
@@ -27,7 +27,9 @@ s32 func_020663d0(E *a, u32 o)
     s8 dy, dx;
     E *ent;
     s32 cnt, i, cntj, j;
-    u32 x, y, v10, e, flag;
+    u32 x;
+    u8 y;
+    u32 v10, e, flag;
     cnt = func_020bb9e0(5, 0, arr, 0xc);
     n = 0;
     func_02009594(buf, n, 0xc0);

@@ -67,19 +67,18 @@ extern u8 data_ov013_0213f610[];
 extern u8 data_ov013_0213f624[];
 extern u8 data_ov013_0213f634[];
 
-#pragma opt_propagation off
 void func_ov013_021362c4(void *unused, u8 *m, s32 err)
 {
     P *p = data_ov013_0213f5c0.p;
+    u32 t;
     u16 r5;
     u16 r6;
     u16 r7;
-    u32 t;
     u16 w;
+    u8 *r11;
     u8 *src;
     u16 r8;
     u16 r9;
-    u8 *r11;
     if (err != 0) return;
     func_02007b44(p->f10, 0x100);
     if (p->f16 == 0) func_02007b44(p->f4, 0x800);
@@ -127,7 +126,7 @@ void func_ov013_021362c4(void *unused, u8 *m, s32 err)
                 r7 = 0;
                 r8 = *(u16 *)(m + 0x2c);
                 r9 = *(u16 *)(m + 0x2e);
-            } else {
+            } else if (*(u16 *)m == 0xc) {
                 r5 = *(u16 *)(m + 8);
                 r7 = *(u16 *)(m + 0xa);
                 w = *(u16 *)(m + 0xc);
@@ -158,12 +157,16 @@ void func_ov013_021362c4(void *unused, u8 *m, s32 err)
                 data_ov013_0213f5c0.f90 = (r7 == 0) ? r8 : r9;
                 if (r7 != 0) r9 = r8;
                 data_ov013_0213f5c0.f92 = r9;
-                for (r6 = 0; r6 < 16; r6++) {
+                r6 = 0;
+            loop:
+                {
                     data_ov013_0213f5c0.f56 = r6;
                     if (p->fcc[r6] != 0) {
                         data_ov013_0213f5c0.f6c = p->f10c[r6];
                         p->fcc[r6]((M *)data_ov013_0213f610);
                     }
+                    r6++;
+                    if (r6 < 16) goto loop;
                 }
             }
         }

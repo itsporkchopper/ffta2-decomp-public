@@ -43,22 +43,22 @@ typedef struct {
     u32 f38;
 } S;
 typedef struct { u8 pad[0x1c]; float f1c; u8 pad2[4]; float f24; u8 pad3[0x3c - 0x28]; float f3c; u8 pad4[4]; float f44; u8 pad5[0x9e - 0x48]; u16 h9e; } Q;
-typedef struct { u32 a; u16 b; } T;
+typedef struct { u8 *a; u16 b; } T;
 
 extern u16 func_0207c0b4(S *s);
-extern u32 func_0207c0d0(S *s);
+extern u16 func_0207c0d0(S *s);
 extern R *func_020cb14c(u32 id);
 extern void func_020cb190(u32 id);
 extern void func_02009594(void *p, u32 v, u32 n);
-extern u32 func_0205d828(void *g, u32 h);
-extern s32 func_02059668(u32 h);
+extern u8 *func_0205d828(void *g, u32 h);
+extern s32 func_02059668(u8 *h);
 extern s32 func_020635d0(u32 h, u32 k);
 extern void func_0206e4c4(u32 h, u32 k, u32 z);
 extern u8 *func_020672ec(void);
 extern s32 func_020643cc(void *g, u32 h);
-extern void func_0205967c(u32 h, u32 z);
-extern void func_02059694(u32 h, u32 z);
-extern void func_02059264(u32 h, u32 z);
+extern void func_0205967c(u8 *h, u32 z);
+extern void func_02059694(u8 *h, u32 z);
+extern void func_02059264(u8 *h, u32 z);
 extern void func_0207c564(S *s, Vt *v);
 extern void func_0207c49c(u32 a, u32 b, u32 c, Vt *v);
 extern s32 func_0207c5c4(S *s);
@@ -67,7 +67,7 @@ extern s32 func_02048c64(u32 a, u32 b);
 extern Q *func_0207b998(S *s);
 extern void func_0206e018(u32 h, u8 *a, u8 *b);
 extern void func_0206db7c(u32 a, u32 b, u32 c, u32 d, u32 e, Vt *v);
-extern void func_0206db0c(s16 a, s16 b, s16 c, s16 d, u32 e, Vt *v);
+extern void func_0206db0c(u32 a, u32 b, u32 c, u32 d, u32 e, Vt *v);
 extern float _fmul(float a, float b);
 extern s32 _ffix(float a);
 extern void *func_020490e8(void *a, void *b, Vt *v, u32 z);
@@ -78,14 +78,14 @@ extern const u8 data_0211c914[];
 extern const u8 data_0211c930[];
 extern void func_020da5b8(void);
 extern u16 func_02048f74(u32 a, u32 b, u32 c, u32 d);
-extern u32 func_02062ab4(void *g, u32 h, u32 a, u32 b, u32 c, u32 d, u32 e, Vt *v);
+extern u32 func_02062ab4(void *g, u8 *h, u32 a, u16 b, u16 c, u8 d, s32 e, Vt *v);
 extern void func_021145a0(void);
 extern s32 func_0207c448(S *s);
 extern void func_0207c194(S *s, void *l);
 extern s32 func_0207c2d0(void *l);
 extern void func_0207c250(S *s, void *l);
 extern void func_0206e8f8(u32 h, u32 a, u32 n);
-extern u32 func_02062964(void *g, u32 h, u32 a, u32 b, u32 c, s32 *d, Vt *v);
+extern u32 func_02062964(void *g, u8 *h, u32 a, u32 b, u32 c, s32 *d, Vt *v);
 extern void func_0206e6ac(u32 a, u32 b, u32 c, u8 d, u32 e);
 extern void func_0206e100(u32 h);
 extern void *func_0201db30(u32 a, void *cb, u32 b, u32 c);
@@ -105,7 +105,7 @@ u32 func_0207c7a0(G *a0, S *s, O *o)
     struct { u8 pb[4]; s32 xx; u32 x; s32 flag; T tt; u8 buf[0x40]; } l;
     void *volatile t;
     R *r;
-    u32 h;
+    u8 *h;
     u32 id;
 
     l.flag = 0;
@@ -142,7 +142,7 @@ u32 func_0207c7a0(G *a0, S *s, O *o)
             s32 v1 = _ffix(_fmul(100.0f, q->f24));
             s32 v2 = _ffix(_fmul(100.0f, q->f3c));
             s32 v3 = _ffix(_fmul(100.0f, q->f44));
-            func_0206db0c(v0, v1, v2, v3, 0, a0->vt);
+            func_0206db0c((s16)v0, (s16)v1, (s16)v2, (s16)v3, 0, a0->vt);
         }
     } else if (func_02048c64(s->h2e, id) != 0) {
         func_0206db7c(0, 0, 0, 0, 1, a0->vt);
@@ -161,8 +161,8 @@ notgame:
 afterstr:
     o->h4 = 0xff;
     if (s->f38 != 0 && s->b35 != 4 && s->b35 != 5 && s->b35 != 6) {
-        u32 hh = func_0205d828((u8 *)a0 + 0x1b8 + 0x9c00, s->f38);
-        u32 r9;
+        u8 *hh = func_0205d828((u8 *)a0 + 0x1b8 + 0x9c00, s->f38);
+        u16 r9;
         Q *q;
         func_0206e018(s->f38, &l.pb[1], &l.pb[0]);
         o->h6 = func_02048f74(l.pb[1], l.pb[0], s->b10, s->b11);
@@ -175,7 +175,7 @@ afterstr:
             o->h4 = 0xfffe;
         } else {
             u32 r10 = s->b35 == 1;
-            u32 cc = func_0207c0d0(s);
+            u16 cc = func_0207c0d0(s);
             o->h4 = func_02062ab4((u8 *)a0 + 0x1b8 + 0x9c00, hh, s->h2e, r9, cc, (u8)o->h6, r10, a0->vt);
         }
         if (r->f16) {
@@ -213,7 +213,7 @@ afterstr:
         }
         if (s->f38 != 0) func_0206e8f8(s->f38, s->b34, 4);
         if (r5 != 0xff) {
-            u32 r9;
+            u8 *r9;
             WAIT_FREE();
             do { a0->vt->wait(1); } while (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, s->f38) == 0);
             if (s->b35 != 4 && s->b35 != 5 && s->b35 != 6) {

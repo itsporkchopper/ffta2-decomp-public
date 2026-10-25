@@ -22,8 +22,8 @@ extern s32 func_02085960(s32 h);
 extern void func_02009594(void *p, s32 v, s32 n);
 extern u8 *func_020fa2ac(void *p, s32 n);
 
-#pragma opt_lifetimes off
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 s32 func_0204af24(u8 *dst, P *p)
 {
     u8 buf[0x100];
@@ -52,11 +52,11 @@ s32 func_0204af24(u8 *dst, P *p)
         return base;
     case 0:
     case 1:
-        h = *(s32 *)p->f8;
         n = p->fc;
         i = n - 1;
         flag = 1;
         j = 0;
+        h = *(s32 *)p->f8;
         if (t == 1) flag = j;
         goto c01;
 b01:

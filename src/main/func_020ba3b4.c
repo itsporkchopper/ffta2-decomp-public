@@ -35,7 +35,7 @@ static inline BOOL nz4(U *u)
     return func_020b4e18(u, 4) != 0;
 }
 
-s32 func_020ba3b4(U *arg, s32 a1, s32 a2, s32 a3)
+s32 func_020ba3b4(u32 arg, s32 a1, s32 a2, s32 a3)
 {
     s32 i;
     u32 m10;
@@ -48,14 +48,13 @@ s32 func_020ba3b4(U *arg, s32 a1, s32 a2, s32 a3)
     u32 m8;
     u32 r9;
     u32 r10;
-    u = arg;
     p = func_020bca94();
-    m4 = (u32)u & 4;
+    m4 = arg & 4;
     i = cnt = 0;
-    m8 = (u32)u & 8;
-    m2 = (u32)u & 2;
-    m1 = (u32)u & 1;
-    m10 = (u32)u & 0x10;
+    m8 = arg & 8;
+    m2 = arg & 2;
+    m1 = arg & 1;
+    m10 = arg & 0x10;
     goto cond;
 body:
     u = func_020b5278(p, 0x4a);

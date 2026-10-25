@@ -14,7 +14,7 @@ extern s32 func_02049d5c(void);
 extern void func_0208a780(void *a, void *b, s32 c, s32 d, void *e);
 extern s32 func_020c89b4(void *a, void *b);
 extern u8 *func_020672ec(void);
-extern u32 func_0205d828(u8 *p, u32 id);
+extern u8 *func_0205d828(u8 *p, u32 id);
 extern u32 func_020b5424(u32 id, u32 k);
 extern s32 func_020c4200(u8 *s, s32 k, u32 n);
 extern void func_020c41a4(u8 *s, s32 i, u8 *r, u8 *q);
@@ -25,7 +25,7 @@ extern u32 func_0205ea6c(u32 a, s32 b);
 extern s32 func_02045f50(u8 *p, u32 a, u32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 extern void func_020c60ec(u8 *s);
 extern void func_020c60fc(u8 *s);
-extern s32 func_020c09ec(u32 h, u32 a, u32 b, u32 c);
+extern s32 func_020c09ec(u8 *h, u32 a, u32 b, u32 c);
 static inline BOOL chk(u32 p) { return (func_020b4e18(p, 8) & 1) != 0; }
 s32 func_020c89d4(u8 *self, u16 *a, s32 b, s32 c, u8 *s0, u8 *s1, s32 s2)
 {
@@ -41,7 +41,7 @@ s32 func_020c89d4(u8 *self, u16 *a, s32 b, s32 c, u8 *s0, u8 *s1, s32 s2)
     s32 j;
     u8 *tab;
     u8 *w;
-    u32 h;
+    u8 *h;
     s32 cnt2;
     N *n;
     u8 *p;

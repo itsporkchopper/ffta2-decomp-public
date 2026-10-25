@@ -1,6 +1,7 @@
 #include "types.h"
 #pragma opt_lifetimes off
 #pragma opt_propagation off
+#pragma opt_loop_invariants off
 
 typedef struct {
     u8 pad0[0x1dc];
@@ -31,14 +32,14 @@ extern void func_02030454(void *);
 #define GP (*(G **)g)
 #define GG ((G *)g)
 
-s32 func_02038fbc(s32 dt0)
+u8 func_02038fbc(s32 dt0)
 {
     void *g;
     s32 i;
     s32 r;
     s32 one;
     s32 dt;
-    s32 one2;
+    u8 one2;
     H **pp;
     dt = dt0;
     g = &data_021289dc;

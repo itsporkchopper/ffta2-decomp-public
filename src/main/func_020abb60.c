@@ -206,10 +206,10 @@ b4:
         Slot *q;
         u32 k;
         k = 0;
-        s = (Slot *)*(u8 **)&data_0213050c;
+
         goto c5;
     b5:
-        q = &s[k];
+        q = &((Slot *)*(u8 **)&data_0213050c)[k];
         if (q->b0 == 0) {
             q->b0 = 1;
             q->f4 = e->id;

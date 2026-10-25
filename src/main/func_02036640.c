@@ -8,10 +8,10 @@ void func_02036640(P *in, P *out, P *p, s32 n) {
 body:
     {
         u32 a = in->x;
-        u32 b = in->y;
         u32 px = p->x;
         u32 py = p->y;
         u32 c = (a * px) >> 12;
+        u32 b = in->y;
         u32 d = (b * py) >> 12;
         out->x = c - 0x800;
         out->y = d - 0x800;

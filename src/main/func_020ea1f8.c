@@ -20,7 +20,7 @@ typedef struct {
     s32 f24;
     s32 f28;
     s32 f2c;
-    void *f30;
+    u32 f30;
 } T2;
 
 typedef struct {
@@ -50,9 +50,9 @@ typedef struct {
     u32 pad4;
     u32 pad8;
     s32 fc;
-    void *f10;
+    u32 f10;
     u32 pad14;
-    void *(*f18)(void *, void *);
+    u32 (*f18)(void *, void *);
 } B;
 
 typedef struct {
@@ -71,12 +71,12 @@ typedef struct {
 
 typedef struct {
     u8 pad[0x10];
-    u8 *f10;
-    u8 *f14;
+    u32 f10;
+    u32 f14;
 } X;
 
 extern u32 func_ov000_01ffcf68(void);
-extern s32 func_02047600(void);
+extern s32 func_02047600(s32);
 extern s32 func_020476b4(s32 a);
 extern void func_ov000_01ffb8bc(T2 *a, T1 *b, s16 *c, s16 *d, V *e, u32 f);
 
@@ -91,7 +91,7 @@ void func_020ea1f8(T1 *a, X *ctx, M *c)
     s16 q[12];
     u32 ret0;
     B *w;
-    u8 *p11;
+    u32 p11;
     s32 acc;
     s32 z;
     En *e;
@@ -168,7 +168,7 @@ body:
             acc += (u32)e->w * e->h;
             break;
         }
-        t2.f14 = func_02047600();
+        t2.f14 = func_02047600(e->w);
         t2.f18 = func_020476b4(e->h);
         ww = e->w << 12;
         hh = e->h << 12;

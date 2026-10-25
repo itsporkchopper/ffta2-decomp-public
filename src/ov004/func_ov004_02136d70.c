@@ -48,7 +48,7 @@ extern u32 func_020cb700(s32 a);
 extern u32 func_020cb738(s32 a);
 extern u32 func_020cb770(s32 a);
 extern u32 func_020cb7a8(s32 a);
-extern s32 func_020e89b4(void);
+extern s32 func_020e89b4(u32 a);
 extern s32 func_020e89a0(void);
 extern void func_ov004_02134844(s32 a);
 extern u32 func_ov004_02136a60(s32 p, s32 b, u8 *out, s32 idx);
@@ -143,7 +143,7 @@ void func_ov004_02136d70(u8 *self)
     W32(0x964) = func_020cb770(0);
     W32(0x968) = func_020cb7a8(0);
     r9 = func_020d0c50(0x16);
-    r5 = func_020e89b4();
+    r5 = func_020e89b4(r9);
     {
         s32 t = func_020e89a0();
         idx = 0;

@@ -1,3 +1,4 @@
+#pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #include "types.h"
@@ -36,7 +37,11 @@ c0:
         s = *b;
         goto c1;
     b1:
-        p[i] = p[i + 1];
+        {
+            u32 off = (u32)i * 4;
+            E *to = (E *)((u8 *)p + off);
+            *to = to[1];
+        }
         i++;
     c1:
         if (i < i2) goto b1;
@@ -46,7 +51,11 @@ c0:
         s = *b;
         goto c2;
     b2:
-        p[i] = p[i - 1];
+        {
+            u32 off = (u32)i * 4;
+            E *to = (E *)((u8 *)p + off);
+            *to = to[-1];
+        }
         i--;
     c2:
         if (i > i2) goto b2;

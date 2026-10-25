@@ -27,7 +27,7 @@ typedef struct {
 #pragma opt_loop_invariants off
 
 
-u32 func_0203dde0(G *g, E *e, u32 x, u16 a, u16 b, u32 c, u32 d)
+u32 func_0203dde0(G *g, E *e, u8 x, u16 a, u16 b, u32 c, u32 d)
 {
     u32 all;
     u32 j;
