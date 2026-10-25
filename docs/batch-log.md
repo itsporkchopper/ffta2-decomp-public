@@ -2054,3 +2054,10 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   actual ABI before adding parameters. New variant scores and the
   completed search are recorded in
   build/reports/round_915_946/916/evidence.json.
+- Batch 917 (far-big, 0/1): Splitting disjoint cleanup/active pointer
+  locals and naming the per-iteration velocity vector address reduced this
+  draft by 15 aligned units without changing behavior. Keep the outer list
+  index unsigned: automatic signed-byte changes alter indices 128–255.
+  Detailed source hashes, new-versus-prior work, candidate rejection and
+  full search evidence are in
+  build/reports/round_915_946/917/evidence.json.
