@@ -31,7 +31,7 @@ u32 func_0203dde0(G *g, E *e, u8 x, u16 a, u16 b, u32 c, u32 d)
 {
     u32 all;
     u32 j;
-    Slot *s;
+    u8 *s;
     s32 v;
     u32 i;
 
@@ -40,7 +40,7 @@ u32 func_0203dde0(G *g, E *e, u8 x, u16 a, u16 b, u32 c, u32 d)
     goto l1;
 b1:
     if (func_0203cbb4(g->fa0, a, b, 0, i)) {
-        if (a != *(u16 *)((u8 *)&((Slot *)e)[i] + 0x5c)) {
+        if (a != *(u16 *)((u8 *)e + i * 0x44u + 0x5c)) {
             all = 0;
         }
     }
@@ -108,15 +108,15 @@ l1:
         goto o5;
     b5:
         if (func_0203cbb4(g->fa0, a, b, 0, i)) {
-            s = &((Slot *)e)[i];
-            *(u16 *)(s->b + 0x58) = 0xffff;
-            s->b[0x5a] = 0xff;
-            s->b[0x5b] = 0;
-            *(u16 *)(s->b + 0x5c) = a;
-            *(u16 *)(s->b + 0x5e) = b;
-            s->b[0x60] = 0;
-            *(u16 *)(s->b + 0x62) = 0;
-            *(u16 *)(s->b + 0x64) = 0;
+            s = (u8 *)e + i * 0x44u;
+            *(u16 *)(s + 0x58) = 0xffff;
+            s[0x5a] = 0xff;
+            s[0x5b] = 0;
+            *(u16 *)(s + 0x5c) = a;
+            *(u16 *)(s + 0x5e) = b;
+            s[0x60] = 0;
+            *(u16 *)(s + 0x62) = 0;
+            *(u16 *)(s + 0x64) = 0;
             e->f144 |= 0x10000;
             all = i + 1;
         }
@@ -124,15 +124,15 @@ l1:
     o5:
         if (i < 4) goto b5;
     } else {
-        s = &((Slot *)e)[x];
-        s->b[0x5a] = 0xff;
-        *(u16 *)(s->b + 0x58) = 0xffff;
-        s->b[0x5b] = all;
-        *(u16 *)(s->b + 0x5c) = a;
-        *(u16 *)(s->b + 0x5e) = b;
-        s->b[0x60] = all;
-        *(u16 *)(s->b + 0x62) = all;
-        *(u16 *)(s->b + 0x64) = all;
+        s = (u8 *)e + x * 0x44u;
+        s[0x5a] = 0xff;
+        *(u16 *)(s + 0x58) = 0xffff;
+        s[0x5b] = all;
+        *(u16 *)(s + 0x5c) = a;
+        *(u16 *)(s + 0x5e) = b;
+        s[0x60] = all;
+        *(u16 *)(s + 0x62) = all;
+        *(u16 *)(s + 0x64) = all;
         all = x + 1;
         e->f144 |= 0x10000;
     }
