@@ -1922,3 +1922,20 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   before products, verified MUL/MLA operand order, delayed g definition
   and explicit late u8 alpha input reproduce lr/ip reuse with propagation
   off; no forwarded-word narrowing.
+- Batch 803 (mid, 0/15): All15 functions have cached Ghidra, ROM
+  asm/args/history review, completed bounded90s/j2 searches, fresh final
+  score/check and current-source hashes. No newly found matches.
+  func_02036454 arrived already matched and registered from merged main;
+  its fresh MATCH proof is preserved separately from new work. Preserved
+  verified02035660 extern return void->s32 in02032f64, unchanged score6.
+  Automatic0202d250 u8 w3 cost7 candidate rejected; valid full-width
+  source stays8.
+- Batch 804 (mid, 1/15): All15 assigned functions received ROM/Ghidra
+  review, manual hypotheses and completed bounded searches. Searches
+  preserve full-width inputs and prior semantic repairs; no compiler
+  override or permuter used. func_02050fd8: single cached f680 mode
+  restores the ROM load reuse, reducing8to4 with original size;
+  mode_cache_evidence.txt proves no intervening write/call/volatile read.
+  func_0205c400 matched: actual full-word callee declarations plus
+  explicit(s8)(u8)col preserve ROM and255/lsl24/asr24; cnt declared after
+  col and loop_invariants off fix allocation.
