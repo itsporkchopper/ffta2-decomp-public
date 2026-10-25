@@ -20,7 +20,8 @@ from pathlib import Path
 
 from match import CC_FLAGS, ROOT
 
-RUN_FIELDS = ["date", "draft", "modes", "seconds", "seed", "start", "best", "new", "cached", "best_hash", "key"]
+RUN_FIELDS = ["date", "draft", "modes", "seconds", "seed", "start", "best", "new", "cached", "best_hash", "key",
+              "best_score"]  # start/best are search.py costs; best_score is the raw match.py score
 
 
 def text_hash(text: str) -> str:
@@ -80,8 +81,12 @@ def runs(func: str) -> list[dict[str, str]]:
     f = history_dir(func) / "runs.tsv"
     if not f.exists():
         return []
-    return [dict(zip(RUN_FIELDS, l.split("\t"))) for l in f.read_text().splitlines()
-            if l.count("\t") == len(RUN_FIELDS) - 1]
+    out = []
+    for l in f.read_text().splitlines():
+        p = l.split("\t")
+        if len(p) >= 11:  # rows written before best_score existed have 11 fields
+            out.append(dict(zip(RUN_FIELDS, p + [""] * (len(RUN_FIELDS) - len(p)))))
+    return out
 
 
 def add_run(func: str, **row):
@@ -93,5 +98,6 @@ def add_run(func: str, **row):
 
 
 def describe(r: dict[str, str]) -> str:
-    return (f"{r['date']} {r['modes']} {r['seconds']}s seed {r['seed']}: cost {r['start']} -> {r['best']}, "
+    score = f" (score {r['best_score']})" if r.get("best_score") else ""
+    return (f"{r['date']} {r['modes']} {r['seconds']}s seed {r['seed']}: cost {r['start']} -> {r['best']}{score}, "
             f"{r['new']} new + {r['cached']} cached variants")

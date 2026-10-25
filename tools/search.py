@@ -3,7 +3,7 @@
 
     search.py FUNC [--src FILE] [--modes pragma,type,wide,order,decl,mutate] [--time SECS]
               [-j JOBS] [--allow-store-reorder] [--type-params] [--freeze NAME,...]
-              [--seed N] [--out DIR]
+              [--seed N] [--progress-interval SECS] [--out DIR]
     search.py FUNC --history      every earlier run on FUNC, from any worktree
 
 Default: all six modes, 600 s, 2 jobs, input = the function's src/ draft.
@@ -45,7 +45,15 @@ differ, and the variants earlier runs scored cost nothing. (Measured on
 func_0201fa3c, order+decl, 120 s twice: the second run reused 312 scores
 and compiled 1265 new variants.)
 
-Cost = match.py score + 2 per 4 bytes of size difference. Moves keep
+Output: best.c and progress.json in the output directory are rewritten
+(atomically) on every improvement and every --progress-interval seconds
+(default 30), so a killed run leaves its best variant and truthful counts.
+progress.json has the raw score, size difference, internal cost, elapsed
+time, variants evaluated and reused, current mode, seed, and the draft,
+best and toolchain hashes; "state" is "running" until the run ends.
+
+Cost = match.py score + 2 per 4 bytes of size difference. The log prints
+both: `cost C (score S, size D)`; report the score, not the cost. Moves keep
 semantics conservatively: a line never crosses braces, labels,
 goto/return/break/continue, control-flow keywords, `volatile`, or a line
 sharing a variable it reads or writes (`x++` is a write); a call only
@@ -59,6 +67,7 @@ import argparse
 import difflib
 import hashlib
 import itertools
+import json
 import multiprocessing
 import os
 import random
@@ -404,6 +413,7 @@ class Evaluator:
         self.cache: dict[str, tuple[int, int]] = searchhist.load_scores(func, self.key) if history else {}
         self.stored = set(self.cache)  # scored by earlier runs
         self.reused: set[str] = set()
+        self.on_batch = None  # called after every evaluated batch (progress checkpoints)
         self.deadline = deadline
         (outdir / "tmp").mkdir(parents=True, exist_ok=True)
         ctx = multiprocessing.get_context("fork")
@@ -434,6 +444,8 @@ class Evaluator:
                 new.append((h, s, d))
             if self.history:
                 searchhist.save_scores(self.func, self.key, new)
+            if getattr(self, "on_batch", None):
+                self.on_batch()
         return [self.cost(*self.cache[k]) if k in self.cache else 10 ** 9 for k in keys]
 
     def one(self, text: str) -> int:
@@ -453,13 +465,25 @@ class Search:
         self.type_params, self.freeze = type_params, freeze or set()
         self.best_text, self.best_cost = text, ev.one(text)
         self.start_cost = self.best_cost
+        self.mode = "start"
+        self.on_improve = None  # called after every improvement (progress checkpoints)
+
+    def raw(self, text: str) -> tuple[int, int]:
+        """(match.py score, size difference in bytes) of an evaluated text."""
+        return self.ev.cache.get(searchhist.text_hash(text), (-1, 0))
+
+    def label(self, text: str, cost: int) -> str:
+        sc, d = self.raw(text)
+        return f"cost {cost} (score {sc}, size {d:+d})"
 
     def consider(self, text: str, cost: int, what: str):
         if cost < self.best_cost:
             self.best_text, self.best_cost = text, cost
-            self.log(f"  {cost:>6}  {what}")
+            self.log(f"  {self.label(text, cost)}  {what}")
             if cost == 0:
                 self.ev.deadline = 0  # matched: every mode stops
+            if self.on_improve:
+                self.on_improve()
 
     # -- pragma
     def pragma_sets(self, text: str, keep: int) -> list[tuple[int, list[str], str]]:
@@ -872,6 +896,8 @@ def main(argv):
                     help="default: 1 + earlier runs on this exact draft")
     ap.add_argument("--history", action="store_true", help="list earlier runs on FUNC and exit")
     ap.add_argument("--no-history", action="store_true", help="neither read nor write the shared history")
+    ap.add_argument("--progress-interval", type=float, default=30,
+                    help="seconds between best.c/progress.json checkpoints (default 30)")
     a = ap.parse_args(argv)
     syms = load_symbols()
     if a.func not in syms:
@@ -900,7 +926,29 @@ def main(argv):
     try:
         s = Search(a.func, text, ev, a.allow_store_reorder, log, a.type_params,
                    {n for n in a.freeze.split(",") if n})
-        log(f"{a.func}: start cost {s.best_cost}")
+        log(f"{a.func}: start {s.label(text, s.best_cost)}")
+        last = [0.0]
+
+        def checkpoint(state: str = "running", force: bool = False):
+            if not force and time.time() - last[0] < a.progress_interval:
+                return
+            last[0] = time.time()
+            sc, d = s.raw(s.best_text)
+            ssc, sd = s.raw(text)
+            info = {"func": a.func, "state": state, "src": str(src_path), "draft": draft,
+                    "best_hash": searchhist.text_hash(s.best_text), "score": sc, "size_diff": d,
+                    "cost": s.best_cost, "start_score": ssc, "start_size_diff": sd,
+                    "start_cost": s.start_cost, "elapsed": int(time.time() - started),
+                    "evaluated": ev.count, "reused": len(ev.reused), "mode": s.mode,
+                    "modes": ",".join(modes), "seed": seed, "toolchain": ev.key}
+            for name, body in (("best.c", s.best_text), ("progress.json", json.dumps(info, indent=1) + "\n")):
+                tmp = outdir / f".{name}.tmp"
+                tmp.write_text(body)
+                os.replace(tmp, outdir / name)
+
+        s.on_improve = lambda: checkpoint(force=True)
+        ev.on_batch = checkpoint
+        checkpoint(force=True)
         starts = [(s.best_cost, None, text)]
         sp = Source(text, a.func)
         if sp.body_ok:
@@ -922,16 +970,22 @@ def main(argv):
             ev.deadline = time.time() + (final - time.time()) / (len(starts) - n)
             log(f"under pragmas {prag if prag is not None else '(as given)'}: {c}")
             if "type" in modes:
+                s.mode = "type"
                 t, c = s.types(t, c)
             if "wide" in modes:
+                s.mode = "wide"
                 t, c = s.types(t, c, wide=True)
             if "order" in modes:
+                s.mode = "order"
                 t, c = s.order(t, c)
             if "decl" in modes:
+                s.mode = "decl"
                 t, c = s.decl(t, c)
             if "mutate" in modes:
+                s.mode = "mutate"
                 t, c = s.mutate(t, c)
             if "type" in modes and "order" in modes and ev.time_left() > 0:
+                s.mode = "type"
                 t, c = s.types(t, c)
             if s.best_cost == 0:
                 break
@@ -939,15 +993,17 @@ def main(argv):
     finally:
         ev.close()
     best = outdir / "best.c"
-    best.write_text(s.best_text)
+    s.mode = "done"
+    checkpoint("done", force=True)
     for f in (outdir / "tmp").glob("*.c"):
         f.unlink()
     print(f"evaluated {ev.count} variants ({len(ev.reused)} more reused from earlier runs)")
     if not a.no_history:
         searchhist.add_run(a.func, draft=draft, modes=",".join(modes), seconds=int(time.time() - started),
                            seed=seed, start=s.start_cost, best=s.best_cost, new=ev.count,
-                           cached=len(ev.reused), best_hash=searchhist.text_hash(s.best_text), key=ev.key)
-    print(f"best cost {s.best_cost} -> {best}")
+                           cached=len(ev.reused), best_hash=searchhist.text_hash(s.best_text), key=ev.key,
+                           best_score=s.raw(s.best_text)[0])
+    print(f"best {s.label(s.best_text, s.best_cost)} -> {best}")
     if s.best_text != text:
         sys.stdout.writelines(difflib.unified_diff(text.splitlines(True), s.best_text.splitlines(True),
                                                    str(src_path), str(best)))
