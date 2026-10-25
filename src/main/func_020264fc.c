@@ -72,6 +72,7 @@ void func_020264fc(void)
     u8 n;
     u8 oi;
     u32 *list;
+    u32 *active;
     u32 sp8;
     u32 i;
     u8 *base;
@@ -199,7 +200,7 @@ void func_020264fc(void)
             func_0202833c();
         } else {
             oi = 0;
-            list = *(u32 **)(func_020672ec() + 0xc358);
+            active = *(u32 **)(func_020672ec() + 0xc358);
             goto ec;
         eb:
             {
@@ -212,12 +213,12 @@ void func_020264fc(void)
                 data_02128350[oi].v = b;
                 data_02128358[oi].v = c;
                 data_02128360[oi].v = d;
-                func_0205e984(list, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
-                func_0205e974(list, (d >> 12) & 0xff);
+                func_0205e984(active, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
+                func_0205e974(active, (d >> 12) & 0xff);
             }
             if (data_02128340.f1 == 1) {
                 if (data_02128594[oi].b == 0) {
-                    if (func_020836e8(func_020a2804(func_0205ebfc(list)), (u32)data_02128590[oi].h) == 0) {
+                    if (func_020836e8(func_020a2804(func_0205ebfc(active)), (u32)data_02128590[oi].h) == 0) {
                         data_02128594[oi].b = 1;
                     }
                 } else if (data_02128594[oi].b == 1) {
@@ -246,9 +247,10 @@ void func_020264fc(void)
                     goto gc;
                 gb:
                     {
-                        s32 x = dt * data_02128588[oi].v[k].x + data_0212858c[oi].v[k].x;
-                        s32 y = dt * data_02128588[oi].v[k].y + data_0212858c[oi].v[k].y;
-                        s32 z = dt * data_02128588[oi].v[k].z + data_0212858c[oi].v[k].z;
+                        V3 *vel = &data_02128588[oi].v[k];
+                        s32 x = dt * vel->x + data_0212858c[oi].v[k].x;
+                        s32 y = dt * vel->y + data_0212858c[oi].v[k].y;
+                        s32 z = dt * vel->z + data_0212858c[oi].v[k].z;
                         data_0212858c[oi].v[k].x = x;
                         data_0212858c[oi].v[k].y = y;
                         data_0212858c[oi].v[k].z = z;
@@ -258,13 +260,13 @@ void func_020264fc(void)
                 gc:
                     cnt = ((volatile u32 *)&data_02128584[oi].n)[0];
                     if (k < (cnt >> 1)) goto gb;
-                    func_020835a4(1, func_0205ebfc(list), (u32)data_02128590[oi].h, cnt);
+                    func_020835a4(1, func_0205ebfc(active), (u32)data_02128590[oi].h, cnt);
                 }
             }
-            list = (u32 *)*list;
+            active = (u32 *)*active;
             oi++;
         ec:
-            if (list != 0) goto eb;
+            if (active != 0) goto eb;
             {
                 s32 dt = data_0211bf80;
                 s32 a = data_02128340.w[0] * dt + data_02128340.w[1];
