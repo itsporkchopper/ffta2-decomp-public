@@ -2155,3 +2155,8 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
 - Batch 922 (far-big, 0/1): Detailed initial/final hashes, distinct new-
   versus-prior attempts, full search log, layout/call evidence and
   independent review are in build/reports/round_915_946/922/evidence.json.
+- Batch 923 (far-big, 0/1): Detailed initial/final source hashes, distinct
+  new-versus-prior attempts, actual-callee evidence and required search
+  log are in build/reports/round_915_946/923/evidence.json. Observed log
+  wall time exceeds the requested search budget; exact timestamps and
+  timing limitation are recorded in the local evidence.
