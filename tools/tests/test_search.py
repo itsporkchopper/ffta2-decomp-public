@@ -31,6 +31,9 @@ class CompilerPool:
 def evaluator(clock, deadline, seconds_per_variant=0.0):
     ev = search.Evaluator.__new__(search.Evaluator)
     ev.cache = {}
+    ev.history = False
+    ev.stored = set()
+    ev.reused = set()
     ev.deadline = deadline
     ev.jobs = 2
     ev.count = 0

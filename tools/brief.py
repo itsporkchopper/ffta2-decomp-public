@@ -4,7 +4,8 @@ Prints the function's info and score, the kind of difference left (and the
 guide sections for that kind, with line numbers), its attempts.tsv row,
 board posts and guide mentions naming it, the batches in batch-log.md that
 mention it, the calls `args` flags as likely hidden arguments, the top
-three siblings and whether Ghidra pseudocode is cached. Start every
+three siblings, whether Ghidra pseudocode is cached and earlier search.py
+runs (from any worktree), flagging runs on this exact draft. Start every
 function with it; follow up with `asm`, `check`, `args` or `siblings` for
 the full output.
 """
@@ -116,6 +117,14 @@ def report(func: str):
         print(f"  sibling {total:.2f} {name} (callees {jac:.2f}, mix {cos:.2f}) {path}")
     g = ROOT / "build/ghidra/c" / f"{func}.c"
     print(f"  ghidra: {g.relative_to(ROOT)}" if g.exists() else "  ghidra: not cached")
+    import searchhist
+    rs = searchhist.runs(func)
+    if rs:
+        same = [r for r in rs if src.exists() and r["draft"] == searchhist.text_hash(src.read_text())]
+        print(f"  search.py: {len(rs)} earlier run(s), {len(same)} on this exact draft"
+              + (" (a rerun reuses their scores and samples different moves)" if same else ""))
+        for r in (same or rs)[-3:]:
+            print(f"    {searchhist.describe(r)}")
 
 
 def _batch_entries(path: Path, func: str) -> list[str]:

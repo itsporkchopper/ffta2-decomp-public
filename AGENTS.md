@@ -27,7 +27,8 @@ branches, the batch queue and running processes.
   `match.py siblings`), `mkelf.py` and `ghidra_export.py` (symbolised ELFs
   of the original code; Ghidra pseudocode cache in `build/ghidra/c/`),
   `board.py` (shared feed of confirmed fixes for agents
-  running at the same time), `permute.py`, `configure.py`, `renames.txt` (runtime
+  running at the same time), `searchhist.py` (search.py's shared score
+  cache and run log, `search.py FUNC --history`), `permute.py`, `configure.py`, `renames.txt` (runtime
   helper names), `asm_functions.txt` (hand-written asm, never decompile).
 - `docs/`: `HANDOFF.md` (current state, integrator-owned), `sessions/`
   (one current-state note per working session), `history.md` (earlier

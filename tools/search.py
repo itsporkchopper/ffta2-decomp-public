@@ -3,7 +3,8 @@
 
     search.py FUNC [--src FILE] [--modes pragma,type,wide,order,decl,mutate] [--time SECS]
               [-j JOBS] [--allow-store-reorder] [--type-params] [--freeze NAME,...]
-              [--out DIR]
+              [--seed N] [--out DIR]
+    search.py FUNC --history      every earlier run on FUNC, from any worktree
 
 Default: all six modes, 600 s, 2 jobs, input = the function's src/ draft.
 Never writes src/ and never registers anything: the best variant goes to
@@ -35,6 +36,15 @@ Modes, in the order they run:
           after it or copied earlier in its block; an `extern T x;` as
           `extern T x[];` indexed [0]; an `|=`/`&=` constant split in two
 
+History: every variant's score is kept per function and toolchain in
+build/search-history/FUNC/ of the main checkout (searchhist.py), so a later
+run, by any agent, does not compile a variant again, and each run is logged.
+A run on a draft that was searched before says so at the start and uses the
+next seed (1 + earlier runs on that exact text), so its sampled moves
+differ, and the variants earlier runs scored cost nothing. (Measured on
+func_0201fa3c, order+decl, 120 s twice: the second run reused 312 scores
+and compiled 1265 new variants.)
+
 Cost = match.py score + 2 per 4 bytes of size difference. Moves keep
 semantics conservatively: a line never crosses braces, labels,
 goto/return/break/continue, control-flow keywords, `volatile`, or a line
@@ -59,6 +69,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from match import ROOT, compiler_for, load_symbols, score_detail, source_path  # noqa: E402
+import searchhist  # noqa: E402
 
 PRAGMAS = ["opt_strength_reduction", "opt_lifetimes", "opt_propagation",
            "opt_loop_invariants", "opt_common_subs"]
@@ -387,8 +398,12 @@ def _eval(text: str) -> tuple[str, int, int]:
 
 
 class Evaluator:
-    def __init__(self, func: str, outdir: Path, mwcc: str, jobs: int, deadline: float):
-        self.cache: dict[str, tuple[int, int]] = {}
+    def __init__(self, func: str, outdir: Path, mwcc: str, jobs: int, deadline: float, history: bool = True):
+        self.func, self.history = func, history
+        self.key = searchhist.toolchain_key(mwcc)
+        self.cache: dict[str, tuple[int, int]] = searchhist.load_scores(func, self.key) if history else {}
+        self.stored = set(self.cache)  # scored by earlier runs
+        self.reused: set[str] = set()
         self.deadline = deadline
         (outdir / "tmp").mkdir(parents=True, exist_ok=True)
         ctx = multiprocessing.get_context("fork")
@@ -405,15 +420,20 @@ class Evaluator:
 
     def many(self, texts: list[str]) -> list[int]:
         keys = [hashlib.sha1(t.encode()).hexdigest()[:16] for t in texts]
+        self.reused.update(k for k in keys if k in self.stored)
         todo = list({k: t for k, t in zip(keys, texts) if k not in self.cache}.values())
         batch_size = max(1, self.jobs * 2)
         for start in range(0, len(todo), batch_size):
             if self.time_left() <= 0:
                 break
             batch = todo[start:start + batch_size]
+            new = []
             for h, s, d in self.pool.imap_unordered(_eval, batch):
                 self.cache[h] = (s, d)
                 self.count += 1
+                new.append((h, s, d))
+            if self.history:
+                searchhist.save_scores(self.func, self.key, new)
         return [self.cost(*self.cache[k]) if k in self.cache else 10 ** 9 for k in keys]
 
     def one(self, text: str) -> int:
@@ -432,6 +452,7 @@ class Search:
         self.func, self.ev, self.asr, self.log = func, ev, allow_store_reorder, log
         self.type_params, self.freeze = type_params, freeze or set()
         self.best_text, self.best_cost = text, ev.one(text)
+        self.start_cost = self.best_cost
 
     def consider(self, text: str, cost: int, what: str):
         if cost < self.best_cost:
@@ -847,19 +868,34 @@ def main(argv):
     ap.add_argument("--freeze", default="", help="comma-separated locals/params type and wide never respell")
     ap.add_argument("--keep", type=int, default=3, help="pragma sets to search under (default 3)")
     ap.add_argument("--out")
-    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--seed", type=int, default=None,
+                    help="default: 1 + earlier runs on this exact draft")
+    ap.add_argument("--history", action="store_true", help="list earlier runs on FUNC and exit")
+    ap.add_argument("--no-history", action="store_true", help="neither read nor write the shared history")
     a = ap.parse_args(argv)
-    random.seed(a.seed)
     syms = load_symbols()
     if a.func not in syms:
         sys.exit(f"unknown symbol {a.func}")
+    if a.history:
+        rs = searchhist.runs(a.func)
+        for r in rs:
+            print(f"draft {r['draft']}  {searchhist.describe(r)}")
+        print(f"{len(rs)} earlier run(s) of {a.func}")
+        return 0
     src_path = Path(a.src) if a.src else source_path(syms[a.func])
     text = src_path.read_text()
+    draft = searchhist.text_hash(text)
+    prev = [] if a.no_history else [r for r in searchhist.runs(a.func) if r["draft"] == draft]
+    for r in prev:
+        print(f"this exact draft was searched before: {searchhist.describe(r)}", flush=True)
+    seed = a.seed if a.seed is not None else 1 + len(prev)
+    random.seed(seed)
+    started = time.time()
     outdir = Path(a.out) if a.out else ROOT / "build/search" / a.func
     outdir.mkdir(parents=True, exist_ok=True)
     mwcc = compiler_for(a.func)
     modes = a.modes.split(",")
-    ev = Evaluator(a.func, outdir, mwcc, a.jobs, time.time() + a.time)
+    ev = Evaluator(a.func, outdir, mwcc, a.jobs, time.time() + a.time, not a.no_history)
     log = lambda s: print(s, flush=True)
     try:
         s = Search(a.func, text, ev, a.allow_store_reorder, log, a.type_params,
@@ -906,7 +942,11 @@ def main(argv):
     best.write_text(s.best_text)
     for f in (outdir / "tmp").glob("*.c"):
         f.unlink()
-    print(f"evaluated {ev.count} variants")
+    print(f"evaluated {ev.count} variants ({len(ev.reused)} more reused from earlier runs)")
+    if not a.no_history:
+        searchhist.add_run(a.func, draft=draft, modes=",".join(modes), seconds=int(time.time() - started),
+                           seed=seed, start=s.start_cost, best=s.best_cost, new=ev.count,
+                           cached=len(ev.reused), best_hash=searchhist.text_hash(s.best_text), key=ev.key)
     print(f"best cost {s.best_cost} -> {best}")
     if s.best_text != text:
         sys.stdout.writelines(difflib.unified_diff(text.splitlines(True), s.best_text.splitlines(True),
