@@ -7,6 +7,7 @@ Prints the top N (default 8) with their source paths: copy a sibling's
 extern signatures, struct layouts and spellings, or the whole body when the
 callees and shape agree.
 """
+from __future__ import annotations
 import math
 import re
 from collections import Counter

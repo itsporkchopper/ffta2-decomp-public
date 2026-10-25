@@ -1,5 +1,6 @@
 """Tiny readers for the few dsd-generated YAML values the tools need
 (avoids a PyYAML dependency)."""
+from __future__ import annotations
 import re
 from pathlib import Path
 

@@ -3,6 +3,7 @@
 
     batches.py [MAX_FUNCS] [MAX_BYTES]
 """
+from __future__ import annotations
 import sys
 from pathlib import Path
 

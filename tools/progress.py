@@ -4,6 +4,7 @@
 A function counts as matched when its source file is registered as complete
 in the module's delinks.txt (the full build proves it byte-identical).
 """
+from __future__ import annotations
 import sys
 from pathlib import Path
 

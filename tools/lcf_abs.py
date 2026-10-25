@@ -9,6 +9,7 @@ SECTIONS. Sources use them to reproduce literal-pool words that hold a bare
 constant with no relocation: `extern char abs_0000000b[]; f((s32)abs_0000000b);`
 compiles to `ldr r0, =abs_0000000b`, which links to the word 0xb.
 """
+from __future__ import annotations
 import sys
 from pathlib import Path
 

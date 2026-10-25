@@ -16,6 +16,7 @@
 The player listens on build/play.sock. Screenshots default to
 build/shots/latest.png.
 """
+from __future__ import annotations
 import json
 import os
 import socket

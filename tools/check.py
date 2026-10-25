@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compare a built ROM against the original by SHA-1; on mismatch, report the
 first differing offset and which ROM region covers it."""
+from __future__ import annotations
 import hashlib
 import struct
 import sys

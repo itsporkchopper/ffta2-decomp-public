@@ -17,6 +17,7 @@ Then one verdict for the function:
             (with or without register changes): instruction scheduling
   mixed     anything else; per-tag counts and offsets are printed
 """
+from __future__ import annotations
 import contextlib
 import io
 import re

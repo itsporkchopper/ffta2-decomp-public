@@ -35,6 +35,7 @@ unless --allow-store-reorder (struct-init store order; read the result).
 A final match is byte-identical by definition, but keep reading improved
 non-matching variants before saving them as drafts.
 """
+from __future__ import annotations
 import argparse
 import difflib
 import hashlib

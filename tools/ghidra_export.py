@@ -16,6 +16,7 @@ older JDK. Pseudocode is Ghidra's reading of the machine code, not source: use
 it for control flow, calls, constants and field offsets, then write the C in
 this project's style and match it with match.py/search.py as usual.
 """
+from __future__ import annotations
 import os
 import subprocess
 import sys

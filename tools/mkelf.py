@@ -11,6 +11,7 @@ symbols, ARM ones with `$a`), data and bss symbols come from
 config/usa/arm9/**/symbols.txt. bss ranges are NOBITS sections. The build's
 own arm9.o is not usable for this: its code sections are empty.
 """
+from __future__ import annotations
 import struct
 import sys
 from pathlib import Path

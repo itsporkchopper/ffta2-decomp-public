@@ -14,6 +14,7 @@ candidates compile with mwccarm under wibo using the project flags. A score of
 Needs extern/decomp-permuter with a venv at extern/decomp-permuter/.venv
 (`python3 -m venv .venv && .venv/bin/pip install toml Levenshtein`).
 """
+from __future__ import annotations
 import re
 import shlex
 import subprocess

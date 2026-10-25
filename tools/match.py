@@ -20,6 +20,7 @@ A function matches when every byte equals the original, except at relocation
 sites, where the relocation must point to the same target address. The full
 build (ninja) remains the final proof.
 """
+from __future__ import annotations
 import functools
 import os
 import re

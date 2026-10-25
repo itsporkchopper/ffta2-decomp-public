@@ -11,6 +11,7 @@ For each call in FUNC's reference asm it prints:
            file counts; conflicting counts mean some extern is wrong)
 Rows marked `<<` have callee reads outside what the draft passes.
 """
+from __future__ import annotations
 import re
 from pathlib import Path
 

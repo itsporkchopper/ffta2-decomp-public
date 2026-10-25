@@ -5,6 +5,7 @@
     records.py open      list func_ names in the guide's "Still open" section
                          that are now matched (edit those items by hand)
 """
+from __future__ import annotations
 import re
 import sys
 from pathlib import Path

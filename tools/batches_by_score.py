@@ -23,6 +23,7 @@ build/batches/scores.txt (reusable with --scores). The Thumb BIOS
 stubs at 0x02000000-0x02000800 and the names in tools/asm_functions.txt
 (confirmed hand-written assembly) are skipped.
 """
+from __future__ import annotations
 import contextlib
 import io
 import sys

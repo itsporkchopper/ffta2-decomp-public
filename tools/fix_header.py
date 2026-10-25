@@ -7,6 +7,7 @@ contents (ROM 0x4000-0x7FFF), so when those bytes are the original ones the
 CRC is the original value. We verify that by hash before writing it, then
 recompute the header CRC (0x15E) over header bytes 0x000-0x15D.
 """
+from __future__ import annotations
 import hashlib
 import struct
 import sys

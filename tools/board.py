@@ -11,6 +11,7 @@
 Posts live in build/board.tsv (not in git). The integrator folds them into
 docs/matching-guide.md at the end of a round and clears the board.
 """
+from __future__ import annotations
 import contextlib
 import fcntl
 import io

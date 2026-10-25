@@ -8,6 +8,7 @@ unconditional `b` (the unreachable epilogue after a loop).
     find_fragments.py           print candidates
     find_fragments.py --merge   fold each into the preceding function in symbols.txt
 """
+from __future__ import annotations
 import re
 import struct
 import sys

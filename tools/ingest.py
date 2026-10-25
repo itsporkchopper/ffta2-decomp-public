@@ -20,6 +20,7 @@ and then
     asm names for you to verify before adding them to tools/asm_functions.txt.
 Recipes still go into docs/matching-guide.md by hand.
 """
+from __future__ import annotations
 import json
 import sys
 import textwrap

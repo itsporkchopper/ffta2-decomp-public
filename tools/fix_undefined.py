@@ -9,6 +9,7 @@ that used the old name.
 
     fix_undefined.py            reads the link errors from `ninja`
 """
+from __future__ import annotations
 import re
 import subprocess
 import sys

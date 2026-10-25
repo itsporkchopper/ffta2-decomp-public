@@ -7,6 +7,7 @@ wibo) -> generate LCF (dsd) -> link (mwldarm) -> rom config + rom build (dsd)
 
 Usage: python3 tools/configure.py && ninja
 """
+from __future__ import annotations
 import json
 import re
 import os
