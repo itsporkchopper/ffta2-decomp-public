@@ -244,6 +244,10 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   matched func_ov007_021380c8 (5 -> 0) and func_ov007_02138278 (3 -> 0)
   with unchanged struct layouts, memory accesses and loop bounds
   (batch 818).
+- `search.py`'s wide mode tries these respellings (signed long and both
+  full-range enums for each eligible s32 local, unsigned long for u32);
+  from the plain-s32 drafts it rematched func_ov007_02136304 (4 -> 0)
+  and func_01ff98bc (24 -> 0).
 - A reused signed loop/threshold local can match as
   `enum { I_MIN = -2147483647, I_MAX = 2147483647 } i;` instead of s32.
   In func_ov007_02136304 this kept the later loads in r4: the verified
