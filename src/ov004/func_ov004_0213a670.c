@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G data_ov004_0213e0c8;
@@ -14,15 +15,15 @@ extern int func_02027de8(int);
 
 void func_ov004_0213a670(A *arg)
 {
-    S *s = arg->s;
     u8 mat[48];
     int h;
     int x;
+    S *s = arg->s;
     int y;
 
     h = func_0201de00(func_ov004_0213a650, data_ov004_0213e0c8.p + 0x198 + 0xc00, 0x2000, s->fc, mat, 0, 0);
-    x = (s->f0 << 12) / 100;
-    y = (-(s->f4 << 12)) / 100;
+    x = (s32)((u32)s->f0 << 12) / 100;
+    y = (s32)(0u - ((u32)s->f4 << 12)) / 100;
     for (;;) {
         func_0200157c(mat);
         func_020015a4(mat, mat, x, y, -100);

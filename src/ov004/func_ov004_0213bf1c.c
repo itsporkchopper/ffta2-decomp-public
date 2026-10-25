@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 
 typedef struct {
     s16 x;
@@ -44,7 +45,7 @@ extern s32 func_02042268(s32);
 extern void func_02091a9c(u32);
 extern void func_020bd2fc(u32);
 extern void func_020f1358(u32, s32);
-extern void func_020bd290(void);
+extern s32 func_020bd290(s32);
 extern s32 func_ov004_021392c0(C *, u32);
 extern void func_02042460(s32, s32);
 extern void func_0201e698(C *, u32, s32, s32, s32, s32, s32);
@@ -55,13 +56,13 @@ extern void func_ov004_02139314(s32);
 
 void func_ov004_0213bf1c(C *a)
 {
-    u32 spare;
-    s32 found = 0;
     s32 x;
-    s32 h = found;
+    s32 found = 0;
+    u32 h = found;
     u8 *lim = *(u8 **)(data_ov004_0213e0c8.g + 0x95c);
     u8 *tbl = func_020e89a0();
     s32 i;
+    u16 spare;
     u8 *gb = data_ov004_0213e0c8.g;
 
     i = 0;
@@ -160,7 +161,7 @@ w2:
             case 10:
                 data_02131cd8 = *(u16 *)(lim + 2);
                 data_02131cc0 = 0x1be9;
-                func_020bd290();
+                func_020bd290(*(u16 *)(lim + 2));
                 v = 0xac30;
                 break;
             }
