@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Search source variants of one function for a lower match score.
 
-    search.py FUNC [--src FILE] [--modes pragma,type,order,decl,mutate] [--time SECS]
-              [-j JOBS] [--allow-store-reorder] [--out DIR]
+    search.py FUNC [--src FILE] [--modes pragma,type,wide,order,decl,mutate] [--time SECS]
+              [-j JOBS] [--allow-store-reorder] [--type-params] [--freeze NAME,...]
+              [--out DIR]
 
-Default: all five modes, 600 s, 2 jobs, input = the function's src/ draft.
+Default: all six modes, 600 s, 2 jobs, input = the function's src/ draft.
 Never writes src/ and never registers anything: the best variant goes to
 build/search/FUNC/best.c (plus a diff on stdout); `match.py check` it, read
 it, then copy it into src/ yourself.
@@ -13,8 +14,16 @@ Modes, in the order they run:
   pragma  file-level `#pragma opt_X off` sets of size 0-3 over the five
           pragmas in use, plus the draft's own set with one added or removed;
           the best few sets are kept and every later mode runs under each
-  type    per param, local and return type: u8/s8/u16/s16/u32/s32
-          (integer scalars only), repeated until nothing improves
+  type    per local: u8/s8/u16/s16/u32/s32, repeated until nothing
+          improves. Only plain scalar locals declared once, one per
+          declaration, outside struct/union/enum definitions, whose address
+          is never taken (`&x`) and not named in --freeze. Parameter and
+          return types only with --type-params, and only non-pointer,
+          non-array ones: a lower non-matching score from a narrowed input
+          is usually a behaviour change, so read such variants
+  wide    per eligible local (same rules), full-width respellings that keep
+          width and signedness: s32 -> signed long or a full-range signed
+          enum (the guide's register-swap recipe), u32 -> unsigned long
   order   statement/declaration hill climb: one-line moves, then sampled
           two-move steps; equal scores are accepted (bounded plateau walk)
   decl    permutations of the top declaration block (multi-variable
@@ -54,6 +63,15 @@ from match import ROOT, compiler_for, load_symbols, score_detail, source_path  #
 PRAGMAS = ["opt_strength_reduction", "opt_lifetimes", "opt_propagation",
            "opt_loop_invariants", "opt_common_subs"]
 INT_TYPES = ["u8", "s8", "u16", "s16", "u32", "s32"]
+# Full-width respellings for the wide mode; {E} becomes a unique enumerator prefix.
+WIDE_TYPES = {
+    "s32": ["signed long",
+            "enum { {E}_MIN = (-2147483647 - 1), {E}_MAX = 2147483647 }",
+            "enum { {E}_MIN = -2147483647, {E}_MAX = 2147483647 }"],
+    "u32": ["unsigned long"],
+}
+STMT_KEYWORDS = {"return", "goto", "case", "else", "do", "sizeof", "if", "while", "for", "switch"}
+LOCAL_INT_RE = re.compile(r"^\s*(?:register\s+)?(" + "|".join(INT_TYPES) + r")\s+([A-Za-z_]\w*)\s*(=|;)")
 KEYWORDS = {"if", "else", "while", "for", "do", "switch", "case", "default", "return", "goto",
             "break", "continue", "sizeof", "struct", "union", "enum", "typedef", "const",
             "volatile", "register", "static", "extern", "unsigned", "signed", "void", "char",
@@ -409,8 +427,10 @@ class Evaluator:
 # Modes
 
 class Search:
-    def __init__(self, func, text, ev: Evaluator, allow_store_reorder: bool, log):
+    def __init__(self, func, text, ev: Evaluator, allow_store_reorder: bool, log,
+                 type_params: bool = False, freeze: set[str] | None = None):
         self.func, self.ev, self.asr, self.log = func, ev, allow_store_reorder, log
+        self.type_params, self.freeze = type_params, freeze or set()
         self.best_text, self.best_cost = text, ev.one(text)
 
     def consider(self, text: str, cost: int, what: str):
@@ -448,32 +468,77 @@ class Search:
         return ranked[:keep]
 
     # -- type
-    def types(self, text: str, cost: int) -> tuple[str, int]:
+    def type_slots(self, text: str, wide: bool = False) -> list[tuple[int, int, int, str, list[str]]]:
+        """(line, start, end, current type, replacement types) for every
+        declaration the type/wide modes may respell. Pure: no compiling."""
+        src = Source(text, self.func)
+        lines = src.lines
+        body = [strip_comment(l) for l in lines[src.body[0]:src.body[1]]]
+        joined = "\n".join(body)
+        escaped = set(re.findall(r"&\s*\(*\s*([A-Za-z_]\w*)", joined))
+        counts: dict[str, int] = {}
+        for l in body:
+            for stmt in _depth0_split(l, ";"):
+                first = re.match(r"\s*([A-Za-z_]\w*)", stmt)
+                if first and first.group(1) in STMT_KEYWORDS:
+                    continue  # `return x` is not a declaration of x
+                for n in declared_names(stmt.strip()):
+                    counts[n] = counts.get(n, 0) + 1
+        skip = escaped | self.freeze
+
+        def cands(cur: str, i: int) -> list[str]:
+            if wide:
+                return [t.replace("{E}", f"SEARCH_W{i}") for t in WIDE_TYPES.get(cur, [])]
+            return [t for t in INT_TYPES if t != cur]
+
+        slots = []
+        if self.type_params and not wide:
+            for i in range(src.def_idx, src.body[0]):
+                line = strip_comment(lines[i])
+                fpos = line.find(self.func) if i == src.def_idx else -1
+                for m in re.finditer(r"\b(" + "|".join(INT_TYPES) + r")\b", line):
+                    if 0 <= fpos and m.start() < fpos:
+                        seg = line[:fpos]  # return type
+                        name = None
+                    else:
+                        a = max(line.rfind(",", 0, m.start()), line.rfind("(", 0, m.start())) + 1
+                        ends = [x for x in (line.find(",", m.end()), line.find(")", m.end())) if x >= 0]
+                        seg = line[a:min(ends) if ends else len(line)]
+                        ids = re.findall(r"[A-Za-z_]\w*", seg)
+                        name = ids[-1] if ids else None
+                    if "*" in seg or "[" in seg or (name is not None and name in skip):
+                        continue
+                    slots.append((i, m.start(), m.end(), m.group(1), cands(m.group(1), i)))
+        stack: list[bool] = []  # brace scopes in the body; True = aggregate definition
+        for i in range(*src.body):
+            s = body[i - src.body[0]]
+            m = None if any(stack) else LOCAL_INT_RE.match(s)
+            if m and s.count(";") == 1 and m.group(2) not in skip and counts.get(m.group(2)) == 1 \
+                    and len(declared_names(s.strip().rstrip(";"))) == 1:
+                c = cands(m.group(1), i)
+                if c:
+                    slots.append((i, m.start(1), m.end(1), m.group(1), c))
+            for k, ch in enumerate(s):
+                if ch == "{":
+                    stack.append(bool(re.search(r"\b(struct|union|enum)\b", s[:k])))
+                elif ch == "}" and stack:
+                    stack.pop()
+        return slots
+
+    def types(self, text: str, cost: int, wide: bool = False) -> tuple[str, int]:
+        # Each accepted respelling lowers the cost, so this terminates.
         changed = True
         while changed and self.ev.time_left() > 0:
             changed = False
-            src = Source(text, self.func)
-            slots = []
-            # return type, params, single-declarator locals
-            for i in range(src.def_idx, src.body[0]):
-                for m in re.finditer(r"\b(" + "|".join(INT_TYPES) + r")\b(?!\s*\*)", src.lines[i]):
-                    slots.append((i, m.start(), m.end()))
-            for i in range(*src.body):
-                s = strip_comment(src.lines[i])
-                m = re.match(r"^\s*(?:register\s+)?(" + "|".join(INT_TYPES) + r")\s+(?!\*)[A-Za-z_]\w*\s*(=|;)", s)
-                if m:
-                    slots.append((i, m.start(1), m.end(1)))
-            for (i, a, b) in slots:
+            for (i, a, b, cur_t, types) in self.type_slots(text, wide):
                 if self.ev.time_left() <= 0:
                     break
                 lines = text.split("\n")
-                cur_t = lines[i][a:b]
                 cands = []
-                for t in INT_TYPES:
-                    if t != cur_t:
-                        l2 = lines[:]
-                        l2[i] = lines[i][:a] + t + lines[i][b:]
-                        cands.append(("\n".join(l2), f"type line {i + 1}: {cur_t} -> {t}"))
+                for t in types:
+                    l2 = lines[:]
+                    l2[i] = lines[i][:a] + t + lines[i][b:]
+                    cands.append(("\n".join(l2), f"{'wide' if wide else 'type'} line {i + 1}: {cur_t} -> {t}"))
                 costs = self.ev.many([c[0] for c in cands])
                 j = min(range(len(cands)), key=lambda k: costs[k])
                 if costs[j] < cost:
@@ -773,10 +838,13 @@ def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("func")
     ap.add_argument("--src")
-    ap.add_argument("--modes", default="pragma,type,order,decl,mutate")
+    ap.add_argument("--modes", default="pragma,type,wide,order,decl,mutate")
     ap.add_argument("--time", type=float, default=600)
     ap.add_argument("-j", "--jobs", type=int, default=2)
     ap.add_argument("--allow-store-reorder", action="store_true")
+    ap.add_argument("--type-params", action="store_true",
+                    help="type mode also respells non-pointer parameter and return types")
+    ap.add_argument("--freeze", default="", help="comma-separated locals/params type and wide never respell")
     ap.add_argument("--keep", type=int, default=3, help="pragma sets to search under (default 3)")
     ap.add_argument("--out")
     ap.add_argument("--seed", type=int, default=1)
@@ -794,7 +862,8 @@ def main(argv):
     ev = Evaluator(a.func, outdir, mwcc, a.jobs, time.time() + a.time)
     log = lambda s: print(s, flush=True)
     try:
-        s = Search(a.func, text, ev, a.allow_store_reorder, log)
+        s = Search(a.func, text, ev, a.allow_store_reorder, log, a.type_params,
+                   {n for n in a.freeze.split(",") if n})
         log(f"{a.func}: start cost {s.best_cost}")
         starts = [(s.best_cost, None, text)]
         sp = Source(text, a.func)
@@ -818,6 +887,8 @@ def main(argv):
             log(f"under pragmas {prag if prag is not None else '(as given)'}: {c}")
             if "type" in modes:
                 t, c = s.types(t, c)
+            if "wide" in modes:
+                t, c = s.types(t, c, wide=True)
             if "order" in modes:
                 t, c = s.order(t, c)
             if "decl" in modes:
