@@ -2105,3 +2105,9 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   hashes, full control-flow/ABI audit and complete search evidence are in
   build/reports/round_915_946/918/evidence.json. No compiler override was
   changed; this function uses sp1p5.
+- Batch 919 (far-big, 0/1): A computed private stack offset can be reused
+  for its immediate switch while retaining later forced reloads; explicit
+  rectangle views then reproduced the ROM load/store addressing without
+  narrowing values or changing alias behavior. Full new-versus-prior
+  attempts, source hashes, search evidence and independent review are
+  under build/reports/round_915_946/919/.
