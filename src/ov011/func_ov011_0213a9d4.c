@@ -49,16 +49,17 @@ extern void func_020ca730(void *, void *, u32);
 extern void func_020b020c(void *, u32, u32);
 
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 void func_ov011_0213a9d4(Obj *o, s32 sel, s32 flag)
 {
     St *st;
-    St2 *st2;
     s32 x;
     s32 y;
     void *w;
     s32 i;
     Bank *bank;
     E *e;
+    St2 *st2;
     s32 v[4];
     E **q;
 

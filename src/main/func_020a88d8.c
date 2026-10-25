@@ -27,7 +27,7 @@ extern u8 data_02130769[];
 extern s16 data_0211d2bc[];
 extern struct { u8 pad[0x10]; s32 f10; s32 f14; } data_02130174;
 extern s32 func_020a87e8(void);
-extern s32 func_02020000(void);
+extern s32 func_02020000(u32);
 extern void func_0201ffe8(u32);
 extern void func_0208610c(u32);
 extern void func_020a2ae8(s32);
@@ -49,7 +49,7 @@ extern void func_020a6c08(void *, u32);
 extern void func_02009594(void *, s32, s32);
 extern void func_020a8564(void);
 extern void func_020a8748(void);
-extern void func_020adfb0(u32);
+extern void func_020adfb0(u32, s32);
 extern s32 func_0201db30(s32, void *, s32, s32);
 extern void func_020aea28(void);
 #pragma opt_strength_reduction off
@@ -76,6 +76,7 @@ void func_020a88d8(void)
     s32 i3;
     s32 i4;
     s32 i5;
+    s32 first;
 //ENDDECL
     if (func_020a87e8() == 0) return;
     i0 = 0;
@@ -83,7 +84,7 @@ void func_020a88d8(void)
 bq:
     q = &data_0213050c->q[i0];
     if (q->h != 0) {
-        if (func_02020000() != 0) {
+        if (func_02020000(q->h) != 0) {
             func_0201ffe8(q->h);
             q->h = 0;
             if (q->g != 0) {
@@ -332,13 +333,15 @@ c4:
         if (data_02130510.f860 == 0) {
             x = &data_021306d8;
             found = 0;
+            first = 1;
             j = 0;
             goto c5;
 b5:
             h = x->ids[j];
             if (x->fl[j].f0 == 0 && x->fl[j].f1 == 0 && x->fl[j].f2 == 0 && x->fl[j].f4 == 1 && x->fl[j].f3 == 1) {
-                func_020adfb0(h);
+                func_020adfb0(h, first);
                 found = 1;
+                first = 0;
             }
             j++;
 c5:

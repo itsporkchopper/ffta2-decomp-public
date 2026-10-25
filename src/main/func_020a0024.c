@@ -1,5 +1,4 @@
 #include "types.h"
-#pragma opt_common_subs off
 #pragma opt_loop_invariants off
 typedef struct { u32 b0 : 1; } BF;
 extern BF *func_020a0c74(void);
@@ -26,8 +25,8 @@ void func_020a0024(u8 *self, u32 k1, u32 k2, s32 x0) {
     s32 y;
     u8 *sf;
     s32 ka;
-    s32 maxx;
     s32 maxy;
+    s32 maxx;
     s32 found;
     s32 f;
     s32 kb;
@@ -35,10 +34,10 @@ void func_020a0024(u8 *self, u32 k1, u32 k2, s32 x0) {
     s32 kd;
     volatile s32 hxs;
     s32 tx;
+    u8 tb[2];
     s32 ty;
     s16 hx;
     s16 hy;
-    u8 tb[2];
     s32 (*cb)(void);
     u32 bit;
     sf = self;

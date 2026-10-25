@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 
 extern void func_ov007_0213a310(void *, u32, u32);

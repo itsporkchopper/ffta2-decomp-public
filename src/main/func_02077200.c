@@ -51,10 +51,10 @@ R *func_02077200(void *self_, u32 a1, u32 a2_, P3 *a3, X *a4_, u8 a5, u8 a6, u8 
 {
     X *a4 = a4_;
     void *self = self_;
-    u32 bit;
     R *ret = 0;
     u32 a2 = a2_;
     u16 h;
+    u32 bit;
     s32 s2;
     u32 ent;
     L s;

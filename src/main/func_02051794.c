@@ -102,7 +102,7 @@ void func_02051794(S *s, C *c, s32 mode, P pp)
     D d;
     s32 maxa;
     s32 maxb;
-    u32 pa;
+    u8 pa;
     u32 mw;
     s32 i;
     s32 m;

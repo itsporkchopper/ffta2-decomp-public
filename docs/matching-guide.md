@@ -132,6 +132,16 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Wrong register at a call: hidden and pass-through args
 
+- Follow ordinary nested `bl` calls as well as tail calls before deciding
+  that an incoming register is dead. `func_020e8ab8` immediately calls
+  `func_020e89b4`, which consumes the incoming r0; its old matched draft's
+  no-argument declaration was not an ABI proof. In batch 817 the caller
+  must explicitly forward `func_020d0c50(0x16)` into that wrapper, once and
+  in the ROM's call order. Similarly, batch 810's `func_020866b4` leaves
+  its loaded count in r3 after a comparison: `func_020835a4` forwards that
+  fourth argument to the copy length in `func_02083470`. Check actual
+  reaching values and downstream reads, not just the last few setup
+  instructions or existing C prototypes.
 - Task callback-context stores can need a typed pointer field: in
   func_ov005_02137bdc, the callback proves the context at offset8 is a
   pointer. Storing through `task->arg` instead of an integer-indexed word

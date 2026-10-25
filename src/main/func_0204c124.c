@@ -1,7 +1,10 @@
 #include "types.h"
-#pragma opt_lifetimes off
-#pragma opt_propagation off
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
+
+typedef struct { u16 cnt : 10; u16 mid : 5; u16 flag : 1; } EF;
 
 typedef struct {
     u8 b0;
@@ -31,8 +34,7 @@ typedef struct N {
     s32 f1c;
     u8 f20_0 : 1;
     u8 pad21[3];
-    Ent e[4];
-    u8 pad34[0x11c - 0x34];
+    Ent e[0x3e];
     u8 *f11c;
     s32 f120;
     u16 f124;
@@ -104,28 +106,29 @@ extern void func_0208610c(u8 *p);
 extern s32 func_0204ab94(u8 *s);
 extern void func_0204abc8(u8 *d, u8 *s);
 extern s32 func_0204af24(u8 *dst, P *p);
-extern u8 func_02085414(u8 *h);
+extern u8 func_02085414(u8 *h, s32 unused);
 extern void func_02085864(N *n, L *l);
 
 N *func_0204c124(A *a)
 {
     u32 len2;
-    u32 cap;
-    s32 h;
+    u8 *h;
     u8 buf1[0x3e];
-    s32 m;
     u8 buf2[0x3e];
     P pp;
     u32 v5;
     u32 len;
     u16 acc = 0;
-    s8 sh = 0;
+    u8 cnt = 0;
     N *n;
     s32 t;
     u8 *str;
     u32 k;
-    u8 cnt = 0;
+    s8 sh = 0;
     E8 *q;
+    u32 cap;
+    u32 prev;
+    s32 m;
 
     if (a->b15c_3 == 1) {
         n = func_02086094(a->f158, 0x158);
@@ -188,7 +191,7 @@ l10c:
                         sh = 0;
                     } else {
                         v5 = cnt - 1;
-                        q->b4 = sh + ((func_02085318(buf1 + v5, 0) & 0xff) + n->e[v5].b0);
+                        { u32 tt = func_02085318(buf1 + v5, 0) & 0xff; q->b4 = sh + (n->e[v5].b0 + tt); }
                     }
                     q->b5 = 0;
                     sh = sh + func_0204ba74(q->w0);
@@ -213,14 +216,18 @@ l10c:
                 n->e[cnt].b0 = sh;
             } else {
                 q = (E8 *)(cnt - 1);
-                n->e[cnt].b0 = sh + ((func_02085318(buf1 + (s32)q, 0) & 0xff) + n->e[(s32)q].b0);
+                { u32 tt = func_02085318(buf1 + (s32)q, 0) & 0xff; n->e[cnt].b0 = sh + (n->e[(s32)q].b0 + tt); }
             }
-            acc = acc + a->b108[k];
-            n->e[cnt].cnt = acc;
-            n->e[cnt].mid = (u16)a->f10[k];
-            n->e[cnt].flag = 1;
-            cnt = cnt + 1;
-            sh = 0;
+            {
+                u32 off = (u32)cnt * 4;
+                EF *base = (EF *)((u8 *)n + 0x26);
+                acc = acc + a->b108[k];
+                ((EF *)((u8 *)base + off))->cnt = acc;
+                ((EF *)((u8 *)base + off))->mid = (u16)a->f10[k];
+                ((EF *)((u8 *)base + off))->flag = 1;
+                cnt = cnt + 1;
+                sh = 0;
+            }
         }
         k++;
 lc:
@@ -237,7 +244,7 @@ lc:
     } else {
         func_02009594(&pp, 0, 0x18);
         pp.type = 2;
-        h = (s32)n->f11c;
+        h = n->f11c;
         pp.f8 = &h;
         func_0204af24(buf2, &pp);
         len2 = func_0204ab30(buf2);
@@ -250,8 +257,8 @@ le:
         if (k == 0) {
             n->e[k].b0 = 0;
         } else {
-            m = k - 1;
-            { s32 tt = func_02085318(n->f11c + m, 0); n->e[k].b0 = tt + n->e[m].b0; }
+            prev = k - 1;
+            { s32 tt = func_02085318(n->f11c + prev, 0); n->e[k].b0 = tt + n->e[prev].b0; }
         }
         k++;
 ld:
@@ -261,7 +268,7 @@ ld:
     n->f120 = a->f14c;
     n->f126 = a->b150;
     n->f124 = a->h152;
-    n->f127 = func_02085414(n->f11c);
+    n->f127 = func_02085414(n->f11c, 0);
     n->f148_0 = a->f154;
     switch (n->f148_0) {
     case 0:

@@ -1966,6 +1966,64 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   preserves ARM negation and subtraction behavior. Canonical descriptor
   and matrix initialization and a separate rotated counter reduced
   allocation differences; no new exact match.
+- Batch 827 (far-big, 0/1): A callback argument that looks unused at one
+  indirect site can still be consumed by registered targets; verify setter
+  and consumer ROM code. The signed cursor is range-safe when the unsigned
+  loop bound is count >> 1, at most INT_MAX; sharing the source variable
+  reproduces the ROM r5 web. Split mask operations and range-proven
+  channel types helped allocation; keep context handles and products full
+  width.
+- Batch 809 (far, 0/12): All 12 functions were attempted and audited
+  against cached Ghidra plus complete ROM assembly. Six retained drafts
+  improve the aligned score total from 829 to 742; none is an exact MATCH.
+  Seven starting sources were imported by the parent from agent/main-
+  leftovers. Their initial scores and semantic work are inherited; only
+  changes against the saved initial.c snapshots are credited here. Narrow
+  types were accepted only with value-range proof. Rejected signed-byte
+  dimensions, truncated texture x, narrowed incoming p1/font state and
+  narrowed high-bit flags. Ghidra omits repeated GX writes, so ROM was
+  authoritative.
+- Batch 810 (far, 2/12): A full-word coordinate local shared by the
+  comparison and call argument removed an extra reload; natural x/y
+  capture order and common_subs off matched func_02074740. Default
+  lifetimes with the reused local declared ahead of parameter copies
+  matched func_02082f30; the other three optimization pragmas remain off.
+  Search cost includes size penalties; report scores are fresh raw
+  match.py scores. Reject lower search variants that narrow full
+  addresses, object handles or allocation sizes.
+- Batch 814 (far, 1/12): Bounds loops can require canonical goto-test
+  shape, y loads delayed until after x extrema, strength_reduction off,
+  default lifetimes and counter declaration before extrema:34c18
+  matches0x168. Check original reaching registers and the actual
+  callee:37538 omitted both live020a362c arguments; the second is stored
+  as a copy destination. Mixed signed/unsigned clamp sums need an explicit
+  signed32 cast to retain signed ROM GT comparison; reject search-induced
+  coordinate/trig narrowing.
+- Batch 817 (far, 3/12): Actual callee proofs repaired two omitted values:
+  the signed-division denominator and the amount passed to020bd290. Ghidra
+  can omit these, or falsely mark a returning helper noreturn.
+  For0213cb64, context+i*24 followed by fields at a58/a6c and an explicit
+  reused off local matched. For0213c4cc, a verified two-halfword aggregate
+  copy plus lifetimes off and k declared last matched. Reject lower-score
+  narrowing that changes reachable byte values: signed discriminator to
+  u16 in0213b554, and the initial full-u8 return narrowed to s8
+  in02135004. Safe restores still improved both.
+- Batch 819 (far, 2/12): opt_lifetimes off alone completed exact matches
+  for the saved cursor/parameter swaps in b340 and 33898. Read actual
+  callee instructions and forward previous call results explicitly;
+  020b38ec also requires the zero left by its preceding halfword store. Do
+  not accept automatic narrowing without a ROM/callee bound; two native
+  CLZ sites in 3429c are classified as ASM by fixed-compiler/no-inline-ASM
+  policy after bounded probes found no supported builtin.
+- Batch 820 (far, 1/11): One new match func_ov011_02140904; it remains NEW
+  even if parent registers it before this report. Preserved ROM pointer
+  snapshot and corrected case400 return despite codegen difficulty.
+  Rejected automatic narrowing of full-word address-taken outputs. Ghidra
+  stops early at falsely noreturn 020b4e18; RNG and copy-helper r3
+  warnings were checked against reaching definitions. I820_1 inherited
+  field-copy defect corrected after independent review; earlier all-fields
+  assertion superseded. Other10 source hashes unchanged,40904 stays NEW.
+  Current raw total443.
 - Batch 828 (far-big, 0/1): Read Ghidra first, then fullASM: it omitted
   real signed delta and descriptor inputs. Full typed0x160descriptor and
   Q0x10 layouts verified. Array/declaration and independentlocal-store

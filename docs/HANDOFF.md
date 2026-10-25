@@ -392,10 +392,30 @@ manifests and work; preserve their uncommitted changes.
   Plan: `docs/superpowers/plans/2026-10-12-ffta2-decomp.md` (Task 4 is the
   matching loop above; Tasks 5-6 not started).
 
-## Batches 800–828: Ghidra pass (2026-10-25)
+## Codex B matching pass (2026-10-25)
 
-- Scope is frozen at 29 batches and 277 distinct functions; do not regenerate these batch files.
-- GPT-6.1 Sol High workers run in `/Users/jocole/.codex/worktrees/7053/ffta2-decomp`, using real local copies of the main checkout’s current tools. Compiler/extract inputs are shared; mutable sources, reports and searches are isolated.
-- Batches 800–802 are independently audited, reviewed, reconciled and recorded: 39/39 attempts, zero matches. Retained edits repair the proven 20-byte array bounds in `func_ov009_02132fc0` and the invalid pointer truncation in `func_02098fec` (correct score 8 replaces invalid score 1). All other sources are unchanged. Batches 803–805 are running. No matches have been registered by this pass.
-- All 277 immutable baseline snapshots were scored successfully (total 13115). State and per-function evidence: `build/reports/goal_800_828_state.json` and `build/reports/goal_800_828_baseline_scores.json`.
-- Parent must reconcile shared-source changes before copying candidates, independently verify each report, ingest lessons, and pass the full ROM SHA-1 gate before declaring the round complete. Other sessions are working on overlapping 600-series functions; preserve their changes. No push is authorized.
+- Ownership: batches 801, 802, 803, 804, 809, 810, 814, 817, 819, 820,
+  821, 825, 826 and 827, on `agent/codex-b`. The other Codex session owns
+  the rest of 800–828; do not regenerate their frozen batch definitions.
+- All 129 assigned functions were attempted with GPT-6.1 Sol High workers,
+  ROM/Ghidra evidence, raw-score checks and source-hash verification.
+  Results: 10 new exact matches (5,696 bytes), one inherited registered
+  match, 117 unmatched drafts and one confirmed inline-CLZ ASM function.
+- Far-big drafts retained: 821, 228→27; 825, 401→269; 826, 517→94;
+  827, 256→192. They remain unregistered. The 1800-second searches and
+  bounded follow-ups are recorded in their reports.
+- `func_ov008_0213429c` is ASM under the established fixed-compiler and
+  no-inline-ASM policy. Exact-compiler probes and the two native CLZ sites
+  are documented; its old unregistered C attempt is historical context,
+  not an accepted matching implementation.
+- Review caught and repaired omitted live arguments to `020835a4`,
+  `0204d720` and the nested `020e8ab8` wrapper, plus three incorrect
+  `G.f0` state-field copies. Preserve the report's distinctions between
+  new work, imported `agent/main-leftovers` seeds and inherited limits.
+- Reports are `build/reports/NNN.json` in the Codex B worktree
+  `/Users/jocole/.codex/worktrees/7053/ffta2-decomp`. Detailed evidence is
+  under `build/reports/goal_800_828_work/`; the owned-scope completion
+  audit is `build/reports/codex_b_final_audit.json`.
+- Source/config and generated records are committed separately on the
+  agent branch. Land through `tools/land.sh --push agent/codex-b`; never
+  edit the main checkout or hand-edit the attempts/batch-log tables.

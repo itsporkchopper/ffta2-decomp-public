@@ -1,6 +1,5 @@
 #include "types.h"
 #pragma opt_strength_reduction off
-#pragma opt_lifetimes off
 #pragma opt_propagation off
 
 typedef struct Slot {
@@ -37,7 +36,7 @@ extern void func_020d0f1c(s32, s32);
 extern void func_0200157c(void *);
 extern void func_020015a4(void *, void *, s32, s32, s32);
 extern void func_02001668(void *, void *, s32, s32, s32);
-extern u32 func_0204d720(void);
+extern s32 func_0204d720(s32);
 extern void func_0204c9c8(void *, s32, s32, s32);
 
 void func_ov003_021372b8(void)
@@ -48,6 +47,7 @@ void func_ov003_021372b8(void)
     s32 x, y, sx, sy;
     s32 gx, gy, ox, oy;
     s32 n1, n2;
+    s32 id;
 
     g = data_ov003_0213f0a0;
     if (g == 0) return;
@@ -105,16 +105,17 @@ next:
 cond:
     if (i < 0x20) goto body;
     g = data_ov003_0213f0a0;
-    if (g->h837c == -1) return;
+    id = g->h837c;
+    if (id == -1) return;
     ox = g->fec;
     oy = g->ff0;
     x = g->f8380 - ox / 4096;
     y = g->f8384 - oy / 4096;
     {
-        u32 w = func_0204d720();
+        u32 w = (u32)func_0204d720(id);
         if (x - (s32)(w >> 1) < 5) {
             x = (w >> 1) + 5;
-        } else if (x + (w >> 1) > 0xfb) {
+        } else if ((s32)(x + (w >> 1)) > 0xfb) {
             x = 0xfb - (w >> 1);
         }
     }

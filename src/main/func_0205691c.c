@@ -46,7 +46,7 @@ void func_0205691c(u8 *o, s32 p1, s32 p2, u8 *p3, u8 *p5)
         buf = func_02030214(*(s32 *)(o + 0x38c) * 2, 0);
         *(u8 **)(o + 0x390) = buf;
         func_02009594(buf, 0, *(s32 *)(o + 0x38c));
-        r7 = buf + *(s32 *)(o + 0x38c);
+        r7 = *(u8 *volatile *)&buf + *(s32 *)(o + 0x38c);
         func_02009594(r7, 0, *(s32 *)(o + 0x38c));
         sp20 = func_020845c8();
         r6 = *(s16 *)(o + 0x12) & 7;
@@ -111,8 +111,8 @@ b2:
             goto c3;
 b3:
             {
-                u32 lr = dst[(u32)(r3 + r6 * 8)];
-                u32 q = ip[r3];
+                u8 lr = dst[(u32)(r3 + r6 * 8)];
+                u8 q = ip[r3];
                 if ((u32)(r8 + r3) >= *(u32 *)(o + 0x38c)) goto n2;
                 if ((lr & 3) && !(q & 0xf)) q = (u8)(q & 0xf0) | (lr & 0xf);
                 if ((lr & 0x30) && !(q & 0xf0)) q = (u8)((q & 0xf) | (lr & 0xf0));
@@ -129,7 +129,7 @@ c3:
             goto c4;
 b4:
             {
-                u32 t1 = dst[(u32)(r3 + r6 * 8)];
+                u8 t1 = dst[(u32)(r3 + r6 * 8)];
                 tmp[r3] = tmp[r3] | (u8)((t1 & 0xf) << 4);
                 r3++;
                 tmp[r3] = (s32)(t1 & 0xf0) >> 4;
@@ -140,8 +140,8 @@ c4:
             goto c5;
 b5:
             {
-                u32 lr = tmp[r3];
-                u32 q = ip[r3];
+                u8 lr = tmp[r3];
+                u8 q = ip[r3];
                 if ((u32)(r8 + r3) >= *(u32 *)(o + 0x38c)) goto n2;
                 if ((lr & 3) && !(q & 0xf)) q = (u8)(q & 0xf0) | (lr & 0xf);
                 if ((lr & 0x30) && !(q & 0xf0)) q = (u8)((q & 0xf) | (lr & 0xf0));
@@ -170,7 +170,7 @@ b7:
         r6 = 0;
         goto c8;
 b8:
-        *(u32 *)(buf + ((o[0x370] * r4 + r5) << 5) + (r6 << 2)) =
+        *(u32 *)(*(u8 *volatile *)&buf + ((o[0x370] * r4 + r5) << 5) + (r6 << 2)) =
             *(u32 *)(r7 + r6 * w4 + ((r5 << 2) + ((r4 * w4) << 3)));
         r6++;
 c8:
@@ -229,16 +229,16 @@ c11:
         *(u8 **)(o + 0x380) = p5 + (((o[0x371] - 1) * o[0x370]) << 5);
         return;
     }
-    func_020835f8(sp14, *(u16 *)(o + 0x37c) << 5, buf, o[0x370] << 5);
+    func_020835f8(sp14, *(u16 *)(o + 0x37c) << 5, *(u8 *volatile *)&buf, o[0x370] << 5);
     r4 = 1;
     goto c12;
 b12:
     {
         s32 ww = o[0x370];
-        func_020835a4(sp14, *(u16 *)(o + r4 * 2 + 0x37c) << 5, buf + ((r4 * ww) << 5), ww << 5);
+        func_020835a4(sp14, *(u16 *)(o + r4 * 2 + 0x37c) << 5, *(u8 *volatile *)&buf + ((r4 * ww) << 5), ww << 5);
         r4++;
     }
 c12:
     if (r4 < o[0x371]) goto b12;
-    *(u8 **)(o + 0x380) = buf + (((o[0x371] - 1) * o[0x370]) << 5);
+    *(u8 **)(o + 0x380) = *(u8 *volatile *)&buf + (((o[0x371] - 1) * o[0x370]) << 5);
 }

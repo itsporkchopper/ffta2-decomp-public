@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_common_subs off
 
 typedef struct { u8 pad0[0x18]; s32 a; s32 b; u32 flag; } B24;
 typedef struct { u8 pad0[0x1c]; s32 a; s32 pad; } B2;

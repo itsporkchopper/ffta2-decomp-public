@@ -5,4 +5,4 @@ extern V3 data_ov000_01fffd78;
 extern s16 data_02114774[];
 extern void func_020052a0(V3 *, V3 *, V3 *, s32, void *);
 #pragma opt_propagation off
-void func_ov000_01ffd158(s32 x, s32 y, u32 ang, void *buf){ V3 a; V3 z; V3 b; s32 i; s32 cs, sn; s32 zero; V3 *pz; zero = 0; i = ((s32)(u16)ang >> 4) * 2; a = data_ov000_01fffd6c; a.x -= x << 5; a.y -= y << 5; z.x = z.y = z.z = zero; z.x = zero - (x << 5); z.y = zero - (y << 5); sn = data_02114774[i]; cs = data_02114774[i + 1]; b = data_ov000_01fffd78; b.y = -cs; b.x = sn; func_020052a0(&a, &b, &z, 1, buf); }
+void func_ov000_01ffd158(s32 x, s32 y, u32 ang, void *buf){ V3 a; V3 z; V3 b; s32 i; s32 cs, sn; s32 zero; V3 *pz; zero = 0; i = ((s32)(u16)ang >> 4) * 2; a = data_ov000_01fffd6c; a.x -= x << 5; a.y -= y << 5; pz = &z; ((volatile V3 *)pz)->x = zero; ((volatile V3 *)pz)->y = zero; ((volatile V3 *)pz)->z = zero; z.x = zero - (x << 5); z.y = zero - (y << 5); sn = data_02114774[i]; cs = data_02114774[i + 1]; b = data_ov000_01fffd78; b.y = -cs; b.x = sn; func_020052a0(&a, &b, &z, 1, buf); }

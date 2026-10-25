@@ -36,10 +36,10 @@ void func_ov007_0213ad48(S *a) {
     s32 mid;
     s32 spc;
     s32 r4;
-    u16 r6;
     s32 r11;
     s32 r5;
     s32 e;
+    u16 r6;
     u16 r7;
     s32 sp8;
     s32 s16v;
