@@ -5,7 +5,7 @@
 typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; } C;
 typedef struct { u8 p[0xb]; u8 b; u8 p2[0x14]; u32 pad0 : 1; u32 f1 : 1; u32 pad2 : 17; u32 f19 : 1; } R;
 typedef struct { u32 u; u8 b4; u8 b5; u8 p6[2]; u8 b8; u8 b9; } O;
-extern u16 *func_020c0d74(void);
+extern u16 *func_020c0d74(O *o);
 extern u8 *func_020672ec(void);
 extern u32 func_0205d828(u8 *g, u32 u);
 extern s32 func_020c0e98(O *o, u32 a, u32 b);
@@ -36,7 +36,7 @@ s32 func_020c4364(O *o, u32 a, u32 b)
     s32 i;
     R *rr;
     u8 buf[0x14];
-    t = func_020c0d74();
+    t = func_020c0d74(o);
     q = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, o->u);
     if (func_020c0e98(o, a, b) <= 0) return 0;
     sx = func_020b5424(o->u, 0x2e) & 0xff;

@@ -5,12 +5,13 @@ extern s32 func_02011d18(s32 x);
 extern s32 func_02043b90(Q *a, Q *b);
 extern s32 func_02043c08(s32 x);
 extern s32 func_02002b60(s32 a, s32 b);
-#define FM(a, b) ((s32)(((s64)(a) * (b) + 0x800) >> 12))
-static inline s32 sn(s32 ang) {
-    s32 v = func_02002b60(ang, 0x6488) * 0x168;
-    s32 i = (s32)((u32)(v << 4) >> 16) >> 4;
-    return data_02114774[i * 2];
+static inline s32 FM(s32 a, s32 b)
+{
+    return (s32)(((s64)a * b + 0x800) >> 12);
 }
+#define FMm(a, b) ((s32)(((s64)(a) * (b) + 0x800) >> 12))
+#define sn(ang) (data_02114774[((u16)((func_02002b60((ang), 0x6488) * 0x168) >> 12) >> 4) * 2])
+#pragma opt_propagation off
 BOOL func_02043c68(Q *out, Q *a, Q *b, s32 t) {
     s32 bx, by, bz, bw;
     s32 d, ang, sa, wa, wb;
@@ -43,9 +44,9 @@ BOOL func_02043c68(Q *out, Q *a, Q *b, s32 t) {
     if (sa == 0) return 0;
     wa = func_02002b60(sn(FM(0x1000 - t, ang)), sa);
     wb = func_02002b60(sn(FM(t, ang)), sa);
-    out->x = FM(bx, wb) + FM(a->x, wa);
-    out->y = FM(by, wb) + FM(a->y, wa);
-    out->z = FM(bz, wb) + FM(a->z, wa);
-    out->w = FM(bw, wb) + FM(a->w, wa);
+    out->x = FMm(a->x, wa) + FM(bx, wb);
+    out->y = FM(a->y, wa) + FM(by, wb);
+    out->z = FM(a->z, wa) + FM(bz, wb);
+    out->w = FMm(a->w, wa) + FM(bw, wb);
     return 1;
 }

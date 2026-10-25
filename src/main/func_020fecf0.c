@@ -9,33 +9,32 @@ extern void func_020d0c78(u32 a, u8 b);
 extern u32 func_0201eb88(u32 a);
 extern u16 *func_020cb930(u32 a);
 extern void func_020f1358(u32 a, u32 b);
-#pragma opt_lifetimes off
+#pragma opt_common_subs off
 void func_020fecf0(O *o)
 {
-    u32 i;
-    u32 n;
     u32 id;
+    u32 n;
+    u32 i;
     u32 v;
     u16 *p;
     u32 w;
-    u32 k;
     u16 x;
-    i = 0;
+    id = 0;
     goto c1;
 b1:
-    if (func_020d3a5c() <= data_0211b650[i]) goto e1;
-    i++;
+    if (func_020d3a5c() <= data_0211b650[id]) goto e1;
+    id++;
 c1:
-    if (i < 4) goto b1;
+    if (id < 4) goto b1;
 e1:
-    n = ((i + 1) * 10) & 0xff;
+    n = ((id + 1) * 10) & 0xff;
     w = func_020f6458();
     o->b85 = w;
     if ((w & 0xff) > 3) o->b85 = 3;
-    k = 0;
+    i = 0;
     goto c2;
 b2:
-    id = data_0211b658[k];
+    id = data_0211b658[i];
     v = func_020d0c50(id);
     if ((s32)v >= (s32)n) {
         v = (func_0201eb88(0) >> 16) % n;
@@ -43,14 +42,14 @@ b2:
         func_020d0c78(id, v + 1);
     }
     p = func_020cb930(v);
-    switch (k) {
+    switch (i) {
     case 0: x = p[0]; break;
     case 1: x = p[1]; break;
     default: x = p[2]; break;
     }
-    o->h86[k] = x;
-    func_020f1358(id, 1);
-    k++;
+    o->h86[i] = x;
+    func_020f1358(x, 1);
+    i++;
 c2:
-    if ((s32)k < (s32)o->b85) goto b2;
+    if ((s32)i < (s32)o->b85) goto b2;
 }
