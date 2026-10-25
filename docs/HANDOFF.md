@@ -471,3 +471,11 @@ manifests and work; preserve their uncommitted changes.
 - The 800–828 pass above is complete. Its evidence remains unchanged.
   New canonical batch reports are ingested mechanically; land on main
   only through `tools/land.sh --push agent/codex-a`.
+
+- First 900–914 checkpoint: `func_ov007_0213dca8` independently matches
+  (152 bytes) and is registered. Five reviewed draft repairs are committed:
+  0201fa3c/02029ef0 word arithmetic, 0203dde0 enclosing-object byte views,
+  0210eed0 three-record stack layout, and ov004_0213dc64 row addressing.
+  Near batches 900–902 remain active; no batch-completion report is claimed.
+  Shared progress: `build/reports/codex_a_900_914_progress.json`. The verified
+  match's reusable direct-store recipe is posted on the shared board.
