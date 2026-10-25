@@ -7,18 +7,18 @@ extern s32 func_020f28a0(u32 mask, u16 id, s32 flag, void *src);
 extern E *func_020f21b8(u16 id);
 void func_020f2d3c(u32 idx)
 {
+    E *e;
     u32 mask = data_0211b1d8[idx];
-    u8 k = 1;
+    s32 z;
     s32 mn;
     s32 i;
-    s32 z;
     u8 v;
+    u8 k = 1;
     u8 m;
-    E *e;
 cond:
     if (k >= 0xff) goto done;
-        mn = 0x100;
         i = 0; z = i;
+        mn = 0x100;
         goto c1;
     b1:
         if (func_020f28a0(mask, i, z, (void *)z) != 0) {
