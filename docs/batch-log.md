@@ -2083,3 +2083,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   packing retained. Original conditional uninitialized cursor-output paths
   in c3f8/cab4 preserved; no invented initialization or unconditional
   definedness claim.
+- Batch 815 (far, 2/12): All 12 functions covered from full ASM, cached
+  Ghidra and actual callee bodies; all required chosen-seed --time600 -j2
+  searches completed naturally. Two new MATCHes total868 bytes: c5d4 and
+  c98c. Parent copied all twelve chosen hashes; own jobs closed. b858
+  initial209 draft was semantically invalid: preserve both corrected
+  spline argument orders, per-segment threshold reset and duplicate float
+  subtractions. Valid selected seed166 improves to96. Keep full-word
+  domains and exact float grouping. Signed counter reuse and a full
+  signed-range enum can recover register webs without narrowing input
+  values.
