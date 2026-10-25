@@ -17,8 +17,8 @@ typedef struct {
     u8 b8;
     u8 pad1[3];
     u32 fc;
-    u8 b10[8];
-    u8 pad2[0x1d0 - 0x18];
+    u8 b10[0x1a4];
+    u8 pad2[0x1c];
     u32 p1d0;
     u8 pad3[0x1ec - 0x1d4];
     u8 b1ec;
@@ -81,8 +81,8 @@ extern u8 data_02128584[], data_02128588[], data_0212858c[], data_02128590[], da
 extern void func_0202fda8(s32);
 extern void func_02029384(s32);
 extern void func_02027a78(A *);
-extern void func_020b58a8(u32);
-extern void func_02091738(void);
+extern u32 func_020b58a8(u32);
+extern void func_02091738(u32);
 extern void func_0203869c(u32, E *, s32, s32, s32);
 extern void func_02039f58(u32, u32);
 extern void func_020908a8(void);
@@ -114,7 +114,7 @@ extern u8 func_0208ffd0(s32 a);
 extern s32 func_02029d7c(s32);
 extern s32 func_02086670(s32);
 extern u8 *func_0205d828(u8 *, u32);
-extern void func_0205d9b0(u8 *h, s16 *a, s16 *b);
+extern void func_0205d9b0(u8 *h, u8 *a, u8 *b);
 extern void func_0208a5f0(s16 *a, s16 *b, s16 *c, u32 tx, u32 ty);
 extern s32 func_02029dd8(s32);
 extern void func_020a06a0(s16 *a, s16 *b, s16 *c);
@@ -141,8 +141,9 @@ static inline void setctx(A *a)
 s32 func_0203761c(u8 *self, s32 a1, s32 a2, s32 a3)
 {
     u32 tmp;
+    s32 cursor;
     u16 *tmp2;
-    struct { s16 x, y; s32 z; } s50;
+    struct { s16 x, y, z; } s50;
     s16 s4e;
     s16 s4c;
     s16 s4a;
@@ -173,8 +174,8 @@ body:
         A *a;
         s32 k = b->cur;
         s32 n;
-        u32 x;
         u32 sc;
+        u32 x;
         u32 sd;
         void (*f)(u32, u32, u32, u32);
         if (k == -1) k = 0;
@@ -195,8 +196,8 @@ body:
                     {
                         u32 bb = data_02128f24.b;
                         x = a->b10[0];
-                        /* ROM passes an uninitialised register (r5) here */
-                        a->fn204(a->p208, x, bb, 0);
+                        /* ROM forwards r5, also used by the later palette and target loops. */
+                        a->fn204(a->p208, x, bb, cursor);
                     }
                 } else {
                     f(a->p208, x, a->b10[k + 1], k);
@@ -208,10 +209,9 @@ body:
             data_02128f44 = b;
             data_02128f3c = sc;
             data_021289dc->b1f1++;
-            func_020b58a8(x);
-            func_02091738();
+            func_02091738(func_020b58a8(x));
         } else {
-            if (data_0212876c.bit4) a->fc |= 1 << k;
+            if (data_0212876c.bit4) a->fc |= ((u32)k < 32 ? (1U << k) : 0);
             data_021289dc->b1f1++;
         }
         break;
@@ -220,9 +220,9 @@ body:
         B *b = data_02128f44;
         A *a;
         s32 k = b->cur;
+        u32 sd;
         u32 x;
         u32 sc;
-        u32 sd;
         void (*f)(u32, u32, u32, u32);
         if (k == -1) k = 0;
         a = data_021289dc;
@@ -238,10 +238,9 @@ body:
             data_02128f44 = b;
             data_02128f3c = sc;
             data_021289dc->b1f1++;
-            func_020b58a8(x);
-            func_02091738();
+            func_02091738(func_020b58a8(x));
         } else {
-            if (data_0212876c.bit4) a->fc |= 1 << k;
+            if (data_0212876c.bit4) a->fc |= ((u32)k < 32 ? (1U << k) : 0);
             data_021289dc->b1f1++;
         }
         break;
@@ -359,7 +358,6 @@ b21b:
                 s32 cg = ((c & 0x3e0) >> 5) & 0xff;
                 s32 cb = ((c & 0x7c00) >> 10) & 0xff;
                 s32 ca = nd->b5a;
-                u32 j;
                 data_02128348[idx][0] = cr << 12;
                 data_02128350[idx][0] = cg << 12;
                 data_02128358[idx][0] = cb << 12;
@@ -367,29 +365,32 @@ b21b:
                 data_02128344[idx][0] = ((0x1f - cr) << 12) / e->f4;
                 data_0212834c[idx][0] = ((0x1f - cg) << 12) / e->f4;
                 data_02128354[idx][0] = ((0x1f - cb) << 12) / e->f4;
-                data_0212835c[idx][0] = ((0x1f - ca) << 12) / e->f4;
+                data_0212835c[idx][0] = ((0x1fU - ca) << 12) / e->f4;
                 func_0205ec60(nd, 0);
                 *(u32 *)(data_02128584 + idx * 0x14) = func_0205eb7c(gb + 0x9c00, nd, &tmp2);
                 *(void **)(data_02128588 + idx * 0x14) = func_02030214((*(u32 *)(data_02128584 + idx * 0x14) * 0xc) >> 1, 2);
                 *(void **)(data_0212858c + idx * 0x14) = func_02030214((*(u32 *)(data_02128584 + idx * 0x14) * 0xc) >> 1, 2);
                 *(void **)(data_02128590 + idx * 0x14) = func_02030214(*(u32 *)(data_02128584 + idx * 0x14), 2);
                 data_02128594[idx * 0x14] = 0;
-                func_020835a4(0x24, func_020a2804(func_0205ebfc(nd)), *(u32 *)(data_02128590 + idx * 0x14), *(u32 *)(data_02128584 + idx * 0x14));
-                j = 0;
+                func_020835a4(0x24, *(u32 *)(data_02128590 + idx * 0x14), func_020a2804(func_0205ebfc(nd)), *(u32 *)(data_02128584 + idx * 0x14));
+                cursor = 0;
                 goto c21c;
 b21c:
                 {
-                    u16 h = tmp2[j];
-                    u32 hr = (h & 0x1f) << 12;
-                    s32 hg = ((h & 0x3e0) >> 5) & 0xff;
-                    s32 hb = ((h & 0x7c00) >> 10) & 0xff;
-                    ((V3 *)*(u8 **)(data_0212858c + (u32)idx * 0x14))[j].x = hr;
-                    ((V3 *)*(u8 **)(data_0212858c + (u32)idx * 0x14))[j].y = hg << 12;
-                    ((V3 *)*(u8 **)(data_0212858c + (u32)idx * 0x14))[j].z = hb << 12;
-                    j++;
+                    u16 h = tmp2[cursor];
+                    u32 hr = h & 0x1f;
+                    s32 hg = (h & 0x3e0) >> 5;
+                    u8 hb = (h & 0x7c00) >> 10;
+                    hr <<= 12;
+                    hg &= 0xff;
+                    hb &= 0xff;
+                    ((V3 *)*(u8 **)(data_0212858c + (u32)idx * 0x14))[cursor].x = hr;
+                    ((V3 *)*(u8 **)(data_0212858c + (u32)idx * 0x14))[cursor].y = hg << 12;
+                    ((V3 *)*(u8 **)(data_0212858c + (u32)idx * 0x14))[cursor].z = hb << 12;
+                    cursor++;
                 }
 c21c:
-                if (j < *(u32 *)(data_02128584 + idx * 0x14) >> 1) goto b21c;
+                if ((u32)cursor < *(u32 *)(data_02128584 + idx * 0x14) >> 1) goto b21c;
                 nd = nd->next;
                 idx = idx + 1;
             }
@@ -432,7 +433,7 @@ c21b:
                 data_02128340.f3bc = ((0x1f - cr) << 12) / e->f4;
                 data_02128340.f3dc = ((0x1f - cg) << 12) / e->f4;
                 data_02128340.f3fc = ((0x1f - cb) << 12) / e->f4;
-                data_02128340.f41c = ((0x1f - ca) << 12) / e->f4;
+                data_02128340.f41c = ((0x1fU - ca) << 12) / e->f4;
             }
             func_0208fea4(0, 0x1f);
             func_0208fd7c(0, 0);
@@ -456,35 +457,34 @@ c21b:
         case 1: {
             u8 *h = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029d7c(data_02128f44->cur)));
             if (h == 0) break;
-            func_0205d9b0(h, &s4e, &s4c);
+            func_0205d9b0(h, (u8 *)&s4e, (u8 *)&s4c);
             func_0208a5f0(&s4a, &s48, &s46, (u8)s4e, (u8)s4c);
             goto show;
         }
         case 2: {
             u8 *h = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(data_02128f44->cur)));
             if (h == 0) break;
-            func_0205d9b0(h, &s4e, &s4c);
+            func_0205d9b0(h, (u8 *)&s4e, (u8 *)&s4c);
             func_0208a5f0(&s4a, &s48, &s46, (u8)s4e, (u8)s4c);
             goto show;
         }
         case 4: {
             u8 cnt = 0;
-            s32 k;
             s32 minx;
             s32 maxx;
             s32 miny;
             s32 maxy;
             s32 maxz;
-            k = 0;
+            cursor = 0;
             goto c2b;
 b2b:
             {
-                s32 hh = func_02086670(func_02029dd8(k));
+                s32 hh = func_02086670(func_02029dd8(cursor));
                 u8 *h;
                 if (hh == 0) goto n2b;
                 h = func_0205d828(g + 0x1b8 + 0x9c00, hh);
                 if (h == 0) goto n2b;
-                func_0205d9b0(h, &s4e, &s4c);
+                func_0205d9b0(h, (u8 *)&s4e, (u8 *)&s4c);
                 func_0208a5f0(&s4a, &s48, &s46, (u8)s4e, (u8)s4c);
                 if (cnt++ == 0) {
                     maxx = s4a;
@@ -501,9 +501,9 @@ b2b:
                 }
             }
 n2b:
-            k++;
+            cursor++;
 c2b:
-            if (k < data_021289dc->b1ef) goto b2b;
+            if ((s32)cursor < data_021289dc->b1ef) goto b2b;
             s4a = minx + (maxx - minx) / 2;
             s48 = miny + (maxy - miny) / 2;
             s46 = maxz;
@@ -529,13 +529,13 @@ c2b:
     case 26: {
         C3 *p = (C3 *)data_02128f3c;
         s32 m = p->f70;
-        s32 base = (data_021289dc->b1ef - 1) * m;
+        u32 base = (data_021289dc->b1ef - 1) * (u32)m;
         s32 h = p->f60->h26;
         if (h > 0 && m > 0) {
             if ((u32)(h + base) <= e->f4) {
                 p->f60->h26 = e->f4 - base;
                 p = (C3 *)data_02128f3c;
-                p->f60->h2a = p->f60->h26 + p->f70;
+                p->f60->h2a = (u32)p->f60->h26 + (u32)p->f70;
             }
         }
         break;
