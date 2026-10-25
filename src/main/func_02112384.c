@@ -25,12 +25,13 @@ extern void func_02009650(s32, void *, s32);
 extern void func_020835f8(s32, s32, void *, s32);
 
 #pragma opt_strength_reduction off
-#pragma opt_common_subs off
+#pragma opt_propagation off
 void func_02112384(void)
 {
     u8 *B;
     u8 *pp[2];
     u32 i;
+    u8 *arr;
     u32 t;
     u32 id, ch;
     u32 w;
@@ -41,9 +42,8 @@ void func_02112384(void)
     s32 sel;
     u32 o0, o1;
     s32 ok;
-    s32 v;
+    u32 v;
     u32 j;
-    u8 *arr;
 
     hd = *func_020cb3bc(data_02132634.f4);
     pp[0] = func_02030214(data_02132704.f14, 0);
@@ -94,9 +94,16 @@ done:;
             j = 0;
             goto c1;
 b1:
-            *(u16 *)&arr[o0 + j * 2] = (*(u16 *)&arr[o0 + j * 2] & 0xfff) | (v << 12);
-            *(u16 *)&arr[o1 + j * 2] = (*(u16 *)&arr[o1 + j * 2] & 0xfff) | (v << 12);
-            j++;
+            {
+                u32 index0, index1;
+                u16 cell;
+                index0 = o0 + j * 2;
+                cell = *(u16 *)&arr[index0];
+                index1 = o1 + j * 2;
+                j++;
+                *(u16 *)&arr[index0] = (cell & 0xfff) | (v << 12);
+                *(u16 *)&arr[index1] = (*(u16 *)&arr[index1] & 0xfff) | (v << 12);
+            }
 c1:
             if ((s32)j < 8) goto b1;
         } else {
