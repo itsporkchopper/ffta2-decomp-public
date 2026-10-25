@@ -1,3 +1,4 @@
+#pragma opt_loop_invariants off
 #include "types.h"
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
