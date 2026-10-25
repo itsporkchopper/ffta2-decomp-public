@@ -2052,3 +2052,12 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   MATCH. All full parameter and signed arithmetic domains retained;
   repeated GX writes preserved. Protected-domain searches exhausted
   naturally for the last two unchanged functions.
+- Batch 811 (far, 0/12): All 12 functions audited against original
+  assembly, Ghidra and actual callee bodies; 12 required 600-second-budget
+  searches completed (10 investigator, 2 parent), with final source
+  hash/score/check verification. Six retained improvements: b3208 81 to
+  68; c4364 valid163 to119; c59e4 124 to110; c84f4 103 to85; d4be0 missing
+  texture-index input repaired, invalid229 tovalid214; de878 31 to27. No
+  MATCH. Migrated positive-only guard/object-input repair preserved.
+  Paired RAM loads verified against original ordering/disjoint regions;
+  full return declarations and every repeated GX command retained.
