@@ -1945,3 +1945,8 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   func_0205c400 matched: actual full-word callee declarations plus
   explicit(s8)(u8)col preserve ROM and255/lsl24/asr24; cnt declared after
   col and loop_invariants off fix allocation.
+- Batch 828 (far-big, 0/1): Read Ghidra first, then fullASM: it omitted
+  real signed delta and descriptor inputs. Full typed0x160descriptor and
+  Q0x10 layouts verified. Array/declaration and independentlocal-store
+  ordering reduced complete valid340seed to196, preserving43callsequence,
+  sixargs and ownershippaths.
