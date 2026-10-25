@@ -2111,3 +2111,6 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   narrowing values or changing alias behavior. Full new-versus-prior
   attempts, source hashes, search evidence and independent review are
   under build/reports/round_915_946/919/.
+- Batch 920 (far-big, 0/1): Detailed new-versus-prior variants, unchanged
+  source hashes, full audit and required search evidence are in
+  build/reports/round_915_946/920/evidence.json.
