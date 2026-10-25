@@ -2171,4 +2171,23 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   equal-type path.
 - Batch 926 (far-big, 0/1): Detailed unchanged source hashes, new-versus-
   prior variants, full call/layout audit and required search log are in
-  build/reports/round_915_946/926/evidence.json.
+  build/reports/round_915_946/926/evidence.json. The permitted permuter
+  follow-up, exact exit/timing, frozen candidates, raw/check logs, hashes
+  and semantic audits are in
+  build/reports/round_915_946/926/permuter600/summary.json and
+  candidate_audits.json. Source SHA-256 remains
+  5a46c8a21c0853bd074dc8cf47ad8f8313c0bf9550eb7ee9184cd1a29d987cae at raw
+  25 and exact ROM size 0xb7c.
+- Batch 927 (far-big, 0/1): Exact initial/final hashes, full
+  ASM/Ghidra/call/layout audit, prior-versus-new probes, both launched
+  tool snapshots, logs, exit statuses and independent reviews are in
+  build/reports/round_915_946/927/evidence.json. Final SHA-256:
+  34291bf0b3440b89578a24f6f619c3ed1ff570625c77a7e0b9f8f228a1843fa8. No
+  owned processes remain. The original run used the pre-update defaults
+  pragma,type,order,decl,mutate and completed 1,803.429 seconds. The later
+  pass requested only the new wide mode. Raw match.py scores, weighted
+  search costs and natural finite-search completion are recorded
+  separately. Private padding requires checking all member-pointer escapes
+  and whole-object observers. Full-width local spelling changes require
+  target compiler width/signedness checks and all-use review; neither
+  permits unsupported parameter or shared-index narrowing.
