@@ -22,8 +22,8 @@ extern E *func_020b1888(void *a, s32 id);
 extern void func_020b020c(void *a, u32 b, s32 c);
 extern void *func_020a370c(void *a);
 extern void func_020b0c04(void *a, void *b);
-extern void *func_020a51d4(s32 a, u32 b);
-extern void func_020b0b7c(void *a, void *b);
+extern u32 func_020a51d4(void *a, u32 b);
+extern void func_020b0b7c(void *a, u32 b);
 extern void func_020b0b90(void *a, u32 b);
 extern void func_020ca704(void *a);
 extern void func_020ca730(void *a, R *r, s32 n);
@@ -64,18 +64,18 @@ s32 func_0210899c(O *o, s32 *m)
         a = func_020b1888(o->f24, 0xd);
         b = func_020b1888(o->f24, 0x13);
         x0 = x + a->hc;
-        y0 = y + a->he;
         x1 = x0 + (b->hc + b->h10 - a->hc);
-        y1 = y0 + a->h12;
+        y0 = y + a->he;
         r.a = x0;
-        r.b = y0;
+        y1 = y0 + a->h12;
         r.c = x1;
+        r.b = y0;
         r.d = y1;
         func_020ca730(o->f7c, &r, 8);
         a = func_020b1888(o->f24, 0x1c);
         x0 = x + a->hc;
-        y0 = y + a->he;
         x1 = x0 + a->h10;
+        y0 = y + a->he;
         y1 = y0 + a->h12;
         r.a = x0;
         r.b = y0;
@@ -85,12 +85,12 @@ s32 func_0210899c(O *o, s32 *m)
         a = func_020b1888(o->f24, 0x1d);
         x0 = x + a->hc;
         y0 = y + a->he;
-        x1 = x0 + a->h10;
         y1 = y0 + a->h12;
-        r.a = x0;
-        r.b = y0;
-        r.c = x1;
         r.d = y1;
+        r.b = y0;
+        x1 = x0 + a->h10;
+        r.a = x0;
+        r.c = x1;
         func_020ca730(o->f7c, &r, 8);
         func_020afc78(func_020b1888(o->f24, 0x14), 0, 0);
         func_020afc78(func_020b1888(o->f24, 9), 0, 0);
@@ -105,16 +105,12 @@ s32 func_0210899c(O *o, s32 *m)
     case 8: {
         s32 v = 0;
         if (data_02132410.f8 != 0) {
-            switch (data_02132410.f8->f4) {
-            case 0:
+            if (data_02132410.f8->f4 == 0) {
                 v = func_0210ab28(o->h1c2);
-                break;
-            case 1:
+            } else if (data_02132410.f8->f4 == 1) {
                 v = func_02106eec(o->h1c2);
-                break;
-            case 2:
+            } else if (data_02132410.f8->f4 == 2) {
                 v = func_0210ab28(o->h1c2);
-                break;
             }
         } else {
             v = func_02106eec(o->h1c2);
