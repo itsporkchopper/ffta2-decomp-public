@@ -38,7 +38,7 @@ void func_ov004_0213dc64(Arg *arg, s32 idx)
     goto c;
 b:
     {
-        s32 ch = ((s8 *)(d + idx * 5))[k + 0x74];
+        s32 ch = ((s8 *)(d + (u32)idx * 5u))[k + 0x74];
         if (ch == 0) goto done;
         r = func_020a506c(buf, *(u16 *)(d + ch * 2 + 0x2c));
 w:
