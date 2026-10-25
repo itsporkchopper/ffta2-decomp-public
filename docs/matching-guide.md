@@ -233,6 +233,11 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Register swap under opt_lifetimes off
 
+- Split a pointer reused by sequential scan phases into one local per
+  phase, keeping each reload at its original loop-condition label. This
+  matched func_ov007_021380c8 (5 -> 0) and func_ov007_02138278 (3 -> 0)
+  with unchanged struct layouts, memory accesses and loop bounds
+  (batch 818).
 - A reused signed loop/threshold local can match as
   `enum { I_MIN = -2147483647, I_MAX = 2147483647 } i;` instead of s32.
   In func_ov007_02136304 this kept the later loads in r4: the verified

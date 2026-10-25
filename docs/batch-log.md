@@ -2093,3 +2093,11 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   domains and exact float grouping. Signed counter reuse and a full
   signed-range enum can recover register webs without narrowing input
   values.
+- Batch 818 (far, 5/12): Five exact matches (2212 bytes); aligned524->209
+  across12 functions. All required searches and two near refinements
+  completed; detailed evidence remains in build/reports/codex_a_work/818/.
+  Split a reused pointer between sequential scan phases while preserving
+  each original condition-label reload: 380c8 5->0 and38278 3->0. Preserve
+  actual nested tail-wrapper arguments and alias-sensitive source-before-
+  destination halfword accesses. Original conditional uninitialized-local
+  paths in380c8/39868 remain explicit in evidence.
