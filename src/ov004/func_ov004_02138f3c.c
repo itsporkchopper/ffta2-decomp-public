@@ -14,21 +14,23 @@ extern void func_ov004_021338ec(u32, int, int, int, int);
 extern int func_ov004_02133978(u32);
 
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 void func_ov004_02138f3c(O *o)
 {
     E *e = (E *)(data_ov004_0213e0c8.p + 0xa10);
-    int i, j, cnt, y;
     int ra, rb;
     u32 h;
     E *q;
+    int i, j, cnt, y;
 
     func_ov004_02139fd8();
-    y = 0x90 - ((func_020e8b6c() - 1) * 0x30) / 2;
+    y = (s32)(0x90u - (u32)((s32)(((u32)func_020e8b6c() - 1u) * 0x30u) / 2));
     i = 1;
     goto c1;
 b1:
     q = &e[i];
-    q->b = q->a = 1;
+    q->a = 1;
+    q->b = 1;
     {
         int c = *(s8 *)(data_ov004_0213e0c8.p + i * 0x118 + 0x127);
         if (c == 0x20) {
@@ -44,13 +46,13 @@ b1:
     e[i].h = h;
     func_ov004_0213398c(h, (s16)y, 0x94, -100);
     func_ov004_021338ec(h, q->a, 2, 0, 1);
-    y += 0x30;
+    y = (s32)((u32)y + 0x30u);
     i++;
 c1:
     if (i < func_020e8b6c()) goto b1;
     for (;;) {
-        cnt = 1;
         j = 1;
+        cnt = 1;
         goto c2;
 b2:
         if (func_ov004_02133978(e[j].h) == 1) cnt++;

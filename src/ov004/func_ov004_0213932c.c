@@ -22,8 +22,8 @@ extern void func_ov004_02139164(void);
 extern void func_ov004_02139198(void);
 extern void func_020e8964(O *, int);
 extern u8 *func_020e89a0(void);
-extern void func_020d0c50(int);
-extern int func_020e89b4(void);
+extern u32 func_020d0c50(u32);
+extern u32 func_020e89b4(u32);
 extern int func_020e8a70(int);
 extern void func_02091a9c(int);
 extern void func_02091b20(int);
@@ -43,6 +43,7 @@ extern void func_ov004_021381f0(void);
 extern void func_ov004_02138288(void);
 extern void func_ov004_0213864c(void);
 
+#pragma opt_lifetimes off
 int func_ov004_0213932c(O *o)
 {
     int h0, h1, h2;
@@ -88,8 +89,7 @@ int func_ov004_0213932c(O *o)
             break;
         }
         for (;;) {
-            func_020d0c50(0x16);
-            r10 = func_020e89b4();
+            r10 = func_020e89b4(func_020d0c50(0x16));
             q = data_ov004_0213e0c8.p;
             data_02131ccc = *(s8 *)(q + 0x972) + 1;
             data_02131cc8 = *(s8 *)(q + 0x973);

@@ -1,4 +1,5 @@
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 #include "types.h"
 
 typedef struct { u8 type; u8 b1; u16 cnt; u16 f4; u16 f6; u8 *ptr; } E;
@@ -17,6 +18,7 @@ void func_ov007_021380c8(u8 *p)
     s32 row;
     E *e;
     G *g;
+    G *post_g;
     switch (p[0x84]) {
     case 0:
     case 4:
@@ -25,8 +27,14 @@ void func_ov007_021380c8(u8 *p)
         goto c1;
 b1:
         e = &g->e[i];
-        b[i] = e->b1;
-        a[i] = e->ptr[e->f6];
+        {
+            u16 index = e->f6;
+            u8 *payload = e->ptr;
+            u16 old_b = e->b1;
+            u16 old_a = payload[index];
+            b[i] = old_b;
+            a[i] = old_a;
+        }
         i++;
 c1:
         g = *(G **)(p + 0xa8);
@@ -38,8 +46,14 @@ c1:
         goto c2;
 b2:
         e = &g->e[i];
-        b[i] = e->b1;
-        a[i] = ((u16 *)e->ptr)[e->f6];
+        {
+            u16 index = e->f6;
+            u16 *payload = (u16 *)e->ptr;
+            u16 old_b = e->b1;
+            u16 old_a = payload[index];
+            b[i] = old_b;
+            a[i] = old_a;
+        }
         i++;
 c2:
         g = *(G **)(p + 0xa8);
@@ -50,9 +64,9 @@ c2:
     i = 0;
     goto c3;
 b3:
-    e = &g->e[i];
-    row = data_ov007_021428e4[p[0x84] * 10];
+    e = &post_g->e[i];
     d = e->f6 - b[i];
+    row = data_ov007_021428e4[p[0x84] * 10];
     if (d < 0 || e->cnt <= row) {
         e->f4 = 0;
     } else if (d + row >= e->cnt) {
@@ -63,8 +77,8 @@ b3:
     e->b1 = e->f6 - e->f4;
     i++;
 c3:
-    g = *(G **)(p + 0xa8);
-    if (i < g->n) goto b3;
+    post_g = *(G **)(p + 0xa8);
+    if (i < post_g->n) goto b3;
     {
         u8 *t = *(u8 **)(p + 0xb4);
         if (t != 0) {

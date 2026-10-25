@@ -238,6 +238,11 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Register swap under opt_lifetimes off
 
+- Split a pointer reused by sequential scan phases into one local per
+  phase, keeping each reload at its original loop-condition label. This
+  matched func_ov007_021380c8 (5 -> 0) and func_ov007_02138278 (3 -> 0)
+  with unchanged struct layouts, memory accesses and loop bounds
+  (batch 818).
 - A reused signed loop/threshold local can match as
   `enum { I_MIN = -2147483647, I_MAX = 2147483647 } i;` instead of s32.
   In func_ov007_02136304 this kept the later loads in r4: the verified
@@ -740,7 +745,7 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   recipes solved three): func_020fe260, func_020faea8,
   func_020f2ec0, func_ov012_0213633c, func_02036f48.
 - Mul-indexed loop with `i` in a lower register than the mul result:
-  func_02031c98, func_02032bb8.
+  func_02031c98.
 - Register rotation of mul-loop temps, instruction order already right:
   func_02036590, func_02036690 (batch 412).
 - Loop-init `mov rI,#0` before an lsl/orr where the recipes above fail:

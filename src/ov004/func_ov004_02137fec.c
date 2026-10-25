@@ -26,11 +26,12 @@ extern G data_ov004_0213e0c8;
 
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void func_ov004_02137fec(void)
 {
-    T *t;
     int n, j, i, k;
     T *cur, *nx;
+    T *t;
 
     t = data_ov004_0213e0c8.d->t;
     i = 0;
@@ -95,8 +96,8 @@ b4:
         goto c4j;
 b4j:
         k = j + 1;
-        cur = &t[j];
         nx = &t[k];
+        cur = &t[j];
         cur->id = nx->id;
         cur->val = nx->val;
         j = k;

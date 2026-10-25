@@ -1,13 +1,15 @@
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 #include "types.h"
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G data_ov004_0213e0c8;
 extern s8 data_021318a6;
 extern int func_020e88e8(int);
-extern void func_020e89b4(int);
-extern int func_020e8a70(void);
+extern u32 func_020e89b4(s32);
+extern u32 func_020e8a70(s32);
 extern int func_020e8b6c(void);
-extern int func_0201eb88(int);
+extern u32 func_0201eb88(s32);
 extern void func_ov004_02137d58(void *, int, int);
 
 typedef struct { s8 id; u8 pad[3]; s32 val; } T;
@@ -19,7 +21,6 @@ typedef struct {
     struct { s8 used; u8 pad[15]; } slot[16];
 } E;
 
-#pragma opt_strength_reduction off
 void func_ov004_02137d90(void)
 {
     int sp;
@@ -29,8 +30,7 @@ void func_ov004_02137d90(void)
 
     t = (T *)(data_ov004_0213e0c8.p + 0x124 + 0x800);
     sp = func_020e88e8(data_021318a6);
-    func_020e89b4(data_021318a6);
-    if (func_020e8a70() != 0) sp = 0x20;
+    if (func_020e8a70(func_020e89b4(data_021318a6)) != 0) sp = 0x20;
     for (i = 0; i < 6; i++) {
         t[i].id = -1;
         t[i].val = 0;
@@ -76,8 +76,8 @@ b4:
         goto c4j;
 b4j:
         k = j + 1;
-        cur = &t[j];
         nx = &t[k];
+        cur = &t[j];
         cur->id = nx->id;
         cur->val = nx->val;
         j = k;

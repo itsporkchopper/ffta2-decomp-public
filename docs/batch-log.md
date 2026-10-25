@@ -2117,3 +2117,38 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
 - Batch 921 (far-big, 0/1): Detailed initial/final hashes, new-versus-
   prior variants, full search log, exhaustive shift evidence and
   independent review are in build/reports/round_915_946/921/evidence.json.
+- Batch 815 (far, 2/12): All 12 functions covered from full ASM, cached
+  Ghidra and actual callee bodies; all required chosen-seed --time600 -j2
+  searches completed naturally. Two new MATCHes total868 bytes: c5d4 and
+  c98c. Parent copied all twelve chosen hashes; own jobs closed. b858
+  initial209 draft was semantically invalid: preserve both corrected
+  spline argument orders, per-segment threshold reset and duplicate float
+  subtractions. Valid selected seed166 improves to96. Keep full-word
+  domains and exact float grouping. Signed counter reuse and a full
+  signed-range enum can recover register webs without narrowing input
+  values.
+- Batch 818 (far, 5/12): Five exact matches (2212 bytes); aligned524->209
+  across12 functions. All required searches and two near refinements
+  completed; detailed evidence remains in build/reports/codex_a_work/818/.
+  Split a reused pointer between sequential scan phases while preserving
+  each original condition-label reload: 380c8 5->0 and38278 3->0. Preserve
+  actual nested tail-wrapper arguments and alias-sensitive source-before-
+  destination halfword accesses. Original conditional uninitialized-local
+  paths in380c8/39868 remain explicit in evidence.
+- Batch 816 (far, 2/12): Two new matches: func_ov004_02135920 (0xb8) and
+  func_ov004_02136634 (0x288), total832bytes. All12 functions audited; ten
+  valid unmatched drafts retained. Twelve primary --time600 -j2 searches
+  plus one separately parent-authorized35920 refinement; 38,494
+  variants,5235.32316275 aggregate seconds. Each executor lane serial; all
+  jobs closed. Detailed immutable evidence:
+  build/reports/codex_a_work/816/investigation.json. Full ASM repaired
+  missing fourth rendererflag1 and live returned-word chains; cached
+  Ghidra false memset noreturn and dropped callee arguments rejected. Full
+  parameter/global domains, heap offsets, callbacks, ownership and MMIO
+  widths/order retained. Function37d90 has18 compiled staticcalls versus15
+  ROM from duplicated initial loop tests; dynamic count-getter
+  frequency/CFG verified. Other selected static call sequences equal.
+  Parent merged compiler-override workflow during running searches:
+  original launch hashes retained against snapshot; final current-tool
+  score/check/diff/hash passed for all12 using2.0/sp1p5. Source
+  copies/registrations/commits parent-only.
