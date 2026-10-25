@@ -2114,3 +2114,6 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
 - Batch 920 (far-big, 0/1): Detailed new-versus-prior variants, unchanged
   source hashes, full audit and required search evidence are in
   build/reports/round_915_946/920/evidence.json.
+- Batch 921 (far-big, 0/1): Detailed initial/final hashes, new-versus-
+  prior variants, full search log, exhaustive shift evidence and
+  independent review are in build/reports/round_915_946/921/evidence.json.
