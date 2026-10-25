@@ -1971,3 +1971,12 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   Q0x10 layouts verified. Array/declaration and independentlocal-store
   ordering reduced complete valid340seed to196, preserving43callsequence,
   sixargs and ownershippaths.
+- Batch 805 (mid, 0/15): All 15 drafts and callee contracts reviewed;
+  required 600-second-budget searches and final source hash/score/check
+  verification completed. No matches or retained source changes; two
+  lower-cost search variants increased aligned score and were rejected.
+- Batch 806 (mid, 1/15): All 15 drafts and callee contracts reviewed;
+  required 600-second-budget searches and final source hash/score/check
+  verification completed. Reversing both unsigned address-addition
+  operands matched func_020ea1f8 (8 to 0; 796 bytes), already landed on
+  main7557bed; other 14 drafts retained unchanged.
