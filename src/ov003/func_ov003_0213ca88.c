@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #include "types.h"
 typedef struct N { s16 id; u8 b2; u8 flag; struct N *kid[8]; struct N *parent; } N;
 typedef struct { s16 a; s16 b; s32 pad; } E;
@@ -37,7 +38,8 @@ void func_ov003_0213ca88(s32 a0, s32 a1, s32 mode, s32 off) {
     Pl *pool = (Pl *)(data_ov003_0213f0a0 + 0x2de0);
     E *e = pool->edges;
     s32 n = pool->ecount;
-    s32 i, k;
+    s32 i;
+    enum { K_MIN=(-2147483647-1), K_MAX=2147483647 } k;
     N *p;
     u32 m;
     pool->root = &pool->nodes[0];
@@ -77,7 +79,7 @@ next:
     i++;
 mc:
     if (i < n) goto mb;
-    for (m = 0; m < 8; m++) {
+    for (k = 0; k < 8; k++) {
     }
     k = 0;
     goto f1;
