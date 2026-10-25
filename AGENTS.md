@@ -4,8 +4,9 @@ Matching decompilation of Final Fantasy Tactics A2 (Nintendo DS, USA). The
 goal is C source under `src/` that rebuilds a ROM byte-identical to the
 original (SHA-1 `7ec7646c527be6af87e3c7ab0ed454f952842001`).
 
-Read `docs/HANDOFF.md` first: progress, round status, open problems and
-next steps.
+Read `docs/HANDOFF.md` first (current state and round), then run
+`python3 tools/status.py` for live numbers: progress, landings, agent
+branches, the batch queue and running processes.
 
 ## Layout
 
@@ -15,7 +16,9 @@ next steps.
 - `config/usa/arm9/`: dsd config. `symbols.txt` and `relocs.txt` describe
   the ROM; `delinks.txt` lists registered (matched) sources.
 - `include/types.h`: shared types (u8/u16/u32/s8/s16/s32/BOOL/fx32).
-- `tools/`: `match.py` (per-function check/score/register), `search.py`
+- `tools/`: `match.py` (per-function check/score/register; `brief` gathers
+  everything known about a function), `claim.py` (batch queue),
+  `status.py` (one-screen project state), `search.py`
   (variant search), `callargs.py` (`match.py args`), `batches_by_score.py`
   (batch generation), `integrate.sh` (full build + SHA-1 gate),
   `records.py`, `ingest.py` (folds batch reports from build/reports/ into
@@ -25,8 +28,10 @@ next steps.
   `board.py` (shared feed of confirmed fixes for agents
   running at the same time), `permute.py`, `configure.py`, `renames.txt` (runtime
   helper names), `asm_functions.txt` (hand-written asm, never decompile).
-- `docs/`: `HANDOFF.md` (state), `matching-guide.md` (recipes by symptom
-  and the "Still open" list), `batch-log.md` (per-batch lessons archive),
+- `docs/`: `HANDOFF.md` (current state, integrator-owned), `sessions/`
+  (one current-state note per working session), `history.md` (earlier
+  rounds; grep it), `matching-guide.md` (recipes by symptom and the
+  "Still open" list), `batch-log.md` (per-batch lessons archive),
   `attempts.tsv` (what was tried on each unmatched function),
   `agent-prompt.md` (batch agent prompts).
 - `blobs/`: compressed ROM and compiler, used by `tools/setup.sh`.
@@ -42,6 +47,7 @@ and builds. Needs python3, ninja, arm-none-eabi binutils, git, curl.
 ## Matching one function
 
 ```
+python3 tools/match.py brief FUNC     # start here: score, diff kind + guide sections, attempts row, board posts, flagged calls, siblings
 python3 tools/match.py info FUNC      # module, address, size, mode, source path
 python3 tools/match.py asm FUNC       # original disassembly
 python3 tools/match.py args FUNC      # per call: registers the ROM sets vs what the callee reads and the draft passes
@@ -59,9 +65,11 @@ Ghidra pseudocode first: control flow, calls, constants and field offsets
 (skill: `.claude/skills/using-ghidra-pseudocode`, also linked from
 `.agents/skills`). It is not source: keep this project's types and names.
 
-Before working on a function: `grep FUNC docs/attempts.tsv`, and read
-`docs/matching-guide.md` (recipes by symptom). `grep` `docs/batch-log.md`
-for a function or pattern; it is too long to read whole.
+Before working on a function run `match.py brief FUNC` (it includes the
+function's `attempts.tsv` row, board posts and batch-log mentions), and
+read `docs/matching-guide.md` (recipes by symptom) once per session.
+`grep` `docs/batch-log.md` and `docs/history.md` for a function or
+pattern; they are too long to read whole.
 
 ## Rules
 
@@ -95,6 +103,15 @@ never in the main checkout:
 sh tools/worktree.sh NAME     # ../ffta2-decomp-NAME on branch agent/NAME, shares the ROM, toolchain and build/ cache
 ```
 
+Take work from the batch queue rather than from chat messages:
+
+```
+python3 tools/claim.py next --as NAME [--group far-big]   # claim the next open batch; prints its file and prompt variant
+python3 tools/claim.py done NNN --as NAME                 # after writing build/reports/NNN.json
+python3 tools/claim.py release NNN --as NAME              # giving it back unfinished
+python3 tools/claim.py list [--as NAME]                   # queue state; --as shows your open claims (resume with these)
+```
+
 Commit drafts and matches on that branch as you go (`match.py add` updates
 the branch's `delinks.txt`). Agents never run the full build or push.
 
@@ -113,7 +130,17 @@ fast-forward it over local edits to the landed files.
 Records have one writer, the integrator. When a batch is done, write
 `build/reports/NNN.json` (format in `docs/agent-prompt.md`) instead of
 editing `docs/attempts.tsv` or `docs/batch-log.md`; the integrator folds it
-in with `python3 tools/ingest.py NNN`.
+in with `python3 tools/ingest.py NNN`. A session that coordinates its own
+workers (a Codex session) also ingests its reports on its branch.
+
+`docs/HANDOFF.md` belongs to the main checkout's integrator; sessions do
+not append to it. A long-running session keeps its state in
+`docs/sessions/NAME.md`: what it owns, what is in progress, where its
+evidence is, what comes next. Overwrite it to describe the present (40
+lines at most); do not append a log. Finished-round history goes to
+`docs/history.md`. `tools/selftest.sh` enforces size budgets on the docs
+every agent reads whole (`HANDOFF.md`, `matching-guide.md`, `AGENTS.md`):
+when one is over, merge or move text, do not raise the budget.
 
 The integrator procedure is `.claude/skills/running-matching-batches/
 SKILL.md`; batch agent prompts are in `docs/agent-prompt.md`. Batch agents

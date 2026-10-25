@@ -18,8 +18,9 @@ build/batches/NNN.txt starting at FIRST_NUMBER (default 300) in this order:
 Within a group, functions stay in module/address order. Existing files with
 numbers >= FIRST_NUMBER are removed first; lower-numbered batch files are
 left alone. Prints one line per batch: number, group, count, and writes the
-same lines to build/batches/index.txt and every score to
-build/batches/scores.txt (reusable with --scores). The Thumb BIOS
+same lines to build/batches/index.txt, this run's batch numbers to
+build/batches/queue.txt (the order `claim.py next` hands them out) and
+every score to build/batches/scores.txt (reusable with --scores). The Thumb BIOS
 stubs at 0x02000000-0x02000800 and the names in tools/asm_functions.txt
 (confirmed hand-written assembly) are skipped.
 """
@@ -130,6 +131,7 @@ def main(argv: list[str]) -> int:
     kept = [l + "\n" for l in (idx.read_text().splitlines() if idx.exists() else [])
             if l.split() and l.split()[0].isdigit() and int(l.split()[0]) < first]
     idx.write_text("".join(kept + index))
+    (out / "queue.txt").write_text("".join(l.split()[0] + "\n" for l in index))
     return 0
 
 
