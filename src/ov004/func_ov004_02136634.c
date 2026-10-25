@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 
 extern s32 func_ov004_021365fc(s32 a);
 
@@ -15,8 +16,10 @@ extern GG data_ov004_0213e0c8;
 
 void func_ov004_02136634(s32 idx)
 {
-    s32 i = 0, n, v;
-    u8 *e = *(u8 **)((u8 *)data_ov004_0213e0c8.p + 0x954) + idx * 0x1c;
+    s32 n;
+    s32 v;
+    s32 i;
+    u8 *e = *(u8 **)((u8 *)data_ov004_0213e0c8.p + 0x954) + (u32)idx * 0x1c;
     data_ov004_0213e0c8.p->f64 = *(u16 *)(e + 8);
     data_ov004_0213e0c8.p->d0[0] = func_ov004_021365fc(e[0xa]);
     data_ov004_0213e0c8.p->d0[1] = func_ov004_021365fc(e[0xb]);

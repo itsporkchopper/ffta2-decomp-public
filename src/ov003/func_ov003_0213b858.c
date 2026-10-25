@@ -1,3 +1,5 @@
+#pragma opt_strength_reduction off
+#pragma opt_propagation off
 #include "types.h"
 typedef struct { s16 a; s16 b; s16 c; s16 d; } Ed;
 typedef struct { s16 x; s16 y; } Pt;
@@ -9,7 +11,7 @@ extern s8 data_ov003_0213ee2c[];
 extern s32 func_020d0c50(s32 x);
 extern void func_020d0c78(s32 a, s32 b);
 extern void func_ov003_02139e78(Ctx *c, s32 a, s32 b);
-extern void func_ov003_021399a4(s16 *a, s16 *b, s16 *c, s32 n);
+extern void func_ov003_021399a4(s16 *a, s32 n, void *scratch, void *table);
 extern float func_ov003_02139b78(float u, s32 n, s16 *arr);
 extern s32 func_ov003_02139c14(float x, float y, float px, float py);
 extern float func_020197cc(float x);
@@ -24,18 +26,17 @@ extern void func_ov003_02137208(void);
 #define G data_ov003_0213f0a0
 #define W(o) (*(s32 *)(G + (o)))
 
-#pragma opt_strength_reduction off
 BOOL func_ov003_0213b858(Ctx *ctx) {
     u8 *S;
     u32 *tbl;
     s32 idx;
-    s32 done = 0;
-    s32 t = 0;
     u8 *base1;
     Pt *pts;
     s32 cur;
+    s32 done = 0;
+    s32 t = 0;
     s32 curOther = 0;
-    float last = 0;
+    float last;
     s32 k;
     s32 r1;
     Ed *e;
@@ -47,10 +48,10 @@ BOOL func_ov003_0213b858(Ctx *ctx) {
     goto oc;
 ob:
     {
-        float px, py, acc, pcx, pcy;
         s32 m, lim, n;
-        func_ov003_02139e78(ctx, 10, 0);
+        float px, py, acc, pcx, pcy;
         k = 0;
+        func_ov003_02139e78(ctx, 10, 0);
         e = (Ed *)base1 + G[0x7df8 + t];
         W(0x835c) = 0;
         if (e->a == cur) {
@@ -78,22 +79,21 @@ ob:
             cur = e->a;
             curOther = e->b;
         }
-        func_ov003_021399a4((s16 *)(G + 0x7e38), (s16 *)(G + 0x7eb8), (s16 *)(G + 0x7f3c), W(0x835c));
-        func_ov003_021399a4((s16 *)(G + 0x7e78), (s16 *)(G + 0x7eb8), (s16 *)(G + 0x814c), W(0x835c));
+        func_ov003_021399a4((s16 *)(G + 0x7e38), W(0x835c), G + 0x7eb8, G + 0x7f3c);
+        func_ov003_021399a4((s16 *)(G + 0x7e78), W(0x835c), G + 0x7eb8, G + 0x814c);
         acc = 0;
+        last = 0;
         n = W(0x835c);
         px = 4096.0f * (float)*(s16 *)(G + 0x7e38);
-        py = 4096.0f * (float)*(s16 *)(G + 0x7e78);
         pcx = px;
+        py = 4096.0f * (float)*(s16 *)(G + 0x7e78);
         pcy = py;
         lim = 0xf0 * (n - 1);
         for (m = 1; m < lim; m++) {
             float u = (float)m / 240.0f;
             float x = 4096.0f * func_ov003_02139b78(u, W(0x835c), (s16 *)(G + 0x7f3c));
             float y = 4096.0f * func_ov003_02139b78(u, W(0x835c), (s16 *)(G + 0x814c));
-            float dx = x - px;
-            float dy = y - py;
-            float dist = func_020197cc(dx * dx + dy * dy);
+            float dist = func_020197cc((x - px) * (x - px) + (y - py) * (y - py));
             acc = acc + dist;
             px = x;
             py = y;
@@ -145,4 +145,3 @@ end:
     func_ov003_02137208();
     return done == 0;
 }
-#pragma opt_strength_reduction reset

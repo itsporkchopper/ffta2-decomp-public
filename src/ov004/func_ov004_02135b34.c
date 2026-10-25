@@ -1,10 +1,12 @@
 #include "types.h"
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 extern u8 *data_ov004_0213e0c8[];
 extern s32 _s32_div_f(s32 a, s32 b);
 extern u16 func_020a4e88(u32 a);
 extern void func_ov004_02135a80(u16 *a, u16 *b, u16 *c, s32 d, s32 e);
 extern void func_02009594(void *p, s32 v, s32 n);
-extern void func_020a42d0(u32 a, void *b, u32 c);
+extern void func_020a42d0(u32 a, void *b, u32 c, s32 flag);
 
 typedef struct {
     u32 a;
@@ -24,7 +26,7 @@ void func_ov004_02135b34(u8 *self)
     g = data_ov004_0213e0c8[2];
     if (*(u32 *)(g + 0x50) == 0) return;
     r6 = *(s32 *)(g + 0x60);
-    r4 = _s32_div_f(r6 * 0xd1, *(s32 *)(g + 0x64));
+    r4 = _s32_div_f((s32)((u32)r6 * 0xd1), *(s32 *)(g + 0x64));
     if (r4 == 0) return;
     g = data_ov004_0213e0c8[2];
     if (r4 > 0xd1) r4 = 0xd1;
@@ -35,38 +37,38 @@ void func_ov004_02135b34(u8 *self)
     } else {
         s32 p = *(s32 *)(g + (idx - 1) * 4 + 0xf0);
         s32 q = *(s32 *)(g + idx * 4 + 0xf0);
-        r6 -= p;
-        r8 = q - p;
+        r6 = (s32)((u32)r6 - (u32)p);
+        r8 = (s32)((u32)q - (u32)p);
     }
     v0 = func_020a4e88(0x20);
     v1 = func_020a4e88(0x21);
-    func_ov004_02135a80(&v0, &v1, &v2, _s32_div_f(r6 << 8, r8), 2);
-    r6 = _s32_div_f(r6 * 5, r8);
-    func_02009594(&s, 0, 0x20);
+    func_ov004_02135a80(&v0, &v1, &v2, _s32_div_f((s32)((u32)r6 << 8), r8), 2);
+    r6 = _s32_div_f((s32)((u32)r6 * 5), r8);
     if (r6 > 5) r6 = 5;
+    func_02009594(&s, 0, 0x20);
     {
         s32 one = 1;
         s32 m = 0x1f;
         s32 t;
         u16 e = r4 + 1;
-        u16 f = r6 * 2 + 4;
+        u16 f = (u32)r6 * 2 + 4;
         u16 k = v2;
         t = 10;
         s.g = t;
+        s.k = k;
         t = 5;
         s.h = t;
         s.e = e;
+        t = 0;
         s.m = m;
         s.n = m;
         s.i = one;
         s.j = one;
         s.f = f;
         s.c = r5;
-        s.d = 0xb5 - r6;
-        t = 0;
+        s.d = 0xb5u - (u32)r6;
         s.b = t;
         s.l = one;
-        s.k = k;
     }
-    func_020a42d0(*(u32 *)(data_ov004_0213e0c8[2] + 0x50), &s, *(u32 *)(self + 0x44));
+    func_020a42d0(*(u32 *)(data_ov004_0213e0c8[2] + 0x50), &s, *(u32 *)(self + 0x44), 1);
 }

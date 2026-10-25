@@ -3,9 +3,9 @@
 void func_ov006_021345b8(u16 *map, s32 row)
 {
     s32 j, i, z;
-    u16 *src;
-    u16 *dst;
-    dst = map + (row * 0x80 + 0xc1);
+    vu16 *src;
+    vu16 *dst;
+    dst = (vu16 *)((u32)map + ((((u32)row << 7) + 0xc1) << 1));
     src = map + 0xc1;
     i = 0;
     z = i;
@@ -14,8 +14,12 @@ b1:
     j = z;
     goto c2;
 b2:
-    dst[j] &= 0x8000;
-    dst[j] |= src[j] & 0xfff;
+    {
+        u16 old = dst[j];
+        u16 cell = src[j];
+        dst[j] = old & 0x8000;
+        dst[j] = dst[j] | (cell & 0xfff);
+    }
     j++;
 c2:
     if (j < 0x1f) goto b2;

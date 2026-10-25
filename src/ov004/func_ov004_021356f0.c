@@ -51,10 +51,10 @@ void func_ov004_021356f0(void *self, s32 id, s32 c)
     t.f3 = 0;
     t.f5 = 1;
     t.a = one;
-    t.b = zero;
     t.c = zero;
     t.d = zero;
     t.g = zero;
+    t.b = zero;
     t.h = one;
     t.a = 1;
     t.d = 2;
