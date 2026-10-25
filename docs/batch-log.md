@@ -2169,3 +2169,14 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   build/reports/round_915_946/925/evidence.json. When CMPNE follows LSRS,
   track the incoming Z flag: BEQ can skip both the flag-clear path and the
   equal-type path.
+- Batch 902 (near, 2/10): For ov007_0213dca8, the helper is proven to
+  return 0..255: direct branch-local u16 output stores remove an
+  artificial signed temporary and let the compiler merge the common store,
+  while preserving the saved byte and alias-sensitive store order. This
+  matched 152 bytes. Validate declared output capacity and full-word ABI
+  against actual callees: the first function needs three 12-byte records,
+  and literal-tail wrappers can consume arguments or return live words
+  omitted by current C prototypes. Do not restore a narrowed input for a
+  lower score. For catalog-dependent bounds, verify original resource data
+  and helper behavior before adding guards or narrowing fields. Preserve
+  persistent buffers and side-effecting repeated calls.

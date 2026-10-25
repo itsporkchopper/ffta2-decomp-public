@@ -4,8 +4,8 @@
 - Worktree: `/Users/jocole/misc-repos/ffta2-decomp-codex-a`.
 - Branch: `agent/codex-a`; merged main `b14afce` cleanly.
 - Ownership: batches 900–914, 188 functions / 160,772 bytes.
-- Near batches 900–902 are under review; 903–914 remain queued.
-- Batch 902 investigation is frozen; canonical report/ingestion pending.
+- Batches 900/901 are under review; 903 active; 904–914 queued.
+- Batch 902 reported and ingested; claim-done pending tool availability.
 - One new match: `func_ov007_0213dca8`, 152 bytes, commit `83866c2`.
 - Checkpoint `6671c48` landed and pushed with golden ROM SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
