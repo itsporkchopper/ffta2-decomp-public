@@ -3,6 +3,7 @@
 #pragma opt_propagation off
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 typedef struct { u16 x, y, w, h; } Q;
 typedef struct { u8 b0, b1, b2, b3, b4, b5, b6, b7; s32 w8, wc, w10, w14, w18, w1c, w20, w24; } E;
 typedef struct {
@@ -229,10 +230,16 @@ cx:
         j = 0;
         goto cj;
 bj: {
-            if (j == 0) o->e[j + i * 3].b1 = 0;
-            else o->e[j + i * 3].b1 = o->e[j - 1 + i * 3].b1 + o->e[j - 1 + i * 3].b5;
-            if (i == 0) o->e[j + i * 3].b2 = 0;
-            else o->e[j + i * 3].b2 = o->e[j + (i - 1) * 3].b2 + o->e[j + (i - 1) * 3].b6;
+            s32 offset;
+            if (j == 0) {
+                offset = (j + i * 3) * 0x28;
+                *((u8 *)o + offset + 0x19) = 0;
+            } else {
+                offset = (j + i * 3) * 0x28;
+                *((u8 *)o + offset + 0x19) = o->e[j - 1 + i * 3].b1 + o->e[j - 1 + i * 3].b5;
+            }
+            if (i == 0) *((u8 *)o + offset + 0x1a) = 0;
+            else *((u8 *)o + offset + 0x1a) = o->e[j + (i - 1) * 3].b2 + o->e[j + (i - 1) * 3].b6;
         }
         j++;
 cj:
@@ -256,21 +263,20 @@ cj:
         o->g[1].b2 = 1;
     }
     LB(9, i) {
-        E *e = &o->e[i];
         Q *q = p20[i];
         s32 w, h;
         x = QX(q) << 12;
         y = QY(q) << 12;
-        w = e->b3;
-        h = e->b4;
-        e->w8 = x;
-        e->w18 = y;
-        e->wc = x;
-        e->w1c = y + (h << 12);
-        e->w10 = x + (w << 12);
-        e->w20 = y + (h << 12);
-        e->w14 = x + (w << 12);
-        e->w24 = y;
+        w = o->e[i].b3;
+        h = o->e[i].b4;
+        o->e[i].w8 = x;
+        o->e[i].w18 = y;
+        o->e[i].wc = x;
+        o->e[i].w1c = y + (h << 12);
+        o->e[i].w10 = x + (w << 12);
+        o->e[i].w20 = y + (h << 12);
+        o->e[i].w14 = x + (w << 12);
+        o->e[i].w24 = y;
     } LE(9, i, i++, i < 9)
     LB(10, i) {
         E *e = &o->f[i];

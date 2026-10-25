@@ -277,7 +277,7 @@ lbody:
         x = (-K > x) ? -K : (K < x) ? K : x;
         *(s32 *)(r11 + r7) = x;
     }
-    if (b->fl.f1 != 0 && r10 == 0xa) {
+    if (b->fl.f1 != 0 && r10 != 0xa) {
         r8->f28 &= ~0x400;
         if (v60 != 0) {
             switch (h - (K - 0xae)) {
