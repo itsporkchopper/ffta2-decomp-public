@@ -273,6 +273,29 @@ runs are deterministic. Known RAM addresses: `docs/ram-map.md` and
 Use the player to check that the rebuilt ROM still plays after large
 integrations; the SHA-1 check already proves byte identity.
 
+## Separate batches 633–663 session (stopped by user)
+
+The user requested GPT-6.1-Sol High workers, then said "no new batches
+for now." All three workers stopped after their active batches finished.
+Completed batch attempts: 633, 634, 636, 644, 645, 654 and 655.
+Batch 636 matched func_0206776c (0x12dc bytes); the integrator independently
+checked and registered it. The full ROM build passed the original SHA-1
+7ec7646c527be6af87e3c7ab0ed454f952842001.
+
+Retained unmatched scores: 633 21→20, 634 156→52, 644 331→231,
+645 144→108, 654 143→122, 655 679→625. Reports are ingested into
+attempts.tsv and batch-log.md; the verified 636 recipe is in the guide.
+All other sources in 633–663 are unchanged from this session's baseline.
+Do not count scratch preinspection as completed batch attempts.
+
+Manifest: build/reports/goal_633_663_state.json. Scratch-only findings for
+later batches are in build/reports/goal_633_663_work/, including
+preinspection_summary.json (635–643) and preflight_handoff.json (646–653).
+These include verified missing arguments and layout corrections that still
+need full batch work. 656 has a scratch fourth-zero-argument correction;
+662–663 were untouched. No new batches are authorized by the latest user
+instruction. The other 605–632 session has its own independent manifest.
+
 ## Other notes
 
 - REA (reverse-engineer-anything): the MCP `binary_session` hung twice;

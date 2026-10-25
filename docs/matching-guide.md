@@ -301,6 +301,10 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Load/store order across globals (aliasing)
 
+- In func_0206776c, splitting `r5 = field & 255` into `r5 = field;
+  r5 &= 255;` retained the ROM base-pointer reloads and store schedule
+  across six repeated u8 result blocks, with the existing five
+  optimization pragmas off (batch 636).
 - Zero stores interleaved with another global's store: preserve the ROM's
   field order and try making both that global store and the final struct
   store volatile. In func_02084408, `f18`, `f14`, `data_0211c9a8`, `f4`

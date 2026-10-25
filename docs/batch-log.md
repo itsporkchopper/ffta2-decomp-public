@@ -1574,3 +1574,29 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   now checks between batches. Regression red->green,2tests pass, real600s
   searches finish near600s. Sol High4/15,16232bytes,score156 to104,51m15s
   recorded worker window.
+- Batch 636 (far-big, 1/1): For six repeated u8 result/read-store blocks,
+  splitting r5=field&255 into r5=field; r5&=255 retains the ROM base-
+  pointer reload and store schedule with the existing five optimization
+  pragmas off.
+- Batch 654 (far-big, 0/1): func_020eae64 improved143 to122 with
+  lifetimes/propagation off; lower-scoring search candidates crossed calls
+  and were rejected under the batch move rules.
+- Batch 644 (far-big, 0/1): A func_02056fb4 return stored to global f6d0
+  is also the live id argument to func_02053150; omitting it loses a real
+  lookup dependency.
+- Batch 645 (far-big, 0/1): When default type search narrows a division
+  result without ROM truncation, retain full width and transfer only
+  verified independent ordering changes.
+- Batch 634 (far-big, 0/1): A scoped first-rectangle width plus a distinct
+  first height product matches its register/spill layout; an explicit byte
+  offset carried across the nested-loop branches recovers the ROM mul/add
+  pattern. Do not accept u8 narrowing of a fixed-point width computed as a
+  u16 value shifted12 bits, even when the automatic score improves.
+- Batch 655 (far-big, 0/1): func_020f0518: func_02001ec0 writes16 words;
+  model matrix[16] plus UV[12] contiguously, with the depth store at
+  matrix[14], rather than a56-byte buffer and unrelated locals. Preserving
+  the outer g in the inline geometry helper and safe declaration/store
+  ordering improved scorer v2 from679 to625; code remains0xf0 bytes short.
+- Batch 633 (far-big, 0/1): func_020525e8 improved21 to20 by splitting the
+  angle call and addition; loop-counter/hardware-pointer r8/r9 allocation
+  remains after the bounded search.
