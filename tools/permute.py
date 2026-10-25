@@ -4,7 +4,11 @@
     permute.py setup FUNC [SRC]     # writes build/permuter/FUNC/
     permute.py run FUNC [ARGS...]   # runs the permuter on that dir (extra args passed through)
     permute.py sweep SECONDS JOBS FUNC...
-                                    # fresh setup + time-boxed run per function; prints best score
+                                    # fresh setup + time-boxed run per function; per function prints
+                                    # how the run ended, elapsed time, the permuter's best score and
+                                    # the draft's and best output's `match.py score` (comparable with
+                                    # other scores; the permuter's own is not). Its output goes to
+                                    # build/permuter/FUNC/permuter.log
 
 The target object is assembled from the dsd reference disassembly with GNU as;
 candidates compile with mwccarm under wibo using the project flags. A score of
@@ -22,7 +26,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from match import ROOT, TOOLS, CC_FLAGS, compiler_for, include_dirs, load_symbols, source_path, show_asm  # noqa: E402
+from match import ROOT, TOOLS, CC_FLAGS, compiler_for, include_dirs, load_symbols, score, source_path, show_asm  # noqa: E402
 
 PERMUTER = ROOT / "extern" / "decomp-permuter"
 OUT = ROOT / "build" / "permuter"
@@ -116,25 +120,46 @@ def sweep(seconds: int, jobs: int, funcs: list[str]) -> int:
     import os
     import shutil
     import signal
+    import contextlib
+    import io
+    import time
     py = PERMUTER / ".venv" / "bin" / "python"
     for func in funcs:
         d = OUT / func
         if d.exists():
             shutil.rmtree(d)
         setup(func, None)
-        proc = subprocess.Popen([str(py), str(PERMUTER / "permuter.py"), str(d), f"-j{jobs}", "--stop-on-zero"],
-                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
-        try:
-            proc.wait(timeout=seconds)
-        except subprocess.TimeoutExpired:
-            os.killpg(proc.pid, signal.SIGTERM)
+        mwcc = compiler_for(func)
+        with contextlib.redirect_stdout(io.StringIO()):
+            draft = score(func, None, mwcc)
+        log = d / "permuter.log"
+        t0 = time.time()
+        with open(log, "w") as lf:
+            proc = subprocess.Popen([str(py), str(PERMUTER / "permuter.py"), str(d), f"-j{jobs}", "--stop-on-zero"],
+                                    stdout=lf, stderr=subprocess.STDOUT, start_new_session=True)
             try:
-                proc.wait(timeout=10)
+                rc = proc.wait(timeout=seconds)
+                how = f"exit {rc}"
             except subprocess.TimeoutExpired:
-                os.killpg(proc.pid, signal.SIGKILL)
-                proc.wait()
+                how = "timeout"
+                os.killpg(proc.pid, signal.SIGTERM)
+                try:
+                    proc.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                    proc.wait()
+        elapsed = int(time.time() - t0)
         best = best_output(d)
-        print(f"{func} best={best[0] if best else '-'} {best[1] if best else ''}", flush=True)
+        got = "-"
+        if best and (best[1] / "source.c").exists():
+            with contextlib.redirect_stdout(io.StringIO()):
+                got = str(score(func, best[1] / "source.c", mwcc))
+        print(f"{func} {how} {elapsed}s permuter_best={best[0] if best else '-'} "
+              f"score {draft} -> {got} {best[1] if best else ''}", flush=True)
+        if how not in ("timeout", "exit 0"):
+            tail = log.read_text(errors="replace").strip().splitlines()[-3:]
+            for l in tail:
+                print(f"  {l}", flush=True)
     return 0
 
 
