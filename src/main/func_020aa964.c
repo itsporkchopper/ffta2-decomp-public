@@ -69,10 +69,10 @@ void func_020aa964(void)
     case 12:
     case 13:
         func_02000c90(w.ve.q, 0x1000, 0x1000);
-        H(data_021301cc, 6) = w.ve.q[0] >> 4;
-        H(data_021301cc, 0xe) = w.ve.q[1] >> 4;
-        H(data_021301cc, 0x16) = w.ve.q[2] >> 4;
-        H(data_021301cc, 0x1e) = w.ve.q[3] >> 4;
+        *(volatile s16 *)(data_021301cc + 6) = w.ve.q[0] >> 4;
+        *(volatile s16 *)(data_021301cc + 0xe) = w.ve.q[1] >> 4;
+        *(volatile s16 *)(data_021301cc + 0x16) = w.ve.q[2] >> 4;
+        *(volatile s16 *)(data_021301cc + 0x1e) = *(volatile s32 *)&w.ve.q[3] >> 4;
         break;
     case 1:
         func_020a652c(data_02130d78.fc + 0x18, (s16)(data_02130174.f0 + 0x80), (s16)(data_02130174.f2 + 0x60), -1, 3, -1);
@@ -268,9 +268,9 @@ void func_020aa964(void)
     t = func_02002b60(0x1000, data_02130510.f1b8);
     func_02000c90(w.vt.q, t, t);
     a = (w.vt.q[1] << 12) >> 16;
+    d = (w.vt.q[0] << 12) >> 16;
     b = (w.vt.q[2] << 12) >> 16;
     c = (w.vt.q[3] << 12) >> 16;
-    d = (w.vt.q[0] << 12) >> 16;
     H(p, 0x26) = -d;
     HU(p, 0x2e) = (u16)a;
     HU(p, 0x36) = (u16)b;
@@ -281,10 +281,11 @@ void func_020aa964(void)
     HU(p, 0xbe) = (u16)c;
     t = func_02002b60(0x1000, data_02130510.f1c0);
     func_02000c90(w.vt.q, t, t);
+    d = (w.vt.q[0] << 12) >> 16;
     a = (w.vt.q[1] << 12) >> 16;
     b = (w.vt.q[2] << 12) >> 16;
+    i = 0;
     c = (w.vt.q[3] << 12) >> 16;
-    d = (w.vt.q[0] << 12) >> 16;
     H(p, 0x46) = -d;
     HU(p, 0x4e) = (u16)a;
     HU(p, 0x56) = (u16)b;
@@ -293,7 +294,6 @@ void func_020aa964(void)
     HU(p, 0xce) = (u16)a;
     HU(p, 0xd6) = (u16)b;
     HU(p, 0xde) = (u16)c;
-    i = 0;
     goto cl;
 bl:
     if (data_02130510.e[i].f24 != 0) {

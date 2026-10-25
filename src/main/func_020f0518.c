@@ -1,7 +1,8 @@
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
 #pragma always_inline on
 #include "types.h"
-#pragma opt_common_subs off
 typedef struct { s16 x, y, z; } V3s;
 typedef struct { s16 b, a; } Pt;
 typedef struct { s32 x, y, z; } V3;
@@ -64,10 +65,9 @@ static inline void norm(V3s *p, V3s *s)
     if (p->x != 0 || p->y != 0 || p->z != 0) func_02002f9c(p, p);
 }
 
-static inline void mkquad(A *a, s32 i, s32 val, Pt *o, Quad *q)
+static inline void mkquad(A *a, u8 *g, s32 i, s32 val, Pt *o, Quad *q)
 {
     V3s p0, p1, p2, p3, p4;
-    u8 *g = a->g;
     s32 t1, t2, t3, t4;
     if (i == 0) {
         p0.x = 0; p0.y = 0; p0.z = 0;
@@ -124,18 +124,17 @@ static inline s32 fxr(float v)
 
 void func_020f0518(A *a)
 {
-    u8 buf[0x38];
+    struct { s32 m[16]; s32 uv[12]; } geo;
     S150 s;
-    R r;
+    u32 v30;
     Quad q;
     Q144 q144;
     Pt o;
+    s32 n, h0, h1, h2, stA, stB, v20, v2c, j, i;
     V3 v8c;
     Col c60, c68, c5c, c64;
     u8 *g;
-    s32 n, h0, h1, h2, stA, stB, v20, v2c, j, i;
-    u32 v30;
-    func_02001ec0(buf);
+    func_02001ec0(geo.m);
     if (a->b0 == 0) return;
     g = a->g;
     n = g[0x2b8];
@@ -180,13 +179,13 @@ ba:         {
                 s32 val;
                 if (i < (u8)g[0x2b8] / 2) val = (s16)(S16(a, 0x210) + stA * i);
                 else val = (s16)(S16(a, 0x212) + stB * (i - (u8)g[0x2b8] / 2));
-                mkquad(a, i, val, &o, &q);
-                if (g[0x2ba] & 1) r.w[0] = 0x14000;
-                else r.w[0] = a->f200;
+                mkquad(a, g, i, val, &o, &q);
+                if (g[0x2ba] & 1) geo.m[14] = 0x14000;
+                else geo.m[14] = a->f200;
                 {
                     s32 x6 = func_ov000_01ffcf98();
                     s32 x0 = func_ov000_01ffd03c();
-                    func_ov000_01ffc76c(&s, buf, &q, v30, v20, a->f20c, x6, x0, 2);
+                    func_ov000_01ffc76c(&s, geo.m, &q, v30, v20, a->f20c, x6, x0, 2);
                 }
                 i++;
             }
@@ -198,10 +197,10 @@ ca:         if (i < g[0x2b8] - 1) goto ba;
             if (func_ov000_01fffb84(e, &q144, 0, a->f28) == 0) goto nj;
             b = q144.b9;
             s.f0 = 0;
-            s.fc = q144.b8;
             s.f10 = 0;
             s.f14 = b - 3;
             s.f18 = q144.b10 - 3;
+            s.fc = q144.b8;
             switch (*(s32 *)(e + 0xb4)) {
             case 0: s.f1c = 3; break;
             case 1: s.f1c = 2; break;
@@ -232,10 +231,10 @@ ca:         if (i < g[0x2b8] - 1) goto ba;
                 v8c.x = v8c.x + *(s32 *)((u8 *)a + 0x218 + j * 8);
                 v8c.y = v8c.y + *(s32 *)((u8 *)a + 0x21c + j * 8);
                 z = 1 << (q144.b10 + 12 + v8c.y);
-                r.w[6] = z;
-                r.w[12] = z;
-                r.w[3] = v8c.y;
-                r.w[9] = v8c.y;
+                geo.uv[4] = z;
+                geo.uv[10] = z;
+                geo.uv[1] = v8c.y;
+                geo.uv[7] = v8c.y;
             }
             i = 0;
             goto cb;
@@ -243,15 +242,15 @@ bb:         {
                 s32 val;
                 if (i < (u8)g[0x2b8] / 2) val = (s16)(S16(a, 0x210) + stA * i);
                 else val = (s16)(S16(a, 0x212) + stB * (i - (u8)g[0x2b8] / 2));
-                mkquad(a, i, val, &o, &q);
-                r.w[2] = r.w[5] = v2c * i - v8c.x;
-                r.w[8] = r.w[11] = v2c * (i + 1) - v8c.x;
-                if (g[0x2ba] & 1) r.w[0] = 0x14000;
-                else r.w[0] = a->f200;
+                mkquad(a, g, i, val, &o, &q);
+                geo.uv[0] = geo.uv[3] = v2c * i - v8c.x;
+                geo.uv[6] = geo.uv[9] = v2c * (i + 1) - v8c.x;
+                if (g[0x2ba] & 1) geo.m[14] = 0x14000;
+                else geo.m[14] = a->f200;
                 {
                     s32 x6 = func_ov000_01ffcf98();
                     s32 x0 = func_ov000_01ffd03c();
-                    func_ov000_01ffcab4(&s, buf, &q, v30, &r.w[2], v20, a->f20c, 0, 0, x6, x0, 2);
+                    func_ov000_01ffcab4(&s, geo.m, &q, v30, &geo.uv[0], v20, a->f20c, 0, 0, x6, x0, 2);
                 }
                 i++;
             }

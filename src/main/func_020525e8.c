@@ -116,7 +116,8 @@ c1:
         u32 t12;
         tx = func_020a370c(data_0211c3b4);
         t6 = tx[6]; t10 = tx[0x10]; t38 = *(u32 *)(tx + 0x38); t11 = tx[0x11]; t12 = *(u16 *)(tx + 0x12);
-        ang = func_020a37dc(tx, 0) + t12;
+        ang = func_020a37dc(tx, 0);
+        ang += t12;
         R(0x40004a8) = TEXP(t6, t38, t10, t11);
         R(0x40004a4) = 0x1b1f00c0;
         R(0x40004ac) = ang >> (4 - (t6 == 2));

@@ -92,7 +92,6 @@ Obj *func_020544b4(Par *p, u32 a, s32 b)
     Sub *s;
     Tab *t1;
     s32 h;
-    s32 w;
     s32 y, hs, q, hh;
     Rect *r;
     s32 i, j, k;
@@ -107,6 +106,8 @@ Obj *func_020544b4(Par *p, u32 a, s32 b)
     o->fl270.b13 = p->f20.b12;
     o->s1.h = p->f18;
     if (o->s1.h != 0) {
+        s32 hh1;
+        s32 w;
         s = &o->s1;
         t1 = func_02085850(o->s1.h);
         r = func_0208582c(o->s1.h);
@@ -120,8 +121,8 @@ Obj *func_020544b4(Par *p, u32 a, s32 b)
         s->w2c = t1->b11;
         s->w30 = t1->f38;
         q = func_02053f8c();
-        hh = t1->h12;
-        s->w34 = q * hh + func_020a37dc(t1, 0);
+        hh1 = t1->h12;
+        s->w34 = q * hh1 + func_020a37dc(t1, 0);
         s->w38 = x;
         s->w48 = y;
         s->w3c = x;
@@ -215,10 +216,12 @@ Obj *func_020544b4(Par *p, u32 a, s32 b)
         i = 0;
         goto c1;
 b1:
+        { s32 off = i * 0x28;
         r = arr[i];
-        o->e[i].a0 = 1;
-        o->e[i].a3 = r ? r->w : 0;
-        o->e[i].a4 = r ? r->h : 0;
+        ((Ent *)((u8 *)o + off + 0x18))->a0 = 1;
+        ((Ent *)((u8 *)o + off + 0x18))->a3 = r ? r->w : 0;
+        ((Ent *)((u8 *)o + off + 0x18))->a4 = r ? r->h : 0;
+        }
         i++;
 c1:
         if (i < 9) goto b1;
@@ -234,8 +237,9 @@ c2:
         if (i < 9) goto b2;
         {
             s16 w3 = o->w14 - o->e[0].a5 * 2;
-            s16 v = o->b16 - (o->e[0].a6 + o->e[6].a6);
+            s16 v;
             if (w3 < 0) w3 = 0;
+            v = o->b16 - (o->e[0].a6 + o->e[6].a6);
             if (v < 0) {
                 o->e[0].a6 = o->b16 - o->e[6].a6;
                 o->e[2].a6 = o->e[0].a6;
@@ -252,29 +256,50 @@ c2:
             o->e[7].a5 = (u8)w3;
             o->e[7].a6 = o->e[6].a6;
         }
-        for (i = 0; i < 3; i++) {
-            for (j = 0; j < 3; j++) {
-                k = j + i * 3;
-                if (j == 0) o->e[k].a1 = 0;
-                else o->e[k].a1 = o->e[k - 1].a1 + o->e[k - 1].a5;
-                if (i == 0) o->e[k].a2 = 0;
-                else o->e[k].a2 = o->e[j + (i - 1) * 3].a2 + o->e[j + (i - 1) * 3].a6;
-            }
+        i = 0;
+        goto ci;
+bi:
+        j = 0;
+        goto cj;
+bj:
+        {
+        s32 off;
+        k = j + i * 3;
+        if (j == 0) {
+            off = k * 0x28;
+            *((u8 *)o + off + 0x19) = 0;
+        } else {
+            off = k * 0x28;
+            *((u8 *)o + off + 0x19) = o->e[j - 1 + i * 3].a1 + o->e[j - 1 + i * 3].a5;
         }
+        if (i == 0) *((u8 *)o + off + 0x1a) = 0;
+        else *((u8 *)o + off + 0x1a) = o->e[j + (i - 1) * 3].a2 + o->e[j + (i - 1) * 3].a6;
+        }
+        j++;
+cj:
+        if (j < 3) goto bj;
+        i++;
+ci:
+        if (i < 3) goto bi;
         i = 0;
         goto c3;
 b3:
+        {
+        s32 w3, h3;
         r = arr[i];
         x = (r ? r->x : 0) << 12;
         y = (r ? r->y : 0) << 12;
+        w3 = o->e[i].a3;
+        h3 = o->e[i].a4;
         o->e[i].w8 = x;
         o->e[i].w18 = y;
         o->e[i].wc = x;
-        o->e[i].w1c = y + (o->e[i].a4 << 12);
-        o->e[i].w10 = x + (o->e[i].a3 << 12);
-        o->e[i].w20 = y + (o->e[i].a4 << 12);
-        o->e[i].w14 = x + (o->e[i].a3 << 12);
+        o->e[i].w1c = y + (h3 << 12);
+        o->e[i].w10 = x + (w3 << 12);
+        o->e[i].w20 = y + (h3 << 12);
+        o->e[i].w14 = x + (w3 << 12);
         o->e[i].w24 = y;
+        }
         i++;
 c3:
         if (i < 9) goto b3;
@@ -301,10 +326,14 @@ c3:
     o->fl270.b12 = p->f20.b11;
     o->fl38c.b0 = p->f20.b5;
     o->fl38c.b1 = p->f20.b9;
-    for (i = 0; i < 10; i++) {
-        o->x354[i] = -1;
-        o->x368[i] = -1;
-    }
+    i = 0;
+    goto clast;
+blast:
+    o->x354[i] = -1;
+    o->x368[i] = -1;
+    i++;
+clast:
+    if (i < 10) goto blast;
     func_02085864(o, data_021299e8.list);
     data_021299e8.list->cnt++;
     return o;

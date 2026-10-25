@@ -1,3 +1,5 @@
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 #include "types.h"
 
 typedef struct {

@@ -23,7 +23,7 @@ extern u8 data_02130f0c[];
 extern u8 data_021306d0[];
 extern E28 data_02130c80[];
 extern P8 *func_020a630c(void *);
-extern u32 func_ov013_021358a0(u32);
+extern u32 func_ov007_021358a0(u32);
 extern s32 func_020a6e60(u32);
 extern void func_020a66a4(void *, s32, s32, s32);
 extern void func_020a67a4(void *, s32, s32, s32);
@@ -48,30 +48,29 @@ extern void func_0204ac60(void *, s32, void *);
 extern void func_020a6b64(u32);
 extern void func_020a6e40(void *, s32, s32);
 extern void func_020a6f00(u32, u32, u32);
-extern void *func_02053150(void);
+extern void *func_02053150(s32);
 typedef struct { u16 id; u16 p; u32 sz; E12x *buf; } E12;
 extern E12 *func_020a6ec0(u32);
-#pragma opt_lifetimes off
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 #define XP(idx) ((s16)((((idx) << 3) + 0x7c) - ((data_02130510.f6c0 - 1) << 3)))
 #define FC (data_02130da0.fc)
-#pragma opt_propagation off
 void func_020a6fd4(void)
 {
     struct {
         s32 ok; P8 *p; s32 all; u8 cnt[4]; s32 w18; A a; u8 buf34[0x40]; T b; T c; s32 arr[20];
     } w;
-    s32 r4;
+    u32 r4;
     s32 i;
-    s32 r6;
+    u32 r6;
     u32 h;
     E30 *e;
-    s32 r9;
+    u32 r9;
     s32 j;
     s32 t;
     u8 *cp;
     s32 *ap;
-    s32 n;
+    u32 n;
     s32 idx;
     u8 *s;
     u8 *base;
@@ -174,8 +173,8 @@ L7398:
         }
         func_020a6b64(r6);
         func_02009594(&w.b, 0, 0x28);
-        w.b.f18 = 1;
         w.b.h2 = 0x68;
+        w.b.f18 = 1;
         r4 = 0;
         w.b.f10 = r4;
         r4 = 0;
@@ -214,9 +213,10 @@ L7398:
             {
                 E12 *t = func_020a6ec0(w.b.f1c);
                 if (t != 0) w.b.f20 = (u32)t->buf;
-                data_02130510.f6d0 = func_02056fb4(&w.b);
+                cc = func_02056fb4(&w.b);
+                data_02130510.f6d0 = cc;
                 if (t == 0) {
-                    Z *z = func_02053150();
+                    Z *z = func_02053150(cc);
                     func_020a6f00(w.b.f1c, z->f38c, z->f390);
                 }
             }
@@ -264,7 +264,7 @@ L7754:
     if (i == 4 && e->hc == 0) {
         e->f2c = (e->f2d == 1) ? 5 : 1;
         if (data_02130510.f6d6 == 2) {
-            if (func_ov013_021358a0(e->f0) != 0) func_020a66a4(FC + 0x258, e->h4, e->h6, 5);
+            if (func_ov007_021358a0(e->f0) != 0) func_020a66a4(FC + 0x258, e->h4, e->h6, 5);
             if (func_020a6e60(e->f0) != 0) func_020a66a4(FC + 0x260, e->h4, e->h6, 5);
         } else if (data_02130510.f6d6 == 1) {
             if (func_020a6e60(e->f0) != 0) func_020a66a4(FC + 0x260, e->h4, e->h6, 5);
@@ -276,7 +276,7 @@ L7754:
         e->f2c = (e->f2d == 1) ? 6 : 2;
         func_020a6e40(data_021306d0, data_02130510.f1c4, 0x1000);
         if (data_02130510.f6d6 == 2) {
-            if (func_ov013_021358a0(e->f0) != 0) func_020a67a4(FC + 0x258, e->h4, e->h6, 6);
+            if (func_ov007_021358a0(e->f0) != 0) func_020a67a4(FC + 0x258, e->h4, e->h6, 6);
             if (func_020a6e60(e->f0) != 0) func_020a67a4(FC + 0x260, e->h4, e->h6, 6);
         } else if (data_02130510.f6d6 == 1) {
             if (func_020a6e60(e->f0) != 0) func_020a67a4(FC + 0x260, e->h4, e->h6, 6);
@@ -288,7 +288,7 @@ L7754:
         e->f2c = (e->f2d == 1) ? 6 : 2;
         func_020a6e40(data_021306d0, data_02130510.f1c4, 0x1000);
         if (data_02130510.f6d6 == 2) {
-            if (func_ov013_021358a0(e->f0) != 0) func_020a67a4(FC + 0x258, e->h4, e->h6, 6);
+            if (func_ov007_021358a0(e->f0) != 0) func_020a67a4(FC + 0x258, e->h4, e->h6, 6);
             if (func_020a6e60(e->f0) != 0) func_020a67a4(FC + 0x260, e->h4, e->h6, 6);
         } else if (data_02130510.f6d6 == 1) {
             if (func_020a6e60(e->f0) != 0) func_020a67a4(FC + 0x260, e->h4, e->h6, 6);
@@ -300,7 +300,7 @@ L7754:
         if (e->f2d == 1) e->f2c = 4; else e->f2c = 0;
     }
     if (data_02130510.f6d6 == 2) {
-        if (func_ov013_021358a0(e->f0) != 0) func_020a652c(FC + 0x258, e->h4, e->h6, 4, 1, -1);
+        if (func_ov007_021358a0(e->f0) != 0) func_020a652c(FC + 0x258, e->h4, e->h6, 4, 1, -1);
         if (func_020a6e60(e->f0) != 0) func_020a652c(FC + 0x260, e->h4, e->h6, 4, 1, -1);
     } else if (data_02130510.f6d6 == 1) {
         if (func_020a6e60(e->f0) != 0) func_020a652c(FC + 0x260, e->h4, e->h6, 4, 1, -1);
