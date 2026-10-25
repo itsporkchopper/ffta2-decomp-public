@@ -4,8 +4,7 @@ typedef struct {
     u32 w0;
     u32 w4;
     u32 w8;
-    u8 arr[19];
-    u8 b1f;
+    u8 arr[20];
     u16 h20;
     u8 pad22;
     u8 b23;
@@ -119,7 +118,7 @@ u32 func_ov009_02132fc0(u32 a, void *p, u32 c, u32 idx)
         i++;
     cond:
         if (i < 20) goto body;
-        e->b1f = 0;
+        e->arr[19] = 0;
         func_020b02dc(w2, e->arr, 0);
         func_020afc78(func_020b1888(p, 0x46), 0, e->b23);
         w = func_020b1888(p, 0x5b);
