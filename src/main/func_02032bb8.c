@@ -36,7 +36,10 @@ body:
     }
     i++;
 cond:
-    if (i < 2) goto body;
+    if (i < 2) {
+        z1 = 0;
+        goto body;
+    }
     if (((X *)d)->b4) {
         if (((X *)d)->f4d1 <= 1) {
             o->f250 = 0;
