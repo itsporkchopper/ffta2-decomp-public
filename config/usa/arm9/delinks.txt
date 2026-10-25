@@ -23467,3 +23467,22 @@ src/main/func_02025cbc.c:
 src/main/func_0206776c.c:
     complete
     .text       start:0x0206776c end:0x02068a48
+
+src/main/func_02102a88.c:
+    complete
+    .text       start:0x02102a88 end:0x02102c24
+src/main/func_02102c24.c:
+    complete
+    .text       start:0x02102c24 end:0x02102d24
+src/main/func_021038b8.c:
+    complete
+    .text       start:0x021038b8 end:0x02103b04
+src/main/func_020a0a68.c:
+    complete
+    .text       start:0x020a0a68 end:0x020a0c28
+src/main/func_0200dce0.c:
+    complete
+    .text       start:0x0200dce0 end:0x0200decc
+src/main/func_02000e98.c:
+    complete
+    .text       start:0x02000e98 end:0x02000ff0

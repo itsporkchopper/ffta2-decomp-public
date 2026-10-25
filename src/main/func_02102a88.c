@@ -8,15 +8,14 @@ extern T data_02131d04[];
 extern u32 func_02086658(u32 a, u32 b);
 extern u32 func_02086644(u32 a, u32 b, u32 c, u32 d);
 extern void func_02102a2c(void);
-#pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
-u32 func_02102a88(s32 a, L *l, s32 dx, s32 dy, u32 a5, u32 a6, s32 a7, u32 a8)
+u32 func_02102a88(s8 a, L *l, u8 dx, u8 dy, u32 a5, u32 a6, s32 a7, u32 a8)
 {
+    s32 x, y;
     T *tab;
     u8 n = 0;
     R *r;
     u32 v, c, type, hh;
-    s32 x, y;
     if (a < 0) {
         a = data_02131cf0.f10;
     }

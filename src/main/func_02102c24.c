@@ -9,16 +9,19 @@ extern u32 func_02086658(u32 a, u32 b);
 extern void func_02102a2c(void);
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
-u32 func_02102c24(L *l, s32 i, s32 end, s32 a3, s32 a4, u32 a5, u32 a6, s32 a7)
+u32 func_02102c24(L *l, s32 i, s32 end, u8 a3, u8 a4, u8 a5, u32 a6, s32 a7)
 {
+    s32 x, y;
+    s32 k;
     T *tab = &data_02131d04[data_02131cf0.f10];
-    u32 e = (u8)end;
-    s32 k = 0;
+    u8 e;
     R *r;
-    u32 v, c;
+    u32 v, c, hh;
+    e = end;
     if (end < i) {
-        e = (u8)(l->n - 1);
+        e = l->n - 1;
     }
+    k = 0;
     goto cond;
 body:
         r = &l->p[i];
@@ -27,12 +30,15 @@ body:
         if (a7 != -1) {
             c = (u8)a7;
         }
-        tab[k].w = v | ((u8)(r->h2 + a4) | (a6 << 13)) | ((u32)((r->h0 + a3) << 23) >> 7);
-        tab[k].h4 = r->he | (a5 << 10) | (c << 12);
+        y = r->h2 + a4;
+        hh = r->he;
+        x = r->h0 + a3;
+        tab[k].w = v | ((u8)y | (a6 << 13)) | ((u32)(x << 23) >> 7);
+        tab[k].h4 = hh | (a5 << 10) | (c << 12);
         func_02102a2c();
         i++;
         k++;
 cond:
-    if (i <= (s32)e) goto body;
+    if (i <= e) goto body;
     return data_02131cf0.f10;
 }

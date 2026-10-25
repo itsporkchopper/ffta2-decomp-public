@@ -1,4 +1,5 @@
 #include "types.h"
+typedef struct { s16 x, y, z; } V3;
 typedef struct {
     u8 pad[0x10];
     s16 x, y, z;
@@ -27,7 +28,7 @@ typedef struct {
 } Ob;
 typedef struct {
     s16 c[4];
-    s16 v[12];
+    V3 v[4];
     s32 m[12];
     Ob ob;
     u8 out[0x30];
@@ -40,7 +41,8 @@ extern void func_ov000_01ffb8bc(void *a, void *b, void *c, void *d, void *e, s32
 void func_021038b8(P *p, E *e)
 {
     L l;
-    s32 z;
+    s16 z;
+    V3 *pv;
     s32 t;
     if ((e->b29 & 1) == 0 || e->b28 == 0) return;
     func_0203c3dc(l.out, (s16)(e->x + e->f22), (s16)(e->y + 8 + e->f24), (s16)(e->z + e->f26), e->f30, e->f34, e->b29, (u16)e->f2c);
@@ -76,7 +78,7 @@ void func_021038b8(P *p, E *e)
     l.ob.f28 = p->f10;
     l.ob.f14 = func_02047600(0x10);
     l.ob.f18 = func_020476b4(0x10);
-    z = (s16)(e->z + e->f26);
+    z = e->z + e->f26;
     if (e->b29 & 2) {
         l.m[0] = 0xf000;
         l.m[3] = 0xf000;
@@ -99,17 +101,18 @@ void func_021038b8(P *p, E *e)
         l.m[7] = 0x10000;
         l.m[10] = 0;
     }
-    l.v[0] = -8;
-    l.v[1] = -8;
-    l.v[2] = z;
-    l.v[3] = -8;
-    l.v[4] = 8;
-    l.v[5] = z;
-    l.v[6] = 8;
-    l.v[7] = 8;
-    l.v[8] = z;
-    l.v[9] = 8;
-    l.v[10] = -8;
-    l.v[11] = z;
+    pv = l.v;
+    l.v[0].x = -8;
+    l.v[0].y = -8;
+    l.v[0].z = z;
+    pv[1].x = -8;
+    pv[1].y = 8;
+    pv[1].z = z;
+    pv[2].x = 8;
+    pv[2].y = 8;
+    pv[2].z = z;
+    pv[3].x = 8;
+    pv[3].y = -8;
+    pv[3].z = z;
     func_ov000_01ffb8bc(&l.ob, l.out, l.v, l.c, l.m, func_ov000_01ffcf68());
 }
