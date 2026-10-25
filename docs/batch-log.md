@@ -2043,6 +2043,24 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   variants), with final source hash/score/check verification. No matches
   or retained source changes; total aligned score remains 154. Existing
   migrated repairs preserved; automatic type narrowing excluded.
+- Batch 915 (far-big, 0/1): Preserve the formatter return width: automatic
+  narrowing to u8 changed a 300-character result from 300 to 44. Batch 915
+  retained score 27 after 10,012 search variants and seven additional
+  manual variants; evidence is in
+  build/reports/round_915_946/915/evidence.json.
+- Batch 916 (far-big, 0/1): Argument diagnostics can count double ABI
+  words as separate arguments: sqrt uses r0/r1 for one double, while
+  scalbn uses r0/r1 for its double and r2 for its integer. Check the
+  actual ABI before adding parameters. New variant scores and the
+  completed search are recorded in
+  build/reports/round_915_946/916/evidence.json.
+- Batch 917 (far-big, 0/1): Splitting disjoint cleanup/active pointer
+  locals and naming the per-iteration velocity vector address reduced this
+  draft by 15 aligned units without changing behavior. Keep the outer list
+  index unsigned: automatic signed-byte changes alter indices 128–255.
+  Detailed source hashes, new-versus-prior work, candidate rejection and
+  full search evidence are in
+  build/reports/round_915_946/917/evidence.json.
 - Batch 808 (far, 0/12): All 12 drafts audited against Ghidra, original
   assembly and actual callee inputs; required searches and final source
   hash/score/check verification completed. Four retained improvements:
