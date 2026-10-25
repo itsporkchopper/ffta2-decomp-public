@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
 
 typedef struct {
     void *f0;
@@ -27,26 +28,23 @@ extern void func_02009594(void *p, s32 v, s32 n);
 extern s32 func_02070acc(void *buf, void *p);
 void func_02072ffc(u8 *pg, u16 k, s32 obj, s32 pobj2, u16 *p5, u16 *p6, u8 p7, u8 p8, s32 p9, E *buf, s32 cnt)
 {
+    u8 coords[4];
+    u8 t26;
     s32 found;
     u8 s18, s14;
     E *e;
     Q *q;
     s32 sz;
     P m;
-    volatile s32 obj2;
-    u8 t26;
-    u8 x27;
+    s32 obj2;
     P m2;
     s32 i;
-    u8 y26;
     u8 *volatile g;
     u8 t25;
-    u8 y24;
     u8 t24;
     s32 acc;
     s32 n;
     u8 t27;
-    u8 x25;
     g = pg;
     obj2 = pobj2;
     *p6 = 0;
@@ -56,25 +54,25 @@ void func_02072ffc(u8 *pg, u16 k, s32 obj, s32 pobj2, u16 *p5, u16 *p6, u8 p7, u
         *p5 = 0xff;
         return;
     }
-    func_0206e018(obj, &x27, &y26);
+    func_0206e018(obj, &coords[3], &coords[2]);
     q = func_020b4e18(obj, 1);
     if (func_0205d828(g + 0x1b8 + 0x9c00, obj2) != 0) {
-        func_0206e018(obj2, &x25, &y24);
+        func_0206e018(obj2, &coords[1], &coords[0]);
     } else {
-        x25 = p7;
-        y24 = p8;
+        coords[1] = p7;
+        coords[0] = p8;
     }
     s18 = func_020b5424(obj, 0x2e);
     s14 = func_020b5424(obj, 0x2f);
-    q->f8 = x27;
-    q->f9 = y26;
+    q->f8 = coords[3];
+    q->f9 = coords[2];
     func_020709c0(g, obj, p9, 0, 0, k);
     sz = cnt * 0x2c;
     func_02009594(buf, 0, sz);
-    t25 = x25;
-    t24 = y24;
-    t26 = y26;
-    t27 = x27;
+    t25 = coords[1];
+    t24 = coords[0];
+    t26 = coords[2];
+    t27 = coords[3];
     func_02009594(&m, 0, 0x1c);
     m.f0 = g;
     m.f4 = (void *)obj;
@@ -108,7 +106,7 @@ b2: e = (E *)((u8 *)buf + i * 0x2c);
     acc |= e->f0;
     if (e->f0 & 0xc) {
         if (*(s16 *)p6 == 0) *p6 = e->f8;
-        if (e->f28.b12) *p6 = -*(s16 *)p6;
+        if (e->f28.b12) { s16 old = *(s16 *)p6; s16 neg = -1; *p6 = old * neg; }
         goto d2;
     }
     i++;
@@ -127,10 +125,10 @@ c3: if (i < n) goto b3;
     q->f9 = s14;
     func_020709c0(g, obj, p9, 0, 0, k);
     func_02009594(buf, 0, sz);
-    t24 = y24;
-    t25 = x25;
-    t26 = y26;
-    t27 = x27;
+    t24 = coords[0];
+    t25 = coords[1];
+    t26 = coords[2];
+    t27 = coords[3];
     func_02009594(&m2, 0, 0x1c);
     m2.f0 = g;
     m2.f4 = (void *)obj;

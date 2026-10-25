@@ -4,11 +4,10 @@ typedef struct { u8 pad0[6]; u8 f6; u8 pad1[5]; u16 fc; u8 pad2[2]; u8 f10; u8 f
 typedef struct { u8 pad[0x34]; s32 f34; s32 f38; u8 f3c; u8 f3d; u8 f3e; u8 f3f; } P;
 extern s32 func_020a37dc(O *, s32);
 #pragma opt_common_subs off
-#pragma opt_lifetimes off
-#pragma opt_strength_reduction off
 void func_020a42d0(O *o, S *s, P *p, s32 flag) {
     s32 cg;
     s32 v;
+    u32 f6;
     u16 vC;
     s32 cc;
     s32 fc;
@@ -19,7 +18,6 @@ void func_020a42d0(O *o, S *s, P *p, s32 flag) {
     u16 vD;
     s32 y0;
     s32 x1;
-    u32 f6;
     u16 vE;
     s32 cr;
     s32 xc;

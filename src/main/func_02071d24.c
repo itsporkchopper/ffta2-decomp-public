@@ -13,8 +13,8 @@ extern s32 func_02045f50(Pt *, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 func_020470b4(s32);
 extern Pt *func_020427d8(s32);
 extern s32 func_0205d784(s32, s32, s32);
-extern s32 func_020fae00(s32, s32, s32);
-extern u32 *func_020fad98(void);
+extern void *func_020fae00(s32, s32, s32);
+extern u32 *func_020fad98(void *);
 extern s32 func_020b4e18(s32, s32);
 extern u32 func_020fad24(u32 *);
 extern s32 func_020475bc(s32, s32);
@@ -34,8 +34,8 @@ s32 func_02071d24(s32 a, s32 b, u16 c, u16 d, s32 e, s32 f, s32 g, s32 h, s32 i,
 {
     u32 tabB[12];
     u32 tabA[12];
-    s32 p1b8;
     s32 p328;
+    s32 p1b8;
     s32 ii;
     s32 kk;
     s32 n;
@@ -81,11 +81,14 @@ s32 func_02071d24(s32 a, s32 b, u16 c, u16 d, s32 e, s32 f, s32 g, s32 h, s32 i,
 lb:
     {
         ent = func_0205d784(p1b8 + 0x9c00, buf[idx].x, buf[idx].y);
-        if (func_020fae00(p328 + 0xc400, buf[idx].x, buf[idx].y) != 0) {
-            u32 *q = func_020fad98();
-            BOOL bb = (func_020b4e18(b, 8) & 1) != 0;
-            if (!bb) r11 |= func_020fad24(q);
-            else r11 |= ((B17 *)q)->b17;
+        {
+            void *p = func_020fae00(p328 + 0xc400, buf[idx].x, buf[idx].y);
+            if (p != 0) {
+                u32 *q = func_020fad98(p);
+                BOOL bb = (func_020b4e18(b, 8) & 1) != 0;
+                if (!bb) r11 |= func_020fad24(q);
+                else r11 |= ((B17 *)q)->b17;
+            }
         }
         if (g == buf[idx].x && h == buf[idx].y) {
             s30 = 1;
