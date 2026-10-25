@@ -1887,3 +1887,10 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   checked against original ROM and actual callees. Remaining differences
   are register allocation/scheduling and their relocation-position
   consequences.
+- Batch 609 (mid, 5/15): Verify actual callee reads beyond args hints:
+  tested f1c is a22e8 offset; tested depth is 11e04 copy count; a42d0
+  conditionally reads live fourth flag1. For b2c0, volatile row-pointer
+  and first u16 table reads together matched their ROM order; either alone
+  did not. No narrowing was needed. For e4cc, inline global-base f24
+  addressing fixed register allocation; volatile neighbouring f1c/f20/f24
+  accesses then fixed scheduling. Both were necessary.

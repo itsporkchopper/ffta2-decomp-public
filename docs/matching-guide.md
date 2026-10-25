@@ -342,6 +342,12 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Store order and duplicated stores
 
+- Never duplicate MMIO writes for a lower score. A batch 611 search
+  duplicated a `vu32` FIFO write because the old barrier recognized
+  only literal `volatile`. Search now resolves local/shared-types typedef
+  chains and fixes executable statements and initialized declarations
+  when volatile markers occur. Safe uninitialized declaration searches
+  remain; review every result, including results from older processes.
 - A dead duplicate of the store that first creates a constant's register
   (`s.f0 = 1;` / `t.h = 1;` twice, or a repeated `s.w4 = 0;`), then the
   stores reordered (batches 407, 408, 424); order alone can score worse
@@ -361,6 +367,12 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Load/store order across globals (aliasing)
 
+- Two ordering constraints can need paired volatile accesses. In
+  func_0210b2c0, a block-local row pointer loaded through `volatile A *`
+  and the first table load through `const volatile u16 *` matched
+  together; either alone did not. In func_0210e4cc, inline global-base
+  f24 addressing plus volatile f1c/f20/f24 accesses fixed allocation
+  and scheduling together (batch 609).
 - In func_0206776c, splitting `r5 = field & 255` into `r5 = field;
   r5 &= 255;` retained the ROM base-pointer reloads and store schedule
   across six repeated u8 result blocks, with the existing five
@@ -656,6 +668,10 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### SDK, MSL and GX source shapes
 
+- In func_02036454's byte blend, keep `iw` as a full u32 word and cast
+  it to s32 at every product. Preserve signed sums and right shifts;
+  a separate `u8 ab = b[3]` after the first alpha product, with
+  propagation off, matched the final scratch allocation (batch 611).
 - A transition from SMULL to UMULL can be signed64 operand lowering,
   not unsigned trig values. In func_ov000_01ffd76c, keep signed32 trig
   locals and the early32x32 rounded FX products, then introduce explicit

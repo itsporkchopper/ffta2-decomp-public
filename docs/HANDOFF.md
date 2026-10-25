@@ -159,26 +159,26 @@ The user resumed dispatch for batches 600-632 using the Ghidra pseudocode
 skill and GPT-6.1-Sol High workers. Scope: 33 batches, 318 functions;
 601-604 already have completed reports and build-verified source commits.
 Preserve those results rather than repeating their recorded attempts.
-Current workers own 609, 611 and 612. Batches 600-608 and 610 have
+Current workers own 611, 612 and 613. Batches 600-610 have
 completed reports (the earlier 601-604 results were preserved); newly
-completed reports are audited and recorded. Next: 613-624 (far), then
+completed reports are audited and recorded. Next: 614-624 (far), then
 625-632 (far-big). New searches use `--time 600 -j 2`.
 All currently unmatched functions in scope have cached Ghidra pseudocode.
 Read the skill and pseudocode before structural rewrites/from-scratch work;
 confirm actual arguments, types and offsets against the ROM and sources.
 
-Twenty-eight new source matches have been independently checked. Of these,
-27 are registered and passed shared checkpoint 4's full ROM gate; the
-newest batch 612 match is queued for the next build. Checkpoint 4 rebuilt
-7150/7626 functions (93.8%), 1,147,924/1,508,502 bytes (76.1%) with the
-original SHA-1. All 7150 registered source hashes and the config remained
-unchanged through verification. The checkpoint includes the three batch
-610 matches; its registration can now be committed.
-Batch 600 matched 4/4; 605-608 matched 2/15, 8/15, 2/15 and 3/15.
-Batch 610 completed 3/12 with aligned score 149 to 78. Batch 609 has five
-frozen source matches. Batch 611 preserves two already-registered batch
-701 fixes and investigates its remaining ten functions; keep those fixes
-credited as prior work.
+Twenty-nine new source matches have been independently checked and
+registered. Of these, 27 passed shared checkpoint 4's full ROM gate;
+func_02049dac (612) and func_02036454 (611) await checkpoint 5.
+Checkpoint 4 rebuilt 7150/7626 functions (93.8%),
+1,147,924/1,508,502 bytes (76.1%) with the original SHA-1. All registered
+source hashes and config remained unchanged through verification.
+Checkpoint 3 source/docs and the checkpoint 4 callback registration are
+pushed through 7dfcb24. Batch 600 matched 4/4; 605-609 matched 2/15,
+8/15, 2/15, 3/15 and 5/15. Batch 609's aligned total fell from 129 to 90;
+batch 610 completed 3/12 with aligned 149 to 78. Records are current.
+Batch 611 preserves two already-registered batch 701 fixes; count those
+as prior work and its new 02036454 match separately.
 Do not regenerate batch files.
 The live manifest and integration state are
 `build/reports/goal_600_632_state.json`.
@@ -223,6 +223,14 @@ saved-register swap; the lowest-scoring draft remains unregistered. See
 docs/attempts.tsv for this and the other completed attempts.
 
 Integrator notes:
+- The volatile search guard recognizes local/shared-types typedef chains,
+  including vu8/vu16/vu32, and fixes executable statements and initialized
+  declarations in volatile contexts. Safe uninitialized declarations,
+  dummy locals and extern-array spellings remain searchable. Tests first
+  reproduced FIFO-write duplication, repeated pointer reads, compound
+  splitting and initializer/VLA/mixed-line reordering. All 23 tool tests
+  pass; the batch 613 investigator reviewed the guard. Existing processes
+  retain their loaded tool version, so their results still need review.
 - `match.py args` now follows an unconditional register tail when its
   target is a known function loaded from a symbolic literal pool in the
   same block, with no intervening clobber. This exposes the verified r1
