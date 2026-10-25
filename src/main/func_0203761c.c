@@ -211,7 +211,7 @@ body:
             data_021289dc->b1f1++;
             func_02091738(func_020b58a8(x));
         } else {
-            if (data_0212876c.bit4) a->fc |= ((u32)k < 32 ? (1U << k) : 0);
+            if (data_0212876c.bit4 && (u32)k < 32) a->fc |= 1U << k;
             data_021289dc->b1f1++;
         }
         break;
@@ -240,7 +240,7 @@ body:
             data_021289dc->b1f1++;
             func_02091738(func_020b58a8(x));
         } else {
-            if (data_0212876c.bit4) a->fc |= ((u32)k < 32 ? (1U << k) : 0);
+            if (data_0212876c.bit4 && (u32)k < 32) a->fc |= 1U << k;
             data_021289dc->b1f1++;
         }
         break;
