@@ -9,7 +9,7 @@ Current session state; overwrite this file, at most 40 lines.
 - Batches 915–925 are landed and pushed; latest gate: `b14afce`.
 - Every landing passed ROM SHA-1 `7ec7646c527be6af87e3c7ab0ed454f952842001`.
 - Batches 926–927 await the next landing: 926 remains 25; 927 improved 1085 to 950 with reviewed width/frame/count repairs.
-- Current claim: 928 (`func_0207af50`); reviewed defined scaling retains score 125; full new-default 1,800-second search is running.
+- Current claim: 928 (`func_0207af50`); reviewed flag layout gives score 118 and exact size; its fresh full-budget search is running.
 - Next: finish the 928 report, mark its claim done, then claim the next far-big batch; no unclaimed work.
 - Never start an unclaimed batch or edit `docs/HANDOFF.md`.
 - Read `python3 tools/msg.py read --as codex-b` before each batch and before idle.
