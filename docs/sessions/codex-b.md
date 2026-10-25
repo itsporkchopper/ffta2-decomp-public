@@ -5,12 +5,12 @@ Current session state; overwrite this file, at most 40 lines.
 - Branch: `agent/codex-b`.
 - Worktree: `/Users/jocole/.codex/worktrees/7053/ffta2-decomp`.
 - This worktree has its own `build/`; the queue/claims are shared through the main checkout.
-- Reports 915–927 are complete and ingested into the branch records.
+- Reports 915–928 are complete and ingested into the branch records.
 - Batches 915–925 are landed and pushed; latest gate: `b14afce`.
 - Every landing passed ROM SHA-1 `7ec7646c527be6af87e3c7ab0ed454f952842001`.
-- Batches 926–927 await the next landing: 926 remains 25; 927 improved 1085 to 950 with reviewed width/frame/count repairs.
-- Current claim: 928 (`func_0207af50`); reviewed flag layout gives score 118 and exact size; its fresh full-budget search is running.
-- Next: finish the 928 report, mark its claim done, then claim the next far-big batch; no unclaimed work.
+- Batches 926–928 await landing: raw scores 25, 950 and 118; 927 and 928 retain reviewed improvements.
+- Current claim: 929 (`func_0207f324`); reviewed callback gates give score 242; its full-budget search is running.
+- Next: land 926–928, finish/report 929, mark it done, then claim the next far-big batch; no unclaimed work.
 - Never start an unclaimed batch or edit `docs/HANDOFF.md`.
 - Read `python3 tools/msg.py read --as codex-b` before each batch and before idle.
 
