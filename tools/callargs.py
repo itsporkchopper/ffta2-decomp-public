@@ -85,25 +85,62 @@ def parse(lines: list[str]):
             regs = _regs(ops)
             n = 2 if base in TWO_DST else 1
             writes, reads = regs[:n], regs[n:]
-            if base in ("smlal", "umlal", "mla"):
+            # Long accumulates read their destination pair. MLA only reads
+            # its explicit operands; keep a conditional skip conservative.
+            if base in ("smlal", "umlal") or (base == "mla" and cond):
                 reads = regs
         out.append(("insn", base, cond, writes, reads, s))
     return out
 
 
-_READS_CACHE: dict[str, tuple[list[str], list[int]] | None] = {}
+_READS_CACHE: dict[tuple[str, int], tuple[list[str], list[int]] | None] = {}
+
+
+def _literal_tail_target(ins, index: int, pools: dict[str, str]) -> str | None:
+    """Resolve only an unchanged literal-loaded jump register in this block."""
+    regs = _regs(ins[index][5])
+    if len(regs) != 1 or regs[0] == "lr":
+        return None
+    reg = regs[0]
+    for e in reversed(ins[:index]):
+        if e[0] == "label":
+            break
+        _, base, cond, writes, _, text = e
+        if base in ("b", "bx", "bl", "blx") or "pc" in writes:
+            break
+        # Register-list ranges are not expanded by parse(); stay conservative.
+        if (base.startswith("ldm") or base == "pop") and re.search(r"\{[^}]*-", text):
+            break
+        # The second destination of ldrd is also absent from parse() writes.
+        if re.fullmatch(r"ldr(?:[a-z]{2})?d(?:[a-z]{2})?", base):
+            break
+        # parse() does not include address writeback among register writes.
+        wb = re.search(r"\[([^\]]+)\]\s*(?:!|,)", text)
+        block_wb = re.match(r"\S+\s+(\w+)!", text)
+        if (wb and _regs(wb.group(1))[:1] == [reg]) or \
+                (block_wb and _regs(block_wb.group(1)) == [reg]):
+            break
+        if reg in writes:
+            if base == "ldr" and not cond:
+                m = re.fullmatch(r"ldr\s+\w+,\s*(\.[\w.]+)", text)
+                if m:
+                    return pools.get(m.group(1))
+            break
+    return None
 
 
 def callee_reads(name: str, depth: int = 0) -> tuple[list[str], list[int]] | None:
     """r0-r3 read before written on some path, and stack-param offsets.
 
     A call made before r0-r3 are written passes them on: the inner callee's
-    reads count too (wrappers like `f(x) { g(x); h(); }`)."""
-    if name in _READS_CACHE:
-        return _READS_CACHE[name]
-    _READS_CACHE[name] = None  # recursion guard
+    reads count too (wrappers like `f(x) { g(x); h(); }`). Unconditional
+    literal-loaded register tails are followed within the same depth bound."""
+    key = (name, depth)
+    if key in _READS_CACHE:
+        return _READS_CACHE[key]
+    _READS_CACHE[key] = None  # recursion guard; depth also bounds tail cycles
     res = _callee_reads(name, depth)
-    _READS_CACHE[name] = res
+    _READS_CACHE[key] = res
     return res
 
 
@@ -112,6 +149,9 @@ def _callee_reads(name: str, depth: int) -> tuple[list[str], list[int]] | None:
     if lines is None:
         return None
     ins = parse(lines)
+    pools = dict(re.findall(
+        r"(?m)^\s*(\.[\w.]+):\s*\.word\s+([A-Za-z_]\w*)\s*(?:;[^\n]*)?$",
+        "\n".join(lines)))
     labels = {e[1]: i for i, e in enumerate(ins) if e[0] == "label"}
     found: set[str] = set()
     seen: set[tuple[int, frozenset]] = set()
@@ -134,6 +174,13 @@ def _callee_reads(name: str, depth: int) -> tuple[list[str], list[int]] | None:
                 inner = callee_reads(text.split()[-1], depth + 1)
                 if inner:
                     found |= {r for r in inner[0] if r not in written}
+            if base == "bx" and not cond and depth < 3:
+                target = _literal_tail_target(ins, i, pools)
+                sym = load_symbols().get(target) if target else None
+                if sym is not None and sym.kind == "function":
+                    inner = callee_reads(target, depth + 1)
+                    if inner:
+                        found |= {r for r in inner[0] if r not in written}
             # Conditional writes count: mwcc pairs them (moveq/movne) before a use.
             written = written | set(ARGREGS if base == "bl" else writes)
             if base == "b":
