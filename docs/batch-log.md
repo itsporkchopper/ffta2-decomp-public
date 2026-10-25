@@ -2163,3 +2163,9 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
 - Batch 924 (far-big, 0/1): Initial/intermediate/final hashes and scores,
   distinct new-versus-prior variants, full search log and independent
   semantic review are in build/reports/round_915_946/924/evidence.json.
+- Batch 925 (far-big, 0/1): Detailed original/corrected/final hashes,
+  invalid-baseline reasoning, full ASM/ABI audit, search rejections and
+  independent exact-hash gate review are in
+  build/reports/round_915_946/925/evidence.json. When CMPNE follows LSRS,
+  track the incoming Z flag: BEQ can skip both the flag-clear path and the
+  equal-type path.
