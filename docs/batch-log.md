@@ -2038,3 +2038,8 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   verification completed. Reversing both unsigned address-addition
   operands matched func_020ea1f8 (8 to 0; 796 bytes), already landed on
   main7557bed; other 14 drafts retained unchanged.
+- Batch 807 (mid, 0/15): All 15 drafts and actual callee contracts
+  reviewed; required 600-second-budget searches completed (63,755
+  variants), with final source hash/score/check verification. No matches
+  or retained source changes; total aligned score remains 154. Existing
+  migrated repairs preserved; automatic type narrowing excluded.

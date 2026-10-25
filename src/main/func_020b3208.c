@@ -1,5 +1,4 @@
 #include "types.h"
-#pragma opt_lifetimes off
 #pragma opt_propagation off
 
 
@@ -64,25 +63,26 @@ extern void func_020b13b4(void *a, void *b, s32 x, s32 y, s32 z);
 void func_020b3208(S *self, T *o, C *p)
 {
     C c;
-    R b;
     s32 row;
     s32 col;
     s32 px;
     s32 t14;
     u8 *cnt;
     s32 maxB;
-    Cb cb;
     s32 maxA;
+    Cb cb;
     R a;
     s32 idx;
+    R b;
     cb = o->fc8;
     if (cb == 0 || o->fa0 == 0) {
         return;
     }
-    a.x = o->f1c;
-    a.y = o->f1e;
-    a.w = o->f20;
-    a.h = o->f22;
+    { u16 x = o->f1c; u16 y = o->f1e;
+      a.x = x; a.y = y;
+      { u16 w = o->f20; u16 h = o->f22;
+        a.w = w; a.h = h; }
+    }
     b.x = self->f1c + a.x;
     b.y = self->f1e + a.y;
     b.w = o->f94;
