@@ -1,5 +1,6 @@
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+#pragma opt_propagation off
 #include "types.h"
 
 typedef struct {
@@ -13,8 +14,7 @@ typedef struct {
 typedef struct {
     u8 pad0[4];
     P *p4;
-    P *arr[1];
-    u8 pad0c[0x6c - 0xc];
+    P *arr[25];
     P *p6c;
     u8 pad70[0x607 - 0x70];
     s8 cnt;
@@ -29,13 +29,13 @@ extern void func_020a06e4(s32, s32);
 
 void func_ov011_02140904(Self *self) {
     u32 buf[24];
-        s32 r4;
+    P *p;
+    s32 j;
+    s32 r4;
     s32 r5;
-    u8 col;
     s32 r6;
     u8 row;
-    s32 j;
-    P *p;
+    u8 col;
     u32 w;
     r6 = 0;
     func_02009594(buf, 0, 0x60);
