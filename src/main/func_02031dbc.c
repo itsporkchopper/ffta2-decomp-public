@@ -1,6 +1,7 @@
 #include "types.h"
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 
 typedef struct { s32 x, y, z; } V3;
 typedef struct { s32 x, y, z, w; } V16;
@@ -18,7 +19,7 @@ typedef struct {
     u8 b[4];
 } T1ac;
 typedef struct {
-    s32 off;
+    volatile s32 off;
     s32 flag;
     u32 b20;
     u32 col24;
@@ -82,22 +83,26 @@ void func_02031dbc(u8 *self0)
     L l;
     u8 *self = self0;
     P4 *p;
-    P4 *q;
     u8 *c;
     s32 j;
+    P4 *q;
     s32 o34;
     s32 i;
     u8 *r;
     s32 ang;
     s32 idx;
+    s32 time;
+    W4 *color;
 
     if (self[0] == 0) return;
     c = *(u8 **)(self + 0x10);
+    time = *(s32 *)(self + 0x28);
     l.b20 = c[0x3ac];
-    l.w38.w = func_ov000_01fff668(c + 0x50, *(s32 *)(self + 0x28));
+    l.w38.w = func_ov000_01fff668(c + 0x50, time);
     l.w30 = l.w38.w;
+    color = &l.w38;
     if (*(u32 *)(self + 0x1d0) != 0x10101010) {
-        func_ov000_01ffeb28(&l.w38, &l.w38, self + 0x1d0);
+        func_ov000_01ffeb28(color, color, self + 0x1d0);
     }
     if (l.w38.b[3] == 0) return;
     func_02031bf8(self, self + 0x50, &l.w34);
@@ -278,13 +283,14 @@ flagset:
     j = 0;
     goto c3;
 b3:
+    p = &q[j];
     if (l.v1b8.x != 0) {
-        q[j].a = func_02002b60(q[j].a << 12, l.v1b8.x) >> 12;
-        q[j].c = func_02002b60(q[j].c << 12, l.v1b8.x) >> 12;
+        p->a = func_02002b60(p->a << 12, l.v1b8.x) >> 12;
+        p->c = func_02002b60(p->c << 12, l.v1b8.x) >> 12;
     }
     if (l.v1b8.y != 0) {
-        q[j].b = func_02002b60(q[j].b << 12, l.v1b8.y) >> 12;
-        q[j].d = func_02002b60(q[j].d << 12, l.v1b8.y) >> 12;
+        p->b = func_02002b60(p->b << 12, l.v1b8.y) >> 12;
+        p->d = func_02002b60(p->d << 12, l.v1b8.y) >> 12;
     }
     j++;
 c3:
@@ -292,16 +298,18 @@ c3:
 after:
     l.w2c = func_ov000_01fff668(c + 0x220 + l.off, *(s32 *)(self + 0x28));
     l.w34.w = l.w2c;
+    color = &l.w34;
     if (l.w38.w != 0x10101010) {
-        func_ov000_01ffeb28(&l.w34, &l.w34, &l.w38);
+        func_ov000_01ffeb28(color, color, &l.w38);
     }
     l.col24 = (u16)(l.w34.b[0] | (l.w34.b[1] << 5) | (l.w34.b[2] << 10));
     if (l.w34.b[3] == 0) return;
     l.t168.b4[0] = l.w34.b[3];
     if (l.flag != 0) {
-        s32 m = -1;
+        u32 m = -1;
         ang = func_ov000_01ffeff4(c + 0xfc + i * 16, *(s32 *)(self + 0x28));
-        idx = (u16)((u16)ang * m) >> 4;
+        idx = (u16)((u16)ang * m);
+        idx = (u16)idx >> 4;
         func_02000e80(&l.me4, data_02114774[idx * 2], data_02114774[idx * 2 + 1]);
         func_02000ff0(&l.me4, &l.mc0);
         func_ov000_01fff130(&l.v1b8, c + 0x184 + o34, *(s32 *)(self + 0x28));
@@ -359,13 +367,13 @@ after:
         if (fb > 0.0f) v = 0.5f + 4096.0f * fb;
         else v = 4096.0f * fb - 0.5f;
         l.v1b8.y = fxm(xs, (s32)v);
-        l.v1b8.x = l.v1b8.x + *(s32 *)(self + 0x24c + i * 8);
-        l.v1b8.y = l.v1b8.y + *(s32 *)(self + 0x250 + i * 8);
+        xs = l.v1b8.x = l.v1b8.x + *(s32 *)(self + 0x24c + i * 8);
+        ang = l.v1b8.y = l.v1b8.y + *(s32 *)(self + 0x250 + i * 8);
         j = 0;
         goto c5;
     b5:
-        l.t108[j].x = l.t108[j].x - l.v1b8.x;
-        l.t108[j].y = l.t108[j].y + l.v1b8.y;
+        l.t108[j].x = l.t108[j].x - xs;
+        l.t108[j].y = l.t108[j].y + ang;
         j++;
     c5:
         if (j < 4) goto b5;
