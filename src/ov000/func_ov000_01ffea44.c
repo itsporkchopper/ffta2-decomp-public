@@ -10,6 +10,7 @@ static inline s32 fxm(s32 a, s32 b)
 #pragma opt_loop_invariants off
 void func_ov000_01ffea44(V4 *o, V4 *a, V4 *b, s32 s, s32 t, s32 n)
 {
+    unsigned long z;
     s32 i;
     u32 u;
     s32 v;
@@ -23,7 +24,8 @@ body:
     v = fxm(a[i].y, s);
     o[i].y = v + u;
     u = fxm(b[i].z, t);
-    u = fxm(a[i].z, s) + u;
+    z = fxm(a[i].z, s);
+    u = z + u;
     o[i].z = u;
     i++;
 cond:
