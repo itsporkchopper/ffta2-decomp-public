@@ -51,7 +51,7 @@ Checked on a three-call test (`f(a,b){x=g(a); y=g(b); return x+y+a;}`):
 a = v16, b = v17, x's temp = v22; color order 22, 17, 16 gave r4, r5, r6,
 exactly what the compiler emitted (`mov r5,r1; mov r6,r0; ... mov r4,r0`).
 
-## Numbering (test series, build/research/vregs/t1-t9.c)
+## Numbering (test series, build/research/vregs/t1-t10.c)
 
 1. Parameters, in order (v16, v17, ...).
 2. The locals list, which the front end builds by prepending, so it runs
@@ -64,6 +64,19 @@ exactly what the compiler emitted (`mov r5,r1; mov r6,r0; ... mov r4,r0`).
    it is numbered where its value is computed. A local live across a block
    boundary (a branch or loop between definition and use: t6, t7, t9)
    keeps its own vreg from step 2.
+
+4. Webs: a variable reused for disjoint live ranges (two loops sharing
+   `i`) keeps its own vreg for its first web only; later webs become `@N`
+   temps (t3: the second loop's `i` is `@24`, below every declared local).
+   A fresh variable for the later loop is a declared local again, placed
+   by declaration order (t10: `int i2, s, i; int *gp;` gives gp v19, i v20,
+   s v21, i2 v22). Asked by tooie for func_020f0518, whose counters were
+   `@N` webs below a long-lived pointer.
+
+From tooie (func_020f0518): a `signed long` local takes its spill slot in
+declaration order with the other spilled locals where a plain `s32` always
+got the lowest slot; `i + 1U` stops mwcc CSE-ing a loop-index increment
+across blocks.
 
 So, for values in the same simplify sweep: block-local values and
 compiler temps are colored before cross-block locals (they have higher
@@ -142,5 +155,5 @@ works. The hook therefore buffers the whole dump (8 MB) and writes only in
 
 ## Open
 
-- Which front-end transformations create `@N` temps, and their order.
+- Which other front-end transformations create `@N` temps.
 - Spill rounds: each pass renumbers; only the last (R 1) pass counts.
