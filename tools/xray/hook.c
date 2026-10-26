@@ -152,6 +152,8 @@ typedef char *(*getenv_t)(const char *);
 
 /* Only reads the environment (guest code). The file is opened by the
  * first flush, in xray_final: every host call happens there. */
+static int keep_spilled;
+
 static int enabled(void) {
 	char *p;
 	if (state == 0) {
@@ -161,6 +163,9 @@ static int enabled(void) {
 			out_path = p;
 			state = 1;
 		}
+		/* MWCC_XRAY_ALL=1: keep the passes that spilled too */
+		p = mw_getenv("MWCC_XRAY_ALL");
+		keep_spilled = p && *p == '1';
 	}
 	return state == 1;
 }
@@ -301,7 +306,8 @@ s32 xray_color(u8 *pushed) {
 	if (!r) {
 		/* Spilled: this pass is redone after insertspillcode, and only
 		 * the last one is used. Keep a marker only. */
-		len = mark;
+		if (!keep_spilled)
+			len = mark;
 		puts_("X ");
 		putname((const u8 *)cur_proc);
 		/* the spilled vregs: number, variable, degree */

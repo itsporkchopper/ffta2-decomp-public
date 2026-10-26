@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Per-function matching helper.
 
-    match.py brief FUNC           one screen: score, diff kind and its guide sections,
+    match.py brief FUNC [SRC]     one screen: score, diff kind and its guide sections,
                                   attempts row, board posts, flagged calls, siblings
     match.py info FUNC            module, address, size, mode, source path
     match.py asm FUNC             original disassembly with symbol names
@@ -532,7 +532,7 @@ def main(argv):
         return srclines.report(argv[1], Path(argv[2]) if len(argv) > 2 else None, mwcc)
     elif op == "brief":
         import brief
-        brief.report(argv[1])
+        brief.report(argv[1], Path(argv[2]) if len(argv) > 2 else None)
     elif op == "asm":
         show_asm(argv[1])
     elif op == "check":

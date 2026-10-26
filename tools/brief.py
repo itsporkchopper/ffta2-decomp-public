@@ -28,7 +28,7 @@ SECTIONS = {
     "registers": ["Register swap between locals or params", "Register swap under opt_lifetimes off",
                   "Hoisted base or offset"],
     "slots": ["Stack layout and spills", "Register swap under opt_lifetimes off"],
-    "schedule": ["Store order and duplicated stores", "Load/store order across globals",
+    "schedule": ["Instruction order (scheduling)", "Store order and duplicated stores", "Load/store order across globals",
                  "Loop-init and preheader order"],
     "mixed": ["Any near miss: first steps"],
 }
@@ -48,7 +48,9 @@ def _quiet(fn, *a):
     return r, buf.getvalue()
 
 
-def report(func: str):
+def report(func: str, draft: Path | None = None):
+    """`draft`: score and analyse this source instead of the function's
+    file in src/ (records, board and siblings are still the function's)."""
     import board
     import callargs
     import diffkind
@@ -58,11 +60,16 @@ def report(func: str):
         raise SystemExit(f"unknown symbol {func}")
     s = syms[func]
     mwcc = compiler_for(func)
-    src = source_path(s)
-    rel = src.relative_to(ROOT)
+    src = draft or source_path(s)
+    try:
+        rel = src.resolve().relative_to(ROOT)
+    except ValueError:
+        rel = src
     print(f"{func}  {s.module} {s.addr:#010x} size={s.size:#x} {s.mode}"
           f"{'' if mwcc == MWCC_DEFAULT else '  compiler ' + mwcc}"
           f"{'  REGISTERED (matched)' if func in matched_functions() else ''}")
+    if draft is not None:
+        print(f"  (scoring {draft}, not the file in src/)")
     asm_listed = any(l.split() and l.split()[0] == func
                      for l in (ROOT / "tools/asm_functions.txt").read_text().splitlines())
     if asm_listed:
@@ -71,8 +78,8 @@ def report(func: str):
     if not src.exists():
         print(f"  draft: none ({rel})")
     else:
-        sc, delta = score_detail(func, None, mwcc)
-        r = diffkind.classify(func, None, mwcc)
+        sc, delta = score_detail(func, draft, mwcc)
+        r = diffkind.classify(func, draft, mwcc)
         v = r["verdict"]
         print(f"  draft: {rel}  score {sc}" + (f"  size {delta:+#x}" if delta else ""))
         line = f"  diff: {v}"
@@ -90,7 +97,7 @@ def report(func: str):
         if v != "match":
             import srclines
             try:
-                _, by_line, pool, _ = srclines.attribute(func, None, mwcc)
+                _, by_line, pool, _ = srclines.attribute(func, draft, mwcc)
                 lns = sorted(by_line)
                 shown = ", ".join(map(str, lns[:12])) + (", ..." if len(lns) > 12 else "")
                 n = sum(len(v) for v in by_line.values())
@@ -101,13 +108,13 @@ def report(func: str):
         if v in ("size", "schedule", "mixed"):
             import align
             try:
-                print(f"  align: {align.summary(func, None, mwcc)} (match.py align {func})")
+                print(f"  align: {align.summary(func, draft, mwcc)} (match.py align {func})")
             except SystemExit:
                 pass
         if v in ("registers", "slots", "schedule", "mixed"):
             import regvars
             try:
-                line = regvars.summary(func, mwcc)
+                line = regvars.summary(func, mwcc, draft)
                 if line:
                     print(f"  regs: {line} (match.py regs {func})")
             except SystemExit:
@@ -115,7 +122,7 @@ def report(func: str):
         if v in ("registers", "mixed") and shutil.which("clang"):
             import xray
             try:
-                line = xray.summary(func)
+                line = xray.summary(func, draft)
                 if line:
                     print(f"  xray: {line} (xray.py {func}: why, and what-if fixes)")
             except SystemExit:
@@ -123,7 +130,7 @@ def report(func: str):
         if v in ("schedule", "mixed") and shutil.which("clang"):
             import xray
             try:
-                line = xray.sched_summary(func)
+                line = xray.sched_summary(func, draft)
                 if line:
                     print(f"  sched: {line} (xray.py sched {func})")
             except SystemExit:
@@ -150,7 +157,7 @@ def report(func: str):
             print(f"  board ({ts}, {by}): {text}")
 
     if src.exists():
-        _, out = _quiet(callargs.report, func, None)
+        _, out = _quiet(callargs.report, func, draft)
         calls = [l for l in out.splitlines() if l.startswith("  ")]
         flagged = [l for l in calls if l.endswith("<<")]
         print(f"  args: {len(calls)} call(s), {len(flagged)} flagged as a likely hidden argument")
