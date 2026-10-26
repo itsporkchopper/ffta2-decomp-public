@@ -19,7 +19,7 @@ extern s32 func_02046e6c(u32);
 extern s32 func_02045728(u32);
 extern s32 func_02045d94(void *, void *, u32, s32);
 
-s32 func_020c9ae8(E *out, s32 max, void *x, void *t, T *tab, s32 cnt, u16 *flags, s32 d, s32 h)
+s32 func_020c9ae8(E *out, s32 max, void *x, u16 t, T *tab, s32 cnt, u16 *flags, s32 d, s32 h)
 {
     s32 n;
     s32 v;

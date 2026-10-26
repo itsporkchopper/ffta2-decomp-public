@@ -10,7 +10,7 @@ extern s32 func_020a6420(u32 v);
 extern void func_020a64fc(Out *o);
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
-void func_020a67a4(Grp *g, s32 x, s32 y, s32 fl)
+void func_020a67a4(Grp *g, s16 x, s16 y, u8 fl)
 {
     u32 v4;
     u32 off;
