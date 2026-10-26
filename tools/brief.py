@@ -15,6 +15,7 @@ from __future__ import annotations
 import contextlib
 import io
 import re
+import shutil
 from pathlib import Path
 
 from match import MWCC_DEFAULT, ROOT, compiler_for, load_symbols, matched_functions, score_detail, source_path
@@ -109,6 +110,14 @@ def report(func: str):
                 line = regvars.summary(func, mwcc)
                 if line:
                     print(f"  regs: {line} (match.py regs {func})")
+            except SystemExit:
+                pass
+        if v in ("registers", "mixed") and shutil.which("clang"):
+            import xray
+            try:
+                line = xray.summary(func)
+                if line:
+                    print(f"  xray: {line} (xray.py {func}: why, and what-if fixes)")
             except SystemExit:
                 pass
         if v == "size":

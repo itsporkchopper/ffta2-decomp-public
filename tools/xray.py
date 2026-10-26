@@ -567,6 +567,28 @@ def report(func: str, src: Path | None, show_all: bool = False) -> int:
     return 0
 
 
+def summary(func: str) -> str:
+    """One line for match.py brief: the mismatched vregs, or ''."""
+    if compiler_for_func(func) != "2.0/sp1p5":
+        return ""
+    path, sym, ps, final, _ = run(func, None)
+    p = ps[-1]
+    votes = rom_votes(func, None, p, final)[0]
+    want = {v: c.most_common(1)[0][0] for v, c in votes.items()}
+    actual = {v: c for v, (c, f) in p.color.items()}
+    bad = mismatches(actual, want)
+    if not bad:
+        return "every traced vreg has the ROM's register"
+    return ", ".join(f"v{v} {p.nodes[v]['name'] or 'temp'} {rname(actual[v])}->{rname(want[v])}"
+                     for v in sorted(bad, key=p.push.index)[:6])
+
+
+def compiler_for_func(func: str) -> str:
+    sys.path.insert(0, str(TOOLS))
+    from match import compiler_for
+    return compiler_for(func)
+
+
 def main() -> int:
     a = sys.argv[1:]
     if not a or a[0] in ("-h", "--help"):
