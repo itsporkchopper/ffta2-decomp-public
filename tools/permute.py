@@ -134,7 +134,7 @@ def sweep(seconds: int, jobs: int, funcs: list[str]) -> int:
         with contextlib.redirect_stdout(io.StringIO()):
             draft = score(func, None, mwcc)
         log = d / "permuter.log"
-        t0 = time.time()
+        t0 = time.monotonic()
         with open(log, "w") as lf:
             proc = subprocess.Popen([str(py), str(PERMUTER / "permuter.py"), str(d), f"-j{jobs}", "--stop-on-zero"],
                                     stdout=lf, stderr=subprocess.STDOUT, start_new_session=True)
@@ -149,7 +149,7 @@ def sweep(seconds: int, jobs: int, funcs: list[str]) -> int:
                 except subprocess.TimeoutExpired:
                     os.killpg(proc.pid, signal.SIGKILL)
                     proc.wait()
-        elapsed = int(time.time() - t0)
+        elapsed = int(time.monotonic() - t0)
         best = best_output(d)
         got = "-"
         if best and (best[1] / "source.c").exists():

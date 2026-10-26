@@ -46,7 +46,7 @@ class EvaluatorDeadlineTests(unittest.TestCase):
         clock = Clock()
         ev = evaluator(clock, deadline=0.5, seconds_per_variant=0.2)
         texts = [str(i) for i in range(1, 17)]
-        with patch.object(search.time, "time", clock.now):
+        with patch.object(search.time, "monotonic", clock.now):
             costs = ev.many(texts)
 
         # In-flight work may finish, but the remaining search must stay pending.
@@ -58,7 +58,7 @@ class EvaluatorDeadlineTests(unittest.TestCase):
     def test_preserves_input_order_deduplication_and_cached_expired_results(self):
         clock = Clock()
         ev = evaluator(clock, deadline=1.0)
-        with patch.object(search.time, "time", clock.now):
+        with patch.object(search.time, "monotonic", clock.now):
             self.assertEqual(ev.many(["3", "1", "2", "3"]), [3, 1, 4, 3])
             self.assertEqual(ev.count, 3)
             clock.value = 2.0
@@ -75,7 +75,7 @@ class BestRawTests(unittest.TestCase):
         clock = Clock()
         ev = evaluator(clock, deadline=10.0)
         ev.best_raw = (10 ** 9, 0, None)
-        with patch.object(search.time, "time", clock.now):
+        with patch.object(search.time, "monotonic", clock.now):
             costs = ev.many(["3", "2"])
         # "2" has size difference 4 (cost 2 + 2), "3" has none (cost 3).
         self.assertEqual(costs, [3, 4])

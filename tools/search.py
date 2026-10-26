@@ -591,7 +591,7 @@ class Evaluator:
         self.count = 0
 
     def time_left(self) -> float:
-        return self.deadline - time.time()
+        return self.deadline - time.monotonic()
 
     @staticmethod
     def cost(s: int, d: int) -> int:
@@ -1315,13 +1315,18 @@ class Search:
             if len(uses) < 2:
                 continue  # one use: search's inline-temp mutation covers it
             l2 = lines[:]
+            lv = re.fullmatch(r"&\s*([A-Za-z_][\w.]*(?:\[[^\[\]]*\])*(?:(?:\.|->)\w+(?:\[[^\[\]]*\])*)*)", expr)
+            plain = re.fullmatch(r"[A-Za-z_]\w*|-?(?:0[xX][0-9a-fA-F]+|\d+)", expr)
             for j in uses:
-                l2[j] = re.sub(rf"\b{var}\b", f"({expr})", lines[j])
-            l2[i] = ""
-            decl = [d for d in range(lo, i) if re.fullmatch(rf"\s*[A-Za-z_][\w\s*]*\b{var}\s*;\s*", body[d])]
-            for d in decl:
-                l2[d] = ""
-            out.append(("\n".join(x for x in l2 if x != "" or True), f"inline {var} = {expr[:40]} into {len(uses)} uses"))
+                t = lines[j]
+                if lv:  # (&x)->f is x.f
+                    t = re.sub(rf"\b{var}\s*->", lv.group(1) + ".", t)
+                t = re.sub(rf"\b{var}\b", expr if plain else f"({expr})", t)
+                l2[j] = t
+            drop = {i} | {d for d in range(lo, i)
+                          if re.fullmatch(rf"\s*[A-Za-z_][\w\s*]*\b{var}\s*;\s*", body[d])}
+            l2 = [l for k, l in enumerate(l2) if k not in drop]
+            out.append(("\n".join(l2), f"inline {var} = {expr[:40]} into {len(uses)} uses"))
         return out
 
     def _commutes(self, lines: list[str], src) -> list[tuple[str, str]]:
@@ -1607,12 +1612,12 @@ def main(argv):
         print(f"this exact draft was searched before: {searchhist.describe(r)}", flush=True)
     seed = a.seed if a.seed is not None else 1 + len(prev)
     random.seed(seed)
-    started = time.time()
+    started = time.monotonic()
     outdir = Path(a.out) if a.out else ROOT / "build/search" / a.func
     outdir.mkdir(parents=True, exist_ok=True)
     mwcc = compiler_for(a.func)
     modes = a.modes.split(",")
-    ev = Evaluator(a.func, outdir, mwcc, a.jobs, time.time() + a.time, not a.no_history)
+    ev = Evaluator(a.func, outdir, mwcc, a.jobs, time.monotonic() + a.time, not a.no_history)
     ev.per_compile = max(1, a.per_compile)
     log = lambda s: print(s, flush=True)
     try:
@@ -1623,15 +1628,15 @@ def main(argv):
         last = [0.0]
 
         def checkpoint(state: str = "running", force: bool = False):
-            if not force and time.time() - last[0] < a.progress_interval:
+            if not force and time.monotonic() - last[0] < a.progress_interval:
                 return
-            last[0] = time.time()
+            last[0] = time.monotonic()
             sc, d = s.raw(s.best_text)
             ssc, sd = s.raw(text)
             info = {"func": a.func, "state": state, "src": str(src_path), "draft": draft,
                     "best_hash": searchhist.text_hash(s.best_text), "score": sc, "size_diff": d,
                     "cost": s.best_cost, "start_score": ssc, "start_size_diff": sd,
-                    "start_cost": s.start_cost, "elapsed": int(time.time() - started),
+                    "start_cost": s.start_cost, "elapsed": int(time.monotonic() - started),
                     "evaluated": ev.count, "reused": len(ev.reused), "mode": s.mode,
                     "modes": ",".join(modes), "seed": seed, "toolchain": ev.key, "gains": s.gains,
                     "runtime": searchhist.runtime_ids(mwcc)}
@@ -1669,10 +1674,10 @@ def main(argv):
             starts = [(ev.one(base), None, base)]
         final = ev.deadline
         for n, (c, prag, t) in enumerate(starts):
-            if time.time() >= final or s.best_cost == 0:
+            if time.monotonic() >= final or s.best_cost == 0:
                 break
             # Share the remaining time between the remaining pragma sets.
-            ev.deadline = time.time() + (final - time.time()) / (len(starts) - n)
+            ev.deadline = time.monotonic() + (final - time.monotonic()) / (len(starts) - n)
             log(f"under pragmas {prag if prag is not None else '(as given)'}: {c}")
             if "type" in modes:
                 s.mode = "type"
@@ -1707,7 +1712,7 @@ def main(argv):
         f.unlink()
     print(f"evaluated {ev.count} variants ({len(ev.reused)} more reused from earlier runs)")
     if not a.no_history:
-        searchhist.add_run(a.func, draft=draft, modes=",".join(modes), seconds=int(time.time() - started),
+        searchhist.add_run(a.func, draft=draft, modes=",".join(modes), seconds=int(time.monotonic() - started),
                            seed=seed, start=s.start_cost, best=s.best_cost, new=ev.count,
                            cached=len(ev.reused), best_hash=searchhist.text_hash(s.best_text), key=ev.key,
                            best_score=s.raw(s.best_text)[0],

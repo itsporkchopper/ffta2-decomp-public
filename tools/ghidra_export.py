@@ -86,10 +86,10 @@ def main(argv: list[str]) -> int:
         listfile = WORK / f"{mod}.list"
         listfile.write_text("\n".join(names) + "\n")
         log = WORK / f"{mod}.log"
-        t = time.time()
+        t = time.monotonic()
         rc = headless(elf, listfile, log, reanalyze)
         tail = [l for l in log.read_text().splitlines() if "decompiled" in l]
-        print(f"{mod}: {len(names)} functions, rc {rc}, {time.time() - t:.0f}s; {tail[-1].strip() if tail else 'see ' + str(log)}")
+        print(f"{mod}: {len(names)} functions, rc {rc}, {time.monotonic() - t:.0f}s; {tail[-1].strip() if tail else 'see ' + str(log)}")
         if rc == 0:
             marker = WORK / "imported.txt"
             prev = marker.read_text().split() if marker.exists() else []

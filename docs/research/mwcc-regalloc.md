@@ -160,8 +160,14 @@ One mutation applied to every unmatched draft, best variant kept:
 | fold `A = E;` into the next use | 140 | 3 | func_ov008_02137bdc |
 | struct-wrap a local array (banjo's) | 61 | 0 | - |
 | `const T *` on read-only pointer params | 47 | 0 (1 worse) | - |
+| inline a once-assigned local (address or local arithmetic) into all uses | ~60 | 6 (func_ov004_0213b74c 27 -> 2) | - |
+| split `x[j++]` into `x[j]; j++;` | few | 0 | - |
+| commute `a OP b` (+ * & \| ^ == !=) | 213 (3003 variants) | running; func_020437f0 38 -> 26 so far | - |
 
-The first three are in search.py's mutate mode and in trial.py.
+const, size, fold and inline are in search.py's mutate mode; all are in
+trial.py (`trial.py --list`). An earlier inline version also moved memory
+reads (`saved = global`) past later code, a behaviour change; it is now
+limited to addresses and arithmetic on locals, params and constants.
 
 ## Parameter widths (negative result)
 
