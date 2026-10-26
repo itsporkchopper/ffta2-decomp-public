@@ -15,11 +15,11 @@ void func_02085c0c(u8 *dst, u8 *src, s32 a, s32 b, u8 w, u8 h, u32 pal)
     u8 r6;
     u8 v;
     s32 cy;
-    u8 *s20;
+    u8 th;
     s32 r11;
     u8 s1c;
     u8 *d24;
-    u8 th;
+    u8 *s20;
     u8 r5;
     u8 *r8;
     u8 *r7;

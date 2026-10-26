@@ -62,7 +62,7 @@ static inline BOOL nz(s32 f)
     switch (f) { default: return 1; case 0: return 0; }
 }
 
-s32 func_02076bb8(u8 *g, s32 x, s32 y, u32 d, u32 e, u32 id, Ent *ent, u32 a8, u32 a9, u8 a10, s32 a11, s32 a12, void *a13)
+s32 func_02076bb8(u8 *g, s32 x, s32 y, u16 d, u32 e, u32 id, Ent *ent, u32 a8, u32 a9, u8 a10, s32 a11, s32 a12, void *a13)
 {
     s32 result;
     u32 v1c;
@@ -102,11 +102,10 @@ s32 func_02076bb8(u8 *g, s32 x, s32 y, u32 d, u32 e, u32 id, Ent *ent, u32 a8, u
     func_020831d8(a13);
     if (func_0205cb4c(id, (s8)px, (s8)py, nx, ny) != 0) {
         ux = (u8)nx;
-        uy = (u8)ny;
         k = ent->n - 1;
         if (k < 0) k = 0;
+        uy = (u8)ny;
         ent->b174 = ux;
-        ent->b175 = uy;
         ent->b175 = uy;
         ent->e[k].fl |= 0x400;
         if (func_020ec09c(g + 0x94 + 0xc400, e, id) != 0) {
