@@ -241,7 +241,7 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
         }
         if (em != 0) {
             s32 zz;
-            u32 i;
+            s32 i;
             if (fl != 0) zz = q[0].z + 0x68;
             else zz = q[0].z + 0x48;
             *(vu32 *)0x4000500 = 1;
