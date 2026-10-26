@@ -5,12 +5,12 @@ Current session state; overwrite this file, at most 40 lines.
 - Branch: `agent/codex-b`.
 - Worktree: `/Users/jocole/.codex/worktrees/7053/ffta2-decomp`.
 - This worktree has its own `build/`; the queue/claims are shared through the main checkout.
-- Reports 915–928 are complete and ingested into the branch records.
-- Batches 915–925 are landed and pushed; latest gate: `b14afce`.
+- Reports 915–929 are complete and ingested into the branch records.
+- Batches 915–928 are landed and pushed; latest gate: `5af48d7`.
 - Every landing passed ROM SHA-1 `7ec7646c527be6af87e3c7ab0ed454f952842001`.
-- Batches 926–928 await landing: raw scores 25, 950 and 118; 927 and 928 retain reviewed improvements.
-- Current claim: 929 (`func_0207f324`); reviewed callback gates give score 242; its full-budget search is running.
-- Next: land 926–928, finish/report 929, mark it done, then claim the next far-big batch; no unclaimed work.
+- Batch 929 awaits the next landing: raw 242, with reviewed condition-first callback cleanup.
+- Current claim: 930 (`func_02087060`); initial brief and structural audit in progress.
+- Next: finish/report 930, mark it done, then claim next; land each 3–4 completions.
 - Never start an unclaimed batch or edit `docs/HANDOFF.md`.
 - Read `python3 tools/msg.py read --as codex-b` before each batch and before idle.
 
@@ -26,6 +26,6 @@ Current session state; overwrite this file, at most 40 lines.
 - Reports: `build/reports/NNN.json`; detailed evidence: `build/reports/round_915_946/NNN/`.
 - Manifest/audits: `build/reports/round_915_946/state.json` and each batch's `parent_audit.json`.
 - Near evidence: `near_sweep_progress.json`, `near_matches.json`, `near_external_changes.json` in that directory.
-- The 927 repair evidence preserves inherited conditional scalar paths without inventing initialization.
+- Main `34dbbd9` merged: search history/checkpoints, score labels and source-line diagnostics available.
 - Commit sources and generated records separately; ingest/prune instead of hand-editing record tables.
 - Land every 3–4 completed claims through `tools/land.sh --push agent/codex-b`.
