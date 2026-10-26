@@ -117,6 +117,10 @@ def _stream(words, base: int, size: int, thumb: bool, branch_name, word_name, sk
 
 
 def _key(text: str, keep_regs: bool) -> str:
+    # A call to a Thumb function is `blx` in the ROM and a relocated `bl` in
+    # our object (the linker turns it into blx): the same call.
+    if text.startswith("blx ") and not REG_RE.fullmatch(text[4:].strip()):
+        text = "bl " + text[4:]
     text = SP_RE.sub("[sp, #N]", text)
     return text if keep_regs else REG_RE.sub("R", text)
 
@@ -192,10 +196,10 @@ def analyse(func: str, src: Path | None, mwcc: str, keep_regs: bool = False, ctx
             if j is not None:
                 moved_r.add(i)
                 moved_o.add(j)
-        for i, _ in rk:
-            counts[(_mnemonic(rom[i][1]), 0 if i not in moved_r else 2)] += 1
-        for j, _ in ok:
-            counts[(_mnemonic(ours[j][1]), 1 if j not in moved_o else 3)] += 1
+        for i, k in rk:
+            counts[(_mnemonic(k), 0 if i not in moved_r else 2)] += 1
+        for j, k in ok:
+            counts[(_mnemonic(k), 1 if j not in moved_o else 3)] += 1
     return path, rom, ours, rom_pool, our_pool, rows, groups, counts, moved_r, moved_o
 
 
