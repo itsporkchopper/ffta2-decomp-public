@@ -53,7 +53,11 @@ Modes, in the order they run:
           two; func_020e40bc 108 -> 102, func_020a88d8 180 -> 167);
           `const` on extern data the function only reads, one at a time
           and all together (loads from const data are not ordered against
-          stores: func_ov000_01ffd46c 34 -> 0)
+          stores: func_ov000_01ffd46c 34 -> 0); a size for an unsized
+          extern scalar array (`T x[];`), the gap to the next data symbol
+          and twice it (accesses into incomplete arrays, or at or past half
+          the declared size, are taken as maybe-aliased: banjo,
+          func_020eae64)
 
 Focus: --focus [W] runs `match.py lines` on the input first and lets the
 order mode move only lines within W (default 3) source lines of a line
@@ -230,6 +234,31 @@ def narrowed_params(before: str, after: str, func: str) -> list[str]:
         if re.match(r"(u32|s32)\b", b) and re.match(r"(u8|s8|u16|s16)\b", a):
             out.append(f"{b} -> {a.split()[0]}")
     return out
+
+
+# `extern T name[];` with no size.
+UNSIZED_EXTERN_RE = re.compile(r"^(\s*extern\s+)([^;()=\[]*?)\b(\w+)\s*\[\s*\]\s*;\s*$")
+SCALAR_SIZES = {"u8": 1, "s8": 1, "char": 1, "u16": 2, "s16": 2, "short": 2, "u32": 4, "s32": 4, "int": 4,
+                "long": 4, "fx32": 4, "BOOL": 4, "f32": 4, "u64": 8, "s64": 8}
+_DATA_ADDRS: dict | None = None
+
+
+def data_gap(name: str) -> int | None:
+    """Bytes from data symbol `name` to the next symbol of its module."""
+    global _DATA_ADDRS
+    if _DATA_ADDRS is None:
+        _DATA_ADDRS = {}
+        for sy in load_symbols().values():
+            if sy.kind != "label":
+                _DATA_ADDRS.setdefault(sy.module, set()).add(sy.addr)
+        _DATA_ADDRS = {m: sorted(a) for m, a in _DATA_ADDRS.items()}
+    sy = load_symbols().get(name)
+    if sy is None or sy.kind not in ("data", "bss"):
+        return None
+    import bisect
+    addrs = _DATA_ADDRS.get(sy.module, [])
+    k = bisect.bisect_right(addrs, sy.addr)
+    return addrs[k] - sy.addr if k < len(addrs) else None
 
 
 # `extern T name[..];` data (not a function, not already const).
@@ -1199,6 +1228,30 @@ class Search:
         #    pointers, which changes the schedule (func_020459b0 and
         #    func_ov000_01ffd46c matched this way, rnd 2026-10-26).
         out += self._const_externs(lines, src)
+        # 10. a size for an unsized extern array (`T x[];`): mwccarm takes an
+        #     access at or past half an object's declared size, and any into
+        #     an incomplete array, as maybe-aliased, which orders it after
+        #     earlier stores (banjo, func_020eae64: s16 P[54] 95 -> 42). The
+        #     size is the gap to the next data symbol, and twice that.
+        out += self._sized_externs(lines, src)
+        return out
+
+    def _sized_externs(self, lines: list[str], src) -> list[tuple[str, str]]:
+        out = []
+        for i in range(src.def_idx):
+            m = UNSIZED_EXTERN_RE.match(strip_comment(lines[i]))
+            if not m:
+                continue
+            ty, name = m.group(2).split(), m.group(3)
+            size = SCALAR_SIZES.get(ty[-1]) if ty else None
+            gap = data_gap(name)
+            if not size or not gap or gap % size:
+                continue
+            n = gap // size
+            for k in (n, 2 * n):
+                l2 = lines[:]
+                l2[i] = lines[i].replace(f"{name}[]", f"{name}[{k}]", 1)
+                out.append(("\n".join(l2), f"size {name}[{k}] (gap to the next symbol {gap:#x} bytes)"))
         return out
 
     def _const_externs(self, lines: list[str], src) -> list[tuple[str, str]]:
