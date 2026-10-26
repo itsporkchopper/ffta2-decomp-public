@@ -252,6 +252,7 @@ def parse(text: str):
     passes, finals = [], []
     spilled = {}
     parse.spilled = spilled
+    parse.spills = {}
     sched = []           # scheduled blocks seen since the last Z
     cur = None
     last_ptr = None
@@ -321,7 +322,9 @@ def parse(text: str):
         elif tag == "R":
             cur.ok = int(rest)
         elif tag == "X":
-            spilled[rest] = spilled.get(rest, 0) + 1
+            fname, *sp = rest.split()
+            spilled[fname] = spilled.get(fname, 0) + 1
+            parse.spills.setdefault(fname, []).append([x.split(":", 1) for x in sp])
         elif tag == "T":
             sys.exit("xray: the dump overflowed its buffer (tools/xray/hook.c buf); rebuild it larger")
     return passes, finals
@@ -728,6 +731,10 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
     print(f"{func}: {len(p.nodes)} virtual registers (v{p.nreal}..v{p.nvirt - 1}), K={p.k}, "
           f"{parse.spilled.get(func, 0) + len(ps)} coloring pass(es); simulation {'reproduces' if simok else 'DIFFERS FROM'} the compiler")
     print(f"aligned instructions: {npairs}, traced to pcode: {nseen}")
+    for k, sp in enumerate(parse.spills.get(func, []), 1):
+        names = ", ".join(f"v{v} {n if n not in ('-', '') else '(temp)'}" for v, n in sp)
+        print(f"coloring pass {k} ran out of registers and spilled {names} (the next pass keeps them on "
+              f"the stack: ldr/str [sp] around each use; the ROM may need fewer values live at once)")
     want = {v: c.most_common(1)[0][0] for v, c in votes.items()}
 
     def lns(v):

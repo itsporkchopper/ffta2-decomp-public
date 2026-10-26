@@ -27,7 +27,8 @@
  *   S vreg...                    push order (first = colored first)
  *   C vreg=color/flags ...       result of colorgraph
  *   R ok                         colorgraph's result (0: spilled, retried)
- *   X name                       a spilled pass of name (its lines dropped)
+ *   X name vreg:var...           a spilled pass of name (its lines dropped)
+ *                                and the vregs it spilled
  *   T                            the buffer overflowed (dump incomplete)
  *   Z name, then B/I/A           final pcode before assembly
  */
@@ -303,6 +304,17 @@ s32 xray_color(u8 *pushed) {
 		len = mark;
 		puts_("X ");
 		putname((const u8 *)cur_proc);
+		/* the spilled vregs: number, variable, degree */
+		nvirt = used_virtual_registers[coloring_class];
+		for (i = n_real_registers[coloring_class]; i < nvirt; i++) {
+			u8 *n = node(i);
+			if (*(u16 *)(n + 0x2c) & 1) {
+				putc_(' ');
+				putd(i);
+				putc_(':');
+				putname(*(const u8 **)(n + 4));
+			}
+		}
 		putc_('\n');
 	}
 	return r;
