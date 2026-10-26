@@ -151,7 +151,7 @@ void func_02065780(u8 *a, O *o)
             s32 r6b = o->f5c;
             u32 r5b = (fl & 2) ? 0x16 : 0x15;
             if (r6b >= 0) r6b = 0;
-            func_0203c30c(r9, r7, (s16)(o->fc8 + s34), o->fca, (s16)(c + r6b), r8, 0, r5b, (u8)r3, r11, (u32)&o->fce);
+            func_0203c30c(r9, r7, (s16)(s34 + o->fc8), o->fca, (s16)(c + r6b), r8, 0, r5b, (u8)r3, r11, (u32)&o->fce);
         }
     }
 }
