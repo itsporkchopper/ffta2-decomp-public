@@ -2,16 +2,17 @@
 
 Active after explicit user resume; branch `agent/codex-b` in worktree `7053/ffta2-decomp`.
 
-- Own completed reports: 915–931 and 934; sources committed, records ingested.
+- Own completed reports: 915–934 except externally owned 932; sources committed, records ingested.
 - 915–928 and four near matches landed through `5af48d7`, with golden ROM SHA-1.
-- Pending grouped landing: 929 / 930 / 931 / 934, completed-run scores 242 / 215 / 228 / 153.
+- Pending grouped landing: 929 / 930 / 931 / 933 / 934, completed-run scores 242 / 215 / 228 / 106 / 153.
 - Previous queued retry was stopped on pause; do not reuse session 88440 or assume success.
 - Main `07f03f7` merged after Claude confirmed its pushed golden gate; preparing our grouped landing.
 - 934 final source SHA-256: `9d520385c74302ac84a568dc8d209c6a0911afb4a3d852a257eb01bcfca0f059`.
 - 934 fresh full search completed naturally: 1801.515 seconds, 14126 new / 680 reused.
 - Rejected cost-best166/exact size; retained approved raw153, size0xa00 versus ROM0xa1c.
 - Older 934 run was superseded partial; all owned search/landing processes are closed.
-- Current authoritative claim 933 (`func_020aa964`): source worker auditing original ASM/callees.
+- 933 finished: approved `14253e386d74`, raw106, full search12321 new /1801.875 seconds.
+- Claim933 closed; next work comes only from authoritative far-big queue.
 - Read messages before each batch; ask Claude for work before idle if no eligible claim.
 - Never hand-edit HANDOFF, attempts, batch-log or config; ingest/prune records.
 - Fixed near sweep is finished: 48 candidates, four own matches / 1652 bytes landed.

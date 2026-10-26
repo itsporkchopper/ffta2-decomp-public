@@ -2290,3 +2290,17 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   forwarding limitation is separate. The count was conservatively frozen.
   Preserve full-domain handles, signed halfwords and pre-clamp sums, and
   distinguish internal size cost from raw score.
+- Batch 933 (far-big, 0/1): Exact source/tool hashes, initial metric
+  provenance, commands, prior-versus-new probe inventory, range/compiler
+  proofs, independent reviews, full-run checkpoints/history and final
+  checks are in build/reports/round_915_946/933/evidence.json. Final
+  SHA-256:
+  14253e386d744ddc954f20b19efa66ed8ecf1de9ea954b0ef001c9f3f4e4e503. All
+  owned processes have exited. Preserve the actual ROM arithmetic: use
+  unsigned low-word shifts before fixed-compiler signed ASR, retain full-
+  word hardware-divider returns and signed division by 10, and define
+  potentially overflowing additions without assuming global-state bounds.
+  Case 6 passes index * 40 + 28 as x, not a field load. A reused loop
+  index reaches 255 even though the final loop reaches only 9; freeze its
+  unsafe alternatives. Preserve all four vector payloads and ordered
+  volatile polling loads.
