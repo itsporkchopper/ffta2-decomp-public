@@ -825,13 +825,16 @@ def sched_summary(func: str) -> str:
         if l.startswith("ours puts"):
             first = l.split("ours puts", 1)[1].strip()
             second = lines[k + 1].split("before", 1)[1].strip()
-            at = next((i for i in range(k + 3, min(k + 6, len(lines))) if lines[i].startswith("cycle")), None)
+            n = next((l.split()[0] for l in lines if "pair(s) of scheduled" in l), "?")
+            at = next((i for i in range(k + 3, min(k + 6, len(lines))) if "allocation, cycle" in lines[i]), None)
             if at is None:
-                return f"{first!r} before {second!r}"
+                return f"{n} inverted pair(s); first {first!r} before {second!r}"
             reason = lines[at].split(": ", 1)[1]
-            if reason.endswith("it waits for") and at + 1 < len(lines):
-                reason += " " + lines[at + 1].strip()
-            return f"{first!r} before {second!r}: {reason}"
+            if reason.endswith("its predecessors:"):
+                late = [l.strip() for l in lines[at + 1:at + 8] if l.startswith("  ") and
+                        ("too late" in l or "not picked yet" in l)]
+                reason = reason[:-len("its predecessors:")] + "it waits for " + ("; ".join(late) or "?")
+            return f"{n} inverted pair(s); first {first!r} before {second!r}: {reason}"
     return ""
 
 
@@ -868,16 +871,31 @@ def sched_report(func: str, src: Path | None) -> int:
 
     def name(ptr):
         j = our_idx.get(ptr)
-        return f"{ours[j][0]:#x} {ours[j][1]}" if j is not None else "(not in final code)"
+        return f"{ours[j][0]:#x} {ours[j][1]}" if j is not None else f"pcode {ptr:#x} (removed before the final code)"
     pre = sum(1 for b in final.blocks if b["coloring"])
     print(f"{func}: {len(final.blocks)} block schedule(s), {pre} before register allocation, "
           f"{len(final.blocks) - pre} after (blocks changed after the first pass are scheduled again)")
     # A block scheduled again after allocation: only its last schedule
     # decides the emitted order.
+    # A later record overlapping an earlier one (rescheduled, split or
+    # merged block) replaces it: the later schedule is what was emitted.
     last = []
     for b in reversed(final.blocks):
         if not any(set(b["order"]) & set(l["order"]) for l in last):
             last.append(b)
+        elif b["coloring"] and any(not l["coloring"] for l in last if set(b["order"]) & set(l["order"])):
+            # Pointers of a pre-allocation block not covered by the
+            # post-allocation ones that replaced part of it.
+            covered = set().union(*(l["order"] for l in last))
+            rest = [p for p in b["order"] if p not in covered]
+            if len(rest) > 1:
+                last.append(dict(b, order=rest))
+    inversions = 0
+    for b in last:
+        order = sorted((p for p in b["order"] if p in our_idx and our_idx[p] in rom_of), key=our_idx.get)
+        inversions += sum(1 for a in range(len(order)) for c in range(a + 1, len(order))
+                          if rom_of[our_idx[order[c]]] < rom_of[our_idx[order[a]]])
+    print(f"{inversions} pair(s) of scheduled instructions in the opposite order to the ROM")
     found = 0
     for b in reversed(last):
         picked = {d["chosen"]: d for d in b["decisions"]}
@@ -925,6 +943,18 @@ def sched_report(func: str, src: Path | None) -> int:
             print("  the ROM's order needs the second ready by then: fewer or shorter dependencies "
                   "(e.g. its operand computed earlier, or a load/store it must follow removed), "
                   "or the first not ready yet")
+        # The two instructions' dependencies, both ways.
+        dag = b["dag"]
+        for label, p in (("first", xp), ("second", yp)):
+            ins = [(q, lat) for q, n in dag.items() for s2, lat in n["succ"] if s2 == p]
+            outs = dag.get(p, {}).get("succ", [])
+            n = dag.get(p, {})
+            print(f"  {label}: height {n.get('height')}, latest {n.get('latest')}, latency {n.get('latency')}, "
+                  f"rank {n.get('rank')}")
+            for q, lat in ins:
+                print(f"    after  {name(q)}  (latency {lat})")
+            for q, lat in outs:
+                print(f"    before {name(q)}  (latency {lat})")
     if not found:
         print("no pair of scheduled instructions is in the opposite order to the ROM; the order "
               "differs through other instructions or a later pass")
