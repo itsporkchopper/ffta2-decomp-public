@@ -13,8 +13,9 @@ Reads build/reports/NNN.json, written by the batch agent:
 
 and then
   - appends `- Batch NNN (group, matched/total): notes` to docs/batch-log.md,
-    or replaces that batch's bullet in place when it already has one (a
-    refined report supersedes the earlier summary),
+    or, when that batch already has a bullet (a follow-up report), updates
+    its counts and adds the notes it does not already contain: an earlier
+    pass's notes are kept (re-ingesting the same report changes nothing),
   - adds or replaces one docs/attempts.tsv row per unmatched function,
   - drops attempts rows of functions that are now matched,
   - warns about "matched" names that are not registered and lists reported
@@ -49,6 +50,31 @@ def batch_size(batch: int) -> int | None:
     return len(f.read_text().splitlines()) if f.exists() else None
 
 
+def _squash(text: str) -> str:
+    return " ".join(text.split())
+
+
+def merge_bullet(lines: list[str], batch: int, header: str, notes: list[str]) -> tuple[list[str], str]:
+    """batch-log lines with batch's bullet added or merged. `header` is
+    `Batch NNN (group, m/t)`. Returns (lines, 'added'|'merged'|'unchanged')."""
+    head = f"- Batch {batch} ("
+    start = next((i for i, l in enumerate(lines) if l.startswith(head)), None)
+    if start is None:
+        body = header + ": " + " ".join(n.strip() for n in notes)
+        return lines + [textwrap.fill(body, width=74, initial_indent="- ", subsequent_indent="  ")], "added"
+    end = start + 1
+    while end < len(lines) and lines[end].startswith("  "):
+        end += 1
+    old = _squash(" ".join(l.strip() for l in lines[start:end]))[2:]
+    old_notes = old.split("): ", 1)[1] if "): " in old else ""
+    new = [n.strip() for n in notes if _squash(n) not in old_notes]
+    body = header + ": " + " ".join([old_notes] + new if old_notes else new)
+    if _squash(body) == old:
+        return lines, "unchanged"
+    wrapped = textwrap.fill(body, width=74, initial_indent="- ", subsequent_indent="  ")
+    return lines[:start] + [wrapped] + lines[end:], "merged"
+
+
 def ingest(batch: int) -> int:
     path = REPORTS / f"{batch:03d}.json"
     if not path.exists():
@@ -65,19 +91,10 @@ def ingest(batch: int) -> int:
 
     log = ROOT / "docs" / "batch-log.md"
     if notes:
-        body = f"Batch {batch} ({group_of(batch)}, {len(matched)}/{total}): " + " ".join(n.strip() for n in notes)
-        wrapped = textwrap.fill(body, width=74, initial_indent="- ", subsequent_indent="  ")
-        lines = log.read_text().rstrip("\n").split("\n")
-        head = f"- Batch {batch} ("
-        start = next((i for i, l in enumerate(lines) if l.startswith(head)), None)
-        if start is None:
-            lines.append(wrapped)
-        else:
-            end = start + 1
-            while end < len(lines) and lines[end].startswith("  "):
-                end += 1
-            lines[start:end] = [wrapped]
-            print(f"{batch}: replaced its earlier batch-log bullet")
+        header = f"Batch {batch} ({group_of(batch)}, {len(matched)}/{total})"
+        lines, how = merge_bullet(log.read_text().rstrip("\n").split("\n"), batch, header, notes)
+        if how == "merged":
+            print(f"{batch}: merged into its earlier batch-log bullet (earlier notes kept)")
         log.write_text("\n".join(lines) + "\n")
 
     att = ROOT / "docs" / "attempts.tsv"
