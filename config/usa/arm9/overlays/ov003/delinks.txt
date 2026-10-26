@@ -379,3 +379,23 @@ src/ov003/func_ov003_0213c5d4.c:
 src/ov003/func_ov003_02137538.c:
     complete
     .text       start:0x02137538 end:0x021376d8
+
+src/ov003/func_ov003_02136404.c:
+    complete
+    .text       start:0x02136404 end:0x02136568
+
+src/ov003/func_ov003_02134eb0.c:
+    complete
+    .text       start:0x02134eb0 end:0x021352f4
+
+src/ov003/func_ov003_02138ecc.c:
+    complete
+    .text       start:0x02138ecc end:0x02138fec
+
+src/ov003/func_ov003_02139924.c:
+    complete
+    .text       start:0x02139924 end:0x021399a4
+
+src/ov003/func_ov003_0213d348.c:
+    complete
+    .text       start:0x0213d348 end:0x0213d408

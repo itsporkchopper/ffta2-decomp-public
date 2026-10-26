@@ -206,10 +206,9 @@ pat1_done:;
             r0 = func_ov004_02137ca4(SEL);
             if (r0 != 0) {
                 r2 = *(s8 *)(Q + 0x96d);
-                r4 = ENT(r0);
-                r0 = *(s32 *)(Q + 0xcc);
                 r6 = ENT(0);
-                r4 = r6 - r4;
+                r4 = r6 - ENT(r0);
+                r0 = *(s32 *)(Q + 0xcc);
                 r5 = r0 - r2;
                 if (r4 < r5 * 3) {
                     r7 = 0;
@@ -371,7 +370,7 @@ last_done:;
 find_body:
             ch = ((s8 *)r2)[r4];
             if (ch == 0) goto find_done;
-            if (b1 == ch) { r3 = 1; goto find_done; }
+            if (ch == b1) { r3 = 1; goto find_done; }
             r4++;
 find_cond:
             if (r4 < 5) goto find_body;

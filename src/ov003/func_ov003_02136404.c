@@ -21,11 +21,13 @@ extern u32 func_020b27f8(Obj *o, u32 a);
 extern void func_02009594(void *, u32, u32);
 extern void func_020a42d0(void *, void *, void *, s32);
 
+#pragma opt_propagation off
 u32 func_ov003_02136404(Obj *o, u32 *ev)
 {
     S s;
     s32 r4;
     s32 r5;
+    void *p;
     switch (ev[0]) {
     case 1:
         if (o != 0) o->f70 = 0x20000;
@@ -54,7 +56,9 @@ u32 func_ov003_02136404(Obj *o, u32 *ev)
         s.hc = s.h14;
         s.h8 = (u16)r4;
         s.he = s.h16;
-        func_020a42d0(data_ov003_0213f0a0->fe8, &s, o->p44, (s.b1a = 1));
+        s.b1a = 1;
+        p = o->p44;
+        func_020a42d0(data_ov003_0213f0a0->fe8, &s, p, 1);
         break;
     default:
         return func_020b27f8(o, 0);

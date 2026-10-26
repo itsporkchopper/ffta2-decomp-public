@@ -8,35 +8,23 @@ extern G *data_ov003_0213f0a0;
 #pragma opt_lifetimes off
 void func_ov003_02139924(s32 sel)
 {
-    G *g;
-    u8 *p4;
     s32 i;
-    O *o;
-    u8 *e;
     s32 n;
-    u8 *p8;
-    g = data_ov003_0213f0a0;
-    n = g->n;
+    u8 *e;
+    O *o;
+    e = data_ov003_0213f0a0->e;
+    o = data_ov003_0213f0a0->o;
+    n = data_ov003_0213f0a0->n;
     i = 0;
-    e = g->e;
-    o = g->o;
-    p8 = e + 8;
-    p4 = e + 4;
     goto test;
 body:
-    {
-        s32 off = i * 0x30;
-        u8 *p = e + off;
-        s32 v;
-        *(s32 *)(p4 + off) = *(s32 *)(p + 0xc);
-        v = *(s32 *)(p + 0x10);
-        if (sel != i) {
-            *(s32 *)(p + 8) = v;
-        } else {
-            *(s32 *)(p8 + off) = v;
-            o->x = *(s32 *)(p4 + off) << 12;
-            o->y = *(s32 *)(p8 + off) << 12;
-        }
+    *(s32 *)(e + 4 + i * 0x30) = *(s32 *)(e + i * 0x30 + 0xc);
+    if (sel != i) {
+        *(s32 *)(e + i * 0x30 + 8) = *(s32 *)(e + i * 0x30 + 0x10);
+    } else {
+        *(s32 *)(e + 8 + i * 0x30) = *(s32 *)(e + i * 0x30 + 0x10);
+        o->x = *(s32 *)(e + 4 + i * 0x30) << 12;
+        o->y = *(s32 *)(e + 8 + i * 0x30) << 12;
     }
     i++;
 test:
