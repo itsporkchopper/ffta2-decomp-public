@@ -45,6 +45,7 @@ extern void func_020caa18(s32 h);
 extern void func_020e06b0(void);
 extern void func_0206d6bc(void);
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 
 s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, s32 p6, s32 p7, s32 p8, s32 p9, s32 p10, s32 p11)
 {
@@ -68,7 +69,6 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, s32 p6, s32 p7, s32 p8
     s16 s5c;
     s32 r10;
     u8 s56;
-    s32 bg;
     s16 s5a;
     u8 s55;
     s32 cnt4c;
@@ -82,6 +82,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, s32 p6, s32 p7, s32 p8
     s16 s58;
     s32 flag30;
     s32 v2;
+    s32 ok;
     func_02009594(arr138, 0, 0x48);
     irq = func_020a0788();
     if (*(u32 *)(g + 0xc930) & 1) {
@@ -102,14 +103,14 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, s32 p6, s32 p7, s32 p8
     if (wp->f8 == 1 && wp->fc != 0) {
         arr138[0] = wp->fc;
         cnt44 = 1;
-        r10 = 0;
+        ok = 0;
     } else {
         cnt44 = func_02072804(arr138, g, obj, P, wp, p6, p7, p10);
         func_02072a50(arr138, cnt44, 1);
         if (cnt44 != 0) {
-            r10 = 1;
+            ok = 1;
         } else {
-            r10 = 0;
+            ok = 0;
         }
     }
     i9 = 0;
@@ -118,14 +119,13 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, s32 p6, s32 p7, s32 p8
         s70.a = 0x235b;
     } else if (p10 != 0) {
         s70.a = p10 + 0x234d;
-        s70.a = p10 + 0x234d;
     } else {
         s70.a = wp->f0 + 0xbb8;
     }
     s70.b2 = 2;
     func_020478e4(obj, 0, 0, &s70);
     func_020cb068(wp->f0);
-    if (r10 == 0 || func_02047068(wp->f0) != 0) {
+    if (ok == 0 || func_02047068(wp->f0) != 0) {
         func_020727a0(p11, wp->f0, 0);
     } else {
         func_020a06a0(&s6a, &s68, &s66);
@@ -147,9 +147,9 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, s32 p6, s32 p7, s32 p8
     if (cnt44 > 1 && func_020c37a8(p11) == 0) {
         flag30 = 1;
     }
-    bg = (p10 != 0);
+    bf = (p10 != 0);
     r10 = (wp->f8 == 2);
-    func_02072e3c(g, obj, arr138[i9], wp->f0, flag30, (u8)(P->h30 / 32), (u8)(P->h34 / 32), p6, p7, p9, r10, bg, buf88, t40);
+    func_02072e3c(g, obj, arr138[i9], wp->f0, flag30, (u8)(P->h30 / 32), (u8)(P->h34 / 32), p6, p7, p9, r10, bf, buf88, t40);
     do {
         (*(Hd *)(g + 0xc000 + 0x0)).p->f(1);
     } while (func_020e02d4(0) != 4);
@@ -203,9 +203,11 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, s32 p6, s32 p7, s32 p8
                 i9++;
                 if (i9 >= cnt44) i9 = 0;
                 t40 = func_02072ffc(g, wp->f0, obj, arr138[i9], &s60, &s5e, p6, p7, p10 != 0, buf88, 4);
-                bg = (p10 != 0);
-                bf = (wp->f8 == 2);
-                func_02072e3c(g, obj, arr138[i9], wp->f0, flag30, (u8)(P->h30 / 32), (u8)(P->h34 / 32), p6, p7, p9, bf, bg, buf88, t40);
+                {
+                    s32 a = (p10 != 0);
+                    s32 b = (wp->f8 == 2);
+                func_02072e3c(g, obj, arr138[i9], wp->f0, flag30, (u8)(P->h30 / 32), (u8)(P->h34 / 32), p6, p7, p9, b, a, buf88, t40);
+                }
                 func_020a2ae8(6);
                 if (func_02047068(wp->f0) == 0) {
                     func_020e035c(s60, s5e);
@@ -214,9 +216,11 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, s32 p6, s32 p7, s32 p8
                 i9--;
                 if (i9 < 0) i9 = cnt4c;
                 t40 = func_02072ffc(g, wp->f0, obj, arr138[i9], &s60, &s5e, p6, p7, p10 != 0, buf88, 4);
-                bg = (p10 != 0);
-                bf = (wp->f8 == 2);
-                func_02072e3c(g, obj, arr138[i9], wp->f0, flag30, (u8)(P->h30 / 32), (u8)(P->h34 / 32), p6, p7, p9, bf, bg, buf88, t40);
+                {
+                    s32 a = (p10 != 0);
+                    s32 b = (wp->f8 == 2);
+                func_02072e3c(g, obj, arr138[i9], wp->f0, flag30, (u8)(P->h30 / 32), (u8)(P->h34 / 32), p6, p7, p9, b, a, buf88, t40);
+                }
                 func_020a2ae8(6);
                 if (func_02047068(wp->f0) == 0) {
                     func_020e035c(s60, s5e);
