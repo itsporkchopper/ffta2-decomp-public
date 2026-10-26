@@ -869,11 +869,21 @@ def sched_report(func: str, src: Path | None) -> int:
     def name(ptr):
         j = our_idx.get(ptr)
         return f"{ours[j][0]:#x} {ours[j][1]}" if j is not None else "(not in final code)"
-    print(f"{func}: {len(final.blocks)} scheduled block(s)")
+    pre = sum(1 for b in final.blocks if b["coloring"])
+    print(f"{func}: {len(final.blocks)} block schedule(s), {pre} before register allocation, "
+          f"{len(final.blocks) - pre} after (blocks changed after the first pass are scheduled again)")
+    # A block scheduled again after allocation: only its last schedule
+    # decides the emitted order.
+    last = []
+    for b in reversed(final.blocks):
+        if not any(set(b["order"]) & set(l["order"]) for l in last):
+            last.append(b)
     found = 0
-    for b in final.blocks:
+    for b in reversed(last):
         picked = {d["chosen"]: d for d in b["decisions"]}
-        order = [p for p in b["order"] if p in our_idx and our_idx[p] in rom_of]
+        # By position in the final code: a later pass can still move an
+        # instruction (pool loads, peephole), so compare what is emitted.
+        order = sorted((p for p in b["order"] if p in our_idx and our_idx[p] in rom_of), key=our_idx.get)
         pair = None
         for a in range(len(order)):
             for c in range(a + 1, len(order)):
@@ -897,7 +907,7 @@ def sched_report(func: str, src: Path | None) -> int:
             continue
         x = next(c for c in d["cands"] if c["ptr"] == xp)
         y = next((c for c in d["cands"] if c["ptr"] == yp), None)
-        print(f"cycle {d['cycle']}: ", end="")
+        print(f"{'before' if b['coloring'] else 'after'} register allocation, cycle {d['cycle']}: ", end="")
         if y is not None:
             print(f"both ready; took the first because {why(d, x, y)}")
             print(f"  keys latest/uncovers/height/rank: {x['latest']}/{x['uncovers']}/{x['height']}/{x['rank']} vs "
@@ -906,11 +916,12 @@ def sched_report(func: str, src: Path | None) -> int:
             dag = b["dag"]
             preds = [(p, lat) for p, n in dag.items() for s2, lat in n["succ"] if s2 == yp]
             when = {dd["chosen"]: dd["cycle"] for dd in b["decisions"]}
-            blockers = [(p, lat, when.get(p)) for p, lat in preds
-                        if when.get(p) is None or when.get(p) + lat > d["cycle"] or when.get(p) >= d["cycle"]]
-            print("the second was not ready yet; it waits for")
-            for p, lat, w in blockers:
-                print(f"  {name(p)}  (picked at cycle {w}, latency {lat})")
+            print("the second was not ready yet; its predecessors:")
+            for p, lat in preds:
+                w = when.get(p)
+                state = ("not picked yet" if w is None or w >= d["cycle"] else
+                         f"picked at cycle {w}, ready at {w + lat}" + (" (too late)" if w + lat > d["cycle"] else ""))
+                print(f"  {name(p)}  latency {lat}, {state}")
             print("  the ROM's order needs the second ready by then: fewer or shorter dependencies "
                   "(e.g. its operand computed earlier, or a load/store it must follow removed), "
                   "or the first not ready yet")
