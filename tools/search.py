@@ -6,7 +6,7 @@
               [--seed N] [--progress-interval SECS] [--focus [W]] [--out DIR]
     search.py FUNC --history      every earlier run on FUNC, from any worktree
 
-Default: all six modes, 600 s, 2 jobs, input = the function's src/ draft.
+Default: all seven modes, 600 s, 2 jobs, input = the function's src/ draft.
 Never writes src/ and never registers anything: the best variant goes to
 build/search/FUNC/best.c (plus a diff on stdout); `match.py check` it, read
 it, then copy it into src/ yourself.
