@@ -196,11 +196,15 @@ ob:
     if (oe != out) {
         o = out;
         do {
-            for (j = 0; j < 4; j++) {
+            j = 0;
+            goto emit_check1;
+    emit_body1:
                 W(0x4000480, o->c[j]);
                 W(0x400048c, (u16)o->s[j] | ((u32)(u16)o->s[4 + j] << 16));
                 W(0x400048c, 0);
-            }
+                j++;
+    emit_check1:
+            if (j < 4) goto emit_body1;
             o++;
         } while (o != oe);
     }
@@ -222,11 +226,15 @@ ob:
         if (oe != out) {
             o = out;
             do {
-                for (j = 0; j < 4; j++) {
+                j = 0;
+                goto emit_check2;
+    emit_body2:
                     W(0x4000480, o->c[j]);
                     W(0x400048c, (u16)o->s[j] | ((u32)(u16)o->s[4 + j] << 16));
                     W(0x400048c, 0);
-                }
+                    j++;
+    emit_check2:
+                if (j < 4) goto emit_body2;
                 o++;
             } while (o != oe);
         }
@@ -250,11 +258,15 @@ ob:
         if (oe != out) {
             o = out;
             do {
-                for (j = 0; j < 4; j++) {
+                j = 0;
+                goto emit_check3;
+    emit_body3:
                     W(0x4000480, o->c[j]);
                     W(0x400048c, (u16)o->s[j] | ((u32)(u16)o->s[4 + j] << 16));
                     W(0x400048c, 0);
-                }
+                    j++;
+    emit_check3:
+                if (j < 4) goto emit_body3;
                 o++;
             } while (o != oe);
         }

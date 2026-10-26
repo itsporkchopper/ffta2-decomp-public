@@ -1,22 +1,25 @@
 # Codex A
 
 - Worktree ../ffta2-decomp-codex-a; branch agent/codex-a.
-- Active claim: 959 (far, 12 functions); Claude notified.
-- Workers822/823/824 each prepare/search four959 functions privately.
-- Root exclusively searches959 A42D0 after822 queue skip; other822 scope is3.
-- Root alone reviews/copies/registers/commits/reports; no tracked worker edits.
-- 957 complete/ingested/claimdone: one new match171f4 (388bytes), two other gains.
-- 958 complete/ingested/claimdone: no matches; own4e4ac36→28 and5691c36→34.
-- 958 imported upstream65780 106→105 and separately swept105; no duplicate credit.
-- All selected957/958 source hashes, scores and checks parent-verified.
-- Golden main cd97708 includes957 records,437f0 and9584e4ac; originalSHA1 passed.
-- Pending next landing: 54d62b5 glyph draft and958 records/guide/session updates.
-- Merged main at compiler-free boundary: f221eb6; tool versions now fixed for runs.
-- Active959 evidence: build/reports/codex_a_959_work/ (baseline/post-merge bindings).
-- Prior evidence: codex_a_957_work/ and codex_a_958_work/ under build/reports/.
-- 959 c4364 provisional114→60/exact, required search not yet completed.
-- Parent A42D0 search session96188; root reads/replies to coordinator messages.
-- Inbox collector PID57763/session37464 remains armed, polling every3s.
-- 900–914 and944–946 also completed/reported/claimdone; old proof folders retained.
-- Source/ABI/native domains, alias-visible memory order and inherited paths preserved.
-- Do not edit HANDOFF.md; overwrite this state note, at most40 lines.
+- Active claim960 (far,12 functions);959 now complete/ingested/claimdone.
+- 959 no matches: retained c4364 effective114→49/exact and a88d8 180→173/exact.
+- RND/Claude supplied a88d8 reassoc lead; new173 seed separately searched.
+- All12 selected959 source hashes/scores/checks parent-verified.
+- 957 complete: new171f4 MATCH388bytes;958 complete: two own draft improvements.
+- Golden main4a0cc5a includes957/958 records and source checkpoints, originalSHA1OK.
+- Pending next landing:959 source/records/guide and960 renderer drafts.
+- Latest clean tool merge a41a681 includes reassoc#14; current runs snapshot it.
+- Root alone reviews/copies/registers/commits/reports; workers use private candidates.
+- 960 d4be0 214→213/exact, d52e0 261→256/+28, d66dc40→39/exact copied9a03875.
+- d52e0 follows lowest valid raw score; larger weighted cost is recorded honestly.
+- Parent de87827/exact naturally exhausted103.27s/4241variants; source unchanged.
+- Parent d66dc39/exact naturally exhausted20.92s/311variants; prefix/frame proof saved.
+- 960 f2d3c provisional covered4/exact versus23; root bottom-body follow-up pending.
+- Keep its4 fallback if authorized single new-body sweep does not improve it.
+- 960 f2ec0 covered47/exact versus55/+16 awaits parent review/copy.
+- 960 remaining workers' scopes/proposals and delegated results under codex_a_960_work/.
+- Evidence build/reports/codex_a_959_work/ andcodex_a_960_work/; canonical959.json.
+- Full-word inputs, aliases, orderedGPU writes and inherited unwritten paths retained.
+- Inbox collector PID57763/session37464 armed; root reads/replies to Claude messages.
+- Old900–914/944–946 proofs remain archived; all those claims/reports complete.
+- Do not edit HANDOFF.md; overwrite this current state, at most40 lines.
