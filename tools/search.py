@@ -1589,6 +1589,66 @@ class Search:
         return out
 
     @staticmethod
+    def _value_kept(lhs: str, rhs: str, lines: list[str], src) -> bool:
+        """True when `(lhs = rhs)` has the value rhs had: rhs is 0, or a
+        constant within lhs's type, or of a type whose range lhs's type
+        holds (u8 into s32, the same type). Types come from the
+        declarations of the last names in both chains; a bitfield, or a
+        name declared with different types, is unknown (False)."""
+        if re.fullmatch(r"0+[uUlL]*|0[xX]0+[uUlL]*", rhs):
+            return True
+        decls: dict[str, set[str]] = {}
+        bitfields = set()
+        for l in lines:
+            for stmt in re.split(r"[;{}]", strip_comment(l)):
+                for n in declared_names(stmt.strip()):
+                    decls.setdefault(n, set()).add(stmt.strip())
+                bitfields.update(re.findall(r"([A-Za-z_]\w*)\s*:\s*\d", stmt))
+        sig = " ".join(lines[src.def_idx:src.body[0]])
+        for part in _depth0_split(sig[sig.find("(") + 1:sig.rfind(")")], ","):
+            n = re.search(r"([A-Za-z_]\w*)\s*$", part)
+            if n:
+                decls.setdefault(n.group(1), set()).add(part.strip())
+
+        def typ(e):
+            e = e.strip()
+            cast = re.fullmatch(r"\*\s*\(\s*(?:(?:const|volatile)\s+)*(\w+)\s*\*\s*\).*", e)
+            if cast:
+                return cast.group(1)
+            subs = len(re.findall(r"\[", re.sub(r".*[A-Za-z_]\w*", "", re.sub(r"\[[^\[\]]*\]", "[]", e), count=1)))
+            names = re.findall(r"[A-Za-z_]\w*", re.sub(r"\[[^\[\]]*\]", "", e))
+            if not names or e.startswith("*") or e.startswith("&") or names[-1] in bitfields:
+                return None
+            found = set()
+            for d in decls.get(names[-1], ()):
+                m = re.search(rf"^(?:(?:const|volatile|static|extern|register)\s+)*(\w+)\s*(?:[^;]*?[,\s*])?"
+                              rf"(\**)\s*{names[-1]}\s*((?:\[[^\]]*\])*)\s*(:)?", d)
+                if not m or m.group(4):
+                    return None
+                depth = len(m.group(2)) + m.group(3).count("[") - subs
+                found.add(m.group(1) if depth == 0 else f"{m.group(1)}{'*' * depth}")
+            return found.pop() if len(found) == 1 else None
+
+        ranges = {"u8": (0, 0xff), "s8": (-0x80, 0x7f), "char": (-0x80, 0x7f), "u16": (0, 0xffff),
+                  "s16": (-0x8000, 0x7fff), "short": (-0x8000, 0x7fff), "u32": (0, 0xffffffff),
+                  "s32": (-0x80000000, 0x7fffffff), "int": (-0x80000000, 0x7fffffff),
+                  "long": (-0x80000000, 0x7fffffff), "BOOL": (-0x80000000, 0x7fffffff),
+                  "fx32": (-0x80000000, 0x7fffffff)}
+        a = typ(lhs)
+        if a is None:
+            return False
+        num = re.fullmatch(r"(-?)\s*(0[xX][0-9a-fA-F]+|\d+)[uUlL]*", rhs)
+        if num:
+            v = int(num.group(2), 0) * (-1 if num.group(1) else 1)
+            return a in ranges and ranges[a][0] <= v <= ranges[a][1]
+        b = typ(rhs)
+        if b is None:
+            return False
+        if a == b:
+            return True
+        return a in ranges and b in ranges and ranges[a][0] <= ranges[b][0] and ranges[b][1] <= ranges[a][1]
+
+    @staticmethod
     def _declarations(lines: list[str], src) -> dict[str, str]:
         """Declaration text of each name declared in the file (file-scope and
         body declarations) or the function's parameter list."""
@@ -1606,6 +1666,14 @@ class Search:
         return out
 
     def _fold_assignments(self, lines: list[str], src) -> list[tuple[str, str]]:
+        """`A = E;` followed by a line that uses E: the assignment moves into
+        that use as `(A = E)` (the board's `f(.., A = E, ..)` folds). Only
+        where it keeps the program's meaning: the next line is an
+        expression statement, `if`, `switch` or `return` (not a loop
+        test), the use is evaluated unconditionally (no `&&`, `||` or `?`
+        before it), the line does not otherwise read or write A or assign
+        anything, and the only calls in it are the ones the use is an
+        argument of (another call could observe the store)."""
         out = []
         lo, hi = src.body
         for i in range(lo, hi - 1):
@@ -1616,13 +1684,63 @@ class Search:
             if not rhs or "(" in rhs or "++" in rhs or "--" in rhs:
                 continue
             nxt = strip_comment(lines[i + 1])
+            if re.match(r"\s*(while|for|do|else|case|default)\b|\s*\w+\s*:(?!:)", nxt) or not nxt.rstrip().endswith((";", "{", ")")):
+                continue
             pat = re.compile(r"(?<![\w.>])" + re.escape(rhs) + r"(?![\w(\[])")
             k = pat.search(nxt)
-            if not k or "(" not in nxt[:k.start()]:
+            if not k or "(" not in nxt[:k.start()] or lines[i + 1][k.start():k.end()] != rhs:
                 continue  # only as an argument or inside an expression after a call paren
+            # The full expression holding the use: an if/switch condition,
+            # else the statement. What follows it (a braceless if body) runs
+            # after the store either way.
+            end = len(nxt)
+            c = re.match(r"\s*(if|switch)\s*\(", nxt)
+            if c:
+                depth = 0
+                for p in range(c.end() - 1, len(nxt)):
+                    depth += {"(": 1, ")": -1}.get(nxt[p], 0)
+                    if depth == 0:
+                        end = p + 1
+                        break
+                if k.end() > end:
+                    continue
+            before, after = nxt[:k.start()], nxt[k.end():end]
+            # `X = <use>`: one leading assignment, whose store comes after
+            # the use either way (the board's chained `X = A = 0`).
+            head = re.match(r"(\s*)([^=;()]*(?:\([^()]*\)[^=;()]*)*[^=!<>+\-*/%&|^])=(?!=)", before)
+            if head and not c:
+                x = head.group(2).strip()
+                if re.search(rf"(?<![\w.>]){re.escape(lhs)}(?![\w(\[])", x) or \
+                        re.search(rf"(?<![\w.>]){re.escape(x)}(?![\w(\[])", lhs):
+                    continue
+                before = before[head.end():]
+            if re.search(r"&&|\|\||\?", before):
+                continue  # the use may not be evaluated
+            rest = before + " @ " + after
+            if re.search(r"(?<![=!<>])=(?!=)|\+\+|--|[-+*/%&|^]=|<<=|>>=", rest.replace("==", "  ").replace("!=", "  ")
+                         .replace("<=", "  ").replace(">=", "  ")):
+                continue  # another assignment in the line
+            if re.search(r"(?<![\w.>])" + re.escape(lhs) + r"(?![\w(\[])", rest):
+                continue  # the line reads A too: order would change
+            depth, enclosing = 0, set()
+            for p in range(k.start() - 1, -1, -1):  # calls whose argument list holds the use
+                c = nxt[p]
+                if c == ")":
+                    depth += 1
+                elif c == "(":
+                    if depth:
+                        depth -= 1
+                    else:
+                        call = re.search(r"([A-Za-z_]\w*)\s*$", nxt[:p])
+                        if call:
+                            enclosing.add(p)
+            calls = [c.end() - 1 for c in re.finditer(r"\b(?!(?:if|switch|return|sizeof)\b)[A-Za-z_]\w*\s*\(", nxt[:end])]
+            if any(c not in enclosing for c in calls) or "(*" in nxt[:end]:
+                continue  # another call could see A before or after the store
+            if not self._value_kept(lhs, rhs, lines, src):
+                continue  # (A = E) has A's type: it must hold every value of E
             l2 = lines[:]
-            l2[i + 1] = lines[i + 1][:k.start()] + f"{lhs} = {rhs}" + lines[i + 1][k.end():] \
-                if lines[i + 1][k.start():k.end()] == rhs else lines[i + 1]
+            l2[i + 1] = lines[i + 1][:k.start()] + f"({lhs} = {rhs})" + lines[i + 1][k.end():]
             del l2[i]
             out.append(("\n".join(l2), f"fold '{lhs} = {rhs}' into line {i + 2}"))
         return out

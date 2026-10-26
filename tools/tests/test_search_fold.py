@@ -166,3 +166,39 @@ class LocalStructObjectTests(unittest.TestCase):
         for t, why in m.moves(src):
             lines = [l.strip() for l in t.splitlines()]
             self.assertLess(lines.index("w.a.a = 2;"), lines.index("take(w.buf34, &w.a);"), why)
+
+
+class FoldAssignmentSafetyTests(unittest.TestCase):
+    HDR = "typedef struct { s32 tcnt; u8 small; u32 bf : 3; } LT;\n"
+
+    def fold(self, first, nxt):
+        text = (self.HDR + "void subject(s32 cnt, s32 p, u8 *q, u8 b)\n{\n    s32 x;\n    LT lt;\n"
+                f"    {first}\n    {nxt}\n}}\n")
+        m = search.Search.__new__(search.Search)
+        m.func = "subject"
+        got = [t.split("\n")[5].strip() for t, _ in m._fold_assignments(text.split("\n"), search.Source(text, "subject"))]
+        return got[0] if got else None
+
+    def test_inserted_assignment_is_parenthesized_next_to_operators(self):
+        self.assertEqual(self.fold("lt.tcnt = cnt;", "if (cnt != 0) f(1);"), "if ((lt.tcnt = cnt) != 0) f(1);")
+        self.assertEqual(self.fold("lt.tcnt = cnt;", "if (cnt == 2) f(1);"), "if ((lt.tcnt = cnt) == 2) f(1);")
+        self.assertEqual(self.fold("lt.tcnt = cnt;", "if (p < cnt) f(1);"), "if (p < (lt.tcnt = cnt)) f(1);")
+        self.assertEqual(self.fold("lt.tcnt = cnt;", "f(cnt + 1);"), "f((lt.tcnt = cnt) + 1);")
+
+    def test_no_fold_where_the_use_may_not_run(self):
+        self.assertIsNone(self.fold("lt.tcnt = cnt;", "if (p && cnt) f(1);"))
+        self.assertIsNone(self.fold("lt.tcnt = cnt;", "if (p ? cnt : 0) f(1);"))
+        self.assertIsNone(self.fold("lt.tcnt = cnt;", "if (p) f(cnt);"))
+        self.assertIsNone(self.fold("lt.tcnt = cnt;", "while (x < cnt) x++;"))
+
+    def test_no_fold_that_reorders_against_reads_or_calls(self):
+        self.assertIsNone(self.fold("lt.tcnt = cnt;", "f(lt.tcnt, cnt);"))
+        self.assertIsNone(self.fold("lt.tcnt = cnt;", "f(g(), cnt);"))
+
+    def test_assignment_value_must_keep_the_right_side(self):
+        self.assertIsNone(self.fold("lt.small = cnt;", "f(cnt);"))   # s32 into u8: truncates
+        self.assertIsNone(self.fold("b = x;", "f(x);"))              # codex-b's fixture
+        self.assertIsNone(self.fold("lt.bf = b;", "f(b);"))          # bitfield
+        self.assertIsNone(self.fold("lt.small = 300;", "f(300);"))
+        self.assertEqual(self.fold("lt.tcnt = b;", "f(1, b);"), "f(1, (lt.tcnt = b));")
+        self.assertEqual(self.fold("lt.small = 0;", "*(u16 *)(q + 4) = 0;"), "*(u16 *)(q + 4) = (lt.small = 0);")
