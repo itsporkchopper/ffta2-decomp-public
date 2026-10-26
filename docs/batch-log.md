@@ -2251,3 +2251,27 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   warnings. Current-tool final checks preserve all14 own sources.
   Upstream98fec is independently parent-verified MATCH124B, with no new A
   credit.
+- Batch 904 (mid, 1/15): All15 covered; existingregistered660-byte sp1p6
+  MATCH separatelypreserved, no newcredit. One serial600-second-budget/-j2
+  safemode search per14unmatched seeds; new/reusedcounts
+  separatelyrecorded. Fixedmwcc originalmachinebehavior controls validity;
+  portability-only signedoverflow rewrites do not forcebaseline
+  replacement. Validbaselines win ties. Actualcallee ABI reviewed,
+  including source-first09650 and SIX/NINE/ELEVENword calls;
+  originalconditionaluninitialized andcapacitylimitations preserved. After
+  explicit resume, all15 current source hashes equal reviewed selected
+  candidates; fresh current-tool score/check passed unchanged. All14 pre-
+  pause searches reused honestly with zero new searches/variants after
+  resume; 909 remains prepared and unstarted pending root refill.
+- Batch 906 (mid, 0/15): Select lowest valid fixed-mwcc machine-equivalent
+  draft, preserving original fullword/byte register-shift behavior, ABI,
+  aliases and accesses; do not require portability-only rewrites. Actual
+  helper ABI and effects govern hidden-result structs, eight/twelve-word
+  renderer calls, indirect callbacks and cleanup/reload order; preserve
+  original conditional-uninitialized fields and aliases. All fifteen
+  selected seeds received required600-second-budget/-j2 safe searches
+  using pragma/wide/order/decl/mutate; natural exhaustion counts. Sixteen
+  total runs include the earlier bdd30 guarded10 auxiliary run plus the
+  separate selected raw6 run after fixedcompiler policy correction.
+  EarlierClaude180s evidence has no new time/variant credit. Tool merges
+  recorded by exact launch/after/final hashes.

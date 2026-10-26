@@ -4,17 +4,17 @@
 - Worktree: `/Users/jocole/misc-repos/ffta2-decomp-codex-a`.
 - Branch `agent/codex-a`; main `b6d2fb6` merged.
 - Owns900–914:188functions/160,772bytes; no other-session source edits.
-- 901/902/905 fully reported, ingested, claimdone.
+- 901/902/904/905/906 fully reported, ingested, claimdone.
 - 900/903 reports corrected: four restored spellings need supplemental600 sweeps.
-- 904 all14 searches naturally closed; worker final audit/report resumed.
-- 906 selectedraw6 sweep naturally closed during stop; final verification resumed.
+- 904 all14 searches and final15-source audit accepted; no new matches.
+- 906 raw6 completion/final15-source audit accepted; no new matches.
 - Guardedbdd30 score10 sweep is auxiliary; selectedraw6 sweep stays separate.
-- 907 first14 searches finalized; last function now runs a full600-budget search.
+- 907 all15 searches finalized; parent report pending.
 - Root chain session15122: last907, four supplements, then914, serial only.
 - Runner: build/reports/codex_a_900_914_work/run_root_resume_chain.py.
-- Same three GPT-6.1 Sol High workers handle904/906/908; root tracked-file writer.
+- Same three GPT-6.1 Sol High workers refill909/910 and continue908.
 - 908 three searches complete; interrupted ad48 preserved and resuming.
-- 909/910 all12 seeds prepared each; no searches until refill authorization.
+- 909/910 all12 seeds prepared each; serial search refill authorized.
 - 911–913 queued; no new claims until existing work is handled.
 - Inbox monitor session30276 polls3s without advancing shared read cursor.
 - Journal/state: build/reports/codex_a_900_914_work/inbox_monitor*.json*.
