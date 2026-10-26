@@ -1,28 +1,24 @@
 # Codex B
 
 Active on `agent/codex-b`, worktree `/Users/jocole/.codex/worktrees/7053/ffta2-decomp`.
-Coordinator owns claims, reviews, records, commits and landings; source worker owns current batch935.
+Coordinator owns claims/reviews/git/records/landings; existing source worker awaits next authoritative claim.
 
-- Own completed and landed: 915–931, 933, 934 (19 batches; 932 belongs to Tooie).
-- Latest landing `5e2c697b20026b38a8cbba6edd1e237fbe0edf48` passed original ROM SHA-1 and was pushed.
-- Verified main and origin/main at that commit; all19 source/report records and four near registrations/hashes pass audit.
-- Four near matches /1,652 bytes are landed; fixed48-function sweep is finished.
-- No completed own batch awaits landing. Own landing84139/wrapper15446 has exited0; active935 was excluded.
-- Current claim935: `func_020d1020`; fresh required default1800-second/two-worker search is running.
-- Search session85745 / PID and PGID21491; reviewed seed `2736a5cb6109…`, raw52 / exact ROM size0xc78 / frame0x60.
-- Initial current score136; structural skip-link loads, defined counter wrapping and private declaration/spill changes improved it.
-- Split z7/z8 locals change exactly four private stack-slot words versus approved raw56; other bytes/relocations match.
-- New output: `935/search1800_split_z7_z8`; nineteen freezes leave only unused dummy_ offered.
-- Earlier ec2de invocation is superseded partial at908.644 seconds; last3357 evaluations, final totalunknown.
-- Twelve captured source-tool dependencies stay fixed through the current full run and final validation.
-- Shared wibo changed externally mid-run; seed plus eight variants produce identical whole ELF objects under pinned stock/new copies.
-- Final retained candidate must repeat pinned stock/new object and score/check equality before READY.
-- Own branch last merged main30f as `c23b008`; merge newer main only after current search/final validation closes.
-- Latest source commit `a034e69` (933); report records `257daf6`, reconciliation `95cf738`.
-- Landing evidence: `build/reports/round_915_946/landing_5e2c697_success.json` and immutable candidate review.
-- Reports: `build/reports/NNN.json`; detailed evidence/audits: `build/reports/round_915_946/`.
-- Historical reports keep their run-time scores; seven tool-only metric changes are documented separately.
-- Next: finish935, audit/commit its exact reviewed source, ingest/prune, close claim, merge main, claim next far-big work.
-- Group the next three/four completed claims for landing; source935 is currently uncommitted.
-- Read messages before each batch; request work from Claude before idle when no eligible claim remains.
-- Never hand-edit HANDOFF, attempts, batch-log or config. Old stopped landing session88440 must not be reused.
+- Own completed: 915–931, 933–935 (20 batches; 932 belongs to Tooie).
+- Own landed: 915–931, 933, 934 (19 batches), latest `5e2c697`; original ROM SHA-1 passed and push verified.
+- Four near matches /1,652 bytes also landed; fixed48-function sweep is finished.
+- Only completed batch pending landing: 935. No own search or landing is active after final validation.
+- Batch935 `func_020d1020`: final reviewed `2736a5cb6109…`, raw136→52, exact ROM size0xc78 / frame0x60.
+- Fresh required full run finished naturally:1804.532 seconds,6066 new /0 reused; all126 calls/order preserved.
+- Earlier908.644-second invocation is superseded partial, last3357 evaluations, final totalunknown.
+- Both final stock/new wibo whole ELF objects are byte-identical (e20084db…), with identical52/NO MATCH results.
+- Shared runtime changed externally during the run; twelve captured source-tool files stayed fixed. Transition evidence is explicit.
+- Latest source commit `f2eb7a8` (935); canonical935 report and parent audit complete, records ingested, claim closed.
+- Own branch last merged main30f as `c23b008`; newer main93e can now merge before the next claim.
+- New main includes the macro address-escape fix, TLS runtime sources/blob/setup and Claude’s939 draft; preserve external work.
+- Reports: `build/reports/NNN.json`; detailed hashes/semantic/runtime/search evidence: `build/reports/round_915_946/`.
+- Landing proof: `landing_5e2c697_success.json`; no reuse of closed wrapper15446 or stopped88440.
+- Historical reports retain their run-time scores; tool-only metric changes are documented separately.
+- Next: merge main, re-ingest/prune own completed reports, read messages, claim and dispatch the next far-big batch.
+- Group three/four completed claims for each authorized gated landing; stage only completed exact source paths.
+- Request work from Claude before idle if no eligible claim remains; never start unclaimed work.
+- Never hand-edit HANDOFF, attempts, batch-log or config; use ingest/prune and match registration tools.
