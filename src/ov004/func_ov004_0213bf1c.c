@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_lifetimes off
+#pragma opt_common_subs off
 
 typedef struct {
     s16 x;
@@ -158,12 +159,14 @@ w2:
                 spare = *(u16 *)(lim + 2);
                 v = 0xac31;
                 break;
-            case 10:
-                data_02131cd8 = *(u16 *)(lim + 2);
+            case 10: {
+                u32 amount = *(u16 *)(lim + 2);
+                data_02131cd8 = amount;
                 data_02131cc0 = 0x1be9;
-                func_020bd290(*(u16 *)(lim + 2));
+                func_020bd290(amount);
                 v = 0xac30;
                 break;
+            }
             }
             data_02131cc4 = i + 0x1bd8;
             x = func_ov004_021392c0(a, spare);

@@ -1,7 +1,7 @@
 #include "types.h"
-#pragma opt_propagation off
-#pragma opt_lifetimes off
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 
 typedef struct { s16 x, y; } P;
 typedef struct { u16 a; u16 h2; s32 f4; s32 f8; s32 fc; u8 pad[0x44 - 0x10]; s32 f44; s32 pad48; s32 f4c; } Q;
@@ -95,17 +95,17 @@ void func_ov003_021352f4(Self *self, s32 flag, P *tbl, s32 idx)
     P *tp;
     T8 *b;
     T8 *e;
-    s32 ex0;
-    s32 ey0;
     s32 v14;
     s32 v10;
+    s32 ex0;
     s32 a7;
-    s32 a8;
     s32 a11;
+    s32 ey0;
     s32 a6;
     Q *q0;
     s32 i;
     s32 w;
+    s32 a8;
     s32 j;
     s32 handle;
 
@@ -125,19 +125,19 @@ void func_ov003_021352f4(Self *self, s32 flag, P *tbl, s32 idx)
     data_ov003_0213f0a0->f12c = tp->y << 12;
     data_ov003_0213f0a0->f120 = (t[sel].x - b[mi].x) * 2;
     data_ov003_0213f0a0->f124 = (tp->y - e->y) * 2;
-    v14 = (t[sel].x - 0x80) << 12;
     v10 = (tp->y - 0x4a) << 12;
     g = data_ov003_0213f0a0;
     q0 = g->a1c4[0];
     a7 = ((b[mi].x * 2 - t[sel].x) << 12) - g->ec;
+    v14 = (t[sel].x - 0x80) << 12;
     ex0 = g->ec;
     a8 = ((e->y * 2 - tp->y) << 12) - g->f0;
     ey0 = g->f0;
     q0->f4 = tbl[idx].x << 12;
     q0->f8 = tbl[idx].y << 12;
-    a11 = (0x80 - g->f120) << 12;
     a6 = (0x4a - g->f124) << 12;
     i = (flag == 0) ? 0x100 : 0;
+    a11 = (0x80 - g->f120) << 12;
     q0->pad48 = H8(data_ov003_0213f0a0)->f360[idx].f24;
     H8(data_ov003_0213f0a0)->f39c = 1;
     goto cond;

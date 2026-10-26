@@ -94,8 +94,8 @@ body:
         break;
     }
     case 2:
-        x = s->f4;
-        y = s->f8;
+        x = ((volatile Slot *)s)->f4;
+        y = ((volatile Slot *)s)->f8;
         break;
     }
     func_020015a4((u8 *)s + 0x14, (u8 *)s + 0x14, x / 100, -(y + s->fc) / 100, -s->f48);

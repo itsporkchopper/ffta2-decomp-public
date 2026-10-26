@@ -123,21 +123,20 @@ u32 func_020d3f10(S *s, void *rd)
             s32 d = s->f3f * 0xc;
             s32 t = d + (a + b);
             void *p = func_0201f134(6, t >= 0 ? t : -t, 5, 1);
-            Ec *q;
-            Er *w;
             func_02009594(p, 0, t);
             s->p74 = (Ee *)p;
-            s->p78 = w = (Er *)((u8 *)p + a);
-            s->p7c = q = (Ec *)((u8 *)w + b);
+            s->p78 = (Er *)((u8 *)p + a);
+            s->p7c = (Ec *)((u8 *)p + a + b);
+            ec = s->p7c;
             i = 0;
             goto c0;
         b0:
-            q->h4 = s->h4;
-            q->h6 = s->h6;
-            q->h8 = s->h8;
-            q->ha = s->ha;
+            ec->h4 = s->h4;
+            ec->h6 = s->h6;
+            ec->h8 = s->h8;
+            ec->ha = s->ha;
             i++;
-            q++;
+            ec++;
         c0:
             if (i < s->f3f) goto b0;
         }
@@ -301,20 +300,21 @@ u32 func_020d3f10(S *s, void *rd)
         {
             s32 a;
             s32 b;
-            s32 f;
             s32 d;
-            s32 k;
-            k = c.h[0];
+            s32 f;
+            ec->h2 = c.h[0];
             a = 0x200 - s->h4;
-            ec->h2 = k;
+            b = s->h8 - 0x200;
             d = 0x100 - s->h6;
             f = s->ha - 0x100;
-            b = s->h8 - 0x200;
-            k = 100 - k;
-            ec->h4 = 0x200 - (a + a * k / 100);
-            ec->h8 = b + b * k / 100 + 0x200;
-            ec->ha = f + f * k / 100 + 0x100;
-            ec->h6 = 0x100 - (d + d * k / 100);
+            a = a + a * (100 - ec->h2) / 100;
+            b = b + b * (100 - ec->h2) / 100 + 0x200;
+            d = d + d * (100 - ec->h2) / 100;
+            f = f + f * (100 - ec->h2) / 100 + 0x100;
+            ec->h4 = 0x200 - a;
+            ec->h8 = b;
+            ec->h6 = 0x100 - d;
+            ec->ha = f;
         }
         break;
     case 15:

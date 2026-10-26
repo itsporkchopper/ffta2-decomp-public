@@ -23625,3 +23625,9 @@ src/main/func_02098fec.c:
 src/main/func_020d29d4.c:
     complete
     .text       start:0x020d29d4 end:0x020d399c
+src/main/func_020d3f10.c:
+    complete
+    .text       start:0x020d3f10 end:0x020d47a8
+src/main/func_02108e84.c:
+    complete
+    .text       start:0x02108e84 end:0x0210a230
