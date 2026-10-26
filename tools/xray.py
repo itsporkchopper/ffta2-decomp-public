@@ -15,7 +15,11 @@ one gets.
     xray.py sched FUNC [SRC]   the instruction scheduler's decisions: for each
                                block, the first pick the ROM made the other
                                way round and which key decided it
-    xray.py raw FUNC [SRC]     compile SRC (default the draft) with the
+    xray.py passes FUNC [SRC]  every coloring pass, the spilled ones too, with
+                               the spill picks (cost, degree) and what
+                               was spilled
+    xray.py raw FUNC [SRC] [--passes]
+                               compile SRC (default the draft) with the
                                patched compiler and print the raw dump
 
 mwccarm colors registers like the CodeWarrior PPC backend
@@ -419,7 +423,7 @@ def simulate(p: Pass, number=None, drop=(), info=None) -> "tuple[list, dict]":
 
 # -- compile and map ---------------------------------------------------------
 
-def run(func: str, src: Path | None):
+def run(func: str, src: Path | None, all_passes: bool = False):
     sys.path.insert(0, str(TOOLS))
     from match import CC_FLAGS, compiler_for, include_dirs, load_symbols, source_path
     if compiler_for(func) != "2.0/sp1p5":
@@ -436,7 +440,7 @@ def run(func: str, src: Path | None):
     with tempfile.TemporaryDirectory() as tmp:
         dump = Path(tmp) / "xray.txt"
         obj = Path(tmp) / "out.o"
-        env = dict(os.environ, MWCC_XRAY=str(dump))
+        env = dict(os.environ, MWCC_XRAY=str(dump), MWCC_XRAY_ALL="1" if all_passes else "0")
         r = subprocess.run([str(WIBO), str(exe), *flags, "-c", str(path), "-o", str(obj)],
                            capture_output=True, text=True, cwd=ROOT, env=env)
         if r.returncode or not dump.exists():
@@ -829,13 +833,13 @@ def why(d: dict, x: dict, y: dict) -> str:
     return "all keys equal; it comes first in program order (source order)"
 
 
-def sched_summary(func: str) -> str:
+def sched_summary(func: str, src: Path | None = None) -> str:
     """One line for match.py brief: the first explained inversion."""
     if compiler_for_func(func) != "2.0/sp1p5":
         return ""
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
-        sched_report(func, None)
+        sched_report(func, src)
     lines = out.getvalue().splitlines()
     for k, l in enumerate(lines):
         if l.startswith("ours puts"):
@@ -979,13 +983,37 @@ def sched_report(func: str, src: Path | None) -> int:
     return 0
 
 
-def summary(func: str) -> str:
+def passes_report(func: str, src: Path | None) -> int:
+    """Every coloring pass, the spilled ones included: push order, what
+    each vreg got, and in a spilled pass which ones were spilled and why
+    (the spill pick: lowest cost / degree when nothing simplifies)."""
+    path, sym, ps, final, _ = run(func, src, all_passes=True)
+    for k, p in enumerate(ps, 1):
+        info = {}
+        order, col = simulate(p, info=info)
+        actual = {v: c for v, (c, f) in p.color.items()}
+        same = all(col.get(v) == actual[v] for v in col)
+        print(f"pass {k}: {len(p.nodes)} vregs, K={p.k}, {'spilled' if not p.ok else 'colored'}; "
+              f"simulation {'reproduces' if same else 'DIFFERS FROM'} it")
+        picks = [v for v in p.push if info.get(v, (0, ''))[1] == "spill pick"]
+        spilled = [v for v, c in actual.items() if c < 0]
+        for v in picks:
+            n = p.nodes[v]
+            print(f"  spill pick v{v} {n['name'] or '(temp)'}: cost {n['cost']}, degree {info[v][2]} at start, "
+                  f"sweep {info[v][0]}{'  -> spilled' if v in spilled else '  -> got ' + rname(actual[v])}")
+        for v in spilled:
+            if v not in picks:
+                print(f"  spilled v{v} {p.nodes[v]['name'] or '(temp)'}")
+    return 0
+
+
+def summary(func: str, src: Path | None = None) -> str:
     """One line for match.py brief: the mismatched vregs, or ''."""
     if compiler_for_func(func) != "2.0/sp1p5":
         return ""
-    path, sym, ps, final, _ = run(func, None)
+    path, sym, ps, final, _ = run(func, src)
     p = ps[-1]
-    votes = rom_votes(func, None, p, final)[0]
+    votes = rom_votes(func, src, p, final)[0]
     want = {v: c.most_common(1)[0][0] for v, c in votes.items()}
     actual = {v: c for v, (c, f) in p.color.items()}
     bad = mismatches(actual, want)
@@ -1012,8 +1040,12 @@ def main() -> int:
     if a[0] == "sched":
         return sched_report(a[1], Path(a[2]) if len(a) > 2 else None)
     if a[0] == "raw":
-        print(run(a[1], Path(a[2]) if len(a) > 2 else None)[4], end="")
+        allp = "--passes" in a
+        a = [x for x in a if x != "--passes"]
+        print(run(a[1], Path(a[2]) if len(a) > 2 else None, allp)[4], end="")
         return 0
+    if a[0] == "passes":
+        return passes_report(a[1], Path(a[2]) if len(a) > 2 else None)
     show_all = "--all" in a
     fast = "--fast" in a
     a = [x for x in a if x not in ("--all", "--fast")]

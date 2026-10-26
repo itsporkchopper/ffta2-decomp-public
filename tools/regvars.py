@@ -138,7 +138,7 @@ def report(func: str, src: Path | None, mwcc: str) -> int:
     return 1
 
 
-def summary(func: str, mwcc: str) -> str:
+def summary(func: str, mwcc: str, src: Path | None = None) -> str:
     """One line for brief: `name ours->ROM` per attributed variable."""
-    found, _, _ = attribute(func, None, mwcc)
+    found, _, _ = attribute(func, src, mwcc)
     return ", ".join(dict.fromkeys(f"{n} {x}->{y}" for n, _, _, x, y, _ in found))

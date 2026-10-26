@@ -77,7 +77,7 @@ typedef struct C {
     u32 f1c;
 } C;
 
-extern s16 data_02114774[];
+extern const volatile s16 data_02114774[];
 extern double func_02017014(double, double);
 extern K *func_020e8ce8(S4 *, u32);
 extern P0 *func_020e8cb4(P0 *, u32);
@@ -92,12 +92,13 @@ extern void func_020835a4(s32, void *, void *, u32);
 
 #define FX(e) ((s32)(((e) > 0.0f) ? (0.5f + 4096.0f * (e)) : (4096.0f * (e) - 0.5f)))
 
+#define FXM(a, b) ((s32)(((s64)(a) * (b) + 0x800) >> 12))
 static inline s32 fxm(s32 a, s32 b)
 {
     return (s32)(((s64)a * b + 0x800) >> 12);
 }
 
-void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, volatile s16 lv, void (*volatile cb)(M *, void *, void *), u32 a204, u32 a208, u32 a20c)
+void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, s16 lv, void (*cb)(M *, void *, void *), u32 a204, u32 a208, u32 a20c)
 {
     M m;
     C c;
@@ -105,7 +106,6 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, volatile s16 lv
     M m120;
     M mf0;
     M mc0;
-    u32 pc2;
     s32 dd;
     s32 dv[5];
     s32 pA;
@@ -123,7 +123,6 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, volatile s16 lv
     s32 x, y, z, v3, v4, fx4, fx8;
     s32 cR, cG, cB, c2R, c2G, c2B;
     s32 pf4;
-    s32 lvv;
     s32 w;
     K *r4;
     K *k0;
@@ -142,6 +141,7 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, volatile s16 lv
     enum { DX_MIN = (-2147483647 - 1), DX_MAX = 2147483647 } dx;
     float mx;
     s32 pR, pG, pBl;
+    s32 ft;
     while (node != 0) {
     m = *mat;
     k0 = node->k;
@@ -204,8 +204,7 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, volatile s16 lv
     cR = (r6->h24 & 0x1f) << 12;
     cG = ((r6->h24 >> 5) & 0x1f) << 12;
     cB = ((r6->h24 >> 10) & 0x1f) << 12;
-    lvv = lv;
-    amt = (((s32)r6->f0.a * lvv) / 31) << 12;
+    amt = (((s32)r6->f0.a * lv) / 31) << 12;
     B = r6->f0.b;
     blend = r6->f0.c;
     if (B == 0) blend = 0;
@@ -234,7 +233,7 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, volatile s16 lv
         pR = (pc & 0x1f) << 12;
         pG = ((pc >> 5) & 0x1f) << 12;
         pBl = ((pc >> 10) & 0x1f) << 12;
-        pA = ((s32)r5->f0.a * lvv) / 31;
+        pA = ((s32)r5->f0.a * lv) / 31;
         pB = r5->f0.b;
         pC = r5->f0.c;
         if (pB == 0) pC = 0;
@@ -286,7 +285,8 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, volatile s16 lv
     {
         s32 q = ((ang >> 12) * 0xffff) / 360;
         s32 idx = (u16)q >> 4;
-        func_0200169c(&mc0, data_02114774[idx * 2], data_02114774[idx * 2 + 1]);
+        s32 c1 = data_02114774[idx * 2 + 1];
+        func_0200169c(&mc0, data_02114774[idx * 2], c1);
     }
     {
         s32 a = node->b20 << 12;
@@ -307,15 +307,10 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, volatile s16 lv
     c.f14 = amt >> 12;
     c.f1c = a204;
     if (node->pal != 0 && B != 0 && a208 != 0 && c.p0 != 0) {
-        s32 gr, gg, gb;
         u32 i;
         s32 ent;
         s32 R, G, Bb;
         pp = (u16 *)((u8 *)self->f0 + (self->f0->h4 << 4) + (c.p0->h2 << 4));
-        gg = c2G >> 12;
-        gr = c2R >> 12;
-        gb = c2B >> 12;
-        pc2 = (u16)(gr | (gg << 5) | (gb << 10));
         i = 0;
         goto c3;
     b3:
@@ -324,26 +319,40 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, volatile s16 lv
         R = ent & 0x1f;
         Bb = (ent >> 10) & 0x1f;
         switch (B) {
-        case 1:
-            R += (fxm(c2R, blend) >> 12) / 31;
-            G += (fxm(c2G, blend) >> 12) / 31;
-            Bb += (fxm(c2B, blend) >> 12) / 31;
+        case 1: {
+            ft = FXM(c2R, blend);
+            ft = (ft >> 12) / 31;
+            R += ft;
+            ft = FXM(c2G, blend);
+            ft = (ft >> 12) / 31;
+            G += ft;
+            ft = FXM(c2B, blend);
+            ft = (ft >> 12) / 31;
+            Bb += ft;
             break;
-        case 2:
-            R -= (fxm(c2R, blend) >> 12) / 31;
-            G -= (fxm(c2G, blend) >> 12) / 31;
-            Bb -= (fxm(c2B, blend) >> 12) / 31;
+        }
+        case 2: {
+            ft = FXM(c2R, blend);
+            ft = (ft >> 12) / 31;
+            R -= ft;
+            ft = FXM(c2G, blend);
+            ft = (ft >> 12) / 31;
+            G -= ft;
+            ft = FXM(c2B, blend);
+            ft = (ft >> 12) / 31;
+            Bb -= ft;
             break;
+        }
         case 3:
             R = (R * (fxm(c2R, blend) >> 12)) / 31;
             G = (G * (fxm(c2G, blend) >> 12)) / 31;
             Bb = (Bb * (fxm(c2B, blend) >> 12)) / 31;
             break;
         case 4: {
-            s32 v = func_02048134(pc2);
-            R += (blend * ((v * gr) / 31 - R)) / 31;
-            G += (blend * ((v * gg) / 31 - G)) / 31;
-            Bb += (blend * ((v * gb) / 31 - Bb)) / 31;
+            s32 v = func_02048134((u16)((c2R >> 12) | ((c2G >> 12) << 5) | ((c2B >> 12) << 10)));
+            R += (blend * ((v * (c2R >> 12)) / 31 - R)) / 31;
+            G += (blend * ((v * (c2G >> 12)) / 31 - G)) / 31;
+            Bb += (blend * ((v * (c2B >> 12)) / 31 - Bb)) / 31;
             break;
         }
         }

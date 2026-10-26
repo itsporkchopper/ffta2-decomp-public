@@ -7,7 +7,7 @@ extern G data_02132ae0;
 extern void func_02102a88(s32 a, u32 b, s32 c, u32 d, u32 e, u32 f, u32 g, u32 h);
 extern u64 _u32_div_f(u32 a, u32 b);
 
-void func_0210ea44(u32 a, s32 b, u32 c, s32 d, u32 e, s32 f, u32 g, u32 h, u32 i, u32 j, u32 k)
+void func_0210ea44(u32 a, s16 b, u32 c, s32 d, u32 e, s32 f, u32 g, u32 h, u32 i, u32 j, u32 k)
 {
     u32 base;
     u8 n;
@@ -15,7 +15,6 @@ void func_0210ea44(u32 a, s32 b, u32 c, s32 d, u32 e, s32 f, u32 g, u32 h, u32 i
     u32 pw;
     u32 digit;
     u64 quotient_remainder;
-    s16 neg = -1;
 
     if (a != 0 && b == 0) return;
     if (h != 0) base = 4;
@@ -23,7 +22,7 @@ void func_0210ea44(u32 a, s32 b, u32 c, s32 d, u32 e, s32 f, u32 g, u32 h, u32 i
     if (a != 0 && b > 0) {
         i = 5;
     } else if (a != 0 && b < 0) {
-        b = (s16)((s16)b * neg);
+        b *= -1;
         i = 6;
     }
     if (b > 0x3e7) {

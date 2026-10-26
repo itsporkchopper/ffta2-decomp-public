@@ -2933,3 +2933,66 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   removed; the last load/store pair matched with opt_propagation off plus
   a block-local pointer copy and handle temp ({ u8 *bp = buf; s32 h =
   a[1]; q.f8 = bp; if (h != -1) ... }).
+- Batch 987 (far-big, 0/1): A single-use temp holding an inline function's
+  result is forward-substituted away (vreg numbered after the outer
+  division temps); a #define macro into ONE shared function-level s32 temp
+  redefined in place (`t = FXM(a, b); t = (t >> 12) / 31; R += t;`) keeps
+  it a vreg numbered first, which fixed a fxm-result/smull-lo r1/r2 swap
+  in six blocks (func_020e91e8 46 -> 16). The lever is the in-place
+  redefinition through one shared temp: per-channel temps were substituted
+  (46), block-local per-case temps only partly kept (36), and the inline-
+  function form of the same code stayed at 46. Loop-invariant
+  subexpressions written inline in a loop body are hoisted to the
+  preheader even under opt_loop_invariants off; named locals computed
+  before the loop instead spilled a round earlier and took the wrong slot
+  (func_020e91e8 85 -> 51). mwccarm spill cost (decompiled FUN_00592340):
+  2*reads + writes - copies for named/CSE nodes, but 2*reads - 1 - copies
+  for nodes with flag 0x8000 (here d's temp, hoisted invariants, block-
+  local temps), reads counted once per call-free segment, weights from
+  block+0x24; the shared build/xray exe now drops spilled passes, so build
+  a private copy (xray.OUT_DIR/SRC_DIR override) to see pass-0 spill
+  picks.
+- Batch 949 (near, 5/15): After a manual respelling that scores worse, run
+  a quick pragma-subset sweep on it: func_ov007_0213e440 (i++ moved to
+  loop end 11 -> 0 with opt_common_subs off), func_020f12a4 (drop the
+  hoisted m=n copy 6 -> 0 with opt_loop_invariants off) and func_020c9f64
+  (outer row/id computed in the inner body 4 -> 0 with
+  propagation+loop_invariants off) all matched this way. mwcc splits long
+  straight-line blocks for scheduling by pcode count; xray's block list
+  shows where. In func_020f9f84 one of three identical trig blocks
+  scheduled its pool load late because the split fell inside it; removing
+  one propagation-off copy earlier (inline the first index local) moved
+  the split and matched. mvn rX,#0; smulbb; lsl/asr #16 instead of an rsb
+  negation is an s16 variable negated with x *= -1 (func_0210ea44: declare
+  the param s16 b).
+- Batch 950 (near, 1/1): A one-pair add/pool-ldr swap where the block is
+  scheduled only before RA: the ROM order comes from the after-RA
+  reschedule. mwccarm reruns it only on blocks that coloring, peephole or
+  branch opts insert into or delete from (block flag 8). Check for this by
+  simulating the after-RA pass on the xray DAG with physical WAR/WAW edges
+  added. Here the add's WAR edge to mov r0,r5 wins on uncovers before
+  height, which gave the ROM order exactly. Trigger used in
+  func_ov011_0213f77c: write the trailing byte store as a call argument,
+  func_02084af8(8, self->b605 = 6, 1). Its temp copy survives pre-RA
+  coalescing, coloring deletes it, and the block is rescheduled (2 -> 0,
+  same final code).
+- Batch 948 (near, 6/15): Narrow types on spilled params/locals change
+  post-RA spill scheduling: spill stores/reloads of a narrow param are
+  ordered like memory ops (matched func_020a67a4 s16 x,s16 y,u8 fl;
+  func_020934d0 u8 y + u16 h; func_020c9ae8 u16 t; func_020b6b4c u8 b14
+  plus u8 callee return). Check the callers' and callees' types, then try
+  every narrowing combination of the spilled params. xray what-ifs map
+  straight to source: 'merge vN into an existing local' matched
+  func_02050fd8 (a = o->w14; reuse a multiply-assigned s32), and 'make it
+  live across blocks' matched func_020af900 (assign the local in both
+  if/else arms). xray sched: score-2 diffs often come from post-RA blocks
+  (spill code). Check the pressure flag (press 1) and the uncovers key:
+  moving a statement can change the register pressure and with it the pre-
+  RA order of another call's arguments (func_0208ce30). func_020934d0
+  deliberately reverses batch 901's fullword y: u8 x/y (byte stores to
+  *oa/*ob, cx/cy reloaded from u8 fields, sibling func_02093240 declares
+  func_020932d4 coords u8) and u16 h (func_020c610c passes u16 n); s16 x/y
+  also match. Callers' extern prototypes (func_020c610c u32 b,c;
+  func_020c9e0c void *t; func_020a6fd4 s32 x,y,fl) were left alone.
+  func_020b6b4c keeps the draft's 3-arg func_020b7728 call: the ROM sets
+  r2 (s25), the callee reads only r0/r1.

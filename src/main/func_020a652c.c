@@ -7,7 +7,7 @@ extern u32 func_02086644(u32 a, u32 b, u32 c, u32 d);
 extern void func_020a64fc(Out *o);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-void func_020a652c(Grp *g, s32 x, s32 y, s32 fl, u8 a, s8 b)
+void func_020a652c(Grp *g, s16 x, s16 y, s8 fl, u8 a, s8 b)
 {
 //DECL
     u32 i;

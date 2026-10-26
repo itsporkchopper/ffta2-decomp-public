@@ -868,9 +868,15 @@ class Search:
 
     # -- decl
     def decl(self, text: str, cost: int, limit: int = 2000) -> tuple[str, int]:
+        # Permute single-name declarations: `s32 i, j, k;` would otherwise
+        # be one unmovable line (func_ov003_02137538 needed j before i).
+        orig_text = text
+        sp = Source(text, self.func)
+        if sp.body_ok:
+            text = "\n".join(split_decls(sp.lines, sp.body))
         m = self._model(text)
         if m is None:
-            return text, cost
+            return orig_text, cost
         src, lines, infos = m
         lo, hi = src.body
         idx = []
@@ -882,7 +888,7 @@ class Search:
             else:
                 break
         if len(idx) < 2 or idx != list(range(idx[0], idx[0] + len(idx))):
-            return text, cost
+            return orig_text, cost
         n = len(idx)
         if n <= 7:
             perms = list(itertools.permutations(range(n)))
@@ -904,7 +910,7 @@ class Search:
                 cands.append("\n".join(l2))
             if len(cands) >= limit:
                 break
-        best_t, best_c = text, cost
+        best_t, best_c = orig_text, cost
         for chunk in range(0, len(cands), 64):
             if self.ev.time_left() <= 0:
                 break
