@@ -50,14 +50,14 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
         curr_format = func_02014234(format_ptr, '%');
         if (curr_format == 0) {
             num_chars = func_02013fbc(format_ptr);
-            chars_written += num_chars;
+            chars_written = (s32)((u32)chars_written + (u32)num_chars);
             if (num_chars != 0 && !cb(ctx, format_ptr, num_chars)) {
                 return -1;
             }
             break;
         }
         num_chars = curr_format - format_ptr;
-        chars_written += num_chars;
+        chars_written = (s32)((u32)chars_written + (u32)num_chars);
         if (num_chars != 0 && !cb(ctx, format_ptr, num_chars)) {
             return -1;
         }
@@ -285,7 +285,7 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
                     return -1;
                 }
             }
-            return chars_written + n;
+            return (s32)((u32)chars_written + (u32)n);
     conversion_done:
 
         n = num_chars;
@@ -296,7 +296,7 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
                     return -1;
                 }
                 buff_ptr++;
-                num_chars--;
+                num_chars = (s32)((u32)num_chars - 1u);
             }
             if (n < format.width) {
                 do {
@@ -321,7 +321,7 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
                 n++;
             } while (n < format.width);
         }
-        chars_written += n;
+        chars_written = (s32)((u32)chars_written + (u32)n);
     } while (*format_ptr != 0);
 done:
     return chars_written;

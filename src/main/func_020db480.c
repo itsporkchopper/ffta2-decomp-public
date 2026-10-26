@@ -42,7 +42,7 @@ void func_020db480(O *o)
     a->f0 = data_0211dee8.f18;
     a->f4 = data_0211dee8.f1c;
     a->b8 = 1;
-    a->ha = o->fb8 + 0x36b0;
+    a->ha = (u32)o->fb8 + 0x36b0u;
     a->hc = 9;
     a->f1c = o;
     o->e.b0 = 0;
@@ -59,7 +59,7 @@ void func_020db480(O *o)
     func_02009594(&o->p, 0, 0x34);
     o->p.o28 = o;
     p = &o->p;
-    o->p.h24 = o->fb8 + 0xa410;
+    o->p.h24 = (u32)o->fb8 + 0xa410u;
     func_02009594(p, 0, 0x24);
     p->f0 = 1;
     p->f4 = 0;
@@ -85,7 +85,7 @@ void func_020db480(O *o)
     e->be = 0xff;
     e->bf = 1;
     e->f10 = &o->p;
-    o->h20a = o->fb8 + 0x36b0;
+    o->h20a = (u32)o->fb8 + 0x36b0u;
     func_020e5d28(o, (u8 *)o + 0xc0, 0x18);
     func_020e5d3c(o, 0xb, (s32)&o->e);
     func_020e5d3c(o, 0xe, 0x30000);

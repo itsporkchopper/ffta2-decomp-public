@@ -462,3 +462,26 @@ manifests and work; preserve their uncommitted changes.
   definitions and reports; obtain a new ownership split before starting
   another round. Use current attempts and the guide before revisiting a
   draft, and land through `tools/land.sh --push agent/codex-a`.
+
+## Tool R&D results (2026-10-25)
+
+- Census (`tools/census.py`, 2026-10-25): 275 unmatched functions over 4
+  bytes, all with drafts, 325,484 bytes. By kind of difference (bytes):
+  size 46.2% (87 functions), schedule 25.0% (89), mixed 17.6% (43),
+  registers 9.5% (49), slots 1.8% (7). 188 drafts have the exact ROM size.
+- Compiler versions and optimisation levels: the 35 drafts at score 4 or
+  less were scored under all 24 installed mwccarm versions (1.2, 2.0,
+  dsi lines) with -O4,p, -O4,s, -O3,p and -O2,p (3,360 compiles). None
+  scored lower than 2.0/sp1p5 -O4,p. The drafts were tuned under sp1p5,
+  so this does not rule out a function built with another version; it
+  found no case of one.
+- Size-mismatched drafts within 8 bytes (about 45): the instructions only
+  one side has are spread over ldr/str/add/mov/cmp/shifts with no common
+  pattern, so no single search mutation would fix many of them.
+- `search.py --focus` on three exact-size schedule drafts (order mode,
+  180 s): same best scores as unfocused runs; on two it ran out of legal
+  moves in seconds (statement order cannot fix those).
+- mwccarm -g leaves .text byte-identical (6 functions checked) and adds a
+  DWARF line table; `match.py lines` is built on it.
+- Batched compiles (`-nofail`, several sources per process) give identical
+  code, data and relocations; search throughput rose 1.8-3.8x.

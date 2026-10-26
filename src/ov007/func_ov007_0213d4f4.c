@@ -14,7 +14,7 @@ extern u32 func_020f5f80(u32 a, void *b, u32 c);
 extern u32 func_020f6028(u32 a);
 extern u32 func_020f5ff8(u32 a);
 
-u32 func_ov007_0213d4f4(u8 t, R *r)
+u32 func_ov007_0213d4f4(u32 t, R *r)
 {
     u8 buf[0x84];
     u32 n;

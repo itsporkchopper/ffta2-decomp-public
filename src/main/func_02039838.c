@@ -88,7 +88,7 @@ s32 func_02039838(O *o, s32 dt)
     s32 ret = 0;
     s32 sec;
     data_02128f3c = o;
-    o->f68 = (o->f68 + dt) & 0x7fffffff;
+    o->f68 = (s32)(((u32)o->f68 + (u32)dt) & 0x7fffffffu);
     sec = o->f68 >> 12;
     i = 0;
     goto c0;
@@ -196,9 +196,9 @@ c3:
     }
 b4c:
     if (o->f6d != 0) {
-        o->f74 += dt >> 12;
+        o->f74 = (s32)((u32)o->f74 + (u32)(dt >> 12));
         if (o->f74 < o->f70) goto finish;
-        o->f74 -= o->f70;
+        o->f74 = (s32)((u32)o->f74 - (u32)o->f70);
     } else {
         if (!o->b0) goto finish;
         {
@@ -218,7 +218,7 @@ b4c:
             u32 fb;
             mask = g->f224;
             sh = (u8)nxt - 1;
-            if (((mask & (1 << sh)) >> sh) != 0) {
+            if ((u32)sh < 32u && ((mask >> (u32)sh) & 1u) != 0) {
                 void (*fn)(u32, u32, u32, u32) = g->f204;
                 if (fn != 0) {
                     s32 cnt = g->f1ef;
@@ -229,7 +229,7 @@ b4c:
                         fn(g->f208, fb, g->f10[nxt], idx);
                     }
                 }
-                o->f74 = o->f74 + (o->f70 - 0x28);
+                o->f74 = (s32)((u32)o->f74 + ((u32)o->f70 - 0x28u));
             } else {
                 func_02039ce8(o, o->f60->p[o->f60->f9], idx);
             }

@@ -87,7 +87,7 @@ c2:
     one = 1;
     g = (void *)i;
     one2 = one;
-    (*pp)->f44 = ((*pp)->f44 + dt) & 0x7fffffff;
+    (*pp)->f44 = (s32)(((u32)(*pp)->f44 + (u32)dt) & 0x7fffffffu);
     goto c3;
 b3:
     if ((*pp)->a[i] != 0) {
