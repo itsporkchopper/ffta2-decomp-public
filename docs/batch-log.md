@@ -2952,3 +2952,16 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   block+0x24; the shared build/xray exe now drops spilled passes, so build
   a private copy (xray.OUT_DIR/SRC_DIR override) to see pass-0 spill
   picks.
+- Batch 949 (near, 5/15): After a manual respelling that scores worse, run
+  a quick pragma-subset sweep on it: func_ov007_0213e440 (i++ moved to
+  loop end 11 -> 0 with opt_common_subs off), func_020f12a4 (drop the
+  hoisted m=n copy 6 -> 0 with opt_loop_invariants off) and func_020c9f64
+  (outer row/id computed in the inner body 4 -> 0 with
+  propagation+loop_invariants off) all matched this way. mwcc splits long
+  straight-line blocks for scheduling by pcode count; xray's block list
+  shows where. In func_020f9f84 one of three identical trig blocks
+  scheduled its pool load late because the split fell inside it; removing
+  one propagation-off copy earlier (inline the first index local) moved
+  the split and matched. mvn rX,#0; smulbb; lsl/asr #16 instead of an rsb
+  negation is an s16 variable negated with x *= -1 (func_0210ea44: declare
+  the param s16 b).

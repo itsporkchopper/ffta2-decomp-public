@@ -1,3 +1,6 @@
+#pragma opt_propagation off
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 #include "types.h"
 
 typedef struct { u8 p0[0x10]; u16 h10; u8 p1[7]; u8 b19; u8 p2[2]; } E;
@@ -6,7 +9,6 @@ extern s32 func_020b79d0(s32, void *, void *, s32);
 extern void *func_020415d8(void *, void *);
 extern u16 func_020416a4(void *);
 
-#pragma opt_strength_reduction off
 void func_020c9f64(void *x, A *a, s32 y)
 {
     E *base;
@@ -22,11 +24,11 @@ void func_020c9f64(void *x, A *a, s32 y)
     i = 0;
     goto ocond;
 obody:
-    ee = (A *)((u8 *)a + i * sizeof(E));
-    id = *(u16 *)(buf + i * 8);
     j = 0;
     goto icond;
 ibody:
+    id = *(u16 *)(buf + i * 8);
+    ee = (A *)((u8 *)a + i * sizeof(E));
     ent = &base[j];
     if (ent->h10 == id && ee->e[0].b19 == 0) {
         a->head = func_020415d8(a->head, ent);
