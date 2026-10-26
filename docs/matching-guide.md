@@ -411,6 +411,11 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   then greater height, then lower rank, then source order (under high
   register pressure: the pick that frees most). "Not ready yet" names the
   dependency (often a store that must follow a load in source order).
+- A block is scheduled again after allocation only if a later pass added
+  or deleted an instruction in it, typically a copy deleted because both
+  sides got the same register. When sched says that pass gives the ROM's
+  order, give the block such a copy (`f(8, o->b = 6, 1)` for `o->b = 6;
+  f(8, 6, 1)`, func_ov011_0213f77c).
 
 ### Store order and duplicated stores
 

@@ -210,6 +210,13 @@ read and write after write 0; an edge that already exists keeps its first
 latency. `xray.list_schedule` re-implements the pass and reproduces all 48
 after-allocation block schedules dumped from six drafts.
 
+Which blocks get the after-allocation pass: the pcode list routines
+(delete 0x4f8820, insert before 0x4f8870, insert after 0x4f88f0) clear
+the block's scheduled flag (block +0x2a bit 8), so any block that gains or
+loses an instruction after its first schedule is scheduled again:
+`rewritepcode` deleting a copy whose two sides got the same register,
+spill code, peephole changes.
+
 After-allocation reschedule (banjo, func_ov011_0213f77c): when the ROM's
 order for a block differs from ours and our build scheduled that block
 only before allocation, `xray.py sched` simulates the after-allocation
@@ -249,7 +256,11 @@ table load (a memory dependence, latency 3); declaring the tables
   version, the ARM one also returns the worst-case set when an access's
   offset plus size runs past the declared size of a complete object. An
   incomplete array (`T x[]`, size 0) skips that check. banjo's
-  half-size observation is not reproduced by these rules yet; the small
+  half-size observation is not explained by these rules: in
+  func_020eae64 every access to P is in bounds (largest index 43), yet
+  `s16 P[54]` (108 bytes) changes the code while `P[108]` and `P[]` do
+  not, which fits "accesses at or past half the declared size" (offsets
+  54-86 of 108) and points to another alias rule than make_alias's; the small
   tests (store through a pointer param, then a global load) kept the
   store first for every size and with const, because nothing favoured
   moving the load.

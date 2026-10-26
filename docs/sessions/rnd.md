@@ -2,7 +2,7 @@
 
 Claude Code session doing tool and skill R&D (skills added 2026-10-26), worktree `../ffta2-decomp-rnd`, branch
 `agent/rnd`; lands its own branch with main's land.sh. Findings go in
-`docs/research/`. Updated 2026-10-26 15:40.
+`docs/research/`. Updated 2026-10-26 16:30.
 
 ## Landed (2026-10-26)
 
@@ -33,17 +33,17 @@ Claude Code session doing tool and skill R&D (skills added 2026-10-26), worktree
 
 ## Next
 
-- Skills: four matching baselines needed no skill (all matched; their
-  gaps became xray hints and guide recipes). Baseline E (extending the
-  xray hook, worktree ../ffta2-decomp-rndskill) running.
-- xray hazards for anyone extending it: host calls (CreateFileA,
-  WriteFile, GetEnvironmentStrings) only in `xray_final`; hook data on its
-  own page; the compiler is built per hook hash under
+- Running: search sweep (decl,xray modes) over 189 register/schedule
+  drafts (`build/research/sweep_sweepl_a?.tsv`, improvements go to the
+  integrator); `xray sched` survey (`build/research/sched_survey.tsv`).
+- Done since 15:40: `@N` numbering rule; stack slot rules (locals by
+  size class; spill slots by vreg number) and `xray.py slots`; spill code
+  listing in `xray.py passes`; alias rules read from the binary.
+- Skills: five baselines needed no skill (`docs/research/skills.md`).
+- Open: where banjo's half-size alias effect comes from; drafts where no
+  single what-if helps (func_0209a46c: a temp must be colored between two
+  sweep-2 locals).
+- xray hazards for anyone extending it: host calls only in `xray_final`;
+  hook data on its own page; the compiler is built per hook hash under
   `build/xray/2.0/sp1p5/<hash>/` (the old shared path stays the pre-15:00
   format for unmerged worktrees).
-
-- Validate `sched` on the 15 score-2 one-moved-instruction drafts.
-- tooie's func_020f0518: a loop counter becomes an `@N` temp when used as
-  `i2 + 1U` in a macro; not reproduced in small tests (t15-t17).
-- Hazard: host calls from the hook must stay in `xray_final`
-  (CreateFileA/WriteFile elsewhere crash inside wibo).
