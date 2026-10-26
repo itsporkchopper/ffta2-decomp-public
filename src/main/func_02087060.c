@@ -90,9 +90,9 @@ extern u16 *func_020d62c4(void *a);
     vg = (u8)((p & 0x3e0) >> 5); \
     vb = (u8)((p & 0x7c00) >> 10); \
     func_02085a18(func_020859f0(vr, vg, vb), -11563, 0x1bbb, &cr, &cg, &cb); \
-    (t)->r[jj] = (((cr - vr) << 12) * a->vol / (a->h6 + 1)) / 100; \
-    (t)->g[jj] = (((cg - vg) << 12) * a->vol / (a->h6 + 1)) / 100; \
-    (t)->b[jj] = (((cb - vb) << 12) * a->vol / (a->h6 + 1)) / 100; \
+    (t)->r[jj] = ((((s32)cr - (s32)vr) * 4096) * a->vol / (a->h6 + 1)) / 100; \
+    (t)->g[jj] = ((((s32)cg - (s32)vg) * 4096) * a->vol / (a->h6 + 1)) / 100; \
+    (t)->b[jj] = ((((s32)cb - (s32)vb) * 4096) * a->vol / (a->h6 + 1)) / 100; \
 }
 #define STEP(t, jj, vr, vg, vb) { \
     u16 p = (t)->pal[jj]; \
@@ -100,16 +100,17 @@ extern u16 *func_020d62c4(void *a);
     vr = p & 0x1f; \
     vg = (u8)((p & 0x3e0) >> 5); \
     vb = (u8)((p & 0x7c00) >> 10); \
-    cr = vr + ((hb * (t)->r[jj]) >> 12); \
-    cg = vg + ((hb * (t)->g[jj]) >> 12); \
-    cb = vb + ((hb * (t)->b[jj]) >> 12); \
-    (t)->r[jj] = (((vr - cr) << 12) * (100 - a->vol) / (a->h6 + 1)) / 100; \
-    (t)->g[jj] = (((vg - cg) << 12) * (100 - a->vol) / (a->h6 + 1)) / 100; \
-    (t)->b[jj] = (((vb - cb) << 12) * (100 - a->vol) / (a->h6 + 1)) / 100; \
-    if (cr > 0x1f) cr = 0x1f; \
-    if (cg > 0x1f) cg = 0x1f; \
-    if (cb > 0x1f) cb = 0x1f; \
-    (t)->pal[jj] = cr | (cg << 5) | (cb << 10); \
+    cr = vr + ((s32)((u32)hb * (u32)(t)->r[jj]) >> 12); \
+    cg = vg + ((s32)((u32)hb * (u32)(t)->g[jj]) >> 12); \
+    cb = vb + ((s32)((u32)hb * (u32)(t)->b[jj]) >> 12); \
+    (t)->r[jj] = ((((s32)vr - (s32)cr) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100; \
+    (t)->g[jj] = ((((s32)vg - (s32)cg) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100; \
+    (t)->b[jj] = ((((s32)vb - (s32)cb) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100; \
+    { u32 rr = cr; u32 gg = cg; u32 bb = cb; \
+    if (rr > 0x1f) rr = 0x1f; \
+    if (gg > 0x1f) gg = 0x1f; \
+    if (bb > 0x1f) bb = 0x1f; \
+    (t)->pal[jj] = rr | (gg << 5) | (bb << 10); } \
 }
 
 s32 func_02087060(A *a0)
