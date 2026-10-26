@@ -259,22 +259,29 @@ def parse(text: str):
 
 # -- simulation ------------------------------------------------------------
 
-def simulate(p: Pass, number=None) -> "tuple[list, dict]":
+def simulate(p: Pass, number=None, drop=(), info=None) -> "tuple[list, dict]":
     """Re-run simplifygraph/colorgraph on the dumped graph. `number` maps
     vreg -> position used in place of its number for the scan order (a
-    what-if renumbering). Returns (push order colored-first, colors).
-    Pairs and spill choice by cost are modelled as in Coloring.c."""
+    what-if renumbering); `drop` is a set of frozenset({a, b}) edges to
+    leave out (a what-if shorter overlap). Returns (push order
+    colored-first, colors); fills `info` with vreg -> (sweep, how,
+    starting degree). Pairs and spill choice are modelled as in Coloring.c."""
     nodes = {v: n for v, n in p.nodes.items() if not n["flags"] & 4}
-    adj = {v: [u for u in n["adj"] if u in nodes or u < p.nreal] for v, n in nodes.items()}
-    deg = {v: len(a) for v, a in adj.items()}
+    adj = {v: [u for u in n["adj"] if (u in nodes or u < p.nreal) and frozenset((u, v)) not in drop]
+           for v, n in nodes.items()}
+    deg = {}
     for v, n in nodes.items():
         deg[v] = sum(2 if (nodes.get(u, {}).get("flags", 0) | n["flags"]) & 0x200 else 1 for u in adj[v])
+    deg0 = dict(deg)
     scan = sorted(nodes, key=lambda v: number.get(v, v) if number else v)
     pushed, done = [], set()
+    sweep = [0]
 
-    def pop(v):
+    def pop(v, how):
         done.add(v)
         pushed.append(v)
+        if info is not None:
+            info[v] = (sweep[0], how, deg0[v])
         for u in adj[v]:
             if u in deg:
                 deg[u] -= 2 if (nodes[v]["flags"] | nodes.get(u, {}).get("flags", 0)) & 0x200 else 1
@@ -283,9 +290,10 @@ def simulate(p: Pass, number=None) -> "tuple[list, dict]":
         changed = True
         while changed:
             changed = False
+            sweep[0] += 1
             for v in scan:
                 if v not in done and deg[v] < p.k:
-                    pop(v)
+                    pop(v, "simplify")
                     changed = True
         left = [v for v in scan if v not in done]
         if not left:
@@ -299,7 +307,7 @@ def simulate(p: Pass, number=None) -> "tuple[list, dict]":
         for v in reversed(left):
             if best is None or score(v) < score(best):
                 best = v
-        pop(best)
+        pop(best, "spill pick")
     order = list(reversed(pushed))
     color = {}
     vol = p.volmask
@@ -308,6 +316,8 @@ def simulate(p: Pass, number=None) -> "tuple[list, dict]":
     for v in order:
         mask = vol
         for u in p.nodes[v]["adj"]:
+            if frozenset((u, v)) in drop:
+                continue
             c = u if u < p.nreal else color.get(u, -1)
             if c != -1 and c < p.nreal:
                 mask &= ~(1 << c)
@@ -423,16 +433,20 @@ def mismatches(color: dict, want: dict) -> list:
     return [v for v, r in want.items() if color.get(v) != r]
 
 
+def _candidates(p: Pass, want: dict) -> "tuple[list, set]":
+    bad = mismatches({v: c for v, (c, f) in p.color.items()}, want)
+    cands = set(bad)
+    actual = {v: c for v, (c, f) in p.color.items()}
+    for v in bad:
+        cands.update(u for u, c in actual.items() if c == want[v] and u in want)
+    return bad, cands
+
+
 def whatif(p: Pass, want: dict, limit: int = 8) -> list:
     """Single renumberings (vreg v moved just below or above vreg u in the
     scan order) that leave fewer mismatches. [(left, v, 'below'/'above', u)]."""
-    base = len(mismatches(simulate(p)[1], want))
-    bad = mismatches(simulate(p)[1], want)
-    cands = set(bad)
-    actual = {v: c for v, (c, f) in p.color.items()}
-    holders = {r: [v for v, c in actual.items() if c == r] for r in set(want.values())}
-    for v in bad:
-        cands.update(u for u in holders.get(want[v], []) if u in want)
+    bad, cands = _candidates(p, want)
+    base = len(bad)
     out = []
     vs = sorted(p.nodes)
     for v in sorted(cands):
@@ -443,13 +457,38 @@ def whatif(p: Pass, want: dict, limit: int = 8) -> list:
                 left = len(mismatches(simulate(p, {v: u + d})[1], want))
                 if left < base:
                     out.append((left, v, side, u))
-    out.sort()
     # Keep the closest move per (v, outcome).
     seen, best = set(), []
     for left, v, side, u in sorted(out, key=lambda t: (t[0], abs(t[3] - t[1]))):
         if (v, left) not in seen:
             seen.add((v, left))
             best.append((left, v, side, u))
+    return best[:limit]
+
+
+def whatif_edges(p: Pass, want: dict, limit: int = 8) -> list:
+    """Interferences whose removal (one, or two of the same vreg) leaves
+    fewer mismatches: the ROM's graph lacks that overlap. [(left, v, (u..))]."""
+    import itertools
+    bad, cands = _candidates(p, want)
+    base = len(bad)
+    out = []
+    for v in sorted(cands):
+        nb = [u for u in p.nodes[v]["adj"] if u >= p.nreal and u in p.nodes]
+        combos = [(u,) for u in nb]
+        if len(nb) <= 24:
+            combos += list(itertools.combinations(nb, 2))
+        for c in combos:
+            drop = {frozenset((v, u)) for u in c}
+            left = len(mismatches(simulate(p, drop=drop)[1], want))
+            if left < base:
+                out.append((left, len(c), v, c))
+    out.sort()
+    seen, best = set(), []
+    for left, _, v, c in out:
+        if (v, left) not in seen:
+            seen.add((v, left))
+            best.append((left, v, c))
     return best[:limit]
 
 
@@ -483,14 +522,36 @@ def report(func: str, src: Path | None, show_all: bool = False) -> int:
     if not bad:
         print("every traced virtual register has the ROM's register")
         return 0
-    print(f"\n{len(bad)} virtual register(s) differ. Colored first = highest scan position "
-          f"(scan is by vreg number, low degree first).")
-    moves = whatif(p, want) if simok else []
-    if not moves:
-        print("no single renumbering fixes any of them")
+    info = {}
+    simulate(p, info=info)
+    print(f"\n{len(bad)} virtual register(s) differ. The colorer takes them in the order above; "
+          f"each takes the lowest free volatile register, else the next callee-saved one "
+          f"({', '.join(rname(r) for r in p.nonvol)}).")
+    print("Push order comes from simplify: sweeps over vregs in ascending number, pushing those whose "
+          f"degree (interfering registers left) is below K={p.k}; the last pushed is colored first.")
+    _, cands = _candidates(p, want)
+    for v in sorted(cands, key=lambda v: pos[v]):
+        sw, how, d0 = info[v]
+        real = sum(1 for u in p.nodes[v]["adj"] if u < p.nreal)
+        print(f"  v{v} {p.nodes[v]['name'] or '(temp)'}: degree {d0} ({real} real registers), "
+              f"pushed in sweep {sw} ({how}), colored {pos[v] + 1}th, got {rname(actual[v])}, "
+              f"ROM {rname(want[v]) if v in want else '?'}")
+    if not simok:
+        return 0
+    moves = whatif(p, want)
+    if moves:
+        print("renumberings that help (a later vreg number is pushed later in its sweep, so colored earlier):")
     for left, v, side, u in moves:
         print(f"  number v{v} ({p.nodes[v]['name'] or 'temp'}, lines {lns(v)}) just {side} "
               f"v{u} ({p.nodes[u]['name'] or 'temp'}, lines {lns(u)}): {left} left")
+    edges = whatif_edges(p, want)
+    if edges:
+        print("overlaps whose removal helps (the ROM's code keeps these values apart):")
+    for left, v, c in edges:
+        others = ", ".join(f"v{u} ({p.nodes[u]['name'] or 'temp'}, lines {lns(u)})" for u in c)
+        print(f"  v{v} ({p.nodes[v]['name'] or 'temp'}) not live with {others}: {left} left")
+    if not moves and not edges:
+        print("no single renumbering or one/two-overlap change fixes any of them")
     return 0
 
 
