@@ -113,6 +113,9 @@ python3 tools/claim.py release NNN --as NAME              # giving it back unfin
 python3 tools/claim.py list [--as NAME]                   # queue state; --as shows your open claims (resume with these)
 ```
 
+Out of work: `claim.py next` then messages the coordinator for you; wait
+with `msg.py wait --as NAME`. Never start unclaimed work or make batches.
+
 Sessions talk through `tools/msg.py` (shared by every worktree). The
 Claude integrator is `claude`; Codex sessions use their branch name
 (`codex-a`, `codex-b`). Run `msg.py read --as NAME` when you start, before
