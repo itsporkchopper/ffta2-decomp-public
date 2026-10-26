@@ -8,10 +8,11 @@ Coordinator owns claims, exact reviews, records, commits and grouped landings; s
 - Pending landing group: 929, 930, 931, 933, 934 (five completed batches).
 - Four near matches / 1,652 bytes are also landed; the fixed 48-function sweep is finished.
 - Shared main `30f8353` is merged as `c23b008`; incoming Tooie 932/943 sources are preserved.
-- Landing wrapper session 15446 / own PID and PGID 84139 is live, waiting behind Codex-A lock 74142.
-- Required source/record tip: `c23b0084d8aeba68a1b01795e72c19eb3c414b61`; no candidate captured yet.
-- Latest immutable preflight passes 19 own reports, four near hashes/registrations and incoming config preservation.
-- Hold active 935 source commits until capture; completed group refreshes pause only the verified own waiter.
+- Landing wrapper15446 / own PID and PGID84139 is building candidate `5e2c697b20026b38a8cbba6edd1e237fbe0edf48`.
+- Captured main base `240869f`; required branch ancestor `c23b008`; five completed batches included.
+- Immutable audit passes all19 own source/report records, four near registrations/hashes, incoming config/source preservation.
+- Active935 source is excluded: candidate and captured main both retain frozen initial hash `48578c10…`.
+- Candidate capture releases the source-commit hold; 935 can be committed only after its complete search/final review.
 - Current claim: 935, `func_020d1020`; fresh required default 1800-second / two-worker search is running.
 - Search session 85745 / PID and PGID 21491; exact independently reviewed seed `2736a5cb6109…`, raw52 / ROM size0xc78.
 - The split z7/z8 handle locals change only four private stack-slot words versus approved raw56; all other bytes/relocations equal.
