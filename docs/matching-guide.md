@@ -388,6 +388,15 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   76 -> 8). Raw offsets as a typed array (`E e[6]; e[i].busy`) under
   lifetimes + loop_invariants + strength_reduction off (batch 424).
 
+### Instruction order (scheduling)
+
+- `python3 tools/xray.py sched FUNC`: the compiler's own scheduling
+  decisions against the ROM's order. It runs before register allocation:
+  per cycle it takes a due deadline, then more successors made ready,
+  then greater height, then lower rank, then source order (under high
+  register pressure: the pick that frees most). "Not ready yet" names the
+  dependency (often a store that must follow a load in source order).
+
 ### Store order and duplicated stores
 
 - Never duplicate MMIO writes for a lower score. A batch 611 search
