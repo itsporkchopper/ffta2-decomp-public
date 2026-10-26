@@ -210,7 +210,8 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   number; within a sweep the higher number is colored earlier and gets
   the lower callee-saved register. Numbering: params, then `@N` temps (a
   local's later live ranges; colored earlier: those of the variable used
-  first in the code, and within one variable the last range in code),
+  first in the code, and within one variable the last range in code;
+  none under `opt_lifetimes off`, where a reused local is one long range),
   then cross-block locals in reverse
   declaration order (each one's first range in code order only), then
   codegen temps (incl. locals used within one block) in code order. A vreg

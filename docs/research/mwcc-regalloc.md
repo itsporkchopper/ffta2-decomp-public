@@ -87,6 +87,13 @@ exactly what the compiler emitted (`mov r5,r1; mov r6,r0; ... mov r4,r0`).
    ranges of the first-used variable come first, the last range in code
    first among them. Asked by the func_020fe260 baseline agent.
 
+6. Under `#pragma opt_lifetimes off` nothing is split (t30 = t23 with
+   the pragma: no `@N`, a and b each one vreg over all their loops). A
+   variable reused in several places is then one long live range with a
+   high degree, which makes it wait for a later sweep and be colored
+   first (b955's func_ov000_01ffada4: one pointer reused by two loops
+   took r4; one local per loop matched).
+
 From tooie (func_020f0518): a `signed long` local takes its spill slot in
 declaration order with the other spilled locals where a plain `s32` always
 got the lowest slot; `i + 1U` stops mwcc CSE-ing a loop-index increment
