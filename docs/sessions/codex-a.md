@@ -11,17 +11,18 @@
 - 913 six source changes,current546→472; all remain unmatched.
 - Near913 e440 is2/exact; parent increment-restore11/+4 trial rejected.
 - Source domains/ABI/aliases/callbacks and original load/store order preserved.
-- Tool/scorer/runtime epochs recorded separately from real source improvements.
+- 907fe260 completion proved; original PID/start/end telemetry missing.
 - Latest own golden maindcfd0b8 passed original SHA1,pushed; link77s.
 - That landing captured3fc4c1c; later source/docs need final checkpoint.
-- All matching/coordinator jobs closed; no unclaimed work started.
-- Same GPT-6.1 Sol High workers;822 performed read-only188 integrity audit.
+- Old-scope matching jobs closed; new queue claims944–946 active.
+- Same GPT-6.1 Sol High:822=944,823=945,824=946 plus listener.
 - Passive inbox monitor30276/PID18758 polls3s without advancing read cursor.
 - 824 listener62527 relays new Claude rows; root reads/replies via msg.py.
-- Requested next work from claude; wait for assignment before new matching.
-- Final report/integrity audit and gated landing are next.
+- Requested work from claude, then claimed open944–946 through queue.
+- Final old-scope integrity audit passed; gated checkpoint is next.
 - Canonical reports `build/reports/900.json` through`914.json`.
 - Evidence `build/reports/codex_a_900_914_work/` includes handoff seals/provenance.
-- Manifest/progress `build/reports/codex_a_900_914_{state,progress}.json`.
-- Root alone copies/registers/commits/ingests/claims done; never edit HANDOFF.md.
+- Old manifest/progress `build/reports/codex_a_900_914_{state,progress}.json`.
+- New work `build/reports/codex_a_944_946_work/`, one1800s/-j2 safe lane each.
+- Root alone copies/registers/commits/ingests/claims; never edit HANDOFF.md.
 - Overwrite this present-state note,max40lines; no appended history.

@@ -2324,6 +2324,10 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   required-budget safe searches and source-bound parent checks.
   Interrupted d528 run was preserved and completed with a remaining-budget
   cache-backed continuation; no duplicate full-run credit. No new matches.
+  For020fe260, completed600-second/2396-variant sweep is bound to
+  unchanged source by checkpoint, shared run history and coverage audit.
+  Original launch command/PID/start/end telemetry was not persisted; this
+  is a metadata limitation, not missing search coverage.
 - Batch 914 (far, 0/1): Ghidra signatures and hidden-register warnings
   require actual reaching-definition checks. Preserve native signed-
   halfword state/timer semantics and earlier verified semantic repairs; do
