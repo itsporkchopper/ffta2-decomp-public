@@ -91,6 +91,10 @@ Distilled from docs/batch-log.md; grep it for a function or batch number
 for the full note. Pragmas go before the function, never mid-body.
 "propagation off" means `#pragma opt_propagation off`; likewise
 lifetimes, common_subs, loop_invariants, strength_reduction.
+Read from the compiler (mwccarm-rnd): propagation off stops copy,
+constant, expression and range propagation, not folding; loop_invariants
+off alone keeps the address preprocessing that strength reduction also
+runs, so turn both off to stop it.
 
 ### Any near miss: first steps
 
@@ -444,6 +448,11 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   a line across a call or label (batch 426).
 
 ### Load/store order across globals (aliasing)
+
+- A constant load or store at byte b, width w of a global array or struct
+  may alias when its declared size < 2b + w (the alias builder doubles
+  the offset; not stack locals, masked indices or `T x[]`). search.py
+  tries sizes on both sides of each threshold (mwccarm-rnd, func_020eae64).
 
 - Two ordering constraints can need paired volatile accesses. In
   func_0210b2c0, a block-local row pointer loaded through `volatile A *`
