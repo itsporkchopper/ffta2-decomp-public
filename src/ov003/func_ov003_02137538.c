@@ -48,9 +48,9 @@ void func_ov003_02137538(s32 idx, Self *self)
 
     g = data_ov003_0213f0a0;
     e = (Ent *)(g->fe0 + idx * 0x810);
-    s.h4 = 0x30;
     s.h0 = 0;
     s.h2 = 0x20;
+    s.h4 = 0x30;
     s.b6 = e->b4;
     src = e->data;
     s.b7 = 1;
