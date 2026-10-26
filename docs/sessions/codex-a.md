@@ -1,31 +1,28 @@
 # Codex A
 
-- Resumed by user request 2026-10-25.
-- Worktree: `/Users/jocole/misc-repos/ffta2-decomp-codex-a`.
-- Branch `agent/codex-a`; main `240869f` merged.
+- Worktree `/Users/jocole/misc-repos/ffta2-decomp-codex-a`, branch `agent/codex-a`.
 - Owns900–914:188functions/160,772bytes; no other-session source edits.
-- 900–909 and914 fully reported, ingested, claimdone.
-- All four selected-spelling coverage gaps closed with genuine completed sweeps.
-- 904 all14 searches and final15-source audit accepted; no new matches.
-- 906 raw6 completion/final15-source audit accepted; no new matches.
-- Guardedbdd30 score10 sweep is auxiliary; selectedraw6 sweep stays separate.
-- 907 all15 searches/report finalized; no new matches.
-- Root911 serial search session97262; gate every seed on ready.json.
-- Runner: build/reports/codex_a_900_914_work/911/run_root_queue.py.
-- GPT-6.1 Sol High workers own910/912/913.
-- 908 complete: three source gains, current baseline158 to selected137.
-- 909 complete: b7cc36/-4→24/exact restored original fullword reload.
-- 910–913 active,48functions remain; no unclaimed work.
-- Inbox monitor session30276 polls3s without advancing shared read cursor.
-- Journal/state: build/reports/codex_a_900_914_work/inbox_monitor*.json*.
-- Read/answer msg.py regularly, before batches and idle.
-- When out of work, message claude and wait; do not start unclaimed work.
-- Fixed mwcc machine behavior is the target; avoid portable-only guards.
-- One new match this round: ov007_0213dca8,152bytes, already golden-gated.
-- Draft gains include908three,9105691c70→36,91185c0c22→20,912352f4134→114.
-- Golden checkpoint240869f passed original SHA1 and pushed.
-- Landing83949 complete; exact captured tip6d928fa, log20261026-002213.log.
-- Evidence: build/reports/codex_a_900_914_work/.
-- Manifest/progress: build/reports/codex_a_900_914_{state,progress}.json.
-- Root selects/copies/registers, ingests reports, claims done and commits.
-- Never edit docs/HANDOFF.md; overwrite this note, max40lines.
+- 900–910 and914 reported/ingested/claimdone; 911–913 remain.
+- One new match:ov007_0213dca8,152bytes, already golden-gated.
+- Other results are reviewed unmatched drafts, never registered without MATCH.
+- Latest own golden landing240869f passed original SHA1 and pushed.
+- Evidence log `/Users/jocole/misc-repos/ffta2-decomp-land-20261026-002213.log`.
+- Root911 queue session97262; each search gated on audited ready.json.
+- Three GPT-6.1 Sol High workers:823 owns912;822 owns913first6;824 owns913last6.
+- 913 boundary:first6 endsov011_021376b0,last6 beginsov011_021399fc.
+- Per-function delegation guards prevent overlap; root assembles913 aggregate.
+- 910 complete:4e4ac44→36 and5691c70→36,all12 source-bound checks.
+- 911 copied85c0c22→20,a002478→72,a42d0109→107,b2ff057→51.
+- 912 copied352f4134→114,372b857→52,3992420→17; later searches active.
+- 913 copieddf3494→90,e44024→2,3323431→5; all remain unmatched.
+- Parent e440 increment-restore probe11/+4 rejected; automatic2 retained.
+- Inbox monitor30276/PID18758 polls3s without advancing shared read cursor.
+- 824 relays new Claude journal rows; root reads/replies via msg.py.
+- When out of assigned work, message claude and wait; no unclaimed work/batches.
+- Wibo cutover00:57 bound in private rollout/transition manifests; no invented hashes.
+- Macro-body escape fix merged93e55ae; earlier866b4 frozen sweep remains valid.
+- All selected-spelling coverage gaps closed; no portable-only guard rewrites.
+- Evidence `build/reports/codex_a_900_914_work/`; canonical reports `build/reports/NNN.json`.
+- Manifest/progress `build/reports/codex_a_900_914_{state,progress}.json`.
+- Root alone copies/registers/commits, ingests reports and claims done.
+- Never edit HANDOFF.md; overwrite this present-state note,max40lines.

@@ -2421,3 +2421,17 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   that neighbour+offset cannot produce it for an indexed load base.
   Running it on a scratch file needs copying the file into src/ (it has no
   file argument, unlike check/score).
+- Batch 910 (far, 0/12): Select lowest valid fixed-mwcc machine-equivalent
+  draft, preserving original fullword/byte register-shift behavior, ABI,
+  aliases and accesses; do not require portability-only rewrites. Actual
+  helper ABI and effects govern hidden-result structs, eight/twelve-word
+  renderer calls, indirect callbacks and cleanup/reload order; preserve
+  original conditional-uninitialized fields and aliases. All twelve
+  selected seeds received required 600-second-budget/-j2 safe searches
+  using pragma/wide/order/decl/mutate; natural candidate exhaustion
+  counts. Old attempts/inventories are context only and receive no
+  duplicate time or variant credit. Exact launch/after/final tool hashes
+  are recorded. Only two source
+  improvements:4e4ac44to36/-8,5691c70to36/-4. Current-scorer baseline
+  total836 to selected794; frozen835 difference is separately recorded,
+  not source gain. All12 parent checks source-bound; no new matches.
