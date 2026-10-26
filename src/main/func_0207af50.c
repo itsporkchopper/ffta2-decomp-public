@@ -20,7 +20,7 @@ typedef struct F {
 typedef struct R {
     u8 b0;
     u8 b1;
-    u16 raw;
+    union { u16 raw; struct { u16 f0 : 1; } bits; } flags;
     u32 pad4[2];
     u32 w0c;
     u32 w10;
@@ -144,7 +144,7 @@ body:
         func_02063ce0(n->f10, n->f14, L.q7a, L.q78, L.p76, L.p74);
         L.r.b0 = L.p74[0];
         L.r.b1 = L.p74[1];
-        if (func_02048bb4(func_0205ea6c(n->f10, 0)) != 0) L.r.raw |= 0x1000;
+        if (func_02048bb4(func_0205ea6c(n->f10, 0)) != 0) L.r.flags.raw |= 0x1000;
         if (e == 0) {
             if (n->f14 != 0) func_020670a8(n->f14);
             func_0206706c(n->f10);
@@ -158,7 +158,7 @@ body:
         L.r.w10 = n->h1c;
         L.r.b0 = c;
         L.r.b1 = d;
-        ((RB *)&L.r.raw)->f0 = 1;
+        L.r.flags.bits.f0 = 1;
         if (e == 0) {
             if (n->f14 != 0) func_020670a8(n->f14);
             func_0206706c(n->f10);
@@ -171,7 +171,7 @@ body:
     case 0x341:
     case 0x343:
     case 0x34b:
-        L.r.raw |= 0x8000;
+        L.r.flags.raw |= 0x8000;
         switch (n->h18) {
         case 0x341:
             L.r.w0c = 0x3d;
@@ -189,7 +189,7 @@ body:
         }
         L.r.b0 = x;
         L.r.b1 = y;
-        L.r.raw |= 2;
+        L.r.flags.raw |= 2;
         func_0207a444(a, b, &L.r, n->f10, x, y, n->h18, e, (s32)f, 1, 1, 1, 0x1000, 0);
         flag = 1;
         break;
@@ -197,7 +197,7 @@ body:
     case 0x337:
     case 0x338:
     case 0x348:
-        L.r.raw |= 0x100;
+        L.r.flags.raw |= 0x100;
         L.r.w10 = n->h1c;
         switch (n->h18) {
         case 0x336:
@@ -215,8 +215,8 @@ body:
         }
         L.r.b0 = x;
         L.r.b1 = y;
-        L.r.raw |= 2;
-        L.r.raw &= ~1;
+        L.r.flags.raw |= 2;
+        L.r.flags.raw &= ~1;
         func_0207a444(a, b, &L.r, n->f10, x, y, n->h18, e, (s32)f, 1, 1, 1, 0x1000, 0);
         flag = 1;
         break;
@@ -226,7 +226,7 @@ body:
     case 0x34c: {
         Tk *t;
         Ek *k;
-        L.r.raw |= 0x100;
+        L.r.flags.raw |= 0x100;
         func_020cb068(n->h1a);
         t = (Tk *)func_0207b898(a);
         t->h30 = n->h18;
@@ -251,7 +251,7 @@ body:
             ((u8 *)k)[0x6c] = 2;
             break;
         case 0x346:
-            k->s6e = fxm(n->s1e << 12, 0x19a) >> 12;
+            k->s6e = fxm(n->s1e * 4096, 0x19a) >> 12;
             if (k->s6e <= 0) k->s6e = 1;
             if (e == 0) {
                 Pl *p = (Pl *)n->f10;
@@ -264,7 +264,7 @@ body:
             break;
         case 0x34c: {
             s32 v;
-            k->s6e = fxm(n->s1e << 12, 0x333) >> 12;
+            k->s6e = fxm(n->s1e * 4096, 0x333) >> 12;
             v = k->s6e;
             if (v < -999) v = -999;
             else if (v > 999) v = 999;

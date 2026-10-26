@@ -16,19 +16,16 @@ branches, the batch queue and running processes.
 - `config/usa/arm9/`: dsd config. `symbols.txt` and `relocs.txt` describe
   the ROM; `delinks.txt` lists registered (matched) sources.
 - `include/types.h`: shared types (u8/u16/u32/s8/s16/s32/BOOL/fx32).
-- `tools/`: `match.py` (per-function check/score/register; `brief` gathers
-  everything known about a function), `claim.py` (batch queue),
-  `status.py` (one-screen project state), `msg.py` (messages between
-  sessions), `search.py`
-  (variant search), `callargs.py` (`match.py args`), `batches_by_score.py`
-  (batch generation), `integrate.sh` (full build + SHA-1 gate),
-  `records.py`, `ingest.py` (folds batch reports from build/reports/ into
-  the records), `diffkind.py` and `siblings.py` (`match.py diff`,
-  `match.py siblings`), `mkelf.py` and `ghidra_export.py` (symbolised ELFs
-  of the original code; Ghidra pseudocode cache in `build/ghidra/c/`),
-  `board.py` (shared feed of confirmed fixes for agents
-  running at the same time), `permute.py`, `configure.py`, `renames.txt` (runtime
-  helper names), `asm_functions.txt` (hand-written asm, never decompile).
+- `tools/`: each tool's docstring says what it does and how to call it.
+  Matching: `match.py` (check/score/add plus brief, lines, args, diff,
+  siblings), `search.py` (variant search; shared history in
+  `searchhist.py`), `permute.py`, `ghidra_export.py` (pseudocode cache
+  in `build/ghidra/c/`). Coordination: `claim.py` (batch queue),
+  `status.py` (project state), `msg.py` (messages), `board.py` (confirmed
+  fixes), `worktree.sh`, `land.sh`. Records: `ingest.py`, `records.py`.
+  Planning: `census.py` (unmatched code by kind of difference),
+  `batches_by_score.py`. Data: `renames.txt` (runtime helper names),
+  `asm_functions.txt` (hand-written asm, never decompile).
 - `docs/`: `HANDOFF.md` (current state, integrator-owned), `sessions/`
   (one current-state note per working session), `history.md` (earlier
   rounds; grep it), `matching-guide.md` (recipes by symptom and the
@@ -53,6 +50,7 @@ python3 tools/match.py info FUNC      # module, address, size, mode, source path
 python3 tools/match.py asm FUNC       # original disassembly
 python3 tools/match.py args FUNC      # per call: registers the ROM sets vs what the callee reads and the draft passes
 python3 tools/match.py diff FUNC      # kind of difference left: size, pool, registers, slots, schedule, mixed
+python3 tools/match.py lines FUNC     # source lines whose code differs; aim edits (and search.py --focus) there
 python3 tools/match.py siblings FUNC  # matched functions with similar callees and shape
 python3 tools/match.py check FUNC     # compile and diff against the ROM
 python3 tools/match.py score FUNC [variant.c]   # one number; 0 = match

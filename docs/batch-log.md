@@ -2180,3 +2180,40 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   lower score. For catalog-dependent bounds, verify original resource data
   and helper behavior before adding guards or narrowing fields. Preserve
   persistent buffers and side-effecting repeated calls.
+- Batch 926 (far-big, 0/1): Detailed unchanged source hashes, new-versus-
+  prior variants, full call/layout audit and required search log are in
+  build/reports/round_915_946/926/evidence.json. The permitted permuter
+  follow-up, exact exit/timing, frozen candidates, raw/check logs, hashes
+  and semantic audits are in
+  build/reports/round_915_946/926/permuter600/summary.json and
+  candidate_audits.json. Source SHA-256 remains
+  5a46c8a21c0853bd074dc8cf47ad8f8313c0bf9550eb7ee9184cd1a29d987cae at raw
+  25 and exact ROM size 0xb7c.
+- Batch 927 (far-big, 0/1): Exact initial/final hashes, full
+  ASM/Ghidra/call/layout audit, prior-versus-new probes, both launched
+  tool snapshots, logs, exit statuses and independent reviews are in
+  build/reports/round_915_946/927/evidence.json. Final SHA-256:
+  34291bf0b3440b89578a24f6f619c3ed1ff570625c77a7e0b9f8f228a1843fa8. No
+  owned processes remain. The original run used the pre-update defaults
+  pragma,type,order,decl,mutate and completed 1,803.429 seconds. The later
+  pass requested only the new wide mode. Raw match.py scores, weighted
+  search costs and natural finite-search completion are recorded
+  separately. Private padding requires checking all member-pointer escapes
+  and whole-object observers. Full-width local spelling changes require
+  target compiler width/signedness checks and all-use review; neither
+  permits unsupported parameter or shared-index narrowing.
+- Batch 928 (far-big, 0/1): Detailed initial/final hashes, prior-versus-
+  new probes, all three run histories, actual modes/freezes, tool
+  snapshots, count limitations, exit statuses and exact-hash independent
+  reviews are in build/reports/round_915_946/928/evidence.json. Final
+  SHA-256:
+  60ff22a6909b470d825cc9806a9b8024566df81507c8790e1e696a85beb8f278. No
+  owned processes remain. The required structural run used default modes
+  pragma,type,wide,order,decl,mutate with --freeze v34,x,y,v,w and no
+  parameter/return mutation. The actual supplementary no-freeze wide
+  command completed before the later freeze-flag refinement; all history
+  is preserved and no exact-source rerun was performed. A cast to a
+  bitfield overlay can create redundant stack-address temporaries. An
+  explicit same-offset union can remove them while preserving payloads and
+  widths; verify layouts, whole-object users and all bit patterns before
+  adoption.
