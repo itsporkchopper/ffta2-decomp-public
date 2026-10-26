@@ -1283,7 +1283,8 @@ def main(argv):
                     "cost": s.best_cost, "start_score": ssc, "start_size_diff": sd,
                     "start_cost": s.start_cost, "elapsed": int(time.time() - started),
                     "evaluated": ev.count, "reused": len(ev.reused), "mode": s.mode,
-                    "modes": ",".join(modes), "seed": seed, "toolchain": ev.key, "gains": s.gains}
+                    "modes": ",".join(modes), "seed": seed, "toolchain": ev.key, "gains": s.gains,
+                    "runtime": searchhist.runtime_ids(mwcc)}
             files = [("best.c", s.best_text)]
             rs, rd, rt = ev.best_raw
             if rt is not None:
@@ -1357,7 +1358,8 @@ def main(argv):
                            seed=seed, start=s.start_cost, best=s.best_cost, new=ev.count,
                            cached=len(ev.reused), best_hash=searchhist.text_hash(s.best_text), key=ev.key,
                            best_score=s.raw(s.best_text)[0],
-                           gains=",".join(f"{k}:{v}" for k, v in s.gains.items()))
+                           gains=",".join(f"{k}:{v}" for k, v in s.gains.items()),
+                           runtime=searchhist.runtime_ids(mwcc))
     print(f"best {s.label(s.best_text, s.best_cost)} -> {best}")
     if s.best_text != text:
         sys.stdout.writelines(difflib.unified_diff(text.splitlines(True), s.best_text.splitlines(True),
