@@ -153,5 +153,40 @@ class DirectCallTest(unittest.TestCase):
         self.assertFalse(callargs._direct_call("blx", "blx ip"))
 
 
+class FlagPathTests(unittest.TestCase):
+    def reads(self, body):
+        asm = {"f": ["f:", *body]}
+        callargs._READS_CACHE.clear()
+        with patch.object(callargs, "asm_lines", side_effect=lambda n: asm.get(n)), \
+                patch.object(callargs, "load_symbols", return_value={"f": SimpleNamespace(kind="function")}):
+            out = callargs.callee_reads("f")[0]
+        callargs._READS_CACHE.clear()
+        return out
+
+    def test_second_test_of_same_flags_follows_the_consistent_side(self):
+        # func_02009650: r3 is loaded under bne and used under a later bne.
+        body = ["tst r0, #0x1", "bne .L_a", "b .L_b", ".L_a:", "ldrh r3, [r0]", ".L_b:",
+                "bne .L_c", "b .L_d", ".L_c:", "lsr r3, r3, #0x8", ".L_d:", "beq .L_e", "b .L_f",
+                ".L_e:", "ldrh r3, [r0, #0x2]", ".L_f:", "orr r0, r0, r3", "bx lr"]
+        self.assertEqual(self.reads(body), ["r0"])
+
+    def test_a_new_flag_test_forgets_the_old_outcome(self):
+        body = ["tst r0, #0x1", "bne .L_a", "b .L_b", ".L_a:", "ldrh r3, [r0]", ".L_b:",
+                "cmp r1, #0x0", "bne .L_c", "bx lr", ".L_c:", "orr r0, r0, r3", "bx lr"]
+        self.assertEqual(self.reads(body), ["r0", "r1", "r3"])
+
+
+class ParamRegsTests(unittest.TestCase):
+    def test_double_takes_a_register_pair(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            src = Path(d) / "f.c"
+            src.write_text("extern double pw(double, s32);\nextern void g(u8 *, s64 *);\n")
+            self.assertEqual(callargs.param_regs(src, "pw", 2), 3)
+            self.assertEqual(callargs.param_regs(src, "pw", 1), 2)
+            self.assertEqual(callargs.param_regs(src, "g", 2), 2)
+            self.assertEqual(callargs.param_regs(src, "missing", 2), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

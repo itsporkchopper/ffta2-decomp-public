@@ -67,8 +67,30 @@ def _split_cond(mn: str) -> tuple[str, bool]:
     return mn, False
 
 
+def _cond_code(mn: str, base: str) -> str:
+    """The condition code of mnemonic mn (whose base _split_cond gave), or ""."""
+    for c in CONDS[:-1]:
+        for k in range(len(mn) - len(c) + 1):
+            if mn[k:k + len(c)] == c and mn[:k] + mn[k + len(c):] == base:
+                return c
+    return ""
+
+
+# Inverse conditions, for following both sides of a flag test once.
+INVERSE = {"eq": "ne", "ne": "eq", "cs": "cc", "cc": "cs", "mi": "pl", "pl": "mi",
+           "vs": "vc", "vc": "vs", "hi": "ls", "ls": "hi", "ge": "lt", "lt": "ge",
+           "gt": "le", "le": "gt"}
+SAME = {"hs": "cs", "lo": "cc"}
+
+
+def _sets_flags(base: str) -> bool:
+    return base in ("cmp", "cmn", "tst", "teq", "bl", "blx", "msr") or (
+        base.endswith("s") and not base.startswith(("ldr", "str", "ldm", "stm")))
+
+
 def parse(lines: list[str]):
-    """Instructions as (index, label_or_None, base, cond, writes, reads, text)."""
+    """Instructions as ("insn", base, cond, writes, reads, text), cond being the
+    condition code ("" when unconditional), or ("label", name)."""
     out = []
     for l in lines:
         s = l.split(";")[0].strip()
@@ -80,6 +102,7 @@ def parse(lines: list[str]):
         parts = s.split(None, 1)
         mn, ops = parts[0], parts[1] if len(parts) > 1 else ""
         base, cond = _split_cond(mn)
+        cond = SAME.get(_cond_code(mn, base), _cond_code(mn, base)) if cond else ""
         writes, reads = [], []
         if base in ("ldm", "ldmia", "ldmib", "ldmda", "ldmdb", "pop") or base.startswith("ldm"):
             m = re.search(r"\{([^}]*)\}", ops)
@@ -166,19 +189,27 @@ def _callee_reads(name: str, depth: int) -> tuple[list[str], list[int]] | None:
         "\n".join(lines)))
     labels = {e[1]: i for i, e in enumerate(ins) if e[0] == "label"}
     found: set[str] = set()
-    seen: set[tuple[int, frozenset]] = set()
-    stack = [(0, frozenset())]
+    seen: set[tuple[int, frozenset, frozenset]] = set()
+    # known: conditions known to hold since the last flag-setting instruction,
+    # so a second test of the same flags follows only the consistent side
+    # (mwcc writes r3 under bne, then reads it under a later bne).
+    stack = [(0, frozenset(), frozenset())]
     while stack:
-        i, written = stack.pop()
+        i, written, known = stack.pop()
         while i < len(ins):
-            if (i, written) in seen:
+            if (i, written, known) in seen:
                 break
-            seen.add((i, written))
+            seen.add((i, written, known))
             e = ins[i]
             if e[0] == "label":
                 i += 1
                 continue
             _, base, cond, writes, reads, text = e
+            if cond and INVERSE.get(cond) in known:
+                i += 1  # never executes on this path
+                continue
+            if cond in known:
+                cond = ""  # always executes on this path
             for r in reads:
                 if r in ARGREGS and r not in written:
                     found.add(r)
@@ -195,11 +226,15 @@ def _callee_reads(name: str, depth: int) -> tuple[list[str], list[int]] | None:
                         found |= {r for r in inner[0] if r not in written}
             # Conditional writes count: mwcc pairs them (moveq/movne) before a use.
             written = written | set(ARGREGS if base in ("bl", "blx") else writes)
+            if _sets_flags(base):
+                known = frozenset()
             if base == "b":
                 tgt = text.split()[-1]
                 if tgt in labels:
                     if cond:
-                        stack.append((labels[tgt], written))
+                        stack.append((labels[tgt], written, known | {cond}))
+                        if cond in INVERSE:
+                            known = known | {INVERSE[cond]}
                     else:
                         i = labels[tgt]
                         continue
@@ -271,6 +306,34 @@ def draft_calls(src: Path, callee: str) -> list[int]:
     return counts
 
 
+def param_regs(src: Path, callee: str, nargs: int) -> int:
+    """Registers nargs arguments take under callee's prototype in src: a
+    double or 64-bit parameter takes a register pair (r0:r1). Without a
+    prototype, one register per argument."""
+    if not src.exists():
+        return nargs
+    m = re.search(rf"\b{re.escape(callee)}\s*\(([^;{{}}]*)\)\s*;", src.read_text())
+    if not m:
+        return nargs
+    params = [x for x in (_depth0_params(m.group(1))) if x not in ("", "void")]
+    wide = [2 if re.search(r"\b(double|long\s+long|[su]64|f64)\b", x) and "*" not in x else 1 for x in params]
+    return sum(wide[:nargs]) + max(0, nargs - len(wide))
+
+
+def _depth0_params(s: str) -> list[str]:
+    out, depth, cur = [], 0, ""
+    for ch in s:
+        depth += ch in "([{"
+        depth -= ch in ")]}"
+        if ch == "," and depth == 0:
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    out.append(cur.strip())
+    return out
+
+
 _PROTO_CACHE: dict[str, dict[int, int]] | None = None
 
 
@@ -330,7 +393,7 @@ def report(func: str, src: Path | None):
             pc = protos.get(callee, {})
             need = len(creads) and ARGREGS.index(creads[-1]) + 1
             need += len(cstack)
-            flag = " <<" if dc and need > max(dc) else ""
+            flag = " <<" if dc and need > max(param_regs(src, callee, n) for n in dc) else ""
             sets = ",".join(r for r in ARGREGS if r in window) or "-"
             print(f"  {callee:<24} sets {sets:<12} entry {','.join(entry) or '-':<12}"
                   f"after {','.join(after) or '-':<12} callee {','.join(creads) or '-'}"
