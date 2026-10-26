@@ -60,6 +60,11 @@ progress.json has the raw score, size difference, internal cost, elapsed
 time, variants evaluated and reused, current mode, seed, and the draft,
 best and toolchain hashes; "state" is "running" until the run ends.
 
+Speed: each worker compiles --per-compile (default 6) variants in one
+mwccarm process (match.compile_many, -nofail); scores are identical to
+one process per variant. In 120 s, order mode, -j 2: func_0201fa3c 983 ->
+3735 variants, func_02070acc (0x10e8 bytes) 613 -> 1129.
+
 Cost = match.py score + 2 per 4 bytes of size difference. The log prints
 both: `cost C (score S, size D)`; report the score, not the cost. Moves keep
 semantics conservatively: a line never crosses braces, labels,
@@ -85,7 +90,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from match import ROOT, compiler_for, load_symbols, score_detail, source_path  # noqa: E402
+from match import ROOT, compile_many, compiler_for, load_symbols, score_detail, source_path  # noqa: E402
 import searchhist  # noqa: E402
 
 PRAGMAS = ["opt_strength_reduction", "opt_lifetimes", "opt_propagation",
@@ -399,7 +404,33 @@ def current_pragmas(lines: list[str], def_idx: int) -> list[str]:
 # Evaluation
 
 def _worker_init(func, outdir, mwcc):
-    WORKER.update(func=func, outdir=outdir, mwcc=mwcc)
+    WORKER.update(func=func, outdir=outdir, mwcc=mwcc, thumb=load_symbols()[func].mode == "thumb")
+
+
+def _eval_chunk(texts: list[str]) -> list[tuple[str, int, int]]:
+    """Score several variants with one compiler process (see match.compile_many)."""
+    d = Path(WORKER["outdir"]) / "tmp" / f"w{os.getpid()}"
+    d.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for t in texts:
+        p = d / f"{hashlib.sha1(t.encode()).hexdigest()[:16]}.c"
+        p.write_text(t)
+        paths.append(p)
+    objs = compile_many(paths, d, WORKER["mwcc"], WORKER["thumb"])
+    out = []
+    for p in paths:
+        o = objs.get(p)
+        if o is None:
+            s, dd = 99999, 0
+        else:
+            try:
+                s, dd = score_detail(WORKER["func"], p, WORKER["mwcc"], obj=o)
+            except SystemExit:
+                s, dd = 99999, 0
+            o.unlink(missing_ok=True)
+        p.unlink(missing_ok=True)
+        out.append((p.stem, s, dd))
+    return out
 
 
 def _eval(text: str) -> tuple[str, int, int]:
@@ -422,6 +453,7 @@ class Evaluator:
         self.stored = set(self.cache)  # scored by earlier runs
         self.reused: set[str] = set()
         self.on_batch = None  # called after every evaluated batch (progress checkpoints)
+        self.per_compile = 6  # variants per compiler process (match.compile_many)
         self.deadline = deadline
         (outdir / "tmp").mkdir(parents=True, exist_ok=True)
         ctx = multiprocessing.get_context("fork")
@@ -440,13 +472,19 @@ class Evaluator:
         keys = [hashlib.sha1(t.encode()).hexdigest()[:16] for t in texts]
         self.reused.update(k for k in keys if k in self.stored)
         todo = list({k: t for k, t in zip(keys, texts) if k not in self.cache}.values())
-        batch_size = max(1, self.jobs * 2)
+        per = getattr(self, "per_compile", 1)  # variants per compiler process
+        batch_size = max(1, self.jobs * 2 * per)
         for start in range(0, len(todo), batch_size):
             if self.time_left() <= 0:
                 break
             batch = todo[start:start + batch_size]
             new = []
-            for h, s, d in self.pool.imap_unordered(_eval, batch):
+            if per > 1:
+                chunks = [batch[i:i + per] for i in range(0, len(batch), per)]
+                results = [r for rs in self.pool.imap_unordered(_eval_chunk, chunks) for r in rs]
+            else:
+                results = self.pool.imap_unordered(_eval, batch)
+            for h, s, d in results:
                 self.cache[h] = (s, d)
                 self.count += 1
                 new.append((h, s, d))
@@ -933,6 +971,8 @@ def main(argv):
     ap.add_argument("--no-history", action="store_true", help="neither read nor write the shared history")
     ap.add_argument("--focus", type=int, nargs="?", const=3, default=None, metavar="W",
                     help="order moves only lines within W (default 3) of lines with differing code")
+    ap.add_argument("--per-compile", type=int, default=6,
+                    help="variants compiled per mwccarm process (default 6; 1 = one process each)")
     ap.add_argument("--progress-interval", type=float, default=30,
                     help="seconds between best.c/progress.json checkpoints (default 30)")
     a = ap.parse_args(argv)
@@ -959,6 +999,7 @@ def main(argv):
     mwcc = compiler_for(a.func)
     modes = a.modes.split(",")
     ev = Evaluator(a.func, outdir, mwcc, a.jobs, time.time() + a.time, not a.no_history)
+    ev.per_compile = max(1, a.per_compile)
     log = lambda s: print(s, flush=True)
     try:
         s = Search(a.func, text, ev, a.allow_store_reorder, log, a.type_params,

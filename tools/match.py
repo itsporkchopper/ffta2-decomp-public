@@ -17,6 +17,7 @@
                                   slots, schedule or mixed (see tools/diffkind.py)
     match.py siblings FUNC [N]    matched functions with similar callees and shape
     match.py lines FUNC [SRC]     the source lines whose instructions differ from the ROM
+    match.py regs FUNC [SRC]      variables whose register the ROM uses differently
     match.py next [MODULE] [N]    list unmatched functions, smallest first
 
 A function matches when every byte equals the original, except at relocation
@@ -204,7 +205,33 @@ def target_address(sym_name: str, syms: dict[str, Sym]) -> int | None:
     return int(m.group(1), 16) if m else None
 
 
-def check(func: str, src: Path | None, mwcc: str, quiet: bool = False) -> bool:
+def compile_many(srcs: list[Path], outdir: Path, mwcc: str, thumb: bool) -> dict[Path, Path]:
+    """Compile several sources in one mwccarm process (-nofail: a file with
+    errors does not stop the others). Returns source -> object for the files
+    that compiled; objects land in outdir. The code, data and relocations are
+    identical to compiling each file on its own (checked on 27 search
+    variants), and it takes about a third of the time per file."""
+    cc = TOOLS / "mwccarm" / mwcc / "mwccarm.exe"
+    flags = " ".join(CC_FLAGS).split() + [x for d in include_dirs() for x in ("-i", str(ROOT / d))]
+    if thumb:
+        flags.append("-thumb")
+    given = list(srcs)
+    srcs = [Path(x).resolve() for x in srcs]
+    outdir = Path(outdir).resolve()
+    for src in srcs:
+        (outdir / (src.stem + ".o")).unlink(missing_ok=True)
+    subprocess.run([str(TOOLS / "wibo"), str(cc), *flags, "-nofail", "-c", *map(str, srcs)],
+                   capture_output=True, text=True, cwd=outdir)
+    out = {}
+    for orig, src in zip(given, srcs):
+        o = outdir / (src.stem + ".o")
+        if o.exists():
+            out[orig] = o
+    return out
+
+
+def check(func: str, src: Path | None, mwcc: str, quiet: bool = False, obj: Path | None = None) -> bool:
+    """Compile src (or use the already compiled obj) and compare with the ROM."""
     syms = load_symbols()
     if func not in syms:
         sys.exit(f"unknown symbol {func}")
@@ -216,13 +243,16 @@ def check(func: str, src: Path | None, mwcc: str, quiet: bool = False) -> bool:
     orig = image[sym.addr - base:sym.addr - base + sym.size]
     orig_relocs = load_relocs(sym.module)
 
-    with tempfile.TemporaryDirectory() as tmp:
-        obj = Path(tmp) / "out.o"
-        ok, msg = compile_src(src, obj, mwcc, sym.mode == "thumb")
-        if not ok:
-            print("COMPILE ERROR\n" + msg)
-            return False
+    if obj is not None:
         data, sections, osyms, relocs = read_elf(obj)
+    else:
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out.o"
+            ok, msg = compile_src(src, out, mwcc, sym.mode == "thumb")
+            if not ok:
+                print("COMPILE ERROR\n" + msg)
+                return False
+            data, sections, osyms, relocs = read_elf(out)
 
     fsym = next((s for s in osyms if s["name"] == func and s["shndx"] not in (0, 0xFFF1)), None)
     if fsym is None:
@@ -412,14 +442,14 @@ def score(func: str, src: Path | None, mwcc: str) -> int:
     return score_detail(func, src, mwcc)[0]
 
 
-def score_detail(func: str, src: Path | None, mwcc: str) -> tuple[int, int]:
-    """(score, our size minus original size in bytes)."""
+def score_detail(func: str, src: Path | None, mwcc: str, obj: Path | None = None) -> tuple[int, int]:
+    """(score, our size minus original size in bytes); obj: an already compiled src."""
     import contextlib
     import difflib
     import io
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        ok = check(func, src, mwcc)
+        ok = check(func, src, mwcc, obj=obj)
     if ok:
         return 0, 0
     out = buf.getvalue()
@@ -455,6 +485,9 @@ def main(argv):
         s = load_symbols()[argv[1]]
         print(f"{s.name} module={s.module} addr={s.addr:#010x} size={s.size:#x} mode={s.mode} "
               f"src={source_path(s).relative_to(ROOT)}")
+    elif op == "regs":
+        import regvars
+        return regvars.report(argv[1], Path(argv[2]) if len(argv) > 2 else None, mwcc)
     elif op == "lines":
         import srclines
         return srclines.report(argv[1], Path(argv[2]) if len(argv) > 2 else None, mwcc)
