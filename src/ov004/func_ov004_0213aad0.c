@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G data_ov004_0213e0c8;
+extern const G data_ov004_0213e0c8;
 typedef struct {
     u16 a;
     u16 b;

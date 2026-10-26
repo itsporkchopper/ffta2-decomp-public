@@ -12,6 +12,9 @@ one gets.
                                differ); --all lists volatile ones too,
                                --fast skips the what-ifs (each is capped
                                at XRAY_WHATIF_SECONDS, default 60)
+    xray.py sched FUNC [SRC]   the instruction scheduler's decisions: for each
+                               block, the first pick the ROM made the other
+                               way round and which key decided it
     xray.py raw FUNC [SRC]     compile SRC (default the draft) with the
                                patched compiler and print the raw dump
 
@@ -34,7 +37,9 @@ docs/research/mwcc-regalloc.md) and removing one or two overlaps (the
 ROM's code does not keep those values live together).
 """
 from __future__ import annotations
+import contextlib
 import difflib
+import io
 import os
 import re
 import struct
@@ -55,6 +60,9 @@ PATCHES = [
     (0x513D7E, 0x50B5E0, "_xray_build"),
     (0x513D8C, 0x513930, "_xray_color"),
     (0x471D6D, 0x4FE660, "_xray_final"),
+    (0x4FF7BB, 0x4FF530, "_xray_dag"),
+    (0x4FF8E8, 0x4FF750, "_xray_sched"),
+    (0x4FF824, 0x4FF590, "_xray_select"),
 ]
 
 REL_DIR32, REL_DIR32NB, REL_REL32 = 6, 7, 0x14
@@ -82,11 +90,20 @@ def link_coff(obj: bytes, base: int) -> "tuple[bytes, int, dict]":
 
     # Initialized sections first, then uninitialized ones (no file data):
     # the image is the initialized part, `total` the size with .bss.
+    # Code first, then data on a page of its own: under Rosetta, stores
+    # to a page holding code count as self-modifying code, and the hook's
+    # buffer and counters next to its code crashed the compiler
+    # (func_020d1020, depending on the code's exact size).
     addr = base
+    sections.sort(key=lambda s: (not s["chars"] & 0x20,))
+    first_data = True
     for bss in (False, True):
         for s in sections:
             if not keep(s) or bool(s["chars"] & 0x80) != bss:
                 continue
+            if not s["chars"] & 0x20 and first_data:
+                addr = align(addr, 0x1000)
+                first_data = False
             a = 1 << max(((s["chars"] >> 20) & 0xF) - 1, 0)
             addr = align(addr, a)
             s["addr"] = addr
@@ -229,6 +246,7 @@ class Final:
     def __init__(self, func: str):
         self.func = func
         self.pcode = []      # [(ptr, offset, op, args)]
+        self.blocks = []     # scheduled blocks: dict(dag, decisions, order)
 
 
 def _arg(h: str):
@@ -243,6 +261,8 @@ def parse(text: str):
     passes, finals = [], []
     spilled = {}
     parse.spilled = spilled
+    parse.spills = {}
+    sched = []           # scheduled blocks seen since the last Z
     cur = None
     last_ptr = None
     for line in text.splitlines():
@@ -255,7 +275,30 @@ def parse(text: str):
             cur = p
         elif tag == "Z":
             cur = Final(rest)
+            cur.blocks, sched = sched, []
             finals.append(cur)
+        elif tag == "D":
+            col, crit = map(int, rest.split())
+            sched.append(dict(coloring=col, critical=crit, dag={}, order=[], decisions=[]))
+        elif tag == "G":
+            head, _, succ = rest.partition(":")
+            f = head.split()
+            sched[-1]["dag"][int(f[0], 16)] = dict(
+                latency=int(f[1]), rank=int(f[2]), earliest=int(f[3]), latest=int(f[4]), height=int(f[5]),
+                preds=int(f[6]), cycles=int(f[7]),
+                succ=[(int(a, 16), int(b)) for a, b in (x.split("/") for x in succ.split())])
+        elif tag == "K":
+            head, _, chosen = rest.partition(" -> ")
+            f = head.split()
+            cands = []
+            for c in f[2:]:
+                ptr, latest, unc, height, rank, press = c.split("/")
+                cands.append(dict(ptr=int(ptr, 16), latest=int(latest), uncovers=int(unc), height=int(height),
+                                  rank=int(rank), press=int(press)))
+            sched[-1]["decisions"].append(dict(cycle=int(f[0]), pressure=int(f[1]), cands=cands,
+                                               chosen=int(chosen, 16)))
+        elif tag == "O":
+            sched[-1]["order"] = [int(x, 16) for x in rest.split()]
         elif tag == "I":
             ptr, hdr = rest.split()
             ptr = int(ptr, 16)
@@ -288,7 +331,9 @@ def parse(text: str):
         elif tag == "R":
             cur.ok = int(rest)
         elif tag == "X":
-            spilled[rest] = spilled.get(rest, 0) + 1
+            fname, *sp = rest.split()
+            spilled[fname] = spilled.get(fname, 0) + 1
+            parse.spills.setdefault(fname, []).append([x.split(":", 1) for x in sp])
         elif tag == "T":
             sys.exit("xray: the dump overflowed its buffer (tools/xray/hook.c buf); rebuild it larger")
     return passes, finals
@@ -638,16 +683,19 @@ def renumber_hint(p: Pass, hi: int, lo: int, params: list, info: dict) -> str:
     if kh == "param":
         h = f"{nh} is a param (numbered first): carry its value in a local or block-local value instead"
     elif kh == "local" and kl == "local":
-        h = f"declare {nh} before {nl} (cross-block locals are numbered in reverse declaration order)"
+        h = (f"declare {nh} before {nl} (cross-block locals are numbered in reverse declaration order; "
+             f"this moves only each variable's first live range in code order)")
     elif kh == "temp" and kl == "temp":
         h = (f"compute {nh}'s value after {nl}'s (temps, incl. locals used within one block, "
              f"are numbered in code order)")
     elif kh in ("local", "frontend") and kl == "temp":
-        what = "a split live range of a local" if kh == "frontend" else "a cross-block local"
+        what = "a later live range of a local" if kh == "frontend" else "a cross-block local"
         h = (f"{nh} is {what}, numbered below every temp: keep that value within one block "
              f"(it becomes a temp) computed after {nl}'s, or make {nl} live across blocks")
     elif kh == "frontend" and kl in ("local", "param"):
-        h = f"{nh} is a split live range of a local, numbered below the declared locals"
+        h = (f"{nh} is a later live range of a local (only the first range in code order keeps the "
+             f"local's own number): make this range the variable's first in code order, or give it "
+             f"its own variable declared before {nl}")
     else:
         h = f"{nh} ({kh}) needs a higher number than {nl} ({kl})"
     if info.get(hi, (0,))[0] == info.get(lo, (0,))[0] and info.get(hi, (1,))[0] > 1:
@@ -692,6 +740,10 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
     print(f"{func}: {len(p.nodes)} virtual registers (v{p.nreal}..v{p.nvirt - 1}), K={p.k}, "
           f"{parse.spilled.get(func, 0) + len(ps)} coloring pass(es); simulation {'reproduces' if simok else 'DIFFERS FROM'} the compiler")
     print(f"aligned instructions: {npairs}, traced to pcode: {nseen}")
+    for k, sp in enumerate(parse.spills.get(func, []), 1):
+        names = ", ".join(f"v{v} {n if n not in ('-', '') else '(temp)'}" for v, n in sp)
+        print(f"coloring pass {k} ran out of registers and spilled {names} (the next pass keeps them on "
+              f"the stack: ldr/str [sp] around each use; the ROM may need fewer values live at once)")
     want = {v: c.most_common(1)[0][0] for v, c in votes.items()}
 
     def lns(v):
@@ -759,6 +811,174 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
     return 0
 
 
+def why(d: dict, x: dict, y: dict) -> str:
+    """Why selectinstruction (0x4ff590) took x over y at decision d."""
+    c = d["cycle"]
+    if d["pressure"]:
+        if x["press"] < y["press"]:
+            return f"register pressure is high and it frees more (press {x['press']} < {y['press']})"
+        return f"register pressure is high, equal press {x['press']}, and it comes first in program order"
+    if x["latest"] <= c < y["latest"]:
+        return f"its deadline is due (latest {x['latest']} <= cycle {c} < {y['latest']})"
+    if x["uncovers"] != y["uncovers"]:
+        return f"it makes more successors ready ({x['uncovers']} > {y['uncovers']})"
+    if x["height"] != y["height"]:
+        return f"it is higher on the critical path (height {x['height']} > {y['height']})"
+    if x["rank"] != y["rank"]:
+        return f"lower opcode rank ({x['rank']} < {y['rank']})"
+    return "all keys equal; it comes first in program order (source order)"
+
+
+def sched_summary(func: str) -> str:
+    """One line for match.py brief: the first explained inversion."""
+    if compiler_for_func(func) != "2.0/sp1p5":
+        return ""
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        sched_report(func, None)
+    lines = out.getvalue().splitlines()
+    for k, l in enumerate(lines):
+        if l.startswith("ours puts"):
+            first = l.split("ours puts", 1)[1].strip()
+            second = lines[k + 1].split("before", 1)[1].strip()
+            n = next((l.split()[0] for l in lines if "pair(s) of scheduled" in l), "?")
+            at = next((i for i in range(k + 3, min(k + 6, len(lines))) if "allocation, cycle" in lines[i]), None)
+            if at is None:
+                return f"{n} inverted pair(s); first {first!r} before {second!r}"
+            reason = lines[at].split(": ", 1)[1]
+            if reason.endswith("its predecessors:"):
+                late = [l.strip() for l in lines[at + 1:at + 8] if l.startswith("  ") and
+                        ("too late" in l or "not picked yet" in l)]
+                reason = reason[:-len("its predecessors:")] + "it waits for " + ("; ".join(late) or "?")
+            return f"{n} inverted pair(s); first {first!r} before {second!r}: {reason}"
+    return ""
+
+
+def sched_report(func: str, src: Path | None) -> int:
+    """For each scheduled block: the first pair of instructions our
+    schedule puts in the opposite order to the ROM, and why the scheduler
+    took the first of them then (a key, or the other not being ready)."""
+    from align import compute, _key
+    from match import compiler_for
+    path, sym, ps, final, _ = run(func, src)
+    _, rom, ours, _, _, rows = compute(func, src, compiler_for(func))
+    if len(final.pcode) != len(ours):
+        sys.exit(f"xray: {len(final.pcode)} final pcode for {len(ours)} instructions")
+    our_idx = {ptr: j for j, (ptr, _, _, _) in enumerate(final.pcode)}
+    rk, ok = [_key(t, False) for _, t in rom], [_key(t, False) for _, t in ours]
+    rom_of = {}
+    sm = difflib.SequenceMatcher(None, rk, ok, autojunk=False)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            for i, j in zip(range(i1, i2), range(j1, j2)):
+                rom_of[j] = i
+    # Moved instructions: the diff may split a swap into a delete and an
+    # insert; pair each left-over instruction with the nearest left-over
+    # identical one in the ROM.
+    free = [i for i in range(len(rk)) if i not in set(rom_of.values())]
+    for j in range(len(ok)):
+        if j in rom_of:
+            continue
+        cand = [i for i in free if rk[i] == ok[j]]
+        if cand:
+            i = min(cand, key=lambda i: abs(i - j))
+            free.remove(i)
+            rom_of[j] = i
+
+    def name(ptr):
+        j = our_idx.get(ptr)
+        return f"{ours[j][0]:#x} {ours[j][1]}" if j is not None else f"pcode {ptr:#x} (removed before the final code)"
+    pre = sum(1 for b in final.blocks if b["coloring"])
+    print(f"{func}: {len(final.blocks)} block schedule(s), {pre} before register allocation, "
+          f"{len(final.blocks) - pre} after (blocks changed after the first pass are scheduled again)")
+    # A block scheduled again after allocation: only its last schedule
+    # decides the emitted order.
+    # A later record overlapping an earlier one (rescheduled, split or
+    # merged block) replaces it: the later schedule is what was emitted.
+    last = []
+    for b in reversed(final.blocks):
+        if not any(set(b["order"]) & set(l["order"]) for l in last):
+            last.append(b)
+        elif b["coloring"] and any(not l["coloring"] for l in last if set(b["order"]) & set(l["order"])):
+            # Pointers of a pre-allocation block not covered by the
+            # post-allocation ones that replaced part of it.
+            covered = set().union(*(l["order"] for l in last))
+            rest = [p for p in b["order"] if p not in covered]
+            if len(rest) > 1:
+                last.append(dict(b, order=rest))
+    inversions = 0
+    for b in last:
+        order = sorted((p for p in b["order"] if p in our_idx and our_idx[p] in rom_of), key=our_idx.get)
+        inversions += sum(1 for a in range(len(order)) for c in range(a + 1, len(order))
+                          if rom_of[our_idx[order[c]]] < rom_of[our_idx[order[a]]])
+    print(f"{inversions} pair(s) of scheduled instructions in the opposite order to the ROM")
+    found = 0
+    for b in reversed(last):
+        picked = {d["chosen"]: d for d in b["decisions"]}
+        # By position in the final code: a later pass can still move an
+        # instruction (pool loads, peephole), so compare what is emitted.
+        order = sorted((p for p in b["order"] if p in our_idx and our_idx[p] in rom_of), key=our_idx.get)
+        pair = None
+        for a in range(len(order)):
+            for c in range(a + 1, len(order)):
+                if rom_of[our_idx[order[c]]] < rom_of[our_idx[order[a]]]:
+                    pair = (order[a], order[c])
+                    break
+            if pair:
+                break
+        if not pair:
+            continue
+        found += 1
+        xp, yp = pair
+        d = picked.get(xp)
+        jx, jy = our_idx[xp], our_idx[yp]
+        print(f"\nours puts   {name(xp)}")
+        print(f"before      {name(yp)}")
+        print(f"ROM has {rom[rom_of[jy]][1]!r} at {rom[rom_of[jy]][0]:#x} first, "
+              f"{rom[rom_of[jx]][1]!r} at {rom[rom_of[jx]][0]:#x} after")
+        if d is None:
+            print("  (no pick recorded for it)")
+            continue
+        x = next(c for c in d["cands"] if c["ptr"] == xp)
+        y = next((c for c in d["cands"] if c["ptr"] == yp), None)
+        print(f"{'before' if b['coloring'] else 'after'} register allocation, cycle {d['cycle']}: ", end="")
+        if y is not None:
+            print(f"both ready; took the first because {why(d, x, y)}")
+            print(f"  keys latest/uncovers/height/rank: {x['latest']}/{x['uncovers']}/{x['height']}/{x['rank']} vs "
+                  f"{y['latest']}/{y['uncovers']}/{y['height']}/{y['rank']}")
+        else:
+            dag = b["dag"]
+            preds = [(p, lat) for p, n in dag.items() for s2, lat in n["succ"] if s2 == yp]
+            when = {dd["chosen"]: dd["cycle"] for dd in b["decisions"]}
+            print("the second was not ready yet; its predecessors:")
+            for p, lat in preds:
+                w = when.get(p)
+                state = ("not picked yet" if w is None or w >= d["cycle"] else
+                         f"picked at cycle {w}, ready at {w + lat}" + (" (too late)" if w + lat > d["cycle"] else ""))
+                print(f"  {name(p)}  latency {lat}, {state}")
+            print("  the ROM's order needs the second ready by then: fewer or shorter dependencies "
+                  "(e.g. its operand computed earlier, or a load/store it must follow removed), "
+                  "or the first not ready yet")
+        # The two instructions' dependencies, both ways.
+        dag = b["dag"]
+        for label, p in (("first", xp), ("second", yp)):
+            ins = [(q, lat) for q, n in dag.items() for s2, lat in n["succ"] if s2 == p]
+            outs = dag.get(p, {}).get("succ", [])
+            n = dag.get(p, {})
+            print(f"  {label}: height {n.get('height')}, latest {n.get('latest')}, latency {n.get('latency')}, "
+                  f"rank {n.get('rank')}")
+            for q, lat in ins:
+                print(f"    after  {name(q)}  (latency {lat})")
+            for q, lat in outs:
+                print(f"    before {name(q)}  (latency {lat})")
+    if not found:
+        print("no pair of scheduled instructions is in the opposite order to the ROM; the order "
+              "differs through other instructions or a later pass")
+    print("\nheight = longest latency path to the block's end; latest = critical path - height. "
+          "Source order decides only exact ties.")
+    return 0
+
+
 def summary(func: str) -> str:
     """One line for match.py brief: the mismatched vregs, or ''."""
     if compiler_for_func(func) != "2.0/sp1p5":
@@ -789,6 +1009,8 @@ def main() -> int:
     if a[0] == "build":
         print(build())
         return 0
+    if a[0] == "sched":
+        return sched_report(a[1], Path(a[2]) if len(a) > 2 else None)
     if a[0] == "raw":
         print(run(a[1], Path(a[2]) if len(a) > 2 else None)[4], end="")
         return 0

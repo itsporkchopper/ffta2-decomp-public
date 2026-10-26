@@ -51,7 +51,7 @@ Checked on a three-call test (`f(a,b){x=g(a); y=g(b); return x+y+a;}`):
 a = v16, b = v17, x's temp = v22; color order 22, 17, 16 gave r4, r5, r6,
 exactly what the compiler emitted (`mov r5,r1; mov r6,r0; ... mov r4,r0`).
 
-## Numbering (test series, build/research/vregs/t1-t10.c)
+## Numbering (test series, build/research/vregs/t1-t14.c)
 
 1. Parameters, in order (v16, v17, ...).
 2. The locals list, which the front end builds by prepending, so it runs
@@ -71,7 +71,12 @@ exactly what the compiler emitted (`mov r5,r1; mov r6,r0; ... mov r4,r0`).
    A fresh variable for the later loop is a declared local again, placed
    by declaration order (t10: `int i2, s, i; int *gp;` gives gp v19, i v20,
    s v21, i2 v22). Asked by tooie for func_020f0518, whose counters were
-   `@N` webs below a long-lived pointer.
+   `@N` webs below a long-lived pointer. "First" is first in code order
+   (banjo, func_020d1020; t13/t14: two switch cases each using x and y
+   across a branch: swapping `int x, y;` swaps the registers in the first
+   case only, the second case's `@17`/`@19` keep theirs). So declaration
+   order steers only each variable's first live range; a later range is
+   steered by making it first in code order or by its own variable.
 
 From tooie (func_020f0518): a `signed long` local takes its spill slot in
 declaration order with the other spilled locals where a plain `s32` always
@@ -140,6 +145,85 @@ scalar param in its type mode (func_0207af50 widened back to u32 c, d:
 8 -> 0 in one type pass) and names narrowed params in its summary. Narrow
 stack params are visible in the callee (`ldrb [sp, #frame+..]`); all 13
 unmatched drafts with such loads already declare them.
+
+## The instruction scheduler
+
+`scheduleinstructions` (0x4ff8c0) runs before register allocation (the
+coloring flag is still set) and flags each block it schedules; it runs
+again after allocation for blocks without the flag, i.e. blocks changed
+since (func_02010c58: 15 block schedules before, 6 after; func_020459b0:
+1 before, 0 after). The first pass sees virtual registers (its pressure
+heuristic counts live vregs); only the second sees allocated ones, so
+register reuse (an output dependence on a reused register) can shape it.
+It is the
+PPC backend's list scheduler: `scheduleblock` (0x4ff750) builds a DAG
+from the last instruction up (register, memory and side-effect
+dependencies), `computedeadlines` sets latest = critical path - height,
+and each cycle `selectinstruction` (0x4ff590) takes, among ready nodes
+(no unscheduled predecessors, earliest <= cycle, unit free):
+
+- when register pressure is high (0x4fea00), the lowest pressure estimate
+  (0x4fea30: registers freed minus started), ties to program order;
+- otherwise a node whose deadline is due, then more successors it makes
+  ready ("uncovers"), then greater height, then lower rank, then program
+  order. Rank (0x4febf0): 0 for pcode flag 0x10, 3 for flag 2, else 1 if
+  it writes no register, 2 if it writes and reads registers, 4 if it
+  writes without reading one (a constant load).
+
+ARM9 model (table 0x5e7650): single issue; an instruction holds the unit
+for its issue cycles (0x4f5f90: 1, loads 3, branches 3, ...); load
+latency is one more. `xray.py sched FUNC` logs every pick with its ready
+candidates and keys (hooks at 0x4ff7bb, 0x4ff8e8, 0x4ff824) and, per
+block, explains the first pair in the opposite order to the ROM: which
+key decided, or which dependency kept the ROM's first instruction from
+being ready. On the score-2 one-moved-instruction drafts it reports
+program-order ties (reorder source), rank and deadline decisions, and
+register-pressure picks.
+
+Field result: batch 947's agent matched func_020459b0 (score 2 -> 0)
+from `sched`'s explanation: the first byte store waited on the second
+table load (a memory dependence, latency 3); declaring the tables
+`extern const` removed the dependence (board post, 14:09).
+
+### Memory dependences (what keeps a load after a store)
+
+- A load from `const` data is not ordered against stores (b947:
+  func_020459b0; func_ov000_01ffd46c matched by `extern const` alone).
+- banjo (func_020eae64, matched): an access into an incomplete extern
+  array (`T x[];`), or at a byte offset at or past half an object's
+  declared size, counts as maybe-aliased; declaring `s16 P[54]` gave the
+  ROM's interleave (95 -> 42). search.py's mutate mode tries the gap to
+  the next data symbol as the size (symbols.txt has no data sizes) and
+  twice it; on the pre-fix draft that alone finds P[54] (115 -> 62).
+- Not checked yet in the binary: where the alias query lives (the PPC
+  backend's `serialize_load`/`serialize_store` use the pcode's alias
+  object; the ARM equivalent should be near 0x4fefe0).
+
+`const` on read-only extern data, tried on all 108 drafts that read
+extern data they never write (all such externs at once): 8 better, 35
+worse, 65 unchanged. Matched func_ov000_01ffd46c (34 -> 0); improved
+func_ov004_0213aad0 29 -> 22 and (on the census-time drafts)
+func_02087060 211 -> 85, func_020aa964 106 -> 81. search.py's mutate mode
+now tries it per extern and all together. The same for pointer
+parameters (`const T *p` where the function never writes through p or
+passes it on): 0 of 47 drafts changed for the better, 1 worse; not added.
+
+### Score-2 one-moved-instruction drafts (15, census 2026-10-26)
+
+`xray.py sched` on each, deciding schedule of the first inverted pair:
+11 after register allocation (mostly entry blocks, cycle 0-12), 4
+before. Reasons: 5 "second not ready" (a dependency, e.g. a store
+waiting for a load), 4 lower rank, 2 due deadline, 2 greater height, 1
+more successors made ready, 1 register-pressure source-order tie. Only
+the last is a plain source-order tie. In the others the ROM's graph for
+that block differs from ours although registers already match (the
+drafts score 2). Hypothesis, not yet verified on one draft: the
+dependencies or the block's input order differ. Example (func_0203f1f0):
+ours takes `and r2, r1, #1` over `mov sl, #0` at cycle 1 on rank (2 < 4)
+with height 4, latest 1 and 1 uncovered successor each; for the ROM's
+order `mov` needs more height or uncovered successors, or `and` must not
+be ready yet. `xray.py sched` prints both instructions' dependencies for
+this.
 
 ## Release build has no listing
 

@@ -32,7 +32,7 @@ typedef struct {
 
 extern S data_ov008_02139b60;
 extern G data_ov008_02139b40;
-extern u32 data_ov008_02139bb0[];
+extern u32 data_ov008_02139bb0[10];
 extern s16 data_ov008_02139c6c[];
 extern u8 data_ov008_02139b6a[];
 extern u8 data_ov008_02139b6d[];

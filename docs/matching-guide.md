@@ -208,11 +208,13 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   renumberings or dropped overlaps that fix the mismatches. Model
   (docs/research/mwcc-regalloc.md): simplify sweeps vregs in ascending
   number; within a sweep the higher number is colored earlier and gets
-  the lower callee-saved register. Numbering: params, then frontend `@N`
-  temps, then multiply-assigned locals in reverse declaration order, then
-  codegen temps (incl. singly-assigned locals) in code order. A vreg with
-  degree >= K (14) waits for a later sweep, i.e. is colored earlier.
-  func_ov012_0213633c 13 -> 2: v had to drop overlaps to simplify first.
+  the lower callee-saved register. Numbering: params, then `@N` temps (a
+  local's later live ranges), then cross-block locals in reverse
+  declaration order (each one's first range in code order only), then
+  codegen temps (incl. locals used within one block) in code order. A vreg
+  with degree >= K (14) waits for a later sweep, i.e. is colored earlier.
+  func_ov012_0213633c 13 -> 2: v had to drop overlaps to simplify first;
+  func_020e40bc (banjo) matched by merging values into one local.
 - An instruction short where the ROM keeps a value in a callee-saved
   register (e.g. `ldrb r5,[r6,#1]` ... `mov r0,r5` around a call): the
   original reused an existing local instead of declaring a fresh one.
@@ -385,6 +387,19 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 - A repeated `i*stride` mul being CSEd: `ents[(u32)i].f` (batch 444:
   76 -> 8). Raw offsets as a typed array (`E e[6]; e[i].busy`) under
   lifetimes + loop_invariants + strength_reduction off (batch 424).
+- `i` in a lower register than the mul result (formerly open,
+  func_02031c98): a zero local stored in the body and re-set to 0 in
+  the loop test before each iteration, `if (i < 2) { z1 = 0; goto body;
+  }`, as sibling func_02032bb8 does (batch 947).
+
+### Instruction order (scheduling)
+
+- `python3 tools/xray.py sched FUNC`: the compiler's own scheduling
+  decisions against the ROM's order. It runs before register allocation
+  (again after it for blocks changed since): per cycle it takes a due deadline, then more successors made ready,
+  then greater height, then lower rank, then source order (under high
+  register pressure: the pick that frees most). "Not ready yet" names the
+  dependency (often a store that must follow a load in source order).
 
 ### Store order and duplicated stores
 
@@ -777,8 +792,6 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   register, mwcc the reverse, or params sit below locals (batch 422's
   recipes solved three): func_020fe260, func_020faea8,
   func_020f2ec0, func_ov012_0213633c, func_02036f48.
-- Mul-indexed loop with `i` in a lower register than the mul result:
-  func_02031c98.
 - Register rotation of mul-loop temps, instruction order already right:
   func_02036590, func_02036690 (batch 412).
 - Loop-init `mov rI,#0` before an lsl/orr where the recipes above fail:

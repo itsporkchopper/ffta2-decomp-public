@@ -7,6 +7,10 @@
  *   call colorgraph(simplifygraph())   ->  xray_color(pushed)
  * and one in the CodeGen pipeline (0x471d6d, after the FINAL CODE point):
  *   call 0x4fe660(proc)                ->  xray_final(proc)
+ * and two in the scheduler (0x4ff7bb, 0x4ff8e8):
+ *   call computedeadlines()            ->  xray_dag()
+ *   call scheduleblock(block)          ->  xray_sched(block)
+ *   call selectinstruction(head, cyc)  ->  xray_select(head, cyc)
  * Without MWCC_XRAY in the environment both just call through, so the
  * patched compiler produces the same objects as the original.
  *
@@ -23,7 +27,8 @@
  *   S vreg...                    push order (first = colored first)
  *   C vreg=color/flags ...       result of colorgraph
  *   R ok                         colorgraph's result (0: spilled, retried)
- *   X name                       a spilled pass of name (its lines dropped)
+ *   X name vreg:var...           a spilled pass of name (its lines dropped)
+ *                                and the vregs it spilled
  *   T                            the buffer overflowed (dump incomplete)
  *   Z name, then B/I/A           final pcode before assembly
  */
@@ -65,6 +70,7 @@ typedef s32 (*classfn_t)(s32);
 #define ARG_SIZE 0xe
 
 static void *out;
+static char *out_path;
 static int state; /* 0 unknown, 1 enabled, 2 disabled */
 /* In .bss (not stored in the exe). Written out only in xray_final: a
  * host call while colorinstructions is retrying after a spill crashes
@@ -82,7 +88,14 @@ static void flush(void) {
 	u32 n;
 	if (len) {
 		__asm__ volatile("fnsave %0" : "=m"(fpu));
-		pWriteFile(out, buf, len, &n, 0);
+		if (!out) {
+			/* GENERIC_WRITE, FILE_SHARE_READ, CREATE_ALWAYS */
+			out = pCreateFileA(out_path, 0x40000000, 1, 0, 2, 0x80, 0);
+			if (out == (void *)-1)
+				state = 2;
+		}
+		if (state == 1)
+			pWriteFile(out, buf, len, &n, 0);
 		__asm__ volatile("frstor %0" : : "m"(fpu));
 		len = 0;
 	}
@@ -137,16 +150,16 @@ static void puthex(const u8 *p, int n) {
 typedef char *(*getenv_t)(const char *);
 #define mw_getenv ((getenv_t)0x403730)
 
+/* Only reads the environment (guest code). The file is opened by the
+ * first flush, in xray_final: every host call happens there. */
 static int enabled(void) {
 	char *p;
 	if (state == 0) {
 		state = 2;
 		p = mw_getenv("MWCC_XRAY");
 		if (p && *p) {
-			/* GENERIC_WRITE, FILE_SHARE_READ, CREATE_ALWAYS */
-			out = pCreateFileA(p, 0x40000000, 1, 0, 2, 0x80, 0);
-			if (out != (void *)-1)
-				state = 1;
+			out_path = p;
+			state = 1;
 		}
 	}
 	return state == 1;
@@ -291,6 +304,17 @@ s32 xray_color(u8 *pushed) {
 		len = mark;
 		puts_("X ");
 		putname((const u8 *)cur_proc);
+		/* the spilled vregs: number, variable, degree */
+		nvirt = used_virtual_registers[coloring_class];
+		for (i = n_real_registers[coloring_class]; i < nvirt; i++) {
+			u8 *n = node(i);
+			if (*(u16 *)(n + 0x2c) & 1) {
+				putc_(' ');
+				putd(i);
+				putc_(':');
+				putname(*(const u8 **)(n + 4));
+			}
+		}
 		putc_('\n');
 	}
 	return r;
@@ -328,4 +352,135 @@ void xray_final(void *proc) {
 		flush();
 	}
 	after_codegen(proc);
+}
+
+/* Scheduler (Scheduler.c, ARM9 machine model at 0x5e7650). The DAG of a
+ * block is a list at 0x6166ba in program order; node, 0x1c bytes: +0
+ * next, +8 successors (+0 next, +4 node, +8 latency), +0xc pcode, +0x10
+ * latency, +0x12 rank, +0x14 earliest, +0x16 latest (deadline), +0x18
+ * height, +0x1a unscheduled predecessors.
+ *   D coloring critical          a block's DAG after computedeadlines
+ *   G pcode lat rank earliest latest height preds cycles: succ/lat ...
+ *   O pcode...                   the block's order after scheduling */
+typedef void (*void_t)(void);
+typedef s32 (*cycles_t)(u8 *);
+#define computedeadlines ((void_t)0x4ff530)
+#define scheduleblock ((build_t)0x4ff750)
+#define dag_head (*(u8 **)0x6166ba)
+#define critical_path (*(s16 *)0x616688)
+#define coloring_flag (*(s32 *)0x63a364)
+#define thumb_mode (*(u8 *)0x63d4fc)
+#define arm9_cycles ((cycles_t)0x4f5f90)
+#define arm9_cycles_thumb ((cycles_t)0x4f6080)
+
+void xray_dag(void) {
+	u8 *n, *sc;
+	computedeadlines();
+	if (!enabled())
+		return;
+	puts_("D ");
+	putd(coloring_flag);
+	putc_(' ');
+	putd(critical_path);
+	putc_('\n');
+	for (n = dag_head; n; n = *(u8 **)n) {
+		u8 *pc = *(u8 **)(n + 0xc);
+		puts_("G ");
+		putx((u32)pc);
+		putc_(' ');
+		putd(*(u16 *)(n + 0x10));
+		putc_(' ');
+		putd(*(u16 *)(n + 0x12));
+		putc_(' ');
+		putd(*(u16 *)(n + 0x14));
+		putc_(' ');
+		putd(*(u16 *)(n + 0x16));
+		putc_(' ');
+		putd(*(u16 *)(n + 0x18));
+		putc_(' ');
+		putd(*(s16 *)(n + 0x1a));
+		putc_(' ');
+		putd(thumb_mode ? arm9_cycles_thumb(pc) : arm9_cycles(pc));
+		putc_(':');
+		for (sc = *(u8 **)(n + 8); sc; sc = *(u8 **)sc) {
+			putc_(' ');
+			putx((u32) * (u8 **)(*(u8 **)(sc + 4) + 0xc));
+			putc_('/');
+			putd(*(u16 *)(sc + 8));
+		}
+		putc_('\n');
+	}
+}
+
+void xray_sched(void *block) {
+	u8 *pc;
+	scheduleblock(block);
+	if (!enabled())
+		return;
+	puts_("O");
+	for (pc = *(u8 **)((u8 *)block + 0x14); pc; pc = *(u8 **)pc) {
+		putc_(' ');
+		putx((u32)pc);
+	}
+	putc_('\n');
+}
+
+/* Each scheduling decision (every pick, with its ready candidates):
+ *   K cycle pressure chosen: pcode/latest/uncovers/height/rank/press ...
+ * pressure 1 = register pressure is high and the pick is by the press
+ * estimate (0x4fea30, lower first); otherwise by deadline (latest <=
+ * cycle first), more uncovered successors, greater height, lower rank,
+ * then program order. Candidates listed in program order. */
+typedef u8 *(*select_t)(u8 *, u32);
+typedef s32 (*count_t)(u8 *);
+typedef u32 (*flag_t)(void);
+#define selectinstruction ((select_t)0x4ff590)
+#define uncovering ((count_t)0x4ff560)
+#define high_pressure ((flag_t)0x4fea00)
+#define pressure_cost ((count_t)0x4fea30)
+#define mach_info (*(u8 **)0x616684)
+
+u8 *xray_select(u8 *head, u32 counter) {
+	u8 *n, *chosen;
+	s32 ready = 0, pressure;
+	typedef s32 (*can_issue_t)(u8 *);
+	can_issue_t can_issue;
+	if (!enabled())
+		return selectinstruction(head, counter);
+	can_issue = *(can_issue_t *)(mach_info + 0x10);
+	counter &= 0xffff;
+	for (n = head; n; n = *(u8 **)n)
+		if (*(s16 *)(n + 0x1a) == 0 && *(u16 *)(n + 0x14) <= counter && can_issue(*(u8 **)(n + 0xc)))
+			ready++;
+	pressure = coloring_flag && (high_pressure() & 0xff);
+	if (ready > 0) {
+		puts_("K ");
+		putd(counter);
+		putc_(' ');
+		putd(pressure);
+		for (n = head; n; n = *(u8 **)n) {
+			u8 *pc = *(u8 **)(n + 0xc);
+			if (*(s16 *)(n + 0x1a) != 0 || *(u16 *)(n + 0x14) > counter || !can_issue(pc))
+				continue;
+			putc_(' ');
+			putx((u32)pc);
+			putc_('/');
+			putd(*(u16 *)(n + 0x16));
+			putc_('/');
+			putd(uncovering(n));
+			putc_('/');
+			putd(*(u16 *)(n + 0x18));
+			putc_('/');
+			putd(*(u16 *)(n + 0x12));
+			putc_('/');
+			putd(pressure ? pressure_cost(pc) : 0);
+		}
+	}
+	chosen = selectinstruction(head, counter);
+	if (ready > 0) {
+		puts_(" -> ");
+		putx((u32)(chosen ? *(u8 **)(chosen + 0xc) : 0));
+		putc_('\n');
+	}
+	return chosen;
 }

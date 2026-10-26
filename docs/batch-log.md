@@ -2886,3 +2886,50 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   array index (s->e[i]) is coloured after every other local regardless of
   declaration position; removing the index use restored declaration-order
   colouring.
+- Batch 981 (far-big, 0/1): lifetimes off: a temp declared block-local
+  inside a macro or loop body that repeats in several loops is a separate
+  variable per copy; declaring it once at function level and sharing it
+  across the repeated loops moved whole register webs (func_02087060 203
+  -> 138, param copy r5 -> r7) lifetimes off: a local used in both switch
+  cases can push the long-lived param copy to the lowest callee-saved
+  register; check a's register after any cross-case merge before keeping
+  it lifetimes off: declaration order can be fully inert in one variable-
+  sharing state and decisive in another; re-test decl order after changing
+  which locals are shared
+- Batch 947 (near, 5/15): func_0200f1ac is hand asm: 6-instruction leaf
+  wait loop holding the pool address in ip; every mwccarm version (1.2,
+  2.0 base..sp2p4, dsi) allocates r1 and nothing occupies r1-r3; SDK range
+  next to the RTC functions (batch 401 already flagged it as likely SDK
+  RTC code); consistent with a hand-written SDK wait routine, not verified
+  against SDK source. Stores misordered against an absolute-address access
+  (xray sched: the two are chained as possible aliases): reach the
+  absolute address through an abs symbol (extern P abs_027ffff0;
+  &abs_027ffff0) so mwcc sees distinct objects; matched func_02006834 and
+  func_02010c58 (there with a pointer local pf = &abs_04000300 to renumber
+  the address registers). A store that waits on a later table load (WAR
+  memory dep) moves up when the table is declared extern const
+  (func_020459b0). A spelling that fixes instruction order but scores far
+  worse can still match after search: func_02049300 went 19 -> 0 by decl
+  moves and dropping pragmas. func_02031c98 matched (sibling
+  func_02032bb8's z1 = 0 reassigned in the loop condition); remove it from
+  the guide's Still open list.
+- Batch 988 (far-big, 1/1): mwccarm alias analysis depends on the declared
+  size of an object: an access whose byte offset is >= half the declared
+  size (extern array, struct, or local struct) is treated as maybe-
+  aliased, so it stays ordered after earlier stores and blocks
+  constant/load reuse across it; incomplete extern arrays (T x[]) are
+  always disambiguated. func_020eae64: extern s16 P[54] instead of P[]
+  gave the ROM's ldrsh/strh/ldrsh/strh interleave and removed a +4 size
+  gap (95 -> 42); extern s32 h[2] for four handles h[0..3] fixed the init-
+  store schedule. Same rule on locals: a byte array the ROM reloads after
+  outgoing stack-arg stores (fresh ldrsb + smulbb) matched when wrapped as
+  the upper half of a local struct with its stack neighbour (struct { s32
+  x14; s8 sbuf[4]; } w), indexing it as ((s8 *)w.sbuf)[i] in the loop to
+  keep the plain array-base addressing, and binding other tested values to
+  a variable ((k = w.sbuf[1]) != 0) so they are reused. A movcc from a ?:
+  select vanished with k = 0; if (c) k = 1; into a dead same-typed local;
+  a loop count in the wrong saved register (n/yo r7<->r9) matched as its
+  own u32 local declared right after the loop index with the (u32) casts
+  removed; the last load/store pair matched with opt_propagation off plus
+  a block-local pointer copy and handle temp ({ u8 *bp = buf; s32 h =
+  a[1]; q.f8 = bp; if (h != -1) ... }).
