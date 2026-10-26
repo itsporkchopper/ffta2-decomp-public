@@ -2,8 +2,11 @@
 typedef struct { s32 f0; s16 h4; s16 h6; u8 pad8[4]; s16 hc; u8 padE[2]; u8 f10[0x10]; s32 f20; u8 f24; u8 f25; s8 f26; u8 pad27[5]; u8 f2c; u8 f2d : 1; u8 f2d_r : 7; u8 pad2e[2]; } E30;
 typedef struct { s16 h0; s16 h2; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u16 f1c; u16 pad1e; u32 f20; u32 f24; } T;
 typedef struct { u32 a, b; } P8;
+typedef struct { u8 b0 : 1; u8 b1 : 7; } B1;
+typedef struct { u8 n; u8 pos; s8 dir; u8 target; B1 fl[1]; } SL;
 typedef struct { u32 a, b; u8 *e; u32 f, g, h; } A;
 typedef struct { u8 pad[0xc]; u8 *fc; } PP;
+typedef struct { s32 all; u8 cnt[4]; s32 w18; A a; u8 buf34[0x40]; T b; T c; s32 arr[20]; } W;
 typedef struct { u32 f0; u32 f4; u32 f8; } E12x;
 typedef struct { u8 pad[0x38c]; u32 f38c; u32 f390; } Z;
 typedef struct { s32 f0; s32 f4; s32 f8; u8 pad[0x10]; s32 f1c; s32 f20; u32 pad24[1]; } E28;
@@ -15,7 +18,7 @@ extern struct {
 } data_02130510;
 extern PP data_02130da0;
 extern u8 data_02130bdc[];
-extern u8 data_02130be7[];
+extern SL data_02130be7;
 extern u8 data_02130bbc[];
 extern s16 data_02130ef4[];
 extern struct { u8 pad[0xc2]; u16 hc2; } data_02130b10;
@@ -27,10 +30,10 @@ extern u32 func_ov007_021358a0(u32);
 extern s32 func_020a6e60(u32);
 extern void func_020a66a4(void *, s32, s32, s32);
 extern void func_020a67a4(void *, s32, s32, s32);
-extern void func_020a652c(u8 *, u32, u32, s32, u32, s32);
+extern void func_020a652c(u8 *, s32, s32, s32, u8, s8);
 extern s32 func_020e6d78(void *);
 extern s32 func_020e6e58(u32, u32);
-extern u8 func_020e6f28(s32);
+extern u8 func_020e6f28(u32);
 extern u32 func_020e6d14(void *);
 extern void func_0205361c(void *);
 extern s32 func_02002cc0(s32, s32);
@@ -53,13 +56,14 @@ typedef struct { u16 id; u16 p; u32 sz; E12x *buf; } E12;
 extern E12 *func_020a6ec0(u32);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+#pragma opt_propagation off
 #define XP(idx) ((s16)((((idx) << 3) + 0x7c) - ((data_02130510.f6c0 - 1) << 3)))
 #define FC (data_02130da0.fc)
 void func_020a6fd4(void)
 {
-    struct {
-        s32 ok; P8 *p; s32 all; u8 cnt[4]; s32 w18; A a; u8 buf34[0x40]; T b; T c; s32 arr[20];
-    } w;
+    P8 *p;
+    s32 ok;
+    W w;
     u32 r4;
     s32 i;
     u32 r6;
@@ -72,8 +76,8 @@ void func_020a6fd4(void)
     s32 *ap;
     u32 n;
     s32 idx;
-    u8 *s;
     u8 *base;
+    SL *s;
     u8 *q;
     s32 cc;
     s32 o;
@@ -83,8 +87,8 @@ void func_020a6fd4(void)
     goto cond;
 body:
     e = &data_02130510.e[i];
-    w.p = func_020a630c(e);
-    if (w.p == 0) goto next;
+    p = func_020a630c(e);
+    if (p == 0) goto next;
     w.all = 0;
     if (data_02130510.f6d6 == 0) {
         if (data_02130510.f6c0 + i - 5 >= 0x14) goto after;
@@ -100,7 +104,7 @@ body:
             if ((e->f24 == 1 || r6 != 0) && r4 != -1) {
                 r9 = (s8)(i + 8);
                 if (e->f24 == 1) r9 = -1;
-                func_020a652c(FC + ((r4 + 0xf) << 3), 0x14, 0x68, r9, 2, (s8)func_020e6f28(r4));
+                func_020a652c(FC + ((r4 + 0xf) << 3), 0x14, 0x68, r9, 2, func_020e6f28(r4));
             }
             r9 = func_020e6d14(e->f10);
             r4 = func_02002cc0(r9, 10);
@@ -133,7 +137,7 @@ body:
             }
         } else {
             if (r6 != 0 && r4 != -1) {
-                func_020a652c(FC + ((r4 + 0xf) << 3), (s16)(e->h4 - 8), (s16)(e->f26 + 0x86), (s8)(i + 8), 1, (s8)func_020e6f28(r4));
+                func_020a652c(FC + ((r4 + 0xf) << 3), (s16)(e->h4 - 8), (s16)(e->f26 + 0x86), (s8)(i + 8), 1, func_020e6f28(r4));
             }
         }
     }
@@ -173,8 +177,8 @@ L7398:
         }
         func_020a6b64(r6);
         func_02009594(&w.b, 0, 0x28);
-        w.b.h2 = 0x68;
         w.b.f18 = 1;
+        w.b.h2 = 0x68;
         r4 = 0;
         w.b.f10 = r4;
         r4 = 0;
@@ -195,7 +199,7 @@ L7398:
             if (ap[r6] == h) r4++;
             r6++;
         c7654:
-            if (r6 < n) goto b7644;
+            if ((s32)r6 < (s32)n) goto b7644;
             w.w18 = w.w18 + r4;
             func_02009594(&w.a, 0, 0x18);
             w.a.a = 2;
@@ -255,25 +259,25 @@ L7754:
         }
         r6++;
     c78c4:
-        if (r6 < 9) goto b77a0;
+        if ((s32)r6 < 9) goto b77a0;
         if (w.cnt[0] != 0 || w.cnt[1] != 0 || w.cnt[2] != 0 || w.cnt[3] != 0) {
             func_020a652c(FC + 0x1d0, 0x80, 0x60, -1, 2, -1);
         }
     }
     if (e->h6 >= 0xe6) goto next;
     if (i == 4 && e->hc == 0) {
-        e->f2c = (e->f2d == 1) ? 5 : 1;
+        if (e->f2d == 1) e->f2c = 5; else e->f2c = 1;
         if (data_02130510.f6d6 == 2) {
             if (func_ov007_021358a0(e->f0) != 0) func_020a66a4(FC + 0x258, e->h4, e->h6, 5);
             if (func_020a6e60(e->f0) != 0) func_020a66a4(FC + 0x260, e->h4, e->h6, 5);
         } else if (data_02130510.f6d6 == 1) {
             if (func_020a6e60(e->f0) != 0) func_020a66a4(FC + 0x260, e->h4, e->h6, 5);
         }
-        func_020a66a4(w.p, e->h4, e->h6, e->f2c);
+        func_020a66a4(p, e->h4, e->h6, e->f2c);
         goto next;
     }
     if ((i == 3 && e->hc < 0) || (data_02130510.f1b0 == 2 && data_02130510.f1b4 == 0 && i == 0)) {
-        e->f2c = (e->f2d == 1) ? 6 : 2;
+        if (e->f2d == 1) e->f2c = 6; else e->f2c = 2;
         func_020a6e40(data_021306d0, data_02130510.f1c4, 0x1000);
         if (data_02130510.f6d6 == 2) {
             if (func_ov007_021358a0(e->f0) != 0) func_020a67a4(FC + 0x258, e->h4, e->h6, 6);
@@ -281,11 +285,11 @@ L7754:
         } else if (data_02130510.f6d6 == 1) {
             if (func_020a6e60(e->f0) != 0) func_020a67a4(FC + 0x260, e->h4, e->h6, 6);
         }
-        func_020a67a4(w.p, e->h4, e->h6, e->f2c);
+        func_020a67a4(p, e->h4, e->h6, e->f2c);
         goto next;
     }
     if (i == 5 && e->hc > 0) {
-        e->f2c = (e->f2d == 1) ? 6 : 2;
+        if (e->f2d == 1) e->f2c = 6; else e->f2c = 2;
         func_020a6e40(data_021306d0, data_02130510.f1c4, 0x1000);
         if (data_02130510.f6d6 == 2) {
             if (func_ov007_021358a0(e->f0) != 0) func_020a67a4(FC + 0x258, e->h4, e->h6, 6);
@@ -293,7 +297,7 @@ L7754:
         } else if (data_02130510.f6d6 == 1) {
             if (func_020a6e60(e->f0) != 0) func_020a67a4(FC + 0x260, e->h4, e->h6, 6);
         }
-        func_020a67a4(w.p, e->h4, e->h6, e->f2c);
+        func_020a67a4(p, e->h4, e->h6, e->f2c);
         goto next;
     }
     if (e->f2c != 3 && e->f2c != 7) {
@@ -305,7 +309,7 @@ L7754:
     } else if (data_02130510.f6d6 == 1) {
         if (func_020a6e60(e->f0) != 0) func_020a652c(FC + 0x260, e->h4, e->h6, 4, 1, -1);
     }
-    func_020a652c((u8 *)w.p, e->h4, e->h6, (s8)e->f2c, 1, -1);
+    func_020a652c((u8 *)p, e->h4, e->h6, (s8)e->f2c, 1, -1);
 next:
     i++;
 cond:
@@ -319,108 +323,108 @@ after:
         data_02130510.b9 = 0;
     }
     if (data_02130510.b9 == 0) {
-        s = data_02130be7;
-        {
-            s32 v = s[1] + (s8)s[2];
-            s[1] = v;
-            if ((u8)v == s[3]) s[2] = 0;
-        }
+        s = &data_02130be7;
+        s->pos += s->dir;
+        if (s->pos == s->target) s->dir = 0;
         if (data_02130510.f6d6 != 0) {
             base = FC;
-            func_020a652c(base + 0x188, XP((s16)(data_02130510.f6c0 - 1)), s[1], -1, 3, -1);
-            if (s[0] > 1) {
-                w.ok = 1;
+            func_020a652c(base + 0x188, XP((s16)(data_02130510.f6c0 - 1)), s->pos, -1, 3, -1);
+            if (s->n > 1) {
+                ok = 1;
                 i = 0;
                 goto c7f34;
             b7e5c:
-                if (s[0] - 1 <= i) {
-                    w.ok = 0;
+                if (s->n - 1 <= i) {
+                    ok = 0;
                     goto L7f3c;
                 }
                 idx = (s16)(data_02130510.f6c0 - 2 - i);
                 if (idx < 0) {
-                    idx = (s16)(idx + s[0]);
-                    if (s[0] <= 8) {
-                        func_020a652c(base + 0x190, XP(idx), s[1], -1, 3, -1);
+                    idx = (s16)(idx + s->n);
+                    if (s->n <= 8) {
+                        func_020a652c(base + 0x190, XP(idx), s->pos, -1, 3, -1);
                     } else {
-                        func_020a652c(base + 0x1a0, XP(idx), s[1], -1, 3, -1);
+                        func_020a652c(base + 0x1a0, XP(idx), s->pos, -1, 3, -1);
                     }
                 } else {
-                    func_020a652c(base + 0x190, XP(idx), s[1], -1, 3, -1);
+                    func_020a652c(base + 0x190, XP(idx), s->pos, -1, 3, -1);
                 }
                 i++;
             c7f34:
                 if (i < 3) goto b7e5c;
             L7f3c:
-                if (w.ok != 0) {
+                if (ok != 0) {
                     i = 0;
                     goto c8068;
                 b7f8c:
-                    if (s[0] - 1 <= i + 3) {
-                        w.ok = 0;
+                    if (s->n - 1 <= i + 3) {
+                        ok = 0;
                         goto L8070;
                     }
                     idx = (s16)(data_02130510.f6c0 + i);
-                    if (s[0] <= idx) {
-                        idx = (s16)(idx - s[0]);
-                        if (s[0] <= 8) {
-                            func_020a652c(base + 0x190, XP(idx), s[1], -1, 3, -1);
+                    if (s->n <= idx) {
+                        idx = (s16)(idx - s->n);
+                        if (s->n <= 8) {
+                            func_020a652c(base + 0x190, XP(idx), s->pos, -1, 3, -1);
                         } else {
-                            func_020a652c(base + 0x1a0, XP(idx), s[1], -1, 3, -1);
+                            func_020a652c(base + 0x1a0, XP(idx), s->pos, -1, 3, -1);
                         }
                     } else {
-                        func_020a652c(base + 0x190, XP(idx), s[1], -1, 3, -1);
+                        func_020a652c(base + 0x190, XP(idx), s->pos, -1, 3, -1);
                     }
                     i++;
                 c8068:
                     if (i < 3) goto b7f8c;
                 }
             L8070:
-                if (w.ok != 0) {
+                if (ok != 0) {
+                    u8 *g;
+                    g = FC;
                     idx = (s16)(data_02130510.f6c0 - 5);
                     if (idx < 0) {
-                        n = (s16)(idx + s[0]);
-                        if (s[0] <= 8) {
-                            func_020a652c(base + 0x190, XP(n), s[1], -1, 3, -1);
+                        n = (s16)(idx + s->n);
+                        if (s->n <= 8) {
+                            func_020a652c(base + 0x190, XP(n), s->pos, -1, 3, -1);
                         } else {
-                            func_020a652c(base + 0x1a0, XP(n), s[1], -1, 3, -1);
+                            func_020a652c(base + 0x1a0, XP(n), s->pos, -1, 3, -1);
                         }
                     } else {
-                        if (s[0] <= 8) {
-                            func_020a652c(base + 0x190, XP(idx), s[1], -1, 3, -1);
+                        if (s->n <= 8) {
+                            func_020a652c(base + 0x190, XP(idx), s->pos, -1, 3, -1);
                         } else {
-                            func_020a652c(FC + 0x1a8, XP(idx), s[1], -1, 3, -1);
+                            func_020a652c(g + 0x1a8, XP(idx), s->pos, -1, 3, -1);
                         }
                     }
+                    g = FC;
                     idx = (s16)(data_02130510.f6c0 + 3);
-                    if (s[0] <= idx) {
-                        n = (s16)(idx - s[0]);
-                        if (s[0] <= 8) {
-                            func_020a652c(base + 0x190, XP(n), s[1], -1, 3, -1);
+                    if (s->n <= idx) {
+                        n = (s16)(idx - s->n);
+                        if (s->n <= 8) {
+                            func_020a652c(base + 0x190, XP(n), s->pos, -1, 3, -1);
                         } else {
-                            func_020a652c(base + 0x1a0, XP(n), s[1], -1, 3, -1);
+                            func_020a652c(base + 0x1a0, XP(n), s->pos, -1, 3, -1);
                         }
                     } else {
-                        if (s[0] <= 8) {
-                            func_020a652c(base + 0x190, XP(idx), s[1], -1, 3, -1);
+                        if (s->n <= 8) {
+                            func_020a652c(base + 0x190, XP(idx), s->pos, -1, 3, -1);
                         } else {
-                            func_020a652c(FC + 0x198, XP(idx), s[1], -1, 3, -1);
+                            func_020a652c(g + 0x198, XP(idx), s->pos, -1, 3, -1);
                         }
                     }
-                    if (s[0] > 8) {
+                    if (s->n > 8) {
                         i = 0;
                         goto c835c;
                     b82cc:
                         idx = (s16)(data_02130510.f6c0 + 4 + i);
-                        if (s[0] <= idx) idx = (s16)(idx - s[0]);
-                        if (s[0] <= 8) {
-                            func_020a652c(base + 0x190, XP(idx), s[1], -1, 3, -1);
+                        if (s->n <= idx) idx = (s16)(idx - s->n);
+                        if (s->n <= 8) {
+                            func_020a652c(base + 0x190, XP(idx), s->pos, -1, 3, -1);
                         } else {
-                            func_020a652c(base + 0x1a0, XP(idx), s[1], -1, 3, -1);
+                            func_020a652c(base + 0x1a0, XP(idx), s->pos, -1, 3, -1);
                         }
                         i++;
                     c835c:
-                        if (i < s[0] - 9) goto b82cc;
+                        if (i < s->n - 9) goto b82cc;
                     }
                 }
             }
@@ -428,28 +432,30 @@ after:
             i = 0;
             goto c845c;
         b838c:
-            r9 = 0;
-            if ((s[4 + i] & 1) == 1) r9 = 4;
-            cc = data_02130510.f6c0;
-            if (i == cc - 5) {
-                q = FC + ((r9 + 0x35) << 3);
-            } else if (i == cc - 1) {
-                if (r9 == 0) q = FC + 0x188; else q = FC + 0x248;
-            } else if (i >= cc - 4 && i <= cc + 2) {
-                q = FC + ((r9 + 0x32) << 3);
-            } else if (i == cc + 3) {
-                q = FC + ((r9 + 0x33) << 3);
-            } else {
-                q = FC + ((r9 + 0x34) << 3);
+            {
+                u32 v = 0;
+                if (s->fl[i].b0 == 1) v = 4;
+                cc = data_02130510.f6c0;
+                if (i == cc - 5) {
+                    q = FC + ((v + 0x35) << 3);
+                } else if (i == cc - 1) {
+                    if (v == 0) q = FC + 0x188; else q = FC + 0x248;
+                } else if (i >= cc - 4 && i <= cc + 2) {
+                    q = FC + ((v + 0x32) << 3);
+                } else if (i == cc + 3) {
+                    q = FC + ((v + 0x33) << 3);
+                } else {
+                    q = FC + ((v + 0x34) << 3);
+                }
             }
-            func_020a652c(q, XP(i), s[1], -1, 3, -1);
+            func_020a652c(q, XP(i), s->pos, -1, 3, -1);
             i++;
         c845c:
-            if (i < s[0]) goto b838c;
+            if (i < s->n) goto b838c;
         }
     }
     i = 0;
-    n = data_02130510.f76e;
+    cc = data_02130510.f76e;
     goto c84dc;
 b8480:
     o = i * 0x28;
@@ -459,7 +465,7 @@ b8480:
     }
     i++;
 c84dc:
-    if (i < n) goto b8480;
+    if (i < cc) goto b8480;
 L84e4:
     i = 0;
     goto c854c;
