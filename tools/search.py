@@ -6,7 +6,7 @@
               [--seed N] [--progress-interval SECS] [--focus [W]] [--out DIR]
     search.py FUNC --history      every earlier run on FUNC, from any worktree
 
-Default: all six modes, 600 s, 2 jobs, input = the function's src/ draft.
+Default: all seven modes, 600 s, 2 jobs, input = the function's src/ draft.
 Never writes src/ and never registers anything: the best variant goes to
 build/search/FUNC/best.c (plus a diff on stdout); `match.py check` it, read
 it, then copy it into src/ yourself.
@@ -267,6 +267,117 @@ def data_gap(name: str) -> int | None:
     return addrs[k] - sy.addr if k < len(addrs) else None
 
 
+_UNSIGNED_MAX = {"u8": 0xff, "u16": 0xffff, "unsigned char": 0xff, "unsigned short": 0xffff}
+_BINOPS = {"|": 0, "^": 1, "&": 2, "<<": 3, ">>": 3, "+": 4, "-": 4, "*": 5, "/": 5, "%": 5}
+
+
+def _upper(expr: str, body: list[str], line: int, lo: int, depth: int, types: bool = True) -> int | None:
+    """Largest value `expr` (on body line `line`) can take, or None when it
+    cannot be bounded. Values are kept as non-negative intervals. With
+    types=False only constants count: no variable, mask of a variable or
+    cast of one (those say what a value may be, not what the code
+    reaches). With types=True a variable is bounded by its u8/u16 type or
+    by the one plain assignment that reaches the use: the nearest earlier
+    one, whose block is still open at the use, with no label between."""
+    toks = re.findall(r"0[xX][0-9a-fA-F]+[uUlL]*|\d+[uUlL]*|[A-Za-z_]\w*|<<|>>|[-+*/%&|^()~]", expr)
+    if not toks or "".join(toks).replace(" ", "") != re.sub(r"\s+", "", expr):
+        return None
+    pos = [0]
+
+    def var(n):
+        if not types:
+            return None
+        # A u8/u16 local or parameter (the signature is just above the body)
+        # is bounded by its type whatever is assigned to it.
+        for j in range(line, max(lo - 8, 0) - 1, -1) if types else ():
+            d = re.search(rf"(?:^|[(,;])\s*(?:const\s+)?(u8|u16|unsigned char|unsigned short)\s+(?:[A-Za-z_]\w*\s*,\s*)*{n}\s*[;,=)]", body[j])
+            if d:
+                return (0, _UNSIGNED_MAX[d.group(1)])
+        if depth <= 0:
+            return None
+        for j in range(line - 1, lo - 1, -1):
+            a = re.match(rf"\s*(?:[A-Za-z_]\w*\s+)?{n}\s*=(?!=)\s*([^;]*);\s*$", body[j])
+            if a:
+                if re.search(rf"\b{n}\b\s*([-+*/%&|^]|<<|>>)=|(\+\+|--)\s*{n}\b|\b{n}\s*(\+\+|--)", "\n".join(body[lo:])):
+                    return None
+                level = 0
+                for k in range(j, line):
+                    level += body[k].count("{") - body[k].count("}")
+                    if level < 0 or (k > j and re.match(r"\s*(case\b|default\s*:|[A-Za-z_]\w*\s*:(?!:))", body[k])):
+                        return None  # a's block closed, or a jump target lies between
+                u = _upper(a.group(1), body, j, lo, depth - 1, types)
+                return None if u is None else (0, u)
+        return None
+
+    def primary():
+        if pos[0] >= len(toks):
+            return None
+        t = toks[pos[0]]
+        pos[0] += 1
+        if t == "(":
+            c = re.match(r"(?:const\s+)?(u8|u16|s8|s16|s32|u32|int|unsigned char|unsigned short)$",
+                         " ".join(toks[pos[0]:pos[0] + 2]) if pos[0] + 2 < len(toks) and toks[pos[0] + 2] == ")"
+                         else toks[pos[0]] if pos[0] < len(toks) else "")
+            if c and toks[pos[0] + len(c.group(0).split())] == ")":
+                pos[0] += len(c.group(0).split()) + 1
+                v = primary()
+                cap = _UNSIGNED_MAX.get(c.group(1))
+                if cap is not None and (v is None or v[1] > cap or v[0] < 0):
+                    return (0, cap) if types else None
+                return v
+            v = binary(0)
+            if pos[0] < len(toks) and toks[pos[0]] == ")":
+                pos[0] += 1
+                return v
+            return None
+        if re.match(r"\d|0[xX]", t):
+            n = int(re.sub(r"[uUlL]+$", "", t), 0)
+            return (n, n)
+        if re.match(r"[A-Za-z_]", t):
+            if pos[0] < len(toks) and toks[pos[0]] in ("(", "["):
+                return None
+            return var(t)
+        return None
+
+    def apply(op, a, b):
+        if op == "&" and types:
+            ks = [x for x in (a, b) if x is not None and x[0] >= 0]
+            return (0, min(x[1] for x in ks)) if ks else None
+        if a is None or b is None or a[0] < 0 or b[0] < 0:
+            return None
+        if op == "+":
+            return (a[0] + b[0], a[1] + b[1])
+        if op == "-":
+            return (a[0] - b[1], a[1] - b[0]) if a[0] - b[1] >= 0 else None
+        if op == "*":
+            return (a[0] * b[0], a[1] * b[1])
+        if op in ("/", ">>", "<<", "%") and b[0] == b[1]:
+            c = b[0]
+            if op == "/":
+                return (a[0] // c, a[1] // c) if c else None
+            if op == "%":
+                return (0, c - 1) if c else None
+            return (a[0] >> c, a[1] >> c) if op == ">>" else (a[0] << c, a[1] << c)
+        if op in ("|", "^"):
+            top = (1 << max(a[1], b[1]).bit_length()) - 1
+            return (0, top)
+        return None
+
+    def binary(minp):
+        a = primary()
+        while pos[0] < len(toks) and toks[pos[0]] in _BINOPS and _BINOPS[toks[pos[0]]] >= minp:
+            op = toks[pos[0]]
+            pos[0] += 1
+            b = binary(_BINOPS[op] + 1)
+            a = apply(op, a, b)
+        return a
+
+    v = binary(0)
+    if pos[0] != len(toks) or v is None or v[0] < 0:
+        return None
+    return v[1]
+
+
 # `extern T name[..];` data (not a function, not already const).
 EXTERN_DATA_RE = re.compile(r"^(\s*extern\s+)(?!const\b)([^;()=]*?)\b(\w+)\s*((?:\[[^\]]*\])*)\s*;\s*$")
 
@@ -294,17 +405,34 @@ def volatile_context(text: str) -> bool:
     guessing whether a later bare name or pointer dereference is volatile.
     """
     text = re.sub(r"/\*.*?\*/|//[^\n]*", " ", text, flags=re.S)
+    return bool(volatile_aliases(text).intersection(re.findall(r"\b\w+\b", text)))
+
+
+def volatile_aliases(text: str) -> set[str]:
+    """`volatile` and every type name whose definition contains it, through
+    typedef chains and struct/union bodies (a struct with a volatile member
+    is volatile here; `struct tag` names count too)."""
+    text = re.sub(r"/\*.*?\*/|//[^\n]*", " ", SHARED_TYPES + "\n" + text, flags=re.S)
+    defs = [(d, [n]) for d, n in re.findall(r"\btypedef\s+([^;{}]*?)\b([A-Za-z_]\w*)\s*;", text)]
+    for m in re.finditer(r"\b(?:typedef\s+)?(?:struct|union)\s*(\w*)\s*\{", text):
+        depth, k = 1, m.end()
+        while k < len(text) and depth:
+            depth += {"{": 1, "}": -1}.get(text[k], 0)
+            k += 1
+        tail = re.match(r"\s*([^;]*);", text[k:])
+        names = [m.group(1)] if m.group(1) else []
+        if text[m.start():m.end()].startswith("typedef") and tail:
+            names += re.findall(r"[A-Za-z_]\w*", tail.group(1))
+        defs.append((text[m.end():k], names))
     aliases = {"volatile"}
-    declarations = re.findall(r"\btypedef\s+([^;{}]*?)\b([A-Za-z_]\w*)\s*;",
-                              SHARED_TYPES + "\n" + text)
     changed = True
     while changed:
         changed = False
-        for definition, name in declarations:
-            if name not in aliases and aliases.intersection(re.findall(r"\b\w+\b", definition)):
-                aliases.add(name)
+        for definition, names in defs:
+            if any(n not in aliases for n in names) and aliases.intersection(re.findall(r"\b\w+\b", definition)):
+                aliases.update(names)
                 changed = True
-    return bool(aliases.intersection(re.findall(r"\b\w+\b", text)))
+    return aliases
 
 
 def _address_taken(code: str) -> list[str]:
@@ -324,25 +452,32 @@ def _address_taken(code: str) -> list[str]:
 
 def escaped_names(text: str, body: list[str]) -> set[str]:
     """Names whose address may be taken in the function body: `&x`, `&(x)`,
-    every identifier passed to a function-like macro whose expansion
-    contains `&` (the macro may take its argument's address), and every
-    name the expansion itself takes the address of (`&cr` on a local the
-    macro names directly), wherever the macro is used."""
+    the argument a function-like macro passes where its expansion takes the
+    address of that parameter (`&vr`), and every name the expansion itself
+    takes the address of (`&cr` on a local the macro names directly),
+    wherever the macro is used. A binary `&` in an expansion escapes
+    nothing."""
     joined = "\n".join(body)
     out = set(_address_taken(joined))
     flat = re.sub(r"\\\n", " ", text)
     addr_macros = {}
     for m in re.finditer(r"^\s*#\s*define\s+([A-Za-z_]\w*)\(([^)]*)\)(.*)$", flat, re.M):
-        if "&" in m.group(3):
-            params = {x.strip() for x in m.group(2).split(",")}
-            addr_macros[m.group(1)] = set(_address_taken(m.group(3))) - params
-    for name, free in addr_macros.items():
+        params = [x.strip() for x in m.group(2).split(",")]
+        taken = set(_address_taken(m.group(3)))
+        if taken:
+            addr_macros[m.group(1)] = ({k for k, x in enumerate(params) if x in taken},
+                                       taken - set(params))
+    for name, (slots, free) in addr_macros.items():
         for m in re.finditer(rf"\b{name}\s*\(", joined):
             depth, k = 1, m.end()
             while k < len(joined) and depth:
                 depth += {"(": 1, ")": -1}.get(joined[k], 0)
                 k += 1
-            out |= set(re.findall(r"[A-Za-z_]\w*", joined[m.end():k - 1])) | free
+            args = _depth0_split(joined[m.end():k - 1], ",")
+            for slot in slots:
+                if slot < len(args):
+                    out |= set(re.findall(r"[A-Za-z_]\w*", args[slot]))
+            out |= free
     return out
 
 
@@ -591,7 +726,7 @@ class Evaluator:
         self.count = 0
 
     def time_left(self) -> float:
-        return self.deadline - time.time()
+        return self.deadline - time.monotonic()
 
     @staticmethod
     def cost(s: int, d: int) -> int:
@@ -790,6 +925,27 @@ class Search:
         lines = src.lines
         locs = local_names(lines, src.body, params_of(src))
         infos = {i: analyse(lines[i], locs) for i in range(*src.body)}
+        # A local whose address is taken is memory: a store through a
+        # pointer or a call may reach it.
+        escaped = escaped_names(text, [strip_comment(lines[i]) for i in range(*src.body)])
+        for info in infos.values():
+            if info.reads & escaped:
+                info.memr = True
+            if info.writes & escaped:
+                info.memw = True
+        # Only whole statements move: a line that does not end one (a
+        # continuation, `if (c)` before a braceless body) and the line after
+        # it (that body, the rest of the statement) stay where they are.
+        prev_open = False
+        for i in range(*src.body):
+            code = strip_comment(lines[i]).strip()
+            if not code:
+                continue
+            if prev_open:
+                infos[i].barrier = True
+            prev_open = not code.startswith("#") and code[-1] not in ";{}:"
+            if prev_open:
+                infos[i].barrier = True
         if volatile_context(text):
             for i, info in infos.items():
                 # Pure declarations have no accesses to duplicate or move.
@@ -1255,6 +1411,9 @@ class Search:
         #     arithmetic on locals/params into all its uses (trial: 6 drafts
         #     better, func_ov004_0213b74c 27 -> 2).
         out += self._inline_locals(lines, src)
+        # 13. commute `a OP b` (trial: 3 drafts better, func_020437f0 38 -> 26);
+        #     in a volatile file not where it reorders a volatile access.
+        out += self._commutes(lines, src)
         return out
 
     def _split_postinc(self, lines: list[str], src) -> list[tuple[str, str]]:
@@ -1339,16 +1498,76 @@ class Search:
                          + opnd + r")(?=\s*[),;?:])")
         out = []
         lo, hi = src.body
+        text = "\n".join(lines)
+        skip = typedef_names(SHARED_TYPES + "\n" + text) | C_WORDS
+        vol = None
+        if volatile_context(text):
+            aliases = volatile_aliases(text)
+            decls = self._declarations(lines, src)
+
+            def access(x):  # a memory read: x.f, x->f, x[i], or a volatile name
+                return bool(re.search(r"\.|->|\[", x)) or volatile(x)
+
+            def volatile(x):  # declared with a volatile type, or undeclared
+                if re.fullmatch(r"\d+|0[xX][0-9a-fA-F]+", x):
+                    return False
+                d = decls.get(re.match(r"\w+", x).group(0))
+                return d is None or bool(aliases.intersection(re.findall(r"\b\w+\b", d)))
+
+            vol = (access, volatile)
         for i in range(lo, hi):
             line = lines[i]
             for m in pat.finditer(strip_comment(line)):
                 a, op, b = m.group(2), m.group(4), m.group(6)
                 if a == b or re.fullmatch(r"\d+|0[xX][0-9a-fA-F]+", a) and re.fullmatch(r"\d+|0[xX][0-9a-fA-F]+", b):
                     continue
+                if {re.match(r"\w+", a).group(0), re.match(r"\w+", b).group(0)} & skip:
+                    continue  # a type name or keyword, not an operand
+                if vol and ((vol[1](a) and vol[0](b)) or (vol[1](b) and vol[0](a))):
+                    continue  # would reorder a volatile access against another read
                 new = line[:m.start(2)] + b + m.group(3) + op + m.group(5) + a + line[m.end(6):]
                 l2 = lines[:]
                 l2[i] = new
                 out.append(("\n".join(l2), f"commute line {i + 1}: {a} {op} {b}"))
+        return out
+
+    def _swaps(self, lines: list[str], src) -> list[tuple[str, str]]:
+        """Exchange two adjacent independent whole statements (blank and
+        comment lines between stay put). The order mode's moves include
+        these; trial.py runs them alone (rndskill2's baseline: 2 drafts
+        better in 222)."""
+        m = self._model("\n".join(lines))
+        if m is None:
+            return []
+        src, lines, infos = m
+        lo, hi = src.body
+        code = [i for i in range(lo, hi) if not infos[i].blank]
+        out = []
+        for i, j in zip(code, code[1:]):
+            a, b = infos[i], infos[j]
+            if a.barrier or b.barrier or conflict(a, b, self.asr):
+                continue
+            l2 = lines[:]
+            l2[i], l2[j] = lines[j], lines[i]
+            out.append(("\n".join(l2), f"swap lines {i + 1} and {j + 1}: "
+                                       f"{lines[i].strip()[:40]} | {lines[j].strip()[:40]}"))
+        return out
+
+    @staticmethod
+    def _declarations(lines: list[str], src) -> dict[str, str]:
+        """Declaration text of each name declared in the file (file-scope and
+        body declarations) or the function's parameter list."""
+        out: dict[str, str] = {}
+        for l in lines:
+            for stmt in _depth0_split(strip_comment(l), ";"):
+                for n in declared_names(stmt.strip()):
+                    out.setdefault(n, stmt)
+        sig = " ".join(lines[src.def_idx:src.body[0]])
+        inner = sig[sig.find("(") + 1:sig.rfind(")")] if "(" in sig else ""
+        for part in _depth0_split(inner, ","):
+            n = re.search(r"([A-Za-z_]\w*)\s*(\[[^\]]*\])*\s*$", part)
+            if n:
+                out[n.group(1)] = part
         return out
 
     def _fold_assignments(self, lines: list[str], src) -> list[tuple[str, str]]:
@@ -1385,11 +1604,55 @@ class Search:
             if not size or not gap or gap % size:
                 continue
             n = gap // size
+            # Never smaller than what the function itself reaches: labels
+            # after a table can be aliases inside it (codex-b, func_02031dbc:
+            # the gap gave s16[2048], the code indexes 0..8191).
+            need = self._extern_reach(lines, src, name, size)
+            typed = self._extern_reach(lines, src, name, size, types=True)
             for k in (n, 2 * n):
+                if k < need:
+                    continue
                 l2 = lines[:]
                 l2[i] = lines[i].replace(f"{name}[]", f"{name}[{k}]", 1)
-                out.append(("\n".join(l2), f"size {name}[{k}] (gap to the next symbol {gap:#x} bytes)"))
+                note = (f"; its subscripts can reach {typed} elements (masks, casts, types)" if k < typed else "")
+                out.append(("\n".join(l2), f"size {name}[{k}] from the symbol gap ({gap:#x} bytes){note}: "
+                                           f"check it against the ROM's index range"))
         return out
+
+    @staticmethod
+    def _extern_reach(lines: list[str], src, name: str, size: int, types: bool = False) -> int:
+        """Elements of `name` (element size `size`) the function reaches at
+        least: the largest value each subscript `name[E]` (or `name + E`,
+        `((T *)name)[E]`) can take, from constants, casts, masks, shifts and
+        the locals' declared types or earlier plain assignments
+        (`idx = (u16)ang >> 4; name[idx * 2 + 1]` reaches 8191)."""
+        lo, hi = src.body
+        body = [strip_comment(l) for l in lines]
+        names = {name} | {a.group(1) for l in lines for a in
+                          [re.match(rf"\s*#\s*define\s+([A-Za-z_]\w*)\s+\(?\s*{name}\s*\)?\s*$", l)] if a}
+        alt = "|".join(sorted(names))
+        need = 0
+        for j in range(lo, hi):
+            for m in re.finditer(rf"(\(\s*\(\s*(?:const\s+)?(\w+)\s*\*\s*\)\s*)?\b(?:{alt})\b(\s*\)\s*)?\s*(\[|\+)", body[j]):
+                if m.group(1) and not m.group(3):
+                    continue
+                k = m.end()
+                if m.group(4) == "[":
+                    depth = 1
+                    while k < len(body[j]) and depth:
+                        depth += {"[": 1, "]": -1}.get(body[j][k], 0)
+                        k += 1
+                    expr = body[j][m.end():k - 1]
+                else:
+                    e = re.match(r"\s*((?:\([^()]*\)|[\w\s*])+)", body[j][k:])
+                    expr = e.group(1) if e else ""
+                top = _upper(expr, body, j, lo, 4, types)
+                if top is None:
+                    continue
+                w = SCALAR_SIZES.get(m.group(2)) if m.group(1) else size
+                if w:
+                    need = max(need, -(-(top + 1) * w // size))
+        return need
 
     def _const_externs(self, lines: list[str], src) -> list[tuple[str, str]]:
         body = "\n".join(strip_comment(l) for l in lines[src.body[0]:src.body[1]])
@@ -1612,12 +1875,12 @@ def main(argv):
         print(f"this exact draft was searched before: {searchhist.describe(r)}", flush=True)
     seed = a.seed if a.seed is not None else 1 + len(prev)
     random.seed(seed)
-    started = time.time()
+    started = time.monotonic()
     outdir = Path(a.out) if a.out else ROOT / "build/search" / a.func
     outdir.mkdir(parents=True, exist_ok=True)
     mwcc = compiler_for(a.func)
     modes = a.modes.split(",")
-    ev = Evaluator(a.func, outdir, mwcc, a.jobs, time.time() + a.time, not a.no_history)
+    ev = Evaluator(a.func, outdir, mwcc, a.jobs, time.monotonic() + a.time, not a.no_history)
     ev.per_compile = max(1, a.per_compile)
     log = lambda s: print(s, flush=True)
     try:
@@ -1628,15 +1891,15 @@ def main(argv):
         last = [0.0]
 
         def checkpoint(state: str = "running", force: bool = False):
-            if not force and time.time() - last[0] < a.progress_interval:
+            if not force and time.monotonic() - last[0] < a.progress_interval:
                 return
-            last[0] = time.time()
+            last[0] = time.monotonic()
             sc, d = s.raw(s.best_text)
             ssc, sd = s.raw(text)
             info = {"func": a.func, "state": state, "src": str(src_path), "draft": draft,
                     "best_hash": searchhist.text_hash(s.best_text), "score": sc, "size_diff": d,
                     "cost": s.best_cost, "start_score": ssc, "start_size_diff": sd,
-                    "start_cost": s.start_cost, "elapsed": int(time.time() - started),
+                    "start_cost": s.start_cost, "elapsed": int(time.monotonic() - started),
                     "evaluated": ev.count, "reused": len(ev.reused), "mode": s.mode,
                     "modes": ",".join(modes), "seed": seed, "toolchain": ev.key, "gains": s.gains,
                     "runtime": searchhist.runtime_ids(mwcc)}
@@ -1674,10 +1937,10 @@ def main(argv):
             starts = [(ev.one(base), None, base)]
         final = ev.deadline
         for n, (c, prag, t) in enumerate(starts):
-            if time.time() >= final or s.best_cost == 0:
+            if time.monotonic() >= final or s.best_cost == 0:
                 break
             # Share the remaining time between the remaining pragma sets.
-            ev.deadline = time.time() + (final - time.time()) / (len(starts) - n)
+            ev.deadline = time.monotonic() + (final - time.monotonic()) / (len(starts) - n)
             log(f"under pragmas {prag if prag is not None else '(as given)'}: {c}")
             if "type" in modes:
                 s.mode = "type"
@@ -1712,7 +1975,7 @@ def main(argv):
         f.unlink()
     print(f"evaluated {ev.count} variants ({len(ev.reused)} more reused from earlier runs)")
     if not a.no_history:
-        searchhist.add_run(a.func, draft=draft, modes=",".join(modes), seconds=int(time.time() - started),
+        searchhist.add_run(a.func, draft=draft, modes=",".join(modes), seconds=int(time.monotonic() - started),
                            seed=seed, start=s.start_cost, best=s.best_cost, new=ev.count,
                            cached=len(ev.reused), best_hash=searchhist.text_hash(s.best_text), key=ev.key,
                            best_score=s.raw(s.best_text)[0],

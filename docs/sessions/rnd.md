@@ -2,7 +2,7 @@
 
 Claude Code session doing tool and skill R&D (skills added 2026-10-26), worktree `../ffta2-decomp-rnd`, branch
 `agent/rnd`; lands its own branch with main's land.sh. Findings go in
-`docs/research/`. Updated 2026-10-26 16:30.
+`docs/research/`. Updated 2026-10-26 17:00.
 
 ## Landed (2026-10-26)
 
@@ -34,8 +34,11 @@ Claude Code session doing tool and skill R&D (skills added 2026-10-26), worktree
 ## Next
 
 - Running: search sweep (decl,xray modes) over 189 register/schedule
-  drafts (`build/research/sweep_sweepl_a?.tsv`, improvements go to the
-  integrator); `xray sched` survey (`build/research/sched_survey.tsv`).
+  drafts (`build/research/sweep_sweepl_a?.tsv`) and `trial.py commute`
+  (`build/research/commute_trial.tsv`); improvements go to the
+  integrator, who applies and records them.
+- `tools/trial.py MUTATION`: cross-draft trials (const, size, fold,
+  inline, postinc, commute).
 - Done since 15:40: `@N` numbering rule; stack slot rules (locals by
   size class; spill slots by vreg number) and `xray.py slots`; spill code
   listing in `xray.py passes`; alias rules read from the binary.

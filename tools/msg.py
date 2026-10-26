@@ -104,8 +104,8 @@ def read(name: str) -> int:
 
 def wait(name: str, secs: int) -> int:
     check_name(name)
-    end = time.time() + secs
-    while time.time() < end:
+    end = time.monotonic() + secs
+    while time.monotonic() < end:
         if unread(name, rows()):
             return read(name)
         time.sleep(15)

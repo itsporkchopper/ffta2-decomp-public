@@ -92,8 +92,8 @@ ci:
         s32 ii;
         s32 j;
         s32 ax2;
-        s32 ay2;
         s32 cnt2;
+        s32 ay2;
         s32 cnt3;
         base = (u8 *)o + 8;
         p6 = base + 0x10000;

@@ -160,8 +160,15 @@ One mutation applied to every unmatched draft, best variant kept:
 | fold `A = E;` into the next use | 140 | 3 | func_ov008_02137bdc |
 | struct-wrap a local array (banjo's) | 61 | 0 | - |
 | `const T *` on read-only pointer params | 47 | 0 (1 worse) | - |
+| inline a once-assigned local (address or local arithmetic) into all uses | ~60 | 6 (func_ov004_0213b74c 27 -> 2) | - |
+| split `x[j++]` into `x[j]; j++;` | few | 0 | - |
+| commute `a OP b` (+ * & \| ^ == !=) | 213 (3003 variants) | 3 (func_020437f0 38 -> 26) | - |
+| search.py --modes decl,xray, 180 s each (not a single mutation) | 189 register/schedule drafts | 5 (func_ov003_02133ecc 36 -> 21) | - |
 
-The first three are in search.py's mutate mode and in trial.py.
+const, size, fold and inline are in search.py's mutate mode; all are in
+trial.py (`trial.py --list`). An earlier inline version also moved memory
+reads (`saved = global`) past later code, a behaviour change; it is now
+limited to addresses and arithmetic on locals, params and constants.
 
 ## Parameter widths (negative result)
 
@@ -310,6 +317,11 @@ lower rank 19, greater height 11, due deadline 9, plain source-order tie
 An after-allocation reschedule gives the ROM's order in func_02036590,
 func_0204c124 and func_020b3cf8 and removes some inversions in
 func_02034164, func_0209c930, func_020d4be0 and func_ov013_02133584.
+
+In the 43 "not ready yet" drafts the instruction holding the ROM's first
+one back is spread over kinds (blocker -> blocked: call -> alu 8, load ->
+alu 8, load -> load 7, load -> store 6, store -> alu 6, alu -> alu 5, ...;
+`build/research/notready_blockers.tsv`): no single mutation covers them.
 
 ### Score-2 one-moved-instruction drafts (15, census 2026-10-26)
 
