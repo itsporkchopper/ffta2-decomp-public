@@ -180,6 +180,11 @@ being ready. On the score-2 one-moved-instruction drafts it reports
 program-order ties (reorder source), rank and deadline decisions, and
 register-pressure picks.
 
+Field result: batch 947's agent matched func_020459b0 (score 2 -> 0)
+from `sched`'s explanation: the first byte store waited on the second
+table load (a memory dependence, latency 3); declaring the tables
+`extern const` removed the dependence (board post, 14:09).
+
 ### Score-2 one-moved-instruction drafts (15, census 2026-10-26)
 
 `xray.py sched` on each, deciding schedule of the first inverted pair:
