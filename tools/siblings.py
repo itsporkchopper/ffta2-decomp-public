@@ -21,10 +21,11 @@ def index() -> dict[str, tuple[set[str], Counter, int]]:
     global _INDEX
     if _INDEX is not None:
         return _INDEX
-    out = {}
+    import filecache
     start = re.compile(r"^\s+(?:arm|thumb)_func_start (\S+)$")
-    for f in sorted((ROOT / "build/asm_ref").glob("*.s")):
-        cur, calls, ops, n = None, set(), Counter(), 0
+
+    def one(f) -> dict:
+        part, cur, calls, ops, n = {}, None, set(), Counter(), 0
         for line in f.read_text().splitlines():
             m = start.match(line)
             if m:
@@ -33,7 +34,7 @@ def index() -> dict[str, tuple[set[str], Counter, int]]:
             if cur is None:
                 continue
             if re.match(r"^\s+(?:arm|thumb)_func_end ", line):
-                out[cur] = (calls, ops, n)
+                part[cur] = (calls, ops, n)
                 cur = None
                 continue
             s = line.split(";")[0].strip()
@@ -45,6 +46,11 @@ def index() -> dict[str, tuple[set[str], Counter, int]]:
             ops[re.sub(r"(eq|ne|cs|hs|cc|lo|mi|pl|vs|vc|hi|ls|ge|lt|gt|le)$", "", mn)] += 1
             if mn in ("bl", "blx") and len(parts) > 1:
                 calls.add(parts[-1])
+        return part
+
+    out = {}
+    for part in filecache.per_file("siblings", sorted((ROOT / "build/asm_ref").glob("*.s")), one).values():
+        out.update(part)
     _INDEX = out
     return out
 

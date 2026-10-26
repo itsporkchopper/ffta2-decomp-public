@@ -28,9 +28,23 @@ def line_table(func: str, src: Path, mwcc: str, thumb: bool) -> list[tuple[int, 
     return compile_g(func, src, mwcc, thumb)[0]
 
 
+_G_CACHE: dict = {}
+
+
 def compile_g(func: str, src: Path, mwcc: str, thumb: bool) -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
     """(line table rows, data ranges): data ranges are [start, end) function
-    offsets the object marks as data ($d mapping symbols: literal pools)."""
+    offsets the object marks as data ($d mapping symbols: literal pools).
+    Cached per process for an unchanged source."""
+    import hashlib
+    key = (func, str(src), hashlib.sha1(Path(src).read_bytes()).hexdigest(), mwcc, thumb)
+    if key not in _G_CACHE:
+        if len(_G_CACHE) >= 8:
+            _G_CACHE.pop(next(iter(_G_CACHE)))
+        _G_CACHE[key] = _compile_g(func, src, mwcc, thumb)
+    return _G_CACHE[key]
+
+
+def _compile_g(func: str, src: Path, mwcc: str, thumb: bool) -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
     with tempfile.TemporaryDirectory() as tmp:
         obj = Path(tmp) / "g.o"
         ok, msg = compile_src(src, obj, mwcc, thumb, ("-g",))
