@@ -1,7 +1,7 @@
 #pragma opt_loop_invariants off
-#include "types.h"
 #pragma opt_lifetimes off
 #pragma opt_dead_code off
+#include "types.h"
 
 typedef struct M { s32 m[12]; } M;
 typedef struct Kf {
@@ -97,7 +97,7 @@ static inline s32 fxm(s32 a, s32 b)
     return (s32)(((s64)a * b + 0x800) >> 12);
 }
 
-void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, volatile s16 lv, void (*volatile cb)(M *, void *, void *), volatile u32 a204, volatile u32 a208, volatile u32 a20c)
+void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, volatile s16 lv, void (*volatile cb)(M *, void *, void *), u32 a204, u32 a208, u32 a20c)
 {
     M m;
     C c;
@@ -109,20 +109,21 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, volatile s16 lv
     s32 dd;
     s32 dv[5];
     s32 pA;
-    s32 pv0;
-    s32 pv1;
-    s32 pv2;
-    s32 pv3;
     s32 pv4;
+    s32 pv3;
+    s32 pv2;
+    s32 pv1;
+    s32 pv0;
     s32 amt;
     u8 B;
     s32 pang;
     u8 pB;
-    u8 pC;
+    s32 pC;
     u16 *pp;
     s32 x, y, z, v3, v4, fx4, fx8;
     s32 cR, cG, cB, c2R, c2G, c2B;
     s32 pf4;
+    s32 lvv;
     s32 w;
     K *r4;
     K *k0;
@@ -136,12 +137,12 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, volatile s16 lv
     s32 blend;
     K *r5;
     K *r6;
-    u32 pc;
-    s32 dy;
-    s32 dx;
+    s32 pc;
+    enum { DY_MIN = (-2147483647 - 1), DY_MAX = 2147483647 } dy;
+    enum { DX_MIN = (-2147483647 - 1), DX_MAX = 2147483647 } dx;
     float mx;
-    goto cond;
-body:
+    s32 pR, pG, pBl;
+    while (node != 0) {
     m = *mat;
     k0 = node->k;
     tt = t;
@@ -154,9 +155,8 @@ body:
     }
     if (k0->f0.f23) {
         mx = 0;
-        r4 = k0;
-    max_head:
-        if (r4 != 0) {
+        for (r4 = k0; ; r4 = func_020e8ce8(self->f4, r4->h34)) {
+            if (r4 == 0) break;
             r5 = r4;
             for (;;) {
                 if (r5 == 0) {
@@ -171,8 +171,6 @@ body:
                 }
                 r5 = func_020e8ce8(self->f4, r5->h38);
             }
-            r4 = func_020e8ce8(self->f4, r4->h34);
-            goto max_head;
         }
         if (0.0f == mx) {
             tt = 0;
@@ -180,24 +178,18 @@ body:
             tt = (float)func_02017014((double)tt, (double)mx);
         }
     }
-    r4 = node->k;
-    r6 = 0;
-    goto c2;
-b2:
-    r5 = r4;
-l2:
-    if (r5 == 0) {
-        r5 = r4;
-        goto f2;
+    for (r4 = node->k, r6 = 0; r4 != 0; r4 = func_020e8ce8(self->f4, r4->h34)) {
+    for (r5 = r4; ; r5 = func_020e8ce8(self->f4, r5->h38)) {
+        if (r5 == 0) {
+            r5 = r4;
+            break;
+        }
+        if (r5->h16 == id) break;
     }
-    if (r5->h16 == id) goto f2;
-    r5 = func_020e8ce8(self->f4, r5->h38);
-    goto l2;
-f2:
     if (r5->f28 < tt) {
         if (r4->h34 != 0xffff) {
             r6 = r5;
-            goto adv;
+            continue;
         }
     }
     if (r5->f28 == tt || r6 == 0) r6 = r5;
@@ -212,9 +204,12 @@ f2:
     cR = (r6->h24 & 0x1f) << 12;
     cG = ((r6->h24 >> 5) & 0x1f) << 12;
     cB = ((r6->h24 >> 10) & 0x1f) << 12;
-    amt = (((s32)r6->f0.a * lv) / 31) << 12;
+    lvv = lv;
+    amt = (((s32)r6->f0.a * lvv) / 31) << 12;
     B = r6->f0.b;
-    blend = (B ? r6->f0.c : 0) << 12;
+    blend = r6->f0.c;
+    if (B == 0) blend = 0;
+    blend <<= 12;
     c2R = (r6->h26 & 0x1f) << 12;
     c2G = ((r6->h26 >> 5) & 0x1f) << 12;
     c2B = ((r6->h26 >> 10) & 0x1f) << 12;
@@ -234,11 +229,15 @@ f2:
         pv3 = r5->h12;
         pv4 = r5->h14;
         pf4 = FX(r5->f4);
-        pf8 = FX(r5->f8);
-        pA = ((s32)r5->f0.a * lv) / 31;
-        pB = r5->f0.b;
         pc = r5->h24;
-        pC = pB ? r5->f0.c : 0;
+        pf8 = FX(r5->f8);
+        pR = (pc & 0x1f) << 12;
+        pG = ((pc >> 5) & 0x1f) << 12;
+        pBl = ((pc >> 10) & 0x1f) << 12;
+        pA = ((s32)r5->f0.a * lvv) / 31;
+        pB = r5->f0.b;
+        pC = r5->f0.c;
+        if (pB == 0) pC = 0;
         dx = (pv0 << 12) - x;
         dy = (pv1 << 12) - y;
         dv[0] = (pv2 << 12) - z;
@@ -246,9 +245,9 @@ f2:
         dv[2] = (pv4 << 12) - v4;
         dv[3] = pf4 - fx4;
         dv[4] = pf8 - fx8;
-        dr = (pc & 0x1f) * 4096 - cR;
-        dg = ((pc >> 5) & 0x1f) * 4096 - cG;
-        db = ((pc >> 10) & 0x1f) * 4096 - cB;
+        dr = pR - cR;
+        dg = pG - cG;
+        db = pBl - cB;
         x += fxm(dx, w);
         y += fxm(dy, w);
         z += fxm(dv[0], w);
@@ -310,7 +309,7 @@ f2:
     if (node->pal != 0 && B != 0 && a208 != 0 && c.p0 != 0) {
         s32 gr, gg, gb;
         u32 i;
-        u32 ent;
+        s32 ent;
         s32 R, G, Bb;
         pp = (u16 *)((u8 *)self->f0 + (self->f0->h4 << 4) + (c.p0->h2 << 4));
         gg = c2G >> 12;
@@ -364,16 +363,11 @@ f2:
     }
     if (node->cb != 0) node->cb(&m, self, &c);
     else cb(&m, self, &c);
-    goto after;
-adv:
-    r4 = func_020e8ce8(self->f4, r4->h34);
-c2:
-    if (r4 != 0) goto b2;
-after:
+    break;
+    }
     if (node->child != 0) {
         func_020e91e8(self, &m, node->child, id, t, (u8)(amt >> 12), cb, a204, a208, a20c);
     }
     node = node->next;
-cond:
-    if (node != 0) goto body;
+    }
 }
