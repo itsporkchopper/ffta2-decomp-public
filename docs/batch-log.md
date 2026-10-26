@@ -2701,3 +2701,14 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   source/diff and native branch-pair proof; independent second-agent audit
   also found no input, memory or call changes. Fresh score/check source-
   bound; draft remains unregistered.
+- Batch 979 (far-big, 1/1): A ROM 'cmp p,#0; beq X; ldrne; ldrne; cmpne;
+  beq' after a null test is a redundant inner test: if (p == 0 || (p != 0
+  && n->f != p->f)). The extra use of p also changed the spill choice (p
+  kept in fp, param b spilled) and fixed a t/k register swap far away (118
+  -> 22). A static inline FX-multiply helper rotated the lsl/umull
+  temporaries; writing the rounded product inline, (s32)(((s64)(v * 4096)
+  * K + 0x800) >> 12), fixed them (22 -> 8). The last 8 were prologue
+  param-spill order and the scheduling of spilled-param reloads in case
+  blocks; declaring byte-valued params c/d as u8 matched (search.py
+  narrows params only with --type-params, and a 26k-variant run without it
+  found nothing).
