@@ -2,17 +2,18 @@
 
 - Updated: 2026-10-25.
 - Worktree: `/Users/jocole/misc-repos/ffta2-decomp-codex-a`.
-- Branch: `agent/codex-a`; main checkpoint `ccf7736` merged.
+- Branch: `agent/codex-a`; main `800f857` merged.
 - Ownership: batches900–914, 188functions /160,772bytes.
 - Batches900–903 reported, ingested, and claims marked done.
 - All55 functions in those batches have current parent hash/score/check proofs.
 - Three GPT-6.1 Sol High investigators active on904–906.
-- Root907: all15 source/ASM/Ghidra audits complete; first5 searches finalized.
+- Root907: all15 source/ASM/Ghidra audits complete; first7 searches finalized.
 - Remaining10 prepared907 searches run serially in ignored run_remaining.py.
-- Workers preserve unchanged valid baselines on ties; reviewed9044af24 seed11→8
-  awaits its queued search before copying.
+- 9044af24 searched11→8/exact, parent checked and committed `577cf86`.
+- 90737538 automatic candidate17→13/exact reviewed; search still running.
 - Worker906 also investigates singleton914 privately while its queue runs.
-- 908–913 queued; do not overlap other sessions.
+- Workers prepare908/909/910 audits while current queues run.
+- 911–913 queued; do not overlap other sessions.
 - One new match: `func_ov007_0213dca8`,152bytes, commit `83866c2`.
 - Checkpoint main `ccf7736` passed golden ROM SHA-1 and pushed.
 - Later corrections eade9e3/cef5b9b/f862256 await Claude's queued ctx+A landing.
