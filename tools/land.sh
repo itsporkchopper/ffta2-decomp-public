@@ -54,6 +54,10 @@ for b in "$@"; do
     exit 1
   fi
 done
+# Union merges of records can duplicate rows or bullets; prune before the build.
+if (cd "$wt" && python3 tools/records.py prune >/dev/null) && ! git -C "$wt" diff --quiet -- docs; then
+  git -C "$wt" add docs && git -C "$wt" commit -qm "docs: prune duplicate records after merge"
+fi
 log=$wt.log
 if ! (cd "$wt" && (sh tools/integrate.sh || sh tools/integrate.sh)) >"$log" 2>&1; then
   echo "build failed, main unchanged; see $log and $wt" >&2

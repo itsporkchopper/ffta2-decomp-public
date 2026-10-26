@@ -122,7 +122,7 @@ def differing(func: str, src: Path | None, mwcc: str):
             continue
         off = int(m.group(2), 16)
         a, b = m.group(3).strip(), m.group(4).strip()
-        if line.startswith(" ") and a and not b:
+        if line.startswith(" ") and a:
             b = a  # pool word check accepted through its relocation
         if a:
             rom.append(a)
@@ -166,7 +166,7 @@ def aligned(func: str, src: Path | None, mwcc: str):
             continue
         off = int(m.group(2), 16)
         a, b = m.group(3).strip(), m.group(4).strip()
-        if line.startswith(" ") and a and not b:
+        if line.startswith(" ") and a:
             b = a
         if a:
             rom.append(a)

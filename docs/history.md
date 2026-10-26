@@ -494,3 +494,12 @@ manifests and work; preserve their uncommitted changes.
 - Folding a per-use constant offset into the base assignment (search.py
   mutate) matched func_02098fec and cut func_020bdd30 14 -> 6; across all
   drafts it applied to 7 sites.
+- Far-big team pilot (func_020e40bc, batch 939, 2026-10-25): regions.py
+  split it into 3 working regions plus small ones; three Opus agents closed
+  all region size gaps in 2-10 minutes each (20 bytes short -> 4, score
+  108 -> 105 after splice). Two agents found the same fix (reuse a local
+  instead of a fresh one), which became search.py's merge mutation; alone
+  it improves 4 other drafts. Remaining differences after the splice were
+  register allocation, which the regions cannot fix independently.
+- callargs ldmib/stmib parsing fix: hidden-argument flags across unmatched
+  drafts 163 -> 135.

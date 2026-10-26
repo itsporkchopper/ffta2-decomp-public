@@ -39,7 +39,10 @@ Modes, in the order they run:
           assignment as one constant, when the base has v's type (mwcc
           splits a non-immediate offset only for the folded form; this
           matched func_02098fec, 8 -> 0, and cut func_020bdd30 14 -> 6);
-          `T x = e;` split into `T x;` + `x = e;`, or the reverse join
+          `T x = e;` split into `T x;` + `x = e;`, or the reverse join;
+          merge two same-typed locals of one block whose live ranges cannot
+          overlap (the second becomes the first: one register instead of
+          two; func_020e40bc 108 -> 102, func_020a88d8 180 -> 167)
 
 Focus: --focus [W] runs `match.py lines` on the input first and lets the
 order mode move only lines within W (default 3) source lines of a line
@@ -199,8 +202,17 @@ def _overlap(a: set[str], b: set[str]) -> bool:
 
 
 def typedef_names(text: str) -> set[str]:
-    names = set(re.findall(r"\}\s*([A-Za-z_]\w*)\s*;", text))
-    names |= set(re.findall(r"typedef\s+[^;{}]*?\b([A-Za-z_]\w*)\s*;", text))
+    """Type names a typedef introduces. `typedef struct {...} S, *PS;` gives S
+    and PS; a variable of an unnamed struct type (`struct {...} w;`) is not a
+    type name (treating it as one hid w.* accesses from the move rules)."""
+    names = set(re.findall(r"typedef\s+[^;{}]*?\b([A-Za-z_]\w*)\s*;", text))
+    for m in re.finditer(r"\btypedef\s+(?:struct|union|enum)\b[^;{]*\{", text):
+        depth, k = 1, m.end()
+        while k < len(text) and depth:
+            depth += {"{": 1, "}": -1}.get(text[k], 0)
+            k += 1
+        tail = text[k:text.find(";", k)] if text.find(";", k) >= 0 else ""
+        names |= set(re.findall(r"([A-Za-z_]\w*)\s*(?:,|$)", tail.strip()))
     return names
 
 
@@ -1039,6 +1051,116 @@ class Search:
                             l2[i] = f"{ind}{dty}{'' if dty.endswith('*') else ' '}{var} = {e};"
                             del l2[nxt]
                             out.append(("\n".join(l2), f"join {var}'s first assignment into its declaration"))
+        # 8. merge two locals of one type whose live ranges cannot overlap:
+        #    every line naming `a` comes before `b = ...;` (b's first line), no
+        #    loop or backward goto spans both, neither has its address taken;
+        #    b's uses become a and b's declaration goes. The far-big team pilot
+        #    (func_020e40bc) closed two size gaps this way by hand.
+        out += self._merges(lines, src, decls, locs, params)
+        return out
+
+    @staticmethod
+    def _loop_end(body: dict, j: int, hi: int, blocks: list) -> int:
+        """Last line of the loop whose keyword is on line j: the closing brace of
+        its body when the body is a block (`{` on line j after the header, or
+        on a later line), else, conservatively, the end of the function."""
+        m = re.search(r"\b(for|while|do)\b", body[j])
+        k, col = j, m.end()
+        if m.group(1) != "do":  # skip the parenthesised header, possibly multi-line
+            depth, found = 0, False
+            while k < hi and not found:
+                text = body[k]
+                for i in range(col if k == j else 0, len(text)):
+                    if text[i] == "(":
+                        depth += 1
+                    elif text[i] == ")":
+                        depth -= 1
+                        if depth == 0:
+                            col, found = i + 1, True
+                            break
+                if not found:
+                    k += 1
+            if not found:
+                return hi
+        while k < hi:
+            t = (body[k][col:] if k == j or col else body[k]).strip()
+            if t:
+                if t.startswith("{"):
+                    return min((e for o, e in blocks if o == k), default=hi)
+                return hi  # unbraced body (or a do-while tail): be conservative
+            k, col = k + 1, 0
+        return hi
+
+    def _merges(self, lines, src, decls, locs, params, limit: int = 40) -> list[tuple[str, str]]:
+        """Merge-locals candidates, per block: two locals declared at the top of
+        the same { } block, same type, b declared without an initializer; every
+        line naming a (after the declarations) precedes b's first line, which
+        assigns b; no loop or backward goto spans both; neither is address-taken
+        or redeclared in an inner block."""
+        lo, hi = src.body
+        body = {j: strip_comment(lines[j]) for j in range(lo - 1, hi + 1)}
+        escaped = escaped_names("\n".join(lines), [body[j] for j in range(lo, hi)])
+        decl_re = re.compile(r"^\s*((?:unsigned\s+|signed\s+|struct\s+|enum\s+)*[A-Za-z_]\w*(?:\s*\*+)?)"
+                             r"\s*([A-Za-z_]\w*)\s*(=[^;]*)?;\s*$")
+        # blocks: (open line, close line); the function body is one of them
+        blocks, stack = [], []
+        for j in range(lo - 1, hi + 1):
+            for ch in body[j]:
+                if ch == "{":
+                    stack.append(j)
+                elif ch == "}" and stack:
+                    blocks.append((stack.pop(), j))
+        loops = []
+        for j in range(lo, hi):
+            if re.search(r"\b(for|while|do)\b", body[j]):
+                loops.append((j, self._loop_end(body, j, hi, blocks)))
+        labels = {m.group(1): j for j in range(lo, hi) for m in [re.match(r"\s*([A-Za-z_]\w*)\s*:(?!:)", body[j])]
+                  if m and m.group(1) != "default"}
+        loops += [(labels[g], j) for j in range(lo, hi) for g in re.findall(r"\bgoto\s+([A-Za-z_]\w*)", body[j])
+                  if g in labels and labels[g] <= j]
+        cands = []
+        for o, e in blocks:
+            if o < lo - 1:
+                continue
+            ds = {}
+            j = o + 1
+            while j < e and (not body[j].strip() or decl_re.match(body[j])):
+                m = decl_re.match(body[j])
+                if m and m.group(1).split()[0] not in ("return", "goto"):
+                    ds[m.group(2)] = (j, " ".join(m.group(1).split()), m.group(3) is not None)
+                j += 1
+            first_stmt = j
+            uses = {}
+            for v in ds:
+                pat = re.compile(rf"\b{re.escape(v)}\b")
+                inner_redecl = any(decl_re.match(body[k]) and decl_re.match(body[k]).group(2) == v
+                                   for k in range(first_stmt, e))
+                if v in escaped or v in params or inner_redecl:
+                    continue
+                uses[v] = [k for k in range(first_stmt, e) if pat.search(body[k])]
+            for a, ua in uses.items():
+                for b, ub in uses.items():
+                    if a == b or not ua or not ub or ds[b][2]:
+                        continue
+                    if ds[a][1].replace(" ", "") != ds[b][1].replace(" ", ""):
+                        continue
+                    a_last, b_first = max(ua), min(ub)
+                    if a_last >= b_first or not re.match(rf"\s*{re.escape(b)}\s*=(?!=)", body[b_first]):
+                        continue
+                    # Only loops inside this block can carry a value of a into b's range;
+                    # locals of a block inside a loop start afresh each iteration.
+                    # A loop that starts inside this block (its end clamped to the
+                    # block's end; unknown ends are taken as the function's end).
+                    if any(o < s0 < e and s0 <= a_last and b_first <= min(e0, e) for s0, e0 in loops):
+                        continue
+                    cands.append((b_first - a_last, a, b, ds[b][0], first_stmt, e))
+        out = []
+        for _, a, b, db, fs, e in sorted(cands)[:limit]:
+            l2 = lines[:]
+            for k in range(fs, e):
+                l2[k] = re.sub(rf"\b{re.escape(b)}\b", a, l2[k])
+            del l2[db]
+            out.append(("\n".join(l2), f"merge local {b} into {a} (line {db + 1})"))
         return out
 
     def mutate(self, text: str, cost: int, rounds: int = 3) -> tuple[str, int]:

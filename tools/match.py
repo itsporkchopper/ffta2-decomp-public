@@ -18,6 +18,9 @@
     match.py siblings FUNC [N]    matched functions with similar callees and shape
     match.py lines FUNC [SRC]     the source lines whose instructions differ from the ROM
     match.py regs FUNC [SRC]      variables whose register the ROM uses differently
+    match.py align FUNC [SRC] [--ctx N] [--regs]
+                                  runs of ROM-only / ours-only instructions once registers,
+                                  slots and branch offsets are ignored (structural gaps)
     match.py next [MODULE] [N]    list unmatched functions, smallest first
 
 A function matches when every byte equals the original, except at relocation
@@ -181,7 +184,9 @@ def objdump_words(code: bytes, base: int, thumb: bool) -> list[str]:
     with tempfile.NamedTemporaryFile(suffix=".bin", delete=False) as f:
         f.write(code)
         p = f.name
-    args = ["arm-none-eabi-objdump", "-D", "-b", "binary", "-m", "armv5te", f"--adjust-vma=0x{base:x}"]
+    # -z: keep runs of zero words (objdump otherwise collapses them to "..."),
+    # which shifted the side-by-side listing after a pool of zeros.
+    args = ["arm-none-eabi-objdump", "-D", "-z", "-b", "binary", "-m", "armv5te", f"--adjust-vma=0x{base:x}"]
     if thumb:
         args.append("-Mforce-thumb")
     out = subprocess.run(args + [p], capture_output=True, text=True).stdout
@@ -490,7 +495,7 @@ def score_detail(func: str, src: Path | None, mwcc: str, obj: Path | None = None
         m = re.match(r"^[! ]\s*[0-9a-f]+ (.*?)\s*\| ?(.*)$", line)
         if m:
             a, b = m.group(1).strip(), m.group(2).strip()
-            if line.startswith(" ") and a and not b:
+            if line.startswith(" ") and a:
                 # Pool words check accepted via relocation: ours disassembles blank.
                 b = a
             if a:
@@ -516,6 +521,12 @@ def main(argv):
     elif op == "regs":
         import regvars
         return regvars.report(argv[1], Path(argv[2]) if len(argv) > 2 else None, mwcc)
+    elif op == "align":
+        import align
+        rest = argv[2:]
+        ctx = int(rest[rest.index("--ctx") + 1]) if "--ctx" in rest else 2
+        pos = [a for k, a in enumerate(rest) if not a.startswith("--") and (k == 0 or rest[k - 1] != "--ctx")]
+        return align.report(argv[1], Path(pos[0]) if pos else None, mwcc, ctx, "--regs" in rest)
     elif op == "lines":
         import srclines
         return srclines.report(argv[1], Path(argv[2]) if len(argv) > 2 else None, mwcc)

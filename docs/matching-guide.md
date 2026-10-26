@@ -8,6 +8,7 @@ How to turn one original function into C that compiles to identical bytes.
 python3 tools/match.py brief FUNC     # first: score, diff kind and its sections below, earlier attempts, board posts, flagged calls, siblings
 python3 tools/match.py lines FUNC     # source lines whose code differs from the ROM
 python3 tools/match.py regs FUNC      # variables in a different register than the ROM uses
+python3 tools/match.py align FUNC     # ROM-only / ours-only instructions once registers are ignored
 python3 tools/match.py info FUNC      # module, address, size, ARM/Thumb, source path
 python3 tools/match.py asm FUNC       # original disassembly
 python3 tools/match.py args FUNC      # per call: registers the ROM sets up vs what the callee reads and the draft passes
@@ -201,6 +202,13 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Register swap between locals or params (lifetimes on)
 
+- An instruction short where the ROM keeps a value in a callee-saved
+  register (e.g. `ldrb r5,[r6,#1]` ... `mov r0,r5` around a call): the
+  original reused an existing local instead of declaring a fresh one.
+  Reuse the earlier local of the same type whose last use comes before
+  (`nm = r6->b1;` instead of `u32 s; s = r6->b1;`); search.py's mutate
+  mode tries these merges. Closed three size gaps in func_020e40bc
+  (batch 939, far-big team pilot); func_020a88d8 180 -> 167.
 - Replace raw byte offsets and integer list handles with a verified node
   layout and typed list-head pointers. In func_020ee5f0, the Q layout
   shared with func_020415ec/func_02041624, plus the exact two-argument
