@@ -208,11 +208,13 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   renumberings or dropped overlaps that fix the mismatches. Model
   (docs/research/mwcc-regalloc.md): simplify sweeps vregs in ascending
   number; within a sweep the higher number is colored earlier and gets
-  the lower callee-saved register. Numbering: params, then frontend `@N`
-  temps, then multiply-assigned locals in reverse declaration order, then
-  codegen temps (incl. singly-assigned locals) in code order. A vreg with
-  degree >= K (14) waits for a later sweep, i.e. is colored earlier.
-  func_ov012_0213633c 13 -> 2: v had to drop overlaps to simplify first.
+  the lower callee-saved register. Numbering: params, then `@N` temps (a
+  local's later live ranges), then cross-block locals in reverse
+  declaration order (each one's first range in code order only), then
+  codegen temps (incl. locals used within one block) in code order. A vreg
+  with degree >= K (14) waits for a later sweep, i.e. is colored earlier.
+  func_ov012_0213633c 13 -> 2: v had to drop overlaps to simplify first;
+  func_020e40bc (banjo) matched by merging values into one local.
 - An instruction short where the ROM keeps a value in a callee-saved
   register (e.g. `ldrb r5,[r6,#1]` ... `mov r0,r5` around a call): the
   original reused an existing local instead of declaring a fresh one.
