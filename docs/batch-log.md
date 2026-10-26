@@ -2755,3 +2755,18 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   = (s32 *)(base + n*0x2c) produced it, and storing *e = fx >> 12 then
   reloading x = *e before the clamp matched the store-before-compare
   schedule.
+- Batch 984 (far-big, 1/1): func_020c670c (0x1c short, 153 -> 0): the ROM-
+  only ldr/str were per-use reloads of spilled locals (a loop counter in a
+  stack slot in the final loop, id reloaded for each of two stores, an s16
+  value reloaded in an else arm). opt_lifetimes off fixed the counter (k
+  reused across both loops); declaring the exact narrow types of the
+  loaded fields (u16 id, s16 rv, u8 c4/c5) produced the other reloads and
+  the load schedule. Under lifetimes off, spilled locals take stack slots
+  in declaration order (first-declared highest), but an s32 loop counter
+  went to the lowest slot wherever it was declared; declaring it long put
+  it at its declaration-order slot. Register locals then follow
+  declaration order r4.. (en, nd, l, r7, o, r9). Remaining cmp operand
+  order (cmp r0,r8 for call result vs local) fixed with a block-local u32
+  q = call(); if (q != o); reusing en for the final-loop element pointer
+  instead of a block-local put it in r4; t descriptor stores in field
+  order fixed the schedule.
