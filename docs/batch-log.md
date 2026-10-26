@@ -2575,3 +2575,12 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   global-address temp (ldr rX,=data) always took the lowest free register
   before the inner-loop counter in func_020d1e80 case 4, across every
   declaration/type/scope spelling tried; still open.
+- Batch 969 (far-big, 1/1): func_0202dd74 (lifetimes off, 182 -> 0):
+  replaced the zp/zn/kd locals with literal 0/0/K stores; mwcc hoists
+  those as loop-invariant constant copies, which is why their registers
+  changed from case to case in the ROM. Declaring s32 off in a block
+  inside the loop body moved it from r2 to lr; declaring u8 *base inside
+  each case block (only i at function level) fixed the o/base r4-r5 swap.
+  Declaration order of function-level locals had no effect; scope did. A
+  scratch register that differs between otherwise identical switch cases
+  points to a hoisted constant, not a source local.
