@@ -9,8 +9,8 @@ Current session state; overwrite this file, at most 40 lines.
 - Batches 915–928 are landed and pushed; latest gate: `5af48d7`.
 - Every landing passed ROM SHA-1 `7ec7646c527be6af87e3c7ab0ed454f952842001`.
 - Batch 929 awaits the next landing: raw 242, with reviewed condition-first callback cleanup.
-- Current claim: 930 (`func_02087060`); initial brief and structural audit in progress.
-- Next: finish/report 930, mark it done, then claim next; land each 3–4 completions.
+- Current claim: 930 (`func_02087060`), raw 268/+72 bytes; arithmetic and palette-loop audit in progress.
+- Next: repair 930 size/control flow, full search, report/done, then claim next; land each 3–4 completions.
 - Never start an unclaimed batch or edit `docs/HANDOFF.md`.
 - Read `python3 tools/msg.py read --as codex-b` before each batch and before idle.
 
