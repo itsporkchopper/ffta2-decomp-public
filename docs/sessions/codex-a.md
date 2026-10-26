@@ -1,24 +1,22 @@
 # Codex A
 
-- Active on agent/codex-a in ../ffta2-decomp-codex-a.
-- Active claims958 and959 (far,12functions each); Claude notified.
-- Workers822/823/824 each ownfour957 andfour958 functions; privatecandidates.
-- Root reviews/copies/checks/registers/commits/reports; no directfullbuild/push.
-- Evidence build/reports/codex_a_957_work/ andcodex_a_958_work/, frozenbaselines.
-- All900–914 and944–946 completed/reported/ingested/claimdone.
-- Previous947–949 released duringpause; no ownership ofthosebatches.
-- Old188 integrity proof build/reports/codex_a_900_914_work/.
-- Oneoldnewmatch ov007_0213dca8 (152bytes); otheroldmatchesupstream.
-- 944:38→17/-4;945:171→88/exact;946:74→71/exact,allunmatched.
-- 957:newMATCH020171f4 (388bytes),commit7e5e1ac;02033a3422→16,9042270.
-- 957 complete:1/12 matched,2 other drafts improved,9 baselines retained.
-- Report957 ingested/records checked/claimdone; all12 parent checks/hashes agree.
-- All3 workers now own4 functions each of958; searches serialized perworker.
-- Goldenmaincd97708:all957sources/records and9584e4ac included; originalSHA1OK.
-- 437f038→26 (341a0a2),9584e4ac36→28/exact(c8ad3fb) bothlanded.
-- Root95877200 completed32/exact, no gain;600.99s/13631variants.
-- Root owns958e280 sweep after upcomingmerge;823 queue skips it.
-- 9585691c36→34/exact committed54d62b5, nextlandingpending.
-- 959822 ownsfirst4,preparationonly until toolsmerge.
-- 823c6bc/82472ffc live; nextsearchlaunches held for mainmerge.
-- Keep presentstate <=40lines; do noteditHANDOFF.md.
+- Worktree ../ffta2-decomp-codex-a; branch agent/codex-a.
+- Active claim: 959 (far, 12 functions); Claude notified.
+- Workers822/823/824 each prepare/search four959 functions privately.
+- Root exclusively searches959 A42D0 after822 queue skip; other822 scope is3.
+- Root alone reviews/copies/registers/commits/reports; no tracked worker edits.
+- 957 complete/ingested/claimdone: one new match171f4 (388bytes), two other gains.
+- 958 complete/ingested/claimdone: no matches; own4e4ac36→28 and5691c36→34.
+- 958 imported upstream65780 106→105 and separately swept105; no duplicate credit.
+- All selected957/958 source hashes, scores and checks parent-verified.
+- Golden main cd97708 includes957 records,437f0 and9584e4ac; originalSHA1 passed.
+- Pending next landing: 54d62b5 glyph draft and958 records/guide/session updates.
+- Merged main at compiler-free boundary: f221eb6; tool versions now fixed for runs.
+- Active959 evidence: build/reports/codex_a_959_work/ (baseline/post-merge bindings).
+- Prior evidence: codex_a_957_work/ and codex_a_958_work/ under build/reports/.
+- 959 c4364 provisional114→60/exact, required search not yet completed.
+- Parent A42D0 search session96188; root reads/replies to coordinator messages.
+- Inbox collector PID57763/session37464 remains armed, polling every3s.
+- 900–914 and944–946 also completed/reported/claimdone; old proof folders retained.
+- Source/ABI/native domains, alias-visible memory order and inherited paths preserved.
+- Do not edit HANDOFF.md; overwrite this state note, at most40 lines.
