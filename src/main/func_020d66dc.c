@@ -133,8 +133,10 @@ void func_020d66dc(O *o)
     func_ov000_01fff130(&b2, (u8 *)r + 0xc8, o->f28);
     o->v2 = b2;
     {
-        s32 x = fxm(o->v1.v[1], data_0211dbec);
-        s32 y = fxm(o->v1.v[0], data_0211dbec);
+        s64 x64 = (s64)(s32)o->v1.v[1] * data_0211dbec + 0x800;
+        s64 y64 = (s64)(s32)o->v1.v[0] * data_0211dbec + 0x800;
+        s32 x = (s32)(x64 >> 12);
+        s32 y = (s32)(y64 >> 12);
         func_0208fc84(0, (s16)(y >> 12), (s16)(-x >> 12));
     }
     func_0208fd1c(0, (u16)o->v2.v[2]);
