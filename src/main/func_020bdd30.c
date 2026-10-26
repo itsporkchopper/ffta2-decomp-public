@@ -71,7 +71,7 @@ s32 func_020bdd30(S *self, A *a, u8 *b, s32 mode)
     s32 md;
     s32 flag;
     md = mode;
-    base = (u8 *)self + 0x1c4;
+    base = (u8 *)self + 0x5c4;
     sp4 = func_020b5980(self->f7c, 0x1c);
     n = 0;
     r5 = self->h7da;
@@ -84,19 +84,19 @@ s32 func_020bdd30(S *self, A *a, u8 *b, s32 mode)
     switch (md) {
     case 1:
         w.b2 = 1;
-        self->lo = func_020b7504(0x40, base + 0x400, self->f7c, &w);
+        self->lo = func_020b7504(0x40, base, self->f7c, &w);
         a->f0 = 2;
         a->f34 = func_020850f8((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
         break;
     case 0:
         w.b0 = self->f5b0;
-        self->lo = func_020b6b4c(0x40, base + 0x400, self->f7c, &w);
+        self->lo = func_020b6b4c(0x40, base, self->f7c, &w);
         a->f0 = 2;
         a->f34 = func_020850f8((u16)(self->f5b0 + 0x7d0), 0, 0);
         break;
     case 2:
         w.b2 = 0;
-        self->lo = func_020b7504(0x40, base + 0x400, self->f7c, &w);
+        self->lo = func_020b7504(0x40, base, self->f7c, &w);
         a->f0 = 2;
         a->f34 = func_020850f8((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
         break;
@@ -130,6 +130,7 @@ body:
         }
         if (!e->k1 && sp4 != 0) func_020bd444(self, n);
         if (e->k3) {
+            /* mwcc emits ARM register LSL using the low8 count bits, zero for32..255. */
             if (func_020b5278(self->f80, 0x38) & (1 << ((u16)e->id - 0x289))) func_020bd444(self, n);
         }
         if (func_020d0bf8(0x33) != 0 && e->id != 0x3f) func_0208a6a4((u8 *)self + 0x3c4 + 0x400, n, 1);

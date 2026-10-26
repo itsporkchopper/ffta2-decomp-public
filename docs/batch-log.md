@@ -2276,3 +2276,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   caller byte bound. Retain full byte count/index wrap and signed-halfword
   fields; freeze unsafe alternatives and prove the exact offered scalar
   scope before searching.
+- Batch 903 (mid, 0/15): Match original machine behavior under fixed
+  mwccarm; do not add portable-C guards that worsen score when original
+  ARM word arithmetic/shifts already preserve behavior. Actual helper ABI
+  and effects govern hidden-result structs, eight/twelve-word renderer
+  calls, indirect callbacks and cleanup/reload order; preserve original
+  conditional-uninitialized fields and aliases. All15 chosen seeds
+  received one serial600-second/-j2 safe search; natural exhaustion counts
+  as completion. Last3 add authorized full32 local wide mode with explicit
+  freezes. Workflow merges changed tool hashes during fourth/twelfth runs;
+  fresh final checks use current tools/sp1p5, transitions recorded.
