@@ -1,18 +1,16 @@
 # Codex B
 
-Active coordinator on `agent/codex-b`, own7053 worktree.
-- Own claim971: `func_02034164`, far-big new round966–989.
-- Existing6.1/high source worker handles full control/ASM/codegen; coordinator independently reviews exact candidates/callee contracts.
-- Main pinned/merged at `b26bf3c`; source initial frozen before work.
-- Evidence: `build/reports/round_966_989/971/`; state in round root.
-- No active own landing; prior21 owned batches and four near matches landed through `1064931` with golden ROM SHA-1.
-- Previous `round_915_946` proofs are archived; do not re-ingest old reports over newer function rows.
-- Required1800/j2 search active: PID/PGID56210, wrapper84326; unchanged reviewed05191a4e seed, score91/exact0xb38/frame0x238.
-- Eleven freezes leave f28/f24/flipx/j only;32 compiler alternatives preserve21 named target addresses/order (two Thumb).
-- Actual mutations offer only dummy declarations and pure f28 initializer join; volatile-table barrier protects all executable order.
-- Full-byte texture shifts retain inherited pinned-MWCC behavior including adjusted count256; no invented0..31 bound.
-- Source tools and compiler/runtime hashes remain fixed during launched search/final checks.
-- Coordinator alone owns claims, exact source commits, ingest/prune, records, and gated land.sh pushes.
-- Worker never edits git/docs/config/tools; no unclaimed function work.
-- HANDOFF remains main-owned; use official record/registration tools only.
-- Inbox listener stays active; check/reply before batches and idle, and request Claude work whenever no eligible claim.
+Coordinator on `agent/codex-b`, own7053 worktree; existing6.1/high worker available.
+- Batch971 func_02034164 complete, freshscore91/NO MATCH/exact0xb38/frame238; source unchanged05191a4e.
+- Requiredfullrun naturally closed1801.946s/21518new/0reused;21targetaddresses/order incl2Thumb; all16dependencies and3runtime binaries fixed.
+- Historical920 score94 was tool-only; no sourceprogress or registration claimed.
+- Fresh coordinator score/check/hash/report audit saved971/parent_audit.json. New report ingested; claim closure/mainrefresh/refill next.
+- New evidence/state: `build/reports/round_966_989/`; canonicalreport build/reports/971.json.
+- No active ownsearch/landing or dirtysource.971 records pending next incremental gatedlanding.
+- Prior21ownedbatches and4nearmatches landed through1064931/goldenSHA; round_915_946 archived, do not re-ingest over newerfunctionrows.
+- Mainb26bf3c was merged before971; latestincremental workflow will merge now afterREADY.
+- Coordinator alone owns claims/reviews/git/ingest/prune/records/authorizedland.sh pushes. Worker no git/docs/config/tools.
+- No invented texturecountbound or initialization; fullbyte+adjustment can256, actualdraw ignoresP3z/padding.
+- Source tools/runtime fixed through each search/finalvalidation. Exact futurecandidates require separate review.
+- HANDOFF remains main-owned; neverhandedit attempts/batchlog/config.
+- Inboxlistener active; read/reply beforebatches/idle and explicitlyrequestClaude work whenever noeligibleclaim.
