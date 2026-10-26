@@ -333,6 +333,7 @@ b15:
             i++;
 c15:
             if (i < ((volatile D *)data_ov008_02139b40)->n18b3) goto b15;
+            i = 0;
             break;
         case 4:
             i = r10;
@@ -345,6 +346,7 @@ b16:
             i++;
 c16:
             if (i < ((volatile D *)data_ov008_02139b40)->n18b3) goto b16;
+            i = 0;
             break;
         }
     } else {
@@ -442,6 +444,7 @@ b13:
                 o->cb(1);
 c13:
                 if (func_020b204c(v) == 0 || func_020b204c(v2) == 0) goto b13;
+                v = 0;
                 break;
             }
             x = func_020ca450();

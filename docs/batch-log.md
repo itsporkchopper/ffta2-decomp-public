@@ -2691,3 +2691,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   even under opt_lifetimes off; an isolated copy of the loop reproduces
   the draft's allocation, so the difference is in source shape not
   context.
+- Batch 946 (far-big, 0/1): Dead unescaped locals before loop exits can
+  retain the ROM branch layout; verify every subsequent read is dominated
+  by a fresh definition and generated code adds no memory operations.
+  Actual native R0 returns govern020D0BF8 and0210CE04 despite void C
+  declarations; preserve bitquery result and returned task pointer. Ghidra
+  synthetic internal FUN calls truncate reachable tails here; full
+  original ASM remains authoritative. Parent read entire chosen
+  source/diff and native branch-pair proof; independent second-agent audit
+  also found no input, memory or call changes. Fresh score/check source-
+  bound; draft remains unregistered.
