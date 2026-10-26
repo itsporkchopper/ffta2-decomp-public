@@ -2684,3 +2684,10 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   lsl #31; lsrs #31 a constant assigned in both arms (f10 = 0x10) makes
   mwcc hoist one mov before the branch and store in each arm; a single
   assignment before the if stores once
+- Batch 968 (far-big, 0/1): A ROM mul recomputed after a loop + call
+  (instead of reusing the CSE'd index register) can be reproduced with a
+  named u32 off = i * stride and byte-pointer access at that one site. In
+  func_020264fc the register colouring is insensitive to declaration order
+  even under opt_lifetimes off; an isolated copy of the loop reproduces
+  the draft's allocation, so the difference is in source shape not
+  context.

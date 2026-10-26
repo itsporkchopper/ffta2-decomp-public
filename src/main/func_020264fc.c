@@ -1,6 +1,7 @@
 #include "types.h"
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 
 typedef struct { s32 x, y, z; } V3;
 typedef struct { u8 pad[0x14]; } Pad14;
@@ -260,7 +261,10 @@ void func_020264fc(void)
                 gc:
                     cnt = ((volatile u32 *)&data_02128584[oi].n)[0];
                     if (k < (cnt >> 1)) goto gb;
-                    func_020835a4(1, func_0205ebfc(active), (u32)data_02128590[oi].h, cnt);
+                    {
+                        u32 off = oi * 20;
+                        func_020835a4(1, func_0205ebfc(active), *(u32 *)((u8 *)data_02128590 + off), cnt);
+                    }
                 }
             }
             active = (u32 *)*active;
@@ -293,12 +297,14 @@ void func_020264fc(void)
                 s32 b = data_02128340.w[12] * dt + data_02128340.w[13];
                 s32 c = data_02128340.w[20] * dt + data_02128340.w[21];
                 s32 d;
+                u16 col;
                 data_02128340.w[5] = a;
                 data_02128340.w[13] = b;
                 data_02128340.w[21] = c;
+                col = (a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10);
                 d = data_02128340.w[28] * dt + data_02128340.w[29];
                 data_02128340.w[29] = d;
-                func_0208fdc4(1, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
+                func_0208fdc4(1, col);
                 func_0208ffa4(1, (d >> 12) & 0xff);
             }
         }
