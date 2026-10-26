@@ -73,6 +73,7 @@ WIBO = ROOT / "tools/bin/wibo"
 PATCHES = [
     (0x513D7E, 0x50B5E0, "_xray_build"),
     (0x513D8C, 0x513930, "_xray_color"),
+    (0x513DF0, 0x592C50, "_xray_spill"),
     (0x471D6D, 0x4FE660, "_xray_final"),
     (0x4FF7BB, 0x4FF530, "_xray_dag"),
     (0x4FF8E8, 0x4FF750, "_xray_sched"),
@@ -281,6 +282,8 @@ def parse(text: str):
     spilled = {}
     parse.spilled = spilled
     parse.spills = {}
+    parse.spill_code = {}    # func -> per spilled pass: [(ptr, op)], or None (hook's table overflowed)
+    last_x = None
     sched = []           # scheduled blocks seen since the last Z
     cur = None
     last_ptr = None
@@ -354,6 +357,15 @@ def parse(text: str):
             fname, *sp = rest.split()
             spilled[fname] = spilled.get(fname, 0) + 1
             parse.spills.setdefault(fname, []).append([x.split(":", 1) for x in sp])
+            parse.spill_code.setdefault(fname, []).append([])
+            last_x = fname
+        elif tag == "W":
+            code = parse.spill_code[last_x]
+            if rest == "overflow":
+                code[-1] = None
+            else:
+                ptr, op = rest.split()
+                code[-1].append((int(ptr, 16), int(op)))
         elif tag == "T":
             sys.exit("xray: the dump overflowed its buffer (tools/xray/hook.c buf); rebuild it larger")
     return passes, finals
@@ -1154,6 +1166,15 @@ def passes_report(func: str, src: Path | None) -> int:
     each vreg got, and in a spilled pass which ones were spilled and why
     (the spill pick: lowest cost / degree when nothing simplifies)."""
     path, sym, ps, final, _ = run(func, src, all_passes=True)
+    # Final instruction text by pcode pointer, for spill code that survives.
+    text = {}
+    if parse.spill_code.get(func):
+        from align import compute
+        from match import compiler_for
+        ours = compute(func, src, compiler_for(func))[2]
+        if len(ours) == len(final.pcode):
+            text = {ptr: f"{o:#x} {t}" for (o, t), (ptr, _, _, _) in zip(ours, final.pcode)}
+    codes = iter(parse.spill_code.get(func, []))
     for k, p in enumerate(ps, 1):
         info = {}
         order, col = simulate(p, info=info)
@@ -1170,6 +1191,21 @@ def passes_report(func: str, src: Path | None) -> int:
         for v in spilled:
             if v not in picks:
                 print(f"  spilled v{v} {p.nodes[v]['name'] or '(temp)'}")
+        if p.ok:
+            continue
+        code = next(codes, [])
+        if code is None:
+            print("  spill code: not recorded (too many pcode for the hook's table)")
+            continue
+        print(f"  spill code inserted by insertspillcode: {len(code)} instruction(s)")
+        nxt = ps[k] if k < len(ps) else None
+        for ptr, op in code:
+            args = nxt.pcode.get(ptr, []) if nxt else []
+            regs = " ".join(f"{'v' if a[3] >= p.nreal else 'r'}{a[3]}"
+                            f"{'(def)' if a[2] & 2 else ''}{'(use)' if a[2] & 1 else ''}"
+                            for a in args if a[0] == 0 and a[1] == p.cls)
+            print(f"    {ptr:#x} op {op}" + (f"  {regs}" if regs else "")
+                  + f"  -> {text.get(ptr, '(not in the final code)')}")
     return 0
 
 

@@ -1,10 +1,11 @@
 /* Register-allocation dump hook for mwccarm 2.0/sp1p5 (tools/xray.py).
  *
  * Built for i386 Windows with clang and injected into a copy of
- * mwccarm.exe as a new section; xray.py redirects two calls in
+ * mwccarm.exe as a new section; xray.py redirects three calls in
  * colorinstructions (0x513ca0) here:
  *   call buildinterferencegraph(proc)  ->  xray_build(proc)
  *   call colorgraph(simplifygraph())   ->  xray_color(pushed)
+ *   call insertspillcode()             ->  xray_spill()
  * and one in the CodeGen pipeline (0x471d6d, after the FINAL CODE point):
  *   call 0x4fe660(proc)                ->  xray_final(proc)
  * and two in the scheduler (0x4ff7bb, 0x4ff8e8):
@@ -29,6 +30,9 @@
  *   R ok                         colorgraph's result (0: spilled, retried)
  *   X name vreg:var...           a spilled pass of name (its lines dropped)
  *                                and the vregs it spilled
+ *   W ptr op                     a pcode insertspillcode added after that
+ *                                spill (op: pcode +0x28), in block order
+ *   W overflow                   too many pcode to tell which are new
  *   T                            the buffer overflowed (dump incomplete)
  *   Z name, then B/I/A           final pcode before assembly
  */
@@ -326,6 +330,65 @@ s32 xray_color(u8 *pushed) {
 	return r;
 }
 
+/* After a spilled pass colorinstructions calls insertspillcode
+ * (0x592c50), which adds loads and stores around the spilled vregs'
+ * uses, then colors again. Every pcode in the blocks is recorded before
+ * the call; the ones not recorded after it are the spill code. A slot
+ * counts only with the current generation, so the table is never
+ * cleared (a clearing loop could become a memset call, which the hook
+ * cannot link). */
+typedef void (*void_t)(void);
+#define insertspillcode ((void_t)0x592c50)
+#define SEEN_BITS 17
+static u32 seen_ptr[1 << SEEN_BITS];
+static u32 seen_gen[1 << SEEN_BITS];
+static u32 gen;
+
+static u32 *seen_slot(u32 p, int add) {
+	u32 h = (p >> 2) * 0x9e3779b1u, i, n;
+	for (n = 0; n < (1u << SEEN_BITS) / 2; n++) {
+		i = ((h >> (32 - SEEN_BITS)) + n) & ((1u << SEEN_BITS) - 1);
+		if (seen_gen[i] != gen) {
+			if (!add)
+				return 0;
+			seen_gen[i] = gen;
+			seen_ptr[i] = p;
+			return &seen_ptr[i];
+		}
+		if (seen_ptr[i] == p)
+			return &seen_ptr[i];
+	}
+	return 0;
+}
+
+void xray_spill(void) {
+	u8 *b, *pc;
+	s32 full = 0;
+	if (!enabled()) {
+		insertspillcode();
+		return;
+	}
+	gen++;
+	for (b = pcbasicblocks; b; b = *(u8 **)b)
+		for (pc = *(u8 **)(b + 0x14); pc; pc = *(u8 **)pc)
+			if (!seen_slot((u32)pc, 1))
+				full = 1;
+	insertspillcode();
+	if (full) {
+		puts_("W overflow\n");
+		return;
+	}
+	for (b = pcbasicblocks; b; b = *(u8 **)b)
+		for (pc = *(u8 **)(b + 0x14); pc; pc = *(u8 **)pc)
+			if (!seen_slot((u32)pc, 0)) {
+				puts_("W ");
+				putx((u32)pc);
+				putc_(' ');
+				putd(*(s16 *)(pc + 0x28));
+				putc_('\n');
+			}
+}
+
 /* Called where the CodeGen pipeline would list FINAL CODE: the pcode in
  * final order, real registers, same pcode objects as at coloring. */
 void xray_final(void *proc) {
@@ -368,7 +431,6 @@ void xray_final(void *proc) {
  *   D coloring critical table    a block's DAG after computedeadlines
  *   G pcode lat rank earliest latest height preds cycles: succ/lat ...
  *   O pcode...                   the block's order after scheduling */
-typedef void (*void_t)(void);
 typedef s32 (*cycles_t)(u8 *);
 #define computedeadlines ((void_t)0x4ff530)
 #define scheduleblock ((build_t)0x4ff750)
