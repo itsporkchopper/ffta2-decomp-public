@@ -2896,3 +2896,20 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   it lifetimes off: declaration order can be fully inert in one variable-
   sharing state and decisive in another; re-test decl order after changing
   which locals are shared
+- Batch 947 (near, 5/15): func_0200f1ac is hand asm: 6-instruction leaf
+  wait loop holding the pool address in ip; every mwccarm version (1.2,
+  2.0 base..sp2p4, dsi) allocates r1 and nothing occupies r1-r3; SDK range
+  next to the RTC functions (batch 401 already flagged it as likely SDK
+  RTC code); consistent with a hand-written SDK wait routine, not verified
+  against SDK source. Stores misordered against an absolute-address access
+  (xray sched: the two are chained as possible aliases): reach the
+  absolute address through an abs symbol (extern P abs_027ffff0;
+  &abs_027ffff0) so mwcc sees distinct objects; matched func_02006834 and
+  func_02010c58 (there with a pointer local pf = &abs_04000300 to renumber
+  the address registers). A store that waits on a later table load (WAR
+  memory dep) moves up when the table is declared extern const
+  (func_020459b0). A spelling that fixes instruction order but scores far
+  worse can still match after search: func_02049300 went 19 -> 0 by decl
+  moves and dropping pragmas. func_02031c98 matched (sibling
+  func_02032bb8's z1 = 0 reassigned in the loop condition); remove it from
+  the guide's Still open list.

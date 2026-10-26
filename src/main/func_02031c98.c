@@ -32,7 +32,10 @@ body:
     }
     i++;
 cond:
-    if (i < 2) goto body;
+    if (i < 2) {
+        z1 = 0;
+        goto body;
+    }
     return 1;
 }
 #pragma opt_strength_reduction reset

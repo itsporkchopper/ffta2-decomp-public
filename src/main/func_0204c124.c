@@ -148,8 +148,8 @@ N *func_0204c124(A *a)
     n->f148_4 = a->b15c_1;
     n->f148_5 = a->b15c_2;
     n->f148_6 = a->b15c_4;
-    k = 0;
     if (n->f148_5 == 0) {
+        k = 0;
         len = func_0204ab30(a->fc);
         goto lc;
 lb:
@@ -251,6 +251,7 @@ lc:
         n->f11c = (u8 *)func_02086094(3, len2 + 1);
         n->f148_4 = 1;
         func_0204abc8(n->f11c, buf2);
+        k = 0;
         goto ld;
 le:
         n->e[k].flag = 1;

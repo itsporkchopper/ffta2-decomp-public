@@ -1,18 +1,15 @@
 #include "types.h"
-#pragma opt_lifetimes off
-#pragma opt_common_subs off
 typedef struct N { struct N *next; struct N *prev; u32 f8; u32 fc; u32 f10; u32 f14; } N;
 typedef struct { u32 start; u32 end; u32 f8; N *head; } S;
 extern N *func_0204926c(S *s);
 s32 func_02049300(S *s, u32 size)
 {
     N *n;
-    N *last;
     N *p;
-    u32 sz;
-    u32 gap;
     u32 nt;
+    u32 gap;
     u32 t;
+    N *last;
     n = func_0204926c(s);
     if (n == 0) return -1;
     last = s->head;
@@ -27,8 +24,7 @@ s32 func_02049300(S *s, u32 size)
     goto cond;
 body:
     {
-        if (p->prev == 0) { t = s->end; gap = t - (p->f10 + ((volatile N *)p)->f14); } else { t = p->prev->f10; gap = t - (p->f10 + ((volatile N *)p)->f14); }
-        nt = t - size;
+        if (p->prev == 0) { t = s->end; gap = t - (p->f10 + p->f14); nt = t - size; } else { t = p->prev->f10; gap = t - (p->f10 + p->f14); nt = t - size; }
         if ((s32)gap >= (s32)size) {
             n->f10 = nt;
             n->f14 = size;
