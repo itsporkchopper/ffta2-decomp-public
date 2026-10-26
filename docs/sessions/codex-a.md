@@ -18,7 +18,8 @@
 - One new match: `func_ov007_0213dca8`,152bytes, commit `83866c2`.
 - Checkpoint main `ccf7736` passed golden ROM SHA-1 and pushed.
 - Corrections eade9e3/cef5b9b/f862256 landed in main `bf879b6` with golden SHA-1.
-- Later drafts577cf86/0e81289 await a future gated landing; B is currently landing.
+- Landing agent/codex-a queued behind current lock, session47761.
+- It includes later drafts577cf86/0e81289 and905 records; root keeps working.
 - Fixed-mwcc machine behavior is the target; avoid portable-only guards.
 - Evidence: `build/reports/codex_a_900_914_work/`.
 - Manifest: `build/reports/codex_a_900_914_state.json`.
