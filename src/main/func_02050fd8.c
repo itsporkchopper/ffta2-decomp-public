@@ -154,8 +154,9 @@ s32 func_02050fd8(O *o)
             func_0204c8d8((u8 *)o + 0x274, o->b68c, four - 0x14, 0);
             func_0204c8d8((u8 *)o + 0x474, o->b68c, -16, 0);
             func_0204c918((u8 *)o + 0x674, 1, -16, 0);
-            if (o->x > -o->w14) break;
-            o->x = -o->w14;
+            a = o->w14;
+            if (o->x > -a) break;
+            o->x = -a;
             func_0204ea48(o, 0);
             func_0204ea60(o, 0);
             o->f1a4 = 5;

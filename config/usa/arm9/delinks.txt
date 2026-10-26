@@ -23663,3 +23663,27 @@ src/main/func_020e40bc.c:
 src/main/func_02055ab0.c:
     complete
     .text       start:0x02055ab0 end:0x02056640
+
+src/main/func_02050fd8.c:
+    complete
+    .text       start:0x02050fd8 end:0x02051614
+
+src/main/func_020af900.c:
+    complete
+    .text       start:0x020af900 end:0x020afa64
+
+src/main/func_020a67a4.c:
+    complete
+    .text       start:0x020a67a4 end:0x020a68ec
+
+src/main/func_020934d0.c:
+    complete
+    .text       start:0x020934d0 end:0x02093570
+
+src/main/func_020c9ae8.c:
+    complete
+    .text       start:0x020c9ae8 end:0x020c9d50
+
+src/main/func_020b6b4c.c:
+    complete
+    .text       start:0x020b6b4c end:0x020b6f4c
