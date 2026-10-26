@@ -1875,6 +1875,37 @@ class Search:
         return out
 
     @staticmethod
+    def _volatile_expr(e: str, lines: list[str], src) -> bool:
+        """True when `e` may touch volatile memory: a volatile type (through
+        typedefs and struct bodies) in a cast, in a macro it expands, or in
+        the declaration of a name it uses; a name with no declaration counts
+        as volatile."""
+        text = "\n".join(lines)
+        aliases = volatile_aliases(text)
+        macros = {}
+        for m in re.finditer(r"^\s*#\s*define\s+([A-Za-z_]\w*)(\([^)]*\))?\s*(.*)$",
+                             SHARED_TYPES + "\n" + re.sub(r"\\\n", " ", text), re.M):
+            macros[m.group(1)] = (m.group(2) or "") + " " + m.group(3)
+        words, todo = set(), re.findall(r"[A-Za-z_]\w*", e)
+        while todo:
+            w = todo.pop()
+            if w in words:
+                continue
+            words.add(w)
+            if w in macros:
+                todo += re.findall(r"[A-Za-z_]\w*", macros[w])
+        if words & aliases:
+            return True
+        decls = CTypes(lines, src).decls
+        skip = typedef_names(SHARED_TYPES + "\n" + text) | C_WORDS | set(macros)
+        for w in re.findall(r"[A-Za-z_]\w*", re.sub(r"(?:\.|->)\s*\w+", "", e)):
+            if w in skip:
+                continue
+            if w not in decls or any(aliases & set(re.findall(r"\b\w+\b", d)) for d in decls[w]):
+                return True
+        return False
+
+    @staticmethod
     def _value_kept(lhs: str, rhs: str, lines: list[str], src) -> bool:
         """True when `(lhs = rhs)` has the value rhs had: rhs is 0, or a
         constant within lhs's type, or of a type whose range lhs's type
@@ -1987,6 +2018,8 @@ class Search:
             calls = [c.end() - 1 for c in re.finditer(r"\b(?!(?:if|switch|return|sizeof)\b)[A-Za-z_]\w*\s*\(", nxt[:end])]
             if any(c not in enclosing for c in calls) or "(*" in nxt[:end]:
                 continue  # another call could see A before or after the store
+            if self._volatile_expr(lhs, lines, src) or self._volatile_expr(rhs, lines, src):
+                continue  # mwccarm reads a volatile A back for (A = E); a volatile E is read once, not twice
             if not self._value_kept(lhs, rhs, lines, src):
                 continue  # (A = E) has A's type: it must hold every value of E
             l2 = lines[:]
