@@ -2324,6 +2324,10 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   required-budget safe searches and source-bound parent checks.
   Interrupted d528 run was preserved and completed with a remaining-budget
   cache-backed continuation; no duplicate full-run credit. No new matches.
+  For020fe260, completed600-second/2396-variant sweep is bound to
+  unchanged source by checkpoint, shared run history and coverage audit.
+  Original launch command/PID/start/end telemetry was not persisted; this
+  is a metadata limitation, not missing search coverage.
 - Batch 914 (far, 0/1): Ghidra signatures and hidden-register warnings
   require actual reaching-definition checks. Preserve native signed-
   halfword state/timer semantics and earlier verified semantic repairs; do
@@ -2513,6 +2517,45 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   improvements:4e4ac44to36/-8,5691c70to36/-4. Current-scorer baseline
   total836 to selected794; frozen835 difference is separately recorded,
   not source gain. All12 parent checks source-bound; no new matches.
+- Batch 911 (far, 0/12): All12 audited seeds completed required600-second-
+  budget serial safe searches; natural exhaustion recorded. Seven source
+  improvements reduce current-scorer seed total831 to793; historical
+  scorer changes receive no source-gain credit. Private fullsigned32
+  enum/long spellings change allocation without narrowing. The matrix
+  duplicate source assignment is compiler-eliminated: exactly one original
+  output store remains; full input snapshots precede outputs even with
+  overlap. Macro-body free-address names cr/cg/cb were explicitly frozen
+  for866b4 before the escape fix landed. Tool/runtime epochs and wrapper
+  cutover are recorded; no duplicate search credit for metadata-only
+  updates.
+- Batch 912 (far, 0/12): All twelve chosen valid seeds received a serial
+  600-second-budget safe -j2 sweep; natural exhaustion is completion even
+  when runtime is shorter. Whole weighted/raw bests were read, lowest
+  VALID aligned score chosen, baseline wins valid aligned ties. Original
+  domains, aliases, call/MMIO order and inherited conditional-
+  initialization limitations are preserved. Historical and current tool-
+  epoch scores are source-hash-bound and reported separately; no repeated
+  sweep solely for diagnostics or scorer updates. Six selected draft
+  changes reduce current-scorer total534 to489; frozen542 differs by a
+  separately bound tool-epoch shift8. No new matches. Reject aad0
+  raw22/-28: compiled output omits four original global-pointer reloads
+  across byte/global writes; without a disjointness proof retain
+  baseline29/exact. Case10 bf1c captures the original once-loaded amount
+  before global stores instead of reloading afterward.
+- Batch 913 (far, 0/12): All12 functions received required600-second-
+  budget safe searches; three serial lanes after explicit hash-bound
+  handoffs, no overlapping function ownership or duplicate time/variant
+  credit.126576 new variants; sum of per-run elapsed times5438.302479s.
+  Six selected source changes reduce current-scorer total546 to472.
+  Historic tool shifts are recorded separately; no new matches. Lowest
+  valid aligned score chosen and baseline wins valid ties. For33234,
+  tableb04 minus two u16 entries resolves to original b00 image address,
+  restoring exact6/6 literal pool; bounded unescaped cn2 range0..120
+  permits u32. No portable object-bounds assertion. For e440,
+  clear/ID/bytes/payload store order is unchanged; increment hoist leaves
+  score2/exact. Restoring increment after copy alone regresses11/+4, so
+  retain automatic2. Preserve original saved global pointer across
+  callbacks in456c and fullword addressed output objects.
 - Batch 938 (far-big, 1/1): func_020d3f10: under lifetimes off, a loop
   index sitting one register too low across many switch cases came from
   the loop cursor being a fresh block-local; reusing the function-level Ec
@@ -2554,6 +2597,27 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   loop test `if ((u32)((r4 + 1) * r11) <= *(u32 *)(f() + 0x25dc))` was
   fixed by loading the limit into its own local first (`lim = ...; if (...
   <= lim)`).
+- Batch 944 (far-big, 0/1): Original whole ASM overrides Ghidra guard
+  placement: ID8001 flagbyte load occurs before global==1 branch and must
+  be preserved. 02009650 R3 is assigned internally before every reachable
+  read; do not add fake fourthargument. 020ca7b4 really consumes
+  incomingR3 mask despite heuristic omission. A nested scalar switch can
+  preserve dispatch-before-bodies compare/BEQ layout; two onebyte output
+  declarations determine separate stackslots without changing actual
+  helper contracts. Parent read entire chosen source/diff and
+  independently verified source hash, score and check before copying.
+  Draft remains unregistered.
+- Batch 945 (far-big, 0/1): For this ROM, explicit goto-form polling and
+  final fill/sort/depth loops plus9/a/b physical block order restore exact
+  size and45directcall order before register search. Preserve dynamic
+  callbacks and fresh callback-slot reads. Keeping the pure
+  pixels=img+0x10 pointer matches ROM lifetime; img+8 offset still loads
+  before a4120 and signedhalf count after it. Preserve every global E-base
+  reload and depthtable load/store order. The original baseline already
+  emits the ROM two-load/first-store/third-load sequence, so no baseline
+  alias bug is claimed. Parent read entire chosen source/diff and
+  independently verified source hash, score and check before copying.
+  Draft remains unregistered.
 - Batch 942 (far-big, 0/1): Unfolded a+(i+-k)*2 array indexing inside a
   loop needs both opt_strength_reduction and opt_loop_invariants off;
   either alone folds the constant into the load offset. A dead word store
@@ -2593,3 +2657,41 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   including 256 acting as zero, and do not claim portable C behavior for
   oversized shifts. P3 z words and descriptor padding stay intentionally
   uninitialized because actual consumers do not read them.
+- Batch 967 (far-big, 1/1): fdlibm pow (func_0201524c): the outer double s
+  reused as the log-branch ss = u*v (no block-local ss, as in netlib
+  fdlibm 5.2) fixed a 24-instruction r4/r5/r6 rotation of s, n and t2 at
+  exact size; the args flags on func_020183d8/func_02017ad8 are double-
+  in-r0:r1 false positives.
+- Batch 969 (far-big, 1/1): func_0202dd74 (lifetimes off, 182 -> 0):
+  replaced the zp/zn/kd locals with literal 0/0/K stores; mwcc hoists
+  those as loop-invariant constant copies, which is why their registers
+  changed from case to case in the ROM. Declaring s32 off in a block
+  inside the loop body moved it from r2 to lr; declaring u8 *base inside
+  each case block (only i at function level) fixed the o/base r4-r5 swap.
+  Declaration order of function-level locals had no effect; scope did. A
+  scratch register that differs between otherwise identical switch cases
+  points to a hoisted constant, not a source local.
+- Batch 966 (far-big, 1/1): func_0201149c is NitroSDK STD_TVSNPrintf
+  (OS_VSNPrintf func_02006c28 tail-calls it). The SDK-shaped source
+  (string_put_char/fill_char/put_string = func_020113c0/020113f0/02011444,
+  u64 val, (val >> 32) & 0x80000000 sign test, while (val != 0) digit
+  loops, n_pad local, *(str.start + len - 1) terminator) is byte-identical
+  under MWCC=2.0/sp1p2, 2.0/sp1 and 2.0/base; it scores 183 under the
+  default 2.0/sp1p5. NOT registered: the integrator must add
+  `func_0201149c 2.0/sp1p2` to tools/compiler_overrides.txt, then run
+  python3 tools/match.py add func_0201149c (check under the default
+  compiler does not print MATCH until then). SDK library code can be built
+  with an older mwcc than the game: when a NitroSDK/MSL function's diff is
+  allocation-wide (spills, colouring rotated everywhere) under sp1p5,
+  score the plain SDK-shaped source under MWCC=2.0/sp1p2 (and 2.0/base,
+  2.0/sp1) before hand-tuning pragmas. Here 186 -> 3 at once; the earlier
+  lifetimes-off/common_subs-off draft (27) was tuning sp1p5 toward the
+  wrong compiler. A read-only probe of the other 15 drafted SDK-range
+  (0x0200-0x0211) functions found no other that changes under sp1p2. The
+  ROM-only 'hex zero' mov was not optimized away: mov ip,#0 at 0x568 is
+  the high word of (val >> 32) in the sign test `(val >> 32) & 0x80000000`
+  (ROM `and r2, ip, #0; and r8, r1, #0x80000000`), and the hex loop's in-
+  loop `mov r0,#0` is the rematerialized 64-bit zero for `while (val !=
+  0)` when no register is free. `str.base[len - 1]` with u32 or s32 len
+  gives sub+strb [r1,r0]; the ROM's add+strb [r0,#-1] needs `*(base + len
+  - 1)` or `(base + len)[-1]`.

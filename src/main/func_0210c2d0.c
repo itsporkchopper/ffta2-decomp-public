@@ -219,7 +219,7 @@ u32 func_0210c2d0(O *o, Msg *m)
         break;
     case 12: {
         s32 a, b, c, ch;
-        u8 x0, x1;
+        u8 x1, x0;
         a = func_0201ead8();
         b = func_0201eae8();
         c = func_020ca450();
@@ -280,14 +280,17 @@ u32 func_0210c2d0(O *o, Msg *m)
     }
     case 13: {
         u32 id = m->f4;
-        if (id == 0x8000) {
+        switch (id) {
+        case 0x8000: {
             Row *r = &o->rows[o->h376];
             func_0210c2a0(o);
             r->h6 = m->f8;
             r->h4 = func_0210bd5c(F(o, 0x3fc, void *));
             r->b1 = r->h6 - r->h4;
             F(o, 0x85, u8) = 4;
-        } else if (id == 0x8001) {
+            break;
+        }
+        case 0x8001: {
             u8 *row = (u8 *)o + o->h376 * 0x10;
             u8 v = F(row, 0x384, u8 *)[m->f8];
             if (data_021325dc == 1) break;
@@ -297,8 +300,11 @@ u32 func_0210c2d0(O *o, Msg *m)
                 break;
             }
             return 1;
-        } else if (id == 0x8002) {
+            break;
+        }
+        case 0x8002: {
             F(o, 0x85, u8) = 2;
+        }
         }
         break;
     }

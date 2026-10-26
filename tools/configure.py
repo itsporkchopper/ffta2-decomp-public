@@ -188,12 +188,15 @@ def main() -> int:
     n.rule("configure", f"{PYTHON} tools/configure.py", generator="1", description="configure")
 
     n.build(["build.ninja"], "configure", implicit=["tools/configure.py", OVERRIDES, *cfgs, *map(str, sources())])
-    n.build(delink_objs, "delink", inputs=cfgs, implicit=[f"{EXTRACT}/config.yaml"])
+    n.build(delink_objs, "delink", inputs=cfgs, implicit=[f"{EXTRACT}/config.yaml", DSD])
     n.build([delinks["arm9_lcf_file"], delinks["arm9_objects_file"]], "lcf",
             inputs=config_files("delinks.txt"), implicit=[ABS_SYMS, "tools/lcf_abs.py"])
 
     # Only registered (complete) files are built; unmatched drafts may sit in src/.
     wanted = set(link_objs)
+    # Headers and the emulator/compiler binaries are inputs too, so an
+    # incremental build (land.sh reuses one tree) recompiles when they change.
+    headers = [str(h) for d in include_dirs() for h in sorted(Path(d).rglob("*.h"))]
     write_abs_syms([src for src in sources() if f"{BUILD}/{src.with_suffix('.o')}" in wanted])
     overrides = compiler_overrides()
     for src in sources():
@@ -204,17 +207,29 @@ def main() -> int:
         if src.name.endswith(".thumb.c"):
             variables["extra_flags"] = "-thumb"
         version = overrides.get(src.name.split(".")[0])
+        cc = CC
         if version:
-            variables["cc"] = f"{TOOLS}/mwccarm/{version}/mwccarm.exe"
-        n.build([obj], "mwasm" if src.suffix == ".s" else "mwcc", inputs=[str(src)],
-                variables=variables or None)
+            cc = variables["cc"] = f"{TOOLS}/mwccarm/{version}/mwccarm.exe"
+        if src.suffix == ".s":
+            n.build([obj], "mwasm", inputs=[str(src)], implicit=[WIBO, f"{MWCC_DIR}/mwasmarm.exe"])
+        else:
+            n.build([obj], "mwcc", inputs=[str(src)], implicit=[WIBO, cc, *headers],
+                    variables=variables or None)
+
+    # A registered object whose source is gone has no rule. A fresh tree then
+    # fails at link; a reused one would link the old object, so stop here.
+    built = {f"{BUILD}/{src.with_suffix('.o')}" for src in sources()} | set(delink_objs)
+    missing = [o for o in link_objs if o not in built]
+    if missing:
+        print(f"no source for {len(missing)} registered object(s): " + " ".join(missing[:5]), file=sys.stderr)
+        return 1
 
     elf = f"{BUILD}/arm9.o"
     n.build([elf], "mwld", inputs=link_objs,
-            implicit=[delinks["arm9_lcf_file"], delinks["arm9_objects_file"]])
+            implicit=[delinks["arm9_lcf_file"], delinks["arm9_objects_file"], WIBO, LD])
     rom_cfg = f"{BUILD}/build/rom_config.yaml"
     n.build([rom_cfg], "rom_config", inputs=[elf])
-    n.build([ROM_OUT], "rom_build", inputs=[rom_cfg])
+    n.build([ROM_OUT], "rom_build", inputs=[rom_cfg], implicit=[DSD, "tools/fix_header.py"])
     n.build(["check"], "check", inputs=[ROM_OUT])
     n.lines.append("default check")
     Path("build.ninja").write_text(n.text())

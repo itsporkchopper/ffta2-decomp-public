@@ -43,14 +43,14 @@ s32 func_ov011_021376b0(Self *self) {
     u8 buf[100];
     u8 *o = func_ov011_021345dc(self);
     Tab *tab = self->tab;
-    u32 a5;
+    Ent *p;
     u32 a10;
     u32 x;
     s32 k;
     s32 i;
     u32 sel;
-    Ent *p;
     s32 r;
+    u32 a5;
     tab->h0 = 0;
     switch (self->w208) {
     case 0x63:
