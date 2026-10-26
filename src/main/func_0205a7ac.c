@@ -59,7 +59,6 @@ void func_0205a7ac(Ctx *c)
     s->obj->ff4 |= 0x80;
     t = func_020b5424(func_0205d820(s->obj), 0x45);
     func_0205d9f8(s->obj, &b11, &b10);
-    dst.y = 0;
     r4 = func_020475bc((s8)(s->x - b11), (s8)(s->y - b10));
     r7 = func_02064510(r4, func_02064d9c(s->obj));
     r4 = func_02062464(func_0205d820(s->obj));
@@ -73,7 +72,8 @@ void func_0205a7ac(Ctx *c)
     cur.x = bx << 12;
     cur.z = r8 << 12;
     dst.x = r9 << 12;
-    cur.y = 0;
+    ((volatile V *)&cur)->y = 0;
+    ((volatile V *)&dst)->y = 0;
     func_02002d30(&dst, &cur, &dir);
     r8 = 0;
     goto lc;

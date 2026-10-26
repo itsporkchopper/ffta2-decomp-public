@@ -30,7 +30,7 @@ u32 func_0207413c(O *out, u8 *b, u32 c, P *d, u32 *e, S *src, u8 f, u8 g, u32 h)
 
     tk = func_020a0788();
     func_020cb068((u16)*e);
-    ((W *)(b + 0xc000))->f930 &= ~1;
+    *(u32 *)(b + 0xc930) &= ~1;
     flag = ((W *)(b + 0xc000))->f930 != 0;
     gg = (s8)g;
     ff = (s8)f;
@@ -48,7 +48,7 @@ u32 func_0207413c(O *out, u8 *b, u32 c, P *d, u32 *e, S *src, u8 f, u8 g, u32 h)
         s = *src;
         s.lo = 0xb;
         s.m = f;
-        s.hi = g & 15;
+        s.hi = g;
         func_0206fd30(&s, buf, *(u32 *)(b + 0xc000 + 0x90c));
         func_0206d8f4(flag);
         out->c = buf[3];
