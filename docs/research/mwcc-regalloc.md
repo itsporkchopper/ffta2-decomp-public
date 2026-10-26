@@ -117,6 +117,17 @@ through xray (`build/research/sameshape_xray.tsv`):
   order, after checking the merges on xray's graph; xray now has a merge
   what-if. tooie's func_020f0518 led to the web rule above.
 
+## search.py xray mode
+
+`search.py --modes ...,xray,...` (default on) runs `xray.analyse` on the
+current best and tries the declaration move (declare A before B) and the
+order moves of the lines that make either value. On func_ov003_02137538's
+pre-fix draft it found the match alone (13 -> 0, 16 variants). On the 10
+other drafts with a single-renumbering fix (300 s each) it improved none:
+their fixes are "compute A's value after B's" inside expressions, which a
+line move does not express, or need a local to become block-local. Those
+stay agent work, with xray's hint.
+
 ## Parameter widths (negative result)
 
 Narrow register params (u8/s8/u16/s16) are 447 of ~6600 scalar register
