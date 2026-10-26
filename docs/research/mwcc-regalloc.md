@@ -169,6 +169,15 @@ const, size, fold, inline and commute are in search.py's mutate mode; all
 are in trial.py (`trial.py --list`), with swap (adjacent independent
 statements, trial-only: rndskill2's baseline, 2 of 222 drafts better).
 
+A mutation must keep the program's meaning: a score only checks bytes
+once the whole function matches, and a better-scoring draft can be
+wrong. codex-b found two fold bugs: `if (A = E != 0)` (precedence) and
+`(A = E)` taking A's narrower type. The inline mutation had the same type
+issue, and could also cross a loop back-edge. All three now check C
+types from the draft's declarations (search.py `CTypes`): the assignment
+or inlined expression must keep E's value, and the use must run
+unconditionally in the same pass.
+
 The symbol gap is not an object size: labels after a table can be
 aliases inside it (func_02031dbc: gap 4096 bytes, the code reaches 8192
 s16), and a size that scored better can still be wrong (func_020aa33c
