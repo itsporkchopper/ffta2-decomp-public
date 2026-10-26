@@ -11,8 +11,7 @@ Claude Code session doing tool and skill R&D in `../ffta2-decomp-rnd`
   search.py xray mode, param narrowing, mutations (const, size, fold,
   inline, commute); `tools/trial.py`; ingest.py merging; worktree.sh
   under `../ffta2-decomp-worktrees.noindex/`.
-- Matches: func_ov003_02137538, func_ov000_01ffd46c, func_ov008_02137bdc;
-  others via xray in batches 947, 975, 986. Notes in `docs/research/`.
+- Matches: func_ov003_02137538, func_ov000_01ffd46c, func_ov008_02137bdc.
 
 ## Evidence
 
