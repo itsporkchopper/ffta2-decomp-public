@@ -268,19 +268,22 @@ def prototypes() -> dict[str, dict[int, int]]:
     global _PROTO_CACHE
     if _PROTO_CACHE is not None:
         return _PROTO_CACHE
+    import filecache
     out: dict[str, dict[int, int]] = {}
     decl = re.compile(r"^\s*(?:extern\s+|static\s+)?[A-Za-z_][\w\s\*]*?\b(func_\w+|_\w+)\s*\(([^;{]*)\)\s*[;{]?\s*$",
                       re.M)
-    for f in (ROOT / "src").rglob("*.c"):
+
+    def one(f: Path) -> set:
         seen = set()
         for m in decl.finditer(f.read_text(errors="replace")):
             name, body = m.group(1), m.group(2)
             if re.search(r"[=+\-]|\breturn\b", body) or not body.strip():
                 continue  # a call, or an unprototyped `f()` declaration
-            n = _top_level_args(body)
-            if (name, n) in seen:
-                continue
-            seen.add((name, n))
+            seen.add((name, _top_level_args(body)))
+        return seen
+
+    for seen in filecache.per_file("prototypes", (ROOT / "src").rglob("*.c"), one).values():
+        for name, n in seen:
             out.setdefault(name, {}).setdefault(n, 0)
             out[name][n] += 1
     _PROTO_CACHE = out

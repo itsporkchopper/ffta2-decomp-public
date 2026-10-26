@@ -230,8 +230,36 @@ def compile_many(srcs: list[Path], outdir: Path, mwcc: str, thumb: bool) -> dict
     return out
 
 
+_CHECK_CACHE: dict = {}  # (func, path, source hash, mwcc, quiet) -> (result, printed text); last few only
+
+
 def check(func: str, src: Path | None, mwcc: str, quiet: bool = False, obj: Path | None = None) -> bool:
-    """Compile src (or use the already compiled obj) and compare with the ROM."""
+    """Compile src (or use the already compiled obj) and compare with the ROM.
+    Repeated calls on an unchanged source in one process reuse the result."""
+    import contextlib
+    import hashlib
+    import io
+    key = None
+    if obj is None:
+        path = src or (source_path(load_symbols()[func]) if func in load_symbols() else None)
+        if path is not None and Path(path).exists():
+            key = (func, str(path), hashlib.sha1(Path(path).read_bytes()).hexdigest(), mwcc, quiet)
+            if key in _CHECK_CACHE:
+                res, text = _CHECK_CACHE[key]
+                sys.stdout.write(text)
+                return res
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        res = _check(func, src, mwcc, quiet, obj)
+    sys.stdout.write(buf.getvalue())
+    if key is not None:
+        if len(_CHECK_CACHE) >= 8:
+            _CHECK_CACHE.pop(next(iter(_CHECK_CACHE)))
+        _CHECK_CACHE[key] = (res, buf.getvalue())
+    return res
+
+
+def _check(func: str, src: Path | None, mwcc: str, quiet: bool = False, obj: Path | None = None) -> bool:
     syms = load_symbols()
     if func not in syms:
         sys.exit(f"unknown symbol {func}")

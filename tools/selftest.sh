@@ -66,6 +66,7 @@ for py in $pys; do
   run 0 "$py" -B tools/status.py
   run 0 "$py" -B tools/search.py $F --modes pragma --time 60 -j 2 --no-history --out build/selftest/search
   run 0 "$py" -B tools/search.py $F --history
+  run 0 "$py" -B tools/searchhist.py yield
   run 0 "$py" -B tools/records.py open
   run 0 "$py" -B tools/board.py all
   run 2 "$py" -B tools/ingest.py

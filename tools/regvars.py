@@ -4,9 +4,11 @@ Compiles the draft with -g (code unchanged; adds DWARF) and reads each
 local's and parameter's location: the register (or stack offset) mwccarm
 gave it. Then, over the differing instructions that differ only in
 registers, counts which ROM register appears where ours has each register.
-Prints every variable whose register the ROM uses differently, e.g.
-`p (line 12) ours r5, ROM r4 at 6 instructions`, plus unattributed
-register swaps (temporaries the compiler made). Use it with the guide's
+A swap is charged to a variable only when the variable lives in that
+register and its name appears on the source line of the instruction
+(DWARF has no live ranges here). Prints e.g. `p (line 12) ours r5, ROM r4
+at 6 instructions`, plus swaps on lines that name no variable in that
+register (compiler temporaries). Use it with the guide's
 register-swap recipes: declaration order, splitting or merging locals,
 narrower live ranges.
 
@@ -81,53 +83,62 @@ def variables(func: str, src: Path, mwcc: str, thumb: bool) -> list[dict]:
             for v in vars_ if v.get("in_func", True)]
 
 
-def swaps(func: str, src: Path | None, mwcc: str) -> Counter:
-    """(our register, ROM register) -> count over register-only differing instructions."""
+def swaps(func: str, src: Path | None, mwcc: str) -> list[tuple[int, str, str]]:
+    """(our offset, our register, ROM register) for every register that differs
+    in an instruction that differs from the ROM's only in registers."""
     ok, diffs, _ = srclines.differing(func, src, mwcc)
-    c = Counter()
-    for _, o, r in diffs:
+    out = []
+    for off, o, r in diffs:
         a, b = _norm_insn(o), _norm_insn(r)
         if a == b or REG_RE.sub("R", a) != REG_RE.sub("R", b):
             continue
         for x, y in zip(REG_RE.findall(a), REG_RE.findall(b)):
             if x != y:
-                c[(x, y)] += 1
-    return c
+                out.append((off, x, y))
+    return out
 
 
-def report(func: str, src: Path | None, mwcc: str) -> int:
+def attribute(func: str, src: Path | None, mwcc: str):
+    """([(variable, ours, rom, count)], [((ours, rom), count)] unattributed, variables).
+    A swap at an instruction is charged to a variable only when the variable
+    lives in that register and its name appears on the instruction's source
+    line (DWARF gives one register per variable and no live ranges)."""
     sym = load_symbols()[func]
     path = src or source_path(sym)
     sw = swaps(func, src, mwcc)
     if not sw:
+        return [], [], []
+    vs = variables(func, path, mwcc, sym.mode == "thumb")
+    rows, _ = srclines.compile_g(func, path, mwcc, sym.mode == "thumb")
+    text = path.read_text().splitlines()
+    hit, miss = Counter(), Counter()
+    for off, x, y in sw:
+        ln = srclines.line_at(rows, off)
+        line = text[ln - 1] if ln and 0 < ln <= len(text) else ""
+        owners = [v for v in vs if v["loc"] == x and re.search(rf"\b{re.escape(v['name'])}\b", line)]
+        for v in owners:
+            hit[(v["name"], v["kind"], v["line"], x, y)] += 1
+        if not owners:
+            miss[(x, y)] += 1
+    return ([(n, k, l, x, y, c) for (n, k, l, x, y), c in hit.most_common()], miss.most_common(), vs)
+
+
+def report(func: str, src: Path | None, mwcc: str) -> int:
+    found, rest, vs = attribute(func, src, mwcc)
+    if not found and not rest:
         print(f"{func}: no register-only differences")
         return 0
-    vs = variables(func, path, mwcc, sym.mode == "thumb")
-    by_reg = defaultdict(list)
-    for v in vs:
-        by_reg[v["loc"]].append(v)
-    used = set()
-    print(f"{func}: variables whose register the ROM uses differently (from -g DWARF)")
-    for (ours, rom), n in sw.most_common():
-        for v in by_reg.get(ours, []):
-            print(f"  {v['kind']:<5} {v['name']:<16} line {v['line']:<4} ours {ours:<3} ROM {rom:<3} at {n} instruction(s)")
-            used.add((ours, rom))
-    rest = [(k, n) for k, n in sw.most_common() if k not in used]
+    print(f"{func}: variables in a different register than the ROM uses at the differing instructions")
+    for name, kind, line, x, y, c in found:
+        print(f"  {kind:<5} {name:<16} line {line:<4} ours {x:<3} ROM {y:<3} at {c} instruction(s)")
     if rest:
-        print("  swaps of registers no variable lives in (compiler temporaries): "
-              + ", ".join(f"{o}->{r} x{n}" for (o, r), n in rest))
-    print(f"  all variables: " + ", ".join(f"{v['name']}={v['loc']}" for v in vs))
+        print("  swaps on lines naming no variable in that register (temporaries): "
+              + ", ".join(f"{x}->{y} x{c}" for (x, y), c in rest))
+    print("  all variables: " + ", ".join(f"{v['name']}={v['loc']}" for v in vs))
     return 1
 
 
 def summary(func: str, mwcc: str) -> str:
-    """One line for brief: `name ours->ROM` per variable in a swapped register."""
-    sym = load_symbols()[func]
-    sw = swaps(func, None, mwcc)
-    if not sw:
-        return ""
-    vs = variables(func, source_path(sym), mwcc, sym.mode == "thumb")
-    parts = []
-    for (ours, rom), n in sw.most_common():
-        parts += [f"{v['name']} {ours}->{rom}" for v in vs if v["loc"] == ours]
-    return ", ".join(dict.fromkeys(parts))
+    """One line for brief: `name ours->ROM` per attributed variable."""
+    found, _, _ = attribute(func, None, mwcc)
+    return ", ".join(dict.fromkeys(f"{n} {x}->{y}" for n, _, _, x, y, _ in found))
