@@ -774,6 +774,9 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Addressing mode and load operand order
 
+- In func_020c4364, rewriting `p[i * 2 + 1]` as `(p + i * 2)[1]`
+  removed seven extra LSLs. Splitting the grid-base constant and searching
+  declarations reached49/exact from114/+32 (batch959), with the same byte lvalues.
 - Group integer offsets before adding the pointer: `p + ((x << 5) +
   (y << 2))`, rather than two pointer additions, restored the swizzle LSL
   in func_0205691c (36/-4 to34/exact, batch958).

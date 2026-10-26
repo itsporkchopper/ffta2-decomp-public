@@ -3151,3 +3151,17 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   clean tool-merge boundary; old106 coverage is auxiliary. Weighted106/-8
   was read but rejected in favor of valid raw105. All12 final
   hashes/scores/checks are parent-verified; no new matches.
+- Batch 959 (far, 0/12): func_020c4364 improved effective114/+32
+  to49/exact: equivalent byte-pair and grid-address grouping removes extra
+  shifts, then automatic declaration order fixes more registers. All27
+  calls,20-byte escaped buffer, full-word inputs and alias-visible
+  operations retained; upstream claimed119 to114 declaration import is
+  separate. RND/Claude reassoc lead lowers func_020a88d8 from180/+4
+  to173/exact with one signed16 table-address spelling. The new173 seed
+  received its own complete600s-budget search; old180 sweep remains
+  auxiliary. Table loads/stores,25 calls and callback/free ownership
+  preserved. All12 selected hashes/scores/checks are freshly parent-
+  verified, with separate delegated A42D0/c84f4 results and exact per-
+  owner serial coverage. No new matches; raw-score baselines beat higher
+  weighted alternatives. New reassoc tool adopted at a verified compiler-
+  free boundary, without repeating completed same-seed coverage.
