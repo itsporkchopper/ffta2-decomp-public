@@ -8,6 +8,26 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import callargs
 
 
+class BlockTransferTests(unittest.TestCase):
+    def test_block_transfer_modes_are_not_conditions(self):
+        self.assertEqual(callargs._split_cond("ldmib"), ("ldmib", False))
+        self.assertEqual(callargs._split_cond("stmib"), ("stmib", False))
+        self.assertEqual(callargs._split_cond("ldmibeq"), ("ldmib", True))
+        self.assertEqual(callargs._split_cond("ldmeqib"), ("ldmib", True))
+        self.assertEqual(callargs._split_cond("ldmia"), ("ldmia", False))
+        self.assertEqual(callargs._split_cond("ldrb"), ("ldrb", False))
+        self.assertEqual(callargs._split_cond("ldrbmi"), ("ldrb", True))
+
+    def test_ldmib_defines_its_registers(self):
+        asm = {"rng": ["rng:", "ldmib r1, {r0, r3}", "add r0, r0, r3", "bx lr"]}
+        syms = {"rng": SimpleNamespace(kind="function")}
+        callargs._READS_CACHE.clear()
+        with patch.object(callargs, "asm_lines", side_effect=lambda n: asm.get(n)), \
+                patch.object(callargs, "load_symbols", return_value=syms):
+            self.assertEqual(callargs.callee_reads("rng"), (["r1"], []))
+        callargs._READS_CACHE.clear()
+
+
 class TailArgumentTests(unittest.TestCase):
     def setUp(self):
         callargs._READS_CACHE.clear()

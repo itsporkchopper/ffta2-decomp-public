@@ -72,8 +72,9 @@ batch queue, running processes with elapsed time); rerun it to answer
 |---|---|
 | Changing `tools/` or the guide | `sh tools/selftest.sh` (Python 3.9 and default, doc size budgets) before committing |
 | "What's the state?" | `python3 tools/status.py` |
+| A far-big draft with a size gap in several places | Far-big team: `regions.py split FUNC 3`, one Opus agent per region (prompt in `docs/agent-prompt.md`), `regions.py splice`, then one whole-function agent |
 | Talking to Codex sessions | `python3 tools/msg.py send codex-a "..." --as claude`; keep `msg.py wait --as claude` running in the background (Bash `run_in_background`) so a reply wakes you, and restart it after each one |
-| A session sits idle | `python3 tools/claim.py list`: give it the next open batch or regenerate |
+| A session sits idle, or messages "NAME has no work" (claim.py sends it automatically) | `python3 tools/claim.py list`; `claim.py set NNN NAME` for open work, or regenerate with `batches_by_score.py` above the highest batch; reply over msg.py |
 | `Undefined : "_fxxx"` at link | `python3 tools/fix_undefined.py` |
 | Agent says a helper needs a name | Confirm the ROM `bl` target in `match.py asm`, then add to `tools/renames.txt` |
 | land.sh build fails | Read `../ffta2-decomp-land-*.log`; `match.py remove FUNC` on that branch's new entries, land again |

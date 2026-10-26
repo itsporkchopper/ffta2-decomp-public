@@ -18713,6 +18713,9 @@ from:0x020a7f7c kind:load to:0x02130bbc module:main
 from:0x020a7f80 kind:load to:0x02130ef4 module:main
 from:0x020a7f84 kind:load to:0x021306d0 module:main
 from:0x020a7f88 kind:load to:0x02130be7 module:main
+from:0x020a8000 kind:arm_call to:0x020a652c module:main
+from:0x020a8030 kind:arm_call to:0x020a652c module:main
+from:0x020a8060 kind:arm_call to:0x020a652c module:main
 from:0x020a80e4 kind:arm_call to:0x020a652c module:main
 from:0x020a8114 kind:arm_call to:0x020a652c module:main
 from:0x020a8154 kind:arm_call to:0x020a652c module:main

@@ -2,7 +2,8 @@
 """Batch queue for the current round: who works which batch.
 
     claim.py next --as NAME [--group G]
-                         claim the first open batch in queue order and print it
+                         claim the first open batch in queue order and print it;
+                         when none is open, message the coordinator (claude)
     claim.py done NNN --as NAME
                          mark your batch finished (after writing its report)
     claim.py release NNN --as NAME
@@ -23,6 +24,7 @@ whose functions are all matched counts as done.
 from __future__ import annotations
 import contextlib
 import fcntl
+import io
 import re
 import subprocess
 import sys
@@ -129,7 +131,11 @@ def claim_next(name: str, group: str | None) -> int:
             print(f"batch file: {BATCHES / (b + '.txt')}")
             print(f"prompt: docs/agent-prompt.md, common header + \"{PROMPTS.get(grp, '?')}\" + reply format")
             return 0
-    print("no open batch" + (f" in group {group}" if group else "") + "; ask the integrator for more")
+    import msg
+    what = f" in group {group}" if group else ""
+    with contextlib.redirect_stdout(io.StringIO()):
+        msg.send("claude", f"{name} has no work: claim.py next found no open batch{what}. Please assign more.", name)
+    print(f"no open batch{what}; messaged the coordinator (claude) for more work. Check msg.py read --as {name}.")
     return 1
 
 

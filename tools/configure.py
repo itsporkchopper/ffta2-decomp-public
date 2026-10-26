@@ -67,8 +67,10 @@ CC_FLAGS = [
     "-lang=c",
 ]
 # -nodead: overlays nothing references (ov015) would otherwise be stripped.
+# No -map: the 4.8 MB link map is read by nothing, and one timed link under
+# load took 1506 s with "-map closure,unused" against 1184 s without.
 LD_FLAGS = ["-proc arm946e", "-nostdlib", "-interworking", "-nodead",
-            "-map closure,unused", "-msgstyle gcc", "-m Entry"]
+            "-msgstyle gcc", "-m Entry"]
 
 
 def include_dirs() -> list[str]:

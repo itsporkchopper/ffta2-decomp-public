@@ -24,6 +24,7 @@ branches, the batch queue and running processes.
   `status.py` (project state), `msg.py` (messages), `board.py` (confirmed
   fixes), `worktree.sh`, `land.sh`. Records: `ingest.py`, `records.py`.
   Planning: `census.py` (unmatched code by kind of difference),
+  `regions.py` (split a large function between agents),
   `batches_by_score.py`. Data: `renames.txt` (runtime helper names),
   `asm_functions.txt` (hand-written asm, never decompile).
 - `docs/`: `HANDOFF.md` (current state, integrator-owned), `sessions/`
@@ -111,6 +112,9 @@ python3 tools/claim.py done NNN --as NAME                 # after writing build/
 python3 tools/claim.py release NNN --as NAME              # giving it back unfinished
 python3 tools/claim.py list [--as NAME]                   # queue state; --as shows your open claims (resume with these)
 ```
+
+Out of work: `claim.py next` then messages the coordinator for you; wait
+with `msg.py wait --as NAME`. Never start unclaimed work or make batches.
 
 Sessions talk through `tools/msg.py` (shared by every worktree). The
 Claude integrator is `claude`; Codex sessions use their branch name

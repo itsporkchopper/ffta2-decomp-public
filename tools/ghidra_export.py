@@ -3,6 +3,13 @@
 
     ghidra_export.py [MODULE...]        default: main and every overlay
     ghidra_export.py --all [MODULE...]  every function, matched ones too
+    ghidra_export.py --reanalyze [...]  re-import and re-run auto-analysis first
+                                        (needed once after an analysis-option change)
+
+Auto-analysis runs with "Non-Returning Functions - Discovered" off
+(tools/ghidra/NoNonReturning.java): it marked memset-like helpers as never
+returning and cut callers' pseudocode at the call ("WARNING: Subroutine
+does not return"). DecompileFunctions.java also clears any such flag.
 
 Builds the ELFs with tools/mkelf.py, imports each into a persistent headless
 Ghidra project (build/ghidra/project; auto-analysis runs once per module and
@@ -33,14 +40,14 @@ PROJECT = WORK / "project"
 OUT = WORK / "c"
 
 
-def headless(elf: Path, listfile: Path, log: Path) -> int:
+def headless(elf: Path, listfile: Path, log: Path, reanalyze: bool = False) -> int:
     program = elf.name
-    exists = (PROJECT / "ffta2.rep").exists() and _in_project(program)
+    exists = (PROJECT / "ffta2.rep").exists() and _in_project(program) and not reanalyze
     cmd = [str(GHIDRA / "support/analyzeHeadless"), str(PROJECT), "ffta2"]
     if exists:
         cmd += ["-process", program, "-noanalysis"]
     else:
-        cmd += ["-import", str(elf), "-overwrite"]
+        cmd += ["-import", str(elf), "-overwrite", "-preScript", "NoNonReturning.java"]
     cmd += ["-scriptPath", str(ROOT / "tools/ghidra"), "-postScript", "DecompileFunctions.java",
             str(OUT), str(listfile)]
     with open(log, "w") as f:
@@ -54,8 +61,9 @@ def _in_project(program: str) -> bool:
 
 def main(argv: list[str]) -> int:
     every = "--all" in argv
+    reanalyze = "--reanalyze" in argv
     known = ["main"] + [m for m, _ in module_dirs() if m.startswith("ov")]
-    mods = [a for a in argv if a != "--all"] or known
+    mods = [a for a in argv if a not in ("--all", "--reanalyze")] or known
     bad = [m for m in mods if m not in known]
     if bad:
         print(f"unknown module(s): {' '.join(bad)}\n{__doc__}", file=sys.stderr)
@@ -79,7 +87,7 @@ def main(argv: list[str]) -> int:
         listfile.write_text("\n".join(names) + "\n")
         log = WORK / f"{mod}.log"
         t = time.time()
-        rc = headless(elf, listfile, log)
+        rc = headless(elf, listfile, log, reanalyze)
         tail = [l for l in log.read_text().splitlines() if "decompiled" in l]
         print(f"{mod}: {len(names)} functions, rc {rc}, {time.time() - t:.0f}s; {tail[-1].strip() if tail else 'see ' + str(log)}")
         if rc == 0:
