@@ -125,12 +125,30 @@ body:
             lr = *((u8 *)o + 0x19);
             r6 = *((u8 *)o + 0x1a);
             if (j < 3) {
-                for (k = 0; k < j; k++) lr += A[k];
+                k = 0;
+                goto s0c;
+            s0b:
+                lr += A[k];
+                k++;
+            s0c:
+                if (k < j) goto s0b;
             } else if (j < 6) {
-                for (k = 3; k < j; k++) lr += A[k];
+                k = 3;
+                goto s3c;
+            s3b:
+                lr += A[k];
+                k++;
+            s3c:
+                if (k < j) goto s3b;
                 r6 += B[0];
             } else {
-                for (k = 6; k < j; k++) lr += A[k];
+                k = 6;
+                goto s6c;
+            s6b:
+                lr += A[k];
+                k++;
+            s6c:
+                if (k < j) goto s6b;
                 r6 += B[0] + B[3];
             }
             R(0x4000470) = lr;

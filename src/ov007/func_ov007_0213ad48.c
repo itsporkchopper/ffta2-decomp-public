@@ -38,7 +38,7 @@ void func_ov007_0213ad48(S *a) {
     s32 r4;
     s32 r11;
     s32 r5;
-    s32 e;
+    enum { SEARCH_W40_MIN = (-2147483647 - 1), SEARCH_W40_MAX = 2147483647 } e;
     u16 r6;
     u16 r7;
     s32 sp8;

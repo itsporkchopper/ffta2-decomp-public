@@ -13,10 +13,9 @@ extern s32 data_ov013_0213d14c;
 extern s32 data_ov013_0213d16c;
 
 #pragma opt_strength_reduction off
-#pragma opt_lifetimes off
 void func_ov013_02133088(A *a)
 {
-    s32 i;
+    signed long i;
 s32 m4;
 s32 m3;
 s32 m2;
