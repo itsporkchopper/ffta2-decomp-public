@@ -115,3 +115,28 @@ class MoveSafetyTests(unittest.TestCase):
         moved = self.moved()
         self.assertNotIn("move line 9 to 10", moved)
         self.assertNotIn("move line 10 to 9", moved)
+
+
+class ExternReachTests(unittest.TestCase):
+    def reach(self, expr, types):
+        text = ("extern s16 T[];\n#define P T\nvoid f(s32 a, u8 b) {\n    s32 idx, nest;\n"
+                "    idx = (u16)a >> 4;\n    nest = a;\n    if (b) {\n        nest = (u8)a;\n    }\n"
+                f"    g({expr});\n}}\n")
+        s = search.Search.__new__(search.Search)
+        s.func = "f"
+        return s._extern_reach(text.split("\n"), search.Source(text, "f"), "T", 2, types=types)
+
+    def test_floor_counts_constants_only(self):
+        self.assertEqual(self.reach("T[3]", False), 4)
+        self.assertEqual(self.reach("P[0x66 / 2]", False), 52)
+        self.assertEqual(self.reach("((u32 *)T)[5]", False), 12)
+        self.assertEqual(self.reach("*(T + 100)", False), 101)
+        self.assertEqual(self.reach("T[idx * 2 + 1]", False), 0)
+        self.assertEqual(self.reach("T[a & 0x1fff]", False), 0)
+
+    def test_flag_uses_masks_casts_types_and_dominating_assignments(self):
+        self.assertEqual(self.reach("T[idx * 2 + 1]", True), 8192)
+        self.assertEqual(self.reach("T[a & 0x1fff]", True), 8192)
+        self.assertEqual(self.reach("T[b]", True), 256)
+        self.assertEqual(self.reach("T[nest]", True), 0)
+        self.assertEqual(self.reach("T[a]", True), 0)
