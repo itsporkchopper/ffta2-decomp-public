@@ -2933,3 +2933,22 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   removed; the last load/store pair matched with opt_propagation off plus
   a block-local pointer copy and handle temp ({ u8 *bp = buf; s32 h =
   a[1]; q.f8 = bp; if (h != -1) ... }).
+- Batch 987 (far-big, 0/1): A single-use temp holding an inline function's
+  result is forward-substituted away (vreg numbered after the outer
+  division temps); a #define macro into ONE shared function-level s32 temp
+  redefined in place (`t = FXM(a, b); t = (t >> 12) / 31; R += t;`) keeps
+  it a vreg numbered first, which fixed a fxm-result/smull-lo r1/r2 swap
+  in six blocks (func_020e91e8 46 -> 16). The lever is the in-place
+  redefinition through one shared temp: per-channel temps were substituted
+  (46), block-local per-case temps only partly kept (36), and the inline-
+  function form of the same code stayed at 46. Loop-invariant
+  subexpressions written inline in a loop body are hoisted to the
+  preheader even under opt_loop_invariants off; named locals computed
+  before the loop instead spilled a round earlier and took the wrong slot
+  (func_020e91e8 85 -> 51). mwccarm spill cost (decompiled FUN_00592340):
+  2*reads + writes - copies for named/CSE nodes, but 2*reads - 1 - copies
+  for nodes with flag 0x8000 (here d's temp, hoisted invariants, block-
+  local temps), reads counted once per call-free segment, weights from
+  block+0x24; the shared build/xray exe now drops spilled passes, so build
+  a private copy (xray.OUT_DIR/SRC_DIR override) to see pass-0 spill
+  picks.
