@@ -148,9 +148,12 @@ unmatched drafts with such loads already declare them.
 
 ## The instruction scheduler
 
-`scheduleinstructions` (0x4ff8c0) runs once per block, before register
-allocation (the coloring flag is still set; a block is flagged and not
-rescheduled), so the order never depends on register choice. It is the
+`scheduleinstructions` (0x4ff8c0) runs before register allocation (the
+coloring flag is still set) and flags each block it schedules; it runs
+again after allocation for blocks without the flag, i.e. blocks changed
+since (func_02010c58: 15 block schedules before, 6 after; func_020459b0:
+1 before, 0 after). Only the after-allocation schedules see registers. It
+is the
 PPC backend's list scheduler: `scheduleblock` (0x4ff750) builds a DAG
 from the last instruction up (register, memory and side-effect
 dependencies), `computedeadlines` sets latest = critical path - height,

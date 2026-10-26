@@ -391,8 +391,8 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 ### Instruction order (scheduling)
 
 - `python3 tools/xray.py sched FUNC`: the compiler's own scheduling
-  decisions against the ROM's order. It runs before register allocation:
-  per cycle it takes a due deadline, then more successors made ready,
+  decisions against the ROM's order. It runs before register allocation
+  (again after it for blocks changed since): per cycle it takes a due deadline, then more successors made ready,
   then greater height, then lower rank, then source order (under high
   register pressure: the pick that frees most). "Not ready yet" names the
   dependency (often a store that must follow a load in source order).
