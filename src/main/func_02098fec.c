@@ -17,16 +17,14 @@ static inline BOOL nz4(void *p)
     return func_020b4e18(p, 4) != 0;
 }
 
-#pragma opt_lifetimes off
 void func_02098fec(void)
 {
-    u8 *r4;
-    void *r5;
-    r4 = func_020bd270() + 0xaa0;
-    if (zero6(r4 + 0x1000)) return;
-    if (!nz4(r4 + 0x1000)) return;
+    u8 *q; void *r5;
+    q = func_020bd270() + 0x1aa0;
+    if (zero6(q)) return;
+    if (!nz4(q)) return;
     r5 = func_020b98a0(0);
-    func_02009650(r4 + 0x1000, r5, 0x11c);
+    func_02009650(q, r5, 0x11c);
     func_020ba740(r5);
-    func_020b998c(r4 + 0x1000);
+    func_020b998c(q);
 }
