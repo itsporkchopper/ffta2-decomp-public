@@ -130,9 +130,8 @@ body:
         }
         if (!e->k1 && sp4 != 0) func_020bd444(self, n);
         if (e->k3) {
-            u32 bits = func_020b5278(self->f80, 0x38);
-            u32 sh = (u8)((u32)e->id - 0x289u);
-            if (sh < 32u && (bits & (1u << sh)) != 0) func_020bd444(self, n);
+            /* mwcc emits ARM register LSL using the low8 count bits, zero for32..255. */
+            if (func_020b5278(self->f80, 0x38) & (1 << ((u16)e->id - 0x289))) func_020bd444(self, n);
         }
         if (func_020d0bf8(0x33) != 0 && e->id != 0x3f) func_0208a6a4((u8 *)self + 0x3c4 + 0x400, n, 1);
         n++;
