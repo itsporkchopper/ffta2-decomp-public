@@ -1,6 +1,6 @@
 # Codex A
 
-- Updated: 2026-10-25.
+- Updated: 2026-10-25. Resuming by user request.
 - Worktree: `/Users/jocole/misc-repos/ffta2-decomp-codex-a`.
 - Branch: `agent/codex-a`; main `bf879b6` merged.
 - Ownership: batches900–914, 188functions /160,772bytes.
@@ -9,21 +9,21 @@
 - All70 functions in those batches have parent hash/score/check proofs.
 - Three GPT-6.1 Sol High investigators assigned904/906/908.
 - Root907: all15 audited; first13 searches finalized.
-- Remaining907 queue runs serially in ignored run_resume.py.
+- Root907 queue stopped; any partial run is preserved as interrupted.
 - Pause killed d528 process at378s; archived, resumed225s seed2/cache.
 - 9044af24 searched11→8/exact, parent checked and committed `577cf86`.
 - 90737538 searched17→13/exact; parent checked/committed `0e81289`.
 - Worker906 also investigates singleton914 privately while its queue runs.
-- 908 searches active;909 prepared,910 preparation continues.
+- Resume pending:908 has3 complete searches and one interrupted;909/910 prepared.
 - After907, root runs four selected-spelling supplements then914.
 - Runner: build/reports/codex_a_900_914_work/run_selected_supplements.py.
-- 906 also runs selectedraw6 supplemental; guarded10 remains auxiliary.
+- 906 raw6 search ended naturally during stop; final verification/report pending.
 - 911–913 queued; do not overlap other sessions.
 - One new match: `func_ov007_0213dca8`,152bytes, commit `83866c2`.
 - Checkpoint main `ccf7736` passed golden ROM SHA-1 and pushed.
 - Corrections eade9e3/cef5b9b/f862256 landed in main `bf879b6` with golden SHA-1.
-- Landing agent/codex-a queued behind current lock, session47761.
-- It includes later drafts577cf86/0e81289 and905 records; root keeps working.
+- Root landing session47761 cancelled while waiting; no root build/push started.
+- Later drafts577cf86/0e81289 and905 records remain committed for review.
 - Fixed-mwcc machine behavior is the target; avoid portable-only guards.
 - Evidence: `build/reports/codex_a_900_914_work/`.
 - Manifest: `build/reports/codex_a_900_914_state.json`.
