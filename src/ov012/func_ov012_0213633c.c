@@ -29,8 +29,8 @@ void func_ov012_0213633c(O *o, u32 v)
     if (oo->b != 0) {
         func_ov012_02134fd0(oo->b, v);
     }
-    m = ((u8)v >= 3) ? 0 : data_ov012_02137494[(u8)v].b;
     *((u8 *)oo + 0x86) = v;
+    m = ((u8)v >= 3) ? 0 : data_ov012_02137494[(u8)v].b;
     if (*((u8 *)oo + 0x87) >= (u8)m) {
         func_ov012_021362d0(oo, 0);
     }
