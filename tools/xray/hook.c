@@ -23,6 +23,8 @@
  *   S vreg...                    push order (first = colored first)
  *   C vreg=color/flags ...       result of colorgraph
  *   R ok                         colorgraph's result (0: spilled, retried)
+ *   X name                       a spilled pass of name (its lines dropped)
+ *   T                            the buffer overflowed (dump incomplete)
  *   Z name, then B/I/A           final pcode before assembly
  */
 
@@ -64,8 +66,13 @@ typedef s32 (*classfn_t)(s32);
 
 static void *out;
 static int state; /* 0 unknown, 1 enabled, 2 disabled */
-static char buf[1 << 23];
+/* In .bss (not stored in the exe). Written out only in xray_final: a
+ * host call while colorinstructions is retrying after a spill crashes
+ * inside wibo, so the buffer never flushes early; on overflow it stops
+ * recording and the dump says so (T). */
+static char buf[1 << 26];
 static u32 len;
+static int truncated;
 static void *cur_proc;
 
 static void flush(void) {
@@ -82,8 +89,10 @@ static void flush(void) {
 }
 
 static void putc_(char c) {
-	if (len == sizeof(buf))
-		flush();
+	if (len >= sizeof(buf) - 4) {
+		truncated = 1;
+		return;
+	}
 	buf[len++] = c;
 }
 
@@ -250,8 +259,10 @@ void xray_build(void *proc) {
 s32 xray_color(u8 *pushed) {
 	s32 r, i, nvirt;
 	u8 *p;
+	u32 mark;
 	if (!enabled())
 		return colorgraph(pushed);
+	mark = len;
 	dump_graph();
 	puts_("S");
 	for (p = pushed; p; p = *(u8 **)p) {
@@ -274,6 +285,14 @@ s32 xray_color(u8 *pushed) {
 	puts_("\nR ");
 	putd(r);
 	putc_('\n');
+	if (!r) {
+		/* Spilled: this pass is redone after insertspillcode, and only
+		 * the last one is used. Keep a marker only. */
+		len = mark;
+		puts_("X ");
+		putname((const u8 *)cur_proc);
+		putc_('\n');
+	}
 	return r;
 }
 
@@ -303,6 +322,9 @@ void xray_final(void *proc) {
 				}
 			}
 		}
+		if (truncated)
+			puts_("T dump truncated\n");
+		truncated = 0;
 		flush();
 	}
 	after_codegen(proc);

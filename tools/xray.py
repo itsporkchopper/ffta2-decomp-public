@@ -61,9 +61,10 @@ def align(v: int, a: int) -> int:
     return (v + a - 1) & ~(a - 1)
 
 
-def link_coff(obj: bytes, base: int) -> "tuple[bytes, dict]":
+def link_coff(obj: bytes, base: int) -> "tuple[bytes, int, dict]":
     """Lay out an i386 COFF object's sections at `base` and apply its
-    relocations. Returns the image bytes and the symbol addresses."""
+    relocations. Returns the initialized image bytes, the full size with
+    uninitialized data, and the symbol addresses."""
     _, nsec, _, symptr, nsym, optsz, _ = struct.unpack_from("<HHIIIHH", obj, 0)
     strtab = symptr + 18 * nsym
     sections = []
@@ -76,17 +77,23 @@ def link_coff(obj: bytes, base: int) -> "tuple[bytes, dict]":
     def keep(s):
         return not (s["chars"] & 0xA00) and not s["name"].startswith((".debug", ".llvm"))
 
+    # Initialized sections first, then uninitialized ones (no file data):
+    # the image is the initialized part, `total` the size with .bss.
     addr = base
+    for bss in (False, True):
+        for s in sections:
+            if not keep(s) or bool(s["chars"] & 0x80) != bss:
+                continue
+            a = 1 << max(((s["chars"] >> 20) & 0xF) - 1, 0)
+            addr = align(addr, a)
+            s["addr"] = addr
+            addr += s["size"]
+        if not bss:
+            init_end = addr
+    total = addr - base
+    image = bytearray(init_end - base)
     for s in sections:
-        if not keep(s):
-            continue
-        a = 1 << max(((s["chars"] >> 20) & 0xF) - 1, 0)
-        addr = align(addr, a)
-        s["addr"] = addr
-        addr += s["size"]
-    image = bytearray(addr - base)
-    for s in sections:
-        if "addr" in s and s["ptr"]:
+        if "addr" in s and s["ptr"] and not s["chars"] & 0x80:
             image[s["addr"] - base:s["addr"] - base + s["size"]] = obj[s["ptr"]:s["ptr"] + s["size"]]
 
     syms = {}
@@ -130,7 +137,7 @@ def link_coff(obj: bytes, base: int) -> "tuple[bytes, dict]":
             else:
                 sys.exit(f"xray: relocation type {typ:#x} in hook.c")
             struct.pack_into("<I", image, at, val & 0xFFFFFFFF)
-    return bytes(image), syms
+    return bytes(image), total, syms
 
 
 def patch_exe(exe: bytes, obj: bytes) -> bytes:
@@ -146,15 +153,15 @@ def patch_exe(exe: bytes, obj: bytes) -> bytes:
     if hdr + 40 > sizeofheaders:
         sys.exit("xray: no room for another section header")
     va = align(sizeofimage, salign)
-    code, syms = link_coff(obj, imagebase + va)
+    code, total, syms = link_coff(obj, imagebase + va)
     raw = align(len(d), falign)
     rawsz = align(len(code), falign)
     d.extend(b"\0" * (raw - len(d)))
     d.extend(code + b"\0" * (rawsz - len(code)))
-    # RWX initialized data and code.
-    d[hdr:hdr + 40] = struct.pack("<8sIIIIIIHHI", b".xray", len(code), va, rawsz, raw, 0, 0, 0, 0, 0xE0000060)
+    # RWX code and data; VirtualSize covers .bss (the loader zero-fills).
+    d[hdr:hdr + 40] = struct.pack("<8sIIIIIIHHI", b".xray", total, va, rawsz, raw, 0, 0, 0, 0, 0xE0000060)
     struct.pack_into("<H", d, pe + 6, nsec + 1)
-    struct.pack_into("<I", d, opt + 56, align(va + len(code), salign))
+    struct.pack_into("<I", d, opt + 56, align(va + total, salign))
     text_va, text_raw = None, None
     for i in range(nsec):
         o = opt + optsz + 40 * i
@@ -170,18 +177,27 @@ def patch_exe(exe: bytes, obj: bytes) -> bytes:
 
 
 def build() -> Path:
+    """Build build/xray/2.0/sp1p5/mwccarm.exe. build/ is shared by every
+    worktree, so the exe is written under a temporary name and renamed:
+    two first runs at once each produce a whole file."""
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    obj = OUT_DIR / "hook.obj"
+    tag = f"{os.getpid()}"
+    obj = OUT_DIR / f"hook.{tag}.obj"
     subprocess.run(["clang", "-target", "i386-pc-windows-msvc", "-O2", "-ffreestanding",
                     "-fno-stack-protector", "-fno-builtin", "-fno-asynchronous-unwind-tables",
                     "-c", str(SRC_DIR / "hook.c"), "-o", str(obj)], check=True)
     exe = patch_exe((ORIG_DIR / "mwccarm.exe").read_bytes(), obj.read_bytes())
-    (OUT_DIR / "mwccarm.exe").write_bytes(exe)
+    obj.unlink()
     for f in ORIG_DIR.iterdir():
         if f.suffix.lower() == ".dll":
             link = OUT_DIR / f.name
-            if not link.exists():
+            try:
                 link.symlink_to(f)
+            except FileExistsError:
+                pass
+    tmp = OUT_DIR / f"mwccarm.{tag}.exe"
+    tmp.write_bytes(exe)
+    os.replace(tmp, OUT_DIR / "mwccarm.exe")
     return OUT_DIR / "mwccarm.exe"
 
 
@@ -219,7 +235,11 @@ def _arg(h: str):
 
 
 def parse(text: str):
+    """Passes (successful colorings; spilled ones are dropped by the hook,
+    counted in `parse.spilled`) and final pcode lists."""
     passes, finals = [], []
+    spilled = {}
+    parse.spilled = spilled
     cur = None
     last_ptr = None
     for line in text.splitlines():
@@ -264,6 +284,10 @@ def parse(text: str):
                 cur.color[int(v)] = (int(c), int(f, 0))
         elif tag == "R":
             cur.ok = int(rest)
+        elif tag == "X":
+            spilled[rest] = spilled.get(rest, 0) + 1
+        elif tag == "T":
+            sys.exit("xray: the dump overflowed its buffer (tools/xray/hook.c buf); rebuild it larger")
     return passes, finals
 
 
@@ -454,14 +478,21 @@ def _candidates(p: Pass, want: dict) -> "tuple[list, set]":
     return bad, cands
 
 
-def whatif(p: Pass, want: dict, limit: int = 8) -> list:
+WHATIF_SECONDS = float(os.environ.get("XRAY_WHATIF_SECONDS", "60"))
+
+
+def whatif(p: Pass, want: dict, limit: int = 8, deadline: float = None) -> list:
     """Single renumberings (vreg v moved just below or above vreg u in the
     scan order) that leave fewer mismatches. [(left, v, 'below'/'above', u)]."""
     bad, cands = _candidates(p, want)
     base = len(bad)
     out = []
     vs = sorted(p.nodes)
+    import time
     for v in sorted(cands):
+        if deadline and time.time() > deadline:
+            whatif.stopped = True
+            break
         for u in vs:
             if u == v:
                 continue
@@ -478,10 +509,11 @@ def whatif(p: Pass, want: dict, limit: int = 8) -> list:
     return best[:limit]
 
 
-def whatif_edges(p: Pass, want: dict, limit: int = 8) -> list:
+def whatif_edges(p: Pass, want: dict, limit: int = 8, deadline: float = None) -> list:
     """Interferences whose removal (one, or two of the same vreg) leaves
     fewer mismatches: the ROM's graph lacks that overlap. [(left, v, (u..))]."""
     import itertools
+    import time
     bad, cands = _candidates(p, want)
     base = len(bad)
     out = []
@@ -491,6 +523,9 @@ def whatif_edges(p: Pass, want: dict, limit: int = 8) -> list:
         if len(nb) <= 24:
             combos += list(itertools.combinations(nb, 2))
         for c in combos:
+            if deadline and time.time() > deadline:
+                whatif.stopped = True
+                break
             drop = {frozenset((v, u)) for u in c}
             left = len(mismatches(simulate(p, drop=drop)[1], want))
             if left < base:
@@ -568,7 +603,7 @@ def report(func: str, src: Path | None, show_all: bool = False) -> int:
     votes, npairs, nseen, lines = rom_votes(func, src, p, final)
     pos = {v: i for i, v in enumerate(p.push)}
     print(f"{func}: {len(p.nodes)} virtual registers (v{p.nreal}..v{p.nvirt - 1}), K={p.k}, "
-          f"{len(ps)} coloring pass(es); simulation {'reproduces' if simok else 'DIFFERS FROM'} the compiler")
+          f"{parse.spilled.get(func, 0) + len(ps)} coloring pass(es); simulation {'reproduces' if simok else 'DIFFERS FROM'} the compiler")
     print(f"aligned instructions: {npairs}, traced to pcode: {nseen}")
     want = {v: c.most_common(1)[0][0] for v, c in votes.items()}
 
@@ -605,7 +640,10 @@ def report(func: str, src: Path | None, show_all: bool = False) -> int:
               f"ROM {rname(want[v]) if v in want else '?'}")
     if not simok:
         return 0
-    moves = whatif(p, want)
+    import time
+    whatif.stopped = False
+    deadline = time.time() + WHATIF_SECONDS
+    moves = whatif(p, want, deadline=deadline)
     if moves:
         print("renumberings that help (a later vreg number is pushed later in its sweep, so colored earlier):")
     params = param_names(path.read_text() if path.exists() else "", func)
@@ -614,12 +652,15 @@ def report(func: str, src: Path | None, show_all: bool = False) -> int:
               f"v{u} ({p.nodes[u]['name'] or 'temp'}, lines {lns(u)}): {left} left")
         hi, lo = (v, u) if side == "above" else (u, v)
         print(f"    {renumber_hint(p, hi, lo, params, info)}")
-    edges = whatif_edges(p, want)
+    edges = whatif_edges(p, want, deadline=deadline + WHATIF_SECONDS / 2)
     if edges:
         print("overlaps whose removal helps (the ROM's code keeps these values apart):")
     for left, v, c in edges:
         others = ", ".join(f"v{u} ({p.nodes[u]['name'] or 'temp'}, lines {lns(u)})" for u in c)
         print(f"  v{v} ({p.nodes[v]['name'] or 'temp'}) not live with {others}: {left} left")
+    if whatif.stopped:
+        print(f"(what-ifs stopped at their time limit, {WHATIF_SECONDS:.0f} s + {WHATIF_SECONDS / 2:.0f} s; "
+              f"XRAY_WHATIF_SECONDS=N for longer)")
     if not moves and not edges:
         print("no single renumbering or one/two-overlap change fixes any of them")
     return 0
