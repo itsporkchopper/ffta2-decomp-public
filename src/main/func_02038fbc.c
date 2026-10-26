@@ -1,7 +1,6 @@
 #include "types.h"
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-#pragma opt_loop_invariants off
 
 typedef struct {
     u8 pad0[0x1dc];
@@ -32,15 +31,12 @@ extern void func_02030454(void *);
 #define GP (*(G **)g)
 #define GG ((G *)g)
 
-u8 func_02038fbc(s32 dt0)
+BOOL func_02038fbc(s32 dt0)
 {
     void *g;
     s32 i;
-    s32 r;
-    s32 one;
     s32 dt;
-    u8 one2;
-    H **pp;
+    s32 r;
     dt = dt0;
     g = &data_021289dc;
     r = 0;
@@ -48,10 +44,9 @@ u8 func_02038fbc(s32 dt0)
         GP->f1de -= dt >> 12;
         if (GP->f1de == 0) {
             i = r;
-            pp = &data_02128f30;
             goto c1;
 b1:
-            if ((*pp)->a[i]) func_02039fb0((*pp)->a[i], (s16)GP->f1f8);
+            if (data_02128f30->a[i]) func_02039fb0(data_02128f30->a[i], (s16)GP->f1f8);
             i++;
 c1:
             if (i < 16) goto b1;
@@ -67,10 +62,9 @@ c1:
         GP->f1de -= dt >> 12;
         if (GP->f1de == 0) {
             i = 0;
-            pp = &data_02128f30;
             goto c2;
 b2:
-            if ((*pp)->a[i]) func_02039ef8((*pp)->a[i], (s16)GP->f1f8);
+            if (data_02128f30->a[i]) func_02039ef8(data_02128f30->a[i], (s16)GP->f1f8);
             i++;
 c2:
             if (i < 16) goto b2;
@@ -82,22 +76,18 @@ c2:
         }
     }
     func_0202fdec(dt);
-    pp = &data_02128f30;
     i = 0;
-    one = 1;
-    g = (void *)i;
-    one2 = one;
-    (*pp)->f44 = (s32)(((u32)(*pp)->f44 + (u32)dt) & 0x7fffffffu);
+    data_02128f30->f44 = (s32)(((u32)data_02128f30->f44 + (u32)dt) & 0x7fffffffu);
     goto c3;
 b3:
-    if ((*pp)->a[i] != 0) {
-        if (func_02039838((*pp)->a[i], dt) != 0) {
-            r = one;
+    if (data_02128f30->a[i] != 0) {
+        if (func_02039838(data_02128f30->a[i], dt) == 0) {
+            func_0203965c(data_02128f30->a[i]);
+            func_02030454(data_02128f30->a[i]);
+            data_02128f30->a[i] = 0;
+            r = 1;
         } else {
-            func_0203965c((*pp)->a[i]);
-            func_02030454((*pp)->a[i]);
-            r = one2;
-            (*pp)->a[i] = g;
+            r = 1;
         }
     }
     i++;

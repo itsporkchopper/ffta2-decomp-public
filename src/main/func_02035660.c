@@ -183,10 +183,10 @@ body:
         pr[1] += 0x800;
     }
     { u8 *tp = in->t; tp += i; t = *tp; }
-    k = 0;
     if (t == 5) {
-        r5 = k;
         if (data_02128b8c.f0 != 0) {
+            k = 0;
+            r5 = k;
             goto ca1;
         ba1: r5 += 3; k++;
         ca1: if (k < ((volatile O *)o)->h10) goto ba1;
@@ -195,6 +195,8 @@ body:
         ba2: r5 += 4; k++;
         ca2: if (k < ((volatile O *)o)->h12) goto ba2;
         } else {
+            k = 0;
+            r5 = k;
             goto cb1;
         bb1: r5 += 3; k++;
         cb1: if (k < ((volatile O *)o)->h10) goto bb1;
@@ -204,10 +206,11 @@ body:
         cb2: if (k < ((volatile O *)o)->h12) goto bb2;
         }
     } else if (t == 1) {
+        k = 0;
+        sum = (s32)o->f188;
         if (data_02128b8c.f0 != 0) {
-            sum = (s32)o->f188;
-            r6 = k;
             r5 = k;
+            r6 = r5;
             goto cc1;
         bc1: sum++; r5 += 3; r6 += 6; k++;
         cc1: if (k < ((volatile O *)o)->h10) goto bc1;
@@ -216,9 +219,8 @@ body:
         bc2: sum++; r5 += 4; r6 += 8; k++;
         cc2: if (k < ((volatile O *)o)->h12) goto bc2;
         } else {
-            sum = (s32)o->f188;
-            r6 = k;
             r5 = k;
+            r6 = r5;
             goto cd1;
         bd1: sum++; r5 += 3; r6 += 6; k++;
         cd1: if (k < ((volatile O *)o)->h10) goto bd1;
@@ -230,6 +232,7 @@ body:
     } else {
         pr[0] = fxm(pr[0], 0x29);
         pr[1] = fxm(pr[1], 0x29);
+        k = 0;
         if (data_02128b8c.f0 != 0) {
             r5 = k;
             r6 = k;
