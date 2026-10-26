@@ -361,7 +361,7 @@ def parse(text: str):
 
 # -- simulation ------------------------------------------------------------
 
-def simulate(p: Pass, number=None, drop=(), info=None) -> "tuple[list, dict]":
+def simulate(p: Pass, number=None, drop=(), info=None, late=()) -> "tuple[list, dict]":
     """Re-run simplifygraph/colorgraph on the dumped graph. `number` maps
     vreg -> position used in place of its number for the scan order (a
     what-if renumbering); `drop` is a set of frozenset({a, b}) edges to
@@ -394,9 +394,16 @@ def simulate(p: Pass, number=None, drop=(), info=None) -> "tuple[list, dict]":
             changed = False
             sweep[0] += 1
             for v in scan:
-                if v not in done and deg[v] < p.k:
+                if v not in done and deg[v] < p.k and v not in late:
                     pop(v, "simplify")
                     changed = True
+        if not changed and late and all(v in done or v in late for v in scan):
+            # what-if: these had degree >= K until everything else was
+            # pushed, so they are pushed last and colored first
+            for v in scan:
+                if v not in done:
+                    pop(v, "late")
+            break
         left = [v for v in scan if v not in done]
         if not left:
             break
@@ -568,6 +575,21 @@ def merged(p: Pass, a: int, b: int) -> Pass:
     return q
 
 
+def whatif_late(p: Pass, want: dict, limit: int = 6) -> list:
+    """One or two vregs whose degree reaching K (pushed in a later sweep,
+    so colored before the rest) leaves fewer mismatches."""
+    import itertools
+    bad, cands = _candidates(p, want)
+    base = len(bad)
+    out = []
+    for c in [(v,) for v in sorted(cands)] + list(itertools.combinations(sorted(cands), 2)):
+        left = len(mismatches(simulate(p, late=set(c))[1], want))
+        if left < base:
+            out.append((left, len(c), c))
+    out.sort()
+    return out[:limit]
+
+
 def whatif_merge(p: Pass, want: dict, limit: int = 8, deadline: float = None) -> list:
     """Pairs of vregs the ROM keeps in the same register, that never live
     together and got different registers here: fold each pair into one
@@ -691,7 +713,20 @@ def kind(p: Pass, v: int, params: list) -> str:
     return "temp"
 
 
-def renumber_hint(p: Pass, hi: int, lo: int, params: list, info: dict) -> str:
+def constants(p: Pass) -> set:
+    """Temps whose every defining instruction reads no register but pc:
+    a constant or an address the code generator loads."""
+    defs = {}
+    for ptr in p.order:
+        args = p.pcode[ptr]
+        reads = {a[3] for a in args if a[0] == 0 and a[1] == p.cls and a[2] & 1}
+        for a in args:
+            if a[0] == 0 and a[1] == p.cls and a[2] & 2 and a[3] >= p.nreal:
+                defs.setdefault(a[3], []).append(reads - {15, a[3]})
+    return {v for v, rs in defs.items() if all(not r for r in rs) and kind(p, v, []) == "temp"}
+
+
+def renumber_hint(p: Pass, hi: int, lo: int, params: list, info: dict, consts: set = frozenset()) -> str:
     """How source could give vreg `hi` a higher number than `lo` (or the
     same effect through the sweeps). Rules: docs/research/mwcc-regalloc.md."""
     kh, kl = kind(p, hi, params), kind(p, lo, params)
@@ -700,8 +735,14 @@ def renumber_hint(p: Pass, hi: int, lo: int, params: list, info: dict) -> str:
         n = p.nodes[v]["name"]
         return n if n and n not in ("-", "?") else f"v{v}"
     nh, nl = nm(hi), nm(lo)
-    if kh == "param":
-        h = f"{nh} is a param (numbered first): carry its value in a local or block-local value instead"
+    if lo in consts and kl == "temp":
+        h = (f"{nl} holds a constant the code generator loads (a temp, numbered above every local): "
+             f"hold the constant in a local under `#pragma opt_propagation off` so it gets a local's "
+             f"number (a narrow type avoids an extra `and`; func_020fe260)")
+    elif kh == "param":
+        h = (f"{nh} is a param (numbered first): carry its value in a local or block-local value "
+             f"instead, or let its degree reach K={p.k} so it waits for a later sweep: separate locals "
+             f"rather than reused params, without `opt_lifetimes off` (func_020faea8)")
     elif kh == "local" and kl == "local":
         h = (f"declare {nh} before {nl} (cross-block locals are numbered in reverse declaration order; "
              f"this moves only each variable's first live range in code order)")
@@ -806,17 +847,25 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
     if moves:
         print("renumberings that help (a later vreg number is pushed later in its sweep, so colored earlier):")
     params = param_names(path.read_text() if path.exists() else "", func)
+    consts = constants(p)
     for left, v, side, u in moves:
         print(f"  number v{v} ({p.nodes[v]['name'] or 'temp'}, lines {lns(v)}) just {side} "
               f"v{u} ({p.nodes[u]['name'] or 'temp'}, lines {lns(u)}): {left} left")
         hi, lo = (v, u) if side == "above" else (u, v)
-        print(f"    {renumber_hint(p, hi, lo, params, info)}")
+        print(f"    {renumber_hint(p, hi, lo, params, info, consts)}")
     edges = whatif_edges(p, want, deadline=deadline + WHATIF_SECONDS / 2)
     if edges:
         print("overlaps whose removal helps (the ROM's code keeps these values apart):")
     for left, v, c in edges:
         others = ", ".join(f"v{u} ({p.nodes[u]['name'] or 'temp'}, lines {lns(u)})" for u in c)
         print(f"  v{v} ({p.nodes[v]['name'] or 'temp'}) not live with {others}: {left} left")
+    lates = whatif_late(p, want)
+    if lates:
+        print(f"degree what-ifs (a vreg whose degree reaches K={p.k} waits for a later sweep and is colored "
+              f"first: keep more values live across it, e.g. separate locals instead of reused params, "
+              f"without opt_lifetimes off; func_020faea8):")
+    for left, _, c in lates:
+        print("  " + " and ".join(f"v{v} ({p.nodes[v]['name'] or 'temp'})" for v in c) + f" colored first: {left} left")
     merges = whatif_merge(p, want, deadline=deadline + WHATIF_SECONDS)
     if merges:
         print("merges that help (one variable for two values the ROM keeps in one register, never live together):")
@@ -826,7 +875,7 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
     if whatif.stopped:
         print(f"(what-ifs stopped at their time limits, {WHATIF_SECONDS:.0f} s each; "
               f"XRAY_WHATIF_SECONDS=N for longer)")
-    if not moves and not edges and not merges:
+    if not moves and not edges and not merges and not lates:
         print("no single renumbering, merge or one/two-overlap change fixes any of them")
     return 0
 
