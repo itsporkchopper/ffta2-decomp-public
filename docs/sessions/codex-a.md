@@ -6,11 +6,11 @@
 - Ownership: batches 900–914, 188 functions / 160,772 bytes.
 - Batches 900–903 reported, ingested and claims marked done.
 - Three GPT-6.1 Sol High investigators active on 904–906.
-- Batches 907–914 remain queued; do not overlap other sessions.
+- Parent started907; 908–914 queued; do not overlap other sessions.
 - One new match: `func_ov007_0213dca8`, 152 bytes, commit `83866c2`.
 - Checkpoint `6671c48` landed and pushed with golden ROM SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
-- Later source repairs and records await the next gated landing.
+- Gated landing session60988 queued behind another landing.
 - 900/901 pending five repairs copied and independently checked.
 - 903 nine repairs copied and checked; no new matches.
 - Renderer `func_02035660` remains unregistered at 458/+240 bytes:
