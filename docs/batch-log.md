@@ -2575,3 +2575,8 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   global-address temp (ldr rX,=data) always took the lowest free register
   before the inner-loop counter in func_020d1e80 case 4, across every
   declaration/type/scope spelling tried; still open.
+- Batch 967 (far-big, 1/1): fdlibm pow (func_0201524c): the outer double s
+  reused as the log-branch ss = u*v (no block-local ss, as in netlib
+  fdlibm 5.2) fixed a 24-instruction r4/r5/r6 rotation of s, n and t2 at
+  exact size; the args flags on func_020183d8/func_02017ad8 are double-
+  in-r0:r1 false positives.
