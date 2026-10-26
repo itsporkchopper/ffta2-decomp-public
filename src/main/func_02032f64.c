@@ -172,8 +172,8 @@ body:
         dead = rr;
         t.f48[j].a = func_ov000_01ffeff4(q->e[i].f0, F(s32, 0x28));
         t.f48[j].b = func_ov000_01ffeff4(q->e[i].f10, F(s32, 0x28));
-        t.f48[j].a = t.f48[j].a + ((OView *)o)->offsets[i].a;
-        t.f48[j].b = t.f48[j].b + ((OView *)o)->offsets[i].b;
+        t.f48[j].a = (s32)((u32)t.f48[j].a + (u32)((OView *)o)->offsets[i].a);
+        t.f48[j].b = (s32)((u32)t.f48[j].b + (u32)((OView *)o)->offsets[i].b);
         t.a_198[j] = func_ov000_01ffeff4(q->e[i].f78, F(s32, 0x28));
         t.cnt++;
         j++;
