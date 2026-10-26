@@ -11,15 +11,14 @@ skill first, and write a skill only for what they get wrong. Started
 |---|---|---|---|
 | A: register swap, declaration order | func_ov003_02137538 pre-fix, 13 | 0 in 6 calls | diff -> regs -> guide -> `xray.py` "declare j before i" |
 | B: one moved instruction | func_020459b0 pre-fix, 2 | 0 in 4 calls | brief (board post gave the fix) and `xray.py sched` agreed |
+| C: split range vs constant temp | func_020fe260, 6 | 0 in ~23 calls | xray: the 5 is a codegen temp numbered above every local; held it in `u8 n` under `opt_propagation off`, moved the loop onto an unused local |
+| D: param must be colored first | func_020faea8, 9 | 0 in ~21 calls | xray: o had degree 12 like everything else; dropped `opt_lifetimes off` and param reuse so o's degree passed K, then ordered declarations |
 
 AGENTS.md, the guide's register/scheduling sections and brief's `xray:` /
 `sched:` lines already route an agent to the tools; no skill is needed for
-these. Tool gaps the runs exposed, fixed on main: `match.py brief FUNC SRC`
+A and B. Tool gaps the runs exposed, fixed on main: `match.py brief FUNC SRC`
 ignored SRC; search.py's decl mode could not reorder names inside one
 `s32 i, j, k;` declaration.
-
-| C: split range vs constant temp | func_020fe260, 6 | 0 in ~23 calls | xray: the 5 is a codegen temp numbered above every local; held it in `u8 n` under `opt_propagation off`, moved the loop onto an unused local |
-| D: param must be colored first | func_020faea8, 9 | 0 in ~21 calls | xray: o had degree 12 like everything else; dropped `opt_lifetimes off` and param reuse so o's degree passed K, then ordered declarations |
 
 C and D were on the guide's "Still open" list; both matched without a
 skill (handed to the integrator). What the agents said they lacked is

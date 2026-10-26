@@ -215,6 +215,15 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   with degree >= K (14) waits for a later sweep, i.e. is colored earlier.
   func_ov012_0213633c 13 -> 2: v had to drop overlaps to simplify first;
   func_020e40bc (banjo) matched by merging values into one local.
+- A constant the ROM keeps in a later callee-saved register than a loop
+  counter: the code generator's constant temp is numbered above every
+  local. Hold it in a local under `#pragma opt_propagation off` (u8 for a
+  byte store, else an extra `and`), and count the loop with a variable
+  whose first live range is that loop (func_020fe260).
+- A param the ROM colors first (lowest callee-saved register): its degree
+  must reach K (14). Separate locals instead of reusing params, without
+  `opt_lifetimes off`, then order the locals' declarations
+  (func_020faea8).
 - An instruction short where the ROM keeps a value in a callee-saved
   register (e.g. `ldrb r5,[r6,#1]` ... `mov r0,r5` around a call): the
   original reused an existing local instead of declaring a fresh one.
