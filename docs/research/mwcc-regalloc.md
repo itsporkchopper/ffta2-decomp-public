@@ -178,6 +178,19 @@ being ready. On the score-2 one-moved-instruction drafts it reports
 program-order ties (reorder source), rank and deadline decisions, and
 register-pressure picks.
 
+### Score-2 one-moved-instruction drafts (15, census 2026-10-26)
+
+`xray.py sched` on each, deciding schedule of the first inverted pair:
+11 after register allocation (mostly entry blocks, cycle 0-12), 4
+before. Reasons: 5 "second not ready" (a dependency, e.g. a store
+waiting for a load), 4 lower rank, 2 due deadline, 2 greater height, 1
+more successors made ready, 1 register-pressure source-order tie. Only
+the last is a plain source-order tie. In the others the ROM's graph for
+that block differs from ours although registers already match (the
+drafts score 2): different dependencies (memory aliasing between a load
+and a store, an extra use) or latencies, so the fix is in what the
+source makes the instructions depend on, not in statement order alone.
+
 ## Release build has no listing
 
 mwccarm keeps the CodeGen pipeline's phase-dump calls ("AFTER REGISTER
