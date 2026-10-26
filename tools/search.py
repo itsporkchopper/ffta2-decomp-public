@@ -1023,6 +1023,9 @@ class Search:
         #    the block. 15 of 581 small draft->match fixes in git history did
         #    one of these; alone it improved none of the 2026-10-25 drafts
         #    scoring 40 or less (183 candidates), so it stays a cheap extra.
+        #    The split moves `e` past the later declarations, so their
+        #    initializers must be integer literals: anything else could call,
+        #    read x or see a side effect of e in the wrong order.
         if decls:
             last = decls[-1]
             for i in decls:
@@ -1030,6 +1033,10 @@ class Search:
                 mm = re.fullmatch(r"((?:const\s+|register\s+|unsigned\s+|signed\s+|struct\s+|enum\s+)*"
                                   r"[A-Za-z_]\w*[\s*]+)([A-Za-z_]\w*)\s*=\s*([^;]+);", st)
                 if not mm or "," in mm.group(3) or "static" in st or "volatile" in st:
+                    continue
+                later = [re.search(r"=\s*([^;]+);", strip_comment(lines[j])) for j in decls if j > i]
+                if any(m2 and not re.fullmatch(r"-?(0x[0-9a-fA-F]+|\d+)[uUlL]*", m2.group(1).strip())
+                       for m2 in later):
                     continue
                 ind = lines[i][:len(lines[i]) - len(lines[i].lstrip())]
                 ty, var, e = mm.group(1).rstrip(), mm.group(2), mm.group(3).strip()
@@ -1368,4 +1375,7 @@ def main(argv):
 
 
 if __name__ == "__main__":
+    # Searches run for many minutes beside landings and one-off checks; at a
+    # lower priority they leave the CPU to those first (FFTA2_NICE=0: normal).
+    os.nice(int(os.environ.get("FFTA2_NICE", "10")))
     sys.exit(main(sys.argv[1:]))

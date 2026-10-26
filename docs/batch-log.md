@@ -2487,6 +2487,22 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   e = self+0x220 and it = self+0x224 as the bases, and compute void **pp =
   (void **)(base + i*0x14) before the call, then store *pp = 0. Fresh
   b4/b8 locals stopped at 5 (r8/r9 swap).
+- Batch 941 (far-big, 0/1): Exact hashes, prior-versus-new variants, full
+  control/callee/layout/alias audits, range/compiler proofs, tool/runtime
+  snapshots, commands, checkpoints/history and final checks are in
+  build/reports/round_915_946/941/evidence.json. Final SHA-256:
+  dd2cb1d88d65db671c4843c6e59923ced6b85f0a0a3e5131b034061123da525e. All
+  owned processes and wrappers are closed. The 14 captured source tools,
+  launched seed, wibo and compiler binaries stayed fixed for the complete
+  run. Runtime IDs are wibo:1b58c1d7,mwcc:89b2fc16; full hashes are saved.
+  Search history records these IDs but its cache key excludes executable
+  hashes. Both raw-best source and cost-best source were preserved. Actual
+  prior evidence is batch 654 with 62 saved C variants; its rejected
+  historical raw-112 candidate was preserved read-only and not replayed.
+  Cached m can reach 254, cnt wraps over the full byte domain, negative
+  bars remain signed, coordinates retain halfword payloads, and x14
+  escapes as a word. Pure private initialization may follow ROM across a
+  call only after actual callee-register and alias checks.
 - Batch 910 (far, 0/12): Select lowest valid fixed-mwcc machine-equivalent
   draft, preserving original fullword/byte register-shift behavior, ABI,
   aliases and accesses; do not require portability-only rewrites. Actual
@@ -2602,3 +2618,62 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   alias bug is claimed. Parent read entire chosen source/diff and
   independently verified source hash, score and check before copying.
   Draft remains unregistered.
+- Batch 942 (far-big, 0/1): Unfolded a+(i+-k)*2 array indexing inside a
+  loop needs both opt_strength_reduction and opt_loop_invariants off;
+  either alone folds the constant into the load offset. A dead word store
+  of a call result next to the real one is mwcc's struct-return temp:
+  declare the callee as returning a 4-byte-aligned union/struct by value
+  and assign it directly. asr x,#31 spilled at the first FX product plus
+  umull+2 mla at a later one come from CSE (common_subs on, propagation
+  off) of products written inline per use; t1..t4 temporaries give plain
+  smulls. opt_lifetimes off was a no-op under propagation off here.
+- Batch 936 (far-big, 0/1): Under lifetimes on, a variable reused in
+  several switch cases (several disjoint webs) is coloured after the
+  single-web variables, whatever its declaration position. Splitting it
+  into one variable per case makes it follow declaration order (declared
+  earlier gets the lower callee-saved register): func_020d1e80 went 61 ->
+  55 -> 18 together with the declaration order. Statement order of
+  independent computations sets both the schedule and which value
+  coalesces into a dying register: cb = col & 0x1f; before cg/cr gave the
+  ROM's asr order and put cg in col's register (55 -> 32). A loop-hoisted
+  global-address temp (ldr rX,=data) always took the lowest free register
+  before the inner-loop counter in func_020d1e80 case 4, across every
+  declaration/type/scope spelling tried; still open.
+- Batch 967 (far-big, 1/1): fdlibm pow (func_0201524c): the outer double s
+  reused as the log-branch ss = u*v (no block-local ss, as in netlib
+  fdlibm 5.2) fixed a 24-instruction r4/r5/r6 rotation of s, n and t2 at
+  exact size; the args flags on func_020183d8/func_02017ad8 are double-
+  in-r0:r1 false positives.
+- Batch 969 (far-big, 1/1): func_0202dd74 (lifetimes off, 182 -> 0):
+  replaced the zp/zn/kd locals with literal 0/0/K stores; mwcc hoists
+  those as loop-invariant constant copies, which is why their registers
+  changed from case to case in the ROM. Declaring s32 off in a block
+  inside the loop body moved it from r2 to lr; declaring u8 *base inside
+  each case block (only i at function level) fixed the o/base r4-r5 swap.
+  Declaration order of function-level locals had no effect; scope did. A
+  scratch register that differs between otherwise identical switch cases
+  points to a hoisted constant, not a source local.
+- Batch 966 (far-big, 1/1): func_0201149c is NitroSDK STD_TVSNPrintf
+  (OS_VSNPrintf func_02006c28 tail-calls it). The SDK-shaped source
+  (string_put_char/fill_char/put_string = func_020113c0/020113f0/02011444,
+  u64 val, (val >> 32) & 0x80000000 sign test, while (val != 0) digit
+  loops, n_pad local, *(str.start + len - 1) terminator) is byte-identical
+  under MWCC=2.0/sp1p2, 2.0/sp1 and 2.0/base; it scores 183 under the
+  default 2.0/sp1p5. NOT registered: the integrator must add
+  `func_0201149c 2.0/sp1p2` to tools/compiler_overrides.txt, then run
+  python3 tools/match.py add func_0201149c (check under the default
+  compiler does not print MATCH until then). SDK library code can be built
+  with an older mwcc than the game: when a NitroSDK/MSL function's diff is
+  allocation-wide (spills, colouring rotated everywhere) under sp1p5,
+  score the plain SDK-shaped source under MWCC=2.0/sp1p2 (and 2.0/base,
+  2.0/sp1) before hand-tuning pragmas. Here 186 -> 3 at once; the earlier
+  lifetimes-off/common_subs-off draft (27) was tuning sp1p5 toward the
+  wrong compiler. A read-only probe of the other 15 drafted SDK-range
+  (0x0200-0x0211) functions found no other that changes under sp1p2. The
+  ROM-only 'hex zero' mov was not optimized away: mov ip,#0 at 0x568 is
+  the high word of (val >> 32) in the sign test `(val >> 32) & 0x80000000`
+  (ROM `and r2, ip, #0; and r8, r1, #0x80000000`), and the hex loop's in-
+  loop `mov r0,#0` is the rematerialized 64-bit zero for `while (val !=
+  0)` when no register is free. `str.base[len - 1]` with u32 or s32 len
+  gives sub+strb [r1,r0]; the ROM's add+strb [r0,#-1] needs `*(base + len
+  - 1)` or `(base + len)[-1]`.

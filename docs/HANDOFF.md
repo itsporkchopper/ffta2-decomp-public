@@ -21,7 +21,8 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
   unmatched functions of 0x800 bytes or more were 46% of them.
 - Model: Claude batch agents run on Opus (A/B in `docs/history.md`).
 - Compiler: mwccarm 2.0/sp1p5, except the functions in
-  `tools/compiler_overrides.txt` (func_0206e8f8 needs sp1p6).
+  `tools/compiler_overrides.txt` (func_0206e8f8 needs sp1p6, the NitroSDK
+  printf func_0201149c sp1p2).
 - Headless player works on the original and the rebuilt ROM (Playing,
   below). Native macOS target (spec Task 6) not started.
 
@@ -60,7 +61,9 @@ runs `configure.py` and `ninja`. The ROM and the compilers come from
 `tools/compiler_overrides.txt`; `FFTA2_ROM=/path` and `FFTA2_MWCC=/path`
 override). System packages: python3, ninja, arm-none-eabi binutils, git,
 curl (Debian: `apt-get install -y ninja-build binutils-arm-none-eabi`).
-On macOS wibo is x86_64 and runs under Rosetta 2. No Wine.
+On macOS wibo is x86_64 and runs under Rosetta 2 (no Wine); setup.sh
+installs the TLS fast-path build from `blobs/` (`tools/wibo/`: patch,
+build script, measurements), which links 13x faster than the release.
 
 Ghidra pseudocode cache (`build/ghidra/c/FUNC.c`): `python3
 tools/ghidra_export.py`; setup and limits in
@@ -70,8 +73,12 @@ tools/ghidra_export.py`; setup and limits in
 
 - `sh tools/integrate.sh` applies `tools/renames.txt`, regenerates
   `build.ninja`, builds and exits non-zero unless it prints the OK SHA-1
-  line. A full build takes 6-22 minutes; never run two at once (`land.sh`
-  holds a lock). A run can fail once when it catches an agent mid-write.
+  line. `land.sh` reuses one tree (`../ffta2-decomp-landing`), so ninja
+  rebuilds only what the merge changed; compiles also go through
+  `tools/cc_cache.py` (the main checkout's `build/cc-cache`). A landing is
+  then mostly the link (40-80 s, longer under heavy load); a cold build is
+  about 10 minutes. Never run two at once (`land.sh` holds a lock). A run
+  can fail once when it catches an agent mid-write.
 - `Undefined : "_fxxx"` at link: the compiler called a runtime helper the
   ROM still names `func_XXXXXXXX`; `python3 tools/fix_undefined.py`
   renames it. Named so far: see `tools/renames.txt`. Still unnamed:

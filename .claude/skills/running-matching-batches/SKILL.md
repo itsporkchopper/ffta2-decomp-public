@@ -52,9 +52,10 @@ batch queue, running processes with elapsed time); rerun it to answer
    - refill the slot unless the user said to stop.
 5. **Land** several finished branches per build, in the background, never
    two at once: `sh tools/land.sh --push agent/bNNN agent/bMMM`. It merges
-   them in a scratch worktree (`delinks.txt` and the records merge with the
-   union driver), runs the gated build there, fast-forwards main and
-   pushes. Commit and land your own `docs/`/`tools/` edits the same way
+   them in the landing worktree `../ffta2-decomp-landing` (reused between
+   landings, so only changed files rebuild; `delinks.txt` and the records
+   merge with the union driver), runs the gated build there,
+   fast-forwards main and pushes. Commit and land your own `docs/`/`tools/` edits the same way
    (work in your own worktree). Remove a landed agent's worktree with
    `git worktree remove ../ffta2-decomp-bNNN` and delete its branch.
 6. **End of round.** Fold the round's posts from

@@ -1,345 +1,314 @@
 #include "types.h"
-#pragma opt_common_subs off
-#pragma opt_lifetimes off
+
+/* NitroSDK STD_TVSNPrintf. Built with mwccarm 2.0/sp1p2 (also matches
+   2.0/base and 2.0/sp1), not with the project default 2.0/sp1p5. */
 
 typedef struct Out {
     u32 n;
-    u8 *p;
-    u8 *start;
+    s8 *p;
+    s8 *start;
 } Out;
 
 extern void func_020113c0(Out *o, s8 c);
 extern void func_020113f0(Out *o, s8 c, s32 n);
-extern void func_02011444(Out *o, const char *s, s32 n);
-extern u64 _ll_udiv(u64 a, u64 b);
+extern void func_02011444(Out *o, const s8 *s, s32 n);
 
-s32 func_0201149c(u8 *buf, u32 max, const char *fmt, char *ap)
+#define VA_ARG(ap, T) (*(T *)((ap += (sizeof(T) + 3) & ~3) - ((sizeof(T) + 3) & ~3)))
+
+enum {
+    F_BLANK = 0x1,
+    F_PLUS = 0x2,
+    F_SHARP = 0x4,
+    F_MINUS = 0x8,
+    F_ZERO = 0x10,
+    F_L1 = 0x20,
+    F_H1 = 0x40,
+    F_L2 = 0x80,
+    F_H2 = 0x100,
+    F_UNSIGNED = 0x1000
+};
+
+s32 func_0201149c(s8 *dst, u32 len, const s8 *fmt, s8 *ap)
 {
-    u32 left;
-    s8 dig[24];
-    Out o;
-    s8 pre[2];
-    const char *pct;
-    s32 c;
-    s8 ch;
-    u32 flags;
-    s32 width;
-    s32 prec;
-    u32 radix;
-    s32 letter;
-    s32 n;
-    u64 v;
-    u64 q64;
+    s8 buf[24];
+    s32 n_buf;
+    s8 prefix[2];
+    s32 n_prefix;
+    const s8 *s = fmt;
+    Out str;
 
-    o.n = max;
-    o.start = buf;
-    o.p = buf;
-    while (*fmt != 0) {
-        ch = *fmt;
-        if ((u32)(((u8)ch ^ 0x20) - 0xa1) < 0x3c) {
-            func_020113c0(&o, ch);
-            ch = *++fmt;
-            if (ch != 0) {
-                fmt++;
-                func_020113c0(&o, ch);
-            }
-            continue;
-        }
-        if (ch != '%') {
-            fmt++;
-            func_020113c0(&o, ch);
-            continue;
-        }
-        flags = 0;
-        width = 0;
-        pct = fmt;
-        prec = -1;
-        radix = 10;
-        letter = 0x57;
-        for (;;) {
-            c = *++fmt;
-            switch (c) {
-            case '+':
-                if (fmt[-1] == ' ') {
-                    flags |= 2;
+    str.n = len, str.p = str.start = dst;
+
+    while (*s) {
+        if ((u32)(((u8)*s ^ 0x20) - 0xa1) < 0x3c) {
+            func_020113c0(&str, *s++);
+            if (*s)
+                func_020113c0(&str, *s++);
+        } else if (*s != '%') {
+            func_020113c0(&str, *s++);
+        } else {
+            s32 flag = 0, width = 0, precision = -1, radix = 10;
+            s8 hex = 'a' - 10;
+            const s8 *p_start = s;
+            for (;;) {
+                switch (*++s) {
+                case '+':
+                    if (s[-1] != ' ')
+                        break;
+                    flag |= F_PLUS;
+                    continue;
+                case ' ':
+                    flag |= F_BLANK;
+                    continue;
+                case '-':
+                    flag |= F_MINUS;
+                    continue;
+                case '0':
+                    flag |= F_ZERO;
                     continue;
                 }
                 break;
-            case ' ':
-                flags |= 1;
-                continue;
-            case '-':
-                flags |= 8;
-                continue;
-            case '0':
-                flags |= 0x10;
-                continue;
             }
-            break;
-        }
-        if (c == '*') {
-            width = *(s32 *)((ap += 4) - 4);
-            fmt++;
-            if (width < 0) {
-                width = -width;
-                flags |= 8;
-            }
-        } else {
-            goto wcond;
-        wbody:
-            c = *fmt++;
-            width = width * 10 + c - '0';
-        wcond:
-            c = *fmt;
-            if (c >= '0' && c <= '9') goto wbody;
-        }
-        if (*fmt == '.') {
-            prec = 0;
-            if (*++fmt == '*') {
-                prec = *(s32 *)((ap += 4) - 4);
-                fmt++;
-                if (prec < 0) prec = -1;
+            if (*s == '*') {
+                ++s, width = VA_ARG(ap, s32);
+                if (width < 0)
+                    width = -width, flag |= F_MINUS;
             } else {
-                goto pcond;
-            pbody:
-                c = *fmt++;
-                prec = prec * 10 + c - '0';
-            pcond:
-                c = *fmt;
-                if (c >= '0' && c <= '9') goto pbody;
+                while ((*s >= '0') && (*s <= '9'))
+                    width = (width * 10) + *s++ - '0';
             }
-        }
-        switch (*fmt) {
-        case 'h':
-            if (*++fmt != 'h') {
-                flags |= 0x40;
-            } else {
-                fmt++;
-                flags |= 0x100;
-            }
-            break;
-        case 'l':
-            if (*++fmt != 'l') {
-                flags |= 0x20;
-            } else {
-                fmt++;
-                flags |= 0x80;
-            }
-            break;
-        }
-        ch = *fmt;
-        switch (ch) {
-        case 'o':
-            flags |= 0x1000;
-            radix = 8;
-            goto number;
-        case 'u':
-            flags |= 0x1000;
-            goto number;
-        case 'X':
-            letter = 0x37;
-            goto hex;
-        case 'p':
-            flags |= 4;
-            prec = 8;
-            goto hex;
-        case 'x':
-            goto hex;
-        case 'd':
-        case 'i':
-            goto number;
-        case 'c':
-            if (prec >= 0) goto deflt;
-            c = *(s32 *)((ap += 4) - 4);
-            if (flags & 8) {
-                func_020113c0(&o, (s8)c);
-                func_020113f0(&o, ' ', width - 1);
-            } else {
-                func_020113f0(&o, (flags & 0x10) ? '0' : ' ', width - 1);
-                func_020113c0(&o, (s8)c);
-            }
-            fmt++;
-            continue;
-        case 's': {
-            const char *str = *(char **)((ap += 4) - 4);
-            c = 0;
-            if (prec < 0) {
-                while (str[c] != 0) c++;
-            } else {
-                while (c < prec && str[c] != 0) c++;
-            }
-            width -= c;
-            if (flags & 8) {
-                func_02011444(&o, str, c);
-                func_020113f0(&o, ' ', width);
-            } else {
-                func_020113f0(&o, (flags & 0x10) ? '0' : ' ', width);
-                func_02011444(&o, str, c);
-            }
-            fmt++;
-            continue;
-        }
-        case 'n': {
-            s32 cnt = (s32)(o.p - o.start);
-            if (!(flags & 0x100)) {
-                if (flags & 0x40) {
-                    *(s16 *)*(void **)((ap += 4) - 4) = cnt;
+            if (*s == '.') {
+                ++s, precision = 0;
+                if (*s == '*') {
+                    ++s, precision = VA_ARG(ap, s32);
+                    if (precision < 0)
+                        precision = -1;
                 } else {
-                    ap += 4;
-                    if (!(flags & 0x80)) {
-                        **(s32 **)(ap - 4) = cnt;
+                    while ((*s >= '0') && (*s <= '9'))
+                        precision = (precision * 10) + *s++ - '0';
+                }
+            }
+            switch (*s) {
+            case 'h':
+                if (*++s != 'h')
+                    flag |= F_H1;
+                else
+                    ++s, flag |= F_H2;
+                break;
+            case 'l':
+                if (*++s != 'l')
+                    flag |= F_L1;
+                else
+                    ++s, flag |= F_L2;
+                break;
+            }
+            switch (*s) {
+            case 'd':
+            case 'i':
+                goto put_integer;
+            case 'o':
+                radix = 8;
+                flag |= F_UNSIGNED;
+                goto put_integer;
+            case 'u':
+                flag |= F_UNSIGNED;
+                goto put_integer;
+            case 'X':
+                hex = 'A' - 10;
+                goto put_hexadecimal;
+            case 'x':
+                goto put_hexadecimal;
+            case 'p':
+                flag |= F_SHARP;
+                precision = 8;
+                goto put_hexadecimal;
+            case 'c':
+                if (precision >= 0)
+                    goto put_invalid;
+                {
+                    s32 c = VA_ARG(ap, s32);
+                    width -= 1;
+                    if (flag & F_MINUS) {
+                        func_020113c0(&str, (s8)c);
+                        func_020113f0(&str, ' ', width);
                     } else {
-                        s32 *q = *(s32 **)(ap - 4);
-                        q[0] = cnt;
-                        q[1] = cnt >> 31;
+                        s8 pad = (s8)((flag & F_ZERO) ? '0' : ' ');
+                        func_020113f0(&str, pad, width);
+                        func_020113c0(&str, (s8)c);
+                    }
+                    ++s;
+                }
+                break;
+            case 's': {
+                s32 n_bufs = 0;
+                const s8 *p_bufs = VA_ARG(ap, const s8 *);
+                if (precision < 0) {
+                    while (p_bufs[n_bufs])
+                        ++n_bufs;
+                } else {
+                    while ((n_bufs < precision) && p_bufs[n_bufs])
+                        ++n_bufs;
+                }
+                width -= n_bufs;
+                if (flag & F_MINUS) {
+                    func_02011444(&str, p_bufs, n_bufs);
+                    func_020113f0(&str, ' ', width);
+                } else {
+                    s8 pad = (s8)((flag & F_ZERO) ? '0' : ' ');
+                    func_020113f0(&str, pad, width);
+                    func_02011444(&str, p_bufs, n_bufs);
+                }
+                ++s;
+            } break;
+            case 'n': {
+                s32 count = str.p - str.start;
+                if (flag & F_H2)
+                    ;
+                else if (flag & F_H1)
+                    *VA_ARG(ap, s16 *) = (s16)count;
+                else if (flag & F_L2)
+                    *VA_ARG(ap, u64 *) = (u64)count;
+                else
+                    *VA_ARG(ap, s32 *) = count;
+            }
+                ++s;
+                break;
+            case '%':
+                if (p_start + 1 != s)
+                    goto put_invalid;
+                func_020113c0(&str, *s++);
+                break;
+            default:
+                goto put_invalid;
+            put_invalid:
+                func_02011444(&str, p_start, s - p_start);
+                break;
+            put_hexadecimal:
+                radix = 16;
+                flag |= F_UNSIGNED;
+            put_integer: {
+                u64 val = 0;
+                n_prefix = 0;
+                if (flag & F_MINUS)
+                    flag &= ~F_ZERO;
+                if (precision < 0)
+                    precision = 1;
+                else
+                    flag &= ~F_ZERO;
+                if (flag & F_UNSIGNED) {
+                    if (flag & F_H2)
+                        val = VA_ARG(ap, u8);
+                    else if (flag & F_H1)
+                        val = VA_ARG(ap, u16);
+                    else if (flag & F_L2)
+                        val = VA_ARG(ap, u64);
+                    else
+                        val = VA_ARG(ap, u32);
+                    flag &= ~(F_PLUS | F_BLANK);
+                    if (flag & F_SHARP) {
+                        if (radix == 16) {
+                            if (val != 0) {
+                                prefix[0] = (s8)(hex + ('x' - 'a' + 10));
+                                prefix[1] = '0';
+                                n_prefix = 2;
+                            }
+                        } else if (radix == 8) {
+                            prefix[0] = '0';
+                            n_prefix = 1;
+                        }
+                    }
+                } else {
+                    if (flag & F_H2)
+                        val = VA_ARG(ap, s8);
+                    else if (flag & F_H1)
+                        val = VA_ARG(ap, s16);
+                    else if (flag & F_L2)
+                        val = VA_ARG(ap, u64);
+                    else
+                        val = VA_ARG(ap, s32);
+                    if ((val >> 32) & 0x80000000) {
+                        val = ~val + 1;
+                        prefix[0] = '-';
+                        n_prefix = 1;
+                    } else {
+                        if (val || precision) {
+                            if (flag & F_PLUS) {
+                                prefix[0] = '+';
+                                n_prefix = 1;
+                            } else if (flag & F_BLANK) {
+                                prefix[0] = ' ';
+                                n_prefix = 1;
+                            }
+                        }
                     }
                 }
-            }
-            fmt++;
-            continue;
-        }
-        case '%':
-            if (pct + 1 == fmt) {
-                fmt++;
-                func_020113c0(&o, ch);
-                continue;
-            }
-            goto deflt;
-        default:
-        deflt:
-            func_02011444(&o, pct, fmt - pct);
-            continue;
-        }
-    hex:
-        flags |= 0x1000;
-        radix = 16;
-    number:
-        c = 0;
-        if (flags & 8) flags &= ~0x10;
-        if (prec >= 0) {
-            flags &= ~0x10;
-        } else {
-            prec = 1;
-        }
-        if (flags & 0x1000) {
-            if (flags & 0x100) {
-                v = *(u8 *)((ap += 4) - 4);
-            } else if (flags & 0x40) {
-                v = *(u16 *)((ap += 4) - 4);
-            } else if (flags & 0x80) {
-                v = *(u64 *)((ap += 8) - 8);
-            } else {
-                v = *(u32 *)((ap += 4) - 4);
-            }
-            flags &= ~3;
-            if (flags & 4) {
-                if (radix == 16) {
-                    if (v != 0) {
-                        pre[0] = letter + 0x21;
-                        pre[1] = '0';
-                        c = 2;
+                n_buf = 0;
+                switch (radix) {
+                case 8:
+                    while (val != 0) {
+                        s32 d = (s32)(val & 0x07);
+                        val >>= 3;
+                        buf[n_buf++] = (s8)(d + '0');
                     }
-                } else if (radix == 8) {
-                    pre[0] = '0';
-                    c = 1;
+                    break;
+                case 10:
+                    if ((val >> 32) == 0) {
+                        u32 v = (u32)val;
+                        while (v != 0) {
+                            u32 r = v / 10;
+                            s32 d = (s32)(v - (r * 10));
+                            v = r;
+                            buf[n_buf++] = (s8)(d + '0');
+                        }
+                    } else {
+                        while (val != 0) {
+                            u64 r = val / 10;
+                            s32 d = (s32)(val - (r * 10));
+                            val = r;
+                            buf[n_buf++] = (s8)(d + '0');
+                        }
+                    }
+                    break;
+                case 16:
+                    while (val != 0) {
+                        s32 d = (s32)(val & 0x0f);
+                        val >>= 4;
+                        buf[n_buf++] = (s8)((d < 10) ? (d + '0') : (d + hex));
+                    }
+                    break;
+                }
+                if ((n_prefix > 0) && (prefix[0] == '0')) {
+                    n_prefix = 0;
+                    buf[n_buf++] = '0';
                 }
             }
-        } else {
-            if (flags & 0x100) {
-                v = *(s8 *)((ap += 4) - 4);
-            } else if (flags & 0x40) {
-                v = *(s16 *)((ap += 4) - 4);
-            } else if (flags & 0x80) {
-                v = *(s64 *)((ap += 8) - 8);
-            } else {
-                v = *(s32 *)((ap += 4) - 4);
-            }
-            if ((v & 0x8000000000000000LL) != 0) {
-                u64 inverse = ~v;
-                pre[0] = '-';
-                v = inverse + 1;
-                c = 1;
-            } else if (!(v == 0 && prec == 0)) {
-                if (flags & 2) {
-                    pre[0] = '+';
-                    c = 1;
-                } else if (flags & 1) {
-                    pre[0] = ' ';
-                    c = 1;
+                goto put_to_stream;
+            put_to_stream: {
+                s32 n_pad = precision - n_buf;
+                if (flag & F_ZERO) {
+                    if (n_pad < width - n_buf - n_prefix)
+                        n_pad = width - n_buf - n_prefix;
                 }
+                if (n_pad > 0)
+                    width -= n_pad;
+                width -= n_prefix + n_buf;
+                if (!(flag & F_MINUS))
+                    func_020113f0(&str, ' ', width);
+                while (n_prefix > 0)
+                    func_020113c0(&str, prefix[--n_prefix]);
+                func_020113f0(&str, '0', n_pad);
+                while (n_buf > 0)
+                    func_020113c0(&str, buf[--n_buf]);
+                if (flag & F_MINUS)
+                    func_020113f0(&str, ' ', width);
+                ++s;
+            } break;
             }
         }
-        n = 0;
-        switch (radix) {
-        case 8:
-            if (v != 0) {
-                do {
-                    dig[n] = (u32)(v & 7) + '0';
-                    v >>= 3;
-                    n++;
-                } while (v != 0);
-            }
-            break;
-        case 10:
-            if ((v >> 32) == 0) {
-                u32 lo = (u32)v;
-                if (lo != 0) {
-                    do {
-                        u32 q = lo / 10;
-                        u32 rem = lo - q * 10;
-                        lo = q;
-                        dig[n++] = rem + '0';
-                    } while (lo != 0);
-                }
-            } else if (v != 0) {
-                do {
-                    q64 = _ll_udiv(v, 10);
-                    dig[n++] = (u32)(v - q64 * 10) + '0';
-                    v = q64;
-                } while ((u32)(q64 >> 32) != 0 || (u32)q64 != 0);
-            }
-            break;
-        case 16:
-            if (v != 0) {
-                do {
-                    s32 d = (u32)(v & 0xf);
-                    v >>= 4;
-                    radix = d >= 10 ? d + letter : d + '0';
-                    dig[n++] = radix;
-                    radix = 0;
-                } while ((u32)(v >> 32) != radix || (u32)v != radix);
-            }
-            break;
-        }
-        if (c > 0 && pre[0] == '0') {
-            dig[n++] = '0';
-            c = 0;
-        }
-        prec -= n;
-        if (flags & 0x10) {
-            s32 t = width - n - c;
-            if (prec < t) prec = t;
-        }
-        if (prec > 0) width -= prec;
-        width -= c + n;
-        left = flags & 8;
-        if (!left) func_020113f0(&o, ' ', width);
-        while (c > 0) {
-            c--;
-            func_020113c0(&o, pre[c]);
-        }
-        func_020113f0(&o, '0', prec);
-        while (n > 0) {
-            n--;
-            func_020113c0(&o, dig[n]);
-        }
-        if (left) func_020113f0(&o, ' ', width);
-        fmt++;
     }
-    if (o.n != 0) {
-        *o.p = 0;
-    } else if (max != 0) {
-        (o.start + max)[-1] = 0;
-    }
-    return (s32)(o.p - o.start);
+    if (str.n != 0)
+        *str.p = '\0';
+    else if (len != 0)
+        *(str.start + len - 1) = '\0';
+    return str.p - str.start;
 }

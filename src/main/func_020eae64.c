@@ -1,5 +1,6 @@
+#pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-#pragma opt_propagation off
+#pragma opt_common_subs off
 #include "types.h"
 
 typedef struct {
@@ -100,7 +101,6 @@ extern void func_02102d24(void);
 #define SV() (func_020bd270() + 0x2000)
 #define P data_02131aa0
 
-#pragma opt_strength_reduction off
 void func_020eae64(O *o)
 {
     Q q;
@@ -110,12 +110,12 @@ void func_020eae64(O *o)
     s32 x14;
     u32 cnt;
     s32 i;
+    s32 yo;
     s32 flag;
     s32 n;
     s32 v;
     s32 m;
     s32 xo;
-    s32 yo;
     s32 k;
     u16 t1;
     u32 t2;
@@ -241,10 +241,10 @@ c1:
             func_020ea9b0(t2, P[0x30 / 2], P[0x32 / 2], P[0x34 / 2], 8, 0, 6);
             n = func_020bacb8();
             m = func_020f638c();
-            func_020ea9b0(n, P[0x36 / 2], P[0x38 / 2], P[0x3a / 2], 2, 0, -1);
-            func_020ea9b0(m, P[0x3c / 2], P[0x3e / 2], P[0x40 / 2], 2, 0, 7);
             xo = 0;
             yo = 0;
+            func_020ea9b0(n, P[0x36 / 2], P[0x38 / 2], P[0x3a / 2], 2, 0, -1);
+            func_020ea9b0(m, P[0x3c / 2], P[0x3e / 2], P[0x40 / 2], 2, 0, 7);
             i = 0;
             goto c3;
         b3:
@@ -352,7 +352,7 @@ c1:
                     if (data_0211e2d4[1] != -1) func_0205361c(data_0211e2d8);
                 }
             }
-            data_021318ec.f8 += 0x424;
+            data_021318ec.f8 = (s32)((u32)data_021318ec.f8 + 0x424u);
             if (data_021318ec.f8 >= 0x100000) data_021318ec.f8 = 0;
             func_020883f4(2, 0, data_021318ec.f8 >> 12);
         }

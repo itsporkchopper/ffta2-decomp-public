@@ -56,6 +56,20 @@ class InitSplitTests(unittest.TestCase):
         join = out["join n's first assignment into its declaration"]
         self.assertIn("    s32 n = 3;\n    use(p + n);", join)
 
+    def test_split_does_not_cross_later_initializers(self):
+        m = search.Search.__new__(search.Search)
+        m.func = "subject"
+        m.asr = False
+        calls = HEAD + ("extern s32 ga(void);\nextern s32 gb(void);\n"
+                        "s32 subject(void)\n{\n    s32 a = ga();\n    s32 b = gb();\n    return a + b;\n}\n")
+        whys = [w for _, w in m.mutations(calls)]
+        self.assertNotIn("split a's initializer after the declarations", whys)
+        self.assertIn("split b's initializer after the declarations", whys)
+        dep = HEAD + "s32 subject(void)\n{\n    s32 a = 1;\n    s32 b = a;\n    return a + b;\n}\n"
+        self.assertNotIn("split a's initializer after the declarations", [w for _, w in m.mutations(dep)])
+        lit = HEAD + "s32 subject(void)\n{\n    s32 a = get()[0];\n    s32 b = 0x10;\n    return a + b;\n}\n"
+        self.assertIn("split a's initializer after the declarations", [w for _, w in m.mutations(lit)])
+
 
 def merges(source):
     m = search.Search.__new__(search.Search)

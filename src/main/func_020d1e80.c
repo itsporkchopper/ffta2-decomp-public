@@ -51,11 +51,15 @@ extern void func_020d1d6c(O *, S *, C *, u32, u32, u32);
 void func_020d1e80(S *s)
 {
     volatile u32 dead;
+    u32 ib0;
+    u32 ib4;
+    u32 ib5;
+    u32 ib6;
     u32 va;
     u32 zb;
-    u32 cg;
     u32 vb;
     O *o;
+    u32 cg;
     u32 yb;
     s32 col;
     u8 *g;
@@ -63,17 +67,26 @@ void func_020d1e80(S *s)
     C *e;
     C *eb;
     u32 cb;
-    u32 xa;
     u32 ya;
     Q t1, t2;
     Q *qp;
     u32 cr;
-    u32 ib;
-    u32 ia;
     u32 v;
     u32 xb;
-    u32 lp;
     u32 ic;
+    u32 xa_0;
+    u32 xa_1;
+    u32 xa_2;
+    u32 xa_3;
+    u32 lp_4;
+    u32 ia_5;
+    u32 xa_5;
+    u32 ia_6;
+    u32 xa_6;
+    u32 z7;
+    u32 z8;
+    u32 xa_7;
+    u32 xa_8;
     g = (u8 *)func_020672ec();
     o = s->f10;
     if (data_021315cc.f0 != 0) {
@@ -112,43 +125,43 @@ void func_020d1e80(S *s)
     if (o->f_fd == 0) {
         switch (o->f_fc) {
         case 0:
-            xa = *(u32 *)(g + 0xc358);
+            xa_0 = *(u32 *)(g + 0xc358);
             goto c0;
         b0:
-            func_020d1d28(o, s, xa, col);
-            xa = *(u32 *)xa;
+            func_020d1d28(o, s, xa_0, col);
+            xa_0 = *(u32 *)xa_0;
         c0:
-            if (xa != 0) goto b0;
+            if (xa_0 != 0) goto b0;
             return;
         case 1:
-            xa = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
-            if (xa == 0) return;
-            func_020d1d28(o, s, xa, col);
+            xa_1 = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
+            if (xa_1 == 0) return;
+            func_020d1d28(o, s, xa_1, col);
             return;
         case 2:
-            xa = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(*(s8 *)(s->f4 + 0x10b))));
-            if (xa == 0) return;
-            func_020d1d28(o, s, xa, col);
+            xa_2 = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(*(s8 *)(s->f4 + 0x10b))));
+            if (xa_2 == 0) return;
+            func_020d1d28(o, s, xa_2, col);
             return;
         case 3:
-            xa = func_02029d7c(*(s8 *)(s->f4 + 0x10b));
+            xa_3 = func_02029d7c(*(s8 *)(s->f4 + 0x10b));
             ya = func_02029dd8(*(s8 *)(s->f4 + 0x10b));
-            xa = func_02086670(xa);
+            xa_3 = func_02086670(xa_3);
             ya = func_02086670(ya);
-            xa = func_0205d828(g + 0x1b8 + 0x9c00, xa);
+            xa_3 = func_0205d828(g + 0x1b8 + 0x9c00, xa_3);
             ya = func_0205d828(g + 0x1b8 + 0x9c00, ya);
-            if (xa == 0) return;
-            func_020d1d28(o, s, xa, col);
+            if (xa_3 == 0) return;
+            func_020d1d28(o, s, xa_3, col);
             if (ya == 0) return;
             func_020d1d28(o, s, ya, col);
             return;
         case 4:
             za = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
-            lp = *(u32 *)(g + 0xc358);
+            lp_4 = *(u32 *)(g + 0xc358);
             goto c4;
         b4:
-            if (lp == za) {
-                lp = *(u32 *)lp;
+            if (lp_4 == za) {
+                lp_4 = *(u32 *)lp_4;
                 goto c4;
             }
             ic = 0;
@@ -159,86 +172,84 @@ void func_020d1e80(S *s)
                 ic = data_021289dc->n;
                 goto ei4;
             }
-            if (lp == func_0205d828(g + 0x1b8 + 0x9c00, va)) goto ei4;
+            if (lp_4 == func_0205d828(g + 0x1b8 + 0x9c00, va)) goto ei4;
             ic++;
         ci4:
             if (ic < data_021289dc->n) goto bi4;
         ei4:
             if (ic < data_021289dc->n) {
-                lp = *(u32 *)lp;
+                lp_4 = *(u32 *)lp_4;
                 goto c4;
             }
-            func_020d1d28(o, s, lp, col);
-            lp = *(u32 *)lp;
+            func_020d1d28(o, s, lp_4, col);
+            lp_4 = *(u32 *)lp_4;
         c4:
-            if (lp != 0) goto b4;
+            if (lp_4 != 0) goto b4;
             return;
         case 5:
-            ia = 0;
+            ia_5 = 0;
             goto c5;
         b5:
-            xa = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(ia)));
-            if (xa == 0) return;
-            func_020d1d28(o, s, xa, col);
-            ia++;
+            xa_5 = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(ia_5)));
+            if (xa_5 == 0) return;
+            func_020d1d28(o, s, xa_5, col);
+            ia_5++;
         c5:
-            if (ia < data_021289dc->n) goto b5;
+            if (ia_5 < data_021289dc->n) goto b5;
             return;
         case 6:
-            xa = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
-            if (xa == 0) return;
-            func_020d1d28(o, s, xa, col);
-            ia = 0;
+            xa_6 = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
+            if (xa_6 == 0) return;
+            func_020d1d28(o, s, xa_6, col);
+            ia_6 = 0;
             goto c6;
         b6:
-            xa = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(ia)));
-            if (xa == 0) return;
-            func_020d1d28(o, s, xa, col);
-            ia++;
+            xa_6 = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(ia_6)));
+            if (xa_6 == 0) return;
+            func_020d1d28(o, s, xa_6, col);
+            ia_6++;
         c6:
-            if (ia < data_021289dc->n) goto b6;
+            if (ia_6 < data_021289dc->n) goto b6;
             return;
         case 7:
-            za = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
-            xa = *(u32 *)(g + 0xc358);
-            g = (u8 *)za;
+            z7 = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
+            xa_7 = *(u32 *)(g + 0xc358);
             goto c7;
         b7:
-            func_020d0fe0(s, xa);
-            if (xa != (u32)g) func_020d1d28(o, s, xa, col);
-            xa = *(u32 *)xa;
+            func_020d0fe0(s, xa_7);
+            if (xa_7 != z7) func_020d1d28(o, s, xa_7, col);
+            xa_7 = *(u32 *)xa_7;
         c7:
-            if (xa != 0) goto b7;
+            if (xa_7 != 0) goto b7;
             return;
         case 8:
-            za = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(*(s8 *)(s->f4 + 0x10b))));
-            xa = *(u32 *)(g + 0xc358);
-            g = (u8 *)za;
+            z8 = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(*(s8 *)(s->f4 + 0x10b))));
+            xa_8 = *(u32 *)(g + 0xc358);
             goto c8;
         b8:
-            func_020d0fe0(s, xa);
-            if (xa != (u32)g) func_020d1d28(o, s, xa, col);
-            xa = *(u32 *)xa;
+            func_020d0fe0(s, xa_8);
+            if (xa_8 != z8) func_020d1d28(o, s, xa_8, col);
+            xa_8 = *(u32 *)xa_8;
         c8:
-            if (xa != 0) goto b8;
+            if (xa_8 != 0) goto b8;
             return;
         }
     } else {
     if (o->f_fd != 1) return;
-    cg = (u8)((col & 0x3e0) >> 5);
     cb = col & 0x1f;
+    cg = (u8)((col & 0x3e0) >> 5);
     cr = (u8)((col & 0x7c00) >> 10);
     switch (o->f_fc) {
     case 0:
-        eb = s->e;
-        ib = 0;
+        ib0 = 0;
         goto d0c;
     d0b:
-        if (eb[ib].f0 == 0) return;
-        func_020d1d6c(o, s, &eb[ib], cb, cg, cr);
-        ib++;
+        eb = &s->e[ib0];
+        if (eb->f0 == 0) return;
+        func_020d1d6c(o, s, eb, cb, cg, cr);
+        ib0++;
     d0c:
-        if (ib < 0x12) goto d0b;
+        if (ib0 < 0x12) goto d0b;
         return;
     case 1:
         xb = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
@@ -279,16 +290,16 @@ void func_020d1e80(S *s)
             xb = *(u32 *)xb;
             goto e4c;
         }
-        ib = 0;
+        ib4 = 0;
         goto e4ic;
     e4ib:
-        vb = func_02086670(func_02029dd8(ib));
+        vb = func_02086670(func_02029dd8(ib4));
         if (xb == func_0205d828(g + 0x1b8 + 0x9c00, vb)) goto e4ie;
-        ib++;
+        ib4++;
     e4ic:
-        if (ib < data_021289dc->n) goto e4ib;
+        if (ib4 < data_021289dc->n) goto e4ib;
     e4ie:
-        if (ib < data_021289dc->n) {
+        if (ib4 < data_021289dc->n) {
             xb = *(u32 *)xb;
             goto e4c;
         }
@@ -300,17 +311,17 @@ void func_020d1e80(S *s)
         if (xb != 0) goto e4b;
         return;
     case 5:
-        ib = 0;
+        ib5 = 0;
         goto e5c;
     e5b:
-        xb = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(ib)));
+        xb = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(ib5)));
         if (xb == 0) return;
         eb = func_020d0fe0(s, xb);
         if (eb == 0) return;
         func_020d1d6c(o, s, eb, cb, cg, cr);
-        ib++;
+        ib5++;
     e5c:
-        if (ib < data_021289dc->n) goto e5b;
+        if (ib5 < data_021289dc->n) goto e5b;
         return;
     case 6:
         xb = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
@@ -318,17 +329,17 @@ void func_020d1e80(S *s)
         eb = func_020d0fe0(s, xb);
         if (eb == 0) return;
         func_020d1d6c(o, s, eb, cb, cg, cr);
-        ib = 0;
+        ib6 = 0;
         goto e6c;
     e6b:
-        xb = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(ib)));
+        xb = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(ib6)));
         if (xb == 0) return;
         eb = func_020d0fe0(s, xb);
         if (eb == 0) return;
         func_020d1d6c(o, s, eb, cb, cg, cr);
-        ib++;
+        ib6++;
     e6c:
-        if (ib < data_021289dc->n) goto e6b;
+        if (ib6 < data_021289dc->n) goto e6b;
         return;
     case 7:
         zb = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));

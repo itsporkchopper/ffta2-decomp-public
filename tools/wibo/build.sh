@@ -4,8 +4,9 @@
 # from the guest TEB (fs:[0xE10]) without leaving 32-bit mode, as Windows
 # does. mwldarm calls TlsGetValue constantly; under Rosetta every call into
 # wibo's host code is two mode switches (LJMP64/LJMP32), and they were most
-# of the link time. Measured on the full link at load ~75: same arm9.o and
-# overlay .bin bytes, 83 s CPU instead of 8+ min.
+# of the link time. Measured on the full link at load ~75 (2026-10-26):
+# identical arm9.o and 21 .bin files; 83 s CPU and 265 s wall, against
+# 1090 s CPU and 2505 s wall for the stock 1.2.0 release.
 #
 #   sh tools/wibo/build.sh OUT     clones, patches and builds into a temp
 #                                  directory, copies the binary to OUT
