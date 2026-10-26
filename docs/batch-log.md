@@ -2217,3 +2217,12 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   explicit same-offset union can remove them while preserving payloads and
   widths; verify layouts, whole-object users and all bit patterns before
   adoption.
+- Batch 900 (near, 1/15): Preserve full byte row counts with complete
+  object views at the original pointer-table offsets; a one-element
+  trailing flag array was too small. Signed halfword grid scaling by32 can
+  use bounded multiplication instead of a negative signed left shift. No
+  new matches; one preexisting match preserved.
+- Batch 901 (near, 2/15): Keep full input words through bounds checks and
+  packing. Unsigned additions before original halfword stores preserve
+  word wrapping; signed-halfword coordinate multiplication by4096 stays
+  within signed32. No new matches; two preexisting matches preserved.
