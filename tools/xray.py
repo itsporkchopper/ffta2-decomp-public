@@ -620,7 +620,7 @@ def whatif_merge(p: Pass, want: dict, limit: int = 8, deadline: float = None) ->
         for b in vs[i + 1:]:
             if a not in bad and b not in bad:
                 continue
-            if deadline and time.time() > deadline:
+            if deadline and time.monotonic() > deadline:
                 whatif.stopped = True
                 return sorted(out)[:limit]
             if want[a] != want[b] or b in p.nodes[a]["adj"] or (actual.get(a) == want[a] and actual.get(b) == want[b]):
@@ -655,7 +655,7 @@ def whatif(p: Pass, want: dict, limit: int = 8, deadline: float = None) -> list:
     import time
     for v in sorted(cands):
         vs = sorted(cands | {u for u in p.nodes[v]["adj"] if u in p.nodes})
-        if deadline and time.time() > deadline:
+        if deadline and time.monotonic() > deadline:
             whatif.stopped = True
             break
         for u in vs:
@@ -688,7 +688,7 @@ def whatif_edges(p: Pass, want: dict, limit: int = 8, deadline: float = None) ->
         if len(nb) <= 24:
             combos += list(itertools.combinations(nb, 2))
         for c in combos:
-            if deadline and time.time() > deadline:
+            if deadline and time.monotonic() > deadline:
                 whatif.stopped = True
                 break
             drop = {frozenset((v, u)) for u in c}
@@ -804,7 +804,7 @@ def analyse(func: str, src: Path | None, seconds: float = 20) -> dict:
                bad=mismatches(actual, want), moves=[])
     if out["bad"] and out["simok"]:
         whatif.stopped = False
-        out["moves"] = whatif(p, want, limit=12, deadline=time.time() + seconds)
+        out["moves"] = whatif(p, want, limit=12, deadline=time.monotonic() + seconds)
     return out
 
 
@@ -860,7 +860,7 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
         return 0
     import time
     whatif.stopped = False
-    deadline = time.time() + WHATIF_SECONDS
+    deadline = time.monotonic() + WHATIF_SECONDS
     moves = whatif(p, want, deadline=deadline)
     if moves:
         print("renumberings that help (a later vreg number is pushed later in its sweep, so colored earlier):")
