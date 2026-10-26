@@ -37,7 +37,7 @@ extern void func_02009594(void *p, s32 v, s32 n);
 extern void func_02001ec0(void *p);
 
 #pragma opt_lifetimes off
-#define TAIL out->x = (s32)((u32)out->x + (u32)m->x); out->y = (s32)((u32)out->y + (u32)m->y); out->z = (s32)((u32)out->z + (u32)m->z); return 1
+#define TAIL out->x += m->x; out->y += m->y; out->z += m->z; return 1
 s32 func_02029ef0(A *a, S *self, M *m, V *out)
 {
     s16 vv[4];
@@ -52,8 +52,8 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
         if (func_0208f200()) {
             s16 sx, sy, sz;
             func_0208a5f0(&sx, &sy, &sz, 7, 7);
-            out->x = (s32)((u32)out->x + (u32)((sx * 4096) / 100));
-            out->y = (s32)((u32)out->y - (u32)((sy * 4096) / 100));
+            out->x += (sx << 12) / 100;
+            out->y -= (sy << 12) / 100;
             out->z = func_02017f20(_dflt(out->z) + 128.0 * (0.2 * _dflt(sz)));
         }
         return 1;
@@ -66,14 +66,14 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
         if (func_020f97d8() == 0) {
             s16 sx, sy;
             func_0208fac0(&sx, &sy);
-            out->x = (s32)((u32)out->x + (u32)(((sx + 0x80) * 4096) / 100));
-            out->y = (s32)((u32)out->y - (u32)(((sy + 0x60) * 4096) / 100));
+            out->x += ((sx + 0x80) << 12) / 100;
+            out->y -= ((sy + 0x60) << 12) / 100;
             out->z = 0x14000;
         }
         return 1;
     case 7:
         if (func_020f97d8() == 0) goto L_6;
-        out->y = (s32)((u32)out->y + 0x1eb8u);
+        out->y += 0x1eb8;
         return 1;
     case 8:
         if (func_020f97d8() == 0) goto L_6;
@@ -118,9 +118,9 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
                     func_0208a5f0(&vx, &vy, &vz, p, q);
                 }
                 MINIT;
-                m->x = (vx * 4096) / 100;
-                m->y = ((-vy) * 4096) / 100;
-                m->z = func_02017f20(0.2 * _dflt(vz * 128));
+                m->x = (vx << 12) / 100;
+                m->y = ((-vy) << 12) / 100;
+                m->z = func_02017f20(0.2 * _dflt(vz << 7));
                 m->w = 0x1000;
                 m->fl = 1;
             }
@@ -143,9 +143,9 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
                     func_0208a5f0(&vx, &vy, &vz, p, q);
                 }
                 MINIT;
-                m->x = (vx * 4096) / 100;
-                m->y = ((-vy) * 4096) / 100;
-                m->z = func_02017f20(0.2 * _dflt(vz * 128));
+                m->x = (vx << 12) / 100;
+                m->y = ((-vy) << 12) / 100;
+                m->z = func_02017f20(0.2 * _dflt(vz << 7));
                 m->w = 0x1000;
                 m->fl = 1;
             }
@@ -159,7 +159,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
     L_5a8:
         if (m->fl == 0 || data_021289dc->b3 == 1 || a->f3e == 1) {
             if (func_0208f200()) {
-                u8 *h = func_0205d828((u8 *)((u32)func_020672ec() + 0x1b8u + 0x9c00u), r7);
+                u8 *h = func_0205d828((u8 *)(func_020672ec() + 0x1b8 + 0x9c00), r7);
                 u8 p, q;
                 s8 q1 = 0, q0 = 0;
                 s32 neg = -1;
@@ -169,7 +169,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
                 case 0:
                     func_0206deec(r7, vv);
                     q1 = func_020b6140(r7, 0x83);
-                    if ((u8)((u32)k + 0xfeu) <= 1) q1 = -q1;
+                    if ((u8)(k + 0xfe) <= 1) q1 = -q1;
                     q0 = func_020b6140(r7, 0x84);
                     break;
                 case 1: {
@@ -180,13 +180,13 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
                 case 2:
                     func_0206df28(r7, vv);
                     q1 = func_020b6140(r7, 0x85);
-                    if ((u8)((u32)k + 0xfeu) <= 1) q1 = -q1;
+                    if ((u8)(k + 0xfe) <= 1) q1 = -q1;
                     q0 = func_020b6140(r7, 0x86);
                     break;
                 case 3:
                     func_0206df28(r7, vv);
                     q1 = func_020b6140(r7, 0x81);
-                    if ((u8)((u32)k + 0xfeu) <= 1) q1 = -q1;
+                    if ((u8)(k + 0xfe) <= 1) q1 = -q1;
                     q0 = func_020b6140(r7, 0x82);
                     if (k == 1 || k == 3) q0 += 8;
                     break;
@@ -215,8 +215,8 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
                     }
                 }
                 MINIT;
-                m->x = (vv[0] * 4096) / 100;
-                m->y = ((-vv[1]) * 4096) / 100;
+                m->x = (vv[0] << 12) / 100;
+                m->y = ((-vv[1]) << 12) / 100;
                 m->z = func_02017f20(128.0 * (0.2 * _dflt(vv[2])));
                 m->w = 0x1000;
             }
@@ -237,12 +237,12 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
             s32 minx, maxx, miny, maxy, maxz;
             s16 sx, sy, sz;
             base = func_020672ec();
-            base = (s32)((u32)base + 0x1b8u);
+            base += 0x1b8;
             i = 0;
             goto L3c;
         L3b:
             {
-                u8 *h = func_0205d828((u8 *)((u32)base + 0x9c00u), func_02086670(func_02029dd8(i)));
+                u8 *h = func_0205d828((u8 *)(base + 0x9c00), func_02086670(func_02029dd8(i)));
                 if (h != 0) {
                     u8 p, q;
                     func_0205d9b0(h, &p, &q);
@@ -267,9 +267,9 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
             sy = miny + (maxy - miny) / 2;
             sz = maxz;
             MINIT;
-            m->x = (sx * 4096) / 100;
-            m->y = ((-sy) * 4096) / 100;
-            m->z = func_02017f20(0.2 * _dflt(maxz * 128));
+            m->x = (sx << 12) / 100;
+            m->y = ((-sy) << 12) / 100;
+            m->z = func_02017f20(0.2 * _dflt(maxz << 7));
             m->w = 0x1000;
             m->fl = 1;
         }
