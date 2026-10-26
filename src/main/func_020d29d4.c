@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_lifetimes off
+#pragma opt_propagation off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 
@@ -109,7 +110,6 @@ void func_020d29d4(S *self)
     void *t2;
     void *o;
     u8 idx;
-    u8 j;
     E *e;
     u8 i;
     void *t;
@@ -125,8 +125,7 @@ void func_020d29d4(S *self)
         if (e == 0 || e->p0 == 0) goto fin;
         BLK_HEAD(e, f)
             bufs[i] = func_02030214(e->c, 2);
-            d = ((u16 * volatile *)bufs)[i];
-            COPY(e, d, *(u32 *)((u8 *)self + i * 0x14 + 0x228))
+            COPY(e, bufs[i], *(u32 *)((u8 *)self + i * 0x14 + 0x228))
             BLK_SHOW(e, i)
         BLK_TAIL(e, f)
         i++;
@@ -141,8 +140,7 @@ void func_020d29d4(S *self)
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
             bufs[0] = func_02030214(e->c, 2);
-            d = bufs[0];
-            COPY(e, d, e->c)
+            COPY(e, bufs[0], e->c)
             BLK_SHOW(e, 0)
         BLK_TAIL(e, f)
         goto fin;
@@ -153,8 +151,7 @@ void func_020d29d4(S *self)
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
             bufs[0] = func_02030214(e->c, 2);
-            d = bufs[0];
-            COPY(e, d, e->c)
+            COPY(e, bufs[0], e->c)
             BLK_SHOW(e, 0)
         BLK_TAIL(e, f)
         goto fin;
@@ -172,8 +169,7 @@ void func_020d29d4(S *self)
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
             bufs[0] = func_02030214(e->c, 2);
-            d = bufs[0];
-            COPY(e, d, e->c)
+            COPY(e, bufs[0], e->c)
             BLK_SHOW(e, 0)
         BLK_TAIL(e, f)
         if (t2 == 0) goto fin;
@@ -181,8 +177,7 @@ void func_020d29d4(S *self)
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
             bufs[1] = func_02030214(e->c, 2);
-            d = bufs[1];
-            COPY(e, d, e->c)
+            COPY(e, bufs[1], e->c)
             BLK_SHOW(e, 1)
         BLK_TAIL(e, f)
         goto fin;
@@ -196,22 +191,22 @@ void func_020d29d4(S *self)
             it = it->next;
             goto c4;
         }
-        j = 0;
+        i = 0;
         goto cj;
     bj:
         {
-            s32 v = func_02086670(func_02029dd8(j));
+            s32 v = func_02086670(func_02029dd8(i));
             if (v == 0) {
-                j = data_021289dc->n;
+                i = data_021289dc->n;
                 goto xj;
             }
             if (it == func_0205d828(g + 0x1b8 + 0x9c00, v)) goto xj;
-            j++;
+            i++;
         }
     cj:
-        if (j < data_021289dc->n) goto bj;
+        if (i < data_021289dc->n) goto bj;
     xj:
-        if (j < data_021289dc->n) {
+        if (i < data_021289dc->n) {
             it = it->next;
             goto c4;
         }
@@ -219,8 +214,7 @@ void func_020d29d4(S *self)
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
             bufs[idx] = func_02030214(e->c, 2);
-            d = ((u16 * volatile *)bufs)[idx];
-            COPY(e, d, e->c)
+            COPY(e, bufs[idx], e->c)
             BLK_SHOW(e, idx)
             idx++;
         BLK_TAIL(e, f)
@@ -239,8 +233,7 @@ void func_020d29d4(S *self)
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
             bufs[i] = func_02030214(e->c, 2);
-            d = ((u16 * volatile *)bufs)[i];
-            COPY(e, d, e->c)
+            COPY(e, bufs[i], e->c)
             BLK_SHOW(e, i)
         BLK_TAIL(e, f)
         i++;
@@ -255,8 +248,7 @@ void func_020d29d4(S *self)
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
             bufs[0] = func_02030214(e->c, 2);
-            d = bufs[0];
-            COPY(e, d, e->c)
+            COPY(e, bufs[0], e->c)
             BLK_SHOW(e, 0)
         BLK_TAIL(e, f)
         i = 0;
@@ -268,8 +260,7 @@ void func_020d29d4(S *self)
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
             bufs[i + 1] = func_02030214(e->c, 2);
-            d = ((u16 * volatile *)bufs)[i + 1];
-            COPY(e, d, e->c)
+            COPY(e, bufs[i + 1], e->c)
             BLK_SHOW(e, i + 1)
         BLK_TAIL(e, f)
         i++;
@@ -280,18 +271,17 @@ void func_020d29d4(S *self)
     case 7:
         t = OBJ(func_02029d7c, (s8)SEL(self));
         it = *(N **)(g + 0xc000 + 0x358);
-        idx = 0;
+        i = 0;
         goto c7;
     b7:
         if (it != t) {
             e = func_020d0fe0(self, it);
             if (e == 0) goto fin;
             BLK_HEAD(e, f)
-                bufs[idx] = func_02030214(e->c, 2);
-                d = ((u16 * volatile *)bufs)[idx];
-                COPY(e, d, e->c)
-                BLK_SHOW(e, idx)
-                idx++;
+                bufs[i] = func_02030214(e->c, 2);
+                COPY(e, bufs[i], e->c)
+                BLK_SHOW(e, i)
+                i++;
             BLK_TAIL(e, f)
         }
         it = it->next;
@@ -302,18 +292,17 @@ void func_020d29d4(S *self)
     case 8:
         t = OBJ(func_02029dd8, (s8)SEL(self));
         it = *(N **)(g + 0xc000 + 0x358);
-        idx = 0;
+        i = 0;
         goto c8;
     b8:
         if (it != t) {
             e = func_020d0fe0(self, it);
             if (e == 0) goto fin;
             BLK_HEAD(e, f)
-                bufs[idx] = func_02030214(e->c, 2);
-                d = ((u16 * volatile *)bufs)[idx];
-                COPY(e, d, e->c)
-                BLK_SHOW(e, idx)
-                idx++;
+                bufs[i] = func_02030214(e->c, 2);
+                COPY(e, bufs[i], e->c)
+                BLK_SHOW(e, i)
+                i++;
             BLK_TAIL(e, f)
         }
         it = it->next;
@@ -323,18 +312,18 @@ void func_020d29d4(S *self)
     }
 fin:
     i = 0;
+    e = (E *)((u8 *)self + 0x220);
+    it = (N *)((u8 *)self + 0x224);
     goto cleanup_cond;
 cleanup_body:
-    {
-        E *free = &self->a[i];
-        if (free->p4 != 0) {
-            func_02030454(free->p4);
-            free->p4 = 0;
-        }
-        if (free->p8 != 0) {
-            func_02030454(free->p8);
-            free->p8 = 0;
-        }
+    if (*(u16 **)((u8 *)e + i * 0x14) != 0) {
+        func_02030454(*(u16 **)((u8 *)e + i * 0x14));
+        *(u16 **)((u8 *)e + i * 0x14) = 0;
+    }
+    if (*(void **)((u8 *)it + i * 0x14) != 0) {
+        void **pp = (void **)((u8 *)it + i * 0x14);
+        func_02030454(*(void **)((u8 *)it + i * 0x14));
+        *pp = 0;
     }
     i++;
 cleanup_cond:
