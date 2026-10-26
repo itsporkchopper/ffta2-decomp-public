@@ -1601,5 +1601,8 @@ def main(argv):
 if __name__ == "__main__":
     # Searches run for many minutes beside landings and one-off checks; at a
     # lower priority they leave the CPU to those first (FFTA2_NICE=0: normal).
-    os.nice(int(os.environ.get("FFTA2_NICE", "10")))
+    try:
+        os.nice(int(os.environ.get("FFTA2_NICE", "10")))
+    except OSError:
+        pass  # already at or near the lowest priority (a niced parent shell)
     sys.exit(main(sys.argv[1:]))
