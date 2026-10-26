@@ -1,4 +1,5 @@
 #include "types.h"
+typedef struct { u8 b0 : 1; } Bit0;
 
 extern u8 *data_ov005_02138dc0;
 extern s8 data_021318a4;
@@ -30,7 +31,6 @@ extern void func_02102670(void *, s32);
 } while (0)
 
 #pragma opt_lifetimes off
-#pragma opt_loop_invariants off
 void func_ov005_02135004(s32 a, s32 b, s32 c)
 {
     u8 *g;
@@ -41,10 +41,10 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
     s32 t;
     s32 v;
     s32 off;
-    s32 w;
-    s32 icon;
     u8 *q;
+    s32 icon;
     s32 m1;
+    s32 w;
     u16 *r8;
 
     q = func_020e89a0();
@@ -66,8 +66,8 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
         PUSH(r);
     }
     if (b != 0) {
-        icon = 0;
         t = func_020d0c50(0x16);
+        icon = 0;
         if (t <= 10) {
             switch (t) {
             case 0: case 1: break;
@@ -180,10 +180,10 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
         if (a == 0) {
             if (w != 0) {
                 icon = 0x3ea2;
-                if (data_021318a4 != 0 && x8 == 0 && (q[0x9c] & 1)) goto have;
-                if (*(s8 *)(data_ov005_02138dc0 + i + 0x3d4) != 0 && x8 == 0 && (q[0x9c] & 1)) goto have;
+                if (data_021318a4 != 0 && x8 == 0 && (((Bit0 *)(q + 0x9c))->b0)) goto have;
+                if (*(s8 *)(data_ov005_02138dc0 + i + 0x3d4) != 0 && x8 == 0 && (((Bit0 *)(q + 0x9c))->b0)) goto have;
                 t = q[v + 0x14];
-                if ((q[0x9c] & 1) == 0) t = func_020e88e8(v);
+                if ((((Bit0 *)(q + 0x9c))->b0) == 0) t = func_020e88e8(v);
                 if (t == 0x20) icon = 0x32e8;
                 else icon = t + 0x2c8 + 0x3000;
             }
