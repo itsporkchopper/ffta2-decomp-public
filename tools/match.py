@@ -181,7 +181,9 @@ def objdump_words(code: bytes, base: int, thumb: bool) -> list[str]:
     with tempfile.NamedTemporaryFile(suffix=".bin", delete=False) as f:
         f.write(code)
         p = f.name
-    args = ["arm-none-eabi-objdump", "-D", "-b", "binary", "-m", "armv5te", f"--adjust-vma=0x{base:x}"]
+    # -z: keep runs of zero words (objdump otherwise collapses them to "..."),
+    # which shifted the side-by-side listing after a pool of zeros.
+    args = ["arm-none-eabi-objdump", "-D", "-z", "-b", "binary", "-m", "armv5te", f"--adjust-vma=0x{base:x}"]
     if thumb:
         args.append("-Mforce-thumb")
     out = subprocess.run(args + [p], capture_output=True, text=True).stdout
@@ -490,7 +492,7 @@ def score_detail(func: str, src: Path | None, mwcc: str, obj: Path | None = None
         m = re.match(r"^[! ]\s*[0-9a-f]+ (.*?)\s*\| ?(.*)$", line)
         if m:
             a, b = m.group(1).strip(), m.group(2).strip()
-            if line.startswith(" ") and a and not b:
+            if line.startswith(" ") and a:
                 # Pool words check accepted via relocation: ours disassembles blank.
                 b = a
             if a:

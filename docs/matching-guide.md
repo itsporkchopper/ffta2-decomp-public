@@ -201,6 +201,13 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Register swap between locals or params (lifetimes on)
 
+- An instruction short where the ROM keeps a value in a callee-saved
+  register (e.g. `ldrb r5,[r6,#1]` ... `mov r0,r5` around a call): the
+  original reused an existing local instead of declaring a fresh one.
+  Reuse the earlier local of the same type whose last use comes before
+  (`nm = r6->b1;` instead of `u32 s; s = r6->b1;`); search.py's mutate
+  mode tries these merges. Closed three size gaps in func_020e40bc
+  (batch 939, far-big team pilot); func_020a88d8 180 -> 167.
 - Replace raw byte offsets and integer list handles with a verified node
   layout and typed list-head pointers. In func_020ee5f0, the Q layout
   shared with func_020415ec/func_02041624, plus the exact two-argument
