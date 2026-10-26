@@ -2889,3 +2889,23 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   inside each branch (`{ s32 a = (p10 != 0); s32 b = (wp->f8 == 2); f(...,
   b, a, ...); }`), where function-level locals, inline expressions and
   every name/type/order combination did not.
+- Batch 948 (near, 6/15): Narrow types on spilled params/locals change
+  post-RA spill scheduling: spill stores/reloads of a narrow param are
+  ordered like memory ops (matched func_020a67a4 s16 x,s16 y,u8 fl;
+  func_020934d0 u8 y + u16 h; func_020c9ae8 u16 t; func_020b6b4c u8 b14
+  plus u8 callee return). Check the callers' and callees' types, then try
+  every narrowing combination of the spilled params. xray what-ifs map
+  straight to source: 'merge vN into an existing local' matched
+  func_02050fd8 (a = o->w14; reuse a multiply-assigned s32), and 'make it
+  live across blocks' matched func_020af900 (assign the local in both
+  if/else arms). xray sched: score-2 diffs often come from post-RA blocks
+  (spill code). Check the pressure flag (press 1) and the uncovers key:
+  moving a statement can change the register pressure and with it the pre-
+  RA order of another call's arguments (func_0208ce30). func_020934d0
+  deliberately reverses batch 901's fullword y: u8 x/y (byte stores to
+  *oa/*ob, cx/cy reloaded from u8 fields, sibling func_02093240 declares
+  func_020932d4 coords u8) and u16 h (func_020c610c passes u16 n); s16 x/y
+  also match. Callers' extern prototypes (func_020c610c u32 b,c;
+  func_020c9e0c void *t; func_020a6fd4 s32 x,y,fl) were left alone.
+  func_020b6b4c keeps the draft's 3-arg func_020b7728 call: the ROM sets
+  r2 (s25), the callee reads only r0/r1.
