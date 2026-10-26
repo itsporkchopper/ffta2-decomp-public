@@ -84,64 +84,104 @@ extern u16 *func_020d62c4(void *a);
     (t)->g = func_02030214(((t)->n >> 1) << 2, 0); \
     (t)->b = func_02030214(((t)->n >> 1) << 2, 0); \
 }
-#define CALC(t, jj, vr, vg, vb) { \
+#define CALC1(t, jj) { \
     u16 p = (t)->pal[jj]; \
-    vr = p & 0x1f; \
-    vg = (u8)((p & 0x3e0) >> 5); \
-    vb = (u8)((p & 0x7c00) >> 10); \
-    func_02085a18(func_020859f0(vr, vg, vb), -11563, 0x1bbb, &cr, &cg, &cb); \
-    (t)->r[jj] = ((((s32)cr - (s32)vr) * 4096) * a->vol / (a->h6 + 1)) / 100; \
-    (t)->g[jj] = ((((s32)cg - (s32)vg) * 4096) * a->vol / (a->h6 + 1)) / 100; \
-    (t)->b[jj] = ((((s32)cb - (s32)vb) * 4096) * a->vol / (a->h6 + 1)) / 100; \
+    u8 xr = p & 0x1f; \
+    bb = (u8)((p & 0x3e0) >> 5); \
+    g = (u8)((p & 0x7c00) >> 10); \
+    func_02085a18(func_020859f0(xr, bb, g), -11563, 0x1bbb, &cr, &cg, &cb); \
+    (t)->r[jj] = ((((s32)cr - (s32)xr) * 4096) * a->vol / (a->h6 + 1)) / 100; \
+    (t)->g[jj] = ((((s32)cg - (s32)bb) * 4096) * a->vol / (a->h6 + 1)) / 100; \
+    (t)->b[jj] = ((((s32)cb - (s32)g) * 4096) * a->vol / (a->h6 + 1)) / 100; \
 }
-#define STEP(t, jj, vr, vg, vb) { \
-    u16 p = (t)->pal[jj]; \
-    s32 hb = data_0212ed3c.hb4; \
-    vr = p & 0x1f; \
-    vg = (u8)((p & 0x3e0) >> 5); \
-    vb = (u8)((p & 0x7c00) >> 10); \
-    cr = vr + ((s32)((u32)hb * (u32)(t)->r[jj]) >> 12); \
-    cg = vg + ((s32)((u32)hb * (u32)(t)->g[jj]) >> 12); \
-    cb = vb + ((s32)((u32)hb * (u32)(t)->b[jj]) >> 12); \
-    (t)->r[jj] = ((((s32)vr - (s32)cr) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100; \
-    (t)->g[jj] = ((((s32)vg - (s32)cg) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100; \
-    (t)->b[jj] = ((((s32)vb - (s32)cb) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100; \
-    { u32 rr = cr; u32 gg = cg; u32 bb = cb; \
+#define STEP5(t, jj) { \
+    p = (t)->pal[jj]; \
+    hb = data_0212ed3c.hb4; \
+    g = p & 0x1f; \
+    gg = (u8)((p & 0x3e0) >> 5); \
+    r = (u8)((p & 0x7c00) >> 10); \
+    cr = g + ((s32)((u32)hb * (u32)(t)->r[jj]) >> 12); \
+    cg = gg + ((s32)((u32)hb * (u32)(t)->g[jj]) >> 12); \
+    cb = r + ((s32)((u32)hb * (u32)(t)->b[jj]) >> 12); \
+    (t)->r[jj] = ((((s32)g - (s32)cr) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100; \
+    (t)->g[jj] = ((((s32)gg - (s32)cg) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100; \
+    (t)->b[jj] = ((((s32)r - (s32)cb) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100; \
+    { rr = cr; q = cg; b = cb; \
     if (rr > 0x1f) rr = 0x1f; \
-    if (gg > 0x1f) gg = 0x1f; \
+    if (q > 0x1f) q = 0x1f; \
+    if (b > 0x1f) b = 0x1f; \
+    (t)->pal[jj] = rr | (q << 5) | (b << 10); } \
+}
+#define STEP7(t, jj) { \
+    p = (t)->pal[jj]; \
+    w = data_0212ed3c.hb4; \
+    g0 = p & 0x1f; \
+    b = (u8)((p & 0x3e0) >> 5); \
+    b2 = (u8)((p & 0x7c00) >> 10); \
+    cr = g0 + ((s32)((u32)w * (u32)(t)->r[jj]) >> 12); \
+    cg = b + ((s32)((u32)w * (u32)(t)->g[jj]) >> 12); \
+    cb = b2 + ((s32)((u32)w * (u32)(t)->b[jj]) >> 12); \
+    (t)->r[jj] = ((((s32)g0 - (s32)cr) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100; \
+    (t)->g[jj] = ((((s32)b - (s32)cg) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100; \
+    (t)->b[jj] = ((((s32)b2 - (s32)cb) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100; \
+    { rr = cr; q = cg; bb = cb; \
+    if (rr > 0x1f) rr = 0x1f; \
+    if (q > 0x1f) q = 0x1f; \
     if (bb > 0x1f) bb = 0x1f; \
-    (t)->pal[jj] = rr | (gg << 5) | (bb << 10); } \
+    (t)->pal[jj] = rr | (q << 5) | (bb << 10); } \
+}
+#define STEP9(t, jj) { \
+    u16 p = (t)->pal[jj]; \
+    w = data_0212ed3c.hb4; \
+    b = p & 0x1f; \
+    g = (u8)((p & 0x3e0) >> 5); \
+    r = (u8)((p & 0x7c00) >> 10); \
+    cr = b + ((s32)((u32)w * (u32)(t)->r[jj]) >> 12); \
+    cg = g + ((s32)((u32)w * (u32)(t)->g[jj]) >> 12); \
+    cb = r + ((s32)((u32)w * (u32)(t)->b[jj]) >> 12); \
+    (t)->r[jj] = ((((s32)b - (s32)cr) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100; \
+    (t)->g[jj] = ((((s32)g - (s32)cg) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100; \
+    (t)->b[jj] = ((((s32)r - (s32)cb) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100; \
+    { rr = cr; r0 = cg; bb = cb; \
+    if (rr > 0x1f) rr = 0x1f; \
+    if (r0 > 0x1f) r0 = 0x1f; \
+    if (bb > 0x1f) bb = 0x1f; \
+    (t)->pal[jj] = rr | (r0 << 5) | (bb << 10); } \
 }
 
 s32 func_02087060(A *a0)
 {
-    s32 j;
-    s32 r;
-    u8 g0;
-    s32 j0;
-    s32 i0;
-    T *t0;
-    u8 r2;
     T *t;
-    Nd *node0;
-    A *a;
-    u8 b0;
-    u8 b2;
-    u8 *e;
-    u8 r0;
-    U *u0;
+    T *t0;
+    u8 g0;
     u8 b;
+    s32 hb;
+    u32 x;
+    Nd *node0;
+    u32 bb;
+    u16 p;
+    s32 j;
+    u8 b2;
+    s32 k;
     s32 i;
     u8 *s;
-    u8 g2;
-    U *u;
-    u8 g;
-    Nd *node1;
+    s32 j0;
     u8 cr;
+    u32 rr;
+    s32 i0;
+    u32 gg;
+    u8 *e;
+    u8 r0;
+    u8 g;
+    A *a;
+    u32 q;
+    u32 sz;
+    s32 w;
+    U *un;
+    s32 r;
+    Nd *node1;
     u8 cg;
     u8 cb;
-    u32 x;
-    u32 sz;
     u8 buf[0x40];
 
     a = a0;
@@ -173,11 +213,11 @@ s32 func_02087060(A *a0)
             i++;
         cd2:
             if (i < 2) goto bd2;
-            u = &data_0212edd8;
-            if (u->pal != 0) func_02030454(u->pal);
-            if (u->r != 0) func_02030454(u->r);
-            if (u->g != 0) func_02030454(u->g);
-            if (u->b != 0) func_02030454(u->b);
+            un = &data_0212edd8;
+            if (un->pal != 0) func_02030454(un->pal);
+            if (un->r != 0) func_02030454(un->r);
+            if (un->g != 0) func_02030454(un->g);
+            if (un->b != 0) func_02030454(un->b);
             func_02009594(data_0212eb54, 0, 0x2a8);
             data_0212eb3c.f2bc = -1;
         }
@@ -191,10 +231,10 @@ s32 func_02087060(A *a0)
     wc:
         if (node1 != 0) goto wb;
         node1 = *(Nd **)(s + 0xc358);
-        i = 0;
+        k = 0;
         goto cd3;
     bd3:
-        t = &data_0212eb58[i];
+        t = &data_0212eb58[k];
         t->n = func_0205eb7c(s + 0x1b8 + 0x9c00, node1, &x);
         t->id = func_0205ebfc(node1);
         t->pal = func_02030214(t->n, 0);
@@ -202,13 +242,13 @@ s32 func_02087060(A *a0)
         ALLOC4(t)
         func_0205ec60(node1, 0);
         node1 = node1->next;
-        i++;
+        k++;
     cd3:
-        if (i < data_0212eb3c.n) goto bd3;
-        t = &data_0212ed98[0];
-        func_02090a4c(&t->id, t);
-        func_0208364c(0x24, t->pal = func_02030214(t->n, 0), t->id + 0x6894000, t->n);
-        ALLOC4(t)
+        if (k < data_0212eb3c.n) goto bd3;
+        t0 = &data_0212ed98[0];
+        func_02090a4c(&t0->id, t0);
+        func_0208364c(0x24, t0->pal = func_02030214(t0->n, 0), t0->id + 0x6894000, t0->n);
+        ALLOC4(t0)
         if (func_020d6320() != 0) {
             sz = 0x40;
             func_020d6364(buf, &sz);
@@ -219,20 +259,20 @@ s32 func_02087060(A *a0)
             func_0208364c(0x24, t->pal = func_02030214(t->n, 0), t->id + 0x6894000, t->n);
             ALLOC4(t)
         }
-        u = &data_0212edd8;
-        u->out = func_020d62c4(&u->n);
-        u->pal = func_02030214(u->n * 2, 0);
-        func_02009650(u->out, u->pal, u->n * 2);
-        u->r = func_02030214(u->n * 4, 0);
-        u->g = func_02030214(u->n * 4, 0);
-        u->b = func_02030214(u->n * 4, 0);
+        un = &data_0212edd8;
+        un->out = func_020d62c4(&un->n);
+        un->pal = func_02030214(un->n * 2, 0);
+        func_02009650(un->out, un->pal, un->n * 2);
+        un->r = func_02030214(un->n * 4, 0);
+        un->g = func_02030214(un->n * 4, 0);
+        un->b = func_02030214(un->n * 4, 0);
         j = 0;
         goto cd4;
     bd4:
-        CALC(u, j, r, g, b)
+        CALC1(un, j)
         j++;
     cd4:
-        if (j < u->n) goto bd4;
+        if (j < un->n) goto bd4;
         break;
     case 0:
         if (data_0212eb3c.b7 == 0) {
@@ -247,7 +287,7 @@ s32 func_02087060(A *a0)
         j0 = 0;
         goto cd5;
     bd5:
-        STEP(t0, j0, r0, g0, b0)
+        STEP5(t0, j0)
         j0++;
     cd5:
         if ((u32)j0 < t0->n / 2) goto bd5;
@@ -264,7 +304,7 @@ s32 func_02087060(A *a0)
         j0 = 0;
         goto cd7;
     bd7:
-        STEP(t0, j0, r0, g0, b0)
+        STEP7(t0, j0)
         j0++;
     cd7:
         if ((u32)j0 < t0->n / 2) goto bd7;
@@ -272,14 +312,14 @@ s32 func_02087060(A *a0)
         i0++;
     cd8:
         if (i0 < 2) goto bd8;
-        u0 = &data_0212edd8;
+        un = &data_0212edd8;
         i0 = 0;
         goto cd9;
     bd9:
-        STEP(u0, i0, r2, g2, b2)
+        STEP9(un, i0)
         i0++;
     cd9:
-        if (i0 < u0->n) goto bd9;
+        if (i0 < un->n) goto bd9;
         break;
     default:
         return 0;
