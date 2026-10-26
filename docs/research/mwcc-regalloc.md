@@ -152,8 +152,10 @@ unmatched drafts with such loads already declare them.
 coloring flag is still set) and flags each block it schedules; it runs
 again after allocation for blocks without the flag, i.e. blocks changed
 since (func_02010c58: 15 block schedules before, 6 after; func_020459b0:
-1 before, 0 after). Only the after-allocation schedules see registers. It
-is the
+1 before, 0 after). The first pass sees virtual registers (its pressure
+heuristic counts live vregs); only the second sees allocated ones, so
+register reuse (an output dependence on a reused register) can shape it.
+It is the
 PPC backend's list scheduler: `scheduleblock` (0x4ff750) builds a DAG
 from the last instruction up (register, memory and side-effect
 dependencies), `computedeadlines` sets latest = critical path - height,
@@ -187,9 +189,13 @@ waiting for a load), 4 lower rank, 2 due deadline, 2 greater height, 1
 more successors made ready, 1 register-pressure source-order tie. Only
 the last is a plain source-order tie. In the others the ROM's graph for
 that block differs from ours although registers already match (the
-drafts score 2): different dependencies (memory aliasing between a load
-and a store, an extra use) or latencies, so the fix is in what the
-source makes the instructions depend on, not in statement order alone.
+drafts score 2). Hypothesis, not yet verified on one draft: the
+dependencies or the block's input order differ. Example (func_0203f1f0):
+ours takes `and r2, r1, #1` over `mov sl, #0` at cycle 1 on rank (2 < 4)
+with height 4, latest 1 and 1 uncovered successor each; for the ROM's
+order `mov` needs more height or uncovered successors, or `and` must not
+be ready yet. `xray.py sched` prints both instructions' dependencies for
+this.
 
 ## Release build has no listing
 
