@@ -166,3 +166,87 @@ class LocalStructObjectTests(unittest.TestCase):
         for t, why in m.moves(src):
             lines = [l.strip() for l in t.splitlines()]
             self.assertLess(lines.index("w.a.a = 2;"), lines.index("take(w.buf34, &w.a);"), why)
+
+
+class FoldAssignmentSafetyTests(unittest.TestCase):
+    HDR = "typedef struct { s32 tcnt; u8 small; u32 bf : 3; } LT;\n"
+
+    def fold(self, first, nxt):
+        text = (self.HDR + "void subject(s32 cnt, s32 p, u8 *q, u8 b)\n{\n    s32 x;\n    LT lt;\n"
+                f"    {first}\n    {nxt}\n}}\n")
+        m = search.Search.__new__(search.Search)
+        m.func = "subject"
+        got = [t.split("\n")[5].strip() for t, _ in m._fold_assignments(text.split("\n"), search.Source(text, "subject"))]
+        return got[0] if got else None
+
+    def test_inserted_assignment_is_parenthesized_next_to_operators(self):
+        self.assertEqual(self.fold("lt.tcnt = cnt;", "if (cnt != 0) f(1);"), "if ((lt.tcnt = cnt) != 0) f(1);")
+        self.assertEqual(self.fold("lt.tcnt = cnt;", "if (cnt == 2) f(1);"), "if ((lt.tcnt = cnt) == 2) f(1);")
+        self.assertEqual(self.fold("lt.tcnt = cnt;", "if (p < cnt) f(1);"), "if (p < (lt.tcnt = cnt)) f(1);")
+        self.assertEqual(self.fold("lt.tcnt = cnt;", "f(cnt + 1);"), "f((lt.tcnt = cnt) + 1);")
+
+    def test_no_fold_where_the_use_may_not_run(self):
+        self.assertIsNone(self.fold("lt.tcnt = cnt;", "if (p && cnt) f(1);"))
+        self.assertIsNone(self.fold("lt.tcnt = cnt;", "if (p ? cnt : 0) f(1);"))
+        self.assertIsNone(self.fold("lt.tcnt = cnt;", "if (p) f(cnt);"))
+        self.assertIsNone(self.fold("lt.tcnt = cnt;", "while (x < cnt) x++;"))
+
+    def test_no_fold_that_reorders_against_reads_or_calls(self):
+        self.assertIsNone(self.fold("lt.tcnt = cnt;", "f(lt.tcnt, cnt);"))
+        self.assertIsNone(self.fold("lt.tcnt = cnt;", "f(g(), cnt);"))
+
+    def test_assignment_value_must_keep_the_right_side(self):
+        self.assertIsNone(self.fold("lt.small = cnt;", "f(cnt);"))   # s32 into u8: truncates
+        self.assertIsNone(self.fold("b = x;", "f(x);"))              # codex-b's fixture
+        self.assertIsNone(self.fold("lt.bf = b;", "f(b);"))          # bitfield
+        self.assertIsNone(self.fold("lt.small = 300;", "f(300);"))
+        self.assertEqual(self.fold("lt.tcnt = b;", "f(1, b);"), "f(1, (lt.tcnt = b));")
+        self.assertEqual(self.fold("lt.small = 0;", "*(u16 *)(q + 4) = 0;"), "*(u16 *)(q + 4) = (lt.small = 0);")
+
+
+class InlineSafetyTests(unittest.TestCase):
+    HDR = "typedef struct { s32 x, y; } E;\ntypedef struct { E arr[4]; } O;\nextern O glob;\n"
+
+    def inlines(self, body):
+        text = self.HDR + f"void subject(s32 n, O *o, u8 *q)\n{{\n{body}\n}}\n"
+        m = search.Search.__new__(search.Search)
+        m.func, m.asr = "subject", False
+        return [d for _, d in m._inline_locals(text.split("\n"), search.Source(text, "subject"))]
+
+    def test_types_must_agree(self):
+        self.assertTrue(self.inlines("    E *e = &o->arr[n];\n    e->x = 1;\n    e->y = 2;"))
+        self.assertFalse(self.inlines("    u8 *e = &o->arr[n];\n    e[1] = 1;\n    e[2] = 2;"))
+        self.assertFalse(self.inlines("    u8 t = n >> 8;\n    g(t);\n    g(t);"))       # truncation
+        self.assertFalse(self.inlines("    u32 t = 5;\n    g(t < n);\n    g(t);"))     # unsigned compare
+        self.assertTrue(self.inlines("    s32 t = n >> 8;\n    g(t);\n    g(t);"))
+
+    def test_uses_after_the_block_closes_need_a_fixed_address(self):
+        loop = "    s32 i, t;\n    u8 buf[8];\n    u8 *a;\n    for (i = 0; i < 4; i++) {\n        {}\n    }\n"
+        self.assertFalse(self.inlines("    s32 i, t;\n    for (i = 0; i < n; i++) {\n        t = i * 2;\n"
+                                      "    }\n    g(t);\n    g(t);"))
+        self.assertTrue(self.inlines(loop + "    {\n        a = buf + 2;\n    }\n    g(a);\n    g(a);"))
+
+
+class ReassocTests(unittest.TestCase):
+    def variants(self, body):
+        text = f"void subject(u8 *p, s16 *h, s32 i, s32 j, void *v)\n{{\n{body}\n}}\n"
+        m = search.Search.__new__(search.Search)
+        m.func, m.asr = "subject", False
+        return {t.split("\n")[2].strip() for t, _ in m._reassoc(text.split("\n"), search.Source(text, "subject"))}
+
+    def test_subscripts_regroup_in_element_units(self):
+        got = self.variants("    g(h[i * 2 + 1]);")
+        self.assertIn("g((h + i * 2)[1]);", got)
+        self.assertIn("g((h + 1)[i * 2]);", got)
+        got = self.variants("    g(((u8 *)p)[0x1100e + i * 4]);")
+        self.assertIn("g((((u8 *)p) + i * 4 + 0x11000)[0xe]);", got)
+        self.assertIn("g(h[i + 1]);", self.variants("    g((h + i)[1]);"))
+
+    def test_sums_regroup(self):
+        self.assertIn("g(p + ((i << 5) + (j << 2)));", self.variants("    g(p + (i << 5) + (j << 2));"))
+        self.assertIn("g(p + (i << 5) + (j << 2));", self.variants("    g(p + ((i << 5) + (j << 2)));"))
+
+    def test_unknown_types_are_left_alone(self):
+        self.assertEqual(self.variants("    g(q[i + 1]);"), set())        # q undeclared
+        self.assertEqual(self.variants("    g(p[i + k]);"), set())        # k undeclared
+        self.assertEqual(self.variants("    g((u8 *)v + i + j);"), {"g((u8 *)v + (i + j));"})

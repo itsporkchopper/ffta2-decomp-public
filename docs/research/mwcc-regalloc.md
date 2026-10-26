@@ -163,10 +163,30 @@ One mutation applied to every unmatched draft, best variant kept:
 | inline a once-assigned local (address or local arithmetic) into all uses | ~60 | 6 (func_ov004_0213b74c 27 -> 2) | - |
 | split `x[j++]` into `x[j]; j++;` | few | 0 | - |
 | commute `a OP b` (+ * & \| ^ == !=) | 213 (3003 variants) | 3 (func_020437f0 38 -> 26) | - |
+| reassoc: regroup address arithmetic in element units (codex-a's idea) | ~60 | 5 (func_ov009_0213456c 64 -> 45; func_020c4364 114 -> 60 over 4 rounds) | - |
 | search.py --modes decl,xray, 180 s each (not a single mutation) | 189 register/schedule drafts | 5 (func_ov003_02133ecc 36 -> 21) | - |
 
-const, size, fold and inline are in search.py's mutate mode; all are in
-trial.py (`trial.py --list`). An earlier inline version also moved memory
+const, size, fold, inline and commute are in search.py's mutate mode; all
+are in trial.py (`trial.py --list`), with swap (adjacent independent
+statements, trial-only: rndskill2's baseline, 2 of 222 drafts better).
+
+A mutation must keep the program's meaning: a score only checks bytes
+once the whole function matches, and a better-scoring draft can be
+wrong. codex-b found two fold bugs: `if (A = E != 0)` (precedence) and
+`(A = E)` taking A's narrower type. The inline mutation had the same type
+issue, and could also cross a loop back-edge. All three now check C
+types from the draft's declarations (search.py `CTypes`): the assignment
+or inlined expression must keep E's value, and the use must run
+unconditionally in the same pass.
+
+The symbol gap is not an object size: labels after a table can be
+aliases inside it (func_02031dbc: gap 4096 bytes, the code reaches 8192
+s16), and a size that scored better can still be wrong (func_020aa33c
+11 -> 5 with `data_02130510[3]`, but the function reads it as a 0x868-byte
+struct; reverted). The size mutation now skips sizes below what the
+function's constant subscripts, struct views and macros reach (field ends
+from a compiler probe: a bss array per access, sized offsetof + sizeof),
+and flags sizes below what masks, casts and u8/u16 types allow. An earlier inline version also moved memory
 reads (`saved = global`) past later code, a behaviour change; it is now
 limited to addresses and arithmetic on locals, params and constants.
 
@@ -291,7 +311,8 @@ table load (a memory dependence, latency 3); declaring the tables
   offset plus size runs past the declared size of a complete object. An
   incomplete array (`T x[]`, size 0) skips that check. banjo's
   half-size observation is not explained by these rules: in
-  func_020eae64 every access to P is in bounds (largest index 43), yet
+  func_020eae64 every access to P is in bounds (largest index 51, byte
+  offset 102 of 108), yet
   `s16 P[54]` (108 bytes) changes the code while `P[108]` and `P[]` do
   not, which fits "accesses at or past half the declared size" (offsets
   54-86 of 108) and points to another alias rule than make_alias's; the small
