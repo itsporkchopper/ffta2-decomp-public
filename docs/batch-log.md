@@ -3106,6 +3106,28 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   (newstatement, 0x4ffc90), a straight-line block is split when it passes
   100 codegen pcodes. The IR normalizes most respellings, so moving that
   split needs a real IR difference (unresolved in 02137820).
+- Batch 970 (far-big, 0/1): Canonical evidence, exact hashes, 173-file
+  prior inventory, new-versus-prior hypotheses, semantic/range/compiler
+  reviews, commands, checkpoints/history, snapshots and final checks are
+  in build/reports/round_966_989/970/evidence.json. Final SHA-256:
+  c035ccc44a945eaa15104bafe4f1cf0b87dd70e5d903a83328bb7e90a56550b3. All
+  owned processes are closed. The earlier ecf pass was superseded partial
+  after 868.584328 seconds, exit -15; its last checkpoint was 3705
+  evaluations at 840 seconds, actual final total unknown. It is not
+  counted as a completed full pass. The eighteen captured source/xray
+  dependencies and four runtime binaries stayed fixed through the fresh
+  full run and final checks. Full hashes and snapshots include original
+  and instrumented MWCC, wibo and objdump; history runtime IDs are
+  wibo:1b58c1d7,mwcc:89b2fc16, while the cache key excludes executable
+  hashes. Cost-best and raw-best are preserved separately and both equal
+  the selected source. Preserve the inherited cases 4/5/default exponent
+  state: v1ac can retain earlier or entry-stack bytes, so no zero is
+  invented. Dynamic shifts retain ARM low-eight-bit count behavior,
+  including byte+12 counts 256..267 acting as 0..11 and exponent 31
+  producing signed INT_MIN. Float-to-int uses the fixed compiler
+  saturating _ffix behavior; no portable oversized-shift or in-range
+  conversion claim is made. Nearest-symbol gaps can mark interior trig
+  labels rather than an array extent.
 - Batch 957 (far, 1/12): func_020171f4 matched (388 bytes) by splitting
   pointer pre/postincrements into separate statements and moving the plain
   n declaration after j; inputs, extents, arithmetic and alias-sensitive

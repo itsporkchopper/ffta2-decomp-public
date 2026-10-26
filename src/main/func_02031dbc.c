@@ -50,7 +50,7 @@ typedef struct {
 } G;
 
 extern G *data_021289dc;
-extern s16 data_02114774[];
+extern s16 data_02114774[8192];
 
 extern u32 func_ov000_01fff668(void *, s32);
 extern void func_ov000_01ffeb28(void *, void *, void *);
@@ -93,6 +93,7 @@ void func_02031dbc(u8 *self0)
     s32 idx;
     s32 time;
     W4 *color;
+    V3 *drawpts;
 
     if (self[0] == 0) return;
     c = *(u8 **)(self + 0x10);
@@ -155,13 +156,15 @@ body:
         break;
     case 1:
         return;
-    case 2:
+    case 2: {
+        u32 fmt;
         r = func_ov000_01fffb84(c + 0x1ec + l.off, &l.v1ac, 0, *(s32 *)(self + 0x28));
         if (r == 0) goto next;
         l.t168.w18 = l.v1ac.b[2] - 3;
         l.t168.w14 = l.v1ac.b[1] - 3;
         l.t168.w0 = 0;
-        l.t168.wc = l.v1ac.b[0];
+        fmt = l.v1ac.b[0];
+        l.t168.wc = fmt;
         l.t168.w10 = 0;
         {
             s32 sel = *(s32 *)(c + 0x2a0 + l.off);
@@ -176,7 +179,7 @@ body:
             l.t168.w20 = 0;
             l.t168.w24 = 0;
             l.t168.w28 = l.v1ac.x;
-            l.t168.w2c = l.v1ac.b[0];
+            l.t168.w2c = fmt;
             l.t168.w30 = l.v1ac.y;
             l.t108[0].x = 0;
             l.t108[0].y = 0;
@@ -188,13 +191,16 @@ body:
             l.t108[3].y = 0;
         }
         break;
-    case 3:
+    }
+    case 3: {
+        u32 fmt;
         r = func_ov000_01fffb84(c + 0x1ec + l.off, &l.v1ac, l.t19c + 0, *(s32 *)(self + 0x28));
         if (r == 0) goto next;
         l.t168.w18 = l.v1ac.b[2] - 3;
         l.t168.w14 = l.v1ac.b[1] - 3;
         l.t168.w0 = 0;
-        l.t168.wc = l.v1ac.b[0];
+        fmt = l.v1ac.b[0];
+        l.t168.wc = fmt;
         l.t168.w10 = 0;
         {
             s32 sel = *(s32 *)(c + 0x2a0 + l.off);
@@ -209,7 +215,7 @@ body:
             l.t168.w20 = 0;
             l.t168.w24 = 0;
             l.t168.w28 = l.v1ac.x;
-            l.t168.w2c = l.v1ac.b[0];
+            l.t168.w2c = fmt;
             l.t168.w30 = l.v1ac.y;
             l.t108[0].x = fxm(*(s32 *)(r + 0x40), a);
             l.t108[0].y = fxm(*(s32 *)(r + 0x44), b);
@@ -221,6 +227,7 @@ body:
             l.t108[3].y = fxm(*(s32 *)(r + 0x5c), b);
         }
         break;
+    }
     case 4:
         break;
     }
@@ -257,21 +264,21 @@ body:
             idx = (u16)ang >> 4;
             func_02000e80(&l.m9c, data_02114774[idx * 2], data_02114774[idx * 2 + 1]);
             func_ov000_01fff130(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
-            func_02000dac(&l.m144, -l.v1b8.x, -l.v1b8.y, l.v1b8.z);
+            func_02000dac(&l.m144, (s32)(0u - (u32)l.v1b8.x), (s32)(0u - (u32)l.v1b8.y), l.v1b8.z);
         } else if (data_021289dc->b5 == 1) {
-            ang = -l.v1b8.z;
+            ang = (s32)(0u - (u32)l.v1b8.z);
             idx = (u16)ang >> 4;
             l.v1b8.z = ang;
             func_02000e80(&l.m9c, data_02114774[idx * 2], data_02114774[idx * 2 + 1]);
             func_ov000_01fff130(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
-            func_02000dac(&l.m144, -l.v1b8.x, l.v1b8.y, l.v1b8.z);
+            func_02000dac(&l.m144, (s32)(0u - (u32)l.v1b8.x), l.v1b8.y, l.v1b8.z);
         } else if (data_021289dc->b6 == 1) {
-            ang = -l.v1b8.z;
+            ang = (s32)(0u - (u32)l.v1b8.z);
             idx = (u16)ang >> 4;
             l.v1b8.z = ang;
             func_02000e80(&l.m9c, data_02114774[idx * 2], data_02114774[idx * 2 + 1]);
             func_ov000_01fff130(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
-            func_02000dac(&l.m144, l.v1b8.x, -l.v1b8.y, l.v1b8.z);
+            func_02000dac(&l.m144, l.v1b8.x, (s32)(0u - (u32)l.v1b8.y), l.v1b8.z);
         }
         func_020012e0(&l.m144, &l.m9c, &l.m144);
     } else {
@@ -294,12 +301,12 @@ flagset:
 b3:
     p = &q[j];
     if (l.v1b8.x != 0) {
-        p->a = func_02002b60(p->a << 12, l.v1b8.x) >> 12;
-        p->c = func_02002b60(p->c << 12, l.v1b8.x) >> 12;
+        p->a = func_02002b60((s32)((u32)(s32)p->a << 12), l.v1b8.x) >> 12;
+        p->c = func_02002b60((s32)((u32)(s32)p->c << 12), l.v1b8.x) >> 12;
     }
     if (l.v1b8.y != 0) {
-        p->b = func_02002b60(p->b << 12, l.v1b8.y) >> 12;
-        p->d = func_02002b60(p->d << 12, l.v1b8.y) >> 12;
+        p->b = func_02002b60((s32)((u32)(s32)p->b << 12), l.v1b8.y) >> 12;
+        p->d = func_02002b60((s32)((u32)(s32)p->d << 12), l.v1b8.y) >> 12;
     }
     j++;
 c3:
@@ -376,21 +383,22 @@ after:
         if (fb > 0.0f) v = 0.5f + 4096.0f * fb;
         else v = 4096.0f * fb - 0.5f;
         l.v1b8.y = fxm(xs, (s32)v);
-        xs = l.v1b8.x = l.v1b8.x + *(s32 *)(self + 0x24c + i * 8);
-        ang = l.v1b8.y = l.v1b8.y + *(s32 *)(self + 0x250 + i * 8);
+        xs = l.v1b8.x = (s32)((u32)l.v1b8.x + (u32)*(s32 *)(self + 0x24c + i * 8));
+        ang = l.v1b8.y = (s32)((u32)l.v1b8.y + (u32)*(s32 *)(self + 0x250 + i * 8));
         j = 0;
         goto c5;
     b5:
-        l.t108[j].x = l.t108[j].x - xs;
-        l.t108[j].y = l.t108[j].y + ang;
+        l.t108[j].x = (s32)((u32)l.t108[j].x - (u32)xs);
+        l.t108[j].y += (u32)ang;
         j++;
     c5:
         if (j < 4) goto b5;
     }
+    drawpts = l.t108;
     if (l.flag == 0) {
-        func_ov000_01ffbbf8(&l.t168, &l.m144, &l.p138, 0x1000, 0x1000, l.col24, l.t108, l.b20);
+        func_ov000_01ffbbf8(&l.t168, &l.m144, &l.p138, 0x1000, 0x1000, l.col24, drawpts, l.b20);
     } else {
-        func_ov000_01ffbfac(&l.t168, &l.m144, &l.p138, 0x1000, 0x1000, l.col24, l.t108, l.b20, q, l.n28);
+        func_ov000_01ffbfac(&l.t168, &l.m144, &l.p138, 0x1000, 0x1000, l.col24, drawpts, l.b20, q, l.n28);
     }
 next:
     i++;
