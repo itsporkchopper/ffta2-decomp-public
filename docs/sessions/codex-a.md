@@ -7,7 +7,7 @@
 - Batches900–903 and905 reported, ingested, and claims marked done.
 - All70 functions in those batches have parent hash/score/check proofs.
 - Three GPT-6.1 Sol High investigators assigned904/906/908.
-- Root907: all15 source/ASM/Ghidra audits complete; first10 searches finalized.
+- Root907: all15 source/ASM/Ghidra audits complete; first12 searches finalized.
 - Remaining907 queue runs serially in ignored run_resume.py.
 - Pause killed d528 process at378s; archived, resumed225s seed2/cache.
 - 9044af24 searched11→8/exact, parent checked and committed `577cf86`.
