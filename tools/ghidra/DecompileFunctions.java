@@ -20,6 +20,18 @@ public class DecompileFunctions extends GhidraScript {
         Path out = Paths.get(args[0]);
         Files.createDirectories(out);
         Set<String> want = new HashSet<>(Files.readAllLines(Paths.get(args[1])));
+        // A non-returning callee cuts its callers' pseudocode at the call;
+        // this project has no such functions, so clear any flag analysis set.
+        int cleared = 0;
+        FunctionIterator all = currentProgram.getFunctionManager().getFunctions(true);
+        while (all.hasNext()) {
+            Function f = all.next();
+            if (f.hasNoReturn()) {
+                f.setNoReturn(false);
+                cleared++;
+            }
+        }
+        println("cleared no-return on " + cleared + " function(s)");
         DecompInterface dec = new DecompInterface();
         dec.setOptions(new DecompileOptions());
         dec.openProgram(currentProgram);

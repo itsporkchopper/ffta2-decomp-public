@@ -147,6 +147,49 @@ def differing(func: str, src: Path | None, mwcc: str):
     return False, diffs, ours
 
 
+def aligned(func: str, src: Path | None, mwcc: str):
+    """(matched?, [(our offset anchor, equal?, ours text or None, rom text or None)]) for
+    every aligned position: equal pairs, replaced pairs, ours-only and ROM-only
+    instructions (ROM-only ones are anchored at the next of our instructions)."""
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        ok = check(func, src, mwcc)
+    out = buf.getvalue()
+    if ok:
+        return True, []
+    if out.startswith("COMPILE ERROR") or "does not define" in out:
+        raise SystemExit(out.strip())
+    ours, rom, marked = [], [], set()
+    for line in out.splitlines():
+        m = ROW_RE.match(line)
+        if not m:
+            continue
+        off = int(m.group(2), 16)
+        a, b = m.group(3).strip(), m.group(4).strip()
+        if line.startswith(" ") and a and not b:
+            b = a
+        if a:
+            rom.append(a)
+        if b:
+            ours.append((off, b))
+        if m.group(1) == "!" and _norm_insn(a) == _norm_insn(b):
+            marked.add(off)
+    sm = difflib.SequenceMatcher(None, [_norm_insn(x) for x in rom], [_norm_insn(t) for _, t in ours],
+                                 autojunk=False)
+    rows = []
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            for j in range(j1, j2):
+                rows.append((ours[j][0], ours[j][0] not in marked, ours[j][1], rom[i1 + j - j1]))
+            continue
+        for k in range(max(i2 - i1, j2 - j1)):
+            o = ours[j1 + k] if j1 + k < j2 else None
+            r = rom[i1 + k] if i1 + k < i2 else None
+            at = o[0] if o else (ours[j1][0] if j1 < len(ours) else (ours[-1][0] if ours else 0))
+            rows.append((at, False, o[1] if o else None, r))
+    return False, rows
+
+
 def report(func: str, src: Path | None, mwcc: str) -> int:
     sym = load_symbols()[func]
     path = src or source_path(sym)

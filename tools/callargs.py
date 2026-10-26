@@ -39,6 +39,12 @@ def _split_cond(mn: str) -> tuple[str, bool]:
         return "bx", mn[2:] not in ("", "al")
     if mn.startswith("b") and mn[1:] in CONDS:
         return "b", mn[1:] != "al"
+    # Block transfers: ldm/stm + addressing mode (ia/ib/da/db/fd/ed/fa/ea), with the
+    # condition before (ldmeqib) or after (ldmibeq) the mode. Checked before the
+    # generic loop, which would read "ldmib" as "ld" + "mi" + "b".
+    m = re.fullmatch(r"(ldm|stm)(ia|ib|da|db|fd|ed|fa|ea)?(" + "|".join(CONDS) + r")?(ia|ib|da|db|fd|ed|fa|ea)?", mn)
+    if m and not (m.group(2) and m.group(4)):
+        return m.group(1) + (m.group(2) or m.group(4) or ""), (m.group(3) or "al") != "al"
     for c in CONDS:
         # condition code sits before an optional size/flag suffix (ldrneb, movnes) or at the end
         for suf in ("", "s", "b", "h", "sb", "sh"):
