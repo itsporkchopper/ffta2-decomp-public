@@ -2,8 +2,10 @@
 """Split one large function into regions so several agents can work on it.
 
     regions.py split FUNC N [--src FILE] --out DIR
-        Cut the function body into N regions of whole top-level statements
-        with about the same number of ROM instructions each, and write
+        Cut the function body into N regions of whole statements with about
+        the same number of ROM instructions each (inside the dominant loop
+        when one holds most of the code; the statements before and after
+        that loop become regions N+1... ), and write
         DIR/base.c: the draft with `/* REGION k */ ... /* END REGION k */`
         around each region and an empty `/* DECLS k */ ... /* END DECLS k */`
         pair per region after the top declaration block (where region k
@@ -102,15 +104,54 @@ def per_line(func: str, path: Path, mwcc: str):
     return out, sc, delta
 
 
+def inner_block(lines: list[str], a: int, b: int) -> tuple[int, int] | None:
+    """(lo, hi) of the statements inside a compound statement spanning a..b
+    (`... {` on line a, a lone `}` on line b), or None if it is not that shape
+    or an inner line closes past it (`} else {`)."""
+    if not srclines_strip(lines[a]).endswith("{") or srclines_strip(lines[b]) != "}" or b - a < 2:
+        return None
+    depth = 0
+    for i in range(a + 1, b):
+        for ch in srclines_strip(lines[i]):
+            depth += ch == "{"
+            depth -= ch == "}"
+            if depth < 0:
+                return None
+    return a + 1, b
+
+
 def split(func: str, n: int, src: Path | None, outdir: Path) -> int:
     path = src or source_path(load_symbols()[func])
     lines = path.read_text().split("\n")
     lo, hi = body_range(lines, func)
     decl_end, spans = statements(lines, lo, hi)
-    if len(spans) < n:
-        raise SystemExit(f"only {len(spans)} top-level statements; use fewer regions")
     counts, sc, delta = per_line(func, path, compiler_for(func))
-    weight = [sum(counts.get(ln + 1, [0, 0, 0])[1] for ln in range(a, b + 1)) for a, b in spans]
+
+    def weigh(sp):
+        return [sum(counts.get(ln + 1, [0, 0, 0])[1] for ln in range(a, b + 1)) for a, b in sp]
+
+    weight = weigh(spans)
+    sides = []  # sibling statements before/after each block descended into
+    # Descend into a compound statement holding most of the code (a big loop),
+    # so the regions divide its body; its header and closing brace stay
+    # outside, and the statements around it become extra regions.
+    while True:
+        total = sum(weight) or 1
+        k = max(range(len(spans)), key=lambda j: weight[j]) if spans else 0
+        blk = inner_block(lines, *spans[k]) if spans and weight[k] > 0.6 * total else None
+        if blk is None:
+            break
+        _, inner = statements(lines, *blk)
+        if len(inner) < n:
+            break
+        if k > 0:
+            sides.append((spans[0][0], spans[k - 1][1]))
+        if k + 1 < len(spans):
+            sides.append((spans[k + 1][0], spans[-1][1]))
+        spans = inner
+        weight = weigh(spans)
+    if len(spans) < n:
+        raise SystemExit(f"only {len(spans)} statements to divide; use fewer regions")
     total = sum(weight) or 1
     groups, cur, acc = [], [], 0
     for k, (sp, w) in enumerate(zip(spans, weight)):
@@ -121,6 +162,7 @@ def split(func: str, n: int, src: Path | None, outdir: Path) -> int:
                 or left == 0:
             groups.append((cur[0][0], cur[-1][1]))
             cur = []
+    groups += sorted(sides)
     ind = "    "
     out = []
     for i, l in enumerate(lines):
