@@ -1,7 +1,6 @@
 #include "types.h"
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-#pragma opt_common_subs off
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 typedef struct { u16 x, y, w, h; } Q;
@@ -50,13 +49,14 @@ typedef struct {
 } R;
 typedef struct { u8 p0[8]; u32 id; } L;
 typedef struct { u32 f0; L *list; } G;
+typedef struct { s32 a, b; } P2;
 typedef struct {
     s32 f0, f4, f8, fc, f10;
     u8 p14[6];
     u8 b1a, b1b;
     s8 b1c;
     u8 p1d[0x2c - 0x1d];
-    s32 f2c, f30, f34;
+    P2 f2c; s32 f34;
     u8 p38[4];
     s32 f3c, f40, f44;
     u32 f48b0 : 1; u32 f48b1 : 1; u32 f48b2 : 1; u32 f48b3 : 1; u32 f48b4 : 1;
@@ -85,7 +85,7 @@ extern s32 func_020a37dc(R *r, s32 v);
 extern void func_0204ea48(O *o, s32 v);
 extern void func_0204ea60(O *o, s32 v);
 extern void func_02085864(O *o, L *l);
-extern void func_02051794(O *o, u8 *b, s32 c, s32 d);
+extern void func_02051794(O *o, u8 *b, P2 c);
 extern s32 func_0204c7f0(W *w);
 extern void func_02052f38(O *o, s32 v);
 #define LB(n, v) v = 0; goto c##n; b##n:
@@ -96,7 +96,8 @@ extern void func_02052f38(O *o, s32 v);
 #define QY(q) ((q) ? (q)->y : 0)
 s32 func_02055ab0(A *a, u8 *b)
 {
-    s32 i, j;
+    s32 i;
+    s32 j;
     s32 x;
     s32 y;
     O *o;
@@ -122,8 +123,9 @@ s32 func_02055ab0(A *a, u8 *b)
     { s32 mode = a->f10;
     o->f684 = mode;
     r = func_02055550(p20, mode); }
-    { s32 alloc_kind = 3;
+    { s32 alloc_kind;
     o->b907 = a->f48b4 & 1;
+    alloc_kind = 3;
     o->f67c = a->f0;
     o->f678 = a->f4;
     o->f680 = a->f8;
@@ -173,10 +175,9 @@ cx:
     }
     func_020552a8(o, a);
     LB(1, i) {
-        s32 off = i * 0x28;
-        ((E *)((u8 *)o + off + 0x18))->b0 = 1;
-        ((E *)((u8 *)o + off + 0x18))->b3 = QW(p20[i]);
-        ((E *)((u8 *)o + off + 0x18))->b4 = QH(p20[i]);
+        o->e[i].b0 = 1;
+        o->e[i].b3 = QW(p20[i]);
+        o->e[i].b4 = QH(p20[i]);
     } LE(1, i, i++, i < 9)
     LB(2, i) {
         if (i != 4) {
@@ -207,7 +208,7 @@ cx:
     }
     if (o->f67c == 1) {
         LB(3, i) {
-            o->e[i + 3].b6 -= QH(p14[i]);
+            o->e[i + 3].b6 -= (p14[i] == 0 ? 0 : p14[i]->h);
         } LE(3, i, i++, i < 3)
         LB(4, i) {
             o->f[i].b3 = QW(p14[i]);
@@ -219,39 +220,30 @@ cx:
     if (o->f67c == 2) {
         LB(5, i) {
             o->g[i].b3 = QW(pc[i]);
-            { u32 h = QH(pc[i]);
-            o->g[i].b4 = h;
-            o->g[i].b6 = h; }
+            o->g[i].b6 = o->g[i].b4 = QH(pc[i]);
         } LE(5, i, i++, i < 2)
         o->g[0].b5 = o->g[0].b3;
         o->g[1].b5 = o->w14 - o->g[0].b3;
     }
-    LB(6, i) {
-        j = 0;
+    LB(6, j) {
+        x = 0;
         goto cj;
-bj: {
-            s32 offset;
-            if (j == 0) {
-                offset = (j + i * 3) * 0x28;
-                *((u8 *)o + offset + 0x19) = 0;
-            } else {
-                offset = (j + i * 3) * 0x28;
-                *((u8 *)o + offset + 0x19) = o->e[j - 1 + i * 3].b1 + o->e[j - 1 + i * 3].b5;
-            }
-            if (i == 0) *((u8 *)o + offset + 0x1a) = 0;
-            else *((u8 *)o + offset + 0x1a) = o->e[j + (i - 1) * 3].b2 + o->e[j + (i - 1) * 3].b6;
-        }
-        j++;
+bj:
+        if (x == 0) o->e[x + j * 3].b1 = 0;
+        else o->e[x + j * 3].b1 = o->e[x - 1 + j * 3].b1 + o->e[x - 1 + j * 3].b5;
+        if (j == 0) o->e[x + j * 3].b2 = 0;
+        else o->e[x + j * 3].b2 = o->e[x + (j - 1) * 3].b2 + o->e[x + (j - 1) * 3].b6;
+        x++;
 cj:
-        if (j < 3) goto bj;
-    } LE(6, i, i++, i < 3)
+        if (x < 3) goto bj;
+    } LE(6, j, j++, j < 3)
     if (o->f67c == 1) {
         LB(7, i) {
-            o->e[i + 3].b2 += QH(p14[i]);
-            o->e[i + 6].b2 += QH(p14[i]);
+            o->e[i + 3].b2 += (p14[i] == 0 ? 0 : p14[i]->h);
+            o->e[i + 6].b2 += (p14[i] == 0 ? 0 : p14[i]->h);
         } LE(7, i, i++, i < 3)
         LB(8, i) {
-            if (i == 0) o->f[i].b1 = 0;
+            if (i == 0) o->f[0].b1 = 0;
             else o->f[i].b1 = o->f[i - 1].b1 + o->f[i - 1].b5;
             o->f[i].b2 = o->e[0].b2 + o->e[0].b6;
         } LE(8, i, i++, i < 3)
@@ -279,41 +271,39 @@ cj:
         o->e[i].w24 = y;
     } LE(9, i, i++, i < 9)
     LB(10, i) {
-        E *e = &o->f[i];
         Q *q = p14[i];
         s32 w, h;
         x = QX(q) << 12;
         y = QY(q) << 12;
-        w = e->b3;
-        h = e->b4;
-        e->w8 = x;
-        e->w18 = y;
-        e->wc = x;
-        e->w1c = y + (h << 12);
-        e->w10 = x + (w << 12);
-        e->w20 = y + (h << 12);
-        e->w14 = x + (w << 12);
-        e->w24 = y;
+        w = o->f[i].b3;
+        h = o->f[i].b4;
+        o->f[i].w8 = x;
+        o->f[i].w18 = y;
+        o->f[i].wc = x;
+        o->f[i].w1c = y + (h << 12);
+        o->f[i].w10 = x + (w << 12);
+        o->f[i].w20 = y + (h << 12);
+        o->f[i].w14 = x + (w << 12);
+        o->f[i].w24 = y;
     } LE(10, i, i++, i < 3)
     LB(11, i) {
-        E *e = &o->g[i];
         Q *q = pc[i];
         s32 w, h;
         x = QX(q) << 12;
         y = QY(q) << 12;
-        w = e->b3;
-        h = e->b4;
-        e->w8 = x;
-        e->w18 = y;
-        e->wc = x;
-        e->w1c = y + (h << 12);
-        e->w10 = x + (w << 12);
-        e->w20 = y + (h << 12);
-        e->w14 = x + (w << 12);
-        e->w24 = y;
+        w = o->g[i].b3;
+        h = o->g[i].b4;
+        o->g[i].w8 = x;
+        o->g[i].w18 = y;
+        o->g[i].wc = x;
+        o->g[i].w1c = y + (h << 12);
+        o->g[i].w10 = x + (w << 12);
+        o->g[i].w20 = y + (h << 12);
+        o->g[i].w14 = x + (w << 12);
+        o->g[i].w24 = y;
     } LE(11, i, i++, i < 2)
     if (a->f10 == 0 && a->f8 == 2) {
-        LB(12, i) { func_02054fa8(o, i); } LE(12, i, i++, i < 9)
+        LB(12, j) { func_02054fa8(o, j); } LE(12, j, j++, j < 9)
         LB(13, i) {
             s32 *w = (s32 *)((u8 *)o + i * 4);
             s32 t;
@@ -365,7 +355,7 @@ cj:
         o->b699 = o->b16 - 0x11;
     }
     data_021299e8.list->id++;
-    func_02051794(o, b, a->f2c, a->f30);
+    func_02051794(o, b, a->f2c);
     if (o->f67c == 2 && a->f34 != 0) {
         W w;
         func_02009594(&w, 0, 0x160);

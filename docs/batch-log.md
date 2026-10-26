@@ -2766,3 +2766,18 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   blocks; declaring byte-valued params c/d as u8 matched (search.py
   narrows params only with --type-params, and a 26k-variant run without it
   found nothing).
+- Batch 975 (far-big, 0/1): func_02055ab0: two earlier batches had turned
+  common_subs off and used byte-offset spellings to compensate. Turning
+  common_subs back on and using plain o->arr[i].field indexing reproduced
+  the base hoist (reg+reg strb [base,off]), the separate mla/mul for each
+  field and the reuse of p14[i] across statements in one go. When the ROM
+  shows CSE across statements, try common_subs on before inventing
+  spellings. Under opt_lifetimes off in this function, declaration order,
+  dummy locals and the register keyword changed nothing. What decided the
+  r4/r5 colouring was which variable counts each loop, in particular the
+  loops whose bodies make calls. A scripted hill climb over each loop's
+  counter (i/j/x/y/z) took it from 252 to 21; flipping one loop at a time
+  shows which loop tips it. (p == 0 ? 0 : p->h) puts moveq before ldrhne
+  in a compound assignment; (p ? p->h : 0) puts ldrhne first. In an if (i
+  == 0) arm the ROM's direct [o,#imm] store means the source wrote the
+  literal [0] index, not [i].
