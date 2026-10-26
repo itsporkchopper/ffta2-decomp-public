@@ -1602,7 +1602,7 @@ class Search:
         #     in a volatile file not where it reorders a volatile access.
         out += self._commutes(lines, src)
         # 14. regroup address arithmetic in element units (codex-a:
-        #     func_020c4364 114 -> 60 in four steps, func_0205691c exact).
+        #     func_020c4364 114 -> 49, func_0205691c 36 -> 34, both exact size).
         out += self._reassoc(lines, src)
         return out
 
@@ -1764,7 +1764,7 @@ class Search:
 
     def _reassoc(self, lines: list[str], src) -> list[tuple[str, str]]:
         """Regroup address arithmetic in element units of one pointer type
-        (codex-a: func_0205691c and func_020c4364 matched this way):
+        (codex-a: func_0205691c 36 -> 34, func_020c4364 114 -> 49, both exact size):
         `P + X + Y` <-> `P + (X + Y)`, `P[X + Y]` -> `(P + X)[Y]`,
         `(P + X)[Y]` -> `P[X + Y]`, and a constant subscript part split at
         the load offset limits, `P[A + K]` -> `(P + A + K1)[K2]` (K2 = K &
