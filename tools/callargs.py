@@ -27,6 +27,11 @@ TWO_DST = {"smull", "umull", "smlal", "umlal"}
 REG_RE = re.compile(r"\b(r1[0-5]|r[0-9]|sb|sl|fp|ip|sp|lr|pc)\b")
 
 
+def _direct_call(base: str, text: str) -> bool:
+    """bl NAME, or blx NAME (an ARM->Thumb call); not blx REG (indirect)."""
+    return base == "bl" or (base == "blx" and not REG_RE.fullmatch(text.split()[-1]))
+
+
 def _regs(text: str) -> list[str]:
     return [ALIAS.get(r, r) for r in REG_RE.findall(text)]
 
@@ -177,7 +182,7 @@ def _callee_reads(name: str, depth: int) -> tuple[list[str], list[int]] | None:
             for r in reads:
                 if r in ARGREGS and r not in written:
                     found.add(r)
-            if base == "bl" and depth < 3:
+            if _direct_call(base, text) and depth < 3:
                 inner = callee_reads(text.split()[-1], depth + 1)
                 if inner:
                     found |= {r for r in inner[0] if r not in written}
@@ -189,7 +194,7 @@ def _callee_reads(name: str, depth: int) -> tuple[list[str], list[int]] | None:
                     if inner:
                         found |= {r for r in inner[0] if r not in written}
             # Conditional writes count: mwcc pairs them (moveq/movne) before a use.
-            written = written | set(ARGREGS if base == "bl" else writes)
+            written = written | set(ARGREGS if base in ("bl", "blx") else writes)
             if base == "b":
                 tgt = text.split()[-1]
                 if tgt in labels:
@@ -315,7 +320,7 @@ def report(func: str, src: Path | None):
             window = set()
             continue
         _, base, cond, writes, reads, text = e
-        if base in ("bl", "blx") and base == "bl":
+        if _direct_call(base, text):
             callee = text.split()[-1]
             info = callee_reads(callee)
             creads, cstack = info if info else ([], [])
