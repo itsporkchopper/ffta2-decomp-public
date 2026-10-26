@@ -9,6 +9,9 @@ common dir) holds:
                     toolchain key (compiler, flags, headers, scorer); a
                     change to any of them starts a fresh file
 Hashes are the first 16 hex digits of the SHA-1 of the whole source text.
+
+    python3 tools/searchhist.py yield     cost gained per search mode over every
+                                          logged run (to rebalance time between modes)
 """
 from __future__ import annotations
 import contextlib
@@ -103,3 +106,27 @@ def describe(r: dict[str, str]) -> str:
     score += f" gains {r['gains']}" if r.get("gains") else ""
     return (f"{r['date']} {r['modes']} {r['seconds']}s seed {r['seed']}: cost {r['start']} -> {r['best']}{score}, "
             f"{r['new']} new + {r['cached']} cached variants")
+
+
+def yield_report() -> int:
+    root = main_root() / "build" / "search-history"
+    total, runs_with, nruns = {}, {}, 0
+    for f in sorted(root.glob("*/runs.tsv")) if root.exists() else []:
+        for r in runs(f.parent.name):
+            nruns += 1
+            for part in filter(None, r.get("gains", "").split(",")):
+                mode, _, v = part.partition(":")
+                total[mode] = total.get(mode, 0) + int(v)
+                runs_with[mode] = runs_with.get(mode, 0) + 1
+    print(f"{nruns} logged run(s); runs before gains were logged count as no gain")
+    for mode, v in sorted(total.items(), key=lambda x: -x[1]):
+        print(f"  {mode:<8} cost gained {v:>6} in {runs_with[mode]} run(s)")
+    return 0
+
+
+if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["yield"]:
+        sys.exit(yield_report())
+    print(__doc__)
+    sys.exit(2)
