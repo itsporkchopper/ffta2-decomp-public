@@ -8,7 +8,7 @@ typedef struct {
     u8 pad2[0x864 - 0x76e];
     u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1; u32 b6 : 1; u32 b7 : 1; u32 b8 : 1;
 } T510;
-extern u32 data_02130510[3];
+extern u32 data_02130510[];
 
 
 typedef struct {
