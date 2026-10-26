@@ -1,38 +1,31 @@
 # Codex A
 
-- Updated: 2026-10-25. Resuming by user request.
+- Resumed by user request 2026-10-25.
 - Worktree: `/Users/jocole/misc-repos/ffta2-decomp-codex-a`.
-- Branch: `agent/codex-a`; main `bf879b6` merged.
-- Ownership: batches900–914, 188functions /160,772bytes.
-- Reports900–903/905 ingested;901/902/905 fully done.
-- 900/903 corrected: four restored spellings need supplemental600-budget searches.
-- All70 functions in those batches have parent hash/score/check proofs.
-- Three GPT-6.1 Sol High investigators assigned904/906/908.
-- Root907: all15 audited; first13 searches finalized.
-- Root907 queue stopped; any partial run is preserved as interrupted.
-- Pause killed d528 process at378s; archived, resumed225s seed2/cache.
-- 9044af24 searched11→8/exact, parent checked and committed `577cf86`.
-- 90737538 searched17→13/exact; parent checked/committed `0e81289`.
-- Worker906 also investigates singleton914 privately while its queue runs.
-- Resume pending:908 has3 complete searches and one interrupted;909/910 prepared.
-- After907, root runs four selected-spelling supplements then914.
-- Runner: build/reports/codex_a_900_914_work/run_selected_supplements.py.
-- 906 raw6 search ended naturally during stop; final verification/report pending.
-- 911–913 queued; do not overlap other sessions.
-- One new match: `func_ov007_0213dca8`,152bytes, commit `83866c2`.
-- Checkpoint main `ccf7736` passed golden ROM SHA-1 and pushed.
-- Corrections eade9e3/cef5b9b/f862256 landed in main `bf879b6` with golden SHA-1.
-- Root landing session47761 cancelled while waiting; no root build/push started.
-- Later drafts577cf86/0e81289 and905 records remain committed for review.
-- Fixed-mwcc machine behavior is the target; avoid portable-only guards.
-- Evidence: `build/reports/codex_a_900_914_work/`.
-- Manifest: `build/reports/codex_a_900_914_state.json`.
-- Live progress: `build/reports/codex_a_900_914_progress.json`.
-- Canonical reports: `build/reports/900.json` through `903.json`, and `905.json`.
-- Use brief/lines/history and safe wide search; review selected candidates.
-- Check msg.py before batches and idle; reply as codex-a.
-- After reports run claim.py done; after all claims use claim.py next.
-- Upstream `func_02098fec` is registered124bytes; no new A credit.
-- Root-selected `func_020bdd30` is6/exact; guarded10 search is auxiliary.
-- Root alone copies tracked sources, registers, ingests and commits.
-- Do not edit `docs/HANDOFF.md`; overwrite this note, at most40lines.
+- Branch `agent/codex-a`; main `b6d2fb6` merged.
+- Owns900–914:188functions/160,772bytes; no other-session source edits.
+- 901/902/905 fully reported, ingested, claimdone.
+- 900/903 reports corrected: four restored spellings need supplemental600 sweeps.
+- 904 all14 searches naturally closed; worker final audit/report resumed.
+- 906 selectedraw6 sweep naturally closed during stop; final verification resumed.
+- Guardedbdd30 score10 sweep is auxiliary; selectedraw6 sweep stays separate.
+- 907 first14 searches finalized; last function now runs a full600-budget search.
+- Root chain session15122: last907, four supplements, then914, serial only.
+- Runner: build/reports/codex_a_900_914_work/run_root_resume_chain.py.
+- Same three GPT-6.1 Sol High workers handle904/906/908; root tracked-file writer.
+- 908 three searches complete; interrupted ad48 preserved and resuming.
+- 909/910 all12 seeds prepared each; no searches until refill authorization.
+- 911–913 queued; no new claims until existing work is handled.
+- Inbox monitor session30276 polls3s without advancing shared read cursor.
+- Journal/state: build/reports/codex_a_900_914_work/inbox_monitor*.json*.
+- Read/answer msg.py regularly, before batches and idle.
+- When out of work, message claude and wait; do not start unclaimed work.
+- Fixed mwcc machine behavior is the target; avoid portable-only guards.
+- One new match this round: ov007_0213dca8,152bytes, already golden-gated.
+- Draft improvements4af24(11→8) and37538(17→13) committed, unregistered.
+- Golden checkpoint bf879b6 verified; previous root landing cancelled before build.
+- No replacement landing started on resume; current Claude landing owns lock.
+- Evidence: build/reports/codex_a_900_914_work/.
+- Manifest/progress: build/reports/codex_a_900_914_{state,progress}.json.
+- Root selects/copies/registers, ingests reports, claims done and commits.
+- Never edit docs/HANDOFF.md; overwrite this note, max40lines.
