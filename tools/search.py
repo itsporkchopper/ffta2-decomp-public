@@ -116,12 +116,14 @@ import os
 import random
 import re
 import shutil
+import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from match import ROOT, compile_many, compiler_for, load_symbols, score_detail, source_path  # noqa: E402
+from match import ROOT, compile_many, compile_src, compiler_for, load_symbols, score_detail, source_path  # noqa: E402
 import searchhist  # noqa: E402
 
 PRAGMAS = ["opt_strength_reduction", "opt_lifetimes", "opt_propagation",
@@ -265,6 +267,191 @@ def data_gap(name: str) -> int | None:
     addrs = _DATA_ADDRS.get(sy.module, [])
     k = bisect.bisect_right(addrs, sy.addr)
     return addrs[k] - sy.addr if k < len(addrs) else None
+
+
+_PROBES: dict[str, int | None] = {}
+
+
+def _probe_sizes(prefix: str, exprs: list[str], mwcc: str) -> dict[str, int | None]:
+    """Values of constant expressions, computed by the compiler: each one is
+    the size of a bss array appended to `prefix` (a draft's declarations).
+    None for an expression that does not compile (`&` of a bitfield)."""
+    def run(batch):
+        (ROOT / "build").mkdir(exist_ok=True)
+        tmp = Path(tempfile.mkdtemp(prefix="reach", dir=ROOT / "build"))
+        try:
+            c, o = tmp / "probe.c", tmp / "probe.o"
+            c.write_text(prefix + "\n" + "".join(f"char __reach_{k}[{e}];\n" for k, e in enumerate(batch)))
+            if not compile_src(c, o, mwcc, False)[0]:
+                return None
+            nm = subprocess.run(["arm-none-eabi-nm", "-S", str(o)], capture_output=True, text=True).stdout
+            vals = {int(m.group(2)): int(m.group(1), 16)
+                    for m in re.finditer(r"^[0-9a-f]+ ([0-9a-f]+) \w __reach_(\d+)$", nm, re.M)}
+            return [vals.get(k) for k in range(len(batch))]
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    keys = {e: hashlib.sha1((mwcc + prefix + "\0" + e).encode()).hexdigest() for e in exprs}
+    todo = [e for e in exprs if keys[e] not in _PROBES]
+    if todo:
+        got = run(todo)
+        if got is None:  # one bad expression fails the batch: try each alone
+            got = [(run([e]) or [None])[0] for e in todo]
+        for e, v in zip(todo, got):
+            _PROBES[keys[e]] = v
+    return {e: _PROBES[keys[e]] for e in exprs}
+
+
+_INT_RANGES = {"u8": (0, 0xff), "s8": (-0x80, 0x7f), "char": (-0x80, 0x7f), "u16": (0, 0xffff),
+               "s16": (-0x8000, 0x7fff), "short": (-0x8000, 0x7fff), "u32": (0, 0xffffffff),
+               "s32": (-0x80000000, 0x7fffffff)}
+_INT_ALIASES = {"int": "s32", "long": "s32", "BOOL": "s32", "fx32": "s32", "signed": "s32",
+                "unsigned": "u32"}
+
+
+class CTypes:
+    """Declared C types of the names a draft uses, as short strings: a
+    scalar (`u8`, `s32`, int-like aliases folded into `s32`) or `T*`.
+    Unknown (None) for bitfields, names declared with different types and
+    anything the line model cannot read."""
+
+    def __init__(self, lines: list[str], src):
+        self.decls: dict[str, set[str]] = {}
+        self.bitfields: set[str] = set()
+        for l in lines:
+            for stmt in re.split(r"[;{}]", strip_comment(l)):
+                stmt = re.sub(r"^\s*(?:extern|static)\s+", "", stmt)
+                for n in declared_names(stmt.strip()):
+                    self.decls.setdefault(n, set()).add(stmt.strip())
+                self.bitfields.update(re.findall(r"([A-Za-z_]\w*)\s*:\s*\d", stmt))
+        sig = " ".join(lines[src.def_idx:src.body[0]])
+        for part in _depth0_split(sig[sig.find("(") + 1:sig.rfind(")")], ","):
+            n = re.search(r"([A-Za-z_]\w*)\s*$", part)
+            if n:
+                self.decls.setdefault(n.group(1), set()).add(part.strip())
+
+    @staticmethod
+    def norm(t: str) -> str:
+        return _INT_ALIASES.get(t, t)
+
+    def of(self, e: str) -> str | None:
+        e = e.strip()
+        while e.startswith("(") and e.endswith(")") and _depth0_split(e[1:-1], ",") == [e[1:-1]] \
+                and self._balanced(e[1:-1]):
+            e = e[1:-1].strip()
+        if re.fullmatch(r"-?\s*(0[xX][0-9a-fA-F]+|\d+)", e):
+            return "s32"
+        if re.fullmatch(r"-?\s*(0[xX][0-9a-fA-F]+|\d+)[uU][lL]?", e):
+            return "u32"
+        cast = re.fullmatch(r"\(\s*(?:(?:const|volatile)\s+)*(\w+)\s*(\**)\s*\)\s*([\w&(].*)", e)
+        if cast and self._balanced(cast.group(3)):
+            return self.norm(cast.group(1)) + cast.group(2)
+        ops = self._top_binary(e)
+        if ops:
+            k, op = ops
+            a, b = self.of(e[:k]), self.of(e[k + len(op):])
+            if a is None or (b is None and op not in ("<<", ">>")):
+                return None
+            if a.endswith("*"):
+                return a if op in "+-" and b in _INT_RANGES else None
+            if op in ("<<", ">>"):
+                return self.promote(a)
+            if b.endswith("*"):
+                return b if op == "+" else None
+            pa, pb = self.promote(a), self.promote(b)
+            return "u32" if "u32" in (pa, pb) else "s32" if pa and pb else None
+        if e.startswith("&"):
+            t = self.of(e[1:])
+            return t + "*" if t else None
+        if e.startswith("*"):
+            t = self.of(e[1:])
+            return t[:-1] if t and t.endswith("*") else None
+        return self._lvalue(e)
+
+    @staticmethod
+    def promote(t: str | None) -> str | None:
+        if t == "u32":
+            return "u32"
+        return "s32" if t in _INT_RANGES else None
+
+    @staticmethod
+    def _balanced(e: str) -> bool:
+        depth = 0
+        for c in e:
+            depth += {"(": 1, ")": -1}.get(c, 0)
+            if depth < 0:
+                return False
+        return depth == 0
+
+    @staticmethod
+    def _top_binary(e: str):
+        """(index, op) of the lowest-precedence binary operator outside
+        brackets (the last one of its level: left associative)."""
+        levels = [("|",), ("^",), ("&",), ("<<", ">>"), ("+", "-"), ("*", "/", "%")]
+        depth, found = 0, {}
+        k = 0
+        while k < len(e):
+            c = e[k]
+            if c in "([":
+                depth += 1
+            elif c in ")]":
+                depth -= 1
+            elif depth == 0 and k > 0:
+                two = e[k:k + 2]
+                if two in ("<<", ">>"):
+                    found.setdefault(3, []).append((k, two))
+                    k += 2
+                    continue
+                if two in ("->", "&&", "||", "==", "!=", "<=", ">="):
+                    k += 2
+                    continue
+                prev = e[:k].rstrip()
+                if c in "|^&+-*/%" and prev and (prev[-1].isalnum() or prev[-1] in "_)]"):
+                    lvl = next(i for i, ops in enumerate(levels) if c in ops)
+                    found.setdefault(lvl, []).append((k, c))
+            k += 1
+        for lvl in range(len(levels)):
+            if lvl in found:
+                return found[lvl][-1]
+        return None
+
+    def fixed_address(self, e: str) -> bool:
+        """An address that never changes: `&` of an object reached through
+        `.` and constant subscripts only, or an array's name, plus or minus
+        a constant (`&w.e[0].h[0]`, `buf + 8`, `&glob`)."""
+        e = re.sub(r"\s+", "", e)
+        m = re.fullmatch(r"(&)?([A-Za-z_]\w*)((?:\.\w+|\[(?:0[xX][0-9a-fA-F]+|\d+)\])*)"
+                         r"(?:[-+](?:0[xX][0-9a-fA-F]+|\d+))?", e)
+        if not m or not (m.group(1) or not m.group(3)):
+            return False
+        ds = self.decls.get(m.group(2), ())
+        if len(ds) != 1:
+            return False
+        d = next(iter(ds))
+        obj = re.search(rf"(\**)\s*\b{m.group(2)}\s*(\[[^\]]*\])?", d)
+        if not obj or obj.group(1):
+            return False  # a pointer: its value can change
+        return bool(m.group(1)) or bool(obj.group(2))  # &object, or an array name
+
+    def _lvalue(self, e: str) -> str | None:
+        flat = re.sub(r"\[[^\[\]]*\]", "[]", e)
+        if not re.fullmatch(r"[A-Za-z_]\w*(?:\s*(?:\.|->)\s*\w+|\s*\[\])*", flat):
+            return None
+        names = re.findall(r"[A-Za-z_]\w*", flat)
+        subs = len(re.findall(r"\[\]", flat[flat.rfind(names[-1]):]))
+        if names[-1] in self.bitfields:
+            return None
+        found = set()
+        for d in self.decls.get(names[-1], ()):
+            m = re.search(rf"^(?:(?:const|volatile|static|extern|register)\s+)*(\w+)\s*(?:[^;]*?,\s*)?"
+                          rf"(\**)\s*{names[-1]}\s*((?:\[[^\]]*\])*)\s*(:)?", d)
+            if not m or m.group(4):
+                return None
+            depth = len(m.group(2)) + m.group(3).count("[") - subs
+            if depth < 0:
+                return None
+            found.add(self.norm(m.group(1)) + "*" * depth)
+        return found.pop() if len(found) == 1 else None
 
 
 _UNSIGNED_MAX = {"u8": 0xff, "u16": 0xffff, "unsigned char": 0xff, "unsigned short": 0xffff}
@@ -1414,6 +1601,9 @@ class Search:
         # 13. commute `a OP b` (trial: 3 drafts better, func_020437f0 38 -> 26);
         #     in a volatile file not where it reorders a volatile access.
         out += self._commutes(lines, src)
+        # 14. regroup address arithmetic in element units (codex-a:
+        #     func_020c4364 114 -> 60 in four steps, func_0205691c exact).
+        out += self._reassoc(lines, src)
         return out
 
     def _split_postinc(self, lines: list[str], src) -> list[tuple[str, str]]:
@@ -1473,6 +1663,31 @@ class Search:
             uses = [j for j in later if re.search(rf"\b{var}\b", body[j])]
             if len(uses) < 2:
                 continue  # one use: search's inline-temp mutation covers it
+            # Every use in the assignment's own block (not after it closes),
+            # no label between: each use then runs in the same pass as the
+            # assignment, with E's names unchanged (checked above).
+            ct = CTypes(lines, src)
+            level, ok = 0, True
+            for j in range(i, uses[-1] + 1) if not ct.fixed_address(expr) else ():
+                level += body[j].count("{") - body[j].count("}")
+                if level < 0 or (j > i and re.match(r"\s*(case\b|default\s*:|[A-Za-z_]\w*\s*:(?!:))", body[j])):
+                    ok = False
+                    break
+            if not ok:
+                continue
+            # The uses read E with E's type instead of var's: they must agree
+            # (a u8 local truncates, an int constant in a u32 local
+            # compares unsigned, a pointer's type scales arithmetic).
+            tv = ct.of(var)
+            if tv is None:
+                continue
+            num = re.fullmatch(r"(-?)\s*(0[xX][0-9a-fA-F]+|\d+)", expr)
+            if num:
+                v = int(num.group(2), 0) * (-1 if num.group(1) else 1)
+                if not (tv in _INT_RANGES and tv != "u32" and _INT_RANGES[tv][0] <= v <= _INT_RANGES[tv][1]):
+                    continue
+            elif ct.of(expr) != tv:
+                continue
             l2 = lines[:]
             lv = re.fullmatch(r"&\s*([A-Za-z_][\w.]*(?:\[[^\[\]]*\])*(?:(?:\.|->)\w+(?:\[[^\[\]]*\])*)*)", expr)
             plain = re.fullmatch(r"[A-Za-z_]\w*|-?(?:0[xX][0-9a-fA-F]+|\d+)", expr)
@@ -1531,6 +1746,112 @@ class Search:
                 out.append(("\n".join(l2), f"commute line {i + 1}: {a} {op} {b}"))
         return out
 
+    @staticmethod
+    def _plus_terms(e: str) -> list[str]:
+        """`e` split at its top-level binary `+` (none: [e])."""
+        terms, depth, start = [], 0, 0
+        for k, c in enumerate(e):
+            if c in "([":
+                depth += 1
+            elif c in ")]":
+                depth -= 1
+            elif c == "+" and depth == 0 and k + 1 < len(e) and e[k + 1] not in "+=" and e[k - 1:k] != "+":
+                prev = e[:k].rstrip()
+                if prev and (prev[-1].isalnum() or prev[-1] in "_)]"):
+                    terms.append(e[start:k])
+                    start = k + 1
+        return [t.strip() for t in terms + [e[start:]]]
+
+    def _reassoc(self, lines: list[str], src) -> list[tuple[str, str]]:
+        """Regroup address arithmetic in element units of one pointer type
+        (codex-a: func_0205691c and func_020c4364 matched this way):
+        `P + X + Y` <-> `P + (X + Y)`, `P[X + Y]` -> `(P + X)[Y]`,
+        `(P + X)[Y]` -> `P[X + Y]`, and a constant subscript part split at
+        the load offset limits, `P[A + K]` -> `(P + A + K1)[K2]` (K2 = K &
+        0xff or K & 0xfff). Only when P's pointer type and every term's
+        integer type are known (CTypes): no cast is added, so no byte
+        offset meets a typed pointer. Each rewrite also comes applied to
+        every identical occurrence in the body."""
+        ct = CTypes(lines, src)
+        lo, hi = src.body
+        ints = set(_INT_RANGES)
+
+        def ptr(e):
+            t = ct.of(e)
+            return bool(t) and t.endswith("*") and not t.startswith("void")
+
+        def num(e):
+            m = re.fullmatch(r"(0[xX][0-9a-fA-F]+|\d+)", e.strip())
+            return int(m.group(1), 0) if m else None
+
+        found: dict[tuple[str, str], str] = {}  # (old, new) -> description
+        base_re = re.compile(r"(\((?:[^()]|\([^()]*\))*\)|[A-Za-z_]\w*(?:(?:\.|->)\w+)*)\s*\[")
+        for i in range(lo, hi):
+            line = strip_comment(lines[i])
+            for m in base_re.finditer(line):
+                depth, k = 1, m.end()
+                while k < len(line) and depth:
+                    depth += {"[": 1, "]": -1}.get(line[k], 0)
+                    k += 1
+                if depth:
+                    continue
+                base, sub, old = m.group(1), line[m.end():k - 1], line[m.start():k]
+                inner = base[1:-1].strip() if base.startswith("(") else None
+                bt = self._plus_terms(inner) if inner is not None else []
+                if len(bt) >= 2 and ptr(bt[0]) and all(ct.of(t) in ints for t in bt[1:]) \
+                        and ct.of(sub) in ints:  # (P + X)[Y] -> P[X + Y]
+                    p0 = bt[0] if re.fullmatch(r"[\w.>-]+|\(.*\)", bt[0]) else f"({bt[0]})"
+                    found[(old, f"{p0}[{' + '.join(bt[1:])} + {sub.strip()}]")] = "join"
+                if not ptr(base):
+                    continue
+                terms = self._plus_terms(sub)
+                if len(terms) < 2 or any(ct.of(t) not in ints for t in terms):
+                    continue
+                for j in range(len(terms)):
+                    rest = terms[:j] + terms[j + 1:]
+                    found[(old, f"({base} + {' + '.join(rest)})[{terms[j]}]")] = "split"
+                    kv = num(terms[j])
+                    if kv is not None:
+                        for mask in (0xff, 0xfff):
+                            k2, k1 = kv & mask, kv - (kv & mask)
+                            if k1 and k2:
+                                found[(old, f"({base} + {' + '.join(rest)} + {k1:#x})[{k2:#x}]")] = "split constant"
+            # P + X + Y <-> P + (X + Y) in each argument list, parenthesis and right-hand side
+            segs = []
+            for m in re.finditer(r"\(", line):
+                depth, k = 1, m.end()
+                while k < len(line) and depth:
+                    depth += {"(": 1, ")": -1}.get(line[k], 0)
+                    k += 1
+                if not depth:
+                    segs += _depth0_split(line[m.end():k - 1], ",")
+            rhs = re.match(r"[^=;]*[^=!<>+\-*/%&|^]=(?!=)([^;]*);", line)
+            if rhs:
+                segs.append(rhs.group(1))
+            for seg in segs:
+                terms = self._plus_terms(seg.strip())
+                if len(terms) < 2 or not ptr(terms[0]):
+                    continue
+                if len(terms) >= 3 and all(ct.of(t) in ints for t in terms[1:]):
+                    found[(seg.strip(), f"{terms[0]} + ({' + '.join(terms[1:])})")] = "group"
+                if len(terms) == 2 and terms[1].startswith("(") and terms[1].endswith(")"):
+                    sub = self._plus_terms(terms[1][1:-1])
+                    if len(sub) >= 2 and all(ct.of(t) in ints for t in sub) and ct._balanced(terms[1][1:-1]):
+                        found[(seg.strip(), f"{terms[0]} + {' + '.join(sub)}")] = "ungroup"
+        out = []
+        for (old, new), kind in found.items():
+            if old == new:
+                continue
+            hits = [i for i in range(lo, hi) if old in lines[i]]
+            for i in hits[:1]:
+                l2 = lines[:]
+                l2[i] = lines[i].replace(old, new, 1)
+                out.append(("\n".join(l2), f"reassoc ({kind}) line {i + 1}: {old[:40]} -> {new[:40]}"))
+            if len(hits) > 1 or sum(lines[i].count(old) for i in hits) > 1:
+                l2 = [l.replace(old, new) if lo <= k < hi else l for k, l in enumerate(lines)]
+                out.append(("\n".join(l2), f"reassoc ({kind}) everywhere: {old[:40]} -> {new[:40]}"))
+        return out
+
     def _swaps(self, lines: list[str], src) -> list[tuple[str, str]]:
         """Exchange two adjacent independent whole statements (blank and
         comment lines between stay put). The order mode's moves include
@@ -1554,6 +1875,30 @@ class Search:
         return out
 
     @staticmethod
+    def _value_kept(lhs: str, rhs: str, lines: list[str], src) -> bool:
+        """True when `(lhs = rhs)` has the value rhs had: rhs is 0, or a
+        constant within lhs's type, or of a type whose range lhs's type
+        holds (u8 into s32, the same type). Unknown types (CTypes) give
+        False."""
+        if re.fullmatch(r"0+[uUlL]*|0[xX]0+[uUlL]*", rhs):
+            return True
+        ct = CTypes(lines, src)
+        a = ct.of(lhs)
+        if a is None:
+            return False
+        num = re.fullmatch(r"(-?)\s*(0[xX][0-9a-fA-F]+|\d+)[uUlL]*", rhs)
+        if num:
+            v = int(num.group(2), 0) * (-1 if num.group(1) else 1)
+            return a in _INT_RANGES and _INT_RANGES[a][0] <= v <= _INT_RANGES[a][1]
+        b = ct.of(rhs)
+        if b is None:
+            return False
+        if a == b:
+            return True
+        return (a in _INT_RANGES and b in _INT_RANGES and _INT_RANGES[a][0] <= _INT_RANGES[b][0]
+                and _INT_RANGES[b][1] <= _INT_RANGES[a][1])
+
+    @staticmethod
     def _declarations(lines: list[str], src) -> dict[str, str]:
         """Declaration text of each name declared in the file (file-scope and
         body declarations) or the function's parameter list."""
@@ -1571,6 +1916,14 @@ class Search:
         return out
 
     def _fold_assignments(self, lines: list[str], src) -> list[tuple[str, str]]:
+        """`A = E;` followed by a line that uses E: the assignment moves into
+        that use as `(A = E)` (the board's `f(.., A = E, ..)` folds). Only
+        where it keeps the program's meaning: the next line is an
+        expression statement, `if`, `switch` or `return` (not a loop
+        test), the use is evaluated unconditionally (no `&&`, `||` or `?`
+        before it), the line does not otherwise read or write A or assign
+        anything, and the only calls in it are the ones the use is an
+        argument of (another call could observe the store)."""
         out = []
         lo, hi = src.body
         for i in range(lo, hi - 1):
@@ -1581,13 +1934,63 @@ class Search:
             if not rhs or "(" in rhs or "++" in rhs or "--" in rhs:
                 continue
             nxt = strip_comment(lines[i + 1])
+            if re.match(r"\s*(while|for|do|else|case|default)\b|\s*\w+\s*:(?!:)", nxt) or not nxt.rstrip().endswith((";", "{", ")")):
+                continue
             pat = re.compile(r"(?<![\w.>])" + re.escape(rhs) + r"(?![\w(\[])")
             k = pat.search(nxt)
-            if not k or "(" not in nxt[:k.start()]:
+            if not k or "(" not in nxt[:k.start()] or lines[i + 1][k.start():k.end()] != rhs:
                 continue  # only as an argument or inside an expression after a call paren
+            # The full expression holding the use: an if/switch condition,
+            # else the statement. What follows it (a braceless if body) runs
+            # after the store either way.
+            end = len(nxt)
+            c = re.match(r"\s*(if|switch)\s*\(", nxt)
+            if c:
+                depth = 0
+                for p in range(c.end() - 1, len(nxt)):
+                    depth += {"(": 1, ")": -1}.get(nxt[p], 0)
+                    if depth == 0:
+                        end = p + 1
+                        break
+                if k.end() > end:
+                    continue
+            before, after = nxt[:k.start()], nxt[k.end():end]
+            # `X = <use>`: one leading assignment, whose store comes after
+            # the use either way (the board's chained `X = A = 0`).
+            head = re.match(r"(\s*)([^=;()]*(?:\([^()]*\)[^=;()]*)*[^=!<>+\-*/%&|^])=(?!=)", before)
+            if head and not c:
+                x = head.group(2).strip()
+                if re.search(rf"(?<![\w.>]){re.escape(lhs)}(?![\w(\[])", x) or \
+                        re.search(rf"(?<![\w.>]){re.escape(x)}(?![\w(\[])", lhs):
+                    continue
+                before = before[head.end():]
+            if re.search(r"&&|\|\||\?", before):
+                continue  # the use may not be evaluated
+            rest = before + " @ " + after
+            if re.search(r"(?<![=!<>])=(?!=)|\+\+|--|[-+*/%&|^]=|<<=|>>=", rest.replace("==", "  ").replace("!=", "  ")
+                         .replace("<=", "  ").replace(">=", "  ")):
+                continue  # another assignment in the line
+            if re.search(r"(?<![\w.>])" + re.escape(lhs) + r"(?![\w(\[])", rest):
+                continue  # the line reads A too: order would change
+            depth, enclosing = 0, set()
+            for p in range(k.start() - 1, -1, -1):  # calls whose argument list holds the use
+                c = nxt[p]
+                if c == ")":
+                    depth += 1
+                elif c == "(":
+                    if depth:
+                        depth -= 1
+                    else:
+                        call = re.search(r"([A-Za-z_]\w*)\s*$", nxt[:p])
+                        if call:
+                            enclosing.add(p)
+            calls = [c.end() - 1 for c in re.finditer(r"\b(?!(?:if|switch|return|sizeof)\b)[A-Za-z_]\w*\s*\(", nxt[:end])]
+            if any(c not in enclosing for c in calls) or "(*" in nxt[:end]:
+                continue  # another call could see A before or after the store
+            if not self._value_kept(lhs, rhs, lines, src):
+                continue  # (A = E) has A's type: it must hold every value of E
             l2 = lines[:]
-            l2[i + 1] = lines[i + 1][:k.start()] + f"{lhs} = {rhs}" + lines[i + 1][k.end():] \
-                if lines[i + 1][k.start():k.end()] == rhs else lines[i + 1]
+            l2[i + 1] = lines[i + 1][:k.start()] + f"({lhs} = {rhs})" + lines[i + 1][k.end():]
             del l2[i]
             out.append(("\n".join(l2), f"fold '{lhs} = {rhs}' into line {i + 2}"))
         return out
@@ -1632,10 +2035,52 @@ class Search:
                           [re.match(rf"\s*#\s*define\s+([A-Za-z_]\w*)\s+\(?\s*{name}\s*\)?\s*$", l)] if a}
         alt = "|".join(sorted(names))
         need = 0
-        for j in range(lo, hi):
+        # Struct views: ((T *)name)->f.g[C], ((T *)name)[C].f, and #define
+        # aliases of the cast. The compiler gives each field's end offset.
+        casts = [(r"\(\s*\(\s*(?:(?:const|volatile)\s+)*(\w+)\s*\*\s*\)\s*\b(?:" + alt + r")\b\s*\)", None)]
+        for l in lines:
+            d = re.match(r"\s*#\s*define\s+([A-Za-z_]\w*)\s+\(\s*\(\s*(?:(?:const|volatile)\s+)*(\w+)\s*\*\s*\)"
+                         rf"\s*\(?\s*(?:{alt})\s*\)?\s*\)\s*$", l)
+            if d:
+                casts.append((rf"\b{d.group(1)}\b", d.group(2)))
+        # Object-like macros the body uses are scanned as extra lines after it.
+        used = set(re.findall(r"[A-Za-z_]\w*", "\n".join(body[lo:hi])))
+        body = body + [d.group(2) for l in lines[:src.def_idx]
+                       for d in [re.match(r"\s*#\s*define\s+([A-Za-z_]\w*)\s+(.*)$", strip_comment(l))]
+                       if d and d.group(1) in used]
+        scan = list(range(lo, hi)) + list(range(len(lines), len(body)))
+        probes = []
+        for j in scan:
+            for pat, ty in casts:
+                for m in re.finditer(pat + r"((?:\s*(?:->|\.)\s*\w+|\s*\[[^\[\]]*\])+)", body[j]):
+                    t = ty or m.group(1)
+                    if t in SCALAR_SIZES:
+                        continue  # scalar views are handled below
+                    chain = re.sub(r"\s+", "", m.group(m.lastindex))
+                    if not re.match(r"->|\[", chain):
+                        continue
+                    chain = re.sub(r"\[([^\[\]]*)\]", lambda x: f"[{_upper(x.group(1), body, j, lo, 0, False) or 0}]",
+                                   chain)
+                    probes.append((t, chain))
+        if probes:
+            # A field's end; for a bitfield (no address) its enclosing
+            # aggregate's end, where its storage lies.
+            def end(t, chain):
+                if not chain:
+                    return f"sizeof({t})"
+                return f"(unsigned)&(((({t} *)0)){chain}) + sizeof(((({t} *)0)){chain})"
+            prefix, mwcc = "\n".join(lines[:src.def_idx]), compiler_for(src.func)
+            probes = sorted(set(probes))
+            got = _probe_sizes(prefix, [end(t, c) for t, c in probes], mwcc)
+            retry = [(t, re.sub(r"(->|\.)\w+$", "", c)) for t, c in probes if got[end(t, c)] is None]
+            if retry:
+                got.update(_probe_sizes(prefix, [end(t, c) for t, c in retry], mwcc))
+            vals = [v for v in got.values() if v]
+            if vals:
+                need = max(need, -(-max(vals) // size))
+        for j in scan:
             for m in re.finditer(rf"(\(\s*\(\s*(?:const\s+)?(\w+)\s*\*\s*\)\s*)?\b(?:{alt})\b(\s*\)\s*)?\s*(\[|\+)", body[j]):
-                if m.group(1) and not m.group(3):
-                    continue
+                view = m.group(1) and m.group(3)  # ((T *)name)[..]; ((T *)name[..]) casts the element
                 k = m.end()
                 if m.group(4) == "[":
                     depth = 1
@@ -1649,7 +2094,7 @@ class Search:
                 top = _upper(expr, body, j, lo, 4, types)
                 if top is None:
                     continue
-                w = SCALAR_SIZES.get(m.group(2)) if m.group(1) else size
+                w = SCALAR_SIZES.get(m.group(2)) if view else size
                 if w:
                     need = max(need, -(-(top + 1) * w // size))
         return need

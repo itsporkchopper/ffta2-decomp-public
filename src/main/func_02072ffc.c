@@ -93,7 +93,7 @@ void func_02072ffc(u8 *pg, u16 k, s32 obj, s32 pobj2, u16 *p5, u16 *p6, u8 p7, u
     *p5 = 0;
     i = 0;
     goto c1;
-b1: if (*(s32 *)((u8 *)buf + i * 0x2c + 4) > *(s16 *)p5) *p5 = *(s32 *)((u8 *)buf + i * 0x2c + 4);
+b1: if (*(s32 *)((u8 *)buf + (i * 0x2c + 4)) > *(s16 *)p5) *p5 = *(s32 *)((u8 *)buf + i * 0x2c + 4);
     i++;
 c1: if (i < n) goto b1;
     acc = 0;

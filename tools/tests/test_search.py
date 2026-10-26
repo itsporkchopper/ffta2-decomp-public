@@ -134,6 +134,21 @@ class ExternReachTests(unittest.TestCase):
         self.assertEqual(self.reach("T[idx * 2 + 1]", False), 0)
         self.assertEqual(self.reach("T[a & 0x1fff]", False), 0)
 
+    def test_floor_counts_struct_views_through_the_compiler(self):
+        text = ('#include "types.h"\ntypedef struct { s32 a[4]; u8 pad[0x10]; u8 f; u32 b0 : 1; } V;\n'
+                "extern u32 T[];\n#define VT ((V *)T)\n#define E3 ((u8 *)T[3])\n"
+                "void f(s32 i) {\n    g(((V *)T)->a[i], VT->f);\n}\n")
+        s = search.Search.__new__(search.Search)
+        s.func = "f"
+        reach = s._extern_reach(text.split("\n"), search.Source(text, "f"), "T", 4)
+        self.assertEqual(reach, 9)  # f ends at byte 0x21: 9 words
+        text = text.replace("VT->f", "VT->b0")
+        reach = s._extern_reach(text.split("\n"), search.Source(text, "f"), "T", 4)
+        self.assertEqual(reach, 10)  # a bitfield: sizeof(V), 0x28 bytes (u32 unit at 0x24)
+        text = text.replace("VT->b0", "E3[0]").replace("((V *)T)->a[i]", "0")
+        reach = s._extern_reach(text.split("\n"), search.Source(text, "f"), "T", 4)
+        self.assertEqual(reach, 4)  # T[3] inside a macro the body uses
+
     def test_flag_uses_masks_casts_types_and_dominating_assignments(self):
         self.assertEqual(self.reach("T[idx * 2 + 1]", True), 8192)
         self.assertEqual(self.reach("T[a & 0x1fff]", True), 8192)

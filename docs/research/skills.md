@@ -14,6 +14,7 @@ skill first, and write a skill only for what they get wrong. Started
 | C: split range vs constant temp | func_020fe260, 6 | 0 in ~23 calls | xray: the 5 is a codegen temp numbered above every local; held it in `u8 n` under `opt_propagation off`, moved the loop onto an unused local |
 | E: extend the xray hook (list spill code after insertspillcode) | tools task | done in 17 calls | kept host calls out of the hook, checked objects identical, selftest; landed as `xray.py passes` spill listing |
 | D: param must be colored first | func_020faea8, 9 | 0 in ~21 calls | xray: o had degree 12 like everything else; dropped `opt_lifetimes off` and param reuse so o's degree passed K, then ordered declarations |
+| F: write a mutation, trial it, hand gains on | swap (adjacent statements) | done in 33 calls | 2 safe gains; caught a stale worktree draft (already matched on main) and two search.py hazards |
 
 AGENTS.md, the guide's register/scheduling sections and brief's `xray:` /
 `sched:` lines already route an agent to the tools; no skill is needed for
@@ -33,6 +34,13 @@ tool output and guide recipes, not process:
   to try variables).
 - `brief` ignored a SRC path (fixed); search's decl mode missed swaps
   inside one declaration (fixed).
+
+F (a tools-and-handoff cycle) also needed no skill. It found what the
+process lacked, both now in tools: a variant must be checked against
+main's draft and the batch claims before it is handed on (trial.py's
+docstring); order-mode moves could push a statement into a braceless
+`if` body, split a multi-line statement, and reorder reads of
+address-taken locals (fixed in search.py's line model).
 
 Conclusion: none of the five baselines (four matching tasks, one tools
 task) showed a failure a skill would fix; each finished, and the gaps
