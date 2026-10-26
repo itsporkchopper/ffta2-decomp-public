@@ -238,6 +238,9 @@ def narrowed_params(before: str, after: str, func: str) -> list[str]:
     return out
 
 
+C_WORDS = {"sizeof", "u8", "s8", "u16", "s16", "u32", "s32", "int", "char", "short", "long", "unsigned",
+           "signed", "void", "const", "volatile", "struct", "fx32"}
+
 # `extern T name[];` with no size.
 UNSIZED_EXTERN_RE = re.compile(r"^(\s*extern\s+)([^;()=\[]*?)\b(\w+)\s*\[\s*\]\s*;\s*$")
 SCALAR_SIZES = {"u8": 1, "s8": 1, "char": 1, "u16": 2, "s16": 2, "short": 2, "u32": 4, "s32": 4, "int": 4,
@@ -1247,6 +1250,95 @@ class Search:
         #     makes the block scheduled again after allocation (banjo,
         #     func_ov011_0213f77c: f(8, self->b605 = 6, 1)).
         out += self._fold_assignments(lines, src)
+        return out
+
+    def _split_postinc(self, lines: list[str], src) -> list[tuple[str, str]]:
+        """`x[j++] = v;` -> `x[j] = v; j++;` (b954: the index then keeps
+        its own vreg instead of an @N live range; func_020f3be4)."""
+        out = []
+        lo, hi = src.body
+        for i in range(lo, hi):
+            st = strip_comment(lines[i]).rstrip()
+            if not st.endswith(";") or re.match(r"\s*(if|while|for|return|switch)\b", st):
+                continue
+            for m in re.finditer(r"\[\s*([A-Za-z_]\w*)\s*(\+\+|--)\s*\]", st):
+                var = m.group(1)
+                if len(re.findall(rf"\b{var}\b", st)) != 1:
+                    continue
+                ind = lines[i][:len(lines[i]) - len(lines[i].lstrip())]
+                l2 = lines[:]
+                l2[i] = lines[i][:m.start()] + f"[{var}]" + lines[i][m.end():]
+                l2.insert(i + 1, f"{ind}{var}{m.group(2)};")
+                out.append(("\n".join(l2), f"split {var}{m.group(2)} out of line {i + 1}"))
+        return out
+
+    def _inline_locals(self, lines: list[str], src) -> list[tuple[str, str]]:
+        """A local assigned once (`p = E;` or `T p = E;`) from an expression
+        without calls or side effects whose names are not assigned again:
+        replace every later use with (E) and drop it (several b955/b956
+        matches removed element-pointer locals this way)."""
+        out = []
+        lo, hi = src.body
+        body = [strip_comment(l) for l in lines]
+        params = set(params_of(src))
+        locs = local_names(lines, src.body, list(params))
+        for i in range(lo, hi):
+            m = re.fullmatch(r"(\s*)(?:(?:const\s+)?[A-Za-z_]\w*[\s*]+)?([A-Za-z_]\w*)\s*=\s*([^=;][^;]*);\s*", body[i])
+            if not m:
+                continue
+            var, expr = m.group(2), m.group(3).strip()
+            if "(" in expr and not re.fullmatch(r"\(\s*[A-Za-z_][\w\s*]*\)\s*[^()]*|[^()]*\([^()]*\)[^()]*", expr):
+                continue
+            if re.search(r"\+\+|--|\b[A-Za-z_]\w*\s*\(", expr.replace("sizeof", "")):
+                continue  # calls or side effects
+            names = set(re.findall(r"[A-Za-z_]\w*", expr))
+            # Only values that a later read cannot see differently: an
+            # address (&...), or arithmetic on locals, params and
+            # constants. A memory read (->, [], *, a global) moved past
+            # stores or calls would be a behaviour change.
+            if not expr.startswith("&"):
+                if re.search(r"->|\[|(?<![\w)\]])\*", expr) or names - locs - params - TYPENAMES - C_WORDS:
+                    continue
+            assign = re.compile(rf"\b{var}\b\s*([-+*/%&|^]|<<|>>)?=(?!=)|(\+\+|--)\s*{var}\b|\b{var}\s*(\+\+|--)|&\s*{var}\b")
+            if any(assign.search(body[j]) for j in range(lo, hi) if j != i):
+                continue
+            later = range(i + 1, hi)
+            if any(re.search(rf"\b{n}\b\s*([-+*/%&|^]|<<|>>)?=(?!=)|(\+\+|--)\s*{n}\b|\b{n}\s*(\+\+|--)", body[j])
+                   for j in later for n in names if n != var):
+                continue
+            uses = [j for j in later if re.search(rf"\b{var}\b", body[j])]
+            if len(uses) < 2:
+                continue  # one use: search's inline-temp mutation covers it
+            l2 = lines[:]
+            for j in uses:
+                l2[j] = re.sub(rf"\b{var}\b", f"({expr})", lines[j])
+            l2[i] = ""
+            decl = [d for d in range(lo, i) if re.fullmatch(rf"\s*[A-Za-z_][\w\s*]*\b{var}\s*;\s*", body[d])]
+            for d in decl:
+                l2[d] = ""
+            out.append(("\n".join(x for x in l2 if x != "" or True), f"inline {var} = {expr[:40]} into {len(uses)} uses"))
+        return out
+
+    def _commutes(self, lines: list[str], src) -> list[tuple[str, str]]:
+        """`a OP b` -> `b OP a` for a whole expression (between ( = , and
+        ) ; ,) with side-effect-free operands and OP in + * & | ^ == !=:
+        operand order decides which value the code generator makes first,
+        so it moves temps' vreg numbers and compare operand order."""
+        opnd = r"(?:[A-Za-z_]\w*(?:(?:\.|->)\w+|\[[^\[\]()]*\])*|0[xX][0-9a-fA-F]+|\d+)"
+        pat = re.compile(r"(?<=[(=,?:])(\s*)(" + opnd + r")(\s*)(\+|\*|&(?!&)|\|(?!\|)|\^|==|!=)(\s*)("
+                         + opnd + r")(?=\s*[),;?:])")
+        out = []
+        lo, hi = src.body
+        for i in range(lo, hi):
+            line = lines[i]
+            for m in pat.finditer(strip_comment(line)):
+                a, op, b = m.group(2), m.group(4), m.group(6)
+                if a == b or re.fullmatch(r"\d+|0[xX][0-9a-fA-F]+", a) and re.fullmatch(r"\d+|0[xX][0-9a-fA-F]+", b):
+                    continue
+                new = line[:m.start(2)] + b + m.group(3) + op + m.group(5) + a + line[m.end(6):]
+                l2 = lines[:]
+                l2[i] = new
+                out.append(("\n".join(l2), f"commute line {i + 1}: {a} {op} {b}"))
         return out
 
     def _fold_assignments(self, lines: list[str], src) -> list[tuple[str, str]]:

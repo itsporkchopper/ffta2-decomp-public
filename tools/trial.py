@@ -35,6 +35,9 @@ MUTATIONS = {
     "const": ("_const_externs", "`const` on extern data the function only reads"),
     "size": ("_sized_externs", "a size for unsized extern arrays (gap to the next symbol)"),
     "fold": ("_fold_assignments", "`A = E; f(E)` folded to `f(A = E)`"),
+    "postinc": ("_split_postinc", "`x[j++] = v;` -> `x[j] = v; j++;`"),
+    "inline": ("_inline_locals", "inline a once-assigned side-effect-free local into all its uses"),
+    "commute": ("_commutes", "`a OP b` -> `b OP a` (+ * & | ^ == !=) for whole simple expressions"),
 }
 
 
