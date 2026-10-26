@@ -207,8 +207,8 @@ cond2:
     w.st.f15 = 0x28;
     w.h2 = func_02054da8(&w.st, w.buf);
     func_0205370c(w.h2);
-    func_020e0ac0(0, 1, 0x23df, 0);
     last = 0xfe;
+    func_020e0ac0(0, 1, 0x23df, 0);
     pbuf = w.buf;
     for (;;) {
         st = func_0205355c(w.h1);
