@@ -160,8 +160,10 @@ and each cycle `selectinstruction` (0x4ff590) takes, among ready nodes
 - when register pressure is high (0x4fea00), the lowest pressure estimate
   (0x4fea30: registers freed minus started), ties to program order;
 - otherwise a node whose deadline is due, then more successors it makes
-  ready ("uncovers"), then greater height, then lower opcode rank
-  (0x4febf0: 1 no dest, 2 dest+use, 3/4 ...), then program order.
+  ready ("uncovers"), then greater height, then lower rank, then program
+  order. Rank (0x4febf0): 0 for pcode flag 0x10, 3 for flag 2, else 1 if
+  it writes no register, 2 if it writes and reads registers, 4 if it
+  writes without reading one (a constant load).
 
 ARM9 model (table 0x5e7650): single issue; an instruction holds the unit
 for its issue cycles (0x4f5f90: 1, loads 3, branches 3, ...); load
