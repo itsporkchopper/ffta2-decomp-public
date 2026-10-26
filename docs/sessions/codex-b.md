@@ -15,8 +15,9 @@ Coordinator owns claims, review, Git, records and authorized gated landings in o
 - Retained source 3b405, source commit 6ca66ad, records f36e5e7; NO MATCH remains explicit.
 - Batch 970 landed/pushed aa9a941, 247/exact; 971 records already landed be2e52e.
 - Earlier 21 batches/four near matches also landed. Historical reports are preserved.
-- Next function 0210ecf4 intake after merging latest main volatile-fold repair; no own search/landing active.
-- Both inherited volatile-fold leads rejected for MMIO readback. Claude/rnd fixed guard; merge before next full pass.
+- Second 0210ecf4 completed unchanged at28/exact0x1dc; requested600 budget naturally exhausted in4.877s/80 new.
+- Two of12 functions complete; third02112384 intake, initial24/exact0x260. No own search/landing active.
+- Both inherited volatile-fold leads rejected for MMIO readback; repaired main db0a6ce merged as 5359f55 and guard verified.
 - Evidence/state: round_966_989; landing_980_success.json; 961 per-function and volatile_fold_review folders.
 - No source commit during a worker's active search. Completed exact paths only; records separate.
 - Worker no Git/docs/config/tools/claims. Register only with match.py add after exact MATCH and review.
