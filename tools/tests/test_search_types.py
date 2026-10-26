@@ -99,6 +99,14 @@ class TypeSlotTests(unittest.TestCase):
         names = {src.split("\n")[i].strip() for i, _, _, _, _ in model().type_slots(src)}
         self.assertEqual(names, {"u8 keep;"})
 
+    def test_logical_and_binary_and_are_not_address_of(self):
+        src = ('#include "types.h"\nextern void put(s32 *);\n'
+               "void subject(s32 b)\n{\n    s32 r9;\n    s32 m;\n    s32 e;\n    s32 p;\n"
+               "    r9 = b;\n    m = b & 3;\n    e = b;\n    p = 0;\n"
+               "    if ((b & 2) && r9 != 0) m = m & e;\n    put(&p);\n    put(& (e));\n}\n")
+        names = {src.split("\n")[i].strip() for i, _, _, _, _ in model().type_slots(src)}
+        self.assertEqual(names, {"s32 r9;", "s32 m;"})
+
 
 if __name__ == "__main__":
     unittest.main()

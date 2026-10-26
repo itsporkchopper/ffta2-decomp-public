@@ -225,12 +225,27 @@ def volatile_context(text: str) -> bool:
     return bool(aliases.intersection(re.findall(r"\b\w+\b", text)))
 
 
+def _address_taken(code: str) -> list[str]:
+    """Names after a unary `&` (address-of): not `&&`, and not a binary `&`
+    (one whose left side ends an operand: a name, number, `)` or `]`)."""
+    flat = code.replace("&&", "  ")
+    out = []
+    for m in re.finditer(r"&", flat):
+        before = flat[:m.start()].rstrip()
+        if before and (before[-1].isalnum() or before[-1] in "_)]"):
+            continue  # binary and
+        n = re.match(r"\s*\(*\s*([A-Za-z_]\w*)", flat[m.end():])
+        if n:
+            out.append(n.group(1))
+    return out
+
+
 def escaped_names(text: str, body: list[str]) -> set[str]:
     """Names whose address may be taken in the function body: `&x`, `&(x)`,
     and every identifier passed to a function-like macro whose expansion
     contains `&` (the macro may take its argument's address)."""
     joined = "\n".join(body)
-    out = set(re.findall(r"&\s*\(*\s*([A-Za-z_]\w*)", joined))
+    out = set(_address_taken(joined))
     flat = re.sub(r"\\\n", " ", text)
     addr_macros = {m.group(1) for m in re.finditer(r"^\s*#\s*define\s+([A-Za-z_]\w*)\(([^)]*)\)(.*)$", flat, re.M)
                    if "&" in m.group(3)}
