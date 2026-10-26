@@ -60,7 +60,12 @@ if [ -d "$wt" ]; then
   git -C "$wt" clean -fdq   # untracked files only; build/ and the links are ignored
   git -C "$wt" checkout -q -B "land/$ts" main
 else
-  git -C "$root" worktree add -q -b "land/$ts" "$wt" main
+  # Like tools/worktree.sh: the tree lives under a .noindex directory (Spotlight
+  # skips it) and $wt is a symlink to it.
+  real=$(dirname "$root")/ffta2-decomp-worktrees.noindex/landing
+  mkdir -p "$(dirname "$real")"
+  git -C "$root" worktree add -q -b "land/$ts" "$real" main
+  ln -s "$real" "$wt"
   for d in extract roms extern baserom.nds; do
     [ -e "$root/$d" ] && ln -s "$root/$d" "$wt/$d"
   done

@@ -91,12 +91,13 @@ void func_020f0518(A *a)
     float f1, f2;
     G *g;
     E *e;
-    s32 n, h1, i, val, j, ni;
+    s32 h1, n, i, val, ni;
+    signed long j;
     s32 vx, vy;
-    enum { V20_MIN = (-2147483647 - 1), V20_MAX = 2147483647 } v20;
     u16 v30;
     s32 v2c;
     s32 stA, stB;
+    enum { V20_MIN = (-2147483647 - 1), V20_MAX = 2147483647 } v20;
 
     func_02001ec0(&mtx);
     if (a->pb[0] == 0) return;
@@ -145,13 +146,13 @@ bj:
         } else {
             DIRV(pa[0], i, i - 1);
         }
-        DIRV(pa[1], i + 1, i);
+        DIRV(pa[1], i + 1U, i);
         if (i == g->n - 2) {
             pa[2].x = 0;
             pa[2].y = 0;
             pa[2].z = 0;
         } else {
-            DIRV(pa[2], i + 2, i + 1);
+            DIRV(pa[2], i + 2, i + 1U);
         }
         pa[3].z = 0;
         pa[3].x = pa[0].x + pa[1].x;
@@ -161,15 +162,15 @@ bj:
         pa[4].x = pa[1].x + pa[2].x;
         pa[4].y = pa[1].y + pa[2].y;
         if (pa[4].x != 0 || pa[4].y != 0 || pa[4].z != 0) func_02002f9c(&pa[4], &pa[4]);
-        ni = i + 1;
+        q.v[1].y = oy + (a->y[i] - FXM(val, pa[3].x));
+        q.v[1].x = a->x[i] + FXM(val, pa[3].y) - ox;
         q.v[0].x = a->x[i] - FXM(val, pa[3].y) - ox;
+        ni = i + 1;
         q.v[0].y = oy + (a->y[i] + FXM(val, pa[3].x));
         q.v[0].z = 0;
-        q.v[1].x = a->x[i] + FXM(val, pa[3].y) - ox;
-        q.v[1].y = oy + (a->y[i] - FXM(val, pa[3].x));
-        q.v[1].z = 0;
+        q.v[1].z = q.v[0].z;
+        q.v[2].z = q.v[1].z;
         q.v[2].x = a->x[ni] - FXM(val, pa[4].y) - ox;
-        q.v[2].z = 0;
         q.v[2].y = oy + (a->y[ni] + FXM(val, pa[4].x));
         q.v[3].x = a->x[ni] + FXM(val, pa[4].y) - ox;
         q.v[3].y = oy + (a->y[ni] - FXM(val, pa[4].x));
@@ -212,8 +213,8 @@ bj:
         v8c.y = FXM(vy, FXC(f2));
         v8c.x = v8c.x + a->off[j].x;
         v8c.y = v8c.y + a->off[j].y;
-        uv.v[1].y = uv.v[3].y = 1 << (q144.b10 + 12) + v8c.y;
-        uv.v[0].y = uv.v[2].y = v8c.y;
+        uv.v[3].y = uv.v[1].y = 1 << (q144.b10 + 12) + v8c.y;
+        uv.v[2].y = uv.v[0].y = v8c.y;
         i = 0;
         goto c2;
     lb2:
@@ -226,13 +227,13 @@ bj:
         } else {
             DIRV(pb[0], i, i - 1);
         }
-        DIRV(pb[1], i + 1, i);
+        DIRV(pb[1], i + 1U, i);
         if (i == g->n - 2) {
             pb[2].x = 0;
             pb[2].y = 0;
             pb[2].z = 0;
         } else {
-            DIRV(pb[2], i + 2, i + 1);
+            DIRV(pb[2], i + 2, i + 1U);
         }
         pb[3].z = 0;
         pb[3].x = pb[0].x + pb[1].x;
@@ -245,18 +246,18 @@ bj:
         q.v[0].x = a->x[i] - FXM(val, pb[3].y) - ox;
         ni = i + 1;
         q.v[0].y = oy + (a->y[i] + FXM(val, pb[3].x));
+        q.v[1].z = 0;
         q.v[0].z = 0;
         q.v[1].x = a->x[i] + FXM(val, pb[3].y) - ox;
         q.v[1].y = oy + (a->y[i] - FXM(val, pb[3].x));
-        q.v[1].z = 0;
         q.v[2].x = a->x[ni] - FXM(val, pb[4].y) - ox;
-        q.v[2].z = 0;
-        q.v[2].y = oy + (a->y[ni] + FXM(val, pb[4].x));
-        q.v[3].x = a->x[ni] + FXM(val, pb[4].y) - ox;
+        uv.v[1].x = uv.v[0].x = v2c * i - v8c.x;
+        uv.v[3].x = uv.v[2].x = v2c * ni - v8c.x;
         q.v[3].y = oy + (a->y[ni] - FXM(val, pb[4].x));
-        q.v[3].z = 0;
-        uv.v[0].x = uv.v[1].x = v2c * i - v8c.x;
-        uv.v[2].x = uv.v[3].x = v2c * ni - v8c.x;
+        q.v[2].y = oy + (a->y[ni] + FXM(val, pb[4].x));
+        q.v[2].z = q.v[1].z;
+        q.v[3].x = a->x[ni] + FXM(val, pb[4].y) - ox;
+        q.v[3].z = q.v[2].z;
         if (g->f0) mtx.m[14] = 0x14000;
         else mtx.m[14] = a->f200;
         func_ov000_01ffcab4(&s, &mtx, &q, v30, &uv, v20, a->f20c, 0, 0, func_ov000_01ffcf98(), func_ov000_01ffd03c(), 2);

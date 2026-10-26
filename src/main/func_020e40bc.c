@@ -48,6 +48,7 @@ extern s32 func_020e3a70(void);
 extern u32 data_021316c0[];
 extern u32 data_021316b4[];
 extern u32 data_0211e0f8[];
+extern u8 data_0211e0f4[];
 extern u32 data_0211b170[];
 
 typedef struct { u8 type; u8 b1; u8 b2; u8 b3; u32 f4; } Ent;
@@ -115,9 +116,14 @@ s32 func_020e40bc(O *op, u32 *mp) {
         goto cond2;
     body2:
         {
-            E *base = o->e;
-            u32 n = o->b85;
-            E *q = base + n;
+            E *base;
+            E *q;
+            s32 x8;
+            s32 x9;
+            u32 n;
+            base = o->e;
+            n = o->b85;
+            q = base + n;
             func_02009594(q, 0, 0x10);
             base[n].type = r6->type;
             q->b2 = r6->b1;
@@ -192,30 +198,28 @@ s32 func_020e40bc(O *op, u32 *mp) {
                 break;
             }
             case 6: {
-                u32 k = (u16)r6->f4;
-                if (k < 3) {
-                    if (data_021316c0[k] == 0) {
-                        u32 sz;
-                        s32 n2;
-                        func_02006be8(buf98, data_0211e0f8[k], func_0201d63c());
+                x8 = (u16)r6->f4;
+                if ((u32)x8 < 3) {
+                    if (data_021316c0[x8] == 0) {
+                        func_02006be8(buf98, *(u32 *)(data_0211e0f4 + 4 + x8 * 4), func_0201d63c());
                         q->fc = func_0201fe38(buf98);
-                        n2 = func_0201fea0(q->fc);
+                        x9 = func_0201fea0(q->fc);
                         n = r6->b1;
                         if (n == 0xff) n = 6;
-                        data_021316c0[k] = func_0201f134(n, n2 >= 0 ? n2 : -n2, 5, 1);
-                        func_0201ff60(q->fc, data_021316c0[k], n2);
-                        data_021316b4[0] |= 1 << k;
+                        data_021316c0[x8] = func_0201f134(n, x9 >= 0 ? x9 : -x9, 5, 1);
+                        func_0201ff60(q->fc, data_021316c0[x8], x9);
+                        data_021316b4[0] |= 1 << x8;
                         q->state = 2;
                     } else {
-                        if (data_021316b4[0] & (1 << k)) q->state = 1;
+                        if (data_021316b4[0] & (1 << x8)) q->state = 1;
                         else q->state = 0;
                     }
                 } else {
-                    u32 hi = (u16)(r6->f4 >> 16);
-                    u32 r5 = 0;
+                    u32 r5;
                     u8 *nm;
-                    s32 n2;
-                    switch (k) {
+                    x9 = (u16)(r6->f4 >> 16);
+                    r5 = 0;
+                    switch (x8) {
                     case 3:
                         r5 = data_021316b4[3];
                         func_02006be8(buf58, data_0211e0f8[3], func_0201d63c());
@@ -232,12 +236,12 @@ s32 func_020e40bc(O *op, u32 *mp) {
                         nm = buf58;
                         break;
                     }
-                    q->fc = func_0201fce4(r5, nm, hi, 1);
-                    n2 = func_0201fea0(q->fc);
+                    q->fc = func_0201fce4(r5, nm, x9, 1);
+                    x9 = func_0201fea0(q->fc);
                     n = r6->b1;
                     if (n == 0xff) n = 6;
-                    q->f8 = func_0201f134(n, n2 >= 0 ? n2 : -n2, 5, 1);
-                    func_0201ff60(q->fc, q->f8, n2);
+                    q->f8 = func_0201f134(n, x9 >= 0 ? x9 : -x9, 5, 1);
+                    func_0201ff60(q->fc, q->f8, x9);
                     q->state = 2;
                 }
                 o->b85++;
@@ -245,14 +249,13 @@ s32 func_020e40bc(O *op, u32 *mp) {
             }
             case 7: {
                 u32 nm = q->f4;
-                s32 n2;
                 func_02006be8(buf18, nm, func_0201d65c());
                 q->fc = func_0201fe38(buf18);
-                n2 = func_0201fea0(q->fc);
+                x8 = func_0201fea0(q->fc);
                 n = r6->b1;
                 if (n == 0xff) n = 5;
-                q->f8 = func_0201f134(n, n2 >= 0 ? n2 : -n2, 5, 1);
-                func_0201ff60(q->fc, q->f8, n2);
+                q->f8 = func_0201f134(n, x8 >= 0 ? x8 : -x8, 5, 1);
+                func_0201ff60(q->fc, q->f8, x8);
                 q->state = 2;
                 o->b85++;
                 break;
@@ -263,33 +266,32 @@ s32 func_020e40bc(O *op, u32 *mp) {
                 o->b85++;
                 break;
             case 9: {
-                u32 j;
                 if (func_020a2aac(q->f4) != 0) {
                     q->state = 1;
                 } else {
-                    j = 0;
+                    x9 = 0;
                     goto c9a;
                 b9a:
-                    if (q->f4 == data_0211b170[j]) goto d9a;
-                    j++;
+                    if (q->f4 == data_0211b170[x9]) goto d9a;
+                    x9++;
                 c9a:
-                    if (j < 3) goto b9a;
+                    if ((u32)x9 < 3) goto b9a;
                 d9a:
-                    if (j < 3) {
-                        j = 0;
+                    if ((u32)x9 < 3) {
+                        x9 = 0;
                         goto c9b;
                     b9b:
                         {
-                            n = data_0211b170[j];
+                            n = data_0211b170[x9];
                             if (func_020a2aac(n) != 0) {
                                 q->fc = n;
                                 func_020a2a64(n);
                                 goto d9b;
                             }
                         }
-                        j++;
+                        x9++;
                     c9b:
-                        if (j < 3) goto b9b;
+                        if ((u32)x9 < 3) goto b9b;
                     }
                 d9b:
                     func_020a2a08(q->f4);
@@ -340,8 +342,8 @@ s32 func_020e40bc(O *op, u32 *mp) {
                 break;
             case 12: {
                 S12 *s = (S12 *)q->f4;
-                u32 f0 = s->f0;
-                q->f8 = func_0206d710(f0, s->h4, s->lo, s->b6);
+                x8 = s->f0;
+                q->f8 = func_0206d710(x8, s->h4, s->lo, s->b6);
                 if (s->hi == 1) {
                     u16 *h = func_0206d78c(q->f8);
                     h[0x10] = 0;
@@ -349,7 +351,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
                     h[0x12] = 0;
                     func_0206d758(q->f8, func_020e3a70);
                 }
-                q->f4 = f0;
+                q->f4 = x8;
                 q->state = 2;
                 o->b85++;
                 break;
@@ -366,30 +368,30 @@ s32 func_020e40bc(O *op, u32 *mp) {
                 o->b85++;
                 break;
             case 15: {
-                s32 cnt = func_020e19a0(r6->f4, bufd8, 20);
-                E *b2 = o->e;
-                s32 j = 0;
+                x8 = func_020e19a0(r6->f4, bufd8, 20);
+                x9 = 0;
                 goto c15;
             b15:
                 {
+                    E *b2 = o->e;
                     u32 idx = o->b85;
                     u32 x;
                     b2[idx].type = 2;
-                    x = func_020a370c(bufd8[j]);
                     q = b2 + idx;
+                    x = func_020a370c(bufd8[x9]);
                     q->f8 = x;
                     if (x != 0) {
                         if (func_020a3f2c(x) != 0) q->state = 0;
                         else q->state = 1;
                     } else {
-                        q->f8 = func_020b4db4(pool, bufd8[j], 3);
+                        q->f8 = func_020b4db4(pool, bufd8[x9], 3);
                         q->state = 2;
                     }
                     o->b85++;
-                    j++;
+                    x9++;
                 }
             c15:
-                if (j < cnt) goto b15;
+                if (x9 < x8) goto b15;
                 break;
             }
             case 16:

@@ -2781,6 +2781,22 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   in a compound assignment; (p ? p->h : 0) puts ldrhne first. In an if (i
   == 0) arm the ROM's direct [o,#imm] store means the source wrote the
   literal [0] index, not [i].
+- Batch 989 (far-big, 0/1): A `signed long` local took its spill slot in
+  declaration order with the other spilled user variables, while the same
+  local as plain s32 always got the lowest slot: the wide respelling also
+  moves spill slots. Reversing an `a = b = X` chain flips the store order
+  (the rightmost lvalue is stored first); use it to get index-ordered
+  stores. `i + 1U` or `(u32)i + 1` keeps mwcc from CSE-ing a loop-index
+  increment across blocks when the ROM recomputes `add rX, rI, #1` each
+  time. xray on a big function: named locals are numbered in reverse
+  declaration order above all `@` temp objects (loop counters and other
+  replaced webs), so a long-lived named pointer is pushed last in the
+  final simplify sweep and takes r4 before the loop counters; declaration
+  order cannot fix that, only changing which objects become `@` temps.
+  opt_lifetimes off left this function's output byte-identical: xray shows
+  it only merges the two `@` webs of each split variable, which already
+  shared a register; check an on/off diff (or xray) before relying on
+  lifetimes-off recipes in large functions.
 - Batch 984 (far-big, 1/1): func_020c670c (0x1c short, 153 -> 0): the ROM-
   only ldr/str were per-use reloads of spilled locals (a loop counter in a
   stack slot in the final loop, id reloaded for each of two stores, an s16
@@ -2796,3 +2812,60 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   q = call(); if (q != o); reusing en for the final-loop element pointer
   instead of a block-local put it in r4; t descriptor stores in field
   order fixed the schedule.
+- Batch 982 (far-big, 0/1): func_0208d128: #pragma opt_loop_invariants off
+  reproduces per-iteration field reloads in loop tests, yet mwcc still
+  hoists an address base written inline at the use
+  (FWAT((FW*)((u8*)s+0x12), col) in the loop body); that compiler temp
+  lands at the preheader end after constant copies and is coloured before
+  small user webs, unlike a named pointer local (26 -> 19). In paired
+  if/else arms calling one inline initializer, assigning inside the
+  argument, (t = s->f4) + K, changed which loads mwcc hoists above the
+  branch and fixed the w-arm allocation in all cases (76 -> 33). One
+  shared inline storing fields in struct order beat per-case store orders
+  (the scheduler reorders stores itself); NitroSDK G3_TexCoord/G3_Vtx
+  inlines fed by s32 block locals loaded first matched the GX vertex loop
+  at exact size.
+- Batch 986 (far-big, 1/1): func_020e40bc (lifetimes off, 0xadc): the
+  missing pool word was a second data_0211e0f8 entry at the register-
+  indexed k<3 load. (u32 *)neighbour + 1 indexing folds the +4 into the
+  ldr; byte arithmetic on an extern u8 neighbour, *(u32 *)(data_0211e0f4 +
+  4 + k * 4), puts neighbour+4 in the pool word (same target) and closed
+  the size gap. Case-15 base recompute (ROM add r5,r4,#0x94 after j=0,
+  ours mov r8,r9 from the body2 base): declare E *b2 = o->e inside the
+  loop body and compute q = b2 + idx before the call; loop-invariant
+  motion then hoists a fresh add and idx stays in r1. This gives the exact
+  instruction shape; what was left was register colouring only. Colouring:
+  xray showed the param o was not coloured first. Simulating merges on
+  xray's dumped graph (union of adjacency, summed cost) plus a numbering
+  search found that two merged locals fix every register: r8 = {case-6 k,
+  case-7 n2, case-12 f0, case-15 cnt} and r9 = {case-6 n2/hi, case-9 j,
+  case-15 j}. Declare each as ONE s32 after r6 and q (order r6 < q < x8 <
+  x9 < n). Writing it as a u32 with (s32) at the compare split the call-
+  result def into a frontend temp (score 262), and s32 with (u32)x8 < 3
+  matched. A cheap offline what-if before editing source: copy
+  xray.simulate, merge the nodes, and permute the local numbers.
+- Batch 983 (far-big, 0/1): A non-folded index sequence add rK,rk,#1; add
+  rX,base,rK,lsl #3; strh [rX,#6] comes from named index temps (k1 = k +
+  1) under propagation off; inline p[k+1] folds to [base,#14] even with
+  common_subs off. Under lifetimes off, scratch temps in a loop body took
+  registers in definition order: computing four loaded values before the
+  index k moved them to sl/r9/lr/ip and k to r3 (31 -> 20). Swapping
+  if/else arms (call first, t = 0 in the else) changed the order of
+  hoisted loop constants (zero copy vs 0x1000) without changing branch
+  layout.
+- Batch 977 (far-big, 0/1): A ROM that spills a value in a block where it
+  need not (here a call result stored to its slot and reloaded in only one
+  of two identical branches) plus a result variable that stays in the loop
+  variable's register at the exits means opt_lifetimes off: match.py align
+  on a lifetimes-off draft can show the structure exact even when the
+  score jumps (22 -> 159), because the whole residue is colouring. Under
+  opt_lifetimes off, a local the ROM colours after the params (here i9/r10
+  in r9/sl after params in reverse order) can be coloured first because
+  one of its early webs crosses calls; moving that early web (a flag
+  computed before the loop and tested once) into its own local fixed all
+  eight registers (159 -> 36). Declaration order, types, block scope and
+  register did not move it. Under opt_lifetimes off, two short-lived flags
+  swapped between r2 and lr matched as block-scoped initialised locals
+  inside each branch (`{ s32 a = (p10 != 0); s32 b = (wp->f8 == 2); f(...,
+  b, a, ...); }`), where function-level locals, inline expressions and
+  every name/type/order combination did not.
