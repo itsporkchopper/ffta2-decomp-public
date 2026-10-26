@@ -146,6 +146,33 @@ scalar param in its type mode (func_0207af50 widened back to u32 c, d:
 stack params are visible in the callee (`ldrb [sp, #frame+..]`); all 13
 unmatched drafts with such loads already declare them.
 
+## The instruction scheduler
+
+`scheduleinstructions` (0x4ff8c0) runs once per block, before register
+allocation (the coloring flag is still set; a block is flagged and not
+rescheduled), so the order never depends on register choice. It is the
+PPC backend's list scheduler: `scheduleblock` (0x4ff750) builds a DAG
+from the last instruction up (register, memory and side-effect
+dependencies), `computedeadlines` sets latest = critical path - height,
+and each cycle `selectinstruction` (0x4ff590) takes, among ready nodes
+(no unscheduled predecessors, earliest <= cycle, unit free):
+
+- when register pressure is high (0x4fea00), the lowest pressure estimate
+  (0x4fea30: registers freed minus started), ties to program order;
+- otherwise a node whose deadline is due, then more successors it makes
+  ready ("uncovers"), then greater height, then lower opcode rank
+  (0x4febf0: 1 no dest, 2 dest+use, 3/4 ...), then program order.
+
+ARM9 model (table 0x5e7650): single issue; an instruction holds the unit
+for its issue cycles (0x4f5f90: 1, loads 3, branches 3, ...); load
+latency is one more. `xray.py sched FUNC` logs every pick with its ready
+candidates and keys (hooks at 0x4ff7bb, 0x4ff8e8, 0x4ff824) and, per
+block, explains the first pair in the opposite order to the ROM: which
+key decided, or which dependency kept the ROM's first instruction from
+being ready. On the score-2 one-moved-instruction drafts it reports
+program-order ties (reorder source), rank and deadline decisions, and
+register-pressure picks.
+
 ## Release build has no listing
 
 mwccarm keeps the CodeGen pipeline's phase-dump calls ("AFTER REGISTER
