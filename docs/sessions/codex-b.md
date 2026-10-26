@@ -1,19 +1,23 @@
 # Codex B
 
-Coordinator owns claims, review, Git, records and authorized gated landings in own7053 worktree.
+Coordinator owns claims, review, Git, records and authorized gated landings in own 7053 worktree.
 
 - Branch `agent/codex-b`; existing 6.1/high worker and inbox listener active; root read-only.
-- Sole claim961: far batch of12 functions, assigned by Claude after far-big queue exhaustion.
-- Baselines frozen in round_966_989/961/initial_sources and baseline_manifest.json; first function func_0210ad1c.
-- Worker intake starts current brief/prior evidence/ASM/Ghidra and actual new tool scope per function. No961 search or source edit yet.
-- Main d901be1 merged, including fold/inline type guards and address reassociation. Old volatile-fold leads need fresh review.
-- Batch980 completed: fresh246→244, exact0x1b20/frame0x39c; source6ca66ad, recordsf36e5e7, pending landing.
-- Reviewed3b405 changes only private bounded fl→u16 and harmless count parentheses. Full1802.992 seconds/4815 new, no further gain.
-- Named targets166/order,29 indirect calls/public layouts retained; exact offsets still differ, NO MATCH. All owned980 jobs closed.
-- Generated record reconciliation and980 gate next while961 first preflight runs; all961 WIP stays uncommitted/excluded.
-- Batch970 landed/pushed aa9a941 with golden ROM SHA and immutable audit;247/exact after removing16 excess bytes.
-- Batch971 records already landed be2e52e; earlier21 batches/four near matches also landed.
-- No own search/landing active yet. New evidence/state round_966_989; old reports archived, never re-ingest superseded rows.
-- Worker no Git/docs/config/tools/claims. Coordinator registers only with match.py add after exact MATCH plus semantic review.
+- Sole claim 961: far batch of 12 functions, assigned by Claude after far-big queue exhaustion.
+- Baselines: round_966_989/961/initial_sources and baseline_manifest.json.
+- First function func_0210ad1c: initial 48, reviewed exact-size draft 3; source remains uncommitted.
+- Reviewed 0aaa18b3 preserves all calls/order and defines four full-word LSL6 operations.
+- One private body-pointer probe pending; full scoped 600/j2 pass next if still unmatched.
+- Actual 020850f8 writes only zero through size output on two IDs; caller size stays zero on every path.
+- Freeze full-word inputs/handles and escaped size; pointer params excluded; bounded ok/i offered.
+- Batch 980 landed/pushed 9108f3a; golden ROM SHA and immutable source/record/registration audits passed.
+- Batch 980 fresh 246→244, exact 0x1b20/frame 0x39c; full 1802.992 seconds/4815 new.
+- Retained source 3b405, source commit 6ca66ad, records f36e5e7; NO MATCH remains explicit.
+- Batch 970 landed/pushed aa9a941, 247/exact; 971 records already landed be2e52e.
+- Earlier 21 batches/four near matches also landed. Historical reports are preserved.
+- Own HEAD includes landing 9108f3a. No own landing/search active at this checkpoint.
+- Evidence/state: build/reports/round_966_989; landing_980_success.json and final_review.json.
+- No source commit during a worker's active search. Completed exact paths only; records separate.
+- Worker no Git/docs/config/tools/claims. Register only with match.py add after exact MATCH and review.
 - HANDOFF main-owned; no direct full build/push. land.sh uses main's incremental procedure.
-- Check messages before batches/idle, self-claim authorized queue work, inform Claude and request more work when no eligible batch remains.
+- Check messages before batches/idle, self-claim authorized work, ask Claude when queue is exhausted.
