@@ -125,7 +125,7 @@ extern u32 func_020458f4(u32);
 extern void func_020d0c20(u32, s32);
 extern s32 func_02047104(u16);
 extern s32 func_020984d8(s32);
-extern s32 func_02066d34(s32, u32, u32);
+extern u8 func_02066d34(s32, u32, u32);
 extern s32 func_020967dc(s32);
 extern s32 func_0209648c(u32, u32, u32, u32, s32);
 extern void func_02066b14(s32);
@@ -185,7 +185,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
     L d168;
     L d14c;
     typedef struct { u8 x, y; } Pt;
-    struct { u32 padding; u8 q134; u8 q135; s8 q136; s8 q137; u8 q138; u8 q139; u8 q13a; u8 q13b; s16 q13c; u16 q13e; u16 q140; u16 pad142; s32 q144; s32 q148; } q;
+    struct { u8 q134; u8 q135; s8 q136; s8 q137; u8 q138; u8 q139; u8 q13a; u8 q13b; s16 q13c; u16 q13e; u16 q140; u16 pad142; s32 q144; s32 q148; } q;
     Rec *scc; u8 *sc8; u8 *sc4; R *sc0;
     s32 sbc; s32 sb8; s32 sb4; s32 sb0; s32 sac; s32 sa8; s32 sa4; s32 sa0;
     u32 s9c; R *s98; s32 s94; s32 s90; u32 s8c; u32 s88; u32 s84; s32 s80; u32 x7c; u32 y78;
@@ -854,7 +854,7 @@ c79aa0:
     b79c00:
         if (func_0205d774(sc4[0], sc4[1]) == 0) {
             s32 hv;
-            s32 dirv;
+            u8 dirv;
             if (func_020984d8(-1) == 0) goto l79d44;
             dirv = func_02066d34(flg(a3, 1) == 0, sc4[0], sc4[1]);
             hv = func_020967dc(0x7f);
@@ -905,13 +905,15 @@ l79d44:
             s50 = (u8 *)func_020b4e18(tl[r7], 1);
             if (scc->b1 == 0 && p9 == 0 && e->f38 == tl[r7]) goto n7a164;
             {
+                u8 y8 = ((volatile u8 *)sc4)[1];
+                u8 x8 = ((volatile u8 *)sc4)[0];
                 unsigned long tgt = tl[r7];
                 u32 own = e->f38;
                 func_02009594(&d14c, 0, 0x1c);
                 d14c.b = own;
+                d14c.b2 = x8;
                 d14c.c = tgt;
-                d14c.b2 = sc4[0];
-                d14c.b3 = sc4[1];
+                d14c.b3 = y8;
                 d14c.a = (u32)g;
                 d14c.h0 = id;
                 d14c.b0 = p4;
