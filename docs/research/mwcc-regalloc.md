@@ -51,7 +51,7 @@ Checked on a three-call test (`f(a,b){x=g(a); y=g(b); return x+y+a;}`):
 a = v16, b = v17, x's temp = v22; color order 22, 17, 16 gave r4, r5, r6,
 exactly what the compiler emitted (`mov r5,r1; mov r6,r0; ... mov r4,r0`).
 
-## Numbering (test series, build/research/vregs/t1-t14.c)
+## Numbering (test series, build/research/vregs/t1-t26.c)
 
 1. Parameters, in order (v16, v17, ...).
 2. The locals list, which the front end builds by prepending, so it runs
@@ -77,6 +77,15 @@ exactly what the compiler emitted (`mov r5,r1; mov r6,r0; ... mov r4,r0`).
    case only, the second case's `@17`/`@19` keep theirs). So declaration
    order steers only each variable's first live range; a later range is
    steered by making it first in code order or by its own variable.
+
+5. The `@N` numbers of later live ranges (t20-t26, vlines.py): by
+   variable, in the order of each variable's first use in the code (not
+   declaration order: t24/t25; not name: t26), and within one variable in
+   reverse code order (t23: a's ranges at lines 7 and 8 are @48 and @46,
+   then b's at line 9 @50). The locals list is built newest first, so a
+   lower N gets a higher vreg number and is colored earlier: the later
+   ranges of the first-used variable come first, the last range in code
+   first among them. Asked by the func_020fe260 baseline agent.
 
 From tooie (func_020f0518): a `signed long` local takes its spill slot in
 declaration order with the other spilled locals where a plain `s32` always
@@ -284,5 +293,6 @@ works. The hook therefore buffers the whole dump (8 MB) and writes only in
 
 ## Open
 
-- Which other front-end transformations create `@N` temps.
+- Which other front-end transformations create `@N` temps (only later
+  live ranges of locals seen so far).
 - Spill rounds: each pass renumbers; only the last (R 1) pass counts.

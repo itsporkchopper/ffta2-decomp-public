@@ -209,7 +209,9 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   (docs/research/mwcc-regalloc.md): simplify sweeps vregs in ascending
   number; within a sweep the higher number is colored earlier and gets
   the lower callee-saved register. Numbering: params, then `@N` temps (a
-  local's later live ranges), then cross-block locals in reverse
+  local's later live ranges; colored earlier: those of the variable used
+  first in the code, and within one variable the last range in code),
+  then cross-block locals in reverse
   declaration order (each one's first range in code order only), then
   codegen temps (incl. locals used within one block) in code order. A vreg
   with degree >= K (14) waits for a later sweep, i.e. is colored earlier.
