@@ -2324,3 +2324,15 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   function pool collapses and shifts the side-by-side. That adds about 18
   score units here: score 33 is 15 differing instructions (check: 18 units
   = 15 instructions + 3 relocation sites).
+- Batch 936 (far-big, 0/1): Under lifetimes on, a variable reused in
+  several switch cases (several disjoint webs) is coloured after the
+  single-web variables, whatever its declaration position. Splitting it
+  into one variable per case makes it follow declaration order (declared
+  earlier gets the lower callee-saved register): func_020d1e80 went 61 ->
+  55 -> 18 together with the declaration order. Statement order of
+  independent computations sets both the schedule and which value
+  coalesces into a dying register: cb = col & 0x1f; before cg/cr gave the
+  ROM's asr order and put cg in col's register (55 -> 32). A loop-hoisted
+  global-address temp (ldr rX,=data) always took the lowest free register
+  before the inner-loop counter in func_020d1e80 case 4, across every
+  declaration/type/scope spelling tried; still open.
