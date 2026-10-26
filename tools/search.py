@@ -53,7 +53,9 @@ Modes, in the order they run:
           two; func_020e40bc 108 -> 102, func_020a88d8 180 -> 167);
           `const` on extern data the function only reads, one at a time
           and all together (loads from const data are not ordered against
-          stores: func_ov000_01ffd46c 34 -> 0); a size for an unsized
+          stores: func_ov000_01ffd46c 34 -> 0); `A = E; f(.., E, ..);`
+          folded to `f(.., A = E, ..)` (a copy coloring deletes reschedules
+          the block after allocation: func_ov011_0213f77c 2 -> 0); a size for an unsized
           extern scalar array (`T x[];`), the gap to the next data symbol
           and twice it (accesses into incomplete arrays, or at or past half
           the declared size, are taken as maybe-aliased: banjo,
@@ -1240,6 +1242,33 @@ class Search:
         #     earlier stores (banjo, func_020eae64: s16 P[54] 95 -> 42). The
         #     size is the gap to the next data symbol, and twice that.
         out += self._sized_externs(lines, src)
+        # 11. `A = E; f(.., E, ..);` -> `f(.., A = E, ..);`: the store's
+        #     value travels through a copy that coloring deletes, which
+        #     makes the block scheduled again after allocation (banjo,
+        #     func_ov011_0213f77c: f(8, self->b605 = 6, 1)).
+        out += self._fold_assignments(lines, src)
+        return out
+
+    def _fold_assignments(self, lines: list[str], src) -> list[tuple[str, str]]:
+        out = []
+        lo, hi = src.body
+        for i in range(lo, hi - 1):
+            m = re.fullmatch(r"(\s*)([^=;]*[^=!<>+\-*/%&|^])=([^=;][^;]*);", strip_comment(lines[i]).rstrip())
+            if not m:
+                continue
+            lhs, rhs = m.group(2).strip(), m.group(3).strip()
+            if not rhs or "(" in rhs or "++" in rhs or "--" in rhs:
+                continue
+            nxt = strip_comment(lines[i + 1])
+            pat = re.compile(r"(?<![\w.>])" + re.escape(rhs) + r"(?![\w(\[])")
+            k = pat.search(nxt)
+            if not k or "(" not in nxt[:k.start()]:
+                continue  # only as an argument or inside an expression after a call paren
+            l2 = lines[:]
+            l2[i + 1] = lines[i + 1][:k.start()] + f"{lhs} = {rhs}" + lines[i + 1][k.end():] \
+                if lines[i + 1][k.start():k.end()] == rhs else lines[i + 1]
+            del l2[i]
+            out.append(("\n".join(l2), f"fold '{lhs} = {rhs}' into line {i + 2}"))
         return out
 
     def _sized_externs(self, lines: list[str], src) -> list[tuple[str, str]]:
