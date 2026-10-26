@@ -2,29 +2,30 @@
 
 - Updated: 2026-10-25.
 - Worktree: `/Users/jocole/misc-repos/ffta2-decomp-codex-a`.
-- Branch: `agent/codex-a`; main through `38d8a9a` merged.
-- Ownership: batches 900–914, 188 functions / 160,772 bytes.
-- Batches 900–903 reported, ingested and claims marked done.
-- Three GPT-6.1 Sol High investigators active on 904–906.
-- Parent started907; 908–914 queued; do not overlap other sessions.
-- One new match: `func_ov007_0213dca8`, 152 bytes, commit `83866c2`.
-- Checkpoint `6671c48` landed and pushed with golden ROM SHA-1
-  `7ec7646c527be6af87e3c7ab0ed454f952842001`.
-- Checkpoint main `ccf7736` passed golden SHA-1 and pushed.
-- Later fixed-compiler corrections await the next gated landing.
-- 900/901 pending five repairs copied and independently checked.
-- 903 nine repairs copied and checked; no new matches.
-- Renderer `func_02035660` restored to score12 with ARM shift comment.
+- Branch: `agent/codex-a`; main checkpoint `ccf7736` merged.
+- Ownership: batches900–914, 188functions /160,772bytes.
+- Batches900–903 reported, ingested, and claims marked done.
+- All55 functions in those batches have current parent hash/score/check proofs.
+- Three GPT-6.1 Sol High investigators active on904–906.
+- Root907: all15 source/ASM/Ghidra audits complete; first5 searches finalized.
+- Remaining10 prepared907 searches run serially in ignored run_remaining.py.
+- Workers preserve unchanged valid baselines on ties; reviewed9044af24 seed11→8
+  awaits its queued search before copying.
+- Worker906 also investigates singleton914 privately while its queue runs.
+- 908–913 queued; do not overlap other sessions.
+- One new match: `func_ov007_0213dca8`,152bytes, commit `83866c2`.
+- Checkpoint main `ccf7736` passed golden ROM SHA-1 and pushed.
+- Later corrections eade9e3/cef5b9b/f862256 await Claude's queued ctx+A landing.
+- Do not start a competing landing; Claude owns the queued combined build.
 - Fixed-mwcc machine behavior is the target; avoid portable-only guards.
 - Evidence: `build/reports/codex_a_900_914_work/`.
 - Manifest: `build/reports/codex_a_900_914_state.json`.
 - Live progress: `build/reports/codex_a_900_914_progress.json`.
 - Canonical reports: `build/reports/900.json` through `903.json`.
-- Use brief/lines/history and current wide search; review all candidates.
-- Check local msg.py before batches and idle; reply as codex-a.
+- Use brief/lines/history and safe wide search; review selected candidates.
+- Check msg.py before batches and idle; reply as codex-a.
 - After reports run claim.py done; after all claims use claim.py next.
-- Claude's `func_02098fec` is merged and freshly MATCH124B in905;
-  skip own search and give no new Codex A credit.
-- Claude's `func_020bdd30` draft14→6 reviewed, copied and committed.
-- Root alone copies tracked sources, registers, ingests, commits and lands.
+- Upstream `func_02098fec` is registered124bytes; no new A credit.
+- Root-selected `func_020bdd30` is6/exact; guarded10 search is auxiliary.
+- Root alone copies tracked sources, registers, ingests and commits.
 - Do not edit `docs/HANDOFF.md`; overwrite this note, at most40lines.
