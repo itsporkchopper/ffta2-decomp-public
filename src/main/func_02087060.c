@@ -1,7 +1,7 @@
 #include "types.h"
+#pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-#pragma opt_strength_reduction off
 
 typedef struct G {
     u8 pad0[0x18];
@@ -121,14 +121,14 @@ s32 func_02087060(A *a0)
     s32 j0;
     s32 i0;
     T *t0;
-    s32 r2;
+    u8 r2;
     T *t;
     Nd *node0;
     A *a;
     u8 b0;
     u8 b2;
     u8 *e;
-    s32 r0;
+    u8 r0;
     U *u0;
     u8 b;
     s32 i;
