@@ -31,13 +31,13 @@ s32 func_ov007_0213e440(u32 a, Ent *out)
 {
     Sm sm;
     Ent buf[4];
+    Ent *sb;
+    u32 o;
     s32 n;
     s32 i;
     Ent *d;
     Ent *s;
-    Ent *sb;
     u32 z;
-    u32 o;
     u16 *ids;
 
     i = 0;
@@ -48,16 +48,16 @@ s32 func_ov007_0213e440(u32 a, Ent *out)
         goto c1;
     b1:
         d = out + i;
-        func_02009594(d, z, 0x20);
-        o = i << 5;
         s = sb + i;
+        o = i << 5;
+        i++;
+        func_02009594(d, z, 0x20);
         *(u16 *)((u8 *)out + o) = *(u16 *)((u8 *)sb + o);
         d->b2 = s->b2;
         d->b3 = s->b3;
         d->b4 = s->b4;
         d->b5 = s->b5;
         func_02009650(s->rest, d->rest, 0x18);
-        i++;
     c1:
         if (i < n) goto b1;
     } else {
