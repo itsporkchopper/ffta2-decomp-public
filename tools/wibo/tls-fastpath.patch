@@ -1,0 +1,48 @@
+diff --git a/tools/gen_trampolines.py b/tools/gen_trampolines.py
+index 532815f..b5796c1 100644
+--- a/tools/gen_trampolines.py
++++ b/tools/gen_trampolines.py
+@@ -919,6 +919,28 @@ def emit_cc_thunk(f: FuncInfo | TypedefInfo, lines: List[str], arch: Arch):
+         return emit_cc_thunk32(f, lines)
+ 
+ 
++GUEST_FAST_PATHS = {
++    ("kernel32", "TlsGetValue"): [
++        "mov eax, dword ptr [esp+4]",
++        "cmp eax, 64",
++        "jae SLOW",
++        "mov eax, dword ptr fs:[eax*4+0xE10]",
++        "mov dword ptr fs:[0x34], 0",
++        "ret 4",
++    ],
++    ("kernel32", "TlsSetValue"): [
++        "mov eax, dword ptr [esp+4]",
++        "cmp eax, 64",
++        "jae SLOW",
++        "mov ecx, dword ptr [esp+8]",
++        "mov dword ptr fs:[eax*4+0xE10], ecx",
++        "mov dword ptr fs:[0x34], 0",
++        "mov eax, 1",
++        "ret 8",
++    ],
++}
++
++
+ def emit_guest_to_host_thunks(
+     lines: List[str], dll: str, funcs: Iterable[FuncInfo], arch: Arch
+ ) -> None:
+@@ -938,6 +960,14 @@ def emit_guest_to_host_thunks(
+             details.append(f"sign_extended={arg.sign_extended}")
+             lines.append(f"\t# Arg {i} ({', '.join(details)})")
+         lines.append(f"ASM_GLOBAL({thunk}, @function)")
++        fast = GUEST_FAST_PATHS.get((dll, f.name))
++        if fast:
++            # Served from the guest TEB without leaving 32-bit mode (as Windows
++            # does for TLS_MINIMUM_AVAILABLE slots); otherwise the host thunk.
++            slow = f"L{thunk}_slow"
++            lines.append(".code32")
++            lines.extend("\t" + l.replace("SLOW", slow) for l in fast)
++            lines.append(f"{slow}:")
+         emit_cc_thunk(f, lines, arch)
+         lines.append(f"ASM_END({thunk})")
+ 
