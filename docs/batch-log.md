@@ -2889,3 +2889,35 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   inside each branch (`{ s32 a = (p10 != 0); s32 b = (wp->f8 == 2); f(...,
   b, a, ...); }`), where function-level locals, inline expressions and
   every name/type/order combination did not.
+- Batch 975 (far-big, 0/1): func_02055ab0: two earlier batches had turned
+  common_subs off and used byte-offset spellings to compensate. Turning
+  common_subs back on and using plain o->arr[i].field indexing reproduced
+  the base hoist (reg+reg strb [base,off]), the separate mla/mul for each
+  field and the reuse of p14[i] across statements in one go. When the ROM
+  shows CSE across statements, try common_subs on before inventing
+  spellings. Under opt_lifetimes off in this function, declaration order,
+  dummy locals and the register keyword changed nothing. What decided the
+  r4/r5 colouring was which variable counts each loop, in particular the
+  loops whose bodies make calls. A scripted hill climb over each loop's
+  counter (i/j/x/y/z) took it from 252 to 21; flipping one loop at a time
+  shows which loop tips it. (p == 0 ? 0 : p->h) puts moveq before ldrhne
+  in a compound assignment; (p ? p->h : 0) puts ldrhne first. In an if (i
+  == 0) arm the ROM's direct [o,#imm] store means the source wrote the
+  literal [0] index, not [i].
+- Batch 985 (far-big, 0/1): Under opt_lifetimes on (mwcc IROUseDef
+  split_variable_range): a local's first web in code order keeps the named
+  object; every later web becomes an @ temp created in reverse code order
+  and prepended to locals. Variables are split in first-appearance order,
+  so the order in which locals first appear in the body (not declaration
+  order) decides how their per-case webs colour; an initialiser at the
+  declaration (`s32 n = 0;`) or holding an early call result in a local
+  (`h = f(); if (h == 0) return 0;`) moves a variable's first appearance
+  with no code change. mwcc colouring (Coloring.c): simplify scans vregs
+  ascending pushing degree<K nodes, else pushes min spill_cost/degree;
+  select pops in reverse and takes the lowest free colour. vregs: params,
+  named locals in reverse declaration order, then @ temps, then backend
+  temps. Spill cost weights come only from syntactic for/while/do (x8);
+  goto loops weigh 1. Under opt_lifetimes off a counter used as a struct-
+  array index (s->e[i]) is coloured after every other local regardless of
+  declaration position; removing the index use restored declaration-order
+  colouring.

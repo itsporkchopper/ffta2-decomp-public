@@ -41,44 +41,34 @@ extern u32 func_0205ebfc(u32);
 extern void func_0205ec60(u32, u32);
 extern void func_020d1e80(S *);
 
-#define ADD(idx, h, tmp) \
-    do { \
-        s->e[(u32)(idx)].f0 = h; \
-        func_0205e9ac(h, 0, -8); \
-        if (o->f_fd == 1 && o->b1 == 0) { \
-            s->e[(u32)(idx)].fc = func_0205eb7c(g + 0x1b8 + 0x9c00, h, &tmp); \
-            s->e[(u32)(idx)].f8 = func_02030214(s->e[(u32)(idx)].fc, 0); \
-            func_02009594(s->e[(u32)(idx)].f8, 0, s->e[(u32)(idx)].fc); \
-            s->e[(u32)(idx)].f10 = func_0205ebfc(h); \
-            if (data_0211db74 != 0) func_0205ec60(h, 0); \
-            s->e[(u32)(idx)].f4 = func_02030214(s->e[(u32)(idx)].fc, 0); \
-            func_02009650(tmp, s->e[(u32)(idx)].f4, s->e[(u32)(idx)].fc); \
-        } \
-    } while (0)
+static inline void add(S *s, O *o, u8 *g, u32 idx, u32 h)
+{
+    void *tmp;
+    s->e[idx].f0 = h;
+    func_0205e9ac(h, 0, -8);
+    if (o->f_fd == 1 && o->b1 == 0) {
+        s->e[idx].fc = func_0205eb7c(g + 0x1b8 + 0x9c00, h, &tmp);
+        s->e[idx].f8 = func_02030214(s->e[idx].fc, 0);
+        func_02009594(s->e[idx].f8, 0, s->e[idx].fc);
+        s->e[idx].f10 = func_0205ebfc(h);
+        if (data_0211db74 != 0) func_0205ec60(h, 0);
+        s->e[idx].f4 = func_02030214(s->e[idx].fc, 0);
+        func_02009650(tmp, s->e[idx].f4, s->e[idx].fc);
+    }
+}
 
 u32 func_020d1020(S *s, s32 a, s32 b)
 {
-    s32 dummy_;
-    void *t0;
-    void *t1;
-    void *t2;
-    s32 i, n;
-    void *t3;
-    void *t4;
-    void *t5;
-    void *t6;
-    void *t7;
-    void *t8;
-    void *t9;
+    s32 i, n = 0;
     O *o;
-    void *t10;
     u8 *g;
     u32 x, y, z, h;
     u32 z7;
     u32 z8;
 
     g = (u8 *)func_020672ec();
-    if (func_02030e0c((u8 *)s, a, b) == 0) return 0;
+    h = func_02030e0c((u8 *)s, a, b);
+    if (h == 0) return 0;
     o = s->f10;
     func_02009594(s->e, 0, 0x168);
     func_02009594(data_021315cc, 0, 0x14);
@@ -88,21 +78,21 @@ u32 func_020d1020(S *s, s32 a, s32 b)
         h = *(u32 *)(g + 0xc358);
         goto c0;
     b0:
-        ADD(n, h, t0);
+        add(s, o, g, n, h);
         h = *(u32 *)h;
-        n = (s32)((u32)n + 1u);
+        n++;
     c0:
         if (h != 0) goto b0;
         break;
     case 1:
         x = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
         if (x == 0) break;
-        ADD(0, x, t1);
+        add(s, o, g, 0, x);
         break;
     case 2:
         x = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(*(s8 *)(s->f4 + 0x10b))));
         if (x == 0) break;
-        ADD(0, x, t2);
+        add(s, o, g, 0, x);
         break;
     case 3:
         x = func_02029d7c(*(s8 *)(s->f4 + 0x10b));
@@ -113,11 +103,11 @@ u32 func_020d1020(S *s, s32 a, s32 b)
         y = func_0205d828(g + 0x1b8 + 0x9c00, y);
         n = 0;
         if (x != 0) {
-            ADD(0, x, t3);
-            n = (s32)((u32)n + 1u);
+            add(s, o, g, 0, x);
+            n++;
         }
         if (y == 0) break;
-        ADD(n, y, t4);
+        add(s, o, g, n, y);
         break;
     case 4:
         z = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
@@ -140,8 +130,8 @@ u32 func_020d1020(S *s, s32 a, s32 b)
         if (i < data_021289dc->n) goto bi4;
     ei4:
         if (i < data_021289dc->n) { h = *(u32 *)h; goto c4; }
-        ADD(n, h, t5);
-        n = (s32)((u32)n + 1u);
+        add(s, o, g, n, h);
+        n++;
         h = *(u32 *)h;
     c4:
         if (h != 0) goto b4;
@@ -151,7 +141,7 @@ u32 func_020d1020(S *s, s32 a, s32 b)
         goto c5;
     b5:
         h = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(i)));
-        ADD(i, h, t6);
+        add(s, o, g, i, h);
         i++;
     c5:
         if ((u32)i < data_021289dc->n) goto b5;
@@ -159,13 +149,13 @@ u32 func_020d1020(S *s, s32 a, s32 b)
     case 6:
         x = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
         if (x != 0) {
-            ADD(0, x, t7);
+            add(s, o, g, 0, x);
         }
         i = 1;
         goto c6;
     b6:
         h = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(i - 1)));
-        ADD(i, h, t8);
+        add(s, o, g, i, h);
         i++;
     c6:
         if ((u32)i < data_021289dc->n + 1) goto b6;
@@ -177,8 +167,8 @@ u32 func_020d1020(S *s, s32 a, s32 b)
         goto c7;
     b7:
         if (h == z7) goto n7;
-        ADD(n, h, t9);
-        n = (s32)((u32)n + 1u);
+        add(s, o, g, n, h);
+        n++;
     n7:
         h = *(u32 *)h;
     c7:
@@ -191,8 +181,8 @@ u32 func_020d1020(S *s, s32 a, s32 b)
         goto c8;
     b8:
         if (h == z8) goto n8;
-        ADD(n, h, t10);
-        n = (s32)((u32)n + 1u);
+        add(s, o, g, n, h);
+        n++;
     n8:
         h = *(u32 *)h;
     c8:
