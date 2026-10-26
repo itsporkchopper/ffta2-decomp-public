@@ -90,11 +90,20 @@ def link_coff(obj: bytes, base: int) -> "tuple[bytes, int, dict]":
 
     # Initialized sections first, then uninitialized ones (no file data):
     # the image is the initialized part, `total` the size with .bss.
+    # Code first, then data on a page of its own: under Rosetta, stores
+    # to a page holding code count as self-modifying code, and the hook's
+    # buffer and counters next to its code crashed the compiler
+    # (func_020d1020, depending on the code's exact size).
     addr = base
+    sections.sort(key=lambda s: (not s["chars"] & 0x20,))
+    first_data = True
     for bss in (False, True):
         for s in sections:
             if not keep(s) or bool(s["chars"] & 0x80) != bss:
                 continue
+            if not s["chars"] & 0x20 and first_data:
+                addr = align(addr, 0x1000)
+                first_data = False
             a = 1 << max(((s["chars"] >> 20) & 0xF) - 1, 0)
             addr = align(addr, a)
             s["addr"] = addr
