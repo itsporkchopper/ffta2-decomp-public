@@ -2825,3 +2825,22 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   (the scheduler reorders stores itself); NitroSDK G3_TexCoord/G3_Vtx
   inlines fed by s32 block locals loaded first matched the GX vertex loop
   at exact size.
+- Batch 986 (far-big, 1/1): func_020e40bc (lifetimes off, 0xadc): the
+  missing pool word was a second data_0211e0f8 entry at the register-
+  indexed k<3 load. (u32 *)neighbour + 1 indexing folds the +4 into the
+  ldr; byte arithmetic on an extern u8 neighbour, *(u32 *)(data_0211e0f4 +
+  4 + k * 4), puts neighbour+4 in the pool word (same target) and closed
+  the size gap. Case-15 base recompute (ROM add r5,r4,#0x94 after j=0,
+  ours mov r8,r9 from the body2 base): declare E *b2 = o->e inside the
+  loop body and compute q = b2 + idx before the call; loop-invariant
+  motion then hoists a fresh add and idx stays in r1. This gives the exact
+  instruction shape; what was left was register colouring only. Colouring:
+  xray showed the param o was not coloured first. Simulating merges on
+  xray's dumped graph (union of adjacency, summed cost) plus a numbering
+  search found that two merged locals fix every register: r8 = {case-6 k,
+  case-7 n2, case-12 f0, case-15 cnt} and r9 = {case-6 n2/hi, case-9 j,
+  case-15 j}. Declare each as ONE s32 after r6 and q (order r6 < q < x8 <
+  x9 < n). Writing it as a u32 with (s32) at the compare split the call-
+  result def into a frontend temp (score 262), and s32 with (u32)x8 < 3
+  matched. A cheap offline what-if before editing source: copy
+  xray.simulate, merge the nodes, and permute the local numbers.
