@@ -1315,13 +1315,18 @@ class Search:
             if len(uses) < 2:
                 continue  # one use: search's inline-temp mutation covers it
             l2 = lines[:]
+            lv = re.fullmatch(r"&\s*([A-Za-z_][\w.]*(?:\[[^\[\]]*\])*(?:(?:\.|->)\w+(?:\[[^\[\]]*\])*)*)", expr)
+            plain = re.fullmatch(r"[A-Za-z_]\w*|-?(?:0[xX][0-9a-fA-F]+|\d+)", expr)
             for j in uses:
-                l2[j] = re.sub(rf"\b{var}\b", f"({expr})", lines[j])
-            l2[i] = ""
-            decl = [d for d in range(lo, i) if re.fullmatch(rf"\s*[A-Za-z_][\w\s*]*\b{var}\s*;\s*", body[d])]
-            for d in decl:
-                l2[d] = ""
-            out.append(("\n".join(x for x in l2 if x != "" or True), f"inline {var} = {expr[:40]} into {len(uses)} uses"))
+                t = lines[j]
+                if lv:  # (&x)->f is x.f
+                    t = re.sub(rf"\b{var}\s*->", lv.group(1) + ".", t)
+                t = re.sub(rf"\b{var}\b", expr if plain else f"({expr})", t)
+                l2[j] = t
+            drop = {i} | {d for d in range(lo, i)
+                          if re.fullmatch(rf"\s*[A-Za-z_][\w\s*]*\b{var}\s*;\s*", body[d])}
+            l2 = [l for k, l in enumerate(l2) if k not in drop]
+            out.append(("\n".join(l2), f"inline {var} = {expr[:40]} into {len(uses)} uses"))
         return out
 
     def _commutes(self, lines: list[str], src) -> list[tuple[str, str]]:
