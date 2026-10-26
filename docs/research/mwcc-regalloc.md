@@ -249,7 +249,11 @@ table load (a memory dependence, latency 3); declaring the tables
   version, the ARM one also returns the worst-case set when an access's
   offset plus size runs past the declared size of a complete object. An
   incomplete array (`T x[]`, size 0) skips that check. banjo's
-  half-size observation is not reproduced by these rules yet; the small
+  half-size observation is not explained by these rules: in
+  func_020eae64 every access to P is in bounds (largest index 43), yet
+  `s16 P[54]` (108 bytes) changes the code while `P[108]` and `P[]` do
+  not, which fits "accesses at or past half the declared size" (offsets
+  54-86 of 108) and points to another alias rule than make_alias's; the small
   tests (store through a pointer param, then a global load) kept the
   store first for every size and with const, because nothing favoured
   moving the load.
