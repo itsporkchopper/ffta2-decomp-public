@@ -250,3 +250,20 @@ class ReassocTests(unittest.TestCase):
         self.assertEqual(self.variants("    g(q[i + 1]);"), set())        # q undeclared
         self.assertEqual(self.variants("    g(p[i + k]);"), set())        # k undeclared
         self.assertEqual(self.variants("    g((u8 *)v + i + j);"), {"g((u8 *)v + (i + j));"})
+
+
+class FoldVolatileTests(unittest.TestCase):
+    def fold(self, first, nxt):
+        text = ("#define REG(a) (*(vu32 *)(a))\ntypedef struct { vu16 r; } HW;\nextern HW *hw;\n"
+                "void subject(s32 n, u32 *q)\n{\n    u32 x;\n"
+                f"    {first}\n    {nxt}\n}}\n")
+        m = search.Search.__new__(search.Search)
+        m.func = "subject"
+        return [t for t, _ in m._fold_assignments(text.split("\n"), search.Source(text, "subject"))]
+
+    def test_volatile_left_or_right_side_is_not_folded(self):
+        self.assertEqual(self.fold("*(vu32 *)0x4000444 = 0;", "f(1, 0);"), [])     # read back
+        self.assertEqual(self.fold("REG(0x4000448) = 0;", "f(1, 0);"), [])
+        self.assertEqual(self.fold("hw->r = 0;", "f(1, 0);"), [])
+        self.assertEqual(self.fold("x = REG(0x4000600);", "f(1, REG(0x4000600));"), [])
+        self.assertEqual(len(self.fold("q[1] = 0;", "f(1, 0);")), 1)
