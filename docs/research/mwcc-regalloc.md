@@ -220,9 +220,18 @@ table load (a memory dependence, latency 3); declaring the tables
   ROM's interleave (95 -> 42). search.py's mutate mode tries the gap to
   the next data symbol as the size (symbols.txt has no data sizes) and
   twice it; on the pre-fix draft that alone finds P[54] (115 -> 62).
-- Not checked yet in the binary: where the alias query lives (the PPC
-  backend's `serialize_load`/`serialize_store` use the pcode's alias
-  object; the ARM equivalent should be near 0x4fefe0).
+- In the binary: the scheduler orders memory operations with the alias
+  test 0x559a20 (Alias.c; pcode +0x1c is the alias). `make_alias`
+  (0x559450) puts every non-const global into the worst-case set that
+  any pointer may reach (the PPC Alias.c: unless `is_safe_const`), which
+  is why `const` frees a table load from earlier stores. Unlike the PPC
+  version, the ARM one also returns the worst-case set when an access's
+  offset plus size runs past the declared size of a complete object. An
+  incomplete array (`T x[]`, size 0) skips that check. banjo's
+  half-size observation is not reproduced by these rules yet; the small
+  tests (store through a pointer param, then a global load) kept the
+  store first for every size and with const, because nothing favoured
+  moving the load.
 
 `const` on read-only extern data, tried on all 108 drafts that read
 extern data they never write (all such externs at once): 8 better, 35
