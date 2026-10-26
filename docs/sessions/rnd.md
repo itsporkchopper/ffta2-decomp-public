@@ -1,8 +1,8 @@
 # rnd (tool R&D)
 
-Claude Code session doing tool and skill R&D (skills added 2026-10-26), worktree `../ffta2-decomp-rnd`, branch
-`agent/rnd`; lands its own branch with main's land.sh. Findings go in
-`docs/research/`. Updated 2026-10-26 18:00.
+Claude Code session doing tool and skill R&D in `../ffta2-decomp-rnd`
+(`agent/rnd`, landed with land.sh); findings in `docs/research/`. Updated
+2026-10-26 18:00.
 
 ## Landed (2026-10-26)
 
