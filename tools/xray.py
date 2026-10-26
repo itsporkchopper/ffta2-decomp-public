@@ -15,6 +15,8 @@ one gets.
     xray.py sched FUNC [SRC]   the instruction scheduler's decisions: for each
                                block, the first pick the ROM made the other
                                way round and which key decided it
+    xray.py slots FUNC [SRC]   each stack slot: our variable there and the
+                               ROM's offset at the same instructions
     xray.py passes FUNC [SRC]  every coloring pass, the spilled ones too, with
                                the spill picks (cost, degree) and what
                                was spilled
@@ -1165,6 +1167,59 @@ def sched_report(func: str, src: Path | None) -> int:
     return 0
 
 
+SP_OFF_RE = re.compile(r"\[sp(?:, #(-?(?:0x[0-9a-f]+|\d+)))?\]|\bsp, #(0x[0-9a-f]+|\d+)")
+
+
+def slots_report(func: str, src: Path | None) -> int:
+    """Stack slots: each [sp, #N] our code uses, the variable there (from
+    -g; unnamed = a spill temporary or the outgoing argument area) and the
+    offset the ROM uses at the same instructions. Slot order rule
+    (docs/research/mwcc-regalloc.md, Stack slots): passes by size, newest
+    first in the locals list (declared locals last-declared first),
+    ascending offsets."""
+    from collections import Counter
+    from align import compute, _key
+    from match import compiler_for, load_symbols, source_path
+    import regvars
+    sym = load_symbols()[func]
+    path = src or source_path(sym)
+    mwcc = compiler_for(func)
+    _, rom, ours, _, _, _ = compute(func, src, mwcc)
+    sm = difflib.SequenceMatcher(None, [_key(t, False) for _, t in rom], [_key(t, False) for _, t in ours],
+                                 autojunk=False)
+    votes = {}
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag != "equal":
+            continue
+        for i, j in zip(range(i1, i2), range(j1, j2)):
+            a = [m.group(1) or m.group(2) or "0" for m in SP_OFF_RE.finditer(rom[i][1])]
+            b = [m.group(1) or m.group(2) or "0" for m in SP_OFF_RE.finditer(ours[j][1])]
+            if len(a) == len(b) == 1 and "push" not in ours[j][1] and "sub sp" not in ours[j][1] \
+                    and "add sp, sp" not in ours[j][1]:
+                votes.setdefault(int(b[0], 0), Counter())[int(a[0], 0)] += 1
+    names = {}
+    for v in regvars.variables(func, path, mwcc, sym.mode == "thumb"):
+        if v["loc"].startswith("sp+"):
+            names[int(v["loc"][3:], 0)] = f"{v['name']} ({v['kind']}, line {v['line']})"
+    if not votes:
+        print("no aligned [sp] accesses")
+        return 0
+    print(f"{'ours':>6} {'ROM':>10}  variable")
+    moved = []
+    for off in sorted(votes):
+        r, k = votes[off].most_common(1)[0]
+        mark = "  <-" if r != off else ""
+        if r != off:
+            moved.append((off, r))
+        print(f"{off:#6x} {r:#6x} x{k:<3} {names.get(off, '(unnamed: spill temp or call area)')}{mark}")
+    if moved:
+        print("\nslot order: per size class (<= 1, 2, 4, 8 ... bytes), offsets ascend through the locals "
+              "list: declared locals last-declared lowest; unnamed slots (spill temporaries) where "
+              "their list place puts them. To raise a local's slot within its size class declare it "
+              "earlier; a smaller type moves it into a lower class.")
+    return 0
+
+
 def passes_report(func: str, src: Path | None) -> int:
     """Every coloring pass, the spilled ones included: push order, what
     each vreg got, and in a spilled pass which ones were spilled and why
@@ -1250,6 +1305,8 @@ def main() -> int:
         a = [x for x in a if x != "--passes"]
         print(run(a[1], Path(a[2]) if len(a) > 2 else None, allp)[4], end="")
         return 0
+    if a[0] == "slots":
+        return slots_report(a[1], Path(a[2]) if len(a) > 2 else None)
     if a[0] == "passes":
         return passes_report(a[1], Path(a[2]) if len(a) > 2 else None)
     show_all = "--all" in a
