@@ -263,6 +263,8 @@ class FoldVolatileTests(unittest.TestCase):
 
     def test_volatile_left_or_right_side_is_not_folded(self):
         self.assertEqual(self.fold("*(vu32 *)0x4000444 = 0;", "f(1, 0);"), [])     # read back
+        # codex-b, func_ov000_01ffcab4: the zero shortcut must not skip the volatile check
+        self.assertEqual(self.fold("*(vu32 *)0x4000444 = 0;", "*(vu32 *)0x4000440 = 0;"), [])
         self.assertEqual(self.fold("REG(0x4000448) = 0;", "f(1, 0);"), [])
         self.assertEqual(self.fold("hw->r = 0;", "f(1, 0);"), [])
         self.assertEqual(self.fold("x = REG(0x4000600);", "f(1, REG(0x4000600));"), [])
