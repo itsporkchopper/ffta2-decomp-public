@@ -59,6 +59,7 @@ for py in $pys; do
   run 0 sh -c "\"$py\" -B tools/match.py lines $F | grep -q MATCH"
   run 0 "$py" -B tools/census.py --help
   run 0 "$py" -B tools/match.py regs $F
+  run 0 "$py" -B tools/regions.py split $F 1 --out build/selftest/regions
   run 2 "$py" -B tools/claim.py next
   run 0 "$py" -B tools/msg.py log 1
   run 0 "$py" -B tools/msg.py who

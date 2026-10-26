@@ -24,6 +24,7 @@ branches, the batch queue and running processes.
   `status.py` (project state), `msg.py` (messages), `board.py` (confirmed
   fixes), `worktree.sh`, `land.sh`. Records: `ingest.py`, `records.py`.
   Planning: `census.py` (unmatched code by kind of difference),
+  `regions.py` (split a large function between agents),
   `batches_by_score.py`. Data: `renames.txt` (runtime helper names),
   `asm_functions.txt` (hand-written asm, never decompile).
 - `docs/`: `HANDOFF.md` (current state, integrator-owned), `sessions/`

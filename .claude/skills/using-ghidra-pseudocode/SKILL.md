@@ -71,7 +71,12 @@ python3 tools/ghidra_export.py --all main   # every function, matched ones too
 mapping symbols; overlay ELFs include main so calls resolve). The build's
 own `build/usa/arm9.o` cannot be used: its code sections are empty.
 `ghidra_export.py` imports each ELF once into `build/ghidra/project` and
-reuses the analysis afterwards.
+reuses the analysis afterwards. Analysis runs with "Non-Returning Functions -
+Discovered" off: Ghidra had marked memset-like helpers (func_02009594,
+func_020b4e18) as never returning, cutting 10 cached functions short at the
+call ("WARNING: Subroutine does not return"; func_ov004_02136d70 went from
+27 to 255 lines once fixed). If that warning appears in a cache file, the
+file predates the fix: `python3 tools/ghidra_export.py --reanalyze MODULE`.
 
 Requirements (installed on the original Mac): Ghidra 12.1.4 at
 `~/Applications/ghidra_12.1.4_PUBLIC` (or `GHIDRA_INSTALL_DIR`) with natives

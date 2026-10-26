@@ -45,6 +45,25 @@ Your batch is build/batches/NNN.txt (name, address, size, mode per line). Every 
 Your batch is build/batches/NNN.txt: one large function whose draft in src/ is more than 20 aligned instructions off. Run `python3 tools/match.py brief FUNC` (earlier attempts, diff kind, flagged calls), `check FUNC` and `args FUNC`, and read the Ghidra pseudocode in build/ghidra/c/FUNC.c (the original's control flow, calls, constants, offsets, return type and signedness; not source, see .claude/skills/using-ghidra-pseudocode). If the size differs from the original or the control flow does not line up, rewrite the whole function from the asm (`match.py asm FUNC`) section by section: goto-form loops where the ROM has them, separate locals and arrays where the ROM keeps them apart, the callee signatures `args` reports. Get the size and control flow exact first, then decide opt_lifetimes on or off from the spill pattern (see the guide) and order declarations in the ROM's stack-slot order. Then run `python3 tools/search.py FUNC --time 1800`. Large functions hold most of the unmatched bytes, so a lower score is real progress even without a match. Keep the lowest-scoring version in src/, even when it does not match. Do not leave background processes running when you reply.
 ```
 
+## Far-big team (one large function, several agents; group `far-big`)
+
+The integrator runs `python3 tools/regions.py split FUNC N --out build/team/FUNC`
+(N = 2-3), copies `build/team/FUNC/base.c` to `build/team/FUNC/rK.c` for each
+agent K, and sends each agent the common header plus this (fill FUNC, K, N).
+Skip the reply format's report file: the integrator writes the batch report.
+
+```
+You are agent K of N on one large function, FUNC (batch NNN). Your file is build/team/FUNC/rK.c, a copy of the function's draft with comment markers: you own the lines between `/* REGION K */` and `/* END REGION K */`, plus `/* DECLS K */`...`/* END DECLS K */` in the declaration block for any locals you add. Edit nothing else in that file: the other regions belong to other agents and are merged back by marker. Never edit src/.
+Goal: make your region's code match the ROM's in instruction count and control flow. `python3 tools/regions.py score FUNC build/team/FUNC/rK.c` prints, per region, our and the ROM's instruction counts (gap) and the differing instructions; get your region's gap to 0 and its differing count as low as you can. `python3 tools/match.py lines FUNC build/team/FUNC/rK.c` shows the differing instructions by source line; `python3 tools/match.py asm FUNC` is the original, and build/ghidra/c/FUNC.c the pseudocode (control flow, calls, constants, offsets; not source). Run `python3 tools/match.py brief FUNC` once for earlier attempts and recipes.
+Do not chase register or stack-slot differences: they depend on the whole function and are handled after the merge. Do not run search.py.
+When finished, reply with ONLY: REGION K: gap <ours-rom> differing <n> (before: gap <g0> differing <d0>); one line on what you changed; one line on what is left.
+```
+
+After the team: `python3 tools/regions.py splice FUNC build/team/FUNC/base.c 1=build/team/FUNC/r1.c 2=... -o build/team/FUNC/merged.c`,
+then one agent (the "Large far misses" prompt with `--src build/team/FUNC/merged.c`)
+does the whole-function pass and search; the integrator copies the result to
+src/ when it scores lower than the draft.
+
 ## Reply format (every prompt ends with this)
 
 ```
