@@ -42,7 +42,10 @@ def compiler_overrides() -> dict[str, str]:
                 out[parts[0]] = parts[1]
     return out
 LD = f"{MWCC_DIR}/mwldarm.exe"
-PYTHON = sys.executable
+# Not sys.executable: build.ninja's commands must not depend on which
+# python3 ran configure, or ninja rebuilds everything when another
+# session (another interpreter) configures the same tree next.
+PYTHON = "python3"
 
 CONFIG = f"config/{VERSION}/arm9/config.yaml"
 EXTRACT = f"extract/{VERSION}"
