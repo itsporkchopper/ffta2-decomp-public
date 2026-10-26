@@ -23725,3 +23725,38 @@ src/main/func_020c9ae8.c:
 src/main/func_020b6b4c.c:
     complete
     .text       start:0x020b6b4c end:0x020b6f4c
+src/main/func_020c7d1c.c:
+    complete
+    .text       start:0x020c7d1c end:0x020c7ea8
+
+src/main/func_020c9378.c:
+    complete
+    .text       start:0x020c9378 end:0x020c9488
+
+src/main/func_020f3be4.c:
+    complete
+    .text       start:0x020f3be4 end:0x020f3dbc
+
+src/main/func_020fb1b0.c:
+    complete
+    .text       start:0x020fb1b0 end:0x020fb4c4
+
+src/main/func_020fe260.c:
+    complete
+    .text       start:0x020fe260 end:0x020fe6a0
+
+src/main/func_020faea8.c:
+    complete
+    .text       start:0x020faea8 end:0x020faf54
+
+src/main/func_0210337c.c:
+    complete
+    .text       start:0x0210337c end:0x0210364c
+
+src/main/func_0210c044.c:
+    complete
+    .text       start:0x0210c044 end:0x0210c2a0
+
+src/main/func_0210fa20.c:
+    complete
+    .text       start:0x0210fa20 end:0x021104a8

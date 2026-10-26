@@ -85,9 +85,8 @@ void func_0210fa20(u32 a)
         goto c4;
     b4:
         {
-            s32 idx = data_02132634[0].b0 * 6 + i;
-            p = (void *)data_02132634[0].f10[idx];
-            q = data_02132634[0].f18[idx];
+            p = (void *)data_02132634[0].f10[data_02132634[0].b0 * 6 + i];
+            q = data_02132634[0].f18[data_02132634[0].b0 * 6 + i];
             if (i >= 6) goto after;
             if (p == 0) goto n4;
             if (((P0 *)p)->b0 & 0x80) {

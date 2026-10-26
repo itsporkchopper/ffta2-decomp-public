@@ -112,12 +112,12 @@ b3:
     tb = p->t;
     goto c4;
 b4:
-    if (e->b0 == tb[j].h0) {
-        q = &tb[j];
+    q = &tb[j];
+    if (e->b0 == q->h0) {
         e->h4 = q->h2;
         e->b1 = q->h6;
         e->h6 = q->h2 + q->h6;
-        if (e->h6 >= e->h2) e->h6 = e->h2 - 1;
+        { u16 h2 = e->h2; if (e->h6 >= h2) e->h6 = h2 - 1; }
         t = q->h4;
         if (t != 0) {
             k = 0;

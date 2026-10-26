@@ -48,15 +48,17 @@ void func_0210337c(O *o)
         s->h14 = (s32)(100.0f * out.z);
         o->wait(1);
         if (t >= 2.0f) break;
-        t = t + 0.1f;
+        t += 0.1f;
     }
     o->wait(0x28);
     i = 0x1f;
-    while (s->b2e != 0) {
+w:
+    if (s->b2e != 0) {
         o->wait(1);
         i -= 2;
         if (i < 0) i = 0;
         s->b2e = i;
+        goto w;
     }
     s->f30 = 0;
     func_02103318(s->f34, s);

@@ -2996,3 +2996,22 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   func_020c9e0c void *t; func_020a6fd4 s32 x,y,fl) were left alone.
   func_020b6b4c keeps the draft's 3-arg func_020b7728 call: the ROM sets
   r2 (s25), the callee reads only r0/r1.
+- Batch 954 (mid, 9/15): mwcc array indexing multiplies in long: a hand-
+  written byte offset only CSEs with ents[i] as (long)i * stride; (u8
+  *)ents + 0x15 + (long)i * 0x30 reused the loop's offset register and
+  closed a -4 size gap (func_020fb1b0; s32 i * 0x30 or &ents[i].f15
+  recomputed or rehoisted) xray @N temps on variables assigned once: an
+  s32 local holding a u32-returning call (declare it u32, cast at signed
+  compares) and the counter in arr[j++] = v (write arr[j] = v; j++) become
+  @N; after the fix declaration order steers them (func_020c7d1c,
+  func_020f3be4). A block-local first web (h = f(); h = g(h + K)) makes a
+  local's real range @N on purpose s8 locals kept as lsl#24 temps (cmp rX,
+  rY, asr #24) colour before cross-block locals; holding them as s32 v =
+  (expr) << 24 and using v >> 24 made them locals (func_020c9378). ROM
+  loading one global address twice = index expression inlined at each use
+  (func_0210fa20). t += 0.1f puts t in r0 for _fadd, t = t + 0.1f the
+  constant (func_0210337c) func_020faea8 and func_020fe260 were matched by
+  rnd's agents (build/research/skilltest/d and c, relayed by banjo);
+  copied, checked and registered here xray dump format changed when the
+  shared patched compiler was rebuilt ~15:00-15:26; xray/brief/search xray
+  mode failed with a parse ValueError in that window (reported to claude)

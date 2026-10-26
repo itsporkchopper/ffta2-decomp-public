@@ -6,28 +6,30 @@ extern Q *func_020fae00(void *, u32, u32);
 extern Q *func_020fae50(void *, u32, u32);
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-#pragma opt_lifetimes off
-s32 func_020faea8(void *o, s32 a, u8 *b, u8 *c)
+s32 func_020faea8(void *o, void *a, void *b, void *c)
 {
     u8 buf[20];
+    u8 *p1;
+    u8 *p;
+    s32 n;
     s32 i;
     Q *q;
     if (func_020faf54(c) == 0) return 0;
-    a = func_0205d368(buf, c, (void *)a, b);
+    n = func_0205d368(buf, c, a, b);
     i = 0;
-    b = buf;
-    c = buf + 1;
+    p = buf;
+    p1 = buf + 1;
     goto cond;
 body:
-    q = func_020fae00(o, b[i * 2], c[i * 2]);
+    q = func_020fae00(o, p[i * 2], p1[i * 2]);
     goto test;
 inner:
     if (q->f12 == 0) return 1;
-    q = func_020fae50(q, b[i * 2], c[i * 2]);
+    q = func_020fae50(q, p[i * 2], p1[i * 2]);
 test:
     if (q != 0) goto inner;
     i++;
 cond:
-    if (i < a) goto body;
+    if (i < n) goto body;
     return 0;
 }

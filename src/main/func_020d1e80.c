@@ -74,6 +74,7 @@ void func_020d1e80(S *s)
     u32 v;
     u32 xb;
     u32 ic;
+    void *pn;
     u32 xa_0;
     u32 xa_1;
     u32 xa_2;
@@ -164,20 +165,21 @@ void func_020d1e80(S *s)
                 lp_4 = *(u32 *)lp_4;
                 goto c4;
             }
+            pn = &data_021289dc;
             ic = 0;
             goto ci4;
         bi4:
             va = func_02086670(func_02029dd8(ic));
             if (va == 0) {
-                ic = data_021289dc->n;
+                ic = (*(struct { u8 pad[0x1ef]; u8 n; } **)pn)->n;
                 goto ei4;
             }
             if (lp_4 == func_0205d828(g + 0x1b8 + 0x9c00, va)) goto ei4;
             ic++;
         ci4:
-            if (ic < data_021289dc->n) goto bi4;
+            if (ic < (*(struct { u8 pad[0x1ef]; u8 n; } **)pn)->n) goto bi4;
         ei4:
-            if (ic < data_021289dc->n) {
+            if (ic < (*(struct { u8 pad[0x1ef]; u8 n; } **)pn)->n) {
                 lp_4 = *(u32 *)lp_4;
                 goto c4;
             }

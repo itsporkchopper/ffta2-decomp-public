@@ -43,6 +43,7 @@ s32 func_020fb1b0(E *ents, s32 count, s32 flag, DD *d, void **head)
     s32 off;
     s32 r5;
     s32 r6;
+    u8 *pf;
     func_021031b8(st);
     res = 0;
     ctx = func_02024904();
@@ -59,14 +60,16 @@ body:
     }
     func_0206e018(F0, &b15, &b14);
     if (flag == 0) {
-        if (F15 == 0) goto next;
-        F15 = 0;
+        pf = (u8 *)ents + 0x15 + (long)i * 0x30;
+        if (*pf == 0) goto next;
+        *pf = 0;
     } else {
         ents[(u32)i].f15 = chk(F0, 0x400) ? 1 : 0;
-        if (ents[(u32)i].f14 != 0) ents[(u32)i].f15 = 0;
-        res |= ents[(u32)i].f15;
+        pf = &ents->f15 + (u32)i * sizeof(E);
+        if (ents[(u32)i].f14 != 0) *pf = 0;
+        res |= *pf;
     }
-    if (F15 != 0) goto next;
+    if (*pf != 0) goto next;
     r6 = 1;
     if (F14 == 0) {
         if (func_02063524(F0) == 0) r6 = 0;

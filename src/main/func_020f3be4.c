@@ -13,18 +13,18 @@ void func_020f3be4(u32 id, O *o)
 {
     W w;
     T *t;
-    s32 n, i, j;
+    s32 n, j, i;
     t = func_020cb288(id);
     func_02009594(o, 0, 0x24);
     n = func_020f2478(id, &w);
     o->list[0] = w.h2;
-    j = i = 1;
+    i = j = 1;
     goto c0;
 b0:
     {
         u16 v = w.l[i];
         i++;
-        if (w.h2 != v) o->list[j++] = v;
+        if (w.h2 != v) { o->list[j] = v; j++; }
     }
 c0:
     if (i < n) goto b0;
