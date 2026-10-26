@@ -23685,3 +23685,11 @@ src/main/func_02010c58.c:
 src/main/func_020eae64.c:
     complete
     .text       start:0x020eae64 end:0x020ebc14
+
+src/main/func_020ba3b4.c:
+    complete
+    .text       start:0x020ba3b4 end:0x020ba740
+
+src/main/func_020bdd30.c:
+    complete
+    .text       start:0x020bdd30 end:0x020be118

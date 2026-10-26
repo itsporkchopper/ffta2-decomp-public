@@ -69,14 +69,14 @@ jb:
     r7 = &((Pr *)base1)[j];
     if (func_020c0300(s->f0, a, ((Pr *)base1)[j].x, r7->y) == 0) goto next;
     if (func_020c09ec(q, r7->x, r7->y, lim) == 0) goto next;
-    m = func_02045f50(base0 + 0x10800, s->f0, id, a, 1, r7->x, r7->y, (s8)p->x, (s8)p->y);
-    if (func_020c0934(base0 + 0x10800, m, c) == 0) goto next;
+    m = func_02045f50((u8 *)s + 8 + 0x10800, s->f0, id, a, 1, r7->x, r7->y, (s8)p->x, (s8)p->y);
+    if (func_020c0934((u8 *)s + 8 + 0x10800, m, c) == 0) goto next;
     if (func_02048c08(id, a) != 0) {
         Inf *o = func_020cb3bc(id);
         if (func_020ed764(s->f0, c, r7->x, r7->y, p->x, p->y, o->f5, &res, 0) == 0) goto next;
         if (res.f38 != c) goto next;
     }
-    r = func_020c0fa0(s, base0 + 0x10800, m, a, r7->x, r7->y, s->f0);
+    r = func_020c0fa0(s, (u8 *)s + 8 + 0x10800, m, a, r7->x, r7->y, s->f0);
     if (r == 0) goto next;
     if (r > 0xff) r = 0xff;
     if (r < 0) r = 0;
