@@ -2589,3 +2589,27 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   Declaration order of function-level locals had no effect; scope did. A
   scratch register that differs between otherwise identical switch cases
   points to a hoisted constant, not a source local.
+- Batch 966 (far-big, 1/1): func_0201149c is NitroSDK STD_TVSNPrintf
+  (OS_VSNPrintf func_02006c28 tail-calls it). The SDK-shaped source
+  (string_put_char/fill_char/put_string = func_020113c0/020113f0/02011444,
+  u64 val, (val >> 32) & 0x80000000 sign test, while (val != 0) digit
+  loops, n_pad local, *(str.start + len - 1) terminator) is byte-identical
+  under MWCC=2.0/sp1p2, 2.0/sp1 and 2.0/base; it scores 183 under the
+  default 2.0/sp1p5. NOT registered: the integrator must add
+  `func_0201149c 2.0/sp1p2` to tools/compiler_overrides.txt, then run
+  python3 tools/match.py add func_0201149c (check under the default
+  compiler does not print MATCH until then). SDK library code can be built
+  with an older mwcc than the game: when a NitroSDK/MSL function's diff is
+  allocation-wide (spills, colouring rotated everywhere) under sp1p5,
+  score the plain SDK-shaped source under MWCC=2.0/sp1p2 (and 2.0/base,
+  2.0/sp1) before hand-tuning pragmas. Here 186 -> 3 at once; the earlier
+  lifetimes-off/common_subs-off draft (27) was tuning sp1p5 toward the
+  wrong compiler. A read-only probe of the other 15 drafted SDK-range
+  (0x0200-0x0211) functions found no other that changes under sp1p2. The
+  ROM-only 'hex zero' mov was not optimized away: mov ip,#0 at 0x568 is
+  the high word of (val >> 32) in the sign test `(val >> 32) & 0x80000000`
+  (ROM `and r2, ip, #0; and r8, r1, #0x80000000`), and the hex loop's in-
+  loop `mov r0,#0` is the rematerialized 64-bit zero for `while (val !=
+  0)` when no register is free. `str.base[len - 1]` with u32 or s32 len
+  gives sub+strb [r1,r0]; the ROM's add+strb [r0,#-1] needs `*(base + len
+  - 1)` or `(base + len)[-1]`.
