@@ -55,9 +55,11 @@ batch queue, running processes with elapsed time); rerun it to answer
    them in the landing worktree `../ffta2-decomp-landing` (reused between
    landings, so only changed files rebuild; `delinks.txt` and the records
    merge with the union driver), runs the gated build there,
-   fast-forwards main and pushes. Commit and land your own `docs/`/`tools/` edits the same way
-   (work in your own worktree). Remove a landed agent's worktree with
-   `git worktree remove ../ffta2-decomp-bNNN` and delete its branch.
+   fast-forwards main and pushes. Commit and land your own
+   `docs/`/`tools/` edits the same way (work in your own worktree).
+   Remove a landed agent's worktree with
+   `git worktree remove ../ffta2-decomp-bNNN`, `rm ../ffta2-decomp-bNNN`
+   (the symlink worktree.sh made) and delete its branch.
 6. **End of round.** Fold the round's posts from
    `python3 tools/board.py all` into the guide, then `board.py clear`.
    Run `python3 tools/records.py prune` and `records.py open`. Rewrite
