@@ -2,7 +2,7 @@
 
 - Resumed by user request 2026-10-25.
 - Worktree: `/Users/jocole/misc-repos/ffta2-decomp-codex-a`.
-- Branch `agent/codex-a`; main `30f8353` merged.
+- Branch `agent/codex-a`; main `240869f` merged.
 - Owns900–914:188functions/160,772bytes; no other-session source edits.
 - 900–909 and914 fully reported, ingested, claimdone.
 - All four selected-spelling coverage gaps closed with genuine completed sweeps.
@@ -23,8 +23,8 @@
 - Fixed mwcc machine behavior is the target; avoid portable-only guards.
 - One new match this round: ov007_0213dca8,152bytes, already golden-gated.
 - Draft gains include908three,9105691c70→36,91185c0c22→20,912352f4134→114.
-- Golden checkpoint bf879b6 verified; previous root landing cancelled before build.
-- Landing83949 building scratch20261026-002213; captured7a131ba.
+- Golden checkpoint240869f passed original SHA1 and pushed.
+- Landing83949 complete; exact captured tip6d928fa, log20261026-002213.log.
 - Evidence: build/reports/codex_a_900_914_work/.
 - Manifest/progress: build/reports/codex_a_900_914_{state,progress}.json.
 - Root selects/copies/registers, ingests reports, claims done and commits.
