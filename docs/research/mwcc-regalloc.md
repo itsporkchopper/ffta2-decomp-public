@@ -165,10 +165,16 @@ sp.c variants) agree: `int a, b, c` with all three address-taken gives c
 sp+0, b +4, a +8; `u8 a; s32 b; u16 c` gives a +0, c +2, b +4 in either
 declaration order; `char x[8]; int a; char y[3]` gives y +0, a +4, x +8;
 two spilled temps took +0 and +4 below `char buf[3]` +8 and `int t` +12.
-But in func_020c4f6c an unnamed 4-byte slot (0x34) sits above the
-first-declared spilled local (base0, 0x30), so where spill temporaries
-enter the list is not settled. `xray.py slots FUNC` shows our slot to
-ROM slot mapping with the variable names from -g.
+Spill slots are separate: `insertspillcode` calls 0x592a10, which walks
+the spilled vregs in ascending vreg number and gives each one without
+memory a 4-byte slot (8 for 64-bit) from the running frame offset
+(0x4fc8a0, counter 0x63a17c), before the address-taken locals are laid
+out. In func_020c4f6c the spilled vregs (c, @124, base1, n1, q, k, cnt,
+temps 106, 121) hold 0x14, 0x18, ... 0x34 in exactly that order. So two
+swapped spill slots mean two vregs numbered the other way round, and the
+numbering rules above say how to swap them. `xray.py slots FUNC` labels
+each of our slots with its variable (-g) and spilled vreg and shows the
+ROM's offset at the same instructions.
 
 ## The instruction scheduler
 
