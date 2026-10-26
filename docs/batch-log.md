@@ -3140,3 +3140,12 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   a3[0]. Full caller storage and every original store remain. All12
   selected source hashes/scores/checks are parent-verified; nine unchanged
   baselines retain ties.
+- Batch 980 (far-big, 0/1): Historical batch 929 score 242 to fresh
+  baseline 246 is a tooling-only change on identical source; this batch
+  source gain is 246 to 244. All 166 named targets retain order, 29
+  indirect callback sites and public layouts remain, and all captured
+  tool/runtime hashes stayed fixed. All owned processes are closed.
+  Generic assignment-fold precedence bug was reported before launch; exact
+  reviewed parentheses preserve the full count. Dynamic counts remain
+  full-word and frozen. Detailed evidence:
+  build/reports/round_966_989/980/evidence.json.
