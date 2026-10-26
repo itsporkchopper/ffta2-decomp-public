@@ -1204,6 +1204,35 @@ def slots_report(func: str, src: Path | None) -> int:
     if not votes:
         print("no aligned [sp] accesses")
         return 0
+    # Spill slots: insertspillcode (0x592a10) gives each spilled vreg
+    # without memory a 4-byte slot from a running offset, in ascending vreg
+    # number. Line them up with the slots the named spilled locals hold.
+    spill = {}
+    if compiler_for(func) == "2.0/sp1p5":
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                run(func, src)
+            sp = [(int(v), n) for pas in parse.spills.get(func, [])[:1] for v, n in pas]
+        except SystemExit:
+            sp = []
+        # Params passed on the stack (fifth and later) keep their incoming
+        # slot and get no new one.
+        stack_params = set(param_names(path.read_text(), func)[4:]) if path.exists() else set()
+        sp = [(v, n) for v, n in sp if n not in stack_params]
+        named_off = {n.split(" (")[0]: off for off, n in names.items()}
+        spilled_names = {n for _, n in sp}
+        best = None
+        for start in sorted(votes):
+            k = sum(1 for i, (v, n) in enumerate(sp) if named_off.get(n) == start + 4 * i)
+            if best is None or k > best[0]:
+                best = (k, start)
+        if best and best[0] >= 2:
+            for i, (v, n) in enumerate(sp):
+                off = best[1] + 4 * i
+                other = names.get(off, "").split(" (")[0]
+                if other and other != n and other not in spilled_names:
+                    break  # an address-taken local: spill slots end below it
+                spill[off] = (v, n)
     print(f"{'ours':>6} {'ROM':>10}  variable")
     moved = []
     for off in sorted(votes):
@@ -1211,12 +1240,18 @@ def slots_report(func: str, src: Path | None) -> int:
         mark = "  <-" if r != off else ""
         if r != off:
             moved.append((off, r))
-        print(f"{off:#6x} {r:#6x} x{k:<3} {names.get(off, '(unnamed: spill temp or call area)')}{mark}")
+        label = names.get(off)
+        if off in spill:
+            v, n = spill[off]
+            label = (label + "; " if label else "") + f"spill slot of v{v} {n if n not in ('-', '') else '(temp)'}"
+        print(f"{off:#6x} {r:#6x} x{k:<3} {label or '(unnamed: call area or other)'}{mark}")
     if moved:
         print("\nslot order: per size class (<= 1, 2, 4, 8 ... bytes), offsets ascend through the locals "
-              "list: declared locals last-declared lowest; unnamed slots (spill temporaries) where "
-              "their list place puts them. To raise a local's slot within its size class declare it "
-              "earlier; a smaller type moves it into a lower class.")
+              "list: declared locals last-declared lowest. Spill slots go to spilled vregs in "
+              "ascending vreg number (xray.py passes shows them), so swapping two spill slots means "
+              "swapping their vreg numbers: the numbering rules in docs/research/mwcc-regalloc.md "
+              "(declaration order, code order of temps). To raise an address-taken local's slot "
+              "within its size class declare it earlier; a smaller type moves it into a lower class.")
     return 0
 
 
