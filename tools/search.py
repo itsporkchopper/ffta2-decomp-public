@@ -2043,8 +2043,25 @@ class Search:
             # Never smaller than what the function itself reaches: labels
             # after a table can be aliases inside it (codex-b, func_02031dbc:
             # the gap gave s16[2048], the code indexes 0..8191).
-            need = self._extern_reach(lines, src, name, size)
+            acc: list = []
+            need = self._extern_reach(lines, src, name, size, accesses=acc)
             typed = self._extern_reach(lines, src, name, size, types=True)
+            # mwccarm-rnd: a constant load or store at byte b, width w of a
+            # global is treated as maybe-aliased when the declared size is
+            # below 2b + w (the alias builder adds the retained offset and
+            # the displacement, both b; 0x559803, check 0x559536). Each such
+            # access flips at that size: try both sides of every threshold.
+            flips = set()
+            for b, w in acc:
+                t = 2 * b + w
+                flips.update({(t - 1) // size, -(-t // size)})
+            near = sorted((k for k in flips if k >= max(need, 1) and k not in (n, 2 * n)), key=lambda k: abs(k - n))
+            for k in near[:12]:
+                l2 = lines[:]
+                l2[i] = lines[i].replace(f"{name}[]", f"{name}[{k}]", 1)
+                out.append(("\n".join(l2), f"size {name}[{k}]: moves the alias threshold (accesses at byte b "
+                                           f"may alias when 2b + width > {k * size}); "
+                                           f"check it against the ROM's index range"))
             for k in (n, 2 * n):
                 if k < need:
                     continue
@@ -2056,12 +2073,15 @@ class Search:
         return out
 
     @staticmethod
-    def _extern_reach(lines: list[str], src, name: str, size: int, types: bool = False) -> int:
+    def _extern_reach(lines: list[str], src, name: str, size: int, types: bool = False,
+                      accesses: list | None = None) -> int:
         """Elements of `name` (element size `size`) the function reaches at
         least: the largest value each subscript `name[E]` (or `name + E`,
         `((T *)name)[E]`) can take, from constants, casts, masks, shifts and
         the locals' declared types or earlier plain assignments
-        (`idx = (u16)ang >> 4; name[idx * 2 + 1]` reaches 8191)."""
+        (`idx = (u16)ang >> 4; name[idx * 2 + 1]` reaches 8191). With
+        `accesses` (a list), each constant load or store of `name` is
+        appended to it as (byte offset, width)."""
         lo, hi = src.body
         body = [strip_comment(l) for l in lines]
         names = {name} | {a.group(1) for l in lines for a in
@@ -2111,6 +2131,14 @@ class Search:
             vals = [v for v in got.values() if v]
             if vals:
                 need = max(need, -(-max(vals) // size))
+            if accesses is not None:
+                fields = [(t, c) for t, c in probes if got.get(end(t, c))]
+                starts = _probe_sizes(prefix, [f"(unsigned)&(((({t} *)0)){c}) + 1" for t, c in fields], mwcc)
+                widths = _probe_sizes(prefix, [f"sizeof(((({t} *)0)){c})" for t, c in fields], mwcc)
+                for t, c in fields:
+                    b, w = starts[f"(unsigned)&(((({t} *)0)){c}) + 1"], widths[f"sizeof(((({t} *)0)){c})"]
+                    if b and w and w in (1, 2, 4):
+                        accesses.append((b - 1, w))
         for j in scan:
             for m in re.finditer(rf"(\(\s*\(\s*(?:const\s+)?(\w+)\s*\*\s*\)\s*)?\b(?:{alt})\b(\s*\)\s*)?\s*(\[|\+)", body[j]):
                 view = m.group(1) and m.group(3)  # ((T *)name)[..]; ((T *)name[..]) casts the element
@@ -2130,6 +2158,8 @@ class Search:
                 w = SCALAR_SIZES.get(m.group(2)) if view else size
                 if w:
                     need = max(need, -(-(top + 1) * w // size))
+                    if accesses is not None and m.group(4) == "[" and not types and w in (1, 2, 4):
+                        accesses.append((top * w, w))
         return need
 
     def _const_externs(self, lines: list[str], src) -> list[tuple[str, str]]:

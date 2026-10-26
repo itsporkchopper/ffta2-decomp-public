@@ -149,6 +149,14 @@ class ExternReachTests(unittest.TestCase):
         reach = s._extern_reach(text.split("\n"), search.Source(text, "f"), "T", 4)
         self.assertEqual(reach, 4)  # T[3] inside a macro the body uses
 
+    def test_constant_accesses_are_listed_with_byte_offset_and_width(self):
+        text = ("extern s16 T[];\nvoid f(s32 a) {\n    g(T[3], ((u32 *)T)[5], T[a & 7], *(T + 100));\n}\n")
+        s = search.Search.__new__(search.Search)
+        s.func = "f"
+        acc = []
+        s._extern_reach(text.split("\n"), search.Source(text, "f"), "T", 2, accesses=acc)
+        self.assertEqual(sorted(acc), [(6, 2), (20, 4)])  # T + 100 is an address, not an access
+
     def test_flag_uses_masks_casts_types_and_dominating_assignments(self):
         self.assertEqual(self.reach("T[idx * 2 + 1]", True), 8192)
         self.assertEqual(self.reach("T[a & 0x1fff]", True), 8192)
