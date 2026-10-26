@@ -55,3 +55,100 @@ class InitSplitTests(unittest.TestCase):
         self.assertIn("    u8 *p;\n    s32 n;\n    p = get();\n    n = 3;", split)
         join = out["join n's first assignment into its declaration"]
         self.assertIn("    s32 n = 3;\n    use(p + n);", join)
+
+
+def merges(source):
+    m = search.Search.__new__(search.Search)
+    m.func = "subject"
+    m.asr = False
+    return [(w, t) for t, w in m.mutations(source) if w.startswith("merge")]
+
+
+class MergeLocalTests(unittest.TestCase):
+    def test_disjoint_locals_in_a_block_merge(self):
+        src = HEAD + ("void subject(u8 *a)\n{\n    u32 n = a[0];\n    u32 s;\n    use(&a[n]);\n"
+                      "    s = a[1];\n    use(&a[s]);\n}\n")
+        out = merges(src)
+        self.assertEqual([w for w, _ in out], ["merge local s into n (line 8)"])
+        self.assertIn("    n = a[1];\n    use(&a[n]);", out[0][1])
+        self.assertNotIn("u32 s;", out[0][1])
+
+    def test_overlapping_initialized_or_escaped_locals_do_not_merge(self):
+        overlap = HEAD + ("void subject(u8 *a)\n{\n    u32 n = a[0];\n    u32 s;\n    s = a[1];\n"
+                          "    use(&a[n + s]);\n}\n")
+        self.assertEqual(merges(overlap), [])
+        init = HEAD + ("void subject(u8 *a)\n{\n    u32 n = a[0];\n    u32 s = a[1];\n    use(&a[n]);\n"
+                       "    use(&a[s]);\n}\n")
+        self.assertEqual(merges(init), [])
+        esc = HEAD + ("void subject(u8 *a)\n{\n    u32 n = a[0];\n    u32 s;\n    use(&n);\n"
+                      "    s = a[1];\n    use(&a[s]);\n}\n")
+        self.assertEqual(merges(esc), [])
+
+    def test_loop_inside_the_block_blocks_the_merge_but_an_enclosing_loop_does_not(self):
+        inner = HEAD + ("void subject(u8 *a)\n{\n    u32 n = a[0];\n    u32 s;\n    for (;;) {\n"
+                        "        use(&a[n]);\n        s = a[1];\n        use(&a[s]);\n    }\n}\n")
+        self.assertEqual(merges(inner), [])
+        outer = HEAD + ("void subject(u8 *a)\n{\n    for (;;) {\n        u32 n = a[0];\n        u32 s;\n"
+                        "        use(&a[n]);\n        s = a[1];\n        use(&a[s]);\n    }\n}\n")
+        self.assertEqual([w for w, _ in merges(outer)], ["merge local s into n (line 9)"])
+
+
+class MergeLoopShapeTests(unittest.TestCase):
+    # codex-b's counterexample: `while (n-- > 0)` with the brace on the next
+    # line; merging b into a would turn out 20 into 24.
+    def test_allman_brace_loop_blocks_the_merge(self):
+        src = HEAD + ("s32 subject(s32 n)\n{\n    s32 a;\n    s32 b;\n    s32 out;\n    a = 3;\n    out = 0;\n"
+                      "    while (n-- > 0)\n    {\n        out += a;\n        b = 7;\n        out += b;\n    }\n"
+                      "    return out;\n}\n")
+        self.assertEqual(merges(src), [])
+
+    def test_unbraced_and_multiline_header_loops_block_the_merge(self):
+        unbraced = HEAD + ("s32 subject(s32 n)\n{\n    s32 a;\n    s32 b;\n    s32 out;\n    a = 3;\n    out = 0;\n"
+                           "    while (n-- > 0)\n        out += a, b = 7, out += b;\n    return out;\n}\n")
+        self.assertEqual(merges(unbraced), [])
+        multi = HEAD + ("s32 subject(s32 n)\n{\n    s32 a;\n    s32 b;\n    s32 out;\n    a = 3;\n    out = 0;\n"
+                        "    for (;\n         n > 0;\n         n--) {\n        out += a;\n        b = 7;\n        out += b;\n    }\n"
+                        "    return out;\n}\n")
+        self.assertEqual(merges(multi), [])
+        do_allman = HEAD + ("s32 subject(s32 n)\n{\n    s32 a;\n    s32 b;\n    s32 out;\n    a = 3;\n    out = 0;\n"
+                            "    do\n    {\n        out += a;\n        b = 7;\n        out += b;\n    } while (--n > 0);\n"
+                            "    return out;\n}\n")
+        self.assertEqual(merges(do_allman), [])
+
+    def test_merge_after_a_closed_loop_still_allowed(self):
+        src = HEAD + ("s32 subject(s32 n)\n{\n    s32 a;\n    s32 b;\n    s32 out;\n    a = 3;\n    out = 0;\n"
+                      "    while (n-- > 0)\n    {\n        out += a;\n    }\n    b = 7;\n    out += b;\n"
+                      "    return out;\n}\n")
+        self.assertEqual([w for w, _ in merges(src)], ["merge local b into a (line 8)"])
+
+
+class MergeUnbracedCommaTests(unittest.TestCase):
+    # codex-b's second counterexample: unbraced loop body as a multi-line comma
+    # expression; merging b into a turns probe(2) from 20 into 24.
+    def test_unbraced_multiline_comma_body_blocks_the_merge(self):
+        src = HEAD + ("s32 subject(s32 n)\n{\n    s32 a;\n    s32 b;\n    s32 out;\n    a = 3;\n    out = 0;\n"
+                      "    while (n-- > 0)\n        out += a,\n        b = 7,\n        out += b;\n    return out;\n}\n")
+        self.assertEqual(merges(src), [])
+
+    def test_unbraced_loop_inside_an_inner_block_blocks_the_merge(self):
+        src = HEAD + ("s32 subject(s32 n)\n{\n    s32 out = 0;\n    if (n) {\n        s32 a;\n        s32 b;\n"
+                      "        a = 3;\n        while (n-- > 0)\n            out += a, b = 7, out += b;\n    }\n"
+                      "    return out;\n}\n")
+        self.assertEqual(merges(src), [])
+
+
+class LocalStructObjectTests(unittest.TestCase):
+    # tooie's report: `struct {...} w;` was taken for a typedef name, so w.*
+    # accesses escaped the move rules and `w.a.a = 2;` crossed a call that
+    # receives &w.a.
+    def test_store_into_local_struct_does_not_cross_a_call_using_it(self):
+        src = (HEAD + "extern void take(u8 *, void *);\n"
+               "void subject(void)\n{\n    struct { struct { s32 a; } a; u8 buf34[4]; } w;\n"
+               "    w.a.a = 2;\n    take(w.buf34, &w.a);\n    use(&w);\n}\n")
+        self.assertNotIn("w", search.typedef_names(src))
+        m = search.Search.__new__(search.Search)
+        m.func = "subject"
+        m.asr = False
+        for t, why in m.moves(src):
+            lines = [l.strip() for l in t.splitlines()]
+            self.assertLess(lines.index("w.a.a = 2;"), lines.index("take(w.buf34, &w.a);"), why)
