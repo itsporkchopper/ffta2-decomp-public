@@ -13,10 +13,10 @@ typedef struct {
 
 void func_ov004_0213aad0(int idx)
 {
-    int y;
     u8 *P = data_ov004_0213e0c8.p;
-    E *e = (E *)(P + 0xa10) + idx;
     int v;
+    E *e = (E *)(P + 0xa10) + idx;
+    int y;
     int x;
 
     y = x = 0;

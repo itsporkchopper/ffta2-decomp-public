@@ -80,3 +80,63 @@ class BestRawTests(unittest.TestCase):
         # "2" has size difference 4 (cost 2 + 2), "3" has none (cost 3).
         self.assertEqual(costs, [3, 4])
         self.assertEqual(ev.best_raw, (2, 4, "2"))
+
+
+class MoveSafetyTests(unittest.TestCase):
+    SRC = """void f(s32 *q, s32 c) {
+    s32 x, y, z;
+    s32 *p;
+    x = 0;
+    p = &x;
+    if (c)
+        y = 1;
+    z = 2;
+    *p = 5;
+    y = x;
+    g(x +
+      y, z);
+    q[0] = y;
+}
+"""
+
+    def moved(self):
+        s = search.Search.__new__(search.Search)
+        s.func, s.asr = "f", False
+        return {d.split(":")[0] for _, d in s.moves(self.SRC)}
+
+    def test_braceless_body_and_continuations_stay(self):
+        moved = self.moved()
+        for d in ("move line 7 to 8", "move line 8 to 7", "move line 9 to 7",
+                  "move line 11 to 10", "move line 12 to 13", "move line 13 to 12"):
+            self.assertNotIn(d, moved)
+        self.assertIn("move line 8 to 9", moved)
+
+    def test_address_taken_local_is_memory(self):
+        moved = self.moved()
+        self.assertNotIn("move line 9 to 10", moved)
+        self.assertNotIn("move line 10 to 9", moved)
+
+
+class ExternReachTests(unittest.TestCase):
+    def reach(self, expr, types):
+        text = ("extern s16 T[];\n#define P T\nvoid f(s32 a, u8 b) {\n    s32 idx, nest;\n"
+                "    idx = (u16)a >> 4;\n    nest = a;\n    if (b) {\n        nest = (u8)a;\n    }\n"
+                f"    g({expr});\n}}\n")
+        s = search.Search.__new__(search.Search)
+        s.func = "f"
+        return s._extern_reach(text.split("\n"), search.Source(text, "f"), "T", 2, types=types)
+
+    def test_floor_counts_constants_only(self):
+        self.assertEqual(self.reach("T[3]", False), 4)
+        self.assertEqual(self.reach("P[0x66 / 2]", False), 52)
+        self.assertEqual(self.reach("((u32 *)T)[5]", False), 12)
+        self.assertEqual(self.reach("*(T + 100)", False), 101)
+        self.assertEqual(self.reach("T[idx * 2 + 1]", False), 0)
+        self.assertEqual(self.reach("T[a & 0x1fff]", False), 0)
+
+    def test_flag_uses_masks_casts_types_and_dominating_assignments(self):
+        self.assertEqual(self.reach("T[idx * 2 + 1]", True), 8192)
+        self.assertEqual(self.reach("T[a & 0x1fff]", True), 8192)
+        self.assertEqual(self.reach("T[b]", True), 256)
+        self.assertEqual(self.reach("T[nest]", True), 0)
+        self.assertEqual(self.reach("T[a]", True), 0)

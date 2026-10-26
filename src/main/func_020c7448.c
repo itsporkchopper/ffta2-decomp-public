@@ -26,10 +26,10 @@ static inline BOOL fl4(Ent *e) { return (func_020b4e18(e->f10, 8) & 4) != 0; }
 void func_020c7448(u32 *a, u32 mode)
 {
     Ent *list[384];
+    u32 B4;
     s32 r8;
     s32 y6;
     u32 buf[25];
-    u32 B3;
     s32 cnt;
     Ent *e;
     s32 y5;
@@ -39,10 +39,10 @@ void func_020c7448(u32 *a, u32 mode)
     u32 fa;
     s32 r7;
     s32 x44;
+    u32 B3;
     u32 A4;
     s32 xx;
     L *l;
-    u32 B4;
     G *g;
     s32 x40;
     u32 k;

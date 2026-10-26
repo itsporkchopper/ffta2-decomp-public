@@ -3054,6 +3054,38 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   is if (c == c) (func_02094eb4). A read-modify-write on the flat offset
   (*(u32 *)(b + 0xc930) &= ~1) instead of through a padded struct fixed
   the base/word r0/r1 choice in func_0207413c
+- Batch 978 (far-big, 1/1): Region team (three agents, one region each)
+  took func_02077520 from 950 to 571 with the size 8 bytes short; the
+  whole-function pass then went 571 -> 0. Steps: (u8)p13 on the two 1-bit
+  f8 stores (the ROM hoists `and #255; lsl #31`; the low bit is unchanged)
+  and `s8 sy; s8 sx;` in the d1ec block closed the size gap (571 -> 572 at
+  exact size); `E *e;` declared first 572 -> 182; a fresh `k3` for the two
+  region-3 loop counters that reused r7 182 -> 55; a fresh `j` for the
+  d184 early-return loop that reused r5, plus `s32 vx; s32 vy;` 55 -> 41;
+  `u32 own; unsigned long tgt;` declared in that order 41 -> 37; `r7 =
+  e->f38;` before `s48 = e->a.fc;` 37 -> 33; `u8 x7c; u8 y78;` with u8 x/y
+  parameters on func_0205d2f4 (its real matched prototype), func_02077200
+  (its draft's prototype) and func_02076bb8 33 -> 0. The reused counters
+  were dead at each loop entry and not read after, so the renames keep
+  behaviour. A variable reused as a loop counter in a later, separate part
+  of a big function can turn the whole variable into an `@` temp numbered
+  below every declared local, so its declaration order stops steering its
+  colour. Here r7 (the result count, ROM r7) lost to id's CSE temp until
+  region 3's loops got their own counter. A u16/u8 local used as a call
+  argument or in int arithmetic becomes a CSE `@` temp for the conversion
+  when common_subs is on (`id = (u16)e->a.fc; g(id);`). Narrow callee
+  parameters remove the conversion, so the local stays a named local. The
+  u8 x7c/y78 matched only when every callee they are passed to took u8
+  there; with a s32 or u32 parameter they became `@` temps and moved to
+  the first spill slots. Spill-reload scheduling follows the alias
+  analysis: a word reload of a narrow object (here u8 x7c/y78, like the u8
+  stack params p4/p5) gets the worst-case alias record, so it stays
+  ordered against every store to escaped locals and outgoing arguments. A
+  u32 local's reload is free to float. When the ROM keeps a reload after a
+  struct-field store, or loads r1-r3 before the stack arguments, try the
+  spilled local as u8/u16 with matching narrow callee parameters.
+  func_02076bb8 (unmatched draft, score 2) scores the same with `u8 x, u8
+  y` as with s32; this caller needs them narrow.
 - Batch 956 (mid, 5/15): lifetimes off: a call result kept in r0 that the
   ROM moves to an earlier dead local's callee-saved register is that same
   local reused (i11 = f(a, 0x10); cast at the uses); ROM [base+K, idx]
@@ -3096,3 +3128,15 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   saturating _ffix behavior; no portable oversized-shift or in-range
   conversion claim is made. Nearest-symbol gaps can mark interior trig
   labels rather than an array extent.
+- Batch 957 (far, 1/12): func_020171f4 matched (388 bytes) by splitting
+  pointer pre/postincrements into separate statements and moving the plain
+  n declaration after j; inputs, extents, arithmetic and alias-sensitive
+  memory order unchanged. func_02033a34 improved22 to16 at exact size by
+  staging the sign into an existing dead local; Claude/rnd commute lead
+  improved func_020437f0 from38 to26 at exact size. Both passed whole-
+  source review and fresh parent checks, and remain unregistered. Verified
+  correction to prior909 helper wording: ov000_01ffb8bc consumes all12
+  vertex halfwords, texture-vector words0,1,3,4,6,7,9,10, and colour
+  a3[0]. Full caller storage and every original store remain. All12
+  selected source hashes/scores/checks are parent-verified; nine unchanged
+  baselines retain ties.

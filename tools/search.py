@@ -6,7 +6,7 @@
               [--seed N] [--progress-interval SECS] [--focus [W]] [--out DIR]
     search.py FUNC --history      every earlier run on FUNC, from any worktree
 
-Default: all six modes, 600 s, 2 jobs, input = the function's src/ draft.
+Default: all seven modes, 600 s, 2 jobs, input = the function's src/ draft.
 Never writes src/ and never registers anything: the best variant goes to
 build/search/FUNC/best.c (plus a diff on stdout); `match.py check` it, read
 it, then copy it into src/ yourself.
@@ -267,6 +267,117 @@ def data_gap(name: str) -> int | None:
     return addrs[k] - sy.addr if k < len(addrs) else None
 
 
+_UNSIGNED_MAX = {"u8": 0xff, "u16": 0xffff, "unsigned char": 0xff, "unsigned short": 0xffff}
+_BINOPS = {"|": 0, "^": 1, "&": 2, "<<": 3, ">>": 3, "+": 4, "-": 4, "*": 5, "/": 5, "%": 5}
+
+
+def _upper(expr: str, body: list[str], line: int, lo: int, depth: int, types: bool = True) -> int | None:
+    """Largest value `expr` (on body line `line`) can take, or None when it
+    cannot be bounded. Values are kept as non-negative intervals. With
+    types=False only constants count: no variable, mask of a variable or
+    cast of one (those say what a value may be, not what the code
+    reaches). With types=True a variable is bounded by its u8/u16 type or
+    by the one plain assignment that reaches the use: the nearest earlier
+    one, whose block is still open at the use, with no label between."""
+    toks = re.findall(r"0[xX][0-9a-fA-F]+[uUlL]*|\d+[uUlL]*|[A-Za-z_]\w*|<<|>>|[-+*/%&|^()~]", expr)
+    if not toks or "".join(toks).replace(" ", "") != re.sub(r"\s+", "", expr):
+        return None
+    pos = [0]
+
+    def var(n):
+        if not types:
+            return None
+        # A u8/u16 local or parameter (the signature is just above the body)
+        # is bounded by its type whatever is assigned to it.
+        for j in range(line, max(lo - 8, 0) - 1, -1) if types else ():
+            d = re.search(rf"(?:^|[(,;])\s*(?:const\s+)?(u8|u16|unsigned char|unsigned short)\s+(?:[A-Za-z_]\w*\s*,\s*)*{n}\s*[;,=)]", body[j])
+            if d:
+                return (0, _UNSIGNED_MAX[d.group(1)])
+        if depth <= 0:
+            return None
+        for j in range(line - 1, lo - 1, -1):
+            a = re.match(rf"\s*(?:[A-Za-z_]\w*\s+)?{n}\s*=(?!=)\s*([^;]*);\s*$", body[j])
+            if a:
+                if re.search(rf"\b{n}\b\s*([-+*/%&|^]|<<|>>)=|(\+\+|--)\s*{n}\b|\b{n}\s*(\+\+|--)", "\n".join(body[lo:])):
+                    return None
+                level = 0
+                for k in range(j, line):
+                    level += body[k].count("{") - body[k].count("}")
+                    if level < 0 or (k > j and re.match(r"\s*(case\b|default\s*:|[A-Za-z_]\w*\s*:(?!:))", body[k])):
+                        return None  # a's block closed, or a jump target lies between
+                u = _upper(a.group(1), body, j, lo, depth - 1, types)
+                return None if u is None else (0, u)
+        return None
+
+    def primary():
+        if pos[0] >= len(toks):
+            return None
+        t = toks[pos[0]]
+        pos[0] += 1
+        if t == "(":
+            c = re.match(r"(?:const\s+)?(u8|u16|s8|s16|s32|u32|int|unsigned char|unsigned short)$",
+                         " ".join(toks[pos[0]:pos[0] + 2]) if pos[0] + 2 < len(toks) and toks[pos[0] + 2] == ")"
+                         else toks[pos[0]] if pos[0] < len(toks) else "")
+            if c and toks[pos[0] + len(c.group(0).split())] == ")":
+                pos[0] += len(c.group(0).split()) + 1
+                v = primary()
+                cap = _UNSIGNED_MAX.get(c.group(1))
+                if cap is not None and (v is None or v[1] > cap or v[0] < 0):
+                    return (0, cap) if types else None
+                return v
+            v = binary(0)
+            if pos[0] < len(toks) and toks[pos[0]] == ")":
+                pos[0] += 1
+                return v
+            return None
+        if re.match(r"\d|0[xX]", t):
+            n = int(re.sub(r"[uUlL]+$", "", t), 0)
+            return (n, n)
+        if re.match(r"[A-Za-z_]", t):
+            if pos[0] < len(toks) and toks[pos[0]] in ("(", "["):
+                return None
+            return var(t)
+        return None
+
+    def apply(op, a, b):
+        if op == "&" and types:
+            ks = [x for x in (a, b) if x is not None and x[0] >= 0]
+            return (0, min(x[1] for x in ks)) if ks else None
+        if a is None or b is None or a[0] < 0 or b[0] < 0:
+            return None
+        if op == "+":
+            return (a[0] + b[0], a[1] + b[1])
+        if op == "-":
+            return (a[0] - b[1], a[1] - b[0]) if a[0] - b[1] >= 0 else None
+        if op == "*":
+            return (a[0] * b[0], a[1] * b[1])
+        if op in ("/", ">>", "<<", "%") and b[0] == b[1]:
+            c = b[0]
+            if op == "/":
+                return (a[0] // c, a[1] // c) if c else None
+            if op == "%":
+                return (0, c - 1) if c else None
+            return (a[0] >> c, a[1] >> c) if op == ">>" else (a[0] << c, a[1] << c)
+        if op in ("|", "^"):
+            top = (1 << max(a[1], b[1]).bit_length()) - 1
+            return (0, top)
+        return None
+
+    def binary(minp):
+        a = primary()
+        while pos[0] < len(toks) and toks[pos[0]] in _BINOPS and _BINOPS[toks[pos[0]]] >= minp:
+            op = toks[pos[0]]
+            pos[0] += 1
+            b = binary(_BINOPS[op] + 1)
+            a = apply(op, a, b)
+        return a
+
+    v = binary(0)
+    if pos[0] != len(toks) or v is None or v[0] < 0:
+        return None
+    return v[1]
+
+
 # `extern T name[..];` data (not a function, not already const).
 EXTERN_DATA_RE = re.compile(r"^(\s*extern\s+)(?!const\b)([^;()=]*?)\b(\w+)\s*((?:\[[^\]]*\])*)\s*;\s*$")
 
@@ -324,25 +435,32 @@ def _address_taken(code: str) -> list[str]:
 
 def escaped_names(text: str, body: list[str]) -> set[str]:
     """Names whose address may be taken in the function body: `&x`, `&(x)`,
-    every identifier passed to a function-like macro whose expansion
-    contains `&` (the macro may take its argument's address), and every
-    name the expansion itself takes the address of (`&cr` on a local the
-    macro names directly), wherever the macro is used."""
+    the argument a function-like macro passes where its expansion takes the
+    address of that parameter (`&vr`), and every name the expansion itself
+    takes the address of (`&cr` on a local the macro names directly),
+    wherever the macro is used. A binary `&` in an expansion escapes
+    nothing."""
     joined = "\n".join(body)
     out = set(_address_taken(joined))
     flat = re.sub(r"\\\n", " ", text)
     addr_macros = {}
     for m in re.finditer(r"^\s*#\s*define\s+([A-Za-z_]\w*)\(([^)]*)\)(.*)$", flat, re.M):
-        if "&" in m.group(3):
-            params = {x.strip() for x in m.group(2).split(",")}
-            addr_macros[m.group(1)] = set(_address_taken(m.group(3))) - params
-    for name, free in addr_macros.items():
+        params = [x.strip() for x in m.group(2).split(",")]
+        taken = set(_address_taken(m.group(3)))
+        if taken:
+            addr_macros[m.group(1)] = ({k for k, x in enumerate(params) if x in taken},
+                                       taken - set(params))
+    for name, (slots, free) in addr_macros.items():
         for m in re.finditer(rf"\b{name}\s*\(", joined):
             depth, k = 1, m.end()
             while k < len(joined) and depth:
                 depth += {"(": 1, ")": -1}.get(joined[k], 0)
                 k += 1
-            out |= set(re.findall(r"[A-Za-z_]\w*", joined[m.end():k - 1])) | free
+            args = _depth0_split(joined[m.end():k - 1], ",")
+            for slot in slots:
+                if slot < len(args):
+                    out |= set(re.findall(r"[A-Za-z_]\w*", args[slot]))
+            out |= free
     return out
 
 
@@ -790,6 +908,27 @@ class Search:
         lines = src.lines
         locs = local_names(lines, src.body, params_of(src))
         infos = {i: analyse(lines[i], locs) for i in range(*src.body)}
+        # A local whose address is taken is memory: a store through a
+        # pointer or a call may reach it.
+        escaped = escaped_names(text, [strip_comment(lines[i]) for i in range(*src.body)])
+        for info in infos.values():
+            if info.reads & escaped:
+                info.memr = True
+            if info.writes & escaped:
+                info.memw = True
+        # Only whole statements move: a line that does not end one (a
+        # continuation, `if (c)` before a braceless body) and the line after
+        # it (that body, the rest of the statement) stay where they are.
+        prev_open = False
+        for i in range(*src.body):
+            code = strip_comment(lines[i]).strip()
+            if not code:
+                continue
+            if prev_open:
+                infos[i].barrier = True
+            prev_open = not code.startswith("#") and code[-1] not in ";{}:"
+            if prev_open:
+                infos[i].barrier = True
         if volatile_context(text):
             for i, info in infos.items():
                 # Pure declarations have no accesses to duplicate or move.
@@ -1385,11 +1524,55 @@ class Search:
             if not size or not gap or gap % size:
                 continue
             n = gap // size
+            # Never smaller than what the function itself reaches: labels
+            # after a table can be aliases inside it (codex-b, func_02031dbc:
+            # the gap gave s16[2048], the code indexes 0..8191).
+            need = self._extern_reach(lines, src, name, size)
+            typed = self._extern_reach(lines, src, name, size, types=True)
             for k in (n, 2 * n):
+                if k < need:
+                    continue
                 l2 = lines[:]
                 l2[i] = lines[i].replace(f"{name}[]", f"{name}[{k}]", 1)
-                out.append(("\n".join(l2), f"size {name}[{k}] (gap to the next symbol {gap:#x} bytes)"))
+                note = (f"; its subscripts can reach {typed} elements (masks, casts, types)" if k < typed else "")
+                out.append(("\n".join(l2), f"size {name}[{k}] from the symbol gap ({gap:#x} bytes){note}: "
+                                           f"check it against the ROM's index range"))
         return out
+
+    @staticmethod
+    def _extern_reach(lines: list[str], src, name: str, size: int, types: bool = False) -> int:
+        """Elements of `name` (element size `size`) the function reaches at
+        least: the largest value each subscript `name[E]` (or `name + E`,
+        `((T *)name)[E]`) can take, from constants, casts, masks, shifts and
+        the locals' declared types or earlier plain assignments
+        (`idx = (u16)ang >> 4; name[idx * 2 + 1]` reaches 8191)."""
+        lo, hi = src.body
+        body = [strip_comment(l) for l in lines]
+        names = {name} | {a.group(1) for l in lines for a in
+                          [re.match(rf"\s*#\s*define\s+([A-Za-z_]\w*)\s+\(?\s*{name}\s*\)?\s*$", l)] if a}
+        alt = "|".join(sorted(names))
+        need = 0
+        for j in range(lo, hi):
+            for m in re.finditer(rf"(\(\s*\(\s*(?:const\s+)?(\w+)\s*\*\s*\)\s*)?\b(?:{alt})\b(\s*\)\s*)?\s*(\[|\+)", body[j]):
+                if m.group(1) and not m.group(3):
+                    continue
+                k = m.end()
+                if m.group(4) == "[":
+                    depth = 1
+                    while k < len(body[j]) and depth:
+                        depth += {"[": 1, "]": -1}.get(body[j][k], 0)
+                        k += 1
+                    expr = body[j][m.end():k - 1]
+                else:
+                    e = re.match(r"\s*((?:\([^()]*\)|[\w\s*])+)", body[j][k:])
+                    expr = e.group(1) if e else ""
+                top = _upper(expr, body, j, lo, 4, types)
+                if top is None:
+                    continue
+                w = SCALAR_SIZES.get(m.group(2)) if m.group(1) else size
+                if w:
+                    need = max(need, -(-(top + 1) * w // size))
+        return need
 
     def _const_externs(self, lines: list[str], src) -> list[tuple[str, str]]:
         body = "\n".join(strip_comment(l) for l in lines[src.body[0]:src.body[1]])
