@@ -2275,3 +2275,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   separate selected raw6 run after fixedcompiler policy correction.
   EarlierClaude180s evidence has no new time/variant credit. Tool merges
   recorded by exact launch/after/final hashes.
+- Batch 907 (mid, 0/15): Independent local descriptor h0/h2/h4
+  initialization order reduced ov003_02137538 from17 to13 at exactsize
+  without changing escaping fields, calls, aliases or waits. Use full ASM
+  when Ghidra truncates at a falsely non-returning helper; refreshed full
+  ov004_02136d70 pseudocode confirms the existing complete
+  resource/wait/cleanup draft. Actual signatures override inferred
+  pseudocode argument counts. All15 selected functions have completed
+  required-budget safe searches and source-bound parent checks.
+  Interrupted d528 run was preserved and completed with a remaining-budget
+  cache-backed continuation; no duplicate full-run credit. No new matches.
