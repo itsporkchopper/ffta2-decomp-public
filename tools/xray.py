@@ -1144,9 +1144,11 @@ def sched_report(func: str, src: Path | None) -> int:
                 print(f"  an after-allocation reschedule of this block (which our build does not run: nothing "
                       f"changed it after coloring) leaves {then} of its {now} inverted pair(s)"
                       + (" - the ROM's order" if then == 0 else ""))
-                print("  so the ROM's build changed this block after coloring, e.g. a value copied into another "
-                      "register that coalescing or a peephole later removed (banjo, func_ov011_0213f77c: "
-                      "'f(8, self->b605 = 6, 1)' instead of 'self->b605 = 6; f(8, 6, 1)')")
+                print("  so the ROM's build inserted or deleted an instruction in this block after the first "
+                      "schedule (any pcode insert/delete reschedules a block): usually a copy whose two sides "
+                      "got the same register, so coloring deleted it; also spill code or a peephole. Give the "
+                      "block such a copy (banjo, func_ov011_0213f77c: 'f(8, self->b605 = 6, 1)' instead of "
+                      "'self->b605 = 6; f(8, 6, 1)')")
         # The two instructions' dependencies, both ways.
         dag = b["dag"]
         for label, p in (("first", xp), ("second", yp)):
