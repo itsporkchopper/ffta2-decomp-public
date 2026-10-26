@@ -40,7 +40,7 @@ void func_ov003_02137538(s32 idx, Self *self)
     G *g;
     Ent *e;
     s32 off;
-    s32 i, j, k;
+    s32 j, i, k;
     s32 one;
     void *h;
     u32 r;
