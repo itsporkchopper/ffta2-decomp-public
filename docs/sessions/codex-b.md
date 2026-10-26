@@ -19,6 +19,8 @@ Coordinator owns claims, exact reviews, records, commits and grouped landings; s
 - Old ec2de invocation was superseded partial after908.644 seconds; last checkpoint3357 evaluations, final totalunknown.
 - New run output: `935/search1800_split_z7_z8`; only unused dummy_ is offered, with19 explicit freezes.
 - Source and twelve captured tools stay fixed through the fresh full run and final validation; no extra probes.
+- Shared wibo runtime changed externally mid-run; seed plus eight variants produce identical whole ELF objects under stock/new copies.
+- Runtime transition is recorded explicitly; the final retained candidate must pass the same stock/new comparison.
 - Latest source commit: `a034e69` (933); report records `257daf6`, reconciliation `95cf738`.
 - Reports: `build/reports/NNN.json`; exact source/report audits and detailed evidence: `build/reports/round_915_946/`.
 - Historical reports retain their run-time scores; seven tool-only metric changes are documented separately.
