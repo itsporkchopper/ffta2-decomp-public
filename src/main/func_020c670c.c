@@ -1,6 +1,6 @@
 #include "types.h"
-#pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 typedef struct Ent {
     struct Ent *next; u8 pad4[0xc]; u32 f10; u32 pad14; u32 f18; u32 f1c; u32 f20;
     u16 f24; s16 f26; s16 f28; s16 f2a; s16 f2c; s16 f2e; u8 pad30[0x18];
@@ -44,6 +44,7 @@ extern void func_020c629c(Ent *e, void *buf, u32 n);
 extern void func_020706b8(void *buf, u32 n, s16 *x, s16 *y);
 extern void func_020c6660(A *a, Ent *e, u32 r, u32 f);
 extern s32 func_02011d18(s32 v);
+extern u32 _u32_div_f(u32 numerator, u32 denominator);
 
 extern s32 func_02046f5c(u32 id);
 extern void func_02070564(void *buf, u32 n, s16 *x, s16 *y);
@@ -61,10 +62,10 @@ s16 func_020c670c(A *a, u32 b, u32 c, u32 d, u32 e)
     s32 fx;
     H *h;
     s32 sb;
-    u32 r9;
     Nd *nd;
     Ent *en;
     u8 buf[0xb0];
+    u32 r9;
     L *l;
     T t;
     u32 r7;
@@ -197,7 +198,7 @@ bnd:
             en->f28 >>= 1;
             if (en->f28 == 0) en->f28 = -1;
         }
-        t1 = (100 * func_020b4e18(o, 0x1d)) / func_020b4e18(o, 0x1e);
+        t1 = _u32_div_f(100 * func_020b4e18(o, 0x1d), func_020b4e18(o, 0x1e));
         if (t1 > 0x37 && !(en->f18 & 0x80)) en->f20 |= 0x100;
     } else {
         sb = func_02011d18(rv);
