@@ -2263,3 +2263,16 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   local wide mode with explicit freezes. Workflow merges changed tool
   hashes during fourth/twelfth runs; fresh final checks use current
   tools/sp1p5, transitions recorded.
+- Batch 931 (far-big, 0/1): Current versus older frozen initial hashes,
+  final source hash, all commands and checkpoint/history provenance, tool
+  snapshots, bounded probe accounting, type range/compiler proofs, exact-
+  hash reviews, and final checks are in
+  build/reports/round_915_946/931/evidence.json. Final SHA-256:
+  ad47d72baf1e80d0f2e9f3a979d1183721077648009731c0a7a02734d87904b3. All
+  owned processes have exited. Preserve every ordered MMIO write; Ghidra
+  can omit vertex writes. For signed halfword texture coordinates, express
+  low-32-bit LSL and target ASR explicitly, and cast high packed lanes to
+  u32 before shifting. A small declared cell table does not prove the
+  caller byte bound. Retain full byte count/index wrap and signed-halfword
+  fields; freeze unsafe alternatives and prove the exact offered scalar
+  scope before searching.

@@ -5,15 +5,14 @@ Current session state; overwrite this file, at most 40 lines.
 - Branch: `agent/codex-b`.
 - Worktree: `/Users/jocole/.codex/worktrees/7053/ffta2-decomp`.
 - This worktree has its own `build/`; the queue/claims are shared through the main checkout.
-- Reports 915–930 are complete and ingested into the branch records.
+- Reports 915–931 are complete and ingested into the branch records.
 - Batches 915–928 are landed and pushed; latest gate: `5af48d7`.
 - Every landing passed ROM SHA-1 `7ec7646c527be6af87e3c7ab0ed454f952842001`.
-- Batches 929–930 await the next landing: raw 242 / 215, with reviewed semantic and layout repairs.
+- Batches 929–931 await the next grouped landing: raw 242 / 215 / 228.
 - Batch 930 finished: 5,765 new variants in 1,803.631 seconds; retained approved score 215 at exact ROM size.
 - Coordinator: `round_915_near_review`; worker: `far_big_915_onward`.
-- Current claim: 931 (`func_0208d128`); required 1,800-second/two-worker search runs from reviewed 229 seed.
-- Approved 931 checkpoint: score 228 / exact size; source stays fixed until the full run closes.
-- Next: finish 931, take only the next authoritative claim, and land 929–931 while that source runs.
+- Batch 931 finished: 6,726 new variants in 1,808.633 seconds; retained approved 228 at exact ROM size.
+- Next: merge main, take only the next authoritative claim, and land 929–931 while that source runs.
 - Tooie owns 932/940/942/943; authoritative shared claims override static membership.
 - Never start an unclaimed batch or edit `docs/HANDOFF.md`.
 - Read `python3 tools/msg.py read --as codex-b` before each batch and before idle.
