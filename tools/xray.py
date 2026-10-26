@@ -478,6 +478,60 @@ def _candidates(p: Pass, want: dict) -> "tuple[list, set]":
     return bad, cands
 
 
+def merged(p: Pass, a: int, b: int) -> Pass:
+    """A copy of the pass with vreg b folded into a (one variable for both:
+    union of their overlaps). The caller picks the number via simulate's
+    `number`."""
+    import copy
+    q = copy.copy(p)
+    q.nodes = {}
+    for v, n in p.nodes.items():
+        if v == b:
+            continue
+        adj = [a if u == b else u for u in n["adj"]]
+        if v == a:
+            adj = adj + [a if u == b else u for u in p.nodes[b]["adj"]]
+            adj = [u for u in adj if u not in (a, b)]
+        q.nodes[v] = dict(n, adj=list(dict.fromkeys(adj)))
+    q.nodes[a]["cost"] = p.nodes[a]["cost"] + p.nodes[b]["cost"]
+    q.color = {v: c for v, c in p.color.items() if v != b}
+    return q
+
+
+def whatif_merge(p: Pass, want: dict, limit: int = 8, deadline: float = None) -> list:
+    """Pairs of vregs the ROM keeps in the same register, that never live
+    together and got different registers here: fold each pair into one
+    variable (numbered as either) and keep those that leave fewer
+    mismatches. [(left, a, b, numbered-as)]. banjo matched func_020e40bc
+    (96 -> 0) with merges like these."""
+    import time
+    actual = {v: c for v, (c, f) in p.color.items()}
+    base = len(mismatches(actual, want))
+    vs = sorted(v for v in want if v in p.nodes and not p.nodes[v]["flags"] & 4)
+    out = []
+    for i, a in enumerate(vs):
+        for b in vs[i + 1:]:
+            if deadline and time.time() > deadline:
+                whatif.stopped = True
+                return sorted(out)[:limit]
+            if want[a] != want[b] or b in p.nodes[a]["adj"] or (actual.get(a) == want[a] and actual.get(b) == want[b]):
+                continue
+            q = merged(p, a, b)
+            for as_ in (a, b):
+                col = simulate(q, {a: as_} if as_ != a else None)[1]
+                col[b] = col.get(a)
+                left = len(mismatches(col, want))
+                if left < base:
+                    out.append((left, a, b, as_))
+    out.sort()
+    seen, best = set(), []
+    for left, a, b, as_ in out:
+        if (a, b) not in seen:
+            seen.add((a, b))
+            best.append((left, a, b, as_))
+    return best[:limit]
+
+
 WHATIF_SECONDS = float(os.environ.get("XRAY_WHATIF_SECONDS", "60"))
 
 
@@ -594,6 +648,29 @@ def renumber_hint(p: Pass, hi: int, lo: int, params: list, info: dict) -> str:
     return h
 
 
+def analyse(func: str, src: Path | None, seconds: float = 20) -> dict:
+    """The data search.py's xray mode needs: the last pass, the ROM's
+    register per vreg (`want`), source lines per vreg, param names, sweep
+    info and the renumbering what-ifs that leave fewer mismatches."""
+    import time
+    path, sym, ps, final, _ = run(func, src)
+    p = ps[-1]
+    _, sim = simulate(p)
+    actual = {v: c for v, (c, f) in p.color.items()}
+    votes, _, _, lines = rom_votes(func, src, p, final)
+    want = {v: c.most_common(1)[0][0] for v, c in votes.items()}
+    info = {}
+    simulate(p, info=info)
+    out = dict(path=path, p=p, want=want, lines=lines, info=info,
+               params=param_names(path.read_text() if path.exists() else "", func),
+               simok=all(sim.get(v) == actual[v] for v in sim),
+               bad=mismatches(actual, want), moves=[])
+    if out["bad"] and out["simok"]:
+        whatif.stopped = False
+        out["moves"] = whatif(p, want, limit=12, deadline=time.time() + seconds)
+    return out
+
+
 def report(func: str, src: Path | None, show_all: bool = False) -> int:
     path, sym, ps, final, _ = run(func, src)
     p = ps[-1]
@@ -658,11 +735,17 @@ def report(func: str, src: Path | None, show_all: bool = False) -> int:
     for left, v, c in edges:
         others = ", ".join(f"v{u} ({p.nodes[u]['name'] or 'temp'}, lines {lns(u)})" for u in c)
         print(f"  v{v} ({p.nodes[v]['name'] or 'temp'}) not live with {others}: {left} left")
+    merges = whatif_merge(p, want, deadline=deadline + WHATIF_SECONDS)
+    if merges:
+        print("merges that help (one variable for two values the ROM keeps in one register, never live together):")
+    for left, a, b, as_ in merges:
+        print(f"  v{a} ({p.nodes[a]['name'] or 'temp'}, lines {lns(a)}) + v{b} ({p.nodes[b]['name'] or 'temp'}, "
+              f"lines {lns(b)}) as one variable numbered like v{as_}: {left} left")
     if whatif.stopped:
-        print(f"(what-ifs stopped at their time limit, {WHATIF_SECONDS:.0f} s + {WHATIF_SECONDS / 2:.0f} s; "
+        print(f"(what-ifs stopped at their time limits, {WHATIF_SECONDS:.0f} s each; "
               f"XRAY_WHATIF_SECONDS=N for longer)")
-    if not moves and not edges:
-        print("no single renumbering or one/two-overlap change fixes any of them")
+    if not moves and not edges and not merges:
+        print("no single renumbering, merge or one/two-overlap change fixes any of them")
     return 0
 
 
