@@ -2259,3 +2259,31 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   function pool collapses and shifts the side-by-side. That adds about 18
   score units here: score 33 is 15 differing instructions (check: 18 units
   = 15 instructions + 3 relocation sites).
+- Batch 940 (far-big, 0/1): mwcc statement weights for spill cost come
+  from syntactic loops: for/while/do bodies get curstmtvalue x8, goto-form
+  loops x1 (frontend CFunc.c in ~/misc-repos/mwccarm-re/third_party/mwcc,
+  a PPC mwcc decomp whose Coloring.c/SpillCode.c also show the min
+  spill_cost/degree spill choice and lowest-colour select). Turning goto
+  loops into while/for, where the ROM shape allows, changes which
+  variables spill. A counting loop with a constant init is always rotated
+  (guard plus bottom bgt/cmp r1, r0, lsr #16), so loops the ROM enters
+  with `b cond` and a constant-initialised counter must stay goto-form.
+  Stack slot order under opt_lifetimes off: non-register locals (structs,
+  arrays, volatile locals) sit at the top in reverse declaration order.
+  Below them come spilled user variables in reverse declaration order,
+  then spilled compiler temps in vreg (creation) order, per spill round,
+  with later rounds higher. A slot out of declaration sequence means a
+  temp or a later round, not a declaration-order problem (example: a u8
+  local that copy propagation removed became a temp in an early round at
+  the bottom of the frame). DWARF (match.py regs / regvars.variables)
+  omits temps and gives each user variable's slot, which makes this easy
+  to read off. The smull->umull+2mla onset in a long straight-line block
+  of inline fxm products depends on what comes before it in the same block
+  (synthetic tests: each preceding statement or call moves it earlier;
+  statements after it and if-blocks do not). A single-use s32 local that
+  copy propagation removes contributes nothing; declared as a full-range
+  enum (search.py wide mode) it stays and moved the onset by one (204 ->
+  85). Count smull/umull in the ROM against ours first. The spill choice
+  between two call-crossing values (lvv vs d here) is a cost/degree near-
+  tie; extending another variable's live range across a nearby call tipped
+  it.
