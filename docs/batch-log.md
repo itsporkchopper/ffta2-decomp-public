@@ -2436,3 +2436,31 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   that neighbour+offset cannot produce it for an indexed load base.
   Running it on a scratch file needs copying the file into src/ (it has no
   file argument, unlike check/score).
+- Batch 943 (far-big, 1/1): func_02108e84 matched (135 -> 0) with #pragma
+  opt_lifetimes off added to the existing
+  loop_invariants/strength_reduction off, and the seven register variables
+  declared first in ROM order (r4, r5, r6, r7, r8, r10, r11). The tell:
+  the ROM keeps the call-free fill and find loop counters in r4 although
+  r3 is free. Under lifetimes on each such web is its own temp and takes a
+  scratch register (ours r3), so the counter must be one node with call-
+  crossing parts, i.e. lifetimes off. Lifetimes off gave the exact size
+  and opcode shape at once (the four str pairs became stm sp, {r7, r8})
+  and the stack slots matched. An earlier lifetimes-off try had scored
+  worse only because the declarations were not in ROM order. Under
+  opt_lifetimes off the register variables were coloured in declaration
+  order (first declared -> r4), except one s32 local passed to a u32
+  callee parameter (func_020f151c(u32)), which was coloured after all the
+  others (r8 instead of r4) wherever it was declared. Declaring that
+  parameter s32 restored declaration order (236 -> 6), the same as batch
+  932's lesson. Do-while(0) weight wrappers, declaration position and
+  propagation off did not move it. The other u32 prototypes the variable
+  reaches (func_0210ab28, func_02107140, func_020f1534, func_02107174,
+  func_020cb3bc) made no difference and stay u32. Two scratch-register
+  leftovers, both fixed in the source: (1) `mvn r1, #0; cmp sl, r1` where
+  ours used r0. The following calls `func_02107634(1)` / `(0)` set only
+  r0, but the matched callee reads b (`b != -1`). The source passes -1
+  (`func_02107634(1, -1)`): mwcc reuses the compare's -1 temp for the r1
+  argument. This was a real missing argument. (2) A 3-temp rotation in a
+  loop test `if ((u32)((r4 + 1) * r11) <= *(u32 *)(f() + 0x25dc))` was
+  fixed by loading the limit into its own local first (`lim = ...; if (...
+  <= lim)`).
