@@ -1,7 +1,7 @@
 # Codex A
 
 - Active on agent/codex-a in ../ffta2-decomp-codex-a.
-- Active claim958 (far,12functions); Claude notified.
+- Active claims958 and959 (far,12functions each); Claude notified.
 - Workers822/823/824 each ownfour957 andfour958 functions; privatecandidates.
 - Root reviews/copies/checks/registers/commits/reports; no directfullbuild/push.
 - Evidence build/reports/codex_a_957_work/ andcodex_a_958_work/, frozenbaselines.
@@ -14,6 +14,11 @@
 - 957 complete:1/12 matched,2 other drafts improved,9 baselines retained.
 - Report957 ingested/records checked/claimdone; all12 parent checks/hashes agree.
 - All3 workers now own4 functions each of958; searches serialized perworker.
-- Goldenmain4d28e51:171f4+33a34 included, originalSHA1OK,link88s.
-- 437f038→26 committed341a0a2 afterlandingcapture; nextcheckpointpending.
+- Goldenmaincd97708:all957sources/records and9584e4ac included; originalSHA1OK.
+- 437f038→26 (341a0a2),9584e4ac36→28/exact(c8ad3fb) bothlanded.
+- Root95877200 completed32/exact, no gain;600.99s/13631variants.
+- Root owns958e280 sweep after upcomingmerge;823 queue skips it.
+- 9585691c36→34/exact committed54d62b5, nextlandingpending.
+- 959822 ownsfirst4,preparationonly until toolsmerge.
+- 823c6bc/82472ffc live; nextsearchlaunches held for mainmerge.
 - Keep presentstate <=40lines; do noteditHANDOFF.md.
