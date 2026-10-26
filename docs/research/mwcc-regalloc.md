@@ -190,7 +190,9 @@ extern data they never write (all such externs at once): 8 better, 35
 worse, 65 unchanged. Matched func_ov000_01ffd46c (34 -> 0); improved
 func_ov004_0213aad0 29 -> 22 and (on the census-time drafts)
 func_02087060 211 -> 85, func_020aa964 106 -> 81. search.py's mutate mode
-now tries it per extern and all together.
+now tries it per extern and all together. The same for pointer
+parameters (`const T *p` where the function never writes through p or
+passes it on): 0 of 47 drafts changed for the better, 1 worse; not added.
 
 ### Score-2 one-moved-instruction drafts (15, census 2026-10-26)
 

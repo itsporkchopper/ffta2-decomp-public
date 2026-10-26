@@ -2,7 +2,7 @@
 
 Claude Code session doing tool R&D, worktree `../ffta2-decomp-rnd`, branch
 `agent/rnd`; lands its own branch with main's land.sh. Findings go in
-`docs/research/`. Updated 2026-10-26 14:20.
+`docs/research/`. Updated 2026-10-26 14:50.
 
 ## Landed (2026-10-26)
 
@@ -15,8 +15,12 @@ Claude Code session doing tool R&D, worktree `../ffta2-decomp-rnd`, branch
   narrows 32-bit params by default.
 - ingest.py merges follow-up reports into the batch-log bullet.
 - worktree.sh: trees under `../ffta2-decomp-worktrees.noindex/`.
-- Matches: func_ov003_02137538 (xray decl hint). Improved
-  func_ov012_0213633c 13 -> 2. Field: banjo 986 and 975, both via xray.
+- search.py mutate: `const` on read-only extern data (one at a time and
+  all together).
+- Matches: func_ov003_02137538 (xray decl hint), func_ov000_01ffd46c
+  (const extern). Improved func_ov012_0213633c 13 -> 2,
+  func_ov004_0213aad0 29 -> 22. Field: banjo 986 and 975 via xray, b947
+  func_020459b0 via xray sched.
 - Notes: `docs/research/` mwcc-regalloc (allocator, numbering, scheduler,
   surveys), spotlight, link-time (negative).
 
