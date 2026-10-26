@@ -38,7 +38,8 @@ Modes, in the order they run:
           a local whose every use is `v + K` gets K folded into its
           assignment as one constant, when the base has v's type (mwcc
           splits a non-immediate offset only for the folded form; this
-          matched func_02098fec, 8 -> 0, and cut func_020bdd30 14 -> 6)
+          matched func_02098fec, 8 -> 0, and cut func_020bdd30 14 -> 6);
+          `T x = e;` split into `T x;` + `x = e;`, or the reverse join
 
 Focus: --focus [W] runs `match.py lines` on the input first and lets the
 order mode move only lines within W (default 3) source lines of a line
@@ -974,6 +975,45 @@ class Search:
             for j in others:
                 l2[j] = re.sub(rf"\b{var}\s*\+\s*(0x[0-9a-fA-F]+|\d+)\b", var, l2[j])
             out.append(("\n".join(l2), f"fold +{k:#x} into {var}'s assignment (line {i + 1})"))
+        # 7. split `T x = e;` in the top declaration block into `T x;` plus
+        #    `x = e;` (right after the block, or in place when it is the last
+        #    declaration); join `T x;` with an `x = e;` that directly follows
+        #    the block. 15 of 581 small draft->match fixes in git history did
+        #    one of these; alone it improved none of the 2026-10-25 drafts
+        #    scoring 40 or less (183 candidates), so it stays a cheap extra.
+        if decls:
+            last = decls[-1]
+            for i in decls:
+                st = strip_comment(lines[i]).strip()
+                mm = re.fullmatch(r"((?:const\s+|register\s+|unsigned\s+|signed\s+|struct\s+|enum\s+)*"
+                                  r"[A-Za-z_]\w*[\s*]+)([A-Za-z_]\w*)\s*=\s*([^;]+);", st)
+                if not mm or "," in mm.group(3) or "static" in st or "volatile" in st:
+                    continue
+                ind = lines[i][:len(lines[i]) - len(lines[i].lstrip())]
+                ty, var, e = mm.group(1).rstrip(), mm.group(2), mm.group(3).strip()
+                l2 = lines[:]
+                l2[i] = f"{ind}{ty}{'' if ty.endswith('*') else ' '}{var};"
+                l2.insert(last + 1, f"{ind}{var} = {e};")
+                out.append(("\n".join(l2), f"split {var}'s initializer after the declarations"))
+            nxt = last + 1
+            while nxt < hi and infos[nxt].blank:
+                nxt += 1
+            if nxt < hi:
+                st = strip_comment(lines[nxt]).strip()
+                mm = re.fullmatch(r"([A-Za-z_]\w*)\s*=\s*([^;=][^;]*);", st)
+                if mm:
+                    var, e = mm.group(1), mm.group(2).strip()
+                    for i in decls:
+                        dm = re.fullmatch(rf"((?:const\s+|register\s+|unsigned\s+|signed\s+|struct\s+|enum\s+)*"
+                                          rf"[A-Za-z_]\w*[\s*]+){var}\s*;", strip_comment(lines[i]).strip())
+                        if dm and not re.search(rf"\b{var}\b", " ".join(lines[i + 1:nxt])) and \
+                                not any(re.search(r"=", strip_comment(lines[j])) for j in decls if j > i):
+                            ind = lines[i][:len(lines[i]) - len(lines[i].lstrip())]
+                            l2 = lines[:]
+                            dty = dm.group(1).rstrip()
+                            l2[i] = f"{ind}{dty}{'' if dty.endswith('*') else ' '}{var} = {e};"
+                            del l2[nxt]
+                            out.append(("\n".join(l2), f"join {var}'s first assignment into its declaration"))
         return out
 
     def mutate(self, text: str, cost: int, rounds: int = 3) -> tuple[str, int]:

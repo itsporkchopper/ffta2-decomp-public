@@ -42,3 +42,16 @@ class FoldTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class InitSplitTests(unittest.TestCase):
+    def test_split_and_join(self):
+        src = HEAD + "void subject(u8 *a)\n{\n    u8 *p = get();\n    s32 n;\n    n = 3;\n    use(p + n);\n}\n"
+        m = search.Search.__new__(search.Search)
+        m.func = "subject"
+        m.asr = False
+        out = dict((w, t) for t, w in m.mutations(src))
+        split = out["split p's initializer after the declarations"]
+        self.assertIn("    u8 *p;\n    s32 n;\n    p = get();\n    n = 3;", split)
+        join = out["join n's first assignment into its declaration"]
+        self.assertIn("    s32 n = 3;\n    use(p + n);", join)
