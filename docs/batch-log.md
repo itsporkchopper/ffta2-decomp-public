@@ -2913,3 +2913,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   moves and dropping pragmas. func_02031c98 matched (sibling
   func_02032bb8's z1 = 0 reassigned in the loop condition); remove it from
   the guide's Still open list.
+- Batch 952 (mid, 1/15): Flags kept at fixed stack slots can be plain
+  locals that mwcc spills, not a struct read through volatile:
+  func_0208b408 matched with s32 fl1, fl2 zeroed one per statement (gives
+  the ROM's mov r0,r1 zero copy and its spill choice); chains or a shared
+  zero temp did not A store-order/zero-register diff before a call: make
+  the late stores volatile ((volatile V *)&v)->y = 0; func_0205a7ac 8+4
+  bytes -> 7 exact Write ROM-visible redundant tests literally: cmp r6,r6
+  is if (c == c) (func_02094eb4). A read-modify-write on the flat offset
+  (*(u32 *)(b + 0xc930) &= ~1) instead of through a padded struct fixed
+  the base/word r0/r1 choice in func_0207413c
