@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 typedef struct Ent {
@@ -59,32 +60,32 @@ extern void func_02067100(u32 o, u32 v);
 static inline BOOL fl(u32 o, u32 n, u32 m) { return (func_020b4e18(o, n) & m) != 0; }
 s16 func_020c670c(A *a, u32 b, u32 c, u32 d, u32 e)
 {
-    s32 fx;
+    s32 m;
     H *h;
+    s32 sv;
+    u16 id;
+    u32 a0;
+    u8 c4;
+    long k;
+    s16 rv;
+    s32 rv2;
+    s32 fx;
+    s32 w;
+    s32 w2;
     s32 sb;
-    Nd *nd;
     Ent *en;
+    Nd *nd;
     u8 buf[0xb0];
-    u32 r9;
     L *l;
     T t;
     u32 r7;
-    s32 sv;
-    s32 k;
     u32 o;
-    u32 c4;
-    u32 a0;
-    u32 id;
-    s32 m;
+    u32 r9;
     u32 r4;
-    s32 rv;
     s32 t1;
-    s32 rv2;
     u32 v4c;
     u32 x48;
-    u32 c5;
-    s32 w2;
-    s32 w;
+    u8 c5;
     u32 x44;
 
     l = func_020ca0dc(a);
@@ -115,7 +116,7 @@ bk:
     if ((b & 2) && r9 != 0) r4 = 1;
     if (b & 1) { if (r9 == 0) r4 = 1; }
     if (b & 0x10) { if (fl(o, 8, 4)) r4 = 0; }
-    if (b & 0x20) { if (func_0205d8d0(a->f0) != o) r4 = 0; }
+    if (b & 0x20) { u32 q = func_0205d8d0(a->f0); if (q != o) r4 = 0; }
     if (r4 == 0) goto nk;
     nd = h->head;
     goto cnd;
@@ -134,26 +135,26 @@ bnd:
     x44 = func_020b5424(o, 0x2f);
     x48 = func_020b5424(o, 0x2e);
     c5 = a->f5;
-    id = nd->f10;
-    a0 = a->f0;
     c4 = a->f4;
+    a0 = a->f0;
+    id = nd->f10;
     v4c = func_020672ec();
     func_02009594(&t, 0, 0x1c);
     t.f0 = v4c;
-    t.fc = id;
     t.f4 = a0;
+    t.f8 = o;
+    t.fc = id;
+    t.fe = id;
     t.f10 = c4;
-    t.a = 1;
+    t.f11 = c5;
     t.f12 = x48;
+    t.f13 = x44;
+    t.f14 = 0x1000;
+    t.a = 1;
     t.b = 0;
     t.c = 0;
     t.d = 0;
-    t.f14 = 0x1000;
-    t.f8 = o;
-    t.fe = id;
     t.e = 0;
-    t.f13 = x44;
-    t.f11 = c5;
     t.f = 1;
     r7 = func_02070acc(buf, &t);
     en->f10 = o;
@@ -309,9 +310,9 @@ ck:
             goto cy;
         by:
             {
-                Ent *y = &l->ent[k];
-                if (!(y->f20 & 8) && (y->f20 & 1)) {
-                    if (func_02070a7c(y->f1c) == 0 && y->f1c == y->f18) {
+                en = &l->ent[k];
+                if (!(en->f20 & 8) && (en->f20 & 1)) {
+                    if (func_02070a7c(en->f1c) == 0 && en->f1c == en->f18) {
                         func_02067100(a->f0, 0);
                         goto out;
                     }
