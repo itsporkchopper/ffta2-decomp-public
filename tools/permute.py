@@ -19,6 +19,7 @@ Needs extern/decomp-permuter with a venv at extern/decomp-permuter/.venv
 (`python3 -m venv .venv && .venv/bin/pip install toml Levenshtein`).
 """
 from __future__ import annotations
+import os
 import re
 import shlex
 import subprocess
@@ -176,4 +177,7 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
+    # Searches run for many minutes beside landings and one-off checks; at a
+    # lower priority they leave the CPU to those first (FFTA2_NICE=0: normal).
+    os.nice(int(os.environ.get("FFTA2_NICE", "10")))
     sys.exit(main(sys.argv[1:]))
