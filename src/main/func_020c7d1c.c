@@ -9,7 +9,7 @@ extern u32 func_020c610c(void *o, u32 a, u32 b, u8 *c, u8 *d);
 s32 func_020c7d1c(u32 *o, s32 k, s32 lim, u8 *out)
 {
     u8 *h;
-    s32 lm;
+    u32 lm;
     s32 n;
     s32 i;
     u32 x0;
@@ -20,8 +20,9 @@ s32 func_020c7d1c(u32 *o, s32 k, s32 lim, u8 *out)
     n = func_020c4200(o, k, 1);
     lm = func_020b5424(o[0], 0x34) & 0xff;
     if (lim < 0) lm = 0xff;
-    else if (lm > lim) lm = lim & 0xff;
-    h = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, o[0]);
+    else if ((s32)lm > lim) lm = lim & 0xff;
+    h = func_020672ec();
+    h = func_0205d828(h + 0x1b8 + 0x9c00, o[0]);
     i = 0;
     goto cd;
 bd:
