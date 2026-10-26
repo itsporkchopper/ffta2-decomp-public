@@ -1,0 +1,514 @@
+#!/usr/bin/env python3
+"""Show mwccarm's register allocation for a draft: virtual registers,
+interference, the order the colorer takes them in, and the register each
+one gets.
+
+    xray.py build              patch a copy of mwccarm 2.0/sp1p5 with the
+                               dump hook (build/xray/; needs clang)
+    xray.py FUNC [SRC] [--all] per virtual register in coloring order: its
+                               variable, our register, the ROM's register
+                               at the same instructions (<- where they
+                               differ); --all lists volatile ones too
+    xray.py raw FUNC [SRC]     compile SRC (default the draft) with the
+                               patched compiler and print the raw dump
+
+mwccarm colors registers like the CodeWarrior PPC backend
+(docs/research/mwcc-regalloc.md): simplify pushes virtual registers in
+ascending number, the last pushed is colored first and takes the lowest
+free volatile register, else the next callee-saved one. tools/xray/hook.c
+is injected into a copy of the compiler as a new PE section and two calls
+in colorinstructions are redirected to it. Without MWCC_XRAY set the
+patched compiler behaves exactly like the original.
+"""
+from __future__ import annotations
+import difflib
+import os
+import re
+import struct
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+TOOLS = ROOT / "tools"
+SRC_DIR = ROOT / "tools/xray"
+ORIG_DIR = ROOT / "tools/bin/mwccarm/2.0/sp1p5"
+OUT_DIR = ROOT / "build/xray/2.0/sp1p5"
+WIBO = ROOT / "tools/bin/wibo"
+
+# Calls in colorinstructions (0x513ca0) that the hook takes over:
+# (address of the e8 call, original target, hook symbol).
+PATCHES = [
+    (0x513D7E, 0x50B5E0, "_xray_build"),
+    (0x513D8C, 0x513930, "_xray_color"),
+    (0x471D6D, 0x4FE660, "_xray_final"),
+]
+
+REL_DIR32, REL_DIR32NB, REL_REL32 = 6, 7, 0x14
+
+
+def align(v: int, a: int) -> int:
+    return (v + a - 1) & ~(a - 1)
+
+
+def link_coff(obj: bytes, base: int) -> "tuple[bytes, dict]":
+    """Lay out an i386 COFF object's sections at `base` and apply its
+    relocations. Returns the image bytes and the symbol addresses."""
+    _, nsec, _, symptr, nsym, optsz, _ = struct.unpack_from("<HHIIIHH", obj, 0)
+    strtab = symptr + 18 * nsym
+    sections = []
+    for i in range(nsec):
+        o = 20 + optsz + 40 * i
+        name = obj[o:o + 8].rstrip(b"\0").decode()
+        _, _, rawsz, rawptr, relptr, _, nrel, _, chars = struct.unpack_from("<IIIIIIHHI", obj, o + 8)
+        sections.append(dict(name=name, size=rawsz, ptr=rawptr, relptr=relptr, nrel=nrel, chars=chars))
+
+    def keep(s):
+        return not (s["chars"] & 0xA00) and not s["name"].startswith((".debug", ".llvm"))
+
+    addr = base
+    for s in sections:
+        if not keep(s):
+            continue
+        a = 1 << max(((s["chars"] >> 20) & 0xF) - 1, 0)
+        addr = align(addr, a)
+        s["addr"] = addr
+        addr += s["size"]
+    image = bytearray(addr - base)
+    for s in sections:
+        if "addr" in s and s["ptr"]:
+            image[s["addr"] - base:s["addr"] - base + s["size"]] = obj[s["ptr"]:s["ptr"] + s["size"]]
+
+    syms = {}
+    symaddr = []
+    i = 0
+    while i < nsym:
+        o = symptr + 18 * i
+        raw = obj[o:o + 8]
+        if raw[:4] == b"\0\0\0\0":
+            off = struct.unpack_from("<I", raw, 4)[0]
+            name = obj[strtab + off:obj.index(b"\0", strtab + off)].decode()
+        else:
+            name = raw.rstrip(b"\0").decode()
+        value, secnum, _, _, naux = struct.unpack_from("<IhHBB", obj, o + 8)
+        if secnum > 0 and "addr" in sections[secnum - 1]:
+            a = sections[secnum - 1]["addr"] + value
+        elif secnum == -1:
+            a = value
+        else:
+            a = None
+        if a is not None:
+            syms[name] = a
+        symaddr.append((name, a))
+        symaddr.extend([(None, None)] * naux)
+        i += 1 + naux
+
+    for s in sections:
+        if "addr" not in s:
+            continue
+        for r in range(s["nrel"]):
+            va, si, typ = struct.unpack_from("<IIH", obj, s["relptr"] + 10 * r)
+            name, target = symaddr[si]
+            if target is None:
+                sys.exit(f"xray: hook.c refers to undefined symbol {name}")
+            at = s["addr"] - base + va
+            old = struct.unpack_from("<i", image, at)[0]
+            if typ == REL_DIR32:
+                val = target + old
+            elif typ == REL_REL32:
+                val = target + old - (s["addr"] + va + 4)
+            else:
+                sys.exit(f"xray: relocation type {typ:#x} in hook.c")
+            struct.pack_into("<I", image, at, val & 0xFFFFFFFF)
+    return bytes(image), syms
+
+
+def patch_exe(exe: bytes, obj: bytes) -> bytes:
+    d = bytearray(exe)
+    pe = struct.unpack_from("<I", d, 0x3C)[0]
+    nsec = struct.unpack_from("<H", d, pe + 6)[0]
+    optsz = struct.unpack_from("<H", d, pe + 20)[0]
+    opt = pe + 24
+    imagebase = struct.unpack_from("<I", d, opt + 28)[0]
+    salign, falign = struct.unpack_from("<II", d, opt + 32)
+    sizeofimage, sizeofheaders = struct.unpack_from("<II", d, opt + 56)
+    hdr = opt + optsz + 40 * nsec
+    if hdr + 40 > sizeofheaders:
+        sys.exit("xray: no room for another section header")
+    va = align(sizeofimage, salign)
+    code, syms = link_coff(obj, imagebase + va)
+    raw = align(len(d), falign)
+    rawsz = align(len(code), falign)
+    d.extend(b"\0" * (raw - len(d)))
+    d.extend(code + b"\0" * (rawsz - len(code)))
+    # RWX initialized data and code.
+    d[hdr:hdr + 40] = struct.pack("<8sIIIIIIHHI", b".xray", len(code), va, rawsz, raw, 0, 0, 0, 0, 0xE0000060)
+    struct.pack_into("<H", d, pe + 6, nsec + 1)
+    struct.pack_into("<I", d, opt + 56, align(va + len(code), salign))
+    text_va, text_raw = None, None
+    for i in range(nsec):
+        o = opt + optsz + 40 * i
+        if d[o:o + 5] == b".text":
+            text_va, text_raw = struct.unpack_from("<I", d, o + 12)[0], struct.unpack_from("<I", d, o + 20)[0]
+    for at, target, sym in PATCHES:
+        off = at - imagebase - text_va + text_raw
+        rel = struct.unpack_from("<i", d, off + 1)[0]
+        if d[off] != 0xE8 or at + 5 + rel != target:
+            sys.exit(f"xray: {at:#x} is not a call to {target:#x}; wrong compiler build?")
+        struct.pack_into("<i", d, off + 1, syms[sym] - (at + 5))
+    return bytes(d)
+
+
+def build() -> Path:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    obj = OUT_DIR / "hook.obj"
+    subprocess.run(["clang", "-target", "i386-pc-windows-msvc", "-O2", "-ffreestanding",
+                    "-fno-stack-protector", "-fno-builtin", "-fno-asynchronous-unwind-tables",
+                    "-c", str(SRC_DIR / "hook.c"), "-o", str(obj)], check=True)
+    exe = patch_exe((ORIG_DIR / "mwccarm.exe").read_bytes(), obj.read_bytes())
+    (OUT_DIR / "mwccarm.exe").write_bytes(exe)
+    for f in ORIG_DIR.iterdir():
+        if f.suffix.lower() == ".dll":
+            link = OUT_DIR / f.name
+            if not link.exists():
+                link.symlink_to(f)
+    return OUT_DIR / "mwccarm.exe"
+
+
+# -- dump parsing ----------------------------------------------------------
+
+class Pass:
+    """One colorgraph call: graph, push order, colors, pre-coloring pcode."""
+
+    def __init__(self, func: str, header: list):
+        self.func = func
+        self.cls, self.nreal, self.nvirt, self.k, self.volmask, self.round = map(int, header[:6], [0] * 6)
+        # Callee-saved registers in the order obtain_nonvolatile_register
+        # hands them out (free ones from the saved next index).
+        nxt = int(header[6])
+        pairs = [tuple(map(int, x.split(":"))) for x in header[7:]]
+        self.nonvol = [r for r, st in pairs[nxt:] if st == 0]
+        self.pcode = {}      # ptr -> [(kind, class, effect, reg)]
+        self.order = []      # pcode ptrs in block order
+        self.nodes = {}      # vreg -> dict(flags, cost, name, adj)
+        self.push = []       # colored first .. last
+        self.color = {}      # vreg -> (color, flags)
+        self.ok = None
+
+
+class Final:
+    def __init__(self, func: str):
+        self.func = func
+        self.pcode = []      # [(ptr, offset, op, args)]
+
+
+def _arg(h: str):
+    b = bytes.fromhex(h)
+    kind, cls, effect, reg = struct.unpack_from("<BBHh", b, 0)
+    return kind, cls, effect, reg
+
+
+def parse(text: str):
+    passes, finals = [], []
+    cur = None
+    last_ptr = None
+    for line in text.splitlines():
+        tag, _, rest = line.partition(" ")
+        if tag == "F":
+            cur = ("F", rest)
+        elif tag == "P":
+            p = Pass(cur[1], rest.split())
+            passes.append(p)
+            cur = p
+        elif tag == "Z":
+            cur = Final(rest)
+            finals.append(cur)
+        elif tag == "I":
+            ptr, hdr = rest.split()
+            ptr = int(ptr, 16)
+            h = bytes.fromhex(hdr)
+            last_ptr = ptr
+            if isinstance(cur, Pass):
+                cur.pcode[ptr] = []
+                cur.order.append(ptr)
+            else:
+                off, op = struct.unpack_from("<iH", h, 0x24)
+                cur.pcode.append((ptr, off, op, []))
+        elif tag == "A":
+            a = _arg(rest)
+            if isinstance(cur, Pass):
+                cur.pcode[last_ptr].append(a)
+            else:
+                cur.pcode[-1][3].append(a)
+        elif tag == "N":
+            head, _, adj = rest.partition(":")
+            v, flags, cost, _deg, name = (head.split() + [""])[:5]
+            cur.nodes[int(v)] = dict(flags=int(flags, 0), cost=int(cost), name=name,
+                                     adj=[int(x) for x in adj.split()])
+        elif tag == "S":
+            cur.push = [int(x) for x in rest.split()]
+        elif tag == "C":
+            for item in rest.split():
+                v, _, cf = item.partition("=")
+                c, _, f = cf.partition("/")
+                cur.color[int(v)] = (int(c), int(f, 0))
+        elif tag == "R":
+            cur.ok = int(rest)
+    return passes, finals
+
+
+# -- simulation ------------------------------------------------------------
+
+def simulate(p: Pass, number=None) -> "tuple[list, dict]":
+    """Re-run simplifygraph/colorgraph on the dumped graph. `number` maps
+    vreg -> position used in place of its number for the scan order (a
+    what-if renumbering). Returns (push order colored-first, colors).
+    Pairs and spill choice by cost are modelled as in Coloring.c."""
+    nodes = {v: n for v, n in p.nodes.items() if not n["flags"] & 4}
+    adj = {v: [u for u in n["adj"] if u in nodes or u < p.nreal] for v, n in nodes.items()}
+    deg = {v: len(a) for v, a in adj.items()}
+    for v, n in nodes.items():
+        deg[v] = sum(2 if (nodes.get(u, {}).get("flags", 0) | n["flags"]) & 0x200 else 1 for u in adj[v])
+    scan = sorted(nodes, key=lambda v: number.get(v, v) if number else v)
+    pushed, done = [], set()
+
+    def pop(v):
+        done.add(v)
+        pushed.append(v)
+        for u in adj[v]:
+            if u in deg:
+                deg[u] -= 2 if (nodes[v]["flags"] | nodes.get(u, {}).get("flags", 0)) & 0x200 else 1
+
+    while len(done) < len(nodes):
+        changed = True
+        while changed:
+            changed = False
+            for v in scan:
+                if v not in done and deg[v] < p.k:
+                    pop(v)
+                    changed = True
+        left = [v for v in scan if v not in done]
+        if not left:
+            break
+        # Spill candidate: lowest cost/degree; the scan built the list in
+        # reverse and ties keep the first seen there.
+        def score(v):
+            f = nodes[v]["flags"]
+            return float("inf") if f & 0x480 else nodes[v]["cost"] / max(deg[v], 1)
+        best = None
+        for v in reversed(left):
+            if best is None or score(v) < score(best):
+                best = v
+        pop(best)
+    order = list(reversed(pushed))
+    color = {}
+    vol = p.volmask
+    nonvol = p.nonvol
+    used_nonvol = 0
+    for v in order:
+        mask = vol
+        for u in p.nodes[v]["adj"]:
+            c = u if u < p.nreal else color.get(u, -1)
+            if c != -1 and c < p.nreal:
+                mask &= ~(1 << c)
+        while True:
+            free = [r for r in range(p.nreal) if mask >> r & 1]
+            if free:
+                color[v] = free[0]
+                break
+            if used_nonvol >= len(nonvol):
+                color[v] = -1
+                break
+            vol |= 1 << nonvol[used_nonvol]
+            mask |= 1 << nonvol[used_nonvol]
+            used_nonvol += 1
+    return order, color
+
+
+# -- compile and map ---------------------------------------------------------
+
+def run(func: str, src: Path | None):
+    sys.path.insert(0, str(TOOLS))
+    from match import CC_FLAGS, include_dirs, load_symbols, source_path
+    sym = load_symbols()[func]
+    path = src or source_path(sym)
+    exe = OUT_DIR / "mwccarm.exe"
+    if not exe.exists() or exe.stat().st_mtime < (SRC_DIR / "hook.c").stat().st_mtime:
+        build()
+    flags = " ".join(CC_FLAGS).split() + [x for d in include_dirs() for x in ("-i", str(ROOT / d))]
+    if sym.mode == "thumb":
+        flags.append("-thumb")
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        dump = Path(tmp) / "xray.txt"
+        obj = Path(tmp) / "out.o"
+        env = dict(os.environ, MWCC_XRAY=str(dump))
+        r = subprocess.run([str(WIBO), str(exe), *flags, "-c", str(path), "-o", str(obj)],
+                           capture_output=True, text=True, cwd=ROOT, env=env)
+        if r.returncode or not dump.exists():
+            sys.exit("COMPILE ERROR\n" + (r.stdout + r.stderr).strip())
+        text = dump.read_text()
+    passes, finals = parse(text)
+    ps = [p for p in passes if p.func == func]
+    fs = [f for f in finals if f.func == func]
+    if not ps or not fs:
+        sys.exit(f"xray: no dump for {func} (only {sorted({p.func for p in passes})})")
+    return path, sym, ps, fs[-1], text
+
+
+REG_RE = re.compile(r"\b(r1[0-5]|r[0-9]|sb|sl|fp|ip|lr|sp|pc)\b")
+REG_NUM = {**{f"r{i}": i for i in range(16)}, "sb": 9, "sl": 10, "fp": 11, "ip": 12, "sp": 13, "lr": 14, "pc": 15}
+
+
+def rname(r: int) -> str:
+    return {9: "sb", 10: "sl", 11: "fp", 12: "ip", 13: "sp", 14: "lr", 15: "pc"}.get(r, f"r{r}")
+
+
+def rom_votes(func: str, src: Path | None, p: Pass, final: Final):
+    """vreg -> Counter(ROM register) over instructions aligned with the
+    ROM's (same shape), via each final instruction's pre-coloring args."""
+    from collections import Counter
+    from align import compute, _key
+    from match import compiler_for
+    from srclines import line_at
+    path, rom, ours, _, _, rows = compute(func, src, compiler_for(func))
+    sm = difflib.SequenceMatcher(None, [_key(t, False) for _, t in rom], [_key(t, False) for _, t in ours],
+                                 autojunk=False)
+    pairs = {}
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            for i, j in zip(range(i1, i2), range(j1, j2)):
+                pairs[ours[j][0]] = (rom[i][1], ours[j][1])
+    # The final pcode list is in code order, one entry per instruction
+    # (pool words are not pcode). Its +0x24 offsets lag behind after a
+    # jump table, so map by position.
+    if len(final.pcode) != len(ours):
+        sys.exit(f"xray: {len(final.pcode)} final pcode for {len(ours)} instructions")
+    by_off = {o: (ptr, args) for (o, _), (ptr, _, _, args) in zip(ours, final.pcode)}
+    lines = {}
+    for o, (ptr, _) in by_off.items():
+        ln = line_at(rows, o)
+        for a in p.pcode.get(ptr, []):
+            if a[0] == 0 and a[1] == p.cls and a[3] >= p.nreal and ln:
+                lines.setdefault(a[3], set()).add(ln)
+    votes = {}
+    seen = 0
+    for off, (rt, ot) in pairs.items():
+        if off not in by_off:
+            continue
+        ptr, fargs = by_off[off]
+        pre = p.pcode.get(ptr)
+        if pre is None or len(pre) != len(fargs):
+            continue
+        seen += 1
+        rregs = [REG_NUM[x] for x in REG_RE.findall(rt)]
+        oregs = [REG_NUM[x] for x in REG_RE.findall(ot)]
+        if len(rregs) != len(oregs):
+            continue
+        # Operand registers in our text, each matched to the next pcode
+        # argument with that final register.
+        cand = [(a[3], b[3]) for a, b in zip(fargs, pre) if a[0] == 0 and a[1] == p.cls]
+        used = [False] * len(cand)
+        for o, r in zip(oregs, rregs):
+            for k, (fr, v) in enumerate(cand):
+                if not used[k] and fr == o:
+                    used[k] = True
+                    if v >= p.nreal:
+                        votes.setdefault(v, Counter())[r] += 1
+                    break
+    return votes, len(pairs), seen, lines
+
+
+def mismatches(color: dict, want: dict) -> list:
+    return [v for v, r in want.items() if color.get(v) != r]
+
+
+def whatif(p: Pass, want: dict, limit: int = 8) -> list:
+    """Single renumberings (vreg v moved just below or above vreg u in the
+    scan order) that leave fewer mismatches. [(left, v, 'below'/'above', u)]."""
+    base = len(mismatches(simulate(p)[1], want))
+    bad = mismatches(simulate(p)[1], want)
+    cands = set(bad)
+    actual = {v: c for v, (c, f) in p.color.items()}
+    holders = {r: [v for v, c in actual.items() if c == r] for r in set(want.values())}
+    for v in bad:
+        cands.update(u for u in holders.get(want[v], []) if u in want)
+    out = []
+    vs = sorted(p.nodes)
+    for v in sorted(cands):
+        for u in vs:
+            if u == v:
+                continue
+            for side, d in (("below", -0.5), ("above", 0.5)):
+                left = len(mismatches(simulate(p, {v: u + d})[1], want))
+                if left < base:
+                    out.append((left, v, side, u))
+    out.sort()
+    # Keep the closest move per (v, outcome).
+    seen, best = set(), []
+    for left, v, side, u in sorted(out, key=lambda t: (t[0], abs(t[3] - t[1]))):
+        if (v, left) not in seen:
+            seen.add((v, left))
+            best.append((left, v, side, u))
+    return best[:limit]
+
+
+def report(func: str, src: Path | None, show_all: bool = False) -> int:
+    path, sym, ps, final, _ = run(func, src)
+    p = ps[-1]
+    order, sim = simulate(p)
+    actual = {v: c for v, (c, f) in p.color.items()}
+    simok = all(sim.get(v) == actual[v] for v in sim)
+    votes, npairs, nseen, lines = rom_votes(func, src, p, final)
+    pos = {v: i for i, v in enumerate(p.push)}
+    print(f"{func}: {len(p.nodes)} virtual registers (v{p.nreal}..v{p.nvirt - 1}), K={p.k}, "
+          f"{len(ps)} coloring pass(es); simulation {'reproduces' if simok else 'DIFFERS FROM'} the compiler")
+    print(f"aligned instructions: {npairs}, traced to pcode: {nseen}")
+    want = {v: c.most_common(1)[0][0] for v, c in votes.items()}
+
+    def lns(v):
+        ls = sorted(lines.get(v, ()))
+        return ",".join(map(str, ls[:6])) + ("..." if len(ls) > 6 else "")
+    print(f"{'order':>5} {'vreg':>5} {'name':<10} {'ours':>4} {'ROM':<12} {'deg':>4}  lines")
+    for v in p.push:
+        n = p.nodes[v]
+        c = actual.get(v, -1)
+        vc = votes.get(v)
+        bad = v in want and want[v] != c
+        if show_all or bad or c >= 4:
+            rom = ", ".join(f"{rname(r)}x{k}" for r, k in vc.most_common(3)) if vc else ""
+            print(f"{pos[v]:>5} {'v%d' % v:>5} {n['name'] or '-':<10} {rname(c) if c >= 0 else 'spill':>4} "
+                  f"{rom:<12} {len(n['adj']):>4}  {lns(v)}{'  <-' if bad else ''}")
+    bad = mismatches(actual, want)
+    if not bad:
+        print("every traced virtual register has the ROM's register")
+        return 0
+    print(f"\n{len(bad)} virtual register(s) differ. Colored first = highest scan position "
+          f"(scan is by vreg number, low degree first).")
+    moves = whatif(p, want) if simok else []
+    if not moves:
+        print("no single renumbering fixes any of them")
+    for left, v, side, u in moves:
+        print(f"  number v{v} ({p.nodes[v]['name'] or 'temp'}, lines {lns(v)}) just {side} "
+              f"v{u} ({p.nodes[u]['name'] or 'temp'}, lines {lns(u)}): {left} left")
+    return 0
+
+
+def main() -> int:
+    a = sys.argv[1:]
+    if not a or a[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    if a[0] == "build":
+        print(build())
+        return 0
+    if a[0] == "raw":
+        print(run(a[1], Path(a[2]) if len(a) > 2 else None)[4], end="")
+        return 0
+    show_all = "--all" in a
+    a = [x for x in a if x != "--all"]
+    return report(a[0], Path(a[1]) if len(a) > 1 else None, show_all)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
