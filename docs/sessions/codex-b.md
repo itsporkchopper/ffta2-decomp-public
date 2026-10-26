@@ -12,12 +12,12 @@ Coordinator owns claims, exact reviews, records, commits and grouped landings; s
 - Required source/record tip: `c23b0084d8aeba68a1b01795e72c19eb3c414b61`; no candidate captured yet.
 - Latest immutable preflight passes 19 own reports, four near hashes/registrations and incoming config preservation.
 - Hold active 935 source commits until capture; completed group refreshes pause only the verified own waiter.
-- Current claim: 935, `func_020d1020`; required default 1800-second / two-worker search is running.
-- Search session 5698 / PID and PGID 66855; seed `ec2de569…`, score 128 at exact ROM size 0xc78.
-- Approved search fallback `5fb5261613ed…`: score 56, exact size; only an uninitialized pointer declaration moved.
-- Separate `2736a5cb6109…` probe scores 52: four private spill-slot instructions corrected; independent review pending.
-- Search source and twelve captured tool/dependency hashes remain fixed through final validation.
-- Latest checkpoint: 672 seconds / 2,526 new variants / zero reused; live progress is in the private 935 directory.
+- Current claim: 935, `func_020d1020`; fresh required default 1800-second / two-worker search is running.
+- Search session 85745 / PID and PGID 21491; exact independently reviewed seed `2736a5cb6109…`, raw52 / ROM size0xc78.
+- The split z7/z8 handle locals change only four private stack-slot words versus approved raw56; all other bytes/relocations equal.
+- Old ec2de invocation was superseded partial after908.644 seconds; last checkpoint3357 evaluations, final totalunknown.
+- New run output: `935/search1800_split_z7_z8`; only unused dummy_ is offered, with19 explicit freezes.
+- Source and twelve captured tools stay fixed through the fresh full run and final validation; no extra probes.
 - Latest source commit: `a034e69` (933); report records `257daf6`, reconciliation `95cf738`.
 - Reports: `build/reports/NNN.json`; exact source/report audits and detailed evidence: `build/reports/round_915_946/`.
 - Historical reports retain their run-time scores; seven tool-only metric changes are documented separately.
