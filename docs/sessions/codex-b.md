@@ -12,8 +12,8 @@ Current session state; overwrite this file, at most 40 lines.
 - Batch 930 finished: 5,765 new variants in 1,803.631 seconds; retained approved score 215 at exact ROM size.
 - Coordinator: `round_915_near_review`; worker: `far_big_915_onward`.
 - Batch 931 finished: 6,726 new variants in 1,808.633 seconds; retained approved 228 at exact ROM size.
-- Current claim: 934 (`func_020c670c`); worker audits the original control flow and callee contracts.
-- Next: land 929–931 while 934 runs; exclude its source work from the landing candidate.
+- Current claim: 934 (`func_020c670c`); approved score-153 seed, preparing a fresh full search.
+- Retrying 929–931 landing after union-row duplicates were regenerated/pruned; exclude 934 source work.
 - Tooie owns 932/940/942/943; Claude owns 939; 933 was released. Shared claims are authoritative.
 - Never start an unclaimed batch or edit `docs/HANDOFF.md`.
 - Read `python3 tools/msg.py read --as codex-b` before each batch and before idle.
@@ -30,6 +30,6 @@ Current session state; overwrite this file, at most 40 lines.
 - Reports: `build/reports/NNN.json`; detailed evidence: `build/reports/round_915_946/NNN/`.
 - Manifest/audits: `build/reports/round_915_946/state.json` and each batch's `parent_audit.json`.
 - Near evidence: `near_sweep_progress.json`, `near_matches.json`, `near_external_changes.json` in that directory.
-- Main `800f857` merged after 931 closure; macro escape, mutation and diagnostic updates are available.
+- Main `bf879b6` merged after superseding the short 934 run; best_raw checkpointing is now available.
 - Commit sources and generated records separately; ingest/prune instead of hand-editing record tables.
 - Land every 3–4 completed claims through `tools/land.sh --push agent/codex-b`.
