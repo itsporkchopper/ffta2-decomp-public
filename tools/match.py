@@ -17,6 +17,7 @@
                                   slots, schedule or mixed (see tools/diffkind.py)
     match.py siblings FUNC [N]    matched functions with similar callees and shape
     match.py lines FUNC [SRC]     the source lines whose instructions differ from the ROM
+    match.py regs FUNC [SRC]      variables whose register the ROM uses differently
     match.py next [MODULE] [N]    list unmatched functions, smallest first
 
 A function matches when every byte equals the original, except at relocation
@@ -484,6 +485,9 @@ def main(argv):
         s = load_symbols()[argv[1]]
         print(f"{s.name} module={s.module} addr={s.addr:#010x} size={s.size:#x} mode={s.mode} "
               f"src={source_path(s).relative_to(ROOT)}")
+    elif op == "regs":
+        import regvars
+        return regvars.report(argv[1], Path(argv[2]) if len(argv) > 2 else None, mwcc)
     elif op == "lines":
         import srclines
         return srclines.report(argv[1], Path(argv[2]) if len(argv) > 2 else None, mwcc)
