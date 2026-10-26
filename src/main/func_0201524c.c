@@ -156,7 +156,7 @@ double func_0201524c(double x, double y)
         LO(t1) = 0;
         t2 = v - (t1 - u);
     } else {
-        double ss, s2, s_h, s_l, t_h, t_l;
+        double s2, s_h, s_l, t_h, t_l;
         n = 0;
         if (ix < 0x00100000) {
             ax *= TWO53;
@@ -179,22 +179,22 @@ double func_0201524c(double x, double y)
 
         u = ax - data_02119594[k];
         v = 1.0 / (ax + data_02119594[k]);
-        ss = u * v;
-        s_h = ss;
+        s = u * v;
+        s_h = s;
         LO(s_h) = 0;
         t_h = 0.0;
         HI(t_h) = ((ix >> 1) | 0x20000000) + 0x00080000 + (k << 18);
         t_l = ax - (t_h - data_02119594[k]);
         s_l = v * ((u - s_h * t_h) - s_h * t_l);
-        s2 = ss * ss;
+        s2 = s * s;
         r = s2 * s2 * (L1 + s2 * (L2 + s2 * (L3 + s2 * (L4 + s2 * (L5 + s2 * L6)))));
-        r += s_l * (s_h + ss);
+        r += s_l * (s_h + s);
         s2 = s_h * s_h;
         t_h = 3.0 + s2 + r;
         LO(t_h) = 0;
         t_l = r - ((t_h - 3.0) - s2);
         u = s_h * t_h;
-        v = s_l * t_h + t_l * ss;
+        v = s_l * t_h + t_l * s;
         p_h = u + v;
         LO(p_h) = 0;
         p_l = v - (p_h - u);
