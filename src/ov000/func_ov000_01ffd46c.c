@@ -5,7 +5,7 @@ static inline s32 fxm(s32 a, s32 b)
     return (s32)(((s64)a * b + 0x800) >> 12);
 }
 
-extern s16 data_02114774[];
+extern const s16 data_02114774[];
 
 #pragma opt_propagation off
 s32 *func_ov000_01ffd46c(u32 *ang, s32 *m)
