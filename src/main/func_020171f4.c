@@ -17,10 +17,10 @@ void func_020171f4(decimal *result, const decimal *x, const decimal *y)
     u32 accumulator = 0;
     s32 i;
     u8 *mp;
-    s32 n;
     u8 *end;
     s32 k;
     s32 j;
+    s32 n;
     const u8 *ip;
     const u8 *jp;
     u8 *p;
@@ -45,18 +45,23 @@ void func_020171f4(decimal *result, const decimal *x, const decimal *y)
             n = x->sig.length - k;
         }
         for (; n > 0; n--) {
-            accumulator += *ip++ * *jp--;
+            accumulator += *ip * *jp;
+            ip++;
+            jp--;
         }
-        *--mp = accumulator % 10;
+        mp--;
+        *mp = accumulator % 10;
         accumulator /= 10;
     }
     result->exp = x->exp + y->exp;
     if (accumulator != 0) {
-        *--mp = accumulator;
+        mp--;
+        *mp = accumulator;
         result->exp++;
     }
     for (i = 0; i < 32 && mp < end; i++) {
-        result->sig.text[i] = *mp++;
+        result->sig.text[i] = *mp;
+        mp++;
     }
     result->sig.length = i;
     if (mp >= end) {

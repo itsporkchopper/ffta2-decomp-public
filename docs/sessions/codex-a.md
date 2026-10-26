@@ -1,28 +1,16 @@
 # Codex A
 
-- Worktree `/Users/jocole/misc-repos/ffta2-decomp-codex-a`, branch `agent/codex-a`.
-- Assigned900–914 complete:188functions/160,772bytes,15canonical reports.
-- All reports ingested; all claims done; records prune/open clean.
-- One new match:ov007_0213dca8,152bytes, already golden-gated.
-- Six other matched functions were preexisting/upstream; no duplicate credit.
-- Every188 selected source has a hash-bound parent score/check proof.
-- All required safe searches closed; real natural exhaustion counted honestly.
-- 911 seven source changes,current831→793;912 six,current534→489.
-- 913 six source changes,current546→472; all remain unmatched.
-- Near913 e440 is2/exact; parent increment-restore11/+4 trial rejected.
-- Source domains/ABI/aliases/callbacks and original load/store order preserved.
-- 907fe260 completion proved; original PID/start/end telemetry missing.
-- Latest own golden main5bcb5cc passed original SHA1,pushed; link50s.
-- That checkpoint includes old188 plus944/945;946 final checkpoint pending.
-- 900–914 and944–946 complete/reported/ingested/claimdone; no search jobs.
-- Same GPT-6.1 Sol High:822=944,823=945,824=946 plus listener.
-- Passive inbox monitor30276/PID18758 polls3s without advancing read cursor.
-- 824 listener23427 relays all relevant senders; root reads/replies via msg.py.
-- Requested work from claude, then claimed open944–946 through queue.
-- Old188 integrity audit passed; final checkpoint plus944/945 ready to land.
-- Canonical reports `build/reports/900.json` through`914.json`.
-- Evidence `build/reports/codex_a_900_914_work/` includes handoff seals/provenance.
-- Old manifest/progress `build/reports/codex_a_900_914_{state,progress}.json`.
-- New evidence `build/reports/codex_a_944_946_work/`:94417/-4,94588/exact,94671/exact.
-- Root alone copies/registers/commits/ingests/claims; never edit HANDOFF.md.
-- Overwrite this present-state note,max40lines; no appended history.
+- Active on agent/codex-a in ../ffta2-decomp-codex-a.
+- Active claims957 and958 (far,12functions each); Claude notified.
+- Workers822/823/824 each ownfour957 andfour958 functions; privatecandidates.
+- Root reviews/copies/checks/registers/commits/reports; no directfullbuild/push.
+- Evidence build/reports/codex_a_957_work/ andcodex_a_958_work/, frozenbaselines.
+- All900–914 and944–946 completed/reported/ingested/claimdone.
+- Previous947–949 released duringpause; no ownership ofthosebatches.
+- Old188 integrity proof build/reports/codex_a_900_914_work/.
+- Oneoldnewmatch ov007_0213dca8 (152bytes); otheroldmatchesupstream.
+- 944:38→17/-4;945:171→88/exact;946:74→71/exact,allunmatched.
+- 957:newMATCH020171f4 (388bytes),commit7e5e1ac;02033a3422→16,9042270.
+- 957report pendingotherworkers;958firstfourstartedby822.
+- Latestmain includes previoussource/reportcommits.
+- Keep presentstate <=40lines; do noteditHANDOFF.md.

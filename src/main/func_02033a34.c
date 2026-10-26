@@ -110,9 +110,10 @@ void func_02033a34(O *o, void *arg)
     w.s.b5 = o->b257;
     w.s.f42 = q->f48;
     c = func_ov000_01ffed38((u8 *)q + 0x30, o->f28);
+    y = c >> 31;
     data_02128b8c.f0 = q->f49a;
     data_02128b8c.f8 = c;
-    data_02128b8c.fc = c >> 31;
+    data_02128b8c.fc = y;
     if (q->b131 == 0) {
         if (((Qf *)q)->f11) {
             w.s.f40 = (u32)o->f28 >> 1;
