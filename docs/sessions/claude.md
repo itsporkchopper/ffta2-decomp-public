@@ -28,6 +28,16 @@ workers). Updated 2026-10-26 10:15.
 
 ## Open
 
+- Schedule leads from rnd's xray sched survey (build/research/
+  sched_survey.tsv, 2026-10-26), not yet batched. After-allocation
+  reschedule gives the ROM order (make a pass touch the block, e.g. a
+  store written as a call argument): func_02036590, func_0204c124,
+  func_020b3cf8; helps in func_02034164, func_0209c930, func_020d4be0,
+  func_ov013_02133584. A source-order tie decides the first inversion
+  (maybe one statement move): func_020264fc, func_02035660,
+  func_020ff458, func_ov000_01ffbbf8, func_ov003_02136404,
+  func_ov004_0213a4c8, func_ov004_0213a670.
+
 - Round from batch 947 generated 10:10 (queue had run dry at 02:18).
 - Remaining link time is mostly file opens (CreateFileA,
   GetFullPathNameA, GetCurrentDirectoryA in wibo): next profile target.
