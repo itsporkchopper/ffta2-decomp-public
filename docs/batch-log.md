@@ -2738,3 +2738,46 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   (for example (u32)k<32 before a 1<<k shift) adds a cmp/bcs that the ROM
   lacks. Match the ROM's unguarded shift; ARM register shifts of 32 or
   more give 0.
+- Batch 976 (far-big, 1/1): func_02070acc (223 -> 0): the 0x50 size gap
+  was CSE, not missing code. With #pragma opt_common_subs off the ROM's
+  recomputed n*0x2c mul/mla at every site came back and the size became
+  exact. The ROM's remaining reuse (v3c&0xc in r2, v3c&4, h kept across
+  switch and compares, b->g before the c930 test) then needed named temps:
+  mc, m4, hv = h, g = b->g. A clamp with non-immediate constants: literal
+  -999/999 give the ROM's two separately hoisted -999 temps (a K variable
+  merged them into one). The value operand was a named mn set in a block
+  right after the loop setup, { s32 K = 999; mn = -K; }, which put the
+  spill slots in ROM order. switch (h) on its real case labels 825..839
+  gives the 'sub h, min' jump table; writing h - 825 gave add of -825. A
+  sparse goto pair became an inner switch for beq/beq/b layout. Rounded FX
+  multiply with 'adds #0x800; mov r0,#0; adc r0,ip,r0' (zero in a
+  register): no spelling of the +0x800 changed it. Reading through s32 *e
+  = (s32 *)(base + n*0x2c) produced it, and storing *e = fx >> 12 then
+  reloading x = *e before the clamp matched the store-before-compare
+  schedule.
+- Batch 979 (far-big, 1/1): A ROM 'cmp p,#0; beq X; ldrne; ldrne; cmpne;
+  beq' after a null test is a redundant inner test: if (p == 0 || (p != 0
+  && n->f != p->f)). The extra use of p also changed the spill choice (p
+  kept in fp, param b spilled) and fixed a t/k register swap far away (118
+  -> 22). A static inline FX-multiply helper rotated the lsl/umull
+  temporaries; writing the rounded product inline, (s32)(((s64)(v * 4096)
+  * K + 0x800) >> 12), fixed them (22 -> 8). The last 8 were prologue
+  param-spill order and the scheduling of spilled-param reloads in case
+  blocks; declaring byte-valued params c/d as u8 matched (search.py
+  narrows params only with --type-params, and a 26k-variant run without it
+  found nothing).
+- Batch 975 (far-big, 0/1): func_02055ab0: two earlier batches had turned
+  common_subs off and used byte-offset spellings to compensate. Turning
+  common_subs back on and using plain o->arr[i].field indexing reproduced
+  the base hoist (reg+reg strb [base,off]), the separate mla/mul for each
+  field and the reuse of p14[i] across statements in one go. When the ROM
+  shows CSE across statements, try common_subs on before inventing
+  spellings. Under opt_lifetimes off in this function, declaration order,
+  dummy locals and the register keyword changed nothing. What decided the
+  r4/r5 colouring was which variable counts each loop, in particular the
+  loops whose bodies make calls. A scripted hill climb over each loop's
+  counter (i/j/x/y/z) took it from 252 to 21; flipping one loop at a time
+  shows which loop tips it. (p == 0 ? 0 : p->h) puts moveq before ldrhne
+  in a compound assignment; (p ? p->h : 0) puts ldrhne first. In an if (i
+  == 0) arm the ROM's direct [o,#imm] store means the source wrote the
+  literal [0] index, not [i].
