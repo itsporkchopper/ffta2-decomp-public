@@ -10,7 +10,8 @@
 - One new match: `func_ov007_0213dca8`, 152 bytes, commit `83866c2`.
 - Checkpoint `6671c48` landed and pushed with golden ROM SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
-- Gated landing session60988 queued behind another landing.
+- Checkpoint main `ccf7736` passed golden SHA-1 and pushed.
+- Later fixed-compiler corrections await the next gated landing.
 - 900/901 pending five repairs copied and independently checked.
 - 903 nine repairs copied and checked; no new matches.
 - Renderer `func_02035660` restored to score12 with ARM shift comment.
