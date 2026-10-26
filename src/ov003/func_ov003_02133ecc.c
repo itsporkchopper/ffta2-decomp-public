@@ -1,6 +1,7 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 
 typedef struct {
     u8 b0;
@@ -31,10 +32,10 @@ extern void func_ov003_02133e80(E *, s32);
 void func_ov003_02133ecc(void)
 {
     s32 i, j, k;
-    G *g;
-    u32 n;
     s32 fl;
     E *e;
+    u32 n;
+    G *g;
 
     g = func_020e89a0();
     g->f9c &= ~2;
@@ -42,9 +43,9 @@ void func_ov003_02133ecc(void)
     g->f9c &= ~8;
     g->f9c &= ~0x10;
     g->f9c &= ~0x20;
-    i = 0;
     data_021318a5 = 0;
     data_021318a4 = 0;
+    i = 0;
     goto c1;
 b1:
     g->b14[i] = func_020e88e8(i);
@@ -83,8 +84,8 @@ b4:
         k = 0;
         if (e->b8 != 0) {
             if (func_020cad30(e->b8) != 0) {
-                g->tab[i][0] = e->b8;
                 k = 1;
+                g->tab[i][0] = e->b8;
             }
         }
         if (e->b9 != 0) {
