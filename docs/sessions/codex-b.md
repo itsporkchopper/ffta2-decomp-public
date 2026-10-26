@@ -8,7 +8,7 @@ Resumed explicitly by the user; coordinator owns claims, review, Git, records an
 - Existing 6.1/high source worker audits full ASM/control/codegen; coordinator independently reviews exact candidates and contracts.
 - Read latest xray/trial/search rules: default parameter narrowing and xray are active; unsafe parameters must be frozen.
 - No active own search or landing yet; no duplicate claim for released 974.
-- Batch 971 completed 1801.946 seconds / 21518 new variants, unchanged score 91; report/records a848d05 preserved and pending integration.
+- Batch 971 completed 1801.946 seconds / 21518 new variants, unchanged score 91; records a848d05 already landed by Claude in be2e52e (ancestry verified).
 - Earlier 21 batches and four near matches landed with the original ROM SHA-1; old round evidence remains archived.
 - New evidence/state: `build/reports/round_966_989/`; canonical reports in `build/reports/NNN.json`.
 - Worker never edits Git/docs/config/tools or claims; coordinator uses ingest/prune and official registration tools.
