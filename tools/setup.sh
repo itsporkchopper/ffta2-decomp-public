@@ -34,6 +34,12 @@ fetch() { # url dest
 }
 
 mkdir -p tools/bin
+# macOS: wibo 1.2.0 with the TLS fast path (tools/wibo/build.sh rebuilds
+# it); the link takes a fraction of the stock release's time under Rosetta.
+if [ "$WIBO" = wibo-macos ] && [ ! -x tools/bin/wibo ] && [ -f blobs/wibo-macos-$WIBO_VER-tlsfast.xz ]; then
+  xz -dc "blobs/wibo-macos-$WIBO_VER-tlsfast.xz" >tools/bin/wibo
+  chmod +x tools/bin/wibo
+fi
 fetch "https://github.com/decompals/wibo/releases/download/$WIBO_VER/$WIBO" tools/bin/wibo
 fetch "https://github.com/AetiasHax/ds-decomp/releases/download/$DSD_VER/$DSD" tools/bin/dsd
 fetch "https://github.com/encounter/objdiff/releases/download/$OBJDIFF_VER/$OBJDIFF" tools/bin/objdiff-cli

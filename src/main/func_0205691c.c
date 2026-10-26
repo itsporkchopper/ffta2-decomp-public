@@ -1,6 +1,6 @@
 #include "types.h"
-#pragma opt_lifetimes off
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 extern void *func_02030214(s32 n, s32 i);
 extern void func_02009594(void *p, s32 v, s32 n);
@@ -19,7 +19,8 @@ typedef struct { u8 n; u8 pad[3]; u32 a[1]; } G;
 typedef struct { u8 tmp[9]; u8 dst[0x80]; u8 src[0x80]; } B;
 void func_0205691c(u8 *o, s32 p1, s32 p2, u8 *p3, u8 *p5)
 {
-    s32 r4;
+    signed long r4;
+    u8 *ip;
     s32 r5;
     s32 r6;
     u8 *r7;
@@ -36,7 +37,6 @@ void func_0205691c(u8 *o, s32 p1, s32 p2, u8 *p3, u8 *p5)
     s32 a;
     s32 b;
     s32 v8;
-    u8 *ip;
     u8 tmp[9];
     u8 src[0x80];
     u8 dst[0x80];

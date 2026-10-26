@@ -2217,15 +2217,58 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   explicit same-offset union can remove them while preserving payloads and
   widths; verify layouts, whole-object users and all bit patterns before
   adoption.
+- Batch 929 (far-big, 0/1): Initial/final hashes, source provenance,
+  prior-versus-new probes, complete run command and timing, tool
+  snapshots, type ranges, final checks, and exact-hash independent reviews
+  are in build/reports/round_915_946/929/evidence.json. Final SHA-256:
+  8a384a464a698d29ed0d1fb92065c86664ad4d261517b198e142cb1a845a2cf8. All
+  owned processes have exited. Callback waits must distinguish a
+  condition-first loop from a mandatory first yield. Inspect the entry
+  branch and callback-visible state; a superficially similar do/while can
+  change null or already-ready paths. MWCC may duplicate predicate calls
+  for ordinary while loops. Explicit goto forms can restore ROM call
+  geometry. Search internal cost includes a size penalty, so compare raw
+  match.py scores before adopting a generated best.
+- Batch 930 (far-big, 0/1): Initial/final hashes, exact commands and
+  checkpoint provenance, prior-versus-new probes, full-byte alias range
+  proof, all tool snapshots, type/wide compiler checks, exact-hash
+  reviews, and final validation are in
+  build/reports/round_915_946/930/evidence.json. Final SHA-256:
+  a990a26e3067bcdd9171f0172b2378cd4f128cc8c03f441c28917611ea430a7b. All
+  owned processes have exited. Keep address-taken byte output snapshots
+  separate from private clamp copies. Clamp copies after rate
+  recomputation, preserving byte wrap, source-palette writes and
+  parameter/global reload timing. A bounded channel value can still change
+  signed division when respelled unsigned. Explicit signed differences and
+  actual runtime-helper audits protect type alternatives. Macro-hidden
+  output addresses require explicit freezes in this captured search
+  implementation.
 - Batch 900 (near, 1/15): Preserve full byte row counts with complete
   object views at the original pointer-table offsets; a one-element
   trailing flag array was too small. Signed halfword grid scaling by32 can
   use bounded multiplication instead of a negative signed left shift. No
-  new matches; one preexisting match preserved.
+  new matches; one preexisting match preserved. Restored native
+  func_02029ef0 now has its own completed selected-spelling600-budget
+  search; unchanged source scores2 under the new accepted-line scorer
+  versus3 previously. This is scorer normalization, not a new source
+  improvement.
 - Batch 901 (near, 2/15): Keep full input words through bounds checks and
   packing. Unsigned additions before original halfword stores preserve
   word wrapping; signed-halfword coordinate multiplication by4096 stays
   within signed32. No new matches; two preexisting matches preserved.
+- Batch 931 (far-big, 0/1): Current versus older frozen initial hashes,
+  final source hash, all commands and checkpoint/history provenance, tool
+  snapshots, bounded probe accounting, type range/compiler proofs, exact-
+  hash reviews, and final checks are in
+  build/reports/round_915_946/931/evidence.json. Final SHA-256:
+  ad47d72baf1e80d0f2e9f3a979d1183721077648009731c0a7a02734d87904b3. All
+  owned processes have exited. Preserve every ordered MMIO write; Ghidra
+  can omit vertex writes. For signed halfword texture coordinates, express
+  low-32-bit LSL and target ASR explicitly, and cast high packed lanes to
+  u32 before shifting. A small declared cell table does not prove the
+  caller byte bound. Retain full byte count/index wrap and signed-halfword
+  fields; freeze unsafe alternatives and prove the exact offered scalar
+  scope before searching.
 - Batch 903 (mid, 0/15): Match original machine behavior under fixed
   mwccarm; do not add portable-C guards that worsen score when original
   ARM word arithmetic/shifts already preserve behavior. Actual helper ABI
@@ -2235,7 +2278,97 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   received one serial600-second/-j2 safe search; natural exhaustion counts
   as completion. Last3 add authorized full32 local wide mode with explicit
   freezes. Workflow merges changed tool hashes during fourth/twelfth runs;
+  fresh final checks use current tools/sp1p5, transitions recorded. The
+  three restored native spellings now each have completed selected-
+  source600-budget searches. All15 final source hashes and current-scorer
+  score/check outputs verified; numerical reclassification is separate
+  from source changes.
+- Batch 905 (mid, 1/15): Retain the lowest valid aligned score: weighted
+  automatic winners11/-4 and10/+8 lose to valid baselines10/-8 and9/+16.
+  Preserve actual nested-call ABI and conditional untouched outputs; full
+  original ASM overrides Ghidra signatures and heuristic hidden-argument
+  warnings. Current-tool final checks preserve all14 own sources.
+  Upstream98fec is independently parent-verified MATCH124B, with no new A
+  credit.
+- Batch 904 (mid, 1/15): All15 covered; existingregistered660-byte sp1p6
+  MATCH separatelypreserved, no newcredit. One serial600-second-budget/-j2
+  safemode search per14unmatched seeds; new/reusedcounts
+  separatelyrecorded. Fixedmwcc originalmachinebehavior controls validity;
+  portability-only signedoverflow rewrites do not forcebaseline
+  replacement. Validbaselines win ties. Actualcallee ABI reviewed,
+  including source-first09650 and SIX/NINE/ELEVENword calls;
+  originalconditionaluninitialized andcapacitylimitations preserved. After
+  explicit resume, all15 current source hashes equal reviewed selected
+  candidates; fresh current-tool score/check passed unchanged. All14 pre-
+  pause searches reused honestly with zero new searches/variants after
+  resume; 909 remains prepared and unstarted pending root refill.
+- Batch 906 (mid, 0/15): Select lowest valid fixed-mwcc machine-equivalent
+  draft, preserving original fullword/byte register-shift behavior, ABI,
+  aliases and accesses; do not require portability-only rewrites. Actual
+  helper ABI and effects govern hidden-result structs, eight/twelve-word
+  renderer calls, indirect callbacks and cleanup/reload order; preserve
+  original conditional-uninitialized fields and aliases. All fifteen
+  selected seeds received required600-second-budget/-j2 safe searches
+  using pragma/wide/order/decl/mutate; natural exhaustion counts. Sixteen
+  total runs include the earlier bdd30 guarded10 auxiliary run plus the
+  separate selected raw6 run after fixedcompiler policy correction.
+  EarlierClaude180s evidence has no new time/variant credit. Tool merges
+  recorded by exact launch/after/final hashes.
+- Batch 907 (mid, 0/15): Independent local descriptor h0/h2/h4
+  initialization order reduced ov003_02137538 from17 to13 at exactsize
+  without changing escaping fields, calls, aliases or waits. Use full ASM
+  when Ghidra truncates at a falsely non-returning helper; refreshed full
+  ov004_02136d70 pseudocode confirms the existing complete
+  resource/wait/cleanup draft. Actual signatures override inferred
+  pseudocode argument counts. All15 selected functions have completed
+  required-budget safe searches and source-bound parent checks.
+  Interrupted d528 run was preserved and completed with a remaining-budget
+  cache-backed continuation; no duplicate full-run credit. No new matches.
+- Batch 914 (far, 0/1): Ghidra signatures and hidden-register warnings
+  require actual reaching-definition checks. Preserve native signed-
+  halfword state/timer semantics and earlier verified semantic repairs; do
+  not initialize unchecked original paths or add portability-only guards.
+- Batch 908 (mid, 0/12): Preserve fullword domains: signed32-range enum
+  local can change allocation while retaining every value; unsafe prior
+  midpoint narrowing remains rejected. Lowest valid aligned score wins;
+  valid baseline wins aligned ties. Weighted/raw candidates were read and
+  fresh score/check/hash verified before selection. ad48 coverage combines
+  preserved interrupted309s checkpoint with documented equivalent-tool300s
+  continuation; aggregate runtime/new-variant totals are conservative
+  lower bounds. Current-scorer baseline total158 to selected137: ad48
+  16to14,40fd0 16to2,33088 20to15. Other score changes reflect scorer
+  corrections and unchanged source hashes, not source improvements. All12
+  selected sources have parent hash-bound checks; no new matches.
   fresh final checks use current tools/sp1p5, transitions recorded.
+- Batch 934 (far-big, 0/1): Evidence, exact source/tool hashes, commands,
+  parser/range proofs, reviews and final checks are in
+  build/reports/round_915_946/934/evidence.json. Final SHA-256:
+  9d520385c74302ac84a568dc8d209c6a0911afb4a3d852a257eb01bcfca0f059. All
+  owned processes have exited. The earlier368.672-second run was
+  superseded at coordinator request for a tool/records merge; its last
+  checkpoint was1533 evaluations, final total unknown, and it is not
+  counted as the completed full pass. Check actual runtime helper
+  contracts and load widths: unsigned division returns numerator for
+  divisor0, and all relevant IDs are zero-extended halfwords. Keep signed
+  effect STRH truncation before negative tests/ASR. The actual02070acc
+  return count is proved0..4; the inherited conditional entry-r6
+  forwarding limitation is separate. The count was conservatively frozen.
+  Preserve full-domain handles, signed halfwords and pre-clamp sums, and
+  distinguish internal size cost from raw score.
+- Batch 933 (far-big, 0/1): Exact source/tool hashes, initial metric
+  provenance, commands, prior-versus-new probe inventory, range/compiler
+  proofs, independent reviews, full-run checkpoints/history and final
+  checks are in build/reports/round_915_946/933/evidence.json. Final
+  SHA-256:
+  14253e386d744ddc954f20b19efa66ed8ecf1de9ea954b0ef001c9f3f4e4e503. All
+  owned processes have exited. Preserve the actual ROM arithmetic: use
+  unsigned low-word shifts before fixed-compiler signed ASR, retain full-
+  word hardware-divider returns and signed division by 10, and define
+  potentially overflowing additions without assuming global-state bounds.
+  Case 6 passes index * 40 + 28 as x, not a field load. A reused loop
+  index reaches 255 even though the final loop reaches only 9; freeze its
+  unsafe alternatives. Preserve all four vector payloads and ordered
+  volatile polling loads.
 - Batch 932 (far-big, 0/1): Under opt_lifetimes off a user variable
   assigned a loop-hoisted constant (r9 = 0; if (...) r9 = 4; inside a
   loop) is coalesced with the compiler temp and coloured first, taking the
@@ -2287,3 +2420,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   between two call-crossing values (lvv vs d here) is a cost/degree near-
   tie; extending another variable's live range across a nearby call tipped
   it.
+- Batch 939 (far-big, 0/1): Under opt_lifetimes off in func_020e40bc only
+  some locals follow declaration order (pool/r6/q). Others (n, base) never
+  move with declaration position. A semantics-changing probe (an extra use
+  at the loop end, or a dropped use) shows which variable's liveness or
+  cost drives the colouring before you spend time on permutations. A local
+  assigned only inside `if (flag)` but read unconditionally later (here
+  pool) is live from function entry. That interferes with the param copies
+  (mp lost r5); adding `pool = 0` fixes the colours but emits an extra
+  mov. match.py align: useful. All 10 listed runs were real and pointed at
+  the right source lines (4 cmp/moveq runs = one reused local, the and
+  #255 = case-4 duplicated u32 store, case-15 hoist/schedule). It cannot
+  see register-class problems, which made up most of the remaining score
+  once the shape matched. It names the extra pool word but gives no hint
+  that neighbour+offset cannot produce it for an indexed load base.
+  Running it on a scratch file needs copying the file into src/ (it has no
+  file argument, unlike check/score).

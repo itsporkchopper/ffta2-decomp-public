@@ -99,6 +99,14 @@ class TypeSlotTests(unittest.TestCase):
         names = {src.split("\n")[i].strip() for i, _, _, _, _ in model().type_slots(src)}
         self.assertEqual(names, {"u8 keep;"})
 
+    def test_locals_a_macro_body_takes_the_address_of_are_escaped(self):
+        src = ('#include "types.h"\nextern void put3(u8 *, u8 *, u8 *);\n'
+               '#define CALC(res) do { put3(&cr, &cg, \\\n    &cb); res = cr + cg + cb; } while (0)\n'
+               "u32 subject(void)\n{\n    u8 cr;\n    u8 cg;\n    u8 cb;\n    u8 keep;\n    u32 out;\n"
+               "    keep = 3;\n    CALC(out);\n    return out + keep;\n}\n")
+        names = {src.split("\n")[i].strip() for i, _, _, _, _ in model().type_slots(src)}
+        self.assertEqual(names, {"u8 keep;"})
+
     def test_logical_and_binary_and_are_not_address_of(self):
         src = ('#include "types.h"\nextern void put(s32 *);\n'
                "void subject(s32 b)\n{\n    s32 r9;\n    s32 m;\n    s32 e;\n    s32 p;\n"

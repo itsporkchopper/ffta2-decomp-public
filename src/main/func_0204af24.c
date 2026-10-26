@@ -35,7 +35,6 @@ s32 func_0204af24(u8 *dst, P *p)
     s32 flag;
     s32 j;
     s32 base;
-    s32 t;
 
     out = 0;
     n = 0;
@@ -46,8 +45,8 @@ s32 func_0204af24(u8 *dst, P *p)
         base = func_0204ab30(dst);
         out = buf;
     }
-    t = p->type;
-    switch (t) {
+    h = p->type;
+    switch (h) {
     default:
         return base;
     case 0:
@@ -56,8 +55,8 @@ s32 func_0204af24(u8 *dst, P *p)
         i = n - 1;
         flag = 1;
         j = 0;
+        if (h == 1) flag = j;
         h = *(s32 *)p->f8;
-        if (t == 1) flag = j;
         goto c01;
 b01:
         {
@@ -98,7 +97,7 @@ c2:
     case 5:
     case 6:
     case 7:
-        switch (t) {
+        switch (h) {
         case 5:
             out[0] = func_0204aa4c(0xd);
             out[1] = func_0204aa58(0xd, (s32)p->f8);

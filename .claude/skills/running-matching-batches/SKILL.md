@@ -41,9 +41,12 @@ batch queue, running processes with elapsed time); rerun it to answer
    - commit its work on its branch:
      `git -C ../ffta2-decomp-bNNN add src config && git -C ../ffta2-decomp-bNNN commit -qm "src: batch NNN"`;
    - `python3 tools/claim.py done NNN --as claude`;
-   - `python3 tools/ingest.py NNN` (batch-log bullet, attempts rows,
-     warnings for unregistered "matched" names and asm to verify); verify
-     asm names before adding them to `tools/asm_functions.txt`;
+   - in the agent's worktree (never the main checkout: edited records
+     there block every landing's fast-forward),
+     `cd ../ffta2-decomp-bNNN && python3 tools/ingest.py NNN` (batch-log
+     bullet, attempts rows, warnings for unregistered "matched" names and
+     asm to verify), then commit `docs/` there as `docs: record batch NNN`;
+     verify asm names before adding them to `tools/asm_functions.txt`;
    - when a note is a new recipe or solves a "Still open" item, edit the
      guide (lessons only, no unverified explanations);
    - refill the slot unless the user said to stop.
