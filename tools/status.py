@@ -66,6 +66,12 @@ def main() -> int:
     if lock.exists():
         pid = (lock / "pid").read_text().strip() if (lock / "pid").exists() else "?"
         print(f"landing: running (lock pid {pid}, since {ago(lock.stat().st_mtime)})")
+        for wt in sorted(root.parent.glob(root.name + "-land-*")):
+            nl = wt / "build" / "ninja.log"
+            if wt.is_dir() and nl.exists():
+                steps = re.findall(r"^\[(\d+)/(\d+)\]", nl.read_text(errors="replace"), re.M)
+                last = f"step {steps[-1][0]}/{steps[-1][1]}" if steps else "no ninja step yet"
+                print(f"  {wt.name}: {last}, log updated {ago(nl.stat().st_mtime)}")
     else:
         print("landing: none running")
     logs = sorted(root.parent.glob(root.name + "-land-*.log"), key=lambda p: p.stat().st_mtime)

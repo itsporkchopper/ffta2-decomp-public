@@ -34,7 +34,12 @@ Modes, in the order they run:
           inlining a temp assigned once and read on one later line (with
           and without its declaration); a duplicate of a store, right
           after it or copied earlier in its block; an `extern T x;` as
-          `extern T x[];` indexed [0]; an `|=`/`&=` constant split in two
+          `extern T x[];` indexed [0]; an `|=`/`&=` constant split in two;
+          a local whose every use is `v + K` gets K folded into its
+          assignment as one constant, when the base has v's type (mwcc
+          splits a non-immediate offset only for the folded form; this
+          matched func_02098fec, 8 -> 0, and cut func_020bdd30 14 -> 6);
+          `T x = e;` split into `T x;` + `x = e;`, or the reverse join
 
 Focus: --focus [W] runs `match.py lines` on the input first and lets the
 order mode move only lines within W (default 3) source lines of a line
@@ -216,6 +221,25 @@ def volatile_context(text: str) -> bool:
                 aliases.add(name)
                 changed = True
     return bool(aliases.intersection(re.findall(r"\b\w+\b", text)))
+
+
+def escaped_names(text: str, body: list[str]) -> set[str]:
+    """Names whose address may be taken in the function body: `&x`, `&(x)`,
+    and every identifier passed to a function-like macro whose expansion
+    contains `&` (the macro may take its argument's address)."""
+    joined = "\n".join(body)
+    out = set(re.findall(r"&\s*\(*\s*([A-Za-z_]\w*)", joined))
+    flat = re.sub(r"\\\n", " ", text)
+    addr_macros = {m.group(1) for m in re.finditer(r"^\s*#\s*define\s+([A-Za-z_]\w*)\(([^)]*)\)(.*)$", flat, re.M)
+                   if "&" in m.group(3)}
+    for name in addr_macros:
+        for m in re.finditer(rf"\b{name}\s*\(", joined):
+            depth, k = 1, m.end()
+            while k < len(joined) and depth:
+                depth += {"(": 1, ")": -1}.get(joined[k], 0)
+                k += 1
+            out |= set(re.findall(r"[A-Za-z_]\w*", joined[m.end():k - 1]))
+    return out
 
 
 def declared_names(stmt: str) -> list[str]:
@@ -513,6 +537,7 @@ class Search:
         self.best_text, self.best_cost = text, ev.one(text)
         self.start_cost = self.best_cost
         self.mode = "start"
+        self.gains: dict[str, int] = {}  # mode -> cost improvement it found
         self.on_improve = None  # called after every improvement (progress checkpoints)
 
     def raw(self, text: str) -> tuple[int, int]:
@@ -525,6 +550,8 @@ class Search:
 
     def consider(self, text: str, cost: int, what: str):
         if cost < self.best_cost:
+            if self.best_cost < 99999:
+                self.gains[self.mode] = self.gains.get(self.mode, 0) + self.best_cost - cost
             self.best_text, self.best_cost = text, cost
             self.log(f"  {self.label(text, cost)}  {what}")
             if cost == 0:
@@ -566,8 +593,7 @@ class Search:
         src = Source(text, self.func)
         lines = src.lines
         body = [strip_comment(l) for l in lines[src.body[0]:src.body[1]]]
-        joined = "\n".join(body)
-        escaped = set(re.findall(r"&\s*\(*\s*([A-Za-z_]\w*)", joined))
+        escaped = escaped_names(text, body)
         counts: dict[str, int] = {}
         for l in body:
             for stmt in _depth0_split(l, ";"):
@@ -900,6 +926,97 @@ class Search:
                     vx, vy = (x, y) if op == "|=" else (~x & 0xffffffff, ~y & 0xffffffff)
                     l2 = lines[:i] + [f"{ind}{lhs} {op} {vx:#x};", f"{ind}{lhs} {op} {vy:#x};"] + lines[i + 1:]
                     out.append(("\n".join(l2), f"split {op} constant at line {i + 1}"))
+        # 6. fold `v + K` uses into v's single assignment, as one constant
+        #    (`v = base + K1; ... v + K ...` -> `v = base + (K1 + K); ... v ...`)
+        #    only when base has v's declared type, so the arithmetic is unchanged
+        decl_re = r"^\s*((?:const\s+)?[A-Za-z_]\w*(?:\s*\*+)?)\s*{}\s*;"
+        whole = "\n".join(lines)
+
+        def type_of(name: str) -> str | None:
+            mm = re.search(rf"extern\s+((?:const\s+)?[A-Za-z_]\w*(?:\s*\*+)?)\s*{name}\s*\(", whole)
+            if mm is None:
+                mm = re.search(rf"((?:const\s+)?[A-Za-z_]\w*(?:\s*\*+)?)\s*\b{name}\s*[;,)=]", whole)
+            return " ".join(mm.group(1).split()) if mm else None
+
+        for i in body:
+            st = strip_comment(lines[i]).strip()
+            mm = re.fullmatch(r"([A-Za-z_]\w*)\s*=\s*([^=;][^;]*);", st)
+            if not mm or infos[i].barrier:
+                continue
+            var, expr = mm.group(1), mm.group(2).strip()
+            if var not in locs or var in params:
+                continue
+            dline = next((j for j in body if re.match(decl_re.format(var), lines[j])), None)
+            if dline is None:
+                continue
+            ty = " ".join(re.match(decl_re.format(var), lines[dline]).group(1).split())
+            em = re.fullmatch(r"(.*?)\s*\+\s*(0x[0-9a-fA-F]+|\d+)", expr)
+            base, k1 = (em.group(1).strip(), int(em.group(2), 0)) if em else (expr, 0)
+            bm = re.fullmatch(r"\(\s*((?:const\s+)?[A-Za-z_]\w*\s*\**)\s*\)\s*[A-Za-z_]\w*", base) or \
+                re.fullmatch(r"([A-Za-z_]\w*)\s*\(.*\)", base) or re.fullmatch(r"([A-Za-z_]\w*)", base)
+            if bm is None:
+                continue
+            bty = " ".join(bm.group(1).split()) if base.startswith("(") else type_of(bm.group(1))
+            if bty is None or bty.replace(" ", "") != ty.replace(" ", ""):
+                continue
+            pat = re.compile(rf"\b{var}\b")
+            others = [j for j in body if j not in (i, dline) and pat.search(strip_comment(lines[j]))]
+            ks, ok = set(), bool(others) and var not in escaped_names(whole, lines[lo:hi])
+            for j in others:
+                t = strip_comment(lines[j])
+                found = re.findall(rf"\b{var}\s*\+\s*(0x[0-9a-fA-F]+|\d+)\b(?!\s*[\[(*/%])", t)
+                if len(found) != len(pat.findall(t)) or re.search(rf"&\s*{var}\b", t):
+                    ok = False
+                    break
+                ks.update(int(k, 0) for k in found)
+            if not ok or len(ks) != 1:
+                continue
+            k = ks.pop()
+            l2 = lines[:]
+            ind = lines[i][:len(lines[i]) - len(lines[i].lstrip())]
+            l2[i] = f"{ind}{var} = {base} + {k1 + k:#x};"
+            for j in others:
+                l2[j] = re.sub(rf"\b{var}\s*\+\s*(0x[0-9a-fA-F]+|\d+)\b", var, l2[j])
+            out.append(("\n".join(l2), f"fold +{k:#x} into {var}'s assignment (line {i + 1})"))
+        # 7. split `T x = e;` in the top declaration block into `T x;` plus
+        #    `x = e;` (right after the block, or in place when it is the last
+        #    declaration); join `T x;` with an `x = e;` that directly follows
+        #    the block. 15 of 581 small draft->match fixes in git history did
+        #    one of these; alone it improved none of the 2026-10-25 drafts
+        #    scoring 40 or less (183 candidates), so it stays a cheap extra.
+        if decls:
+            last = decls[-1]
+            for i in decls:
+                st = strip_comment(lines[i]).strip()
+                mm = re.fullmatch(r"((?:const\s+|register\s+|unsigned\s+|signed\s+|struct\s+|enum\s+)*"
+                                  r"[A-Za-z_]\w*[\s*]+)([A-Za-z_]\w*)\s*=\s*([^;]+);", st)
+                if not mm or "," in mm.group(3) or "static" in st or "volatile" in st:
+                    continue
+                ind = lines[i][:len(lines[i]) - len(lines[i].lstrip())]
+                ty, var, e = mm.group(1).rstrip(), mm.group(2), mm.group(3).strip()
+                l2 = lines[:]
+                l2[i] = f"{ind}{ty}{'' if ty.endswith('*') else ' '}{var};"
+                l2.insert(last + 1, f"{ind}{var} = {e};")
+                out.append(("\n".join(l2), f"split {var}'s initializer after the declarations"))
+            nxt = last + 1
+            while nxt < hi and infos[nxt].blank:
+                nxt += 1
+            if nxt < hi:
+                st = strip_comment(lines[nxt]).strip()
+                mm = re.fullmatch(r"([A-Za-z_]\w*)\s*=\s*([^;=][^;]*);", st)
+                if mm:
+                    var, e = mm.group(1), mm.group(2).strip()
+                    for i in decls:
+                        dm = re.fullmatch(rf"((?:const\s+|register\s+|unsigned\s+|signed\s+|struct\s+|enum\s+)*"
+                                          rf"[A-Za-z_]\w*[\s*]+){var}\s*;", strip_comment(lines[i]).strip())
+                        if dm and not re.search(rf"\b{var}\b", " ".join(lines[i + 1:nxt])) and \
+                                not any(re.search(r"=", strip_comment(lines[j])) for j in decls if j > i):
+                            ind = lines[i][:len(lines[i]) - len(lines[i].lstrip())]
+                            l2 = lines[:]
+                            dty = dm.group(1).rstrip()
+                            l2[i] = f"{ind}{dty}{'' if dty.endswith('*') else ' '}{var} = {e};"
+                            del l2[nxt]
+                            out.append(("\n".join(l2), f"join {var}'s first assignment into its declaration"))
         return out
 
     def mutate(self, text: str, cost: int, rounds: int = 3) -> tuple[str, int]:
@@ -934,14 +1051,13 @@ def focus_lines(func: str, text: str, outdir: Path, mwcc: str, window: int) -> s
     f = outdir / "tmp" / "focus.c"
     f.write_text(text)
     try:
-        ok, diffs, _ = srclines.differing(func, f, mwcc)
+        ok, by_line, _, _ = srclines.attribute(func, f, mwcc)
         if ok:
             return set()
-        rows = srclines.line_table(func, f, mwcc, syms[func].mode == "thumb")
     finally:
         f.unlink(missing_ok=True)
     lines = text.split("\n")
-    flagged = {srclines.line_at(rows, off) for off, _, _ in diffs} - {None}
+    flagged = set(by_line) - {0}
     out = set()
     for ln in flagged:
         for k in range(max(1, ln - window), min(len(lines), ln + window) + 1):
@@ -1018,7 +1134,7 @@ def main(argv):
                     "cost": s.best_cost, "start_score": ssc, "start_size_diff": sd,
                     "start_cost": s.start_cost, "elapsed": int(time.time() - started),
                     "evaluated": ev.count, "reused": len(ev.reused), "mode": s.mode,
-                    "modes": ",".join(modes), "seed": seed, "toolchain": ev.key}
+                    "modes": ",".join(modes), "seed": seed, "toolchain": ev.key, "gains": s.gains}
             for name, body in (("best.c", s.best_text), ("progress.json", json.dumps(info, indent=1) + "\n")):
                 tmp = outdir / f".{name}.tmp"
                 tmp.write_text(body)
@@ -1041,6 +1157,7 @@ def main(argv):
                 starts.append((c, None, split))
         base = min(starts, key=lambda x: x[0])[2]
         if "pragma" in modes:
+            s.mode = "pragma"
             starts = [(c, p, t) for c, p, t in s.pragma_sets(base, a.keep)]
         else:
             starts = [(ev.one(base), None, base)]
@@ -1084,7 +1201,8 @@ def main(argv):
         searchhist.add_run(a.func, draft=draft, modes=",".join(modes), seconds=int(time.time() - started),
                            seed=seed, start=s.start_cost, best=s.best_cost, new=ev.count,
                            cached=len(ev.reused), best_hash=searchhist.text_hash(s.best_text), key=ev.key,
-                           best_score=s.raw(s.best_text)[0])
+                           best_score=s.raw(s.best_text)[0],
+                           gains=",".join(f"{k}:{v}" for k, v in s.gains.items()))
     print(f"best {s.label(s.best_text, s.best_cost)} -> {best}")
     if s.best_text != text:
         sys.stdout.writelines(difflib.unified_diff(text.splitlines(True), s.best_text.splitlines(True),

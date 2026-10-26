@@ -90,6 +90,15 @@ class TypeSlotTests(unittest.TestCase):
             self.assertEqual(diff, [i])
             self.assertTrue(new[i].rstrip().endswith(";"))
 
+    def test_locals_passed_to_address_taking_macros_are_escaped(self):
+        src = ('#include "types.h"\nextern void put(u8 *, u8 *);\n'
+               '#define CALC(a, b) put(&(a), \\\n    &b)\n'
+               '#define PLAIN(a) ((a) + 1)\n'
+               "void subject(void)\n{\n    u8 cr;\n    u8 cg;\n    u8 keep;\n"
+               "    cr = 1;\n    cg = 2;\n    keep = PLAIN(3);\n    CALC(cr, cg);\n}\n")
+        names = {src.split("\n")[i].strip() for i, _, _, _, _ in model().type_slots(src)}
+        self.assertEqual(names, {"u8 keep;"})
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -25,14 +25,41 @@ ROW_RE = re.compile(r"^([! ])\s*([0-9a-f]+) (.*?)\s*\| ?(.*)$")
 
 def line_table(func: str, src: Path, mwcc: str, thumb: bool) -> list[tuple[int, int]]:
     """Sorted (function offset, source line) rows for src's own file."""
+    return compile_g(func, src, mwcc, thumb)[0]
+
+
+_G_CACHE: dict = {}
+
+
+def compile_g(func: str, src: Path, mwcc: str, thumb: bool) -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
+    """(line table rows, data ranges): data ranges are [start, end) function
+    offsets the object marks as data ($d mapping symbols: literal pools).
+    Cached per process for an unchanged source."""
+    import hashlib
+    key = (func, str(src), hashlib.sha1(Path(src).read_bytes()).hexdigest(), mwcc, thumb)
+    if key not in _G_CACHE:
+        if len(_G_CACHE) >= 8:
+            _G_CACHE.pop(next(iter(_G_CACHE)))
+        _G_CACHE[key] = _compile_g(func, src, mwcc, thumb)
+    return _G_CACHE[key]
+
+
+def _compile_g(func: str, src: Path, mwcc: str, thumb: bool) -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
     with tempfile.TemporaryDirectory() as tmp:
         obj = Path(tmp) / "g.o"
         ok, msg = compile_src(src, obj, mwcc, thumb, ("-g",))
         if not ok:
             raise SystemExit("COMPILE ERROR\n" + msg)
-        _, _, osyms, _ = read_elf(obj)
+        _, sections, osyms, _ = read_elf(obj)
         fsym = next((s for s in osyms if s["name"] == func and s["shndx"] not in (0, 0xFFF1)), None)
         start = (fsym["value"] & ~1) if fsym else 0
+        maps = sorted((s["value"] - start, s["name"][:2]) for s in osyms
+                      if fsym and s["shndx"] == fsym["shndx"] and s["name"][:2] in ("$a", "$t", "$d"))
+        data = []
+        for k, (off, kind) in enumerate(maps):
+            if kind == "$d":
+                end = maps[k + 1][0] if k + 1 < len(maps) else 1 << 30
+                data.append((off, end))
         out = subprocess.run(["arm-none-eabi-objdump", "--dwarf=decodedline", str(obj)],
                              capture_output=True, text=True).stdout
     rows = []
@@ -42,7 +69,29 @@ def line_table(func: str, src: Path, mwcc: str, thumb: bool) -> list[tuple[int, 
         if len(p) >= 3 and p[0] == src.name and p[1].isdigit() and p[2].startswith("0x") or \
                 (len(p) >= 3 and p[0] == src.name and p[1].isdigit() and p[2].isdigit()):
             rows.append((int(p[2], 0) - start, int(p[1])))
-    return sorted(rows)
+    return sorted(rows), data
+
+
+def in_data(data: list[tuple[int, int]], off: int) -> bool:
+    return any(a <= off < b for a, b in data)
+
+
+def attribute(func: str, src: Path | None, mwcc: str):
+    """(matched?, {source line: [(offset, ours, rom)]}, pool diffs, line table rows)."""
+    sym = load_symbols()[func]
+    path = src or source_path(sym)
+    ok, diffs, _ = differing(func, src, mwcc)
+    if ok:
+        return True, {}, [], []
+    rows, data = compile_g(func, path, mwcc, sym.mode == "thumb")
+    by_line: dict[int, list[tuple[int, str, str]]] = {}
+    pool = []
+    for off, o, r in diffs:
+        if in_data(data, off):
+            pool.append((off, o, r))
+            continue
+        by_line.setdefault(line_at(rows, off) or 0, []).append((off, o, r))
+    return False, by_line, pool, rows
 
 
 def line_at(rows: list[tuple[int, int]], off: int) -> int | None:
@@ -99,29 +148,27 @@ def differing(func: str, src: Path | None, mwcc: str):
 
 
 def report(func: str, src: Path | None, mwcc: str) -> int:
-    syms = load_symbols()
-    sym = syms[func]
-    src = src or source_path(sym)
-    ok, diffs, ours = differing(func, src, mwcc)
+    sym = load_symbols()[func]
+    path = src or source_path(sym)
+    ok, by_line, pool, rows = attribute(func, src, mwcc)
     if ok:
         print(f"MATCH {func}")
         return 0
-    rows = line_table(func, src, mwcc, sym.mode == "thumb")
     if not rows:
         raise SystemExit("no line table in the -g object; cannot map offsets to lines")
-    text = src.read_text().splitlines()
-    by_line: dict[int, list[tuple[int, str, str]]] = {}
-    for off, o, r in diffs:
-        ln = line_at(rows, off) or 0
-        by_line.setdefault(ln, []).append((off, o, r))
-    code_lines = {ln for _, ln in rows}
+    text = path.read_text().splitlines()
     for ln in sorted(by_line):
         src_text = text[ln - 1].strip() if 0 < ln <= len(text) else "?"
         items = by_line[ln]
-        print(f"{src.name}:{ln}  ({len(items)})  {src_text}")
+        print(f"{path.name}:{ln}  ({len(items)})  {src_text}")
         for off, o, r in items[:6]:
             print(f"    {off:5x}  ours {o:<34} rom {r}")
         if len(items) > 6:
             print(f"    ... {len(items) - 6} more")
-    print(f"{len(diffs)} differing instruction(s) on {len(by_line)} of {len(code_lines)} source lines with code")
+    if pool:
+        print(f"literal pool ({len(pool)} word(s) differ; data, not code: compare the pool order and targets"
+              f" with `match.py check`): " + ", ".join(f"{off:x}" for off, _, _ in pool))
+    n = sum(len(v) for v in by_line.values())
+    print(f"{n} differing instruction(s) on {len(by_line)} of {len({ln for _, ln in rows})} source lines with code"
+          + (f", plus {len(pool)} literal-pool word(s)" if pool else ""))
     return 1
