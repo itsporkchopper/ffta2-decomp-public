@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Search source variants of one function for a lower match score.
 
-    search.py FUNC [--src FILE] [--modes pragma,type,wide,order,decl,mutate] [--time SECS]
+    search.py FUNC [--src FILE] [--modes pragma,type,wide,order,decl,xray,mutate] [--time SECS]
               [-j JOBS] [--allow-store-reorder] [--type-params] [--freeze NAME,...]
               [--seed N] [--progress-interval SECS] [--focus [W]] [--out DIR]
     search.py FUNC --history      every earlier run on FUNC, from any worktree
@@ -32,6 +32,11 @@ Modes, in the order they run:
           two-move steps; equal scores are accepted (bounded plateau walk)
   decl    permutations of the top declaration block (multi-variable
           declarations are split one per line first)
+  xray    edits aimed at the register allocator (tools/xray.py, needs
+          clang, sp1p5 functions only): runs xray's renumbering what-ifs on
+          the current best and tries the matching declaration move
+          (declare A before B) and the order moves of the lines that make
+          either value; up to 4 rounds while it improves
   mutate  behaviour-preserving rewrites, each followed by a short order
           climb: an unused s32/u8 local at each declaration position;
           inlining a temp assigned once and read on one later line (with
@@ -90,14 +95,17 @@ non-matching variants before saving them as drafts.
 """
 from __future__ import annotations
 import argparse
+import contextlib
 import difflib
 import hashlib
+import io
 import itertools
 import json
 import multiprocessing
 import os
 import random
 import re
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -872,6 +880,91 @@ class Search:
         return best_t, best_c
 
 
+    # -- xray: edits aimed at the register allocator's own what-ifs
+    def _decl_before(self, text: str, hi: str, lo: str) -> list[tuple[str, str]]:
+        """Move the declaration of `hi` to just before that of `lo` when
+        both are plain one-name declarations in the same block (first
+        declared = higher vreg number = colored earlier). Multi-name
+        declarations are split first."""
+        sp = Source(text, self.func)
+        if sp.body_ok:
+            text = "\n".join(split_decls(sp.lines, sp.body))
+        m = self._model(text)
+        if m is None:
+            return []
+        src, lines, infos = m
+
+        def decl_line(name):
+            for i in range(*src.body):
+                st = strip_comment(lines[i]).strip()
+                if infos[i].decl and st.count(";") == 1 and declared_names(st[:-1]) == [name]:
+                    return i
+            return None
+        a, b = decl_line(hi), decl_line(lo)
+        if a is None or b is None or a < b:
+            return []
+        between = "".join(strip_comment(l) for l in lines[b:a])
+        if "{" in between or "}" in between or any(conflict(infos[a], infos[k], self.asr) for k in range(b, a)):
+            return []
+        l2 = lines[:]
+        l2.insert(b, l2.pop(a))
+        return [("\n".join(l2), f"xray: declare {hi} before {lo}")]
+
+    def xray_variants(self, text: str) -> list[tuple[str, str]]:
+        try:
+            import xray
+            from match import compiler_for
+        except Exception:
+            return []
+        if not shutil.which("clang") or compiler_for(self.func) != "2.0/sp1p5":
+            return []
+        path = self.outdir / "tmp" / "xray.c"
+        path.write_text(text)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                a = xray.analyse(self.func, path, seconds=20)
+        except (SystemExit, Exception) as e:
+            self.log(f"xray: no analysis ({str(e)[:80]})")
+            return []
+        p = a["p"]
+        out = []
+        moves = self.moves(text)
+        for left, v, side, u in a["moves"][:6]:
+            hi, lo = (v, u) if side == "above" else (u, v)
+            kh, kl = xray.kind(p, hi, a["params"]), xray.kind(p, lo, a["params"])
+            if kh == "local" and kl == "local":
+                out += self._decl_before(text, p.nodes[hi]["name"], p.nodes[lo]["name"])
+            # Order moves of the lines that make either value (the first
+            # two lines each appears on): a temp is numbered where its
+            # value is computed.
+            want_lines = set()
+            for x in (hi, lo):
+                want_lines.update(sorted(a["lines"].get(x, ()))[:2])
+            for t, desc in moves:
+                mm = re.match(r"move line (\d+) ", desc)
+                if mm and int(mm.group(1)) in want_lines:
+                    out.append((t, f"xray ({left} left predicted): {desc}"))
+        uniq = {}
+        for t, d in out:
+            uniq.setdefault(t, d)
+        return [(t, d) for t, d in uniq.items() if t != text]
+
+    def xray(self, text: str, cost: int, rounds: int = 4) -> tuple[str, int]:
+        for _ in range(rounds):
+            if self.ev.time_left() <= 0:
+                break
+            vs = self.xray_variants(text)
+            if not vs:
+                break
+            costs = self.ev.many([t for t, _ in vs])
+            j = min(range(len(vs)), key=lambda k: costs[k])
+            self.log(f"xray: {len(vs)} targeted variants, best {costs[j]}")
+            if costs[j] >= cost:
+                break
+            text, cost = vs[j][0], costs[j]
+            self.consider(text, cost, vs[j][1])
+        return text, cost
+
     # -- mutate: spelling rewrites that keep behaviour
     def _decl_block(self, lines, infos, lo, hi) -> list[int]:
         idx = []
@@ -1253,7 +1346,7 @@ def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("func")
     ap.add_argument("--src")
-    ap.add_argument("--modes", default="pragma,type,wide,order,decl,mutate")
+    ap.add_argument("--modes", default="pragma,type,wide,order,decl,xray,mutate")
     ap.add_argument("--time", type=float, default=600)
     ap.add_argument("-j", "--jobs", type=int, default=2)
     ap.add_argument("--allow-store-reorder", action="store_true")
@@ -1301,6 +1394,7 @@ def main(argv):
     try:
         s = Search(a.func, text, ev, a.allow_store_reorder, log, a.type_params,
                    {n for n in a.freeze.split(",") if n})
+        s.outdir = outdir
         log(f"{a.func}: start {s.label(text, s.best_cost)}")
         last = [0.0]
 
@@ -1368,6 +1462,9 @@ def main(argv):
             if "decl" in modes:
                 s.mode = "decl"
                 t, c = s.decl(t, c)
+            if "xray" in modes:
+                s.mode = "xray"
+                t, c = s.xray(t, c)
             if "mutate" in modes:
                 s.mode = "mutate"
                 t, c = s.mutate(t, c)
