@@ -2247,7 +2247,11 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   object views at the original pointer-table offsets; a one-element
   trailing flag array was too small. Signed halfword grid scaling by32 can
   use bounded multiplication instead of a negative signed left shift. No
-  new matches; one preexisting match preserved.
+  new matches; one preexisting match preserved. Restored native
+  func_02029ef0 now has its own completed selected-spelling600-budget
+  search; unchanged source scores2 under the new accepted-line scorer
+  versus3 previously. This is scorer normalization, not a new source
+  improvement.
 - Batch 901 (near, 2/15): Keep full input words through bounds checks and
   packing. Unsigned additions before original halfword stores preserve
   word wrapping; signed-halfword coordinate multiplication by4096 stays
@@ -2274,6 +2278,67 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   received one serial600-second/-j2 safe search; natural exhaustion counts
   as completion. Last3 add authorized full32 local wide mode with explicit
   freezes. Workflow merges changed tool hashes during fourth/twelfth runs;
+  fresh final checks use current tools/sp1p5, transitions recorded. The
+  three restored native spellings now each have completed selected-
+  source600-budget searches. All15 final source hashes and current-scorer
+  score/check outputs verified; numerical reclassification is separate
+  from source changes.
+- Batch 905 (mid, 1/15): Retain the lowest valid aligned score: weighted
+  automatic winners11/-4 and10/+8 lose to valid baselines10/-8 and9/+16.
+  Preserve actual nested-call ABI and conditional untouched outputs; full
+  original ASM overrides Ghidra signatures and heuristic hidden-argument
+  warnings. Current-tool final checks preserve all14 own sources.
+  Upstream98fec is independently parent-verified MATCH124B, with no new A
+  credit.
+- Batch 904 (mid, 1/15): All15 covered; existingregistered660-byte sp1p6
+  MATCH separatelypreserved, no newcredit. One serial600-second-budget/-j2
+  safemode search per14unmatched seeds; new/reusedcounts
+  separatelyrecorded. Fixedmwcc originalmachinebehavior controls validity;
+  portability-only signedoverflow rewrites do not forcebaseline
+  replacement. Validbaselines win ties. Actualcallee ABI reviewed,
+  including source-first09650 and SIX/NINE/ELEVENword calls;
+  originalconditionaluninitialized andcapacitylimitations preserved. After
+  explicit resume, all15 current source hashes equal reviewed selected
+  candidates; fresh current-tool score/check passed unchanged. All14 pre-
+  pause searches reused honestly with zero new searches/variants after
+  resume; 909 remains prepared and unstarted pending root refill.
+- Batch 906 (mid, 0/15): Select lowest valid fixed-mwcc machine-equivalent
+  draft, preserving original fullword/byte register-shift behavior, ABI,
+  aliases and accesses; do not require portability-only rewrites. Actual
+  helper ABI and effects govern hidden-result structs, eight/twelve-word
+  renderer calls, indirect callbacks and cleanup/reload order; preserve
+  original conditional-uninitialized fields and aliases. All fifteen
+  selected seeds received required600-second-budget/-j2 safe searches
+  using pragma/wide/order/decl/mutate; natural exhaustion counts. Sixteen
+  total runs include the earlier bdd30 guarded10 auxiliary run plus the
+  separate selected raw6 run after fixedcompiler policy correction.
+  EarlierClaude180s evidence has no new time/variant credit. Tool merges
+  recorded by exact launch/after/final hashes.
+- Batch 907 (mid, 0/15): Independent local descriptor h0/h2/h4
+  initialization order reduced ov003_02137538 from17 to13 at exactsize
+  without changing escaping fields, calls, aliases or waits. Use full ASM
+  when Ghidra truncates at a falsely non-returning helper; refreshed full
+  ov004_02136d70 pseudocode confirms the existing complete
+  resource/wait/cleanup draft. Actual signatures override inferred
+  pseudocode argument counts. All15 selected functions have completed
+  required-budget safe searches and source-bound parent checks.
+  Interrupted d528 run was preserved and completed with a remaining-budget
+  cache-backed continuation; no duplicate full-run credit. No new matches.
+- Batch 914 (far, 0/1): Ghidra signatures and hidden-register warnings
+  require actual reaching-definition checks. Preserve native signed-
+  halfword state/timer semantics and earlier verified semantic repairs; do
+  not initialize unchecked original paths or add portability-only guards.
+- Batch 908 (mid, 0/12): Preserve fullword domains: signed32-range enum
+  local can change allocation while retaining every value; unsafe prior
+  midpoint narrowing remains rejected. Lowest valid aligned score wins;
+  valid baseline wins aligned ties. Weighted/raw candidates were read and
+  fresh score/check/hash verified before selection. ad48 coverage combines
+  preserved interrupted309s checkpoint with documented equivalent-tool300s
+  continuation; aggregate runtime/new-variant totals are conservative
+  lower bounds. Current-scorer baseline total158 to selected137: ad48
+  16to14,40fd0 16to2,33088 20to15. Other score changes reflect scorer
+  corrections and unchanged source hashes, not source improvements. All12
+  selected sources have parent hash-bound checks; no new matches.
   fresh final checks use current tools/sp1p5, transitions recorded.
 - Batch 934 (far-big, 0/1): Evidence, exact source/tool hashes, commands,
   parser/range proofs, reviews and final checks are in
@@ -2348,3 +2413,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   storage. Actual output helpers initialize every normal-return pointer,
   and the custom copy takes source, destination and length; no invented
   zero, fourth argument or allocation guard is added.
+- Batch 939 (far-big, 0/1): Under opt_lifetimes off in func_020e40bc only
+  some locals follow declaration order (pool/r6/q). Others (n, base) never
+  move with declaration position. A semantics-changing probe (an extra use
+  at the loop end, or a dropped use) shows which variable's liveness or
+  cost drives the colouring before you spend time on permutations. A local
+  assigned only inside `if (flag)` but read unconditionally later (here
+  pool) is live from function entry. That interferes with the param copies
+  (mp lost r5); adding `pool = 0` fixes the colours but emits an extra
+  mov. match.py align: useful. All 10 listed runs were real and pointed at
+  the right source lines (4 cmp/moveq runs = one reused local, the and
+  #255 = case-4 duplicated u32 store, case-15 hoist/schedule). It cannot
+  see register-class problems, which made up most of the remaining score
+  once the shape matched. It names the extra pool word but gives no hint
+  that neighbour+offset cannot produce it for an indexed load base.
+  Running it on a scratch file needs copying the file into src/ (it has no
+  file argument, unlike check/score).

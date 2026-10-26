@@ -64,12 +64,12 @@ void func_ov007_02140fd0(u8 *p)
     q.h24 = t.v[r5][r6];
     q.h2c = 0x803;
     func_02009594(&q, 0, 0x24);
+    q.w1c = 1;
+    q.wc = 0;
     q.b3 = 1;
     q.h12 = 0x8b;
     q.h12 -= 0x10;
     q.h12 -= 0x28;
-    q.wc = 0;
-    q.w1c = 1;
     q.h10 = 0x7fff;
     q.w4 = 0;
     q.w8 = 1;
