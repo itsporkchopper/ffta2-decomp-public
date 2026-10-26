@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 #include "types.h"
@@ -99,7 +100,7 @@ extern s32 func_ov008_02138e80(void);
 extern u16 *func_020b4e18(void *, s32);
 extern void *func_020a0c74(void);
 extern void func_020efae0(void *, void *, s32, void *);
-extern s32 func_020f151c(u32);
+extern s32 func_020f151c(s32);
 extern s32 func_0210a3d0(u32);
 extern void func_020b3be0(void *, s32, s32, s32);
 extern s32 func_0210aa3c(void);
@@ -125,7 +126,7 @@ extern s32 func_02107174(u32, u32, u32);
 extern void *func_020cb3bc(u32);
 extern void func_02107098(void *, void *, s32, s32, s32, s32);
 extern void func_02108d50(s32, s32);
-extern void func_02107634();
+extern void func_02107634(s32, s32);
 extern s32 func_ov008_02138f5c(void);
 extern void func_ov008_02138f08(s32);
 extern void func_021121f0(s32);
@@ -152,6 +153,13 @@ extern void func_020cae98(s32);
 
 void func_02108e84(A *a)
 {
+    s32 r4;
+    s32 r5;
+    O *r6;
+    O *r7;
+    O *r8;
+    s32 r10;
+    s32 r11;
     u16 b244[0x100];
     u16 b44[0x100];
     s32 sp40;
@@ -170,13 +178,7 @@ void func_02108e84(A *a)
     s32 sp10;
     u32 sp0c;
     u32 inp;
-    s32 r5;
-    O *r8;
-    s32 r4;
-    O *r6;
-    O *r7;
-    s32 r10;
-    s32 r11;
+    u32 lim;
 
     flag = 0;
     if (func_020caed0(0xc) == 0) {
@@ -478,12 +480,12 @@ L_9524:
             goto L_a148;
         }
         if (sp0c & 0x20) {
-            func_02107634(1);
+            func_02107634(1, -1);
             func_02108730(r7, (u8)data_02132410.f8->fa10, 1);
             goto L_a148;
         }
         if (sp0c & 0x10) {
-            func_02107634(0);
+            func_02107634(0, -1);
             func_02108730(r7, (u8)data_02132410.f8->fa10, 1);
             goto L_a148;
         }
@@ -648,7 +650,8 @@ L_9524:
             r4 = (u8)(r4 + 1);
             if (r4 + r10 == 0x63) goto L_9fb8;
         L_9f9c:
-            if ((u32)((r4 + 1) * r11) <= *(u32 *)((u8 *)func_020bd270() + 0x2000 + 0x5dc)) goto L_9f88;
+            lim = *(u32 *)((u8 *)func_020bd270() + 0x2000 + 0x5dc);
+            if ((u32)((r4 + 1) * r11) <= lim) goto L_9f88;
         L_9fb8:
             if (sp20 != 0) {
                 if (((It *)sp20)->b5 == 1) {
