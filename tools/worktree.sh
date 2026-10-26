@@ -20,19 +20,22 @@ if [ -z "$name" ] || [ $# -ne 1 ]; then
   echo "usage: sh tools/worktree.sh NAME" >&2
   exit 2
 fi
-link=$(dirname "$root")/ffta2-decomp-$name
+# The main checkout (this script may run from a worktree, whose real path
+# is inside the .noindex directory).
+main=$(cd "$root" && cd "$(git rev-parse --git-common-dir)/.." && pwd)
+link=$(dirname "$main")/ffta2-decomp-$name
 # A link left by an earlier `git worktree remove` of the same name.
 [ -L "$link" ] && [ ! -e "$link" ] && rm "$link"
 if [ -e "$link" ] || [ -L "$link" ]; then
   echo "$link already exists" >&2
   exit 1
 fi
-dir=$(dirname "$root")/ffta2-decomp-worktrees.noindex/$name
+dir=$(dirname "$main")/ffta2-decomp-worktrees.noindex/$name
 mkdir -p "$(dirname "$dir")"
-git -C "$root" worktree add -b "agent/$name" "$dir" main
+git -C "$main" worktree add -b "agent/$name" "$dir" main
 ln -s "$dir" "$link"
 for d in extract roms extern build baserom.nds; do
-  [ -e "$root/$d" ] && ln -s "$root/$d" "$dir/$d"
+  [ -e "$main/$d" ] && ln -s "$main/$d" "$dir/$d"
 done
-ln -s "$root/tools/bin" "$dir/tools/bin"
+ln -s "$main/tools/bin" "$dir/tools/bin"
 echo "$link -> $dir (branch agent/$name)"
