@@ -155,6 +155,17 @@ scalar param in its type mode (func_0207af50 widened back to u32 c, d:
 stack params are visible in the callee (`ldrb [sp, #frame+..]`); all 13
 unmatched drafts with such loads already declare them.
 
+## Stack slots
+
+The PPC StackFrame.c `assign_locals_to_memory` assigns memory to locals
+without a register in passes by size (at most 1, 2, 4, ... 512 bytes,
+then the rest), each pass walking the locals list (newest first) and
+giving ascending offsets from 0. ARM tests (build/research/vregs, sl.c and
+sp.c variants) agree: `int a, b, c` with all three address-taken gives c
+sp+0, b +4, a +8; `u8 a; s32 b; u16 c` gives a +0, c +2, b +4 in either
+declaration order; `char x[8]; int a; char y[3]` gives y +0, a +4, x +8;
+two spilled temps took +0 and +4 below `char buf[3]` +8 and `int t` +12.
+
 ## The instruction scheduler
 
 `scheduleinstructions` (0x4ff8c0) runs before register allocation (the
