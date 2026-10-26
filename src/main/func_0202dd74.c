@@ -10,12 +10,6 @@ typedef struct E {
 typedef struct { u8 pad[0x44]; u8 k; } Kd;
 typedef struct { u8 pad[0x6c]; s8 b0 : 1; } S6c;
 
-typedef struct {
-    u8 pad0[0x8];
-    u32 f8;
-    u32 pad_c;
-} Dummy;
-
 typedef struct O {
     u8 pad0[0x8];
     u32 f8;
@@ -59,7 +53,10 @@ extern void *func_02030338(u32, u32);
 extern void func_02009594(void *, u32, u32);
 extern u32 func_0202e9a8(O *, s32);
 
-#define POOL(SZ, K) \
+/* Allocate o->f14 list nodes of SZ bytes, zero them and link them into a
+ * doubly linked list (prev at +0x14, next at +0x18), tagging each with K. */
+#define POOL(SZ, K) { \
+    u8 *base; \
     base = func_02030338(o->f14 * (SZ), 0); \
     if (base == 0) goto fail; \
     func_02009594(base, 0, o->f14 * (SZ)); \
@@ -67,28 +64,33 @@ extern u32 func_0202e9a8(O *, s32);
     o->ff8 = 0; \
     o->f100 = 0; \
     o->ff4 = (u8 *)o->ffc; \
-    i = 0; zp = 0; zn = 0; kd = (K); \
+    i = 0; \
     goto c##K; \
-b##K: \
+b##K: { \
+    s32 off; \
     if (i == 0) { \
         off = i * (SZ); \
-        *(E **)(base + off + 0x14) = zp; \
+        *(E **)(base + off + 0x14) = 0; \
     } else { \
         off = i * (SZ); \
         *(E **)(base + off + 0x14) = (E *)(base + (i - 1) * (SZ)); \
     } \
     if (i == o->f14 - 1) { \
-        *(E **)(base + off + 0x18) = zn; \
+        *(E **)(base + off + 0x18) = 0; \
     } else { \
         *(E **)(base + off + 0x18) = (E *)(base + (i + 1) * (SZ)); \
     } \
-    *(u8 *)(base + off) = kd; \
+    *(u8 *)(base + off) = (K); \
+    } \
     i++; \
 c##K: \
     if (i < o->f14) goto b##K; \
+    } \
     break
 
-#define POOLP(SZ, K) \
+/* Same, with the node offset written inline (case 0xd6). */
+#define POOLP(SZ, K) { \
+    u8 *base; \
     base = func_02030338(o->f14 * (SZ), 0); \
     if (base == 0) goto fail; \
     func_02009594(base, 0, o->f14 * (SZ)); \
@@ -96,23 +98,24 @@ c##K: \
     o->ff8 = 0; \
     o->f100 = 0; \
     o->ff4 = (u8 *)o->ffc; \
-    i = 0; zp = 0; zn = 0; kd = (K); \
+    i = 0; \
     goto c##K; \
 b##K: \
     if (i == 0) { \
-        *(E **)(base + i * (SZ) + 0x14) = zp; \
+        *(E **)(base + i * (SZ) + 0x14) = 0; \
     } else { \
         *(E **)(base + i * (SZ) + 0x14) = (E *)(base + (i - 1) * (SZ)); \
     } \
     if (i == o->f14 - 1) { \
-        *(E **)(base + i * (SZ) + 0x18) = zn; \
+        *(E **)(base + i * (SZ) + 0x18) = 0; \
     } else { \
         *(E **)(base + i * (SZ) + 0x18) = (E *)(base + (i + 1) * (SZ)); \
     } \
-    *(u8 *)(base + i * (SZ)) = kd; \
+    *(u8 *)(base + i * (SZ)) = (K); \
     i++; \
 c##K: \
     if (i < o->f14) goto b##K; \
+    } \
     break
 
 #pragma opt_strength_reduction off
@@ -122,11 +125,6 @@ c##K: \
 u32 func_0202dd74(O *o, u8 *a1, Kd *a2, u32 a3, u32 a4, u32 a5, u32 a6, u8 *a7)
 {
     s32 i;
-    u8 kd;
-    s32 off;
-    E *zn;
-    E *zp;
-    u8 *base;
 
     data_02128b7c = o;
     func_0202e8c8(o, o->f0d);
