@@ -39,8 +39,10 @@ typedef struct O {
     u8 pad68f[0x694 - 0x68f];
     s16 h694;
     u8 pad696[0x79c - 0x696];
-    u8 b79c[1];
+    u8 b79c[256];
 } O;
+typedef struct { u8 pad[0x274]; T *row[256]; } Rows274;
+typedef struct { u8 pad[0x474]; T *row[256]; } Rows474;
 extern void func_02052f38(O *o, s32 v);
 extern void func_02052fbc(O *o, s32 v);
 extern void func_02050e28(O *o);
@@ -184,11 +186,11 @@ b1:
             col = 0x7fff;
             sel = (i == o->b68e) ? 9 : 0;
         }
-        o->a274[i]->c124 = col;
-        func_0204cd38(o->a274[i], sel);
-        if (o->a474[i] != 0) {
-            o->a474[i]->c124 = col;
-            func_0204cd38(o->a474[i], sel);
+        ((Rows274 *)o)->row[i]->c124 = col;
+        func_0204cd38(((Rows274 *)o)->row[i], sel);
+        if (((Rows474 *)o)->row[i] != 0) {
+            ((Rows474 *)o)->row[i]->c124 = col;
+            func_0204cd38(((Rows474 *)o)->row[i], sel);
         }
     }
     i++;
@@ -212,15 +214,15 @@ go:
     goto c2;
 b2:
     {
-        t = o->a274[i];
+        t = ((Rows274 *)o)->row[i];
         oy = o->y;
         ty = t->y;
         if (ty >= oy + a && ty + 0x10 <= oy + o->b16 - b) {
             t->b0 = 1;
-            if (o->a474[i] != 0) o->a474[i]->b0 = 1;
+            if (((Rows474 *)o)->row[i] != 0) ((Rows474 *)o)->row[i]->b0 = 1;
         } else {
             t->b0 = 0;
-            if (o->a474[i] != 0) o->a474[i]->b0 = 0;
+            if (((Rows474 *)o)->row[i] != 0) ((Rows474 *)o)->row[i]->b0 = 0;
         }
     }
     i++;

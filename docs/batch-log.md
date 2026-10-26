@@ -2169,6 +2169,17 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   build/reports/round_915_946/925/evidence.json. When CMPNE follows LSRS,
   track the incoming Z flag: BEQ can skip both the flag-clear path and the
   equal-type path.
+- Batch 902 (near, 2/10): For ov007_0213dca8, the helper is proven to
+  return 0..255: direct branch-local u16 output stores remove an
+  artificial signed temporary and let the compiler merge the common store,
+  while preserving the saved byte and alias-sensitive store order. This
+  matched 152 bytes. Validate declared output capacity and full-word ABI
+  against actual callees: the first function needs three 12-byte records,
+  and literal-tail wrappers can consume arguments or return live words
+  omitted by current C prototypes. Do not restore a narrowed input for a
+  lower score. For catalog-dependent bounds, verify original resource data
+  and helper behavior before adding guards or narrowing fields. Preserve
+  persistent buffers and side-effecting repeated calls.
 - Batch 926 (far-big, 0/1): Detailed unchanged source hashes, new-versus-
   prior variants, full call/layout audit and required search log are in
   build/reports/round_915_946/926/evidence.json. The permitted permuter
@@ -2206,3 +2217,23 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   explicit same-offset union can remove them while preserving payloads and
   widths; verify layouts, whole-object users and all bit patterns before
   adoption.
+- Batch 900 (near, 1/15): Preserve full byte row counts with complete
+  object views at the original pointer-table offsets; a one-element
+  trailing flag array was too small. Signed halfword grid scaling by32 can
+  use bounded multiplication instead of a negative signed left shift. No
+  new matches; one preexisting match preserved.
+- Batch 901 (near, 2/15): Keep full input words through bounds checks and
+  packing. Unsigned additions before original halfword stores preserve
+  word wrapping; signed-halfword coordinate multiplication by4096 stays
+  within signed32. No new matches; two preexisting matches preserved.
+- Batch 903 (mid, 0/15): Original ARM fullword arithmetic and full-byte
+  register shifts require explicit defined C semantics; preserve all
+  input/field domains even when repaired drafts score worse than invalid
+  baselines. Actual helper ABI and effects govern hidden-result structs,
+  eight/twelve-word renderer calls, indirect callbacks and cleanup/reload
+  order; preserve original conditional-uninitialized fields and aliases.
+  All15 chosen seeds received one serial600-second/-j2 safe search;
+  natural exhaustion counts as completion. Last3 add authorized full32
+  local wide mode with explicit freezes. Workflow merges changed tool
+  hashes during fourth/twelfth runs; fresh final checks use current
+  tools/sp1p5, transitions recorded.

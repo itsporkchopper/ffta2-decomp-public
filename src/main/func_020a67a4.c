@@ -40,14 +40,14 @@ body:
     yf = (float)yy;
     yf = yf * ((float)data_02130510.f1c0 / 4096.0f);
     d = (s32)(yf - (float)yy);
-    X = (s16)(x + (*(s16 *)((u8 *)t0 + off) - (A >> 1)));
-    Y = (s16)(y + ((y0 - (w >> 1)) + (s16)d));
+    X = (s16)((u32)x + (u32)(*(s16 *)((u8 *)t0 + off) - (A >> 1)));
+    Y = (s16)((u32)y + (u32)((y0 - (w >> 1)) + (s16)d));
     if (Y <= 0x100) {
         u32 fd = e->fd;
         u32 fe = e->fe;
-        u32 C = X << 23;
+        u32 C = (u32)X << 23;
         u32 D = C >> 7;
-        o.w = ((Y & 0xff) | (fl << 25)) | v4 | D | 0x300;
+        o.w = ((Y & 0xff) | ((u32)fl << 25)) | v4 | D | 0x300;
         o.h = (0x400 | fe) | (fd << 12);
         func_020a64fc(&o);
     }

@@ -91,7 +91,7 @@ void func_0202d250(u8 *o, s32 t)
     case 3:
         w1 = func_ov000_01ffe3bc(w1);
     }
-    s.x = w0 + w1;
+    s.x = (s32)((u32)w0 + (u32)w1);
     s.y = 0;
     s.z = 0;
     func_ov000_01ffd29c(&s, o + 0x6c);
