@@ -318,6 +318,11 @@ An after-allocation reschedule gives the ROM's order in func_02036590,
 func_0204c124 and func_020b3cf8 and removes some inversions in
 func_02034164, func_0209c930, func_020d4be0 and func_ov013_02133584.
 
+In the 43 "not ready yet" drafts the instruction holding the ROM's first
+one back is spread over kinds (blocker -> blocked: call -> alu 8, load ->
+alu 8, load -> load 7, load -> store 6, store -> alu 6, alu -> alu 5, ...;
+`build/research/notready_blockers.tsv`): no single mutation covers them.
+
 ### Score-2 one-moved-instruction drafts (15, census 2026-10-26)
 
 `xray.py sched` on each, deciding schedule of the first inverted pair:
