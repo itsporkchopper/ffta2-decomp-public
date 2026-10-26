@@ -12,19 +12,19 @@
 - 907 all15 searches/report finalized; no new matches.
 - Root911 serial search session97262; gate every seed on ready.json.
 - Runner: build/reports/codex_a_900_914_work/911/run_root_queue.py.
-- GPT-6.1 Sol High workers own909/910 and prepare912.
+- GPT-6.1 Sol High workers own909/910/912;909 then913.
 - 908 complete: three source gains, current baseline158 to selected137.
 - 909/910 all12 seeds prepared each; serial search refill authorized.
-- 911 root search active;912 worker next;913 queued; no unclaimed work.
+- 911 root and912 worker searches active;913 queued; no unclaimed work.
 - Inbox monitor session30276 polls3s without advancing shared read cursor.
 - Journal/state: build/reports/codex_a_900_914_work/inbox_monitor*.json*.
 - Read/answer msg.py regularly, before batches and idle.
 - When out of work, message claude and wait; do not start unclaimed work.
 - Fixed mwcc machine behavior is the target; avoid portable-only guards.
 - One new match this round: ov007_0213dca8,152bytes, already golden-gated.
-- Draft gains include908three and9105691c70→36 (8693559).
+- Draft gains include908three,9105691c70→36 (8693559),91185c0c22→20 (2bfbc8c).
 - Golden checkpoint bf879b6 verified; previous root landing cancelled before build.
-- Gated landing session83949 waiting; main30f8353 merged while queued.
+- Landing83949 building scratch20261026-002213; captured7a131ba.
 - Evidence: build/reports/codex_a_900_914_work/.
 - Manifest/progress: build/reports/codex_a_900_914_{state,progress}.json.
 - Root selects/copies/registers, ingests reports, claims done and commits.
