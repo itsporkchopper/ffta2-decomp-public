@@ -387,6 +387,10 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 - A repeated `i*stride` mul being CSEd: `ents[(u32)i].f` (batch 444:
   76 -> 8). Raw offsets as a typed array (`E e[6]; e[i].busy`) under
   lifetimes + loop_invariants + strength_reduction off (batch 424).
+- `i` in a lower register than the mul result (formerly open,
+  func_02031c98): a zero local stored in the body and re-set to 0 in
+  the loop test before each iteration, `if (i < 2) { z1 = 0; goto body;
+  }`, as sibling func_02032bb8 does (batch 947).
 
 ### Instruction order (scheduling)
 
@@ -788,8 +792,6 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   register, mwcc the reverse, or params sit below locals (batch 422's
   recipes solved three): func_020fe260, func_020faea8,
   func_020f2ec0, func_ov012_0213633c, func_02036f48.
-- Mul-indexed loop with `i` in a lower register than the mul result:
-  func_02031c98.
 - Register rotation of mul-loop temps, instruction order already right:
   func_02036590, func_02036690 (batch 412).
 - Loop-init `mov rI,#0` before an lsl/orr where the recipes above fail:
