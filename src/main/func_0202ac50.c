@@ -26,7 +26,7 @@ extern Mt *func_020f9acc(void);
 extern s32 func_02029d7c(s32 a);
 extern s32 func_02029dd8(s32 a);
 extern s32 func_02086670(s32 a);
-extern s32 func_020672ec(void);
+extern u32 func_020672ec(void);
 extern double _dflt(s32 a);
 extern s32 func_02017f20(double d);
 extern u8 *func_0205d828(u8 *a, s32 b);
@@ -46,7 +46,7 @@ extern void func_020021a8(void *a, void *b, void *c);
 
 #pragma opt_lifetimes off
 #define FIN out->x = loc.x; out->y = loc.y; out->z = loc.z; return 1
-#define ADD out->x += loc.x; out->y += loc.y; out->z += loc.z; return 1
+#define ADD out->x = (s32)((u32)out->x + (u32)loc.x); out->y = (s32)((u32)out->y + (u32)loc.y); out->z = (s32)((u32)out->z + (u32)loc.z); return 1
 s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
 {
     V loc;
@@ -59,8 +59,8 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
         if (func_0208f200()) {
             s16 sx, sy, sz;
             func_0208a5f0(&sx, &sy, &sz, 7, 7);
-            loc.x += (sx << 12) / 100;
-            loc.y -= (sy << 12) / 100;
+            loc.x = (s32)((u32)loc.x + (u32)((sx * 0x1000) / 100));
+            loc.y = (s32)((u32)loc.y - (u32)((sy * 0x1000) / 100));
             loc.z = func_02017f20(_dflt(loc.z) + 128.0 * (0.2 * _dflt(sz)));
         }
         func_02001ec0(out);
@@ -70,8 +70,8 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
         if (func_020f97d8() == 0) {
             s16 sx, sy;
             func_0208fac0(&sx, &sy);
-            loc.x += ((sx + 0x80) << 12) / 100;
-            loc.y -= ((sy + 0x60) << 12) / 100;
+            loc.x = (s32)((u32)loc.x + (u32)(((sx + 0x80) * 0x1000) / 100));
+            loc.y = (s32)((u32)loc.y - (u32)(((sy + 0x60) * 0x1000) / 100));
             loc.z = 0x14000;
         }
         FIN;
@@ -79,7 +79,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
         s16 sx, sy;
         func_0208fac0(&sx, &sy);
         if (func_020f97d8() == 0) goto L_6;
-        loc.y += 0x1eb8;
+        loc.y = (s32)((u32)loc.y + (u32)(0x1eb8));
         FIN;
     }
     case 8:
@@ -103,8 +103,8 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
                 q = self->f0f8;
             }
             func_0208a5f0(&vx, &vy, &vz, p, q);
-            loc.x += (vx << 12) / 100;
-            loc.y -= (vy << 12) / 100;
+            loc.x = (s32)((u32)loc.x + (u32)((vx * 0x1000) / 100));
+            loc.y = (s32)((u32)loc.y - (u32)((vy * 0x1000) / 100));
             loc.z = func_02017f20(_dflt(loc.z) + 0.2 * _dflt(vz));
         }
         *out = *m;
@@ -116,8 +116,8 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
             s16 vx, vy, vz;
             func_02026268(n, &p, &q);
             func_0208a5f0(&vx, &vy, &vz, p, q);
-            loc.x += (vx << 12) / 100;
-            loc.y -= (vy << 12) / 100;
+            loc.x = (s32)((u32)loc.x + (u32)((vx * 0x1000) / 100));
+            loc.y = (s32)((u32)loc.y - (u32)((vy * 0x1000) / 100));
             loc.z = func_02017f20(_dflt(loc.z) + 0.2 * _dflt(vz));
         }
         *out = *m;
@@ -182,8 +182,8 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
                     vv[2] += s2c;
                 }
             }
-            loc.x += (vv[0] << 12) / 100;
-            loc.y -= (vv[1] << 12) / 100;
+            loc.x = (s32)((u32)loc.x + (u32)((vv[0] * 0x1000) / 100));
+            loc.y = (s32)((u32)loc.y - (u32)((vv[1] * 0x1000) / 100));
             loc.z = func_02017f20(_dflt(loc.z) + 128.0 * (0.2 * _dflt(vv[2])));
         }
         *out = *m;
@@ -231,7 +231,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
     case 3: {
         u8 cnt = 0;
         s32 i;
-        s32 base;
+        u32 base;
         s32 minx, maxx, miny, maxy, maxz;
         s16 sx, sy, sz;
         base = func_020672ec();
@@ -264,9 +264,9 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
         sx = minx + (maxx - minx) / 2;
         sy = miny + (maxy - miny) / 2;
         sz = maxz;
-        loc.x += (sx << 12) / 100;
-        loc.y += ((-sy) << 12) / 100;
-        loc.z += func_02017f20(0.2 * _dflt(maxz << 7));
+        loc.x = (s32)((u32)loc.x + (u32)((sx * 0x1000) / 100));
+        loc.y = (s32)((u32)loc.y + (u32)(((-sy) * 0x1000) / 100));
+        loc.z = (s32)((u32)loc.z + (u32)(func_02017f20(0.2 * _dflt((s32)((u32)maxz << 7)))));
         *out = *m;
         ADD;
     }
