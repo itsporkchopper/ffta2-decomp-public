@@ -2766,21 +2766,41 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   blocks; declaring byte-valued params c/d as u8 matched (search.py
   narrows params only with --type-params, and a 26k-variant run without it
   found nothing).
-- Batch 975 (far-big, 0/1): func_02055ab0: two earlier batches had turned
-  common_subs off and used byte-offset spellings to compensate. Turning
-  common_subs back on and using plain o->arr[i].field indexing reproduced
-  the base hoist (reg+reg strb [base,off]), the separate mla/mul for each
-  field and the reuse of p14[i] across statements in one go. When the ROM
-  shows CSE across statements, try common_subs on before inventing
-  spellings. Under opt_lifetimes off in this function, declaration order,
-  dummy locals and the register keyword changed nothing. What decided the
-  r4/r5 colouring was which variable counts each loop, in particular the
-  loops whose bodies make calls. A scripted hill climb over each loop's
-  counter (i/j/x/y/z) took it from 252 to 21; flipping one loop at a time
-  shows which loop tips it. (p == 0 ? 0 : p->h) puts moveq before ldrhne
-  in a compound assignment; (p ? p->h : 0) puts ldrhne first. In an if (i
-  == 0) arm the ROM's direct [o,#imm] store means the source wrote the
-  literal [0] index, not [i].
+- Batch 975 (far-big, 1/1): func_02055ab0 (first pass, 188 -> 21): two
+  earlier batches had turned common_subs off and used byte-offset
+  spellings to compensate. Turning common_subs back on and using plain
+  o->arr[i].field indexing reproduced the base hoist (reg+reg strb
+  [base,off]), the separate mla/mul for each field and the reuse of p14[i]
+  across statements in one go. When the ROM shows CSE across statements,
+  try common_subs on before inventing spellings. Under opt_lifetimes off
+  in this function, declaration order, dummy locals and the register
+  keyword changed nothing. What decided the r4/r5 colouring was which
+  variable counts each loop, in particular the loops whose bodies make
+  calls. A scripted hill climb over each loop's counter (i/j/x/y/z) took
+  it from 252 to 21; flipping one loop at a time shows which loop tips it.
+  (p == 0 ? 0 : p->h) puts moveq before ldrhne in a compound assignment;
+  (p ? p->h : 0) puts ldrhne first. In an if (i == 0) arm the ROM's direct
+  [o,#imm] store means the source wrote the literal [0] index, not [i].
+  func_02055ab0 (follow-up, 21 -> 0): loops 9-11 x shared one variable
+  with the loop-6 inner counter. As one cross-loop vreg its degree was >=
+  K, so it waited for a later simplify sweep, was coloured early and took
+  sb ahead of the hoisted sp-array base temps. A block-local s32 x in each
+  of loops 9-11, declared before its sibling Q *q (so q has the lower vreg
+  number, is pushed first and drops x's degree below K), simplifies x in
+  sweep 1; it is coloured after the base temp and gets sl (21 -> 3).
+  Declared after q, or as one function-level z, it stays at degree >= K
+  and lands in r0 (84). func_02055ab0: the last 3 were ldrb t; add r1,t,#2
+  hoisted above strb t (t in r2) where the ROM keeps strb first and reuses
+  r1. The add is moved by mwcc's pre-RA scheduler, not an IR pragma: none
+  of 77 opt_* pragmas on/off changed it, nor other compiler versions.
+  Passing the literal 3 at the call (no alloc_kind local) together with u8
+  t matched; either change alone gave 3 or 37. Found by a scripted scan of
+  statement/local spellings over the straight-line block before the call.
+  Quick xray without the what-if analysis takes about 20 s instead of 12
+  min: call xray.run(func, src), xray.simulate(p, info=...) and
+  xray.rom_votes(...) and print only the mismatched vregs, sweep, degree
+  and neighbours. A vreg's neighbour list shows directly which overlap
+  keeps it at degree >= K.
 - Batch 984 (far-big, 1/1): func_020c670c (0x1c short, 153 -> 0): the ROM-
   only ldr/str were per-use reloads of spilled locals (a loop counter in a
   stack slot in the final loop, id reloaded for each of two stores, an s16
