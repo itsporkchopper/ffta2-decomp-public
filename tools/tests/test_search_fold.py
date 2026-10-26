@@ -202,3 +202,26 @@ class FoldAssignmentSafetyTests(unittest.TestCase):
         self.assertIsNone(self.fold("lt.small = 300;", "f(300);"))
         self.assertEqual(self.fold("lt.tcnt = b;", "f(1, b);"), "f(1, (lt.tcnt = b));")
         self.assertEqual(self.fold("lt.small = 0;", "*(u16 *)(q + 4) = 0;"), "*(u16 *)(q + 4) = (lt.small = 0);")
+
+
+class InlineSafetyTests(unittest.TestCase):
+    HDR = "typedef struct { s32 x, y; } E;\ntypedef struct { E arr[4]; } O;\nextern O glob;\n"
+
+    def inlines(self, body):
+        text = self.HDR + f"void subject(s32 n, O *o, u8 *q)\n{{\n{body}\n}}\n"
+        m = search.Search.__new__(search.Search)
+        m.func, m.asr = "subject", False
+        return [d for _, d in m._inline_locals(text.split("\n"), search.Source(text, "subject"))]
+
+    def test_types_must_agree(self):
+        self.assertTrue(self.inlines("    E *e = &o->arr[n];\n    e->x = 1;\n    e->y = 2;"))
+        self.assertFalse(self.inlines("    u8 *e = &o->arr[n];\n    e[1] = 1;\n    e[2] = 2;"))
+        self.assertFalse(self.inlines("    u8 t = n >> 8;\n    g(t);\n    g(t);"))       # truncation
+        self.assertFalse(self.inlines("    u32 t = 5;\n    g(t < n);\n    g(t);"))     # unsigned compare
+        self.assertTrue(self.inlines("    s32 t = n >> 8;\n    g(t);\n    g(t);"))
+
+    def test_uses_after_the_block_closes_need_a_fixed_address(self):
+        loop = "    s32 i, t;\n    u8 buf[8];\n    u8 *a;\n    for (i = 0; i < 4; i++) {\n        {}\n    }\n"
+        self.assertFalse(self.inlines("    s32 i, t;\n    for (i = 0; i < n; i++) {\n        t = i * 2;\n"
+                                      "    }\n    g(t);\n    g(t);"))
+        self.assertTrue(self.inlines(loop + "    {\n        a = buf + 2;\n    }\n    g(a);\n    g(a);"))

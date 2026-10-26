@@ -302,6 +302,158 @@ def _probe_sizes(prefix: str, exprs: list[str], mwcc: str) -> dict[str, int | No
     return {e: _PROBES[keys[e]] for e in exprs}
 
 
+_INT_RANGES = {"u8": (0, 0xff), "s8": (-0x80, 0x7f), "char": (-0x80, 0x7f), "u16": (0, 0xffff),
+               "s16": (-0x8000, 0x7fff), "short": (-0x8000, 0x7fff), "u32": (0, 0xffffffff),
+               "s32": (-0x80000000, 0x7fffffff)}
+_INT_ALIASES = {"int": "s32", "long": "s32", "BOOL": "s32", "fx32": "s32", "signed": "s32",
+                "unsigned": "u32"}
+
+
+class CTypes:
+    """Declared C types of the names a draft uses, as short strings: a
+    scalar (`u8`, `s32`, int-like aliases folded into `s32`) or `T*`.
+    Unknown (None) for bitfields, names declared with different types and
+    anything the line model cannot read."""
+
+    def __init__(self, lines: list[str], src):
+        self.decls: dict[str, set[str]] = {}
+        self.bitfields: set[str] = set()
+        for l in lines:
+            for stmt in re.split(r"[;{}]", strip_comment(l)):
+                stmt = re.sub(r"^\s*(?:extern|static)\s+", "", stmt)
+                for n in declared_names(stmt.strip()):
+                    self.decls.setdefault(n, set()).add(stmt.strip())
+                self.bitfields.update(re.findall(r"([A-Za-z_]\w*)\s*:\s*\d", stmt))
+        sig = " ".join(lines[src.def_idx:src.body[0]])
+        for part in _depth0_split(sig[sig.find("(") + 1:sig.rfind(")")], ","):
+            n = re.search(r"([A-Za-z_]\w*)\s*$", part)
+            if n:
+                self.decls.setdefault(n.group(1), set()).add(part.strip())
+
+    @staticmethod
+    def norm(t: str) -> str:
+        return _INT_ALIASES.get(t, t)
+
+    def of(self, e: str) -> str | None:
+        e = e.strip()
+        while e.startswith("(") and e.endswith(")") and _depth0_split(e[1:-1], ",") == [e[1:-1]] \
+                and self._balanced(e[1:-1]):
+            e = e[1:-1].strip()
+        if re.fullmatch(r"-?\s*(0[xX][0-9a-fA-F]+|\d+)", e):
+            return "s32"
+        if re.fullmatch(r"-?\s*(0[xX][0-9a-fA-F]+|\d+)[uU][lL]?", e):
+            return "u32"
+        cast = re.fullmatch(r"\(\s*(?:(?:const|volatile)\s+)*(\w+)\s*(\**)\s*\)\s*([\w&(].*)", e)
+        if cast and self._balanced(cast.group(3)):
+            return self.norm(cast.group(1)) + cast.group(2)
+        ops = self._top_binary(e)
+        if ops:
+            k, op = ops
+            a, b = self.of(e[:k]), self.of(e[k + len(op):])
+            if a is None or (b is None and op not in ("<<", ">>")):
+                return None
+            if a.endswith("*"):
+                return a if op in "+-" and b in _INT_RANGES else None
+            if op in ("<<", ">>"):
+                return self.promote(a)
+            if b.endswith("*"):
+                return b if op == "+" else None
+            pa, pb = self.promote(a), self.promote(b)
+            return "u32" if "u32" in (pa, pb) else "s32" if pa and pb else None
+        if e.startswith("&"):
+            t = self.of(e[1:])
+            return t + "*" if t else None
+        if e.startswith("*"):
+            t = self.of(e[1:])
+            return t[:-1] if t and t.endswith("*") else None
+        return self._lvalue(e)
+
+    @staticmethod
+    def promote(t: str | None) -> str | None:
+        if t == "u32":
+            return "u32"
+        return "s32" if t in _INT_RANGES else None
+
+    @staticmethod
+    def _balanced(e: str) -> bool:
+        depth = 0
+        for c in e:
+            depth += {"(": 1, ")": -1}.get(c, 0)
+            if depth < 0:
+                return False
+        return depth == 0
+
+    @staticmethod
+    def _top_binary(e: str):
+        """(index, op) of the lowest-precedence binary operator outside
+        brackets (the last one of its level: left associative)."""
+        levels = [("|",), ("^",), ("&",), ("<<", ">>"), ("+", "-"), ("*", "/", "%")]
+        depth, found = 0, {}
+        k = 0
+        while k < len(e):
+            c = e[k]
+            if c in "([":
+                depth += 1
+            elif c in ")]":
+                depth -= 1
+            elif depth == 0 and k > 0:
+                two = e[k:k + 2]
+                if two in ("<<", ">>"):
+                    found.setdefault(3, []).append((k, two))
+                    k += 2
+                    continue
+                if two in ("->", "&&", "||", "==", "!=", "<=", ">="):
+                    k += 2
+                    continue
+                prev = e[:k].rstrip()
+                if c in "|^&+-*/%" and prev and (prev[-1].isalnum() or prev[-1] in "_)]"):
+                    lvl = next(i for i, ops in enumerate(levels) if c in ops)
+                    found.setdefault(lvl, []).append((k, c))
+            k += 1
+        for lvl in range(len(levels)):
+            if lvl in found:
+                return found[lvl][-1]
+        return None
+
+    def fixed_address(self, e: str) -> bool:
+        """An address that never changes: `&` of an object reached through
+        `.` and constant subscripts only, or an array's name, plus or minus
+        a constant (`&w.e[0].h[0]`, `buf + 8`, `&glob`)."""
+        e = re.sub(r"\s+", "", e)
+        m = re.fullmatch(r"(&)?([A-Za-z_]\w*)((?:\.\w+|\[(?:0[xX][0-9a-fA-F]+|\d+)\])*)"
+                         r"(?:[-+](?:0[xX][0-9a-fA-F]+|\d+))?", e)
+        if not m or not (m.group(1) or not m.group(3)):
+            return False
+        ds = self.decls.get(m.group(2), ())
+        if len(ds) != 1:
+            return False
+        d = next(iter(ds))
+        obj = re.search(rf"(\**)\s*\b{m.group(2)}\s*(\[[^\]]*\])?", d)
+        if not obj or obj.group(1):
+            return False  # a pointer: its value can change
+        return bool(m.group(1)) or bool(obj.group(2))  # &object, or an array name
+
+    def _lvalue(self, e: str) -> str | None:
+        flat = re.sub(r"\[[^\[\]]*\]", "[]", e)
+        if not re.fullmatch(r"[A-Za-z_]\w*(?:\s*(?:\.|->)\s*\w+|\s*\[\])*", flat):
+            return None
+        names = re.findall(r"[A-Za-z_]\w*", flat)
+        subs = len(re.findall(r"\[\]", flat[flat.rfind(names[-1]):]))
+        if names[-1] in self.bitfields:
+            return None
+        found = set()
+        for d in self.decls.get(names[-1], ()):
+            m = re.search(rf"^(?:(?:const|volatile|static|extern|register)\s+)*(\w+)\s*(?:[^;]*?,\s*)?"
+                          rf"(\**)\s*{names[-1]}\s*((?:\[[^\]]*\])*)\s*(:)?", d)
+            if not m or m.group(4):
+                return None
+            depth = len(m.group(2)) + m.group(3).count("[") - subs
+            if depth < 0:
+                return None
+            found.add(self.norm(m.group(1)) + "*" * depth)
+        return found.pop() if len(found) == 1 else None
+
+
 _UNSIGNED_MAX = {"u8": 0xff, "u16": 0xffff, "unsigned char": 0xff, "unsigned short": 0xffff}
 _BINOPS = {"|": 0, "^": 1, "&": 2, "<<": 3, ">>": 3, "+": 4, "-": 4, "*": 5, "/": 5, "%": 5}
 
@@ -1508,6 +1660,31 @@ class Search:
             uses = [j for j in later if re.search(rf"\b{var}\b", body[j])]
             if len(uses) < 2:
                 continue  # one use: search's inline-temp mutation covers it
+            # Every use in the assignment's own block (not after it closes),
+            # no label between: each use then runs in the same pass as the
+            # assignment, with E's names unchanged (checked above).
+            ct = CTypes(lines, src)
+            level, ok = 0, True
+            for j in range(i, uses[-1] + 1) if not ct.fixed_address(expr) else ():
+                level += body[j].count("{") - body[j].count("}")
+                if level < 0 or (j > i and re.match(r"\s*(case\b|default\s*:|[A-Za-z_]\w*\s*:(?!:))", body[j])):
+                    ok = False
+                    break
+            if not ok:
+                continue
+            # The uses read E with E's type instead of var's: they must agree
+            # (a u8 local truncates, an int constant in a u32 local
+            # compares unsigned, a pointer's type scales arithmetic).
+            tv = ct.of(var)
+            if tv is None:
+                continue
+            num = re.fullmatch(r"(-?)\s*(0[xX][0-9a-fA-F]+|\d+)", expr)
+            if num:
+                v = int(num.group(2), 0) * (-1 if num.group(1) else 1)
+                if not (tv in _INT_RANGES and tv != "u32" and _INT_RANGES[tv][0] <= v <= _INT_RANGES[tv][1]):
+                    continue
+            elif ct.of(expr) != tv:
+                continue
             l2 = lines[:]
             lv = re.fullmatch(r"&\s*([A-Za-z_][\w.]*(?:\[[^\[\]]*\])*(?:(?:\.|->)\w+(?:\[[^\[\]]*\])*)*)", expr)
             plain = re.fullmatch(r"[A-Za-z_]\w*|-?(?:0[xX][0-9a-fA-F]+|\d+)", expr)
@@ -1592,61 +1769,25 @@ class Search:
     def _value_kept(lhs: str, rhs: str, lines: list[str], src) -> bool:
         """True when `(lhs = rhs)` has the value rhs had: rhs is 0, or a
         constant within lhs's type, or of a type whose range lhs's type
-        holds (u8 into s32, the same type). Types come from the
-        declarations of the last names in both chains; a bitfield, or a
-        name declared with different types, is unknown (False)."""
+        holds (u8 into s32, the same type). Unknown types (CTypes) give
+        False."""
         if re.fullmatch(r"0+[uUlL]*|0[xX]0+[uUlL]*", rhs):
             return True
-        decls: dict[str, set[str]] = {}
-        bitfields = set()
-        for l in lines:
-            for stmt in re.split(r"[;{}]", strip_comment(l)):
-                for n in declared_names(stmt.strip()):
-                    decls.setdefault(n, set()).add(stmt.strip())
-                bitfields.update(re.findall(r"([A-Za-z_]\w*)\s*:\s*\d", stmt))
-        sig = " ".join(lines[src.def_idx:src.body[0]])
-        for part in _depth0_split(sig[sig.find("(") + 1:sig.rfind(")")], ","):
-            n = re.search(r"([A-Za-z_]\w*)\s*$", part)
-            if n:
-                decls.setdefault(n.group(1), set()).add(part.strip())
-
-        def typ(e):
-            e = e.strip()
-            cast = re.fullmatch(r"\*\s*\(\s*(?:(?:const|volatile)\s+)*(\w+)\s*\*\s*\).*", e)
-            if cast:
-                return cast.group(1)
-            subs = len(re.findall(r"\[", re.sub(r".*[A-Za-z_]\w*", "", re.sub(r"\[[^\[\]]*\]", "[]", e), count=1)))
-            names = re.findall(r"[A-Za-z_]\w*", re.sub(r"\[[^\[\]]*\]", "", e))
-            if not names or e.startswith("*") or e.startswith("&") or names[-1] in bitfields:
-                return None
-            found = set()
-            for d in decls.get(names[-1], ()):
-                m = re.search(rf"^(?:(?:const|volatile|static|extern|register)\s+)*(\w+)\s*(?:[^;]*?[,\s*])?"
-                              rf"(\**)\s*{names[-1]}\s*((?:\[[^\]]*\])*)\s*(:)?", d)
-                if not m or m.group(4):
-                    return None
-                depth = len(m.group(2)) + m.group(3).count("[") - subs
-                found.add(m.group(1) if depth == 0 else f"{m.group(1)}{'*' * depth}")
-            return found.pop() if len(found) == 1 else None
-
-        ranges = {"u8": (0, 0xff), "s8": (-0x80, 0x7f), "char": (-0x80, 0x7f), "u16": (0, 0xffff),
-                  "s16": (-0x8000, 0x7fff), "short": (-0x8000, 0x7fff), "u32": (0, 0xffffffff),
-                  "s32": (-0x80000000, 0x7fffffff), "int": (-0x80000000, 0x7fffffff),
-                  "long": (-0x80000000, 0x7fffffff), "BOOL": (-0x80000000, 0x7fffffff),
-                  "fx32": (-0x80000000, 0x7fffffff)}
-        a = typ(lhs)
+        ct = CTypes(lines, src)
+        a = ct.of(lhs)
         if a is None:
             return False
         num = re.fullmatch(r"(-?)\s*(0[xX][0-9a-fA-F]+|\d+)[uUlL]*", rhs)
         if num:
             v = int(num.group(2), 0) * (-1 if num.group(1) else 1)
-            return a in ranges and ranges[a][0] <= v <= ranges[a][1]
-        b = typ(rhs)
+            return a in _INT_RANGES and _INT_RANGES[a][0] <= v <= _INT_RANGES[a][1]
+        b = ct.of(rhs)
         if b is None:
             return False
         if a == b:
             return True
-        return a in ranges and b in ranges and ranges[a][0] <= ranges[b][0] and ranges[b][1] <= ranges[a][1]
+        return (a in _INT_RANGES and b in _INT_RANGES and _INT_RANGES[a][0] <= _INT_RANGES[b][0]
+                and _INT_RANGES[b][1] <= _INT_RANGES[a][1])
 
     @staticmethod
     def _declarations(lines: list[str], src) -> dict[str, str]:
