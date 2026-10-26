@@ -2738,3 +2738,12 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   (for example (u32)k<32 before a 1<<k shift) adds a cmp/bcs that the ROM
   lacks. Match the ROM's unguarded shift; ARM register shifts of 32 or
   more give 0.
+- Batch 983 (far-big, 0/1): A non-folded index sequence add rK,rk,#1; add
+  rX,base,rK,lsl #3; strh [rX,#6] comes from named index temps (k1 = k +
+  1) under propagation off; inline p[k+1] folds to [base,#14] even with
+  common_subs off. Under lifetimes off, scratch temps in a loop body took
+  registers in definition order: computing four loaded values before the
+  index k moved them to sl/r9/lr/ip and k to r3 (31 -> 20). Swapping
+  if/else arms (call first, t = 0 in the else) changed the order of
+  hoisted loop constants (zero copy vs 0x1000) without changing branch
+  layout.
