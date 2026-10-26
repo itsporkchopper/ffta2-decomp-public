@@ -810,9 +810,10 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
   hoisted local solved others).
 - A stack-param spill placed before/after other prologue copies (batch
   457 fixed one with narrow types on unused stack params, `u8
-  a5, s8 a7`, found by search.py's type mode; try that first):
-  func_020c5758, func_020ea9b0, func_020743ac, func_020934d0,
-  func_0203dde0, func_020455fc, func_020a652c, func_020a67a4.
+  a5, s8 a7`, found by search.py's type mode; try that first; batch
+  948 matched two more by narrowing spilled params and locals):
+  func_020c5758, func_020ea9b0, func_020743ac, func_0203dde0,
+  func_020455fc, func_020a652c.
 - Swapped spill slots for two locals: func_020c4f6c, func_020c52a0
   (batch 420).
 - Large spill-heavy functions whose slots and callee-saved assignment
