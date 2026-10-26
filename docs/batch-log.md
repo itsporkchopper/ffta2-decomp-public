@@ -2324,3 +2324,16 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   function pool collapses and shifts the side-by-side. That adds about 18
   score units here: score 33 is 15 differing instructions (check: 18 units
   = 15 instructions + 3 relocation sites).
+- Batch 938 (far-big, 1/1): func_020d3f10: under lifetimes off, a loop
+  index sitting one register too low across many switch cases came from
+  the loop cursor being a fresh block-local; reusing the function-level Ec
+  *ec (same type, used in other cases) as the cursor moved i to r1 (110 ->
+  38). Store-forwarded reloads change scheduling/allocation: 'ec->h2 =
+  c.h[0]; ... x * (100 - ec->h2) / 100' (factor re-read from the stored
+  field in every lerp) fixed the mul/divide interleave and k register that
+  named temps (k = 100 - k) and every statement order could not; 's->p7c =
+  (Ec *)((u8 *)p + a + b); ec = s->p7c;' fixed the p78/p7c store order and
+  registers. Case-14 lerp shape: subtract into a/b/d/f, then 'x = x +
+  x*K/100' (+0x200/0x100 where the ROM adds after), store '0x200 - a' etc.
+  at the end; IR statement order did not change the schedule at all, only
+  data-dependency shape did.
