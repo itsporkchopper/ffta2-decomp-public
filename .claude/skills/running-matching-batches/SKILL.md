@@ -70,7 +70,11 @@ batch queue, running processes with elapsed time); rerun it to answer
    permuter in the background instead of another agent:
    `python3 tools/stragglers.py` lists them, then
    `python3 tools/permute.py sweep SECS JOBS FUNC...`; port score-0 outputs
-   by hand, `check`, `add`.
+   by hand, `check`, `add`. Also rerun each whole-ROM mutation trial
+   (`python3 tools/trial.py --list`, then `trial.py MUTATION -j 2`): it
+   writes improved drafts to `build/trial/MUTATION/` without touching
+   `src/`. Apply wins only for functions no running batch holds (`check`,
+   `add` or commit, attempts row); leave risky ones as attempts leads.
 
 ## Quick reference
 
