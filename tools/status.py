@@ -8,7 +8,7 @@ fetched), the landing lock and the last landing, agent branches with
 commits not yet on main, the batch queue (claim.py), unread messages per
 session (msg.py) and the matching
 processes running on this machine (search.py, permute.py, the permuter,
-land.sh/integrate.sh) with their elapsed time and working directory.
+land.sh/integrate.sh, the mwldarm link) with their elapsed time and working directory.
 Read-only.
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-PROC_RE = re.compile(r"tools/(search|permute|land|integrate)\.(py|sh)|permuter\.py")
+PROC_RE = re.compile(r"tools/(search|permute|land|integrate)\.(py|sh)|permuter\.py|mwldarm\.exe")
 
 
 def sh(*args: str, cwd: Path | None = None) -> str:
