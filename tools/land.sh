@@ -60,7 +60,8 @@ if ! (cd "$wt" && (sh tools/integrate.sh || sh tools/integrate.sh)) >"$log" 2>&1
   grep -E "Undefined|MISMATCH|rror" "$log" | head -20 >&2
   exit 1
 fi
-grep -E "^OK build|^total" "$log"
+awk -F'\t' '$4 ~ /arm9\.o$/ {printf "link %ds\n", ($2 - $1) / 1000}' "$wt/build/.ninja_log" >>"$log" 2>/dev/null || true
+grep -E "^OK build|^total|^link " "$log"
 git -C "$wt" add -A src config
 git -C "$wt" diff --cached --quiet || git -C "$wt" commit -q -m "config: apply symbol renames"
 new=$(git -C "$wt" rev-parse HEAD)
