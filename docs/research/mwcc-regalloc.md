@@ -210,6 +210,13 @@ read and write after write 0; an edge that already exists keeps its first
 latency. `xray.list_schedule` re-implements the pass and reproduces all 48
 after-allocation block schedules dumped from six drafts.
 
+Which blocks get the after-allocation pass: the pcode list routines
+(delete 0x4f8820, insert before 0x4f8870, insert after 0x4f88f0) clear
+the block's scheduled flag (block +0x2a bit 8), so any block that gains or
+loses an instruction after its first schedule is scheduled again:
+`rewritepcode` deleting a copy whose two sides got the same register,
+spill code, peephole changes.
+
 After-allocation reschedule (banjo, func_ov011_0213f77c): when the ROM's
 order for a block differs from ours and our build scheduled that block
 only before allocation, `xray.py sched` simulates the after-allocation
