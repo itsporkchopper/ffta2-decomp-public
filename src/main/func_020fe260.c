@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 typedef struct { u32 b0 : 1; u32 b1 : 1; u32 rest : 30; } Fu;
 typedef struct { s32 b0 : 1; s32 rest : 31; } Fs;
 typedef struct { u16 h0; u16 h2; u8 b4; u8 b5; u8 pad[2]; Fs f8; u32 fc; } D;
@@ -51,7 +52,6 @@ s32 func_020fe260(O *o, M *m)
     O *q;
     u32 v, k, w, h;
     u8 n;
-    s32 nn;
     s32 i;
     switch (m->type) {
     case 1:
@@ -153,17 +153,18 @@ s32 func_020fe260(O *o, M *m)
         if (a < b) goto b2;
     d2:
         if (a < b) break;
-        a = 0;
+        i = 0;
+        n = 5;
         goto c3;
     b3:
-        q = o->f94[a];
+        q = o->f94[i];
         if (q != 0) {
-            q->b7c = 5;
+            q->b7c = n;
             func_020b2658(q);
         }
-        a++;
+        i++;
     c3:
-        if (a < o->b86) goto b3;
+        if (i < o->b86) goto b3;
         q = o->f90;
         if (q != 0) {
             q->b7c = 5;
