@@ -2719,3 +2719,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   source/diff and native branch-pair proof; independent second-agent audit
   also found no input, memory or call changes. Fresh score/check source-
   bound; draft remains unregistered.
+- Batch 981 (far-big, 0/1): lifetimes off: a temp declared block-local
+  inside a macro or loop body that repeats in several loops is a separate
+  variable per copy; declaring it once at function level and sharing it
+  across the repeated loops moved whole register webs (func_02087060 203
+  -> 138, param copy r5 -> r7) lifetimes off: a local used in both switch
+  cases can push the long-lived param copy to the lowest callee-saved
+  register; check a's register after any cross-case merge before keeping
+  it lifetimes off: declaration order can be fully inert in one variable-
+  sharing state and decisive in another; re-test decl order after changing
+  which locals are shared
