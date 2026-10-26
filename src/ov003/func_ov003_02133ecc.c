@@ -31,11 +31,13 @@ extern void func_ov003_02133e80(E *, s32);
 
 void func_ov003_02133ecc(void)
 {
-    s32 i, j, k;
     s32 fl;
+    s32 k;
     E *e;
     u32 n;
+    s32 j;
     G *g;
+    s32 i;
 
     g = func_020e89a0();
     g->f9c &= ~2;
