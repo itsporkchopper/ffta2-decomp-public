@@ -54,7 +54,8 @@ Modes, in the order they run:
           `const` on extern data the function only reads, one at a time
           and all together (loads from const data are not ordered against
           stores: func_ov000_01ffd46c 34 -> 0); `A = E; f(.., E, ..);`
-          folded to `f(.., A = E, ..)` (a copy coloring deletes reschedules
+          folded to `f(.., A = E, ..)`; a once-assigned local holding an
+          address or local arithmetic inlined into all its uses (a copy coloring deletes reschedules
           the block after allocation: func_ov011_0213f77c 2 -> 0); a size for an unsized
           extern scalar array (`T x[];`), the gap to the next data symbol
           and twice it (accesses into incomplete arrays, or at or past half
@@ -1250,6 +1251,10 @@ class Search:
         #     makes the block scheduled again after allocation (banjo,
         #     func_ov011_0213f77c: f(8, self->b605 = 6, 1)).
         out += self._fold_assignments(lines, src)
+        # 12. inline a once-assigned local whose value is an address or
+        #     arithmetic on locals/params into all its uses (trial: 6 drafts
+        #     better, func_ov004_0213b74c 27 -> 2).
+        out += self._inline_locals(lines, src)
         return out
 
     def _split_postinc(self, lines: list[str], src) -> list[tuple[str, str]]:
