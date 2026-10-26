@@ -47,18 +47,23 @@ extern s32 func_02002b60(s32, s32);
 #define HU(p, o) (*(u16 *)((u8 *)(p) + (o)))
 #define H(p, o) (*(s16 *)((u8 *)(p) + (o)))
 #pragma opt_propagation off
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
 void func_020aa964(void)
 {
     struct { u32 sp8; V4 vt; V4 vb; V4 vc; V4 ve; } w;
     s32 t;
-    u8 *p;
     s32 i;
-    s8 k;
+    u8 *p;
+    s16 fd, fc, fb, fa;
+    s32 k, k1, k2, k3;
     s32 r4;
     s32 d, c, b, a;
     s32 v1, v2, v3, o;
     s32 d5, c5, b5, a5;
     vu16 *vc;
+    E28 *e;
     func_02102a44(0, -1);
     if (data_02130174.fc == 0) {
         func_02102d24();
@@ -176,10 +181,9 @@ void func_020aa964(void)
                 } else if (v3 < 0) {
                     data_0211d2ac.f40 = 0;
                     data_0211d2ac.f44 = 0;
-                    vc = (vu16 *)0x4000006;
                 w2:
-                    if ((s32)*vc < 0x60) goto w2;
-                    if ((s32)*vc > 0x96) goto w2;
+                    if ((s32)*(vu16 *)0x4000006 < 0x60) goto w2;
+                    if ((s32)*(vu16 *)0x4000006 > 0x96) goto w2;
                     func_020aa0cc();
                     if (data_0211d2ac.f8 != -1) {
                         func_02000c90(w.vb.q, 0x1000, 0x1000);
@@ -217,8 +221,10 @@ void func_020aa964(void)
             goto c6;
         b6:
             o = i * 0x28;
-            if (*(s32 *)((u8 *)data_02130c80 + o) == 6) {
-                func_020a652c(data_02130da0.fc + 0x238, (s16)(o + 0x1c), ((s32)((u32)((E28 *)((u8 *)data_02130c80 + o))->f20 << 4)) >> 16, -1, 2, -1);
+            e = (E28 *)((u8 *)data_02130c80 + o);
+            o += 0x1c;
+            if (*(s32 *)((u8 *)e) == 6) {
+                func_020a652c(data_02130da0.fc + 0x238, (s16)o, ((s32)((u32)e->f20 << 4)) >> 16, -1, 2, -1);
             }
             i++;
         c6:
@@ -267,47 +273,54 @@ void func_020aa964(void)
     H(p, 0x9e) = H(data_021301cc, 0x1e);
     t = func_02002b60(0x1000, data_02130510.f1b8);
     func_02000c90(w.vt.q, t, t);
-    a = ((s32)((u32)w.vt.q[1] << 12)) >> 16;
-    d = ((s32)((u32)w.vt.q[0] << 12)) >> 16;
-    b = ((s32)((u32)w.vt.q[2] << 12)) >> 16;
-    c = ((s32)((u32)w.vt.q[3] << 12)) >> 16;
-    H(p, 0x26) = -d;
-    HU(p, 0x2e) = (u16)a;
-    HU(p, 0x36) = (u16)b;
-    HU(p, 0x3e) = (u16)c;
-    H(p, 0xa6) = d;
-    HU(p, 0xae) = (u16)a;
-    HU(p, 0xb6) = (u16)b;
-    HU(p, 0xbe) = (u16)c;
+    fd = w.vt.q[0] >> 4;
+    fa = w.vt.q[1] >> 4;
+    fb = w.vt.q[2] >> 4;
+    fc = w.vt.q[3] >> 4;
+    H(p, 0x26) = -fd;
+    HU(p, 0x2e) = (u16)fa;
+    HU(p, 0x36) = (u16)fb;
+    HU(p, 0x3e) = (u16)fc;
+    H(p, 0xa6) = fd;
+    HU(p, 0xae) = (u16)fa;
+    HU(p, 0xb6) = (u16)fb;
+    HU(p, 0xbe) = (u16)fc;
     t = func_02002b60(0x1000, data_02130510.f1c0);
     func_02000c90(w.vt.q, t, t);
-    d = ((s32)((u32)w.vt.q[0] << 12)) >> 16;
-    a = ((s32)((u32)w.vt.q[1] << 12)) >> 16;
-    b = ((s32)((u32)w.vt.q[2] << 12)) >> 16;
+    fd = w.vt.q[0] >> 4;
+    fa = w.vt.q[1] >> 4;
+    fb = w.vt.q[2] >> 4;
+    fc = w.vt.q[3] >> 4;
+    H(p, 0x46) = -fd;
+    HU(p, 0x4e) = (u16)fa;
     i = 0;
-    c = ((s32)((u32)w.vt.q[3] << 12)) >> 16;
-    H(p, 0x46) = -d;
-    HU(p, 0x4e) = (u16)a;
-    HU(p, 0x56) = (u16)b;
-    HU(p, 0x5e) = (u16)c;
-    H(p, 0xc6) = d;
-    HU(p, 0xce) = (u16)a;
-    HU(p, 0xd6) = (u16)b;
-    HU(p, 0xde) = (u16)c;
+    HU(p, 0x56) = (u16)fb;
+    HU(p, 0x5e) = (u16)fc;
+    H(p, 0xc6) = fd;
+    HU(p, 0xce) = (u16)fa;
+    HU(p, 0xd6) = (u16)fb;
+    HU(p, 0xde) = (u16)fc;
     goto cl;
 bl:
     if (data_02130510.e[i].f24 != 0) {
-        if (data_02130510.e[i].f20 == 0) {
-            t = 0;
-        } else {
+        if (data_02130510.e[i].f20 != 0) {
             t = func_02002b60(0x1000, data_02130510.e[i].f20);
+        } else {
+            t = 0;
         }
         func_02000c90(w.vt.q, t, t);
+        a = w.vt.q[0] >> 4;
+        b = w.vt.q[1] >> 4;
+        c = w.vt.q[2] >> 4;
+        d = w.vt.q[3] >> 4;
         k = (i + 8) * 4;
-        ((Q8 *)p)[k].h = w.vt.q[0] >> 4;
-        ((Q8 *)p)[k + 1].h = w.vt.q[1] >> 4;
-        ((Q8 *)p)[k + 2].h = w.vt.q[2] >> 4;
-        ((Q8 *)p)[k + 3].h = w.vt.q[3] >> 4;
+        k1 = k + 1;
+        k2 = k + 2;
+        ((Q8 *)p)[k].h = a;
+        ((Q8 *)p)[k1].h = b;
+        ((Q8 *)p)[k2].h = c;
+        k1 = k + 3;
+        ((Q8 *)p)[k1].h = d;
     }
     i++;
 cl:
