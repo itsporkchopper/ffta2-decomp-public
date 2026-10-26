@@ -2581,3 +2581,24 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   loop test `if ((u32)((r4 + 1) * r11) <= *(u32 *)(f() + 0x25dc))` was
   fixed by loading the limit into its own local first (`lim = ...; if (...
   <= lim)`).
+- Batch 944 (far-big, 0/1): Original whole ASM overrides Ghidra guard
+  placement: ID8001 flagbyte load occurs before global==1 branch and must
+  be preserved. 02009650 R3 is assigned internally before every reachable
+  read; do not add fake fourthargument. 020ca7b4 really consumes
+  incomingR3 mask despite heuristic omission. A nested scalar switch can
+  preserve dispatch-before-bodies compare/BEQ layout; two onebyte output
+  declarations determine separate stackslots without changing actual
+  helper contracts. Parent read entire chosen source/diff and
+  independently verified source hash, score and check before copying.
+  Draft remains unregistered.
+- Batch 945 (far-big, 0/1): For this ROM, explicit goto-form polling and
+  final fill/sort/depth loops plus9/a/b physical block order restore exact
+  size and45directcall order before register search. Preserve dynamic
+  callbacks and fresh callback-slot reads. Keeping the pure
+  pixels=img+0x10 pointer matches ROM lifetime; img+8 offset still loads
+  before a4120 and signedhalf count after it. Preserve every global E-base
+  reload and depthtable load/store order. The original baseline already
+  emits the ROM two-load/first-store/third-load sequence, so no baseline
+  alias bug is claimed. Parent read entire chosen source/diff and
+  independently verified source hash, score and check before copying.
+  Draft remains unregistered.
