@@ -55,7 +55,17 @@ ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / "tools"
 SRC_DIR = ROOT / "tools/xray"
 ORIG_DIR = ROOT / "tools/bin/mwccarm/2.0/sp1p5"
-OUT_DIR = ROOT / "build/xray/2.0/sp1p5"
+def _hook_key() -> str:
+    """Hash of the hook source and the patch list: each worktree's
+    xray.py uses the compiler built from its own hook (build/ is shared,
+    and a dump format change must not reach an older parser)."""
+    import hashlib
+    h = hashlib.sha1((SRC_DIR / "hook.c").read_bytes())
+    h.update(repr(PATCHES).encode())
+    return h.hexdigest()[:12]
+
+
+OUT_DIR = ROOT / "build/xray/2.0/sp1p5"  # + hook key, see out_dir()
 WIBO = ROOT / "tools/bin/wibo"
 
 # Calls in colorinstructions (0x513ca0) that the hook takes over:
@@ -70,6 +80,10 @@ PATCHES = [
 ]
 
 REL_DIR32, REL_DIR32NB, REL_REL32 = 6, 7, 0x14
+
+
+def out_dir() -> Path:
+    return OUT_DIR / _hook_key()
 
 
 def align(v: int, a: int) -> int:
@@ -204,9 +218,10 @@ def build() -> Path:
     """Build build/xray/2.0/sp1p5/mwccarm.exe. build/ is shared by every
     worktree, so the exe is written under a temporary name and renamed:
     two first runs at once each produce a whole file."""
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    od = out_dir()
+    od.mkdir(parents=True, exist_ok=True)
     tag = f"{os.getpid()}"
-    obj = OUT_DIR / f"hook.{tag}.obj"
+    obj = od / f"hook.{tag}.obj"
     subprocess.run(["clang", "-target", "i386-pc-windows-msvc", "-O2", "-ffreestanding",
                     "-fno-stack-protector", "-fno-builtin", "-fno-asynchronous-unwind-tables",
                     "-c", str(SRC_DIR / "hook.c"), "-o", str(obj)], check=True)
@@ -214,15 +229,15 @@ def build() -> Path:
     obj.unlink()
     for f in ORIG_DIR.iterdir():
         if f.suffix.lower() == ".dll":
-            link = OUT_DIR / f.name
+            link = od / f.name
             try:
                 link.symlink_to(f)
             except FileExistsError:
                 pass
-    tmp = OUT_DIR / f"mwccarm.{tag}.exe"
+    tmp = od / f"mwccarm.{tag}.exe"
     tmp.write_bytes(exe)
-    os.replace(tmp, OUT_DIR / "mwccarm.exe")
-    return OUT_DIR / "mwccarm.exe"
+    os.replace(tmp, od / "mwccarm.exe")
+    return od / "mwccarm.exe"
 
 
 # -- dump parsing ----------------------------------------------------------
@@ -282,8 +297,9 @@ def parse(text: str):
             cur.blocks, sched = sched, []
             finals.append(cur)
         elif tag == "D":
-            col, crit = map(int, rest.split())
-            sched.append(dict(coloring=col, critical=crit, dag={}, order=[], decisions=[]))
+            f = rest.split()
+            sched.append(dict(coloring=int(f[0]), critical=int(f[1]), table=int(f[2], 16) if len(f) > 2 else 0,
+                              dag={}, order=[], decisions=[]))
         elif tag == "G":
             head, _, succ = rest.partition(":")
             f = head.split()
@@ -430,8 +446,8 @@ def run(func: str, src: Path | None, all_passes: bool = False):
         sys.exit(f"xray: {func} builds with mwccarm {compiler_for(func)}; the hook knows only 2.0/sp1p5")
     sym = load_symbols()[func]
     path = src or source_path(sym)
-    exe = OUT_DIR / "mwccarm.exe"
-    if not exe.exists() or exe.stat().st_mtime < (SRC_DIR / "hook.c").stat().st_mtime:
+    exe = out_dir() / "mwccarm.exe"
+    if not exe.exists():
         build()
     flags = " ".join(CC_FLAGS).split() + [x for d in include_dirs() for x in ("-i", str(ROOT / d))]
     if sym.mode == "thumb":
@@ -858,6 +874,90 @@ def sched_summary(func: str, src: Path | None = None) -> str:
     return ""
 
 
+def list_schedule(order: list, succ: dict, latency: dict, cycles: dict, rank: dict = None) -> list:
+    """scheduleblock (0x4ff750) in Python: `order` is the block in program
+    order, succ[p] = [(q, latency)]. Without `rank` it is the after-
+    allocation pass (no rank tie-break, no register-pressure mode).
+    Reproduces every after-allocation block schedule dumped so far."""
+    preds = {p: 0 for p in order}
+    for p in order:
+        for q, _ in succ[p]:
+            if q in preds:
+                preds[q] += 1
+    height = {}
+    for p in reversed(order):
+        height[p] = max([latency[p]] + [lat + height[q] for q, lat in succ[p] if q in height])
+    crit = max(height.values()) if height else 0
+    latest = {p: crit - height[p] for p in order}
+    earliest = {p: 0 for p in order}
+    out, left, counter, busy = [], list(order), 0, 0
+    limit = 64 * (len(order) + sum(cycles.values()) + sum(latency.values()) + 16)
+
+    def unc(p):
+        return sum(1 for q, _ in succ[p] if preds.get(q) == 1)
+    while left:
+        if busy == 0:
+            ready = [p for p in left if preds[p] == 0 and earliest[p] <= counter]
+            if ready:
+                node = ready[0]
+                for c in ready[1:]:
+                    if not (latest[node] > counter or latest[c] <= counter):
+                        continue
+                    if latest[node] > counter and latest[c] <= counter:
+                        node = c
+                    elif unc(c) != unc(node):
+                        node = c if unc(c) > unc(node) else node
+                    elif height[c] != height[node]:
+                        node = c if height[c] > height[node] else node
+                    elif rank is not None and rank[c] < rank[node]:
+                        node = c
+                for q, lat in succ[node]:
+                    if q in preds:
+                        preds[q] -= 1
+                        earliest[q] = max(earliest[q], counter + lat)
+                out.append(node)
+                left.remove(node)
+                busy = cycles[node]
+        counter += 1
+        if busy:
+            busy -= 1
+        if counter > limit:
+            raise ValueError("list_schedule: a dependency cycle")
+    return out
+
+
+def after_allocation(block: dict, args: dict) -> list:
+    """The order an after-allocation reschedule of a block scheduled only
+    before allocation would give: its dependencies plus the ones the
+    allocated registers add (read after write with the producer's
+    latency, write after read/write without)."""
+    dag = block["dag"]
+    order = [p for p in block["order"] if p in dag and p in args]
+    succ = {p: list(dag[p]["succ"]) for p in order}
+    defs, uses = {}, {}
+    for p in reversed(order):
+        regs = [(k, a) for k, a in enumerate(args[p]) if a[0] == 0 and a[1] == 0]
+        have = {q for q, _ in succ[p]}
+        for k, a in regs:
+            if a[2] & 2:
+                r = a[3]
+                for q in uses.get(r, []) + defs.get(r, []):
+                    if q not in have and q != p:
+                        succ[p].append((q, dag[p]["latency"] if k == 0 else 0))
+                        have.add(q)
+                defs[r], uses[r] = [p], []
+        for k, a in regs:
+            if a[2] & 1:
+                r = a[3]
+                for q in defs.get(r, []):
+                    if q not in have and q != p:
+                        succ[p].append((q, 0))
+                        have.add(q)
+                uses.setdefault(r, []).append(p)
+    return list_schedule(order, succ, {p: dag[p]["latency"] for p in order},
+                         {p: dag[p]["cycles"] for p in order})
+
+
 def sched_report(func: str, src: Path | None) -> int:
     """For each scheduled block: the first pair of instructions our
     schedule puts in the opposite order to the ROM, and why the scheduler
@@ -963,6 +1063,23 @@ def sched_report(func: str, src: Path | None) -> int:
             print("  the ROM's order needs the second ready by then: fewer or shorter dependencies "
                   "(e.g. its operand computed earlier, or a load/store it must follow removed), "
                   "or the first not ready yet")
+        if b["coloring"]:
+            args = {ptr: a for ptr, _, _, a in final.pcode}
+            try:
+                sim = after_allocation(b, args)
+            except ValueError:
+                sim = order
+            inv = lambda seq: sum(1 for i in range(len(seq)) for j in range(i + 1, len(seq))
+                                  if seq[i] in our_idx and seq[j] in our_idx and our_idx[seq[i]] in rom_of
+                                  and our_idx[seq[j]] in rom_of and rom_of[our_idx[seq[j]]] < rom_of[our_idx[seq[i]]])
+            now, then = inv(order), inv(sim)
+            if then < now:
+                print(f"  an after-allocation reschedule of this block (which our build does not run: nothing "
+                      f"changed it after coloring) leaves {then} of its {now} inverted pair(s)"
+                      + (" - the ROM's order" if then == 0 else ""))
+                print("  so the ROM's build changed this block after coloring, e.g. a value copied into another "
+                      "register that coalescing or a peephole later removed (banjo, func_ov011_0213f77c: "
+                      "'f(8, self->b605 = 6, 1)' instead of 'self->b605 = 6; f(8, 6, 1)')")
         # The two instructions' dependencies, both ways.
         dag = b["dag"]
         for label, p in (("first", xp), ("second", yp)):

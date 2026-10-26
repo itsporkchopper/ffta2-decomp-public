@@ -365,7 +365,7 @@ void xray_final(void *proc) {
  * next, +8 successors (+0 next, +4 node, +8 latency), +0xc pcode, +0x10
  * latency, +0x12 rank, +0x14 earliest, +0x16 latest (deadline), +0x18
  * height, +0x1a unscheduled predecessors.
- *   D coloring critical          a block's DAG after computedeadlines
+ *   D coloring critical table    a block's DAG after computedeadlines
  *   G pcode lat rank earliest latest height preds cycles: succ/lat ...
  *   O pcode...                   the block's order after scheduling */
 typedef void (*void_t)(void);
@@ -378,6 +378,16 @@ typedef s32 (*cycles_t)(u8 *);
 #define thumb_mode (*(u8 *)0x63d4fc)
 #define arm9_cycles ((cycles_t)0x4f5f90)
 #define arm9_cycles_thumb ((cycles_t)0x4f6080)
+#define mach_info (*(u8 **)0x616684)
+
+/* Issue cycles as the active machine table's issue function computes
+ * them (it stores them in its own state, so call the pure helper it
+ * uses): 0x5e7650 uses 0x4f5f90/0x4f6080, 0x5e761c 0x4f5bd0/0x4f5d80. */
+static s32 issue_cycles(u8 *pc) {
+	if ((u32)mach_info == 0x5e761c)
+		return thumb_mode ? ((cycles_t)0x4f5d80)(pc) : ((cycles_t)0x4f5bd0)(pc);
+	return thumb_mode ? arm9_cycles_thumb(pc) : arm9_cycles(pc);
+}
 
 void xray_dag(void) {
 	u8 *n, *sc;
@@ -388,6 +398,8 @@ void xray_dag(void) {
 	putd(coloring_flag);
 	putc_(' ');
 	putd(critical_path);
+	putc_(' ');
+	putx((u32)mach_info);
 	putc_('\n');
 	for (n = dag_head; n; n = *(u8 **)n) {
 		u8 *pc = *(u8 **)(n + 0xc);
@@ -406,7 +418,7 @@ void xray_dag(void) {
 		putc_(' ');
 		putd(*(s16 *)(n + 0x1a));
 		putc_(' ');
-		putd(thumb_mode ? arm9_cycles_thumb(pc) : arm9_cycles(pc));
+		putd(issue_cycles(pc));
 		putc_(':');
 		for (sc = *(u8 **)(n + 8); sc; sc = *(u8 **)sc) {
 			putc_(' ');
@@ -444,7 +456,6 @@ typedef u32 (*flag_t)(void);
 #define uncovering ((count_t)0x4ff560)
 #define high_pressure ((flag_t)0x4fea00)
 #define pressure_cost ((count_t)0x4fea30)
-#define mach_info (*(u8 **)0x616684)
 
 u8 *xray_select(u8 *head, u32 counter) {
 	u8 *n, *chosen;
