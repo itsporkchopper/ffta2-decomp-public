@@ -99,6 +99,24 @@ which colors it before everything pushed in earlier sweeps.
   without its overlaps with the `m` computation; moving the store of v
   before the `m` computation fixed the swap. The 2 left are scheduling.
 
+## Survey: the 56 same-shape drafts (2026-10-26)
+
+`census.py` "same shape" drafts (registers/slots only, 42 KB), each run
+through xray (`build/research/sameshape_xray.tsv`):
+
+- The simulation reproduces the compiler on all 56.
+- 5 have no traced vreg in the wrong register (their difference is stack
+  slots or untraced instructions).
+- Of the 51 with mismatches: 11 have one renumbering (or overlap change)
+  that leaves no traced mismatch, 27 have one that leaves fewer, 13 none.
+- Of the 9 single fixes inspected: 4 are "compute A's value after B's"
+  (temps), 3 cross-block local vs temp, 1 split range vs local, 1
+  "declare j before i" (func_ov003_02137538: applied, matched, 13 -> 0).
+- Field results: banjo matched func_020e40bc (far-big, 96 -> 0) by merging
+  values the ROM keeps in one register into one variable declared in ROM
+  order, after checking the merges on xray's graph; xray now has a merge
+  what-if. tooie's func_020f0518 led to the web rule above.
+
 ## Parameter widths (negative result)
 
 Narrow register params (u8/s8/u16/s16) are 447 of ~6600 scalar register
