@@ -47,12 +47,12 @@ and builds. Needs python3, ninja, arm-none-eabi binutils, git, curl.
 
 ```
 python3 tools/match.py brief FUNC     # start here: score, diff kind + guide sections, attempts row, board posts, flagged calls, siblings
-python3 tools/match.py info FUNC      # module, address, size, mode, source path
 python3 tools/match.py asm FUNC       # original disassembly
 python3 tools/match.py args FUNC      # per call: registers the ROM sets vs what the callee reads and the draft passes
 python3 tools/match.py diff FUNC      # kind of difference left: size, pool, registers, slots, schedule, mixed
 python3 tools/match.py lines FUNC     # source lines whose code differs; aim edits (and search.py --focus) there
 python3 tools/match.py regs FUNC      # variables in a different register than the ROM uses
+python3 tools/match.py align FUNC     # instructions only one side has, registers ignored: where a size gap comes from
 python3 tools/match.py siblings FUNC  # matched functions with similar callees and shape
 python3 tools/match.py check FUNC     # compile and diff against the ROM
 python3 tools/match.py score FUNC [variant.c]   # one number; 0 = match

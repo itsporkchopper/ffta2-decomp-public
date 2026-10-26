@@ -2,7 +2,8 @@
 
 Prints the function's info and score, the kind of difference left (and the
 guide sections for that kind, with line numbers), the source lines whose
-code differs, variables in the wrong register, its attempts.tsv row,
+code differs, the instructions only one side has once registers are
+ignored (align), variables in the wrong register, its attempts.tsv row,
 board posts and guide mentions naming it, the batches in batch-log.md that
 mention it, the calls `args` flags as likely hidden arguments, the top
 three siblings, whether Ghidra pseudocode is cached and earlier search.py
@@ -94,6 +95,12 @@ def report(func: str):
                 n = sum(len(v) for v in by_line.values())
                 print(f"  lines: {n} differing instruction(s) on source lines {shown}"
                       + (f", {len(pool)} literal-pool word(s)" if pool else "") + f" (match.py lines {func})")
+            except SystemExit:
+                pass
+        if v in ("size", "schedule", "mixed"):
+            import align
+            try:
+                print(f"  align: {align.summary(func, None, mwcc)} (match.py align {func})")
             except SystemExit:
                 pass
         if v in ("registers", "slots", "schedule", "mixed"):

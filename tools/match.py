@@ -18,6 +18,9 @@
     match.py siblings FUNC [N]    matched functions with similar callees and shape
     match.py lines FUNC [SRC]     the source lines whose instructions differ from the ROM
     match.py regs FUNC [SRC]      variables whose register the ROM uses differently
+    match.py align FUNC [SRC] [--ctx N] [--regs]
+                                  runs of ROM-only / ours-only instructions once registers,
+                                  slots and branch offsets are ignored (structural gaps)
     match.py next [MODULE] [N]    list unmatched functions, smallest first
 
 A function matches when every byte equals the original, except at relocation
@@ -518,6 +521,12 @@ def main(argv):
     elif op == "regs":
         import regvars
         return regvars.report(argv[1], Path(argv[2]) if len(argv) > 2 else None, mwcc)
+    elif op == "align":
+        import align
+        rest = argv[2:]
+        ctx = int(rest[rest.index("--ctx") + 1]) if "--ctx" in rest else 2
+        pos = [a for k, a in enumerate(rest) if not a.startswith("--") and (k == 0 or rest[k - 1] != "--ctx")]
+        return align.report(argv[1], Path(pos[0]) if pos else None, mwcc, ctx, "--regs" in rest)
     elif op == "lines":
         import srclines
         return srclines.report(argv[1], Path(argv[2]) if len(argv) > 2 else None, mwcc)
