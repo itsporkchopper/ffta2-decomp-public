@@ -217,6 +217,12 @@ loses an instruction after its first schedule is scheduled again:
 `rewritepcode` deleting a copy whose two sides got the same register,
 spill code, peephole changes.
 
+search.py's mutate mode folds `A = E;` into the next statement's use of
+E as `(A = E)`, which creates such a copy. Tried on all 140 drafts with a
+candidate: func_ov008_02137bdc matched (2 -> 0), func_ov000_01ffaf78
+61 -> 50, func_ov000_01ffcab4 79 -> 78; it also finds banjo's
+func_ov011_0213f77c fix from the pre-fix draft.
+
 After-allocation reschedule (banjo, func_ov011_0213f77c): when the ROM's
 order for a block differs from ours and our build scheduled that block
 only before allocation, `xray.py sched` simulates the after-allocation
