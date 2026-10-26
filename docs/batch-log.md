@@ -2728,3 +2728,16 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   temp (7->2). Which copy of a hoisted mul constant (mov fp,#K; mov r0,fp)
   each mul/mla gets follows source order: computing the else-arm sum into
   a u8 temp before off = k*0x28 matched (2->0).
+- Batch 982 (far-big, 0/1): func_0208d128: #pragma opt_loop_invariants off
+  reproduces per-iteration field reloads in loop tests, yet mwcc still
+  hoists an address base written inline at the use
+  (FWAT((FW*)((u8*)s+0x12), col) in the loop body); that compiler temp
+  lands at the preheader end after constant copies and is coloured before
+  small user webs, unlike a named pointer local (26 -> 19). In paired
+  if/else arms calling one inline initializer, assigning inside the
+  argument, (t = s->f4) + K, changed which loads mwcc hoists above the
+  branch and fixed the w-arm allocation in all cases (76 -> 33). One
+  shared inline storing fields in struct order beat per-case store orders
+  (the scheduler reorders stores itself); NitroSDK G3_TexCoord/G3_Vtx
+  inlines fed by s32 block locals loaded first matched the GX vertex loop
+  at exact size.
