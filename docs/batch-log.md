@@ -2448,3 +2448,14 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   improvements:4e4ac44to36/-8,5691c70to36/-4. Current-scorer baseline
   total836 to selected794; frozen835 difference is separately recorded,
   not source gain. All12 parent checks source-bound; no new matches.
+- Batch 911 (far, 0/12): All12 audited seeds completed required600-second-
+  budget serial safe searches; natural exhaustion recorded. Seven source
+  improvements reduce current-scorer seed total831 to793; historical
+  scorer changes receive no source-gain credit. Private fullsigned32
+  enum/long spellings change allocation without narrowing. The matrix
+  duplicate source assignment is compiler-eliminated: exactly one original
+  output store remains; full input snapshots precede outputs even with
+  overlap. Macro-body free-address names cr/cg/cb were explicitly frozen
+  for866b4 before the escape fix landed. Tool/runtime epochs and wrapper
+  cutover are recorded; no duplicate search credit for metadata-only
+  updates.

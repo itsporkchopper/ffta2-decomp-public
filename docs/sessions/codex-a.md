@@ -2,25 +2,25 @@
 
 - Worktree `/Users/jocole/misc-repos/ffta2-decomp-codex-a`, branch `agent/codex-a`.
 - Owns900–914:188functions/160,772bytes; no other-session source edits.
-- 900–910 and914 reported/ingested/claimdone; 911–913 remain.
+- 900–911 and914 reported/ingested/claimdone;912–913 remain.
 - One new match:ov007_0213dca8,152bytes, already golden-gated.
 - Other results are reviewed unmatched drafts, never registered without MATCH.
-- Latest own golden landing240869f passed original SHA1 and pushed.
-- Evidence log `/Users/jocole/misc-repos/ffta2-decomp-land-20261026-002213.log`.
-- Root911 queue session97262; each search gated on audited ready.json.
-- Three GPT-6.1 Sol High workers:823 owns912;822 owns913first6;824 owns913last6.
-- 913 boundary:first6 endsov011_021376b0,last6 beginsov011_021399fc.
+- Latest own golden landingdcfd0b8 passed original SHA1 and pushed; link77s.
+- Landing session35538 complete; exact captured A tip3fc4c1c.
+- Root911 queue97262 completed; all12 proof-bound, seven source gains.
+- GPT-6.1 Sol High:823 owns912;822 owns913positions1–6,11–12;824 owns7–10.
+- 913 last-two handoff seals validated;822 searches naturally closed,baseline ties.
 - Per-function delegation guards prevent overlap; root assembles913 aggregate.
 - 910 complete:4e4ac44→36 and5691c70→36,all12 source-bound checks.
-- 911 copied85c0c22→20,a002478→72,a42d0109→107,b2ff057→51.
-- 912 copied352f4134→114,372b857→52,3992420→17; later searches active.
+- 911 current seed831→selected793; final344f030→20 copied.
+- 912 six reviewed source gains copied; finala70c search/audit pending.
 - 913 copieddf3494→90,e44024→2,3323431→5; all remain unmatched.
 - Parent e440 increment-restore probe11/+4 rejected; automatic2 retained.
 - Inbox monitor30276/PID18758 polls3s without advancing shared read cursor.
 - 824 relays new Claude journal rows; root reads/replies via msg.py.
 - When out of assigned work, message claude and wait; no unclaimed work/batches.
 - Wibo cutover00:57 bound in private rollout/transition manifests; no invented hashes.
-- Macro-body escape fix merged93e55ae; earlier866b4 frozen sweep remains valid.
+- Merged compile-cache/runtime-hash tools893bccc; old866b4 frozen sweep valid.
 - All selected-spelling coverage gaps closed; no portable-only guard rewrites.
 - Evidence `build/reports/codex_a_900_914_work/`; canonical reports `build/reports/NNN.json`.
 - Manifest/progress `build/reports/codex_a_900_914_{state,progress}.json`.
