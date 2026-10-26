@@ -1,6 +1,7 @@
-#include "types.h"
-#pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
+#include "types.h"
 typedef struct { u16 id; s8 b2; s8 b3; } E;
 extern E *func_020f1234(u32, s32 *);
 extern void func_02009650(void *, void *, u32);
@@ -8,7 +9,6 @@ extern void func_02009594(void *, u32, u32);
 void func_020f12a4(u32 a)
 {
     s32 n;
-    s32 m;
     E *p;
     s32 i;
     E *q;
@@ -18,12 +18,11 @@ void func_020f12a4(u32 a)
     cnt = 0;
     q = p;
     i = 0;
-    m = n;
     goto c1;
 b1: if (q->b3 > 0) cnt++;
     i++;
     q++;
-c1: if (i < m) goto b1;
+c1: if (i < n) goto b1;
     if (cnt == 0) return;
     z = 0;
     i = 0;

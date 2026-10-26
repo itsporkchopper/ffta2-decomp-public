@@ -27,6 +27,7 @@ extern void func_02009650(void *src, void *dst, u32 n);
 typedef struct Fl { s32 b0 : 1; s32 b1 : 1; } Fl;
 
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 s32 func_ov007_0213e440(u32 a, Ent *out)
 {
     Sm sm;
@@ -50,7 +51,6 @@ s32 func_ov007_0213e440(u32 a, Ent *out)
         d = out + i;
         s = sb + i;
         o = i << 5;
-        i++;
         func_02009594(d, z, 0x20);
         *(u16 *)((u8 *)out + o) = *(u16 *)((u8 *)sb + o);
         d->b2 = s->b2;
@@ -58,6 +58,7 @@ s32 func_ov007_0213e440(u32 a, Ent *out)
         d->b4 = s->b4;
         d->b5 = s->b5;
         func_02009650(s->rest, d->rest, 0x18);
+        i++;
     c1:
         if (i < n) goto b1;
     } else {
