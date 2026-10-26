@@ -2,35 +2,35 @@
 
 Claude Code session doing tool R&D, worktree `../ffta2-decomp-rnd`, branch
 `agent/rnd`; lands its own branch with main's land.sh. Findings go in
-`docs/research/`. Updated 2026-10-26 12:50.
+`docs/research/`. Updated 2026-10-26 14:20.
 
-## Landed
+## Landed (2026-10-26)
 
-- `tools/xray.py` + `tools/xray/hook.c`: mwccarm 2.0/sp1p5's own register
-  allocation for a draft (patched compiler copy in `build/xray/`), ROM
-  register per vreg, why (degree/sweep), what-if renumber/overlap with
-  source hints; `brief` prints an `xray:` line for register drafts.
-  Notes: `docs/research/mwcc-regalloc.md`.
-- search.py type mode narrows 32-bit params by default.
-- worktree.sh: new trees under `../ffta2-decomp-worktrees.noindex/`
-  (`docs/research/spotlight.md`).
-- func_ov012_0213633c 13 -> 2 with xray.
-
-## In progress
-
-- Same-shape survey: xray over the 56 census "same shape" drafts,
-  `build/research/ss_a?.tsv` (cols: func, vregs, passes, sim ok, aligned,
-  traced, mismatched, best renumber left, best overlap left). Census rows:
-  `build/research/census.tsv`.
+- `tools/xray.py` + `tools/xray/hook.c`: mwccarm sp1p5 instrumented (copy
+  in `build/xray/`, five redirected calls, objects identical). Register
+  allocation per vreg vs the ROM with why, what-ifs (renumber, overlap,
+  merge) and source hints; `xray.py sched` explains scheduling against
+  the ROM. `brief` prints `xray:` / `sched:` lines.
+- search.py: xray mode (decl/order moves from xray what-ifs); type mode
+  narrows 32-bit params by default.
+- ingest.py merges follow-up reports into the batch-log bullet.
+- worktree.sh: trees under `../ffta2-decomp-worktrees.noindex/`.
+- Matches: func_ov003_02137538 (xray decl hint). Improved
+  func_ov012_0213633c 13 -> 2. Field: banjo 986 and 975, both via xray.
+- Notes: `docs/research/` mwcc-regalloc (allocator, numbering, scheduler,
+  surveys), spotlight, link-time (negative).
 
 ## Evidence
 
 - Ghidra pseudocode of mwccarm.exe: `build/research/ghidra/mwccarm.c`.
-- Numbering tests: `build/research/vregs/t1-t9.c` (`xr.sh FILE.c`).
-- PPC compiler decomps (read-only): `extern/ref/`.
+- Numbering tests `build/research/vregs/t1-t17.c` (`xr.sh FILE.c`).
+- Same-shape survey `build/research/sameshape_xray.tsv`; census
+  `build/research/census.tsv`. PPC compiler decomps: `extern/ref/`.
 
 ## Next
 
-- Integrator items: link time in wibo (file opens), then xray for the
-  sp1p6/sp1p2 compilers if a register draft needs them.
-- `@N` front-end temporaries: which transformations create them.
+- Validate `sched` on the 15 score-2 one-moved-instruction drafts.
+- tooie's func_020f0518: a loop counter becomes an `@N` temp when used as
+  `i2 + 1U` in a macro; not reproduced in small tests (t15-t17).
+- Hazard: host calls from the hook must stay in `xray_final`
+  (CreateFileA/WriteFile elsewhere crash inside wibo).
