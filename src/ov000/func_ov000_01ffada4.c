@@ -25,7 +25,7 @@ void func_ov000_01ffada4(void)
 {
     u32 i;
     ElemB *e;
-    ElemA *ea;
+    ElemB *e3;
     vu32 *g = (vu32 *)0x4000440;
     u32 z = 0;
     g[0] = z;
@@ -55,10 +55,10 @@ c2:
     i = 0;
     goto c3;
 b3:
-    e = data_027e1070->b + i;
-    if (e->type == 0x12) goto n3;
-    func_02007b7c(e->a, e->b);
-    func_01ff85b8(3, e->a, e->b);
+    e3 = data_027e1070->b + i;
+    if (e3->type == 0x12) goto n3;
+    func_02007b7c(e3->a, e3->b);
+    func_01ff85b8(3, e3->a, e3->b);
 n3:
     i++;
 c3:

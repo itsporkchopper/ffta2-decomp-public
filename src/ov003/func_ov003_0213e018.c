@@ -24,9 +24,10 @@ void func_ov003_0213e018(void)
     s32 i;
     s32 id1;
     s32 sel;
-    s32 mode = 0;
+    s32 mode;
     s32 k;
     sel = func_020d0c50(0x16);
+    mode = 0;
     data_ov003_0213f0a0->sel[0] = sel;
     data_ov003_0213f0a0->cnt = 1;
     data_ov003_0213f0a0->cur = 0;

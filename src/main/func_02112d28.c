@@ -118,7 +118,6 @@ s32 func_02112d28(u8 *o)
     s32 last;
     s32 *pB;
     s32 *pf;
-    u16 *pe;
     s32 *pA;
     u8 *pbuf;
     u16 *pc;
@@ -178,13 +177,12 @@ cond1:
     i = 0;
     pc = &w.ents.e[0].h[2];
     pA = w.s1.A;
-    pe = &w.ents.e[0].h[0];
     pf = w.fl;
     pB = w.s1.B;
     goto cond2;
 body2:
     pA[i] = func_020850f8(*(u16 *)((u8 *)pc + i * 8), 0, 0);
-    pB[i] = func_020850f8(*(u16 *)((u8 *)(pe + i * 4) + pf[i] * 2), 0, 0);
+    pB[i] = func_020850f8(*(u16 *)((u8 *)((&w.ents.e[0].h[0]) + i * 4) + pf[i] * 2), 0, 0);
     i = i + 1;
 cond2:
     if (i < w.s1.n) goto body2;
@@ -231,7 +229,7 @@ cond2:
             d = (s32)((u32)st - 0xc);
             pf[idx] = pf[idx] ^ 1;
             if ((u32)d <= 1) func_020a2ae8(1);
-            func_02056700(w.h1, idx, func_020850f8(*(u16 *)((u8 *)(pe + idx * 4) + pf[idx] * 2), 0, 0), 1);
+            func_02056700(w.h1, idx, func_020850f8(*(u16 *)((u8 *)((&w.ents.e[0].h[0]) + idx * 4) + pf[idx] * 2), 0, 0), 1);
             last = 0xfe;
         }
         if (idx == last && (u32)d > 1) goto skip;

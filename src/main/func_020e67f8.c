@@ -95,7 +95,6 @@ void func_020e67f8(void)
     u32 w;
     u32 hh;
     u16 B;
-    s16 t0;
     s16 t1;
     s16 s0;
     s16 s1;
@@ -143,20 +142,19 @@ body:
         B = hh >> 1;
         Y = (q ? q->h2 : 0) << 12;
         func_0206dfac(e->f4, buf);
-        t0 = Y >> 8;
         t1 = (Y + (hh << 12)) >> 8;
         REG(0x4000444) = 0;
         Trans(buf[0] - sx, buf[1] + e->b1e - sy - 0x20, -(0xa000 - buf[2] * 10));
         s0 = X >> 8;
         Scale(e->f18, e->f18, 0x1000);
-        TC(s0, t0);
+        TC(s0, (Y >> 8));
         Vtx(-A, -B, 0);
         TC(s0, t1);
         Vtx(-A, B, 0);
         s1 = (X + (w << 12)) >> 8;
         TC(s1, t1);
         Vtx(A, B, 0);
-        TC(s1, t0);
+        TC(s1, (Y >> 8));
         Vtx(A, -B, 0);
         REG(0x4000448) = 1;
     }

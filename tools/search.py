@@ -53,7 +53,10 @@ Modes, in the order they run:
           two; func_020e40bc 108 -> 102, func_020a88d8 180 -> 167);
           `const` on extern data the function only reads, one at a time
           and all together (loads from const data are not ordered against
-          stores: func_ov000_01ffd46c 34 -> 0); a size for an unsized
+          stores: func_ov000_01ffd46c 34 -> 0); `A = E; f(.., E, ..);`
+          folded to `f(.., A = E, ..)`; a once-assigned local holding an
+          address or local arithmetic inlined into all its uses (a copy coloring deletes reschedules
+          the block after allocation: func_ov011_0213f77c 2 -> 0); a size for an unsized
           extern scalar array (`T x[];`), the gap to the next data symbol
           and twice it (accesses into incomplete arrays, or at or past half
           the declared size, are taken as maybe-aliased: banjo,
@@ -235,6 +238,9 @@ def narrowed_params(before: str, after: str, func: str) -> list[str]:
             out.append(f"{b} -> {a.split()[0]}")
     return out
 
+
+C_WORDS = {"sizeof", "u8", "s8", "u16", "s16", "u32", "s32", "int", "char", "short", "long", "unsigned",
+           "signed", "void", "const", "volatile", "struct", "fx32"}
 
 # `extern T name[];` with no size.
 UNSIZED_EXTERN_RE = re.compile(r"^(\s*extern\s+)([^;()=\[]*?)\b(\w+)\s*\[\s*\]\s*;\s*$")
@@ -585,7 +591,7 @@ class Evaluator:
         self.count = 0
 
     def time_left(self) -> float:
-        return self.deadline - time.time()
+        return self.deadline - time.monotonic()
 
     @staticmethod
     def cost(s: int, d: int) -> int:
@@ -1240,6 +1246,131 @@ class Search:
         #     earlier stores (banjo, func_020eae64: s16 P[54] 95 -> 42). The
         #     size is the gap to the next data symbol, and twice that.
         out += self._sized_externs(lines, src)
+        # 11. `A = E; f(.., E, ..);` -> `f(.., A = E, ..);`: the store's
+        #     value travels through a copy that coloring deletes, which
+        #     makes the block scheduled again after allocation (banjo,
+        #     func_ov011_0213f77c: f(8, self->b605 = 6, 1)).
+        out += self._fold_assignments(lines, src)
+        # 12. inline a once-assigned local whose value is an address or
+        #     arithmetic on locals/params into all its uses (trial: 6 drafts
+        #     better, func_ov004_0213b74c 27 -> 2).
+        out += self._inline_locals(lines, src)
+        return out
+
+    def _split_postinc(self, lines: list[str], src) -> list[tuple[str, str]]:
+        """`x[j++] = v;` -> `x[j] = v; j++;` (b954: the index then keeps
+        its own vreg instead of an @N live range; func_020f3be4)."""
+        out = []
+        lo, hi = src.body
+        for i in range(lo, hi):
+            st = strip_comment(lines[i]).rstrip()
+            if not st.endswith(";") or re.match(r"\s*(if|while|for|return|switch)\b", st):
+                continue
+            for m in re.finditer(r"\[\s*([A-Za-z_]\w*)\s*(\+\+|--)\s*\]", st):
+                var = m.group(1)
+                if len(re.findall(rf"\b{var}\b", st)) != 1:
+                    continue
+                ind = lines[i][:len(lines[i]) - len(lines[i].lstrip())]
+                l2 = lines[:]
+                l2[i] = lines[i][:m.start()] + f"[{var}]" + lines[i][m.end():]
+                l2.insert(i + 1, f"{ind}{var}{m.group(2)};")
+                out.append(("\n".join(l2), f"split {var}{m.group(2)} out of line {i + 1}"))
+        return out
+
+    def _inline_locals(self, lines: list[str], src) -> list[tuple[str, str]]:
+        """A local assigned once (`p = E;` or `T p = E;`) from an expression
+        without calls or side effects whose names are not assigned again:
+        replace every later use with (E) and drop it (several b955/b956
+        matches removed element-pointer locals this way)."""
+        out = []
+        lo, hi = src.body
+        body = [strip_comment(l) for l in lines]
+        params = set(params_of(src))
+        locs = local_names(lines, src.body, list(params))
+        for i in range(lo, hi):
+            m = re.fullmatch(r"(\s*)(?:(?:const\s+)?[A-Za-z_]\w*[\s*]+)?([A-Za-z_]\w*)\s*=\s*([^=;][^;]*);\s*", body[i])
+            if not m:
+                continue
+            var, expr = m.group(2), m.group(3).strip()
+            if "(" in expr and not re.fullmatch(r"\(\s*[A-Za-z_][\w\s*]*\)\s*[^()]*|[^()]*\([^()]*\)[^()]*", expr):
+                continue
+            if re.search(r"\+\+|--|\b[A-Za-z_]\w*\s*\(", expr.replace("sizeof", "")):
+                continue  # calls or side effects
+            names = set(re.findall(r"[A-Za-z_]\w*", expr))
+            # Only values that a later read cannot see differently: an
+            # address (&...), or arithmetic on locals, params and
+            # constants. A memory read (->, [], *, a global) moved past
+            # stores or calls would be a behaviour change.
+            if not expr.startswith("&"):
+                if re.search(r"->|\[|(?<![\w)\]])\*", expr) or names - locs - params - TYPENAMES - C_WORDS:
+                    continue
+            assign = re.compile(rf"\b{var}\b\s*([-+*/%&|^]|<<|>>)?=(?!=)|(\+\+|--)\s*{var}\b|\b{var}\s*(\+\+|--)|&\s*{var}\b")
+            if any(assign.search(body[j]) for j in range(lo, hi) if j != i):
+                continue
+            later = range(i + 1, hi)
+            if any(re.search(rf"\b{n}\b\s*([-+*/%&|^]|<<|>>)?=(?!=)|(\+\+|--)\s*{n}\b|\b{n}\s*(\+\+|--)", body[j])
+                   for j in later for n in names if n != var):
+                continue
+            uses = [j for j in later if re.search(rf"\b{var}\b", body[j])]
+            if len(uses) < 2:
+                continue  # one use: search's inline-temp mutation covers it
+            l2 = lines[:]
+            lv = re.fullmatch(r"&\s*([A-Za-z_][\w.]*(?:\[[^\[\]]*\])*(?:(?:\.|->)\w+(?:\[[^\[\]]*\])*)*)", expr)
+            plain = re.fullmatch(r"[A-Za-z_]\w*|-?(?:0[xX][0-9a-fA-F]+|\d+)", expr)
+            for j in uses:
+                t = lines[j]
+                if lv:  # (&x)->f is x.f
+                    t = re.sub(rf"\b{var}\s*->", lv.group(1) + ".", t)
+                t = re.sub(rf"\b{var}\b", expr if plain else f"({expr})", t)
+                l2[j] = t
+            drop = {i} | {d for d in range(lo, i)
+                          if re.fullmatch(rf"\s*[A-Za-z_][\w\s*]*\b{var}\s*;\s*", body[d])}
+            l2 = [l for k, l in enumerate(l2) if k not in drop]
+            out.append(("\n".join(l2), f"inline {var} = {expr[:40]} into {len(uses)} uses"))
+        return out
+
+    def _commutes(self, lines: list[str], src) -> list[tuple[str, str]]:
+        """`a OP b` -> `b OP a` for a whole expression (between ( = , and
+        ) ; ,) with side-effect-free operands and OP in + * & | ^ == !=:
+        operand order decides which value the code generator makes first,
+        so it moves temps' vreg numbers and compare operand order."""
+        opnd = r"(?:[A-Za-z_]\w*(?:(?:\.|->)\w+|\[[^\[\]()]*\])*|0[xX][0-9a-fA-F]+|\d+)"
+        pat = re.compile(r"(?<=[(=,?:])(\s*)(" + opnd + r")(\s*)(\+|\*|&(?!&)|\|(?!\|)|\^|==|!=)(\s*)("
+                         + opnd + r")(?=\s*[),;?:])")
+        out = []
+        lo, hi = src.body
+        for i in range(lo, hi):
+            line = lines[i]
+            for m in pat.finditer(strip_comment(line)):
+                a, op, b = m.group(2), m.group(4), m.group(6)
+                if a == b or re.fullmatch(r"\d+|0[xX][0-9a-fA-F]+", a) and re.fullmatch(r"\d+|0[xX][0-9a-fA-F]+", b):
+                    continue
+                new = line[:m.start(2)] + b + m.group(3) + op + m.group(5) + a + line[m.end(6):]
+                l2 = lines[:]
+                l2[i] = new
+                out.append(("\n".join(l2), f"commute line {i + 1}: {a} {op} {b}"))
+        return out
+
+    def _fold_assignments(self, lines: list[str], src) -> list[tuple[str, str]]:
+        out = []
+        lo, hi = src.body
+        for i in range(lo, hi - 1):
+            m = re.fullmatch(r"(\s*)([^=;]*[^=!<>+\-*/%&|^])=([^=;][^;]*);", strip_comment(lines[i]).rstrip())
+            if not m:
+                continue
+            lhs, rhs = m.group(2).strip(), m.group(3).strip()
+            if not rhs or "(" in rhs or "++" in rhs or "--" in rhs:
+                continue
+            nxt = strip_comment(lines[i + 1])
+            pat = re.compile(r"(?<![\w.>])" + re.escape(rhs) + r"(?![\w(\[])")
+            k = pat.search(nxt)
+            if not k or "(" not in nxt[:k.start()]:
+                continue  # only as an argument or inside an expression after a call paren
+            l2 = lines[:]
+            l2[i + 1] = lines[i + 1][:k.start()] + f"{lhs} = {rhs}" + lines[i + 1][k.end():] \
+                if lines[i + 1][k.start():k.end()] == rhs else lines[i + 1]
+            del l2[i]
+            out.append(("\n".join(l2), f"fold '{lhs} = {rhs}' into line {i + 2}"))
         return out
 
     def _sized_externs(self, lines: list[str], src) -> list[tuple[str, str]]:
@@ -1481,12 +1612,12 @@ def main(argv):
         print(f"this exact draft was searched before: {searchhist.describe(r)}", flush=True)
     seed = a.seed if a.seed is not None else 1 + len(prev)
     random.seed(seed)
-    started = time.time()
+    started = time.monotonic()
     outdir = Path(a.out) if a.out else ROOT / "build/search" / a.func
     outdir.mkdir(parents=True, exist_ok=True)
     mwcc = compiler_for(a.func)
     modes = a.modes.split(",")
-    ev = Evaluator(a.func, outdir, mwcc, a.jobs, time.time() + a.time, not a.no_history)
+    ev = Evaluator(a.func, outdir, mwcc, a.jobs, time.monotonic() + a.time, not a.no_history)
     ev.per_compile = max(1, a.per_compile)
     log = lambda s: print(s, flush=True)
     try:
@@ -1497,15 +1628,15 @@ def main(argv):
         last = [0.0]
 
         def checkpoint(state: str = "running", force: bool = False):
-            if not force and time.time() - last[0] < a.progress_interval:
+            if not force and time.monotonic() - last[0] < a.progress_interval:
                 return
-            last[0] = time.time()
+            last[0] = time.monotonic()
             sc, d = s.raw(s.best_text)
             ssc, sd = s.raw(text)
             info = {"func": a.func, "state": state, "src": str(src_path), "draft": draft,
                     "best_hash": searchhist.text_hash(s.best_text), "score": sc, "size_diff": d,
                     "cost": s.best_cost, "start_score": ssc, "start_size_diff": sd,
-                    "start_cost": s.start_cost, "elapsed": int(time.time() - started),
+                    "start_cost": s.start_cost, "elapsed": int(time.monotonic() - started),
                     "evaluated": ev.count, "reused": len(ev.reused), "mode": s.mode,
                     "modes": ",".join(modes), "seed": seed, "toolchain": ev.key, "gains": s.gains,
                     "runtime": searchhist.runtime_ids(mwcc)}
@@ -1543,10 +1674,10 @@ def main(argv):
             starts = [(ev.one(base), None, base)]
         final = ev.deadline
         for n, (c, prag, t) in enumerate(starts):
-            if time.time() >= final or s.best_cost == 0:
+            if time.monotonic() >= final or s.best_cost == 0:
                 break
             # Share the remaining time between the remaining pragma sets.
-            ev.deadline = time.time() + (final - time.time()) / (len(starts) - n)
+            ev.deadline = time.monotonic() + (final - time.monotonic()) / (len(starts) - n)
             log(f"under pragmas {prag if prag is not None else '(as given)'}: {c}")
             if "type" in modes:
                 s.mode = "type"
@@ -1581,7 +1712,7 @@ def main(argv):
         f.unlink()
     print(f"evaluated {ev.count} variants ({len(ev.reused)} more reused from earlier runs)")
     if not a.no_history:
-        searchhist.add_run(a.func, draft=draft, modes=",".join(modes), seconds=int(time.time() - started),
+        searchhist.add_run(a.func, draft=draft, modes=",".join(modes), seconds=int(time.monotonic() - started),
                            seed=seed, start=s.start_cost, best=s.best_cost, new=ev.count,
                            cached=len(ev.reused), best_hash=searchhist.text_hash(s.best_text), key=ev.key,
                            best_score=s.raw(s.best_text)[0],

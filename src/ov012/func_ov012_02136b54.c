@@ -79,16 +79,17 @@ void func_ov012_02136b54(O *o)
             if (a != 0) {
                 s32 in;
                 s32 qy = y;
+                s32 x0;
                 s32 qx = x;
                 s32 nx;
-                r4 = a->fa4;
-                if (qx < r4 || qx > a->fac) in = 0;
+                x0 = a->fa4;
+                if (qx < x0 || qx > a->fac) in = 0;
                 else if (qy < a->fa8 || qy > a->fb0) in = 0;
                 else in = 1;
                 if (in != 0) {
                     D *d = a->f9c;
                     r8 = (qy - a->fa8) / d->h96;
-                    r4 = (qx - r4) / d->h94;
+                    r4 = (qx - x0) / d->h94;
                     if (r8 > a->f87 - 1) r8 = a->f87 - 1;
                     nx = a->f88 - 1;
                     a->f98 |= 4;

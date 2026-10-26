@@ -253,24 +253,23 @@ s32 func_ov004_0213b74c(Obj *o, s32 *msg)
         }
         {
         s32 z, i;
-        Glob *gp = &data_ov004_0213e0c8;
         i = 0;
         z = i;
         goto cond;
 body:
         {
-            u8 *g1 = gp->g;
+            u8 *g1 = data_ov004_0213e0c8.g;
             s8 *a6e = (s8 *)(g1 + 0xd6e);
             s8 c = a6e[i];
             if (c != 0 && c < 8) {
                 s8 *a78;
                 *(s8 *)(g1 + 0xd60) = z;
-                a78 = (s8 *)(gp->g + 0xd78);
+                a78 = (s8 *)(data_ov004_0213e0c8.g + 0xd78);
                 a78[i] = a78[i] + 1;
-                if (*(s8 *)(gp->g + i + 0xd78) == 6) {
-                    a6e = (s8 *)(gp->g + 0xd6e);
+                if (*(s8 *)(data_ov004_0213e0c8.g + i + 0xd78) == 6) {
+                    a6e = (s8 *)(data_ov004_0213e0c8.g + 0xd6e);
                     a6e[i] = a6e[i] + 1;
-                    *(s8 *)(gp->g + i + 0xd78) = z;
+                    *(s8 *)(data_ov004_0213e0c8.g + i + 0xd78) = z;
                 }
             }
         }

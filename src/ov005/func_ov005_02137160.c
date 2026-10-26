@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct M { s32 type; s32 v; } M;
-typedef struct Pc { u8 pad[0xb9]; u8 b9; u8 pad2; u8 bb; u8 pad3[8]; s32 b4 : 4; s32 b5 : 1; s32 b6 : 1; s32 b7 : 26; } Pc;
+typedef struct Pc { u8 pad[0xb9]; u8 b9; u8 pad2; s8 bb; u8 pad3[8]; s32 b4 : 4; s32 b5 : 1; s32 b6 : 1; s32 b7 : 26; } Pc;
 typedef struct T { u8 p0[4]; s16 s4; s16 s6; u16 u8; u16 ua; } T;
 typedef struct O { u8 pad[0x7c]; Pc *p; } O;
 typedef struct G { u8 pad0[0x38]; s32 v38; u8 pad1[0x3ee - 0x3c]; u8 f3ee; } G;
@@ -54,10 +54,10 @@ L1:
         func_020b278c(o, t->s4, t->s6, t->u8, t->ua);
         o->p = *(Pc **)(func_020b1888((u8 *)o + 0x24, 0x15) + 0x14);
         func_020b3790(o->p, func_ov005_02136fd8);
-        if (o->p != 0) o->p->bb = 0xff;
+        if (o->p != 0) o->p->bb = -1;
         if (o->p != 0) o->p->b9 = 4;
         {
-            s32 count=4;
+            u32 count=4;
             Pair *dst = loc.p;
             const Pair *src = data_ov005_02138d16.p;
             do { *dst = *src; src++; dst++; } while (--count != 0);
@@ -84,11 +84,10 @@ L12:
         goto Lend;
     }
 L13:
-        if (m->v == 0x8000) goto Lend;
-        if (m->v == 0x8001) {
-            data_ov005_02138dc0->f3ee = 2;
-        } else if (m->v == 0x8002) {
-            data_ov005_02138dc0->f3ee = 2;
+        switch (m->v) {
+        case 0x8000: break;
+        case 0x8001: data_ov005_02138dc0->f3ee = 2; break;
+        case 0x8002: data_ov005_02138dc0->f3ee = 2; break;
         }
         goto Lend;
 Ldef:

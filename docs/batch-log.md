@@ -3086,3 +3086,23 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   spilled local as u8/u16 with matching narrow callee parameters.
   func_02076bb8 (unmatched draft, score 2) scores the same with `u8 x, u8
   y` as with s32; this caller needs them narrow.
+- Batch 956 (mid, 5/15): lifetimes off: a call result kept in r0 that the
+  ROM moves to an earlier dead local's callee-saved register is that same
+  local reused (i11 = f(a, 0x10); cast at the uses); ROM [base+K, idx]
+  byte loads need s8 *ar = ctx->arr; ar[idx] under propagation off
+  (func_ov004_0213b554, 18 -> 0). lifetimes off, two sequential input-poll
+  loops: reuse ALL the first loop's locals (flag, counter, pad) in the
+  second; reusing only the flag scored worse (func_ov008_02133234, 5 ->
+  0). Element pointer e = &a->ents[a->f308] for repeated ents[n] stores
+  (func_ov007_0213a578, 18 -> 0). do{}while(--count) copy loops need u32
+  count for subs/bne (s32 gives sub/cmp #0/bgt); a byte field set to 0xff
+  with mvn #0 is an s8 field = -1 (func_ov005_02137160).
+- Batch 955 (mid, 7/15): Respell, then sweep pragmas: write element
+  accesses inline (g->arr[i].x, *(T *)(base + i*K + off)) instead of row
+  or element pointer locals, and run a pragma-subset sweep on every
+  respelling, including ones that score worse alone. 0213d348 12->0,
+  02139924 17->0, 0213a4c8 5->0, 02134eb0 11->0 (loop_invariants off),
+  02136404 6->0 (propagation off). Per mwccarm's Ghidra pseudocode
+  (newstatement, 0x4ffc90), a straight-line block is split when it passes
+  100 codegen pcodes. The IR normalizes most respellings, so moving that
+  split needs a real IR difference (unresolved in 02137820).

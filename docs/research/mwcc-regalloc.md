@@ -87,6 +87,13 @@ exactly what the compiler emitted (`mov r5,r1; mov r6,r0; ... mov r4,r0`).
    ranges of the first-used variable come first, the last range in code
    first among them. Asked by the func_020fe260 baseline agent.
 
+6. Under `#pragma opt_lifetimes off` nothing is split (t30 = t23 with
+   the pragma: no `@N`, a and b each one vreg over all their loops). A
+   variable reused in several places is then one long live range with a
+   high degree, which makes it wait for a later sweep and be colored
+   first (b955's func_ov000_01ffada4: one pointer reused by two loops
+   took r4; one local per loop matched).
+
 From tooie (func_020f0518): a `signed long` local takes its spill slot in
 declaration order with the other spilled locals where a plain `s32` always
 got the lowest slot; `i + 1U` stops mwcc CSE-ing a loop-index increment
@@ -141,6 +148,26 @@ other drafts with a single-renumbering fix (300 s each) it improved none:
 their fixes are "compute A's value after B's" inside expressions, which a
 line move does not express, or need a local to become block-local. Those
 stay agent work, with xray's hint.
+
+## Cross-draft mutation trials (tools/trial.py)
+
+One mutation applied to every unmatched draft, best variant kept:
+
+| mutation | drafts with a site | improved | matches |
+|---|---|---|---|
+| `const` on read-only extern data (all at once) | 108 | 8 (35 worse) | func_ov000_01ffd46c |
+| size unsized extern arrays | 85 | 2 | - |
+| fold `A = E;` into the next use | 140 | 3 | func_ov008_02137bdc |
+| struct-wrap a local array (banjo's) | 61 | 0 | - |
+| `const T *` on read-only pointer params | 47 | 0 (1 worse) | - |
+| inline a once-assigned local (address or local arithmetic) into all uses | ~60 | 6 (func_ov004_0213b74c 27 -> 2) | - |
+| split `x[j++]` into `x[j]; j++;` | few | 0 | - |
+| commute `a OP b` (+ * & \| ^ == !=) | 213 (3003 variants) | running; func_020437f0 38 -> 26 so far | - |
+
+const, size, fold and inline are in search.py's mutate mode; all are in
+trial.py (`trial.py --list`). An earlier inline version also moved memory
+reads (`saved = global`) past later code, a behaviour change; it is now
+limited to addresses and arithmetic on locals, params and constants.
 
 ## Parameter widths (negative result)
 
@@ -210,6 +237,19 @@ read and write after write 0; an edge that already exists keeps its first
 latency. `xray.list_schedule` re-implements the pass and reproduces all 48
 after-allocation block schedules dumped from six drafts.
 
+Which blocks get the after-allocation pass: the pcode list routines
+(delete 0x4f8820, insert before 0x4f8870, insert after 0x4f88f0) clear
+the block's scheduled flag (block +0x2a bit 8), so any block that gains or
+loses an instruction after its first schedule is scheduled again:
+`rewritepcode` deleting a copy whose two sides got the same register,
+spill code, peephole changes.
+
+search.py's mutate mode folds `A = E;` into the next statement's use of
+E as `(A = E)`, which creates such a copy. Tried on all 140 drafts with a
+candidate: func_ov008_02137bdc matched (2 -> 0), func_ov000_01ffaf78
+61 -> 50, func_ov000_01ffcab4 79 -> 78; it also finds banjo's
+func_ov011_0213f77c fix from the pre-fix draft.
+
 After-allocation reschedule (banjo, func_ov011_0213f77c): when the ROM's
 order for a block differs from ours and our build scheduled that block
 only before allocation, `xray.py sched` simulates the after-allocation
@@ -249,7 +289,11 @@ table load (a memory dependence, latency 3); declaring the tables
   version, the ARM one also returns the worst-case set when an access's
   offset plus size runs past the declared size of a complete object. An
   incomplete array (`T x[]`, size 0) skips that check. banjo's
-  half-size observation is not reproduced by these rules yet; the small
+  half-size observation is not explained by these rules: in
+  func_020eae64 every access to P is in bounds (largest index 43), yet
+  `s16 P[54]` (108 bytes) changes the code while `P[108]` and `P[]` do
+  not, which fits "accesses at or past half the declared size" (offsets
+  54-86 of 108) and points to another alias rule than make_alias's; the small
   tests (store through a pointer param, then a global load) kept the
   store first for every size and with const, because nothing favoured
   moving the load.
@@ -262,6 +306,16 @@ func_02087060 211 -> 85, func_020aa964 106 -> 81. search.py's mutate mode
 now tries it per extern and all together. The same for pointer
 parameters (`const T *p` where the function never writes through p or
 passes it on): 0 of 47 drafts changed for the better, 1 worse; not added.
+
+### Survey: 139 schedule/mixed drafts (2026-10-26 16:40)
+
+`xray.py sched` on each (`build/research/sched_survey.tsv`). What decided
+the first inverted pair: not ready yet 43, more successors made ready 20,
+lower rank 19, greater height 11, due deadline 9, plain source-order tie
+9 (func_020264fc func_02035660 func_02036590 func_020ff458 func_ov000_01ffbbf8 func_ov003_02136404 func_ov004_0213a4c8 func_ov004_0213a670 func_ov007_0213a578), register pressure 4; 24 had no explained pair.
+An after-allocation reschedule gives the ROM's order in func_02036590,
+func_0204c124 and func_020b3cf8 and removes some inversions in
+func_02034164, func_0209c930, func_020d4be0 and func_ov013_02133584.
 
 ### Score-2 one-moved-instruction drafts (15, census 2026-10-26)
 

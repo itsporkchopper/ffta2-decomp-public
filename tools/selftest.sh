@@ -58,6 +58,7 @@ for py in $pys; do
   run 0 "$py" -B tools/claim.py list
   run 0 sh -c "\"$py\" -B tools/match.py lines $F | grep -q MATCH"
   run 0 sh -c "\"$py\" -B tools/match.py align $F | grep -q MATCH"
+  run 0 sh -c "\"$py\" -B tools/trial.py --list | grep -q fold"
   command -v clang >/dev/null 2>&1 && run 0 sh -c "\"$py\" -B tools/xray.py $F | grep -q 'every traced'"
   run 0 "$py" -B tools/census.py --help
   run 0 "$py" -B tools/match.py regs $F

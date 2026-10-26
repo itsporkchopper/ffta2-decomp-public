@@ -22,16 +22,17 @@ s32 m2;
 s32 m1;
 s32 m0;
 s32 n;
+u8 c;
     n = data_ov013_0213d14c;
     i = 0;
     goto cond;
 body:
     m4 = 0; m3 = 0; m2 = 0; m1 = 0; m0 = 0;
-    if (data_ov013_0213c250[i * 0xc0] == a->k0 && data_ov013_0213c251[i * 0xc0] == a->k1) m0 = 1;
-    if (m0) { if (data_ov013_0213c252[i * 0xc0] == a->k2) m1 = 1; }
-    if (m1) { if (data_ov013_0213c253[i * 0xc0] == a->k3) m2 = 1; }
-    if (m2) { if (data_ov013_0213c254[i * 0xc0] == a->k4) m3 = 1; }
-    if (m3) { if (data_ov013_0213c255[i * 0xc0] == a->k5) m4 = 1; }
+    if ((c = data_ov013_0213c250[i * 0xc0], c == a->k0) && (c = data_ov013_0213c251[i * 0xc0], c == a->k1)) m0 = 1;
+    if (m0) { if ((c = data_ov013_0213c252[i * 0xc0], c == a->k2)) m1 = 1; }
+    if (m1) { if ((c = data_ov013_0213c253[i * 0xc0], c == a->k3)) m2 = 1; }
+    if (m2) { if ((c = data_ov013_0213c254[i * 0xc0], c == a->k4)) m3 = 1; }
+    if (m3) { if ((c = data_ov013_0213c255[i * 0xc0], c == a->k5)) m4 = 1; }
     if (m4) goto done;
     i++;
 cond:

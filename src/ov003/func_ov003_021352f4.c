@@ -201,16 +201,15 @@ cond:
         s32 o = idx * 0x30;
         G *gg = data_ov003_0213f0a0;
         E30b *el = (E30b *)((u8 *)H8(gg)->f360 + o);
-        s32 z = 0;
         gg->f1bc->f4 = el->f4 << 12;
         gg = data_ov003_0213f0a0;
         el = (E30b *)((u8 *)H8(gg)->f360 + o);
         gg->f1bc->f8 = el->f8 << 12;
-        data_ov003_0213f0a0->f1bc->fc = z;
+        data_ov003_0213f0a0->f1bc->fc = 0;
         data_ov003_0213f0a0->f1bc->h2 = 1;
         ((Q *)H8(data_ov003_0213f0a0)->f87c)->f4c = 0x1f;
         func_ov003_021377d0();
-        data_ov003_0213f0a0->f128 = z;
-        data_ov003_0213f0a0->f12c = z;
+        data_ov003_0213f0a0->f128 = 0;
+        data_ov003_0213f0a0->f12c = 0;
     }
 }

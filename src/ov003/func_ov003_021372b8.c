@@ -44,9 +44,16 @@ void func_ov003_021372b8(void)
     s32 i;
     G *g;
     Slot *s;
-    s32 x, y, sx, sy;
-    s32 gx, gy, ox, oy;
-    s32 n1, n2;
+    s32 x;
+    s32 y;
+    s32 sx;
+    s32 sy;
+    s32 gy;
+    s32 oy;
+    s32 ox;
+    s32 n1;
+    s32 n2;
+    s32 gx;
     s32 id;
 
     g = data_ov003_0213f0a0;

@@ -41,11 +41,7 @@ u32 func_ov008_02133234(S *s)
     u32 fl1;
     u32 cn1;
     u32 pd1;
-    u32 cn2;
-    u32 pd2;
     u32 r;
-    u32 fl2;
-    u32 r2;
 
     h = -1;
     idx = 0;
@@ -143,21 +139,21 @@ w0:
         s->cb(1);
     }
 done:
-    fl2 = 0;
-    cn2 = fl2;
+    fl1 = 0;
+    cn1 = fl1;
     for (;;) {
-        pd2 = func_0201ead8();
-        r2 = func_020ca450();
-        if (r2 & 4) {
-            fl2 = 1;
+        pd1 = func_0201ead8();
+        r = func_020ca450();
+        if (r & 4) {
+            fl1 = 1;
         }
-        if (fl2 != 0 && (r2 & 2)) {
+        if (fl1 != 0 && (r & 2)) {
             if (func_020ca3f8(B + 1, B) != 0) {
-                pd2 = 1;
+                pd1 = 1;
             }
         }
         if (func_0205355c(data_ov008_02139b00) == 3) {
-            if ((pd2 & 3) != 0 || ++cn2 >= 0x78) {
+            if ((pd1 & 3) != 0 || ++cn1 >= 0x78) {
                 func_0205373c(data_ov008_02139b00);
                 break;
             }
