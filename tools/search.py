@@ -1140,7 +1140,9 @@ class Search:
                         continue
                     # Only loops inside this block can carry a value of a into b's range;
                     # locals of a block inside a loop start afresh each iteration.
-                    if any(o < s0 and e0 < e and s0 <= a_last and b_first <= e0 for s0, e0 in loops):
+                    # A loop that starts inside this block (its end clamped to the
+                    # block's end; unknown ends are taken as the function's end).
+                    if any(o < s0 < e and s0 <= a_last and b_first <= min(e0, e) for s0, e0 in loops):
                         continue
                     cands.append((b_first - a_last, a, b, ds[b][0], first_stmt, e))
         out = []

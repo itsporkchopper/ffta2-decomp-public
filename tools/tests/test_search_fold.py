@@ -120,3 +120,18 @@ class MergeLoopShapeTests(unittest.TestCase):
                       "    while (n-- > 0)\n    {\n        out += a;\n    }\n    b = 7;\n    out += b;\n"
                       "    return out;\n}\n")
         self.assertEqual([w for w, _ in merges(src)], ["merge local b into a (line 8)"])
+
+
+class MergeUnbracedCommaTests(unittest.TestCase):
+    # codex-b's second counterexample: unbraced loop body as a multi-line comma
+    # expression; merging b into a turns probe(2) from 20 into 24.
+    def test_unbraced_multiline_comma_body_blocks_the_merge(self):
+        src = HEAD + ("s32 subject(s32 n)\n{\n    s32 a;\n    s32 b;\n    s32 out;\n    a = 3;\n    out = 0;\n"
+                      "    while (n-- > 0)\n        out += a,\n        b = 7,\n        out += b;\n    return out;\n}\n")
+        self.assertEqual(merges(src), [])
+
+    def test_unbraced_loop_inside_an_inner_block_blocks_the_merge(self):
+        src = HEAD + ("s32 subject(s32 n)\n{\n    s32 out = 0;\n    if (n) {\n        s32 a;\n        s32 b;\n"
+                      "        a = 3;\n        while (n-- > 0)\n            out += a, b = 7, out += b;\n    }\n"
+                      "    return out;\n}\n")
+        self.assertEqual(merges(src), [])
