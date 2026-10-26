@@ -2,8 +2,8 @@
 
 Main checkout's integrator: hands out batches, answers `msg.py`, lands
 branches, keeps records; tool R&D in `../ffta2-decomp-ctx` on `agent/ctx`.
-Sessions: codex-a (900-914), codex-b and tooie (far-big), banjo (far-big,
-936-938, its own Opus agents). Updated 2026-10-26 01:30.
+Sessions: codex-a (944-946), codex-b, tooie and banjo (far-big, their own
+workers). Updated 2026-10-26 10:15.
 
 ## Landed this session (2026-10-25/26)
 
@@ -17,12 +17,12 @@ Sessions: codex-a (900-914), codex-b and tooie (far-big), banjo (far-big,
   `tools/bin/wibo`; stock kept as `tools/bin/wibo-1.2.0-stock`): link
   1090 s -> 83 s CPU, identical output.
 - Compile cache (`tools/cc_cache.py`, `build/cc-cache`): landings
-  recompile only changed sources.
+  recompile only changed sources. Warm landings 01:33-02:26 took 3-5.5
+  min end to end, link 41-77 s (was ~10 min cold, ~25 min before wibo).
 
 ## Open
 
-- Measure the first warm-cache landing (codex-a's, 01:30) and confirm it
-  is link-bound (~2-3 min).
+- Round from batch 947 generated 10:10 (queue had run dry at 02:18).
 - Remaining link time is mostly file opens (CreateFileA,
   GetFullPathNameA, GetCurrentDirectoryA in wibo): next profile target.
 - Shape census: big drafts already in the ROM's shape (func_0201524c,
