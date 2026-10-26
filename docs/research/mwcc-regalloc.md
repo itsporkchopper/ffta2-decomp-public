@@ -185,6 +185,13 @@ from `sched`'s explanation: the first byte store waited on the second
 table load (a memory dependence, latency 3); declaring the tables
 `extern const` removed the dependence (board post, 14:09).
 
+`const` on read-only extern data, tried on all 108 drafts that read
+extern data they never write (all such externs at once): 8 better, 35
+worse, 65 unchanged. Matched func_ov000_01ffd46c (34 -> 0); improved
+func_ov004_0213aad0 29 -> 22 and (on the census-time drafts)
+func_02087060 211 -> 85, func_020aa964 106 -> 81. search.py's mutate mode
+now tries it per extern and all together.
+
 ### Score-2 one-moved-instruction drafts (15, census 2026-10-26)
 
 `xray.py sched` on each, deciding schedule of the first inverted pair:
