@@ -2701,3 +2701,12 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   source/diff and native branch-pair proof; independent second-agent audit
   also found no input, memory or call changes. Fresh score/check source-
   bound; draft remains unregistered.
+- Batch 974 (far-big, 1/1): func_020544b4 (lifetimes off, exact size,
+  score 52): a function-level Rect *r shared by the first block and two
+  loops forced one register web; a block-local Rect *rr in each loop fixed
+  41 of 52. Assigning rr after the loop's first constant store fixed the
+  hoisted const/base order (11->7). A field read twice (o->e[6].a6 in a
+  sum and in a later clamp) loaded in the wrong order until held in an s32
+  temp (7->2). Which copy of a hoisted mul constant (mov fp,#K; mov r0,fp)
+  each mul/mla gets follows source order: computing the else-arm sum into
+  a u8 temp before off = k*0x28 matched (2->0).
