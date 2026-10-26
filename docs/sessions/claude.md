@@ -16,6 +16,11 @@ workers). Updated 2026-10-26 10:15.
 - wibo TLS fast path (`tools/wibo/`, blob in `blobs/`, installed as
   `tools/bin/wibo`; stock kept as `tools/bin/wibo-1.2.0-stock`): link
   1090 s -> 83 s CPU, identical output.
+- Landings reuse one tree (`../ffta2-decomp-landing`), incremental ninja:
+  a fresh tree spent ~170 s on 7184 cache hits plus 47 s on renames (one
+  grep per name) at load 35-75. First two incremental landings: 78 s
+  (3 compiles + 62 s link, load 55) and 14 s (nothing to relink).
+  search.py/permute.py run at nice 10 so the link gets the CPU first.
 - Compile cache (`tools/cc_cache.py`, `build/cc-cache`): landings
   recompile only changed sources. Warm landings 01:33-02:26 took 3-5.5
   min end to end, link 41-77 s (was ~10 min cold, ~25 min before wibo).
