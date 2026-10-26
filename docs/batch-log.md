@@ -2405,6 +2405,27 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   are recorded separately from source improvements. Existing full input
   domains, aliases, call effects and conditional uninitialized-
   output/extent limitations are preserved.
+- Batch 935 (far-big, 0/1): Exact hashes, commands, prior-versus-new
+  variants, semantic/range/compiler reviews, checkpoints/history and final
+  checks are in build/reports/round_915_946/935/evidence.json. Final
+  SHA-256:
+  2736a5cb6109bafb58d26c26cdc1421afe1eb1fb49e3eb58b928d389ac9dfb4e. All
+  owned processes are closed. The earlier 908.644405-second run was
+  superseded for the lower structural seed; its last checkpoint was 3357
+  evaluations at 906 seconds, final total unknown, and it is not counted
+  as a completed full pass. The 12 captured source-tool files and seed
+  stayed fixed, but shared wibo changed during the fresh run and the
+  history fingerprint excludes executables. Saved runtime hashes/timing
+  and isolated stock/new comparisons show identical entire objects for the
+  seed and all eight allowed alternatives. The final retained source also
+  passed fresh whole-object, code/relocation, raw-52 and NO MATCH checks
+  under both stock and replacement runtimes. Preserve conditional next-
+  link reads and distinct private spill webs when the ROM has them. A
+  declared 18-entry table does not prove the linked-list count bound;
+  reused i reaches 256. Macro-hidden output pointers require full-word
+  storage. Actual output helpers initialize every normal-return pointer,
+  and the custom copy takes source, destination and length; no invented
+  zero, fourth argument or allocation guard is added.
 - Batch 939 (far-big, 0/1): Under opt_lifetimes off in func_020e40bc only
   some locals follow declaration order (pool/r6/q). Others (n, base) never
   move with declaration position. A semantics-changing probe (an extra use
