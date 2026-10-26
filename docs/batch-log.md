@@ -2575,3 +2575,10 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   global-address temp (ldr rX,=data) always took the lowest free register
   before the inner-loop counter in func_020d1e80 case 4, across every
   declaration/type/scope spelling tried; still open.
+- Batch 968 (far-big, 0/1): A ROM mul recomputed after a loop + call
+  (instead of reusing the CSE'd index register) can be reproduced with a
+  named u32 off = i * stride and byte-pointer access at that one site. In
+  func_020264fc the register colouring is insensitive to declaration order
+  even under opt_lifetimes off; an isolated copy of the loop reproduces
+  the draft's allocation, so the difference is in source shape not
+  context.
