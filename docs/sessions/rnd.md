@@ -1,6 +1,6 @@
 # rnd (tool R&D)
 
-Claude Code session doing tool R&D, worktree `../ffta2-decomp-rnd`, branch
+Claude Code session doing tool and skill R&D (skills added 2026-10-26), worktree `../ffta2-decomp-rnd`, branch
 `agent/rnd`; lands its own branch with main's land.sh. Findings go in
 `docs/research/`. Updated 2026-10-26 14:50.
 
@@ -32,6 +32,8 @@ Claude Code session doing tool R&D, worktree `../ffta2-decomp-rnd`, branch
   `build/research/census.tsv`. PPC compiler decomps: `extern/ref/`.
 
 ## Next
+
+- Skills: baselines without a skill first (`docs/research/skills.md`).
 
 - Validate `sched` on the 15 score-2 one-moved-instruction drafts.
 - tooie's func_020f0518: a loop counter becomes an `@N` temp when used as
