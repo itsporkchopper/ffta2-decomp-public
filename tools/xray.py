@@ -5,10 +5,13 @@ one gets.
 
     xray.py build              patch a copy of mwccarm 2.0/sp1p5 with the
                                dump hook (build/xray/; needs clang)
-    xray.py FUNC [SRC] [--all] per virtual register in coloring order: its
+    xray.py FUNC [SRC] [--all] [--fast]
+                               per virtual register in coloring order: its
                                variable, our register, the ROM's register
                                at the same instructions (<- where they
-                               differ); --all lists volatile ones too
+                               differ); --all lists volatile ones too,
+                               --fast skips the what-ifs (each is capped
+                               at XRAY_WHATIF_SECONDS, default 60)
     xray.py raw FUNC [SRC]     compile SRC (default the draft) with the
                                patched compiler and print the raw dump
 
@@ -470,11 +473,13 @@ def mismatches(color: dict, want: dict) -> list:
 
 
 def _candidates(p: Pass, want: dict) -> "tuple[list, set]":
+    """Mismatched vregs, plus the neighbours that hold the register each
+    of them should have (they are what keeps it from getting it)."""
     bad = mismatches({v: c for v, (c, f) in p.color.items()}, want)
     cands = set(bad)
     actual = {v: c for v, (c, f) in p.color.items()}
     for v in bad:
-        cands.update(u for u, c in actual.items() if c == want[v] and u in want)
+        cands.update(u for u in p.nodes[v]["adj"] if u in p.nodes and actual.get(u) == want[v])
     return bad, cands
 
 
@@ -508,9 +513,12 @@ def whatif_merge(p: Pass, want: dict, limit: int = 8, deadline: float = None) ->
     actual = {v: c for v, (c, f) in p.color.items()}
     base = len(mismatches(actual, want))
     vs = sorted(v for v in want if v in p.nodes and not p.nodes[v]["flags"] & 4)
+    bad = set(mismatches(actual, want))
     out = []
     for i, a in enumerate(vs):
         for b in vs[i + 1:]:
+            if a not in bad and b not in bad:
+                continue
             if deadline and time.time() > deadline:
                 whatif.stopped = True
                 return sorted(out)[:limit]
@@ -541,9 +549,11 @@ def whatif(p: Pass, want: dict, limit: int = 8, deadline: float = None) -> list:
     bad, cands = _candidates(p, want)
     base = len(bad)
     out = []
-    vs = sorted(p.nodes)
+    # Positions next to the other candidates and to v's own neighbours:
+    # moving past anything else changes nothing in the competition.
     import time
     for v in sorted(cands):
+        vs = sorted(cands | {u for u in p.nodes[v]["adj"] if u in p.nodes})
         if deadline and time.time() > deadline:
             whatif.stopped = True
             break
@@ -671,7 +681,7 @@ def analyse(func: str, src: Path | None, seconds: float = 20) -> dict:
     return out
 
 
-def report(func: str, src: Path | None, show_all: bool = False) -> int:
+def report(func: str, src: Path | None, show_all: bool = False, fast: bool = False) -> int:
     path, sym, ps, final, _ = run(func, src)
     p = ps[-1]
     order, sim = simulate(p)
@@ -715,7 +725,7 @@ def report(func: str, src: Path | None, show_all: bool = False) -> int:
         print(f"  v{v} {p.nodes[v]['name'] or '(temp)'}: degree {d0} ({real} real registers), "
               f"pushed in sweep {sw} ({how}), colored {pos[v] + 1}th, got {rname(actual[v])}, "
               f"ROM {rname(want[v]) if v in want else '?'}")
-    if not simok:
+    if not simok or fast:
         return 0
     import time
     whatif.stopped = False
@@ -783,8 +793,9 @@ def main() -> int:
         print(run(a[1], Path(a[2]) if len(a) > 2 else None)[4], end="")
         return 0
     show_all = "--all" in a
-    a = [x for x in a if x != "--all"]
-    return report(a[0], Path(a[1]) if len(a) > 1 else None, show_all)
+    fast = "--fast" in a
+    a = [x for x in a if x not in ("--all", "--fast")]
+    return report(a[0], Path(a[1]) if len(a) > 1 else None, show_all, fast)
 
 
 if __name__ == "__main__":
