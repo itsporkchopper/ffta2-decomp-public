@@ -91,13 +91,7 @@ extern u32 func_020415a0(u32, void *);
 extern void func_020bd2fc(u32);
 extern s32 func_020ec1ac(void *, s32);
 
-static inline s32 fxm(s32 a, s32 b)
-{
-    return (s32)(((s64)a * b + 0x800) >> 12);
-}
-
-
-void func_0207af50(u8 *a, u8 *b, s32 c, s32 d, s32 e, F *f)
+void func_0207af50(u8 *a, u8 *b, u8 c, u8 d, s32 e, F *f)
 {
     Nd *n;
     s32 v34;
@@ -163,7 +157,7 @@ body:
             if (n->f14 != 0) func_020670a8(n->f14);
             func_0206706c(n->f10);
         }
-        if (prev == 0 || n->f10 != prev->f10) t = 1; else t = 0;
+        if (prev == 0 || (prev != 0 && n->f10 != prev->f10)) t = 1; else t = 0;
         func_0207a444(a, b, &L.r, n->f10, x, y, n->h18, e, (s32)f, 1, 1, t, 0x1000, 0);
         flag = 1;
         break;
@@ -251,7 +245,7 @@ body:
             ((u8 *)k)[0x6c] = 2;
             break;
         case 0x346:
-            k->s6e = fxm(n->s1e * 4096, 0x19a) >> 12;
+            k->s6e = (s32)(((s64)(n->s1e * 4096) * 0x19a + 0x800) >> 12) >> 12;
             if (k->s6e <= 0) k->s6e = 1;
             if (e == 0) {
                 Pl *p = (Pl *)n->f10;
@@ -264,7 +258,7 @@ body:
             break;
         case 0x34c: {
             s32 v;
-            k->s6e = fxm(n->s1e * 4096, 0x333) >> 12;
+            k->s6e = (s32)(((s64)(n->s1e * 4096) * 0x333 + 0x800) >> 12) >> 12;
             v = k->s6e;
             if (v < -999) v = -999;
             else if (v > 999) v = 999;
