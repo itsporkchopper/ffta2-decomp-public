@@ -2,6 +2,7 @@
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
+#pragma opt_common_subs off
 
 extern u32 func_020b5424(u32 a, u32 b);
 extern u32 func_020b4e18(u32 a, u32 b);
@@ -73,23 +74,22 @@ static inline s32 chk(u32 id)
 {
     return (func_020b4e18(id, 8) & 0x20) != 0;
 }
-static inline s32 fxm(s32 a, s32 b)
-{
-    return (s32)(((s64)a * b + 0x800) >> 12);
-}
 
 #define G32(off) (*(u32 *)(b->g + (off)))
 
 s32 func_02070acc(u8 *a, B *b)
 {
-    u32 r10;
-    u32 r6;
+    u32 r4;
     u32 r5;
+    u32 r6;
     u32 r7;
+    E *r8;
+    u32 r10;
     u8 *r11;
-    s32 K = 999;
     Bf buf;
     u16 h;
+    u32 o94;
+    s32 mn;
     u8 *p8c;
     s32 n;
     s32 i;
@@ -107,7 +107,6 @@ s32 func_02070acc(u8 *a, B *b)
     u32 v54;
     u32 v50;
     u32 v4c;
-    E *r8;
     u32 v48;
     u32 v44;
     u32 v40p;
@@ -123,8 +122,10 @@ s32 func_02070acc(u8 *a, B *b)
     u32 v20;
     E *e1;
     u32 v18;
-    u32 r4;
     s32 t;
+    u32 mc;
+    u32 hv;
+    u32 m4;
 
     r5 = b->fl.f0;
     if (b->o1 != 0) {
@@ -162,13 +163,14 @@ s32 func_02070acc(u8 *a, B *b)
     i = 0;
     p8c = a + 4;
     r11 = a + 8;
+    { s32 K = 999; mn = -K; }
     goto lcond;
 lbody:
-    v64 = 0;
     v68 = v6c;
     r6 = b->o2;
-    *(u8 *)(b->g + 0xc000 + 0x4b3) = i;
     v70 = 0;
+    *(u8 *)(b->g + 0xc000 + 0x4b3) = i;
+    v64 = 0;
     v5c = 0;
     switch (i) {
     case 0:
@@ -271,19 +273,23 @@ lbody:
     }
     v20 = ((E *)r11)[n].f0;
     v3c = func_02070478(b->g + 0x6c + 0xc400, 0, r4, data_0211c86c, b->o1, r6, b->id, 1, v20);
-    if ((v3c & 0xc) != 0) {
-        s32 x = fxm(*(u32 *)(r11 + n * 0x2c) << 12, b->scale) >> 12;
-        *(s32 *)(r11 + n * 0x2c) = x;
-        x = (-K > x) ? -K : (K < x) ? K : x;
+    mc = v3c & 0xc;
+    if (mc != 0) {
+        s32 *e = (s32 *)(r11 + n * 0x2c);
+        s32 x;
+        *e = (s32)((s64)((s64)(*e << 12) * b->scale + 0x800) >> 12) >> 12;
+        x = *e;
+        x = (-999 > x) ? mn : (x > 999) ? 999 : x;
         *(s32 *)(r11 + r7) = x;
     }
     if (b->fl.f1 != 0 && r10 != 0xa) {
         r8->f28 &= ~0x400;
         if (v60 != 0) {
-            switch (h - (K - 0xae)) {
-            case 0: case 1: case 3:
+            hv = h;
+            switch (hv) {
+            case 825: case 826: case 828:
                 goto l1358;
-            case 2: case 5: case 12:
+            case 827: case 830: case 837:
                 if (b->fl.f8 != 0) goto l14ac;
 l1358:
                 if (*p24 == 0x64) goto l14ac;
@@ -294,32 +300,33 @@ l1358:
                     func_020670a8(b->o1);
                 }
                 goto l14ac;
-            case 9: case 14:
-                if (r4 != 0 && (v3c & 0xc) != 0) {
+            case 834: case 839:
+                if (r4 != 0 && mc != 0) {
                     if (!(((v3c & 1) && (s32)*(u32 *)(r11 + r7) > 0) || ((v3c & 2) && (s32)*(u32 *)(r11 + r7) < 0))) goto l14ac;
-                    if ((v3c & 4) && (v3c & 8)) goto l14ac;
-                    if (h == K - 0xa5) goto la5;
-                    if (h == K - 0xa0) goto la0;
-                    goto l14ac;
-                la5:
-                    if (r4 != 1) goto l14ac;
-                    if ((v3c & 4) == 0) goto l14ac;
-                    if (r5 == 0) v64 = 1;
-                    r8->f28 |= 0x400;
-                    v74 = 1;
-                    v5c = 1;
-                    goto l14ac;
-                la0:
-                    if ((v3c & 4) == 0) goto l14ac;
-                    ((E *)(a + n * 0x2c))->f28 |= 0x400;
-                    *p24 = 0;
-                    ((E *)(a + n * 0x2c))->f28 |= 0x800;
-                    if (r5 == 0) {
-                        func_0206706c(r6);
-                        func_020670a8(b->o1);
+                    m4 = v3c & 4;
+                    if (m4 && (v3c & 8)) goto l14ac;
+                    switch (hv) {
+                    case 834:
+                        if (r4 != 1) goto l14ac;
+                        if (m4 == 0) goto l14ac;
+                        if (r5 == 0) v64 = 1;
+                        r8->f28 |= 0x400;
+                        v74 = 1;
+                        v5c = 1;
+                        goto l14ac;
+                    case 839:
+                        if (m4 == 0) goto l14ac;
+                        ((E *)(a + n * 0x2c))->f28 |= 0x400;
+                        *p24 = 0;
+                        ((E *)(a + n * 0x2c))->f28 |= 0x800;
+                        if (r5 == 0) {
+                            func_0206706c(r6);
+                            func_020670a8(b->o1);
+                        }
+                        if (r5 != 0) r8->f0 = v3c;
+                        v74 = 1;
+                        goto l14ac;
                     }
-                    if (r5 != 0) r8->f0 = v3c;
-                    v74 = 1;
                 }
                 goto l14ac;
             }
@@ -386,9 +393,11 @@ lok:
     r8->f0 |= func_02070478(b->g + 0x6c + 0xc400, 0, r4, data_0211c884, b->o1, r6, b->id, r5, v20);
     if (v64 != 0) {
         if ((s32)v28 > 0) {
-            u32 o94 = n * 0x2c;
-            u32 x = func_02070478(b->g + 0x6c + 0xc400, 0, 1, data_0211c890, b->o1, r6, b->id, r5, v28);
-            *(u32 *)(a + o94) = (*(u32 *)(a + o94) | x) & ~8;
+            u32 x;
+            o94 = n * 0x2c;
+            x = func_02070478(b->g + 0x6c + 0xc400, 0, 1, data_0211c890, b->o1, r6, b->id, r5, v28);
+            *(u32 *)(a + o94) |= x;
+            *(u32 *)(a + o94) &= ~8;
         }
     }
     if (r8->f0 != 0) v18 = 0;
@@ -416,9 +425,10 @@ l18ac:
         func_02009650(b->g + 0x4c0 + 0xc000, (u8 *)e1 + 0x1c, 0xc);
         func_02009650(b->g + 0xb4 + 0xc400, (u8 *)e1 + 0x10, 0xc);
     }
-    if ((G32(0xc930) & 0x40000000) == 0) {
+    g = b->g;
+    if ((*(u32 *)(g + 0xc930) & 0x40000000) == 0) {
         if (b->fl.f5 == 0 && r5 == 0 && b->fl.f1 != 0) {
-            if (func_020ebfb4(b->g + 0x94 + 0xc400, b->o1, r6, b->id, *(u32 *)(r11 + r7), r8->f0 & ~0x1000, h, r4) != 0)
+            if (func_020ebfb4(g + 0x94 + 0xc400, b->o1, r6, b->id, *(u32 *)(r11 + r7), r8->f0 & ~0x1000, h, r4) != 0)
                 G32(0xc930) |= 8;
         }
     }

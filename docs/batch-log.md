@@ -2738,3 +2738,20 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   (for example (u32)k<32 before a 1<<k shift) adds a cmp/bcs that the ROM
   lacks. Match the ROM's unguarded shift; ARM register shifts of 32 or
   more give 0.
+- Batch 976 (far-big, 1/1): func_02070acc (223 -> 0): the 0x50 size gap
+  was CSE, not missing code. With #pragma opt_common_subs off the ROM's
+  recomputed n*0x2c mul/mla at every site came back and the size became
+  exact. The ROM's remaining reuse (v3c&0xc in r2, v3c&4, h kept across
+  switch and compares, b->g before the c930 test) then needed named temps:
+  mc, m4, hv = h, g = b->g. A clamp with non-immediate constants: literal
+  -999/999 give the ROM's two separately hoisted -999 temps (a K variable
+  merged them into one). The value operand was a named mn set in a block
+  right after the loop setup, { s32 K = 999; mn = -K; }, which put the
+  spill slots in ROM order. switch (h) on its real case labels 825..839
+  gives the 'sub h, min' jump table; writing h - 825 gave add of -825. A
+  sparse goto pair became an inner switch for beq/beq/b layout. Rounded FX
+  multiply with 'adds #0x800; mov r0,#0; adc r0,ip,r0' (zero in a
+  register): no spelling of the +0x800 changed it. Reading through s32 *e
+  = (s32 *)(base + n*0x2c) produced it, and storing *e = fx >> 12 then
+  reloading x = *e before the clamp matched the store-before-compare
+  schedule.
