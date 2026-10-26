@@ -225,3 +225,28 @@ class InlineSafetyTests(unittest.TestCase):
         self.assertFalse(self.inlines("    s32 i, t;\n    for (i = 0; i < n; i++) {\n        t = i * 2;\n"
                                       "    }\n    g(t);\n    g(t);"))
         self.assertTrue(self.inlines(loop + "    {\n        a = buf + 2;\n    }\n    g(a);\n    g(a);"))
+
+
+class ReassocTests(unittest.TestCase):
+    def variants(self, body):
+        text = f"void subject(u8 *p, s16 *h, s32 i, s32 j, void *v)\n{{\n{body}\n}}\n"
+        m = search.Search.__new__(search.Search)
+        m.func, m.asr = "subject", False
+        return {t.split("\n")[2].strip() for t, _ in m._reassoc(text.split("\n"), search.Source(text, "subject"))}
+
+    def test_subscripts_regroup_in_element_units(self):
+        got = self.variants("    g(h[i * 2 + 1]);")
+        self.assertIn("g((h + i * 2)[1]);", got)
+        self.assertIn("g((h + 1)[i * 2]);", got)
+        got = self.variants("    g(((u8 *)p)[0x1100e + i * 4]);")
+        self.assertIn("g((((u8 *)p) + i * 4 + 0x11000)[0xe]);", got)
+        self.assertIn("g(h[i + 1]);", self.variants("    g((h + i)[1]);"))
+
+    def test_sums_regroup(self):
+        self.assertIn("g(p + ((i << 5) + (j << 2)));", self.variants("    g(p + (i << 5) + (j << 2));"))
+        self.assertIn("g(p + (i << 5) + (j << 2));", self.variants("    g(p + ((i << 5) + (j << 2)));"))
+
+    def test_unknown_types_are_left_alone(self):
+        self.assertEqual(self.variants("    g(q[i + 1]);"), set())        # q undeclared
+        self.assertEqual(self.variants("    g(p[i + k]);"), set())        # k undeclared
+        self.assertEqual(self.variants("    g((u8 *)v + i + j);"), {"g((u8 *)v + (i + j));"})

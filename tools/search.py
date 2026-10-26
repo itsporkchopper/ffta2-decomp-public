@@ -1601,6 +1601,9 @@ class Search:
         # 13. commute `a OP b` (trial: 3 drafts better, func_020437f0 38 -> 26);
         #     in a volatile file not where it reorders a volatile access.
         out += self._commutes(lines, src)
+        # 14. regroup address arithmetic in element units (codex-a:
+        #     func_020c4364 114 -> 60 in four steps, func_0205691c exact).
+        out += self._reassoc(lines, src)
         return out
 
     def _split_postinc(self, lines: list[str], src) -> list[tuple[str, str]]:
@@ -1741,6 +1744,112 @@ class Search:
                 l2 = lines[:]
                 l2[i] = new
                 out.append(("\n".join(l2), f"commute line {i + 1}: {a} {op} {b}"))
+        return out
+
+    @staticmethod
+    def _plus_terms(e: str) -> list[str]:
+        """`e` split at its top-level binary `+` (none: [e])."""
+        terms, depth, start = [], 0, 0
+        for k, c in enumerate(e):
+            if c in "([":
+                depth += 1
+            elif c in ")]":
+                depth -= 1
+            elif c == "+" and depth == 0 and k + 1 < len(e) and e[k + 1] not in "+=" and e[k - 1:k] != "+":
+                prev = e[:k].rstrip()
+                if prev and (prev[-1].isalnum() or prev[-1] in "_)]"):
+                    terms.append(e[start:k])
+                    start = k + 1
+        return [t.strip() for t in terms + [e[start:]]]
+
+    def _reassoc(self, lines: list[str], src) -> list[tuple[str, str]]:
+        """Regroup address arithmetic in element units of one pointer type
+        (codex-a: func_0205691c and func_020c4364 matched this way):
+        `P + X + Y` <-> `P + (X + Y)`, `P[X + Y]` -> `(P + X)[Y]`,
+        `(P + X)[Y]` -> `P[X + Y]`, and a constant subscript part split at
+        the load offset limits, `P[A + K]` -> `(P + A + K1)[K2]` (K2 = K &
+        0xff or K & 0xfff). Only when P's pointer type and every term's
+        integer type are known (CTypes): no cast is added, so no byte
+        offset meets a typed pointer. Each rewrite also comes applied to
+        every identical occurrence in the body."""
+        ct = CTypes(lines, src)
+        lo, hi = src.body
+        ints = set(_INT_RANGES)
+
+        def ptr(e):
+            t = ct.of(e)
+            return bool(t) and t.endswith("*") and not t.startswith("void")
+
+        def num(e):
+            m = re.fullmatch(r"(0[xX][0-9a-fA-F]+|\d+)", e.strip())
+            return int(m.group(1), 0) if m else None
+
+        found: dict[tuple[str, str], str] = {}  # (old, new) -> description
+        base_re = re.compile(r"(\((?:[^()]|\([^()]*\))*\)|[A-Za-z_]\w*(?:(?:\.|->)\w+)*)\s*\[")
+        for i in range(lo, hi):
+            line = strip_comment(lines[i])
+            for m in base_re.finditer(line):
+                depth, k = 1, m.end()
+                while k < len(line) and depth:
+                    depth += {"[": 1, "]": -1}.get(line[k], 0)
+                    k += 1
+                if depth:
+                    continue
+                base, sub, old = m.group(1), line[m.end():k - 1], line[m.start():k]
+                inner = base[1:-1].strip() if base.startswith("(") else None
+                bt = self._plus_terms(inner) if inner is not None else []
+                if len(bt) >= 2 and ptr(bt[0]) and all(ct.of(t) in ints for t in bt[1:]) \
+                        and ct.of(sub) in ints:  # (P + X)[Y] -> P[X + Y]
+                    p0 = bt[0] if re.fullmatch(r"[\w.>-]+|\(.*\)", bt[0]) else f"({bt[0]})"
+                    found[(old, f"{p0}[{' + '.join(bt[1:])} + {sub.strip()}]")] = "join"
+                if not ptr(base):
+                    continue
+                terms = self._plus_terms(sub)
+                if len(terms) < 2 or any(ct.of(t) not in ints for t in terms):
+                    continue
+                for j in range(len(terms)):
+                    rest = terms[:j] + terms[j + 1:]
+                    found[(old, f"({base} + {' + '.join(rest)})[{terms[j]}]")] = "split"
+                    kv = num(terms[j])
+                    if kv is not None:
+                        for mask in (0xff, 0xfff):
+                            k2, k1 = kv & mask, kv - (kv & mask)
+                            if k1 and k2:
+                                found[(old, f"({base} + {' + '.join(rest)} + {k1:#x})[{k2:#x}]")] = "split constant"
+            # P + X + Y <-> P + (X + Y) in each argument list, parenthesis and right-hand side
+            segs = []
+            for m in re.finditer(r"\(", line):
+                depth, k = 1, m.end()
+                while k < len(line) and depth:
+                    depth += {"(": 1, ")": -1}.get(line[k], 0)
+                    k += 1
+                if not depth:
+                    segs += _depth0_split(line[m.end():k - 1], ",")
+            rhs = re.match(r"[^=;]*[^=!<>+\-*/%&|^]=(?!=)([^;]*);", line)
+            if rhs:
+                segs.append(rhs.group(1))
+            for seg in segs:
+                terms = self._plus_terms(seg.strip())
+                if len(terms) < 2 or not ptr(terms[0]):
+                    continue
+                if len(terms) >= 3 and all(ct.of(t) in ints for t in terms[1:]):
+                    found[(seg.strip(), f"{terms[0]} + ({' + '.join(terms[1:])})")] = "group"
+                if len(terms) == 2 and terms[1].startswith("(") and terms[1].endswith(")"):
+                    sub = self._plus_terms(terms[1][1:-1])
+                    if len(sub) >= 2 and all(ct.of(t) in ints for t in sub) and ct._balanced(terms[1][1:-1]):
+                        found[(seg.strip(), f"{terms[0]} + {' + '.join(sub)}")] = "ungroup"
+        out = []
+        for (old, new), kind in found.items():
+            if old == new:
+                continue
+            hits = [i for i in range(lo, hi) if old in lines[i]]
+            for i in hits[:1]:
+                l2 = lines[:]
+                l2[i] = lines[i].replace(old, new, 1)
+                out.append(("\n".join(l2), f"reassoc ({kind}) line {i + 1}: {old[:40]} -> {new[:40]}"))
+            if len(hits) > 1 or sum(lines[i].count(old) for i in hits) > 1:
+                l2 = [l.replace(old, new) if lo <= k < hi else l for k, l in enumerate(lines)]
+                out.append(("\n".join(l2), f"reassoc ({kind}) everywhere: {old[:40]} -> {new[:40]}"))
         return out
 
     def _swaps(self, lines: list[str], src) -> list[tuple[str, str]]:
