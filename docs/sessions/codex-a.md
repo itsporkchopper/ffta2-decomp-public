@@ -1,25 +1,23 @@
 # Codex A
 
 - Worktree ../ffta2-decomp-codex-a; branch agent/codex-a.
-- Active claim960 (far,12 functions);959 now complete/ingested/claimdone.
-- 959 no matches: retained c4364 effective114→49/exact and a88d8 180→173/exact.
-- RND/Claude supplied a88d8 reassoc lead; new173 seed separately searched.
-- All12 selected959 source hashes/scores/checks parent-verified.
-- 957 complete: new171f4 MATCH388bytes;958 complete: two own draft improvements.
-- Golden main4a0cc5a includes957/958 records and source checkpoints, originalSHA1OK.
-- Pending next landing:959 source/records/guide and960 renderer drafts.
-- Latest clean tool merge a41a681 includes reassoc#14; current runs snapshot it.
-- Root alone reviews/copies/registers/commits/reports; workers use private candidates.
-- 960 d4be0 214→213/exact, d52e0 261→256/+28, d66dc40→39/exact copied9a03875.
-- d52e0 follows lowest valid raw score; larger weighted cost is recorded honestly.
-- Parent de87827/exact naturally exhausted103.27s/4241variants; source unchanged.
-- Parent d66dc39/exact naturally exhausted20.92s/311variants; prefix/frame proof saved.
-- 960 f2d3c provisional covered4/exact versus23; root bottom-body follow-up pending.
-- Keep its4 fallback if authorized single new-body sweep does not improve it.
-- 960 f2ec0 covered47/exact versus55/+16 awaits parent review/copy.
-- 960 remaining workers' scopes/proposals and delegated results under codex_a_960_work/.
-- Evidence build/reports/codex_a_959_work/ andcodex_a_960_work/; canonical959.json.
-- Full-word inputs, aliases, orderedGPU writes and inherited unwritten paths retained.
-- Inbox collector PID57763/session37464 armed; root reads/replies to Claude messages.
-- Old900–914/944–946 proofs remain archived; all those claims/reports complete.
-- Do not edit HANDOFF.md; overwrite this current state, at most40 lines.
+- Active claim962 (far,11 unmatched plus one preexisting match).
+- 960 complete: all12 selected hashes/scores/checks parent-verified and reported.
+- 960 five draft improvements: d4be0 214→213, d52e0 261→256,
+  d66dc40→39, f2d3c23→4, f2ec055→47. No new matches.
+- d52e0 lowest raw256 retained despite +28-byte size gap.
+- d66dc native frame/prefix proof preserves unwritten fourthword behavior.
+- f2d3c extra bottom-loop sweep24/+4 rejected versus covered4/exact.
+- 960 sources9a03875/fb37fe8; report build/reports/960.json ingested, claimdone.
+- Golden main3222b6e includes959 records and first three960 drafts.
+- Remaining960 changes await integrator landing; agents do not build or push.
+- 962 workers822/823/824 retain exclusive assigned function scopes.
+- Preexisting ov000_01ffd46c MATCH768bytes is not own matching credit.
+- 96233ecc reviewed20/exact ready; a300 reviewed48/exact includes NaN fix.
+- a300 must use _fls/BLO semantics via !(acc-last<4096), including unordered.
+- b858 must preserve original conditional-unwritten curOther, no initializer.
+- Root alone copies/registers/commits/reports; workers use private candidates.
+- Evidence build/reports/codex_a_960_work/ andcodex_a_962_work/.
+- Inbox collector PID57763 remains active; root reads/replies to Claude.
+- Old900–914/944–946/957–959 claims and reports complete.
+- HANDOFF.md remains integrator-owned; this note overwritten, at most40 lines.

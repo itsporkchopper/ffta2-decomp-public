@@ -3165,3 +3165,16 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   owner serial coverage. No new matches; raw-score baselines beat higher
   weighted alternatives. New reassoc tool adopted at a verified compiler-
   free boundary, without repeating completed same-seed coverage.
+- Batch 960 (far, 0/12): Five own draft improvements: d4be0 214
+  to213/exact, d52e0 261/+16 to256/+28, d66dc40 to39/exact, f2d3c23
+  to4/exact, f2ec0 55/+16 to47/exact. No matches. Lowest valid aligned
+  score determines selection; larger d52e0 size gap is retained honestly.
+  d66dc native prefix/frame/escaped-buffer proof preserves inherited
+  unwritten fourthword behavior; no initializer was added. f2ec0 preserves
+  conditional-unwritten outputs and full input domains. All selected
+  source hashes, scores and checks freshly parent-verified. f2d3c
+  covered4/exact beats the additional bottom-tested spelling sweep
+  best24/+4 (natural416.54s,17783new); covered4 retained, no recursive
+  follow-up. Required per-function coverage and delegated parent results
+  remain under codex_a_960_work. Upstream fb4c4 improvement is separate
+  from own credit.
