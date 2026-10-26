@@ -2405,6 +2405,55 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   are recorded separately from source improvements. Existing full input
   domains, aliases, call effects and conditional uninitialized-
   output/extent limitations are preserved.
+- Batch 935 (far-big, 0/1): Exact hashes, commands, prior-versus-new
+  variants, semantic/range/compiler reviews, checkpoints/history and final
+  checks are in build/reports/round_915_946/935/evidence.json. Final
+  SHA-256:
+  2736a5cb6109bafb58d26c26cdc1421afe1eb1fb49e3eb58b928d389ac9dfb4e. All
+  owned processes are closed. The earlier 908.644405-second run was
+  superseded for the lower structural seed; its last checkpoint was 3357
+  evaluations at 906 seconds, final total unknown, and it is not counted
+  as a completed full pass. The 12 captured source-tool files and seed
+  stayed fixed, but shared wibo changed during the fresh run and the
+  history fingerprint excludes executables. Saved runtime hashes/timing
+  and isolated stock/new comparisons show identical entire objects for the
+  seed and all eight allowed alternatives. The final retained source also
+  passed fresh whole-object, code/relocation, raw-52 and NO MATCH checks
+  under both stock and replacement runtimes. Preserve conditional next-
+  link reads and distinct private spill webs when the ROM has them. A
+  declared 18-entry table does not prove the linked-list count bound;
+  reused i reaches 256. Macro-hidden output pointers require full-word
+  storage. Actual output helpers initialize every normal-return pointer,
+  and the custom copy takes source, destination and length; no invented
+  zero, fourth argument or allocation guard is added.
+- Batch 940 (far-big, 0/1): mwcc statement weights for spill cost come
+  from syntactic loops: for/while/do bodies get curstmtvalue x8, goto-form
+  loops x1 (frontend CFunc.c in ~/misc-repos/mwccarm-re/third_party/mwcc,
+  a PPC mwcc decomp whose Coloring.c/SpillCode.c also show the min
+  spill_cost/degree spill choice and lowest-colour select). Turning goto
+  loops into while/for, where the ROM shape allows, changes which
+  variables spill. A counting loop with a constant init is always rotated
+  (guard plus bottom bgt/cmp r1, r0, lsr #16), so loops the ROM enters
+  with `b cond` and a constant-initialised counter must stay goto-form.
+  Stack slot order under opt_lifetimes off: non-register locals (structs,
+  arrays, volatile locals) sit at the top in reverse declaration order.
+  Below them come spilled user variables in reverse declaration order,
+  then spilled compiler temps in vreg (creation) order, per spill round,
+  with later rounds higher. A slot out of declaration sequence means a
+  temp or a later round, not a declaration-order problem (example: a u8
+  local that copy propagation removed became a temp in an early round at
+  the bottom of the frame). DWARF (match.py regs / regvars.variables)
+  omits temps and gives each user variable's slot, which makes this easy
+  to read off. The smull->umull+2mla onset in a long straight-line block
+  of inline fxm products depends on what comes before it in the same block
+  (synthetic tests: each preceding statement or call moves it earlier;
+  statements after it and if-blocks do not). A single-use s32 local that
+  copy propagation removes contributes nothing; declared as a full-range
+  enum (search.py wide mode) it stays and moved the onset by one (204 ->
+  85). Count smull/umull in the ROM against ours first. The spill choice
+  between two call-crossing values (lvv vs d here) is a cost/degree near-
+  tie; extending another variable's live range across a nearby call tipped
+  it.
 - Batch 939 (far-big, 0/1): Under opt_lifetimes off in func_020e40bc only
   some locals follow declaration order (pool/r6/q). Others (n, base) never
   move with declaration position. A semantics-changing probe (an extra use
@@ -2487,3 +2536,44 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   score2/exact. Restoring increment after copy alone regresses11/+4, so
   retain automatic2. Preserve original saved global pointer across
   callbacks in456c and fullword addressed output objects.
+- Batch 938 (far-big, 1/1): func_020d3f10: under lifetimes off, a loop
+  index sitting one register too low across many switch cases came from
+  the loop cursor being a fresh block-local; reusing the function-level Ec
+  *ec (same type, used in other cases) as the cursor moved i to r1 (110 ->
+  38). Store-forwarded reloads change scheduling/allocation: 'ec->h2 =
+  c.h[0]; ... x * (100 - ec->h2) / 100' (factor re-read from the stored
+  field in every lerp) fixed the mul/divide interleave and k register that
+  named temps (k = 100 - k) and every statement order could not; 's->p7c =
+  (Ec *)((u8 *)p + a + b); ec = s->p7c;' fixed the p78/p7c store order and
+  registers. Case-14 lerp shape: subtract into a/b/d/f, then 'x = x +
+  x*K/100' (+0x200/0x100 where the ROM adds after), store '0x200 - a' etc.
+  at the end; IR statement order did not change the schedule at all, only
+  data-dependency shape did.
+- Batch 943 (far-big, 1/1): func_02108e84 matched (135 -> 0) with #pragma
+  opt_lifetimes off added to the existing
+  loop_invariants/strength_reduction off, and the seven register variables
+  declared first in ROM order (r4, r5, r6, r7, r8, r10, r11). The tell:
+  the ROM keeps the call-free fill and find loop counters in r4 although
+  r3 is free. Under lifetimes on each such web is its own temp and takes a
+  scratch register (ours r3), so the counter must be one node with call-
+  crossing parts, i.e. lifetimes off. Lifetimes off gave the exact size
+  and opcode shape at once (the four str pairs became stm sp, {r7, r8})
+  and the stack slots matched. An earlier lifetimes-off try had scored
+  worse only because the declarations were not in ROM order. Under
+  opt_lifetimes off the register variables were coloured in declaration
+  order (first declared -> r4), except one s32 local passed to a u32
+  callee parameter (func_020f151c(u32)), which was coloured after all the
+  others (r8 instead of r4) wherever it was declared. Declaring that
+  parameter s32 restored declaration order (236 -> 6), the same as batch
+  932's lesson. Do-while(0) weight wrappers, declaration position and
+  propagation off did not move it. The other u32 prototypes the variable
+  reaches (func_0210ab28, func_02107140, func_020f1534, func_02107174,
+  func_020cb3bc) made no difference and stay u32. Two scratch-register
+  leftovers, both fixed in the source: (1) `mvn r1, #0; cmp sl, r1` where
+  ours used r0. The following calls `func_02107634(1)` / `(0)` set only
+  r0, but the matched callee reads b (`b != -1`). The source passes -1
+  (`func_02107634(1, -1)`): mwcc reuses the compare's -1 temp for the r1
+  argument. This was a real missing argument. (2) A 3-temp rotation in a
+  loop test `if ((u32)((r4 + 1) * r11) <= *(u32 *)(f() + 0x25dc))` was
+  fixed by loading the limit into its own local first (`lim = ...; if (...
+  <= lim)`).
