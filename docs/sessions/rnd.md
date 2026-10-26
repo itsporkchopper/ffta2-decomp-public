@@ -2,7 +2,7 @@
 
 Claude Code session doing tool and skill R&D (skills added 2026-10-26), worktree `../ffta2-decomp-rnd`, branch
 `agent/rnd`; lands its own branch with main's land.sh. Findings go in
-`docs/research/`. Updated 2026-10-26 17:00.
+`docs/research/`. Updated 2026-10-26 18:00.
 
 ## Landed (2026-10-26)
 
@@ -33,16 +33,17 @@ Claude Code session doing tool and skill R&D (skills added 2026-10-26), worktree
 
 ## Next
 
-- Running: search sweep (decl,xray modes) over 189 register/schedule
-  drafts (`build/research/sweep_sweepl_a?.tsv`) and `trial.py commute`
-  (`build/research/commute_trial.tsv`); improvements go to the
-  integrator, who applies and records them.
+- Done since 17:00: the decl/xray sweep (5 gains) and the commute and
+  swap trials are finished, and their gains were handed to the
+  integrator. search.py: moves keep whole statements and treat
+  address-taken locals as memory. Commute is in mutate mode except across
+  volatile reads. Extern sizing has a floor (constant subscripts, struct
+  views via a compiler probe, macros) and flags type/mask bounds. Time
+  budgets use time.monotonic.
 - `tools/trial.py MUTATION`: cross-draft trials (const, size, fold,
-  inline, postinc, commute).
-- Done since 15:40: `@N` numbering rule; stack slot rules (locals by
-  size class; spill slots by vreg number) and `xray.py slots`; spill code
-  listing in `xray.py passes`; alias rules read from the binary.
-- Skills: five baselines needed no skill (`docs/research/skills.md`).
+  inline, postinc, swap, commute). Before handing a gain on, check main's
+  draft and `claim.py list`.
+- Skills: six baselines (A-F) needed no skill (`docs/research/skills.md`).
 - Open: where banjo's half-size alias effect comes from; drafts where no
   single what-if helps (func_0209a46c: a temp must be colored between two
   sweep-2 locals).
