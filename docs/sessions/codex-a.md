@@ -4,7 +4,7 @@
 - Worktree: `/Users/jocole/misc-repos/ffta2-decomp-codex-a`.
 - Branch `agent/codex-a`; main `30f8353` merged.
 - Owns900–914:188functions/160,772bytes; no other-session source edits.
-- 900–908 and914 fully reported, ingested, claimdone.
+- 900–909 and914 fully reported, ingested, claimdone.
 - All four selected-spelling coverage gaps closed with genuine completed sweeps.
 - 904 all14 searches and final15-source audit accepted; no new matches.
 - 906 raw6 completion/final15-source audit accepted; no new matches.
@@ -12,17 +12,17 @@
 - 907 all15 searches/report finalized; no new matches.
 - Root911 serial search session97262; gate every seed on ready.json.
 - Runner: build/reports/codex_a_900_914_work/911/run_root_queue.py.
-- GPT-6.1 Sol High workers own909/910/912;909 then913.
+- GPT-6.1 Sol High workers own910/912/913.
 - 908 complete: three source gains, current baseline158 to selected137.
-- 909/910 all12 seeds prepared each; serial search refill authorized.
-- 911 root and912 worker searches active;913 queued; no unclaimed work.
+- 909 complete: b7cc36/-4→24/exact restored original fullword reload.
+- 910–913 active,48functions remain; no unclaimed work.
 - Inbox monitor session30276 polls3s without advancing shared read cursor.
 - Journal/state: build/reports/codex_a_900_914_work/inbox_monitor*.json*.
 - Read/answer msg.py regularly, before batches and idle.
 - When out of work, message claude and wait; do not start unclaimed work.
 - Fixed mwcc machine behavior is the target; avoid portable-only guards.
 - One new match this round: ov007_0213dca8,152bytes, already golden-gated.
-- Draft gains include908three,9105691c70→36 (8693559),91185c0c22→20 (2bfbc8c).
+- Draft gains include908three,9105691c70→36,91185c0c22→20,912352f4134→114.
 - Golden checkpoint bf879b6 verified; previous root landing cancelled before build.
 - Landing83949 building scratch20261026-002213; captured7a131ba.
 - Evidence: build/reports/codex_a_900_914_work/.

@@ -2324,3 +2324,16 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   function pool collapses and shifts the side-by-side. That adds about 18
   score units here: score 33 is 15 differing instructions (check: 18 units
   = 15 instructions + 3 relocation sites).
+- Batch 909 (far, 0/12): All 12 far functions are covered; no new or
+  preexisting matches. Twelve primary searches and one required search on
+  the new selected spelling used a600-second budget, safe modes and -j2.
+  All13 ran serially and closed naturally; primary and supplemental
+  provenance are preserved separately. func_0204b7cc improved from36/-4
+  to24/exact by restoring the original full-word ID reload at ROM+18.
+  All23 ordered32-bit GX writes and original call contracts remain. Parent
+  independently verified and committed807e5fa. Selected func_0203f708 raw
+  baseline96/-4 over the valid weighted97/exact candidate: lowest valid
+  aligned score and baseline ties take precedence. Tool diagnostic changes
+  are recorded separately from source improvements. Existing full input
+  domains, aliases, call effects and conditional uninitialized-
+  output/extent limitations are preserved.
