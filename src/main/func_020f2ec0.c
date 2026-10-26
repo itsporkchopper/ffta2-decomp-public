@@ -62,14 +62,14 @@ s32 func_020f2ec0(u32 id, u32 state, P *p)
         data_02131b78[i] = 1;
     }
     a = func_020f222c(r);
-    r->st = state;
+    *(u8 *)r = (*(u8 *)r & 0xf0) | (state & 0xf);
     if (func_020f222c(r) != 0 || a != 0) func_020f6208();
     if (func_020f2314(r) != 0) {
-        if (func_020f28a0(0x200, id, 0, p) == 0) return 0;
+        if ((a = func_020f28a0(0x200, id, 0, p)) == 0) return a;
         { G *g = (G *)(func_02083330() + 0x3300); g->h90 |= 0x2000; return (s32)g; }
     }
-    if (func_020f22b0(r) == 0) return 0;
-    if (func_020f28a0(0x19c00, id, 1, p) == 0) return 0;
+    if ((a = func_020f22b0(r)) == 0) return a;
+    if ((a = func_020f28a0(0x19c00, id, 1, p)) == 0) return a;
     n = 0;
     if (p != 0) {
         if (p->b21 & 1) n = 1;
