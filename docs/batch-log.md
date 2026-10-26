@@ -2206,3 +2206,15 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   explicit same-offset union can remove them while preserving payloads and
   widths; verify layouts, whole-object users and all bit patterns before
   adoption.
+- Batch 929 (far-big, 0/1): Initial/final hashes, source provenance,
+  prior-versus-new probes, complete run command and timing, tool
+  snapshots, type ranges, final checks, and exact-hash independent reviews
+  are in build/reports/round_915_946/929/evidence.json. Final SHA-256:
+  8a384a464a698d29ed0d1fb92065c86664ad4d261517b198e142cb1a845a2cf8. All
+  owned processes have exited. Callback waits must distinguish a
+  condition-first loop from a mandatory first yield. Inspect the entry
+  branch and callback-visible state; a superficially similar do/while can
+  change null or already-ready paths. MWCC may duplicate predicate calls
+  for ordinary while loops. Explicit goto forms can restore ROM call
+  geometry. Search internal cost includes a size penalty, so compare raw
+  match.py scores before adopting a generated best.
