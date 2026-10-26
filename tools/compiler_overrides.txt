@@ -4,4 +4,8 @@
 # configure.py, match.py, search.py and permute.py all read this file.
 # 2026-10-25: across all matched functions, 2.0/sp1p5 and 2.0/sp1p6 differ
 # only on func_01ff8300 (sp1p5 and older) and func_0206e8f8 (sp1p6 and newer).
+# 2026-10-26: func_0201149c (NitroSDK STD_TVSNPrintf) matches under 2.0/sp1p2
+# (also sp1 and base) and scores 183 under sp1p5. Under sp1p2 the other 15
+# SDK-range drafts of that batch scored the same as under sp1p5.
 func_0206e8f8 2.0/sp1p6
+func_0201149c 2.0/sp1p2
