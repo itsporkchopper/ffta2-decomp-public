@@ -58,7 +58,9 @@ differ, and the variants earlier runs scored cost nothing. (Measured on
 func_0201fa3c, order+decl, 120 s twice: the second run reused 312 scores
 and compiled 1265 new variants.)
 
-Output: best.c and progress.json in the output directory are rewritten
+Output: best.c (lowest cost), best_raw.c (lowest raw match.py score,
+whatever its size; can differ from best.c when the size penalty decides)
+and progress.json in the output directory are rewritten
 (atomically) on every improvement and every --progress-interval seconds
 (default 30), so a killed run leaves its best variant and truthful counts.
 progress.json has the raw score, size difference, internal cost, elapsed
@@ -477,6 +479,7 @@ class Evaluator:
         self.stored = set(self.cache)  # scored by earlier runs
         self.reused: set[str] = set()
         self.on_batch = None  # called after every evaluated batch (progress checkpoints)
+        self.best_raw: tuple[int, int, str | None] = (10 ** 9, 0, None)  # lowest raw score seen
         self.per_compile = 6  # variants per compiler process (match.compile_many)
         self.deadline = deadline
         (outdir / "tmp").mkdir(parents=True, exist_ok=True)
@@ -516,6 +519,10 @@ class Evaluator:
                 searchhist.save_scores(self.func, self.key, new)
             if getattr(self, "on_batch", None):
                 self.on_batch()
+        if hasattr(self, "best_raw"):
+            for k, t in zip(keys, texts):
+                if k in self.cache and self.cache[k][0] < self.best_raw[0]:
+                    self.best_raw = (self.cache[k][0], self.cache[k][1], t)
         return [self.cost(*self.cache[k]) if k in self.cache else 10 ** 9 for k in keys]
 
     def one(self, text: str) -> int:
@@ -1135,7 +1142,13 @@ def main(argv):
                     "start_cost": s.start_cost, "elapsed": int(time.time() - started),
                     "evaluated": ev.count, "reused": len(ev.reused), "mode": s.mode,
                     "modes": ",".join(modes), "seed": seed, "toolchain": ev.key, "gains": s.gains}
-            for name, body in (("best.c", s.best_text), ("progress.json", json.dumps(info, indent=1) + "\n")):
+            files = [("best.c", s.best_text)]
+            rs, rd, rt = ev.best_raw
+            if rt is not None:
+                info.update(raw_best_score=rs, raw_best_size_diff=rd, raw_best_hash=searchhist.text_hash(rt))
+                files.append(("best_raw.c", rt))
+            files.append(("progress.json", json.dumps(info, indent=1) + "\n"))
+            for name, body in files:
                 tmp = outdir / f".{name}.tmp"
                 tmp.write_text(body)
                 os.replace(tmp, outdir / name)

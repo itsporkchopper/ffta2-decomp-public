@@ -68,3 +68,15 @@ class EvaluatorDeadlineTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BestRawTests(unittest.TestCase):
+    def test_lowest_raw_score_is_kept_even_when_its_cost_is_higher(self):
+        clock = Clock()
+        ev = evaluator(clock, deadline=10.0)
+        ev.best_raw = (10 ** 9, 0, None)
+        with patch.object(search.time, "time", clock.now):
+            costs = ev.many(["3", "2"])
+        # "2" has size difference 4 (cost 2 + 2), "3" has none (cost 3).
+        self.assertEqual(costs, [3, 4])
+        self.assertEqual(ev.best_raw, (2, 4, "2"))
