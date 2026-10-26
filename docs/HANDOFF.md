@@ -21,7 +21,8 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
   unmatched functions of 0x800 bytes or more were 46% of them.
 - Model: Claude batch agents run on Opus (A/B in `docs/history.md`).
 - Compiler: mwccarm 2.0/sp1p5, except the functions in
-  `tools/compiler_overrides.txt` (func_0206e8f8 needs sp1p6).
+  `tools/compiler_overrides.txt` (func_0206e8f8 needs sp1p6, the NitroSDK
+  printf func_0201149c sp1p2).
 - Headless player works on the original and the rebuilt ROM (Playing,
   below). Native macOS target (spec Task 6) not started.
 

@@ -83,11 +83,10 @@ pattern; they are too long to read whole.
   asm. No game text, dialogue or asset bytes in source files.
 - The compiler is mwccarm 2.0/sp1p5 with the flags in `tools/configure.py`.
   `tools/compiler_overrides.txt` lists the few functions built with another
-  version (currently func_0206e8f8 with 2.0/sp1p6); the build, `match.py`,
-  `search.py` and `permute.py` all honour it, and `blobs/` has both
-  compilers. Add an entry only for a function that matches under that
-  version and not under sp1p5 (check with `MWCC=2.0/sp1p6 python3
-  tools/match.py check FUNC`).
+  version (sp1p6, sp1p2); the build, `match.py`, `search.py` and
+  `permute.py` all honour it, and `blobs/` has those compilers. Add an
+  entry only for a function that matches under that version and not under
+  sp1p5 (check with `MWCC=2.0/sp1p2 python3 tools/match.py check FUNC`).
 - Skip functions listed in `tools/asm_functions.txt`.
 - Commit messages are terse conventional plain English (`src:`, `tools:`,
   `docs:`, `config:`). Commit `tools/` and `docs/` changes separately from
