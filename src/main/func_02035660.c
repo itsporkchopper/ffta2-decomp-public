@@ -65,8 +65,6 @@ extern void func_ov000_01ffcab4(S *, s32 *, s16 *, u16, s32 *, u32, u32, u32, u3
 
 static inline void setg(u32 a, u32 c, u32 b) { data_02128b8c.f0 = a; data_02128b8c.f8 = b; data_02128b8c.fc = c; }
 
-static inline s32 word_lsl(u32 value, u32 count) { return (s32)((value << (count & 31u)) & (0u - (u32)(count < 32u))); }
-
 static inline s32 fxm(s32 a, s32 b) { s64 t = (s64)a * b; return (s32)((t + 0x800) >> 12); }
 
 s32 func_02035660(O *o, I *in, P *p3) {
@@ -181,8 +179,8 @@ body:
         } else {
             func_02036640(uv, uv, w.tmp, o->h1a);
         }
-        pr[0] = (s32)((u32)pr[0] + 0x800u);
-        pr[1] = (s32)((u32)pr[1] + 0x800u);
+        pr[0] += 0x800;
+        pr[1] += 0x800;
     }
     { u8 *tp = in->t; tp += i; t = *tp; }
     k = 0;
@@ -211,22 +209,22 @@ body:
             r6 = k;
             r5 = k;
             goto cc1;
-        bc1: sum = (s32)((u32)sum + 1u); r5 += 3; r6 += 6; k++;
+        bc1: sum++; r5 += 3; r6 += 6; k++;
         cc1: if (k < ((volatile O *)o)->h10) goto bc1;
             k = 0;
             goto cc2;
-        bc2: sum = (s32)((u32)sum + 1u); r5 += 4; r6 += 8; k++;
+        bc2: sum++; r5 += 4; r6 += 8; k++;
         cc2: if (k < ((volatile O *)o)->h12) goto bc2;
         } else {
             sum = (s32)o->f188;
             r6 = k;
             r5 = k;
             goto cd1;
-        bd1: sum = (s32)((u32)sum + 1u); r5 += 3; r6 += 6; k++;
+        bd1: sum++; r5 += 3; r6 += 6; k++;
         cd1: if (k < ((volatile O *)o)->h10) goto bd1;
             k = 0;
             goto cd2;
-        bd2: sum = (s32)((u32)sum + 1u); r5 += 4; r6 += 8; k++;
+        bd2: sum++; r5 += 4; r6 += 8; k++;
         cd2: if (k < ((volatile O *)o)->h12) goto bd2;
         }
     } else {
@@ -246,12 +244,13 @@ body:
             w.hd8[6] = o->f20[o->f170[r5 + 2]].x;
             w.hd8[7] = o->f20[o->f170[r5 + 2]].y;
             w.hd8[8] = o->f20[o->f170[r5 + 2]].z;
-            w.vb4[0] = word_lsl((u32)pr[0] + (u32)uv[r6], e->c9);
-            w.vb4[1] = word_lsl((u32)pr[1] + (u32)uv[r6 + 1], e->c10);
-            w.vb4[3] = word_lsl((u32)pr[0] + (u32)uv[r6 + 2], e->c9);
-            w.vb4[4] = word_lsl((u32)pr[1] + (u32)uv[r6 + 3], e->c10);
-            w.vb4[6] = word_lsl((u32)pr[0] + (u32)uv[r6 + 4], e->c9);
-            w.vb4[7] = word_lsl((u32)pr[1] + (u32)uv[r6 + 5], e->c10);
+            /* Counts may be >=32; mwcc emits ARM register LSL, zero for counts32..255. */
+            w.vb4[0] = (pr[0] + uv[r6]) << e->c9;
+            w.vb4[1] = (pr[1] + uv[r6 + 1]) << e->c10;
+            w.vb4[3] = (pr[0] + uv[r6 + 2]) << e->c9;
+            w.vb4[4] = (pr[1] + uv[r6 + 3]) << e->c10;
+            w.vb4[6] = (pr[0] + uv[r6 + 4]) << e->c9;
+            w.vb4[7] = (pr[1] + uv[r6 + 5]) << e->c10;
             w.m12c[0] = in->m[0]; w.m12c[1] = in->m[1]; w.m12c[2] = in->m[2];
             w.m12c[3] = in->m[4]; w.m12c[4] = in->m[5]; w.m12c[5] = in->m[6];
             w.m12c[6] = in->m[8]; w.m12c[7] = in->m[9]; w.m12c[8] = in->m[10];
@@ -283,14 +282,14 @@ body:
             w.h90[9] = o->f20[o->f170[r5 + 3]].x;
             w.h90[10] = o->f20[o->f170[r5 + 3]].y;
             w.h90[11] = o->f20[o->f170[r5 + 3]].z;
-            w.v60[0] = word_lsl((u32)pr[0] + (u32)uv[r6], e->c9);
-            w.v60[1] = word_lsl((u32)pr[1] + (u32)uv[r6 + 1], e->c10);
-            w.v60[3] = word_lsl((u32)pr[0] + (u32)uv[r6 + 2], e->c9);
-            w.v60[4] = word_lsl((u32)pr[1] + (u32)uv[r6 + 3], e->c10);
-            w.v60[6] = word_lsl((u32)pr[0] + (u32)uv[r6 + 4], e->c9);
-            w.v60[7] = word_lsl((u32)pr[1] + (u32)uv[r6 + 5], e->c10);
-            w.v60[9] = word_lsl((u32)pr[0] + (u32)uv[r6 + 6], e->c9);
-            w.v60[10] = word_lsl((u32)pr[1] + (u32)uv[r6 + 7], e->c10);
+            w.v60[0] = (pr[0] + uv[r6]) << e->c9;
+            w.v60[1] = (pr[1] + uv[r6 + 1]) << e->c10;
+            w.v60[3] = (pr[0] + uv[r6 + 2]) << e->c9;
+            w.v60[4] = (pr[1] + uv[r6 + 3]) << e->c10;
+            w.v60[6] = (pr[0] + uv[r6 + 4]) << e->c9;
+            w.v60[7] = (pr[1] + uv[r6 + 5]) << e->c10;
+            w.v60[9] = (pr[0] + uv[r6 + 6]) << e->c9;
+            w.v60[10] = (pr[1] + uv[r6 + 7]) << e->c10;
             w.mec[0] = in->m[0];
             w.mec[1] = in->m[1];
             w.mec[2] = in->m[2];
