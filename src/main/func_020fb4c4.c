@@ -138,7 +138,7 @@ qb:
     y = func_02070478(SYS, 0, 0x4001, &data_0211e618, h, func_020fad98(q), x, 0);
     func_02009650(func_020672ec() + 0x4c0 + 0xc000, (void *)((u8 *)w + off + 0x18), 0xc);
     func_02009650(func_020672ec() + 0xb4 + 0xc400, (void *)((u8 *)w + off + 0x24), 0xc);
-    *(u16 *)((u8 *)w + off + 0x12) = func_020623ec(h);
+    *(u16 *)((u8 *)w + (off + 0x12)) = func_020623ec(h);
     *(u32 *)((u8 *)w + off) = h;
     *(u32 *)((u8 *)w + off + 4) = q;
     *(u32 *)((u8 *)w + off + 8) = x;

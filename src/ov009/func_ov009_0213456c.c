@@ -151,7 +151,7 @@ u32 func_ov009_0213456c(C *c)
         local10 = func_ov009_021349a4(c, 0x90a5, 0x40);
         d = (D *)((u8 *)b + 0x34 + off);
         *d = b->rec[x].d;
-        *(u16 *)((u8 *)b + 0x50 + off) |= 0x8000;
+        *(u16 *)((u8 *)b + (0x50 + off)) |= 0x8000;
         func_0210d6f4(data_ov009_02134e68, saved + 8);
         if (func_0210d770(c, k, data_ov009_02134e68, data_ov009_02134e62) == 1) {
             func_ov009_02133ddc(c, &local10, k);
