@@ -2218,3 +2218,17 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   for ordinary while loops. Explicit goto forms can restore ROM call
   geometry. Search internal cost includes a size penalty, so compare raw
   match.py scores before adopting a generated best.
+- Batch 930 (far-big, 0/1): Initial/final hashes, exact commands and
+  checkpoint provenance, prior-versus-new probes, full-byte alias range
+  proof, all tool snapshots, type/wide compiler checks, exact-hash
+  reviews, and final validation are in
+  build/reports/round_915_946/930/evidence.json. Final SHA-256:
+  a990a26e3067bcdd9171f0172b2378cd4f128cc8c03f441c28917611ea430a7b. All
+  owned processes have exited. Keep address-taken byte output snapshots
+  separate from private clamp copies. Clamp copies after rate
+  recomputation, preserving byte wrap, source-palette writes and
+  parameter/global reload timing. A bounded channel value can still change
+  signed division when respelled unsigned. Explicit signed differences and
+  actual runtime-helper audits protect type alternatives. Macro-hidden
+  output addresses require explicit freezes in this captured search
+  implementation.

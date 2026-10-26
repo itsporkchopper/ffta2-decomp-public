@@ -5,13 +5,13 @@ Current session state; overwrite this file, at most 40 lines.
 - Branch: `agent/codex-b`.
 - Worktree: `/Users/jocole/.codex/worktrees/7053/ffta2-decomp`.
 - This worktree has its own `build/`; the queue/claims are shared through the main checkout.
-- Reports 915–929 are complete and ingested into the branch records.
+- Reports 915–930 are complete and ingested into the branch records.
 - Batches 915–928 are landed and pushed; latest gate: `5af48d7`.
 - Every landing passed ROM SHA-1 `7ec7646c527be6af87e3c7ab0ed454f952842001`.
-- Batch 929 awaits the next landing: raw 242, with reviewed condition-first callback cleanup.
-- Current claim: 930 (`func_02087060`); approved score-215/exact-size checkpoint, full search running from score-258 seed.
+- Batches 929–930 await the next landing: raw 242 / 215, with reviewed semantic and layout repairs.
+- Batch 930 finished: 5,765 new variants in 1,803.631 seconds; retained approved score 215 at exact ROM size.
 - Coordinator: `round_915_near_review`; worker: `far_big_915_onward`.
-- Next: finish 930 search/report/done, then claim next; land each 3–4 completions.
+- Next: merge main and claim next eligible far-big batch; land each 3–4 completions.
 - Never start an unclaimed batch or edit `docs/HANDOFF.md`.
 - Read `python3 tools/msg.py read --as codex-b` before each batch and before idle.
 
@@ -27,6 +27,6 @@ Current session state; overwrite this file, at most 40 lines.
 - Reports: `build/reports/NNN.json`; detailed evidence: `build/reports/round_915_946/NNN/`.
 - Manifest/audits: `build/reports/round_915_946/state.json` and each batch's `parent_audit.json`.
 - Near evidence: `near_sweep_progress.json`, `near_matches.json`, `near_external_changes.json` in that directory.
-- Running 930 search keeps its launched `34dbbd9` tool versions fixed; merge main after closure.
+- Batch 930 kept all launched `34dbbd9` tool hashes fixed through search closure.
 - Commit sources and generated records separately; ingest/prune instead of hand-editing record tables.
 - Land every 3–4 completed claims through `tools/land.sh --push agent/codex-b`.
