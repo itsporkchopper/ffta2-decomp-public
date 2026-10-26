@@ -1,5 +1,4 @@
 #include "types.h"
-#pragma opt_propagation off
 typedef struct { u8 pad0[4]; s32 x; s32 y; u8 pad1[0x30 - 0xc]; } E;
 typedef struct {
     u8 pad0[0x108]; s16 idx;
@@ -13,19 +12,14 @@ s32 func_ov003_0213d348(void)
     u8 x;
     u8 y;
     if (func_020ca3f8(&x, &y) != 0) {
-        s32 xx;
         s32 i = data_ov003_0213f0a0->idx;
-        E *e = (E *)((u8 *)data_ov003_0213f0a0->arr + i * 0x30u);
-        s32 px = data_ov003_0213f0a0->px;
-        s32 py = data_ov003_0213f0a0->py;
-        s32 l = e->x + px / 4096 - 8;
-        s32 t = e->y + py / 4096 - 8;
+        s32 l = data_ov003_0213f0a0->arr[i].x + data_ov003_0213f0a0->px / 4096 - 8;
+        s32 t = data_ov003_0213f0a0->arr[i].y + data_ov003_0213f0a0->py / 4096 - 8;
         s32 h = l + 16;
         s32 v = t + 16;
-        s32 yy;
+        s32 xx = x;
+        s32 yy = y;
         s32 in;
-        xx = x;
-        yy = y;
         if (xx < l || xx > h) {
             in = 0;
         } else if (yy < t || yy > v) {

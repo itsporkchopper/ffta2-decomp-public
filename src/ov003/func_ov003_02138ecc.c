@@ -25,9 +25,10 @@ body:
     if (data_ov003_0213f0a0->t[start].f != 0 && func_020d0bf8(start + 0x6a) != 0) {
         H *h;
         Img *im;
-        s32 y;
-        s8 *src;
         s32 half;
+        s32 x;
+        s8 *src;
+        s32 y;
         func_02013f5c(buf, data_ov003_0213f014, start);
         h = func_0201fe48(buf, 6);
         im = h->img;
@@ -37,15 +38,16 @@ body:
             }
             obj->cb(1);
         }
-        y = 0;
         func_0201ffe8(h);
         half = w / 2;
+        y = 0;
         src = im->d;
         goto ytest;
 ybody:
         {
-            s32 x = 0;
-            s32 base = half * (y + im->y) + im->x;
+            s32 base;
+            x = 0;
+            base = half * (y + im->y) + im->x;
             goto xtest;
 xbody:
             dst[base + x] = *src++;

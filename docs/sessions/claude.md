@@ -3,8 +3,8 @@
 Main checkout's integrator: hands out batches, answers `msg.py`, lands
 branches, keeps records. Tool R&D belongs to the `rnd` session since
 2026-10-26 11:45 (its note: docs/sessions/rnd.md). Updated 2026-10-26
-16:20: codex-a and codex-b paused by the user; banjo finishing mid
-951-956 and tooie finishing 978, then both stop (no new batches).
+16:25: codex-a and codex-b paused by the user; banjo done (all
+landed, no claims); tooie finishing 978, then stops (no new batches).
 
 ## Tooling landed 2026-10-25/26 (details in git log)
 
@@ -30,8 +30,7 @@ branches, keeps records. Tool R&D belongs to the `rnd` session since
   helps in func_02034164, func_0209c930, func_020d4be0,
   func_ov013_02133584. A source-order tie decides the first inversion
   (maybe one statement move): func_020264fc, func_02035660,
-  func_020ff458, func_ov000_01ffbbf8, func_ov003_02136404,
-  func_ov004_0213a4c8, func_ov004_0213a670.
+  func_020ff458, func_ov000_01ffbbf8, func_ov004_0213a670.
 - Big drafts already in the ROM's shape (func_0202ac50, func_02029ef0,
   func_ov004_02134948) are register/slot work for xray.
 - Main checkout's build/ is still Spotlight-indexed; move it to

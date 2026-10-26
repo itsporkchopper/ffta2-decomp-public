@@ -7,34 +7,29 @@ typedef struct { s16 x; } Arg;
 extern u8 *func_0201db30(int, void *, int, int);
 extern void func_ov004_0213a350(void);
 
-#pragma opt_strength_reduction off
+#pragma opt_propagation off
 #pragma opt_lifetimes off
-#pragma opt_common_subs off
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 void func_ov004_0213a4c8(Arg *arg, int key, int c, int d)
 {
     int i;
     int off;
-    u8 *b;
     u8 *h;
 
     i = 0;
     goto c1;
 b1:
-    {
-        u8 *s = data_ov004_0213e0c8.p;
-        s += i * 0x18;
-        if (*(u32 *)(s + 0xa58) != 0) {
-            if (key == *(s32 *)(s + 0xa5c)) *(u32 *)(s + 0xa6c) = 1;
-        }
+    if (*(u32 *)(data_ov004_0213e0c8.p + i * 0x18 + 0xa58) != 0) {
+        if (key == *(s32 *)(data_ov004_0213e0c8.p + i * 0x18 + 0xa5c)) *(u32 *)(data_ov004_0213e0c8.p + i * 0x18 + 0xa6c) = 1;
     }
     i++;
 c1:
     if (i < 0x20) goto b1;
     i = 0;
-    b = data_ov004_0213e0c8.p;
     goto c2;
 b2:
-    if (*(u32 *)(b + i * 0x18 + 0xa58) == 0) goto d2;
+    if (*(u32 *)(data_ov004_0213e0c8.p + i * 0x18 + 0xa58) == 0) goto d2;
     i++;
 c2:
     if (i < 0x20) goto b2;
