@@ -37,15 +37,15 @@ static inline BOOL nz4(U *u)
 
 s32 func_020ba3b4(u32 arg, s32 a1, s32 a2, s32 a3)
 {
-    s32 i;
     u32 m10;
     u32 m1;
-    u8 *p;
     u32 m4;
-    U *u;
-    s32 cnt;
     u32 m2;
     u32 m8;
+    u8 *p;
+    U *u;
+    s32 cnt;
+    s32 i;
     u32 r9;
     u32 r10;
     p = func_020bca94();

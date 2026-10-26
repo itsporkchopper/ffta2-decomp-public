@@ -1,5 +1,5 @@
 #include "types.h"
-typedef struct { u32 *f0; u8 pad4[4]; s32 f8; s32 fc; u32 f10; u32 f14; s32 f18; u8 pad1c[0x44 - 0x1c]; u32 o44[0x30]; u32 f104; u32 f108; u32 f10c; u32 f110; u32 f114; s32 f118; s32 f11c; } G;
+typedef struct { u32 *f0; u8 pad4[4]; volatile s32 f8; volatile s32 fc; u32 f10; u32 f14; s32 f18; u8 pad1c[0x44 - 0x1c]; u32 o44[0x30]; u32 f104; u32 f108; u32 f10c; u32 f110; u32 f114; s32 f118; s32 f11c; } G;
 extern G data_02120b20;
 extern u32 data_02120ac0[];
 extern u8 data_02121140[];

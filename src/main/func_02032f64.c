@@ -213,8 +213,12 @@ flagged:
     t.f1ac = 0;
 finish:
     n = func_ov000_01ffed38(q->f30, F(s32, 0x28));
+    {
+    s64 v = n;
+    u32 b = q->f49;
     g = &data_02128b8c;
-    g->f0 = q->f49;
-    g->f8 = n;
+    ((volatile GG *)g)->f0 = b;
+    ((volatile GG *)g)->f8 = v;
+    }
     func_02035660(q->slot[F(s32, 0x250)], &t, q);
 }

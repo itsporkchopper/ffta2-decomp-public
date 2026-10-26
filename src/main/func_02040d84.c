@@ -5,25 +5,26 @@ extern s32 func_020835a4(s32 a, s32 b, u16 *c, u32 size);
 
 void func_02040d84(S *s, u8 *m)
 {
-    s32 dummy_;
     u16 *src;
     u32 i;
     u16 *dst;
-    u16 c;
-    u16 r, g, b;
-    if (s == 0) {
-        return;
-    }
+
+    if (s == 0) return;
     src = s->f18;
     dst = s->f20;
     i = 0;
     goto cond;
 body:
     {
+        u16 c;
+        u16 r, g, b;
         c = *src++;
-        r = (s16)(c & 0x1f) * m[0] / 31;
-        g = (s16)((c >> 5) & 0x1f) * m[1] / 31;
-        b = (s16)((c >> 10) & 0x1f) * m[2] / 31;
+        {
+            u32 gg = c >> 5;
+            r = (s16)(c & 0x1f) * m[0] / 31;
+            g = (s16)(gg & 0x1f) * m[1] / 31;
+            b = (s16)((c >> 10) & 0x1f) * m[2] / 31;
+        }
         *dst++ = r | ((b << 10) | (g << 5));
     }
     i++;

@@ -42,12 +42,11 @@ extern u32 func_02007584(u32);
 extern void func_020075ac(void);
 extern void func_02007034(void *, void *, u32, void *, u32, u32);
 
-#pragma opt_propagation off
 void func_02006eec(void)
 {
     s32 sz;
     u32 zero;
-    u32 top;
+    u32 stackLo;
 
     if (data_0211e9a4.fc != 0) {
         return;
@@ -63,13 +62,9 @@ void func_02006eec(void)
     data_0211e9a4.f2c = (u32)data_0211ea98;
     data_0211e9a4.f28 = (u32)data_0211ea98;
     sz = (s32)abs_00001000;
-    if (sz > 0) {
-        top = (u32)data_027e0000 + 0x3f80 - (u32)abs_00000400;
-    } else {
-        top = 0x27e1380;
-    }
-    data_0211e9a4.f184 = top - sz;
+    stackLo = (sz <= 0) ? (0x27e1380 - sz) : ((u32)data_027e0000 + 0x3f80 - (u32)abs_00000400 - sz);
     data_0211e9a4.f188 = (u32)data_027e0000 + 0x3f80 - (u32)abs_00000400;
+    data_0211e9a4.f184 = stackLo;
     data_0211e9a4.f18c = 0;
     *(u32 *)(data_0211e9a4.f188 - 4) = 0xfddb597d;
     *(u32 *)data_0211e9a4.f184 = 0x7bf9dd5b;
