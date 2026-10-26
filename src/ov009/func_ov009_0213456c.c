@@ -1,5 +1,4 @@
 #include "types.h"
-#pragma opt_strength_reduction off
 
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
 
@@ -75,16 +74,16 @@ extern void func_0210ceb4(s32 a);
 
 u32 func_ov009_0213456c(C *c)
 {
-    u32 local14;
     u32 local10;
     s32 idx;
     s32 x;
+    s32 n;
     s32 y;
     s32 k;
-    s32 n;
     Buf *b;
     Rec *r;
     D *d;
+    u32 local14;
     u32 off;
     u8 *saved;
     s8 ci;
