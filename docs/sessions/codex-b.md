@@ -7,7 +7,10 @@ Active coordinator on `agent/codex-b`, own7053 worktree.
 - Evidence: `build/reports/round_966_989/971/`; state in round root.
 - No active own landing; prior21 owned batches and four near matches landed through `1064931` with golden ROM SHA-1.
 - Previous `round_915_946` proofs are archived; do not re-ingest old reports over newer function rows.
-- Required1800/j2 search follows structural audit and exact safe-seed review; freeze actual escaped/unbounded locals.
+- Required1800/j2 search active: PID/PGID56210, wrapper84326; unchanged reviewed05191a4e seed, score91/exact0xb38/frame0x238.
+- Eleven freezes leave f28/f24/flipx/j only;32 compiler alternatives preserve21 named target addresses/order (two Thumb).
+- Actual mutations offer only dummy declarations and pure f28 initializer join; volatile-table barrier protects all executable order.
+- Full-byte texture shifts retain inherited pinned-MWCC behavior including adjusted count256; no invented0..31 bound.
 - Source tools and compiler/runtime hashes remain fixed during launched search/final checks.
 - Coordinator alone owns claims, exact source commits, ingest/prune, records, and gated land.sh pushes.
 - Worker never edits git/docs/config/tools; no unclaimed function work.
