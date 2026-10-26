@@ -2,7 +2,7 @@
 
 Prints the function's info and score, the kind of difference left (and the
 guide sections for that kind, with line numbers), the source lines whose
-code differs, its attempts.tsv row,
+code differs, variables in the wrong register, its attempts.tsv row,
 board posts and guide mentions naming it, the batches in batch-log.md that
 mention it, the calls `args` flags as likely hidden arguments, the top
 three siblings, whether Ghidra pseudocode is cached and earlier search.py
@@ -94,6 +94,14 @@ def report(func: str):
                 shown = ", ".join(map(str, lns[:12])) + (", ..." if len(lns) > 12 else "")
                 print(f"  lines: {len(diffs)} differing instruction(s) on source lines {shown}"
                       f" (match.py lines {func})")
+            except SystemExit:
+                pass
+        if v in ("registers", "slots", "schedule", "mixed"):
+            import regvars
+            try:
+                line = regvars.summary(func, mwcc)
+                if line:
+                    print(f"  regs: {line} (match.py regs {func})")
             except SystemExit:
                 pass
         if v == "size":

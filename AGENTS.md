@@ -17,8 +17,8 @@ branches, the batch queue and running processes.
   the ROM; `delinks.txt` lists registered (matched) sources.
 - `include/types.h`: shared types (u8/u16/u32/s8/s16/s32/BOOL/fx32).
 - `tools/`: each tool's docstring says what it does and how to call it.
-  Matching: `match.py` (check/score/add plus brief, lines, args, diff,
-  siblings), `search.py` (variant search; shared history in
+  Matching: `match.py` (check/score/add plus brief, lines, regs, args,
+  diff, siblings), `search.py` (variant search; shared history in
   `searchhist.py`), `permute.py`, `ghidra_export.py` (pseudocode cache
   in `build/ghidra/c/`). Coordination: `claim.py` (batch queue),
   `status.py` (project state), `msg.py` (messages), `board.py` (confirmed
@@ -51,6 +51,7 @@ python3 tools/match.py asm FUNC       # original disassembly
 python3 tools/match.py args FUNC      # per call: registers the ROM sets vs what the callee reads and the draft passes
 python3 tools/match.py diff FUNC      # kind of difference left: size, pool, registers, slots, schedule, mixed
 python3 tools/match.py lines FUNC     # source lines whose code differs; aim edits (and search.py --focus) there
+python3 tools/match.py regs FUNC      # variables in a different register than the ROM uses
 python3 tools/match.py siblings FUNC  # matched functions with similar callees and shape
 python3 tools/match.py check FUNC     # compile and diff against the ROM
 python3 tools/match.py score FUNC [variant.c]   # one number; 0 = match
