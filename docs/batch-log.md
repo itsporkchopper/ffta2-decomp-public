@@ -2913,3 +2913,23 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   moves and dropping pragmas. func_02031c98 matched (sibling
   func_02032bb8's z1 = 0 reassigned in the loop condition); remove it from
   the guide's Still open list.
+- Batch 988 (far-big, 1/1): mwccarm alias analysis depends on the declared
+  size of an object: an access whose byte offset is >= half the declared
+  size (extern array, struct, or local struct) is treated as maybe-
+  aliased, so it stays ordered after earlier stores and blocks
+  constant/load reuse across it; incomplete extern arrays (T x[]) are
+  always disambiguated. func_020eae64: extern s16 P[54] instead of P[]
+  gave the ROM's ldrsh/strh/ldrsh/strh interleave and removed a +4 size
+  gap (95 -> 42); extern s32 h[2] for four handles h[0..3] fixed the init-
+  store schedule. Same rule on locals: a byte array the ROM reloads after
+  outgoing stack-arg stores (fresh ldrsb + smulbb) matched when wrapped as
+  the upper half of a local struct with its stack neighbour (struct { s32
+  x14; s8 sbuf[4]; } w), indexing it as ((s8 *)w.sbuf)[i] in the loop to
+  keep the plain array-base addressing, and binding other tested values to
+  a variable ((k = w.sbuf[1]) != 0) so they are reused. A movcc from a ?:
+  select vanished with k = 0; if (c) k = 1; into a dead same-typed local;
+  a loop count in the wrong saved register (n/yo r7<->r9) matched as its
+  own u32 local declared right after the loop index with the (u32) casts
+  removed; the last load/store pair matched with opt_propagation off plus
+  a block-local pointer copy and handle temp ({ u8 *bp = buf; s32 h =
+  a[1]; q.f8 = bp; if (h != -1) ... }).
