@@ -3065,3 +3065,12 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   (func_ov007_0213a578, 18 -> 0). do{}while(--count) copy loops need u32
   count for subs/bne (s32 gives sub/cmp #0/bgt); a byte field set to 0xff
   with mvn #0 is an s8 field = -1 (func_ov005_02137160).
+- Batch 955 (mid, 7/15): Respell, then sweep pragmas: write element
+  accesses inline (g->arr[i].x, *(T *)(base + i*K + off)) instead of row
+  or element pointer locals, and run a pragma-subset sweep on every
+  respelling, including ones that score worse alone. 0213d348 12->0,
+  02139924 17->0, 0213a4c8 5->0, 02134eb0 11->0 (loop_invariants off),
+  02136404 6->0 (propagation off). Per mwccarm's Ghidra pseudocode
+  (newstatement, 0x4ffc90), a straight-line block is split when it passes
+  100 codegen pcodes. The IR normalizes most respellings, so moving that
+  split needs a real IR difference (unresolved in 02137820).

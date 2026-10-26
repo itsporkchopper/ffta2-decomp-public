@@ -1,6 +1,4 @@
 #include "types.h"
-#pragma opt_lifetimes off
-#pragma opt_strength_reduction off
 
 typedef struct { s16 x, y; } P;
 typedef struct { u8 pad[0x44]; s32 f44; s32 pad48; s32 f4c; } Q;
@@ -83,6 +81,9 @@ extern u32 func_ov003_02134dfc(s32, s32);
 extern void func_ov003_021371ec(void *);
 extern void func_ov003_02134248(void);
 
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 void func_ov003_02134eb0(Self *self, s32 idx)
 {
     s32 mi = data_ov003_0213f0a0->mi;
@@ -161,10 +162,9 @@ kc:
     func_020a3884(data_ov003_0213f0a0->f184, data_ov003_0213f0a0->bff, (u16 *)data_ov003_0213f0a0 + 0x40, 0x40);
     func_ov003_02134dfc(sx, sy);
     {
-        T8 *b = (T8 *)((u8 *)data_ov003_0213f0a0 + 0x3a0);
-        b = (T8 *)((u8 *)b + 0x8000);
-        data_ov003_0213f0a0->f118 = (((b[mi].x * 2 - tp->x) << 12) - data_ov003_0213f0a0->ec);
-        data_ov003_0213f0a0->f11c = (((b[mi].y * 2 - tp->y) << 12) - data_ov003_0213f0a0->f0);
+        T8 *b = (T8 *)((u8 *)data_ov003_0213f0a0 + 0x83a0) + mi;
+        data_ov003_0213f0a0->f118 = (((b->x * 2 - tp->x) << 12) - data_ov003_0213f0a0->ec);
+        data_ov003_0213f0a0->f11c = (((b->y * 2 - tp->y) << 12) - data_ov003_0213f0a0->f0);
     }
     self->fn(1);
     i += 8;
