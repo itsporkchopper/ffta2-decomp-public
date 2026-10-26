@@ -45,8 +45,11 @@ def respelled(slots):
 class TypeSlotTests(unittest.TestCase):
     def test_only_plain_unescaped_single_locals(self):
         got = respelled(model(freeze=["frozen"]).type_slots(SOURCE))
-        self.assertEqual(set(got), {"s32 plain;", "u32 counter = 0;"})
+        sig = "s32 subject(u32 a, u32 const *q, u32 arr[2], u16 *p)"
+        self.assertEqual(set(got), {"s32 plain;", "u32 counter = 0;", sig})
         self.assertEqual(got["s32 plain;"][1], ["u8", "s8", "u16", "s16", "u32"])
+        # Without --type-params only the 32-bit scalar param, only narrowed.
+        self.assertEqual(got[sig], ("u32", ["u8", "s8", "u16", "s16"]))
 
     def test_params_and_return_only_with_type_params(self):
         got = respelled(model(type_params=True, freeze=["frozen"]).type_slots(SOURCE))
@@ -113,7 +116,7 @@ class TypeSlotTests(unittest.TestCase):
                "    r9 = b;\n    m = b & 3;\n    e = b;\n    p = 0;\n"
                "    if ((b & 2) && r9 != 0) m = m & e;\n    put(&p);\n    put(& (e));\n}\n")
         names = {src.split("\n")[i].strip() for i, _, _, _, _ in model().type_slots(src)}
-        self.assertEqual(names, {"s32 r9;", "s32 m;"})
+        self.assertEqual(names, {"void subject(s32 b)", "s32 r9;", "s32 m;"})
 
 
 if __name__ == "__main__":

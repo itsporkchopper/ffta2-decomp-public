@@ -20,8 +20,11 @@ Modes, in the order they run:
           declaration, outside struct/union/enum definitions, whose address
           is never taken (`&x`) and not named in --freeze. Parameter and
           return types only with --type-params, and only non-pointer,
-          non-array ones: a lower non-matching score from a narrowed input
-          is usually a behaviour change, so read such variants
+          non-array ones. Without it, 32-bit params are still tried as
+          u8/s8/u16/s16 (7% of matched functions' register params are
+          narrow; func_0207af50 matched that way) and the summary names any
+          param best.c narrows: a lower non-matching score from a narrowed
+          input can be a behaviour change, so read such variants
   wide    per eligible local (same rules), full-width respellings that keep
           width and signedness: s32 -> signed long or a full-range signed
           enum (the guide's register-swap recipe), u32 -> unsigned long
@@ -199,6 +202,23 @@ def _overlap(a: set[str], b: set[str]) -> bool:
             if x == y or x.startswith(y + ".") or y.startswith(x + "."):
                 return True
     return False
+
+
+NARROW_PARAM_TYPES = ("u8", "s8", "u16", "s16")
+
+
+def param_decls(text: str, func: str) -> list[str]:
+    m = re.search(r"\b" + re.escape(func) + r"\s*\(([^)]*)\)\s*\{", text)
+    return [p.strip() for p in m.group(1).split(",")] if m else []
+
+
+def narrowed_params(before: str, after: str, func: str) -> list[str]:
+    """Params declared 32-bit in `before` and u8/s8/u16/s16 in `after`."""
+    out = []
+    for b, a in zip(param_decls(before, func), param_decls(after, func)):
+        if re.match(r"(u32|s32)\b", b) and re.match(r"(u8|s8|u16|s16)\b", a):
+            out.append(f"{b} -> {a.split()[0]}")
+    return out
 
 
 def typedef_names(text: str) -> set[str]:
@@ -649,12 +669,14 @@ class Search:
             return [t for t in INT_TYPES if t != cur]
 
         slots = []
-        if self.type_params and not wide:
+        if not wide:
             for i in range(src.def_idx, src.body[0]):
                 line = strip_comment(lines[i])
                 fpos = line.find(self.func) if i == src.def_idx else -1
                 for m in re.finditer(r"\b(" + "|".join(INT_TYPES) + r")\b", line):
                     if 0 <= fpos and m.start() < fpos:
+                        if not self.type_params:
+                            continue
                         seg = line[:fpos]  # return type
                         name = None
                     else:
@@ -665,7 +687,10 @@ class Search:
                         name = ids[-1] if ids else None
                     if "*" in seg or "[" in seg or (name is not None and name in skip):
                         continue
-                    slots.append((i, m.start(), m.end(), m.group(1), cands(m.group(1), i)))
+                    if self.type_params:
+                        slots.append((i, m.start(), m.end(), m.group(1), cands(m.group(1), i)))
+                    elif m.group(1) in ("u32", "s32"):
+                        slots.append((i, m.start(), m.end(), m.group(1), list(NARROW_PARAM_TYPES)))
         stack: list[bool] = []  # brace scopes in the body; True = aggregate definition
         for i in range(*src.body):
             s = body[i - src.body[0]]
@@ -1233,7 +1258,7 @@ def main(argv):
     ap.add_argument("-j", "--jobs", type=int, default=2)
     ap.add_argument("--allow-store-reorder", action="store_true")
     ap.add_argument("--type-params", action="store_true",
-                    help="type mode also respells non-pointer parameter and return types")
+                    help="type mode respells non-pointer parameters to any int type and return types (default: 32-bit params narrowed only)")
     ap.add_argument("--freeze", default="", help="comma-separated locals/params type and wide never respell")
     ap.add_argument("--keep", type=int, default=3, help="pragma sets to search under (default 3)")
     ap.add_argument("--out")
@@ -1368,6 +1393,10 @@ def main(argv):
                            gains=",".join(f"{k}:{v}" for k, v in s.gains.items()),
                            runtime=searchhist.runtime_ids(mwcc))
     print(f"best {s.label(s.best_text, s.best_cost)} -> {best}")
+    narrowed = narrowed_params(text, s.best_text, a.func)
+    if narrowed and s.best_cost:
+        print(f"note: best.c narrows parameter(s) {', '.join(narrowed)}; callers may pass wider values "
+              "(a behaviour change unless the ROM's code shows it is narrow)")
     if s.best_text != text:
         sys.stdout.writelines(difflib.unified_diff(text.splitlines(True), s.best_text.splitlines(True),
                                                    str(src_path), str(best)))

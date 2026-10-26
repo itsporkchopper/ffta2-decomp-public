@@ -504,6 +504,61 @@ def whatif_edges(p: Pass, want: dict, limit: int = 8) -> list:
     return best[:limit]
 
 
+def param_names(text: str, func: str) -> list[str]:
+    m = re.search(r"\b" + re.escape(func) + r"\s*\(([^)]*)\)\s*\{", text)
+    if not m:
+        return []
+    out = []
+    for prm in m.group(1).split(","):
+        ids = re.findall(r"[A-Za-z_]\w*", prm.split("[")[0])
+        if len(ids) > 1:
+            out.append(ids[-1])
+    return out
+
+
+def kind(p: Pass, v: int, params: list) -> str:
+    name = p.nodes[v]["name"]
+    if name in params:
+        return "param"
+    if name.startswith("@"):
+        return "frontend"
+    if name and name not in ("-", "?"):
+        return "local"
+    return "temp"
+
+
+def renumber_hint(p: Pass, hi: int, lo: int, params: list, info: dict) -> str:
+    """How source could give vreg `hi` a higher number than `lo` (or the
+    same effect through the sweeps). Rules: docs/research/mwcc-regalloc.md."""
+    kh, kl = kind(p, hi, params), kind(p, lo, params)
+
+    def nm(v):
+        n = p.nodes[v]["name"]
+        return n if n and n not in ("-", "?") else f"v{v}"
+    nh, nl = nm(hi), nm(lo)
+    if kh == "param":
+        h = f"{nh} is a param (numbered first): carry its value in a local or block-local value instead"
+    elif kh == "local" and kl == "local":
+        h = f"declare {nh} before {nl} (cross-block locals are numbered in reverse declaration order)"
+    elif kh == "temp" and kl == "temp":
+        h = (f"compute {nh}'s value after {nl}'s (temps, incl. locals used within one block, "
+             f"are numbered in code order)")
+    elif kh in ("local", "frontend") and kl == "temp":
+        what = "a split live range of a local" if kh == "frontend" else "a cross-block local"
+        h = (f"{nh} is {what}, numbered below every temp: keep that value within one block "
+             f"(it becomes a temp) computed after {nl}'s, or make {nl} live across blocks")
+    elif kh == "frontend" and kl in ("local", "param"):
+        h = f"{nh} is a split live range of a local, numbered below the declared locals"
+    else:
+        h = f"{nh} ({kh}) needs a higher number than {nl} ({kl})"
+    if info.get(hi, (0,))[0] == info.get(lo, (0,))[0] and info.get(hi, (1,))[0] > 1:
+        h += (f"; or, since both wait for sweep {info[hi][0]}, let {nl} simplify in an earlier "
+              f"sweep (fewer values live with it)")
+    elif info.get(hi, (0,))[0] < info.get(lo, (0,))[0]:
+        h += f"; or give {nh} more overlaps so it waits for sweep {info[lo][0]} or later"
+    return h
+
+
 def report(func: str, src: Path | None, show_all: bool = False) -> int:
     path, sym, ps, final, _ = run(func, src)
     p = ps[-1]
@@ -553,9 +608,12 @@ def report(func: str, src: Path | None, show_all: bool = False) -> int:
     moves = whatif(p, want)
     if moves:
         print("renumberings that help (a later vreg number is pushed later in its sweep, so colored earlier):")
+    params = param_names(path.read_text() if path.exists() else "", func)
     for left, v, side, u in moves:
         print(f"  number v{v} ({p.nodes[v]['name'] or 'temp'}, lines {lns(v)}) just {side} "
               f"v{u} ({p.nodes[u]['name'] or 'temp'}, lines {lns(u)}): {left} left")
+        hi, lo = (v, u) if side == "above" else (u, v)
+        print(f"    {renumber_hint(p, hi, lo, params, info)}")
     edges = whatif_edges(p, want)
     if edges:
         print("overlaps whose removal helps (the ROM's code keeps these values apart):")
