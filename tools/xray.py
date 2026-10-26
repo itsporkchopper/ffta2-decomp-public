@@ -12,6 +12,9 @@ one gets.
                                differ); --all lists volatile ones too,
                                --fast skips the what-ifs (each is capped
                                at XRAY_WHATIF_SECONDS, default 60)
+    xray.py sched FUNC [SRC]   the instruction scheduler's decisions: for each
+                               block, the first pick the ROM made the other
+                               way round and which key decided it
     xray.py raw FUNC [SRC]     compile SRC (default the draft) with the
                                patched compiler and print the raw dump
 
@@ -55,6 +58,9 @@ PATCHES = [
     (0x513D7E, 0x50B5E0, "_xray_build"),
     (0x513D8C, 0x513930, "_xray_color"),
     (0x471D6D, 0x4FE660, "_xray_final"),
+    (0x4FF7BB, 0x4FF530, "_xray_dag"),
+    (0x4FF8E8, 0x4FF750, "_xray_sched"),
+    (0x4FF824, 0x4FF590, "_xray_select"),
 ]
 
 REL_DIR32, REL_DIR32NB, REL_REL32 = 6, 7, 0x14
@@ -229,6 +235,7 @@ class Final:
     def __init__(self, func: str):
         self.func = func
         self.pcode = []      # [(ptr, offset, op, args)]
+        self.blocks = []     # scheduled blocks: dict(dag, decisions, order)
 
 
 def _arg(h: str):
@@ -243,6 +250,7 @@ def parse(text: str):
     passes, finals = [], []
     spilled = {}
     parse.spilled = spilled
+    sched = []           # scheduled blocks seen since the last Z
     cur = None
     last_ptr = None
     for line in text.splitlines():
@@ -255,7 +263,30 @@ def parse(text: str):
             cur = p
         elif tag == "Z":
             cur = Final(rest)
+            cur.blocks, sched = sched, []
             finals.append(cur)
+        elif tag == "D":
+            col, crit = map(int, rest.split())
+            sched.append(dict(coloring=col, critical=crit, dag={}, order=[], decisions=[]))
+        elif tag == "G":
+            head, _, succ = rest.partition(":")
+            f = head.split()
+            sched[-1]["dag"][int(f[0], 16)] = dict(
+                latency=int(f[1]), rank=int(f[2]), earliest=int(f[3]), latest=int(f[4]), height=int(f[5]),
+                preds=int(f[6]), cycles=int(f[7]),
+                succ=[(int(a, 16), int(b)) for a, b in (x.split("/") for x in succ.split())])
+        elif tag == "K":
+            head, _, chosen = rest.partition(" -> ")
+            f = head.split()
+            cands = []
+            for c in f[2:]:
+                ptr, latest, unc, height, rank, press = c.split("/")
+                cands.append(dict(ptr=int(ptr, 16), latest=int(latest), uncovers=int(unc), height=int(height),
+                                  rank=int(rank), press=int(press)))
+            sched[-1]["decisions"].append(dict(cycle=int(f[0]), pressure=int(f[1]), cands=cands,
+                                               chosen=int(chosen, 16)))
+        elif tag == "O":
+            sched[-1]["order"] = [int(x, 16) for x in rest.split()]
         elif tag == "I":
             ptr, hdr = rest.split()
             ptr = int(ptr, 16)
@@ -762,6 +793,111 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
     return 0
 
 
+def why(d: dict, x: dict, y: dict) -> str:
+    """Why selectinstruction (0x4ff590) took x over y at decision d."""
+    c = d["cycle"]
+    if d["pressure"]:
+        if x["press"] < y["press"]:
+            return f"register pressure is high and it frees more (press {x['press']} < {y['press']})"
+        return f"register pressure is high, equal press {x['press']}, and it comes first in program order"
+    if x["latest"] <= c < y["latest"]:
+        return f"its deadline is due (latest {x['latest']} <= cycle {c} < {y['latest']})"
+    if x["uncovers"] != y["uncovers"]:
+        return f"it makes more successors ready ({x['uncovers']} > {y['uncovers']})"
+    if x["height"] != y["height"]:
+        return f"it is higher on the critical path (height {x['height']} > {y['height']})"
+    if x["rank"] != y["rank"]:
+        return f"lower opcode rank ({x['rank']} < {y['rank']})"
+    return "all keys equal; it comes first in program order (source order)"
+
+
+def sched_report(func: str, src: Path | None) -> int:
+    """For each scheduled block: the first pair of instructions our
+    schedule puts in the opposite order to the ROM, and why the scheduler
+    took the first of them then (a key, or the other not being ready)."""
+    from align import compute, _key
+    from match import compiler_for
+    path, sym, ps, final, _ = run(func, src)
+    _, rom, ours, _, _, rows = compute(func, src, compiler_for(func))
+    if len(final.pcode) != len(ours):
+        sys.exit(f"xray: {len(final.pcode)} final pcode for {len(ours)} instructions")
+    our_idx = {ptr: j for j, (ptr, _, _, _) in enumerate(final.pcode)}
+    rk, ok = [_key(t, False) for _, t in rom], [_key(t, False) for _, t in ours]
+    rom_of = {}
+    sm = difflib.SequenceMatcher(None, rk, ok, autojunk=False)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            for i, j in zip(range(i1, i2), range(j1, j2)):
+                rom_of[j] = i
+    # Moved instructions: the diff may split a swap into a delete and an
+    # insert; pair each left-over instruction with the nearest left-over
+    # identical one in the ROM.
+    free = [i for i in range(len(rk)) if i not in set(rom_of.values())]
+    for j in range(len(ok)):
+        if j in rom_of:
+            continue
+        cand = [i for i in free if rk[i] == ok[j]]
+        if cand:
+            i = min(cand, key=lambda i: abs(i - j))
+            free.remove(i)
+            rom_of[j] = i
+
+    def name(ptr):
+        j = our_idx.get(ptr)
+        return f"{ours[j][0]:#x} {ours[j][1]}" if j is not None else "(not in final code)"
+    print(f"{func}: {len(final.blocks)} scheduled block(s)")
+    found = 0
+    for b in final.blocks:
+        picked = {d["chosen"]: d for d in b["decisions"]}
+        order = [p for p in b["order"] if p in our_idx and our_idx[p] in rom_of]
+        pair = None
+        for a in range(len(order)):
+            for c in range(a + 1, len(order)):
+                if rom_of[our_idx[order[c]]] < rom_of[our_idx[order[a]]]:
+                    pair = (order[a], order[c])
+                    break
+            if pair:
+                break
+        if not pair:
+            continue
+        found += 1
+        xp, yp = pair
+        d = picked.get(xp)
+        jx, jy = our_idx[xp], our_idx[yp]
+        print(f"\nours puts   {name(xp)}")
+        print(f"before      {name(yp)}")
+        print(f"ROM has {rom[rom_of[jy]][1]!r} at {rom[rom_of[jy]][0]:#x} first, "
+              f"{rom[rom_of[jx]][1]!r} at {rom[rom_of[jx]][0]:#x} after")
+        if d is None:
+            print("  (no pick recorded for it)")
+            continue
+        x = next(c for c in d["cands"] if c["ptr"] == xp)
+        y = next((c for c in d["cands"] if c["ptr"] == yp), None)
+        print(f"cycle {d['cycle']}: ", end="")
+        if y is not None:
+            print(f"both ready; took the first because {why(d, x, y)}")
+            print(f"  keys latest/uncovers/height/rank: {x['latest']}/{x['uncovers']}/{x['height']}/{x['rank']} vs "
+                  f"{y['latest']}/{y['uncovers']}/{y['height']}/{y['rank']}")
+        else:
+            dag = b["dag"]
+            preds = [(p, lat) for p, n in dag.items() for s2, lat in n["succ"] if s2 == yp]
+            when = {dd["chosen"]: dd["cycle"] for dd in b["decisions"]}
+            blockers = [(p, lat, when.get(p)) for p, lat in preds
+                        if when.get(p) is None or when.get(p) + lat > d["cycle"] or when.get(p) >= d["cycle"]]
+            print("the second was not ready yet; it waits for")
+            for p, lat, w in blockers:
+                print(f"  {name(p)}  (picked at cycle {w}, latency {lat})")
+            print("  the ROM's order needs the second ready by then: fewer or shorter dependencies "
+                  "(e.g. its operand computed earlier, or a load/store it must follow removed), "
+                  "or the first not ready yet")
+    if not found:
+        print("no pair of scheduled instructions is in the opposite order to the ROM; the order "
+              "differs through other instructions or a later pass")
+    print("\nheight = longest latency path to the block's end; latest = critical path - height. "
+          "Source order decides only exact ties.")
+    return 0
+
+
 def summary(func: str) -> str:
     """One line for match.py brief: the mismatched vregs, or ''."""
     if compiler_for_func(func) != "2.0/sp1p5":
@@ -792,6 +928,8 @@ def main() -> int:
     if a[0] == "build":
         print(build())
         return 0
+    if a[0] == "sched":
+        return sched_report(a[1], Path(a[2]) if len(a) > 2 else None)
     if a[0] == "raw":
         print(run(a[1], Path(a[2]) if len(a) > 2 else None)[4], end="")
         return 0
