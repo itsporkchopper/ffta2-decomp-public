@@ -2952,3 +2952,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   block+0x24; the shared build/xray exe now drops spilled passes, so build
   a private copy (xray.OUT_DIR/SRC_DIR override) to see pass-0 spill
   picks.
+- Batch 953 (mid, 2/15): lifetimes off with spilling: coloring pass 1
+  spills the highest-numbered (first-declared) of equal-cost locals;
+  declare the ROM-spilled ones first and the kept ones after in reverse
+  colour order (func_020ba3b4 5 -> 0) two spilled hoisted loop bases in
+  swapped slots: make one a named local assigned at the top of the loop
+  body so loop-invariant motion hoists it after the other (func_020bdd30 5
+  -> 0); spill slots follow ascending vreg number (hoisted temps after
+  locals) check xray's variable names for @ temps before permuting
+  declarations: declaration order cannot renumber them (jj in c4e50,
+  half/cnt/i in b7504, m in c52a0)
