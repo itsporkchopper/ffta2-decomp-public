@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #pragma opt_loop_invariants off
 #include "types.h"
 
@@ -99,7 +100,7 @@ jbody:
             acc = acc + d;
             px = fx;
             py = fy;
-            if (acc - last >= 4096.0f) {
+            if (!(acc - last < 4096.0f)) {
                 Q *q;
                 s32 r4;
                 last = acc;

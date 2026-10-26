@@ -78,7 +78,7 @@ b4:
             if (n >= e->h2) fl = 1;
         }
         if (e->b1 != 0) {
-            if (func_020cad30(e->b1) != 0) fl = 1;
+            if (func_020cad30(e->b1) != 0) fl |= 1;
         }
     }
     if (fl != 0) {
