@@ -167,8 +167,8 @@ c0:
             break;
         case 5:
             r7 = func_ov013_02133584(0xb4, 0xf0);
-            if (data_ov013_0213d18e == 1) goto done;
-            goto join;
+            if (data_ov013_0213d18e != 1) goto join;
+            goto done;
         case 6:
             r7 = func_ov013_021338fc(0x78, 0xf0);
             if (data_ov013_0213d18e == 1) goto done;

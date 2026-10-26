@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_lifetimes off
+#pragma opt_propagation off
 
 typedef struct {
     u8 pad[8];
@@ -54,7 +55,6 @@ s32 func_ov004_0213b554(void *unused, void *a, s32 unused2, s32 idx)
     u16 *tbl;
     s32 w;
     s32 fl;
-    Item *it16;
     Item *it;
     Item11 *i11;
     u8 *limits = *(u8 **)((u8 *)data_ov004_0213e0c8.ctx + 0x95c);
@@ -90,18 +90,19 @@ s32 func_ov004_0213b554(void *unused, void *a, s32 unused2, s32 idx)
     i11->f8 |= 0x20000000;
     it13 = func_020b1888(a, 0xd);
     it13->f22 = fl;
-    it16 = func_020b1888(a, 0x10);
+    i11 = func_020b1888(a, 0x10);
     {
-        s8 c = data_ov004_0213e0c8.ctx->arr[idx];
+        s8 *ar = data_ov004_0213e0c8.ctx->arr;
+        s8 c = ar[idx];
         s32 on;
         if (c == 0 || c > 6) {
             on = 0;
         } else {
             on = 1;
         }
-        it16->f22 = on;
+        ((Item *)i11)->f22 = on;
         if (on) {
-            func_020b0b90(it16, *(s8 *)((u8 *)data_ov004_0213e0c8.ctx + idx + 0xd6e) + 0x32);
+            func_020b0b90(i11, *(s8 *)((u8 *)data_ov004_0213e0c8.ctx + idx + 0xd6e) + 0x32);
         }
     }
     return 1;

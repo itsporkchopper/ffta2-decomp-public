@@ -55,7 +55,6 @@ void func_ov007_0213a578(S *a) {
     u8 *t;
     s32 i;
     Src *s;
-    u32 n;
     a->p3ec = func_020b1888((u8 *)a + 0x24, 0x65)->p14;
     if (a->f3f6 == 0) {
         a->f3f6 = func_020b3968(a->p3ec);
@@ -75,25 +74,22 @@ void func_ov007_0213a578(S *a) {
     func_020b0c04(func_020b1888(t + 0x24, 3), (u32)s);
     a->f308 = 0;
     a->f0 = 0;
-    n = a->p2f0->w0;
-    if (n != 0) {
-        data_02131b8c = n;
-        e = a->ents;
-        n = a->f308;
-        e[n].id = 0xaffa;
-        e[n].mode = 0;
-        e[n].v = 0xff;
+    if (a->p2f0->w0 != 0) {
+        data_02131b8c = a->p2f0->w0;
+        e = &a->ents[a->f308];
+        e->id = 0xaffa;
+        e->mode = 0;
+        e->v = 0xff;
         a->f308++;
         a->f0 = 1;
     }
-    e = a->ents;
     i = 0;
     goto cond;
 body:
-    n = a->f308;
-    e[n].id = s->e[i].id + 0x2af8;
-    e[n].mode = 1;
-    e[n].v = a->p2f0->e[i].v;
+    e = &a->ents[a->f308];
+    e->id = s->e[i].id + 0x2af8;
+    e->mode = 1;
+    e->v = a->p2f0->e[i].v;
     i++;
     a->f308++;
 cond:
