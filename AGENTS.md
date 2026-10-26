@@ -46,19 +46,20 @@ and builds. Needs python3, ninja, arm-none-eabi binutils, git, curl.
 ## Matching one function
 
 ```
-python3 tools/match.py brief FUNC     # start here: score, diff kind + guide sections, attempts row, board posts, flagged calls, siblings
-python3 tools/match.py asm FUNC       # original disassembly
-python3 tools/match.py args FUNC      # per call: registers the ROM sets vs what the callee reads and the draft passes
+python3 tools/match.py brief FUNC     # start here: score, diff kind, guide sections, attempts, board posts, calls, siblings
+python3 tools/match.py asm FUNC       # ROM disassembly
+python3 tools/match.py args FUNC      # per call: registers the ROM sets vs what the callee reads and we pass
 python3 tools/match.py diff FUNC      # kind of difference left: size, pool, registers, slots, schedule, mixed
-python3 tools/match.py lines FUNC     # source lines whose code differs; aim edits (and search.py --focus) there
+python3 tools/match.py lines FUNC     # source lines whose code differs; aim edits and search.py --focus there
 python3 tools/match.py regs FUNC      # variables in a different register than the ROM uses
-python3 tools/match.py align FUNC     # instructions only one side has, registers ignored: where a size gap comes from
-python3 tools/match.py siblings FUNC  # matched functions with similar callees and shape
-python3 tools/match.py check FUNC     # compile and diff against the ROM
+python3 tools/xray.py FUNC            # why each value got its register (the compiler's allocator), what-ifs
+python3 tools/match.py align FUNC     # instructions only one side has (registers ignored): size gaps
+python3 tools/match.py siblings FUNC  # matched functions with similar callees, shape
+python3 tools/match.py check FUNC     # compile, diff against the ROM
 python3 tools/match.py score FUNC [variant.c]   # one number; 0 = match
 python3 tools/search.py FUNC          # pragma/type/order/declaration/rewrite search -> build/search/FUNC/best.c
 python3 tools/match.py add FUNC       # register; refuses unless it matches
-cat build/ghidra/c/FUNC.c             # Ghidra pseudocode of the original (python3 tools/ghidra_export.py builds the cache)
+cat build/ghidra/c/FUNC.c             # Ghidra pseudocode of the original (tools/ghidra_export.py builds it)
 ```
 
 For a structurally wrong draft or a function written from scratch, read the

@@ -202,6 +202,17 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Register swap between locals or params (lifetimes on)
 
+- Start with `python3 tools/xray.py FUNC [SRC]`: the compiler's own
+  allocation (patched mwccarm), each virtual register with its variable,
+  our and the ROM's register, the coloring order and why, and what-if
+  renumberings or dropped overlaps that fix the mismatches. Model
+  (docs/research/mwcc-regalloc.md): simplify sweeps vregs in ascending
+  number; within a sweep the higher number is colored earlier and gets
+  the lower callee-saved register. Numbering: params, then frontend `@N`
+  temps, then multiply-assigned locals in reverse declaration order, then
+  codegen temps (incl. singly-assigned locals) in code order. A vreg with
+  degree >= K (14) waits for a later sweep, i.e. is colored earlier.
+  func_ov012_0213633c 13 -> 2: v had to drop overlaps to simplify first.
 - An instruction short where the ROM keeps a value in a callee-saved
   register (e.g. `ldrb r5,[r6,#1]` ... `mov r0,r5` around a call): the
   original reused an existing local instead of declaring a fresh one.
