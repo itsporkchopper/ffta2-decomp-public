@@ -138,12 +138,13 @@ void func_ov003_02138fec(CB *cb)
     u8 buf[0x30];
     Loc loc;
     s32 i, k;
+    s32 off4;
     s32 h1, h2, h3;
     Img *img;
+    u8 *pixels;
     s32 start, end, idx, j;
     s32 n;
     s32 tm;
-    s32 off4;
     s32 *cnt;
     P2 *pts;
     s32 v;
@@ -174,8 +175,10 @@ void func_ov003_02138fec(CB *cb)
     GP(void *, 0x8370) = func_0201f134(6, 0x600, 3, 1);
     GP(void *, 0xe0) = alloc(v);
     func_0201ff84(h3, GP(void *, 0xe0), start * 0x810, v);
-    while (func_02020014() == 0) {
+    file_wait:
+    if (func_02020014() == 0) {
         cb->cb(1);
+        goto file_wait;
     }
     func_0201ffe8(h1);
     func_0201ffe8(h2);
@@ -184,14 +187,17 @@ void func_ov003_02138fec(CB *cb)
     loc.a = 0;
     loc.b = img->w0;
     loc.c = img->w2;
+    pixels = img->d;
     loc.d = img->b4;
     loc.e = 1;
-    func_ov003_02138ecc(cb, img->d, loc.b, start, end, buf);
+    func_ov003_02138ecc(cb, pixels, loc.b, start, end, buf);
     v = img->sz8;
-    res = func_020a4120(&loc, img->d, data_ov003_0213f07c, 1);
-    func_020a3828(res, img->d + v, img->w6);
-    while (func_020a3ef4() == 0) {
+    res = func_020a4120(&loc, pixels, data_ov003_0213f07c, 1);
+    func_020a3828(res, pixels + v, img->w6);
+    texture_wait:
+    if (func_020a3ef4() == 0) {
         cb->cb(1);
+        goto texture_wait;
     }
     GP(u32, 0x114) = 0x3f000000;
     GP(s32, 0x8378) = 0;
@@ -246,20 +252,26 @@ void func_ov003_02138fec(CB *cb)
             }
         }
         if (cur != 0) {
-            if (cur == 9) {
+            if (cur == 9) goto node_nine;
+            if (cur != 0xa && cur != 0xb) goto node_create;
+            {
+                s32 x = func_020d0c50(idx + 0xe4);
+                if (x == 9) {
+                    cur = x;
+                    goto node_create;
+                }
+                func_020d0c78(idx + 0xe4, (u8)cur);
+                goto node_create;
+            }
+node_nine:
+            {
                 s32 x = func_020d0c50(idx + 0xe4);
                 if (x != 0 && x != cur) {
                     func_020d0c20(idx + 0x58d, 1);
                     cur = x;
                 }
-            } else if (cur == 0xa || cur == 0xb) {
-                s32 x = func_020d0c50(idx + 0xe4);
-                if (x == 9) {
-                    cur = x;
-                } else {
-                    func_020d0c78(idx + 0xe4, cur);
-                }
             }
+node_create:
             o = func_ov003_02137158();
             ((Obj **)(data_ov003_0213f0a0 + 0x1c4))[k] = o;
             o->f44 = 0x1000;
@@ -320,13 +332,22 @@ void func_ov003_02138fec(CB *cb)
         o->h = func_020d0f00(t, &o->f14[0], &o->f4c);
     }
     func_020d0f0c(o->h, 1);
+    i = 0;
     arr = alloc(n * 8);
-    for (i = 0; i < n; i++) {
+    goto fill_test;
+fill_body: {
         arr[i].p = &GP(E *, 0x8360)[i];
         arr[i].key = GP(E *, 0x8360)[i].d10;
     }
-    for (i = 0; i < n; i++) {
-        for (k = i + 1; k < n; k++) {
+    i++;
+fill_test:
+    if (i < n) goto fill_body;
+    i = 0;
+    goto sort_outer_test;
+sort_outer_body:
+    k = i + 1;
+    goto sort_inner_test;
+sort_inner_body: {
             if (arr[i].key > arr[k].key) {
                 void *tp = arr[k].p;
                 s32 tk = arr[k].key;
@@ -336,15 +357,29 @@ void func_ov003_02138fec(CB *cb)
                 arr[i].p = tp;
             }
         }
-    }
-    for (i = 0; i < n; i++) {
+    k++;
+sort_inner_test:
+    if (k < n) goto sort_inner_body;
+    i++;
+sort_outer_test:
+    if (i < n) goto sort_outer_body;
+    i = 0;
+    goto depth_test;
+depth_body: {
         E *q = arr[i].p;
-        q->f2c = data_ov003_0213ec60[i * 3];
-        q->f28 = data_ov003_0213ec60[i * 3 + 1];
-        q->f24 = data_ov003_0213ec60[i * 3 + 2];
+        s32 z0 = data_ov003_0213ec60[i * 3];
+        enum { SEARCH_W370_MIN = (-2147483647 - 1), SEARCH_W370_MAX = 2147483647 } z1 = data_ov003_0213ec60[i * 3 + 1];
+        s32 z2;
+        q->f2c = z0;
+        z2 = data_ov003_0213ec60[i * 3 + 2];
+        q->f28 = z1;
+        q->f24 = z2;
         if (q->o != 0) {
             q->o->f48 = q->f2c;
         }
     }
+    i++;
+depth_test:
+    if (i < n) goto depth_body;
     func_0201f188(arr);
 }
