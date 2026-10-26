@@ -78,8 +78,9 @@ which colors it before everything pushed in earlier sweeps.
 
 - The simulation (`xray.simulate`) reproduces the compiler's colors on
   every function tried: the tests, func_020fe260 (194 vregs),
-  func_02036590 (leaf, lr first), func_02036690 (spill, 2 passes) and the
-  same-shape survey below.
+  func_02036590 (leaf, lr first), func_02036690 (both passes, including
+  the spilling one: +0xc spill costs are set when simplify needs the
+  spill pick, 0 otherwise) and the same-shape survey below.
 - func_ov012_0213633c 13 -> 2: xray showed both params waiting for sweep 2
   in number order (v before o) and that v would simplify in sweep 1
   without its overlaps with the `m` computation; moving the store of v
@@ -142,7 +143,4 @@ works. The hook therefore buffers the whole dump (8 MB) and writes only in
 ## Open
 
 - Which front-end transformations create `@N` temps, and their order.
-- Spill-cost field: the dumped +0xc is 0 on the functions seen (no node
-  needed the spill pick); check `estimatespillcosts` (0x592340) before
-  trusting the simulation on a function that spills.
 - Spill rounds: each pass renumbers; only the last (R 1) pass counts.
