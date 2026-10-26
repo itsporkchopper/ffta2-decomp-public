@@ -80,7 +80,7 @@ void func_0204b7cc(S *s0)
     switch (s->f0) {
     case 10:
     case 11:
-        idx = s->f0 - 10;
+        idx = *(volatile s32 *)&s->f0 - 10;
         tex = data_021299c4[idx];
         sz = data_021299bc[idx];
         a11 = 1;

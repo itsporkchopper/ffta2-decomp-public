@@ -16,7 +16,7 @@ void func_020a42d0(O *o, S *s, P *p, s32 flag) {
     s32 xb;
     s32 b;
     u16 vD;
-    s32 y0;
+    enum { SEARCH_W18_MIN = (-2147483647 - 1), SEARCH_W18_MAX = 2147483647 } y0;
     s32 x1;
     u16 vE;
     s32 cr;
@@ -30,7 +30,7 @@ void func_020a42d0(O *o, S *s, P *p, s32 flag) {
     s32 xa;
     u32 v3;
     u32 t3;
-    s32 y1;
+    enum { SEARCH_W32_MIN = (-2147483647 - 1), SEARCH_W32_MAX = 2147483647 } y1;
     u32 v1;
     u16 vB;
     s32 a;

@@ -13,13 +13,14 @@ s32 *func_ov000_01ffd46c(u32 *ang, s32 *m)
     u32 sA = data_02114774[((u16)ang[0] >> 4) * 2];
     u32 sB = data_02114774[((u16)ang[1] >> 4) * 2];
     u32 sC = data_02114774[((u16)ang[2] >> 4) * 2];
+    s32 P, S;
     u32 cA = data_02114774[((u16)ang[0] >> 4) * 2 + 1];
     u32 cB = data_02114774[((u16)ang[1] >> 4) * 2 + 1];
     u32 cC = data_02114774[((u16)ang[2] >> 4) * 2 + 1];
-    s32 P, S;
     m[0] = fxm(cB, cC);
     m[4] = -fxm(cB, sC);
     P = fxm(sA, sB);
+    m[8] = sB;
     m[8] = sB;
     m[12] = 0;
     m[1] = fxm(cA, sC) + fxm(P, cC);

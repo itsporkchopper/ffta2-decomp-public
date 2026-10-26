@@ -5,22 +5,23 @@ typedef struct { u8 pad[0x1bc]; O *o; u8 pad2[0x8360 - 0x1c0]; u8 *e; s32 n; } G
 extern G *data_ov003_0213f0a0;
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void func_ov003_02139924(s32 sel)
 {
     G *g;
     u8 *p4;
     s32 i;
-    s32 n;
-    u8 *e;
-    u8 *p8;
     O *o;
+    u8 *e;
+    s32 n;
+    u8 *p8;
     g = data_ov003_0213f0a0;
+    n = g->n;
+    i = 0;
     e = g->e;
     o = g->o;
-    n = g->n;
-    p4 = e + 4;
     p8 = e + 8;
-    i = 0;
+    p4 = e + 4;
     goto test;
 body:
     {
