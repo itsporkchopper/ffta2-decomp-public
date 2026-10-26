@@ -451,7 +451,8 @@ runs, so turn both off to stop it.
 
 - A constant load or store at byte b, width w of a global array or struct
   may alias when its declared size < 2b + w (the alias builder doubles
-  the offset; not stack locals, masked indices or `T x[]`). search.py
+  the offset; also an address-taken stack struct, not direct stack
+  accesses, masked indices or `T x[]`). search.py
   tries sizes on both sides of each threshold (mwccarm-rnd, func_020eae64).
 
 - Two ordering constraints can need paired volatile accesses. In
