@@ -133,7 +133,7 @@ the branch's `delinks.txt`). Agents never run the full build or push.
 The integrator lands branches on main through the SHA-1-gated build:
 
 ```
-sh tools/land.sh --push agent/NAME...   # merge in a scratch worktree, build, fast-forward main, push
+sh tools/land.sh --push agent/NAME...   # merge in the landing worktree, build, fast-forward main, push
 ```
 
 `delinks.txt`, `docs/attempts.tsv`, `docs/batch-log.md` and

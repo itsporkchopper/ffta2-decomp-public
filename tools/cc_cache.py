@@ -7,9 +7,10 @@ Runs CMD unless CACHE_DIR already holds the object for the same inputs:
 the command line (less the -o path), SRC's bytes, every header under each
 `-i DIR`, and the size and mtime of the emulator and compiler binaries
 (CMD's first two words). mwccarm's output is deterministic, so a hit is the object the
-compile would write. Every landing builds in a fresh scratch worktree, so
-without the cache it recompiles all ~7150 sources (about 6 of a landing's
-10 minutes); with it, only the sources that changed. The SHA-1-gated build
+compile would write. Landings used to build in a fresh worktree each time,
+recompiling all ~7150 sources (about 6 of a landing's 10 minutes); land.sh
+now reuses one tree, and the cache still serves any checkout or tree that
+has to rebuild (a new worktree, a header change reverted). The SHA-1-gated build
 still checks the result. configure.py points every checkout at the main
 checkout's build/cc-cache; FFTA2_NO_CC_CACHE=1 at configure time builds
 without it. Deleting the directory is always safe.

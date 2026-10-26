@@ -72,11 +72,12 @@ tools/ghidra_export.py`; setup and limits in
 
 - `sh tools/integrate.sh` applies `tools/renames.txt`, regenerates
   `build.ninja`, builds and exits non-zero unless it prints the OK SHA-1
-  line. Compiles go through `tools/cc_cache.py` (the main checkout's
-  `build/cc-cache`, shared by worktrees and landing scratch trees), so a
-  landing recompiles only changed sources and links in about 70 s; a cold
-  build is about 10 minutes. Never run two at once (`land.sh` holds a
-  lock). A run can fail once when it catches an agent mid-write.
+  line. `land.sh` reuses one tree (`../ffta2-decomp-landing`), so ninja
+  rebuilds only what the merge changed; compiles also go through
+  `tools/cc_cache.py` (the main checkout's `build/cc-cache`). A landing is
+  then mostly the link (40-80 s, longer under heavy load); a cold build is
+  about 10 minutes. Never run two at once (`land.sh` holds a lock). A run
+  can fail once when it catches an agent mid-write.
 - `Undefined : "_fxxx"` at link: the compiler called a runtime helper the
   ROM still names `func_XXXXXXXX`; `python3 tools/fix_undefined.py`
   renames it. Named so far: see `tools/renames.txt`. Still unnamed:

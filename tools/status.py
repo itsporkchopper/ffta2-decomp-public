@@ -64,8 +64,9 @@ def main() -> int:
 
     lock = common / "land.lock"
     scratch = sorted(w for w in root.parent.glob(root.name + "-land-*") if w.is_dir())
-    # The running landing's scratch tree (land.sh names it in the lock; older
-    # landings did not, so fall back to the newest one).
+    # The running landing's tree (land.sh names it in the lock; older
+    # landings did not, so fall back to the newest scratch tree). Landings now
+    # reuse ../NAME-landing; -land-TIMESTAMP trees are from older landings.
     cur = None
     if lock.exists():
         cur = (lock / "worktree").read_text().strip() if (lock / "worktree").exists() else \
@@ -73,10 +74,8 @@ def main() -> int:
     if lock.exists():
         pid = (lock / "pid").read_text().strip() if (lock / "pid").exists() else "?"
         print(f"landing: running (lock pid {pid}, since {ago(lock.stat().st_mtime)})")
-        for wt in sorted(root.parent.glob(root.name + "-land-*")):
+        for wt in [Path(cur)] if cur else []:
             nl = wt / "build" / "ninja.log"
-            if cur and str(wt) != cur:
-                continue
             if wt.is_dir() and nl.exists():
                 steps = re.findall(r"^\[(\d+)/(\d+)\]", nl.read_text(errors="replace"), re.M)
                 last = f"step {steps[-1][0]}/{steps[-1][1]}" if steps else "no ninja step yet"
