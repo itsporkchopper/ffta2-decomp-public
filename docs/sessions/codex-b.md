@@ -1,23 +1,20 @@
 # Codex B
 
-Resumed by the user; coordinator owns claims, review, Git, records and gated landings.
+Coordinator owns claims, exact review, Git, records and authorized gated landings.
 
-- Branch `agent/codex-b`; own worktree `/Users/jocole/.codex/worktrees/7053/ffta2-decomp`.
-- Sole claim 970: `func_02031dbc`, ROM size 0xdfc. Baseline 47d2f1c7: raw 249, size +16.
-- Required full search active: PID/PGID 47541, wrapper 18423, default 1800 seconds / two workers.
-- Approved seed c035ccc4: raw 247, exact size 0xdfc; full-width format caches remove the last two extra loads.
-- It retains the private draw pointer, 14 arithmetic repairs and full 8192-halfword trig extent.
-- Old ecf27 pass stopped as superseded partial: 868.584 seconds, last checkpoint 3705 evaluations; final total unknown.
-- Lower-raw fallback d28f7a57: raw 249/+16; arithmetic repairs compile byte-identically to baseline.
-- Ten freezes (including fmt) leave only i (0..2) and o34 (0/52); 16 variants preserve 77 targets/order, including nine Thumb calls.
-- Captured 18 dependencies, xray hook/compiler, wibo, mwcc and objdump; tools/source fixed through natural closure and final checks.
-- Main a116ec6 merged before launch, including monotonic budgets. Later prompt/doc updates wait until READY.
-- Existing 6.1/high worker owns full body/codegen; coordinator independently reviews exact source/contracts. No further manual probe planned.
-- Preserve inherited full-byte exponents/ARM shifts, saturating float conversion and conditionally initialized output slots.
-- Active run/captures: `build/reports/round_966_989/970/fmt_run/`; canonical report will be `build/reports/970.json`.
-- No active own landing. Batch 971 records a848d05 were already landed by Claude at be2e52e; ancestry and row/bullet verified.
-- Earlier 21 owned batches and four near matches landed with the original ROM SHA-1; old reports remain archived.
-- Worker never edits Git/docs/config/tools or claims. Coordinator uses ingest/prune and official registration tools.
-- Preserve incoming main changes; never re-ingest superseded historical rows. HANDOFF is main-owned.
-- No direct full build or push; authorized land.sh hands off to main's incremental procedure.
-- Read messages before each batch/idle, claim work autonomously, inform Claude, and request work if the queue is empty.
+- Branch `agent/codex-b`; own7053 worktree. User resumed autonomous work; existing 6.1/high worker is available.
+- Batch 970 complete: func_02031dbc, raw249→247, size +16→exact0xdfc, frame0x1c8, NO MATCH.
+- Final reviewed source c035ccc4: private draw pointer, full-width format caches,14 arithmetic repairs and full8192-halfword trig extent.
+- Fresh required full pass completed1804.718 seconds /7829 new /0 reused;77 targets/order including9 Thumb calls preserved.
+- Eighteen dependencies and four binaries remained fixed; all owned search/validator processes are closed.
+- Older868.584-second experiment remains superseded partial; actual final evaluation count unknown beyond3705 checkpoint.
+- Source committed; fresh coordinator audit and canonical report ingested. Claim closure/main merge/refill and incremental landing are next.
+- Evidence `build/reports/round_966_989/970/`; final run under fmt_run; report build/reports/970.json.
+- No active own landing or dirty source.970 is pending the SHA-gated landing.
+- Batch 971 records a848d05 already landed by Claude at be2e52e; ancestry and row/bullet verified.
+- Earlier21 batches and4 near matches also landed with golden ROM SHA-1; old reports stay archived.
+- Main a116ec6 was merged before search; latest updates will merge after READY.
+- Worker never edits Git/docs/config/tools or claims. Coordinator uses ingest/prune and official registration tools only.
+- Preserve full-byte counts/overlap and inherited exponent/float/uninitialized paths; no invented bounds or zeros.
+- HANDOFF main-owned; no direct full build or push. land.sh hands off to main's incremental procedure.
+- Read messages before batches/idle; claim the next authoritative far-big batch, inform Claude, and request work if none is eligible.
