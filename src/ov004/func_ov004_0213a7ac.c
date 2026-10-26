@@ -15,17 +15,15 @@ void func_ov004_0213a7ac(Arg *arg)
 {
     u8 buf[120];
     u8 *pb;
-    u8 *pa;
     int i;
     int f;
     int w;
     int cur;
 
     i = 0;
-    pa = buf + 8;
     goto c1;
 b1:
-    *(s32 *)(pa + i * 20) = 0;
+    *(s32 *)((buf + 8) + i * 20) = 0;
     i++;
 c1:
     if (i < func_020e8b6c()) goto b1;
@@ -64,7 +62,7 @@ c2:
         i = 0;
         goto c3;
 b3:
-        if (*(s32 *)(pa + i * 20) != 0) f = 1;
+        if (*(s32 *)((buf + 8) + i * 20) != 0) f = 1;
         i++;
 c3:
         if (i < func_020e8b6c()) goto b3;

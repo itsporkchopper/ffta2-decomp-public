@@ -131,8 +131,7 @@ lc:
                 s32 ox = o[1];
                 s32 dxf = (tx << 12) - ox;
                 s32 ddx = dxf / 4096;
-                s32 tyf = ty << 12;
-                s32 dyf = tyf - o[2];
+                s32 dyf = (ty << 12) - o[2];
                 if (ddx == 0) {
                     o[1] = txf;
                 } else {
@@ -144,14 +143,14 @@ lc:
                     }
                 }
                 if (dyf / 4096 == 0) {
-                    o[2] = tyf;
+                    o[2] = (ty << 12);
                 } else {
                     s32 oy = o[2];
                     o[2] = oy + (dyf * G->spd) / 4096;
                     if (dyf < 0) {
-                        if (o[2] <= tyf) o[2] = tyf;
+                        if (o[2] <= (ty << 12)) o[2] = (ty << 12);
                     } else {
-                        if (o[2] >= tyf) o[2] = tyf;
+                        if (o[2] >= (ty << 12)) o[2] = (ty << 12);
                     }
                 }
                 if (moved == 0) {
