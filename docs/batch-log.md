@@ -2580,3 +2580,12 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   fdlibm 5.2) fixed a 24-instruction r4/r5/r6 rotation of s, n and t2 at
   exact size; the args flags on func_020183d8/func_02017ad8 are double-
   in-r0:r1 false positives.
+- Batch 969 (far-big, 1/1): func_0202dd74 (lifetimes off, 182 -> 0):
+  replaced the zp/zn/kd locals with literal 0/0/K stores; mwcc hoists
+  those as loop-invariant constant copies, which is why their registers
+  changed from case to case in the ROM. Declaring s32 off in a block
+  inside the loop body moved it from r2 to lr; declaring u8 *base inside
+  each case block (only i at function level) fixed the o/base r4-r5 swap.
+  Declaration order of function-level locals had no effect; scope did. A
+  scratch register that differs between otherwise identical switch cases
+  points to a hoisted constant, not a source local.
