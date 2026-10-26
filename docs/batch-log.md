@@ -2221,7 +2221,11 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   object views at the original pointer-table offsets; a one-element
   trailing flag array was too small. Signed halfword grid scaling by32 can
   use bounded multiplication instead of a negative signed left shift. No
-  new matches; one preexisting match preserved.
+  new matches; one preexisting match preserved. Selected-source coverage
+  correction: restored valid fixed-compiler drafts retain verified
+  score/check evidence, but func_02029ef0 need supplemental600-budget
+  searches; the earlier completed sweeps used different repaired
+  spellings.
 - Batch 901 (near, 2/15): Keep full input words through bounds checks and
   packing. Unsigned additions before original halfword stores preserve
   word wrapping; signed-halfword coordinate multiplication by4096 stays
@@ -2236,6 +2240,10 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   as completion. Last3 add authorized full32 local wide mode with explicit
   freezes. Workflow merges changed tool hashes during fourth/twelfth runs;
   fresh final checks use current tools/sp1p5, transitions recorded.
+  Selected-source coverage correction: restored valid fixed-compiler
+  drafts retain verified score/check evidence, but func_02032f64,
+  func_02035660, func_02039838 need supplemental600-budget searches; the
+  earlier completed sweeps used different repaired spellings.
 - Batch 905 (mid, 1/15): Retain the lowest valid aligned score: weighted
   automatic winners11/-4 and10/+8 lose to valid baselines10/-8 and9/+16.
   Preserve actual nested-call ABI and conditional untouched outputs; full

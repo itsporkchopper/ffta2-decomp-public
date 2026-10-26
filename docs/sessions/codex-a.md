@@ -4,16 +4,20 @@
 - Worktree: `/Users/jocole/misc-repos/ffta2-decomp-codex-a`.
 - Branch: `agent/codex-a`; main `bf879b6` merged.
 - Ownership: batches900–914, 188functions /160,772bytes.
-- Batches900–903 and905 reported, ingested, and claims marked done.
+- Reports900–903/905 ingested;901/902/905 fully done.
+- 900/903 corrected: four restored spellings need supplemental600-budget searches.
 - All70 functions in those batches have parent hash/score/check proofs.
 - Three GPT-6.1 Sol High investigators assigned904/906/908.
-- Root907: all15 source/ASM/Ghidra audits complete; first12 searches finalized.
+- Root907: all15 audited; first13 searches finalized.
 - Remaining907 queue runs serially in ignored run_resume.py.
 - Pause killed d528 process at378s; archived, resumed225s seed2/cache.
 - 9044af24 searched11→8/exact, parent checked and committed `577cf86`.
 - 90737538 searched17→13/exact; parent checked/committed `0e81289`.
 - Worker906 also investigates singleton914 privately while its queue runs.
-- 908 has12 audited seeds, searches authorized;909/910 preparation continues.
+- 908 searches active;909 prepared,910 preparation continues.
+- After907, root runs four selected-spelling supplements then914.
+- Runner: build/reports/codex_a_900_914_work/run_selected_supplements.py.
+- 906 also runs selectedraw6 supplemental; guarded10 remains auxiliary.
 - 911–913 queued; do not overlap other sessions.
 - One new match: `func_ov007_0213dca8`,152bytes, commit `83866c2`.
 - Checkpoint main `ccf7736` passed golden ROM SHA-1 and pushed.
