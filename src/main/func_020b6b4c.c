@@ -61,7 +61,7 @@ extern s32 func_020b671c(void *w, s32 id, s32 a, Fl *f, s32 *out);
 extern s32 func_020b63c0(void *w, u32 v, s32 a, s32 b);
 extern s32 func_020b64e8(void *w, s32 k, s32 a, s32 b);
 extern s32 func_020b5980(void *w, u32 v);
-extern s32 func_020b7728(void *w, u32 id, s32 a);
+extern u8 func_020b7728(void *w, u32 id, s32 a);
 extern u32 func_020b8664(void *w, u32 id);
 
 static inline BOOL isz(void *r)
@@ -84,7 +84,7 @@ s32 func_020b6b4c(s16 n, Out *out, void *w, Fl *f)
     s32 s25;
     s32 s24;
     Range *t;
-    s32 b1c, b14, b10, b0c;
+    s32 b1c; u8 b14; s32 b10; s32 b0c;
 
     cnt = 0;
     if (n <= 0) {
