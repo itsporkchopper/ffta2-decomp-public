@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #include "types.h"
 typedef struct {
     u8 pad[0x96];
@@ -21,6 +22,7 @@ typedef struct {
     u8 pad3[0x3e4 - 0x1d7];
     W *p3e4;
 } S;
+typedef struct { s32 v; u8 pad[0x10]; } E14;
 #define WW ((W *)w8)
 extern s32 func_020b3968(W *w);
 extern u16 func_0201eac8(void);
@@ -78,17 +80,16 @@ void func_ov007_0213ad48(S *a) {
             r5 = func_020ca85c((u8 *)a + 0x8c, x11, x10, 2);
             spc = func_020ca7b4((u8 *)a + 0x8c, x11, x10, 2);
             if (r5 == 0) {
-                s16v = w->f96;
                 H = w->f9c;
-                r11 = s16v * r4 - 0x18;
+                r11 = w->f96 * r4 - 0x18;
                 sp8 = (r4 * r11) / H;
                 if (r9 >= H - r4) {
                     v = r11 - sp8;
                 } else {
                     v = (r9 * r11) / H;
                 }
-                e = *(s32 *)((u8 *)&a->p90 + spc * 0x14);
                 mid = v + sp8 / 2;
+                { s32 off = spc * 0x14; u8 *ba = (u8 *)&a->p90; e = *(s32 *)(ba + off); }
                 if (x10 - e > mid + sp8 / 2) {
                     r6 = 0x400;
                     r5 = 2;

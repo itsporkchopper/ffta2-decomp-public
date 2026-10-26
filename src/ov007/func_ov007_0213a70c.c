@@ -104,7 +104,7 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
     r11 = func_020b1888(b, 0x21);
     r11->b22 = 0;
     r6 = func_020b1888(b, 0x17);
-    r6->b22 = a->f6 ? 0 : 1;
+    { u32 v; switch (a->f6) { default: v = 0; break; case 0: v = 1; } r6->b22 = v; }
     sp0 = func_020b1888(b, 0);
     r7 = r4 ? 1 : 0;
     if (a->f6) {
@@ -126,10 +126,10 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
             r6->f0e = r11->f0e;
             if (func_020f5230(r4->id) != 0) {
                 func_020b020c(r6, 0x430f, r7);
-            } else if (data_ov007_02142970[0] != 2) {
-                r6->b22 = 0;
-            } else {
+            } else if (data_ov007_02142970[0] == 2) {
                 func_020b020c(r6, 0x42a3, r7);
+            } else {
+                r6->b22 = 0;
             }
         }
     }
@@ -170,9 +170,9 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
             t7 = func_020850f8(0x42a4, 0, &sp8);
         }
         t11 = func_020850f8((u16)(r4->f2 + 0xfa0), 0, 0);
-        n5 = func_0204ab94(t7);
+        r5 = (Ob *)func_0204ab94(t7);
         n0 = func_0204ab94(t11);
-        if (n5 + n0 > 0x3e) {
+        if ((u32)r5 + n0 > 0x3e) {
             func_020b02dc(r6, t7, sp8);
         } else {
             func_0204acf4((u8 *)a + 0x3a4, t7, t11);
@@ -191,18 +191,22 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
     }
     func_020afb64(sp0, r7);
     if (r4 != 0) {
-        for (i = 0; i < 6; i++) {
-            r5 = func_020b1888(b, data_ov007_021426ca[i]);
-            r7 = 0;
-            if (i < r4->f3) {
-                func_020b0b90(r5, i < r4->f4 ? 0x44 : 0x45);
-                r7 = 1;
-            }
-            if (a->f6) {
-                r7 = 0;
-            }
-            r5->b22 = r7;
+        i = 0;
+        goto cond;
+    body:
+        r5 = func_020b1888(b, data_ov007_021426ca[i]);
+        r7 = 0;
+        if (i < r4->f3) {
+            func_020b0b90(r5, i < r4->f4 ? 0x44 : 0x45);
+            r7 = 1;
         }
+        if (a->f6) {
+            r7 = 0;
+        }
+        r5->b22 = r7;
+        i++;
+    cond:
+        if (i < 6) goto body;
     }
     r7 = 0;
     sp0 = func_020b1888(b, 0xa);
