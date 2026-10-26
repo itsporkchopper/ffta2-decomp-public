@@ -163,7 +163,7 @@ One mutation applied to every unmatched draft, best variant kept:
 | inline a once-assigned local (address or local arithmetic) into all uses | ~60 | 6 (func_ov004_0213b74c 27 -> 2) | - |
 | split `x[j++]` into `x[j]; j++;` | few | 0 | - |
 | commute `a OP b` (+ * & \| ^ == !=) | 213 (3003 variants) | 3 (func_020437f0 38 -> 26) | - |
-| search.py --modes decl,xray, 180 s each (not a single mutation) | 189 register/schedule drafts | 4 (func_ov003_02133ecc 36 -> 21) | - |
+| search.py --modes decl,xray, 180 s each (not a single mutation) | 189 register/schedule drafts | 5 (func_ov003_02133ecc 36 -> 21) | - |
 
 const, size, fold and inline are in search.py's mutate mode; all are in
 trial.py (`trial.py --list`). An earlier inline version also moved memory
