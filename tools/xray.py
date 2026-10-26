@@ -769,6 +769,10 @@ def renumber_hint(p: Pass, hi: int, lo: int, params: list, info: dict, consts: s
         h = (f"{nh} is a later live range of a local (only the first range in code order keeps the "
              f"local's own number): make this range the variable's first in code order, or give it "
              f"its own variable declared before {nl}")
+    elif kh == "frontend" and kl == "frontend":
+        h = (f"{nh} and {nl} are later live ranges: they are colored earlier when their variable is "
+             f"used first in the code, and within one variable the last range in code goes first; "
+             f"use a variable first used earlier for {nh}, or later for {nl}")
     else:
         h = f"{nh} ({kh}) needs a higher number than {nl} ({kl})"
     if info.get(hi, (0,))[0] == info.get(lo, (0,))[0] and info.get(hi, (1,))[0] > 1:
