@@ -801,8 +801,9 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 - ROM gives the earlier-defined local or param the lower callee-saved
   register, mwcc the reverse, or params sit below locals (batch 422's
-  recipes solved three): func_020fe260, func_020faea8,
-  func_020f2ec0, func_ov012_0213633c, func_02036f48.
+  recipes solved three; xray solved func_020fe260 and func_020faea8 in
+  batch 954, see "Register swap" above): func_020f2ec0,
+  func_ov012_0213633c, func_02036f48.
 - Register rotation of mul-loop temps, instruction order already right:
   func_02036590, func_02036690 (batch 412).
 - Loop-init `mov rI,#0` before an lsl/orr where the recipes above fail:
