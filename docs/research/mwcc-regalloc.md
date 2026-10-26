@@ -185,6 +185,20 @@ from `sched`'s explanation: the first byte store waited on the second
 table load (a memory dependence, latency 3); declaring the tables
 `extern const` removed the dependence (board post, 14:09).
 
+### Memory dependences (what keeps a load after a store)
+
+- A load from `const` data is not ordered against stores (b947:
+  func_020459b0; func_ov000_01ffd46c matched by `extern const` alone).
+- banjo (func_020eae64, matched): an access into an incomplete extern
+  array (`T x[];`), or at a byte offset at or past half an object's
+  declared size, counts as maybe-aliased; declaring `s16 P[54]` gave the
+  ROM's interleave (95 -> 42). search.py's mutate mode tries the gap to
+  the next data symbol as the size (symbols.txt has no data sizes) and
+  twice it; on the pre-fix draft that alone finds P[54] (115 -> 62).
+- Not checked yet in the binary: where the alias query lives (the PPC
+  backend's `serialize_load`/`serialize_store` use the pcode's alias
+  object; the ARM equivalent should be near 0x4fefe0).
+
 `const` on read-only extern data, tried on all 108 drafts that read
 extern data they never write (all such externs at once): 8 better, 35
 worse, 65 unchanged. Matched func_ov000_01ffd46c (34 -> 0); improved
