@@ -2781,3 +2781,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   in a compound assignment; (p ? p->h : 0) puts ldrhne first. In an if (i
   == 0) arm the ROM's direct [o,#imm] store means the source wrote the
   literal [0] index, not [i].
+- Batch 989 (far-big, 0/1): A `signed long` local took its spill slot in
+  declaration order with the other spilled user variables, while the same
+  local as plain s32 always got the lowest slot: the wide respelling also
+  moves spill slots. Reversing an `a = b = X` chain flips the store order
+  (the rightmost lvalue is stored first); use it to get index-ordered
+  stores. `i + 1U` or `(u32)i + 1` keeps mwcc from CSE-ing a loop-index
+  increment across blocks when the ROM recomputes `add rX, rI, #1` each
+  time. xray on a big function: named locals are numbered in reverse
+  declaration order above all `@` temp objects (loop counters and other
+  replaced webs), so a long-lived named pointer is pushed last in the
+  final simplify sweep and takes r4 before the loop counters; declaration
+  order cannot fix that, only changing which objects become `@` temps.
+  opt_lifetimes off left this function's output byte-identical: xray shows
+  it only merges the two `@` webs of each split variable, which already
+  shared a register; check an on/off diff (or xray) before relying on
+  lifetimes-off recipes in large functions.
