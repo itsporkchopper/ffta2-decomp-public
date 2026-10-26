@@ -2896,3 +2896,14 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   it lifetimes off: declaration order can be fully inert in one variable-
   sharing state and decisive in another; re-test decl order after changing
   which locals are shared
+- Batch 950 (near, 1/1): A one-pair add/pool-ldr swap where the block is
+  scheduled only before RA: the ROM order comes from the after-RA
+  reschedule. mwccarm reruns it only on blocks that coloring, peephole or
+  branch opts insert into or delete from (block flag 8). Check for this by
+  simulating the after-RA pass on the xray DAG with physical WAR/WAW edges
+  added. Here the add's WAR edge to mov r0,r5 wins on uncovers before
+  height, which gave the ROM order exactly. Trigger used in
+  func_ov011_0213f77c: write the trailing byte store as a call argument,
+  func_02084af8(8, self->b605 = 6, 1). Its temp copy survives pre-RA
+  coalescing, coloring deletes it, and the block is rescheduled (2 -> 0,
+  same final code).
