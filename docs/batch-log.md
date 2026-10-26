@@ -3106,3 +3106,15 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   (newstatement, 0x4ffc90), a straight-line block is split when it passes
   100 codegen pcodes. The IR normalizes most respellings, so moving that
   split needs a real IR difference (unresolved in 02137820).
+- Batch 957 (far, 1/12): func_020171f4 matched (388 bytes) by splitting
+  pointer pre/postincrements into separate statements and moving the plain
+  n declaration after j; inputs, extents, arithmetic and alias-sensitive
+  memory order unchanged. func_02033a34 improved22 to16 at exact size by
+  staging the sign into an existing dead local; Claude/rnd commute lead
+  improved func_020437f0 from38 to26 at exact size. Both passed whole-
+  source review and fresh parent checks, and remain unregistered. Verified
+  correction to prior909 helper wording: ov000_01ffb8bc consumes all12
+  vertex halfwords, texture-vector words0,1,3,4,6,7,9,10, and colour
+  a3[0]. Full caller storage and every original store remain. All12
+  selected source hashes/scores/checks are parent-verified; nine unchanged
+  baselines retain ties.
