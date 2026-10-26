@@ -2728,3 +2728,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   temp (7->2). Which copy of a hoisted mul constant (mov fp,#K; mov r0,fp)
   each mul/mla gets follows source order: computing the else-arm sum into
   a u8 temp before off = k*0x28 matched (2->0).
+- Batch 972 (far-big, 0/1): Narrow (u8) block-local counters are coloured
+  before wider locals: func_0203761c's u8 idx took r4 ahead of the hoisted
+  base. A function-level u32 idx with idx=(u8)(idx+1) restored the ROM
+  order. Under lifetimes-on, the declaration order of block locals sets
+  their callee-saved order (ascending), but the definition order before a
+  call can rotate it: when the callback pointer f is defined last, the
+  previous local is coloured last. A guard written for defined behaviour
+  (for example (u32)k<32 before a 1<<k shift) adds a cmp/bcs that the ROM
+  lacks. Match the ROM's unguarded shift; ARM register shifts of 32 or
+  more give 0.

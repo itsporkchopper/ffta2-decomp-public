@@ -152,6 +152,8 @@ s32 func_0203761c(u8 *self, s32 a1, s32 a2, s32 a3)
     s16 s44;
     s32 i;
     s32 fx;
+    Nd *nd;
+    u32 idx;
     E *e;
     if (self[0x10] == 0) return 1;
     fx = a3 >> 12;
@@ -170,14 +172,16 @@ body:
         func_02029384(a1);
         break;
     case 3: {
-        B *b = data_02128f44;
-        A *a;
-        s32 k = b->cur;
-        s32 n;
-        u32 sc;
         u32 x;
         u32 sd;
+        u32 sc;
+        B *b;
+        A *a;
         void (*f)(u32, u32, u32, u32);
+        s32 k;
+        s32 n;
+        b = data_02128f44;
+        k = b->cur;
         if (k == -1) k = 0;
         a = data_021289dc;
         n = a->b1ef;
@@ -211,7 +215,7 @@ body:
             data_021289dc->b1f1++;
             func_02091738(func_020b58a8(x));
         } else {
-            if (data_0212876c.bit4 && (u32)k < 32) a->fc |= 1U << k;
+            if (data_0212876c.bit4) a->fc |= 1 << k;
             data_021289dc->b1f1++;
         }
         break;
@@ -224,8 +228,8 @@ body:
         u32 x;
         u32 sc;
         void (*f)(u32, u32, u32, u32);
-        if (k == -1) k = 0;
         a = data_021289dc;
+        if (k == -1) k = 0;
         if (a->bit9 == 0) {
             x = a->b8;
             sc = data_02128f3c;
@@ -240,7 +244,7 @@ body:
             data_021289dc->b1f1++;
             func_02091738(func_020b58a8(x));
         } else {
-            if (data_0212876c.bit4 && (u32)k < 32) a->fc |= 1U << k;
+            if (data_0212876c.bit4) a->fc |= 1 << k;
             data_021289dc->b1f1++;
         }
         break;
@@ -342,14 +346,10 @@ c21a:
             func_0208fd7c(1, 0);
         } else {
             u8 *g;
-            Nd *nd;
-            u8 idx;
-            u8 *gb;
             if (data_02128340.b0) break;
             g = func_020672ec();
             nd = *(Nd **)(g + 0xc358);
             idx = 0;
-            gb = g + 0x1b8;
             goto c21b;
 b21b:
             {
@@ -367,7 +367,7 @@ b21b:
                 data_02128354[idx][0] = ((0x1f - cb) << 12) / e->f4;
                 data_0212835c[idx][0] = ((0x1fU - ca) << 12) / e->f4;
                 func_0205ec60(nd, 0);
-                *(u32 *)(data_02128584 + idx * 0x14) = func_0205eb7c(gb + 0x9c00, nd, &tmp2);
+                *(u32 *)(data_02128584 + idx * 0x14) = func_0205eb7c(g + 0x1b8 + 0x9c00, nd, &tmp2);
                 *(void **)(data_02128588 + idx * 0x14) = func_02030214((*(u32 *)(data_02128584 + idx * 0x14) * 0xc) >> 1, 2);
                 *(void **)(data_0212858c + idx * 0x14) = func_02030214((*(u32 *)(data_02128584 + idx * 0x14) * 0xc) >> 1, 2);
                 *(void **)(data_02128590 + idx * 0x14) = func_02030214(*(u32 *)(data_02128584 + idx * 0x14), 2);
@@ -378,21 +378,20 @@ b21b:
 b21c:
                 {
                     u16 h = tmp2[cursor];
-                    u32 hr = h & 0x1f;
-                    s32 hg = (h & 0x3e0) >> 5;
-                    u8 hb = (h & 0x7c00) >> 10;
-                    hr <<= 12;
-                    hg &= 0xff;
-                    hb &= 0xff;
-                    ((V3 *)*(u8 **)(data_0212858c + (u32)idx * 0x14))[cursor].x = hr;
-                    ((V3 *)*(u8 **)(data_0212858c + (u32)idx * 0x14))[cursor].y = hg << 12;
-                    ((V3 *)*(u8 **)(data_0212858c + (u32)idx * 0x14))[cursor].z = hb << 12;
+u32 hr = h & 0x1f;
+u8 hg = (h & 0x3e0) >> 5;
+u8 hb = (h & 0x7c00) >> 10;
+hg &= 0xff;
+hb &= 0xff;
+((V3 *)*(u8 **)(data_0212858c + (u32)idx * 0x14))[cursor].x = hr << 12;
+((V3 *)*(u8 **)(data_0212858c + (u32)idx * 0x14))[cursor].y = hg << 12;
+((V3 *)*(u8 **)(data_0212858c + (u32)idx * 0x14))[cursor].z = hb << 12;
                     cursor++;
                 }
 c21c:
                 if ((u32)cursor < *(u32 *)(data_02128584 + idx * 0x14) >> 1) goto b21c;
                 nd = nd->next;
-                idx = idx + 1;
+                idx = (u8)(idx + 1);
             }
 c21b:
             if (nd != 0) goto b21b;
@@ -531,8 +530,9 @@ c2b:
         s32 m = p->f70;
         u32 base = (data_021289dc->b1ef - 1) * (u32)m;
         s32 h = p->f60->h26;
+        u32 sum = h + base;
         if (h > 0 && m > 0) {
-            if ((u32)(h + base) <= e->f4) {
+            if (sum <= e->f4) {
                 p->f60->h26 = e->f4 - base;
                 p = (C3 *)data_02128f3c;
                 p->f60->h2a = (u32)p->f60->h26 + (u32)p->f70;
