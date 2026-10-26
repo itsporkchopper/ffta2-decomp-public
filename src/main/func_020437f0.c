@@ -32,7 +32,7 @@ void func_020437f0(s32 *out, R *m) {
         out[i] = s >> 1;
         inv = s;
         if (s != 0) inv = func_02002b60(0x800, s);
-        out[j] = FM(m[j].v[i] + m[i].v[j], inv);
+        out[j] = FM(m[i].v[j] + m[j].v[i], inv);
         out[k] = FM(m[k].v[i] + m[i].v[k], inv);
         out[3] = FM(m[k].v[j] - m[j].v[k], inv);
     }
