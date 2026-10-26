@@ -2286,3 +2286,18 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   as completion. Last3 add authorized full32 local wide mode with explicit
   freezes. Workflow merges changed tool hashes during fourth/twelfth runs;
   fresh final checks use current tools/sp1p5, transitions recorded.
+- Batch 934 (far-big, 0/1): Evidence, exact source/tool hashes, commands,
+  parser/range proofs, reviews and final checks are in
+  build/reports/round_915_946/934/evidence.json. Final SHA-256:
+  9d520385c74302ac84a568dc8d209c6a0911afb4a3d852a257eb01bcfca0f059. All
+  owned processes have exited. The earlier368.672-second run was
+  superseded at coordinator request for a tool/records merge; its last
+  checkpoint was1533 evaluations, final total unknown, and it is not
+  counted as the completed full pass. Check actual runtime helper
+  contracts and load widths: unsigned division returns numerator for
+  divisor0, and all relevant IDs are zero-extended halfwords. Keep signed
+  effect STRH truncation before negative tests/ASR. The actual02070acc
+  return count is proved0..4; the inherited conditional entry-r6
+  forwarding limitation is separate. The count was conservatively frozen.
+  Preserve full-domain handles, signed halfwords and pre-clamp sums, and
+  distinguish internal size cost from raw score.
