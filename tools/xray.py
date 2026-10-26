@@ -16,9 +16,19 @@ mwccarm colors registers like the CodeWarrior PPC backend
 (docs/research/mwcc-regalloc.md): simplify pushes virtual registers in
 ascending number, the last pushed is colored first and takes the lowest
 free volatile register, else the next callee-saved one. tools/xray/hook.c
-is injected into a copy of the compiler as a new PE section and two calls
-in colorinstructions are redirected to it. Without MWCC_XRAY set the
-patched compiler behaves exactly like the original.
+is injected into a copy of the compiler as a new PE section and three
+calls are redirected to it. Without MWCC_XRAY set the patched compiler
+behaves exactly like the original. The first run builds it (needs clang,
+which can target i386 Windows: Apple clang and LLVM clang both do).
+
+Reading the report: rows are virtual registers in coloring order (first
+colored first); ours is the register it got, ROM the registers the ROM
+uses at the same instructions (aligned as in match.py align). For each
+mismatch it says why the order came out that way (degree, sweep) and
+tries two kinds of what-if on the dumped graph: renumbering one vreg
+(a source change that creates it earlier or later; numbering rules in
+docs/research/mwcc-regalloc.md) and removing one or two overlaps (the
+ROM's code does not keep those values live together).
 """
 from __future__ import annotations
 import difflib
@@ -339,7 +349,9 @@ def simulate(p: Pass, number=None, drop=(), info=None) -> "tuple[list, dict]":
 
 def run(func: str, src: Path | None):
     sys.path.insert(0, str(TOOLS))
-    from match import CC_FLAGS, include_dirs, load_symbols, source_path
+    from match import CC_FLAGS, compiler_for, include_dirs, load_symbols, source_path
+    if compiler_for(func) != "2.0/sp1p5":
+        sys.exit(f"xray: {func} builds with mwccarm {compiler_for(func)}; the hook knows only 2.0/sp1p5")
     sym = load_symbols()[func]
     path = src or source_path(sym)
     exe = OUT_DIR / "mwccarm.exe"

@@ -6,7 +6,7 @@
 #
 # Checks: every tools/*.py parses with that interpreter's grammar, the unit
 # tests in tools/tests pass, and match.py (score/check/args/diff/siblings/
-# info/brief/lines/align), search.py, census.py, records.py, board.py, ingest.py, progress.py,
+# info/brief/lines/align), xray.py (when clang is installed), search.py, census.py, records.py, board.py, ingest.py, progress.py,
 # claim.py, msg.py and status.py run on a matched function. Also checks the size
 # budgets of the docs every agent reads whole (see BUDGETS). Writes only
 # under build/selftest/.
@@ -58,6 +58,7 @@ for py in $pys; do
   run 0 "$py" -B tools/claim.py list
   run 0 sh -c "\"$py\" -B tools/match.py lines $F | grep -q MATCH"
   run 0 sh -c "\"$py\" -B tools/match.py align $F | grep -q MATCH"
+  command -v clang >/dev/null 2>&1 && run 0 sh -c "\"$py\" -B tools/xray.py $F | grep -q 'every traced'"
   run 0 "$py" -B tools/census.py --help
   run 0 "$py" -B tools/match.py regs $F
   run 0 "$py" -B tools/regions.py split $F 1 --out build/selftest/regions

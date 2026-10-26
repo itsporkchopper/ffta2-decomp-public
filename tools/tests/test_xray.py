@@ -1,0 +1,62 @@
+"""xray.py: the colorer simulation reproduces a dumped compile.
+
+The dump is mwccarm 2.0/sp1p5's own coloring of
+    int f(int p, int *q) { int i, s, t; s = 0; t = h();
+        for (i = 0; i < p; i++) s += g(q[i]); return s + t; }
+(build/research/vregs/t2.c), pcode lines left out.
+"""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import xray  # noqa: E402
+
+DUMP = """F f
+P 0 16 32 14 0x0000500f 0 0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0
+N 16 0x00000002 0 7 p: 17 21 12 3 2 1 0 14 13 20 22
+N 17 0x00000002 0 7 q: 16 21 12 3 2 1 0 14 13 20 22
+N 18 0x00000002 0 0 @18:
+N 19 0x00000002 0 0 @17:
+N 20 0x00000002 0 7 t: 12 3 2 1 0 14 21 17 16 13 22
+N 21 0x00000042 0 7 s: 17 16 12 3 2 1 0 14 13 20 22
+N 22 0x00000042 0 7 i: 12 3 2 1 14 0 21 20 17 16 13
+N 23 0x00000002 0 0 -:
+N 24 0x00000002 0 0 -:
+N 25 0x00000002 0 0 -:
+N 26 0x00000002 0 0 -:
+N 27 0x00000002 0 0 -:
+N 28 0x00000002 0 0 -:
+N 29 0x00000002 0 0 -:
+N 30 0x00000002 0 0 -:
+N 31 0x00000002 0 0 -:
+S 31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16
+C 16=8/0x00000002 17=7/0x00000002 18=0/0x00000002 19=0/0x00000002 20=6/0x00000002 21=5/0x00000042 22=4/0x00000042 23=0/0x00000002 24=0/0x00000002 25=0/0x00000002 26=0/0x00000002 27=0/0x00000002 28=0/0x00000002 29=0/0x00000002 30=0/0x00000002 31=0/0x00000002
+R 1
+"""
+
+
+class SimulateTest(unittest.TestCase):
+    def test_reproduces_compiler(self):
+        passes, _ = xray.parse(DUMP)
+        p = passes[-1]
+        order, color = xray.simulate(p)
+        self.assertEqual(order, p.push)
+        self.assertEqual(color, {v: c for v, (c, f) in p.color.items()})
+        # Locals are numbered in reverse declaration order (i, s, t
+        # declared; t lowest) and the first declared is colored first.
+        names = {n["name"]: v for v, n in p.nodes.items()}
+        self.assertLess(names["t"], names["s"])
+        self.assertLess(names["s"], names["i"])
+        self.assertEqual(color[names["i"]], 4)
+
+    def test_renumbering_whatif(self):
+        p = xray.parse(DUMP)[0][-1]
+        names = {n["name"]: v for v, n in p.nodes.items()}
+        # Number t above i: t is colored first and takes r4.
+        _, color = xray.simulate(p, {names["t"]: names["i"] + 0.5})
+        self.assertEqual(color[names["t"]], 4)
+
+
+if __name__ == "__main__":
+    unittest.main()
