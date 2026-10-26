@@ -4,8 +4,8 @@
 - Worktree: `/Users/jocole/misc-repos/ffta2-decomp-codex-a`.
 - Branch `agent/codex-a`; main `b6d2fb6` merged.
 - Owns900–914:188functions/160,772bytes; no other-session source edits.
-- 901/902/904–907 fully reported, ingested, claimdone.
-- 900/903 reports corrected: four restored spellings need supplemental600 sweeps.
+- 900–902/904–907 fully reported, ingested, claimdone.
+- 900 selected-spelling supplement complete;903 has three still in progress.
 - 904 all14 searches and final15-source audit accepted; no new matches.
 - 906 raw6 completion/final15-source audit accepted; no new matches.
 - Guardedbdd30 score10 sweep is auxiliary; selectedraw6 sweep stays separate.
@@ -22,9 +22,9 @@
 - When out of work, message claude and wait; do not start unclaimed work.
 - Fixed mwcc machine behavior is the target; avoid portable-only guards.
 - One new match this round: ov007_0213dca8,152bytes, already golden-gated.
-- Draft improvements4af24(11→8) and37538(17→13) committed, unregistered.
+- Unregistered draft gains4af24/37538, plusfbadd1a4e4ac44→36/ad4816→14.
 - Golden checkpoint bf879b6 verified; previous root landing cancelled before build.
-- No replacement landing started on resume; current Claude landing owns lock.
+- Fresh gated landing session83949 queued after07f03f7 merge.
 - Evidence: build/reports/codex_a_900_914_work/.
 - Manifest/progress: build/reports/codex_a_900_914_{state,progress}.json.
 - Root selects/copies/registers, ingests reports, claims done and commits.
