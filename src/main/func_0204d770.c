@@ -16,6 +16,8 @@ typedef struct Ent { s32 kind; s16 x; u8 b2a; u8 b2b; } Ent;
 typedef struct Y {
     u8 *p0; s16 f4; u8 pad6[2]; void *f8; void *fc; s32 f10; u8 pad14[8]; s32 f1c; u8 cnt;
     u8 pad21[3]; Ent e[16];
+    u8 pada4[8]; s16 ac[24];
+    u32 own : 1;
 } Y;
 
 extern s32 func_0204a954(s32 c);
@@ -73,17 +75,26 @@ void func_0204d770(void *x, Y *y, u8 *s, u32 len, s32 copy, s32 flag)
     u8 buf54[0x3e];
     D desc;
     Q rect;
-    s32 i2c = 0, a28 = 0, n24 = 0, f20 = 0, f1c = 0, f18 = 0, f14 = 0, f10 = 0, c0 = 0;
+    s32 i2c, a28, n24, f20, f1c, f18, f14, f10, c0;
     s16 id3c;
     s32 out40;
     u8 cnt;
     u8 *p;
     s32 values[62];
-    s32 v6 = 0;
+    s32 v6;
     s32 r7;
-    u8 *s0 = s;
-    u32 i;
+    s32 i;
+    a28 = 0;
+    n24 = 0;
+    f20 = 0;
+    f1c = 0;
+    f18 = 0;
+    f14 = 0;
+    f10 = 0;
+    i2c = 0;
     p = s;
+    v6 = 0;
+    c0 = 0;
     goto outer_cond;
 outer_body:
     cnt = 0;
@@ -120,17 +131,25 @@ inner_body:
         if (t == 0) break;
         if (U32(x, 0x198) == 0) U32(x, 0x198) = out40;
         cn = func_0204ab30(t);
-        for (i = 0; i < cn; i++) {
+        i = 0;
+        goto c10_cond;
+    c10_body: {
             buf92[cnt] = t[i];
             values[cnt] = v6;
-            if (y->f1c == 0) {
+            switch (y->f1c) {
+            case 0:
                 if ((((*func_020a0c74()) << 30) >> 31) == 1) buf54[cnt] = 2;
                 else buf54[cnt] = 0;
-            } else if (y->f1c == 1) {
+                break;
+            case 1:
                 buf54[cnt] = 0;
+                break;
             }
             cnt = cnt + 1;
         }
+        i++;
+    c10_cond:
+        if (i < cn) goto c10_body;
         break;
     }
     case 11: goto plain;
@@ -161,15 +180,17 @@ inner_body:
         if (func_0204a984(*p) == 14) f18 = 1;
         y->e[y->cnt].kind = func_0204a984(*p);
         y->e[y->cnt].x = r7;
-        if (cnt != 0) {
+        if (cnt == 0) {
+            if (i2c == 0) {
+                y->e[y->cnt].b2a = 0;
+                y->e[y->cnt].b2b = 0;
+            } else {
+                y->e[y->cnt].b2a = (u8)(i2c - 1);
+                y->e[y->cnt].b2b = (u8)(n24 - 1);
+            }
+        } else {
             y->e[y->cnt].b2a = i2c;
             y->e[y->cnt].b2b = cnt - 1;
-        } else if (i2c == 0) {
-            y->e[y->cnt].b2a = 0;
-            y->e[y->cnt].b2b = 0;
-        } else {
-            y->e[y->cnt].b2a = (u8)(i2c - 1);
-            y->e[y->cnt].b2b = (u8)(n24 - 1);
         }
         y->cnt = y->cnt + 1;
         break;
@@ -181,21 +202,27 @@ inner_body:
 plain:
     buf92[cnt] = *p;
     values[cnt] = v6;
-    if (y->f1c == 0) {
+    switch (y->f1c) {
+    case 0:
         if ((((*func_020a0c74()) << 30) >> 31) == 1) buf54[cnt] = 2;
         else buf54[cnt] = 0;
-    } else if (y->f1c == 1) {
+        break;
+    case 1:
         buf54[cnt] = 0;
+        break;
     }
     if (func_0204a968(*p, 11) != 0) {
         cnt = cnt + 1;
         buf92[cnt] = p[1];
         values[cnt] = v6;
-        if (y->f1c == 0) {
+        switch (y->f1c) {
+        case 0:
             if ((((*func_020a0c74()) << 30) >> 31) == 1) buf54[cnt] = 2;
             else buf54[cnt] = 0;
-        } else if (y->f1c == 1) {
+            break;
+        case 1:
             buf54[cnt] = 0;
+            break;
         }
     }
     if (func_0204a954(*p) != 0) p++;
@@ -232,7 +259,8 @@ inner_exit:
         if (j < cnt) goto accum_body;
         desc.owner = x;
         desc.b4 = (u8)flag;
-        if (S32(x, 0xc) == 0) {
+        switch (S32(x, 0xc)) {
+        case 0:
             switch (U32(y->p0, 0x35c)) {
             case 0:
             case 2:
@@ -257,12 +285,15 @@ inner_exit:
             id3c = func_0204c7f0(&desc);
             ((IdSlot *)(y->p0 + i2c * 2))->id = id3c;
             func_0204ccb4(id3c, 8);
-        } else if (S32(x, 0xc) == 1) {
-            f10 = 0x10;
+            break;
+        case 1:
             if (((U32(x, 0x270) << 24) >> 31) == 0) {
+                f10 = 0x10;
                 desc.x = S16(x, 0x10) + 8;
             } else {
-                s32 width = func_02085414(desc.text, 0);
+                s32 width;
+                f10 = 0x10;
+                width = func_02085414(desc.text, 0);
                 desc.x = S16(x, 0x10) + ((s32)(U16(x, 0x14) - width) / 2);
             }
             if (S32(x, 0x1b0) == 0) {
@@ -277,14 +308,17 @@ inner_exit:
                 id3c = func_0204c7f0(&desc);
             }
             ((IdSlot *)(y->p0 + i2c * 2))->id = id3c;
+            break;
         }
         j = 0;
         entries = y->e;
         goto ent_cond;
-    ent_body:
-        if ((entries[j].kind == 12 || entries[j].kind == 13) && entries[j].x != 0) {
+    ent_body: {
+        Ent *e = &entries[j];
+        if (e->kind != 12 && e->kind != 13) goto other;
+        if (e->x != 0) {
             s32 n;
-            func_0204ca68(((IdSlot *)(y->p0 + i2c * 2))->id, entries[j].b2b, entries[j].x);
+            func_0204ca68(((IdSlot *)(y->p0 + i2c * 2))->id, e->b2b, e->x);
             n = j;
             goto shift1_cond;
         shift1_body:
@@ -294,10 +328,10 @@ inner_exit:
             if (n < y->cnt - 1) goto shift1_body;
             j--;
             y->cnt--;
-        } else if (entries[j].kind == 15 && entries[j].x != 0) {
+        } else other: if (e->kind == 15 && e->x != 0) {
             s32 n;
-            if (entries[j].x == 1) {
-                func_0204ca68(((IdSlot *)(y->p0 + i2c * 2))->id, entries[j].b2b, 6);
+            if (e->x == 1) {
+                func_0204ca68(((IdSlot *)(y->p0 + i2c * 2))->id, e->b2b, 6);
             }
             n = j;
             goto shift2_cond;
@@ -309,11 +343,12 @@ inner_exit:
             j--;
             y->cnt--;
         }
+        }
         j++;
     ent_cond:
         if (j < y->cnt) goto ent_body;
         if (f20 == 1) {
-            S16(y, 0xac + ((u8)(U8(y, 0xa4) - f1c - 1)) * 2) = id3c;
+            y->ac[(u8)(U8(y, 0xa4) - f1c - 1)] = id3c;
             if (((U32(x, 0x270) << 24) >> 31) == 1) {
                 if (f14 == 0) {
                     f14 = desc.x;
@@ -336,10 +371,10 @@ inner_exit:
     }
     if (func_0204a968(*p, 1) != 0) {
         if (copy != 0) {
-            u32 offset = (p + 2) - s0;
+            u32 offset = (p + 2) - s;
             if (len != offset) {
                 y->f4 = len - offset;
-                if (((U32(y, 0xdc) << 31) >> 31) == 0) {
+                if (y->own == 0) {
                     y->f8 = p + 2;
                 } else {
                     y->f8 = func_02086094(3, y->f4);
@@ -347,11 +382,11 @@ inner_exit:
                 }
                 y->fc = y->f8;
             }
-            if (((U32(y, 0xdc) << 31) >> 31) != 0) func_0208610c(s0);
+            if (y->own != 0) func_0208610c(s);
         } else {
             y->fc = p + 2;
             if ((s32)((u8 *)y->fc - (u8 *)y->f8) >= y->f4) {
-                if (((U32(y, 0xdc) << 31) >> 31) != 0) func_0208610c(y->f8);
+                if (y->own != 0) func_0208610c(y->f8);
                 y->f8 = 0;
                 y->fc = 0;
                 y->f4 = 0;
@@ -365,10 +400,10 @@ inner_exit:
         if (S32(x, 0xc) == 0 && i2c >= c0 + 3) {
             y->f10 = 1;
             if (copy != 0) {
-                u32 offset = p - s0;
+                u32 offset = p - s;
                 if (len != offset) {
                     y->f4 = len - offset;
-                    if (((U32(y, 0xdc) << 31) >> 31) == 0) {
+                    if (y->own == 0) {
                         y->f8 = p;
                     } else {
                         y->f8 = func_02086094(3, y->f4);
@@ -376,7 +411,7 @@ inner_exit:
                     }
                     y->fc = y->f8;
                 }
-                if (((U32(y, 0xdc) << 31) >> 31) != 0) func_0208610c(s0);
+                if (y->own != 0) func_0208610c(s);
             } else {
                 y->fc = p;
             }
@@ -384,19 +419,29 @@ inner_exit:
         }
     }
 outer_cond:
-    if ((u32)(p - s0) <= len) goto outer_body;
+    if ((u32)(p - s) <= len) goto outer_body;
 finish:
     if (f18 == 0) return;
-    if (U32(x, 0xc) == 0) {
-        for (i = 0; (s32)i < i2c + 1; i++) {
-            if (i >= 3) return;
-            if (((IdSlot *)(y->p0 + i * 2))->id != -1) func_0204d6dc(((IdSlot *)(y->p0 + i * 2))->id, 0);
-        }
-    } else if (U32(x, 0xc) == 1) {
-        for (i = 0; (s32)i < i2c + 1; i++) {
-            if (i >= 10) return;
-            if (((IdSlot *)(y->p0 + i * 2))->id != -1) func_0204d6dc(((IdSlot *)(y->p0 + i * 2))->id, 0);
-        }
+    switch (U32(x, 0xc)) {
+    case 0:
+        i = 0;
+        goto fina_cond;
+    fina_body:
+        if (i >= 3) return;
+        if (((IdSlot *)(y->p0 + i * 2))->id != -1) func_0204d6dc(((IdSlot *)(y->p0 + i * 2))->id, 0);
+        i++;
+    fina_cond:
+        if (i < i2c + 1) goto fina_body;
+        return;
+    case 1:
+        i = 0;
+        goto finb_cond;
+    finb_body:
+        if (i >= 10) return;
+        if (((IdSlot *)(y->p0 + i * 2))->id != -1) func_0204d6dc(((IdSlot *)(y->p0 + i * 2))->id, 0);
+        i++;
+    finb_cond:
+        if (i < i2c + 1) goto finb_body;
     }
 
 }
