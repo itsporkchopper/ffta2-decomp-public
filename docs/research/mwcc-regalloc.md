@@ -51,7 +51,7 @@ Checked on a three-call test (`f(a,b){x=g(a); y=g(b); return x+y+a;}`):
 a = v16, b = v17, x's temp = v22; color order 22, 17, 16 gave r4, r5, r6,
 exactly what the compiler emitted (`mov r5,r1; mov r6,r0; ... mov r4,r0`).
 
-## Numbering (test series, build/research/vregs/t1-t10.c)
+## Numbering (test series, build/research/vregs/t1-t14.c)
 
 1. Parameters, in order (v16, v17, ...).
 2. The locals list, which the front end builds by prepending, so it runs
@@ -71,7 +71,12 @@ exactly what the compiler emitted (`mov r5,r1; mov r6,r0; ... mov r4,r0`).
    A fresh variable for the later loop is a declared local again, placed
    by declaration order (t10: `int i2, s, i; int *gp;` gives gp v19, i v20,
    s v21, i2 v22). Asked by tooie for func_020f0518, whose counters were
-   `@N` webs below a long-lived pointer.
+   `@N` webs below a long-lived pointer. "First" is first in code order
+   (banjo, func_020d1020; t13/t14: two switch cases each using x and y
+   across a branch: swapping `int x, y;` swaps the registers in the first
+   case only, the second case's `@17`/`@19` keep theirs). So declaration
+   order steers only each variable's first live range; a later range is
+   steered by making it first in code order or by its own variable.
 
 From tooie (func_020f0518): a `signed long` local takes its spill slot in
 declaration order with the other spilled locals where a plain `s32` always

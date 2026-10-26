@@ -638,16 +638,19 @@ def renumber_hint(p: Pass, hi: int, lo: int, params: list, info: dict) -> str:
     if kh == "param":
         h = f"{nh} is a param (numbered first): carry its value in a local or block-local value instead"
     elif kh == "local" and kl == "local":
-        h = f"declare {nh} before {nl} (cross-block locals are numbered in reverse declaration order)"
+        h = (f"declare {nh} before {nl} (cross-block locals are numbered in reverse declaration order; "
+             f"this moves only each variable's first live range in code order)")
     elif kh == "temp" and kl == "temp":
         h = (f"compute {nh}'s value after {nl}'s (temps, incl. locals used within one block, "
              f"are numbered in code order)")
     elif kh in ("local", "frontend") and kl == "temp":
-        what = "a split live range of a local" if kh == "frontend" else "a cross-block local"
+        what = "a later live range of a local" if kh == "frontend" else "a cross-block local"
         h = (f"{nh} is {what}, numbered below every temp: keep that value within one block "
              f"(it becomes a temp) computed after {nl}'s, or make {nl} live across blocks")
     elif kh == "frontend" and kl in ("local", "param"):
-        h = f"{nh} is a split live range of a local, numbered below the declared locals"
+        h = (f"{nh} is a later live range of a local (only the first range in code order keeps the "
+             f"local's own number): make this range the variable's first in code order, or give it "
+             f"its own variable declared before {nl}")
     else:
         h = f"{nh} ({kh}) needs a higher number than {nl} ({kl})"
     if info.get(hi, (0,))[0] == info.get(lo, (0,))[0] and info.get(hi, (1,))[0] > 1:
