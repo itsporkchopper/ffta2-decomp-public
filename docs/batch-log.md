@@ -2226,14 +2226,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   packing. Unsigned additions before original halfword stores preserve
   word wrapping; signed-halfword coordinate multiplication by4096 stays
   within signed32. No new matches; two preexisting matches preserved.
-- Batch 903 (mid, 0/15): Original ARM fullword arithmetic and full-byte
-  register shifts require explicit defined C semantics; preserve all
-  input/field domains even when repaired drafts score worse than invalid
-  baselines. Actual helper ABI and effects govern hidden-result structs,
-  eight/twelve-word renderer calls, indirect callbacks and cleanup/reload
-  order; preserve original conditional-uninitialized fields and aliases.
-  All15 chosen seeds received one serial600-second/-j2 safe search;
-  natural exhaustion counts as completion. Last3 add authorized full32
-  local wide mode with explicit freezes. Workflow merges changed tool
-  hashes during fourth/twelfth runs; fresh final checks use current
-  tools/sp1p5, transitions recorded.
+- Batch 903 (mid, 0/15): Match original machine behavior under fixed
+  mwccarm; do not add portable-C guards that worsen score when original
+  ARM word arithmetic/shifts already preserve behavior. Actual helper ABI
+  and effects govern hidden-result structs, eight/twelve-word renderer
+  calls, indirect callbacks and cleanup/reload order; preserve original
+  conditional-uninitialized fields and aliases. All15 chosen seeds
+  received one serial600-second/-j2 safe search; natural exhaustion counts
+  as completion. Last3 add authorized full32 local wide mode with explicit
+  freezes. Workflow merges changed tool hashes during fourth/twelfth runs;
+  fresh final checks use current tools/sp1p5, transitions recorded.
