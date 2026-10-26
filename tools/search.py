@@ -39,7 +39,10 @@ Modes, in the order they run:
           assignment as one constant, when the base has v's type (mwcc
           splits a non-immediate offset only for the folded form; this
           matched func_02098fec, 8 -> 0, and cut func_020bdd30 14 -> 6);
-          `T x = e;` split into `T x;` + `x = e;`, or the reverse join
+          `T x = e;` split into `T x;` + `x = e;`, or the reverse join;
+          merge two same-typed locals of one block whose live ranges cannot
+          overlap (the second becomes the first: one register instead of
+          two; func_020e40bc 108 -> 102, func_020a88d8 180 -> 167)
 
 Focus: --focus [W] runs `match.py lines` on the input first and lets the
 order mode move only lines within W (default 3) source lines of a line
@@ -1039,6 +1042,84 @@ class Search:
                             l2[i] = f"{ind}{dty}{'' if dty.endswith('*') else ' '}{var} = {e};"
                             del l2[nxt]
                             out.append(("\n".join(l2), f"join {var}'s first assignment into its declaration"))
+        # 8. merge two locals of one type whose live ranges cannot overlap:
+        #    every line naming `a` comes before `b = ...;` (b's first line), no
+        #    loop or backward goto spans both, neither has its address taken;
+        #    b's uses become a and b's declaration goes. The far-big team pilot
+        #    (func_020e40bc) closed two size gaps this way by hand.
+        out += self._merges(lines, src, decls, locs, params)
+        return out
+
+    def _merges(self, lines, src, decls, locs, params, limit: int = 40) -> list[tuple[str, str]]:
+        """Merge-locals candidates, per block: two locals declared at the top of
+        the same { } block, same type, b declared without an initializer; every
+        line naming a (after the declarations) precedes b's first line, which
+        assigns b; no loop or backward goto spans both; neither is address-taken
+        or redeclared in an inner block."""
+        lo, hi = src.body
+        body = {j: strip_comment(lines[j]) for j in range(lo - 1, hi + 1)}
+        escaped = escaped_names("\n".join(lines), [body[j] for j in range(lo, hi)])
+        decl_re = re.compile(r"^\s*((?:unsigned\s+|signed\s+|struct\s+|enum\s+)*[A-Za-z_]\w*(?:\s*\*+)?)"
+                             r"\s*([A-Za-z_]\w*)\s*(=[^;]*)?;\s*$")
+        # blocks: (open line, close line); the function body is one of them
+        blocks, stack = [], []
+        for j in range(lo - 1, hi + 1):
+            for ch in body[j]:
+                if ch == "{":
+                    stack.append(j)
+                elif ch == "}" and stack:
+                    blocks.append((stack.pop(), j))
+        loops = []
+        for j in range(lo, hi):
+            if re.search(r"\b(for|while|do)\b", body[j]) and "{" in body[j]:
+                close = min((e for o, e in blocks if o == j), default=None)
+                if close is not None:
+                    loops.append((j, close))
+        labels = {m.group(1): j for j in range(lo, hi) for m in [re.match(r"\s*([A-Za-z_]\w*)\s*:(?!:)", body[j])]
+                  if m and m.group(1) != "default"}
+        loops += [(labels[g], j) for j in range(lo, hi) for g in re.findall(r"\bgoto\s+([A-Za-z_]\w*)", body[j])
+                  if g in labels and labels[g] <= j]
+        cands = []
+        for o, e in blocks:
+            if o < lo - 1:
+                continue
+            ds = {}
+            j = o + 1
+            while j < e and (not body[j].strip() or decl_re.match(body[j])):
+                m = decl_re.match(body[j])
+                if m and m.group(1).split()[0] not in ("return", "goto"):
+                    ds[m.group(2)] = (j, " ".join(m.group(1).split()), m.group(3) is not None)
+                j += 1
+            first_stmt = j
+            uses = {}
+            for v in ds:
+                pat = re.compile(rf"\b{re.escape(v)}\b")
+                inner_redecl = any(decl_re.match(body[k]) and decl_re.match(body[k]).group(2) == v
+                                   for k in range(first_stmt, e))
+                if v in escaped or v in params or inner_redecl:
+                    continue
+                uses[v] = [k for k in range(first_stmt, e) if pat.search(body[k])]
+            for a, ua in uses.items():
+                for b, ub in uses.items():
+                    if a == b or not ua or not ub or ds[b][2]:
+                        continue
+                    if ds[a][1].replace(" ", "") != ds[b][1].replace(" ", ""):
+                        continue
+                    a_last, b_first = max(ua), min(ub)
+                    if a_last >= b_first or not re.match(rf"\s*{re.escape(b)}\s*=(?!=)", body[b_first]):
+                        continue
+                    # Only loops inside this block can carry a value of a into b's range;
+                    # locals of a block inside a loop start afresh each iteration.
+                    if any(o < s0 and e0 < e and s0 <= a_last and b_first <= e0 for s0, e0 in loops):
+                        continue
+                    cands.append((b_first - a_last, a, b, ds[b][0], first_stmt, e))
+        out = []
+        for _, a, b, db, fs, e in sorted(cands)[:limit]:
+            l2 = lines[:]
+            for k in range(fs, e):
+                l2[k] = re.sub(rf"\b{re.escape(b)}\b", a, l2[k])
+            del l2[db]
+            out.append(("\n".join(l2), f"merge local {b} into {a} (line {db + 1})"))
         return out
 
     def mutate(self, text: str, cost: int, rounds: int = 3) -> tuple[str, int]:

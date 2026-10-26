@@ -55,3 +55,39 @@ class InitSplitTests(unittest.TestCase):
         self.assertIn("    u8 *p;\n    s32 n;\n    p = get();\n    n = 3;", split)
         join = out["join n's first assignment into its declaration"]
         self.assertIn("    s32 n = 3;\n    use(p + n);", join)
+
+
+def merges(source):
+    m = search.Search.__new__(search.Search)
+    m.func = "subject"
+    m.asr = False
+    return [(w, t) for t, w in m.mutations(source) if w.startswith("merge")]
+
+
+class MergeLocalTests(unittest.TestCase):
+    def test_disjoint_locals_in_a_block_merge(self):
+        src = HEAD + ("void subject(u8 *a)\n{\n    u32 n = a[0];\n    u32 s;\n    use(&a[n]);\n"
+                      "    s = a[1];\n    use(&a[s]);\n}\n")
+        out = merges(src)
+        self.assertEqual([w for w, _ in out], ["merge local s into n (line 8)"])
+        self.assertIn("    n = a[1];\n    use(&a[n]);", out[0][1])
+        self.assertNotIn("u32 s;", out[0][1])
+
+    def test_overlapping_initialized_or_escaped_locals_do_not_merge(self):
+        overlap = HEAD + ("void subject(u8 *a)\n{\n    u32 n = a[0];\n    u32 s;\n    s = a[1];\n"
+                          "    use(&a[n + s]);\n}\n")
+        self.assertEqual(merges(overlap), [])
+        init = HEAD + ("void subject(u8 *a)\n{\n    u32 n = a[0];\n    u32 s = a[1];\n    use(&a[n]);\n"
+                       "    use(&a[s]);\n}\n")
+        self.assertEqual(merges(init), [])
+        esc = HEAD + ("void subject(u8 *a)\n{\n    u32 n = a[0];\n    u32 s;\n    use(&n);\n"
+                      "    s = a[1];\n    use(&a[s]);\n}\n")
+        self.assertEqual(merges(esc), [])
+
+    def test_loop_inside_the_block_blocks_the_merge_but_an_enclosing_loop_does_not(self):
+        inner = HEAD + ("void subject(u8 *a)\n{\n    u32 n = a[0];\n    u32 s;\n    for (;;) {\n"
+                        "        use(&a[n]);\n        s = a[1];\n        use(&a[s]);\n    }\n}\n")
+        self.assertEqual(merges(inner), [])
+        outer = HEAD + ("void subject(u8 *a)\n{\n    for (;;) {\n        u32 n = a[0];\n        u32 s;\n"
+                        "        use(&a[n]);\n        s = a[1];\n        use(&a[s]);\n    }\n}\n")
+        self.assertEqual([w for w, _ in merges(outer)], ["merge local s into n (line 9)"])
