@@ -462,6 +462,13 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Constants
 
+- `add rB, r0, #0xaa0` once, then `add rX, rB, #0x1000` at every use:
+  the source used one pointer with the combined offset
+  (`q = f() + 0x1aa0;`), which is not an ARM immediate, so mwcc splits
+  it. A draft that adds the second part at each use (`b + 0x1000`) gets
+  the registers wrong; `(T)(f() + 0xaa0) + 0x1000` does not help either.
+  search.py's mutate mode tries the fold (func_02098fec 8 -> 0,
+  func_020bdd30 14 -> 6).
 - Constants mwcc hoists itself (0, 0x1c; non-immediates such as 0x195
   built from one pool word) match only as plain literals without
   propagation off; then permute statements (batch 436: 305 -> 125).

@@ -88,12 +88,12 @@ def report(func: str):
         if v != "match":
             import srclines
             try:
-                _, diffs, _ = srclines.differing(func, None, mwcc)
-                rows = srclines.line_table(func, src, mwcc, s.mode == "thumb")
-                lns = sorted({srclines.line_at(rows, off) for off, _, _ in diffs} - {None})
+                _, by_line, pool, _ = srclines.attribute(func, None, mwcc)
+                lns = sorted(by_line)
                 shown = ", ".join(map(str, lns[:12])) + (", ..." if len(lns) > 12 else "")
-                print(f"  lines: {len(diffs)} differing instruction(s) on source lines {shown}"
-                      f" (match.py lines {func})")
+                n = sum(len(v) for v in by_line.values())
+                print(f"  lines: {n} differing instruction(s) on source lines {shown}"
+                      + (f", {len(pool)} literal-pool word(s)" if pool else "") + f" (match.py lines {func})")
             except SystemExit:
                 pass
         if v in ("registers", "slots", "schedule", "mixed"):

@@ -485,3 +485,12 @@ manifests and work; preserve their uncommitted changes.
   DWARF line table; `match.py lines` is built on it.
 - Batched compiles (`-nofail`, several sources per process) give identical
   code, data and relocations; search throughput rose 1.8-3.8x.
+- Git history mining (`src/` drafts that became matches): 987 draft ->
+  match transitions, 581 with at most 8 changed lines. Only-pragma fixes
+  62, declaration-initializer split/join 15, cast-only 1, pure statement
+  reorder 44; most small fixes combine a pragma, field-access, new-local,
+  extern-prototype or cast change. search.py gained the split/join
+  mutation; on the current drafts (score <= 40) it improved none alone.
+- Folding a per-use constant offset into the base assignment (search.py
+  mutate) matched func_02098fec and cut func_020bdd30 14 -> 6; across all
+  drafts it applied to 7 sites.
