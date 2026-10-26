@@ -28,8 +28,7 @@ loop while a pass spills:
 ```
 
 - Virtual registers are numbered from 16 (`n_real_registers` = 16) in
-  creation order. In the dumps so far: parameters first, then named
-  locals, then compiler temporaries as code generation makes them.
+  creation order; see Numbering below.
 - simplify: repeatedly scan virtual registers in ascending number; each
   one whose degree is below K (`available_registers`, 14 in the test) is
   pushed onto a LIFO list and its neighbours' degrees drop. When no node
@@ -51,6 +50,53 @@ loop while a pass spills:
 Checked on a three-call test (`f(a,b){x=g(a); y=g(b); return x+y+a;}`):
 a = v16, b = v17, x's temp = v22; color order 22, 17, 16 gave r4, r5, r6,
 exactly what the compiler emitted (`mov r5,r1; mov r6,r0; ... mov r4,r0`).
+
+## Numbering (test series, build/research/vregs/t1-t9.c)
+
+1. Parameters, in order (v16, v17, ...).
+2. The locals list, which the front end builds by prepending, so it runs
+   newest first: front-end temporaries `@N` (split live ranges of a
+   local, and similar; highest N first), then the declared locals in
+   reverse declaration order (the first declared gets the highest number).
+3. Code-generation temporaries in code order. A local whose live range
+   stays inside one basic block does not use its own vreg: its value lives
+   in such a temp (t5, t8: straight-line `t = h(); ... return t + u`), so
+   it is numbered where its value is computed. A local live across a block
+   boundary (a branch or loop between definition and use: t6, t7, t9)
+   keeps its own vreg from step 2.
+
+So, for values in the same simplify sweep: block-local values and
+compiler temps are colored before cross-block locals (they have higher
+numbers), later code before earlier code, the first-declared cross-block
+local before later-declared ones, and params last. The guide's older
+empirical rules ("compiler temps are coloured first", "assignment order,
+not declaration order, often decides") are these rules seen from outside.
+A vreg with degree >= K skips the first sweep and is pushed in a later one,
+which colors it before everything pushed in earlier sweeps.
+
+## Validation
+
+- The simulation (`xray.simulate`) reproduces the compiler's colors on
+  every function tried: the tests, func_020fe260 (194 vregs),
+  func_02036590 (leaf, lr first), func_02036690 (spill, 2 passes) and the
+  same-shape survey below.
+- func_ov012_0213633c 13 -> 2: xray showed both params waiting for sweep 2
+  in number order (v before o) and that v would simplify in sweep 1
+  without its overlaps with the `m` computation; moving the store of v
+  before the `m` computation fixed the swap. The 2 left are scheduling.
+
+## Parameter widths (negative result)
+
+Narrow register params (u8/s8/u16/s16) are 447 of ~6600 scalar register
+params in matched functions (337 of 5679 functions). Whether every ROM
+caller passes a byte/halfword value (ldrb/ldrh/and #0xff/lsr #24/small mov)
+predicts them poorly: precision 0.14, recall 0.62 (0.18/0.38 without
+constants), because C promotes a narrow argument identically for an int
+parameter. search.py therefore tries u8/s8/u16/s16 for every 32-bit
+scalar param in its type mode (func_0207af50 widened back to u32 c, d:
+8 -> 0 in one type pass) and names narrowed params in its summary. Narrow
+stack params are visible in the callee (`ldrb [sp, #frame+..]`); all 13
+unmatched drafts with such loads already declare them.
 
 ## Release build has no listing
 
@@ -95,6 +141,8 @@ works. The hook therefore buffers the whole dump (8 MB) and writes only in
 
 ## Open
 
-- Rules for virtual register numbering by source construct (declaration
-  order, first use, temporaries, inlined code) need a test series.
+- Which front-end transformations create `@N` temps, and their order.
+- Spill-cost field: the dumped +0xc is 0 on the functions seen (no node
+  needed the spill pick); check `estimatespillcosts` (0x592340) before
+  trusting the simulation on a function that spills.
 - Spill rounds: each pass renumbers; only the last (R 1) pass counts.
