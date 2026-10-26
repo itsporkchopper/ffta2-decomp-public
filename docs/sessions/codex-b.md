@@ -11,7 +11,8 @@ Current session state; overwrite this file, at most 40 lines.
 - Batches 929–930 await the next landing: raw 242 / 215, with reviewed semantic and layout repairs.
 - Batch 930 finished: 5,765 new variants in 1,803.631 seconds; retained approved score 215 at exact ROM size.
 - Coordinator: `round_915_near_review`; worker: `far_big_915_onward`.
-- Current claim: 931 (`func_0208d128`); worker is auditing the original control flow and callee contracts.
+- Current claim: 931 (`func_0208d128`); required 1,800-second/two-worker search runs from reviewed 229 seed.
+- Approved 931 checkpoint: score 228 / exact size; source stays fixed until the full run closes.
 - Next: finish 931, claim next, and land completed 929–931/932 while the next source runs.
 - Never start an unclaimed batch or edit `docs/HANDOFF.md`.
 - Read `python3 tools/msg.py read --as codex-b` before each batch and before idle.
