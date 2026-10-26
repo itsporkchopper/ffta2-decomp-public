@@ -1,10 +1,11 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
+#pragma opt_loop_invariants off
 
 typedef struct { s16 v; u16 f0 : 1; u16 f1 : 1; } Cell;
 typedef struct {
-    s16 x, y, f4, f6, f8;
+    s16 x, y, f4, f6; u16 f8;
     u8 fa, fb;
     u32 w : 1;
     Cell c[4][2];
@@ -28,29 +29,37 @@ extern void func_02009650(void *, void *, u32);
 
 static inline void initq(Q *q, s16 x, s16 y, s16 z, s16 u, s16 v)
 {
-    q->z = z;
     q->x = x;
     q->y = y;
+    q->z = z;
     q->u = u;
     q->v = v;
 }
+
+
+#define REG(a) (*(vu32 *)(a))
+static inline void G3_Color(u32 c) { REG(0x4000480) = c; }
+static inline void G3_Begin(u32 p) { REG(0x4000500) = p; }
+static inline void G3_End(void) { REG(0x4000504) = 0; }
+static inline void G3_TexCoord(s32 s, s32 t) { REG(0x4000488) = (u32)(u16)(s16)(s >> 8) | ((u32)(u16)(s16)(t >> 8) << 16); }
+static inline void G3_Vtx(s16 x, s16 y, s16 z) { REG(0x400048c) = (u32)(u16)x | ((u32)(u16)y << 16); REG(0x400048c) = (u32)(u16)z; }
 
 void func_0208d128(s32 unused, S *sp0, s32 unused2)
 {
     s32 dummy_;
     Q q[4];
-    u32 total;
+    u8 total;
     s32 state;
     u8 col;
     s32 fl;
     S *s;
     s16 cv;
     s32 h;
+    FW *fw, *fp, *fp2;
     s32 r1;
     s32 em;
     s16 t;
     s32 c8;
-    FW *fw, *fp, *fp2;
     u8 cnt;
     u8 row;
 
@@ -82,7 +91,7 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             if (r1 == total) {
             if (s->w) {
                 h = s->fb << 19;
-                initq(&q[0], s->x, s->y, cv, s->f4 + 0x1e, s->f6);
+                initq(&q[0], s->x, s->y, cv, (t = s->f4) + 0x1e, s->f6);
                 COPYMOD(h >> 16, 0x20, -=);
             } else {
                 h = s->fb << 19;
@@ -98,10 +107,9 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             cv = s->c[0][0].v;
             fl = s->c[0][0].f0;
             col = 0;
-            fw = (FW *)((u8 *)s + 0x12);
             goto s1_cc;
         s1_cb:
-            fp = FWAT(fw, col);
+            fp = FWAT((FW *)((u8 *)s + 0x12), col);
             if (fp->f1 == 0 && s->c[col][0].v == cv && fp->f0 == fl) r1 = (u8)(r1 + 1);
             col = (u8)(col + 1);
         s1_cc:
@@ -134,10 +142,9 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             cv = s->c[0][1].v;
             fl = s->c[0][1].f0;
             col = 0;
-            fw = (FW *)((u8 *)s + 0x16);
             goto s2_cc;
         s2_cb:
-            fp = FWAT(fw, col);
+            fp = FWAT((FW *)((u8 *)s + 0x16), col);
             if (fp->f1 == 0 && s->c[col][1].v == cv && fp->f0 == fl) r1 = (u8)(r1 + 1);
             col = (u8)(col + 1);
         s2_cc:
@@ -145,7 +152,7 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             if (r1 == s->fb) {
                 if (s->w) {
                     h = s->fb << 19;
-                    initq(&q[0], s->x + 0x10, s->y, cv, s->f4 + 0xe, s->f6);
+                    initq(&q[0], s->x + 0x10, s->y, cv, (t = s->f4) + 0xe, s->f6);
                     COPYMOD(h >> 16, 0x10, -=);
                 } else {
                     h = s->fb << 19;
@@ -167,8 +174,8 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             state = 3;
             break;
         case 3:
-            fw = (FW *)((u8 *)s + 0x12);
-            fp = FWAT(fw, col);
+            c8 = col << 3;
+            fp = FWAT((FW *)((u8 *)s + 0x12), col);
             if (fp->f1 != 0) goto s3_n;
             fp2 = FWAT((FW *)((u8 *)s + 0x16), col);
             if (fp2->f1 != 0) goto s3_n;
@@ -176,9 +183,8 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             if (cv != s->c[col][1].v) goto s3_n;
             if (fp->f0 != fp2->f0) goto s3_n;
             fl = fp->f0;
-            c8 = col << 3;
             if (s->w) {
-                initq(&q[0], s->x, s->y + c8, cv, s->f4 + 0x1e, s->f6 + c8);
+                initq(&q[0], s->x, s->y + c8, cv, (t = s->f4) + 0x1e, s->f6 + c8);
                 COPYMOD(8, 0x20, -=);
             } else {
                 initq(&q[0], s->x, s->y + c8, cv, s->f4, s->f6 + c8);
@@ -196,14 +202,13 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             }
             break;
         case 4:
+            c8 = col << 3;
             fp = FWAT((FW *)((u8 *)s + 0x12), col);
             if (fp->f1 != 0) goto s4_n;
             cv = s->c[col][0].v;
-            c8 = col << 3;
             fl = fp->f0;
             if (s->w) {
-                t = s->f4 + 0x10;
-                initq(&q[0], s->x, s->y + c8, cv, t + 0xe, s->f6 + c8);
+                initq(&q[0], s->x, s->y + c8, cv, (t = s->f4 + 0x10) + 0xe, s->f6 + c8);
                 COPYMOD(8, 0x10, -=);
             } else {
                 initq(&q[0], s->x, s->y + c8, cv, s->f4, s->f6 + c8);
@@ -220,13 +225,13 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             }
             break;
         case 5:
+            c8 = col << 3;
             fp = FWAT((FW *)((u8 *)s + 0x16), col);
             if (fp->f1 != 0) goto s5_n;
             cv = s->c[col][1].v;
-            c8 = col << 3;
             fl = fp->f0;
             if (s->w) {
-                initq(&q[0], s->x + 0x10, s->y + c8, cv, s->f4 + 0xe, s->f6 + c8);
+                initq(&q[0], s->x + 0x10, s->y + c8, cv, (t = s->f4) + 0xe, s->f6 + c8);
                 COPYMOD(8, 0x10, -=);
             } else {
                 initq(&q[0], s->x + 0x10, s->y + c8, cv, s->f4 + 0x10, s->f6 + c8);
@@ -240,22 +245,20 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             break;
         }
         if (em != 0) {
-            s32 zz;
+            s16 zz;
             s32 i;
             if (fl != 0) zz = q[0].z + 0x68;
             else zz = q[0].z + 0x48;
-            *(vu32 *)0x4000500 = 1;
-            *(vu32 *)0x4000480 = (u16)s->f8;
+            G3_Begin(1);
+            G3_Color(s->f8);
             i = 0;
             goto ec;
         eb:
-            *(vu32 *)0x4000488 = (u32)(u16)((s32)((u32)(s32)q[i].v << 20) >> 16) << 16 | (u16)((s32)((u32)(s32)q[i].u << 20) >> 16);
-            *(vu32 *)0x400048c = (u32)(u16)q[i].y << 16 | (u16)q[i].x;
-            *(vu32 *)0x400048c = (u16)(s16)zz;
+            { s32 x = q[i].x, y = q[i].y, u = q[i].u, v = q[i].v; G3_TexCoord(u << 12, v << 12); G3_Vtx(x, y, zz); }
             i++;
         ec:
             if (i < 4) goto eb;
-            *(vu32 *)0x4000504 = 0;
+            G3_End();
         }
     } while (cnt != total);
 }
