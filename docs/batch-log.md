@@ -2639,6 +2639,24 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   global-address temp (ldr rX,=data) always took the lowest free register
   before the inner-loop counter in func_020d1e80 case 4, across every
   declaration/type/scope spelling tried; still open.
+- Batch 971 (far-big, 0/1): Full commands, source hashes, complete audits,
+  prior-versus-new inventory, scope/compiler proof, checkpoints/history
+  and final validation are in
+  build/reports/round_966_989/971/evidence.json. Initial and final SHA-256
+  are both
+  05191a4ed7431197442105914e4859d45e218eadca185788ee90cd3887b799ff. No
+  source edit, new structural probe, Git action or registration occurred;
+  historical reports remain untouched. All owned processes are closed. The
+  16 captured source dependencies, wibo/compiler/objdump binaries, types
+  header, flags and include paths stayed fixed for the run and final
+  checks. Full executable hashes and snapshots are saved; runtime IDs are
+  wibo:1b58c1d7,mwcc:89b2fc16. Cost-best and raw-best source are preserved
+  separately even though they coincide. No resource proof bounds texture
+  exponents below 32: d/e span full bytes and adjusted a/b can reach 256.
+  Preserve pinned-MWCC ARM low-eight-bit register-shift behavior,
+  including 256 acting as zero, and do not claim portable C behavior for
+  oversized shifts. P3 z words and descriptor padding stay intentionally
+  uninitialized because actual consumers do not read them.
 - Batch 967 (far-big, 1/1): fdlibm pow (func_0201524c): the outer double s
   reused as the log-branch ss = u*v (no block-local ss, as in netlib
   fdlibm 5.2) fixed a 24-instruction r4/r5/r6 rotation of s, n and t2 at
