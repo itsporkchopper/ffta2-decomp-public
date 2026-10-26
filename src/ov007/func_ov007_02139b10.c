@@ -47,7 +47,7 @@ void func_ov007_02139b10(S *a, u32 b) {
     u16 *pa;
     u8 *pf;
     L l;
-    s32 i;
+    signed long i;
     Obj *o;
     u32 r;
     if (a->p3f8 == 0) {
