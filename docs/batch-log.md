@@ -2483,6 +2483,22 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   e = self+0x220 and it = self+0x224 as the bases, and compute void **pp =
   (void **)(base + i*0x14) before the call, then store *pp = 0. Fresh
   b4/b8 locals stopped at 5 (r8/r9 swap).
+- Batch 941 (far-big, 0/1): Exact hashes, prior-versus-new variants, full
+  control/callee/layout/alias audits, range/compiler proofs, tool/runtime
+  snapshots, commands, checkpoints/history and final checks are in
+  build/reports/round_915_946/941/evidence.json. Final SHA-256:
+  dd2cb1d88d65db671c4843c6e59923ced6b85f0a0a3e5131b034061123da525e. All
+  owned processes and wrappers are closed. The 14 captured source tools,
+  launched seed, wibo and compiler binaries stayed fixed for the complete
+  run. Runtime IDs are wibo:1b58c1d7,mwcc:89b2fc16; full hashes are saved.
+  Search history records these IDs but its cache key excludes executable
+  hashes. Both raw-best source and cost-best source were preserved. Actual
+  prior evidence is batch 654 with 62 saved C variants; its rejected
+  historical raw-112 candidate was preserved read-only and not replayed.
+  Cached m can reach 254, cnt wraps over the full byte domain, negative
+  bars remain signed, coordinates retain halfword payloads, and x14
+  escapes as a word. Pure private initialization may follow ROM across a
+  call only after actual callee-register and alias checks.
 - Batch 910 (far, 0/12): Select lowest valid fixed-mwcc machine-equivalent
   draft, preserving original fullword/byte register-shift behavior, ABI,
   aliases and accesses; do not require portability-only rewrites. Actual
@@ -2547,3 +2563,15 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   umull+2 mla at a later one come from CSE (common_subs on, propagation
   off) of products written inline per use; t1..t4 temporaries give plain
   smulls. opt_lifetimes off was a no-op under propagation off here.
+- Batch 936 (far-big, 0/1): Under lifetimes on, a variable reused in
+  several switch cases (several disjoint webs) is coloured after the
+  single-web variables, whatever its declaration position. Splitting it
+  into one variable per case makes it follow declaration order (declared
+  earlier gets the lower callee-saved register): func_020d1e80 went 61 ->
+  55 -> 18 together with the declaration order. Statement order of
+  independent computations sets both the schedule and which value
+  coalesces into a dying register: cb = col & 0x1f; before cg/cr gave the
+  ROM's asr order and put cg in col's register (55 -> 32). A loop-hoisted
+  global-address temp (ldr rX,=data) always took the lowest free register
+  before the inner-loop counter in func_020d1e80 case 4, across every
+  declaration/type/scope spelling tried; still open.
