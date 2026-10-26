@@ -324,25 +324,32 @@ def _address_taken(code: str) -> list[str]:
 
 def escaped_names(text: str, body: list[str]) -> set[str]:
     """Names whose address may be taken in the function body: `&x`, `&(x)`,
-    every identifier passed to a function-like macro whose expansion
-    contains `&` (the macro may take its argument's address), and every
-    name the expansion itself takes the address of (`&cr` on a local the
-    macro names directly), wherever the macro is used."""
+    the argument a function-like macro passes where its expansion takes the
+    address of that parameter (`&vr`), and every name the expansion itself
+    takes the address of (`&cr` on a local the macro names directly),
+    wherever the macro is used. A binary `&` in an expansion escapes
+    nothing."""
     joined = "\n".join(body)
     out = set(_address_taken(joined))
     flat = re.sub(r"\\\n", " ", text)
     addr_macros = {}
     for m in re.finditer(r"^\s*#\s*define\s+([A-Za-z_]\w*)\(([^)]*)\)(.*)$", flat, re.M):
-        if "&" in m.group(3):
-            params = {x.strip() for x in m.group(2).split(",")}
-            addr_macros[m.group(1)] = set(_address_taken(m.group(3))) - params
-    for name, free in addr_macros.items():
+        params = [x.strip() for x in m.group(2).split(",")]
+        taken = set(_address_taken(m.group(3)))
+        if taken:
+            addr_macros[m.group(1)] = ({k for k, x in enumerate(params) if x in taken},
+                                       taken - set(params))
+    for name, (slots, free) in addr_macros.items():
         for m in re.finditer(rf"\b{name}\s*\(", joined):
             depth, k = 1, m.end()
             while k < len(joined) and depth:
                 depth += {"(": 1, ")": -1}.get(joined[k], 0)
                 k += 1
-            out |= set(re.findall(r"[A-Za-z_]\w*", joined[m.end():k - 1])) | free
+            args = _depth0_split(joined[m.end():k - 1], ",")
+            for slot in slots:
+                if slot < len(args):
+                    out |= set(re.findall(r"[A-Za-z_]\w*", args[slot]))
+            out |= free
     return out
 
 
@@ -790,6 +797,27 @@ class Search:
         lines = src.lines
         locs = local_names(lines, src.body, params_of(src))
         infos = {i: analyse(lines[i], locs) for i in range(*src.body)}
+        # A local whose address is taken is memory: a store through a
+        # pointer or a call may reach it.
+        escaped = escaped_names(text, [strip_comment(lines[i]) for i in range(*src.body)])
+        for info in infos.values():
+            if info.reads & escaped:
+                info.memr = True
+            if info.writes & escaped:
+                info.memw = True
+        # Only whole statements move: a line that does not end one (a
+        # continuation, `if (c)` before a braceless body) and the line after
+        # it (that body, the rest of the statement) stay where they are.
+        prev_open = False
+        for i in range(*src.body):
+            code = strip_comment(lines[i]).strip()
+            if not code:
+                continue
+            if prev_open:
+                infos[i].barrier = True
+            prev_open = not code.startswith("#") and code[-1] not in ";{}:"
+            if prev_open:
+                infos[i].barrier = True
         if volatile_context(text):
             for i, info in infos.items():
                 # Pure declarations have no accesses to duplicate or move.

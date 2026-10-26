@@ -80,3 +80,38 @@ class BestRawTests(unittest.TestCase):
         # "2" has size difference 4 (cost 2 + 2), "3" has none (cost 3).
         self.assertEqual(costs, [3, 4])
         self.assertEqual(ev.best_raw, (2, 4, "2"))
+
+
+class MoveSafetyTests(unittest.TestCase):
+    SRC = """void f(s32 *q, s32 c) {
+    s32 x, y, z;
+    s32 *p;
+    x = 0;
+    p = &x;
+    if (c)
+        y = 1;
+    z = 2;
+    *p = 5;
+    y = x;
+    g(x +
+      y, z);
+    q[0] = y;
+}
+"""
+
+    def moved(self):
+        s = search.Search.__new__(search.Search)
+        s.func, s.asr = "f", False
+        return {d.split(":")[0] for _, d in s.moves(self.SRC)}
+
+    def test_braceless_body_and_continuations_stay(self):
+        moved = self.moved()
+        for d in ("move line 7 to 8", "move line 8 to 7", "move line 9 to 7",
+                  "move line 11 to 10", "move line 12 to 13", "move line 13 to 12"):
+            self.assertNotIn(d, moved)
+        self.assertIn("move line 8 to 9", moved)
+
+    def test_address_taken_local_is_memory(self):
+        moved = self.moved()
+        self.assertNotIn("move line 9 to 10", moved)
+        self.assertNotIn("move line 10 to 9", moved)

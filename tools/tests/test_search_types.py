@@ -108,7 +108,8 @@ class TypeSlotTests(unittest.TestCase):
                "u32 subject(void)\n{\n    u8 cr;\n    u8 cg;\n    u8 cb;\n    u8 keep;\n    u32 out;\n"
                "    keep = 3;\n    CALC(out);\n    return out + keep;\n}\n")
         names = {src.split("\n")[i].strip() for i, _, _, _, _ in model().type_slots(src)}
-        self.assertEqual(names, {"u8 keep;"})
+        # out is only assigned (res = ...), never address-taken
+        self.assertEqual(names, {"u8 keep;", "u32 out;"})
 
     def test_logical_and_binary_and_are_not_address_of(self):
         src = ('#include "types.h"\nextern void put(s32 *);\n'
