@@ -1050,6 +1050,38 @@ class Search:
         out += self._merges(lines, src, decls, locs, params)
         return out
 
+    @staticmethod
+    def _loop_end(body: dict, j: int, hi: int, blocks: list) -> int:
+        """Last line of the loop whose keyword is on line j: the closing brace of
+        its body when the body is a block (`{` on line j after the header, or
+        on a later line), else, conservatively, the end of the function."""
+        m = re.search(r"\b(for|while|do)\b", body[j])
+        k, col = j, m.end()
+        if m.group(1) != "do":  # skip the parenthesised header, possibly multi-line
+            depth, found = 0, False
+            while k < hi and not found:
+                text = body[k]
+                for i in range(col if k == j else 0, len(text)):
+                    if text[i] == "(":
+                        depth += 1
+                    elif text[i] == ")":
+                        depth -= 1
+                        if depth == 0:
+                            col, found = i + 1, True
+                            break
+                if not found:
+                    k += 1
+            if not found:
+                return hi
+        while k < hi:
+            t = (body[k][col:] if k == j or col else body[k]).strip()
+            if t:
+                if t.startswith("{"):
+                    return min((e for o, e in blocks if o == k), default=hi)
+                return hi  # unbraced body (or a do-while tail): be conservative
+            k, col = k + 1, 0
+        return hi
+
     def _merges(self, lines, src, decls, locs, params, limit: int = 40) -> list[tuple[str, str]]:
         """Merge-locals candidates, per block: two locals declared at the top of
         the same { } block, same type, b declared without an initializer; every
@@ -1071,10 +1103,8 @@ class Search:
                     blocks.append((stack.pop(), j))
         loops = []
         for j in range(lo, hi):
-            if re.search(r"\b(for|while|do)\b", body[j]) and "{" in body[j]:
-                close = min((e for o, e in blocks if o == j), default=None)
-                if close is not None:
-                    loops.append((j, close))
+            if re.search(r"\b(for|while|do)\b", body[j]):
+                loops.append((j, self._loop_end(body, j, hi, blocks)))
         labels = {m.group(1): j for j in range(lo, hi) for m in [re.match(r"\s*([A-Za-z_]\w*)\s*:(?!:)", body[j])]
                   if m and m.group(1) != "default"}
         loops += [(labels[g], j) for j in range(lo, hi) for g in re.findall(r"\bgoto\s+([A-Za-z_]\w*)", body[j])

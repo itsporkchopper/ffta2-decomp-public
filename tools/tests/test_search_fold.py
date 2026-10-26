@@ -91,3 +91,32 @@ class MergeLocalTests(unittest.TestCase):
         outer = HEAD + ("void subject(u8 *a)\n{\n    for (;;) {\n        u32 n = a[0];\n        u32 s;\n"
                         "        use(&a[n]);\n        s = a[1];\n        use(&a[s]);\n    }\n}\n")
         self.assertEqual([w for w, _ in merges(outer)], ["merge local s into n (line 9)"])
+
+
+class MergeLoopShapeTests(unittest.TestCase):
+    # codex-b's counterexample: `while (n-- > 0)` with the brace on the next
+    # line; merging b into a would turn out 20 into 24.
+    def test_allman_brace_loop_blocks_the_merge(self):
+        src = HEAD + ("s32 subject(s32 n)\n{\n    s32 a;\n    s32 b;\n    s32 out;\n    a = 3;\n    out = 0;\n"
+                      "    while (n-- > 0)\n    {\n        out += a;\n        b = 7;\n        out += b;\n    }\n"
+                      "    return out;\n}\n")
+        self.assertEqual(merges(src), [])
+
+    def test_unbraced_and_multiline_header_loops_block_the_merge(self):
+        unbraced = HEAD + ("s32 subject(s32 n)\n{\n    s32 a;\n    s32 b;\n    s32 out;\n    a = 3;\n    out = 0;\n"
+                           "    while (n-- > 0)\n        out += a, b = 7, out += b;\n    return out;\n}\n")
+        self.assertEqual(merges(unbraced), [])
+        multi = HEAD + ("s32 subject(s32 n)\n{\n    s32 a;\n    s32 b;\n    s32 out;\n    a = 3;\n    out = 0;\n"
+                        "    for (;\n         n > 0;\n         n--) {\n        out += a;\n        b = 7;\n        out += b;\n    }\n"
+                        "    return out;\n}\n")
+        self.assertEqual(merges(multi), [])
+        do_allman = HEAD + ("s32 subject(s32 n)\n{\n    s32 a;\n    s32 b;\n    s32 out;\n    a = 3;\n    out = 0;\n"
+                            "    do\n    {\n        out += a;\n        b = 7;\n        out += b;\n    } while (--n > 0);\n"
+                            "    return out;\n}\n")
+        self.assertEqual(merges(do_allman), [])
+
+    def test_merge_after_a_closed_loop_still_allowed(self):
+        src = HEAD + ("s32 subject(s32 n)\n{\n    s32 a;\n    s32 b;\n    s32 out;\n    a = 3;\n    out = 0;\n"
+                      "    while (n-- > 0)\n    {\n        out += a;\n    }\n    b = 7;\n    out += b;\n"
+                      "    return out;\n}\n")
+        self.assertEqual([w for w, _ in merges(src)], ["merge local b into a (line 8)"])
