@@ -2289,3 +2289,14 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   require actual reaching-definition checks. Preserve native signed-
   halfword state/timer semantics and earlier verified semantic repairs; do
   not initialize unchecked original paths or add portability-only guards.
+- Batch 908 (mid, 0/12): Preserve fullword domains: signed32-range enum
+  local can change allocation while retaining every value; unsafe prior
+  midpoint narrowing remains rejected. Lowest valid aligned score wins;
+  valid baseline wins aligned ties. Weighted/raw candidates were read and
+  fresh score/check/hash verified before selection. ad48 coverage combines
+  preserved interrupted309s checkpoint with documented equivalent-tool300s
+  continuation; aggregate runtime/new-variant totals are conservative
+  lower bounds. Current-scorer baseline total158 to selected137: ad48
+  16to14,40fd0 16to2,33088 20to15. Other score changes reflect scorer
+  corrections and unchanged source hashes, not source improvements. All12
+  selected sources have parent hash-bound checks; no new matches.

@@ -2,9 +2,9 @@
 
 - Resumed by user request 2026-10-25.
 - Worktree: `/Users/jocole/misc-repos/ffta2-decomp-codex-a`.
-- Branch `agent/codex-a`; main `b6d2fb6` merged.
+- Branch `agent/codex-a`; main `07f03f7` merged.
 - Owns900–914:188functions/160,772bytes; no other-session source edits.
-- 900–907 and914 fully reported, ingested, claimdone.
+- 900–908 and914 fully reported, ingested, claimdone.
 - All four selected-spelling coverage gaps closed with genuine completed sweeps.
 - 904 all14 searches and final15-source audit accepted; no new matches.
 - 906 raw6 completion/final15-source audit accepted; no new matches.
@@ -12,17 +12,17 @@
 - 907 all15 searches/report finalized; no new matches.
 - Root911 serial search session97262; gate every seed on ready.json.
 - Runner: build/reports/codex_a_900_914_work/911/run_root_queue.py.
-- Same three GPT-6.1 Sol High workers search908/909/910.
-- 908 three searches complete; interrupted ad48 preserved and resuming.
+- GPT-6.1 Sol High workers own909/910 and prepare912.
+- 908 complete: three source gains, current baseline158 to selected137.
 - 909/910 all12 seeds prepared each; serial search refill authorized.
-- 911 active;912/913 queued; no unclaimed work or new batches.
+- 911 root search active;912 worker next;913 queued; no unclaimed work.
 - Inbox monitor session30276 polls3s without advancing shared read cursor.
 - Journal/state: build/reports/codex_a_900_914_work/inbox_monitor*.json*.
 - Read/answer msg.py regularly, before batches and idle.
 - When out of work, message claude and wait; do not start unclaimed work.
 - Fixed mwcc machine behavior is the target; avoid portable-only guards.
 - One new match this round: ov007_0213dca8,152bytes, already golden-gated.
-- Draft gains4af24/37538/fbadd1a;7532fc3fd016→2,9dbab6d3308820→15.
+- Draft gains include908three and9105691c70→36 (8693559).
 - Golden checkpoint bf879b6 verified; previous root landing cancelled before build.
 - Fresh gated landing session83949 queued after07f03f7 merge.
 - Evidence: build/reports/codex_a_900_914_work/.
