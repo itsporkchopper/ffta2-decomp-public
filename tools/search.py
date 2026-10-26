@@ -50,7 +50,10 @@ Modes, in the order they run:
           `T x = e;` split into `T x;` + `x = e;`, or the reverse join;
           merge two same-typed locals of one block whose live ranges cannot
           overlap (the second becomes the first: one register instead of
-          two; func_020e40bc 108 -> 102, func_020a88d8 180 -> 167)
+          two; func_020e40bc 108 -> 102, func_020a88d8 180 -> 167);
+          `const` on extern data the function only reads, one at a time
+          and all together (loads from const data are not ordered against
+          stores: func_ov000_01ffd46c 34 -> 0)
 
 Focus: --focus [W] runs `match.py lines` on the input first and lets the
 order mode move only lines within W (default 3) source lines of a line
@@ -227,6 +230,10 @@ def narrowed_params(before: str, after: str, func: str) -> list[str]:
         if re.match(r"(u32|s32)\b", b) and re.match(r"(u8|s8|u16|s16)\b", a):
             out.append(f"{b} -> {a.split()[0]}")
     return out
+
+
+# `extern T name[..];` data (not a function, not already const).
+EXTERN_DATA_RE = re.compile(r"^(\s*extern\s+)(?!const\b)([^;()=]*?)\b(\w+)\s*((?:\[[^\]]*\])*)\s*;\s*$")
 
 
 def typedef_names(text: str) -> set[str]:
@@ -1187,6 +1194,38 @@ class Search:
         #    b's uses become a and b's declaration goes. The far-big team pilot
         #    (func_020e40bc) closed two size gaps this way by hand.
         out += self._merges(lines, src, decls, locs, params)
+        # 9. `const` on extern data the function only reads: a load from a
+        #    const object need not stay ordered against stores through
+        #    pointers, which changes the schedule (func_020459b0 and
+        #    func_ov000_01ffd46c matched this way, rnd 2026-10-26).
+        out += self._const_externs(lines, src)
+        return out
+
+    def _const_externs(self, lines: list[str], src) -> list[tuple[str, str]]:
+        body = "\n".join(strip_comment(l) for l in lines[src.body[0]:src.body[1]])
+        idx = []
+        for i in range(src.def_idx):
+            m = EXTERN_DATA_RE.match(strip_comment(lines[i]))
+            if not m:
+                continue
+            name = m.group(3)
+            if not re.search(rf"\b{name}\b", body):
+                continue
+            written = (re.search(rf"\b{name}\b\s*(\[[^\]]*\]|\.\w+|->\w+)*\s*([-+*/%&|^]|<<|>>)?=(?!=)", body)
+                       or re.search(rf"(\+\+|--)\s*{name}\b|\b{name}\b[^;]*?(\+\+|--)", body)
+                       or re.search(rf"&\s*{name}\b", body))
+            if not written:
+                idx.append(i)
+        out = []
+        for i in idx:
+            l2 = lines[:]
+            l2[i] = re.sub(r"\bextern\s+", "extern const ", lines[i], count=1)
+            out.append(("\n".join(l2), f"const on line {i + 1}: {lines[i].strip()[:50]}"))
+        if len(idx) > 1:
+            l2 = lines[:]
+            for i in idx:
+                l2[i] = re.sub(r"\bextern\s+", "extern const ", lines[i], count=1)
+            out.append(("\n".join(l2), f"const on all {len(idx)} read-only externs"))
         return out
 
     @staticmethod
