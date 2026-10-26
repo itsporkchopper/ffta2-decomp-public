@@ -21,8 +21,8 @@ void func_020a0024(u8 *self, u32 k1, u32 k2, s32 x0) {
     s32 oy;
     s32 minx;
     s32 miny;
-    s32 x;
-    s32 y;
+    enum { SEARCH_W23_MIN = (-2147483647 - 1), SEARCH_W23_MAX = 2147483647 } x;
+    enum { SEARCH_W24_MIN = (-2147483647 - 1), SEARCH_W24_MAX = 2147483647 } y;
     u8 *sf;
     s32 ka;
     s32 maxy;

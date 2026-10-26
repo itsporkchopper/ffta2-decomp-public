@@ -2392,6 +2392,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   function pool collapses and shifts the side-by-side. That adds about 18
   score units here: score 33 is 15 differing instructions (check: 18 units
   = 15 instructions + 3 relocation sites).
+- Batch 909 (far, 0/12): All 12 far functions are covered; no new or
+  preexisting matches. Twelve primary searches and one required search on
+  the new selected spelling used a600-second budget, safe modes and -j2.
+  All13 ran serially and closed naturally; primary and supplemental
+  provenance are preserved separately. func_0204b7cc improved from36/-4
+  to24/exact by restoring the original full-word ID reload at ROM+18.
+  All23 ordered32-bit GX writes and original call contracts remain. Parent
+  independently verified and committed807e5fa. Selected func_0203f708 raw
+  baseline96/-4 over the valid weighted97/exact candidate: lowest valid
+  aligned score and baseline ties take precedence. Tool diagnostic changes
+  are recorded separately from source improvements. Existing full input
+  domains, aliases, call effects and conditional uninitialized-
+  output/extent limitations are preserved.
 - Batch 939 (far-big, 0/1): Under opt_lifetimes off in func_020e40bc only
   some locals follow declaration order (pool/r6/q). Others (n, base) never
   move with declaration position. A semantics-changing probe (an extra use
@@ -2421,3 +2434,17 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   e = self+0x220 and it = self+0x224 as the bases, and compute void **pp =
   (void **)(base + i*0x14) before the call, then store *pp = 0. Fresh
   b4/b8 locals stopped at 5 (r8/r9 swap).
+- Batch 910 (far, 0/12): Select lowest valid fixed-mwcc machine-equivalent
+  draft, preserving original fullword/byte register-shift behavior, ABI,
+  aliases and accesses; do not require portability-only rewrites. Actual
+  helper ABI and effects govern hidden-result structs, eight/twelve-word
+  renderer calls, indirect callbacks and cleanup/reload order; preserve
+  original conditional-uninitialized fields and aliases. All twelve
+  selected seeds received required 600-second-budget/-j2 safe searches
+  using pragma/wide/order/decl/mutate; natural candidate exhaustion
+  counts. Old attempts/inventories are context only and receive no
+  duplicate time or variant credit. Exact launch/after/final tool hashes
+  are recorded. Only two source
+  improvements:4e4ac44to36/-8,5691c70to36/-4. Current-scorer baseline
+  total836 to selected794; frozen835 difference is separately recorded,
+  not source gain. All12 parent checks source-bound; no new matches.
