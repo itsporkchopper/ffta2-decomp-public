@@ -13,7 +13,8 @@ Current session state; overwrite this file, at most 40 lines.
 - Coordinator: `round_915_near_review`; worker: `far_big_915_onward`.
 - Current claim: 931 (`func_0208d128`); required 1,800-second/two-worker search runs from reviewed 229 seed.
 - Approved 931 checkpoint: score 228 / exact size; source stays fixed until the full run closes.
-- Next: finish 931, claim next, and land completed 929–931/932 while the next source runs.
+- Next: finish 931, take only the next authoritative claim, and land 929–931 while that source runs.
+- Tooie owns 932/940/942/943; authoritative shared claims override static membership.
 - Never start an unclaimed batch or edit `docs/HANDOFF.md`.
 - Read `python3 tools/msg.py read --as codex-b` before each batch and before idle.
 
