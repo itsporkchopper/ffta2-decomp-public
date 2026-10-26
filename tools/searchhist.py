@@ -21,7 +21,8 @@ from pathlib import Path
 from match import CC_FLAGS, ROOT
 
 RUN_FIELDS = ["date", "draft", "modes", "seconds", "seed", "start", "best", "new", "cached", "best_hash", "key",
-              "best_score"]  # start/best are search.py costs; best_score is the raw match.py score
+              "best_score", "gains"]  # start/best: search.py costs; best_score: raw match.py score;
+# gains: mode:cost-improvement pairs, so mode yield can be measured across runs
 
 
 def text_hash(text: str) -> str:
@@ -99,5 +100,6 @@ def add_run(func: str, **row):
 
 def describe(r: dict[str, str]) -> str:
     score = f" (score {r['best_score']})" if r.get("best_score") else ""
+    score += f" gains {r['gains']}" if r.get("gains") else ""
     return (f"{r['date']} {r['modes']} {r['seconds']}s seed {r['seed']}: cost {r['start']} -> {r['best']}{score}, "
             f"{r['new']} new + {r['cached']} cached variants")

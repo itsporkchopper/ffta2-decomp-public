@@ -537,6 +537,7 @@ class Search:
         self.best_text, self.best_cost = text, ev.one(text)
         self.start_cost = self.best_cost
         self.mode = "start"
+        self.gains: dict[str, int] = {}  # mode -> cost improvement it found
         self.on_improve = None  # called after every improvement (progress checkpoints)
 
     def raw(self, text: str) -> tuple[int, int]:
@@ -549,6 +550,8 @@ class Search:
 
     def consider(self, text: str, cost: int, what: str):
         if cost < self.best_cost:
+            if self.best_cost < 99999:
+                self.gains[self.mode] = self.gains.get(self.mode, 0) + self.best_cost - cost
             self.best_text, self.best_cost = text, cost
             self.log(f"  {self.label(text, cost)}  {what}")
             if cost == 0:
@@ -1131,7 +1134,7 @@ def main(argv):
                     "cost": s.best_cost, "start_score": ssc, "start_size_diff": sd,
                     "start_cost": s.start_cost, "elapsed": int(time.time() - started),
                     "evaluated": ev.count, "reused": len(ev.reused), "mode": s.mode,
-                    "modes": ",".join(modes), "seed": seed, "toolchain": ev.key}
+                    "modes": ",".join(modes), "seed": seed, "toolchain": ev.key, "gains": s.gains}
             for name, body in (("best.c", s.best_text), ("progress.json", json.dumps(info, indent=1) + "\n")):
                 tmp = outdir / f".{name}.tmp"
                 tmp.write_text(body)
@@ -1154,6 +1157,7 @@ def main(argv):
                 starts.append((c, None, split))
         base = min(starts, key=lambda x: x[0])[2]
         if "pragma" in modes:
+            s.mode = "pragma"
             starts = [(c, p, t) for c, p, t in s.pragma_sets(base, a.keep)]
         else:
             starts = [(ev.one(base), None, base)]
@@ -1197,7 +1201,8 @@ def main(argv):
         searchhist.add_run(a.func, draft=draft, modes=",".join(modes), seconds=int(time.time() - started),
                            seed=seed, start=s.start_cost, best=s.best_cost, new=ev.count,
                            cached=len(ev.reused), best_hash=searchhist.text_hash(s.best_text), key=ev.key,
-                           best_score=s.raw(s.best_text)[0])
+                           best_score=s.raw(s.best_text)[0],
+                           gains=",".join(f"{k}:{v}" for k, v in s.gains.items()))
     print(f"best {s.label(s.best_text, s.best_cost)} -> {best}")
     if s.best_text != text:
         sys.stdout.writelines(difflib.unified_diff(text.splitlines(True), s.best_text.splitlines(True),
