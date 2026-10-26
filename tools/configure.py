@@ -73,6 +73,16 @@ LD_FLAGS = ["-proc arm946e", "-nostdlib", "-interworking", "-nodead",
             "-msgstyle gcc", "-m Entry"]
 
 
+def cc_cache_dir() -> str | None:
+    """build/cc-cache of the main checkout (shared by its worktrees and the
+    landing scratch trees; tools/cc_cache.py), or None with FFTA2_NO_CC_CACHE=1."""
+    if os.environ.get("FFTA2_NO_CC_CACHE"):
+        return None
+    r = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--git-common-dir"], capture_output=True, text=True)
+    main = (ROOT / r.stdout.strip()).resolve().parent if r.returncode == 0 else ROOT
+    return str(main / "build" / "cc-cache")
+
+
 def include_dirs() -> list[str]:
     dirs = ["include"]
     for base in ("libs",):
@@ -160,8 +170,9 @@ def main() -> int:
     n = Ninja()
     n.var("cc_flags", " ".join(CC_FLAGS) + " " + " ".join(f"-i {d}" for d in include_dirs()))
     n.var("cc", CC)
-    n.rule("mwcc", f"{WIBO} $cc $cc_flags $extra_flags -c $in -o $out",
-           description="mwcc $in")
+    cache = cc_cache_dir()
+    n.rule("mwcc", (f"{PYTHON} tools/cc_cache.py {shlex.quote(cache)} " if cache else "")
+           + f"{WIBO} $cc $cc_flags $extra_flags -c $in -o $out", description="mwcc $in")
     n.rule("mwasm", f"{WIBO} {MWCC_DIR}/mwasmarm.exe -proc arm5te $in -o $out",
            description="mwasm $in")
     n.rule("delink", f"{DSD} delink --config-path {CONFIG}", description="delink")

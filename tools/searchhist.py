@@ -4,7 +4,9 @@ build/search-history/FUNC/ in the main checkout (found through git's
 common dir) holds:
   runs.tsv          one row per search.py run: date, draft hash, modes,
                     seconds, seed, start cost, best cost, new variants,
-                    cached variants, best hash, toolchain key
+                    cached variants, best hash, toolchain key, runtime
+                    (SHA-256 prefixes of the wibo and mwccarm.exe binaries
+                    that ran it)
   scores-KEY.tsv    variant hash -> score and size difference, for one
                     toolchain key (compiler, flags, headers, scorer); a
                     change to any of them starts a fresh file
@@ -24,8 +26,9 @@ from pathlib import Path
 from match import CC_FLAGS, ROOT
 
 RUN_FIELDS = ["date", "draft", "modes", "seconds", "seed", "start", "best", "new", "cached", "best_hash", "key",
-              "best_score", "gains"]  # start/best: search.py costs; best_score: raw match.py score;
-# gains: mode:cost-improvement pairs, so mode yield can be measured across runs
+              "best_score", "gains", "runtime"]  # start/best: search.py costs; best_score: raw match.py score;
+# gains: mode:cost-improvement pairs, so mode yield can be measured across runs;
+# runtime: which wibo and compiler binaries ran it (runtime_ids)
 
 
 def text_hash(text: str) -> str:
@@ -51,6 +54,23 @@ def toolchain_key(mwcc: str) -> str:
         h.update(f.read_bytes())
     h.update((ROOT / "tools" / "match.py").read_bytes())  # the scorer
     return h.hexdigest()[:8]
+
+
+_RUNTIME: dict = {}
+
+
+def runtime_ids(mwcc: str) -> str:
+    """wibo:XXXXXXXX,mwcc:YYYYYYYY (SHA-256 prefixes of the binaries that
+    compile variants). Not part of the score-cache key: wibo builds checked to
+    give identical objects share scores (tools/wibo/build.sh); this records
+    which one ran, so a change is visible in the run history."""
+    if mwcc not in _RUNTIME:
+        bins = ROOT / "tools" / "bin"
+        parts = []
+        for name, f in (("wibo", bins / "wibo"), ("mwcc", bins / "mwccarm" / mwcc / "mwccarm.exe")):
+            parts.append(f"{name}:" + (hashlib.sha256(f.read_bytes()).hexdigest()[:8] if f.exists() else "missing"))
+        _RUNTIME[mwcc] = ",".join(parts)
+    return _RUNTIME[mwcc]
 
 
 @contextlib.contextmanager
@@ -104,6 +124,7 @@ def add_run(func: str, **row):
 def describe(r: dict[str, str]) -> str:
     score = f" (score {r['best_score']})" if r.get("best_score") else ""
     score += f" gains {r['gains']}" if r.get("gains") else ""
+    score += f" [{r['runtime']}]" if r.get("runtime") else ""
     return (f"{r['date']} {r['modes']} {r['seconds']}s seed {r['seed']}: cost {r['start']} -> {r['best']}{score}, "
             f"{r['new']} new + {r['cached']} cached variants")
 
