@@ -774,6 +774,9 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Addressing mode and load operand order
 
+- Group integer offsets before adding the pointer: `p + ((x << 5) +
+  (y << 2))`, rather than two pointer additions, restored the swizzle LSL
+  in func_0205691c (36/-4 to34/exact, batch958).
 - `*(u8 *)(idx + base)` vs `base[idx]` flips `ldrb rX, [a, b]` operands;
   a 2D extern array (`data[idx][i]`) fixed `[r6,r4]`; swapped add
   operands on a byte index: `((Row *)((u8 *)p + 0x208))[a].b[idx]`
@@ -832,8 +835,7 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 - Swapped spill slots for two locals: func_020c4f6c, func_020c52a0
   (batch 420).
 - Large spill-heavy functions whose slots and callee-saved assignment
-  differ throughout: func_02077520, func_020a6fd4, func_0207f324,
-  func_02072ffc.
+  differ throughout: func_020a6fd4, func_0207f324, func_02072ffc.
 - `and #255` kept before `strb` of asr'd bytes: func_020e72e0
   (batch 437; see the full-width channel-argument recipe from batch 606).
 - Formatter func_0201368c: ROM jump table spans d..u (9 cases in 18

@@ -3140,3 +3140,14 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   a3[0]. Full caller storage and every original store remain. All12
   selected source hashes/scores/checks are parent-verified; nine unchanged
   baselines retain ties.
+- Batch 958 (far, 0/12): func_0204e4ac improved36/-8 to28/exact using the
+  existing typed G3_Vtx helper on proven byte inputs and staging
+  coordinate shifts; every ordered32-bit GPU write and descriptor call is
+  retained. func_0205691c improved36/-4 to34/exact by grouping the integer
+  destination offsets before adding the buffer pointer. The separate
+  swizzle LSL is restored; the single volatile pointer read, address and
+  store remain. Main supplied the separate func_02065780 sum commute106
+  to105/-12. Its new105 seed received its own600s-budget sweep after a
+  clean tool-merge boundary; old106 coverage is auxiliary. Weighted106/-8
+  was read but rejected in favor of valid raw105. All12 final
+  hashes/scores/checks are parent-verified; no new matches.
