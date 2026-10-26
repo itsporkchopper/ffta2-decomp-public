@@ -11,7 +11,8 @@ Current session state; overwrite this file, at most 40 lines.
 - Batches 929–930 await the next landing: raw 242 / 215, with reviewed semantic and layout repairs.
 - Batch 930 finished: 5,765 new variants in 1,803.631 seconds; retained approved score 215 at exact ROM size.
 - Coordinator: `round_915_near_review`; worker: `far_big_915_onward`.
-- Next: merge main and claim next eligible far-big batch; land each 3–4 completions.
+- Current claim: 931 (`func_0208d128`); worker is auditing the original control flow and callee contracts.
+- Next: finish 931, claim next, and land completed 929–931/932 while the next source runs.
 - Never start an unclaimed batch or edit `docs/HANDOFF.md`.
 - Read `python3 tools/msg.py read --as codex-b` before each batch and before idle.
 
@@ -27,6 +28,6 @@ Current session state; overwrite this file, at most 40 lines.
 - Reports: `build/reports/NNN.json`; detailed evidence: `build/reports/round_915_946/NNN/`.
 - Manifest/audits: `build/reports/round_915_946/state.json` and each batch's `parent_audit.json`.
 - Near evidence: `near_sweep_progress.json`, `near_matches.json`, `near_external_changes.json` in that directory.
-- Batch 930 kept all launched `34dbbd9` tool hashes fixed through search closure.
+- Main `ccf7736` merged after 930 closure; batched search compilation and register diagnostics are available.
 - Commit sources and generated records separately; ingest/prune instead of hand-editing record tables.
 - Land every 3–4 completed claims through `tools/land.sh --push agent/codex-b`.
