@@ -2677,3 +2677,10 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   0)` when no register is free. `str.base[len - 1]` with u32 or s32 len
   gives sub+strb [r1,r0]; the ROM's add+strb [r0,#-1] needs `*(base + len
   - 1)` or `(base + len)[-1]`.
+- Batch 973 (far-big, 0/1): if (v == 0) A else if (v == 1) B laid out as
+  cmp #0; beq A; cmp #1; ...; b join (eq branch placed after) is switch
+  (v) { case 0: A; break; case 1: B; break; } (func_0204d770: 5 sites) (w
+  << 31) >> 31 compiles to tst #1; a u32 b:1 bitfield read gives the ROM's
+  lsl #31; lsrs #31 a constant assigned in both arms (f10 = 0x10) makes
+  mwcc hoist one mov before the branch and store in each arm; a single
+  assignment before the if stores once
