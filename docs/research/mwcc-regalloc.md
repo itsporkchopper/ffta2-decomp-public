@@ -142,6 +142,20 @@ their fixes are "compute A's value after B's" inside expressions, which a
 line move does not express, or need a local to become block-local. Those
 stay agent work, with xray's hint.
 
+## Cross-draft mutation trials (tools/trial.py)
+
+One mutation applied to every unmatched draft, best variant kept:
+
+| mutation | drafts with a site | improved | matches |
+|---|---|---|---|
+| `const` on read-only extern data (all at once) | 108 | 8 (35 worse) | func_ov000_01ffd46c |
+| size unsized extern arrays | 85 | 2 | - |
+| fold `A = E;` into the next use | 140 | 3 | func_ov008_02137bdc |
+| struct-wrap a local array (banjo's) | 61 | 0 | - |
+| `const T *` on read-only pointer params | 47 | 0 (1 worse) | - |
+
+The first three are in search.py's mutate mode and in trial.py.
+
 ## Parameter widths (negative result)
 
 Narrow register params (u8/s8/u16/s16) are 447 of ~6600 scalar register
