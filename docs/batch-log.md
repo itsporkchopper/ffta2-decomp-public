@@ -2538,3 +2538,12 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   loop test `if ((u32)((r4 + 1) * r11) <= *(u32 *)(f() + 0x25dc))` was
   fixed by loading the limit into its own local first (`lim = ...; if (...
   <= lim)`).
+- Batch 942 (far-big, 0/1): Unfolded a+(i+-k)*2 array indexing inside a
+  loop needs both opt_strength_reduction and opt_loop_invariants off;
+  either alone folds the constant into the load offset. A dead word store
+  of a call result next to the real one is mwcc's struct-return temp:
+  declare the callee as returning a 4-byte-aligned union/struct by value
+  and assign it directly. asr x,#31 spilled at the first FX product plus
+  umull+2 mla at a later one come from CSE (common_subs on, propagation
+  off) of products written inline per use; t1..t4 temporaries give plain
+  smulls. opt_lifetimes off was a no-op under propagation off here.
