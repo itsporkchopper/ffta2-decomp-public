@@ -2236,3 +2236,10 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   as completion. Last3 add authorized full32 local wide mode with explicit
   freezes. Workflow merges changed tool hashes during fourth/twelfth runs;
   fresh final checks use current tools/sp1p5, transitions recorded.
+- Batch 905 (mid, 1/15): Retain the lowest valid aligned score: weighted
+  automatic winners11/-4 and10/+8 lose to valid baselines10/-8 and9/+16.
+  Preserve actual nested-call ABI and conditional untouched outputs; full
+  original ASM overrides Ghidra signatures and heuristic hidden-argument
+  warnings. Current-tool final checks preserve all14 own sources.
+  Upstream98fec is independently parent-verified MATCH124B, with no new A
+  credit.

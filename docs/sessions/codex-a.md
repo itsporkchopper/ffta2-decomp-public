@@ -2,27 +2,28 @@
 
 - Updated: 2026-10-25.
 - Worktree: `/Users/jocole/misc-repos/ffta2-decomp-codex-a`.
-- Branch: `agent/codex-a`; main `800f857` merged.
+- Branch: `agent/codex-a`; main `bf879b6` merged.
 - Ownership: batches900–914, 188functions /160,772bytes.
-- Batches900–903 reported, ingested, and claims marked done.
-- All55 functions in those batches have current parent hash/score/check proofs.
-- Three GPT-6.1 Sol High investigators active on904–906.
-- Root907: all15 source/ASM/Ghidra audits complete; first7 searches finalized.
-- Remaining10 prepared907 searches run serially in ignored run_remaining.py.
+- Batches900–903 and905 reported, ingested, and claims marked done.
+- All70 functions in those batches have parent hash/score/check proofs.
+- Three GPT-6.1 Sol High investigators assigned904/906/908.
+- Root907: all15 source/ASM/Ghidra audits complete; first10 searches finalized.
+- Remaining907 queue runs serially in ignored run_resume.py.
+- Pause killed d528 process at378s; archived, resumed225s seed2/cache.
 - 9044af24 searched11→8/exact, parent checked and committed `577cf86`.
-- 90737538 automatic candidate17→13/exact reviewed; search still running.
+- 90737538 searched17→13/exact; parent checked/committed `0e81289`.
 - Worker906 also investigates singleton914 privately while its queue runs.
-- Workers prepare908/909/910 audits while current queues run.
+- 908 has12 audited seeds, searches authorized;909/910 preparation continues.
 - 911–913 queued; do not overlap other sessions.
 - One new match: `func_ov007_0213dca8`,152bytes, commit `83866c2`.
 - Checkpoint main `ccf7736` passed golden ROM SHA-1 and pushed.
-- Later corrections eade9e3/cef5b9b/f862256 await Claude's queued ctx+A landing.
-- Do not start a competing landing; Claude owns the queued combined build.
+- Corrections eade9e3/cef5b9b/f862256 landed in main `bf879b6` with golden SHA-1.
+- Later drafts577cf86/0e81289 await a future gated landing; B is currently landing.
 - Fixed-mwcc machine behavior is the target; avoid portable-only guards.
 - Evidence: `build/reports/codex_a_900_914_work/`.
 - Manifest: `build/reports/codex_a_900_914_state.json`.
 - Live progress: `build/reports/codex_a_900_914_progress.json`.
-- Canonical reports: `build/reports/900.json` through `903.json`.
+- Canonical reports: `build/reports/900.json` through `903.json`, and `905.json`.
 - Use brief/lines/history and safe wide search; review selected candidates.
 - Check msg.py before batches and idle; reply as codex-a.
 - After reports run claim.py done; after all claims use claim.py next.
