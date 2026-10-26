@@ -2442,3 +2442,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   e = self+0x220 and it = self+0x224 as the bases, and compute void **pp =
   (void **)(base + i*0x14) before the call, then store *pp = 0. Fresh
   b4/b8 locals stopped at 5 (r8/r9 swap).
+- Batch 941 (far-big, 0/1): Exact hashes, prior-versus-new variants, full
+  control/callee/layout/alias audits, range/compiler proofs, tool/runtime
+  snapshots, commands, checkpoints/history and final checks are in
+  build/reports/round_915_946/941/evidence.json. Final SHA-256:
+  dd2cb1d88d65db671c4843c6e59923ced6b85f0a0a3e5131b034061123da525e. All
+  owned processes and wrappers are closed. The 14 captured source tools,
+  launched seed, wibo and compiler binaries stayed fixed for the complete
+  run. Runtime IDs are wibo:1b58c1d7,mwcc:89b2fc16; full hashes are saved.
+  Search history records these IDs but its cache key excludes executable
+  hashes. Both raw-best source and cost-best source were preserved. Actual
+  prior evidence is batch 654 with 62 saved C variants; its rejected
+  historical raw-112 candidate was preserved read-only and not replayed.
+  Cached m can reach 254, cnt wraps over the full byte domain, negative
+  bars remain signed, coordinates retain halfword payloads, and x14
+  escapes as a word. Pure private initialization may follow ROM across a
+  call only after actual callee-register and alias checks.
