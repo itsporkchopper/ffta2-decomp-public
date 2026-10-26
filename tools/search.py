@@ -405,17 +405,34 @@ def volatile_context(text: str) -> bool:
     guessing whether a later bare name or pointer dereference is volatile.
     """
     text = re.sub(r"/\*.*?\*/|//[^\n]*", " ", text, flags=re.S)
+    return bool(volatile_aliases(text).intersection(re.findall(r"\b\w+\b", text)))
+
+
+def volatile_aliases(text: str) -> set[str]:
+    """`volatile` and every type name whose definition contains it, through
+    typedef chains and struct/union bodies (a struct with a volatile member
+    is volatile here; `struct tag` names count too)."""
+    text = re.sub(r"/\*.*?\*/|//[^\n]*", " ", SHARED_TYPES + "\n" + text, flags=re.S)
+    defs = [(d, [n]) for d, n in re.findall(r"\btypedef\s+([^;{}]*?)\b([A-Za-z_]\w*)\s*;", text)]
+    for m in re.finditer(r"\b(?:typedef\s+)?(?:struct|union)\s*(\w*)\s*\{", text):
+        depth, k = 1, m.end()
+        while k < len(text) and depth:
+            depth += {"{": 1, "}": -1}.get(text[k], 0)
+            k += 1
+        tail = re.match(r"\s*([^;]*);", text[k:])
+        names = [m.group(1)] if m.group(1) else []
+        if text[m.start():m.end()].startswith("typedef") and tail:
+            names += re.findall(r"[A-Za-z_]\w*", tail.group(1))
+        defs.append((text[m.end():k], names))
     aliases = {"volatile"}
-    declarations = re.findall(r"\btypedef\s+([^;{}]*?)\b([A-Za-z_]\w*)\s*;",
-                              SHARED_TYPES + "\n" + text)
     changed = True
     while changed:
         changed = False
-        for definition, name in declarations:
-            if name not in aliases and aliases.intersection(re.findall(r"\b\w+\b", definition)):
-                aliases.add(name)
+        for definition, names in defs:
+            if any(n not in aliases for n in names) and aliases.intersection(re.findall(r"\b\w+\b", definition)):
+                aliases.update(names)
                 changed = True
-    return bool(aliases.intersection(re.findall(r"\b\w+\b", text)))
+    return aliases
 
 
 def _address_taken(code: str) -> list[str]:
@@ -1394,6 +1411,9 @@ class Search:
         #     arithmetic on locals/params into all its uses (trial: 6 drafts
         #     better, func_ov004_0213b74c 27 -> 2).
         out += self._inline_locals(lines, src)
+        # 13. commute `a OP b` (trial: 3 drafts better, func_020437f0 38 -> 26);
+        #     in a volatile file not where it reorders a volatile access.
+        out += self._commutes(lines, src)
         return out
 
     def _split_postinc(self, lines: list[str], src) -> list[tuple[str, str]]:
@@ -1478,16 +1498,54 @@ class Search:
                          + opnd + r")(?=\s*[),;?:])")
         out = []
         lo, hi = src.body
+        text = "\n".join(lines)
+        skip = typedef_names(SHARED_TYPES + "\n" + text) | C_WORDS
+        vol = None
+        if volatile_context(text):
+            aliases = volatile_aliases(text)
+            decls = self._declarations(lines, src)
+
+            def access(x):  # a memory read: x.f, x->f, x[i], or a volatile name
+                return bool(re.search(r"\.|->|\[", x)) or volatile(x)
+
+            def volatile(x):  # declared with a volatile type, or undeclared
+                if re.fullmatch(r"\d+|0[xX][0-9a-fA-F]+", x):
+                    return False
+                d = decls.get(re.match(r"\w+", x).group(0))
+                return d is None or bool(aliases.intersection(re.findall(r"\b\w+\b", d)))
+
+            vol = (access, volatile)
         for i in range(lo, hi):
             line = lines[i]
             for m in pat.finditer(strip_comment(line)):
                 a, op, b = m.group(2), m.group(4), m.group(6)
                 if a == b or re.fullmatch(r"\d+|0[xX][0-9a-fA-F]+", a) and re.fullmatch(r"\d+|0[xX][0-9a-fA-F]+", b):
                     continue
+                if {re.match(r"\w+", a).group(0), re.match(r"\w+", b).group(0)} & skip:
+                    continue  # a type name or keyword, not an operand
+                if vol and ((vol[1](a) and vol[0](b)) or (vol[1](b) and vol[0](a))):
+                    continue  # would reorder a volatile access against another read
                 new = line[:m.start(2)] + b + m.group(3) + op + m.group(5) + a + line[m.end(6):]
                 l2 = lines[:]
                 l2[i] = new
                 out.append(("\n".join(l2), f"commute line {i + 1}: {a} {op} {b}"))
+        return out
+
+    @staticmethod
+    def _declarations(lines: list[str], src) -> dict[str, str]:
+        """Declaration text of each name declared in the file (file-scope and
+        body declarations) or the function's parameter list."""
+        out: dict[str, str] = {}
+        for l in lines:
+            for stmt in _depth0_split(strip_comment(l), ";"):
+                for n in declared_names(stmt.strip()):
+                    out.setdefault(n, stmt)
+        sig = " ".join(lines[src.def_idx:src.body[0]])
+        inner = sig[sig.find("(") + 1:sig.rfind(")")] if "(" in sig else ""
+        for part in _depth0_split(inner, ","):
+            n = re.search(r"([A-Za-z_]\w*)\s*(\[[^\]]*\])*\s*$", part)
+            if n:
+                out[n.group(1)] = part
         return out
 
     def _fold_assignments(self, lines: list[str], src) -> list[tuple[str, str]]:

@@ -140,3 +140,15 @@ class ExternReachTests(unittest.TestCase):
         self.assertEqual(self.reach("T[b]", True), 256)
         self.assertEqual(self.reach("T[nest]", True), 0)
         self.assertEqual(self.reach("T[a]", True), 0)
+
+
+class CommuteVolatileTests(unittest.TestCase):
+    def test_volatile_reads_keep_their_order(self):
+        text = ("typedef struct { vu16 r; u16 q; } Regs;\ntypedef struct { s32 v[4]; } Row;\nextern Regs *R;\n"
+                "void f(s32 a, Row *m, vu32 *hw) {\n    s32 i, j, x;\n    x = m[j].v[i] + m[i].v[j];\n"
+                "    x = R->q + m[0].v[1];\n    x = hw[0] + a;\n    x = hw[0] + m[1].v[0];\n    x = a + i;\n"
+                "    *(vu32 *)0x4000470 = x;\n}\n")
+        s = search.Search.__new__(search.Search)
+        s.func, s.asr = "f", False
+        got = {d.split(":")[0] for _, d in s._commutes(text.split("\n"), search.Source(text, "f"))}
+        self.assertEqual(got, {"commute line 6", "commute line 8", "commute line 10"})
