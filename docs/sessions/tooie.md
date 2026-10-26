@@ -13,9 +13,9 @@ Batches 932, 943, 940, 942 (claimed 2026-10-25); then
 | batch | function      | size   | start | now | state |
 |-------|---------------|--------|-------|-----|-------|
 | 932   | func_020a6fd4 | 0x1590 | 231   | 15  | done (33 at report); relocs landed, 15 regs left; landed |
-| 943   | func_02108e84 | 0x13ac | 198   | 135 | subagent running (notes: build/tooie/943/NOTES.md) |
-| 940   | func_020e91e8 | 0x1010 | 442   | 85  | done; size and frame exact |
-| 942   | func_020f0518 | 0xd08  | 625   |     | queued |
+| 943   | func_02108e84 | 0x13ac | 198   | 0   | MATCHED; landed |
+| 940   | func_020e91e8 | 0x1010 | 442   | 85  | done; size and frame exact; landed |
+| 942   | func_020f0518 | 0xd08  | 625   | 381 | done; size exact (notes: build/tooie/942/NOTES.md) |
 
 ## 943 state
 
