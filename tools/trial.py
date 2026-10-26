@@ -16,7 +16,9 @@ printed when it beats the draft:
 Nothing in src/ is touched: read and check a variant before copying it.
 Cross-draft trials of single mutations found func_ov000_01ffd46c (const
 extern), func_ov008_02137bdc (fold) and several smaller gains
-(docs/research/mwcc-regalloc.md). -j 2 by default (agents share the
+(docs/research/mwcc-regalloc.md). Before handing a variant on, check that
+the draft on main is still the one the trial read and that the function
+is not in a claimed batch (claim.py list). -j 2 by default (agents share the
 machine); runs at nice 10 like search.py.
 """
 from __future__ import annotations
@@ -37,6 +39,7 @@ MUTATIONS = {
     "fold": ("_fold_assignments", "`A = E; f(E)` folded to `f(A = E)`"),
     "postinc": ("_split_postinc", "`x[j++] = v;` -> `x[j] = v; j++;`"),
     "inline": ("_inline_locals", "inline a once-assigned side-effect-free local into all its uses"),
+    "swap": ("_swaps", "exchange two adjacent independent whole statements"),
     "commute": ("_commutes", "`a OP b` -> `b OP a` (+ * & | ^ == !=) for whole simple expressions"),
 }
 

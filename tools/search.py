@@ -1531,6 +1531,28 @@ class Search:
                 out.append(("\n".join(l2), f"commute line {i + 1}: {a} {op} {b}"))
         return out
 
+    def _swaps(self, lines: list[str], src) -> list[tuple[str, str]]:
+        """Exchange two adjacent independent whole statements (blank and
+        comment lines between stay put). The order mode's moves include
+        these; trial.py runs them alone (rndskill2's baseline: 2 drafts
+        better in 222)."""
+        m = self._model("\n".join(lines))
+        if m is None:
+            return []
+        src, lines, infos = m
+        lo, hi = src.body
+        code = [i for i in range(lo, hi) if not infos[i].blank]
+        out = []
+        for i, j in zip(code, code[1:]):
+            a, b = infos[i], infos[j]
+            if a.barrier or b.barrier or conflict(a, b, self.asr):
+                continue
+            l2 = lines[:]
+            l2[i], l2[j] = lines[j], lines[i]
+            out.append(("\n".join(l2), f"swap lines {i + 1} and {j + 1}: "
+                                       f"{lines[i].strip()[:40]} | {lines[j].strip()[:40]}"))
+        return out
+
     @staticmethod
     def _declarations(lines: list[str], src) -> dict[str, str]:
         """Declaration text of each name declared in the file (file-scope and
