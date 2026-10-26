@@ -53,11 +53,11 @@ extern void func_020b020c(void *, u32, u32);
 void func_ov011_0213a9d4(Obj *o, s32 sel, s32 flag)
 {
     St *st;
-    s32 x;
     s32 y;
     void *w;
-    s32 i;
     Bank *bank;
+    s32 i;
+    s32 x;
     E *e;
     St2 *st2;
     s32 v[4];
