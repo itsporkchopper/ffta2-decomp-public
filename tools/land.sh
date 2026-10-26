@@ -42,6 +42,7 @@ trap 'rm -rf "$lock"' EXIT INT TERM
 
 ts=$(date +%Y%m%d-%H%M%S)
 wt=$(dirname "$root")/ffta2-decomp-land-$ts
+echo "$wt" >"$lock/worktree"   # status.py shows this landing's progress, not older scratch trees
 base=$(git -C "$root" rev-parse main)
 git -C "$root" worktree add -q -b "land/$ts" "$wt" main
 for d in extract roms extern baserom.nds; do

@@ -63,17 +63,30 @@ def main() -> int:
         print(f"  vs origin/main (last fetch): {lr[0]} ahead, {lr[1]} behind")
 
     lock = common / "land.lock"
+    scratch = sorted(w for w in root.parent.glob(root.name + "-land-*") if w.is_dir())
+    # The running landing's scratch tree (land.sh names it in the lock; older
+    # landings did not, so fall back to the newest one).
+    cur = None
+    if lock.exists():
+        cur = (lock / "worktree").read_text().strip() if (lock / "worktree").exists() else \
+            (str(scratch[-1]) if scratch else None)
     if lock.exists():
         pid = (lock / "pid").read_text().strip() if (lock / "pid").exists() else "?"
         print(f"landing: running (lock pid {pid}, since {ago(lock.stat().st_mtime)})")
         for wt in sorted(root.parent.glob(root.name + "-land-*")):
             nl = wt / "build" / "ninja.log"
+            if cur and str(wt) != cur:
+                continue
             if wt.is_dir() and nl.exists():
                 steps = re.findall(r"^\[(\d+)/(\d+)\]", nl.read_text(errors="replace"), re.M)
                 last = f"step {steps[-1][0]}/{steps[-1][1]}" if steps else "no ninja step yet"
                 print(f"  {wt.name}: {last}, log updated {ago(nl.stat().st_mtime)}")
     else:
         print("landing: none running")
+    left = [wt for wt in scratch if str(wt) != cur]
+    if left:
+        print("  scratch worktrees left by failed or interrupted landings (inspect, then"
+              " `git worktree remove --force DIR` and delete its land/ branch): " + ", ".join(w.name for w in left))
     logs = sorted(root.parent.glob(root.name + "-land-*.log"), key=lambda p: p.stat().st_mtime)
     if logs:
         last = logs[-1]

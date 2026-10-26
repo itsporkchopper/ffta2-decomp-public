@@ -143,5 +143,15 @@ class MultiplyArgumentTests(unittest.TestCase):
                          ["r0", "r1", "r2", "r3"])
 
 
+class DirectCallTest(unittest.TestCase):
+    def test_blx_to_a_symbol_is_a_direct_call(self):
+        self.assertTrue(callargs._direct_call("blx", "blx func_02000c90"))
+        self.assertTrue(callargs._direct_call("bl", "bl func_02000c90"))
+
+    def test_blx_to_a_register_is_indirect(self):
+        self.assertFalse(callargs._direct_call("blx", "blx r3"))
+        self.assertFalse(callargs._direct_call("blx", "blx ip"))
+
+
 if __name__ == "__main__":
     unittest.main()
