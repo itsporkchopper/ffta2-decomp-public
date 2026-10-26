@@ -274,6 +274,16 @@ now tries it per extern and all together. The same for pointer
 parameters (`const T *p` where the function never writes through p or
 passes it on): 0 of 47 drafts changed for the better, 1 worse; not added.
 
+### Survey: 139 schedule/mixed drafts (2026-10-26 16:40)
+
+`xray.py sched` on each (`build/research/sched_survey.tsv`). What decided
+the first inverted pair: not ready yet 43, more successors made ready 20,
+lower rank 19, greater height 11, due deadline 9, plain source-order tie
+9 (func_020264fc func_02035660 func_02036590 func_020ff458 func_ov000_01ffbbf8 func_ov003_02136404 func_ov004_0213a4c8 func_ov004_0213a670 func_ov007_0213a578), register pressure 4; 24 had no explained pair.
+An after-allocation reschedule gives the ROM's order in func_02036590,
+func_0204c124 and func_020b3cf8 and removes some inversions in
+func_02034164, func_0209c930, func_020d4be0 and func_ov013_02133584.
+
 ### Score-2 one-moved-instruction drafts (15, census 2026-10-26)
 
 `xray.py sched` on each, deciding schedule of the first inverted pair:
