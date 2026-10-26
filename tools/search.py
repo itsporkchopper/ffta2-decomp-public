@@ -254,20 +254,25 @@ def _address_taken(code: str) -> list[str]:
 
 def escaped_names(text: str, body: list[str]) -> set[str]:
     """Names whose address may be taken in the function body: `&x`, `&(x)`,
-    and every identifier passed to a function-like macro whose expansion
-    contains `&` (the macro may take its argument's address)."""
+    every identifier passed to a function-like macro whose expansion
+    contains `&` (the macro may take its argument's address), and every
+    name the expansion itself takes the address of (`&cr` on a local the
+    macro names directly), wherever the macro is used."""
     joined = "\n".join(body)
     out = set(_address_taken(joined))
     flat = re.sub(r"\\\n", " ", text)
-    addr_macros = {m.group(1) for m in re.finditer(r"^\s*#\s*define\s+([A-Za-z_]\w*)\(([^)]*)\)(.*)$", flat, re.M)
-                   if "&" in m.group(3)}
-    for name in addr_macros:
+    addr_macros = {}
+    for m in re.finditer(r"^\s*#\s*define\s+([A-Za-z_]\w*)\(([^)]*)\)(.*)$", flat, re.M):
+        if "&" in m.group(3):
+            params = {x.strip() for x in m.group(2).split(",")}
+            addr_macros[m.group(1)] = set(_address_taken(m.group(3))) - params
+    for name, free in addr_macros.items():
         for m in re.finditer(rf"\b{name}\s*\(", joined):
             depth, k = 1, m.end()
             while k < len(joined) and depth:
                 depth += {"(": 1, ")": -1}.get(joined[k], 0)
                 k += 1
-            out |= set(re.findall(r"[A-Za-z_]\w*", joined[m.end():k - 1]))
+            out |= set(re.findall(r"[A-Za-z_]\w*", joined[m.end():k - 1])) | free
     return out
 
 

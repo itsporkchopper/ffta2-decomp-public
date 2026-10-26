@@ -509,14 +509,20 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     }
 done:
     func_02049674(a->f0, ctx->vt);
-    while (func_020643e8(OTHER) == 0) YIELD(1);
+    goto other_test;
+    other_body: YIELD(1);
+    other_test: if (func_020643e8(OTHER) == 0) goto other_body;
     ly.b12 |= 0x20;
     if (sp14 != 0) {
-        while (lq.f28.b2) YIELD(1);
+        goto bit_test;
+        bit_body: YIELD(1);
+        bit_test: if (lq.f28.b2) goto bit_body;
     }
     func_020d6c9c(0x1000);
     if (lq.f1c != 0) {
-        while (func_02027cec(lq.f1c, 4) != 0) YIELD(1);
+        goto object_test;
+        object_body: YIELD(1);
+        object_test: if (func_02027cec(lq.f1c, 4) != 0) goto object_body;
         func_02027e44(lq.f1c);
         lq.f1c = 0;
     }
@@ -529,13 +535,17 @@ done:
     func_02059b28(OTHER);
     {
         s32 v;
-        do {
-            YIELD(1);
-            if (func_020672ec() == 0) v = 1;
-            else v = func_020643e8(func_020672ec() + 0x1b8 + 0x9c00);
-        } while (v == 0);
+        goto investigator_cleanup_cond;
+    investigator_cleanup_body:
+        YIELD(1);
+    investigator_cleanup_cond:
+        if (func_020672ec() == 0) v = 1;
+        else v = func_020643e8(func_020672ec() + 0x1b8 + 0x9c00);
+        if (v == 0) goto investigator_cleanup_body;
     }
     func_0207d230(&lq);
-    while (func_0207d178(&lq) == 0) YIELD(1);
+    goto q_test;
+    q_body: YIELD(1);
+    q_test: if (func_0207d178(&lq) == 0) goto q_body;
     func_0207d144(&lq);
 }
