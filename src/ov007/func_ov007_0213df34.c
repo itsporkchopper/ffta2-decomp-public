@@ -114,8 +114,8 @@ c3:
             u8 *ev1;
             ew1 = (u8 *)&r.e[1].w;
             ew = (u8 *)&r.e[0].w;
-            ev = &r.e[0].v;
             ev1 = &r.e[1].v;
+            ev = &r.e[0].v;
             i = r.f8 - 1;
             goto cj1;
         bj1:
@@ -143,10 +143,10 @@ c3:
         q[3] = func_020bd270()[0x2000 + 0x5e7];
         c2 = c1 = 0;
         {
-            u8 *pi = &r.p[0].id;
-            u8 *pv = &r.p[0].val;
             u8 *pi1 = &r.p[1].id;
+            u8 *pi = &r.p[0].id;
             u8 *pv1 = &r.p[1].val;
+            u8 *pv = &r.p[0].val;
             i = r.cnt2 - 1;
             goto cj2;
         bj2:
