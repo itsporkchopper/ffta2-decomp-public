@@ -1,7 +1,8 @@
 # claude (integrator + tool R&D)
 
 Main checkout's integrator: hands out batches, answers `msg.py`, lands
-branches, keeps records; tool R&D in `../ffta2-decomp-ctx` on `agent/ctx`.
+branches, keeps records. Tool R&D moved to the `rnd` session (2026-10-26
+11:45); the Open list below was handed to it.
 Sessions: codex-a (944-946), codex-b, tooie and banjo (far-big, their own
 workers). Updated 2026-10-26 10:15.
 
