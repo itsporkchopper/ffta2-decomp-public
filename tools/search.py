@@ -222,6 +222,25 @@ def volatile_context(text: str) -> bool:
     return bool(aliases.intersection(re.findall(r"\b\w+\b", text)))
 
 
+def escaped_names(text: str, body: list[str]) -> set[str]:
+    """Names whose address may be taken in the function body: `&x`, `&(x)`,
+    and every identifier passed to a function-like macro whose expansion
+    contains `&` (the macro may take its argument's address)."""
+    joined = "\n".join(body)
+    out = set(re.findall(r"&\s*\(*\s*([A-Za-z_]\w*)", joined))
+    flat = re.sub(r"\\\n", " ", text)
+    addr_macros = {m.group(1) for m in re.finditer(r"^\s*#\s*define\s+([A-Za-z_]\w*)\(([^)]*)\)(.*)$", flat, re.M)
+                   if "&" in m.group(3)}
+    for name in addr_macros:
+        for m in re.finditer(rf"\b{name}\s*\(", joined):
+            depth, k = 1, m.end()
+            while k < len(joined) and depth:
+                depth += {"(": 1, ")": -1}.get(joined[k], 0)
+                k += 1
+            out |= set(re.findall(r"[A-Za-z_]\w*", joined[m.end():k - 1]))
+    return out
+
+
 def declared_names(stmt: str) -> list[str]:
     m = DECL_RE.match(stmt)
     if not m:
@@ -570,8 +589,7 @@ class Search:
         src = Source(text, self.func)
         lines = src.lines
         body = [strip_comment(l) for l in lines[src.body[0]:src.body[1]]]
-        joined = "\n".join(body)
-        escaped = set(re.findall(r"&\s*\(*\s*([A-Za-z_]\w*)", joined))
+        escaped = escaped_names(text, body)
         counts: dict[str, int] = {}
         for l in body:
             for stmt in _depth0_split(l, ";"):
@@ -939,7 +957,7 @@ class Search:
                 continue
             pat = re.compile(rf"\b{var}\b")
             others = [j for j in body if j not in (i, dline) and pat.search(strip_comment(lines[j]))]
-            ks, ok = set(), bool(others)
+            ks, ok = set(), bool(others) and var not in escaped_names(whole, lines[lo:hi])
             for j in others:
                 t = strip_comment(lines[j])
                 found = re.findall(rf"\b{var}\s*\+\s*(0x[0-9a-fA-F]+|\d+)\b(?!\s*[\[(*/%])", t)
