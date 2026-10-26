@@ -2429,3 +2429,16 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   that neighbour+offset cannot produce it for an indexed load base.
   Running it on a scratch file needs copying the file into src/ (it has no
   file argument, unlike check/score).
+- Batch 937 (far-big, 1/1): func_020d29d4 (lifetimes off, 0xfc8):
+  declaration order had no effect; the register web came from which
+  variables are the same local. Reusing one u8 i for case 4's inner j and
+  cases 7/8's counter (the ROM keeps all in sl) took 65 -> 5; case 4's
+  outer idx stays separate. COPY loops: a block-local destination (or
+  writing bufs[k][j] = e->p4[j] directly, so the bufs[k] load is a temp)
+  instead of a function-scope d fixed the copy-offset and copy_j+1 temp
+  registers (103 -> 74). Keep the dead function-scope d = 0 stores:
+  removing them scored 252. Cleanup with two hoisted bases and a second
+  i*20 mul after the first store: with propagation off, reuse dead locals
+  e = self+0x220 and it = self+0x224 as the bases, and compute void **pp =
+  (void **)(base + i*0x14) before the call, then store *pp = 0. Fresh
+  b4/b8 locals stopped at 5 (r8/r9 swap).
