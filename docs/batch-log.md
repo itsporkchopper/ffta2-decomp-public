@@ -2236,3 +2236,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   as completion. Last3 add authorized full32 local wide mode with explicit
   freezes. Workflow merges changed tool hashes during fourth/twelfth runs;
   fresh final checks use current tools/sp1p5, transitions recorded.
+- Batch 939 (far-big, 0/1): Under opt_lifetimes off in func_020e40bc only
+  some locals follow declaration order (pool/r6/q). Others (n, base) never
+  move with declaration position. A semantics-changing probe (an extra use
+  at the loop end, or a dropped use) shows which variable's liveness or
+  cost drives the colouring before you spend time on permutations. A local
+  assigned only inside `if (flag)` but read unconditionally later (here
+  pool) is live from function entry. That interferes with the param copies
+  (mp lost r5); adding `pool = 0` fixes the colours but emits an extra
+  mov. match.py align: useful. All 10 listed runs were real and pointed at
+  the right source lines (4 cmp/moveq runs = one reused local, the and
+  #255 = case-4 duplicated u32 store, case-15 hoist/schedule). It cannot
+  see register-class problems, which made up most of the remaining score
+  once the shape matched. It names the extra pool word but gives no hint
+  that neighbour+offset cannot produce it for an indexed load base.
+  Running it on a scratch file needs copying the file into src/ (it has no
+  file argument, unlike check/score).
