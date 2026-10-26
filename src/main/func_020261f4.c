@@ -1,9 +1,7 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 
-extern u8 data_02128050[][3];
-extern u8 data_02128051[][3];
-extern u8 data_02128052[][3];
+extern u8 data_02128050[];
 
 u32 func_020261f4(u32 a, u8 b, u8 c)
 {
@@ -14,13 +12,12 @@ u32 func_020261f4(u32 a, u8 b, u8 c)
     }
     i = 0;
     goto cond;
-body: {
-    if (data_02128050[i][0] == 0) {
-        data_02128050[i][0] = a;
-        data_02128051[i][0] = b;
-        data_02128052[i][0] = c;
+body:
+    if (data_02128050[i * 3] == 0) {
+        data_02128050[i * 3] = a;
+        (data_02128050 + 1)[i * 3] = b;
+        (data_02128050 + 2)[i * 3] = c;
         return 1;
-    }
     }
     i++;
 cond:

@@ -3025,3 +3025,22 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   locals) check xray's variable names for @ temps before permuting
   declarations: declaration order cannot renumber them (jj in c4e50,
   half/cnt/i in b7504, m in c52a0)
+- Batch 951 (mid, 6/15): Prologue/tail store order fixed by volatile:
+  declare the struct fields volatile (func_0200f414 lock_owner/lock_ref)
+  or compute temps into block locals in ROM register order then store
+  through (volatile T *) (func_02032f64 s64 field halves). Neighbour byte
+  arrays written as (data_X + 1)[i * 3] instead of their own symbols
+  changed allocation and pool-load placement (func_020261f4); a global
+  table pointer used directly instead of a named local let lifetimes-off
+  locals take the ROM registers (func_02038fbc). Under
+  lifetimes/propagation off, literal constants in both if-arms are hoisted
+  with a CSE copy (mov sl, r9); which arm gets the original follows the
+  test sense, so inverting the test fixed it (func_02038fbc). Precomputing
+  a shift into a block local before the first use reordered temp numbering
+  (func_02040d84). SDK OS_InitThread: stackLo as one ternary, stackBottom
+  before stackTop (func_02006eec). A known-zero local (k = 0 before an if-
+  chain) is reused by mwcc as the zero high word of 64-bit constants (adc
+  rK instead of adc #0); assigning k = 0 inside each branch, after the
+  arithmetic, stopped it (func_02035660). Tool note: xray parse failed
+  ~15:00-15:26 (shared patched compiler rebuilt by another session);
+  reruns after that worked.
