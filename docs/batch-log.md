@@ -2236,3 +2236,26 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   as completion. Last3 add authorized full32 local wide mode with explicit
   freezes. Workflow merges changed tool hashes during fourth/twelfth runs;
   fresh final checks use current tools/sp1p5, transitions recorded.
+- Batch 932 (far-big, 0/1): Under opt_lifetimes off a user variable
+  assigned a loop-hoisted constant (r9 = 0; if (...) r9 = 4; inside a
+  loop) is coalesced with the compiler temp and coloured first, taking the
+  lowest callee-saved register from every other variable; a block-scoped
+  temp for the flag fixed it (231 -> 167). A signed local passed to an
+  unsigned callee parameter (s32 r6 to func_020a6b64(u32)) is coloured
+  after variables declared later than it; declaring the parameter s32
+  restored declaration-order colouring. A global pointer the ROM loads at
+  the top of a block, even though only one leaf uses it, is a block local
+  assigned there (g = FC;). That also let both arms' identical first load
+  hoist above the branch and closed a 4-byte size gap (167 -> 85). `x->f =
+  (c == 1) ? 5 : 1;` put the selected value in r1 and hoisted the next
+  pool load; plain `if (c == 1) x->f = 5; else x->f = 1;` gave the ROM's
+  eq-first select in r0 with a single strb (51 -> 33). Tool issues:
+  search.py typedef_names() takes a local `struct {...} w;` for a type
+  name, so w.* accesses are invisible to its dependency checks. Its order
+  mode then moved `w.a.a = 2;` past `func_0204af24(w.buf34, &w.a)`, a
+  behaviour change it accepted as cost 50; that run was discarded and the
+  struct type named (W) for the second run. match.py objdump_words() runs
+  objdump without -z, so a run of zero (unrelocated) pool words in a mid-
+  function pool collapses and shifts the side-by-side. That adds about 18
+  score units here: score 33 is 15 differing instructions (check: 18 units
+  = 15 instructions + 3 relocation sites).
