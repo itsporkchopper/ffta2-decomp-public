@@ -829,13 +829,13 @@ def why(d: dict, x: dict, y: dict) -> str:
     return "all keys equal; it comes first in program order (source order)"
 
 
-def sched_summary(func: str) -> str:
+def sched_summary(func: str, src: Path | None = None) -> str:
     """One line for match.py brief: the first explained inversion."""
     if compiler_for_func(func) != "2.0/sp1p5":
         return ""
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
-        sched_report(func, None)
+        sched_report(func, src)
     lines = out.getvalue().splitlines()
     for k, l in enumerate(lines):
         if l.startswith("ours puts"):
@@ -979,13 +979,13 @@ def sched_report(func: str, src: Path | None) -> int:
     return 0
 
 
-def summary(func: str) -> str:
+def summary(func: str, src: Path | None = None) -> str:
     """One line for match.py brief: the mismatched vregs, or ''."""
     if compiler_for_func(func) != "2.0/sp1p5":
         return ""
-    path, sym, ps, final, _ = run(func, None)
+    path, sym, ps, final, _ = run(func, src)
     p = ps[-1]
-    votes = rom_votes(func, None, p, final)[0]
+    votes = rom_votes(func, src, p, final)[0]
     want = {v: c.most_common(1)[0][0] for v, c in votes.items()}
     actual = {v: c for v, (c, f) in p.color.items()}
     bad = mismatches(actual, want)
