@@ -1,19 +1,20 @@
 # Codex B
 
-Coordinator owns claims, exact review, Git, records and authorized gated landings in own7053 worktree.
+Coordinator owns claims, review, Git, records and authorized gated landings in own7053 worktree.
 
-- Branch `agent/codex-b`; existing 6.1/high source worker and inbox listener are active. Root is read-only.
-- Sole current claim980: func_0207f324, ROM0x1b20; initial8a384a46 equals our corrected929 source.
-- Fresh baseline246, size-32; historical242 is a scorer-only delta. Worker audits full control/new xray diagnostics; coordinator cleanup/callback layouts/count contracts.
-- Preserve final cleanup PRETEST, nullable-context v=1, both020672ec calls and callback-visible reloads. No source adoption/search without exact review.
-- Own branch now aa9a941; latest search/trial refresh is available before980 parser/mutator/compiler proof.
-- Batch970 LANDED/PUSHED aa9a941; golden ROM SHA-1 verified, source c035ccc4 and canonical records audited.
-- Its source ee40085 improved249→247, removed16bytes to exact0xdfc/frame1c8; full pass1804.718 seconds/7829 new.
-- Required tip097fa03, actual incoming main9a51f51; immutable candidate and final audits preserved four near matches and excluded active980.
-- Owned landing group11506 and wrapper69907 closed; no own landing or required search active yet.
-- Batch971 records already landed be2e52e; earlier21 batches/four near matches also landed. No completed own batch pending.
-- Evidence/state `build/reports/round_966_989/`; 980 baseline/prior inventory under980, canonical report not yet written.
-- Prior641 evidence may be read from protected main, never written there. Old reports stay archived; do not re-ingest superseded rows.
-- Worker never edits Git/docs/config/tools/claims. Coordinator uses official ingest/prune/register tools.
-- HANDOFF is main-owned. No direct full build/push; authorized land.sh hands off to main's incremental procedure.
-- Read messages before batches/idle, self-claim authoritative far-big work, inform Claude, and request work when no eligible batch remains.
+- Branch `agent/codex-b`; existing 6.1/high worker and inbox listener active; root read-only.
+- Sole claim980: func_0207f324. Baseline8a384a46 is unchanged corrected929 source, fresh246/-32 bytes.
+- Required full1800/j2 search active: PID/PGID59308, wrapper97088, output round_966_989/980/search1800.
+- Reviewed seed3b405249: raw244/exact0x1b20/frame0x39c; private fl→u16 safely holds2/66.
+- Count-test parentheses fence a confirmed fold-precedence bug; actual full count store is preserved. Other three fC→YIELD folds proved safe.
+- Freeze cnt,fl70,r5,r6,r10; actual pointer parameters excluded.22 fresh compiler alternatives preserve166 named targets/order and29 indirect calls.
+- Seventeen dependencies/four binaries/header/flags captured and fixed through natural closure/final validation. No further probes planned.
+- Preserve corrected final PRETEST/null-v=1/two672ec calls, mandatory first callbacks and public Q/Y/T/E layouts/reloads. No small count bound assumed.
+- Known generic fold precedence/conversion defects sent Claude; scoped source is safe. Do not merge pending repairs during this run.
+- Source980 uncommitted intentionally. Initial audit used main aa9a941; newest tool changes wait until READY.
+- Batch970 landed/pushed aa9a941, golden ROM SHA-1 verified; source c035 and canonical records audited, active980 excluded.
+- 970 improved249→247 and +16→exact0xdfc; fresh full1804.718 seconds/7829 new.
+- Batch971 records already landed be2e52e; earlier21 batches/four near matches also landed. No own landing pending/running.
+- Evidence/state build/reports/round_966_989; old reports archived, never re-ingest superseded rows.
+- Worker no Git/docs/config/tools/claims; coordinator uses official ingest/prune/register tools. HANDOFF main-owned.
+- No direct full build/push. Read messages before batches/idle, self-claim far-big work, inform Claude and request work when none remains.
