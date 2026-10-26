@@ -6,6 +6,7 @@ How to turn one original function into C that compiles to identical bytes.
 
 ```
 python3 tools/match.py brief FUNC     # first: score, diff kind and its sections below, earlier attempts, board posts, flagged calls, siblings
+python3 tools/match.py lines FUNC     # source lines whose code differs from the ROM
 python3 tools/match.py info FUNC      # module, address, size, ARM/Thumb, source path
 python3 tools/match.py asm FUNC       # original disassembly
 python3 tools/match.py args FUNC      # per call: registers the ROM sets up vs what the callee reads and the draft passes

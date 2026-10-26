@@ -1,0 +1,103 @@
+"""Persistent search.py history per function, shared by every worktree.
+
+build/search-history/FUNC/ in the main checkout (found through git's
+common dir) holds:
+  runs.tsv          one row per search.py run: date, draft hash, modes,
+                    seconds, seed, start cost, best cost, new variants,
+                    cached variants, best hash, toolchain key
+  scores-KEY.tsv    variant hash -> score and size difference, for one
+                    toolchain key (compiler, flags, headers, scorer); a
+                    change to any of them starts a fresh file
+Hashes are the first 16 hex digits of the SHA-1 of the whole source text.
+"""
+from __future__ import annotations
+import contextlib
+import fcntl
+import hashlib
+import subprocess
+import time
+from pathlib import Path
+
+from match import CC_FLAGS, ROOT
+
+RUN_FIELDS = ["date", "draft", "modes", "seconds", "seed", "start", "best", "new", "cached", "best_hash", "key",
+              "best_score"]  # start/best are search.py costs; best_score is the raw match.py score
+
+
+def text_hash(text: str) -> str:
+    return hashlib.sha1(text.encode()).hexdigest()[:16]
+
+
+def main_root() -> Path:
+    out = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--git-common-dir"],
+                         capture_output=True, text=True, check=True).stdout.strip()
+    return (ROOT / out).resolve().parent
+
+
+def history_dir(func: str) -> Path:
+    return main_root() / "build" / "search-history" / func
+
+
+def toolchain_key(mwcc: str) -> str:
+    h = hashlib.sha1()
+    h.update(mwcc.encode())
+    h.update(" ".join(CC_FLAGS).encode())
+    for f in sorted((ROOT / "include").rglob("*.h")):
+        h.update(f.name.encode())
+        h.update(f.read_bytes())
+    h.update((ROOT / "tools" / "match.py").read_bytes())  # the scorer
+    return h.hexdigest()[:8]
+
+
+@contextlib.contextmanager
+def _locked(d: Path):
+    d.mkdir(parents=True, exist_ok=True)
+    with open(d / ".lock", "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
+def load_scores(func: str, key: str) -> dict[str, tuple[int, int]]:
+    f = history_dir(func) / f"scores-{key}.tsv"
+    out = {}
+    if f.exists():
+        for line in f.read_text().splitlines():
+            p = line.split("\t")
+            if len(p) == 3:
+                out[p[0]] = (int(p[1]), int(p[2]))
+    return out
+
+
+def save_scores(func: str, key: str, rows: list[tuple[str, int, int]]):
+    if not rows:
+        return
+    d = history_dir(func)
+    with _locked(d):
+        with open(d / f"scores-{key}.tsv", "a") as f:
+            f.writelines(f"{h}\t{s}\t{dd}\n" for h, s, dd in rows)
+
+
+def runs(func: str) -> list[dict[str, str]]:
+    f = history_dir(func) / "runs.tsv"
+    if not f.exists():
+        return []
+    out = []
+    for l in f.read_text().splitlines():
+        p = l.split("\t")
+        if len(p) >= 11:  # rows written before best_score existed have 11 fields
+            out.append(dict(zip(RUN_FIELDS, p + [""] * (len(RUN_FIELDS) - len(p)))))
+    return out
+
+
+def add_run(func: str, **row):
+    d = history_dir(func)
+    row.setdefault("date", time.strftime("%Y-%m-%d %H:%M"))
+    with _locked(d):
+        with open(d / "runs.tsv", "a") as f:
+            f.write("\t".join(str(row.get(k, "")) for k in RUN_FIELDS) + "\n")
+
+
+def describe(r: dict[str, str]) -> str:
+    score = f" (score {r['best_score']})" if r.get("best_score") else ""
+    return (f"{r['date']} {r['modes']} {r['seconds']}s seed {r['seed']}: cost {r['start']} -> {r['best']}{score}, "
+            f"{r['new']} new + {r['cached']} cached variants")
