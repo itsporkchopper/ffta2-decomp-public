@@ -14,7 +14,7 @@ Current session state; overwrite this file, at most 40 lines.
 - Batch 931 finished: 6,726 new variants in 1,808.633 seconds; retained approved 228 at exact ROM size.
 - Current claim: 934 (`func_020c670c`); worker audits the original control flow and callee contracts.
 - Next: land 929–931 while 934 runs; exclude its source work from the landing candidate.
-- Tooie owns 932/940/942/943; Claude owns 933. Shared claims override static membership.
+- Tooie owns 932/940/942/943; Claude owns 939; 933 was released. Shared claims are authoritative.
 - Never start an unclaimed batch or edit `docs/HANDOFF.md`.
 - Read `python3 tools/msg.py read --as codex-b` before each batch and before idle.
 
