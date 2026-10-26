@@ -2239,11 +2239,11 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   received one serial600-second/-j2 safe search; natural exhaustion counts
   as completion. Last3 add authorized full32 local wide mode with explicit
   freezes. Workflow merges changed tool hashes during fourth/twelfth runs;
-  fresh final checks use current tools/sp1p5, transitions recorded.
-  Selected-source coverage correction: restored valid fixed-compiler
-  drafts retain verified score/check evidence, but func_02032f64,
-  func_02035660, func_02039838 need supplemental600-budget searches; the
-  earlier completed sweeps used different repaired spellings.
+  fresh final checks use current tools/sp1p5, transitions recorded. The
+  three restored native spellings now each have completed selected-
+  source600-budget searches. All15 final source hashes and current-scorer
+  score/check outputs verified; numerical reclassification is separate
+  from source changes.
 - Batch 905 (mid, 1/15): Retain the lowest valid aligned score: weighted
   automatic winners11/-4 and10/+8 lose to valid baselines10/-8 and9/+16.
   Preserve actual nested-call ABI and conditional untouched outputs; full
@@ -2285,3 +2285,7 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   required-budget safe searches and source-bound parent checks.
   Interrupted d528 run was preserved and completed with a remaining-budget
   cache-backed continuation; no duplicate full-run credit. No new matches.
+- Batch 914 (far, 0/1): Ghidra signatures and hidden-register warnings
+  require actual reaching-definition checks. Preserve native signed-
+  halfword state/timer semantics and earlier verified semantic repairs; do
+  not initialize unchecked original paths or add portability-only guards.
