@@ -135,3 +135,20 @@ class MergeUnbracedCommaTests(unittest.TestCase):
                       "        a = 3;\n        while (n-- > 0)\n            out += a, b = 7, out += b;\n    }\n"
                       "    return out;\n}\n")
         self.assertEqual(merges(src), [])
+
+
+class LocalStructObjectTests(unittest.TestCase):
+    # tooie's report: `struct {...} w;` was taken for a typedef name, so w.*
+    # accesses escaped the move rules and `w.a.a = 2;` crossed a call that
+    # receives &w.a.
+    def test_store_into_local_struct_does_not_cross_a_call_using_it(self):
+        src = (HEAD + "extern void take(u8 *, void *);\n"
+               "void subject(void)\n{\n    struct { struct { s32 a; } a; u8 buf34[4]; } w;\n"
+               "    w.a.a = 2;\n    take(w.buf34, &w.a);\n    use(&w);\n}\n")
+        self.assertNotIn("w", search.typedef_names(src))
+        m = search.Search.__new__(search.Search)
+        m.func = "subject"
+        m.asr = False
+        for t, why in m.moves(src):
+            lines = [l.strip() for l in t.splitlines()]
+            self.assertLess(lines.index("w.a.a = 2;"), lines.index("take(w.buf34, &w.a);"), why)

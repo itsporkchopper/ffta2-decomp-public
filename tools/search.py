@@ -202,8 +202,17 @@ def _overlap(a: set[str], b: set[str]) -> bool:
 
 
 def typedef_names(text: str) -> set[str]:
-    names = set(re.findall(r"\}\s*([A-Za-z_]\w*)\s*;", text))
-    names |= set(re.findall(r"typedef\s+[^;{}]*?\b([A-Za-z_]\w*)\s*;", text))
+    """Type names a typedef introduces. `typedef struct {...} S, *PS;` gives S
+    and PS; a variable of an unnamed struct type (`struct {...} w;`) is not a
+    type name (treating it as one hid w.* accesses from the move rules)."""
+    names = set(re.findall(r"typedef\s+[^;{}]*?\b([A-Za-z_]\w*)\s*;", text))
+    for m in re.finditer(r"\btypedef\s+(?:struct|union|enum)\b[^;{]*\{", text):
+        depth, k = 1, m.end()
+        while k < len(text) and depth:
+            depth += {"{": 1, "}": -1}.get(text[k], 0)
+            k += 1
+        tail = text[k:text.find(";", k)] if text.find(";", k) >= 0 else ""
+        names |= set(re.findall(r"([A-Za-z_]\w*)\s*(?:,|$)", tail.strip()))
     return names
 
 
