@@ -116,12 +116,14 @@ import os
 import random
 import re
 import shutil
+import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from match import ROOT, compile_many, compiler_for, load_symbols, score_detail, source_path  # noqa: E402
+from match import ROOT, compile_many, compile_src, compiler_for, load_symbols, score_detail, source_path  # noqa: E402
 import searchhist  # noqa: E402
 
 PRAGMAS = ["opt_strength_reduction", "opt_lifetimes", "opt_propagation",
@@ -265,6 +267,39 @@ def data_gap(name: str) -> int | None:
     addrs = _DATA_ADDRS.get(sy.module, [])
     k = bisect.bisect_right(addrs, sy.addr)
     return addrs[k] - sy.addr if k < len(addrs) else None
+
+
+_PROBES: dict[str, int | None] = {}
+
+
+def _probe_sizes(prefix: str, exprs: list[str], mwcc: str) -> dict[str, int | None]:
+    """Values of constant expressions, computed by the compiler: each one is
+    the size of a bss array appended to `prefix` (a draft's declarations).
+    None for an expression that does not compile (`&` of a bitfield)."""
+    def run(batch):
+        (ROOT / "build").mkdir(exist_ok=True)
+        tmp = Path(tempfile.mkdtemp(prefix="reach", dir=ROOT / "build"))
+        try:
+            c, o = tmp / "probe.c", tmp / "probe.o"
+            c.write_text(prefix + "\n" + "".join(f"char __reach_{k}[{e}];\n" for k, e in enumerate(batch)))
+            if not compile_src(c, o, mwcc, False)[0]:
+                return None
+            nm = subprocess.run(["arm-none-eabi-nm", "-S", str(o)], capture_output=True, text=True).stdout
+            vals = {int(m.group(2)): int(m.group(1), 16)
+                    for m in re.finditer(r"^[0-9a-f]+ ([0-9a-f]+) \w __reach_(\d+)$", nm, re.M)}
+            return [vals.get(k) for k in range(len(batch))]
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    keys = {e: hashlib.sha1((mwcc + prefix + "\0" + e).encode()).hexdigest() for e in exprs}
+    todo = [e for e in exprs if keys[e] not in _PROBES]
+    if todo:
+        got = run(todo)
+        if got is None:  # one bad expression fails the batch: try each alone
+            got = [(run([e]) or [None])[0] for e in todo]
+        for e, v in zip(todo, got):
+            _PROBES[keys[e]] = v
+    return {e: _PROBES[keys[e]] for e in exprs}
 
 
 _UNSIGNED_MAX = {"u8": 0xff, "u16": 0xffff, "unsigned char": 0xff, "unsigned short": 0xffff}
@@ -1632,10 +1667,52 @@ class Search:
                           [re.match(rf"\s*#\s*define\s+([A-Za-z_]\w*)\s+\(?\s*{name}\s*\)?\s*$", l)] if a}
         alt = "|".join(sorted(names))
         need = 0
-        for j in range(lo, hi):
+        # Struct views: ((T *)name)->f.g[C], ((T *)name)[C].f, and #define
+        # aliases of the cast. The compiler gives each field's end offset.
+        casts = [(r"\(\s*\(\s*(?:(?:const|volatile)\s+)*(\w+)\s*\*\s*\)\s*\b(?:" + alt + r")\b\s*\)", None)]
+        for l in lines:
+            d = re.match(r"\s*#\s*define\s+([A-Za-z_]\w*)\s+\(\s*\(\s*(?:(?:const|volatile)\s+)*(\w+)\s*\*\s*\)"
+                         rf"\s*\(?\s*(?:{alt})\s*\)?\s*\)\s*$", l)
+            if d:
+                casts.append((rf"\b{d.group(1)}\b", d.group(2)))
+        # Object-like macros the body uses are scanned as extra lines after it.
+        used = set(re.findall(r"[A-Za-z_]\w*", "\n".join(body[lo:hi])))
+        body = body + [d.group(2) for l in lines[:src.def_idx]
+                       for d in [re.match(r"\s*#\s*define\s+([A-Za-z_]\w*)\s+(.*)$", strip_comment(l))]
+                       if d and d.group(1) in used]
+        scan = list(range(lo, hi)) + list(range(len(lines), len(body)))
+        probes = []
+        for j in scan:
+            for pat, ty in casts:
+                for m in re.finditer(pat + r"((?:\s*(?:->|\.)\s*\w+|\s*\[[^\[\]]*\])+)", body[j]):
+                    t = ty or m.group(1)
+                    if t in SCALAR_SIZES:
+                        continue  # scalar views are handled below
+                    chain = re.sub(r"\s+", "", m.group(m.lastindex))
+                    if not re.match(r"->|\[", chain):
+                        continue
+                    chain = re.sub(r"\[([^\[\]]*)\]", lambda x: f"[{_upper(x.group(1), body, j, lo, 0, False) or 0}]",
+                                   chain)
+                    probes.append((t, chain))
+        if probes:
+            # A field's end; for a bitfield (no address) its enclosing
+            # aggregate's end, where its storage lies.
+            def end(t, chain):
+                if not chain:
+                    return f"sizeof({t})"
+                return f"(unsigned)&(((({t} *)0)){chain}) + sizeof(((({t} *)0)){chain})"
+            prefix, mwcc = "\n".join(lines[:src.def_idx]), compiler_for(src.func)
+            probes = sorted(set(probes))
+            got = _probe_sizes(prefix, [end(t, c) for t, c in probes], mwcc)
+            retry = [(t, re.sub(r"(->|\.)\w+$", "", c)) for t, c in probes if got[end(t, c)] is None]
+            if retry:
+                got.update(_probe_sizes(prefix, [end(t, c) for t, c in retry], mwcc))
+            vals = [v for v in got.values() if v]
+            if vals:
+                need = max(need, -(-max(vals) // size))
+        for j in scan:
             for m in re.finditer(rf"(\(\s*\(\s*(?:const\s+)?(\w+)\s*\*\s*\)\s*)?\b(?:{alt})\b(\s*\)\s*)?\s*(\[|\+)", body[j]):
-                if m.group(1) and not m.group(3):
-                    continue
+                view = m.group(1) and m.group(3)  # ((T *)name)[..]; ((T *)name[..]) casts the element
                 k = m.end()
                 if m.group(4) == "[":
                     depth = 1
@@ -1649,7 +1726,7 @@ class Search:
                 top = _upper(expr, body, j, lo, 4, types)
                 if top is None:
                     continue
-                w = SCALAR_SIZES.get(m.group(2)) if m.group(1) else size
+                w = SCALAR_SIZES.get(m.group(2)) if view else size
                 if w:
                     need = max(need, -(-(top + 1) * w // size))
         return need
