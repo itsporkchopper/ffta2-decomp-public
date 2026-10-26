@@ -2701,3 +2701,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   source/diff and native branch-pair proof; independent second-agent audit
   also found no input, memory or call changes. Fresh score/check source-
   bound; draft remains unregistered.
+- Batch 977 (far-big, 0/1): A ROM that spills a value in a block where it
+  need not (here a call result stored to its slot and reloaded in only one
+  of two identical branches) plus a result variable that stays in the loop
+  variable's register at the exits means opt_lifetimes off: match.py align
+  on a lifetimes-off draft can show the structure exact even when the
+  score jumps (22 -> 159), because the whole residue is colouring. Under
+  opt_lifetimes off, a local the ROM colours after the params (here i9/r10
+  in r9/sl after params in reverse order) can be coloured first because
+  one of its early webs crosses calls; moving that early web (a flag
+  computed before the loop and tested once) into its own local fixed all
+  eight registers (159 -> 36). Declaration order, types, block scope and
+  register did not move it. Under opt_lifetimes off, two short-lived flags
+  swapped between r2 and lr matched as block-scoped initialised locals
+  inside each branch (`{ s32 a = (p10 != 0); s32 b = (wp->f8 == 2); f(...,
+  b, a, ...); }`), where function-level locals, inline expressions and
+  every name/type/order combination did not.
