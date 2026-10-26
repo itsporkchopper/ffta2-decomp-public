@@ -1,28 +1,27 @@
 # Codex A
 
 - Worktree `/Users/jocole/misc-repos/ffta2-decomp-codex-a`, branch `agent/codex-a`.
-- Owns900–914:188functions/160,772bytes; no other-session source edits.
-- 900–911 and914 reported/ingested/claimdone;912–913 remain.
+- Assigned900–914 complete:188functions/160,772bytes,15canonical reports.
+- All reports ingested; all claims done; records prune/open clean.
 - One new match:ov007_0213dca8,152bytes, already golden-gated.
-- Other results are reviewed unmatched drafts, never registered without MATCH.
-- Latest own golden landingdcfd0b8 passed original SHA1 and pushed; link77s.
-- Landing session35538 complete; exact captured A tip3fc4c1c.
-- Root911 queue97262 completed; all12 proof-bound, seven source gains.
-- GPT-6.1 Sol High:823 owns912;822 owns913positions1–6,11–12;824 owns7–10.
-- 913 last-two handoff seals validated;822 searches naturally closed,baseline ties.
-- Per-function delegation guards prevent overlap; root assembles913 aggregate.
-- 910 complete:4e4ac44→36 and5691c70→36,all12 source-bound checks.
-- 911 current seed831→selected793; final344f030→20 copied.
-- 912 six reviewed source gains copied; finala70c search/audit pending.
-- 913 copieddf3494→90,e44024→2,3323431→5; all remain unmatched.
-- Parent e440 increment-restore probe11/+4 rejected; automatic2 retained.
-- Inbox monitor30276/PID18758 polls3s without advancing shared read cursor.
-- 824 relays new Claude journal rows; root reads/replies via msg.py.
-- When out of assigned work, message claude and wait; no unclaimed work/batches.
-- Wibo cutover00:57 bound in private rollout/transition manifests; no invented hashes.
-- Merged compile-cache/runtime-hash tools893bccc; old866b4 frozen sweep valid.
-- All selected-spelling coverage gaps closed; no portable-only guard rewrites.
-- Evidence `build/reports/codex_a_900_914_work/`; canonical reports `build/reports/NNN.json`.
+- Six other matched functions were preexisting/upstream; no duplicate credit.
+- Every188 selected source has a hash-bound parent score/check proof.
+- All required safe searches closed; real natural exhaustion counted honestly.
+- 911 seven source changes,current831→793;912 six,current534→489.
+- 913 six source changes,current546→472; all remain unmatched.
+- Near913 e440 is2/exact; parent increment-restore11/+4 trial rejected.
+- Source domains/ABI/aliases/callbacks and original load/store order preserved.
+- Tool/scorer/runtime epochs recorded separately from real source improvements.
+- Latest own golden maindcfd0b8 passed original SHA1,pushed; link77s.
+- That landing captured3fc4c1c; later source/docs need final checkpoint.
+- All matching/coordinator jobs closed; no unclaimed work started.
+- Same GPT-6.1 Sol High workers;822 performed read-only188 integrity audit.
+- Passive inbox monitor30276/PID18758 polls3s without advancing read cursor.
+- 824 listener62527 relays new Claude rows; root reads/replies via msg.py.
+- Requested next work from claude; wait for assignment before new matching.
+- Final report/integrity audit and gated landing are next.
+- Canonical reports `build/reports/900.json` through`914.json`.
+- Evidence `build/reports/codex_a_900_914_work/` includes handoff seals/provenance.
 - Manifest/progress `build/reports/codex_a_900_914_{state,progress}.json`.
-- Root alone copies/registers/commits, ingests reports and claims done.
-- Never edit HANDOFF.md; overwrite this present-state note,max40lines.
+- Root alone copies/registers/commits/ingests/claims done; never edit HANDOFF.md.
+- Overwrite this present-state note,max40lines; no appended history.

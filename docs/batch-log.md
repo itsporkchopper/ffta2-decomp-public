@@ -2459,3 +2459,31 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   for866b4 before the escape fix landed. Tool/runtime epochs and wrapper
   cutover are recorded; no duplicate search credit for metadata-only
   updates.
+- Batch 912 (far, 0/12): All twelve chosen valid seeds received a serial
+  600-second-budget safe -j2 sweep; natural exhaustion is completion even
+  when runtime is shorter. Whole weighted/raw bests were read, lowest
+  VALID aligned score chosen, baseline wins valid aligned ties. Original
+  domains, aliases, call/MMIO order and inherited conditional-
+  initialization limitations are preserved. Historical and current tool-
+  epoch scores are source-hash-bound and reported separately; no repeated
+  sweep solely for diagnostics or scorer updates. Six selected draft
+  changes reduce current-scorer total534 to489; frozen542 differs by a
+  separately bound tool-epoch shift8. No new matches. Reject aad0
+  raw22/-28: compiled output omits four original global-pointer reloads
+  across byte/global writes; without a disjointness proof retain
+  baseline29/exact. Case10 bf1c captures the original once-loaded amount
+  before global stores instead of reloading afterward.
+- Batch 913 (far, 0/12): All12 functions received required600-second-
+  budget safe searches; three serial lanes after explicit hash-bound
+  handoffs, no overlapping function ownership or duplicate time/variant
+  credit.126576 new variants; sum of per-run elapsed times5438.302479s.
+  Six selected source changes reduce current-scorer total546 to472.
+  Historic tool shifts are recorded separately; no new matches. Lowest
+  valid aligned score chosen and baseline wins valid ties. For33234,
+  tableb04 minus two u16 entries resolves to original b00 image address,
+  restoring exact6/6 literal pool; bounded unescaped cn2 range0..120
+  permits u32. No portable object-bounds assertion. For e440,
+  clear/ID/bytes/payload store order is unchanged; increment hoist leaves
+  score2/exact. Restoring increment after copy alone regresses11/+4, so
+  retain automatic2. Preserve original saved global pointer across
+  callbacks in456c and fullword addressed output objects.
