@@ -21,6 +21,10 @@ set -e
 here=$(cd "$(dirname "$0")/.." && pwd)
 common=$(cd "$here" && cd "$(git rev-parse --git-common-dir)" && pwd)
 root=$(dirname "$common")   # the main checkout, wherever this runs from
+# Always land with main's copy of this script: a branch's copy may be older.
+if [ "$here" != "$root" ] && [ -f "$root/tools/land.sh" ]; then
+  exec sh "$root/tools/land.sh" "$@"
+fi
 push=0
 if [ "$1" = "--push" ]; then push=1; shift; fi
 if [ $# -eq 0 ]; then
