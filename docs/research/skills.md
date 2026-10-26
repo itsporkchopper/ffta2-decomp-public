@@ -12,6 +12,7 @@ skill first, and write a skill only for what they get wrong. Started
 | A: register swap, declaration order | func_ov003_02137538 pre-fix, 13 | 0 in 6 calls | diff -> regs -> guide -> `xray.py` "declare j before i" |
 | B: one moved instruction | func_020459b0 pre-fix, 2 | 0 in 4 calls | brief (board post gave the fix) and `xray.py sched` agreed |
 | C: split range vs constant temp | func_020fe260, 6 | 0 in ~23 calls | xray: the 5 is a codegen temp numbered above every local; held it in `u8 n` under `opt_propagation off`, moved the loop onto an unused local |
+| E: extend the xray hook (list spill code after insertspillcode) | tools task | done in 17 calls | kept host calls out of the hook, checked objects identical, selftest; landed as `xray.py passes` spill listing |
 | D: param must be colored first | func_020faea8, 9 | 0 in ~21 calls | xray: o had degree 12 like everything else; dropped `opt_lifetimes off` and param reuse so o's degree passed K, then ordered declarations |
 
 AGENTS.md, the guide's register/scheduling sections and brief's `xray:` /
@@ -33,5 +34,9 @@ tool output and guide recipes, not process:
 - `brief` ignored a SRC path (fixed); search's decl mode missed swaps
   inside one declaration (fixed).
 
-Conclusion so far: no new skill passes the test. The investment goes into
-xray hints and guide recipes.
+Conclusion: none of the five baselines (four matching tasks, one tools
+task) showed a failure a skill would fix; each finished, and the gaps
+they reported were tool output and guide recipes, now added. No skill was
+written. Candidates to test next: the integrator's procedure under
+today's changes (rnd hands improvements to the integrator, per-hash xray
+builds), and a Codex session's start-up (it has only the Ghidra skill).
