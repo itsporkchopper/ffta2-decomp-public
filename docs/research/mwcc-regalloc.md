@@ -170,9 +170,25 @@ and each cycle `selectinstruction` (0x4ff590) takes, among ready nodes
   it writes no register, 2 if it writes and reads registers, 4 if it
   writes without reading one (a constant load).
 
-ARM9 model (table 0x5e7650): single issue; an instruction holds the unit
-for its issue cycles (0x4f5f90: 1, loads 3, branches 3, ...); load
-latency is one more. `xray.py sched FUNC` logs every pick with its ready
+Machine model: the active table for this build is 0x5e761c (dumped per
+block; an earlier note named 0x5e7650 from a string next to it, which was
+wrong). Single issue; an instruction holds the unit for its issue cycles
+(0x4f5bd0 for ARM, 0x4f5d80 Thumb), and its edges carry its latency.
+Edges (0x4fefe0, 0x4feec0): read after write takes the producer's latency
+when the write is the instruction's first operand, else 0; write after
+read and write after write 0; an edge that already exists keeps its first
+latency. `xray.list_schedule` re-implements the pass and reproduces all 48
+after-allocation block schedules dumped from six drafts.
+
+After-allocation reschedule (banjo, func_ov011_0213f77c): when the ROM's
+order for a block differs from ours and our build scheduled that block
+only before allocation, `xray.py sched` simulates the after-allocation
+pass with the allocated registers' dependencies added; on the pre-fix
+draft it predicts the ROM's order exactly. The ROM's build had changed the
+block after coloring (a store written as a call argument kept a copy that
+coalescing removed: `f(8, self->b605 = 6, 1)`).
+
+`xray.py sched FUNC` logs every pick with its ready
 candidates and keys (hooks at 0x4ff7bb, 0x4ff8e8, 0x4ff824) and, per
 block, explains the first pair in the opposite order to the ROM: which
 key decided, or which dependency kept the ROM's first instruction from

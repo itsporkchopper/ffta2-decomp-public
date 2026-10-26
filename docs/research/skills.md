@@ -18,7 +18,21 @@ these. Tool gaps the runs exposed, fixed on main: `match.py brief FUNC SRC`
 ignored SRC; search.py's decl mode could not reorder names inside one
 `s32 i, j, k;` declaration.
 
-## Next
+| C: split range vs constant temp | func_020fe260, 6 | 0 in ~23 calls | xray: the 5 is a codegen temp numbered above every local; held it in `u8 n` under `opt_propagation off`, moved the loop onto an unused local |
+| D: param must be colored first | func_020faea8, 9 | 0 in ~21 calls | xray: o had degree 12 like everything else; dropped `opt_lifetimes off` and param reuse so o's degree passed K, then ordered declarations |
 
-- Harder register cases (func_020fe260: a split live range against a
-  codegen temp; func_020faea8: param and local both need moving).
+C and D were on the guide's "Still open" list; both matched without a
+skill (handed to the integrator). What the agents said they lacked is
+tool output and guide recipes, not process:
+
+- xray had no hint for a constant temp ("hold the constant in a variable
+  under `opt_propagation off`") or for reaching degree K ("a vreg whose
+  degree reaches K is colored first; reusing params under lifetimes off
+  keeps every degree equal").
+- The order of `@N` numbers across different variables is unknown (C had
+  to try variables).
+- `brief` ignored a SRC path (fixed); search's decl mode missed swaps
+  inside one declaration (fixed).
+
+Conclusion so far: no new skill passes the test. The investment goes into
+xray hints and guide recipes.
