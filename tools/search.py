@@ -1048,14 +1048,13 @@ def focus_lines(func: str, text: str, outdir: Path, mwcc: str, window: int) -> s
     f = outdir / "tmp" / "focus.c"
     f.write_text(text)
     try:
-        ok, diffs, _ = srclines.differing(func, f, mwcc)
+        ok, by_line, _, _ = srclines.attribute(func, f, mwcc)
         if ok:
             return set()
-        rows = srclines.line_table(func, f, mwcc, syms[func].mode == "thumb")
     finally:
         f.unlink(missing_ok=True)
     lines = text.split("\n")
-    flagged = {srclines.line_at(rows, off) for off, _, _ in diffs} - {None}
+    flagged = set(by_line) - {0}
     out = set()
     for ln in flagged:
         for k in range(max(1, ln - window), min(len(lines), ln + window) + 1):
