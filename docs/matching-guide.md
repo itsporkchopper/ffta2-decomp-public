@@ -715,10 +715,12 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 - Slot order (StackFrame.c's assign_locals_to_memory, checked on ARM):
   passes by size, objects of at most 1, 2, 4, 8, ... 512 bytes, then the
-  rest; each pass takes the locals list in order (newest first: spill
-  temporaries, then declared locals, last-declared first) from offset 0
-  up. So a smaller object sits lower, the later-declared of two same-size
-  objects sits lower, and spill slots sit below locals of their size.
+  rest; each pass takes the locals list in order (declared locals
+  last-declared first) from offset 0 up. So a smaller object sits lower
+  and the later-declared of two same-size locals sits lower. Unnamed
+  slots (spill temporaries) fall where their list place puts them, not
+  always below the locals. `python3 tools/xray.py slots FUNC` maps each
+  of our slots to the ROM's.
 - A stack-slot swap can depend on narrow callee parameters and the
   local's declaration type together. In func_020663d0, y was already
   assigned `(u8)`; use the verified byte callee arguments, then declare

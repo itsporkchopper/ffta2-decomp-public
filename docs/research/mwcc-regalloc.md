@@ -165,6 +165,10 @@ sp.c variants) agree: `int a, b, c` with all three address-taken gives c
 sp+0, b +4, a +8; `u8 a; s32 b; u16 c` gives a +0, c +2, b +4 in either
 declaration order; `char x[8]; int a; char y[3]` gives y +0, a +4, x +8;
 two spilled temps took +0 and +4 below `char buf[3]` +8 and `int t` +12.
+But in func_020c4f6c an unnamed 4-byte slot (0x34) sits above the
+first-declared spilled local (base0, 0x30), so where spill temporaries
+enter the list is not settled. `xray.py slots FUNC` shows our slot to
+ROM slot mapping with the variable names from -g.
 
 ## The instruction scheduler
 
