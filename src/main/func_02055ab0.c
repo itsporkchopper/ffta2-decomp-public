@@ -123,17 +123,14 @@ s32 func_02055ab0(A *a, u8 *b)
     { s32 mode = a->f10;
     o->f684 = mode;
     r = func_02055550(p20, mode); }
-    { s32 alloc_kind;
     o->b907 = a->f48b4 & 1;
-    alloc_kind = 3;
     o->f67c = a->f0;
     o->f678 = a->f4;
     o->f680 = a->f8;
     {
-        s32 t = a->b1a;
+        u8 t = a->b1a;
         o->b68d = t;
-        o->f81c = (s32)func_02086094(alloc_kind, (t + 2) << 3);
-    }
+        o->f81c = (s32)func_02086094(3, (t + 2) << 3);
     }
     i = 0;
     goto cx;
@@ -255,6 +252,7 @@ cj:
         o->g[1].b2 = 1;
     }
     LB(9, i) {
+        s32 x;
         Q *q = p20[i];
         s32 w, h;
         x = QX(q) << 12;
@@ -271,6 +269,7 @@ cj:
         o->e[i].w24 = y;
     } LE(9, i, i++, i < 9)
     LB(10, i) {
+        s32 x;
         Q *q = p14[i];
         s32 w, h;
         x = QX(q) << 12;
@@ -287,6 +286,7 @@ cj:
         o->f[i].w24 = y;
     } LE(10, i, i++, i < 3)
     LB(11, i) {
+        s32 x;
         Q *q = pc[i];
         s32 w, h;
         x = QX(q) << 12;
