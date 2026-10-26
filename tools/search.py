@@ -34,7 +34,11 @@ Modes, in the order they run:
           inlining a temp assigned once and read on one later line (with
           and without its declaration); a duplicate of a store, right
           after it or copied earlier in its block; an `extern T x;` as
-          `extern T x[];` indexed [0]; an `|=`/`&=` constant split in two
+          `extern T x[];` indexed [0]; an `|=`/`&=` constant split in two;
+          a local whose every use is `v + K` gets K folded into its
+          assignment as one constant, when the base has v's type (mwcc
+          splits a non-immediate offset only for the folded form; this
+          matched func_02098fec, 8 -> 0, and cut func_020bdd30 14 -> 6)
 
 Focus: --focus [W] runs `match.py lines` on the input first and lets the
 order mode move only lines within W (default 3) source lines of a line
@@ -900,6 +904,58 @@ class Search:
                     vx, vy = (x, y) if op == "|=" else (~x & 0xffffffff, ~y & 0xffffffff)
                     l2 = lines[:i] + [f"{ind}{lhs} {op} {vx:#x};", f"{ind}{lhs} {op} {vy:#x};"] + lines[i + 1:]
                     out.append(("\n".join(l2), f"split {op} constant at line {i + 1}"))
+        # 6. fold `v + K` uses into v's single assignment, as one constant
+        #    (`v = base + K1; ... v + K ...` -> `v = base + (K1 + K); ... v ...`)
+        #    only when base has v's declared type, so the arithmetic is unchanged
+        decl_re = r"^\s*((?:const\s+)?[A-Za-z_]\w*(?:\s*\*+)?)\s*{}\s*;"
+        whole = "\n".join(lines)
+
+        def type_of(name: str) -> str | None:
+            mm = re.search(rf"extern\s+((?:const\s+)?[A-Za-z_]\w*(?:\s*\*+)?)\s*{name}\s*\(", whole)
+            if mm is None:
+                mm = re.search(rf"((?:const\s+)?[A-Za-z_]\w*(?:\s*\*+)?)\s*\b{name}\s*[;,)=]", whole)
+            return " ".join(mm.group(1).split()) if mm else None
+
+        for i in body:
+            st = strip_comment(lines[i]).strip()
+            mm = re.fullmatch(r"([A-Za-z_]\w*)\s*=\s*([^=;][^;]*);", st)
+            if not mm or infos[i].barrier:
+                continue
+            var, expr = mm.group(1), mm.group(2).strip()
+            if var not in locs or var in params:
+                continue
+            dline = next((j for j in body if re.match(decl_re.format(var), lines[j])), None)
+            if dline is None:
+                continue
+            ty = " ".join(re.match(decl_re.format(var), lines[dline]).group(1).split())
+            em = re.fullmatch(r"(.*?)\s*\+\s*(0x[0-9a-fA-F]+|\d+)", expr)
+            base, k1 = (em.group(1).strip(), int(em.group(2), 0)) if em else (expr, 0)
+            bm = re.fullmatch(r"\(\s*((?:const\s+)?[A-Za-z_]\w*\s*\**)\s*\)\s*[A-Za-z_]\w*", base) or \
+                re.fullmatch(r"([A-Za-z_]\w*)\s*\(.*\)", base) or re.fullmatch(r"([A-Za-z_]\w*)", base)
+            if bm is None:
+                continue
+            bty = " ".join(bm.group(1).split()) if base.startswith("(") else type_of(bm.group(1))
+            if bty is None or bty.replace(" ", "") != ty.replace(" ", ""):
+                continue
+            pat = re.compile(rf"\b{var}\b")
+            others = [j for j in body if j not in (i, dline) and pat.search(strip_comment(lines[j]))]
+            ks, ok = set(), bool(others)
+            for j in others:
+                t = strip_comment(lines[j])
+                found = re.findall(rf"\b{var}\s*\+\s*(0x[0-9a-fA-F]+|\d+)\b(?!\s*[\[(*/%])", t)
+                if len(found) != len(pat.findall(t)) or re.search(rf"&\s*{var}\b", t):
+                    ok = False
+                    break
+                ks.update(int(k, 0) for k in found)
+            if not ok or len(ks) != 1:
+                continue
+            k = ks.pop()
+            l2 = lines[:]
+            ind = lines[i][:len(lines[i]) - len(lines[i].lstrip())]
+            l2[i] = f"{ind}{var} = {base} + {k1 + k:#x};"
+            for j in others:
+                l2[j] = re.sub(rf"\b{var}\s*\+\s*(0x[0-9a-fA-F]+|\d+)\b", var, l2[j])
+            out.append(("\n".join(l2), f"fold +{k:#x} into {var}'s assignment (line {i + 1})"))
         return out
 
     def mutate(self, text: str, cost: int, rounds: int = 3) -> tuple[str, int]:
