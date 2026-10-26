@@ -128,8 +128,7 @@ s32 func_ov011_0213f77c(Self *self) {
                     v = func_020b4e18(*self->p6c, 0x12) + 0x1770;
                     data_02131b86 = v;
                     func_ov011_0213dc54(self);
-                    self->b605 = 6;
-                    func_02084af8(8, 6, 1);
+                    func_02084af8(8, self->b605 = 6, 1);
                 }
                 break;
             }
