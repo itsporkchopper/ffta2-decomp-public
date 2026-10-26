@@ -120,6 +120,14 @@ def report(func: str):
                     print(f"  xray: {line} (xray.py {func}: why, and what-if fixes)")
             except SystemExit:
                 pass
+        if v in ("schedule", "mixed") and shutil.which("clang"):
+            import xray
+            try:
+                line = xray.sched_summary(func)
+                if line:
+                    print(f"  sched: {line} (xray.py sched {func})")
+            except SystemExit:
+                pass
         if v == "size":
             g = ROOT / "build/ghidra/c" / f"{func}.c"
             print("  size differs: structural; read the asm" + (f" and {g.relative_to(ROOT)}" if g.exists() else ""))

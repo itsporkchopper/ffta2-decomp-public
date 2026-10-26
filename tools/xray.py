@@ -37,7 +37,9 @@ docs/research/mwcc-regalloc.md) and removing one or two overlaps (the
 ROM's code does not keep those values live together).
 """
 from __future__ import annotations
+import contextlib
 import difflib
+import io
 import os
 import re
 import struct
@@ -809,6 +811,28 @@ def why(d: dict, x: dict, y: dict) -> str:
     if x["rank"] != y["rank"]:
         return f"lower opcode rank ({x['rank']} < {y['rank']})"
     return "all keys equal; it comes first in program order (source order)"
+
+
+def sched_summary(func: str) -> str:
+    """One line for match.py brief: the first explained inversion."""
+    if compiler_for_func(func) != "2.0/sp1p5":
+        return ""
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        sched_report(func, None)
+    lines = out.getvalue().splitlines()
+    for k, l in enumerate(lines):
+        if l.startswith("ours puts"):
+            first = l.split("ours puts", 1)[1].strip()
+            second = lines[k + 1].split("before", 1)[1].strip()
+            at = next((i for i in range(k + 3, min(k + 6, len(lines))) if lines[i].startswith("cycle")), None)
+            if at is None:
+                return f"{first!r} before {second!r}"
+            reason = lines[at].split(": ", 1)[1]
+            if reason.endswith("it waits for") and at + 1 < len(lines):
+                reason += " " + lines[at + 1].strip()
+            return f"{first!r} before {second!r}: {reason}"
+    return ""
 
 
 def sched_report(func: str, src: Path | None) -> int:
