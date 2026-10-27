@@ -11,9 +11,10 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Fourth func_0205c6bc audited/committed, raw 41/exact unchanged; full 600.263 seconds/27,106 new.
 - Fifth func_0205c904 audited/committed c0eacb5c, raw 33/exact unchanged; natural 487.375 seconds/24,244 new.
 - Sixth func_0205e280 audited/committed 08c198d4, raw 24/exact versus initial 21; full 600.346 seconds/20,181 new.
-- Current: seventh func_02065780 d840fad0 raw 102/exact versus initial 105/-12; default 600/j2 running.
-- Owned PGID 59211/session 2894; 48 preferred type fixtures and eight identical extent fixtures pass.
-- Only same-order declaration splitting and r8 flag values one/three narrowed; eighth intake read-only.
+- Seventh func_02065780 audited/committed 9b7907eb, raw 105/-12 to 99/exact; full 603.487 seconds/21,598 new.
+- Current: eighth func_02071d24 correctness preflight; raw 75 combined spelling rejected versus initial 22/exact.
+- Bounded per-edit arithmetic/fence isolation; preserve arrays SP+0x54/+0x84 and saved-r4 overrun geometry.
+- All prior owned jobs closed; no own search or landing active.
 - Sixth native quotient/remainder ABI and counter wrap retained; explicit +3 cost, no matching gain.
 - Seventh external x:s8 truncates full signed16 input; rejected. tx/tz remain byte-payload-safe, not byte-range-bounded.
 - Fifth frame/collector guards pass; cx/cy freezes conservative, nx/ny signed conversion required.
@@ -24,7 +25,7 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Review actual/reachable types, params, mutations, domains, helper ABI, alias order and conditional slots before launch.
 - Preserve source, recursive tools, runtime/compiler binaries and helpers through final validation; default53, no override.
 - Type range alone is insufficient: protect usual arithmetic conversions around signed division/shifts/comparisons.
-- Main source-only merge bcf9e927; all twelve hashes preserved; unsigned-cast summary read, type tests: 21 pass.
+- Main records-only merge a36fd7b2; all twelve hashes preserved; unsigned-cast summary read, type tests: 21 pass.
 - New literal-pool/static-inline/lifetime research read; worker has the full epoch patch.
 - Batch 998 landed/pushed 10a68b513d85b204ddb285313ac417c03deba4e7; golden ROM and remote/source hashes verified.
 - Its twelve unmatched drafts total raw 499 to 502, explicit sixth correctness cost; second restored eight bytes.
