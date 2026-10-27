@@ -73,7 +73,8 @@ The matching owner registered and landed it on main in `b1d1e2f`.
 
 In the original draft, the product's final use precedes a square result in the input
 to the first schedule. The original scheduler moves the square before that use,
-creating an interference edge. The product then has degree 15 with K=14 and waits
+creating an interference edge. In the successful allocation graph, the product
+has degree 15 with K=14 and waits
 until the second simplify sweep. Final ROM instruction order alone cannot tell
 us the graph that its compiler allocated. Turning off the verified CSE option
 removes five CSE carriers but leaves the generated ARM code and this overlap
@@ -82,8 +83,8 @@ unchanged. It does not solve the rotation.
 A fresh fixed-graph inverse-order experiment motivated a source experiment,
 but the observed winner realizes a different valid order from that hypothetical
 permutation. The simpler source's bx/ax values are v45/v46, ahead of product v47.
-Both the baseline
-and winner retain the product-square interference edge and initial degree 15.
+Both the baseline and winner retain the product-square interference edge and
+degree 15 at the start of their successful allocation graph.
 The baseline's product v40 is scanned before those neighbors and waits until
 sweep 2. In the winner they are already removed at the product's first scan:
 its effective degree is 13, below K=14, so it is pushed in sweep 1 and receives r3.
@@ -115,7 +116,7 @@ including the propagation control and the separate staging ablations.
 
 ## Grouping frame objects changes a scheduling edge: func_02056fb4
 
-The current `func_02056fb4` difference is a zero versus an allocation-added stack
+The original `func_02056fb4` difference is a zero versus an allocation-added stack
 reload, rather than the older guide's shift/OR example. In the traced post-RA
 schedule the reload's latest/height values are 0/5, versus 1/4 for the zero, so
 the reload wins before a program-order tie is considered. All six topological
@@ -145,7 +146,7 @@ first. Reverse coloring then places values in fp and data in sl, as required.
 The private candidate is
 `src/guide-cases/init-fresh/func_02056fb4-group-frame-bases.c`, SHA-256
 `c02d8937a424eb82b87453f5e949e7a71910c0b3d39d0b97221d3978ae16bfbc`.
-It has been sent to the matching owner. Four independent whole-ELF-neutral
+The matching owner registered and landed it in `bea7c89`. Four independent whole-ELF-neutral
 controls replay eight allocator graphs, four slot events, 64 post-RA blocks and
 723 picks. The dependency and changed zero height are asserted for every grouped
 control. The full internal alias predicate remains outside this reconstruction.
