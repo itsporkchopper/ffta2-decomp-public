@@ -69,6 +69,7 @@ def _hook_key() -> str:
 
 OUT_DIR = ROOT / "build/xray/2.0/sp1p5"  # + hook key, see out_dir()
 WIBO = ROOT / "tools/bin/wibo"
+FLT_MAX = struct.unpack("<f", bytes.fromhex("ffff7f7f"))[0]
 
 # Calls in colorinstructions (0x513ca0) that the hook takes over:
 # (address of the e8 call, original target, hook symbol).
@@ -422,10 +423,18 @@ def simulate(p: Pass, number=None, drop=(), info=None, late=()) -> "tuple[list, 
         if not left:
             break
         # Spill candidate: lowest cost/degree; the scan built the list in
-        # reverse and ties keep the first seen there.
+        # reverse and ties keep the first seen there (the highest vreg).
+        # Scores as in simplifygraph (mwccarm-spills.md): protected nodes at
+        # the binary32 constants FLT_MAX (flag 0x80) and FLT_MAX/2 (0x400);
+        # the cost/degree quotient stays in the x87 stack, so it is compared
+        # exactly (binary64 here), not rounded to binary32.
         def score(v):
             f = nodes[v]["flags"]
-            return float("inf") if f & 0x480 else nodes[v]["cost"] / max(deg[v], 1)
+            if f & 0x80:
+                return FLT_MAX
+            if f & 0x400:
+                return FLT_MAX / 2
+            return nodes[v]["cost"] / max(deg[v], 1)
         best = None
         for v in reversed(left):
             if best is None or score(v) < score(best):
