@@ -137,7 +137,15 @@ WIDE_TYPES = {
     "u32": ["unsigned long"],
 }
 STMT_KEYWORDS = {"return", "goto", "case", "else", "do", "sizeof", "if", "while", "for", "switch"}
-LOCAL_INT_RE = re.compile(r"^\s*(?:register\s+)?(" + "|".join(INT_TYPES) + r")\s+([A-Za-z_]\w*)\s*(=|;)")
+# An integer type spelled with C keywords (`int`, `unsigned`, `short int`,
+# `unsigned long`) or as one of INT_TYPES; int and long are 32-bit here.
+INT_SPELLING = (r"\b(?:(?:(?:un)?signed\s+)?(?:short|long)(?:\s+int)?|(?:un)?signed(?:\s+int)?|int|"
+                + "|".join(INT_TYPES) + r")\b")
+LOCAL_INT_RE = re.compile(r"^\s*(?:register\s+)?(" + INT_SPELLING + r")\s+([A-Za-z_]\w*)\s*(=|;)")
+# A type made only of builtin keywords: `unsigned x` declares x.
+BUILTIN_TYPE_RE = re.compile(r"^\s*(?:(?:const|volatile|register|static)\s+)*"
+                             r"(?:(?:unsigned|signed|short|long|int|char|float|double)\b\s*)+"
+                             r"(?:(?:const|volatile)\b\s*)*")
 KEYWORDS = {"if", "else", "while", "for", "do", "switch", "case", "default", "return", "goto",
             "break", "continue", "sizeof", "struct", "union", "enum", "typedef", "const",
             "volatile", "register", "static", "extern", "unsigned", "signed", "void", "char",
@@ -147,6 +155,35 @@ BARRIER_RE = re.compile(r"[{}]|^\s*\w+\s*:(?!:)|^\s*(case|default)\b|\b(goto|ret
                         r"while|for|do|switch|volatile|asm)\b|^\s*#")
 DECL_RE = re.compile(r"^\s*((?:const|volatile|register|static|unsigned|signed|struct|union)\s+)*"
                      r"[A-Za-z_]\w*(?:\s+|\s*\*+\s*)[A-Za-z_*]")
+
+
+def int_canonical(spelling: str) -> str:
+    """The INT_TYPES name of an INT_SPELLING match."""
+    if spelling in INT_TYPES:
+        return spelling
+    words = spelling.split()
+    return ("u" if "unsigned" in words else "s") + ("16" if "short" in words else "32")
+
+
+def int_spellings(line: str):
+    """(start, end, spelling) of each integer type in `line`, skipping the
+    partial words of `long long`, `long double` and `(un)signed char`."""
+    for m in re.finditer(INT_SPELLING, line):
+        before = re.search(r"([A-Za-z_]\w*)\s*$", line[:m.start()])
+        after = re.match(r"\s*([A-Za-z_]\w*)", line[m.end():])
+        if before and before.group(1) in ("long", "short", "signed", "unsigned") \
+                or after and after.group(1) in ("long", "short", "int", "char", "double"):
+            continue
+        yield m.start(), m.end(), m.group(0)
+
+
+def decl_type_end(stmt: str) -> int:
+    """End of the type at the start of a declaration statement."""
+    b = BUILTIN_TYPE_RE.match(stmt)
+    if b and re.match(r"\s*[A-Za-z_*]", stmt[b.end():]):
+        return b.end()
+    return re.match(r"^\s*(?:(?:const|volatile|register|static|unsigned|signed|struct|union)\s+)*"
+                    r"[A-Za-z_]\w*", stmt).end()
 ASSIGN_RE = re.compile(r"(<<=|>>=|[+\-*/%&|^]=|(?<![=!<>])=(?!=))")
 IDENT_RE = re.compile(r"(?<![\w.>])([A-Za-z_]\w*)(?!\w)")
 
@@ -714,12 +751,10 @@ def escaped_names(text: str, body: list[str]) -> set[str]:
 
 
 def declared_names(stmt: str) -> list[str]:
-    m = DECL_RE.match(stmt)
-    if not m:
+    b = BUILTIN_TYPE_RE.match(stmt)
+    if not (DECL_RE.match(stmt) or b and re.match(r"\s*\**\s*[A-Za-z_]", stmt[b.end():])):
         return []
-    first = re.match(r"^\s*(?:(?:const|volatile|register|static|unsigned|signed|struct|union)\s+)*[A-Za-z_]\w*",
-                     stmt)
-    rest = stmt[first.end():]
+    rest = stmt[decl_type_end(stmt):]
     names = []
     for d in _depth0_split(rest, ","):
         d = d.split("=")[0].split("[")[0].replace("*", " ").strip()
@@ -855,9 +890,8 @@ def split_decls(lines: list[str], body: tuple[int, int]) -> list[str]:
         s = strip_comment(l).strip()
         if s.endswith(";") and s.count(";") == 1 and declared_names(s[:-1]) and len(declared_names(s[:-1])) > 1 \
                 and "(" not in s and "{" not in s:
-            first = re.match(r"^\s*(?:(?:const|volatile|register|static|unsigned|signed|struct|union)\s+)*"
-                             r"[A-Za-z_]\w*", s)
-            ty, rest = s[:first.end()], s[first.end():-1]
+            end = decl_type_end(s)
+            ty, rest = s[:end].rstrip(), s[end:-1]
             indent = l[:len(l) - len(l.lstrip())]
             for d in _depth0_split(rest, ","):
                 out.append(f"{indent}{ty} {d.strip()};")
@@ -1081,37 +1115,41 @@ class Search:
         skip = escaped | self.freeze
 
         def cands(cur: str, i: int) -> list[str]:
+            canon = int_canonical(cur)
             if wide:
-                return [t.replace("{E}", f"SEARCH_W{i}") for t in WIDE_TYPES.get(cur, [])]
-            return [t for t in INT_TYPES if t != cur]
+                return [t.replace("{E}", f"SEARCH_W{i}") for t in WIDE_TYPES.get(canon, [])
+                        if t != " ".join(cur.split())]
+            return [t for t in INT_TYPES if t != canon]
 
         slots = []
         if not wide:
             for i in range(src.def_idx, src.body[0]):
                 line = strip_comment(lines[i])
                 fpos = line.find(self.func) if i == src.def_idx else -1
-                for m in re.finditer(r"\b(" + "|".join(INT_TYPES) + r")\b", line):
-                    if 0 <= fpos and m.start() < fpos:
+                for start, end, spelled in int_spellings(line):
+                    if 0 <= fpos and start < fpos:
                         if not self.type_params:
                             continue
                         seg = line[:fpos]  # return type
                         name = None
                     else:
-                        a = max(line.rfind(",", 0, m.start()), line.rfind("(", 0, m.start())) + 1
-                        ends = [x for x in (line.find(",", m.end()), line.find(")", m.end())) if x >= 0]
+                        a = max(line.rfind(",", 0, start), line.rfind("(", 0, start)) + 1
+                        ends = [x for x in (line.find(",", end), line.find(")", end)) if x >= 0]
                         seg = line[a:min(ends) if ends else len(line)]
                         ids = re.findall(r"[A-Za-z_]\w*", seg)
                         name = ids[-1] if ids else None
                     if "*" in seg or "[" in seg or (name is not None and name in skip):
                         continue
                     if self.type_params:
-                        slots.append((i, m.start(), m.end(), m.group(1), cands(m.group(1), i)))
-                    elif m.group(1) in ("u32", "s32"):
-                        slots.append((i, m.start(), m.end(), m.group(1), list(NARROW_PARAM_TYPES)))
+                        slots.append((i, start, end, spelled, cands(spelled, i)))
+                    elif int_canonical(spelled) in ("u32", "s32"):
+                        slots.append((i, start, end, spelled, list(NARROW_PARAM_TYPES)))
         stack: list[bool] = []  # brace scopes in the body; True = aggregate definition
         for i in range(*src.body):
             s = body[i - src.body[0]]
             m = None if any(stack) else LOCAL_INT_RE.match(s)
+            if m and (m.end(1), m.group(1)) not in {(e, t) for _, e, t in int_spellings(s)}:
+                m = None  # `long long x`, `unsigned char c`
             if m and s.count(";") == 1 and m.group(2) not in skip and counts.get(m.group(2)) == 1 \
                     and len(declared_names(s.strip().rstrip(";"))) == 1:
                 c = cands(m.group(1), i)
