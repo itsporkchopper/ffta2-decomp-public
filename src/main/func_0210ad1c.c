@@ -29,9 +29,9 @@ extern void func_0204abc8(u8 *d, u32 s);
 extern void func_0204ac60(u8 *d, u8 *s, u32 t);
 extern BOOL func_02048a78(u32 id);
 
-void func_0210ad1c(u32 base, u32 h, u32 id, u8 *dst)
+void func_0210ad1c(u32 base, u32 incoming_h, u32 id, u8 *dst)
 {
-    Obj *d;
+    u32 h;
     s32 ok;
     Ent *e = 0;
     s32 i;
@@ -40,10 +40,18 @@ void func_0210ad1c(u32 base, u32 h, u32 id, u8 *dst)
     Obj *a;
     u32 sz = 0;
     Obj *c;
+    Obj *d;
     Obj *p;
+    h = incoming_h;
     if (id != 0 && id < 0x19c) ok = 1; else ok = 0;
     if (ok != 0) e = func_020cb3bc(id);
-    for (i = 0; i < 4; i++) ((Obj **)h)[i]->b27 = 1;
+    i = 0;
+    goto initial_loop_test;
+initial_loop_body:
+    ((Obj **)h)[i]->b27 = 1;
+    i++;
+initial_loop_test:
+    if (i < 4) goto initial_loop_body;
     a = ((Obj **)h)[0];
     b = ((Obj **)h)[1];
     c = ((Obj **)h)[2];
@@ -58,12 +66,12 @@ void func_0210ad1c(u32 base, u32 h, u32 id, u8 *dst)
     p->f18 = base;
     func_020b02dc(p, h, sz);
     p->f8 |= 0x400000;
-    if (h != 0) base += func_0204aa60(h) << 6;
+    if (h != 0) base += (u32)func_0204aa60(h) << 6;
     if (h != 0) h = func_0204b328(h);
     b->f18 = base;
     func_020b02dc(b, h, 0);
     b->f8 |= 0x400000;
-    if (h != 0) base += func_0204aa60(h) << 6;
+    if (h != 0) base += (u32)func_0204aa60(h) << 6;
     if (h != 0) h = func_0204b328(h);
     d->f18 = base;
     func_020b02dc(d, h, 0);
@@ -90,13 +98,13 @@ void func_0210ad1c(u32 base, u32 h, u32 id, u8 *dst)
             h = func_020850f8((u16)(e->b12 + 0x46c4), 0, &sz);
             func_020b02dc(d, h, sz);
         }
-        if (h != 0) base += func_0204aa60(h) << 6;
+        if (h != 0) base += (u32)func_0204aa60(h) << 6;
         c->f18 = base;
         func_020b02dc(c, dst, sz);
     } else {
         if (id >= 0x19c && id < 0x1af) ok = 1; else ok = 0;
         if (ok != 0) {
-            if (h != 0) base += func_0204aa60(h) << 6;
+            if (h != 0) base += (u32)func_0204aa60(h) << 6;
             c->f18 = base;
             func_020b02dc(c, func_020850f8(0x4686, 0, &sz), sz);
         } else {

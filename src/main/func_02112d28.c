@@ -99,27 +99,27 @@ extern void func_02053788(s32, void *);
 extern void func_020e0b90(s32);
 extern void func_0205361c(s32 *);
 
-#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 #pragma opt_common_subs off
 s32 func_02112d28(u8 *o)
 {
     W w;
     s32 mA;
     s32 mB;
+    s32 *pA;
     s32 mC;
     u8 i;
     u32 bb;
     u32 cc;
     s32 v;
-    s32 st;
-    s32 d;
+    u8 *pbuf;
+    s32 *pf;
     s32 idx;
     s32 k;
     s32 last;
     s32 *pB;
-    s32 *pf;
-    s32 *pA;
-    u8 *pbuf;
+    s32 st;
+    s32 d;
     u16 *pc;
 
     w.h1 = -1;

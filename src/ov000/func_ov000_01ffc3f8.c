@@ -114,8 +114,10 @@ void func_ov000_01ffc3f8(Src *p, u32 a1, s32 *pos, u16 *a2, u16 a3, s32 *a4, u32
     r4->f48 = pos[1];
     if (func_020f97d8() != 0) {
         v = pos[2];
-        if (_dflt(v) != 81920.0) goto add;
+        if (_dflt(v) == 81920.0) goto plain;
+        goto add;
     }
+plain:
     r4->f4c = pos[2];
     goto done;
 add:
@@ -129,13 +131,13 @@ done:
     r4->f58 = 0x22232220;
     r4->f70 = 0x232223;
     r4->f5c = a3;
-    r4->f60 = pk(a4[1], a4[0]);
+    r4->f60 = pk(a4[1], ((volatile s32 *)a4)[0]);
     r4->f64 = a2[0] | ((u32)a2[1] << 16);
     r4->f68 = a2[2];
-    r4->f6c = pk(a4[4], a4[3]);
+    r4->f6c = pk(a4[4], ((volatile s32 *)a4)[3]);
     r4->f74 = a2[3] | ((u32)a2[4] << 16);
     r4->f78 = a2[5];
-    r4->f7c = pk(a4[7], a4[6]);
+    r4->f7c = pk(a4[7], ((volatile s32 *)a4)[6]);
     r4->f80 = a2[6] | ((u32)a2[7] << 16);
     r4->f84 = a2[8];
     r4->f88 = data_027e1174[0];

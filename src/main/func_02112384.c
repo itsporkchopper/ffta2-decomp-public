@@ -12,7 +12,16 @@ typedef struct {
 } G;
 
 extern struct { u8 pad[4]; u16 f4; } data_02132634;
-extern G data_02132704;
+extern struct {
+    u8 pad0[0x14];
+    s32 f14;
+    s32 f18;
+    s32 f1c;
+    u8 pad1[0x1c];
+    s32 f3c;
+    s32 f40;
+    s32 f44;
+} data_02132704;
 extern const u8 data_0211e894[];
 extern u16 *func_020cb3bc(u32);
 extern u8 *func_020cb888(u32);
@@ -25,6 +34,7 @@ extern void func_02009650(s32, void *, s32);
 extern void func_020835f8(s32, s32, void *, s32);
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 #pragma opt_propagation off
 void func_02112384(void)
 {
@@ -63,11 +73,11 @@ body:
         q4 = q[4];
         if (((s32)i >> 2) & 1) {
             m = ((s32)i >> 3) * 0xc0;
-            o0 = m + ((i << 29) >> 25) + 0x40;
+            o0 = m + (((u32)i << 29) >> 25) + 0x40;
             sel = 1;
         } else {
             m = ((s32)i >> 3) * 0xc0;
-            o0 = m + ((i << 29) >> 25);
+            o0 = m + (((u32)i << 29) >> 25);
             sel = 0;
         }
         o1 = o0 + 0x40;
