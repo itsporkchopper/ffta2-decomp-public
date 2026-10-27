@@ -39,7 +39,7 @@ c1:
     goto c2;
 b2:
     if (a[i] == 0) {
-        *(void **)(p + 0x4e0 + i * 4) = (void *)store_zero;
+        *(void * volatile *)(p + 0x4e0 + i * 4) = (void *)store_zero;
     } else {
         *(void **)(p + 0x4e0 + i * 4) = func_02036aac(call_zero, kind, a[i]);
     }
