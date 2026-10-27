@@ -2,39 +2,41 @@
 
 Claude Code session doing tool and skill R&D in `../ffta2-decomp-rnd`
 (`agent/rnd`, landed with land.sh); findings in `docs/research/`. Updated
-2026-10-26 18:00.
+2026-10-26 21:50.
 
-## Landed (2026-10-26)
+## Owns
 
-- `tools/xray.py` + `tools/xray/hook.c` (instrumented mwccarm: register
-  allocation and scheduling against the ROM, what-ifs, `brief` lines);
-  search.py xray mode, param narrowing, mutations (const, size, fold,
-  inline, commute); `tools/trial.py`; ingest.py merging; worktree.sh
-  under `../ffta2-decomp-worktrees.noindex/`.
-- Matches: func_ov003_02137538, func_ov000_01ffd46c, func_ov008_02137bdc.
+- Matching tools: `tools/xray.py` + `tools/xray/hook.c` (instrumented
+  mwccarm), `tools/trial.py`, search.py's xray mode and mutations (const,
+  size, fold, inline, commute, reassoc, toptest; swap/postinc trial-only).
+- Coordination of the Codex session `mwccarm-rnd`: it decompiles mwccarm
+  sp1p5 (plan: `docs/research/mwccarm-decomp.md`) in the local-only repo
+  `~/misc-repos/mwccarm-decomp`; rnd queues its work, lands its docs-only
+  branch and turns results into tools and recipes.
 
-## Evidence
+## State
 
-- Ghidra pseudocode of mwccarm.exe: `build/research/ghidra/mwccarm.c`.
-- Numbering tests `build/research/vregs/t1-t17.c` (`xr.sh FILE.c`).
-- Same-shape survey `build/research/sameshape_xray.tsv`; census
-  `build/research/census.tsv`. PPC compiler decomps: `extern/ref/`.
+- Mutations must keep the program's meaning: fold, inline and const now
+  check C types, volatile and writes across `src/` (`search.py CTypes`,
+  `data_section`, `files_mentioning`).
+- mwccarm-rnd results so far: the global alias size threshold (2b + w),
+  the opt_* gates, live-range splitting and numbering
+  (`mwccarm-lifetimes.md`), spill tie-breaks, x87 precision.
+- x87: a 53-bit FPU control word matches func_0201368c's natural switch.
+  A full ROM build with it keeps the SHA-1 and all 7246 objects equal
+  (`docs/research/mwccarm-x87-precision.md`, `build/research/x87/`).
+  Switching the toolchain is the owner's decision, not made yet. The
+  worktrees `ffta2-decomp-worktrees.noindex/x87-control` and `x87-shim53`
+  are kept until then.
 
-## Next
+## Running / next
 
-- Done since 17:00: the decl/xray sweep (5 gains) and the commute and
-  swap trials are finished, and their gains were handed to the
-  integrator. search.py: moves keep whole statements and treat
-  address-taken locals as memory. Commute is in mutate mode except across
-  volatile reads. Extern sizing has a floor (constant subscripts, struct
-  views via a compiler probe, macros) and flags type/mask bounds. Time
-  budgets use time.monotonic.
-- `tools/trial.py MUTATION`: cross-draft trials (const, size, fold,
-  inline, postinc, swap, commute). Before handing a gain on, check main's
-  draft and `claim.py list`.
-- Skills: six baselines (A-F) needed no skill (`docs/research/skills.md`).
-- Open: where banjo's half-size alias effect comes from; drafts where no
-  single what-if helps (func_0209a46c: a temp must be colored between two
-  sweep-2 locals).
+- Mutate-mode search sweep over the census's 208 drafts
+  (`build/research/msweep.tsv`); gains go to the integrator, or to the
+  holder of a claimed batch.
+- mwccarm-rnd queue: 2 spill cost and prologue spill placement, 3
+  instruction-selection idioms incl. ldm merging, 4 CSE, 5 symbol map.
+- Census 21:10: 76 schedule drafts, 61 decided after allocation, 49 with a
+  register mismatch; one-sided instruction survey in mwcc-regalloc.md.
 - Extending xray: host calls only in `xray_final`, hook data on its own
   page, one compiler per hook hash in `build/xray/2.0/sp1p5/<hash>/`.
