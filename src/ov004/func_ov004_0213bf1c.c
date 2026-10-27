@@ -30,10 +30,10 @@ typedef struct {
     u8 f0 : 1;
 } T1;
 
-extern Glob data_ov004_0213e0c8;
-extern u32 data_02131cc0;
-extern u32 data_02131cc4;
-extern u32 data_02131cd8;
+extern struct { u8 pad[8]; u8 *g; } data_ov004_0213e0c8;
+extern struct { volatile u32 value; } data_02131cc0;
+extern struct { u32 value; } data_02131cc4;
+extern struct { u32 value; } data_02131cd8;
 
 extern u8 *func_020e89a0(void);
 extern s32 func_0209179c(s32);
@@ -120,56 +120,56 @@ w2:
             case 2:
                 *(u8 *)(data_ov004_0213e0c8.g + 0x8d9d) = 1;
                 tbl[0x9f] |= 0x8;
-                data_02131cc0 = 0x1be2;
+                data_02131cc0.value = 0x1be2;
                 break;
             case 3:
                 *(u8 *)(data_ov004_0213e0c8.g + 0x8d9d) = 1;
                 tbl[0x9f] |= 0x10;
-                data_02131cc0 = 0x1be3;
+                data_02131cc0.value = 0x1be3;
                 break;
             case 4:
                 *(u8 *)(data_ov004_0213e0c8.g + 0x8d9d) = 1;
                 tbl[0x9f] |= 0x20;
-                data_02131cc0 = 0x1be4;
+                data_02131cc0.value = 0x1be4;
                 break;
             case 5:
                 *(u8 *)(data_ov004_0213e0c8.g + 0x8d9d) = 1;
                 tbl[0x9f] |= 0x40;
-                data_02131cc0 = 0x1be5;
+                data_02131cc0.value = 0x1be5;
                 break;
             case 6:
                 *(u8 *)(data_ov004_0213e0c8.g + 0x8d9d) = 1;
                 tbl[0x9f] |= 0x80;
-                data_02131cc0 = 0x1be6;
+                data_02131cc0.value = 0x1be6;
                 break;
             case 7:
                 *(u8 *)(data_ov004_0213e0c8.g + 0x8d9d) = 1;
                 ((T *)tbl)->f0 = 1;
-                data_02131cc0 = 0x1be7;
+                data_02131cc0.value = 0x1be7;
                 break;
             case 9:
                 func_02091a9c(*(u16 *)(lim + 2));
-                data_02131cc0 = 0x1be8;
+                data_02131cc0.value = 0x1be8;
                 func_020bd2fc(*(u16 *)(lim + 2));
                 v = 0xac30;
                 break;
             case 8:
                 func_02091a9c(*(u16 *)(lim + 2));
-                data_02131cc0 = 0x1bea;
+                data_02131cc0.value = 0x1bea;
                 func_020f1358(*(u16 *)(lim + 2), 1);
                 spare = *(u16 *)(lim + 2);
                 v = 0xac31;
                 break;
             case 10: {
                 u32 amount = *(u16 *)(lim + 2);
-                data_02131cd8 = amount;
-                data_02131cc0 = 0x1be9;
+                data_02131cd8.value = amount;
+                data_02131cc0.value = 0x1be9;
                 func_020bd290(amount);
                 v = 0xac30;
                 break;
             }
             }
-            data_02131cc4 = i + 0x1bd8;
+            data_02131cc4.value = i + 0x1bd8;
             x = func_ov004_021392c0(a, spare);
             if (h != 0) {
                 func_02042534(h, 0, 0x64);
