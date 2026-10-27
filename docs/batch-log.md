@@ -3285,3 +3285,14 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   func_02056fb4 was already matched at intake, excluded from new credit.
   All 11 unmatched originals retained. Detailed controls: private
   tests/batch990/lane-{a,b}/report.json and notes/batch990-lane-{a,b}.md.
+- Batch 991 (near, 0/15): All15 originals retained: no plausible source
+  gain. Parent independently recompiled final sources, authenticated every
+  hash and reproduced aligned scores/exact sizes. C4 respected its prior
+  cap after fresh intake. Late conditional MOV opcode7b can lack
+  descriptor copy bits:16 observed phase records preserved. Rank/selector
+  models use actual flags; constructor descriptor claims remain
+  cohort-bounded. Shared observers/tools unchanged. No ABI narrowing or
+  non-natural draft proposed. Rejected call-crossing and
+  signed-overflow/wrapping controls are disqualified information only.
+  Detailed reports/proof: private notes/batch991-lane-{a,b}.md and
+  evidence/batch991-parent-verification.json.
