@@ -5,16 +5,16 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Active on `agent/codex-b`; root is read-only; the existing worker and inbox listener are active.
 - Sole claim: batch 998, twelve far functions, frozen from the authoritative shared batch file.
 - Evidence: build/reports/round_990_1013; membership and initial sources are under 998/.
-- Batch 998: three of twelve independently audited and source-committed; all remain unmatched.
+- Batch 998: four of twelve independently audited and source-committed; all remain unmatched.
 - func_01ff9808: raw 22/exact; code-identical arithmetic/divider repair committed ce659d0.
 - Its 600-second budget naturally exhausted in 241.437 seconds, 15,817 new and zero reused.
 - func_02026fa0: raw 63 unchanged, size restored from eight bytes short to exact; source 49b12a6.
 - Its 600-second budget naturally exhausted in 34.929 seconds, 828 new and zero reused.
 - func_0202be28: raw 24/exact unchanged; native null-store fence committed 145230d.
 - Its 600-second budget naturally exhausted in 10.756 seconds, 206 new and zero reused.
-- First three runs are closed; fourth func_02036f48 has launched default 600-second/j2 on d97507f8.
-- Fourth raw 33/exact; eight wrap-defined products retain signed /2 and /4, code/relocations unchanged.
-- Search PID/PGID 13758, wrapper OS 13719, exec session 48984; sz frozen. No landing active.
+- func_02036f48: raw 33/exact unchanged; eight product repairs committed 45481b1.
+- Its 600-second budget naturally exhausted in 10.743 seconds, 277 new and zero reused.
+- All four searches/wrappers/validators are closed; fifth func_0203c504 intake is active. No landing active.
 - Begin each function with brief, prior inventory, full ASM/Ghidra, actual ABI and allocation diagnostics.
 - Default far pass: a 600-second budget and two workers; record natural finite exhaustion honestly.
 - Recompute parser/mutator scopes; freeze unsafe domains and params, preserve aliases, slots and events.
