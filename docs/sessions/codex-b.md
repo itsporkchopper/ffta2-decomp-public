@@ -12,7 +12,8 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Sixth ov005/02135004: retained 2890 at 89/exact; full 600.888-second pass completed.
 - Sixth full-word parameter-copy probe tied with identical bytes and relocations; rejected.
 - Seventh ov005/02136e74 is unchanged 25/exact; natural finite search exhausted in 7.867 seconds.
-- Eighth ov006/0213365c intake is active at fresh 33, size -12; no search or landing is running.
+- Eighth ov006/0213365c: approved 6a1f seed improves 33 → 27 and restores exact size 0x340.
+- Eighth default 600/j2 is active: PGID51393, wrapper51183, session44109; no landing.
 - No completed search is repeated. Full-word handles, spare and callback-visible reload/store order remain protected.
 - Main 4cd9adb merged: shared wibo now defaults to 53-bit x87 precision; history/cache keys include the mode.
 - Plain builtin integer declarations now receive type variants; actual scopes must be rechecked after this merge.
