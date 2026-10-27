@@ -4,7 +4,7 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 
 - Active after explicit user resume on 2026-10-27; branch `agent/codex-b`; root is read-only.
 - Sole claim: batch 964, twelve far functions; frozen membership in round_966_989/964/baseline_manifest.json.
-- Nine of twelve READY, independently audited and committed; no new matches or registrations.
+- Ten of twelve READY, independently audited and committed; no new matches or registrations.
 - a670: unchanged 27/exact, dfd4b8e; a7ac: incoming 10 → 6/exact, 152c4cf.
 - aad0: unchanged 29/exact, 2a87238; b74c: incoming external 2/exact, 3328968.
 - First four requested 600-second passes exhausted naturally; exact durations/provenance remain in each result.
@@ -15,8 +15,9 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Eighth ov006/0213365c retained 6a1f: 33 → 27, size -12 → exact; full 600.715-second pass closed.
 - Ninth ov006/021345b8 retained c091: 28 → 6, size -4 → +4; finite search 56.197 seconds.
 - Ninth retains all five volatile halfword events; full-width counter pairing regressed and was rejected.
-- Tenth ov006/02135db8: approved f5e2 seed improves 28 → 23 with +8 bytes; scope refresh before search.
-- Eleventh Ghidra refresh failed on hidden project path; full ROM audit is available, Claude notified.
+- Tenth ov006/02135db8 retained d5dc: 28 → 13, +8 bytes; finite search closed in 22.534 seconds.
+- Eleventh ov007/02138c00 native intake is active; no search or landing running.
+- Ghidra visible-project re-export succeeded but still truncates at interior 38cb0; full ROM is authoritative.
 - No completed search is repeated. Full-word handles, spare and callback-visible reload/store order remain protected.
 - Main 4cd9adb merged: shared wibo now defaults to 53-bit x87 precision; history/cache keys include the mode.
 - Plain builtin integer declarations now receive type variants; actual scopes must be rechecked after this merge.
