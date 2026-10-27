@@ -21,13 +21,13 @@ Coordinator owns claims, reviews, Git, records and authorized gated landings in 
 - Ninth full run: 600.536 seconds / 20,106 variants; all owned processes closed. Eleventh cab4 closed; twelfth and tenth follow-up remain.
 - Tenth native _deq correction 10d0eba2: 38 → 37 / -4 bytes; source c938077, natural 74.287s / 2,471 variants.
 - Eleventh 033e4549: 79 → 77 / -4; source e5649b0, natural 48.204s / 147 variants; alias timing corrected.
-- All eleven owned search/validator groups are closed; old MMIO folds remain rejected.
+- First eleven attempt groups closed; tenth follow-up group 80520 / wrapper 80502 / exec 95855 is active.
 - Main 70bd716 merged as 699efda after eleventh closure; new top-test mutation offers zero variants on next seeds.
 - Pending branch sources are seven improved drafts plus three fence-only drafts; canonical records follow all twelve.
 - Batch 980 landed and pushed as 9108f3a; golden ROM SHA and immutable source/record/registration audits passed.
 - Batch 970 landed as aa9a941; 971 records landed as be2e52e. Earlier 21 batches and four near matches also landed.
 - Historical reports remain unchanged. Evidence/state: build/reports/round_966_989 and per-function 961 folders.
-- Tenth rnd lead 945ffc09: both exact reviews approve 33 / exact; new full-pass captures preparing.
+- Tenth rnd lead 945ffc09: both reviews approve 33 / exact; separate default 600/j2 follow-up active.
 - Worker never edits Git/docs/config/tools/claims. Register only through match.py add after exact MATCH and review.
 - HANDOFF is main-owned. No direct full build or push; authorized land.sh uses main's incremental procedure.
 - Check messages before batches/idle, self-claim authorized work, ask Claude when no eligible work remains.
