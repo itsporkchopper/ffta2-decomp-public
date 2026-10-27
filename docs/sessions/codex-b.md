@@ -4,16 +4,16 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 
 - Active after explicit user resume on 2026-10-27; branch `agent/codex-b`; root is read-only.
 - Sole claim: batch 964, twelve far functions; frozen membership in round_966_989/964/baseline_manifest.json.
-- Four of twelve READY, independently audited and committed; no new matches or registrations.
+- Five of twelve READY, independently audited and committed; no new matches or registrations.
 - a670: unchanged 27/exact, dfd4b8e; a7ac: incoming 10 → 6/exact, 152c4cf.
 - aad0: unchanged 29/exact, 2a87238; b74c: incoming external 2/exact, 3328968.
 - First four requested 600-second passes exhausted naturally; exact durations/provenance remain in each result.
-- Fifth bf1c: incoming external 30/exact; code-identical 47ff scope fence independently approved.
-- Worker is refreshing actual scope/compiler proofs before its default 600-second/two-worker run.
+- Fifth bf1c: unchanged incoming 30/exact, a7a7a17; completed natural 17.762-second search.
+- Sixth ov005/02135004 is in read-only intake; no active search or landing.
 - No completed search is repeated. Full-word handles, spare and callback-visible reload/store order remain protected.
 - Main 4cd9adb merged: shared wibo now defaults to 53-bit x87 precision; history/cache keys include the mode.
 - Plain builtin integer declarations now receive type variants; actual scopes must be rechecked after this merge.
-- First-four results retain their historical runtime epoch; fifth captures the new runtime/tools explicitly.
+- First-four results retain their historical runtime epoch; fifth captures default53/wibo bb64d98e explicitly.
 - Required far pass: default 600-second budget, two workers; finite natural exhaustion is recorded honestly.
 - Keep source/tools/runtime fixed through final validation. READY_FUNCTION precedes audit/commit/advance.
 - Capture recursive dependencies, asm_functions.txt, four actual binaries and compiler inputs per run.
