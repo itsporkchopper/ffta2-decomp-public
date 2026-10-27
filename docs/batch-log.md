@@ -3252,3 +3252,27 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   remain explicit. No invented zero, unsupported const or gap-derived
   extent was adopted; prior families and bounded rejected probes are
   documented.
+- Batch 998 (far, 0/12): All twelve members received the required default
+  600-second, two-worker pass: 4 reached the full budget and 8 exhausted
+  finite scopes naturally. Searches evaluated 149,983 new and 0 reused
+  variants. No match or registration. Fresh raw totals are 499 to 502,
+  reflecting the explicitly accepted sixth-function cost; no raw-score
+  reduction is claimed. The second function recovers eight bytes to exact
+  size. Code-identical arithmetic, ABI and scope repairs receive no
+  score-gain credit. Incoming external improvements and historical
+  tool-score epochs remain separate. Native helper contracts, full scalar
+  domains, alias-visible reads/stores, ordered hardware events and
+  inherited conditional stack payloads are documented per function. No
+  invented initialization, unsupported const or gap-derived small bound
+  was adopted. Every pass captures its exact source, recursive tool
+  dependencies, compiler/runtime binaries, flags/header/includes and
+  private helpers. All use approved default x87 precision 53 with no
+  override. Tool refreshes occur only between closed functions; later
+  imports do not rewrite earlier run provenance or justify repeated
+  searches. All owned wrappers, workers and compilers are closed after
+  final validation. The twelfth off:u32 counterexample demonstrates why a
+  small positive range does not alone justify unsigned type changes near
+  signed division. The rejected preflight was never launched; the actual
+  pass has fifteen freezes. Its b6 alternatives instead have an exhaustive
+  low-six-bit/equality proof. The eleventh known load swap is prior/RND
+  evidence, not a new successful pairing.
