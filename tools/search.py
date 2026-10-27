@@ -2489,7 +2489,8 @@ class Search:
         the same { } block, same type, b declared without an initializer; every
         line naming a (after the declarations) precedes b's first line, which
         assigns b; no loop or backward goto spans both; neither is address-taken
-        or redeclared in an inner block."""
+        or redeclared in an inner block. A frozen b only merges into a frozen a:
+        type mode could otherwise narrow the survivor that now holds b's values."""
         lo, hi = src.body
         body = {j: strip_comment(lines[j]) for j in range(lo - 1, hi + 1)}
         escaped = escaped_names("\n".join(lines), [body[j] for j in range(lo, hi)])
@@ -2534,6 +2535,9 @@ class Search:
             for a, ua in uses.items():
                 for b, ub in uses.items():
                     if a == b or not ua or not ub or ds[b][2]:
+                        continue
+                    frozen = getattr(self, "freeze", set())
+                    if b in frozen and a not in frozen:
                         continue
                     if ds[a][1].replace(" ", "") != ds[b][1].replace(" ", ""):
                         continue
