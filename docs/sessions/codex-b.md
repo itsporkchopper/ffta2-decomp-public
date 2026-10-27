@@ -10,8 +10,9 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Its 600-second budget naturally exhausted in 241.437 seconds, 15,817 new and zero reused.
 - func_02026fa0: raw 63 unchanged, size restored from eight bytes short to exact; source 49b12a6.
 - Its 600-second budget naturally exhausted in 34.929 seconds, 828 new and zero reused.
-- All first/second search, wrapper and validator processes are closed; third func_0202be28 intake is active.
-- No search or landing running at this checkpoint. Evidence records full-word, alias and frame caveats.
+- First/second processes are closed; third func_0202be28 is running default 600-second/j2 on 0a36778f.
+- Third seed raw 24/exact; qualifier-only native-store fence keeps code/relocations unchanged.
+- Search PID/PGID 5512, wrapper OS 5487, exec session 43468; no landing active.
 - Begin each function with brief, prior inventory, full ASM/Ghidra, actual ABI and allocation diagnostics.
 - Default far pass: a 600-second budget and two workers; record natural finite exhaustion honestly.
 - Recompute parser/mutator scopes; freeze unsafe domains and params, preserve aliases, slots and events.
@@ -23,7 +24,7 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Batch 964: twelve unmatched, total 384 → 337, zero registrations; records e9c1ef2, report 73fd206d.
 - Its evidence and immutable history remain under build/reports/round_966_989.
 - Earlier 961/970/971/980 and original reports/four near matches are landed; do not re-ingest them.
-- Main 18b17d6 is merged; its documentation-only allocation-graph clarification was read.
+- Main 2604e66 is merged; incoming allocation/forwarding evidence-scope documentation was read.
 - Approved default53 wibo, current xray and Ghidra tools remain unchanged.
 - Use FFTA2_GHIDRA_PROJECT for a private visible project path; never write protected main's cache.
 - Worker never edits Git, docs, config, tools or claims. Source and records/session commits stay separate.
