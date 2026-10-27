@@ -182,6 +182,24 @@ class MacroRuleTests(unittest.TestCase):
     def test_pointer_cast_chains_collapse(self):
         self.assertEqual(cflow.collapse_casts("f(((N *)((S *)((T *)n))), 1);"), "f(((N *)n), 1);")
 
+class SinkTests(unittest.TestCase):
+    SRC = HEAD + ("void subject(u16 *pal)\n{\n    s32 i;\n    u16 p;\n    s32 q;\n"
+                  "    for (i = 0; i < 4; i++) {\n        p = pal[i];\n        f(p, i);\n    }\n"
+                  "    q = 1;\n    for (i = 0; i < 4; i++) {\n        f(q, i);\n        q = q + 1;\n    }\n}\n")
+
+    def test_only_a_variable_dead_on_entry_to_its_one_block_sinks(self):
+        m = cflow.Model(self.SRC, "subject")
+        self.assertEqual([m.vars[v].name for v, k in m.sinkable()], ["p"])   # q carries a value round
+
+    def test_sink_and_merge_with_the_first_value(self):
+        m = cflow.Model(self.SRC, "subject")
+        v, k = m.sinkable()[0]
+        self.assertIn("    for (i = 0; i < 4; i++) {\n        u16 p;\n        p = pal[i];", m.sink(v, k))
+        merged = m.sink(v, k, merge=True)
+        self.assertIn("    for (i = 0; i < 4; i++) {\n        u16 p = pal[i];\n", merged)
+        self.assertNotIn("    u16 p;\n    s32 q;", merged)
+        cflow.Model(merged, "subject")
+
 class RolesModeTests(unittest.TestCase):
     def test_annealing_finds_a_cheaper_valid_holder(self):
         import types

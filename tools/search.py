@@ -2861,7 +2861,7 @@ class Search:
                 else:
                     order.insert(j, order.pop(i))
                     what = f"move declaration {order[j]}"
-            elif r < 0.9:
+            elif r < 0.84:
                 if "moves" not in c:
                     c["moves"] = self.moves(cur_text)
                 if not c["moves"]:
@@ -2869,13 +2869,24 @@ class Search:
                 t2, w2 = random.choice(c["moves"])
                 return t2, "order: " + w2, None
             else:
-                # hoist from the current text, which carries the accepted renames
+                # hoist or sink from the current text, which carries the accepted renames
                 if c.get("cur_model", (None,))[0] != cur_text:
                     try:
                         c["cur_model"] = (cur_text, cflow.Model(cur_text, self.func))
                     except (cflow.Unsupported, ValueError, IndexError, KeyError):
                         return None
                 mm = c["cur_model"][1]
+                if r >= 0.92:
+                    sk = mm.sinkable()
+                    if not sk:
+                        return None
+                    vid, k = random.choice(sk)
+                    merge = random.random() < 0.5
+                    try:
+                        t2 = mm.sink(vid, k, merge)
+                    except (cflow.Unsupported, ValueError, IndexError):
+                        return None
+                    return t2, f"declare {mm.vars[vid].name} in its block" + (" with its first value" if merge else ""), None
                 hs = mm.hoistable()
                 if not hs:
                     return None

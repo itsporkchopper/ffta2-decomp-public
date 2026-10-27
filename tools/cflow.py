@@ -162,6 +162,7 @@ class Model:
             k += 1
         self.toks = tokenize(clean, b_open, k + 1)
         self.vars, self.decls, self.occs, self.nodes = [], [], [], []
+        self.blocks = []        # {open, close, body (first statement token), top, entry}
         self.pos, self.scopes, self.labels, self.gotos, self.cases = 0, [{}], {}, [], []
         self._params(clean[p_open:p_close])
         for v in self.vars:
@@ -305,6 +306,8 @@ class Model:
         decl_nodes = []
         while self._is_decl_start():
             decl_nodes.append(self._decl(top, end))
+        rec = {"open": open_i, "close": end, "body": self.pos, "top": top, "entry": None}
+        self.blocks.append(rec)
         stmts = []
         while self._peek() is not None and self._peek().text != "}":
             stmts.append(self._stmt())
@@ -318,6 +321,7 @@ class Model:
             for d in reversed(decl_nodes):
                 d.succ.append(nxt)
                 nxt = d
+            rec["entry"] = nxt
             return nxt
         return wire
 
@@ -1124,6 +1128,67 @@ class Model:
         indent = text[ls:toks[tops[-1][0]].start]
         decl = f"{v.type}{name}" if v.type.endswith("*") else f"{v.type} {name}"
         edits.append((last.end, last.end, f"\n{indent}{decl};"))
+        edits.sort()
+        out, pos = [], 0
+        for s_, e, r in edits:
+            out.append(text[pos:s_])
+            out.append(r)
+            pos = e
+        out.append(text[pos:])
+        return "".join(out)
+
+    def sinkable(self) -> list:
+        """(variable id, block index) for top-level scalars every use of
+        which lies in one inner block, dead on entry to it: declared there
+        instead, each pass through the block starts it afresh, which it
+        does already."""
+        out = []
+        for v in self.vars:
+            if v.decl is None or not self.decls[v.decl][3] or v.init or v.array or v.escaped:
+                continue
+            if int_range(v.type) is None and "*" not in v.type.split():
+                continue
+            toks = [o.tok for o in self.occs if o.var is v and o.tok >= 0]
+            a, b = self.decls[v.decl][0], self.decls[v.decl][1]
+            toks = [t for t in toks if not (a <= t <= b)]
+            if not toks:
+                continue
+            inner = [k for k, bl in enumerate(self.blocks) if not bl["top"] and
+                     all(bl["body"] <= t < bl["close"] for t in toks)]
+            if not inner:
+                continue
+            k = max(inner, key=lambda i: self.blocks[i]["body"])
+            bl = self.blocks[k]
+            entry = bl["entry"]
+            if entry is None or v.id in self.live_in[entry.id]:
+                continue
+            if any(w.name == v.name and w is not v and bl["open"] <= (w.scope[0]) <= bl["close"]
+                   for w in self.vars):
+                continue            # the block or one inside it declares the name already
+            out.append((v.id, k))
+        return out
+
+    def sink(self, vid: int, k: int, merge: bool = False) -> str:
+        """The source with top-level variable vid declared at the top of
+        block k instead; with `merge`, a leading `v = E;` there becomes
+        `T v = E;`."""
+        v, bl = self.vars[vid], self.blocks[k]
+        text, toks = self.text, self.toks
+        a, b, ids, top = self.decls[v.decl]
+        edits = []
+        ls = text.rfind("\n", 0, toks[a].start) + 1
+        le = text.find("\n", toks[b].end)
+        edits.append((ls, le + 1, "") if text[ls:toks[a].start].strip() == "" and
+                     text[toks[b].end:le].strip() == "" else (toks[a].start, toks[b].end, ""))
+        first = toks[bl["body"]]
+        line_start = text.rfind("\n", 0, first.start) + 1
+        indent = text[line_start:first.start] if not text[line_start:first.start].strip() else ""
+        decl = f"{v.type}{v.name}" if v.type.endswith("*") else f"{v.type} {v.name}"
+        lead = next((n for n in self.nodes if n.span is not None and n.simple and n.span[0] == bl["body"]), None)
+        if merge and lead is not None and toks[bl["body"]].text == v.name:
+            edits.append((first.start, first.start, decl.rsplit(v.name, 1)[0]))
+        else:
+            edits.append((first.start, first.start, f"{decl};\n{indent}"))
         edits.sort()
         out, pos = [], 0
         for s_, e, r in edits:
