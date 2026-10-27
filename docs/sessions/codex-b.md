@@ -13,8 +13,8 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Sixth full-word parameter-copy probe tied with identical bytes and relocations; rejected.
 - Seventh ov005/02136e74 is unchanged 25/exact; natural finite search exhausted in 7.867 seconds.
 - Eighth ov006/0213365c retained 6a1f: 33 → 27, size -12 → exact; full 600.715-second pass closed.
-- Ninth ov006/021345b8 intake: independently reviewed d0e6 improves 28 → 23, size -4 → exact.
-- Ninth preserves all five volatile halfword events; no active search or landing.
+- Ninth ov006/021345b8: cast seed 28 → 23/exact; bounded i:u8 seed b203 improves further to 16/+4.
+- Ninth preserves all five volatile halfword events; refreshed scope/captures precede its required run.
 - No completed search is repeated. Full-word handles, spare and callback-visible reload/store order remain protected.
 - Main 4cd9adb merged: shared wibo now defaults to 53-bit x87 precision; history/cache keys include the mode.
 - Plain builtin integer declarations now receive type variants; actual scopes must be rechecked after this merge.
