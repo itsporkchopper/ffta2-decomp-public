@@ -17,10 +17,11 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Ninth retains all five volatile halfword events; full-width counter pairing regressed and was rejected.
 - Tenth ov006/02135db8 retained d5dc: 28 → 13, +8 bytes; finite search closed in 22.534 seconds.
 - Eleventh ov007/02138c00 retained code-identical ffb5 at 48/exact; natural 261.598-second exhaustion.
-- Twelfth ov007/02139868 intake is active at 35/+4; no search or landing running.
+- Twelfth ov007/02139868: unchanged 0a29 seed at 35/+4, default 600/j2 active.
+- Twelfth PGID32595, wrapper32563, session62802; native frame/text-slot checks enforced; no landing.
 - Private canonical-body Ghidra supplement recovers full control; original cache truncates, ROM ABI is authoritative.
 - No completed search is repeated. Full-word handles, spare and callback-visible reload/store order remain protected.
-- Main 4cd9adb merged: shared wibo now defaults to 53-bit x87 precision; history/cache keys include the mode.
+- Main 15782b2 merged: default 53-bit wibo, canonical Ghidra bounds, xray explanations and doc-budget warning.
 - Plain builtin integer declarations now receive type variants; actual scopes must be rechecked after this merge.
 - First-four results retain their historical runtime epoch; fifth captures default53/wibo bb64d98e explicitly.
 - Required far pass: default 600-second budget, two workers; finite natural exhaustion is recorded honestly.
