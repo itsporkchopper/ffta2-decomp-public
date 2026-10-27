@@ -276,6 +276,11 @@ runs, so turn both off to stop it.
 - Loops: two loops sharing one index register need one reused counter
   (batch 419); branch-local counters from the shared zero
   (`j2 = k; i2 = k;`) plus a declaration x pragma climb (batch 433).
+- Rotated temps in a loop with the instruction order already right:
+  func_02036590 matched with all reads done first, one u32 local per
+  value in the order a=in.x, s=p.s, m=a*s, px=p.x, b=in.y,
+  sx=px+(m>>12), c=b&mask, py=p.y, then the stores (mwccarm-rnd
+  predicted that order from the allocator's captured graph).
 
 ### Register swap under opt_lifetimes off
 
@@ -845,7 +850,7 @@ runs, so turn both off to stop it.
   recipes solved three, xray two more in batch 954; run xray first):
   func_020f2ec0, func_ov012_0213633c, func_02036f48.
 - Register rotation of mul-loop temps, instruction order already right:
-  func_02036590, func_02036690 (batch 412).
+  func_02036690 (batch 412; func_02036590's recipe is under lifetimes on).
 - Loop-init `mov rI,#0` before an lsl/orr where the recipes above fail:
   func_02056fb4 (batch 401's truncation split and batch 458's inline
   hoisted local solved others).
