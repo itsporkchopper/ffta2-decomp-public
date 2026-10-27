@@ -3235,3 +3235,20 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   parent acceptance; no target source transition, and old runtime
   provenance remains distinct from fresh current-runtime verification. No
   repeat sweeps or extra matching credit.
+- Batch 964 (far, 0/12): All twelve members received a default 600-second,
+  two-worker pass. Two reached the full budget; ten exhausted their finite
+  scopes naturally. No match or registration. Fresh source scores total
+  384 to 337, a safe raw-score reduction of 47; code-identical fences and
+  unchanged members receive no gain credit. Each run preserves its actual
+  source/tool/runtime provenance and closes all owned processes. The first
+  four retain historical launcher 1b58c1d7 evidence; after resume,
+  functions five through twelve use launcher bb64d98e with default x87
+  precision 53 and no override. Their epochs were fixed through closure;
+  earlier completed searches were not repeated. All final source hashes
+  and per-function checks are bound in the private batch audit. Incoming
+  external improvements and historical tool-score differences are credited
+  separately. Full scalar domains, alias-visible loads/stores, callback
+  retention and the twelfth inherited conditional text-slot limitation
+  remain explicit. No invented zero, unsupported const or gap-derived
+  extent was adopted; prior families and bounded rejected probes are
+  documented.
