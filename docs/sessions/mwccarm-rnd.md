@@ -1,6 +1,6 @@
 # mwccarm-rnd
 
-- Standing queue from rnd; continue in priority order without re-asking.
+- Standing queue 1-12 delivered within documented bounds; message monitor active.
 - Worktree ../ffta2-decomp-mwccarm-rnd; branch agent/mwccarm-rnd.
 - Compiler reconstruction stays private in ../mwccarm-decomp, no remote.
 - Original sp1p5 SHA1: 6153c610734690650e563e03c5bbf45c9a060ee6.
@@ -12,7 +12,7 @@
 - 02036690: staged loads change simplify sweep; landedby5b43b15; privateb7ac14c.
 - 02056fb4: grouped frame changes scheduling edge; landedbea7c89; private4ec7d7a.
 - 020c4f6c remains open after rnd-approved cap; private best2/exact0x334.
-- C4 source study frozen9495b76; best signed-prototype partial2 sent rnd for landing.
+- C4 study frozen9495b76; partial2 present at main5d966321, MATCH still open.
 - Parent final:21 source controls rechecked;4 neutral probes/60 blocks/773 picks.
 - Backend CSE scope independently replayed: private73c25c5; source lane frozen.
 - Corrected q2: named56 via ExpandIR22 to call139; first505100 forwards4 loads.
@@ -31,7 +31,7 @@
 - Memory audit strips31307records unchanged;7tests+C11 and12sourceidentities pass.
 - Queue11 DONE: private9f9ca63;5neutralTUs/91scans/2347decisions,8tests+C11.
 - Independent audit fixed endpoint bounds; valid predictions unchanged.
-- Queue12 ACTIVE primary: strength reduction;6 parent neutral TUs, replay pending.
+- Queue12 DONE: private29cdc55;6neutralTUs/418queries/40roots,5tests+C11/audit.
 - Parent proof records: private evidence/*-parent-verification.json.
 - Shared launcher defaults PC53 after approvedaf9; PC64 is an experiment override.
 - Deliver validated recipes/models/hooks to rnd; coordinator lands public branch.
