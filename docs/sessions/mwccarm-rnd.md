@@ -3,32 +3,31 @@
 - Worktree ../ffta2-decomp-mwccarm-rnd; branch agent/mwccarm-rnd.
 - Private compiler/models/variants ../mwccarm-decomp; no remote.
 - Full queue and proof history: private notes/standing-queue.md.
-- Item15 batch992 DONE:1 new MATCH,6 original sources retained.
-- Root worktree merged main at42c4065f.
-- Lane A:ov0070213ad48,ov0070213d4f4,ov00702140fd0,ov01302133088.
-- Lane B:ov00902132fc0,ov01102137a00,ov0120213633c.
-- Check explicit asm list and actual native/guide evidence; no invented intrinsic.
-- Private src/batch992/lane-{a,b}, tests/batch992/lane-{a,b}, corresponding notes.
-- Shared build/research/mwccarm-rnd/batch992/lane-{a,b}.
-- Each function: brief, scheduler xray, allocator xray before targeted controls.
-- Gains: root parent check, opposite-lane semantic review, then path/hash/score to rnd.
-- Narrowed ABI requires actual callee/caller full-domain proof; locals all-use proof.
-- Preserve unsigned wrapping; no fabricated bounds/args/accesses/volatile/copy padding.
-- Non-natural or behavior-changing exploratory forms are disqualified, never drafts.
-- No game source/config edits, registration, fullROMbuild or push.
-- Final build/reports/992.json audited/written; claim992 marked done.
-- MATCH ov00702140fd0: added propagationoff, natural constant creation and safe stores.
-- Source92aa0749...bea8; explicit pragma correction, parent MATCH and two reviews.
-- Final evidence/batch992-finalization.json;48 forms/55 direct records/18 neutral pairs.
-- Await coordinator reassessment after992; no unassigned work.
-- Prior990:3 landed MATCHes02029ef0,0202ac50,0208ce30;11 originals retained.
-- Prior991:no gains,15 originals retained;90 forms/parent checks/audit complete.
-- 991 proof private309d30a, sourcesbaf9298; public rank clarification1e85eeae.
-- Late conditionalMOV can drop descriptorcopy10: actual flags/effects determine rank.
-- Constructor checks remain; phase descriptor stability was cohort-bounded.
+- Item16 batch993 DONE:13 original drafts retained,no recommended gain.
+- Root main merge16ac6aa5; rotations02036590/02036690 already matched/excluded.
+- Lane A:02025338,0202d250,02033a34,02035660,02039838,02043c68,020525e8.
+- Lane B:020455fc,020486b0,0204af24,0204d770,0205a7ac,02060588.
+- Requested priority: model-explained mids, not exhaustive work on every function.
+- Six functions controlled;seven explicitly intake-only;all13 originals recommended.
+- Private src/tests/batch993/lane-{a,b}, corresponding notes and frozen reports.
+- Shared build/research/mwccarm-rnd/batch993/lane-{a,b}.
+- Parent13 final hashes/scores/exact sizes verified;d770 alternate checked separately.
+- d770 remains main9/exact;valid a28-u16 alternate8/+8 bytes is not recommended.
+- Alternate raw check units810 versus baseline11;semantic/promotion review passed.
+- Root draft tests/batch993/report-draft.json, proof evidence/batch993-parent-verification.json.
+- A frozen evidence self-hash stale;actual container pinned,only self-entry excluded.
+- Final build/reports/993.json audited/written;claim993 marked done.
+- Audit50 unique forms/9 neutral pairs;final evidence/batch993-finalization.json.
+- Any type change: all definitions/uses, promotions,signedness,shifts,overflow,wrap.
+- u8 shifted24 needs original unsigned evaluation preserved;range fitting is insufficient.
+- Actual callee/caller proof before ABI narrowing;no fabricated effects or contracts.
+- No game source/config edits,registration,fullROMbuild or push.
+- Prior990:3 landed matches;991:none;992:ov00702140fd0 landed,6 originals retained.
+- 992 match adds propagationoff and natural constant creation with safe store order.
 - Queue10 f1e5447 memory;11 9f9ca63 coalescing;12 29cdc55 loop eligibility.
-- Model inputs/limits explicit; Object/IR/PCode lineage, not asm register alignment.
-- Saved inline ObjectUIDs repeat; use address plus procedure context.
-- Shared launcher PC53 default; PC64 experimental override only.
+- Actual flags determine rank;late conditional MOV may differ from descriptor.
+- Model inputs/limits explicit;Object/IR/PCode lineage,not asm register alignment.
+- Saved inline ObjectUIDs repeat;use address plus procedure context.
+- Shared launcher PC53 default;PC64 experimental override only.
 - Preserve worked guide recipes when correcting rules.
-- message_watcher sole consumer; last handled incoming rnd08:19.
+- message_watcher sole consumer;last handled incoming rnd08:57.
