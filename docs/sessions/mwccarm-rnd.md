@@ -1,40 +1,30 @@
 # mwccarm-rnd
 
-- Standing queue 1-12 delivered within documented bounds; message monitor active.
 - Worktree ../ffta2-decomp-mwccarm-rnd; branch agent/mwccarm-rnd.
-- Compiler reconstruction stays private in ../mwccarm-decomp, no remote.
-- Original sp1p5 SHA1: 6153c610734690650e563e03c5bbf45c9a060ee6.
-- Queue 1-6 DONE: lifetimes, spills, idioms/LDM, CSE, source map, x87.
-- Full ordered queue and prior evidence: private notes/standing-queue.md.
-- Queue 7 DONE with c4 open under approved cap: four repairs checked and landed.
-- 020c52a0: signed caller prototype plus q last; landed43a56be.
-- 02036590: value creation order; landedb1d1e2f; privatee96207a.
-- 02036690: staged loads change simplify sweep; landedby5b43b15; privateb7ac14c.
-- 02056fb4: grouped frame changes scheduling edge; landedbea7c89; private4ec7d7a.
-- 020c4f6c remains open after rnd-approved cap; private best2/exact0x334.
-- C4 study frozen9495b76; partial2 present at main5d966321, MATCH still open.
-- Parent final:21 source controls rechecked;4 neutral probes/60 blocks/773 picks.
-- Backend CSE scope independently replayed: private73c25c5; source lane frozen.
-- Corrected q2: named56 via ExpandIR22 to call139; first505100 forwards4 loads.
-- Register121 is p->y(v47); r7 isv50. Retention differs at reset region roots.
-- Parent neutral boundary plus independent semantic audit: privatefece5b0.
-- Queue7 tails complete: inputff8b20c, rankae7ff5e, copy-splitaef086a.
-- Copies gone beforefirstDAG add0 height; raw>100 split atO4 changes selectorpath.
-- Queue8 DONE within subset: privateb9cece9;23 neutral pairs,3 regressions pass.
-- Pools follow scheduled first uses; exact Object/addend sharing plus ObjGen input.
-- Queue9 DONE within subset: private83443b5;28 neutral runs,89 binds,11tests+C11.
-- Saved inline clones repeat Object UIDs; names and runtime prefix order differ.
-- Inline eligibility/physical allocation and general pool branch expansion excluded.
-- Both independently audited; parent replays pass; neither adds a game MATCH.
-- Public queue1-9 results landed; latestbf894e1e, restored guide recipes5d966321.
-- Queue10 DONE: privatef1e5447;13neutralTUs/493blocks,3971queries,14103attempts.
-- Memory audit strips31307records unchanged;7tests+C11 and12sourceidentities pass.
-- Queue11 DONE: private9f9ca63;5neutralTUs/91scans/2347decisions,8tests+C11.
-- Independent audit fixed endpoint bounds; valid predictions unchanged.
-- Queue12 DONE: private29cdc55;6neutralTUs/418queries/40roots,5tests+C11/audit.
-- Parent proof records: private evidence/*-parent-verification.json.
-- Shared launcher defaults PC53 after approvedaf9; PC64 is an experiment override.
-- Deliver validated recipes/models/hooks to rnd; coordinator lands public branch.
-- No game src/config edits, ROM builds, shared compiler changes or pushes here.
-- Preserve solved-case guide recipes when correcting rules, per rnd06:37.
-- message_watcher is the single consumer; last handled incoming rnd06:37 (both).
+- Private compiler/models/variants ../mwccarm-decomp; no remote.
+- Queue 1-12 delivered within documented bounds; full state notes/standing-queue.md.
+- Current item13: near batch990 claimed by integrator for mwccarm-rnd,14 remain.
+- func_02056fb4 is already matched; exclude it from new-work credit.
+- All variants private; no game checkout source/config edits or registrations.
+- Start each function with brief, xray sched and allocator xray.
+- lane-a:0203f1f0,02041af8,0203dde0,0201fa3c,02029ef0,020743ac,0207680c.
+- lane-b:0205b37c,0202ac50,02041130,0204c124,02050e28,02076bb8,0208ce30.
+- Private source paths src/batch990/lane-{a,b}; notes/batch990-lane-{a,b}.md.
+- Shared evidence build/research/mwccarm-rnd/batch990/lane-{a,b}.
+- Root rechecks gains; send rnd absolute path, SHA256, score and size immediately.
+- Only plausible original source proposals; non-natural forms are labelled leads.
+- Actual callee asm before narrowing extern/params; preserve full defined domain.
+- Never use fabricated bounds/arguments, accesses, volatile or copy padding as fixes.
+- Final deliverable build/reports/990.json in docs/agent-prompt.md format.
+- Integrator checks/registers/lands and supplies next batch after report.
+- Prior four MATCHes:43a56be,b1d1e2f,5b43b15,bea7c89; details in guide-cases note.
+- C4 partial2 present at main5d966321; MATCH remains open under approved cap.
+- Queue10 memory core f1e5447;13neutralTUs/493blocks,3971queries,14103attempts.
+- Queue11 coalescer9f9ca63;5neutralTUs/91scans/2347decisions,8tests+C11/audit.
+- Queue12 strength29cdc55;6neutralTUs/418queries/40roots,5tests+C11/audit.
+- Public notes through2df22066 landed; current main merged through ebb4e739.
+- Models have explicit inputs/limits; inspect real IR/provenance, not asm alignment.
+- Shared launcher defaults PC53; PC64 is an experiment override.
+- Preserve worked guide recipes when correcting a rule, per rnd06:37.
+- No shared compiler/launcher edits, full ROM builds or pushes here.
+- message_watcher remains single consumer; last handled incoming rnd07:24.
