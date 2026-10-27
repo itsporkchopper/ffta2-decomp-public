@@ -20,10 +20,10 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Canonical report: build/reports/961.json; final SHA-256 starts 1f89269f1979a5f4.
 - Editorial normalization preserves worker report, membership/scores and external credit; exact final duration corrected.
 - Source/result evidence and parent audit: build/reports/round_966_989/961.
-- Current main 70bd716 merged as 699efda after search closure; runtime hashes unchanged.
+- Latest main 2c52cc8 merged as 8c8a050 after all searches closed; runtime hashes unchanged.
 - Upstream top-test mutation has zero variants on both final seeds; mutable globals remain protected.
-- Records are ingested on this branch; claim closure and gated landing are next, then next authoritative far claim.
-- No active search or landing. Do not claim landing success until the SHA-1 gate and push finish.
+- Records are ingested, claim 961 is done, and immutable source/record/registration preflight passed.
+- Starting authorized gated landing next; claim the next far batch after its verified push.
 - Earlier batches 970/971/980 and the prior twenty-one reports/four near matches are already landed.
 - Historical reports remain unchanged; HANDOFF is main-owned. No direct full build or push.
 - Worker never edits Git/docs/config/tools/claims. Exact source paths only; records/session commits are separate.
