@@ -1,5 +1,4 @@
 #include "types.h"
-#pragma opt_common_subs off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 
@@ -33,18 +32,10 @@ typedef struct {
     u16 b8 : 1; u16 b9 : 1; u16 b10 : 1; u16 b11 : 1; u16 b12 : 1;
 } YF;
 typedef struct {
-    W *f0; Tk *f4; Vt *f8; W *fc; u8 b10; u8 p11[3]; u8 pad14[0xe];
-    u8 b12; u8 pad[0];
-} Ydummy;
-typedef struct {
-    u32 f0, f4; u32 vt; W *w2; u8 b10; u8 p11; u8 b12; u8 p13[0x101];
+    u32 f0, f4; u32 vt; W *w2; u8 b10; u8 p11; struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; } b12; u8 p13[0x101];
     u32 f114; u8 p118[2]; YF f11a; u32 f11c; u8 p120[0xfc]; u32 f21c; Q *f220; u32 f224;
 } Y;
 typedef struct { u8 b0; u8 p[3]; u8 *buf; s32 ecnt; u32 f0; void *fnA; Q *qa; void *fnB; Q *qb; u8 b10, b11; u8 p2[2]; u32 fl70; u32 mask; u8 pad[4]; } E;
-typedef struct {
-    u32 s08, s0c, s10, s14, s18, s1c, s20, fM, fK, fJ, fI, fL, fA, fH, fG, fF, fE, fD, fC, fB, cnt, s5c, s60, s64;
-    R68 *rec68;
-} L;
 
 extern u32 func_020cb190(u32 a);
 extern void func_020d6c9c(u32 a);
@@ -62,7 +53,6 @@ extern u32 func_020b4e18(u32 a, u32 b);
 extern Nd *func_0207b998(W *w);
 extern Nd *func_0207b9a0(W *w, Nd *n);
 extern void func_0207db8c(Q *q, u32 b, u32 c, u32 d);
-extern s32 func_020672ec_dummy;
 extern u8 *func_020672ec(void);
 extern s32 func_020643cc(u8 *a, u32 b);
 extern u32 func_0205d828(u8 *a, u32 b);
@@ -107,32 +97,7 @@ extern void func_0207ea24(void);
 extern void func_0207f270(void);
 extern struct { u8 b0, b1; u8 b2 : 1; } data_02128340;
 
-#define fA (l.fA)
-#define fB (l.fB)
-#define fC (l.fC)
-#define fD (l.fD)
-#define fE (l.fE)
-#define fF (l.fF)
-#define fG (l.fG)
-#define fH (l.fH)
-#define fI (l.fI)
-#define fJ (l.fJ)
-#define fK (l.fK)
-#define fL (l.fL)
-#define fM (l.fM)
-#define cnt (l.cnt)
-#define rec68 (l.rec68)
-#define sp0c (l.s0c)
-#define sp10 (l.s10)
-#define sp14 (l.s14)
-#define sp18 (l.s18)
-#define sp1c (l.s1c)
-#define sp20 (l.s20)
-#define sp08 (l.s08)
-#define sp5c (l.s5c)
-#define sp60 (l.s60)
-#define sp64 (l.s64)
-static inline s32 ltff(A *a) { return ((volatile A *)a)->h4 < 0xff; }
+static inline s32 ltff(A *a) { return (s32)(a->h4 < 0xff); }
 #define YIELD(n) (ctx->vt->fc(n))
 #define OTHER ((u8 *)ctx + 0x1b8 + 0x9c00)
 #define WAITLOOP(x, LB, LC) goto LC; LB: YIELD(1); LC: if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, (x)) == 0) goto LB
@@ -151,43 +116,59 @@ static inline s32 ltff(A *a) { return ((volatile A *)a)->h4 < 0xff; }
         if (w->b35 != 7 && w->b35 != 8) { \
             if (w->v12 == 0 || w->v12 > 4) { \
                 WAITLOOP(w->f38, wa##N, wb##N); \
-                fl = 0; \
-                if (lq.f28.b1 && lq.h20 != 0) fl = 0x40; \
-                fl |= 2; \
-                func_0206e6ac(w->f38, a->h4, w->b34, (u8)fl, 0); \
+                func_0206e6ac(w->f38, a->h4, w->b34, (u8)(((lq.f28.b1 && lq.h20 != 0) ? 0x40 : 0) | 2), 0); \
                 if (w->v12 == 0 && lq.f28.b1 && func_02048b88(lq.h20) != 0 && rec68->h2 != 0xfffb) func_020a2b0c(0x4c); \
                 WAITLOOP(w->f38, wc##N, wd##N); \
                 func_02059264(r5, 0); \
             } \
-            ly.b12 |= 0x40; \
         } \
+        ly.b12.b6 = 1; \
     }
 
 #define EBLOCK(ee) \
     func_02009594(&(ee), 0, 0x30); \
+    (ee).buf = buf124; \
     (ee).b0 = sp5c; \
     (ee).ecnt = cnt; \
-    (ee).buf = buf124; \
-    (ee).fnA = func_0207db8c; \
-    (ee).fnB = func_0207db8c; \
-    (ee).qa = &lq; \
-    (ee).qb = &lq; \
     (ee).f0 = a->f0; \
+    (ee).fnA = func_0207db8c; \
+    (ee).qa = &lq; \
+    (ee).fnB = func_0207db8c; \
+    (ee).qb = &lq; \
     (ee).b10 = w->b10; \
     (ee).b11 = w->b11; \
     (ee).fl70 = fl70; \
     (ee).mask = func_0207f220(w); \
     func_0202443c(&(ee)); \
-    ly.b12 |= 0x10
-
-#define RUNFC(bb) \
-    if (r5) func_02059264(r5, 1); \
-    YIELD(bb); \
-    if (r5) func_02059264(r5, 0)
+    ly.b12.b4 = 1
 
 void func_0207f324(Ctx *ctx, W *w, A *a)
 {
-    L l;
+    R68 *rec68;
+    u32 sp64;
+    u8 sp60;
+    u8 sp5c;
+    s32 cnt;
+    u8 fB;
+    u8 fC;
+    u8 fD;
+    u8 fE;
+    u8 fF;
+    u8 fG;
+    u8 fH;
+    u8 fA;
+    u8 fL;
+    u8 fI;
+    u8 fJ;
+    u8 fK;
+    u8 fM;
+    u32 sp20;
+    u32 sp1c;
+    u8 sp18;
+    u32 sp14;
+    u32 sp10;
+    u32 sp0c;
+    u32 sp08;
     Y ly;
     Q lq;
     T lt;
@@ -198,7 +179,6 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     E le3;
     u32 fl70;
     u8 pr[4];
-    u16 fl;
     R4 *r4;
     Nd *n, *r11;
     u32 r5, r6, r10;
@@ -276,12 +256,12 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         func_0207db8c(&lq, 0, buf124[r10], 0);
         r10++;
         c2:
-        if ((s32)r10 < (s32)cnt && (s32)r10 < 5) goto b2;
+        if ((s32)r10 < cnt && (s32)r10 < 5) goto b2;
     }
     sp14 = 0;
     UNPACK(ly);
-    sp18 = a->h4 < 0xff;
     fM = sp14;
+    sp18 = a->h4 < 0xff;
     sp1c = 0;
     sp20 = 0;
     lq.f28.b7 = 1;
@@ -302,10 +282,10 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     case 0:
         break;
     }
-    if (r4->b3 != 0xff && a->h4 < 0xff) {
+    if (r4->b3 != 0xff && ltff(a)) {
         if (fC == 0 && r4->b6 == 0xfe && r4->b7 != 0) {
             fC = 1;
-            YIELD(1);
+            YIELD(r4->b7);
             BLOCKX(2)
         }
     } else {
@@ -315,7 +295,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         }
         if (fC == 0 && r4->b6 == 0xfe && r4->b7 != 0) {
             fC = 1;
-            YIELD(1);
+            YIELD(r4->b7);
             BLOCKX(3)
         }
         if (fC == 0 && r4->b6 == 0xff && r4->b7 != 0) {
@@ -336,7 +316,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         ly.f11a.b12 = 0;
     }
     if (lq.f28.b4) {
-        fA = fB = 1;
+        fB = fA = 1;
         fC = fA; fD = fA; fE = fA; fF = fA; fG = fA; fH = fA; fI = fA; fJ = fA; fK = fA; fL = fA; fM = fA;
     }
     YIELD(1);
@@ -380,7 +360,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         }
         if (fC == 0 && r4->b6 == 0xfe && r4->b7 != 0) {
             fC = 1;
-            YIELD(1);
+            YIELD(r4->b7);
             BLOCKX(4)
         }
         if (fC == 0 && r4->b6 == 0xff && r4->b7 != 0) {
@@ -464,7 +444,6 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         if (r11 != 0 && r11->p1b_4) {
             Tk *tk;
             lq.f28.b2 = 1;
-            lq.f28.b0 = 0;
             lq.f10 = (u32)r11 + 0x1c;
             lq.f28.b0 = 1;
             tk = func_0201db30(5, func_0207e270, 0x1000, 0xa9);
@@ -487,7 +466,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         fH = 1;
         if (r5 != 0) {
             func_02059264(r5, fH);
-            while (func_0207c340(&a->fc) == 0 || lq.f28.b2) YIELD(1);
+            w1: if (func_0207c340(&a->fc) == 0 || lq.f28.b2) { YIELD(1); goto w1; }
             func_02059264(r5, 0);
             if (w->b35 == 1) {
                 func_02062d84(r5, a->h4, lq.h20, *(u16 *)((u8 *)r11 + 0x9e));
@@ -503,16 +482,16 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         lq.f28.b6 = 1;
         goto top;
     }
-    if (sp18 != 0 && !(ly.b12 & 0x40)) goto top;
+    if (sp18 != 0 && (sp18 == 0 || !ly.b12.b6)) goto top;
     if (fB == 0) {
         EBLOCK(le3);
     }
 done:
     func_02049674(a->f0, ctx->vt);
-    goto other_test;
+    { u8 *o = (u8 *)ctx; goto other_test;
     other_body: YIELD(1);
-    other_test: if (func_020643e8(OTHER) == 0) goto other_body;
-    ly.b12 |= 0x20;
+    other_test: if (func_020643e8(o + 0x1b8 + 0x9c00) == 0) goto other_body; }
+    ly.b12.b5 = 1;
     if (sp14 != 0) {
         goto bit_test;
         bit_body: YIELD(1);
@@ -527,7 +506,7 @@ done:
         lq.f1c = 0;
     }
     do { YIELD(1); } while (ly.f224 != 0);
-    while (lt.f_c != 0) YIELD(1);
+    w2: if (lt.f_c != 0) { YIELD(1); goto w2; }
     do { YIELD(1); } while (func_0207c340(&a->fc) == 0);
     func_020d3a2c(0);
     func_02041584(0);
