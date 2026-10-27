@@ -12,9 +12,11 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Fifth func_0205c904 audited/committed c0eacb5c, raw 33/exact unchanged; natural 487.375 seconds/24,244 new.
 - Sixth func_0205e280 audited/committed 08c198d4, raw 24/exact versus initial 21; full 600.346 seconds/20,181 new.
 - Seventh func_02065780 audited/committed 9b7907eb, raw 105/-12 to 99/exact; full 603.487 seconds/21,598 new.
-- Current: eighth func_02071d24 correctness preflight; raw 75 combined spelling rejected versus initial 22/exact.
-- Bounded per-edit arithmetic/fence isolation; preserve arrays SP+0x54/+0x84 and saved-r4 overrun geometry.
-- All prior owned jobs closed; no own search or landing active.
+- Current: eighth func_02071d24 approved 5f85e24c raw 22/exact; default 600/j2 active.
+- Owned PGID 89968/session 91684; all 63 scope fixtures and five corrupted-object controls pass.
+- Explicit unescaped callback base restores the native private slot web; all wrap/fence repairs retained without raw cost.
+- Preserve arrays SP+0x54/+0x84 and saved-r4 geometry on retained improvements.
+- All prior owned jobs closed; ninth intake read-only, no own landing active.
 - Sixth native quotient/remainder ABI and counter wrap retained; explicit +3 cost, no matching gain.
 - Seventh external x:s8 truncates full signed16 input; rejected. tx/tz remain byte-payload-safe, not byte-range-bounded.
 - Fifth frame/collector guards pass; cx/cy freezes conservative, nx/ny signed conversion required.
