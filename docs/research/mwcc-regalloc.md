@@ -375,13 +375,31 @@ waiting for a load), 4 lower rank, 2 due deadline, 2 greater height, 1
 more successors made ready, 1 register-pressure source-order tie. Only
 the last is a plain source-order tie. In the others the ROM's graph for
 that block differs from ours although registers already match (the
-drafts score 2). Hypothesis, not yet verified on one draft: the
-dependencies or the block's input order differ. Example (func_0203f1f0):
-ours takes `and r2, r1, #1` over `mov sl, #0` at cycle 1 on rank (2 < 4)
-with height 4, latest 1 and 1 uncovered successor each; for the ROM's
-order `mov` needs more height or uncovered successors, or `and` must not
-be ready yet. `xray.py sched` prints both instructions' dependencies for
-this.
+drafts score 2). (These reasons predate the finding that rank is ignored
+after allocation; func_0203f1f0's "rank" pick is an after-allocation
+program-order tie, below.)
+
+### After-allocation ties traced to the first schedule (census 2026-10-27)
+
+When the after-allocation pass takes the first of a pair only because it
+comes first in program order, that order is the first (before-allocation)
+schedule's output; `xray.py sched` now reports that schedule's pick for
+the pair. Census 2026-10-27 (`build/research/census-0127.tsv`, 207
+unmatched): 20 of the 76 schedule drafts have such a tie (25 blocks). The
+first schedule's reason: lower rank 12, a tie there too 3, the two in
+different blocks merged later 2, height 1, deadline 1, register pressure
+1, second not ready 1; in 4 (func_020a652c, func_ov007_02139b10 x3)
+allocation added the first instruction (a spill store, `add rN, sp, #8`).
+
+- func_0203f1f0 (score 2): the first schedule takes `and r2, r1, #1` over
+  `mov sl, #0` on its deadline, with height 5 through a copy (rank 0) that
+  coalescing later removed. Inlining `w = v & 1` removes the copy and
+  gives the ROM's order there, but the multiply is then selected as
+  `lsl #31` / `lsr #27` (score 3); `(u8)(v & 1) * 16` keeps the copy (2).
+- A tie in the first schedule follows source order in func_0204e4ac:
+  `r6 = e[2]; lr = e[1];` gives the ROM's 0x258-0x268 exactly (the score
+  rises 28 -> 33 through register numbering elsewhere). In func_020866b4
+  swapping either macro's two byte-extract statements changed nothing.
 
 ## Release build has no listing
 
