@@ -2,9 +2,11 @@
 
 void func_ov006_021345b8(u16 *map, s32 row)
 {
-    s32 j, i, z;
-    vu16 *src;
+    s32 j;
+    u8 i;
     vu16 *dst;
+    s32 z;
+    vu16 *src;
     dst = (vu16 *)((u32)map + ((((u32)row << 7) + 0xc1) << 1));
     src = map + 0xc1;
     i = 0;
@@ -18,7 +20,7 @@ b2:
         u16 old = dst[j];
         u16 cell = src[j];
         dst[j] = old & 0x8000;
-        dst[j] = dst[j] | (cell & 0xfff);
+        dst[j] = dst[j] | (u16)(cell & 0xfff);
     }
     j++;
 c2:

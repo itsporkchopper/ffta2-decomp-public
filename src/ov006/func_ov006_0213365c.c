@@ -105,12 +105,15 @@ s32 func_ov006_0213365c(Obj *self, u32 *ev)
         if (func_020cad30(i + 1) != 0) fl = one; else fl = z;
         e = (F *)func_020afe8c(h, i);
         func_020b0b70(e);
-        e->b22 = fl;
+        ((volatile F *)e)->b22 = fl;
         i++;
     c2:
         if (i < func_020afe10(h)) goto b2;
         if (data_ov006_02136100 == 2) {
-            for (i = 0; i < 5; i++) {
+            i = 0;
+            goto c3;
+        b3:
+            {
                 v = *(s8 *)((u32)d + (u32)data_ov006_02136200->f100 * 5 + (u32)i + 0x74);
                 if (v != 0) {
                     e = (F *)func_020afe8c(h, v - 1);
@@ -122,7 +125,13 @@ s32 func_ov006_0213365c(Obj *self, u32 *ev)
                     func_020b0b68(e, b);
                 }
             }
-            for (i = 0; i < 8; i++) {
+            i++;
+        c3:
+            if (i < 5) goto b3;
+            i = 0;
+            goto c4;
+        b4:
+            {
                 q = func_020cb7a8(i);
                 if (q->b0 != 0) {
                     func_ov006_02133470(q->b8, self);
@@ -132,9 +141,15 @@ s32 func_ov006_0213365c(Obj *self, u32 *ev)
                     func_ov006_02133470(q->bc, self);
                 }
             }
+            i++;
+        c4:
+            if (i < 8) goto b4;
         } else {
             n = 0;
-            for (i = 0; i < 8; i++) {
+            i = 0;
+            goto c5;
+        b5:
+            {
                 q = func_020cb7a8(i);
                 if (q->b0 != 0) {
                     func_ov006_021332b4(q->b8, self, n);
@@ -145,6 +160,9 @@ s32 func_ov006_0213365c(Obj *self, u32 *ev)
                     n++;
                 }
             }
+            i++;
+        c5:
+            if (i < 8) goto b5;
         }
         break;
     default:

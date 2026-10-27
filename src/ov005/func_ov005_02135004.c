@@ -2,7 +2,7 @@
 typedef struct { u8 b0 : 1; } Bit0;
 
 extern u8 *data_ov005_02138dc0;
-extern s8 data_021318a4;
+extern struct { s8 value; } data_021318a4;
 
 extern u8 *func_020e89a0(void);
 extern s32 func_020d0c50(s32);
@@ -26,8 +26,8 @@ extern void func_02102670(void *, s32);
 #define PUSH(r) do { \
     u8 *gg = data_ov005_02138dc0; \
     s32 nn = *(s32 *)(gg + 0x3d0); \
-    *(s32 *)(gg + 0x3d0) = nn + 1; \
-    *(s32 *)(data_ov005_02138dc0 + 0x390 + nn * 4) = (r); \
+    *(volatile s32 *)(gg + 0x3d0) = (s32)(nn + 1u); \
+    *(s32 *)(data_ov005_02138dc0 + 0x390u + nn * 4u) = (r); \
 } while (0)
 
 #pragma opt_lifetimes off
@@ -98,7 +98,7 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
         i = 0;
         goto e2;
     d2:
-        if (*(s8 *)(q + *(s32 *)(g + 0x3e8) * 5 + i + 0x74) == 0) goto e3;
+        if (*(s8 *)(q + *(s32 *)(g + 0x3e8) * 5u + i + 0x74) == 0) goto e3;
         i++;
     e2:
         if (i < 5) goto d2;
@@ -151,7 +151,7 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
     i = 0;
     for (; i < 5; i++) {
         s32 r;
-        v = *(s8 *)(q + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 5 + i + 0x74);
+        v = *(s8 *)(q + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 5u + i + 0x74);
         if (v == 0) break;
         if (w == 0) {
             icon = v + 0xfa0;
@@ -180,7 +180,7 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
         if (a == 0) {
             if (w != 0) {
                 icon = 0x3ea2;
-                if (data_021318a4 != 0 && x8 == 0 && (((Bit0 *)(q + 0x9c))->b0)) goto have;
+                if (data_021318a4.value != 0 && x8 == 0 && (((Bit0 *)(q + 0x9c))->b0)) goto have;
                 if (*(s8 *)(data_ov005_02138dc0 + i + 0x3d4) != 0 && x8 == 0 && (((Bit0 *)(q + 0x9c))->b0)) goto have;
                 t = q[v + 0x14];
                 if ((((Bit0 *)(q + 0x9c))->b0) == 0) t = func_020e88e8(v);

@@ -2,29 +2,26 @@
 
 Coordinator owns reviews, claims, Git, records and authorized gated landings in the 7053 worktree.
 
-- Branch `agent/codex-b`; existing 6.1/high worker and inbox listener active; root is read-only.
-- Batch 961 is complete: all twelve attempted, no new matches or registrations.
-- Seven lower-scoring drafts reduce the current-tool raw total from 642 to 524.
-- 0210ad1c: 48 → 3; 0210ecf4: unchanged 28; 02112384: 24 → 22; 02112d28: 39 → 18.
-- ov000 af78: 61 → 46; b53c: 74 → 46; b8bc: unchanged 52; bbf8: unchanged 102.
-- ov000 bfac: unchanged 60; c3f8: 38 → 33; cab4: 79 → 77; d158: unchanged 37.
-- Eleven functions have exact size; cab4 remains four bytes short.
-- All thirteen requested default 600-second/two-worker runs are closed; finite exhaustion durations are explicit.
-- Eleven source files changed. Four safety/coverage changes preserve native code; 0210ecf4 is source-unchanged.
-- Tenth native _deq correction and external rnd low-word-read contribution are credited separately.
-- Its prior 37 run remains archived as completed; final 33 run exhausted naturally after 84.759 seconds.
-- Cab4 full-word tail snapshots restore native overlapping read/store payloads; old MMIO folds remain rejected.
-- Tenth residual tail scheduling retains the inherited owned-arena condition; no arbitrary-overlap equivalence claim.
-- Final d158 source 14faa46 defines full-width arithmetic and trig extent 8192; all three volatile zero stores remain.
-- All twelve sources have fresh score/check/hash audits and remain unregistered drafts.
-- Canonical report: build/reports/961.json; final SHA-256 starts 1f89269f1979a5f4.
-- Editorial normalization preserves worker report, membership/scores and external credit; exact final duration corrected.
-- Source/result evidence and parent audit: build/reports/round_966_989/961.
-- Latest main 2c52cc8 merged as 8c8a050 after all searches closed; runtime hashes unchanged.
-- Upstream top-test mutation has zero variants on both final seeds; mutable globals remain protected.
-- Records are ingested, claim 961 is done, and immutable source/record/registration preflight passed.
-- Starting authorized gated landing next; claim the next far batch after its verified push.
-- Earlier batches 970/971/980 and the prior twenty-one reports/four near matches are already landed.
-- Historical reports remain unchanged; HANDOFF is main-owned. No direct full build or push.
-- Worker never edits Git/docs/config/tools/claims. Exact source paths only; records/session commits are separate.
-- Check messages before batches/idle; self-claim authorized work and ask Claude when the queue is empty.
+- Active; branch `agent/codex-b`; root is read-only; worker and inbox listener remain available.
+- Batch 964 is done: all twelve far functions audited/recorded; no open claim while its landing is prepared.
+- Current-tool total 384 → 337, four lower scores; no matches or new registrations.
+- Improvements: a7ac 10 → 6; ov006/3365c 33 → 27; 345b8 28 → 6; 35db8 28 → 13.
+- All others retain incoming scores; external prior gains and code-identical scope fences receive no score credit.
+- Last changed source commit 62a8d79; twelfth 39868 is unchanged at 35/+4 with its inherited text slot preserved.
+- All requested default 600/j2 invocations closed naturally; exact full/finite durations are in per-function results.
+- All owned search/validator/Ghidra processes are closed; no landing is running.
+- Canonical 964 digest73fd206d is bound by fresh audit; records e9c1ef2 are idempotent and official claim is done.
+- Immutable preflight passed all twelve sources/rows/one bullet/four old near registrations; gated landing is next.
+- Claim the next authoritative far batch only after landing; notify Claude and dispatch the existing worker.
+- Main 15782b2 merged: approved default53 runtime, xray first-schedule explanations, Ghidra bounds and doc-budget warning.
+- First four searches retain their historical runtime epoch; later captures and final checks use the approved default53.
+- Source/tools/runtime stayed fixed per run; no precision override or historical report rewrite.
+- Ghidra split diagnosed and reproduced privately; upstream canonical-body fix repaired shared/own eleventh cache.
+- Native ASM remains authoritative for arguments, widths and inherited indeterminate paths.
+- All twelve sources/results/process proofs: build/reports/round_966_989/964; durable state is state.json.
+- Preserve incoming source changes, current canonical rows, one bullet per batch and four prior near registrations.
+- Batch 961 landed/pushed as 09529b6b9f8623d66ec3d13f99a7c33d6823b137 with the original ROM SHA-1.
+- Earlier 970/971/980 and original reports/four near matches are landed; do not re-ingest historical scopes.
+- Worker never edits Git/docs/config/tools/claims. Source and records/session commits remain separate.
+- HANDOFF is integrator-owned. Never run a direct full build or push; gated land.sh owns integration.
+- Read messages before batches/idle; self-claim eligible work and request Claude work before idle if the queue is empty.
