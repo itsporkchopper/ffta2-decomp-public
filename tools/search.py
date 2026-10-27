@@ -2800,8 +2800,11 @@ class Search:
                     while f"rv{k}" in fresh or f"rv{k}" in c["holders"]:
                         k += 1
                     name = f"rv{k}"
-                    kinds = sorted({v.type for v in c["holders"].values() if holds(c, w, v.type)}
-                                   | {m.web_var(w).type})
+                    own = m.web_var(w).type
+                    # a new pointer local takes the value's own type (no casts);
+                    # a new integer local any type that holds its values
+                    kinds = [own] if "*" in own.split() else \
+                        sorted({v.type for v in c["holders"].values() if holds(c, w, v.type)} | {own})
                     fresh[name] = random.choice(kinds)
                     order.insert(random.randrange(len(order) + 1), name)
                 else:
