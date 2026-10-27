@@ -14,7 +14,7 @@ typedef struct {
     u8 p0[0x36 - 0x14];
     u16 f36;
 } XX;
-extern const s16 data_02114774[];
+extern const s16 data_02114774[8192];
 extern void func_020052ec(s32 a, s32 b);
 extern s32 func_0203f6f0(s32 a);
 extern s32 func_0203f6fc(s32 a);
@@ -97,18 +97,18 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
     *(vu32 *)0x4000444 = z0;
     *(vu32 *)0x4000470 = v->x + sx;
     *(vu32 *)0x4000470 = v->y + 8 + sy;
-    *(vu32 *)0x4000470 = zz0 << 7;
+    *(vu32 *)0x4000470 = (u32)zz0 << 7;
     ty = ty0;
     tx = tx0;
     ang = rot;
     if (f2) {
-        tx = tx * (z0 - 1);
+        tx = (s32)((u32)tx * (u32)(z0 - 1));
         ang = (u16)(0x10000 - ang);
     }
     if (f4) {
         s32 m2 = -1;
         ang = (u16)(0x10000 - ang);
-        ty = ty * m2;
+        ty = (s32)((u32)ty * (u32)m2);
     }
     i = (ang >> 4) * 2;
     *(vu32 *)0x4000470 = tx;
@@ -118,8 +118,8 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
     *(vu32 *)0x400046c = scx;
     *(vu32 *)0x400046c = scy;
     *(vu32 *)0x400046c = scz;
-    *(vu32 *)0x4000470 = -tx;
-    *(vu32 *)0x4000470 = -ty;
+    *(vu32 *)0x4000470 = 0u - (u32)tx;
+    *(vu32 *)0x4000470 = 0u - (u32)ty;
     *(vu32 *)0x4000470 = 0;
     switch (x->f0->f10[3]) {
     case 0:
@@ -154,13 +154,16 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
     vv[3][2] = k2;
     z = (s16)(v->z + ((s16 *)x->f8)[2]);
     vv[1][2] = k2;
-    if (cnt > 0) do {
-        en = (Ent *)((u8 *)x->f4 + 4 + k2 * 8);
+    if (cnt > 0) {
+        u32 byte_off;
+        byte_off = k2;
+        do {
+        en = (Ent *)((u8 *)x->f4 + 4 + byte_off);
         d.f8c = (s32)(x->f10 + off);
         d.f78 = func_0203f6f0(en->w);
         d.f7c = func_0203f6fc(en->h);
-        w = en->w << 12;
-        h = en->h << 12;
+        w = (s32)((u32)(s32)en->w << 12);
+        h = (s32)((u32)(s32)en->h << 12);
         if (t & 2) {
             w -= 0x1000;
             xo = 1 - (en->x + en->w);
@@ -226,11 +229,13 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
             pts[5] = pts[11];
             pts[2] = pts[11];
         }
-        off += en->w * en->h;
+        off = (s32)((u32)off + (u32)(en->w * en->h));
         func_ov000_01ffb8bc(&d, 0, pts, col, vv, p2);
         k2++;
-    } while (k2 < cnt);
-    p2 = p2 + 1;
+        byte_off += 8u;
+        } while (k2 < cnt);
+    }
+    p2 = (s32)((u32)p2 + 1);
     *(vu32 *)0x4000448 = 1;
     if (p2 > 0x14) p2 = 0x11;
     return p2;
