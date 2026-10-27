@@ -3404,3 +3404,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   temp (func_0210ecf4). GX quads: copy func_020a0a68's TexCoord(s32,s32)
   with (u16)(s16)(s>>8) inside and compute texture X/Y before half-sizes
   (func_020e67f8, size +4 -> match).
+- Batch 1006 (far-big, 1/1): Loop/block register swaps from a mul index
+  (i*6) emitted after the RHS load: compute kk = i * 6; as the first
+  statement of the body and store through *(s16 *)((u8 *)&base.F + kk);
+  codegen then emits the mul first, the first schedule keeps the index
+  live across the loads, and the counter/temps take the ROM's registers
+  (fixed all three branch-2 loops and the rotate-loop copies of
+  func_02034164, 91 -> 0 with the next two). Commutative sum with operands
+  in the wrong order and the sum/load registers swapped: write it into a
+  fresh variable as sa = x; sa += y; (the load of x is numbered before the
+  sum), then put the first use before the second sum; a = x + a and a += x
+  leave the order unchanged. An add rN,rN,#1 loop increment pulled into an
+  after-RA stall that the ROM keeps last means the ROM split the long
+  block right before it (raw pcode count > 100 at that statement
+  boundary). Probe the missing count with dead duplicate stores, then
+  replace them with natural extra raw pcode such as chain assignments (x0
+  = v3[0] = expr).
