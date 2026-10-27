@@ -17,7 +17,8 @@ Modes, in the order they run:
           the best few sets are kept and every later mode runs under each
   type    per local: u8/s8/u16/s16/u32/s32, repeated until nothing
           improves. Only plain scalar locals declared once, one per
-          declaration, outside struct/union/enum definitions, whose address
+          declaration (also tried with `T a, b;` lines split one per line,
+          kept only if that helps), outside struct/union/enum definitions, whose address
           is never taken (`&x`) and not named in --freeze. Parameter and
           return types only with --type-params, and only non-pointer,
           non-array ones. Without it, 32-bit params are still tried as
@@ -1206,6 +1207,20 @@ class Search:
         return slots
 
     def types(self, text: str, cost: int, wide: bool = False) -> tuple[str, int]:
+        # Only one-name declarations have slots, so also run on a copy with
+        # `T a, b;` split one per line (func_02029ef0's `s32 minx, maxx` needed
+        # s16 maxx), keeping the split only when a respelling then helps.
+        out = self._types(text, cost, wide)
+        sp = Source(text, self.func)
+        if sp.body_ok and self.ev.time_left() > 0:
+            split = "\n".join(split_decls(sp.lines, sp.body))
+            if split != text:
+                t2, c2 = self._types(split, self.ev.many([split])[0], wide)
+                if c2 < out[1] and t2 != split:
+                    out = (t2, c2)
+        return out
+
+    def _types(self, text: str, cost: int, wide: bool = False) -> tuple[str, int]:
         # Each accepted respelling lowers the cost, so this terminates.
         changed = True
         while changed and self.ev.time_left() > 0:

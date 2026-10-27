@@ -207,5 +207,34 @@ class SignednessReachTests(unittest.TestCase):
     def test_unchanged_is_not_named(self):
         self.assertEqual(search.signedness_reaches(self.BEFORE, self.BEFORE, "subject"), [])
 
+class SplitDeclarationTypeTests(unittest.TestCase):
+    SRC = """#include "types.h"
+extern s16 get(void);
+s32 subject(void)
+{
+    s32 minx, maxx;
+    minx = maxx = get();
+    return maxx - minx;
+}
+"""
+
+    def test_type_mode_reaches_a_name_in_a_multi_declaration(self):
+        import types
+        m = model()
+        m.ev = types.SimpleNamespace(
+            many=lambda texts: [0 if "s16 maxx;" in t else 5 for t in texts],
+            time_left=lambda: 1)
+        m.consider = lambda *a: None
+        text, cost = m.types(self.SRC, 5)
+        self.assertEqual(cost, 0)
+        self.assertIn("    s32 minx;\n    s16 maxx;", text)
+
+    def test_split_is_dropped_when_no_respelling_helps(self):
+        import types
+        m = model()
+        m.ev = types.SimpleNamespace(many=lambda texts: [5 for _ in texts], time_left=lambda: 1)
+        m.consider = lambda *a: None
+        self.assertEqual(m.types(self.SRC, 5), (self.SRC, 5))
+
 if __name__ == "__main__":
     unittest.main()
