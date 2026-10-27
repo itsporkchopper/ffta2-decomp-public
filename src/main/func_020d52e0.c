@@ -41,19 +41,35 @@ extern Q *func_01ffa034(Q *, void *, s32, Q *);
 void func_020d52e0(S *s)
 {
     s16 rc[4];
-    u32 col, c3;
-    Q *o, *oe;
+    u32 col;
+    u32 c3;
+    Q *o;
+    Q *oe;
     Q out[20];
-    s16 sx, sy;
+    s16 sx;
+    s16 sy;
     R *r4;
     void *rc2;
     s32 alpha;
     s32 j;
     s32 sc;
-    s32 xr, wd, i, ya, yb, xx;
+    s16 xr;
+    s32 wd;
+    s32 i;
+    s32 ya;
+    s32 yb;
+    s16 xx;
     Q q;
-    s32 limx, limy;
-    u32 xl, yal, ybl, xrl, w0, w1, w2, w3;
+    s32 limx;
+    s32 limy;
+    u32 xl;
+    u32 yal;
+    u32 ybl;
+    u32 xrl;
+    u32 w0;
+    u32 w1;
+    u32 w2;
+    u32 w3;
     Cr *cr;
 
     if (s->f84 == 0) {
@@ -77,7 +93,9 @@ void func_020d52e0(S *s)
     limx = 0x100;
     sc = func_0208fc5c();
     if (sc > 0 && sc < 0x1000) {
-        s32 a, b, m;
+        s32 a;
+        s32 b;
+        s32 m;
         func_0208fb04(rc);
         a = (sc * (rc[2] - rc[0])) / 4096;
         m = 0x1000;
