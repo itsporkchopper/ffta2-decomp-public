@@ -17,7 +17,7 @@ extern s32 func_020c0934(u8 *p, s32 n, u32 a);
 extern s32 func_02048c08(u32 a, u32 b);
 extern Inf *func_020cb3bc(u32 id);
 extern s32 func_020ed764(u32 a, u32 b, u32 x, u32 y, u32 px, u32 py, u32 f5, Res *r, u32 z);
-extern s32 func_020c0fa0(void *s, u8 *base, u32 n, u32 b, u32 x, u32 y, u32 z);
+extern s32 func_020c0fa0(void *s, u8 *base, s32 n, u32 b, u32 x, u32 y, u32 z);
 extern u8 *func_020c2910(S *s, u32 x, u32 y);
 extern u8 *func_020c4bec(S *s);
 extern u32 func_0201eb88(u32 a);
@@ -26,7 +26,7 @@ extern u32 func_0201eb88(u32 a);
 s32 func_020c4f6c(S *s, u32 a, u32 c, s32 flag)
 {
     s32 j;
-    u8 *base0;
+    u8 *volatile base0;
     s32 m;
     s32 cnt;
     Pr buf[10];
@@ -44,6 +44,7 @@ s32 func_020c4f6c(S *s, u32 a, u32 c, s32 flag)
     s32 n1;
     u8 *base1;
     s32 y;
+    u8 *initial_base;
 
     if (flag >= 0) {
         lim = flag & 0xff;
@@ -56,8 +57,9 @@ s32 func_020c4f6c(S *s, u32 a, u32 c, s32 flag)
     y = func_020b5424(c, 0x2f);
     cnt = func_0205d368((u8 *)buf, c, x & 0xff, y & 0xff);
     id = func_0205ea6c(s->f0, 0);
-    base0 = (u8 *)s + 8;
-    base1 = base0 + 0x10000;
+    initial_base = (u8 *)s + 8;
+    base0 = initial_base;
+    base1 = initial_base + 0x10000;
     k = 0;
     goto kc;
 kb:
@@ -69,14 +71,14 @@ jb:
     r7 = &((Pr *)base1)[j];
     if (func_020c0300(s->f0, a, ((Pr *)base1)[j].x, r7->y) == 0) goto next;
     if (func_020c09ec(q, r7->x, r7->y, lim) == 0) goto next;
-    m = func_02045f50((u8 *)s + 8 + 0x10800, s->f0, id, a, 1, r7->x, r7->y, (s8)p->x, (s8)p->y);
-    if (func_020c0934((u8 *)s + 8 + 0x10800, m, c) == 0) goto next;
+    m = func_02045f50(base0 + 0x10800, s->f0, id, a, 1, r7->x, r7->y, (s8)p->x, (s8)p->y);
+    if (func_020c0934(base0 + 0x10800, m, c) == 0) goto next;
     if (func_02048c08(id, a) != 0) {
         Inf *o = func_020cb3bc(id);
         if (func_020ed764(s->f0, c, r7->x, r7->y, p->x, p->y, o->f5, &res, 0) == 0) goto next;
         if (res.f38 != c) goto next;
     }
-    r = func_020c0fa0(s, (u8 *)s + 8 + 0x10800, m, a, r7->x, r7->y, s->f0);
+    r = func_020c0fa0(s, base0 + 0x10800, m, a, r7->x, r7->y, s->f0);
     if (r == 0) goto next;
     if (r > 0xff) r = 0xff;
     if (r < 0) r = 0;
