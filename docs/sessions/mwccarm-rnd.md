@@ -26,7 +26,7 @@
 - Queue6 DONE: privateb7f5c61; original helper sign flip, bounded rollout proof.
 - Queue7 ACTIVE: mul-temp rotation/loop-init scheduling and swapped spill slots.
 - c52a0 MATCH landed43a56be: signed callee prototype plus q declaration last.
-- 36590/36690 landed;56fb4 MATCH0x37c sentrnd;onlyc4f6c required case open.
+- 36590/36690/56fb4 landed;onlyc4f6c remains,private score2/exact0x334.
 - Rotation baseline proof:11 neutral controls,20 graphs,194 reservations.
 - Fresh36690 parent:7 neutral controls,14 graphs,140 reservations;privateb7ac14c.
 - Queue8 pool layout,Queue9 static-inline numbering remain queued.
