@@ -5,9 +5,9 @@
 
 Runs CMD unless CACHE_DIR already holds the object for the same inputs:
 the command line (less the -o path), SRC's bytes, every header under each
-`-i DIR`, and the size and mtime of the emulator and compiler binaries
-(CMD's first two words). mwccarm's output is deterministic, so a hit is the object the
-compile would write. Landings used to build in a fresh worktree each time,
+`-i DIR`, the size and mtime of the emulator and compiler binaries
+(CMD's first two words) and WIBO_X87_PRECISION. mwccarm's output is
+deterministic, so a hit is the object the compile would write. Landings used to build in a fresh worktree each time,
 recompiling all ~7150 sources (about 6 of a landing's 10 minutes); land.sh
 now reuses one tree, and the cache still serves any checkout or tree that
 has to rebuild (a new worktree, a header change reverted). The SHA-1-gated build
@@ -36,6 +36,8 @@ def key(cmd: list[str], src: Path) -> str:
     for exe in cmd[:2]:
         st = os.stat(exe)
         h.update(f"\0exe\0{exe}\0{st.st_size}\0{st.st_mtime_ns}".encode())
+    # wibo's x87 precision mode changes mwccarm's output (tools/wibo/build.sh)
+    h.update(f"\0x87\0{os.environ.get('WIBO_X87_PRECISION', '53')}".encode())
     return h.hexdigest()
 
 

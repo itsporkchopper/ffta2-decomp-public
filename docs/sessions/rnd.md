@@ -22,12 +22,10 @@ Claude Code session doing tool and skill R&D in `../ffta2-decomp-rnd`
 - mwccarm-rnd results so far: the global alias size threshold (2b + w),
   the opt_* gates, live-range splitting and numbering
   (`mwccarm-lifetimes.md`), spill tie-breaks, x87 precision.
-- x87: a 53-bit FPU control word matches func_0201368c's natural switch.
-  A full ROM build with it keeps the SHA-1 and all 7246 objects equal
-  (`docs/research/mwccarm-x87-precision.md`, `build/research/x87/`).
-  Switching the toolchain is the owner's decision, not made yet. The
-  worktrees `ffta2-decomp-worktrees.noindex/x87-control` and `x87-shim53`
-  are kept until then.
+- x87: a 53-bit FPU control word matches func_0201368c's natural switch;
+  a full ROM build with it keeps the SHA-1 and all 7246 objects equal
+  (`docs/research/mwccarm-x87-precision.md`, `build/research/x87/`). The
+  owner approved the switch on 2026-10-26: wibo defaults to 53-bit.
 
 ## Running / next
 

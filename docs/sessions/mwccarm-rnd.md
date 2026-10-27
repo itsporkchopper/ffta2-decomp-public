@@ -15,13 +15,16 @@
 - Phase-aware xray why fix502ba80/docs5aab49c,mergedcba4833 landed.
 - Original quotients retain precision; rnd corrected binary32 rounding on main.
 - Entry copies coalesce in next graph build, not rewrite in these five fixtures.
-- Public details: mwccarm-lifetimes.md and mwccarm-spills.md.
-- Queue3 ACTIVE: instruction idioms(switch_compiler),ldm/stm(switch_case).
-- Idioms:and255/strb,subs-bne,movne255/mvnne0,pool/mov.
-- Ldm:postRA peephole58c2d0; exactconditions and neutral proof in progress.
+- Public notes: lifetimes,spills,instruction-selection,load-store-multiple.
+- Queue3 DONE: private5ecc93d; four idioms plus LDM/STM conditions.
+- Idiom parent:4 neutral TUs/36 functions/445 callbacks;3 tests+C11.
+- LDM parent:7 neutral fixtures/3463 pair checks/4 conditional shapes;12 tests.
 - Ldm context build/research/ldm_*.c and codex-b batch961.
-- Queue4:CSE transformation model. Queue5:147 assert-file function map.
-- Full queue: private notes/standing-queue.md; canonical symbols.tsv93 records.
+- Queue4 DONE:CSE private67f302d;8neutral/14passes/38expr/104vectors/3save2replace.
+- Queue5 DONE: private12e5e9e; canonical1175 rows, all prior provenance retained.
+- Map audit:147occ/143bare names;151diagnostic names,1weaker reference;14 tests.
+- Queue6 ACTIVE: aggregate profit(alias), other sites/matched inputs(case).
+- Full queue: private notes/standing-queue.md; canonical symbols.tsv1175 records.
 - Evidence: private evidence/*-parent-verification.json; independent reviews cleared.
 - Prior proofs: mwccarm-first-results.md and mwccarm-x87-precision.md.
 - Pinned27a468d ROM hashes bothoriginal; strict7246-pair ELF comparison passed.

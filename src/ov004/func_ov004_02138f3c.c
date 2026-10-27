@@ -17,15 +17,19 @@ extern int func_ov004_02133978(u32);
 #pragma opt_common_subs off
 void func_ov004_02138f3c(O *o)
 {
-    E *e = (E *)(data_ov004_0213e0c8.p + 0xa10);
-    int ra, rb;
-    u32 h;
+    int ra;
+    int i;
     E *q;
-    int i, j, cnt, y;
+    int y;
+    u32 h;
+    int rb;
+    E *e = (E *)(data_ov004_0213e0c8.p + 0xa10);
+    int cnt;
+    int j;
 
     func_ov004_02139fd8();
-    y = (s32)(0x90u - (u32)((s32)(((u32)func_020e8b6c() - 1u) * 0x30u) / 2));
     i = 1;
+    y = (s32)(0x90u - (u32)((s32)(((u32)func_020e8b6c() - 1u) * 0x30u) / 2));
     goto c1;
 b1:
     q = &e[i];
@@ -51,8 +55,8 @@ b1:
 c1:
     if (i < func_020e8b6c()) goto b1;
     for (;;) {
-        j = 1;
         cnt = 1;
+        j = 1;
         goto c2;
 b2:
         if (func_ov004_02133978(e[j].h) == 1) cnt++;

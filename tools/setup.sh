@@ -34,13 +34,24 @@ fetch() { # url dest
 }
 
 mkdir -p tools/bin
-# macOS: wibo 1.2.0 with the TLS fast path (tools/wibo/build.sh rebuilds
-# it); the link takes a fraction of the stock release's time under Rosetta.
-if [ "$WIBO" = wibo-macos ] && [ ! -x tools/bin/wibo ] && [ -f blobs/wibo-macos-$WIBO_VER-tlsfast.xz ]; then
-  xz -dc "blobs/wibo-macos-$WIBO_VER-tlsfast.xz" >tools/bin/wibo
-  chmod +x tools/bin/wibo
+# wibo 1.2.0 with tools/wibo's patches: the guest starts at 53-bit x87
+# precision as on Windows (required: func_0201368c matches only with it) and
+# the TLS fast path (a fraction of the stock link time under Rosetta). The
+# stock release starts at 64-bit, so it is not used. macOS installs the
+# blob; other hosts build it with tools/wibo/build.sh (git, cmake, ninja, a
+# C++ compiler). A wibo without the precision patch is replaced.
+if [ -x tools/bin/wibo ] && ! LC_ALL=C grep -a -q WIBO_X87_PRECISION tools/bin/wibo; then
+  echo "tools/bin/wibo lacks the x87 precision patch; replacing it (old one kept as tools/bin/wibo.old)"
+  mv tools/bin/wibo tools/bin/wibo.old
 fi
-fetch "https://github.com/decompals/wibo/releases/download/$WIBO_VER/$WIBO" tools/bin/wibo
+if [ ! -x tools/bin/wibo ]; then
+  if [ "$WIBO" = wibo-macos ] && [ -f "blobs/wibo-macos-$WIBO_VER-tlsfast-x87.xz" ]; then
+    xz -dc "blobs/wibo-macos-$WIBO_VER-tlsfast-x87.xz" >tools/bin/wibo
+    chmod +x tools/bin/wibo
+  else
+    sh tools/wibo/build.sh tools/bin/wibo
+  fi
+fi
 fetch "https://github.com/AetiasHax/ds-decomp/releases/download/$DSD_VER/$DSD" tools/bin/dsd
 fetch "https://github.com/encounter/objdiff/releases/download/$OBJDIFF_VER/$OBJDIFF" tools/bin/objdiff-cli
 

@@ -26,10 +26,9 @@ s32 func_ov003_0213be28(u32 keys, u32 keys2, u16 *flag, s32 off, s32 *out, s32 v
     s32 bestDist = 0x7fffffff;
     s32 best = -1;
     s32 *o = *(s32 **)((u8 *)G + 0x1bc);
-    s32 moved;
     {
-    s32 cx = o[1];
     s32 cy = o[2];
+    s32 cx = o[1];
     i = 0;
     goto lc;
 lb:
@@ -48,11 +47,11 @@ lc:
     if (i < G->n) goto lb;
     }
     if ((keys2 & 0x300) != 0 || (*flag & 2) != 0) {
-        moved = 0;
+        i = 0;
         if ((*flag & 2) != 0) {
+            i = 1;
             G->cur = val;
             *flag = 0;
-            moved = 1;
         } else if ((keys2 & 0x100) != 0) {
             s32 idx = G->cur;
             for (;;) {
@@ -60,7 +59,7 @@ lc:
                 if (idx >= G->n) idx = 0;
                 if (G->cur == idx) break;
                 if (func_ov003_0213bdb8(G->items[idx].f14) != 0 && func_ov003_0213c4e0(off + idx) != 0) {
-                    moved = 1;
+                    i = 1;
                     break;
                 }
             }
@@ -72,13 +71,13 @@ lc:
                 if (idx < 0) idx = (s16)(G->n - 1);
                 if (G->cur == idx) break;
                 if (func_ov003_0213bdb8(G->items[idx].f14) != 0 && func_ov003_0213c4e0(off + idx) != 0) {
-                    moved = 1;
+                    i = 1;
                     break;
                 }
             }
             G->cur = idx;
         }
-        if (moved == 0) return -1;
+        if (i == 0) return -1;
         if ((keys & 0xf0) != 0) *out = 1;
         {
             s32 c = G->cur;
@@ -90,48 +89,49 @@ lc:
         return 1;
     } else {
         s32 reached;
-        moved = 0;
+        i = 0;
         if ((keys & 0x40) != 0) {
+            i = 1;
             o[2] -= 0x3000;
-            moved = 1;
         } else if ((keys & 0x80) != 0) {
             o[2] += 0x3000;
-            moved = 1;
+            i = 1;
         }
         if ((keys & 0x10) != 0) {
-            moved = 1;
+            i = 1;
             o[1] += 0x3000;
         } else if ((keys & 0x20) != 0) {
+            i = 1;
             o[1] -= 0x3000;
-            moved = 1;
         }
-        if (best == -1) {
-            G->sel = best;
-        } else if (bestDist < 100) {
+        if (best != -1) {
+            if (bestDist < 100) G->sel = best;
+        } else {
             G->sel = best;
         }
         if (best == -1) {
             G->spd = 0;
             G->hov = -1;
         } else {
-            if (G->hov == best) {
-                if (bestDist < 400 && (keys & 0xf0) == 0) G->hov = -1;
-            } else if (bestDist <= 4) {
+            if (G->hov != best) {
+            if (bestDist <= 4) {
                 It *it = &G->items[best];
-                o[1] = it->x << 12;
-                o[2] = it->y << 12;
+                s32 snapy = it->y;
+                s32 snapx = it->x;
+                o[1] = snapx << 12;
+                o[2] = snapy << 12;
                 G->spd = 0;
                 G->cur = best;
                 G->hov = best;
             } else if (bestDist < 400) {
                 It *it = &G->items[best];
                 s32 tx = it->x;
-                s32 ty = it->y;
                 s32 txf = tx << 12;
+                s32 ty = it->y;
                 s32 ox = o[1];
                 s32 dxf = (tx << 12) - ox;
-                s32 ddx = dxf / 4096;
                 s32 dyf = (ty << 12) - o[2];
+                s32 ddx = dxf / 4096;
                 if (ddx == 0) {
                     o[1] = txf;
                 } else {
@@ -153,7 +153,7 @@ lc:
                         if (o[2] >= (ty << 12)) o[2] = (ty << 12);
                     }
                 }
-                if (moved == 0) {
+                if (i == 0) {
                     G->spd += 0x88;
                 } else {
                     G->spd -= 0x88;
@@ -161,6 +161,9 @@ lc:
                 }
             } else {
                 G->hov = -1;
+            }
+            } else {
+                if (bestDist < 400 && (keys & 0xf0) == 0) G->hov = -1;
             }
         }
         func_ov003_0213bd30(o);

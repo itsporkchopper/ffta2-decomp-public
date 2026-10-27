@@ -3215,3 +3215,23 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   owned process groups are independently checked. Existing cursor, owned-
   arena and clipping preconditions remain explicit, with no invented
   bounds or initialization.
+- Batch 963 (far, 0/12): Eight improved drafts and no matches. All12
+  frozen candidate hashes, current-runtime baseline/candidate scores and
+  checks freshly parent-verified; four valid baselines retained on ties.
+  Final parent evidence:codex_a_963_work/parent_final/acceptances.json.
+  Selected38f3c34/-8 and3984036/+12 follow lowest aligned score rather
+  than weighted size cost. BE28 snap must load both item coordinates
+  before either output store, as ROM does; no disjointness assumption.
+  Selected75/-4 restores this and matches branch-arm layout. 37d90
+  bottom-tested loops preserve dynamic getter frequency and continue
+  increments, reducing26/+16 to5/exact. 932c explicit signed-byte
+  increment reproduces LDRSB/ADD1/STRB, preserving all256 stored low-byte
+  results and the u16 MMIO read/OR8000/write order. Unsized dd80
+  full-signed indices and318e0 signed-byte indices retain unsized
+  declarations; unsupported extent candidates rejected/filtered with
+  recorded evidence. Worker coverage:12 required600-budget safe
+  sweeps,106218new/0reused variants; natural exhaustions recorded at
+  actual monotonic durations. All jobs closed. Current main merged before
+  parent acceptance; no target source transition, and old runtime
+  provenance remains distinct from fresh current-runtime verification. No
+  repeat sweeps or extra matching credit.
