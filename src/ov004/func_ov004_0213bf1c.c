@@ -97,7 +97,8 @@ w2:
             goto w2;
         }
     }
-    for (i = 0; i < 10; i++, lim += 4) {
+    i = 0;
+    tl1: if (i < 10) {
         u8 *g2 = data_ov004_0213e0c8.g;
         if (*(s8 *)(g2 + i + 0xd64) != 0) {
             u32 v;
@@ -183,6 +184,8 @@ w2:
             }
             func_ov004_02139314(x);
         }
+        i++, lim += 4;
+        goto tl1;
     }
     if (found == 0) return;
     {
