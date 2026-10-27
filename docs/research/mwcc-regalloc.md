@@ -151,6 +151,7 @@ One mutation applied to every unmatched draft, best variant kept:
 | mutation | drafts with a site | improved | matches |
 |---|---|---|---|
 | `const` on read-only extern data (all at once) | 108 | 8 (35 worse) | func_ov000_01ffd46c |
+| `const`, after the write rules (no .bss; no .data another src/ file writes; no decay into a writable use), 2026-10-26 21:20 | - | 0 | - |
 | size unsized extern arrays | 85 | 2 | - |
 | fold `A = E;` into the next use | 140 | 3 | func_ov008_02137bdc |
 | struct-wrap a local array (banjo's) | 61 | 0 | - |
@@ -159,6 +160,7 @@ One mutation applied to every unmatched draft, best variant kept:
 | split `x[j++]` into `x[j]; j++;` | few | 0 | - |
 | commute `a OP b` (+ * & \| ^ == !=) | 213 (3003 variants) | 3 (func_020437f0 38 -> 26) | - |
 | reassoc: regroup address arithmetic in element units (codex-a's idea) | ~60 | 5 (func_ov009_0213456c 64 -> 45; func_020c4364 114 -> 60 over 4 rounds) | - |
+| toptest: while/for to `L: if (C) { body; goto L; }` (ROM has an extra `b` in 14 size/mixed drafts) | ~120 | 5 (func_0200d44c 131 -> 129) | - |
 | search.py --modes decl,xray, 180 s each (not a single mutation) | 189 register/schedule drafts | 5 (func_ov003_02133ecc 36 -> 21) | - |
 
 const, size, fold, inline and commute are in search.py's mutate mode; all
@@ -335,6 +337,25 @@ lower rank 19, greater height 11, due deadline 9, plain source-order tie
 An after-allocation reschedule gives the ROM's order in func_02036590,
 func_0204c124 and func_020b3cf8 and removes some inversions in
 func_02034164, func_0209c930, func_020d4be0 and func_ov013_02133584.
+
+Census 2026-10-26 21:10 (`build/research/census_2110.tsv`): 208 unmatched
+functions over 4 bytes, 76 of them schedule-class (38% of the bytes). Of
+those 76, the first inversion `xray.py sched` reports comes from the
+after-allocation reschedule in 61 and from the first schedule in 15. xray
+finds a register mismatch in 49 of the 76, so for most schedule drafts the
+register what-ifs come first. In the 24 after-allocation cases with every
+register right, the blocking edge is a register edge far more often than a
+memory edge (13 blockers: 8 register, 1 memory, 4 other), so alias advice
+would rarely apply. 12 of the 24 involve allocator-inserted stack code,
+mostly prologue parameter spill stores against parameter copies (the
+guide's "stack-param spill" entry). The ROM's order is not our
+pre-allocation order either: comparing the shared instructions, our first
+schedule is never closer to the ROM than our final one.
+
+Size and mixed drafts (93), instructions only one side has
+(`match.py align`): the ROM has more `mov` (21 drafts, mostly constants it
+materialises again), `ldr` (18) and `b` (14); ours has more `lsr`/`lsl`
+pairs (narrow types, 7-8) and `mov` (18).
 
 In the 43 "not ready yet" drafts the instruction holding the ROM's first
 one back is spread over kinds (blocker -> blocked: call -> alu 8, load ->

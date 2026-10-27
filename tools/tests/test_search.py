@@ -180,7 +180,7 @@ class CommuteVolatileTests(unittest.TestCase):
 class ConstExternTests(unittest.TestCase):
     def setUp(self):
         # The fixtures' symbols are not in symbols.txt; treat them as .rodata.
-        p = patch.object(search, "in_rodata", lambda name: True)
+        p = patch.object(search, "data_section", lambda name: ".rodata")
         p.start()
         self.addCleanup(p.stop)
 
@@ -206,9 +206,13 @@ class ConstExternTests(unittest.TestCase):
         self.assertEqual(got, ["extern s16 F[];", "extern s32 N;"])
 
 
-class RodataTests(unittest.TestCase):
+class DataSectionTests(unittest.TestCase):
     def test_section_of_real_symbols(self):
-        self.assertTrue(search.in_rodata("data_02114774"))        # start of main's .rodata
-        self.assertFalse(search.in_rodata("data_ov004_0213e0c8"))  # ov004 .bss, written elsewhere
-        self.assertFalse(search.in_rodata("data_0211bd28"))        # main .data
-        self.assertFalse(search.in_rodata("no_such_symbol"))
+        self.assertEqual(search.data_section("data_02114774"), ".rodata")    # start of main's .rodata
+        self.assertEqual(search.data_section("data_ov004_0213e0c8"), ".bss")  # written by func_ov004_02133e24
+        self.assertEqual(search.data_section("data_0211bd28"), ".data")       # a string CodeWarrior keeps in .data
+        self.assertIsNone(search.data_section("no_such_symbol"))
+
+    def test_data_written_by_another_function_is_not_const(self):
+        s = search.Search.__new__(search.Search)
+        self.assertTrue(s._written_elsewhere("data_ov004_0213e0c8", "func_ov004_0213aad0"))

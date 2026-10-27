@@ -269,3 +269,24 @@ class FoldVolatileTests(unittest.TestCase):
         self.assertEqual(self.fold("hw->r = 0;", "f(1, 0);"), [])
         self.assertEqual(self.fold("x = REG(0x4000600);", "f(1, REG(0x4000600));"), [])
         self.assertEqual(len(self.fold("q[1] = 0;", "f(1, 0);")), 1)
+
+
+class TopTestLoopTests(unittest.TestCase):
+    def variants(self, body):
+        text = f"void subject(s32 n, s32 *a)\n{{\n    s32 i, s;\n{body}\n}}\n"
+        m = search.Search.__new__(search.Search)
+        m.func = "subject"
+        return [t for t, _ in m._top_test_loops(text.split("\n"), search.Source(text, "subject"))]
+
+    def test_for_and_while_become_top_tested(self):
+        got = self.variants("    for (i = 0; i < n; i++) {\n        s += a[i];\n    }")
+        self.assertEqual(len(got), 1)
+        self.assertIn("i = 0;\n    tl1: if (i < n) {\n        s += a[i];\n        i++;\n        goto tl1;\n    }", got[0])
+        got = self.variants("    while (n) {\n        n--;\n    }")
+        self.assertIn("tl1: if (n) {\n        n--;\n        goto tl1;\n    }", got[0])
+
+    def test_loops_with_their_own_break_or_continue_are_left(self):
+        self.assertEqual(self.variants("    while (n) {\n        if (a[n]) break;\n        n--;\n    }"), [])
+        self.assertEqual(self.variants("    for (i = 0; i < n; i++) {\n        if (a[i]) continue;\n        s++;\n    }"), [])
+        got = self.variants("    while (n) {\n        switch (a[n]) { case 1: break; }\n        n--;\n    }")
+        self.assertEqual(len(got), 1)  # the break belongs to the switch

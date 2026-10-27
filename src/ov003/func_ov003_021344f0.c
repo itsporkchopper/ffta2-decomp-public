@@ -178,8 +178,9 @@ void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
     func_020535b4(h, 0, (s16)(u16)(0x58 - (rr.b6 / 2)));
     func_0205370c(h);
     i = 1;
-    while (func_0205355c(h) != 2) {
+    tl1: if (func_0205355c(h) != 2) {
         self->fn(i);
+        goto tl1;
     }
     func_020538e0(h);
     r5 = 0;

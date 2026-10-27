@@ -123,7 +123,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from match import ROOT, compile_many, compile_src, compiler_for, load_symbols, score_detail, source_path  # noqa: E402
+from match import ROOT, asm_functions, compile_many, compile_src, compiler_for, load_symbols, score_detail, source_path  # noqa: E402
 import searchhist  # noqa: E402
 
 PRAGMAS = ["opt_strength_reduction", "opt_lifetimes", "opt_propagation",
@@ -568,14 +568,13 @@ def _upper(expr: str, body: list[str], line: int, lo: int, depth: int, types: bo
 _SECTIONS: dict[str, dict[str, tuple[int, int]]] = {}
 
 
-def in_rodata(name: str) -> bool:
-    """True when data symbol `name` lies in its module's .rodata (the
-    section table at the top of the module's delinks.txt). Reads in one
-    function do not make data read-only: other functions may write it
-    (codex-b: func_ov004_0213aad0's table is .bss, written elsewhere)."""
+def data_section(name: str) -> str | None:
+    """The section (`.rodata`, `.data`, `.bss`, ...) holding data symbol
+    `name`, from the section table at the top of its module's delinks.txt;
+    None for an unknown symbol."""
     sy = load_symbols().get(name)
     if sy is None or sy.kind not in ("data", "bss"):
-        return False
+        return None
     if sy.module not in _SECTIONS:
         base = ROOT / "config/usa/arm9"
         path = (base / "delinks.txt" if sy.module == "main" else
@@ -590,11 +589,28 @@ def in_rodata(name: str) -> bool:
                 if m:
                     secs[m.group(1)] = (int(m.group(2), 16), int(m.group(3), 16))
         _SECTIONS[sy.module] = secs
-    lo, hi = _SECTIONS[sy.module].get(".rodata", (0, 0))
-    return lo <= sy.addr < hi
+    for sec, (lo, hi) in _SECTIONS[sy.module].items():
+        if lo <= sy.addr < hi:
+            return sec
+    return None
 
 
-# `extern T name[..];` data (not a function, not already const).
+_MENTIONS: dict[str, list[Path]] | None = None
+
+
+def files_mentioning(name: str) -> list[Path]:
+    """Every source file under src/ that names `name` (an index built once
+    per process)."""
+    global _MENTIONS
+    if _MENTIONS is None:
+        _MENTIONS = {}
+        for f in sorted((ROOT / "src").rglob("*.c")):
+            for n in set(re.findall(r"\b(?:data_|abs_)\w+", f.read_text(errors="replace"))):
+                _MENTIONS.setdefault(n, []).append(f)
+    return _MENTIONS.get(name, [])
+
+
+# `extern T name[..];` data (not a function, not already const).# `extern T name[..];` data (not a function, not already const).
 EXTERN_DATA_RE = re.compile(r"^(\s*extern\s+)(?!const\b)([^;()=]*?)\b(\w+)\s*((?:\[[^\]]*\])*)\s*;\s*$")
 
 
@@ -1633,6 +1649,9 @@ class Search:
         # 14. regroup address arithmetic in element units (codex-a:
         #     func_020c4364 114 -> 49, func_0205691c 36 -> 34, both exact size).
         out += self._reassoc(lines, src)
+        # 15. while/for loops tested at the top (ROM has an extra `b` in 14
+        #     size/mixed drafts; trial: 3 of them closer).
+        out += self._top_test_loops(lines, src)
         return out
 
     def _split_postinc(self, lines: list[str], src) -> list[tuple[str, str]]:
@@ -1879,6 +1898,72 @@ class Search:
             if len(hits) > 1 or sum(lines[i].count(old) for i in hits) > 1:
                 l2 = [l.replace(old, new) if lo <= k < hi else l for k, l in enumerate(lines)]
                 out.append(("\n".join(l2), f"reassoc ({kind}) everywhere: {old[:40]} -> {new[:40]}"))
+        return out
+
+    def _top_test_loops(self, lines: list[str], src) -> list[tuple[str, str]]:
+        """`while (C) { B }` -> `L: if (C) { B goto L; }` and
+        `for (I; C; N) { B }` -> `I; L: if (C) { B N; goto L; }`: mwccarm
+        rotates a while/for loop to test at the bottom, and the ROM sometimes
+        tests at the top and ends with `b` (board, batch 954,
+        func_0210337c). Only braced bodies without a `break` or `continue`
+        of their own, so every jump keeps its target."""
+        text = "\n".join(lines)
+        lo = sum(len(l) + 1 for l in lines[:src.body[0]])
+        hi = sum(len(l) + 1 for l in lines[:src.body[1]])
+        code = re.sub(r"/\*.*?\*/|//[^\n]*", lambda m: " " * len(m.group(0)), text, flags=re.S)
+        out = []
+        used = set(re.findall(r"\btl\d+\b", text))
+        n = 0
+        for m in re.finditer(r"\b(while|for)\s*\(", code[lo:hi]):
+            start = lo + m.start()
+            k, depth = lo + m.end(), 1
+            while k < hi and depth:
+                depth += {"(": 1, ")": -1}.get(code[k], 0)
+                k += 1
+            header = code[lo + m.end():k - 1]
+            rest = re.match(r"\s*\{", code[k:hi])
+            if depth or not rest:
+                continue
+            if m.group(1) == "while" and re.search(r"\}\s*$", code[lo:start]) and \
+                    re.search(r"\bdo\b", code[max(lo, start - 400):start]):
+                continue  # possibly the tail of a do-while
+            b0 = k + rest.end()
+            j, depth = b0, 1
+            while j < hi and depth:
+                depth += {"{": 1, "}": -1}.get(code[j], 0)
+                j += 1
+            if depth:
+                continue
+            body = code[b0:j - 1]
+            # break/continue of this loop: not inside a nested loop or switch
+            flat = body
+            while True:
+                nested = re.search(r"\b(while|for|do|switch)\b[^{;]*\{", flat)
+                if not nested:
+                    break
+                q, d = nested.end(), 1
+                while q < len(flat) and d:
+                    d += {"{": 1, "}": -1}.get(flat[q], 0)
+                    q += 1
+                flat = flat[:nested.start()] + " " * (q - nested.start()) + flat[q:]
+            if re.search(r"\b(break|continue)\b", flat):
+                continue
+            if m.group(1) == "for":
+                parts = _depth0_split(header, ";")
+                if len(parts) != 3 or not parts[1].strip():
+                    continue
+                init, cond, step = (x.strip() for x in parts)
+            else:
+                init, cond, step = "", header.strip(), ""
+            while True:
+                n += 1
+                label = f"tl{n}"
+                if label not in used:
+                    break
+            ind = re.match(r"[ \t]*", text[text.rfind("\n", 0, start) + 1:]).group(0)
+            new = (f"{init};\n{ind}" if init else "") + f"{label}: if ({cond}) {{" + text[b0:j - 1].rstrip() + \
+                  (f"\n{ind}    {step};" if step else "") + f"\n{ind}    goto {label};\n{ind}}}"
+            out.append((text[:start] + new + text[j:], f"top-test the {m.group(1)} loop at line {text.count(chr(10), 0, start) + 1}"))
         return out
 
     def _swaps(self, lines: list[str], src) -> list[tuple[str, str]]:
@@ -2191,6 +2276,31 @@ class Search:
                         accesses.append((top * w, w))
         return need
 
+    def _written_elsewhere(self, name: str, func: str) -> bool:
+        """True when any other source file in src/ writes `name` (the same
+        checks as for the draft: assignment, increment, address taken,
+        decay into a writable use). Reads in one function do not make data
+        read-only; matched code shows CodeWarrior keeps initialized tables
+        and strings in .data, so the section alone does not decide."""
+        for f in files_mentioning(name):
+            other = f.name.split(".")[0]
+            if other == func:
+                continue
+            text = f.read_text(errors="replace")
+            try:
+                src = Source(text, other)
+            except StopIteration:
+                return True  # cannot read the file: assume it writes
+            lines = text.split("\n")
+            body = "\n".join(strip_comment(l) for l in lines[src.body[0]:src.body[1]]) if src.body_ok \
+                else "\n".join(strip_comment(l) for l in lines)
+            if (re.search(rf"\b{name}\b\s*(\[[^\]]*\]|\.\w+|->\w+)*\s*([-+*/%&|^]|<<|>>)?=(?!=)", body)
+                    or re.search(rf"(\+\+|--)\s*{name}\b|\b{name}\b[^;]*?(\+\+|--)", body)
+                    or re.search(rf"&\s*{name}\b", body)
+                    or (src.body_ok and self._escapes(name, body, lines, src))):
+                return True
+        return False
+
     @staticmethod
     def _escapes(name: str, body: str, lines: list[str], src) -> bool:
         """True when `name` is used other than by reading an element or field
@@ -2284,13 +2394,13 @@ class Search:
             if not m:
                 continue
             name = m.group(3)
-            if not re.search(rf"\b{name}\b", body) or not in_rodata(name):
-                continue  # only data the ROM keeps in .rodata is const
+            if not re.search(rf"\b{name}\b", body) or data_section(name) not in (".rodata", ".data"):
+                continue  # .bss (uninitialized) or unknown: not const data
             written = (re.search(rf"\b{name}\b\s*(\[[^\]]*\]|\.\w+|->\w+)*\s*([-+*/%&|^]|<<|>>)?=(?!=)", body)
                        or re.search(rf"(\+\+|--)\s*{name}\b|\b{name}\b[^;]*?(\+\+|--)", body)
                        or re.search(rf"&\s*{name}\b", body)
                        or self._escapes(name, body, lines, src))
-            if not written:
+            if not written and (data_section(name) == ".rodata" or not self._written_elsewhere(name, src.func)):
                 idx.append(i)
         out = []
         for i in idx:
@@ -2484,6 +2594,8 @@ def main(argv):
     syms = load_symbols()
     if a.func not in syms:
         sys.exit(f"unknown symbol {a.func}")
+    if a.func in asm_functions():
+        sys.exit(f"{a.func} is listed in tools/asm_functions.txt (hand-written assembly): not searched")
     if a.history:
         rs = searchhist.runs(a.func)
         for r in rs:

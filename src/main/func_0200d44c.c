@@ -32,13 +32,16 @@ void func_0200d44c(u32 *h, u32 *src, s32 len)
             t = x + e + 0x5a827999 + ROL(a, 5) + (((c ^ d) & b) ^ d);
             e = d; d = c; c = ROL(b, 30); b = a; a = t;
         }
-        for (i = 0; i < 20; i++) {
+        i = 0;
+        tl3: if (i < 20) {
             u32 x = ROL(p[0] ^ p[2] ^ p[8] ^ p[13], 1);
             p[16] = x;
             *p++ = x;
             if (i == 12) p = w;
             t = x + e + 0x6ed9eba1 + ROL(a, 5) + (b ^ c ^ d);
             e = d; d = c; c = ROL(b, 30); b = a; a = t;
+            i++;
+            goto tl3;
         }
         a = h[0] += a;
         b = h[1] += b;
