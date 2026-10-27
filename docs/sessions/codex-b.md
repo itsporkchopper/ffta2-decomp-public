@@ -5,14 +5,15 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Active on `agent/codex-b`; root is read-only; the existing worker and inbox listener are active.
 - Sole claim: batch 998, twelve far functions, frozen from the authoritative shared batch file.
 - Evidence: build/reports/round_990_1013; membership and initial sources are under 998/.
-- Batch 998: two of twelve independently audited and source-committed; both remain unmatched.
+- Batch 998: three of twelve independently audited and source-committed; both remain unmatched.
 - func_01ff9808: raw 22/exact; code-identical arithmetic/divider repair committed ce659d0.
 - Its 600-second budget naturally exhausted in 241.437 seconds, 15,817 new and zero reused.
 - func_02026fa0: raw 63 unchanged, size restored from eight bytes short to exact; source 49b12a6.
 - Its 600-second budget naturally exhausted in 34.929 seconds, 828 new and zero reused.
-- First/second processes are closed; third func_0202be28 is running default 600-second/j2 on 0a36778f.
-- Third seed raw 24/exact; qualifier-only native-store fence keeps code/relocations unchanged.
-- Search PID/PGID 5512, wrapper OS 5487, exec session 43468; no landing active.
+- func_0202be28: raw 24/exact unchanged; native null-store fence committed 145230d.
+- Its 600-second budget naturally exhausted in 10.756 seconds, 206 new and zero reused.
+- All three searches/wrappers/validators are closed; fourth func_02036f48 intake is active.
+- No landing active. Native signed size-division and wrap semantics are under review.
 - Begin each function with brief, prior inventory, full ASM/Ghidra, actual ABI and allocation diagnostics.
 - Default far pass: a 600-second budget and two workers; record natural finite exhaustion honestly.
 - Recompute parser/mutator scopes; freeze unsafe domains and params, preserve aliases, slots and events.
