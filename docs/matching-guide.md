@@ -281,6 +281,9 @@ runs, so turn both off to stop it.
   value in the order a=in.x, s=p.s, m=a*s, px=p.x, b=in.y,
   sx=px+(m>>12), c=b&mask, py=p.y, then the stores (mwccarm-rnd
   predicted that order from the allocator's captured graph).
+  func_02036690 matched the same way: the ax load before the y
+  multiply-accumulate, the b->x product repeated in each sum, the az
+  load just before the z one, with propagation off.
 
 ### Register swap under opt_lifetimes off
 
@@ -849,8 +852,6 @@ runs, so turn both off to stop it.
   register, mwcc the reverse, or params sit below locals (batch 422's
   recipes solved three, xray two more in batch 954; run xray first):
   func_020f2ec0, func_ov012_0213633c, func_02036f48.
-- Register rotation of mul-loop temps, instruction order already right:
-  func_02036690 (batch 412; func_02036590's recipe is under lifetimes on).
 - Loop-init `mov rI,#0` before an lsl/orr where the recipes above fail:
   func_02056fb4 (batch 401's truncation split and batch 458's inline
   hoisted local solved others).
