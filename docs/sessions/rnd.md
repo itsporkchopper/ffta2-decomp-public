@@ -37,5 +37,4 @@ Claude Code session doing tool and skill R&D in `../ffta2-decomp-rnd`
   asked mwccarm-rnd what sets its input order and scheduler rank flags.
 - mwccarm-rnd item 7: 020c52a0, 02036590, 02036690 matched; c4f6c and
   56fb4 in progress. Then 8 pools, 9 inlining.
-- xray hook rules: host calls only in `xray_final`, data on its own page,
-  one build per hook hash.
+- xray hook: host calls only in `xray_final`; one build per hook hash.
