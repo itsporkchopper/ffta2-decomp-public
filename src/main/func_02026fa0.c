@@ -68,8 +68,8 @@ void func_02026fa0(u32 idx)
 {
     P *next;
     u8 *q;
-    u32 n;
     P *p;
+    u8 n;
     volatile u32 a;
     u32 f;
     u32 b;
@@ -139,7 +139,7 @@ body:
                 break;
             case 1:
                 if (idx == 3) {
-                    n = p->t->s[p->b1f0]->hi;
+                    n = (*(S **)((u8 *)p->t + (0x20 + (u32)p->b1f0 * 4)))->hi;
                     if (n == 0) {
                         p->b1ed = 3;
                     } else if (n == p->lo1f2) {
