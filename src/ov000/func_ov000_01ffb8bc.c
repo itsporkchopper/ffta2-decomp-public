@@ -96,10 +96,10 @@ void func_ov000_01ffb8bc(Src *p, u32 a1, u16 *a2, u16 *a3, s32 *a4, u32 a5)
     r4 = (Cmd *)data_027e1070->f8;
     data_027e1070->f8 = (u32)r4 + 0xa0;
     if (data_027e1070->f8 - data_027e1070->f0 > data_027e1070->f4) return;
-    *(Blk *)r4 = data_027e117c;
+    *(Blk *)r4 = *(&data_027e117c);
     al = a5;
     fl = 0;
-    if (data_027e1068 == 0 && p->f8 == 0) {} else fl = 0x8000;
+    if (*(&data_027e1068) == 0 && p->f8 == 0) {} else fl = 0x8000;
     if (al == 0x20) al = func_ov000_01ffcf68();
     r4->f4 = (p->f0 << 4) | 0xc0 | fl | (al << 24) | (p->b4 << 16);
     r4->f8 = (p->f28 >> 3) | (p->fc << 26) | (p->f10 << 30) | (p->f14 << 20)
@@ -129,7 +129,7 @@ void func_ov000_01ffb8bc(Src *p, u32 a1, u16 *a2, u16 *a3, s32 *a4, u32 a5)
     r4->f88 = pk(a4[10], a4[9]);
     r4->f90 = a2[9] | ((u32)a2[10] << 16);
     r4->f94 = a2[11];
-    r4->f98 = data_027e1174[0];
+    r4->f98 = *(&data_027e1174[0]);
     r4->f9c = data_027e1174[1];
     do { } while (func_020050fc(&t, &q) != 0);
     func_ov000_01ffaecc(r4, 0xa0, t.c);
