@@ -3296,3 +3296,15 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   signed-overflow/wrapping controls are disqualified information only.
   Detailed reports/proof: private notes/batch991-lane-{a,b}.md and
   evidence/batch991-parent-verification.json.
+- Batch 992 (near, 1/7): One new plausible-source MATCH: ov00702140fd0
+  adds opt_propagation off, initializes natural active=1 then inactive=0
+  locals, safely swaps distinct nonvolatile wc/w1c stores and reuses the
+  same values. Parent MATCH and two independent semantic reviews pass.
+  Frozen initial study was negative; supplemental safe swap alone worsens2
+  to9, then the constant-creation combination matches. Anonymous producers
+  retain order; named source Objects themselves have degree0. Six other
+  original sources retained. All seven baselines were parent-compiled and
+  final hashes checked. Source/SHA and explicit added-pragma correction:
+  private evidence/batch992-parent-verification.json and
+  tests/batch992/fd0-pragma-correction.json. Rejected store-motion probes
+  are information-only, never drafts.
