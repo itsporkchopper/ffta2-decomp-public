@@ -127,6 +127,26 @@ class HolderTests(unittest.TestCase):
         for w in webs_of(m, "r") + webs_of(m, "g"):
             self.assertTrue(m.can_hold(w, "s32"), m.web_var(w))
 
+    def test_expression_paths_decide_cross_signedness_moves(self):
+        src = HEAD + ("void subject(u16 c, s32 x)\n{\n    s32 g;\n    s32 v;\n    u32 w;\n    u32 al;\n"
+                      "    u8 cr;\n    s32 y;\n"
+                      "    g = c & 0xff;\n    cr = g + (x >> 12);\n"
+                      "    v = c & 0xff;\n    y = (v - 5) / 2;\n"
+                      "    w = c & 0xff;\n    y = w * 4096;\n"
+                      "    al = c & 0xff;\n    f(al << 24, y + cr);\n}\n")
+        m = cflow.Model(src, "subject")
+        web = lambda n: webs_of(m, n)[0]
+        self.assertTrue(m.can_hold(web("g"), "u32"))     # + then a store: same bits
+        self.assertFalse(m.can_hold(web("v"), "u32"))    # (v - 5) / 2 divides an unsigned
+        self.assertFalse(m.can_hold(web("w"), "s32"))    # w * 4096 could overflow an int
+        self.assertFalse(m.can_hold(web("al"), "u8"))    # al << 24 overflows the promoted int
+        self.assertTrue(m.can_hold(web("al"), "u16") is False)
+
+    def test_cast_before_the_shift_makes_it_safe(self):
+        src = HEAD + ("void subject(u16 c)\n{\n    u32 al;\n    al = c & 0xff;\n    f((u32)al << 24, 0);\n}\n")
+        m = cflow.Model(src, "subject")
+        self.assertTrue(m.can_hold(webs_of(m, "al")[0], "u8"))
+
     def test_pointer_held_by_another_pointer_type_gets_casts(self):
         src = HEAD + ("typedef struct { u8 *pal; } U;\nextern U data_u;\n"
                       "void subject(T *t)\n{\n    U *un;\n    un = &data_u;\n    f(*un->pal, 0);\n}\n")
