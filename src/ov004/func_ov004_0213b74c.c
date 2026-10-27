@@ -42,7 +42,7 @@ typedef struct {
     u8 *g;
 } Glob;
 
-extern Glob data_ov004_0213e0c8;
+extern struct { u8 pad[8]; u8 *g; } data_ov004_0213e0c8;
 extern s32 func_020b27f8(Obj *, s32);
 extern void func_020b278c(Obj *, s32, s32, s32, s32);
 extern void *func_020b1084(void *, void *, s32, void *);
@@ -119,7 +119,7 @@ s32 func_ov004_0213b74c(Obj *o, s32 *msg)
         Tbl *t;
         u16 *m;
         s32 changed, found;
-        GS8(0xd62) = GS8(0xd62) + 1;
+        *(volatile s8 *)(data_ov004_0213e0c8.g + 0xd62) = GS8(0xd62) + 1;
         if ((GS8(0xd62) & 0xf) == 0) {
             t = func_020e89a0();
             changed = 0;
