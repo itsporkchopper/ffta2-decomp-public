@@ -3330,3 +3330,18 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   Code hoisting of an identical sign-extension from both if arms is
   stopped by spelling one arm with an equal variable (d where b == d);
   size fixed in func_02094eb4 but registers then differ
+- Batch 995 (mid, 4/15): A local can be replaced by a front-end @ temp
+  numbered below every local (coloured last in its sweep) when it is
+  converted at a use: u8 local passed to a u32 param (c4e50), u32/s32
+  mixed compare (b7504 cnt == half), signed compare of a u32 ((s32)v >=
+  (s32)n, fecf0). Remove the conversion (u8 callee params, consistent
+  signedness) and the variable becomes a real declaration-ordered local;
+  then order declarations. Conversely a cast at one use can make a
+  temp-replaced loop index a real local again: tmp[(u32)i].h0 in
+  func_020b7504. After a structural rewrite rerun search.py: func_020fecf0
+  needed the merged loop counter plus opt_loop_invariants off, found only
+  by the pragma sweep; a block-local u16 assigned in both if-arms keeps
+  the u16 truncation as its own lsl/lsr so a later add folds another shift
+  (b3cf8). func_020c52a0 was already registered in delinks.txt when this
+  batch started (check MATCH with no change); the batch list was stale for
+  it.

@@ -39,13 +39,14 @@ s32 func_020b7504(s32 n, E *out, void *w, Fl *f)
 {
     s32 j;
     s32 found;
+    E *tmp;
     s32 i;
-    s32 half;
-    u32 cnt;
-    Rec *rec;
-    E *tmp = 0;
     s32 total;
+    s32 cnt;
+    Rec *rec;
+    s32 half;
 
+    tmp = 0;
     if (n <= 0) {
         return 0;
     }
@@ -62,7 +63,7 @@ s32 func_020b7504(s32 n, E *out, void *w, Fl *f)
     i = 0;
     goto icond;
 ibody:
-    rec = func_020cb068(tmp[i].h0);
+    rec = func_020cb068(tmp[(u32)i].h0);
     if (f->mid == 1) {
         if (!rec->b8) goto next;
         found = 0;
@@ -75,7 +76,7 @@ ibody:
         }
         j++;
     jcond:
-        if (j < (s32)cnt) goto jbody;
+        if (j < cnt) goto jbody;
     jdone:
         if (found != 0) goto next;
     } else if (f->mid == 0) {
