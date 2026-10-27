@@ -123,7 +123,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from match import ROOT, compile_many, compile_src, compiler_for, load_symbols, score_detail, source_path  # noqa: E402
+from match import ROOT, asm_functions, compile_many, compile_src, compiler_for, load_symbols, score_detail, source_path  # noqa: E402
 import searchhist  # noqa: E402
 
 PRAGMAS = ["opt_strength_reduction", "opt_lifetimes", "opt_propagation",
@@ -2594,6 +2594,8 @@ def main(argv):
     syms = load_symbols()
     if a.func not in syms:
         sys.exit(f"unknown symbol {a.func}")
+    if a.func in asm_functions():
+        sys.exit(f"{a.func} is listed in tools/asm_functions.txt (hand-written assembly): not searched")
     if a.history:
         rs = searchhist.runs(a.func)
         for r in rs:

@@ -30,7 +30,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from match import ROOT, load_symbols, matched_functions, source_path  # noqa: E402
+from match import ROOT, asm_functions, load_symbols, matched_functions, source_path  # noqa: E402
 import search  # noqa: E402
 
 MUTATIONS = {
@@ -107,9 +107,10 @@ def main(argv) -> int:
     out = Path(a.out) if a.out else ROOT / "build/trial" / a.mutation
     out.mkdir(parents=True, exist_ok=True)
     if a.funcs:
-        funcs = [l.split()[0] for l in Path(a.funcs).read_text().splitlines() if l.strip()]
+        asm = asm_functions()
+        funcs = [l.split()[0] for l in Path(a.funcs).read_text().splitlines() if l.strip() and l.split()[0] not in asm]
     else:
-        done = matched_functions()
+        done = matched_functions() | asm_functions()
         funcs = sorted(n for n, s in load_symbols().items()
                        if s.kind == "function" and n not in done and source_path(s).exists())
     better = 0
