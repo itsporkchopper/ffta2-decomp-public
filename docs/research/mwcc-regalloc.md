@@ -400,6 +400,15 @@ different blocks merged later 2, height 1, deadline 1, register pressure
 1, second not ready 1; in 4 (func_020a652c, func_ov007_02139b10 x3)
 allocation added the first instruction (a spill store, `add rN, sp, #8`).
 
+Rank 0 (pcode flag 0x10) was a register copy `mov rX, rY` in every case
+seen: the first of the pair in func_02041af8 (0xb8), func_ov003_02137820
+(0x26c) and func_ov004_02136d70 (0x634), and the coalesced copy in
+func_0203f1f0. Lowest rank wins a first-schedule tie, so such a copy goes
+before a tied constant or ALU instruction. In func_ov003_02137820 the
+ROM puts `mov r2, #1` before `mov r3, r0` (the copy of arg 0's 0 into
+arg 3) only in the first of three `x->f = func_020a41dc(0, X, n, 0)`
+calls; the other two match. Asked mwccarm-rnd what sets flags 0x10 and 2.
+
 - func_0203f1f0 (score 2): the first schedule takes `and r2, r1, #1` over
   `mov sl, #0` on its deadline, with height 5 through a copy (rank 0) that
   coalescing later removed. Inlining `w = v & 1` removes the copy and
