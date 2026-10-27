@@ -12,11 +12,10 @@
 - 02036590: value creation order; landedb1d1e2f; privatee96207a.
 - 02036690: staged loads change simplify sweep; landedby5b43b15; privateb7ac14c.
 - 02056fb4: grouped frame changes scheduling edge; landedbea7c89; private4ec7d7a.
-- 020c4f6c remains open after rnd-approved cap: current3/+4, private2/exact0x334.
-- Its private volatile-local control is2/exact; no new source repair claimed.
+- 020c4f6c remains open after rnd-approved cap; private best2/exact0x334.
 - C4 source study frozen9495b76; best signed-prototype partial2 sent rnd for landing.
 - Parent final:21 source controls rechecked;4 neutral probes/60 blocks/773 picks.
-- Backend CSE scope independently replayed: private73c25c5; source lane continues.
+- Backend CSE scope independently replayed: private73c25c5; source lane frozen.
 - Corrected q2: named56 via ExpandIR22 to call139; first505100 forwards4 loads.
 - Register121 is p->y(v47); r7 isv50. Retention differs at reset region roots.
 - Parent neutral boundary plus independent semantic audit: privatefece5b0.
@@ -25,7 +24,12 @@
 - Blocking address forwarding/coalescing/early-c-load combinations did not fix2.
 - Queue7 tails complete: inputff8b20c, rankae7ff5e, copy-splitaef086a.
 - Copies gone beforefirstDAG add0 height; raw>100 split atO4 changes selectorpath.
-- Queue8 pool layout ACTIVE in spare capacity, literal_pool; Queue9 remains queued.
+- Queue8 DONE within subset: privateb9cece9;23 neutral pairs,3 regressions pass.
+- Pools follow scheduled first uses; exact Object/addend sharing plus ObjGen input.
+- Queue9 DONE within subset: private83443b5;28 neutral runs,89 binds,11tests+C11.
+- Saved inline clones repeat Object UIDs; names and runtime prefix order differ.
+- Inline eligibility/physical allocation and general pool branch expansion excluded.
+- Both independently audited; parent replays pass; neither adds a game MATCH.
 - Public results: docs/research/mwccarm-guide-cases.md and other mwccarm notes.
 - Parent proof records: private evidence/*-parent-verification.json.
 - Earlier7246-pair ELF/corpus evidence retains its original qualification.

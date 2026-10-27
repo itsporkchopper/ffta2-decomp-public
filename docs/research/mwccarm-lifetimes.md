@@ -53,8 +53,10 @@ belong to the old VarRecord until later use-def rebuilding.
 
 `create_temp_object` (0x4a49c0) consumes an Object UID, then a name UID.
 `ExpandIR1` (0x581e40) directly allocates the Object and consumes only the
-name UID. Declared locals, labels, inline clones and aggregate buffers
-also consume UIDs. For t23, input counter45 yields Object45/name46,
+name UID. Declared locals, labels and aggregate buffers also consume UIDs.
+Saved inline clones restore Object UIDs; renames consume name UIDs, so Object
+UIDs can repeat across fresh clones (see mwccarm-static-inline.md).
+For t23, input counter45 yields Object45/name46,
 Object47/name48 and Object49/name50; later ExpandIR names are @51..@55.
 An extra unused declaration or eliminated named label shifts names by one
 without changing vreg reservations in focused controls.
