@@ -3404,3 +3404,20 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   temp (func_0210ecf4). GX quads: copy func_020a0a68's TexCoord(s32,s32)
   with (u16)(s16)(s>>8) inside and compute texture X/Y before half-sizes
   (func_020e67f8, size +4 -> match).
+- Batch 1008 (far-big, 1/1): func_0207f324 (244 -> 0): the struct L of
+  stack scalars was really spilled register locals. Plain locals declared
+  in reverse ROM slot order fixed the slots (244 -> 174). sp18/sp5c/sp60
+  and the 13 flags fA..fM as u8 restored the per-copy reloads of fA's slot
+  in fC = fA; ... (with the chain fB = fA = 1) (-> 99). The original needs
+  common_subs ON: the inline static s32 ltff(A *a) { return (s32)(a->h4 <
+  0xff); } gives the ROM's movlo/movhs/cmp #0 materialized bool, and CSE
+  shares the a->h4 load with the next call. Under CSE a u32 local stored
+  into an s32 field (lt.tcnt = cnt) split cnt into an @temp with the
+  lowest spill slot; matching the types fixed it. Other shapes: a dead
+  duplicate beq is if (x != 0 && (x == 0 || !bit)) goto top; the backend
+  reused a hoisted ctx+0x1b8 (split 0x9db8 offset) from one wait loop at a
+  later call, and a copy u8 *o = (u8 *)ctx; for that loop's address
+  stopped it. Hill-climbing the order of the struct-field stores in the 3x
+  EBLOCK macro took 41 -> 0. The draft had two real behaviour bugs, found
+  from branch targets: the b6 flag store sat inside the b35 != 7/8 test,
+  and the YIELD(1)s were really YIELD(r4->b7).
