@@ -5,8 +5,10 @@ These experiments use the original mwccarm 2.0/sp1p5 executable, SHA-1
 Compiler observers run only in disposable copies. Stock and observed compilations
 must produce identical complete ELF files before their traces are used.
 
-Four item-7 cases now have independently checked source repairs. The remaining
-required case under investigation is `func_020c4f6c`.
+Four item-7 cases now have independently checked source repairs. After the
+coordinator-approved effort cap, `func_020c4f6c` remains open with a checked
+exact-size, two-unit draft improvement. Its source study is frozen; first-schedule
+input-order and rank-flag work continues separately.
 The negative controls below establish boundaries; they are not
 recommended replacements.
 
@@ -198,6 +200,20 @@ forced conflict queries. All three interventions remain output-equal to their
 own stock controls; output equality alone does not make them observation-only.
 The separate memory checkpoint recomputes thirteen frozen ELF equalities and
 2,403 scheduling picks; its baseline is repeated across suites.
+
+The bounded final source study rechecked 21 original-compiler controls. A genuine
+conditional join can retain the named q2 and repair the slot order, but tested
+forms add TST/CMP instructions and register differences. Wide pointer and scalar
+carriers do not improve the prior two-unit draft. Four final whole-ELF-neutral
+controls replay 60 post-RA blocks and 773 picks. This open-case report is private
+`9495b76`; no MATCH or general source recipe is claimed.
+
+The preferred partial source additionally fixes the full-width signed third
+parameter of `func_020c0fa0`:
+`src/guide-cases/slots-fresh/func_020c4f6c.signed-prototype.c`, SHA-256
+`30a015e8346932bfb698a3ceb99ae4d4055145d663336001cbca6313987a610e`.
+Original-compiler check reports two differing units at exact 0x334 bytes. It was
+handed to the coordinator for draft landing, not source registration.
 
 ## Evidence scope
 

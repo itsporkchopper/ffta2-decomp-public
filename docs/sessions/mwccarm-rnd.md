@@ -12,9 +12,10 @@
 - 02036590: value creation order; landedb1d1e2f; privatee96207a.
 - 02036690: staged loads change simplify sweep; landedby5b43b15; privateb7ac14c.
 - 02056fb4: grouped frame changes scheduling edge; landedbea7c89; private4ec7d7a.
-- Only required target 020c4f6c remains: current3/+4, restore7/exact0x334.
+- 020c4f6c remains open after rnd-approved cap: current3/+4, private2/exact0x334.
 - Its private volatile-local control is2/exact; no new source repair claimed.
-- Active source lane: c4_source_fresh, q2 representation across backend CSE.
+- C4 source study frozen9495b76; best signed-prototype partial2 sent rnd for landing.
+- Parent final:21 source controls rechecked;4 neutral probes/60 blocks/773 picks.
 - Backend CSE scope independently replayed: private73c25c5; source lane continues.
 - Corrected q2: named56 via ExpandIR22 to call139; first505100 forwards4 loads.
 - Register121 is p->y(v47); r7 isv50. Retention differs at reset region roots.
@@ -22,7 +23,8 @@
 - Memory negatives: private2ae338c; 13 controls/174 blocks/2403 picks replayed.
 - Forwarding negatives: private4491d3b; 5 observers,3 interventions,16 graphs.
 - Blocking address forwarding/coalescing/early-c-load combinations did not fix2.
-- Queue7 tails: first-schedule input formation and rank-flag/source-copy controls.
+- Queue7 tails ACTIVE by rnd04:46: first-schedule input and rank flags/copies.
+- Input lane: c4_source_fresh (new scope); rank lane: first_schedule_tail.
 - Queue8 pool layout and Queue9 static-inline numbering remain queued.
 - Public results: docs/research/mwccarm-guide-cases.md and other mwccarm notes.
 - Parent proof records: private evidence/*-parent-verification.json.
