@@ -4,14 +4,14 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 
 - Active on agent/codex-b; root is read-only; existing worker and inbox listener remain assigned.
 - Sole claim: batch 998, twelve far functions; evidence is build/reports/round_990_1013/998/.
-- Eight of twelve independently audited and source-committed; all are unmatched.
-- Retained raw scores in order: 22, 63, 24, 33, 35, 99, 25, 26; fifth/sixth are four bytes short.
+- Nine of twelve independently audited and source-committed; all are unmatched.
+- Retained raw scores in order: 22, 63, 24, 33, 35, 99, 25, 26, 35; fifth/sixth are four bytes short.
 - Sixth func_0203f708 deliberately costs three raw points (96 to 99) for explicit native word arithmetic.
-- All eight required invocations closed naturally; exact times/counts and process closure are in per-function results.
+- All nine required invocations closed naturally; exact times/counts and process closure are in per-function results.
 - Eighth func_020437f0 retained raw 26/exact, source 86167a89. Its pass naturally exhausted in 7.281 seconds/60 new.
-- Current: ninth func_02045218 approved d0a9f446 at raw 35/exact; default 600/j2 search active.
-- Ninth search PGID 28065, wrapper session 85588; no landing running. Tenth intake is read-only.
-- Main a0798dc3 is merged; all claimed source hashes and incoming external source/records preserved.
+- Ninth func_02045218 retained raw 35/exact, commit 29267a65; natural 443.978 seconds/24,960 new.
+- Current: tenth func_0204b7cc correctness/scope candidate preparation. No search or landing running.
+- Main b7409c7b is merged (new research/docs only); all claimed source hashes and incoming external source/records preserved.
 - Read new first-schedule/rank research and search/xray/trial changes; Python 3.9 targeted tests: ten pass.
 - Frozen values now cannot merge into unfrozen survivors. Recompute each actual parser/mutator scope.
 - Each far pass uses default 600-second budget/two workers; report finite natural exhaustion honestly.
