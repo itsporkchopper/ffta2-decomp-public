@@ -5,12 +5,14 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Active on `agent/codex-b`; root is read-only; the existing worker and inbox listener are active.
 - Sole claim: batch 998, twelve far functions, frozen from the authoritative shared batch file.
 - Evidence: build/reports/round_990_1013; membership and initial sources are under 998/.
-- Batch 998: six of twelve independently audited and source-committed; all remain unmatched.
+- Batch 998: seven of twelve independently audited and source-committed; all remain unmatched.
 - Completed scores: 22/exact, 63/restored exact size, 24/exact, 33/exact, 35/four bytes short, 99/four bytes short.
 - Sixth func_0203f708 explicitly regresses from incoming 96 to 99 while defining native word arithmetic.
 - Its full pass lasted 600.631 seconds, 20,028 new and zero reused; native frame/conditional slots retained.
 - Sixth source commit 5179031e; first five source/evidence commits remain on this branch.
-- All six searches/wrappers/validators are closed; seventh func_02041e88 intake is active. No landing active.
+- Seventh func_02041e88 retained raw 25/exact; address repairs committed ae0a0c29.
+- Its 600-second budget naturally exhausted in 6.599 seconds, 101 new and zero reused.
+- All seven runs are closed; eighth func_020437f0 intake/tool refresh active. No landing active.
 - Begin each function with brief, prior inventory, full ASM/Ghidra, actual ABI and allocation diagnostics.
 - Default far pass: a 600-second budget and two workers; record natural finite exhaustion honestly.
 - Recompute parser/mutator scopes; freeze unsafe domains and params, preserve aliases, slots and events.
