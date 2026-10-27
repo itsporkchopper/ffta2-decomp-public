@@ -10,7 +10,7 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - All nine required invocations closed naturally; exact times/counts and process closure are in per-function results.
 - Eighth func_020437f0 retained raw 26/exact, source 86167a89. Its pass naturally exhausted in 7.281 seconds/60 new.
 - Ninth func_02045218 retained raw 35/exact, commit 29267a65; natural 443.978 seconds/24,960 new.
-- Current: tenth func_0204b7cc correctness/scope candidate preparation. No search or landing running.
+- Current: tenth func_0204b7cc d3a603a2 at raw 24/exact; default 600/j2 active, PGID 49844/session 73094.
 - Main b7409c7b is merged (new research/docs only); all claimed source hashes and incoming external source/records preserved.
 - Read new first-schedule/rank research and search/xray/trial changes; Python 3.9 targeted tests: ten pass.
 - Frozen values now cannot merge into unfrozen survivors. Recompute each actual parser/mutator scope.
