@@ -161,6 +161,22 @@ control using a nonescaping volatile pointer local reaches the correct size and
 score 2, with stack accesses corresponding to the ROM. Its ADD/MOV scheduling
 inversion remains unresolved.
 
+Neutral phase observers identify address-mode propagation (`5134f0`, callback
+`512c30`) as replacing a virtual address ADD and its outgoing argument copy with
+an ADD directly to r0. A decision-changing experiment suppressing that forwarding
+does not alter the final ELF: pre-RA coalescing makes the same replacement.
+Suppressing both until first scheduling retains the copy but still leaves the
+same final output. Combining that with a source frame load for `c` also fails:
+the rank-0 argument copy wins its pressure tie against the load. These are measured
+limits on proposed repairs, not source recipes or patches to the shared compiler.
+
+Parent reproduction separates five whole-ELF-neutral observational controls from
+three decision-changing controls, replaying sixteen allocation graphs and eight
+forced conflict queries. All three interventions remain output-equal to their
+own stock controls; output equality alone does not make them observation-only.
+The separate memory checkpoint recomputes thirteen frozen ELF equalities and
+2,403 scheduling picks; its baseline is repeated across suites.
+
 ## Evidence scope
 
 Independent parent runs reproduce eleven whole-ELF-neutral rotation controls,
@@ -175,5 +191,7 @@ Private compiler reconstruction, traces and variants live in the local
 `mwccarm-decomp` repository. Rotation checkpoint `098d3b4` preserves the earlier
 failed predictions without presenting them as source fixes; `e96207a` preserves
 the successful creation-order experiment, `b7ac14c` the interpolation repair,
-`08e3dad` the slot/init controls, and `4ec7d7a` the grouped-frame repair. These experiments
+`08e3dad` the slot/init controls, and `4ec7d7a` the grouped-frame repair.
+Negative c4 memory and forwarding checkpoints are `2ae338c` and `4491d3b`.
+These experiments
 do not register sources, modify shared compiler executables, or run ROM builds.
