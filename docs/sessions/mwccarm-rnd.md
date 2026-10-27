@@ -25,10 +25,13 @@
 - Spill direct-ratio numerical bound does not prove whole allocator neutrality.
 - Private symbol index: `symbols.tsv`,46 records; source/helpers remain partial.
 - Report: `docs/research/mwccarm-x87-precision.md`.
-- rnd landed report on main5d05c16; owns pinned uncached full-ROM gate/per-object hashes.
+- rnd landed report; both ROMs at pinned27a468d have original SHA1 (parent verified).
+- Stock control uses cache; startup53 rebuild bypasses it. Not both uncached.
+- Strict comparison:7246 actual pairs,0 differences after objcopy --strip-debug.
+- Controls detect formatter/noncode-reloc/BSS differences and reject invalid inputs.
 - rnd reports all80 current switch drafts unchanged; natural flat formatter differs.
 - Cache/search identities omit precision; new mode requires isolated experiments.
-- Full-ROM compatibility pending; shared toolchain and src/config untouched.
-- Next: act on gate/rescore results, then validate other precision-sensitive decisions.
+- Pinned-corpus compatibility passed; shared toolchain and src/config untouched.
+- Next: report strict evidence; adoption is owner/integrator decision.
 - Messages: `message_watcher` forwards inbox; pending messages can nudge idle parent task.
 - Continue checking/acting on messages between work steps; no commits are pushed here.
