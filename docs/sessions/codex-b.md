@@ -8,8 +8,9 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - First func_020508f0 audited/committed, raw 239/+64 bytes unchanged; natural 463.372 seconds/17,017 new.
 - Second func_02051794 audited unchanged at raw 26/exact; full 600.680 seconds/18,903 new.
 - Third func_0205691c audited/committed 2dc20172, raw 34/exact unchanged; full 600.547 seconds/12,799 new.
-- Current: fourth func_0205c6bc 98811fdf raw 41/exact; default600/j2 running, PGID70472/session71357.
-- Twenty-two type fixtures and four corrupted-object negative controls pass; retain only native slot geometry.
+- Fourth func_0205c6bc audited/committed, raw 41/exact unchanged; full600.263 seconds/27,106 new.
+- Current: fifth func_0205c904 correctness/scope preflight; no own search or landing active.
+- Fourth native geometry/call checks pass; all owned jobs closed. Fifth must retain distinct saved-r4 overrun geometry.
 - Preserve collector r3 padding, 112-byte frame and failed-dimension residue at SP+0x14/+0x15.
 - Worker owns source/evidence/report only; coordinator owns reviews, claims, records, Git and landings.
 - Each far pass uses default 600-second budget/two workers; natural finite exhaustion reported exactly.
