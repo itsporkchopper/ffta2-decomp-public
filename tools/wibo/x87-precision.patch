@@ -1,0 +1,32 @@
+diff --git a/src/main.cpp b/src/main.cpp
+index bccce60..a4d11e7 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -473,6 +473,27 @@ int main(int argc, char **argv) {
+ 	// Reset last error
+ 	kernel32::setLastError(0);
+ 
++	// Start the guest with the x87 precision Windows gives a new process:
++	// 53-bit (control word 0x27f). The host default here is 64-bit (0x37f),
++	// and mwccarm's switch-density test compares an x87 quotient with 0.4,
++	// so at 64 bits it picks different jump tables than the original build
++	// (ffta2-decomp docs/research/mwccarm-x87-precision.md).
++	// WIBO_X87_PRECISION=64 keeps the host precision; only precision-control
++	// bits change, rounding mode and exception masks stay as they are.
++	{
++		const char *x87Precision = std::getenv("WIBO_X87_PRECISION");
++		if (x87Precision && std::strcmp(x87Precision, "53") != 0 && std::strcmp(x87Precision, "64") != 0) {
++			std::fprintf(stderr, "WIBO_X87_PRECISION must be 53 or 64\n");
++			return 2;
++		}
++		if (!x87Precision || std::strcmp(x87Precision, "53") == 0) {
++			unsigned short x87Control;
++			__asm__ volatile("fnstcw %0" : "=m"(x87Control));
++			x87Control = static_cast<unsigned short>((x87Control & ~0x0300u) | 0x0200u);
++			__asm__ volatile("fldcw %0" : : "m"(x87Control));
++		}
++	}
++
+ 	// Invoke the damn thing
+ 	call_EntryProc(entryPoint);
+ 	DEBUG_LOG("We came back\n");

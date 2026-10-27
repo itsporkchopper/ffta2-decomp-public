@@ -8,7 +8,8 @@ common dir) holds:
                     (SHA-256 prefixes of the wibo and mwccarm.exe binaries
                     that ran it)
   scores-KEY.tsv    variant hash -> score and size difference, for one
-                    toolchain key (compiler, flags, headers, scorer); a
+                    toolchain key (compiler, flags, headers, scorer, x87
+                    precision mode); a
                     change to any of them starts a fresh file
 Hashes are the first 16 hex digits of the SHA-1 of the whole source text.
 
@@ -19,6 +20,7 @@ from __future__ import annotations
 import contextlib
 import fcntl
 import hashlib
+import os
 import subprocess
 import time
 from pathlib import Path
@@ -53,6 +55,11 @@ def toolchain_key(mwcc: str) -> str:
         h.update(f.name.encode())
         h.update(f.read_bytes())
     h.update((ROOT / "tools" / "match.py").read_bytes())  # the scorer
+    # The x87 precision wibo starts mwccarm with changes its output (switch
+    # layout, constant folding); 53 is the default of the project's wibo
+    # (tools/wibo/x87-precision.patch). Scores from one mode are not reused
+    # in the other; the 2026-10-26 switch to 53 started fresh score files.
+    h.update(f"x87:{os.environ.get('WIBO_X87_PRECISION', '53')}".encode())
     return h.hexdigest()[:8]
 
 

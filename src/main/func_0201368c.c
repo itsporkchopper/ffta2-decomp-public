@@ -63,39 +63,28 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
         }
         format_ptr = func_02011e50(curr_format, &arg, &format);
 
-        if ((s32)format.conv > 'a') goto above_a;
-        if ((s32)format.conv >= 'a') goto c_97;
-        if ((s32)format.conv > 'G') goto above_G;
         switch ((s32)format.conv) {
-        case 'A': goto c_65;
-        case 'B': case 'C': case 'D': goto conversion_error;
-        case 'E': case 'F': case 'G': goto c_101;
-        default: goto below_A;
+        case 37: goto c_37;
+        case 65: goto c_65;
+        case 69: goto c_101;
+        case 70: goto c_101;
+        case 71: goto c_101;
+        case 88: goto c_111;
+        case 97: goto c_97;
+        case 99: goto c_99;
+        case 100: goto c_100;
+        case 101: goto c_101;
+        case 102: goto c_101;
+        case 103: goto c_101;
+        case 105: goto c_100;
+        case 110: goto c_110;
+        case 111: goto c_111;
+        case 115: goto c_115;
+        case 117: goto c_111;
+        case 120: goto c_111;
+        case 255: goto conversion_error;
+        default: goto conversion_error;
         }
-    below_A:
-        switch ((s32)format.conv) { case '%': goto c_37; default: goto conversion_error; }
-    above_G:
-        switch ((s32)format.conv) { case 'X': goto c_111; default: goto conversion_error; }
-    above_a:
-        if ((s32)format.conv > 'u') goto above_u;
-        switch ((s32)format.conv) {
-        case 'd': goto c_100;
-        case 'e': case 'f': case 'g': goto c_101;
-        case 'h': case 'j': case 'k': case 'l': case 'm': case 'p': case 'q': case 'r': case 't': goto conversion_error;
-        case 'i': goto c_100;
-        case 'n': goto c_110;
-        case 'o': goto c_111;
-        case 's': goto c_115;
-        case 'u': goto c_111;
-        default: goto below_d;
-        }
-    below_d:
-        switch ((s32)format.conv) { case 'c': goto c_99; default: goto conversion_error; }
-    above_u:
-        if ((s32)format.conv > 'x') goto above_x;
-        switch ((s32)format.conv) { case 'x': goto c_111; default: goto conversion_error; }
-    above_x:
-        switch ((s32)format.conv) { case 0xff: goto conversion_error; default: goto conversion_error; }
         c_100:
         c_105:
             if (format.len == 3) {
