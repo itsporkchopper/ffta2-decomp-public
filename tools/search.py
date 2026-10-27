@@ -305,8 +305,18 @@ def narrowed_locals(before: str, after: str, func: str) -> list[str]:
     `u8 xe` zeroed every `(x0 + w) << 12`)."""
     params = {p.split()[-1] for p in param_decls(before, func) if p.split()}
     old, new = _int_decls(before, func), _int_decls(after, func)
-    return [f"{n} ({old[n]} -> {t})" for n, t in new.items()
-            if n in old and n not in params and int(t[1:]) < int(old[n][1:])]
+    out = []
+    for n, t in new.items():
+        if n in old and n not in params and int(t[1:]) < int(old[n][1:]):
+            # A narrow local promotes to signed int: `u8 al; al << 24`
+            # overflows for al >= 128 (codex-b); cast to u32 before the shift.
+            ks = [int(m.group(1), 0)
+                  for m in re.finditer(rf"(?<![\w.>]){re.escape(n)}\s*<<\s*(0x[0-9a-fA-F]+|\d+)", after)
+                  if not re.search(r"\(\s*(?:u32|unsigned(?:\s+int|\s+long)?)\s*\)\s*$", after[:m.start()])]
+            big = [k for k in ks if k + int(t[1:]) >= 32]
+            out.append(f"{n} ({old[n]} -> {t}" + (f"; '{n} << {big[0]}' overflows int after promotion"
+                                                    if big else "") + ")")
+    return out
 
 
 def signedness_reaches(before: str, after: str, func: str) -> list[str]:
