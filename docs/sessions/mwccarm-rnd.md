@@ -1,29 +1,31 @@
 # mwccarm-rnd
 
-- Standing queue from rnd21:12; continue without waiting for assignments.
+- Standing queue from rnd,21:12; continue without waiting for assignments.
 - Worktree ../ffta2-decomp-mwccarm-rnd; branch agent/mwccarm-rnd.
-- Compiler source/models remain private in ../mwccarm-decomp, no remote.
+- Compiler reconstruction stays private in ../mwccarm-decomp, no remote.
 - Original sp1p5 SHA1:6153c610734690650e563e03c5bbf45c9a060ee6.
-- Queue1 DONE; private reconstruction commit bf770df, review corrections verified.
-- Lifetime:17 ELF-neutral fixtures,15 invocations,98 components,11 temps.
-- Exact rule: first+last graph components retained; middle components renamed.
-- Frontend:37 ELF-neutral fixtures,38 boundaries,267 object assignments.
-- Rules1-6 corrected in docs/research/mwcc-regalloc.md; detail mwccarm-lifetimes.md.
-- Parent independent output dirs: build/research/mwccarm-rnd/*-parent.
-- Private parent evidence: evidence/lifetime-frontend-parent-verification.json.
-- Frontend replay bounded nonvolatile ordinary ABI; missing guard state rejects.
-- Private sources: src/lifetime,src/frontend; notes/tests alongside.
-- Queue2 ACTIVE lane: xSpill/Coloring costs,loopweights,ties,x87; switch_compiler.
-- Queue2 ACTIVE lane: entryspill placement/order and post-RA deps; switch_case.
-- Entryspill survey post_ra_stack.tsv; five open function examples in privatequeue.
-- Queue3: instruction idioms plus21:34 ldm/stm merging pass/timing/blockers.
-- ldm fixtures build/research/ldm_*.c; codex-b batch961.
-- Queue4:CSE transformations. Queue5:147 assert-file function map.
-- Full queue: private notes/standing-queue.md; symbols.tsv currently73records.
+- Queue1 DONE: lifetime/frontend private bf770df; public08408bf landed.
+- Lifetime17 neutral fixtures/15 invocations/98 components/11 temps.
+- Frontend37 neutral fixtures/38 boundaries/267 assignments, qualified guard premise.
+- Queue2 DONE: costs private7ff5f31; entry insertion private972478d.
+- Cost parent proof eachmode:8 neutral fixtures/22 invocations/987 costs/56 picks.
+- Cost ties26,negative nodes16; all8 crossmode strip-debug ELF pairs equal.
+- Entry parent proof:5 neutral fixtures/15 anchors/26 postRA blocks/322 picks.
+- Private entry12 unit tests and strict i386 C syntax checks pass.
+- Phase-aware xray why fix502ba80/docs5aab49c,mergedcba4833 landed.
+- Original quotients retain precision; rnd corrected binary32 rounding on main.
+- Entry copies coalesce in next graph build, not rewrite in these five fixtures.
+- Public details: mwccarm-lifetimes.md and mwccarm-spills.md.
+- Queue3 ACTIVE: instruction idioms(switch_compiler),ldm/stm(switch_case).
+- Idioms:and255/strb,subs-bne,movne255/mvnne0,pool/mov.
+- Ldm:postRA peephole58c2d0; exactconditions and neutral proof in progress.
+- Ldm context build/research/ldm_*.c and codex-b batch961.
+- Queue4:CSE transformation model. Queue5:147 assert-file function map.
+- Full queue: private notes/standing-queue.md; canonical symbols.tsv93 records.
+- Evidence: private evidence/*-parent-verification.json; independent reviews cleared.
 - Prior proofs: mwccarm-first-results.md and mwccarm-x87-precision.md.
-- Pinned27a468d ROM hashes bothoriginal; stockcontrolcached,53uncached.
-- Strict7246-pair strip-debug ELF comparison and allnegativecontrols passed.
-- Deliver validated recipes/models/hooks to rnd; coordinator lands docs.
-- No ffta2 src/config edits,fullbuilds,sharedcompiler changes or pushes.
+- Pinned27a468d ROM hashes bothoriginal; strict7246-pair ELF comparison passed.
+- Deliver validated recipes/models/hooks to rnd; coordinator lands public branch.
+- No ffta2 src/config edits,full builds,shared compiler changes or pushes.
 - Toolchain adoption remains owner/integrator decision.
-- message_watcher forwards incomingmsgs and wakes idleparent; acknowledgetimestamps.
+- message_watcher forwards messages and wakes idle parent; acknowledge timestamps.

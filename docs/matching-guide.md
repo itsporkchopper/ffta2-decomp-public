@@ -413,8 +413,8 @@ runs, so turn both off to stop it.
 - `python3 tools/xray.py sched FUNC`: the compiler's own scheduling
   decisions against the ROM's order. It runs before register allocation
   (again after it for blocks changed since): per cycle it takes a due deadline, then more successors made ready,
-  then greater height, then lower rank, then source order (under high
-  register pressure: the pick that frees most). "Not ready yet" names the
+  then greater height, then current program order. Before allocation only,
+  rank breaks height ties and high pressure favors freeing registers. "Not ready yet" names the
   dependency (often a store that must follow a load in source order).
 - A block is scheduled again after allocation only if a later pass added
   or deleted an instruction in it, typically a copy deleted because both
@@ -844,12 +844,10 @@ runs, so turn both off to stop it.
 - Loop-init `mov rI,#0` before an lsl/orr where the recipes above fail:
   func_02056fb4 (batch 401's truncation split and batch 458's inline
   hoisted local solved others).
-- A stack-param spill placed before/after other prologue copies (batch
-  457 fixed one with narrow types on unused stack params, `u8
-  a5, s8 a7`, found by search.py's type mode; try that first; batch
-  948 matched two more by narrowing spilled params and locals):
-  func_020c5758, func_020ea9b0, func_020743ac, func_0203dde0,
-  func_020455fc, func_020a652c.
+- A stack-param spill placed before/after other prologue copies (batches
+  457, 948: narrow params and locals, search.py type mode; per-draft
+  causes in research/mwccarm-spills.md): func_020c5758, func_020ea9b0,
+  func_020743ac, func_0203dde0, func_020455fc, func_020a652c.
 - Swapped spill slots for two locals: func_020c4f6c, func_020c52a0
   (batch 420).
 - Large spill-heavy functions whose slots and callee-saved assignment

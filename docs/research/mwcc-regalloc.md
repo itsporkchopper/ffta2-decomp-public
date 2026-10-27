@@ -32,8 +32,11 @@ loop while a pass spills:
 - simplify: repeatedly scan virtual registers in ascending number; each
   one whose degree is below K (`available_registers`, 14 in the test) is
   pushed onto a LIFO list and its neighbours' degrees drop. When no node
-  qualifies, the one with the lowest `spillCost / degree` is pushed
-  (flagged nodes count as FLT_MAX), and scanning resumes.
+  qualifies, the one with the lowest `spillCost / degree` is pushed,
+  and scanning resumes. Flag0x80 scores FLT_MAX; otherwise flag0x400
+  scores FLT_MAX/2. Equal minima keep the highest candidate vreg.
+  ARM's pending-read cost formula and loop weighting are documented in
+  [mwccarm-spills.md](mwccarm-spills.md).
 - color: pop the list (the last pushed, so the highest-numbered
   register that simplified in the final scan, comes first). Take the
   lowest-numbered free register of the volatile mask (r0-r3, r12, lr in
@@ -240,8 +243,9 @@ and each cycle `selectinstruction` (0x4ff590) takes, among ready nodes
 - when register pressure is high (0x4fea00), the lowest pressure estimate
   (0x4fea30: registers freed minus started), ties to program order;
 - otherwise a node whose deadline is due, then more successors it makes
-  ready ("uncovers"), then greater height, then lower rank, then program
-  order. Rank (0x4febf0): 0 for pcode flag 0x10, 3 for flag 2, else 1 if
+  ready ("uncovers"), then greater height, then program order. Rank breaks
+  height ties only before allocation; pressure mode is also pre-allocation
+  only (global0x63a364, gate0x4ff6da). Rank (0x4febf0): 0 for pcode flag 0x10, 3 for flag 2, else 1 if
   it writes no register, 2 if it writes and reads registers, 4 if it
   writes without reading one (a constant load).
 

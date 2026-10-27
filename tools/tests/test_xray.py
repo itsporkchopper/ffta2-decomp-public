@@ -58,5 +58,39 @@ class SimulateTest(unittest.TestCase):
         self.assertEqual(color[names["t"]], 4)
 
 
+class SchedulerPhaseTest(unittest.TestCase):
+    def test_post_allocation_rank_does_not_explain_a_captured_pick(self):
+        # Original sp1p5 func_020a652c: at cycle1 rank3 wins over rank1.
+        # This real DAG's emitted order also changes if rank is enabled.
+        captured = """D 0 3 5e761c
+G 6c366ce8 3 3 0 0 3 0 1: 6c366da8/0
+G 6c366c50 1 1 0 0 3 0 1: 6c366da8/0 6c366d50/0
+G 6c366d50 1 1 0 0 3 1 1: 6c366da8/0
+G 6c366da8 3 1 0 0 3 3 3:
+K 1 0 6c366ce8/0/0/3/3/0 6c366d50/0/0/3/1/0 -> 6c366ce8
+O 6c366c50 6c366ce8 6c366d50 6c366da8
+Z f
+"""
+        block = xray.parse(captured)[1][0].blocks[0]
+        dag = block["dag"]
+        args = (list(dag), {p: n["succ"] for p, n in dag.items()},
+                {p: n["latency"] for p, n in dag.items()},
+                {p: n["cycles"] for p, n in dag.items()})
+        self.assertEqual(xray.list_schedule(*args), block["order"])
+        self.assertEqual(xray.list_schedule(*args, rank={p: n["rank"] for p, n in dag.items()}),
+                         [0x6c366c50, 0x6c366d50, 0x6c366ce8, 0x6c366da8])
+        decision = block["decisions"][0]
+        chosen, other = decision["cands"]
+        reason = xray.why(decision, chosen, other, coloring=bool(block["coloring"]))
+        self.assertIn("program order", reason)
+        self.assertNotIn("rank", reason)
+
+    def test_pre_allocation_rank_still_breaks_the_tie(self):
+        decision = {"cycle": 1, "pressure": 0}
+        chosen = {"latest": 0, "uncovers": 0, "height": 3, "rank": 1, "press": 0}
+        other = dict(chosen, rank=3)
+        self.assertIn("rank (1 < 3)", xray.why(decision, chosen, other, coloring=True))
+
+
 if __name__ == "__main__":
     unittest.main()

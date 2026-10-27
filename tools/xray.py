@@ -69,6 +69,7 @@ def _hook_key() -> str:
 
 OUT_DIR = ROOT / "build/xray/2.0/sp1p5"  # + hook key, see out_dir()
 WIBO = ROOT / "tools/bin/wibo"
+FLT_MAX = struct.unpack("<f", bytes.fromhex("ffff7f7f"))[0]
 
 # Calls in colorinstructions (0x513ca0) that the hook takes over:
 # (address of the e8 call, original target, hook symbol).
@@ -422,10 +423,18 @@ def simulate(p: Pass, number=None, drop=(), info=None, late=()) -> "tuple[list, 
         if not left:
             break
         # Spill candidate: lowest cost/degree; the scan built the list in
-        # reverse and ties keep the first seen there.
+        # reverse and ties keep the first seen there (the highest vreg).
+        # Scores as in simplifygraph (mwccarm-spills.md): protected nodes at
+        # the binary32 constants FLT_MAX (flag 0x80) and FLT_MAX/2 (0x400);
+        # the cost/degree quotient stays in the x87 stack, so it is compared
+        # exactly (binary64 here), not rounded to binary32.
         def score(v):
             f = nodes[v]["flags"]
-            return float("inf") if f & 0x480 else nodes[v]["cost"] / max(deg[v], 1)
+            if f & 0x80:
+                return FLT_MAX
+            if f & 0x400:
+                return FLT_MAX / 2
+            return nodes[v]["cost"] / max(deg[v], 1)
         best = None
         for v in reversed(left):
             if best is None or score(v) < score(best):
@@ -899,10 +908,10 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
     return 0
 
 
-def why(d: dict, x: dict, y: dict) -> str:
+def why(d: dict, x: dict, y: dict, *, coloring: bool) -> str:
     """Why selectinstruction (0x4ff590) took x over y at decision d."""
     c = d["cycle"]
-    if d["pressure"]:
+    if coloring and d["pressure"]:
         if x["press"] < y["press"]:
             return f"register pressure is high and it frees more (press {x['press']} < {y['press']})"
         return f"register pressure is high, equal press {x['press']}, and it comes first in program order"
@@ -912,9 +921,9 @@ def why(d: dict, x: dict, y: dict) -> str:
         return f"it makes more successors ready ({x['uncovers']} > {y['uncovers']})"
     if x["height"] != y["height"]:
         return f"it is higher on the critical path (height {x['height']} > {y['height']})"
-    if x["rank"] != y["rank"]:
+    if coloring and x["rank"] != y["rank"]:
         return f"lower opcode rank ({x['rank']} < {y['rank']})"
-    return "all keys equal; it comes first in program order (source order)"
+    return "all active keys equal; it comes first in current program order"
 
 
 def sched_summary(func: str, src: Path | None = None) -> str:
@@ -1115,9 +1124,10 @@ def sched_report(func: str, src: Path | None) -> int:
         y = next((c for c in d["cands"] if c["ptr"] == yp), None)
         print(f"{'before' if b['coloring'] else 'after'} register allocation, cycle {d['cycle']}: ", end="")
         if y is not None:
-            print(f"both ready; took the first because {why(d, x, y)}")
-            print(f"  keys latest/uncovers/height/rank: {x['latest']}/{x['uncovers']}/{x['height']}/{x['rank']} vs "
-                  f"{y['latest']}/{y['uncovers']}/{y['height']}/{y['rank']}")
+            print(f"both ready; took the first because {why(d, x, y, coloring=bool(b['coloring']))}")
+            keys = ("latest", "uncovers", "height") + (("rank",) if b["coloring"] else ())
+            print("  keys " + "/".join(keys) + ": " + "/".join(str(x[k]) for k in keys) +
+                  " vs " + "/".join(str(y[k]) for k in keys))
         else:
             dag = b["dag"]
             preds = [(p, lat) for p, n in dag.items() for s2, lat in n["succ"] if s2 == yp]
@@ -1157,7 +1167,7 @@ def sched_report(func: str, src: Path | None) -> int:
             outs = dag.get(p, {}).get("succ", [])
             n = dag.get(p, {})
             print(f"  {label}: height {n.get('height')}, latest {n.get('latest')}, latency {n.get('latency')}, "
-                  f"rank {n.get('rank')}")
+                  f"rank {n.get('rank')}" + ("" if b["coloring"] else " (ignored after allocation)"))
             for q, lat in ins:
                 print(f"    after  {name(q)}  (latency {lat})")
             for q, lat in outs:
@@ -1166,7 +1176,7 @@ def sched_report(func: str, src: Path | None) -> int:
         print("no pair of scheduled instructions is in the opposite order to the ROM; the order "
               "differs through other instructions or a later pass")
     print("\nheight = longest latency path to the block's end; latest = critical path - height. "
-          "Source order decides only exact ties.")
+          "Current program order decides ties between active keys; rank and pressure apply only before allocation.")
     return 0
 
 
