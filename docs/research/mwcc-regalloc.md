@@ -165,6 +165,7 @@ One mutation applied to every unmatched draft, best variant kept:
 | split `x[j++]` into `x[j]; j++;` | few | 0 | - |
 | commute `a OP b` (+ * & \| ^ == !=) | 213 (3003 variants) | 3 (func_020437f0 38 -> 26) | - |
 | reassoc: regroup address arithmetic in element units (codex-a's idea) | ~60 | 5 (func_ov009_0213456c 64 -> 45; func_020c4364 114 -> 60 over 4 rounds) | - |
+| toptest: while/for to `L: if (C) { body; goto L; }` (ROM has an extra `b` in 14 size/mixed drafts) | ~120 | 5 (func_0200d44c 131 -> 129) | - |
 | search.py --modes decl,xray, 180 s each (not a single mutation) | 189 register/schedule drafts | 5 (func_ov003_02133ecc 36 -> 21) | - |
 
 const, size, fold, inline and commute are in search.py's mutate mode; all
@@ -355,6 +356,11 @@ mostly prologue parameter spill stores against parameter copies (the
 guide's "stack-param spill" entry). The ROM's order is not our
 pre-allocation order either: comparing the shared instructions, our first
 schedule is never closer to the ROM than our final one.
+
+Size and mixed drafts (93), instructions only one side has
+(`match.py align`): the ROM has more `mov` (21 drafts, mostly constants it
+materialises again), `ldr` (18) and `b` (14); ours has more `lsr`/`lsl`
+pairs (narrow types, 7-8) and `mov` (18).
 
 In the 43 "not ready yet" drafts the instruction holding the ROM's first
 one back is spread over kinds (blocker -> blocked: call -> alu 8, load ->
