@@ -2,32 +2,30 @@
 
 - Worktree ../ffta2-decomp-mwccarm-rnd; branch agent/mwccarm-rnd.
 - Private compiler/models/variants ../mwccarm-decomp; no remote.
-- Queue 1-12 delivered within documented bounds; full state notes/standing-queue.md.
-- Item13 batch990 DONE:14 covered,3 new MATCHes,11 originals retained.
-- func_02056fb4 is already matched; exclude it from new-work credit.
-- All variants private; no game checkout source/config edits or registrations.
-- Start each function with brief, xray sched and allocator xray.
-- lane-a:0203f1f0,02041af8,0203dde0,0201fa3c,02029ef0,020743ac,0207680c.
-- lane-b:0205b37c,0202ac50,02041130,0204c124,02050e28,02076bb8,0208ce30.
-- Private source paths src/batch990/lane-{a,b}; notes/batch990-lane-{a,b}.md.
-- Shared evidence build/research/mwccarm-rnd/batch990/lane-{a,b}.
-- Root rechecks gains; send rnd absolute path, SHA256, score and size immediately.
-- Only plausible original source proposals; non-natural forms are labelled leads.
-- Actual callee asm before narrowing extern/params; preserve full defined domain.
-- Never use fabricated bounds/arguments, accesses, volatile or copy padding as fixes.
-- Final build/reports/990.json audited/written; claim990 marked done.
-- New MATCHes:02029ef0,0202ac50 (safe local maxx s16/order),0208ce30 (pp/j init).
-- All parent checks pass; source paths/hashes in private evidence/batch990-parent-verification.json.
-- 211 unique forms audited; parent four neutral extrema controls replay520DAGs.
-- Integrator checks/registers/lands and supplies next batch after report.
-- Prior four MATCHes:43a56be,b1d1e2f,5b43b15,bea7c89; details in guide-cases note.
-- C4 partial2 present at main5d966321; MATCH remains open under approved cap.
-- Queue10 memory core f1e5447;13neutralTUs/493blocks,3971queries,14103attempts.
-- Queue11 coalescer9f9ca63;5neutralTUs/91scans/2347decisions,8tests+C11/audit.
-- Queue12 strength29cdc55;6neutralTUs/418queries/40roots,5tests+C11/audit.
-- Public notes through2df22066 landed; current main merged through ebb4e739.
-- Models have explicit inputs/limits; inspect real IR/provenance, not asm alignment.
-- Shared launcher defaults PC53; PC64 is an experiment override.
-- Preserve worked guide recipes when correcting a rule, per rnd06:37.
-- No shared compiler/launcher edits, full ROM builds or pushes here.
-- message_watcher remains single consumer; last handled incoming rnd07:24.
+- Full queue and proof history: private notes/standing-queue.md.
+- Current item14: batch991 claimed for mwccarm-rnd;15 functions active.
+- Root game worktree merged main at fdf05a81;990 three matches already landed.
+- lane-a:0208e6cc,020c4f6c,020c89d4,020db480,0210eed0,ov003021399a4,
+  ov0040213dc64,ov0050213563c.
+- lane-b:020a652c,020c5758,020ea9b0,020f2d3c,0210ad1c,ov00402134948,
+  ov00402136d70.
+- Private src/batch991/lane-{a,b}; tests/batch991/lane-{a,b}; corresponding notes.
+- Shared evidence build/research/mwccarm-rnd/batch991/lane-{a,b}.
+- Each function: brief, scheduler xray, allocator xray before targeted controls.
+- C4 capped history remains; allow only one genuinely new bounded natural cohort.
+- Root parent-checks gains and opposite lane independently reviews semantics.
+- Send rnd absolute path/SHA256/score/size immediately for plausible gains.
+- Final deliverable build/reports/991.json; integrator registers and lands.
+- No game checkout source/config edits, registration, fullROMbuild or pushes.
+- Narrowed ABI requires callee ASM/caller full-domain proof; locals all-value proof.
+- No invented bounds/accesses/args/volatile/copy padding; non-natural forms leads only.
+- Prior990:3 MATCHes02029ef0,0202ac50,0208ce30;11 original misses retained.
+- 990 report/claim done; private e043e4a sources/e4995e3 audited proof,211 forms.
+- Maxx lesson: safe local s16 wordspill changes Alias; declaration order matters.
+- Counterexample7680c spills full-width frontend temp, so narrow local does not help.
+- Queue10 f1e5447 memory;11 9f9ca63 coalescing;12 29cdc55 loop eligibility.
+- Model inputs/limits explicit; use Object/IR/PCode lineage, not asm alignment.
+- Saved inline ObjectUIDs repeat; use address plus procedure context.
+- Shared launcher PC53 default; PC64 only experimental override.
+- Preserve worked guide recipes when correcting rules.
+- message_watcher sole consumer; last handled incoming rnd07:52.
