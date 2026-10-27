@@ -28,8 +28,9 @@
 - Inline eligibility/physical allocation and general pool branch expansion excluded.
 - Both independently audited; parent replays pass; neither adds a game MATCH.
 - Public queue1-9 results landed; latestbf894e1e, restored guide recipes5d966321.
-- Queue10 ACTIVE: scheduler memory edges; core and source-survey investigators.
-- Queue11 queued: pre-allocation coalescing; Queue12: per-loop strength reduction.
+- Queue10 DONE: privatef1e5447;13neutralTUs/493blocks,3971queries,14103attempts.
+- Memory audit strips31307records unchanged;7tests+C11 and12sourceidentities pass.
+- Queue11 ACTIVE primary: pre-allocation coalescing; Queue12 queued: strength reduction.
 - New source models private; parent neutrality/replay/audit before public findings.
 - Parent proof records: private evidence/*-parent-verification.json.
 - Shared launcher defaults PC53 after approvedaf9; PC64 is an experiment override.
@@ -37,4 +38,3 @@
 - No game src/config edits, ROM builds, shared compiler changes or pushes here.
 - Preserve solved-case guide recipes when correcting rules, per rnd06:37.
 - message_watcher is the single consumer; last handled incoming rnd06:37 (both).
-- Monitor health confirmed; no unacknowledged messages pending at last report.
