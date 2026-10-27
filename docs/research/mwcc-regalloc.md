@@ -455,6 +455,15 @@ census-0127 drafts, none of which found another such case:
   edge (`mwccarm-scheduler-memory.md`); func_0210ecf4 needed both
   converted (28 -> 17). Pairs and all-together over the 27 other drafts
   with two or more used scalar/struct externs: none better.
+- Type mode on multi-name declarations (f89f3e9d; func_02029ef0 and
+  func_0202ac50 matched with `s16 maxx` from `s32 minx, maxx, ...`): over
+  the 68 drafts with such lines, 13 scored lower. 7 were kept after
+  checking every value the narrowed local takes (func_0204d770,
+  func_020d52e0, func_020f0518, func_ov000_01ffcab4, func_ov003_021344f0,
+  func_ov004_02135ca4, func_ov004_0213932c; 5 needed the split); 6
+  truncate real values (e.g. `u8 xe` zeroes `(x0 + w) << 12`, `s8 idx`
+  from a byte load). A lower non-matching score from a narrowing is a
+  lead to check, not a gain; search now names narrowed locals.
 
 - func_0203f1f0 (score 2): the first schedule takes `and r2, r1, #1` over
   `mov sl, #0` on its deadline, with height 5 through a copy (rank 0) that
