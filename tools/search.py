@@ -45,7 +45,8 @@ Modes, in the order they run:
           inlining a temp assigned once and read on one later line (with
           and without its declaration); a duplicate of a store, right
           after it or copied earlier in its block; an `extern T x;` as
-          `extern T x[];` indexed [0]; an `|=`/`&=` constant split in two;
+          `extern T x[];` indexed [0] (each used one, each pair of 3-6, and
+          all together); an `|=`/`&=` constant split in two;
           a local whose every use is `v + K` gets K folded into its
           assignment as one constant, when the base has v's type (mwcc
           splits a non-immediate offset only for the folded form; this
@@ -1568,17 +1569,32 @@ class Search:
                 l2 = lines[:k + 1] + [lines[s_i]] + lines[k + 1:]
                 out.append(("\n".join(l2), f"copy store line {s_i + 1} to after line {k + 1}"))
                 k += 1
-        # 4. a scalar or struct extern declared as an array and indexed [0]
+        # 4. a scalar or struct extern declared as an array and indexed [0];
+        #    also all of them at once and (3-6 of them) each pair: two
+        #    complete globals can share a worst-case alias set, so only
+        #    converting both removes the memory edge between them
+        #    (func_0210ecf4: either alone 28, both 17;
+        #    docs/research/mwccarm-scheduler-memory.md)
+        arrays = []
         for i in range(0, src.def_idx):
             mm = re.match(r"^(\s*extern\s+(?:const\s+|volatile\s+)*[A-Za-z_]\w*\s+)([A-Za-z_]\w*)\s*;\s*$", lines[i])
-            if not mm:
-                continue
-            name = mm.group(2)
+            if mm and re.search(rf"\b{mm.group(2)}\b", "\n".join(lines[lo:hi])):
+                arrays.append((i, mm.group(1), mm.group(2)))
+
+        def as_arrays(group):
             l2 = lines[:]
-            l2[i] = f"{mm.group(1)}{name}[];"
-            for k in range(lo, hi):
-                l2[k] = re.sub(rf"\b{name}\b(?!\s*\[)", f"{name}[0]", l2[k])
-            out.append(("\n".join(l2), f"extern {name} as an array"))
+            for i, decl, name in group:
+                l2[i] = f"{decl}{name}[];"
+                for k in range(lo, hi):
+                    l2[k] = re.sub(rf"\b{name}\b(?!\s*\[)", f"{name}[0]", l2[k])
+            return ("\n".join(l2), "extern " + ", ".join(n for _, _, n in group) + " as array" +
+                    ("s" if len(group) > 1 else ""))
+        groups = [[g] for g in arrays]
+        if 3 <= len(arrays) <= 6:
+            groups += [list(p) for p in itertools.combinations(arrays, 2)]
+        if len(arrays) >= 2:
+            groups.append(arrays)
+        out.extend(as_arrays(g) for g in groups)
         # 5. split an |= / &= constant into two statements
         for i in body:
             mm = re.match(r"^(\s*)(.+?)\s*(\|=|&=)\s*(0x[0-9a-fA-F]+|\d+)\s*;\s*$", lines[i])

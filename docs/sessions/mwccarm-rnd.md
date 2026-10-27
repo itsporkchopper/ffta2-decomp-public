@@ -1,12 +1,11 @@
 # mwccarm-rnd
 
-- Standing queue from rnd; continue without waiting for assignments.
+- Standing queue from rnd; continue in priority order without re-asking.
 - Worktree ../ffta2-decomp-mwccarm-rnd; branch agent/mwccarm-rnd.
 - Compiler reconstruction stays private in ../mwccarm-decomp, no remote.
 - Original sp1p5 SHA1: 6153c610734690650e563e03c5bbf45c9a060ee6.
 - Queue 1-6 DONE: lifetimes, spills, idioms/LDM, CSE, source map, x87.
 - Full ordered queue and prior evidence: private notes/standing-queue.md.
-- Canonical symbols.tsv has 1177 records; source-map provenance is preserved.
 - Queue 7 DONE with c4 open under approved cap: four repairs checked and landed.
 - 020c52a0: signed caller prototype plus q last; landed43a56be.
 - 02036590: value creation order; landedb1d1e2f; privatee96207a.
@@ -19,9 +18,6 @@
 - Corrected q2: named56 via ExpandIR22 to call139; first505100 forwards4 loads.
 - Register121 is p->y(v47); r7 isv50. Retention differs at reset region roots.
 - Parent neutral boundary plus independent semantic audit: privatefece5b0.
-- Memory negatives: private2ae338c; 13 controls/174 blocks/2403 picks replayed.
-- Forwarding negatives: private4491d3b; 5 observers,3 interventions,16 graphs.
-- Blocking address forwarding/coalescing/early-c-load combinations did not fix2.
 - Queue7 tails complete: inputff8b20c, rankae7ff5e, copy-splitaef086a.
 - Copies gone beforefirstDAG add0 height; raw>100 split atO4 changes selectorpath.
 - Queue8 DONE within subset: privateb9cece9;23 neutral pairs,3 regressions pass.
@@ -30,11 +26,15 @@
 - Saved inline clones repeat Object UIDs; names and runtime prefix order differ.
 - Inline eligibility/physical allocation and general pool branch expansion excluded.
 - Both independently audited; parent replays pass; neither adds a game MATCH.
-- Public results: docs/research/mwccarm-guide-cases.md and other mwccarm notes.
+- Public queue1-9 results landed; latestbf894e1e, restored guide recipes5d966321.
+- Queue10 DONE: privatef1e5447;13neutralTUs/493blocks,3971queries,14103attempts.
+- Memory audit strips31307records unchanged;7tests+C11 and12sourceidentities pass.
+- Queue11 DONE: private9f9ca63;5neutralTUs/91scans/2347decisions,8tests+C11.
+- Independent audit fixed endpoint bounds; valid predictions unchanged.
+- Queue12 ACTIVE primary: strength reduction;6 parent neutral TUs, replay pending.
 - Parent proof records: private evidence/*-parent-verification.json.
-- Earlier7246-pair ELF/corpus evidence retains its original qualification.
 - Shared launcher defaults PC53 after approvedaf9; PC64 is an experiment override.
 - Deliver validated recipes/models/hooks to rnd; coordinator lands public branch.
 - No game src/config edits, ROM builds, shared compiler changes or pushes here.
-- message_watcher is the single consumer; last handled incoming rnd05:21.
-- Monitor health confirmed; no unacknowledged messages pending at last report.
+- Preserve solved-case guide recipes when correcting rules, per rnd06:37.
+- message_watcher is the single consumer; last handled incoming rnd06:37 (both).

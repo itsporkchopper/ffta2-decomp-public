@@ -290,3 +290,29 @@ class TopTestLoopTests(unittest.TestCase):
         self.assertEqual(self.variants("    for (i = 0; i < n; i++) {\n        if (a[i]) continue;\n        s++;\n    }"), [])
         got = self.variants("    while (n) {\n        switch (a[n]) { case 1: break; }\n        n--;\n    }")
         self.assertEqual(len(got), 1)  # the break belongs to the switch
+
+
+class ExternArrayGroupTests(unittest.TestCase):
+    SRC = """#include "types.h"
+typedef struct { s32 a; s32 b; } G;
+extern G ga;
+extern G gb;
+extern s32 gc;
+extern s32 unused_;
+void subject(void)
+{
+    ga.a = gb.b + gc;
+}
+"""
+
+    def test_singles_pairs_and_all_of_the_used_externs(self):
+        m = search.Search.__new__(search.Search)
+        m.func, m.asr, m.freeze, m.type_params = "subject", False, set(), False
+        got = {w: t for t, w in m.mutations(self.SRC) if "as array" in w}
+        self.assertEqual(sorted(got), sorted([
+            "extern ga as array", "extern gb as array", "extern gc as array",
+            "extern ga, gb as arrays", "extern ga, gc as arrays", "extern gb, gc as arrays",
+            "extern ga, gb, gc as arrays"]))
+        both = got["extern ga, gb as arrays"]
+        self.assertIn("extern G ga[];", both)
+        self.assertIn("ga[0].a = gb[0].b + gc;", both)
