@@ -22,8 +22,8 @@ Coordinator owns claims, reviews, Git, records and authorized gated landings in 
 - Eight mutable-output array const offers were fenced with explicit first-element addresses; compiled bytes preserved.
 - Only four actual .rodata vectors remained eligible for const. The fifth's selected fold affects ordinary RAM only.
 - Old MMIO folds remain rejected for readback; the new plain-RAM zero-index fold introduces no load and preserves hardware order.
-- Main 816c979 merged as b6a96bc after ninth closure; actual .rodata-only const guard independently checked.
-- Pending branch sources are five improved drafts plus four safety changes; canonical records follow all twelve.
+- Main ca0e6c2 merged after ninth closure; const guard excludes .bss and checks other source writers for .data.
+- Pending branch sources are five improved drafts plus three fence-only drafts; canonical records follow all twelve.
 - Batch 980 landed and pushed as 9108f3a; golden ROM SHA and immutable source/record/registration audits passed.
 - Batch 970 landed as aa9a941; 971 records landed as be2e52e. Earlier 21 batches and four near matches also landed.
 - Historical reports remain unchanged. Evidence/state: build/reports/round_966_989 and per-function 961 folders.
