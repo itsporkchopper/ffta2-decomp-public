@@ -85,7 +85,11 @@ Not explained, ordered by how many open drafts depend on it:
 
 ## The map: the binary names its own source files
 
-The binary carries 147 source file names in assert strings. Function
+The binary carries source file names in assert strings: a plain scan
+finds 147 `*.c` strings (143 unique names). Some assert names sit inside
+longer strings the scan misses (`PeepholePatterns.c` at 0x5f2478), and
+header and .cpp names exist too; mwccarm-rnd's symbol map has the exact
+assert ownership. Function
 names are not stored, but a function's asserts give its file, and
 mweppc's `tools/evidence.py` names functions this way. The unexplained
 items map to these files:
