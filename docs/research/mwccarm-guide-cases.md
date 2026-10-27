@@ -155,11 +155,21 @@ control. The full internal alias predicate remains outside this reconstruction.
 
 For `func_020c4f6c`, the current draft also has a hoisted-add size difference.
 The historical exact-size draft still has the slot swap. Its named `q2` register
-is unused; the live value is an anonymous backend result numbered after `base0`.
+is unused after backend CSE; the live value is an anonymous result numbered after `base0`.
 Changing the named pointer declaration does not reorder that result. A private
 control using a nonescaping volatile pointer local reaches the correct size and
 score 2, with stack accesses corresponding to the ROM. Its ADD/MOV scheduling
 inversion remains unresolved.
+
+An independently audited neutral trace establishes the exact replacement:
+`q2` is emitted as named v56, with provenance through ExpandIR v22 to call-result
+v139. Original `4f6790` adds only the final copy to v56. First backend `505100`
+forwards the same four byte-load bases from v56 to v139, and the copies disappear
+before `50b610`. An earlier private label identifying v121 as q2 was incorrect:
+v121 loads `p->y` through p/v47; named `r7` is v50. One base0 use also forwards
+v59 to v82, while three later uses remain v59. The full reason for that difference
+is not established by this observer. The private correction and audit are in
+`fece5b0`.
 
 Neutral phase observers identify address-mode propagation (`5134f0`, callback
 `512c30`) as replacing a virtual address ADD and its outgoing argument copy with
