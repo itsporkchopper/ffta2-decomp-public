@@ -7,7 +7,8 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Evidence: build/reports/round_990_1013; membership and initial sources are under 998/.
 - First function: func_01ff9808, approved wrap-defined divider seed 74350776, raw 22 and exact size.
 - Actual divider exceptional cases and recorded callers reviewed; scope audit precedes the 600-second pass.
-- No search or landing running at this checkpoint.
+- Required first pass is running: 600-second budget, two workers; all ten scalars frozen.
+- Search PID/PGID 72637, wrapper OS 72633, exec session 47736; no landing running.
 - Begin each function with brief, prior inventory, full ASM/Ghidra, actual ABI and allocation diagnostics.
 - Default far pass: a 600-second budget and two workers; record natural finite exhaustion honestly.
 - Recompute parser/mutator scopes; freeze unsafe domains and params, preserve aliases, slots and events.
