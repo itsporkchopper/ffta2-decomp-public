@@ -217,5 +217,13 @@ class UnusedLocalTests(unittest.TestCase):
         self.assertNotIn("u8 *q;", out)
         self.assertIn("    s32 a;\n    s32 n2;\n", out)
 
+class NameRestoreTests(unittest.TestCase):
+    def test_generated_locals_take_free_draft_names_not_fields(self):
+        from tools import search
+        t = "void f(void)\n{\n    s32 i2;\n    s32 i;\n    T *t3;\n    i2 = 0;\n    i = i2 + t3->i2;\n}\n"
+        out = search.draft_names_restored(t, "f", {"i2": "i", "t3": "t"})
+        self.assertIn("    s32 i2;\n    s32 i;\n    T *t;\n", out)   # i is taken: i2 stays
+        self.assertIn("i = i2 + t->i2;", out)
+
 if __name__ == "__main__":
     unittest.main()

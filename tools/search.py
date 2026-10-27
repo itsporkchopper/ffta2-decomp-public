@@ -328,6 +328,30 @@ def unused_locals_removed(text: str, func: str) -> str:
     return head + body
 
 
+def draft_names_restored(text: str, func: str, origin: dict) -> str:
+    """Rename each generated local g in FUNC to origin[g] (the draft name
+    its value came from) when nothing in the function uses that name,
+    else to the name's stem plus the smallest free number."""
+    m = re.search(r"\b" + re.escape(func) + r"\s*\(", text)
+    if not m:
+        return text
+    head, body = text[:m.start()], text[m.start():]
+    used = set(re.findall(r"[A-Za-z_]\w*", body))
+    for g in sorted(origin, key=lambda n: (len(n), n)):
+        if g not in used:
+            continue
+        want = origin[g]
+        stem = re.sub(r"\d+$", "", want) or want
+        cands = [want, stem] + [f"{stem}{k}" for k in range(2, 99)]
+        new = next((n for n in cands if n not in used or n == g), g)
+        if new == g:
+            continue
+        body = re.sub(r"(?<![\w.>])" + re.escape(g) + r"\b", new, body)
+        used.discard(g)
+        used.add(new)
+    return head + body
+
+
 def narrowed_locals(before: str, after: str, func: str) -> list[str]:
     """Body locals `after` declares narrower than `before`: a lower
     non-matching score from one is often a truncation (batch 999:
@@ -2723,6 +2747,7 @@ class Search:
                     "movable": m.movable(), "assign": {w: m.web_var(w).name for w in real},
                     "order": list(top), "fresh": {}, "hold": {}}
         build.err = ""
+        origin = {}     # generated local -> the draft variable its first value came from
         try:
             base = cflow.expand_macros(text, self.func)
         except cflow.Unsupported as e:
@@ -2815,6 +2840,8 @@ class Search:
                             f"{stem}{k}" in assign.values():
                         k += 1
                     name = f"{stem}{k}"
+                    src_name = m.web_var(w).name
+                    origin.setdefault(name, origin.get(src_name, src_name))
                     own = m.web_var(w).type
                     # a new pointer local takes the value's own type (no casts);
                     # a new integer local any type that holds its values
@@ -2909,6 +2936,13 @@ class Search:
             if c <= self.best_cost:
                 self.best_text, self.best_cost = tidy, c
                 self.log(f"  {self.label(tidy, c)}  roles: unused declarations removed")
+        # give generated locals back the draft's names where those are free
+        named = draft_names_restored(self.best_text, self.func, origin)
+        if named != self.best_text:
+            c = self.ev.one(named)
+            if c <= self.best_cost:
+                self.best_text, self.best_cost = named, c
+                self.log(f"  {self.label(named, c)}  roles: draft names restored")
         return self.best_text, self.best_cost
 
     def mutate(self, text: str, cost: int, rounds: int = 3) -> tuple[str, int]:
