@@ -25,6 +25,7 @@ Recipes still go into docs/matching-guide.md by hand.
 from __future__ import annotations
 import json
 import sys
+import re
 import textwrap
 import time
 from pathlib import Path
@@ -54,6 +55,26 @@ def _squash(text: str) -> str:
     return " ".join(text.split())
 
 
+def _key(text: str) -> str:
+    """A note's identity for idempotent merging: whitespace ignored, so a
+    note wrapped differently (also at a hyphen) still matches."""
+    return "".join(text.split())
+
+
+def _join(lines: list[str]) -> str:
+    """Wrapped bullet lines joined back; a line that ends in a hyphenated
+    word's hyphen joins the next without a space (older fills broke there)."""
+    out = ""
+    for l in (x.strip() for x in lines):
+        out += l if re.search(r"[A-Za-z]-$", out) else (" " + l if out else l)
+    return out
+
+
+def _fill(body: str) -> str:
+    return textwrap.fill(body, width=74, initial_indent="- ", subsequent_indent="  ",
+                         break_on_hyphens=False)
+
+
 def merge_bullet(lines: list[str], batch: int, header: str, notes: list[str]) -> tuple[list[str], str]:
     """batch-log lines with batch's bullet added or merged. `header` is
     `Batch NNN (group, m/t)`. Returns (lines, 'added'|'merged'|'unchanged')."""
@@ -61,17 +82,17 @@ def merge_bullet(lines: list[str], batch: int, header: str, notes: list[str]) ->
     start = next((i for i, l in enumerate(lines) if l.startswith(head)), None)
     if start is None:
         body = header + ": " + " ".join(n.strip() for n in notes)
-        return lines + [textwrap.fill(body, width=74, initial_indent="- ", subsequent_indent="  ")], "added"
+        return lines + [_fill(body)], "added"
     end = start + 1
     while end < len(lines) and lines[end].startswith("  "):
         end += 1
-    old = _squash(" ".join(l.strip() for l in lines[start:end]))[2:]
+    old = _squash(_join(lines[start:end]))[2:]
     old_notes = old.split("): ", 1)[1] if "): " in old else ""
-    new = [n.strip() for n in notes if _squash(n) not in old_notes]
+    new = [n.strip() for n in notes if _key(n) not in _key(old_notes)]
     body = header + ": " + " ".join([old_notes] + new if old_notes else new)
-    if _squash(body) == old:
+    if _key(body) == _key(old):
         return lines, "unchanged"
-    wrapped = textwrap.fill(body, width=74, initial_indent="- ", subsequent_indent="  ")
+    wrapped = _fill(body)
     return lines[:start] + [wrapped] + lines[end:], "merged"
 
 
