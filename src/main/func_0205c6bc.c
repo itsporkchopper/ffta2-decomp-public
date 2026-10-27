@@ -39,7 +39,7 @@ void func_0205c6bc(void *o, s32 ax, s32 ay, u8 *outx, u8 *outy)
     y = 0;
     goto cy;
 by:
-    dy = y - ay;
+    dy = (u32)y - (u32)ay;
     yy = y;
     x = 0;
     goto cx;
@@ -51,7 +51,7 @@ bx:
         void *p = func_0205d774(x, y);
         if (p != 0 && p != o) goto nx;
     }
-    P[n][0] = x - ax;
+    P[n][0] = (u32)x - (u32)ax;
     P[n][1] = dy;
     n++;
 nx:
@@ -62,7 +62,7 @@ cx:
 cy:
     if (y < rows) goto by;
     if (n <= 0) {
-        *outx = ax;
+        *(volatile u8 *)outx = ax;
         *outy = ay;
     } else {
         func_020110d0(buf, n, 2, func_0205c594, 0);
@@ -87,8 +87,8 @@ d3:
         if (last < 0) last = n;
         k = first + func_02049d5c() % (last - first);
         if (k >= n) k = n - 1;
-        *outx = ax + P[k][0];
-        *outy = ay + P[k][1];
+        *outx = (u32)ax + P[k][0];
+        *outy = (u32)ay + P[k][1];
     }
     func_0201f188(buf);
 }
