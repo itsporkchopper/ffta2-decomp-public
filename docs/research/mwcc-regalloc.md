@@ -407,7 +407,11 @@ func_0203f1f0. Lowest rank wins a first-schedule tie, so such a copy goes
 before a tied constant or ALU instruction. In func_ov003_02137820 the
 ROM puts `mov r2, #1` before `mov r3, r0` (the copy of arg 0's 0 into
 arg 3) only in the first of three `x->f = func_020a41dc(0, X, n, 0)`
-calls; the other two match. Asked mwccarm-rnd what sets flags 0x10 and 2.
+calls; the other two match. Flags 0x10 and 2 come from the opcode
+descriptor (`mwccarm-first-schedule.md`): 0x10 on copies (rank 0), 2 on
+loads (rank 3); other instructions rank by register operands (reads and
+writes 2, write only 4, no write 1). The copy carries 0x10 from creation;
+no pragma clears it. `xray.py sched` names each rank.
 
 Signedness of call arguments (2026-10-27): func_020c52a0 matches with
 its extern for func_020c0fa0 declaring the third parameter `s32`, as the
@@ -444,6 +448,12 @@ census-0127 drafts, none of which found another such case:
   `r6 = e[2]; lr = e[1];` gives the ROM's 0x258-0x268 exactly (the score
   rises 28 -> 33 through register numbering elsewhere). In func_020866b4
   swapping either macro's two byte-extract statements changed nothing.
+  The difference is opt_propagation (mwccarm-rnd,
+  `mwccarm-first-schedule.md`): func_0204e4ac's draft turns it off;
+  with it on, expression propagation substitutes the definitions at
+  their uses and dead-store removal deletes the assignments, so
+  statement order does not reach the first schedule. `xray.py sched`
+  reads the draft's pragma and says which case applies.
 
 ## Release build has no listing
 
