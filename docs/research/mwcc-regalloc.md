@@ -403,15 +403,27 @@ allocation added the first instruction (a spill store, `add rN, sp, #8`).
 Rank 0 (pcode flag 0x10) was a register copy `mov rX, rY` in every case
 seen: the first of the pair in func_02041af8 (0xb8), func_ov003_02137820
 (0x26c) and func_ov004_02136d70 (0x634), and the coalesced copy in
-func_0203f1f0. Lowest rank wins a first-schedule tie, so such a copy goes
-before a tied constant or ALU instruction. In func_ov003_02137820 the
-ROM puts `mov r2, #1` before `mov r3, r0` (the copy of arg 0's 0 into
-arg 3) only in the first of three `x->f = func_020a41dc(0, X, n, 0)`
-calls; the other two match. Flags 0x10 and 2 come from the opcode
-descriptor (`mwccarm-first-schedule.md`): 0x10 on copies (rank 0), 2 on
-loads (rank 3); other instructions rank by register operands (reads and
-writes 2, write only 4, no write 1). The copy carries 0x10 from creation;
-no pragma clears it. `xray.py sched` names each rank.
+func_0203f1f0. Under ordinary priority the lowest rank wins a
+first-schedule tie, so such a copy goes before a tied constant or ALU
+instruction; in register-pressure (cost-only) selection rank is not
+consulted and equal cost keeps the earlier instruction in input order.
+In func_ov003_02137820 the ROM puts `mov r2, #1` before `mov r3, r0`
+(the copy of arg 0's 0 into arg 3) only in the first of three
+`x->f = func_020a41dc(0, X, n, 0)` calls; the other two match. Flags
+0x10 and 2 come from the opcode descriptor (`mwccarm-first-schedule.md`):
+0x10 on copies (rank 0), 2 on loads (rank 3); other instructions rank by
+register operands (reads and writes 2, write only 4, no write 1). The
+copy carries 0x10 from creation; no pragma clears it. `xray.py sched`
+names each rank.
+
+Blocks are split before the first schedule (0x4ffc90, at -O4): at a
+statement boundary once the block's raw pcode count exceeds 100 (raw
+pcode, not C statements or final instructions). In func_ov003_02137820
+seven extra pointer copies (removed as dead before the first schedule,
+so adding no height) took a region from 94 to 101 pcodes; the split put
+the constant before the copy at equal cost in pressure mode, 5 -> 2
+(mwccarm-rnd; information only, not plausible source). A ROM order that
+no key explains near a long block may come from such a split.
 
 Signedness of call arguments (2026-10-27): func_020c52a0 matches with
 its extern for func_020c0fa0 declaring the third parameter `s32`, as the

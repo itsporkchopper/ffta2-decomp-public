@@ -7,7 +7,7 @@
 - Queue 1-6 DONE: lifetimes, spills, idioms/LDM, CSE, source map, x87.
 - Full ordered queue and prior evidence: private notes/standing-queue.md.
 - Canonical symbols.tsv has 1177 records; source-map provenance is preserved.
-- Queue 7 ACTIVE: four required repairs independently checked and landed.
+- Queue 7 DONE with c4 open under approved cap: four repairs checked and landed.
 - 020c52a0: signed caller prototype plus q last; landed43a56be.
 - 02036590: value creation order; landedb1d1e2f; privatee96207a.
 - 02036690: staged loads change simplify sweep; landedby5b43b15; privateb7ac14c.
@@ -23,9 +23,9 @@
 - Memory negatives: private2ae338c; 13 controls/174 blocks/2403 picks replayed.
 - Forwarding negatives: private4491d3b; 5 observers,3 interventions,16 graphs.
 - Blocking address forwarding/coalescing/early-c-load combinations did not fix2.
-- Queue7 tails ACTIVE by rnd04:46: first-schedule input and rank flags/copies.
-- Input proof/review completeff8b20c; rank coreae7ff5e; copy-split cause active.
-- Queue8 pool layout and Queue9 static-inline numbering remain queued.
+- Queue7 tails complete: inputff8b20c, rankae7ff5e, copy-splitaef086a.
+- Copies gone beforefirstDAG add0 height; raw>100 split atO4 changes selectorpath.
+- Queue8 pool layout ACTIVE in spare capacity, literal_pool; Queue9 remains queued.
 - Public results: docs/research/mwccarm-guide-cases.md and other mwccarm notes.
 - Parent proof records: private evidence/*-parent-verification.json.
 - Earlier7246-pair ELF/corpus evidence retains its original qualification.
