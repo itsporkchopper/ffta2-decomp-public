@@ -251,6 +251,27 @@ def ldm_note(rom: list, ours: list, groups: list) -> str:
     return ""
 
 
+def idiom_note(rom: list, ours: list, groups: list) -> str:
+    """Instruction-selection idioms with a known source cause
+    (docs/research/mwccarm-instruction-selection.md): a compare against 0
+    folded into `subs`, and a byte constant built as 255 or -1."""
+    def side(seq, ops, first):
+        return [seq[k][1] for tag, i1, i2, j1, j2 in ops if tag != "equal"
+                for k in range(*((i1, i2) if first else (j1, j2)))]
+    for g in groups:
+        r, o = side(rom, g, True), side(ours, g, False)
+        for a, b, who in ((r, o, "the ROM"), (o, r, "ours")):
+            if any(re.match(r"subs\b", t) for t in a) and any(re.match(r"cmp\s+\w+,\s*#0\b", t) for t in b) \
+                    and any(re.match(r"b(gt|le)\b", t) for t in b):
+                return (f"{who} folds the compare into subs: that needs a != 0 test (or unsigned > 0); "
+                        f"a signed > 0 keeps sub; cmp #0; bgt")
+        if any(re.match(r"movne\s+\w+,\s*#255\b", t) for t in r) and any(re.match(r"mvnne\s+\w+,\s*#0\b", t) for t in o):
+            return "the ROM builds the byte as 255 (an unsigned byte value), ours as -1 (mvn #0)"
+        if any(re.match(r"mvnne\s+\w+,\s*#0\b", t) for t in r) and any(re.match(r"movne\s+\w+,\s*#255\b", t) for t in o):
+            return "the ROM builds the byte as -1 (mvn #0, a signed value), ours as 255"
+    return ""
+
+
 def summary(func: str, src: Path | None, mwcc: str) -> str:
     """One line for brief: runs, mnemonic counts, pool difference."""
     _, rom, ours, rom_pool, our_pool, _, groups, counts, _, _ = analyse(func, src, mwcc)
@@ -260,7 +281,7 @@ def summary(func: str, src: Path | None, mwcc: str) -> str:
         moved = sum(c for (m, side), c in counts.items() if side == 2)
         s = f"{len(groups)} run(s); not in the other side, ROM/ours: {_by_mnemonic(counts, 6) or 'none'}" \
             + (f"; {moved} moved" if moved else "")
-        n = ldm_note(rom, ours, groups)
+        n = ldm_note(rom, ours, groups) or idiom_note(rom, ours, groups)
         if n:
             s += "; " + n
     p = _pool_diff(rom_pool, our_pool)
