@@ -3373,3 +3373,22 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   -> 0); under lifetimes off a load the ROM schedules above a store
   through another pointer needs staging into a block local before the
   store (func_02112d28).
+- Batch 1005 (far-big, 0/1): Scalars the ROM stores once at definition and
+  reloads at every use, in slots just above the outgoing-argument area and
+  below the address-taken locals, are spilled register variables, not
+  struct fields: declaring off/flag/b20/col24 as plain locals (in reverse
+  slot order) reproduced the spill slots and the entry schedule (247 ->
+  196). A write-only stack word beside a 4-byte callee result is a
+  small-struct return temp: declaring the callee as returning a 4-byte
+  union (extern W4 f(...); c1 = f(...);) reproduced the dead store and the
+  add r1,sp / mov r0,r1 pointer setup. Constants and temps get registers
+  by first-use (vreg) order: writing struct fields in ascending offset
+  order and splitting a = b + 12; a = 1 << a; fixed the zero/one constant
+  registers in both switch cases (175 -> 95); under propagation off, cs =
+  tab[2i+1]; sn = tab[2i]; before the call (the matched sibling
+  func_020f9f84 shape) fixed every sin/cos site, and (u16)ang * (u32)-1
+  kept the mvn+mul. Under propagation off, loading a multiplier into a
+  local just before its first FX use (vx = pos.x before the x product, vy
+  = pos.y before the y product) fixed both rounded-FX blocks; for the
+  base-address loop, pointer locals pa = l.t6c; pb = l.t3c; fixed the add
+  order.
