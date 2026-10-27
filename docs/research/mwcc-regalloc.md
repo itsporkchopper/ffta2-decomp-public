@@ -156,6 +156,7 @@ One mutation applied to every unmatched draft, best variant kept:
 | mutation | drafts with a site | improved | matches |
 |---|---|---|---|
 | `const` on read-only extern data (all at once) | 108 | 8 (35 worse) | func_ov000_01ffd46c |
+| `const`, after the write rules (no .bss; no .data another src/ file writes; no decay into a writable use), 2026-10-26 21:20 | - | 0 | - |
 | size unsized extern arrays | 85 | 2 | - |
 | fold `A = E;` into the next use | 140 | 3 | func_ov008_02137bdc |
 | struct-wrap a local array (banjo's) | 61 | 0 | - |
