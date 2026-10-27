@@ -138,3 +138,18 @@ Original compiler and shared launcher hashes remain unchanged.
 unmatched-draft rescoring. Those corpus-wide results are pending; the two
 small neutral controls do not prove all already-matched functions survive
 the precision change.
+
+Coordinator update at 20:37: all 80 current unmatched drafts containing a
+switch score identically in both modes. The formatter's current explicit
+dispatch workaround remains score 8 in both; the natural flat source is
+the source that changes from 14 to MATCH. The full-ROM comparison is running
+at a pinned commit with caching disabled and per-object hashes.
+
+The mode must be isolated in experiments. `tools/cc_cache.py` omits environment
+variables from its key, and search history also omits the precision mode.
+The same research launcher with the option unset or set therefore has the
+same compile-cache identity despite producing different objects. Changing an
+environment variable alone also does not dirty Ninja outputs. The coordinator
+uses `FFTA2_NO_CC_CACHE=1` at configure time and separate builds to avoid those
+confounders. `--no-history` isolates search history but does not select the
+research launcher; public tools still use their configured shared launcher.
