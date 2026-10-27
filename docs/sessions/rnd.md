@@ -2,7 +2,7 @@
 
 Claude Code session doing tool and skill R&D in `../ffta2-decomp-rnd`
 (`agent/rnd`, landed with land.sh); findings in `docs/research/`. Updated
-2026-10-27 03:15.
+2026-10-27 07:45.
 
 ## Owns
 
@@ -31,10 +31,10 @@ Claude Code session doing tool and skill R&D in `../ffta2-decomp-rnd`
 
 - Census 2026-10-27 (`build/research/census-0127.tsv`): 207 unmatched;
   schedule 76, mixed 52, size 38, registers 37, slots 4.
-- Done today, no general lever (mwcc-regalloc.md): mutate sweep, argument
-  and prototype signedness, type x declaration-move pairs.
-- `xray.py sched` traces after-allocation ties to the first schedule;
-  asked mwccarm-rnd what sets its input order and scheduler rank flags.
-- mwccarm-rnd item 7: 020c52a0, 02036590, 02036690 matched; c4f6c and
-  56fb4 in progress. Then 8 pools, 9 inlining.
+- No general lever (mwcc-regalloc.md): mutate sweep, signedness and
+  prototype trials, type x declaration pairs, grouped extern arrays.
+- xray sched: first-schedule trace-back, rank names, propagation pragma;
+  search: plain int types, signedness note, grouped extern arrays.
+- mwccarm-rnd: items 1-12 done (5 guide cases: 4 matched); item 13 works
+  near batch 990 (claimed for it); then 991 or 992 via the integrator.
 - xray hook: host calls only in `xray_final`; one build per hook hash.
