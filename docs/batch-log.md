@@ -3199,3 +3199,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   initializer or guard. Selected source hashes/scores/checks freshly
   parent-verified; required per-function safe searches, exact closure
   telemetry and delegated parent b858 proof under codex_a_962_work.
+- Batch 961 (far, 0/12): All 12 functions completed default searches with
+  a 600-second budget and two workers; actual natural durations are
+  recorded. Seven lower-scoring drafts reduce the current-tool raw total
+  from 642 to 524. Historical metric changes and incoming external
+  improvements receive no source-gain credit; the new rnd contribution is
+  explicitly credited. Actual caller/callee contracts, scalar promotions,
+  volatile effects and mutable-global const offers were reviewed.
+  Historical MMIO-readback leads remain rejected. Private volatile zero
+  stores and mandatory polling/callback reloads remain. The tenth function
+  has two separately completed runs, including the externally suggested
+  exact-size follow-up. Each run captures its source, recursive
+  dependencies, compiler inputs and four runtime binaries; tool merges
+  occur after closure. Final source/report hashes, target order and all
+  owned process groups are independently checked. Existing cursor, owned-
+  arena and clipping preconditions remain explicit, with no invented
+  bounds or initialization.
