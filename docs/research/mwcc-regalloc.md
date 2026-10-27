@@ -359,7 +359,12 @@ schedule is never closer to the ROM than our final one.
 Size and mixed drafts (93), instructions only one side has
 (`match.py align`): the ROM has more `mov` (21 drafts, mostly constants it
 materialises again), `ldr` (18) and `b` (14); ours has more `lsr`/`lsl`
-pairs (narrow types, 7-8) and `mov` (18).
+pairs (narrow types, 7-8) and `mov` (18). Census 2026-10-27, whole
+function counts of `mov/mvn #K`: the ROM builds some constant more often
+in 19 of the 90 size/mixed drafts, mostly #0 or #1 and by one. In
+func_020a0024 (#1, 6 vs 3) that is a spill difference, not constant
+handling: the ROM keeps `found` on the stack (`mov r0, #1; str r0,
+[sp, #28]`), ours in a register (`movne fp, #1`).
 
 In the 43 "not ready yet" drafts the instruction holding the ROM's first
 one back is spread over kinds (blocker -> blocked: call -> alu 8, load ->
