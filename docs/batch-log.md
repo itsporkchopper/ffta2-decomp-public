@@ -3404,3 +3404,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   temp (func_0210ecf4). GX quads: copy func_020a0a68's TexCoord(s32,s32)
   with (u16)(s16)(s>>8) inside and compute texture X/Y before half-sizes
   (func_020e67f8, size +4 -> match).
+- Batch 1007 (far-big, 1/1): func_0203761c (58 -> 0): cases 3 and 4 used
+  the same registers everywhere in the ROM (b r8, k r3, a r9, x r4, sc r7,
+  sd r6, f sl), but case 4's block-local copies came out rotated. The
+  cases share function-level locals x, sd, sc, b, a, f, k, and the
+  function is built with #pragma opt_lifetimes off, so each variable is
+  one vreg across both cases. With lifetimes on, the case-4 web became a
+  split temp coloured in a different sweep. Dead entry stores that reorder
+  discovery changed the case-4 allocation but did not help. Inner loop
+  over tmp2: the loop-invariant idx*0x14 was hoisted by the IR (preheader
+  codegen number, coloured before the loop temps, r0) where the ROM had
+  r3. #pragma opt_loop_invariants off leaves the hoist to the backend,
+  which keeps the body's vreg number (xray: renumber v470 above v486 -> 0
+  left). u8 hr = h & 0x1f then gives and#31;lsl#12 with no fold. Under
+  loop_invariants + strength_reduction off, arr[k + C] loses the add
+  base,k ; ldr [#C] form (it becomes add k,#C ; ldr [base, k, lsl]).
+  Respell it (arr + k)[C] or (&a->b10[k])[1]: 4 sites here, all exact.
