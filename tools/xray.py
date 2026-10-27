@@ -424,15 +424,17 @@ def simulate(p: Pass, number=None, drop=(), info=None, late=()) -> "tuple[list, 
             break
         # Spill candidate: lowest cost/degree; the scan built the list in
         # reverse and ties keep the first seen there (the highest vreg).
-        # Scores as in simplifygraph (mwccarm-spills.md): binary32, with
-        # protected nodes at FLT_MAX (flag 0x80) or FLT_MAX/2 (0x400).
+        # Scores as in simplifygraph (mwccarm-spills.md): protected nodes at
+        # the binary32 constants FLT_MAX (flag 0x80) and FLT_MAX/2 (0x400);
+        # the cost/degree quotient stays in the x87 stack, so it is compared
+        # exactly (binary64 here), not rounded to binary32.
         def score(v):
             f = nodes[v]["flags"]
             if f & 0x80:
                 return FLT_MAX
             if f & 0x400:
                 return FLT_MAX / 2
-            return struct.unpack("<f", struct.pack("<f", nodes[v]["cost"] / max(deg[v], 1)))[0]
+            return nodes[v]["cost"] / max(deg[v], 1)
         best = None
         for v in reversed(left):
             if best is None or score(v) < score(best):
