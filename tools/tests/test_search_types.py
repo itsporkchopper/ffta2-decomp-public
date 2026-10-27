@@ -120,5 +120,66 @@ class TypeSlotTests(unittest.TestCase):
         self.assertEqual(names, {"void subject(s32 b)", "s32 r9;", "s32 m;"})
 
 
+PLAIN = """#include "types.h"
+int subject(int idx, unsigned short n, const char *name)
+{
+    int f;
+    unsigned cur = 0;
+    signed int si;
+    short int h;
+    long int li;
+    unsigned long ul;
+    long long wide;
+    unsigned char uc;
+    unsigned a, b;
+    f = idx + n + cur + si + h + li + ul + wide + uc + a + b;
+    return f;
+}
+"""
+
+
+class PlainIntSlotTests(unittest.TestCase):
+    def slots(self, **kw):
+        lines = PLAIN.split("\n")
+        return {(lines[i].strip(), lines[i][a:b]): (cur, types)
+                for i, a, b, cur, types in model(**kw).type_slots(PLAIN)}
+
+    def test_plain_spellings_are_respelled_by_width(self):
+        got = self.slots()
+        self.assertEqual(got[("int f;", "int")], ("int", ["u8", "s8", "u16", "s16", "u32"]))
+        self.assertEqual(got[("unsigned cur = 0;", "unsigned")][1], ["u8", "s8", "u16", "s16", "s32"])
+        self.assertEqual(got[("signed int si;", "signed int")][1], ["u8", "s8", "u16", "s16", "u32"])
+        self.assertEqual(got[("short int h;", "short int")][1], ["u8", "s8", "u16", "u32", "s32"])
+        self.assertEqual(got[("long int li;", "long int")][1], ["u8", "s8", "u16", "s16", "u32"])
+        self.assertEqual(got[("unsigned long ul;", "unsigned long")][1], ["u8", "s8", "u16", "s16", "s32"])
+
+    def test_wider_and_char_types_and_multi_declarations_are_left(self):
+        locals_ = {line for line, _ in self.slots() if not line.startswith("int subject")}
+        self.assertEqual(locals_, {"int f;", "unsigned cur = 0;", "signed int si;", "short int h;",
+                                   "long int li;", "unsigned long ul;"})
+
+    def test_params_and_return(self):
+        sig = "int subject(int idx, unsigned short n, const char *name)"
+        narrow = {t for (line, t), v in self.slots().items() if line == sig}
+        # Without --type-params only the 32-bit param is narrowed.
+        self.assertEqual(narrow, {"int"})
+        lines = PLAIN.split("\n")
+        full = sorted(lines[i][a:b] for i, a, b, _, _ in model(type_params=True).type_slots(PLAIN)
+                      if lines[i].strip() == sig)
+        self.assertEqual(full, ["int", "int", "unsigned short"])
+
+    def test_builtin_only_declarations_are_declarations(self):
+        self.assertEqual(search.declared_names("unsigned x = 1"), ["x"])
+        self.assertEqual(search.declared_names("short int h"), ["h"])
+        self.assertEqual(search.declared_names("unsigned a, *b"), ["a", "b"])
+        self.assertEqual(search.declared_names("const u32 *p"), ["p"])
+        self.assertEqual(search.declared_names("x = 1"), [])
+
+    def test_split_decls_keeps_builtin_type(self):
+        lines = ["void f(void)", "{", "    unsigned a, b;", "}"]
+        out = search.split_decls(lines, (2, 3))
+        self.assertEqual(out[2:4], ["    unsigned a;", "    unsigned b;"])
+
+
 if __name__ == "__main__":
     unittest.main()
