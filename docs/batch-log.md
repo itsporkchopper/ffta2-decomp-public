@@ -3522,3 +3522,14 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   and look up the TEMP callsite in mwccarm-decomp/symbols.tsv: 579ebd
   UnifyCSETemporaries, 58115f SplitOffRange, 581d78 ExpandIR1, 545fdb
   conditional lowering
+- Batch 1012 (far-big, 1/1): lifetimes off: a block-local whose ROM
+  register is swapped with a function-level local: hoist it to the other's
+  declaration slot and declare the other last; xray whatif --order a,b
+  confirms before editing (func_ov003_02138fec 88->39) ROM computes (base
+  + i*4) - start*4 with start*4 spilled before the loop: write (pts + idx
+  - start)->x, not an explicit off4 local; mwcc hoists start*4 itself and
+  the spill store lands after the counter init loop counters the ROM keeps
+  in different saved registers per loop are different source variables:
+  reuse the existing locals the ROM register already holds (k, idx), and
+  reuse a dead local (h2) for a late temp to split a long lifetimes-off
+  web
