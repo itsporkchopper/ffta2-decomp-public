@@ -178,6 +178,12 @@ class CommuteVolatileTests(unittest.TestCase):
 
 
 class ConstExternTests(unittest.TestCase):
+    def setUp(self):
+        # The fixtures' symbols are not in symbols.txt; treat them as .rodata.
+        p = patch.object(search, "in_rodata", lambda name: True)
+        p.start()
+        self.addCleanup(p.stop)
+
     def test_arrays_that_decay_into_writable_arguments_stay_writable(self):
         text = ("extern u8 A[];\nextern u8 B[];\nextern u8 C[];\nextern u8 D[];\nextern u8 E[];\n"
                 "extern void memset(void *, int, int);\nextern void rd(const u8 *p, int n);\nextern void unk();\n"
@@ -198,3 +204,11 @@ class ConstExternTests(unittest.TestCase):
         got = [d.split(": ")[1] for _, d in s._const_externs(text.split("\n"), search.Source(text, "f"))
                if d.startswith("const on line")]
         self.assertEqual(got, ["extern s16 F[];", "extern s32 N;"])
+
+
+class RodataTests(unittest.TestCase):
+    def test_section_of_real_symbols(self):
+        self.assertTrue(search.in_rodata("data_02114774"))        # start of main's .rodata
+        self.assertFalse(search.in_rodata("data_ov004_0213e0c8"))  # ov004 .bss, written elsewhere
+        self.assertFalse(search.in_rodata("data_0211bd28"))        # main .data
+        self.assertFalse(search.in_rodata("no_such_symbol"))
