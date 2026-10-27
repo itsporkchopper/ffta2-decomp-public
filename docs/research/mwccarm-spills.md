@@ -1,4 +1,4 @@
-# mwccarm spill costs and selection
+# mwccarm spill costs, insertion and scheduling
 
 Original sp1p5 SHA-1 `6153c610734690650e563e03c5bbf45c9a060ee6`.
 Readable C, predictive Python, fixtures and neutral observers remain in the
@@ -97,3 +97,57 @@ The driver locks its unique output directory and requires full ELF neutrality
 before accepting traces. The model consumes the existing interference graph,
 PCode and rematerialization pointers; it does not reconstruct their upstream
 creation or the complete source-to-allocation pipeline.
+
+## Entry spill placement and later ordering
+
+`insertspillcode` (0x592c50) visits blocks forward and instructions backward.
+A spilled definition normally gets a store immediately AFTER its defining
+instruction, through0x526df0. Rematerializable definitions and ArgInit
+PCode0x8000 take deletion paths. Conditions and spill-object/displacement
+selection are preserved by the bounded model. Deferred reload helper0x592ba0
+inserts BEFORE its recorded earliest-read anchor; the full read-region and
+new-temporary algorithm remains an explicit private-source helper contract.
+
+The relevant order in these five fixtures is:
+
+1. Pre-allocation scheduling has already ordered register-parameter copies
+   and incoming stack loads before stores are inserted.
+2. Reverse spill traversal inserts stores at those existing definition sites.
+3. Cleanup retains the copies. The NEXT graph construction coalesces and
+   deletes11 entry copies (caller0x50afe2), leaving their stores in place.
+4. Final coloring/rewrite and post-allocation scheduling determine the visible
+   order, including dependencies caused by physical-register reuse.
+
+This distinguishes actual inserted stores from earlier parameter setup.
+`rewritepcode` can delete identity copies generally; these particular copies
+disappear during graph construction instead. Insert/delete helpers clear the
+scheduled flag;0x4ff8c0 schedules blocks with count>1 and flags&0x11b==0.
+
+| Draft | Stores | Verified entry cause |
+| --- | ---: | --- |
+| func_020c5758 | 3 | Incoming c load uncovers one successor; independent structure load uncovers zero. |
+| func_020ea9b0 | 2 | Saving incoming a has deadline0 versus independent c store1; r0 is then reused. |
+| func_020743ac | 3 | Physical r0 reuse orders stack load, spill store, next r0 load. |
+| func_020455fc | 4 | Pre-RA moves two stack loads before copies; reverse insertion leaves forward a,b,c,d stores, later scheduled c,a,b,d. |
+| func_020a652c | 3 | Inserted bb store precedes i=0 on equal active keys: current program order. |
+
+Opcode rank and pressure mode apply ONLY before allocation (global0x63a364;
+rank gate0x4ff6da). The former `xray.why()` wrongly attributed the last case
+to rank1 beating rank4. A stronger captured post-RA tie selects rank3 before
+rank1. The corrected tool takes the phase explicitly, omits post-RA rank
+from active keys, and says current program order. Its captured four-node
+regression produces a different order if rank is enabled.
+
+Independent fresh parent runs passed five complete ELF comparisons,15 store
+anchors in exact visitation order,26 complete post-RA block schedules and
+322 ready selections. Twelve private model tests and strict i386 C syntax
+checks pass. The model receives the actual selected spilled nodes and PRE
+PCode; schedule replay receives the captured DAG, latencies and resource
+cycles. It does not infer every dependency or parameter-width effect from C.
+For width experiments, compare the pre-RA order, selected spills, inserted
+anchors and post-RA DAG before attributing a change to declarations alone.
+
+Private artifacts: `src/spill-insertion/`, `notes/spill-insertion.md` and
+`tests/spill-insertion/`. Reproduce with its `probe.py --out UNIQUE_DIRECTORY`,
+then `validate_trace.py --out SAME_DIRECTORY`; `FFTA2_ROOT` selects this
+research worktree. Each frozen fixture contains one function per process.
