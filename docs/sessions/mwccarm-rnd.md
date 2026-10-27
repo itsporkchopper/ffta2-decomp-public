@@ -1,28 +1,37 @@
 # mwccarm-rnd
 
-- Research assignment from rnd, 2026-10-26: `docs/research/mwccarm-decomp.md`.
+- Assignment: `docs/research/mwccarm-decomp.md`; coordinator `rnd`.
 - Worktree: `../ffta2-decomp-mwccarm-rnd`, branch `agent/mwccarm-rnd`.
-- Compiler source: `~/misc-repos/mwccarm-decomp`, local Git repo, no remote.
-- Original sp1p5 SHA-1 verified: `6153c610734690650e563e03c5bbf45c9a060ee6`.
-- Existing assets confirmed: full pseudocode and `build/research/ghidra/proj/mwcc.gpr`.
-- REA 6.8.0 reports Ghidra 12.1.4 available; no active target at start.
-- Known: allocator/scheduler/slots are documented in `mwcc-regalloc.md`.
-- Confirmed: varying only P reproduces half-size effect (13 bounds, all in bounds).
-- Confirmed: retained alias offset + instruction displacement triggers bounds check.
-- Confirmed: existing worst-case aliases persist through later smaller requests.
-- Confirmed: five pragma gates; propagation is four passes, folding independent.
-- Confirmed: size mode suppresses strength reduction even with its pragma on.
-- Confirmed: shared loop preprocessing runs with invariants OR effective strength.
-- Confidence: high for these boundaries; earlier alias rewrite remains untraced.
-- Evidence: six alias, 48 scope, 15 pass-gate controls; full ELF observer neutrality.
-- Scope: constant globals/fields load+store double; tested stack/variable forms do not.
-- CSE prediction: original compiler emits one mul/36 bytes vs two/48 with CSE off.
-- Private source: two alias helpers and selected propagation predicates (partial).
-- Detailed propagation predicates await IR boundary validation; not accepted rules.
-- Single symbol index: `~/misc-repos/mwccarm-decomp/symbols.tsv` (31 records).
-- Result note: `docs/research/mwccarm-first-results.md`.
-- Next: IR boundary validation of propagation, then remaining optimizer internals.
-- Later: frontend temps, broader alias forms, instruction selection, spill costs.
-- Evidence: `build/research/mwccarm-rnd/`; compiler notes in local repo.
-- Never modify `src/`, `config/`, build compiler, or push compiler source.
-- Message monitor: exec session 25957, recipient `mwccarm-rnd` and broadcasts.
+- Compiler reconstructions: `~/misc-repos/mwccarm-decomp`, local Git, no remote.
+- Original sp1p5 SHA-1 unchanged: `6153c610734690650e563e03c5bbf45c9a060ee6`.
+- First results landed (81c84dd): alias displacement/bounds, sticky sets, opt gates.
+- Those results are in `docs/research/mwccarm-first-results.md` and matching guide.
+- Current milestone: host x87 precision explains formatter func_0201368c switch.
+- Same natural flat source: CW64 gives score14/0x820; CW53 gives MATCH/0x824.
+- Neutral observer full ELF matches original; scoped precision restores prior CW.
+- Research startup launcher uses ORIGINAL PE and preserves shared launcher.
+- Launcher: `build/research/mwccarm-rnd/switch-case/wibo53`.
+- Enable with `WIBO_X87_PRECISION=53`; unset parity tested, invalid values exit2.
+- Research wrapper: same directory `run_match.py check|score FUNC [SRC]`.
+- `full_flat.c` there matches through wrapper; registration is forbidden by wrapper.
+- Cause: x87 quotient against binary64 0.4; exact2/5 boundary differs at PC53/64.
+- Anchors: grouping0x585b90, caller0x500115, group tree0x585a30, emitter0x5990f0.
+- Private small-input model: 31/31 original compiler table-bound predictions pass.
+- ROM and both precision dispatches checked over all256 byte selector values.
+- Startup53 also changes two predicted integer64-to-double folded constants by1ULP.
+- Private tests/x87-scope/probe.py checks exact result words and neutral ELF parity.
+- FP audit:16 enclosing compare ranges classified; not a whole arithmetic audit.
+- Aggregate recomposition0.1 threshold is static lead, production effect unproven.
+- Spill direct-ratio numerical bound does not prove whole allocator neutrality.
+- Private symbol index: `symbols.tsv`,46 records; source/helpers remain partial.
+- Report: `docs/research/mwccarm-x87-precision.md`.
+- rnd landed report; both ROMs at pinned27a468d have original SHA1 (parent verified).
+- Stock control uses cache; startup53 rebuild bypasses it. Not both uncached.
+- Strict comparison:7246 actual pairs,0 differences after objcopy --strip-debug.
+- Controls detect formatter/noncode-reloc/BSS differences and reject invalid inputs.
+- rnd reports all80 current switch drafts unchanged; natural flat formatter differs.
+- Cache/search identities omit precision; new mode requires isolated experiments.
+- Pinned-corpus compatibility passed; shared toolchain and src/config untouched.
+- Next: report strict evidence; adoption is owner/integrator decision.
+- Messages: `message_watcher` forwards inbox; pending messages can nudge idle parent task.
+- Continue checking/acting on messages between work steps; no commits are pushed here.

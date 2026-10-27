@@ -565,6 +565,35 @@ def _upper(expr: str, body: list[str], line: int, lo: int, depth: int, types: bo
     return v[1]
 
 
+_SECTIONS: dict[str, dict[str, tuple[int, int]]] = {}
+
+
+def in_rodata(name: str) -> bool:
+    """True when data symbol `name` lies in its module's .rodata (the
+    section table at the top of the module's delinks.txt). Reads in one
+    function do not make data read-only: other functions may write it
+    (codex-b: func_ov004_0213aad0's table is .bss, written elsewhere)."""
+    sy = load_symbols().get(name)
+    if sy is None or sy.kind not in ("data", "bss"):
+        return False
+    if sy.module not in _SECTIONS:
+        base = ROOT / "config/usa/arm9"
+        path = (base / "delinks.txt" if sy.module == "main" else
+                base / sy.module / "delinks.txt" if sy.module in ("itcm", "dtcm") else
+                base / "overlays" / sy.module / "delinks.txt")
+        secs = {}
+        if path.exists():
+            for line in path.read_text().splitlines():
+                if not line.strip():
+                    break
+                m = re.match(r"\s*(\.\w+)\s+start:0x([0-9a-fA-F]+)\s+end:0x([0-9a-fA-F]+)", line)
+                if m:
+                    secs[m.group(1)] = (int(m.group(2), 16), int(m.group(3), 16))
+        _SECTIONS[sy.module] = secs
+    lo, hi = _SECTIONS[sy.module].get(".rodata", (0, 0))
+    return lo <= sy.addr < hi
+
+
 # `extern T name[..];` data (not a function, not already const).
 EXTERN_DATA_RE = re.compile(r"^(\s*extern\s+)(?!const\b)([^;()=]*?)\b(\w+)\s*((?:\[[^\]]*\])*)\s*;\s*$")
 
@@ -2255,8 +2284,8 @@ class Search:
             if not m:
                 continue
             name = m.group(3)
-            if not re.search(rf"\b{name}\b", body):
-                continue
+            if not re.search(rf"\b{name}\b", body) or not in_rodata(name):
+                continue  # only data the ROM keeps in .rodata is const
             written = (re.search(rf"\b{name}\b\s*(\[[^\]]*\]|\.\w+|->\w+)*\s*([-+*/%&|^]|<<|>>)?=(?!=)", body)
                        or re.search(rf"(\+\+|--)\s*{name}\b|\b{name}\b[^;]*?(\+\+|--)", body)
                        or re.search(rf"&\s*{name}\b", body)
