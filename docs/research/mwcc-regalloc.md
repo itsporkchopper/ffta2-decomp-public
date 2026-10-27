@@ -51,60 +51,55 @@ Checked on a three-call test (`f(a,b){x=g(a); y=g(b); return x+y+a;}`):
 a = v16, b = v17, x's temp = v22; color order 22, 17, 16 gave r4, r5, r6,
 exactly what the compiler emitted (`mov r5,r1; mov r6,r0; ... mov r4,r0`).
 
-## Numbering (test series, build/research/vregs/t1-t26.c)
+## Numbering (source-backed; test series in build/research/vregs)
 
-1. Parameters, in order (v16, v17, ...).
-2. The locals list, which the front end builds by prepending, so it runs
-   newest first: front-end temporaries `@N` (split live ranges of a
-   local, and similar; highest N first), then the declared locals in
-   reverse declaration order (the first declared gets the highest number).
-3. Code-generation temporaries in code order. A local whose live range
-   stays inside one basic block does not use its own vreg: its value lives
-   in such a temp (t5, t8: straight-line `t = h(); ... return t + u`), so
-   it is numbered where its value is computed. A local live across a block
-   boundary (a branch or loop between definition and use: t6, t7, t9)
-   keeps its own vreg from step 2.
+Reconstructed from sp1p5 with neutral pass-boundary observers: 17 lifetime
+fixtures and 37 frontend fixtures. Detailed rules, anchors and reproduction
+are in [mwccarm-lifetimes.md](mwccarm-lifetimes.md).
 
-4. Webs: a variable reused for disjoint live ranges (two loops sharing
-   `i`) keeps its own vreg for its first web only; later webs become `@N`
-   temps (t3: the second loop's `i` is `@24`, below every declared local).
-   A fresh variable for the later loop is a declared local again, placed
-   by declaration order (t10: `int i2, s, i; int *gp;` gives gp v19, i v20,
-   s v21, i2 v22). Asked by tooie for func_020f0518, whose counters were
-   `@N` webs below a long-lived pointer. "First" is first in code order
-   (banjo, func_020d1020; t13/t14: two switch cases each using x and y
-   across a branch: swapping `int x, y;` swaps the registers in the first
-   case only, the second case's `@17`/`@19` keep theirs). So declaration
-   order steers only each variable's first live range; a later range is
-   steered by making it first in code order or by its own variable.
-
-5. The `@N` numbers of later live ranges (t20-t26, vlines.py): by
-   variable, in the order of each variable's first use in the code (not
-   declaration order: t24/t25; not name: t26), and within one variable in
-   reverse code order (t23: a's ranges at lines 7 and 8 are @48 and @46,
-   then b's at line 9 @50). The locals list is built newest first, so a
-   lower N gets a higher vreg number and is colored earlier: the later
-   ranges of the first-used variable come first, the last range in code
-   first among them. Asked by the func_020fe260 baseline agent.
-
-6. Under `#pragma opt_lifetimes off` nothing is split (t30 = t23 with
-   the pragma: no `@N`, a and b each one vreg over all their loops). A
-   variable reused in several places is then one long live range with a
-   high degree, which makes it wait for a later sweep and be colored
-   first (b955's func_ov000_01ffada4: one pointer reused by two loops
-   took r4; one local per loop matched).
+1. Eligible parameters reserve vregs in forward ABI argument-list order,
+   starting at 16. Scalars wider than four bytes reserve two. Addressed,
+   volatile or otherwise ineligible objects can be skipped; this is not
+   invariably one register per source parameter.
+2. Eligible locals follow in one walk of the transformed prepend list
+   (0x4fb670). There is no separate named-local/temp pass or `@N` sort.
+   Later-created temps commonly precede reverse-declaration-order locals.
+3. Object reservations and computed-value registers are distinct. A
+   block-local object can reserve a dead vreg while its value uses a later
+   anonymous codegen vreg: t5 reserves u19/t20, but the values use v21/v22.
+   Cross-block t6 uses u21/t22 themselves. Codegen numbering follows handler
+   execution, including unused reservations made before recursively lowering
+   operands; final instruction order alone does not recover the numbers.
+4. Lifetime splitting (0x5811f0) keeps the first AND last connected
+   definition/use components on the original Object; middle components get
+   new temps. Ordinary overwritten locals have an isolated synthetic entry
+   component first and their earliest real web last, explaining the common
+   first-code-web rule. Parameters can retain an incoming read-modify web
+   AND a later assigned web with no split. Loops and joins connect components;
+   they are not blanket exclusions. Declaration order controls the retained
+   Object's reservation, not every source use of that variable.
+5. Splits follow the existing optimizer VarRecord chain, then each variable's
+   def-chain component order. Def chains prepend real definitions and then
+   the synthetic entry definition. This usually means reverse code order
+   among later webs; variable discovery is optimizer IR traversal, not a C
+   token/name/declaration sort. In t23 a's latest web becomes @46, its prior
+   web @48, then b's later web @50. Each split consumes TWO frontend UIDs:
+   an Object ID, then its name ID. Other objects, labels, clones and lowering
+   temps share that counter, so web count alone cannot predict absolute N.
+6. `#pragma opt_lifetimes off` bypasses this split pass. It does not suppress
+   other `@N` creators: conditional lowering, inline clones, aggregate buffers
+   and ExpandIR temps remain in focused tests. A reused object may therefore
+   retain one connected allocation lifetime while unrelated temps still exist.
 
 From tooie (func_020f0518): a `signed long` local takes its spill slot in
 declaration order with the other spilled locals where a plain `s32` always
 got the lowest slot; `i + 1U` stops mwcc CSE-ing a loop-index increment
 across blocks.
 
-So, for values in the same simplify sweep: block-local values and
-compiler temps are colored before cross-block locals (they have higher
-numbers), later code before earlier code, the first-declared cross-block
-local before later-declared ones, and params last. The guide's older
-empirical rules ("compiler temps are coloured first", "assignment order,
-not declaration order, often decides") are these rules seen from outside.
+For values in the same simplify sweep, higher vreg numbers are colored
+first. The numbering pipeline explains common temp-before-local and
+reverse-declaration effects, subject to eligibility, component splitting,
+unused reservations and handler order above.
 A vreg with degree >= K skips the first sweep and is pushed in a later one,
 which colors it before everything pushed in earlier sweeps.
 
@@ -406,6 +401,6 @@ works. The hook therefore buffers the whole dump (8 MB) and writes only in
 
 ## Open
 
-- Which other front-end transformations create `@N` temps (only later
-  live ranges of locals seen so far).
+- A complete source-to-IR model of every temp creator; the bounded
+  lifetime/frontend models require transformed boundary state.
 - Spill rounds: each pass renumbers; only the last (R 1) pass counts.
