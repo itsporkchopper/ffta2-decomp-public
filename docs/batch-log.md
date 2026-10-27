@@ -3320,3 +3320,17 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   sizes. Lane reports and native lineage retained. Lane A frozen evidence
   self-hash is stale; parent proof excludes only that self-entry and pins
   the actual container hash. Other 33 artifact pins authenticate.
+- Batch 996 (mid, 3/15): Loop invariants are hoisted after the preheader's
+  own statements, roughly in first-use order: assigning a base pointer
+  inside the loop body just before its use (dd = p + 0x88; e2 = buf + 8)
+  and using a literal multiplier instead of a preheader local reproduced
+  the ROM preheader order (func_ov007_0213f250 5 -> 0; func_02112d28 used
+  it for pf). A non-immediate base split as add o,#0xc in the if head plus
+  add #0x400 in each arm means the full element address was written inline
+  in each arm with no idx/base locals; a 5th stack arg loaded before the
+  2nd means the 2nd was an inline expression in the call (func_0210c2d0 17
+  -> 0). A spilled s8 a = -1 copied to several locals reloads a's slot
+  before every copy only when every copy is s8 too (func_ov003_021344f0 9
+  -> 0); under lifetimes off a load the ROM schedules above a store
+  through another pointer needs staging into a block local before the
+  store (func_02112d28).
