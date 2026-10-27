@@ -17,8 +17,8 @@ Coordinator owns claims, reviews, Git, records and authorized gated landings in 
 - Its natural exhaustion: 131.898 seconds / 984 variants. Historical 58 → 52 is tool-only.
 - Eighth, ov000_01ffbbf8: unchanged 102 / exact 0x3b4; source dd659e3 is fence-only.
 - Its natural exhaustion: 65.239 seconds / 488 variants. Historical 110 → 102 is tool-only.
-- Ninth, ov000_01ffbfac, intake active. No owned search or landing at this transition.
-- Full v/idx words, signed/unsigned halfword inputs, Q first three words and later depth reload are preserved.
+- Ninth, ov000_01ffbfac: default 600/j2 active on reviewed 7dab6690, raw 60 / exact 0x44c.
+- Ninth search group 12855 / wrapper 12817 / exec 51723; no active landing. Full n/hw/idx and Q reloads preserved.
 - Eight mutable-output array const offers were fenced with explicit first-element addresses; compiled bytes preserved.
 - Only four actual .rodata vectors remained eligible for const. The fifth's selected fold affects ordinary RAM only.
 - Old MMIO folds remain rejected for readback; the new plain-RAM zero-index fold introduces no load and preserves hardware order.
