@@ -3276,3 +3276,12 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   pass has fifteen freezes. Its b6 alternatives instead have an exhaustive
   low-six-bit/equality proof. The eleventh known load swap is prior/RND
   evidence, not a new successful pairing.
+- Batch 990 (near, 3/15): Three new plausible-source MATCHes, parent
+  checked and independently reviewed. Candidate paths/SHA256 and causal
+  proof: private evidence/batch990-parent-verification.json. Safe local
+  maxx s16 preserves its entire initialized range and changes word-spill
+  alias dependencies; preserve declaration order. Cached stack pointer
+  plus delayed counter init fixes 0208ce30. No extern/parameter narrowing.
+  func_02056fb4 was already matched at intake, excluded from new credit.
+  All 11 unmatched originals retained. Detailed controls: private
+  tests/batch990/lane-{a,b}/report.json and notes/batch990-lane-{a,b}.md.

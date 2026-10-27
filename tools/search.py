@@ -17,7 +17,8 @@ Modes, in the order they run:
           the best few sets are kept and every later mode runs under each
   type    per local: u8/s8/u16/s16/u32/s32, repeated until nothing
           improves. Only plain scalar locals declared once, one per
-          declaration, outside struct/union/enum definitions, whose address
+          declaration (also tried with `T a, b;` lines split one per line,
+          kept only if that helps), outside struct/union/enum definitions, whose address
           is never taken (`&x`) and not named in --freeze. Parameter and
           return types only with --type-params, and only non-pointer,
           non-array ones. Without it, 32-bit params are still tried as
@@ -296,6 +297,16 @@ def _int_decls(text: str, func: str) -> dict[str, str]:
             if m:
                 out[m.group(2)] = int_canonical(" ".join(m.group(1).split()))
     return out
+
+
+def narrowed_locals(before: str, after: str, func: str) -> list[str]:
+    """Body locals `after` declares narrower than `before`: a lower
+    non-matching score from one is often a truncation (batch 999:
+    `u8 xe` zeroed every `(x0 + w) << 12`)."""
+    params = {p.split()[-1] for p in param_decls(before, func) if p.split()}
+    old, new = _int_decls(before, func), _int_decls(after, func)
+    return [f"{n} ({old[n]} -> {t})" for n, t in new.items()
+            if n in old and n not in params and int(t[1:]) < int(old[n][1:])]
 
 
 def signedness_reaches(before: str, after: str, func: str) -> list[str]:
@@ -1206,6 +1217,20 @@ class Search:
         return slots
 
     def types(self, text: str, cost: int, wide: bool = False) -> tuple[str, int]:
+        # Only one-name declarations have slots, so also run on a copy with
+        # `T a, b;` split one per line (func_02029ef0's `s32 minx, maxx` needed
+        # s16 maxx), keeping the split only when a respelling then helps.
+        out = self._types(text, cost, wide)
+        sp = Source(text, self.func)
+        if sp.body_ok and self.ev.time_left() > 0:
+            split = "\n".join(split_decls(sp.lines, sp.body))
+            if split != text:
+                t2, c2 = self._types(split, self.ev.many([split])[0], wide)
+                if c2 < out[1] and t2 != split:
+                    out = (t2, c2)
+        return out
+
+    def _types(self, text: str, cost: int, wide: bool = False) -> tuple[str, int]:
         # Each accepted respelling lowers the cost, so this terminates.
         changed = True
         while changed and self.ev.time_left() > 0:
@@ -2821,6 +2846,10 @@ def main(argv):
     if narrowed and s.best_cost:
         print(f"note: best.c narrows parameter(s) {', '.join(narrowed)}; callers may pass wider values "
               "(a behaviour change unless the ROM's code shows it is narrow)")
+    narrow = narrowed_locals(text, s.best_text, a.func)
+    if narrow and s.best_cost:
+        print(f"note: best.c narrows local(s) {', '.join(narrow)}; check every value assigned to them "
+              "fits, or the lower score may come from a truncation")
     flipped = signedness_reaches(text, s.best_text, a.func)
     if flipped and s.best_cost:
         print(f"note: best.c changes the signedness of {', '.join(flipped)}, used with /, %, >> or a "
