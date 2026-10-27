@@ -15,9 +15,9 @@
 - Only required target 020c4f6c remains: current3/+4, restore7/exact0x334.
 - Its private volatile-local control is2/exact; no new source repair claimed.
 - Active source lane: c4_source_fresh, q2 representation across backend CSE.
-- Active compiler lane: backend_cse_retention, 505100/505020/504f50/504f90.
+- Backend CSE scope independently replayed: private73c25c5; source lane continues.
 - Corrected q2: named56 via ExpandIR22 to call139; first505100 forwards4 loads.
-- Register121 is p->y(v47); r7 isv50. Full base0 retention rule is unproved.
+- Register121 is p->y(v47); r7 isv50. Retention differs at reset region roots.
 - Parent neutral boundary plus independent semantic audit: privatefece5b0.
 - Memory negatives: private2ae338c; 13 controls/174 blocks/2403 picks replayed.
 - Forwarding negatives: private4491d3b; 5 observers,3 interventions,16 graphs.
