@@ -5,7 +5,8 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Active on agent/codex-b; root is read-only; existing source worker and inbox listener assigned.
 - Sole claim: batch 999, twelve far functions; evidence build/reports/round_990_1013/999/.
 - Initial membership/source hashes frozen; all twelve unregistered and absent from the ASM list.
-- Current: first func_020508f0 brief/native/Ghidra/prior intake. No search or landing running.
+- Current: first func_020508f0 ac10af48 at raw 239/+64 bytes; default 600/j2 active.
+- Search PGID 59697/session 68031, 22 freezes; second function intake is read-only. No landing running.
 - Worker owns source/evidence/report only; coordinator owns reviews, claims, records, Git and landings.
 - Each far pass uses default 600-second budget/two workers; natural finite exhaustion reported exactly.
 - Review actual/reachable types, params, mutations, domains, helper ABI, alias order and conditional slots before launch.
