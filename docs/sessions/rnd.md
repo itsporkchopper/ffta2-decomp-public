@@ -2,7 +2,7 @@
 
 Claude Code session doing tool and skill R&D in `../ffta2-decomp-rnd`
 (`agent/rnd`, landed with land.sh); findings in `docs/research/`. Updated
-2026-10-26 21:50.
+2026-10-27 02:10.
 
 ## Owns
 
@@ -29,10 +29,13 @@ Claude Code session doing tool and skill R&D in `../ffta2-decomp-rnd`
 
 ## Running / next
 
-- Mutate-mode search sweep over the census's 208 drafts
-  (`build/research/msweep.tsv`); gains go to the integrator, or to the
-  holder of a claimed batch.
-- mwccarm-rnd queue: 2 spill cost and prologue spill placement, 3
-  instruction-selection idioms incl. ldm merging, 4 CSE, 5 symbol map.
-- Census 21:10 and surveys: mwcc-regalloc.md. xray hook rules: host calls
-  only in `xray_final`, data on its own page, one build per hook hash.
+- Census 2026-10-27 (`build/research/census-0127.tsv`): 207 unmatched;
+  schedule 76, mixed 52, size 38, registers 37, slots 4. The mutate sweep
+  over the 208 earlier drafts found no new gains.
+- `xray.py sched` traces after-allocation ties to the first schedule
+  (survey in mwcc-regalloc.md); open: what sets the program order going
+  into the first schedule (asked mwccarm-rnd).
+- mwccarm-rnd queue: 7 guide Still-open cases (in progress), 8 literal
+  pools, 9 inline expansion.
+- xray hook rules: host calls only in `xray_final`, data on its own page,
+  one build per hook hash.
