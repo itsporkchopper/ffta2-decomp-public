@@ -3320,3 +3320,18 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   sizes. Lane reports and native lineage retained. Lane A frozen evidence
   self-hash is stale; parent proof excludes only that self-entry and pins
   the actual container hash. Other 33 artifact pins authenticate.
+- Batch 1000 (far, 2/12): With opt_loop_invariants off the backend still
+  hoists loop-invariant adds/constants, appends them at the END of the
+  preheader and numbers them as codegen temps (after locals); write the
+  base inside the loop body as a pointer expression (e = (E *)(self + K) +
+  i) to get ROM's 'adds after the other preheader code' order
+  (func_020c84f4), or a loop bound inline (maxy - 1 > y) instead of a
+  pre-assigned local (func_020a0024). Spill-slot order is ascending vreg
+  number: read xray.py slots, then declare the spilled locals in reverse
+  ROM slot order (function level, nested-block locals are numbered lower);
+  this plus loop_invariants off matched func_020c7448, and fixed most of
+  func_020c4364/func_020b3208's slots. Chained assignments change codegen:
+  *oa = *ob = 0 made both stack params load+store to their home slots
+  (frame -4); r8->f8 = r8->f9 = 0xff produced the ROM's lone 'mov r0, r0'
+  nop (func_020c84f4). Variables the ROM spills to ONE slot across
+  separate code regions (found in func_020a0024) mean lifetimes off.
