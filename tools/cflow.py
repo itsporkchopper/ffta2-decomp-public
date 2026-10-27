@@ -97,11 +97,12 @@ class Occ:
 
 
 class Node:
-    __slots__ = ("id", "succ", "occs", "kills", "simple", "span")
+    __slots__ = ("id", "succ", "occs", "kills", "simple", "span", "spans")
 
     def __init__(self, nid):
         self.id, self.succ, self.occs, self.kills, self.simple = nid, [], [], set(), False
         self.span = None        # token range of the statement's expression
+        self.spans = []         # every expression's token range (initializers too)
 
 
 # value ranges of the integer types (-char signed)
@@ -257,6 +258,7 @@ class Model:
         if node is None:
             node = self._new()
             node.span = (a, b)
+        node.spans.append((a, b))
         risky = any(self.toks[i].text in ("?", "&&", "||") for i in range(a, b))
         defs = []
         for i in range(a, b):
@@ -763,50 +765,309 @@ class Model:
             hi = r[1] if hi is None else max(hi, r[1])
         return (lo, hi) if lo is not None else None
 
-    def _use_safe(self, o: Occ, rng) -> bool:
-        """A use where the value's type cannot matter, only its value."""
-        toks, i = self.toks, o.tok
-        prev, nxt = toks[i - 1], toks[i + 1] if i + 1 < len(toks) else None
-        if prev.text == ")":                                    # (T)v
-            k = i - 2
-            while k > 0 and toks[k].text != "(":
-                k -= 1
-            if all(t.text in TYPE_WORDS or t.text == "*" for t in toks[k + 1:i - 1]) and k + 1 < i - 1:
+    # -- expression trees (for the use checks below)
+    BIN_PREC = {"||": 4, "&&": 5, "|": 6, "^": 7, "&": 8, "==": 9, "!=": 9, "<": 10, ">": 10,
+                "<=": 10, ">=": 10, "<<": 11, ">>": 11, "+": 12, "-": 12, "*": 13, "/": 13, "%": 13}
+
+    def _tree(self, a: int, b: int):
+        """Parse tokens a..b; returns {token index: (parent, role)} chains
+        as a dict leaf -> list of (kind, op, role) from the leaf up."""
+        key = (a, b)
+        cache = self.__dict__.setdefault("_trees", {})
+        if key in cache:
+            return cache[key]
+        toks = self.toks
+        pos = [a]
+        parent = {}             # node id -> (parent id, role)
+        info = {}               # node id -> (kind, op)
+        leaves = {}             # token index -> node id
+        counter = [0]
+
+        def mk(kind, op):
+            counter[0] += 1
+            info[counter[0]] = (kind, op)
+            return counter[0]
+
+        def link(child, par, role):
+            parent[child] = (par, role)
+
+        def peek(k=0):
+            i = pos[0] + k
+            return toks[i] if i < b else None
+
+        def take(text=None):
+            t = peek()
+            if t is None or (text is not None and t.text != text):
+                raise Unsupported("expression")
+            pos[0] += 1
+            return t
+
+        def is_cast():
+            # ( type-words or a non-variable name, then *s, then ) and an operand
+            if peek() is None or peek().text != "(":
+                return False
+            k = 1
+            t = peek(k)
+            if t is None or t.kind != "id":
+                return False
+            if t.text not in TYPE_WORDS and self._lookup_at(t.text, pos[0] + k) is not None:
+                return False
+            while peek(k) is not None and (peek(k).text in TYPE_WORDS or peek(k).text == "*" or
+                                           (peek(k).kind == "id" and self._lookup_at(peek(k).text, pos[0] + k) is None)):
+                k += 1
+            if peek(k) is None or peek(k).text != ")":
+                return False
+            nxt = peek(k + 1)
+            return nxt is not None and (nxt.kind in ("id", "num") or nxt.text in ("(", "-", "~", "!", "*", "&", "+"))
+
+        def primary():
+            t = peek()
+            if t is None:
+                raise Unsupported("expression")
+            if t.text == "(":
+                take("(")
+                n = expr()
+                take(")")
+                return n
+            if t.kind in ("id", "num") or t.text.startswith(("'", '"')):
+                i = pos[0]
+                take()
+                n = mk("leaf", t.text)
+                leaves[i] = n
+                return n
+            raise Unsupported(f"expression at {t.text!r}")
+
+        def postfix():
+            n = primary()
+            while True:
+                t = peek()
+                if t is None:
+                    return n
+                if t.text == "[":
+                    take("[")
+                    idx = expr()
+                    take("]")
+                    m = mk("index", "[]")
+                    link(n, m, "base")
+                    link(idx, m, "index")
+                    n = m
+                elif t.text == "(":
+                    take("(")
+                    m = mk("call", "()")
+                    link(n, m, "fn")
+                    if peek() is not None and peek().text != ")":
+                        while True:
+                            arg = assign()
+                            link(arg, m, "arg")
+                            if peek() is not None and peek().text == ",":
+                                take(",")
+                                continue
+                            break
+                    take(")")
+                    n = m
+                elif t.text in (".", "->"):
+                    take()
+                    take()
+                    m = mk("member", t.text)
+                    link(n, m, "base")
+                    n = m
+                elif t.text in ("++", "--"):
+                    take()
+                    m = mk("unary", "post" + t.text)
+                    link(n, m, "operand")
+                    n = m
+                else:
+                    return n
+
+        def unary():
+            t = peek()
+            if t is None:
+                raise Unsupported("expression")
+            if is_cast():
+                take("(")
+                while peek().text != ")":
+                    take()
+                take(")")
+                m = mk("cast", "cast")
+                link(unary(), m, "operand")
+                return m
+            if t.text in ("-", "+", "!", "~", "*", "&", "++", "--"):
+                take()
+                m = mk("unary", t.text)
+                link(unary(), m, "operand")
+                return m
+            if t.text == "sizeof":
+                take()
+                m = mk("cast", "sizeof")          # its operand is not evaluated
+                if peek() is not None and peek().text == "(" and is_cast():
+                    take("(")
+                    while peek().text != ")":
+                        take()
+                    take(")")
+                    return m
+                link(unary(), m, "operand")
+                return m
+            return postfix()
+
+        def binary(min_prec):
+            left = unary()
+            while True:
+                t = peek()
+                if t is None or t.text not in self.BIN_PREC or self.BIN_PREC[t.text] < min_prec:
+                    return left
+                op = t.text
+                take()
+                right = binary(self.BIN_PREC[op] + 1)
+                m = mk("bin", op)
+                link(left, m, "left")
+                link(right, m, "right")
+                left = m
+
+        def cond():
+            c = binary(4)
+            if peek() is not None and peek().text == "?":
+                take("?")
+                x = expr()
+                take(":")
+                y = cond()
+                m = mk("cond", "?:")
+                link(c, m, "test")
+                link(x, m, "branch")
+                link(y, m, "branch")
+                return m
+            return c
+
+        def assign():
+            left = cond()
+            t = peek()
+            if t is not None and (t.text == "=" or t.text in ASSIGN_OPS):
+                take()
+                right = assign()
+                m = mk("assign", t.text)
+                link(left, m, "lhs")
+                link(right, m, "rhs")
+                return m
+            return left
+
+        def expr():
+            n = assign()
+            while peek() is not None and peek().text == ",":
+                take(",")
+                r = assign()
+                m = mk("comma", ",")
+                link(n, m, "left")
+                link(r, m, "right")
+                n = m
+            return n
+
+        if a < b:
+            root = expr()
+            if pos[0] != b:
+                raise Unsupported("expression tail")
+        out = {}
+        for i, n in leaves.items():
+            chain = []
+            cur = n
+            while cur in parent:
+                par, role = parent[cur]
+                kind, op = info[par]
+                chain.append((kind, op, role, info[cur][0]))
+                cur = par
+            out[i] = chain
+        cache[key] = out
+        return out
+
+    def _use_safe(self, o: Occ, rng, arithmetic: bool) -> bool:
+        """Whether this use computes the same with the value in the other
+        type. The value is the same (its range fits both); what may differ
+        is the type it gives the expression around it. Walk up from the
+        use: casts, stores, call arguments, indexes, equality and truth
+        tests take the value or its bits; with `arithmetic` (the new type
+        is u32, whose arithmetic keeps the same low bits and cannot
+        overflow) + - * & | ^ << ~ pass the type on; / % >> and ordered
+        comparisons on a passed-on type are unsafe, except the use itself
+        (a non-negative value) shifted right or compared with a
+        non-negative constant."""
+        span = next(((a, b) for a, b in o.node.spans if a <= o.tok < b), None)
+        if span is None:
+            return False
+        try:
+            chain = self._tree(*span).get(o.tok)
+        except Unsupported:
+            return False
+        if chain is None:
+            return False
+        direct = True           # still the use itself, not an expression over it
+        toks = self.toks
+        for kind, op, role, child_kind in chain:
+            if kind == "cast":
                 return True
-        if prev.text == "[" and nxt is not None and nxt.text == "]":
-            return True
-        n = o.node
-        if n.span is not None and n.simple and i == n.span[0] + 2 and i + 1 == n.span[1]:
-            return True                                         # x = v;
-        if prev.text in ("(", ",") and nxt is not None and nxt.text in (",", ")"):
-            k = i - 1
-            depth = 0
-            while k >= 0:
-                depth += {")": 1, "(": -1}.get(toks[k].text, 0)
-                if depth < 0:
-                    break
-                k -= 1
-            if k > 0 and toks[k - 1].kind == "id" and toks[k - 1].text not in STMT_WORDS:
-                return True                                     # f(.., v, ..)
-        cmp = ("<", ">", "<=", ">=", "==", "!=")
-        if nxt is not None and nxt.text in cmp and _number(toks[i + 2]) is not None and \
-                prev.text in ("(", "&&", "||", "!") and toks[i + 3].text in (")", "&&", "||"):
-            return True                                         # v > 0x1f
-        if prev.text in cmp and _number(toks[i - 2]) is not None and nxt is not None and \
-                nxt.text in (")", "&&", "||") and toks[i - 3].text in ("(", "&&", "||", "!"):
-            return True
-        # bit packing: `... = a | (b << K) | ...;` of non-negative values
-        if n.span is not None:
-            a, b = n.span
-            eq = [k for k in range(a, b) if toks[k].text == "="]
-            if len(eq) == 1 and eq[0] < i:
-                rhs = toks[eq[0] + 1:b]
-                ok = all(t.kind in ("id", "num") or t.text in ("|", "<<", "(", ")") for t in rhs)
-                shifts = [_number(toks[k + 1]) for k in range(eq[0] + 1, b) if toks[k].text == "<<"]
-                if ok and all(sh is not None for sh in shifts) and rng[0] >= 0 and \
-                        rng[1] << (max(shifts) if shifts else 0) < 0x80000000:
+            if kind == "call":
+                return role == "arg"
+            if kind == "index":
+                return role == "index"
+            if kind == "member":
+                return False
+            if kind == "assign":
+                if role == "rhs":
+                    return op not in ("/=", "%=", ">>=")
+                return False
+            if kind == "comma":
+                if role == "left":
                     return True
-        return False
+                continue
+            if kind == "cond":
+                if role == "test":
+                    return True
+                if not arithmetic:
+                    return False
+                direct = False
+                continue
+            if kind == "unary":
+                if op == "!":
+                    return True
+                if op in ("~", "+") or (op == "-" and arithmetic):
+                    direct = False
+                    continue
+                return False
+            if kind == "bin":
+                if op in ("&&", "||", "==", "!="):
+                    return True
+                if op in ("<", ">", "<=", ">="):
+                    if not direct or rng[0] < 0:
+                        return False
+                    # the other side: a non-negative literal
+                    i = o.tok
+                    other = toks[i + 2] if role == "left" else toks[i - 2]
+                    n = _number(other)
+                    sep = toks[i + 1] if role == "left" else toks[i - 1]
+                    return sep.text == op and n is not None and n >= 0
+                if op in ("<<", ">>") and role == "right":
+                    return True
+                if op in ("&", "|", "^"):
+                    direct = False      # cannot overflow; same bits in either type
+                    continue
+                if op == "<<" and not arithmetic:
+                    # into int: only a known shift of the use itself that stays below 2**31
+                    i = o.tok
+                    k = _number(toks[i + 2]) if toks[i + 1].text == "<<" else None
+                    if direct and k is not None and rng[0] >= 0 and rng[1] << k < 0x80000000:
+                        direct = False
+                        continue
+                    return False
+                if op == ">>":
+                    if direct and rng[0] >= 0 and arithmetic:
+                        direct = False
+                        continue
+                    return False
+                if op in ("/", "%"):
+                    return False
+                if arithmetic:
+                    direct = False
+                    continue
+                return False
+            return False
+        return True             # the whole statement: discarded, a condition or returned
 
     def can_hold(self, w: int, ty: str) -> bool:
         """Whether a variable of type ty can hold web w without changing
@@ -825,9 +1086,12 @@ class Model:
         if r_dst is None or rng is None or not (r_dst[0] <= rng[0] and rng[1] <= r_dst[1]):
             return False
         norm = lambda t: " ".join(x for x in t.split() if x not in ("const", "register"))
-        if norm(src) not in UNSIGNED_INT and norm(ty) not in UNSIGNED_INT:
-            return True             # both promote to int: same value, same arithmetic
-        return all(self._use_safe(o, rng) for o in occs if o.kind == "use")
+        src_u, dst_u = norm(src) in UNSIGNED_INT, norm(ty) in UNSIGNED_INT
+        if src_u == dst_u:
+            return True             # both promote to int, or both are unsigned int
+        # to u32: its arithmetic keeps the same bits; from u32 to an int type:
+        # only where no arithmetic sees the new type (int could overflow)
+        return all(self._use_safe(o, rng, arithmetic=dst_u) for o in occs if o.kind == "use")
 
     def hoist(self, vid: int, name: str) -> str:
         """The source with block variable vid declared at the top as `name`:
