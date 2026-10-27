@@ -2773,6 +2773,12 @@ class Search:
             elif r < 0.6 and c["movable"]:
                 w = random.choice(c["movable"])
                 ts = targets(c, assign, fresh, w)
+                # holders that need casts (another pointer type) are tried less often
+                src_t = m.web_var(w).type
+                plain = [n for n in ts if "*" not in src_t.split() or
+                         (fresh.get(n) or c["holders"][n].type) == src_t]
+                if plain and len(plain) < len(ts) and random.random() < 0.75:
+                    ts = plain
                 if random.random() < 0.15 or not ts:
                     k = 0
                     while f"rv{k}" in fresh or f"rv{k}" in c["holders"]:

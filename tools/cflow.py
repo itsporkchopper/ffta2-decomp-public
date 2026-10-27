@@ -1191,7 +1191,7 @@ class Model:
             out.append(r)
             pos = e
         out.append(text[pos:])
-        return "".join(out)
+        return collapse_casts("".join(out))
 
     def _renamed(self, a: int, b: int, rename: dict) -> str:
         """Source text of tokens a..b with renamed tokens replaced."""
@@ -1207,17 +1207,38 @@ class Model:
 
 
 def expand_macros(text: str, func: str) -> str:
-    """FUNC's body with the file's function-like macros expanded in place,
-    as the preprocessor would (the definitions stay where they are), so
-    that each expansion's variables can be chosen separately."""
+    """FUNC's body with the file's macros expanded in place, as the
+    preprocessor would (the definitions stay), where it matters for the
+    analysis: function-like macros that are statements or write or take
+    the address of their arguments (so each expansion's variables can be
+    chosen separately and no definition is hidden), and any macro whose
+    body names one of the function's own variables. Pure expression macros
+    over their arguments stay as written; their uses parse as calls."""
     flat = re.sub(r"\\\n", " ", blank_comments(text))
-    macros = {}
-    for m in re.finditer(r"^\s*#\s*define\s+([A-Za-z_]\w*)\(([^)]*)\)(.*)$", flat, re.M):
-        macros[m.group(1)] = ([p.strip() for p in m.group(2).split(",") if p.strip()], m.group(3).strip())
+    fmacros, omacros = {}, {}
+    for m in re.finditer(r"^\s*#\s*define\s+([A-Za-z_]\w*)(\(([^)]*)\))?(.*)$", flat, re.M):
+        if m.group(2) is not None and flat[m.end(1):m.end(1) + 1] == "(":
+            fmacros[m.group(1)] = ([p.strip() for p in m.group(3).split(",") if p.strip()], m.group(4).strip())
+        else:
+            omacros[m.group(1)] = ((m.group(2) or "") + m.group(4)).strip()
     dm = re.search(r"\b" + re.escape(func) + r"\s*\([^;{]*\)\s*\{", text)
-    if not dm or not macros:
+    if not dm or not (fmacros or omacros):
         return text
     head, body = text[:dm.end()], text[dm.end():]
+    try:
+        local = {v.name for v in Model(text, func).vars}
+    except (Unsupported, ValueError, IndexError, KeyError):
+        local = None
+    idents = lambda t: set(re.findall(r"[A-Za-z_]\w*", t))
+    macros = {}
+    for name, (params, rep) in fmacros.items():
+        free = idents(rep) - set(params)
+        if local is None or not _keep_macro(params, rep) or free & local:
+            macros[name] = (params, rep)
+    objs = {n: r for n, r in omacros.items() if local is None or idents(r) & local}
+    for name, rep in objs.items():
+        if name in idents(body):
+            body = re.sub(r"\b" + re.escape(name) + r"\b(?!\s*\()", lambda _: f"({rep})", body)
     for _ in range(64):
         hit = None
         for name, (params, rep) in macros.items():
@@ -1232,14 +1253,40 @@ def expand_macros(text: str, func: str) -> str:
         while k < len(body) and d:
             d += {"(": 1, ")": -1}.get(body[k], 0)
             k += 1
-        args = [a.strip() for a in _split_top(body[m.end():k - 1])]
+        args = [x.strip() for x in _split_top(body[m.end():k - 1])]
         if len(args) != len(params) and not (params == [] and args == [""]):
             raise Unsupported(f"macro {name} arguments")
-        for p, a in zip(params, args):
-            rep = re.sub(r"\b" + re.escape(p) + r"\b", lambda _: a, rep)
+        for p, x in zip(params, args):
+            rep = re.sub(r"\b" + re.escape(p) + r"\b", lambda _: x, rep)
         end = k + 1 if body[k:k + 1] == ";" and rep.rstrip().endswith("}") else k
         body = body[:m.start()] + rep + body[end:]
     return head + body
+
+
+def _keep_macro(params: list, body: str) -> bool:
+    """A pure expression macro, left unexpanded (its uses parse as calls):
+    no statements, and nothing that writes or takes the address of a
+    parameter or anything else."""
+    if body.startswith(("{", "do")) or ";" in body:
+        return False
+    rest = re.sub(r"==|!=|<=|>=|->", " ", body)
+    if "=" in rest or "++" in rest or "--" in rest:
+        return False
+    for p in params:
+        if re.search(r"&\s*\(*\s*" + re.escape(p) + r"\b", rest):
+            return False
+    return True
+
+
+def collapse_casts(text: str) -> str:
+    """((A *)((B *)x)) -> ((A *)x): a pointer converted twice is the pointer
+    converted once (object pointers on this target)."""
+    pat = re.compile(r"\(\(([A-Za-z_][\w ]*\*+)\)\(\(([A-Za-z_][\w ]*\*+)\)([A-Za-z_]\w*)\)\)")
+    while True:
+        new = pat.sub(lambda m: f"(({m.group(1)}){m.group(3)})", text)
+        if new == text:
+            return text
+        text = new
 
 
 def _split_top(s: str) -> list:

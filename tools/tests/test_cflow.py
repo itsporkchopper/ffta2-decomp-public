@@ -168,6 +168,20 @@ class HolderTests(unittest.TestCase):
         self.assertIn("        p = pal[i];\n        f(p, i);", out)
         cflow.Model(out, "subject")                     # still parses
 
+class MacroRuleTests(unittest.TestCase):
+    def test_only_macros_that_hide_definitions_or_locals_expand(self):
+        src = HEAD + ("#define SS(x) ((T *)((x) + 0x20))\n#define CUR (i + 1)\n#define USE(x) (x + i)\n"
+                      "#define SET(a, v) ((a) = (v))\nvoid subject(u8 *self)\n{\n    s32 i;\n"
+                      "    SS(self)->n = CUR;\n    i = USE(3);\n    SET(i, 2);\n}\n")
+        body = cflow.expand_macros(src, "subject").split("void subject")[1]
+        self.assertIn("SS(self)->n", body)                 # pure expression over its argument
+        self.assertIn("((i + 1))", body)                   # object-like, names a local
+        self.assertIn("(3 + i)", body)                     # names a local of its own
+        self.assertIn("((i) = (2))", body)                 # writes its argument
+
+    def test_pointer_cast_chains_collapse(self):
+        self.assertEqual(cflow.collapse_casts("f(((N *)((S *)((T *)n))), 1);"), "f(((N *)n), 1);")
+
 class RolesModeTests(unittest.TestCase):
     def test_annealing_finds_a_cheaper_valid_holder(self):
         import types
