@@ -423,7 +423,12 @@ census-0127 drafts, none of which found another such case:
   from its definition (143 in signedness at the same width, mostly s32
   vs u32). The definitions' types for all of a draft's externs at once:
   1 better (func_ov004_02139840 36 -> 35), 59 worse, 91 same. Same-width
-  signedness only: 0 better, 15 worse, 128 same.
+  signedness only: 0 better, 15 worse, 128 same. A matched callee's
+  narrow parameter types are not a caller contract (codex-b, batch 998):
+  func_02036aac compares the full incoming r0-r2 against signed node
+  fields, and its caller func_0202be28 passes r2 from an `ldrb`, so the
+  callee's s16/s8/s8 signature would make the caller sign-extend. Check
+  the callee's asm for its own narrowing before narrowing an extern.
 - Pairs of one local's signedness flip and one declaration moved first
   or last, in the 83 same-shape and moved-only drafts (14826 variants):
   only func_020c52a0's old draft and func_ov008_02134fe0 (71 -> 61), where
