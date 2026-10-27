@@ -192,7 +192,8 @@ an ADD directly to r0. A decision-changing experiment suppressing that forwardin
 does not alter the final ELF: pre-RA coalescing makes the same replacement.
 Suppressing both until first scheduling retains the copy but still leaves the
 same final output. Combining that with a source frame load for `c` also fails:
-the rank-0 argument copy wins its pressure tie against the load. These are measured
+the native selector still chooses the argument copy at the equal-pressure point.
+That observation alone does not establish rank as the tie-breaker. These are measured
 limits on proposed repairs, not source recipes or patches to the shared compiler.
 
 Parent reproduction separates five whole-ELF-neutral observational controls from
