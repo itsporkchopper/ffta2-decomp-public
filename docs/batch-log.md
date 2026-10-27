@@ -3435,3 +3435,14 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   loop_invariants + strength_reduction off, arr[k + C] loses the add
   base,k ; ldr [#C] form (it becomes add k,#C ; ldr [base, k, lsl]).
   Respell it (arr + k)[C] or (&a->b10[k])[1]: 4 sites here, all exact.
+- Batch 1002 (far, 3/12): ov000 GX vertex builders: pack as static inline
+  pk(s32 hi, s32 lo){ s16 h = hi >> 8; s16 l = lo >> 8; return (u16)l |
+  ((u16)h << 16); } (no volatile); the two-word data_027e1174 copy as *(P8
+  *)&r4->fX = *(P8 *)data_027e1174 so both loads precede the stores.
+  Matched c3f8/cab4/bfac, closed most of b53c/b8bc/bbf8. Negated
+  coordinates stored to s32 fields: declaring the negations u32 (bitwise
+  identical) fixed their register order in bfac; also check stack colour
+  params against callers (col24 is a u16 -> declare u16, codegen keeps
+  ldr). xray 'merges that help' found a real merge in 0213a300: two
+  counters never live together that the ROM keeps in one register (n and
+  j) -> one variable, 43 -> 16 with lifetimes off.
