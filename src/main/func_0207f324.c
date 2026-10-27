@@ -198,7 +198,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     E le3;
     u32 fl70;
     u8 pr[4];
-    u32 fl;
+    u16 fl;
     R4 *r4;
     Nd *n, *r11;
     u32 r5, r6, r10;
@@ -266,7 +266,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     c1:
     if (n != 0) goto b1;
     lt.tcnt = cnt;
-    if (cnt != 0) func_0207db8c(&lq, 0, buf124[0], 0);
+    if ((cnt) != 0) func_0207db8c(&lq, 0, buf124[0], 0);
     lq.f28.b1 = 0;
     if (r4->h4 == 0xffff || r4->h4 == 0xfffd) lq.f28.b1 = 1;
     if (a->f0 != 0) {

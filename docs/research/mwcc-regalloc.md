@@ -296,10 +296,12 @@ table load (a memory dependence, latency 3); declaring the tables
 
 - A load from `const` data is not ordered against stores (b947:
   func_020459b0; func_ov000_01ffd46c matched by `extern const` alone).
-- banjo (func_020eae64, matched): an access into an incomplete extern
-  array (`T x[];`), or at a byte offset at or past half an object's
-  declared size, counts as maybe-aliased; declaring `s16 P[54]` gave the
-  ROM's interleave (95 -> 42). search.py's mutate mode tries the gap to
+- banjo (func_020eae64, matched): declaring `s16 P[54]` gave the
+  ROM's interleave (95 -> 42). Its retained alias displacement is added
+  to the load's displacement before the bounds check; byte84 is tested
+  as offset168 plus width2. This explains the apparent half-size rule,
+  not a general alias rule for incomplete arrays. Full runtime evidence:
+  `mwccarm-first-results.md`. search.py's mutate mode tries the gap to
   the next data symbol as the size (symbols.txt has no data sizes) and
   twice it; on the pre-fix draft that alone finds P[54] (115 -> 62).
 - In the binary: the scheduler orders memory operations with the alias
@@ -309,16 +311,16 @@ table load (a memory dependence, latency 3); declaring the tables
   is why `const` frees a table load from earlier stores. Unlike the PPC
   version, the ARM one also returns the worst-case set when an access's
   offset plus size runs past the declared size of a complete object. An
-  incomplete array (`T x[]`, size 0) skips that check. banjo's
-  half-size observation is not explained by these rules: in
-  func_020eae64 every access to P is in bounds (largest index 51, byte
-  offset 102 of 108), yet
-  `s16 P[54]` (108 bytes) changes the code while `P[108]` and `P[]` do
-  not, which fits "accesses at or past half the declared size" (offsets
-  54-86 of 108) and points to another alias rule than make_alias's; the small
-  tests (store through a pointer param, then a global load) kept the
-  store first for every size and with const, because nothing favoured
-  moving the load.
+  incomplete array (`T x[]`, size 0) skips that check. In banjo's case,
+  alias propagation (0x591bf0) passes the retained address alias offset
+  and the instruction immediate to make_displ_alias (0x5597e0), which
+  adds them. Requests `84+84+2` and `86+86+2` fail for a 108-byte object despite
+  the physical loads being in bounds. Later commoning can reduce the
+  requested offset, but an existing worst-case alias remains sticky.
+  A minimal test reproduces the exact P[85]/P[87] scheduling thresholds;
+  six original/observer controls have identical complete ELF objects.
+  The earlier address rewrite that leaves overlapping displacements is
+  still untraced, so do not generalize the doubled offset to every access.
 
 `const` on read-only extern data, tried on all 108 drafts that read
 extern data they never write (all such externs at once): 8 better, 35

@@ -1,0 +1,28 @@
+# mwccarm-rnd
+
+- Research assignment from rnd, 2026-10-26: `docs/research/mwccarm-decomp.md`.
+- Worktree: `../ffta2-decomp-mwccarm-rnd`, branch `agent/mwccarm-rnd`.
+- Compiler source: `~/misc-repos/mwccarm-decomp`, local Git repo, no remote.
+- Original sp1p5 SHA-1 verified: `6153c610734690650e563e03c5bbf45c9a060ee6`.
+- Existing assets confirmed: full pseudocode and `build/research/ghidra/proj/mwcc.gpr`.
+- REA 6.8.0 reports Ghidra 12.1.4 available; no active target at start.
+- Known: allocator/scheduler/slots are documented in `mwcc-regalloc.md`.
+- Confirmed: varying only P reproduces half-size effect (13 bounds, all in bounds).
+- Confirmed: retained alias offset + instruction displacement triggers bounds check.
+- Confirmed: existing worst-case aliases persist through later smaller requests.
+- Confirmed: five pragma gates; propagation is four passes, folding independent.
+- Confirmed: size mode suppresses strength reduction even with its pragma on.
+- Confirmed: shared loop preprocessing runs with invariants OR effective strength.
+- Confidence: high for these boundaries; earlier alias rewrite remains untraced.
+- Evidence: six alias, 48 scope, 15 pass-gate controls; full ELF observer neutrality.
+- Scope: constant globals/fields load+store double; tested stack/variable forms do not.
+- CSE prediction: original compiler emits one mul/36 bytes vs two/48 with CSE off.
+- Private source: two alias helpers and selected propagation predicates (partial).
+- Detailed propagation predicates await IR boundary validation; not accepted rules.
+- Single symbol index: `~/misc-repos/mwccarm-decomp/symbols.tsv` (31 records).
+- Result note: `docs/research/mwccarm-first-results.md`.
+- Next: IR boundary validation of propagation, then remaining optimizer internals.
+- Later: frontend temps, broader alias forms, instruction selection, spill costs.
+- Evidence: `build/research/mwccarm-rnd/`; compiler notes in local repo.
+- Never modify `src/`, `config/`, build compiler, or push compiler source.
+- Message monitor: exec session 25957, recipient `mwccarm-rnd` and broadcasts.

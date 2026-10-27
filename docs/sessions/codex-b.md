@@ -1,20 +1,19 @@
 # Codex B
 
-Coordinator owns claims, reviews, Git, records and authorized gated landings in own7053 worktree.
+Coordinator owns claims, review, Git, records and authorized gated landings in own7053 worktree.
 
-- Branch `agent/codex-b`; user resumed autonomous work. Existing 6.1/high worker is active.
-- Current claim980: func_0207f324, ROM0x1b20; frozen initial8a384a46 equals our corrected929 source.
-- Worker starts current brief/full audit and new xray diagnostics. Preserve final cleanup pretest/null-v=1 and all callback-visible reloads.
-- Main d6f4f461 merged before980; actual new search rules and inferred-extent warnings apply.
-- Batch970 complete:249→247, +16→exact0xdfc/frame0x1c8, NO MATCH; source ee40085, records02264ce.
-- Final c035ccc4 independently reviewed: private draw pointer, full-width format caches,14 arithmetic repairs, full trig extent.
-- Fresh full pass1804.718 seconds/7829 new/0 reused;77 targets/order including9 Thumb;18 dependencies/four binaries fixed.
-- Old868.584-second pass is superseded partial, final count unknown beyond3705 checkpoint. All owned jobs closed.
-- 970 records re-ingested/pruned after merge; pending incremental SHA-gated landing while980 preflight runs.
-- Active980 source must stay uncommitted and excluded from that gate. No source adoption/search without exact review.
-- Batch971 records a848d05 already landed by Claude at be2e52e; earlier21 batches/four near matches also landed.
-- New evidence/state `build/reports/round_966_989/`; old round archived, never re-ingest superseded reports.
-- Worker no Git/docs/config/tools/claims; coordinator uses ingest/prune and official match registration tools only.
-- No direct full build or push. land.sh hands off to main's incremental procedure; verify immutable candidate and golden SHA/push.
-- HANDOFF main-owned. Check messages before batches/idle; self-claim authoritative far-big work and inform Claude.
-- Request work from Claude when no eligible queue work remains; listener stays active.
+- Branch `agent/codex-b`; existing 6.1/high worker and inbox listener active; root read-only.
+- Sole claim961: far batch of12 functions, assigned by Claude after far-big queue exhaustion.
+- Baselines frozen in round_966_989/961/initial_sources and baseline_manifest.json; first function func_0210ad1c.
+- Worker intake starts current brief/prior evidence/ASM/Ghidra and actual new tool scope per function. No961 search or source edit yet.
+- Main d901be1 merged, including fold/inline type guards and address reassociation. Old volatile-fold leads need fresh review.
+- Batch980 completed: fresh246→244, exact0x1b20/frame0x39c; source6ca66ad, recordsf36e5e7, pending landing.
+- Reviewed3b405 changes only private bounded fl→u16 and harmless count parentheses. Full1802.992 seconds/4815 new, no further gain.
+- Named targets166/order,29 indirect calls/public layouts retained; exact offsets still differ, NO MATCH. All owned980 jobs closed.
+- Generated record reconciliation and980 gate next while961 first preflight runs; all961 WIP stays uncommitted/excluded.
+- Batch970 landed/pushed aa9a941 with golden ROM SHA and immutable audit;247/exact after removing16 excess bytes.
+- Batch971 records already landed be2e52e; earlier21 batches/four near matches also landed.
+- No own search/landing active yet. New evidence/state round_966_989; old reports archived, never re-ingest superseded rows.
+- Worker no Git/docs/config/tools/claims. Coordinator registers only with match.py add after exact MATCH plus semantic review.
+- HANDOFF main-owned; no direct full build/push. land.sh uses main's incremental procedure.
+- Check messages before batches/idle, self-claim authorized queue work, inform Claude and request more work when no eligible batch remains.
