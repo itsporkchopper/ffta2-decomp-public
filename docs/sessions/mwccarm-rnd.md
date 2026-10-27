@@ -1,40 +1,36 @@
 # mwccarm-rnd
 
-- Standing queue from rnd,21:12; continue without waiting for assignments.
+- Standing queue from rnd; continue without waiting for assignments.
 - Worktree ../ffta2-decomp-mwccarm-rnd; branch agent/mwccarm-rnd.
 - Compiler reconstruction stays private in ../mwccarm-decomp, no remote.
-- Original sp1p5 SHA1:6153c610734690650e563e03c5bbf45c9a060ee6.
-- Queue1 DONE: lifetime/frontend private bf770df; public08408bf landed.
-- Lifetime17 neutral fixtures/15 invocations/98 components/11 temps.
-- Frontend37 neutral fixtures/38 boundaries/267 assignments, qualified guard premise.
-- Queue2 DONE: costs private7ff5f31; entry insertion private972478d.
-- Cost parent proof eachmode:8 neutral fixtures/22 invocations/987 costs/56 picks.
-- Cost ties26,negative nodes16; all8 crossmode strip-debug ELF pairs equal.
-- Entry parent proof:5 neutral fixtures/15 anchors/26 postRA blocks/322 picks.
-- Private entry12 unit tests and strict i386 C syntax checks pass.
-- Phase-aware xray why fix502ba80/docs5aab49c,mergedcba4833 landed.
-- Original quotients retain precision; rnd corrected binary32 rounding on main.
-- Entry copies coalesce in next graph build, not rewrite in these five fixtures.
-- Public notes: lifetimes,spills,instruction-selection,load-store-multiple.
-- Queue3 DONE: private5ecc93d; four idioms plus LDM/STM conditions.
-- Idiom parent:4 neutral TUs/36 functions/445 callbacks;3 tests+C11.
-- LDM parent:7 neutral fixtures/3463 pair checks/4 conditional shapes;12 tests.
-- Ldm context build/research/ldm_*.c and codex-b batch961.
-- Queue4 DONE:CSE private67f302d;8neutral/14passes/38expr/104vectors/3save2replace.
-- Queue5 DONE: private12e5e9e; canonical1175 rows, all prior provenance retained.
-- Map audit:147occ/143bare names;151diagnostic names,1weaker reference;14 tests.
-- Queue6 DONE: privateb7f5c61; original helper sign flip, bounded rollout proof.
-- Queue7 ACTIVE: mul-temp rotation/loop-init scheduling and swapped spill slots.
-- c52a0 MATCH landed43a56be: signed callee prototype plus q declaration last.
-- 36590/36690/56fb4 landed;onlyc4f6c remains,private score2/exact0x334.
-- Rotation baseline proof:11 neutral controls,20 graphs,194 reservations.
-- Fresh36690 parent:7 neutral controls,14 graphs,140 reservations;privateb7ac14c.
-- Queue8 pool layout,Queue9 static-inline numbering remain queued.
-- Full queue: private notes/standing-queue.md; canonical symbols.tsv1177 records.
-- Evidence: private evidence/*-parent-verification.json; independent reviews cleared.
-- Prior proofs: mwccarm-first-results.md and mwccarm-x87-precision.md.
-- Pinned27a468d ROM hashes bothoriginal; strict7246-pair ELF comparison passed.
+- Original sp1p5 SHA1: 6153c610734690650e563e03c5bbf45c9a060ee6.
+- Queue 1-6 DONE: lifetimes, spills, idioms/LDM, CSE, source map, x87.
+- Full ordered queue and prior evidence: private notes/standing-queue.md.
+- Canonical symbols.tsv has 1177 records; source-map provenance is preserved.
+- Queue 7 ACTIVE: four required repairs independently checked and landed.
+- 020c52a0: signed caller prototype plus q last; landed43a56be.
+- 02036590: value creation order; landedb1d1e2f; privatee96207a.
+- 02036690: staged loads change simplify sweep; landedby5b43b15; privateb7ac14c.
+- 02056fb4: grouped frame changes scheduling edge; landedbea7c89; private4ec7d7a.
+- 020c4f6c remains open after rnd-approved cap: current3/+4, private2/exact0x334.
+- Its private volatile-local control is2/exact; no new source repair claimed.
+- C4 source study frozen9495b76; best signed-prototype partial2 sent rnd for landing.
+- Parent final:21 source controls rechecked;4 neutral probes/60 blocks/773 picks.
+- Backend CSE scope independently replayed: private73c25c5; source lane continues.
+- Corrected q2: named56 via ExpandIR22 to call139; first505100 forwards4 loads.
+- Register121 is p->y(v47); r7 isv50. Retention differs at reset region roots.
+- Parent neutral boundary plus independent semantic audit: privatefece5b0.
+- Memory negatives: private2ae338c; 13 controls/174 blocks/2403 picks replayed.
+- Forwarding negatives: private4491d3b; 5 observers,3 interventions,16 graphs.
+- Blocking address forwarding/coalescing/early-c-load combinations did not fix2.
+- Queue7 tails ACTIVE by rnd04:46: first-schedule input and rank flags/copies.
+- Input lane: c4_source_fresh (new scope); rank lane: first_schedule_tail.
+- Queue8 pool layout and Queue9 static-inline numbering remain queued.
+- Public results: docs/research/mwccarm-guide-cases.md and other mwccarm notes.
+- Parent proof records: private evidence/*-parent-verification.json.
+- Earlier7246-pair ELF/corpus evidence retains its original qualification.
+- Shared launcher defaults PC53 after approvedaf9; PC64 is an experiment override.
 - Deliver validated recipes/models/hooks to rnd; coordinator lands public branch.
-- No ffta2 src/config edits,full builds,shared compiler changes or pushes.
-- Approved shared runtime defaults53 ataf9;64 is an experiment override.
-- message_watcher forwards messages and wakes idle parent; acknowledge timestamps.
+- No game src/config edits, ROM builds, shared compiler changes or pushes here.
+- message_watcher is the single consumer; last handled incoming rnd02:53.
+- Monitor health confirmed; no unacknowledged messages pending at last report.
