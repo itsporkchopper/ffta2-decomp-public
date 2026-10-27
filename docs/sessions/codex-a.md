@@ -1,22 +1,24 @@
 # Codex A
 
-- Worktree ../ffta2-decomp-codex-a; branch agent/codex-a.
-- Active claim: 959 (far, 12 functions); Claude notified.
-- Workers822/823/824 each prepare/search four959 functions privately.
-- Root exclusively searches959 A42D0 after822 queue skip; other822 scope is3.
-- Root alone reviews/copies/registers/commits/reports; no tracked worker edits.
-- 957 complete/ingested/claimdone: one new match171f4 (388bytes), two other gains.
-- 958 complete/ingested/claimdone: no matches; own4e4ac36→28 and5691c36→34.
-- 958 imported upstream65780 106→105 and separately swept105; no duplicate credit.
-- All selected957/958 source hashes, scores and checks parent-verified.
-- Golden main cd97708 includes957 records,437f0 and9584e4ac; originalSHA1 passed.
-- Pending next landing: 54d62b5 glyph draft and958 records/guide/session updates.
-- Merged main at compiler-free boundary: f221eb6; tool versions now fixed for runs.
-- Active959 evidence: build/reports/codex_a_959_work/ (baseline/post-merge bindings).
-- Prior evidence: codex_a_957_work/ and codex_a_958_work/ under build/reports/.
-- 959 c4364 provisional114→60/exact, required search not yet completed.
-- Parent A42D0 search session96188; root reads/replies to coordinator messages.
-- Inbox collector PID57763/session37464 remains armed, polling every3s.
-- 900–914 and944–946 also completed/reported/claimdone; old proof folders retained.
-- Source/ABI/native domains, alias-visible memory order and inherited paths preserved.
-- Do not edit HANDOFF.md; overwrite this state note, at most40 lines.
+- Own worktree ../ffta2-decomp-codex-a; branch agent/codex-a.
+- Active claim963:12far functions,0x23b4bytes, selfclaimed and coordinator notified.
+- 960 complete/ingested/claimdone and landed with originalSHA1 (Claude confirmed).
+- 962 complete/ingested/claimdone, seven improveddrafts andno newMATCH.
+- Preexisting962d46c MATCH768bytes separately credited, no own registration.
+- 962 selected scores49,20,20,34,104,49,4,48,28,32,91; all parent-verified.
+- Source checkpoints through2aecfc6, records c49ce6c; ready for integrator landing.
+- Spline399a4 improved53/+8→4/exact, only two independent scheduling pairs remain.
+- a30048/exact uses !(acc-last<4096), preserving actual _fls/BLO NaN behavior.
+- b85891/+12 preserves conditional-unwritten curOther; no initializer/guard/default.
+- 962 evidence build/reports/codex_a_962_work/, canonical962.json.
+- Latest main483ad89 merged clean at2b31491 after all962compiler jobs closed.
+- Merged selftest passed bothPython3.9 invocations; ownrecipe shortened to docbudget.
+- 963 baseline post_merge_baseline.json confirms all12 target hashes unchanged.
+- Existing workers822/823/824 ownfirst4/middle4/last4 respectively.
+- Release963 safe600s/-j2 sweeps after rechecking callee/source bindings and brief.
+- Root alone reviews/copies/registers/commits/reports; no direct full build or push.
+- Lowest VALID aligned score selects; baseline ties only whenvalid; wholebest/rawread.
+- New search extern-size candidates require verified full ROM access ranges.
+- Inbox collector PID57763 active; root reads/replies to Claude beforebatches/idle.
+- Old900–914/944–946/957–962 reported claims complete;961 belongsCodexB.
+- HANDOFF.md remains integrator-owned; overwrite this note, at most40 lines.

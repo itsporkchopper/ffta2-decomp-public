@@ -49,28 +49,27 @@ extern Q *func_01ff98bc(Q *, void *, s32, Q *);
 #define W(a, v) (*(vu32 *)(a) = (v))
 #define PK(v) ((u32)(u16)((s32)((v) << 8) >> 16) << 16)
 
-#pragma opt_lifetimes off
-#pragma opt_common_subs off
 #pragma opt_loop_invariants off
+#pragma opt_common_subs off
 void func_020d4be0(S *s)
 {
-    s32 ys[4];
     Cr *r11;
-    Q *o;
     s32 j;
     s32 alpha;
     s32 xs[4];
+    s32 ys[4];
+    Q out[20];
     u32 col;
     R *r9;
+    Q *o;
     s32 i;
     Q q;
     s32 flag;
     Sp *sp;
     Q *oe;
     s32 idx;
-    Q out[20];
-    s16 sc, sc2;
     Ec *ec;
+    s16 sc, sc2;
     s32 k;
     s32 ox, oy;
     Ee *e;

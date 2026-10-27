@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 #pragma opt_propagation off
 
 typedef struct Slot {

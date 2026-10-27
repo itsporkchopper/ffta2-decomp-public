@@ -1,5 +1,6 @@
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
+#pragma opt_loop_invariants off
 #include "types.h"
 typedef struct { s16 a; s16 b; s16 c; s16 d; } Ed;
 typedef struct { s16 x; s16 y; } Pt;
@@ -31,14 +32,14 @@ BOOL func_ov003_0213b858(Ctx *ctx) {
     u32 *tbl;
     s32 idx;
     u8 *base1;
+    s32 curOther;
     Pt *pts;
-    s32 cur;
     s32 done = 0;
-    s32 t = 0;
-    s32 curOther = 0;
+    signed long t = 0;
     float last;
     s32 k;
     s32 r1;
+    s32 cur;
     Ed *e;
     idx = data_ov003_0213ee2c[func_020d0c50(0x16)];
     tbl = *(u32 **)(G + 0xd8);
@@ -116,9 +117,9 @@ ob:
         }
         {
             s32 t1 = cur + 1;
-            A8 *a8;
             B18 *b18;
             s32 q;
+            A8 *a8;
             s32 want;
             func_020d0c78(0x16, (u8)t1);
             S = G;

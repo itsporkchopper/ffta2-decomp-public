@@ -54,7 +54,10 @@ ibody:
             if (a == 9) sc = gate->b7;
             if (a == 10) sc = gate->b8;
             if (a == 0x11) sc = gate->b9;
-            for (t = 0; t < 8; t++) {
+            t = 0;
+            goto rel1cond;
+rel1body:
+            {
                 p = func_020cb7a8(t);
                 if (r6->b0 == p->bd) {
                     if (p->b8 != 0 && idx == func_020d0c50(p->b8 + 0xa9)) found = one;
@@ -64,7 +67,13 @@ ibody:
                     if (p->bc != 0 && idx == func_020d0c50(p->bc + 0xa9)) found = 1;
                 }
             }
-            for (t = 0; t < 8; t++) {
+            t++;
+rel1cond:
+            if (t < 8) goto rel1body;
+            t = 0;
+            goto rel2cond;
+rel2body:
+            {
                 p = func_020cb7a8(t);
                 if (r6->b0 == p->be) {
                     if (p->b8 != 0 && idx == func_020d0c50(p->b8 + 0xa9)) found = 1;
@@ -74,6 +83,9 @@ ibody:
                     if (p->bc != 0 && idx == func_020d0c50(p->bc + 0xa9)) found = 1;
                 }
             }
+            t++;
+rel2cond:
+            if (t < 8) goto rel2body;
             if (found != 0) {
                 sc += *func_020cb738(*(data_ov003_0213f0a0 + idx + 0x888a));
             }

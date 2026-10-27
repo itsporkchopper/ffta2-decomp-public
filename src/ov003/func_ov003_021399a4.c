@@ -5,10 +5,11 @@ typedef struct { float f0, f4, f8, fc; } T;
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
 void func_ov003_021399a4(s16 *in, s32 n, float *z, T *a)
 {
-    s32 m = n - 1;
     s32 i;
+    s32 m = n - 1;
     float x;
     i = 0;
     goto t1;
@@ -30,10 +31,13 @@ t2:
     i = 1;
     goto t3;
 b3:
-    x = 4.0f - z[i - 1];
-    a[i].f8 = (a[i].f8 - a[i - 1].f8) / x;
-    z[i] = 1.0f / x;
-    i++;
+    {
+        s32 prev = i - 1;
+        x = 4.0f - z[prev];
+        a[i].f8 = (a[i].f8 - a[prev].f8) / x;
+        z[i] = 1.0f / x;
+        i++;
+    }
 t3:
     if (i < m) goto b3;
     i = m - 1;
@@ -48,9 +52,12 @@ t4:
     i = 0;
     goto t5;
 b5:
-    a[i].fc = (a[i + 1].f8 - a[i].f8) / 3.0f;
-    a[i].f4 = ((a[i + 1].f0 - a[i].f0) - a[i].f8) - a[i].fc;
-    i++;
+    {
+        s32 next = i + 1;
+        a[i].fc = (a[next].f8 - a[i].f8) / 3.0f;
+        a[i].f4 = ((a[next].f0 - a[i].f0) - a[i].f8) - a[i].fc;
+        i++;
+    }
 t5:
     if (i < m) goto b5;
 }

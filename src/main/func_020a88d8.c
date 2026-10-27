@@ -276,7 +276,7 @@ c3g:
             if (j < n1) goto b3g;
             e->key = x->n34[i4];
             e->f2d = (func_020b4e18(e->key, 8) & 1) != 0;
-            e->f4 = data_0211d2bc[i4 + kk];
+            e->f4 = (data_0211d2bc + kk)[i4];
             e->fa = data_0211d2bc[i4];
             if (i4 == 4) {
                 e->fc = func_02002c84((e->fa - e->f4) * 2, 10);

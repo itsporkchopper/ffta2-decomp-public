@@ -2043,8 +2043,25 @@ class Search:
             # Never smaller than what the function itself reaches: labels
             # after a table can be aliases inside it (codex-b, func_02031dbc:
             # the gap gave s16[2048], the code indexes 0..8191).
-            need = self._extern_reach(lines, src, name, size)
+            acc: list = []
+            need = self._extern_reach(lines, src, name, size, accesses=acc)
             typed = self._extern_reach(lines, src, name, size, types=True)
+            # mwccarm-rnd: a constant load or store at byte b, width w of a
+            # global is treated as maybe-aliased when the declared size is
+            # below 2b + w (the alias builder adds the retained offset and
+            # the displacement, both b; 0x559803, check 0x559536). Each such
+            # access flips at that size: try both sides of every threshold.
+            flips = set()
+            for b, w in acc:
+                t = 2 * b + w
+                flips.update({(t - 1) // size, -(-t // size)})
+            near = sorted((k for k in flips if k >= max(need, 1) and k not in (n, 2 * n)), key=lambda k: abs(k - n))
+            for k in near[:12]:
+                l2 = lines[:]
+                l2[i] = lines[i].replace(f"{name}[]", f"{name}[{k}]", 1)
+                out.append(("\n".join(l2), f"size {name}[{k}]: moves the alias threshold (accesses at byte b "
+                                           f"may alias when 2b + width > {k * size}); "
+                                           f"check it against the ROM's index range"))
             for k in (n, 2 * n):
                 if k < need:
                     continue
@@ -2056,12 +2073,15 @@ class Search:
         return out
 
     @staticmethod
-    def _extern_reach(lines: list[str], src, name: str, size: int, types: bool = False) -> int:
+    def _extern_reach(lines: list[str], src, name: str, size: int, types: bool = False,
+                      accesses: list | None = None) -> int:
         """Elements of `name` (element size `size`) the function reaches at
         least: the largest value each subscript `name[E]` (or `name + E`,
         `((T *)name)[E]`) can take, from constants, casts, masks, shifts and
         the locals' declared types or earlier plain assignments
-        (`idx = (u16)ang >> 4; name[idx * 2 + 1]` reaches 8191)."""
+        (`idx = (u16)ang >> 4; name[idx * 2 + 1]` reaches 8191). With
+        `accesses` (a list), each constant load or store of `name` is
+        appended to it as (byte offset, width)."""
         lo, hi = src.body
         body = [strip_comment(l) for l in lines]
         names = {name} | {a.group(1) for l in lines for a in
@@ -2111,6 +2131,14 @@ class Search:
             vals = [v for v in got.values() if v]
             if vals:
                 need = max(need, -(-max(vals) // size))
+            if accesses is not None:
+                fields = [(t, c) for t, c in probes if got.get(end(t, c))]
+                starts = _probe_sizes(prefix, [f"(unsigned)&(((({t} *)0)){c}) + 1" for t, c in fields], mwcc)
+                widths = _probe_sizes(prefix, [f"sizeof(((({t} *)0)){c})" for t, c in fields], mwcc)
+                for t, c in fields:
+                    b, w = starts[f"(unsigned)&(((({t} *)0)){c}) + 1"], widths[f"sizeof(((({t} *)0)){c})"]
+                    if b and w and w in (1, 2, 4):
+                        accesses.append((b - 1, w))
         for j in scan:
             for m in re.finditer(rf"(\(\s*\(\s*(?:const\s+)?(\w+)\s*\*\s*\)\s*)?\b(?:{alt})\b(\s*\)\s*)?\s*(\[|\+)", body[j]):
                 view = m.group(1) and m.group(3)  # ((T *)name)[..]; ((T *)name[..]) casts the element
@@ -2130,7 +2158,94 @@ class Search:
                 w = SCALAR_SIZES.get(m.group(2)) if view else size
                 if w:
                     need = max(need, -(-(top + 1) * w // size))
+                    if accesses is not None and m.group(4) == "[" and not types and w in (1, 2, 4):
+                        accesses.append((top * w, w))
         return need
+
+    @staticmethod
+    def _escapes(name: str, body: str, lines: list[str], src) -> bool:
+        """True when `name` is used other than by reading an element or field
+        (`name[i]`, `name.f`, `name->f`): an array decays to a pointer the
+        code can write through (codex-b: memset destinations and callee
+        output buffers in func_ov000_01ffaf78). A bare use, also with a
+        cast or `+ k`, is allowed only as a call argument whose parameter
+        the callee's prototype in the draft declares `const T *`; an
+        unknown prototype counts as writing."""
+        decl = next((strip_comment(l) for l in lines[:src.def_idx]
+                     if re.match(rf"\s*extern\b[^;()]*\b{name}\s*(\[|;)", strip_comment(l))), "")
+        if not re.search(rf"(\*\s*{name}\b|\b{name}\s*\[)", decl):
+            return False  # a scalar or struct: a bare use reads it
+        locs = CTypes(lines, src).decls
+        protos = {}
+        for l in lines[:src.def_idx]:
+            m = re.match(r"\s*(?:extern\s+)?[\w\s*]+?\b([A-Za-z_]\w*)\s*\(([^()]*)\)\s*;", strip_comment(l))
+            if m:
+                protos[m.group(1)] = [a.strip() for a in m.group(2).split(",")]
+        for m in re.finditer(rf"\b{name}\b", body):
+            if re.match(r"\s*(\[|\.|->)", body[m.end():]):
+                continue  # an element or field: the write check above covers it
+            if re.search(r"sizeof\s*\(?\s*$", body[:m.start()]):
+                continue
+            if re.search(r"\(\s*const\b[^()]*\*\s*\)\s*\(?\s*$", body[:m.start()]):
+                continue  # cast to a const pointer
+            a = re.search(r"([A-Za-z_]\w*)\s*=\s*(?:\([^()]*\)\s*)?$", body[:m.start()])
+            if a and re.match(r"\s*(?:[-+]\s*\w+\s*)?;", body[m.end():]) and \
+                    any(re.search(rf"\bconst\b[^;*]*\*\s*{a.group(1)}\b", d) for d in locs.get(a.group(1), ())):
+                continue  # copied into a const pointer local
+            # Walk out through grouping parens: under a dereference the use
+            # yields a value (a read unless that lvalue is assigned); a call
+            # paren makes it an argument; the statement level means the
+            # pointer itself flows somewhere.
+            k, derefed = m.start(), False
+            while True:
+                depth, commas = 0, 0
+                k -= 1
+                while k >= 0:
+                    c = body[k]
+                    if c in ")]":
+                        depth += 1
+                    elif c in "([":
+                        if depth == 0:
+                            break
+                        depth -= 1
+                    elif c == "," and depth == 0:
+                        commas += 1
+                    elif c in ";{}" and depth == 0:
+                        break
+                    k -= 1
+                if k < 0 or body[k] in ";{}":
+                    if derefed:
+                        break
+                    return True
+                if body[k] == "[":
+                    break  # an index: a value
+                close, d = k, 0
+                for e in range(k, len(body)):
+                    d += {"(": 1, ")": -1}.get(body[e], 0)
+                    if d == 0:
+                        close = e
+                        break
+                before = body[:k].rstrip()
+                after = body[close + 1:].lstrip()
+                if re.match(r"(\[|->)", after) or re.search(r"(^|[^\w)\]\s])\s*\*\s*(\([^()]*\)\s*)?$", body[:k]):
+                    derefed = True
+                    deref_end = close
+                call = re.search(r"([A-Za-z_]\w*)\s*$", before)
+                if call and call.group(1) not in STMT_KEYWORDS and not derefed:
+                    params = protos.get(call.group(1))
+                    if not params or commas >= len(params) or not re.search(r"\bconst\b[^*]*\*", params[commas]):
+                        return True
+                    break
+                if call and call.group(1) in STMT_KEYWORDS:
+                    if derefed:
+                        break
+                    return True
+                if derefed:
+                    rest = re.sub(r"^(\[[^\[\]]*\]|->\s*\w+|\.\s*\w+|\s)+", "", body[deref_end + 1:])
+                    if re.match(r"(<<|>>|[-+*/%&|^])?=(?!=)|\+\+|--", rest):
+                        return True  # the dereferenced lvalue is written
+                    break
+        return False
 
     def _const_externs(self, lines: list[str], src) -> list[tuple[str, str]]:
         body = "\n".join(strip_comment(l) for l in lines[src.body[0]:src.body[1]])
@@ -2144,7 +2259,8 @@ class Search:
                 continue
             written = (re.search(rf"\b{name}\b\s*(\[[^\]]*\]|\.\w+|->\w+)*\s*([-+*/%&|^]|<<|>>)?=(?!=)", body)
                        or re.search(rf"(\+\+|--)\s*{name}\b|\b{name}\b[^;]*?(\+\+|--)", body)
-                       or re.search(rf"&\s*{name}\b", body))
+                       or re.search(rf"&\s*{name}\b", body)
+                       or self._escapes(name, body, lines, src))
             if not written:
                 idx.append(i)
         out = []

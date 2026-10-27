@@ -91,6 +91,10 @@ Distilled from docs/batch-log.md; grep it for a function or batch number
 for the full note. Pragmas go before the function, never mid-body.
 "propagation off" means `#pragma opt_propagation off`; likewise
 lifetimes, common_subs, loop_invariants, strength_reduction.
+Read from the compiler (mwccarm-rnd): propagation off stops copy,
+constant, expression and range propagation, not folding; loop_invariants
+off alone keeps the address preprocessing that strength reduction also
+runs, so turn both off to stop it.
 
 ### Any near miss: first steps
 
@@ -445,6 +449,12 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Load/store order across globals (aliasing)
 
+- A constant load or store at byte b, width w of a global array or struct
+  may alias when its declared size < 2b + w (the alias builder doubles
+  the offset; also an address-taken stack struct, not direct stack
+  accesses, masked indices or `T x[]`). search.py
+  tries sizes on both sides of each threshold (mwccarm-rnd, func_020eae64).
+
 - Two ordering constraints can need paired volatile accesses. In
   func_0210b2c0, a block-local row pointer loaded through `volatile A *`
   and the first table load through `const volatile u16 *` matched
@@ -687,6 +697,11 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Runtime helpers and soft float
 
+- Check soft-float comparator flags for NaNs. In
+  ov003_0213a300, ROM `_fls`/`BLO` skips only strict less; unordered enters
+  the body. `!(acc-last < 4096.0f)` preserves this; `>=` selects `_fgeq`
+  and incorrectly skips unordered. Keep duplicate FP operations and their
+  order; Draft59/+12 to48/exact (batch962).
 - `_u32_div_f` at 02019f48 returns quotient in r0 and remainder in r1.
   When both are live, an `extern u64 _u32_div_f(u32, u32)` view captures
   the pair: low32 is quotient, high32 is remainder. Its zero-divisor
@@ -774,6 +789,9 @@ lifetimes, common_subs, loop_invariants, strength_reduction.
 
 ### Addressing mode and load operand order
 
+- In func_020c4364, rewriting `p[i * 2 + 1]` as `(p + i * 2)[1]`
+  removed seven extra LSLs. Splitting the grid-base constant and searching
+  declarations reached49/exact from114/+32 (batch959), with the same byte lvalues.
 - Group integer offsets before adding the pointer: `p + ((x << 5) +
   (y << 2))`, rather than two pointer additions, restored the swizzle LSL
   in func_0205691c (36/-4 to34/exact, batch958).
