@@ -168,8 +168,20 @@ forwards the same four byte-load bases from v56 to v139, and the copies disappea
 before `50b610`. An earlier private label identifying v121 as q2 was incorrect:
 v121 loads `p->y` through p/v47; named `r7` is v50. One base0 use also forwards
 v59 to v82, while three later uses remain v59. The full reason for that difference
-is not established by this observer. The private correction and audit are in
+is not established by the provenance observer alone. The private correction and audit are in
 `fece5b0`.
+
+A separate neutral scope observer reconstructs the distinction. `505100` starts
+each unvisited region with reset value/copy tables. `505020` carries state along
+sole-successor paths only when the target has exactly one predecessor; at forks
+it recursively visits unvisited single-predecessor children with scoped undo.
+Multiple-predecessor joins become reset roots. Single-predecessor status alone
+does not guarantee inheritance if linked-order traversal starts an unvisited
+root there. The q2 mapping reaches its four loads; base0's later reads are in
+reset regions. Parent replay reproduces 28 blocks, 11 resets, 12 fork scopes and
+14 rollbacks, taking block-local expression/alias effects as explicit inputs.
+This scoped rule is preserved privately in `73c25c5`; it is not a complete model
+of expression CSE or a matching source recipe.
 
 Neutral phase observers identify address-mode propagation (`5134f0`, callback
 `512c30`) as replacing a virtual address ADD and its outgoing argument copy with
