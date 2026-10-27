@@ -3,7 +3,7 @@
 typedef struct O {
     u32 pad[2];
     u32 lo : 22;
-    u32 f : 1;
+    volatile u32 f : 1;
     u32 hi : 9;
 } O;
 
@@ -18,12 +18,12 @@ extern void func_020b0b90(O *o, u32 a);
 extern void func_020b0b7c(O *o, u32 a);
 extern void func_ov007_0213622c(u8 *a, u8 *b, u32 c, u32 d);
 extern u32 func_ov007_0213e2a4(u32 a);
-extern u8 data_ov007_02142383[];
-extern u8 data_ov007_02142308[];
-extern Q data_ov007_021424d0[][3];
-extern u8 data_ov007_02142770[];
-extern u8 data_ov007_02142778[];
-extern u8 data_ov007_02142970[];
+extern u8 (data_ov007_02142383)[];
+extern u8 (data_ov007_02142308)[];
+extern Q (data_ov007_021424d0)[][3];
+extern u8 (data_ov007_02142770)[];
+extern u8 (data_ov007_02142778)[];
+extern u8 (data_ov007_02142970)[];
 
 #define G(id) func_020b1888(a + 0x24, id)
 
