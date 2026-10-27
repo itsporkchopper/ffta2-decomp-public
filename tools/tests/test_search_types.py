@@ -236,5 +236,12 @@ s32 subject(void)
         m.consider = lambda *a: None
         self.assertEqual(m.types(self.SRC, 5), (self.SRC, 5))
 
+class NarrowedLocalTests(unittest.TestCase):
+    def test_narrowed_locals_but_not_params_or_widenings(self):
+        before = "s32 subject(s32 p, u8 *a)\n{\n    s32 xe;\n    u8 b;\n    xe = a[0] << 12;\n    b = a[1];\n    return xe + b + p;\n}\n"
+        after = before.replace("s32 subject(s32 p", "s32 subject(u8 p").replace("    s32 xe;", "    u8 xe;") \
+            .replace("    u8 b;", "    u32 b;")
+        self.assertEqual(search.narrowed_locals(before, after, "subject"), ["xe (s32 -> u8)"])
+
 if __name__ == "__main__":
     unittest.main()
