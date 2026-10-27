@@ -409,6 +409,13 @@ ROM puts `mov r2, #1` before `mov r3, r0` (the copy of arg 0's 0 into
 arg 3) only in the first of three `x->f = func_020a41dc(0, X, n, 0)`
 calls; the other two match. Asked mwccarm-rnd what sets flags 0x10 and 2.
 
+Signedness of call arguments (2026-10-27): func_020c52a0 matched with
+`s32 m` -> `u32 m` (m feeds unsigned params; with s32, CSE made a
+conversion temporary that took a spill slot) plus `q` declared last. 43
+of the 207 unmatched drafts pass a local to a parameter of the other
+signedness; flipping each such local alone (68 variants) improved none,
+so it is no general lint.
+
 - func_0203f1f0 (score 2): the first schedule takes `and r2, r1, #1` over
   `mov sl, #0` on its deadline, with height 5 through a copy (rank 0) that
   coalescing later removed. Inlining `w = v & 1` removes the copy and
