@@ -201,3 +201,4 @@ func_0203f708	2026-10-27	101	v2	-	rnd's type-mode lead (u8 ty0, s8 ty, s16 z -> 
 func_020d52e0	2026-10-27	210	v2	-	rnd (multi-name type mode): declarations one per line, xx and xr as s16 (they only hold s16 values): 256 -> 210. Search's u8 ya truncates a computed value; left out (same score).
 func_ov003_021344f0	2026-10-27	9	v2	-	rnd (multi-name type mode): a, b, e as s8 (they only take -1 or (s8) values): 18 -> 9. Search's s8 tick truncates func_020d3a5c's u16; left out (same score).
 func_ov000_01ffcab4	2026-10-27	72	v2	-	rnd (type mode): al as u8 (only its low byte reaches al << 24): 77 -> 72.
+func_ov004_02135ca4	2026-10-27	145	v2	-	rnd (multi-name type mode): n as s8 (only assigned from an s8 table), fl as u8 (only tested against 0): 163 -> 145.
