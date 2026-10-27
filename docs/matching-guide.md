@@ -361,6 +361,8 @@ runs, so turn both off to stop it.
     `x = a; y = b; i = 0; x &= 0xff; y &= 0xff;` (batch 406).
   - move `i = 1;` past a predicated `if (n == 0) n = 0x10;` (batch 412);
     an early `p = 1;` above `if (n == 0) return;` (batch 439).
+  - lifetimes off: stack locals in one struct, bases copied to pointers
+    declared before the scalars (func_02056fb4's `frame`, `data`, `vals`).
 - `if (flag) ...; i = 0; goto cond;` keeps mwcc from branching over the
   loop setup (batch 313). `u8 n; ... n++` stops folding the initial 0.
 
@@ -847,9 +849,6 @@ runs, so turn both off to stop it.
   register, mwcc the reverse, or params sit below locals (batch 422's
   recipes solved three, xray two more in batch 954; run xray first):
   func_020f2ec0, func_ov012_0213633c, func_02036f48.
-- Loop-init `mov rI,#0` before an lsl/orr where the recipes above fail:
-  func_02056fb4 (batch 401's truncation split and batch 458's inline
-  hoisted local solved others).
 - A stack-param spill placed before/after other prologue copies (batches
   457, 948: narrow params and locals, search.py type mode; per-draft
   causes in research/mwccarm-spills.md): func_020c5758, func_020ea9b0,
