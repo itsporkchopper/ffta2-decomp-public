@@ -9,7 +9,8 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - aad0: unchanged 29/exact, 2a87238; b74c: incoming external 2/exact, 3328968.
 - First four requested 600-second passes exhausted naturally; exact durations/provenance remain in each result.
 - Fifth bf1c: unchanged incoming 30/exact, a7a7a17; completed natural 17.762-second search.
-- Sixth ov005/02135004 is in read-only intake; no active search or landing.
+- Sixth ov005/02135004: code-identical 2890 seed at 89/exact; default 600/j2 is active.
+- Sixth search PGID66307, wrapper66209, session2101; no landing is running.
 - No completed search is repeated. Full-word handles, spare and callback-visible reload/store order remain protected.
 - Main 4cd9adb merged: shared wibo now defaults to 53-bit x87 precision; history/cache keys include the mode.
 - Plain builtin integer declarations now receive type variants; actual scopes must be rechecked after this merge.
