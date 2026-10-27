@@ -2,6 +2,7 @@
 #pragma opt_lifetimes off
 
 extern u32 func_0204925c(void);
+extern u64 _u32_div_f(u32 a, u32 b);
 extern s32 func_020416a4(void *n);
 extern void *func_0205d820(void *o);
 extern u32 func_020b4e18(void *o, u32 k);
@@ -65,7 +66,7 @@ void func_0205e280(u8 *self)
     u32 r9;
     s32 i;
     u32 t;
-    s32 nf;
+    u8 nf;
     s32 rem2;
     s32 v;
     u8 a, b, c, d;
@@ -91,7 +92,7 @@ void func_0205e280(u8 *self)
         r7 = 0x1f;
     }
     t = func_0204925c();
-    rem2 = t % func_020416a4(SS(self)->head);
+    rem2 = (u32)(_u32_div_f(t, (u32)func_020416a4(SS(self)->head)) >> 32);
     r7 = r7 * SS(self)->cnt;
     r7 = r7 / 31;
     if (r7 < 0) r7 = 0;
@@ -145,7 +146,7 @@ body:
                     n->da |= 4;
                     func_0205d9f8(n, &a, &b);
                     func_020662ac(self + 0x228 + 0x2400, a, b, func_02065d80(func_0205d820(n)) != 0, 1);
-                    n->d2 = 0;
+                    *(volatile u16 *)&n->d2 = 0;
                     n->d4 = 0;
                     n->d6 = 0;
                     r9 = 1;
@@ -170,7 +171,7 @@ body:
         }
     }
     n = n->next;
-    i++;
+    i = (s32)((u32)i + 1u);
 cond:
     if (n != 0) goto body;
     if (SS(self)->mode != 2 && SS(self)->mode != 3 && SS(self)->mode != 4) goto done;
