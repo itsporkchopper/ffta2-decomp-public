@@ -67,18 +67,17 @@ void func_ov007_0213f250(u8 *p, u32 id)
     if (on) {
         func_020f5ad4(*(u16 *)(p + 0x84), buf, 0);
         i = 0;
-        dd = (Dst *)(p + 0x88);
-        e2 = (Ent *)(buf + 8);
-        r5 = 6;
         goto cond;
     body:
+        dd = (Dst *)(p + 0x88);
         {
-            Dst *q = (Dst *)((u8 *)dd + p[0x86] * (u32)r5);
+            Dst *q = (Dst *)((u8 *)dd + p[0x86] * 6);
             a6 = *(u16 *)(buf + 6 + i * 4);
             q->a = a6 + 0x2af8;
             a6 = *(u16 *)(buf + 6 + i * 4);
             q->b = a6;
             q->c = 1;
+            e2 = (Ent *)(buf + 8);
             q->d = ((u8 *)e2)[i * 4];
             i++;
             p[0x86] = p[0x86] + 1;

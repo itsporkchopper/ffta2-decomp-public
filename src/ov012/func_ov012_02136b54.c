@@ -91,8 +91,9 @@ void func_ov012_02136b54(O *o)
                     r8 = (qy - a->fa8) / d->h96;
                     r4 = (qx - x0) / d->h94;
                     if (r8 > a->f87 - 1) r8 = a->f87 - 1;
-                    nx = a->f88 - 1;
+                    nx = a->f88;
                     a->f98 |= 4;
+                    nx -= 1;
                     if (r4 > nx) r4 = nx;
                     func_020b2844(a, 0x8000, r8 * a->f88 + r4);
                     func_020b2844(a, 0x8001, r8 * a->f88 + r4);
