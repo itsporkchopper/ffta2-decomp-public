@@ -35,7 +35,6 @@ Claude Code session doing tool and skill R&D in `../ffta2-decomp-rnd`
 - `xray.py sched` traces after-allocation ties to the first schedule
   (survey in mwcc-regalloc.md); open: what sets the program order going
   into the first schedule (asked mwccarm-rnd).
-- mwccarm-rnd queue: 7 guide Still-open cases (in progress), 8 literal
-  pools, 9 inline expansion.
+- mwccarm-rnd queue: 7 Still-open cases (in progress), 8 pools, 9 inlining.
 - xray hook rules: host calls only in `xray_final`, data on its own page,
   one build per hook hash.
