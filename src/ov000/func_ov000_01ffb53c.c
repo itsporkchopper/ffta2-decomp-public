@@ -94,6 +94,7 @@ void func_ov000_01ffb53c(Src *p, u32 a1, V3 *a8, u16 *a2, u16 *a3, s32 *a4, u32 
 {
     Cmd *r4;
     u32 fl;
+    u32 packed_id;
     u32 q;
     Tmp t;
 
@@ -101,11 +102,12 @@ void func_ov000_01ffb53c(Src *p, u32 a1, V3 *a8, u16 *a2, u16 *a3, s32 *a4, u32 
     r4 = (Cmd *)data_027e1070->f8;
     data_027e1070->f8 = (u32)r4 + 0xac;
     if (data_027e1070->f8 - data_027e1070->f0 > data_027e1070->f4) return;
-    *(Blk *)r4 = data_027e117c;
+    *(Blk *)r4 = *(&data_027e117c);
+    packed_id = a5;
     fl = 0;
-    if (data_027e1068 == 0 && p->f8 == 0) {} else fl = 0x8000;
-    if (a5 == 0x20) a5 = func_ov000_01ffcf68();
-    r4->f4 = (p->f0 << 4) | 0xc0 | fl | (a5 << 24) | (p->b4 << 16);
+    if (*(&data_027e1068) == 0 && p->f8 == 0) {} else fl = 0x8000;
+    if (packed_id == 0x20) packed_id = func_ov000_01ffcf68();
+    r4->f4 = (p->f0 << 4) | 0xc0 | fl | (packed_id << 24) | (p->b4 << 16);
     r4->f8 = (p->f28 >> 3) | (p->fc << 26) | (p->f10 << 30) | (p->f14 << 20)
            | (p->f18 << 23) | (p->f1c << 16) | (p->f20 << 18) | (p->f24 << 29);
     r4->fc = p->f30 >> (4 - (p->f2c == 2));
@@ -138,7 +140,7 @@ void func_ov000_01ffb53c(Src *p, u32 a1, V3 *a8, u16 *a2, u16 *a3, s32 *a4, u32 
     r4->f98 = pk(a4[10], a4[9]);
     r4->f9c = a2[9] | ((u32)a2[10] << 16);
     r4->fa0 = a2[11];
-    r4->fa4 = data_027e1174[0];
+    r4->fa4 = *(&data_027e1174[0]);
     r4->fa8 = data_027e1174[1];
     do { } while (func_020050fc(&t, &q) != 0);
     func_ov000_01ffaecc(r4, 0xac, t.c);
