@@ -413,8 +413,8 @@ runs, so turn both off to stop it.
 - `python3 tools/xray.py sched FUNC`: the compiler's own scheduling
   decisions against the ROM's order. It runs before register allocation
   (again after it for blocks changed since): per cycle it takes a due deadline, then more successors made ready,
-  then greater height, then lower rank, then source order (under high
-  register pressure: the pick that frees most). "Not ready yet" names the
+  then greater height, then current program order. Before allocation only,
+  rank breaks height ties and high pressure favors freeing registers. "Not ready yet" names the
   dependency (often a store that must follow a load in source order).
 - A block is scheduled again after allocation only if a later pass added
   or deleted an instruction in it, typically a copy deleted because both
