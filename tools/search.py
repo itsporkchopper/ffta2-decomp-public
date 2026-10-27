@@ -299,6 +299,16 @@ def _int_decls(text: str, func: str) -> dict[str, str]:
     return out
 
 
+def narrowed_locals(before: str, after: str, func: str) -> list[str]:
+    """Body locals `after` declares narrower than `before`: a lower
+    non-matching score from one is often a truncation (batch 999:
+    `u8 xe` zeroed every `(x0 + w) << 12`)."""
+    params = {p.split()[-1] for p in param_decls(before, func) if p.split()}
+    old, new = _int_decls(before, func), _int_decls(after, func)
+    return [f"{n} ({old[n]} -> {t})" for n, t in new.items()
+            if n in old and n not in params and int(t[1:]) < int(old[n][1:])]
+
+
 def signedness_reaches(before: str, after: str, func: str) -> list[str]:
     """Names whose type `after` changes between signed and 32-bit unsigned
     and that share a line of `after` with /, %, >> or a comparison: there
@@ -2836,6 +2846,10 @@ def main(argv):
     if narrowed and s.best_cost:
         print(f"note: best.c narrows parameter(s) {', '.join(narrowed)}; callers may pass wider values "
               "(a behaviour change unless the ROM's code shows it is narrow)")
+    narrow = narrowed_locals(text, s.best_text, a.func)
+    if narrow and s.best_cost:
+        print(f"note: best.c narrows local(s) {', '.join(narrow)}; check every value assigned to them "
+              "fits, or the lower score may come from a truncation")
     flipped = signedness_reaches(text, s.best_text, a.func)
     if flipped and s.best_cost:
         print(f"note: best.c changes the signedness of {', '.join(flipped)}, used with /, %, >> or a "
