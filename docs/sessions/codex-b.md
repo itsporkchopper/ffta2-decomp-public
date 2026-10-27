@@ -4,8 +4,8 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 
 - Branch `agent/codex-b`; existing 6.1/high worker and inbox listener active; root is read-only.
 - Sole claim: batch 964, twelve far functions. Frozen membership/hashes: round_966_989/964/baseline_manifest.json.
-- First function func_ov004_0213a670: reviewed 2f234a45, unchanged 27/exact; required default 600/j2 active.
-- First search group 555 / wrapper 550 / exec 35384; full index arithmetic and single-store scope fence adopted.
+- First function a670 complete: unchanged 27/exact; source dfd4b8e, natural exhaustion 9.788s / 140 variants.
+- Second a7ac: incoming external 10/exact; reviewed c48a9bb6 source, group 28884 / wrapper 28875 / exec 55514.
 - Worker handles source/ASM/control/codegen; coordinator independently reviews contracts and exact snapshots.
 - Current main 45ce4db is merged. Ingest hyphen idempotence fix independently verified on existing 961 report.
 - New align/brief LDM note requires ascending physical registers, adjacent words, same base and no volatile read.
