@@ -450,6 +450,11 @@ census-0127 drafts, none of which found another such case:
   only func_020c52a0's old draft and func_ov008_02134fe0 (71 -> 61), where
   `u32 t` -> `s32 t` alone gives the gain. A paired search mode would
   not pay.
+- Externs as incomplete arrays in groups (search mutate, fa8fd330): two
+  complete globals in one worst-case alias set get a scheduler memory
+  edge (`mwccarm-scheduler-memory.md`); func_0210ecf4 needed both
+  converted (28 -> 17). Pairs and all-together over the 27 other drafts
+  with two or more used scalar/struct externs: none better.
 
 - func_0203f1f0 (score 2): the first schedule takes `and r2, r1, #1` over
   `mov sl, #0` on its deadline, with height 5 through a copy (rank 0) that
