@@ -3,7 +3,7 @@
 - Worktree ../ffta2-decomp-mwccarm-rnd; branch agent/mwccarm-rnd.
 - Private compiler/models/variants ../mwccarm-decomp; no remote.
 - Queue 1-12 delivered within documented bounds; full state notes/standing-queue.md.
-- Current item13: near batch990 claimed by integrator for mwccarm-rnd,14 remain.
+- Item13 batch990 DONE:14 covered,3 new MATCHes,11 originals retained.
 - func_02056fb4 is already matched; exclude it from new-work credit.
 - All variants private; no game checkout source/config edits or registrations.
 - Start each function with brief, xray sched and allocator xray.
@@ -15,7 +15,10 @@
 - Only plausible original source proposals; non-natural forms are labelled leads.
 - Actual callee asm before narrowing extern/params; preserve full defined domain.
 - Never use fabricated bounds/arguments, accesses, volatile or copy padding as fixes.
-- Final deliverable build/reports/990.json in docs/agent-prompt.md format.
+- Final build/reports/990.json audited/written; claim990 marked done.
+- New MATCHes:02029ef0,0202ac50 (safe local maxx s16/order),0208ce30 (pp/j init).
+- All parent checks pass; source paths/hashes in private evidence/batch990-parent-verification.json.
+- 211 unique forms audited; parent four neutral extrema controls replay520DAGs.
 - Integrator checks/registers/lands and supplies next batch after report.
 - Prior four MATCHes:43a56be,b1d1e2f,5b43b15,bea7c89; details in guide-cases note.
 - C4 partial2 present at main5d966321; MATCH remains open under approved cap.
