@@ -511,17 +511,18 @@ runs, so turn both off to stop it.
 
 ### Literal pool entries
 
-- Pool entries follow surviving scheduled literal uses. Locals and
-  propagation/common_subs settings affect those uses upstream; declaration
-  or assignment order alone does not guarantee pool order. Verify emitted
-  order (research/mwccarm-literal-pools.md).
+- Pool order follows the scheduled surviving literal uses, not
+  declaration order (research/mwccarm-literal-pools.md). Batch 331:
+  `s = &data_A; pp = &data_B; a = s->f; *pp = q;` with propagation and
+  common_subs off.
 - Bare constant from the pool with no relocation (formerly open):
   `extern char abs_0000000b[];` (the exact word), pass
   `(s32)abs_0000000b` (src/main/func_0208aac4.c); `ldr r0,=0` is
   `(void *)abs_00000000`. A non-immediate may just be a literal
   (`u16 k; for (k = 0x195; k <= 0x1a6; k++)`, batch 417).
-- Sharing compares Object/addend keys, not final linked word values; distinct
-  Objects can retain equal words. Preserve the ROM relocation identities.
+- Pool sharing keys on Object plus addend, not the linked word: a second
+  entry for one address needs another Object, e.g. a neighbour plus
+  offset (`data_0211d2b4 - 8`, func_020ab68c).
 - Stop `sym+0x44` getting its own pool entry:
   `G *g = (G *)(u32)&data_X;` then `g->field`;
   `extern struct { u32 pad[8]; u32 n; } sym;`.
