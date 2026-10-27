@@ -943,6 +943,11 @@ def sched_summary(func: str, src: Path | None = None) -> str:
             if at is None:
                 return f"{n} inverted pair(s); first {first!r} before {second!r}"
             reason = lines[at].split(": ", 1)[1]
+            nxt = lines[at + 2] if at + 2 < len(lines) else ""
+            if "first schedule's" in nxt and ": " in nxt:
+                reason += "; set by the first schedule: " + nxt.split(": ", 1)[1]
+            elif "no schedule before allocation" in nxt or "different blocks" in nxt:
+                reason += "; " + nxt.strip().split(": ")[0]
             if reason.endswith("its predecessors:"):
                 late = [l.strip() for l in lines[at + 1:at + 8] if l.startswith("  ") and
                         ("too late" in l or "not picked yet" in l)]

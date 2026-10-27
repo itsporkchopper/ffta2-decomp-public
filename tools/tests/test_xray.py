@@ -122,5 +122,21 @@ Z f
             xray.first_pass_order(final2, post, 1, 2, name)
         self.assertIn("different blocks", out.getvalue())
 
+    def test_brief_summary_carries_the_first_schedule_reason(self):
+        report = ("f: 2 block schedule(s)\n1 pair(s) of scheduled instructions in the opposite order\n\n"
+                  "ours puts   0x8 and r2, r1, #1\nbefore      0xc mov sl, #0\nROM has ...\n"
+                  "after register allocation, cycle 1: both ready; took the first because all active keys "
+                  "equal; it comes first in current program order\n  keys latest/uncovers/height: 1/1/4 vs 1/1/4\n"
+                  "  that program order is the first schedule's (before allocation), cycle 0: both ready; "
+                  "took the first because its deadline is due (latest 0 <= cycle 0 < 1)\n")
+        saved = xray.sched_report, xray.compiler_for_func
+        xray.sched_report = lambda func, src: print(report, end="")
+        xray.compiler_for_func = lambda func: "2.0/sp1p5"
+        try:
+            line = xray.sched_summary("f")
+        finally:
+            xray.sched_report, xray.compiler_for_func = saved
+        self.assertIn("set by the first schedule: both ready; took the first because its deadline is due", line)
+
 if __name__ == "__main__":
     unittest.main()
