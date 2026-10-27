@@ -5,7 +5,7 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Active on `agent/codex-b`; root is read-only; the existing worker and inbox listener are active.
 - Sole claim: batch 998, twelve far functions, frozen from the authoritative shared batch file.
 - Evidence: build/reports/round_990_1013; membership and initial sources are under 998/.
-- Batch 998: four of twelve independently audited and source-committed; all remain unmatched.
+- Batch 998: five of twelve independently audited and source-committed; all remain unmatched.
 - func_01ff9808: raw 22/exact; code-identical arithmetic/divider repair committed ce659d0.
 - Its 600-second budget naturally exhausted in 241.437 seconds, 15,817 new and zero reused.
 - func_02026fa0: raw 63 unchanged, size restored from eight bytes short to exact; source 49b12a6.
@@ -14,9 +14,9 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Its 600-second budget naturally exhausted in 10.756 seconds, 206 new and zero reused.
 - func_02036f48: raw 33/exact unchanged; eight product repairs committed 45481b1.
 - Its 600-second budget naturally exhausted in 10.743 seconds, 277 new and zero reused.
-- First four runs are closed; fifth func_0203c504 runs default 600-second/j2 on dfd46fb1.
-- Fifth raw 35/four bytes short; all used scalar names frozen, native frame/descriptor slot guards enforced.
-- Search PID/PGID 22897, wrapper OS 22893, exec session 58978; no landing active.
+- func_0203c504: raw 35/four bytes short unchanged; arithmetic/tail repairs committed 0b43b2b.
+- Its full default pass lasted 600.864 seconds, 23,919 new and zero reused; frame and descriptor slots retained.
+- All five searches/wrappers/validators are closed; sixth func_0203f708 intake is active. No landing active.
 - Begin each function with brief, prior inventory, full ASM/Ghidra, actual ABI and allocation diagnostics.
 - Default far pass: a 600-second budget and two workers; record natural finite exhaustion honestly.
 - Recompute parser/mutator scopes; freeze unsafe domains and params, preserve aliases, slots and events.
