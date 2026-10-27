@@ -481,7 +481,20 @@ census-0127 drafts, none of which found another such case:
   statement-level CFG with liveness (the function's loops are gotos) to
   rename a local within one region only when it and its replacement are
   dead across that region, then annealing over those choices with
-  declaration order. Not built.
+  declaration order. Built as `search.py --modes roles` (tools/cflow.py:
+  control flow with gotos and switch, webs, liveness, interference). A web
+  may take another variable of its type or a new one; an integer type
+  its values provably fit (each definition `v = E;` with E's range known,
+  so no store truncates), across signedness only where each use's
+  expression path cannot tell (casts, stores, arguments, indexes,
+  equality, bitwise ops; arithmetic only into u32; no ordered compare,
+  `/`, `%`, `>>` on the affected path); another pointer type with casts;
+  and block declarations can be hoisted. Statement moves come from
+  order mode. On func_02087060's 85 draft: same-type renames only 84;
+  with cross-type holders, hoisting and statement moves 69; with group
+  moves and a higher temperature 63 in 15 min, still 63 after 45 more
+  (14809 variants). banjo's 0 also has block-local `u16 p` declarations
+  where ours hoists or keeps them, which no move here creates.
 
 - func_0203f1f0 (score 2): the first schedule takes `and r2, r1, #1` over
   `mov sl, #0` on its deadline, with height 5 through a copy (rank 0) that
