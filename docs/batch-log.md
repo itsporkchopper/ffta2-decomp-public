@@ -3345,3 +3345,15 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   (b3cf8). func_020c52a0 was already registered in delinks.txt when this
   batch started (check MATCH with no change); the batch list was stale for
   it.
+- Batch 1001 (far, 4/12): Repeated rounded FX products (smull/adds
+  #0x800/adc) with register rotation: a macro fxm instead of a static
+  inline matched func_020d66dc (40 -> 0). Constant-temp numbering can be
+  fixed by statement interleaving: in func_ov000_01ffaf78 (propagation
+  off, literal 0s) placing p=&z1; p->a/b/c=0 between the a1 and b1 struct
+  copies gave the ROM's callee-saved order (46 -> 0); xray's renumbering
+  hints pointed at it. Clamp compares where the ROM loads the limit field
+  first: load the limit into a local first (m = g.f10; if (g.fc <= m) g.fc
+  = m), plus a u32 one=1 local under propagation off for a constant store
+  temp (func_0210ecf4). GX quads: copy func_020a0a68's TexCoord(s32,s32)
+  with (u16)(s16)(s>>8) inside and compute texture X/Y before half-sizes
+  (func_020e67f8, size +4 -> match).
