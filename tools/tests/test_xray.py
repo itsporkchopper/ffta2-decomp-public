@@ -92,5 +92,35 @@ Z f
         self.assertIn("rank (1 < 3)", xray.why(decision, chosen, other, coloring=True))
 
 
+    def test_post_allocation_tie_traced_to_the_first_schedule(self):
+        import contextlib
+        import io
+        import types
+        # Before allocation a (via removed copy c) has height 2 and its
+        # deadline is due; after allocation a and b tie.
+        cand = lambda ptr, latest, unc, height, rank: {"ptr": ptr, "latest": latest, "uncovers": unc,
+                                                       "height": height, "rank": rank, "press": 0}
+        pre = {"coloring": 1, "order": [1, 3, 2],
+               "dag": {1: {"height": 2, "succ": [(3, 1)]}, 3: {"height": 1, "succ": []},
+                       2: {"height": 1, "succ": []}},
+               "decisions": [{"cycle": 0, "pressure": 0, "chosen": 1,
+                              "cands": [cand(1, 0, 1, 2, 2), cand(2, 1, 0, 1, 4)]}]}
+        post = {"coloring": 0, "order": [1, 2], "dag": {}, "decisions": []}
+        final = types.SimpleNamespace(blocks=[pre, post])
+        name = lambda p: {1: "and", 2: "mov"}.get(p, f"pcode {p:#x} (removed before the final code)")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            xray.first_pass_order(final, post, 1, 2, name)
+        text = out.getvalue()
+        self.assertIn("first schedule's (before allocation), cycle 0", text)
+        self.assertIn("deadline is due", text)
+        self.assertIn("1 of that block's instructions were removed", text)
+        # In different blocks of the first schedule: the blocks' order.
+        final2 = types.SimpleNamespace(blocks=[dict(pre, order=[1, 3]), dict(pre, order=[2]), post])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            xray.first_pass_order(final2, post, 1, 2, name)
+        self.assertIn("different blocks", out.getvalue())
+
 if __name__ == "__main__":
     unittest.main()
