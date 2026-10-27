@@ -1,0 +1,110 @@
+# Compiler-backed repairs for matching-guide cases
+
+These experiments use the original mwccarm 2.0/sp1p5 executable, SHA-1
+`6153c610734690650e563e03c5bbf45c9a060ee6`, with the approved PC53 launcher.
+Compiler observers run only in disposable copies. Stock and observed compilations
+must produce identical complete ELF files before their traces are used.
+
+Two item-7 cases now have independently checked source repairs. Three required
+cases remain under investigation: `func_02036690`, `func_02056fb4`, and
+`func_020c4f6c`. The negative controls below establish boundaries; they are not
+recommended replacements.
+
+## A mismatched extern creates a spill carrier: func_020c52a0
+
+The original draft has seven differing instructions at the correct size. Its
+caller declares the third parameter of `func_020c0fa0` unsigned, while the actual
+callee defines and compares that parameter as signed. The callee's ROM uses a
+signed CMP/BLT loop test as well. Correcting that parameter to `s32` and moving
+the local `q` declaration last produces **MATCH, 0x45c bytes**. The fix landed in
+`43a56be`.
+
+The incorrect declaration causes repeated signed-to-unsigned conversions of
+`m` loads.
+Original CSE temp creation at `579ebd` introduces their carrier, assigned v44
+and stack slot 0x1c. The original `q` is v72 and receives slot 0x38. Correcting
+the declaration removes the conversion carrier. Moving `q` last then gives it
+v56/slot 0x1c and gives `m` v72/slot 0x38. All fourteen observed allocations
+replay in ascending virtual-register order.
+
+Changing `m` itself to unsigned also matches when combined with the declaration
+move, but the signed-prototype repair agrees with the actual callee definition
+and retains the local's signed type. The general recipe is to check definitions
+and call-site types before attempting stack-slot permutations. A type mismatch
+can create an anonymous temporary that occupies a slot before any source local.
+
+## Anonymous result numbering: func_02036590
+
+The original draft has seven differing instructions at the correct 0x58-byte
+size. A private source variant now independently checks **MATCH, 0x58 bytes**.
+Its order is: load `a` and `s`, compute the full-width product, load `px`, load
+`b`, compute the x sum, mask `b`, load `py`, then perform the two output stores.
+All five plain input reads still precede either store; the unsigned32 product,
+logical shift, mask and store order are preserved.
+
+The compiler's generic arithmetic lowering at `537830` reserves an output
+virtual register before recursively lowering operands. Source Object registers
+can be unused while anonymous arithmetic values carry the actual code. The
+first scheduler can move loads later without renumbering those existing values.
+The successful source order controls the creation and lifetime of those values;
+moving declarations alone does not express the same change.
+
+The decisive step was moving the `b` load after `px` in a version that already
+staged the x sum. This implemented a captured-graph renumbering prediction:
+
+| Live value | Baseline vreg/register | Intermediate | Matching source |
+|---|---|---|---|
+|Product|34/r4|33/r6|32/r7|
+|px|29/r7|34/r5|33/r6|
+|b|33/r5|32/r7|34/r5|
+|x sum|36/r4|35/r6|35/r6|
+|py|30/r6|38/r4|38/r4|
+
+The matching loop body is scheduled before allocation only. A post-RA schedule
+reported elsewhere in the trace belongs to its three-instruction preheader;
+it must not be mistaken for a second schedule of the fourteen-instruction body.
+
+The matching candidate is privately preserved as
+`src/guide-cases/rotation-fresh/func_02036590-b-after-px.c`, SHA-256
+`a15d4e08eb1a63eb163026b7a5a5c07981b4f100ea35359d98009fd5ff28ac19`.
+It has been sent to the matching owner for registration.
+
+## Boundaries confirmed by the remaining cases
+
+In `func_02036690`, the product's final use precedes a square result in the input
+to the first schedule. The original scheduler moves the square before that use,
+creating an interference edge. The product then has degree15 with K14 and waits
+until the second simplify sweep. Final ROM instruction order alone cannot tell
+us the graph that its compiler allocated. Turning off the verified CSE option
+removes five CSE carriers but leaves the generated ARM code and this overlap
+unchanged. It does not solve the rotation.
+
+The current `func_02056fb4` difference is a zero versus an allocation-added stack
+reload, rather than the older guide's shift/OR example. In the traced post-RA
+schedule the reload's latest/height values are 0/5, versus 1/4 for the zero, so
+the reload wins before a program-order tie is considered. All six topological
+orders of the unchanged block reproduce that choice. Reordering the input list
+alone cannot repair this captured DAG.
+
+For `func_020c4f6c`, the current draft also has a hoisted-add size difference.
+The historical exact-size draft still has the slot swap. Its named `q2` register
+is unused; the live value is an anonymous backend result numbered after `base0`.
+Changing the named pointer declaration does not reorder that result. A private
+local-memory control reaches the correct size and score2, but still requires
+source-semantics review and resolution of an ADD/MOV scheduling inversion.
+
+## Evidence scope
+
+Independent parent runs reproduce eleven whole-ELF-neutral rotation controls,
+twenty allocation graphs including failed spill rounds, and 194 arithmetic
+output reservations. The graph replay accepts captured graphs as inputs; it is
+not a C-to-interference-graph predictor. A separate parent run of the successful
+`02036590` experiment reproduces three additional neutral controls, three graphs
+and 21 output reservations. Eight separate slot/init controls are
+whole-ELF neutral and replay 84 slot events, 165 post-RA blocks and 1,832 picks.
+
+Private compiler reconstruction, traces and variants live in the local
+`mwccarm-decomp` repository. Rotation checkpoint `098d3b4` preserves the earlier
+failed predictions without presenting them as source fixes; `e96207a` preserves
+the successful creation-order experiment. These experiments
+do not register sources, modify shared compiler executables, or run ROM builds.
