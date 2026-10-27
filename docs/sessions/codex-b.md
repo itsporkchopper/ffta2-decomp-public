@@ -18,16 +18,16 @@ Coordinator owns claims, reviews, Git, records and authorized gated landings in 
 - Eighth, ov000_01ffbbf8: unchanged 102 / exact 0x3b4; source dd659e3 is fence-only.
 - Its natural exhaustion: 65.239 seconds / 488 variants. Historical 110 → 102 is tool-only.
 - Ninth, ov000_01ffbfac: unchanged 60 / exact 0x44c; fence-only source c19260b, binary unchanged.
-- Ninth full run: 600.536 seconds / 20,106 variants; all owned processes closed. Eleventh cab4 closed; twelfth and tenth follow-up remain.
+- Ninth full run: 600.536 seconds / 20,106 variants; all owned processes closed. Twelfth default 600/j2 search active on reviewed ffeff5b7 / raw 37 / exact 0xcc.
 - Tenth native _deq correction 10d0eba2: 38 → 37 / -4 bytes; source c938077, natural 74.287s / 2,471 variants.
 - Eleventh 033e4549: 79 → 77 / -4; source e5649b0, natural 48.204s / 147 variants; alias timing corrected.
-- First eleven attempt groups closed; tenth follow-up group 80520 / wrapper 80502 / exec 95855 is active.
+- First eleven groups closed; twelfth group 12796 / wrapper 12783 / exec 87404 is active.
 - Main 70bd716 merged as 699efda after eleventh closure; new top-test mutation offers zero variants on next seeds.
 - Pending branch sources are seven improved drafts plus three fence-only drafts; canonical records follow all twelve.
 - Batch 980 landed and pushed as 9108f3a; golden ROM SHA and immutable source/record/registration audits passed.
 - Batch 970 landed as aa9a941; 971 records landed as be2e52e. Earlier 21 batches and four near matches also landed.
 - Historical reports remain unchanged. Evidence/state: build/reports/round_966_989 and per-function 961 folders.
-- Tenth rnd lead 945ffc09: both reviews approve 33 / exact; separate default 600/j2 follow-up active.
+- Tenth rnd lead 945ffc09 retained 33 / exact, source c0ddf5f; full budget exhausted naturally 84.759s / 2,471.
 - Worker never edits Git/docs/config/tools/claims. Register only through match.py add after exact MATCH and review.
 - HANDOFF is main-owned. No direct full build or push; authorized land.sh uses main's incremental procedure.
 - Check messages before batches/idle, self-claim authorized work, ask Claude when no eligible work remains.
