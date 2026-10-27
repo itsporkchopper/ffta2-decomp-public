@@ -73,7 +73,9 @@ Modes, in the order they run:
           web may move to another variable of the same type, or a new
           one, only when it interferes with nothing that variable holds,
           so every variant means the same. Macros are expanded first, so
-          each expansion's temps can differ. From banjo's batch 1009
+          each expansion's temps can differ. A pointer value stays in
+          pointers of its own type unless SEARCH_ROLES_POINTERS=any (then
+          other pointer types too, with casts). From banjo's batch 1009
           annealer (func_02087060, registers only, 85 -> 0, which also
           needed cross-type holders and statement moves this mode does
           not make)
@@ -2734,10 +2736,20 @@ class Search:
         def type_of(c, name):
             return c["fresh"].get(name) or c["holders"][name].type
 
+        # a pointer held in a variable of another pointer type needs casts at
+        # every use; on by SEARCH_ROLES_POINTERS=any (banjo's func_02087060
+        # used one), off by default (func_ov004_02137fec reached the same 5
+        # without)
+        same_ptr = os.environ.get("SEARCH_ROLES_POINTERS") != "any"
+
         def holds(c, w, ty):
             key = (w, ty)
             if key not in c["hold"]:
-                c["hold"][key] = c["m"].can_hold(w, ty)
+                src_t = c["m"].web_var(w).type
+                if same_ptr and "*" in src_t.split() and ty != src_t:
+                    c["hold"][key] = False      # no pointer held as another type (no casts)
+                else:
+                    c["hold"][key] = c["m"].can_hold(w, ty)
             return c["hold"][key]
 
         def targets(c, assign, fresh, w):
@@ -2796,10 +2808,13 @@ class Search:
                 if plain and len(plain) < len(ts) and random.random() < 0.75:
                     ts = plain
                 if random.random() < 0.15 or not ts:
-                    k = 0
-                    while f"rv{k}" in fresh or f"rv{k}" in c["holders"]:
+                    # named after the variable the value came from: i2, e2, ...
+                    stem = re.sub(r"\d+$", "", m.web_var(w).name) or "v"
+                    k = 2
+                    while f"{stem}{k}" in fresh or f"{stem}{k}" in c["holders"] or \
+                            f"{stem}{k}" in assign.values():
                         k += 1
-                    name = f"rv{k}"
+                    name = f"{stem}{k}"
                     own = m.web_var(w).type
                     # a new pointer local takes the value's own type (no casts);
                     # a new integer local any type that holds its values
@@ -2861,7 +2876,8 @@ class Search:
         self.log(f"roles: {len(ctx['assign'])} webs, {len(ctx['movable'])} movable, "
                  f"{len(ctx['m'].interfere)} interfering pairs, {len(ctx['m'].hoistable())} hoistable; "
                  f"start {cur_cost}")
-        while self.ev.time_left() > 0 and best_cost > 0:
+        reserve = min(15.0, 0.05 * budget)     # for the tidy compile below
+        while self.ev.time_left() > reserve and best_cost > 0:
             frac = min(1.0, (time.monotonic() - began) / budget)
             temp = t0 * (1 - frac) + 0.3 * frac
             props = [p for p in (propose(ctx, cur_text) for _ in range(batch)) if p is not None]
@@ -2888,7 +2904,7 @@ class Search:
         # one at a time can shift the numbering where all together does not)
         best = self.best_text
         tidy = unused_locals_removed(best, self.func)
-        if tidy != best and self.ev.time_left() > -60:
+        if tidy != best:
             c = self.ev.one(tidy)
             if c <= self.best_cost:
                 self.best_text, self.best_cost = tidy, c
