@@ -3,15 +3,15 @@
 Coordinator owns reviews, claims, Git, records and authorized gated landings in the 7053 worktree.
 
 - Active on agent/codex-b; root is read-only; existing worker and inbox listener assigned.
-- Sole claim: batch 998, twelve far functions; evidence build/reports/round_990_1013/998/.
+- Batch 998 is done and unlanded; no open claim. Evidence build/reports/round_990_1013/998/.
 - All twelve independently audited and source-committed; no matches, ASM or registrations.
 - Fresh raw total 499 to 502: sixth correctness repair costs 96 to 99; no matching gain claimed.
 - Second function restores eight missing bytes at tied raw 63. Fifth, sixth and twelfth remain four bytes short.
 - Twelve default 600-second-budget/two-worker invocations closed naturally; exact times/counts in results.
 - Canonical report SHA 4c2f934322ca9670b9031e7123dd78ccf0de7ec18945bfa9e0cafd1be1380939 audited.
-- Ingest/prune is byte-idempotent; twelve current rows and one bullet changed. Next: commit records, mark done.
+- Records 0bf16b26 committed; ingest/prune byte-idempotent. Claim 998 marked done.
 - Then authorized gated landing, golden ROM/remote/source verification, and next authoritative far claim.
-- No matching or landing process running; no claim release or pause.
+- No matching process. Authorized gated landing next; required HEAD and immutable candidate audit recorded privately.
 - Latest source 88e8e8bb; all twelve source/result/validation digests and closed process groups verified.
 - Main a588ce96 merged after last validation; signedness summary and full incoming research read.
 - Python 3.9 search-type tests: seventeen pass. Runtime remains default53, no override.
