@@ -114,8 +114,10 @@ void func_ov000_01ffc3f8(Src *p, u32 a1, s32 *pos, u16 *a2, u16 a3, s32 *a4, u32
     r4->f48 = pos[1];
     if (func_020f97d8() != 0) {
         v = pos[2];
-        if (_dflt(v) != 81920.0) goto add;
+        if (_dflt(v) == 81920.0) goto plain;
+        goto add;
     }
+plain:
     r4->f4c = pos[2];
     goto done;
 add:
