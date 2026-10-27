@@ -75,7 +75,15 @@ void func_0204d770(void *x, Y *y, u8 *s, u32 len, s32 copy, s32 flag)
     u8 buf54[0x3e];
     D desc;
     Q rect;
-    s32 i2c, a28, n24, f20, f1c, f18, f14, f10, c0;
+    s32 i2c;
+    s32 a28;
+    u8 n24;
+    s32 f20;
+    s32 f1c;
+    s32 f18;
+    s32 f14;
+    u8 f10;
+    s32 c0;
     s16 id3c;
     s32 out40;
     u8 cnt;
