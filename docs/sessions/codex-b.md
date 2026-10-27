@@ -18,8 +18,8 @@ Coordinator owns claims, reviews, Git, records and authorized gated landings in 
 - Eighth, ov000_01ffbbf8: unchanged 102 / exact 0x3b4; source dd659e3 is fence-only.
 - Its natural exhaustion: 65.239 seconds / 488 variants. Historical 110 → 102 is tool-only.
 - Ninth, ov000_01ffbfac: unchanged 60 / exact 0x44c; fence-only source c19260b, binary unchanged.
-- Ninth full run: 600.536 seconds / 20,106 variants; all owned processes closed. Tenth c3f8 audit active.
-- Tenth inherited _dneq call differs from ROM _deq; reviewing equivalent positive-equality control before search.
+- Ninth full run: 600.536 seconds / 20,106 variants; all owned processes closed. Tenth c3f8 default 600/j2 search active.
+- Tenth corrected native _deq seed 10d0eba2: 38 → 37 / -4 bytes; group 74875 / wrapper 74847 / exec 64393.
 - Only four actual .rodata vectors remained eligible for const. The fifth's selected fold affects ordinary RAM only.
 - Old MMIO folds remain rejected for readback; the new plain-RAM zero-index fold introduces no load and preserves hardware order.
 - Main ca0e6c2 merged after ninth closure; const guard excludes .bss and checks other source writers for .data.
