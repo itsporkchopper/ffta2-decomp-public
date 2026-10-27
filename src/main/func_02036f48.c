@@ -58,14 +58,14 @@ u8 *func_02036f48(N *n, s8 *p) {
         }
     }
     switch (n->a0) {
-    case 0: sz = (n->a4 * n->a6) / 2; break;
-    case 1: case 6: case 7: sz = n->a4 * n->a6; break;
-    case 8: sz = (n->a4 * n->a6) / 4; break;
-    case 0x80: sz = n->a4 * n->a6 * 4; break;
-    case 0x81: sz = n->a4 * n->a6 * 4; break;
-    case 2: sz = n->a4 * n->a6 * 2; break;
-    case 3: sz = n->a4 * n->a6 * 3; break;
-    case 4: sz = n->a4 * n->a6 * 4; break;
+    case 0: sz = (s32)((u32)n->a4 * n->a6) / 2; break;
+    case 1: case 6: case 7: sz = (u32)n->a4 * n->a6; break;
+    case 8: sz = (s32)((u32)n->a4 * n->a6) / 4; break;
+    case 0x80: sz = (u32)n->a4 * n->a6 * 4; break;
+    case 0x81: sz = (u32)n->a4 * n->a6 * 4; break;
+    case 2: sz = (u32)n->a4 * n->a6 * 2; break;
+    case 3: sz = (u32)n->a4 * n->a6 * 3; break;
+    case 4: sz = (u32)n->a4 * n->a6 * 4; break;
     case 0xff: goto end;
     default: goto end;
     }
