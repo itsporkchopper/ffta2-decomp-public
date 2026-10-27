@@ -5,9 +5,9 @@ These experiments use the original mwccarm 2.0/sp1p5 executable, SHA-1
 Compiler observers run only in disposable copies. Stock and observed compilations
 must produce identical complete ELF files before their traces are used.
 
-Two item-7 cases now have independently checked source repairs. Three required
-cases remain under investigation: `func_02036690`, `func_02056fb4`, and
-`func_020c4f6c`. The negative controls below establish boundaries; they are not
+Three item-7 cases now have independently checked source repairs. Two required
+cases remain under investigation: `func_02056fb4` and `func_020c4f6c`.
+The negative controls below establish boundaries; they are not
 recommended replacements.
 
 ## A mismatched extern creates a spill carrier: func_020c52a0
@@ -39,7 +39,7 @@ The original draft has seven differing instructions at the correct 0x58-byte
 size. A private source variant now independently checks **MATCH, 0x58 bytes**.
 Its order is: load `a` and `s`, compute the full-width product, load `px`, load
 `b`, compute the x sum, mask `b`, load `py`, then perform the two output stores.
-All five plain input reads still precede either store; the unsigned32 product,
+All five plain input reads still precede either store; the 32-bit unsigned product,
 logical shift, mask and store order are preserved.
 
 The compiler's generic arithmetic lowering at `537830` reserves an output
@@ -67,17 +67,53 @@ it must not be mistaken for a second schedule of the fourteen-instruction body.
 The matching candidate is privately preserved as
 `src/guide-cases/rotation-fresh/func_02036590-b-after-px.c`, SHA-256
 `a15d4e08eb1a63eb163026b7a5a5c07981b4f100ea35359d98009fd5ff28ac19`.
-It has been sent to the matching owner for registration.
+The matching owner registered and landed it on main in `b1d1e2f`.
 
-## Boundaries confirmed by the remaining cases
+## Staging loads changes the simplify sweep: func_02036690
 
-In `func_02036690`, the product's final use precedes a square result in the input
+In the original draft, the product's final use precedes a square result in the input
 to the first schedule. The original scheduler moves the square before that use,
-creating an interference edge. The product then has degree15 with K14 and waits
+creating an interference edge. The product then has degree 15 with K=14 and waits
 until the second simplify sweep. Final ROM instruction order alone cannot tell
 us the graph that its compiler allocated. Turning off the verified CSE option
 removes five CSE carriers but leaves the generated ARM code and this overlap
 unchanged. It does not solve the rotation.
+
+A fresh fixed-graph inverse-order experiment motivated a source experiment,
+but the observed winner realizes a different valid order from that hypothetical
+permutation. The simpler source's bx/ax values are v45/v46, ahead of product v47.
+Both the baseline
+and winner retain the product-square interference edge and initial degree 15.
+The baseline's product v40 is scanned before those neighbors and waits until
+sweep 2. In the winner they are already removed at the product's first scan:
+its effective degree is 13, below K=14, so it is pushed in sweep 1 and receives r3.
+The repair changes simplify scan order; it does not eliminate the scheduler edge.
+
+The simpler matching source reads bx and ax before computing one explicit
+32-bit unsigned product k, computes y, uses the staged ax in x, then stages az before
+computing z. With `opt_propagation off`, it checks **MATCH, 0xb4 bytes**. An initial
+matching control repeats the product and lets CSE share it; that control returns
+to score 11 with propagation on. Repeated-product CSE is unnecessary for the
+final repair. The candidate also corrects the square-root helper's return
+declaration to its actual `u32` definition.
+
+Removing ax staging returns to score 11 and the second-sweep product; removing
+az staging leaves score 6 while the product still receives r3. The two stages
+therefore have separately measured roles.
+
+This preserves the full-width unsigned arithmetic before the arithmetic shifts,
+reads inputs before the output stores, and adds no calls or arguments. It is a
+different lowering control from the `02036590` repair; moving that function's
+statements into this draft was not sufficient.
+
+The simpler private source is
+`src/guide-cases/rotation-fresh/func_02036690-explicit-k-staged-inputs.c`, SHA-256
+`3924ed72a83f0a8bbc9ced9ec45a9633ac9b168288d1eba7433af7f65875e9ee`.
+It has been sent to the matching owner. Seven independently rerun neutral
+controls replay fourteen allocator graphs and 140 output reservations,
+including the propagation control and the separate staging ablations.
+
+## Boundaries confirmed by the remaining cases
 
 The current `func_02056fb4` difference is a zero versus an allocation-added stack
 reload, rather than the older guide's shift/OR example. In the traced post-RA
@@ -90,8 +126,9 @@ For `func_020c4f6c`, the current draft also has a hoisted-add size difference.
 The historical exact-size draft still has the slot swap. Its named `q2` register
 is unused; the live value is an anonymous backend result numbered after `base0`.
 Changing the named pointer declaration does not reorder that result. A private
-local-memory control reaches the correct size and score2, but still requires
-source-semantics review and resolution of an ADD/MOV scheduling inversion.
+control using a nonescaping volatile pointer local reaches the correct size and
+score 2, with stack accesses corresponding to the ROM. Its ADD/MOV scheduling
+inversion remains unresolved.
 
 ## Evidence scope
 
@@ -106,5 +143,6 @@ whole-ELF neutral and replay 84 slot events, 165 post-RA blocks and 1,832 picks.
 Private compiler reconstruction, traces and variants live in the local
 `mwccarm-decomp` repository. Rotation checkpoint `098d3b4` preserves the earlier
 failed predictions without presenting them as source fixes; `e96207a` preserves
-the successful creation-order experiment. These experiments
+the successful creation-order experiment, `b7ac14c` the interpolation repair,
+and `08e3dad` the slot/init controls. These experiments
 do not register sources, modify shared compiler executables, or run ROM builds.
