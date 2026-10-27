@@ -943,6 +943,13 @@ def sched_summary(func: str, src: Path | None = None) -> str:
             if at is None:
                 return f"{n} inverted pair(s); first {first!r} before {second!r}"
             reason = lines[at].split(": ", 1)[1]
+            nxt = lines[at + 2] if at + 2 < len(lines) else ""
+            if "first schedule's" in nxt and ": " in nxt:
+                pick = nxt.split(": ", 1)[1]
+                reason += ("; the first schedule tied too (code generation order)"
+                           if "all active keys equal" in pick else "; set by the first schedule: " + pick)
+            elif "no schedule before allocation" in nxt or "different blocks" in nxt:
+                reason += "; " + nxt.strip().split(": ")[0]
             if reason.endswith("its predecessors:"):
                 late = [l.strip() for l in lines[at + 1:at + 8] if l.startswith("  ") and
                         ("too late" in l or "not picked yet" in l)]
@@ -1035,6 +1042,50 @@ def after_allocation(block: dict, args: dict) -> list:
                          {p: dag[p]["cycles"] for p in order})
 
 
+def first_pass_order(final, b: dict, xp: int, yp: int, name) -> None:
+    """For an after-allocation tie kept in program order: how the first
+    (before allocation) schedule of the pair's block put them in that
+    order, since its output is the program order the tie falls back to."""
+    k = next(i for i, r in enumerate(final.blocks) if r is b)
+    pre = next((r for r in reversed(final.blocks[:k]) if r["coloring"] and xp in r["order"]), None)
+    if pre is None:
+        print("  the first was in no schedule before allocation: allocation added it (in the drafts "
+              "surveyed, a spill store or a stack-slot address 'add rN, sp, #K')")
+        return
+    if yp not in pre["order"]:
+        print("  the program order it falls back to comes from the first schedule, where the two were in "
+              "different blocks (merged later): their blocks' order decides it")
+        return
+    # Only picks among two or more ready instructions are dumped.
+    d = next((r for r in pre["decisions"] if r["chosen"] == xp), None)
+    x = d and next(c for c in d["cands"] if c["ptr"] == xp)
+    y = d and next((c for c in d["cands"] if c["ptr"] == yp), None)
+    print("  that program order is the first schedule's (before allocation)"
+          + (f", cycle {d['cycle']}: " if d else ": "), end="")
+    if y:
+        reason = why(d, x, y, coloring=True)
+        print(f"both ready; took the first because {reason}")
+        keys = ("latest", "uncovers", "height", "rank")
+        print("    keys " + "/".join(keys) + ": " + "/".join(str(x[k]) for k in keys) +
+              " vs " + "/".join(str(y[k]) for k in keys))
+        if reason.startswith("all active keys equal"):
+            print("    a tie there too: the order code generation emitted them in, often the source's "
+                  "(func_0204e4ac: swapping 'lr = e[1]; r6 = e[2];' flipped it) but not always "
+                  "(func_020866b4's byte extracts did not move when their statements were swapped)")
+    else:
+        print("the second was not ready yet" + ("" if d else " (the first was the only ready instruction)"))
+    dag = pre["dag"]
+    for label, p in (("first", xp), ("second", yp)):
+        outs = dag.get(p, {}).get("succ", [])
+        print(f"    {label} in that schedule: height {dag.get(p, {}).get('height')}")
+        for q, lat in outs:
+            print(f"      before {name(q)}  (latency {lat})")
+    gone = [p for p in pre["order"] if p not in b["order"] and "removed" in name(p)]
+    if gone:
+        print(f"    {len(gone)} of that block's instructions were removed before the final code (a copy "
+              "coalesced away, a peephole); removing one is what scheduled the block again")
+
+
 def sched_report(func: str, src: Path | None) -> int:
     """For each scheduled block: the first pair of instructions our
     schedule puts in the opposite order to the ROM, and why the scheduler
@@ -1124,10 +1175,13 @@ def sched_report(func: str, src: Path | None) -> int:
         y = next((c for c in d["cands"] if c["ptr"] == yp), None)
         print(f"{'before' if b['coloring'] else 'after'} register allocation, cycle {d['cycle']}: ", end="")
         if y is not None:
-            print(f"both ready; took the first because {why(d, x, y, coloring=bool(b['coloring']))}")
+            reason = why(d, x, y, coloring=bool(b['coloring']))
+            print(f"both ready; took the first because {reason}")
             keys = ("latest", "uncovers", "height") + (("rank",) if b["coloring"] else ())
             print("  keys " + "/".join(keys) + ": " + "/".join(str(x[k]) for k in keys) +
                   " vs " + "/".join(str(y[k]) for k in keys))
+            if not b["coloring"] and reason.startswith("all active keys equal"):
+                first_pass_order(final, b, xp, yp, name)
         else:
             dag = b["dag"]
             preds = [(p, lat) for p, n in dag.items() for s2, lat in n["succ"] if s2 == yp]

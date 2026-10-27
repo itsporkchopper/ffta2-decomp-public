@@ -94,6 +94,7 @@ if [ "$(stat -f %m "$elf" 2>/dev/null || stat -c %Y "$elf" 2>/dev/null)" != "$be
     "$wt/.ninja_log" >>"$log" 2>/dev/null || true
 fi
 grep -E "^OK build|^total|^link " "$log"
+budget=$( [ -f "$wt/tools/docbudget.sh" ] && sh "$wt/tools/docbudget.sh" ) || true
 git -C "$wt" add -A src config
 git -C "$wt" diff --cached --quiet || git -C "$wt" commit -q -m "config: apply symbol renames"
 new=$(git -C "$wt" rev-parse HEAD)
@@ -107,6 +108,7 @@ if git -C "$root" merge -q --ff-only "$new"; then
   git -C "$root" branch -q -D "land/$ts"
   echo "main -> $(git -C "$root" rev-parse --short HEAD)"
   if [ $push -eq 1 ]; then git -C "$root" push -q origin main && echo pushed; fi
+  [ -z "$budget" ] || echo "WARN docs over budget on main: $budget" >&2
 else
   echo "built OK, but the main checkout could not fast-forward: it has local changes in the landed files." >&2
   echo "The verified result is on branch land/$ts; clean the checkout, then git merge --ff-only land/$ts." >&2

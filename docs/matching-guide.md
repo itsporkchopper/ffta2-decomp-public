@@ -276,6 +276,9 @@ runs, so turn both off to stop it.
 - Loops: two loops sharing one index register need one reused counter
   (batch 419); branch-local counters from the shared zero
   (`j2 = k; i2 = k;`) plus a declaration x pragma climb (batch 433).
+- Rotated loop temps, instruction order already right: stage each read
+  in its own u32 local, all reads before the stores, propagation off,
+  then vary the read order (sources: func_02036590, func_02036690).
 
 ### Register swap under opt_lifetimes off
 
@@ -744,6 +747,10 @@ runs, so turn both off to stop it.
   vreg number: swap two spill slots by swapping the vregs' numbering.
   `python3 tools/xray.py slots FUNC` names each slot (variable, spilled
   vreg) and the ROM's offset for it.
+- An extra or swapped spill slot can be a CSE temporary from a sign
+  mismatch: func_020c52a0 passed `s32 m` to an extern declared with a
+  `u32` parameter; declaring the extern as its callee defines it (`s32`),
+  with `u8 *q` declared last, removed the temporary's slot and matched.
 - A stack-slot swap can depend on narrow callee parameters and the
   local's declaration type together. In func_020663d0, y was already
   assigned `(u8)`; use the verified byte callee arguments, then declare
@@ -840,8 +847,6 @@ runs, so turn both off to stop it.
   register, mwcc the reverse, or params sit below locals (batch 422's
   recipes solved three, xray two more in batch 954; run xray first):
   func_020f2ec0, func_ov012_0213633c, func_02036f48.
-- Register rotation of mul-loop temps, instruction order already right:
-  func_02036590, func_02036690 (batch 412).
 - Loop-init `mov rI,#0` before an lsl/orr where the recipes above fail:
   func_02056fb4 (batch 401's truncation split and batch 458's inline
   hoisted local solved others).
@@ -849,7 +854,6 @@ runs, so turn both off to stop it.
   457, 948: narrow params and locals, search.py type mode; per-draft
   causes in research/mwccarm-spills.md): func_020c5758, func_020ea9b0,
   func_020743ac, func_0203dde0, func_020455fc, func_020a652c.
-- Swapped spill slots for two locals: func_020c4f6c, func_020c52a0
-  (batch 420).
+- Swapped spill slots for two locals: func_020c4f6c (batch 420).
 - Large spill-heavy functions whose slots and callee-saved assignment
   differ throughout: func_020a6fd4, func_0207f324, func_02072ffc.

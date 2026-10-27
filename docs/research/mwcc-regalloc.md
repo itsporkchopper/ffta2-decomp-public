@@ -357,9 +357,18 @@ pre-allocation order either: comparing the shared instructions, our first
 schedule is never closer to the ROM than our final one.
 
 Size and mixed drafts (93), instructions only one side has
-(`match.py align`): the ROM has more `mov` (21 drafts, mostly constants it
-materialises again), `ldr` (18) and `b` (14); ours has more `lsr`/`lsl`
-pairs (narrow types, 7-8) and `mov` (18).
+(`match.py align`): the ROM has more `mov` (21 drafts, many of them
+constants), `ldr` (18) and `b` (14); ours has more `lsr`/`lsl` pairs
+(narrow types, 7-8) and `mov` (18). Census 2026-10-27, whole-function
+counts of `mov/mvn #K`: the ROM builds some constant more often in 19 of
+the 90 size/mixed drafts, mostly #0 or #1 and by one. The two checked
+have other causes. func_020a0024 (#1, 6 vs 3) is a spill difference: the
+ROM keeps `found` on the stack (`mov r0, #1; str r0, [sp, #28]`), ours
+in a register (`movne fp, #1`). func_020fb4c4 (#48, 4 vs 0) is strength
+reduction: the ROM multiplies an index by 48 (`mov r0, #48; mul`) where
+ours steps a pointer by 48; `opt_strength_reduction off` for the whole
+function overcorrects (score 175 -> 203, `mul` ROM/ours 4/0 -> 1/5), so
+the ROM reduces some of its loops and not others.
 
 In the 43 "not ready yet" drafts the instruction holding the ROM's first
 one back is spread over kinds (blocker -> blocked: call -> alu 8, load ->
@@ -375,13 +384,61 @@ waiting for a load), 4 lower rank, 2 due deadline, 2 greater height, 1
 more successors made ready, 1 register-pressure source-order tie. Only
 the last is a plain source-order tie. In the others the ROM's graph for
 that block differs from ours although registers already match (the
-drafts score 2). Hypothesis, not yet verified on one draft: the
-dependencies or the block's input order differ. Example (func_0203f1f0):
-ours takes `and r2, r1, #1` over `mov sl, #0` at cycle 1 on rank (2 < 4)
-with height 4, latest 1 and 1 uncovered successor each; for the ROM's
-order `mov` needs more height or uncovered successors, or `and` must not
-be ready yet. `xray.py sched` prints both instructions' dependencies for
-this.
+drafts score 2). (These reasons predate the finding that rank is ignored
+after allocation; func_0203f1f0's "rank" pick is an after-allocation
+program-order tie, below.)
+
+### After-allocation ties traced to the first schedule (census 2026-10-27)
+
+When the after-allocation pass takes the first of a pair only because it
+comes first in program order, that order is the first (before-allocation)
+schedule's output; `xray.py sched` now reports that schedule's pick for
+the pair. Census 2026-10-27 (`build/research/census-0127.tsv`, 207
+unmatched): 20 of the 76 schedule drafts have such a tie (25 blocks). The
+first schedule's reason: lower rank 12, a tie there too 3, the two in
+different blocks merged later 2, height 1, deadline 1, register pressure
+1, second not ready 1; in 4 (func_020a652c, func_ov007_02139b10 x3)
+allocation added the first instruction (a spill store, `add rN, sp, #8`).
+
+Rank 0 (pcode flag 0x10) was a register copy `mov rX, rY` in every case
+seen: the first of the pair in func_02041af8 (0xb8), func_ov003_02137820
+(0x26c) and func_ov004_02136d70 (0x634), and the coalesced copy in
+func_0203f1f0. Lowest rank wins a first-schedule tie, so such a copy goes
+before a tied constant or ALU instruction. In func_ov003_02137820 the
+ROM puts `mov r2, #1` before `mov r3, r0` (the copy of arg 0's 0 into
+arg 3) only in the first of three `x->f = func_020a41dc(0, X, n, 0)`
+calls; the other two match. Asked mwccarm-rnd what sets flags 0x10 and 2.
+
+Signedness of call arguments (2026-10-27): func_020c52a0 matches with
+its extern for func_020c0fa0 declaring the third parameter `s32`, as the
+callee defines it (the draft had `u32`, so CSE made a conversion
+temporary for `m` that took a spill slot), plus `q` declared last
+(`docs/research/mwccarm-guide-cases.md`); `u32 m` with `q` last also
+matches. Each edit alone makes it worse (7 -> 26). Trials over the
+census-0127 drafts, none of which found another such case:
+
+- 43 drafts pass a local to a parameter of the other signedness;
+  flipping each such local alone (68 variants): none better.
+- 151 drafts declare a matched callee's integer parameter differently
+  from its definition (143 in signedness at the same width, mostly s32
+  vs u32). The definitions' types for all of a draft's externs at once:
+  1 better (func_ov004_02139840 36 -> 35), 59 worse, 91 same. Same-width
+  signedness only: 0 better, 15 worse, 128 same.
+- Pairs of one local's signedness flip and one declaration moved first
+  or last, in the 83 same-shape and moved-only drafts (14826 variants):
+  only func_020c52a0's old draft and func_ov008_02134fe0 (71 -> 61), where
+  `u32 t` -> `s32 t` alone gives the gain. A paired search mode would
+  not pay.
+
+- func_0203f1f0 (score 2): the first schedule takes `and r2, r1, #1` over
+  `mov sl, #0` on its deadline, with height 5 through a copy (rank 0) that
+  coalescing later removed. Inlining `w = v & 1` removes the copy and
+  gives the ROM's order there, but the multiply is then selected as
+  `lsl #31` / `lsr #27` (score 3); `(u8)(v & 1) * 16` keeps the copy (2).
+- A tie in the first schedule follows source order in func_0204e4ac:
+  `r6 = e[2]; lr = e[1];` gives the ROM's 0x258-0x268 exactly (the score
+  rises 28 -> 33 through register numbering elsewhere). In func_020866b4
+  swapping either macro's two byte-extract statements changed nothing.
 
 ## Release build has no listing
 

@@ -9,12 +9,17 @@
 Auto-analysis runs with "Non-Returning Functions - Discovered" off
 (tools/ghidra/NoNonReturning.java): it marked memset-like helpers as never
 returning and cut callers' pseudocode at the call ("WARNING: Subroutine
-does not return"). DecompileFunctions.java also clears any such flag.
+does not return"). DecompileFunctions.java also clears any such flag, sets
+each function's body to its symbols.txt extent (analysis split some at a
+loop label into a fake FUN_ called through a CALL_RETURN branch override)
+and clears such overrides on branches that stay inside the extent.
 
 Builds the ELFs with tools/mkelf.py, imports each into a persistent headless
 Ghidra project (build/ghidra/project; auto-analysis runs once per module and
 is reused afterwards), then decompiles with tools/ghidra/DecompileFunctions.java.
-ITCM functions are covered by the `main` module's ELF.
+ITCM functions are covered by the `main` module's ELF. Ghidra refuses a project
+path with an element starting with a dot (a worktree under ~/.codex), so there
+the main checkout's project is used instead. Exits 1 if any module failed.
 
 Needs Ghidra 12.1.x with native binaries for this host and JDK 21:
 GHIDRA_INSTALL_DIR (default ~/Applications/ghidra_12.1.4_PUBLIC); set
@@ -36,8 +41,27 @@ from match import ROOT, load_symbols, matched_functions, module_dirs  # noqa: E4
 
 GHIDRA = Path(os.environ.get("GHIDRA_INSTALL_DIR", Path.home() / "Applications/ghidra_12.1.4_PUBLIC"))
 WORK = ROOT / "build" / "ghidra"
-PROJECT = WORK / "project"
 OUT = WORK / "c"
+
+
+def _dotted(p: Path) -> bool:
+    return any(part.startswith(".") for part in p.parts)
+
+
+def _project_dir() -> Path:
+    """build/ghidra/project, or the main checkout's when this path has a dot element."""
+    own = WORK / "project"
+    if not _dotted(own):
+        return own
+    common = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--git-common-dir"],
+                            capture_output=True, text=True).stdout.strip()
+    alt = (ROOT / common).resolve().parent / "build" / "ghidra" / "project"
+    if common and not _dotted(alt):
+        return alt
+    sys.exit(f"Ghidra rejects {own} (a path element starts with a dot) and no main checkout fallback was found")
+
+
+PROJECT = _project_dir()
 
 
 def headless(elf: Path, listfile: Path, log: Path, reanalyze: bool = False) -> int:
@@ -55,7 +79,7 @@ def headless(elf: Path, listfile: Path, log: Path, reanalyze: bool = False) -> i
 
 
 def _in_project(program: str) -> bool:
-    marker = WORK / "imported.txt"
+    marker = PROJECT.parent / "imported.txt"
     return marker.exists() and program in marker.read_text().split()
 
 
@@ -74,27 +98,35 @@ def main(argv: list[str]) -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     syms = load_symbols()
     done = set() if every else matched_functions()
+    failed = []
     for mod in mods:
         covers = ["main", "itcm"] if mod == "main" else [mod]
-        names = sorted(s.name for s in syms.values()
-                       if s.kind == "function" and s.module in covers and s.name not in done)
+        funcs = sorted((s for s in syms.values()
+                        if s.kind == "function" and s.module in covers and s.name not in done),
+                       key=lambda s: s.name)
+        names = [s.name for s in funcs]
         if not names:
             continue
         elf = mkelf.OUT / f"{mod}.elf"
         if not elf.exists():
             mkelf.build(mkelf.BASE_MODULES + ([] if mod == "main" else [mod]), elf)
         listfile = WORK / f"{mod}.list"
-        listfile.write_text("\n".join(names) + "\n")
+        listfile.write_text("".join(f"{s.name} {s.addr:x} {s.size:x}\n" for s in funcs))
         log = WORK / f"{mod}.log"
         t = time.monotonic()
         rc = headless(elf, listfile, log, reanalyze)
         tail = [l for l in log.read_text().splitlines() if "decompiled" in l]
         print(f"{mod}: {len(names)} functions, rc {rc}, {time.monotonic() - t:.0f}s; {tail[-1].strip() if tail else 'see ' + str(log)}")
-        if rc == 0:
-            marker = WORK / "imported.txt"
+        if rc != 0:
+            failed.append(mod)
+        else:
+            marker = PROJECT.parent / "imported.txt"
             prev = marker.read_text().split() if marker.exists() else []
             if elf.name not in prev:
                 marker.write_text(" ".join(prev + [elf.name]))
+    if failed:
+        print(f"failed: {' '.join(failed)} (see build/ghidra/MODULE.log)", file=sys.stderr)
+        return 1
     return 0
 
 

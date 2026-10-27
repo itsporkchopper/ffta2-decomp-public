@@ -1,8 +1,9 @@
 #include "types.h"
+#pragma opt_propagation off
 
 typedef struct { s32 x, y, z, w; } V;
 
-extern s32 func_02002b70(s32);
+extern u32 func_02002b70(s32);
 extern s32 _s32_div_f(s32, s32);
 
 void func_02036690(V *a, V *b, V *out, s32 n, s32 t) {
@@ -12,11 +13,15 @@ void func_02036690(V *a, V *b, V *out, s32 n, s32 t) {
 body:
     {
         s32 x, y, z, q, s;
-        s32 k = (s32)((u32)b->x * (u32)m);
+        u32 bx = (u32)b->x;
+        u32 ax = (u32)a->x;
+        s32 k = (s32)(bx * (u32)m);
+        u32 az;
         b++;
         y = (s32)((u32)a->y * (u32)t + (u32)k) >> 12;
-        x = (s32)((u32)a->x * (u32)t + (u32)k) >> 12;
-        z = (s32)((u32)a->z * (u32)t + (u32)k) >> 12;
+        x = (s32)(ax * (u32)t + (u32)k) >> 12;
+        az = (u32)a->z;
+        z = (s32)(az * (u32)t + (u32)k) >> 12;
         s = (s32)((u32)x * (u32)x);
         s = (s32)((u32)y * (u32)y + (u32)s);
         s = (s32)((u32)z * (u32)z + (u32)s);

@@ -8,14 +8,15 @@ void func_02036590(P *in, P *out, Q *p, s32 n) {
     goto cond;
 body:
     {
-        u32 px = p->x;
-        u32 py = p->y;
         u32 a = in->x;
         u32 s = p->s;
-        u32 b = in->y;
         u32 m = a * s;
+        u32 px = p->x;
+        u32 b = in->y;
+        u32 sx = px + (m >> 12);
         u32 c = b & 0xfffff;
-        out->x = px + (m >> 12);
+        u32 py = p->y;
+        out->x = sx;
         out->y = c + py;
     }
     i++;
