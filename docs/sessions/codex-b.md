@@ -5,12 +5,12 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Active on agent/codex-b; root is read-only; existing worker and inbox listener remain assigned.
 - Sole claim: batch 998, twelve far functions; evidence is build/reports/round_990_1013/998/.
 - Eight of twelve independently audited and source-committed; all are unmatched.
-- Retained scores: 22/exact, 63/restored exact, 24/exact, 33/exact, 35/four bytes short, 99/four bytes short, 25/exact.
+- Retained raw scores in order: 22, 63, 24, 33, 35, 99, 25, 26; fifth/sixth are four bytes short.
 - Sixth func_0203f708 deliberately costs three raw points (96 to 99) for explicit native word arithmetic.
 - All eight required invocations closed naturally; exact times/counts and process closure are in per-function results.
 - Eighth func_020437f0 retained raw 26/exact, source 86167a89. Its pass naturally exhausted in 7.281 seconds/60 new.
-- Current: ninth func_02045218 integer arithmetic and 12-byte cell/seven-word ABI review.
-- No search or landing running at this checkpoint; canonical report/records follow all twelve members.
+- Current: ninth func_02045218 approved d0a9f446 at raw 35/exact; default 600/j2 search active.
+- Ninth search PGID 28065, wrapper session 85588; no landing running. Tenth intake is read-only.
 - Main a0798dc3 is merged; all claimed source hashes and incoming external source/records preserved.
 - Read new first-schedule/rank research and search/xray/trial changes; Python 3.9 targeted tests: ten pass.
 - Frozen values now cannot merge into unfrozen survivors. Recompute each actual parser/mutator scope.
