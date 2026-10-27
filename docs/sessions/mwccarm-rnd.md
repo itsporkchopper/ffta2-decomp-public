@@ -18,7 +18,6 @@
 - Corrected q2: named56 via ExpandIR22 to call139; first505100 forwards4 loads.
 - Register121 is p->y(v47); r7 isv50. Retention differs at reset region roots.
 - Parent neutral boundary plus independent semantic audit: privatefece5b0.
-- Memory/forwarding negatives: private2ae338c/4491d3b; rejected routes preserved.
 - Queue7 tails complete: inputff8b20c, rankae7ff5e, copy-splitaef086a.
 - Copies gone beforefirstDAG add0 height; raw>100 split atO4 changes selectorpath.
 - Queue8 DONE within subset: privateb9cece9;23 neutral pairs,3 regressions pass.
@@ -30,8 +29,9 @@
 - Public queue1-9 results landed; latestbf894e1e, restored guide recipes5d966321.
 - Queue10 DONE: privatef1e5447;13neutralTUs/493blocks,3971queries,14103attempts.
 - Memory audit strips31307records unchanged;7tests+C11 and12sourceidentities pass.
-- Queue11 ACTIVE primary: pre-allocation coalescing; Queue12 queued: strength reduction.
-- New source models private; parent neutrality/replay/audit before public findings.
+- Queue11 DONE: private9f9ca63;5neutralTUs/91scans/2347decisions,8tests+C11.
+- Independent audit fixed endpoint bounds; valid predictions unchanged.
+- Queue12 ACTIVE primary: strength reduction;6 parent neutral TUs, replay pending.
 - Parent proof records: private evidence/*-parent-verification.json.
 - Shared launcher defaults PC53 after approvedaf9; PC64 is an experiment override.
 - Deliver validated recipes/models/hooks to rnd; coordinator lands public branch.
