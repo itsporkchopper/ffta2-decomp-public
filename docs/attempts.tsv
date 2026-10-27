@@ -201,3 +201,4 @@ func_020743ac	2026-10-27	3	v2	990	PostRA parameter normalization/spill order com
 func_0207680c	2026-10-27	2	v2	990	x reload fills y-load latency before spill. Safe narrow-y control spills full-width frontend temporary with disjoint alias, adds no desired edge and worsens slots/score.
 func_02076bb8	2026-10-27	2	v2	990	PostRA LSL/store tie favors LSL uncovered1 over store0. Coordinate/scoped-result/full-width controls negative; ABI and call arguments retained.
 func_0203f708	2026-10-27	101	v2	-	rnd's type-mode lead (u8 ty0, s8 ty, s16 z -> 85) is unusable: the narrowings truncate real values (same class as func_020508f0's, rejected by codex-b).
+func_020d52e0	2026-10-27	210	v2	-	rnd (multi-name type mode): declarations one per line, xx and xr as s16 (they only hold s16 values): 256 -> 210. Search's u8 ya truncates a computed value; left out (same score).
