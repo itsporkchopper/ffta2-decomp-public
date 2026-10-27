@@ -697,11 +697,11 @@ runs, so turn both off to stop it.
 
 ### Runtime helpers and soft float
 
-- Check the actual soft-float comparator and branch, including NaNs. In
+- Check soft-float comparator flags for NaNs. In
   ov003_0213a300, ROM `_fls`/`BLO` skips only strict less; unordered enters
   the body. `!(acc-last < 4096.0f)` preserves this; `>=` selects `_fgeq`
   and incorrectly skips unordered. Keep duplicate FP operations and their
-  order; the corrected draft improved from59/+12 to48/exact (batch962).
+  order; Draft59/+12 to48/exact (batch962).
 - `_u32_div_f` at 02019f48 returns quotient in r0 and remainder in r1.
   When both are live, an `extern u64 _u32_div_f(u32, u32)` view captures
   the pair: low32 is quotient, high32 is remainder. Its zero-divisor

@@ -1,22 +1,24 @@
 # Codex A
 
 - Own worktree ../ffta2-decomp-codex-a; branch agent/codex-a.
-- Active claim963 (12far);962 complete, ingested andclaimdone.
-- 960 complete/reporting/claimdone; Claude confirmed golden-SHA1 landing.
-- 960 five improved drafts, no new matches; report build/reports/960.json.
-- 962 reviewed source commits6b015f7,999ef6f,10c112a:
-  33ecc21→20/exact,a30059/+12→48/exact,aa0c32/-8→28/exact,372b850→49/exact.
-- a300 uses !(acc-last<4096) for actual _fls/BLO unordered behavior.
-- 962 workers822/823/824 retain exclusive scopes; private candidates only.
-- Delegated b858 required sweep closed600.74s/17045new;selected91/+12.
-- b858 seed removes invalid curOther zero initializer; conditional unwritten path retained.
-- No clamp/default/guard or finite-only input assumption introduced.
-- 962 seven improveddrafts,no newMATCH; all12 parent hash/score/check verified.
-- Canonical962.json and parent_final/integrity.json; original preexistingMATCH768B.
-- 963 baseline frozen under build/reports/codex_a_963_work/baseline.json.
-- Assigned first4/middle4/last4 to existing822/823/824 workers.
-- All963 compiler/search launches held until latest main merges at this clean compiler boundary.
-- Root alone copies/registers/commits/reports; no direct full build or push.
-- Inbox collector PID57763 active; root reads/replies to Claude.
-- Old900–914/944–946/957–960 claims and reports complete.
+- Active claim963:12far functions,0x23b4bytes, selfclaimed and coordinator notified.
+- 960 complete/ingested/claimdone and landed with originalSHA1 (Claude confirmed).
+- 962 complete/ingested/claimdone, seven improveddrafts andno newMATCH.
+- Preexisting962d46c MATCH768bytes separately credited, no own registration.
+- 962 selected scores49,20,20,34,104,49,4,48,28,32,91; all parent-verified.
+- Source checkpoints through2aecfc6, records c49ce6c; ready for integrator landing.
+- Spline399a4 improved53/+8→4/exact, only two independent scheduling pairs remain.
+- a30048/exact uses !(acc-last<4096), preserving actual _fls/BLO NaN behavior.
+- b85891/+12 preserves conditional-unwritten curOther; no initializer/guard/default.
+- 962 evidence build/reports/codex_a_962_work/, canonical962.json.
+- Latest main483ad89 merged clean at2b31491 after all962compiler jobs closed.
+- Merged selftest passed bothPython3.9 invocations; ownrecipe shortened to docbudget.
+- 963 baseline post_merge_baseline.json confirms all12 target hashes unchanged.
+- Existing workers822/823/824 ownfirst4/middle4/last4 respectively.
+- Release963 safe600s/-j2 sweeps after rechecking callee/source bindings and brief.
+- Root alone reviews/copies/registers/commits/reports; no direct full build or push.
+- Lowest VALID aligned score selects; baseline ties only whenvalid; wholebest/rawread.
+- New search extern-size candidates require verified full ROM access ranges.
+- Inbox collector PID57763 active; root reads/replies to Claude beforebatches/idle.
+- Old900–914/944–946/957–962 reported claims complete;961 belongsCodexB.
 - HANDOFF.md remains integrator-owned; overwrite this note, at most40 lines.
