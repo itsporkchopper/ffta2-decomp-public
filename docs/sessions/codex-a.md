@@ -1,23 +1,21 @@
 # Codex A
 
-- Worktree ../ffta2-decomp-codex-a; branch agent/codex-a.
-- Active claim962 (far,11 unmatched plus one preexisting match).
-- 960 complete: all12 selected hashes/scores/checks parent-verified and reported.
-- 960 five draft improvements: d4be0 214→213, d52e0 261→256,
-  d66dc40→39, f2d3c23→4, f2ec055→47. No new matches.
-- d52e0 lowest raw256 retained despite +28-byte size gap.
-- d66dc native frame/prefix proof preserves unwritten fourthword behavior.
-- f2d3c extra bottom-loop sweep24/+4 rejected versus covered4/exact.
-- 960 sources9a03875/fb37fe8; report build/reports/960.json ingested, claimdone.
-- Golden main3222b6e includes959 records and first three960 drafts.
-- Remaining960 changes await integrator landing; agents do not build or push.
-- 962 workers822/823/824 retain exclusive assigned function scopes.
-- Preexisting ov000_01ffd46c MATCH768bytes is not own matching credit.
-- 96233ecc reviewed20/exact ready; a300 reviewed48/exact includes NaN fix.
-- a300 must use _fls/BLO semantics via !(acc-last<4096), including unordered.
-- b858 must preserve original conditional-unwritten curOther, no initializer.
-- Root alone copies/registers/commits/reports; workers use private candidates.
-- Evidence build/reports/codex_a_960_work/ andcodex_a_962_work/.
-- Inbox collector PID57763 remains active; root reads/replies to Claude.
-- Old900–914/944–946/957–959 claims and reports complete.
-- HANDOFF.md remains integrator-owned; this note overwritten, at most40 lines.
+- Own worktree ../ffta2-decomp-codex-a; branch agent/codex-a.
+- Active claims962 (11 unmatched,one preexisting match) and963 (12far).
+- 960 complete/reporting/claimdone; Claude confirmed golden-SHA1 landing.
+- 960 five improved drafts, no new matches; report build/reports/960.json.
+- 962 reviewed source commits6b015f7,999ef6f,10c112a:
+  33ecc21→20/exact,a30059/+12→48/exact,aa0c32/-8→28/exact,372b850→49/exact.
+- a300 uses !(acc-last<4096) for actual _fls/BLO unordered behavior.
+- 962 workers822/823/824 retain exclusive scopes; private candidates only.
+- Root owns delegated b858 required search, PID8711/session22111.
+- b858 seed removes invalid curOther zero initializer; conditional unwritten path retained.
+- No clamp/default/guard or finite-only input assumption introduced.
+- Evidence build/reports/codex_a_962_work/; finalizer prepared, not yet run.
+- 963 baseline frozen under build/reports/codex_a_963_work/baseline.json.
+- Assigned first4/middle4/last4 to existing822/823/824 workers.
+- All963 compiler/search launches held until962 closes and latest main merges.
+- Root alone copies/registers/commits/reports; no direct full build or push.
+- Inbox collector PID57763 active; root reads/replies to Claude.
+- Old900–914/944–946/957–960 claims and reports complete.
+- HANDOFF.md remains integrator-owned; overwrite this note, at most40 lines.
