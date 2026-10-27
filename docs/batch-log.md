@@ -3178,3 +3178,15 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   follow-up. Required per-function coverage and delegated parent results
   remain under codex_a_960_work. Upstream fb4c4 improvement is separate
   from own credit.
+- Batch 962 (far, 1/12): ov000_01ffd46c was already registered
+  MATCH768bytes when claimed; fresh parent check confirms, no new matching
+  credit. Seven improved drafts:33ecc21→20,372b850→49,399a453/+8→4/exact,a
+  30059/+12→48/exact,aa0c32/-8→28/exact,b05434/+20→32/+4,b85896/+12→91/+12
+  . No new matches. All eleven required searches completed or naturally
+  exhausted, with full telemetry and no repeated optional sweeps. a300
+  threshold comparison now preserves actual _fls/BLO unordered behavior
+  through !(acc-last<4096); finite-only >= spelling was invalid. b858
+  retains original conditional-unwritten curOther without an added
+  initializer or guard. Selected source hashes/scores/checks freshly
+  parent-verified; required per-function safe searches, exact closure
+  telemetry and delegated parent b858 proof under codex_a_962_work.
