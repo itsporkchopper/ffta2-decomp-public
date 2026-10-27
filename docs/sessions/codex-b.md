@@ -2,31 +2,25 @@
 
 Coordinator owns reviews, claims, Git, records and authorized gated landings in the 7053 worktree.
 
-- Active on `agent/codex-b`; root is read-only; the existing worker and inbox listener are active.
-- Sole claim: batch 998, twelve far functions, frozen from the authoritative shared batch file.
-- Evidence: build/reports/round_990_1013; membership and initial sources are under 998/.
-- Batch 998: seven of twelve independently audited and source-committed; all remain unmatched.
-- Completed scores: 22/exact, 63/restored exact size, 24/exact, 33/exact, 35/four bytes short, 99/four bytes short.
-- Sixth func_0203f708 explicitly regresses from incoming 96 to 99 while defining native word arithmetic.
-- Its full pass lasted 600.631 seconds, 20,028 new and zero reused; native frame/conditional slots retained.
-- Sixth source commit 5179031e; first five source/evidence commits remain on this branch.
-- Seventh func_02041e88 retained raw 25/exact; address repairs committed ae0a0c29.
-- Its 600-second budget naturally exhausted in 6.599 seconds, 101 new and zero reused.
-- All seven runs are closed; eighth func_020437f0 intake/tool refresh active. No landing active.
-- Begin each function with brief, prior inventory, full ASM/Ghidra, actual ABI and allocation diagnostics.
-- Default far pass: a 600-second budget and two workers; record natural finite exhaustion honestly.
-- Recompute parser/mutator scopes; freeze unsafe domains and params, preserve aliases, slots and events.
-- Keep source, tools and runtime fixed through final validation; capture dependencies and actual binaries.
-- READY_FUNCTION precedes independent exact review, audit and commit; report 998 follows all twelve.
-- Batch 964 landed and pushed as 5f9f790ed496d0b9b9308f1fd559dbc8f21fb48f.
-- ROM SHA-1 verified: 7ec7646c527be6af87e3c7ab0ed454f952842001; candidate audit passed.
-- All twelve source hashes agree in candidate, main, origin and remote; owned landing processes are closed.
-- Batch 964: twelve unmatched, total 384 → 337, zero registrations; records e9c1ef2, report 73fd206d.
-- Its evidence and immutable history remain under build/reports/round_966_989.
-- Earlier 961/970/971/980 and original reports/four near matches are landed; do not re-ingest them.
-- Main ae4e6240 merged; external 020c4f6c source/records preserved and caller-contract doc read.
-- Approved default53 wibo, current xray and Ghidra tools remain unchanged.
-- Use FFTA2_GHIDRA_PROJECT for a private visible project path; never write protected main's cache.
-- Worker never edits Git, docs, config, tools or claims. Source and records/session commits stay separate.
-- HANDOFF is main-owned. No direct full build or push; authorized land.sh owns gated integration.
-- Self-claim eligible work, inform Claude and request work before idle if the queue is empty.
+- Active on agent/codex-b; root is read-only; existing worker and inbox listener remain assigned.
+- Sole claim: batch 998, twelve far functions; evidence is build/reports/round_990_1013/998/.
+- Seven of twelve independently audited and source-committed; all are unmatched.
+- Retained scores: 22/exact, 63/restored exact, 24/exact, 33/exact, 35/four bytes short, 99/four bytes short, 25/exact.
+- Sixth func_0203f708 deliberately costs three raw points (96 to 99) for explicit native word arithmetic.
+- All seven required invocations closed naturally; exact times/counts and process closure are in per-function results.
+- Current: eighth func_020437f0 intake and exact arithmetic review, incoming score 26/exact.
+- No search or landing running at this checkpoint; canonical report/records follow all twelve members.
+- Main a0798dc3 is merged; all claimed source hashes and incoming external source/records preserved.
+- Read new first-schedule/rank research and search/xray/trial changes; Python 3.9 targeted tests: ten pass.
+- Frozen values now cannot merge into unfrozen survivors. Recompute each actual parser/mutator scope.
+- Each far pass uses default 600-second budget/two workers; report finite natural exhaustion honestly.
+- Keep source, recursive tools and actual binaries fixed through final validation; default53, no override.
+- Preserve full-word inputs, observable store/load order, public layouts and inherited conditional slots.
+- Worker owns source/evidence/report only; coordinator fresh-audits and commits exact completed paths.
+- Finish 998, digest-bind report, ingest/prune idempotently, mark done, then run authorized gated landing.
+- Next work comes only from authoritative claims; notify Claude and request work before idle.
+- Previous batch 964 landed/pushed 5f9f790ed496d0b9b9308f1fd559dbc8f21fb48f.
+- Golden ROM SHA-1 verified: 7ec7646c527be6af87e3c7ab0ed454f952842001; all twelve source hashes preserved.
+- Earlier 961/970/971/980 and original reports/four near matches are landed; do not re-ingest old scopes.
+- HANDOFF is main-owned. Session overwrite stays at most 40 lines. No direct full build or push.
+- Use FFTA2_GHIDRA_PROJECT for a private visible project; never write protected main's cache.
