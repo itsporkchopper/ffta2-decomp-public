@@ -276,13 +276,9 @@ runs, so turn both off to stop it.
 - Loops: two loops sharing one index register need one reused counter
   (batch 419); branch-local counters from the shared zero
   (`j2 = k; i2 = k;`) plus a declaration x pragma climb (batch 433).
-- Rotated temps in a loop with the instruction order already right:
-  func_02036590 matched with all reads done first, one u32 local per
-  value in the order a=in.x, s=p.s, m=a*s, px=p.x, b=in.y,
-  sx=px+(m>>12), c=b&mask, py=p.y, then the stores (mwccarm-rnd
-  predicted that order from the allocator's captured graph).
-  func_02036690 (same loop shape) also matched by staging its inputs in
-  u32 locals with propagation off; see its source.
+- Rotated loop temps, instruction order already right: stage each read
+  in its own u32 local, all reads before the stores, propagation off,
+  then vary the read order (sources: func_02036590, func_02036690).
 
 ### Register swap under opt_lifetimes off
 
