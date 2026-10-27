@@ -4,7 +4,7 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 
 - Active after explicit user resume on 2026-10-27; branch `agent/codex-b`; root is read-only.
 - Sole claim: batch 964, twelve far functions; frozen membership in round_966_989/964/baseline_manifest.json.
-- Eight of twelve READY, independently audited and committed; no new matches or registrations.
+- Nine of twelve READY, independently audited and committed; no new matches or registrations.
 - a670: unchanged 27/exact, dfd4b8e; a7ac: incoming 10 → 6/exact, 152c4cf.
 - aad0: unchanged 29/exact, 2a87238; b74c: incoming external 2/exact, 3328968.
 - First four requested 600-second passes exhausted naturally; exact durations/provenance remain in each result.
@@ -13,8 +13,9 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Sixth full-word parameter-copy probe tied with identical bytes and relocations; rejected.
 - Seventh ov005/02136e74 is unchanged 25/exact; natural finite search exhausted in 7.867 seconds.
 - Eighth ov006/0213365c retained 6a1f: 33 → 27, size -12 → exact; full 600.715-second pass closed.
-- Ninth ov006/021345b8: cast seed 28 → 23/exact; bounded i:u8 seed b203 improves further to 16/+4.
-- Ninth preserves all five volatile halfword events; refreshed scope/captures precede its required run.
+- Ninth ov006/021345b8 retained c091: 28 → 6, size -4 → +4; finite search 56.197 seconds.
+- Ninth retains all five volatile halfword events; full-width counter pairing regressed and was rejected.
+- Tenth ov006/02135db8 intake is active at 28/exact; no search or landing is running.
 - No completed search is repeated. Full-word handles, spare and callback-visible reload/store order remain protected.
 - Main 4cd9adb merged: shared wibo now defaults to 53-bit x87 precision; history/cache keys include the mode.
 - Plain builtin integer declarations now receive type variants; actual scopes must be rechecked after this merge.
