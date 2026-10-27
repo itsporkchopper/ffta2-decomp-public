@@ -228,15 +228,41 @@ def _pool_diff(rom_pool: dict, our_pool: dict) -> str:
     return s
 
 
+def ldm_note(rom: list, ours: list, groups: list) -> str:
+    """Where one side merges loads/stores into ldm/stm and the other keeps
+    separate ldr/str from the same base: the merge condition (mwccarm-rnd,
+    post-allocation peephole 0x58c2d0): physical registers strictly
+    increasing with the addresses, same base, adjacent words, no volatile
+    access."""
+    def side(seq, ops, k1, k2):
+        return [seq[k][1] for tag, i1, i2, j1, j2 in ops if tag != "equal"
+                for k in range(*((i1, i2) if k1 else (j1, j2)))]
+    for g in groups:
+        r, o = side(rom, g, True, None), side(ours, g, False, None)
+        for multi, singles, who in ((o, r, "ours"), (r, o, "the ROM")):
+            for t in multi:
+                m = re.match(r"(ldm|stm)\w*\s+(r\d+|fp|ip|sl|lr)!?,", t)
+                if not m:
+                    continue
+                one = "ldr" if m.group(1) == "ldm" else "str"
+                if sum(1 for u in singles if re.match(rf"{one}\s+\w+,\s*\[{m.group(2)}\b", u)) >= 2:
+                    return (f"{who} merges {one}s into {m.group(1)} [{m.group(2)}]: the merge needs registers "
+                            f"increasing with the addresses and no volatile access")
+    return ""
+
+
 def summary(func: str, src: Path | None, mwcc: str) -> str:
     """One line for brief: runs, mnemonic counts, pool difference."""
-    _, _, _, rom_pool, our_pool, _, groups, counts, _, _ = analyse(func, src, mwcc)
+    _, rom, ours, rom_pool, our_pool, _, groups, counts, _, _ = analyse(func, src, mwcc)
     if not groups:
         s = "same shape (registers and stack slots ignored)"
     else:
         moved = sum(c for (m, side), c in counts.items() if side == 2)
         s = f"{len(groups)} run(s); not in the other side, ROM/ours: {_by_mnemonic(counts, 6) or 'none'}" \
             + (f"; {moved} moved" if moved else "")
+        n = ldm_note(rom, ours, groups)
+        if n:
+            s += "; " + n
     p = _pool_diff(rom_pool, our_pool)
     return s + ("; " + p if p else "")
 
