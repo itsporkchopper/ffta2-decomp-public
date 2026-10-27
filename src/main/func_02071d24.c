@@ -34,6 +34,7 @@ s32 func_02071d24(s32 a, s32 b, u16 c, u16 d, s32 e, s32 f, s32 g, s32 h, s32 i,
 {
     u32 tabB[12];
     u32 tabA[12];
+    s32 callback_base;
     s32 p328;
     s32 p1b8;
     s32 ii;
@@ -55,14 +56,14 @@ s32 func_02071d24(s32 a, s32 b, u16 c, u16 d, s32 e, s32 f, s32 g, s32 h, s32 i,
     n = 0;
     mode = func_020a0788();
     if (func_02048e08(d) != 0) return 1;
-    *out = 0;
-    func_0203a770(*(s32 *)(a + 0xc000 + 0x4a4), 0x10);
+    *(volatile u32 *)out = 0;
+    func_0203a770(*(s32 *)(a + 0xc000u + 0x4a4), 0x10);
     rec = func_020cb068(d);
     idx = i;
     n = func_02045f50(0, b, c, d, idx, e, f, (s8)g, (s8)h);
     if (n == 0) return 0;
     if (func_020470b4(d) != 0) return 1;
-    buf = func_020427d8(n * 2);
+    buf = func_020427d8(n * 2u);
     func_02045f50(buf, b, c, d, idx, e, f, (s8)g, (s8)h);
     s34 = 0;
     s38 = 0;
@@ -71,18 +72,19 @@ s32 func_02071d24(s32 a, s32 b, u16 c, u16 d, s32 e, s32 f, s32 g, s32 h, s32 i,
     r11 = 0;
     if (mode == 1 || mode == 4) func_020a0798(4);
     else func_020a0798(s34);
-    p1b8 = a + 0x1b8;
+    p1b8 = a + 0x1b8u;
     idx = 0;
     s24 = idx;
-    p328 = a + 0x328;
+    p328 = a + 0x328u;
     kk = k;
     ii = i;
+    callback_base = (s32)((u32)a + 0xc000u);
     goto lc;
 lb:
     {
-        ent = func_0205d784(p1b8 + 0x9c00, buf[idx].x, buf[idx].y);
+        ent = func_0205d784(p1b8 + 0x9c00u, buf[idx].x, buf[idx].y);
         {
-            void *p = func_020fae00(p328 + 0xc400, buf[idx].x, buf[idx].y);
+            void *p = func_020fae00(p328 + 0xc400u, buf[idx].x, buf[idx].y);
             if (p != 0) {
                 u32 *q = func_020fad98(p);
                 BOOL bb = (func_020b4e18(b, 8) & 1) != 0;
@@ -96,7 +98,7 @@ lb:
         }
         r7 = 0;
         if (kk != 0) {
-            if (func_0209877c(b, func_020475bc((s8)(buf[idx].x - e), (s8)(buf[idx].y - f))) != 0) r7 = 1;
+            if (func_0209877c(b, func_020475bc((s8)(buf[idx].x - (u32)e), (s8)(buf[idx].y - (u32)f))) != 0) r7 = 1;
         } else if (ii == 1 || (g == buf[idx].x && h == buf[idx].y)) {
             s32 t;
             if (ent == 0) t = 0;
@@ -104,7 +106,7 @@ lb:
             r7 = func_02071c1c(a, d, b, t);
             s24 = (u8)(s24 + 1);
             if (s24 >= 8) {
-                (*((Hd *)(a + 0xc000))->p->f)(1);
+                (*((Hd *)callback_base)->p->f)(1);
                 s24 = 0;
             }
         }
