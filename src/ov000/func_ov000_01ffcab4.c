@@ -162,8 +162,12 @@ void func_ov000_01ffcab4(Src *p, u32 a1, u16 *a2, u32 a3, s32 *a4, u32 a5, u32 a
     r4->f88 = pk(a4[10], a4[9]);
     r4->f90 = a2[9] | ((u32)a2[10] << 16);
     r4->f94 = a2[11];
-    r4->f98 = data_027e1174[0];
-    r4->f9c = data_027e1174[1];
+    {
+        u32 e0 = data_027e1174[0];
+        u32 e1 = data_027e1174[1];
+        r4->f98 = e0;
+        r4->f9c = e1;
+    }
     do { } while (func_020050fc(&t, &q) != 0);
     func_ov000_01ffaecc(r4, 0xa0, t.c - a6);
     do { } while (func_02004f78((u8 *)r4 + 0x14) != 0);
