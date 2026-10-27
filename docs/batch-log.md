@@ -3345,3 +3345,17 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   (b3cf8). func_020c52a0 was already registered in delinks.txt when this
   batch started (check MATCH with no change); the batch list was stale for
   it.
+- Batch 1004 (far-big, 0/1): Under opt_lifetimes off, block-scoped locals
+  that live across a call are cross-block vregs: moving their declarations
+  to function level before a loop counter renumbers them above it and
+  recolours the loop (func_020264fc k/g/bl before oi: 113->102); two
+  same-named block locals that both cross calls can be merged into one
+  function-level local to fix a swap (d: ->97). A loop counter whose body
+  has a store after a call in two or more if-blocks is renamed by CSE to
+  an @ temp with the lowest vreg number (common_subs off keeps the name);
+  no declaration order or reuse can then number it above codegen temps
+  (func_020264fc cleanup loop). ldm/ldmib merging runs after allocation
+  and needs registers increasing with address, so a ldmib on the wrong
+  pair is a register problem; with ROM registers fed to
+  xray.after_allocation the ROM's post-RA order can be checked as a fixed
+  point (func_020264fc case-2 tail reproduced from mla y on).

@@ -69,6 +69,9 @@ extern s32 _s32_div_f(s32, s32);
 
 void func_020264fc(void)
 {
+    u32 k;
+    u8 g;
+    u8 bl;
     u32 key;
     u8 n;
     u8 oi;
@@ -77,8 +80,8 @@ void func_020264fc(void)
     u32 sp8;
     u32 i;
     u8 *base;
-    u32 k;
     u32 cnt;
+    s32 d;
 
     func_02036c8c(2);
     func_020304b8(4);
@@ -206,12 +209,12 @@ void func_020264fc(void)
         eb:
             {
                 s32 dt = data_0211bf80;
-                s32 a = dt * data_02128344[oi].v + data_02128348[oi].v;
-                s32 b = dt * data_0212834c[oi].v + data_02128350[oi].v;
+                s32 a = dt * *(volatile s32 *)&data_02128344[oi].v + data_02128348[oi].v;
+                s32 b = dt * *(volatile s32 *)&data_0212834c[oi].v + data_02128350[oi].v;
                 s32 c = dt * data_02128354[oi].v + data_02128358[oi].v;
-                s32 d = dt * data_0212835c[oi].v + data_02128360[oi].v;
-                data_02128348[oi].v = a;
+                d = dt * data_0212835c[oi].v + data_02128360[oi].v;
                 data_02128350[oi].v = b;
+                data_02128348[oi].v = a;
                 data_02128358[oi].v = c;
                 data_02128360[oi].v = d;
                 func_0205e984(active, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
@@ -229,8 +232,8 @@ void func_020264fc(void)
                     {
                         u16 col = data_02128590[oi].h[k];
                         u8 r = col & 0x1f;
-                        u8 g = (col & 0x3e0) >> 5;
-                        u8 bl = (col & 0x7c00) >> 10;
+                        g = (col & 0x3e0) >> 5;
+                        bl = (col & 0x7c00) >> 10;
                         data_02128588[oi].v[k].x = (data_0212858c[oi].v[k].x - (r << 12)) / data_02128340.h0;
                         data_02128588[oi].v[k].y = (data_0212858c[oi].v[k].y - (g << 12)) / data_02128340.h0;
                         data_02128588[oi].v[k].z = (data_0212858c[oi].v[k].z - (bl << 12)) / data_02128340.h0;
@@ -296,7 +299,6 @@ void func_020264fc(void)
                 s32 a = data_02128340.w[4] * dt + data_02128340.w[5];
                 s32 b = data_02128340.w[12] * dt + data_02128340.w[13];
                 s32 c = data_02128340.w[20] * dt + data_02128340.w[21];
-                s32 d;
                 u16 col;
                 data_02128340.w[5] = a;
                 data_02128340.w[13] = b;
