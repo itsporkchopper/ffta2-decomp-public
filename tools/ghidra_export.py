@@ -19,7 +19,8 @@ Ghidra project (build/ghidra/project; auto-analysis runs once per module and
 is reused afterwards), then decompiles with tools/ghidra/DecompileFunctions.java.
 ITCM functions are covered by the `main` module's ELF. Ghidra refuses a project
 path with an element starting with a dot (a worktree under ~/.codex), so there
-the main checkout's project is used instead. Exits 1 if any module failed.
+the main checkout's project is used instead; FFTA2_GHIDRA_PROJECT=DIR names
+another project directory. Exits 1 if any module failed.
 
 Needs Ghidra 12.1.x with native binaries for this host and JDK 21:
 GHIDRA_INSTALL_DIR (default ~/Applications/ghidra_12.1.4_PUBLIC); set
@@ -49,7 +50,9 @@ def _dotted(p: Path) -> bool:
 
 
 def _project_dir() -> Path:
-    """build/ghidra/project, or the main checkout's when this path has a dot element."""
+    """$FFTA2_GHIDRA_PROJECT, build/ghidra/project, or the main checkout's when this path has a dot element."""
+    if os.environ.get("FFTA2_GHIDRA_PROJECT"):
+        return Path(os.environ["FFTA2_GHIDRA_PROJECT"]).resolve()
     own = WORK / "project"
     if not _dotted(own):
         return own
