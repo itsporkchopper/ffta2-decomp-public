@@ -21,7 +21,7 @@ static inline void G3_Vtx(s16 x, s16 y, s16 z) { REG(0x400048c) = (u32)(u16)x | 
 
 extern u8 data_0211c390[];
 extern struct { u16 a; u16 b; } data_021299e0;
-extern const s16 data_02114774[];
+extern const s16 data_02114774[8192];
 extern u8 *func_020a370c(void *p);
 extern u16 *func_020a38e8(u8 *p, s32 n);
 extern s32 func_020a37dc(u8 *p, s32 n);
