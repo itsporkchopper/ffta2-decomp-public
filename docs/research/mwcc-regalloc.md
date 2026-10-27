@@ -463,7 +463,10 @@ census-0127 drafts, none of which found another such case:
   func_ov004_02135ca4, func_ov004_0213932c; 5 needed the split); 6
   truncate real values (e.g. `u8 xe` zeroes `(x0 + w) << 12`, `s8 idx`
   from a byte load). A lower non-matching score from a narrowing is a
-  lead to check, not a gain; search now names narrowed locals.
+  lead to check, not a gain; search now names narrowed locals. Checking
+  values is not enough: a narrow local promotes to signed int, so
+  func_ov000_01ffcab4's `u8 al` needed `(u32)al << 24` (codex-b; same
+  code); search flags such shifts.
 
 - func_0203f1f0 (score 2): the first schedule takes `and r2, r1, #1` over
   `mov sl, #0` on its deadline, with height 5 through a copy (rank 0) that
