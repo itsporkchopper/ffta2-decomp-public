@@ -61,7 +61,10 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
         kb:
             {
                 E *ent = (E *)(Q + 0x114) + k;
-                s32 j, x, n, i;
+                s32 j;
+                s32 x;
+                s8 n;
+                s32 i;
                 flag18 = 0;
                 if (ent->active == 0) goto kn;
                 func_020b2910(self);
@@ -165,7 +168,7 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
                     {
                         u8 *e = Q + i * 8;
                         s32 xx = *(s32 *)(e + 0x7a4);
-                        s32 fl = *(s8 *)(e + 0x7a8);
+                        u8 fl = *(s8 *)(e + 0x7a8);
                         u32 tex;
                         s32 pl;
                         if (fl == 0) {

@@ -94,7 +94,7 @@ void func_ov000_01ffcab4(Src *p, u32 a1, u16 *a2, u32 a3, s32 *a4, u32 a5, u32 a
 {
     Cmd *r4;
     u32 flag = 0;
-    u32 al;
+    u8 al;
     s16 x, y;
     u32 q;
     Tmp t;
