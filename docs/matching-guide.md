@@ -281,9 +281,8 @@ runs, so turn both off to stop it.
   value in the order a=in.x, s=p.s, m=a*s, px=p.x, b=in.y,
   sx=px+(m>>12), c=b&mask, py=p.y, then the stores (mwccarm-rnd
   predicted that order from the allocator's captured graph).
-  func_02036690 matched the same way: the ax load before the y
-  multiply-accumulate, the b->x product repeated in each sum, the az
-  load just before the z one, with propagation off.
+  func_02036690 (same loop shape) also matched by staging its inputs in
+  u32 locals with propagation off; see its source.
 
 ### Register swap under opt_lifetimes off
 
