@@ -48,6 +48,14 @@ sys.path.insert(0, str(ROOT / "tools"))
 from configure import CC_FLAGS, compiler_overrides, include_dirs  # noqa: E402
 
 
+def asm_functions() -> set[str]:
+    """Names in tools/asm_functions.txt: hand-written assembly, never
+    decompiled."""
+    f = ROOT / "tools/asm_functions.txt"
+    return {l.split("#")[0].strip() for l in f.read_text().splitlines()
+            if l.split("#")[0].strip()} if f.exists() else set()
+
+
 def compiler_for(func: str) -> str:
     """mwccarm version for FUNC: $MWCC if set, else tools/compiler_overrides.txt,
     else MWCC_DEFAULT."""

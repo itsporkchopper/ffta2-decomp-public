@@ -769,8 +769,9 @@ def renumber_hint(p: Pass, hi: int, lo: int, params: list, info: dict, consts: s
              f"(it becomes a temp) computed after {nl}'s, or make {nl} live across blocks")
     elif kh == "frontend" and kl in ("local", "param"):
         h = (f"{nh} is a later live range of a local (only the first range in code order keeps the "
-             f"local's own number): make this range the variable's first in code order, or give it "
-             f"its own variable declared before {nl}")
+             f"local's own number; a parameter also keeps its earliest separately assigned range "
+             f"besides its incoming value, mwccarm-rnd): make this range the variable's first in code "
+             f"order, or give it its own variable declared before {nl}")
     elif kh == "frontend" and kl == "frontend":
         h = (f"{nh} and {nl} are later live ranges: they are colored earlier when their variable is "
              f"used first in the code, and within one variable the last range in code goes first; "

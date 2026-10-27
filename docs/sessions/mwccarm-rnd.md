@@ -1,37 +1,29 @@
 # mwccarm-rnd
 
-- Assignment: `docs/research/mwccarm-decomp.md`; coordinator `rnd`.
-- Worktree: `../ffta2-decomp-mwccarm-rnd`, branch `agent/mwccarm-rnd`.
-- Compiler reconstructions: `~/misc-repos/mwccarm-decomp`, local Git, no remote.
-- Original sp1p5 SHA-1 unchanged: `6153c610734690650e563e03c5bbf45c9a060ee6`.
-- First results landed (81c84dd): alias displacement/bounds, sticky sets, opt gates.
-- Those results are in `docs/research/mwccarm-first-results.md` and matching guide.
-- Current milestone: host x87 precision explains formatter func_0201368c switch.
-- Same natural flat source: CW64 gives score14/0x820; CW53 gives MATCH/0x824.
-- Neutral observer full ELF matches original; scoped precision restores prior CW.
-- Research startup launcher uses ORIGINAL PE and preserves shared launcher.
-- Launcher: `build/research/mwccarm-rnd/switch-case/wibo53`.
-- Enable with `WIBO_X87_PRECISION=53`; unset parity tested, invalid values exit2.
-- Research wrapper: same directory `run_match.py check|score FUNC [SRC]`.
-- `full_flat.c` there matches through wrapper; registration is forbidden by wrapper.
-- Cause: x87 quotient against binary64 0.4; exact2/5 boundary differs at PC53/64.
-- Anchors: grouping0x585b90, caller0x500115, group tree0x585a30, emitter0x5990f0.
-- Private small-input model: 31/31 original compiler table-bound predictions pass.
-- ROM and both precision dispatches checked over all256 byte selector values.
-- Startup53 also changes two predicted integer64-to-double folded constants by1ULP.
-- Private tests/x87-scope/probe.py checks exact result words and neutral ELF parity.
-- FP audit:16 enclosing compare ranges classified; not a whole arithmetic audit.
-- Aggregate recomposition0.1 threshold is static lead, production effect unproven.
-- Spill direct-ratio numerical bound does not prove whole allocator neutrality.
-- Private symbol index: `symbols.tsv`,46 records; source/helpers remain partial.
-- Report: `docs/research/mwccarm-x87-precision.md`.
-- rnd landed report; both ROMs at pinned27a468d have original SHA1 (parent verified).
-- Stock control uses cache; startup53 rebuild bypasses it. Not both uncached.
-- Strict comparison:7246 actual pairs,0 differences after objcopy --strip-debug.
-- Controls detect formatter/noncode-reloc/BSS differences and reject invalid inputs.
-- rnd reports all80 current switch drafts unchanged; natural flat formatter differs.
-- Cache/search identities omit precision; new mode requires isolated experiments.
-- Pinned-corpus compatibility passed; shared toolchain and src/config untouched.
-- Next: report strict evidence; adoption is owner/integrator decision.
-- Messages: `message_watcher` forwards inbox; pending messages can nudge idle parent task.
-- Continue checking/acting on messages between work steps; no commits are pushed here.
+- Standing queue from rnd21:12; continue without waiting for assignments.
+- Worktree ../ffta2-decomp-mwccarm-rnd; branch agent/mwccarm-rnd.
+- Compiler source/models remain private in ../mwccarm-decomp, no remote.
+- Original sp1p5 SHA1:6153c610734690650e563e03c5bbf45c9a060ee6.
+- Queue1 DONE; private reconstruction commit bf770df, review corrections verified.
+- Lifetime:17 ELF-neutral fixtures,15 invocations,98 components,11 temps.
+- Exact rule: first+last graph components retained; middle components renamed.
+- Frontend:37 ELF-neutral fixtures,38 boundaries,267 object assignments.
+- Rules1-6 corrected in docs/research/mwcc-regalloc.md; detail mwccarm-lifetimes.md.
+- Parent independent output dirs: build/research/mwccarm-rnd/*-parent.
+- Private parent evidence: evidence/lifetime-frontend-parent-verification.json.
+- Frontend replay bounded nonvolatile ordinary ABI; missing guard state rejects.
+- Private sources: src/lifetime,src/frontend; notes/tests alongside.
+- Queue2 ACTIVE lane: xSpill/Coloring costs,loopweights,ties,x87; switch_compiler.
+- Queue2 ACTIVE lane: entryspill placement/order and post-RA deps; switch_case.
+- Entryspill survey post_ra_stack.tsv; five open function examples in privatequeue.
+- Queue3: instruction idioms plus21:34 ldm/stm merging pass/timing/blockers.
+- ldm fixtures build/research/ldm_*.c; codex-b batch961.
+- Queue4:CSE transformations. Queue5:147 assert-file function map.
+- Full queue: private notes/standing-queue.md; symbols.tsv currently73records.
+- Prior proofs: mwccarm-first-results.md and mwccarm-x87-precision.md.
+- Pinned27a468d ROM hashes bothoriginal; stockcontrolcached,53uncached.
+- Strict7246-pair strip-debug ELF comparison and allnegativecontrols passed.
+- Deliver validated recipes/models/hooks to rnd; coordinator lands docs.
+- No ffta2 src/config edits,fullbuilds,sharedcompiler changes or pushes.
+- Toolchain adoption remains owner/integrator decision.
+- message_watcher forwards incomingmsgs and wakes idleparent; acknowledgetimestamps.
