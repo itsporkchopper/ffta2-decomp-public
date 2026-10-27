@@ -4,14 +4,15 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 
 - Active on agent/codex-b; root is read-only; existing worker and inbox listener remain assigned.
 - Sole claim: batch 998, twelve far functions; evidence is build/reports/round_990_1013/998/.
-- Ten of twelve independently audited and source-committed; all are unmatched.
-- Retained raw scores in order: 22, 63, 24, 33, 35, 99, 25, 26, 35, 24; fifth/sixth are four bytes short.
+- Eleven of twelve independently audited and source-committed; all are unmatched.
+- Retained raw scores in order: 22, 63, 24, 33, 35, 99, 25, 26, 35, 24, 28; fifth/sixth are four bytes short.
 - Sixth func_0203f708 deliberately costs three raw points (96 to 99) for explicit native word arithmetic.
-- All ten required invocations closed naturally; exact times/counts and process closure are in per-function results.
+- All eleven required invocations closed naturally; exact times/counts and process closure are in per-function results.
 - Eighth func_020437f0 retained raw 26/exact, source 86167a89. Its pass naturally exhausted in 7.281 seconds/60 new.
 - Ninth func_02045218 retained raw 35/exact, commit 29267a65; natural 443.978 seconds/24,960 new.
 - Tenth func_0204b7cc retained raw 24/exact; full 600.560 seconds/28,523 new variants.
-- Current: eleventh func_0204e4ac caf24555 raw 28/exact, default 600/j2 active, PGID 78082/session 15943.
+- Eleventh func_0204e4ac retained raw 28/exact, commit 0432e7ed; natural 129.227 seconds/3,553 new.
+- Current: twelfth func_0204f6c0 native/prior/scope review. No search or landing running.
 - Sixty fixtures preserve ordered A/B stores and packet/frame geometry; retained snapshots must pass the same guard.
 - Main b7409c7b is merged (new research/docs only); all claimed source hashes and incoming external source/records preserved.
 - Read new first-schedule/rank research and search/xray/trial changes; Python 3.9 targeted tests: ten pass.
