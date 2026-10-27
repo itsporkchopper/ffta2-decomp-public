@@ -83,6 +83,35 @@ Not explained, ordered by how many open drafts depend on it:
    is not derived. The tie-break (among equal costs the first-declared
    local spills) is only observed (batch 953).
 
+All five were worked by 2026-10-27, with x87 precision, literal pools,
+inlining, the first schedule, scheduler memory edges, copy coalescing and
+strength reduction (the `mwccarm-*.md` notes).
+
+## Next (queued 2026-10-27)
+
+Census 2026-10-27: 207 unmatched; schedule 76, mixed 52, size 38,
+registers 37. In priority order:
+
+1. **Conditional execution (if-conversion).** Which branches become
+   conditional instructions (`moveq`, `addeq`) and which stay branches.
+   The coalescing study found this a separate late step it never observed
+   (`mwccarm-copy-coalescing.md`); the ROM has conditional instructions
+   ours lacks (`addeq` ROM-only in 6 size/mixed drafts). Goal: the rule
+   in source terms, for the guide and xray.
+2. **Interference from source.** Which values the compiler treats as live
+   together, and every temporary it creates, predicted from C (the open
+   item in mwcc-regalloc.md). xray replays the allocator after the fact;
+   this would let it predict. It bears on the 37 registers drafts and the
+   49 of 76 schedule drafts with a register mismatch. banjo's
+   func_02087060 (registers only, 85 -> 0, batch 1009) needed locals
+   shared or split across roles to shape exactly this.
+3. **Loop and branch layout.** Loop rotation, test placement and block
+   order. The `toptest` mutation found 5 gains by trial; the ROM has extra
+   unconditional branches in 9 size/mixed drafts.
+
+Lower: the post-allocation peephole passes, and expression emission order
+(right-to-left argument traversal was seen only under one captured state).
+
 ## The map: the binary names its own source files
 
 The binary carries source file names in assert strings: a plain scan
