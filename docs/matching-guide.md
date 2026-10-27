@@ -511,18 +511,18 @@ runs, so turn both off to stop it.
 
 ### Literal pool entries
 
-- Pool order is the source order of first reference: `G *g = &data_X;`
-  before an early return; both addresses into locals first
-  (`s = &data_A; pp = &data_B; a = s->f; *pp = q;`) with propagation and
-  common_subs off (batch 331).
+- Pool order follows the scheduled surviving literal uses, not
+  declaration order (research/mwccarm-literal-pools.md). Batch 331:
+  `s = &data_A; pp = &data_B; a = s->f; *pp = q;` with propagation and
+  common_subs off.
 - Bare constant from the pool with no relocation (formerly open):
   `extern char abs_0000000b[];` (the exact word), pass
   `(s32)abs_0000000b` (src/main/func_0208aac4.c); `ldr r0,=0` is
   `(void *)abs_00000000`. A non-immediate may just be a literal
   (`u16 k; for (k = 0x195; k <= 0x1a6; k++)`, batch 417).
-- Two pool entries for one symbol (formerly open, solved in
-  func_020ab68c): the second through a neighbour plus offset
-  (`data_0211d2b4 - 8`).
+- Pool sharing keys on Object plus addend, not the linked word: a second
+  entry for one address needs another Object, e.g. a neighbour plus
+  offset (`data_0211d2b4 - 8`, func_020ab68c).
 - Stop `sym+0x44` getting its own pool entry:
   `G *g = (G *)(u32)&data_X;` then `g->field`;
   `extern struct { u32 pad[8]; u32 n; } sym;`.
@@ -579,8 +579,9 @@ runs, so turn both off to stop it.
   does not work); `cmp; moveq #1; movne #0`:
   `static inline s32 f(P *p) { return ((volatile P *)p)->b1 == 2; }`;
   `movge #1; movlt #0`: `static inline BOOL f(void) { return call() >= 0; }`.
-  A static inline called from another is not inlined:
-  `#pragma always_inline on` or a macro (batch 444).
+  Nested inlining depends on eligibility: small helpers expand without
+  `always_inline`; that pragma or a macro helped batch444. See
+  research/mwccarm-static-inline.md.
 - Bool stores: `switch (v) { default: o->f = 1; break; case 0: o->f = 0; }`;
   `if (c == 0) f = 0; else f = 1;` gives `biceq; bicne; orrne`.
   Flag args `(b >> k & 1) ? 1 : 0` instead of `!= 0` (batch 329).

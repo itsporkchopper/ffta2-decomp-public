@@ -24,7 +24,10 @@ Modes, in the order they run:
           u8/s8/u16/s16 (7% of matched functions' register params are
           narrow; func_0207af50 matched that way) and the summary names any
           param best.c narrows: a lower non-matching score from a narrowed
-          input can be a behaviour change, so read such variants
+          input can be a behaviour change, so read such variants. It also
+          names a local or param whose type changes between signed and u32
+          on a line with /, %, >> or a comparison (unsigned arithmetic
+          there can differ even for values that fit both types)
   wide    per eligible local (same rules), full-width respellings that keep
           width and signedness: s32 -> signed long or a full-range signed
           enum (the guide's register-swap recipe), u32 -> unsigned long
@@ -275,6 +278,45 @@ def narrowed_params(before: str, after: str, func: str) -> list[str]:
     for b, a in zip(param_decls(before, func), param_decls(after, func)):
         if re.match(r"(u32|s32)\b", b) and re.match(r"(u8|s8|u16|s16)\b", a):
             out.append(f"{b} -> {a.split()[0]}")
+    return out
+
+
+def _int_decls(text: str, func: str) -> dict[str, str]:
+    """name -> INT_TYPES name of FUNC's integer params and body locals."""
+    out = {}
+    for p in param_decls(text, func):
+        m = re.match(r"(?:const\s+)?(" + INT_SPELLING + r")\s+(\w+)$", p)
+        if m:
+            out[m.group(2)] = int_canonical(" ".join(m.group(1).split()))
+    src = Source(text, func)
+    if src.body_ok:
+        for line in src.lines[src.body[0]:src.body[1]]:
+            m = LOCAL_INT_RE.match(strip_comment(line))
+            if m:
+                out[m.group(2)] = int_canonical(" ".join(m.group(1).split()))
+    return out
+
+
+def signedness_reaches(before: str, after: str, func: str) -> list[str]:
+    """Names whose type `after` changes between signed and 32-bit unsigned
+    and that share a line of `after` with /, %, >> or a comparison: there
+    the usual arithmetic conversions can change the result even when the
+    values fit both types ((s32)w - off - 20) / 2 with u32 off is an
+    unsigned division; codex-b, batch 998)."""
+    old, new = _int_decls(before, func), _int_decls(after, func)
+    src = Source(after, func)
+    if not src.body_ok:
+        return []
+    body = [(i + 1, strip_comment(l)) for i, l in enumerate(src.lines) if src.body[0] <= i < src.body[1]]
+    out = []
+    for name, t in new.items():
+        o = old.get(name)
+        if not o or o[0] == t[0] or "u32" not in (o, t):
+            continue
+        hits = [n for n, l in body if re.search(rf"\b{re.escape(name)}\b", l) and not LOCAL_INT_RE.match(l)
+                and re.search(r"[/%]|>>|[<>]", l.replace("->", " ").replace("<<", " "))]
+        if hits:
+            out.append(f"{name} ({o} -> {t}; line{'s' if len(hits) > 1 else ''} {', '.join(map(str, hits))})")
     return out
 
 
@@ -2763,6 +2805,11 @@ def main(argv):
     if narrowed and s.best_cost:
         print(f"note: best.c narrows parameter(s) {', '.join(narrowed)}; callers may pass wider values "
               "(a behaviour change unless the ROM's code shows it is narrow)")
+    flipped = signedness_reaches(text, s.best_text, a.func)
+    if flipped and s.best_cost:
+        print(f"note: best.c changes the signedness of {', '.join(flipped)}, used with /, %, >> or a "
+              "comparison: the usual arithmetic conversions can change results even for values that fit "
+              "both types; read those lines")
     if s.best_text != text:
         sys.stdout.writelines(difflib.unified_diff(text.splitlines(True), s.best_text.splitlines(True),
                                                    str(src_path), str(best)))
