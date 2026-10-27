@@ -31,41 +31,64 @@ void func_ov004_02137d90(void)
     t = (T *)(data_ov004_0213e0c8.p + 0x124 + 0x800);
     sp = func_020e88e8(data_021318a6);
     if (func_020e8a70(func_020e89b4(data_021318a6)) != 0) sp = 0x20;
-    for (i = 0; i < 6; i++) {
-        t[i].id = -1;
-        t[i].val = 0;
-    }
+    i = 0;
+    goto init_test;
+init_body:
+    t[i].id = -1;
+    t[i].val = 0;
+    i++;
+init_test:
+    if (i < 6) goto init_body;
 
-    for (i = 0; i < func_020e8b6c(); i++) {
+    i = 0;
+    goto rows_test;
+rows_body:
+    {
         E *e = (E *)(data_ov004_0213e0c8.p + 0x114 + i * 0x118);
         n = e->n12;
-        for (j = 0; j < 16; j++) {
-            if (e->slot[j].used != 0) n++;
-        }
+        j = 0;
+        goto slots_test;
+slots_body:
+        if (e->slot[j].used != 0) n++;
+        j++;
+slots_test:
+        if (j < 16) goto slots_body;
         t[i].id = e->n13;
         t[i].val = n;
     }
+    i++;
+rows_test:
+    if (i < func_020e8b6c()) goto rows_body;
 
-    for (i = 0; i < func_020e8b6c(); i++) {
-        for (j = i + 1; j < func_020e8b6c(); j++) {
-            if (t[i].val > t[j].val) continue;
-            if (t[i].val == t[j].val) {
-                if (sp != t[i].id) {
-                    if (sp == t[j].id) {
-                        func_ov004_02137d58(t, i, j);
-                    } else if (t[i].id != 0x20) {
-                        if (t[j].id == 0x20) {
-                            func_ov004_02137d58(t, i, j);
-                        } else if (func_0201eb88(0) & 1) {
-                            func_ov004_02137d58(t, i, j);
-                        }
-                    }
-                }
-            } else {
+    i = 0;
+    goto outer_test;
+outer_body:
+    j = i + 1;
+    goto inner_test;
+inner_body:
+    if (t[i].val > t[j].val) goto inner_next;
+    if (t[i].val == t[j].val) {
+        if (sp != t[i].id) {
+            if (sp == t[j].id) {
                 func_ov004_02137d58(t, i, j);
+            } else if (t[i].id != 0x20) {
+                if (t[j].id == 0x20) {
+                    func_ov004_02137d58(t, i, j);
+                } else if (func_0201eb88(0) & 1) {
+                    func_ov004_02137d58(t, i, j);
+                }
             }
         }
+    } else {
+        func_ov004_02137d58(t, i, j);
     }
+inner_next:
+    j++;
+inner_test:
+    if (j < func_020e8b6c()) goto inner_body;
+    i++;
+outer_test:
+    if (i < func_020e8b6c()) goto outer_body;
 
     if (*(s32 *)(data_ov004_0213e0c8.p + 0x9f0) == 0) return;
     i = 0;

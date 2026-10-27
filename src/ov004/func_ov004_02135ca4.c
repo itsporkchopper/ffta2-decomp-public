@@ -31,7 +31,7 @@ extern void func_020a4600(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, u32 h
 #pragma opt_propagation off
 s32 func_ov004_02135ca4(u8 *self, s32 *msg)
 {
-    s32 sp24;
+    volatile s32 sp24;
     volatile s32 k;
     s32 base;
     s32 flag18;
