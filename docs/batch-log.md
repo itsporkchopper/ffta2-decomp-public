@@ -3500,3 +3500,16 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   ldr). xray 'merges that help' found a real merge in 0213a300: two
   counters never live together that the ROM keeps in one register (n and
   j) -> one variable, 43 -> 16 with lifetimes off.
+- Batch 1010 (far-big, 0/1): Under lifetimes on, a loop counter used as
+  s->e[k] index in an inlined helper coalesces into a low-numbered @ temp
+  (not the named object) whenever a nested if inside the helper is
+  followed by another s->e[k] use; opt_common_subs off or propagation on
+  retains the named object. Check with xray.py raw: the named local shows
+  degree 0. xray what-ifs scale past single renumberings: pickle
+  xray.analyse()'s (p, want) and call xray.simulate(p, number={v: pos},
+  drop=..., late=...) for multi-vreg renumberings; on func_020d1020 this
+  showed a 2-vreg renumbering fixes case 4 and that the case-5/6 counters
+  must be numbered among the codegen temps. A single-def local assigned
+  from a call result keeps its value in the call's codegen vreg (named
+  object degree 0) even across blocks; loop counters (two defs) keep an
+  object vreg.
