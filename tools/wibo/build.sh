@@ -1,6 +1,11 @@
 #!/bin/sh
-# Build the macOS wibo this project links with: wibo 1.2.0 plus
-# tls-fastpath.patch, which serves TlsGetValue/TlsSetValue for slots 0-63
+# Build the wibo this project compiles and links with: wibo 1.2.0 plus
+#   x87-precision.patch: starts the guest at 53-bit x87 precision (control
+#     word 0x27f), as Windows does; the host default is 64-bit, and mwccarm
+#     then lays out some switches differently from the original build
+#     (docs/research/mwccarm-x87-precision.md). WIBO_X87_PRECISION=64
+#     restores the host precision for experiments.
+#   tls-fastpath.patch: serves TlsGetValue/TlsSetValue for slots 0-63
 # from the guest TEB (fs:[0xE10]) without leaving 32-bit mode, as Windows
 # does. mwldarm calls TlsGetValue constantly; under Rosetta every call into
 # wibo's host code is two mode switches (LJMP64/LJMP32), and they were most
@@ -10,9 +15,11 @@
 #
 #   sh tools/wibo/build.sh OUT     clones, patches and builds into a temp
 #                                  directory, copies the binary to OUT
+#                                  (macOS: release-macos; Linux x86_64:
+#                                  release64, untested here)
 #
-# Needs git, cmake, ninja and Apple clang (x86_64 cross target). The result
-# is blobs/wibo-macos-1.2.0-tlsfast.xz, which tools/setup.sh installs. Builds
+# Needs git, cmake, ninja and clang (macOS: Apple clang, x86_64 target). The
+# macOS result is blobs/wibo-macos-1.2.0-tlsfast-x87.xz, which setup.sh installs. Builds
 # are not bit-identical (Mach-O UUID, paths); what must not change is the
 # compiler's and linker's output, which the SHA-1-gated build checks.
 set -e
@@ -23,7 +30,12 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 git -c advice.detachedHead=false clone -q --depth 1 --branch 1.2.0 https://github.com/decompals/wibo.git "$tmp/wibo"
 git -C "$tmp/wibo" apply "$here/tls-fastpath.patch"
-(cd "$tmp/wibo" && cmake --preset release-macos -DWIBO_ENABLE_WINE_DLLS=NO >/dev/null &&
-  ninja -C build/release wibo >/dev/null)
-cp "$tmp/wibo/build/release/wibo" "$out"
+git -C "$tmp/wibo" apply "$here/x87-precision.patch"
+case $(uname -s) in
+  Darwin) preset=release-macos dir=release ;;
+  *) preset=release64 dir=release64 ;;
+esac
+(cd "$tmp/wibo" && cmake --preset "$preset" -DWIBO_ENABLE_WINE_DLLS=NO >/dev/null &&
+  ninja -C "build/$dir" wibo >/dev/null)
+cp "$tmp/wibo/build/$dir/wibo" "$out"
 echo "$out"
