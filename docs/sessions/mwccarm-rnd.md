@@ -20,9 +20,11 @@
 - Idiom parent:4 neutral TUs/36 functions/445 callbacks;3 tests+C11.
 - LDM parent:7 neutral fixtures/3463 pair checks/4 conditional shapes;12 tests.
 - Ldm context build/research/ldm_*.c and codex-b batch961.
-- Queue4 ACTIVE:CSE algorithm(alias_investigator),observer(switch_case).
-- Queue5 QUEUED:147 assert-file function map.
-- Full queue: private notes/standing-queue.md; canonical symbols.tsv111 records.
+- Queue4 DONE:CSE private67f302d;8neutral/14passes/38expr/104vectors/3save2replace.
+- Queue5 ACTIVE:assert-file map(primaryalias,independentcase inventory).
+- Legacy147 countsCstringoccurrences/143unique; interiorassert/cpp/header audit.
+- Queue6 QUEUED:remaining x87profitability0.1/others and53bit matched implications.
+- Full queue: private notes/standing-queue.md; canonical symbols.tsv127 records.
 - Evidence: private evidence/*-parent-verification.json; independent reviews cleared.
 - Prior proofs: mwccarm-first-results.md and mwccarm-x87-precision.md.
 - Pinned27a468d ROM hashes bothoriginal; strict7246-pair ELF comparison passed.
