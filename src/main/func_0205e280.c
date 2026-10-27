@@ -59,16 +59,20 @@ static inline BOOL bit20(void *n)
 void func_0205e280(u8 *self)
 {
     u8 *r4;
-    s32 r7;
+    u32 q;
     S *s;
     N *n;
-    u32 r9;
     s32 i;
     u32 t;
     s32 nf;
     s32 rem2;
     s32 v;
-    u8 a, b, c, d;
+    u8 a;
+    s32 r7;
+    u8 b;
+    u8 c;
+    s32 nf2;
+    u8 d;
 
     if (SS(self)->b2) {
         if (SS(self)->cnt != 0) {
@@ -81,30 +85,30 @@ void func_0205e280(u8 *self)
         if (v > 0x1f) v = 0x1f;
         SS(self)->cnt = v;
     }
-    nf = (SS(self)->b1 == 0);
+    nf2 = (SS(self)->b1 == 0);
     t = func_0204925c();
     if (t % 60 < 30) {
         SS(self)->b3 = 0;
-        r7 = 0;
+        i = 0;
     } else {
         SS(self)->b3 = 1;
-        r7 = 0x1f;
+        i = 0x1f;
     }
-    t = func_0204925c();
-    rem2 = t % func_020416a4(SS(self)->head);
-    r7 = r7 * SS(self)->cnt;
-    r7 = r7 / 31;
+    q = func_0204925c();
+    rem2 = q % func_020416a4(SS(self)->head);
+    v = i * SS(self)->cnt;
+    r7 = v / 31;
     if (r7 < 0) r7 = 0;
     if (r7 > 0x1f) r7 = 0x1f;
     s = SS(self);
     n = s->head;
-    i = 0;
+    nf = 0;
     r4 = self + 0x228;
     goto cond;
 body:
     {
-        r9 = 0;
-        if (nf != 0) {
+        i = 0;
+        if (nf2 != 0) {
             switch (s->mode) {
             case 2:
                 if (!bit1(n)) {
@@ -127,14 +131,14 @@ body:
                 }
                 goto L4d0;
             default:
-                if (rem2 == i || (n->da & 0x2080) != 0) {
+                if (rem2 == nf || (n->da & 0x2080) != 0) {
                     func_0205def4(n, r7);
                 }
             }
         }
     L4d0:
         if (n->da & 1) {
-            u32 q = func_020623ec(n->fc);
+            q = func_020623ec(n->fc);
             if (func_0205f014(self, n, q, (u8)func_020b5424(n->fc, 0x30), 0, 0, 0) != 0) {
                 n->da &= ~1;
             }
@@ -148,7 +152,7 @@ body:
                     n->d2 = 0;
                     n->d4 = 0;
                     n->d6 = 0;
-                    r9 = 1;
+                    i = 1;
                 }
             } else if (n->da & 4) {
                 n->da &= ~4;
@@ -157,7 +161,7 @@ body:
                 n->d2 = 0;
                 n->d4 = 0;
                 n->d6 = 0;
-                r9 = 1;
+                i = 1;
             }
             if (n->da & 4) {
                 func_0206606c(n, 1);
@@ -165,12 +169,12 @@ body:
                 func_0206606c(n, 0);
             }
         }
-        if (r9 != 0 && (n->da & 0x100)) {
+        if (i != 0 && (n->da & 0x100)) {
             func_0205e060(self, n);
         }
     }
     n = n->next;
-    i++;
+    nf++;
 cond:
     if (n != 0) goto body;
     if (SS(self)->mode != 2 && SS(self)->mode != 3 && SS(self)->mode != 4) goto done;
