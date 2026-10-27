@@ -1279,11 +1279,22 @@ def _keep_macro(params: list, body: str) -> bool:
 
 
 def collapse_casts(text: str) -> str:
-    """((A *)((B *)x)) -> ((A *)x): a pointer converted twice is the pointer
-    converted once (object pointers on this target)."""
-    pat = re.compile(r"\(\(([A-Za-z_][\w ]*\*+)\)\(\(([A-Za-z_][\w ]*\*+)\)([A-Za-z_]\w*)\)\)")
+    """((A *)((B *)x)) -> ((A *)x) and (A *)((B *)E) -> (A *)(E): a pointer
+    converted twice is the pointer converted once (object pointers on this
+    target); then (A *)(x) -> (A *)x."""
+    T = r"[A-Za-z_][\w ]*\*+"
+    rules = [
+        (re.compile(r"\(\((" + T + r")\)\(\((" + T + r")\)([A-Za-z_]\w*)\)\)"),
+         lambda m: f"(({m.group(1)}){m.group(3)})"),
+        (re.compile(r"\((" + T + r")\)\((\(*)\((" + T + r")\)"),
+         lambda m: f"({m.group(1)})({m.group(2)}"),
+        (re.compile(r"\((" + T + r")\)\(([A-Za-z_]\w*)\)"),
+         lambda m: f"({m.group(1)}){m.group(2)}"),
+    ]
     while True:
-        new = pat.sub(lambda m: f"(({m.group(1)}){m.group(3)})", text)
+        new = text
+        for pat, fn in rules:
+            new = pat.sub(fn, new)
         if new == text:
             return text
         text = new
