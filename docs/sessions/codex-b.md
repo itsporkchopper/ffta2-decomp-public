@@ -5,13 +5,13 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Active on `agent/codex-b`; root is read-only; the existing worker and inbox listener are active.
 - Sole claim: batch 998, twelve far functions, frozen from the authoritative shared batch file.
 - Evidence: build/reports/round_990_1013; membership and initial sources are under 998/.
-- Batch 998: one of twelve independently audited and source-committed; all remain unmatched.
-- func_01ff9808 retains raw 22 and exact size; code-identical arithmetic/divider repair committed ce659d0.
-- Its requested 600-second pass naturally exhausted in 241.437 seconds, 15,817 new and zero reused.
-- First search/wrapper/validator are closed; second func_02026fa0 is running its default 600-second/j2 pass.
-- Evidence keeps divider exceptional cases and the reachable-merge freeze proof; no score gain claimed.
-- Second seed d986f7a9 preserves code/relocations while removing the placeholder pointer-table bound.
-- Search PID/PGID 93246, wrapper OS 93239, exec session 19095; idx/a/b/f frozen. No landing active.
+- Batch 998: two of twelve independently audited and source-committed; both remain unmatched.
+- func_01ff9808: raw 22/exact; code-identical arithmetic/divider repair committed ce659d0.
+- Its 600-second budget naturally exhausted in 241.437 seconds, 15,817 new and zero reused.
+- func_02026fa0: raw 63 unchanged, size restored from eight bytes short to exact; source 49b12a6.
+- Its 600-second budget naturally exhausted in 34.929 seconds, 828 new and zero reused.
+- All first/second search, wrapper and validator processes are closed; third func_0202be28 intake is active.
+- No search or landing running at this checkpoint. Evidence records full-word, alias and frame caveats.
 - Begin each function with brief, prior inventory, full ASM/Ghidra, actual ABI and allocation diagnostics.
 - Default far pass: a 600-second budget and two workers; record natural finite exhaustion honestly.
 - Recompute parser/mutator scopes; freeze unsafe domains and params, preserve aliases, slots and events.
