@@ -5,8 +5,8 @@ These experiments use the original mwccarm 2.0/sp1p5 executable, SHA-1
 Compiler observers run only in disposable copies. Stock and observed compilations
 must produce identical complete ELF files before their traces are used.
 
-Three item-7 cases now have independently checked source repairs. Two required
-cases remain under investigation: `func_02056fb4` and `func_020c4f6c`.
+Four item-7 cases now have independently checked source repairs. The remaining
+required case under investigation is `func_020c4f6c`.
 The negative controls below establish boundaries; they are not
 recommended replacements.
 
@@ -109,11 +109,11 @@ statements into this draft was not sufficient.
 The simpler private source is
 `src/guide-cases/rotation-fresh/func_02036690-explicit-k-staged-inputs.c`, SHA-256
 `3924ed72a83f0a8bbc9ced9ec45a9633ac9b168288d1eba7433af7f65875e9ee`.
-It has been sent to the matching owner. Seven independently rerun neutral
+The matching owner registered and landed it by main `5b43b15`. Seven independently rerun neutral
 controls replay fourteen allocator graphs and 140 output reservations,
 including the propagation control and the separate staging ablations.
 
-## Boundaries confirmed by the remaining cases
+## Grouping frame objects changes a scheduling edge: func_02056fb4
 
 The current `func_02056fb4` difference is a zero versus an allocation-added stack
 reload, rather than the older guide's shift/OR example. In the traced post-RA
@@ -121,6 +121,36 @@ schedule the reload's latest/height values are 0/5, versus 1/4 for the zero, so
 the reload wins before a program-order tie is considered. All six topological
 orders of the unchanged block reproduce that choice. Reordering the input list
 alone cannot repair this captured DAG.
+
+Grouping the existing volatile `line` and the 62-element value buffer in one
+local structure changes the original scheduler's DAG without adding memory
+accesses. The grouped controls add a latency-one edge from the line store to
+the `a->str` load. This raises the zero's height from 4 to 5 and lowers its latest
+value from 1 to 0. The pointer reload stays at latest 0/height 5: the tie now
+selects the zero first, producing the ROM's zero/reload/store/string-load order.
+The old six-order result remains valid for the old DAG; the repair changes an
+edge rather than permuting that DAG's input list.
+
+Explicit pointers to the global byte buffer and the frame's value buffer,
+declared before the original scalars and initialized after the second body
+memset, repair the remaining base-register assignment. Only the original
+lifetimes-off pragma is required. The result independently checks **MATCH,
+0x37c bytes**, with line at sp+8 and values at sp+0xc. It adds no volatility,
+calls, arguments, reads or writes.
+
+The two base values both have spill cost 632 and degree 25. Naming the data base
+gives data v43 and values v44; the strict equal-quotient tie picks the higher v44
+first. Reverse coloring then places values in fp and data in sl, as required.
+
+The private candidate is
+`src/guide-cases/init-fresh/func_02056fb4-group-frame-bases.c`, SHA-256
+`c02d8937a424eb82b87453f5e949e7a71910c0b3d39d0b97221d3978ae16bfbc`.
+It has been sent to the matching owner. Four independent whole-ELF-neutral
+controls replay eight allocator graphs, four slot events, 64 post-RA blocks and
+723 picks. The dependency and changed zero height are asserted for every grouped
+control. The full internal alias predicate remains outside this reconstruction.
+
+## Remaining slot/schedule case: func_020c4f6c
 
 For `func_020c4f6c`, the current draft also has a hoisted-add size difference.
 The historical exact-size draft still has the slot swap. Its named `q2` register
@@ -144,5 +174,5 @@ Private compiler reconstruction, traces and variants live in the local
 `mwccarm-decomp` repository. Rotation checkpoint `098d3b4` preserves the earlier
 failed predictions without presenting them as source fixes; `e96207a` preserves
 the successful creation-order experiment, `b7ac14c` the interpolation repair,
-and `08e3dad` the slot/init controls. These experiments
+`08e3dad` the slot/init controls, and `4ec7d7a` the grouped-frame repair. These experiments
 do not register sources, modify shared compiler executables, or run ROM builds.
