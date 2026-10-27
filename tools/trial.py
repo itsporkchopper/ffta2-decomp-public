@@ -60,7 +60,7 @@ def variants(func: str, text: str, method: str) -> list:
     if not src.body_ok:
         return []
     s = search.Search.__new__(search.Search)
-    s.func, s.asr = func, False
+    s.func, s.asr, s.freeze, s.type_params = func, False, set(), False
     return getattr(s, method)(text.split("\n"), src)
 
 
