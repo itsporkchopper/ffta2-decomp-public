@@ -4,13 +4,14 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 
 - Active on agent/codex-b; root is read-only; existing worker and inbox listener remain assigned.
 - Sole claim: batch 998, twelve far functions; evidence is build/reports/round_990_1013/998/.
-- Nine of twelve independently audited and source-committed; all are unmatched.
-- Retained raw scores in order: 22, 63, 24, 33, 35, 99, 25, 26, 35; fifth/sixth are four bytes short.
+- Ten of twelve independently audited and source-committed; all are unmatched.
+- Retained raw scores in order: 22, 63, 24, 33, 35, 99, 25, 26, 35, 24; fifth/sixth are four bytes short.
 - Sixth func_0203f708 deliberately costs three raw points (96 to 99) for explicit native word arithmetic.
-- All nine required invocations closed naturally; exact times/counts and process closure are in per-function results.
+- All ten required invocations closed naturally; exact times/counts and process closure are in per-function results.
 - Eighth func_020437f0 retained raw 26/exact, source 86167a89. Its pass naturally exhausted in 7.281 seconds/60 new.
 - Ninth func_02045218 retained raw 35/exact, commit 29267a65; natural 443.978 seconds/24,960 new.
-- Current: tenth func_0204b7cc d3a603a2 at raw 24/exact; default 600/j2 active, PGID 49844/session 73094.
+- Tenth func_0204b7cc retained raw 24/exact; full 600.560 seconds/28,523 new variants.
+- Current: eleventh func_0204e4ac arithmetic repair and strict array/packet geometry review; no search active.
 - Main b7409c7b is merged (new research/docs only); all claimed source hashes and incoming external source/records preserved.
 - Read new first-schedule/rank research and search/xray/trial changes; Python 3.9 targeted tests: ten pass.
 - Frozen values now cannot merge into unfrozen survivors. Recompute each actual parser/mutator scope.
