@@ -150,5 +150,14 @@ Z f
             xray.sched_report, xray.compiler_for_func = saved
         self.assertIn("set by the first schedule: both ready; took the first because its deadline is due", line)
 
+class WhatifCliTests(unittest.TestCase):
+    def test_vregs_by_number_or_unique_name(self):
+        import types
+        p = types.SimpleNamespace(nodes={16: {"name": "p"}, 17: {"name": "i"}, 18: {"name": "i"}})
+        self.assertEqual(xray.resolve_vreg(p, "p"), 16)
+        self.assertEqual(xray.resolve_vreg(p, "v18"), 18)
+        with self.assertRaises(SystemExit):
+            xray.resolve_vreg(p, "i")          # two vregs: name it as vN
+
 if __name__ == "__main__":
     unittest.main()
