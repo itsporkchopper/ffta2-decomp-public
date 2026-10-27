@@ -4,7 +4,7 @@
 - Worktree ../ffta2-decomp-mwccarm-rnd; branch agent/mwccarm-rnd.
 - Compiler source/models remain private in ../mwccarm-decomp, no remote.
 - Original sp1p5 SHA1:6153c610734690650e563e03c5bbf45c9a060ee6.
-- Queue1 DONE; private reconstruction commit bf770df, review corrections verified.
+- Queue1 DONE; private bf770df; public08408bf merged main in684d9a5.
 - Lifetime:17 ELF-neutral fixtures,15 invocations,98 components,11 temps.
 - Exact rule: first+last graph components retained; middle components renamed.
 - Frontend:37 ELF-neutral fixtures,38 boundaries,267 object assignments.
@@ -13,13 +13,13 @@
 - Private parent evidence: evidence/lifetime-frontend-parent-verification.json.
 - Frontend replay bounded nonvolatile ordinary ABI; missing guard state rejects.
 - Private sources: src/lifetime,src/frontend; notes/tests alongside.
-- Queue2 ACTIVE lane: xSpill/Coloring costs,loopweights,ties,x87; switch_compiler.
+- Queue2 cost lane DONE: private7ff5f31;22 invocations/987 costs/56 picks per mode.
 - Queue2 ACTIVE lane: entryspill placement/order and post-RA deps; switch_case.
 - Entryspill survey post_ra_stack.tsv; five open function examples in privatequeue.
 - Queue3: instruction idioms plus21:34 ldm/stm merging pass/timing/blockers.
 - ldm fixtures build/research/ldm_*.c; codex-b batch961.
 - Queue4:CSE transformations. Queue5:147 assert-file function map.
-- Full queue: private notes/standing-queue.md; symbols.tsv currently73records.
+- Full queue: private notes/standing-queue.md; symbols.tsv currently83records.
 - Prior proofs: mwccarm-first-results.md and mwccarm-x87-precision.md.
 - Pinned27a468d ROM hashes bothoriginal; stockcontrolcached,53uncached.
 - Strict7246-pair strip-debug ELF comparison and allnegativecontrols passed.
