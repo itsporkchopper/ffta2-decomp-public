@@ -3419,3 +3419,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   (frame -4); r8->f8 = r8->f9 = 0xff produced the ROM's lone 'mov r0, r0'
   nop (func_020c84f4). Variables the ROM spills to ONE slot across
   separate code regions (found in func_020a0024) mean lifetimes off.
+- Batch 1007 (far-big, 1/1): func_0203761c (58 -> 0): cases 3 and 4 used
+  the same registers everywhere in the ROM (b r8, k r3, a r9, x r4, sc r7,
+  sd r6, f sl), but case 4's block-local copies came out rotated. The
+  cases share function-level locals x, sd, sc, b, a, f, k, and the
+  function is built with #pragma opt_lifetimes off, so each variable is
+  one vreg across both cases. With lifetimes on, the case-4 web became a
+  split temp coloured in a different sweep. Dead entry stores that reorder
+  discovery changed the case-4 allocation but did not help. Inner loop
+  over tmp2: the loop-invariant idx*0x14 was hoisted by the IR (preheader
+  codegen number, coloured before the loop temps, r0) where the ROM had
+  r3. #pragma opt_loop_invariants off leaves the hoist to the backend,
+  which keeps the body's vreg number (xray: renumber v470 above v486 -> 0
+  left). u8 hr = h & 0x1f then gives and#31;lsl#12 with no fold. Under
+  loop_invariants + strength_reduction off, arr[k + C] loses the add
+  base,k ; ldr [#C] form (it becomes add k,#C ; ldr [base, k, lsl]).
+  Respell it (arr + k)[C] or (&a->b10[k])[1]: 4 sites here, all exact.
