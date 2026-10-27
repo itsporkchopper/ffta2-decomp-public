@@ -744,6 +744,9 @@ runs, so turn both off to stop it.
   vreg number: swap two spill slots by swapping the vregs' numbering.
   `python3 tools/xray.py slots FUNC` names each slot (variable, spilled
   vreg) and the ROM's offset for it.
+- An extra or swapped spill slot can be a CSE temporary: func_020c52a0
+  matched once `s32 m` (a call result passed on to two calls) became
+  `u32 m`, which removed the temporary's slot, with `u8 *q` declared last.
 - A stack-slot swap can depend on narrow callee parameters and the
   local's declaration type together. In func_020663d0, y was already
   assigned `(u8)`; use the verified byte callee arguments, then declare
@@ -849,7 +852,6 @@ runs, so turn both off to stop it.
   457, 948: narrow params and locals, search.py type mode; per-draft
   causes in research/mwccarm-spills.md): func_020c5758, func_020ea9b0,
   func_020743ac, func_0203dde0, func_020455fc, func_020a652c.
-- Swapped spill slots for two locals: func_020c4f6c, func_020c52a0
-  (batch 420).
+- Swapped spill slots for two locals: func_020c4f6c (batch 420).
 - Large spill-heavy functions whose slots and callee-saved assignment
   differ throughout: func_020a6fd4, func_0207f324, func_02072ffc.
