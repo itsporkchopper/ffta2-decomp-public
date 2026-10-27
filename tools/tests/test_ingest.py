@@ -33,3 +33,21 @@ class MergeBulletTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HyphenWrapTests(unittest.TestCase):
+    def test_reingest_is_unchanged_when_an_old_fill_broke_a_hyphenated_word(self):
+        note = "x " * 30 + "kept the owned-arena buffer"
+        # an older fill broke at the hyphen: 'owned-' / 'arena'
+        lines = ["- Batch 961 (far, 12/12): " + "x " * 23, "  " + "x " * 7 + "kept the owned-",
+                 "  arena buffer"]
+        out, how = merge_bullet(lines, 961, "Batch 961 (far, 12/12)", [note])
+        self.assertEqual(how, "unchanged")
+        self.assertEqual(out, lines)
+
+    def test_new_fill_keeps_hyphenated_words_whole(self):
+        notes = ["y " * 33 + "owned-arena"]
+        out, _ = merge_bullet([], 961, "Batch 961 (far, 12/12)", notes)
+        self.assertNotIn("owned-\n", out[-1])
+        again, how = merge_bullet(out[-1].split("\n"), 961, "Batch 961 (far, 12/12)", notes)
+        self.assertEqual(how, "unchanged")
