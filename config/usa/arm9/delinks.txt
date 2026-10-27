@@ -23834,3 +23834,11 @@ src/main/func_02029ef0.c:
 src/main/func_0202ac50.c:
     complete
     .text       start:0x0202ac50 end:0x0202b9e4
+
+src/main/func_020c7448.c:
+    complete
+    .text       start:0x020c7448 end:0x020c7be8
+
+src/main/func_020c84f4.c:
+    complete
+    .text       start:0x020c84f4 end:0x020c89b4

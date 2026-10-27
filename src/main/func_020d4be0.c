@@ -49,12 +49,19 @@ extern Q *func_01ff98bc(Q *, void *, s32, Q *);
 #define W(a, v) (*(vu32 *)(a) = (v))
 #define PK(v) ((u32)(u16)((s32)((v) << 8) >> 16) << 16)
 
+static inline void G3_TexImageParam(u32 fmt, u32 gen, u32 s, u32 t, u32 rep, u32 flip, u32 pl0, u32 addr)
+{ W(0x40004a8, (addr >> 3) | (fmt << 26) | (gen << 30) | (s << 20) | (t << 23) | (rep << 16) | (flip << 18) | (pl0 << 29)); }
+static inline void G3_TexCoord(s32 s, s32 t) { W(0x4000488, (u32)(u16)(s16)(s >> 8) | ((u32)(u16)(s16)(t >> 8) << 16)); }
+static inline void G3_Translate(s32 x, s32 y, s32 z) { W(0x4000470, x); W(0x4000470, y); W(0x4000470, z); }
+static inline void G3_Scale(s32 x, s32 y, s32 z) { W(0x400046c, x); W(0x400046c, y); W(0x400046c, z); }
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void func_020d4be0(S *s)
 {
     Cr *r11;
-    s32 j;
+    signed long j;
     s32 alpha;
     s32 xs[4];
     s32 ys[4];
@@ -94,8 +101,7 @@ void func_020d4be0(S *s)
     W(0x400046c, 0x1000);
     W(0x400046c, 0x1000);
     W(0x400046c, 0x40000);
-    W(0x40004a8, (s->p70->b6 << 26) | (s->p70->f38 >> 3) | 0x40000000
-        | (s->p70->b10 << 20) | (s->p70->b11 << 23) | 0x20000000);
+    G3_TexImageParam(s->p70->b6, 1, s->p70->b10, s->p70->b11, 0, 0, 1, s->p70->f38);
     {
         u32 t = s->p70->b6;
         u32 v = func_020a37dc(s->p70, 0);
@@ -138,7 +144,6 @@ ib:
         sc = e->h24;
         x0 = x0 << 12;
         y0 = (sp != 0 ? sp->h2 : 0) << 12;
-        sc2 = e->h26;
         xs[0] = x0;
         xs[1] = x0;
         xs[2] = x0 + (e->h18 << 12);
@@ -146,13 +151,14 @@ ib:
         ys[0] = y0;
         ys[3] = y0;
         ys[1] = y0 + (e->h1a << 12);
+        sc2 = e->h26;
         ys[2] = ys[1];
     }
     if (e->p28 != 0) {
         Er *r = e->p28;
         if (r->fl.f1) {
-            sc = (s16)((sc * r->h48) << 4 >> 16);
-            sc2 = (s16)((sc2 * r->h4a) << 4 >> 16);
+            sc = (sc * r->h48) >> 12;
+            sc2 = (sc2 * r->h4a) >> 12;
         }
         if (r->fl.f0 != 0 && sc != 0x1000) {
             sc = (s16)(sc + r->ha);
@@ -161,14 +167,10 @@ ib:
     if (r9->f8 != 0) {
         col = (u16)(r11->c0 | (r11->c1 << 5) | (r11->c2 << 10));
     }
-    j = 0;
     if (func_02090f08() == 0) {
-        W(0x4000470, e->h4 + ox);
-        W(0x4000470, e->h6 + oy);
-        W(0x4000470, ec->h2);
-        W(0x400046c, sc);
-        W(0x400046c, sc2);
-        W(0x400046c, 0x1000);
+        j = 0;
+        G3_Translate(e->h4 + ox, e->h6 + oy, ec->h2);
+        G3_Scale(sc, sc2, 0x1000);
         W(0x4000500, 1);
         goto vc;
     vb:
@@ -176,7 +178,7 @@ ib:
             col = func_020d70e0(r11, e->k[j]);
         }
         W(0x4000480, col);
-        W(0x4000488, PK(ys[j]) | ((u32)((s32)(xs[j] << 8) >> 16) << 16 >> 16));
+        G3_TexCoord(xs[j], ys[j]);
         W(0x400048c, (u16)e->v[j][0] | ((u32)(u16)e->v[j][1] << 16));
         W(0x400048c, 0);
         j++;
@@ -185,19 +187,18 @@ ib:
         W(0x4000504, 0);
         goto pop;
     }
-    W(0x4000470, 0);
-    W(0x4000470, 0);
-    W(0x4000470, ec->h2);
+    j = 0;
+    G3_Translate(0, 0, ec->h2);
     goto sc_;
 sb:
     q.s[j] = ox + (e->h4 + (sc * e->v[j][0]) / 4096);
     q.s[4 + j] = oy + (e->h6 + (sc2 * e->v[j][1]) / 4096);
     if (j == 0) {
-        if (q.s[0] >= sx + 0x100) goto sdone;
-        if (q.s[4] >= sy + 0xc0) goto sdone;
+        if (q.s[j] >= sx + 0x100) goto sdone;
+        if (q.s[4 + j] >= sy + 0xc0) goto sdone;
     } else if (j == 2) {
-        if (q.s[2] <= sx) goto sdone;
-        if (q.s[6] <= sy) goto sdone;
+        if (q.s[j] <= sx) goto sdone;
+        if (q.s[4 + j] <= sy) goto sdone;
     }
     if (r9->f8 == 0) {
         col = func_020d70e0(r11, e->k[j]);
@@ -217,12 +218,16 @@ sdone:
             W(0x4000500, 1);
             o = out;
             do {
-                for (j = 0; j < 4; j++) {
-                    W(0x4000480, o->c[j]);
-                    W(0x4000488, PK(o->w[4 + j]) | ((u32)((s32)(o->w[j] << 8) >> 16) << 16 >> 16));
-                    W(0x400048c, (u16)o->s[j] | ((u32)(u16)o->s[4 + j] << 16));
-                    W(0x400048c, 0);
-                }
+                j = 0;
+                goto ec_;
+            eb_:
+                W(0x4000480, o->c[j]);
+                G3_TexCoord(o->w[j], o->w[4 + j]);
+                W(0x400048c, (u16)o->s[j] | ((u32)(u16)o->s[4 + j] << 16));
+                W(0x400048c, 0);
+                j++;
+            ec_:
+                if (j < 4) goto eb_;
                 o++;
             } while (o != oe);
             W(0x4000504, 0);

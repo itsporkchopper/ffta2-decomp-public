@@ -143,36 +143,36 @@ ob:
         col = func_020d70e0(cr, s->h5a[i]);
         xl = (u16)xx;
         yal = (u16)(s16)ya;
-        w0 = xl | (yal << 16);
+        w0 = (yal << 16) | xl;
         W(0x4000480, col);
         W(0x400048c, w0);
         W(0x400048c, 0);
         col = func_020d70e0(cr, s->h5a[i + 1]);
         ybl = (u16)(s16)yb;
-        w1 = xl | (ybl << 16);
+        w1 = (ybl << 16) | xl;
         W(0x4000480, col);
         W(0x400048c, w1);
         W(0x400048c, 0);
         col = func_020d70e0(cr, s->h5a[i + 1]);
         xrl = (u16)xr;
-        w2 = xrl | (ybl << 16);
+        w2 = (ybl << 16) | xrl;
         W(0x4000480, col);
         W(0x400048c, w2);
         W(0x400048c, 0);
         col = func_020d70e0(cr, s->h5a[i]);
-        w3 = xrl | (yal << 16);
+        w3 = (yal << 16) | xrl;
         W(0x4000480, col);
         W(0x400048c, w3);
         W(0x400048c, 0);
         if (i == 0 && ya > sy) {
             yal = (u16)sy;
-            W(0x400048c, (u16)xx | (yal << 16));
+            W(0x400048c, (yal << 16) | (u16)xx);
             W(0x400048c, 0);
             W(0x400048c, w0);
             W(0x400048c, 0);
             W(0x400048c, w3);
             W(0x400048c, 0);
-            W(0x400048c, (u16)xr | (yal << 16));
+            W(0x400048c, (yal << 16) | (u16)xr);
             W(0x400048c, 0);
         }
         if (i == s->f48 - 2 && yb < sy + limy) {
@@ -181,9 +181,9 @@ ob:
             W(0x400048c, w1);
             W(0x400048c, 0);
             ybl = (u16)(s16)(sy + limy);
-            W(0x400048c, (u16)xx | (ybl << 16));
+            W(0x400048c, (ybl << 16) | (u16)xx);
             W(0x400048c, 0);
-            W(0x400048c, (u16)xr | (ybl << 16));
+            W(0x400048c, (ybl << 16) | (u16)xr);
             W(0x400048c, 0);
             W(0x400048c, w2);
             W(0x400048c, 0);
