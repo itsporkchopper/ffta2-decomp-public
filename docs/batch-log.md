@@ -3320,3 +3320,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   sizes. Lane reports and native lineage retained. Lane A frozen evidence
   self-hash is stale; parent proof excludes only that self-entry and pins
   the actual container hash. Other 33 artifact pins authenticate.
+- Batch 994 (mid, 1/15): Colour order among loop locals: a cross-block
+  local is colored before @temps; making it an unused extra register param
+  (r3 never read, value assigned before use) colors it last (func_02064f50
+  9 -> 0, with i/dx/dy as @temps via call-then-subtract reuse)
+  Pool-address temp vs constant temp register swap: hold &global in a
+  pointer local assigned just before the constant store; a store/load pair
+  that must stay ordered can be made both volatile (func_020a6fd4 15 -> 5)
+  Code hoisting of an identical sign-extension from both if arms is
+  stopped by spelling one arm with an equal variable (d where b == d);
+  size fixed in func_02094eb4 but registers then differ
