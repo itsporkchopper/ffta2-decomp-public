@@ -98,6 +98,63 @@ In this cohort the copy and
 constant's final PCode offsets are four bytes ahead of their actual ARM positions;
 identification uses opcode, operands and creation provenance, then actual objdump.
 
+## Raw PCode splitting before scheduling
+
+A seven-alias source experiment improves the ov003 draft from five differences
+to two at unchanged size, fixing the targeted constant/copy pair. The coordinator
+accepts this as mechanism evidence only: seven pointer copies are not a plausible
+original-source reconstruction or a landing recommendation. No natural source
+recipe or whole-function MATCH is claimed.
+
+At the captured optimization level 4, `4ffc90`'s debug-position split branch is
+inactive. At these statement boundaries it splits when a signed-16 count at
+block+0x28 is strictly greater than 100. Lower optimization levels have another
+debug-position branch; this is not a universal count-only rule. This is raw PCode
+count, not C statement count or final ARM instruction count. In the selected
+baseline region the count is 94 at the selected statement boundary; the artificial aliases make it
+101 and trigger a split there.
+
+The seven alias nodes survive generic CSE but become unused. The generic
+dead-code sweep `509d00`, at observed deletion caller `509d4b`, removes all seven
+before the first coalescer. None reaches the first scheduling DAG. Each therefore
+adds **zero first-schedule height in this experiment**. They are not seven
+surviving moves removed later by coalescing.
+
+The real argument copy is separate: it survives and still ranks 0. Its measured
+latency is 1, but its height is the successor-path quantity, not a per-source-copy
+cost. After the split, its height changes 40 to 34 and the zero producer changes
+41 to 35. This measured six-unit reduction comes from the changed DAG, not a
+seven-unit height addition.
+
+The selector also changes path. Cost-only pressure selection requires both
+`63a364 != 0` and a nonzero low byte from original `4fea00()`. This can vary inside
+pre-allocation scheduling; it is not itself a before/after-allocation label.
+Original `4ff590` replaces a selected candidate only for strictly lower cost.
+At equal cost it retains the earliest eligible node in its linked input order,
+without consulting rank. The split case presents constant then copy at cost 17,
+so the constant wins despite ranks 4 and 0. The baseline uses ordinary priority
+and picks the rank-0 copy at the previously described tie.
+
+Two source-specific compiler interventions establish causality. Forcing only the
+baseline's count-94 split reproduces the alias variant's normalized code and all
+relocations; suppressing only the variant's count-101 split reproduces baseline
+code and relocations. Their scores reverse five to two and two to five. These
+interventions change compiler decisions and output; they are not neutral hooks,
+source repairs or hypothetical MATCHes.
+
+The same selector distinction corrects a historical c4 explanation. At cost 19,
+the earlier argument copy wins over the load because it is first, not because
+its rank is 0 rather than 3. Existing `xray why` and private selectors already
+handle this correctly. Two captured-state regressions verify both that case and
+the ov003 rank-4-first case; disabling pressure selects the opposite candidate
+in each test. Displayed rank fields must not be treated as active comparison
+keys in the cost-only path.
+
+Parent reproduction passes seven neutral controls, two explicit decision
+interventions, 2,624 statement predicates, 11,376 selector choices and both
+normalized code/relocation cross-equalities. Private `aef086a` preserves the
+mechanism, the corrected historical explanation and selector regressions.
+
 ## Evidence boundaries
 
 Parent reproduction of the input-order cohort passes ten whole-ELF-neutral
