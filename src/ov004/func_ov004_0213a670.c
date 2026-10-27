@@ -33,11 +33,11 @@ void func_ov004_0213a670(A *arg)
     }
     s->f8 = 0;
     if (s->fc == 2) {
-        int off = s->f10 * 0x118;
+        int off = (s32)((u32)s->f10 * 0x118u);
         u8 *base = data_ov004_0213e0c8.p + 0x120;
         u8 *c = *(u8 **)(base + off);
         int v = *c + 1;
         if (v > 0xff) v = 0xff;
-        *c = v;
+        *(volatile u8 *)c = v;
     }
 }
