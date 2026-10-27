@@ -11,7 +11,8 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Eighth func_020437f0 retained raw 26/exact, source 86167a89. Its pass naturally exhausted in 7.281 seconds/60 new.
 - Ninth func_02045218 retained raw 35/exact, commit 29267a65; natural 443.978 seconds/24,960 new.
 - Tenth func_0204b7cc retained raw 24/exact; full 600.560 seconds/28,523 new variants.
-- Current: eleventh func_0204e4ac arithmetic repair and strict array/packet geometry review; no search active.
+- Current: eleventh func_0204e4ac caf24555 raw 28/exact, default 600/j2 active, PGID 78082/session 15943.
+- Sixty fixtures preserve ordered A/B stores and packet/frame geometry; retained snapshots must pass the same guard.
 - Main b7409c7b is merged (new research/docs only); all claimed source hashes and incoming external source/records preserved.
 - Read new first-schedule/rank research and search/xray/trial changes; Python 3.9 targeted tests: ten pass.
 - Frozen values now cannot merge into unfrozen survivors. Recompute each actual parser/mutator scope.
