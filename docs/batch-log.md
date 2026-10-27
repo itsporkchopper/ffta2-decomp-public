@@ -3419,3 +3419,24 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   (frame -4); r8->f8 = r8->f9 = 0xff produced the ROM's lone 'mov r0, r0'
   nop (func_020c84f4). Variables the ROM spills to ONE slot across
   separate code regions (found in func_020a0024) mean lifetimes off.
+- Batch 1009 (far-big, 1/1): func_02087060 (lifetimes off, 2-case switch,
+  register-only diff 85): xray graph what-ifs showed the ROM uses ONE s32
+  counter for every outer loop in both switch cases and ONE T* for every
+  table (the U table reached through a cast); with those merges the graph
+  needed only @-temp order changes. Then a source-level simulated
+  annealing over which local fills each role (counters, pointers, channel
+  and clamp temps, typed u8/u16/s32/u32), the clamp-copy statement order
+  and the declaration order, scored in-process with match.score (~4
+  evals/s), went 289 -> 30 in 3 min; batch 981's anneal without cross-case
+  sharing stayed at 85. Under opt_lifetimes off many locals still become
+  @N temps (their own vreg dead): an array index used before and after a
+  conditional, a u8 assigned by implicit narrowing (u8 x = p & 0x1f; not
+  with an explicit (u8) cast into s32/u32), and clamp copies of a stack
+  byte whose stored value is forwarded (r = cr). Declaration order is
+  inert for those; the order of the copy statements ({ b = cb; g = cg; r =
+  cr; }) sets their @ creation order and so the colouring order, without
+  changing the schedule. Last two fixes on func_02087060: moving the hb
+  global load one statement down (after the red channel) renumbered two
+  codegen temps and fixed an r1/r2 swap (18 -> 6) with the same schedule;
+  then the STEP7 inner counter reusing CALC1's blue-channel local (6 ->
+  0). A u32 palette local gave lsr where the ROM has asr: keep it u16/s32.
