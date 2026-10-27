@@ -33,14 +33,15 @@ extern void func_0205691c(u8 *o, s32 a, s32 b, u8 *c, u32 d);
 extern void func_02085864(u8 *o, L *l);
 u32 func_02056fb4(A *a)
 {
+    u32 *vals;
+    u8 *data;
     u32 r4;
     u8 *o;
     u8 *r6;
     u32 hi;
     u32 n;
     u8 *r9;
-    volatile s32 line;
-    u32 vals[62];
+    struct { volatile s32 line; u32 vals[62]; } frame;
     o = func_021143f0(4, 0x3a0);
     func_02009594(o, 0, 0x3a0);
     func_0204e430(o);
@@ -57,13 +58,15 @@ u32 func_02056fb4(A *a)
         *(u16 *)(o + 0x10) = (256 - func_02085414(a->str, 0)) / 2;
     }
     hi = 0;
-    line = 0;
+    frame.line = 0;
     r6 = a->str;
     goto cond;
 body:
     n = 0;
-    func_02009594(vals, 0, 0xf8);
+    func_02009594(frame.vals, 0, 0xf8);
     func_02009594(data_02129a28, 0, 0x3e);
+    data = data_02129a28;
+    vals = frame.vals;
     goto icond;
 ibody:
     if (func_0204a954(*r6) == 0) goto plain;
@@ -85,7 +88,7 @@ ibody:
         r4 = 0;
         goto fcond;
     fbody:
-        data_02129a28[n] = r9[r4];
+        data[n] = r9[r4];
         vals[n] = hi | func_02002cc0(*(u32 *)(o + 0x384), 4);
         r6 += 2;
         n = (u8)(n + 1);
@@ -96,14 +99,14 @@ ibody:
     case 12:
     case 13:
     case 15:
-        data_02129a28[n] = *r6; r6++;
+        data[n] = *r6; r6++;
         vals[n] = hi | func_02002cc0(*(u32 *)(o + 0x384), 4);
         n = (u8)(n + 1);
         goto plain;
     }
     goto icond;
 plain:
-    data_02129a28[n] = *r6; r6++;
+    data[n] = *r6; r6++;
     vals[n] = hi | func_02002cc0(*(u32 *)(o + 0x384), 4);
     n = (u8)(n + 1);
 icond:
@@ -112,10 +115,10 @@ icond:
     if (*r6 != 0) goto ibody;
 idone:
     o[0x274] = n;
-    func_02009650(vals, o + 0x278, 0xf8);
+    func_02009650(frame.vals, o + 0x278, 0xf8);
     if (func_0204a968(*r6, 1) != 0 && *r6 == 0) goto end;
     if (func_0204a954(*r6) != 0) r6++;
-    line = (u8)(line + 1);
+    frame.line = (u8)(frame.line + 1);
     r6++;
 cond:
     if ((u32)(r6 - a->str) < func_0204ab30(a->str) + 1) goto body;
