@@ -8,7 +8,8 @@ must produce identical complete ELF files before their traces are used.
 Four item-7 cases now have independently checked source repairs. After the
 coordinator-approved effort cap, `func_020c4f6c` remains open with a checked
 exact-size, two-unit draft improvement. Its source study is frozen; first-schedule
-input-order and rank-flag work continues separately.
+input-order and rank-flag work is described in
+[the first-schedule study](mwccarm-first-schedule.md).
 The negative controls below establish boundaries; they are not
 recommended replacements.
 

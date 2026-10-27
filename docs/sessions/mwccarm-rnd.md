@@ -24,7 +24,7 @@
 - Forwarding negatives: private4491d3b; 5 observers,3 interventions,16 graphs.
 - Blocking address forwarding/coalescing/early-c-load combinations did not fix2.
 - Queue7 tails ACTIVE by rnd04:46: first-schedule input and rank flags/copies.
-- Input lane: c4_source_fresh (new scope); rank lane: first_schedule_tail.
+- Input proof/review completeff8b20c; rank coreae7ff5e; copy-split cause active.
 - Queue8 pool layout and Queue9 static-inline numbering remain queued.
 - Public results: docs/research/mwccarm-guide-cases.md and other mwccarm notes.
 - Parent proof records: private evidence/*-parent-verification.json.
@@ -32,5 +32,5 @@
 - Shared launcher defaults PC53 after approvedaf9; PC64 is an experiment override.
 - Deliver validated recipes/models/hooks to rnd; coordinator lands public branch.
 - No game src/config edits, ROM builds, shared compiler changes or pushes here.
-- message_watcher is the single consumer; last handled incoming rnd02:53.
+- message_watcher is the single consumer; last handled incoming rnd05:21.
 - Monitor health confirmed; no unacknowledged messages pending at last report.
