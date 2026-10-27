@@ -495,6 +495,15 @@ census-0127 drafts, none of which found another such case:
   moves and a higher temperature 63 in 15 min, still 63 after 45 more
   (14809 variants). banjo's 0 also has block-local `u16 p` declarations
   where ours hoists or keeps them, which no move here creates.
+  Sweep over the 32 open registers drafts (180 s each, 2026-10-27):
+  func_020be910 26 -> 0 (registered), func_ov004_02137fec 26 -> 5,
+  func_ov011_0213dec0 42 -> 16, func_02077200 32 -> 14, func_0205e280
+  21 -> 18; 25 unchanged; 2 not parsed (an aggregate declaration, a
+  preprocessor line in the body). Runs vary: a rerun of func_02077200
+  found nothing, one of func_ov004_02137fec stopped at 16, so run it
+  longer or twice. Pointers held as other pointer types (casts) were not
+  needed by any gain and are off by default; the mode removes unused
+  declarations and gives its new locals the draft's names where free.
 
 - func_0203f1f0 (score 2): the first schedule takes `and r2, r1, #1` over
   `mov sl, #0` on its deadline, with height 5 through a copy (rank 0) that
