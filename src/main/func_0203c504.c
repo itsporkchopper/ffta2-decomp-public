@@ -55,15 +55,15 @@ void func_0203c504(Pk *p, s32 id, s32 c, s32 d, s16 e, s32 sx, s32 sy, u32 flags
     idx = 0;
     for (;;) {
         if (idx >= cnt) return;
-        if (id == p->t[idx].id) break;
+        if (id == ((Te *)((u8 *)p + 0xc))[idx].id) break;
         idx++;
     }
     gx = (vu32 *)0x4000444;
     gx[0] = 0;
     gx[11] = 0;
     gx[11] = 0;
-    gx[11] = n << 7;
-    func_0203c3dc(0, c, (s16)(d + m), e, sx, sy, flags, l);
+    gx[11] = (u32)n << 7;
+    func_0203c3dc(0, c, (s16)((u32)d + (u32)(s32)m), e, sx, sy, flags, l);
     s.col[0] = s.col[1] = s.col[2] = s.col[3] = col;
     switch (p->kind) {
     case 0:
@@ -91,18 +91,18 @@ void func_0203c504(Pk *p, s32 id, s32 c, s32 d, s16 e, s32 sx, s32 sy, u32 flags
     s.d.f84 = off;
     s.d.f6c = t;
     s.d.f94 = p->f8;
-    rec = (Rec *)((u8 *)p + 0xc + p->t[idx].off);
+    rec = (Rec *)((u8 *)p + 0xc + ((Te *)((u8 *)p + 0xc))[idx].off);
     s.base = p->f4 + (rec->blk << 4);
     if (rec->n > 0) {
-        en = rec->e;
+        en = (Ent *)((u8 *)rec + 8);
         do {
             s.d.f8c = (s32)(s.base + off);
-            off += en->w * en->h;
+            off = (s32)((u32)off + (u32)(en->w * en->h));
             s.d.f78 = func_02047600(en->w);
             s.d.f7c = func_020476b4(en->h);
             w = en->w;
-            vw = w << 12;
-            vh = en->h << 12;
+            vw = (s32)((u32)w << 12);
+            vh = (s32)((u32)(s32)en->h << 12);
             if (flags & 2) {
                 xo = 1 - (en->x + w);
                 s.v[0][0] = vw - 0x1000;
