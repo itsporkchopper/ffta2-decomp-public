@@ -175,3 +175,26 @@ class CommuteVolatileTests(unittest.TestCase):
         s.func, s.asr = "f", False
         got = {d.split(":")[0] for _, d in s._commutes(text.split("\n"), search.Source(text, "f"))}
         self.assertEqual(got, {"commute line 6", "commute line 8", "commute line 10"})
+
+
+class ConstExternTests(unittest.TestCase):
+    def test_arrays_that_decay_into_writable_arguments_stay_writable(self):
+        text = ("extern u8 A[];\nextern u8 B[];\nextern u8 C[];\nextern u8 D[];\nextern u8 E[];\n"
+                "extern void memset(void *, int, int);\nextern void rd(const u8 *p, int n);\nextern void unk();\n"
+                "void f(s32 i) {\n    memset(A, 0, 4);\n    rd(B + 4, 2);\n    g(C[i]);\n"
+                "    unk((u8 *)D);\n    rd((const u8 *)E, 1);\n}\n")
+        s = search.Search.__new__(search.Search)
+        s.func = "f"
+        got = [d for _, d in s._const_externs(text.split("\n"), search.Source(text, "f"))]
+        self.assertEqual([d.split(": ")[1] for d in got if d.startswith("const on line")],
+                         ["extern u8 B[];", "extern u8 C[];", "extern u8 E[];"])
+
+    def test_dereferenced_reads_scalars_and_pointer_copies(self):
+        text = ("extern s16 F[];\nextern s16 G[];\nextern u8 *H;\nextern s32 N;\n"
+                "void f(s32 k) {\n    s32 sn;\n    u8 *bp;\n    sn = *(s16 *)((u8 *)F + k * 2);\n"
+                "    *(s16 *)((u8 *)G + k * 2) = sn;\n    bp = H;\n    if (N == 1) g(sn);\n}\n")
+        s = search.Search.__new__(search.Search)
+        s.func = "f"
+        got = [d.split(": ")[1] for _, d in s._const_externs(text.split("\n"), search.Source(text, "f"))
+               if d.startswith("const on line")]
+        self.assertEqual(got, ["extern s16 F[];", "extern s32 N;"])

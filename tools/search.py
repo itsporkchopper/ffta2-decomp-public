@@ -2162,6 +2162,91 @@ class Search:
                         accesses.append((top * w, w))
         return need
 
+    @staticmethod
+    def _escapes(name: str, body: str, lines: list[str], src) -> bool:
+        """True when `name` is used other than by reading an element or field
+        (`name[i]`, `name.f`, `name->f`): an array decays to a pointer the
+        code can write through (codex-b: memset destinations and callee
+        output buffers in func_ov000_01ffaf78). A bare use, also with a
+        cast or `+ k`, is allowed only as a call argument whose parameter
+        the callee's prototype in the draft declares `const T *`; an
+        unknown prototype counts as writing."""
+        decl = next((strip_comment(l) for l in lines[:src.def_idx]
+                     if re.match(rf"\s*extern\b[^;()]*\b{name}\s*(\[|;)", strip_comment(l))), "")
+        if not re.search(rf"(\*\s*{name}\b|\b{name}\s*\[)", decl):
+            return False  # a scalar or struct: a bare use reads it
+        locs = CTypes(lines, src).decls
+        protos = {}
+        for l in lines[:src.def_idx]:
+            m = re.match(r"\s*(?:extern\s+)?[\w\s*]+?\b([A-Za-z_]\w*)\s*\(([^()]*)\)\s*;", strip_comment(l))
+            if m:
+                protos[m.group(1)] = [a.strip() for a in m.group(2).split(",")]
+        for m in re.finditer(rf"\b{name}\b", body):
+            if re.match(r"\s*(\[|\.|->)", body[m.end():]):
+                continue  # an element or field: the write check above covers it
+            if re.search(r"sizeof\s*\(?\s*$", body[:m.start()]):
+                continue
+            if re.search(r"\(\s*const\b[^()]*\*\s*\)\s*\(?\s*$", body[:m.start()]):
+                continue  # cast to a const pointer
+            a = re.search(r"([A-Za-z_]\w*)\s*=\s*(?:\([^()]*\)\s*)?$", body[:m.start()])
+            if a and re.match(r"\s*(?:[-+]\s*\w+\s*)?;", body[m.end():]) and \
+                    any(re.search(rf"\bconst\b[^;*]*\*\s*{a.group(1)}\b", d) for d in locs.get(a.group(1), ())):
+                continue  # copied into a const pointer local
+            # Walk out through grouping parens: under a dereference the use
+            # yields a value (a read unless that lvalue is assigned); a call
+            # paren makes it an argument; the statement level means the
+            # pointer itself flows somewhere.
+            k, derefed = m.start(), False
+            while True:
+                depth, commas = 0, 0
+                k -= 1
+                while k >= 0:
+                    c = body[k]
+                    if c in ")]":
+                        depth += 1
+                    elif c in "([":
+                        if depth == 0:
+                            break
+                        depth -= 1
+                    elif c == "," and depth == 0:
+                        commas += 1
+                    elif c in ";{}" and depth == 0:
+                        break
+                    k -= 1
+                if k < 0 or body[k] in ";{}":
+                    if derefed:
+                        break
+                    return True
+                if body[k] == "[":
+                    break  # an index: a value
+                close, d = k, 0
+                for e in range(k, len(body)):
+                    d += {"(": 1, ")": -1}.get(body[e], 0)
+                    if d == 0:
+                        close = e
+                        break
+                before = body[:k].rstrip()
+                after = body[close + 1:].lstrip()
+                if re.match(r"(\[|->)", after) or re.search(r"(^|[^\w)\]\s])\s*\*\s*(\([^()]*\)\s*)?$", body[:k]):
+                    derefed = True
+                    deref_end = close
+                call = re.search(r"([A-Za-z_]\w*)\s*$", before)
+                if call and call.group(1) not in STMT_KEYWORDS and not derefed:
+                    params = protos.get(call.group(1))
+                    if not params or commas >= len(params) or not re.search(r"\bconst\b[^*]*\*", params[commas]):
+                        return True
+                    break
+                if call and call.group(1) in STMT_KEYWORDS:
+                    if derefed:
+                        break
+                    return True
+                if derefed:
+                    rest = re.sub(r"^(\[[^\[\]]*\]|->\s*\w+|\.\s*\w+|\s)+", "", body[deref_end + 1:])
+                    if re.match(r"(<<|>>|[-+*/%&|^])?=(?!=)|\+\+|--", rest):
+                        return True  # the dereferenced lvalue is written
+                    break
+        return False
+
     def _const_externs(self, lines: list[str], src) -> list[tuple[str, str]]:
         body = "\n".join(strip_comment(l) for l in lines[src.body[0]:src.body[1]])
         idx = []
@@ -2174,7 +2259,8 @@ class Search:
                 continue
             written = (re.search(rf"\b{name}\b\s*(\[[^\]]*\]|\.\w+|->\w+)*\s*([-+*/%&|^]|<<|>>)?=(?!=)", body)
                        or re.search(rf"(\+\+|--)\s*{name}\b|\b{name}\b[^;]*?(\+\+|--)", body)
-                       or re.search(rf"&\s*{name}\b", body))
+                       or re.search(rf"&\s*{name}\b", body)
+                       or self._escapes(name, body, lines, src))
             if not written:
                 idx.append(i)
         out = []
