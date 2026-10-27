@@ -409,12 +409,26 @@ ROM puts `mov r2, #1` before `mov r3, r0` (the copy of arg 0's 0 into
 arg 3) only in the first of three `x->f = func_020a41dc(0, X, n, 0)`
 calls; the other two match. Asked mwccarm-rnd what sets flags 0x10 and 2.
 
-Signedness of call arguments (2026-10-27): func_020c52a0 matched with
-`s32 m` -> `u32 m` (m feeds unsigned params; with s32, CSE made a
-conversion temporary that took a spill slot) plus `q` declared last. 43
-of the 207 unmatched drafts pass a local to a parameter of the other
-signedness; flipping each such local alone (68 variants) improved none,
-so it is no general lint.
+Signedness of call arguments (2026-10-27): func_020c52a0 matches with
+its extern for func_020c0fa0 declaring the third parameter `s32`, as the
+callee defines it (the draft had `u32`, so CSE made a conversion
+temporary for `m` that took a spill slot), plus `q` declared last
+(`docs/research/mwccarm-guide-cases.md`); `u32 m` with `q` last also
+matches. Each edit alone makes it worse (7 -> 26). Trials over the
+census-0127 drafts, none of which found another such case:
+
+- 43 drafts pass a local to a parameter of the other signedness;
+  flipping each such local alone (68 variants): none better.
+- 151 drafts declare a matched callee's integer parameter differently
+  from its definition (143 in signedness at the same width, mostly s32
+  vs u32). The definitions' types for all of a draft's externs at once:
+  1 better (func_ov004_02139840 36 -> 35), 59 worse, 91 same. Same-width
+  signedness only: 0 better, 15 worse, 128 same.
+- Pairs of one local's signedness flip and one declaration moved first
+  or last, in the 83 same-shape and moved-only drafts (14826 variants):
+  only func_020c52a0's old draft and func_ov008_02134fe0 (71 -> 61), where
+  `u32 t` -> `s32 t` alone gives the gain. A paired search mode would
+  not pay.
 
 - func_0203f1f0 (score 2): the first schedule takes `and r2, r1, #1` over
   `mov sl, #0` on its deadline, with height 5 through a copy (rank 0) that
