@@ -117,7 +117,7 @@ top:
         s16 *r8 = func_ov000_01ffb4d8();
         s32 *axis = func_ov000_01ffb4e4();
         s64 sx, sy;
-        s32 ang, a, b;
+        s32 ang, a, b, sa, sb;
         s32 cs;
         s32 j;
         ta.f0 = 0;
@@ -143,6 +143,7 @@ top:
 rotate_body:
         {
             s32 ax, ay, x0, y0, z0;
+            s32 k;
             if (f28 != 0) {
                 ax = fxm(((s32)((u32)((V4 *)&v[0])[j].x - (u32)(v[0] / 2))), s->f10);
                 ay = fxm(((s32)((u32)((V4 *)&v[1])[j].x - (u32)(v[1] / 2))), s->f14);
@@ -153,18 +154,16 @@ rotate_body:
                 ax = fxm(((V4 *)&v[0])[j].x, s->f10);
                 ay = fxm(((V4 *)&v[1])[j].x, s->f14);
             }
-            x0 = (s16)(((s64)r7[0] * ax + 0x800) >> 12);
-            v3[0] = x0;
-            y0 = (s16)(((s64)r7[1] * ax + 0x800) >> 12);
-            v3[1] = y0;
-            z0 = (s16)(((s64)r7[2] * ax + 0x800) >> 12);
-            v3[2] = z0;
+            x0 = v3[0] = (s16)(((s64)r7[0] * ax + 0x800) >> 12);
+            y0 = v3[1] = (s16)(((s64)r7[1] * ax + 0x800) >> 12);
+            z0 = v3[2] = (s16)(((s64)r7[2] * ax + 0x800) >> 12);
             v3[0] = x0 + (s16)(((s64)r8[0] * ay + 0x800) >> 12);
             v3[1] = y0 + (s16)(((s64)r8[1] * ay + 0x800) >> 12);
             v3[2] = z0 + (s16)(((s64)r8[2] * ay + 0x800) >> 12);
             func_02001500(v3, m, v3);
-            ((S3 *)&pa[0].y)[j].x = v3[1];
-            ((S3 *)&pa[0].x)[j].x = v3[0];
+            k = j * 6;
+            *(s16 *)((u8 *)&pa[0].x + k) = v3[0];
+            *(s16 *)((u8 *)&pa[0].y + k) = v3[1];
             ((S3 *)&pa[0].z)[j].x = v3[2];
             ((S3 *)&pa[0].x)[j].x = (s16)(((s64)((S3 *)&pa[0].x)[j].x * sx + 0x800) >> 12);
             ((S3 *)&pa[0].y)[j].x = (s16)(((s64)((S3 *)&pa[0].y)[j].x * sy + 0x800) >> 12);
@@ -190,21 +189,24 @@ rotate_cond:
         } else if (f24 != 0) {
             a = 1;
         }
-        a = r.d + a;
-        b = r.e + b;
-        pta[0].x = e->f40 << a;
-        pta[0].y = e->f44 << b;
-        pta[1].x = e->f48 << a;
-        pta[1].y = e->f4c << b;
-        pta[2].x = e->f50 << a;
-        pta[2].y = e->f54 << b;
-        pta[3].x = e->f58 << a;
-        pta[3].y = e->f5c << b;
+        sa = r.d;
+        sa += a;
+        pta[0].x = e->f40 << sa;
+        sb = r.e + b;
+        pta[0].y = e->f44 << sb;
+        pta[1].x = e->f48 << sa;
+        pta[1].y = e->f4c << sb;
+        pta[2].x = e->f50 << sa;
+        pta[2].y = e->f54 << sb;
+        pta[3].x = e->f58 << sa;
+        pta[3].y = e->f5c << sb;
         ta.f4 = col[3];
         if (((u32)s->flags << 25) >> 31 == 1) ma[14] = 0x14000;
         func_ov000_01ffcab4(&ta, ma, pa, col[0] | (col[1] << 5) | (col[2] << 10), pta, s2c, s->f44, s->f4c, s->f50, 0, 0, 1);
     } else {
-        s32 a, b;
+        s32 a, b, sa, sb;
+        s32 kk;
+        s32 i;
         tb.f0 = 0;
         tb.f4 = 0x1f;
         tb.fc = r.c;
@@ -217,40 +219,43 @@ rotate_cond:
         tb.f28 = r.a;
         tb.f2c = r.c;
         tb.f30 = r.b;
-        mode = 0;
+        i = 0;
         if (f28 != 0) {
             goto both_cond;
 both_body:
             {
-                ((S3 *)&pb[0].x)[mode].x = (s32)((u32)((V4 *)&v[0])[mode].x - (u32)(v[0] / 2));
-                ((S3 *)&pb[0].y)[mode].x = (s32)((u32)((V4 *)&v[1])[mode].x - (u32)(v[1] / 2));
-                ((S3 *)&pb[0].z)[mode].x = ((V4 *)&v[2])[mode].x;
+                kk = i * 6;
+                *(s16 *)((u8 *)&pb[0].x + kk) = (s32)((u32)((V4 *)&v[0])[i].x - (u32)(v[0] / 2));
+                *(s16 *)((u8 *)&pb[0].y + kk) = (s32)((u32)((V4 *)&v[1])[i].x - (u32)(v[1] / 2));
+                *(s16 *)((u8 *)&pb[0].z + kk) = ((V4 *)&v[2])[i].x;
             }
-            mode++;
+            i++;
 both_cond:
-            if (mode < 4) goto both_body;
+            if (i < 4) goto both_body;
         } else if (f24 != 0) {
             goto x_cond;
 x_body:
             {
-                ((S3 *)&pb[0].x)[mode].x = (s32)((u32)((V4 *)&v[0])[mode].x - (u32)(v[0] / 2));
-                ((S3 *)&pb[0].y)[mode].x = ((V4 *)&v[1])[mode].x;
-                ((S3 *)&pb[0].z)[mode].x = ((V4 *)&v[2])[mode].x;
+                kk = i * 6;
+                *(s16 *)((u8 *)&pb[0].x + kk) = (s32)((u32)((V4 *)&v[0])[i].x - (u32)(v[0] / 2));
+                *(s16 *)((u8 *)&pb[0].y + kk) = ((V4 *)&v[1])[i].x;
+                *(s16 *)((u8 *)&pb[0].z + kk) = ((V4 *)&v[2])[i].x;
             }
-            mode++;
+            i++;
 x_cond:
-            if (mode < 4) goto x_body;
+            if (i < 4) goto x_body;
         } else {
             goto plain_cond;
 plain_body:
             {
-                ((S3 *)&pb[0].x)[mode].x = ((V4 *)&v[0])[mode].x;
-                ((S3 *)&pb[0].y)[mode].x = ((V4 *)&v[1])[mode].x;
-                ((S3 *)&pb[0].z)[mode].x = ((V4 *)&v[2])[mode].x;
+                kk = i * 6;
+                *(s16 *)((u8 *)&pb[0].x + kk) = ((V4 *)&v[0])[i].x;
+                *(s16 *)((u8 *)&pb[0].y + kk) = ((V4 *)&v[1])[i].x;
+                *(s16 *)((u8 *)&pb[0].z + kk) = ((V4 *)&v[2])[i].x;
             }
-            mode++;
+            i++;
 plain_cond:
-            if (mode < 4) goto plain_body;
+            if (i < 4) goto plain_body;
         }
         mb[0] = s->f38[0];
         mb[1] = s->f38[1];
@@ -281,16 +286,17 @@ plain_cond:
         } else if (f24 != 0) {
             a = 1;
         }
-        a = r.d + a;
-        b = r.e + b;
-        ptb[0].x = e->f40 << a;
-        ptb[0].y = e->f44 << b;
-        ptb[1].x = e->f48 << a;
-        ptb[1].y = e->f4c << b;
-        ptb[2].x = e->f50 << a;
-        ptb[2].y = e->f54 << b;
-        ptb[3].x = e->f58 << a;
-        ptb[3].y = e->f5c << b;
+        sa = r.d;
+        sa += a;
+        ptb[0].x = e->f40 << sa;
+        sb = r.e + b;
+        ptb[0].y = e->f44 << sb;
+        ptb[1].x = e->f48 << sa;
+        ptb[1].y = e->f4c << sb;
+        ptb[2].x = e->f50 << sa;
+        ptb[2].y = e->f54 << sb;
+        ptb[3].x = e->f58 << sa;
+        ptb[3].y = e->f5c << sb;
         if (((u32)s->flags << 24) >> 31 == 1) {
             ptb[0].x = e->f58 << r.d;
             ptb[1].x = e->f50 << r.d;
