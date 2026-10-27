@@ -853,8 +853,3 @@ runs, so turn both off to stop it.
   (batch 420).
 - Large spill-heavy functions whose slots and callee-saved assignment
   differ throughout: func_020a6fd4, func_0207f324, func_02072ffc.
-- Formatter func_0201368c: ROM jump table spans d..u (9 cases in 18
-  slots); the earlier flat-switch draft built d..o across tested mwcc
-  versions (batch 410). Batch 604's explicit signed dispatch has the
-  correct 0x824 size and matching conversion bodies, with score 8 left
-  in the dispatch.
