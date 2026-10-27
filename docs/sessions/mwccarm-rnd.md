@@ -3,7 +3,7 @@
 - Worktree ../ffta2-decomp-mwccarm-rnd; branch agent/mwccarm-rnd.
 - Private compiler/models/variants ../mwccarm-decomp; no remote.
 - Full queue and proof history: private notes/standing-queue.md.
-- Current item15: near batch992 claimed for mwccarm-rnd;7 functions active.
+- Item15 batch992 DONE:1 new MATCH,6 original sources retained.
 - Root worktree merged main at42c4065f.
 - Lane A:ov0070213ad48,ov0070213d4f4,ov00702140fd0,ov01302133088.
 - Lane B:ov00902132fc0,ov01102137a00,ov0120213633c.
@@ -16,7 +16,10 @@
 - Preserve unsigned wrapping; no fabricated bounds/args/accesses/volatile/copy padding.
 - Non-natural or behavior-changing exploratory forms are disqualified, never drafts.
 - No game source/config edits, registration, fullROMbuild or push.
-- Final build/reports/992.json after all7 covered and audited; then mark claim done.
+- Final build/reports/992.json audited/written; claim992 marked done.
+- MATCH ov00702140fd0: added propagationoff, natural constant creation and safe stores.
+- Source92aa0749...bea8; explicit pragma correction, parent MATCH and two reviews.
+- Final evidence/batch992-finalization.json;48 forms/55 direct records/18 neutral pairs.
 - Await coordinator reassessment after992; no unassigned work.
 - Prior990:3 landed MATCHes02029ef0,0202ac50,0208ce30;11 originals retained.
 - Prior991:no gains,15 originals retained;90 forms/parent checks/audit complete.
