@@ -51,9 +51,9 @@ extern u32 func_0206dfac(u32 a, s16 *o);
 
 
 #define REG(a) (*(vu32 *)(a))
-static inline void TC(s16 s, s16 t)
+static inline void TC(s32 s, s32 t)
 {
-    REG(0x4000488) = (u32)(u16)s | ((u32)(u16)t << 16);
+    REG(0x4000488) = (u32)(u16)(s16)(s >> 8) | ((u32)(u16)(s16)(t >> 8) << 16);
 }
 static inline void Vtx(s16 x, s16 y, s16 z)
 {
@@ -95,9 +95,6 @@ void func_020e67f8(void)
     u32 w;
     u32 hh;
     u16 B;
-    s16 t1;
-    s16 s0;
-    s16 s1;
     t = func_020a370c(data_0211e260);
     p6 = t->b6;
     a = t->b10;
@@ -137,24 +134,21 @@ body:
         q = func_020a38e8(t, id);
         w = q ? q->h4 : 0;
         hh = q ? q->h6 : 0;
-        A = w >> 1;
         X = (q ? q->h0 : 0) << 12;
-        B = hh >> 1;
         Y = (q ? q->h2 : 0) << 12;
+        A = w >> 1;
+        B = hh >> 1;
         func_0206dfac(e->f4, buf);
-        t1 = (Y + (hh << 12)) >> 8;
         REG(0x4000444) = 0;
         Trans(buf[0] - sx, buf[1] + e->b1e - sy - 0x20, -(0xa000 - buf[2] * 10));
-        s0 = X >> 8;
         Scale(e->f18, e->f18, 0x1000);
-        TC(s0, (Y >> 8));
+        TC(X, Y);
         Vtx(-A, -B, 0);
-        TC(s0, t1);
+        TC(X, Y + (hh << 12));
         Vtx(-A, B, 0);
-        s1 = (X + (w << 12)) >> 8;
-        TC(s1, t1);
+        TC(X + (w << 12), Y + (hh << 12));
         Vtx(A, B, 0);
-        TC(s1, (Y >> 8));
+        TC(X + (w << 12), Y);
         Vtx(A, -B, 0);
         REG(0x4000448) = 1;
     }

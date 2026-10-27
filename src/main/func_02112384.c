@@ -42,6 +42,7 @@ void func_02112384(void)
     u8 *pp[2];
     u32 i;
     u8 *arr;
+    u8 *arr2;
     u32 t;
     u32 id, ch;
     u32 w;
@@ -117,12 +118,12 @@ b1:
 c1:
             if ((s32)j < 8) goto b1;
         } else {
-            arr = pp[sel];
+            arr2 = pp[sel];
             j = 0;
             goto c2;
 b2:
-            *(u16 *)&arr[o0 + j * 2] = (0x3c0 + j + sel * 8) | 0x3000;
-            *(u16 *)&arr[o1 + j * 2] = (0x3e0 + j + sel * 8) | 0x3000;
+            *(u16 *)&arr2[o0 + j * 2] = (0x3c0 + j + sel * 8) | 0x3000;
+            *(u16 *)&arr2[o1 + j * 2] = (0x3e0 + j + sel * 8) | 0x3000;
             j++;
 c2:
             if ((s32)j < 8) goto b2;
