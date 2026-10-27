@@ -40,6 +40,7 @@ MUTATIONS = {
     "postinc": ("_split_postinc", "`x[j++] = v;` -> `x[j] = v; j++;`"),
     "inline": ("_inline_locals", "inline a once-assigned side-effect-free local into all its uses"),
     "reassoc": ("_reassoc", "regroup address arithmetic in one pointer type's element units"),
+    "toptest": ("_top_test_loops", "while/for loops rewritten to test at the top and end with a goto"),
     "swap": ("_swaps", "exchange two adjacent independent whole statements"),
     "commute": ("_commutes", "`a OP b` -> `b OP a` (+ * & | ^ == !=) for whole simple expressions"),
 }
