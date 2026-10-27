@@ -15,7 +15,8 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Eighth ov006/0213365c retained 6a1f: 33 → 27, size -12 → exact; full 600.715-second pass closed.
 - Ninth ov006/021345b8 retained c091: 28 → 6, size -4 → +4; finite search 56.197 seconds.
 - Ninth retains all five volatile halfword events; full-width counter pairing regressed and was rejected.
-- Tenth ov006/02135db8 intake is active at 28/exact; no search or landing is running.
+- Tenth ov006/02135db8: approved f5e2 seed improves 28 → 23 with +8 bytes; scope refresh before search.
+- Eleventh Ghidra refresh failed on hidden project path; full ROM audit is available, Claude notified.
 - No completed search is repeated. Full-word handles, spare and callback-visible reload/store order remain protected.
 - Main 4cd9adb merged: shared wibo now defaults to 53-bit x87 precision; history/cache keys include the mode.
 - Plain builtin integer declarations now receive type variants; actual scopes must be rechecked after this merge.
