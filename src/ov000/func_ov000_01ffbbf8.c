@@ -67,12 +67,13 @@ typedef struct {
 } Tmp;
 
 typedef struct { s32 x, y, z; } V3;
+typedef struct { u32 a, b; } P8;
 
 static inline u32 pk(s32 hi, s32 lo)
 {
-    s32 h = (s32)((u32)hi << 8) >> 16;
-    s32 l = (s32)((u32)lo << 8) >> 16;
-    return ((u32)(u16)h << 16) | (u16)l;
+    s16 h = hi >> 8;
+    s16 l = lo >> 8;
+    return (u16)l | ((u32)(u16)h << 16);
 }
 
 typedef struct { u8 pad[8]; u32 f8; } Q;
@@ -137,8 +138,7 @@ void func_ov000_01ffbbf8(Src *p, u32 a1, Q *q, s32 v, s16 w0, u16 w1, s32 *a4, u
     r4->f88 = pk(a4[10], a4[9]);
     r4->f90 = (u16)x | ((u32)(u16)w << 16);
     r4->f94 = 0;
-    r4->f98 = *(&data_027e1174[0]);
-    r4->f9c = data_027e1174[1];
+    *(P8 *)&r4->f98 = *(P8 *)data_027e1174;
     func_ov000_01ffaf1c(r4, 0xa0, q->f8, idx);
     do { } while (func_02004f78((u8 *)r4 + 0x14) != 0);
     *(vu32 *)0x4000448 = 1;

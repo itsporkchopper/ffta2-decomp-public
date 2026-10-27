@@ -290,3 +290,15 @@ src/ov000/func_ov000_01ffada4.c:
 src/ov000/func_ov000_01ffaf78.c:
     complete
     .text       start:0x01ffaf78 end:0x01ffb324
+
+src/ov000/func_ov000_01ffc3f8.c:
+    complete
+    .text       start:0x01ffc3f8 end:0x01ffc76c
+
+src/ov000/func_ov000_01ffcab4.c:
+    complete
+    .text       start:0x01ffcab4 end:0x01ffcf68
+
+src/ov000/func_ov000_01ffbfac.c:
+    complete
+    .text       start:0x01ffbfac end:0x01ffc3f8

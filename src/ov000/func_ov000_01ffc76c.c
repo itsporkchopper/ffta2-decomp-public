@@ -69,7 +69,7 @@ static inline u32 pk(s32 hi, s32 lo)
 {
     s32 h = (hi << 8) >> 16;
     s32 l = (lo << 8) >> 16;
-    return ((u16)h << 16) | (u16)l;
+    return ((u32)(u16)h << 16) | (u16)l;
 }
 
 extern Pool *data_027e1070;
