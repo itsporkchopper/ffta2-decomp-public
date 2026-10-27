@@ -181,5 +181,31 @@ class PlainIntSlotTests(unittest.TestCase):
         self.assertEqual(out[2:4], ["    unsigned a;", "    unsigned b;"])
 
 
+class SignednessReachTests(unittest.TestCase):
+    BEFORE = """s32 subject(s32 width, u8 *a)
+{
+    s32 off;
+    s32 k;
+    u8 b;
+    off = a[0] & 63;
+    k = a[1];
+    b = a[2];
+    a[k] = b;
+    return ((s32)width - off - 20) / 2;
+}
+"""
+
+    def test_flip_reaching_division_is_named(self):
+        after = self.BEFORE.replace("    s32 off;", "    u32 off;")
+        got = search.signedness_reaches(self.BEFORE, after, "subject")
+        self.assertEqual(got, ["off (s32 -> u32; line 10)"])
+
+    def test_index_only_use_and_narrow_flips_are_not_named(self):
+        after = self.BEFORE.replace("    s32 k;", "    u32 k;").replace("    u8 b;", "    s8 b;")
+        self.assertEqual(search.signedness_reaches(self.BEFORE, after, "subject"), [])
+
+    def test_unchanged_is_not_named(self):
+        self.assertEqual(search.signedness_reaches(self.BEFORE, self.BEFORE, "subject"), [])
+
 if __name__ == "__main__":
     unittest.main()
