@@ -40,15 +40,17 @@ s32 func_0210899c(O *o, s32 *m)
     switch (m[0]) {
     case 1: {
         T *t;
+        u32 k;
         void *h;
         s32 x, y;
         E *a, *b;
         R r;
         s32 x0, y0, x1, y1;
+        k = data_02132410.f4;
         if (o == 0) {
             t = 0;
         } else {
-            t = func_020b1084(o->f24, data_02132410.f4, 0x19, o);
+            t = func_020b1084(o->f24, k, 0x19, o);
         }
         o->h1c2 = m[1];
         o->b1c1 = 1;

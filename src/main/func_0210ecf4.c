@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_common_subs off
+#pragma opt_propagation off
 
 typedef struct { u32 f0; u32 f4; u32 f8; s16 fc; s16 fe; s16 f10; s16 f12; } G;
 typedef struct { u8 pad[0x34]; u32 f34; } G6;
@@ -17,6 +18,8 @@ extern void func_021121f0(u32 a);
 
 void func_0210ecf4(void)
 {
+    s16 m;
+    u32 one;
     switch (data_02132bc4[0].f8) {
     case 0:
         func_020883f4(3, 0x7e - data_02132bc4[0].fc, 1);
@@ -24,8 +27,9 @@ void func_0210ecf4(void)
     case 1:
         data_02132bc4[0].fc = data_02132bc4[0].fc + data_02132bc4[0].f12;
         data_02132634[0].f34 = 1;
-        if (data_02132bc4[0].fc <= data_02132bc4[0].f10) {
-            data_02132bc4[0].fc = data_02132bc4[0].f10;
+        m = data_02132bc4[0].f10;
+        if (data_02132bc4[0].fc <= m) {
+            data_02132bc4[0].fc = m;
             data_02132bc4[0].f12 = 0;
             data_02132bc4[0].f8 = 2;
         }
@@ -43,8 +47,9 @@ void func_0210ecf4(void)
     case 3:
         data_02132bc4[0].fc = data_02132bc4[0].fc + data_02132bc4[0].f12;
         data_02132634[0].f34 = 1;
-        if (data_02132bc4[0].fc >= data_02132bc4[0].f10) {
-            data_02132bc4[0].fc = data_02132bc4[0].f10;
+        m = data_02132bc4[0].f10;
+        if (data_02132bc4[0].fc >= m) {
+            data_02132bc4[0].fc = m;
             func_0210e3e0();
             func_0210e378();
         } else {
@@ -53,10 +58,12 @@ void func_0210ecf4(void)
         func_020883f4(3, 0x7e - data_02132bc4[0].fc, 1);
         return;
     case 4:
+        one = 1;
         data_02132bc4[0].fc = data_02132bc4[0].fc + data_02132bc4[0].f12;
-        data_02132634[0].f34 = 1;
-        if (data_02132bc4[0].fc >= data_02132bc4[0].f10 + data_02132bc4[0].f12) {
-            data_02132bc4[0].fc = data_02132bc4[0].f10;
+        data_02132634[0].f34 = one;
+        m = data_02132bc4[0].f10;
+        if (data_02132bc4[0].fc >= m + data_02132bc4[0].f12) {
+            data_02132bc4[0].fc = m;
             func_0210e3e0();
             data_02132bc4[0].f0 = 0;
             data_02132bc4[0].f8 = 0;

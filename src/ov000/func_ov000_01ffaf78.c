@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 
 typedef struct { u32 a, b, c; } V12;
 typedef struct {
@@ -50,7 +51,7 @@ void func_ov000_01ffaf78(void)
     V12 a1;
     V12 z1;
     V12 b1;
-    u32 z, y;
+    V12 *p;
     V12 a2;
     V12 z2;
     V12 b2;
@@ -70,7 +71,8 @@ void func_ov000_01ffaf78(void)
     data_027e117c.f10 = 0x401811;
     data_027e117c.f4 = 0x1f00c0;
     data_027e117c.f8 = 0;
-    func_02009594(&data_027e1190[(data_027e117c.fc = 0)], 0, 0x40);
+    data_027e117c.fc = 0;
+    func_02009594(data_027e1190, 0, 0x40);
     data_027e117c.f54 = 0;
     data_027e1174.f0 = 0x1241;
     data_027e1174.f4 = 1;
@@ -81,25 +83,29 @@ void func_ov000_01ffaf78(void)
     *(vu32 *)0x4000440 = 0;
     func_02004bac(func_0203c0f8());
     a1 = data_ov000_01fffd04;
+    p = &z1;
+    p->a = 0;
+    p->b = 0;
+    p->c = 0;
     b1 = data_ov000_01fffd10;
-    z = 0;
-    z1.a = z1.b = z1.c = z;
     *(vu32 *)0x4000440 = 2;
-    *(vu32 *)0x4000444 = z;
-    func_020052a0(&a1, &b1, &z1, 1, &data_027e1244[0]);
+    *(vu32 *)0x4000444 = 0;
+    func_020052a0(&a1, &b1, p, 1, &data_027e1244[0]);
     *(vu32 *)0x4000448 = 1;
-    func_0200523c(0xc00, -0xc00, -0x1000, 0x1000, z, 0x80000, 0x1000, 1, &data_027e1204[0]);
-    *(vu32 *)0x4000440 = z;
+    func_0200523c(0xc00, -0xc00, -0x1000, 0x1000, 0, 0x80000, 0x1000, 1, &data_027e1204[0]);
+    *(vu32 *)0x4000440 = 0;
     func_02004bac(func_0203c0f8());
     a2 = data_ov000_01fffd1c;
+    p = &z2;
+    p->a = 0;
+    p->b = 0;
+    p->c = 0;
     b2 = data_ov000_01fffd28;
-    y = z;
-    z2.a = z2.b = z2.c = y;
     *(vu32 *)0x4000440 = 2;
-    *(vu32 *)0x4000444 = y;
-    func_020052a0(&a2, &b2, &z2, 1, &data_027e11d4[0]);
+    *(vu32 *)0x4000444 = 0;
+    func_020052a0(&a2, &b2, p, 1, &data_027e11d4[0]);
     *(vu32 *)0x4000448 = 1;
     func_02001668(data_027e11d4, data_027e11d4, 0x1000, 0x1000, 0x5000);
-    func_02009594(&data_027e1134[0], z, 0x40);
-    data_027e1068 = z;
+    func_02009594(&data_027e1134[0], 0, 0x40);
+    data_027e1068 = 0;
 }
