@@ -6,8 +6,8 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Sole claim: batch 999, twelve far functions; evidence build/reports/round_990_1013/999/.
 - Initial membership/source hashes frozen; all twelve unregistered and absent from the ASM list.
 - First func_020508f0 audited/committed, raw 239/+64 bytes unchanged; natural 463.372 seconds/17,017 new.
-- Current: second func_02051794 unchanged raw 26/exact; default 600/j2 active, PGID 83785/session 48267.
-- Thirteen freezes leave proven off/t0/t1; 33 fixtures preserve call ABI. Third intake is read-only.
+- Second func_02051794 audited unchanged at raw 26/exact; full 600.680 seconds/18,903 new.
+- Current: third func_0205691c word/address repair and native selector-slot review; no search running.
 - Worker owns source/evidence/report only; coordinator owns reviews, claims, records, Git and landings.
 - Each far pass uses default 600-second budget/two workers; natural finite exhaustion reported exactly.
 - Review actual/reachable types, params, mutations, domains, helper ABI, alias order and conditional slots before launch.
