@@ -27,7 +27,7 @@ Coordinator owns claims, reviews, Git, records and authorized gated landings in 
 - Batch 980 landed and pushed as 9108f3a; golden ROM SHA and immutable source/record/registration audits passed.
 - Batch 970 landed as aa9a941; 971 records landed as be2e52e. Earlier 21 batches and four near matches also landed.
 - Historical reports remain unchanged. Evidence/state: build/reports/round_966_989 and per-function 961 folders.
-- Tenth follow-up rnd lead 945ffc09 scores 33 / exact; private, awaiting second review and a separate full pass.
+- Tenth rnd lead 945ffc09: both exact reviews approve 33 / exact; new full-pass captures preparing.
 - Worker never edits Git/docs/config/tools/claims. Register only through match.py add after exact MATCH and review.
 - HANDOFF is main-owned. No direct full build or push; authorized land.sh uses main's incremental procedure.
 - Check messages before batches/idle, self-claim authorized work, ask Claude when no eligible work remains.
