@@ -32,8 +32,11 @@ loop while a pass spills:
 - simplify: repeatedly scan virtual registers in ascending number; each
   one whose degree is below K (`available_registers`, 14 in the test) is
   pushed onto a LIFO list and its neighbours' degrees drop. When no node
-  qualifies, the one with the lowest `spillCost / degree` is pushed
-  (flagged nodes count as FLT_MAX), and scanning resumes.
+  qualifies, the one with the lowest `spillCost / degree` is pushed,
+  and scanning resumes. Flag0x80 scores FLT_MAX; otherwise flag0x400
+  scores FLT_MAX/2. Equal minima keep the highest candidate vreg.
+  ARM's pending-read cost formula and loop weighting are documented in
+  [mwccarm-spills.md](mwccarm-spills.md).
 - color: pop the list (the last pushed, so the highest-numbered
   register that simplified in the final scan, comes first). Take the
   lowest-numbered free register of the volatile mask (r0-r3, r12, lr in
