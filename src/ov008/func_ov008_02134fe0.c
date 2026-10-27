@@ -139,7 +139,7 @@ void func_ov008_02134fe0(Obj *o, void *a, s32 i)
     u32 sp08;
     W *b;
     s32 j;
-    u32 t;
+    s32 t;
     u32 x;
     u32 y;
     u32 flag;
