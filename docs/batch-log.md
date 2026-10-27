@@ -3500,3 +3500,12 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   ldr). xray 'merges that help' found a real merge in 0213a300: two
   counters never live together that the ROM keeps in one register (n and
   j) -> one variable, 43 -> 16 with lifetimes off.
+- Batch 1011 (far-big, 0/1): A named pointer local that always colours
+  ahead of loop counters which are CSE/lifetime @-temps: a dead self-copy
+  `g = (G *)(u32)g;` before the loop turns g's loop web into a
+  SplitOffRange temp numbered below the CSE temps (func_020f0518: g/i
+  r4/r5 swap fixed, 228 -> 172) To learn which pass created an @N temp,
+  adapt mwccarm-decomp/tests/frontend-numbering/probe.py (ROOT, inputs)
+  and look up the TEMP callsite in mwccarm-decomp/symbols.tsv: 579ebd
+  UnifyCSETemporaries, 58115f SplitOffRange, 581d78 ExpandIR1, 545fdb
+  conditional lowering
