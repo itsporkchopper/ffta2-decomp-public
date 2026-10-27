@@ -945,7 +945,9 @@ def sched_summary(func: str, src: Path | None = None) -> str:
             reason = lines[at].split(": ", 1)[1]
             nxt = lines[at + 2] if at + 2 < len(lines) else ""
             if "first schedule's" in nxt and ": " in nxt:
-                reason += "; set by the first schedule: " + nxt.split(": ", 1)[1]
+                pick = nxt.split(": ", 1)[1]
+                reason += ("; the first schedule tied too (code generation order)"
+                           if "all active keys equal" in pick else "; set by the first schedule: " + pick)
             elif "no schedule before allocation" in nxt or "different blocks" in nxt:
                 reason += "; " + nxt.strip().split(": ")[0]
             if reason.endswith("its predecessors:"):

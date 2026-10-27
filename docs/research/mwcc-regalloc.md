@@ -357,14 +357,18 @@ pre-allocation order either: comparing the shared instructions, our first
 schedule is never closer to the ROM than our final one.
 
 Size and mixed drafts (93), instructions only one side has
-(`match.py align`): the ROM has more `mov` (21 drafts, mostly constants it
-materialises again), `ldr` (18) and `b` (14); ours has more `lsr`/`lsl`
-pairs (narrow types, 7-8) and `mov` (18). Census 2026-10-27, whole
-function counts of `mov/mvn #K`: the ROM builds some constant more often
-in 19 of the 90 size/mixed drafts, mostly #0 or #1 and by one. In
-func_020a0024 (#1, 6 vs 3) that is a spill difference, not constant
-handling: the ROM keeps `found` on the stack (`mov r0, #1; str r0,
-[sp, #28]`), ours in a register (`movne fp, #1`).
+(`match.py align`): the ROM has more `mov` (21 drafts, many of them
+constants), `ldr` (18) and `b` (14); ours has more `lsr`/`lsl` pairs
+(narrow types, 7-8) and `mov` (18). Census 2026-10-27, whole-function
+counts of `mov/mvn #K`: the ROM builds some constant more often in 19 of
+the 90 size/mixed drafts, mostly #0 or #1 and by one. The two checked
+have other causes. func_020a0024 (#1, 6 vs 3) is a spill difference: the
+ROM keeps `found` on the stack (`mov r0, #1; str r0, [sp, #28]`), ours
+in a register (`movne fp, #1`). func_020fb4c4 (#48, 4 vs 0) is strength
+reduction: the ROM multiplies an index by 48 (`mov r0, #48; mul`) where
+ours steps a pointer by 48; `opt_strength_reduction off` for the whole
+function overcorrects (score 175 -> 203, `mul` ROM/ours 4/0 -> 1/5), so
+the ROM reduces some of its loops and not others.
 
 In the 43 "not ready yet" drafts the instruction holding the ROM's first
 one back is spread over kinds (blocker -> blocked: call -> alu 8, load ->
