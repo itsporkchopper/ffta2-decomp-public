@@ -248,6 +248,8 @@ class NarrowedLocalTests(unittest.TestCase):
         after = before.replace("    u32 al;", "    u8 al;")
         self.assertEqual(search.narrowed_locals(before, after, "subject"),
                          ["al (u32 -> u8; 'al << 24' overflows int after promotion)"])
+        cast = after.replace("(al << 24)", "((u32)al << 24)")
+        self.assertEqual(search.narrowed_locals(before, cast, "subject"), ["al (u32 -> u8)"])
 
 if __name__ == "__main__":
     unittest.main()
