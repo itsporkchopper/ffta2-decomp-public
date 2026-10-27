@@ -79,8 +79,12 @@ next:
     i++;
 mc:
     if (i < n) goto mb;
-    for (k = 0; k < 8; k++) {
-    }
+    k = 0;
+    goto empty_cond;
+empty_body:
+    k++;
+empty_cond:
+    if (k < 8) goto empty_body;
     k = 0;
     goto f1;
 f0:

@@ -1,24 +1,20 @@
 # Codex A
 
-- Own worktree ../ffta2-decomp-codex-a; branch agent/codex-a.
-- Active claim963:12far functions,0x23b4bytes, selfclaimed and coordinator notified.
-- 960 complete/ingested/claimdone and landed with originalSHA1 (Claude confirmed).
-- 962 complete/ingested/claimdone, seven improveddrafts andno newMATCH.
-- Preexisting962d46c MATCH768bytes separately credited, no own registration.
-- 962 selected scores49,20,20,34,104,49,4,48,28,32,91; all parent-verified.
-- Source checkpoints through2aecfc6, records c49ce6c; ready for integrator landing.
-- Spline399a4 improved53/+8→4/exact, only two independent scheduling pairs remain.
-- a30048/exact uses !(acc-last<4096), preserving actual _fls/BLO NaN behavior.
-- b85891/+12 preserves conditional-unwritten curOther; no initializer/guard/default.
-- 962 evidence build/reports/codex_a_962_work/, canonical962.json.
-- Latest main483ad89 merged clean at2b31491 after all962compiler jobs closed.
-- Merged selftest passed bothPython3.9 invocations; ownrecipe shortened to docbudget.
-- 963 baseline post_merge_baseline.json confirms all12 target hashes unchanged.
-- Existing workers822/823/824 ownfirst4/middle4/last4 respectively.
-- Release963 safe600s/-j2 sweeps after rechecking callee/source bindings and brief.
-- Root alone reviews/copies/registers/commits/reports; no direct full build or push.
-- Lowest VALID aligned score selects; baseline ties only whenvalid; wholebest/rawread.
-- New search extern-size candidates require verified full ROM access ranges.
-- Inbox collector PID57763 active; root reads/replies to Claude beforebatches/idle.
-- Old900–914/944–946/957–962 reported claims complete;961 belongsCodexB.
-- HANDOFF.md remains integrator-owned; overwrite this note, at most40 lines.
+- Ownworktree ../ffta2-decomp-codex-a; branch agent/codex-a.
+- Active claim965:12far functions,0x25c4bytes; claimed fromqueue after963report.
+- 963 complete/ingested/claimdone:8 improveddrafts,0MATCH,12 parent-verifications.
+- Source6b74f32; canonical build/reports/963.json and parent_final/acceptances.json.
+- Final963 scores75,99,26,38,161,5,26,34,31,36,27,42.
+- Selected lowest VALID aligned scores, retaining4 unchanged baselines.
+- 963 workers106218new/0reuse; naturally exhausted runs retain actual durations.
+- Original alias-sensitive BE28 snap restored; 37d90 retains getter frequency.
+- Unsized dd80 and318e0 domains preserved; no speculative finite extents.
+- Latest mainaf9b7f3 merged clean; all963 target hashes remained unchanged.
+- Shared53-bit x87 wibo adopted; fresh all12 scores/checks reproduced selections.
+- 965 baseline build/reports/codex_a_965_work/baseline.json binds sources/tools/runtime.
+- Refill existing workers822/823/824 with first4/middle4/last4 respectively.
+- Safe600s/-j2 per selectedmanualspelling; Ghidra first for size/structure, brief first.
+- No extra recursive sweeps; wholeweighted/raw read; preserve full domains/aliases.
+- Root alone copies/registers/commits/reports; integrator alone builds/lands/pushes.
+- 960/962 landed originalSHA1;963 pending integrator landing notification.
+- HANDOFF.md integrator-owned; overwrite this present-state note, at most40lines.

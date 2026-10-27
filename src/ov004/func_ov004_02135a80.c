@@ -13,13 +13,13 @@ body:
         u32 va = *a++;
         u32 r, g, bl, t, vb2, va2;
         i++;
-        r = ((vb & 0x1f) * w + (va & 0x1f) * iw) >> 8;
+        r = ((va & 0x1f) * iw + (vb & 0x1f) * w) >> 8;
         va2 = (va << 11) >> 16;
         if (r > 0x1f) r = m;
         vb2 = (vb << 11) >> 16;
         t = (vb & 0x8000) | r;
-        g = ((vb2 & 0x1f) * w + (va2 & 0x1f) * iw) >> 8;
-        bl = (((vb2 >> 5) & 0x1f) * w + ((va2 >> 5) & 0x1f) * iw) >> 8;
+        g = ((va2 & 0x1f) * iw + (vb2 & 0x1f) * w) >> 8;
+        bl = (((va2 >> 5) & 0x1f) * iw + ((vb2 >> 5) & 0x1f) * w) >> 8;
         if (g > 0x1f) g = 0x1f;
         t |= g << 5;
         if (bl > 0x1f) bl = 0x1f;
