@@ -78,6 +78,7 @@ s32 func_0208ce30(O *a)
     T6 *hp;
     T12 *s;
     Opt *op;
+    P *pp;
     s32 i;
 
     base = a->fd0;
@@ -86,6 +87,7 @@ s32 func_0208ce30(O *a)
     mx = 0;
     if (base == 0 || tabB == 0 || tabC == 0) return 0;
     op = &opt;
+    pp = &P_;
     opt.b0 = 0x1f;
     opt.f4 = 1;
     opt.f8 = a->fac;
@@ -100,9 +102,9 @@ s32 func_0208ce30(O *a)
     e = (Ent *)(base + 0xc + a->f16 * 0x3c);
     goto outer_cond;
 outer_body:
+    func_0208c6f4(pp, &tabB->e[e->f32], *(s32 *)((u8 *)a + 0xb4));
+    func_0208c7f4(pp, &tabC->e[e->f33], a->fc0);
     j = 0;
-    func_0208c6f4(&P_, &tabB->e[e->f32], *(s32 *)((u8 *)a + 0xb4));
-    func_0208c7f4(&P_, &tabC->e[e->f33], a->fc0);
     goto inner_cond;
 inner_body:
     {
