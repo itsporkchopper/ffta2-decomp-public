@@ -3533,3 +3533,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   reuse the existing locals the ROM register already holds (k, idx), and
   reuse a dead local (h2) for a late temp to split a long lifetimes-off
   web
+- Batch 1013 (far-big, 1/1): Under lifetimes off, a local the ROM colors
+  before all params (r4 below params in r5-r7) matched as an extra unused
+  trailing param, assigned before any read; the reused second param took
+  the two values (b, v) the ROM keeps in r6 (61 -> 8). A spilled flag
+  stored as 'mov rK,#1; mov r0,rK; str r0,[sp]' where rK is the loop's
+  hoisted constant: put 'flag = 1;' after the loop label (the loop never
+  writes it) so the hoisted constant is defined first (4 -> 0). An
+  assignment the ROM schedules before a call (mov r5,#1 before bl) is
+  written before the call in source: 'i = 1; f(7, o);' not 'f(7, o); i =
+  1;'.
