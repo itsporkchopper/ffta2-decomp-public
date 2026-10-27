@@ -36,7 +36,5 @@ Claude Code session doing tool and skill R&D in `../ffta2-decomp-rnd`
   holder of a claimed batch.
 - mwccarm-rnd queue: 2 spill cost and prologue spill placement, 3
   instruction-selection idioms incl. ldm merging, 4 CSE, 5 symbol map.
-- Census 21:10: 76 schedule drafts, 61 decided after allocation, 49 with a
-  register mismatch; one-sided instruction survey in mwcc-regalloc.md.
-- Extending xray: host calls only in `xray_final`, hook data on its own
-  page, one compiler per hook hash in `build/xray/2.0/sp1p5/<hash>/`.
+- Census 21:10 and surveys: mwcc-regalloc.md. xray hook rules: host calls
+  only in `xray_final`, data on its own page, one build per hook hash.
