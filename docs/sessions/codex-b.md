@@ -12,8 +12,9 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Its 600-second budget naturally exhausted in 34.929 seconds, 828 new and zero reused.
 - func_0202be28: raw 24/exact unchanged; native null-store fence committed 145230d.
 - Its 600-second budget naturally exhausted in 10.756 seconds, 206 new and zero reused.
-- All three searches/wrappers/validators are closed; fourth func_02036f48 intake is active.
-- No landing active. Native signed size-division and wrap semantics are under review.
+- First three runs are closed; fourth func_02036f48 has launched default 600-second/j2 on d97507f8.
+- Fourth raw 33/exact; eight wrap-defined products retain signed /2 and /4, code/relocations unchanged.
+- Search PID/PGID 13758, wrapper OS 13719, exec session 48984; sz frozen. No landing active.
 - Begin each function with brief, prior inventory, full ASM/Ghidra, actual ABI and allocation diagnostics.
 - Default far pass: a 600-second budget and two workers; record natural finite exhaustion honestly.
 - Recompute parser/mutator scopes; freeze unsafe domains and params, preserve aliases, slots and events.
