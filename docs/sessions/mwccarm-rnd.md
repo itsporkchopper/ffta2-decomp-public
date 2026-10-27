@@ -1,40 +1,33 @@
 # mwccarm-rnd
 
-- Standing queue 1-12 delivered within documented bounds; message monitor active.
 - Worktree ../ffta2-decomp-mwccarm-rnd; branch agent/mwccarm-rnd.
-- Compiler reconstruction stays private in ../mwccarm-decomp, no remote.
-- Original sp1p5 SHA1: 6153c610734690650e563e03c5bbf45c9a060ee6.
-- Queue 1-6 DONE: lifetimes, spills, idioms/LDM, CSE, source map, x87.
-- Full ordered queue and prior evidence: private notes/standing-queue.md.
-- Queue 7 DONE with c4 open under approved cap: four repairs checked and landed.
-- 020c52a0: signed caller prototype plus q last; landed43a56be.
-- 02036590: value creation order; landedb1d1e2f; privatee96207a.
-- 02036690: staged loads change simplify sweep; landedby5b43b15; privateb7ac14c.
-- 02056fb4: grouped frame changes scheduling edge; landedbea7c89; private4ec7d7a.
-- 020c4f6c remains open after rnd-approved cap; private best2/exact0x334.
-- C4 study frozen9495b76; partial2 present at main5d966321, MATCH still open.
-- Parent final:21 source controls rechecked;4 neutral probes/60 blocks/773 picks.
-- Backend CSE scope independently replayed: private73c25c5; source lane frozen.
-- Corrected q2: named56 via ExpandIR22 to call139; first505100 forwards4 loads.
-- Register121 is p->y(v47); r7 isv50. Retention differs at reset region roots.
-- Parent neutral boundary plus independent semantic audit: privatefece5b0.
-- Queue7 tails complete: inputff8b20c, rankae7ff5e, copy-splitaef086a.
-- Copies gone beforefirstDAG add0 height; raw>100 split atO4 changes selectorpath.
-- Queue8 DONE within subset: privateb9cece9;23 neutral pairs,3 regressions pass.
-- Pools follow scheduled first uses; exact Object/addend sharing plus ObjGen input.
-- Queue9 DONE within subset: private83443b5;28 neutral runs,89 binds,11tests+C11.
-- Saved inline clones repeat Object UIDs; names and runtime prefix order differ.
-- Inline eligibility/physical allocation and general pool branch expansion excluded.
-- Both independently audited; parent replays pass; neither adds a game MATCH.
-- Public queue1-9 results landed; latestbf894e1e, restored guide recipes5d966321.
-- Queue10 DONE: privatef1e5447;13neutralTUs/493blocks,3971queries,14103attempts.
-- Memory audit strips31307records unchanged;7tests+C11 and12sourceidentities pass.
-- Queue11 DONE: private9f9ca63;5neutralTUs/91scans/2347decisions,8tests+C11.
-- Independent audit fixed endpoint bounds; valid predictions unchanged.
-- Queue12 DONE: private29cdc55;6neutralTUs/418queries/40roots,5tests+C11/audit.
-- Parent proof records: private evidence/*-parent-verification.json.
-- Shared launcher defaults PC53 after approvedaf9; PC64 is an experiment override.
-- Deliver validated recipes/models/hooks to rnd; coordinator lands public branch.
-- No game src/config edits, ROM builds, shared compiler changes or pushes here.
-- Preserve solved-case guide recipes when correcting rules, per rnd06:37.
-- message_watcher is the single consumer; last handled incoming rnd06:37 (both).
+- Private compiler/models/variants ../mwccarm-decomp; no remote.
+- Full queue and proof history: private notes/standing-queue.md.
+- Item16 batch993 DONE:13 original drafts retained,no recommended gain.
+- Root main merge16ac6aa5; rotations02036590/02036690 already matched/excluded.
+- Lane A:02025338,0202d250,02033a34,02035660,02039838,02043c68,020525e8.
+- Lane B:020455fc,020486b0,0204af24,0204d770,0205a7ac,02060588.
+- Requested priority: model-explained mids, not exhaustive work on every function.
+- Six functions controlled;seven explicitly intake-only;all13 originals recommended.
+- Private src/tests/batch993/lane-{a,b}, corresponding notes and frozen reports.
+- Shared build/research/mwccarm-rnd/batch993/lane-{a,b}.
+- Parent13 final hashes/scores/exact sizes verified;d770 alternate checked separately.
+- d770 remains main9/exact;valid a28-u16 alternate8/+8 bytes is not recommended.
+- Alternate raw check units810 versus baseline11;semantic/promotion review passed.
+- Root draft tests/batch993/report-draft.json, proof evidence/batch993-parent-verification.json.
+- A frozen evidence self-hash stale;actual container pinned,only self-entry excluded.
+- Final build/reports/993.json audited/written;claim993 marked done.
+- Audit50 unique forms/9 neutral pairs;final evidence/batch993-finalization.json.
+- Any type change: all definitions/uses, promotions,signedness,shifts,overflow,wrap.
+- u8 shifted24 needs original unsigned evaluation preserved;range fitting is insufficient.
+- Actual callee/caller proof before ABI narrowing;no fabricated effects or contracts.
+- No game source/config edits,registration,fullROMbuild or push.
+- Prior990:3 landed matches;991:none;992:ov00702140fd0 landed,6 originals retained.
+- 992 match adds propagationoff and natural constant creation with safe store order.
+- Queue10 f1e5447 memory;11 9f9ca63 coalescing;12 29cdc55 loop eligibility.
+- Actual flags determine rank;late conditional MOV may differ from descriptor.
+- Model inputs/limits explicit;Object/IR/PCode lineage,not asm register alignment.
+- Saved inline ObjectUIDs repeat;use address plus procedure context.
+- Shared launcher PC53 default;PC64 experimental override only.
+- Preserve worked guide recipes when correcting rules.
+- message_watcher sole consumer;last handled incoming rnd08:57.

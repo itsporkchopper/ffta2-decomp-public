@@ -3308,3 +3308,15 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   private evidence/batch992-parent-verification.json and
   tests/batch992/fd0-pragma-correction.json. Rejected store-motion probes
   are information-only, never drafts.
+- Batch 993 (mid, 0/15): Model-prioritized mid scope: six functions
+  received bounded controls; seven are explicitly intake-only, not
+  exhaustively searched. All 13 current main baselines retained; already
+  matched func_02036590 and func_02036690 excluded from new credit.
+  0204d770 already starts at main score 9. Alternate a28-u16 is
+  value/promotion safe but scores 8 with +8 bytes versus 9/exact; raw
+  units 810 versus 11. Path/SHA and independent review are in private
+  evidence/batch993-parent-verification.json; no clean gain or replacement
+  recommended. Parent verified all 13 final hashes, scores and exact
+  sizes. Lane reports and native lineage retained. Lane A frozen evidence
+  self-hash is stale; parent proof excludes only that self-entry and pins
+  the actual container hash. Other 33 artifact pins authenticate.

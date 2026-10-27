@@ -3,8 +3,9 @@
 Source statement order can disappear before ARM lowering. In the measured
 `020866b4` and `0204e4ac` controls, IRO expression propagation substitutes defining
 expressions at later uses; dead-store removal then erases the original assignments. Scheduler
-rank flags have a separate origin: the selected opcode descriptor supplies bits
-0x10 and 0x2. Neither conclusion is inferred from final assembly order.
+rank flags have a separate origin: the selected opcode descriptor initially
+supplies bits 0x10 and 0x2; later conditional nodes can differ. Neither conclusion
+is inferred from final assembly order.
 
 All evidence uses original mwccarm 2.0/sp1p5, SHA-1
 `6153c610734690650e563e03c5bbf45c9a060ee6`, with explicit PC53. Disposable observers
@@ -54,16 +55,17 @@ trying statement permutations. Propagation-off is a causal control here, not a
 general matching recipe: all ten variants remain unmatched, and some scores
 worsen substantially.
 
-## Rank flags are opcode properties
+## Rank flags start with opcode properties
 
 Original constructor `500460` initializes PCode flags from the descriptor at
 `5e774c + opcode*1c`, flags offset 0x14. Mnemonic is offset 0 and format offset 4;
 the format-table base `5e7750` must not be confused with the record-name base.
 Constructor adjustments add other bits, but do not change 0x10/0x2 in the observed
-returns. Every captured phase snapshot also agrees with the current opcode's
-descriptor for these bits.
+returns. In the original four-control rank cohort, every captured phase snapshot
+also agrees with the current opcode's descriptor for these bits. This is a
+cohort observation, not an invariant for every later PCode.
 
-| Opcode | Descriptor | Special flag | Consequence |
+| Opcode | Descriptor | Special flag | Initial consequence |
 |---|---|---:|---|
 |0x0e|iCOPY|0x10|rank 0|
 |0x18|iLDB|0x2|rank 3|
@@ -86,6 +88,13 @@ Read/write effect bits are 1/2. A register shifter MOV is not automatically rank
 4: a captured form reads and writes registers and ranks 2. Immediate/write-only
 MOVs rank 4. Flag 0x2 belongs to a load family, including observed load-multiple
 and byte/halfword loads; it is not a generic non-copy flag.
+
+Later batch991 captures in `0210ad1c` and `020f2d3c` contain conditional opcode
+0x7b nodes without the descriptor's copy bit 0x10. The original/observer ELFs
+remain identical. Evaluate rank from the actual node flags and operand effects;
+do not restore descriptor bits when replaying a later phase. This agrees with
+the conditional-MOV boundary in `mwccarm-copy-coalescing.md`. It does not identify
+the precise writer that changed those flags, and constructor checks remain intact.
 
 The ov003 argument copy is already born as opcode 0x7b/flag 0x10 before backend
 CSE. Pre-RA coalescing changes its source virtual register to r0 without changing
