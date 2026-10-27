@@ -7,13 +7,14 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Initial membership/source hashes frozen; all twelve unregistered and absent from the ASM list.
 - First func_020508f0 audited/committed, raw 239/+64 bytes unchanged; natural 463.372 seconds/17,017 new.
 - Second func_02051794 audited unchanged at raw 26/exact; full 600.680 seconds/18,903 new.
-- Current: third func_0205691c word/address repair and native selector-slot review; no search running.
+- Current: third func_0205691c 6ae6495f raw 34/exact; default 600/j2 active, PGID 18471/session 18108.
+- Fifty-four fixtures pass native frame/selector guard; twelve freezes protect full domains. Fourth intake read-only.
 - Worker owns source/evidence/report only; coordinator owns reviews, claims, records, Git and landings.
 - Each far pass uses default 600-second budget/two workers; natural finite exhaustion reported exactly.
 - Review actual/reachable types, params, mutations, domains, helper ABI, alias order and conditional slots before launch.
 - Preserve source, recursive tools, runtime/compiler binaries and helpers through final validation; default53, no override.
 - Type range alone is insufficient: protect usual arithmetic conversions around signed division/shifts/comparisons.
-- Main 54b626d9 merged; grouped-extern/scheduler-memory/copy research read. Python 3.9 fold/merge tests: 31 pass.
+- Main 320f3aba merged; grouped-extern, memory/copy and strength research read. Python 3.9 fold/merge tests: 31 pass.
 - New literal-pool/static-inline/lifetime research read; worker has the full epoch patch.
 - Batch 998 landed/pushed 10a68b513d85b204ddb285313ac417c03deba4e7; golden ROM and remote/source hashes verified.
 - Its twelve unmatched drafts total raw 499 to 502, explicit sixth correctness cost; second restored eight bytes.
