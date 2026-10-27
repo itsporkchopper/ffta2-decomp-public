@@ -10,8 +10,9 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Third func_0205691c audited/committed 2dc20172, raw 34/exact unchanged; full 600.547 seconds/12,799 new.
 - Fourth func_0205c6bc audited/committed, raw 41/exact unchanged; full 600.263 seconds/27,106 new.
 - Fifth func_0205c904 audited/committed c0eacb5c, raw 33/exact unchanged; natural 487.375 seconds/24,244 new.
-- Current: sixth func_0205e280 cd19c1f3 preflight; approved raw 24/exact versus initial 21, explicit correctness cost.
-- Native u64 quotient/remainder ABI, defined counter wrap and existing-store fence retained; no own search active.
+- Current: sixth func_0205e280 cd19c1f3 raw 24/exact versus initial 21; default 600/j2 running.
+- Owned PGID 38488/session 30150; all 20 scope fixtures pass, six freezes; seventh intake read-only.
+- Native u64 quotient/remainder ABI, defined counter wrap and existing-store fence retained; explicit +3 cost.
 - Fifth frame/collector guards pass; cx/cy freezes conservative, nx/ny signed conversion required.
 - Fourth native geometry/call checks pass; all owned jobs closed. Fifth must retain distinct saved-r4 overrun geometry.
 - Preserve collector r3 padding, 112-byte frame and failed-dimension residue at SP+0x14/+0x15.
