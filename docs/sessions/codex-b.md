@@ -2,26 +2,23 @@
 
 Coordinator owns reviews, claims, Git, records and authorized gated landings in the 7053 worktree.
 
-- Active; branch `agent/codex-b`; root is read-only; worker and inbox listener remain available.
-- Batch 964 is done: all twelve far functions audited/recorded; no open claim while its landing is prepared.
-- Current-tool total 384 → 337, four lower scores; no matches or new registrations.
-- Improvements: a7ac 10 → 6; ov006/3365c 33 → 27; 345b8 28 → 6; 35db8 28 → 13.
-- All others retain incoming scores; external prior gains and code-identical scope fences receive no score credit.
-- Last changed source commit 62a8d79; twelfth 39868 is unchanged at 35/+4 with its inherited text slot preserved.
-- All requested default 600/j2 invocations closed naturally; exact full/finite durations are in per-function results.
-- All owned search/validator/Ghidra processes are closed; no landing is running.
-- Canonical 964 digest73fd206d is bound by fresh audit; records e9c1ef2 are idempotent and official claim is done.
-- Immutable preflight passed all twelve sources/rows/one bullet/four old near registrations; gated landing is next.
-- Claim the next authoritative far batch only after landing; notify Claude and dispatch the existing worker.
-- Main 15782b2 merged: approved default53 runtime, xray first-schedule explanations, Ghidra bounds and doc-budget warning.
-- First four searches retain their historical runtime epoch; later captures and final checks use the approved default53.
-- Source/tools/runtime stayed fixed per run; no precision override or historical report rewrite.
-- Ghidra split diagnosed and reproduced privately; upstream canonical-body fix repaired shared/own eleventh cache.
-- Native ASM remains authoritative for arguments, widths and inherited indeterminate paths.
-- All twelve sources/results/process proofs: build/reports/round_966_989/964; durable state is state.json.
-- Preserve incoming source changes, current canonical rows, one bullet per batch and four prior near registrations.
-- Batch 961 landed/pushed as 09529b6b9f8623d66ec3d13f99a7c33d6823b137 with the original ROM SHA-1.
-- Earlier 970/971/980 and original reports/four near matches are landed; do not re-ingest historical scopes.
-- Worker never edits Git/docs/config/tools/claims. Source and records/session commits remain separate.
-- HANDOFF is integrator-owned. Never run a direct full build or push; gated land.sh owns integration.
-- Read messages before batches/idle; self-claim eligible work and request Claude work before idle if the queue is empty.
+- Active; branch `agent/codex-b`; root is read-only; existing 6.1/high worker and inbox listener active.
+- Sole claim 998: twelve far functions, freshly frozen from authoritative shared batch file.
+- Evidence/state: build/reports/round_990_1013; membership998/baseline_manifest.json and initial_sources.
+- First function func_01ff9808 is ready for worker intake; no source changes/search/landing active yet.
+- Begin each with brief/prior inventory/full ASM/Ghidra/ABI/alignment/xray; avoid repeated families.
+- Default far pass: 600-second budget, two workers; record natural finite exhaustion honestly.
+- Recompute actual parser/mutator scope; freeze unsafe domains and params, preserve aliases/slots/events.
+- Keep source/tools/runtime fixed through final validation; capture recursive dependencies and actual binaries.
+- READY_FUNCTION precedes independent exact review/audit/commit; canonical998 follows all twelve.
+- Prior batch964 landed and pushed as5f9f790ed496d0b9b9308f1fd559dbc8f21fb48f.
+- ROM SHA-1 verified7ec7646c527be6af87e3c7ab0ed454f952842001; immutable candidate audit passed.
+- All12 source hashes agree in candidate/main/origin/remote; all owned landing processes closed.
+- 964:12 unmatched,384→337 across four improvements, zero registrations; records e9c1ef2, report73fd206d.
+- 964 private evidence/source/result/run history remains unchanged underround_966_989.
+- Earlier961/970/971/980 and original reports/four near matches are landed; do not re-ingest them.
+- Main is current at5f9f790; approved default53 wibo, current xray and Ghidra canonical-bound tools read.
+- Use FFTA2_GHIDRA_PROJECT for a private visible project path; never write protected main's project/cache.
+- Worker never edits Git/docs/config/tools/claims. Source and records/session commits are separate.
+- HANDOFF is main-owned; no direct full build or push. Authorized land.sh owns gated integration.
+- Self-claim eligible work; inform Claude and request work before idle if the queue is empty.
