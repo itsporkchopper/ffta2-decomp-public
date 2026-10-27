@@ -129,7 +129,8 @@ icond:
     f = (u8 *)base + 0x6c;
     goto c1;
 b1:
-    if (f[j] & 2) f[j] |= 1;
+    t = f[j];
+    if (t & 2) f[j] = t | 1;
     j++;
 c1:
     if (j < 8) goto b1;
@@ -160,7 +161,8 @@ c1:
     f = (u8 *)base + 0x6c;
     goto c2;
 b2:
-    if (f[j] & 2) f[j] &= ~1;
+    t = f[j];
+    if (t & 2) f[j] = t & ~1;
     j++;
 c2:
     if (j < 8) goto b2;
