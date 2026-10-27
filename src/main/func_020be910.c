@@ -57,23 +57,26 @@ typedef struct {
 #pragma opt_strength_reduction off
 s32 func_020be910(u8 *self0, s32 flag)
 {
-    u8 *self;
+    s32 sel;
     s32 idx;
-    s32 r7;
-    s32 val;
-    L l;
+    u8 *buf;
     u8 *p;
-    s32 r;
     s32 r6;
-    self = self0;
-    p = self + 0x88;
+    L l;
+    s32 r7;
+    s32 i;
+    s32 r2;
+    s32 cnt;
+    s32 r;
     r6 = 0xb0;
+    p = self0;
+    buf = p + 0x88;
     func_02009594(&l, 0, 0x4c);
     l.w20 = 0;
     l.w24 = 0;
-    func_02009594(p, 0, 0x510);
-    p[0x50c] |= 2;
-    *(u32 *)(p + 0x508) = 5;
+    func_02009594(buf, 0, 0x510);
+    buf[0x50c] |= 2;
+    *(u32 *)(buf + 0x508) = 5;
     l.w4 = 1;
     l.w8 = 1;
     l.wc = 3;
@@ -81,57 +84,57 @@ s32 func_020be910(u8 *self0, s32 flag)
     if (r == 0 || r >= 5) {
         func_020e0ac0(0, 0x10, 0x233b, 0);
     }
-    if (((IdBits *)self)->id == 0) {
-        r = func_020e0cf0(0x20);
-        if (r == 0 || r >= 5) {
+    if (((IdBits *)p)->id == 0) {
+        r2 = func_020e0cf0(0x20);
+        if (r2 == 0 || r2 >= 5) {
             func_020e0ac0(0, 0x20, 0x23a4, 1);
-            func_020e0bfc(0x20, (*(u32 *)(self + 0x5ac) & 1) != 0);
+            func_020e0bfc(0x20, (*(u32 *)(p + 0x5ac) & 1) != 0);
             r6 = 0xa0;
         }
     }
     l.h14 = 0;
     l.h16 = r6 - 0xc4;
-    r7 = data_0211aa08[((IdBits *)self)->id](self, &l, p);
+    cnt = data_0211aa08[((IdBits *)p)->id](p, &l, buf);
     if (flag == 0) l.w48.b.f0 = 1;
     l.w48.w |= 0xe;
-    *(u16 *)(self + 0x7de) = r7;
-    p[0] = r7;
-    idx = 0;
-    val = 0;
-    r6 = 0;
+    *(u16 *)(p + 0x7de) = cnt;
+    sel = 0;
+    r7 = 0;
+    buf[0] = cnt;
+    i = 0;
     goto c1;
 b1:
     {
-        flag = ((IdBits *)self)->id;
-        if (*(u16 *)(p + r6 * 2 + 0x408) == data_02131130[flag].h) {
-            idx = r6 & 0xff;
-            val = data_02131132[flag].b;
+        r6 = ((IdBits *)p)->id;
+        if (*(u16 *)(buf + i * 2 + 0x408) == data_02131130[r6].h) {
+            sel = i & 0xff;
+            r7 = data_02131132[r6].b;
             goto d1;
         }
-        r6++;
+        i++;
     }
 c1:
-    if (r6 < r7) goto b1;
+    if (i < cnt) goto b1;
 d1:
-    l.b1b = idx;
-    l.b1c = val;
-    r6 = 0x48;
-    l.b38 = r6;
-    *(u32 *)(self + 0x84) = func_02055ab0(&l, p);
-    r6 = 0;
+    l.b1b = sel;
+    i = 0x48;
+    l.b1c = r7;
+    l.b38 = i;
+    *(u32 *)(p + 0x84) = func_02055ab0(&l, buf);
+    i = 0;
     goto c2;
 b2:
-    if (func_0208a674(self + 0x3c4 + 0x400, r6) != 0) func_0205668c(*(u32 *)(self + 0x84), r6 & 0xff);
-    r6++;
+    if (func_0208a674(p + 0x3c4 + 0x400, i) != 0) func_0205668c(*(u32 *)(p + 0x84), i & 0xff);
+    i++;
 c2:
-    if (r6 < r7) goto b2;
-    r6 = ((IdBits *)self)->id;
-    if (r6 != 0xc && r6 != 0xb && r6 != 6) goto other;
-    func_020566d4(*(u32 *)(self + 0x84), 2);
+    if (i < cnt) goto b2;
+    idx = ((IdBits *)p)->id;
+    if (idx != 0xc && idx != 0xb && idx != 6) goto other;
+    func_020566d4(*(u32 *)(p + 0x84), 2);
     goto fin;
 other:
-    func_020566d4(*(u32 *)(self + 0x84), 0x102);
+    func_020566d4(*(u32 *)(p + 0x84), 0x102);
 fin:
-    func_020538e0(*(u32 *)(self + 0x84));
+    func_020538e0(*(u32 *)(p + 0x84));
     return 1;
 }
