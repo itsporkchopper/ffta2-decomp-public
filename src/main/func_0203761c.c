@@ -138,6 +138,8 @@ static inline void setctx(A *a)
 }
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 s32 func_0203761c(u8 *self, s32 a1, s32 a2, s32 a3)
 {
     u32 tmp;
@@ -155,6 +157,13 @@ s32 func_0203761c(u8 *self, s32 a1, s32 a2, s32 a3)
     Nd *nd;
     u32 idx;
     E *e;
+    u32 x;
+    u32 sd;
+    u32 sc;
+    B *b;
+    A *a;
+    void (*f)(u32, u32, u32, u32);
+    s32 k;
     if (self[0x10] == 0) return 1;
     fx = a3 >> 12;
     i = 0;
@@ -172,13 +181,6 @@ body:
         func_02029384(a1);
         break;
     case 3: {
-        u32 x;
-        u32 sd;
-        u32 sc;
-        B *b;
-        A *a;
-        void (*f)(u32, u32, u32, u32);
-        s32 k;
         s32 n;
         b = data_02128f44;
         k = b->cur;
@@ -204,7 +206,7 @@ body:
                         a->fn204(a->p208, x, bb, cursor);
                     }
                 } else {
-                    f(a->p208, x, a->b10[k + 1], k);
+                    f(a->p208, x, (&a->b10[k])[1], k);
                 }
             }
             data_021289dc = a;
@@ -221,15 +223,10 @@ body:
         break;
     }
     case 4: {
-        B *b = data_02128f44;
-        A *a;
-        s32 k = b->cur;
-        u32 sd;
-        u32 x;
-        u32 sc;
-        void (*f)(u32, u32, u32, u32);
-        a = data_021289dc;
+        b = data_02128f44;
+        k = b->cur;
         if (k == -1) k = 0;
+        a = data_021289dc;
         if (a->bit9 == 0) {
             x = a->b8;
             sc = data_02128f3c;
@@ -259,17 +256,17 @@ body:
         x = 0;
         goto c6a;
 b6a:
-        p = ((u8 **)data_02128f34)[x + 1];
+        p = (((u8 **)data_02128f34) + x)[1];
         if (p == 0) goto n6a;
         y = 0;
         goto c6b;
 b6b:
-        q = ((u8 **)p)[y + 0xb];
+        q = (((u8 **)p) + y)[0xb];
         if (q == 0) goto n6b;
         z = 0;
         goto c6c;
 b6c:
-        r = ((u8 **)q)[z + 5];
+        r = (((u8 **)q) + z)[5];
         if (r == 0) goto n6c;
         if (r[1] != 2) goto n6c;
         w = 0;
@@ -378,14 +375,12 @@ b21b:
 b21c:
                 {
                     u16 h = tmp2[cursor];
-u32 hr = h & 0x1f;
-u8 hg = (h & 0x3e0) >> 5;
-u8 hb = (h & 0x7c00) >> 10;
-hg &= 0xff;
-hb &= 0xff;
-((V3 *)*(u8 **)(data_0212858c + (u32)idx * 0x14))[cursor].x = hr << 12;
-((V3 *)*(u8 **)(data_0212858c + (u32)idx * 0x14))[cursor].y = hg << 12;
-((V3 *)*(u8 **)(data_0212858c + (u32)idx * 0x14))[cursor].z = hb << 12;
+                    u8 hr = h & 0x1f;
+                    u8 hg = (h & 0x3e0) >> 5;
+                    u8 hb = (h & 0x7c00) >> 10;
+                    ((V3 *)*(u8 **)(data_0212858c + (u32)idx * 0x14))[cursor].x = hr << 12;
+                    ((V3 *)*(u8 **)(data_0212858c + (u32)idx * 0x14))[cursor].y = hg << 12;
+                    ((V3 *)*(u8 **)(data_0212858c + (u32)idx * 0x14))[cursor].z = hb << 12;
                     cursor++;
                 }
 c21c:
