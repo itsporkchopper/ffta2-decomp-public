@@ -504,6 +504,9 @@ census-0127 drafts, none of which found another such case:
   longer or twice. Pointers held as other pointer types (casts) were not
   needed by any gain and are off by default; the mode removes unused
   declarations and gives its new locals the draft's names where free.
+  Declaring a local in the one block that uses it (dead on entry), the
+  shape banjo's match has, is a move too: from the 63 variant, 15 more
+  minutes stayed at 63.
 
 - func_0203f1f0 (score 2): the first schedule takes `and r2, r1, #1` over
   `mov sl, #0` on its deadline, with height 5 through a copy (rank 0) that
