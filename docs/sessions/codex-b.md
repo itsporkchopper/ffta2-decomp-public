@@ -5,10 +5,12 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Active on `agent/codex-b`; root is read-only; the existing worker and inbox listener are active.
 - Sole claim: batch 998, twelve far functions, frozen from the authoritative shared batch file.
 - Evidence: build/reports/round_990_1013; membership and initial sources are under 998/.
-- First function: func_01ff9808, approved wrap-defined divider seed 74350776, raw 22 and exact size.
-- Actual divider exceptional cases and recorded callers reviewed; scope audit precedes the 600-second pass.
-- Required first pass is running: 600-second budget, two workers; all ten scalars frozen.
-- Search PID/PGID 72637, wrapper OS 72633, exec session 47736; no landing running.
+- Batch 998: one of twelve independently audited and source-committed; all remain unmatched.
+- func_01ff9808 retains raw 22 and exact size; code-identical arithmetic/divider repair committed ce659d0.
+- Its requested 600-second pass naturally exhausted in 241.437 seconds, 15,817 new and zero reused.
+- First search/wrapper/validator are closed; second func_02026fa0 is in read-only intake.
+- Evidence keeps divider exceptional cases and the reachable-merge freeze proof; no score gain claimed.
+- No search or landing is running at this checkpoint.
 - Begin each function with brief, prior inventory, full ASM/Ghidra, actual ABI and allocation diagnostics.
 - Default far pass: a 600-second budget and two workers; record natural finite exhaustion honestly.
 - Recompute parser/mutator scopes; freeze unsafe domains and params, preserve aliases, slots and events.
