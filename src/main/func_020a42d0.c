@@ -4,6 +4,11 @@ typedef struct { u8 pad0[6]; u8 f6; u8 pad1[5]; u16 fc; u8 pad2[2]; u8 f10; u8 f
 typedef struct { u8 pad[0x34]; s32 f34; s32 f38; u8 f3c; u8 f3d; u8 f3e; u8 f3f; } P;
 extern s32 func_020a37dc(O *, s32);
 #pragma opt_common_subs off
+static inline void G3_TexImageParam(u32 fmt, u32 gen, u32 s, u32 t, u32 rep, u32 flip, u32 pl0, u32 addr)
+{ *(vu32 *)0x40004a8 = (addr >> 3) | (fmt << 26) | (gen << 30) | (s << 20) | (t << 23) | (rep << 16) | (flip << 18) | (pl0 << 29); }
+static inline void G3_PolygonAttr(u32 light, u32 mode, u32 cull, u32 id, u32 alpha, u32 misc)
+{ *(vu32 *)0x40004a4 = light | (mode << 4) | (cull << 6) | misc | (id << 24) | (alpha << 16); }
+static inline void G3_Translate(s32 x, s32 y, s32 z) { *(vu32 *)0x04000470 = x; *(vu32 *)0x04000470 = y; *(vu32 *)0x04000470 = z; }
 void func_020a42d0(O *o, S *s, P *p, s32 flag) {
     s32 cg;
     s32 v;
@@ -65,7 +70,7 @@ void func_020a42d0(O *o, S *s, P *p, s32 flag) {
         xa = xb - 0x800;
         xb = xc;
     }
-    *(vu32 *)0x040004a8 = (o->f6 << 26) | (o->f38 >> 3) | (o->f10 << 20) | (o->f11 << 23) | 0x20000000;
+    G3_TexImageParam(o->f6, 0, o->f10, o->f11, 0, 0, 1, o->f38);
     f6 = o->f6;
     h12 = o->f12;
     v = func_020a37dc(o, s->f0);
@@ -74,15 +79,11 @@ void func_020a42d0(O *o, S *s, P *p, s32 flag) {
     *(vu32 *)0x04000440 = 1;
     *(vu32 *)0x04000444 = 0;
     if (p != 0) {
-        *(vu32 *)0x04000470 = s->f8;
-        *(vu32 *)0x04000470 = s->fa;
-        *(vu32 *)0x04000470 = -(p->f34 - s->f4);
+        G3_Translate(s->f8, s->fa, -(p->f34 - s->f4));
         p->f34 = p->f34 - 100;
         p->f38 = p->f38 + 1;
     } else {
-        *(vu32 *)0x04000470 = s->f8;
-        *(vu32 *)0x04000470 = s->fa;
-        *(vu32 *)0x04000470 = -s->f4;
+        G3_Translate(s->f8, s->fa, -s->f4);
     }
     *(vu32 *)0x0400046c = 0x1000;
     *(vu32 *)0x0400046c = 0x1000;

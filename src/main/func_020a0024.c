@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_loop_invariants off
+#pragma opt_lifetimes off
 typedef struct { u32 b0 : 1; } BF;
 extern BF *func_020a0c74(void);
 extern s32 func_020ca3f8(u8 *a, u8 *b);
@@ -9,7 +10,7 @@ extern s32 func_0209ffd4(u32 x, u32 y);
 extern void func_020ca4bc(void);
 extern void func_020a2ae8(s32 a);
 extern void func_020904ec(u32 a, u32 b);
-static inline s32 inrect(s32 px, s32 py, s32 rx, s32 ry, s32 rw, s32 rh) {
+static inline s32 inrect(s32 px, s32 py, s32 ry, s32 rx, s32 rw, s32 rh) {
     s32 r = rx + rw;
     s32 b = ry + rh;
     if (px < rx || px > r) return 0;
@@ -25,23 +26,20 @@ void func_020a0024(u8 *self, u32 k1, u32 k2, s32 x0) {
     enum { SEARCH_W24_MIN = (-2147483647 - 1), SEARCH_W24_MAX = 2147483647 } y;
     u8 *sf;
     s32 ka;
-    s32 maxy;
     s32 maxx;
+    s32 maxy;
     s32 found;
     s32 f;
     s32 kb;
     s32 kc;
     s32 kd;
-    volatile s32 hxs;
-    s32 tx;
-    u8 tb[2];
-    s32 ty;
     s16 hx;
     s16 hy;
+    u8 tb[2];
     s32 (*cb)(void);
     u32 bit;
     sf = self;
-    x = x0;
+
     f = 0;
     bit = func_020a0c74()->b0;
     ox = (s8)sf[6];
@@ -52,36 +50,32 @@ void func_020a0024(u8 *self, u32 k1, u32 k2, s32 x0) {
     miny = sf[0x13];
     switch (bit) {
     case 0:
-        kb = 0x10; kc = 0x80; kd = 0x40; ka = 0x20;
+        kb = 0x10; kc = 0x80; ka = 0x20; kd = 0x40;
         break;
     case 1:
-        kb = 0x80; kc = 0x20; kd = 0x10; ka = 0x40;
+        kb = 0x80; kc = 0x20; ka = 0x40; kd = 0x10;
         break;
     }
-    if ((x & 0xc) && func_020ca3f8(&tb[1], &tb[0]) != 0 && func_020ca90c(0, tb[1], tb[0]) == 0) {
+    if ((x0 & 0xc) && func_020ca3f8(&tb[1], &tb[0]) != 0 && func_020ca90c(0, tb[1], tb[0]) == 0) {
         s32 inside;
         func_020a0708(&hx, &hy);
-        hxs = hx;
-        y = hy;
-        tx = tb[1];
-        ty = tb[0];
-        inside = inrect(tx, ty, hxs - 0x10, y - 8, 0x20, 0x10);
+        inside = inrect(tb[1], tb[0], hy - 8, hx - 0x10, 0x20, 0x10);
         if (!inside) {
-            if (tx > hxs) {
-                if (ty > y) {
-                    if (x & 8) k1 = kb;
-                    if (x & 4) k2 = kb;
+            if (tb[1] > hx) {
+                if (tb[0] > hy) {
+                    if (x0 & 8) k1 = kb;
+                    if (x0 & 4) k2 = kb;
                 } else {
-                    if (x & 8) k1 = kd;
-                    if (x & 4) k2 = kd;
+                    if (x0 & 8) k1 = kd;
+                    if (x0 & 4) k2 = kd;
                 }
             } else {
-                if (ty > y) {
-                    if (x & 8) k1 = kc;
-                    if (x & 4) k2 = kc;
+                if (tb[0] > hy) {
+                    if (x0 & 8) k1 = kc;
+                    if (x0 & 4) k2 = kc;
                 } else {
-                    if (x & 8) k1 = ka;
-                    if (x & 4) k2 = ka;
+                    if (x0 & 8) k1 = ka;
+                    if (x0 & 4) k2 = ka;
                 }
             }
             f = 1;
@@ -109,6 +103,7 @@ void func_020a0024(u8 *self, u32 k1, u32 k2, s32 x0) {
         if (func_0209ffd4(x, oy) != 0) { ox = x; goto done_x; }
     c2:
         if (x > minx) goto b2;
+        x = x; goto done_x;
     } else if (k1 & kb) {
         if (sf[5] != 0 && (k2 & kb)) {
             cb = *(s32 (**)(void))(sf + 0x18);
@@ -131,6 +126,7 @@ void func_020a0024(u8 *self, u32 k1, u32 k2, s32 x0) {
         if (func_0209ffd4(x, oy) != 0) { ox = x; goto done_x; }
     c4:
         if (minx > x) goto b4;
+        x = x; goto done_x;
     }
 done_x:
     if (k1 & kc) {
@@ -138,13 +134,12 @@ done_x:
             cb = *(s32 (**)(void))(sf + 0x18);
             if (cb != 0) { if (cb() == 0) return; }
             found = 0;
-            minx = maxy - 1;
             goto c5;
         b5:
             y++;
             if (func_0209ffd4(ox, y) != 0) { found = 1; y = oy; goto e5; }
         c5:
-            if (minx > y) goto b5;
+            if (maxy - 1 > y) goto b5;
         e5:
             if (found == 0) y = miny - 1;
         }
@@ -155,6 +150,7 @@ done_x:
         if (func_0209ffd4(ox, y) != 0) { oy = y; goto done_y; }
     c6:
         if (minx > y) goto b6;
+        x = x; goto done_y;
     } else if (k1 & kd) {
         if (sf[5] != 0 && (k2 & kd)) {
             cb = *(s32 (**)(void))(sf + 0x18);
@@ -175,6 +171,7 @@ done_x:
         if (func_0209ffd4(ox, y) != 0) { oy = y; goto done_y; }
     c8:
         if (y > miny) goto b8;
+        x = x; goto done_y;
     }
 done_y:
     if ((s8)sf[6] != ox || (s8)sf[8] != oy) {

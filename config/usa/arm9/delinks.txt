@@ -23864,3 +23864,10 @@ src/main/func_020d66dc.c:
 src/main/func_020e67f8.c:
     complete
     .text       start:0x020e67f8 end:0x020e6bf0
+src/main/func_020c7448.c:
+    complete
+    .text       start:0x020c7448 end:0x020c7be8
+
+src/main/func_020c84f4.c:
+    complete
+    .text       start:0x020c84f4 end:0x020c89b4
