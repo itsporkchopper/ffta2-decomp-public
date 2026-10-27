@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Search source variants of one function for a lower match score.
 
-    search.py FUNC [--src FILE] [--modes pragma,type,wide,order,decl,xray,mutate] [--time SECS]
+    search.py FUNC [--src FILE] [--modes pragma,type,wide,order,decl,xray,mutate,roles] [--time SECS]
               [-j JOBS] [--allow-store-reorder] [--type-params] [--freeze NAME,...]
               [--seed N] [--progress-interval SECS] [--focus [W]] [--out DIR]
     search.py FUNC --history      every earlier run on FUNC, from any worktree
@@ -66,6 +66,17 @@ Modes, in the order they run:
           and twice it (accesses into incomplete arrays, or at or past half
           the declared size, are taken as maybe-aliased: banjo,
           func_020eae64)
+  roles   (only when asked for: --modes roles) simulated annealing over
+          which variable holds each value and the declaration order.
+          tools/cflow.py splits every local into webs (a definition and
+          the uses it reaches) and finds which webs are live together; a
+          web may move to another variable of the same type, or a new
+          one, only when it interferes with nothing that variable holds,
+          so every variant means the same. Macros are expanded first, so
+          each expansion's temps can differ. From banjo's batch 1009
+          annealer (func_02087060, registers only, 85 -> 0, which also
+          needed cross-type holders and statement moves this mode does
+          not make)
 
 Focus: --focus [W] runs `match.py lines` on the input first and lets the
 order mode move only lines within W (default 3) source lines of a line
@@ -2653,6 +2664,203 @@ class Search:
             out.append(("\n".join(l2), f"merge local {b} into {a} (line {db + 1})"))
         return out
 
+    # -- roles: which variable holds each value (tools/cflow.py)
+    def roles(self, text: str, cost: int, batch: int = 8) -> tuple[str, int]:
+        """Simulated annealing over which variable holds each web (one
+        variable's definitions and the uses they reach), the top-level
+        declaration order, statement order, and block declarations hoisted
+        to the top. A web may take another variable, or a new one, that
+        cflow.Model.can_hold allows (same type; an integer type its values
+        fit, with u32 only where signedness cannot matter; another pointer
+        type, with casts) when no web that variable holds interferes with
+        it, so every variant means the same. Macros are expanded first so
+        each expansion's temps can differ (banjo's batch 1009 annealer:
+        func_02087060, 85 -> 0)."""
+        import cflow
+        import math
+
+        def build(t):
+            """Analysis of text t: a dict, or None."""
+            try:
+                sp = Source(t, self.func)
+                if sp.body_ok:
+                    t = "\n".join(split_decls(sp.lines, sp.body))
+                m = cflow.Model(t, self.func)
+                top = [m.vars[v].name for v in m.top_vars()]
+            except (cflow.Unsupported, ValueError, IndexError, KeyError, StopIteration) as e:
+                build.err = str(e)
+                return None
+            holders = {}
+            for v in m.vars:
+                words = v.type.split()
+                if not (v.array or v.escaped or "volatile" in words or "static" in words):
+                    holders.setdefault(v.name, v)
+            conflicts = {w: set() for w in range(len(m.webs))}
+            for pair in m.interfere:
+                x, y = tuple(pair)
+                conflicts[x].add(y)
+                conflicts[y].add(x)
+            real = m.real_webs()
+            return {"m": m, "text": t, "holders": holders, "conflicts": conflicts,
+                    "movable": m.movable(), "assign": {w: m.web_var(w).name for w in real},
+                    "order": list(top), "fresh": {}, "hold": {}}
+        build.err = ""
+        try:
+            base = cflow.expand_macros(text, self.func)
+        except cflow.Unsupported as e:
+            self.log(f"roles: not analysed ({str(e)[:80]})")
+            return text, cost
+        ctx = build(base)
+        if ctx is None:
+            self.log(f"roles: not analysed ({build.err[:80]})")
+            return text, cost
+
+        def type_of(c, name):
+            return c["fresh"].get(name) or c["holders"][name].type
+
+        def holds(c, w, ty):
+            key = (w, ty)
+            if key not in c["hold"]:
+                c["hold"][key] = c["m"].can_hold(w, ty)
+            return c["hold"][key]
+
+        def targets(c, assign, fresh, w):
+            m = c["m"]
+            out = []
+            for name in set(assign.values()) | set(fresh) | set(c["holders"]):
+                if name == assign[w]:
+                    continue
+                if name in fresh:
+                    ty = fresh[name]
+                else:
+                    v = c["holders"].get(name)
+                    if v is None or not m.in_scope(w, v):
+                        continue
+                    ty = v.type
+                if not holds(c, w, ty):
+                    continue
+                if any(n == name and o in c["conflicts"][w] for o, n in assign.items()):
+                    continue
+                out.append(name)
+            return out
+
+        def render(c, assign, order, fresh):
+            m = c["m"]
+            changed = {w: n for w, n in assign.items() if n != m.web_var(w).name}
+            types = {n: v.type for n, v in c["holders"].items()}
+            return m.emit(changed, order, fresh, types)
+
+        def propose(c, cur_text):
+            """(text, what, new state or None to rebuild from text)."""
+            m = c["m"]
+            assign, order, fresh = dict(c["assign"]), list(c["order"]), dict(c["fresh"])
+            r = random.random()
+            if r < 0.12 and c["movable"]:
+                # every movable web one variable holds, to one other variable
+                src = random.choice(sorted({assign[w] for w in c["movable"]}))
+                group = [w for w in c["movable"] if assign[w] == src]
+                common = None
+                for w in group:
+                    ts = set(targets(c, assign, fresh, w))
+                    common = ts if common is None else common & ts
+                common = sorted((common or set()) - {src})
+                if not common:
+                    return None
+                name = random.choice(common)
+                for w in group:
+                    assign[w] = name
+                what = f"all of {src}'s webs -> {name}"
+            elif r < 0.6 and c["movable"]:
+                w = random.choice(c["movable"])
+                ts = targets(c, assign, fresh, w)
+                if random.random() < 0.15 or not ts:
+                    k = 0
+                    while f"rv{k}" in fresh or f"rv{k}" in c["holders"]:
+                        k += 1
+                    name = f"rv{k}"
+                    kinds = sorted({v.type for v in c["holders"].values() if holds(c, w, v.type)}
+                                   | {m.web_var(w).type})
+                    fresh[name] = random.choice(kinds)
+                    order.insert(random.randrange(len(order) + 1), name)
+                else:
+                    name = random.choice(ts)
+                assign[w] = name
+                what = f"web {w} ({m.web_var(w).name}) -> {name} ({type_of({'fresh': fresh, 'holders': c['holders']}, name)})"
+            elif r < 0.78 and len(order) > 1:
+                i, j = random.sample(range(len(order)), 2)
+                if r < 0.7:
+                    order[i], order[j] = order[j], order[i]
+                    what = f"swap declarations {order[j]}, {order[i]}"
+                else:
+                    order.insert(j, order.pop(i))
+                    what = f"move declaration {order[j]}"
+            elif r < 0.9:
+                if "moves" not in c:
+                    c["moves"] = self.moves(cur_text)
+                if not c["moves"]:
+                    return None
+                t2, w2 = random.choice(c["moves"])
+                return t2, "order: " + w2, None
+            else:
+                # hoist from the current text, which carries the accepted renames
+                if c.get("cur_model", (None,))[0] != cur_text:
+                    try:
+                        c["cur_model"] = (cur_text, cflow.Model(cur_text, self.func))
+                    except (cflow.Unsupported, ValueError, IndexError, KeyError):
+                        return None
+                mm = c["cur_model"][1]
+                hs = mm.hoistable()
+                if not hs:
+                    return None
+                vid = random.choice(hs)
+                v = mm.vars[vid]
+                names = {x.name for x in mm.vars}
+                name = v.name if sum(1 for x in mm.vars if x.name == v.name) == 1 else \
+                    next(f"{v.name}{k}" for k in range(1, 99) if f"{v.name}{k}" not in names)
+                try:
+                    t2 = mm.hoist(vid, name)
+                except cflow.Unsupported:
+                    return None
+                return t2, f"hoist {v.name} to the top", None
+            for name in [n for n in fresh if n not in assign.values()]:
+                del fresh[name]
+                order.remove(name)
+            return render(c, assign, order, fresh), what, (assign, order, fresh)
+
+        cur_text = render(ctx, ctx["assign"], ctx["order"], ctx["fresh"])
+        cur_cost = self.ev.one(cur_text)
+        self.consider(cur_text, cur_cost, "roles: macros expanded, one declaration per name")
+        best_cost = cur_cost
+        t0 = max(3.0, 0.15 * cur_cost)
+        began, budget = time.monotonic(), max(1.0, self.ev.time_left())
+        self.log(f"roles: {len(ctx['assign'])} webs, {len(ctx['movable'])} movable, "
+                 f"{len(ctx['m'].interfere)} interfering pairs, {len(ctx['m'].hoistable())} hoistable; "
+                 f"start {cur_cost}")
+        while self.ev.time_left() > 0 and best_cost > 0:
+            frac = min(1.0, (time.monotonic() - began) / budget)
+            temp = t0 * (1 - frac) + 0.3 * frac
+            props = [p for p in (propose(ctx, cur_text) for _ in range(batch)) if p is not None]
+            if not props:
+                break
+            costs = self.ev.many([p[0] for p in props])
+            k = min(range(len(props)), key=lambda i: costs[i])
+            c = costs[k]
+            if c <= cur_cost or random.random() < math.exp((cur_cost - c) / temp):
+                t2, what, st = props[k]
+                if st is None:
+                    nc = build(t2)
+                    if nc is None:
+                        continue
+                    ctx = nc
+                else:
+                    ctx["assign"], ctx["order"], ctx["fresh"] = st
+                    ctx.pop("moves", None)
+                cur_text, cur_cost = t2, c
+                if c < best_cost:
+                    best_cost = c
+                    self.consider(t2, c, "roles: " + what)
+        return self.best_text, self.best_cost
+
     def mutate(self, text: str, cost: int, rounds: int = 3) -> tuple[str, int]:
         """Try every single rewrite; keep strict improvements, and run a
         short order climb on the best few even when they score worse alone."""
@@ -2830,6 +3038,9 @@ def main(argv):
             if "mutate" in modes:
                 s.mode = "mutate"
                 t, c = s.mutate(t, c)
+            if "roles" in modes:
+                s.mode = "roles"
+                t, c = s.roles(t, c)
             if "type" in modes and "order" in modes and ev.time_left() > 0:
                 s.mode = "type"
                 t, c = s.types(t, c)
