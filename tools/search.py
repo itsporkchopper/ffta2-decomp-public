@@ -310,6 +310,22 @@ def _int_decls(text: str, func: str) -> dict[str, str]:
     return out
 
 
+def unused_locals_removed(text: str, func: str) -> str:
+    """`text` without the function's top-level scalar declarations whose
+    name appears nowhere else in the function."""
+    m = re.search(r"\b" + re.escape(func) + r"\s*\([^;{]*\)\s*\{", text)
+    if not m:
+        return text
+    head, body = text[:m.end()], text[m.end():]
+    for d in list(re.finditer(r"^[ \t]+[A-Za-z_][\w ]*?\**[ \t]*\**[ \t]*([A-Za-z_]\w*);[ \t]*\n", body, re.M)):
+        name = d.group(1)
+        if name in C_WORDS or name in KEYWORDS:
+            continue
+        if len(re.findall(r"\b" + re.escape(name) + r"\b", body)) == 1:
+            body = body.replace(d.group(0), "", 1)
+    return head + body
+
+
 def narrowed_locals(before: str, after: str, func: str) -> list[str]:
     """Body locals `after` declares narrower than `before`: a lower
     non-matching score from one is often a truncation (batch 999:
@@ -2865,6 +2881,15 @@ class Search:
                 if c < best_cost:
                     best_cost = c
                     self.consider(t2, c, "roles: " + what)
+        # tidy the best: drop every top-level local nothing uses (all at once;
+        # one at a time can shift the numbering where all together does not)
+        best = self.best_text
+        tidy = unused_locals_removed(best, self.func)
+        if tidy != best and self.ev.time_left() > -60:
+            c = self.ev.one(tidy)
+            if c <= self.best_cost:
+                self.best_text, self.best_cost = tidy, c
+                self.log(f"  {self.label(tidy, c)}  roles: unused declarations removed")
         return self.best_text, self.best_cost
 
     def mutate(self, text: str, cost: int, rounds: int = 3) -> tuple[str, int]:

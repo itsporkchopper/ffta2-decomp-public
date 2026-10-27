@@ -208,5 +208,14 @@ class RolesModeTests(unittest.TestCase):
         # never a variant that gives n's or a live value's variable away
         self.assertTrue(all("subject(s32 n)" in t for t in seen))
 
+class UnusedLocalTests(unittest.TestCase):
+    def test_only_declarations_nothing_else_names_go(self):
+        from tools import search
+        t = "void f(s32 n)\n{\n    s32 a;\n    s32 rv3;\n    u8 *q;\n    s32 n2;\n    a = n;\n    n2 = a;\n    g(n2);\n}\n"
+        out = search.unused_locals_removed(t, "f")
+        self.assertNotIn("rv3", out)
+        self.assertNotIn("u8 *q;", out)
+        self.assertIn("    s32 a;\n    s32 n2;\n", out)
+
 if __name__ == "__main__":
     unittest.main()
