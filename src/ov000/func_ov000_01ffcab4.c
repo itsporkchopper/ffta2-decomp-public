@@ -94,7 +94,7 @@ void func_ov000_01ffcab4(Src *p, u32 a1, u16 *a2, u32 a3, s32 *a4, u32 a5, u32 a
 {
     Cmd *r4;
     u32 flag = 0;
-    u32 al;
+    u8 al;
     s16 x, y;
     u32 q;
     Tmp t;
@@ -109,7 +109,7 @@ void func_ov000_01ffcab4(Src *p, u32 a1, u16 *a2, u32 a3, s32 *a4, u32 a5, u32 a
     }
     if (p->b4 <= 1) return;
     if (p->b4 > 0x1f) p->b4 = 0x1f;
-    r4->f4 = (p->f0 << 4) | 0xc0 | (al << 24) | (p->b4 << 16);
+    r4->f4 = (p->f0 << 4) | 0xc0 | ((u32)al << 24) | (p->b4 << 16);
     r4->f8 = (p->f28 >> 3) | (p->fc << 26) | (p->f10 << 30) | (p->f14 << 20)
            | (p->f18 << 23) | (p->f1c << 16) | (p->f20 << 18) | (p->f24 << 29);
     r4->fc = p->f30 >> (4 - (p->f2c == 2));

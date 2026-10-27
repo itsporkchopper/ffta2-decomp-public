@@ -50,7 +50,7 @@ int func_ov004_0213932c(O *o)
     int r10, r4, hh;
     u8 *q;
     u8 *r5;
-    s8 v;
+    u16 v;
 
     *(s32 *)(data_ov004_0213e0c8.p + 0x9ec) = 0;
     q = data_ov004_0213e0c8.p;
