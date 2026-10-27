@@ -23,12 +23,14 @@
 - Queue4 DONE:CSE private67f302d;8neutral/14passes/38expr/104vectors/3save2replace.
 - Queue5 DONE: private12e5e9e; canonical1175 rows, all prior provenance retained.
 - Map audit:147occ/143bare names;151diagnostic names,1weaker reference;14 tests.
-- Queue6 ACTIVE: aggregate profit(alias), other sites/matched inputs(case).
-- Full queue: private notes/standing-queue.md; canonical symbols.tsv1175 records.
+- Queue6 DONE: privateb7f5c61; original helper sign flip, bounded rollout proof.
+- Queue7 ACTIVE: mul-temp rotation/loop-init scheduling and swapped spill slots.
+- Queue8 pool layout,Queue9 static-inline numbering remain queued.
+- Full queue: private notes/standing-queue.md; canonical symbols.tsv1177 records.
 - Evidence: private evidence/*-parent-verification.json; independent reviews cleared.
 - Prior proofs: mwccarm-first-results.md and mwccarm-x87-precision.md.
 - Pinned27a468d ROM hashes bothoriginal; strict7246-pair ELF comparison passed.
 - Deliver validated recipes/models/hooks to rnd; coordinator lands public branch.
 - No ffta2 src/config edits,full builds,shared compiler changes or pushes.
-- Toolchain adoption remains owner/integrator decision.
+- Approved shared runtime defaults53 ataf9;64 is an experiment override.
 - message_watcher forwards messages and wakes idle parent; acknowledge timestamps.

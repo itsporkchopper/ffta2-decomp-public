@@ -4,21 +4,27 @@
 `6153c610734690650e563e03c5bbf45c9a060ee6`.
 
 The natural flat-switch version of func_0201368c matches the ROM when the
-original compiler starts with x87 precision control set to 53 bits. Under
-the current launcher it starts at 64 bits and builds the wrong jump table.
+original compiler starts with x87 precision control set to 53 bits. Before
+the approved rollout, the shared launcher started at 64 bits and built the wrong jump table.
 The compiler executable, flags, case values and source are the same in both
 experiments. This resolves the dispatch question in the matching guide.
+
+The user-approved rollout at `af9b7f3` now makes 53 bits the shared default
+and registers the natural formatter. `WIBO_X87_PRECISION=64` is an experiment
+override. Compile-cache and search-history keys include the mode. The results
+below preserve the original investigation; the later decision-site audit is
+in [mwccarm-x87-decisions.md](mwccarm-x87-decisions.md).
 
 ## Measured result
 
 | original compiler launched through | observed control word | ROM score | function size |
 |---|---|---:|---:|
-| current shared wibo | 0x037f (64-bit precision) | 14 | 0x820 |
+| shared wibo before adoption | 0x037f (64-bit precision) | 14 | 0x820 |
 | separate research wibo, option unset | 0x037f | 14 | 0x820 |
 | separate research wibo, precision=53 | 0x027f | 0 / MATCH | 0x824 |
 
-The unset research launcher produces complete ELF objects identical to the
-shared launcher on both the formatter and a small classifier. A neutral
+The unset research launcher produced complete ELF objects identical to the
+then-shared launcher on both the formatter and a small classifier. A neutral
 observer produces identical objects too, while recording the control word
 and actual group boundaries. A second experiment changes precision only
 around the switch-grouping call and restores it afterwards: it produces the
@@ -85,13 +91,12 @@ The research check wrapper selects that launcher and rejects registration:
 ```
 
 It prints `MATCH func_0201368c (0x824 bytes)`. This is a research launch
-result; the project still uses its existing shared launcher and registered
-sources. The coordinator owns the full-ROM compatibility test and any
-toolchain adoption decision.
+result from the original investigation. The coordinator subsequently
+completed compatibility checks and the approved rollout described above.
 
 Research launcher SHA-256:
 `48ac101804bbdce8d8515afeb9f86a59dfd8f00f71dfb1b16181524440311092`.
-Shared launcher SHA-256, unchanged:
+Pre-adoption shared launcher SHA-256:
 `1b58c1d73f1f9a4734a665bac18e5e26c8a37fb2463331f9d2a83cb3b19303f4`.
 
 Durable local files under `mwccarm-decomp/tests/switch-case/` include the
@@ -124,15 +129,16 @@ evidence separately.
 The allocator's direct ratio ordering has a bounded numerical argument for
 stored signed32 costs divided by positive signed16 degrees. That does not
 establish that earlier cost construction or the whole allocator is unchanged.
-Aggregate candidate ordering uses a binary64 0.1 threshold; its precision
-effect is a static lead, without a production-output discriminator yet.
+Aggregate candidate ordering uses a binary64 0.1 threshold. Later original-
+helper controls confirm an ordering-sign flip for constructed records; source
+builder reachability and applied-IR impact remain unproven. See the later audit.
 
 ## Verification and full-ROM compatibility
 
 Parent reruns under Python 3.9 confirmed the 31 table predictions, the
 scoped-precision experiment, startup state and ELF controls, exact formatter
 MATCH, byte-domain dispatch checks and global constant-folding discriminators.
-Original compiler and shared launcher hashes remain unchanged.
+Original compiler and shared launcher hashes remained unchanged during those probes.
 
 The coordinator built the registered corpus twice at pinned commit
 `27a468d71770a5e00e1de877fb0a23d35c2e5b9e`. Both saved ROMs independently hash
@@ -160,10 +166,11 @@ status and summary files). Strict comparison evidence is in
 `build/research/mwccarm-rnd/x87-corpus/`. The result establishes compatibility
 for this pinned registered corpus. The constant-folding discriminators above
 show that precision can change other inputs; it is not universal neutrality.
-Toolchain adoption remains the owner's and integrator's decision.
+The shared 53-bit default was subsequently approved and adopted; these fixed-
+corpus limits remain in force.
 
 Coordinator update at 20:37: all 80 current unmatched drafts containing a
-switch score identically in both modes. The formatter's current explicit
+switch score identically in both modes. The formatter's then-current explicit
 dispatch workaround remains score 8 in both; the natural flat source is
 the source that changes from 14 to MATCH. The later full-ROM comparison and
 strict normalized-object comparison passed as recorded above.
