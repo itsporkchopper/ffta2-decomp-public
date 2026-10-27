@@ -12,7 +12,7 @@ How mwccarm 2.0/sp1p5 assigns registers, from its own binary, and the
 - mwccarm.exe (sp1p5) itself: it carries the same backend modules (its
   assert strings name `Coloring.c`, `InterferenceGraph.c`, `LiveRegisters.c`,
   `Scheduler.c`). Ghidra pseudocode of the whole exe:
-  `build/research/ghidra/mwccarm.c` (4590 functions, 5 MB).
+  `build/research/ghidra/mwccarm.c` (some callback bodies are absent).
 
 ## The allocator (verified in the ARM binary)
 
