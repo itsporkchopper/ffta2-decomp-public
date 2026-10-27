@@ -9,7 +9,10 @@
 Auto-analysis runs with "Non-Returning Functions - Discovered" off
 (tools/ghidra/NoNonReturning.java): it marked memset-like helpers as never
 returning and cut callers' pseudocode at the call ("WARNING: Subroutine
-does not return"). DecompileFunctions.java also clears any such flag.
+does not return"). DecompileFunctions.java also clears any such flag, sets
+each function's body to its symbols.txt extent (analysis split some at a
+loop label into a fake FUN_ called through a CALL_RETURN branch override)
+and clears such overrides on branches that stay inside the extent.
 
 Builds the ELFs with tools/mkelf.py, imports each into a persistent headless
 Ghidra project (build/ghidra/project; auto-analysis runs once per module and
@@ -98,15 +101,17 @@ def main(argv: list[str]) -> int:
     failed = []
     for mod in mods:
         covers = ["main", "itcm"] if mod == "main" else [mod]
-        names = sorted(s.name for s in syms.values()
-                       if s.kind == "function" and s.module in covers and s.name not in done)
+        funcs = sorted((s for s in syms.values()
+                        if s.kind == "function" and s.module in covers and s.name not in done),
+                       key=lambda s: s.name)
+        names = [s.name for s in funcs]
         if not names:
             continue
         elf = mkelf.OUT / f"{mod}.elf"
         if not elf.exists():
             mkelf.build(mkelf.BASE_MODULES + ([] if mod == "main" else [mod]), elf)
         listfile = WORK / f"{mod}.list"
-        listfile.write_text("\n".join(names) + "\n")
+        listfile.write_text("".join(f"{s.name} {s.addr:x} {s.size:x}\n" for s in funcs))
         log = WORK / f"{mod}.log"
         t = time.monotonic()
         rc = headless(elf, listfile, log, reanalyze)
