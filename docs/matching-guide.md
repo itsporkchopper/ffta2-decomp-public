@@ -744,9 +744,10 @@ runs, so turn both off to stop it.
   vreg number: swap two spill slots by swapping the vregs' numbering.
   `python3 tools/xray.py slots FUNC` names each slot (variable, spilled
   vreg) and the ROM's offset for it.
-- An extra or swapped spill slot can be a CSE temporary: func_020c52a0
-  matched once `s32 m` (a call result passed on to two calls) became
-  `u32 m`, which removed the temporary's slot, with `u8 *q` declared last.
+- An extra or swapped spill slot can be a CSE temporary from a sign
+  mismatch: func_020c52a0 passed `s32 m` to an extern declared with a
+  `u32` parameter; declaring the extern as its callee defines it (`s32`),
+  with `u8 *q` declared last, removed the temporary's slot and matched.
 - A stack-slot swap can depend on narrow callee parameters and the
   local's declaration type together. In func_020663d0, y was already
   assigned `(u8)`; use the verified byte callee arguments, then declare
