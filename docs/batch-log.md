@@ -3543,3 +3543,22 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   assignment the ROM schedules before a call (mov r5,#1 before bl) is
   written before the call in source: 'i = 1; f(7, o);' not 'f(7, o); i =
   1;'.
+- Batch 997 (mid, 1/1): Global-init function where a struct global's str
+  was hoisted early with its pool load first but its base in r0: declare
+  the struct extern at its real size (0x60) so the alias rule no longer
+  orders its field stores, and write both field stores last in source.
+- Batch 1003 (far, 3/3): func_ov003_0213aa0c (28 -> 0): param in sl above
+  every local means lifetimes off; merge the gate/p pointers into one B*
+  (cast to A* for the gate fields), reuse t as the flag and both loop
+  counters, write t = found = 0 for the ROM's mov r4,r8, and declare t,
+  sc, r6, p, found, idx in ROM register order. func_ov003_0213b054 (32 ->
+  0): the ROM reloads spilled locals at every use, so drop the draft's
+  volatiles and use lifetimes, loop_invariants and strength_reduction off.
+  Assign the row/f base pointers inside the loop body so the backend
+  hoists them after the j=0 store, and write (row + j)[0x74] to get
+  add;ldrsb [r,#imm]. func_ov003_0213b858 (91 -> 0, rewritten): lifetimes
+  off with one counter for k and m. Declare every local at function level,
+  register locals in ROM register order, then the spilled ones in reverse
+  ROM slot order. Keep the call result and index ee2c after the tbl math,
+  and write the loop bound n*0xf0 (n = W-1) and curOther+1 inline (the
+  backend hoists them). last = acc goes before the c14 call.
