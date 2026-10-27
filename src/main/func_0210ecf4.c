@@ -3,8 +3,8 @@
 
 typedef struct { u32 f0; u32 f4; u32 f8; s16 fc; s16 fe; s16 f10; s16 f12; } G;
 typedef struct { u8 pad[0x34]; u32 f34; } G6;
-extern G data_02132bc4;
-extern G6 data_02132634;
+extern G data_02132bc4[];
+extern G6 data_02132634[];
 extern u32 data_021326d4;
 
 extern void func_020883f4(u32 a, s32 b, u32 c);
@@ -17,22 +17,22 @@ extern void func_021121f0(u32 a);
 
 void func_0210ecf4(void)
 {
-    switch (data_02132bc4.f8) {
+    switch (data_02132bc4[0].f8) {
     case 0:
-        func_020883f4(3, 0x7e - data_02132bc4.fc, 1);
+        func_020883f4(3, 0x7e - data_02132bc4[0].fc, 1);
         return;
     case 1:
-        data_02132bc4.fc = data_02132bc4.fc + data_02132bc4.f12;
-        data_02132634.f34 = 1;
-        if (data_02132bc4.fc <= data_02132bc4.f10) {
-            data_02132bc4.fc = data_02132bc4.f10;
-            data_02132bc4.f12 = 0;
-            data_02132bc4.f8 = 2;
+        data_02132bc4[0].fc = data_02132bc4[0].fc + data_02132bc4[0].f12;
+        data_02132634[0].f34 = 1;
+        if (data_02132bc4[0].fc <= data_02132bc4[0].f10) {
+            data_02132bc4[0].fc = data_02132bc4[0].f10;
+            data_02132bc4[0].f12 = 0;
+            data_02132bc4[0].f8 = 2;
         }
-        func_020883f4(3, 0x7e - data_02132bc4.fc, 1);
+        func_020883f4(3, 0x7e - data_02132bc4[0].fc, 1);
         return;
     case 2:
-        if (data_02132bc4.f0 != 4) return;
+        if (data_02132bc4[0].f0 != 4) return;
         if (func_0201ead8() & 0x20) {
             func_02111568();
             return;
@@ -41,30 +41,30 @@ void func_0210ecf4(void)
         func_02111504();
         return;
     case 3:
-        data_02132bc4.fc = data_02132bc4.fc + data_02132bc4.f12;
-        data_02132634.f34 = 1;
-        if (data_02132bc4.fc >= data_02132bc4.f10) {
-            data_02132bc4.fc = data_02132bc4.f10;
+        data_02132bc4[0].fc = data_02132bc4[0].fc + data_02132bc4[0].f12;
+        data_02132634[0].f34 = 1;
+        if (data_02132bc4[0].fc >= data_02132bc4[0].f10) {
+            data_02132bc4[0].fc = data_02132bc4[0].f10;
             func_0210e3e0();
             func_0210e378();
         } else {
             if (data_021326d4 == 2) data_021326d4 = 0;
         }
-        func_020883f4(3, 0x7e - data_02132bc4.fc, 1);
+        func_020883f4(3, 0x7e - data_02132bc4[0].fc, 1);
         return;
     case 4:
-        data_02132bc4.fc = data_02132bc4.fc + data_02132bc4.f12;
-        data_02132634.f34 = 1;
-        if (data_02132bc4.fc >= data_02132bc4.f10 + data_02132bc4.f12) {
-            data_02132bc4.fc = data_02132bc4.f10;
+        data_02132bc4[0].fc = data_02132bc4[0].fc + data_02132bc4[0].f12;
+        data_02132634[0].f34 = 1;
+        if (data_02132bc4[0].fc >= data_02132bc4[0].f10 + data_02132bc4[0].f12) {
+            data_02132bc4[0].fc = data_02132bc4[0].f10;
             func_0210e3e0();
-            data_02132bc4.f0 = 0;
-            data_02132bc4.f8 = 0;
-            func_021121f0(data_02132bc4.f4);
+            data_02132bc4[0].f0 = 0;
+            data_02132bc4[0].f8 = 0;
+            func_021121f0(data_02132bc4[0].f4);
         } else {
-            if (data_021326d4 == 2 && data_02132bc4.f4 != 2) data_021326d4 = 0;
+            if (data_021326d4 == 2 && data_02132bc4[0].f4 != 2) data_021326d4 = 0;
         }
-        func_020883f4(3, 0x7e - data_02132bc4.fc, 1);
+        func_020883f4(3, 0x7e - data_02132bc4[0].fc, 1);
         return;
     }
 }
