@@ -5,7 +5,7 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Active on `agent/codex-b`; root is read-only; the existing worker and inbox listener are active.
 - Sole claim: batch 998, twelve far functions, frozen from the authoritative shared batch file.
 - Evidence: build/reports/round_990_1013; membership and initial sources are under 998/.
-- Batch 998: three of twelve independently audited and source-committed; both remain unmatched.
+- Batch 998: three of twelve independently audited and source-committed; all remain unmatched.
 - func_01ff9808: raw 22/exact; code-identical arithmetic/divider repair committed ce659d0.
 - Its 600-second budget naturally exhausted in 241.437 seconds, 15,817 new and zero reused.
 - func_02026fa0: raw 63 unchanged, size restored from eight bytes short to exact; source 49b12a6.
