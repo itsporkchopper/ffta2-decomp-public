@@ -11,7 +11,8 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Fourth func_0205c6bc audited/committed, raw 41/exact unchanged; full 600.263 seconds/27,106 new.
 - Fifth func_0205c904 audited/committed c0eacb5c, raw 33/exact unchanged; natural 487.375 seconds/24,244 new.
 - Sixth func_0205e280 audited/committed 08c198d4, raw 24/exact versus initial 21; full 600.346 seconds/20,181 new.
-- Current: seventh func_02065780 safe-scope preflight on unchanged 774ce8cf raw 105/-12; no own search active.
+- Current: seventh func_02065780 approved d840fad0 raw 102/exact versus initial 105/-12; fresh scope preflight.
+- Only same-order declaration splitting and proven r8 Boolean flags width changed; no own search active.
 - Sixth native quotient/remainder ABI and counter wrap retained; explicit +3 cost, no matching gain.
 - Seventh external x:s8 truncates full signed16 input; rejected. tx/tz remain byte-payload-safe, not byte-range-bounded.
 - Fifth frame/collector guards pass; cx/cy freezes conservative, nx/ny signed conversion required.
