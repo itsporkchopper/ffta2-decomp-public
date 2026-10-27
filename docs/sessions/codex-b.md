@@ -16,7 +16,10 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Its 600-second budget naturally exhausted in 10.743 seconds, 277 new and zero reused.
 - func_0203c504: raw 35/four bytes short unchanged; arithmetic/tail repairs committed 0b43b2b.
 - Its full default pass lasted 600.864 seconds, 23,919 new and zero reused; frame and descriptor slots retained.
-- All five searches/wrappers/validators are closed; sixth func_0203f708 intake is active. No landing active.
+- First five runs are closed; sixth func_0203f708 runs default 600-second/j2 on reviewed 2a5ff61e.
+- Sixth seed raw 99/four bytes short versus incoming 96; explicit integer repairs cost three raw points.
+- Search PID/PGID 59693, wrapper OS 59690, exec session 8171; native frame/slot guard and 44 freezes.
+- Source/tools/runtime fixed; no landing active. Final selection and score accounting follow closure.
 - Begin each function with brief, prior inventory, full ASM/Ghidra, actual ABI and allocation diagnostics.
 - Default far pass: a 600-second budget and two workers; record natural finite exhaustion honestly.
 - Recompute parser/mutator scopes; freeze unsafe domains and params, preserve aliases, slots and events.
@@ -28,7 +31,7 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Batch 964: twelve unmatched, total 384 → 337, zero registrations; records e9c1ef2, report 73fd206d.
 - Its evidence and immutable history remain under build/reports/round_966_989.
 - Earlier 961/970/971/980 and original reports/four near matches are landed; do not re-ingest them.
-- Main 2604e66 is merged; incoming allocation/forwarding evidence-scope documentation was read.
+- Main ae4e6240 merged; external 020c4f6c source/records preserved and caller-contract doc read.
 - Approved default53 wibo, current xray and Ghidra tools remain unchanged.
 - Use FFTA2_GHIDRA_PROJECT for a private visible project path; never write protected main's cache.
 - Worker never edits Git, docs, config, tools or claims. Source and records/session commits stay separate.
