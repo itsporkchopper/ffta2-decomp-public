@@ -509,8 +509,9 @@ void xray_sched(void *block) {
  *   K cycle pressure chosen: pcode/latest/uncovers/height/rank/press ...
  * pressure 1 = register pressure is high and the pick is by the press
  * estimate (0x4fea30, lower first); otherwise by deadline (latest <=
- * cycle first), more uncovered successors, greater height, lower rank,
- * then program order. Candidates listed in program order. */
+ * cycle first), more uncovered successors, greater height, then program
+ * order. Rank breaks height ties only before allocation, which is also
+ * the only phase using pressure mode. Candidates listed in program order. */
 typedef u8 *(*select_t)(u8 *, u32);
 typedef s32 (*count_t)(u8 *);
 typedef u32 (*flag_t)(void);
