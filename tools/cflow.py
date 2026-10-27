@@ -1122,7 +1122,8 @@ class Model:
         last = toks[tops[-1][1]]
         ls = text.rfind("\n", 0, toks[tops[-1][0]].start) + 1
         indent = text[ls:toks[tops[-1][0]].start]
-        edits.append((last.end, last.end, f"\n{indent}{v.type} {name};"))
+        decl = f"{v.type}{name}" if v.type.endswith("*") else f"{v.type} {name}"
+        edits.append((last.end, last.end, f"\n{indent}{decl};"))
         edits.sort()
         out, pos = [], 0
         for s_, e, r in edits:
@@ -1171,7 +1172,8 @@ class Model:
             lines = []
             for name in order:
                 if name in fresh:
-                    lines.append(f"{fresh[name]} {name};")
+                    ty = fresh[name]
+                    lines.append(f"{ty}{name};" if ty.endswith("*") else f"{ty} {name};")
                     continue
                 d = by_name[name]
                 lines.append(self._renamed(d[0], d[1], rename))
