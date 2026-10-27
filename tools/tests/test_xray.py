@@ -89,7 +89,19 @@ Z f
         decision = {"cycle": 1, "pressure": 0}
         chosen = {"latest": 0, "uncovers": 0, "height": 3, "rank": 1, "press": 0}
         other = dict(chosen, rank=3)
-        self.assertIn("rank (1 < 3)", xray.why(decision, chosen, other, coloring=True))
+        self.assertIn("rank (1 (no register write) < 3 (load))", xray.why(decision, chosen, other, coloring=True))
+
+    def test_propagation_pragma_before_the_definition(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "f.c"
+            p.write_text("#pragma opt_propagation off\nvoid f(void)\n{\n}\n")
+            self.assertTrue(xray.propagation_off(p, "f"))
+            p.write_text("#pragma opt_propagation off\n#pragma opt_propagation reset\nvoid f(void)\n{\n}\n")
+            self.assertFalse(xray.propagation_off(p, "f"))
+            p.write_text("void f(void)\n{\n}\n#pragma opt_propagation off\n")
+            self.assertFalse(xray.propagation_off(p, "f"))
 
 
     def test_post_allocation_tie_traced_to_the_first_schedule(self):

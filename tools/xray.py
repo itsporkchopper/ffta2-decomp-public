@@ -908,6 +908,17 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
     return 0
 
 
+# Scheduler rank (0x4febf0; docs/research/mwccarm-first-schedule.md): the
+# opcode descriptor's flag 0x10 (copies) gives 0, else flag 2 (loads) 3,
+# else the register operands decide.
+RANK_NAMES = {0: "copy", 1: "no register write", 2: "reads and writes registers", 3: "load",
+              4: "writes without reading, e.g. a constant"}
+
+
+def rank_name(r) -> str:
+    return f"{r} ({RANK_NAMES[r]})" if r in RANK_NAMES else str(r)
+
+
 def why(d: dict, x: dict, y: dict, *, coloring: bool) -> str:
     """Why selectinstruction (0x4ff590) took x over y at decision d."""
     c = d["cycle"]
@@ -922,7 +933,7 @@ def why(d: dict, x: dict, y: dict, *, coloring: bool) -> str:
     if x["height"] != y["height"]:
         return f"it is higher on the critical path (height {x['height']} > {y['height']})"
     if coloring and x["rank"] != y["rank"]:
-        return f"lower opcode rank ({x['rank']} < {y['rank']})"
+        return f"lower opcode rank ({rank_name(x['rank'])} < {rank_name(y['rank'])})"
     return "all active keys equal; it comes first in current program order"
 
 
@@ -1042,7 +1053,20 @@ def after_allocation(block: dict, args: dict) -> list:
                          {p: dag[p]["cycles"] for p in order})
 
 
-def first_pass_order(final, b: dict, xp: int, yp: int, name) -> None:
+def propagation_off(path: Path, func: str) -> bool:
+    """Whether the last opt_propagation pragma before FUNC's definition
+    turns it off."""
+    try:
+        text = path.read_text()
+    except OSError:
+        return False
+    m = re.search(rf"^[^\n#]*\b{re.escape(func)}\s*\([^;]*$", text, re.M)
+    head = text[:m.start()] if m else text
+    last = re.findall(r"^\s*#\s*pragma\s+opt_propagation\s+(on|off|reset)\b", head, re.M)
+    return bool(last) and last[-1] == "off"
+
+
+def first_pass_order(final, b: dict, xp: int, yp: int, name, propagation_off: bool = False) -> None:
     """For an after-allocation tie kept in program order: how the first
     (before allocation) schedule of the pair's block put them in that
     order, since its output is the program order the tie falls back to."""
@@ -1069,9 +1093,15 @@ def first_pass_order(final, b: dict, xp: int, yp: int, name) -> None:
         print("    keys " + "/".join(keys) + ": " + "/".join(str(x[k]) for k in keys) +
               " vs " + "/".join(str(y[k]) for k in keys))
         if reason.startswith("all active keys equal"):
-            print("    a tie there too: the order code generation emitted them in, often the source's "
-                  "(func_0204e4ac: swapping 'lr = e[1]; r6 = e[2];' flipped it) but not always "
-                  "(func_020866b4's byte extracts did not move when their statements were swapped)")
+            if propagation_off:
+                print("    a tie there too, in the order the statements make them: this draft has "
+                      "opt_propagation off, under which swapping two such statements swapped them in "
+                      "func_0204e4ac and func_020866b4")
+            else:
+                print("    a tie there too: with opt_propagation on, a value's defining expression can be "
+                      "substituted at its uses and the assignment removed, so statement order may not reach "
+                      "the scheduler (func_020866b4: swaps changed nothing; with propagation off they did; "
+                      "docs/research/mwccarm-first-schedule.md)")
     else:
         print("the second was not ready yet" + ("" if d else " (the first was the only ready instruction)"))
     dag = pre["dag"]
@@ -1181,7 +1211,7 @@ def sched_report(func: str, src: Path | None) -> int:
             print("  keys " + "/".join(keys) + ": " + "/".join(str(x[k]) for k in keys) +
                   " vs " + "/".join(str(y[k]) for k in keys))
             if not b["coloring"] and reason.startswith("all active keys equal"):
-                first_pass_order(final, b, xp, yp, name)
+                first_pass_order(final, b, xp, yp, name, propagation_off(path, func))
         else:
             dag = b["dag"]
             preds = [(p, lat) for p, n in dag.items() for s2, lat in n["succ"] if s2 == yp]
