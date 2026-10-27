@@ -32,8 +32,7 @@ s32 func_020c52a0(S *s, u32 a, u32 c, s32 flag)
     s32 n1;
     s32 r;
     s32 j;
-    u8 *q;
-    s32 m;
+    u32 m;
     s32 n2;
     Pr *bk;
     s32 x;
@@ -49,6 +48,7 @@ s32 func_020c52a0(S *s, u32 a, u32 c, s32 flag)
     u8 lim;
     s32 v;
     Pr *p2;
+    u8 *q;
 
     o = func_020c0dd0(s, a, c);
     if (o == 0) {
