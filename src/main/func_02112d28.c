@@ -106,18 +106,18 @@ s32 func_02112d28(u8 *o)
     W w;
     s32 mA;
     s32 mB;
-    s32 *pA;
+    s32 *pB;
     s32 mC;
     u8 i;
     u32 bb;
     u32 cc;
     s32 v;
     u8 *pbuf;
+    s32 *pA;
     s32 *pf;
     s32 idx;
     s32 k;
     s32 last;
-    s32 *pB;
     s32 st;
     s32 d;
     u16 *pc;
@@ -160,14 +160,14 @@ cond1:
     func_02009594(&w.s2, 0, 0x4c);
     w.s2.f18 = mA;
     w.s2.f32 = mC;
-    w.s2.f1b = 0;
+    w.s2.f24 = 0;
     w.s2.f8 = 3;
     w.s2.f10 = 1;
     w.s2.f1a = 4;
     w.s2.f30 = 0x10;
-    w.s2.f24 = 0;
     w.s2.f4 = 0;
     w.s2.f2c = 1;
+    w.s2.f1b = 0;
     w.s2.f20 = 0xd;
     w.s2.b4 = 1;
     w.s2.f14 = (0x100 - (u16)w.s2.f18) / 2;
@@ -177,12 +177,18 @@ cond1:
     i = 0;
     pc = &w.ents.e[0].h[2];
     pA = w.s1.A;
+    mC = (s32)&w.ents.e[0].h[0];
     pf = w.fl;
-    pB = w.s1.B;
+    mA = (s32)w.s1.B;
     goto cond2;
 body2:
-    pA[i] = func_020850f8(*(u16 *)((u8 *)pc + i * 8), 0, 0);
-    pB[i] = func_020850f8(*(u16 *)((u8 *)((&w.ents.e[0].h[0]) + i * 4) + pf[i] * 2), 0, 0);
+    {
+        s32 t0, k0;
+        t0 = func_020850f8(*(u16 *)((u8 *)pc + i * 8), 0, 0);
+        k0 = pf[i];
+        pA[i] = t0;
+        ((s32 *)mA)[i] = func_020850f8(*(u16 *)((u8 *)((u16 *)mC + i * 4) + k0 * 2), 0, 0);
+    }
     i = i + 1;
 cond2:
     if (i < w.s1.n) goto body2;
@@ -196,10 +202,9 @@ cond2:
     w.st.f18 = 0;
     w.st.f0 = 0;
     w.st.fc = 0;
-    w.st.b0 = 0;
-    w.st.f4 = 2;
     w.st.b3 = 1;
     w.st.b0 = 1;
+    w.st.f4 = 2;
     w.st.b1 = 1;
     w.st.f12 = -0x18;
     w.st.f14 = 0xfc;
@@ -209,7 +214,7 @@ cond2:
     func_0205370c(w.h2);
     last = 0xfe;
     func_020e0ac0(0, 1, 0x23df, 0);
-    pbuf = w.buf;
+    pf = w.fl;
     for (;;) {
         st = func_0205355c(w.h1);
         k = func_020ca450();
@@ -235,8 +240,8 @@ cond2:
         if (idx == last && (u32)d > 1) goto skip;
         last = idx;
         func_0205384c(w.h2);
-        func_02084e74(*(u16 *)((u8 *)&w.ids[idx * 2] + pf[idx] * 2), pbuf);
-        func_02053788(w.h2, pbuf);
+        func_02084e74(*(u16 *)((u8 *)&w.ids[idx * 2] + pf[idx] * 2), w.buf);
+        func_02053788(w.h2, w.buf);
 skip:
         (*(void (**)(s32))(o + 0xc))(1);
     }

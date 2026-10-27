@@ -399,3 +399,7 @@ src/ov003/func_ov003_02139924.c:
 src/ov003/func_ov003_0213d348.c:
     complete
     .text       start:0x0213d348 end:0x0213d408
+
+src/ov003/func_ov003_021344f0.c:
+    complete
+    .text       start:0x021344f0 end:0x02134a30

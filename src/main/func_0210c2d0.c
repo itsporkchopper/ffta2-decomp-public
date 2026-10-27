@@ -33,6 +33,8 @@ typedef struct {
     Row rows[1];
 } O;
 
+typedef struct { u8 pad[0x400]; Rec recs[8]; } Sub;
+
 typedef struct {
     u32 f0;
     u32 f4;
@@ -121,15 +123,13 @@ u32 func_0210c2d0(O *o, Msg *m)
         }
         F(o, 0x409, u8) = 0;
         v = F(o, 0x404, u32);
-        idx = *(volatile u8 *)((u8 *)o + 0x409);
-        bp = (u8 *)o + 0xc;
         if (v != 0) {
-            rp = (Rec *)(bp + 0x400) + idx;
+            rp = &((Sub *)((u8 *)o + 0xc))->recs[F(o, 0x409, u8)];
             rp->a = 0xf;
             rp->b = 0xff;
             rp->c = v;
         } else {
-            rp = (Rec *)(bp + 0x400) + idx;
+            rp = &((Sub *)((u8 *)o + 0xc))->recs[F(o, 0x409, u8)];
             rp->a = 1;
             rp->b = 0xff;
             rp->c = (u32)data_0211e858;
@@ -171,8 +171,7 @@ u32 func_0210c2d0(O *o, Msg *m)
         u32 v;
         F(o, 0x85, u8) = 0;
         F(o, 0x3f8, void *) = func_0210b5a8(F(o, 0x84, u8), (u8 *)o + 0x374, F(o, 0x404, s32));
-        r = &o->rows[o->h376];
-        F(o, 0x3fc, void *) = func_0210bca4(F(o, 0x84, u8), r, F(o, 0x404, s32), o, F(o, 0x450, s32));
+        F(o, 0x3fc, void *) = func_0210bca4(F(o, 0x84, u8), &o->rows[o->h376], F(o, 0x404, s32), o, F(o, 0x450, s32));
         r = &o->rows[o->h376];
         if (r->h2 == 0) {
             v = 0xffff;
