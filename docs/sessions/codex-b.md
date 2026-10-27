@@ -14,7 +14,9 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Its 600-second budget naturally exhausted in 10.756 seconds, 206 new and zero reused.
 - func_02036f48: raw 33/exact unchanged; eight product repairs committed 45481b1.
 - Its 600-second budget naturally exhausted in 10.743 seconds, 277 new and zero reused.
-- All four searches/wrappers/validators are closed; fifth func_0203c504 intake is active. No landing active.
+- First four runs are closed; fifth func_0203c504 runs default 600-second/j2 on dfd46fb1.
+- Fifth raw 35/four bytes short; all used scalar names frozen, native frame/descriptor slot guards enforced.
+- Search PID/PGID 22897, wrapper OS 22893, exec session 58978; no landing active.
 - Begin each function with brief, prior inventory, full ASM/Ghidra, actual ABI and allocation diagnostics.
 - Default far pass: a 600-second budget and two workers; record natural finite exhaustion honestly.
 - Recompute parser/mutator scopes; freeze unsafe domains and params, preserve aliases, slots and events.
