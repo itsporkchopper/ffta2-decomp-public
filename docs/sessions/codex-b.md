@@ -16,8 +16,9 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Ninth ov006/021345b8 retained c091: 28 → 6, size -4 → +4; finite search 56.197 seconds.
 - Ninth retains all five volatile halfword events; full-width counter pairing regressed and was rejected.
 - Tenth ov006/02135db8 retained d5dc: 28 → 13, +8 bytes; finite search closed in 22.534 seconds.
-- Eleventh ov007/02138c00 native intake is active; no search or landing running.
-- Ghidra visible-project re-export succeeded but still truncates at interior 38cb0; full ROM is authoritative.
+- Eleventh ov007/02138c00: approved code-identical ffb5 seed at 48/exact, default 600/j2 active.
+- Eleventh PGID99579, wrapper99567, session9798; no landing running.
+- Private canonical-body Ghidra supplement recovers full control; original cache truncates, ROM ABI is authoritative.
 - No completed search is repeated. Full-word handles, spare and callback-visible reload/store order remain protected.
 - Main 4cd9adb merged: shared wibo now defaults to 53-bit x87 precision; history/cache keys include the mode.
 - Plain builtin integer declarations now receive type variants; actual scopes must be rechecked after this merge.
