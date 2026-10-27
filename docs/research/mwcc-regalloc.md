@@ -87,8 +87,11 @@ exactly what the compiler emitted (`mov r5,r1; mov r6,r0; ... mov r4,r0`).
    ranges of the first-used variable come first, the last range in code
    first among them. Asked by the func_020fe260 baseline agent.
 
-6. Under `#pragma opt_lifetimes off` nothing is split (t30 = t23 with
-   the pragma: no `@N`, a and b each one vreg over all their loops). A
+6. Under `#pragma opt_lifetimes off` a reused variable is not split
+   (t30 = t23 with the pragma: a and b each one vreg over all their
+   loops). Other `@N` temps remain: mwccarm-rnd's frontend observer saw
+   them from conditions, struct copies and inlining with lifetimes off,
+   so "no `@N`" was only true of t30. A
    variable reused in several places is then one long live range with a
    high degree, which makes it wait for a later sweep and be colored
    first (b955's func_ov000_01ffada4: one pointer reused by two loops

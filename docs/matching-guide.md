@@ -215,7 +215,7 @@ runs, so turn both off to stop it.
   the lower callee-saved register. Numbering: params, then `@N` temps (a
   local's later live ranges; colored earlier: those of the variable used
   first in the code, and within one variable the last range in code;
-  none under `opt_lifetimes off`, where a reused local is one long range),
+  `opt_lifetimes off` keeps a reused local whole; other @N temps remain),
   then cross-block locals in reverse
   declaration order (each one's first range in code order only), then
   codegen temps (incl. locals used within one block) in code order. A vreg
