@@ -232,7 +232,9 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
         u8 cnt = 0;
         s32 i;
         u32 base;
-        s32 minx, maxx, miny, maxy, maxz;
+        s32 minx;
+        s16 maxx;
+        s32 miny, maxy, maxz;
         s16 sx, sy, sz;
         base = func_020672ec();
         base += 0x1b8;
