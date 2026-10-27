@@ -342,6 +342,20 @@ An after-allocation reschedule gives the ROM's order in func_02036590,
 func_0204c124 and func_020b3cf8 and removes some inversions in
 func_02034164, func_0209c930, func_020d4be0 and func_ov013_02133584.
 
+Census 2026-10-26 21:10 (`build/research/census_2110.tsv`): 208 unmatched
+functions over 4 bytes, 76 of them schedule-class (38% of the bytes). Of
+those 76, the first inversion `xray.py sched` reports comes from the
+after-allocation reschedule in 61 and from the first schedule in 15. xray
+finds a register mismatch in 49 of the 76, so for most schedule drafts the
+register what-ifs come first. In the 24 after-allocation cases with every
+register right, the blocking edge is a register edge far more often than a
+memory edge (13 blockers: 8 register, 1 memory, 4 other), so alias advice
+would rarely apply. 12 of the 24 involve allocator-inserted stack code,
+mostly prologue parameter spill stores against parameter copies (the
+guide's "stack-param spill" entry). The ROM's order is not our
+pre-allocation order either: comparing the shared instructions, our first
+schedule is never closer to the ROM than our final one.
+
 In the 43 "not ready yet" drafts the instruction holding the ROM's first
 one back is spread over kinds (blocker -> blocked: call -> alu 8, load ->
 alu 8, load -> load 7, load -> store 6, store -> alu 6, alu -> alu 5, ...;
