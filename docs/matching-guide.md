@@ -197,6 +197,7 @@ runs, so turn both off to stop it.
   s32 red/green/blue temporaries, copy them to the address-taken u8
   outputs, and pass the full temporaries to func_020859f0. Its three
   channel arguments were missing from the draft (batch 606).
+  Conversion guards/consumer caveat: [rules](research/mwccarm-instruction-selection.md).
 - `return func(...)`; a result still in r0 across trailing stores:
   `s32 r = f(v); store; return r;` (batch 331).
 - A stale r0 on an early out (`popeq`, no `mov r0`): the function returns
@@ -852,8 +853,6 @@ runs, so turn both off to stop it.
   (batch 420).
 - Large spill-heavy functions whose slots and callee-saved assignment
   differ throughout: func_020a6fd4, func_0207f324, func_02072ffc.
-- `and #255` kept before `strb` of asr'd bytes: func_020e72e0
-  (batch 437; see the full-width channel-argument recipe from batch 606).
 - Formatter func_0201368c: ROM jump table spans d..u (9 cases in 18
   slots); the earlier flat-switch draft built d..o across tested mwcc
   versions (batch 410). Batch 604's explicit signed dispatch has the
