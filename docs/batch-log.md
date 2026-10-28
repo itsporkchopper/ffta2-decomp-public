@@ -3683,3 +3683,14 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   value as one full expression from its volatile load (x = (va[i] & M) + K
   | F;) before the stores instead of x = va[i]; ... (func_020eaafc 24 ->
   13)
+- Batch 1023 (far, 5/12): Try a static inline helper as a macro (and vice
+  versa): func_ov000_01ffbbf8's pk inline under propagation off rotated
+  registers (37); the same body as a #define matched. Rounded FX sums with
+  one trailing umull+2mla and a hoisted 0x800/0 pair (func_ov000_01ffe198,
+  49 -> 0): prop off, FM as a macro, per output tb = FM(B,..); ta =
+  FM(A,..); tc = FM(C,..); o[k] = tc + (ta + tb); macro sums are
+  reassociated, temporaries fix the order. Scheduling diffs in field-load
+  blocks (func_0210899c): prop off and stage every loaded field in its own
+  local, then let search.py order mode find the load order; a 0x7fff/-999
+  pair built by rsb/sub from a 1 register needs a literal-1 store placed
+  before it (func_ov004_021356f0).
