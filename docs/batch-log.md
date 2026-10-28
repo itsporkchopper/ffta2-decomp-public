@@ -3600,3 +3600,17 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   stores, separate locals at the same offsets do not (func_020c89d4, also
   fixed its prologue); (s8 *)((s32)g + 0xd6e) keeps base+const
   unreassociated for an indexed read (func_ov004_0213b74c).
+- Batch 1016 (near, 2/7): Callers that all mask with and #0xff before the
+  bl mean a u8 param; storing the param to a byte field then reading the
+  field back (o->f = v; t = o->f >= 3 ? 0 : tab[o->f].b) reproduces an and
+  #255 the u8 param would otherwise drop, and extern const on the table
+  lets its load pass the store (func_ov012_0213633c). A temp in ip where
+  the ROM uses a callee-saved reg can be fixed by renumbering a
+  NON-neighbour: xray whatif --at vP=N on other locals showed colouring
+  the loop pointer first gives r6; assigning the pointer inside the loop
+  body (q = buf + 2; q[i]) under propagation off gives it a late codegen
+  number (func_ov007_0213d4f4). Backend CSE carries values only into
+  single-predecessor children of a region (mwccarm-decomp
+  notes/guide-backend-cse-retention.md): copies and commuted operands do
+  not stop it; the ROM's recompute needs a multi-predecessor block or a
+  separate region root.
