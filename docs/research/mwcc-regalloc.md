@@ -570,3 +570,26 @@ works. The hook therefore buffers the whole dump (8 MB) and writes only in
 - A complete source-to-IR model of every temp creator; the bounded
   lifetime/frontend models require transformed boundary state.
 - Spill rounds: each pass renumbers; only the last (R 1) pass counts.
+
+## Loop counters copied by CSE (func_020264fc, 2026-10-27)
+
+batch 1026: a loop with three `if (X[i].v) { free(X[i].v); X[i].v = 0; }`
+blocks over 0x14-byte elements, ending in `ms(&D[i], 0, 0x14)`. Reproduced
+standalone (`xray.py raw FUNC SRC` now takes functions outside
+symbols.txt):
+
+| Counter | `i * 0x14` | Counter node |
+|---|---|---|
+| `u32`/`s32` | 3: one at the top, one in blocks 2 and 3 before the call (the ROM's shape) | a front-end temporary (`@51`, v16, the lowest number); the named `i` is merged into it |
+| `long` | 1 (shared across the calls) | the named `i` (v30) |
+| `u32`, `opt_common_subs off` | 6 | the named `i` (v16) |
+
+Front-end CSE's preparation (`IRO_CommonSubs` 0x579fa0, step 0x579430)
+copies eligible variable operands into a fresh temporary before
+discovery; coalescing keeps the lower number. None of seven rewrites kept
+the named counter with three products: `<=` and reversed tests, `for`
+instead of goto, `i = i + 1`, a per-iteration copy, an `(s32)` index, the
+`ms` call first (4 products). The draft needs the counter numbered late
+(`xray whatif --at v31=225`); which source makes the counter a late temp
+is open. No matched function has this loop shape.
+
