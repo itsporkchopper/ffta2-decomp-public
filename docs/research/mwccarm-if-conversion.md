@@ -80,3 +80,12 @@ on the tests above.
 conditionally where the other branches, with the limits above. Over the
 172 analysable unmatched drafts on 2026-10-27 it fires once
 (func_ov011_021376b0): if-conversion is rarely what is left.
+
+## Branch layout is rarely what is left either
+
+Over the same 172 drafts, instructions only one side has that are
+branches (excluding moved ones): 11 drafts have any, each 1-3 (`b`/`bcc`;
+func_ov005_02135004, func_020fb4c4 the most). Loop and branch layout
+(queue item 3: branch optimization 0x503340/0x5034b0, head/tail merge
+0x503200, branch-to-epilogue 0x503700) therefore bears on few drafts.
+
