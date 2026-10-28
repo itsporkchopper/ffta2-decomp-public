@@ -3614,3 +3614,14 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   notes/guide-backend-cse-retention.md): copies and commuted operands do
   not stop it; the ROM's recompute needs a multi-predecessor block or a
   separate region root.
+- Batch 1017 (mid, 2/15): Two rounded s64 FX products differenced: s64
+  locals with separate += 0x800 gave product-temp register swaps; one s32
+  local per rounded product, single expression each, in ROM load order
+  matched (func_02033a34 16 -> 0). Lifetimes off: an if/else or ternary
+  pointer select becomes an @ temp numbered just above the params, so a
+  local the ROM colours after it cannot be numbered below; unused trailing
+  params (s32 res, T *t) assigned before any read fixed it (func_02060588
+  12 -> 0, after first spelling nxt as if/else to get the ROM's moveq
+  shape). mwcc hoists identical leading instructions of both if/else arms
+  into the branch block after pcode copy propagation, so r6 = r5 vs r6 = k
+  in the arms still merge (func_02035660).
