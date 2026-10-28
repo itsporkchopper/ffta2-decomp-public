@@ -16,36 +16,36 @@ extern B *func_020e89a0(void);
 extern E *func_020cb7a8(s32);
 
 #pragma opt_loop_invariants off
+#pragma opt_lifetimes off
 void func_ov005_02136e74(void)
 {
     u8 a, b, c, d;
     B *p;
-    {
-        s32 i = 0;
-        s32 z = i;
-        goto c1;
-    b1:
-        data_021318ac[i].a = z;
-        data_021318ad[i].a = z;
-        data_021318ae[i].a = z;
-        data_021318af[i].a = z;
-        i++;
-    c1:
-        if (i < 6) goto b1;
-    }
-    func_ov005_02136c38(func_020d0c50(0x16), &a, &b, &c, &d);
-    {
-        s32 i = 0;
-        goto c2;
-    b2:
-        data_021318ac[i].a = a;
-        data_021318ad[i].a = b;
-        data_021318ae[i].a = c;
-        data_021318af[i].a = d;
-        i++;
-    c2:
-        if (i < 6) goto b2;
-    }
+    s32 i;
+    s32 z;
+    i = 0;
+    z = i;
+    goto c1;
+b1:
+    data_021318ac[i].a = z;
+    data_021318ad[i].a = z;
+    data_021318ae[i].a = z;
+    data_021318af[i].a = z;
+    i++;
+c1:
+    if (i < 6) goto b1;
+    i = func_020d0c50(0x16);
+    func_ov005_02136c38(i, &a, &b, &c, &d);
+    i = 0;
+    goto c2;
+b2:
+    data_021318ac[i].a = a;
+    data_021318ad[i].a = b;
+    data_021318ae[i].a = c;
+    data_021318af[i].a = d;
+    i++;
+c2:
+    if (i < 6) goto b2;
     p = func_020e89a0();
     if (p->f5) data_021318ac[0].a++;
     if (p->f6) data_021318ac[0].b++;

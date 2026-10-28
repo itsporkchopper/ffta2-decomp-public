@@ -1,5 +1,7 @@
 #include "types.h"
 #pragma opt_propagation off
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G data_ov004_0213e0c8;
@@ -29,12 +31,14 @@ extern void func_ov004_02139824(int, int);
 
 void func_ov004_02139840(void *a, int b, int c)
 {
-    int i;
     int cnt;
+    int i;
     int h;
     int r;
     int v;
     u8 *q;
+    u8 *p;
+    int w;
 
     func_ov004_02134510(B8(0x924) == 0x20 ? 0x8016 : 0x8017);
     cnt = 0;
@@ -66,34 +70,34 @@ d2:
     func_02091b20(1);
     r = func_ov004_021392c0(a, h);
     if (b) {
-        v = B16(0x8d9e);
+        p = P; v = *(u16 *)(p + 0x8d9e);
     } else if (c) {
-        v = B16(0x8daa);
+        p = P; v = *(u16 *)(p + 0x8daa);
     } else if (cnt == 1) {
-        v = B16(0x8d9e);
+        p = P; v = *(u16 *)(p + 0x8d9e);
     } else {
         int t = B8(0x924);
         if (t == func_020e88e8(data_021318a6) ||
             (t == 0x20 && func_020e8a70(func_020e89b4(data_021318a6)))) {
-            v = B16(0x8da2);
+            p = P; v = *(u16 *)(p + 0x8da2);
         } else {
             switch (func_0201eb88(0) % 3) {
-            case 0: v = B16(0x8da4); break;
-            case 1: v = B16(0x8da6); break;
-            default: v = B16(0x8da8); break;
+            case 0: p = P; v = *(u16 *)(p + 0x8da4); break;
+            case 1: p = P; v = *(u16 *)(p + 0x8da6); break;
+            default: p = P; v = *(u16 *)(p + 0x8da8); break;
             }
         }
     }
     data_02131cc8 = B8(0x973);
     data_02131ccc = B8(0x972) + 1;
     if (b == 0) {
-        *(u16 *)(P + i * 12 + 0xa12) = 0x19;
-        c = 0x19;
-        c -= 0x400;
+        *(u16 *)(p + i * 12 + 0xa12) = 0x19;
+        w = 0x19;
+        w -= 0x400;
     } else {
-        c = 0x30;
+        w = 0x30;
     }
-    func_ov004_021356f0(a, v, c);
+    func_ov004_021356f0(a, v, w);
     func_ov004_02139314(r);
     func_ov004_02139824(data_021318a6, B8(0x924));
     q[0xa1] |= 0x10;

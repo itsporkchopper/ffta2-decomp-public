@@ -28,11 +28,9 @@ extern void func_020a4600(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, u32 h
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-#pragma opt_propagation off
 s32 func_ov004_02135ca4(u8 *self, s32 *msg)
 {
-    volatile s32 sp24;
-    volatile s32 k;
+    s32 k;
     s32 base;
     s32 flag18;
     s32 v14;
@@ -40,8 +38,8 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
     switch (*msg) {
     case 1: {
         u8 *r;
-        u8 *t;
         u32 arg = *(u32 *)(Q + 0x24);
+        u8 *t;
         if (self == 0) {
             r = 0;
         } else {
@@ -60,25 +58,25 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
             goto kc;
         kb:
             {
-                E *ent = (E *)(Q + 0x114) + k;
-                s32 j;
                 s32 x;
                 s8 n;
+                E *ent = (E *)(Q + 0x114) + k;
+                s32 j;
                 s32 i;
                 flag18 = 0;
                 if (ent->active == 0) goto kn;
                 func_020b2910(self);
-                base = (k * 0x1a + 0xe) << 12;
-                j = 0;
                 i = 0;
+                j = 0;
+                base = (k * 0x1a + 0xe) << 12;
                 x = 0x24000;
                 goto ac;
             ab:
-                i++;
                 *(s32 *)(Q + j * 8 + 0x7a4) = x;
                 x += 0x6000;
                 *(s8 *)(Q + j * 8 + 0x7a8) = 0;
                 j++;
+                i++;
             ac:
                 if (i < ent->count) goto ab;
                 if (k == 0) {
@@ -97,11 +95,11 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
                             i = 0;
                             goto bc;
                         bb:
+                            i++;
                             *(s32 *)(Q + j * 8 + 0x7a4) = t;
                             t += 0x6000;
                             *(s8 *)(Q + j * 8 + 0x7a8) = 1;
                             j++;
-                            i++;
                         bc:
                             if (i < n) goto bb;
                             flag18 = n;
@@ -112,7 +110,6 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
                 }
                 if (W32(0x9a0) == 0) {
                     N *e2 = ent->nodes;
-                    sp24 = 0x8008 - 1;
                     i = 0;
                     goto ic;
                 ib:
@@ -133,7 +130,7 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
                             q->active = 0;
                             ent->count = ent->count + 1;
                             if (W32(0x9f0) == 0) {
-                                if (i == 0) func_ov004_02134510(sp24);
+                                if (i == 0) func_ov004_02134510(0x8007);
                                 else func_ov004_02134510(0x8008);
                             }
                         }
@@ -166,17 +163,17 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
                     goto mc;
                 mb:
                     {
-                        u8 *e = Q + i * 8;
-                        s32 xx = *(s32 *)(e + 0x7a4);
-                        u8 fl = *(s8 *)(e + 0x7a8);
-                        u32 tex;
                         s32 pl;
+                        u8 *e = Q + i * 8;
+                        s32 fl = *(s8 *)(e + 0x7a8);
+                        u32 tex;
+                        s32 xx = *(s32 *)(e + 0x7a4);
                         if (fl == 0) {
                             tex = *(u32 *)(Q + 0x40);
                             pl = 0;
                         } else {
-                            tex = *(u32 *)(Q + 0x44);
                             pl = c1;
+                            tex = *(u32 *)(Q + 0x44);
                         }
                         if (fl != 0) c1++;
                         func_020a4600(tex, (s16)(xx / 4096), (s16)x, 0, 0, (pl + 1) & 0xff, 0x1f, *(u32 *)(self + 0x44));
