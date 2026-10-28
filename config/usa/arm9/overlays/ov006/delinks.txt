@@ -139,3 +139,11 @@ src/ov006/func_ov006_02133be8.c:
 src/ov006/func_ov006_021332b4.c:
     complete
     .text       start:0x021332b4 end:0x02133470
+
+src/ov006/func_ov006_02135db8.c:
+    complete
+    .text       start:0x02135db8 end:0x02136048
+
+src/ov006/func_ov006_021345b8.c:
+    complete
+    .text       start:0x021345b8 end:0x02134638

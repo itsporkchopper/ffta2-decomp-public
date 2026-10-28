@@ -26,7 +26,7 @@ void func_ov004_02137d90(void)
     int sp;
     T *t;
     int n, j, i, k;
-    T *cur, *nx;
+    T *nx;
 
     t = (T *)(data_ov004_0213e0c8.p + 0x124 + 0x800);
     sp = func_020e88e8(data_021318a6);
@@ -100,9 +100,8 @@ b4:
 b4j:
         k = j + 1;
         nx = &t[k];
-        cur = &t[j];
-        cur->id = nx->id;
-        cur->val = nx->val;
+        t[j].id = nx->id;
+        t[j].val = nx->val;
         j = k;
         nx->id = -1;
         nx->val = 0;
