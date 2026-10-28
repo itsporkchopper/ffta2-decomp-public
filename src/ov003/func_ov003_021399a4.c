@@ -18,8 +18,7 @@ b1:
     i++;
 t1:
     if (i <= m) goto b1;
-    a[m].f8 = 0;
-    a[0].f8 = 0;
+    a[0].f8 = a[m].f8 = 0;
     i = 1;
     goto t2;
 b2:
@@ -47,8 +46,7 @@ b4:
     i--;
 t4:
     if (i > 0) goto b4;
-    a[m].fc = 0;
-    a[m].f4 = 0;
+    a[m].f4 = a[m].fc = 0;
     i = 0;
     goto t5;
 b5:

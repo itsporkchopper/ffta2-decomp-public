@@ -23902,3 +23902,19 @@ src/main/func_0203dde0.c:
 src/main/func_0203f1f0.c:
     complete
     .text       start:0x0203f1f0 end:0x0203f2c0
+
+src/main/func_020db480.c:
+    complete
+    .text       start:0x020db480 end:0x020db730
+
+src/main/func_0210eed0.c:
+    complete
+    .text       start:0x0210eed0 end:0x0210f888
+
+src/main/func_020c89d4.c:
+    complete
+    .text       start:0x020c89d4 end:0x020c8fc0
+
+src/main/func_0210ad1c.c:
+    complete
+    .text       start:0x0210ad1c end:0x0210b070

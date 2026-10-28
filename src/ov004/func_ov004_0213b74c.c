@@ -259,7 +259,7 @@ s32 func_ov004_0213b74c(Obj *o, s32 *msg)
 body:
         {
             u8 *g1 = data_ov004_0213e0c8.g;
-            s8 *a6e = (s8 *)(g1 + 0xd6e);
+            s8 *a6e = (s8 *)((s32)g1 + 0xd6e);
             s8 c = a6e[i];
             if (c != 0 && c < 8) {
                 s8 *a78;

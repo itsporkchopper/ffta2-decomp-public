@@ -115,12 +115,13 @@ void func_0210eed0(u32 a)
     }
     case 4: {
         func_02009594(&l.f, 0, 4);
+        { G *g_ = &data_02132634;
         l.f.p24 = 0;
         l.f.p25 = 0;
         l.f.b1 = 5;
-        switch (data_02132634.f1c) {
+        switch (g_->f1c) {
         default:
-            l.f.b0 = data_02132634.f1c;
+            l.f.b0 = g_->f1c;
             l.f.z = 0;
             l.f.w = 0;
             vv = (u16)(l.f.b0 + 0x7d0);
@@ -155,6 +156,7 @@ void func_0210eed0(u32 a)
             l.f.w = 1;
             vv = (u16)(func_020b4e18(data_02132634.f14, 0x29) + 0xbb8);
             break;
+        }
         }
         if (data_02132634.f24) func_021144c8(4, data_02132634.f24);
         data_02132634.f24 = func_021143f0(4, 0x100);
