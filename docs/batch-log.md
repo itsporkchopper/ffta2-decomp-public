@@ -3635,3 +3635,18 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   (func_02094eb4) search.py --modes roles can run far past --time
   (func_0209a46c with 0 movable webs ran over 1 h; func_0209c930 over 16
   min with --time 300): watch the PID
+- Batch 1019 (mid, 4/15): Params masked inside a loop ((m & K) tests):
+  write them inline under opt_loop_invariants off alone; the backend
+  hoists the ands in reverse use order with the ROM spills (func_020d75b0
+  matched; hand-hoisted volatile locals did not) mwcc splits a
+  non-immediate offset through one shared base: write s + 0x10008 and s +
+  0x10808 as combined offsets (ROM add r4,s,#8; add r7,r4,#0x10000) -
+  func_020c5f50 12 -> 2 A write-only stack array the ROM keeps:
+  non-volatile with x = arr[i] = f() keeps the store from r0 (volatile
+  stored from x) - func_020e72e0 9 -> 2 ROM (base+K)[idx] addressing for
+  an indexed struct field: ((E2 *)((s32)p + K))[i].w with the field at E2
+  offset 0 - func_ov003_0213a300 11 -> 4 Drafts with hand-hoisted loop
+  invariants (masks, y - cy, (u8)y, pp[sel], 3 - v, m / 50): write them
+  inline in the loop body and add opt_loop_invariants off; the backend
+  hoists them in ROM order - matched func_020d75b0, func_020c304c,
+  func_02112384, func_021042f0
