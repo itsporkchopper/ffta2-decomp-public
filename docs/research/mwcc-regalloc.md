@@ -592,4 +592,12 @@ instead of goto, `i = i + 1`, a per-iteration copy, an `(s32)` index, the
 `ms` call first (4 products). The draft needs the counter numbered late
 (`xray whatif --at v31=225`); which source makes the counter a late temp
 is open. No matched function has this loop shape.
+Further controls: every counter type of 32 bits or less (`u8`, `s8`,
+`u16`, `s16`, `int`, `unsigned`, `u32`) gets the copy and three products;
+`long` and `unsigned long` keep the named counter and share one product.
+The copy is numbered among the first vregs (v16-v20 of 16-92) whether the
+loop is at the top level, inside an `if`, inside a `switch` case, in an
+inner block or in a `static inline` helper: the preparation step inserts
+its copies at the function's start. So a late counter number in the ROM
+does not come from any of these forms.
 
