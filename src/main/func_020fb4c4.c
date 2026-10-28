@@ -54,9 +54,9 @@ static inline s32 f20(u32 p) { return (func_020b4e18(p, 8) & 0x20) != 0; }
 #define G(o) (*(u32 *)(func_020672ec() + 0xc000 + (o)))
 #define SYS (func_020672ec() + 0x6c + 0xc400)
 #define SYS2 (func_020672ec() + 0x1b8 + 0x9c00)
-#pragma opt_lifetimes off
-#pragma opt_common_subs off
-s32 func_020fb4c4(u32 A, u32 B, u32 C, u32 D, DD *d)
+#pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
+s32 func_020fb4c4(u32 A, u32 B, u8 C, u8 D, DD *d)
 {
     E w[8];
     u32 arr[12];
@@ -64,6 +64,7 @@ s32 func_020fb4c4(u32 A, u32 B, u32 C, u32 D, DD *d)
     u32 y;
     u32 nxt;
     s32 f3c;
+    u32 h;
     s32 f38;
     u32 q;
     s32 f34;
@@ -73,11 +74,9 @@ s32 func_020fb4c4(u32 A, u32 B, u32 C, u32 D, DD *d)
     u32 u2;
     s32 n;
     s32 cnt;
-    u32 h;
     s32 i;
     s32 fl;
     u32 x;
-    u32 off;
     func_02009594(&head, 0, 4);
     func_02009594(w, 0, 0x180);
     f34 = 0;
@@ -131,18 +130,17 @@ qb:
         f3c = 1;
     }
     f38 = f38 | func_020634ec(h);
-    off = cnt * 0x30;
-    *(u8 *)((u8 *)w + off + 0x14) = f38;
-    *(u16 *)((u8 *)w + off + 0x10) = func_02062464(h);
+    w[cnt].b14 = f38;
+    w[cnt].s10 = func_02062464(h);
     x = func_02070478(SYS, 4, 0x4001, &data_0211e610, h, func_020fad98(q), 0);
     y = func_02070478(SYS, 0, 0x4001, &data_0211e618, h, func_020fad98(q), x, 0);
-    func_02009650(func_020672ec() + 0x4c0 + 0xc000, (void *)((u8 *)w + off + 0x18), 0xc);
-    func_02009650(func_020672ec() + 0xb4 + 0xc400, (void *)((u8 *)w + off + 0x24), 0xc);
-    *(u16 *)((u8 *)w + (off + 0x12)) = func_020623ec(h);
-    *(u32 *)((u8 *)w + off) = h;
-    *(u32 *)((u8 *)w + off + 4) = q;
-    *(u32 *)((u8 *)w + off + 8) = x;
-    *(u32 *)((u8 *)w + off + 12) = y;
+    func_02009650(func_020672ec() + 0x4c0 + 0xc000, w[cnt].f18, 0xc);
+    func_02009650(func_020672ec() + 0xb4 + 0xc400, w[cnt].f24, 0xc);
+    w[cnt].s12 = func_020623ec(h);
+    w[cnt].h = h;
+    w[cnt].q = q;
+    w[cnt].x = x;
+    w[cnt].y = y;
     cnt++;
 qn:
     q = nxt;
@@ -165,8 +163,7 @@ jc:
     i = 0;
     goto c3;
 b3:
-    off = i * 0x30;
-    func_020fb060((E *)((u8 *)w + off), u1, u2, d);
+    func_020fb060(&w[i], u1, u2, d);
     func_020ba308(func_020face4(A, w[i].q));
     func_020faa60(2);
     func_020faa60(1);
@@ -201,7 +198,6 @@ l9a4:
     i = 0;
     goto c4;
 b4:
-    off = i * 0x30;
     if (func_020621f8(w[i].h) == 0) goto n4;
     if (w[i].b14 != 0) goto do4;
     if (func_02063524(w[i].h) == 0) goto n4;
@@ -221,11 +217,13 @@ c4:
 lad0:
     if (head != 0) {
         func_02049724(head, d);
-        while (head != 0) {
-            q = head;
-            head = func_020415ec(q, q);
-            func_0201f188(q);
-        }
+        goto hc1;
+    hb1:
+        q = head;
+        head = func_020415ec(q, q);
+        func_0201f188(q);
+    hc1:
+        if (head != 0) goto hb1;
     }
     if (f34 != 0) func_02070174(SYS);
     if (B != 0 && cnt != 0) {
@@ -239,11 +237,13 @@ lad0:
         }
         if (head != 0) {
             func_02049724(head, d);
-            while (head != 0) {
-                q = head;
-                head = func_020415ec(q, q);
-                func_0201f188(q);
-            }
+            goto hc2;
+        hb2:
+            q = head;
+            head = func_020415ec(q, q);
+            func_0201f188(q);
+        hc2:
+            if (head != 0) goto hb2;
         }
         i = 0;
         goto c5;

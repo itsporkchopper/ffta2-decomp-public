@@ -3,6 +3,7 @@ typedef struct { u8 st : 4; u8 m : 4; u8 b1; u8 b2; } R;
 typedef struct { u8 p[0x21]; u8 b21; } P;
 typedef struct { u16 h0, h2; u16 l[8]; s32 f0 : 1; s32 f1 : 1; u8 b18; } W;
 typedef struct { u8 p[0x90]; u16 h90; } G;
+typedef struct { u8 p[0x3390]; u16 h3390; } G2;
 extern s16 data_0211e482[];
 extern u8 data_02131b78[];
 extern R *func_020f21b8(u32 id);
@@ -17,7 +18,7 @@ extern u8 *func_02083330(void);
 extern s32 func_020f2478(u32 id, W *w);
 extern void func_020f5ad4(u32 id, void *buf, u32 n);
 extern s32 func_020f2824(void *buf);
-s32 func_020f2ec0(u32 id, u32 state, P *p)
+void func_020f2ec0(u32 id, u32 state, P *p)
 {
     W w;
     R *r;
@@ -27,9 +28,9 @@ s32 func_020f2ec0(u32 id, u32 state, P *p)
     r = func_020f21b8(id);
     v = -1;
     i = 5;
-    if (state >= 0xf) return -1;
+    if (state >= 0xf) return;
     cur = r->st;
-    if (cur == state) return -1;
+    if (cur == state) return;
     switch (state) {
     case 2:
         i = 0;
@@ -62,14 +63,14 @@ s32 func_020f2ec0(u32 id, u32 state, P *p)
         data_02131b78[i] = 1;
     }
     a = func_020f222c(r);
-    *(u8 *)r = (*(u8 *)r & 0xf0) | (state & 0xf);
+    *(u8 *)r = (*(u8 *)r & ~0xf) | (state & 0xf);
     if (func_020f222c(r) != 0 || a != 0) func_020f6208();
     if (func_020f2314(r) != 0) {
-        if ((a = func_020f28a0(0x200, id, 0, p)) == 0) return a;
-        { G *g = (G *)(func_02083330() + 0x3300); g->h90 |= 0x2000; return (s32)g; }
+        if ((a = func_020f28a0(0x200, id, 0, p)) == 0) return;
+        { u8 *g = func_02083330(); *(u16 *)(g + 0x3390) |= 0x2000; return; }
     }
-    if ((a = func_020f22b0(r)) == 0) return a;
-    if ((a = func_020f28a0(0x19c00, id, 1, p)) == 0) return a;
+    if ((a = func_020f22b0(r)) == 0) return;
+    if ((a = func_020f28a0(0x19c00, id, 1, p)) == 0) return;
     n = 0;
     if (p != 0) {
         if (p->b21 & 1) n = 1;
@@ -79,8 +80,8 @@ s32 func_020f2ec0(u32 id, u32 state, P *p)
         if (func_020f2824(buf) == 0) n = 1;
     }
     if (n != 0) {
-        G *g = (G *)(func_02083330() + 0x3300); g->h90 |= 0x4000; return (s32)g;
+        u8 *g = func_02083330(); *(u16 *)(g + 0x3390) |= 0x4000; return;
     } else {
-        G *g = (G *)(func_02083330() + 0x3300); g->h90 |= 0x8000; return (s32)g;
+        u8 *g = func_02083330(); *(u16 *)(g + 0x3390) |= 0x8000; return;
     }
 }

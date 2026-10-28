@@ -3674,3 +3674,12 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   'natural' rewrite to start lower: func_02026fa0's Ghidra-order global
   stores scored 81 vs the draft's 63; always rescore the batch before
   reporting.
+- Batch 1022 (far, 1/12): A mvn r0,#0 before an early popcs can be a local
+  (v = -1) scheduled early, not a return value: func_020f2ec0 was void (as
+  Ghidra said) and making it void fixed the whole param/local callee-saved
+  order (47 -> 1) Byte-valued trailing params (callers pass (u8) results)
+  as u8 fixed a stack-param spill order (str r2 before r0/r1) in
+  func_020fb4c4 Two volatile loads then two stores per pair: write each
+  value as one full expression from its volatile load (x = (va[i] & M) + K
+  | F;) before the stores instead of x = va[i]; ... (func_020eaafc 24 ->
+  13)
