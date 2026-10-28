@@ -480,13 +480,18 @@ def run(func: str, src: Path | None, all_passes: bool = False):
     from match import CC_FLAGS, compiler_for, include_dirs, load_symbols, source_path
     if compiler_for(func) != "2.0/sp1p5":
         sys.exit(f"xray: {func} builds with mwccarm {compiler_for(func)}; the hook knows only 2.0/sp1p5")
-    sym = load_symbols()[func]
+    # A function outside symbols.txt (a compiler experiment) needs its
+    # SRC; it is ARM unless the file is .thumb.c. Only commands that
+    # compare with the ROM need a real symbol.
+    sym = load_symbols().get(func)
+    if sym is None and src is None:
+        sys.exit(f"xray: {func} is not in symbols.txt; give its source file")
     path = src or source_path(sym)
     exe = out_dir() / "mwccarm.exe"
     if not exe.exists():
         build()
     flags = " ".join(CC_FLAGS).split() + [x for d in include_dirs() for x in ("-i", str(ROOT / d))]
-    if sym.mode == "thumb":
+    if (sym.mode == "thumb") if sym is not None else str(path).endswith(".thumb.c"):
         flags.append("-thumb")
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
