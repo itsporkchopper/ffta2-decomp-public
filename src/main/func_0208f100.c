@@ -21,19 +21,22 @@ static inline void set1(u16 a, u8 *b)
 }
 
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
 void func_0208f100(u16 a, u8 *b)
 {
     G *g;
     s32 i;
     T *t;
+    T **pt;
     if (func_0208f048() == 0) return;
     if (func_0208f268() == 0) return;
     set1(a, b);
     if (((volatile G *)data_0212eea8)->f5 == 4) data_0212eea8->f5 = 0;
     i = 0;
-    t = data_0212eec0;
+    pt = &data_0212eec0;
     ((u16 *)((u8 *)data_0212eea8 + 0x100))[0xa8 / 2] = i;
     g = data_0212eea8;
+    t = *pt;
     goto cond;
 body:
     if (g->f2 == ((T *)((u8 *)t + i * 0x14))->f14) {
