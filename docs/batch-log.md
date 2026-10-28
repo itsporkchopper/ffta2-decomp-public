@@ -3614,3 +3614,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   notes/guide-backend-cse-retention.md): copies and commuted operands do
   not stop it; the ROM's recompute needs a multi-predecessor block or a
   separate region root.
+- Batch 1018 (mid, 0/15): A global loaded after a store in the ROM: hold
+  its address in a local (T **pt = &data_X; t = *pt;) under propagation
+  off, after the store (func_0208f100 6 -> 3); the remaining pool load can
+  still be hoisted by the after-RA reschedule when it gets a free register
+  mwcc hoists an identical sign extension ((s8)b) from both arms of an if
+  above the branch even through copies and with every opt pragma off; only
+  a different source variable in one arm (d where b == d) stops it
+  (func_02094eb4) search.py --modes roles can run far past --time
+  (func_0209a46c with 0 movable webs ran over 1 h; func_0209c930 over 16
+  min with --time 300): watch the PID
