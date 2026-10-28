@@ -48,8 +48,7 @@ void func_0210ad1c(u32 base, u32 incoming_h, u32 id, u8 *dst)
     i = 0;
     goto initial_loop_test;
 initial_loop_body:
-    ((Obj **)h)[i]->b27 = 1;
-    i++;
+    { Obj *t = ((Obj **)h)[i]; i++; t->b27 = 1; }
 initial_loop_test:
     if (i < 4) goto initial_loop_body;
     a = ((Obj **)h)[0];

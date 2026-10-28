@@ -44,7 +44,7 @@ s32 func_ov004_02134948(u8 *self, s32 id)
 {
     s32 e, op, a3, a2, a1;
     s32 e2, op2, b1, b2;
-    s32 r0, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
+    s32 r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
 
     switch (id) {
     case 0x11:
@@ -366,11 +366,12 @@ last_done:;
             r3 = 0;
             r4 = 0;
             r2 = (s32)(Q + 0xd91);
+            r1 = b1;
             goto find_cond;
 find_body:
             ch = ((s8 *)r2)[r4];
             if (ch == 0) goto find_done;
-            if (ch == b1) { r3 = 1; goto find_done; }
+            if (r1 == ch) { r3 = 1; goto find_done; }
             r4++;
 find_cond:
             if (r4 < 5) goto find_body;
