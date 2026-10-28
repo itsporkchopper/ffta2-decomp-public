@@ -3562,3 +3562,16 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   ROM slot order. Keep the call result and index ee2c after the tbl math,
   and write the loop bound n*0xf0 (n = W-1) and curOther+1 inline (the
   backend hoists them). last = acc goes before the c14 call.
+- Batch 1026 (far-big, 0/1): Under opt_lifetimes off, block locals not
+  live across a call are numbered as codegen temps whatever their scope:
+  moving dt/a/b/c to function level or merging them across blocks gives
+  byte-identical code (func_020264fc); only call-crossing locals act as
+  function-level vregs. A u32/s32 loop counter used as an array index in
+  2+ if-blocks with a store after a call is coalesced into a CSE temp
+  (lowest vreg, union keeps the lower root). `long`/`unsigned long`
+  counters stay real locals but let CSE reuse i*stride across the calls,
+  so the type choice also changes the mul count. One extern struct
+  spanning neighbouring symbols (data_02128340 covering 344..360 and
+  584..594) makes mwcc share one base register instead of separate sym+off
+  pool loads; when the ROM loads each field address from the pool, keep
+  separate externs.
