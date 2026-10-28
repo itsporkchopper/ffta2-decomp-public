@@ -2,7 +2,7 @@
 
 Claude Code session doing tool and skill R&D in `../ffta2-decomp-rnd`
 (`agent/rnd`, landed with land.sh); findings in `docs/research/`. Updated
-2026-10-27 16:30.
+2026-10-28 00:30.
 
 ## Owns
 
@@ -29,11 +29,11 @@ Claude Code session doing tool and skill R&D in `../ffta2-decomp-rnd`
 
 ## Running / next
 
-- Census 2026-10-27 (`build/research/census-0127.tsv`): 207 unmatched;
-  schedule 76, mixed 52, size 38, registers 37, slots 4.
-- search `--modes roles` (tools/cflow.py, banjo's annealer generalised):
-  registers sweep 5 gains of 30 (func_020be910 matched). Open: block-local
-  declarations as a move, the two unparsed shapes, longer/repeat runs.
-- xray whatif (several what-ifs at once; func_ov003_02138fec matched).
-- mwccarm-rnd stood down (out of usage); next queue in mwccarm-decomp.md.
+- Also doing mwccarm-rnd's compiler work (it is out of usage). Done:
+  if-conversion rule + brief note (mwccarm-if-conversion.md); branch
+  layout and scheduler edges measured and closed as small/not the lever
+  (mwccarm-decomp.md "Next"); loop-counter CSE copy (mwcc-regalloc.md,
+  open: what numbers the ROM's counter late).
+- search `--modes roles` (cflow.py): registers sweep 5 gains of 30.
+- Next: what code generation emits per statement (first-schedule input).
 - xray hook: host calls only in `xray_final`; one build per hook hash.
