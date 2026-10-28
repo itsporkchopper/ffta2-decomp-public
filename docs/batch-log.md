@@ -3635,3 +3635,14 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   (func_02094eb4) search.py --modes roles can run far past --time
   (func_0209a46c with 0 movable webs ran over 1 h; func_0209c930 over 16
   min with --time 300): watch the PID
+- Batch 1020 (mid, 5/13): Pointer cursors the ROM keeps in r0/r1 of a leaf
+  function: reuse the incoming param as one cursor (src = map + 0xc1; map
+  += (row << 7) + 0xc1;) instead of fresh locals; func_ov006_021345b8 6/+4
+  -> 0 with plain s32 counters. Under lifetimes off an element copy
+  through two pointers (cur->id = nx->id; cur->val = nx->val) swapped
+  r0/r1; storing through the array, t[j].id = nx->id; t[j].val = nx->val,
+  fixed both ov004 siblings (02137d90, 02137fec). Two equal counters (i ==
+  j throughout) need not be split by narrowing one to s8: both s32 at
+  function level with the right declaration order (t, i, gg, j, q) matched
+  func_ov006_02135db8; byte index as *(s8 *)(p + f100 * 5 + 0x74 + i) on
+  u8 *p, since u32-cast sums flipped the add operands.
