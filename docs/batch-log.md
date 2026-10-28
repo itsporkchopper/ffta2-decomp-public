@@ -3575,3 +3575,15 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   584..594) makes mwcc share one base register instead of separate sym+off
   pool loads; when the ROM loads each field address from the pool, keep
   separate externs.
+- Batch 1014 (near, 3/15): A volatile local used only to force reloads can
+  hide the real cause: func_020c4f6c's s+8 base was mwcc's split of a
+  non-immediate offset; one local per combined offset (bb = s + 0x10808,
+  base1 = s + 0x10008) makes the shared s+8 a high-numbered temp with the
+  ROM's spill slot and placement. Raw u8* + i*stride pointer arithmetic in
+  drafts can be the whole problem: typed element arrays (e->sl[x].field at
+  each store, ((TB *)e)->tab[v & 1][i] inside the loop) fixed a
+  pool-constant/pointer register swap (func_0203dde0, after restoring
+  natural store order) and a hoisted and/lsl schedule (func_0203f1f0).
+  func_0203dde0 and func_0203f1f0 share one struct (tab[2][4] at 0x10,
+  0x44-byte slots from 0x30, f140/f143/f144); its siblings likely want the
+  same layout.
