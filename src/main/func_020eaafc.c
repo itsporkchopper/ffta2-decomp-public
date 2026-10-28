@@ -51,6 +51,7 @@ void func_020eaafc(O *o)
 {
     s32 m1;
     s32 i;
+    u16 x, y;
 
     func_02009594(data_02131a7c, 0, 0x24);
     data_02131a7c[6] = -1;
@@ -98,8 +99,14 @@ void func_020eaafc(O *o)
         i = 0;
         goto lcond;
     lbody:
-        fix2(data_02131904, data_0213195c, i);
-        fix2(data_02131930, data_02131988, i);
+        x = (((volatile u16 *)data_02131904)[i] & 0xfff) + 0x3f | 0x2000;
+        y = (((volatile u16 *)data_0213195c)[i] & 0xfff) + 0x7f | 0x2000;
+        ((volatile u16 *)data_02131904)[i] = x;
+        ((volatile u16 *)data_0213195c)[i] = y;
+        x = (((volatile u16 *)data_02131930)[i] & 0xfff) + 0x3f | 0x2000;
+        y = (((volatile u16 *)data_02131988)[i] & 0xfff) + 0x7f | 0x2000;
+        ((volatile u16 *)data_02131930)[i] = x;
+        ((volatile u16 *)data_02131988)[i] = y;
         i++;
     lcond:
         if (i < 0x16) goto lbody;

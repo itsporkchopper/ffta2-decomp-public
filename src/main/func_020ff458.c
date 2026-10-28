@@ -37,17 +37,18 @@ extern void func_020e655c(void *a, u32 b);
 extern void func_02009594(void *a, u32 b, u32 c);
 extern void func_020ebd08(void *a);
 #pragma opt_strength_reduction off
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 void func_020ff458(O *o)
 {
     L l;
     u8 buf[4];
-    void *n;
+    s32 i;
+    u8 one;
     E *eb;
+    void *n;
     void *p5;
     u32 flag;
     X *xx;
-    s32 i;
     u32 j;
     void *x;
     s32 k;
@@ -62,12 +63,13 @@ void func_020ff458(O *o)
     o->b86 = 0;
     o->fd8_1 = 0;
     if (o->h9c != 0) {
+        E *e0;
         if (!o->fd8_2) o->h9c = func_020fc084(o->h9c, 0);
         data_02131b8c = o->h9c;
-        eb = o->e;
+        e0 = o->e;
         j = o->b86;
-        eb[j].h = 0xaffa;
-        q = &eb[j];
+        q = &e0[j];
+        e0[j].h = 0xaffa;
         q->b2 = 0;
         q->b3 = 0xff;
         o->b86++;
@@ -79,12 +81,16 @@ void func_020ff458(O *o)
     o->fc0 = (u32)n;
     eb = o->e;
     i = 0;
+    one = 1;
     goto c1;
 b1:
+    {
+    u32 hv = o->a[i].h2 + 0x2f8 + 0x2800;
     j = o->b86;
-    eb[j].h = o->a[i].h2 + 0x2f8 + 0x2800;
+    eb[j].h = hv;
     q = &eb[j];
-    q->b2 = 1;
+    }
+    q->b2 = one;
     q->b3 = o->a[i].b4;
     o->b86++;
     func_020f1358(o->a[i].h2, (s8)o->a[i].b4);
