@@ -3661,3 +3661,16 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   function level with the right declaration order (t, i, gg, j, q) matched
   func_ov006_02135db8; byte index as *(s8 *)(p + f100 * 5 + 0x74 + i) on
   u8 *p, since u32-cast sums flipped the add operands.
+- Batch 1021 (far, 2/12): lifetimes off, param cursor and a local swapped
+  (Still open func_02036f48): a plain copy p = p0 coalesces into the
+  param; t = *p0; p = p0 + 1; with p a fresh local declared first gives p
+  its own number above the locals, p0 still shares the register and the
+  post-increment ldrsb still forms. Three-channel lerp (func_01ff9808):
+  one s32 x reused for all three channel values under opt_lifetimes off
+  keeps them in one register; native / instead of calling _s32_div_f. Two
+  locals shared by both arms of an if, one arm loads them in the reverse
+  order: swap their roles in that arm only (func_0204e4ac); block-local or
+  fresh variables there blew the whole function up (145). Do not trust a
+  'natural' rewrite to start lower: func_02026fa0's Ghidra-order global
+  stores scored 81 vs the draft's 63; always rescore the batch before
+  reporting.
