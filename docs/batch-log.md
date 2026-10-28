@@ -3694,3 +3694,20 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   local, then let search.py order mode find the load order; a 0x7fff/-999
   pair built by rsb/sub from a 1 register needs a literal-1 store placed
   before it (func_ov004_021356f0).
+- Batch 1024 (far, 9/12): func_ov004_02138f3c matched with the loop
+  counter i as an unused second param (void f(O *o, int i)): the ROM's
+  first instruction after push is ldr r1, =data, which overwrites r1
+  before any read, and i = 1 is assigned before every use; the only caller
+  (func_ov004_021390e0) passes one arg. That colours i after the e+i*12
+  CSE temp q under lifetimes off. Loop counter in r0 across two loops
+  around a call (func_ov005_02136e74): lifetimes off and reuse the counter
+  for the call result passed in r0 (i = f(0x16); g(i, ...)); precoloured
+  coalescing pins the whole web to r0. A late CSE temp gets a later spill
+  slot than a local: writing (s32)((u32)i << 2) + 7 inline at both uses
+  instead of a block local matched func_ov005_02135004's slot order; and
+  the sibling func_ov004_02138288 style (lifetimes+prop+SR off, per-case
+  block locals, brute-forced case-block declaration order) matched
+  func_ov006_0213365c.
+- Batch 1025 (far, 0/2): Two near-misses are pure post-allocation
+  scheduling ties (opcode rank, spill-store placement); xray.py sched
+  explains them but statement reordering does not reach them.

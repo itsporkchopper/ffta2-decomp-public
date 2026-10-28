@@ -60,11 +60,14 @@ void func_ov004_0213bf1c(C *a)
     s32 x;
     s32 found = 0;
     u32 h = found;
-    u8 *lim = *(u8 **)(data_ov004_0213e0c8.g + 0x95c);
-    u8 *tbl = func_020e89a0();
     s32 i;
+    u8 *tbl;
+    u8 *lim;
     u16 spare;
-    u8 *gb = data_ov004_0213e0c8.g;
+    u8 *gb;
+    lim = *(u8 **)(data_ov004_0213e0c8.g + 0x95c);
+    tbl = func_020e89a0();
+    gb = data_ov004_0213e0c8.g;
 
     i = 0;
     goto c1;
@@ -98,7 +101,9 @@ w2:
         }
     }
     i = 0;
-    tl1: if (i < 10) {
+    goto c2;
+b2:
+    {
         u8 *g2 = data_ov004_0213e0c8.g;
         if (*(s8 *)(g2 + i + 0xd64) != 0) {
             u32 v;
@@ -184,9 +189,11 @@ w2:
             }
             func_ov004_02139314(x);
         }
-        i++, lim += 4;
-        goto tl1;
     }
+    i++;
+    lim += 4;
+c2:
+    if (i < 10) goto b2;
     if (found == 0) return;
     {
         s32 r = func_0209179c(0);
