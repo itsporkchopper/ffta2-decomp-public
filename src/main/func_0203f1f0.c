@@ -3,8 +3,9 @@
 #pragma opt_strength_reduction off
 
 typedef struct {
-    u8 b[0x44];
-} Slot;
+    u8 pad[0x10];
+    s32 tab[2][4];
+} TB;
 
 typedef struct {
     u8 pad[0x40];
@@ -25,18 +26,14 @@ void func_0203f1f0(u8 *e, u32 v)
     u32 z;
     u32 off;
     s32 s;
-    s32 *row;
     u32 i;
-    u8 w;
     k = 0xff;
     i = 0;
-    w = v & 1;
-    row = (s32 *)(e + w * 16);
     z = 0;
     ((T *)(e + 0x100))->f40 = 0;
     goto c;
 b:
-    s = row[4 + i];
+    s = ((TB *)e)->tab[v & 1][i];
     if (s != -1) {
         if (s != 0) {
             *(s32 *)(e + ((T *)(e + 0x100))->f40 * 0x44 + 0x30) = s;
