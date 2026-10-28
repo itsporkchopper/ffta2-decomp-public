@@ -3587,3 +3587,16 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   func_0203dde0 and func_0203f1f0 share one struct (tab[2][4] at 0x10,
   0x44-byte slots from 0x30, f140/f143/f144); its siblings likely want the
   same layout.
+- Batch 1015 (near, 6/15): Follow the ROM's instruction order literally:
+  func_0210ad1c matched by bumping the counter between the element load
+  and the store ({ Obj *t = tab[i]; i++; t->b27 = 1; }), which renumbered
+  the constant temp after the pointer temp. Chained stores fix zero-mov vs
+  address-add first-schedule rank ties: a[0].f8 = a[m].f8 = 0
+  (func_ov003_021399a4); a dead duplicate field store with natural store
+  order fixed a constant-register swap (func_020db480). Alias edges: a
+  global field read through a block pointer local (G *g_ = &data_X;
+  g_->f1c) avoids the doubled-offset worst-case alias (func_0210eed0); one
+  stack struct holding all address-taken bytes aliases unknown-pointer
+  stores, separate locals at the same offsets do not (func_020c89d4, also
+  fixed its prologue); (s8 *)((s32)g + 0xd6e) keeps base+const
+  unreassociated for an indexed read (func_ov004_0213b74c).
