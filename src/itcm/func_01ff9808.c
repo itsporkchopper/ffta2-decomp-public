@@ -1,22 +1,19 @@
+#pragma opt_lifetimes off
 #include "types.h"
-
-extern s32 _s32_div_f(s32 numerator, s32 denominator);
 
 u32 func_01ff9808(s32 a, s32 b, s32 c, s32 d)
 {
-    s32 bl;
-    s32 g;
-    s32 x2;
+    s32 x;
     s32 r;
-    s32 x1;
-    s32 x3;
+    s32 g;
+    s32 bl;
 
-    x1 = a & 31;
-    r = (s32)((u32)x1 + (u32)_s32_div_f((s32)((u32)d * (u32)((b & 31) - (s32)x1)), c));
-    x2 = (a >> 5) & 31;
-    g = (s32)((u32)x2 + (u32)_s32_div_f((s32)((u32)d * (u32)(((b >> 5) & 31) - (s32)x2)), c));
-    x3 = (a >> 10) & 31;
-    bl = (s32)((u32)x3 + (u32)_s32_div_f((s32)((u32)d * (u32)(((b >> 10) & 31) - (s32)x3)), c));
+    x = a & 31;
+    r = x + d * ((b & 31) - x) / c;
+    x = (a >> 5) & 31;
+    g = x + d * (((b >> 5) & 31) - x) / c;
+    x = (a >> 10) & 31;
+    bl = x + d * (((b >> 10) & 31) - x) / c;
     if (r > 0x1f) r = 0x1f;
     if (r < 0) r = 0;
     if (g > 0x1f) g = 0x1f;

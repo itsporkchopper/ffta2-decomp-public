@@ -79,13 +79,13 @@ void func_0203c504(Pk *p, s32 id, s32 c, s32 d, s16 e, s32 sx, s32 sy, u32 flags
         s.d.f88 = 1;
         break;
     }
-    s.d.f74 = 1;
-    s.d.f80 = 3;
     t = 0;
     s.d.f64 = t;
     s.d.b68 = i;
     z = *(volatile s16 *)&e;
     if (flags & 0x40000) t = 1;
+    s.d.f74 = 1;
+    s.d.f80 = 3;
     s.d.f90 = s.d.f70;
     k2 = off = 0;
     s.d.f84 = off;

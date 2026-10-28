@@ -4,6 +4,7 @@ extern const s32 data_02119b74[];
 extern s32 func_02002b70(s32 x);
 extern s32 func_02002b60(s32 a, s32 b);
 #define FM(a, b) ((s32)(((s64)(a) * (b) + 0x800) >> 12))
+static inline s32 fxm(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
 void func_020437f0(s32 *out, R *m) {
     volatile R *vm = (volatile R *)m;
     s32 a = vm[0].v[0];
@@ -32,8 +33,8 @@ void func_020437f0(s32 *out, R *m) {
         out[i] = s >> 1;
         inv = s;
         if (s != 0) inv = func_02002b60(0x800, s);
-        out[j] = FM((s32)((u32)m[i].v[j] + (u32)m[j].v[i]), inv);
-        out[k] = FM((s32)((u32)m[k].v[i] + (u32)m[i].v[k]), inv);
-        out[3] = FM((s32)((u32)m[k].v[j] - (u32)m[j].v[k]), inv);
+        out[j] = fxm((s32)((u32)m[i].v[j] + (u32)m[j].v[i]), inv);
+        out[k] = fxm((s32)((u32)m[k].v[i] + (u32)m[i].v[k]), inv);
+        out[3] = fxm((s32)((u32)m[k].v[j] - (u32)m[j].v[k]), inv);
     }
 }

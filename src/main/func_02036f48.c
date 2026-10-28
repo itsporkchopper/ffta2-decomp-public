@@ -26,11 +26,13 @@ extern s32 func_02036df0(N *);
 
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-u8 *func_02036f48(N *n, s8 *p) {
+u8 *func_02036f48(N *n, s8 *p0) {
+    s8 *p;
     u32 sz;
     s32 t;
     func_02036d10(n);
-    t = *p++;
+    t = *p0;
+    p = p0 + 1;
     n->a0 = t;
     if ((t & 0xff) == 0xff) goto end;
     n->a2 = p[1];
