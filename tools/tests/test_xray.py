@@ -159,5 +159,11 @@ class WhatifCliTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             xray.resolve_vreg(p, "i")          # two vregs: name it as vN
 
+class UnlistedFunctionTests(unittest.TestCase):
+    def test_a_function_outside_symbols_needs_its_source(self):
+        with self.assertRaises(SystemExit) as e:
+            xray.run("not_in_symbols_txt", None)
+        self.assertIn("give its source file", str(e.exception))
+
 if __name__ == "__main__":
     unittest.main()
