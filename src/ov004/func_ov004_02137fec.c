@@ -39,7 +39,6 @@ void func_ov004_02137fec(void)
     int j;
     int i;
     int k;
-    T *nx;
 
     tab = data_ov004_0213e0c8.d->t;
     i = 0;
@@ -105,10 +104,9 @@ b4:
 b4j:
         k = j + 1;
         src = &tab[k];
-        nx = &tab[j];
-        nx->id = src->id;
+        tab[j].id = src->id;
+        tab[j].val = src->val;
         j = k;
-        nx->val = src->val;
         src->id = -1;
         src->val = 0;
 c4j:

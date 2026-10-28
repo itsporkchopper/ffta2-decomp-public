@@ -29,7 +29,7 @@ c1:
     i = 0;
     goto c2;
 b2:
-    cur = ((Row *)(data_ov004_0213e0c8.p + 0xa10))[i].value;
+    cur = ((Row *)((s32)data_ov004_0213e0c8.p + 0xa10))[i].value;
     w = -1;
     f = 0;
     if (cur == 0) { w = 3; f = 1; }
