@@ -3661,3 +3661,12 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   function level with the right declaration order (t, i, gg, j, q) matched
   func_ov006_02135db8; byte index as *(s8 *)(p + f100 * 5 + 0x74 + i) on
   u8 *p, since u32-cast sums flipped the add operands.
+- Batch 1022 (far, 1/12): A mvn r0,#0 before an early popcs can be a local
+  (v = -1) scheduled early, not a return value: func_020f2ec0 was void (as
+  Ghidra said) and making it void fixed the whole param/local callee-saved
+  order (47 -> 1) Byte-valued trailing params (callers pass (u8) results)
+  as u8 fixed a stack-param spill order (str r2 before r0/r1) in
+  func_020fb4c4 Two volatile loads then two stores per pair: write each
+  value as one full expression from its volatile load (x = (va[i] & M) + K
+  | F;) before the stores instead of x = va[i]; ... (func_020eaafc 24 ->
+  13)
