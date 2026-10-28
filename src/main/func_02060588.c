@@ -38,22 +38,20 @@ extern void func_0205d9f8(T *t, u8 *x, u8 *y);
 extern void func_02047b70(s32 a, s32 b, s32 c, s32 d, s8 *e, s8 *f);
 extern s32 func_02011d18(s32 v);
 
-s32 func_02060588(u8 *self, R *r)
+s32 func_02060588(u8 *self, R *r, s32 res, T *t)
 {
     E *cur;
     s32 v;
     E *prv;
     u8 xy[2];
     E *nxt;
-    s32 res;
     s32 h;
     s32 a;
-    T *t;
 
     res = 1;
     cur = &r->f88[r->h80];
-    nxt = cur;
     if (cur->b1 != 0xff) nxt = &r->f88[r->h80 + 1];
+    else nxt = cur;
     prv = r->h80 != 0 ? &r->f88[r->h80 - 1] : cur;
 
     if (cur->b1 != 0x30 && cur->b1 != 0x31 && cur->b1 != 0x32 &&

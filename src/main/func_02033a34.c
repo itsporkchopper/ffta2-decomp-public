@@ -81,11 +81,10 @@ void func_02033a34(O *o, void *arg)
     q = o->q;
     if (q->b130 == 0) return;
     if ((((Qf *)q)->f5)) {
-        s64 fb = (s64)o->f98 * 0x800;
-        s64 fa = (s64)o->f94 * 0xddb;
-        fb += 0x800;
-        fa += 0x800;
-        delta = (s32)(fa >> 12) - (s32)(fb >> 12);
+        s32 ta, tb;
+        tb = (s32)(((s64)o->f98 * 0x800 + 0x800) >> 12);
+        ta = (s32)(((s64)o->f94 * 0xddb + 0x800) >> 12);
+        delta = ta - tb;
         if (delta < 0) x = -delta; else x = delta;
         c = o->f90;
         if (c < 0) x -= c; else x += c;
