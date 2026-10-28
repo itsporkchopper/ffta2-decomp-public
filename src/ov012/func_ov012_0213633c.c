@@ -6,14 +6,14 @@ typedef struct { u8 pad[0x9c]; W *f9c; } A;
 typedef struct { u8 pad[0x1e4]; A *a; u32 pad2; void *b; void *c; void *d; } O;
 typedef struct { u8 b; u8 pad[15]; } E;
 
-extern E data_ov012_02137494[];
+extern const E data_ov012_02137494[];
 extern void func_ov012_0213467c(A *, u32);
 extern void func_020b1834(void *);
 extern void func_ov012_02134fd0(void *, u32);
 extern void func_ov012_021362d0(O *, u8);
 extern void func_020a2ae8(u32);
 
-void func_ov012_0213633c(O *o, u32 v)
+void func_ov012_0213633c(O *o, u8 v)
 {
     O *oo = o;
     u8 *p;
@@ -30,7 +30,7 @@ void func_ov012_0213633c(O *o, u32 v)
         func_ov012_02134fd0(oo->b, v);
     }
     *((u8 *)oo + 0x86) = v;
-    m = ((u8)v >= 3) ? 0 : data_ov012_02137494[(u8)v].b;
+    m = (*((u8 *)oo + 0x86) >= 3) ? 0 : data_ov012_02137494[*((u8 *)oo + 0x86)].b;
     if (*((u8 *)oo + 0x87) >= (u8)m) {
         func_ov012_021362d0(oo, 0);
     }

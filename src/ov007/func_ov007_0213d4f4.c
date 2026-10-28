@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #include "types.h"
 typedef struct {
     u8 ok : 1;
@@ -85,9 +86,9 @@ u32 func_ov007_0213d4f4(u8 t, R *r)
     e1:
         if (r->ok == 0) {
             i = 0;
-            q = buf + 2;
             goto c2;
         b2:
+            q = buf + 2;
             if (func_020f5ff8(q[i]) == 0) {
                 r->code = 0xaff5;
                 r->ok = 1;
