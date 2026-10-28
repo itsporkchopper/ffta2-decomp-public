@@ -13,10 +13,11 @@ typedef struct {
     u8 b[0x44];
 } Slot;
 
+typedef struct { u8 pad[0x28]; u16 h28; u8 b2a; u8 b2b; u16 h2c; u16 h2e; u8 b30; u8 p31; u16 h32; u16 h34; u8 pad36[0x44 - 0x36]; } Sl;
 typedef struct {
     u8 pad[0x10];
     s32 tab[2][4];
-    u8 pad2[0x140 - 0x30];
+    Sl sl[4];
     s16 f140;
     u8 pad3[2];
     u32 f144;
@@ -124,15 +125,14 @@ l1:
     o5:
         if (i < 4) goto b5;
     } else {
-        s = (u8 *)e + x * 0x44u;
-        s[0x5a] = 0xff;
-        *(u16 *)(s + 0x58) = 0xffff;
-        s[0x5b] = all;
-        *(u16 *)(s + 0x5c) = a;
-        *(u16 *)(s + 0x5e) = b;
-        s[0x60] = all;
-        *(u16 *)(s + 0x62) = all;
-        *(u16 *)(s + 0x64) = all;
+        e->sl[x].h28 = 0xffff;
+        e->sl[x].b2a = 0xff;
+        e->sl[x].b2b = all;
+        e->sl[x].h2c = a;
+        e->sl[x].h2e = b;
+        e->sl[x].b30 = all;
+        e->sl[x].h32 = all;
+        e->sl[x].h34 = all;
         all = x + 1;
         e->f144 |= 0x10000;
     }
