@@ -36,12 +36,12 @@ extern void func_020835f8(s32, s32, void *, s32);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
+#pragma opt_loop_invariants off
 void func_02112384(void)
 {
     u8 *B;
     u8 *pp[2];
     u32 i;
-    u8 *arr;
     u8 *arr2;
     u32 t;
     u32 id, ch;
@@ -100,8 +100,6 @@ done:;
         if (ok != 0) {
             v = func_020b59a8(0, ch, hd + 0x8f);
             if (data_02132634.f4 == 0) v = 0;
-            v = 3 - v;
-            arr = pp[sel];
             j = 0;
             goto c1;
 b1:
@@ -109,11 +107,11 @@ b1:
                 u32 index0, index1;
                 u16 cell;
                 index0 = o0 + j * 2;
-                cell = *(u16 *)&arr[index0];
+                cell = *(u16 *)&pp[sel][index0];
                 index1 = o1 + j * 2;
                 j++;
-                *(u16 *)&arr[index0] = (cell & 0xfff) | (v << 12);
-                *(u16 *)&arr[index1] = (*(u16 *)&arr[index1] & 0xfff) | (v << 12);
+                *(u16 *)&pp[sel][index0] = (cell & 0xfff) | ((3 - v) << 12);
+                *(u16 *)&pp[sel][index1] = (*(u16 *)&pp[sel][index1] & 0xfff) | ((3 - v) << 12);
             }
 c1:
             if ((s32)j < 8) goto b1;

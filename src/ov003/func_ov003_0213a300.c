@@ -6,6 +6,7 @@
 typedef struct Seg { s16 h0, h2, h4, h6; } Seg;
 typedef struct Pt { s16 x, y; } Pt;
 typedef struct E { u8 pad[0x14]; s32 kind; u8 pad2[0x24 - 0x18]; s32 w24; u8 pad3[0x30 - 0x28]; } E;
+typedef struct E2 { s32 w; u8 pad[0x2c]; } E2;
 typedef struct Q { u32 w0; s32 w4; s32 w8; u8 pad[0x48 - 0xc]; s32 w48; } Q;
 typedef struct G {
     u8 p0[0x106]; s16 s106; s16 s108; s16 s10a; s16 s10c;
@@ -89,7 +90,7 @@ ibody:
         lx = px;
         py = 4096.0f * (float)g->sy[0];
         ly = py;
-        { Q *q = g->p1c4; s32 w = g->ents[cur].w24; if (q->w48 < w) q->w48 = w; }
+        { Q *q = g->p1c4; s32 w = ((E2 *)((s32)g->ents + 0x24))[cur].w; if (q->w48 < w) q->w48 = w; }
         j = 1;
         goto jcond;
 jbody:

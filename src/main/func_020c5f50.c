@@ -23,7 +23,6 @@ BOOL func_020c5f50(S *s, u32 a, u8 x, u8 y, u32 flag)
     s32 n;
     u8 *q;
     s32 sy;
-    u16 *cp;
     u32 id;
     s32 i;
     u8 *base;
@@ -32,10 +31,10 @@ BOOL func_020c5f50(S *s, u32 a, u8 x, u8 y, u32 flag)
     w = func_020c0d74(s);
     q = func_0205d828(func_020672ec() + 0x9db8, s->f0);
     id = func_0205ea6c(s->f0, 0);
-    base = (u8 *)s + 8 + 0x10000;
-    base2 = (u8 *)s + 8;
     sy = (s8)y;
     sx = (s8)x;
+    base = (u8 *)s + 0x10008;
+    base2 = (u8 *)s + 0x10808;
     n = func_02045f50(base, s->f0, id, a, 0x10, x, y, sx, sy);
     w->cnt = 0;
     lim = func_020b4e18(s->f0, 1);
@@ -44,14 +43,13 @@ BOOL func_020c5f50(S *s, u32 a, u8 x, u8 y, u32 flag)
     } else {
         lim = func_020b5278(lim, 0x34);
     }
-    lim = (u16)lim;
-    cp = &w->cnt;
+    lim &= 0xffff;
     i = 0;
     goto cond;
 body:
     if (func_020c09ec(q, ((Pr *)base)[i].x, ((Pr *)base)[i].y, lim) != 0) {
-        s32 m = func_02045f50((u8 *)s + 8 + 0x10800, s->f0, id, a, 1, ((Pr *)base)[i].x, ((Pr *)base)[i].y, sx, sy);
-        if (m != 0 && func_020c09ac((u8 *)s + 8 + 0x10800, m, ((Pr *)base)[i].x, ((Pr *)base)[i].y) == 0) {
+        s32 m = func_02045f50(base2, s->f0, id, a, 1, ((Pr *)base)[i].x, ((Pr *)base)[i].y, sx, sy);
+        if (m != 0 && func_020c09ac(base2, m, ((Pr *)base)[i].x, ((Pr *)base)[i].y) == 0) {
             w->arr[w->cnt++] = s->w * ((Pr *)base)[i].y + ((Pr *)base)[i].x;
         }
     }

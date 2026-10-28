@@ -35,8 +35,6 @@ s32 func_020f28a0(u32 mask, s32 id, s32 flag, u16 *src)
     s32 n;
     s32 i;
     s32 j;
-    u32 m100;
-    u32 m2000;
     u16 *ids;
     C2 *c;
     c = 0;
@@ -128,16 +126,14 @@ s32 func_020f28a0(u32 mask, s32 id, s32 flag, u16 *src)
     e3:
         ids = buf.ids;
         j = 0;
-        m100 = mask & 0x100;
-        m2000 = mask & 0x2000;
         goto c4;
     b4:
         {
             F *t = func_020f21b8(ids[j]);
-            if (found == 0 && m100 != 0) {
+            if (found == 0 && (mask & 0x100) != 0) {
                 if (t->lo == 3) return 1;
             }
-            if (m2000 != 0 && found != 0) return 1;
+            if ((mask & 0x2000) != 0 && found != 0) return 1;
         }
         j++;
     c4:

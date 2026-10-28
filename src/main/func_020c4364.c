@@ -72,15 +72,13 @@ ci:
         goto cy;
     by:
         x = 0;
-        yy = y & 0xff;
-        cp = &t[0x400];
         goto cx;
     bx:
-        if (func_020c0300(o->u, b, x & 0xff, yy) != 0) {
-            C *e = func_020c2910(o, x & 0xff, yy);
+        if (func_020c0300(o->u, b, x & 0xff, y & 0xff) != 0) {
+            C *e = func_020c2910(o, x & 0xff, y & 0xff);
             e->b2 = 0xff - e->b0;
-            t[*cp] = o->b8 * yy + (x & 0xff);
-            (*cp)++;
+            t[t[0x400]] = o->b8 * (y & 0xff) + (x & 0xff);
+            t[0x400]++;
         }
         x++;
     cx:
