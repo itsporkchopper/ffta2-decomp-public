@@ -69,12 +69,7 @@ typedef struct {
 typedef struct { s32 x, y, z; } V3;
 typedef struct { u32 a, b; } P8;
 
-static inline u32 pk(s32 hi, s32 lo)
-{
-    s16 h = hi >> 8;
-    s16 l = lo >> 8;
-    return (u16)l | ((u32)(u16)h << 16);
-}
+#define pk(hi, lo) ((u16)(s16)((lo) >> 8) | ((u32)(u16)(s16)((hi) >> 8) << 16))
 
 typedef struct { u8 pad[8]; u32 f8; } Q;
 extern Pool *data_027e1070;

@@ -1,30 +1,34 @@
 #include "types.h"
+#pragma opt_loop_invariants off
 
-void func_ov004_02135a80(u16 *a, u16 *b, u16 *out, u32 w, s32 n)
+
+void func_ov004_02135a80(u16 *a, u16 *b, u16 *dst, u32 w, int n)
 {
     u32 iw = 0x100 - w;
-    s32 i = 0;
-    s32 cnt = n / 2;
-    u32 m = 0x1f;
-    goto cond;
+    int i = 0;
+    goto test;
 body:
     {
-        u32 vb = *b++;
-        u32 va = *a++;
-        u32 r, g, bl, t, vb2, va2;
+        u16 pb = *b++;
+        u16 pa = *a++;
+        u32 r, g, bl;
+        u32 hi;
         i++;
-        r = ((va & 0x1f) * iw + (vb & 0x1f) * w) >> 8;
-        va2 = (va << 11) >> 16;
-        if (r > 0x1f) r = m;
-        vb2 = (vb << 11) >> 16;
-        t = (vb & 0x8000) | r;
-        g = ((va2 & 0x1f) * iw + (vb2 & 0x1f) * w) >> 8;
-        bl = (((va2 >> 5) & 0x1f) * iw + ((vb2 >> 5) & 0x1f) * w) >> 8;
+        r = ((pa & 0x1f) * iw + (pb & 0x1f) * w) >> 8;
+        pa >>= 5;
+        hi = pb & 0x8000;
+        pb >>= 5;
+        if (r > 0x1f) r = 0x1f;
+        hi |= r;
+        g = ((pa & 0x1f) * iw + (pb & 0x1f) * w) >> 8;
+        pa >>= 5;
+        pb >>= 5;
         if (g > 0x1f) g = 0x1f;
-        t |= g << 5;
+        bl = ((pa & 0x1f) * iw + (pb & 0x1f) * w) >> 8;
+        hi |= g << 5;
         if (bl > 0x1f) bl = 0x1f;
-        *out++ = t | (bl << 10);
+        *dst++ = hi | (bl << 10);
     }
-cond:
-    if (i < cnt) goto body;
+test:
+    if (i < n / 2) goto body;
 }
