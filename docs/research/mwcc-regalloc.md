@@ -285,7 +285,8 @@ blocks with no schedule before allocation (changes are attributed by
 the Block the hook saw, since a moved pcode's old block can differ). The copy
 in banjo's `f(8, self->b605 = 6, 1)` (func_ov011_0213f77c, ours 0x248)
 is deleted by the coalescer during allocation (0x50afdd), not by color
-rewriting (0x513ba6, not seen in the sample). func_02050e28's literal 0
+rewriting (0x513ba6, never a first change in the sample; later
+changes are not logged). func_02050e28's literal 0
 becoming `mov r6, r8` in the ROM (`mov r5, r8` in mwccarm-rnd's controls)
 is after-allocation local CSE; our draft keeps `mov r6, #0`, so ours logs
 no such change (blocked before allocation in loop preheaders:
