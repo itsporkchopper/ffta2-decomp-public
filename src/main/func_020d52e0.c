@@ -36,12 +36,12 @@ extern Q *func_01ffa034(Q *, void *, s32, Q *);
 #define W(a, v) (*(vu32 *)(a) = (v))
 #define PK(v) ((u32)(u16)((s32)((v) << 8) >> 16) << 16)
 
-#pragma opt_common_subs off
+#pragma opt_lifetimes off
 #pragma opt_loop_invariants off
+#pragma opt_common_subs off
 void func_020d52e0(S *s)
 {
     s16 rc[4];
-    u32 col;
     u32 c3;
     Q *o;
     Q *oe;
@@ -53,21 +53,23 @@ void func_020d52e0(S *s)
     s32 alpha;
     s32 j;
     s32 sc;
-    s16 xr;
     s32 wd;
     s32 i;
+    s32 n;
     s32 ya;
     s32 yb;
-    s16 xx;
+    u32 ybl;
     Q q;
     s32 limx;
     s32 limy;
     u32 xl;
     u32 yal;
-    u32 ybl;
+    s16 xx;
+    u32 col;
     u32 xrl;
     u32 w0;
     u32 w1;
+    s16 xr;
     u32 w2;
     u32 w3;
     Cr *cr;
@@ -93,23 +95,23 @@ void func_020d52e0(S *s)
     limx = 0x100;
     sc = func_0208fc5c();
     if (sc > 0 && sc < 0x1000) {
+        s32 m;
         s32 a;
         s32 b;
-        s32 m;
         func_0208fb04(rc);
         a = (sc * (rc[2] - rc[0])) / 4096;
         m = 0x1000;
         if (a < 0x100) {
-            m = (a << 12) / 0x100;
+            m = (s32)((u32)a << 12) / 0x100;
         }
         b = (sc * (rc[3] - rc[1])) / 4096;
         a = 0x1000;
         if (b < 0xc0) {
-            limx = b << 12;
+            limx = (s32)((u32)b << 12);
             a = limx / 0xc0;
         }
         if (m < a) {
-            a = sc * m;
+            a = (s32)((u32)sc * (u32)m);
         } else {
             a = a * sc;
         }
@@ -132,9 +134,9 @@ void func_020d52e0(S *s)
     i = 0;
     goto oc;
 ob:
-    ya = s->h12 + ((wd * s->h4a[i]) >> 12);
-    yb = s->h12 + ((wd * s->h4a[i + 1]) >> 12);
-    if (i != 0 && i != s->f48 - 2) {
+    ya = s->h12 + ((s32)((u32)wd * s->h4a[i]) >> 12);
+    yb = s->h12 + ((s32)((u32)wd * s->h4a[i + 1]) >> 12);
+    if (i != 0 && i != n - 2) {
         if (yb <= sy) goto nx;
         if (ya >= sy + limy) goto nx;
     }
@@ -293,6 +295,7 @@ ob:
 nx:
     i++;
 oc:
-    if (i < s->f48 - 1) goto ob;
+    n = s->f48;
+    if (i < n - 1) goto ob;
     W(0x4000448, 1);
 }
