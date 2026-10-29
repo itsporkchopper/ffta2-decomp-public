@@ -3847,3 +3847,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   merge changed no generator, compiler, header, flags or native inputs.
   Complete incoming object identity is not native byte/relocation-offset
   identity.
+- Batch 1032 (mid, 0/15): All15 original valid baselines retained with
+  exactsize; no newmatches, sourceedits or copied role outputs. Full
+  currentparenthash/score/check agrees after main55f2f309 merge. Each
+  worker whole-read original/weighted/raw and
+  nativecallee/alias/MMIO/unwritten contracts; all jobsclosed. 153744
+  evaluator-new and6cached evaluations:14 newconfigured600-budget roles
+  runs with actual normaltidy-reserve closures near585s, plus finite
+  fulls32 aggregate field-order family naturally
+  exhausted120variants/14.611s. Old exactseedcoverage/deadends not
+  repeated; no reserve supplements or recursivebest rounds. Coordinator
+  warning about roles initialized-declaration/cast-collapse bugs recorded:
+  selectedsources are byte-identical originalbaselines; parser-only seeds
+  and displayed bests have preserved nativeidentity where tied. 486b0
+  stagedtint9 and2d250 finitefamily23 lose to valid6/7baselines. No safety
+  claim for every generated descendant; cast/initializer semantics must be
+  rechecked before future adoption.
