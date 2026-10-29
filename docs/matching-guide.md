@@ -712,7 +712,7 @@ runs, so turn both off to stop it.
 - mla operands: in `x = p1; x = p2 + x;` p2 is the standalone `mul` and p1
   folds into the `mla`; write the ROM's mla operand first.
   `#pragma opt_common_subs off` stops `smull` turning into `umull` + `mla`.
-- Frontend integer `+`: constants right; else type<=2 swaps if L.cost>R.cost. Put calls
+- `+*&|^`: integer constant goes right; else may swap if left costs more. Put calls
   in separate statements (`q = f(c); r = g();`); split `w = i + w` into
   `w2 = i + w`; accumulate into the other operand
   (`w += t; base += w / 10;`). A swapped commutative sum: a new variable
