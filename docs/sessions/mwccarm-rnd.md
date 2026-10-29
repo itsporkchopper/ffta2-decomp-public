@@ -1,33 +1,31 @@
-# mwccarm-rnd
+# mwccarm-rnd restart handoff
 
-- Worktree ../ffta2-decomp-mwccarm-rnd; branch agent/mwccarm-rnd.
-- Private compiler research ../mwccarm-decomp; no remote, never publish source.
-- Task1 CSE complete within boundary: source c29d82a, evidence46be6d0.
-- Public fa0b060d landed by rnd2026-10-28 22:58; regalloc note now links it.
-- Task1 proof:17neutralfixtures/34passes/277allocations/886handles, C+Python+native.
-- Exact u32 earlycounter is second-CSE conversion, not preparation579430.
-- Equivalent single-loop latecounter recipe remains open; no game matching.
-- Active task2: per-statement codegen; rnd added postRA mutation and zero reuse23:33.
-- Root read/acknowledged23:33 plus22:58 landing, checked broadcast2026-10-29 09:16.
-- Private plan notes/codegen-statement-plan.md; initial scan/probe-plan also saved.
-- Emission lane frontend_cse_probes owns src/tests/codegen-statement and emission note.
-- Complete117slot ENode/FNode inventory; ENode layout differs from IROLinear.
-- Model boundary: selected scalar helpers; other handlers/delegates explicitly accounted.
-- Track actual nested emitter, constructor, counter intervals and phase lists.
-- PostRA lane postra_reschedule owns src/tests/postra-reschedule and corresponding note.
-- Native census:delete160,before110,after8,append18,prepend1 callsites; conditions pending.
-- Boundary replay1055mutations/256schedules;587250153callbacks/2folds verified.
-- 58c2 family auditor owns peephole58c2 subtree; v4neutralproofunderway.
-- Fullcaller/writer/peepholecompleteness checklist remains active.
-- Initial scheduler needs ARM; final scheduler gate does not require ARM.
-- Zero lane DONE: source cec63c4/proof8fd54af; public constant-registers write-up ready.
-- Zero proof:9freshneutralpairs/162supportedlookups/3reuse;651events unsupported.
-- PostRA505100(1) reuseszero; preRA502130 preheader veto blockscheapconstants.
-- Replacement insert504c02/return504c07 clearsbit8 beforedelete504c17/return504c1c.
-- Requested cases0204c124,0207680c,02076bb8,02041130,020a652c,020c5f50 are evidence only.
-- No game scores/search/source adoption/registration/config edits/full ROM build/push.
-- Explicit PC53/CW027f, complete original/observer ELF equality and versioned schemas.
-- Emission parent14neutralpairs and scalar C+Python replaypass; finalfreeze/auditpending.
-- Root verifies and requests independent audit before public docs-only handoff.
-- Monitor via msg.py read/wait; root is sole consumer.
-- Prior queue1-16/batches990-993 finalized; proof in private standing queue/history.
+- User requested a handoff before restarting/clearing this session,2026-10-29.
+- READ FIRST: /Users/jocole/misc-repos/mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
+- Full private handoff committed195c35c; native zero audit snapshots e8678b4.
+- Game worktree ../ffta2-decomp-mwccarm-rnd, branch agent/mwccarm-rnd; docs only.
+- Private compiler repo ../mwccarm-decomp, branch main, no remote; never publish source.
+- Identity/message address mwccarm-rnd; coordinator rnd. Read msgs on restart.
+- Last rnd directive15:01: constant-register docs landed; continue task2.
+- Task1 CSE done: private c29d82a/46be6d0, public fa0b060d landed.
+- Early u32counter is second-CSE conversion, not preparation579430; late recipe open.
+- Zero reuse done within boundary: cec63c4/8fd54af, public27ad0380 landed.
+- Zero proof9neutralpairs/162supported/3reuse;651unsupported; independent auditPASS.
+- Active task2: per-node emission plus all post-first-schedule mutation callers.
+- Emission saved UNTRACKED: src/tests/codegen-statement, notes/codegen-emission.md.
+- Root14neutralpairs/26C+Pythonplans/fourtestsPASS; independent source audit still needed.
+- Inventory117ENode slots/256FNode kinds; only11ENode ops dynamically covered.
+- Complete operands/first-schedule lists are observations, not arbitrary-source predictions.
+- Reschedule saved UNTRACKED: src/tests/postra-reschedule, notes/postra-reschedule.md.
+- Root parent-v4:7neutralTUs/1055helperoutputs/256schedules;11testsPASS.
+- fold587250:153callbacks/2folds; root complete-output replayPASS.
+- New58c2 proof:313callbacks/4merges/8deletions;7neutralpairs; root offline verifierPASS.
+- Canonical58c2proof tests/postra-reschedule/peephole58c2/frozen-v5; fresh audit needed.
+- Mainhook/include changed fromv4 to closed-aliasv5; preserve versioned input hashes.
+- Full caller/predicate/typed-writer/computed-target completeness is NOT finished.
+- Follow concrete remaining checklist in notes/postra-reschedule.md after fresh audits.
+- Do not git clean/reset private repo: pending deliverables are intentionally untracked.
+- No owned probes/message waits active at checkpoint; workers completed/errored, not running.
+- Recreate investigation agents after restart; old agent IDs need not survive.
+- No game matching/search/scoring/adoption/config registration/full ROM build/push.
+- Read regular msgs; commit private source/proofs separately, public prose only; coordinate rnd.
