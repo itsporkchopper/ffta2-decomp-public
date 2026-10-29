@@ -10,15 +10,15 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
 
-- 94.2% of functions and 77.1% of code bytes match (2026-10-25;
+- 95.5% of functions and 86.2% of code bytes match (2026-10-27;
   `tools/status.py` or `tools/progress.py` for the current figures).
   `ninja` rebuilds a ROM with the original SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
-- About 450 functions are unmatched. Their best drafts sit unregistered in
+- 344 functions are unmatched. Their best drafts sit unregistered in
   `src/`; the next agent on a function starts from its draft and its
   `docs/attempts.tsv` row (`match.py brief FUNC` shows both).
-- Large functions hold most of the unmatched bytes: on 2026-10-25 the 47
-  unmatched functions of 0x800 bytes or more were 46% of them.
+- Large functions hold much of the unmatched bytes: in the 2026-10-27
+  batches, the 22 functions of 0x800 bytes or more are 41% of them.
 - Model: Claude batch agents run on Opus (A/B in `docs/history.md`).
 - Compiler: mwccarm 2.0/sp1p5, except the functions in
   `tools/compiler_overrides.txt` (func_0206e8f8 needs sp1p6, the NitroSDK
@@ -31,17 +31,18 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Current round
 
-- Batches 900-946 (`batches_by_score.py 900`, skipping Codex A's then
-  active 811-818): near 900-902, mid 903-908, far 909-914, far-big
-  915-946 (one function each).
+- Batches 1014-1028 (`batches_by_score.py 1014`, skipping Codex A's 965
+  and Codex B's 999): near 1014-1016, mid 1017-1020, far 1021-1025,
+  far-big 1026-1028 (one function each).
 - Queue: `python3 tools/claim.py list`. Sessions take their next batch
   with `claim.py next --as NAME` and mark it with `claim.py done`.
-- Codex A (`agent/codex-a`, `../ffta2-decomp-codex-a`): 900-914.
-  Codex B (`agent/codex-b`, `~/.codex/worktrees/7053/ffta2-decomp`, its
-  own `build/`): far-big from 915. Their state: `docs/sessions/`.
+- Codex A (`agent/codex-a`, `../ffta2-decomp-codex-a`) and Codex B
+  (`agent/codex-b`, `~/.codex/worktrees/7053/ffta2-decomp`, its own
+  `build/`) work far batches. Their state: `docs/sessions/`.
+- New tools on 2026-10-27: `xray.py whatif` (several register what-ifs
+  at once) and `search.py --modes roles` (which local holds each value).
 - After the round: fold board posts into the guide, `records.py prune`,
-  then the permuter on stragglers (`tools/stragglers.py`) and a new
-  `batches_by_score.py` run above 946.
+  then a new `batches_by_score.py` run above 1028.
 
 ## How work flows
 

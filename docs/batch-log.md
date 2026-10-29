@@ -3320,3 +3320,394 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   sizes. Lane reports and native lineage retained. Lane A frozen evidence
   self-hash is stale; parent proof excludes only that self-entry and pins
   the actual container hash. Other 33 artifact pins authenticate.
+- Batch 994 (mid, 1/15): Colour order among loop locals: a cross-block
+  local is colored before @temps; making it an unused extra register param
+  (r3 never read, value assigned before use) colors it last (func_02064f50
+  9 -> 0, with i/dx/dy as @temps via call-then-subtract reuse)
+  Pool-address temp vs constant temp register swap: hold &global in a
+  pointer local assigned just before the constant store; a store/load pair
+  that must stay ordered can be made both volatile (func_020a6fd4 15 -> 5)
+  Code hoisting of an identical sign-extension from both if arms is
+  stopped by spelling one arm with an equal variable (d where b == d);
+  size fixed in func_02094eb4 but registers then differ
+- Batch 995 (mid, 4/15): A local can be replaced by a front-end @ temp
+  numbered below every local (coloured last in its sweep) when it is
+  converted at a use: u8 local passed to a u32 param (c4e50), u32/s32
+  mixed compare (b7504 cnt == half), signed compare of a u32 ((s32)v >=
+  (s32)n, fecf0). Remove the conversion (u8 callee params, consistent
+  signedness) and the variable becomes a real declaration-ordered local;
+  then order declarations. Conversely a cast at one use can make a
+  temp-replaced loop index a real local again: tmp[(u32)i].h0 in
+  func_020b7504. After a structural rewrite rerun search.py: func_020fecf0
+  needed the merged loop counter plus opt_loop_invariants off, found only
+  by the pragma sweep; a block-local u16 assigned in both if-arms keeps
+  the u16 truncation as its own lsl/lsr so a later add folds another shift
+  (b3cf8). func_020c52a0 was already registered in delinks.txt when this
+  batch started (check MATCH with no change); the batch list was stale for
+  it.
+- Batch 1004 (far-big, 0/1): Under opt_lifetimes off, block-scoped locals
+  that live across a call are cross-block vregs: moving their declarations
+  to function level before a loop counter renumbers them above it and
+  recolours the loop (func_020264fc k/g/bl before oi: 113->102); two
+  same-named block locals that both cross calls can be merged into one
+  function-level local to fix a swap (d: ->97). A loop counter whose body
+  has a store after a call in two or more if-blocks is renamed by CSE to
+  an @ temp with the lowest vreg number (common_subs off keeps the name);
+  no declaration order or reuse can then number it above codegen temps
+  (func_020264fc cleanup loop). ldm/ldmib merging runs after allocation
+  and needs registers increasing with address, so a ldmib on the wrong
+  pair is a register problem; with ROM registers fed to
+  xray.after_allocation the ROM's post-RA order can be checked as a fixed
+  point (func_020264fc case-2 tail reproduced from mla y on).
+- Batch 996 (mid, 3/15): Loop invariants are hoisted after the preheader's
+  own statements, roughly in first-use order: assigning a base pointer
+  inside the loop body just before its use (dd = p + 0x88; e2 = buf + 8)
+  and using a literal multiplier instead of a preheader local reproduced
+  the ROM preheader order (func_ov007_0213f250 5 -> 0; func_02112d28 used
+  it for pf). A non-immediate base split as add o,#0xc in the if head plus
+  add #0x400 in each arm means the full element address was written inline
+  in each arm with no idx/base locals; a 5th stack arg loaded before the
+  2nd means the 2nd was an inline expression in the call (func_0210c2d0 17
+  -> 0). A spilled s8 a = -1 copied to several locals reloads a's slot
+  before every copy only when every copy is s8 too (func_ov003_021344f0 9
+  -> 0); under lifetimes off a load the ROM schedules above a store
+  through another pointer needs staging into a block local before the
+  store (func_02112d28).
+- Batch 1005 (far-big, 0/1): Scalars the ROM stores once at definition and
+  reloads at every use, in slots just above the outgoing-argument area and
+  below the address-taken locals, are spilled register variables, not
+  struct fields: declaring off/flag/b20/col24 as plain locals (in reverse
+  slot order) reproduced the spill slots and the entry schedule (247 ->
+  196). A write-only stack word beside a 4-byte callee result is a
+  small-struct return temp: declaring the callee as returning a 4-byte
+  union (extern W4 f(...); c1 = f(...);) reproduced the dead store and the
+  add r1,sp / mov r0,r1 pointer setup. Constants and temps get registers
+  by first-use (vreg) order: writing struct fields in ascending offset
+  order and splitting a = b + 12; a = 1 << a; fixed the zero/one constant
+  registers in both switch cases (175 -> 95); under propagation off, cs =
+  tab[2i+1]; sn = tab[2i]; before the call (the matched sibling
+  func_020f9f84 shape) fixed every sin/cos site, and (u16)ang * (u32)-1
+  kept the mvn+mul. Under propagation off, loading a multiplier into a
+  local just before its first FX use (vx = pos.x before the x product, vy
+  = pos.y before the y product) fixed both rounded-FX blocks; for the
+  base-address loop, pointer locals pa = l.t6c; pb = l.t3c; fixed the add
+  order.
+- Batch 1001 (far, 4/12): Repeated rounded FX products (smull/adds
+  #0x800/adc) with register rotation: a macro fxm instead of a static
+  inline matched func_020d66dc (40 -> 0). Constant-temp numbering can be
+  fixed by statement interleaving: in func_ov000_01ffaf78 (propagation
+  off, literal 0s) placing p=&z1; p->a/b/c=0 between the a1 and b1 struct
+  copies gave the ROM's callee-saved order (46 -> 0); xray's renumbering
+  hints pointed at it. Clamp compares where the ROM loads the limit field
+  first: load the limit into a local first (m = g.f10; if (g.fc <= m) g.fc
+  = m), plus a u32 one=1 local under propagation off for a constant store
+  temp (func_0210ecf4). GX quads: copy func_020a0a68's TexCoord(s32,s32)
+  with (u16)(s16)(s>>8) inside and compute texture X/Y before half-sizes
+  (func_020e67f8, size +4 -> match).
+- Batch 1000 (far, 2/12): With opt_loop_invariants off the backend still
+  hoists loop-invariant adds/constants, appends them at the END of the
+  preheader and numbers them as codegen temps (after locals); write the
+  base inside the loop body as a pointer expression (e = (E *)(self + K) +
+  i) to get ROM's 'adds after the other preheader code' order
+  (func_020c84f4), or a loop bound inline (maxy - 1 > y) instead of a
+  pre-assigned local (func_020a0024). Spill-slot order is ascending vreg
+  number: read xray.py slots, then declare the spilled locals in reverse
+  ROM slot order (function level, nested-block locals are numbered lower);
+  this plus loop_invariants off matched func_020c7448, and fixed most of
+  func_020c4364/func_020b3208's slots. Chained assignments change codegen:
+  *oa = *ob = 0 made both stack params load+store to their home slots
+  (frame -4); r8->f8 = r8->f9 = 0xff produced the ROM's lone 'mov r0, r0'
+  nop (func_020c84f4). Variables the ROM spills to ONE slot across
+  separate code regions (found in func_020a0024) mean lifetimes off.
+- Batch 1007 (far-big, 1/1): func_0203761c (58 -> 0): cases 3 and 4 used
+  the same registers everywhere in the ROM (b r8, k r3, a r9, x r4, sc r7,
+  sd r6, f sl), but case 4's block-local copies came out rotated. The
+  cases share function-level locals x, sd, sc, b, a, f, k, and the
+  function is built with #pragma opt_lifetimes off, so each variable is
+  one vreg across both cases. With lifetimes on, the case-4 web became a
+  split temp coloured in a different sweep. Dead entry stores that reorder
+  discovery changed the case-4 allocation but did not help. Inner loop
+  over tmp2: the loop-invariant idx*0x14 was hoisted by the IR (preheader
+  codegen number, coloured before the loop temps, r0) where the ROM had
+  r3. #pragma opt_loop_invariants off leaves the hoist to the backend,
+  which keeps the body's vreg number (xray: renumber v470 above v486 -> 0
+  left). u8 hr = h & 0x1f then gives and#31;lsl#12 with no fold. Under
+  loop_invariants + strength_reduction off, arr[k + C] loses the add
+  base,k ; ldr [#C] form (it becomes add k,#C ; ldr [base, k, lsl]).
+  Respell it (arr + k)[C] or (&a->b10[k])[1]: 4 sites here, all exact.
+- Batch 1008 (far-big, 1/1): func_0207f324 (244 -> 0): the struct L of
+  stack scalars was really spilled register locals. Plain locals declared
+  in reverse ROM slot order fixed the slots (244 -> 174). sp18/sp5c/sp60
+  and the 13 flags fA..fM as u8 restored the per-copy reloads of fA's slot
+  in fC = fA; ... (with the chain fB = fA = 1) (-> 99). The original needs
+  common_subs ON: the inline static s32 ltff(A *a) { return (s32)(a->h4 <
+  0xff); } gives the ROM's movlo/movhs/cmp #0 materialized bool, and CSE
+  shares the a->h4 load with the next call. Under CSE a u32 local stored
+  into an s32 field (lt.tcnt = cnt) split cnt into an @temp with the
+  lowest spill slot; matching the types fixed it. Other shapes: a dead
+  duplicate beq is if (x != 0 && (x == 0 || !bit)) goto top; the backend
+  reused a hoisted ctx+0x1b8 (split 0x9db8 offset) from one wait loop at a
+  later call, and a copy u8 *o = (u8 *)ctx; for that loop's address
+  stopped it. Hill-climbing the order of the struct-field stores in the 3x
+  EBLOCK macro took 41 -> 0. The draft had two real behaviour bugs, found
+  from branch targets: the b6 flag store sat inside the b35 != 7/8 test,
+  and the YIELD(1)s were really YIELD(r4->b7).
+- Batch 1006 (far-big, 1/1): Loop/block register swaps from a mul index
+  (i*6) emitted after the RHS load: compute kk = i * 6; as the first
+  statement of the body and store through *(s16 *)((u8 *)&base.F + kk);
+  codegen then emits the mul first, the first schedule keeps the index
+  live across the loads, and the counter/temps take the ROM's registers
+  (fixed all three branch-2 loops and the rotate-loop copies of
+  func_02034164, 91 -> 0 with the next two). Commutative sum with operands
+  in the wrong order and the sum/load registers swapped: write it into a
+  fresh variable as sa = x; sa += y; (the load of x is numbered before the
+  sum), then put the first use before the second sum; a = x + a and a += x
+  leave the order unchanged. An add rN,rN,#1 loop increment pulled into an
+  after-RA stall that the ROM keeps last means the ROM split the long
+  block right before it (raw pcode count > 100 at that statement
+  boundary). Probe the missing count with dead duplicate stores, then
+  replace them with natural extra raw pcode such as chain assignments (x0
+  = v3[0] = expr).
+- Batch 1009 (far-big, 1/1): func_02087060 (lifetimes off, 2-case switch,
+  register-only diff 85): xray graph what-ifs showed the ROM uses ONE s32
+  counter for every outer loop in both switch cases and ONE T* for every
+  table (the U table reached through a cast); with those merges the graph
+  needed only @-temp order changes. Then a source-level simulated
+  annealing over which local fills each role (counters, pointers, channel
+  and clamp temps, typed u8/u16/s32/u32), the clamp-copy statement order
+  and the declaration order, scored in-process with match.score (~4
+  evals/s), went 289 -> 30 in 3 min; batch 981's anneal without cross-case
+  sharing stayed at 85. Under opt_lifetimes off many locals still become
+  @N temps (their own vreg dead): an array index used before and after a
+  conditional, a u8 assigned by implicit narrowing (u8 x = p & 0x1f; not
+  with an explicit (u8) cast into s32/u32), and clamp copies of a stack
+  byte whose stored value is forwarded (r = cr). Declaration order is
+  inert for those; the order of the copy statements ({ b = cb; g = cg; r =
+  cr; }) sets their @ creation order and so the colouring order, without
+  changing the schedule. Last two fixes on func_02087060: moving the hb
+  global load one statement down (after the red channel) renumbered two
+  codegen temps and fixed an r1/r2 swap (18 -> 6) with the same schedule;
+  then the STEP7 inner counter reusing CALC1's blue-channel local (6 ->
+  0). A u32 palette local gave lsr where the ROM has asr: keep it u16/s32.
+- Batch 1002 (far, 3/12): ov000 GX vertex builders: pack as static inline
+  pk(s32 hi, s32 lo){ s16 h = hi >> 8; s16 l = lo >> 8; return (u16)l |
+  ((u16)h << 16); } (no volatile); the two-word data_027e1174 copy as *(P8
+  *)&r4->fX = *(P8 *)data_027e1174 so both loads precede the stores.
+  Matched c3f8/cab4/bfac, closed most of b53c/b8bc/bbf8. Negated
+  coordinates stored to s32 fields: declaring the negations u32 (bitwise
+  identical) fixed their register order in bfac; also check stack colour
+  params against callers (col24 is a u16 -> declare u16, codegen keeps
+  ldr). xray 'merges that help' found a real merge in 0213a300: two
+  counters never live together that the ROM keeps in one register (n and
+  j) -> one variable, 43 -> 16 with lifetimes off.
+- Batch 1010 (far-big, 0/1): Under lifetimes on, a loop counter used as
+  s->e[k] index in an inlined helper coalesces into a low-numbered @ temp
+  (not the named object) whenever a nested if inside the helper is
+  followed by another s->e[k] use; opt_common_subs off or propagation on
+  retains the named object. Check with xray.py raw: the named local shows
+  degree 0. xray what-ifs scale past single renumberings: pickle
+  xray.analyse()'s (p, want) and call xray.simulate(p, number={v: pos},
+  drop=..., late=...) for multi-vreg renumberings; on func_020d1020 this
+  showed a 2-vreg renumbering fixes case 4 and that the case-5/6 counters
+  must be numbered among the codegen temps. A single-def local assigned
+  from a call result keeps its value in the call's codegen vreg (named
+  object degree 0) even across blocks; loop counters (two defs) keep an
+  object vreg.
+- Batch 1011 (far-big, 0/1): A named pointer local that always colours
+  ahead of loop counters which are CSE/lifetime @-temps: a dead self-copy
+  `g = (G *)(u32)g;` before the loop turns g's loop web into a
+  SplitOffRange temp numbered below the CSE temps (func_020f0518: g/i
+  r4/r5 swap fixed, 228 -> 172) To learn which pass created an @N temp,
+  adapt mwccarm-decomp/tests/frontend-numbering/probe.py (ROOT, inputs)
+  and look up the TEMP callsite in mwccarm-decomp/symbols.tsv: 579ebd
+  UnifyCSETemporaries, 58115f SplitOffRange, 581d78 ExpandIR1, 545fdb
+  conditional lowering
+- Batch 1012 (far-big, 1/1): lifetimes off: a block-local whose ROM
+  register is swapped with a function-level local: hoist it to the other's
+  declaration slot and declare the other last; xray whatif --order a,b
+  confirms before editing (func_ov003_02138fec 88->39) ROM computes (base
+  + i*4) - start*4 with start*4 spilled before the loop: write (pts + idx
+  - start)->x, not an explicit off4 local; mwcc hoists start*4 itself and
+  the spill store lands after the counter init loop counters the ROM keeps
+  in different saved registers per loop are different source variables:
+  reuse the existing locals the ROM register already holds (k, idx), and
+  reuse a dead local (h2) for a late temp to split a long lifetimes-off
+  web
+- Batch 1013 (far-big, 1/1): Under lifetimes off, a local the ROM colors
+  before all params (r4 below params in r5-r7) matched as an extra unused
+  trailing param, assigned before any read; the reused second param took
+  the two values (b, v) the ROM keeps in r6 (61 -> 8). A spilled flag
+  stored as 'mov rK,#1; mov r0,rK; str r0,[sp]' where rK is the loop's
+  hoisted constant: put 'flag = 1;' after the loop label (the loop never
+  writes it) so the hoisted constant is defined first (4 -> 0). An
+  assignment the ROM schedules before a call (mov r5,#1 before bl) is
+  written before the call in source: 'i = 1; f(7, o);' not 'f(7, o); i =
+  1;'.
+- Batch 997 (mid, 1/1): Global-init function where a struct global's str
+  was hoisted early with its pool load first but its base in r0: declare
+  the struct extern at its real size (0x60) so the alias rule no longer
+  orders its field stores, and write both field stores last in source.
+- Batch 1003 (far, 3/3): func_ov003_0213aa0c (28 -> 0): param in sl above
+  every local means lifetimes off; merge the gate/p pointers into one B*
+  (cast to A* for the gate fields), reuse t as the flag and both loop
+  counters, write t = found = 0 for the ROM's mov r4,r8, and declare t,
+  sc, r6, p, found, idx in ROM register order. func_ov003_0213b054 (32 ->
+  0): the ROM reloads spilled locals at every use, so drop the draft's
+  volatiles and use lifetimes, loop_invariants and strength_reduction off.
+  Assign the row/f base pointers inside the loop body so the backend
+  hoists them after the j=0 store, and write (row + j)[0x74] to get
+  add;ldrsb [r,#imm]. func_ov003_0213b858 (91 -> 0, rewritten): lifetimes
+  off with one counter for k and m. Declare every local at function level,
+  register locals in ROM register order, then the spilled ones in reverse
+  ROM slot order. Keep the call result and index ee2c after the tbl math,
+  and write the loop bound n*0xf0 (n = W-1) and curOther+1 inline (the
+  backend hoists them). last = acc goes before the c14 call.
+- Batch 1026 (far-big, 0/1): Under opt_lifetimes off, block locals not
+  live across a call are numbered as codegen temps whatever their scope:
+  moving dt/a/b/c to function level or merging them across blocks gives
+  byte-identical code (func_020264fc); only call-crossing locals act as
+  function-level vregs. A u32/s32 loop counter used as an array index in
+  2+ if-blocks with a store after a call is coalesced into a CSE temp
+  (lowest vreg, union keeps the lower root). `long`/`unsigned long`
+  counters stay real locals but let CSE reuse i*stride across the calls,
+  so the type choice also changes the mul count. One extern struct
+  spanning neighbouring symbols (data_02128340 covering 344..360 and
+  584..594) makes mwcc share one base register instead of separate sym+off
+  pool loads; when the ROM loads each field address from the pool, keep
+  separate externs.
+- Batch 1014 (near, 3/15): A volatile local used only to force reloads can
+  hide the real cause: func_020c4f6c's s+8 base was mwcc's split of a
+  non-immediate offset; one local per combined offset (bb = s + 0x10808,
+  base1 = s + 0x10008) makes the shared s+8 a high-numbered temp with the
+  ROM's spill slot and placement. Raw u8* + i*stride pointer arithmetic in
+  drafts can be the whole problem: typed element arrays (e->sl[x].field at
+  each store, ((TB *)e)->tab[v & 1][i] inside the loop) fixed a
+  pool-constant/pointer register swap (func_0203dde0, after restoring
+  natural store order) and a hoisted and/lsl schedule (func_0203f1f0).
+  func_0203dde0 and func_0203f1f0 share one struct (tab[2][4] at 0x10,
+  0x44-byte slots from 0x30, f140/f143/f144); its siblings likely want the
+  same layout.
+- Batch 1015 (near, 6/15): Follow the ROM's instruction order literally:
+  func_0210ad1c matched by bumping the counter between the element load
+  and the store ({ Obj *t = tab[i]; i++; t->b27 = 1; }), which renumbered
+  the constant temp after the pointer temp. Chained stores fix zero-mov vs
+  address-add first-schedule rank ties: a[0].f8 = a[m].f8 = 0
+  (func_ov003_021399a4); a dead duplicate field store with natural store
+  order fixed a constant-register swap (func_020db480). Alias edges: a
+  global field read through a block pointer local (G *g_ = &data_X;
+  g_->f1c) avoids the doubled-offset worst-case alias (func_0210eed0); one
+  stack struct holding all address-taken bytes aliases unknown-pointer
+  stores, separate locals at the same offsets do not (func_020c89d4, also
+  fixed its prologue); (s8 *)((s32)g + 0xd6e) keeps base+const
+  unreassociated for an indexed read (func_ov004_0213b74c).
+- Batch 1016 (near, 2/7): Callers that all mask with and #0xff before the
+  bl mean a u8 param; storing the param to a byte field then reading the
+  field back (o->f = v; t = o->f >= 3 ? 0 : tab[o->f].b) reproduces an and
+  #255 the u8 param would otherwise drop, and extern const on the table
+  lets its load pass the store (func_ov012_0213633c). A temp in ip where
+  the ROM uses a callee-saved reg can be fixed by renumbering a
+  NON-neighbour: xray whatif --at vP=N on other locals showed colouring
+  the loop pointer first gives r6; assigning the pointer inside the loop
+  body (q = buf + 2; q[i]) under propagation off gives it a late codegen
+  number (func_ov007_0213d4f4). Backend CSE carries values only into
+  single-predecessor children of a region (mwccarm-decomp
+  notes/guide-backend-cse-retention.md): copies and commuted operands do
+  not stop it; the ROM's recompute needs a multi-predecessor block or a
+  separate region root.
+- Batch 1017 (mid, 2/15): Two rounded s64 FX products differenced: s64
+  locals with separate += 0x800 gave product-temp register swaps; one s32
+  local per rounded product, single expression each, in ROM load order
+  matched (func_02033a34 16 -> 0). Lifetimes off: an if/else or ternary
+  pointer select becomes an @ temp numbered just above the params, so a
+  local the ROM colours after it cannot be numbered below; unused trailing
+  params (s32 res, T *t) assigned before any read fixed it (func_02060588
+  12 -> 0, after first spelling nxt as if/else to get the ROM's moveq
+  shape). mwcc hoists identical leading instructions of both if/else arms
+  into the branch block after pcode copy propagation, so r6 = r5 vs r6 = k
+  in the arms still merge (func_02035660).
+- Batch 1018 (mid, 0/15): A global loaded after a store in the ROM: hold
+  its address in a local (T **pt = &data_X; t = *pt;) under propagation
+  off, after the store (func_0208f100 6 -> 3); the remaining pool load can
+  still be hoisted by the after-RA reschedule when it gets a free register
+  mwcc hoists an identical sign extension ((s8)b) from both arms of an if
+  above the branch even through copies and with every opt pragma off; only
+  a different source variable in one arm (d where b == d) stops it
+  (func_02094eb4) search.py --modes roles can run far past --time
+  (func_0209a46c with 0 movable webs ran over 1 h; func_0209c930 over 16
+  min with --time 300): watch the PID
+- Batch 1019 (mid, 4/15): Params masked inside a loop ((m & K) tests):
+  write them inline under opt_loop_invariants off alone; the backend
+  hoists the ands in reverse use order with the ROM spills (func_020d75b0
+  matched; hand-hoisted volatile locals did not) mwcc splits a
+  non-immediate offset through one shared base: write s + 0x10008 and s +
+  0x10808 as combined offsets (ROM add r4,s,#8; add r7,r4,#0x10000) -
+  func_020c5f50 12 -> 2 A write-only stack array the ROM keeps:
+  non-volatile with x = arr[i] = f() keeps the store from r0 (volatile
+  stored from x) - func_020e72e0 9 -> 2 ROM (base+K)[idx] addressing for
+  an indexed struct field: ((E2 *)((s32)p + K))[i].w with the field at E2
+  offset 0 - func_ov003_0213a300 11 -> 4 Drafts with hand-hoisted loop
+  invariants (masks, y - cy, (u8)y, pp[sel], 3 - v, m / 50): write them
+  inline in the loop body and add opt_loop_invariants off; the backend
+  hoists them in ROM order - matched func_020d75b0, func_020c304c,
+  func_02112384, func_021042f0
+- Batch 1020 (mid, 5/13): Pointer cursors the ROM keeps in r0/r1 of a leaf
+  function: reuse the incoming param as one cursor (src = map + 0xc1; map
+  += (row << 7) + 0xc1;) instead of fresh locals; func_ov006_021345b8 6/+4
+  -> 0 with plain s32 counters. Under lifetimes off an element copy
+  through two pointers (cur->id = nx->id; cur->val = nx->val) swapped
+  r0/r1; storing through the array, t[j].id = nx->id; t[j].val = nx->val,
+  fixed both ov004 siblings (02137d90, 02137fec). Two equal counters (i ==
+  j throughout) need not be split by narrowing one to s8: both s32 at
+  function level with the right declaration order (t, i, gg, j, q) matched
+  func_ov006_02135db8; byte index as *(s8 *)(p + f100 * 5 + 0x74 + i) on
+  u8 *p, since u32-cast sums flipped the add operands.
+- Batch 1021 (far, 2/12): lifetimes off, param cursor and a local swapped
+  (Still open func_02036f48): a plain copy p = p0 coalesces into the
+  param; t = *p0; p = p0 + 1; with p a fresh local declared first gives p
+  its own number above the locals, p0 still shares the register and the
+  post-increment ldrsb still forms. Three-channel lerp (func_01ff9808):
+  one s32 x reused for all three channel values under opt_lifetimes off
+  keeps them in one register; native / instead of calling _s32_div_f. Two
+  locals shared by both arms of an if, one arm loads them in the reverse
+  order: swap their roles in that arm only (func_0204e4ac); block-local or
+  fresh variables there blew the whole function up (145). Do not trust a
+  'natural' rewrite to start lower: func_02026fa0's Ghidra-order global
+  stores scored 81 vs the draft's 63; always rescore the batch before
+  reporting.
+- Batch 1022 (far, 1/12): A mvn r0,#0 before an early popcs can be a local
+  (v = -1) scheduled early, not a return value: func_020f2ec0 was void (as
+  Ghidra said) and making it void fixed the whole param/local callee-saved
+  order (47 -> 1) Byte-valued trailing params (callers pass (u8) results)
+  as u8 fixed a stack-param spill order (str r2 before r0/r1) in
+  func_020fb4c4 Two volatile loads then two stores per pair: write each
+  value as one full expression from its volatile load (x = (va[i] & M) + K
+  | F;) before the stores instead of x = va[i]; ... (func_020eaafc 24 ->
+  13)
+- Batch 1023 (far, 5/12): Try a static inline helper as a macro (and vice
+  versa): func_ov000_01ffbbf8's pk inline under propagation off rotated
+  registers (37); the same body as a #define matched. Rounded FX sums with
+  one trailing umull+2mla and a hoisted 0x800/0 pair (func_ov000_01ffe198,
+  49 -> 0): prop off, FM as a macro, per output tb = FM(B,..); ta =
+  FM(A,..); tc = FM(C,..); o[k] = tc + (ta + tb); macro sums are
+  reassociated, temporaries fix the order. Scheduling diffs in field-load
+  blocks (func_0210899c): prop off and stage every loaded field in its own
+  local, then let search.py order mode find the load order; a 0x7fff/-999
+  pair built by rsb/sub from a 1 register needs a literal-1 store placed
+  before it (func_ov004_021356f0).
+- Batch 1024 (far, 9/12): func_ov004_02138f3c matched with the loop
+  counter i as an unused second param (void f(O *o, int i)): the ROM's
+  first instruction after push is ldr r1, =data, which overwrites r1
+  before any read, and i = 1 is assigned before every use; the only caller
+  (func_ov004_021390e0) passes one arg. That colours i after the e+i*12
+  CSE temp q under lifetimes off. Loop counter in r0 across two loops
+  around a call (func_ov005_02136e74): lifetimes off and reuse the counter
+  for the call result passed in r0 (i = f(0x16); g(i, ...)); precoloured
+  coalescing pins the whole web to r0. A late CSE temp gets a later spill
+  slot than a local: writing (s32)((u32)i << 2) + 7 inline at both uses
+  instead of a block local matched func_ov005_02135004's slot order; and
+  the sibling func_ov004_02138288 style (lifetimes+prop+SR off, per-case
+  block locals, brute-forced case-block declaration order) matched
+  func_ov006_0213365c.
+- Batch 1025 (far, 0/2): Two near-misses are pure post-allocation
+  scheduling ties (opcode rank, spill-store placement); xray.py sched
+  explains them but statement reordering does not reach them.

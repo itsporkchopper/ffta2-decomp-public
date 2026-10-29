@@ -9,7 +9,7 @@ extern void *__alloca(u32 n);
 extern s32 func_020b5424(u32 a, u32 b);
 extern u8 *func_020672ec(void);
 extern u8 *func_0205d828(u8 *p, u32 a);
-extern s32 func_02044294(u32 x, u32 y);
+extern s32 func_02044294(u8 x, u8 y);
 extern s32 func_020c9674(S *s, u32 id);
 extern Ent *func_020c96a4(S *s, s32 k);
 extern s32 func_020c968c(S *s, s32 k, u32 id);
@@ -30,7 +30,6 @@ typedef struct { s32 lim; u8 *q; W *w; s32 total; u8 *base; s32 t; s32 cnt2; s32
 
 
 #pragma opt_strength_reduction off
-#pragma opt_common_subs off
 #pragma opt_propagation off
 s32 func_020c59e4(S *s, u32 id, s32 flag)
 {
@@ -57,7 +56,7 @@ s32 func_020c59e4(S *s, u32 id, s32 flag)
         yy = y & 0xff;
         goto xc;
     xb:
-        if (func_02044294(x & 0xff, yy) != 0) {
+        if (func_02044294(x, yy) != 0) {
             buf[(u16)(s->w * yy + (x & 0xff))] = 1;
         } else {
             buf[(u16)(s->w * yy + (x & 0xff))] = -1;

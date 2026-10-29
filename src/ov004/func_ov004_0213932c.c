@@ -50,7 +50,7 @@ int func_ov004_0213932c(O *o)
     int r10, r4, hh;
     u8 *q;
     u8 *r5;
-    u16 v;
+    int v;
 
     *(s32 *)(data_ov004_0213e0c8.p + 0x9ec) = 0;
     q = data_ov004_0213e0c8.p;
@@ -80,8 +80,8 @@ int func_ov004_0213932c(O *o)
     r5 = func_020e89a0();
     for (;;) {
         q = data_ov004_0213e0c8.p;
-        v = *(s8 *)(q + *(s8 *)(q + 0x972) + 0xd8c);
-        *(s8 *)(q + *(s8 *)(q + 0x972) + 0xd8c) = 0;
+        v = ((s8 *)(q + 0xd8c))[*(s8 *)(q + 0x972)];
+        ((s8 *)(q + 0xd8c))[*(s8 *)(q + 0x972)] = 0;
         data_021318a6 = v;
         data_02131cd4 = v + 0xfa0;
         if (v == 0) {
@@ -98,8 +98,7 @@ int func_ov004_0213932c(O *o)
             func_02091a9c(hh);
             func_02091b20(1);
             r4 = func_ov004_021392c0(o, hh);
-            if (func_020e8a70(r10) != 0) r10 = 0xac23;
-            else r10 = 0xac22;
+            { int t2 = r10; r10 = 0xac22; if (func_020e8a70(t2) != 0) r10 = 0xac23; }
             r10 = func_ov004_021387ac(o, r10, 0x10);
             func_ov004_02139314(r4);
             if (r10 == 0) goto done;
@@ -121,7 +120,8 @@ int func_ov004_0213932c(O *o)
         q = data_ov004_0213e0c8.p;
         *(s8 *)(q + 0x972) = *(s8 *)(q + 0x972) + 1;
         q = data_ov004_0213e0c8.p;
-        v = *(s8 *)(q + *(s8 *)(q + 0x972) + 0xd8c);
+        v = *(s8 *)(q + 0x972);
+        v = ((s8 *)((s32)q + 0xd8c))[v];
         if (v != 0) {
             data_021318a6 = v;
             data_ov004_0213e0c8.p[0x8d9c] = 1;

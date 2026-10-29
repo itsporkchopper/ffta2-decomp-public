@@ -10,12 +10,13 @@ typedef struct { s32 all; u8 cnt[4]; s32 w18; A a; u8 buf34[0x40]; T b; T c; s32
 typedef struct { u32 f0; u32 f4; u32 f8; } E12x;
 typedef struct { u8 pad[0x38c]; u32 f38c; u32 f390; } Z;
 typedef struct { s32 f0; s32 f4; s32 f8; u8 pad[0x10]; s32 f1c; s32 f20; u32 pad24[1]; } E28;
-extern struct {
+typedef struct {
     E30 e[9]; s32 f1b0; s32 f1b4; u32 pad1b8; u32 pad1bc; u32 pad1c0; s32 f1c4;
     u8 pad1c8[0x6c0 - 0x1c8];
     u8 f6c0; u8 pad6c1[0xb]; s32 f6cc; s32 f6d0; u8 f6d4; u8 pad6d5; u8 f6d6; u8 pad6d7[0x76e - 0x6d7]; u8 f76e; u8 pad76f[0x864 - 0x76f];
     u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1; u32 b6 : 1; u32 b7 : 1; u32 b8 : 1; u32 b9 : 1; u32 b10 : 1; u32 b11 : 1;
-} data_02130510;
+} D510;
+extern D510 data_02130510;
 extern PP data_02130da0;
 extern u8 data_02130bdc[];
 extern SL data_02130be7;
@@ -61,6 +62,7 @@ extern E12 *func_020a6ec0(u32);
 #define FC (data_02130da0.fc)
 void func_020a6fd4(void)
 {
+    D510 *pb;
     P8 *p;
     s32 ok;
     W w;
@@ -81,17 +83,19 @@ void func_020a6fd4(void)
     u8 *q;
     s32 cc;
     s32 o;
+    pb = &data_02130510;
     w.all = 1;
-    h = data_02130510.e[4].f0;
+    h = pb->e[4].f0;
     i = 0;
     goto cond;
 body:
     e = &data_02130510.e[i];
     p = func_020a630c(e);
     if (p == 0) goto next;
-    w.all = 0;
-    if (data_02130510.f6d6 == 0) {
-        if (data_02130510.f6c0 + i - 5 >= 0x14) goto after;
+    ((volatile W *)&w)->all = 0;
+    pb = &data_02130510;
+    if (((volatile D510 *)pb)->f6d6 == 0) {
+        if (pb->f6c0 + i - 5 >= 0x14) goto after;
     }
     if (data_02130510.b1 != 0) {
         r6 = func_020e6d78(e->f10);

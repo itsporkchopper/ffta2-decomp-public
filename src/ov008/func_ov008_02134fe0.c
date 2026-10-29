@@ -125,7 +125,7 @@ extern void func_ov008_02133c58(void);
 extern void func_ov008_02133794(void);
 extern void func_ov008_021348f0(void);
 
-void func_ov008_02134fe0(Obj *o, void *a, s32 i)
+void func_ov008_02134fe0(Obj *o, void *b, s32 i, void *a)
 {
     u8 buf[0x88];
     void *p40;
@@ -137,13 +137,11 @@ void func_ov008_02134fe0(Obj *o, void *a, s32 i)
     u32 sp10;
     u32 sp0c;
     u32 sp08;
-    W *b;
     s32 j;
     s32 t;
     u32 x;
     u32 y;
     u32 flag;
-    V *v;
     V2 *v2;
     u32 r10;
 
@@ -212,8 +210,8 @@ e2:
         o->cb(10);
     }
     func_020b48f4(((W *)a)->w88, 1);
-    sp0c = 1;
 loopA:
+    sp0c = 1;
     if (func_020b204c(a) != 0 && func_020b204c(b) != 0) goto done;
     if (func_020d0bf8(0x30) != 0 || data_ov008_02139b40->flag18b2 != 0) {
         if (data_ov008_02139b40->flag1717 != 0) {
@@ -420,13 +418,13 @@ b11:
         o->cb(1);
 c11:
         if (func_0205355c(h2c) != 2) goto b11;
-        v = func_02107ac4();
-        v->f84_0 = 1;
-        v->hcc = data_ov008_02139b40->pending18ba;
+        b = func_02107ac4();
+        ((V *)b)->f84_0 = 1;
+        ((V *)b)->hcc = data_ov008_02139b40->pending18ba;
         v2 = func_02108430();
-        *(u32 *)((u8 *)v + 0x80) = (u32)v2;
-        v2->w7c = (u32)v;
-        func_020b25c8(v);
+        *(u32 *)((u8 *)b + 0x80) = (u32)v2;
+        v2->w7c = (u32)b;
+        func_020b25c8(b);
         goto c12;
 b12:
         o->cb(1);
@@ -437,14 +435,14 @@ c12:
             if (func_0205355c(h2c) == 5) {
                 func_0204bce8(0);
                 func_0205361c(&h2c);
-                func_020b26d8(v);
+                func_020b26d8(b);
                 func_020b26d8(v2);
                 goto c13;
 b13:
                 o->cb(1);
 c13:
-                if (func_020b204c(v) == 0 || func_020b204c(v2) == 0) goto b13;
-                v = 0;
+                if (func_020b204c(b) == 0 || func_020b204c(v2) == 0) goto b13;
+                b = 0;
                 break;
             }
             x = func_020ca450();
@@ -457,11 +455,11 @@ c13:
             if (y & 0x300) {
                 func_020a2ae8(0x10);
                 if (i == 0) {
-                    func_02101b20(7, o);
                     i = 1;
+                    func_02101b20(7, o);
                 } else {
-                    func_02101b20(8, o);
                     i = 0;
+                    func_02101b20(8, o);
                 }
             }
             o->cb(1);

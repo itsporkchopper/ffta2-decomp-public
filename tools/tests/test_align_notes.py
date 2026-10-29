@@ -26,3 +26,14 @@ class NoteTests(unittest.TestCase):
     def test_byte_constant(self):
         groups, r, o = run(["movne r0, #255"], ["mvnne r0, #0"])
         self.assertIn("255", align.idiom_note(r, o, groups))
+
+    def test_if_conversion_either_way(self):
+        groups, r, o = run(["strne r2, [r0]", "strne r2, [r0, #4]", "strhne r1, [r0, #8]"],
+                           ["beq X", "str r2, [r0]", "str r2, [r0, #4]", "strh r1, [r0, #8]"])
+        self.assertIn("the ROM runs an arm as 3 conditional instruction(s) where ours branches",
+                      align.ifconv_note(r, o, groups))
+        groups, r, o = run(["bne X", "mov r0, #1"], ["moveq r0, #1"])
+        self.assertIn("ours runs an arm as 1 conditional", align.ifconv_note(r, o, groups))
+        groups, r, o = run(["cmp r0, #1", "cmpne r0, #2"], ["cmp r0, #2", "cmpne r0, #1"])
+        self.assertEqual(align.ifconv_note(r, o, groups), "")      # compare chains are not arms
+

@@ -17,6 +17,12 @@ one gets.
                                way round and which key decided it
     xray.py slots FUNC [SRC]   each stack slot: our variable there and the
                                ROM's offset at the same instructions
+    xray.py whatif FUNC [SRC] [--order a,b,c] [--at x=N] [--late a,b] [--drop a:b] [--merge a:b]
+                               several what-ifs at once (names or vN): --order
+                               gives those vregs their numbers in that order
+                               (first lowest), --at puts one at scan position N
+                               (fractions sit between two); prints what each
+                               vreg gets against the ROM
     xray.py passes FUNC [SRC]  every coloring pass, the spilled ones too, with
                                the spill picks (cost, degree) and what
                                was spilled
@@ -474,13 +480,18 @@ def run(func: str, src: Path | None, all_passes: bool = False):
     from match import CC_FLAGS, compiler_for, include_dirs, load_symbols, source_path
     if compiler_for(func) != "2.0/sp1p5":
         sys.exit(f"xray: {func} builds with mwccarm {compiler_for(func)}; the hook knows only 2.0/sp1p5")
-    sym = load_symbols()[func]
+    # A function outside symbols.txt (a compiler experiment) needs its
+    # SRC; it is ARM unless the file is .thumb.c. Only commands that
+    # compare with the ROM need a real symbol.
+    sym = load_symbols().get(func)
+    if sym is None and src is None:
+        sys.exit(f"xray: {func} is not in symbols.txt; give its source file")
     path = src or source_path(sym)
     exe = out_dir() / "mwccarm.exe"
     if not exe.exists():
         build()
     flags = " ".join(CC_FLAGS).split() + [x for d in include_dirs() for x in ("-i", str(ROOT / d))]
-    if sym.mode == "thumb":
+    if (sym.mode == "thumb") if sym is not None else str(path).endswith(".thumb.c"):
         flags.append("-thumb")
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
@@ -1422,6 +1433,74 @@ def compiler_for_func(func: str) -> str:
     return compiler_for(func)
 
 
+def resolve_vreg(p: Pass, name: str) -> int:
+    """A vreg by number (`v123`) or by its variable's name (unique)."""
+    if re.fullmatch(r"v\d+", name):
+        v = int(name[1:])
+        if v not in p.nodes:
+            raise SystemExit(f"xray: no live-range node v{v}")
+        return v
+    hits = sorted(v for v, n in p.nodes.items() if n["name"] == name)
+    if len(hits) != 1:
+        raise SystemExit(f"xray: {name!r} is " + (", ".join(f"v{v}" for v in hits) or "no vreg") +
+                         "; name it as vN")
+    return hits[0]
+
+
+def whatif_report(func: str, src: Path | None, args: list) -> int:
+    """Several what-ifs at once on the dumped graph: --order a,b,c gives
+    those vregs their current numbers in that order (a lowest); --at x=N
+    puts x at scan position N (a fraction sits between two vregs);
+    --late a,b; --drop a:b,c:d; --merge a:b (one variable, numbered as a)."""
+    number, late, drop, merges = {}, set(), set(), []
+    path, sym, ps, final, _ = run(func, src)
+    p = ps[-1]
+    votes, _, _, _ = rom_votes(func, src, p, final)
+    want = {v: c.most_common(1)[0][0] for v, c in votes.items()}
+    i = 0
+    while i < len(args):
+        opt = args[i]
+        val = args[i + 1] if i + 1 < len(args) else ""
+        if opt == "--order":
+            vs = [resolve_vreg(p, x) for x in val.split(",")]
+            for v, slot in zip(vs, sorted(vs)):
+                number[v] = slot
+        elif opt == "--at":
+            x, n = val.split("=")
+            number[resolve_vreg(p, x)] = float(n)
+        elif opt == "--late":
+            late |= {resolve_vreg(p, x) for x in val.split(",")}
+        elif opt == "--drop":
+            for e in val.split(","):
+                x, y = e.split(":")
+                drop.add(frozenset((resolve_vreg(p, x), resolve_vreg(p, y))))
+        elif opt == "--merge":
+            x, y = val.split(":")
+            merges.append((resolve_vreg(p, x), resolve_vreg(p, y)))
+        else:
+            raise SystemExit(f"xray: unknown option {opt}")
+        i += 2
+    q = p
+    for a, b in merges:
+        q = merged(q, a, b)
+        number.setdefault(a, a)
+    _, base = simulate(p)
+    actual = {v: c for v, (c, f) in p.color.items()}
+    simok = all(base.get(v) == actual[v] for v in base)
+    _, col = simulate(q, number or None, drop, late=late)
+    for a, b in merges:
+        col[b] = col.get(a)
+    before, after = mismatches(actual, want), mismatches(col, want)
+    print(f"{func}: {len(before)} vreg(s) in a different register from the ROM; with these what-ifs "
+          f"{len(after)}" + ("" if simok else " (the simulation does not reproduce the compiler here)"))
+    for v in sorted(set(want) | set(col)):
+        if actual.get(v) != col.get(v) or v in after:
+            mark = "ok" if col.get(v) == want.get(v) else "<-"
+            print(f"  v{v} {p.nodes[v]['name'] or '(temp)'}: {rname(actual.get(v))} -> {rname(col.get(v))}, "
+                  f"ROM {rname(want[v]) if v in want else '?'}  {mark}")
+    return 0 if not after else 1
+
+
 def main() -> int:
     a = sys.argv[1:]
     if not a or a[0] in ("-h", "--help"):
@@ -1441,6 +1520,12 @@ def main() -> int:
         return slots_report(a[1], Path(a[2]) if len(a) > 2 else None)
     if a[0] == "passes":
         return passes_report(a[1], Path(a[2]) if len(a) > 2 else None)
+    if a[0] == "whatif":
+        rest = a[2:]
+        src = None
+        if rest and not rest[0].startswith("--"):
+            src, rest = Path(rest[0]), rest[1:]
+        return whatif_report(a[1], src, rest)
     show_all = "--all" in a
     fast = "--fast" in a
     a = [x for x in a if x not in ("--all", "--fast")]

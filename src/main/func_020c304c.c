@@ -1,5 +1,5 @@
 #include "types.h"
-#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 extern u32 func_02062228(u32 a, u32 b);
 extern s32 func_02063414(u32 a, u32 b);
 extern s32 func_020635d0(u32 a, s32 b);
@@ -9,7 +9,6 @@ extern s32 func_02011d18(s32 a);
 extern u8 *func_020c2910(u32 *o, u32 x, u32 y);
 void func_020c304c(u32 *o0, u32 q0)
 {
-    s32 dy;
     s32 y;
     u32 q;
     s32 f;
@@ -39,14 +38,12 @@ void func_020c304c(u32 *o0, u32 q0)
     y = 0;
     goto ycond;
 yb:
-    q = (u8)y;
-    dy = y - cy;
     x = 0;
     goto xcond;
 xb:
-    d = func_02011d18(x - cx) + func_02011d18(dy);
+    d = func_02011d18(x - cx) + func_02011d18(y - cy);
     if (d > r) goto xn;
-    e = func_020c2910(o, (u8)x, q);
+    e = func_020c2910(o, (u8)x, (u8)y);
     t = r - d;
     if (f != 0) {
         v = e[0] + t + 1;

@@ -42,7 +42,9 @@ void func_ov006_02135db8(void)
     u8 *p = func_020e89a0();
     u16 fl = func_0201eac8();
     s32 t;
+    s32 i;
     G *gg;
+    s32 j;
     S4 *q;
     u8 b[2];
     if (func_020ca450() & 1) {
@@ -88,12 +90,12 @@ void func_ov006_02135db8(void)
     gg = data_ov006_02136200;
     q = gg->f444;
     if (q != 0) {
-        s32 j = 0;
-        s8 i = j;
+        j = 0;
+        i = j;
         goto cond;
     body:
         {
-            s32 v = *(s8 *)((u32)p + (u32)gg->f100 * 5 + 0x74 + (u32)i);
+            s32 v = *(s8 *)(p + gg->f100 * 5 + 0x74 + i);
             if (v != 0 && t == v) goto done;
         }
         j++;

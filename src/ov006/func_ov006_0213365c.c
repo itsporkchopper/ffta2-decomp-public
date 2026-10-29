@@ -1,5 +1,6 @@
 #include "types.h"
-#pragma opt_loop_invariants off
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 #pragma opt_strength_reduction off
 
 typedef struct F {
@@ -59,18 +60,12 @@ extern s32 func_020b27f8(Obj *, s32);
 s32 func_ov006_0213365c(Obj *self, u32 *ev)
 {
     GP *d;
-    void *h;
-    R *r;
-    F *e;
-    s32 i, j, n;
-    s32 fl;
-    s32 z, one;
-    s32 v;
-    u32 b;
-    Q *q;
     d = func_020e89a0();
     switch (ev[0]) {
     case 1: {
+        R *r;
+        void *h;
+        s32 n;
         u32 t = data_ov006_02136200->f1c;
         if (self == 0) {
             r = 0;
@@ -95,17 +90,23 @@ s32 func_ov006_0213365c(Obj *self, u32 *ev)
         func_020b25c8(self);
         break;
     }
-    case 8:
+    case 8: {
+        s32 fl;
+        s32 v;
+        F *e3;
+        void *h;
+        s32 i;
+
         h = func_020b1888((u8 *)self + 0x24, 0);
         i = 0;
-        z = i;
-        one = 1;
         goto c2;
     b2:
-        if (func_020cad30(i + 1) != 0) fl = one; else fl = z;
-        e = (F *)func_020afe8c(h, i);
-        func_020b0b70(e);
-        ((volatile F *)e)->b22 = fl;
+        fl = func_020cad30(i + 1) != 0 ? 1 : 0;
+        {
+            F *e = (F *)func_020afe8c(h, i);
+            func_020b0b70(e);
+            e->b22 = fl;
+        }
         i++;
     c2:
         if (i < func_020afe10(h)) goto b2;
@@ -114,15 +115,16 @@ s32 func_ov006_0213365c(Obj *self, u32 *ev)
             goto c3;
         b3:
             {
-                v = *(s8 *)((u32)d + (u32)data_ov006_02136200->f100 * 5 + (u32)i + 0x74);
+                v = *(s8 *)((u8 *)d + data_ov006_02136200->f100 * 5 + 0x74 + i);
                 if (v != 0) {
-                    e = (F *)func_020afe8c(h, v - 1);
+                    u32 b;
+                    e3 = (F *)func_020afe8c(h, v - 1);
                     if (func_020e88e8(v) == 0x20) {
                         if (data_021318a6 == v) b = data_ov006_02136200->b53; else b = data_ov006_02136200->b52;
                     } else {
                         if (data_021318a6 == v) b = data_ov006_02136200->b51; else b = data_ov006_02136200->b50;
                     }
-                    func_020b0b68(e, b);
+                    func_020b0b68(e3, b);
                 }
             }
             i++;
@@ -132,7 +134,7 @@ s32 func_ov006_0213365c(Obj *self, u32 *ev)
             goto c4;
         b4:
             {
-                q = func_020cb7a8(i);
+                Q *q = func_020cb7a8(i);
                 if (q->b0 != 0) {
                     func_ov006_02133470(q->b8, self);
                     func_ov006_02133470(q->b9, self);
@@ -145,12 +147,12 @@ s32 func_ov006_0213365c(Obj *self, u32 *ev)
         c4:
             if (i < 8) goto b4;
         } else {
-            n = 0;
+            s32 n = 0;
             i = 0;
             goto c5;
         b5:
             {
-                q = func_020cb7a8(i);
+                Q *q = func_020cb7a8(i);
                 if (q->b0 != 0) {
                     func_ov006_021332b4(q->b8, self, n);
                     func_ov006_021332b4(q->b9, self, n);
@@ -165,6 +167,7 @@ s32 func_ov006_0213365c(Obj *self, u32 *ev)
             if (i < 8) goto b5;
         }
         break;
+    }
     default:
         return func_020b27f8(self, 0);
     }

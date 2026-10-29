@@ -35,12 +35,13 @@ extern void func_020daa80(void);
 
 void func_020db480(O *o)
 {
-    Ar *a = &o->ar;
     E *e;
+    Ar *a = &o->ar;
     P *p;
     func_02009594(a, 0, 0x20);
     a->f0 = data_0211dee8.f18;
     a->f4 = data_0211dee8.f1c;
+    a->b8 = 1;
     a->b8 = 1;
     a->ha = (u32)o->fb8 + 0x36b0u;
     a->hc = 9;
@@ -78,13 +79,13 @@ void func_020db480(O *o)
     p->h12 = 0x6e;
     o->e2.b0 = 1;
     e = &o->e2;
-    o->b208 = 1;
     e->f4 = func_020daa80;
     e->f8 = 0;
     e->hc = 0;
     e->be = 0xff;
     e->bf = 1;
     e->f10 = &o->p;
+    o->b208 = 1;
     o->h20a = (u32)o->fb8 + 0x36b0u;
     func_020e5d28(o, (u8 *)o + 0xc0, 0x18);
     func_020e5d3c(o, 0xb, (s32)&o->e);

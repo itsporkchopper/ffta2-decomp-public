@@ -15,12 +15,12 @@ extern int func_ov004_02137cec(int);
 void func_ov004_02139b44(u32 sel, St *s)
 {
 /*D*/
+    u8 *ent;
+    int r;
+    int i;
     int t;
     int v;
     int flag;
-    int i;
-    u8 *ent;
-    int r;
     int j;
 /*E*/
 
@@ -31,11 +31,10 @@ void func_ov004_02139b44(u32 sel, St *s)
 body:
     t = *(s8 *)(P + i * 8 + 0x924);
     r = func_ov004_02137cec(t) + 1;
-    t = (s8)t;
     j = 0;
     goto c2;
 b2:
-    if (t == *(s8 *)(P + j * 0x118 + 0x127)) goto d2;
+    if ((s8)t == *(s8 *)(P + j * 0x118 + 0x127)) goto d2;
     j++;
 c2:
     if (j < func_020e8b6c()) goto b2;
@@ -56,7 +55,7 @@ d2:
     if (flag == 0) goto next;
     if (j == 0 && *(s32 *)(P + 0x9f0) != 0) goto next;
     if (*(s32 *)(P + 0x9f0) != 0) {
-        u8 *c = *(u8 **)(P + 0x120 + j * 0x118);
+        u8 *c = (u8 *)(j * 0x118); c = *(u8 **)((s32)P + 0x120 + (s32)c);
         v = *c + 1;
         if (v > 0xff) v = 0xff;
         *c = v;

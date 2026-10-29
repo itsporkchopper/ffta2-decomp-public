@@ -133,17 +133,24 @@ static inline void *alloc(s32 sz)
     return func_0201f134(6, a, 3, ge);
 }
 
+static inline void *alloc2(s32 sz)
+{
+    s32 ge;
+    s32 a = sz;
+    ge = sz < 0 ? 0 : (a = sz, 1);
+    return func_0201f134(6, a >= 0 ? a : -a, 3, ge);
+}
+
 void func_ov003_02138fec(CB *cb)
 {
     u8 buf[0x30];
     Loc loc;
     s32 i, k;
-    s32 off4;
     s32 h1, h2, h3;
     Img *img;
     u8 *pixels;
     s32 start, end, idx, j;
-    s32 n;
+    s32 cur;
     s32 tm;
     s32 *cnt;
     P2 *pts;
@@ -153,6 +160,8 @@ void func_ov003_02138fec(CB *cb)
     Obj *o;
     SK *arr;
     void *res;
+    Ent *e;
+    s32 n;
 
     func_02013f5c(buf, data_ov003_0213f034, GP(s16, 0x100));
     func_ov003_02134a30();
@@ -173,7 +182,7 @@ void func_ov003_02138fec(CB *cb)
     h3 = func_0201fe38(data_ov003_0213f064);
     v = (end - start + 1) * 0x810;
     GP(void *, 0x8370) = func_0201f134(6, 0x600, 3, 1);
-    GP(void *, 0xe0) = alloc(v);
+    GP(void *, 0xe0) = alloc2(v);
     func_0201ff84(h3, GP(void *, 0xe0), start * 0x810, v);
     file_wait:
     if (func_02020014() == 0) {
@@ -191,9 +200,9 @@ void func_ov003_02138fec(CB *cb)
     loc.d = img->b4;
     loc.e = 1;
     func_ov003_02138ecc(cb, pixels, loc.b, start, end, buf);
-    v = img->sz8;
+    h2 = img->sz8;
     res = func_020a4120(&loc, pixels, data_ov003_0213f07c, 1);
-    func_020a3828(res, pixels + v, img->w6);
+    func_020a3828(res, pixels + h2, img->w6);
     texture_wait:
     if (func_020a3ef4() == 0) {
         cb->cb(1);
@@ -223,10 +232,9 @@ void func_ov003_02138fec(CB *cb)
     tm = func_020d3a5c();
     j = 0;
     idx = start;
-    off4 = start * 4;
     do {
-        Ent *e = (Ent *)(GP(u8 *, 0x140) + idx * 0x18);
-        s32 cur = e->f4;
+        e = (Ent *)(GP(u8 *, 0x140) + idx * 0x18);
+        cur = e->f4;
         if (e->fb != 0) {
             if (e->f6 != 0) {
                 if (e->f6 <= tm) {
@@ -276,8 +284,8 @@ node_create:
             ((Obj **)(data_ov003_0213f0a0 + 0x1c4))[k] = o;
             o->f44 = 0x1000;
             o->s2 = 1;
-            o->f4 = *(s16 *)((u8 *)pts + (idx * 4 - off4)) << 12;
-            o->f8 = *(s16 *)((u8 *)pts + (idx * 4 - off4) + 2) << 12;
+            o->f4 = (pts + idx - start)->x << 12;
+            o->f8 = (pts + idx - start)->y << 12;
             o->fc = 0;
             o->f48 = 0x163c0;
             o->f4c = 0;
@@ -332,54 +340,50 @@ node_create:
         o->h = func_020d0f00(t, &o->f14[0], &o->f4c);
     }
     func_020d0f0c(o->h, 1);
-    i = 0;
     arr = alloc(n * 8);
+    k = 0;
     goto fill_test;
 fill_body: {
-        arr[i].p = &GP(E *, 0x8360)[i];
-        arr[i].key = GP(E *, 0x8360)[i].d10;
+        arr[k].p = &GP(E *, 0x8360)[k];
+        arr[k].key = GP(E *, 0x8360)[k].d10;
     }
-    i++;
+    k++;
 fill_test:
-    if (i < n) goto fill_body;
-    i = 0;
+    if (k < n) goto fill_body;
+    idx = 0;
     goto sort_outer_test;
 sort_outer_body:
-    k = i + 1;
+    k = idx + 1;
     goto sort_inner_test;
 sort_inner_body: {
-            if (arr[i].key > arr[k].key) {
+            if (arr[idx].key > arr[k].key) {
                 void *tp = arr[k].p;
                 s32 tk = arr[k].key;
-                arr[k].key = arr[i].key;
-                arr[k].p = arr[i].p;
-                arr[i].key = tk;
-                arr[i].p = tp;
+                arr[k].key = arr[idx].key;
+                arr[k].p = arr[idx].p;
+                arr[idx].key = tk;
+                arr[idx].p = tp;
             }
         }
     k++;
 sort_inner_test:
     if (k < n) goto sort_inner_body;
-    i++;
+    idx++;
 sort_outer_test:
-    if (i < n) goto sort_outer_body;
-    i = 0;
+    if (idx < n) goto sort_outer_body;
+    k = 0;
     goto depth_test;
 depth_body: {
-        E *q = arr[i].p;
-        s32 z0 = data_ov003_0213ec60[i * 3];
-        enum { SEARCH_W370_MIN = (-2147483647 - 1), SEARCH_W370_MAX = 2147483647 } z1 = data_ov003_0213ec60[i * 3 + 1];
-        s32 z2;
-        q->f2c = z0;
-        z2 = data_ov003_0213ec60[i * 3 + 2];
-        q->f28 = z1;
-        q->f24 = z2;
+        E *q = arr[k].p;
+        q->f2c = data_ov003_0213ec60[k * 3];
+        q->f28 = data_ov003_0213ec60[k * 3 + 1];
+        q->f24 = data_ov003_0213ec60[k * 3 + 2];
         if (q->o != 0) {
             q->o->f48 = q->f2c;
         }
     }
-    i++;
+    k++;
 depth_test:
-    if (i < n) goto depth_body;
+    if (k < n) goto depth_body;
     func_0201f188(arr);
 }

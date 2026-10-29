@@ -26,9 +26,9 @@ extern s32 func_020c8240(u8 *s, s32 a, s32 b, s32 c, s32 d, u8 *e, u8 *f, u8 *g,
 s32 func_020c84f4(u8 *self, s32 a, s32 b, s32 c, u16 *oa, u16 *ob, u8 *r9, u8 *r11, u8 *s4, u8 *s5)
 {
     E *tab;
+    s32 s28;
     u8 *q;
     R *r8;
-    volatile s32 s28;
     u8 pr[2];
     s32 r;
     u16 hh;
@@ -37,18 +37,18 @@ s32 func_020c84f4(u8 *self, s32 a, s32 b, s32 c, u16 *oa, u16 *ob, u8 *r9, u8 *r
     E *r6;
     u32 so;
     N *n;
+    E *t1;
     R rec[12];
-    *ob = 0;
-    *oa = 0;
+    *oa = *ob = 0;
     *(u16 *)(self + 0x7a) = 0;
     n = *func_020ca0dc((u32)self);
-    tab = (E *)(self + 0x2088);
     goto c1;
 b1:
     if (func_02045748(n->f24) != 0) {
         i = (*(u16 *)(self + 0x7a))++;
-        tab[i].f0 = n->f10;
-        tab[i].h4 = n->f24;
+        t1 = (E *)(self + 0x2088) + i;
+        t1->f0 = n->f10;
+        t1->h4 = n->f24;
     }
     n = n->next;
 c1:
@@ -56,14 +56,13 @@ c1:
     pr[0] = self[4];
     i = 0;
     s28 = 0;
-    tab = (E *)(self + 0x2088);
+
     pr[1] = self[5];
     goto c2;
 b2:
     r8 = &rec[i];
-    r8->f9 = 0xff;
-    r8->f8 = 0xff;
-    r6 = &tab[i];
+    r8->f8 = r8->f9 = 0xff;
+    r6 = &((E *)(self + 0x2088))[i];
     r8->f0 = func_020c8240(self, r6->h4, r6->f0, b, c, r9 ? &r8->f4 : 0, r9 ? &r8->f6 : 0, pr, &r8->f8);
     i++;
 c2:
@@ -78,8 +77,7 @@ c2:
         r8 = &rec[i];
         if (r8->f0 == 1 || r8->f0 == 3) {
             if (r8->f8 != 0xff) {
-                r11[0] = r8->f8;
-                r11[1] = r8->f9;
+                *(Pr *)r11 = *(Pr *)&r8->f8;
                 return 3;
             }
         }
@@ -148,8 +146,7 @@ done:
         r8 = &rec[i];
         if (r8->f0 == 1 || r8->f0 == 3) {
             if (r8->f8 != 0xff) {
-                r11[0] = r8->f8;
-                r11[1] = r8->f9;
+                *(Pr *)r11 = *(Pr *)&r8->f8;
                 return 3;
             }
         }

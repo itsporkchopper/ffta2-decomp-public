@@ -21,25 +21,26 @@ extern Ent *func_020415ec(Ent *h, Ent *e);
 extern Ent *func_020415d8(Ent *h, Ent *e);
 extern void func_0208a780(void *buf, void *base, u32 sz, u32 n, void *cmp);
 extern void func_020c08e4(void);
+#pragma opt_loop_invariants off
 static inline BOOL fl4(Ent *e) { return (func_020b4e18(e->f10, 8) & 4) != 0; }
 
 void func_020c7448(u32 *a, u32 mode)
 {
     Ent *list[384];
-    u32 B4;
-    s32 r8;
-    s32 y6;
-    u32 buf[25];
-    s32 cnt;
+    u32 fa;
     Ent *e;
+    u32 B3;
+    u32 buf[25];
+    u32 B4;
+    s32 r7;
     s32 y5;
     s32 x4c;
     s32 c;
     s32 x48;
-    u32 fa;
-    s32 r7;
+    s32 y6;
+    s32 r8;
     s32 x44;
-    u32 B3;
+    s32 cnt;
     u32 A4;
     s32 xx;
     L *l;

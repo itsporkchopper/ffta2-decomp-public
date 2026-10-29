@@ -31,6 +31,7 @@ extern void func_02102670(void *, s32);
 } while (0)
 
 #pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 void func_ov005_02135004(s32 a, s32 b, s32 c)
 {
     u8 *g;
@@ -41,11 +42,11 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
     s32 t;
     s32 v;
     s32 off;
-    u8 *q;
     s32 icon;
     s32 m1;
     s32 w;
     u16 *r8;
+    u8 *q;
 
     q = func_020e89a0();
     x8 = func_020e8ab8(func_020d0c50(0x16));
@@ -66,20 +67,14 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
         PUSH(r);
     }
     if (b != 0) {
-        t = func_020d0c50(0x16);
         icon = 0;
-        if (t <= 10) {
-            switch (t) {
-            case 0: case 1: break;
-            case 2: icon = 0x3ea3; break;
-            case 3: case 4: break;
-            case 5: icon = 0x3ea4; break;
-            case 6: case 7: case 8: break;
-            case 9: icon = 0x3ea5; break;
-            case 10: icon = 0x3ea6; break;
-            }
-        } else if (t == 0x11) {
-            icon = 0x3ea7;
+        v = func_020d0c50(0x16);
+        switch (v) {
+        case 2: icon = 0x3ea3; break;
+        case 5: icon = 0x3ea4; break;
+        case 9: icon = 0x3ea5; break;
+        case 10: icon = 0x3ea6; break;
+        case 0x11: icon = 0x3ea7; break;
         }
         if (icon != 0) {
             s32 r = func_ov005_021346bc(icon, 0, 0, 1);
@@ -98,7 +93,7 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
         i = 0;
         goto e2;
     d2:
-        if (*(s8 *)(q + *(s32 *)(g + 0x3e8) * 5u + i + 0x74) == 0) goto e3;
+        if (*(s8 *)(q + *(s32 *)(g + 0x3e8) * 5 + 0x74 + i) == 0) goto e3;
         i++;
     e2:
         if (i < 5) goto d2;
@@ -149,10 +144,12 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
     func_ov005_021349b4(c);
     m1 = -1;
     i = 0;
-    for (; i < 5; i++) {
+    goto c5;
+b5:
+    {
         s32 r;
-        v = *(s8 *)(q + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 5u + i + 0x74);
-        if (v == 0) break;
+        v = *(s8 *)(q + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 5 + 0x74 + i);
+        if (v == 0) goto out5;
         if (w == 0) {
             icon = v + 0xfa0;
             t = 3;
@@ -163,39 +160,47 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
         off = i * 4;
         r = func_ov005_02134618(icon, t, off + 7);
         PUSH(r);
-        t = func_020e88e8(v);
-        if (t == 0x20 || (w != 0 && x8 == 0)) {
-            icon = 0x32e8;
-            func_ov005_02134bc0(r8, 0, off + 7, 0);
-        } else {
-            icon = t + 0x2c8 + 0x3000;
-            func_ov005_02134bc0(r8, 0, off + 7, m1);
+        {
+            s32 k = func_020e88e8(v);
+            if (k == 0x20 || (w != 0 && x8 == 0)) {
+                icon = 0x32e8;
+                func_ov005_02134bc0(r8, 0, off + 7, 0);
+            } else {
+                icon = k + 0x2c8 + 0x3000;
+                func_ov005_02134bc0(r8, 0, off + 7, m1);
+            }
         }
         if (w != 0) {
-            s32 sb;
-            func_ov005_02134bc0(r8, 0, off + 7, 0);
-            sb = *(s8 *)(data_ov005_02138dc0 + i + 0x154);
-            func_ov005_02134b74(r8, 3, off + 7, i, sb);
+            func_ov005_02134bc0(r8, 0, (s32)((u32)i << 2) + 7, 0);
+            func_ov005_02134b74(r8, 3, (s32)((u32)i << 2) + 7, i, *(s8 *)(data_ov005_02138dc0 + i + 0x154));
         }
         if (a == 0) {
             if (w != 0) {
                 icon = 0x3ea2;
                 if (data_021318a4.value != 0 && x8 == 0 && (((Bit0 *)(q + 0x9c))->b0)) goto have;
                 if (*(s8 *)(data_ov005_02138dc0 + i + 0x3d4) != 0 && x8 == 0 && (((Bit0 *)(q + 0x9c))->b0)) goto have;
-                t = q[v + 0x14];
-                if ((((Bit0 *)(q + 0x9c))->b0) == 0) t = func_020e88e8(v);
-                if (t == 0x20) icon = 0x32e8;
-                else icon = t + 0x2c8 + 0x3000;
+                {
+                    s32 k = q[v + 0x14];
+                    if ((((Bit0 *)(q + 0x9c))->b0) == 0) k = func_020e88e8(v);
+                    if (k == 0x20) icon = 0x32e8;
+                    else icon = k + 0x2c8 + 0x3000;
+                }
             }
         have:
             r = func_ov005_021346bc(icon, 0x13, off + 7, 0);
             PUSH(r);
         }
     }
-    while (i < 4) {
-        func_ov005_02134bc0(r8, 0, i * 4 + 7, -1);
-        i++;
-    }
+    i++;
+c5:
+    if (i < 5) goto b5;
+out5:
+    goto c6;
+b6:
+    func_ov005_02134bc0(r8, 0, i * 4 + 7, -1);
+    i++;
+c6:
+    if (i < 4) goto b6;
     if (*(s32 *)(s0c + 0x14) == 0) {
         func_021023e4(s0c, 2);
     } else {

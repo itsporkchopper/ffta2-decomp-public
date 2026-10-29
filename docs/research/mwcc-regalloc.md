@@ -467,6 +467,46 @@ census-0127 drafts, none of which found another such case:
   values is not enough: a narrow local promotes to signed int, so
   func_ov000_01ffcab4's `u8 al` needed `(u32)al << 24` (codex-b; same
   code); search flags such shifts.
+- Role reassignment (banjo, batch 1009): func_02087060, registers only,
+  went 85 -> 0 when a simulated annealing chose which local fills each
+  role (loop counters, table pointers, per-expansion channel and clamp
+  temps), plus clamp-copy order and declaration order
+  (`build/research/banjo_b1009_annealer/`, a hand-written generator for
+  this one function). The match rewrites 270 lines: the four macros
+  expanded, each expansion and loop given its own choice of local, new
+  locals added. From the 85 draft, search.py `--modes xray,order,decl`
+  for 600 s stays at 85: no generator reaches it (search merges locals
+  but never splits one local's separate uses), and its moves are greedy.
+  Expanding the macros alone leaves 85. A general mode needs a
+  statement-level CFG with liveness (the function's loops are gotos) to
+  rename a local within one region only when it and its replacement are
+  dead across that region, then annealing over those choices with
+  declaration order. Built as `search.py --modes roles` (tools/cflow.py:
+  control flow with gotos and switch, webs, liveness, interference). A web
+  may take another variable of its type or a new one; an integer type
+  its values provably fit (each definition `v = E;` with E's range known,
+  so no store truncates), across signedness only where each use's
+  expression path cannot tell (casts, stores, arguments, indexes,
+  equality, bitwise ops; arithmetic only into u32; no ordered compare,
+  `/`, `%`, `>>` on the affected path); another pointer type with casts;
+  and block declarations can be hoisted. Statement moves come from
+  order mode. On func_02087060's 85 draft: same-type renames only 84;
+  with cross-type holders, hoisting and statement moves 69; with group
+  moves and a higher temperature 63 in 15 min, still 63 after 45 more
+  (14809 variants). banjo's 0 also has block-local `u16 p` declarations
+  where ours hoists or keeps them, which no move here creates.
+  Sweep over the 32 open registers drafts (180 s each, 2026-10-27):
+  func_020be910 26 -> 0 (registered), func_ov004_02137fec 26 -> 5,
+  func_ov011_0213dec0 42 -> 16, func_02077200 32 -> 14, func_0205e280
+  21 -> 18; 25 unchanged; 2 not parsed (an aggregate declaration, a
+  preprocessor line in the body). Runs vary: a rerun of func_02077200
+  found nothing, one of func_ov004_02137fec stopped at 16, so run it
+  longer or twice. Pointers held as other pointer types (casts) were not
+  needed by any gain and are off by default; the mode removes unused
+  declarations and gives its new locals the draft's names where free.
+  Declaring a local in the one block that uses it (dead on entry), the
+  shape banjo's match has, is a move too: from the 63 variant, 15 more
+  minutes stayed at 63.
 
 - func_0203f1f0 (score 2): the first schedule takes `and r2, r1, #1` over
   `mov sl, #0` on its deadline, with height 5 through a copy (rank 0) that
@@ -530,3 +570,34 @@ works. The hook therefore buffers the whole dump (8 MB) and writes only in
 - A complete source-to-IR model of every temp creator; the bounded
   lifetime/frontend models require transformed boundary state.
 - Spill rounds: each pass renumbers; only the last (R 1) pass counts.
+
+## Loop counters copied by CSE (func_020264fc, 2026-10-27)
+
+batch 1026: a loop with three `if (X[i].v) { free(X[i].v); X[i].v = 0; }`
+blocks over 0x14-byte elements, ending in `ms(&D[i], 0, 0x14)`. Reproduced
+standalone (`xray.py raw FUNC SRC` now takes functions outside
+symbols.txt):
+
+| Counter | `i * 0x14` | Counter node |
+|---|---|---|
+| `u32`/`s32` | 3: one at the top, one in blocks 2 and 3 before the call (the ROM's shape) | a front-end temporary (`@51`, v16, the lowest number); the named `i` is merged into it |
+| `long` | 1 (shared across the calls) | the named `i` (v30) |
+| `u32`, `opt_common_subs off` | 6 | the named `i` (v16) |
+
+Front-end CSE's preparation (`IRO_CommonSubs` 0x579fa0, step 0x579430)
+copies eligible variable operands into a fresh temporary before
+discovery; coalescing keeps the lower number. None of seven rewrites kept
+the named counter with three products: `<=` and reversed tests, `for`
+instead of goto, `i = i + 1`, a per-iteration copy, an `(s32)` index, the
+`ms` call first (4 products). The draft needs the counter numbered late
+(`xray whatif --at v31=225`); which source makes the counter a late temp
+is open. No matched function has this loop shape.
+Further controls: every counter type of 32 bits or less (`u8`, `s8`,
+`u16`, `s16`, `int`, `unsigned`, `u32`) gets the copy and three products;
+`long` and `unsigned long` keep the named counter and share one product.
+The copy is numbered among the first vregs (v16-v20 of 16-92) whether the
+loop is at the top level, inside an `if`, inside a `switch` case, in an
+inner block or in a `static inline` helper: the preparation step inserts
+its copies at the function's start. So a late counter number in the ROM
+does not come from any of these forms.
+

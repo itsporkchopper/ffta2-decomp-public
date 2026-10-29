@@ -1,3 +1,4 @@
+#pragma opt_lifetimes off
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
 #include "types.h"
@@ -5,6 +6,7 @@
 typedef struct Seg { s16 h0, h2, h4, h6; } Seg;
 typedef struct Pt { s16 x, y; } Pt;
 typedef struct E { u8 pad[0x14]; s32 kind; u8 pad2[0x24 - 0x18]; s32 w24; u8 pad3[0x30 - 0x28]; } E;
+typedef struct E2 { s32 w; u8 pad[0x2c]; } E2;
 typedef struct Q { u32 w0; s32 w4; s32 w8; u8 pad[0x48 - 0xc]; s32 w48; } Q;
 typedef struct G {
     u8 p0[0x106]; s16 s106; s16 s108; s16 s10a; s16 s10c;
@@ -36,6 +38,7 @@ u32 func_ov003_0213a300(u32 *a, s32 *hdr, s32 *base, s32 cur, s32 unused, u32 ad
     Seg *segs;
     float lx, ly, last;
     s32 flag = 0;
+    s32 j;
     Pt *pts;
     segs = (Seg *)(base + hdr[0]);
     pts = (Pt *)(segs + hdr[1]);
@@ -43,8 +46,7 @@ u32 func_ov003_0213a300(u32 *a, s32 *hdr, s32 *base, s32 cur, s32 unused, u32 ad
     goto icond;
 ibody:
     {
-        s32 n = 0;
-        s32 j, cm;
+        s32 cm;
         s32 k;
         Seg *sg;
         G *g;
@@ -53,28 +55,29 @@ ibody:
         s32 c4;
         func_ov003_02139e78(a, 7, 0);
         sg = &segs[data_ov003_0213f0a0->seq[i]];
+        j = 0;
         data_ov003_0213f0a0->n = 0;
         if (sg->h0 == cur) {
             k = sg->h4;
             for (;;) {
-                data_ov003_0213f0a0->sx[n] = pts[k].x;
-                data_ov003_0213f0a0->sy[n] = pts[k].y;
+                data_ov003_0213f0a0->sx[j] = pts[k].x;
+                data_ov003_0213f0a0->sy[j] = pts[k].y;
                 if (k == sg->h6) break;
-                n++;
+                j++;
                 k++;
             }
-            data_ov003_0213f0a0->n = n + 1;
+            data_ov003_0213f0a0->n = j + 1;
             cur = sg->h2;
         } else if (sg->h2 == cur) {
             k = sg->h6;
             for (;;) {
-                data_ov003_0213f0a0->sx[n] = pts[k].x;
-                data_ov003_0213f0a0->sy[n] = pts[k].y;
+                data_ov003_0213f0a0->sx[j] = pts[k].x;
+                data_ov003_0213f0a0->sy[j] = pts[k].y;
                 if (k == sg->h4) break;
-                n++;
+                j++;
                 k--;
             }
-            data_ov003_0213f0a0->n = n + 1;
+            data_ov003_0213f0a0->n = j + 1;
             cur = sg->h0;
         }
         func_ov003_021399a4(data_ov003_0213f0a0->sx, data_ov003_0213f0a0->n, data_ov003_0213f0a0->tmp, data_ov003_0213f0a0->tabA);
@@ -87,7 +90,7 @@ ibody:
         lx = px;
         py = 4096.0f * (float)g->sy[0];
         ly = py;
-        if (g->p1c4->w48 < g->ents[cur].w24) g->p1c4->w48 = g->ents[cur].w24;
+        { Q *q = g->p1c4; s32 w = ((E2 *)((s32)g->ents + 0x24))[cur].w; if (q->w48 < w) q->w48 = w; }
         j = 1;
         goto jcond;
 jbody:
