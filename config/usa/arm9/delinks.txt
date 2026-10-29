@@ -23957,3 +23957,22 @@ src/main/func_0210899c.c:
 src/main/func_0207bbfc.c:
     complete
     .text       start:0x0207bbfc end:0x0207c0b4
+src/main/func_02041e88.c:
+    complete
+    .text       start:0x02041e88 end:0x02041fa4
+
+src/main/func_0205c904.c:
+    complete
+    .text       start:0x0205c904 end:0x0205cac4
+
+src/main/func_0205c6bc.c:
+    complete
+    .text       start:0x0205c6bc end:0x0205c904
+
+src/main/func_0204b7cc.c:
+    complete
+    .text       start:0x0204b7cc end:0x0204ba74
+
+src/main/func_0203c504.c:
+    complete
+    .text       start:0x0203c504 end:0x0203c8b0
