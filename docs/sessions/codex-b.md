@@ -18,7 +18,7 @@ Coordinator owns claims, reviews, records, Git and authorized gated landings.
 - Caller clear-size/count domains stay fullword; returned-count bounds and partial arrays imply no buffer capacity.
 - Evidence: build/reports/round_990_1013/999/resume_20261028/ and round_990_1013/state.json.
 - Canonical source/result/current-compiler audit and records audit pass; ingest/prune repeat is idempotent.
-- Latest main c013f917 merged at 1bd21628; all twelve source hashes and four prior near matches preserved.
+- Latest main 5083134b merged; current 999 records regenerated, all incoming rows/source hashes preserved.
 - No owned searches or validators remain. Source worker waits for the next confirmed claim.
 - Next: mark 999 done and run authorized gated landing; then claim authoritative next far batch.
 - Protected main stays integrator-owned. No direct full build, push or hand-edited registrations/records.
