@@ -591,7 +591,11 @@ makes 17 temporaries here, the second 1), not from its preparation step
 0x579430, which made no copies on these tests (its callback 0x63a810 is
 null). The new temporary is put at the head of the temporary list, so it
 is given v16, ahead of the named `i` (v34); coalescing keeps the lower
-number (mwccarm-rnd, 2026-10-28). None of seven rewrites kept
+number (mwccarm-rnd, 2026-10-28; mechanism and controls in
+[mwccarm-frontend-cse.md](mwccarm-frontend-cse.md): the shared expression
+is the counter's `unsigned int` -> `unsigned long` index conversion, and a
+`long` counter with `(int)` index casts gets the early copy back, so the
+declaration alone is no recipe). None of seven rewrites kept
 the named counter with three products: `<=` and reversed tests, `for`
 instead of goto, `i = i + 1`, a per-iteration copy, an `(s32)` index, the
 `ms` call first (4 products). The draft needs the counter numbered late
