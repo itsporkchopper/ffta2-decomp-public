@@ -73,6 +73,10 @@ are in [mwccarm-lifetimes.md](mwccarm-lifetimes.md).
    Cross-block t6 uses u21/t22 themselves. Codegen numbering follows handler
    execution, including unused reservations made before recursively lowering
    operands; final instruction order alone does not recover the numbers.
+   An expression's result is reserved before its operands are lowered: in
+   `(a+b)*(c+d)` the product gets v20, the sums v21 and v22, so the sums
+   are colored before the product. Handler table, helper contracts and
+   evidence: [mwccarm-codegen-emission.md](mwccarm-codegen-emission.md).
 4. Lifetime splitting (0x5811f0) keeps the first AND last connected
    definition/use components on the original Object; middle components get
    new temps. Ordinary overwritten locals have an isolated synthetic entry
