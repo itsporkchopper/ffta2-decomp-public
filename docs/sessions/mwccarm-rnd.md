@@ -4,7 +4,7 @@
 - Full private handoff: ../mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
 - Public agent/mwccarm-rnd: docs only; no game adoption/config/build/push.
 - Private compiler repo has no remote; preserve all untracked files.
-- Task 1 CSE/constant-register work landed before restart. Task 2 remains open.
+- rnd16:45 accepted task 2 reschedule side; next is neutral C copy-deletion recipe.
 - Emission independent audit PASS; source 61f2ee8/proof 90f1e99; public 84aade1b landed.
 - Parent 14 complete ELF pairs and 4 emitter tests PASS.
 - Audit found reversed58be10 ADD/JB loadmultiple safety in saved v5.
@@ -24,9 +24,13 @@
   508ce3 loop motion/conversion hoist;586c19 add/sub address folding.
 - All 5 apparent unlogged reschedules were parser issues; explicit current Block
   must beat stale PCode ownership. Rnd fixed main 223e392c; 0 unexplained in sample.
-- Sufficient C source recipe for 513ba6 vs 50afdd remains unproved; IR witness saved.
+- Reviewed neutral Thumb source: final rejected r2/v17 copy colors2/2, deletes513ba6;
+  identical ARM source coalesces50afdd. Fresh3neutralpairs repeat positive/controls.
 - Full callback semantics,upstream IR/alias/frame facts,aliased/wider writers and
   external computed effects remain open. No complete all-callers/source predictor.
 - Final tools/selftest PASS on both 3.9 runs; public changes remain docs-only.
 - Partial phase checkpoints preserved privately; do not repeat completed probes.
-- No owned worker/probe active. Read rnd messages before next work.
+- Daemonrestart recovered; native/source audits PASS; private tests/copy-source archives29pairs.
+- rnd17:19 prioritizes ARM source recipes; fixed6ordinaryARM fixtures running.
+- ARMblockedcopy materialization remains open; VLA gateway reached, aliascopy absent.
+- REAxrefs live worked; exported private Evidence/snapshot and closed target.

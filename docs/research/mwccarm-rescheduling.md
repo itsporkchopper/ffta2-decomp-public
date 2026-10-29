@@ -426,11 +426,51 @@ demonstrated C source recipe or a newly observed compiler execution.
 
 One blocked-set producer consumes register-backed Objects in a gated current
 statement context. An ordinary call, assignment, inline assembly or `setjmp`
-alone is not proved sufficient to create it. Thus source spelling does not
-decide whether a copy disappears in graph construction or final color rewrite;
-the former needs actual representative/graph constraints, the latter assigned
-colors. Absence of rewrite deletions in the census does not prove the path
-unreachable.
+alone is not proved sufficient to create it. A separate C99 VLA control reaches
+that context and populates the blocked set, but its pointer-alias controls do
+not leave the required alias copy at coalescer entry. This establishes the
+source gateway, not an ARM identity-deletion recipe.
+
+A fixed neutral C fixture does demonstrate the distinction in Thumb mode.
+Its four arguments are an unsigned seed, an unused unsigned value, a volatile
+input pointer and a volatile output pointer. Eight explicitly unrolled scopes
+each load one input word and perform eight stores, adding that word to eight
+further volatile input loads; the function returns the saved seed. It requires 72
+readable input words and 64 writable output words. A loop spelling is not the
+tested fixture. Standard sp1p5 `-O4,p` flags plus `-thumb` retain the incoming
+input-pointer copy through the final coalescer scan, then delete it at `513ba6`.
+
+The final scan has distinct representatives r2 and v17, no interference edge
+between them, and twelve neighbors of v17 whose degrees are at least eight.
+Thumb's conservative test rejects merging a physical/virtual copy after eight
+such neighbors; it counts graph neighbors, not simultaneously live C locals
+or their eventual colors. Successful coloring nevertheless assigns both r2.
+The same PCode survives the complete final scan and enters color rewriting,
+where its operands become equal and the identity deletion occurs. Named Object
+records and the incoming ABI register identify v17 as the input pointer; null
+graph-node Object fields do not supply that attribution.
+
+Mode and argument-order controls use the unchanged unrolled body:
+
+| Mode / argument roles in order | Incoming input-pointer copy | Outcome |
+|---|---|---|
+|ARM: seed, unused, input, output|r2 to v17|Accepted union deletes at `50afdd`; no rewrite deletion.|
+|Thumb: seed, unused, input, output|r2 to v17|Final scan rejects merging; both color to r2; deletes at `513ba6`.|
+|Thumb: seed, input, output, unused|r1 to v17|Final scan rejects merging; colors r1 and r3 differ; copy remains.|
+|Thumb: seed, output, unused, input|r3 to v18|Final scan rejects merging; colors r3 and r1 differ; copy remains.|
+
+All six mode/header pairs produce identical complete original/observer ELF
+objects under PC53 and observed CW `0x027f`. Independent native and source
+audits pass, and fresh parent runs reproduce the positive and two controls.
+The exact fixture, source pins, graph inputs and observations remain private.
+This is a sufficient bounded Thumb example, not an ARM recipe or a general
+source-to-color rule; the conservative veto alone does not imply equal colors.
+
+Diagnose the stage from actual phase, copy identity and graph/color facts.
+Assembly without a MOV does not identify which stage deleted it. The observer
+counts every relevant deletion: all three observed positive-case deletions
+occur with scheduled bit `0x8` already clear, so a first-invalidation-only
+mutation log would miss them. No earlier Thumb schedule is implied.
 
 ## Associating observed changes with their current block
 
