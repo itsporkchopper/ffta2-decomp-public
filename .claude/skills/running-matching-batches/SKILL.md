@@ -33,7 +33,7 @@ batch queue, running processes with elapsed time); rerun it to answer
    two far-big agents (one function each) running alongside near/mid ones.
 3. **Dispatch.** For each batch: `python3 tools/claim.py next --as claude
    [--group G]`, `sh tools/worktree.sh bNNN`, then one
-   background `Agent` with `model: "opus"` (never fable) and the prompt
+   background `Agent` with `model: "opus"`, `effort: "max"` (never fable) and the prompt
    from `docs/agent-prompt.md` (header + group variant + reply format) with
    `NNN` and `WORKTREE` filled in. Cap: 4-6 Opus agents (8 absolute max).
 4. **On each report.** If the notification says the agent is "waiting on

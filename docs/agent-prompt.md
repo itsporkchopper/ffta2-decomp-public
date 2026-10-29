@@ -1,7 +1,9 @@
 # Batch agent prompts
 
-Dispatch prompts for one matching batch (background agent, model `opus`;
-see the A/B result in `docs/history.md`). Take the batch with
+Dispatch prompts for one matching batch (background agent, model `opus`,
+effort `max`; see the A/B result in `docs/history.md`). Effort matters: on
+2026-10-29 the same 15 near drafts gave 0 matches at the default effort
+(batch 1029) and 9 at max (batch 1040). Take the batch with
 `python3 tools/claim.py next --as claude` (it prints the group and the
 variant to use), then replace `NNN` with the batch number and `WORKTREE`
 with the agent's worktree from `sh tools/worktree.sh bNNN`. After the
