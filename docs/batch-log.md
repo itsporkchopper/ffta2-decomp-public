@@ -3740,3 +3740,14 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   generate 18. All required passes requested 600 seconds and 2 workers;
   finite exhaustion and the two full twelfth runs report actual elapsed
   times and counts. Raw score and size-weighted cost remain separate.
+- Batch 1029 (near, 0/15): func_02050e28: a literal 0 call argument inside
+  a loop, with propagation on and the counter's i = 0 in the same
+  preheader block, becomes the ROM's mov rX,rI copy of the counter's zero
+  (hoisted constant); under propagation off it stays mov rX,#0. A hoisted
+  loop-invariant constant is a codegen temp numbered above every local, so
+  no declaration order can colour a local before it; xray what-ifs that
+  renumber it are not reachable from C. In this batch every remaining diff
+  is a post-RA reschedule (or missing reschedule) of a block with spill
+  code or a coalesced copy; check xray.py sched for the
+  before/after-allocation state of each variant, the score alone does not
+  show it.
