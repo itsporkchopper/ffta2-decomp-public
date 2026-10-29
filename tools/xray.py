@@ -1033,6 +1033,10 @@ for _name, _sites in [
     ("peephole replacement of a dead result (0x588ad0)", (0x588B2E,)),
     ("constant operand split into two immediates (0x58dce0)", (0x58DD66,)),
     ("operation moved after a copy (0x5871f0)", (0x5871AD, 0x5871B7)),
+    ("out-of-range stack offset expanded (0x4fcc40)", (0x4FCCA3,)),
+    ("store forwarded to a later load (0x58d730)", (0x58DAF3,)),
+    ("loop-invariant code moved out (0x508cb0)", (0x508CE3,)),
+    ("add/sub folded into an address mode (0x586920)", (0x586C19,)),
 ]:
     for _s in _sites:
         CHANGE_SITES[_s] = _name
