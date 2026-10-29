@@ -1,4 +1,3 @@
-#pragma opt_propagation off
 #include "types.h"
 
 typedef struct O {
@@ -26,13 +25,11 @@ extern void func_020ca730(s32 h, s32 *r, s32 n);
 extern void func_020ca9bc(s32 h);
 
 #pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 void func_02050e28(O *o)
 {
     s32 rc[4];
     s16 out[2];
-    s32 x1;
-    s32 z;
-    s16 *po;
     s32 i;
     s32 x0;
     o->f1a0 = 4;
@@ -41,16 +38,13 @@ void func_02050e28(O *o)
     if (o->f19c != 0) {
         s32 w = o->w14;
         x0 = o->x;
-        i = 0;
         if (o->b698 != 0) w -= 0x12;
-        x1 = x0 + w;
-        po = out;
-        z = 0;
+        i = 0;
         goto cond;
     body:
-        func_0204c98c((u8 *)o + 0x274, o->b68c, i + (o->b68e - o->b68f), z, po);
+        func_0204c98c((u8 *)o + 0x274, o->b68c, i + (o->b68e - o->b68f), 0, out);
         rc[0] = x0;
-        rc[2] = x1;
+        rc[2] = x0 + w;
         rc[1] = out[0];
         rc[3] = out[0] + 0x10;
         func_020ca730(o->f19c, rc, 1);

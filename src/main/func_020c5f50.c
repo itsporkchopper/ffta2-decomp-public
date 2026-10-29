@@ -7,8 +7,8 @@ typedef struct { u16 arr[0x400]; u16 cnt; } W;
 extern W *func_020c0d74(S *s);
 extern u8 *func_020672ec(void);
 extern u8 *func_0205d828(u8 *p, u32 a);
-extern u32 func_0205ea6c(u32 a, u32 b);
-extern s32 func_02045f50(u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h);
+extern u16 func_0205ea6c(u32 a, u32 b);
+extern s32 func_02045f50(u8 *buf, u32 a, u16 b, u16 c, u32 d, u32 e, u32 f, s32 g, s32 h);
 extern u32 func_020b4e18(u32 a, u32 b);
 extern u32 func_020b5278(u32 a, u32 b);
 extern s32 func_020c09ec(u8 *q, u32 x, u32 y, u32 n);
@@ -16,14 +16,14 @@ extern s32 func_020c09ac(u8 *b, s32 m, u32 x, u32 y);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-BOOL func_020c5f50(S *s, u32 a, u8 x, u8 y, u32 flag)
+BOOL func_020c5f50(S *s, u16 a, u8 x, u8 y, u32 flag)
 {
     u8 *base2;
     u32 lim;
     s32 n;
     u8 *q;
     s32 sy;
-    u32 id;
+    u16 id;
     s32 i;
     u8 *base;
     W *w;

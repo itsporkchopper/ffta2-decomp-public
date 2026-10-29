@@ -3959,3 +3959,21 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   cost-3 value and colored after it (func_ov007_0213a70c), and extra
   overlapping temps keep a local's degree high so it is picked earlier and
   spilled (func_ov009_0213456c k).
+- Batch 1040 (near, 9/15): Narrow types make spill code alias: a 4-byte
+  spill reload or store of a u8/u16/s16 local or param runs past the
+  object, so it gets the worst-case alias and keeps its order against
+  outgoing-arg stores. When brief's resched line says 'the ROM's order is
+  our first schedule's', take the narrow types from the callers' casts and
+  from matched callee prototypes (u16/u8/s16 params, a u16 return), all
+  together. Matched 020c5f50, 0207680c, 02076bb8 and 020c5758 (020c5758
+  and 020a652c can come off the guide's Still-open stack-param list). A
+  value the ROM keeps in a preheader register among the backend-hoisted
+  constants (a zero copy, x0 + w, a global pointer load) goes inline in
+  the loop body under opt_loop_invariants off, with literals passed
+  directly; the backend hoists it after any store and numbers it among the
+  hoisted temps (02050e28, 0208e6cc, 0208f100). Stack params read as *(T
+  *)&param in a loop become memory params whose loads are hoisted into the
+  preheader after i = 0 (020a652c). When the ROM rescheduled an else-arm
+  after a predicated then-arm and ours did not, swap the arms (if (c != 0)
+  {else} else {then}): the b to the join is deleted after the first
+  schedule, so the block is scheduled again (0204c124).
