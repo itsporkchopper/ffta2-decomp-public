@@ -120,9 +120,9 @@ runs, so turn both off to stop it.
   declaration searches under each set. Run it on the untouched draft and
   again on every alternative spelling: a spelling that scores worse alone
   can match after a search. Within a few diffs a sweep alone rarely helps;
-  read the asm for the cause. `--modes roles` (opt-in)
-  anneals which local holds each value, preserving behaviour; it matched
-  func_020be910.
+  read the asm. `--modes roles` anneals locals' roles safely:
+  func_020be910 matched; role splits then declaration order matched
+  func_ov011_0213dec0 (42 -> 16 -> 0).
 - Remove leftover `volatile`s one at a time (fixed four); removing an
   unused extern or local can flip a cmov or register. Search narrow types
   per local, param and return, signedness exhaustively.
@@ -860,13 +860,9 @@ runs, so turn both off to stop it.
 
 ## Still open
 
-- ROM gives the earlier-defined local or param the lower callee-saved
-  register, mwcc the reverse, or params sit below locals (run xray
-  first): func_020f2ec0, func_ov012_0213633c, func_02036f48.
 - A stack-param spill placed before/after other prologue copies (narrow
   types first; causes in research/mwccarm-spills.md): func_020c5758,
-  func_020ea9b0, func_020743ac, func_0203dde0, func_020455fc,
+  func_020ea9b0, func_020743ac, func_020455fc,
   func_020a652c.
-- Swapped spill slots for two locals: func_020c4f6c.
 - Large spill-heavy functions whose slots and callee-saved assignment
   differ throughout: func_020a6fd4, func_02072ffc.
