@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 
 typedef struct { u8 pad[0xc]; void (*wait)(u32 n); } Vt;
 typedef struct { u8 pad[0xc90c]; Vt *vt; } G;
@@ -33,7 +34,7 @@ typedef struct { u8 pad[0x10]; u16 h10; } D;
 extern u8 *func_020427d8(u32 n);
 extern void func_02009594(void *p, u32 v, u32 n);
 extern Q *func_020b4e18(u32 a, u32 k);
-extern u32 func_0207a444(O *a, G *g, L *l, u32 p5, u32 p6, u32 p7, u32 z1, u32 p8, void *buf, u32 f, u32 z2, u32 z3, u32 sz, u32 z4);
+extern u32 func_0207a444(O *a, G *g, L *l, u32 p5, u8 p6, u8 p7, u16 z1, u32 p8, void *buf, u32 f, u32 z2, u32 z3, u32 sz, u32 z4);
 extern s32 func_02048e08(u32 id);
 extern void func_0207a874(G *g, O *a, void *buf, u32 p8);
 extern void func_02072690(O *a, void *p);
@@ -43,7 +44,7 @@ extern P *func_0207b998(P *p);
 extern P *func_0207b9a0(P *p, P *q);
 extern void func_020110d0(void *a, u32 b, u32 c, void *cb, u32 d);
 extern void func_020766b0(P *p);
-extern void func_0207af50(O *a, G *g, u32 p6, u32 p7, u32 p8, void *buf);
+extern void func_0207af50(O *a, G *g, u8 p6, u8 p7, s32 p8, void *buf);
 extern void func_0207aac0(G *g, O *a, void *buf);
 extern void func_0207ad14(O *a, G *g, void *buf);
 extern void func_0207bac4(O *a);
@@ -51,11 +52,12 @@ extern void func_0201f188(void *p);
 extern s32 func_0207ba38(void *a, void *b);
 extern D data_02129a74;
 
-u32 func_0207bbfc(O *a, G *g, L *l, s32 n, u32 p5, u32 p6, u32 p7, u32 p8)
+u32 func_0207bbfc(O *a, G *g, L *l, s32 n, u32 p5, u8 p6, u8 p7, u32 p8)
 {
     u8 *buf;
     u32 found;
     s32 i;
+    s32 j;
     Q *q;
     u32 r4;
     P *s30;
@@ -113,13 +115,13 @@ c2:
         y = func_0207b998(s2c);
         goto c3;
 b3:
-        i = 0;
+        j = 0;
         goto c4;
 b4:
-        x->ent[x->cnt++] = y->ent[i];
-        i++;
+        x->ent[x->cnt++] = y->ent[j];
+        j++;
 c4:
-        if (i < y->cnt) goto b4;
+        if (j < y->cnt) goto b4;
         x->ent[4] = y->ent[4];
         x = func_0207b9a0(s30, x);
         y = func_0207b9a0(s2c, y);
