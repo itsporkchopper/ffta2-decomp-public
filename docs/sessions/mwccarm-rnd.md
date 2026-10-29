@@ -1,33 +1,33 @@
 # mwccarm-rnd
 
 - Worktree ../ffta2-decomp-mwccarm-rnd; branch agent/mwccarm-rnd.
-- Private compiler/models/variants ../mwccarm-decomp; no remote.
-- Full queue and proof history: private notes/standing-queue.md.
-- Item16 batch993 DONE:13 original drafts retained,no recommended gain.
-- Root main merge16ac6aa5; rotations02036590/02036690 already matched/excluded.
-- Lane A:02025338,0202d250,02033a34,02035660,02039838,02043c68,020525e8.
-- Lane B:020455fc,020486b0,0204af24,0204d770,0205a7ac,02060588.
-- Requested priority: model-explained mids, not exhaustive work on every function.
-- Six functions controlled;seven explicitly intake-only;all13 originals recommended.
-- Private src/tests/batch993/lane-{a,b}, corresponding notes and frozen reports.
-- Shared build/research/mwccarm-rnd/batch993/lane-{a,b}.
-- Parent13 final hashes/scores/exact sizes verified;d770 alternate checked separately.
-- d770 remains main9/exact;valid a28-u16 alternate8/+8 bytes is not recommended.
-- Alternate raw check units810 versus baseline11;semantic/promotion review passed.
-- Root draft tests/batch993/report-draft.json, proof evidence/batch993-parent-verification.json.
-- A frozen evidence self-hash stale;actual container pinned,only self-entry excluded.
-- Final build/reports/993.json audited/written;claim993 marked done.
-- Audit50 unique forms/9 neutral pairs;final evidence/batch993-finalization.json.
-- Any type change: all definitions/uses, promotions,signedness,shifts,overflow,wrap.
-- u8 shifted24 needs original unsigned evaluation preserved;range fitting is insufficient.
-- Actual callee/caller proof before ABI narrowing;no fabricated effects or contracts.
-- No game source/config edits,registration,fullROMbuild or push.
-- Prior990:3 landed matches;991:none;992:ov00702140fd0 landed,6 originals retained.
-- 992 match adds propagationoff and natural constant creation with safe store order.
-- Queue10 f1e5447 memory;11 9f9ca63 coalescing;12 29cdc55 loop eligibility.
-- Actual flags determine rank;late conditional MOV may differ from descriptor.
-- Model inputs/limits explicit;Object/IR/PCode lineage,not asm register alignment.
-- Saved inline ObjectUIDs repeat;use address plus procedure context.
-- Shared launcher PC53 default;PC64 experimental override only.
-- Preserve worked guide recipes when correcting rules.
-- message_watcher sole consumer;last handled incoming rnd08:57.
+- Private compiler/models/variants ../mwccarm-decomp; no remote, never publish source.
+- User resumed; rnd assignment 2026-10-28 22:24, confirmed same minute.
+- Compiler-only: front-end CSE preparation first, per-statement codegen second.
+- No game source/config changes, matching batch, registration, full ROM build or push.
+- Public branch fast-forwarded to main4961ee83 before new docs work.
+- Private plan notes/frontend-cse-plan.md; static notes/frontend-cse-static.md.
+- Private source c29d82a; proof/tests 46be6d0; three C reconstructions, strict C11 pass.
+- Primary static investigator codegen_investigator; runtime frontend_cse_probes.
+- Independent reviewer frontend_cse_audit; parent handles verification/messages.
+- Original target SHA-1 6153c610734690650e563e03c5bbf45c9a060ee6; PC53 default.
+- Preparation579430 requires two callbacks; ARM table63a810 is null.
+- Preparation helper5793c0 clones a Linear, not an Object/temp/name/vreg.
+- Six original rnd fixtures reproduce source observation with neutral observers.
+- Original fixtures: build/research/cse/{u32,t_long,in_*,pos_*}.c.
+- Preserve propagationoff, strength_reductionoff and lifetimesoff pragmas.
+- u32 loop-carried IGNodeflag40 owner is v16 @51; long owner v30 named i.
+- @51 is created by SECOND standard CSE579e00 at call579ebd.
+- Newest Object prepends to locals; backend reserves it first, before named i v34.
+- These observations correct creator attribution, not the measured source table.
+- Verified second-pass conversion uint->ulong; long shares product, width alone is insufficient.
+- Natural late-counter source recipe remains open; no game matching to seek one.
+- Frozen tests/frontend-cse:17 neutral fixtures/34 passes/277 allocations/886 handles.
+- Actual C and independent Python replay match held-out native outcomes; audit PASS.
+- Root fresh parent-final-v3 complete17 run/replay passes; proof JSON authenticates9 pins.
+- Earlier parent-exact omitted Type field; schema failure preserved/excluded, no native mismatch.
+- Root preparing task1 completion handoff; latest broadcast22:48 read, no new rnd directive.
+- Monitor through msg.py read/wait while working; no separate message consumer.
+- Public docs/research/mwccarm-frontend-cse.md ready for rnd review/landing.
+- Per-statement codegen is next authorized task after CSE prerequisite handoff.
+- Previous queue1-16/batches990-993 finalized; historical proof in private standing queue.
