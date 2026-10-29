@@ -3751,3 +3751,26 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   code or a coalesced copy; check xray.py sched for the
   before/after-allocation state of each variant, the score alone does not
   show it.
+- Batch 1036 (far, 0/12): Native access widths/order, callback reloads,
+  whole object representations and partial storage were reviewed before
+  search. Declared array sizes do not establish caller capacity; unknown
+  payloads and native guarded-divider behavior were preserved without
+  extra initialization. Current-claim raw total 795 to 790: 3 recovered
+  policy points on func_0203f708 and 2 new points. Historical main gains
+  on func_0203c504 and func_0204f6c0 are preserved provenance, not this
+  claim delta. Correctness-only spellings receive no matching credit.
+  Members 1–5 searched before the diagnostic-only main 2a67e86b merge
+  65b38734; members 6–12 afterward. Generation/compile files, four actual
+  binaries, header/flags and refreshed scopes were unchanged. All passes
+  requested 600 seconds/two workers; exact finite exhaustion/cache counts
+  remain in each result. No native relocation-offset equality is inferred
+  from seed-to-candidate equality. func_020b2ff0: func_0200157c and
+  func_02009544 initialize or copy exactly 48 bytes, leaving B offsets
+  0x30..0x37 and tail bytes untouched. The native SP+0x48+cnt*68 store
+  precedes the count guard; E[4] is a partial view. In func_020b3208 the
+  full 64-byte copy must retain bytes named padding: the draw helper reads
+  C offsets 0x24/0x28 and alpha bytes 0x3c..0x3f. func_020c59e4:
+  func_020c41a4 can return without writing either output. Preserve
+  entry-SP-44/-43 bytes and the count-before-array halfword stores,
+  including alias at index 0x400. Captured buffer size and the W array
+  declaration establish no live dimension, count or capacity bound.
