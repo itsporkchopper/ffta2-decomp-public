@@ -3989,3 +3989,32 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   reused dead param gets the param's low vreg (colored first like the
   ROM's count), but the param's incoming web stays in the same vreg (extra
   entry mov) (func_020486b0).
+- Batch 1042 (near, 4/4): func_ov009_02132fc0 (2 -> 0): the pre-RA
+  raw-pcode block split (>100 at an IR statement boundary) fell one
+  statement off in a long run of f(g(p, K), v) calls. Spelling each as w =
+  g(p, K); f(w, v); (also a static inline wrapper around g or f) moves the
+  split, and the ROM's mov r4,r0 / ldr const order follows. Use the xray
+  block list (pre-RA block ranges) to see where the split lands for each
+  spelling. func_ov011_02137a00 (4 -> 0): two if/else selections of a call
+  result (if (c) o = f(..A); else o = f(..B);) each become their own @N
+  temp, even under opt_lifetimes off and in goto form, so the second web
+  took a free r4. Writing them as void ternaries, c ? (o = f(..A)) : (o =
+  f(..B));, plus #pragma opt_lifetimes off makes o one vreg for both webs
+  (xray's merge what-if), r7 as in the ROM. func_ov013_02133088 (3 -> 0):
+  an entry-block param copy (mov ip,r0) scheduled after the loop-bound
+  pool load was not pre-RA pressure mode. Dropping the hand-hoisted n =
+  global and writing the global inline in the loop test and post-loop uses
+  under opt_loop_invariants off (SR off kept) lets the backend hoist the
+  load after i = 0 (lesson 2). func_ov013_02134100 (4 -> 0): the ROM
+  chains every store at function entry (G field stores and stores to three
+  other globals) with latency-1 alias edges. Our precise G stores at
+  offsets 4/8 had no edges to the other globals, so no source order worked
+  (720 interleavings brute-forced, best 10). Fix: declare the 0x20-byte G
+  as its first 8 bytes (struct of 4 u16) and reach the later fields
+  through (*(G *)&G).f. An access past the declared size aliases every
+  global (2b+w > size). With an 8-byte array declaration plus a cast for
+  every field, the entry matched but the loop's LI address numbering
+  changed; direct f0/f4 accesses had to stay. Volatile casts order
+  volatile accesses only against each other, with latency-0 edges. They do
+  not raise heights the way alias edges do, so they cannot reproduce an
+  alias-chained store schedule.

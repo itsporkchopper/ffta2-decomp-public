@@ -5,7 +5,12 @@ typedef struct { s32 f0; } H;
 typedef struct { u8 p[4]; s32 f4; } Q;
 typedef struct { u8 p[0xc]; void (*cb)(s32); } Self;
 
-extern G data_ov013_021381e0;
+/* Declared as its first 8 bytes; the later fields go through the full
+   layout G. Accesses past the declared size alias every global, which
+   keeps the ROM's store order against data_ov013_0213d16c/d14c/d168. */
+typedef struct { u16 f0; u16 f2; u16 f4; u16 f6; } G8;
+extern G8 data_ov013_021381e0;
+#define GF (*(G *)&data_ov013_021381e0)
 extern s32 data_ov013_0213d16c;
 extern s32 data_ov013_0213d14c;
 extern s32 data_ov013_0213d168;
@@ -67,15 +72,15 @@ void func_ov013_02134100(Self *self)
     s32 r8;
     s32 i;
 
-    data_ov013_021381e0.fa = func_ov013_02136b54();
-data_ov013_021381e0.f8 = 0;
-data_ov013_021381e0.f0 = 0;
-data_ov013_021381e0.f18 = 0;
-data_ov013_0213d16c = -1;
-data_ov013_0213d14c = 0;
-    data_ov013_021381e0.f1c = 0;
-    data_ov013_021381e0.fc = 0;
-    data_ov013_021381e0.f10 = 0;
+    GF.fa = func_ov013_02136b54();
+    GF.f18 = 0;
+    data_ov013_021381e0.f0 = 0;
+    GF.f8 = 0;
+    data_ov013_0213d16c = -1;
+    data_ov013_0213d14c = 0;
+    GF.f1c = 0;
+    GF.fc = 0;
+    GF.f10 = 0;
     data_ov013_021381e0.f4 = 0;
     data_ov013_0213d168 = 1;
     func_ov013_021359d4();
@@ -128,7 +133,7 @@ c0:
                 data_ov013_0213d18e = 2;
             }
             break;
-        } else if (data_ov013_0213d18c == 0 && data_ov013_021381e0.f8 >= 0x960) {
+        } else if (data_ov013_0213d18c == 0 && GF.f8 >= 0x960) {
             data_ov013_0213d18e = 3;
             func_020e0bfc(1, 0);
             break;
@@ -143,23 +148,23 @@ c0:
             self->cb(1);
             goto next;
         }
-        if (data_ov013_0213d168 == 1 && data_ov013_021381e0.f1c != 3) {
+        if (data_ov013_0213d168 == 1 && GF.f1c != 3) {
             self->cb(1);
             goto next;
         }
-        switch (data_ov013_021381e0.f1c) {
+        switch (GF.f1c) {
         case 0:
             func_020b274c(data_ov013_0213d190->f4, 1);
             func_ov013_0213320c(r7);
             break;
         case 1:
-            r7 = func_ov013_02133340(data_ov013_021381e0.f14);
+            r7 = func_ov013_02133340(GF.f14);
             break;
         case 2:
             func_ov013_021333c4();
             break;
         case 3:
-            r7 = func_ov013_021333f0(data_ov013_021381e0.f14);
+            r7 = func_ov013_021333f0(GF.f14);
             break;
         case 4:
             if (func_ov013_021334c4() != 0) data_02129a6b = 2;
