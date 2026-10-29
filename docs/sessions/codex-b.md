@@ -3,7 +3,7 @@
 Coordinator owns reviews, claims, Git, records and authorized gated landings in the 7053 worktree.
 
 - Active branch agent/codex-b; root is read-only; existing source worker and inbox listener assigned.
-- Sole claim: batch 999, twelve far functions; ten independently audited and committed, zero matches.
+- Sole claim: batch 999, twelve far functions; eleven independently audited, ten committed and eleventh source unchanged, zero matches.
 - Evidence/state: build/reports/round_990_1013/999/ and round_990_1013/state.json; all initial hashes frozen.
 - First five retain raw 239/+64, 26/exact, 34/exact, 41/exact and 33/exact; source fixes receive no score credit.
 - Sixth0205e280 uses main rnd roles18 plus free wrapping iterator; full code/relocs identical to incoming18.
@@ -26,6 +26,6 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Batch 998 landed/pushed 10a68b513d85b204ddb285313ac417c03deba4e7; golden ROM/remote/source hashes verified.
 - Its report 4c2f9343/records 0bf16b26 are final and idempotent; twelve drafts 499 to 502, no new matches.
 - Previous scopes and four owned near matches are landed; do not re-ingest historical reports.
-- Eleventh0207bbfc private scope preparation; finish999, canonical audit, ingest/prune, done and gated landing.
+- Eleventh unchanged38/exact after600.555s/21,555new; twelfth97830f18 seed149/exact approved and starting.
 - Queue currently no open work (Codex-A holds1027/1028); request Claude more work after999 before idle.
 - Session overwrite at most 40 lines. HANDOFF is main-owned. No direct full build or push.
