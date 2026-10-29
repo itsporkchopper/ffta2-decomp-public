@@ -43,7 +43,9 @@ u32 func_ov009_02132fc0(u32 a, void *p, u32 c, u32 idx)
     E *e;
     s32 i;
 
-    func_020afb64(func_020b1888(p, 0x5c), 0);
+    w = func_020b1888(p, 0x5c);
+
+    func_020afb64(w, 0);
     g = data_ov009_02134e6c;
     if (g->w1c == 0) {
         return 1;
@@ -51,23 +53,38 @@ u32 func_ov009_02132fc0(u32 a, void *p, u32 c, u32 idx)
     e = &g->e[idx];
     if (e->w0 == 0) {
         if (g->w20 != idx) {
-            func_020afb64(func_020b1888(p, 0x2c), 1);
-            func_020afb64(func_020b1888(p, 0x38), 0);
+            w = func_020b1888(p, 0x2c);
+            func_020afb64(w, 1);
+            w = func_020b1888(p, 0x38);
+            func_020afb64(w, 0);
         } else {
-            func_020afb64(func_020b1888(p, 0x2c), 0);
-            func_020afb64(func_020b1888(p, 0x38), 1);
+            w = func_020b1888(p, 0x2c);
+            func_020afb64(w, 0);
+            w = func_020b1888(p, 0x38);
+            func_020afb64(w, 1);
         }
-        func_020afb64(func_020b1888(p, 0), 0);
-        func_020afb64(func_020b1888(p, 0), 0);
-        func_020afb64(func_020b1888(p, 0x16), 0);
-        func_020afb64(func_020b1888(p, 0x44), 0);
-        func_020afb64(func_020b1888(p, 0x46), 0);
-        func_020afb64(func_020b1888(p, 0x49), 0);
-        func_020afb64(func_020b1888(p, 0x4d), 0);
-        func_020afb64(func_020b1888(p, 0x50), 0);
-        func_020afb64(func_020b1888(p, 0x53), 0);
-        func_020afb64(func_020b1888(p, 0x56), 0);
-        func_020afb64(func_020b1888(p, 0x78), 0);
+        w = func_020b1888(p, 0);
+        func_020afb64(w, 0);
+        w = func_020b1888(p, 0);
+        func_020afb64(w, 0);
+        w = func_020b1888(p, 0x16);
+        func_020afb64(w, 0);
+        w = func_020b1888(p, 0x44);
+        func_020afb64(w, 0);
+        w = func_020b1888(p, 0x46);
+        func_020afb64(w, 0);
+        w = func_020b1888(p, 0x49);
+        func_020afb64(w, 0);
+        w = func_020b1888(p, 0x4d);
+        func_020afb64(w, 0);
+        w = func_020b1888(p, 0x50);
+        func_020afb64(w, 0);
+        w = func_020b1888(p, 0x53);
+        func_020afb64(w, 0);
+        w = func_020b1888(p, 0x56);
+        func_020afb64(w, 0);
+        w = func_020b1888(p, 0x78);
+        func_020afb64(w, 0);
         w = func_020b1888(p, 0x5a);
         w->w8 &= ~0x400000;
         w = func_020b1888(p, 0x5b);
@@ -79,21 +96,34 @@ u32 func_ov009_02132fc0(u32 a, void *p, u32 c, u32 idx)
         w->w8 &= ~0x400000;
     } else {
         if (g->w20 != idx) {
-            func_020afb64(func_020b1888(p, 0), 1);
-            func_020afb64(func_020b1888(p, 0x16), 0);
+            w = func_020b1888(p, 0);
+            func_020afb64(w, 1);
+            w = func_020b1888(p, 0x16);
+            func_020afb64(w, 0);
         } else {
-            func_020afb64(func_020b1888(p, 0), 0);
-            func_020afb64(func_020b1888(p, 0x16), 1);
+            w = func_020b1888(p, 0);
+            func_020afb64(w, 0);
+            w = func_020b1888(p, 0x16);
+            func_020afb64(w, 1);
         }
-        func_020afb64(func_020b1888(p, 0x2c), 0);
-        func_020afb64(func_020b1888(p, 0x38), 0);
-        func_020afb64(func_020b1888(p, 0x44), 1);
-        func_020afb64(func_020b1888(p, 0x46), 1);
-        func_020afb64(func_020b1888(p, 0x49), 1);
-        func_020afb64(func_020b1888(p, 0x4d), 1);
-        func_020afb64(func_020b1888(p, 0x50), 1);
-        func_020afb64(func_020b1888(p, 0x53), 1);
-        func_020afb64(func_020b1888(p, 0x56), 1);
+        w = func_020b1888(p, 0x2c);
+        func_020afb64(w, 0);
+        w = func_020b1888(p, 0x38);
+        func_020afb64(w, 0);
+        w = func_020b1888(p, 0x44);
+        func_020afb64(w, 1);
+        w = func_020b1888(p, 0x46);
+        func_020afb64(w, 1);
+        w = func_020b1888(p, 0x49);
+        func_020afb64(w, 1);
+        w = func_020b1888(p, 0x4d);
+        func_020afb64(w, 1);
+        w = func_020b1888(p, 0x50);
+        func_020afb64(w, 1);
+        w = func_020b1888(p, 0x53);
+        func_020afb64(w, 1);
+        w = func_020b1888(p, 0x56);
+        func_020afb64(w, 1);
         w = func_020b1888(p, 0x78);
         if (e->h20 & 0x8000) {
             func_020afb64(w, 1);

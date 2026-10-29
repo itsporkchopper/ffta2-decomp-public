@@ -59,6 +59,7 @@ extern void func_020b278c(void *, s16, s16, u16, u16);
 extern void func_020b4c84(void *, void *, s32, s32);
 extern void func_ov011_02134c28(Self *);
 
+#pragma opt_lifetimes off
 s32 func_ov011_02137a00(Self *self) {
     In *in;
     u16 out;
@@ -112,17 +113,9 @@ s32 func_ov011_02137a00(Self *self) {
         r4 = 1;
     }
     self->f20 = r4;
-    if (r4 != 0) {
-        o = func_020b1888(self->x24, 0x15);
-    } else {
-        o = func_020b1888(self->x24, 0x10);
-    }
+    r4 != 0 ? (o = func_020b1888(self->x24, 0x15)) : (o = func_020b1888(self->x24, 0x10));
     func_020b02dc(o, func_020850f8(out, 0, 0), 0);
-    if (r4 != 0) {
-        o = func_020b1888(self->x24, 0x14);
-    } else {
-        o = func_020b1888(self->x24, 0xf);
-    }
+    r4 != 0 ? (o = func_020b1888(self->x24, 0x14)) : (o = func_020b1888(self->x24, 0xf));
     v = func_020b0b98(o);
     switch (self->w208) {
     case 0x63:
