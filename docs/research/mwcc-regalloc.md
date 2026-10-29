@@ -313,13 +313,26 @@ whether the block was scheduled again):
 | `f(8, o->b = 6, 1)` (store of a constant as argument) | yes |
 | `f(8, o->b = k, 1)` (k a parameter), `f(8, o->w = h(), 1)` | yes |
 | `o->c = o->b = 6` | yes |
-| `f(k, 0, 1)` (a parameter passed on) | yes |
+| `f(k, 0, 1)` (historical ABI unrecorded) | ABI-dependent: new r0 control coalesces literal arguments; k's copies disappear earlier (below) |
 | `o->b = 6; f(8, 6, 1)` | no |
 | `f(8, o->b = k + 1, 1)`, `o->c = o->b = k + 1`, `o->w = o->b = h()` | no |
 | `y = k + 1; o->a = y; f(y, 0, 1)` (also with the store after the call) | no |
 | `x = h(); o->b = x; f(x, 0, 1)`, `x = h(); g(x)` | no |
 | `y = x;` local copies, with or without `opt_propagation off` | no |
 | `f(8, y = k + 1, 1)`, `o->a = (y = k + 1)` (local assignment as value) | no |
+
+The original scratch fixtures were not saved. New explicit neutral controls
+with `void f3(int, int, int)` distinguish the ABI: when k is the sole parameter
+in r0, backend CSE `505100` removes its outgoing copy and `509d00` removes the
+dead incoming copy before graph coalescing. The two later `50afdd` deletions
+are the literal 0/1 argument copies. With caller `(o, k)`, k arrives in r1 and
+its incoming copy also coalesces; the outgoing r1-to-r0 move remains. These are
+new causal controls, not replays of the lost fixtures. Nonvolatile byte-store
+and chained-constant controls directly retain a copy at the first schedule,
+delete it through coalescing, and schedule the block a second time. An
+after-allocation reschedule does not mean the invalidation happened after
+coloring. Detailed phase evidence and the separate ARM VLA mechanism are in
+[the rescheduling study](mwccarm-rescheduling.md#arm-source-controls-and-the-vla-mechanism).
 
 On func_0204c124 (block 0x3bc, which the resched line says needs the
 reschedule), 16 rewrites of line 219 (a local copy of the call result, the

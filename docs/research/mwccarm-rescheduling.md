@@ -421,14 +421,14 @@ copy normally coalesces unless its higher representative is in blocked set
 `617494`. That constraint also creates conflicts with caller-list registers.
 A shared legal non-caller color can still remain. A consistent graph witness
 has blocked virtual register 16 copying r4; both can receive color 4, leaving
-`513ba6` an identity copy to delete. This is an IR/graph possibility, not a
-demonstrated C source recipe or a newly observed compiler execution.
+`513ba6` an identity copy to delete. That particular witness is a graph example;
+the source-compiled ARM mechanism below separately demonstrates the path.
 
 One blocked-set producer consumes register-backed Objects in a gated current
 statement context. An ordinary call, assignment, inline assembly or `setjmp`
 alone is not proved sufficient to create it. A separate C99 VLA control reaches
-that context and populates the blocked set, but its pointer-alias controls do
-not leave the required alias copy at coalescer entry. This establishes the
+that context and populates the blocked set, but the initial pointer-alias
+controls without a CSE-region join lose the alias copy before coalescer entry. This establishes the
 source gateway, not an ARM identity-deletion recipe.
 
 A fixed neutral C fixture does demonstrate the distinction in Thumb mode.
@@ -471,6 +471,71 @@ Assembly without a MOV does not identify which stage deleted it. The observer
 counts every relevant deletion: all three observed positive-case deletions
 occur with scheduled bit `0x8` already clear, so a first-invalidation-only
 mutation log would miss them. No earlier Thumb schedule is implied.
+
+## ARM source controls and the VLA mechanism
+
+The ordinary ARM controls below delete their scheduling-relevant copies during
+coalescing at `50afdd`. A separate C99 VLA example reaches `513ba6`, but is a
+mechanism study rather than a recipe for game source. It does not establish
+that every possible non-VLA ARM source excludes identity deletion.
+
+The VLA fixture bounds its unsigned element count to 1..16, initializes the
+first and last elements, and declares a pointer alias after the array. A real
+two-predecessor join follows alias definition and precedes its uses: the two
+arms call distinct opaque functions. A later call uses the alias, followed by
+reads through both alias and array. Recorded options enable C99 and exceptions
+and disable frontend propagation, common-subexpression elimination and lifetime
+splitting; individual option necessity has not been established.
+
+Without the join, backend CSE `505100` forwards alias uses and `509d00` removes
+the dead alias copy before the first graph scan. The post-definition join
+starts a separate CSE region and preserves those uses. Earlier coalescing maps
+the allocation-result register into the array's register 21. The final rebuilt
+graph retains a copy from register 21 to alias register 20: the higher root 21
+is blocked, while the endpoints have no interference edge. Both receive r4,
+and the same surviving PCode is deleted at `513ba6`. A two-join control also
+succeeds with r5; a join only before definition does not. Two joins are thus
+unnecessary in this measured fixture. Four fixed cases and two fresh parent
+controls give six neutral ELF pairs and three identity-deletion observations.
+
+Three requested non-VLA controls use the same enabled C99/exception gates:
+an address-taken scalar passed to an unknown function, an escaping fixed-size
+array, and a struct copy whose address escapes. Each invokes the context helper
+with a null list. None supplies special effect-8 register operands, inserts
+into `617494`, or produces an identity deletion. Addressed scalar/array/struct
+Objects have register number -1; a separate pointer alias can have a register
+without acquiring the context constraint. These are three bounded negatives,
+not closure of all source contexts or aliased writers. The VLA route remains
+the only demonstrated ARM source gateway in this investigation.
+
+The original register-allocation table's scratch sources were not retained.
+New causal controls therefore specify the caller ABI explicitly and use
+`void f3(int, int, int)`:
+
+| Source / caller ABI | Actual copy history |
+|---|---|
+|`f3(k, 0, 1)`, sole parameter k in r0|Early `505100` removes the outgoing k-to-r0 copy; `509d00` removes the dead incoming copy. The two `50afdd` deletions belong to literal arguments 0 and 1, into r1 and r2.|
+|`f3(k, 0, 1)`, caller `(o, k)` with k in r1|Coalescing additionally deletes the incoming r1-to-k copy. The outgoing r1-to-r0 copy remains because its endpoints interfere.|
+|`f3(8, o->b = 6, 1)` with nonvolatile byte field b|An eligible copy is present at the first schedule; later `50afdd` deletion clears block flags `0xC` to `0x4`, and the same block is scheduled again.|
+|`o->c = o->b = 6` with nonvolatile byte fields|The same first-schedule/copy/union-deletion/second-schedule sequence occurs.|
+|Split constant-store controls|No corresponding union deletion clears scheduled bit `0x8`; their observed union deletions find it already clear.|
+
+The byte fields in these controls occupy offsets zero and one. Direct hooks
+observe both actual scheduler calls, first with coloring active and then after
+color rewriting with coloring inactive. The copy's exact identity is retained
+through the first schedule and coalescer deletion and is absent from the
+second schedule. Thus an after-allocation reschedule can follow invalidation
+during coalescing, before assigned-color rewriting.
+
+Byte-store forwarding removes the intermediate reload before the first
+schedule. Its observed `58d939` constructor returns an AND-with-`0xff`
+instruction; the eventual copy has a different PCode identity. The intervening
+AND-to-copy producer is not established by these observations. In particular,
+the alternative `58daf3` direct-copy constructor has zero hits in these byte
+controls. Complete original/observer ELF pairs, source pins, native CALL bytes,
+phase records and independent audits remain private. Volatile assignment
+controls are separate: their extra reloads prevent treating them as equivalent
+access sequences to split stores.
 
 ## Associating observed changes with their current block
 
