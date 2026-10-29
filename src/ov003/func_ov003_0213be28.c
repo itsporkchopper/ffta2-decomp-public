@@ -20,7 +20,6 @@ extern void func_ov003_0213bd30(s32 *o);
 #define G data_ov003_0213f0a0
 
 #pragma opt_strength_reduction off
-#pragma opt_lifetimes off
 s32 func_ov003_0213be28(u32 keys, u32 keys2, u16 *flag, s32 off, s32 *out, s32 val) {
     s32 i;
     s32 bestDist = 0x7fffffff;
@@ -32,10 +31,10 @@ s32 func_ov003_0213be28(u32 keys, u32 keys2, u16 *flag, s32 off, s32 *out, s32 v
     i = 0;
     goto lc;
 lb:
-    if (func_ov003_0213c4e0(off + i) != 0) {
+    if (func_ov003_0213c4e0((s32)((u32)off + (u32)i)) != 0) {
         It *it = &G->items[i];
-        s32 dx = cx / 4096 - it->x;
-        s32 dy = cy / 4096 - it->y;
+        s32 dx = (s32)((u32)(cx / 4096) - (u32)it->x);
+        s32 dy = (s32)((u32)(cy / 4096) - (u32)it->y);
         s32 d = dx * dx + dy * dy;
         if (d < bestDist && d < 400) {
             best = i;
@@ -51,14 +50,14 @@ lc:
         if ((*flag & 2) != 0) {
             i = 1;
             G->cur = val;
-            *flag = 0;
+            *(volatile u16 *)flag = 0;
         } else if ((keys2 & 0x100) != 0) {
             s32 idx = G->cur;
             for (;;) {
                 idx++;
                 if (idx >= G->n) idx = 0;
                 if (G->cur == idx) break;
-                if (func_ov003_0213bdb8(G->items[idx].f14) != 0 && func_ov003_0213c4e0(off + idx) != 0) {
+                if (func_ov003_0213bdb8(G->items[idx].f14) != 0 && func_ov003_0213c4e0((s32)((u32)off + (u32)idx)) != 0) {
                     i = 1;
                     break;
                 }
@@ -68,9 +67,9 @@ lc:
             s32 idx = G->cur;
             for (;;) {
                 idx--;
-                if (idx < 0) idx = (s16)(G->n - 1);
+                if (idx < 0) idx = (s16)((u32)G->n - 1u);
                 if (G->cur == idx) break;
-                if (func_ov003_0213bdb8(G->items[idx].f14) != 0 && func_ov003_0213c4e0(off + idx) != 0) {
+                if (func_ov003_0213bdb8(G->items[idx].f14) != 0 && func_ov003_0213c4e0((s32)((u32)off + (u32)idx)) != 0) {
                     i = 1;
                     break;
                 }
@@ -81,8 +80,8 @@ lc:
         if ((keys & 0xf0) != 0) *out = 1;
         {
             s32 c = G->cur;
-            o[1] = G->items[c].x << 12;
-            o[2] = G->items[c].y << 12;
+            o[1] = (s32)((u32)G->items[c].x << 12);
+            o[2] = (s32)((u32)G->items[c].y << 12);
             G->hov = c;
             G->sel = c;
         }
@@ -92,17 +91,17 @@ lc:
         i = 0;
         if ((keys & 0x40) != 0) {
             i = 1;
-            o[2] -= 0x3000;
+            o[2] = (s32)((u32)o[2] - 0x3000u);
         } else if ((keys & 0x80) != 0) {
-            o[2] += 0x3000;
+            o[2] = (s32)((u32)o[2] + 0x3000u);
             i = 1;
         }
         if ((keys & 0x10) != 0) {
             i = 1;
-            o[1] += 0x3000;
+            o[1] = (s32)((u32)o[1] + 0x3000u);
         } else if ((keys & 0x20) != 0) {
             i = 1;
-            o[1] -= 0x3000;
+            o[1] = (s32)((u32)o[1] - 0x3000u);
         }
         if (best != -1) {
             if (bestDist < 100) G->sel = best;
@@ -118,24 +117,24 @@ lc:
                 It *it = &G->items[best];
                 s32 snapy = it->y;
                 s32 snapx = it->x;
-                o[1] = snapx << 12;
-                o[2] = snapy << 12;
+                o[1] = (s32)((u32)snapx << 12);
+                o[2] = (s32)((u32)snapy << 12);
                 G->spd = 0;
                 G->cur = best;
                 G->hov = best;
             } else if (bestDist < 400) {
                 It *it = &G->items[best];
                 s32 tx = it->x;
-                s32 txf = tx << 12;
+                s32 txf = (s32)((u32)tx << 12);
                 s32 ty = it->y;
                 s32 ox = o[1];
-                s32 dxf = (tx << 12) - ox;
-                s32 dyf = (ty << 12) - o[2];
+                s32 dxf = (s32)(((u32)(s32)((u32)tx << 12)) - (u32)ox);
+                s32 dyf = ((s32)((u32)ty << 12)) - o[2];
                 s32 ddx = dxf / 4096;
                 if (ddx == 0) {
                     o[1] = txf;
                 } else {
-                    o[1] = ox + (dxf * G->spd) / 4096;
+                    o[1] = (s32)((u32)ox + (u32)((s32)((u32)dxf * (u32)G->spd) / 4096));
                     if (dxf < 0) {
                         if (o[1] <= txf) o[1] = txf;
                     } else {
@@ -143,20 +142,20 @@ lc:
                     }
                 }
                 if (dyf / 4096 == 0) {
-                    o[2] = (ty << 12);
+                    o[2] = ((s32)((u32)ty << 12));
                 } else {
                     s32 oy = o[2];
-                    o[2] = oy + (dyf * G->spd) / 4096;
+                    o[2] = (s32)((u32)oy + (u32)((s32)((u32)dyf * (u32)G->spd) / 4096));
                     if (dyf < 0) {
-                        if (o[2] <= (ty << 12)) o[2] = (ty << 12);
+                        if (o[2] <= ((s32)((u32)ty << 12))) o[2] = ((s32)((u32)ty << 12));
                     } else {
-                        if (o[2] >= (ty << 12)) o[2] = (ty << 12);
+                        if (o[2] >= ((s32)((u32)ty << 12))) o[2] = ((s32)((u32)ty << 12));
                     }
                 }
                 if (i == 0) {
-                    G->spd += 0x88;
+                    G->spd = (s32)((u32)G->spd + 0x88u);
                 } else {
-                    G->spd -= 0x88;
+                    G->spd = (s32)((u32)G->spd - 0x88u);
                     if (G->spd < 0) G->spd = 0;
                 }
             } else {
