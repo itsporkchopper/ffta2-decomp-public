@@ -3822,3 +3822,28 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   capturedatcompletion only. OriginalMWCC/DLLs/runtime/tools/seed hashes
   bound. a300 exceptional sqrt r4clobber and unordered_fls/BLO path
   preserved bynativeidentity, no genericABI assumption.
+- Batch 1038 (far, 0/10): All ten authoritative far functions completed
+  their own reviewed default search with a 600-second budget and two
+  workers. Raw total 542 to 535: seven new points on ov011_021376b0, zero
+  historical recovery points and zero new MATCH. Existing size +4 on
+  ov007_0213df34 remains; all other sizes are exact. Actual elapsed times,
+  new/reused counts, raw versus weighted cost and normal finite
+  completions are retained in per-function evidence. The fifth function
+  also completed an approved roles pass on a code-identical safe spelling.
+  A no-op cast-collapse counterexample was rejected before search:
+  deleting an inner byte-pointer cast changed pointer arithmetic. The
+  selected volatile Ent field view preserves every cast and initialized
+  declaration, including final tidy. Own pointer types only; normal roles
+  completion was 585.487 seconds with a 15-second tidy reserve. Default
+  historical artifacts remain immutable and selected fifth
+  validation/closure are nested roles evidence. Preserve native
+  partial-storage geometry and mutable reloads: acceptance guards do not
+  filter scored variants or replace full ABI/value/alias review. Examples
+  include five-of-eight initialized bytes, unbounded signed table/group
+  counts and signed-halfword wrap before a second compare. No new
+  initialization, capacity/const/quiescence promise or field/ABI narrowing
+  was adopted. All owned jobs are closed. Nineteen tools and four runtime
+  hashes were fixed across the batch; the incoming documentation-only
+  merge changed no generator, compiler, header, flags or native inputs.
+  Complete incoming object identity is not native byte/relocation-offset
+  identity.

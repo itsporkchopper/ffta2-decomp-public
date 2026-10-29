@@ -56,7 +56,7 @@ s32 func_ov011_021399fc(Obj *o, void *h, u32 a2, u32 idx)
     Slot *e;
     Wf *w;
     void *p;
-    Ent *ent;
+    volatile Ent *ent;
     u8 *s;
     s32 v;
 

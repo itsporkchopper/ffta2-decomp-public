@@ -3,9 +3,9 @@
 typedef struct { u32 a; u8 *p; u8 *q; } G;
 typedef struct { s8 active; u8 pad[3]; s32 x, velocity, delay; } N;
 typedef struct { u32 heads[4]; s8 active; u8 pad11; s8 count; u8 pad13[5]; N nodes[16]; } E;
-extern G data_ov004_0213e0c8;
-extern s8 data_ov004_0213dd80[];
-extern s8 data_021318a6[];
+extern G (data_ov004_0213e0c8);
+extern s8 (data_ov004_0213dd80[]);
+extern s8 (data_021318a6[]);
 extern s32 _s32_div_f(s32, s32);
 extern u8 *func_020b1084(void *a, u32 b, s32 c, void *d);
 extern u8 *func_020b1888(void *a, s32 b);
@@ -46,7 +46,7 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
             r = func_020b1084(self + 0x24, arg, 0, self);
         }
         t = func_020b1888(self + 0x24, 0x1e);
-        W32(0x9a4) = *(s16 *)(t + 0xc);
+        *(volatile s32 *)(Q + 0x9a4) = *(s16 *)(t + 0xc);
         func_020b278c(self, *(s16 *)(r + 4), *(s16 *)(r + 6), *(u16 *)(r + 8), *(u16 *)(r + 0xa));
         if (self != 0) self[0x6b] = 1;
         func_020b25c8(self);

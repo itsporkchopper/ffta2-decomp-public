@@ -11,7 +11,7 @@ typedef struct {
     u8 cnt3;
     u8 arr[2];
 } R;
-extern u32 data_ov007_02142970[];
+extern u32 (data_ov007_02142970[]);
 extern u8 *func_020cb288(u32 a);
 extern void func_02009594(void *p, u32 v, u32 n);
 extern s32 func_020f4f40(u32 a, u32 b);
@@ -85,7 +85,7 @@ u32 func_ov007_0213df34(u32 a, void *out, s32 flag)
     }
 e2:
     i = 0;
-    r.cnt3 = 0;
+    *(volatile u8 *)&r.cnt3 = 0;
     s[0] = d[0x2f];
     s[1] = d[0x30];
     goto c3;
