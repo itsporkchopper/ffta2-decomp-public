@@ -3789,3 +3789,22 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   entry-SP-44/-43 bytes and the count-before-array halfword stores,
   including alias at index 0x400. Captured buffer size and the W array
   declaration establish no live dimension, count or capacity bound.
+- Batch 1037 (far, 0/12): Batch baseline 893 to selected total 827: 62 new
+  points and four historical policy-recovery points, two each on the known
+  blend twins. Earlier external gains already in the batch baseline are
+  preserved without new credit. Each member received its own required
+  default search; the eleventh also received a separately approved roles
+  pass with distinct seed, capture, output and closure. Native conditional
+  payloads, fullword ABI, complete relocation payloads, callbacks and
+  partial storage were reviewed. Declared local/heap array sizes do not
+  establish capacity. No arbitrary initialization, bounds, const,
+  disjointness or quiescence assumption was added. The ninth
+  unsupported-mode register gap and other inherited unmatched
+  layout/reload limits remain explicit. Roles mode can reorder initialized
+  top declarations even when their webs are pinned. Splitting top
+  initializers into ordered assignments preserved code while keeping top
+  declarations uninitialized through emission, hoisting and sinking.
+  Default freeze does not constrain roles; actual web/holder types and
+  rebuilt scopes were reviewed, with own pointer types only. Original
+  guard failures, rejected/duplicate probes and historical completed runs
+  remain immutable.
