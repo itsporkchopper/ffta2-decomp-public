@@ -321,6 +321,7 @@ def parse(text: str):
     last_x = None
     sched = []           # scheduled blocks seen since the last Z
     owner = {}           # pcode ptr -> the scheduled block it was last in
+    by_block = {}        # Block ptr -> its last schedule
     cur = None
     last_ptr = None
     for line in text.splitlines():
@@ -333,7 +334,7 @@ def parse(text: str):
             cur = p
         elif tag == "Z":
             cur = Final(rest)
-            cur.blocks, sched, owner = sched, [], {}
+            cur.blocks, sched, owner, by_block = sched, [], {}, {}
             finals.append(cur)
         elif tag == "D":
             f = rest.split()
@@ -356,13 +357,17 @@ def parse(text: str):
                                   rank=int(rank), press=int(press)))
             sched[-1]["decisions"].append(dict(cycle=int(f[0]), pressure=int(f[1]), cands=cands,
                                                chosen=int(chosen, 16)))
+        elif tag == "Y":
+            by_block[int(rest, 16)] = sched[-1]
         elif tag == "O":
             sched[-1]["order"] = [int(x, 16) for x in rest.split()]
             for x in sched[-1]["order"]:
                 owner[x] = sched[-1]
         elif tag == "M":
-            op, site, pc, anchor, coloring, via = rest.split()
-            b = owner.get(int(anchor, 16) or int(pc, 16))
+            op, site, pc, anchor, coloring, via, block = rest.split()
+            # By pcode; a pcode added after its block's schedule without
+            # rescheduling it (an appended branch) by the block.
+            b = owner.get(int(anchor, 16) or int(pc, 16)) or by_block.get(int(block, 16))
             if b is not None:
                 b.setdefault("changes", []).append(dict(op=op, site=int(site, 16) - 5, pcode=int(pc, 16),
                                                         coloring=int(coloring), via=int(via, 16)))
