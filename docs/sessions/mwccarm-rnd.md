@@ -1,31 +1,32 @@
-# mwccarm-rnd restart handoff
+# mwccarm-rnd current state
 
-- User requested a handoff before restarting/clearing this session,2026-10-29.
-- READ FIRST: /Users/jocole/misc-repos/mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
-- Full private handoff committed195c35c; native zero audit snapshots e8678b4.
-- Game worktree ../ffta2-decomp-mwccarm-rnd, branch agent/mwccarm-rnd; docs only.
-- Private compiler repo ../mwccarm-decomp, branch main, no remote; never publish source.
-- Identity/message address mwccarm-rnd; coordinator rnd. Read msgs on restart.
-- Last rnd directive15:01: constant-register docs landed; continue task2.
-- Task1 CSE done: private c29d82a/46be6d0, public fa0b060d landed.
-- Early u32counter is second-CSE conversion, not preparation579430; late recipe open.
-- Zero reuse done within boundary: cec63c4/8fd54af, public27ad0380 landed.
-- Zero proof9neutralpairs/162supported/3reuse;651unsupported; independent auditPASS.
-- Active task2: per-node emission plus all post-first-schedule mutation callers.
-- Emission saved UNTRACKED: src/tests/codegen-statement, notes/codegen-emission.md.
-- Root14neutralpairs/26C+Pythonplans/fourtestsPASS; independent source audit still needed.
-- Inventory117ENode slots/256FNode kinds; only11ENode ops dynamically covered.
-- Complete operands/first-schedule lists are observations, not arbitrary-source predictions.
-- Reschedule saved UNTRACKED: src/tests/postra-reschedule, notes/postra-reschedule.md.
-- Root parent-v4:7neutralTUs/1055helperoutputs/256schedules;11testsPASS.
-- fold587250:153callbacks/2folds; root complete-output replayPASS.
-- New58c2 proof:313callbacks/4merges/8deletions;7neutralpairs; root offline verifierPASS.
-- Canonical58c2proof tests/postra-reschedule/peephole58c2/frozen-v5; fresh audit needed.
-- Mainhook/include changed fromv4 to closed-aliasv5; preserve versioned input hashes.
-- Full caller/predicate/typed-writer/computed-target completeness is NOT finished.
-- Follow concrete remaining checklist in notes/postra-reschedule.md after fresh audits.
-- Do not git clean/reset private repo: pending deliverables are intentionally untracked.
-- No owned probes/message waits active at checkpoint; workers completed/errored, not running.
-- Recreate investigation agents after restart; old agent IDs need not survive.
-- No game matching/search/scoring/adoption/config registration/full ROM build/push.
-- Read regular msgs; commit private source/proofs separately, public prose only; coordinate rnd.
+- Identity mwccarm-rnd; coordinator rnd; resumed 2026-10-29.
+- Full private handoff: ../mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
+- Public agent/mwccarm-rnd: docs only; no game adoption/config/build/push.
+- Private compiler repo has no remote; preserve all untracked files.
+- Task 1 CSE/constant-register work landed before restart. Task 2 remains open.
+- Emission independent audit PASS; source 61f2ee8/proof 90f1e99; public 84aade1b landed.
+- Parent 14 complete ELF pairs and 4 emitter tests PASS.
+- Audit found reversed58be10 ADD/JB loadmultiple safety in saved v5.
+- V5 source/pins preserved; original313 calls never hit that branch.
+- Corrected v6 source 83aea60/proof c125ff9: 313 callbacks/4 merges/8 deletions,
+  7 old pairs plus 10 native controls/7 modeled/3 malformed Unsupported/1 new pair.
+- Boundary 11 tests and v6 three tests PASS; strict raw-bound proof PASS.
+- Public b20a4805 landed: frame/tail/prepend11, allocator8, branchCFG23 sites.
+- Operand order resolved by stages; private a61b233, public 37354407/077da56f landed.
+- Guide plain wording belongs to integrator; full native rule in research doc.
+- Private ef01b3d/public 98bddfa5: CSE siblings, 216 registrations/60 callbacks/8 chains.
+- Private 78de0d1/public 47a58b75: 12 typed preserving writes, 4 fresh zeroing paths,
+  26 bounded tables/362 slots closing all 60 callback LOCAL CFGs,58 helper paths.
+- Private f24a9b8/public a5bfda56: four census sites,late emitters,three callbacks,
+  copy-deletion distinction and independent parser-attribution evidence.
+- Census 4fcca3 frame-offset expansion; 58daf3 store-to-load forwarding;
+  508ce3 loop motion/conversion hoist;586c19 add/sub address folding.
+- All 5 apparent unlogged reschedules were parser issues; explicit current Block
+  must beat stale PCode ownership. Rnd fixed main 223e392c; 0 unexplained in sample.
+- Sufficient C source recipe for 513ba6 vs 50afdd remains unproved; IR witness saved.
+- Full callback semantics,upstream IR/alias/frame facts,aliased/wider writers and
+  external computed effects remain open. No complete all-callers/source predictor.
+- Final tools/selftest PASS on both 3.9 runs; public changes remain docs-only.
+- Partial phase checkpoints preserved privately; do not repeat completed probes.
+- No owned worker/probe active. Read rnd messages before next work.
