@@ -302,7 +302,15 @@ block ours scheduled once, its first-schedule order for one ours scheduled
 again). Batch 1029's six cases: func_0204c124 needs the reschedule;
 func_0207680c and func_020c5f50 are in our first schedule's order (ours
 reschedules because of a spill reload, 0x526dc0); func_02076bb8,
-func_02041130 and func_020a652c are neither.
+func_02041130 and func_020a652c are neither. Batch 1040 matched the first
+two without stopping the reschedule: with the spilled variables and the
+callee parameters they pass declared u8, the after-allocation DAG gains
+edges among the stack slots (func_0207680c: store #68 -> store #64 ->
+reload #68) and that schedule is the ROM's. `resched:` now tries a
+reschedule with each block's stack loads/stores kept in program order and
+says so when it gives the ROM's order exactly (both drafts; 3 of 77
+rescheduled blocks in the census sample). Why the narrow slots get those
+edges is not established.
 
 Which source forms leave such a copy (2026-10-28, synthetic one-block
 functions, `-O4,p`; counted: pre-allocation pcode deleted later, and
