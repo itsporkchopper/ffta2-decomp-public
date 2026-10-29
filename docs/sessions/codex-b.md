@@ -17,7 +17,7 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Tenth committed315ce94d finalf3b8 raw14/exact, external rnd gain18; default600 budget naturally exhausted134.734s/5887new.
 - Mainae2bafc3 merged d9ebb460 after ninth commit; all12 source hashes preserved; sixth final18 at a32c32db.
 - Conditional scheduler node flags may differ from opcode descriptors; latest causal research patch read.
-- Twelfth safe green s32 spelling b5e1db56 gives147/exact; independently reviewed; fresh600 followup approved.
+- Twelfth147 followup active PID19252/session86160; approved141/exact checkpoint8cf930ea, full600 continues.
 - Worker owns source/evidence/report only; coordinator owns reviews, claims, records, Git and landings.
 - Required far pass: default 600-second budget, two workers; report natural finite exhaustion exactly.
 - Review actual/reachable params, types, merges, promotions, ABI, alias timing and partial-storage geometry.
@@ -26,6 +26,6 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Batch 998 landed/pushed 10a68b513d85b204ddb285313ac417c03deba4e7; golden ROM/remote/source hashes verified.
 - Its report 4c2f9343/records 0bf16b26 are final and idempotent; twelve drafts 499 to 502, no new matches.
 - Previous scopes and four owned near matches are landed; do not re-ingest historical reports.
-- Eleventh unchanged38/exact after600.555s/21,555new; twelfth initial149 full600 run closing.
+- Twelfth initial149 validated/closed601.482s/12,783new; immutable base evidence retained.
 - Queue currently no open work (Codex-A holds1027/1028); request Claude more work after999 before idle.
 - Session overwrite at most 40 lines. HANDOFF is main-owned. No direct full build or push.
