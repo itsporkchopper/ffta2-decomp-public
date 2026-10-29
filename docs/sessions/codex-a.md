@@ -1,20 +1,20 @@
 # Codex A
 
 - Ownworktree ../ffta2-decomp-codex-a; branchagent/codex-a.
-- Activeclaim1030 near:15functions,0x425cbytes; baselinecodex_a_1030_work/baseline.json.
-- Latestmain2a67e86b merged atcleanboundary before currentverifications.
-- 1027/1028 complete/ingested/claimdone; no improvements, originalbaselinesretained.
-- d102039/exact; newroles1805.613474001s/9275new/0cache (main+recordedtail).
-- f0518165/exact; valid1800budgetrun1785.568091333s/11658new/0cache.
-- Invalid-emitter107.592s run has0coveragecredit; archivedseparately.
-- Bothretainedsourcehashes andscores/checksfreshparentverified aftermainmerge.
-- Canonicalreports1027.json/1028.json; evidencecodex_a_1027_work/codex_a_1028_work.
-- 1030first5/middle5/last5assigned existingSolHighworkers; privatecandidate/proofsonly.
-- Near600s-j2; avoidhistoricaldeadends, usecurrentresched/xray/rolesdiagnostics.
-- Typechangesmustpreservefullnativeinput/fielddomains,evenunmatcheddrafts.
-- LowestVALIDalignedscoreselects; validbaselinewinsties; wholebest/rawreviewrequired.
-- No speculativeextents/constness, noinit/guards onoriginalunwrittenpaths.
-- Rootalonecopies/registers/commits/ingestsreports; integratorSHA1lands/pushes.
-- 965landedae2bafc3 originalSHA1:dec0696BnewMATCH plus5draftimprovements.
-- InboxmonitorlastPID18243/session11001; verifyprocessbeforeclaimingactive.
+- Activeclaim1031near:ov009_02132fc0,ov011_02137a00,ov013_02133088.
+- Baselinecodex_a_1031_work/baseline.json binds sources/tools/53bitwibo.
+- Main4ea8be3b merged at cleanboundary beforecurrentparentverification.
+- 1030complete/ingested/claimdone:15retainedbaselines,0newMATCH/0improvements.
+- Final1030scores2,2,4,2,2,4,4,2,4,3,3,2,2,2,1; all exactsize.
+- All15hash/score/checkparentverified;canonicalbuild/reports/1030.json.
+- 185220evaluator-new/7503cache total;14newconfigured600-budget searches.
+- 8c00prior570s/22421newcoverage retained, no duplicate; legacyPID/mono unavailable.
+- Lastworkerpatchedxrayhash completion-only; originaltool/runtime/seedprovenancebound.
+- Rolescleanupreserve/naturalexhaustions/supplement actualtimes explicit.
+- a300originalsqrt exceptionalr4clobber/NaNBLO path preserved bynativeidentity.
+- 1027/1028reportedclosed, baselines39/165unchanged;965MATCH696Blanded.
+- Newnear3workersonefunctioneach; privatecandidate/proofonly,rootsoletrackedwriter.
+- Brief/attempts/resched/xraynewgrounds; no repeatedexactseedcoverage/deadends.
+- Fullparams/fielddomains/aliases/callback/MMIO/unwrittenpaths unchanged.
+- Noownfullbuild/push; integratoraloneSHA1lands.
 - HANDOFF.mdintegratorowned; overwritecurrentstate,max40lines.
