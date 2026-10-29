@@ -3751,3 +3751,18 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   code or a coalesced copy; check xray.py sched for the
   before/after-allocation state of each variant, the score alone does not
   show it.
+- Batch 1027 (far-big, 0/1): Same-type-only roles coverage left nestedadd
+  countercoalescing unresolved; valid unchanged baseline39/exact retained.
+  Mainrun1785.659801792s/9180new plus recorded19.953672209s/95new
+  supplement,1805.613474001s/9275new total,0cache. No new matches or
+  tracked source changes; prior old spellings not repeated. Fresh parent
+  currenthash/score/check agrees after mainmerge; historical worker
+  seed/tool/runtime and closure proofs remain separate from current-tool
+  verification.
+- Batch 1028 (far-big, 0/1): Same-type roles did not improve165;
+  raw/weighted/seed/current nativecode and relocations agree,
+  originalbaseline retained. No source change or registration. Private
+  parser seed corrected g=(G*)(u32)g to g=(G*)((u32)g) for cflow
+  rendering; rejected invalid-emitter search retains separate evidence, no
+  inventedcoverage. Validrequired1800-budget run actual1785.568s reported
+  honestly.
