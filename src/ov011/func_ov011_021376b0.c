@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 
 typedef struct {
     s16 h0;
@@ -38,18 +39,17 @@ extern u8 func_ov011_02137600(Self *);
 extern s32 func_020e0bfc(s32, s32);
 
 s32 func_ov011_021376b0(Self *self) {
+    s32 r;
     u32 l10;
+    u32 x;
     L8 l8;
-    u8 buf[100];
     u8 *o = func_ov011_021345dc(self);
     Tab *tab = self->tab;
     Ent *p;
-    u32 a10;
-    u32 x;
-    s32 k;
     s32 i;
-    u32 sel;
-    s32 r;
+    u32 a10;
+    u8 buf[100];
+    s32 k;
     u32 a5;
     tab->h0 = 0;
     switch (self->w208) {
@@ -99,11 +99,11 @@ s32 func_ov011_021376b0(Self *self) {
     }
 done:
     func_0208a780(buf, tab->w, 4, tab->h2, func_ov011_02137674);
-    sel = func_ov011_02137600(self);
+    a10 = func_ov011_02137600(self);
     i = 0;
     goto c2;
 b2:
-    if (sel == tab->w[i]) {
+    if (a10 == tab->w[i]) {
         tab->h0 = i;
         goto fin;
     }
