@@ -108,7 +108,7 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
     if (f4) {
         s32 m2 = -1;
         ang = (u16)(0x10000 - ang);
-        ty = (s32)((u32)ty * (u32)m2);
+        ty = ty * m2;
     }
     i = (ang >> 4) * 2;
     *(vu32 *)0x4000470 = tx;
@@ -154,11 +154,8 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
     vv[3][2] = k2;
     z = (s16)(v->z + ((s16 *)x->f8)[2]);
     vv[1][2] = k2;
-    if (cnt > 0) {
-        u32 byte_off;
-        byte_off = k2;
-        do {
-        en = (Ent *)((u8 *)x->f4 + 4 + byte_off);
+    if (cnt > 0) do {
+        en = (Ent *)((u8 *)x->f4 + 4 + k2 * 8);
         d.f8c = (s32)(x->f10 + off);
         d.f78 = func_0203f6f0(en->w);
         d.f7c = func_0203f6fc(en->h);
@@ -232,9 +229,7 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
         off = (s32)((u32)off + (u32)(en->w * en->h));
         func_ov000_01ffb8bc(&d, 0, pts, col, vv, p2);
         k2++;
-        byte_off += 8u;
-        } while (k2 < cnt);
-    }
+    } while (k2 < cnt);
     p2 = (s32)((u32)p2 + 1);
     *(vu32 *)0x4000448 = 1;
     if (p2 > 0x14) p2 = 0x11;
