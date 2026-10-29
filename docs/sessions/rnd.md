@@ -35,8 +35,6 @@ Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
   mwccarm-constant-registers.md. Next: land its write-up, link it from
   mwcc-regalloc.md, turn it into a brief `resched:` prediction.
 - Open: a source form numbering a loop counter late (func_020264fc,
-  func_020d1020). Forcing a reschedule: only mwcc-regalloc.md's copy-table
-  forms work (none fit func_0204c124).
-- Roles fixed 2026-10-29 (casts before pointer arithmetic, initializer
-  order; codex-b's reports). Searches overrunning `--time` were the Mac
-  sleeping (monotonic clock): run long batches under `caffeinate -is`.
+  func_020d1020); forcing a reschedule (only mwcc-regalloc.md's copy-table
+  forms work). Roles fixed 2026-10-29 (casts, initializer order). Searches
+  overrunning `--time` were the Mac asleep: use `caffeinate -is`.
