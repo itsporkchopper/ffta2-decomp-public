@@ -626,11 +626,13 @@ Layouts used (sp1p5):
   +0x2c flags (1 spilled, 2 pushed, 4 coalesced, 0x200 register pair),
   +0x2e degree, +0x32 edge list (edge: +4/+8 next for the lower/higher
   end, +0xc low vreg, +0xe high vreg).
-- PCode: +0 next, +4 prev, +8 block, +0x24 byte offset in the final code,
+- PCode: +0 next, +4 prev, +8 block, +0x24 cached byte offset,
   +0x28 opcode, +0x2a condition (0xe = AL), +0x2c argc, +0x2e args of 0xe
   bytes (kind 0 = register, class, effect 1 read / 2 write / 4 last use,
-  reg). The same PCode objects survive coloring, scheduling and peephole,
-  so a final instruction's offset maps back to its virtual registers.
+  reg). A surviving PCode object can connect virtual and physical operands,
+  but later passes can replace objects. The +0x24 offset can also be stale
+  after adjacent instructions move; validate final order and encoded bytes
+  before mapping an instruction address back to a virtual register.
 - Object: +8 HashNameNode*, name string at +0xa.
 - PCodeBlock: +0 next, +0x14 first pcode, +0x1c index.
 
@@ -685,4 +687,39 @@ The copy is numbered among the first vregs (v16-v20 of 16-92) whether the
 loop is at the top level, inside an `if`, inside a `switch` case, in an
 inner block or in a `static inline` helper. So a late counter number in the ROM
 does not come from any of these forms.
+
+Further neutral controls (mwccarm-rnd, 2026-10-29) separate retaining three
+products from making the counter late:
+
+| Control | Actual products | Counter and remaining later persistent values |
+|---|---|---|
+| Signed/unsigned 64-bit counter with index narrowing | 1 | The counter reserves v30/v31 and remains earlier than computed values |
+| CSE off, one used byte-offset holder | 3 | Counter v17/r9; three array bases and three stored-zero values remain later |
+| Three used array-base holders, default propagation | 3 | Counter v20/r6; three stored-zero values remain later |
+| Same holders, propagation off, one or three named zeros | 3 | Counter v21/r5 or v23/r5; the DD base and a persistent stride value remain later |
+| One additional used DD-base holder, propagation off | 3 | Counter v22/r4; the named DD base is v16, while the stride remains v42/r11 |
+
+The 64-bit fixtures each exercise fourteen actual rejected narrowing candidates;
+the parent multiplication still shares. The offset control has one actual counter
+web feeding all three products. Its stored zeros capture the initial zero before
+the loop; the backedge bypasses those captures. The fresh canonical CSE-off
+baseline has six MULs plus one MLA, so it has seven multiply-containing sites;
+the historical six-MUL note lacks the original scratch needed for exact replay.
+
+The base/zero controls each retain eight mutually interfering persistent values.
+With propagation off, three named zeros become one backend value; the one-zero
+and three-zero controls have identical text and relocations. Extra source names
+therefore do not establish distinct live values or a later effective counter.
+Frontend Object reservation, computed vreg, active representative and physical
+color must be checked separately. The additional DD holder changes the order
+of a genuinely used base value and retains the same counter web and three
+products. All twelve active virtual nodes correspond to the prior one-zero
+control with identical flags, costs and complete neighbor sets, including
+physical constraints. Reordering only the DD base in that earlier graph predicts
+the measured active push order, simplify decisions and colors. Inactive slots
+differ (33 versus 34 allocatable slots overall). The counter is last among the
+seven principal values simplified in the same sweep; the stride simplifies earlier and keeps r11. This is a bounded
+source ordering result. The r4 counter remains a named Object, with a higher
+persistent stride vreg; it does not establish a late anonymous counter creator
+or a source recipe for the original function.
 

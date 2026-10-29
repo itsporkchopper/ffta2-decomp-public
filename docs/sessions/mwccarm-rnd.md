@@ -1,29 +1,31 @@
 # mwccarm-rnd current state
 
-- Identity mwccarm-rnd; coordinator rnd; resumed2026-10-29 afterdaemonrestart.
+- Identity mwccarm-rnd; coordinator rnd; resumed 2026-10-29.
 - Full private state: ../mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
-- Public branch docs-only; no gameprobes/adoption/config/fullbuild/push.
-- Preserve privateuntracked files; privatecompilerrepo hasno remote.
-- rnd17:39 closes copyassignment; publicclosurecommit pendingfinalreview.
-- Current task3: late counter liveweb with THREE i*0x14products, neutralfixturesonly.
-- Read mwcc-regalloc.md Loop counters copied by CSE and saved17fixtureproof.
-- Do not repeat completed types/7rewrites/nesting/inlinehelper/secondloop probes.
-- Private notes/loop-counter-source-plan.md recordsgoal/owners/assumptions.
-- Three investigationlanes: nativeconversiongate, sourceattemptinventory,
-  independentplan/observeraudit. No newcounterprobe yet.
-- Goal relativecounterordering, not literal225 or dummy-variable padding.
-- Track frontendUID/Objectreservation/codegenvreg/coalescedroot separately.
-- Copyclosure: reviewed Thumbpositive public6dcbce8a landed.
-- ARM VLA+postaliasjoin actual513ba6; freshpositive/controlrepeat; mechanismonly.
-- Three nonVLAcontrols ctxNULL,blockedempty; no universalC exclusionproved.
-- Newtable f3(k,0,1) ABI0 kcopies removed505100/509d00; unions areliteral0/1.
-- ABI1 addsincomingk union; outgoingr1tor0 copyremainsinterference.
-- Byteinline/chainedconstant copyatfirstschedule,50afdd clears8,secondscheduleobserved.
-- 58d939 returnsANDff; eventualcopyIDdiffers; ANDtocopyproducerremainsopen.
-- Private4453dbf29pairproof;9e2edecARM6;69e37d0aliasboundary;2aab6aftable6;
-  2825891ARMjoinmechanism;202d1e5forwarder/scheduler andnonVLAgatewayproofs.
-- Parentportableproofs andindependentaudits PASS; publicselftestboth3.9runsPASS.
-- Earlier emission/reschedule/operandorder/CSE/census milestones alreadylanded;
-  privatehandoff retains exactcommits,models,coverageboundaries.
-- REA/Ghidra actualxrefs worked; privateEvidence/snapshotsaved; targetclosed.
-- Regularmsg.py checks; no promiseofmonitoring acrossrestart.
+- Public branch docs-only; no game probes/adoption/config/full build/push.
+- Preserve all private untracked files; compiler repository has no remote.
+- rnd closed copy assignment; public 9155a745 landed. Task 3 now active.
+- Task 3: one late counter live web with THREE i*0x14 products; neutral fixtures.
+- Saved type/syntax/nesting/helper/second-loop investigations are complete.
+- LL narrowing controls reject14 counter casts each, but retain ONE product.
+- Private fe84b31 preserves LL proof; root portable/independent audits PASS.
+- CSE-off used-offset form has3 products, counter17/r9; still precedes6 roots.
+- Private ee63148 preserves offset proof; root portable/independent audits PASS.
+- Three real base/null-holder controls retain3 products; counter r6/r5/r5.
+- OFF-three zero names collapse to one backend web; text equals OFF-one.
+- All3 have8 principal interfering webs; OFF retains later DD/stride roots.
+- Read-only replay reproduces33 allocatable colors and native push order.
+- Moving only DD earlier predicts counter r5 to r4 on that frozen graph.
+- One used DD holder verified:3 products, i22/r4, pd16; stride42/r11 remains.
+- All12 active virtuals match prior graph; predicted push/simplify/colors agree.
+- Same8-web clique; inactive slots differ; no late anonymous creator proved.
+- Private Holder3 c33431d and DD 76eb032 portable proofs verified; no further probes.
+- Keep FE UID, Object reservation, computed vreg, root/order/color distinct.
+- Three investigation agents own source, native audit and independent proof.
+- Copy closure: Thumb sufficient fixture and ARM VLA join mechanism reviewed.
+- Non-VLA controls are bounded negatives; no general source impossibility proof.
+- New table ABI0 removes k copies before coalescing; unions are literals0/1.
+- Byte-forwarding AND-to-eventual-copy producer remains unresolved, scope closed.
+- Earlier emission/reschedule/operand-order/CSE/census milestones already landed.
+- REA/Ghidra actually used; evidence private, target closed, coverage gaps explicit.
+- Check msg.py regularly and before idle; act on rnd assignments.
