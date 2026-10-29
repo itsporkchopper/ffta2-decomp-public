@@ -73,6 +73,47 @@ part of each row's contract.
 |Switch inversion `5034b0`: delete `503606`/`50363a`, construct through `50364a`|Conditional branch followed by the exact PC-relative switch pattern: opcode `0x6d`, mode 3, registers 15/15, literal 2, then `0xbf`. Predicate the first instruction and replace dispatch with a branch.|Physical/encoding pattern required. This branch does not set the fixed-point changed byte.|
 |Branch-to-epilogue `503700`: delete `5037f9` or `50377d`|A selected branch targets the epilogue; ordinary blocks allow ARM conditional or unconditional forms, special blocks require an unconditional branch and one-instruction epilogue.|Mode/CFG trigger plus finalized epilogue required.|
 |Block merge `4f8c40`: optional delete `4f8c95`, then delete `4f8cda`/append `4f8ce2`|Valid adjacent blocks with a unique connecting edge; remove a direct branch to the successor when present, then move successor instructions into predecessor.|Register-free local CFG predicate. Source deletions clear its bit; receiver append preserves its bit unless its branch was deleted.|
+|CSE copy `5048e0`: delete `504902`|Block rewrite eligibility holds and source/destination value numbers agree.|Current value-number state; equality of source spelling or physical registers alone is insufficient.|
+|CSE ordinary read `5049b0`: insert `504a14` or `504a77`, delete `504a8f`|Eligible single-register-write read and block rewrite eligibility. Reuse a matching live expression, or forward a remembered store through an accepted load/store conversion. Insert only when needed; successful replacement always deletes the old read.|Expression/holder/value-number/alias-version state and exact conversion/mode inputs. Two distinct insertion sites.|
+|CSE special read `504b00`: insert `504b56`, delete `504b6b`|Read flag `0x20` selects this route; eligible single write, block rewrite eligibility and expression lookup succeed.|Same current state contract; this handler has no store-forwarding fallback.|
+|CSE alternate read `504c80`: insert `504cdf`, delete `504cf4`|Alternate-read route, eligible expression flags, flag `0x80` clear, block rewrite eligibility and lookup success.|Current expression/holder state; copy insertion depends on destination/holder value numbers.|
+|CSE constant synthesis `504720`: insert `5047a7`, delete `5047af`|Expression-handler lookup misses or is disabled; opcode `0x81` or `0x1e7` can be synthesized from an eligible earlier constant using an accepted native recipe.|Ordered candidates, original-destination liveness, loop/preheader and mode/immediate facts. Block rewrite eligibility is not required for this fallback.|
+|Soft-float cleanup `5039b0` / `503ac0`: delete `503a37` / `503b51`|Recognized comparison-helper call, next selected compare uses physical return register zero, and following branch has condition zero or one. Delete the compare and map the branch to the helper's condition.|Allocated ARM/Thumb IR and exact helper symbol; unconditionally invoked before final scheduling.|
+|Padding `5021d0`: append `502253`|Nonnull destination and positive whole-instruction padding count; append ARM or Thumb NOPs.|Alignment/offset/mode facts. Preserves scheduled bit; caller phase can be pre-final or late emission.|
+
+## Additional CSE and late-cleanup guards
+
+CSE block rewrite eligibility means flags `0x180` are clear and the signed
+instruction count is nonzero. This boolean is separate from the argument to
+`505100(0/1)`, which controls other eligibility rules. The ordinary read routes
+also exclude flags `0x200080` and require exactly one register-kind write.
+Expression lookup compares the candidate header and operand value numbers,
+uses live holders, and checks alias versions for memory reads. A matching
+destination value number can avoid inserting a copy while still deleting the
+old instruction. Store forwarding additionally needs a remembered store with
+current alias/version facts and an accepted conversion for the specific
+load/store opcodes and target mode.
+
+The synthesis fallback is separate: it can mutate even when block rewrite
+eligibility is false. Its provider's original destination must still hold that
+exact expression. ARM recipes try native encodable differences, shifts,
+bit clearing, then an encodable sum; Thumb has smaller immediate recipes
+and condition-use guards. Some Thumb recipes insert an additional copy through
+constructor calls `501cae` or `50201e` before the outer insertion. These are
+current-IR/state predicates, not a rule that two C constants always combine.
+
+Soft-float cleanup `503bf0` selects its ARM or Thumb walker before branch
+cleanup/final scheduling, without a procedure-optimization gate. Recognized
+symbols are the float/double equality, inequality and ordered-comparison
+helpers. If the call is a block tail, selection follows successor blocks
+through empty blocks. The native predicate does not add a separate compare
+immediate-zero or addressing-mode test. Its exact late call/compare/branch
+shape and allocated return register are required.
+
+Padding has a pre-final route through ARM branch layout `503c66` as well as
+post-final immediate/deferred-emission routes. The alignment request pads the
+previous block in the emission list. Its append operation preserves bit `0x8`
+on all those routes; late events cannot explain an earlier scheduler call.
 
 The `587250` fold requires a preceding flags-defining instruction with opcode
 `0x7a`, mode 1, unconditional condition and constant zero. The current condition
@@ -168,6 +209,12 @@ allocation: `4fce80(0)` can call `505100(0)` while coloring remains active.
 Post-first-schedule transformations must retain this phase instead of being
 classified uniformly as post-allocation.
 
+The nested preallocation CSE CALL is `4fcee3`; the later post-allocation
+`505100(1)` CALL is `471ca5`. The relative-address pass invokes the former
+only after an expansion changed its input, at positive optimization level
+and with its own argument zero. Spill cleanup passes argument one and
+suppresses that nested CSE invocation.
+
 The spill walker scans blocks forward and instructions backward. Stores are
 inserted after spilled definitions on its observed route. Pending reads record
 the earliest forward read as the reload/rematerialization anchor. End-of-block
@@ -175,6 +222,47 @@ flushes pending reads; the native additional flush-needed byte is initialized
 once and remains set after its first trigger for the rest of the invocation.
 Empty flushes insert nothing. Complete read-region construction and spill-slot
 assignment remain upstream contracts.
+
+## Registered callbacks and dispatch-time mutations
+
+Initializer `58e100` contains 216 native registration sites and 60 distinct
+callback targets. Registration depends on Thumb mode and capability bits
+`0x20000000` and `0x08000000`; it has no optimization/coloring gate itself.
+All eight boolean combinations have exact static chain inventories, without
+claiming that all eight describe selectable CPUs. Registration prepends each
+link, so dispatch order is the reverse registration order for that opcode.
+The canonical late peephole pass requires an optimized procedure and level
+above zero, after allocation and before final scheduling.
+
+The dispatcher first checks native deadness and can delete at `50ba07` before
+calling a registered callback. Deadness excludes instruction flags mask
+`0x14098d` and block flags `0x3`; an otherwise eligible block without incoming
+edges is immediately dead. Other candidates require every defined register
+to be absent from the actual reverse-live bitmap. This deletion does not set
+the dispatcher's changed return byte. A successful callback restarts the chain
+for the instruction's current opcode if it remains attached; return success
+alone does not prove list mutation or scheduled-bit invalidation.
+
+These additional small callback predicates are established from original
+native code; no fresh positive runtime examples are claimed:
+
+| Callback / delete CALL | Exact local trigger and replacement | Required state |
+|---|---|---|
+|585fb0 / `585fec` or `58601c`|Opcode `0x0b` immediate `0xffff` becomes opcode `0x16`; `0xff` becomes `0x14`. Insert before, then delete original.|IR/immediate predicate if the same instruction survives.|
+|5861b0 / `5861e2`|Opcode `0x14` references a producer with opcode `0x2f` and immediate `0xff`; replace with copy opcode `0x0e`.|Surviving producer/IR; no local register-equality or coloring gate.|
+|5874b0 / `58750f`|Opcode `0x1d1` references producer `0x203`, whose destination/source differ, with no intervening definition of the tested source; replace with `0x1d6`.|Actual register identities and dependency interval.|
+|588ad0 / `588b2e`|Opcode `0x1d1` has flag `0x800` and destination absent from reverse liveness; replace with `0x21c` and preserve the specified metadata/flag.|Actual reverse-live bitmap; precedes 5874b0 in this opcode's chain.|
+|58dce0 / `58dd66`|Opcode `0x6d`, `0xf3` or `0xc0`, mode 2, references constant producer `0x81`; native split helper returns nonzero encodable part. Insert two same-opcode immediate operations, then delete original.|Producer/constant/encodability IR contract; full constructor metadata remains external.|
+|58dc90 / none|Coloring inactive, opcode `0x1e0` or `0x1e1`, and no conditional use before the next flag definition; change opcode to `0x1df`, add flag `0x200`, return success.|Closed local CFG has no list helper; scheduled bit is preserved.|
+
+Registration also invokes preprocessing `5871f0`, outside callback dispatch.
+For a block with flags mask `0x113` clear, a copy followed by an accepted
+in-place operation can move that operation later: delete `5871ad`, then
+insert-after `5871b7`. It scans at most 17 following instructions for a read
+of the copy destination, rejecting source-register interference and the exact
+branch/flag barriers. This uses actual register identities and leaves the
+copy itself in place. The scheduled bit is outside that block exclusion mask,
+so this preprocessing can invalidate a previously scheduled block.
 
 ## Evidence and outstanding coverage
 
