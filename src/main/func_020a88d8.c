@@ -16,15 +16,15 @@ typedef struct { u8 pad[0x2e0]; u32 f2e0; u32 h; u32 f2e8; u32 g; u8 b2f0; u8 b2
 typedef struct { u32 h; u32 g; } Q;
 typedef struct { u8 pad[0x90]; A a[0x18]; u8 p1[0x2dc + 0x5400 - 0x90 - 0x18 * 0x2f4]; Q q[0x18]; } P;
 extern P *data_0213050c;
-extern M data_02130510;
-extern X data_021306d8;
-extern u32 data_021306dc[];
-extern u8 data_0213073c[];
-extern u8 data_02130740[];
-extern u8 data_02130744[];
-extern u8 data_02130768[];
-extern u8 data_02130769[];
-extern s16 data_0211d2bc[];
+extern M (data_02130510);
+extern X (data_021306d8);
+extern u32 (data_021306dc[]);
+extern u8 (data_0213073c[]);
+extern u8 (data_02130740[]);
+extern u8 (data_02130744[]);
+extern u8 (data_02130768[]);
+extern u8 (data_02130769[]);
+extern s16 (data_0211d2bc[]);
 extern struct { u8 pad[0x10]; s32 f10; s32 f14; } data_02130174;
 extern s32 func_020a87e8(void);
 extern s32 func_02020000(u32);
@@ -54,7 +54,6 @@ extern s32 func_0201db30(s32, void *, s32, s32);
 extern void func_020aea28(void);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-#pragma opt_loop_invariants off
 void func_020a88d8(void)
 {
     //DECL
@@ -75,7 +74,7 @@ void func_020a88d8(void)
     s32 i1;
     s32 i2;
     s32 i3;
-    s32 i4;
+    signed long i4;
     s32 i5;
     s32 first;
 //ENDDECL
@@ -127,7 +126,7 @@ b1b:
             s32 n;
             if (s1 < s0 / 2) n = s1 + 1; else n = s0 - s1;
             if (s1 == s0 - 1) data_02130510.f6bc = 1; else data_02130510.f6bc = 0;
-            func_020ac1bc(*(u32 *)(data_02130740 + (u32)i0 * 0x30), data_02130744 + (u32)i0 * 0x30, n << 12);
+            func_020ac1bc(*(u32 *)(data_02130740 + (u32)i0 * 0x30), data_02130744 + (u32)i0 * 0x30, (s32)((u32)n << 12));
             data_0213073c[i0 * 0x30] = 0;
             goto L2;
         }
@@ -157,7 +156,7 @@ b2:
         if (v == 0) {
             if (i0 == 4 && data_02130510.f6bc != 0) {
                 res = 0;
-                data_02130510.f1b8 += data_02130510.f1bc;
+                data_02130510.f1b8 += (u32)data_02130510.f1bc;
                 if (data_02130510.f1b8 >= 0x2000 && data_02130510.f1bc >= 0) {
                     if (data_02130510.f1bc != 0) func_020a2ae8(8);
                     data_02130510.f1b8 = 0x2000;
@@ -168,7 +167,7 @@ b2:
         } else {
             res = 0;
             v = e->f4 + v;
-            if ((v - e->fa) * (e->f4 - e->fa) <= 0) {
+            if ((s32)((u32)(v - e->fa) * (u32)(e->f4 - e->fa)) <= 0) {
                 e->f4 = e->fa;
                 e->fc = 0;
             } else {
@@ -309,7 +308,7 @@ b4:
         if (e->fc != 0) {
             s32 v = e->f4 + e->fc;
             res4 = 0;
-            if ((v - e->fa) * (e->f4 - e->fa) <= 0) {
+            if ((s32)((u32)(v - e->fa) * (u32)(e->f4 - e->fa)) <= 0) {
                 e->f4 = e->fa;
                 e->fc = 0;
             } else {
@@ -352,7 +351,7 @@ c5:
             data_02130174.f10 = 0;
         }
         if (data_02130174.f10 == 0) return;
-        data_02130510.f860 = 0;
+        *(volatile s32 *)&data_02130510.f860 = 0;
         goto L3b;
     }
 }

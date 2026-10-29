@@ -27,7 +27,7 @@ typedef struct T {
 
 typedef struct { T *a[0x1c]; T *t[0x1c]; } Tab;
 
-extern Tab data_02130fc8;
+extern Tab (data_02130fc8);
 extern void func_0200157c(B *b);
 extern void func_02009544(B *src, B *dst);
 extern B *func_020b2dc0(T *t, B *b);
@@ -49,7 +49,7 @@ void func_020b2ff0(u32 a)
     T *cur;
     B *u;
     B *pb;
-    e[0].p = 0;
+    e[0].p = (void *)0;
     func_0200157c(&e[0].b);
     i = 0;
     pb = &e[0].b;
