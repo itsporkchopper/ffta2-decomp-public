@@ -71,6 +71,7 @@ void func_ov011_0213ec38(Self *self) {
     u32 cur;
     s32 k, i, a, c, b;
     s32 flag;
+    s32 final_i;
     Item *p;
 
     cur = func_0208abd0();
@@ -133,23 +134,23 @@ cond:
         COPY(l9, work.groups.B, b)
     }
     p = self->w4;
-    i = 0;
+    final_i = 0;
     goto final_cond;
 final_body:
     {
-        self->item[i] = p;
-        p->w0 = work.list[i];
+        self->item[final_i] = p;
+        p->w0 = work.list[final_i];
         p->b6e = func_020b5424(p->w0, 0x2e);
         p->b6f = func_020b5424(p->w0, 0x2f);
-        if (cur == work.list[i]) {
+        if (cur == work.list[final_i]) {
             self->w70 = p;
             self->w6c = p;
-            self->cur = i;
+            self->cur = final_i;
         }
     }
-    i++;
+    final_i++;
     p++;
 final_cond:
-    if (i < self->n7) goto final_body;
+    if (final_i < self->n7) goto final_body;
     self->w74 = 0;
 }
