@@ -68,7 +68,7 @@ s32 func_020c59e4(S *s, u32 id, s32 flag)
     yc:
         if (y < s->h) goto yb;
     }
-    s->n = 0;
+    *(volatile s32 *)&s->n = 0;
     l.base = (u8 *)s + 8 + 0x10000;
     {
         Ent *ent;

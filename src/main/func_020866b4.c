@@ -1,7 +1,7 @@
 #include "types.h"
+#pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
-#pragma opt_strength_reduction off
 
 typedef struct G {
     s32 cur[2];
@@ -47,7 +47,8 @@ typedef struct Nd {
 } Nd;
 
 extern G data_0212eb3c;
-extern s8 data_0212ee18[];
+typedef s8 FadeByte;
+extern FadeByte data_0212ee18[];
 extern T data_0212eb58[];
 extern T data_0212ed98[];
 extern U data_0212edd8;
@@ -91,7 +92,6 @@ void func_020866b4(void)
     T *t;
     s32 i;
     s32 k;
-    u8 g;
     u8 cr;
     u8 cg;
     u8 g2;
@@ -102,6 +102,7 @@ void func_020866b4(void)
     Nd *node;
     u8 b;
     s32 r;
+    s32 g;
     u8 b2;
     u8 cb;
 
@@ -134,7 +135,7 @@ c0:
         return;
     }
     node = *(Nd **)(func_020672ec() + 0xc358);
-    data_0212eb3c.cnt = data_0212eb3c.cnt + 1;
+    *(volatile u32 *)&data_0212eb3c.cnt = data_0212eb3c.cnt + 1;
     if (node == 0) goto done1;
     i = 0;
     goto c1;

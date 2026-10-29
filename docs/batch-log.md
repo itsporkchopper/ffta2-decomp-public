@@ -3711,3 +3711,186 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
 - Batch 1025 (far, 0/2): Two near-misses are pure post-allocation
   scheduling ties (opcode rank, spill-store placement); xray.py sched
   explains them but statement reordering does not reach them.
+- Batch 965 (far, 1/12): New MATCH ov011_0213dec0,696bytes: RND
+  roles42to16 lead assigns separate opaque fullword result roles; one
+  parent600-budget safe declaration-order sweep matches after28.316mono
+  seconds/1435new/186reuse. Whole best/raw identical and read; check/add
+  verified. Original actorword read before sentinel, mutable owner
+  reloads, call/argument order and case2 aliases retained. Five improved
+  unmatched drafts:ov0079b10 24to15/exact,ov0083816843to42/exact,ov0093456
+  c45to19/exact,ov011376b035/-4to34/exact,ov011ec3846to37/exact. Six valid
+  unchanged baselines win ties. All12 selected sourcehashes/scores/checks
+  freshly parent-verified after merging main4961ee83. Completed historical
+  worker sweeps retained with exact hashes/monotonic times and
+  natural-exhaustion evidence, separately from current-tool re-review; no
+  claim current-generator exhaustion and no repeat runs. Unknown extern
+  extents/constness filtered transparently where unsupported. Full input
+  ranges, callback/MMIO/alias/partial-output behavior preserved; only
+  newdec0spelling required newcoverage. Evidence under codex_a_965_work.
+- Batch 999 (far, 0/12): Native fullword actuals, callback reloads,
+  byte/halfword alias ordering and partial storage geometry were audited
+  before searching; returned count bounds do not establish caller buffer
+  capacity. Correctness-only spelling changes receive no matching credit.
+  Promotion-safe signed32 green storage preserves signed CALC deltas and
+  division where u32 would change meaning. That spelling and a declaration
+  move improved func_020866b4 from 149 to 147 to 141 at exact size; APPLY
+  still wraps to byte before its 31 clamp and uploads fullword counts.
+  External rnd gains are credited on func_0205e280 (21 to 18) and
+  func_02077200 (32 to 14); the sixth historical raw 24 search did not
+  generate 18. All required passes requested 600 seconds and 2 workers;
+  finite exhaustion and the two full twelfth runs report actual elapsed
+  times and counts. Raw score and size-weighted cost remain separate.
+- Batch 1029 (near, 0/15): func_02050e28: a literal 0 call argument inside
+  a loop, with propagation on and the counter's i = 0 in the same
+  preheader block, becomes the ROM's mov rX,rI copy of the counter's zero
+  (hoisted constant); under propagation off it stays mov rX,#0. A hoisted
+  loop-invariant constant is a codegen temp numbered above every local, so
+  no declaration order can colour a local before it; xray what-ifs that
+  renumber it are not reachable from C. In this batch every remaining diff
+  is a post-RA reschedule (or missing reschedule) of a block with spill
+  code or a coalesced copy; check xray.py sched for the
+  before/after-allocation state of each variant, the score alone does not
+  show it.
+- Batch 1027 (far-big, 0/1): Same-type-only roles coverage left nestedadd
+  countercoalescing unresolved; valid unchanged baseline39/exact retained.
+  Mainrun1785.659801792s/9180new plus recorded19.953672209s/95new
+  supplement,1805.613474001s/9275new total,0cache. No new matches or
+  tracked source changes; prior old spellings not repeated. Fresh parent
+  currenthash/score/check agrees after mainmerge; historical worker
+  seed/tool/runtime and closure proofs remain separate from current-tool
+  verification.
+- Batch 1028 (far-big, 0/1): Same-type roles did not improve165;
+  raw/weighted/seed/current nativecode and relocations agree,
+  originalbaseline retained. No source change or registration. Private
+  parser seed corrected g=(G*)(u32)g to g=(G*)((u32)g) for cflow
+  rendering; rejected invalid-emitter search retains separate evidence, no
+  inventedcoverage. Validrequired1800-budget run actual1785.568s reported
+  honestly.
+- Batch 1036 (far, 0/12): Native access widths/order, callback reloads,
+  whole object representations and partial storage were reviewed before
+  search. Declared array sizes do not establish caller capacity; unknown
+  payloads and native guarded-divider behavior were preserved without
+  extra initialization. Current-claim raw total 795 to 790: 3 recovered
+  policy points on func_0203f708 and 2 new points. Historical main gains
+  on func_0203c504 and func_0204f6c0 are preserved provenance, not this
+  claim delta. Correctness-only spellings receive no matching credit.
+  Members 1–5 searched before the diagnostic-only main 2a67e86b merge
+  65b38734; members 6–12 afterward. Generation/compile files, four actual
+  binaries, header/flags and refreshed scopes were unchanged. All passes
+  requested 600 seconds/two workers; exact finite exhaustion/cache counts
+  remain in each result. No native relocation-offset equality is inferred
+  from seed-to-candidate equality. func_020b2ff0: func_0200157c and
+  func_02009544 initialize or copy exactly 48 bytes, leaving B offsets
+  0x30..0x37 and tail bytes untouched. The native SP+0x48+cnt*68 store
+  precedes the count guard; E[4] is a partial view. In func_020b3208 the
+  full 64-byte copy must retain bytes named padding: the draw helper reads
+  C offsets 0x24/0x28 and alpha bytes 0x3c..0x3f. func_020c59e4:
+  func_020c41a4 can return without writing either output. Preserve
+  entry-SP-44/-43 bytes and the count-before-array halfword stores,
+  including alias at index 0x400. Captured buffer size and the W array
+  declaration establish no live dimension, count or capacity bound.
+- Batch 1037 (far, 0/12): Batch baseline 893 to selected total 827: 62 new
+  points and four historical policy-recovery points, two each on the known
+  blend twins. Earlier external gains already in the batch baseline are
+  preserved without new credit. Each member received its own required
+  default search; the eleventh also received a separately approved roles
+  pass with distinct seed, capture, output and closure. Native conditional
+  payloads, fullword ABI, complete relocation payloads, callbacks and
+  partial storage were reviewed. Declared local/heap array sizes do not
+  establish capacity. No arbitrary initialization, bounds, const,
+  disjointness or quiescence assumption was added. The ninth
+  unsupported-mode register gap and other inherited unmatched
+  layout/reload limits remain explicit. Roles mode can reorder initialized
+  top declarations even when their webs are pinned. Splitting top
+  initializers into ordered assignments preserved code while keeping top
+  declarations uninitialized through emission, hoisting and sinking.
+  Default freeze does not constrain roles; actual web/holder types and
+  rebuilt scopes were reviewed, with own pointer types only. Original
+  guard failures, rejected/duplicate probes and historical completed runs
+  remain immutable.
+- Batch 1030 (near, 0/15): All15 unchanged valid baselines retained at1-4
+  aligneddifferences and exactsize; no newmatches/sourceedits.
+  Wholeweighted/raw, nativecontract/alias/MMIO/unwritten audits saved,
+  allownedjobsclosed. Currentparent sourcehash/score/check verified
+  aftermergingmain4ea8be3b. 185220 evaluator-new and7503 cached
+  evaluations across14 newconfigured600-budget searches; 8c00 retained
+  exactseed prior coverage570s/22421new rather thanrepeat. Counts are
+  evaluation totals, not globally deduplicated. Actualelapsed, normalroles
+  cleanupreserve closures, supplements andnaturalexhaustions recorded
+  separately. Prooflimits explicit: inherited8c00 history lacks
+  originalPID/monotonic; lastworker patchedxray binaryhash
+  capturedatcompletion only. OriginalMWCC/DLLs/runtime/tools/seed hashes
+  bound. a300 exceptional sqrt r4clobber and unordered_fls/BLO path
+  preserved bynativeidentity, no genericABI assumption.
+- Batch 1038 (far, 0/10): All ten authoritative far functions completed
+  their own reviewed default search with a 600-second budget and two
+  workers. Raw total 542 to 535: seven new points on ov011_021376b0, zero
+  historical recovery points and zero new MATCH. Existing size +4 on
+  ov007_0213df34 remains; all other sizes are exact. Actual elapsed times,
+  new/reused counts, raw versus weighted cost and normal finite
+  completions are retained in per-function evidence. The fifth function
+  also completed an approved roles pass on a code-identical safe spelling.
+  A no-op cast-collapse counterexample was rejected before search:
+  deleting an inner byte-pointer cast changed pointer arithmetic. The
+  selected volatile Ent field view preserves every cast and initialized
+  declaration, including final tidy. Own pointer types only; normal roles
+  completion was 585.487 seconds with a 15-second tidy reserve. Default
+  historical artifacts remain immutable and selected fifth
+  validation/closure are nested roles evidence. Preserve native
+  partial-storage geometry and mutable reloads: acceptance guards do not
+  filter scored variants or replace full ABI/value/alias review. Examples
+  include five-of-eight initialized bytes, unbounded signed table/group
+  counts and signed-halfword wrap before a second compare. No new
+  initialization, capacity/const/quiescence promise or field/ABI narrowing
+  was adopted. All owned jobs are closed. Nineteen tools and four runtime
+  hashes were fixed across the batch; the incoming documentation-only
+  merge changed no generator, compiler, header, flags or native inputs.
+  Complete incoming object identity is not native byte/relocation-offset
+  identity.
+- Batch 1032 (mid, 0/15): All15 original valid baselines retained with
+  exactsize; no newmatches, sourceedits or copied role outputs. Full
+  currentparenthash/score/check agrees after main55f2f309 merge. Each
+  worker whole-read original/weighted/raw and
+  nativecallee/alias/MMIO/unwritten contracts; all jobsclosed. 153744
+  evaluator-new and6cached evaluations:14 newconfigured600-budget roles
+  runs with actual normaltidy-reserve closures near585s, plus finite
+  fulls32 aggregate field-order family naturally
+  exhausted120variants/14.611s. Old exactseedcoverage/deadends not
+  repeated; no reserve supplements or recursivebest rounds. Coordinator
+  warning about roles initialized-declaration/cast-collapse bugs recorded:
+  selectedsources are byte-identical originalbaselines; parser-only seeds
+  and displayed bests have preserved nativeidentity where tied. 486b0
+  stagedtint9 and2d250 finitefamily23 lose to valid6/7baselines. No safety
+  claim for every generated descendant; cast/initializer semantics must be
+  rechecked before future adoption.
+- Batch 1031 (near, 0/3): func_ov009_02132fc0's last pair is a
+  pre-scheduling raw-PCode block split position issue (xray raw O-line
+  block sizes 53/31 show it); a fix needs the join block at line 60 to
+  start later or cost fewer raw pcodes per statement, not register or
+  order tweaks. Dead local copies, unused goto labels and comma-joined
+  statements do not change the raw-PCode split count in this function.
+  func_ov013_02133088: pre-RA pressure mode
+  (docs/research/mwcc-regalloc.md:243) is the likely mechanism for the ROM
+  putting the param copy before a due-deadline pool load; next try ways to
+  raise live vregs at the entry block without adding code.
+  func_ov007_0213a70c: xray merges need a second reaching def of r5 at
+  line 175 to survive copy propagation; none found that keeps the ROM
+  code.
+- Batch 1035 (mid, 1/5): When a mismatched vreg interferes with a
+  precolored arg register (N line in xray raw lists real regs 0-3), the
+  cause is pre-RA schedule placement of the arg setup, not vreg numbering;
+  source-level reorderings of the same statements are normalized away
+  here. Stack slot order of two address-taken locals followed declaration
+  order: swapping the decls moved 7 diffs at once. func_ov012_02136b54:
+  the f98 |= 4 rewritten as a local read before the clamp and stored after
+  it (fl = a->f98 | 4; nx = a->f88 - 1; if (r4 > nx) r4 = nx; a->f98 =
+  fl;). Because fl is live across the r4-clamp block boundary it becomes a
+  multi-block local with a low vreg number, so it is coloured after nx and
+  nx gets r0 as in the ROM; the scheduler then moves the str back above
+  the clamp. When a load must be coloured later but copy propagation
+  forwards it to its single use, keep its value live across a block
+  boundary (store after a following if) so it becomes a real low-numbered
+  local. LI hoists global addresses in first-use order inside the loop;
+  when two stores in a block hit distinct globals, the source order of the
+  statements sets the hoist order even though the scheduler restores the
+  ROM's store order (func_ov013_02134100).

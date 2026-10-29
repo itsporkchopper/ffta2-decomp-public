@@ -76,8 +76,8 @@ typedef struct {
     void (*fn)(s32);
 } Self;
 
-extern G *data_ov003_0213f0a0;
-extern const s8 data_ov003_0213ee2c[];
+extern G *(data_ov003_0213f0a0);
+extern const s8 (data_ov003_0213ee2c[]);
 
 extern s32 func_020b1cfc(s32, s32, void *, s32);
 extern void func_020b25c8(s32);
@@ -111,7 +111,7 @@ void func_ov003_021352f4(Self *self, s32 flag, P *tbl, s32 idx)
 
     handle = func_020b1cfc(0, 0x7c, func_ov003_02136128, 0);
     g = data_ov003_0213f0a0;
-    g->f160 = handle;
+    *(volatile s32 *)&g->f160 = handle;
     func_020b25c8(data_ov003_0213f0a0->f160);
     g = data_ov003_0213f0a0;
     mi = g->mi;
@@ -121,23 +121,23 @@ void func_ov003_021352f4(Self *self, s32 flag, P *tbl, s32 idx)
     e = b + mi;
     t = (P *)(g->d8 + 8);
     tp = &t[sel];
-    g->f128 = t[sel].x << 12;
-    data_ov003_0213f0a0->f12c = tp->y << 12;
+    g->f128 = (s32)((u32)t[sel].x << 12);
+    data_ov003_0213f0a0->f12c = (s32)((u32)tp->y << 12);
     data_ov003_0213f0a0->f120 = (t[sel].x - b[mi].x) * 2;
     data_ov003_0213f0a0->f124 = (tp->y - e->y) * 2;
-    v10 = (tp->y - 0x4a) << 12;
+    v10 = (s32)((u32)(tp->y - 0x4a) << 12);
     g = data_ov003_0213f0a0;
     q0 = g->a1c4[0];
-    a7 = ((b[mi].x * 2 - t[sel].x) << 12) - g->ec;
-    v14 = (t[sel].x - 0x80) << 12;
+    a7 = (s32)(((u32)(b[mi].x * 2 - t[sel].x) << 12) - (u32)g->ec);
+    v14 = (s32)((u32)(t[sel].x - 0x80) << 12);
     ex0 = g->ec;
-    a8 = ((e->y * 2 - tp->y) << 12) - g->f0;
+    a8 = (s32)(((u32)(e->y * 2 - tp->y) << 12) - (u32)g->f0);
     ey0 = g->f0;
-    q0->f4 = tbl[idx].x << 12;
-    q0->f8 = tbl[idx].y << 12;
-    a6 = (0x4a - g->f124) << 12;
+    q0->f4 = (s32)((u32)tbl[idx].x << 12);
+    q0->f8 = (s32)((u32)tbl[idx].y << 12);
+    a6 = (s32)((0x4au - (u32)g->f124) << 12);
     i = (flag == 0) ? 0x100 : 0;
-    a11 = (0x80 - g->f120) << 12;
+    a11 = (s32)((0x80u - (u32)g->f120) << 12);
     q0->pad48 = H8(data_ov003_0213f0a0)->f360[idx].f24;
     H8(data_ov003_0213f0a0)->f39c = 1;
     goto cond;
@@ -155,8 +155,8 @@ body:
     data_ov003_0213f0a0->f1c0->f4c = 0x1f - (i * 0x3e) / 256;
     if (data_ov003_0213f0a0->f1c0->f4c < 0) data_ov003_0213f0a0->f1c0->f4c = 0;
     data_ov003_0213f0a0->f1c0->f44 = ((i << 12) / 256) + 0x1000;
-    data_ov003_0213f0a0->f130 = data_ov003_0213f0a0->f118 + (data_ov003_0213f0a0->f120 << 12);
-    data_ov003_0213f0a0->f134 = data_ov003_0213f0a0->f11c + (data_ov003_0213f0a0->f124 << 12);
+    data_ov003_0213f0a0->f130 = (s32)((u32)data_ov003_0213f0a0->f118 + ((u32)data_ov003_0213f0a0->f120 << 12));
+    data_ov003_0213f0a0->f134 = (s32)((u32)data_ov003_0213f0a0->f11c + ((u32)data_ov003_0213f0a0->f124 << 12));
     data_ov003_0213f0a0->f138 = q0->f44;
     j = 0;
     goto jc;
@@ -198,13 +198,13 @@ kc:
 cond:
     if (i <= 0x100) goto body;
     {
-        s32 o = idx * 0x30;
+        s32 o = (s32)((u32)idx * 0x30u);
         G *gg = data_ov003_0213f0a0;
         E30b *el = (E30b *)((u8 *)H8(gg)->f360 + o);
-        gg->f1bc->f4 = el->f4 << 12;
+        gg->f1bc->f4 = (s32)((u32)el->f4 << 12);
         gg = data_ov003_0213f0a0;
         el = (E30b *)((u8 *)H8(gg)->f360 + o);
-        gg->f1bc->f8 = el->f8 << 12;
+        gg->f1bc->f8 = (s32)((u32)el->f8 << 12);
         data_ov003_0213f0a0->f1bc->fc = 0;
         data_ov003_0213f0a0->f1bc->h2 = 1;
         ((Q *)H8(data_ov003_0213f0a0)->f87c)->f4c = 0x1f;

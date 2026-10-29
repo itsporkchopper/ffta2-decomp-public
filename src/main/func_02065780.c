@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_propagation off
+#pragma opt_common_subs off
 typedef struct { u8 pad[0xa]; s16 f0a; s16 f0c; } S38;
 typedef struct { u8 pad[0x38]; S38 *f38; u8 pad2[0x24]; s8 f60; u8 pad3[0xe1]; u8 f142; u8 pad4; u32 f144; u16 f148; u16 f14a; } P;
 typedef struct { u8 pad[0x10]; P *p; } Q;
@@ -26,7 +27,6 @@ extern s32 func_0203c30c(s32, s32, s32, s32, s16, s32, s8, s32, u8, s32, s32);
 extern BOOL func_02040740(u32);
 extern u8 func_02065d80(u32);
 typedef struct { u8 pad[4]; u32 f4; u8 b0, b1; u8 pad2[2]; } SB;
-#pragma opt_common_subs off
 void func_02065780(u8 *a, O *o)
 {
     SB sb1;
@@ -53,7 +53,9 @@ void func_02065780(u8 *a, O *o)
     }
     if (fl & 4) {
         const u16 *tab;
-        u32 r5, r7, m;
+        u32 r5;
+        u32 r7;
+        u32 m;
         func_02065600(o, x, r6, z, 1, 0);
         r5 = 1;
         if (o->f74) {
@@ -88,7 +90,11 @@ void func_02065780(u8 *a, O *o)
         }
         return;
     } else {
-        u32 r8, r7, r9, r11, r5;
+        u32 r7;
+        u8 r8;
+        u32 r9;
+        u32 r11;
+        u32 r5;
         s32 r3;
         volatile s32 s34;
         if (y < r6) r6 = y;
@@ -118,7 +124,8 @@ void func_02065780(u8 *a, O *o)
             r7 = 0;
             r11 = 1;
             if (o->f74 && o->f74->p->f38) {
-                s16 s5, s6;
+                s16 s5;
+                s16 s6;
                 u32 f2;
                 P *p = o->f74->p;
                 f2 = p->f144;

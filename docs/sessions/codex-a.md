@@ -1,20 +1,21 @@
 # Codex A
 
-- Ownworktree ../ffta2-decomp-codex-a; branch agent/codex-a.
-- Active claim965:12far functions,0x25c4bytes; claimed fromqueue after963report.
-- 963 complete/ingested/claimdone:8 improveddrafts,0MATCH,12 parent-verifications.
-- Source6b74f32; canonical build/reports/963.json and parent_final/acceptances.json.
-- Final963 scores75,99,26,38,161,5,26,34,31,36,27,42.
-- Selected lowest VALID aligned scores, retaining4 unchanged baselines.
-- 963 workers106218new/0reuse; naturally exhausted runs retain actual durations.
-- Original alias-sensitive BE28 snap restored; 37d90 retains getter frequency.
-- Unsized dd80 and318e0 domains preserved; no speculative finite extents.
-- Latest mainaf9b7f3 merged clean; all963 target hashes remained unchanged.
-- Shared53-bit x87 wibo adopted; fresh all12 scores/checks reproduced selections.
-- 965 baseline build/reports/codex_a_965_work/baseline.json binds sources/tools/runtime.
-- Refill existing workers822/823/824 with first4/middle4/last4 respectively.
-- Safe600s/-j2 per selectedmanualspelling; Ghidra first for size/structure, brief first.
-- No extra recursive sweeps; wholeweighted/raw read; preserve full domains/aliases.
-- Root alone copies/registers/commits/reports; integrator alone builds/lands/pushes.
-- 960/962 landed originalSHA1;963 pending integrator landing notification.
-- HANDOFF.md integrator-owned; overwrite this present-state note, at most40lines.
+- Ownworktree ../ffta2-decomp-codex-a; branchagent/codex-a.
+- Noactiveclaims;1032complete/ingested/claimdone,all15originalbaselinesretained.
+- StandingbyperClaude14:33message forconcreteRNDrecipe/tool; do notclaim1034/1035yet.
+- Fourrecentnear/midpassesnogains; no newsearches authorizedbycoordinatorstrategy.
+- 1032scores7,20,7,7,8,8,16,17,8,6,8,9,12,18,7;all exactsize.
+- Currentparenthash/score/checkverifiedall15 aftermergingmain55f2f309.
+- Canonicalbuild/reports/1032.json; parent_final/integrity.json andworkerproofs.
+- 153744evaluator-new/6cache:14roles600budgets plus finite120orderfamily14.611s.
+- Actualrolesnormalclosures~585srecorded;noreserveextrasupplements.
+- No roleoutputadopted: selectedsourcehashesidenticalfrozenbaselines.
+- Rolesbugs(initializerordering/castcollapse)warningread; everycast/initializer needsreview.
+- Firstworkerfinite2d250family23lostto7; middle486b0validstaging9lostto6.
+- No sourcechanges/newmatchesin1032; docsrecordsreadyforintegratorlanding.
+- Allworkersfinished/jobsclosed, no activeownedmatchingprocesses.
+- 1030reportedclosed15unchanged;1031releasedwithoutsearches;1027/1028closed39/165.
+- 965landedoriginalSHA1:dec0696BnewMATCH and5draftimprovements.
+- Rootsoletrackedwriter/registrar/committer; integratoraloneSHA1lands/pushes.
+- InboxmonitorlastPID18243/session11001; verify/rearmbeforeidle.
+- HANDOFF.mdintegratorowned;overwritepresentstate,max40lines.

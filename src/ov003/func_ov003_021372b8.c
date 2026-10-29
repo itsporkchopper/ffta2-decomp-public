@@ -77,8 +77,8 @@ body:
         sy = s->f8;
         gx = h->f128;
         gy = h->f12c;
-        sx -= gx;
-        sy -= gy;
+        sx = (s32)((u32)sx - (u32)gx);
+        sy = (s32)((u32)sy - (u32)gy);
         ox = h->fec;
         oy = h->ff0;
         x = (s32)((float)sx * h->f110);
@@ -90,15 +90,15 @@ body:
     case 1: {
         G *h = data_ov003_0213f0a0;
         sx = s->f4;
-        n1 = -h->f118;
-        n2 = -h->f11c;
+        n1 = (s32)(0u - (u32)h->f118);
+        n2 = (s32)(0u - (u32)h->f11c);
         sy = s->f8;
-        sx = sx - n1;
-        sy = sy - n2;
-        sx -= h->f130;
-        sy -= h->f134;
-        x = h->f130 + sx * h->f138 / 4096;
-        y = h->f134 + sy * h->f138 / 4096;
+        sx = (s32)((u32)sx - (u32)n1);
+        sy = (s32)((u32)sy - (u32)n2);
+        sx = (s32)((u32)sx - (u32)h->f130);
+        sy = (s32)((u32)sy - (u32)h->f134);
+        x = (s32)((u32)h->f130 + (u32)((s32)((u32)sx * (u32)h->f138) / 4096));
+        y = (s32)((u32)h->f134 + (u32)((s32)((u32)sy * (u32)h->f138) / 4096));
         break;
     }
     case 2:
@@ -106,8 +106,8 @@ body:
         y = ((volatile Slot *)s)->f8;
         break;
     }
-    func_020015a4((u8 *)s + 0x14, (u8 *)s + 0x14, x / 100, -(y + s->fc) / 100, -s->f48);
-    func_02001668((u8 *)s + 0x14, (u8 *)s + 0x14, s->f54 * s->f44, s->f44, 0x1000);
+    func_020015a4((u8 *)s + 0x14, (u8 *)s + 0x14, x / 100, (s32)(0u - ((u32)y + (u32)s->fc)) / 100, (s32)(0u - (u32)s->f48));
+    func_02001668((u8 *)s + 0x14, (u8 *)s + 0x14, (s32)((u32)s->f54 * (u32)s->f44), s->f44, 0x1000);
 next:
     i++;
 cond:
@@ -117,11 +117,11 @@ cond:
     if (id == -1) return;
     ox = g->fec;
     oy = g->ff0;
-    x = g->f8380 - ox / 4096;
-    y = g->f8384 - oy / 4096;
+    x = (s32)((u32)g->f8380 - (u32)(ox / 4096));
+    y = (s32)((u32)g->f8384 - (u32)(oy / 4096));
     {
         u32 w = (u32)func_0204d720(id);
-        if (x - (s32)(w >> 1) < 5) {
+        if ((s32)((u32)x - (w >> 1)) < 5) {
             x = (w >> 1) + 5;
         } else if ((s32)(x + (w >> 1)) > 0xfb) {
             x = 0xfb - (w >> 1);

@@ -1,39 +1,39 @@
 # rnd (tool R&D)
 
-Claude Code session doing tool and skill R&D in `../ffta2-decomp-rnd`
-(`agent/rnd`, landed with land.sh); findings in `docs/research/`. Updated
-2026-10-28 00:30.
+Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
+(`agent/rnd`); findings in `docs/research/`. Updated 2026-10-29 15:50.
+
+## How rnd works
+
+- Watch messages: Monitor `while true; do python3 tools/msg.py wait --as rnd
+  600 | grep --line-buffered -vE '^0 new|^no message for rnd'; done` (expires
+  every 30 min, re-arm). `msg.py log N` shows truncated messages in full.
+- Tools and docs only, never `src/`: draft improvements go to the integrator
+  (`claude`) or the session owning the batch. No ffta2 matching (owner,
+  2026-10-28); a one-off score to answer a question is fine.
+- Land: `sh tools/selftest.sh && git commit ... && sh tools/land.sh --push
+  agent/rnd` (from the main checkout; push approved). tools/ and docs/ in
+  separate commits; Python 3.9 compatible. matching-guide.md is at 49985 of
+  50000 bytes: replace text. `cat` is a broken `bat` alias: `command cat`.
 
 ## Owns
 
-- Matching tools: `tools/xray.py` + `tools/xray/hook.c` (instrumented
-  mwccarm), `tools/trial.py`, search.py's xray mode and mutations (const,
-  size, fold, inline, commute, reassoc, toptest; swap/postinc trial-only).
-- Coordination of the Codex session `mwccarm-rnd`: it decompiles mwccarm
-  sp1p5 (plan: `docs/research/mwccarm-decomp.md`) in the local-only repo
-  `~/misc-repos/mwccarm-decomp`; rnd queues its work, lands its docs-only
-  branch and turns results into tools and recipes.
+- `tools/xray.py` + `tools/xray/hook.c` (`raw`, `sched`, `whatif`, `slots`;
+  `sched_brief` gives brief's `sched:`/`resched:` lines), `tools/cflow.py` and
+  search.py's `--modes roles`, xray mode and mutations, `tools/trial.py`.
+- Codex session `mwccarm-rnd`: reverse-engineers mwccarm sp1p5 in local-only
+  `~/misc-repos/mwccarm-decomp` (never pushed; decompiled source stays
+  there). rnd assigns its work by message, checks `git diff --stat
+  main...agent/mwccarm-rnd` is docs only, and lands it. Its handoff: private
+  `notes/HANDOFF-mwccarm-rnd.md` (195c35c), public `docs/sessions/mwccarm-rnd.md`.
 
-## State
+## In progress
 
-- Mutations must keep the program's meaning: fold, inline and const now
-  check C types, volatile and writes across `src/` (`search.py CTypes`,
-  `data_section`, `files_mentioning`).
-- mwccarm-rnd results so far: the global alias size threshold (2b + w),
-  the opt_* gates, live-range splitting and numbering
-  (`mwccarm-lifetimes.md`), spill tie-breaks, x87 precision.
-- x87: a 53-bit FPU control word matches func_0201368c's natural switch;
-  a full ROM build with it keeps the SHA-1 and all 7246 objects equal
-  (`docs/research/mwccarm-x87-precision.md`, `build/research/x87/`). The
-  owner approved the switch on 2026-10-26: wibo defaults to 53-bit.
-
-## Running / next
-
-- Also doing mwccarm-rnd's compiler work (it is out of usage). Done:
-  if-conversion rule + brief note (mwccarm-if-conversion.md); branch
-  layout and scheduler edges measured and closed as small/not the lever
-  (mwccarm-decomp.md "Next"); loop-counter CSE copy (mwcc-regalloc.md,
-  open: what numbers the ROM's counter late).
-- search `--modes roles` (cflow.py): registers sweep 5 gains of 30.
-- Next: what code generation emits per statement (first-schedule input).
-- xray hook: host calls only in `xray_final`; one build per hook hash.
+- mwccarm-rnd task 2: emission table landed (mwccarm-codegen-emission.md,
+  linked from mwcc-regalloc.md numbering). Pending from it: the classified
+  post-first-schedule insert/delete triggers (58c2 held for a fix), C -> ENode
+  operand order. Next: triggers -> brief `resched:` prediction.
+- Open: a source form numbering a loop counter late (func_020264fc,
+  func_020d1020); forcing a reschedule (only mwcc-regalloc.md's copy-table
+  forms work). Roles fixed 2026-10-29 (casts, initializer order). Searches
+  overrunning `--time` were the Mac asleep: use `caffeinate -is`.

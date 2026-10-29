@@ -1,9 +1,9 @@
 #include "types.h"
 typedef struct { u8 pad[0x68]; u8 *f68; u8 pad2[0x24]; u8 *f90; } G;
-extern G data_021322cc;
-extern const u16 data_0211e776[];
-extern const u16 data_0211e778[];
-extern const u16 data_0211e77a[];
+extern G (data_021322cc);
+extern const u16 (data_0211e776[]);
+extern const u16 (data_0211e778[]);
+extern const u16 (data_0211e77a[]);
 extern s32 func_020978fc(void);
 extern s32 func_020d3a5c(void);
 extern void func_02009594(void *p, s32 v, s32 n);

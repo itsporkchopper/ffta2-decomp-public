@@ -11,7 +11,8 @@ body:
     {
         u16 pb = *b++;
         u16 pa = *a++;
-        u32 r, g, bl;
+        s32 r;
+        u32 g, bl;
         u32 hi;
         i++;
         r = ((pa & 0x1f) * iw + (pb & 0x1f) * w) >> 8;
@@ -27,7 +28,7 @@ body:
         bl = ((pa & 0x1f) * iw + (pb & 0x1f) * w) >> 8;
         hi |= g << 5;
         if (bl > 0x1f) bl = 0x1f;
-        *dst++ = hi | (bl << 10);
+        *(volatile u16 *)dst++ = hi | (bl << 10);
     }
 test:
     if (i < n / 2) goto body;

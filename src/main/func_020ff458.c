@@ -14,8 +14,8 @@ typedef struct { u32 f0; u16 h[8]; s32 a : 1; s32 b : 1; s32 rest : 30; u8 b18; 
 typedef struct { u8 pad[8]; u32 f8; s16 hc; s16 he; u16 h10; u8 pad12[10]; u32 f1c; } X;
 typedef struct { u16 h0, h2, h4, h6, h8, ha; } T;
 extern T data_0211b494[];
-extern u32 data_02131b8c;
-extern u16 data_02131b86;
+extern u32 (data_02131b8c);
+extern u16 (data_02131b86);
 extern u32 func_020f5b00(u32 a, L *b);
 extern void func_020f5ad4(u32 a, void *b, s32 c);
 extern u32 func_020fc084(u32 a, u32 b);
@@ -60,8 +60,8 @@ void func_020ff458(O *o)
     s32 hh;
     func_020f5b00(o->h84, &l);
     func_020f5ad4(o->h84, &o->h9c, l.b18 == 3);
-    o->b86 = 0;
-    o->fd8_1 = 0;
+    ((volatile O *)o)->b86 = 0;
+    ((volatile O *)o)->fd8_1 = 0;
     if (o->h9c != 0) {
         E *e0;
         if (!o->fd8_2) o->h9c = func_020fc084(o->h9c, 0);

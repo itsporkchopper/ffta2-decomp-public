@@ -1,4 +1,7 @@
 #include "types.h"
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 
 typedef struct {
     s16 h0;
@@ -39,19 +42,17 @@ extern s32 func_020e0bfc(s32, s32);
 
 s32 func_ov011_021376b0(Self *self) {
     u32 l10;
+    s32 r;
+    u32 x;
     L8 l8;
-    u8 buf[100];
     u8 *o = func_ov011_021345dc(self);
     Tab *tab = self->tab;
     Ent *p;
     u32 a10;
-    u32 x;
     s32 k;
-    s32 i;
-    u32 sel;
-    s32 r;
     u32 a5;
-    tab->h0 = 0;
+    u8 buf[100];
+    *(volatile s16 *)&tab->h0 = 0;
     switch (self->w208) {
     case 0x63:
     case 0x64:
@@ -99,17 +100,17 @@ s32 func_ov011_021376b0(Self *self) {
     }
 done:
     func_0208a780(buf, tab->w, 4, tab->h2, func_ov011_02137674);
-    sel = func_ov011_02137600(self);
-    i = 0;
+    a10 = func_ov011_02137600(self);
+    k = 0;
     goto c2;
 b2:
-    if (sel == tab->w[i]) {
-        tab->h0 = i;
+    if (a10 == tab->w[k]) {
+        tab->h0 = k;
         goto fin;
     }
-    i++;
+    k++;
 c2:
-    if (i < tab->h2) goto b2;
+    if (k < tab->h2) goto b2;
 fin:
     return func_020e0bfc(0x25, tab->h2 > 1);
 }

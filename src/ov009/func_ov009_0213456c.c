@@ -74,19 +74,18 @@ extern void func_0210ceb4(s32 a);
 
 u32 func_ov009_0213456c(C *c)
 {
-    u32 local10;
+    s32 k;
     s32 idx;
     s32 x;
     s32 n;
     s32 y;
-    s32 k;
+    u32 off;
     Buf *b;
     Rec *r;
-    D *d;
     u32 local14;
-    u32 off;
+    u32 local10;
+    D *d;
     u8 *saved;
-    s8 ci;
 
     func_0201e698(c, 0xcb94, 0x40, 1, 0, 0, 0);
     idx = func_0210cee4();
@@ -138,14 +137,13 @@ u32 func_ov009_0213456c(C *c)
             b->rec[x].b5 = 1;
         }
         off = k * 0x2c;
-        r = (Rec *)((u8 *)b + 0x2c + off);
-        ci = (s8)idx;
+        r = &b->rec[k];
         r->b4 = 1;
         r->b5 = 0;
-        r->b6 = ci;
+        r->b6 = ((s8)idx);
         r->b7 = -1;
         b->count++;
-        b->hA = ci;
+        b->hA = ((s8)idx);
         data_ov009_02134e6c->w2c = 1;
         func_02091a9c(idx + 1);
         local10 = func_ov009_021349a4(c, 0x90a5, 0x40);

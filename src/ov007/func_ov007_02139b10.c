@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #include "types.h"
@@ -47,6 +48,7 @@ void func_ov007_02139b10(S *a, u32 b) {
     u16 *pa;
     u8 *pf;
     L l;
+    u8 ff;
     signed long i;
     Obj *o;
     u32 r;
@@ -66,10 +68,11 @@ B1:
     i++;
 C1:
     if (i < l.n) goto B1;
+    ff = 0xff;
     pf = &l.e[0].b;
     goto F1;
 G1:
-    pf[i * 4] = 0xff;
+    pf[i * 4] = ff;
     i++;
 F1:
     if (i < 4) goto G1;
@@ -85,10 +88,11 @@ B2:
     i++;
 C2:
     if (i < l.n) goto B2;
+    ff = 0xff;
     pf = &l.e[0].b;
     goto F2;
 G2:
-    pf[i * 4] = 0xff;
+    pf[i * 4] = ff;
     i++;
 F2:
     if (i < 4) goto G2;
@@ -104,10 +108,11 @@ B3:
     i++;
 C3:
     if (i < l.n) goto B3;
+    ff = 0xff;
     pf = &l.e[0].b;
     goto F3;
 G3:
-    pf[i * 4] = 0xff;
+    pf[i * 4] = ff;
     i++;
 F3:
     if (i < 4) goto G3;

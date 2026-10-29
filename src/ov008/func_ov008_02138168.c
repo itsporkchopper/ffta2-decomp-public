@@ -30,12 +30,12 @@ typedef struct {
     u8 f10;
 } G;
 
-extern S data_ov008_02139b60;
-extern G data_ov008_02139b40;
-extern u32 data_ov008_02139bb0[10];
-extern s16 data_ov008_02139c6c[];
-extern u8 data_ov008_02139b6a[];
-extern u8 data_ov008_02139b6d[];
+extern S (data_ov008_02139b60);
+extern G (data_ov008_02139b40);
+extern u32 (data_ov008_02139bb0[10]);
+extern s16 (data_ov008_02139c6c[]);
+extern u8 (data_ov008_02139b6a[]);
+extern u8 (data_ov008_02139b6d[]);
 
 
 extern void func_02102a44(s32 a, s32 b);
@@ -161,11 +161,10 @@ b4:
             break;
         case 2:
             k = func_ov008_02133634(j, i);
-            m = k - 1;
             if (B.f13 == k) {
-                buf[m] = 4;
+                buf[k - 1] = 4;
             } else {
-                buf[m] = 3;
+                buf[k - 1] = 3;
             }
             break;
         case 3:
@@ -209,7 +208,7 @@ b5:
         i++;
 c5:
         if (i < 5) goto b5;
-        ((u8 *)((u32 *)TAB)[13])[0x5d] = B.f4c;
+        ((volatile u8 *)((u32 *)TAB)[13])[0x5d] = B.f4c;
         func_02102a88(-1, &TAB[6], 0x80, (s16)(B.f48 + 0x60), 3, 0, -1, 0);
         func_02102a88(-1, &TAB[14], 0x80, (s16)(B.f48 + 0x60), 2, 0, -1, 0);
     }

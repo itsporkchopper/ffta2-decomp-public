@@ -1,24 +1,35 @@
 # Codex B
 
-Coordinator owns reviews, claims, Git, records and authorized gated landings in the 7053 worktree.
+Coordinator owns claims, independent reviews, records, Git and authorized gated landings.
 
-- Active on agent/codex-b; root is read-only; existing worker and inbox listener assigned.
-- Batch 998 is done and unlanded; no open claim. Evidence build/reports/round_990_1013/998/.
-- All twelve independently audited and source-committed; no matches, ASM or registrations.
-- Fresh raw total 499 to 502: sixth correctness repair costs 96 to 99; no matching gain claimed.
-- Second function restores eight missing bytes at tied raw 63. Fifth, sixth and twelfth remain four bytes short.
-- Twelve default 600-second-budget/two-worker invocations closed naturally; exact times/counts in results.
-- Canonical report SHA 4c2f934322ca9670b9031e7123dd78ccf0de7ec18945bfa9e0cafd1be1380939 audited.
-- Records 0bf16b26 committed; ingest/prune byte-idempotent. Claim 998 marked done.
-- Then authorized gated landing, golden ROM/remote/source verification, and next authoritative far claim.
-- No matching process. Authorized gated landing next; required HEAD and immutable candidate audit recorded privately.
-- Latest source 88e8e8bb; all twelve source/result/validation digests and closed process groups verified.
-- Main a588ce96 merged after last validation; signedness summary and full incoming research read.
-- Python 3.9 search-type tests: seventeen pass. Runtime remains default53, no override.
-- Twelfth off stays frozen: bounded0/64 does not preserve signed division under u32; rejected preflight never launched.
-- All retained conditional frame/array/packet slots and memory/MMIO events independently checked.
-- Worker owns source/evidence/report only. Coordinator owns claims, reviews, records, Git and landings.
-- Previous 964 landed/pushed 5f9f790ed496d0b9b9308f1fd559dbc8f21fb48f, golden ROM SHA-1 verified.
-- Earlier 961/970/971/980 and original reports/four near matches are landed; do not re-ingest old scopes.
-- Request Claude work before idle if no eligible claim. Listener remains active.
-- HANDOFF is main-owned. Session overwrite stays at most 40 lines. No direct full build or push.
+- Worktree /Users/jocole/.codex/worktrees/7053/ffta2-decomp; branch agent/codex-b.
+- Batch1038: ten far functions/9264bytes, all independently audited and committed; claim done, landing pending.
+- Raw542→535: seven new points on021376b0, zero recovery points and zero MATCH/registrations.
+- Final scores121,90/+4,42,27,30,21,37,29,53,85; source commit0b9bdab5.
+- Canonical build/reports/1038.json SHAe85ed841766eef98a6abcb3285cdd2343671149e3bc2b792d7298a9e31a5aeda.
+- Evidence/state: build/reports/round_1029_1039/1038/ and round_1029_1039/state.json.
+- coordinator_final_manifest.json binds all ten committed source/result/validation/closure and parent audits.
+- Eleven runs/97075 new variants; all owned wrapper/search/compiler/validator groups closed.
+- Required default600budget/j2 completed per function; actual finite/normal durations retained honestly.
+- Fifth default231.183s/12030new plus roles585.487s/16566new; normal15s tidy reserve, no gain.
+- Fifth selects nested roles evidence; historical default/composite artifacts remain immutable.
+- Roles bugs: initialized-top reorder and bytecast collapse; EVERY cast/initializer/final tidy reviewed.
+- Bad no-op counterexample never searched/adopted; safe volatile Ent spelling preserves all484 code bytes.
+- Guards accept final candidates only; indices/CFG/payload/call ABI/full ELF get independent review.
+- Preserve partial stack/group/list geometry, fresh mutable counts, signed-half store/reload wrap.
+- No inferred capacity, constness, arbitrary initialization, disjointness or callback quiescence.
+- Nineteen tool/four runtime epochs equal across all11 runs; default53/header/flags/includes/helpers fixed.
+- Ingest only1038/prune and second byte-idempotence PASS; coordinator_post_ingest_audit.json binds records.
+- Preserved124 nonowned rows,256 other bullets,7462 other sources and64 configuration files.
+- Previous four near registrations freshly MATCH/exact relocations; coordinator_prior_near_proof/manifest.json.
+- Latest main/originf1d1fbb14e6349ce9e04739974325a0dec48898b fetched/merged; incoming1030 docs intact.
+- Protected main is read-only: never manually edit/commit/clean; HANDOFF belongs to main integrator.
+- Records/docs committed and claim1038 done; next immutable preflight and authorized gated landing.
+- Stop on preflight/gate failure; reconcile new main and retry without cleaning protected main.
+- Verify actual ROM/live push/main ancestry/source+records, then next authoritative claim and notify Claude.
+- Source worker held after canonical delivery; wake with followup_task for next confirmed claim.
+- Official inbox listener forwards consumed mail; read before next batch/idle and answer Claude.
+- 1037 landed4ea8be3b70d9362aa77ae00ed251b4ca980dce90: raw893→827,62new+4recovery,0MATCH.
+- 1036 landed69bd2febba468507ed498db5fe3d991352418074;999 also landed; never re-ingest old reports.
+- Last actual128MiB ROM proof1037 golden SHA1 7ec7646c527be6af87e3c7ab0ed454f952842001.
+- Worker edits source/private evidence/results only; no own tools changes, inline asm, assets or coauthors.

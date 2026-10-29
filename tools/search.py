@@ -2861,6 +2861,9 @@ class Search:
                 else:
                     order.insert(j, order.pop(i))
                     what = f"move declaration {order[j]}"
+                inits = m.init_names()
+                if [n for n in order if n in set(inits)] != inits:
+                    return None     # an initializer may read a variable declared above it
             elif r < 0.84:
                 if "moves" not in c:
                     c["moves"] = self.moves(cur_text)

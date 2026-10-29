@@ -82,6 +82,7 @@ void func_ov012_02136b54(O *o)
                 s32 x0;
                 s32 qx = x;
                 s32 nx;
+                u32 fl;
                 x0 = a->fa4;
                 if (qx < x0 || qx > a->fac) in = 0;
                 else if (qy < a->fa8 || qy > a->fb0) in = 0;
@@ -91,10 +92,10 @@ void func_ov012_02136b54(O *o)
                     r8 = (qy - a->fa8) / d->h96;
                     r4 = (qx - x0) / d->h94;
                     if (r8 > a->f87 - 1) r8 = a->f87 - 1;
-                    nx = a->f88;
-                    a->f98 |= 4;
-                    nx -= 1;
+                    fl = a->f98 | 4;
+                    nx = a->f88 - 1;
                     if (r4 > nx) r4 = nx;
+                    a->f98 = fl;
                     func_020b2844(a, 0x8000, r8 * a->f88 + r4);
                     func_020b2844(a, 0x8001, r8 * a->f88 + r4);
                     func_ov012_021366c0(o, 0, (u32)r8 | ((u32)r4 << 16));
