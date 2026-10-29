@@ -30,14 +30,14 @@ void func_02072ffc(u8 *pg, u16 k, s32 obj, s32 pobj2, u16 *p5, u16 *p6, u8 p7, u
 {
     u8 coords[4];
     u8 t26;
-    s32 found;
     u8 s18, s14;
-    E *e;
     Q *q;
     s32 sz;
     P m;
     s32 obj2;
     P m2;
+    E *e;
+    s32 found;
     s32 i;
     u8 *volatile g;
     u8 t25;
@@ -67,7 +67,7 @@ void func_02072ffc(u8 *pg, u16 k, s32 obj, s32 pobj2, u16 *p5, u16 *p6, u8 p7, u
     q->f8 = coords[3];
     q->f9 = coords[2];
     func_020709c0(g, obj, p9, 0, 0, k);
-    sz = cnt * 0x2c;
+    sz = (s32)((u32)cnt * 0x2cu);
     func_02009594(buf, 0, sz);
     t25 = coords[1];
     t24 = coords[0];
