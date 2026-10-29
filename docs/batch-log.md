@@ -3894,3 +3894,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   when two stores in a block hit distinct globals, the source order of the
   statements sets the hoist order even though the scheduler restores the
   ROM's store order (func_ov013_02134100).
+- Batch 1045 (far, 5/12): @ temps renumber registers: u8/s8 locals are
+  ExpandIR temps numbered by expression use order (split d = f(a-x) +
+  f(b-y) into two statements, func_0205c904), (u32)x casts at uses and
+  comparison/ternary assignments (mw = a > b) also make temps, a dead
+  lookup index reused as a later loop counter gives that loop an @ temp
+  (func_0203c504); u32 counters with x = (u8)(x + 1) and no casts stay
+  named locals in declaration order (func_0205c6bc) Stack and global
+  aliasing: one stack struct holding base/col/pts/v/d made the base store
+  alias later loads; separate locals with the same slots matched
+  func_0203c504. An extern array at its real size (S g[11]) makes
+  low-offset stores independent so another global's address load hoists
+  (func_02041e88) G3_TexCoord/G3_Vtx as #define macros plus
+  opt_propagation off matched func_0204b7cc; func_0204f6c0 went 63 -> 4
+  once CSE was back on. mov rA,#0 ... mov rB,rA before two zero stores is
+  constant synthesis: store the first zero before the intervening stores
+  (fixed the -4 size of func_0203c504/func_0203f708)
