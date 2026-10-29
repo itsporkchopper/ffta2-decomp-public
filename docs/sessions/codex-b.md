@@ -3,7 +3,7 @@
 Coordinator owns reviews, claims, Git, records and authorized gated landings in the 7053 worktree.
 
 - Active branch agent/codex-b; root is read-only; existing source worker and inbox listener assigned.
-- Sole claim: batch 999, twelve far functions; nine independently audited and committed, zero matches.
+- Sole claim: batch 999, twelve far functions; ten independently audited and committed, zero matches.
 - Evidence/state: build/reports/round_990_1013/999/ and round_990_1013/state.json; all initial hashes frozen.
 - First five retain raw 239/+64, 26/exact, 34/exact, 41/exact and 33/exact; source fixes receive no score credit.
 - Sixth0205e280 uses main rnd roles18 plus free wrapping iterator; full code/relocs identical to incoming18.
@@ -14,7 +14,7 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Ninth02072ffc committed574a1050 final76c887 raw107/exact;600.265s/23,741 new; all14 target tuples retained.
 - Actual 70acc return is 0..4 for both queries; independent caller cnt/clear-size capacity remains full-word.
 - Check narrow acc objects preserve buffer word reads and alias-visible p5/p6 halfword ordering.
-- Ninth search/validators closed; tenth rnd roles14 + zero-cost existing h18 volatile view approved f3b8a7a7.
+- Tenth committed315ce94d finalf3b8 raw14/exact, external rnd gain18; default600 budget naturally exhausted134.734s/5887new.
 - Mainae2bafc3 merged d9ebb460 after ninth commit; all12 source hashes preserved; sixth final18 at a32c32db.
 - Conditional scheduler node flags may differ from opcode descriptors; latest causal research patch read.
 - New epoch includes cflow/roles and xray scheduler; refreshed scope evidence goes in999/resume_20261028/.
@@ -26,6 +26,6 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Batch 998 landed/pushed 10a68b513d85b204ddb285313ac417c03deba4e7; golden ROM/remote/source hashes verified.
 - Its report 4c2f9343/records 0bf16b26 are final and idempotent; twelve drafts 499 to 502, no new matches.
 - Previous scopes and four owned near matches are landed; do not re-ingest historical reports.
-- Tenth released for default600/j2 after main merge; finish999, canonical audit, ingest/prune, done and gated landing.
+- Eleventh0207bbfc private scope preparation; finish999, canonical audit, ingest/prune, done and gated landing.
 - Queue currently no open work (Codex-A holds1027/1028); request Claude more work after999 before idle.
 - Session overwrite at most 40 lines. HANDOFF is main-owned. No direct full build or push.
