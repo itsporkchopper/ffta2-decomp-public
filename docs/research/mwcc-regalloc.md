@@ -264,7 +264,42 @@ Which blocks get the after-allocation pass: the pcode list routines
 the block's scheduled flag (block +0x2a bit 8), so any block that gains or
 loses an instruction after its first schedule is scheduled again:
 `rewritepcode` deleting a copy whose two sides got the same register,
-spill code, peephole changes.
+spill code, peephole changes. `match.py brief` prints a `resched:` line
+(xray `resched_row`) for each block with an inverted pair: whether ours was
+scheduled again after allocation, the spill loads/stores and other
+instructions added and removed since its first schedule, and the inverted
+pairs left by the other choice (the simulated after-allocation order for a
+block ours scheduled once, its first-schedule order for one ours scheduled
+again). Batch 1029's six cases: func_0204c124 needs the reschedule;
+func_0207680c and func_020c5f50 are in our first schedule's order (ours
+reschedules because of spill code); func_02076bb8, func_02041130 and
+func_020a652c are neither.
+
+Which source forms leave such a copy (2026-10-28, synthetic one-block
+functions, `-O4,p`; counted: pre-allocation pcode deleted later, and
+whether the block was scheduled again):
+
+| Form | Deleted copy |
+|---|---|
+| `f(8, o->b = 6, 1)` (store of a constant as argument) | yes |
+| `f(8, o->b = k, 1)` (k a parameter), `f(8, o->w = h(), 1)` | yes |
+| `o->c = o->b = 6` | yes |
+| `f(k, 0, 1)` (a parameter passed on) | yes |
+| `o->b = 6; f(8, 6, 1)` | no |
+| `f(8, o->b = k + 1, 1)`, `o->c = o->b = k + 1`, `o->w = o->b = h()` | no |
+| `y = k + 1; o->a = y; f(y, 0, 1)` (also with the store after the call) | no |
+| `x = h(); o->b = x; f(x, 0, 1)`, `x = h(); g(x)` | no |
+| `y = x;` local copies, with or without `opt_propagation off` | no |
+| `f(8, y = k + 1, 1)`, `o->a = (y = k + 1)` (local assignment as value) | no |
+
+On func_0204c124 (block 0x3bc, which the resched line says needs the
+reschedule), 16 rewrites of line 219 (a local copy of the call result, the
+index, `sh`, `cnt`, `n`, the sum or the argument, `q`'s assignment folded
+into the argument), each with and without `opt_propagation off`, all
+stayed at 2 and unrescheduled; the block's first schedule kept the same
+11 instructions, so none of those copies reaches the scheduler. The
+table's forms need a constant store, a parameter or a call result in the
+block; that block has none in source order.
 
 search.py's mutate mode folds `A = E;` into the next statement's use of
 E as `(A = E)`, which creates such a copy. Tried on all 140 drafts with a
@@ -497,7 +532,8 @@ census-0127 drafts, none of which found another such case:
   where ours hoists or keeps them, which no move here creates.
   Sweep over the 32 open registers drafts (180 s each, 2026-10-27):
   func_020be910 26 -> 0 (registered), func_ov004_02137fec 26 -> 5,
-  func_ov011_0213dec0 42 -> 16, func_02077200 32 -> 14, func_0205e280
+  func_ov011_0213dec0 42 -> 16 (then 0: codex-a's search declaration
+  order on it, 2026-10-28), func_02077200 32 -> 14, func_0205e280
   21 -> 18; 25 unchanged; 2 not parsed (an aggregate declaration, a
   preprocessor line in the body). Runs vary: a rerun of func_02077200
   found nothing, one of func_ov004_02137fec stopped at 16, so run it
@@ -584,9 +620,17 @@ symbols.txt):
 | `long` | 1 (shared across the calls) | the named `i` (v30) |
 | `u32`, `opt_common_subs off` | 6 | the named `i` (v16) |
 
-Front-end CSE's preparation (`IRO_CommonSubs` 0x579fa0, step 0x579430)
-copies eligible variable operands into a fresh temporary before
-discovery; coalescing keeps the lower number. None of seven rewrites kept
+The copy comes from front-end CSE's second standard pass (0x579e00,
+creating the temporary through 0x4a49c0 at 0x579ebd; the first pass
+makes 17 temporaries here, the second 1), not from its preparation step
+0x579430, which made no copies on these tests (its callback 0x63a810 is
+null). The new temporary is put at the head of the temporary list, so it
+is given v16, ahead of the named `i` (v34); coalescing keeps the lower
+number (mwccarm-rnd, 2026-10-28; mechanism and controls in
+[mwccarm-frontend-cse.md](mwccarm-frontend-cse.md): the shared expression
+is the counter's `unsigned int` -> `unsigned long` index conversion, and a
+`long` counter with `(int)` index casts gets the early copy back, so the
+declaration alone is no recipe). None of seven rewrites kept
 the named counter with three products: `<=` and reversed tests, `for`
 instead of goto, `i = i + 1`, a per-iteration copy, an `(s32)` index, the
 `ms` call first (4 products). The draft needs the counter numbered late
@@ -597,7 +641,6 @@ Further controls: every counter type of 32 bits or less (`u8`, `s8`,
 `long` and `unsigned long` keep the named counter and share one product.
 The copy is numbered among the first vregs (v16-v20 of 16-92) whether the
 loop is at the top level, inside an `if`, inside a `switch` case, in an
-inner block or in a `static inline` helper: the preparation step inserts
-its copies at the function's start. So a late counter number in the ROM
+inner block or in a `static inline` helper. So a late counter number in the ROM
 does not come from any of these forms.
 

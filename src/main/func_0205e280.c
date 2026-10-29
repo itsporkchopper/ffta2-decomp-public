@@ -174,7 +174,7 @@ body:
         }
     }
     n = n->next;
-    nf++;
+    nf = (s32)((u32)nf + 1u);
 cond:
     if (n != 0) goto body;
     if (SS(self)->mode != 2 && SS(self)->mode != 3 && SS(self)->mode != 4) goto done;

@@ -3727,3 +3727,27 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   extents/constness filtered transparently where unsupported. Full input
   ranges, callback/MMIO/alias/partial-output behavior preserved; only
   newdec0spelling required newcoverage. Evidence under codex_a_965_work.
+- Batch 999 (far, 0/12): Native fullword actuals, callback reloads,
+  byte/halfword alias ordering and partial storage geometry were audited
+  before searching; returned count bounds do not establish caller buffer
+  capacity. Correctness-only spelling changes receive no matching credit.
+  Promotion-safe signed32 green storage preserves signed CALC deltas and
+  division where u32 would change meaning. That spelling and a declaration
+  move improved func_020866b4 from 149 to 147 to 141 at exact size; APPLY
+  still wraps to byte before its 31 clamp and uploads fullword counts.
+  External rnd gains are credited on func_0205e280 (21 to 18) and
+  func_02077200 (32 to 14); the sixth historical raw 24 search did not
+  generate 18. All required passes requested 600 seconds and 2 workers;
+  finite exhaustion and the two full twelfth runs report actual elapsed
+  times and counts. Raw score and size-weighted cost remain separate.
+- Batch 1029 (near, 0/15): func_02050e28: a literal 0 call argument inside
+  a loop, with propagation on and the counter's i = 0 in the same
+  preheader block, becomes the ROM's mov rX,rI copy of the counter's zero
+  (hoisted constant); under propagation off it stays mov rX,#0. A hoisted
+  loop-invariant constant is a codegen temp numbered above every local, so
+  no declaration order can colour a local before it; xray what-ifs that
+  renumber it are not reachable from C. In this batch every remaining diff
+  is a post-RA reschedule (or missing reschedule) of a block with spill
+  code or a coalesced copy; check xray.py sched for the
+  before/after-allocation state of each variant, the score alone does not
+  show it.

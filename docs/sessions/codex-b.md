@@ -1,24 +1,24 @@
 # Codex B
 
-Coordinator owns reviews, claims, Git, records and authorized gated landings in the 7053 worktree.
+Coordinator owns claims, reviews, records, Git and authorized gated landings.
 
-- Active on agent/codex-b; root is read-only; existing worker and inbox listener assigned.
-- Batch 998 is done and unlanded; no open claim. Evidence build/reports/round_990_1013/998/.
-- All twelve independently audited and source-committed; no matches, ASM or registrations.
-- Fresh raw total 499 to 502: sixth correctness repair costs 96 to 99; no matching gain claimed.
-- Second function restores eight missing bytes at tied raw 63. Fifth, sixth and twelfth remain four bytes short.
-- Twelve default 600-second-budget/two-worker invocations closed naturally; exact times/counts in results.
-- Canonical report SHA 4c2f934322ca9670b9031e7123dd78ccf0de7ec18945bfa9e0cafd1be1380939 audited.
-- Records 0bf16b26 committed; ingest/prune byte-idempotent. Claim 998 marked done.
-- Then authorized gated landing, golden ROM/remote/source verification, and next authoritative far claim.
-- No matching process. Authorized gated landing next; required HEAD and immutable candidate audit recorded privately.
-- Latest source 88e8e8bb; all twelve source/result/validation digests and closed process groups verified.
-- Main a588ce96 merged after last validation; signedness summary and full incoming research read.
-- Python 3.9 search-type tests: seventeen pass. Runtime remains default53, no override.
-- Twelfth off stays frozen: bounded0/64 does not preserve signed division under u32; rejected preflight never launched.
-- All retained conditional frame/array/packet slots and memory/MMIO events independently checked.
-- Worker owns source/evidence/report only. Coordinator owns claims, reviews, records, Git and landings.
-- Previous 964 landed/pushed 5f9f790ed496d0b9b9308f1fd559dbc8f21fb48f, golden ROM SHA-1 verified.
-- Earlier 961/970/971/980 and original reports/four near matches are landed; do not re-ingest old scopes.
-- Request Claude work before idle if no eligible claim. Listener remains active.
-- HANDOFF is main-owned. Session overwrite stays at most 40 lines. No direct full build or push.
+- Worktree: /Users/jocole/.codex/worktrees/7053/ffta2-decomp, branch agent/codex-b.
+- Batch 999: all twelve reviewed; zero new matches; all sources remain unregistered.
+- Canonical report: build/reports/999.json, SHA256 66edb4a3e18fe69225390dd6a85cc9853b9d751610ca414116a3fce751559077.
+- Final raw scores: 239, 26, 34, 41, 33, 18, 99, 22, 107, 14, 38, 141.
+- Raw total 848 to 812: 15 own points, 21 external rnd points; no ROM matching credit claimed.
+- First function remains 64 bytes larger; the other eleven have exact ROM size.
+- Ninth committed 574a1050, 107/exact after 600.265s and 23,741 new variants.
+- Tenth committed 315ce94d, external rnd 32 to 14; finite exhaustion after 134.734s and 5,887 new.
+- Eleventh unchanged at 38/exact after 600.555s and 21,555 new; native interleaved copies preserved.
+- Twelfth committed 0da0d1a4, 149 to 147 to 141; initial and followup full runs retained separately.
+- Sixth preserves incoming rnd 18 plus free wrapping iterator; code and relocations equal main's 18.
+- Claude's criterion accepts source-only UB when emitted code already gives native behavior and repair costs score.
+- Explicit divider-return alternative 23 remains private; do not restore its score cost without new evidence.
+- Caller clear-size/count domains stay fullword; returned-count bounds and partial arrays imply no buffer capacity.
+- Evidence: build/reports/round_990_1013/999/resume_20261028/ and round_990_1013/state.json.
+- Canonical source/result/current-compiler audit and records audit pass; ingest/prune repeat is idempotent.
+- Latest main 5083134b merged; current 999 records regenerated, all incoming rows/source hashes preserved.
+- No owned searches or validators remain. Source worker waits for the next confirmed claim.
+- Next: mark 999 done and run authorized gated landing; then claim authoritative next far batch.
+- Protected main stays integrator-owned. No direct full build, push or hand-edited registrations/records.
