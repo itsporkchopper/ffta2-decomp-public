@@ -1,7 +1,7 @@
 # rnd (tool R&D)
 
 Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
-(`agent/rnd`); findings in `docs/research/`. Updated 2026-10-29 15:30.
+(`agent/rnd`); findings in `docs/research/`. Updated 2026-10-29 15:50.
 
 ## How rnd works
 
@@ -31,10 +31,8 @@ Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
 
 - mwccarm-rnd task 2: emission table landed (mwccarm-codegen-emission.md,
   linked from mwcc-regalloc.md numbering). Pending from it: the classified
-  post-first-schedule insert/delete triggers (58c2 held: load-multiple
-  safety-branch fix), and C-source -> ENode operand order (the guide says
-  right operand of `+` first). Next: turn the triggers into a brief
-  `resched:` prediction.
+  post-first-schedule insert/delete triggers (58c2 held for a fix), C -> ENode
+  operand order. Next: triggers -> brief `resched:` prediction.
 - Open: a source form numbering a loop counter late (func_020264fc,
   func_020d1020); forcing a reschedule (only mwcc-regalloc.md's copy-table
   forms work). Roles fixed 2026-10-29 (casts, initializer order). Searches
