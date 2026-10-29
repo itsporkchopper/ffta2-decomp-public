@@ -277,8 +277,9 @@ conditional move-up 0x5024e0 716, spill reload 0x526dc0 495, reload or
 rematerialization 0x592ba0 277, block merge 0x4f8c40 260, spill store
 201, stack address resolution 0x4fcfa0 183, epilogue duplication 111,
 child-head move 90, spilled definition deleted 78, local CSE 0x505100 40,
-coalesced copy 0x50ad60 35, others under 25; 54 (2%) at sites the
-write-up does not name (0x4fcca3, 0x58daf3, 0x508ce3, 0x586c19). Of
+coalesced copy 0x50ad60 35, out-of-range stack offset 0x4fcc40 45,
+others under 25 (store forwarding, loop hoisting, address-mode folding
+among them). Of
 1822 after-allocation block schedules, 43 have no logged change, all
 blocks with no schedule before allocation (changes are attributed by
 the Block the hook saw, since a moved pcode's old block can differ). The copy
