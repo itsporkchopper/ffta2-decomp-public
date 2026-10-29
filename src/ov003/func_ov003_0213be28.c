@@ -115,8 +115,8 @@ lc:
             if (G->hov != best) {
             if (bestDist <= 4) {
                 It *it = &G->items[best];
-                s32 snapy = it->y;
                 s32 snapx = it->x;
+                s32 snapy = ((volatile It *)it)->y;
                 o[1] = (s32)((u32)snapx << 12);
                 o[2] = (s32)((u32)snapy << 12);
                 G->spd = 0;
