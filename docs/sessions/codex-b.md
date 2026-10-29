@@ -5,7 +5,7 @@ Coordinator owns claims, reviews, records, Git and authorized gated landings.
 - Worktree: /Users/jocole/.codex/worktrees/7053/ffta2-decomp, branch agent/codex-b.
 - Active authoritative claim: batch 1036, twelve far functions, 0x2930 ROM bytes.
 - Initial source hashes frozen in build/reports/round_1029_1039/1036/baseline_manifest.json.
-- State: build/reports/round_1029_1039/state.json; nine complete, tenth search PID90196/session69892.
+- State: build/reports/round_1029_1039/state.json; ten complete, eleventh search PID2677/session96444.
 - Source worker owns src/private evidence/results only; coordinator owns Git/docs/config/claims/records.
 - First02026fa0 unchanged63/exact; finite24.948s/362new+436reuse. Second unchanged34/-4 after600.789s/23,727new.
 - Third native96/-4 hybrid committed02977149 after600.634s/20,228new; free fixes/trig8192 retained.
@@ -14,7 +14,8 @@ Coordinator owns claims, reviews, records, Git and authorized gated landings.
 - Sixth unchanged24/exact after600.391s/27,780new+662reuse; seventh unchanged63 after600.754s/30,553new+1199reuse.
 - Eighth86/-4 free code-identical repairs committedcf26be6a after600.444s/29,362new.
 - Ninth139→137/exact after601.629s/11,543new, own2pointgain; committedd83e4a6a.
-- Tenth51/exact active; eleventh/twelfth approved. Exact source/frame/call/memory acceptance reviews required.
+- Tenth51/exact committed7a2d22c7 after finite334.444s/14,609new; strictguard and nativeCFG proof pass.
+- Eleventh68/-20 active; twelfth approved. Exact source/frame/call/memory acceptance reviews required.
 - Tenth requires exact native stack/stride plus CFG proof; eleventh/twelfth inherit frame gaps, no geometry identity claim.
 - Required pass: 600-second default budget, 2 workers, after actual/reachable scope and ABI/alias review.
 - Review value ranges and promotions, partial storage, mutable fields, callback actuals and MMIO before adoption.
