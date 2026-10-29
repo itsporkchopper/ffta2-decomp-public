@@ -1,7 +1,7 @@
 # rnd (tool R&D)
 
 Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
-(`agent/rnd`); findings in `docs/research/`. Updated 2026-10-29 16:25.
+(`agent/rnd`); findings in `docs/research/`. Updated 2026-10-29 17:50.
 
 ## How rnd works
 
@@ -29,11 +29,10 @@ Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
 
 ## In progress
 
-- mwccarm-rnd task 2 landed: codegen-emission, rescheduling (+ CSE and
-  callback rows), operand order. xray's hook logs every pcode list change
-  (M records; `CHANGE_SITES` names the pass), so `resched:`/`sched` say what
-  rescheduled our block. Asked mwccarm-rnd to name 0x4fcca3, 0x58daf3,
-  0x508ce3, 0x586c19 (2% of changes) and 0x513ba6 vs 0x50afdd source forms.
+- Task 2 done: xray logs every pcode list change (`M`/`Y`, `CHANGE_SITES`),
+  so `resched:`/`sched` name what rescheduled our block; all census sites
+  named. Copy deletes: ARM late copies go through the coalescer 0x50afdd
+  (0x513ba6 only via a C99 VLA). mwccarm-rnd now on task 3 (loop counter).
 - Open: a source form numbering a loop counter late (func_020264fc,
   func_020d1020); forcing a reschedule (only mwcc-regalloc.md's copy-table
   forms work). Roles fixed 2026-10-29 (casts, initializer order). Searches
