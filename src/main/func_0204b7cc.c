@@ -53,16 +53,15 @@ static inline void G3_PopMtx(s32 n) { REG(0x4000448) = n; }
 static inline void G3_Translate(s32 x, s32 y, s32 z) { REG(0x4000470) = x; REG(0x4000470) = y; REG(0x4000470) = z; }
 static inline void G3_Begin(u32 p) { REG(0x4000500) = p; }
 static inline void G3_End(void) { REG(0x4000504) = 0; }
-static inline void G3_TexCoord(s32 s, s32 t) { REG(0x4000488) = (u32)(u16)(s16)(s >> 8) | ((u32)(u16)(s16)(t >> 8) << 16); }
-static inline void G3_Vtx(s16 x, s16 y, s16 z) { REG(0x400048c) = (u32)(u16)x | ((u32)(u16)y << 16); REG(0x400048c) = (u32)(u16)z; }
+#define G3_TexCoord(s, t) (REG(0x4000488) = (u32)(u16)(s16)((s32)(s) >> 8) | ((u32)(u16)(s16)((s32)(t) >> 8) << 16))
+#define G3_Vtx(x, y, z) (REG(0x400048c) = (u32)(u16)(s16)(x) | ((u32)(u16)(s16)(y) << 16), REG(0x400048c) = (u32)(u16)(s16)(z))
 
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 void func_0204b7cc(S *s0)
 {
     u32 fmt;
     S *s = s0;
     u8 pw;
-    s16 x0, x1, y0, y1;
     u32 a11;
     s32 idx;
     s32 py;

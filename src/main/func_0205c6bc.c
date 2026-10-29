@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_loop_invariants off
+#pragma opt_lifetimes off
 extern s32 func_020bb9e0(s32 a, s32 b, void *c, s32 d);
 extern u8 *func_02042724(u32 n);
 extern void func_02090140(u8 *a, u8 *b);
@@ -17,16 +18,17 @@ void func_0205c6bc(void *o, s32 ax, s32 ay, u8 *outx, u8 *outy)
 {
     u32 tmp[12];
     u8 cols;
-    u8 y;
 #define P ((s8 (*)[2])buf)
-    s32 i;
-    u8 x;
-    s32 k;
     s32 n;
+    u32 x;
+    u32 y;
+    s32 i;
+    s32 k;
     s8 dy;
     s32 first;
     s8 yy;
     s32 sum;
+    s32 t;
     s32 cnt;
     u8 rows;
     s32 last;
@@ -39,7 +41,7 @@ void func_0205c6bc(void *o, s32 ax, s32 ay, u8 *outx, u8 *outy)
     y = 0;
     goto cy;
 by:
-    dy = (u32)y - (u32)ay;
+    dy = y - ay;
     yy = y;
     x = 0;
     goto cx;
@@ -51,18 +53,18 @@ bx:
         void *p = func_0205d774(x, y);
         if (p != 0 && p != o) goto nx;
     }
-    P[n][0] = (u32)x - (u32)ax;
+    P[n][0] = x - ax;
     P[n][1] = dy;
     n++;
 nx:
-    x++;
+    x = (u8)(x + 1);
 cx:
     if (x < cols) goto bx;
-    y++;
+    y = (u8)(y + 1);
 cy:
     if (y < rows) goto by;
     if (n <= 0) {
-        *(volatile u8 *)outx = ax;
+        *outx = ax;
         *outy = ay;
     } else {
         func_020110d0(buf, n, 2, func_0205c594, 0);
@@ -74,7 +76,8 @@ cy:
         i = 0;
         goto c3;
 b3:
-        if (func_02011d18(P[i][0]) + func_02011d18(P[i][1]) == sum) {
+        t = func_02011d18(P[i][0]) + func_02011d18(P[i][1]);
+        if (t == sum) {
             if (first < 0) first = i;
         } else if (first >= 0) {
             last = i;

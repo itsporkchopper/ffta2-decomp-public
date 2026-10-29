@@ -1,6 +1,4 @@
 #include "types.h"
-#pragma opt_propagation off
-#pragma opt_common_subs off
 #define R(a) (*(vu32 *)(a))
 #define REG(a) (*(vu32 *)(a))
 static inline void G3_TexImageParam(u32 fmt, u32 gen, u32 s, u32 t, u32 rep, u32 flip, u32 pl0, u32 addr)
@@ -15,8 +13,8 @@ static inline void G3_PopMtx(s32 n) { REG(0x4000448) = n; }
 static inline void G3_Translate(s32 x, s32 y, s32 z) { REG(0x4000470) = x; REG(0x4000470) = y; REG(0x4000470) = z; }
 static inline void G3_Begin(u32 p) { REG(0x4000500) = p; }
 static inline void G3_End(void) { REG(0x4000504) = 0; }
-static inline void G3_TexCoord(s32 s, s32 t) { REG(0x4000488) = (u32)(u16)(s16)(s >> 8) | ((u32)(u16)(s16)(t >> 8) << 16); }
-static inline void G3_Vtx(s16 x, s16 y, s16 z) { REG(0x400048c) = (u32)(u16)x | ((u32)(u16)y << 16); REG(0x400048c) = (u32)(u16)z; }
+#define G3_TexCoord(s, t) (REG(0x4000488) = (u32)(u16)(s16)((s32)(s) >> 8) | ((u32)(u16)(s16)((s32)(t) >> 8) << 16))
+#define G3_Vtx(x, y, z) (REG(0x400048c) = (u32)(u16)(s16)(x) | ((u32)(u16)(s16)(y) << 16), REG(0x400048c) = (u32)(u16)(s16)(z))
 
 
 extern u8 data_0211c390[];
@@ -37,17 +35,16 @@ void func_0204f6c0(O *o, s32 a1, s32 a2)
     s32 z;
     s32 w;
     u32 c;
-    s32 off;
+    enum { OFF_MIN = (-2147483647 - 1), OFF_MAX = 2147483647 } off;
     s32 sn;
     s32 ang;
-    s32 v;
+    enum { V_MIN = (-2147483647 - 1), V_MAX = 2147483647 } v;
     u32 b6;
     u32 c10;
     u32 a11;
     u32 w38;
     u32 h12;
     u32 r;
-    u32 S0, T0, S1, T1;
     s32 tx;
     s32 ty;
 
@@ -62,7 +59,8 @@ void func_0204f6c0(O *o, s32 a1, s32 a2)
     b6 = g[6];
     a11 = g[0x11];
     h12 = *(u16 *)(g + 0x12);
-    r = h12 + func_020a37dc(g, 0);
+    r = func_020a37dc(g, 0);
+    r += h12;
     off = 0;
     c = off;
     G3_TexImageParam(b6, 0, c10, a11, 0, 0, 1, w38);
@@ -83,17 +81,13 @@ void func_0204f6c0(O *o, s32 a1, s32 a2)
     R(0x4000470) = ty;
     R(0x4000470) = 0x800 - 0x990;
     R(0x4000500) = 1;
-    S0 = (u16)(s16)(x >> 8);
-    T0 = (u16)(s16)(y >> 8);
-    S1 = (u16)(s16)((x + z) >> 8);
-    T1 = (u16)(s16)((y + (w << 12)) >> 8);
-    R(0x4000488) = S0 | (T0 << 16);
+    G3_TexCoord(x, y);
     G3_Vtx(0, 0, 0);
-    R(0x4000488) = S0 | (T1 << 16);
+    G3_TexCoord(x, y + (w << 12));
     G3_Vtx(0, 16, 0);
-    R(0x4000488) = S1 | (T1 << 16);
+    G3_TexCoord(x + z, y + (w << 12));
     G3_Vtx(16, 16, 0);
-    R(0x4000488) = S1 | (T0 << 16);
+    G3_TexCoord(x + z, y);
     G3_Vtx(16, 0, 0);
     R(0x4000504) = 0;
     R(0x4000448) = 1;
