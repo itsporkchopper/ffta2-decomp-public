@@ -2,7 +2,6 @@
 #pragma opt_lifetimes off
 
 extern u32 func_0204925c(void);
-extern u64 _u32_div_f(u32 a, u32 b);
 extern s32 func_020416a4(void *n);
 extern void *func_0205d820(void *o);
 extern u32 func_020b4e18(void *o, u32 k);
@@ -96,7 +95,7 @@ void func_0205e280(u8 *self)
         i = 0x1f;
     }
     q = func_0204925c();
-    rem2 = (u32)(_u32_div_f(q, (u32)func_020416a4(SS(self)->head)) >> 32);
+    rem2 = q % func_020416a4(SS(self)->head);
     v = i * SS(self)->cnt;
     r7 = v / 31;
     if (r7 < 0) r7 = 0;
@@ -150,7 +149,7 @@ body:
                     n->da |= 4;
                     func_0205d9f8(n, &a, &b);
                     func_020662ac(self + 0x228 + 0x2400, a, b, func_02065d80(func_0205d820(n)) != 0, 1);
-                    *(volatile u16 *)&n->d2 = 0;
+                    n->d2 = 0;
                     n->d4 = 0;
                     n->d6 = 0;
                     i = 1;
