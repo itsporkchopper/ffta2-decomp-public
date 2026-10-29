@@ -3,16 +3,17 @@
 Coordinator owns claims, independent reviews, records, Git and authorized gated landings.
 
 - Worktree: /Users/jocole/.codex/worktrees/7053/ffta2-decomp; branch agent/codex-b.
-- Active authoritative claim:1037, twelve far functions;9/12 independently validated and committed.
+- Active authoritative claim:1037, twelve far functions;10/12 independently validated and committed.
 - State/evidence: build/reports/round_1029_1039/state.json and1037/; historical evidence stays immutable.
-- Completed scores:82,157/+12,27,127,32,22,32,104/-8,49; no matches or registrations.
-- Raw gain53:51 new on020d52e0 (11 native snapshot+40 search),2 recovered historical red-range points.
-- Last source commit:50b4f352 (ninth); per-function source/result hashes live in state/audits.
+- Completed scores:82,157/+12,27,127,32,22,32,104/-8,49,67/-4; no matches or registrations.
+- Raw gain61:59 new (51 on020d52e0,8 on0213be28),2 recovered historical red-range points.
+- Last source commit:2772e62d (tenth); per-function source/result hashes live in state/audits.
 - Ninth021372b8 closed49/exact: full600.677s/28381new, all14 ELF tuples unchanged.
 - Ninth preserves inherited draft r8/r6 unsupported-mode carry; native r8/r7 gap is explicit, no h2 bound/init.
 - Its acceptance guard pins current profile; independent full ELF tuple comparison also passed.
-- Tenth default finite16.938s/113new found67/-4 via lifetimes pragma removal; exact67 approved for validation.
-- Eleventh99 parser-compatible code-identical seed approved after tenth closure; separate roles review follows default.
+- Tenth closed67/-4 via pragma removal; finite16.938s/113new,378-instruction phase-role/7ELF-tuple proof.
+- Eleventh99 default closed18.039s/356new; safe split-initializer roles600/j2 active PID23849/session72812.
+- Roles fix: code-identical ordered assignments remove unsafe initialized-top reordering; invariant/model reviewed.
 - Twelfth is native/source-identical twin of seventh; Claude requests exact rename-copy of32 seed before landing.
 - Twelfth exact32 seed/scope/compiler/native identity reviewed; own600-budget pass approved after eleventh closure.
 - Source worker owns source/private evidence/results only; coordinator owns Git/docs/config/claims/records.
