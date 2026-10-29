@@ -9,24 +9,18 @@ extern Q *func_020b1888(u8 *, s32);
 extern void func_020b020c(Q *, u32, s32);
 extern void func_020850f8(u32, u8 *, u8 *);
 
-static inline s32 eqf(O *s, s32 v) {
-    if (s->b0 == 0 && v == s->f94) return 1;
-    return 0;
-}
-static inline s32 nef(O *s, s32 v) {
-    if (s->b0 != 0 || v != s->f94) return 1;
-    return 0;
-}
 s32 func_ov012_0213456c(O *self, u8 *obj, s32 unused, s32 val) {
-    s32 f, g;
+    s32 f;
     Q *q;
     u32 sum;
-    f = nef(self, val);
+    f = 0;
+    if (self->b0 != 0 || val != self->f94) f = 1;
     q = func_020b1888(obj, 1);
-    ((volatile Q *)q)->b = f;
-    g = eqf(self, val);
+    q->b = f;
+    f = 0;
+    if (self->b0 == 0) f = val == self->f94;
     q = func_020b1888(obj, 2);
-    q->b = g;
+    q->b = f;
     q = func_020b1888(obj, 3);
     sum = (u16)((u32)val + data_ov012_02137496[self->f85].a[self->f86]);
     if (self->b1 != 0) {

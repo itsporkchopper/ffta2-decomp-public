@@ -52,6 +52,7 @@ extern u32 func_ov008_02133634(u32 a, u8 b);
 #define G40 data_ov008_02139b40
 
 #pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 void func_ov008_02138168(void)
 {
     s32 i;
@@ -78,8 +79,8 @@ b1:
     } else {
         v = 4;
     }
-    j = 0;
     func_02102c24(&TAB[idx], 1, -1, 0x80, 0x60, 3, 0, v);
+    j = 0;
     goto c2;
 b2:
     m = 0;
@@ -142,41 +143,41 @@ c3:
         if (j < 5) goto b3;
     }
     if (B.f10 == 1) {
-        j = func_020cb60c(B.f6);
+        i = func_020cb60c(B.f6);
         func_02009594(buf, 1, 5);
-        i = 0;
+        j = 0;
         goto c4;
 b4:
-        switch (*(u32 *)(G40.p + G40.p[0x1715] * 0x30 + i * 4 + 0x33c)) {
+        switch (*(u32 *)(G40.p + G40.p[0x1715] * 0x30 + j * 4 + 0x33c)) {
         case 0:
             break;
         case 1:
-            k = func_ov008_02133634(j, i) - 1;
-            switch (buf[k]) {
-            case 0:
-            case 1:
-                buf[k] = 2;
-                break;
+            k = func_ov008_02133634(i, j) - 1;
+            if (buf[k] != 1) {
+                if (buf[k] != 0) break;
             }
+            buf[k] = 2;
             break;
         case 2:
-            k = func_ov008_02133634(j, i);
+            k = func_ov008_02133634(i, j);
             if (B.f13 == k) {
-                buf[k - 1] = 4;
+                m = k - 1;
+                buf[m] = 4;
             } else {
-                buf[k - 1] = 3;
+                m = k - 1;
+                buf[m] = 3;
             }
             break;
         case 3:
-            k = func_ov008_02133634(j, i) - 1;
+            k = func_ov008_02133634(i, j) - 1;
             if (buf[k] == 1) {
                 buf[k] = 0;
             }
             break;
         }
-        i++;
+        j++;
 c4:
-        if (i < 10) goto b4;
+        if (j < 10) goto b4;
         i = 0;
         goto c5;
 b5:
@@ -204,7 +205,7 @@ b5:
             func_02102c24(&TAB[14], i, i, 0x80, 0x5d, 1, 0, -1);
             break;
         }
-        func_02102a88(-1, &TAB[m], (s16)(C[13] - i * C[15]), (s16)(j + C[14] + B.f48), 1, 0, -1, 0);
+        func_02102a88(-1, &TAB[m], (s16)(C[13] - i * C[15]), (s16)(j + (C[14] + B.f48)), 1, 0, -1, 0);
         i++;
 c5:
         if (i < 5) goto b5;

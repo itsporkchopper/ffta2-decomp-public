@@ -50,18 +50,18 @@ extern void func_020b020c(void *, u32, u32);
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
 void func_ov011_0213a9d4(Obj *o, s32 sel, s32 flag)
 {
     St *st;
-    s32 y;
-    void *w;
+    E **q;
     Bank *bank;
     s32 i;
     s32 x;
-    E *e;
+    s32 y;
+    void *w;
     St2 *st2;
     s32 v[4];
-    E **q;
 
     st = o->st;
     st2 = o->f1d4->st;
@@ -73,13 +73,17 @@ void func_ov011_0213a9d4(Obj *o, s32 sel, s32 flag)
     goto cond1;
 body1:
     bank = &st2->banks[i];
-    e = st->p[i];
-    e->hc = x + func_020afaa0(e);
+    {
+        E *e = st->p[i];
+        e->hc = x + func_020afaa0(e);
+    }
     if (bank->h990 == 0 && i > 0) {
         x += func_020afaa0(st->p[i]) - func_020afaa0(st->p[i - 1]);
     }
-    e = q[i];
-    e->hc = y + func_020afaa0(e);
+    {
+        E *e = q[i];
+        e->hc = y + func_020afaa0(e);
+    }
     if (bank->h990 == 0 && i > 0) {
         y += func_020afaa0(q[i]) - func_020afaa0(q[i - 1]);
     }

@@ -53,13 +53,10 @@ s32 func_ov011_021376b0(Self *self) {
     u32 a5;
     u8 buf[100];
     *(volatile s16 *)&tab->h0 = 0;
-    switch (self->w208) {
-    case 0x63:
-    case 0x64:
-    case 0x65:
-        tab->h2 = 0;
-        return 0;
-    }
+    if (self->w208 != 0x63 && self->w208 != 0x64 && self->w208 != 0x65) goto go;
+    tab->h2 = 0;
+    return 0;
+go:
     func_ov011_02134bbc(self);
     a5 = (u8)func_020b4e18(o, 5);
     a10 = (u8)func_020b4e18(o, 0xa);
