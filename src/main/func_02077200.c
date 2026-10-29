@@ -49,19 +49,23 @@ extern u32 func_0207631c(void *self, s32 bit);
 #pragma opt_lifetimes off
 R *func_02077200(void *self_, u32 a1, u32 a2_, P3 *a3, X *a4_, u8 a5, u8 a6, u8 a7, u8 a8, u32 a9, u32 a10, u32 a11)
 {
-    X *a4 = a4_;
-    void *self = self_;
     R *ret = 0;
-    u32 a2 = a2_;
     u16 h;
-    u32 bit;
-    s32 s2;
-    u32 ent;
     L s;
     s32 v30;
-    v30 = func_020621f8(a4->f38);
+    u32 bit;
+    u32 ent;
+    s32 s2;
+    u32 a2 = a2_;
+    void *self = self_;
+    X *a4 = a4_;
+    s32 r8;
+    O * o;
+    s32 rv0;
+    u32 rv1;
+    r8 = func_020621f8(a4->f38);
     s2 = func_020b5980(a4->f38, 2);
-    bit = a3->bt;
+    rv1 = a3->bt;
     ent = a4->f38;
     h = a4->f1c;
     func_02009594(&s, 0, 0x1c);
@@ -74,31 +78,30 @@ R *func_02077200(void *self_, u32 a1, u32 a2_, P3 *a3, X *a4_, u8 a5, u8 a6, u8 
     s.f1 = 0;
     s.f2 = 1;
     s.f3 = a10;
-    s.f4 = bit;
     s.a = a2;
+    s.f4 = rv1;
     s.b = ent;
-    s.c = ent;
     s.h0 = h;
+    s.c = ent;
     s.h1 = h;
     bit = func_02070acc(self, &s);
-    if (v30 == 0 && func_020621f8(a4->f38) != 0) ent = 1; else ent = 0;
+    if (r8 == 0 && func_020621f8(a4->f38) != 0) rv1 = 1; else rv1 = 0;
     if (s2 == 0 && func_020b5980(a4->f38, 2) != 0) s2 = 1; else s2 = 0;
     if (func_02075604(self, bit) != 0) {
-        O *o = func_0207b8dc(a4, 1, 0);
-        s32 r8;
+        o = func_0207b8dc(a4, 1, 0);
         o->f10 = a4->f38;
-        o->h18 = 0xfffe;
+        *(volatile u16 *)&o->h18 = 0xfffe;
         o->b1b_lo = a4->f34;
         func_020758d8(a2, (u8 *)o + 0x60, self, bit,
                       func_0207563c(self, bit) ? 0x13 : 0xfffe, 0xfffe, 1, 0, 0, o->f10, 0, 0, 0, a11, 1);
         func_02075690(a1, self, bit, a4->f38, a4->f38);
         a4->h2c |= 8;
         o->b1a = 1;
-        r8 = func_020763d4(self, bit);
-        if (ent != 0 || s2 != 0 || r8 != 0) {
+        rv0 = func_020763d4(self, bit);
+        if (rv1 != 0 || s2 != 0 || rv0 != 0) {
             ret = func_02075578(a11);
             ret->f10 = a4->f38;
-            if (r8 != 0) ret->h14 = 2;
+            if (rv0 != 0) ret->h14 = 2;
             else if (s2 != 0) ret->h14 = 1;
             else ret->h14 = 0;
             ret->q0 = (u16)func_02076354(self, bit);
