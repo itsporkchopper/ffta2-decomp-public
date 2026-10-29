@@ -279,9 +279,9 @@ rematerialization 0x592ba0 277, block merge 0x4f8c40 260, spill store
 child-head move 90, spilled definition deleted 78, local CSE 0x505100 40,
 coalesced copy 0x50ad60 35, others under 25; 54 (2%) at sites the
 write-up does not name (0x4fcca3, 0x58daf3, 0x508ce3, 0x586c19). Of
-1822 after-allocation block schedules, 45 have no logged change: 43 had
-no schedule before allocation; 2 (func_0205a7ac) are scheduled again
-with no list change between (open). The copy
+1822 after-allocation block schedules, 43 have no logged change, all
+blocks with no schedule before allocation (changes are attributed by
+the Block the hook saw, since a moved pcode's old block can differ). The copy
 in banjo's `f(8, self->b605 = 6, 1)` (func_ov011_0213f77c, ours 0x248)
 is deleted by the coalescer during allocation (0x50afdd), not by color
 rewriting (0x513ba6, not seen in the sample). func_02050e28's literal 0
