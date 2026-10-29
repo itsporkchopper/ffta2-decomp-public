@@ -3977,3 +3977,15 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   after a predicated then-arm and ours did not, swap the arms (if (c != 0)
   {else} else {then}): the b to the join is deleted after the first
   schedule, so the block is scheduled again (0204c124).
+- Batch 1043 (mid, 1/15): func_0202be28 (20 -> 0): swapping if/else arms
+  reordered the loop constants mwcc hoists (0, 0, 0x54) into ROM first-use
+  order; then lifetimes off with the counter and q pointer at function
+  level (counter declared last) made one counter web across both loops,
+  fixing the param/counter swap. func_020437f0: s32 index vars i/j/k are
+  @temps even with lifetimes off; one-expression m[j].v[i] + m[i].v[j]
+  swaps i/j temp numbering vs m[i].v[j] + m[j].v[i], the two-statement
+  form keeps i first but reorders the address mla's; signed long makes
+  them locals but &m[x] gets CSE'd across a call. A loop bound kept in a
+  reused dead param gets the param's low vreg (colored first like the
+  ROM's count), but the param's incoming web stays in the same vreg (extra
+  entry mov) (func_020486b0).
