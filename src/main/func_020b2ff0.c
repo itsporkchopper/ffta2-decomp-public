@@ -35,37 +35,38 @@ extern T *func_020b1d90(T *t, T **out);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+#pragma opt_propagation off
 void func_020b2ff0(u32 a)
 {
     E e[4];
     T *n;
-    volatile s32 i;
-    volatile u32 av = a;
-    s32 flag;
-    s32 k;
+    s32 i;
     T *o;
+    s32 k;
+    s32 flag;
     signed long cnt;
+    B *pb0;
     s32 idx;
-    T *cur;
     B *u;
+    T *cur;
     B *pb;
+    B *u2;
     e[0].p = (void *)0;
     func_0200157c(&e[0].b);
     i = 0;
-    pb = &e[0].b;
-    pb->f3c = 0x80;
-    pb->f3d = 0x80;
-    pb->f38 = i;
+    pb0 = &e[0].b;
+    pb0->f3c = 0x80;
+    pb0->f3d = 0x80;
+    pb0->f38 = i;
     goto icond;
 ibody:
     o = data_02130fc8.t[i];
     if (o == 0) goto inext;
     if (o->f4 != 0) goto inext;
     if (o->g2 == 0) goto inext;
-    if (o->f6b != av) goto inext;
-    u = func_020b2dc0(o, &e[0].b);
-    pb = &e[0].b;
-    pb->f38 = u->f38;
+    if (o->f6b != a) goto inext;
+    u = func_020b2dc0(o, pb0);
+    pb0->f38 = u->f38;
     if (o->f18 == 0) goto inext;
     pb = &e[1].b;
     e[1].p = o;
@@ -84,9 +85,12 @@ ibody:
             k = 0;
             goto kcond;
 kbody:
-            if (e[k].p == n->f4) {
-                idx = k;
-                goto kdone;
+            {
+                void *w = n->f4;
+                if (e[k].p == w) {
+                    idx = k;
+                    goto kdone;
+                }
             }
             k++;
 kcond:
@@ -100,18 +104,18 @@ kdone:
             flag = 1;
         }
         if (n == 0) continue;
-        u = func_020b2dc0(n, &e[idx].b);
-        e[cnt].b.f38 = u->f38;
-        e[0].b.f38 = u->f38;
+        u2 = func_020b2dc0(n, &e[idx].b);
+        *(s32 *)((u8 *)&e[0].b.f38 + cnt * 0x44) = u2->f38;
+        e[0].b.f38 = u2->f38;
         if (flag == 0) continue;
         if (cnt >= 4) continue;
         e[cnt].p = n;
-        func_02009544(u, &e[cnt].b);
+        func_02009544(u2, &e[cnt].b);
+        e[cnt].b.f3c = u2->f3c;
+        e[cnt].b.f3d = u2->f3d;
+        e[cnt].b.f38 = u2->f38;
         idx = cnt;
         cnt++;
-        e[idx].b.f3c = u->f3c;
-        e[idx].b.f3d = u->f3d;
-        e[idx].b.f38 = u->f38;
     }
 inext:
     i++;
