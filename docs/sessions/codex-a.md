@@ -1,8 +1,8 @@
 # Codex A
 
 - Ownworktree ../ffta2-decomp-codex-a; branchagent/codex-a.
-- Activeclaim1031near:ov009_02132fc0,ov011_02137a00,ov013_02133088.
-- Baselinecodex_a_1031_work/baseline.json binds sources/tools/53bitwibo.
+- Activeclaim1032mid:15functions,0x51ecbytes,baselinecodex_a_1032_work/baseline.json.
+- Released1031 aftercoordinatorguidance; onlyread-onlytriage,nosearches/alljobsclosed.
 - Main4ea8be3b merged at cleanboundary beforecurrentparentverification.
 - 1030complete/ingested/claimdone:15retainedbaselines,0newMATCH/0improvements.
 - Final1030scores2,2,4,2,2,4,4,2,4,3,3,2,2,2,1; all exactsize.
@@ -13,7 +13,7 @@
 - Rolescleanupreserve/naturalexhaustions/supplement actualtimes explicit.
 - a300originalsqrt exceptionalr4clobber/NaNBLO path preserved bynativeidentity.
 - 1027/1028reportedclosed, baselines39/165unchanged;965MATCH696Blanded.
-- Newnear3workersonefunctioneach; privatecandidate/proofonly,rootsoletrackedwriter.
+- Midworkersfirst5/middle5/last5; privatecandidate/proofonly,rootsoletrackedwriter.
 - Brief/attempts/resched/xraynewgrounds; no repeatedexactseedcoverage/deadends.
 - Fullparams/fielddomains/aliases/callback/MMIO/unwrittenpaths unchanged.
 - Noownfullbuild/push; integratoraloneSHA1lands.
