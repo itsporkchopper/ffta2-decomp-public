@@ -79,6 +79,43 @@ binding agrees with the independently decoded initializer in all 14 fixtures.
 Only 11 ENode opcodes are reached dynamically; the complete inventory does not
 imply complete runtime or semantic coverage.
 
+## Source operands and traversal are different contracts
+
+There is no universal C-right-first rule for `+`, `*`, `&`, `|` or `^`.
+The ordinary non-folded scalar construction paths for all five call frontend
+canonicalizer `0x4e3700`. It first keeps an integer constant on the right,
+or swaps a left integer constant rightward. Floating constants have separate
+priority rules. Otherwise, for result type kind at most two, it swaps the
+children only when the left child's unsigned cost byte exceeds the right's.
+Equal costs preserve the stored child order. This canonicalization itself
+has no optimizer pragma gate; conversions and other construction branches
+remain separate contracts.
+
+Frontend prelinearization `0x546720` and linearization `0x546fd0` visit the
+higher-cost child first and break equal costs to the right for these ordinary
+binary forms. Visit order does not reverse stored operand identities:
+the left ENode becomes the left IRO operand, and the right remains right.
+Right-first traversal sets an IRO order flag. Assignment and comma have
+separate rules.
+
+Later optimizer passes can genuinely swap or replace children. For example,
+constant folding `0x5769a0` swaps a left integer constant with a nonconstant
+right operand when the runtime commutation table permits it; algebraic
+transformations also use swap helper `0x560c20`. Propagation can materialize
+or move subexpressions into statements. Delinearization `0x547fa0` preserves
+the then-current left/right correspondence; the earlier right-first traversal
+flag is not a universal child-swap instruction. Further expansion still
+precedes the helper's measured input.
+
+Consequently, predict anonymous codegen reservations from the final expanded
+ENode and helper arguments. The parent reserves first; immediate selection
+and recursive child order follow the helper contract below. Source spelling
+alone does not establish that input or the preceding reservation stream.
+The observed `func_02034164` recipe using a new variable and separate
+accumulation remains useful evidence, but its historical variants lack phase
+traces identifying the exact responsible rewrite. No such attribution is
+claimed here.
+
 ## What is predicted
 
 The executable C and independent Python models cover three helper contracts:

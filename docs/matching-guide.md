@@ -708,9 +708,7 @@ runs, so turn both off to stop it.
 - mla operands: in `x = p1; x = p2 + x;` p2 is the standalone `mul` and p1
   folds into the `mla`; write the ROM's mla operand first.
   `#pragma opt_common_subs off` stops `smull` turning into `umull` + `mla`.
-- Operand order depends on the frontend/optimizer and surviving expanded IR
-  (see [emission boundaries](research/mwccarm-codegen-emission.md)); there is
-  no universal source-right-first rule for `+`. Put calls
+- Operand order is phase-dependent; `+` is not always right-first. Put calls
   in separate statements (`q = f(c); r = g();`); split `w = i + w` into
   `w2 = i + w`; accumulate into the other operand
   (`w += t; base += w / 10;`). A swapped commutative sum: a new variable
