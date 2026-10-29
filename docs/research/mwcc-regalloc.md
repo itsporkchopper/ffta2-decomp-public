@@ -278,17 +278,21 @@ rematerialization 0x592ba0 277, block merge 0x4f8c40 260, spill store
 201, stack address resolution 0x4fcfa0 183, epilogue duplication 111,
 child-head move 90, spilled definition deleted 78, local CSE 0x505100 40,
 coalesced copy 0x50ad60 35, others under 25; 54 (2%) at sites the
-write-up does not name (0x4fcca3, 0x58daf3, 0x508ce3, 0x586c19). The copy
+write-up does not name (0x4fcca3, 0x58daf3, 0x508ce3, 0x586c19). Of
+1822 after-allocation block schedules, 48 have no logged change: 43 had
+no schedule before allocation, 5 changed without a list routine. The copy
 in banjo's `f(8, self->b605 = 6, 1)` (func_ov011_0213f77c, ours 0x248)
 is deleted by the coalescer during allocation (0x50afdd), not by color
 rewriting (0x513ba6, not seen in the sample). func_02050e28's literal 0
-becoming `mov r5, r8` is after-allocation local CSE (blocked before
-allocation in loop preheaders:
+becoming `mov r6, r8` in the ROM (`mov r5, r8` in mwccarm-rnd's controls)
+is after-allocation local CSE; our draft keeps `mov r6, #0`, so ours logs
+no such change (blocked before allocation in loop preheaders:
 [mwccarm-constant-registers.md](mwccarm-constant-registers.md)).
 `match.py brief` prints a `resched:` line
 (xray `resched_row`) for each block with an inverted pair: whether ours was
 scheduled again after allocation and which pass changed it first
-("rescheduled by"), the spill loads/stores and other
+("first changed by"; only the first change is logged, so a later one can
+also need removing), the spill loads/stores and other
 instructions added and removed since its first schedule, and the inverted
 pairs left by the other choice (the simulated after-allocation order for a
 block ours scheduled once, its first-schedule order for one ours scheduled
