@@ -12,7 +12,8 @@ Coordinator owns claims, reviews, records, Git and authorized gated landings.
 - Original broad stack-profile failure preserved; exact supplement passed with native unknown anchors/copy stream fixed.
 - Third 020de878 retained27/exact, finite17.503s/545new, code-identical scope fence committed efa7b837.
 - Fourth 020fb4c4 retained127/exact; full601.891s/8778new, audited and committed330bf7a1.
-- Fifth scope pending: freeze flag after known frame-changing s8 fixture; native L/buf overflow anchors fixed.
+- Fifth 020ff458 active32/exact: PID36694/session83606, default600/j2/freeze7; native L/buf anchors fixed.
+- Historical flags8 framefailure archived; current20fixtures and64+64 reachableholdercases approved.
 - Source worker owns src/private evidence/results only; coordinator owns Git/docs/claims/records.
 - Source worker resumed by followup_task after confirmed claim; Claude notified before work.
 - Required pass: default 600-second budget, two workers after exact scope/ABI/alias/storage approval.
