@@ -3944,3 +3944,18 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   the backend hoist loop constants/adds in first-use order, fixing their
   colors (func_ov008_02138168); && flag spelled f = 0; if (a == 0) f = b
   == c; keeps mov #0 + moveq #1 (func_ov012_0213456c).
+- Batch 1044 (mid, 2/5): lifetimes off: a conversion at a use (s32 local
+  passed to a u32 callee param) turns the whole local into an @N temp
+  numbered below every declared local (colored after them); declare the
+  callee param with the local's type (func_0205def4(void *, s32)) and the
+  local is numbered as a declared local again (func_0205e280; signed long
+  did not help there). lifetimes off: declaring a local last gives it the
+  lowest local vreg; it is then examined first in its simplify sweep,
+  keeps degree >= K until the last sweep and is colored first (lowest
+  callee-saved reg) - same effect as the unused-trailing-param trick
+  without a fake param (func_02077200 s2, then a 7-local declaration brute
+  force). Spill-pick order decides who keeps a callee-saved reg:
+  cost/current-degree, lowest first; a temp with cost 2 is picked before a
+  cost-3 value and colored after it (func_ov007_0213a70c), and extra
+  overlapping temps keep a local's degree high so it is picked earlier and
+  spilled (func_ov009_0213456c k).
