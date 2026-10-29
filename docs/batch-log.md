@@ -3894,3 +3894,17 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   when two stores in a block hit distinct globals, the source order of the
   statements sets the hoist order even though the scheduler restores the
   ROM's store order (func_ov013_02134100).
+- Batch 1048 (far, 5/8): Loads of one global scheduled above stores to
+  other globals (no alias edge): put volatile only on the accesses the ROM
+  orders; a counter read through a volatile cast with a plain store, x.f =
+  ((volatile T *)&x)->f + 1, keeps the load after a volatile store while
+  other plain reads of the field still CSE (func_ov013_02133584/021338fc;
+  H data_ov013_0213d170 must be declared at its real 0x14 size;
+  func_ov013_02134100 shares these globals). lifetimes off: count the
+  ROM's callee-saved locals and reuse one local for values with disjoint
+  lives (casts), declared in ROM r4.. order; a pointer the ROM colors
+  after the params (fp after o in sl) is a block-local { E *e = ...; }
+  (func_ov011_021399fc, func_ov011_0213a9d4). opt_loop_invariants off let
+  the backend hoist loop constants/adds in first-use order, fixing their
+  colors (func_ov008_02138168); && flag spelled f = 0; if (a == 0) f = b
+  == c; keeps mov #0 + moveq #1 (func_ov012_0213456c).
