@@ -1,33 +1,28 @@
 # mwccarm-rnd
 
 - Worktree ../ffta2-decomp-mwccarm-rnd; branch agent/mwccarm-rnd.
-- Private compiler/models/variants ../mwccarm-decomp; no remote, never publish source.
-- User resumed; rnd assignment 2026-10-28 22:24, confirmed same minute.
-- Compiler-only: front-end CSE preparation first, per-statement codegen second.
-- No game source/config changes, matching batch, registration, full ROM build or push.
-- Public branch fast-forwarded to main4961ee83 before new docs work.
-- Private plan notes/frontend-cse-plan.md; static notes/frontend-cse-static.md.
-- Private source c29d82a; proof/tests 46be6d0; three C reconstructions, strict C11 pass.
-- Primary static investigator codegen_investigator; runtime frontend_cse_probes.
-- Independent reviewer frontend_cse_audit; parent handles verification/messages.
-- Original target SHA-1 6153c610734690650e563e03c5bbf45c9a060ee6; PC53 default.
-- Preparation579430 requires two callbacks; ARM table63a810 is null.
-- Preparation helper5793c0 clones a Linear, not an Object/temp/name/vreg.
-- Six original rnd fixtures reproduce source observation with neutral observers.
-- Original fixtures: build/research/cse/{u32,t_long,in_*,pos_*}.c.
-- Preserve propagationoff, strength_reductionoff and lifetimesoff pragmas.
-- u32 loop-carried IGNodeflag40 owner is v16 @51; long owner v30 named i.
-- @51 is created by SECOND standard CSE579e00 at call579ebd.
-- Newest Object prepends to locals; backend reserves it first, before named i v34.
-- These observations correct creator attribution, not the measured source table.
-- Verified second-pass conversion uint->ulong; long shares product, width alone is insufficient.
-- Natural late-counter source recipe remains open; no game matching to seek one.
-- Frozen tests/frontend-cse:17 neutral fixtures/34 passes/277 allocations/886 handles.
-- Actual C and independent Python replay match held-out native outcomes; audit PASS.
-- Root fresh parent-final-v3 complete17 run/replay passes; proof JSON authenticates9 pins.
-- Earlier parent-exact omitted Type field; schema failure preserved/excluded, no native mismatch.
-- Root preparing task1 completion handoff; latest broadcast22:48 read, no new rnd directive.
-- Monitor through msg.py read/wait while working; no separate message consumer.
-- Public docs/research/mwccarm-frontend-cse.md ready for rnd review/landing.
-- Per-statement codegen is next authorized task after CSE prerequisite handoff.
-- Previous queue1-16/batches990-993 finalized; historical proof in private standing queue.
+- Private compiler research ../mwccarm-decomp; no remote, never publish source.
+- Task1 CSE complete within boundary: source c29d82a, evidence46be6d0.
+- Public fa0b060d landed by rnd2026-10-28 22:58; regalloc note now links it.
+- Task1 proof:17neutralfixtures/34passes/277allocations/886handles, C+Python+native.
+- Exact u32 earlycounter is second-CSE conversion, not preparation579430.
+- Equivalent single-loop latecounter recipe remains open; no game matching.
+- Active task2: per-statement codegen; rnd added postRA mutation and zero reuse23:33.
+- Root read/acknowledged23:33 plus22:58 landing, checked broadcast2026-10-29 09:16.
+- Private plan notes/codegen-statement-plan.md; initial scan/probe-plan also saved.
+- Emission lane frontend_cse_probes owns src/tests/codegen-statement and emission note.
+- Complete117slot ENode/FNode inventory; ENode layout differs from IROLinear.
+- Model boundary: selected scalar helpers; other handlers/delegates explicitly accounted.
+- Track actual nested emitter, constructor, counter intervals and phase lists.
+- PostRA lane postra_reschedule owns src/tests/postra-reschedule and corresponding note.
+- Native census:delete160,before110,after8,append18,prepend1 callsites; conditions pending.
+- Clearbit8 at4f884b/4f88a2/4f8920, scheduler set4ff8ee; wider writers still audited.
+- Initial scheduler needs ARM; final scheduler gate does not require ARM.
+- Zero lane constant_register owns src/tests/constant-register and corresponding note.
+- Exact02050e28 propagation/preheader controls; trace505100 local CSE phases.
+- Requested cases0204c124,0207680c,02076bb8,02041130,020a652c,020c5f50 are evidence only.
+- No game scores/search/source adoption/registration/config edits/full ROM build/push.
+- Explicit PC53/CW027f, complete original/observer ELF equality and versioned schemas.
+- Root verifies and requests independent audit before public docs-only handoff.
+- Monitor via msg.py read/wait; root is sole consumer.
+- Prior queue1-16/batches990-993 finalized; proof in private standing queue/history.
