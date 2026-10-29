@@ -3808,3 +3808,17 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   rebuilt scopes were reviewed, with own pointer types only. Original
   guard failures, rejected/duplicate probes and historical completed runs
   remain immutable.
+- Batch 1030 (near, 0/15): All15 unchanged valid baselines retained at1-4
+  aligneddifferences and exactsize; no newmatches/sourceedits.
+  Wholeweighted/raw, nativecontract/alias/MMIO/unwritten audits saved,
+  allownedjobsclosed. Currentparent sourcehash/score/check verified
+  aftermergingmain4ea8be3b. 185220 evaluator-new and7503 cached
+  evaluations across14 newconfigured600-budget searches; 8c00 retained
+  exactseed prior coverage570s/22421new rather thanrepeat. Counts are
+  evaluation totals, not globally deduplicated. Actualelapsed, normalroles
+  cleanupreserve closures, supplements andnaturalexhaustions recorded
+  separately. Prooflimits explicit: inherited8c00 history lacks
+  originalPID/monotonic; lastworker patchedxray binaryhash
+  capturedatcompletion only. OriginalMWCC/DLLs/runtime/tools/seed hashes
+  bound. a300 exceptional sqrt r4clobber and unordered_fls/BLO path
+  preserved bynativeidentity, no genericABI assumption.
