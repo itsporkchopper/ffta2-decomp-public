@@ -106,7 +106,7 @@ body2:
         func_020ca730(st->f40, v, 4);
     }
     if (sel == i) {
-        st->p[i]->w8 |= 0x400000;
+        *(volatile u32 *)&st->p[i]->w8 |= 0x400000;
         q[i]->w8 &= ~0x400000;
         func_020b020c(w, (u16)(i + 0x4656), 0);
     } else if (bank->h990 != 0) {
