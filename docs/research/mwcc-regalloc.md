@@ -497,7 +497,8 @@ census-0127 drafts, none of which found another such case:
   where ours hoists or keeps them, which no move here creates.
   Sweep over the 32 open registers drafts (180 s each, 2026-10-27):
   func_020be910 26 -> 0 (registered), func_ov004_02137fec 26 -> 5,
-  func_ov011_0213dec0 42 -> 16, func_02077200 32 -> 14, func_0205e280
+  func_ov011_0213dec0 42 -> 16 (then 0: codex-a's search declaration
+  order on it, 2026-10-28), func_02077200 32 -> 14, func_0205e280
   21 -> 18; 25 unchanged; 2 not parsed (an aggregate declaration, a
   preprocessor line in the body). Runs vary: a rerun of func_02077200
   found nothing, one of func_ov004_02137fec stopped at 16, so run it
