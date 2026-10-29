@@ -51,18 +51,14 @@ extern void func_020b0b7c(void *, u32);
 
 s32 func_ov011_021399fc(Obj *o, void *h, u32 a2, u32 idx)
 {
-    St *st;
-    Bank *bank;
-    Slot *e;
     Wf *w;
-    void *p;
-    volatile Ent *ent;
-    u8 *s;
+    St *st;
+    Slot *e;
     s32 v;
 
     st = o->st;
-    bank = &st->banks[st->bank];
-    e = &bank->s[bank->order[idx]];
+    w = (Wf *)&st->banks[st->bank];
+    e = &((Bank *)w)->s[((Bank *)w)->order[idx]];
 
     func_020b491c(o->sub, a2, idx);
     w = func_020b1888(h, 0xb);
@@ -73,26 +69,26 @@ s32 func_ov011_021399fc(Obj *o, void *h, u32 a2, u32 idx)
     } else {
         func_020b0460(w, func_020a4e88(0));
     }
-    p = func_020b1888(h, 8);
-    func_020afc78(p, 0, ((s8 *)e->a)[2]);
-    func_020afc1c(p, (u8)(e->f0 == 0));
-    p = func_020b1888(h, 5);
-    func_020afc78(p, 0, ((s8 *)e->a)[3]);
-    func_020afc1c(p, (u8)(e->f0 == 0));
-    p = func_020b1888(h, 0xd);
-    s = o->sub;
-    if (s == 0) {
+    w = func_020b1888(h, 8);
+    func_020afc78(w, 0, ((s8 *)e->a)[2]);
+    func_020afc1c(w, (u8)(e->f0 == 0));
+    w = func_020b1888(h, 5);
+    func_020afc78(w, 0, ((s8 *)e->a)[3]);
+    func_020afc1c(w, (u8)(e->f0 == 0));
+    w = func_020b1888(h, 0xd);
+    e = (Slot *)o->sub;
+    if (e == 0) {
         v = 0;
     } else {
-        v = *(s16 *)(s + 0x9e) * *(s16 *)(s + 0xa6)
-            + (*(s16 *)(s + 0xa8) + *(s16 *)(s + 0xa2));
+        v = *(s16 *)((u8 *)e + 0x9e) * *(s16 *)((u8 *)e + 0xa6)
+            + (*(s16 *)((u8 *)e + 0xa8) + *(s16 *)((u8 *)e + 0xa2));
     }
-    ent = &st->ents[idx - v];
-    if (ent->f84) {
-        func_020b0c04(p, *(u32 *)(o->f84 + 0x80));
-        func_020b0dd4(p, 0, ent, 0x80);
-        ent->f84 = 0;
+    st = (St *)&st->ents[idx - v];
+    if (((Ent *)st)->f84) {
+        func_020b0c04(w, *(u32 *)(o->f84 + 0x80));
+        func_020b0dd4(w, 0, st, 0x80);
+        ((Ent *)st)->f84 = 0;
     }
-    func_020b0b7c(p, ent->b80);
+    func_020b0b7c(w, ((Ent *)st)->b80);
     return 1;
 }
