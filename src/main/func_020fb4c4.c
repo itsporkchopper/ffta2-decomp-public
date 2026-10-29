@@ -83,7 +83,7 @@ s32 func_020fb4c4(u32 A, u32 B, u8 C, u8 D, DD *d)
     f3c = 0;
     cnt = 0;
     if (B != 0) {
-        arr[0] = B;
+        ((volatile u32 *)arr)[0] = B;
         n = 1;
         goto afterfill;
     }
@@ -141,7 +141,7 @@ qb:
     w[cnt].q = q;
     w[cnt].x = x;
     w[cnt].y = y;
-    cnt++;
+    cnt = (s32)((u32)cnt + 1);
 qn:
     q = nxt;
 qc:
