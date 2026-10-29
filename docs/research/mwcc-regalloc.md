@@ -264,7 +264,16 @@ Which blocks get the after-allocation pass: the pcode list routines
 the block's scheduled flag (block +0x2a bit 8), so any block that gains or
 loses an instruction after its first schedule is scheduled again:
 `rewritepcode` deleting a copy whose two sides got the same register,
-spill code, peephole changes.
+spill code, peephole changes. `match.py brief` prints a `resched:` line
+(xray `resched_row`) for each block with an inverted pair: whether ours was
+scheduled again after allocation, the spill loads/stores and other
+instructions added and removed since its first schedule, and the inverted
+pairs left by the other choice (the simulated after-allocation order for a
+block ours scheduled once, its first-schedule order for one ours scheduled
+again). Batch 1029's six cases: func_0204c124 needs the reschedule;
+func_0207680c and func_020c5f50 are in our first schedule's order (ours
+reschedules because of spill code); func_02076bb8, func_02041130 and
+func_020a652c are neither.
 
 search.py's mutate mode folds `A = E;` into the next statement's use of
 E as `(A = E)`, which creates such a copy. Tried on all 140 drafts with a
