@@ -27,8 +27,8 @@ typedef struct {
 } L;
 
 extern s32 func_0205d368(void *buf, u32 id, u32 a, u32 b);
-extern Pt *func_020fae00(void *p, u32 x, u32 y);
-extern Pt *func_020fae50(Pt *p, u32 x, u32 y);
+extern Pt *func_020fae00(void *p, u8 x, u8 y);
+extern Pt *func_020fae50(Pt *p, u8 x, u8 y);
 extern u32 *func_020fad98(Pt *p);
 extern Ob *func_0207b898(u32 a);
 extern Un *func_0207b8dc(Ob *q, u32 a, u32 b);
@@ -59,8 +59,8 @@ void func_0207680c(u32 A, u8 *B, Cx *C)
     u8 buf[0x14];
     u32 v4c;
     s32 v48;
-    u32 x;
-    u32 y;
+    u8 x;
+    u8 y;
     s32 cnt;
     s32 i;
     s32 t1;

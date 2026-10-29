@@ -9,9 +9,7 @@ extern void func_020a64fc(Out *o);
 #pragma opt_lifetimes off
 void func_020a652c(Grp *g, s16 x, s16 y, s8 fl, u8 a, s8 b)
 {
-//DECL
     u32 i;
-    s32 bb;
     Out o;
     Ent *e;
     u32 v8;
@@ -20,20 +18,18 @@ void func_020a652c(Grp *g, s16 x, s16 y, s8 fl, u8 a, s8 b)
     s32 Y;
     u32 r;
     u32 hh;
-//ENDDECL
     i = 0;
-    bb = b;
     goto cond;
 body:
     e = &g->tab[i];
     v8 = func_02086658(e->fb, e->fc);
     u9 = e->fd;
-    if (bb != -1) u9 = bb;
+    if (*(s8 *)&b != -1) u9 = *(s8 *)&b;
     if (fl != -1) {
         X = (s16)((u32)(s32)e->x + (u32)x);
         Y = (s16)((u32)(s32)e->y + (u32)y);
         if (Y > 0x100) goto next;
-        { u32 xx = ((u32)X << 23) >> 7; u32 ww = (Y & 0xff) | ((u32)fl << 25) | v8 | xx; u16 h2 = e->fe; o.w = ww | 0x100; o.h = h2 | (a << 10) | (u9 << 12); }
+        { u32 xx = ((u32)X << 23) >> 7; u32 ww = (Y & 0xff) | ((u32)fl << 25) | v8 | xx; u16 h2 = e->fe; o.w = ww | 0x100; o.h = h2 | (*(u8 *)&a << 10) | (u9 << 12); }
     } else {
         r = func_02086644(e->f4, e->f6, e->f7, e->f8);
         X = (s16)((u32)(s32)e->x + (u32)x);
@@ -45,7 +41,7 @@ body:
         } else {
             o.w = r | (v8 | (Y & 0xff) | (((u32)X << 23) >> 7));
         }
-        o.h = hh | (a << 10) | (u9 << 12);
+        o.h = hh | (*(u8 *)&a << 10) | (u9 << 12);
     }
     func_020a64fc(&o);
 next:
