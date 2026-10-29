@@ -365,9 +365,9 @@ def parse(text: str):
                 owner[x] = sched[-1]
         elif tag == "M":
             op, site, pc, anchor, coloring, via, block = rest.split()
-            # By pcode; a pcode added after its block's schedule without
-            # rescheduling it (an appended branch) by the block.
-            b = owner.get(int(anchor, 16) or int(pc, 16)) or by_block.get(int(block, 16))
+            # The Block the change was made to (a pcode can have moved from
+            # another block since its schedule); by pcode if never seen.
+            b = by_block.get(int(block, 16)) or owner.get(int(anchor, 16) or int(pc, 16))
             if b is not None:
                 b.setdefault("changes", []).append(dict(op=op, site=int(site, 16) - 5, pcode=int(pc, 16),
                                                         coloring=int(coloring), via=int(via, 16)))
