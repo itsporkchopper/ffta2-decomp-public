@@ -264,7 +264,42 @@ Which blocks get the after-allocation pass: the pcode list routines
 the block's scheduled flag (block +0x2a bit 8), so any block that gains or
 loses an instruction after its first schedule is scheduled again:
 `rewritepcode` deleting a copy whose two sides got the same register,
-spill code, peephole changes.
+spill code, peephole changes. `match.py brief` prints a `resched:` line
+(xray `resched_row`) for each block with an inverted pair: whether ours was
+scheduled again after allocation, the spill loads/stores and other
+instructions added and removed since its first schedule, and the inverted
+pairs left by the other choice (the simulated after-allocation order for a
+block ours scheduled once, its first-schedule order for one ours scheduled
+again). Batch 1029's six cases: func_0204c124 needs the reschedule;
+func_0207680c and func_020c5f50 are in our first schedule's order (ours
+reschedules because of spill code); func_02076bb8, func_02041130 and
+func_020a652c are neither.
+
+Which source forms leave such a copy (2026-10-28, synthetic one-block
+functions, `-O4,p`; counted: pre-allocation pcode deleted later, and
+whether the block was scheduled again):
+
+| Form | Deleted copy |
+|---|---|
+| `f(8, o->b = 6, 1)` (store of a constant as argument) | yes |
+| `f(8, o->b = k, 1)` (k a parameter), `f(8, o->w = h(), 1)` | yes |
+| `o->c = o->b = 6` | yes |
+| `f(k, 0, 1)` (a parameter passed on) | yes |
+| `o->b = 6; f(8, 6, 1)` | no |
+| `f(8, o->b = k + 1, 1)`, `o->c = o->b = k + 1`, `o->w = o->b = h()` | no |
+| `y = k + 1; o->a = y; f(y, 0, 1)` (also with the store after the call) | no |
+| `x = h(); o->b = x; f(x, 0, 1)`, `x = h(); g(x)` | no |
+| `y = x;` local copies, with or without `opt_propagation off` | no |
+| `f(8, y = k + 1, 1)`, `o->a = (y = k + 1)` (local assignment as value) | no |
+
+On func_0204c124 (block 0x3bc, which the resched line says needs the
+reschedule), 16 rewrites of line 219 (a local copy of the call result, the
+index, `sh`, `cnt`, `n`, the sum or the argument, `q`'s assignment folded
+into the argument), each with and without `opt_propagation off`, all
+stayed at 2 and unrescheduled; the block's first schedule kept the same
+11 instructions, so none of those copies reaches the scheduler. The
+table's forms need a constant store, a parameter or a call result in the
+block; that block has none in source order.
 
 search.py's mutate mode folds `A = E;` into the next statement's use of
 E as `(A = E)`, which creates such a copy. Tried on all 140 drafts with a

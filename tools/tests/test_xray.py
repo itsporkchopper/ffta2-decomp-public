@@ -142,13 +142,45 @@ Z f
                   "  that program order is the first schedule's (before allocation), cycle 0: both ready; "
                   "took the first because its deadline is due (latest 0 <= cycle 0 < 1)\n")
         saved = xray.sched_report, xray.compiler_for_func
-        xray.sched_report = lambda func, src: print(report, end="")
+        xray.sched_report = lambda func, src, blocks=None: print(report, end="")
         xray.compiler_for_func = lambda func: "2.0/sp1p5"
         try:
             line = xray.sched_summary("f")
         finally:
             xray.sched_report, xray.compiler_for_func = saved
         self.assertIn("set by the first schedule: both ready; took the first because its deadline is due", line)
+
+    def test_resched_row_compares_the_other_schedule(self):
+        import types
+        # Ours scheduled only before allocation: the simulated
+        # after-allocation order is compared.
+        pre = {"coloring": 1, "order": [1, 2], "dag": {}, "decisions": []}
+        rom_pos = {1: 1, 2: 0}
+        inv = lambda seq: sum(1 for i in range(len(seq)) for j in range(i + 1, len(seq))
+                              if rom_pos[seq[j]] < rom_pos[seq[i]])
+        saved = xray.after_allocation
+        xray.after_allocation = lambda b, args: [2, 1]
+        try:
+            row = xray.resched_row(types.SimpleNamespace(blocks=[pre]), pre, [1, 2], 0x10, inv, {1: [], 2: []})
+        finally:
+            xray.after_allocation = saved
+        self.assertEqual(row, {"addr": 0x10, "now": 1, "after": False, "other": 0})
+        self.assertIn("an after-allocation reschedule gives the ROM's order", xray.resched_line([row]))
+        # Ours scheduled again: its first schedule's order is compared, and
+        # what changed in between is counted (3 deleted, 4 a spill load).
+        first = {"coloring": 1, "order": [2, 3, 1], "dag": {}, "decisions": []}
+        post = {"coloring": 0, "order": [1, 4, 2], "dag": {}, "decisions": []}
+        rom_pos.update({4: 2})
+        text = {1: "add r0, r0, #1", 2: "mov r1, #0", 4: "ldr r2, [sp, #8]"}
+        row = xray.resched_row(types.SimpleNamespace(blocks=[first, post]), post, [1, 4, 2], 0x20, inv,
+                               {1: [], 2: [], 4: []}, lambda p: text.get(p, ""))
+        self.assertEqual((row["after"], row["now"], row["other"], row["spills"], row["added"], row["removed"]),
+                         (True, 2, 0, 1, 0, 1))
+        line = xray.resched_line([row])
+        self.assertIn("0x20 ours rescheduled after allocation; after the first schedule 1 spill", line)
+        self.assertIn("the ROM's order is our first schedule's", line)
+        self.assertEqual(xray.resched_line([]), "")
+
 
 class WhatifCliTests(unittest.TestCase):
     def test_vregs_by_number_or_unique_name(self):

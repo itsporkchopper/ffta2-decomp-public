@@ -130,9 +130,11 @@ def report(func: str, draft: Path | None = None):
         if v in ("schedule", "mixed") and shutil.which("clang"):
             import xray
             try:
-                line = xray.sched_summary(func, draft)
+                line, resched = xray.sched_brief(func, draft)
                 if line:
                     print(f"  sched: {line} (xray.py sched {func})")
+                if resched:
+                    print(f"  resched: {resched}")
             except SystemExit:
                 pass
         if v == "size":
