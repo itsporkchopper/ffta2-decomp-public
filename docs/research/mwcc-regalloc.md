@@ -497,7 +497,8 @@ census-0127 drafts, none of which found another such case:
   where ours hoists or keeps them, which no move here creates.
   Sweep over the 32 open registers drafts (180 s each, 2026-10-27):
   func_020be910 26 -> 0 (registered), func_ov004_02137fec 26 -> 5,
-  func_ov011_0213dec0 42 -> 16, func_02077200 32 -> 14, func_0205e280
+  func_ov011_0213dec0 42 -> 16 (then 0: codex-a's search declaration
+  order on it, 2026-10-28), func_02077200 32 -> 14, func_0205e280
   21 -> 18; 25 unchanged; 2 not parsed (an aggregate declaration, a
   preprocessor line in the body). Runs vary: a rerun of func_02077200
   found nothing, one of func_ov004_02137fec stopped at 16, so run it
@@ -584,9 +585,13 @@ symbols.txt):
 | `long` | 1 (shared across the calls) | the named `i` (v30) |
 | `u32`, `opt_common_subs off` | 6 | the named `i` (v16) |
 
-Front-end CSE's preparation (`IRO_CommonSubs` 0x579fa0, step 0x579430)
-copies eligible variable operands into a fresh temporary before
-discovery; coalescing keeps the lower number. None of seven rewrites kept
+The copy comes from front-end CSE's second standard pass (0x579e00,
+creating the temporary through 0x4a49c0 at 0x579ebd; the first pass
+makes 17 temporaries here, the second 1), not from its preparation step
+0x579430, which made no copies on these tests (its callback 0x63a810 is
+null). The new temporary is put at the head of the temporary list, so it
+is given v16, ahead of the named `i` (v34); coalescing keeps the lower
+number (mwccarm-rnd, 2026-10-28). None of seven rewrites kept
 the named counter with three products: `<=` and reversed tests, `for`
 instead of goto, `i = i + 1`, a per-iteration copy, an `(s32)` index, the
 `ms` call first (4 products). The draft needs the counter numbered late
@@ -597,7 +602,6 @@ Further controls: every counter type of 32 bits or less (`u8`, `s8`,
 `long` and `unsigned long` keep the named counter and share one product.
 The copy is numbered among the first vregs (v16-v20 of 16-92) whether the
 loop is at the top level, inside an `if`, inside a `switch` case, in an
-inner block or in a `static inline` helper: the preparation step inserts
-its copies at the function's start. So a late counter number in the ROM
+inner block or in a `static inline` helper. So a late counter number in the ROM
 does not come from any of these forms.
 

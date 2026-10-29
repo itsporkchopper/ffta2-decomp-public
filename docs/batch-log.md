@@ -3711,3 +3711,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
 - Batch 1025 (far, 0/2): Two near-misses are pure post-allocation
   scheduling ties (opcode rank, spill-store placement); xray.py sched
   explains them but statement reordering does not reach them.
+- Batch 965 (far, 1/12): New MATCH ov011_0213dec0,696bytes: RND
+  roles42to16 lead assigns separate opaque fullword result roles; one
+  parent600-budget safe declaration-order sweep matches after28.316mono
+  seconds/1435new/186reuse. Whole best/raw identical and read; check/add
+  verified. Original actorword read before sentinel, mutable owner
+  reloads, call/argument order and case2 aliases retained. Five improved
+  unmatched drafts:ov0079b10 24to15/exact,ov0083816843to42/exact,ov0093456
+  c45to19/exact,ov011376b035/-4to34/exact,ov011ec3846to37/exact. Six valid
+  unchanged baselines win ties. All12 selected sourcehashes/scores/checks
+  freshly parent-verified after merging main4961ee83. Completed historical
+  worker sweeps retained with exact hashes/monotonic times and
+  natural-exhaustion evidence, separately from current-tool re-review; no
+  claim current-generator exhaustion and no repeat runs. Unknown extern
+  extents/constness filtered transparently where unsupported. Full input
+  ranges, callback/MMIO/alias/partial-output behavior preserved; only
+  newdec0spelling required newcoverage. Evidence under codex_a_965_work.

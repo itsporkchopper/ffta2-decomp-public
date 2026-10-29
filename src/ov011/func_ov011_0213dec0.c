@@ -25,25 +25,30 @@ static inline BOOL chk4(u32 r) {
 }
 
 void func_ov011_0213dec0(Self *self) {
-    void *b;
-    void *a;
     u32 r7;
+    void *b;
+    void *c4;
+    void *a;
+    void *c3;
+    void *c5;
     void *c;
+    void *a2;
+    void *c2;
     r7 = *self->w6c;
     if ((s32)self->wcc == -1) return;
     switch (func_0208ac10()) {
     case 0:
-        a = func_02053ae0(self->wcc, 3);
+        c = func_02053ae0(self->wcc, 3);
         b = func_02053ae0(self->wcc, 5);
-        c = func_02053ae0(self->wcc, 6);
+        c4 = func_02053ae0(self->wcc, 6);
         if (chk(r7, 8, 0x200)) {
-            func_0205668c(self->wcc, a);
-            func_0205668c(self->wcc, b);
             func_0205668c(self->wcc, c);
+            func_0205668c(self->wcc, b);
+            func_0205668c(self->wcc, c4);
         } else {
-            func_020566b0(self->wcc, a);
-            func_020566b0(self->wcc, b);
             func_020566b0(self->wcc, c);
+            func_020566b0(self->wcc, b);
+            func_020566b0(self->wcc, c4);
         }
         a = func_02053ae0(self->wcc, 8);
         if (chk4(r7)) {
@@ -53,45 +58,45 @@ void func_ov011_0213dec0(Self *self) {
         }
         return;
     case 4:
-        a = func_02053ae0(self->wcc, 3);
-        b = func_02053ae0(self->wcc, 5);
-        c = func_02053ae0(self->wcc, 6);
+        c3 = func_02053ae0(self->wcc, 3);
+        c2 = func_02053ae0(self->wcc, 5);
+        a2 = func_02053ae0(self->wcc, 6);
         if (chk(r7, 8, 0x200)) {
-            func_0205668c(self->wcc, a);
-            func_0205668c(self->wcc, b);
-            func_0205668c(self->wcc, c);
+            func_0205668c(self->wcc, c3);
+            func_0205668c(self->wcc, c2);
+            func_0205668c(self->wcc, a2);
         } else {
-            func_020566b0(self->wcc, a);
-            func_020566b0(self->wcc, b);
-            func_020566b0(self->wcc, c);
+            func_020566b0(self->wcc, c3);
+            func_020566b0(self->wcc, c2);
+            func_020566b0(self->wcc, a2);
         }
         return;
     case 1:
-        a = func_02053ae0(self->wcc, 0xb);
+        c5 = func_02053ae0(self->wcc, 0xb);
         if (chk4(r7)) {
-            func_0205668c(self->wcc, a);
+            func_0205668c(self->wcc, c5);
         } else {
-            func_020566b0(self->wcc, a);
+            func_020566b0(self->wcc, c5);
         }
         return;
     case 2:
-        a = func_02053ae0(self->wcc, 0xc);
-        b = func_02053ae0(self->wcc, 0xb);
+        c = func_02053ae0(self->wcc, 0xc);
+        c2 = func_02053ae0(self->wcc, 0xb);
         if (self->w6c == self->w74) {
-            func_0205668c(self->wcc, a);
+            func_0205668c(self->wcc, c);
             if (chk4(r7)) {
-                func_0205668c(self->wcc, b);
+                func_0205668c(self->wcc, c2);
             } else {
-                func_020566b0(self->wcc, b);
+                func_020566b0(self->wcc, c2);
             }
             return;
         }
         if (chk4(r7)) {
-            func_0205668c(self->wcc, a);
+            func_0205668c(self->wcc, c);
         } else {
-            func_020566b0(self->wcc, a);
+            func_020566b0(self->wcc, c);
         }
-        func_0205668c(self->wcc, b);
+        func_0205668c(self->wcc, c2);
         return;
     }
 }
