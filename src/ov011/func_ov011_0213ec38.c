@@ -152,5 +152,5 @@ final_body:
     p++;
 final_cond:
     if (final_i < self->n7) goto final_body;
-    self->w74 = 0;
+    *(Item * volatile *)&self->w74 = 0;
 }
