@@ -5,7 +5,7 @@ Coordinator owns claims, reviews, records, Git and authorized gated landings.
 - Worktree: /Users/jocole/.codex/worktrees/7053/ffta2-decomp, branch agent/codex-b.
 - Active authoritative claim: batch 1036, twelve far functions, 0x2930 ROM bytes.
 - Initial source hashes frozen in build/reports/round_1029_1039/1036/baseline_manifest.json.
-- Current state: build/reports/round_1029_1039/state.json; first complete, second private scope preparation.
+- Current state: build/reports/round_1029_1039/state.json; first complete; second search PID73162/session4444, unchanged current-main34/-4.
 - Source worker owns src/private evidence/results only; coordinator owns Git/docs/config/claims/records.
 - First02026fa0 unchanged63/exact;600 budget naturally exhausted24.948s,362 new+436 reused, all jobs closed.
 - Required pass: 600-second default budget, 2 workers, after actual/reachable scope and ABI/alias review.
