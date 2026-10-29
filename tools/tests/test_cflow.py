@@ -82,6 +82,17 @@ class EmitTests(unittest.TestCase):
         self.assertIn("    s32 k;\n    s32 i;\n", out)
         self.assertIn("for (i = 0; i < n; i++) f(i, 1);", out)
 
+    def test_initialized_declarations_keep_their_order(self):
+        # codex-b, func_ov003_0213ca88: 'E *e = pool->edges;' moved above
+        # 'Pl *pool = ...;' read pool before it was set
+        src = HEAD + ("void subject(T *t)\n{\n    T *a = t;\n    s32 b = a->n;\n    s32 c;\n"
+                      "    c = b;\n    f(c, b);\n}\n")
+        m = cflow.Model(src, "subject")
+        self.assertEqual(m.init_names(), ["a", "b"])
+        self.assertIn("    s32 c;\n    T *a = t;\n    s32 b = a->n;", m.emit({}, ["c", "a", "b"], {}))
+        with self.assertRaises(ValueError):
+            m.emit({}, ["b", "a", "c"], {})
+
     def test_fresh_variable(self):
         m = cflow.Model(self.SRC, "subject")
         wi = webs_of(m, "i")[0]
@@ -181,6 +192,16 @@ class MacroRuleTests(unittest.TestCase):
 
     def test_pointer_cast_chains_collapse(self):
         self.assertEqual(cflow.collapse_casts("f(((N *)((S *)((T *)n))), 1);"), "f(((N *)n), 1);")
+
+    def test_a_cast_before_pointer_arithmetic_stays(self):
+        # codex-b, func_ov011_021399fc: dropping (u8 *) moved byte 0x84 to
+        # 0x84 * sizeof(Ent)
+        src = "x = *(volatile u32 *)((u8 *)ent + 0x84);"
+        self.assertEqual(cflow.collapse_casts(src), src)
+        self.assertEqual(cflow.collapse_casts("p = (A *)((u8 *)q + n * 4);"), "p = (A *)((u8 *)q + n * 4);")
+        # one operand: the inner conversion is redundant
+        self.assertEqual(cflow.collapse_casts("p = (A *)((B *)q->r);"), "p = (A *)(q->r);")
+        self.assertEqual(cflow.collapse_casts("p = (A *)((B *)(q + 1));"), "p = (A *)((q + 1));")
 
 class SinkTests(unittest.TestCase):
     SRC = HEAD + ("void subject(u16 *pal)\n{\n    s32 i;\n    u16 p;\n    s32 q;\n"
