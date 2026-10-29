@@ -30,7 +30,7 @@ void func_020de878(Obj *o, s32 flag)
 
     one = 1;
     t = (flag == 0);
-    o->f88_18 = t;
+    ((volatile Obj *)o)->f88_18 = t;
     i = 0;
     z = i;
     if (flag != 0) {
