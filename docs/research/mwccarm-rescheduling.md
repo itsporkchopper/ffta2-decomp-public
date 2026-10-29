@@ -274,6 +274,103 @@ negative about helper calls, not a proof excluding direct aliased writes.
 Fifty callbacks still have external-callee frontiers, and local CFG closure
 does not establish semantic firing or post-allocation opcode reachability.
 
+## Four additional census callers
+
+These native predicates classify the four call sites left unnamed in the
+reported 80-draft census. Their observation counts are supplied by that census;
+the predicate audit independently checks original native ownership and guards:
+
+| CALL / exact owner | Trigger and effect | Phase / required state |
+|---|---|---|
+|4fcca3 / 4fcc40|Recognized frame-relative memory instruction has a signed effective offset above its encoding threshold. Construct a frame/address pseudo before it, then emit the adjusted memory instruction and delete the original.|After initial scheduling before allocation through `4fce80(0)`, and during spill cleanup through `4fce80(1)`. Retry prediction needs the resulting frame/spill state.|
+|508ce3 / 508cb0|Every entry moves the existing instruction: delete at `508cd6`, then insert before the motion destination's current tail. Live callers require loop-motion candidate acceptance, or conversion-hoist cache miss.|Audited post-initial route is preallocation loop motion from a changed relative-address pass. Current loop/alias/dataflow state required.|
+|58daf3 / 58d730|A backward same-block search finds a matching store with equal condition and no intervening definition of its value. Thumb selector is zero and capability `0x08000000` is clear. Replace the registered load with copy `0x7b`; delete original at `58d9c3`.|Current address identity, register effects and alias exclusion; no local coloring gate. Late identities reflect the surviving allocated IR.|
+|586c19 / 586920|Zero-offset memory instruction has destination different from base and a reaching add/sub `0x6d`/`0xf3` with matching base. No intervening read of the producer destination. Fold its permitted small immediate or shifted index into the memory address; delete producer at `586c68` and original at `586c6f`.|Current producer/operand lineage and register dependency state; no local coloring/Thumb/capability gate.|
+
+For `4fcca3`, word/byte ARM frame offsets use threshold `0xfff`, while the
+corresponding Thumb case uses `0x3ff`; halfword/signed forms use `0xff`.
+Other Thumb families use `0x7f` or `0x3ff`, with their own split masks. The
+predicate compares the signed offset, not its absolute value. It includes
+Object placement and argument-frame bias. One branch allocates a virtual
+temporary, while another reuses a selected register; the site alone does not
+imply a new temporary. Spill cleanup suppresses nested CSE/loop motion through
+its argument, while still performing this relative expansion.
+
+`508cb0` performs its move before validating its associated record. Its
+apparent incoming CALL `509c1f` is infeasible in this binary because target
+helper `585e40` always returns zero. The live candidate route checks loop
+availability, flags, alias/use/definition records and target acceptance; the
+conversion route additionally needs a compatible load alias and hoist-cache
+miss. Syntactic C loop invariance alone is insufficient.
+
+For `58daf3`, registered loads are `0xa5`, `0x1ed`, `0x1ee`, `0x1ef`, paired
+with stores `0xee`, `0x20c`, `0x20d`, `0x20e`. Backward search stops at the
+native barrier or block boundary. Matching includes the addressing subtype,
+base/index/shift or symbol fields, and exclusion of intervening writes through
+the actual alias predicate. The earlier store remains. Broad cached function
+labels do not establish ownership: this is `58d730`, while `586c19` belongs
+to `586920`.
+
+`586c19` handles producer subtypes 1, 3, 5, 7 and 9. Subtype 1 requires an
+unsigned immediate at most `0xff`; register forms require the additional
+no-definition test for the index and their opcode compatibility exclusions.
+Subtype 2 instead constructs at `586bf5`, and subtype `0xb` at `586bca`.
+Both the replacement and exact deletion order consume current IR; a source
+address expression alone does not predict which form survives to this pass.
+
+## Additional mode-sensitive callback contracts
+
+Three further callback contracts are established statically. Their registrations
+are unconditional, while their usual opcode families are Thumb. Registration
+alone does not prove that these inputs survive an ARM initial schedule:
+
+| Callback / mutation sites | Exact local trigger | Allocation boundary |
+|---|---|---|
+|589290: construct `589376`, delete `58939e` / `5893a5`|Coloring inactive; increment-by-four `0x1ca`/`0x1cb` with the required same-register form; nearest preceding `0x20c` store has matching base and zero offset; no intervening read/definition of the tested increment operand. Replace store/increment with `0x20b` and a one-register mask.|Actual physical register equality and dependency interval.|
+|58de60: construct `58deb7`, `58def1`, `58df05`, `58df3f`, `58df53`, `58dfa4`, `58dfc4`; delete `58dec0`, `58df14`, `58df62`, `58dfd3`|Coloring inactive and no conditional use before the next flag definition. First matching recipe: byte constant; complemented byte plus complement; negated byte plus negate; or permitted byte decomposition plus left shift `0x1fc`.|Arithmetic/list predicate on actual `0x1e7` input; no local physical equality or liveness-bitmap test.|
+|587370: delete `587498`|`0x1d4` branch follows compare `0x1dc` to zero with invertible condition and an eligible reaching flag producer; exclusive intervals contain no forbidden flag definitions/uses; block flag `0x40` clear. Mark producer `0x800`, delete compare and invert branch.|Producer lineage and current IR. Coloring active adds restrictions; there is no blanket coloring-inactive gate.|
+
+The fourth constant recipe in `58de60` also requires the distinct edge-byte
+guard: either low byte or high byte is zero. Rotated-immediate eligibility
+alone is insufficient. The first three recipes use signed 32-bit comparisons
+against `0..255`; the fourth uses rotation/bitmask guards, in native priority
+order. For `587370`, the producer must define flags, lack flag `0x8`,
+and avoid opcodes `0x1e6`/`0x1ea`; active coloring additionally excludes `0x1df`
+and intervening PCode flags `0x6`. Unlike `587250`, this fold
+does not increment the producer opcode. No fresh positive runtime observations
+are claimed for these three callbacks.
+
+## Mutations after final scheduling
+
+The following concrete invocations occur after the final scheduler on the
+canonical immediate and deferred emission routes. Their helper calls can
+invalidate bits, but cannot cause an earlier schedule:
+
+| Owner / CALL sites | Source/IR or layout condition |
+|---|---|
+|514b90: append `514c18`|Emit each pending literal-pool entry as a four-byte data PCode in a fresh block flagged `0x100`; append preserves its already-clear scheduled bit.|
+|515130: construct `515208` Thumb / `515253` ARM; delete `51531e`|For every recorded literal-use reference, construct its PC-relative pool load after displacement/alignment checks, then delete the old pseudo. Reference-chain membership is the input.|
+|5153e0: append `515426`|Special `0x1000` block at a non-word offset has a previous emission-list block; append a two-byte NOP to that previous block.|
+|5153e0: delete `5154a1` / construct `5154bf`|After higher-priority special/alignment arms are excluded, a nonempty pool block has a removable leading NOP at a word offset, or needs a NOP at a non-word offset.|
+|515500: construct `515624`, delete `51562d`|Ordinary Thumb block's tail opcode `0x1d5`, label operand kind 6, has displacement outside `[-0x800,0x7fe]`; expand to a long branch.|
+|515500: construct-after `5156a7`|Tail opcode `0x1d4` remains outside `[-0x100,0xfe]` after native relay selection; insert a skip branch, invert/retarget and split the block.|
+|517010: constructs `517079`, `5170b4`, `5170dc`, `5170f0`, `517134`, `51718e`, `5171ca`, `5171ec`; delete `51719f`|Expand actual call pseudos `0x76`, `0x77`, `0x1d9`, `0x1da` immediately before encoding, selecting direct, register-transfer or interworking forms from opcode/mode/register inputs.|
+
+The pool-use displacement is measured from the aligned old instruction offset
+plus PC bias four in Thumb or eight in ARM. Normal word-aligned ranges are
+`-0x1000 < D < 0x1000` in ARM and `0 <= D < 0x3fc` in Thumb. Invalid input
+enters diagnostic paths, rather than a modeled clean rejection. Thumb alignment
+uses ordered special-block, explicit-alignment and pool-head cases; the order
+determines which mutation can occur. General long-branch/layout iteration and
+full constructor metadata remain separate contracts.
+
+For nonzero-interworking Thumb indirect calls, `517010`'s normal reconstructed
+contract requires target register zero through seven. The native out-of-range
+switch edge lacks a defined replacement pointer on that path; it is outside
+the supported input contract. The cold two-transfer expansion remains part
+of the same function. The entry CFG proof includes these out-of-line blocks,
+all eight switch targets and all 19 listed helper/constructor sites.
+
 ## Block flag writers and bounded indirect targets
 
 A separate type/provenance audit identifies twelve additional literal writes
@@ -309,6 +406,41 @@ and the registered peephole dispatch have separate finite target proofs.
 Alternate bindings, aliased/wider stores and other computed calls remain
 unresolved. The residual raw-writer and indirect-call inventories are candidate
 sets, rather than proven live Block mutations or post-first-schedule paths.
+
+## Distinguishing the two copy-deletion stages
+
+Graph coalescing deletes equal representatives at `50aff3`, or accepted unions
+at `50afdd`. Color rewriting deletes at `513ba6` only after successful coloring
+maps a surviving copy's operands to the same physical register. A copy must
+survive the final successful graph-build iteration; rejection in an earlier
+generic-mode scan does not suffice.
+
+For target-mode scalar unpaired ARM copies with valid physical endpoints,
+an ordinary interference edge prevents equal colors. Without an edge, the
+copy normally coalesces unless its higher representative is in blocked set
+`617494`. That constraint also creates conflicts with caller-list registers.
+A shared legal non-caller color can still remain. A consistent graph witness
+has blocked virtual register 16 copying r4; both can receive color 4, leaving
+`513ba6` an identity copy to delete. This is an IR/graph possibility, not a
+demonstrated C source recipe or a newly observed compiler execution.
+
+One blocked-set producer consumes register-backed Objects in a gated current
+statement context. An ordinary call, assignment, inline assembly or `setjmp`
+alone is not proved sufficient to create it. Thus source spelling does not
+decide whether a copy disappears in graph construction or final color rewrite;
+the former needs actual representative/graph constraints, the latter assigned
+colors. Absence of rewrite deletions in the census does not prove the path
+unreachable.
+
+## Associating observed changes with their current block
+
+Use a mutation's current native Block identity rather than the instruction's
+owner in an earlier schedule list. Instructions can be moved or appended into
+another block before deletion. Two apparent unlogged reschedules in the census
+were explicit `5033d8` deletion records misattached through stale PCode ownership;
+the recorded affected Block identifies the correct invalidation. These cases
+do not establish an additional native flag clearer. Fresh blocks without an
+earlier schedule are a separate case.
 
 ## Evidence and outstanding coverage
 
