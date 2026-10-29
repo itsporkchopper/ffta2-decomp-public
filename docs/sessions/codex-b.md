@@ -3,18 +3,18 @@
 Coordinator owns claims, independent reviews, records, Git and authorized gated landings.
 
 - Worktree: /Users/jocole/.codex/worktrees/7053/ffta2-decomp; branch agent/codex-b.
-- Active authoritative claim:1037, twelve far functions;8/12 independently validated and committed.
+- Active authoritative claim:1037, twelve far functions;9/12 independently validated and committed.
 - State/evidence: build/reports/round_1029_1039/state.json and1037/; historical evidence stays immutable.
-- Completed scores:82,157/+12,27,127,32,22,32,104/-8; no matches or registrations.
+- Completed scores:82,157/+12,27,127,32,22,32,104/-8,49; no matches or registrations.
 - Raw gain53:51 new on020d52e0 (11 native snapshot+40 search),2 recovered historical red-range points.
-- Last source commit:c2d850a9 (eighth); seventh recovery:c84ba645; per-function hashes live in state/audits.
-- Ninth021372b8 active49/exact: PID89306/session1199; default600/j2 with13 freezes.
+- Last source commit:50b4f352 (ninth); per-function source/result hashes live in state/audits.
+- Ninth021372b8 closed49/exact: full600.677s/28381new, all14 ELF tuples unchanged.
 - Ninth preserves inherited draft r8/r6 unsupported-mode carry; native r8/r7 gap is explicit, no h2 bound/init.
-- Its acceptance guard pins current profile; final review must also compare full relocation payload tuples.
-- Tenth75/-4 is conditionally approved after ninth READY/closure; preserve963 both-coordinate alias snapshot.
-- Eleventh99 parser compatibility preflight underway; default600 required, separate roles pass only after review.
+- Its acceptance guard pins current profile; independent full ELF tuple comparison also passed.
+- Tenth default finite16.938s/113new found67/-4 via lifetimes pragma removal; exact67 approved for validation.
+- Eleventh99 parser-compatible code-identical seed approved after tenth closure; separate roles review follows default.
 - Twelfth is native/source-identical twin of seventh; Claude requests exact rename-copy of32 seed before landing.
-- Verify renamed scope/compiler/native identity; twelfth still needs its own required pass/captures/validation.
+- Twelfth exact32 seed/scope/compiler/native identity reviewed; own600-budget pass approved after eleventh closure.
 - Source worker owns source/private evidence/results only; coordinator owns Git/docs/config/claims/records.
 - Required search: default600-second budget/j2 after exact scope/value/ABI/alias/storage approval.
 - Natural finite exhaustion is valid; actual time/counts/exit/closure remain explicit.
