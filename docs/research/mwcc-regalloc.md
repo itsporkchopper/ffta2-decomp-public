@@ -266,22 +266,36 @@ after-allocation block schedules dumped from six drafts.
 Which blocks get the after-allocation pass: the pcode list routines
 (delete 0x4f8820, insert before 0x4f8870, insert after 0x4f88f0) clear
 the block's scheduled flag (block +0x2a bit 8), so any block that gains or
-loses an instruction after its first schedule is scheduled again:
-`rewritepcode` deleting a copy whose two sides got the same register,
-spill code, peephole changes, and after-allocation local CSE replacing a
-constant load with a copy from a register that holds it (func_02050e28's
-literal 0 becoming `mov r5, r8`; blocked before allocation in loop
-preheaders: [mwccarm-constant-registers.md](mwccarm-constant-registers.md)).
+loses an instruction after its first schedule is scheduled again. Every
+such call site, by pass and condition:
+[mwccarm-rescheduling.md](mwccarm-rescheduling.md). The xray hook
+redirects all 278 calls (and the constructors 0x4f83c0/0x4f8410 and
+prepend 0x4f88c0, logged under their own caller) and records the first
+change to each scheduled block; objects are unchanged (33 functions,
+hook on and off). Over 80 schedule/mixed census drafts (2664 changes):
+conditional move-up 0x5024e0 716, spill reload 0x526dc0 495, reload or
+rematerialization 0x592ba0 277, block merge 0x4f8c40 260, spill store
+201, stack address resolution 0x4fcfa0 183, epilogue duplication 111,
+child-head move 90, spilled definition deleted 78, local CSE 0x505100 40,
+coalesced copy 0x50ad60 35, others under 25; 54 (2%) at sites the
+write-up does not name (0x4fcca3, 0x58daf3, 0x508ce3, 0x586c19). The copy
+in banjo's `f(8, self->b605 = 6, 1)` (func_ov011_0213f77c, ours 0x248)
+is deleted by the coalescer during allocation (0x50afdd), not by color
+rewriting (0x513ba6, not seen in the sample). func_02050e28's literal 0
+becoming `mov r5, r8` is after-allocation local CSE (blocked before
+allocation in loop preheaders:
+[mwccarm-constant-registers.md](mwccarm-constant-registers.md)).
 `match.py brief` prints a `resched:` line
 (xray `resched_row`) for each block with an inverted pair: whether ours was
-scheduled again after allocation, the spill loads/stores and other
+scheduled again after allocation and which pass changed it first
+("rescheduled by"), the spill loads/stores and other
 instructions added and removed since its first schedule, and the inverted
 pairs left by the other choice (the simulated after-allocation order for a
 block ours scheduled once, its first-schedule order for one ours scheduled
 again). Batch 1029's six cases: func_0204c124 needs the reschedule;
 func_0207680c and func_020c5f50 are in our first schedule's order (ours
-reschedules because of spill code); func_02076bb8, func_02041130 and
-func_020a652c are neither.
+reschedules because of a spill reload, 0x526dc0); func_02076bb8,
+func_02041130 and func_020a652c are neither.
 
 Which source forms leave such a copy (2026-10-28, synthetic one-block
 functions, `-O4,p`; counted: pre-allocation pcode deleted later, and
