@@ -16,13 +16,18 @@
 - Track actual nested emitter, constructor, counter intervals and phase lists.
 - PostRA lane postra_reschedule owns src/tests/postra-reschedule and corresponding note.
 - Native census:delete160,before110,after8,append18,prepend1 callsites; conditions pending.
-- Clearbit8 at4f884b/4f88a2/4f8920, scheduler set4ff8ee; wider writers still audited.
+- Boundary replay1055mutations/256schedules;587250153callbacks/2folds verified.
+- 58c2 family auditor owns peephole58c2 subtree; v4neutralproofunderway.
+- Fullcaller/writer/peepholecompleteness checklist remains active.
 - Initial scheduler needs ARM; final scheduler gate does not require ARM.
-- Zero lane constant_register owns src/tests/constant-register and corresponding note.
-- Exact02050e28 propagation/preheader controls; trace505100 local CSE phases.
+- Zero lane DONE: source cec63c4/proof8fd54af; public constant-registers write-up ready.
+- Zero proof:9freshneutralpairs/162supportedlookups/3reuse;651events unsupported.
+- PostRA505100(1) reuseszero; preRA502130 preheader veto blockscheapconstants.
+- Replacement insert504c02/return504c07 clearsbit8 beforedelete504c17/return504c1c.
 - Requested cases0204c124,0207680c,02076bb8,02041130,020a652c,020c5f50 are evidence only.
 - No game scores/search/source adoption/registration/config edits/full ROM build/push.
 - Explicit PC53/CW027f, complete original/observer ELF equality and versioned schemas.
+- Emission parent14neutralpairs and scalar C+Python replaypass; finalfreeze/auditpending.
 - Root verifies and requests independent audit before public docs-only handoff.
 - Monitor via msg.py read/wait; root is sole consumer.
 - Prior queue1-16/batches990-993 finalized; proof in private standing queue/history.
