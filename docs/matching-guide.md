@@ -444,13 +444,14 @@ runs, so turn both off to stop it.
   and high pressure favors freeing registers. "Not ready yet" names the
   dependency (often a store that must follow a load in source order).
 - A block is scheduled again after allocation only if a later pass added
-  or deleted an instruction in it, typically a copy deleted because both
-  sides got the same register. When sched says that pass gives the ROM's
-  order, give the block such a copy (`f(8, o->b = 6, 1)` for `o->b = 6;
-  f(8, 6, 1)`, func_ov011_0213f77c). `brief`'s resched line says per
-  block whether ours was scheduled again and whether the other choice
-  gives the ROM's order (ours again but the ROM is our first schedule:
-  remove the spills or copies it counts).
+  or deleted an instruction in it (spill code, a copy deleted because both
+  sides got the same register). `brief`'s resched line says per block
+  whether ours was and whether the other choice gives the ROM's order.
+  Copies that get deleted come only from a store used as a call argument
+  with a constant, parameter or call result (`f(8, o->b = 6, 1)`,
+  func_ov011_0213f77c), a chained constant store (`o->c = o->b = 6`) or a
+  parameter passed on; local copies and `k + 1` values never do
+  (mwcc-regalloc.md).
 - The scheduler splits a long block by pcode count (sched lists the
   blocks). Split at the wrong point: drop a copy (func_020f9f84) or add
   raw pcode (`x0 = v3[0] = expr` chains, func_02034164; probe with dead
