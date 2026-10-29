@@ -1092,10 +1092,11 @@ def resched_line(rows: list, limit: int = 4) -> str:
         if r["after"]:
             why = (f"; after the first schedule {r['spills']} spill load/store(s) and {r['added']} other "
                    f"instruction(s) added, {r['removed']} removed" if "added" in r else "")
-            if r.get("changes"):
-                why += "; rescheduled by: " + ", ".join(r["changes"])
+            if "changes" in r:
+                why += ("; first changed by: " + ", ".join(r["changes"]) if r["changes"] else
+                        "; no pcode list change recorded (changed some other way)")
             s = f"{r['addr']:#x} ours rescheduled after allocation{why}; "
-            s += ("our first schedule is unknown" if r["other"] is None else
+            s += ("it had no schedule before allocation" if r["other"] is None else
                   "the ROM's order is our first schedule's (as if the ROM's build did not schedule it again)"
                   if r["other"] == 0 else f"our first schedule leaves {r['other']} inverted pair(s) (ours now {r['now']})")
         else:
@@ -1390,7 +1391,7 @@ def sched_report(func: str, src: Path | None, blocks: list | None = None) -> int
         print(f"ROM has {rom[rom_of[jy]][1]!r} at {rom[rom_of[jy]][0]:#x} first, "
               f"{rom[rom_of[jx]][1]!r} at {rom[rom_of[jx]][0]:#x} after")
         if not b["coloring"] and block_changes(final, b):
-            print("  ours schedules this block again after allocation; changed after its first schedule by: "
+            print("  ours schedules this block again after allocation; first changed after its first schedule by: "
                   + ", ".join(block_changes(final, b)))
         if d is None:
             print("  (no pick recorded for it)")

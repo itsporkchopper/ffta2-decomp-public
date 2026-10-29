@@ -575,7 +575,8 @@ u8 *xray_select(u8 *head, u32 counter) {
  * The constructors 0x4f83c0/0x4f8410 (variadic) and prepend 0x4f88c0 insert
  * through those routines for their own caller, the pass that made the
  * change: a thunk per routine keeps that caller's return address on a
- * stack while it runs, and an insert from inside one is logged with
+ * stack (16 deep; deeper calls go straight through, never seen in
+ * practice) while it runs, and an insert from inside one is logged with
  * site = that caller and via = the return address inside the routine. */
 typedef void (*del_t)(u8 *);
 typedef void (*ins_t)(u8 *, u8 *);
@@ -587,13 +588,16 @@ u32 wrap_target[3] = {0x4f83c0, 0x4f8410, 0x4f88c0};
 #define WRAP(name, i)                                                                \
 	__attribute__((naked)) void name(void) {                                     \
 		__asm__("movl _wrap_depth, %ecx\n\t"                                     \
+			"cmpl $16, %ecx\n\t"                                               \
+			"jae 1f\n\t"                                                       \
 			"popl _wrap_stack(,%ecx,4)\n\t"                                   \
 			"incl _wrap_depth\n\t"                                             \
 			"calll *_wrap_target+" #i "*4\n\t"                                 \
 			"decl _wrap_depth\n\t"                                             \
 			"movl _wrap_depth, %ecx\n\t"                                       \
 			"pushl _wrap_stack(,%ecx,4)\n\t"                                  \
-			"ret");                                                             \
+			"ret\n"                                                             \
+			"1:\tjmpl *_wrap_target+" #i "*4");                                 \
 	}
 WRAP(xray_construct_before, 0)
 WRAP(xray_construct_after, 1)
