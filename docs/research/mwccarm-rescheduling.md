@@ -264,6 +264,52 @@ branch/flag barriers. This uses actual register identities and leaves the
 copy itself in place. The scheduled bit is outside that block exclusion mask,
 so this preprocessing can invalidate a previously scheduled block.
 
+Decoding 26 bounded native jump tables, with 362 indexed slots and verified
+guard paths, closes the local CFGs of all 60 registered callbacks. The retained
+call graph now proves helper paths for 58 callbacks. It also exposes additional
+delete sites `5868f8`/`5868ff`, `586c68`/`586c6f`, `58822c` and `588469`; their
+firing predicates remain unmodeled here. The other two callbacks have no known
+helper path in their closed retained call graphs. For `58aa90`, that is a
+negative about helper calls, not a proof excluding direct aliased writes.
+Fifty callbacks still have external-callee frontiers, and local CFG closure
+does not establish semantic firing or post-allocation opcode reachability.
+
+## Block flag writers and bounded indirect targets
+
+A separate type/provenance audit identifies twelve additional literal writes
+to actual Block flags. Every one preserves scheduled bit `0x8`:
+
+| Native site(s) | Operation and phase |
+|---|---|
+|47196e / 471a27|Set entry `0x1` / exit `0x2` during setup, before initial scheduling.|
+|472804|Clear alignment `0x400` on the proved post-final emission route.|
+|4f876c|Set unlink `0x20`; generic utility inherits caller phase.|
+|4f8a37 / 4f8a5c / 4f8a9e|Clear/set reachability `0x4` while walking actual Block chains/edges.|
+|51487a|Set saved entry `0x1000` during delayed emission after its final schedule.|
+|514bbf|Set fresh literal-pool block `0x100`, after final scheduling.|
+|5262c8 / 526364|Set inline-assembly `0x480` / `0x80` during initial lowering.|
+|598f6b|Set switch-table block `0x10` during initial lowering.|
+
+Preserving `0x8` does not make other bits irrelevant: entry, exit, switch
+and literal-pool bits are in the scheduler exclusion mask. Other flags affect
+peephole eligibility. Block flags and PCode condition/flag fields must retain
+their actual types even when their offsets coincide.
+
+Four Block allocators zero the complete fresh allocation, so a new block
+starts unscheduled without a literal flag-word store. This initializes a new
+object rather than clearing a previously scheduled block. Late suffix transfer
+`514ca0` can move lists and counts directly into a fresh block while preserving
+the old block's flags; no delete/insert helper owns that whole-list operation.
+Its proved routes are after final scheduling.
+
+The current scheduler descriptor also supplies bounded immediate targets for
+nine indirect CALL sites; its five nonnull callbacks and two guarded null
+fields do not target the list/scheduler helper entries. Two guarded switches
+and the registered peephole dispatch have separate finite target proofs.
+Alternate bindings, aliased/wider stores and other computed calls remain
+unresolved. The residual raw-writer and indirect-call inventories are candidate
+sets, rather than proven live Block mutations or post-first-schedule paths.
+
 ## Evidence and outstanding coverage
 
 Seven fixed translation units produce identical complete original/observer
