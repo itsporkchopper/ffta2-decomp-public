@@ -3,7 +3,7 @@
 Coordinator owns claims, independent reviews, records, Git and authorized gated landings.
 
 - Worktree /Users/jocole/.codex/worktrees/7053/ffta2-decomp; branch agent/codex-b.
-- Batch1038: ten far functions/9264bytes, all independently audited and committed; closing claim.
+- Batch1038: ten far functions/9264bytes, all independently audited and committed; claim done, landing pending.
 - Raw542→535: seven new points on021376b0, zero recovery points and zero MATCH/registrations.
 - Final scores121,90/+4,42,27,30,21,37,29,53,85; source commit0b9bdab5.
 - Canonical build/reports/1038.json SHAe85ed841766eef98a6abcb3285cdd2343671149e3bc2b792d7298a9e31a5aeda.
@@ -24,7 +24,7 @@ Coordinator owns claims, independent reviews, records, Git and authorized gated 
 - Previous four near registrations freshly MATCH/exact relocations; coordinator_prior_near_proof/manifest.json.
 - Latest main/originf1d1fbb14e6349ce9e04739974325a0dec48898b fetched/merged; incoming1030 docs intact.
 - Protected main is read-only: never manually edit/commit/clean; HANDOFF belongs to main integrator.
-- Pending: docscommit, claimdone1038, immutable landing preflight, authorized sh tools/land.sh --push agent/codex-b.
+- Records/docs committed and claim1038 done; next immutable preflight and authorized gated landing.
 - Stop on preflight/gate failure; reconcile new main and retry without cleaning protected main.
 - Verify actual ROM/live push/main ancestry/source+records, then next authoritative claim and notify Claude.
 - Source worker held after canonical delivery; wake with followup_task for next confirmed claim.
