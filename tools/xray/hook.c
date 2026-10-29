@@ -497,6 +497,9 @@ void xray_sched(void *block) {
 	scheduleblock(block);
 	if (!enabled())
 		return;
+	puts_("Y ");
+	putx((u32)block);
+	putc_('\n');
 	puts_("O");
 	for (pc = *(u8 **)((u8 *)block + 0x14); pc; pc = *(u8 **)pc) {
 		putc_(' ');
@@ -570,8 +573,10 @@ u8 *xray_select(u8 *head, u32 counter) {
  * insert before 0x4f8870(anchor, pc), insert after 0x4f88f0(anchor, pc).
  * xray.py redirects all 278 calls to them here (pcode +8 block). A change
  * to a block whose flag is set, i.e. the first since it was scheduled:
- *   M op site pcode anchor coloring via   op d/b/a; site the caller's
- *                                     return address; anchor 0 for a delete
+ *   M op site pcode anchor coloring via block   op d/b/a; site the
+ *                                     caller's return address; anchor 0 for
+ *                                     a delete
+ *   Y block                           before each O: the block scheduled
  * The constructors 0x4f83c0/0x4f8410 (variadic) and prepend 0x4f88c0 insert
  * through those routines for their own caller, the pass that made the
  * change: a thunk per routine keeps that caller's return address on a
@@ -608,7 +613,7 @@ static int wrapped(u32 ret) {
 	return wrap_depth && (ret == 0x4f83fb || ret == 0x4f844f || ret == 0x4f88d6);
 }
 
-static void mutation(char op, u8 *pc, u8 *anchor, void *site) {
+static void mutation(char op, u8 *pc, u8 *anchor, u8 *block, void *site) {
 	u32 via = 0;
 	if (wrapped((u32)site)) {
 		via = (u32)site;
@@ -626,6 +631,8 @@ static void mutation(char op, u8 *pc, u8 *anchor, void *site) {
 	putd(coloring_flag);
 	putc_(' ');
 	putx(via);
+	putc_(' ');
+	putx((u32)block);
 	putc_('\n');
 }
 
@@ -635,18 +642,18 @@ static int scheduled(u8 *pc) {
 
 void xray_delete(u8 *pc) {
 	if (scheduled(pc))
-		mutation('d', pc, 0, __builtin_return_address(0));
+		mutation('d', pc, 0, *(u8 **)(pc + 8), __builtin_return_address(0));
 	((del_t)0x4f8820)(pc);
 }
 
 void xray_insert_before(u8 *anchor, u8 *pc) {
 	if (scheduled(anchor))
-		mutation('b', pc, anchor, __builtin_return_address(0));
+		mutation('b', pc, anchor, *(u8 **)(anchor + 8), __builtin_return_address(0));
 	((ins_t)0x4f8870)(anchor, pc);
 }
 
 void xray_insert_after(u8 *anchor, u8 *pc) {
 	if (scheduled(anchor))
-		mutation('a', pc, anchor, __builtin_return_address(0));
+		mutation('a', pc, anchor, *(u8 **)(anchor + 8), __builtin_return_address(0));
 	((ins_t)0x4f88f0)(anchor, pc);
 }
