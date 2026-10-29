@@ -1037,6 +1037,16 @@ for _name, _sites in [
     ("store forwarded to a later load (0x58d730)", (0x58DAF3,)),
     ("loop-invariant code moved out (0x508cb0)", (0x508CE3,)),
     ("add/sub folded into an address mode (0x586920)", (0x586C19,)),
+    ("pointer increment after a store merged into it (0x589290)", (0x589376, 0x58939E, 0x5893A5)),
+    ("constant built by a cheaper recipe (0x58de60)",
+     (0x58DEB7, 0x58DEF1, 0x58DF05, 0x58DF3F, 0x58DF53, 0x58DFA4, 0x58DFC4, 0x58DEC0, 0x58DF14, 0x58DF62,
+      0x58DFD3)),
+    ("compare-to-zero branch folded into its flag producer (0x587370)", (0x587498,)),
+    ("literal pool load emitted (0x515130)", (0x515208, 0x515253, 0x51531E)),
+    ("pool alignment nop added or removed (0x5153e0)", (0x5154A1, 0x5154BF)),
+    ("out-of-range Thumb branch expanded (0x515500)", (0x515624, 0x51562D, 0x5156A7)),
+    ("call expanded for encoding (0x517010)",
+     (0x517079, 0x5170B4, 0x5170DC, 0x5170F0, 0x517134, 0x51718E, 0x5171CA, 0x5171EC, 0x51719F)),
 ]:
     for _s in _sites:
         CHANGE_SITES[_s] = _name
