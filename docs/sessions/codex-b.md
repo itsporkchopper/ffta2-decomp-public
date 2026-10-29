@@ -6,7 +6,7 @@ Coordinator owns claims, reviews, records, Git and authorized gated landings.
 - Active authoritative claim: 1037, twelve far functions, 0x301c ROM bytes; no duplicates.
 - Official batch copied to build/batches/1037.txt; all baseline source hashes/scores frozen.
 - State: build/reports/round_1029_1039/state.json; evidence: 1037/baseline_manifest.json.
-- First 020d4be0 retained82/exact; second 020d52e0 retained157/+12; independently audited6/12 complete.
+- First 020d4be0 retained82/exact; second 020d52e0 retained157/+12; independently audited7/12 complete.
 - Second completed601.062s/12774 new, source committed e2691165; NO MATCH.
 - Gain51:11 native gate-snapshot,40 search; exact instruction/reloc role map plus private-spill acceptance proof.
 - Original broad stack-profile failure preserved; exact supplement passed with native unknown anchors/copy stream fixed.
@@ -14,7 +14,8 @@ Coordinator owns claims, reviews, records, Git and authorized gated landings.
 - Fourth 020fb4c4 retained127/exact; full601.891s/8778new, audited and committed330bf7a1.
 - Fifth 020ff458 retained32/exact; full600.384s/15620new, audited and committed4d0b0817.
 - Sixth0210414c retained22/exact; full600.367s/30406new, audited and committed7ddaa87a.
-- Seventh historical32 signed-red lead value-safe (logicalLSR8 gives0..ffffff); fresh exactscope pending.
+- Seventh retained32/exact via proven signed-red range; finite9.629s/119new, committedc84ba645.
+- Eighth021352f4 active104/-8: PID76778/session51363, default600/j2/freeze17; inherited reload gap disclosed.
 - Source worker owns src/private evidence/results only; coordinator owns Git/docs/claims/records.
 - Source worker resumed by followup_task after confirmed claim; Claude notified before work.
 - Required pass: default 600-second budget, two workers after exact scope/ABI/alias/storage approval.
