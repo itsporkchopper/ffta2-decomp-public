@@ -948,14 +948,81 @@ def why(d: dict, x: dict, y: dict, *, coloring: bool) -> str:
     return "all active keys equal; it comes first in current program order"
 
 
+SPILL_RE = re.compile(r"^(ldr|str)\w*\s.*\[sp\b")
+
+
+def resched_row(final, b: dict, order: list, addr: int, inv, args: dict, text=lambda p: "") -> dict:
+    """One block with an inverted pair, for match.py brief: its address
+    (ours), its inverted pairs now, whether our build scheduled it again
+    after allocation, and the pairs the other choice leaves. A block ours
+    schedules only before allocation is simulated with the after-allocation
+    pass (the ROM's build changed it after coloring if that leaves 0); a
+    block ours schedules again is compared in its first-schedule order (the
+    ROM's build did not change it if that leaves 0), with the instructions
+    added (stack loads and stores counted as spill code) and removed after
+    the first schedule that made ours run it."""
+    row = {"addr": addr, "now": inv(order), "after": not b["coloring"]}
+    if b["coloring"]:
+        try:
+            row["other"] = inv(after_allocation(b, args))
+        except ValueError:
+            row["other"] = None
+        return row
+    mine = set(b["order"])
+    first = next((f for f in final.blocks if f["coloring"] and set(f["order"]) & mine), None)
+    if first is None:
+        row["other"] = None
+        return row
+    row["other"] = inv([p for p in first["order"] if p in mine])
+    row["removed"] = sum(1 for p in first["order"] if p not in mine and p not in args)
+    added = [p for p in b["order"] if p not in set(first["order"])]
+    row["spills"] = sum(1 for p in added if SPILL_RE.search(text(p)))
+    row["added"] = len(added) - row["spills"]
+    return row
+
+
+def resched_line(rows: list, limit: int = 4) -> str:
+    """The brief's resched line from resched_row dicts: per block, ours
+    rescheduled after allocation yes/no, and whether the other choice gives
+    the ROM's order."""
+    if not rows:
+        return ""
+    parts = []
+    for r in rows[:limit]:
+        if r["after"]:
+            why = (f"; after the first schedule {r['spills']} spill load/store(s) and {r['added']} other "
+                   f"instruction(s) added, {r['removed']} removed" if "added" in r else "")
+            s = f"{r['addr']:#x} ours rescheduled after allocation{why}; "
+            s += ("our first schedule is unknown" if r["other"] is None else
+                  "the ROM's order is our first schedule's (as if the ROM's build did not schedule it again)"
+                  if r["other"] == 0 else f"our first schedule leaves {r['other']} inverted pair(s) (ours now {r['now']})")
+        else:
+            s = f"{r['addr']:#x} ours not rescheduled; "
+            s += ("no simulation" if r["other"] is None else
+                  "an after-allocation reschedule gives the ROM's order (as if the ROM's build changed the block "
+                  "after coloring: a deleted copy, spill code or a peephole)" if r["other"] == 0 else
+                  f"an after-allocation reschedule leaves {r['other']} inverted pair(s) (ours now {r['now']})")
+        parts.append(s)
+    more = f" (+{len(rows) - limit} more)" if len(rows) > limit else ""
+    return f"{len(rows)} block(s) with inverted pairs: " + " | ".join(parts) + more
+
+
+def sched_brief(func: str, src: Path | None = None) -> "tuple[str, str]":
+    """(sched line, resched line) for match.py brief from one xray run."""
+    if compiler_for_func(func) != "2.0/sp1p5":
+        return "", ""
+    out, rows = io.StringIO(), []
+    with contextlib.redirect_stdout(out):
+        sched_report(func, src, rows)
+    return _first_inversion(out.getvalue().splitlines()), resched_line(rows)
+
+
 def sched_summary(func: str, src: Path | None = None) -> str:
     """One line for match.py brief: the first explained inversion."""
-    if compiler_for_func(func) != "2.0/sp1p5":
-        return ""
-    out = io.StringIO()
-    with contextlib.redirect_stdout(out):
-        sched_report(func, src)
-    lines = out.getvalue().splitlines()
+    return sched_brief(func, src)[0]
+
+
+def _first_inversion(lines: list) -> str:
     for k, l in enumerate(lines):
         if l.startswith("ours puts"):
             first = l.split("ours puts", 1)[1].strip()
@@ -1127,10 +1194,13 @@ def first_pass_order(final, b: dict, xp: int, yp: int, name, propagation_off: bo
               "coalesced away, a peephole); removing one is what scheduled the block again")
 
 
-def sched_report(func: str, src: Path | None) -> int:
+def sched_report(func: str, src: Path | None, blocks: list | None = None) -> int:
     """For each scheduled block: the first pair of instructions our
     schedule puts in the opposite order to the ROM, and why the scheduler
-    took the first of them then (a key, or the other not being ready)."""
+    took the first of them then (a key, or the other not being ready).
+    blocks, when given, gets one dict per block with an inverted pair: its
+    address, whether our build scheduled it again after allocation, and
+    the inverted pairs left by the other choice (see resched_row)."""
     from align import compute, _key
     from match import compiler_for
     path, sym, ps, final, _ = run(func, src)
@@ -1185,6 +1255,10 @@ def sched_report(func: str, src: Path | None) -> int:
         inversions += sum(1 for a in range(len(order)) for c in range(a + 1, len(order))
                           if rom_of[our_idx[order[c]]] < rom_of[our_idx[order[a]]])
     print(f"{inversions} pair(s) of scheduled instructions in the opposite order to the ROM")
+    inv = lambda seq: sum(1 for i in range(len(seq)) for j in range(i + 1, len(seq))
+                          if seq[i] in our_idx and seq[j] in our_idx and our_idx[seq[i]] in rom_of
+                          and our_idx[seq[j]] in rom_of and rom_of[our_idx[seq[j]]] < rom_of[our_idx[seq[i]]])
+    args = {ptr: a for ptr, _, _, a in final.pcode}
     found = 0
     for b in reversed(last):
         picked = {d["chosen"]: d for d in b["decisions"]}
@@ -1201,6 +1275,9 @@ def sched_report(func: str, src: Path | None) -> int:
                 break
         if not pair:
             continue
+        if blocks is not None:
+            blocks.append(resched_row(final, b, order, ours[our_idx[order[0]]][0], inv, args,
+                                      lambda p: ours[our_idx[p]][1] if p in our_idx else ""))
         found += 1
         xp, yp = pair
         d = picked.get(xp)
@@ -1237,14 +1314,10 @@ def sched_report(func: str, src: Path | None) -> int:
                   "(e.g. its operand computed earlier, or a load/store it must follow removed), "
                   "or the first not ready yet")
         if b["coloring"]:
-            args = {ptr: a for ptr, _, _, a in final.pcode}
             try:
                 sim = after_allocation(b, args)
             except ValueError:
                 sim = order
-            inv = lambda seq: sum(1 for i in range(len(seq)) for j in range(i + 1, len(seq))
-                                  if seq[i] in our_idx and seq[j] in our_idx and our_idx[seq[i]] in rom_of
-                                  and our_idx[seq[j]] in rom_of and rom_of[our_idx[seq[j]]] < rom_of[our_idx[seq[i]]])
             now, then = inv(order), inv(sim)
             if then < now:
                 print(f"  an after-allocation reschedule of this block (which our build does not run: nothing "

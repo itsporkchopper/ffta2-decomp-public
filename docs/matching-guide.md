@@ -447,7 +447,10 @@ runs, so turn both off to stop it.
   or deleted an instruction in it, typically a copy deleted because both
   sides got the same register. When sched says that pass gives the ROM's
   order, give the block such a copy (`f(8, o->b = 6, 1)` for `o->b = 6;
-  f(8, 6, 1)`, func_ov011_0213f77c).
+  f(8, 6, 1)`, func_ov011_0213f77c). `brief`'s resched line says per
+  block whether ours was scheduled again and whether the other choice
+  gives the ROM's order (ours again but the ROM is our first schedule:
+  remove the spills or copies it counts).
 - The scheduler splits a long block by pcode count (sched lists the
   blocks). Split at the wrong point: drop a copy (func_020f9f84) or add
   raw pcode (`x0 = v3[0] = expr` chains, func_02034164; probe with dead
