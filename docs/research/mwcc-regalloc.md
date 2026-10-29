@@ -264,7 +264,11 @@ Which blocks get the after-allocation pass: the pcode list routines
 the block's scheduled flag (block +0x2a bit 8), so any block that gains or
 loses an instruction after its first schedule is scheduled again:
 `rewritepcode` deleting a copy whose two sides got the same register,
-spill code, peephole changes. `match.py brief` prints a `resched:` line
+spill code, peephole changes, and after-allocation local CSE replacing a
+constant load with a copy from a register that holds it (func_02050e28's
+literal 0 becoming `mov r5, r8`; blocked before allocation in loop
+preheaders: [mwccarm-constant-registers.md](mwccarm-constant-registers.md)).
+`match.py brief` prints a `resched:` line
 (xray `resched_row`) for each block with an inverted pair: whether ours was
 scheduled again after allocation, the spill loads/stores and other
 instructions added and removed since its first schedule, and the inverted
