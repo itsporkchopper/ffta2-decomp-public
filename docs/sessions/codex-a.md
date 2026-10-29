@@ -1,20 +1,24 @@
 # Codex A
 
-- Ownworktree ../ffta2-decomp-codex-a; branchagent/codex-a.
-- Activeclaim1027 far-big:func_020d1020,0xc78bytes, claimedqueueafter965done.
-- 965complete/ingested/claimdone:1newMATCH696B +5improveddrafts,6retainedbaselines.
-- NewMATCHov011_0213dec0: RNDroles42→16, automaticdeclorder16→0.
-- Freshcheck/add verified, sourcee81072c1; parent28.316s/1435new/186reuse.
-- Rootwholebest/rawread; nativefullwordhandles/ownerreloads/callorderunchanged.
-- Other965sourcec77488ae/e7c5aa00:9b1015,3816842,ov0093456c19,376b034,ec3837.
-- All12currenthash/score/checkverified;canonicalbuild/reports/965.json.
-- Historicalworkercoverage preserved; no repeatedsweeps, honestnaturalexhaustions.
-- Evidence build/reports/codex_a_965_work/{worker*,resume_review*,parent_final}.
-- 965needsintegratorSHA1landing; noownfullbuild/push.
-- Latestmain4961ee83/originmain merged083187aa; currenttoolsstable.
-- 1027startwithbrief/attempts/Ghidra/fullROM andcalleecontracts, far-big1800s/-j2.
-- LowestVALIDalignedscore selects; fullinput/fielddomains andunwrittenpathspreserved.
-- No speculativeexternsizes/constness, no duplicateoptionalrounds.
-- Rootalonecopies/registers/commits/reports; workersprivateproofs/candidatesonly.
-- Removed5upstreamMATCHnamesfromStillopen usingrecords.pyopen evidence.
+- Worktree ../ffta2-decomp-codex-a; branchagent/codex-a.
+- Activeclaims1027d1020(0xc78B) and1028f0518(0xd08B), claimedfromqueue.
+- RootnotifiedClaude; baseline manifests undercodex_a_1027_work/codex_a_1028_work.
+- Main4961ee83/originmain merged083187aa beforecurrentaudits/searches.
+- 1027primaryreview965_first;1028primaryreview965_last, both6.1SolHigh.
+- Readpriorstalledattempts; avoidrepeatcompletedexactseedcoverage anddeadends.
+- Currentroles/xraywhatifnewapproaches; far-big1800s-j2, honestactualruntime.
+- Rolesmayoverrunbudget; neverlabeloverrunasdeadlinecompletion.
+- 965complete/ingested/claimdone:1newMATCH696B,5improveddrafts,6baselinesties.
+- MATCHov011_0213dec0:E81072c1; RNDroles42→16 plusdeclsweep16→0.
+- Parentnewsweep28.316monoseconds,1435new/186cache; wholebest/rawread.
+- Freshcheck/addverifiedallbytes/relocations; landedmainae2bafc3, SHA1gateOK.
+- Other965sourcesc77488ae/e7c5aa00;docsrecords28d2723f.
+- All12selectedcurrenthash/score/checkfreshverified;build/reports/965.json.
+- Historicalworkercoverageintact; no repeatedsweeps, newgeneratorclaimsseparate.
+- Re-auditproofsresume_review822, resume_middle_rebind, audit965work/resume_review824.
+- Rootsoletrackedwriter/registrar/committer/reporter;privateworkerfilesonly.
+- Fullinput/fielddomains,aliases,callbacks/MMIOandpartial-unwrittenpathspreserved.
+- Noownfullbuild/push; integratoraloneSHA1lands.
+- Selftestpassed /usr/bin/python3 andpython3 (both3.9).
+- InboxmonitorrearmedPID18243/session11001; rootreads/repliesbeforebatches/idle.
 - HANDOFF.mdintegratorowned; overwritecurrentstate,max40lines.
