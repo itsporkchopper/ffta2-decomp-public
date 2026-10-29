@@ -3863,3 +3863,34 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   stagedtint9 and2d250 finitefamily23 lose to valid6/7baselines. No safety
   claim for every generated descendant; cast/initializer semantics must be
   rechecked before future adoption.
+- Batch 1031 (near, 0/3): func_ov009_02132fc0's last pair is a
+  pre-scheduling raw-PCode block split position issue (xray raw O-line
+  block sizes 53/31 show it); a fix needs the join block at line 60 to
+  start later or cost fewer raw pcodes per statement, not register or
+  order tweaks. Dead local copies, unused goto labels and comma-joined
+  statements do not change the raw-PCode split count in this function.
+  func_ov013_02133088: pre-RA pressure mode
+  (docs/research/mwcc-regalloc.md:243) is the likely mechanism for the ROM
+  putting the param copy before a due-deadline pool load; next try ways to
+  raise live vregs at the entry block without adding code.
+  func_ov007_0213a70c: xray merges need a second reaching def of r5 at
+  line 175 to survive copy propagation; none found that keeps the ROM
+  code.
+- Batch 1035 (mid, 1/5): When a mismatched vreg interferes with a
+  precolored arg register (N line in xray raw lists real regs 0-3), the
+  cause is pre-RA schedule placement of the arg setup, not vreg numbering;
+  source-level reorderings of the same statements are normalized away
+  here. Stack slot order of two address-taken locals followed declaration
+  order: swapping the decls moved 7 diffs at once. func_ov012_02136b54:
+  the f98 |= 4 rewritten as a local read before the clamp and stored after
+  it (fl = a->f98 | 4; nx = a->f88 - 1; if (r4 > nx) r4 = nx; a->f98 =
+  fl;). Because fl is live across the r4-clamp block boundary it becomes a
+  multi-block local with a low vreg number, so it is coloured after nx and
+  nx gets r0 as in the ROM; the scheduler then moves the str back above
+  the clamp. When a load must be coloured later but copy propagation
+  forwards it to its single use, keep its value live across a block
+  boundary (store after a following if) so it becomes a real low-numbered
+  local. LI hoists global addresses in first-use order inside the loop;
+  when two stores in a block hit distinct globals, the source order of the
+  statements sets the hoist order even though the scheduler restores the
+  ROM's store order (func_ov013_02134100).
