@@ -3894,3 +3894,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   when two stores in a block hit distinct globals, the source order of the
   statements sets the hoist order even though the scheduler restores the
   ROM's store order (func_ov013_02134100).
+- Batch 1047 (far, 0/12): A loop counter xray lists as an @N temp
+  (coloured before every declared local) becomes a real local when
+  declared signed long; with a fresh variable per loop and declaration
+  order this fixed func_020ff458's second loop (32 -> 18) and
+  func_ov003_0213ca88's i (96 -> 83). ROM str r0 of a call result before
+  mov rN, r0: write n = (T)(o->f = f(..)) so the store takes the call
+  result, not the copy (func_020ff458). Two adjacent field loads merged
+  into ldmib (size -4) where the ROM has two ldr into descending
+  registers: read the second through ((volatile T *)p)->f to stop the
+  merge (func_ov003_0213be28, size exact).

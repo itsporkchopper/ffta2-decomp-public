@@ -36,10 +36,10 @@ extern void func_ov003_0213c898(N *n, s32 arg);
     }
 
 void func_ov003_0213ca88(s32 a0, s32 a1, s32 mode, s32 off) {
+    signed long i;
     E *e;
-    s32 n;
-    s32 i;
     K k;
+    s32 n;
     N *p;
     Pl *pool;
     pool = (Pl *)(data_ov003_0213f0a0 + 0x2de0);
