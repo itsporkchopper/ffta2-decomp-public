@@ -161,11 +161,10 @@ b4:
             break;
         case 2:
             k = func_ov008_02133634(j, i);
-            m = k - 1;
             if (B.f13 == k) {
-                buf[m] = 4;
+                buf[k - 1] = 4;
             } else {
-                buf[m] = 3;
+                buf[k - 1] = 3;
             }
             break;
         case 3:
