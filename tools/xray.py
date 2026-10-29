@@ -1069,7 +1069,31 @@ def block_changes(final, b: dict) -> list:
     return list(dict.fromkeys(names))
 
 
-def resched_row(final, b: dict, order: list, addr: int, inv, args: dict, text=lambda p: "") -> dict:
+STACK_RE = re.compile(r"^(ldr|str)\w*\s.*\[sp\b")
+
+
+def stack_ordered(b: dict, text) -> list:
+    """The after-allocation schedule of block b (one our build scheduled
+    after allocation; its DAG is in program order) with its stack loads
+    and stores kept in program order, as when narrow spilled variables'
+    slots are not told apart (batch 1040, func_0207680c: u8 x, y gave
+    store #68 -> store #64 -> reload #68 edges that u32 did not)."""
+    dag = b["dag"]
+    order = list(dag)
+    succ = {q: list(dag[q]["succ"]) for q in order}
+    stack = [q for q in order if STACK_RE.search(text(q))]
+    for i, q in enumerate(stack):
+        store = text(q).startswith("str")
+        have = {x for x, _ in succ[q]}
+        for r in stack[i + 1:]:
+            if r not in have and (store or text(r).startswith("str")):
+                succ[q].append((r, 1 if store else 0))
+    return list_schedule(order, succ, {q: dag[q]["latency"] for q in order},
+                         {q: dag[q]["cycles"] for q in order})
+
+
+def resched_row(final, b: dict, order: list, addr: int, inv, args: dict, text=lambda p: "",
+                rom_text=None) -> dict:
     """One block with an inverted pair, for match.py brief: its address
     (ours), its inverted pairs now, whether our build scheduled it again
     after allocation, and the pairs the other choice leaves. A block ours
@@ -1093,6 +1117,12 @@ def resched_row(final, b: dict, order: list, addr: int, inv, args: dict, text=la
         return row
     row["other"] = inv([p for p in first["order"] if p in mine])
     row["changes"] = block_changes(final, b)
+    # Compared by exact text with the ROM's instructions at the block's
+    # addresses (the inversion count pairs same-shape stack loads loosely).
+    try:
+        row["stack"] = rom_text is not None and [text(p) for p in stack_ordered(b, text)] == rom_text(b)
+    except (KeyError, ValueError):
+        row["stack"] = False
     row["removed"] = sum(1 for p in first["order"] if p not in mine and p not in args)
     added = [p for p in b["order"] if p not in set(first["order"])]
     row["spills"] = sum(1 for p in added if SPILL_RE.search(text(p)))
@@ -1116,8 +1146,13 @@ def resched_line(rows: list, limit: int = 4) -> str:
                         "; no pcode list change recorded (changed some other way)")
             s = f"{r['addr']:#x} ours rescheduled after allocation{why}; "
             s += ("it had no schedule before allocation" if r["other"] is None else
-                  "the ROM's order is our first schedule's (as if the ROM's build did not schedule it again)"
-                  if r["other"] == 0 else f"our first schedule leaves {r['other']} inverted pair(s) (ours now {r['now']})")
+                  "the ROM's order is our first schedule's" if r["other"] == 0 else
+                  f"our first schedule leaves {r['other']} inverted pair(s) (ours now {r['now']})")
+            if r.get("stack"):
+                s += ("; rescheduling it with its stack loads/stores kept in order gives the ROM's order "
+                      "(the ROM's build likely rescheduled it too, with more memory dependencies: "
+                      "func_0207680c and func_020c5f50 matched by declaring the spilled variables and the "
+                      "callee parameters they pass to u8, batch 1040)")
         else:
             s = f"{r['addr']:#x} ours not rescheduled; "
             s += ("no simulation" if r["other"] is None else
@@ -1382,6 +1417,11 @@ def sched_report(func: str, src: Path | None, blocks: list | None = None) -> int
                           if seq[i] in our_idx and seq[j] in our_idx and our_idx[seq[i]] in rom_of
                           and our_idx[seq[j]] in rom_of and rom_of[our_idx[seq[j]]] < rom_of[our_idx[seq[i]]])
     args = {ptr: a for ptr, _, _, a in final.pcode}
+
+    def rom_text(blk):
+        """The ROM's instructions at block blk's addresses in ours."""
+        at = sorted(ours[our_idx[p]][0] for p in blk["order"] if p in our_idx)
+        return [t for a, t in rom if at[0] <= a <= at[-1]]
     found = 0
     for b in reversed(last):
         picked = {d["chosen"]: d for d in b["decisions"]}
@@ -1400,7 +1440,7 @@ def sched_report(func: str, src: Path | None, blocks: list | None = None) -> int
             continue
         if blocks is not None:
             blocks.append(resched_row(final, b, order, ours[our_idx[order[0]]][0], inv, args,
-                                      lambda p: ours[our_idx[p]][1] if p in our_idx else ""))
+                                      lambda p: ours[our_idx[p]][1] if p in our_idx else "", rom_text))
         found += 1
         xp, yp = pair
         d = picked.get(xp)
