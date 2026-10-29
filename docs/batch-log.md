@@ -3894,3 +3894,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   when two stores in a block hit distinct globals, the source order of the
   statements sets the hoist order even though the scheduler restores the
   ROM's store order (func_ov013_02134100).
+- Batch 1046 (far, 1/12): Under opt_lifetimes off one variable is one
+  register: a ROM loop counter in a callee-saved register inside a
+  call-free loop means it shares a variable with a call-spanning loop;
+  regroup counters/temps by ROM register (func_0207bbfc 38 -> 0,
+  func_020a88d8 137 -> 59). xray whatif --merge confirms a grouping before
+  editing. Read the callers' casts for parameter types: callers passing
+  (u8) p6/p7 plus matched callee prototypes (u8/u16/s32) fixed the last
+  stack-param reload order in func_0207bbfc. A call result always lives in
+  its own codegen temp numbered at the call; the receiving variable
+  (local, param, reused var) does not change its colouring order.
