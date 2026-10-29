@@ -6,9 +6,11 @@ Coordinator owns claims, reviews, records, Git and authorized gated landings.
 - Active authoritative claim: 1037, twelve far functions, 0x301c ROM bytes; no duplicates.
 - Official batch copied to build/batches/1037.txt; all baseline source hashes/scores frozen.
 - State: build/reports/round_1029_1039/state.json; evidence: 1037/baseline_manifest.json.
-- First 020d4be0 completed unchanged82/exact; full601.277s, independently audited; 1/12 complete.
-- Second 020d52e0 active197/+12 from208/+16; native gate snapshot approved; PID96640/session31732.
-- Default600/j2/freeze24; critical unknown-stack guard and19tools/4binaries/8helpers/config captures fixed.
+- First 020d4be0 retained82/exact; second 020d52e0 retained157/+12; independently audited2/12 complete.
+- Second completed601.062s/12774 new, source committed e2691165; NO MATCH.
+- Gain51:11 native gate-snapshot,40 search; exact instruction/reloc role map plus private-spill acceptance proof.
+- Original broad stack-profile failure preserved; exact supplement passed with native unknown anchors/copy stream fixed.
+- Third 020de878 search active27/exact: PID11788/session69232, default600/j2/freeze flag,i.
 - Source worker owns src/private evidence/results only; coordinator owns Git/docs/claims/records.
 - Source worker resumed by followup_task after confirmed claim; Claude notified before work.
 - Required pass: default 600-second budget, two workers after exact scope/ABI/alias/storage approval.
