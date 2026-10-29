@@ -69,7 +69,7 @@ def _hook_key() -> str:
     and a dump format change must not reach an older parser)."""
     import hashlib
     h = hashlib.sha1((SRC_DIR / "hook.c").read_bytes())
-    h.update(repr(PATCHES).encode())
+    h.update(repr(PATCHES + LIST_HOOKS).encode())
     return h.hexdigest()[:12]
 
 
@@ -87,6 +87,17 @@ PATCHES = [
     (0x4FF7BB, 0x4FF530, "_xray_dag"),
     (0x4FF8E8, 0x4FF750, "_xray_sched"),
     (0x4FF824, 0x4FF590, "_xray_select"),
+]
+# Every call to the pcode list routines that clear a block's scheduled
+# flag, and to the three routines that insert through them for their
+# caller (target, hook symbol, number of call sites in .text).
+LIST_HOOKS = [
+    (0x4F8820, "_xray_delete", 160),
+    (0x4F8870, "_xray_insert_before", 110),
+    (0x4F88F0, "_xray_insert_after", 8),
+    (0x4F83C0, "_xray_construct_before", 702),
+    (0x4F8410, "_xray_construct_after", 7),
+    (0x4F88C0, "_xray_prepend", 1),
 ]
 
 REL_DIR32, REL_DIR32NB, REL_REL32 = 6, 7, 0x14
@@ -214,13 +225,28 @@ def patch_exe(exe: bytes, obj: bytes) -> bytes:
     for i in range(nsec):
         o = opt + optsz + 40 * i
         if d[o:o + 5] == b".text":
-            text_va, text_raw = struct.unpack_from("<I", d, o + 12)[0], struct.unpack_from("<I", d, o + 20)[0]
+            text_vsz, text_va, text_rsz, text_raw = struct.unpack_from("<IIII", d, o + 8)
     for at, target, sym in PATCHES:
         off = at - imagebase - text_va + text_raw
         rel = struct.unpack_from("<i", d, off + 1)[0]
         if d[off] != 0xE8 or at + 5 + rel != target:
             sys.exit(f"xray: {at:#x} is not a call to {target:#x}; wrong compiler build?")
         struct.pack_into("<i", d, off + 1, syms[sym] - (at + 5))
+    hooks = {t: (sym, n) for t, sym, n in LIST_HOOKS}
+    found = {t: [] for t in hooks}
+    for off in range(text_raw, text_raw + min(text_vsz, text_rsz) - 5):
+        if d[off] == 0xE8:
+            at = off - text_raw + text_va + imagebase
+            t = at + 5 + struct.unpack_from("<i", d, off + 1)[0]
+            if t in found:
+                found[t].append(off)
+    for t, offs in found.items():
+        sym, n = hooks[t]
+        if len(offs) != n:
+            sys.exit(f"xray: {len(offs)} calls to {t:#x}, expected {n}; wrong compiler build?")
+        for off in offs:
+            at = off - text_raw + text_va + imagebase
+            struct.pack_into("<i", d, off + 1, syms[sym] - (at + 5))
     return bytes(d)
 
 
@@ -294,6 +320,7 @@ def parse(text: str):
     parse.spill_code = {}    # func -> per spilled pass: [(ptr, op)], or None (hook's table overflowed)
     last_x = None
     sched = []           # scheduled blocks seen since the last Z
+    owner = {}           # pcode ptr -> the scheduled block it was last in
     cur = None
     last_ptr = None
     for line in text.splitlines():
@@ -306,7 +333,7 @@ def parse(text: str):
             cur = p
         elif tag == "Z":
             cur = Final(rest)
-            cur.blocks, sched = sched, []
+            cur.blocks, sched, owner = sched, [], {}
             finals.append(cur)
         elif tag == "D":
             f = rest.split()
@@ -331,6 +358,14 @@ def parse(text: str):
                                                chosen=int(chosen, 16)))
         elif tag == "O":
             sched[-1]["order"] = [int(x, 16) for x in rest.split()]
+            for x in sched[-1]["order"]:
+                owner[x] = sched[-1]
+        elif tag == "M":
+            op, site, pc, anchor, coloring, via = rest.split()
+            b = owner.get(int(anchor, 16) or int(pc, 16))
+            if b is not None:
+                b.setdefault("changes", []).append(dict(op=op, site=int(site, 16) - 5, pcode=int(pc, 16),
+                                                        coloring=int(coloring), via=int(via, 16)))
         elif tag == "I":
             ptr, hdr = rest.split()
             ptr = int(ptr, 16)
@@ -950,6 +985,70 @@ def why(d: dict, x: dict, y: dict, *, coloring: bool) -> str:
 
 SPILL_RE = re.compile(r"^(ldr|str)\w*\s.*\[sp\b")
 
+# Call sites of the pcode list routines, by the pass that calls them
+# (docs/research/mwccarm-rescheduling.md). A change through one of these
+# to a scheduled block makes the final scheduler run on it again.
+CHANGE_SITES = {}
+for _name, _sites in [
+    ("local CSE used a register already holding the value (0x505100)", (0x504C02, 0x504C17)),
+    ("compare-to-zero folded into a flag-setting instruction (0x587250)", (0x587354,)),
+    ("loads/stores merged (0x58c2d0)", (0x58C7EC, 0x58C7F6, 0x58C6AB)),
+    ("instruction constructed before an anchor (0x4f83c0; trigger is its caller)", (0x4F83F6,)),
+    ("instruction constructed after an anchor (0x4f8410; trigger is its caller)", (0x4F844A,)),
+    ("instruction moved to a block head (0x4f88c0; trigger is its caller)", (0x4F88D1,)),
+    ("stack address resolved to sp/frame offset (0x4fcfa0)", (0x4FD1F7, 0x4FD0ED, 0x4FD20F)),
+    ("tail call converted (0x4fbf70)", (0x4FC00F, 0x4FC056)),
+    ("common tail of predecessors merged (0x502a40)", (0x502AB6, 0x502ABD, 0x502ACA)),
+    ("copy coalesced and deleted (0x50ad60)", (0x50AFF3, 0x50AFDD)),
+    ("spill reload inserted (0x526dc0)", (0x526DDA,)),
+    ("spill store inserted (0x526df0)", (0x526E11, 0x526E1A)),
+    ("spill reload or rematerialization inserted (0x592ba0)", (0x592BEB,)),
+    ("spilled definition deleted (0x592c50)", (0x592F24,)),
+    ("copy deleted after coloring gave both sides one register (0x513b00)", (0x513BA6,)),
+    ("instructions moved up into a conditional predecessor (0x5024e0)", (0x502513, 0x50251B)),
+    ("conditional chain collapsed (0x502550)", (0x50261C,)),
+    ("epilogue duplicated before a branch (0x502840)", (0x50285F,)),
+    ("equal child-block instruction moved to the parent (0x502ee0)",
+     (0x502F66, 0x502F6D, 0x502F79, 0x50301D, 0x503024, 0x503030)),
+    ("instruction equal to the predecessor's deleted (0x502b70)", (0x502CB3,)),
+    ("redundant branch deleted (0x503340)", (0x5033D8, 0x5033C4)),
+    ("branch over a branch inverted (0x5034b0)", (0x5035C0, 0x503606, 0x50363A)),
+    ("branch to the epilogue replaced (0x503700)", (0x5037F9, 0x50377D)),
+    ("adjacent blocks merged (0x4f8c40)", (0x4F8C95, 0x4F8CDA)),
+    ("local CSE deleted a copy of an equal value (0x5048e0)", (0x504902,)),
+    ("local CSE reused a value for a read (0x5049b0)", (0x504A14, 0x504A77, 0x504A8F)),
+    ("local CSE reused a value for a special read (0x504b00)", (0x504B56, 0x504B6B)),
+    ("local CSE reused a value for an alternate read (0x504c80)", (0x504CDF, 0x504CF4)),
+    ("local CSE built a constant from an earlier one (0x504720)", (0x5047A7, 0x5047AF)),
+    ("soft-float compare folded into its branch (0x5039b0/0x503ac0)", (0x503A37, 0x503B51)),
+    ("dead instruction deleted by the peephole pass (0x50ba07)", (0x50BA07,)),
+    ("and #0xffff/#0xff rewritten (0x585fb0)", (0x585FEC, 0x58601C)),
+    ("byte extend of a 0xff mask became a copy (0x5861b0)", (0x5861E2,)),
+    ("peephole replacement (0x5874b0)", (0x58750F,)),
+    ("peephole replacement of a dead result (0x588ad0)", (0x588B2E,)),
+    ("constant operand split into two immediates (0x58dce0)", (0x58DD66,)),
+    ("operation moved after a copy (0x5871f0)", (0x5871AD, 0x5871B7)),
+]:
+    for _s in _sites:
+        CHANGE_SITES[_s] = _name
+
+
+def change_name(site: int, coloring: int = 0) -> str:
+    """The pass behind a pcode list change at call site `site`; coloring
+    is the hook's coloring flag (set until registers are assigned)."""
+    name = CHANGE_SITES.get(site, f"unclassified change at {site:#x}")
+    return name + (" before registers were assigned" if coloring else "")
+
+
+def block_changes(final, b: dict) -> list:
+    """The passes that changed block b's instructions after their first
+    schedule (the first change to each such block, in order), so the
+    final scheduler ran on it again."""
+    mine = set(b["order"])
+    names = [change_name(c["site"], c["coloring"]) for f in final.blocks
+             if f["coloring"] and set(f["order"]) & mine for c in f.get("changes", [])]
+    return list(dict.fromkeys(names))
+
 
 def resched_row(final, b: dict, order: list, addr: int, inv, args: dict, text=lambda p: "") -> dict:
     """One block with an inverted pair, for match.py brief: its address
@@ -974,6 +1073,7 @@ def resched_row(final, b: dict, order: list, addr: int, inv, args: dict, text=la
         row["other"] = None
         return row
     row["other"] = inv([p for p in first["order"] if p in mine])
+    row["changes"] = block_changes(final, b)
     row["removed"] = sum(1 for p in first["order"] if p not in mine and p not in args)
     added = [p for p in b["order"] if p not in set(first["order"])]
     row["spills"] = sum(1 for p in added if SPILL_RE.search(text(p)))
@@ -992,6 +1092,8 @@ def resched_line(rows: list, limit: int = 4) -> str:
         if r["after"]:
             why = (f"; after the first schedule {r['spills']} spill load/store(s) and {r['added']} other "
                    f"instruction(s) added, {r['removed']} removed" if "added" in r else "")
+            if r.get("changes"):
+                why += "; rescheduled by: " + ", ".join(r["changes"])
             s = f"{r['addr']:#x} ours rescheduled after allocation{why}; "
             s += ("our first schedule is unknown" if r["other"] is None else
                   "the ROM's order is our first schedule's (as if the ROM's build did not schedule it again)"
@@ -999,8 +1101,9 @@ def resched_line(rows: list, limit: int = 4) -> str:
         else:
             s = f"{r['addr']:#x} ours not rescheduled; "
             s += ("no simulation" if r["other"] is None else
-                  "an after-allocation reschedule gives the ROM's order (as if the ROM's build changed the block "
-                  "after coloring: a deleted copy, spill code or a peephole)" if r["other"] == 0 else
+                  "an after-allocation reschedule gives the ROM's order (the ROM's build changed the block after "
+                  "its first schedule; a coalesced copy leaves no other trace, e.g. f(8, o->b = 6, 1): "
+                  "mwcc-regalloc.md's table)" if r["other"] == 0 else
                   f"an after-allocation reschedule leaves {r['other']} inverted pair(s) (ours now {r['now']})")
         parts.append(s)
     more = f" (+{len(rows) - limit} more)" if len(rows) > limit else ""
@@ -1286,6 +1389,9 @@ def sched_report(func: str, src: Path | None, blocks: list | None = None) -> int
         print(f"before      {name(yp)}")
         print(f"ROM has {rom[rom_of[jy]][1]!r} at {rom[rom_of[jy]][0]:#x} first, "
               f"{rom[rom_of[jx]][1]!r} at {rom[rom_of[jx]][0]:#x} after")
+        if not b["coloring"] and block_changes(final, b):
+            print("  ours schedules this block again after allocation; changed after its first schedule by: "
+                  + ", ".join(block_changes(final, b)))
         if d is None:
             print("  (no pick recorded for it)")
             continue
@@ -1324,8 +1430,8 @@ def sched_report(func: str, src: Path | None, blocks: list | None = None) -> int
                       f"changed it after coloring) leaves {then} of its {now} inverted pair(s)"
                       + (" - the ROM's order" if then == 0 else ""))
                 print("  so the ROM's build inserted or deleted an instruction in this block after the first "
-                      "schedule (any pcode insert/delete reschedules a block): usually a copy whose two sides "
-                      "got the same register, so coloring deleted it; also spill code or a peephole. Give the "
+                      "schedule (any pcode insert/delete reschedules a block): usually a copy the allocator "
+                      "coalesced and deleted (0x50ad60); also spill code, a peephole or a CFG cleanup. Give the "
                       "block such a copy (banjo, func_ov011_0213f77c: 'f(8, self->b605 = 6, 1)' instead of "
                       "'self->b605 = 6; f(8, 6, 1)')")
         # The two instructions' dependencies, both ways.

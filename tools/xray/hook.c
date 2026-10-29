@@ -564,3 +564,85 @@ u8 *xray_select(u8 *head, u32 counter) {
 	}
 	return chosen;
 }
+
+/* Pcode list changes that clear a block's scheduled flag (block +0x2a
+ * bit 8), so the final scheduler runs on it again: delete 0x4f8820(pc),
+ * insert before 0x4f8870(anchor, pc), insert after 0x4f88f0(anchor, pc).
+ * xray.py redirects all 278 calls to them here (pcode +8 block). A change
+ * to a block whose flag is set, i.e. the first since it was scheduled:
+ *   M op site pcode anchor coloring via   op d/b/a; site the caller's
+ *                                     return address; anchor 0 for a delete
+ * The constructors 0x4f83c0/0x4f8410 (variadic) and prepend 0x4f88c0 insert
+ * through those routines for their own caller, the pass that made the
+ * change: a thunk per routine keeps that caller's return address on a
+ * stack while it runs, and an insert from inside one is logged with
+ * site = that caller and via = the return address inside the routine. */
+typedef void (*del_t)(u8 *);
+typedef void (*ins_t)(u8 *, u8 *);
+
+u32 wrap_stack[16];
+u32 wrap_depth;
+u32 wrap_target[3] = {0x4f83c0, 0x4f8410, 0x4f88c0};
+
+#define WRAP(name, i)                                                                \
+	__attribute__((naked)) void name(void) {                                     \
+		__asm__("movl _wrap_depth, %ecx\n\t"                                     \
+			"popl _wrap_stack(,%ecx,4)\n\t"                                   \
+			"incl _wrap_depth\n\t"                                             \
+			"calll *_wrap_target+" #i "*4\n\t"                                 \
+			"decl _wrap_depth\n\t"                                             \
+			"movl _wrap_depth, %ecx\n\t"                                       \
+			"pushl _wrap_stack(,%ecx,4)\n\t"                                  \
+			"ret");                                                             \
+	}
+WRAP(xray_construct_before, 0)
+WRAP(xray_construct_after, 1)
+WRAP(xray_prepend, 2)
+
+/* Return addresses of the list calls inside the three routines. */
+static int wrapped(u32 ret) {
+	return wrap_depth && (ret == 0x4f83fb || ret == 0x4f844f || ret == 0x4f88d6);
+}
+
+static void mutation(char op, u8 *pc, u8 *anchor, void *site) {
+	u32 via = 0;
+	if (wrapped((u32)site)) {
+		via = (u32)site;
+		site = (void *)wrap_stack[wrap_depth - 1];
+	}
+	puts_("M ");
+	putc_(op);
+	putc_(' ');
+	putx((u32)site);
+	putc_(' ');
+	putx((u32)pc);
+	putc_(' ');
+	putx((u32)anchor);
+	putc_(' ');
+	putd(coloring_flag);
+	putc_(' ');
+	putx(via);
+	putc_('\n');
+}
+
+static int scheduled(u8 *pc) {
+	return state != 2 && (*(u16 *)(*(u8 **)(pc + 8) + 0x2a) & 8) && enabled();
+}
+
+void xray_delete(u8 *pc) {
+	if (scheduled(pc))
+		mutation('d', pc, 0, __builtin_return_address(0));
+	((del_t)0x4f8820)(pc);
+}
+
+void xray_insert_before(u8 *anchor, u8 *pc) {
+	if (scheduled(anchor))
+		mutation('b', pc, anchor, __builtin_return_address(0));
+	((ins_t)0x4f8870)(anchor, pc);
+}
+
+void xray_insert_after(u8 *anchor, u8 *pc) {
+	if (scheduled(anchor))
+		mutation('a', pc, anchor, __builtin_return_address(0));
+	((ins_t)0x4f88f0)(anchor, pc);
+}
