@@ -6,18 +6,18 @@ Coordinator owns reviews, claims, Git, records and authorized gated landings in 
 - Sole claim: batch 999, twelve far functions; eight independently audited and committed, zero matches.
 - Evidence/state: build/reports/round_990_1013/999/ and round_990_1013/state.json; all initial hashes frozen.
 - First five retain raw 239/+64, 26/exact, 34/exact, 41/exact and 33/exact; source fixes receive no score credit.
-- Sixth 0205e280 committed 08c198d4: raw 21 to 24/exact, explicit correctness cost; full 600.346 seconds/20,181 new.
+- Sixth 0205e280 prior24/exact; main rnd roles18 combined with correctness repairs now23/exact, zero relocation mismatch.
 - Seventh 02065780 committed 9b7907eb: raw 105/-12 to 99/exact; full 603.487 seconds/21,598 new.
 - Seventh external x:s8 lead rejected; only safe r8 values one/three and declaration/pragma changes retained.
 - Eighth 02071d24 committed 5c5eec2c: raw 22/exact unchanged; full 601.148 seconds/19,108 new.
 - Eighth explicit callback base keeps all wrap repairs without score cost; strict arrays/frame/overrun guard passes.
-- Current ninth 02072ffc b898042f approved raw 108/exact; actual/reachable scope and emitted-access preflight.
+- Ninth02072ffc restored exact b898042f raw108/exact; backup and stash retained; previous preflight historical.
 - Actual 70acc return is 0..4 for both queries; independent caller cnt/clear-size capacity remains full-word.
 - Check narrow acc objects preserve buffer word reads and alias-visible p5/p6 halfword ordering.
-- No own search or landing active; all previous owned process groups and validators closed.
-- Main merged at 35f2f155; all twelve source hashes preserved; latest change docs/research only.
+- Ninth worker auditing latest tools before a new 600-second/two-worker default pass; no landing active.
+- Main4961ee83 merged at9145b487; eleven batch sources preserved, sixth reconciled with rnd roles rewrite.
 - Conditional scheduler node flags may differ from opcode descriptors; latest causal research patch read.
-- Last tool change: unsigned-cast shift summary; Python 3.9 type tests 21 pass; default 53-bit runtime.
+- New epoch includes cflow/roles and xray scheduler; refreshed scope evidence goes in999/resume_20261028/.
 - Worker owns source/evidence/report only; coordinator owns reviews, claims, records, Git and landings.
 - Required far pass: default 600-second budget, two workers; report natural finite exhaustion exactly.
 - Review actual/reachable params, types, merges, promotions, ABI, alias timing and partial-storage geometry.
