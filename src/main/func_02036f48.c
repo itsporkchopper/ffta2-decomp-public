@@ -26,11 +26,13 @@ extern s32 func_02036df0(N *);
 
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-u8 *func_02036f48(N *n, s8 *p) {
+u8 *func_02036f48(N *n, s8 *p0) {
+    s8 *p;
     u32 sz;
     s32 t;
     func_02036d10(n);
-    t = *p++;
+    t = *p0;
+    p = p0 + 1;
     n->a0 = t;
     if ((t & 0xff) == 0xff) goto end;
     n->a2 = p[1];
@@ -58,14 +60,14 @@ u8 *func_02036f48(N *n, s8 *p) {
         }
     }
     switch (n->a0) {
-    case 0: sz = (n->a4 * n->a6) / 2; break;
-    case 1: case 6: case 7: sz = n->a4 * n->a6; break;
-    case 8: sz = (n->a4 * n->a6) / 4; break;
-    case 0x80: sz = n->a4 * n->a6 * 4; break;
-    case 0x81: sz = n->a4 * n->a6 * 4; break;
-    case 2: sz = n->a4 * n->a6 * 2; break;
-    case 3: sz = n->a4 * n->a6 * 3; break;
-    case 4: sz = n->a4 * n->a6 * 4; break;
+    case 0: sz = (s32)((u32)n->a4 * n->a6) / 2; break;
+    case 1: case 6: case 7: sz = (u32)n->a4 * n->a6; break;
+    case 8: sz = (s32)((u32)n->a4 * n->a6) / 4; break;
+    case 0x80: sz = (u32)n->a4 * n->a6 * 4; break;
+    case 0x81: sz = (u32)n->a4 * n->a6 * 4; break;
+    case 2: sz = (u32)n->a4 * n->a6 * 2; break;
+    case 3: sz = (u32)n->a4 * n->a6 * 3; break;
+    case 4: sz = (u32)n->a4 * n->a6 * 4; break;
     case 0xff: goto end;
     default: goto end;
     }

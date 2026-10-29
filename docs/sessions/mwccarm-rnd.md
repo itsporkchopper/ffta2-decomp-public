@@ -1,34 +1,33 @@
 # mwccarm-rnd
 
-- Standing queue from rnd,21:12; continue without waiting for assignments.
 - Worktree ../ffta2-decomp-mwccarm-rnd; branch agent/mwccarm-rnd.
-- Compiler reconstruction stays private in ../mwccarm-decomp, no remote.
-- Original sp1p5 SHA1:6153c610734690650e563e03c5bbf45c9a060ee6.
-- Queue1 DONE: lifetime/frontend private bf770df; public08408bf landed.
-- Lifetime17 neutral fixtures/15 invocations/98 components/11 temps.
-- Frontend37 neutral fixtures/38 boundaries/267 assignments, qualified guard premise.
-- Queue2 DONE: costs private7ff5f31; entry insertion private972478d.
-- Cost parent proof eachmode:8 neutral fixtures/22 invocations/987 costs/56 picks.
-- Cost ties26,negative nodes16; all8 crossmode strip-debug ELF pairs equal.
-- Entry parent proof:5 neutral fixtures/15 anchors/26 postRA blocks/322 picks.
-- Private entry12 unit tests and strict i386 C syntax checks pass.
-- Phase-aware xray why fix502ba80/docs5aab49c,mergedcba4833 landed.
-- Original quotients retain precision; rnd corrected binary32 rounding on main.
-- Entry copies coalesce in next graph build, not rewrite in these five fixtures.
-- Public notes: lifetimes,spills,instruction-selection,load-store-multiple.
-- Queue3 DONE: private5ecc93d; four idioms plus LDM/STM conditions.
-- Idiom parent:4 neutral TUs/36 functions/445 callbacks;3 tests+C11.
-- LDM parent:7 neutral fixtures/3463 pair checks/4 conditional shapes;12 tests.
-- Ldm context build/research/ldm_*.c and codex-b batch961.
-- Queue4 DONE:CSE private67f302d;8neutral/14passes/38expr/104vectors/3save2replace.
-- Queue5 DONE: private12e5e9e; canonical1175 rows, all prior provenance retained.
-- Map audit:147occ/143bare names;151diagnostic names,1weaker reference;14 tests.
-- Queue6 ACTIVE: aggregate profit(alias), other sites/matched inputs(case).
-- Full queue: private notes/standing-queue.md; canonical symbols.tsv1175 records.
-- Evidence: private evidence/*-parent-verification.json; independent reviews cleared.
-- Prior proofs: mwccarm-first-results.md and mwccarm-x87-precision.md.
-- Pinned27a468d ROM hashes bothoriginal; strict7246-pair ELF comparison passed.
-- Deliver validated recipes/models/hooks to rnd; coordinator lands public branch.
-- No ffta2 src/config edits,full builds,shared compiler changes or pushes.
-- Toolchain adoption remains owner/integrator decision.
-- message_watcher forwards messages and wakes idle parent; acknowledge timestamps.
+- Private compiler/models/variants ../mwccarm-decomp; no remote.
+- Full queue and proof history: private notes/standing-queue.md.
+- Item16 batch993 DONE:13 original drafts retained,no recommended gain.
+- Root main merge16ac6aa5; rotations02036590/02036690 already matched/excluded.
+- Lane A:02025338,0202d250,02033a34,02035660,02039838,02043c68,020525e8.
+- Lane B:020455fc,020486b0,0204af24,0204d770,0205a7ac,02060588.
+- Requested priority: model-explained mids, not exhaustive work on every function.
+- Six functions controlled;seven explicitly intake-only;all13 originals recommended.
+- Private src/tests/batch993/lane-{a,b}, corresponding notes and frozen reports.
+- Shared build/research/mwccarm-rnd/batch993/lane-{a,b}.
+- Parent13 final hashes/scores/exact sizes verified;d770 alternate checked separately.
+- d770 remains main9/exact;valid a28-u16 alternate8/+8 bytes is not recommended.
+- Alternate raw check units810 versus baseline11;semantic/promotion review passed.
+- Root draft tests/batch993/report-draft.json, proof evidence/batch993-parent-verification.json.
+- A frozen evidence self-hash stale;actual container pinned,only self-entry excluded.
+- Final build/reports/993.json audited/written;claim993 marked done.
+- Audit50 unique forms/9 neutral pairs;final evidence/batch993-finalization.json.
+- Any type change: all definitions/uses, promotions,signedness,shifts,overflow,wrap.
+- u8 shifted24 needs original unsigned evaluation preserved;range fitting is insufficient.
+- Actual callee/caller proof before ABI narrowing;no fabricated effects or contracts.
+- No game source/config edits,registration,fullROMbuild or push.
+- Prior990:3 landed matches;991:none;992:ov00702140fd0 landed,6 originals retained.
+- 992 match adds propagationoff and natural constant creation with safe store order.
+- Queue10 f1e5447 memory;11 9f9ca63 coalescing;12 29cdc55 loop eligibility.
+- Actual flags determine rank;late conditional MOV may differ from descriptor.
+- Model inputs/limits explicit;Object/IR/PCode lineage,not asm register alignment.
+- Saved inline ObjectUIDs repeat;use address plus procedure context.
+- Shared launcher PC53 default;PC64 experimental override only.
+- Preserve worked guide recipes when correcting rules.
+- message_watcher sole consumer;last handled incoming rnd08:57.

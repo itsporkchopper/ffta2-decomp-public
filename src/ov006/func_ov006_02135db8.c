@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 
 typedef struct P {
     u8 pad0[0x40];
@@ -8,7 +9,7 @@ typedef struct P {
 
 typedef struct S4 {
     u8 pad[4];
-    u16 f4;
+    volatile u16 f4;
 } S4;
 
 typedef struct G {
@@ -16,17 +17,17 @@ typedef struct G {
     P *f2c;
     u8 pad30[0x100 - 0x30];
     s32 f100;
-    s32 f104;
+    volatile s32 f104;
     u8 pad108[0x24c - 0x108];
-    s32 f24c;
+    volatile s32 f24c;
     u8 pad250[8];
-    s32 f258;
+    volatile s32 f258;
     u8 pad25c[0x444 - 0x25c];
     S4 *f444;
 } G;
 
 extern G *data_ov006_02136200;
-extern s8 data_021318a6;
+extern volatile s8 data_021318a6;
 extern u8 *func_020e89a0(void);
 extern u16 func_0201eac8(void);
 extern u32 func_020ca450(void);
@@ -41,7 +42,9 @@ void func_ov006_02135db8(void)
     u8 *p = func_020e89a0();
     u16 fl = func_0201eac8();
     s32 t;
+    s32 i;
     G *gg;
+    s32 j;
     S4 *q;
     u8 b[2];
     if (func_020ca450() & 1) {
@@ -87,12 +90,12 @@ void func_ov006_02135db8(void)
     gg = data_ov006_02136200;
     q = gg->f444;
     if (q != 0) {
-        s32 j = 0;
-        s32 i = j;
+        j = 0;
+        i = j;
         goto cond;
     body:
         {
-            s32 v = *(s8 *)((u32)p + (u32)gg->f100 * 5 + 0x74 + (u32)i);
+            s32 v = *(s8 *)(p + gg->f100 * 5 + 0x74 + i);
             if (v != 0 && t == v) goto done;
         }
         j++;

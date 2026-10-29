@@ -89,8 +89,81 @@ Z f
         decision = {"cycle": 1, "pressure": 0}
         chosen = {"latest": 0, "uncovers": 0, "height": 3, "rank": 1, "press": 0}
         other = dict(chosen, rank=3)
-        self.assertIn("rank (1 < 3)", xray.why(decision, chosen, other, coloring=True))
+        self.assertIn("rank (1 (no register write) < 3 (load))", xray.why(decision, chosen, other, coloring=True))
 
+    def test_propagation_pragma_before_the_definition(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "f.c"
+            p.write_text("#pragma opt_propagation off\nvoid f(void)\n{\n}\n")
+            self.assertTrue(xray.propagation_off(p, "f"))
+            p.write_text("#pragma opt_propagation off\n#pragma opt_propagation reset\nvoid f(void)\n{\n}\n")
+            self.assertFalse(xray.propagation_off(p, "f"))
+            p.write_text("void f(void)\n{\n}\n#pragma opt_propagation off\n")
+            self.assertFalse(xray.propagation_off(p, "f"))
+
+
+    def test_post_allocation_tie_traced_to_the_first_schedule(self):
+        import contextlib
+        import io
+        import types
+        # Before allocation a (via removed copy c) has height 2 and its
+        # deadline is due; after allocation a and b tie.
+        cand = lambda ptr, latest, unc, height, rank: {"ptr": ptr, "latest": latest, "uncovers": unc,
+                                                       "height": height, "rank": rank, "press": 0}
+        pre = {"coloring": 1, "order": [1, 3, 2],
+               "dag": {1: {"height": 2, "succ": [(3, 1)]}, 3: {"height": 1, "succ": []},
+                       2: {"height": 1, "succ": []}},
+               "decisions": [{"cycle": 0, "pressure": 0, "chosen": 1,
+                              "cands": [cand(1, 0, 1, 2, 2), cand(2, 1, 0, 1, 4)]}]}
+        post = {"coloring": 0, "order": [1, 2], "dag": {}, "decisions": []}
+        final = types.SimpleNamespace(blocks=[pre, post])
+        name = lambda p: {1: "and", 2: "mov"}.get(p, f"pcode {p:#x} (removed before the final code)")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            xray.first_pass_order(final, post, 1, 2, name)
+        text = out.getvalue()
+        self.assertIn("first schedule's (before allocation), cycle 0", text)
+        self.assertIn("deadline is due", text)
+        self.assertIn("1 of that block's instructions were removed", text)
+        # In different blocks of the first schedule: the blocks' order.
+        final2 = types.SimpleNamespace(blocks=[dict(pre, order=[1, 3]), dict(pre, order=[2]), post])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            xray.first_pass_order(final2, post, 1, 2, name)
+        self.assertIn("different blocks", out.getvalue())
+
+    def test_brief_summary_carries_the_first_schedule_reason(self):
+        report = ("f: 2 block schedule(s)\n1 pair(s) of scheduled instructions in the opposite order\n\n"
+                  "ours puts   0x8 and r2, r1, #1\nbefore      0xc mov sl, #0\nROM has ...\n"
+                  "after register allocation, cycle 1: both ready; took the first because all active keys "
+                  "equal; it comes first in current program order\n  keys latest/uncovers/height: 1/1/4 vs 1/1/4\n"
+                  "  that program order is the first schedule's (before allocation), cycle 0: both ready; "
+                  "took the first because its deadline is due (latest 0 <= cycle 0 < 1)\n")
+        saved = xray.sched_report, xray.compiler_for_func
+        xray.sched_report = lambda func, src: print(report, end="")
+        xray.compiler_for_func = lambda func: "2.0/sp1p5"
+        try:
+            line = xray.sched_summary("f")
+        finally:
+            xray.sched_report, xray.compiler_for_func = saved
+        self.assertIn("set by the first schedule: both ready; took the first because its deadline is due", line)
+
+class WhatifCliTests(unittest.TestCase):
+    def test_vregs_by_number_or_unique_name(self):
+        import types
+        p = types.SimpleNamespace(nodes={16: {"name": "p"}, 17: {"name": "i"}, 18: {"name": "i"}})
+        self.assertEqual(xray.resolve_vreg(p, "p"), 16)
+        self.assertEqual(xray.resolve_vreg(p, "v18"), 18)
+        with self.assertRaises(SystemExit):
+            xray.resolve_vreg(p, "i")          # two vregs: name it as vN
+
+class UnlistedFunctionTests(unittest.TestCase):
+    def test_a_function_outside_symbols_needs_its_source(self):
+        with self.assertRaises(SystemExit) as e:
+            xray.run("not_in_symbols_txt", None)
+        self.assertIn("give its source file", str(e.exception))
 
 if __name__ == "__main__":
     unittest.main()

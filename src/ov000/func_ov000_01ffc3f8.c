@@ -66,12 +66,13 @@ typedef struct {
 } Tmp;
 
 typedef struct { s32 x, y, z; } V3;
+typedef struct { u32 a, b; } P8;
 
 static inline u32 pk(s32 hi, s32 lo)
 {
-    s32 h = (s32)((u32)hi << 8) >> 16;
-    s32 l = (s32)((u32)lo << 8) >> 16;
-    return ((u32)(u16)h << 16) | (u16)l;
+    s16 h = hi >> 8;
+    s16 l = lo >> 8;
+    return (u16)l | ((u32)(u16)h << 16);
 }
 
 extern Pool *data_027e1070;
@@ -131,17 +132,16 @@ done:
     r4->f58 = 0x22232220;
     r4->f70 = 0x232223;
     r4->f5c = a3;
-    r4->f60 = pk(a4[1], ((volatile s32 *)a4)[0]);
+    r4->f60 = pk(a4[1], a4[0]);
     r4->f64 = a2[0] | ((u32)a2[1] << 16);
     r4->f68 = a2[2];
-    r4->f6c = pk(a4[4], ((volatile s32 *)a4)[3]);
+    r4->f6c = pk(a4[4], a4[3]);
     r4->f74 = a2[3] | ((u32)a2[4] << 16);
     r4->f78 = a2[5];
-    r4->f7c = pk(a4[7], ((volatile s32 *)a4)[6]);
+    r4->f7c = pk(a4[7], a4[6]);
     r4->f80 = a2[6] | ((u32)a2[7] << 16);
     r4->f84 = a2[8];
-    r4->f88 = data_027e1174[0];
-    r4->f8c = data_027e1174[1];
+    *(P8 *)&r4->f88 = *(P8 *)data_027e1174;
     do { } while (func_020050fc(&t, &q) != 0);
     func_ov000_01ffaecc(r4, 0x90, t.c - a6);
     do { } while (func_02004f78((u8 *)r4 + 0x14) != 0);

@@ -503,3 +503,28 @@ manifests and work; preserve their uncommitted changes.
   register allocation, which the regions cannot fix independently.
 - callargs ldmib/stmib parsing fix: hidden-argument flags across unmatched
   drafts 163 -> 135.
+
+## 2026-10-27 guide fold
+
+Folded the board posts through 2026-10-27 and batches 994-1013 into
+matching-guide.md; most batch numbers dropped from recipes (grep
+batch-log.md by function). Moved out of the guide:
+- Batch 611: a search duplicated a `vu32` FIFO write because the volatile
+  barrier recognized only literal `volatile`; search now resolves
+  typedef chains and fixes statements and initialized declarations that
+  carry volatile markers.
+- Batch 813 (func_0210ea44, then unmatched 4/+4): the `u64 _u32_div_f`
+  pair view with byte counters and unsigned coordinate arithmetic; native
+  modulo with a possibly zero divisor was rejected. It matched in batch
+  949 (`b *= -1` on an s16 param). Narrowing a modulo-256 counter there
+  could introduce signed overflow in `f * n`; kept `f * (u32)n`.
+- Batch 813 ov000 vertex builders: full-domain `((u32)v >> 8) & 0xffff`
+  spellings kept every MMIO write; func_ov000_01ffb53c reached 74/+8.
+  func_0208fac0's precondition: the 01ffc3f8/01ffcab4 callers read its
+  outputs uninitialised on the inherited path; recorded, not zeroed.
+- func_02032f64 (batch 611, aligned score 6) later matched (batch 951);
+  func_020bdd30 (search.py fold 14 -> 6) later matched (batch 953).
+- The guide said the rounded FX multiply matched only through a static
+  inline helper; func_020d66dc (macro) and func_0207af50 (inline
+  expression) matched where the static inline rotated registers.
+- Removed func_0207f324 from "Still open" (matched, batch 1008).

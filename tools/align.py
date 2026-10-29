@@ -272,6 +272,39 @@ def idiom_note(rom: list, ours: list, groups: list) -> str:
     return ""
 
 
+CONDS = "eq|ne|cs|hs|cc|lo|mi|pl|vs|vc|hi|ls|ge|lt|gt|le"
+COND_DATA_RE = re.compile(r"^(?:(?:mov|mvn|add|adc|sub|sbc|rsb|rsc|and|orr|eor|bic|mul|mla|lsl|lsr|asr|ror)(" + CONDS +
+                          r")|(?:ldr|str)(?:b|h|sb|sh|d)?(" + CONDS + r")|(?:ldr|str)(" + CONDS + r")(?:b|h|sb|sh)?)\s")
+COND_BRANCH_RE = re.compile(r"^b(" + CONDS + r")\s")
+
+
+def ifconv_note(rom: list, ours: list, groups: list) -> str:
+    """Where one side runs an arm as conditional instructions and the
+    other branches around it: mwccarm's if-conversion (0x503060, called
+    from 0x503c10) converts an arm of at most 3 instructions, 4 when the
+    arm then returns (5 and 20 under optimize_for_size), with no call and
+    nothing that sets or reads the flags, after head/tail merging has
+    moved statements both arms share out of them
+    (docs/research/mwccarm-if-conversion.md)."""
+    def side(seq, ops, first):
+        return [seq[k][1] for tag, i1, i2, j1, j2 in ops if tag != "equal"
+                for k in range(*((i1, i2) if first else (j1, j2)))]
+    for g in groups:
+        r, o = side(rom, g, True), side(ours, g, False)
+        rc = sum(1 for t in r if COND_DATA_RE.match(t))
+        oc = sum(1 for t in o if COND_DATA_RE.match(t))
+        rb = any(COND_BRANCH_RE.match(t) for t in r)
+        ob = any(COND_BRANCH_RE.match(t) for t in o)
+        for n, other_branches, who, other in ((rc - oc, ob and not rb, "the ROM", "ours"),
+                                               (oc - rc, rb and not ob, "ours", "the ROM")):
+            if n > 0 and other_branches:
+                return (f"{who} runs an arm as {n} conditional instruction(s) where {other} branches: mwccarm "
+                        f"converts an arm of at most 3 instructions (4 if it then returns; 5/20 under "
+                        f"optimize_for_size), no call or flag-setting op, after moving statements both arms share "
+                        f"out of them")
+    return ""
+
+
 def summary(func: str, src: Path | None, mwcc: str) -> str:
     """One line for brief: runs, mnemonic counts, pool difference."""
     _, rom, ours, rom_pool, our_pool, _, groups, counts, _, _ = analyse(func, src, mwcc)
@@ -281,7 +314,7 @@ def summary(func: str, src: Path | None, mwcc: str) -> str:
         moved = sum(c for (m, side), c in counts.items() if side == 2)
         s = f"{len(groups)} run(s); not in the other side, ROM/ours: {_by_mnemonic(counts, 6) or 'none'}" \
             + (f"; {moved} moved" if moved else "")
-        n = ldm_note(rom, ours, groups) or idiom_note(rom, ours, groups)
+        n = ldm_note(rom, ours, groups) or idiom_note(rom, ours, groups) or ifconv_note(rom, ours, groups)
         if n:
             s += "; " + n
     p = _pool_diff(rom_pool, our_pool)

@@ -8,25 +8,14 @@
 # tests in tools/tests pass, and match.py (score/check/args/diff/siblings/
 # info/brief/lines/align), xray.py (when clang is installed), search.py, census.py, records.py, board.py, ingest.py, progress.py,
 # claim.py, msg.py and status.py run on a matched function. Also checks the size
-# budgets of the docs every agent reads whole (see BUDGETS). Writes only
+# budgets of the docs every agent reads whole (tools/docbudget.sh). Writes only
 # under build/selftest/.
 cd "$(dirname "$0")/.." || exit 1
 pys="$*"
 [ -n "$pys" ] || pys="/usr/bin/python3 python3"
 F=func_020c0628
 fail=0
-# Docs every agent reads in full. Over budget: merge recipes, move history
-# to docs/history.md; do not raise the number.
-BUDGETS="docs/matching-guide.md 50000
-docs/HANDOFF.md 12000
-AGENTS.md 9000"
-echo "$BUDGETS" | while read -r f max; do
-  n=$(wc -c <"$f")
-  if [ "$n" -gt "$max" ]; then
-    echo "FAIL $f is $n bytes, over its $max budget"
-    exit 1
-  fi
-done || fail=1
+sh tools/docbudget.sh || fail=1
 for py in $pys; do
   if ! command -v "$py" >/dev/null 2>&1; then
     echo "skip $py (not found)"

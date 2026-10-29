@@ -60,6 +60,7 @@ void func_020a88d8(void)
     //DECL
     E *e;
     s32 res;
+    s32 res4;
     u32 h;
     A *a;
     u8 found;
@@ -117,22 +118,22 @@ c1:
             if (j < n1) goto b1;
             goto L3;
         }
-        i1 = 0;
+        i0 = 0;
         goto c1b;
 b1b:
-        if (data_0213073c[i1 * 0x30] != 0) {
-            u8 s0 = data_02130768[i1 * 0x30];
-            u8 s1 = data_02130769[i1 * 0x30];
+        if (data_0213073c[i0 * 0x30] != 0) {
+            u8 s0 = data_02130768[i0 * 0x30];
+            u8 s1 = data_02130769[i0 * 0x30];
             s32 n;
             if (s1 < s0 / 2) n = s1 + 1; else n = s0 - s1;
             if (s1 == s0 - 1) data_02130510.f6bc = 1; else data_02130510.f6bc = 0;
-            func_020ac1bc(*(u32 *)(data_02130740 + (u32)i1 * 0x30), data_02130744 + (u32)i1 * 0x30, n << 12);
-            data_0213073c[i1 * 0x30] = 0;
+            func_020ac1bc(*(u32 *)(data_02130740 + (u32)i0 * 0x30), data_02130744 + (u32)i0 * 0x30, n << 12);
+            data_0213073c[i0 * 0x30] = 0;
             goto L2;
         }
-        i1++;
+        i0++;
 c1b:
-        if (i1 < 0x18) goto b1b;
+        if (i0 < 0x18) goto b1b;
         if (data_02130510.b6d5 != 0) {
             data_02130510.b6d5--;
         } else if (data_02130510.fb7 == 0) {
@@ -148,13 +149,13 @@ c1b:
     case 2:
     L2:
         res = 1;
-        i2 = 0;
+        i0 = 0;
         goto c2;
 b2:
-        e = &data_02130510.e[i2];
+        e = &data_02130510.e[i0];
         v = e->fc;
         if (v == 0) {
-            if (i2 == 4 && data_02130510.f6bc != 0) {
+            if (i0 == 4 && data_02130510.f6bc != 0) {
                 res = 0;
                 data_02130510.f1b8 += data_02130510.f1bc;
                 if (data_02130510.f1b8 >= 0x2000 && data_02130510.f1bc >= 0) {
@@ -174,9 +175,9 @@ b2:
                 e->f4 = v;
             }
         }
-        i2++;
+        i0++;
 c2:
-        if (i2 < 9) goto b2;
+        if (i0 < 9) goto b2;
         if (res != 0) {
             data_02130510.f6bc = 1;
             data_02130510.f1b0 = 1;
@@ -300,14 +301,14 @@ c3f:
         func_020a5a88();
         return;
     case 4:
-        res = 1;
+        res4 = 1;
         i5 = 0;
         goto c4;
 b4:
         e = &data_02130510.e[i5];
         if (e->fc != 0) {
             s32 v = e->f4 + e->fc;
-            res = 0;
+            res4 = 0;
             if ((v - e->fa) * (e->f4 - e->fa) <= 0) {
                 e->f4 = e->fa;
                 e->fc = 0;
@@ -318,7 +319,7 @@ b4:
         i5++;
 c4:
         if (i5 < 9) goto b4;
-        if (res != 0) {
+        if (res4 != 0) {
             data_02130510.f6bc = 1;
             data_02130510.f1b0 = 0;
             data_02130174.f14 = 6;

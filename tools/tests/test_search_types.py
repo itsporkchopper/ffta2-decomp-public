@@ -120,5 +120,140 @@ class TypeSlotTests(unittest.TestCase):
         self.assertEqual(names, {"void subject(s32 b)", "s32 r9;", "s32 m;"})
 
 
+PLAIN = """#include "types.h"
+int subject(int idx, unsigned short n, const char *name)
+{
+    int f;
+    unsigned cur = 0;
+    signed int si;
+    short int h;
+    long int li;
+    unsigned long ul;
+    long long wide;
+    unsigned char uc;
+    unsigned a, b;
+    f = idx + n + cur + si + h + li + ul + wide + uc + a + b;
+    return f;
+}
+"""
+
+
+class PlainIntSlotTests(unittest.TestCase):
+    def slots(self, **kw):
+        lines = PLAIN.split("\n")
+        return {(lines[i].strip(), lines[i][a:b]): (cur, types)
+                for i, a, b, cur, types in model(**kw).type_slots(PLAIN)}
+
+    def test_plain_spellings_are_respelled_by_width(self):
+        got = self.slots()
+        self.assertEqual(got[("int f;", "int")], ("int", ["u8", "s8", "u16", "s16", "u32"]))
+        self.assertEqual(got[("unsigned cur = 0;", "unsigned")][1], ["u8", "s8", "u16", "s16", "s32"])
+        self.assertEqual(got[("signed int si;", "signed int")][1], ["u8", "s8", "u16", "s16", "u32"])
+        self.assertEqual(got[("short int h;", "short int")][1], ["u8", "s8", "u16", "u32", "s32"])
+        self.assertEqual(got[("long int li;", "long int")][1], ["u8", "s8", "u16", "s16", "u32"])
+        self.assertEqual(got[("unsigned long ul;", "unsigned long")][1], ["u8", "s8", "u16", "s16", "s32"])
+
+    def test_wider_and_char_types_and_multi_declarations_are_left(self):
+        locals_ = {line for line, _ in self.slots() if not line.startswith("int subject")}
+        self.assertEqual(locals_, {"int f;", "unsigned cur = 0;", "signed int si;", "short int h;",
+                                   "long int li;", "unsigned long ul;"})
+
+    def test_params_and_return(self):
+        sig = "int subject(int idx, unsigned short n, const char *name)"
+        narrow = {t for (line, t), v in self.slots().items() if line == sig}
+        # Without --type-params only the 32-bit param is narrowed.
+        self.assertEqual(narrow, {"int"})
+        lines = PLAIN.split("\n")
+        full = sorted(lines[i][a:b] for i, a, b, _, _ in model(type_params=True).type_slots(PLAIN)
+                      if lines[i].strip() == sig)
+        self.assertEqual(full, ["int", "int", "unsigned short"])
+
+    def test_builtin_only_declarations_are_declarations(self):
+        self.assertEqual(search.declared_names("unsigned x = 1"), ["x"])
+        self.assertEqual(search.declared_names("short int h"), ["h"])
+        self.assertEqual(search.declared_names("unsigned a, *b"), ["a", "b"])
+        self.assertEqual(search.declared_names("const u32 *p"), ["p"])
+        self.assertEqual(search.declared_names("x = 1"), [])
+
+    def test_split_decls_keeps_builtin_type(self):
+        lines = ["void f(void)", "{", "    unsigned a, b;", "}"]
+        out = search.split_decls(lines, (2, 3))
+        self.assertEqual(out[2:4], ["    unsigned a;", "    unsigned b;"])
+
+
+class SignednessReachTests(unittest.TestCase):
+    BEFORE = """s32 subject(s32 width, u8 *a)
+{
+    s32 off;
+    s32 k;
+    u8 b;
+    off = a[0] & 63;
+    k = a[1];
+    b = a[2];
+    a[k] = b;
+    return ((s32)width - off - 20) / 2;
+}
+"""
+
+    def test_flip_reaching_division_is_named(self):
+        after = self.BEFORE.replace("    s32 off;", "    u32 off;")
+        got = search.signedness_reaches(self.BEFORE, after, "subject")
+        self.assertEqual(got, ["off (s32 -> u32; line 10)"])
+
+    def test_index_only_use_and_narrow_flips_are_not_named(self):
+        after = self.BEFORE.replace("    s32 k;", "    u32 k;").replace("    u8 b;", "    s8 b;")
+        self.assertEqual(search.signedness_reaches(self.BEFORE, after, "subject"), [])
+
+    def test_unchanged_is_not_named(self):
+        self.assertEqual(search.signedness_reaches(self.BEFORE, self.BEFORE, "subject"), [])
+
+class SplitDeclarationTypeTests(unittest.TestCase):
+    SRC = """#include "types.h"
+extern s16 get(void);
+s32 subject(void)
+{
+    s32 minx, maxx;
+    minx = maxx = get();
+    return maxx - minx;
+}
+"""
+
+    def test_type_mode_reaches_a_name_in_a_multi_declaration(self):
+        import types
+        m = model()
+        m.ev = types.SimpleNamespace(
+            many=lambda texts: [0 if "s16 maxx;" in t else 5 for t in texts],
+            time_left=lambda: 1)
+        m.consider = lambda *a: None
+        text, cost = m.types(self.SRC, 5)
+        self.assertEqual(cost, 0)
+        self.assertIn("    s32 minx;\n    s16 maxx;", text)
+
+    def test_split_is_dropped_when_no_respelling_helps(self):
+        import types
+        m = model()
+        m.ev = types.SimpleNamespace(many=lambda texts: [5 for _ in texts], time_left=lambda: 1)
+        m.consider = lambda *a: None
+        self.assertEqual(m.types(self.SRC, 5), (self.SRC, 5))
+
+class NarrowedLocalTests(unittest.TestCase):
+    def test_narrowed_locals_but_not_params_or_widenings(self):
+        before = "s32 subject(s32 p, u8 *a)\n{\n    s32 xe;\n    u8 b;\n    xe = a[0] << 12;\n    b = a[1];\n    return xe + b + p;\n}\n"
+        after = before.replace("s32 subject(s32 p", "s32 subject(u8 p").replace("    s32 xe;", "    u8 xe;") \
+            .replace("    u8 b;", "    u32 b;")
+        self.assertEqual(search.narrowed_locals(before, after, "subject"), ["xe (s32 -> u8)"])
+
+    def test_narrowed_local_shifted_past_int(self):
+        before = "void subject(u32 *o, u32 a)\n{\n    u32 al;\n    al = a;\n    *o = (al << 24) | 1;\n}\n"
+        after = before.replace("    u32 al;", "    u8 al;")
+        self.assertEqual(search.narrowed_locals(before, after, "subject"),
+                         ["al (u32 -> u8; 'al << 24' overflows int after promotion)"])
+        cast = after.replace("(al << 24)", "((u32)al << 24)")
+        self.assertEqual(search.narrowed_locals(before, cast, "subject"), ["al (u32 -> u8)"])
+        for signed in ("(s32)", "(int)"):
+            sc = after.replace("(al << 24)", f"({signed}al << 24)")
+            self.assertEqual(search.narrowed_locals(before, sc, "subject"),
+                             ["al (u32 -> u8; 'al << 24' overflows int after promotion)"])
+
 if __name__ == "__main__":
     unittest.main()

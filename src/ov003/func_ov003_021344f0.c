@@ -87,7 +87,11 @@ void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
     s32 h;
     R8 rr;
     u32 tick;
-    s32 a, b, c, d, e;
+    s8 a;
+    s8 b;
+    s8 c;
+    s8 d;
+    s8 e;
     u8 *buf;
     s32 r5;
     Z *z;

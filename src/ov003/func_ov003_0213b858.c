@@ -1,6 +1,7 @@
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
+#pragma opt_lifetimes off
 #include "types.h"
 typedef struct { s16 a; s16 b; s16 c; s16 d; } Ed;
 typedef struct { s16 x; s16 y; } Pt;
@@ -28,33 +29,39 @@ extern void func_ov003_02137208(void);
 #define W(o) (*(s32 *)(G + (o)))
 
 BOOL func_ov003_0213b858(Ctx *ctx) {
-    u8 *S;
-    u32 *tbl;
-    s32 idx;
-    u8 *base1;
-    s32 curOther;
-    Pt *pts;
-    s32 done = 0;
-    signed long t = 0;
-    float last;
+    s32 n;
+    float y;
+    float x;
     s32 k;
-    s32 r1;
+    Pt *pts;
+    float px;
+    float py;
+    float acc;
+    s32 curOther;
     s32 cur;
+    signed long t;
+    u8 *base1;
+    float pcx;
+    float pcy;
+    float last;
+    s32 done;
+    u32 *tbl;
+    s32 r1;
     Ed *e;
-    idx = data_ov003_0213ee2c[func_020d0c50(0x16)];
+    cur = func_020d0c50(0x16);
     tbl = *(u32 **)(G + 0xd8);
+    done = 0;
+    t = 0;
     base1 = (u8 *)(tbl + 2) + tbl[0] * 4;
     pts = (Pt *)(base1 + tbl[1] * 8);
-    cur = idx;
+    cur = data_ov003_0213ee2c[cur];
     goto oc;
 ob:
     {
-        s32 m, lim, n;
-        float px, py, acc, pcx, pcy;
-        k = 0;
         func_ov003_02139e78(ctx, 10, 0);
+        k = 0;
         e = (Ed *)base1 + G[0x7df8 + t];
-        W(0x835c) = 0;
+        W(0x835c) = k;
         if (e->a == cur) {
             r1 = e->c;
             for (;;) {
@@ -83,28 +90,32 @@ ob:
         func_ov003_021399a4((s16 *)(G + 0x7e38), W(0x835c), G + 0x7eb8, G + 0x7f3c);
         func_ov003_021399a4((s16 *)(G + 0x7e78), W(0x835c), G + 0x7eb8, G + 0x814c);
         acc = 0;
-        last = 0;
-        n = W(0x835c);
+        last = acc;
+        n = W(0x835c) - 1;
         px = 4096.0f * (float)*(s16 *)(G + 0x7e38);
         pcx = px;
         py = 4096.0f * (float)*(s16 *)(G + 0x7e78);
         pcy = py;
-        lim = 0xf0 * (n - 1);
-        for (m = 1; m < lim; m++) {
-            float u = (float)m / 240.0f;
-            float x = 4096.0f * func_ov003_02139b78(u, W(0x835c), (s16 *)(G + 0x7f3c));
-            float y = 4096.0f * func_ov003_02139b78(u, W(0x835c), (s16 *)(G + 0x814c));
-            float dist = func_020197cc((x - px) * (x - px) + (y - py) * (y - py));
+        k = 1;
+        goto mc;
+mb:
+        {
+            float u;
+            float dist;
+            u = (float)k / 240.0f;
+            x = 4096.0f * func_ov003_02139b78(u, W(0x835c), (s16 *)(G + 0x7f3c));
+            y = 4096.0f * func_ov003_02139b78(u, W(0x835c), (s16 *)(G + 0x814c));
+            dist = func_020197cc((x - px) * (x - px) + (y - py) * (y - py));
             acc = acc + dist;
             px = x;
             py = y;
             if (!(acc - last < 4096.0f)) {
                 s32 r;
-                W(0x2d8) = func_ov003_02139c14(x, y, pcx, pcy);
                 last = acc;
+                W(0x2d8) = func_ov003_02139c14(x, y, pcx, pcy);
                 pcx = x;
-                *(s32 *)(*(u8 **)(G + 0x1c0) + 4) = (s32)x;
                 pcy = y;
+                *(s32 *)(*(u8 **)(G + 0x1c0) + 4) = (s32)x;
                 *(s32 *)(*(u8 **)(G + 0x1c0) + 8) = (s32)y;
                 r = func_0201ead8();
                 if (func_020ca450() & 2) r = 2;
@@ -115,20 +126,22 @@ ob:
                 ctx->fn(1);
             }
         }
+        k++;
+mc:
+        if (k < n * 0xf0) goto mb;
         {
             s32 t1 = cur + 1;
             B18 *b18;
             s32 q;
             A8 *a8;
-            s32 want;
+            u8 *S;
             func_020d0c78(0x16, (u8)t1);
             S = G;
             a8 = (A8 *)(*(u8 **)(S + 0x13c)) + t1;
-            want = curOther + 1;
             q = a8->first;
             for (;;) {
                 b18 = (B18 *)(*(u8 **)(S + 0x140));
-                if (want == b18[q].link || q == a8->last) break;
+                if (curOther + 1 == b18[q].link || q == a8->last) break;
                 q++;
             }
             func_020d0c78(0x15, (u8)q);

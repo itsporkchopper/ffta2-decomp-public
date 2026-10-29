@@ -2,29 +2,23 @@
 
 Coordinator owns reviews, claims, Git, records and authorized gated landings in the 7053 worktree.
 
-- Branch `agent/codex-b`; existing 6.1/high worker and inbox listener active; root is read-only.
-- Batch 961 is complete: all twelve attempted, no new matches or registrations.
-- Seven lower-scoring drafts reduce the current-tool raw total from 642 to 524.
-- 0210ad1c: 48 → 3; 0210ecf4: unchanged 28; 02112384: 24 → 22; 02112d28: 39 → 18.
-- ov000 af78: 61 → 46; b53c: 74 → 46; b8bc: unchanged 52; bbf8: unchanged 102.
-- ov000 bfac: unchanged 60; c3f8: 38 → 33; cab4: 79 → 77; d158: unchanged 37.
-- Eleven functions have exact size; cab4 remains four bytes short.
-- All thirteen requested default 600-second/two-worker runs are closed; finite exhaustion durations are explicit.
-- Eleven source files changed. Four safety/coverage changes preserve native code; 0210ecf4 is source-unchanged.
-- Tenth native _deq correction and external rnd low-word-read contribution are credited separately.
-- Its prior 37 run remains archived as completed; final 33 run exhausted naturally after 84.759 seconds.
-- Cab4 full-word tail snapshots restore native overlapping read/store payloads; old MMIO folds remain rejected.
-- Tenth residual tail scheduling retains the inherited owned-arena condition; no arbitrary-overlap equivalence claim.
-- Final d158 source 14faa46 defines full-width arithmetic and trig extent 8192; all three volatile zero stores remain.
-- All twelve sources have fresh score/check/hash audits and remain unregistered drafts.
-- Canonical report: build/reports/961.json; final SHA-256 starts 1f89269f1979a5f4.
-- Editorial normalization preserves worker report, membership/scores and external credit; exact final duration corrected.
-- Source/result evidence and parent audit: build/reports/round_966_989/961.
-- Latest main 2c52cc8 merged as 8c8a050 after all searches closed; runtime hashes unchanged.
-- Upstream top-test mutation has zero variants on both final seeds; mutable globals remain protected.
-- Records are ingested, claim 961 is done, and immutable source/record/registration preflight passed.
-- Starting authorized gated landing next; claim the next far batch after its verified push.
-- Earlier batches 970/971/980 and the prior twenty-one reports/four near matches are already landed.
-- Historical reports remain unchanged; HANDOFF is main-owned. No direct full build or push.
-- Worker never edits Git/docs/config/tools/claims. Exact source paths only; records/session commits are separate.
-- Check messages before batches/idle; self-claim authorized work and ask Claude when the queue is empty.
+- Active on agent/codex-b; root is read-only; existing worker and inbox listener assigned.
+- Batch 998 is done and unlanded; no open claim. Evidence build/reports/round_990_1013/998/.
+- All twelve independently audited and source-committed; no matches, ASM or registrations.
+- Fresh raw total 499 to 502: sixth correctness repair costs 96 to 99; no matching gain claimed.
+- Second function restores eight missing bytes at tied raw 63. Fifth, sixth and twelfth remain four bytes short.
+- Twelve default 600-second-budget/two-worker invocations closed naturally; exact times/counts in results.
+- Canonical report SHA 4c2f934322ca9670b9031e7123dd78ccf0de7ec18945bfa9e0cafd1be1380939 audited.
+- Records 0bf16b26 committed; ingest/prune byte-idempotent. Claim 998 marked done.
+- Then authorized gated landing, golden ROM/remote/source verification, and next authoritative far claim.
+- No matching process. Authorized gated landing next; required HEAD and immutable candidate audit recorded privately.
+- Latest source 88e8e8bb; all twelve source/result/validation digests and closed process groups verified.
+- Main a588ce96 merged after last validation; signedness summary and full incoming research read.
+- Python 3.9 search-type tests: seventeen pass. Runtime remains default53, no override.
+- Twelfth off stays frozen: bounded0/64 does not preserve signed division under u32; rejected preflight never launched.
+- All retained conditional frame/array/packet slots and memory/MMIO events independently checked.
+- Worker owns source/evidence/report only. Coordinator owns claims, reviews, records, Git and landings.
+- Previous 964 landed/pushed 5f9f790ed496d0b9b9308f1fd559dbc8f21fb48f, golden ROM SHA-1 verified.
+- Earlier 961/970/971/980 and original reports/four near matches are landed; do not re-ingest old scopes.
+- Request Claude work before idle if no eligible claim. Listener remains active.
+- HANDOFF is main-owned. Session overwrite stays at most 40 lines. No direct full build or push.

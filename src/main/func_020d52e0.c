@@ -41,19 +41,35 @@ extern Q *func_01ffa034(Q *, void *, s32, Q *);
 void func_020d52e0(S *s)
 {
     s16 rc[4];
-    u32 col, c3;
-    Q *o, *oe;
+    u32 col;
+    u32 c3;
+    Q *o;
+    Q *oe;
     Q out[20];
-    s16 sx, sy;
+    s16 sx;
+    s16 sy;
     R *r4;
     void *rc2;
     s32 alpha;
     s32 j;
     s32 sc;
-    s32 xr, wd, i, ya, yb, xx;
+    s16 xr;
+    s32 wd;
+    s32 i;
+    s32 ya;
+    s32 yb;
+    s16 xx;
     Q q;
-    s32 limx, limy;
-    u32 xl, yal, ybl, xrl, w0, w1, w2, w3;
+    s32 limx;
+    s32 limy;
+    u32 xl;
+    u32 yal;
+    u32 ybl;
+    u32 xrl;
+    u32 w0;
+    u32 w1;
+    u32 w2;
+    u32 w3;
     Cr *cr;
 
     if (s->f84 == 0) {
@@ -77,7 +93,9 @@ void func_020d52e0(S *s)
     limx = 0x100;
     sc = func_0208fc5c();
     if (sc > 0 && sc < 0x1000) {
-        s32 a, b, m;
+        s32 a;
+        s32 b;
+        s32 m;
         func_0208fb04(rc);
         a = (sc * (rc[2] - rc[0])) / 4096;
         m = 0x1000;
@@ -125,36 +143,36 @@ ob:
         col = func_020d70e0(cr, s->h5a[i]);
         xl = (u16)xx;
         yal = (u16)(s16)ya;
-        w0 = xl | (yal << 16);
+        w0 = (yal << 16) | xl;
         W(0x4000480, col);
         W(0x400048c, w0);
         W(0x400048c, 0);
         col = func_020d70e0(cr, s->h5a[i + 1]);
         ybl = (u16)(s16)yb;
-        w1 = xl | (ybl << 16);
+        w1 = (ybl << 16) | xl;
         W(0x4000480, col);
         W(0x400048c, w1);
         W(0x400048c, 0);
         col = func_020d70e0(cr, s->h5a[i + 1]);
         xrl = (u16)xr;
-        w2 = xrl | (ybl << 16);
+        w2 = (ybl << 16) | xrl;
         W(0x4000480, col);
         W(0x400048c, w2);
         W(0x400048c, 0);
         col = func_020d70e0(cr, s->h5a[i]);
-        w3 = xrl | (yal << 16);
+        w3 = (yal << 16) | xrl;
         W(0x4000480, col);
         W(0x400048c, w3);
         W(0x400048c, 0);
         if (i == 0 && ya > sy) {
             yal = (u16)sy;
-            W(0x400048c, (u16)xx | (yal << 16));
+            W(0x400048c, (yal << 16) | (u16)xx);
             W(0x400048c, 0);
             W(0x400048c, w0);
             W(0x400048c, 0);
             W(0x400048c, w3);
             W(0x400048c, 0);
-            W(0x400048c, (u16)xr | (yal << 16));
+            W(0x400048c, (yal << 16) | (u16)xr);
             W(0x400048c, 0);
         }
         if (i == s->f48 - 2 && yb < sy + limy) {
@@ -163,9 +181,9 @@ ob:
             W(0x400048c, w1);
             W(0x400048c, 0);
             ybl = (u16)(s16)(sy + limy);
-            W(0x400048c, (u16)xx | (ybl << 16));
+            W(0x400048c, (ybl << 16) | (u16)xx);
             W(0x400048c, 0);
-            W(0x400048c, (u16)xr | (ybl << 16));
+            W(0x400048c, (ybl << 16) | (u16)xr);
             W(0x400048c, 0);
             W(0x400048c, w2);
             W(0x400048c, 0);

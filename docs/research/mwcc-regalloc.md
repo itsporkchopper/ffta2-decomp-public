@@ -357,9 +357,18 @@ pre-allocation order either: comparing the shared instructions, our first
 schedule is never closer to the ROM than our final one.
 
 Size and mixed drafts (93), instructions only one side has
-(`match.py align`): the ROM has more `mov` (21 drafts, mostly constants it
-materialises again), `ldr` (18) and `b` (14); ours has more `lsr`/`lsl`
-pairs (narrow types, 7-8) and `mov` (18).
+(`match.py align`): the ROM has more `mov` (21 drafts, many of them
+constants), `ldr` (18) and `b` (14); ours has more `lsr`/`lsl` pairs
+(narrow types, 7-8) and `mov` (18). Census 2026-10-27, whole-function
+counts of `mov/mvn #K`: the ROM builds some constant more often in 19 of
+the 90 size/mixed drafts, mostly #0 or #1 and by one. The two checked
+have other causes. func_020a0024 (#1, 6 vs 3) is a spill difference: the
+ROM keeps `found` on the stack (`mov r0, #1; str r0, [sp, #28]`), ours
+in a register (`movne fp, #1`). func_020fb4c4 (#48, 4 vs 0) is strength
+reduction: the ROM multiplies an index by 48 (`mov r0, #48; mul`) where
+ours steps a pointer by 48; `opt_strength_reduction off` for the whole
+function overcorrects (score 175 -> 203, `mul` ROM/ours 4/0 -> 1/5), so
+the ROM reduces some of its loops and not others.
 
 In the 43 "not ready yet" drafts the instruction holding the ROM's first
 one back is spread over kinds (blocker -> blocked: call -> alu 8, load ->
@@ -375,13 +384,145 @@ waiting for a load), 4 lower rank, 2 due deadline, 2 greater height, 1
 more successors made ready, 1 register-pressure source-order tie. Only
 the last is a plain source-order tie. In the others the ROM's graph for
 that block differs from ours although registers already match (the
-drafts score 2). Hypothesis, not yet verified on one draft: the
-dependencies or the block's input order differ. Example (func_0203f1f0):
-ours takes `and r2, r1, #1` over `mov sl, #0` at cycle 1 on rank (2 < 4)
-with height 4, latest 1 and 1 uncovered successor each; for the ROM's
-order `mov` needs more height or uncovered successors, or `and` must not
-be ready yet. `xray.py sched` prints both instructions' dependencies for
-this.
+drafts score 2). (These reasons predate the finding that rank is ignored
+after allocation; func_0203f1f0's "rank" pick is an after-allocation
+program-order tie, below.)
+
+### After-allocation ties traced to the first schedule (census 2026-10-27)
+
+When the after-allocation pass takes the first of a pair only because it
+comes first in program order, that order is the first (before-allocation)
+schedule's output; `xray.py sched` now reports that schedule's pick for
+the pair. Census 2026-10-27 (`build/research/census-0127.tsv`, 207
+unmatched): 20 of the 76 schedule drafts have such a tie (25 blocks). The
+first schedule's reason: lower rank 12, a tie there too 3, the two in
+different blocks merged later 2, height 1, deadline 1, register pressure
+1, second not ready 1; in 4 (func_020a652c, func_ov007_02139b10 x3)
+allocation added the first instruction (a spill store, `add rN, sp, #8`).
+
+Rank 0 (pcode flag 0x10) was a register copy `mov rX, rY` in every case
+seen: the first of the pair in func_02041af8 (0xb8), func_ov003_02137820
+(0x26c) and func_ov004_02136d70 (0x634), and the coalesced copy in
+func_0203f1f0. Under ordinary priority the lowest rank wins a
+first-schedule tie, so such a copy goes before a tied constant or ALU
+instruction; in register-pressure (cost-only) selection rank is not
+consulted and equal cost keeps the earlier instruction in input order.
+In func_ov003_02137820 the ROM puts `mov r2, #1` before `mov r3, r0`
+(the copy of arg 0's 0 into arg 3) only in the first of three
+`x->f = func_020a41dc(0, X, n, 0)` calls; the other two match. Flags
+0x10 and 2 come from the opcode descriptor (`mwccarm-first-schedule.md`):
+0x10 on copies (rank 0), 2 on loads (rank 3); other instructions rank by
+register operands (reads and writes 2, write only 4, no write 1). The
+copy carries 0x10 from creation; no pragma clears it. `xray.py sched`
+names each rank.
+
+Blocks are split before the first schedule (0x4ffc90, at -O4): at a
+statement boundary once the block's raw pcode count exceeds 100 (raw
+pcode, not C statements or final instructions). In func_ov003_02137820
+seven extra pointer copies (removed as dead before the first schedule,
+so adding no height) took a region from 94 to 101 pcodes; the split put
+the constant before the copy at equal cost in pressure mode, 5 -> 2
+(mwccarm-rnd; information only, not plausible source). A ROM order that
+no key explains near a long block may come from such a split.
+
+Signedness of call arguments (2026-10-27): func_020c52a0 matches with
+its extern for func_020c0fa0 declaring the third parameter `s32`, as the
+callee defines it (the draft had `u32`, so CSE made a conversion
+temporary for `m` that took a spill slot), plus `q` declared last
+(`docs/research/mwccarm-guide-cases.md`); `u32 m` with `q` last also
+matches. Each edit alone makes it worse (7 -> 26). Trials over the
+census-0127 drafts, none of which found another such case:
+
+- 43 drafts pass a local to a parameter of the other signedness;
+  flipping each such local alone (68 variants): none better.
+- 151 drafts declare a matched callee's integer parameter differently
+  from its definition (143 in signedness at the same width, mostly s32
+  vs u32). The definitions' types for all of a draft's externs at once:
+  1 better (func_ov004_02139840 36 -> 35), 59 worse, 91 same. Same-width
+  signedness only: 0 better, 15 worse, 128 same. A matched callee's
+  narrow parameter types are not a caller contract (codex-b, batch 998):
+  func_02036aac compares the full incoming r0-r2 against signed node
+  fields, and its caller func_0202be28 passes r2 from an `ldrb`, so the
+  callee's s16/s8/s8 signature would make the caller sign-extend. Check
+  the callee's asm for its own narrowing before narrowing an extern.
+- Pairs of one local's signedness flip and one declaration moved first
+  or last, in the 83 same-shape and moved-only drafts (14826 variants):
+  only func_020c52a0's old draft and func_ov008_02134fe0 (71 -> 61), where
+  `u32 t` -> `s32 t` alone gives the gain. A paired search mode would
+  not pay.
+- Externs as incomplete arrays in groups (search mutate, fa8fd330): two
+  complete globals in one worst-case alias set get a scheduler memory
+  edge (`mwccarm-scheduler-memory.md`); func_0210ecf4 needed both
+  converted (28 -> 17). Pairs and all-together over the 27 other drafts
+  with two or more used scalar/struct externs: none better.
+- Type mode on multi-name declarations (f89f3e9d; func_02029ef0 and
+  func_0202ac50 matched with `s16 maxx` from `s32 minx, maxx, ...`): over
+  the 68 drafts with such lines, 13 scored lower. 7 were kept after
+  checking every value the narrowed local takes (func_0204d770,
+  func_020d52e0, func_020f0518, func_ov000_01ffcab4, func_ov003_021344f0,
+  func_ov004_02135ca4, func_ov004_0213932c; 5 needed the split); 6
+  truncate real values (e.g. `u8 xe` zeroes `(x0 + w) << 12`, `s8 idx`
+  from a byte load). A lower non-matching score from a narrowing is a
+  lead to check, not a gain; search now names narrowed locals. Checking
+  values is not enough: a narrow local promotes to signed int, so
+  func_ov000_01ffcab4's `u8 al` needed `(u32)al << 24` (codex-b; same
+  code); search flags such shifts.
+- Role reassignment (banjo, batch 1009): func_02087060, registers only,
+  went 85 -> 0 when a simulated annealing chose which local fills each
+  role (loop counters, table pointers, per-expansion channel and clamp
+  temps), plus clamp-copy order and declaration order
+  (`build/research/banjo_b1009_annealer/`, a hand-written generator for
+  this one function). The match rewrites 270 lines: the four macros
+  expanded, each expansion and loop given its own choice of local, new
+  locals added. From the 85 draft, search.py `--modes xray,order,decl`
+  for 600 s stays at 85: no generator reaches it (search merges locals
+  but never splits one local's separate uses), and its moves are greedy.
+  Expanding the macros alone leaves 85. A general mode needs a
+  statement-level CFG with liveness (the function's loops are gotos) to
+  rename a local within one region only when it and its replacement are
+  dead across that region, then annealing over those choices with
+  declaration order. Built as `search.py --modes roles` (tools/cflow.py:
+  control flow with gotos and switch, webs, liveness, interference). A web
+  may take another variable of its type or a new one; an integer type
+  its values provably fit (each definition `v = E;` with E's range known,
+  so no store truncates), across signedness only where each use's
+  expression path cannot tell (casts, stores, arguments, indexes,
+  equality, bitwise ops; arithmetic only into u32; no ordered compare,
+  `/`, `%`, `>>` on the affected path); another pointer type with casts;
+  and block declarations can be hoisted. Statement moves come from
+  order mode. On func_02087060's 85 draft: same-type renames only 84;
+  with cross-type holders, hoisting and statement moves 69; with group
+  moves and a higher temperature 63 in 15 min, still 63 after 45 more
+  (14809 variants). banjo's 0 also has block-local `u16 p` declarations
+  where ours hoists or keeps them, which no move here creates.
+  Sweep over the 32 open registers drafts (180 s each, 2026-10-27):
+  func_020be910 26 -> 0 (registered), func_ov004_02137fec 26 -> 5,
+  func_ov011_0213dec0 42 -> 16, func_02077200 32 -> 14, func_0205e280
+  21 -> 18; 25 unchanged; 2 not parsed (an aggregate declaration, a
+  preprocessor line in the body). Runs vary: a rerun of func_02077200
+  found nothing, one of func_ov004_02137fec stopped at 16, so run it
+  longer or twice. Pointers held as other pointer types (casts) were not
+  needed by any gain and are off by default; the mode removes unused
+  declarations and gives its new locals the draft's names where free.
+  Declaring a local in the one block that uses it (dead on entry), the
+  shape banjo's match has, is a move too: from the 63 variant, 15 more
+  minutes stayed at 63.
+
+- func_0203f1f0 (score 2): the first schedule takes `and r2, r1, #1` over
+  `mov sl, #0` on its deadline, with height 5 through a copy (rank 0) that
+  coalescing later removed. Inlining `w = v & 1` removes the copy and
+  gives the ROM's order there, but the multiply is then selected as
+  `lsl #31` / `lsr #27` (score 3); `(u8)(v & 1) * 16` keeps the copy (2).
+- A tie in the first schedule follows source order in func_0204e4ac:
+  `r6 = e[2]; lr = e[1];` gives the ROM's 0x258-0x268 exactly (the score
+  rises 28 -> 33 through register numbering elsewhere). In func_020866b4
+  swapping either macro's two byte-extract statements changed nothing.
+  The difference is opt_propagation (mwccarm-rnd,
+  `mwccarm-first-schedule.md`): func_0204e4ac's draft turns it off;
+  with it on, expression propagation substitutes the definitions at
+  their uses and dead-store removal deletes the assignments, so
+  statement order does not reach the first schedule. `xray.py sched`
+  reads the draft's pragma and says which case applies.
 
 ## Release build has no listing
 
@@ -429,3 +570,34 @@ works. The hook therefore buffers the whole dump (8 MB) and writes only in
 - A complete source-to-IR model of every temp creator; the bounded
   lifetime/frontend models require transformed boundary state.
 - Spill rounds: each pass renumbers; only the last (R 1) pass counts.
+
+## Loop counters copied by CSE (func_020264fc, 2026-10-27)
+
+batch 1026: a loop with three `if (X[i].v) { free(X[i].v); X[i].v = 0; }`
+blocks over 0x14-byte elements, ending in `ms(&D[i], 0, 0x14)`. Reproduced
+standalone (`xray.py raw FUNC SRC` now takes functions outside
+symbols.txt):
+
+| Counter | `i * 0x14` | Counter node |
+|---|---|---|
+| `u32`/`s32` | 3: one at the top, one in blocks 2 and 3 before the call (the ROM's shape) | a front-end temporary (`@51`, v16, the lowest number); the named `i` is merged into it |
+| `long` | 1 (shared across the calls) | the named `i` (v30) |
+| `u32`, `opt_common_subs off` | 6 | the named `i` (v16) |
+
+Front-end CSE's preparation (`IRO_CommonSubs` 0x579fa0, step 0x579430)
+copies eligible variable operands into a fresh temporary before
+discovery; coalescing keeps the lower number. None of seven rewrites kept
+the named counter with three products: `<=` and reversed tests, `for`
+instead of goto, `i = i + 1`, a per-iteration copy, an `(s32)` index, the
+`ms` call first (4 products). The draft needs the counter numbered late
+(`xray whatif --at v31=225`); which source makes the counter a late temp
+is open. No matched function has this loop shape.
+Further controls: every counter type of 32 bits or less (`u8`, `s8`,
+`u16`, `s16`, `int`, `unsigned`, `u32`) gets the copy and three products;
+`long` and `unsigned long` keep the named counter and share one product.
+The copy is numbered among the first vregs (v16-v20 of 16-92) whether the
+loop is at the top level, inside an `if`, inside a `switch` case, in an
+inner block or in a `static inline` helper: the preparation step inserts
+its copies at the function's start. So a late counter number in the ROM
+does not come from any of these forms.
+

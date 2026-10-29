@@ -25,19 +25,24 @@ extern s32 func_020c0fa0(O *o, u8 *p, s32 n, u32 b, u32 x, u32 y, s32 z);
 extern s32 func_020c0d8c(O *o, u32 w);
 s32 func_020c4364(O *o, u32 a, u32 b)
 {
-    u32 q;
+    s32 ii;
     s32 cnt1;
     s32 ay;
     s32 i;
     s32 r;
     s32 sx;
     s32 sy;
-    s32 ax;
+    u32 q;
+    R *rr;
     u16 *t;
     u8 buf[0x14];
     s32 n;
     s32 dummy_;
-    R *rr;
+    s32 j;
+    s32 cnt2;
+    s32 cnt3;
+    s32 ay2;
+    s32 ax;
     t = func_020c0d74(o);
     q = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, o->u);
     if (func_020c0e98(o, a, b) <= 0) return 0;
@@ -67,15 +72,13 @@ ci:
         goto cy;
     by:
         x = 0;
-        yy = y & 0xff;
-        cp = &t[0x400];
         goto cx;
     bx:
-        if (func_020c0300(o->u, b, x & 0xff, yy) != 0) {
-            C *e = func_020c2910(o, x & 0xff, yy);
+        if (func_020c0300(o->u, b, x & 0xff, y & 0xff) != 0) {
+            C *e = func_020c2910(o, x & 0xff, y & 0xff);
             e->b2 = 0xff - e->b0;
-            t[*cp] = o->b8 * yy + (x & 0xff);
-            (*cp)++;
+            t[t[0x400]] = o->b8 * (y & 0xff) + (x & 0xff);
+            t[0x400]++;
         }
         x++;
     cx:
@@ -89,39 +92,33 @@ ci:
         u16 *cp;
         u8 *p6;
         u8 *p7;
-        s32 ii;
-        s32 j;
-        s32 cnt2;
-        s32 ax2;
-        s32 ay2;
-        s32 cnt3;
         base = (u8 *)o + 8;
         p6 = base + 0x10000;
         p7 = base + 0x10800;
         ii = 0;
         goto cii;
     bii:
-        ax2 = buf[ii * 2];
+        ax = buf[ii * 2];
         ay2 = (buf + ii * 2)[1];
-        cnt2 = func_02045f50(p6, o->u, r, b, 0x10, ax2, ay2, (s8)sx, (s8)sy);
+        cnt2 = func_02045f50(p6, o->u, r, b, 0x10, ax, ay2, (s8)sx, (s8)sy);
         j = 0;
         cp = &t[0x400];
         goto cj;
     bj:
         if (func_020c09ec(q, p6[j * 2], (p6 + j * 2)[1], 0xff) == 0) goto nj;
-        cnt3 = func_02045f50(p7, o->u, r, b, 1, p6[j * 2], (p6 + j * 2)[1], (s8)ax2, (s8)ay2);
+        cnt3 = func_02045f50(p7, o->u, r, b, 1, p6[j * 2], (p6 + j * 2)[1], (s8)ax, (s8)ay2);
         if (func_02046ec4(b) == 0 || rr->f19 == 0) {
             u32 c;
             s32 k;
             u32 w;
-            c = func_020c0c70(o->u, ax2, ay2, o->b4, o->b5);
+            c = func_020c0c70(o->u, ax, ay2, o->b4, o->b5);
             if (c == 0) goto nj;
             if (rr->f1 == 0 && c == o->u) goto nj;
             if (func_020c0934(p7, cnt3, a) == 0) goto nj;
             k = func_020c0fa0(o, p7, cnt3, b, p6[j * 2], (p6 + j * 2)[1], 0);
             if (k == 0) goto nj;
-            func_020c2910(o, ax2, ay2)->b2 = k;
-            w = (u16)(o->b8 * ay2 + ax2);
+            func_020c2910(o, ax, ay2)->b2 = k;
+            w = (u16)(o->b8 * ay2 + ax);
             if (func_020c0d8c(o, w) != 0) goto nj;
             t[t[0x400]] = w;
             t[0x400]++;

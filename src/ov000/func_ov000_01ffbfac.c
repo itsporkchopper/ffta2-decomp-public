@@ -67,6 +67,13 @@ typedef struct { u32 u, v, w; } Uv;
 #define PK(v) ((u32)(u16)((s32)((u32)(v) << 8) >> 16) << 16)
 #define PL(v) ((u32)((s32)((u32)(v) << 8) >> 16) << 16 >> 16)
 
+static inline u32 pk(s32 hi, s32 lo)
+{
+    s16 h = hi >> 8;
+    s16 l = lo >> 8;
+    return (u16)l | ((u32)(u16)h << 16);
+}
+typedef struct { u32 a, b; } P8;
 typedef struct { u8 pad[8]; u32 f8; } Qd;
 extern Pool *data_027e1070;
 extern Blk data_027e117c;
@@ -85,15 +92,15 @@ extern void func_02009568(void *, void *);
 extern void func_ov000_01ffaf1c(void *, u32, u32, u32);
 extern Q *func_01ffa5b4(Q *q, R *rects, s32 n, Q *out);
 
-#pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-void func_ov000_01ffbfac(Src *p, u32 a1, Qd *q, s32 hw, s16 hh, u32 w1, Uv *uv, u32 idx, R *rects, u8 n)
+#pragma opt_loop_invariants off
+void func_ov000_01ffbfac(Src *p, u32 a1, Qd *q, s32 hw, s16 hh, u16 w1, Uv *uv, u32 idx, R *rects, u8 n)
 {
     L4 L;
-    s32 nx;
+    u32 nx;
     s32 y;
     s32 x;
-    s32 ny;
+    u32 ny;
     V3 c[4];
     Cmd *r4;
     Q *r5;
@@ -118,11 +125,11 @@ void func_ov000_01ffbfac(Src *p, u32 a1, Qd *q, s32 hw, s16 hh, u32 w1, Uv *uv, 
     *(vu32 *)0x4000448 = 1;
     *(vu32 *)0x4000440 = 0;
     func_02004bac(func_0203c118());
+    *(vu32 *)0x4000440 = 2;
     x = hw >> 5;
     nx = -x;
     y = hh >> 5;
     ny = -y;
-    *(vu32 *)0x4000440 = 2;
     c[0].x = nx;
     c[1].x = nx;
     c[0].y = ny;
@@ -164,20 +171,19 @@ wb:
         r6->f70 = 0x22232223;
         r6->f8c = 0x23;
         r6->f5c = w1;
-        r6->f60 = PL(r5->a[0]) | PK(r5->b[0]);
+        r6->f60 = pk(r5->b[0], r5->a[0]);
         r6->f64 = (u16)r5->x[0] | ((u32)(u16)r5->y[0] << 16);
         r6->f68 = 0;
-        r6->f6c = PL(r5->a[1]) | PK(r5->b[1]);
+        r6->f6c = pk(r5->b[1], r5->a[1]);
         r6->f74 = (u16)r5->x[1] | ((u32)(u16)r5->y[1] << 16);
         r6->f78 = 0;
-        r6->f7c = PL(r5->a[2]) | PK(r5->b[2]);
+        r6->f7c = pk(r5->b[2], r5->a[2]);
         r6->f80 = (u16)r5->x[2] | ((u32)(u16)r5->y[2] << 16);
         r6->f84 = 0;
-        r6->f88 = PL(r5->a[3]) | PK(r5->b[3]);
+        r6->f88 = pk(r5->b[3], r5->a[3]);
         r6->f90 = (u16)r5->x[3] | ((u32)(u16)r5->y[3] << 16);
         r6->f94 = 0;
-        r6->f98 = *(&data_027e1174[0]);
-        r6->f9c = data_027e1174[1];
+        *(P8 *)&r6->f98 = *(P8 *)data_027e1174;
         func_ov000_01ffaf1c(r6, 0xa0, q->f8, idx);
         r5++;
     }

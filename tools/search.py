@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Search source variants of one function for a lower match score.
 
-    search.py FUNC [--src FILE] [--modes pragma,type,wide,order,decl,xray,mutate] [--time SECS]
+    search.py FUNC [--src FILE] [--modes pragma,type,wide,order,decl,xray,mutate,roles] [--time SECS]
               [-j JOBS] [--allow-store-reorder] [--type-params] [--freeze NAME,...]
               [--seed N] [--progress-interval SECS] [--focus [W]] [--out DIR]
     search.py FUNC --history      every earlier run on FUNC, from any worktree
@@ -17,14 +17,18 @@ Modes, in the order they run:
           the best few sets are kept and every later mode runs under each
   type    per local: u8/s8/u16/s16/u32/s32, repeated until nothing
           improves. Only plain scalar locals declared once, one per
-          declaration, outside struct/union/enum definitions, whose address
+          declaration (also tried with `T a, b;` lines split one per line,
+          kept only if that helps), outside struct/union/enum definitions, whose address
           is never taken (`&x`) and not named in --freeze. Parameter and
           return types only with --type-params, and only non-pointer,
           non-array ones. Without it, 32-bit params are still tried as
           u8/s8/u16/s16 (7% of matched functions' register params are
           narrow; func_0207af50 matched that way) and the summary names any
           param best.c narrows: a lower non-matching score from a narrowed
-          input can be a behaviour change, so read such variants
+          input can be a behaviour change, so read such variants. It also
+          names a local or param whose type changes between signed and u32
+          on a line with /, %, >> or a comparison (unsigned arithmetic
+          there can differ even for values that fit both types)
   wide    per eligible local (same rules), full-width respellings that keep
           width and signedness: s32 -> signed long or a full-range signed
           enum (the guide's register-swap recipe), u32 -> unsigned long
@@ -42,7 +46,8 @@ Modes, in the order they run:
           inlining a temp assigned once and read on one later line (with
           and without its declaration); a duplicate of a store, right
           after it or copied earlier in its block; an `extern T x;` as
-          `extern T x[];` indexed [0]; an `|=`/`&=` constant split in two;
+          `extern T x[];` indexed [0] (each used one, each pair of 3-6, and
+          all together); an `|=`/`&=` constant split in two;
           a local whose every use is `v + K` gets K folded into its
           assignment as one constant, when the base has v's type (mwcc
           splits a non-immediate offset only for the folded form; this
@@ -61,6 +66,19 @@ Modes, in the order they run:
           and twice it (accesses into incomplete arrays, or at or past half
           the declared size, are taken as maybe-aliased: banjo,
           func_020eae64)
+  roles   (only when asked for: --modes roles) simulated annealing over
+          which variable holds each value and the declaration order.
+          tools/cflow.py splits every local into webs (a definition and
+          the uses it reaches) and finds which webs are live together; a
+          web may move to another variable of the same type, or a new
+          one, only when it interferes with nothing that variable holds,
+          so every variant means the same. Macros are expanded first, so
+          each expansion's temps can differ. A pointer value stays in
+          pointers of its own type unless SEARCH_ROLES_POINTERS=any (then
+          other pointer types too, with casts). From banjo's batch 1009
+          annealer (func_02087060, registers only, 85 -> 0, which also
+          needed cross-type holders and statement moves this mode does
+          not make)
 
 Focus: --focus [W] runs `match.py lines` on the input first and lets the
 order mode move only lines within W (default 3) source lines of a line
@@ -137,7 +155,15 @@ WIDE_TYPES = {
     "u32": ["unsigned long"],
 }
 STMT_KEYWORDS = {"return", "goto", "case", "else", "do", "sizeof", "if", "while", "for", "switch"}
-LOCAL_INT_RE = re.compile(r"^\s*(?:register\s+)?(" + "|".join(INT_TYPES) + r")\s+([A-Za-z_]\w*)\s*(=|;)")
+# An integer type spelled with C keywords (`int`, `unsigned`, `short int`,
+# `unsigned long`) or as one of INT_TYPES; int and long are 32-bit here.
+INT_SPELLING = (r"\b(?:(?:(?:un)?signed\s+)?(?:short|long)(?:\s+int)?|(?:un)?signed(?:\s+int)?|int|"
+                + "|".join(INT_TYPES) + r")\b")
+LOCAL_INT_RE = re.compile(r"^\s*(?:register\s+)?(" + INT_SPELLING + r")\s+([A-Za-z_]\w*)\s*(=|;)")
+# A type made only of builtin keywords: `unsigned x` declares x.
+BUILTIN_TYPE_RE = re.compile(r"^\s*(?:(?:const|volatile|register|static)\s+)*"
+                             r"(?:(?:unsigned|signed|short|long|int|char|float|double)\b\s*)+"
+                             r"(?:(?:const|volatile)\b\s*)*")
 KEYWORDS = {"if", "else", "while", "for", "do", "switch", "case", "default", "return", "goto",
             "break", "continue", "sizeof", "struct", "union", "enum", "typedef", "const",
             "volatile", "register", "static", "extern", "unsigned", "signed", "void", "char",
@@ -147,6 +173,35 @@ BARRIER_RE = re.compile(r"[{}]|^\s*\w+\s*:(?!:)|^\s*(case|default)\b|\b(goto|ret
                         r"while|for|do|switch|volatile|asm)\b|^\s*#")
 DECL_RE = re.compile(r"^\s*((?:const|volatile|register|static|unsigned|signed|struct|union)\s+)*"
                      r"[A-Za-z_]\w*(?:\s+|\s*\*+\s*)[A-Za-z_*]")
+
+
+def int_canonical(spelling: str) -> str:
+    """The INT_TYPES name of an INT_SPELLING match."""
+    if spelling in INT_TYPES:
+        return spelling
+    words = spelling.split()
+    return ("u" if "unsigned" in words else "s") + ("16" if "short" in words else "32")
+
+
+def int_spellings(line: str):
+    """(start, end, spelling) of each integer type in `line`, skipping the
+    partial words of `long long`, `long double` and `(un)signed char`."""
+    for m in re.finditer(INT_SPELLING, line):
+        before = re.search(r"([A-Za-z_]\w*)\s*$", line[:m.start()])
+        after = re.match(r"\s*([A-Za-z_]\w*)", line[m.end():])
+        if before and before.group(1) in ("long", "short", "signed", "unsigned") \
+                or after and after.group(1) in ("long", "short", "int", "char", "double"):
+            continue
+        yield m.start(), m.end(), m.group(0)
+
+
+def decl_type_end(stmt: str) -> int:
+    """End of the type at the start of a declaration statement."""
+    b = BUILTIN_TYPE_RE.match(stmt)
+    if b and re.match(r"\s*[A-Za-z_*]", stmt[b.end():]):
+        return b.end()
+    return re.match(r"^\s*(?:(?:const|volatile|register|static|unsigned|signed|struct|union)\s+)*"
+                    r"[A-Za-z_]\w*", stmt).end()
 ASSIGN_RE = re.compile(r"(<<=|>>=|[+\-*/%&|^]=|(?<![=!<>])=(?!=))")
 IDENT_RE = re.compile(r"(?<![\w.>])([A-Za-z_]\w*)(?!\w)")
 
@@ -238,6 +293,105 @@ def narrowed_params(before: str, after: str, func: str) -> list[str]:
     for b, a in zip(param_decls(before, func), param_decls(after, func)):
         if re.match(r"(u32|s32)\b", b) and re.match(r"(u8|s8|u16|s16)\b", a):
             out.append(f"{b} -> {a.split()[0]}")
+    return out
+
+
+def _int_decls(text: str, func: str) -> dict[str, str]:
+    """name -> INT_TYPES name of FUNC's integer params and body locals."""
+    out = {}
+    for p in param_decls(text, func):
+        m = re.match(r"(?:const\s+)?(" + INT_SPELLING + r")\s+(\w+)$", p)
+        if m:
+            out[m.group(2)] = int_canonical(" ".join(m.group(1).split()))
+    src = Source(text, func)
+    if src.body_ok:
+        for line in src.lines[src.body[0]:src.body[1]]:
+            m = LOCAL_INT_RE.match(strip_comment(line))
+            if m:
+                out[m.group(2)] = int_canonical(" ".join(m.group(1).split()))
+    return out
+
+
+def unused_locals_removed(text: str, func: str) -> str:
+    """`text` without the function's top-level scalar declarations whose
+    name appears nowhere else in the function."""
+    m = re.search(r"\b" + re.escape(func) + r"\s*\([^;{]*\)\s*\{", text)
+    if not m:
+        return text
+    head, body = text[:m.end()], text[m.end():]
+    for d in list(re.finditer(r"^[ \t]+[A-Za-z_][\w ]*?\**[ \t]*\**[ \t]*([A-Za-z_]\w*);[ \t]*\n", body, re.M)):
+        name = d.group(1)
+        if name in C_WORDS or name in KEYWORDS:
+            continue
+        if len(re.findall(r"\b" + re.escape(name) + r"\b", body)) == 1:
+            body = body.replace(d.group(0), "", 1)
+    return head + body
+
+
+def draft_names_restored(text: str, func: str, origin: dict) -> str:
+    """Rename each generated local g in FUNC to origin[g] (the draft name
+    its value came from) when nothing in the function uses that name,
+    else to the name's stem plus the smallest free number."""
+    m = re.search(r"\b" + re.escape(func) + r"\s*\(", text)
+    if not m:
+        return text
+    head, body = text[:m.start()], text[m.start():]
+    used = set(re.findall(r"[A-Za-z_]\w*", body))
+    for g in sorted(origin, key=lambda n: (len(n), n)):
+        if g not in used:
+            continue
+        want = origin[g]
+        stem = re.sub(r"\d+$", "", want) or want
+        cands = [want, stem] + [f"{stem}{k}" for k in range(2, 99)]
+        new = next((n for n in cands if n not in used or n == g), g)
+        if new == g:
+            continue
+        body = re.sub(r"(?<![\w.>])" + re.escape(g) + r"\b", new, body)
+        used.discard(g)
+        used.add(new)
+    return head + body
+
+
+def narrowed_locals(before: str, after: str, func: str) -> list[str]:
+    """Body locals `after` declares narrower than `before`: a lower
+    non-matching score from one is often a truncation (batch 999:
+    `u8 xe` zeroed every `(x0 + w) << 12`)."""
+    params = {p.split()[-1] for p in param_decls(before, func) if p.split()}
+    old, new = _int_decls(before, func), _int_decls(after, func)
+    out = []
+    for n, t in new.items():
+        if n in old and n not in params and int(t[1:]) < int(old[n][1:]):
+            # A narrow local promotes to signed int: `u8 al; al << 24`
+            # overflows for al >= 128 (codex-b); cast to u32 before the shift.
+            ks = [int(m.group(1), 0)
+                  for m in re.finditer(rf"(?<![\w.>]){re.escape(n)}\s*<<\s*(0x[0-9a-fA-F]+|\d+)", after)
+                  if not re.search(r"\(\s*(?:u32|unsigned(?:\s+int|\s+long)?)\s*\)\s*$", after[:m.start()])]
+            big = [k for k in ks if k + int(t[1:]) >= 32]
+            out.append(f"{n} ({old[n]} -> {t}" + (f"; '{n} << {big[0]}' overflows int after promotion"
+                                                    if big else "") + ")")
+    return out
+
+
+def signedness_reaches(before: str, after: str, func: str) -> list[str]:
+    """Names whose type `after` changes between signed and 32-bit unsigned
+    and that share a line of `after` with /, %, >> or a comparison: there
+    the usual arithmetic conversions can change the result even when the
+    values fit both types ((s32)w - off - 20) / 2 with u32 off is an
+    unsigned division; codex-b, batch 998)."""
+    old, new = _int_decls(before, func), _int_decls(after, func)
+    src = Source(after, func)
+    if not src.body_ok:
+        return []
+    body = [(i + 1, strip_comment(l)) for i, l in enumerate(src.lines) if src.body[0] <= i < src.body[1]]
+    out = []
+    for name, t in new.items():
+        o = old.get(name)
+        if not o or o[0] == t[0] or "u32" not in (o, t):
+            continue
+        hits = [n for n, l in body if re.search(rf"\b{re.escape(name)}\b", l) and not LOCAL_INT_RE.match(l)
+                and re.search(r"[/%]|>>|[<>]", l.replace("->", " ").replace("<<", " "))]
+        if hits:
+            out.append(f"{name} ({o} -> {t}; line{'s' if len(hits) > 1 else ''} {', '.join(map(str, hits))})")
     return out
 
 
@@ -714,12 +868,10 @@ def escaped_names(text: str, body: list[str]) -> set[str]:
 
 
 def declared_names(stmt: str) -> list[str]:
-    m = DECL_RE.match(stmt)
-    if not m:
+    b = BUILTIN_TYPE_RE.match(stmt)
+    if not (DECL_RE.match(stmt) or b and re.match(r"\s*\**\s*[A-Za-z_]", stmt[b.end():])):
         return []
-    first = re.match(r"^\s*(?:(?:const|volatile|register|static|unsigned|signed|struct|union)\s+)*[A-Za-z_]\w*",
-                     stmt)
-    rest = stmt[first.end():]
+    rest = stmt[decl_type_end(stmt):]
     names = []
     for d in _depth0_split(rest, ","):
         d = d.split("=")[0].split("[")[0].replace("*", " ").strip()
@@ -855,9 +1007,8 @@ def split_decls(lines: list[str], body: tuple[int, int]) -> list[str]:
         s = strip_comment(l).strip()
         if s.endswith(";") and s.count(";") == 1 and declared_names(s[:-1]) and len(declared_names(s[:-1])) > 1 \
                 and "(" not in s and "{" not in s:
-            first = re.match(r"^\s*(?:(?:const|volatile|register|static|unsigned|signed|struct|union)\s+)*"
-                             r"[A-Za-z_]\w*", s)
-            ty, rest = s[:first.end()], s[first.end():-1]
+            end = decl_type_end(s)
+            ty, rest = s[:end].rstrip(), s[end:-1]
             indent = l[:len(l) - len(l.lstrip())]
             for d in _depth0_split(rest, ","):
                 out.append(f"{indent}{ty} {d.strip()};")
@@ -1081,37 +1232,41 @@ class Search:
         skip = escaped | self.freeze
 
         def cands(cur: str, i: int) -> list[str]:
+            canon = int_canonical(cur)
             if wide:
-                return [t.replace("{E}", f"SEARCH_W{i}") for t in WIDE_TYPES.get(cur, [])]
-            return [t for t in INT_TYPES if t != cur]
+                return [t.replace("{E}", f"SEARCH_W{i}") for t in WIDE_TYPES.get(canon, [])
+                        if t != " ".join(cur.split())]
+            return [t for t in INT_TYPES if t != canon]
 
         slots = []
         if not wide:
             for i in range(src.def_idx, src.body[0]):
                 line = strip_comment(lines[i])
                 fpos = line.find(self.func) if i == src.def_idx else -1
-                for m in re.finditer(r"\b(" + "|".join(INT_TYPES) + r")\b", line):
-                    if 0 <= fpos and m.start() < fpos:
+                for start, end, spelled in int_spellings(line):
+                    if 0 <= fpos and start < fpos:
                         if not self.type_params:
                             continue
                         seg = line[:fpos]  # return type
                         name = None
                     else:
-                        a = max(line.rfind(",", 0, m.start()), line.rfind("(", 0, m.start())) + 1
-                        ends = [x for x in (line.find(",", m.end()), line.find(")", m.end())) if x >= 0]
+                        a = max(line.rfind(",", 0, start), line.rfind("(", 0, start)) + 1
+                        ends = [x for x in (line.find(",", end), line.find(")", end)) if x >= 0]
                         seg = line[a:min(ends) if ends else len(line)]
                         ids = re.findall(r"[A-Za-z_]\w*", seg)
                         name = ids[-1] if ids else None
                     if "*" in seg or "[" in seg or (name is not None and name in skip):
                         continue
                     if self.type_params:
-                        slots.append((i, m.start(), m.end(), m.group(1), cands(m.group(1), i)))
-                    elif m.group(1) in ("u32", "s32"):
-                        slots.append((i, m.start(), m.end(), m.group(1), list(NARROW_PARAM_TYPES)))
+                        slots.append((i, start, end, spelled, cands(spelled, i)))
+                    elif int_canonical(spelled) in ("u32", "s32"):
+                        slots.append((i, start, end, spelled, list(NARROW_PARAM_TYPES)))
         stack: list[bool] = []  # brace scopes in the body; True = aggregate definition
         for i in range(*src.body):
             s = body[i - src.body[0]]
             m = None if any(stack) else LOCAL_INT_RE.match(s)
+            if m and (m.end(1), m.group(1)) not in {(e, t) for _, e, t in int_spellings(s)}:
+                m = None  # `long long x`, `unsigned char c`
             if m and s.count(";") == 1 and m.group(2) not in skip and counts.get(m.group(2)) == 1 \
                     and len(declared_names(s.strip().rstrip(";"))) == 1:
                 c = cands(m.group(1), i)
@@ -1125,6 +1280,20 @@ class Search:
         return slots
 
     def types(self, text: str, cost: int, wide: bool = False) -> tuple[str, int]:
+        # Only one-name declarations have slots, so also run on a copy with
+        # `T a, b;` split one per line (func_02029ef0's `s32 minx, maxx` needed
+        # s16 maxx), keeping the split only when a respelling then helps.
+        out = self._types(text, cost, wide)
+        sp = Source(text, self.func)
+        if sp.body_ok and self.ev.time_left() > 0:
+            split = "\n".join(split_decls(sp.lines, sp.body))
+            if split != text:
+                t2, c2 = self._types(split, self.ev.many([split])[0], wide)
+                if c2 < out[1] and t2 != split:
+                    out = (t2, c2)
+        return out
+
+    def _types(self, text: str, cost: int, wide: bool = False) -> tuple[str, int]:
         # Each accepted respelling lowers the cost, so this terminates.
         changed = True
         while changed and self.ev.time_left() > 0:
@@ -1488,17 +1657,32 @@ class Search:
                 l2 = lines[:k + 1] + [lines[s_i]] + lines[k + 1:]
                 out.append(("\n".join(l2), f"copy store line {s_i + 1} to after line {k + 1}"))
                 k += 1
-        # 4. a scalar or struct extern declared as an array and indexed [0]
+        # 4. a scalar or struct extern declared as an array and indexed [0];
+        #    also all of them at once and (3-6 of them) each pair: two
+        #    complete globals can share a worst-case alias set, so only
+        #    converting both removes the memory edge between them
+        #    (func_0210ecf4: either alone 28, both 17;
+        #    docs/research/mwccarm-scheduler-memory.md)
+        arrays = []
         for i in range(0, src.def_idx):
             mm = re.match(r"^(\s*extern\s+(?:const\s+|volatile\s+)*[A-Za-z_]\w*\s+)([A-Za-z_]\w*)\s*;\s*$", lines[i])
-            if not mm:
-                continue
-            name = mm.group(2)
+            if mm and re.search(rf"\b{mm.group(2)}\b", "\n".join(lines[lo:hi])):
+                arrays.append((i, mm.group(1), mm.group(2)))
+
+        def as_arrays(group):
             l2 = lines[:]
-            l2[i] = f"{mm.group(1)}{name}[];"
-            for k in range(lo, hi):
-                l2[k] = re.sub(rf"\b{name}\b(?!\s*\[)", f"{name}[0]", l2[k])
-            out.append(("\n".join(l2), f"extern {name} as an array"))
+            for i, decl, name in group:
+                l2[i] = f"{decl}{name}[];"
+                for k in range(lo, hi):
+                    l2[k] = re.sub(rf"\b{name}\b(?!\s*\[)", f"{name}[0]", l2[k])
+            return ("\n".join(l2), "extern " + ", ".join(n for _, _, n in group) + " as array" +
+                    ("s" if len(group) > 1 else ""))
+        groups = [[g] for g in arrays]
+        if 3 <= len(arrays) <= 6:
+            groups += [list(p) for p in itertools.combinations(arrays, 2)]
+        if len(arrays) >= 2:
+            groups.append(arrays)
+        out.extend(as_arrays(g) for g in groups)
         # 5. split an |= / &= constant into two statements
         for i in body:
             mm = re.match(r"^(\s*)(.+?)\s*(\|=|&=)\s*(0x[0-9a-fA-F]+|\d+)\s*;\s*$", lines[i])
@@ -2451,7 +2635,8 @@ class Search:
         the same { } block, same type, b declared without an initializer; every
         line naming a (after the declarations) precedes b's first line, which
         assigns b; no loop or backward goto spans both; neither is address-taken
-        or redeclared in an inner block."""
+        or redeclared in an inner block. A frozen b only merges into a frozen a:
+        type mode could otherwise narrow the survivor that now holds b's values."""
         lo, hi = src.body
         body = {j: strip_comment(lines[j]) for j in range(lo - 1, hi + 1)}
         escaped = escaped_names("\n".join(lines), [body[j] for j in range(lo, hi)])
@@ -2497,6 +2682,9 @@ class Search:
                 for b, ub in uses.items():
                     if a == b or not ua or not ub or ds[b][2]:
                         continue
+                    frozen = getattr(self, "freeze", set())
+                    if b in frozen and a not in frozen:
+                        continue
                     if ds[a][1].replace(" ", "") != ds[b][1].replace(" ", ""):
                         continue
                     a_last, b_first = max(ua), min(ub)
@@ -2517,6 +2705,256 @@ class Search:
             del l2[db]
             out.append(("\n".join(l2), f"merge local {b} into {a} (line {db + 1})"))
         return out
+
+    # -- roles: which variable holds each value (tools/cflow.py)
+    def roles(self, text: str, cost: int, batch: int = 8) -> tuple[str, int]:
+        """Simulated annealing over which variable holds each web (one
+        variable's definitions and the uses they reach), the top-level
+        declaration order, statement order, and block declarations hoisted
+        to the top. A web may take another variable, or a new one, that
+        cflow.Model.can_hold allows (same type; an integer type its values
+        fit, with u32 only where signedness cannot matter; another pointer
+        type, with casts) when no web that variable holds interferes with
+        it, so every variant means the same. Macros are expanded first so
+        each expansion's temps can differ (banjo's batch 1009 annealer:
+        func_02087060, 85 -> 0)."""
+        import cflow
+        import math
+
+        def build(t):
+            """Analysis of text t: a dict, or None."""
+            try:
+                sp = Source(t, self.func)
+                if sp.body_ok:
+                    t = "\n".join(split_decls(sp.lines, sp.body))
+                m = cflow.Model(t, self.func)
+                top = [m.vars[v].name for v in m.top_vars()]
+            except (cflow.Unsupported, ValueError, IndexError, KeyError, StopIteration) as e:
+                build.err = str(e)
+                return None
+            holders = {}
+            for v in m.vars:
+                words = v.type.split()
+                if not (v.array or v.escaped or "volatile" in words or "static" in words):
+                    holders.setdefault(v.name, v)
+            conflicts = {w: set() for w in range(len(m.webs))}
+            for pair in m.interfere:
+                x, y = tuple(pair)
+                conflicts[x].add(y)
+                conflicts[y].add(x)
+            real = m.real_webs()
+            return {"m": m, "text": t, "holders": holders, "conflicts": conflicts,
+                    "movable": m.movable(), "assign": {w: m.web_var(w).name for w in real},
+                    "order": list(top), "fresh": {}, "hold": {}}
+        build.err = ""
+        origin = {}     # generated local -> the draft variable its first value came from
+        try:
+            base = cflow.expand_macros(text, self.func)
+        except cflow.Unsupported as e:
+            self.log(f"roles: not analysed ({str(e)[:80]})")
+            return text, cost
+        ctx = build(base)
+        if ctx is None:
+            self.log(f"roles: not analysed ({build.err[:80]})")
+            return text, cost
+
+        def type_of(c, name):
+            return c["fresh"].get(name) or c["holders"][name].type
+
+        # a pointer held in a variable of another pointer type needs casts at
+        # every use; on by SEARCH_ROLES_POINTERS=any (banjo's func_02087060
+        # used one), off by default (func_ov004_02137fec reached the same 5
+        # without)
+        same_ptr = os.environ.get("SEARCH_ROLES_POINTERS") != "any"
+
+        def holds(c, w, ty):
+            key = (w, ty)
+            if key not in c["hold"]:
+                src_t = c["m"].web_var(w).type
+                if same_ptr and "*" in src_t.split() and ty != src_t:
+                    c["hold"][key] = False      # no pointer held as another type (no casts)
+                else:
+                    c["hold"][key] = c["m"].can_hold(w, ty)
+            return c["hold"][key]
+
+        def targets(c, assign, fresh, w):
+            m = c["m"]
+            out = []
+            for name in set(assign.values()) | set(fresh) | set(c["holders"]):
+                if name == assign[w]:
+                    continue
+                if name in fresh:
+                    ty = fresh[name]
+                else:
+                    v = c["holders"].get(name)
+                    if v is None or not m.in_scope(w, v):
+                        continue
+                    ty = v.type
+                if not holds(c, w, ty):
+                    continue
+                if any(n == name and o in c["conflicts"][w] for o, n in assign.items()):
+                    continue
+                out.append(name)
+            return out
+
+        def render(c, assign, order, fresh):
+            m = c["m"]
+            changed = {w: n for w, n in assign.items() if n != m.web_var(w).name}
+            types = {n: v.type for n, v in c["holders"].items()}
+            return m.emit(changed, order, fresh, types)
+
+        def propose(c, cur_text):
+            """(text, what, new state or None to rebuild from text)."""
+            m = c["m"]
+            assign, order, fresh = dict(c["assign"]), list(c["order"]), dict(c["fresh"])
+            r = random.random()
+            if r < 0.12 and c["movable"]:
+                # every movable web one variable holds, to one other variable
+                src = random.choice(sorted({assign[w] for w in c["movable"]}))
+                group = [w for w in c["movable"] if assign[w] == src]
+                common = None
+                for w in group:
+                    ts = set(targets(c, assign, fresh, w))
+                    common = ts if common is None else common & ts
+                common = sorted((common or set()) - {src})
+                if not common:
+                    return None
+                name = random.choice(common)
+                for w in group:
+                    assign[w] = name
+                what = f"all of {src}'s webs -> {name}"
+            elif r < 0.6 and c["movable"]:
+                w = random.choice(c["movable"])
+                ts = targets(c, assign, fresh, w)
+                # holders that need casts (another pointer type) are tried less often
+                src_t = m.web_var(w).type
+                plain = [n for n in ts if "*" not in src_t.split() or
+                         (fresh.get(n) or c["holders"][n].type) == src_t]
+                if plain and len(plain) < len(ts) and random.random() < 0.75:
+                    ts = plain
+                if random.random() < 0.15 or not ts:
+                    # named after the variable the value came from: i2, e2, ...
+                    stem = re.sub(r"\d+$", "", m.web_var(w).name) or "v"
+                    k = 2
+                    while f"{stem}{k}" in fresh or f"{stem}{k}" in c["holders"] or \
+                            f"{stem}{k}" in assign.values():
+                        k += 1
+                    name = f"{stem}{k}"
+                    src_name = m.web_var(w).name
+                    origin.setdefault(name, origin.get(src_name, src_name))
+                    own = m.web_var(w).type
+                    # a new pointer local takes the value's own type (no casts);
+                    # a new integer local any type that holds its values
+                    kinds = [own] if "*" in own.split() else \
+                        sorted({v.type for v in c["holders"].values() if holds(c, w, v.type)} | {own})
+                    fresh[name] = random.choice(kinds)
+                    order.insert(random.randrange(len(order) + 1), name)
+                else:
+                    name = random.choice(ts)
+                assign[w] = name
+                what = f"web {w} ({m.web_var(w).name}) -> {name} ({type_of({'fresh': fresh, 'holders': c['holders']}, name)})"
+            elif r < 0.78 and len(order) > 1:
+                i, j = random.sample(range(len(order)), 2)
+                if r < 0.7:
+                    order[i], order[j] = order[j], order[i]
+                    what = f"swap declarations {order[j]}, {order[i]}"
+                else:
+                    order.insert(j, order.pop(i))
+                    what = f"move declaration {order[j]}"
+            elif r < 0.84:
+                if "moves" not in c:
+                    c["moves"] = self.moves(cur_text)
+                if not c["moves"]:
+                    return None
+                t2, w2 = random.choice(c["moves"])
+                return t2, "order: " + w2, None
+            else:
+                # hoist or sink from the current text, which carries the accepted renames
+                if c.get("cur_model", (None,))[0] != cur_text:
+                    try:
+                        c["cur_model"] = (cur_text, cflow.Model(cur_text, self.func))
+                    except (cflow.Unsupported, ValueError, IndexError, KeyError):
+                        return None
+                mm = c["cur_model"][1]
+                if r >= 0.92:
+                    sk = mm.sinkable()
+                    if not sk:
+                        return None
+                    vid, k = random.choice(sk)
+                    merge = random.random() < 0.5
+                    try:
+                        t2 = mm.sink(vid, k, merge)
+                    except (cflow.Unsupported, ValueError, IndexError):
+                        return None
+                    return t2, f"declare {mm.vars[vid].name} in its block" + (" with its first value" if merge else ""), None
+                hs = mm.hoistable()
+                if not hs:
+                    return None
+                vid = random.choice(hs)
+                v = mm.vars[vid]
+                names = {x.name for x in mm.vars}
+                name = v.name if sum(1 for x in mm.vars if x.name == v.name) == 1 else \
+                    next(f"{v.name}{k}" for k in range(1, 99) if f"{v.name}{k}" not in names)
+                try:
+                    t2 = mm.hoist(vid, name)
+                except cflow.Unsupported:
+                    return None
+                return t2, f"hoist {v.name} to the top", None
+            for name in [n for n in fresh if n not in assign.values()]:
+                del fresh[name]
+                order.remove(name)
+            return render(c, assign, order, fresh), what, (assign, order, fresh)
+
+        cur_text = render(ctx, ctx["assign"], ctx["order"], ctx["fresh"])
+        cur_cost = self.ev.one(cur_text)
+        self.consider(cur_text, cur_cost, "roles: macros expanded, one declaration per name")
+        best_cost = cur_cost
+        t0 = max(3.0, 0.15 * cur_cost)
+        began, budget = time.monotonic(), max(1.0, self.ev.time_left())
+        self.log(f"roles: {len(ctx['assign'])} webs, {len(ctx['movable'])} movable, "
+                 f"{len(ctx['m'].interfere)} interfering pairs, {len(ctx['m'].hoistable())} hoistable; "
+                 f"start {cur_cost}")
+        reserve = min(15.0, 0.05 * budget)     # for the tidy compile below
+        while self.ev.time_left() > reserve and best_cost > 0:
+            frac = min(1.0, (time.monotonic() - began) / budget)
+            temp = t0 * (1 - frac) + 0.3 * frac
+            props = [p for p in (propose(ctx, cur_text) for _ in range(batch)) if p is not None]
+            if not props:
+                break
+            costs = self.ev.many([p[0] for p in props])
+            k = min(range(len(props)), key=lambda i: costs[i])
+            c = costs[k]
+            if c <= cur_cost or random.random() < math.exp((cur_cost - c) / temp):
+                t2, what, st = props[k]
+                if st is None:
+                    nc = build(t2)
+                    if nc is None:
+                        continue
+                    ctx = nc
+                else:
+                    ctx["assign"], ctx["order"], ctx["fresh"] = st
+                    ctx.pop("moves", None)
+                cur_text, cur_cost = t2, c
+                if c < best_cost:
+                    best_cost = c
+                    self.consider(t2, c, "roles: " + what)
+        # tidy the best: drop every top-level local nothing uses (all at once;
+        # one at a time can shift the numbering where all together does not)
+        best = self.best_text
+        tidy = unused_locals_removed(best, self.func)
+        if tidy != best:
+            c = self.ev.one(tidy)
+            if c <= self.best_cost:
+                self.best_text, self.best_cost = tidy, c
+                self.log(f"  {self.label(tidy, c)}  roles: unused declarations removed")
+        # give generated locals back the draft's names where those are free
+        named = draft_names_restored(self.best_text, self.func, origin)
+        if named != self.best_text:
+            c = self.ev.one(named)
+            if c <= self.best_cost:
+                self.best_text, self.best_cost = named, c
+                self.log(f"  {self.label(named, c)}  roles: draft names restored")
+        return self.best_text, self.best_cost
 
     def mutate(self, text: str, cost: int, rounds: int = 3) -> tuple[str, int]:
         """Try every single rewrite; keep strict improvements, and run a
@@ -2695,6 +3133,9 @@ def main(argv):
             if "mutate" in modes:
                 s.mode = "mutate"
                 t, c = s.mutate(t, c)
+            if "roles" in modes:
+                s.mode = "roles"
+                t, c = s.roles(t, c)
             if "type" in modes and "order" in modes and ev.time_left() > 0:
                 s.mode = "type"
                 t, c = s.types(t, c)
@@ -2721,6 +3162,15 @@ def main(argv):
     if narrowed and s.best_cost:
         print(f"note: best.c narrows parameter(s) {', '.join(narrowed)}; callers may pass wider values "
               "(a behaviour change unless the ROM's code shows it is narrow)")
+    narrow = narrowed_locals(text, s.best_text, a.func)
+    if narrow and s.best_cost:
+        print(f"note: best.c narrows local(s) {', '.join(narrow)}; check every value assigned to them "
+              "fits, or the lower score may come from a truncation")
+    flipped = signedness_reaches(text, s.best_text, a.func)
+    if flipped and s.best_cost:
+        print(f"note: best.c changes the signedness of {', '.join(flipped)}, used with /, %, >> or a "
+              "comparison: the usual arithmetic conversions can change results even for values that fit "
+              "both types; read those lines")
     if s.best_text != text:
         sys.stdout.writelines(difflib.unified_diff(text.splitlines(True), s.best_text.splitlines(True),
                                                    str(src_path), str(best)))

@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_lifetimes off
 
 typedef struct G { u8 pad[0x88ac]; s32 w88ac; s32 w88b0; } G;
 typedef struct A { u16 h0,h2; u8 b4,b5,b6,b7,b8,b9; u8 rest[38]; } A;
@@ -18,16 +19,15 @@ extern void func_ov003_0213a858(u32 a);
 
 void func_ov003_0213aa0c(u32 a)
 {
-    s32 one;
     s32 t;
     s32 sc;
     B *r6;
-    s32 pass;
     B *p;
-    A *gate;
-    s32 idx;
-    u32 lim;
     s32 found;
+    s32 idx;
+    s32 one;
+    s32 pass;
+    u32 lim;
     if (func_020e8b6c() >= 6) return;
     r6 = func_020cb7a8(func_020e89b4(a));
     lim = func_020d3a5c();
@@ -40,21 +40,20 @@ pbody:
         goto icond;
 ibody:
         {
-            gate = func_020cb6c4(idx);
+            p = (B *)func_020cb6c4(idx);
             t = 1;
-            if (gate->h0 != 0 && gate->h0 > lim) t = 0;
-            if (gate->h2 != 0 && func_020d0bf8(gate->h2 + 0x2e0) == 0) t = 0;
-            if (gate->b4 != 0 && func_020cad30(gate->b4) == 0) t = 0;
-            if (gate->h0 == 0 && gate->h2 == 0 && gate->b4 == 0) t = 0;
+            if (((A *)p)->h0 != 0 && ((A *)p)->h0 > lim) t = 0;
+            if (((A *)p)->h2 != 0 && func_020d0bf8(((A *)p)->h2 + 0x2e0) == 0) t = 0;
+            if (((A *)p)->b4 != 0 && func_020cad30(((A *)p)->b4) == 0) t = 0;
+            if (((A *)p)->h0 == 0 && ((A *)p)->h2 == 0 && ((A *)p)->b4 == 0) t = 0;
             if (t == 0) goto inext;
             sc = 0;
-            if (a == 2) sc = gate->b5;
-            if (a == 5) sc = gate->b6;
-            found = 0;
-            if (a == 9) sc = gate->b7;
-            if (a == 10) sc = gate->b8;
-            if (a == 0x11) sc = gate->b9;
-            t = 0;
+            if (a == 2) sc = ((A *)p)->b5;
+            if (a == 5) sc = ((A *)p)->b6;
+            if (a == 9) sc = ((A *)p)->b7;
+            if (a == 10) sc = ((A *)p)->b8;
+            if (a == 0x11) sc = ((A *)p)->b9;
+            t = found = 0;
             goto rel1cond;
 rel1body:
             {

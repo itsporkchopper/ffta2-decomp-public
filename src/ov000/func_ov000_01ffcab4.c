@@ -1,5 +1,4 @@
 #include "types.h"
-#pragma opt_propagation off
 
 typedef struct {
     u32 f0;
@@ -64,12 +63,13 @@ typedef struct {
     u32 b;
     u32 c;
 } Tmp;
+typedef struct { u32 a, b; } P8;
 
 static inline u32 pk(s32 hi, s32 lo)
 {
-    s32 h = (s32)((u32)hi << 8) >> 16;
-    s32 l = (s32)((u32)lo << 8) >> 16;
-    return ((u32)(u16)h << 16) | (u16)l;
+    s16 h = hi >> 8;
+    s16 l = lo >> 8;
+    return (u16)l | ((u32)(u16)h << 16);
 }
 
 extern Pool *data_027e1070;
@@ -109,7 +109,7 @@ void func_ov000_01ffcab4(Src *p, u32 a1, u16 *a2, u32 a3, s32 *a4, u32 a5, u32 a
     }
     if (p->b4 <= 1) return;
     if (p->b4 > 0x1f) p->b4 = 0x1f;
-    r4->f4 = (p->f0 << 4) | 0xc0 | (al << 24) | (p->b4 << 16);
+    r4->f4 = (p->f0 << 4) | 0xc0 | ((u32)al << 24) | (p->b4 << 16);
     r4->f8 = (p->f28 >> 3) | (p->fc << 26) | (p->f10 << 30) | (p->f14 << 20)
            | (p->f18 << 23) | (p->f1c << 16) | (p->f20 << 18) | (p->f24 << 29);
     r4->fc = p->f30 >> (4 - (p->f2c == 2));
@@ -162,12 +162,7 @@ void func_ov000_01ffcab4(Src *p, u32 a1, u16 *a2, u32 a3, s32 *a4, u32 a5, u32 a
     r4->f88 = pk(a4[10], a4[9]);
     r4->f90 = a2[9] | ((u32)a2[10] << 16);
     r4->f94 = a2[11];
-    {
-        u32 e0 = data_027e1174[0];
-        u32 e1 = data_027e1174[1];
-        r4->f98 = e0;
-        r4->f9c = e1;
-    }
+    *(P8 *)&r4->f98 = *(P8 *)data_027e1174;
     do { } while (func_020050fc(&t, &q) != 0);
     func_ov000_01ffaecc(r4, 0xa0, t.c - a6);
     do { } while (func_02004f78((u8 *)r4 + 0x14) != 0);

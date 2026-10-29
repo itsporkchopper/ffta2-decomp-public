@@ -23,18 +23,18 @@ extern void func_ov004_021338ec(int, int, int, int, int);
 extern int func_ov004_02133978(int);
 
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
+#pragma opt_propagation off
 void func_ov004_0213a02c(A *arg)
 {
-    E *e;
     int base;
+    int a;
+    int cnt;
+    int x;
+    E *e;
     int i;
     int cls;
-    int a;
-    int b;
-    int u;
-    int off;
-    int cnt;
-    int hnd;
 
     e = (E *)(data_ov004_0213e0c8.p + 0xa10);
     func_ov004_02139fd8();
@@ -45,18 +45,18 @@ b1:
     cls = *(s8 *)(data_ov004_0213e0c8.p + i * 0x118 + 0x127);
     if (cls == 0x20) {
         a = func_020b59a8(1, 0, 0x57);
-        b = func_020b59a8(1, 0, 0x53);
+        x = func_020b59a8(1, 0, 0x53);
     } else {
-        u = *(u8 *)(*(u8 **)(data_ov004_0213e0c8.p + 0x958) + cls * 0x30 + 0x2d);
-        a = func_020b59a8(0, u, 0x58);
-        b = func_020b59a8(0, u, 0x55);
+        x = *(u8 *)(*(u8 **)(data_ov004_0213e0c8.p + 0x958) + cls * 0x30 + 0x2d);
+        a = func_020b59a8(0, x, 0x58);
+        x = func_020b59a8(0, x, 0x55);
     }
-    hnd = func_ov004_0213374c(b, a);
-    off = i * 12;
-    *(s32 *)((u8 *)e + off + 8) = hnd;
-    func_ov004_0213398c(hnd, (s16)(((u32)((u32)i + 1) << 31 >> 28) + 10), (s16)((u32)i * 0x1a + 0x22), (s16)((u32)i * 200 + (u32)base));
-    func_ov004_0213399c(hnd, i + 0x15);
-    func_ov004_021338ec(hnd, *(u16 *)((u8 *)e + off), 2, 0, 1);
+    x = func_ov004_0213374c(x, a);
+    a = i * 12;
+    *(s32 *)((u8 *)e + a + 8) = x;
+    func_ov004_0213398c(x, (s16)(((u32)(i + 1) << 31 >> 28) + 10), (s16)(i * 0x1a + 0x22), (s16)(i * 200 + base));
+    func_ov004_0213399c(x, i + 0x15);
+    func_ov004_021338ec(x, *(u16 *)((u8 *)e + a), 2, 0, 1);
     i++;
 c1:
     if (i < func_020e8b6c()) goto b1;
@@ -65,7 +65,7 @@ c1:
         i = 0;
         goto c2;
 b2:
-        if (func_ov004_02133978(*(s32 *)((u8 *)(e + i) + 8)) == 1) cnt++;
+        if (func_ov004_02133978(e[i].e) == 1) cnt++;
         i++;
 c2:
         if (i < func_020e8b6c()) goto b2;

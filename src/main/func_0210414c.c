@@ -30,16 +30,16 @@ void func_0210414c(void)
     if (a == 0 || b == 0) return;
     m = func_020978fc();
     if (m == 0) return;
+    i = 0;
     lim = (m + 1) / 2 - 1;
     tc = (const u8 *)data_0211e776;
     tb = (const u8 *)data_0211e778;
     ta = (const u8 *)data_0211e77a;
-    i = 0;
     goto c1;
 b1:
     if (i > lim) {
         off = i * 6;
-        dst = (i & 1) ? b : a;
+        dst = (i & 1) == 0 ? a : b;
         j = 0;
         goto c2;
 b2:
@@ -58,8 +58,9 @@ c1:
     i = 0;
     k = (m - 1) / 2;
     if (k & 1) a = b;
-    off = k * 6;
+    tc = (const u8 *)data_0211e778;
     dst = a;
+    tb = (const u8 *)data_0211e77a;
     j = 0;
     goto c3;
 b3:
@@ -67,13 +68,13 @@ b3:
     goto c4;
 b4:
     {
-        u16 *q = (u16 *)dst + (T(data_0211e776, off) + i * 32 + j);
+        u16 *q = (u16 *)dst + (T(data_0211e776, k * 6) + i * 32 + j);
         *q = (*q & 0xfff) | 0xf000;
         j++;
     }
 c4:
-    if (j < T(data_0211e778, off)) goto b4;
+    if (j < T(tc, k * 6)) goto b4;
     i++;
 c3:
-    if (i < T(data_0211e77a, off)) goto b3;
+    if (i < T(tb, k * 6)) goto b3;
 }

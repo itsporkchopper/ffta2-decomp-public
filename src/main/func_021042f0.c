@@ -36,6 +36,7 @@ extern void func_02102a88(s32 a, u8 *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h
 extern void func_02102d24(void);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 void func_021042f0(W *w)
 {
     s32 i;
@@ -137,7 +138,6 @@ top:
     func_02101d4c(data_021322a8);
     func_0210289c(data_02132280);
     data_02132208.f8 = 1;
-    m = (u8)(m / 50);
     neg = -1;
     one = 1;
     goto c2;
@@ -145,8 +145,8 @@ b2:
     func_02102a44(0, neg);
     func_02103f00();
     func_02103e7c();
-    n = m;
-    if ((u32)m > 5) n = 5;
+    n = (u8)(m / 50);
+    if ((u32)n > 5) n = 5;
     if (n != 0) func_02102a88(neg, U(data_02132280, 0xc) + (n - 1) * 8, 0x80, 0x60, 0, one, neg, 0);
     func_02102d24();
     w->wait(1);

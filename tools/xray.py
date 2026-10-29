@@ -17,6 +17,12 @@ one gets.
                                way round and which key decided it
     xray.py slots FUNC [SRC]   each stack slot: our variable there and the
                                ROM's offset at the same instructions
+    xray.py whatif FUNC [SRC] [--order a,b,c] [--at x=N] [--late a,b] [--drop a:b] [--merge a:b]
+                               several what-ifs at once (names or vN): --order
+                               gives those vregs their numbers in that order
+                               (first lowest), --at puts one at scan position N
+                               (fractions sit between two); prints what each
+                               vreg gets against the ROM
     xray.py passes FUNC [SRC]  every coloring pass, the spilled ones too, with
                                the spill picks (cost, degree) and what
                                was spilled
@@ -474,13 +480,18 @@ def run(func: str, src: Path | None, all_passes: bool = False):
     from match import CC_FLAGS, compiler_for, include_dirs, load_symbols, source_path
     if compiler_for(func) != "2.0/sp1p5":
         sys.exit(f"xray: {func} builds with mwccarm {compiler_for(func)}; the hook knows only 2.0/sp1p5")
-    sym = load_symbols()[func]
+    # A function outside symbols.txt (a compiler experiment) needs its
+    # SRC; it is ARM unless the file is .thumb.c. Only commands that
+    # compare with the ROM need a real symbol.
+    sym = load_symbols().get(func)
+    if sym is None and src is None:
+        sys.exit(f"xray: {func} is not in symbols.txt; give its source file")
     path = src or source_path(sym)
     exe = out_dir() / "mwccarm.exe"
     if not exe.exists():
         build()
     flags = " ".join(CC_FLAGS).split() + [x for d in include_dirs() for x in ("-i", str(ROOT / d))]
-    if sym.mode == "thumb":
+    if (sym.mode == "thumb") if sym is not None else str(path).endswith(".thumb.c"):
         flags.append("-thumb")
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
@@ -908,6 +919,17 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
     return 0
 
 
+# Scheduler rank (0x4febf0; docs/research/mwccarm-first-schedule.md): the
+# opcode descriptor's flag 0x10 (copies) gives 0, else flag 2 (loads) 3,
+# else the register operands decide.
+RANK_NAMES = {0: "copy", 1: "no register write", 2: "reads and writes registers", 3: "load",
+              4: "writes without reading, e.g. a constant"}
+
+
+def rank_name(r) -> str:
+    return f"{r} ({RANK_NAMES[r]})" if r in RANK_NAMES else str(r)
+
+
 def why(d: dict, x: dict, y: dict, *, coloring: bool) -> str:
     """Why selectinstruction (0x4ff590) took x over y at decision d."""
     c = d["cycle"]
@@ -922,7 +944,7 @@ def why(d: dict, x: dict, y: dict, *, coloring: bool) -> str:
     if x["height"] != y["height"]:
         return f"it is higher on the critical path (height {x['height']} > {y['height']})"
     if coloring and x["rank"] != y["rank"]:
-        return f"lower opcode rank ({x['rank']} < {y['rank']})"
+        return f"lower opcode rank ({rank_name(x['rank'])} < {rank_name(y['rank'])})"
     return "all active keys equal; it comes first in current program order"
 
 
@@ -943,6 +965,13 @@ def sched_summary(func: str, src: Path | None = None) -> str:
             if at is None:
                 return f"{n} inverted pair(s); first {first!r} before {second!r}"
             reason = lines[at].split(": ", 1)[1]
+            nxt = lines[at + 2] if at + 2 < len(lines) else ""
+            if "first schedule's" in nxt and ": " in nxt:
+                pick = nxt.split(": ", 1)[1]
+                reason += ("; the first schedule tied too (code generation order)"
+                           if "all active keys equal" in pick else "; set by the first schedule: " + pick)
+            elif "no schedule before allocation" in nxt or "different blocks" in nxt:
+                reason += "; " + nxt.strip().split(": ")[0]
             if reason.endswith("its predecessors:"):
                 late = [l.strip() for l in lines[at + 1:at + 8] if l.startswith("  ") and
                         ("too late" in l or "not picked yet" in l)]
@@ -1035,6 +1064,69 @@ def after_allocation(block: dict, args: dict) -> list:
                          {p: dag[p]["cycles"] for p in order})
 
 
+def propagation_off(path: Path, func: str) -> bool:
+    """Whether the last opt_propagation pragma before FUNC's definition
+    turns it off."""
+    try:
+        text = path.read_text()
+    except OSError:
+        return False
+    m = re.search(rf"^[^\n#]*\b{re.escape(func)}\s*\([^;]*$", text, re.M)
+    head = text[:m.start()] if m else text
+    last = re.findall(r"^\s*#\s*pragma\s+opt_propagation\s+(on|off|reset)\b", head, re.M)
+    return bool(last) and last[-1] == "off"
+
+
+def first_pass_order(final, b: dict, xp: int, yp: int, name, propagation_off: bool = False) -> None:
+    """For an after-allocation tie kept in program order: how the first
+    (before allocation) schedule of the pair's block put them in that
+    order, since its output is the program order the tie falls back to."""
+    k = next(i for i, r in enumerate(final.blocks) if r is b)
+    pre = next((r for r in reversed(final.blocks[:k]) if r["coloring"] and xp in r["order"]), None)
+    if pre is None:
+        print("  the first was in no schedule before allocation: allocation added it (in the drafts "
+              "surveyed, a spill store or a stack-slot address 'add rN, sp, #K')")
+        return
+    if yp not in pre["order"]:
+        print("  the program order it falls back to comes from the first schedule, where the two were in "
+              "different blocks (merged later): their blocks' order decides it")
+        return
+    # Only picks among two or more ready instructions are dumped.
+    d = next((r for r in pre["decisions"] if r["chosen"] == xp), None)
+    x = d and next(c for c in d["cands"] if c["ptr"] == xp)
+    y = d and next((c for c in d["cands"] if c["ptr"] == yp), None)
+    print("  that program order is the first schedule's (before allocation)"
+          + (f", cycle {d['cycle']}: " if d else ": "), end="")
+    if y:
+        reason = why(d, x, y, coloring=True)
+        print(f"both ready; took the first because {reason}")
+        keys = ("latest", "uncovers", "height", "rank")
+        print("    keys " + "/".join(keys) + ": " + "/".join(str(x[k]) for k in keys) +
+              " vs " + "/".join(str(y[k]) for k in keys))
+        if reason.startswith("all active keys equal"):
+            if propagation_off:
+                print("    a tie there too, in the order the statements make them: this draft has "
+                      "opt_propagation off, under which swapping two such statements swapped them in "
+                      "func_0204e4ac and func_020866b4")
+            else:
+                print("    a tie there too: with opt_propagation on, a value's defining expression can be "
+                      "substituted at its uses and the assignment removed, so statement order may not reach "
+                      "the scheduler (func_020866b4: swaps changed nothing; with propagation off they did; "
+                      "docs/research/mwccarm-first-schedule.md)")
+    else:
+        print("the second was not ready yet" + ("" if d else " (the first was the only ready instruction)"))
+    dag = pre["dag"]
+    for label, p in (("first", xp), ("second", yp)):
+        outs = dag.get(p, {}).get("succ", [])
+        print(f"    {label} in that schedule: height {dag.get(p, {}).get('height')}")
+        for q, lat in outs:
+            print(f"      before {name(q)}  (latency {lat})")
+    gone = [p for p in pre["order"] if p not in b["order"] and "removed" in name(p)]
+    if gone:
+        print(f"    {len(gone)} of that block's instructions were removed before the final code (a copy "
+              "coalesced away, a peephole); removing one is what scheduled the block again")
+
+
 def sched_report(func: str, src: Path | None) -> int:
     """For each scheduled block: the first pair of instructions our
     schedule puts in the opposite order to the ROM, and why the scheduler
@@ -1124,10 +1216,13 @@ def sched_report(func: str, src: Path | None) -> int:
         y = next((c for c in d["cands"] if c["ptr"] == yp), None)
         print(f"{'before' if b['coloring'] else 'after'} register allocation, cycle {d['cycle']}: ", end="")
         if y is not None:
-            print(f"both ready; took the first because {why(d, x, y, coloring=bool(b['coloring']))}")
+            reason = why(d, x, y, coloring=bool(b['coloring']))
+            print(f"both ready; took the first because {reason}")
             keys = ("latest", "uncovers", "height") + (("rank",) if b["coloring"] else ())
             print("  keys " + "/".join(keys) + ": " + "/".join(str(x[k]) for k in keys) +
                   " vs " + "/".join(str(y[k]) for k in keys))
+            if not b["coloring"] and reason.startswith("all active keys equal"):
+                first_pass_order(final, b, xp, yp, name, propagation_off(path, func))
         else:
             dag = b["dag"]
             preds = [(p, lat) for p, n in dag.items() for s2, lat in n["succ"] if s2 == yp]
@@ -1338,6 +1433,74 @@ def compiler_for_func(func: str) -> str:
     return compiler_for(func)
 
 
+def resolve_vreg(p: Pass, name: str) -> int:
+    """A vreg by number (`v123`) or by its variable's name (unique)."""
+    if re.fullmatch(r"v\d+", name):
+        v = int(name[1:])
+        if v not in p.nodes:
+            raise SystemExit(f"xray: no live-range node v{v}")
+        return v
+    hits = sorted(v for v, n in p.nodes.items() if n["name"] == name)
+    if len(hits) != 1:
+        raise SystemExit(f"xray: {name!r} is " + (", ".join(f"v{v}" for v in hits) or "no vreg") +
+                         "; name it as vN")
+    return hits[0]
+
+
+def whatif_report(func: str, src: Path | None, args: list) -> int:
+    """Several what-ifs at once on the dumped graph: --order a,b,c gives
+    those vregs their current numbers in that order (a lowest); --at x=N
+    puts x at scan position N (a fraction sits between two vregs);
+    --late a,b; --drop a:b,c:d; --merge a:b (one variable, numbered as a)."""
+    number, late, drop, merges = {}, set(), set(), []
+    path, sym, ps, final, _ = run(func, src)
+    p = ps[-1]
+    votes, _, _, _ = rom_votes(func, src, p, final)
+    want = {v: c.most_common(1)[0][0] for v, c in votes.items()}
+    i = 0
+    while i < len(args):
+        opt = args[i]
+        val = args[i + 1] if i + 1 < len(args) else ""
+        if opt == "--order":
+            vs = [resolve_vreg(p, x) for x in val.split(",")]
+            for v, slot in zip(vs, sorted(vs)):
+                number[v] = slot
+        elif opt == "--at":
+            x, n = val.split("=")
+            number[resolve_vreg(p, x)] = float(n)
+        elif opt == "--late":
+            late |= {resolve_vreg(p, x) for x in val.split(",")}
+        elif opt == "--drop":
+            for e in val.split(","):
+                x, y = e.split(":")
+                drop.add(frozenset((resolve_vreg(p, x), resolve_vreg(p, y))))
+        elif opt == "--merge":
+            x, y = val.split(":")
+            merges.append((resolve_vreg(p, x), resolve_vreg(p, y)))
+        else:
+            raise SystemExit(f"xray: unknown option {opt}")
+        i += 2
+    q = p
+    for a, b in merges:
+        q = merged(q, a, b)
+        number.setdefault(a, a)
+    _, base = simulate(p)
+    actual = {v: c for v, (c, f) in p.color.items()}
+    simok = all(base.get(v) == actual[v] for v in base)
+    _, col = simulate(q, number or None, drop, late=late)
+    for a, b in merges:
+        col[b] = col.get(a)
+    before, after = mismatches(actual, want), mismatches(col, want)
+    print(f"{func}: {len(before)} vreg(s) in a different register from the ROM; with these what-ifs "
+          f"{len(after)}" + ("" if simok else " (the simulation does not reproduce the compiler here)"))
+    for v in sorted(set(want) | set(col)):
+        if actual.get(v) != col.get(v) or v in after:
+            mark = "ok" if col.get(v) == want.get(v) else "<-"
+            print(f"  v{v} {p.nodes[v]['name'] or '(temp)'}: {rname(actual.get(v))} -> {rname(col.get(v))}, "
+                  f"ROM {rname(want[v]) if v in want else '?'}  {mark}")
+    return 0 if not after else 1
+
+
 def main() -> int:
     a = sys.argv[1:]
     if not a or a[0] in ("-h", "--help"):
@@ -1357,6 +1520,12 @@ def main() -> int:
         return slots_report(a[1], Path(a[2]) if len(a) > 2 else None)
     if a[0] == "passes":
         return passes_report(a[1], Path(a[2]) if len(a) > 2 else None)
+    if a[0] == "whatif":
+        rest = a[2:]
+        src = None
+        if rest and not rest[0].startswith("--"):
+            src, rest = Path(rest[0]), rest[1:]
+        return whatif_report(a[1], src, rest)
     show_all = "--all" in a
     fast = "--fast" in a
     a = [x for x in a if x not in ("--all", "--fast")]

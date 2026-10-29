@@ -1,4 +1,6 @@
 #include "types.h"
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 
 typedef struct W { u8 pad[0x9c]; u8 f0 : 1; u8 f1 : 1; u8 f2 : 1; u8 f3 : 1; u8 f4 : 1; u8 f5 : 1; } W;
@@ -20,31 +22,30 @@ extern void func_020d0c20(u32 a, u32 b);
 
 void func_ov003_0213b054(void)
 {
-    s32 dummy_;
-    u32 r9;
     s32 r5;
     s32 r6;
     s32 r7;
     s32 r8;
-    P *p;
+    u32 r9;
     s32 t;
+    P *p;
     u8 *f;
-    volatile s32 neg;
-    u8 * volatile row;
-    volatile s32 j;
-    volatile s32 sel;
-    W * volatile base;
-    volatile s32 i;
+    s32 neg;
+    u8 *row;
+    s32 j;
+    s32 sel;
+    W *base;
+    s32 i;
     base = func_020e89a0();
     i = 0;
     goto icond;
 ibody:
     j = 0;
-    row = (u8 *)base + i * 5;
     neg = -1;
     goto jcond;
 jbody:
-    r6 = (s8)row[j + 0x74];
+    row = (u8 *)base + i * 5;
+    r6 = (s8)(row + j)[0x74];
     if (r6 == 0) goto inext;
     switch (func_020cb7a8(i)[0]) {
     case 2:
@@ -126,9 +127,9 @@ inext:
 icond:
     if (i < 8) goto ibody;
     j = 0;
-    f = (u8 *)base + 0x6c;
     goto c1;
 b1:
+    f = (u8 *)base + 0x6c;
     t = f[j];
     if (t & 2) f[j] = t | 1;
     j++;
@@ -158,9 +159,9 @@ c1:
         }
     }
     j = 0;
-    f = (u8 *)base + 0x6c;
     goto c2;
 b2:
+    f = (u8 *)base + 0x6c;
     t = f[j];
     if (t & 2) f[j] = t & ~1;
     j++;

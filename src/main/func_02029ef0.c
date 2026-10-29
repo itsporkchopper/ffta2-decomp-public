@@ -234,7 +234,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
             u8 cnt = 0;
             s32 i;
             s32 base;
-            s32 minx, maxx, miny, maxy, maxz;
+            s32 minx; s16 maxx; s32 miny, maxy, maxz;
             s16 sx, sy, sz;
             base = func_020672ec();
             base += 0x1b8;

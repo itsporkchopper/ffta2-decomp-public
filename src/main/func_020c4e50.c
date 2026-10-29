@@ -5,8 +5,8 @@ typedef struct { u8 f[8]; } E;
 typedef struct { u8 x, y; } Pr;
 
 extern s32 func_020b5424(u32 a, u32 b);
-extern s32 func_020c0300(u32 a, u32 b, u32 x, u32 y);
-extern u8 *func_020c2910(S *s, u32 x, u32 y);
+extern s32 func_020c0300(u32 a, u32 b, u8 x, u8 y);
+extern u8 *func_020c2910(S *s, u8 x, u8 y);
 extern E *func_020c4bec(S *s);
 extern u32 func_0201eb88(u32 a);
 
@@ -17,9 +17,9 @@ s32 func_020c4e50(S *s, u32 b, u32 c)
     E *e;
     u8 *q;
     u8 jj;
-    u8 uy;
     s32 i;
     u8 ux;
+    u8 uy;
     s32 j;
     ux = func_020b5424(c, 0x2e);
     uy = func_020b5424(c, 0x2f);

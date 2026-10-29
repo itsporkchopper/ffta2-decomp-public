@@ -91,14 +91,14 @@ static inline void Scale(s32 x, s32 y, s32 z) { REG(0x400046c) = x; REG(0x400046
 void func_020e72e0(A *a)
 {
     u32 hs[3];
-    volatile u32 b54[3];
+    u32 b54[3];
     void *b48[3];
     struct { C3 c; s16 y3c; s16 x3e; s16 bf[4]; } L;
     s32 i;
     s32 ok;
     s32 red, green, blue;
-    u32 h;
     u32 x;
+    u32 h;
     void *p;
     u32 b10;
     u32 q14;
@@ -146,8 +146,7 @@ void func_020e72e0(A *a)
     goto c1;
 b1:
     h = hs[i];
-    x = func_0201fea0(h);
-    b54[i] = x;
+    x = b54[i] = func_0201fea0(h);
     b48[i] = func_02086094(5, x);
     func_0201ff60(h, b48[i], x);
     i++;

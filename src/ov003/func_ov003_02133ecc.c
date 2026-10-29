@@ -1,6 +1,7 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+#pragma opt_propagation off
 #pragma opt_loop_invariants off
 
 typedef struct {
@@ -31,13 +32,14 @@ extern void func_ov003_02133e80(E *, s32);
 
 void func_ov003_02133ecc(void)
 {
-    s32 fl;
-    s32 k;
     E *e;
     u32 n;
-    s32 j;
     G *g;
     s32 i;
+    s32 z2;
+    s32 one;
+    s32 a;
+    s32 j;
 
     g = func_020e89a0();
     g->f9c &= ~2;
@@ -54,57 +56,58 @@ b1:
     i++;
 c1:
     if (i < 0x15) goto b1;
-    i = 0;
+    j = 0;
     goto c2;
 b2:
-    j = 0;
+    i = 0;
     goto c3;
 b3:
-    g->tab[i][j] = 0;
-    j++;
-c3:
-    if (j < 5) goto b3;
+    g->tab[j][i] = 0;
     i++;
+c3:
+    if (i < 5) goto b3;
+    j++;
 c2:
-    if (i < 8) goto b2;
+    if (j < 8) goto b2;
     n = func_020d3a5c();
-    i = 0;
+    one = 1;
+    i = z2 = 0;
     goto c4;
 b4:
-    fl = 0;
+    a = 0;
     e = func_020cb7a8(i);
     if (e->b0 != 0) {
         if (e->h2 != 0) {
-            if (n >= e->h2) fl = 1;
+            if (n >= e->h2) a = one;
         }
         if (e->b1 != 0) {
-            if (func_020cad30(e->b1) != 0) fl |= 1;
+            if (func_020cad30(e->b1) != 0) a = 1;
         }
     }
-    if (fl != 0) {
+    if (a != 0) {
         func_ov003_02133e80(e, i);
-        k = 0;
+        a = z2;
         if (e->b8 != 0) {
             if (func_020cad30(e->b8) != 0) {
-                k = 1;
                 g->tab[i][0] = e->b8;
+                a++;
             }
         }
         if (e->b9 != 0) {
             if (func_020cad30(e->b9) != 0) {
-                g->tab[i][k] = e->b9;
-                k++;
+                g->tab[i][a] = e->b9;
+                a++;
             }
         }
         if (e->ba != 0) {
             if (func_020cad30(e->ba) != 0) {
-                g->tab[i][k] = e->ba;
-                k++;
+                g->tab[i][a] = e->ba;
+                a++;
             }
         }
         if (e->bb != 0) {
             if (func_020cad30(e->bb) != 0) {
-                g->tab[i][k] = e->bb;
+                g->tab[i][a] = e->bb;
             }
         }
     }

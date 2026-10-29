@@ -21,7 +21,7 @@ static inline void G3_Vtx(s16 x, s16 y, s16 z) { REG(0x400048c) = (u32)(u16)x | 
 
 extern u8 data_0211c390[];
 extern struct { u16 a; u16 b; } data_021299e0;
-extern const s16 data_02114774[];
+extern const s16 data_02114774[8192];
 extern u8 *func_020a370c(void *p);
 extern u16 *func_020a38e8(u8 *p, s32 n);
 extern s32 func_020a37dc(u8 *p, s32 n);
@@ -47,6 +47,9 @@ void func_0204f6c0(O *o, s32 a1, s32 a2)
     u32 w38;
     u32 h12;
     u32 r;
+    u32 S0, T0, S1, T1;
+    s32 tx;
+    s32 ty;
 
     g = func_020a370c(data_0211c390);
     t = func_020a38e8(g, 2);
@@ -74,17 +77,23 @@ void func_0204f6c0(O *o, s32 a1, s32 a2)
     ang = data_021299e0.b;
     sn = data_02114774[(ang >> 4) * 2];
     v = (s32)(((s64)(sn + 0x1000) * 0x1800 + 0x800) >> 12);
-    R(0x4000470) = c + (o->f10 + ((s32)o->f14 - off - 0x14) / 2) - (z >> 13);
-    R(0x4000470) = o->f12 + 0x32 + ((v >> 12) & 0xff);
+    tx = c + (o->f10 + ((s32)o->f14 - off - 0x14) / 2) - (z >> 13);
+    ty = o->f12 + 0x32 + ((v >> 12) & 0xff);
+    R(0x4000470) = tx;
+    R(0x4000470) = ty;
     R(0x4000470) = 0x800 - 0x990;
     R(0x4000500) = 1;
-    G3_TexCoord(x, y);
+    S0 = (u16)(s16)(x >> 8);
+    T0 = (u16)(s16)(y >> 8);
+    S1 = (u16)(s16)((x + z) >> 8);
+    T1 = (u16)(s16)((y + (w << 12)) >> 8);
+    R(0x4000488) = S0 | (T0 << 16);
     G3_Vtx(0, 0, 0);
-    G3_TexCoord(x, y + (w << 12));
+    R(0x4000488) = S0 | (T1 << 16);
     G3_Vtx(0, 16, 0);
-    G3_TexCoord(x + z, y + (w << 12));
+    R(0x4000488) = S1 | (T1 << 16);
     G3_Vtx(16, 16, 0);
-    G3_TexCoord(x + z, y);
+    R(0x4000488) = S1 | (T0 << 16);
     G3_Vtx(16, 0, 0);
     R(0x4000504) = 0;
     R(0x4000448) = 1;
