@@ -409,23 +409,23 @@ runs, so turn both off to stop it.
 
 ### Mul- or lsl-indexed table loops
 
-- Recompute an inner array field directly instead of using an outer
-  element pointer: `arr[i].f10[j]`, not `ep->f10[j]` (func_02072af0, SR,
-  propagation and LI off).
+- Recompute an inner array field directly, not via an element pointer:
+  `arr[i].f10[j]`, not `ep->f10[j]` (func_02072af0, SR, prop, LI off).
 - A 2D cell array may need a flat element struct and direct field
   indexing: `Cell { s16 x; u16 b0 : 1; }`, `o.v[j][i]`, SR and LI off
   (func_0208e49c).
 - To keep the byte offset saved and the element pointer in a scratch
   register, spell a four-byte copy as `u32 off = (u32)i * 4; E *to =
   (E *)((u8 *)p + off); *to = to[1];` (or `to[-1]`): func_020f1f18 with
-  lifetimes, LI and SR off; its counts keep the offset bounded.
-- Keep `lsl #N` / `mul` indexing: `#pragma opt_strength_reduction off`
-  plus the goto form (every such loop in ov012).
+  lifetimes, LI and SR off.
+- Keep `mul` indexing: SR off, or `(long)i`/`(unsigned long)i` (other
+  sign) at each product. `[rB,rI,lsl #k]`/`lsl`+`ldrh` is `base[i]`
+  with 2^k elements, never reduced on ARM: no SR off needed.
 - Base/mul register swap (func_020237fc): repeated `tab[i].x` instead of
   a pointer; the base inline, `*(u16 *)((u8 *)q + 0x66 + i * 0x38)`, with
   propagation off; test `data.t[i].a` then `e = &data.t[i]`, lifetimes +
   propagation off.
-- A repeated `i*stride` mul being CSEd: `ents[(u32)i].f`. Raw
+- A repeated `i*stride` mul CSEd: `ents[(u32)i].f`. Raw
   offsets as a typed array (`E e[6]; e[i].busy`) under lifetimes + LI +
   SR off. A store after a call recomputing `i*stride`: compute
   `void **pp = (void **)(base + i * K)` before the call, `*pp = 0` after,
@@ -434,8 +434,7 @@ runs, so turn both off to stop it.
   `kk = i * 6;`, then `*(s16 *)((u8 *)&pb[0].F + kk) = ...` (func_02034164).
 - `i` in a lower register than the mul result (func_02031c98): a zero
   local stored in the body and re-set to 0 in the loop test before each
-  iteration, `if (i < 2) { z1 = 0; goto body; }`, as sibling
-  func_02032bb8 does.
+  iteration, `if (i < 2) { z1 = 0; goto body; }` (func_02032bb8).
 
 ### Instruction order (scheduling)
 
