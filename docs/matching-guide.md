@@ -419,8 +419,8 @@ runs, so turn both off to stop it.
   (E *)((u8 *)p + off); *to = to[1];` (or `to[-1]`): func_020f1f18 with
   lifetimes, LI and SR off.
 - Keep `mul` indexing: SR off, or `(long)i`/`(unsigned long)i` (other
-  sign) at each product. `[rB,rI,lsl #k]`/`lsl`+`ldrh` is `base[i]`
-  with 2^k elements, never reduced on ARM: no SR off needed.
+  sign) at each product or index (11/11). `[rB,rI,lsl #k]`/`lsl`+`ldrh` is `base[i]`
+  with 2^k elements, never reduced on ARM: no SR off.
 - Base/mul register swap (func_020237fc): repeated `tab[i].x` instead of
   a pointer; the base inline, `*(u16 *)((u8 *)q + 0x66 + i * 0x38)`, with
   propagation off; test `data.t[i].a` then `e = &data.t[i]`, lifetimes +
