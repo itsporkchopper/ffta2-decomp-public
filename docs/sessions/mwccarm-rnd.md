@@ -5,33 +5,36 @@
 - Public docs only; compiler source/evidence private; preserve ALL untracked files.
 - No game compiles/scores/matching/adoption/config/ROM builds/pushes/game fixtures.
 
-Q3 CLOSED LOCAL NEGATIVE / STOP:
-- IGN.flagsU16+2c/stride0x36 is distinct from PCode.primaryU32+c.
-- Approved FOURroots50b5e0/50b260/50b170/50b4a0:323instructions/cap600,
-  11CALLs/59branches/4RET,22typedstores,nineIGNflagORs (4/8,10/20,40).
-- No direct8000producer/wholeflagcopy identified. Existing8000 preserved.
-  Eight externalcall sites/initialization/alias effects remain unknown.
-- No globalabsence/unreachability/Cmeaning/sourceconstruct claim. No widening.
-  Claude15:12 says REPORT+STOP; he picks next question. No body tasks active.
-- New public mwccarm-spill-flag8000.md passes THREEactualtextreviews7231dcb5.
-- Private finalarchive evidence/spill-flag8000-stageb-v1:127pinsc0fa6b3f,
-  rootoriginalPE/CFG/22storematrix/publicbinding replayPASS. Native7dab0a1d,
-  source45c1617d,proof8245f1c1; mandatorywording8e50b931 preserved separately.
-- PCode.prev+4 isbackward; noSTANDALONEbyte2dstore, U16ORwritesbothbytes.
-  StaleEBX/nullInfo/extraArg20skip preserved; no normalization of valuepaths.
-- Plan+GOprivate0fcdc76. Q3 ZEROtargets/models/sourcevariants/gamecapture reads.
+ACTIVE Q4:
+- Additional single-definition @N optimizer Objects before codegen temps,
+  beyond knownfrontendCSE/loophoist/two-reachingdefs. Producer/IR/Cgate+witness.
+- DistinguishUID/name/Object/VarRecord/vreg; @name alone isnotproducerproof.
+- Claude15:37 approved SINGLEroot581d00cap100;52instr/6CALL/5branches/1RET.
+  Private12107e0/plan6465fff1/native27f1f718/proof7b602f5c/staticGO4b62c0b5.
+  Native/sourceauditONLYthatbody,SELF+externalhelpers inputs; no545fb0expansion.
+- Prelim genericmaterialization ispositive, but single-def/sourcegate/survival
+  remainunproved; finalstaticpackets pending. No automaticwidening onnegative.
+- Separateacceptedinline4a1eb0materialization canprefixassign/rename/prepend
+  usedformalclone (preservedUID); actualsingle-def/GPRsurvival needfreshwitness.
+- ONEmechanismCsource authored/pinnedBEFOREexecution inprivate7403e49,
+  inline-single-definition-object-v1/source/inline_parameter.c SHA53fa4de8.
+  Unsignedinlineformalobserved+returned; calleropaqueproduce(seed); no padding.
+- Proposedprobe2initialcalls +max1observerrepair,total3. ZEROQ4targets/harnessGO.
+  No sourcevariants. Root/proofABI/fullstate/allowlist/budget/wholeELFpreflight
+  requiredbeforetarget; sourceorigin/planimmutable, clarificationseparate.
+- Mustobserveactual6090670 caller/clone/prefix vs costvisits/helperprocedure,
+  actualObject/VarRecord/GPR/one-defphase; sourceinitializationisnotpostIROproof.
 
-Earlier delivered:
-- Q2 c8f1761a landed: fixedpostRAcycle12inputs forceheight5over4; source-like
-  ROMorder doesNOTprove noreschedule. Missingactualowner/history/readyinputs.
-  Private0cff5ef/archive35pinsf46e434e rootreplayPASS; no sourcefix proved.
-- Q1 15d86dee landed: trueRAinsert clearsactualowner8; conditionaldistinctreceiver
-  merge canpreserve8 ifnoreceiverdelete/laterinvalidator, positiveunobserved.
-- FOURneutralcompiler calls STOP (2wholeELFpairs), no repairs/morevariants.
-  Volatilebulkhome count1flags5 COUNTskip; bothcases ZEROactualschedules.
-  Private012934d/archive153pins56af6a7a PASS; no code-neutral sourcefix.
+Delivered checkpoints:
+- Q3public1d4380b5 landedmain373315fd/privatefe23046. Fourroots323instr local
+  negativeIGN8000producer; externalinit/alias unknown. Q3STOPPED,no widening.
+  Finalarchive127pinsc0fa6b3f/rootPASS; mandatorywordingcorrectionsseparate.
+- Q2c8f1761a landed/private0cff5ef; fixedpostRAchoiceheight5wins4, ROMorder
+  doesNOTprove noreschedule. No unchanged-output sourcefix established.
+- Q115d86dee landed/private012934d; FOURcompiler calls STOP,2wholeELFpairs.
+  Volatilebulkhome count1skip/noactualschedules; no code-neutralfixwitness.
 
 Preserved scope:
-- Historicalcaptures originUNVERIFIED, excluded; preserve captured-01/02/allfiles.
+- HistoricalsourceoriginUNVERIFIED captures excluded; preserve captured-01/02.
 - 18callbacks/catalog/lineage delivered; ARM589610/620 UNSTARTED/DEFERRED.
 - Full task2 source/IR/alias/frame/spill/lifetime predictor remains incomplete.
