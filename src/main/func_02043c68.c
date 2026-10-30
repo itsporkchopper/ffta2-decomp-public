@@ -52,7 +52,7 @@ BOOL func_02043c68(Q *out, Q *a, Q *b, s32 t) {
     wb = func_02002b60(sn(FM(t, ang)), sa);
     out->x = FMm(a->x, wa) + FM(bx, wb);
     wb64 = wb;
-    out->y = FM(a->y, wa) + FM(by, wb);
+    out->y = FMm(a->y, wa) + FM(by, wb);
     wa64 = wa;
     out->z = FM(a->z, wa) + FM(bz, wb);
     out->w = ((s32)(((s64)a->w * wa64 + 0x800) >> 12)) + FM64(bw, wb64);
