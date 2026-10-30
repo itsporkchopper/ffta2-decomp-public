@@ -42,7 +42,9 @@ used only as counterfactuals. "Identical" means equal `.text` bytes and equal
   opposite-signedness cast at every product or index site (all 11 drafts
   tried); a pointer-read loop bound kept in the loop is a `volatile` count
   field (two drafts, "Loop invariants off"); a 0-first flag is an else-if
-  chain into one variable (two drafts, "A boolean flag set 0 first"); a
+  chain into one variable (two drafts, "A boolean flag set 0 first"), or
+  `if (c) return 0; return 1;` in a block entered by exactly two edges
+  (func_02061488; fixtures); a
   stale stack load is a never-true self-test (func_02044748) or zero
   identity (5 of 8 drafts), a matching device; the original spelling is
   not known ("A plain `-O4` spelling for the stale form"); an IRO skip is an
@@ -53,16 +55,21 @@ used only as counterfactuals. "Identical" means equal `.text` bytes and equal
   ("Op-assign or explicit form"); copies, `register`, `volatile` and `&e`
   for the stale form; every tried spelling of a lone 0-first diamond
   (fixtures at a function's start); CSE off's commuted operands, operand
-  order and named temps ("What CSE off changes"); hand-split webs for
-  lifetimes off; legacy `-opt` keywords.
+  order and named temps ("What CSE off changes"); the other order of a
+  commutative pair whose ROM left operand is the cheaper one (both orders
+  give the same bytes, "Propagation off when only order or registers
+  differ"); hand-split webs for lifetimes off; legacy `-opt` keywords.
 - **Negative results.** Most of propagation off's effect is order or
   registers (161 of 191 drafts without its ROM shapes still need it), and
   spellings fixed 7 of 373 expression-propagation cases ("Propagation off,
   on the game", "Propagation off when only order or registers differ");
-  lifetimes off has no game spelling, though 8 of 10 drafts that reuse no
-  variable match with it deleted ("Lifetimes off"); no ROM shape
-  separates the level-3 stack-argument breaks, so that takes a compile
-  ("Which extra acts in game code").
+  lifetimes off has no game spelling (a parameter's has one on fixtures;
+  a reused swap temp, the game's two read cases, has none), though 8 of
+  10 drafts that reuse no variable match with it deleted ("Lifetimes
+  off"); no ROM shape separates the level-3 stack-argument breaks, so
+  that takes a compile ("Which extra acts in game code"). On 80 unmatched
+  game drafts, xray and `match.py lines` found no difference that this
+  study's mechanisms explain ("The unmatched game drafts").
 
 ## Index by symptom
 
@@ -79,13 +86,14 @@ used only as counterfactuals. "Identical" means equal `.text` bytes and equal
 | late `ldrsh`/`ldrb` of a narrow stack argument | plain `-O4` (loop invariants) | "Pass 2 restores loop depths" |
 | stack argument reloaded after a call | CSE off (15 vs 6); also propagation off | "What CSE off changes" |
 | new value stored to an incoming slot (`str r1,[sp,#16]`) | lifetimes on, kept web weighs < 4; at `-O4` a fresh local | "Functions without loops" |
-| `ldr rX,[sp,#N]; str rX,[sp,#N]` | spill to its own slot at every level; leave the draft | same |
-| held `add rX,rB,#K` whose uses could absorb `K` (L-addr, ARM) | two-step pointer at level 3, or a pointer set on two paths | "Asm signs of a lower level", "Backend propagation iterations" |
+| `ldr rX,[sp,#N]; str rX,[sp,#N]`, later new values (`streq`) to the same slot | spill to its own slot at every level; leave the draft | same |
+| held `add rX,rB,#K` whose uses could absorb `K` (L-addr, ARM) | two-step pointer at level 3 (link variables reassigned, or each used twice), or a pointer set on two paths | "Asm signs of a lower level", "Backend propagation iterations", "Functions without loops" |
+| `mov rA,#1; add rA,rA,#1` feeding `rsb`/`mul` where `-O4` shifts | `x + x` left unfolded: level 3 (18 of 20 generated cases) | "Functions without loops" |
 | preheader `add rX,rB,#lo` + in-loop byte/word `[rX,#0x1xx]` op-store | field op-assign, one address-mode iteration: levels 1-3 with an add update; any level for `\|=`, `-=`, `--` | "A field offset split by one address-mode iteration" |
 | `add #0x100` + `[rX,#lo]`, or two adds low first + `[rX]` | high first: halfword/`ldrsb` or beyond-`0xfff` plain access, sub-struct pointer; two adds: halfword/`ldrsb` op-assign, byte/word update beyond `0xfff`, or level 0 | "Who holds the field address, and how it splits" |
 | stack base `add rX,sp,#K` recomputed per read | level 3 only with a register-freeing partner | "Stack-array bases" |
 | dead loop step kept (`add rP,rP,#size`, unread counter) | kept with stale depths (level 3); at `-O4` reuse the variable (fixtures) or the self-test | "Pass 2 restores loop depths" |
-| `mov<cc> rD,#0; mov<!cc> rD,#1` (0 first) | diamond not rebuilt: else-if chain into one variable (1 first is plain `-O4`'s rebuilt diamond) | "A boolean flag set 0 first" |
+| `mov<cc> rD,#0; mov<!cc> rD,#1` (0 first) | diamond not rebuilt: `if (c) return 0; return 1;` in a block entered by exactly two edges, a field stored in both arms, or an else-if chain into one variable (1 first is plain `-O4`'s rebuilt diamond) | "A boolean flag set 0 first" |
 | one copy hoisted above a single `cmp`, the other heading both arms | S1 single-case switch, case first (`bne`); S2 if another equal load moved too | "One copy hoisted after a single compare" |
 | both copies hoisted; after `cmp; cmpne` only the first | plain if/else; `&&`/`\|\|` chain | "Head copies of an if/else" |
 | loop counter in a low `@N` temp's register | pass-2 CSE merge (or a compare cast); pre-call element pointer with another index type, `(unsigned long)` compare | "Loop counters merged into `@N` temps" |
@@ -97,7 +105,9 @@ used only as counterfactuals. "Identical" means equal `.text` bytes and equal
 | `cmp rX,rX` + a conditional instruction | a re-test that never folds (one in the game) | "A plain `-O4` spelling for the stale form" |
 | right instructions, a few reordered in one long straight block | pass 2 moved the block split: try level 3 | "Pass 2 moves scheduling-block splits" |
 | order or registers only; operand order | single-use temps pasted, left-first walk; right-first: swap, kept statement, else propagation off | "Propagation off when only order or registers differ" |
-| folded constant updates, unmasked `lsr`, `s16` re-extend, `add rD,rLoad,rV` | op-assign spelling | "Op-assign or explicit form" |
+| `OP rd,rX,rY` operand order (`add and orr eor mul`, `cmp` of `==`/`!=`) | frontend cost swap: equal costs keep source order; X cheaper, both orders identical; X costlier, a named temp | same |
+| folded constant updates, unmasked `lsr`, `s16` re-extend after `asr` (constant shift: in a loop, an if-arm or prop off), `add rD,rLoad,rV` | op-assign spelling | "Op-assign or explicit form" |
+| `mov rC,rY` into a reused temp before its loop; or a register parameter copied at entry and moved back to `r0` | lifetimes off (all webs in one vreg); a parameter: keep it for the computed web | "What lifetimes off adds" |
 | pointer-read loop bound reloaded at every test | loop invariants off; a `volatile` field | "Loop invariants off" |
 | `mov rX,#K; rsb rX,rX,#0`; `umull` + `mla` | plain `-O4`, not propagation off | "Propagation off, on the game" |
 
@@ -452,8 +462,10 @@ at `hi`. Two adds low first + `[rX]` is a halfword or `ldrsb` op-assign,
 a byte/word update beyond `0xfff`, or level 0. func_02026fa0's preheader
 (`mov r7,#0; mov r6,#0x2000; add r5,r8,#0xeb; add r4,r8,#0x100`) fits:
 the byte `add` after the counter is `p->b1eb++` held by step 2, and `add
-r4,r8,#0x100` with `[r4,#0xe8]` is a halfword plain access, not `h++`
-(inferred, not checked on the draft).
+r4,r8,#0x100` with `[r4,#0xe8]` serves the halfword field, split high
+first. Checked on the draft (rnd): these come from `p->b1eb++` and the
+`p->h1e8` reads, `= 0` and `-= 2`, and `match.py lines` lists no
+difference on them; its remaining score is elsewhere.
 
 **Op-assign or explicit form** (16,360 generated functions: 15 lvalue
 kinds, four widths, 14 operators and inc/dec, five contexts, value used
@@ -476,9 +488,31 @@ lifetimes off never decide it. Where they differ:
   #c` with no mask (explicit: `asr #c; and #0xff`). `y = x++` sinks the
   increment past a call at levels 2-4; the explicit `y = x; x = x + 1;`
   sinks only at `-O4` with CSE on.
-- `s16` `x >>= c` on a register variable re-extends (`lsl #14; asr #16`
-  for `c` = 2; `asr; lsl #16; asr #16` for a variable); `x = x >> c`
-  gives a bare `asr`, under every setting.
+- `s16` `x >>= v` (variable `v`) on a register variable re-extends
+  (`asr; lsl #16; asr #16`; `s8` `#24`). A constant `x >>= c` re-extends
+  (`lsl #14; asr #16` for `c` = 2) only where self-assignment
+  propagation does not substitute it: in a loop, an if-arm, with several
+  reaching definitions, or with propagation off; in straight code with
+  propagation on it gives a bare `asr #c`. `x = x >> c`, `x = (s16)(x >>
+  c)` and `return x >> c` give a bare `asr` under every setting. Cause:
+  ExpandIR3 (`0x582dd0`) rewrites each statement with a tree matcher
+  (`0x585a00`: label `0x585090`, then reduce `0x585400`), whose
+  conversion action `0x584720` gives `(s16)((int)x >> k)` the narrow
+  operand and type when the shift's operand is a narrow integer of the
+  same signedness; codegen then has no conversion to narrow (`0x4f6a70`).
+  It also drops `& 0xff`/`& 0xffff` under a narrowing to that size. The
+  op-assign is expanded (`0x5830d0`, itself a reduce action) into fresh
+  nodes after labelling, which reduce does not revisit, so its
+  conversion narrows (inferred from the new nodes' state 0 and the
+  reduce code); the IRO substitution's conversion exists before
+  ExpandIR3 and folds. Not folded: `(x >> k) + 1` (shift not the
+  conversion's child); `u8`/`u16` `x >> k`, an `int` (signed) shift
+  (`asr; and #0xff`, either form); `<< + | ^` (both forms re-extend).
+  `x = (u32)x >> c` on `u8`/`u16` gives a bare `lsr`. Matcher: an
+  `s8`/`s16` value re-extended right after `asr` is `>>=` (or an
+  expression between shift and cast); a bare `asr` is `x = x >> c`, a
+  cast, a return or a straight-code constant `>>=`; a bare `lsr` on a
+  `u8`/`u16` is `(u32)x >> c` or a constant `>>=` read once (above).
 - A variable-index narrow element with a variable operand and `+ | & ^`:
   `p[k] op= v` gives `add rD,rLoad,rV`, the explicit form `add
   rD,rV,rLoad` (the front end swapped `p[k] + v`); registers only.
@@ -649,9 +683,27 @@ the usable cause is the second: declare the referenced extern or static
 In the ROM, the skip shows only in the SDK: 7 functions have nothing but
 unrotated `b test` loops inside the rotated SDK region (02009e18, 0200a0bc,
 0200f304, 0200f55c, 020102e4, 02010c58, WMi_InitCore); the skip explains
-4 (02009e18 and 020102e4 confirmed by rnd, 02010c58 and WMi_InitCore
-inferred), 0200a0bc's loop does not rotate anyway (rnd), and
-0200f304/0200f55c are unexplained. The ones that name a
+5 (02009e18 and 020102e4 confirmed by rnd, 0200f304 on fixtures,
+02010c58 and WMi_InitCore inferred), 0200a0bc's loop does not rotate
+anyway (rnd), and 0200f55c fits a skip but cannot show it: its 18
+instructions equal a skipped fixture and also goto, `optimize_for_size`,
+rotation-off and level-2 spellings. 0200f304's 32 instructions equal a
+natural if/else + `while (c->state != -3) sleep_on(c->q);` only with IRO
+skipped; every IRO-on spelling (goto, size, rotation off, level 2)
+keeps the loop unrotated with `mvn r8,#2; b test` but adds `mov r1,r4;
+ldr r0,[r1,#8]` and puts the three values in other registers, level 1
+differs too, and an empty `asm {}` does not skip. The trigger is per
+function, not per object: `0x545720` fails on any expression node whose
+type carries alignment bits (`0x1f000000`), so an `aligned(32)` extern
+declaration (no aligned definition) or a local pointer of an aligned
+typedef (`typedef Ctl CtlAl __attribute__((aligned(32))); CtlAl *c =
+(CtlAl *)&ctl;`) skips one function while others that use the same
+object rotate. That fits `data_02120b20`, which rotated SDK functions
+also use: 0200f304 and 0200f55c sit in an address run with no other
+loops, so a file-level declaration fits (inferred). The matched draft
+reaches 0200f304's bytes with IRO on only through goto and `(G
+*)(u32)&data_02120b20` (read, not compiled); the aligned-typedef `while`
+is the natural candidate. The ones that name a
 cache-maintenance target (`0x02007b44`-`0x02007bb8`, DC/IC range routines
 by their CP15 operations, names inferred) have no rotated loop. rnd
 confirmed two on the matched drafts (`game-build-flags.md`, "Aligned externs
@@ -800,7 +852,10 @@ the parent array is `s16` at `[0x617490]`, length `[0x63d00c + 4*class]`,
 still valid after the call; only class 0 is ever coalesced) and reports a
 named variable merged into an `@N` temp whose register is wrong. On the
 unmatched game functions it found such merges in 36, mostly not counters
-(rnd, unpublished).
+(rnd, unpublished). On four current drafts with such a record, numbering
+the union as the named variable (an xray what-if; an approximation of
+the unmerged graph) fixed no mismatch (rnd, "The unmatched game
+drafts").
 
 ## Reproducing a level with pragmas
 
@@ -864,6 +919,8 @@ them; the second pass changed 12.9% of ARM functions, address modes 0.2%):
   absorbed `K` (`mov r0,rX` call arguments, `[rX]`), from a pointer built in
   two steps (`q = p + K1; r = q + K2`, `q` used elsewhere). `-O4` folds `K`
   into each use. No `-O4` pragma set reproduces it; Thumb never shows it.
+  Level 3 holds it only when both link variables are reassigned or each
+  link is used twice ("Functions without loops").
 
 ROM survey (boundary `0x0201d9d0`): counts above. All 1592 matched drafts
 without a level pragma whose ROM has S1 loops and no S3 loop spell them
@@ -987,6 +1044,63 @@ the 555 with a two-step pointer or an add-immediate chain: L-addr); the
 shifter iterations none. `opt_propagation off` reproduces level 3 on 353 of
 the 653 and none of the 555.
 
+All 653 second-pass-only functions are explained by skipping pass-2
+calls (patched copies, one skip site at a time and all 528 pairs, 34
+sites): one call in 627 (expression propagation 588, the first dead-store
+call `0x4f4886` 207, CSE `0x4f46d6` 32, `DoTransformations` `0x4f4a06`
+9, `SimplifyIfThenElse` `0x4f4900` 6; overlapping), a pair in 26, none
+needing three or the block limit. Of the 26, 20 are two independent
+rewrites both needed: expression propagation pastes a pass-1 cast-temp
+chain while CSE re-shares a conversion (`(u16)(s16)z`) that copy
+propagation and dead stores then remove; or `DoTransformations` turns
+`@15 + @15` into `@15 * (1 + 1)`, folded to `<< 1`; or
+`SimplifyIfThenElse` drops an `if` whose arms now give the same value.
+In 5 one skip covers the other, in 1 either alone suffices. The
+`SimplifyIfThenElse` cases change registers or drop a temp (one an
+8-byte frame); `DoTransformations` can leave the constant sign below.
+
+The 465 joint cases are mostly one two-step pointer folded by two
+alternative routes. With X(p, a) = p IR passes and a address-mode
+iterations: X(1, 4) equals `-O4` on 347 (the iterations fold every
+chain), X(2, 1) on 200 (pass 2 folds them), both on 149, neither on 67;
+iteration 2 is always the last that matters. Rewritten with each chain
+in one step (`p + K1 + K2`), 317 of the 465 have `-O4` equal level 3.
+The 118 where one pass alone already differs carry a separate pass-2
+effect. The joint class needs reused pointer variables: 2 of 107
+functions with one `pc = q + K` assignment, 411 of 526 with three or
+more. Mechanism: expression propagation (`0x568650`) pastes a link only
+if its assignment's use count (summed over every later web of that
+variable in the node) is 1 and `0x567980` (PPC
+`IRO_VarIsUsedInOtherFNodes`) passes; without def/use lists that check
+fails if any other node uses the variable at all. Pass 1 runs copy and
+expression propagation before any use-def (inferred: the lists are
+empty then), pass 2 has them. On fixtures, `pc = q + 20; pi = pc + 4;`
+with both reassigned after an `if` is 48 bytes at `-O4` (`str
+r1,[r4,#24]`) and 56 at level 3 (`add r0,r4,#20; str r1,[r0,#4]`); the
+same with the second pair in new variables is identical at every level.
+
+Matcher rule (L-addr, loop-free): at level 3 a two-step pointer is held
+(`add rX,rB,#K1+K2` kept for `[rX,#off]` or `mov r0,rX`) only when pass 1
+can paste neither link: (a) both link variables are reassigned (in
+another block, or later in the same one), which pass 2 lifts, so `-O4`
+folds by either route; or (b) each link's own web has two or more uses,
+which holds in every pass, so only the address-mode iterations fold it
+(no `-O4` pragma stops those). ROM holds while a level-3 draft folds:
+reuse the pointer variables (a) or use each pointer twice (b). ROM
+folds while a level-3 draft holds: give the later pair its own
+variables (a), or write the address in one step. Treat "pass 2 +
+address modes" as L-addr; look for pass-2 signs (L-sink and others)
+only where they show elsewhere in the function.
+
+A new level-3 sign: `mov rA,#1; add rA,rA,#1` feeding an `rsb` or `mul`
+where `-O4` shifts. Level 3 can leave `DoTransformations`' `x * (1 +
+1)` unfolded and emit it literally (`mov r0,#1; add r0,r0,#1; rsb
+r0,r0,r0,lsl #1; mul r0,r6,r0`, 176 bytes, against `-O4`'s `lsl
+r0,r6,#1`, 156). On the generated functions the pair (within three
+instructions) appears in 18 at level 3 and 2 at `-O4`, none in both;
+so it points to level 3 but `-O4` can give it (inferred: when the two
+operands become equal only in pass 2's cleanup).
+
 A reassigned stack parameter stored to its incoming slot: lifetime
 splitting (`0x4f4b35`) runs before CountUsage (`0x4f43b1`); the parameter
 keeps its entry web and its earliest reassigned one, later values get `@N`
@@ -1003,8 +1117,17 @@ stack parameter that has a register but is spilled goes to its own slot
 it is for that one. In the game ROM (6,667 functions, 308 reading stack
 parameters), 24 show only the spill form; func_02077520 (spilled
 registers) and func_020b7218 (one web, prop off) store new values, and
-func_020585b4 overwrites its seventh parameter's slot with a conditional
-`streq` (split store or spill-back not yet decided). Of the 417 game drafts with `opt_lifetimes off`, 8 reassign a stack
+func_020585b4's conditional `streq r0,[sp,#0x40]` into its seventh
+parameter's slot is a spill-back: its prologue has the entry `ldr
+r0,[sp,#0x40]` ... `str r0,[sp,#0x40]` pair, which exists only for a
+parameter that got a register and was spilled (`0x50b260` makes the
+incoming slot its spill temporary; a parameter weighing under 4 has no
+register and no such pair). A fixture with ten locals live across a call
+loop gives the ROM's `ldr r1,[sp,#N]; bl; cmp; moveq r0,#0; streq
+r0,[sp,#N]; ldr r2,[sp,#N]` per site, lifetimes on or off; the draft's
+parameter weighs 6 or more (read from its text). So no game function
+shows the split store of a first new value. Of the 417 game drafts with
+`opt_lifetimes off`, 8 reassign a stack
 parameter, and rnd's check (unpublished) found none of them explained by
 this store: with lifetimes on they differ in registers or come out
 shorter.
@@ -1012,8 +1135,9 @@ shorter.
 For a loop-free draft: level 2 is never needed (`optimization_level 3` then
 `opt_lifetimes off`); a store into a reassigned stack parameter's slot
 means lifetimes on (draft has it, ROM not: `opt_lifetimes off` or a fresh
-local); a sink difference: `opt_propagation off`, then level 3; L-addr or a
-reorder inside one long block: level 3.
+local); a sink difference: `opt_propagation off`, then level 3; L-addr, a
+`mov rA,#1; add rA,rA,#1` constant or a reorder inside one long block:
+level 3.
 
 ## Plain `-O4` spellings for the game drafts' pragmas
 
@@ -1150,6 +1274,52 @@ overwritten by it). Fixture results
     source order. Propagation off evaluates operands in definition order
     but combines them in source operand order (`sub rd,u,t` with `t`
     computed first); no single `-O4` expression does both.
+  - The swap exactly (`0x4e3700`, whole function; PPC `CExpr.c`): an
+    integer constant right operand keeps the order; an integer constant
+    left is swapped right; a float constant goes left; a result type
+    other than integer or float keeps the order; otherwise the operands
+    swap when the left cost is greater than the right (unsigned). Ties
+    keep source order; nothing else is tested (no option, pragma,
+    `volatile`, call, signedness or width). It runs at parse time in each
+    operator builder, before any IR pass, at every level and under every
+    pragma, for `+ * & | ^` and also `==` and `!=` (and member offsets).
+    Never swapped: `- << >> / %`, `< > <= >=`, `&& ||`, op-assigns,
+    pointer compares; pointer + integer puts the pointer left whatever
+    the source order. A temp that becomes a constant only through IR
+    propagation is not a constant here.
+  - Cost (the node's cost byte, a register-need count): constants and an
+    object's address 0; any variable read 1 (parameter, local, global,
+    `volatile`, a named temp), as are `p->f`, `*p`, a cast, `-x`, `x++`
+    and `b << 4`; a binary node takes the larger child cost, plus 1 when
+    they are equal (cap 200); an integer multiply adds 1 after the swap
+    (`a*b` 3, `a*12` 2); a call is 4 whatever its arguments. So `a+b`,
+    `q[i]` are 2, `a*b`, `(a+b)+(c+d)`, `c ? a : b` 3, `f()*b` 5.
+  - After the swap, codegen keeps the tree's order (`OP rd,rL,rR`, `mul
+    rd,rL,rR`, `cmp rL,rR`; `mla` takes the product's order), except that
+    a shift-by-constant operand of `+ & | ^` always takes the shifter
+    slot and an immediate on either side of a compare is folded (`5 < a`
+    is `a > 5`). `x = y OP x` (commutative OP; a local, global or field)
+    becomes `x OP= y` in the IR, so `x` is the left operand (site
+    `0x560580` inferred from static reading). Calls in one expression are
+    emitted in a left-first walk of the swapped tree: `f0() + f1(a) +
+    f2()` calls f2, f0, f1; `f0() + (f1(a) + f2())` calls f0, f1, f2; `-`
+    keeps source order. With propagation off the classes are the same (66
+    fixture families). Thumb: the same swaps, but two-address
+    `ands/orrs/eors/muls` let the allocator pick the destination, so
+    several ties no longer differ.
+  - Matcher rule (fixtures, ARM) for one `OP rd,rX,rY` (OP `add and orr
+    eor mul`, an `mla` product, `cmp` of `==`/`!=`): cost(X) = cost(Y),
+    write `X OP Y` (the other order swaps the operands); cost(X) <
+    cost(Y), both orders give identical bytes, stop trying the other
+    order; cost(X) > cost(Y), no inline order gives it: put X in a named
+    local (`t = X; ... t OP Y`; cost 1, pasted back at `-O4`), as for
+    `add rd,sum,c` from `a+b+c` or `eor rd,mul,a`. An integer constant is
+    always the immediate; a soft-float constant is always argument 0
+    (`_fadd(2.0f, a)`; `float k = 2.0f; a + k` gives `_fadd(a, 2.0f)`).
+    For `OP rd,rY,rx` with rd = x, write `t = Y OP x; x = t;`. `<`, `>`,
+    `-`, shifts and pointer compares follow the source order. Reorder or
+    regroup calls so the swaps give the ROM's call order, or split the
+    statement (`t = f1(a); t + f0()`).
   - Matcher rule: read the ROM (the first-schedule input, `xray.py sched`,
     where the scheduler lifted a taller chain) as a left-first walk per
     statement; a single-use local is computed where it is used, wherever
@@ -1238,11 +1408,37 @@ overwritten by it). Fixture results
   field). There, `opt_rebuildconditionals off` or
   `opt_arithtransformation off` with a plain spelling gives the device's
   bytes on fixtures (one field store only with the latter); both are
-  function-wide and act elsewhere. These fixtures tested the diamond at
-  the function's start; in game code `if (*(s32 *)(o + 0x25c8) == 0)
-  return 0; return 1;` after an earlier if/else join gives `moveq r0,#0;
-  movne r0,#1` with no pragma (func_02061488, matched; rnd), so a
-  preceding join may be what decides it (not tested on a fixture).
+  function-wide and act elsewhere. Those fixtures tested the diamond at
+  the function's start. For `if (c) return 0; return 1;` what decides
+  it is the number of edges into the block that holds the test (41
+  fixtures, the same with propagation off). RebuildCondExpressions'
+  dispatch (`0x56f640`; PPC the same `if / else if`) offers a node with
+  exactly two predecessors only to `0x56e480`, which declines a return
+  diamond, and never to the return rebuild `0x56f370`; so the diamond
+  is if-converted in source order, 0 first. With 0, 1 or 3 or more
+  predecessors `0x56f370` builds the compare value, 1 first. 0 first:
+  right after an if/else, an if without else (also an outer join over a
+  nested if), a one-case switch with default, a loop with one `break`,
+  or an earlier guard `return` followed by an if; statements between
+  the join and the test do not matter. 1 first: at the function's
+  start, after a call in the same block, after a plain loop exit (one
+  predecessor with rotation off), after an earlier `return` alone, an
+  else-if chain or a two-case switch with default. Unrebuilt polarity
+  is source order (`if (v != 0) return 1; return 0;` gives `movne #1;
+  moveq #0` both ways), and a rebuilt `u8` return keeps an `and
+  r0,r0,#0xff` after the pair. A flag held in a variable (`fl = c ? 0 :
+  1`, if/else into `fl`, `return c ? 0 : 1;`, `return v != 0;`) is 1
+  first after a join too (its own join is the node rebuilt); a field
+  stored in both arms is never rebuilt and is 0 first anywhere.
+  func_02061488 (matched; rnd) fits: its tail `if (*(s32 *)(o + 0x25c8)
+  == 0) return 0; return 1;` is entered from the then-arm (a nested if)
+  and the else-arm, two edges, giving `moveq r0,#0; movne r0,#1` with no
+  pragma. Rule: ROM 0 first with an if or if/else just before the tail,
+  the plain if/return tail; ROM 1 first right after such a join, `return
+  c ? 0 : 1;`, a flag variable or `return x != 0;`; ROM 0 first with no
+  two-way join before it, the else-chain above. Not compiled: two
+  `break`s or a 4-way switch (predicted 1 first), and a `for` exit with
+  rotation on (predicted 0 first).
 - **Loop invariants off.** Of all 191 matched drafts (all regions) with
   it, 17 still match with it removed and 174 need it (rnd). The pass
   (`0x54e0a0` to `0x57f0c0`/`0x57efc0`/`0x57f180`) hoists a load only from
@@ -1277,6 +1473,43 @@ overwritten by it). Fixture results
   compiler splits those webs itself), so it is not a spelling for the game.
   What does work on the game: of 10 lifetimes-off drafts that reuse no
   variable, 8 still match with the pragma deleted.
+- **What lifetimes off adds.** Where it makes a function longer
+  (generated corpora: 11 to 158 functions per corpus, never shorter
+  except in one high-pressure loop-free corpus), the one cause is the
+  shared vreg: it is live across a call if any web is, and interferes
+  with everything any web interferes with. Four results: (A) boundary
+  copies, a web that alone would sit in `r0`-`r3` (an incoming
+  argument, a call result, an outgoing argument) now needs a `mov`
+  (`mov r6,r3 ... mov r0,r6` for `mov r0,r3`; `lsl r8,r7,#1; mov r0,r8`
+  for `lsl r0,r7,#1`); (B) a `v = w` copy is no longer coalesced: a
+  temp that swaps two bounds into order and is then reused as the loop
+  counter (`j = ay`) keeps `mov r5,r2`, since its swap web holds the old
+  value while the other is rewritten; (C) one
+  more callee-saved register pushed, which can turn a frame whose local
+  sits in the pushed `r3` slot (`push {r3,...}`, `add rX,sp,#0`, no
+  `sub sp`; 126 ROM functions have that frame) into `sub sp,sp,#4` plus
+  an `add sp` per return; (D) spills under pressure (inferred from
+  counts). It adds no store of a new value to an incoming slot.
+  - When `-O4` keeps webs together: two webs of a variable share one
+    object only if a real use joins them, if it is a parameter (the
+    entry web and the earliest reassigned web), or if it is read
+    uninitialised on some path (`IRO_SplitLifetimes` never renames the
+    entry component).
+  - Spelling for (A) on a parameter (fixtures): keep the parameter for
+    the web that is computed and live across calls, and give the
+    call-result web a fresh local; that equals lifetimes off on 84 of the
+    95 generated parameter functions where it is longer. For a local,
+    none of 13 spellings and 4 type variants gave (B) (block temps, one
+    temp for both swaps, xor swap, min/max, an inline `order(&a, &b)`,
+    the counter assigned before the swap, a dead parameter as counter,
+    narrower types), so keep the pragma.
+  - On the game (ROM read, drafts not compiled): func_020976e0's `mov
+    r5,r9` before its loop with `push {r3, r4-r10, lr}`, `sub sp,sp,#4`
+    and `add sp` on 3 returns is (B) plus (C), the swap fixture giving
+    the same 5 instructions (its 0x14 bytes); func_02097344's `mov r5,r2`
+    is (B); func_02077520 looks like (D) (inferred). None has a parameter
+    with two independent reassigned webs, so all keep `opt_lifetimes
+    off`.
 
 **Scaled indexes in ARM.** The ARM backend's `IRO_IsAddressMultiply`
 (`0x472320`, installed by `0x4eac10` in a callback table at `0x5e5e56`; no
@@ -1368,6 +1601,25 @@ under `-O4`, `-O4` + `opt_rotateloops off`, level 3 and level 2:
 - 36 recipes are level-independent (base/offset, stack, register, store,
   constant and addressing spellings); 26 were not reproduced by their
   fixtures.
+
+## The unmatched game drafts
+
+A scope check (read-only; xray, `xray.py sched` and `match.py
+lines` on the current drafts, no variant compiled): of 93 unmatched
+functions, 13 differ in size; all 80 others (46 schedule, 18 mixed, 15
+registers, 1 slots) were examined, and none has a difference this
+study's mechanisms explain. Merged `@N` roots with the wrong register
+(4 functions, func_020fb4c4's counter among them): the what-if left
+every mismatch (func_02085c0c got worse). Cuts at 100 pcodes (16 cuts
+in 8 functions): the ROM orders no pair across the 12 cuts that stay
+separate; the 2 crossings are at cuts whose blocks are later scheduled
+together. A ROM-only cut leaves no record in our compile. Stack
+arguments: 13 one-sided `ldr rX,[sp,#N]` are prologue reorders, late
+loads in another register, or local slots; none loads in the prologue
+on one side and before a loop on the other. IRO skip: no draft or
+header names an `aligned`, `packed` or `asm` object. Held field
+addresses: func_02026fa0's already match ("Who holds the field
+address").
 
 ## Open questions
 
