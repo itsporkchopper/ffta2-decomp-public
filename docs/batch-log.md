@@ -3977,3 +3977,21 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   after a predicated then-arm and ours did not, swap the arms (if (c != 0)
   {else} else {then}): the b to the join is deleted after the first
   schedule, so the block is scheduled again (0204c124).
+- Batch 1049 (far-big, 1/1): func_020d1020 39 -> 0 with #pragma
+  optimization_level 2 added to the opt_* off pragmas: at -O4 every loop
+  counter used as an array index (s->e[n]) coalesces into a low-numbered
+  @N CSE conversion temp and is coloured after o/g; at level 2 counters
+  stay named locals, webs are unsplit (like lifetimes off) and the rest of
+  the code shape was identical. Then one local per ROM register: one u32
+  counter for every add index (ROM r6), separate cursor for the sb/sl
+  cases, fresh locals for call results. At optimization_level 2 a loop
+  tail 'if (c) goto body; break;' compiles inverted (b!c end; b body):
+  write 'if (!c) break; goto body;'. A cast in that compare ('(u32)n >=
+  lim') brought the CSE absorption back (466); declare the counter u32
+  instead of casting. xray what-ifs found the shape before any edit:
+  merging the case-4 outer and case-5/6 counter webs into one node
+  numbered above o (and the case-4 inner counter below g) gave 0
+  mismatches; on the lifetimes-off regroup the only fix left was the
+  counter above o, which only level 2 delivered. Counter/idx type changes
+  (u32, unsigned long, s32 idx) either kept 39 or let CSE share the i*20
+  products (wrong size).
