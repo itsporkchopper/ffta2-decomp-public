@@ -1505,6 +1505,7 @@ for _name, _sites in [
     ("operation moved after a copy (0x5871f0)", (0x5871AD, 0x5871B7)),
     ("out-of-range stack offset expanded (0x4fcc40)", (0x4FCCA3,)),
     ("store forwarded to a later load (0x58d730)", (0x58DAF3,)),
+    ("earlier store to the same address deleted (0x58d660)", (0x58D714,)),
     ("loop-invariant code moved out (0x508cb0)", (0x508CE3,)),
     ("add/sub folded into an address mode (0x586920)", (0x586C19,)),
     ("pointer increment after a store merged into it (0x589290)", (0x589376, 0x58939E, 0x5893A5)),
