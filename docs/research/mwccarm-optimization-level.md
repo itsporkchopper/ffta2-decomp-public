@@ -550,8 +550,17 @@ paths, which gives the same shape at every level) and three unmatched
 functions. So the game is consistent with level 4 + rotation off; the
 matched game functions that show an L3 form (12 of 6,591) all carry
 `opt_propagation off`, `opt_common_subs off` or a level pragma. The level-4 forms alone prove nothing: one-step pointers and
-sources without a dead use give them at level 3 too. SDK and itcm have too
-few opportunities to decide between 3 and 4.
+sources without a dead use give them at level 3 too. These ROM signs are
+too sparse in the SDK and itcm to decide between levels 3 and 4; a compile
+does: with `optimization_level 3` first, 21 of the 814 matched SDK and itcm
+drafts break (rnd, `game-build-flags.md`, "SDK and itcm at level 3"),
+including the six predicted from neutral calibration (a fixed-point cross
+product and distance through the second IR pass, a once-read stack argument
+loaded in the prologue, three declaration-order cases). So the SDK was built
+at level 4 with rotation on. itcm holds three groups: boot/card/DMA code
+`0x01ff8000`-`0x01ff85b8` with rotated loops, a script VM
+`0x01ff864c`-`0x01ff9218`, and game-like wrappers from `0x01ff92cc` with goto
+loops; its one level-3 break is func_01ffa5b4.
 
 For a draft: L-addr in the ROM while the draft folds the offset, assign the
 pointer on two paths or put `optimization_level 3` first; L-sink,
@@ -567,6 +576,33 @@ Unrolling never applies to a goto-spelled loop, so the 117 compiled
 functions that keep a loop the unroller would transform (89 game matched,
 13 game unmatched, 15 SDK) are evidence against it only if their sources
 used for/while.
+
+## Functions without loops
+
+In a function with no backward branch, level 2 differs from level 3 only by
+`opt_lifetimes` (719 of 3,600 generated loop-free functions; level 3 +
+`opt_lifetimes off` equals level 2 on all of them). The other six bytes
+level 2 clears change nothing (0 of 3,600 and 0 of 1,300): every loop pass
+starts from the loop-header list (`0x54ded0`), empty without a back edge.
+The cause is `IRO_SplitLifetimes` (call `0x4f4b35` to `0x5811f0`). Its
+clearest shape is a fifth or later stack parameter assigned twice: with
+lifetimes on, its first new value is stored to the incoming argument slot
+(`str r1,[sp,#16]`, 4 more bytes); with them off it stays in a register.
+Otherwise the change is registers, a call-result copy or order, when some
+variable has two independent webs. Rotation changes nothing here.
+
+Level 3 vs `-O4` differs on 1,208 of the 3,600: second IR pass only 653
+(588 through pass 2's expression propagation, lane 8's sink shape; 28
+through the block limit), address-mode iterations only 90, both 465 (554 of
+the 555 with a two-step pointer or an add-immediate chain: L-addr); the
+shifter iterations none. `opt_propagation off` reproduces level 3 on 353 of
+the 653 and none of the 555.
+
+For a loop-free draft: level 2 is never needed (`optimization_level 3` then
+`opt_lifetimes off`); a store into a reassigned stack parameter's slot
+means lifetimes on (draft has it, ROM not: `opt_lifetimes off` or a fresh
+local); a sink difference: `opt_propagation off`, then level 3; L-addr or a
+reorder inside one long block: level 3.
 
 ## Thumb
 
