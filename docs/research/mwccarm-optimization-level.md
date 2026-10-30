@@ -117,13 +117,15 @@ straight-line block (`lsr r4,r5,#16` hoisted, a `str` moved above a `mov
 rX,#0x100000`). Pass 2's expression propagation (`0x568650`) or first dead
 store call (`0x56d040`) collapses pass-1 CSE temp chains (`@95 = x + z;
 @97 = (s32)@95; ...`, 17 links in 4 chains) without changing the
-instruction set. That changes the weights code generation adds up per
-statement: `0x4ffc90` (called with a statement's weight) adds to a count
-and, once the signed count exceeds 100 (`0x4ffccd`), adds a flow edge and
-starts a new, empty successor block (`0x4f871e` calling `0x4f85e0`) before
-the next eligible statement; nothing already emitted moves (contract by
-mwccarm-rnd). So the new block starts at another statement, and the
-scheduler sees different blocks. Evidence (neutral): on 37 invented
+instruction set. That changes how many pcodes the straight-line block
+holds: `0x4ffc90`, called at each statement with the statement's weight,
+starts a new, empty successor block (`0x4f8740`, which reaches `0x4f85e0`)
+before the statement once the current block holds more than 100 pcodes
+(`cmp word [block+0x28],0x64` at `0x4ffccd`; `+0x28` is the pcode count,
+incremented by the append `0x4f87d0`); the weight it is passed is stored
+at `0x63a328` and becomes the weight of an empty block (`+0x24`). Nothing
+already emitted moves. So the new block starts at another statement, and
+the scheduler sees different blocks. Evidence (neutral): on 37 invented
 functions with K filler stores and repeated packed-half casts, `-O4` and
 level 3 differ on 15 (K = 18-32) and are equal on 37/37 with the split
 disabled (`0x4ffcd2` nopped); on the renamed draft copy, a limit of 112 or
@@ -1296,6 +1298,6 @@ under `-O4`, `-O4` + `opt_rotateloops off`, level 3 and level 2:
 
 ## Open questions
 
-- How much weight each CSE chain link adds before the block limit.
+- How many pcodes each CSE chain link adds before the block limit.
 - Why `0x4ffcd2`'s boundary moves with pass 2 on real code (only invented
   and renamed fixtures).
