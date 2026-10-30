@@ -47,12 +47,9 @@ extern void func_0201f188(void *);
 
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 void func_0205b37c(S *self)
 {
-    s32 z1;
-    s32 dz;
-    s32 dx;
-    s32 x1;
     A *a;
     s32 i;
     s32 gx;
@@ -68,17 +65,13 @@ b1:
 c1:
     if (func_0205f014(a->f0, a->f8, 2, a->f12, 0, 0, 0) == 0) goto b1;
     v1 = *(V *)&a->f4->f30;
-    x1 = (s16)v1.x;
-    z1 = (s16)v1.z;
-    dx = gx - x1;
-    dz = gz - z1;
     i = 0;
     goto c2;
 b2:
     func_0205e974(a->f8, (6 - i) * 31 / 6);
     a->f8->f32 += 5;
-    a->f4->f30 = x1 + (i * dx) / 6;
-    a->f4->f34 = z1 + (i * dz) / 6;
+    a->f4->f30 = (s16)v1.x + (i * (gx - (s16)v1.x)) / 6;
+    a->f4->f34 = (s16)v1.z + (i * (gz - (s16)v1.z)) / 6;
     self->fc(1);
     i++;
 c2:
