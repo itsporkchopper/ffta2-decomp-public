@@ -3989,3 +3989,27 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   reused dead param gets the param's low vreg (colored first like the
   ROM's count), but the param's incoming web stays in the same vreg (extra
   entry mov) (func_020486b0).
+- Batch 1050 (far-big, 0/1): A call nested in a fixed-point multiply that
+  must kill a CSE'd load of an address-taken local (ROM reloads the field
+  after the call): write the multiply as a NitroSDK-style static inline
+  FX_Mul(a, b), not a macro; the inline's argument assignment is a
+  separate statement, so the call kills the availability (func_020f0518:
+  ldrb reload after func_ov000_01ffeff4). #pragma optimization_level 2
+  alone reproduced level 4 + SR/propagation/LI off plus three hacks (dead
+  self-copy before the loop, signed long counter, full-range enum) with
+  identical code; at level 2 the opt_* pragmas changed nothing. Worth
+  trying first on large drafts that carry such numbering hacks. A
+  duplicated chained store 'x = y = e;' written twice was standing in for
+  separate stores 'y = e; x = e;' (CSE'd); the separate form gives the
+  same code without the duplicate. In loops, separate CSE'd stores and a
+  chained store differ in register pressure: here they decide whether the
+  frame gets the ROM's spill-slot count. umull + 2 mla for the last of
+  several (s64)v * x products while the others use smull: the CSE'd (s64)v
+  is defined in an earlier pre-RA block (the >100 raw-pcode statement
+  split), so that product's statement lies after the split. Out-of-range
+  strh/ldrsh stack offsets: accesses past 255 in the pre-RA frame (before
+  spill slots are inserted) get a pre-RA base vreg that loop motion can
+  hoist into a callee-saved register (ROM r8 = sp+88); lower ones are
+  expanded after allocation with scratch adds. The split between fresh
+  adds and the hoisted base in a store run is that frame offset, not a
+  block boundary.
