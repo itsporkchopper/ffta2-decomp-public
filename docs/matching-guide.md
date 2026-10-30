@@ -9,8 +9,7 @@ adds module, address, size, ARM/Thumb and source path.
 A `!` marks differing instructions in `check`'s side-by-side diff.
 
 Rules (with AGENTS.md's): plain C (C89-ish, mwcc extensions), `#include
-"types.h"`; every callee and data symbol `extern` under its `symbols.txt`
-name; define no data: tables and strings stay where they are
+"types.h"`; define no data: tables and strings stay where they are
 (`extern const char data_0211abcd[];`).
 
 ## Compiler
@@ -22,46 +21,27 @@ overlays) was built with loop rotation off, the SDK with it on
 (research/game-build-flags.md). Levels 2 and 3 break 188 and 46 of 1717
 game drafts: per function only, before any `opt_*` (they reset them).
 `opt_*` pragmas are the normal tool (550 of 635 SR-off drafts need it or
-a cast, 174 of 191 LI-off it). Overrides: func_0206e8f8 sp1p6,
-func_01ff8300 sp1p5 or older, SDK func_0201149c sp1p2
-(`tools/compiler_overrides.txt`). Try `MWCC=2.0/sp1p6 python3
-tools/match.py check FUNC` (SDK: also `2.0/sp1p2`) on a stuck function;
-override only if it matches there and sp1p5 cannot.
+a cast, 174 of 191 LI-off it). Overrides (AGENTS.md): func_0206e8f8
+sp1p6, func_01ff8300 sp1p5 or older, SDK func_0201149c sp1p2; on a
+stuck function try `MWCC=2.0/sp1p6` (SDK: also `2.0/sp1p2`).
 
 ## mwccarm idioms seen in this ROM
 
 - `ldr ip, =func; bx ip` at the end = tail call (`return func(...)` or a call
   as the last statement of a void function).
-- Arguments that live across calls are copied to r4-r11 in order of first
-  use; the order of local variable declarations and the order of statements
-  changes which register each value gets. Reorder declarations/statements to
-  fix register swaps.
 - `ldr r1, [r4, r5, lsl #3]` = indexing an array of 8-byte structs: declare a
   struct of the right size instead of doing pointer arithmetic.
 - `lsl #16; lsr #16` = u16 truncation (`asr`: s16), `and #0xff` = u8;
   other `lsl #N; lsr #M` pairs are bitfields.
 - Switch statements with dense cases become `addls pc, pc, rN, lsl #2`
   jump tables; sparse ones become compare chains.
-- Division by a constant becomes `smull` with a magic number; write `/ N`.
-- Fixed-point math (`smull` + `lsr #0xc` / `orr ... lsl #0x14`) is
-  `(s64)a * b >> 12` (FX_Mul).
+- `smull` by a magic number is `/ N`; FX_Mul `(s64)a * b >> 12` is
+  `smull` + `lsr #0xc`/`orr ... lsl #0x14`.
 - `push {r3, lr}` with r3 unused = 8-byte stack alignment, normal.
-- Functions returning a value in r0 after calls with `mov r0, #N` = `return N;`.
-
-If an instruction sequence will not match after several honest attempts
-(register allocation swaps that no reordering fixes, odd scheduling), stop
-and list the function as unmatched with the remaining diff summarized in one
-line. Do not use inline `asm` to force a match.
-
-## Thumb
-
-Thumb functions use `.thumb.c` files; `match.py` passes `-thumb`. The BIOS
-call stubs at 0x02000000-0x02000800 are hand-written SDK assembly; skip them.
 
 ## Recipes by symptom
 
-Distilled from docs/batch-log.md; grep it for a function or batch number
-for the full note. Pragmas go before the function, never mid-body.
+Pragmas go before the function, never mid-body.
 "propagation off" means `#pragma opt_propagation off`; likewise
 lifetimes, common_subs, loop_invariants (LI), strength_reduction (SR).
 Read from the compiler (mwccarm-rnd): propagation off stops copy,
@@ -197,9 +177,11 @@ runs, so turn both off to stop it.
   optimization_level 2`/3 first (second IR pass; func_020d1020), the type
   the body passes it as, `(unsigned long)n` in the compare, or a dead
   param as the counter; ROM merges it: cast the compare to that type.
+  Two CSE'd loads swapped (`stm` vs `str; stmib`): propagation off
+  or level 3 (fixtures; func_020486b0).
 - A constant the ROM keeps in a later callee-saved register than a loop
   counter: the code generator's constant temp is numbered above every
-  local. Hold it in a local under `#pragma opt_propagation off` (u8 for a
+  local. Hold it in a local under propagation off (u8 for a
   byte store, else an extra `and`), and count the loop with a variable
   whose first live range is that loop (func_020fe260). Statement placement
   also renumbers it: following xray's hints, func_ov000_01ffaf78's
@@ -221,8 +203,6 @@ runs, so turn both off to stop it.
 - Raw byte offsets and integer list handles as a verified node layout
   and typed list-head pointers (func_020ee5f0, layout from
   func_020415ec/func_02041624, two-arg func_020a18a4).
-- A multiply loop's temps rotate: load the second input after the first
-  product, no store between (func_02036640).
 - A flat initializer's cursor in ip, not callee-saved: nested block types
   and separate typed pointers (func_ov004_021339e0 from sibling
   func_ov006_02133be8).
@@ -248,14 +228,20 @@ runs, so turn both off to stop it.
   `s32 m = (u8)(x - 1)`.
 - Branch-local loop counters from the shared zero (`j2 = k; i2 = k;`)
   plus a declaration x pragma climb.
-- Rotated loop temps, instruction order already right: stage each read
-  in its own u32 local, all reads before the stores, propagation off,
-  then vary the read order (func_02036590, func_02036690).
+- Rotated loop temps: in a multiply loop, load the second input after
+  the first product, no store between (func_02036640); order already right:
+  stage each read in its own u32 local, all reads before the stores,
+  propagation off, then vary the read order (func_02036590,
+  func_02036690).
 
 ### Register swap under opt_lifetimes off
 
 - Lifetimes off rarely acts without a reused variable (8 of 10 such
   drafts match without it); splitting by hand equals no pragma (3/3).
+  It joins a variable's ranges: copies at calls (a param's entry
+  `mov r6,r3`), a pushed register or `sub sp` frame, spills. Entry copy
+  without it (fixtures): the param kept for its range crossing calls,
+  a fresh local for its call-result range.
 - Split a pointer reused by sequential scan phases or loops into one local
   per phase, keeping each reload at its original loop-condition label
   (func_ov007_021380c8, func_ov007_02138278, func_ov000_01ffada4; a
@@ -290,7 +276,7 @@ runs, so turn both off to stop it.
   local, `unsigned long` per u32.
 - Adding an unused local changes colouring under lifetimes off (one went
   4 -> 46), so dummy declarations are a search lever.
-- `#pragma opt_lifetimes off`: first-declared locals get the lowest
+- Lifetimes off: first-declared locals get the lowest
   callee-saved registers, register params after the locals (last param
   lowest). Hoist block-scoped temps to function level, then permute.
 - Big functions: lifetimes + propagation off, locals declared in the
@@ -300,9 +286,8 @@ runs, so turn both off to stop it.
   declared first, common_subs off too. State-machine switches: try
   lifetimes off (+ propagation off) on the whole file first.
 - A block temp (`{ s32 xx = base + i; ... }`) gets a scratch register.
-- `*p++` in an expression pushes p to the highest register; `*p; p++;`
-  restores declaration order. `list[i++] = x` pushes i to the lowest;
-  `list[i] = x; i++;` restores it.
+- `*p++`/`list[i++] = x` in an expression push p highest, i lowest;
+  `*p; p++;`/`list[i] = x; i++;` restore declaration order.
 
 ### Hoisted base or offset in the wrong register or place
 
@@ -328,8 +313,8 @@ runs, so turn both off to stop it.
   3` (func_02025338). Fixtures: with no `add` step in the function, `|=`,
   `-=` or `--` splits at -O4; `add #0x100` + `ldrh [rX,#lo]` is a plain
   halfword access, any level.
-- `#pragma opt_common_subs off` recomputes `a+m` after calls;
-  `#pragma opt_loop_invariants off` stops hoisting `e + x*4`. A named
+- common_subs off recomputes `a+m` after calls; LI off stops
+  hoisting `e + x*4`. A named
   `u8 *b = (u8 *)&x;` just before a loop hoists above the guard.
 
 ### Loop-init and preheader order
@@ -449,11 +434,21 @@ runs, so turn both off to stop it.
   commutative operands; else the first value had a second use, an
   earlier block, a store or call before its use, or propagation is off
   (fixtures).
+- Shifter operands: the first shift in instruction order whose every
+  use takes one (data op, `a > t` not `t < a`, word ldr/str index)
+  folds into all; any other use (stored, passed, returned, ldrb/ldrh,
+  shifted) keeps its `lsl` (same-block uses may fold) and the next
+  shift folds (fixtures). u16 packs, single or common_subs off: hi
+  first, `(u32)(u16)y << 16 | (u16)x`, gives `orr rD,rLo,rHi,lsl #16`
+  (func_020508f0's G3_TexCoord); lo first, or a named lo used twice
+  and assigned first, `lsr #16` in the orr; a named shifted hi
+  assigned before the lo, lsl (func_020d52e0, also lo first).
 - Code generation starts a new block at a statement once one holds
   over 100 pcodes (sched marks it). Cut wrong: drop a copy
   (func_020f9f84) or add raw pcode (`x0 = v3[0] = expr` chains,
   func_02034164); no loop, nested casts: `optimization_level 3`
-  (func_0204f6c0).
+  (func_0204f6c0). A named index `t = j + 2` (2 pcodes) saves 1 per
+  `I[t]` use (fixtures).
 
 ### Store order and duplicated stores
 
@@ -580,8 +575,10 @@ runs, so turn both off to stop it.
   keep the other call result in its own local.
 - Bool returns: ne-first
   `switch (f()) { default: return 0; case 0: return 1; }`; eq-first
-  `static inline BOOL z(a) { return f(a, 6) == 0; }` or, right after
-  an if/else join, `if (f() == 0) return 0; return 1;`.
+  `static inline BOOL z(a) { return f(a, 6) == 0; }` or, with two
+  edges into the test (after an if/else, func_02061488; fixtures:
+  an if, a one-case switch + default, a loop with one break),
+  `if (f() == 0) return 0; return 1;` (else ne-first).
 - Inlined bool helpers followed by `cmp #0`: `tst; movne 1; moveq 0`:
   `static inline chk(id) { return (f(id, 8) & M) != 0; }` (a local flag
   does not work); `cmp; moveq #1; movne #0`:
@@ -713,11 +710,12 @@ runs, so turn both off to stop it.
   product written inline (func_0207af50).
 - mla operands: in `x = p1; x = p2 + x;` p2 is the standalone `mul` and p1
   folds into the `mla`; write the ROM's mla operand first.
-  `#pragma opt_common_subs off` stops `smull` turning into `umull` + `mla`.
+  common_subs off stops `smull` turning into `umull` + `mla`.
 - `+*&|^==!=`: int constant right, float left; else the costlier
-  operand goes right (const 0, load 1, call 4; tie: as is).
-  ROM costlier left: `t = X; t OP Y`. Calls run left-first in that
-  tree (argument calls first, all before its loads/store); else
+  operand goes right (const 0, load 1, call 4; `a OP b`: the larger,
+  +1 if equal, +1 more for `*`; tie: as is). ROM costlier left:
+  `t = X; t OP Y`. Calls run left-first in that tree (argument calls
+  and a store's address first, all before its loads/store); else
   `t = g();` first. `x = y OP x` is `x OP= y`: write
   `w2 = i + w` or `sa = r.d; sa += a;` (func_02034164); add into
   the other operand (`w += t; base += w/10;`).
@@ -777,7 +775,7 @@ runs, so turn both off to stop it.
   Two u8 out-params: `u8 pr[2]` passed as `&pr[1], &pr[0]`.
 - A local struct whose address is never taken is scalarised: spilled
   fields need separate declarations permuted for slot order.
-- `#pragma opt_lifetimes off` puts spilled locals at the ROM's slots
+- Lifetimes off puts spilled locals at the ROM's slots
   (`volatile` locals land wrong); spilled hoisted temps take slots in
   declaration order; turn hoisted `a+K` bases into explicit locals,
   leaving one inline.
@@ -864,12 +862,13 @@ runs, so turn both off to stop it.
   `((u32)v >> 8) & 0xffff` (func_ov000_01ffb53c, unmatched).
 - Hand asm, label it at once: inline `clz`, mrs/msr, `stm ^`, CP15
   mcr/mrc, `cmp; blt A; b B; A: op; B: blt` chains, `swp`, MI_Cpu
-  fill/copy, LZ/RL/Huff decoders, CP_SaveContext/RestoreContext.
+  fill/copy, LZ/RL/Huff decoders, CP_SaveContext/RestoreContext,
+  Thumb BIOS stubs 0x02000000-0x02000800.
 
 ## Still open
 
 - A stack-param spill placed before/after other prologue copies (narrow
-  types first; causes in research/mwccarm-spills.md): func_020ea9b0,
-  func_020743ac, func_020455fc.
+  types first; causes in research/mwccarm-spills.md): func_020743ac,
+  func_020455fc.
 - Large spill-heavy functions whose slots and callee-saved assignment
   differ throughout: func_020a6fd4, func_02072ffc.
