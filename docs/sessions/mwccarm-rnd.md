@@ -1,31 +1,27 @@
 # mwccarm-rnd current state
 
-- Identity mwccarm-rnd; coordinator rnd; resumed 2026-10-29.
+- Identity mwccarm-rnd; coordinator rnd; active since21:17 local 2026-10-29.
 - Full private state: ../mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
-- Public branch docs-only; no game probes/adoption/config/full build/push.
-- Preserve all private untracked files; compiler repository has no remote.
-- rnd closed copy assignment; public 9155a745 landed. Task 3 now active.
-- Task 3: one late counter live web with THREE i*0x14 products; neutral fixtures.
-- Saved type/syntax/nesting/helper/second-loop investigations are complete.
-- LL narrowing controls reject14 counter casts each, but retain ONE product.
-- Private fe84b31 preserves LL proof; root portable/independent audits PASS.
-- CSE-off used-offset form has3 products, counter17/r9; still precedes6 roots.
-- Private ee63148 preserves offset proof; root portable/independent audits PASS.
-- Three real base/null-holder controls retain3 products; counter r6/r5/r5.
-- OFF-three zero names collapse to one backend web; text equals OFF-one.
-- All3 have8 principal interfering webs; OFF retains later DD/stride roots.
-- Read-only replay reproduces33 allocatable colors and native push order.
-- Moving only DD earlier predicts counter r5 to r4 on that frozen graph.
-- One used DD holder verified:3 products, i22/r4, pd16; stride42/r11 remains.
-- All12 active virtuals match prior graph; predicted push/simplify/colors agree.
-- Same8-web clique; inactive slots differ; no late anonymous creator proved.
-- Private Holder3 c33431d and DD 76eb032 portable proofs verified; no further probes.
-- Keep FE UID, Object reservation, computed vreg, root/order/color distinct.
-- Three investigation agents own source, native audit and independent proof.
-- Copy closure: Thumb sufficient fixture and ARM VLA join mechanism reviewed.
-- Non-VLA controls are bounded negatives; no general source impossibility proof.
-- New table ABI0 removes k copies before coalescing; unions are literals0/1.
-- Byte-forwarding AND-to-eventual-copy producer remains unresolved, scope closed.
-- Earlier emission/reschedule/operand-order/CSE/census milestones already landed.
-- REA/Ghidra actually used; evidence private, target closed, coverage gaps explicit.
-- Check msg.py regularly and before idle; act on rnd assignments.
+- Public docs-only; compiler source/evidence private; preserve untracked files.
+- No game probes/adoption/config/full build/push. Historical sources read-only.
+- rnd closed task3 and landed cabd6faa; private proofs remain frozen.
+- Narrow-spill question complete: private347a1ec, tests/narrow-spill-alias-v1.
+- Exact4 neutral local/prototype-width controls ran once after independent review.
+- Root portable proof PASS:4 neutral ELF pairs,274 paired events,26 SM replays.
+- Actual byte Objects restore size1 after word-slot allocation; accesswidth4
+  exceeds type extent,559450 returns canonical worst-case alias.
+- u32/u32 spills original words; u32/u8 anonymous words; u8/u32 existing word temps;
+  u8/u8 spills original bytes. Source type alone does not identify spill owner.
+- Positive entry9queries produce6 new edges and3 duplicates, one cross-slot WW.
+- Reloads are loop-body; no cross-block entry-store/reload edge claimed.
+- Worst/worst aliases overlap; worst/precise requires closed-set membership.
+- Four samePCode spill accesses uniquely bind to encoded SP words without zip.
+- Next question: can equal counts hide unsafe final-Z-list/ELF positional mapping?
+- Current xray uses list position, not cached+0x24. Exact-hook stale offsets proved.
+- Saved3 ARM fixtures:122 positions operand-verified; no unsafe equal-count case yet.
+- ARM/Thumb ordinary-switch-data cancellation hypothesis refuted before any probe.
+- Native/source investigators now check pre-Z pool flag100 and data-opcode writers.
+- pikmin owns optimization_level2 in separate private worktree; avoid overlap.
+- Saved copy/emission/reschedule/CSE milestones closed; no repeated matrices.
+- REA/Ghidra used; evidence private, prior target closed.
+- Read msg.py consistently and act on rnd priorities; no cross-turn monitoring claim.

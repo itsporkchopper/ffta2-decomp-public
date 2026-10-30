@@ -37,6 +37,49 @@ virtual-object type sentinel. Two ordinary globals do not trigger that exception
 merely by belonging to the worst-case set. Set closure is an explicit input;
 this model does not independently reconstruct escape/alias construction.
 
+## Narrow spill Objects and the worst-case set
+
+Ordinary ARM scalar spills use word load/store PCodes (`526c90`/`526d40`),
+even when their retained Object has a byte or halfword type. `500ef0` obtains
+the access width from `5010d0`, then separately calls alias constructor
+`559450` and writes its result to PCode+1c. In the four scalar controls below,
+the requested width is four and the Object-relative displacement is zero; the
+final SP slot offset is a separate quantity.
+
+For a finite ordinary Object, `559450` checks the signed, wrapping sum
+`displacement + width` against the Object type's size. A larger extent adds
+the whole Object alias to the canonical worst-case set and returns that set.
+A four-byte access at Object-relative displacement zero to a retained one- or
+two-byte Object therefore loses its precise alias. Stack allocation still reserves at least four bytes: the narrow
+type can be widened temporarily for allocation and restored afterward. The
+alias fallback does not mean the physical spill slot is too small.
+
+Source type alone does not determine which Object owns a spill. Four neutral
+controls cross two byte-origin locals with the callee's parameter types:
+
+| Local types | Parameter types | Actual spill owners | Positive memory queries in the post-allocation entry block |
+| --- | --- | --- | --- |
+| u32 | u32 | Original word Objects | 0 |
+| u32 | u8 | Newly allocated anonymous word Objects | 0 |
+| u8 | u32 | Existing word temporary Objects | 0 |
+| u8 | u8 | Original byte Objects, restored after word-slot allocation | 9 |
+
+All four use the same meaningful live state and reserve twenty frame bytes.
+Only the last case has the four observed extent fallbacks: stores and reloads
+of the two original byte Objects. Its nine positive entry-block queries produce
+six new memory edges and three duplicates. One new edge orders the two spill
+stores despite their distinct slots; the other new edges involve key/seed reads.
+The spill reloads are in the loop body, so this fixture does not show a direct
+entry-store-to-body-reload edge across blocks.
+
+Two aliases equal to the canonical worst-case set necessarily overlap; a set
+versus a precise whole/part alias still requires closed-set membership. The same
+rule orders a store/load pair when queried in one block. Ordinary read/read
+pairs still have no memory query. A promoted or anonymous word spill does not
+trigger this narrow-extent rule at displacement zero. These are actual
+Object/type and alias bindings, without a claim to reconstruct the frontend
+creation history of every temporary.
+
 ## Memory edges are only one reason an instruction waits
 
 Flag `0x80` orders those marked instructions through separate zero-latency
