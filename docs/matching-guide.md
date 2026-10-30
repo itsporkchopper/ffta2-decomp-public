@@ -208,10 +208,9 @@ runs, so turn both off to stop it.
   declaration order (each one's first range in code order only), then
   codegen temps (incl. locals used within one block) in code order. A vreg
   with degree >= K (14) waits for a later sweep, i.e. is colored earlier.
-  func_ov012_0213633c 13 -> 2: v had to drop overlaps to simplify first.
+  func_ov012_0213633c: v had to drop overlaps to simplify first.
   `xray.py whatif FUNC --order a,b,c [--at x=N] [--late a,b] [--drop a:b]
-  [--merge a:b]` tries several what-ifs at once (it predicted
-  func_ov003_02138fec's 88 -> 39).
+  [--merge a:b]` tries several what-ifs at once (func_ov003_02138fec).
 - A local xray shows as an `@N` temp coloured after every local: a
   conversion at a use makes it a compiler temp; without the conversion it
   is a real local whose declaration order counts. A u8 passed to a u32
@@ -222,7 +221,8 @@ runs, so turn both off to stop it.
   compare, func_020eae64's count as its own u32 declared after the index.
   Also @ temps: a variable reused as a later loop counter (give that loop
   a fresh one, func_02077520); j in `list[j++] = v` (write
-  `list[j] = v; j++;`, func_020f3be4).
+  `list[j] = v; j++;`, func_020f3be4); an index counter merged
+  into an @N temp: `#pragma optimization_level 2` (func_020d1020).
 - A constant the ROM keeps in a later callee-saved register than a loop
   counter: the code generator's constant temp is numbered above every
   local. Hold it in a local under `#pragma opt_propagation off` (u8 for a
@@ -296,7 +296,7 @@ runs, so turn both off to stop it.
   the flag and both loop counters. Which variable a loop reuses matters
   more than declaration order.
 - Block locals: one live across a call acts as a function-level local
-  (func_020264fc 113 -> 102, unmatched); switch cases with identical ROM
+  (func_020264fc); switch cases with identical ROM
   registers share one set of function-level locals (func_0203761c); a
   loop cursor reuses a
   function-level local spanning the cases (func_020d3f10). A block local
@@ -865,8 +865,7 @@ runs, so turn both off to stop it.
 ## Still open
 
 - A stack-param spill placed before/after other prologue copies (narrow
-  types first; causes in research/mwccarm-spills.md): func_020c5758,
-  func_020ea9b0, func_020743ac, func_020455fc,
-  func_020a652c.
+  types first; causes in research/mwccarm-spills.md): func_020ea9b0,
+  func_020743ac, func_020455fc.
 - Large spill-heavy functions whose slots and callee-saved assignment
   differ throughout: func_020a6fd4, func_02072ffc.

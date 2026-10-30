@@ -696,6 +696,20 @@ loop is at the top level, inside an `if`, inside a `switch` case, in an
 inner block or in a `static inline` helper. So a late counter number in the ROM
 does not come from any of these forms.
 
+`#pragma optimization_level 2` is such a form (pikmin, batch 1049):
+func_020d1020 matched (39 -> 0) with it beside its opt_* pragmas, its
+array-index counters staying named locals instead of merging into low
+`@N` CSE temps; one u32 counter per ROM register, loop tails as
+`if (!c) break; goto body;`, and no cast in the compare (a cast brought
+the merge back). A sweep of levels 1/2/3 over the 108 unmatched drafts
+(rnd, main f8f335d8): func_0204f6c0 matches at level 2 (4 -> 0; also
+level 3), func_ov008_0213429c 122 -> 108, func_02026fa0 63 -> 62; level 1
+never helps. search.py's pragma mode now tries level 2 with every set.
+On a `for` version of this section's loop (rnd fixture, `opt_strength_
+reduction off`): level 4 shares one `i * 0x14` product, level 2 makes
+three, level 3 none (the pointer is stepped), the counter named `i` in
+each. Which front-end pass level 2 switches off is not established.
+
 Further neutral controls (mwccarm-rnd, 2026-10-29) separate retaining three
 products from making the counter late:
 
