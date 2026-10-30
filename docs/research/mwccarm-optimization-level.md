@@ -110,6 +110,11 @@ Every other direct read of the level byte (26 gates in all) tests `>0`, `>1`,
 - `-O4,p` reaches the same byte through the "ARM Global Optimizer" panel
   (`0x4329a0` writes it at `0x432f0e`); `optimization_level 4` is identical
   to `-O4` on every fixture tried.
+- Command line: `-O2,p` equals level 2; `-O4` equals `-O4,p`; `-O4,s` equals
+  `optimize_for_size on`; `-pragma "opt_rotateloops off"` equals the source
+  pragma. `-help all` lists no rotation keyword, and the legacy `-opt
+  nostrength|noloop|nolifetimes|noprop|nocse|nodead` keywords change nothing
+  (5 fixtures).
 
 ## Loop rotation: `opt_rotateloops`
 
@@ -135,6 +140,35 @@ unknown trip counts.
 
 So a ROM loop entered by `b cond` with the test at the bottom is either a
 goto/`&&` loop or a for/while compiled with rotation off.
+
+No compiler build turns rotation off by default: 24 mwccarm builds (2.0,
+1.2, DSi) rotate the same 24 of 54 fixtures at `-O4,p`, and every one has
+`IRO_RotateLoop` and accepts `opt_rotateloops`. Per function, an inline
+`asm { }` statement anywhere in the body stops rotation and the rest of IRO:
+`IRO_Optimizer` skips its pass loop when predicate `0x545850` fails (Ghidra
+175026-175066, 235978-236030; it fails on statement kind `0x10`, inferred to
+be the asm statement). Volatile accesses do not stop it.
+
+Where the ROM has rotated loops (lib/game split by loop shape at
+`0x0201d9d0`: below it 137 guard-and-bottom-test loops and 10 `b cond`
+loops, above it 32 and 2918):
+
+- the main-region SDK;
+- the doubly linked list module `0x020415a0`-`0x020416c4` (append, prepend,
+  unlink, find, membership, count; 4 loop functions need rotation, its
+  neighbours are unrotated): one file built with rotation on (inferred);
+- ov013 from `0x02135db0`: NitroSDK's WM library (WMi_SendCommand,
+  WM_GetDispersionBeaconPeriod/ScanPeriod, WM_StartDataSharing,
+  WMi_CheckStateEx; identified by behaviour and callees, inferred). Its
+  WMi_InitCore keeps two unrotated constant loops; a fixture of that shape
+  rotates, so the cause is open;
+- func_ov007_021378ac's loop is the compiler's struct-copy loop (`mov
+  r2,#4; ldrh; ldrh; ... subs r2,r2,#1; bne`), produced by a 16-byte struct
+  assignment under every setting.
+
+Each of these has a level-neutral spelling with the rotated bytes (guard +
+do-while, constant-trip do-while, struct assignment), so the ROM shows
+rotation-equivalent code, not that the source was built with rotation on.
 
 ## Loop tail branch: `opt_optimizenonregaccess`
 
@@ -271,7 +305,83 @@ Rule for `brief`: S3 present, the loop was rotated (SDK code, or one of the
 few rotated game files); S1 and a for/while draft, `opt_rotateloops off`
 (the game default) or the goto spelling; S5 while the draft shares the
 product, `optimization_level 2` or `3` for that function. func_0204f6c0 matches at levels 2 and 3 but
-has no loop, so no loop rule finds it.
+has no loop, so no loop rule finds it. A read-only prototype of these
+rules (`optsigns.py`, pikmin's `tests/optlevel/lane13/`) reproduces the
+survey's loop counts exactly and also flags `opt_*` pragmas placed before a
+level pragma.
+
+**Level 4 in the game region, by absence.** Detectors for the
+level-4-only effects over all 7,620 ARM functions (counts are functions /
+sites):
+
+| region | instructions | L-sink | L-products | L-addr | L-stackload |
+|---|---|---|---|---|---|
+| SDK (main below `0x02020000`) | 30,694 | 0 | 0 | 0 | 0 |
+| itcm | 2,846 | 0 | 0 | 0 | 0 |
+| game | 334,594 | 0 | 13/38 | 4/4 | 3/4 |
+
+The level-4 counterparts are plentiful in the game (130 sites computed
+after a call, 308 folded address offsets), and on generated code at level
+3 + rotation off the L-sink form takes about 37% of those sites; the game
+has 0 of 130. The game hits are explained: L-products in func_020d1020
+(level 2), drafts with propagation, CSE or strength reduction off, and two
+unmatched functions; L-stackload only in `opt_propagation off` drafts;
+L-addr in func_0204f944 (matched at `-O4`: its pointer is assigned on two
+paths, which gives the same shape at every level) and three unmatched
+functions. So the game is consistent with level 4 + rotation off; the
+matched game functions that show an L3 form (12 of 6,591) all carry
+`opt_propagation off`, `opt_common_subs off` or a level pragma. The level-4 forms alone prove nothing: one-step pointers and
+sources without a dead use give them at level 3 too. SDK and itcm have too
+few opportunities to decide between 3 and 4.
+
+For a draft: L-addr in the ROM while the draft folds the offset, assign the
+pointer on two paths or put `optimization_level 3` first; L-sink or
+L-stackload, `opt_propagation off`.
+
+**Pragmas with no compiled trace in the ROM.** No compiled function shows
+the shape of loop unrolling (any variant), `avoid_byte`, `opt_unpromotetypes
+on`, `big_switch`, `opt_transformcounterloops` or `opt_reverseloops`;
+every hit of a pragma-specific detector is in hand-written asm (`swpb` lock
+routines, `tools/asm_functions.txt`).
+Unrolling never applies to a goto-spelled loop, so the 117 compiled
+functions that keep a loop the unroller would transform (89 game matched,
+13 game unmatched, 15 SDK) are evidence against it only if their sources
+used for/while.
+
+## Thumb
+
+Everything above holds in Thumb (148 fixtures, both modes) except: the
+address-mode iterations change nothing (Thumb cannot encode the offsets);
+strength reduction also turns a power-of-two-scaled index into a pointer
+step (`adds r5,r5,#4; ldr r0,[r5,#0]` at `-O4`, `lsls; ldr [r5,r0]` at level
+2; ARM indexes at both), so `opt_rotateloops off` alone equals level 2 on
+none of 13 indexed loops, and with `opt_strength_reduction off` on all 13;
+`opt_lifetimes` changes straight-line code on one fixture. The level-2 loop
+enters by `b.n T`; the `-O4` guard is a conditional branch past the loop
+(Thumb has no conditional return). The ROM's 27 Thumb functions are BIOS
+wrappers, so none of this applies to game code.
+
+## Guide recipes under the game's setting
+
+79 neutral fixtures, each with the naive spelling and the guide's, compiled
+under `-O4`, `-O4` + `opt_rotateloops off`, level 3 and level 2:
+
+- Rotation workarounds: every goto-form loop recipe tested (plain, with
+  SR/prop/LI off, `continue` + label, `i = 0; goto cond;`, constant count 8)
+  gives the same bytes as a plain for/while under `opt_rotateloops off`.
+- Still needed under rotation off: the top-tested `w: if (c) { body; goto w;
+  }` (a `while` gives `b cond` + bottom test), the do-while count loop, and
+  the tail-branch spellings (`p = 0;` dead store, `else { r = r; }`).
+- Second-pass workarounds: the pre-call `void **pp = base + i*K` recipe and
+  the dead-use sink are the naive spelling at level 3; level 2 is not
+  needed.
+- Recipes that only level 2 reproduced name one `opt_*` byte: a volatile
+  loop bound and an `s8` trailing parameter equal `opt_loop_invariants off`;
+  a kept empty loop equals `opt_dead_code off` or `opt_removeemptyloops off`
+  with rotation off.
+- 36 recipes are level-independent (base/offset, stack, register, store,
+  constant and addressing spellings); 26 were not reproduced by their
+  fixtures.
 
 ## Open questions
 
@@ -281,3 +391,8 @@ has no loop, so no loop rule finds it.
   hand or by rotation carrying the same conversion.
 - Option `+0x206` (no pragma, always 0) gates `0x549ed0` and `0x580630`
   after lifetime splitting.
+- Why func_0204f6c0 needs level 2 or 3, and why WMi_InitCore's loops are
+  unrotated.
+- Where L-stackload is decided; lane fixtures disagree on whether level 2
+  loads the bound early (5th argument copied, do-while) or late.
+- Where ARM keeps a power-of-two-scaled index out of strength reduction.
