@@ -110,10 +110,13 @@ kdone:
         if (flag == 0) continue;
         if (cnt >= 4) continue;
         e[cnt].p = n;
-        func_02009544(u2, &e[cnt].b);
-        e[cnt].b.f3c = u2->f3c;
-        e[cnt].b.f3d = u2->f3d;
-        e[cnt].b.f38 = u2->f38;
+        {
+            B *bp = &e[cnt].b;
+            func_02009544(u2, bp);
+            bp->f3c = u2->f3c;
+            bp->f3d = u2->f3d;
+            bp->f38 = u2->f38;
+        }
         idx = cnt;
         cnt++;
     }
