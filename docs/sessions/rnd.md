@@ -29,9 +29,8 @@ Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
 
 ## In progress (PAUSED by the user 2026-10-29 23:30)
 
-- Paused: rnd, mwccarm-rnd and pikmin were told to stop at checkpoints and
-  wait for a resume message. On resume: re-arm the monitor, read messages,
-  land any finished docs commits (check diff --stat is docs only).
+- rnd, mwccarm-rnd, pikmin stopped at checkpoints. On resume: re-arm the
+  monitor, read messages, land finished docs-only commits.
 - mwccarm-rnd's next task: options that differ between SDK and game code,
   split with pikmin's lane 15 (level-4 signs by region).
 - pikmin leads not yet in public docs: func_020437f0 try level 3,
