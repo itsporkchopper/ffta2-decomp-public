@@ -317,6 +317,7 @@ native code; no fresh positive runtime examples are claimed:
 |588930 / `588a99`|Registered AND/EOR form `0x6f`/`0x70`/`0x7e`/`0x7f` has primary flag `0x800` and its destination absent from the fixed GPR reverse-live bitmap. Construct TST `0xf9` or TEQ `0xf8` through the operand-mode arm below, transfer selected associations/flags, then delete the current operation.|All eight registration configurations; valid operand mode, register/bitmap and IR facts remain inputs. Supported replacement arms have net-zero count; a returning diagnostic default is separate.|
 |588b40 / `588c3b`|Registered paired multiply `0x51` has each input pair defined by one producer; both producers have the same opcode `0x4c` or `0x4d`, and neither scalar source is defined in the intervening interval. The limited source-order test below passes. Construct `0x66`, apply flag/input-definition writes, delete the current multiply, then update secondary bit `0x02000000`.|Valid paired definitions, two destination fields and scalar source/list facts. ARM-only registration; no general all-registers-distinct test or local mode guard. Producers remain; final count is unchanged.|
 |588fe0 / `58923a`|Registered paired add `0x46` selects a paired-result producer `0x66` passing the ordered DEF/READ, class-indexed live-bit and limited overlap tests below. Construct two COPY nodes and one `0x67` accumulator operation sequentially, then delete the current add.|Valid paired definitions, current class/register/bitmap and interval facts. ARM-only registration; producer remains. Three insertions and one deletion give net **+2 PCodes**.|
+|58ca10 / `58cb49`, `58cb50`, `58cb57`|Registered `0x6d` has operand mode 2 and associations selecting `q:0x231`, then `r:0x23b`; two DEF queries over the same exclusive `(q,r)` interval return zero. Construct three nodes before `r`, `q`, `p`, then delete `p`, `q`, `r` in that order.|C08-set configurations only, absent retained ARM946 defaults. Valid producer/list/operand and constructor facts remain inputs; three insertions and three deletions give net-zero count. Exact raw field transfers are below.|
 |58d660 / `58d714`|Current store has condition `0x0e`, primary flag `0x80` clear and its required alias payload. Scan backward within the same owner; the first same-opcode candidate with positive native `58ce70` address-match result is detached. PCode and alias barriers can stop the scan, in the order below.|Actual flags, alias records and the mode/form matcher contract. Current store remains; one earlier instruction is deleted, without construction. Selected Thumb cases and remaining coverage limits are below.|
 |58dce0 / `58dd66`|Opcode `0x6d`, `0xf3` or `0xc0`, mode 2, references constant producer `0x81`; native split helper returns nonzero encodable part. Insert two same-opcode immediate operations, then delete original.|Producer/constant/encodability IR contract; full constructor metadata remains external.|
 |58dc90 / none|Coloring inactive, opcode `0x1e0` or `0x1e1`, and no conditional use before the next flag definition; change opcode to `0x1df`, add flag `0x200`, return success.|Closed local CFG has no list helper; scheduled bit is preserved.|
@@ -621,6 +622,51 @@ Insertion/deletion clear the owner's scheduled bit. There is no full old
 flag/condition copy or `501410` transfer. Constructor defaults, paired-IR and
 bitmap production, metadata and phase eligibility remain inputs; no new model,
 runtime positive, emitted encoding or source-level recipe is claimed.
+
+`58ca10` registers only opcode `0x6d` as the first chain link when C08 is
+set: configurations 1, 3, 5 and 7, with either Thumb or C20 value. It is absent
+from configurations 0, 2, 4 and 6. Retained ARM946 settings have C08 clear;
+this predicate audit does not establish an opportunity on that default target.
+The body itself adds no capability, global-mode or current-opcode check.
+
+Require current operand-mode byte `+0x2b == 2`, then `q = p[+0x50]` with
+opcode `0x231`, and `r = q[+0x5e]` with opcode `0x23b`. Both producer pointers
+are dereferenced without a null guard. Two ordered `50b800` DEF queries must
+return full-EAX zero: first for operand `q +0x3c`, then for `r +0x4a`.
+**Both queries use `(q,r)` as their exclusive interval**, not an interval
+ending at current `p`. Reachable `r`, valid operand records and list/ownership
+invariants remain inputs. There is no READ/alias query, owner-equality test or
+added register-equality predicate; survival through the later `p` is not proved
+by those queries. All local zero-returns precede IR mutation.
+
+The descriptors identify `0x231` SMLABB, `0x23b` SMULBB, `0x112` PKHBT and
+`0x131` SMLAD. The `=Rn` first slot is a destination; trailing `Rd` on SMLABB
+and SMLAD is an accumulator **input**. All three constructors execute in order,
+with every register argument sign-extended from its 16-bit field:
+
+| CALL / new node / insertion anchor | Constructor register and mode arguments | Immediate local association writes |
+|---|---|---|
+|`58caab` / `n0` / before `r`|`0x112`: destination `r+0x32`, base `q+0x40`, mode 3, register `r+0x40`, raw constant 16.|`n0+0x42 = r+0x42`; `n0+0x50 = r+0x50`.|
+|`58cade` / `n1` / before `q`|`0x112`: destination `q+0x32`, base `q+0x4e`, mode 3, register `r+0x4e`, raw constant 16.|`n1+0x42 = q+0x42`; `n1+0x50 = q+0x50`.|
+|`58cb12` / `n2` / before `p`|`0x131`: destination `p+0x32`, source registers `n0+0x32` and `n1+0x32`, accumulator `p+0x40`.|`n2+0x42 = n0+0x34`; `n2+0x50 = n1+0x34`; `n2+0x5e = p+0x42`.|
+
+The association assignments read the values stored at those fields. In
+particular, the last constructor's links come from new-node `+0x34` fields,
+not unconditional `n0`/`n1` pointer assignments. The earlier raw field copies
+are not a proof that each link identifies the constructor's register source;
+constructor initialization and association correctness remain external.
+
+After the last association writes, only `n2` receives
+`oldp.primary & 0x188e0` ORed into primary and zero ORed into secondary. The
+old secondary load does not copy its value. Then delete current `p`, producer
+`q`, producer `r` at the three CALLs above and return one. In the ordinary valid
+registered domain these are distinct old nodes: all three insertions precede
+all three deletions, final count is unchanged and affected owners' scheduled
+bit 8 clears. There is no producer retention, Block creation, local rollback,
+full flag/condition copy or `501410` transfer. Mode/IR and definition
+production, constructor metadata, capability/phase eligibility and actual
+runtime survival remain inputs. No new runtime positive, encoding proof,
+source recipe or full source-to-reschedule prediction is claimed.
 
 Registration also invokes preprocessing `5871f0`, outside callback dispatch.
 For a block with flags mask `0x113` clear, a copy followed by an accepted
