@@ -733,8 +733,19 @@ come before the level pragma and are overwritten by it). Fixture results
   power-of-two subscripts, pointer walks, `u8`/`u16` counters, bases
   reloaded each iteration and counters with conditional second updates.
   That rule predicted "needs it" correctly (397 of 406 drafts it put in the
-  cast class), but half of the drafts it called inert (49 of 101) still
-  need the pragma, so it misses some effect. With loop invariants also off:
+  cast class), but 49 of the 101 drafts it called inert still need the
+  pragma. The missing sites, mostly visible only in the draft text: a
+  pointer local `p = &A[i]` (or `o->arr + i`) with two or more uses or a
+  use in another block (any use with propagation off; propagation folds only
+  a single same-block use) (23 drafts); a cast address `*(T *)(b + i*K + c)`
+  (12); a bit-field of an indexed element, because the ARM hook marks a
+  subscript only on a direct add and the bit-field access wraps it (call
+  sites `0x547418`, `0x548bd5`) (5); `k = i * 2` kept in a local, `i + n/2`
+  passed as a value, and a 1-byte global whose base is reloaded from the
+  pool in the loop. With these the draft-text rule separates the 49 from
+  the 52 exactly (tuned on those drafts). The opposite-signedness cast at
+  the site gives strength reduction off's bytes for all of them on
+  fixtures; rewriting a pointer local as a subscript does not. With loop invariants also off:
   a pointer rebased at the field (`((T *)&A[0].f)[(unsigned long)i]`) or a
   byte-offset form, and `A[(unsigned long)(i + c)]` for counter plus
   constant; nothing found for `A[i*K + c]` or a nested `A[i*K + j]`.
