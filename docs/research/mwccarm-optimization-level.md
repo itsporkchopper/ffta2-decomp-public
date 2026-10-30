@@ -750,7 +750,7 @@ come before the level pragma and are overwritten by it). Fixture results
   byte-offset form, and `A[(unsigned long)(i + c)]` for counter plus
   constant; nothing found for `A[i*K + c]` or a nested `A[i*K + j]`.
 - **CSE off** equals a different conversion spelling at each repeat (`i`,
-  `(u32)i`, `(unsigned long)i`; 10 shapes). Of all 148 matched drafts with
+  `(u32)i`, `(unsigned long)i`; every fixture shape tried). Of all 148 matched drafts with
   it, 33 still match with it removed and 115 need it (rnd).
 - **Propagation off, on the game.** Of all 339 matched drafts with it, 55
   still match with it removed and 284 need it (rnd). Read from the ROM, the
