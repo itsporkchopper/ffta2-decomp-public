@@ -21,6 +21,7 @@ BOOL func_02043c68(Q *out, Q *a, Q *b, s32 t) {
     s32 d, ang, sa, wa, wb;
     s64 wa64;
     s64 wb64;
+    s32 za, zb;
     if (t == 0) {
         out->x = a->x;
         out->y = a->y;
@@ -54,7 +55,9 @@ BOOL func_02043c68(Q *out, Q *a, Q *b, s32 t) {
     wb64 = wb;
     out->y = FMm(a->y, wa) + FM(by, wb);
     wa64 = wa;
-    out->z = FMm(a->z, wa) + FM(bz, wb);
+    zb = FM(bz, wb);
+    za = FMm(a->z, wa);
+    out->z = za + zb;
     out->w = ((s32)(((s64)a->w * wa64 + 0x800) >> 12)) + FM64(bw, wb64);
     return 1;
 }
