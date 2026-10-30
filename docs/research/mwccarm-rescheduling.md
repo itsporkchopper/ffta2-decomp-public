@@ -319,6 +319,7 @@ native code; no fresh positive runtime examples are claimed:
 |588fe0 / `58923a`|Registered paired add `0x46` selects a paired-result producer `0x66` passing the ordered DEF/READ, class-indexed live-bit and limited overlap tests below. Construct two COPY nodes and one `0x67` accumulator operation sequentially, then delete the current add.|Valid paired definitions, current class/register/bitmap and interval facts. ARM-only registration; producer remains. Three insertions and one deletion give net **+2 PCodes**.|
 |58ca10 / `58cb49`, `58cb50`, `58cb57`|Registered `0x6d` has operand mode 2 and associations selecting `q:0x231`, then `r:0x23b`; two DEF queries over the same exclusive `(q,r)` interval return zero. Construct three nodes before `r`, `q`, `p`, then delete `p`, `q`, `r` in that order.|C08-set configurations only, absent retained ARM946 defaults. Valid producer/list/operand and constructor facts remain inputs; three insertions and three deletions give net-zero count. Exact raw field transfers are below.|
 |58d660 / `58d714`|Current store has condition `0x0e`, primary flag `0x80` clear and its required alias payload. Scan backward within the same owner; the first same-opcode candidate with positive native `58ce70` address-match result is detached. PCode and alias barriers can stop the scan, in the order below.|Actual flags, alias records and the mode/form matcher contract. Current store remains; one earlier instruction is deleted, without construction. Selected Thumb cases and remaining coverage limits are below.|
+|58db80 / `58dc31`, `58dc75`, `58dc84`|Registered ORR `0xc0` has a same-opcode, same-mode producer; mode is 1, the OR of both raw immediates passes `58db10`, and ordered DEF/READ queries over `(p,q)` return zero. Depending on the exact branch below, delete current and return **zero**, or construct one replacement and delete current plus optionally producer.|All eight configurations, after `58dce0`. Valid producer/query, constructor and special-path bitmap inputs. Return value alone does not indicate list mutation; count effect is zero or −1. No new runtime positive.|
 |58dce0 / `58dd66`|Opcode `0x6d`, `0xf3` or `0xc0`, mode 2, references constant producer `0x81`; native split helper returns nonzero encodable part. Insert two same-opcode immediate operations, then delete original.|Producer/constant/encodability IR contract; full constructor metadata remains external.|
 |58dc90 / none|Coloring inactive, opcode `0x1e0` or `0x1e1`, and no conditional use before the next flag definition; change opcode to `0x1df`, add flag `0x200`, return success.|Closed local CFG has no list helper; scheduled bit is preserved.|
 |58e010 / `58e077`|Registered move `0x201` references producer `0x201` with `producer.destination == current.source`; no intervening DEF of the producer's source. With current destination `r` and producer source `s`, equality deletes the current instruction directly. Other successful paths construct `0x201`, `0x222` or `0x1df` as below, then delete the original current instruction.|Valid producer/list/register facts, feature word and selected flag interval. Earlier producer remains; deletion-only changes count by −1, replacement paths have net-zero count.|
@@ -504,6 +505,54 @@ format does not supply an extra range guard. Registration supplies opcode
 `0x201`; local code adds no current-opcode, mode or coloring check. Constructor
 defaults and upstream IR/phase survival remain inputs, without a new runtime
 positive or encoding-correctness claim.
+
+`58db80` registers concrete ORR `0xc0` in all eight configurations. Its
+chain is `58dce0 → 58db80 → 589c90 → 589620 → 587910`; preceding callbacks,
+deadness and opcode/phase survival remain inputs. The raw body does not validate
+the current opcode set. Let `q = p[+0x42]`; it is dereferenced without a null
+guard. Require equal opcodes and equal operand-mode bytes, with that mode 1.
+Form raw 32-bit `merged = q.immediate | p.immediate` and call `58db10`.
+Only its exact `0xffffffff` sentinel rejects; zero is accepted. Then ordered
+DEF on `q +0x3c` and READ on `q +0x2e`, both over exclusive `(p,q)`, must return
+full-EAX zero. DEF requires reachable earlier `q`; READ's null-stop behavior
+does not establish reachability. No alias or extra equality/condition gate is added.
+
+`58db10` is a scalar 32-bit helper with no nonstack memory traffic or calls,
+established from its complete 45-instruction body. It tests sixteen candidate
+positions starting with zero rotation, rotating the working word left by two
+between positions and looking for an 8-bit value.
+At the first byte fit, an inverse check must reconstruct the original word;
+success returns `(rotation_index << 8) | byte`. Exhaustion or inverse mismatch
+returns `0xffffffff`; input zero returns zero. Native x86 shift counts are
+masked, including the zero-rotation case. The caller uses only the sentinel
+test and retains raw `merged` as its payload; it does not insert the packed
+helper result as the immediate. No executable model or whole-encoder proof is claimed.
+
+The special branch requires `p.immediate == merged` and equal unsigned
+16-bit first-source IDs at `p/q +0x40`. Only here test the current destination
+in the fixed GPR bitmap at `63cc70`, using signed 16-bit register indexing and
+native masked shifts. A live bit returns zero without local mutation; a clear
+bit **deletes current `p` at `58dc31` and still returns zero**, with count −1
+and producer `q` retained. Valid register bounds and bitmap state remain inputs.
+The dispatcher advances the chain on zero without setting its changed flag;
+this return is neither a mutation-free guarantee nor an automatic chain stop.
+
+When the special predicate fails, construct one node before `p` at `58dc56`:
+old opcode and destination, `q`'s first source, actual mode 1 and raw `merged`.
+Opcode/register arguments are sign-extended from 16-bit fields; mode is
+zero-extended. Transfer only new `+0x42 = q[+0x42]`. There is no explicit old
+flag subset, full flag/condition/alias copy or `501410` call. If unsigned
+16-bit `q.destination` equals `p.destination` or `q.first_source`, delete `q`
+at `58dc84` **before** deleting `p` at `58dc75`; otherwise retain `q` and delete
+only `p`. Return one. One insertion with one or two deletions gives net-zero
+or −1 count, respectively, in the valid distinct-node domain. This optional
+producer deletion has no destination-live test; that gate belongs only to the
+special branch. Insert/delete clear affected owners' scheduled bit 8.
+
+All other zero-exits precede local mutation. There is no Block creation or
+local rollback. Actual IR/flag/condition formation, constructor metadata,
+query/bitmap production and phase survival remain inputs; no source recipe,
+emitted-encoding correctness or natural runtime positive is established.
 
 `588930` registers `0x6f`/`0x70` (AND) and `0x7e`/`0x7f` (EOR) in all
 eight configurations. The replacement is `0xf8` TEQ for EOR and `0xf9` TST
