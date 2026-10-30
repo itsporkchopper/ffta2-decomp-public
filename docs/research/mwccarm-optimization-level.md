@@ -635,7 +635,7 @@ the ROM:
   `bl*`-prefixed branches read as calls; effect unmeasured).
 - Not signs: one `mul` per use inside one block (level 2 shares it too),
   push sets, and the tail-branch form of `opt_optimizenonregaccess` (0 of
-  4119 ROM loops have it).
+  4192 ROM loops have it).
 
 Signs of level 3 or lower from the level-4-only effects (10,560 generated
 functions; level 4 with both effects patched off equals level 3 on all of
@@ -709,7 +709,7 @@ fixed-point cross product and distance through the second IR pass, a
 once-read stack argument loaded in the prologue, three declaration-order
 cases; analogs deleted, rnd's compile is the evidence). So the SDK was built
 at level 4 with rotation on. itcm holds three groups: boot/card/DMA code
-`0x01ff8000`-`0x01ff85b8` with rotated loops, a script VM
+`0x01ff8000`-`0x01ff864c` with rotated loops, a script VM
 `0x01ff864c`-`0x01ff9218`, and game-like wrappers from `0x01ff92cc` with goto
 loops; its one level-3 break is func_01ffa5b4.
 
@@ -762,10 +762,11 @@ level 2's bytes on all 11 fixtures. In loops each reference weighs
 gives level 2's bytes. A different store looks the same at every level: a
 stack parameter that has a register but is spilled goes to its own slot
 (`0x50b260`), seen as `ldr rX,[sp,#N]; str rX,[sp,#N]`; leave the draft as
-it is for that one. The game ROM has no split store (6,667 functions, 307
-reading stack parameters); 25 show only the spill form; func_02077520
-(spilled registers) and func_020b7218 (one web, prop off) store new
-values. Of the 417 game drafts with `opt_lifetimes off`, 8 reassign a stack
+it is for that one. In the game ROM (6,667 functions, 308 reading stack
+parameters), 24 show only the spill form; func_02077520 (spilled
+registers) and func_020b7218 (one web, prop off) store new values, and
+func_020585b4 overwrites its seventh parameter's slot with a conditional
+`streq` (split store or spill-back not yet decided). Of the 417 game drafts with `opt_lifetimes off`, 8 reassign a stack
 parameter, and rnd's check (unpublished) found none of them explained by
 this store: with lifetimes on they differ in registers or come out
 shorter.
