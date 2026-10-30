@@ -298,6 +298,7 @@ class Pass:
         pairs = [tuple(map(int, x.split(":"))) for x in header[7:]]
         self.nonvol = [r for r, st in pairs[nxt:] if st == 0]
         self.pcode = {}      # ptr -> [(kind, class, effect, reg)]
+        self.hdr = {}        # ptr -> pcode header bytes (flags +0xc, op +0x28, condition +0x2a, mode +0x2b)
         self.order = []      # pcode ptrs in block order
         self.nodes = {}      # vreg -> dict(flags, cost, name, adj)
         self.push = []       # colored first .. last
@@ -399,6 +400,7 @@ def parse(text: str):
             last_ptr = ptr
             if isinstance(cur, Pass):
                 cur.pcode[ptr] = []
+                cur.hdr[ptr] = h
                 cur.order.append(ptr)
             else:
                 off, op = struct.unpack_from("<iH", h, 0x24)
@@ -506,6 +508,13 @@ def simulate(p: Pass, number=None, drop=(), info=None, late=()) -> "tuple[list, 
         for v in reversed(left):
             if best is None or score(v) < score(best):
                 best = v
+        # The costs and the protected flags 0x80/0x400 are written by
+        # estimatespillcosts (0x592340), which simplifygraph (0x513590) calls
+        # only when it needs a spill pick: in a pass that needed none every
+        # dumped cost is 0, and a what-if that needs one here picks by the tie
+        # rule alone (pikmin lane 116).
+        if not any(n["cost"] for n in nodes.values()):
+            simulate.uncosted = True
         pop(best, "spill pick")
     order = list(reversed(pushed))
     color = {}
@@ -532,6 +541,12 @@ def simulate(p: Pass, number=None, drop=(), info=None, late=()) -> "tuple[list, 
             mask |= 1 << nonvol[used_nonvol]
             used_nonvol += 1
     return order, color
+
+
+simulate.uncosted = False  # set when a spill pick ran on a pass without costs
+UNCOSTED = ("(a what-if above needed a spill pick in a pass whose compile needed none, so it has no spill "
+            "costs (0x592340 runs only then): that pick fell to the tie rule, highest vreg; the compiler would "
+            "price it, L - D - C for a constant, address or sp offset, else 2L + D - C)")
 
 
 # -- compile and map ---------------------------------------------------------
@@ -825,6 +840,49 @@ def constants(p: Pass) -> set:
             if a[0] == 0 and a[1] == p.cls and a[2] & 2 and a[3] >= p.nreal:
                 defs.setdefault(a[3], []).append(reads - {15, a[3]})
     return {v for v, rs in defs.items() if all(not r for r in rs) and kind(p, v, []) == "temp"}
+
+
+# Opcodes 0x501000 accepts outright: iLDA, iLDC, lda, ldconst, Thumb forms.
+REMAT_OPS = {0x17, 0x1B, 0x80, 0x81, 0x1CE, 0x1E6, 0x1E7, 0x200}
+
+
+def remat(p: Pass) -> dict:
+    """Rematerializable vregs -> their one defining pcode, as 0x50b4a0
+    marks them at the end of graph construction (pikmin lanes 111, 116):
+    after coalescing, exactly one definition (node flags 0x30/0x800 clear,
+    a pair's second register skipped) that passes 0x501000: condition AL,
+    pcode flags & 0x300 == 0, and iLDA/iLDC/lda/ldconst, `mov Rd,#imm`,
+    `add Rd,sp,#imm`, a copy of sp, or a Thumb form. Their spill cost is
+    L - D - C instead of 2L + D - C (0x592340); spilled, the def is deleted
+    and cloned before each reading instruction (0x592c50, 0x592ba0), with no
+    stack slot (0x592a10). The frame base is taken as sp: frame-pointer
+    frames and the RWPI base copy are not modelled."""
+    defs = {}
+    for ptr in p.order:
+        args = p.pcode[ptr]
+        i = 0
+        while i < len(args):
+            k, cls, eff, reg = args[i]
+            if k == 0 and cls == p.cls and eff & 2 and reg >= p.nreal and reg in p.nodes \
+                    and not p.nodes[reg]["flags"] & 0x30:
+                if eff & 0x20:
+                    i += 1
+                else:
+                    defs.setdefault(reg, []).append(ptr)
+            i += 1
+    out = {}
+    for v, ds in defs.items():
+        if len(ds) != 1 or p.nodes[v]["flags"] & 0x800:
+            continue
+        h, args = p.hdr.get(ds[0]), p.pcode[ds[0]]
+        if h is None or h[0x2A] != 14 or struct.unpack_from("<I", h, 0xC)[0] & 0x300:
+            continue
+        op = struct.unpack_from("<h", h, 0x28)[0]
+        rn = args[1][3] if len(args) > 1 else None
+        if (op in REMAT_OPS or (op == 0xB2 and h[0x2B] == 1) or (op == 0x6D and h[0x2B] == 1 and rn == 13)
+                or (op in (0x7B, 0x1DF) and rn == 13)):
+            out[v] = ds[0]
+    return out
 
 
 def renumber_hint(p: Pass, hi: int, lo: int, params: list, info: dict, consts: set = frozenset()) -> str:
@@ -1207,8 +1265,10 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
     print(f"aligned instructions: {npairs}, traced to pcode: {nseen}")
     for k, sp in enumerate(parse.spills.get(func, []), 1):
         names = ", ".join(f"v{v} {n if n not in ('-', '') else '(temp)'}" for v, n in sp)
-        print(f"coloring pass {k} ran out of registers and spilled {names} (the next pass keeps them on "
-              f"the stack: ldr/str [sp] around each use; the ROM may need fewer values live at once)")
+        print(f"coloring pass {k} ran out of registers and spilled {names} (the next pass keeps each on "
+              f"the stack, ldr/str [sp] around each use, or, if it is a constant, address or sp offset with "
+              f"one definition, re-emits that definition before each use: `xray.py passes` says which; "
+              f"the ROM may need fewer values live at once)")
     want = {v: c.most_common(1)[0][0] for v, c in votes.items()}
 
     def lns(v):
@@ -1264,6 +1324,7 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
         return 0
     import time
     whatif.stopped = False
+    simulate.uncosted = False
     deadline = time.monotonic() + WHATIF_SECONDS
     moves = whatif(p, want, deadline=deadline)
     if moves:
@@ -1346,6 +1407,8 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
     for score, left, a, b, as_, tag, note in sorted(rows, key=lambda r: (r[0], r[1])):
         print(f"  v{a} ({nm(a)}, lines {lns(a)}) + v{b} ({nm(b)}, lines {lns(b)}) as one variable numbered "
               f"like v{as_}" + tail(left, score, tag, note))
+    if simulate.uncosted:
+        print(UNCOSTED)
     if whatif.stopped:
         print(f"(what-ifs stopped at their time limits, {WHATIF_SECONDS:.0f} s each; "
               f"XRAY_WHATIF_SECONDS=N for longer)")
@@ -1973,13 +2036,16 @@ def slots_report(func: str, src: Path | None) -> int:
         return 0
     # Spill slots: insertspillcode (0x592a10) gives each spilled vreg
     # without memory a 4-byte slot from a running offset, in ascending vreg
-    # number. Line them up with the slots the named spilled locals hold.
+    # number; a rematerializable one gets none (0x592a10 skips node+8 != 0).
+    # Line them up with the slots the named spilled locals hold.
     spill = {}
     if compiler_for(func) == "2.0/sp1p5":
         try:
             with contextlib.redirect_stdout(io.StringIO()):
-                run(func, src)
-            sp = [(int(v), n) for pas in parse.spills.get(func, [])[:1] for v, n in pas]
+                ps1 = run(func, src, all_passes=True)[2]
+            first = next((q for q in ps1 if not q.ok), None)
+            rm = remat(first) if first is not None else {}
+            sp = [(int(v), n) for pas in parse.spills.get(func, [])[:1] for v, n in pas if int(v) not in rm]
         except SystemExit:
             sp = []
         # Params passed on the stack (fifth and later) keep their incoming
@@ -2044,14 +2110,22 @@ def passes_report(func: str, src: Path | None) -> int:
         print(f"pass {k}: {len(p.nodes)} vregs, K={p.k}, {'spilled' if not p.ok else 'colored'}; "
               f"simulation {'reproduces' if same else 'DIFFERS FROM'} it")
         picks = [v for v in p.push if info.get(v, (0, ''))[1] == "spill pick"]
-        spilled = [v for v, c in actual.items() if c < 0]
+        # Spilled = node flag 1 (colorgraph); coalesced nodes (flag 4) also
+        # have no color but are not spilled.
+        spilled = [v for v, (c, f) in p.color.items() if f & 1]
+        rm = remat(p)
+
+        def how(v):
+            return (" (rematerializable: its def is re-emitted before each use, no stack slot)" if v in rm
+                    else " (to the stack: str after each def, ldr before each use)")
         for v in picks:
             n = p.nodes[v]
-            print(f"  spill pick v{v} {n['name'] or '(temp)'}: cost {n['cost']}, degree {info[v][2]} at start, "
-                  f"sweep {info[v][0]}{'  -> spilled' if v in spilled else '  -> got ' + rname(actual[v])}")
+            print(f"  spill pick v{v} {n['name'] or '(temp)'}: cost {n['cost']}"
+                  f"{' = L - D - C' if v in rm else ' = 2L - 1 - C' if n['flags'] & 0x8000 else ' = 2L + D - C'}, degree {info[v][2]} at start, "
+                  f"sweep {info[v][0]}{'  -> spilled' + how(v) if v in spilled else '  -> got ' + rname(actual[v])}")
         for v in spilled:
             if v not in picks:
-                print(f"  spilled v{v} {p.nodes[v]['name'] or '(temp)'}")
+                print(f"  spilled v{v} {p.nodes[v]['name'] or '(temp)'}{how(v)}")
         if p.ok:
             continue
         code = next(codes, [])
@@ -2146,6 +2220,7 @@ def whatif_report(func: str, src: Path | None, args: list) -> int:
     _, base = simulate(p)
     actual = {v: c for v, (c, f) in p.color.items()}
     simok = all(base.get(v) == actual[v] for v in base)
+    simulate.uncosted = False
     _, col = simulate(q, number or None, drop, late=late)
     for a, b in merges:
         col[b] = col.get(a)
@@ -2157,6 +2232,8 @@ def whatif_report(func: str, src: Path | None, args: list) -> int:
             mark = "ok" if col.get(v) == want.get(v) else "<-"
             print(f"  v{v} {p.nodes[v]['name'] or '(temp)'}: {rname(actual.get(v))} -> {rname(col.get(v))}, "
                   f"ROM {rname(want[v]) if v in want else '?'}  {mark}")
+    if simulate.uncosted:
+        print(UNCOSTED)
     return 0 if not after else 1
 
 
