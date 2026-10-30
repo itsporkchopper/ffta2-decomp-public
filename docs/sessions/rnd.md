@@ -14,7 +14,7 @@ Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
 - Land: `sh tools/selftest.sh && git commit ... && sh tools/land.sh --push
   agent/rnd` (from the main checkout; push approved). tools/ and docs/ in
   separate commits; Python 3.9 compatible. matching-guide.md is at 49995 of
-  50000 bytes: replace text. `cat` is a broken `bat` alias: `command cat`.
+  50000 bytes: replace text. `command cat` (cat is bat). `caffeinate -is`.
 
 ## Owns
 
@@ -24,8 +24,7 @@ Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
 - Codex session `mwccarm-rnd`: reverse-engineers mwccarm sp1p5 in local-only
   `~/misc-repos/mwccarm-decomp` (never pushed; decompiled source stays
   there). rnd assigns its work by message, checks `git diff --stat
-  main...agent/mwccarm-rnd` is docs only, and lands it. Its handoff: private
-  `notes/HANDOFF-mwccarm-rnd.md` (195c35c), public `docs/sessions/mwccarm-rnd.md`.
+  main...agent/mwccarm-rnd` is docs only, and lands it (and pikmin's).
 
 ## In progress (2026-10-30)
 
@@ -38,4 +37,4 @@ Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
   lane 32's stack-weight and IRO-skip hints.
 - Results: game-build-flags.md (rotation off in game code; level 3 breaks
   46/1717 game, 21/814 SDK+itcm; aligned externs in the SDK).
-- Open: func_020264fc's late counter. Long searches: `caffeinate -is`.
+- Open: func_020264fc's late counter.
