@@ -1169,7 +1169,11 @@ overwritten by it). Fixture results
   field). There, `opt_rebuildconditionals off` or
   `opt_arithtransformation off` with a plain spelling gives the device's
   bytes on fixtures (one field store only with the latter); both are
-  function-wide and act elsewhere.
+  function-wide and act elsewhere. These fixtures tested the diamond at
+  the function's start; in game code `if (*(s32 *)(o + 0x25c8) == 0)
+  return 0; return 1;` after an earlier if/else join gives `moveq r0,#0;
+  movne r0,#1` with no pragma (func_02061488, matched; rnd), so a
+  preceding join may be what decides it (not tested on a fixture).
 - **Loop invariants off.** Of all 191 matched drafts (all regions) with
   it, 17 still match with it removed and 174 need it (rnd). The pass
   (`0x54e0a0` to `0x57f0c0`/`0x57efc0`/`0x57f180`) hoists a load only from
