@@ -24,6 +24,10 @@
 - Static586200 parent24pins2dac611c preserved with historicalpendingpublication;
   separate actualpublication8pinscc32cef5 closes wording review. PublicSHA d7ed6c82.
 - Existing static archives and preflight corrections remain immutable.
+- 58d660 local scan/order/invalidation audited;82body/51helper/3CALL/6RET/17edges
+  plus6descriptors/16matcher+8aliaswrapper/6reg/8chains PASS.39pins3c9ea189.
+- Store-matcher frontier explicit: v6LOADwrapper is not a STOREoracle. Next
+  bounded preflight is Thumb58cbb0 SAME-op stores20c/20d/20e only.
 - Source/IR/VN/alias/frame/spill/liveness/lifetimes/wider-writers/computedtargets
   remain incomplete; complete source-to-reschedule prediction is not established.
 - Lane87 game target list is reference only; no game probes planned.
