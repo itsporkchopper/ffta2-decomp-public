@@ -136,6 +136,29 @@ survives and `e` is loaded at the copy. At `-O4` + rotation off:
 A late `ldrsh`/`ldrb` of a `short`/`u8` argument is plain `-O4` (loop
 invariants).
 
+**Which extra acts in game code.** rnd's sweep (`game-build-flags.md`):
+`optimization_level 3` + `opt_rotateloops off`, placed before each draft's
+pragmas, keeps 1671 of the 1717 matched game goto drafts. For the 46 it
+breaks, patched copies that remove one level-4 extra at a time give: second
+IR pass 45, address-mode iterations 1 (func_0206776c: `-O4` keeps a stack
+array address, `add r10,sp,#136`, in a register for `mla` index bases),
+shifter iterations 0. The 45 split by the one pass-2 step whose removal
+gives level 3:
+
+- 26: the loop-depth recompute (`0x4f49dc` calling `0x54de60`, proposed
+  `IRO_FindLoops`; see above): a word-size fifth-or-later parameter read in
+  a loop with a counter, whose stack load and the counter's initialization
+  swap order and registers;
+- 10: pass-1 CSE temp chains collapsed (the block-split mechanism above;
+  func_02110504 differs only through the split);
+- 3: expression propagation alone; 6: the second CSE call.
+
+A word-size stack argument read in a loop is necessary for the first group
+but not sufficient: 27 of 82 such functions break at level 3, against 19 of
+1635 without it; `ldrb`/`ldrh` stack arguments break 0 of 6. No ROM shape
+separates the broken ones, and lane 15's level-4 detectors do not flag them,
+so telling them apart takes a compile at both settings.
+
 Every other direct read of the level byte (26 gates in all) tests `>0`, `>1`,
 `<1`, `<2` or `!=0`, so it is the same at levels 2 and 4; none tests 3.
 
