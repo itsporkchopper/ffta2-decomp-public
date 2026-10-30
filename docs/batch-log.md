@@ -4092,3 +4092,17 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   expanded after allocation with scratch adds. The split between fresh
   adds and the hoisted base in a store run is that frame offset, not a
   block boundary.
+- Batch 1039 (far-big, 0/1): Coordinator's lever: #pragma
+  optimization_level 2 scored 263 here (87 with opt_loop_invariants on);
+  optimization_level 3 kept the CSE-copied counter a named local and let
+  xray's merge what-if (cleanup counter + k as one u32) match the cleanup
+  loop; at level 4 the same merge took the CSE temp's low number (105).
+  Per-field pool entries with [base, idx, lsl #5] plus scheduler edges
+  between all loads and stores (stores held until after the last load,
+  kept in order): spell each field as a cast view of the containing
+  object, ((E32 *)((u8 *)&obj + K))[i].v; separate externs have no alias
+  edges, a struct or 2D array CSEs base+idx*stride. To find missing
+  scheduler edges, replay xray.after_allocation on our DAG with the ROM's
+  registers (by semantic label) and candidate memory edges; it pinpointed
+  the all-loads->stores + store-chain edges (75 -> 31) before any source
+  change.
