@@ -4,12 +4,13 @@ Main checkout's integrator: hands out batches, answers `msg.py`, lands
 branches, keeps records. Runs no batch subagents of its own unless the
 user asks; batches go to the sessions through the claim queue. Tool R&D belongs to `rnd` (docs/sessions/rnd.md);
 mwccarm-rnd and pikmin work the compiler model through rnd.
-Updated 2026-10-30 01:35.
+Updated 2026-10-30 10:30.
 
 ## State
 
-- Main 7360/7626 (96.5%), 90.2% of bytes. Round 1029-1050 done; 1051-1058
-  generated 01:27 (skipping codex-b's 1033 and codex-a's 1034).
+- Main 7371/7626 (96.7%), 91.3% of bytes. 1051-1058 generated 01:27
+  (skipping codex-b's 1033, codex-a's 1034); 11 matched 2026-10-30 from
+  pikmin's compiler leads, tested and registered here (board posts).
 - All of 1051-1058 open (offered to tooie); far-big 1057 is
   func_020264fc (25), 1058 func_020f0518 (155). banjo takes no new
   batches (user's call).

@@ -10,11 +10,11 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
 
-- 96.5% of functions and 90.2% of code bytes match (2026-10-30;
+- 96.7% of functions and 91.3% of code bytes match (2026-10-30;
   `tools/status.py` or `tools/progress.py` for the current figures).
   `ninja` rebuilds a ROM with the original SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
-- 266 functions are unmatched; 124 of them are hand-written assembly
+- 255 functions are unmatched; 124 of them are hand-written assembly
   (`tools/asm_functions.txt`). The best drafts of the rest sit
   unregistered in `src/`; the next agent on a function starts from its
   draft and its `docs/attempts.tsv` row (`match.py brief FUNC`).
