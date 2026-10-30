@@ -5,10 +5,10 @@
 - Public docs only; compiler evidence private; preserve all untracked research.
 - No game compile/score/matching/adoption/config/full build/push.
 - Remain on reschedule callbacks; pikmin owns vreg/live-range/coloring lanes.
-- Regional catalog/lineage and six callback-body milestones delivered.
+- Regional catalog/lineage and seven callback-body milestones delivered.
 - Signed16 Block+0x28 is PCode count; weight+0x24 is separate.43/1822 birth
   causes remain unclassified; no completed count/parser investigation repeated.
-- Audited local callbacks:586cb0,5860f0,586030,586320,586200,58d660.
+- Audited local callbacks:586cb0,5860f0,586030,586320,586200,58d660,58e010.
 - 586200 same-op mappings19→1a,1d→1e,22→24,37→38,3a→3b,3f→41 verified;
   selectedmetadata/diagnostic-default limits retained, no fullflagcopy claim.
 - 58d660 deletes earlierq/count−1 withmatch-before-alias/queryskip ordering;
@@ -24,6 +24,9 @@
 - SelectedThumbarchive39pinse2e0fdd8; independentreview58c98895/publicSHAc02f836f.
 - Old58d660frontierpacket unchanged. No newexecutableSTOREwrapper/model, target,
   neutralfixture, runtimepositive, aliasexperiment, ARM/allThumb audit.
+- 58e010 complete: r=currentdest,s=producersource; equalitydeletep/count−1,
+  threefeature/register/flaginterval constructors alljoinpdelete/net0;qretained.
+- RootPASS93/174helper/6CALLs/4returns/14edges;37pins17b7fbc5, no target/model.
 - Source/IR/alias/liveness/frame/spill/lifetime/widerwriter/computedtarget
   production stillincomplete; no fullsource-to-reschedule predictor claimed.
 - Lane87 game list referenceonly. Prior narrowspill/final-list/CSE closed;

@@ -316,6 +316,7 @@ native code; no fresh positive runtime examples are claimed:
 |58d660 / `58d714`|Current store has condition `0x0e`, primary flag `0x80` clear and its required alias payload. Scan backward within the same owner; the first same-opcode candidate with positive native `58ce70` address-match result is detached. PCode and alias barriers can stop the scan, in the order below.|Actual flags, alias records and the mode/form matcher contract. Current store remains; one earlier instruction is deleted, without construction. Selected Thumb cases and remaining coverage limits are below.|
 |58dce0 / `58dd66`|Opcode `0x6d`, `0xf3` or `0xc0`, mode 2, references constant producer `0x81`; native split helper returns nonzero encodable part. Insert two same-opcode immediate operations, then delete original.|Producer/constant/encodability IR contract; full constructor metadata remains external.|
 |58dc90 / none|Coloring inactive, opcode `0x1e0` or `0x1e1`, and no conditional use before the next flag definition; change opcode to `0x1df`, add flag `0x200`, return success.|Closed local CFG has no list helper; scheduled bit is preserved.|
+|58e010 / `58e077`|Registered move `0x201` references producer `0x201` with `producer.destination == current.source`; no intervening DEF of the producer's source. With current destination `r` and producer source `s`, equality deletes the current instruction directly. Other successful paths construct `0x201`, `0x222` or `0x1df` as below, then delete the original current instruction.|Valid producer/list/register facts, feature word and selected flag interval. Earlier producer remains; deletion-only changes count by −1, replacement paths have net-zero count.|
 
 `586cb0` precedes `5860f0` in opcode `0x15`'s chain in all eight registration
 configurations. Its read query scans backward exclusively between consumer and
@@ -441,6 +442,34 @@ therefore supplies no positive deletion match to `58d660`. This is a native
 zero result, independent of the load-only wrapper's store rejection. The audit
 closes these three native cases without extending that executable wrapper,
 auditing other Thumb arms or establishing new store runtime positives.
+
+`58e010`'s common checks use the current instruction's producer association,
+without a local null guard, then `50b800` on the producer's source. The producer
+must be reachable backward under the helper's valid-input contract. Here `r`
+is the current destination and `s` is the earlier producer's source, rather
+than the current source. After those checks:
+
+| Path, in native priority order | Effect |
+|---|---|
+|`r == s`|Delete current instruction at `58e077`; no constructor.|
+|Otherwise, either signed 16-bit field is in `8..15` inclusive|Construct `0x201` at `58e068`, then delete current instruction.|
+|Both outside that range; feature word `63d4f2 & 0x08000000` nonzero|Construct `0x222` at `58e0b2`, then delete current instruction.|
+|Both outside; feature bit clear; `50b920(current, producer)` returns zero|Construct `0x1df` at `58e0f1`, then delete current instruction.|
+|That last query returns nonzero|Return zero without local construction/deletion.|
+
+`50b920` tests for primary PCode flag `0x200` on the exclusive backward interval;
+it is invoked only on the last feature-clear path. It is not a flag-read or
+liveness query. All three constructor paths transfer the producer's own source
+definition association and join the same deletion of the current instruction;
+the earlier producer is retained. They clear the owner's scheduled bit through
+insertion/deletion, while the equality path clears it through deletion alone.
+There is no full flag/condition copy or `501410` metadata transfer in this body.
+The three descriptors (`mov`, `cpy`, `mov`) have encoded size two and arity two;
+that size does not establish a source-data width. The printed `h` register
+format does not supply an extra range guard. Registration supplies opcode
+`0x201`; local code adds no current-opcode, mode or coloring check. Constructor
+defaults and upstream IR/phase survival remain inputs, without a new runtime
+positive or encoding-correctness claim.
 
 Registration also invokes preprocessing `5871f0`, outside callback dispatch.
 For a block with flags mask `0x113` clear, a copy followed by an accepted
