@@ -14,8 +14,8 @@ static inline s32 FM64(s32 a, s64 b)
     return (s32)(((s64)a * b + 0x800) >> 12);
 }
 #define FMm(a, b) ((s32)(((s64)(a) * (b) + 0x800) >> 12))
-#define sn(ang) (data_02114774[((u16)((func_02002b60((ang), 0x6488) * 0x168) >> 12) >> 4) * 2])
 #pragma opt_propagation off
+static inline s16 sn(s32 ang) { return data_02114774[((u16)((func_02002b60(ang, 0x6488) * 0x168) >> 12) >> 4) * 2]; }
 BOOL func_02043c68(Q *out, Q *a, Q *b, s32 t) {
     s32 bx, by, bz, bw;
     s32 d, ang, sa, wa, wb;
@@ -54,7 +54,7 @@ BOOL func_02043c68(Q *out, Q *a, Q *b, s32 t) {
     wb64 = wb;
     out->y = FMm(a->y, wa) + FM(by, wb);
     wa64 = wa;
-    out->z = FM(a->z, wa) + FM(bz, wb);
+    out->z = FMm(a->z, wa) + FM(bz, wb);
     out->w = ((s32)(((s64)a->w * wa64 + 0x800) >> 12)) + FM64(bw, wb64);
     return 1;
 }
