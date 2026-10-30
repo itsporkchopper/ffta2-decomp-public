@@ -51,3 +51,12 @@ Unmatched drafts: neither `opt_rotateloops off` nor
 pragma mode tries both. `optimization_level 2` matched func_0204f6c0 (see
 mwcc-regalloc.md, 'Loop counters copied by CSE'). What each option does:
 pikmin's write-up, `docs/research/mwccarm-optimization-level.md`.
+
+## Other option signatures
+
+The [non-level option inventory](mwccarm-option-signatures.md) records the
+reviewed native gates, source opportunities and limits for the other optimizer,
+code-generation and ABI settings. It also separates the historical matrix
+cohorts and score semantics. No additional SDK-versus-game setting is
+established there; a code shape or an unchanged draft alone does not identify
+the original flag.
