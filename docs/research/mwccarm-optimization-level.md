@@ -368,6 +368,29 @@ separate, declare the counter with the parameter's type (func_020d1020's
 fix) or cast to `(unsigned long)`/`(long)`; if the ROM merges it, cast the
 compare to the type the body passes the counter as.
 
+**Who owns the merged counter.** After CSE leaves `@N = (conv)n`, two
+backend steps decide the counter's register. Backend local CSE (`0x505100`,
+Ghidra 189297-189323) walks blocks in emission order; each unvisited block
+starts a new region (reset `0x503d90`), and the table passes only to a
+successor that has a single predecessor and comes later in the list
+(`0x505020`); within a region `0x504d50` rewrites reads of a copy's
+destination to its source. If any read of `@N` stays unrewritten, the copy
+survives dead cleanup (`0x509d00`) and the coalescer (`0x50ad60`, called
+from `0x50b5e0` and `0x50b610`) merges `n` into it, keeping the lower vreg
+(`parent[max] = min`, Ghidra 193288-193297): `@N`. A top-tested loop keeps
+`n` because its body follows the test and inherits the test's table; a read
+of the conversion after an if-join merges even there. IR propagation, dead
+stores, lifetime splitting and the lowering of `n++` do not decide it
+(identical IR and PCode shapes; `opt_lifetimes off` gives identical bytes).
+
+To keep the counter named without changing the instruction set: cast the
+compare to `(unsigned long)n` (level 2 and the game setting, and `-O4` with
+the usual draft pragmas; not plain `-O4` + rotation off), or use a parameter
+that is dead by then as the counter (its lower vreg wins; every header
+tested). Declaration order changes nothing. Ownership changes bytes only
+when the vreg number changes the colouring. xray shows the absorbed `n` as
+inactive and the `@N` temp as the loop-carried node.
+
 ## Reproducing a level with pragmas
 
 - Level 2 == `optimization_level 3` + the seven effective bytes off
@@ -523,7 +546,6 @@ under `-O4`, `-O4` + `opt_rotateloops off`, level 3 and level 2:
 
 ## Open questions
 
-- The backend step that makes the merged `@N` the counter's register.
 - The exact pcodes each CSE chain link adds before the 100-pcode split.
 - The `varinfo+0x1a & 0x40` override in the stack-argument register
   callback `0x4fb550`; a plain `-O4` spelling that loads a do-while bound
