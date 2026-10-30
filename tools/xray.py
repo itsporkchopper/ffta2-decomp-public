@@ -1066,6 +1066,7 @@ for _name, _sites in [
     ("and #0xffff/#0xff rewritten (0x585fb0)", (0x585FEC, 0x58601C)),
     ("byte extend of a 0xff mask became a copy (0x5861b0)", (0x5861E2,)),
     ("halfword extend of an lsr by more than 16 became a copy (0x586cb0)", (0x586D24, 0x586D30)),
+    ("halfword extend of a halfword load became a copy (0x5860f0)", (0x586174, 0x586180)),
     ("peephole replacement (0x5874b0)", (0x58750F,)),
     ("peephole replacement of a dead result (0x588ad0)", (0x588B2E,)),
     ("constant operand split into two immediates (0x58dce0)", (0x58DD66,)),
