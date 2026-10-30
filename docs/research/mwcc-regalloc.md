@@ -281,8 +281,12 @@ coalesced copy 0x50ad60 35, out-of-range stack offset 0x4fcc40 45,
 others under 25 (store forwarding, loop hoisting, address-mode folding
 among them). Of
 1822 after-allocation block schedules, 43 have no logged change, all
-blocks with no schedule before allocation (changes are attributed by
-the Block the hook saw, since a moved pcode's old block can differ). The copy
+blocks with no recorded schedule before allocation. This establishes a first
+observed schedule, not a new Block birth: an existing block can become eligible
+later, and the current hook does not record births. See
+[Block lineage and hook sites](mwccarm-rescheduling.md#block-lineage-and-hook-sites).
+Changes are attributed by
+the Block the hook saw, since a moved pcode's old block can differ. The copy
 in banjo's `f(8, self->b605 = 6, 1)` (func_ov011_0213f77c, ours 0x248)
 is deleted by the coalescer during allocation (0x50afdd), not by color
 rewriting (0x513ba6, never a first change in the sample; later
@@ -505,9 +509,12 @@ register operands (reads and writes 2, write only 4, no write 1). The
 copy carries 0x10 from creation; no pragma clears it. `xray.py sched`
 names each rank.
 
-Blocks are split before the first schedule (0x4ffc90, at -O4): at a
-statement boundary once the block's raw pcode count exceeds 100 (raw
-pcode, not C statements or final instructions). In func_ov003_02137820
+Before the first schedule, `0x4ffc90` checks selected statement boundaries:
+at -O4, a signed raw PCode count greater than 100 starts an empty successor
+before lowering the next statement. Count 100 stays; 101 starts a successor.
+Existing PCodes stay in the old block, and one statement can overshoot the
+threshold. See [the hook contract](mwccarm-rescheduling.md#block-lineage-and-hook-sites).
+In func_ov003_02137820
 seven extra pointer copies (removed as dead before the first schedule,
 so adding no height) took a region from 94 to 101 pcodes; the split put
 the constant before the copy at equal cost in pressure mode, 5 -> 2
