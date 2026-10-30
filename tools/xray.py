@@ -1886,8 +1886,15 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
     mc = move_context(p, final, rom_votes.ptrline)
     cp = const_copies(p, final)
     rows = []
+    # A move is named by source line, so both lines must hold one statement
+    # each: func_ov004_0213a670's line 30 holds three, and its listed move
+    # (predicted 13) measured 17; "line None" rows had no source line at all.
+    from collections import Counter
+    per_line = Counter(mc["line"].values())
     for r in move_rows(mc, not prop_off, deadline=time.monotonic() + WHATIF_SECONDS / 4):
         if r["gate"] != "same" or "K" in r["flags"] or not r["number"]:
+            continue
+        if r["line"] is None or r["to"] is None or per_line[r["line"]] > 1 or per_line[r["to"]] > 1:
             continue
         col = simulate(p, r["number"])[1]
         if col == sim:
