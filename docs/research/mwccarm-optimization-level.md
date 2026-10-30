@@ -286,6 +286,41 @@ pushes their offset, `#pragma options` parses only `align=`): `+0x206`
 only through `optimization_level`. None can explain a game function, and an
 `ldrd` in the ROM is hand-written or from another toolchain.
 
+**A field offset split by one address-mode iteration.** `add rX,rB,#K`
+followed by a byte or word access `[rX,#N]` with `N >= 0x100` is what one
+address-mode iteration leaves for a read-modify-write of a field (`o->f++`,
+`+=`, `|=`, `-=`) inside a loop when `K + N` is not an ARM immediate: the
+address is held before the loop, built low chunk first (`add #0xc3; add
+#0x100`); iteration 1 folds the `#0x100` link into the `ldrb`/`strb` and
+refuses `#0xc3` (`0x512510`: `0x1c3` is not an add immediate); the step's
+rewritten store sets the retry flag (`0x512570`), and level 4's second
+iteration folds the rest into `[rB,#0x1c3]`. On fixtures level 3, level 2
+and `-O4` with one iteration give the split; `-O4`, also with one IR pass
+or propagation off, folds it. `-O4` also splits when nothing in the
+function sets the retry flag (only `--`, `|= n`, `-= n` updates). Halfword
+accesses reach only `0x01`-`0xfe` (`0x5120d0`), so `add #0x100` + `ldrh
+[rX,#0xe8]` appears at every level and is not a sign. In the ROM the
+byte/word form is in exactly func_02025338 and func_02026fa0 (no matched
+`-O4` function has it): func_02025338 matched with `optimization_level 3`
+and a goto loop `lb: o->b1f1++; lc: if (o->b1f1 != o->b1ef) goto lb;`
+(claude, batch 1052), and func_02026fa0 went from 63 to 49 at level 3. A
+pointer to a sub-struct at `0x100` gives the opposite split order (`add
+#0x100` + `[rX,#0xc3]`); the ROM order needs a direct field access.
+
+**Head copies of an if/else.** `0x502ee0` (only caller `0x503200`, called
+twice from `0x503c10`) moves an instruction that heads both arms of a
+two-way branch into the parent block: call 1 (`0x503c35`, ARM at level 2
+or more, before if-conversion `0x503060`) and call 2 (`0x503cc8`, after the
+branch cleanups, rematerialisable instructions such as `mov rX,#imm` only).
+Both run after register allocation, so they compare physical registers;
+each call moves at most one; the arms must have one predecessor each and
+the same loop weight. So two equal register copies heading both arms are
+both hoisted at `-O4` by a single test, and with an `&&`/`||` chain (`cmp;
+cmpne` or `cmpeq` before the branch) only the first is, because at call 1
+the else arm has two predecessors. A ROM with the first copy above the
+branch and the second heading both arms after a single plain `cmp` is not
+reproduced yet (func_02035660).
+
 ## The pragma itself
 
 - Handler `0x4682c0` (descriptor `0x5de796`): accepts 0-4, pushes the old
