@@ -101,14 +101,18 @@ straight-line block (`lsr r4,r5,#16` hoisted, a `str` moved above a `mov
 rX,#0x100000`). Pass 2's expression propagation (`0x568650`) or first dead
 store call (`0x56d040`) collapses pass-1 CSE temp chains (`@95 = x + z;
 @97 = (s32)@95; ...`, 17 links in 4 chains) without changing the
-instruction set. Fewer raw pcodes move the point where the scheduler splits
-a block at 100 pcodes (`0x4ffc90`, `cmpw $0x64` at `0x4ffccd`) to another
-statement boundary, and scheduling differs. Evidence: a copy without
+instruction set. That changes the weights code generation adds up per
+statement: `0x4ffc90` (called with a statement's weight) adds to a count
+and, once the signed count exceeds 100 (`0x4ffccd`), adds a flow edge and
+starts a new, empty successor block (`0x4f871e` calling `0x4f85e0`) before
+the next eligible statement; nothing already emitted moves (contract by
+mwccarm-rnd). So the new block starts at another statement, and the
+scheduler sees different blocks. Evidence: a copy without
 splitting gives the one-pass output at `-O4` on the analog and 41 small
 fixtures; raising the limit to 112 or 127 turns the one-pass output into the
 `-O4` one. No `-O4` spelling found (47 spellings, 10 pragma headers). Rule:
 when a loop-free `-O4` draft has the right instructions but a few
-independent ones reordered inside one block of more than 100 pcodes, and
+independent ones reordered inside one long straight-line block, and
 the source repeats expressions with nested casts, try `optimization_level
 3` first (`search.py`'s pragma mode tries it).
 
@@ -585,7 +589,7 @@ under `-O4`, `-O4` + `opt_rotateloops off`, level 3 and level 2:
 
 ## Open questions
 
-- The exact pcodes each CSE chain link adds before the 100-pcode split.
+- How much weight each CSE chain link adds before the block limit.
 - The `varinfo+0x1a & 0x40` override in the stack-argument register
   callback `0x4fb550`; a plain `-O4` spelling that loads a do-while bound
   late.
