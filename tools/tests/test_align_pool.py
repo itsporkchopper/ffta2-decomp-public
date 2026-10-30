@@ -21,6 +21,17 @@ class PoolTests(unittest.TestCase):
         self.assertEqual([o for o, _ in out], [0x0, 0x4, 0x8])
         self.assertEqual(list(pool), [0xc])
 
+    def test_zero_offset_pc_load(self):
+        # objdump prints a zero offset as [pc]; its word at 0x8 is pool data
+        words = [
+            (0x0, "ldr r1, [pc]"),
+            (0x4, "bx lr"),
+            (0x8, "ldr r0, [pc, #-16]"),
+        ]
+        out, pool = align._stream(words, 0, 0xc, False, lambda o, t: hex(t), lambda o: f"w{o:x}")
+        self.assertEqual([t for _, t in out], ["ldr r1, =w8", "bx lr"])
+        self.assertEqual(list(pool), [0x8])
+
 
 if __name__ == "__main__":
     unittest.main()

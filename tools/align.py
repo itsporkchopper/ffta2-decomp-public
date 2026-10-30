@@ -34,7 +34,7 @@ REG_RE = re.compile(r"\b(r1[0-5]|r[0-9]|sb|sl|fp|ip|lr)\b")
 SP_RE = re.compile(r"\[sp, #-?(0x[0-9a-f]+|\d+)\]")
 COND = r"(?:eq|ne|cs|cc|hs|lo|mi|pl|vs|vc|hi|ls|ge|lt|gt|le|al)?"
 BR_RE = re.compile(r"^(b(?:lx|l)?" + COND + r")\s+0x([0-9a-f]+)")
-PCLOAD_RE = re.compile(r"^(ldr\S*\s+\w+), \[pc, #-?\d+\]")
+PCLOAD_RE = re.compile(r"^(ldr\S*\s+\w+), \[pc(?:, #-?\d+)?\]")  # objdump prints offset 0 as [pc]
 PCADDR_RE = re.compile(r"@ \(?0x([0-9a-f]+)")
 
 
@@ -83,10 +83,10 @@ def _pool_addr(addr: int, text: str, thumb: bool) -> int | None:
     m = PCADDR_RE.search(text)
     if m:
         return int(m.group(1), 16)
-    m = re.search(r"\[pc, #(-?\d+)\]", text)
+    m = re.search(r"\[pc(?:, #(-?\d+))?\]", text)
     if not m:
         return None
-    return ((addr + 4) & ~3 if thumb else addr + 8) + int(m.group(1))
+    return ((addr + 4) & ~3 if thumb else addr + 8) + int(m.group(1) or 0)
 
 
 def _stream(words, base: int, size: int, thumb: bool, branch_name, word_name, skip=()):
