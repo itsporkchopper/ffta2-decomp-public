@@ -306,6 +306,7 @@ native code; no fresh positive runtime examples are claimed:
 |586030 / `5860c0`|Byte extension `0x13`/`0x14` references producer `0x18..0x1a` (`iLDB`/`iLDBD`/`iLDBX`); `50b870` finds no intervening read, and the producer destination is absent from current reverse-live bitmap `63cc70`. Set/clear producer secondary flag `0x02000000`, construct copy at `5860b4`, transfer producer association, then delete extension.|Actual producer/operand identities, valid bitmap index and current reverse liveness; no local coloring or mode gate.|
 |5860f0 / `586180`|Extension `0x15`/`0x16` references producer `0x1c..0x1e` (`iLDH`/`iLDHD`/`iLDHX`); `50b870` finds no intervening read, and the producer destination is absent from reverse-live bitmap `63cc70`. Set/clear producer secondary flag `0x02000000`, construct copy at `586174`, transfer producer association, then delete extension.|Actual producer/operand identities, valid bitmap index and current reverse liveness; no local coloring or mode gate.|
 |5861b0 / `5861e2`|Opcode `0x14` references a producer with opcode `0x2f` and immediate `0xff`; replace with copy opcode `0x0e`.|Surviving producer/IR; no local register-equality or coloring gate.|
+|586320 / `5863e7`|Base-plus-immediate memory opcode `0x19`/`0x1d`/`0x22`/`0x37`/`0x3a`/`0x3f` has zero displacement and references `ADDI` producer `0x09` with different output/base registers. No intervening DEF of that base is found by `50b800`; mode guards below pass. Construct the same memory opcode at `5863c3` using the producer's base/immediate, copy flags/base-producer association, apply metadata `501410`, then delete the old operation.|Valid producer/list/operand facts and actual mode; no local coloring gate. The first data register is a load destination or store value according to opcode.|
 |586cb0 / `586d30`|Registered halfword extension `0x15` (`iEXTH`) references logical-right-shift producer `0x33` (`iSHRI`) whose third operand has constant tag 2 and signed value greater than 16; `50b870` finds no intervening read of the producer's output. Construct copy `0x0e` at `586d24`, transfer the producer association, then delete the extension.|Producer/operand and exclusive dependency-interval facts; no local mode, coloring or Block-flag gate.|
 |5874b0 / `58750f`|Opcode `0x1d1` references producer `0x203`, whose destination/source differ, with no intervening definition of the tested source; replace with `0x1d6`.|Actual register identities and dependency interval.|
 |588ad0 / `588b2e`|Opcode `0x1d1` has flag `0x800` and destination absent from reverse liveness; replace with `0x21c` and preserve the specified metadata/flag.|Actual reverse-live bitmap; precedes 5874b0 in this opcode's chain.|
@@ -340,6 +341,23 @@ Opcode `0x13` has this callback alone; `0x14` first tries `5861b0`, then
 establishes the interval-read, bitmap and producer-range guards; the producer
 owner is not separately invalidated by the flag write. Valid IR/lifetime and
 phase-survival limits remain the same bounded inputs described above.
+
+`586320` is first before `586200` for all six opcodes in the retained eight
+configurations. Its common guards precede a Thumb-byte test at `63d4fc`: ARM
+skips the extra restrictions. In Thumb, base-register value 13 requires word
+opcode `0x22`/`0x3f`; an odd producer immediate requires byte opcode `0x19`/`0x37`.
+Negative even immediates pass the parity guard too. These are local guards,
+not complete offset-range or encoding checks. Unlike the READ helper, DEF query
+`50b800` has no null-stop fallback: the producer must be reachable backward.
+This callback also dereferences the producer without a local null check.
+
+The same-opcode replacement copies both complete PCode flag words and transfers
+the **ADDI producer's base-definition association**, rather than the ADDI pointer. Helper
+`501410` then propagates selected flag/first-operand effects and copies or clears
+payload `+0x1c` according to primary bit `0x20`. Its closed body has no list or
+Block-flag writes; insertion/deletion invalidate the old operation's owner with
+net-zero final count. Constructor defaults, condition metadata and upstream
+alias/IR production remain external. No new positive runtime capture is claimed.
 
 Registration also invokes preprocessing `5871f0`, outside callback dispatch.
 For a block with flags mask `0x113` clear, a copy followed by an accepted
