@@ -652,6 +652,63 @@ means lifetimes on (draft has it, ROM not: `opt_lifetimes off` or a fresh
 local); a sink difference: `opt_propagation off`, then level 3; L-addr or a
 reorder inside one long block: level 3.
 
+## Plain `-O4` spellings for the game drafts' pragmas
+
+The game region was built at `-O4` + `opt_rotateloops off`, so a draft's
+`opt_*` pragma stands for some other original spelling. 1,078 of 6,546
+matched game drafts carry one: strength reduction off 628, lifetimes off
+417, propagation off 322, loop invariants off 188, CSE off 145; two use
+`optimization_level 2` (func_0204f6c0; func_020d1020, whose opt_* pragmas
+come before the level pragma and are overwritten by it). Fixture results
+(identical `.text` and relocations at `-O4` + rotation off):
+
+- **Strength reduction off** equals converting the counter to the opposite
+  signedness at every product site in the loop: `(long)k` for a `u32`
+  counter, `(unsigned long)k` for `s32`/`s16` (16 shapes: goto, for, do,
+  search loops, nested, `k += 2`, countdown, counter passed to a call; also
+  with the other pragmas on both sides). Basis: `IsSafeTypcon` `0x545240`,
+  called from `Reducable` `0x596d10`. Use the `long` forms (`(u32)`/`(s32)`
+  matched 14 of 16; on an `s16` counter `(u32)` turns `smulbb` into `mul`);
+  every site needs it. An inline accessor whose index parameter has the
+  other signedness does the same (that the game used one is inferred).
+  With loop invariants also off, an index with a constant addend
+  (`i*K + c`) still differs. Scaled indexes need nothing: ARM never reduces
+  a directly dereferenced 2^k-element index (below).
+- **CSE off** equals a different conversion spelling at each repeat (`i`,
+  `(u32)i`, `(unsigned long)i`; 5 shapes).
+- **Propagation off**, one case: constant arithmetic done at run time
+  matches when the value is read back from the field just stored (`s.a =
+  C; s.b = s.a - D;`); the stale-depth case has the self-test above.
+- None found for loop invariants off (9 variants) or lifetimes off (29),
+  both register-only, nor for func_020d1020's level-2 product placement.
+
+**Scaled indexes in ARM.** The ARM backend's `IRO_IsAddressMultiply`
+(`0x472320`, installed by `0x4eac10` in a callback table at `0x5e5e56`; no
+function is defined there in the older Ghidra export) returns true in ARM
+for an integer shift by a constant or a multiply by a power of two, and
+false in Thumb (`cmp byte [0x63d4fc],0` at `0x472332`). `MarkSubscript`
+(`0x545520`) then flags the shift and its add as a subscript, which
+strength reduction skips (`0x51e820`, `0x51e910`). Patched either way it
+flips; Thumb with the patch gives ARM's counts on 81 of 81 fixtures. At
+`-O4` + rotation off ARM keeps `[rB,rI,lsl #k]`, `add rT,rB,rI,lsl #k;
+[rT,#off]` and `lsl rT,rI,#1; ldrh/ldrsh/strh [rB,rT]` for directly
+dereferenced 2-32-byte elements, and reduces 1-byte global arrays,
+12/20/24-byte strides, `&A[i]` passed to a call, a cast between `*` and
+`+`, and `A[2*i]`; `u8`/`u16`/`s64` counters are never reduced. A ROM loop
+with a scaled index is `base[i]` with an `s32`/`u32` counter and needs no
+`opt_strength_reduction off`.
+
+**Stack-array bases.** Level 4's extra address-mode iterations never
+change a stack base `add rX,sp,#K` (0 of 2,200 generated functions; the
+use predicate `0x512570` refuses stack addresses into `mla` and
+`[rB,rI]`). func_0206776c's base recomputed per read at level 3 is a side
+effect of a freed register: the second iteration folds an unrelated
+two-step chain, a callee-saved register frees up, and the base stays in
+it. So a per-read stack base points to level 3 only when the function also
+has a register-freeing partner (a held two-step address, or a value held
+across a call). `0x569c20` (whether a self-assignment step is cheap) and
+Delinearize's other callers have no level-dependent output.
+
 ## Thumb
 
 Everything above holds in Thumb (148 fixtures, both modes) except: the
@@ -693,4 +750,3 @@ under `-O4`, `-O4` + `opt_rotateloops off`, level 3 and level 2:
 - The `varinfo+0x1a & 0x40` override in the stack-argument register
   callback `0x4fb550`; a plain `-O4` spelling that loads a do-while bound
   late.
-- Where ARM keeps a power-of-two-scaled index out of strength reduction.
