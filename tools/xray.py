@@ -842,11 +842,21 @@ def renumber_hint(p: Pass, hi: int, lo: int, params: list, info: dict, consts: s
         h = (f"compute {nh}'s value after {nl}'s (temps, incl. locals used within one block, "
              f"are numbered in code order)")
     elif kh in ("local", "frontend") and kl == "temp":
-        what = "a later live range of a local" if kh == "frontend" else "a cross-block local"
-        h = (f"{nh} is {what}, numbered below every temp: keep that value within one block "
-             f"(it becomes a temp) computed after {nl}'s, or make {nl} live across blocks")
+        # Objects number params < @N < named locals (reverse declaration)
+        # < code generator temps (pikmin lane 85).
+        if kh == "frontend":
+            h = (f"{nh} is an @N object (a later live range of a local, or an optimizer temp), numbered "
+                 f"below every named local and temp, so it cannot go above {nl}: keep that value within one "
+                 f"block (it becomes a temp) computed after {nl}'s")
+        else:
+            h = (f"{nh} is a cross-block local, numbered below every code generator temp, so it cannot go "
+                 f"above {nl}: keep that value within one block (it becomes a temp) computed after {nl}'s, "
+                 f"or make {nl}'s value a named local declared after {nh} and read after a join, under "
+                 f"`#pragma opt_propagation off` (otherwise the local is propagated away; pikmin lane 85)")
     elif kh == "frontend" and kl in ("local", "param"):
-        h = (f"{nh} is a later live range of a local (only the first range in code order keeps the "
+        h = (f"{nh} is an @N object, a later live range of a local or an optimizer temp (loop "
+             f"invariant, CSE: those no source order renumbers). As a live range (only the first range in "
+             f"code order keeps the "
              f"local's own number; a parameter also keeps its earliest separately assigned range "
              f"besides its incoming value, mwccarm-rnd): make this range the variable's first in code "
              f"order, or give it its own variable declared before {nl}")
@@ -983,7 +993,9 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
         print("  " + " and ".join(f"v{v} ({p.nodes[v]['name'] or 'temp'})" for v in c) + f" colored first: {left} left")
     merges = whatif_merge(p, want, deadline=deadline + WHATIF_SECONDS)
     if merges:
-        print("merges that help (one variable for two values the ROM keeps in one register, never live together):")
+        print("merges that help (one variable for two values the ROM keeps in one register, never live together; "
+              "realised only under `#pragma opt_lifetimes off`, or by a parameter whose incoming value is read, "
+              "since with lifetimes on a reused variable's later value is split off; pikmin lane 85):")
     for left, a, b, as_ in merges:
         print(f"  v{a} ({p.nodes[a]['name'] or 'temp'}, lines {lns(a)}) + v{b} ({p.nodes[b]['name'] or 'temp'}, "
               f"lines {lns(b)}) as one variable numbered like v{as_}: {left} left")
