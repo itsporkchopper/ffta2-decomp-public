@@ -14,8 +14,7 @@ Updated 2026-10-30 10:30.
 - All of 1051-1058 open (offered to tooie); far-big 1057 is
   func_020264fc (25), 1058 func_020f0518 (155). banjo takes no new
   batches (user's call).
-- Load cap for new agents: 1-minute load under 15 (the machine is also
-  the user's workstation).
+- Load cap: 1-minute load under 15 (also the user's workstation).
 
 ## Checks before registering or keeping a draft
 
