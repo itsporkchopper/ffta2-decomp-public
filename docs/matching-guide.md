@@ -4,37 +4,14 @@ How to turn one original function into C that compiles to identical bytes.
 
 ## Loop
 
-```
-python3 tools/match.py brief FUNC     # first: score, diff kind and its sections below, earlier attempts, board posts, flagged calls, siblings
-python3 tools/match.py lines FUNC     # source lines whose code differs from the ROM
-python3 tools/match.py regs FUNC      # variables in a different register than the ROM uses
-python3 tools/match.py align FUNC     # ROM-only / ours-only instructions once registers are ignored
-python3 tools/match.py info FUNC      # module, address, size, ARM/Thumb, source path
-python3 tools/match.py asm FUNC       # original disassembly
-python3 tools/match.py args FUNC      # per call: registers the ROM sets up vs what the callee reads and the draft passes
-# write src/<module>/<FUNC>.c (Thumb functions: src/<module>/<FUNC>.thumb.c)
-python3 tools/match.py check FUNC     # compile with mwccarm and diff against the ROM
-python3 tools/search.py FUNC          # pragma/type/order/declaration search; best variant in build/search/FUNC/best.c
-python3 tools/match.py add FUNC       # only after check prints MATCH
-```
+Commands: AGENTS.md's "Matching one function"; `match.py info FUNC`
+adds module, address, size, ARM/Thumb and source path.
+A `!` marks differing instructions in `check`'s side-by-side diff.
 
-`check` compares every byte; at relocation sites it requires the same target
-address. A `!` marks differing instructions in the side-by-side diff.
-
-Rules:
-- One function per file. The file defines exactly that function, with the
-  exact symbol name from `config/usa/arm9/**/symbols.txt`.
-- Never edit `config/` by hand, and never run `ninja`, `configure.py` or
-  `dsd`. Only `match.py add` registers files. The integrator runs the full
-  build.
-- `#include "types.h"` (u8/u16/u32/s8/s16/s32/BOOL/fx32...). Declare every
-  callee and data symbol you use as `extern` at the top of your file, using
-  the names from `symbols.txt` (`func_XXXXXXXX`, `func_ovNNN_XXXXXXXX`,
-  `data_XXXXXXXX`, or SDK names). Do not define data in your file:
-  constant tables and strings stay where they are and you reference them by
-  name (`extern const char data_0211abcd[];`).
-- No game text, dialogue or asset bytes in source files.
-- Plain C (C89-ish with mwcc extensions). No C++.
+Rules (with AGENTS.md's): plain C (C89-ish, mwcc extensions), `#include
+"types.h"`; every callee and data symbol `extern` under its `symbols.txt`
+name; define no data: tables and strings stay where they are
+(`extern const char data_0211abcd[];`).
 
 ## Compiler
 
@@ -94,12 +71,9 @@ runs, so turn both off to stop it.
 
 ### Any near miss: first steps
 
-- For a structurally wrong draft or a function written from scratch, read
-  `build/ghidra/c/FUNC.c` first (the using-ghidra-pseudocode skill). Use
-  its flow, calls, constants and offsets as evidence, then confirm them
-  against the ROM and actual callees. Keep the project's types and symbol
-  names; Ghidra signatures can omit live arguments.
-- `grep FUNC docs/attempts.tsv` for what earlier agents tried.
+- Ghidra pseudocode first for a structurally wrong draft (AGENTS.md):
+  confirm its flow, calls, constants and offsets against the ROM and
+  callees; its signatures can omit live arguments.
 - Look for a matched sibling with the same callees and copy its source
   (func_ov000_01ffedb4 as a copy of func_ov000_01fff070, func_02102c24 of
   func_02102a88).
@@ -131,6 +105,12 @@ runs, so turn both off to stop it.
   (func_02036aac compares the full incoming registers). A local assigned
   only a byte field can be u8: func_02051d68's t2, with the independent
   `m = t + v4 / 2` moved before the h+4 load.
+- Same bytes at -O4 and under every `opt_*` set, stop swapping
+  (fixtures): value unused, `x op= v` vs `x = x op v` on `o->f`
+  (immediate offset), `p[3]`, `*p`, a global or stack field (not a
+  bit-field), a register local with a variable operand (not s16 `>>=`);
+  `++x`/`x++`/`x += 1` (pointers: prop on); `y = (x = x op v)` vs
+  `x = x op v; y = x`.
 - Report to the integrator, do not work around: "X is not a symbol" (name
   plus original `bl` target); a trailing `add sp; pop` or lone `bx lr`
   listed as its own symbol (`tools/find_fragments.py --merge`); a
@@ -303,14 +283,12 @@ runs, so turn both off to stop it.
   scratch register: assign it after the call (func_ov003_02138ecc). A
   constant in ip instead of a local's register: assign the local in both
   if/else arms so its def is cross-block (func_020af900).
-- `search.py`'s wide mode tries these respellings (signed long and both
-  full-range enums for each eligible s32 local, unsigned long for u32);
-  from the plain-s32 drafts it rematched func_ov007_02136304
-  and func_01ff98bc.
 - A reused signed local or temp as
   `enum { I_MIN = -2147483647, I_MAX = 2147483647 } i;`
   (func_ov007_02136304) or with `MIN = (-2147483647 - 1)` plus natural
   x/y store order (func_01ff98bc; func_01ffa5b4 reusing enum a2n).
+  search.py's wide mode tries both enums and `signed long` per s32
+  local, `unsigned long` per u32.
 - Adding an unused local changes colouring under lifetimes off (one went
   4 -> 46), so dummy declarations are a search lever.
 - `#pragma opt_lifetimes off`: first-declared locals get the lowest
@@ -346,6 +324,11 @@ runs, so turn both off to stop it.
 - `add rX,base,#0x11000; ldr [rX,#8]` needs struct padding to 0x11000, not
   a cast; `add r6,r5,#0x198; str [r6,#0x410]` is a nested struct
   (`&s->sub`); a missing pad gives `base+0x500` forms.
+- `add rX,rB,#lo` before a loop, `ldrb`/`strb [rX,#0x100]` around an
+  `add` step: `o->f++`/`+=` on the direct field at `optimization_level
+  3` (func_02025338). Fixtures: with no `add` step in the function, `|=`,
+  `-=` or `--` splits at -O4; `add #0x100` + `ldrh [rX,#lo]` is a plain
+  halfword access, any level.
 - `#pragma opt_common_subs off` recomputes `a+m` after calls;
   `#pragma opt_loop_invariants off` stops hoisting `e + x*4`. A named
   `u8 *b = (u8 *)&x;` just before a loop hoists above the guard.
@@ -401,8 +384,15 @@ runs, so turn both off to stop it.
   `else { r = r; }` flips `beq top; b out` into `bne out; b top`.
 - Dead loops the ROM keeps: a volatile bound (`((volatile O *)o)->h14`)
   plus the goto form; a dead `if (i < n) return;` after it.
-- Test reloaded each iteration: `((volatile Tab *)t)->n`. A loop-invariant
-  null test split into two loops: one loop with
+- A loop step nothing reads (`add rC,rC,#1`), fixtures: the same
+  variable also holds a value another loop really reads (call result,
+  dereferenced pointer); `c += f()` keeps it too; else level 3 or
+  `opt_optimizecontrolflow off`. A lone dead counter is always removed.
+- Bound reloaded at each test, no store or call in the loop: the count
+  field declared `volatile` in its struct (`volatile u16 cnt;`;
+  func_020334f0, func_020fee04 matched so without LI off; fixtures: not
+  if read again just after the loop), or `((volatile Tab *)t)->n`. A
+  loop-invariant null test split into two loops: one loop with
   `if (l != 0) e = l->arr[i];`.
 
 ### Mul- or lsl-indexed table loops
@@ -453,6 +443,13 @@ runs, so turn both off to stop it.
   func_ov011_0213f77c), a chained constant store (`o->c = o->b = 6`) or a
   parameter passed on; local copies and `k + 1` values never do
   (mwcc-regalloc.md).
+- Codegen walks each statement left first (a store's value before its
+  address, arguments left to right); at -O4 a single-use local is built
+  at its use, wherever it is defined. Right operand built first, left
+  listed first: if the late one is a shifter operand, swap the
+  commutative operands; else the first value had a second use, an
+  earlier block, a store or call before its use, or propagation is off
+  (fixtures).
 - Code generation starts a new block at a statement once one holds
   over 100 pcodes (sched marks it). Cut wrong: drop a copy
   (func_020f9f84) or add raw pcode (`x0 = v3[0] = expr` chains,
@@ -575,9 +572,10 @@ runs, so turn both off to stop it.
 - eq-first `moveq #0; movne #1`: the 0/1 join needs a third predecessor
   (else it becomes a ne-first select): `if (A) fl = 0; else if (g() == K)
   fl = 0; else fl = 1; return fl;` (func_0205ba88, func_02061d18; no
-  pragma), or a loop break, outer if, switch default. Device under
-  `opt_propagation off`: `fl = g() == K ? 0 : (fl = 0, 1);` (also
-  func_ov011_0213c79c's case 8; into a bitfield via a u8 local).
+  pragma), or a loop break, outer if, switch default. Lone diamond:
+  `c ? 0 : 1` under `opt_rebuildconditionals off` (fixtures), or under
+  `opt_propagation off` `fl = g() == K ? 0 : (fl = 0, 1);`
+  (func_ov011_0213c79c's case 8; bitfield via a u8 local).
 - ne-first `movne #0; moveq #1`:
   `switch (x) { default: v = 0; break; case 0: v = 1; }`; for a flag arg
   keep the other call result in its own local.
@@ -623,6 +621,10 @@ runs, so turn both off to stop it.
 - A ROM branch into another arm's trailing compare: shared code after the
   if/else. A shared `bl; pop` tail: one call after the if/else with the
   differing arg in a local.
+- Equal copies heading both arms go above the branch, two at most. ROM
+  hoists one, the other still heads both: after `cmp; cmpne`/`cmpeq`,
+  the `&&`/`||` test; after one `cmp; bne`, a case-first `switch (v) {
+  case K: ...; default: ...; }` (fixtures).
 
 ### Compare chains and compare operand order
 
@@ -686,7 +688,8 @@ runs, so turn both off to stop it.
 - Shifts: `u32 t = (u16)(o->ec >> 1)` gives `lsl #15; lsr #16`;
   `(s16)(w >> 1)` on a u32 `lsl #15; asr #16`; `u32 s = (u16)(a << 1)`
   keeps `a<<17`; `((u32)h << N) >> 31` gives lsr, `(u16 << N) >> 31` asr;
-  `u32 ci = c & 1;` gives `and #1`.
+  `u32 ci = c & 1;` gives `and #1`. An s16 local: `x >>= c` re-extends
+  (`lsl #16-c; asr #16`), `x = x >> c` is one `asr` (fixtures).
 
 ### Bitfields and flag words
 
