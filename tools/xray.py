@@ -1770,6 +1770,7 @@ for _name, _sites in [
     ("shifted index folded into a load/store address (0x586400)", (0x58647B, 0x586499, 0x586500, 0x58651E)),
     ("peephole replacement (0x5874b0)", (0x58750F,)),
     ("peephole replacement of a dead result (0x588ad0)", (0x588B2E,)),
+    ("paired multiply rewritten to one long multiply (0x588b40)", (0x588C0B, 0x588C3B)),
     ("constant operand split into two immediates (0x58dce0)", (0x58DD66,)),
     ("operation moved after a copy (0x5871f0)", (0x5871AD, 0x5871B7)),
     ("out-of-range stack offset expanded (0x4fcc40)", (0x4FCCA3,)),
