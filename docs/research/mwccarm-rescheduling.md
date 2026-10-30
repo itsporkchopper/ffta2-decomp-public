@@ -320,6 +320,7 @@ native code; no fresh positive runtime examples are claimed:
 |588b40 / `588c3b`|Registered paired multiply `0x51` has each input pair defined by one producer; both producers have the same opcode `0x4c` or `0x4d`, and neither scalar source is defined in the intervening interval. The limited source-order test below passes. Construct `0x66`, apply flag/input-definition writes, delete the current multiply, then update secondary bit `0x02000000`.|Valid paired definitions, two destination fields and scalar source/list facts. ARM-only registration; no general all-registers-distinct test or local mode guard. Producers remain; final count is unchanged.|
 |588fe0 / `58923a`|Registered paired add `0x46` selects a paired-result producer `0x66` passing the ordered DEF/READ, class-indexed live-bit and limited overlap tests below. Construct two COPY nodes and one `0x67` accumulator operation sequentially, then delete the current add.|Valid paired definitions, current class/register/bitmap and interval facts. ARM-only registration; producer remains. Three insertions and one deletion give net **+2 PCodes**.|
 |589630 / `589725`|Registered Thumb LSL `0x1fc` references right-shift `q:0x1d2`/`0x1fe`, whose source association selects LSL `r:0x1fc`. Signed count tests, raw count equality, `q` primary `0x800` clear, DEF/READ queries and a conditional bitmap test pass. Rewrite four current-node fields, then delete earlier `q`.|Two-byte Thumb forms; all-eight registration does not establish a default-ARM opportunity. Current `p` and `r` remain; count −1. No constructor or separate current-owner invalidation; exact intervals/fields below.|
+|589910 / `589a57`|Registered Thumb ASR/LSR `0x1d2`/`0x1fe` references LSL `q:0x1fc` with the same raw count, then right-shift `r:0x1d2`/`0x1fe`. Signed/wrapping count tests, `r` primary `0x800` clear and ordered queries pass. Nested destination equalities control an extra READ and bitmap veto. Rewrite three earlier-`q` fields, then delete inner `r`.|Two-byte Thumb forms, all eight configurations; default-ARM opportunity not established. Current `p` and `q` remain; count −1. No constructor/opcode change or independent modified-owner invalidator.|
 |58ca10 / `58cb49`, `58cb50`, `58cb57`|Registered `0x6d` has operand mode 2 and associations selecting `q:0x231`, then `r:0x23b`; two DEF queries over the same exclusive `(q,r)` interval return zero. Construct three nodes before `r`, `q`, `p`, then delete `p`, `q`, `r` in that order.|C08-set configurations only, absent retained ARM946 defaults. Valid producer/list/operand and constructor facts remain inputs; three insertions and three deletions give net-zero count. Exact raw field transfers are below.|
 |58d660 / `58d714`|Current store has condition `0x0e`, primary flag `0x80` clear and its required alias payload. Scan backward within the same owner; the first same-opcode candidate with positive native `58ce70` address-match result is detached. PCode and alias barriers can stop the scan, in the order below.|Actual flags, alias records and the mode/form matcher contract. Current store remains; one earlier instruction is deleted, without construction. Selected Thumb cases and remaining coverage limits are below.|
 |58db80 / `58dc31`, `58dc75`, `58dc84`|Registered ORR `0xc0` has a same-opcode, same-mode producer; mode is 1, the OR of both raw immediates passes `58db10`, and ordered DEF/READ queries over `(p,q)` return zero. Depending on the exact branch below, delete current and return **zero**, or construct one replacement and delete current plus optionally producer.|All eight configurations, after `58dce0`. Valid producer/query, constructor and special-path bitmap inputs. Return value alone does not indicate list mutation; count effect is zero or −1. No new runtime positive.|
@@ -867,6 +868,55 @@ to be next. This is registry/dispatch behavior, not a new observed firing chain.
 Actual Thumb opcode/count/flag/condition/effect formation, earlier-`r` lineage,
 query/bitmap state and phase survival remain external. No emitted-encoding proof,
 source shift recipe, natural runtime positive or full source predictor is claimed.
+
+`589910` handles two-byte Thumb ASR `0x1d2` and LSR `0x1fe`, both
+`=rd,rm,i5`, arity three. Their chain is `589910 → 58d3b0 → 589530` in all
+eight configurations; default-ARM opportunity or postallocation firing is not
+established by that registration. Its raw body does not check current opcode,
+global mode, capability, coloring, condition or operand mode.
+
+Dereference `q = p[+0x42]` without a null guard and require LSL `0x1fc`.
+Require full raw 32-bit `q[+0x4c] == p[+0x4c]`; call this common count `B`.
+Only then dereference `r = q[+0x42]`, also without a null guard, and require
+ASR `0x1d2` or LSR `0x1fe`. With raw `A = r[+0x4c]`, require in order
+`signed32(A) < signed32(B)`, `signed32(wrap32(A+B)) < 32`, then `r` primary
+bit `0x800` clear. There is no additional individual count-range or
+source-register-correspondence guard.
+
+Require DEF `50b800(q,r,r+0x3c)` zero, then READ `50b870(q,r,r+0x2e)` zero.
+Both queries use the exclusive **`(q,r)`** interval, walking backward from
+`q.prev` to `r`. Reachable earlier `r`, valid records and predecessor-list ownership remain
+inputs. The READ helper's null-stop does not establish endpoint reachability.
+Next compare unsigned 16-bit destination IDs in this exact order:
+
+| Test | Remaining tests |
+|---|---|
+|`r.destination == q.destination`|Success; bypass both the extra READ and bitmap veto.|
+|Otherwise|Require READ `50b870(p,q,r+0x2e)` zero, an exclusive `(p,q)` query still targeting `r`'s output.|
+|After that READ, `r.destination == p.destination`|Success; bypass only the bitmap veto.|
+|Otherwise|Require `r`'s output absent from the fixed GPR bitmap at `63cc70`.|
+
+Bitmap indexing uses signed 16-bit register values and native masked shifts;
+valid namespace/storage/state remain inputs. There is no unconditional
+output-dead requirement, alias query or additional `(p,q)` DEF query. Even
+where accessed, zero READ alone does not prove `q` was reached from `p`.
+
+Success writes **earlier `q`**, in order: its 16-bit source at `+0x40` from
+`r+0x40`, 32-bit association at `+0x42` from `r+0x42` (not pointer `r`), then
+32-bit immediate at `+0x4c` as `wrap32(B-A)`. It does not change `q`'s opcode.
+Only then delete **inner `r`** at `589a57` and return one. Current `p` and
+`q` remain, with count −1; no constructor or Block creation occurs. All zero
+returns precede these writes.
+
+The three writes add no separate modified-`q` owner or current-`p` owner
+invalidation; deletion clears `r`'s owner scheduled bit 8. The valid `q/r`
+predecessor-owner relation remains an input, not a local equality guard.
+No local primary/secondary/condition, operand tag/class/effects, alias or full
+metadata copy is supplied. Current `p`'s payload and opcode are unchanged;
+return-one dispatch reloads that same opcode's chain. Source/IR/count legality,
+associations, metadata/bitmap state and phase survival remain external. Native
+wrapping tests are not a C-shift recipe, encoding proof, natural runtime
+positive or complete source-to-reschedule predictor.
 
 Registration also invokes preprocessing `5871f0`, outside callback dispatch.
 For a block with flags mask `0x113` clear, a copy followed by an accepted
