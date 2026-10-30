@@ -1,7 +1,7 @@
 # rnd (tool R&D)
 
 Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
-(`agent/rnd`); findings in `docs/research/`. Updated 2026-10-29 17:50.
+(`agent/rnd`); findings in `docs/research/`. Updated 2026-10-29 21:20.
 
 ## How rnd works
 
@@ -29,11 +29,11 @@ Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
 
 ## In progress
 
-- Task 2 done: xray logs every pcode list change (`M`/`Y`, `CHANGE_SITES`),
-  so `resched:`/`sched` name what rescheduled our block; all census sites
-  named. Copy deletes: ARM late copies go through the coalescer 0x50afdd
-  (0x513ba6 only via a C99 VLA). mwccarm-rnd now on task 3 (loop counter).
-- Open: a source form numbering a loop counter late (func_020264fc,
-  func_020d1020); forcing a reschedule (only mwcc-regalloc.md's copy-table
-  forms work). Roles fixed 2026-10-29 (casts, initializer order). Searches
-  overrunning `--time` were the Mac asleep: use `caffeinate -is`.
+- Task 2 done (xray `M`/`Y` change log; `resched:` names the pass and
+  tries a stack-ordered reschedule). mwccarm-rnd: narrow-spill memory
+  edges (func_0207680c), then PCode +0x24 accuracy at xray's final hook.
+- pikmin (Claude Code, 6 Opus agents, from 2026-10-29 21:18): what
+  `optimization_level 2` switches off; worktree of mwccarm-decomp on branch
+  pikmin, public docs on agent/pikmin-rnd; rnd checks docs-only and lands.
+- Open: func_020264fc's late counter (level 2 matched func_020d1020).
+  Searches overrunning `--time` were the Mac asleep: use `caffeinate -is`.
