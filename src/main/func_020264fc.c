@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma optimization_level 3
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -27,14 +28,7 @@ extern struct { V3 *v; u32 p[4]; } data_02128588[];
 extern struct { V3 *v; u32 p[4]; } data_0212858c[];
 extern struct { u16 *h; u32 p[4]; } data_02128590[];
 extern struct { u8 b; u8 p[0x13]; } data_02128594[];
-extern struct { s32 v; u32 p[7]; } data_02128344[];
-extern struct { s32 v; u32 p[7]; } data_02128348[];
-extern struct { s32 v; u32 p[7]; } data_0212834c[];
-extern struct { s32 v; u32 p[7]; } data_02128350[];
-extern struct { s32 v; u32 p[7]; } data_02128354[];
-extern struct { s32 v; u32 p[7]; } data_02128358[];
-extern struct { s32 v; u32 p[7]; } data_0212835c[];
-extern struct { s32 v; u32 p[7]; } data_02128360[];
+typedef struct { s32 v; u32 p[7]; } E32;
 
 extern void func_02036c8c(u32);
 extern void func_020304b8(u32);
@@ -78,7 +72,6 @@ void func_020264fc(void)
     u32 *list;
     u32 *active;
     u32 sp8;
-    u32 i;
     u8 *base;
     u32 cnt;
     s32 d;
@@ -179,27 +172,27 @@ void func_020264fc(void)
             func_0208ffa4(1, 0x1f);
             func_0208fea4(1, 0x1f);
             func_0208fd7c(1, 0);
-            i = 0;
+            k = 0;
             goto dc;
         db:
             {
-                if (data_02128588[i].v != 0) {
-                    func_02030454(data_02128588[i].v);
-                    data_02128588[i].v = 0;
+                if (data_02128588[k].v != 0) {
+                    func_02030454(data_02128588[k].v);
+                    data_02128588[k].v = 0;
                 }
-                if (data_0212858c[i].v != 0) {
-                    func_02030454(data_0212858c[i].v);
-                    data_0212858c[i].v = 0;
+                if (data_0212858c[k].v != 0) {
+                    func_02030454(data_0212858c[k].v);
+                    data_0212858c[k].v = 0;
                 }
-                if (data_02128590[i].h != 0) {
-                    func_02030454(data_02128590[i].h);
-                    data_02128590[i].h = 0;
+                if (data_02128590[k].h != 0) {
+                    func_02030454(data_02128590[k].h);
+                    data_02128590[k].h = 0;
                 }
-                func_02009594(&data_02128584[i], 0, 0x14);
+                func_02009594(&data_02128584[k], 0, 0x14);
             }
-            i++;
+            k++;
         dc:
-            if (i < 0x12) goto db;
+            if (k < 0x12) goto db;
             data_02128340.f0 = 0;
             func_0202833c();
         } else {
@@ -209,14 +202,14 @@ void func_020264fc(void)
         eb:
             {
                 s32 dt = data_0211bf80;
-                s32 a = dt * *(volatile s32 *)&data_02128344[oi].v + data_02128348[oi].v;
-                s32 b = dt * *(volatile s32 *)&data_0212834c[oi].v + data_02128350[oi].v;
-                s32 c = dt * data_02128354[oi].v + data_02128358[oi].v;
-                d = dt * data_0212835c[oi].v + data_02128360[oi].v;
-                data_02128350[oi].v = b;
-                data_02128348[oi].v = a;
-                data_02128358[oi].v = c;
-                data_02128360[oi].v = d;
+                s32 a = dt * ((E32 *)((u8 *)&data_02128340 + 4))[oi].v + ((E32 *)((u8 *)&data_02128340 + 8))[oi].v;
+                s32 b = dt * ((E32 *)((u8 *)&data_02128340 + 12))[oi].v + ((E32 *)((u8 *)&data_02128340 + 16))[oi].v;
+                s32 c = dt * ((E32 *)((u8 *)&data_02128340 + 20))[oi].v + ((E32 *)((u8 *)&data_02128340 + 24))[oi].v;
+                d = dt * ((E32 *)((u8 *)&data_02128340 + 28))[oi].v + ((E32 *)((u8 *)&data_02128340 + 32))[oi].v;
+                ((E32 *)((u8 *)&data_02128340 + 8))[oi].v = a;
+                ((E32 *)((u8 *)&data_02128340 + 16))[oi].v = b;
+                ((E32 *)((u8 *)&data_02128340 + 24))[oi].v = c;
+                ((E32 *)((u8 *)&data_02128340 + 32))[oi].v = d;
                 func_0205e984(active, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
                 func_0205e974(active, (d >> 12) & 0xff);
             }
@@ -251,10 +244,15 @@ void func_020264fc(void)
                     goto gc;
                 gb:
                     {
-                        V3 *vel = &data_02128588[oi].v[k];
-                        s32 x = dt * vel->x + data_0212858c[oi].v[k].x;
-                        s32 y = dt * vel->y + data_0212858c[oi].v[k].y;
-                        s32 z = dt * vel->z + data_0212858c[oi].v[k].z;
+                        s32 vx = data_02128588[oi].v[k].x;
+                        s32 px = data_0212858c[oi].v[k].x;
+                        s32 vy = data_02128588[oi].v[k].y;
+                        s32 py = data_0212858c[oi].v[k].y;
+                        s32 vz = data_02128588[oi].v[k].z;
+                        s32 pz = data_0212858c[oi].v[k].z;
+                        s32 x = dt * vx + px;
+                        s32 y = dt * vy + py;
+                        s32 z = dt * vz + pz;
                         data_0212858c[oi].v[k].x = x;
                         data_0212858c[oi].v[k].y = y;
                         data_0212858c[oi].v[k].z = z;
