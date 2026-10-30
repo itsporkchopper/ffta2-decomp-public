@@ -78,3 +78,18 @@ declared `__attribute__((aligned(N)))` (`mwccarm-optimization-level.md`,
 So these SDK functions were plain loops over aligned buffers. Which of
 func_020102e4's two objects is aligned is not determined. No unmatched game
 function shows this sign (lane 27).
+
+## SDK and itcm at level 3
+
+`#pragma optimization_level 3` placed before each draft's own pragmas, over
+every matched SDK draft (main below 0x0201d9d0: 758) and itcm draft (56)
+(rnd, 2026-10-30, main d990e407; pikmin lane 29's test): 793 still match,
+21 break (20 SDK, 1 itcm: func_01ffa5b4). The six pikmin predicted from
+neutral fixtures all break: func_02002da0 50, func_02003124 9,
+func_0201ce30 17, func_02001500 8, func_02001d18 8, func_02000c9c 7.
+Others: func_02017128 2, func_0200667c 4, func_020078c0 4, func_02012928 4,
+func_02012f28 4, func_0201a6d0 4, func_020123e0 12, func_02004ab8 14,
+func_0201262c 42, func_02000ff0 57, func_020016b8 57, func_02001a44 111,
+func_020012e0 174, func_020021a8 384. So the SDK was built at level 4 (the
+`-O4` the project uses), with loop rotation on; itcm's one break is in its
+game-like part (from 0x01ff92cc, pikmin).
