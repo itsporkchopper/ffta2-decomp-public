@@ -706,6 +706,71 @@ void xray_statement(u32 weight) {
 	}
 }
 
+/* Code generation lowers each statement through one of 11 outer calls in
+ * its dispatcher (docs/research/mwccarm-codegen-counting.md; mwccarm-rnd
+ * Q5). xray.py redirects each to a wrapper here that records the current
+ * block and its pcode count (s16 at block +0x28) before and after the call:
+ *   Q site depth fnode loc oldblock oldcount newblock newcount
+ * site is the call's address, depth the nesting of these calls, fnode the
+ * statement node (global 0x63a89c at entry), loc 8 hex bytes at fnode +0x16
+ * (its source location record; the line field is not decoded here). The
+ * same block before and after gives the statement's net pcode count. */
+static int lower_depth;
+
+static void lower_rec(u32 site, u8 *fnode, u8 *ob, s32 oc) {
+	if (!enabled())
+		return;
+	puts_("Q ");
+	putx(site);
+	putc_(' ');
+	putd(lower_depth);
+	putc_(' ');
+	putx((u32)fnode);
+	putc_(' ');
+	if (fnode)
+		puthex(fnode + 0x16, 8);
+	else
+		puts_("-");
+	putc_(' ');
+	putx((u32)ob);
+	putc_(' ');
+	putd(oc);
+	putc_(' ');
+	putx((u32)cur_block);
+	putc_(' ');
+	putd(cur_block ? *(s16 *)(cur_block + 0x28) : 0);
+	putc_('\n');
+}
+
+#define LOWER_PRE \
+	u8 *fnode = *(u8 **)0x63a89c; \
+	u8 *ob = cur_block; \
+	s32 oc = ob ? *(s16 *)(ob + 0x28) : 0; \
+	u32 r; \
+	lower_depth++;
+#define LOWER_POST(site) \
+	lower_depth--; \
+	lower_rec(site, fnode, ob, oc); \
+	return r;
+#define LOWER1(name, site, target) \
+	u32 name(u32 a) { LOWER_PRE r = ((u32 (*)(u32))target)(a); LOWER_POST(site) }
+#define LOWER2(name, site, target) \
+	u32 name(u32 a, u32 b) { LOWER_PRE r = ((u32 (*)(u32, u32))target)(a, b); LOWER_POST(site) }
+#define LOWER3(name, site, target) \
+	u32 name(u32 a, u32 b, u32 c) { LOWER_PRE r = ((u32 (*)(u32, u32, u32))target)(a, b, c); LOWER_POST(site) }
+
+LOWER1(xray_lower_10, 0x50031d, 0x526270)
+LOWER1(xray_lower_0c, 0x50032d, 0x500240)
+LOWER1(xray_lower_0e, 0x50033d, 0x5002a0)
+LOWER1(xray_lower_0d, 0x500349, 0x500270)
+LOWER1(xray_lower_04, 0x500361, 0x4ffcf0)
+LOWER3(xray_lower_06, 0x50037e, 0x4ffd80)
+LOWER3(xray_lower_07, 0x50039e, 0x4ffd80)
+LOWER1(xray_lower_03, 0x5003b6, 0x4ffd50)
+LOWER1(xray_lower_02, 0x5003c0, 0x4ffd10)
+LOWER3(xray_lower_08, 0x5003e5, 0x500140)
+LOWER2(xray_lower_05, 0x500400, 0x5000d0)
+
 /* Copy coalescing before coloring: CodeGen calls the driver 0x50b610 at
  * 0x471afa and (optimization level > 0) 0x471bed; for class 0 (the only
  * one coalesced on ARM) it unions the two sides of each removable copy,
