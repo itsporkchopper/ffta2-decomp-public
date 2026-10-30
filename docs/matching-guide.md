@@ -572,14 +572,12 @@ runs, so turn both off to stop it.
   propagation off, `v = (u8 *)(v && 0);` in the predicated then-arm.
 - A clamp of a call result stored to a field: `o->f = f(); o->f >>= 12;
   if (o->f > K)`, not a local.
-- Log theory: a straight-line `f = (x != C)` diamond is always ne-first;
-  eq-first appears when the join has an extra predecessor (loop with
-  break, outer if, switch with a default).
-- eq-first `moveq #0; movne #1`: `fl = g() == K ? 0 : (fl = 0, 1);` with
-  file-level `#pragma opt_propagation off` (also the case-8 `cmp r0,#1`
-  selects of func_ov011_0213c79c). Between locals:
-  `v = i == idx ? 0 : (v = 0, 1)`; into a bitfield:
-  `{ u8 fl; fl = c == K ? 0 : (fl = 0, 1); t->a = fl; }`.
+- eq-first `moveq #0; movne #1`: the 0/1 join needs a third predecessor
+  (else it becomes a ne-first select): `if (A) fl = 0; else if (g() == K)
+  fl = 0; else fl = 1; return fl;` (func_0205ba88, func_02061d18; no
+  pragma), or a loop break, outer if, switch default. Device under
+  `opt_propagation off`: `fl = g() == K ? 0 : (fl = 0, 1);` (also
+  func_ov011_0213c79c's case 8; into a bitfield via a u8 local).
 - ne-first `movne #0; moveq #1`:
   `switch (x) { default: v = 0; break; case 0: v = 1; }`; for a flag arg
   keep the other call result in its own local.
