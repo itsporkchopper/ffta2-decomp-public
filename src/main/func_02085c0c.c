@@ -12,7 +12,6 @@ void func_02085c0c(u8 *dst, u8 *src, s32 a, s32 b, u8 w, u8 h, u32 pal)
     s32 m34;
     u8 tw;
     s32 ry;
-    u8 r6;
     u8 v;
     s32 cy;
     u8 th;
@@ -21,8 +20,9 @@ void func_02085c0c(u8 *dst, u8 *src, s32 a, s32 b, u8 w, u8 h, u32 pal)
     u8 *d24;
     u8 *s20;
     u8 r5;
-    u8 *r8;
+    u8 r6;
     u8 *r7;
+    u8 *r8;
     tw = w >> 3;
     th = h >> 3;
     v = 0x10;
@@ -39,7 +39,7 @@ c1:
     ry = 0;
     m34 = s1c * tw;
     m38 = v * tw;
-    r11 = r6 * tw;
+    r11 = (u8)(v >> 3) * tw;
     goto c2;
 b2:
     d24 = dst + ry * m34;
