@@ -18,7 +18,6 @@ Current checkpoint:
 - Only r.owner deletion invalidates locally; no independent modified-q invalidator.
 - No p→q DEF/reachability proof. Dispatcher reloads same current opcode chain.
 - Thumb all-eight registration does not establish a default-ARM opportunity.
-
 Next work:
 - Preflight recommends 589530 + shared 589430: 17+103 closed instructions,
   known query/delete helpers; no exact predicate already completed.
@@ -27,7 +26,6 @@ Next work:
 - 58d3b0 still reaches recursive 589d70. Full shift-chain prediction remains open.
 - Ordinary ARM fallback: 587ee0, corrected 393 instructions and nine-slot table.
 - Deferred 537570: no accepted native bound, purpose/ownership unknown.
-
 Retained findings:
 - 589630 306a91ad: current fields rewritten, earlier q deleted, new opcode reloaded.
 - 588300 d9e2cda8: conditional store-value/base bitmap bypass and selected metadata.
