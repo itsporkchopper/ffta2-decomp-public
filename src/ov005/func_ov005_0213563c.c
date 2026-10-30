@@ -49,6 +49,7 @@ extern void func_ov005_02133534(void *);
 extern void func_020e0f28(void);
 extern void func_0201f188(void *);
 
+#pragma opt_propagation off
 void func_ov005_0213563c(C *c)
 {
     u8 *d;
@@ -57,8 +58,8 @@ void func_ov005_0213563c(C *c)
     s32 r8;
     u8 out[4];
     S s;
-    s32 one;
     s32 i;
+    u8 *p;
 
     if (*func_0201f54c() != 6) func_021013f4();
     data_ov005_02138dc0 = func_0201f134(6, 0x994, 3, 1);
@@ -75,43 +76,39 @@ void func_ov005_0213563c(C *c)
     *(s32 *)(d + 0x1a0) = -1;
     *(s32 *)(d + 0x1a4) = 5;
     func_02101bc0(data_ov005_02138dc0 + 0x188, 0x51, 2);
-    one = 1;
     for (;;) {
         if (func_021026a4(data_ov005_02138dc0 + 0x160) && func_02101c54(data_ov005_02138dc0 + 0x188)) break;
-        c->cb(one);
+        c->cb(1);
     }
     func_0210285c(data_ov005_02138dc0 + 0x160);
     func_02101d1c(data_ov005_02138dc0 + 0x188);
-    one = 1;
     for (;;) {
         if (func_02102900(data_ov005_02138dc0 + 0x160) && func_02101e54(data_ov005_02138dc0 + 0x188)) break;
-        c->cb(one);
+        c->cb(1);
     }
     h = func_0201fe48(data_ov005_02138d48, 6);
     r4 = h->v;
     r8 = func_0201fea0(h);
     func_ov005_02133388(c);
-    one = 1;
     for (;;) {
         if (func_020cae38() && func_02020014()) break;
-        c->cb(one);
+        c->cb(1);
     }
     func_0201ffe8(h);
     *(s32 *)(data_ov005_02138dc0 + 0x3e0) = func_ov005_021355c8(r4, r8, out, data_ov005_02138d6c);
-    one = 1;
     for (;;) {
         if (func_020a3ef4()) break;
-        c->cb(one);
+        c->cb(1);
     }
     *(s32 *)(data_ov005_02138dc0 + 0x34) = -1;
     *(s32 *)(data_ov005_02138dc0 + 0x3e8) = func_020e89b4(func_020d0c50(0x16));
     func_020a41dc(0, data_ov005_02138d74, 3, 0);
     func_020a41dc(0, data_ov005_02138d80, 3, 0);
-    func_020a41dc(0, data_ov005_02138d94, 3, 0);
-    one = 1;
+    p = data_ov005_02138d94;
+    func_020a41dc(0, p, 3, 0);
     for (;;) {
         if (func_020a3ef4()) break;
-        c->cb(one);
+        c->cb(1);
     }
     func_020a4768(&s);
     s.p = data_ov005_02138da4;
@@ -121,10 +118,9 @@ void func_ov005_0213563c(C *c)
     s.d = 2;
     *(u32 *)(data_ov005_02138dc0 + 0x38) = func_020a477c(&s);
     data_0212f280 = func_020a4850(data_ov005_02138dac, 2);
-    one = 1;
     for (;;) {
         if (func_020a3ef4()) break;
-        c->cb(one);
+        c->cb(1);
     }
     func_020e89a0();
     if (func_ov005_021335f8() != 0) {
