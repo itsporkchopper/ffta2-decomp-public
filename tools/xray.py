@@ -885,6 +885,72 @@ def remat(p: Pass) -> dict:
     return out
 
 
+# Address and pool-constant temps a pointer local can hold (pikmin lanes 113,
+# 126, 129). A pointer object is numbered with the locals (later declaration,
+# lower number), below every code generator temp, so it can be colored after
+# a local the temp is colored before. Only in a loop: there the load is hoisted
+# and held; in straight-line code it is re-emitted at each use and a pointer
+# local changes nothing (lane 129 mech.c A, P).
+OBJ_ADDR_OPS = {0x17: "iLDA", 0x80: "lda"}       # an address (the fixtures cover a global's only)
+OBJ_POOL_OPS = {0x1B: "iLDC", 0x81: "ldconst"}   # a pool word: an I/O address or a large constant
+
+
+def def_op(p: Pass, v: int):
+    """The opcode of v's definitions when they all have the same one, else None."""
+    ops = set()
+    for ptr in p.order:
+        for a in p.pcode[ptr]:
+            if a[0] == 0 and a[1] == p.cls and a[2] & 2 and a[3] == v and ptr in p.hdr:
+                ops.add(struct.unpack_from("<h", p.hdr[ptr], 0x28)[0])
+    return ops.pop() if len(ops) == 1 else None
+
+
+def whatif_object(p: Pass, want: dict, params: list, consts: set, limit: int = 6) -> list:
+    """Address/pool-constant temps numbered just below a local or @N object
+    they interfere with, as a pointer local declared after that variable
+    would be: [(left, temp, object, opcode)], the best object per temp.
+    func_ov003_0213be28 (lane 129): v253 below idx, 15 -> 13 vregs."""
+    actual = {v: c for v, (c, f) in p.color.items()}
+    base = len(mismatches(actual, want))
+    live = {v for v, n in p.nodes.items() if not n["flags"] & 4}
+    objs = {v for v in live if kind(p, v, params) in ("local", "frontend")}
+    rm = remat(p)
+    best = {}
+    for k in sorted(live):
+        if kind(p, k, params) != "temp" or not (k in consts or k in rm):
+            continue
+        op = def_op(p, k)
+        if op not in OBJ_ADDR_OPS and op not in OBJ_POOL_OPS:
+            continue
+        for u in sorted(set(p.nodes[k]["adj"]) & objs, reverse=True):
+            left = len(mismatches(simulate(p, {k: u - 0.5})[1], want))
+            if left < base and (k not in best or left < best[k][0]):
+                best[k] = (left, k, u, op)
+    return sorted(best.values())[:limit]
+
+
+def object_hint(p: Pass, k: int, u: int, op: int, prop_off: bool) -> str:
+    n = p.nodes[u]["name"]
+    nu = n if n and n not in ("-", "?") and not n.startswith("@") else f"v{u}'s variable"
+    if n.startswith("@"):
+        nu += (f" ({n} is a later live range: give that range its own variable declared in its block, "
+               f"func_020525e8's second arm)")
+    if prop_off:
+        return (f"propagation is off: a local holding the value, declared after {nu}, is already an object "
+                f"(\"Colouring order and the 8-clique rule\")")
+    if op in OBJ_ADDR_OPS:
+        return (f"hold the address in a pointer local declared after {nu} (`T *q; q = &sym;`, or `T **q` for a "
+                f"global pointer), assigned before the loop where the hoisted load sits, and use it through q "
+                f"(func_ov003_0213be28; \"Colouring order and the 8-clique rule\"). The load moves to q's "
+                f"assignment. A loop-bottom re-assignment is not needed, and in some loops it gives the temp "
+                f"back or changes code")
+    return (f"if the word is an address used as a base: a pointer local declared after {nu}, assigned before "
+            f"the loop and re-assigned at the loop bottom (no code; the pool load moves to the first "
+            f"assignment); a plain pointer local is propagated away (func_020525e8; \"Colouring order and "
+            f"the 8-clique rule\"). Any other constant has no code-free spelling with propagation on: a held "
+            f"constant re-assigned at the bottom adds moves (\"Colouring order and the 8-clique rule\")")
+
+
 def renumber_hint(p: Pass, hi: int, lo: int, params: list, info: dict, consts: set = frozenset()) -> str:
     """How source could give vreg `hi` a higher number than `lo` (or the
     same effect through the sweeps). Rules: docs/research/mwcc-regalloc.md."""
@@ -939,6 +1005,156 @@ def renumber_hint(p: Pass, hi: int, lo: int, params: list, info: dict, consts: s
     elif info.get(hi, (0,))[0] < info.get(lo, (0,))[0]:
         h += f"; or give {nh} more overlaps so it waits for sweep {info[lo][0]} or later"
     return h
+
+
+# -- source edits for the levers converted on the game (pikmin lane 133) -----
+#
+# Each matches a what-if that only renumbers (same instructions, same order
+# before allocation) by the classes and data flow of the two vregs, and names
+# the spelling that converted it.
+
+def dataflow(p: Pass) -> dict:
+    """vreg -> [(defining pcode, vregs it reads)], and vreg -> reading pcodes."""
+    defs, uses = {}, {}
+    for ptr in p.order:
+        regs = [a for a in p.pcode[ptr] if a[0] == 0 and a[1] == p.cls]
+        rd = {a[3] for a in regs if a[2] & 1}
+        for a in regs:
+            if a[2] & 2 and a[3] in p.nodes:
+                defs.setdefault(a[3], []).append((ptr, rd))
+        for r in rd:
+            uses.setdefault(r, []).append(ptr)
+    return dict(defs=defs, uses=uses)
+
+
+def _ancestors(flow: dict, v: int, depth: int = 4) -> set:
+    out, todo = set(), [(v, 0)]
+    while todo:
+        x, d = todo.pop()
+        for _, rd in flow["defs"].get(x, []):
+            for y in rd - {x} - out:
+                out.add(y)
+                if d + 1 < depth:
+                    todo.append((y, d + 1))
+    return out
+
+
+def lever_edit(p: Pass, hi: int, lo: int, cross: list, params: list, ctx: dict) -> "str | None":
+    """The converted source edit that numbers `hi` above `lo`, or None.
+    ctx: flow, ins (pcode ptr -> our instruction text), consts, prop_off,
+    info, final. Lever 4's held address/constant is whatif_object's (lane 129)."""
+    flow, ins, info = ctx["flow"], ctx["ins"], ctx["info"]
+    defs, uses = flow["defs"], flow["uses"]
+    kh, kl = kind(p, hi, params), kind(p, lo, params)
+
+    def nm(v):
+        n = p.nodes[v]["name"]
+        return n if n and n not in ("-", "?") else f"v{v}"
+
+    def text(v):
+        ds = defs.get(v, [])
+        return ins.get(ds[0][0], "") if len(ds) == 1 else ""
+
+    def load(v):
+        t = text(v)
+        return t.startswith("ldr") and "[" in t
+
+    def reads(a, b):
+        return any(b in rd for _, rd in defs.get(a, []))
+
+    def mem(v):
+        return [q for q in uses.get(v, []) if ins.get(q, "")[:3] in ("ldr", "str") and "[" in ins.get(q, "")]
+    classes = {_vclass(p, w, params, ctx["consts"]) for w in cross if w not in (hi, lo)}
+    if kh == "local" and kl == "local" and classes <= {"L"}:
+        return (f"declare {nm(hi)} before {nm(lo)}, or {nm(lo)} in a later nested block (a later declaration "
+                f"numbers lower; func_02065780, func_020b3208; \"Colouring order and the 8-clique rule\")")
+    # The three temp levers converted under `opt_propagation off` and outside
+    # blocks scheduled in register-pressure mode (func_ov003_0213a300: such a
+    # statement move predicted 0, measured 13).
+    if (kh == "temp" and kl == "temp" and classes <= {"T"} and ctx["prop_off"]
+            and not pressure_blocks(p, ctx["final"], [hi, lo] + list(cross))):
+        if reads(hi, lo) and len(defs.get(hi, [])) == 1 and load(lo):
+            return (f"read {nm(lo)}'s load (`{text(lo)}`) into a local in a statement of its own before the one "
+                    f"computing {nm(hi)} (`n = s->f; c = n * K;`): an assignment reserves its result before its "
+                    f"operands, so the local's load is numbered first (func_ov004_0213a670; \"Vreg numbering "
+                    f"and xray's what-ifs\")")
+        if reads(lo, hi) and text(lo)[:3] == "add" and mem(lo) and text(hi)[:3] in ("mul", "mla", "lsl"):
+            return (f"assign {nm(lo)} (`{text(lo)}`) first, computing {nm(hi)}'s value inside it (`e = &a[i];` "
+                    f"before `o = i * K;`): its result is reserved before its operands, and the later equal "
+                    f"expression reuses the value (func_020aa964; \"Vreg numbering and xray's what-ifs\")")
+        if load(hi) and not reads(hi, lo) and hi not in _ancestors(flow, lo):
+            for c in uses.get(hi, []):
+                rd = {a[3] for a in p.pcode[c] if a[0] == 0 and a[1] == p.cls and a[2] & 1}
+                if any(lo == x or lo in _ancestors(flow, x) for x in rd - {hi}):
+                    return (f"split the statement where {nm(hi)}'s load (`{text(hi)}`) meets the value of "
+                            f"{nm(lo)}: assign that other operand to the variable first, then combine it with "
+                            f"the load in a second statement (`y = (a * t[i]) >> 12; y = s->f + y;`; "
+                            f"func_020d52e0; \"Vreg numbering and xray's what-ifs\")")
+    if kh == "frontend" and kl == "temp" and len(defs.get(hi, [])) == 1:
+        rd = defs[hi][0][1]
+        if hi not in rd and rd - {15} and text(hi)[:3] in ("add", "sub", "mla") and mem(hi):
+            return (f"{nm(hi)} is an address (`{text(hi)}`) shared across statements: hold it in a block-scoped "
+                    f"pointer where it is used (`{{ T *bp = &x[i].f; f(bp); bp->g = ...; }}`), so it is a temp "
+                    f"computed after {nm(lo)} (func_020b2ff0; \"Vreg numbering and xray's what-ifs\")")
+    return None
+
+
+def decl_block(text: str, func: str, name: str) -> "int | None":
+    """Offset of the `{` that opens the block declaring `name` in FUNC's
+    body, or None when not found or declared more than once (which
+    declaration a vreg is cannot be told from the name)."""
+    m = re.search(rf"\b{re.escape(func)}\s*\([^;{{]*\)\s*\{{", text)
+    if not m:
+        return None
+    stack, opens, end = [], {}, len(text)
+    for i in range(m.end() - 1, len(text)):
+        if text[i] == "{":
+            stack.append(i)
+        elif text[i] == "}":
+            opens[i] = stack.pop()
+            if not stack:
+                end = i
+                break
+    body = text[:end]
+    ds = list(re.finditer(rf"^[ \t]*(?!(?:return|goto|else|case|do)\b)(?:(?:const|volatile|unsigned|signed|struct|"
+                          rf"register)[ \t]+)*[A-Za-z_]\w*[ \t*]+(?:[^;(){{}}\n=]*,[ \t*]*)?{re.escape(name)}[ \t]*"
+                          rf"[;,=\[]", body[m.end():], re.M))
+    if len(ds) != 1:
+        return None
+    at = m.end() + ds[0].start()
+    inner = [o for c, o in opens.items() if o < at < c]
+    return max(inner) if inner else m.end() - 1
+
+
+def whatif_swap(p: Pass, want: dict, params: list, ok=None, limit: int = 6, deadline: float = None) -> list:
+    """Two cross-block named locals exchanging numbers (their declarations
+    swapped), at least one of them a candidate: [(left, a, b)]. A single
+    move past every vreg between them also crosses the others (func_020b3208
+    col/cnt: no single move helps, the swap leaves 0; lanes 113, 119).
+    `ok(a, b)` filters the pairs first."""
+    import time
+    bad, cands = _candidates(p, want)
+    base = len(bad)
+    locs = sorted(v for v, n in p.nodes.items() if not n["flags"] & 4 and kind(p, v, params) == "local")
+    out = []
+    for i, a in enumerate(locs):
+        for b in locs[i + 1:]:
+            if a not in cands and b not in cands or ok and not ok(a, b):
+                continue
+            if deadline and time.monotonic() > deadline:
+                whatif.stopped = True
+                return sorted(out)[:limit]
+            left = len(mismatches(simulate(p, {a: b, b: a})[1], want))
+            if left < base:
+                out.append((left, a, b))
+    # The closest pair per (outcome, vreg): one local swapped with each of
+    # several others often gives the same colors.
+    seen, best = set(), []
+    for left, a, b in sorted(out, key=lambda t: (t[0], t[2] - t[1])):
+        if (left, a) not in seen and (left, b) not in seen:
+            seen.update(((left, a), (left, b)))
+            best.append((left, a, b))
+    return best[:limit]
 
 
 def analyse(func: str, src: Path | None, seconds: float = 20) -> dict:
@@ -1346,6 +1562,8 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
 
     def tail(left, score, tag, note):
         return f": {left} left, predicted score {score} [{tag}]" + (f"\n    {note}" if note else "")
+    lv = dict(flow=dataflow(p), consts=consts, prop_off=prop_off, info=info, seen=set(), final=final,
+              ins={ptr: t for (ptr, _, _, _), t in zip(final.pcode, rom_votes.texts[1])})
     rows = []
     for left, v, side, u in moves:
         pos_ = u + (0.5 if side == "above" else -0.5)
@@ -1364,6 +1582,50 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
               " (P param, N @N, L named local, K constant, T temp)")
         hi, lo = (v, u) if side == "above" else (u, v)
         print(f"    {renumber_hint(p, hi, lo, params, info, consts)}")
+        edit = lever_edit(p, hi, lo, cross, params, lv) if score is not None and score < now else None
+        if edit and (hi, edit.split()[0]) not in lv["seen"]:
+            lv["seen"].add((hi, edit.split()[0]))
+            print(f"    suggested edit (predicted score {score}): {edit}")
+    # A swap across blocks must keep each variable in scope: two cases with a
+    # function-level local and a nested block's had no spelling (pikmin lane
+    # 127 E3: func_ov003_021372b8, func_ov004_02135ca4), so only one block's.
+    src_text = path.read_text() if path.exists() else ""
+    blk = {}
+
+    def same_block(a, b):
+        for v in (a, b):
+            if v not in blk:
+                blk[v] = decl_block(src_text, func, p.nodes[v]["name"])
+        return blk[a] is not None and blk[a] == blk[b]
+    swaps = whatif_swap(p, want, params, same_block, deadline=time.monotonic() + WHATIF_SECONDS / 4)
+    rows = []
+    for left, a, b in swaps:
+        score, note = consequence(p, final, simulate(p, {a: b, b: a})[1], actual, "register-only", (a, b), ctx)
+        if score is not None and score < now:
+            rows.append((score, left, a, b, note))
+    if rows:
+        print("declaration swaps that help (two cross-block locals declared in the same block exchange numbers; a "
+              "later declaration numbers lower; exact when neither owns an @N range; func_020b3208; "
+              "\"Colouring order and the 8-clique rule\"):")
+    rows_swap = rows
+    for score, left, a, b, note in sorted(rows):
+        hi, lo = (a, b) if a < b else (b, a)
+        print(f"  suggested edit (predicted score {score}): swap the declarations of {nm(a)} (v{a}) and {nm(b)} "
+              f"(v{b}), so {nm(hi)} is declared first: {left} left [register-only]" + (f"\n    {note}" if note else ""))
+    held = whatif_object(p, want, params, consts)
+    if held:
+        print("addresses a pointer local could hold (numbered with the locals, so colored after a local it "
+              "is now colored before; func_020525e8, func_ov003_0213be28; \"Colouring order and the 8-clique "
+              "rule\"):")
+    rows = []
+    for left, k, u, op in held:
+        score, note = consequence(p, final, simulate(p, {k: u - 0.5})[1], actual, "statement move", [k], ctx)
+        rows.append((score, left, k, u, op, note))
+    for score, left, k, u, op, note in sorted(rows, key=lambda r: (r[0], r[1])):
+        opn = OBJ_ADDR_OPS.get(op) or OBJ_POOL_OPS.get(op)
+        print(f"  v{k} ({opn}, lines {lns(k)}) numbered just below v{u} ({nm(u)}, lines {lns(u)})"
+              + tail(left, score, "statement move", note))
+        print(f"    {object_hint(p, k, u, op, prop_off)}")
     edges = whatif_edges(p, want, deadline=deadline + WHATIF_SECONDS / 2)
     if edges:
         print("overlaps whose removal helps (the ROM's code keeps these values apart; a statement move holds "
@@ -1419,7 +1681,7 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
     if whatif.stopped:
         print(f"(what-ifs stopped at their time limits, {WHATIF_SECONDS:.0f} s each; "
               f"XRAY_WHATIF_SECONDS=N for longer)")
-    if not moves and not edges and not merges and not lates:
+    if not moves and not rows_swap and not edges and not merges and not lates and not held:
         print("no single renumbering, merge or one/two-overlap change fixes any of them")
     return 0
 
