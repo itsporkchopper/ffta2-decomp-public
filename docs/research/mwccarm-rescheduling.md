@@ -312,6 +312,7 @@ native code; no fresh positive runtime examples are claimed:
 |586320 / `5863e7`|Base-plus-immediate memory opcode `0x19`/`0x1d`/`0x22`/`0x37`/`0x3a`/`0x3f` has zero displacement and references `ADDI` producer `0x09` with different output/base registers. No intervening DEF of that base is found by `50b800`; mode guards below pass. Construct the same memory opcode at `5863c3` using the producer's base/immediate, copy flags/base-producer association, apply metadata `501410`, then delete the old operation.|Valid producer/list/operand facts and actual mode; no local coloring gate. The first data register is a load destination or store value according to opcode.|
 |586400 / `586499` or `58651e`|Registered word-indexed load/store `0x24`/`0x41` has an eligible `SHLI` producer `0x31` on its base or index association: producer output differs from source, raw count field is 2, and no intervening DEF of that source. Try the base producer first, then the index producer on valid test failures. Construct scaled form `0x23`/`0x40`, propagate associations/selected metadata, then delete the current memory instruction.|ARM-only registration; queried producers must be valid and backward-reachable. Both replacement paths have net-zero count and retain producers. No local mode or coloring guard.|
 |586cb0 / `586d30`|Registered halfword extension `0x15` (`iEXTH`) references logical-right-shift producer `0x33` (`iSHRI`) whose third operand has constant tag 2 and signed value greater than 16; `50b870` finds no intervening read of the producer's output. Construct copy `0x0e` at `586d24`, transfer the producer association, then delete the extension.|Producer/operand and exclusive dependency-interval facts; no local mode, coloring or Block-flag gate.|
+|586e60 / `586f1e`|Registered `0x31 iSHLI` references producer `0x0b iANDI` with a low-bit mask of width 1..31. Producer output is absent from the fixed GPR live bitmap and an exclusive DEF query is zero. Construct one `0x31`, then one of three second-node alternatives, and delete only current `p`.|All eight configurations; abstract-opcode survival remains external. Two sequential insertions and one deletion give **+1 PCode**; producer retained. Signed wrapped-difference and raw metadata effects are below.|
 |5874b0 / `58750f`|Opcode `0x1d1` references producer `0x203`, whose destination/source differ, with no intervening definition of the tested source; replace with `0x1d6`.|Actual register identities and dependency interval.|
 |588ad0 / `588b2e`|Opcode `0x1d1` has flag `0x800` and destination absent from reverse liveness; replace with `0x21c` and preserve the specified metadata/flag.|Actual reverse-live bitmap; precedes 5874b0 in this opcode's chain.|
 |588930 / `588a99`|Registered AND/EOR form `0x6f`/`0x70`/`0x7e`/`0x7f` has primary flag `0x800` and its destination absent from the fixed GPR reverse-live bitmap. Construct TST `0xf9` or TEQ `0xf8` through the operand-mode arm below, transfer selected associations/flags, then delete the current operation.|All eight registration configurations; valid operand mode, register/bitmap and IR facts remain inputs. Supported replacement arms have net-zero count; a returning diagnostic default is separate.|
@@ -426,6 +427,53 @@ is no full old flag/condition copy. Constructor defaults, metadata production,
 phase eligibility and actual opcode survival remain inputs. The input numbers
 also occur in `586200`'s mapping; no runtime predecessor relationship or new
 positive observation is established by that numerical connection.
+
+`586e60` registers singleton abstract `0x31 iSHLI` in all eight configurations;
+registration does not prove survival to postallocation. Let `q = p[+0x42]`:
+require opcode `0x0b iANDI`, dereferencing `q` without a null guard. The body
+adds no current-opcode, global-mode, capability, coloring, condition or flag
+gate. Call scalar helper `586e20` on raw `q +0x4c`; reject lengths 0 and 32.
+
+The complete 24-instruction helper accepts every 32-bit input by value, with
+only stack memory traffic and no calls. It returns length `n` for exactly
+masks `2^n - 1`, `n = 1..32`; other inputs return zero. Thus zero input fails,
+while `0xffffffff` returns 32 and is rejected by this caller. Accepted widths
+are 1..31, not a Boolean result. No executable helper model was run.
+
+Next require `q`'s destination absent from the fixed GPR bitmap at `63cc70`,
+using signed 16-bit register indexing and masked native bit shifts. This is
+the producer's output, not the current destination or a class-indexed query.
+Valid bounds, bitmap backing and current state remain inputs. Only then query
+`50b800(p,q,q +0x3c)` for no intervening DEF of the producer's first source.
+The exclusive interval requires reachable earlier `q`; the helper has no null
+fallback. No READ, alias or extra source/destination equality gate is added.
+All zero-returns precede local construction and IR field writes.
+
+Set `M = 32 - n`, then construct `n0` at `586ee7` before **current `p`**:
+`0x31`, destination `q+0x32`, source `q+0x40`, count `M`. Transfer
+`n0+0x42 = q[+0x42]`. After construction compute the wrapping 32-bit difference
+`D = M - raw32(p+0x4c)` and classify it as signed. No local range check on the
+old current count is supplied. Exactly one second constructor executes:
+
+| Signed `D` | Second constructor / effect before current `p` |
+|---|---|
+|Positive|`586f3e`: `0x33 iSHRI`, old destination/source and count `D`.|
+|Zero|`586f0f`: COPY old source into old destination.|
+|Negative|First subtract `D`, with 32-bit wrapping, from the **existing new-node field** `n0+0x4c`; then COPY at `586f60`.|
+
+All register arguments are sign-extended 16-bit fields. Every second node gets
+`new+0x42 = p[+0x42]`, the literal old association, rather than an unconditional
+pointer to `n0`. The negative arm reads and modifies the constructor-produced
+field; substituting requested `M` for its prior contents requires an additional
+initialization invariant. No full flag/condition/alias copy or `501410` call is
+supplied. Delete only `p` at `586f1e`, return one and retain `q`.
+
+All four constructor sites therefore mean one common insertion plus one
+alternative insertion: final count **+1**, with owner scheduled bit 8 cleared.
+No Block is created and no post-construction zero-return or rollback exists.
+Descriptors identify abstract IR operations; source/shift-range/flag/condition
+formation, constructor fields, definition/bitmap production and phase survival
+remain inputs. No natural runtime positive, emitted encoding or C recipe is claimed.
 
 `58d660` registers ARM word/halfword/byte stores `0xee`/`0xf1`/`0xef` and
 Thumb stores `0x20c`/`0x20d`/`0x20e`; all three Thumb opcodes are word-store
