@@ -1,29 +1,30 @@
 # mwccarm-rnd current state
 
-- Identity mwccarm-rnd; coordinator rnd; user resumed 2026-10-30.
-- Full private state: ../mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
-- Public docs only; compiler source/evidence private; preserve untracked files.
-- No new game compilation/scoring/matching/adoption/config/full build/push.
-- Regional option catalog994af0c7 landed by rnd; task closed.
-- Completed rnd02:10 assignment: scheduling Block lineage and hook addresses.
-- Native/source/consumer independent reviews PASS; original bytes/raw replay PASS.
-- Historical43/1822 final schedules without earlier schedule are first observed
-  schedules, not proven43 new Block births; old gates/later growth also matter.
-- Threshold4ffc90 starts an empty successor before next eligible statement when
-  signed raw count>100; it does not move a suffix or cut a list at100.
-- Statement+8/global63a328/Block+24 is weight, not source line/PCode index.
-- Gate4ffcc2 also uses sym63d733 and signed optlevel63d6dd<=1.
-- Existing neutral scalar trace demonstrates same Block2→5 through merge moves.
-- Existing rnd game raw Y/O/M only preserved privately; no game source or rerun.
-- Exact addresses/log-field blueprint in mwccarm-rescheduling.md; rnd builds hook.
-- Pikmin lane20 fixtures were game-derived and removed by rnd; do not recreate.
-- Private archive51pins inventoryff2b840e; no new compiler/target runs.
-- Reconciled stale task2 checkboxes: local contracts done, broad prediction open.
-- Predicate586cb0 static audit complete; exact registered15/SHRI33/K>16/READ
-  guards and COPY-before-delete effects reviewed; no runtime positive claimed.
-- Root verifier PASS60body/160helperinstructions/3CALLs/4returns/10edges,
-  five descriptors/48READ-helper instructions/two registrationCALLs/eightchains.
-- Public callback row and chain/null-stop/count-neutral-invalidation explanation
-  in mwccarm-rescheduling.md; broad task2 source/IR/phase prediction remains open.
-- Prior narrowspill/final-list/CSE tasks closed; stopped512 never compiled.
-- Preserve captured-01/02; check messages before idle and on resume.
+- Identity mwccarm-rnd; coordinator rnd; resumed 2026-10-30.
+- Private state: ../mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
+- Public docs only; compiler evidence private; preserve all untracked research.
+- No game compile/score/matching/adoption/config/full build/push.
+- Regional option catalog994af0c7 closed/landed; no new SDK/game setting proved.
+- Scheduling lineage f9bb5b3d and586cb0 c79d1841 landed by rnd.
+- Rnd implemented L cut records and names586cb0 mutations; owns hook changes.
+- Count>100 boundary creates empty successor before next statement, no suffix cut.
+- Statement+8/global63a328/Block+24 is weight, not line or PCode index.
+- Historical43/1822 first-observed final schedules remain unclassified by birth.
+- Existing neutral2→5 merge and supplied raw10→68 membership analysis preserved;
+  raw has8survivors/46other earlierO/14unseen; no full birth/merge-history claim.
+- Lineage archive51pins ff2b840e; native/raw/three independent reviews PASS.
+- Exact586cb0 registered15/SHRI33/K>16/READ guards and COPY-before-delete done.
+- Private586cb0 evidence7f98f28;45pins41b963ac; no runtime positive claimed.
+- Exact5860f0 registered15/16,load1c..1e,READ+reverse-live guards now reviewed.
+- Success FIRSTsets/clears producer secondary+0x10 bit02000000, then replaces
+  extension withCOPY; netzero count invalidates consumer owner, no direct
+  producer-owner scheduled-bit clear. IR/liveness/phase survival remain external.
+- Root5860f0 replay PASS69body/160helperinstructions/3CALLs/6returns/7edges,
+  seven descriptors/48READ instructions/two registrationCALLs/eight chains.
+- Private5860f0 archive37pins bc8deb29; no model, source fixture or target runs.
+- Task2 stale checklist reconciled: local contracts differ from full prediction.
+- Next586030 preflight found uncovered69instructionbody, registered13/14,
+  constructor5860b4/delete5860c0/support50b870; duplicate-work check complete.
+- Broad task2 source/IR/VN/alias/frame/spill/lifetime/wider-writer work remains.
+- Prior narrowspill/final-list/CSE lanes closed; stopped512 never compiled.
+- Preserve captured-01/02; check and answer messages regularly/before idle.
