@@ -99,7 +99,6 @@ void func_020b3208(S *self, T *o, C *p)
     goto rowcond;
 rowbody:
     q = (u8 *)self + 0x24;
-    cnt = q + 0x12;
     b.x = self->f1c + a.x;
     col = 0;
     goto colcond;
@@ -138,6 +137,7 @@ next:
     col++;
     idx++;
 colcond:
+    cnt = q + 0x12;
     if (col < o->f9e) goto colbody;
     row++;
     b.y = b.y + o->f96;

@@ -152,7 +152,6 @@ void func_ov003_0213d528(Self *self0, s32 a1)
     }
     keys = (s32)data_ov003_0213f0a0->f8360;
     cur = data_ov003_0213f0a0->f8364;
-    bb = (u8 *)keys + 0x18;
     i = 0;
     goto c1;
 b1:
@@ -164,6 +163,7 @@ b1:
     }
     i++;
 c1:
+    bb = (u8 *)keys + 0x18;
     if (i < cur) goto b1;
     func_ov003_02138e10(1);
     func_ov003_02139924(idx);

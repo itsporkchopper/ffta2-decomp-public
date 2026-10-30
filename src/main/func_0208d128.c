@@ -135,12 +135,12 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             }
             em = 1;
             col = 0;
-            fw = (FW *)((u8 *)s + 0x12);
             goto s1_fc;
         s1_fb:
             *(u16 *)FWAT(fw, col) |= 2;
             col = (u8)(col + 1);
         s1_fc:
+            fw = (FW *)((u8 *)s + 0x12);
             if (col < s->fb) goto s1_fb;
             cnt = (u8)(cnt + s->fb);
             }
@@ -169,12 +169,12 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
                 }
                 em = 1;
                 col = 0;
-                fw = (FW *)((u8 *)s + 0x16);
                 goto s2_fc;
             s2_fb:
                 *(u16 *)FWAT(fw, col) |= 2;
                 col = (u8)(col + 1);
             s2_fc:
+                fw = (FW *)((u8 *)s + 0x16);
                 if (col < s->fb) goto s2_fb;
                 cnt = (u8)(cnt + s->fb);
             }
