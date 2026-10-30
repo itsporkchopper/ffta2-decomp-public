@@ -1,7 +1,7 @@
 # rnd (tool R&D)
 
 Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
-(`agent/rnd`); findings in `docs/research/`. Updated 2026-10-30 01:50.
+(`agent/rnd`); findings in `docs/research/`. Updated 2026-10-30 03:00.
 
 ## How rnd works
 
@@ -27,14 +27,15 @@ Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
   main...agent/mwccarm-rnd` is docs only, and lands it. Its handoff: private
   `notes/HANDOFF-mwccarm-rnd.md` (195c35c), public `docs/sessions/mwccarm-rnd.md`.
 
-## In progress (resumed 2026-10-30 01:25)
+## In progress (2026-10-30)
 
-- mwccarm-rnd: non-level options and code-generation flags that differ
-  between SDK and game code. pikmin: levels, level-4-only effects,
-  rotation (lanes 17-21, 23). Land each docs-only commit they report.
-- Level 3 + rotation off breaks 46/1717 game drafts: game-build-flags.md.
-- pikmin leads scored once, all negative (main dc06e2fb): func_020437f0
-  level 3 16->16; func_020e91e8 rotation off 16->16; serializeassignments
-  off for propagation off on func_ov003_02133ecc 6->50, func_ov003_0213d528
-  19->55, func_ov007_0213df34 90->108.
+- mwccarm-rnd: reschedule-cause callbacks (0x5860f0 next). pikmin (6
+  Opus lanes, notes in ../mwccarm-decomp-pikmin/notes/): optimization
+  levels, backend rules. I land their docs-only commits, run the game-side
+  compiles they ask for (neutral fixtures only) and fold rules in.
+- xray logs block cuts (L) and coalescing merges (U); pikmin is
+  generalising lane 26 for the 6 flagged unmatched drafts. Not ported:
+  lane 32's stack-weight and IRO-skip hints.
+- Results: game-build-flags.md (rotation off in game code; level 3 breaks
+  46/1717 game, 21/814 SDK+itcm; aligned externs in the SDK).
 - Open: func_020264fc's late counter. Long searches: `caffeinate -is`.
