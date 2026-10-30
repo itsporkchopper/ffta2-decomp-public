@@ -744,8 +744,18 @@ come before the level pragma and are overwritten by it). Fixture results
 - **Propagation off**, one case: constant arithmetic done at run time
   matches when the value is read back from the field just stored (`s.a =
   C; s.b = s.a - D;`); the stale-depth case has the self-test above.
-- None found for loop invariants off (9 variants) or for func_020d1020's
-  level-2 product placement.
+- **Loop invariants off.** Of all 191 matched drafts with it, 17 still match
+  with it removed and 174 need it (rnd). The pass (`0x54e0a0` to
+  `0x57f0c0`/`0x57efc0`/`0x57f180`) hoists a load only from a node flagged
+  must-reach (node `+0x3b`): with rotation off, the loop test and do-while
+  bodies, never a for/while body; the ARM callback `0x472260` refuses `p +
+  K` with K up to `0xfff`. Visible effects at the game setting: a
+  pointer-based bound reloaded at every test, widened narrow stack
+  arguments, and register order. On fixtures an operand write the pass sees
+  but a later transformation deletes (`x = (0, x);`, or `x += z;` with `z =
+  0`) gives the pragma's bytes, but no programmer would write it, so the
+  pragma stays the tool. Nothing found for func_020d1020's level-2 product
+  placement.
 - **Lifetimes off** keeps all webs of a variable in one object, so they
   share one vreg. `IRO_SplitLifetimes` (`0x5811f0`) runs once after the
   pass loop; it splits non-volatile locals and parameters without a
@@ -800,8 +810,14 @@ pragma can be tried independently, and no level or rotation shape points
 to a build. Build-specific ARM shapes found: base/sp1/sp1p2 at levels 2-4
 miscompile `t = a >> 2; use(t + (t >> 2))` into an `add r0,r4,r5,asr #4`
 reading a never-written r4; sp2p2-sp2p4 drop the `mov #0` and second `mla`
-of a `u64` multiply by a value with a zero high word. Nothing separated
-sp1p5 from sp1p6 in ARM.
+of a `u64` multiply by a value with a zero high word. The first is a
+peephole fold of `mov t,s,SH #k1` into `OP d,t,t,SH #k2` that misses Rn
+being t; sp1p5 adds a guard (`0x5895b0`-`0x5895e1`) refusing Rn == Rm. Its
+visible form (an unpushed callee-saved register read before any write) is
+absent from the ROM. base/sp1/sp1p2 also drop the `lsl #24; asr #24` of
+`(signed char)(u >> 9..24)` (no ROM trace). sp1p6 and sp1p7 differ from
+sp1p5 in one interference-builder change (`0x50a760` in sp1p6) that alters
+allocation in 9 of 1,040 spill-heavy generated functions.
 
 ## Thumb
 
