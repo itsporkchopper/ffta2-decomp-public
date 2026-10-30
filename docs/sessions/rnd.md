@@ -1,7 +1,7 @@
 # rnd (tool R&D)
 
 Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
-(`agent/rnd`); findings in `docs/research/`. Updated 2026-10-29 23:40.
+(`agent/rnd`); findings in `docs/research/`. Updated 2026-10-30 01:50.
 
 ## How rnd works
 
@@ -27,14 +27,15 @@ Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
   main...agent/mwccarm-rnd` is docs only, and lands it. Its handoff: private
   `notes/HANDOFF-mwccarm-rnd.md` (195c35c), public `docs/sessions/mwccarm-rnd.md`.
 
-## In progress (PAUSED by the user 2026-10-29 23:30)
+## In progress (resumed 2026-10-30 01:25)
 
-- rnd, mwccarm-rnd, pikmin stopped at checkpoints. On resume: re-arm the
-  monitor, read messages, land finished docs-only commits.
-- mwccarm-rnd's next task: options that differ between SDK and game code,
-  split with pikmin's lane 15 (level-4 signs by region).
-- pikmin leads not yet in public docs: func_020437f0 try level 3,
-  func_020e91e8 try opt_rotateloops off; serializeassignments off instead
-  of propagation off on func_ov003_02133ecc, func_ov003_0213d528,
-  func_ov007_0213df34; its detector prototype (lane 13) for brief.
+- mwccarm-rnd: non-level options and code-generation flags that differ
+  between SDK and game code. pikmin: levels, level-4-only effects,
+  rotation (lanes 17-21, 23). Land each docs-only commit they report.
+- Level 3 + rotation off: 46 of 1717 game goto drafts break (level-4
+  extras act there); game-build-flags.md.
+- pikmin leads scored once, all negative (main dc06e2fb): func_020437f0
+  level 3 16->16; func_020e91e8 rotation off 16->16; serializeassignments
+  off for propagation off on func_ov003_02133ecc 6->50, func_ov003_0213d528
+  19->55, func_ov007_0213df34 90->108.
 - Open: func_020264fc's late counter. Long searches: `caffeinate -is`.
