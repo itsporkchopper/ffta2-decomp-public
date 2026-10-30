@@ -443,7 +443,8 @@ research/mwccarm-optimization-level.md.
   rD,rLo,rHi,lsl #16` (func_020508f0); lo first, `lsr #16`
   (func_020d52e0; "Shifter operands and u16-pair packs").
 - Code generation starts a new block at a statement once one holds
-  over 100 pcodes (sched marks it). Cut wrong: add trace-free pcodes
+  over 100 pcodes (`xray.py counts FUNC`: each statement's count, how many
+  to add or remove). Cut wrong: add trace-free pcodes
   before it (an `s32` temp for a read, a non-void prototype: +1 per
   call, func_ov004_02136d70), drop a copy (func_020f9f84) or add raw
   pcode (`x0 = v3[0] = expr` chains, func_02034164); no loop, nested
