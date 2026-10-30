@@ -65,10 +65,10 @@ void func_020b3208(S *self, T *o, C *p)
 {
     C c;
     s32 row;
-    s32 col;
+    u8 *cnt;
     s32 px;
     s32 t14;
-    u8 *cnt;
+    s32 col;
     u8 *q;
     s32 maxB;
     s32 maxA;

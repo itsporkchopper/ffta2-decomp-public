@@ -135,7 +135,8 @@ void func_020d52e0(S *s)
     i = 0;
     goto oc;
 ob:
-    ya = s->h12 + ((s32)((u32)wd * s->h4a[i]) >> 12);
+    ya = (s32)((u32)wd * s->h4a[i]) >> 12;
+    ya = s->h12 + ya;
     yb = s->h12 + ((s32)((u32)wd * s->h4a[i + 1]) >> 12);
     if (i != 0 && i != n - 2) {
         if (yb <= sy) goto nx;
