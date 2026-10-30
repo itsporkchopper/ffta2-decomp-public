@@ -51,6 +51,13 @@ used only as counterfactuals. "Identical" means equal `.text` bytes and equal
   `aligned` extern (two SDK drafts, "Functions IRO skips"); a kept dead
   step is the variable reused in another loop (fixtures only, "Pass 2
   restores loop depths").
+- **Order spellings.** A u16-pair pack's form (`lsl #16` or `lsr #16`
+  in the `orr`) is whichever half's shift comes first in instruction
+  order; spelled so, func_020508f0 went 239 -> 224 and func_020d52e0
+  closed its size gap (claude; "Shifter operands and u16-pair packs").
+  Calls in one statement run in a left-first walk of the cost-swapped
+  tree; other call orders need a named local (fixtures; "Propagation
+  off when only order or registers differ").
 - **Stop trying:** op-assign against the explicit form on most lvalues
   ("Op-assign or explicit form"); copies, `register`, `volatile` and `&e`
   for the stale form; every tried spelling of a lone 0-first diamond
@@ -69,7 +76,9 @@ used only as counterfactuals. "Identical" means equal `.text` bytes and equal
   off"); no ROM shape separates the level-3 stack-argument breaks, so
   that takes a compile ("Which extra acts in game code"). On 80 unmatched
   game drafts, xray and `match.py lines` found no difference that this
-  study's mechanisms explain ("The unmatched game drafts").
+  study's mechanisms explain; of the 46 schedule-class ones, the first
+  inversion comes after allocation in 22 and from a tie-break in 12
+  ("The unmatched game drafts").
 
 ## Index by symptom
 
@@ -104,8 +113,12 @@ used only as counterfactuals. "Identical" means equal `.text` bytes and equal
 | same load twice, no store or call between, across an if-converted join | CSE off (11 vs 0) | "What CSE off changes" |
 | `cmp rX,rX` + a conditional instruction | a re-test that never folds (one in the game) | "A plain `-O4` spelling for the stale form" |
 | right instructions, a few reordered in one long straight block | pass 2 moved the block split: try level 3 | "Pass 2 moves scheduling-block splits" |
+| two stores at a block's end in the other order, or an instruction between them | where the 100-pcode cut falls; count raw pcodes per statement | "Where a cut must fall for a store order" |
 | order or registers only; operand order | single-use temps pasted, left-first walk; right-first: swap, kept statement, else propagation off | "Propagation off when only order or registers differ" |
 | `OP rd,rX,rY` operand order (`add and orr eor mul`, `cmp` of `==`/`!=`) | frontend cost swap: equal costs keep source order; X cheaper, both orders identical; X costlier, a named temp | same |
+| `bl` order within one statement; a load before or after a `bl` | left-first walk of the cost-swapped tree (a call costs 4), calls before the statement's other code; other orders need a named local | same (call order) |
+| u16 pack `orr rD,rLo,rHi,lsl #16` (A) or `orr rD,rHi,rLo,lsr #16` (B) | the half whose shift comes first in instruction order takes the slot: hi first A, lo first B; sharing and CSE flip it | "Shifter operands and u16-pair packs" |
+| `lsl` kept though its uses could take it; of two shifted operands one folded | one use refuses (stored value, argument, return, byte/halfword access, shift); the earlier shift takes the slot | same |
 | folded constant updates, unmasked `lsr`, `s16` re-extend after `asr` (constant shift: in a loop, an if-arm or prop off), `add rD,rLoad,rV` | op-assign spelling | "Op-assign or explicit form" |
 | `mov rC,rY` into a reused temp before its loop; or a register parameter copied at entry and moved back to `r0` | lifetimes off (all webs in one vreg); a parameter: keep it for the computed web | "What lifetimes off adds" |
 | pointer-read loop bound reloaded at every test | loop invariants off; a `volatile` field | "Loop invariants off" |
@@ -182,7 +195,12 @@ rH,rH,#0` (96 bytes); one iteration (levels 2-3; level 1 the same
 instructions in another order) keeps `mov r4,#0` in a callee-saved
 register and uses `sbc r6,r4,r6` (100 bytes). It changed 95 of
 1,200 and 326 of 3,600 generated `u64` functions, none in Thumb (the earlier
-7,200 had no `u64`); iterations 3 and 4 never changed shifter output. Both
+7,200 had no `u64`); iterations 3 and 4 never changed shifter output.
+On 81 fixture functions without `u64` (83 function-header pairs), a
+shifter limit of 1 changed nothing; a
+candidate refused for a taken slot is refused again in iteration 2
+("Shifter operands and u16-pair packs"), so the `u64` fold is the only
+iteration-2 shifter rewrite known. Both
 level-4 shapes can be spelled at level 3 (`u64 y = b, x = a;`; a one-step
 address), so neither proves level 4. The level-3 sign is a held `mov rZ,#0`
 read as a register in another block or after calls while other zeros fold
@@ -214,6 +232,41 @@ instructions but a few independent ones reordered inside one long
 straight-line block, and the source repeats expressions with nested
 casts, try `optimization_level 3` first (`search.py`'s pragma mode tries
 it).
+
+**Where a cut must fall for a store order.** Raw pcodes per statement
+(on fixtures, with a copy cutting at every statement; the post-codegen
+merge `0x502290`, run in CodeGen above level 1 while the sum stays under
+100, re-merges such pieces before the first schedule): a word loaded and
+stored to a struct word 2; a constant store 2; `h = P[I[j + c]].f` 8,
+plus 1 if `c != 0` and 1 if the field offset is not 0;
+`v = (b[k] + O[q + c]) << e->x` 7, plus 1 if `c != 0`; `t = T[j][3]` 4;
+`x += c` 2.
+Summed over func_02035660's statements they give exactly the three cut
+counts the draft's compile logs (107, 103, 101; derived, not measured
+per statement on the draft). A statement in an earlier block never moves
+a later cut (the count is the current block's `+0x28`). Respellings that
+keep the code keep the count (14 tried); those that change the address
+layout (`(I + 2)[j]`, `*(O + q + 3)`) change the code; a comma
+expression is split into statements, so it merges nothing. A named
+index temp `t = j + 2;` costs 2 and saves 1 per `I[t]` use. Store order
+at a cut (fixtures): func_02035660's ROM tail `ldr; str m14; mov
+#4096; str m15; add; ldrb; strb; cmp; bls` needs `m[14]` written first
+and the cut between `m[14]` and `m[15]`, so 99 or 100 pcodes after
+`m[13]`; at 101 the cut falls before `m[14]` and an `add` interleaves
+the stores; with `m[15]` first (the draft) the stores come out in the
+other order; 98 or 94 give neither. The draft's possible cut positions
+never give 99 or 100. The index temp predicted to remove one pcode
+there failed on the draft (claude): 7 -> 230, because the temp removed
+an `add`. A dead store kept in the same draft (deleting it costs 26) is
+neither a cut nor slot liveness: in the first schedule it is one more
+memory predecessor of a later load, so a constant `mov` wins the tie on
+uncovers and the load is placed after it (draft dump read; the
+counterfactual without the store inferred); the block is rescheduled
+after allocation, so the effect reaches the final code through
+allocation. On fixtures any extra store to a field not overwritten
+later acts the same, an identical duplicate store is removed before the
+first schedule, and none of five spellings dropped the store and kept
+the rest of the code.
 
 **Pass 2 restores loop depths.** A stack-passed argument gets a register,
 and so a prologue load, only when its usage weight is at least 4 (callback
@@ -585,6 +638,102 @@ hunk but with `bne` for the ROM's `beq` (score 8 -> 7); no shape gives
 `beq`, so its condition is an open residual. Its unpredicated arm
 (`beq; mov r6,r4; b`) fits S1's jump block, where call 1 hoists nothing
 and if-conversion sees no convertible arm (inferred).
+
+**Shifter operands and u16-pair packs** (fixtures, ARM, game setting;
+the limit-1 levels give the same). Shifter-operand propagation
+(`0x511ec0`, driver `0x591870`) takes candidates from `0x5110d0`: an
+ARM `mov` in any shifter form (after expansion every C shift and
+zero-extension tail is one), not volatile or side-effecting, with a
+virtual destination; not `movs`, `mvn`, a negation or a multiply
+expansion. The use predicate `0x511160` must accept every use; the
+driver asks them in list order and stops at the first refusal (all or
+nothing). A use accepts only while its operand 2 is a plain register:
+a data op (`add adc and bic eor orr rsb rsc sbc sub`, S forms), the
+candidate in either operand; `cmp cmn teq tst mov mvn`, operand 2 only;
+a word `ldr`/`str` `[rB,rI]`, the candidate as base or index with a
+constant shift (not `ldrb`/`strb`/`ldrh`/`strh`, never the stored
+value). It refuses a copy of the shift (call argument, return value),
+`mul`, a shift of the shift, an immediate operand 2 (`t + 5`, static
+reading), a register Rm/Rs written between, and, in another block, a
+candidate not available at the block's entry (a shift in one arm used
+after the join); other blocks, calls between, loops and both arms are
+fine. Candidates are tried in block, then instruction order
+(`0x591830`); the first whose uses all accept takes operand 2 of each,
+swapping operands when it was Rn (`sub`<->`rsb`, `sbc`<->`rsc`:
+`(b<<3) - a` is `rsb r0,r0,r1,lsl #3`). A later candidate meeting a
+taken slot
+refuses and sets the retry flag, and the next iteration refuses it
+again (operand 2 is now shifted): on fixtures without `u64` a limit of 1
+equals the original on all 83 function-header pairs. What the pass
+leaves, the block peephole `0x587910` (via `0x50ba40`) folds per use,
+inside one block, the right operand's shift first (else, for `adc add
+and eor orr sub rsb sbc rsc`, Rn's, swapped), keeping the `mov` while
+anything else reads it; it does not fold when the shift's destination
+is its source after coalescing (`lsl r1,r1,#3`). A `cmp` whose Rn is a
+same-block shift folds with the condition reversed. So the "shift
+always takes the shifter slot" rule of the operand-order notes is the
+one-shift case. Matcher (fixtures):
+
+- Two shifted operands of one op: the shift first in pre-schedule
+  instruction order takes the slot; in one expression the left
+  operand's (`(a<<2) + (b<<3)` gives `lsl rB,rB,#3; add rD,rB,rA,lsl
+  #2`); single-use named temps are pasted at their use. A shift with
+  2+ accepting uses keeps the slot in all of them; one refusing use
+  (stored value, argument, return, byte or halfword access, shifted
+  again) hands it to the next shift.
+- A kept `lsl` with a folded use in the same block (`add rD,rA,rB,lsl
+  #k ... lsl rT,rB,#k; str rT`): the same `t` also stored as a value.
+  `lsl rX,rX,#k` then `add rD,rY,rX`: `t` also an argument or return
+  value and its source dies there.
+- `lsl rT` kept with `cmp rT,rA`: `t < a`; `a > t` folds.
+- In a loop, `add rX,rY,rInv,lsl #k` each iteration: an invariant `t =
+  b << k` with only accepting uses; a hoisted `lsl rT` + in-loop `add
+  rX,rT,rY`: the same `t` also stored, passed or returned.
+- `lsl rT,rK,#2` kept with `ldrb`/`strb [rP,rT]`: a byte access in
+  another block (in the same block the peephole folds it). `lsl
+  rT,rI,#1; ldr [rP,rT,lsl #2]`: `p[i << 1]` on a `u32 *`.
+- `a & ~(b << k)` is `mvn rX,rB,lsl #k; and`; `a & (~b << k)` is `mvn;
+  and ...,lsl #k`. Stop trying: `bic` with a register operand, `ror`/
+  `rrx` operands (no C spelling found), a shift into a halfword access
+  or a stored value.
+
+A u16 pair packed into one word, `lo | hi << 16`, comes in two forms:
+A, `orr rD,rLo,rHi,lsl #16` (the lo zero-extended by its own `lsl #16;
+lsr #16`), and B, `orr rD,rHiSh,rLoSh,lsr #16` (the hi shifted by its
+own `lsl #16`). Both halves end in a shift `mov`, so the form is which
+comes first in instruction order: A when the hi's `<< 16`, B when the
+lo's `lsr #16`; it is not a tree difference, and with the pass skipped
+(a patched copy) the peephole gives the opposite forms. Order inputs:
+statement order; the left operand before the right; a named temp at its
+definition, a pasted single-use temp at its use; with CSE on, CSE temps
+are inserted before the statement, the right operand's first; with CSE
+off only same-block repeats are shared, not across a call. Spellings
+(`hi` = `(u32)(u16)y << 16`, `lo` = `(u16)x`; levels 2 and 4 the same):
+
+| spelling | CSE on | CSE off |
+|---|---|---|
+| single pack `hi \| lo` (also as a macro) | A | A |
+| single pack `lo \| hi` (also `& 0xffff`, `s16` halves) | B | B |
+| lo shared by two packs, hi first / lo first | B / B | A / B |
+| hi shared, hi first / lo first | A / A | A / B |
+| 2x2 quad (both shared; inline or an inline packer), hi first / lo first | B / A | A / B |
+| named lo with 2+ uses assigned before the packs | B | B |
+| named shifted hi `h = hi;` assigned before / after the lo | A / B | A / B |
+| u16 parameters; a costlier lo (`(u16)(a + b)`, swapped right) | A | A |
+| constant hi (`sub rK,rZero,#0x20000` with a zero live) | B | B |
+
+A lo with another, non-`orr` use (also stored alone, or `l | 5`) gives
+A even when defined first (all or nothing). Single-use `u32` temps for
+the halves act like the inline order;
+`u16`-typed locals with two uses act like inline expressions with CSE
+on and give B with CSE off (inferred: propagated and shared again). A
+union or struct of two `u16` gives no `orr` (`strh; strh; ldr` through
+the stack). func_020508f0's ROM has 14 A and 2 B, the B being its
+constant-hi `-2` packs, as the table gives. On the game (claude):
+func_020508f0 with its texture-coordinate packer spelled hi first went
+239 -> 224 (kept); func_020d52e0 with named pre-shifted halves assigned
+before the lo, and lo first at its two B sites, closed its size gap and
+with a search reached 130; func_020a42d0 gained nothing.
 
 ## The pragma itself
 
@@ -1310,6 +1459,44 @@ overwritten by it). Fixture results
     fixture families). Thumb: the same swaps, but two-address
     `ands/orrs/eors/muls` let the allocator pick the destination, so
     several ties no longer differ.
+  - Call order (fixtures, ARM, game setting; propagation off, Thumb and
+    struct-returning calls not tested): calls run in a left-first
+    post-order walk of the swapped tree: a callee after the calls in its
+    own arguments, arguments left to right (stack arguments too), the
+    left operand's calls before the right's, and every call of a
+    statement before any of its other code (loads, arithmetic, the
+    store). So "value before address" above holds for the non-call
+    parts only: `ps()->a = g()` calls ps, then g; `q[f()] = g()` calls
+    f, then g. Every call node gets cost 4 at `0x52879a` (in `0x528730`,
+    PPC `CExpr_FuncCallSecondPass`), whatever its arguments; a cast or
+    unary `-` keeps the 4. The IR passes keep calls inside expressions;
+    after them ExpandIR1 (`0x5818e0`, reducer `0x582200`) reduces a
+    binary node left then right, a call's callee then its arguments in
+    list order, and then hoists the call (`0x581b80`) into `@t =
+    call` plus a use of `@t`; ExpandIR2 (`0x582620`, reducer `0x582b70`)
+    emits each hoisted assignment as its own statement before the user
+    statement, in reduction order. On 103 fixture functions the hoist
+    order equals the `bl` order exactly; runtime helpers (`_s32_div_f`,
+    `_fadd`, `_fmul`) are made later and follow their operands' calls.
+    `&&`, `||` and `?:` keep source order. A statement `t = f();` is
+    never pasted into its use, nor is a load into a named local before
+    a call (why expression propagation skips them was not located), so
+    the "pasted past the call" rule below holds for loads and
+    arithmetic, not for named call results. Gotchas from the costs: a
+    named local costs 1 and goes left of a call (`t = f(); g() + t`
+    calls f, g and gives `add r0,t,g`); `f()*2` costs 5, so `f()*2 +
+    g()` calls g first while `(f()<<1) + g()` calls f first; `f() -
+    g()` costs 5, so `f() - g() + h()` calls h first; `==`/`!=` swap
+    (`f() + g() == h()` calls h first), `<` keeps source order. The
+    first call is the leftmost-deepest call of the swapped tree, so no
+    single expression runs a call before its left sibling's (or a left
+    ancestor's) calls, or a load before a call of its own statement.
+    Those orders need a named local: `bl f; bl g; add r0,g,f` is `t =
+    f(); u = g(); u + t`; `bl g; bl f; sub r0,f,g` is `t = g(); f() -
+    t`; `bl h; bl g; bl m2` with `m2(g(), h())` is `t = h(); m2(g(),
+    t)`; g before `ps()` is `v = g(); ps()->a = v`; a load before the
+    call is `t = p->a; t + g()`; `bl f; bl g; bl h` summed `(f+g)+h`
+    is `t = f(); t + g() + h()`.
   - Matcher rule (fixtures, ARM) for one `OP rd,rX,rY` (OP `add and orr
     eor mul`, an `mla` product, `cmp` of `==`/`!=`): cost(X) = cost(Y),
     write `X OP Y` (the other order swaps the operands); cost(X) <
@@ -1623,6 +1810,41 @@ on one side and before a loop on the other. IRO skip: no draft or
 header names an `aligned`, `packed` or `asm` object. Held field
 addresses: func_02026fa0's already match ("Who holds the field
 address").
+
+What causes the first inversion (xray sched's first pair; the pair's
+pick read in the block's first and after-allocation schedules, then
+each draft read against its source and ROM; no variant compiled) of
+the 46 schedule-class drafts:
+
+| class | n | drafts |
+|---|---|---|
+| after allocation: a spill store or reload, sp-address resolution `0x4fcfa0` or conditional move-up `0x5024e0` made one of the pair | 14 | 02031dbc 020455fc 0204d770 02071d24 020733c8 020743ac 020a0024 020a6fd4 020c4364 020e72e0 ov000_01ffb8bc ov003_0213be28 ov003_0213e294 ov007_02139b10 |
+| after allocation: the pair in two first-schedule blocks merged later | 4 | 02041af8 0204af24 0207413c 020b2ff0 |
+| after allocation: the first schedule has the ROM's order, the reschedule inverts it | 4 | 02043c68 02045218 ov003_021372b8 ov004_02135b34 |
+| tie-break: opcode rank at equal keys | 9 | 0201fa3c 020264fc 02041130 0205a7ac 0207c7a0 0208d128 020f28a0 ov003_02133ecc ov004_02134948 |
+| tie-break: equal pressure between one call's argument moves | 3 | ov003_02137820 ov004_02136d70 ov005_0213563c |
+| dependence shape: a key or a RAW producer decides | 5 | 0203f708 0205b37c 020866b4 0209c930 ov009_0213456c |
+| memory or call edge | 3 | 020e91e8 020b3684 020aa33c |
+| input order (source order reaches it) | 4 | 020aa964 ov000_01ffd29c 020ff458 020b3cf8 |
+
+Rank ties do not move with input order: in 5 of the 9 the ROM's
+instruction was already first in the input and lost on rank (an add or
+copy against a load or constant), and swapping inputs flips only
+through an earlier cycle against a third candidate. The argument-move
+ties follow argument order, which no source changes (call order in
+"Propagation off when only order or registers differ"; a matched draft
+sets `r2`/`r3` for the same call in both orders). The dependence-shape
+cases are all already in `attempts.tsv`.
+Edits tried on the game (claude): func_020e91e8, the load statement `pc
+= r5->h24;` after `pf8 = FX(r5->f8);` (a load written before a call stays
+before it: the call is in the write list) grew the function by 4 bytes
+and scored 427 (from 16); func_020aa964, `o += 0x1c;` moved into the `if`
+arm or its call argument, removed the inversion but swapped two
+registers (21, from 18). func_020b3684,
+func_020aa33c and func_ov000_01ffd29c already have an order-fixing edit
+in `attempts.tsv`, which costs registers. The other 40 have no edit.
+`xray.list_schedule` does not model pressure-mode picks (12 of the 46
+deciding blocks use them).
 
 ## Open questions
 
