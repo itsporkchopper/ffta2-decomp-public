@@ -168,8 +168,7 @@ lc:
         func_ov003_0213bd30(o);
         reached = 0;
         if (best != -1) {
-            It *it = &G->items[best];
-            if (it->x == o[1] / 4096 && it->y == o[2] / 4096) reached = 1;
+            if (G->items[best].x == o[1] / 4096 && G->items[best].y == o[2] / 4096) reached = 1;
         }
         *out = reached;
         if ((keys & 0xf0) == 0 && reached != 0) return 1;

@@ -110,10 +110,10 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
         ang = (u16)(0x10000 - ang);
         ty = ty * m2;
     }
-    i = (ang >> 4) * 2;
     *(vu32 *)0x4000470 = tx;
     *(vu32 *)0x4000470 = ty;
     *(vu32 *)0x4000470 = 0;
+    i = (ang >> 4) * 2;
     func_020052ec(data_02114774[i], data_02114774[i + 1]);
     *(vu32 *)0x400046c = scx;
     *(vu32 *)0x400046c = scy;
