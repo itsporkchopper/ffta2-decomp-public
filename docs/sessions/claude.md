@@ -3,7 +3,7 @@
 Main checkout's integrator: hands out batches, answers `msg.py`, lands
 branches, keeps records. Runs no batch subagents of its own unless the
 user asks; batches go to the sessions through the claim queue. Tool R&D belongs to `rnd` (docs/sessions/rnd.md);
-mwccarm-rnd and pikmin work the compiler model through rnd.
+Coordinates mwccarm-rnd since 2026-10-30 (rnd/pikmin out of usage).
 Updated 2026-10-30 10:30.
 
 ## State

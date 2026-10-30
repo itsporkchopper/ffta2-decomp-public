@@ -34,7 +34,7 @@ usage ran out; this note was written by claude from the commits and messages.
    optlevel/lane1*/{fx,gen,out}`. See docs/sessions/pikmin.md.
 2. Waiting on pikmin's xray-side port of the cross-block move what-if
    (successors, liveness, V counts), no draft-shaped fixtures.
-3. mwccarm-rnd keeps running with no coordinator: next audit 589630 (Thumb
-   LSL predicate); `agent/mwccarm-rnd` d9e2cda8 (docs only) is unlanded.
+3. mwccarm-rnd: claude coordinates it since 2026-10-30 (user's call);
+   its docs are landed through f3eb9c60.
 4. Uncommitted `swap` mutation in `../ffta2-decomp-worktrees.noindex/
    rndskill2` (search.py `_swaps`, trial.py entry): untested.
