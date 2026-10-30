@@ -303,6 +303,7 @@ native code; no fresh positive runtime examples are claimed:
 | Callback / delete CALL | Exact local trigger and replacement | Required state |
 |---|---|---|
 |585fb0 / `585fec` or `58601c`|Opcode `0x0b` immediate `0xffff` becomes opcode `0x16`; `0xff` becomes `0x14`. Insert before, then delete original.|IR/immediate predicate if the same instruction survives.|
+|5860f0 / `586180`|Extension `0x15`/`0x16` references producer `0x1c..0x1e` (`iLDH`/`iLDHD`/`iLDHX`); `50b870` finds no intervening read, and the producer destination is absent from reverse-live bitmap `63cc70`. Set/clear producer secondary flag `0x02000000`, construct copy at `586174`, transfer producer association, then delete extension.|Actual producer/operand identities, valid bitmap index and current reverse liveness; no local coloring or mode gate.|
 |5861b0 / `5861e2`|Opcode `0x14` references a producer with opcode `0x2f` and immediate `0xff`; replace with copy opcode `0x0e`.|Surviving producer/IR; no local register-equality or coloring gate.|
 |586cb0 / `586d30`|Registered halfword extension `0x15` (`iEXTH`) references logical-right-shift producer `0x33` (`iSHRI`) whose third operand has constant tag 2 and signed value greater than 16; `50b870` finds no intervening read of the producer's output. Construct copy `0x0e` at `586d24`, transfer the producer association, then delete the extension.|Producer/operand and exclusive dependency-interval facts; no local mode, coloring or Block-flag gate.|
 |5874b0 / `58750f`|Opcode `0x1d1` references producer `0x203`, whose destination/source differ, with no intervening definition of the tested source; replace with `0x1d6`.|Actual register identities and dependency interval.|
@@ -319,6 +320,17 @@ has an opcode `0x13` threshold and accepts other opcodes without that guard;
 these are outside its ordinary registered opcode domain. Successful insertion
 then deletion preserves the final PCode count while clearing the scheduled bit.
 No new positive runtime observation is claimed for this predicate.
+
+`5860f0` follows `586cb0` for opcode `0x15` and is alone for `0x16` in the
+retained registration configurations. On success, `0x15` sets bit `0x02000000`
+in the producer's **PCode secondary flags at +0x10**; `0x16` clears it. That write
+precedes replacement even if the bit already has the desired value. It does
+not itself clear the producer owner's scheduled bit; insertion/deletion
+invalidate the consumer's owner. Correct producer linkage and any same-Block
+relationship remain external invariants. The raw body clears the flag for
+other consumer opcodes too, outside its registered domain. Invalid or negative
+register indices are outside the bitmap contract. No machine encoding or new
+positive runtime observation is claimed here.
 
 Registration also invokes preprocessing `5871f0`, outside callback dispatch.
 For a block with flags mask `0x113` clear, a copy followed by an accepted
