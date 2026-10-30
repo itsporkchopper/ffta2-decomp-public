@@ -1,8 +1,8 @@
 # Expanded statements, instruction creation and temporary reservations
 
-The compiler reserves expression results before recursively emitting their
-children. Instruction creation order can therefore differ from temporary-number
-order. Later backend passes can remove a reserved result entirely: counting
+Within the modeled scalar unary/binary plans, result reservations precede
+recursive child emission. Instruction creation order can therefore differ from
+temporary-number order. Later backend passes can remove a reserved result entirely: counting
 instructions at the first schedule cannot recover every reservation.
 
 This reference concerns original mwccarm 2.0/sp1p5, SHA-1
@@ -21,16 +21,22 @@ deliberately falls through to the kind `0x0d` action.
 |---|---|---|
 |01|No emission|Statement kind|
 |02|`4ffd10` label action|Target|
-|03|Position/split `4ffc90`, then `4ffd50`|Line and target|
-|04|Position/split, then expression `4ffcf0`|Expanded expression|
-|05|Position/split, then `5000d0`|Expression and target|
-|06 / 07|Position/split, then conditional `4ffd80` with argument 1 / 0|Expression and target|
-|08|Position/split, then return `500140`|Expression, return label, final-statement test and ABI state|
+|03|Count check/split `4ffc90`, then `4ffd50`|Weight and target|
+|04|Count check/split, then expression `4ffcf0`|Expanded expression|
+|05|Count check/split, then `5000d0`|Expression and target|
+|06 / 07|Count check/split, then conditional `4ffd80` with argument 1 / 0|Expression and target|
+|08|Count check/split, then return `500140`|Expression, return label, final-statement test and ABI state|
 |0c|`500240`|Expression operand|
 |0d|`500270`|Expression operand|
 |0e|`5002a0`, then `500270`|Expression operand|
-|10|Position/split, then `526270`|Statement and target state|
+|10|Count check/split, then `526270`|Statement and target state|
 |Other byte values|Assertion path|Unsupported statement kind|
+
+The weight is FNode unsigned-16 `+8`, not a source line. `4ffc90` reads the
+linked-PCode count at Block `+0x28`; it does not add the weight to that count.
+Location state is installed separately at CALL `5002f4`, using the embedded
+record address `FNode + 0x16`. See [counting and statement hooks](mwccarm-codegen-counting.md)
+for exact lowering intervals and source-position limits.
 
 Labels and ABI setup can create instructions without an ENode invocation.
 Their creation records retain that distinction. Conditional branches and
