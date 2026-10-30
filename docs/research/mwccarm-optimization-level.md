@@ -163,10 +163,14 @@ r5. Try both when the ROM loads the bound late. A late `ldrsh`/`ldrb` of a `shor
 **A plain `-O4` spelling for the stale form.** Add a test that can never be
 true after an existing assignment: `v = EXPR; ... if (v != EXPR) v = 0;`
 (or a clamp `if (v > EXPR) v = EXPR;`). Pass 1's CSE gives `EXPR` a temp,
-pass 2's expression propagation puts it on both sides, and only pass 2's
-cleanup-loop `EvaluateConditionals` (after the depth recompute at
-`0x4f49dc`) decides the test; its flowgraph rebuild zeroes every depth, so
-the loop read weighs 1. On fixtures (goto and do-while loops; fifth to
+and pass 1's cleanup copy propagation turns the test into `@N != @N` after
+pass 1's `DoTransformations` has run. `x OP x` is folded only by
+`DoTransformations12` (`0x5618c0`, via `DoTransformations` `0x563de0`,
+once per pass after CSE), so it folds in pass 2, after the depth recompute
+at `0x4f49dc`; the cleanup `EvaluateConditionals` then turns the `if` into
+a `goto`, and its flowgraph rebuild zeroes every depth, so the loop read
+weighs 1. (`EvaluateConditionals` and constant folding decide only
+integer-constant conditions.) On fixtures (goto and do-while loops; fifth to
 seventh arguments; a pointer end bound; ARM and Thumb) this gives the
 bytes of `opt_propagation off` and of level 3 + rotation off. Conditions:
 `v` stays live after the test; `EXPR` is something CSE takes (register
@@ -183,6 +187,20 @@ if (y2 != ddy * i + y) y2 = 0;`; func_020eeebc and func_020b7218 do not
 (76 and 29), so they need propagation off for propagation itself. Copies,
 `register`, `long`, `enum`, other compare spellings, `e = e`, `e += 0`,
 volatile reads and `&e` do not give the stale form.
+
+Other constructs that fold in pass 2 the same way (16 of 32 tried):
+re-tests of a CSE'd value (`!=`, `==`, `>=`, two variables, the low and high
+half of one field, a clamp against a re-read field, `u - E`, `||`, a flag)
+and identities through a 0/1 constant (`t = b + z` with `z = 0`, then `if
+(t != b)`). Copies, constants and single-use chains fold in pass 1 and
+change nothing; some fold only after the pass loop (registers only); some
+never fold, and the ROM keeps `cmp rX,rX` with a conditional instruction.
+In the game region, 12 functions load a stack-argument loop bound late: 11
+carry `opt_propagation off`, one (func_02074a34) a copy, none a level
+pragma; none of their drafts has a re-test construct, and the whole game
+region has a single `cmp rX,rX` (func_02094eb4 at `0x02094fb0`, a
+redundant `c == e` test that never folds). So the self-test is a matching
+device; the original spelling of those functions is not known.
 
 What else the reset depths reach: five IR readers use node depth
 (CountUsage; copy propagation's deeper-node rule `0x567de0`; inc/dec and
@@ -708,6 +726,22 @@ it. So a per-read stack base points to level 3 only when the function also
 has a register-freeing partner (a held two-step address, or a value held
 across a call). `0x569c20` (whether a self-assignment step is cheap) and
 Delinearize's other callers have no level-dependent output.
+
+## Other compiler builds
+
+All ten 2.0 builds (base, sp1 to sp2p4) contain the same level machinery
+(same instructions and constants at every point above; sp2p3/sp2p4 move the
+level byte to `+0x1fd` and add the pragma `aggressive_hoisting`), and on
+fixtures the functions whose output depends on level, rotation, the second
+pass, the propagation limits, stack-load placement, the block limit,
+counter merging, the tail branch and the IRO skip are exactly sp1p5's in
+every build. So a build switch (`tools/compiler_overrides.txt`) and a level
+pragma can be tried independently, and no level or rotation shape points
+to a build. Build-specific ARM shapes found: base/sp1/sp1p2 at levels 2-4
+miscompile `t = a >> 2; use(t + (t >> 2))` into an `add r0,r4,r5,asr #4`
+reading a never-written r4; sp2p2-sp2p4 drop the `mov #0` and second `mla`
+of a `u64` multiply by a value with a zero high word. Nothing separated
+sp1p5 from sp1p6 in ARM.
 
 ## Thumb
 
