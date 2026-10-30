@@ -240,7 +240,7 @@ runs, so turn both off to stop it.
   original reused an existing local instead of declaring a fresh one.
   Reuse the earlier local of the same type whose last use comes before
   (`nm = r6->b1;` instead of `u32 s; s = r6->b1;`); search.py's mutate
-  mode tries these merges (func_020e40bc, func_020a88d8 180 -> 167).
+  mode tries these merges (func_020e40bc, func_020a88d8).
   Also: an outer double for a block-local one (func_0201524c); lifetimes
   off: a call result in a dead local (func_ov004_0213b554), a field in a
   multiply-assigned s32 (func_02050fd8, xray merge what-if).
@@ -320,7 +320,7 @@ runs, so turn both off to stop it.
   callee-saved registers, register params after the locals (last param
   lowest). Hoist block-scoped temps to function level, then permute.
 - Big functions: lifetimes + propagation off, locals declared in the
-  ROM's r4..r11 order (func_02108e84: 135 -> 0). Params in low registers
+  ROM's r4..r11 order (func_02108e84). Params in low registers
   with locals in r4-r11: copy params into locals declared in ROM order
   (exact 0x600-byte match); a param in r4 ahead of locals: `s32 a = a0;`
   declared first, common_subs off too. State-machine switches: try
@@ -389,12 +389,13 @@ runs, so turn both off to stop it.
 
 ### Loop shape
 
-- `b cond` loop entry: the game region (from 0x02020000, overlays) was
+- `b cond` loop entry: game code (main from 0x0201d9d0, overlays) was
   built without loop rotation: `for`/`while` under `#pragma
-  opt_rotateloops off` (6/6 goto loops rewritten matched; breaks no game
-  goto draft; not 0x020415a0-0x020416a4, ov013 0x021360a0-0x021374d8), or
-  `goto cond; body: ...; cond: if (...) goto body;`. Mid-loop exit:
-  `for (;;) { ...; if (x) break; ... }`.
+  opt_rotateloops off` (6/6 rewrites matched; not 0x020415a0-0x020416c4
+  or ov013 SDK code from 0x02135db0), or `goto cond; body: ...; cond:
+  if (...) goto body;`. Top-tested (not from rotation off): `w: if
+  (cond) { body; goto w; }` (func_0210337c). Mid-loop exit: `for (;;)
+  { ...; if (x) break; }`.
 - `subs; bne` count loop: `u32 count; do { ... } while (--count);`
   (func_ov005_02137160).
 - Tail `blt body; b exit`: a dead `p = 0;` before `goto exit`; a dummy
@@ -708,7 +709,7 @@ runs, so turn both off to stop it.
   `s32 fxm(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }`
   (cross products `t = fxm(B); t = fxm(A) - t; o->x = t;`); a macro
   `((s32)(((s64)(s32)(a) * (b) + 0x800) >> 12))` where the inline rotated
-  registers across repeated blocks (func_020d66dc: 40 -> 0); or the
+  registers across repeated blocks (func_020d66dc); or the
   product written inline (func_0207af50).
 - mla operands: in `x = p1; x = p2 + x;` p2 is the standalone `mul` and p1
   folds into the `mla`; write the ROM's mla operand first.
