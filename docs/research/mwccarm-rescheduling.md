@@ -313,6 +313,7 @@ native code; no fresh positive runtime examples are claimed:
 |586cb0 / `586d30`|Registered halfword extension `0x15` (`iEXTH`) references logical-right-shift producer `0x33` (`iSHRI`) whose third operand has constant tag 2 and signed value greater than 16; `50b870` finds no intervening read of the producer's output. Construct copy `0x0e` at `586d24`, transfer the producer association, then delete the extension.|Producer/operand and exclusive dependency-interval facts; no local mode, coloring or Block-flag gate.|
 |5874b0 / `58750f`|Opcode `0x1d1` references producer `0x203`, whose destination/source differ, with no intervening definition of the tested source; replace with `0x1d6`.|Actual register identities and dependency interval.|
 |588ad0 / `588b2e`|Opcode `0x1d1` has flag `0x800` and destination absent from reverse liveness; replace with `0x21c` and preserve the specified metadata/flag.|Actual reverse-live bitmap; precedes 5874b0 in this opcode's chain.|
+|58d660 / `58d714`|Current store has condition `0x0e`, primary flag `0x80` clear and its required alias payload. Scan backward within the same owner; the first same-opcode candidate with positive native `58ce70` address-match result is detached. PCode and alias barriers can stop the scan, in the order below.|Actual flags, alias records and supported matcher result. Current store remains; one earlier instruction is deleted, without construction. Uncovered store/Thumb matching remains an explicit input.|
 |58dce0 / `58dd66`|Opcode `0x6d`, `0xf3` or `0xc0`, mode 2, references constant producer `0x81`; native split helper returns nonzero encodable part. Insert two same-opcode immediate operations, then delete original.|Producer/constant/encodability IR contract; full constructor metadata remains external.|
 |58dc90 / none|Coloring inactive, opcode `0x1e0` or `0x1e1`, and no conditional use before the next flag definition; change opcode to `0x1df`, add flag `0x200`, return success.|Closed local CFG has no list helper; scheduled bit is preserved.|
 
@@ -389,6 +390,33 @@ All six registered opcodes select nondefault cases. Other raw switch inputs
 call diagnostic `44d0a0`; if it returns, control reaches construction without a
 defined mapped opcode. This raw domain has no established abort or return-zero
 contract and is outside the supported registered-domain predicate.
+
+`58d660` registers ARM word/halfword/byte stores `0xee`/`0xf1`/`0xef` and
+Thumb stores `0x20c`/`0x20d`/`0x20e`; all three Thumb opcodes are word-store
+address forms. Chain priority includes earlier `58c2d0` for `0xee`/`0x20c`/`0x20d`
+and capability-dependent `58bac0` for `0xf1`.
+
+Current primary bit `0x20` requires nonnull alias payload `+0x1c`. For each
+earlier candidate, owner mismatch, **PCode primary bit `0x8`**, or bit `0x20`
+with null payload stops the scan. A positive same-opcode matcher result deletes
+that candidate immediately, before its alias check. Otherwise `559ba0` is
+called only when both payloads are nonnull; nonzero AL stops the scan. Missing
+payload skips this query and does not establish source-level independence.
+The matcher tests full EAX. No additional candidate-condition equality or
+candidate-primary-`0x80` guard is present in this body.
+
+Success deletes the earlier instruction and returns one: the count falls by
+one, current store survives, and deletion clears the owner's **Block scheduled
+bit `0x8`**. This differs from the PCode barrier tested while scanning. There is
+no constructor or alias/operand-metadata transfer in this callback.
+
+The alias-overlap contract and selected native ARM address comparisons are
+reused from their existing proofs. The corrected v6 duplicate-load wrapper is
+load-only; its rejection of a store does not supply a native store-matcher
+answer. Full Thumb and uncovered store/address forms remain external matcher
+inputs. Unmodeled forms must remain unknown rather than advancing the scan as
+though the matcher returned false. No new matcher model or runtime positive is
+claimed, and current IR/alias production and phase eligibility remain inputs.
 
 Registration also invokes preprocessing `5871f0`, outside callback dispatch.
 For a block with flags mask `0x113` clear, a copy followed by an accepted
