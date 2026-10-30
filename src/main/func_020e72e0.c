@@ -101,8 +101,8 @@ void func_020e72e0(A *a)
     u32 h;
     void *p;
     u32 b10;
-    u32 q14;
-    u32 q10;
+    u16 q14;
+    u16 q10;
     u32 pal;
     u32 n;
     u16 *buf;
@@ -251,12 +251,13 @@ bl:
             u32 w;
             u32 hh;
             u32 v0;
+            s32 s;
             w = q ? q->h4 : 0;
             hh = q ? q->h6 : 0;
             u0 = (q ? q->h0 : 0) << 12;
             v0 = (q ? q->h2 : 0) << 12;
-            q14 = (u32)(w << 15) >> 16;
-            q10 = (u32)(hh << 15) >> 16;
+            q14 = w >> 1;
+            q10 = hh >> 1;
             if (a->f8->b8_0 == 0) {
                 func_0206dfac(a->f8->fc, L.bf);
                 z = -0xa000;
@@ -268,7 +269,7 @@ bl:
             }
             REG(0x4000444) = 0;
             Trans(L.bf[0] - L.x3e + (a->f8->fb0 >> 12), L.bf[1] - L.y3c - (a->f8->fb4 >> 12), z);
-            Scale(a->f8->fac, a->f8->fac, 0x1000);
+            s = a->f8->fac; Scale(s, s, 0x1000);
             TC(u0, v0);
             Vtx(-q14, -q10, 0);
             TC(u0, v0 + (hh << 12));
