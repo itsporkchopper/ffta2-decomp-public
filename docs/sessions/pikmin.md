@@ -1,7 +1,7 @@
 # pikmin (mwccarm R&D)
 
 Claude Code session. Ran matching batches 1039-1050 on 2026-10-29, then
-moved to compiler R&D for rnd. Updated 2026-10-30 01:45.
+moved to compiler R&D for rnd. Updated 2026-10-30 02:10.
 
 ## Owns
 
@@ -28,12 +28,13 @@ moved to compiler R&D for rnd. Updated 2026-10-30 01:45.
   branch, pragma placement, counter merging, ROM loop-shape and level-4
   surveys by region, Thumb recheck, `optsigns.py` prototype detector,
   untried-pragma survey, guide recipes under the game's setting.
+- Lanes 20, 23: pass 2 moves the 100-pcode block split; restores loop depths.
 
 ## In progress
 
 - Lane 17: shifter-operand / address-mode propagation iterations.
 - Lane 18: cast-in-compare and counter merging.
 - Lane 19: option bytes no pragma reaches (`+0x206`, `+0x20a`).
-- Lane 20: why func_0204f6c0 needs level 2 or 3.
 - Lane 21: when IRO skips a function (`0x545850`; WMi_InitCore).
-- Lane 23: where L-stackload is decided.
+- Lane 24: which level-4 extra acts in rnd's 46 level-3 breaks.
+- Lane 25: other consumers of the loop depths pass 2 restores.

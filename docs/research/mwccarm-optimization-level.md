@@ -77,6 +77,48 @@ register at levels 1-3 (one more pushed register). Thumb cannot encode the
 offset, so it is identical there. The shifter driver changed nothing in
 7,200 generated functions.
 
+**Pass 2 moves scheduling-block splits.** func_0204f6c0 (no loop) matches
+at levels 2 and 3, not at `-O4`. A neutral analog gives all 153 of its ROM
+instructions with one IR pass; `-O4` reorders 4 of them inside one long
+straight-line block (`lsr r4,r5,#16` hoisted, a `str` moved above a `mov
+rX,#0x100000`). Pass 2's expression propagation (`0x568650`) or first dead
+store call (`0x56d040`) collapses pass-1 CSE temp chains (`@95 = x + z;
+@97 = (s32)@95; ...`, 17 links in 4 chains) without changing the
+instruction set. Fewer raw pcodes move the point where the scheduler splits
+a block at 100 pcodes (`0x4ffc90`, `cmpw $0x64` at `0x4ffccd`) to another
+statement boundary, and scheduling differs. Evidence: a copy without
+splitting gives the one-pass output at `-O4` on the analog and 41 small
+fixtures; raising the limit to 112 or 127 turns the one-pass output into the
+`-O4` one. No `-O4` spelling found (47 spellings, 10 pragma headers). Rule:
+when a loop-free `-O4` draft has the right instructions but a few
+independent ones reordered inside one block of more than 100 pcodes, and
+the source repeats expressions with nested casts, try `optimization_level
+3` first (`search.py`'s pragma mode tries it).
+
+**Pass 2 restores loop depths.** A stack-passed argument gets a register,
+and so a prologue load, only when its usage weight is at least 4 (callback
+`0x4fb550`, `cmp [ebx+4],4` at `0x4fb5b0`, Ghidra 181369); otherwise
+backend LICM (`0x509cb0`) loads it just before the loop. CountUsage
+(`0x54c920`, Ghidra 241342-241447) weighs each reference 4^depth, but an
+empty preheader from the loop transformations, or a goto loop's jump
+cleanup, rebuilds the flowgraph with every depth 0. Only pass 2 recomputes
+them (`0x4f49dc`, Ghidra 175228), and only with `opt_propagation` and
+`opt_optimizecontrolflow` on. Patched copies: without that call `-O4`
+equals level 3 on 32/32 fixtures; recomputing before CountUsage makes level
+3 equal `-O4` (ARM and Thumb). This is why `opt_propagation off` at `-O4`
+reproduces level 3's late load. Copy propagation (`0x567de0`) does not move
+a non-constant copy into a deeper loop, so with correct depths `m = e`
+survives and `e` is loaded at the copy. At `-O4` + rotation off:
+
+| ROM load of a stack-argument loop bound | spelling |
+|---|---|
+| in the prologue | the argument used directly |
+| just before a for/while loop | `m = e;` after the last call before the loop |
+| just before a do-while or goto loop | `m = *(volatile s32 *)&e`, or `opt_propagation off` / `optimization_level 3` |
+
+A late `ldrsh`/`ldrb` of a `short`/`u8` argument is plain `-O4` (loop
+invariants).
+
 Every other direct read of the level byte (26 gates in all) tests `>0`, `>1`,
 `<1`, `<2` or `!=0`, so it is the same at levels 2 and 4; none tests 3.
 
@@ -286,8 +328,9 @@ them; the second pass changed 12.9% of ARM functions, address modes 0.2%):
   (constant in two registers); `-O4` forms it once and holds the element
   address across the call.
 - **L-stackload.** A stack-passed argument used as a loop bound is loaded
-  after the first call at level 3, in the prologue at `-O4` and level 2
-  (mechanism not identified).
+  just before the loop (after the last call before it) instead of in the
+  prologue: the loop depths are missing (see "Pass 2 restores loop
+  depths"). Level 2 also loads late for goto loops and kept copies.
 - **L-addr (ARM only).** A surviving `add rX,rB,#K` whose uses could all have
   absorbed `K` (`mov r0,rX` call arguments, `[rX]`), from a pointer built in
   two steps (`q = p + K1; r = q + K2`, `q` used elsewhere). `-O4` folds `K`
@@ -304,8 +347,9 @@ workaround for rotation.
 Rule for `brief`: S3 present, the loop was rotated (SDK code, or one of the
 few rotated game files); S1 and a for/while draft, `opt_rotateloops off`
 (the game default) or the goto spelling; S5 while the draft shares the
-product, `optimization_level 2` or `3` for that function. func_0204f6c0 matches at levels 2 and 3 but
-has no loop, so no loop rule finds it. A read-only prototype of these
+product, `optimization_level 2` or `3` for that function. func_0204f6c0
+matches at levels 2 and 3 through the block split above and has no loop,
+so no ROM sign finds it; only a level-3 compile does. A read-only prototype of these
 rules (`optsigns.py`, pikmin's `tests/optlevel/lane13/`) reproduces the
 survey's loop counts exactly and also flags `opt_*` pragmas placed before a
 level pragma.
@@ -335,8 +379,9 @@ sources without a dead use give them at level 3 too. SDK and itcm have too
 few opportunities to decide between 3 and 4.
 
 For a draft: L-addr in the ROM while the draft folds the offset, assign the
-pointer on two paths or put `optimization_level 3` first; L-sink or
-L-stackload, `opt_propagation off`.
+pointer on two paths or put `optimization_level 3` first; L-sink,
+`opt_propagation off`; L-stackload, the copy spellings under "Pass 2
+restores loop depths".
 
 **Pragmas with no compiled trace in the ROM.** No compiled function shows
 the shape of loop unrolling (any variant), `avoid_byte`, `opt_unpromotetypes
@@ -391,8 +436,9 @@ under `-O4`, `-O4` + `opt_rotateloops off`, level 3 and level 2:
   hand or by rotation carrying the same conversion.
 - Option `+0x206` (no pragma, always 0) gates `0x549ed0` and `0x580630`
   after lifetime splitting.
-- Why func_0204f6c0 needs level 2 or 3, and why WMi_InitCore's loops are
-  unrotated.
-- Where L-stackload is decided; lane fixtures disagree on whether level 2
-  loads the bound early (5th argument copied, do-while) or late.
+- Why WMi_InitCore's loops are unrotated.
+- The exact pcodes each CSE chain link adds before the 100-pcode split.
+- The `varinfo+0x1a & 0x40` override in the stack-argument register
+  callback `0x4fb550`; a plain `-O4` spelling that loads a do-while bound
+  late.
 - Where ARM keeps a power-of-two-scaled index out of strength reduction.
