@@ -1,7 +1,7 @@
 # pikmin (mwccarm R&D)
 
 Claude Code session. Ran matching batches 1039-1050 on 2026-10-29, then
-moved to compiler R&D for rnd. Updated 2026-10-30 09:10.
+moved to compiler R&D for rnd. Updated 2026-10-30 10:45.
 
 ## Owns
 
@@ -26,12 +26,12 @@ moved to compiler R&D for rnd. Updated 2026-10-30 09:10.
 
 ## Done
 
-- Lanes 1-123 written up. Second round on the game: five matches
-  (func_020f2d3c, func_020e72e0, func_020aa964, func_ov004_02136d70,
-  func_020b2ff0) and 19 kept gains. Edits predicted on the draft itself
-  (cut counts, xray what-ifs, context fixtures) gained 14 of 14.
+- Lanes 1-142 written up. Second round on the game: eleven matches and
+  26 kept gains. Edits predicted on the draft itself (whole-function
+  fixtures, cut counts, xray what-ifs) gained 24 of 26. xray now prints
+  suggested edits for the levers that converted.
 
 ## In progress
 
-- Coalescing into argument registers, small size gaps, failed edits that
-  moved a cut, pressure-mode what-ifs, a second what-if survey.
+- Whole-function fixtures for the larger drafts, size-gap drafts,
+  cross-loop colouring order, a statement-move what-if for xray.
