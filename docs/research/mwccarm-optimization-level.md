@@ -730,8 +730,21 @@ come before the level pragma and are overwritten by it). Fixture results
 - **Propagation off**, one case: constant arithmetic done at run time
   matches when the value is read back from the field just stored (`s.a =
   C; s.b = s.a - D;`); the stale-depth case has the self-test above.
-- None found for loop invariants off (9 variants) or lifetimes off (29),
-  both register-only, nor for func_020d1020's level-2 product placement.
+- None found for loop invariants off (9 variants) or for func_020d1020's
+  level-2 product placement.
+- **Lifetimes off** keeps all webs of a variable in one object, so they
+  share one vreg. `IRO_SplitLifetimes` (`0x5811f0`) runs once after the
+  pass loop; it splits non-volatile locals and parameters without a
+  bitfield type (two webs join through a reaching definition or a
+  read-modify-write); the entry web and the earliest real web keep the
+  original object, every web in between becomes an `@N` numbered before
+  all declared locals. No free construct joins two webs (dead reads, `v =
+  v`, `volatile`, block scope: none). Declaring one variable per web
+  matched lifetimes off on 49 of 120 neutral functions, but on three game
+  drafts the hand split was identical to just deleting the pragma (the
+  compiler splits those webs itself), so it is not a spelling for the game.
+  What does work on the game: of 10 lifetimes-off drafts that reuse no
+  variable, 8 still match with the pragma deleted.
 
 **Scaled indexes in ARM.** The ARM backend's `IRO_IsAddressMultiply`
 (`0x472320`, installed by `0x4eac10` in a callback table at `0x5e5e56`; no
