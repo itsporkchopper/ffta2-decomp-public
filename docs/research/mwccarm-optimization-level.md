@@ -1,0 +1,283 @@
+# What `#pragma optimization_level` changes
+
+Target: original mwccarm 2.0/sp1p5, SHA-1
+`6153c610734690650e563e03c5bbf45c9a060ee6`, project flags `-O4,p`. Compiler
+source reconstructions, hooked copies and raw traces stay private (pikmin's
+worktree of the local-only mwccarm-decomp repo, `tests/optlevel/`,
+`notes/optlevel-lane*.md`). Evidence is static native code (addresses below;
+"Ghidra N" is a line of `build/research/ghidra/mwccarm.c`), neutral C fixtures
+compiled with the original compiler, and disposable patched or hooked copies
+used only as counterfactuals. "Identical" means equal `.text` bytes and equal
+`.text` relocations.
+
+## Summary
+
+- Level 2 differs from the default level 4 in three ways:
+  1. eight option bytes that the level sets only above 2, each with an
+     `opt_*` pragma (table below);
+  2. option `+0x20a` (PPC `copts.multiplepasses`), set only at level 4, with
+     no pragma: the IR optimizer runs its pass loop twice;
+  3. two backend propagation drivers that iterate up to 4 times only at
+     level 4 (one shown to change output).
+- Level 3 = level 4 without items 2 and 3. Level 2 = level 3 with the eight
+  bytes off. No `opt_*` pragma set at `-O4` reproduces level 2 or level 3 in
+  general; it does on fixtures where items 2 and 3 change nothing.
+- The array-index loop counter that `-O4` merges into a low-numbered `@N`
+  temp (func_020264fc, func_020d1020) comes from item 2: the second pass's
+  CSE. Only `optimization_level 2` or `3` avoids it.
+- `#pragma optimization_level N` re-derives every level-dependent option, so
+  `opt_*` pragmas placed before it are overwritten. Put them after it.
+- Two of the eight bytes were new to the project and explain loop shapes:
+  `opt_rotateloops` (the test copied before the loop) and
+  `opt_optimizenonregaccess` (which way a goto-loop's tail branch points).
+
+## Option bytes by level
+
+Options base `0x63d4e2`; level byte `+0x1fb` (`0x63d6dd`). Option
+initializer `0x4f4e30` (Ghidra 175490-175576) compares the level with 1-4
+(`0x4f4f59`, `0x4f4fd1`, `0x4f5015`, `0x4f5080`); every caller then runs the
+ARM overrides `0x46afe0` (`+0x240` repositioncode = 0, `+0x208` unroll = 0,
+`+0x23e` = 1). Pragma descriptors are 16 bytes (name, signed offset,
+handlers), 307 entries at `0x5dd656`.
+
+| bytes (pragma) | L0 | L1 | L2 | L3 | L4 |
+|---|---|---|---|---|---|
+| dead_code, scalarize, tree/arith transformation, rebuild conditionals/logicals, foldconstants, optimizecontrolflow | 0 | 1 | 1 | 1 | 1 |
+| common_subs `+0x1ff`, propagation `+0x201`, dead_assignments `+0x202`, collapselogicalselectionintobittest, obeyfunceffects | 0 | 0 | 1 | 1 | 1 |
+| loop_invariants `+0x200`, strength_reduction `+0x203`, lifetimes `+0x207`, vectorize_loops `+0x209`, removeemptyloops `+0x217`, rotateloops `+0x219`, optimizenonregaccess `+0x21a` | 0 | 0 | 0 | 1 | 1 |
+| unroll_loops `+0x208` | 0 | 0 | 0 | 0 | 0 (set, then cleared by `0x46afe0`) |
+| `+0x20a` multiplepasses (no pragma) | 0 | 0 | 0 | 0 | 1 |
+
+Not written by the initializer, so a level pragma leaves them alone:
+`optimize_for_size` `+0x1fc`, `opt_pointer_analysis`, `opt_reverseloops`,
+`inlineforsize`, `global_optimizer`, `peephole`.
+
+## Level-4-only effects
+
+**Two IR passes** (`+0x20a`, byte `0x63d6ec`). `IRO_Optimizer` `0x4f3f40`
+sets its pass count to 2 when the byte is set, else 1 (`0x4f4283`, Ghidra
+175107-175112; PPC `IrOptimizer.c` `passCount = copts.multiplepasses ? 2 :
+1`). Pass 2 repeats propagation, use-def and dead stores, folding,
+conditional cleanup and `IRO_CommonSubs` `0x579fa0`; loop transformations,
+tail recursion and CSE preparation `0x579430` run in pass 1 only. A fixture
+with a dead copy (`t0 = ((a << 4) ^ a) << 3; use(a); t1 = t0; use(a);
+use(t0)`) computes `t0` after both calls at `-O4` (36 bytes) and keeps it in
+a callee-saved register at levels 2 and 3 (40 bytes). On generated neutral
+functions a copy with the pass count forced to 1 changed 1,109 of 4,800 ARM
+and 164 of 640 Thumb functions at level 4.
+
+**Backend propagation iterations.** `0x511ec0` (shifter operands) and
+`0x5134f0` (address modes) pass an iteration limit of 4 at level 4 and 1
+below (`cmp [0x63d6dd],4; jl`) to the driver `0x591870`, which repeats only
+when a use predicate set the retry flag `0x63a87c` (PPC `AddPropagation.c`
+`level >= 4 ? 4 : 1`). Address modes change output on a chained derived
+pointer: `q = p + 0x104; r = q + 4; use(q); usei(*r); use(r)` recomputes
+`add r0,base,#264` at the last call at `-O4` but keeps `r` in a callee-saved
+register at levels 1-3 (one more pushed register). Thumb cannot encode the
+offset, so it is identical there. The shifter driver changed nothing in
+7,200 generated functions.
+
+Every other direct read of the level byte (26 gates in all) tests `>0`, `>1`,
+`<1`, `<2` or `!=0`, so it is the same at levels 2 and 4; none tests 3.
+
+## The pragma itself
+
+- Handler `0x4682c0` (descriptor `0x5de796`): accepts 0-4, pushes the old
+  level (`0x4677d0`), writes `+0x1fb`, re-runs the initializer and the ARM
+  overrides. An `opt_*` pragma before it is overwritten; one after it
+  applies. Fixture: `opt_common_subs off` then level 2 gives one `mul`
+  (CSE on); level 2 then `opt_common_subs off` gives two.
+- `#pragma optimization_level reset` pops the level and recomputes the
+  options from it; it does not restore earlier `opt_*` pragmas.
+  `#pragma push` / `pop` save and restore the whole block, level included.
+  The handler rewrites 64 option bytes on both paths, including fixed ones
+  such as `opt_removetailrecursions`; `optimize_for_size` is never touched.
+- Scoping is exact: `optimization_level 2` ... `optimization_level reset`
+  (or `optimization_level 4`, or push/pop) gives level 2 inside and exact
+  `-O4` after, second pass included. Trap: an `opt_*` pragma set before the
+  scoped level is lost after `reset`; push/pop keeps it.
+- Placement measured for `opt_common_subs`, `opt_propagation`,
+  `opt_dead_assignments` and `opt_dead_code` at levels 2 and 3 (301
+  functions): on every function the pragma affects when placed after the
+  level, placing it before gives the plain level output.
+- `opt_unroll_count`, `opt_unroll_instr_count` and `opt_full_unroll_limit`
+  also re-run the initializer, so they reset every `opt_*` byte as well.
+- A function is compiled with the options live at its closing brace: a level
+  pragma between two functions affects only the second; one on the last line
+  inside a body applies to that whole function. Saved bodies (inline
+  candidates) get a snapshot (`0x4a1c90` via `0x477e90`, restored by
+  `0x4784e0`); that path is static only.
+- `-O4,p` reaches the same byte through the "ARM Global Optimizer" panel
+  (`0x4329a0` writes it at `0x432f0e`); `optimization_level 4` is identical
+  to `-O4` on every fixture tried.
+
+## Loop rotation: `opt_rotateloops`
+
+`IRO_RotateLoop` `0x596240` (dump string `0x5eec2a`), called from
+`IRO_DoCommonLoopTransformations` `0x54e0a0` (Ghidra 242526) when `+0x219`
+is set, turns `goto cond; body: ...; cond: if (c) goto body;` into an
+inverted copy of the test before the body. Propagation then folds the copy
+with the start value: `cmp n,#0; pople` for a signed counter, `movs rX,n;
+...; popeq` for an unsigned one; with a constant bound the guard and the
+entry branch disappear. Without rotation the loop is entered by `b cond`.
+The PPC compiler has no such pass. `optimize_for_size on` stops it only for
+unknown trip counts.
+
+| C spelling | level 2 / rotateloops off | -O4 |
+|---|---|---|
+| `for`, `while` with one compare | `b cond`, test at the bottom | guard, body, bottom test |
+| `for` from 0 to a constant | `b cond` | no entry test or branch |
+| do-while | bottom test | same |
+| `&&` condition | `b cond`, two tests at the bottom | same (not rotated) |
+| `for (;;) { if (i >= n) break; ... }` | top test, `b top` | same |
+| `goto cond; body: ...; cond: if (c) goto body;` | `b cond` | same (not rotated) |
+| `cond: if (!(c)) goto out; goto body; out:` | `b cond` | rotated |
+
+So a ROM loop entered by `b cond` with the test at the bottom is either a
+goto/`&&` loop or a for/while compiled with rotation off.
+
+## Loop tail branch: `opt_optimizenonregaccess`
+
+`IRO_OptimizeNonRegAccesses` `0x5963e0` (called from `0x54e0a0` when
+`+0x21a` is set) gives a single-exit loop a dedicated exit block
+(`0x54d3b0`); cleanup then folds the tail to `b<c> body; b exit`. With the
+byte off (level 2), the branch goes where the `if` skips:
+
+| tail spelling (exit not the next block, e.g. a switch case) | level 2 | -O4 |
+|---|---|---|
+| `if (c) goto body; break;` | `b<!c> exit; b body` | `b<c> body; b exit` |
+| `if (!c) break; goto body;` | `b<c> body; b exit` | `b<c> body; b exit` |
+
+Loops with a second exit keep `b<!c> exit; b body` at `-O4` too, and when
+the exit is laid out right after the back branch all spellings fall through.
+
+## Loop counters merged into `@N` temps
+
+At `-O4` with the usual draft pragmas (strength reduction, propagation and
+loop invariants off), the first `IRO_CommonSubs` call leaves one
+`@N = (ulong)i` conversion per provider chain; the second pass's
+`IRO_CommonSubs` finds them redundant (temp unification `0x579e00`), creates
+one `@51 = (ulong)i` at the loop top, and that temp (vreg v16) becomes the
+loop-carried counter. The named `i` stays in its own, inactive node. At
+levels 2 and 3 there is one pass and the counter keeps the named vreg (v33
+on the fixture, after every CSE temp).
+
+Causal checks with a hooked copy: forcing only `+0x20a` on turns level 2/3
+objects into the `-O4` ones; forcing it off turns `-O4` into level 2/3;
+skipping only the second CSE call (propagation off) gives the one-pass
+object. CSE preparation `0x579430` (no-op here), lifetimes and the backend
+level gates are not involved. With propagation on, pass-2 propagation and
+CSE together also turn three `mul`s into one.
+
+One pass can still merge the counter when the bare conversion is the
+largest shared expression (the same counter indexing tables of different
+strides); the absorber is then the first temp pass 1 creates, numbered next
+to `i`, not at v16.
+
+**Keeping the counter named at `-O4`** (fixtures; zero extra instructions).
+The copies come from an if-body whose call argument's address feeds a store
+to the same element after the call: CSE call 1 saves that address chain,
+leaving `(ulong)i` copies for call 2 to unify. Taking the store address
+before the call, with an index conversion of a different type, stops it:
+
+```c
+if (X[i].p) { E *q = &X[(s32)i]; rel(X[i].p); q->p = 0; }
+```
+
+`(int)i`, `X + (s32)i`, `(E *)((char *)X + i * 0x14)`, `(u32)i` on a signed
+counter and a function-scope `q` also work; `(u32)i` on a `u32` counter does
+not (call 2 matches integer conversions by result type: `u8`/`u16`/`u32`
+indexes become `unsigned long`, `s16`/`s32`/enum `long`). It gives level 2's
+exact bytes on the base fixture, affects only that loop, and needs strength
+reduction and propagation off (and `opt_rotateloops off` for for/while).
+`long`/`size_t` counters also stay named but share one product.
+
+Not reproduced: func_020d1020's report that a cast in the compare
+(`(u32)n >= lim`) brought the merging back at level 2. In 77 neutral
+fixtures no compare cast changed the counter's owner: index conversions
+produce `long`/`ulong`, compare casts `int`/`uint`, and the provider match
+(`0x5430f0`) requires equal result types. The only compare conversion seen
+CSE'd was one duplicated by loop rotation.
+
+## Reproducing a level with pragmas
+
+- Level 2 == `optimization_level 3` + the seven effective bytes off
+  (`opt_loop_invariants`, `opt_strength_reduction`, `opt_lifetimes`,
+  `opt_vectorize_loops`, `opt_removeemptyloops`, `opt_rotateloops`,
+  `opt_optimizenonregaccess`): byte-identical on all 301 functions of the
+  pragma study and all 54 of the signature study.
+- `-O4` + those off == level 2 on 288 of 301 and 51 of 54. The exceptions are
+  the second IR pass: mostly a 20-byte-struct array indexed by `i` across
+  calls, where `-O4` shares one `i*20` product and level 2 recomputes it after
+  each call. Forcing `+0x20a` to 0 at level 4 closes every one of them.
+- No `opt_*` set reproduces level 2 everywhere. Adding
+  `opt_dead_assignments off` fixes the stride/call cases but breaks
+  dead-store ones; `optimize_for_size` also changes division by constants.
+- Level 3 == `-O4` with the pass count and the backend propagation limit
+  both forced to 1 (all 10,560 generated functions; the pass count alone is
+  not enough on the derived-pointer fixture). At runtime the pass-loop
+  count is always 1 + byte `0x63d6ec`, across 216 optimizer calls.
+
+## Asm signs of a lower level in a ROM function
+
+From 54 neutral fixtures under 48 pragma headers, then a read-only survey of
+the ROM:
+
+- **S1, loop entered by `b test`, single-compare test at the bottom.** Every
+  level-2 output of a for/while loop has it; no `-O4` output does except via
+  the goto spelling (`goto t; b: ...; t: if (c) goto b;`), `opt_rotateloops
+  off`, or `optimize_for_size` (variable trip counts only). A constant-bound
+  version (`mov rI,#0; b t ... cmp rI,#C`) is not produced by size mode.
+- **S3, entry guard before a bottom-tested loop.** Never seen at level 2:
+  evidence against it.
+- **S4, an empty counted loop that survives.** Level 2 keeps it; `-O4`
+  deletes it (`opt_removeemptyloops`).
+- **S5, the same index register multiplied by the same constant in several
+  call-separated blocks.** The missing second pass. Weak alone (1 of 4
+  positives).
+- Not signs: one `mul` per use inside one block (level 2 shares it too),
+  push sets, and the tail-branch form of `opt_optimizenonregaccess` (0 of
+  4119 ROM loops have it).
+
+Signs of level 3 or lower from the level-4-only effects (10,560 generated
+functions; level 4 with both effects patched off equals level 3 on all of
+them; the second pass changed 12.9% of ARM functions, address modes 0.2%):
+
+- **L-sink.** A register-only value computed before a `bl`, held in a
+  callee-saved register and used once after it (it had a dead second use).
+  `-O4` holds the operands instead and computes after the call. Not unique:
+  `opt_dead_assignments off` or `opt_propagation off` gives the same bytes in
+  most cases.
+- **L-products.** The same `counter*size` product formed twice per iteration
+  (constant in two registers); `-O4` forms it once and holds the element
+  address across the call.
+- **L-stackload.** A stack-passed argument used as a loop bound is loaded
+  after the first call at level 3, in the prologue at `-O4` and level 2
+  (mechanism not identified).
+- **L-addr (ARM only).** A surviving `add rX,rB,#K` whose uses could all have
+  absorbed `K` (`mov r0,rX` call arguments, `[rX]`), from a pointer built in
+  two steps (`q = p + K1; r = q + K2`, `q` used elsewhere). `-O4` folds `K`
+  into each use. No `-O4` pragma set reproduces it; Thumb never shows it.
+
+ROM survey: the game's own code (main from `0x02020000`, plus overlays) has
+2904 S1 loops and 32 S3 loops; the SDK range has 31 S1 and 147 S3. All 1592
+matched drafts whose ROM has S1 loops spell them with `goto`. rnd's sweeps
+over the matched drafts (`game-build-flags.md`) confirm it: the game region
+was built with loop rotation off, not at level 2 (level 2 breaks 188 of
+1717 matched game goto drafts, rotation off none), and goto loops were the
+workaround for rotation.
+
+Rule for `brief`: S3 present, the loop was rotated (SDK code, or one of the
+few rotated game files); S1 and a for/while draft, `opt_rotateloops off`
+(the game default) or the goto spelling; S5 while the draft shares the
+product, `optimization_level 2` or `3` for that function. func_0204f6c0 matches at levels 2 and 3 but
+has no loop, so no loop rule finds it.
+
+## Open questions
+
+- A source shape that makes the shifter-operand iterations (`0x511ec0`)
+  visible.
+- The game's cast-in-compare effect; untested lead: a test duplicated by
+  hand or by rotation carrying the same conversion.
+- Option `+0x206` (no pragma, always 0) gates `0x549ed0` and `0x580630`
+  after lifetime splitting.
