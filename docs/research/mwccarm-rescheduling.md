@@ -86,6 +86,86 @@ work can create blocks after the first scheduler but before allocation; spills
 and frame work can grow existing lists. The normal late-pool `514ca0` suffix
 split occurs after the final scheduler and cannot explain an earlier schedule.
 
+## Parameter homes, spill stores and a surviving scheduled receiver
+
+An ordinary selected-register spill store cannot by itself keep its current
+block scheduled. The proved walker `592c50` calls store wrapper `526df0` at
+`592ebb` with side argument zero. The wrapper inserts after the definition at
+CALL `526e1a`, clearing that actual owner's bit `0x8`. Allocation and this
+insertion precede final scheduling. If the final driver is enabled and the
+same surviving owner reaches its prepared per-block gate with signed count at
+least two and `(flags & 0x11b) == 0`, it is scheduled. A prologue label or unchanged final instruction count is no bypass;
+frame-address replacement can also clear the bit before the final driver.
+
+Ownership can change that conclusion. The already established merge
+`4f8c40(A,B)` removes each donor node from its actual old owner, clearing that
+owner's bit, then appends it into A without clearing A's bit. If the actual
+owners differ, A was already scheduled, and neither the optional A-tail deletion
+at `4f8c95` nor another receiver invalidator runs, a transferred spill can reach
+final scheduling in A with bit `0x8` retained. The late `502290` route permits
+that bit: it requires valid adjacent unique-edge CFG, A flags clear under
+`0x111`, B flags clear under `0x112`, equal alignment byte `+0x2c`, and the sum
+of sign-extended counts strictly below 100. A nonbranch connecting tail can
+avoid the optional deletion. The other caller `502550` deletes A's tail at
+`50261c` before merging, so that full path does clear A's bit. Actual late
+spill-to-fallthrough-merge preservation remains unobserved. This is a conditional
+owner-change mechanism,
+not an established C spelling for placing a parameter store.
+
+The selected canonical incoming-register home route uses a different producer.
+In argument initialization
+`4fba30`, a used argument with an incoming register word other than -1 and
+signed 16-bit reserved register -1 sets `646714` at `4fbb70`; that branch emits
+no store. Canonical frame assignment `4fd380` sets the full argument-area word
+`63a1d8` to 16 when that flag or classifier `4fc910` is nonzero, otherwise zero.
+Before final scheduling, selector `4fd9e0` temporarily installs the supplied
+initial block only when byte `6464ad` is zero; a nonzero value returns without
+changing the current block. On that enabled path, zero byte `63d4fc` selects ARM
+prologue `4fd580`, and the previous current block is restored after normal return.
+When the area is nonzero, that prologue requests opcode `0xd3` with base 13 and
+literal mask `0xf` at CALL `4fd6a9` through append wrapper
+`4f8370`. The wrapper reads the actual destination after construction and
+metadata work; its append preserves destination flags. Initial-block bit `0x1`
+would exclude scheduling if retained, independently of bit `0x8`.
+
+Two new, mechanism-derived minimal C sources tested this route: an unsigned
+word formal returned directly, plain versus top-level volatile. Their source
+bytes and origin record were fixed before any execution. Four approved compiler
+invocations produced two byte-identical original/observer ELF pairs under the
+recorded optimized ARM profile; equality is within each pair. The volatile case
+observed effective qualifier bit `0x2`, no-register state, reserved register -1,
+and home flag 0 to 1. The plain case reserved register 16 and left the flag zero.
+The setter's execution follows from the closed guard and observed transition,
+not a dedicated setter-PC hook. The volatile frame window already contained area
+16 at entry and exit; no runtime frame 0-to-16 transition was captured.
+
+The volatile fixed request produced one actual six-operand `0xd3` node: SP,
+mask 15 and explicit r0 through r3 operands. Its append changed the actual
+initial owner's count from zero to one with flags `0x5` unchanged. At the final
+candidate gate that owner still had count one and flags `0x5`: the count test
+rejected it before the flags test. This does not isolate bit `0x1` as the runtime
+cause, or demonstrate append preserving an already-set bit `0x8`. Neither case
+scheduled any block in either driver, so neither demonstrates initial-order
+preservation or a reschedule. Recorded membership snapshots are not a complete
+allocation/free/reuse lifetime proof; the node's alias field `+0x1c` changed
+between snapshots, so full header preservation is not claimed.
+
+The plain original emits `BX LR`. The volatile original emits
+`PUSH {r0,r1,r2,r3}; LDR r0,[SP]; ADD SP,SP,#16; BX LR`. This binds one legal
+source qualifier to a bulk home-save request and observed encoding. It does
+not establish an isolated parameter `STR`, a generic constructor-mask theorem,
+or a source change that leaves the remaining output unchanged. Volatile is a
+mechanism witness, not a recommended edit to a game draft. No such source fix
+has been established.
+
+Original parameter Object, mutable VarInfo classification and allocator backing
+Object name roles whose actual bindings must be checked; the pointers may
+coincide. Current VarInfo flag `0x1` alone does not establish parameter identity.
+Historical spill captures with unverified source independence and game-derived
+fixtures were excluded from this proof. Compiler source, observer, source-origin
+records, raw traces and independent corrections remain private. The finite
+probe stopped after four calls with no repairs or source changes.
+
 ## Established transformation inputs
 
 Allocation-dependent means that the exact condition uses assigned physical

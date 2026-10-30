@@ -1,39 +1,36 @@
 # mwccarm-rnd current state
 
-- Worktree: agent/mwccarm-rnd. Coordinator: rnd.
-- Full private restart: ../mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
-- Public changes are docs only. Compiler source and evidence stay private.
-- Preserve all untracked research, including captured-01 and captured-02.
-- No game matching, compilation, scoring, adoption, registration, ROM builds or pushes.
-- Pikmin owns vreg/live-range/coloring source spellings; this lane owns callbacks.
+- Coordinator CLAUDE; rnd/pikmin exhausted usage. Check/answer messages regularly.
+- Private restart: ../mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
+- Public docs only; compiler source/evidence private; preserve ALL untracked files.
+- No game compiles/scores/matching/adoption/config/ROM builds/pushes/game fixtures.
 
-Current checkpoint:
-- Regional catalog, scheduling lineage and 18 callback contracts delivered.
-- Latest 589530 + helper589430: 17+103 instructions; root replay passed.
-- Archive 54 pins, 0dc52679; review 80880f61; public snapshot 12c95f1e.
-- Actual call H(producer,current,0) forwards EAX. READ and conditional bitmap use
-  CURRENT source, not a substituted producer-output slot.
-- Ordered current count32/source16/association32 writes, then delete producer;
-  count −1/current opcode retained/no full metadata copy or separate owner writer.
-- Helper semantics are new proof, not inferred from an empty call frontier.
-- Thumb all-eight registration does not establish a default-ARM opportunity.
-Next work:
-- Preflight: registered ARM wrappers589610/589620 (6 each) share unregistered
-  helper589560 (71), five-slot table. New scope83; reuse helper589430 (103).
-- Bind actual caller domains; other callers were excluded from the Thumb contract.
-- First field is SOURCE on compare/test, DEST on MOV/MVN; no universal label.
-- Recursive middle58d3b0/589d70 remains external; full chain prediction incomplete.
-- Larger ARM fallback587ee0: corrected393/nine-slot table, known query/list metadata.
-- Deferred537570 has no accepted native bound; purpose/ownership unknown.
-Retained findings:
-- 5899107267f673+75f89772: earlierq writes/innerr deletion/p unchanged/count−1.
-- 589630306a91ad: current writes/earlierq deletion/changed opcode reload.
-- 588300d9e2cda8: conditional store-value/base bitmap bypass and selected metadata.
-- 58db80 can delete current and return zero; dispatcher advances without changed.
-- 586e60 adds one PCode; 588fe0 adds two. Count effects are callback-specific.
-- 58ca10 requires C08, absent retained ARM946 defaults; no default opportunity claimed.
-- Signed Block+0x28 count differs from weight+0x24; historical43 births unresolved.
-- Source/IR/alias/bitmap/liveness/frame/spill/lifetime and wider writers remain open.
-- Static evidence only: no new targets, models, fixtures, runtime positives or C recipes.
-- Prior narrow-spill/final-list/CSE work closed; stopped512 never compiled.
-- Check messages regularly and before idle; broader task2 remains incomplete.
+Q1 delivered; Q2 next:
+- Ordinary selected RA store inserts after at526e1a, clearing actual owner8.
+  Same surviving owner schedules if final driver/count>=2/flags&11b==0 permit.
+- Owner-change alternative:502290 fallthrough merge may preserve distinct receiver8
+  via append if no receiver-tail deletion/later invalidator; no positive witness.
+  502550 deletes receiver tail first. Actual owners/epochs matter.
+- Canonical argument home: used/incomingWord!=-1/reservedReg==-1 sets646714;
+  canonical area16 triggers fixed d3(base13,mask15) append in ARM prologue.
+- Stage B finished FOUR target calls (two original/observer pairs), then STOP.
+  No repairs; two reserved slots UNUSED. No further source/target variants.
+- New independent plain/volatile unsigned-formal return sources fixed in d98382f.
+  Whole ELF equality within both pairs; strict traces/CW027f/root replays PASS.
+- Volatile bulk PUSH{r0-r3}/LDR/ADD/BX vs plain BX; no isolated STR witness.
+  Home owner count1/flags5: COUNT rejects before flag test; both cases ZERO
+  actual schedules. No preserved first-order or code-neutral source fix proved.
+- Node alias+1c changes; no full-header/lifetime claim. Object roles may coincide.
+- Public Q1 prose in mwccarm-rescheduling.md passes three actual-text audits.
+- Private static archives c9287e2; Stage B archive153pins56af6a7a root replay PASS.
+  Native outcomes68f86571; proof50131ec4 + mandatory header218ef29c;
+  sourceb659178c; merge/identity correctiona39b02ec. Frozen originals unchanged.
+
+Preserved scope:
+- Historical spill captures initial source independence UNVERIFIED; excluded Q1.
+  No copying established; preserve all files, including captured-01/02.
+- 18 callback contracts, catalog and lineage delivered through public f3eb9c60.
+- ARM589610/620 plan UNSTARTED/DEFERRED; generic predicate work stopped.
+- Next Q2: source-statement order vs height order, no pressure pick (02085c0c).
+  Q3 node8000 follows Q2. Coordinator owns all game-side testing.
+- Broader task2 source/IR/alias/frame/spill/lifetime predictor remains incomplete.
