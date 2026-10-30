@@ -131,10 +131,33 @@ survives and `e` is loaded at the copy. At `-O4` + rotation off:
 |---|---|
 | in the prologue | the argument used directly |
 | just before a for/while loop | `m = e;` after the last call before the loop |
-| just before a do-while or goto loop | `m = *(volatile s32 *)&e`, or `opt_propagation off` / `optimization_level 3` |
+| just before a do-while or goto loop, bound held as a named copy | `m = *(volatile s32 *)&e;` after the call |
+| just before a do-while or goto loop, bound held as the argument itself | no `-O4` spelling: `opt_propagation off` or `optimization_level 3`, first |
 
-A late `ldrsh`/`ldrb` of a `short`/`u8` argument is plain `-O4` (loop
-invariants).
+The last two rows give the same instructions with registers swapped; on the
+5-argument do-while fixture the copy form is `ldr r5,[sp,#16]` with the
+counter in r4, the stale-depth form `ldr r4,[sp,#16]` with the counter in
+r5. Try both when the ROM loads the bound late. A late `ldrsh`/`ldrb` of a `short`/`u8` argument is plain
+`-O4` (loop invariants).
+
+What else the reset depths reach: five IR readers use node depth
+(CountUsage; copy propagation's deeper-node rule `0x567de0`; inc/dec and
+self-assignment propagation `0x569e90`/`0x56a130`; `MarkRemovableLoopDefs`
+`0x56cfc0` from dead stores; `Delinearize` `0x548420`, which turns depths
+into backend block weights). Backend weights are never stale: CountUsage
+(`0x4f43b1`), the recompute (`0x4f43b6`) and Delinearize run in that
+order, so spill choice, callee-saved choice and backend LICM see correct
+depths. The only usage-weight reader that reaches the output is the
+stack-argument gate. On 19,200 generated functions at `-O4` + rotation off
+the stale depth changed 2 (registers only); at level 3 + rotation off it
+explains 394 goto-loop functions, 30% of the goto-loop differences from
+`-O4`. Of everything `opt_propagation off` changes, 228 of 3,887 functions
+(5.9%) are this reset, 227 of them stack-argument loads; sinks and shared
+products that need `opt_propagation off` are propagation itself. A dead
+loop step that the ROM keeps (an `add rP,rP,#size` or a counter never read)
+comes from `MarkRemovableLoopDefs` at depth 0: `optimization_level 3` or
+`opt_optimizecontrolflow off` reproduces it, `opt_propagation off` does
+not.
 
 **Which extra acts in game code.** rnd's sweep (`game-build-flags.md`):
 `optimization_level 3` + `opt_rotateloops off`, placed before each draft's
