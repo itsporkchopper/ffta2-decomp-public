@@ -24030,3 +24030,7 @@ src/main/func_020ea9b0.c:
 src/main/func_02112d28.c:
     complete
     .text       start:0x02112d28 end:0x021132ac
+
+src/main/func_020d1020.c:
+    complete
+    .text       start:0x020d1020 end:0x020d1c98
