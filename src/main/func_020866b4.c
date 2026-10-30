@@ -75,12 +75,14 @@ extern s32 func_020d6320(void);
 #define APPLY(t, jj) { \
     u8 r8, g8, b8; \
     u16 p = (t)->pal[jj]; \
+    s32 db; \
     r8 = p & 0x1f; \
     g8 = (u8)((p & 0x3e0) >> 5); \
     b8 = (u8)((p & 0x7c00) >> 10); \
     r8 = r8 + ((data_0212eb3c.cnt * (t)->r[jj]) >> 12); \
     g8 = g8 + ((data_0212eb3c.cnt * (t)->g[jj]) >> 12); \
-    b8 = b8 + ((data_0212eb3c.cnt * (t)->b[jj]) >> 12); \
+    db = (data_0212eb3c.cnt * (t)->b[jj]) >> 12; \
+    b8 = db + b8; \
     if (r8 > 0x1f) r8 = 0x1f; \
     if (g8 > 0x1f) g8 = 0x1f; \
     if (b8 > 0x1f) b8 = 0x1f; \
