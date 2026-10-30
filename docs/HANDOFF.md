@@ -10,16 +10,21 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
 
-- 95.5% of functions and 86.2% of code bytes match (2026-10-27;
+- 96.5% of functions and 90.2% of code bytes match (2026-10-30;
   `tools/status.py` or `tools/progress.py` for the current figures).
   `ninja` rebuilds a ROM with the original SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
-- 344 functions are unmatched. Their best drafts sit unregistered in
-  `src/`; the next agent on a function starts from its draft and its
-  `docs/attempts.tsv` row (`match.py brief FUNC` shows both).
-- Large functions hold much of the unmatched bytes: in the 2026-10-27
-  batches, the 22 functions of 0x800 bytes or more are 41% of them.
-- Model: Claude batch agents run on Opus (A/B in `docs/history.md`).
+- 266 functions are unmatched; 124 of them are hand-written assembly
+  (`tools/asm_functions.txt`). The best drafts of the rest sit
+  unregistered in `src/`; the next agent on a function starts from its
+  draft and its `docs/attempts.tsv` row (`match.py brief FUNC`).
+- Large functions hold much of the unmatched bytes: in the 2026-10-30
+  batches, the 9 functions of 0x800 bytes or more are 33% of them.
+- Game code (main >= 0x0201d9d0 and the overlays) was built without loop
+  rotation: write loops as for/while under `#pragma opt_rotateloops off`
+  (`docs/research/game-build-flags.md`; the guide's "Loop shape").
+- Model: Claude batch agents run on Opus at effort max (A/B in
+  `docs/history.md`; `docs/agent-prompt.md`).
 - Compiler: mwccarm 2.0/sp1p5, except the functions in
   `tools/compiler_overrides.txt` (func_0206e8f8 needs sp1p6, the NitroSDK
   printf func_0201149c sp1p2). Our wibo starts it at 53-bit x87 precision
@@ -31,18 +36,18 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Current round
 
-- Batches 1014-1028 (`batches_by_score.py 1014`, skipping Codex A's 965
-  and Codex B's 999): near 1014-1016, mid 1017-1020, far 1021-1025,
-  far-big 1026-1028 (one function each).
+- Batches 1051-1058 (`batches_by_score.py 1051`, skipping Codex B's 1033
+  and Codex A's 1034): near 1051, mid 1052-1053, far 1054-1056, far-big
+  1057 (func_020264fc) and 1058 (func_020f0518).
 - Queue: `python3 tools/claim.py list`. Sessions take their next batch
   with `claim.py next --as NAME` and mark it with `claim.py done`.
 - Codex A (`agent/codex-a`, `../ffta2-decomp-codex-a`) and Codex B
   (`agent/codex-b`, `~/.codex/worktrees/7053/ffta2-decomp`, its own
-  `build/`) work far batches. Their state: `docs/sessions/`.
-- New tools on 2026-10-27: `xray.py whatif` (several register what-ifs
-  at once) and `search.py --modes roles` (which local holds each value).
+  `build/`) work mid batches. Their state: `docs/sessions/`.
+- R&D: rnd (tools), mwccarm-rnd and pikmin (compiler model, through rnd);
+  findings in `docs/research/`.
 - After the round: fold board posts into the guide, `records.py prune`,
-  then a new `batches_by_score.py` run above 1028.
+  then a new `batches_by_score.py` run above 1058.
 
 ## How work flows
 
