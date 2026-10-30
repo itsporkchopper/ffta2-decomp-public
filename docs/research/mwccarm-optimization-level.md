@@ -12,25 +12,94 @@ used only as counterfactuals. "Identical" means equal `.text` bytes and equal
 
 ## Summary
 
-- Level 2 differs from the default level 4 in three ways:
-  1. eight option bytes that the level sets only above 2, each with an
-     `opt_*` pragma (table below);
-  2. option `+0x20a` (PPC `copts.multiplepasses`), set only at level 4, with
-     no pragma: the IR optimizer runs its pass loop twice;
-  3. two backend propagation drivers that iterate up to 4 times only at
-     level 4 (both change output on some code).
-- Level 3 = level 4 without items 2 and 3. Level 2 = level 3 with the eight
-  bytes off. No `opt_*` pragma set at `-O4` reproduces level 2 or level 3 in
-  general; it does on fixtures where items 2 and 3 change nothing.
-- The array-index loop counter that `-O4` merges into a low-numbered `@N`
-  temp (func_020264fc, func_020d1020) comes from item 2: the second pass's
-  CSE. Level 2 or 3 avoids it; at `-O4` a pre-call element pointer with
-  another index conversion type does too (below).
-- `#pragma optimization_level N` re-derives every level-dependent option, so
-  `opt_*` pragmas placed before it are overwritten. Put them after it.
-- Two of the eight bytes were new to the project and explain loop shapes:
-  `opt_rotateloops` (the test copied before the loop) and
-  `opt_optimizenonregaccess` (which way a goto-loop's tail branch points).
+- **Settings.** The game region was built at `-O4` + `opt_rotateloops
+  off`, not level 2 (level 2 breaks 188 of 1717 matched game goto drafts,
+  rotation off none); its few level-3 ROM forms are explained, so it is
+  consistent with level 4 ("Asm signs of a lower level in a ROM
+  function", "Level 4 in the game region, by absence"). The SDK: `-O4`
+  with rotation on (level 3 first breaks 21 of 814 SDK and itcm drafts).
+  itcm: boot code SDK-like (weak), the script VM undetermined, the
+  game-like group `-O4` + rotation off ("itcm by population").
+- **What the levels differ by.** Level 2 = level 3 with eight option bytes
+  off, each with an `opt_*` pragma (seven effective; unroll is cleared at
+  every level). Level 3 = `-O4` without the level-4-only effects, which
+  no `opt_*` pragma reaches ("Option bytes by level", "Reproducing a level
+  with pragmas"): a second IR pass, reached only through the level
+  ("Two IR passes"), and backend propagation iterating up to 4 times
+  instead of once ("Backend propagation iterations"). Pass 2 merges loop
+  counters into `@N` temps ("Loop counters merged into `@N` temps"),
+  moves the 100-pcode block limit's split ("Pass 2 moves scheduling-block
+  splits") and restores the loop depths pass-1 cleanup zeroes, which
+  decide prologue stack-argument loads and dead loop steps ("Pass 2
+  restores loop depths"). Of the 46 game drafts level 3 breaks, 45 are
+  pass 2 (26 loop depths) and one address modes ("Which extra acts in
+  game code"). No `opt_*` set at `-O4` reproduces level 2 or 3 in general.
+- **Pragma placement.** `optimization_level N` re-derives every level
+  option: put `opt_*` pragmas after it; `reset` drops earlier ones,
+  push/pop keeps them ("The pragma itself").
+- **Plain `-O4` spellings** ("Plain `-O4` spellings for the game drafts'
+  pragmas" unless named): strength reduction off is the
+  opposite-signedness cast at every product or index site (all 11 drafts
+  tried); a pointer-read loop bound kept in the loop is a `volatile` count
+  field (two drafts, "Loop invariants off"); a 0-first flag is an else-if
+  chain into one variable (two drafts, "A boolean flag set 0 first"); a
+  stale stack load is a never-true self-test (func_02044748) or zero
+  identity (5 of 8 drafts), a matching device; the original spelling is
+  not known ("A plain `-O4` spelling for the stale form"); an IRO skip is an
+  `aligned` extern (two SDK drafts, "Functions IRO skips"); a kept dead
+  step is the variable reused in another loop (fixtures only, "Pass 2
+  restores loop depths").
+- **Stop trying:** op-assign against the explicit form on most lvalues
+  ("Op-assign or explicit form"); copies, `register`, `volatile` and `&e`
+  for the stale form; every tried spelling of a lone 0-first diamond
+  (fixtures at a function's start); CSE off's commuted operands, operand
+  order and named temps ("What CSE off changes"); hand-split webs for
+  lifetimes off; legacy `-opt` keywords.
+- **Negative results.** Most of propagation off's effect is order or
+  registers (161 of 191 drafts without its ROM shapes still need it), and
+  spellings fixed 7 of 373 expression-propagation cases ("Propagation off,
+  on the game", "Propagation off when only order or registers differ");
+  lifetimes off has no game spelling, though 8 of 10 drafts that reuse no
+  variable match with it deleted ("Lifetimes off"); no ROM shape
+  separates the level-3 stack-argument breaks, so that takes a compile
+  ("Which extra acts in game code").
+
+## Index by symptom
+
+| ROM shape or diff kind | what it means | section |
+|---|---|---|
+| loop entered by `b test`, one compare at the bottom (S1) | goto/`&&` loop, or for/while with rotation off (the game's setting) | "Loop rotation", "Asm signs of a lower level" |
+| entry guard + bottom test (S3) | rotated for/while (SDK, a few game files), or guard + do-while | same |
+| only `b test` loops in a rotated region, output fixed by level and pragma | IRO skip: an `aligned`/packed object named | "Functions IRO skips" |
+| empty counted loop kept (S4) | level 2, `opt_removeemptyloops off` or `opt_dead_code off` | "Asm signs of a lower level", "Guide recipes" |
+| tail `b<!c> exit; b body` | `opt_optimizenonregaccess` off, or a second exit; never seen in the ROM (0 of 4192 loops) | "Loop tail branch" |
+| stack-argument loop bound loaded in the prologue / just before the loop | argument used directly / `m = e;`, a volatile copy, or stale depths | "Pass 2 restores loop depths" |
+| late bound load: counter and bound registers swapped | copy form against stale form; try both | same |
+| late-loaded bound spilled to a frame slot, reloaded in the loop | the same late load; zero identity after the counter's `= 0` | "A plain `-O4` spelling for the stale form" |
+| late `ldrsh`/`ldrb` of a narrow stack argument | plain `-O4` (loop invariants) | "Pass 2 restores loop depths" |
+| stack argument reloaded after a call | CSE off (15 vs 6); also propagation off | "What CSE off changes" |
+| new value stored to an incoming slot (`str r1,[sp,#16]`) | lifetimes on, kept web weighs < 4; at `-O4` a fresh local | "Functions without loops" |
+| `ldr rX,[sp,#N]; str rX,[sp,#N]` | spill to its own slot at every level; leave the draft | same |
+| held `add rX,rB,#K` whose uses could absorb `K` (L-addr, ARM) | two-step pointer at level 3, or a pointer set on two paths | "Asm signs of a lower level", "Backend propagation iterations" |
+| preheader `add rX,rB,#lo` + in-loop byte/word `[rX,#0x1xx]` op-store | field op-assign, one address-mode iteration: levels 1-3 with an add update; any level for `\|=`, `-=`, `--` | "A field offset split by one address-mode iteration" |
+| `add #0x100` + `[rX,#lo]`, or two adds low first + `[rX]` | high first: halfword/`ldrsb` or beyond-`0xfff` plain access, sub-struct pointer; two adds: halfword/`ldrsb` op-assign, byte/word update beyond `0xfff`, or level 0 | "Who holds the field address, and how it splits" |
+| stack base `add rX,sp,#K` recomputed per read | level 3 only with a register-freeing partner | "Stack-array bases" |
+| dead loop step kept (`add rP,rP,#size`, unread counter) | kept with stale depths (level 3); at `-O4` reuse the variable (fixtures) or the self-test | "Pass 2 restores loop depths" |
+| `mov<cc> rD,#0; mov<!cc> rD,#1` (0 first) | diamond not rebuilt: else-if chain into one variable (1 first is plain `-O4`'s rebuilt diamond) | "A boolean flag set 0 first" |
+| one copy hoisted above a single `cmp`, the other heading both arms | S1 single-case switch, case first (`bne`); S2 if another equal load moved too | "One copy hoisted after a single compare" |
+| both copies hoisted; after `cmp; cmpne` only the first | plain if/else; `&&`/`\|\|` chain | "Head copies of an if/else" |
+| loop counter in a low `@N` temp's register | pass-2 CSE merge (or a compare cast); pre-call element pointer with another index type, `(unsigned long)` compare | "Loop counters merged into `@N` temps" |
+| named local in a temp's register | one of four temp-copy shapes | "A named variable in the wrong register" |
+| scaled `[rB,rI,lsl #k]` / pointer step / `mul` per site | `base[i]` (ARM, no pragma) / strength reduction on / SR off or opposite-signedness casts | "Scaled indexes in ARM", "Strength reduction off" |
+| same `counter*size` product twice (L-products, S5) | missing second pass, or SR/CSE/propagation off | "Asm signs of a lower level" |
+| value computed before a `bl`, held callee-saved, used once after (L-sink) | level 3, propagation or dead assignments off; self-test device | "Asm signs of a lower level", "Propagation off, on the game" |
+| same load twice, no store or call between, across an if-converted join | CSE off (11 vs 0) | "What CSE off changes" |
+| `cmp rX,rX` + a conditional instruction | a re-test that never folds (one in the game) | "A plain `-O4` spelling for the stale form" |
+| right instructions, a few reordered in one long straight block | pass 2 moved the block split: try level 3 | "Pass 2 moves scheduling-block splits" |
+| order or registers only; operand order | single-use temps pasted, left-first walk; right-first: swap, kept statement, else propagation off | "Propagation off when only order or registers differ" |
+| folded constant updates, unmasked `lsr`, `s16` re-extend, `add rD,rLoad,rV` | op-assign spelling | "Op-assign or explicit form" |
+| pointer-read loop bound reloaded at every test | loop invariants off; a `volatile` field | "Loop invariants off" |
+| `mov rX,#K; rsb rX,rX,#0`; `umull` + `mla` | plain `-O4`, not propagation off | "Propagation off, on the game" |
 
 ## Option bytes by level
 
