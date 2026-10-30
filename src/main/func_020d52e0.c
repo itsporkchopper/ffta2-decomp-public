@@ -43,7 +43,6 @@ extern Q *func_01ffa034(Q *, void *, s32, Q *);
 void func_020d52e0(S *s)
 {
     s16 rc[4];
-    Q *o;
     Q *oe;
     Q out[20];
     s16 sx;
@@ -74,6 +73,7 @@ void func_020d52e0(S *s)
     u32 w2;
     u32 w3;
     Cr *cr;
+    Q *o;
 
     if (s->f84 == 0) {
         return;
