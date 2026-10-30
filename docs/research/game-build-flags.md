@@ -5,13 +5,15 @@ Sweeps over the matched drafts, 2026-10-29 (rnd; main 7ca6a655 to
 (`goto`, `for`, `while` or `do`) and scores it; a draft "still matches" at
 score 0. Region: SDK is main below 0x02020000, game is main from
 0x02020000 plus the overlays; pikmin later placed the main boundary at
-0x0201d9d0 (pikmin's ROM survey: game loops are almost all
+0x0201d9d0, which moves 23 rotation-tested drafts (all still matching)
+into game; only the rotation row is recounted (mwccarm-rnd, rnd). (pikmin's ROM survey: game loops are almost all
 entered with `b cond` and tested at the bottom, unrotated; SDK loops are
 mostly rotated, with the test copied before the body).
 
 | Pragma prepended | Game goto drafts | Game drafts without goto | SDK drafts |
 |---|---|---|---|
 | `opt_rotateloops off` | 1717 / 1717 | 142 / 151 | 145 / 206 |
+| same, boundary 0x0201d9d0 (itcm as SDK) | 1731 / 1731 | 151 / 160 | 122 / 183 |
 | `optimization_level 2` | 1529 / 1717 | 138 / 151 | not run |
 | `optimize_for_size on` | 815 / 1717 | 105 / 151 | not run |
 | `optimization_level 3` + `opt_rotateloops off` | 1671 / 1717 | not run | not run |
