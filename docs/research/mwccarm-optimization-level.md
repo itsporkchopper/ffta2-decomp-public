@@ -202,6 +202,20 @@ region has a single `cmp rX,rX` (func_02094eb4 at `0x02094fb0`, a
 redundant `c == e` test that never folds). So the self-test is a matching
 device; the original spelling of those functions is not known.
 
+Where the late-loaded bound is also stored to a frame slot and reloaded in
+the loop, it is the same late load hoisted and spilled under register
+pressure; a plain `m = arg;` copy changes nothing there. The edit is a
+zero identity on a word-size value right after the counter's `= 0`
+(`chk = V + Z; if (chk != V) V = chk;`, `Z` holding 0). rnd's check of these
+edits, `opt_propagation off` deleted and the other pragmas kept (score with
+the pragma just deleted in brackets): match at plain `-O4` for
+func_02044748 (52), func_02082f30 (39), func_020c0fa0 (42), func_020c5850
+(13) and func_020c96dc (53, all three re-checks: after `fl = n->f18;`,
+after `f7 = fl & 7;`, and a variant for its CSE off); func_020b80c8 reaches
+2 with a clamp `if (j < q->lo) j = q->lo;` (20); func_020449c0 8 (33) and
+func_020c84f4 14 (61) are partial. So the edit replaces the pragma in 6 of
+the 9 registered drafts with a late stack-bound load.
+
 What else the reset depths reach: five IR readers use node depth
 (CountUsage; copy propagation's deeper-node rule `0x567de0`; inc/dec and
 self-assignment propagation `0x569e90`/`0x56a130`; `MarkRemovableLoopDefs`
