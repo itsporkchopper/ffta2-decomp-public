@@ -760,9 +760,12 @@ array-index counters staying named locals instead of merging into low
 `@N` CSE temps; one u32 counter per ROM register, loop tails as
 `if (!c) break; goto body;`, and no cast in the compare (a cast brought
 the merge back). A sweep of levels 1/2/3 over the 108 unmatched drafts
-(rnd, main f8f335d8): func_0204f6c0 matches at level 2 (4 -> 0; also
-level 3), func_ov008_0213429c 122 -> 108, func_02026fa0 63 -> 62; level 1
-never helps. search.py's pragma mode now tries level 2 with every set.
+(rnd, main f8f335d8) matched func_0204f6c0 at level 2 (4 -> 0; also
+level 3) and took func_ov008_0213429c 122 -> 108, but it placed the level
+after the drafts' opt_* pragmas, undoing them. Rerun with the level first
+(main 7325fe97, both of those now carry it): func_02026fa0 63 -> 62 and
+func_ov003_021352f4 104 -> 103 at level 2 or 3; level 1 never helps.
+search.py's pragma mode tries level 2 with every set.
 On a `for` version of this section's loop (rnd fixture, `opt_strength_
 reduction off`): level 4 shares one `i * 0x14` product, level 2 makes
 three, level 3 none (the pointer is stepped), the counter named `i` in

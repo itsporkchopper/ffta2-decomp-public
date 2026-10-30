@@ -14,6 +14,16 @@ mostly rotated, with the test copied before the body).
 | `opt_rotateloops off` | 1717 / 1717 | 142 / 151 | 145 / 206 |
 | `optimization_level 2` | 1529 / 1717 | 138 / 151 | not run |
 | `optimize_for_size on` | 815 / 1717 | 105 / 151 | not run |
+| `optimization_level 3` + `opt_rotateloops off` | 1671 / 1717 | not run | not run |
+
+Level 3 + rotation off (2026-10-30, main 7325fe97, both pragmas before the
+draft's own; lane 15's test, pikmin): level 3 differs from -O4 only by the
+single IR pass and the address-mode retries, so the 46 breaks are game
+functions where level 4's extras act. Control: `optimization_level 4` +
+rotation off in the same place breaks none of the 46. By region: 39 main,
+2 ov000, 2 ov011, 1 each ov003/ov004/ov005; scores 4 to 204 (lowest:
+func_02023be0, func_020ada44, func_020d6478, func_020ddc10,
+func_ov005_02134e30 at 4). The level-2 row also has the level first.
 
 Rotation off changes nothing in game code except nine drafts whose loops
 the ROM does rotate, clustered in a few files: func_020415a0,
