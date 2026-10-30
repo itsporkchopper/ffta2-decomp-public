@@ -315,6 +315,7 @@ native code; no fresh positive runtime examples are claimed:
 |5874b0 / `58750f`|Opcode `0x1d1` references producer `0x203`, whose destination/source differ, with no intervening definition of the tested source; replace with `0x1d6`.|Actual register identities and dependency interval.|
 |588ad0 / `588b2e`|Opcode `0x1d1` has flag `0x800` and destination absent from reverse liveness; replace with `0x21c` and preserve the specified metadata/flag.|Actual reverse-live bitmap; precedes 5874b0 in this opcode's chain.|
 |588b40 / `588c3b`|Registered paired multiply `0x51` has each input pair defined by one producer; both producers have the same opcode `0x4c` or `0x4d`, and neither scalar source is defined in the intervening interval. The limited source-order test below passes. Construct `0x66`, apply flag/input-definition writes, delete the current multiply, then update secondary bit `0x02000000`.|Valid paired definitions, two destination fields and scalar source/list facts. ARM-only registration; no general all-registers-distinct test or local mode guard. Producers remain; final count is unchanged.|
+|588fe0 / `58923a`|Registered paired add `0x46` selects a paired-result producer `0x66` passing the ordered DEF/READ, class-indexed live-bit and limited overlap tests below. Construct two COPY nodes and one `0x67` accumulator operation sequentially, then delete the current add.|Valid paired definitions, current class/register/bitmap and interval facts. ARM-only registration; producer remains. Three insertions and one deletion give net **+2 PCodes**.|
 |58d660 / `58d714`|Current store has condition `0x0e`, primary flag `0x80` clear and its required alias payload. Scan backward within the same owner; the first same-opcode candidate with positive native `58ce70` address-match result is detached. PCode and alias barriers can stop the scan, in the order below.|Actual flags, alias records and the mode/form matcher contract. Current store remains; one earlier instruction is deleted, without construction. Selected Thumb cases and remaining coverage limits are below.|
 |58dce0 / `58dd66`|Opcode `0x6d`, `0xf3` or `0xc0`, mode 2, references constant producer `0x81`; native split helper returns nonzero encodable part. Insert two same-opcode immediate operations, then delete original.|Producer/constant/encodability IR contract; full constructor metadata remains external.|
 |58dc90 / none|Coloring inactive, opcode `0x1e0` or `0x1e1`, and no conditional use before the next flag definition; change opcode to `0x1df`, add flag `0x200`, return success.|Closed local CFG has no list helper; scheduled bit is preserved.|
@@ -534,6 +535,50 @@ plus deletion clears the owner scheduled bit with net-zero final count.
 There is no full old flag/condition copy or `501410` metadata call. Constructor
 defaults, paired-IR production and phase eligibility remain inputs; no new
 runtime positive, source recipe or emitted-encoding claim is made.
+
+`588fe0` registers singleton `0x46` in all four retained ARM configurations;
+the body adds no local mode or current-opcode check. `lADD` has six raw slots:
+two destinations `d0`/`d1` and two input pairs. A pair supplies a candidate only
+when both its definition pointers agree. Try the first pair, then the second;
+null or non-`0x66 lMUL32` candidates are skipped. Rejections retry the next
+candidate before any local IR mutation.
+
+For selected `q`, the addend pair `U`/`V` is chosen by whether `q` equals the
+definition pointer at current `+0x50`: equality selects current slots 4/5,
+otherwise slots 2/3. This is an actual pointer test, not candidate ordinal.
+Initialize source slots `S`/`T` from `q`'s two scalar inputs. The six queries,
+all requiring zero, are DEF on each scalar input, then DEF/READ on output 0,
+then DEF/READ on output 1. The DEF helper requires backward reachability; the
+READ helper's null-stop behavior does not establish that invariant by itself.
+
+Both producer-output live bits must then be clear. Each bitmap pointer is read
+from `63cc70 + 12 * class`, using that slot's signed 8-bit class and signed
+16-bit register field. Valid class/table/register bounds and current bitmap
+state remain inputs; these are not unconditional fixed-GPR queries. The last
+overlap test keeps `S`/`T` unless the first source equals either current output;
+then equal source IDs reject, otherwise swap. No post-swap output recheck is
+added. Only after every test passes do all three constructors execute:
+
+| Constructor CALL | New operation |
+|---|---|
+|`589165`|COPY `U` into `d0`.|
+|`5891a1`|COPY `V` into `d1`.|
+|`5891eb`|`0x67 lMLA`, with read/write accumulator pair `d0`/`d1` and scalar sources `S`/`T`.|
+
+The two COPY nodes initialize the accumulator; `0x67`'s `+H` descriptor is not
+a definition-only pair. All three nodes are constructed even when a COPY's
+register IDs are equal. After each constructor, OR `old.primary & 0x188e0` into
+its primary word and zero into its secondary word; the old secondary loads
+do not copy their values. COPY definition links come from `U`/`V`; the `lMLA`
+input links come from `S`/`T`. Set/clear the `lMLA` secondary bit `0x02000000`
+from `q`'s corresponding bit **before** deleting current `p` at `58923a`.
+
+The multiply producer is retained. Ordinary success returns one with count
+increased by two; all zero-returns precede local construction or field writes.
+Insertion/deletion clear the owner's scheduled bit. There is no full old
+flag/condition copy or `501410` transfer. Constructor defaults, paired-IR and
+bitmap production, metadata and phase eligibility remain inputs; no new model,
+runtime positive, emitted encoding or source-level recipe is claimed.
 
 Registration also invokes preprocessing `5871f0`, outside callback dispatch.
 For a block with flags mask `0x113` clear, a copy followed by an accepted
