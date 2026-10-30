@@ -61,6 +61,7 @@ void func_020aa964(void)
     s32 r4;
     s32 d, c, b, a;
     s32 v1, v2, v3, o;
+    s32 xq;
     s32 d5, c5, b5, a5;
     vu16 *vc;
     E28 *e;
@@ -273,15 +274,15 @@ void func_020aa964(void)
     H(p, 0x9e) = H(data_021301cc, 0x1e);
     t = func_02002b60(0x1000, data_02130510.f1b8);
     func_02000c90(w.vt.q, t, t);
-    fd = w.vt.q[0] >> 4;
-    fa = w.vt.q[1] >> 4;
-    fb = w.vt.q[2] >> 4;
-    fc = w.vt.q[3] >> 4;
+    xq = w.vt.q[0]; fd = xq >> 4;
+    xq = w.vt.q[1]; fa = xq >> 4;
+    xq = w.vt.q[2]; fb = xq >> 4;
+    xq = w.vt.q[3]; fc = xq >> 4;
     H(p, 0x26) = -fd;
     HU(p, 0x2e) = (u16)fa;
     HU(p, 0x36) = (u16)fb;
     HU(p, 0x3e) = (u16)fc;
-    H(p, 0xa6) = fd;
+    HU(p, 0xa6) = (u16)fd;
     HU(p, 0xae) = (u16)fa;
     HU(p, 0xb6) = (u16)fb;
     HU(p, 0xbe) = (u16)fc;
