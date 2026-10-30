@@ -1761,6 +1761,7 @@ for _name, _sites in [
     ("byte extend of a byte load became a copy (0x586030)", (0x5860B4, 0x5860C0)),
     ("add of a register folded into a load/store address (0x586320)", (0x5863C3, 0x5863E7)),
     ("register-index add folded into a load/store address (0x586200)", (0x5862C5, 0x586300)),
+    ("shifted index folded into a load/store address (0x586400)", (0x58647B, 0x586499, 0x586500, 0x58651E)),
     ("peephole replacement (0x5874b0)", (0x58750F,)),
     ("peephole replacement of a dead result (0x588ad0)", (0x588B2E,)),
     ("constant operand split into two immediates (0x58dce0)", (0x58DD66,)),
