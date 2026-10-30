@@ -208,7 +208,6 @@ runs, so turn both off to stop it.
   declaration order (each one's first range in code order only), then
   codegen temps (incl. locals used within one block) in code order. A vreg
   with degree >= K (14) waits for a later sweep, i.e. is colored earlier.
-  func_ov012_0213633c: v had to drop overlaps to simplify first.
   `xray.py whatif` tries several what-ifs at once.
 - A local xray shows as an `@N` temp coloured after every local: a
   conversion at a use makes it a compiler temp; without the conversion it
@@ -221,8 +220,9 @@ runs, so turn both off to stop it.
   Also @ temps: a local reused as a later counter (give that loop a
   new one, func_02077520); j in `list[j++] = v` (write `list[j] = v;
   j++;`, func_020f3be4); a counter in a low @N temp: `#pragma
-  optimization_level 2`/3 first (resets opt_*: func_020d1020), or the
-  type the body passes it as; ROM merges it: cast the compare to it.
+  optimization_level 2`/3 first (resets opt_*: func_020d1020), `(unsigned
+  long)n` in the compare, a dead param as the counter, or the type the
+  body passes it as; ROM merges it: cast the compare to it.
 - A constant the ROM keeps in a later callee-saved register than a loop
   counter: the code generator's constant temp is numbered above every
   local. Hold it in a local under `#pragma opt_propagation off` (u8 for a
