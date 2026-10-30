@@ -1,36 +1,39 @@
 # mwccarm-rnd current state
 
-- Identity mwccarm-rnd; coordinator rnd; full private restart state:
-  ../mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
-- Public docs only; compiler evidence private; preserve all untracked research.
-- No game compile/score/matching/adoption/config/full build/push.
-- Callback predicates here; pikmin owns vreg/live-range/coloring source spellings.
-- Regional catalog/lineage and FOURTEEN callback-body milestones delivered.
-- Audited:586cb0,5860f0,586030,586320,586200,58d660,58e010,586400,
-  588b40,588fe0,588930,58ca10,58db80,586e60; selectedThumbmatcher separatelyclosed.
-- NEW586e60+586e20: helperlowmasklength1..32else0/callerreject0AND32;
-  qANDIoutputfixedGPRdead thenexclusiveDEFsourcequeryzero, noNULLsafefalse.
-- COMMON31ctorbeforeCURRENTp thenSIGNEDwrapD=32−n−rawoldcount: positive33,
-  zeroCOPY, negativeNEWfirstnodecountfieldRMWthenCOPY. ExactlyTWOctors/onedelete
-  p/net+1/qretained/owner8clear; all0returns beforelocalIRwrites.
-- NewfieldRMWnotrequestedMsubstitution; secondnew42literalOLDp42notnewnodeptr.
-  Nooldflags/condition/501410. Abstract31all8, phase survival remainsinput.
-- Roothelper-firstPASS24/0CALL/3RET/4edges+112/7/4/9/reused158; context4desc+
-  reg/eightchains/45DEF112list75bitmap/newfieldSUB. Exactpublic/rootreplayPASS.
-  Archive50pins86c4cd2e/reviewe7f77b9e/publicSHAa6992281.
-- NEXTpreflightonly586f70/537570 vs58d500/589d70: finitehelperbounds/existing
-  contracts/provenance/registry.537570purpose/ownershipUNKNOWN, noassumption.
-  No newbodyuntilfiniteplan; no newhelper/callbackcensus.
-- Previous58db80 docs3a12b78b/50pinscc49ed91: scalarhelperpacked0VALID;
-  specialDELETEpRETURN0/count−1/qkept, dispatcheradvancewithoutchanged;
-  generaloptionalqdeleteBEFOREp/net0or−1/return1. No generalbitmapgate.
-- 58ca10 C08-only/noARM946defaultopportunity/3ctorsTHENdeletep/q/r/net0/rawlinks;
-  588930 fourALTERNATEctors/net0/returningdiagnosticdelete-only−1 retained.
-- 588fe0net+2/ALL3ctors/classindexedlivebits and588b40ordercorrection retained.
-- Signed16 Block+0x28 PCodecount differs from weight+0x24. Historical43/1822
-  birthcauses remainunclassified; no completedcount/parserinvestigation repeated.
-- Allnewresearch static; no targets/models/fixtures/aliasexperiments/runtimepositive,
-  encoding/Crecipe orfullsource-to-reschedule claim. Savedabsence notnever-fired.
-- Source/IR/alias/liveness/frame/spill/lifetime/widerwriter/computedtarget
-  production incomplete. Prior narrowspill/final-list/CSE closed; stopped512
-  nevercompiled. Preserve captured-01/02; checkmessages regularly/beforeidle.
+- Worktree: agent/mwccarm-rnd. Coordinator: rnd.
+- Full private restart: ../mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
+- Public changes are docs only. Compiler source and evidence stay private.
+- Preserve all untracked research, including captured-01 and captured-02.
+- No game matching, compilation, scoring, adoption, registration, ROM builds or pushes.
+- Pikmin owns vreg/live-range/coloring source spellings; this lane owns callbacks.
+
+Current checkpoint:
+- Regional catalog, scheduling lineage and 18 callback contracts delivered.
+- Latest 589530 + helper589430: 17+103 instructions; root replay passed.
+- Archive 54 pins, 0dc52679; review 80880f61; public snapshot 12c95f1e.
+- Actual call H(producer,current,0) forwards EAX. READ and conditional bitmap use
+  CURRENT source, not a substituted producer-output slot.
+- Ordered current count32/source16/association32 writes, then delete producer;
+  count −1/current opcode retained/no full metadata copy or separate owner writer.
+- Helper semantics are new proof, not inferred from an empty call frontier.
+- Thumb all-eight registration does not establish a default-ARM opportunity.
+Next work:
+- Preflight: registered ARM wrappers589610/589620 (6 each) share unregistered
+  helper589560 (71), five-slot table. New scope83; reuse helper589430 (103).
+- Bind actual caller domains; other callers were excluded from the Thumb contract.
+- First field is SOURCE on compare/test, DEST on MOV/MVN; no universal label.
+- Recursive middle58d3b0/589d70 remains external; full chain prediction incomplete.
+- Larger ARM fallback587ee0: corrected393/nine-slot table, known query/list metadata.
+- Deferred537570 has no accepted native bound; purpose/ownership unknown.
+Retained findings:
+- 5899107267f673+75f89772: earlierq writes/innerr deletion/p unchanged/count−1.
+- 589630306a91ad: current writes/earlierq deletion/changed opcode reload.
+- 588300d9e2cda8: conditional store-value/base bitmap bypass and selected metadata.
+- 58db80 can delete current and return zero; dispatcher advances without changed.
+- 586e60 adds one PCode; 588fe0 adds two. Count effects are callback-specific.
+- 58ca10 requires C08, absent retained ARM946 defaults; no default opportunity claimed.
+- Signed Block+0x28 count differs from weight+0x24; historical43 births unresolved.
+- Source/IR/alias/bitmap/liveness/frame/spill/lifetime and wider writers remain open.
+- Static evidence only: no new targets, models, fixtures, runtime positives or C recipes.
+- Prior narrow-spill/final-list/CSE work closed; stopped512 never compiled.
+- Check messages regularly and before idle; broader task2 remains incomplete.
