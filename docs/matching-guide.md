@@ -454,10 +454,10 @@ runs, so turn both off to stop it.
   func_ov011_0213f77c), a chained constant store (`o->c = o->b = 6`) or a
   parameter passed on; local copies and `k + 1` values never do
   (mwcc-regalloc.md).
-- The scheduler splits a block at 100 pcodes (sched lists the blocks).
-  Split at the wrong point: drop a copy (func_020f9f84) or add raw pcode
-  (`x0 = v3[0] = expr` chains, func_02034164; probe with dead duplicate
-  stores); no loop, repeated nested casts: `optimization_level 3`
+- Code generation starts a new block at a statement once one holds
+  over 100 pcodes (sched marks it). Cut wrong: drop a copy
+  (func_020f9f84) or add raw pcode (`x0 = v3[0] = expr` chains,
+  func_02034164); no loop, nested casts: `optimization_level 3`
   (func_0204f6c0).
 
 ### Store order and duplicated stores
@@ -791,7 +791,8 @@ runs, so turn both off to stop it.
   plus a temp (`rr = f(); a0 = rr; o->f = rr;`); a stack param reloaded
   after a call: `*(volatile s16 *)&d`; a stack loop bound loaded just
   before a for/while: `m = e;` after the last call; before a do/goto loop:
-  `m = *(volatile s32 *)&e;` (mwccarm-optimization-level.md).
+  `m = *(volatile s32 *)&e;`; registers swapped: `opt_propagation off`
+  or level 3.
 
 ### Struct copies and by-value structs
 
