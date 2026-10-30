@@ -24,6 +24,10 @@ one gets.
                                (first lowest), --at puts one at scan position N
                                (fractions sit between two); prints what each
                                vreg gets against the ROM
+                               [--move L:T] moves the statement on line L to
+                               just before the one on line T (L:T+ after it),
+                               renumbering its temps; reliable only when the
+                               first schedule keeps its order (it says)
     xray.py passes FUNC [SRC]  every coloring pass, the spilled ones too, with
                                the spill picks (cost, degree) and what
                                was spilled
@@ -300,6 +304,7 @@ class Pass:
         self.pcode = {}      # ptr -> [(kind, class, effect, reg)]
         self.hdr = {}        # ptr -> pcode header bytes (flags +0xc, op +0x28, condition +0x2a, mode +0x2b)
         self.order = []      # pcode ptrs in block order
+        self.blocks = []     # the same, one list per basic block
         self.nodes = {}      # vreg -> dict(flags, cost, name, adj)
         self.push = []       # colored first .. last
         self.color = {}      # vreg -> (color, flags)
@@ -393,6 +398,8 @@ def parse(text: str):
             if b is not None:
                 b.setdefault("changes", []).append(dict(op=op, site=int(site, 16) - 5, pcode=int(pc, 16),
                                                         coloring=int(coloring), via=int(via, 16)))
+        elif tag == "B" and isinstance(cur, Pass):
+            cur.blocks.append([])
         elif tag == "I":
             ptr, hdr = rest.split()
             ptr = int(ptr, 16)
@@ -402,6 +409,7 @@ def parse(text: str):
                 cur.pcode[ptr] = []
                 cur.hdr[ptr] = h
                 cur.order.append(ptr)
+                cur.blocks[-1].append(ptr)
             else:
                 off, op = struct.unpack_from("<iH", h, 0x24)
                 cur.pcode.append((ptr, off, op, []))
@@ -653,6 +661,7 @@ def rom_votes(func: str, src: Path | None, p: Pass, final: Final):
     # The two instruction texts, for the what-ifs' predicted scores.
     rom_votes.texts = ([t for _, t in rom], [t for _, t in ours])
     rom_votes.offsets = [o for o, _ in ours]
+    rom_votes.ptrline = {ptr: line_at(rows, o) for o, (ptr, _) in by_off.items()}
     return votes, len(pairs), seen, lines
 
 
@@ -1157,6 +1166,262 @@ def whatif_swap(p: Pass, want: dict, params: list, ok=None, limit: int = 6, dead
     return best[:limit]
 
 
+# -- statement moves (pikmin lanes 132, 144) ----------------------------------
+#
+# Code generation numbers its temps statement by statement, so a statement
+# moved in the source takes its temps' numbers along: they fall between the
+# temps of the statements around its new place (named locals and @N keep
+# theirs). When the first (before allocation) schedule of the moved input
+# still gives the dumped order, the instructions, their order and so the
+# interference graph do not change and only that numbering acts: the what-if
+# is exact (func_0203f708: the kept move undone predicts 71, measured 71).
+# A move that changes that order, or into another block, also changes
+# liveness, which the dump cannot rebuild (it has no block successors; lane
+# 132 rebuilt it with a hook that dumps them), so xray marks it unreliable.
+
+MOVE_FLAG = {"P": "its block was scheduled in register-pressure mode before allocation (replayed from the dumped "
+                  "picks)",
+             "Y": "it crosses a call",
+             "K": "a constant crossing a call (a call ends constant reuse, so the move can add a register: not "
+                  "scorable)",
+             "R": "opt_propagation on (the assignment may be forwarded differently)",
+             "C": "in a block code generation cut at 100 pcodes (the move can shift the cut)"}
+
+
+def _h(p: Pass, q: int, off: int, fmt: str = "<I") -> int:
+    return struct.unpack_from(fmt, p.hdr[q], off)[0]
+
+
+def _defs(p: Pass, ptrs) -> list:
+    return [a[3] for q in ptrs for a in p.pcode[q] if a[0] == 0 and a[1] == p.cls and a[2] & 2 and a[3] >= p.nreal]
+
+
+def move_context(p: Pass, final: Final, ptrline: dict) -> dict:
+    """The statement of each pcode (header +0x20, pointers increase in source
+    order; a pcode with 0 there belongs to the next statement created, by the
+    sequence at +0x18), its line (most of its pcode's), its block, and each
+    temp's defining statement rank."""
+    import bisect
+    from collections import Counter
+    seq = {q: _h(p, q, 0x18) for q in p.order}
+    sp = {q: _h(p, q, 0x20) for q in p.order}
+    nz = sorted((seq[q], sp[q]) for q in p.order if sp[q])
+    keys = [k for k, _ in nz]
+    st = {}
+    for q in p.order:
+        j = bisect.bisect_right(keys, seq[q])
+        st[q] = sp[q] or (nz[j][1] if j < len(nz) else (nz[-1][1] if nz else 0))
+    votes = {}
+    for q in p.order:
+        if sp[q] and ptrline.get(q) is not None:
+            votes.setdefault(st[q], Counter())[ptrline[q]] += 1
+    rank = {k: i for i, k in enumerate(sorted(set(st.values())))}
+    ds = {}
+    for q in p.order:
+        for v in _defs(p, [q]):
+            n = p.nodes.get(v)
+            if n is not None and n["name"] in ("", "-") and not n["flags"] & 4:
+                ds[v] = min(ds.get(v, 1 << 30), rank[st[q]])
+    # Later backend passes number their temps after all of code generation's
+    # while their pcode keep early sequence numbers: a new population starts
+    # where the defining statement drops by more than 15 against the five
+    # temps before and stays down (medians).
+    xs = sorted(ds)
+    med = lambda a: sorted(a)[len(a) // 2]
+    cuts = []
+    for i in range(5, len(xs) - 4):
+        if max(ds[xs[i]], med([ds[v] for v in xs[i:i + 5]])) < med([ds[v] for v in xs[i - 5:i]]) - 15 \
+                and (not cuts or i - xs.index(cuts[-1]) > 5):
+            cuts.append(xs[i])
+    cut = {b for s in final.splits for b in s[:2]}
+    block = {q: i for i, b in enumerate(p.blocks) for q in b}
+    dblk, dop, later = {}, {}, set()
+    for q in p.order:
+        for v in _defs(p, [q]):
+            dblk.setdefault(v, block[q])
+            dop.setdefault(v, _h(p, q, 0x28, "<h"))
+    # A later pass's temps: past a population cut, or numbered after a temp of one of the next 8 statements
+    # (code generation numbers statement by statement); lda temps follow the general rule
+    lower = []
+    for v in xs:
+        later_first = [u for u in lower if ds[v] < ds[u] <= ds[v] + 8]
+        lower.append(v)
+        if dop[v] != 0x80 and (later_first or any(v >= x for x in cuts)):
+            later.add(v)
+    return dict(p=p, final=final, stmt=st, line={k: c.most_common(1)[0][0] for k, c in votes.items()},
+                block=block, rank=rank, ds=ds, cuts=cuts, dblk=dblk, dop=dop, later=later,
+                cutblock={q for q in p.order if _h(p, q, 8) in cut})
+
+
+def move_numbers(m: dict, S: list, T: list, side: str) -> dict:
+    """vreg -> fractional number for the moved statement's temps. Code
+    generation's: between the temps (same population) of the statements
+    before its new place and those after it, within 8 statements each side
+    when there are any there (a switch's dispatch or a loop test is generated
+    out of source order). A later pass's (a division's shifts and adds, some
+    loads; not lda): it numbers the blocks in order and each block backward,
+    so these sit above those of the same block's later statements and below
+    its earlier ones' (func_ov003_021372b8)."""
+    ds, seg = m["ds"], lambda v: sum(1 for x in m["cuts"] if v >= x)
+    temps = sorted({v for v in _defs(m["p"], S) if v in ds})
+    if not temps or not T:
+        return {}
+    tk = m["rank"][m["stmt"][T[0]]]
+    pos = tk - 0.5 if side == "before" else tk + 0.5
+    late = m["later"]
+    groups = [(None, [v for v in temps if v in late])] + \
+        [(g, [v for v in temps if v not in late and seg(v) == g]) for g in sorted({seg(v) for v in temps})]
+    out = {}
+    for g, tg in groups:
+        if not tg:
+            continue
+        if g is None:
+            same = [(v, d) for v, d in ds.items() if v in late and v not in temps and m["dblk"][v] == m["dblk"][tg[0]]]
+            lo = [v for v, d in same if d > pos]
+            hi = [v for v, d in same if d < pos]
+        else:
+            others = [(v, d) for v, d in ds.items() if v not in temps and v not in late and seg(v) == g]
+            for w in (8, 1 << 30):
+                lo = [v for v, d in others if pos - w <= d < pos]
+                hi = [v for v, d in others if pos < d <= pos + w]
+                if lo or hi:
+                    break
+        if hi:
+            b = min(hi)
+            a = max([v for v in lo if v < b] or [b - 1])
+        elif lo:
+            a = max(lo)
+            b = a + 1
+        else:
+            continue
+        out.update({v: a + (k + 1) * (b - a) / (len(tg) + 1) for k, v in enumerate(tg)})
+    return out
+
+
+def move_gate(m: dict, S: list, T: list, side: str) -> dict:
+    """The first schedule of the block holding S and T replayed with S's
+    pcode moved before/after T's: gate 'same' (the dumped order again),
+    'changed', 'invalid' (a dependence would be reversed) or 'unknown'.
+    Calls are barriers: S may cross one when that is the only reversed
+    dependence and S reads no physical register; the barrier edges are then
+    re-pointed (crossed)."""
+    p, final = m["p"], m["final"]
+    pre = [b for b in final.blocks if b["coloring"]]
+    seen = {q for b in pre for q in b["dag"]}
+    both = [q for q in S + T if q in seen]
+    b = next((b for b in reversed(pre) if both and all(q in b["dag"] for q in both)), None)
+    if b is None:
+        return dict(gate="unknown")
+    G = b["dag"]
+    order = list(G)
+    S = [q for q in order if q in S]       # spill code has no DAG node
+    rest = [q for q in order if q not in S]
+    tp = [rest.index(q) for q in T if q in rest]
+    if not tp or not S:
+        return dict(gate="unknown")
+    k = min(tp) if side == "before" else max(tp) + 1
+    new = rest[:k] + S + rest[k:]
+    pos = {q: j for j, q in enumerate(new)}
+    dag = {q: list(G[q]["succ"]) for q in order}
+    bad = [(q, s) for q in new for s, _ in dag[q] if s in pos and pos[s] < pos[q]]
+    if bad:
+        Ss = set(S)
+        call = lambda q: q in p.hdr and _h(p, q, 0xc) & 8
+        phys = any(a[0] == 0 and a[1] == 0 and a[2] & 1 and a[3] < p.nreal and a[3] != 13 for q in S for a in p.pcode[q])
+        if phys or not all(call(q) and s in Ss or call(s) and q in Ss for q, s in bad):
+            return dict(gate="invalid")
+        calls = [q for q in new if call(q)]
+        dag = {q: [(x, l) for x, l in d if not (q in Ss and call(x) or call(q) and x in Ss)] for q, d in dag.items()}
+        for s in S:
+            nxt = [x for x in calls if pos[x] > pos[s]]
+            prev = [x for x in calls if pos[x] < pos[s]]
+            if nxt:
+                dag[s].append((nxt[0], 0))
+            if prev:
+                dag[prev[-1]].append((s, 0))
+    key = lambda f: {q: G[q][f] for q in order}
+    try:
+        if list_schedule(order, {q: list(G[q]["succ"]) for q in order}, key("latency"), key("cycles"),
+                         key("rank"), b["decisions"]) != b["order"]:
+            return dict(gate="unknown")
+        out = list_schedule(new, dag, key("latency"), key("cycles"), key("rank"), b["decisions"])
+    except ValueError:
+        return dict(gate="unknown")
+    return dict(gate="same" if out == b["order"] else "changed", crossed=bool(bad),
+                pressure=any(d["pressure"] for d in b["decisions"]))
+
+
+def move_rows(m: dict, prop_on: bool, deadline: float = None, only: tuple = None) -> list:
+    """Every move of one statement (one block, no branch, call or condition
+    setter) to just before/after another statement of its block, all the
+    statements between in that block too: [dict(S, T, side, line, to, gate,
+    flags, number)], gates 'same' and 'changed'; `only` = (line, to, side)
+    keeps that move whatever its gate."""
+    import time
+    p, st, blk = m["p"], m["stmt"], m["block"]
+    sb = {}
+    for q in p.order:
+        sb.setdefault(st[q], set()).add(blk[q])
+    allk = sorted(sb)
+    rows = []
+    for bi, b in enumerate(p.blocks):
+        g = {}
+        for q in b:
+            g.setdefault(st[q], []).append(q)
+        keys = sorted(g)
+        for i, ks in enumerate(keys):
+            S = g[ks]
+            if sb[ks] != {bi} or any(_h(p, q, 0xc) & (1 | 8 | 0x800) for q in S):
+                continue
+            for kt in keys:
+                for side in ("before", "after"):
+                    if kt == ks or (side == "before" and kt == (keys[i + 1] if i + 1 < len(keys) else None)) \
+                            or (side == "after" and kt == (keys[i - 1] if i else None)):
+                        continue
+                    lo, hi = sorted((ks, kt))
+                    if any(sb[k] != {bi} for k in allk if lo < k < hi) \
+                            or only and (m["line"].get(ks), m["line"].get(kt), side) != only:
+                        continue
+                    if deadline and time.monotonic() > deadline:
+                        whatif.stopped = True
+                        return rows
+                    r = move_gate(m, S, g[kt], side)
+                    if r["gate"] not in ("same", "changed") and not only:
+                        continue
+                    const = len(S) == 1 and _h(p, S[0], 0x28, "<h") in (0xb2, 0xbd) and len(p.pcode[S[0]]) == 2 \
+                        and p.pcode[S[0]][1][0] == 2
+                    x = r.get("crossed")
+                    flags = ("P" if r.get("pressure") else "") + ("K" if const and x else "Y" if x else "") \
+                        + ("R" if prop_on else "") + ("C" if m["cutblock"] & set(S + g[kt]) else "")
+                    rows.append(dict(r, S=S, T=g[kt], side=side, line=m["line"].get(ks), to=m["line"].get(kt),
+                                     flags=flags, number=move_numbers(m, S, g[kt], side)))
+    return rows
+
+
+def const_copies(p: Pass, final: Final) -> Pass:
+    """p with the arguments of constants the after-allocation CSE (0x471caa)
+    turned into `mov rX, rH` extended by that physical source, so whatif_text
+    re-registers their destination (it skips pcode whose argument count
+    changed; pikmin lane 132)."""
+    import copy
+    actual = {v: c for v, (c, f) in p.color.items()}
+    q = copy.copy(p)
+    q.pcode = dict(p.pcode)
+    infinal = {ptr for ptr, _, _, _ in final.pcode}
+    gone = {}
+    for ptr in p.order:
+        a = p.pcode[ptr]
+        if ptr not in infinal and len(a) == 2 and a[0][0] == 0 and a[0][2] & 2 and a[1][0] == 2 and a[0][3] >= p.nreal:
+            gone.setdefault(actual.get(a[0][3]), []).append(a[0][3])
+    for ptr, _, op, fa in final.pcode:
+        a = q.pcode.get(ptr)
+        if a is None and op == 0x7b and len(fa) == 2 and fa[0][0] == 0 and fa[1][0] == 0 and gone.get(fa[0][3]):
+            q.pcode[ptr] = [(0, 0, 2, gone[fa[0][3]].pop(0)), fa[1]]
+        elif a is not None and len(a) == 1 and len(fa) == 2 and a[0][2] & 2 and fa[1][0] == 0 and fa[1][3] < p.nreal:
+            q.pcode[ptr] = [a[0], fa[1]]
+    return q
+
+
 def analyse(func: str, src: Path | None, seconds: float = 20) -> dict:
     """The data search.py's xray mode needs: the last pass, the ROM's
     register per vreg (`want`), source lines per vreg, param names, sweep
@@ -1618,6 +1883,29 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
         hi, lo = (a, b) if a < b else (b, a)
         print(f"  suggested edit (predicted score {score}): swap the declarations of {nm(a)} (v{a}) and {nm(b)} "
               f"(v{b}), so {nm(hi)} is declared first: {left} left [register-only]" + (f"\n    {note}" if note else ""))
+    mc = move_context(p, final, rom_votes.ptrline)
+    cp = const_copies(p, final)
+    rows = []
+    for r in move_rows(mc, not prop_off, deadline=time.monotonic() + WHATIF_SECONDS / 4):
+        if r["gate"] != "same" or "K" in r["flags"] or not r["number"]:
+            continue
+        col = simulate(p, r["number"])[1]
+        if col == sim:
+            continue
+        # exact here, so without the caveat for blocks scheduled in pressure mode
+        score, note = consequence(cp, final, col, actual, "register-only", list(r["number"]), ctx)
+        if score is not None and score < now:
+            rows.append((score, len(mismatches(col, want)), r, note))
+    if rows:
+        print("statement moves that help (the moved statement's temps are numbered at its new place; listed only "
+              "when the first schedule replays to the same order, so the instructions and their order before "
+              "allocation stay and the prediction is exact; func_0203f708; \"Vreg numbering and xray's "
+              "what-ifs\"; flags: " + ", ".join(f"{k} {x}" for k, x in MOVE_FLAG.items()) + "):")
+    for score, left, r, note in sorted(rows, key=lambda t: (t[0], t[1]))[:6]:
+        print(f"  move line {r['line']} to just {r['side']} line {r['to']}" + (f" ({r['flags']})" if r["flags"] else "")
+              + tail(left, score, "statement move", note))
+        print("    its temps renumber: " + ", ".join(f"v{v} -> {x:.2f}" for v, x in sorted(r["number"].items())))
+    rows_move = rows
     held = whatif_object(p, want, params, consts)
     if held:
         print("addresses a pointer local could hold (numbered with the locals, so colored after a local it "
@@ -1687,7 +1975,7 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
     if whatif.stopped:
         print(f"(what-ifs stopped at their time limits, {WHATIF_SECONDS:.0f} s each; "
               f"XRAY_WHATIF_SECONDS=N for longer)")
-    if not moves and not rows_swap and not edges and not merges and not lates and not held:
+    if not moves and not rows_swap and not rows_move and not edges and not merges and not lates and not held:
         print("no single renumbering, merge or one/two-overlap change fixes any of them")
     return 0
 
@@ -1965,11 +2253,17 @@ def _first_inversion(lines: list) -> str:
     return ""
 
 
-def list_schedule(order: list, succ: dict, latency: dict, cycles: dict, rank: dict = None) -> list:
+def list_schedule(order: list, succ: dict, latency: dict, cycles: dict, rank: dict = None,
+                  decisions: list = None) -> list:
     """scheduleblock (0x4ff750) in Python: `order` is the block in program
     order, succ[p] = [(q, latency)]. Without `rank` it is the after-
     allocation pass (no rank tie-break, no register-pressure mode).
-    Reproduces every after-allocation block schedule dumped so far."""
+    Reproduces every after-allocation block schedule dumped so far.
+    `decisions` (a before-allocation block's dumped picks) replays a
+    permuted input of that block: pick k takes the register-pressure mode
+    and press costs of the dumped pick k (both depend only on the picks
+    before it, pikmin lane 98), and the replay stops after the first pick
+    that differs from the dump's (the output is then not the block's order)."""
     preds = {p: 0 for p in order}
     for p in order:
         for q, _ in succ[p]:
@@ -1991,7 +2285,16 @@ def list_schedule(order: list, succ: dict, latency: dict, cycles: dict, rank: di
             ready = [p for p in left if preds[p] == 0 and earliest[p] <= counter]
             if ready:
                 node = ready[0]
-                for c in ready[1:]:
+                d = decisions[len(out)] if decisions and len(out) < len(decisions) else None
+                if d and d["pressure"]:
+                    # first in program order unless one costs strictly less
+                    cost = {x["ptr"]: x["press"] for x in d["cands"]}
+                    if any(c not in cost for c in ready):
+                        raise ValueError("list_schedule: a pressure pick with no dumped cost")
+                    for c in ready[1:]:
+                        if cost[c] < cost[node]:
+                            node = c
+                for c in ([] if d and d["pressure"] else ready[1:]):
                     if not (latest[node] > counter or latest[c] <= counter):
                         continue
                     if latest[node] > counter and latest[c] <= counter:
@@ -2009,6 +2312,8 @@ def list_schedule(order: list, succ: dict, latency: dict, cycles: dict, rank: di
                 out.append(node)
                 left.remove(node)
                 busy = cycles[node]
+                if d and node != d["chosen"]:
+                    return out
         counter += 1
         if busy:
             busy -= 1
@@ -2464,8 +2769,9 @@ def whatif_report(func: str, src: Path | None, args: list) -> int:
     """Several what-ifs at once on the dumped graph: --order a,b,c gives
     those vregs their current numbers in that order (a lowest); --at x=N
     puts x at scan position N (a fraction sits between two vregs);
-    --late a,b; --drop a:b,c:d; --merge a:b (one variable, numbered as a)."""
-    number, late, drop, merges = {}, set(), set(), []
+    --late a,b; --drop a:b,c:d; --merge a:b (one variable, numbered as a);
+    --move L:T / L:T+ (statement on line L just before / after line T's)."""
+    number, late, drop, merges, moves = {}, set(), set(), [], []
     path, sym, ps, final, _ = run(func, src)
     p = ps[-1]
     votes, _, _, _ = rom_votes(func, src, p, final)
@@ -2490,6 +2796,31 @@ def whatif_report(func: str, src: Path | None, args: list) -> int:
         elif opt == "--merge":
             x, y = val.split(":")
             merges.append((resolve_vreg(p, x), resolve_vreg(p, y)))
+        elif opt == "--move":
+            mt = re.fullmatch(r"(\d+):(\d+)(\+?)", val)
+            if not mt:
+                raise SystemExit("xray: --move takes L:T or L:T+ (source lines)")
+            spec = (int(mt.group(1)), int(mt.group(2)), "after" if mt.group(3) else "before")
+            rs = move_rows(move_context(p, final, rom_votes.ptrline), not propagation_off(path, func), only=spec)
+            if not rs:
+                raise SystemExit(f"xray: no statement on line {spec[0]} that can move within its block to line "
+                                 f"{spec[1]} (one block, no branch, call or compare, every line between in it)")
+            r = rs[0]
+            if r["gate"] == "invalid":
+                raise SystemExit(f"xray: moving line {spec[0]} {spec[2]} line {spec[1]} reverses a dependence "
+                                 "in the first schedule")
+            why = {"changed": "the first schedule orders the block differently, so liveness changes too and "
+                              "only the renumbering is modelled",
+                   "unknown": "the first schedule of its block is not replayed"}.get(r["gate"])
+            if "K" in r["flags"]:
+                why = "a constant crossing a call may need a new register"
+            print(f"move line {spec[0]} {spec[2]} line {spec[1]}"
+                  + (" (" + "; ".join(f"{k} {MOVE_FLAG[k]}" for k in r["flags"]) + ")" if r["flags"] else "") + ": "
+                  + (f"UNRELIABLE, {why}" if why else "the first schedule keeps its order, only the numbering "
+                     "changes (exact)") + "; temps: "
+                  + (", ".join(f"v{v} -> {x:.2f}" for v, x in sorted(r["number"].items())) or "none"))
+            number.update(r["number"])
+            moves.append(r)
         else:
             raise SystemExit(f"xray: unknown option {opt}")
         i += 2
@@ -2512,6 +2843,11 @@ def whatif_report(func: str, src: Path | None, args: list) -> int:
             mark = "ok" if col.get(v) == want.get(v) else "<-"
             print(f"  v{v} {p.nodes[v]['name'] or '(temp)'}: {rname(actual.get(v))} -> {rname(col.get(v))}, "
                   f"ROM {rname(want[v]) if v in want else '?'}  {mark}")
+    if moves:
+        ctx = score_context(func, src)
+        tag = "register-only" if all(r["gate"] == "same" and "K" not in r["flags"] for r in moves) else "statement move"
+        score, note = consequence(const_copies(p, final), final, col, actual, tag, list(number), ctx)
+        print(f"score now {score_now(ctx)}, predicted {score}" + (f" ({note})" if note else ""))
     if simulate.uncosted:
         print(UNCOSTED)
     return 0 if not after else 1
