@@ -471,8 +471,13 @@ compare to `(unsigned long)n` (level 2 and the game setting, and `-O4` with
 the usual draft pragmas; not plain `-O4` + rotation off), or use a parameter
 that is dead by then as the counter (its lower vreg wins; every header
 tested). Declaration order changes nothing. Ownership changes bytes only
-when the vreg number changes the colouring. xray shows the absorbed `n` as
-inactive and the `@N` temp as the loop-carried node.
+when the vreg number changes the colouring. xray logs these merges
+(`0x50ad60` is called from `0x50b5f4` once per colouring pass, spill
+retries included, and from `0x50b664`; it is re-run until it returns 0;
+the parent array is `s16` at `[0x617490]`, length `[0x63d00c + 4*class]`,
+still valid after the call; only class 0 is ever coalesced) and reports a
+named variable merged into an `@N` temp whose register is wrong. On the
+unmatched game functions it found such merges in 36, mostly not counters.
 
 ## Reproducing a level with pragmas
 
@@ -621,6 +626,25 @@ through the block limit), address-mode iterations only 90, both 465 (554 of
 the 555 with a two-step pointer or an add-immediate chain: L-addr); the
 shifter iterations none. `opt_propagation off` reproduces level 3 on 353 of
 the 653 and none of the 555.
+
+A reassigned stack parameter stored to its incoming slot: lifetime
+splitting (`0x4f4b35`) runs before CountUsage (`0x4f43b1`); the parameter
+keeps its entry web and its earliest reassigned one, later values get `@N`
+locals. If what the parameter keeps weighs less than 4 at `0x4fb550`
+(the definition counts, hence "3 uses"), it gets no register and each of
+its definitions is stored to the slot (`[sp,#16]`, `#20`, `#24` for the
+fifth to seventh; `strh`/`strb` for narrow types). A threshold of 1 gives
+level 2's bytes on all 11 fixtures. In loops each reference weighs
+4^depth, so the store appears there only with stale depths. At plain
+`-O4`, putting the first new value in a fresh local removes the store and
+gives level 2's bytes. A different store looks the same at every level: a
+stack parameter that has a register but is spilled goes to its own slot
+(`0x50b260`), seen as `ldr rX,[sp,#N]; str rX,[sp,#N]`; leave the draft as
+it is for that one. The game ROM has no split store (6,667 functions, 307
+reading stack parameters); 26 functions show only the spill form. Of the
+417 game drafts with `opt_lifetimes off`, 8 reassign a stack parameter, and
+rnd's check found none of them explained by this store: with lifetimes on
+they differ in registers or come out shorter.
 
 For a loop-free draft: level 2 is never needed (`optimization_level 3` then
 `opt_lifetimes off`); a store into a reassigned stack parameter's slot
