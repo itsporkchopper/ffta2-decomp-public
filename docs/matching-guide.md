@@ -40,14 +40,16 @@ Rules:
 
 Metrowerks CodeWarrior for NITRO 2.0sp1p5 (`mwccarm`), flags in
 `tools/configure.py`: `-O4,p -enum int -char signed -str noreuse -proc arm946e
--fp soft -inline noauto -interworking`. A function can be built with
-another version through `tools/compiler_overrides.txt` (`FUNC VERSION`).
-Across all matched functions, sp1p5 and sp1p6 differ on only two:
-func_01ff8300 (ITCM) needs sp1p5 or older, func_0206e8f8 needs sp1p6 or
-newer. NitroSDK func_0201149c (STD_TVSNPrintf) matches under sp1p2 and
-scores 183 under sp1p5. So try `MWCC=2.0/sp1p6 python3 tools/match.py check
-FUNC` (SDK code: also `2.0/sp1p2`) on a stuck function, and add an override
-only when it matches there and not under sp1p5.
+-fp soft -inline noauto -interworking`. Game code (main from 0x0201d9d0,
+overlays) was built with loop rotation off, the SDK with it on
+(research/game-build-flags.md). Levels 2 and 3 break 188 and 46 of 1717
+game drafts: per function only, before any `opt_*` (they reset them).
+`opt_*` pragmas are the normal tool (550 of 635 SR-off drafts need it or
+a cast, 174 of 191 LI-off it). Overrides: func_0206e8f8 sp1p6,
+func_01ff8300 sp1p5 or older, SDK func_0201149c sp1p2
+(`tools/compiler_overrides.txt`). Try `MWCC=2.0/sp1p6 python3
+tools/match.py check FUNC` (SDK: also `2.0/sp1p2`) on a stuck function;
+override only if it matches there and sp1p5 cannot.
 
 ## mwccarm idioms seen in this ROM
 
@@ -59,20 +61,13 @@ only when it matches there and not under sp1p5.
   fix register swaps.
 - `ldr r1, [r4, r5, lsl #3]` = indexing an array of 8-byte structs: declare a
   struct of the right size instead of doing pointer arithmetic.
-- `bic r2, r2, #1; orr r2, r2, #1` = writing a 1-bit bitfield or
-  `(x & ~1) | 1`. Bitfields: `u32 flag : 1;` in a struct reproduce the
-  bic/orr pairs; shifts `lsl #N; lsr #M` are bitfield or u16/u8 casts.
-- `lsl r0, #0x10; lsr r0, #0x10` = truncation to u16 (argument or return
-  type is u16); `asr` variant = s16. `and #0xff` = u8.
-- `add r1, r0, #0x500; ldrh r2, [r1, #0x9a]` = field at offset 0x59a; the
-  base+0x500 temp is mwcc's own choice, write the plain field access.
+- `lsl #16; lsr #16` = u16 truncation (`asr`: s16), `and #0xff` = u8;
+  other `lsl #N; lsr #M` pairs are bitfields.
 - Switch statements with dense cases become `addls pc, pc, rN, lsl #2`
   jump tables; sparse ones become compare chains.
 - Division by a constant becomes `smull` with a magic number; write `/ N`.
 - Fixed-point math (`smull` + `lsr #0xc` / `orr ... lsl #0x14`) is
   `(s64)a * b >> 12` (FX_Mul).
-- Loops are emitted bottom-tested; a `for` loop with a known non-zero trip
-  count may compile without the top check.
 - `push {r3, lr}` with r3 unused = 8-byte stack alignment, normal.
 - Functions returning a value in r0 after calls with `mov r0, #N` = `return N;`.
 
@@ -220,9 +215,9 @@ runs, so turn both off to stop it.
   Also @ temps: a local reused as a later counter (give that loop a
   new one, func_02077520); j in `list[j++] = v` (write `list[j] = v;
   j++;`, func_020f3be4); a counter in a low @N temp: `#pragma
-  optimization_level 2`/3 first (resets opt_*: func_020d1020), `(unsigned
-  long)n` in the compare, a dead param as the counter, or the type the
-  body passes it as; ROM merges it: cast the compare to it.
+  optimization_level 2`/3 first (second IR pass; func_020d1020), the type
+  the body passes it as, `(unsigned long)n` in the compare, or a dead
+  param as the counter; ROM merges it: cast the compare to that type.
 - A constant the ROM keeps in a later callee-saved register than a loop
   counter: the code generator's constant temp is numbered above every
   local. Hold it in a local under `#pragma opt_propagation off` (u8 for a
@@ -280,6 +275,8 @@ runs, so turn both off to stop it.
 
 ### Register swap under opt_lifetimes off
 
+- Lifetimes off rarely acts without a reused variable (8 of 10 such
+  drafts match without it); splitting by hand equals no pragma (3/3).
 - Split a pointer reused by sequential scan phases or loops into one local
   per phase, keeping each reload at its original loop-condition label
   (func_ov007_021380c8, func_ov007_02138278, func_ov000_01ffada4; a
@@ -389,14 +386,15 @@ runs, so turn both off to stop it.
 
 ### Loop shape
 
-- `b cond` loop entry: game code (main from 0x0201d9d0, overlays) was
-  built without loop rotation: `for`/`while` under `#pragma
-  opt_rotateloops off` (not 0x020415a0-0x020416c4 or ov013 SDK code at
-  0x02135db0+; there, output that no level changes: an extern declared
-  `__attribute__((aligned(N)))` skips IR optimization), or `goto cond;
-  body: ...; cond: if (...) goto body;`. Top-tested (rotation off won't): `w: if
-  (cond) { body; goto w; }` (func_0210337c). Mid-loop exit: `for (;;)
-  { if (x) break; }`.
+- `b cond` entry, bottom test (game code): `for`/`while` under `#pragma
+  opt_rotateloops off`, or the same-bytes `goto cond; body: ...; cond: if
+  (...) goto body;`. Test copied before the loop (none for a constant
+  count): rotation on (SDK, list module 0x020415a0-0x020416c4, ov013 from
+  0x02135db0). An SDK `b cond` loop no pragma changes: its buffer `extern`
+  with `__attribute__((aligned(32)))` (IR optimizer skipped;
+  func_02009e18, func_020102e4). Top-tested (rotation off won't): `w: if
+  (cond) { body; goto w; }` (func_0210337c). Mid-loop exit: `for (;;) { if
+  (x) break; }`.
 - `subs; bne` count loop: `u32 count; do { ... } while (--count);`
   (func_ov005_02137160).
 - Tail `blt body; b exit`: a dead `p = 0;` before `goto exit`; a dummy
@@ -418,9 +416,11 @@ runs, so turn both off to stop it.
   register, spell a four-byte copy as `u32 off = (u32)i * 4; E *to =
   (E *)((u8 *)p + off); *to = to[1];` (or `to[-1]`): func_020f1f18 with
   lifetimes, LI and SR off.
-- Keep `mul` indexing: SR off, or `(long)i`/`(unsigned long)i` (other
-  sign) at each product or index (11/11). `[rB,rI,lsl #k]`/`lsl`+`ldrh` is `base[i]`
-  with 2^k elements, never reduced on ARM: no SR off.
+- Keep `mul` indexing: SR off, or the counter cast to the other sign at
+  every product or index, `(long)` for u32, `(unsigned long)` for s32/s16
+  (11/11; func_020597e8). `[rB,rI,lsl #k]`/`lsl`+`ldrh` is `base[i]`
+  (2^k-byte elements): not reduced itself, but SR off still acts on `p =
+  &A[i]` used twice, `*(T *)(b + i*K + c)` and indexed bitfields.
 - Base/mul register swap (func_020237fc): repeated `tab[i].x` instead of
   a pointer; the base inline, `*(u16 *)((u8 *)q + 0x66 + i * 0x38)`, with
   propagation off; test `data.t[i].a` then `e = &data.t[i]`, lifetimes +
@@ -693,7 +693,7 @@ runs, so turn both off to stop it.
 ### Bitfields and flag words
 
 - Bitfields are LSB-first. Getters with `lsl; asr #31` need `s32 f:1`;
-  setters match with `u32 f:1`; mixed: read `s32 b:1`, set through a
+  setters (`bic; orr #1`) with `u32 f:1`; mixed: read `s32 b:1`, set through a
   `u32 b0:1` struct cast, `*(u32 *)&fl |= N` for one orr/bic.
 - A u32 bitfield `id:16` gives the double lsl/lsr; `u8 f:1` reads with
   ldrb; shift-only tests are `u8 lo:4; u8 f:3` structs. Whole-word
@@ -789,9 +789,9 @@ runs, so turn both off to stop it.
 - Stack traffic: a dead `str r0,[sp]` of a call result: `volatile` local
   plus a temp (`rr = f(); a0 = rr; o->f = rr;`); a stack param reloaded
   after a call: `*(volatile s16 *)&d`; a stack loop bound loaded just
-  before a for/while: `m = e;` after the last call; before a do/goto loop:
-  `m = *(volatile s32 *)&e;`; registers swapped: `opt_propagation off`
-  or level 3.
+  before a for/while: `m = e;` after the last call (func_02074a34);
+  before a do/goto loop, maybe spilled to a frame slot: `opt_propagation
+  off` or level 3.
 
 ### Struct copies and by-value structs
 
