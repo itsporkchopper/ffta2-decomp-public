@@ -94,11 +94,11 @@ void func_020866b4(void)
     s32 k;
     u8 cr;
     u8 cg;
-    u8 g2;
     U *u;
     u32 j;
     T *t2;
     s32 r2;
+    s32 g2;
     Nd *node;
     u8 b;
     s32 r;
