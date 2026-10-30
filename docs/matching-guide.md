@@ -164,7 +164,7 @@ runs, so turn both off to stop it.
     func_0205def4 (all four live values).
   - a constant shared with a preceding `str` or `mov r0,#K`: `f(p, 1)`;
     a pointer shared with a preceding global store:
-    `func_0200a640(data_0211ede0)` (func_02009e18, 20 diffs); a hidden 0:
+    `func_0200a640(data_0211ede0)` (func_02009e18); a hidden 0:
     `f(b, 0)` (func_020fa2ac; func_ov013_0213320c's third arg); a dead
     `mov r3,rX`: a hidden 4th arg; a pool register live at the `bl`: a
     pointer arg; a bitfield word in r0: the struct by value.
@@ -209,8 +209,7 @@ runs, so turn both off to stop it.
   codegen temps (incl. locals used within one block) in code order. A vreg
   with degree >= K (14) waits for a later sweep, i.e. is colored earlier.
   func_ov012_0213633c: v had to drop overlaps to simplify first.
-  `xray.py whatif FUNC --order a,b,c [--at x=N] [--late a,b] [--drop a:b]
-  [--merge a:b]` tries several what-ifs at once (func_ov003_02138fec).
+  `xray.py whatif` tries several what-ifs at once.
 - A local xray shows as an `@N` temp coloured after every local: a
   conversion at a use makes it a compiler temp; without the conversion it
   is a real local whose declaration order counts. A u8 passed to a u32
@@ -222,7 +221,8 @@ runs, so turn both off to stop it.
   Also @ temps: a local reused as a later counter (give that loop a
   new one, func_02077520); j in `list[j++] = v` (write `list[j] = v;
   j++;`, func_020f3be4); a counter in a low @N temp: `#pragma
-  optimization_level 2`/3 first (resets opt_*: func_020d1020).
+  optimization_level 2`/3 first (resets opt_*: func_020d1020), or the
+  type the body passes it as; ROM merges it: cast the compare to it.
 - A constant the ROM keeps in a later callee-saved register than a loop
   counter: the code generator's constant temp is numbered above every
   local. Hold it in a local under `#pragma opt_propagation off` (u8 for a
@@ -273,7 +273,7 @@ runs, so turn both off to stop it.
   ((G *)p)->f`; `u32 a = f(..) & 0xff;` at the declaration;
   `s32 m = (u8)(x - 1)`.
 - Branch-local loop counters from the shared zero (`j2 = k; i2 = k;`)
-  plus a declaration x pragma climb (batch 433).
+  plus a declaration x pragma climb.
 - Rotated loop temps, instruction order already right: stage each read
   in its own u32 local, all reads before the stores, propagation off,
   then vary the read order (func_02036590, func_02036690).
@@ -369,7 +369,7 @@ runs, so turn both off to stop it.
   (func_020abb60).
 - `mov rI,#0`, a hoisted `mov rX,#stride` or a base add in the wrong order:
   - LI off with the global inline in the loop (`&data_0213050c->b[i]`,
-    `i < data_X.f76c`; eight in batch 419), plus SR off
+    `i < data_X.f76c`), plus SR off
     (func_ov006_02132fc0); a hoisted copy `m = n` dropped, `i < n` tested
     directly, LI off (func_020f12a4).
   - re-assign the loop base after the label (`body: d10 = d + 10;`) so it
@@ -383,7 +383,7 @@ runs, so turn both off to stop it.
     `p = 1;` above `if (n == 0) return;`; a flag the loop never writes set
     after the loop label (func_ov008_02134fe0).
   - lifetimes off: stack locals in one struct, bases copied to pointers
-    declared before the scalars (func_02056fb4's `frame`, `data`, `vals`).
+    declared before the scalars (func_02056fb4).
 - `if (flag) ...; i = 0; goto cond;` keeps mwcc from branching over the
   loop setup. `u8 n; ... n++` stops folding the initial 0.
 
@@ -391,9 +391,10 @@ runs, so turn both off to stop it.
 
 - `b cond` loop entry: game code (main from 0x0201d9d0, overlays) was
   built without loop rotation: `for`/`while` under `#pragma
-  opt_rotateloops off` (not 0x020415a0-0x020416c4
-  or ov013 SDK code at 0x02135db0+), or `goto cond; body: ...; cond:
-  if (...) goto body;`. Top-tested (rotation off won't): `w: if
+  opt_rotateloops off` (not 0x020415a0-0x020416c4 or ov013 SDK code at
+  0x02135db0+; there, output that no level changes: an extern declared
+  `__attribute__((aligned(N)))` skips IR optimization), or `goto cond;
+  body: ...; cond: if (...) goto body;`. Top-tested (rotation off won't): `w: if
   (cond) { body; goto w; }` (func_0210337c). Mid-loop exit: `for (;;)
   { if (x) break; }`.
 - `subs; bne` count loop: `u32 count; do { ... } while (--count);`
@@ -757,8 +758,8 @@ runs, so turn both off to stop it.
   below the address-taken locals) are plain locals declared in reverse
   ROM slot order (func_0207f324, func_020c7448);
   func_ov003_0213b858 declares the register locals first in ROM register
-  order, then the spilled ones. func_0208b408's flags matched as plain
-  s32 locals each zeroed in its own statement, not a volatile struct.
+  order, then the spilled ones. func_0208b408: plain s32 flags, each
+  zeroed in its own statement, not a volatile struct.
 - Under lifetimes off the spill pick among equal-cost locals takes the
   first-declared: declare the ROM's spilled ones first (func_020ba3b4).
   A loop counter that always takes the lowest spill slot: declare it
