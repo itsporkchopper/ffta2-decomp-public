@@ -44,7 +44,7 @@ static inline void G3_Translate(s32 x, s32 y, s32 z) { REG(0x4000470) = x; REG(0
 static inline void G3_Begin(u32 p) { REG(0x4000500) = p; }
 static inline void G3_End(void) { REG(0x4000504) = 0; }
 static inline void G3_TexCoord(s32 s, s32 t) { REG(0x4000488) = ((u32)(u16)(s16)(t >> 8) << 16) | (u32)(u16)(s16)(s >> 8); }
-static inline void G3_Vtx(s16 x, s16 y, s16 z) { REG(0x400048c) = (u32)(u16)x | ((u32)(u16)y << 16); REG(0x400048c) = (u32)(u16)z; }
+static inline void G3_Vtx(s16 x, s16 y, s16 z) { REG(0x400048c) = ((u32)(u16)y << 16) | (u32)(u16)x; REG(0x400048c) = (u32)(u16)z; }
 
 #define W(a, v) (*(vu32 *)(a) = (v))
 #define PK(v) ((u32)(u16)((s32)((v) << 8) >> 16))
@@ -57,8 +57,9 @@ void func_020508f0(A *a)
     T *t;
     R *r;
     u32 x0, y0, w, h;
-    u32 xe, ys, ye, xs;
-    s32 t1, c, u, ya, yb;
+    u32 xe, ys, ye, xs, ys2, ye2;
+    s16 t1, u;
+    s32 c, ya, yb;
     u32 k, ang, p9, q, d;
 
     if (n == 0) return;
@@ -84,12 +85,12 @@ void func_020508f0(A *a)
         xe = (x0 + w) << 12;
         ys = y0 << 12;
         ye = (y0 + h) << 12;
-        k = (t->b6 == 2) ? 1 : 0;
-        ang = func_020a37dc(t, 0);
-        W(0x40004ac, ang >> (4 - k));
-        t1 = (s16)(4 - (w >> 1));
-        c = (s16)(-2 - h);
-        u = (s16)(w + t1);
+        ys2 = ys - 0x800;
+        ye2 = ye - 0x800;
+        G3_TexPlttBase(func_020a37dc(t, 0), t->b6);
+        t1 = 4 - (w >> 1);
+        c = -2 - h;
+        u = w + t1;
         G3_Begin(1);
         G3_TexCoord(xs, ys);
         G3_Vtx(t1, c, 0);
@@ -101,15 +102,15 @@ void func_020508f0(A *a)
         G3_Vtx(u, c, 0);
         G3_End();
         G3_Begin(1);
-        ya = (s16)(m + h + 2);
-        yb = (s16)(ya - h);
-        G3_TexCoord(xs, ye - 0x800);
+        ya = m + h + 2;
+        yb = ya - h;
+        G3_TexCoord(xs, ye2);
         G3_Vtx(t1, yb, 0);
-        G3_TexCoord(xs, ys - 0x800);
+        G3_TexCoord(xs, ys2);
         G3_Vtx(t1, ya, 0);
-        G3_TexCoord(xe, ys - 0x800);
+        G3_TexCoord(xe, ys2);
         G3_Vtx(u, ya, 0);
-        G3_TexCoord(xe, ye - 0x800);
+        G3_TexCoord(xe, ye2);
         G3_Vtx(u, yb, 0);
         G3_End();
     }
