@@ -692,8 +692,41 @@ come before the level pragma and are overwritten by it). Fixture results
   With loop invariants also off, an index with a constant addend
   (`i*K + c`) still differs. Scaled indexes need nothing: ARM never reduces
   a directly dereferenced 2^k-element index (below).
+  On the game drafts (rnd, `game-build-flags.md`): of all 635 matched drafts
+  with `opt_strength_reduction off`, 85 still match with it removed and 550
+  need it or a spelling. The cast at each product or index site replaced the
+  pragma in all 11 drafts tried (e.g. func_020597e8 `(unsigned long)i *
+  0x54` at three sites, func_02066134 `a[(long)i]`, func_0207ba74
+  `s->e[(unsigned long)i].f64`, and with `opt_loop_invariants off` kept,
+  func_020ac130 and func_ov004_02134798). Strength reduction acts on 32-bit,
+  `s16` and `s8` counters used in a `mul`/`mla`, a shift-add (`i*3`), a
+  shifted value used as a call argument, compare or escaped `&A[i]`, or an
+  unscaled `[base,i]` with an invariant non-parameter base; it leaves
+  power-of-two subscripts, pointer walks, `u8`/`u16` counters, bases
+  reloaded each iteration and counters with conditional second updates.
+  That rule predicted "needs it" correctly (397 of 406 drafts it put in the
+  cast class), but half of the drafts it called inert (49 of 101) still
+  need the pragma, so it misses some effect. With loop invariants also off:
+  a pointer rebased at the field (`((T *)&A[0].f)[(unsigned long)i]`) or a
+  byte-offset form, and `A[(unsigned long)(i + c)]` for counter plus
+  constant; nothing found for `A[i*K + c]` or a nested `A[i*K + j]`.
 - **CSE off** equals a different conversion spelling at each repeat (`i`,
   `(u32)i`, `(unsigned long)i`; 5 shapes).
+- **A named variable in the wrong register.** A value takes the lowest
+  vreg among the copy endpoints that survive backend CSE: parameters, then
+  `@N` temps (a later temp numbers lower), then named locals (reverse
+  declaration order), then the code generator's temps. A named local loses
+  its number when a temp copy of its value is read outside that copy's
+  region: merged by the coalescer, or all its reads forwarded, or folded
+  away by IR propagation (the last two leave no merge record). Four shapes
+  make such a copy: the same no-op conversion computed twice, one read after
+  a join (CSE); an expression assigned and repeated after a join (CSE); the
+  value of `x[k++]` used (assignment serialisation); an if/else or `?:`
+  assigning one variable (code generation). On fixtures the first flips
+  with `(unsigned long)` in the compare or the conversion's type declared,
+  the third by splitting `x[k] = ...; k++;`, the second only with a different
+  push list, the fourth not without new instructions. Casts on two game
+  drafts (func_02085c0c, func_020a88d8) did not flip them.
 - **Propagation off**, one case: constant arithmetic done at run time
   matches when the value is read back from the field just stored (`s.a =
   C; s.b = s.a - D;`); the stale-depth case has the self-test above.
