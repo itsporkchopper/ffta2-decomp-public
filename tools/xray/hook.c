@@ -657,3 +657,27 @@ void xray_insert_after(u8 *anchor, u8 *pc) {
 		mutation('a', pc, anchor, *(u8 **)(anchor + 8), __builtin_return_address(0));
 	((ins_t)0x4f88f0)(anchor, pc);
 }
+
+/* Code generation starts each statement with 0x4ffc90(weight), which
+ * opens a new block (0x4f8740) when the current one (0x63a224) already
+ * holds more than 100 pcodes (count, s16 at block +0x28; mwccarm-rnd).
+ * xray.py redirects its 7 calls here:
+ *   L old new count                   the current block changed: old held
+ *                                     count pcodes when the statement began */
+typedef void (*stmt_t)(u32);
+#define cur_block (*(u8 **)0x63a224)
+
+void xray_statement(u32 weight) {
+	u8 *old = cur_block;
+	s32 n = old ? *(s16 *)(old + 0x28) : 0;
+	((stmt_t)0x4ffc90)(weight);
+	if (cur_block != old && enabled()) {
+		puts_("L ");
+		putx((u32)old);
+		putc_(' ');
+		putx((u32)cur_block);
+		putc_(' ');
+		putd(n);
+		putc_('\n');
+	}
+}

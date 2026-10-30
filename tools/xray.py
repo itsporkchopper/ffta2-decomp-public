@@ -14,7 +14,8 @@ one gets.
                                at XRAY_WHATIF_SECONDS, default 60)
     xray.py sched FUNC [SRC]   the instruction scheduler's decisions: for each
                                block, the first pick the ROM made the other
-                               way round and which key decided it
+                               way round and which key decided it, and
+                               blocks code generation cut at 100 pcodes
     xray.py slots FUNC [SRC]   each stack slot: our variable there and the
                                ROM's offset at the same instructions
     xray.py whatif FUNC [SRC] [--order a,b,c] [--at x=N] [--late a,b] [--drop a:b] [--merge a:b]
@@ -89,8 +90,9 @@ PATCHES = [
     (0x4FF824, 0x4FF590, "_xray_select"),
 ]
 # Every call to the pcode list routines that clear a block's scheduled
-# flag, and to the three routines that insert through them for their
-# caller (target, hook symbol, number of call sites in .text).
+# flag, to the three routines that insert through them for their caller,
+# and to code generation's per-statement block check (target, hook symbol,
+# number of call sites in .text).
 LIST_HOOKS = [
     (0x4F8820, "_xray_delete", 160),
     (0x4F8870, "_xray_insert_before", 110),
@@ -98,6 +100,7 @@ LIST_HOOKS = [
     (0x4F83C0, "_xray_construct_before", 702),
     (0x4F8410, "_xray_construct_after", 7),
     (0x4F88C0, "_xray_prepend", 1),
+    (0x4FFC90, "_xray_statement", 7),
 ]
 
 REL_DIR32, REL_DIR32NB, REL_REL32 = 6, 7, 0x14
@@ -302,6 +305,7 @@ class Final:
         self.func = func
         self.pcode = []      # [(ptr, offset, op, args)]
         self.blocks = []     # scheduled blocks: dict(dag, decisions, order)
+        self.splits = []     # code generation's 100-pcode block splits: (old block, new block, count)
 
 
 def _arg(h: str):
@@ -322,6 +326,7 @@ def parse(text: str):
     sched = []           # scheduled blocks seen since the last Z
     owner = {}           # pcode ptr -> the scheduled block it was last in
     by_block = {}        # Block ptr -> its last schedule
+    splits = []          # L records since the last Z
     cur = None
     last_ptr = None
     for line in text.splitlines():
@@ -335,6 +340,7 @@ def parse(text: str):
         elif tag == "Z":
             cur = Final(rest)
             cur.blocks, sched, owner, by_block = sched, [], {}, {}
+            cur.splits, splits = splits, []
             finals.append(cur)
         elif tag == "D":
             f = rest.split()
@@ -359,6 +365,10 @@ def parse(text: str):
                                                chosen=int(chosen, 16)))
         elif tag == "Y":
             by_block[int(rest, 16)] = sched[-1]
+            sched[-1]["block"] = int(rest, 16)
+        elif tag == "L":
+            old, new, n = rest.split()
+            splits.append((int(old, 16), int(new, 16), int(n)))
         elif tag == "O":
             sched[-1]["order"] = [int(x, 16) for x in rest.split()]
             for x in sched[-1]["order"]:
@@ -1104,6 +1114,8 @@ def resched_row(final, b: dict, order: list, addr: int, inv, args: dict, text=la
     added (stack loads and stores counted as spill code) and removed after
     the first schedule that made ours run it."""
     row = {"addr": addr, "now": inv(order), "after": not b["coloring"]}
+    if split_count(final, b) is not None:
+        row["split"] = split_count(final, b)
     if b["coloring"]:
         try:
             row["other"] = inv(after_allocation(b, args))
@@ -1128,6 +1140,18 @@ def resched_row(final, b: dict, order: list, addr: int, inv, args: dict, text=la
     row["spills"] = sum(1 for p in added if SPILL_RE.search(text(p)))
     row["added"] = len(added) - row["spills"]
     return row
+
+
+def split_count(final, b: dict):
+    """The pcode count at which code generation cut block b at its
+    100-pcode limit (b's Block was the old or new side of the cut), or None."""
+    return next((n for old, new, n in getattr(final, "splits", []) if b.get("block") in (old, new)), None)
+
+
+SPLIT_HINT = ("code generation cut this block at a statement once it held {n} pcodes (limit 100); if the ROM "
+              "orders instructions across that cut, its cut fell elsewhere: `#pragma optimization_level 3` "
+              "(-O4's second IR pass shortened temp chains and moved it, func_0204f6c0), dropping a copy or "
+              "adding raw pcode moves it (matching-guide.md, Instruction order)")
 
 
 def resched_line(rows: list, limit: int = 4) -> str:
@@ -1162,6 +1186,8 @@ def resched_line(rows: list, limit: int = 4) -> str:
                   "its first schedule; a coalesced copy leaves no other trace, e.g. f(8, o->b = 6, 1): "
                   "mwcc-regalloc.md's table)" if r["other"] == 0 else
                   f"an after-allocation reschedule leaves {r['other']} inverted pair(s) (ours now {r['now']})")
+        if r.get("split") is not None:
+            s += "; " + SPLIT_HINT.format(n=r["split"])
         parts.append(s)
     more = f" (+{len(rows) - limit} more)" if len(rows) > limit else ""
     return f"{len(rows)} block(s) with inverted pairs: " + " | ".join(parts) + more
@@ -1393,7 +1419,8 @@ def sched_report(func: str, src: Path | None, blocks: list | None = None) -> int
         return f"{ours[j][0]:#x} {ours[j][1]}" if j is not None else f"pcode {ptr:#x} (removed before the final code)"
     pre = sum(1 for b in final.blocks if b["coloring"])
     print(f"{func}: {len(final.blocks)} block schedule(s), {pre} before register allocation, "
-          f"{len(final.blocks) - pre} after (blocks changed after the first pass are scheduled again)")
+          f"{len(final.blocks) - pre} after (blocks changed after the first pass are scheduled again)"
+          + (f"; code generation split {len(final.splits)} block(s) at the 100-pcode limit" if final.splits else ""))
     # A block scheduled again after allocation: only its last schedule
     # decides the emitted order.
     # A later record overlapping an earlier one (rescheduled, split or
@@ -1451,6 +1478,8 @@ def sched_report(func: str, src: Path | None, blocks: list | None = None) -> int
         print(f"before      {name(yp)}")
         print(f"ROM has {rom[rom_of[jy]][1]!r} at {rom[rom_of[jy]][0]:#x} first, "
               f"{rom[rom_of[jx]][1]!r} at {rom[rom_of[jx]][0]:#x} after")
+        if split_count(final, b) is not None:
+            print("  " + SPLIT_HINT.format(n=split_count(final, b)))
         if not b["coloring"] and block_changes(final, b):
             print("  ours schedules this block again after allocation; first changed after its first schedule by: "
                   + ", ".join(block_changes(final, b)))

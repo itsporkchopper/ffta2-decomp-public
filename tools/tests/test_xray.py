@@ -85,6 +85,26 @@ Z f
         self.assertIn("program order", reason)
         self.assertNotIn("rank", reason)
 
+    def test_split_record_marks_the_cut_block(self):
+        # Code generation cut block 6c3798c0 at 101 pcodes (func_0204f6c0 at
+        # -O4); the record comes before the function's schedules.
+        dump = """L 6c3798c0 6c37bbc8 101
+D 1 3 5e7650
+Y 6c3798c0
+O 6c366c50
+D 1 3 5e7650
+Y 6c3770a0
+O 6c366d50
+Z f
+"""
+        final = xray.parse(dump)[1][0]
+        self.assertEqual(final.splits, [(0x6c3798c0, 0x6c37bbc8, 101)])
+        cut, other = final.blocks
+        self.assertEqual(xray.split_count(final, cut), 101)
+        self.assertIsNone(xray.split_count(final, other))
+        row = {"addr": 0x10, "now": 1, "after": False, "other": None, "split": 101}
+        self.assertIn("once it held 101 pcodes", xray.resched_line([row]))
+
     def test_pre_allocation_rank_still_breaks_the_tie(self):
         decision = {"cycle": 1, "pressure": 0}
         chosen = {"latest": 0, "uncovers": 0, "height": 3, "rank": 1, "press": 0}
