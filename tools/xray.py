@@ -2065,6 +2065,7 @@ for _name, _sites in [
     ("shifted index folded into a load/store address (0x586400)", (0x58647B, 0x586499, 0x586500, 0x58651E)),
     ("peephole replacement (0x5874b0)", (0x58750F,)),
     ("peephole replacement of a dead result (0x588ad0)", (0x588B2E,)),
+    ("and/eor with a dead result became tst/teq (0x588930)", (0x5889BF, 0x588A02, 0x588A32, 0x588A64, 0x588A99)),
     ("paired multiply rewritten to one long multiply (0x588b40)", (0x588C0B, 0x588C3B)),
     ("paired add expanded into two copies and a long add (0x588fe0)", (0x589165, 0x5891A1, 0x5891EB, 0x58923A)),
     ("constant operand split into two immediates (0x58dce0)", (0x58DD66,)),
