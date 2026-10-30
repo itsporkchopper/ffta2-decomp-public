@@ -794,7 +794,15 @@ come before the level pragma and are overwritten by it). Fixture results
   arguments, and register order. On fixtures an operand write the pass sees
   but a later transformation deletes (`x = (0, x);`, or `x += z;` with `z =
   0`) gives the pragma's bytes, but no programmer would write it, so the
-  pragma stays the tool. Nothing found for func_020d1020's level-2 product
+  pragma stays the tool. Natural code covers two cases. A loop bound read
+  through a pointer in the loop test (no store or call in the loop) stays
+  in the loop when its struct field is declared `volatile`; on the game
+  that replaced the pragma in func_020334f0 (`volatile u16 cnt`) and
+  func_020fee04 (`volatile u8 b85`) (rnd). A narrow fifth or later stack
+  argument declared `s32`/`u32` is loaded in the prologue as with the
+  pragma on fixtures, but on two game drafts it did not match
+  (func_020934d0, func_0203dde0). No natural spelling for global or
+  address-taken loads or register arithmetic. Nothing found for func_020d1020's level-2 product
   placement.
 - **Lifetimes off** keeps all webs of a variable in one object, so they
   share one vreg. `IRO_SplitLifetimes` (`0x5811f0`) runs once after the
