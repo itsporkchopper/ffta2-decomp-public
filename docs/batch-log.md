@@ -3977,3 +3977,35 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   after a predicated then-arm and ours did not, swap the arms (if (c != 0)
   {else} else {then}): the b to the join is deleted after the first
   schedule, so the block is scheduled again (0204c124).
+- Batch 1041 (near, 8/15): Preheader order where the ROM materialises a
+  value after the preheader's own statements (a spilled base pointer, a
+  global pool base, the hoisted zero for call arguments): assign the
+  invariant inside the loop body just before its use, or write it inline,
+  under opt_loop_invariants off (add strength_reduction off and
+  propagation off when the base would otherwise fold into
+  sp/strength-reduced addressing). The backend then hoists it to the
+  preheader end, after the statements, in first-use order. Restore LI's
+  address reassociation with (p + i)[K] instead of p[i + K], and a
+  block-local s8 *row = base for the add operand order. Matched
+  func_02112d28, func_ov007_02139868, func_ov007_02138c00,
+  func_ov004_0213dc64, func_ov004_0213bf1c (the last also needed h
+  declared after lim under lifetimes off). Backend CSE carries a value
+  from a compare (add r0,r9,r4; cmp) into a single-predecessor then-arm
+  (r9 += r4 became movne r9,r0). Fix: a copy of the operand made in an
+  earlier CSE region, step = r4 right after r4's call, used as r9 += step
+  in the arm (propagation off; step declared near the top for coloring).
+  func_ov007_0213ad48. Narrow param types from the callers (s16 b,c,d from
+  s16 P[] values, a u8 flag) made a stack-param spill store alias the
+  incoming stack-arg loads and take the ROM's first slot (func_020ea9b0,
+  from the guide's Still-open list). The pre-RA scheduler splits long
+  blocks at the first statement boundary where the raw pcode count exceeds
+  100. Inline helpers add raw pcodes and boundaries, macros add neither,
+  so helper form moves the split. func_ov000_01ffb53c matched with the
+  first two pk calls as a macro and the last two inline: this fits the
+  split point and is not a claim about the original source.
+  func_ov004_02136d70 is the same problem (needs ~8 more raw pcodes before
+  call 9). To see the split, list scheduling regions per final address: /p
+  rivate/tmp/claude-501/-Users-jocole-misc-repos-ffta2-decomp/70372e24-a17
+  b-4a94-84a3-5fc58dd9e03a/scratchpad/p1041/p1041_regions.py FUNC SRC (and
+  p1041_blk.py FUNC SRC LO HI for per-cycle decisions); worth folding into
+  xray.
