@@ -19,6 +19,11 @@
 - Pikmin lane20 fixtures were game-derived and removed by rnd; do not recreate.
 - Private archive51pins inventoryff2b840e; no new compiler/target runs.
 - Reconciled stale task2 checkboxes: local contracts done, broad prediction open.
-- Next smallest uncovered predicate audit586cb0, static existing evidence only.
+- Predicate586cb0 static audit complete; exact registered15/SHRI33/K>16/READ
+  guards and COPY-before-delete effects reviewed; no runtime positive claimed.
+- Root verifier PASS60body/160helperinstructions/3CALLs/4returns/10edges,
+  five descriptors/48READ-helper instructions/two registrationCALLs/eightchains.
+- Public callback row and chain/null-stop/count-neutral-invalidation explanation
+  in mwccarm-rescheduling.md; broad task2 source/IR/phase prediction remains open.
 - Prior narrowspill/final-list/CSE tasks closed; stopped512 never compiled.
 - Preserve captured-01/02; check messages before idle and on resume.
