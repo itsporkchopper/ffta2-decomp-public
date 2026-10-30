@@ -1,7 +1,7 @@
 # rnd (tool R&D)
 
 Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
-(`agent/rnd`); findings in `docs/research/`. Updated 2026-10-29 21:20.
+(`agent/rnd`); findings in `docs/research/`. Updated 2026-10-29 23:40.
 
 ## How rnd works
 
@@ -27,13 +27,17 @@ Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
   main...agent/mwccarm-rnd` is docs only, and lands it. Its handoff: private
   `notes/HANDOFF-mwccarm-rnd.md` (195c35c), public `docs/sessions/mwccarm-rnd.md`.
 
-## In progress
+## In progress (PAUSED by the user 2026-10-29 23:30)
 
-- Task 2 done (xray `M`/`Y` change log; `resched:` names the pass and
-  tries a stack-ordered reschedule). mwccarm-rnd: narrow-spill memory
-  edges (func_0207680c), then PCode +0x24 accuracy at xray's final hook.
-- pikmin (Claude Code, 6 Opus agents, from 2026-10-29 21:18): what
-  `optimization_level 2` switches off; worktree of mwccarm-decomp on branch
-  pikmin, public docs on agent/pikmin-rnd; rnd checks docs-only and lands.
-- Open: func_020264fc's late counter (level 2 matched func_020d1020).
-  Searches overrunning `--time` were the Mac asleep: use `caffeinate -is`.
+- Paused: rnd, mwccarm-rnd and pikmin were told to stop at checkpoints and
+  wait for a resume message. On resume: re-arm the monitor, read messages,
+  land any finished docs commits (check diff --stat is docs only).
+- mwccarm-rnd's next task (assigned, likely not started): which options
+  differ between SDK and game code (game-build-flags.md); split with
+  pikmin's lane 15 (level-4 signs by region, was still running).
+- pikmin leads not yet in public docs: func_020437f0 try level 3,
+  func_020e91e8 try opt_rotateloops off; serializeassignments off instead
+  of propagation off on func_ov003_02133ecc, func_ov003_0213d528,
+  func_ov007_0213df34; its detector prototype (lane 13) for brief.
+- Open: func_020264fc's late counter. Searches overrunning `--time` were
+  the Mac asleep: use `caffeinate -is`.
