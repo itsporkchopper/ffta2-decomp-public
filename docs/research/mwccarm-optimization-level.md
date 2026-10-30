@@ -24,7 +24,8 @@ used only as counterfactuals. "Identical" means equal `.text` bytes and equal
   general; it does on fixtures where items 2 and 3 change nothing.
 - The array-index loop counter that `-O4` merges into a low-numbered `@N`
   temp (func_020264fc, func_020d1020) comes from item 2: the second pass's
-  CSE. Only `optimization_level 2` or `3` avoids it.
+  CSE. Level 2 or 3 avoids it; at `-O4` a pre-call element pointer with
+  another index conversion type does too (below).
 - `#pragma optimization_level N` re-derives every level-dependent option, so
   `opt_*` pragmas placed before it are overwritten. Put them after it.
 - Two of the eight bytes were new to the project and explain loop shapes:
@@ -35,22 +36,34 @@ used only as counterfactuals. "Identical" means equal `.text` bytes and equal
 
 Options base `0x63d4e2`; level byte `+0x1fb` (`0x63d6dd`). Option
 initializer `0x4f4e30` (Ghidra 175490-175576) compares the level with 1-4
-(`0x4f4f59`, `0x4f4fd1`, `0x4f5015`, `0x4f5080`); every caller then runs the
-ARM overrides `0x46afe0` (`+0x240` repositioncode = 0, `+0x208` unroll = 0,
-`+0x23e` = 1). Pragma descriptors are 16 bytes (name, signed offset,
-handlers), 307 entries at `0x5dd656`.
+(`0x4f4f59`, `0x4f4fd1`, `0x4f5015`, `0x4f5080`); every caller (except
+the inline size trial `0x4a2890`) then runs the ARM overrides `0x46afe0`
+(`+0x240` repositioncode = 0, `+0x208` unroll = 0, `+0x23e` = 1). Pragma
+descriptors are 16 bytes (name, signed offset, `u16` flags +6, handlers),
+307 entries at `0x5dd656`.
 
 | bytes (pragma) | L0 | L1 | L2 | L3 | L4 |
 |---|---|---|---|---|---|
 | dead_code, scalarize, tree/arith transformation, rebuild conditionals/logicals, foldconstants, optimizecontrolflow | 0 | 1 | 1 | 1 | 1 |
 | common_subs `+0x1ff`, propagation `+0x201`, dead_assignments `+0x202`, collapselogicalselectionintobittest, obeyfunceffects | 0 | 0 | 1 | 1 | 1 |
 | loop_invariants `+0x200`, strength_reduction `+0x203`, lifetimes `+0x207`, vectorize_loops `+0x209`, removeemptyloops `+0x217`, rotateloops `+0x219`, optimizenonregaccess `+0x21a` | 0 | 0 | 0 | 1 | 1 |
-| unroll_loops `+0x208` | 0 | 0 | 0 | 0 | 0 (set, then cleared by `0x46afe0`) |
+| unroll_loops `+0x208` | 0 | 0 | 0 | 0 (set, then cleared) | 0 (set, then cleared by `0x46afe0`) |
 | `+0x20a` multiplepasses (no pragma) | 0 | 0 | 0 | 0 | 1 |
 
 Not written by the initializer, so a level pragma leaves them alone:
 `optimize_for_size` `+0x1fc`, `opt_pointer_analysis`, `opt_reverseloops`,
 `inlineforsize`, `global_optimizer`, `peephole`.
+
+**Option bytes no pragma reaches.** Three bytes the optimizer or backend
+reads have no source route (no pragma descriptor names them, no handler
+pushes their offset, `#pragma options` parses only `align=`): `+0x206`
+(always 0; gates `IRO_ComputeSuccPred` `0x549ed0` and a liveness pass
+`0x580630`; forced to 1 it changed none of 7,104 compiles), `+0x1fd`
+(`optimizewithasm`; no writer, and its callback is null) and `+0x28`
+(64-bit pair loads; CodeGen clears it per function at `0x471874`; forced to
+1, every 64-bit load hits an internal compiler error). `+0x20a` is reachable
+only through `optimization_level`. None can explain a game function, and an
+`ldrd` in the ROM is hand-written or from another toolchain.
 
 ## Level-4-only effects
 
@@ -73,8 +86,9 @@ when a use predicate set the retry flag `0x63a87c` (PPC `AddPropagation.c`
 `level >= 4 ? 4 : 1`). Address modes change output on a chained derived
 pointer: `q = p + 0x104; r = q + 4; use(q); usei(*r); use(r)` recomputes
 `add r0,base,#264` at the last call at `-O4` but keeps `r` in a callee-saved
-register at levels 1-3 (one more pushed register). Thumb cannot encode the
-offset, so it is identical there. Each address-mode iteration roughly
+register at levels 2 and 3 (one more pushed register; level 1 gives a
+third form). Thumb cannot encode the offset, so it is identical there.
+Each address-mode iteration roughly
 halves a chain `q[k] = q[k-1] + 4`: iteration 4 still matters for 8-15 links,
 and 16 or more would need a fifth.
 
@@ -85,8 +99,9 @@ iteration changes output only in ARM code with `u64`: its one new rewrite
 folds a `mov rd,#0` high word, which in ARM comes only from `(u64)u32` and
 64-bit shifts by 32 or more (expanded in `0x50fcc0`), triggered by a
 difference of two separately shifted values. Fixture: `-O4` gives `rsc
-rH,rH,#0` (96 bytes); one iteration (levels 1-3) keeps `mov r4,#0` in a
-callee-saved register and uses `sbc r6,r4,r6` (100 bytes). It changed 95 of
+rH,rH,#0` (96 bytes); one iteration (levels 2-3; level 1 the same
+instructions in another order) keeps `mov r4,#0` in a callee-saved
+register and uses `sbc r6,r4,r6` (100 bytes). It changed 95 of
 1,200 and 326 of 3,600 generated `u64` functions, none in Thumb (the earlier
 7,200 had no `u64`); iterations 3 and 4 never changed shifter output. Both
 level-4 shapes can be spelled at level 3 (`u64 y = b, x = a;`; a one-step
@@ -95,8 +110,9 @@ read as a register in another block or after calls while other zeros fold
 to `#0`.
 
 **Pass 2 moves scheduling-block splits.** func_0204f6c0 (no loop) matches
-at levels 2 and 3, not at `-O4`. A neutral analog gives all 153 of its ROM
-instructions with one IR pass; `-O4` reorders 4 of them inside one long
+at levels 2 and 3, not at `-O4`. A renamed copy of the draft (deleted
+2026-10-30, not a neutral fixture) gave all 153 of its ROM instructions
+with one IR pass; `-O4` reorders 4 of them inside one long
 straight-line block (`lsr r4,r5,#16` hoisted, a `str` moved above a `mov
 rX,#0x100000`). Pass 2's expression propagation (`0x568650`) or first dead
 store call (`0x56d040`) collapses pass-1 CSE temp chains (`@95 = x + z;
@@ -107,14 +123,16 @@ and, once the signed count exceeds 100 (`0x4ffccd`), adds a flow edge and
 starts a new, empty successor block (`0x4f871e` calling `0x4f85e0`) before
 the next eligible statement; nothing already emitted moves (contract by
 mwccarm-rnd). So the new block starts at another statement, and the
-scheduler sees different blocks. Evidence: a copy without
-splitting gives the one-pass output at `-O4` on the analog and 41 small
-fixtures; raising the limit to 112 or 127 turns the one-pass output into the
-`-O4` one. No `-O4` spelling found (47 spellings, 10 pragma headers). Rule:
-when a loop-free `-O4` draft has the right instructions but a few
-independent ones reordered inside one long straight-line block, and
-the source repeats expressions with nested casts, try `optimization_level
-3` first (`search.py`'s pragma mode tries it).
+scheduler sees different blocks. Evidence (neutral): on 37 invented
+functions with K filler stores and repeated packed-half casts, `-O4` and
+level 3 differ on 15 (K = 18-32) and are equal on 37/37 with the split
+disabled (`0x4ffcd2` nopped); on the renamed draft copy, a limit of 112 or
+127 gave the `-O4` bytes and 47 spellings failed (counts as recorded, not
+reproducible). Rule: when a loop-free `-O4` draft has the right
+instructions but a few independent ones reordered inside one long
+straight-line block, and the source repeats expressions with nested
+casts, try `optimization_level 3` first (`search.py`'s pragma mode tries
+it).
 
 **Pass 2 restores loop depths.** A stack-passed argument gets a register,
 and so a prologue load, only when its usage weight is at least 4 (callback
@@ -123,24 +141,27 @@ backend LICM (`0x509cb0`) loads it just before the loop. CountUsage
 (`0x54c920`, Ghidra 241342-241447) weighs each reference 4^depth, but a
 flowgraph rebuild (`0x54a610`, nodes remade by `0x549c50`) writes every
 depth as 0. Depths are recomputed at `0x4f4503`, `0x4f4698`/`0x4f49a5` and
-in pass 2 at `0x4f49dc` (Ghidra 175228, only with `opt_propagation` and
-`opt_optimizecontrolflow` on); the call at `0x4f43b6` comes after
-CountUsage. In pass 1 the cleanup loop (`RemoveRedundantJumps` `0x56d2a0`,
-`RemoveLabels` `0x56d4b0`, `EvaluateConditionals` `0x577670`) rebuilds the
+at `0x4f49dc` in every pass (the call in pass 2 is the last; Ghidra
+175228, only with `opt_propagation` and `opt_optimizecontrolflow` on);
+the call at `0x4f43b6` comes after CountUsage. In pass 1 the cleanup loop
+(`RemoveRedundantJumps` `0x56d2a0`, `RemoveLabels` `0x56d4b0`,
+`EvaluateConditionals` `0x577670`) rebuilds the
 flowgraph after the last recompute when the function contains any of: an
 `if` whose then-part is only `goto`/`break`/`continue` (every goto loop), a
 do-while (its unused preheader label is removed), a rotated for/while, or
 a condition or dead loop the compiler removes. Unrotated for/while,
 `if`/`else`, `?:`, `&&`, `switch` and `if (c) return` keep the depths. So
 at level 3, or with `opt_propagation off`, those functions reach CountUsage
-with all depths 0; at `-O4` no compile of 354 lost them. Patched copies: without that call `-O4`
-equals level 3 on 177/177 fixtures; recomputing before CountUsage makes
-level 3 equal `-O4` on 177/177 (ARM and Thumb). Level 3 moves a stack
-argument's load only when the function has one of those triggers, a 5th or
-later word-size parameter is read in a loop with 1-3 references in all, it
+with all depths 0; at `-O4` no compile of 354 lost them. Patched copies:
+without that call `-O4` equals level 3 on 177/177 fixtures; recomputing
+before CountUsage makes level 3 equal `-O4` on 177/177 fixtures (Thumb
+32/32). Level 3 moves a stack argument's load only when the function has
+one of those triggers, a 5th or later word-size parameter is read in a
+loop with 1-3 references in all, it
 is not address-taken or a pointer dereferenced at 2 or more sites, and the
 draft does not already have `opt_propagation off` (on 82 game drafts read as
-text: 21 right positives, 50 right negatives, 4 false positives, 5 misses).
+text: 21 right positives, 50 right negatives, 4 false positives, 5 misses,
+1 unparsed; one kept draft is not accounted for).
 `opt_propagation off` equals level 3 only for direct bounds (they differ on
 18 of 132 fixtures with rotation, 10 without). This is why `opt_propagation off` at `-O4`
 reproduces level 3's late load. Copy propagation (`0x567de0`) does not move
@@ -172,49 +193,55 @@ a `goto`, and its flowgraph rebuild zeroes every depth, so the loop read
 weighs 1. (`EvaluateConditionals` and constant folding decide only
 integer-constant conditions.) On fixtures (goto and do-while loops; fifth to
 seventh arguments; a pointer end bound; ARM and Thumb) this gives the
-bytes of `opt_propagation off` and of level 3 + rotation off. Conditions:
-`v` stays live after the test; `EXPR` is something CSE takes (register
-arithmetic, a load, `&p[i]`; not a copy, a constant, a global, `&p[2]` or
-`base + small constant`); the `if` body is a real statement; the test can
-be anywhere in the function. It resets every loop, so a for/while stack
+bytes of `opt_propagation off` and of level 3 + rotation off on 186 of 256
+fixture pairs (the for/while misses are the depth reset's side effect,
+below). Conditions: `v` stays live after the test; `EXPR` is something CSE
+takes (register arithmetic, a load, `&p[i]`; not a copy, a constant, a
+global, `&p[2]` or `base + small constant`); with a load `EXPR`, no store
+or call between; `EXPR` should not read the stack argument; CSE must be
+on (lane 38 T-A); the `if` body is a real statement; the test can be
+anywhere in the function. It resets every loop, so a for/while stack
 bound in the same function also loads late; if the ROM loads that one in
 the prologue, keep the pragma. On the 228 generated functions where
-`opt_propagation off` acts only through depths, 70 had a usable
-initializer; 63 of them became byte-identical, 7 differ by a register swap.
-On the game drafts (rnd, `game-build-flags.md`): func_02044748 matches at
-plain `-O4` (keeping its strength-reduction pragma) with `y2 = ddy * i + y;
-if (y2 != ddy * i + y) y2 = 0;`; func_020eeebc and func_020b7218 do not
-(76 and 29), so they need propagation off for propagation itself. Copies,
+`opt_propagation off` acts only through depths, 152 had a candidate
+initializer, on 70 the test reset the depths; 63 of those became
+byte-identical, 7 differ by a register swap. On the game drafts (rnd):
+func_02044748 matches at plain `-O4` (keeping its strength-reduction
+pragma) with `y2 = ddy * i + y; if (y2 != ddy * i + y) y2 = 0;`;
+func_020eeebc and func_020b7218 do not (76 and 29), so they need
+propagation off for propagation itself. Copies,
 `register`, `long`, `enum`, other compare spellings, `e = e`, `e += 0`,
 volatile reads and `&e` do not give the stale form.
 
 Other constructs that fold in pass 2 the same way (16 of 32 tried):
-re-tests of a CSE'd value (`!=`, `==`, `>=`, two variables, the low and high
-half of one field, a clamp against a re-read field, `u - E`, `||`, a flag)
+re-tests of a CSE'd value (`!=`, `==`, `>=`, two variables, two loads of
+one field, a clamp against a re-read field, `u - E`, `||`, a flag)
 and identities through a 0/1 constant (`t = b + z` with `z = 0`, then `if
 (t != b)`). Copies, constants and single-use chains fold in pass 1 and
 change nothing; some fold only after the pass loop (registers only); some
 never fold, and the ROM keeps `cmp rX,rX` with a conditional instruction.
-In the game region, 12 functions load a stack-argument loop bound late: 11
+In the game region, 11 functions load a stack-argument loop bound late: 10
 carry `opt_propagation off`, one (func_02074a34) a copy, none a level
-pragma; none of their drafts has a re-test construct, and the whole game
-region has a single `cmp rX,rX` (func_02094eb4 at `0x02094fb0`, a
-redundant `c == e` test that never folds). So the self-test is a matching
+pragma (a 12th census hit, func_02051794, prop off, reloads r2's home slot
+under `push {r0-r3}`, not a stack argument); none of their drafts has a
+re-test construct, and the whole game region has a single `cmp rX,rX`
+(func_02094eb4 at `0x02094fb0`, a redundant `c == e` test that never
+folds). So the self-test is a matching
 device; the original spelling of those functions is not known.
 
 Where the late-loaded bound is also stored to a frame slot and reloaded in
 the loop, it is the same late load hoisted and spilled under register
 pressure; a plain `m = arg;` copy changes nothing there. The edit is a
 zero identity on a word-size value right after the counter's `= 0`
-(`chk = V + Z; if (chk != V) V = chk;`, `Z` holding 0). rnd's check of these
-edits, `opt_propagation off` deleted and the other pragmas kept (score with
-the pragma just deleted in brackets): match at plain `-O4` for
-func_02044748 (52), func_02082f30 (39), func_020c0fa0 (42), func_020c5850
-(13) and func_020c96dc (53, all three re-checks: after `fl = n->f18;`,
-after `f7 = fl & 7;`, and a variant for its CSE off); func_020b80c8 reaches
-2 with a clamp `if (j < q->lo) j = q->lo;` (20); func_020449c0 8 (33) and
-func_020c84f4 14 (61) are partial. So the edit replaces the pragma in 5 of
-the 8 registered drafts tried.
+(`chk = V + Z; if (chk != V) V = chk;`, `Z` holding 0). rnd's check
+(unpublished) of these edits, `opt_propagation off` deleted and the other
+pragmas kept (score with the pragma just deleted in brackets): match at
+plain `-O4` for func_02044748 (52), func_02082f30 (39), func_020c0fa0
+(42), func_020c5850 (13) and func_020c96dc (53, all three re-checks:
+after `fl = n->f18;`, after `f7 = fl & 7;`, and a variant for its CSE
+off); func_020b80c8 reaches 2 with a clamp `if (j < q->lo) j = q->lo;`
+(20); func_020449c0 8 (33) and func_020c84f4 14 (61) are partial. So the
+edit replaces the pragma in 5 of the 8 registered drafts tried.
 
 What else the reset depths reach: five IR readers use node depth
 (CountUsage; copy propagation's deeper-node rule `0x567de0`; inc/dec and
@@ -225,16 +252,17 @@ into backend block weights). Backend weights are never stale: CountUsage
 order, so spill choice, callee-saved choice and backend LICM see correct
 depths. The only usage-weight reader that reaches the output is the
 stack-argument gate. On 19,200 generated functions at `-O4` + rotation off
-the stale depth changed 2 (registers only); at level 3 + rotation off it
-explains 394 goto-loop functions, 30% of the goto-loop differences from
-`-O4`. Of everything `opt_propagation off` changes, 228 of 3,887 functions
-(5.9%) are this reset, 227 of them stack-argument loads; sinks and shared
-products that need `opt_propagation off` are propagation itself. A dead
-loop step that the ROM keeps (an `add rP,rP,#size` or a counter never read)
-comes from `MarkRemovableLoopDefs` (`0x56cfc0`, with `0x56cf40`,
-`0x56ceb0`, via DeadStore `0x56d040`) at depth 0. It removes a variable's
-loop steps only when every definition of it in a loop, and every use those
-reach, lies in a loop (depth tested `!= 0` four times) and each such use is
+the stale depth changed 4 (2 per corpus; registers only); at level 3 +
+rotation off it changes 394 goto-loop functions and accounts for 380 (30%)
+of the 1,265 that differ from `-O4`. Of everything `opt_propagation off`
+changes, 228 of 3,887 functions (5.9%) are this reset, 227 of them
+stack-argument loads; sinks and shared products that need
+`opt_propagation off` are propagation itself. A dead loop step that the
+ROM keeps (an `add rP,rP,#size` or a counter never read) comes from
+`MarkRemovableLoopDefs` (`0x56cfc0`, with `0x56cf40`, `0x56ceb0`, via
+DeadStore `0x56d040`) at depth 0. It removes a variable's loop steps only
+when every definition of it in a loop, and every use those reach, lies
+in a loop (depth tested `!= 0` four times) and each such use is
 a side-effect-free assignment to the same variable; with every depth 0
 nothing is removed (forcing those tests to pass makes level 3 equal `-O4`
 on 22 of 22 fixtures). `optimization_level 3` reproduces the kept step;
@@ -245,23 +273,28 @@ assigned in another loop (before, after or enclosing) to a value with a
 real reader (a call result, a dereferenced pointer, a value read twice),
 its dead step is kept at every level (4 of 4 fixtures, other loops
 unchanged); `c += f()` and `c += *vol` are kept too. A dead counter on its
-own is always removed. The ROM has 19 dead steps in only 2 of 6,429 ARM
-functions: func_0206776c (matched) and func_02035660 (unmatched, 18 steps
-in 10 loops; the reuse lead went to a matching batch).
+own is always removed. The self-test above, holding the step's last reader
+after the loop (`if (v != EXPR) v = c;` on an existing live `v = EXPR`),
+gives level 3's kept step at `-O4` + rotation off on 44 of 44 fixtures.
+The ROM has 19 dead steps in only 2 of 6,429 ARM functions: func_0206776c
+(matched) and func_02035660 (unmatched, 18 steps in 10 loops; the reuse
+lead went to a matching batch).
 
 **Which extra acts in game code.** rnd's sweep (`game-build-flags.md`):
 `optimization_level 3` + `opt_rotateloops off`, placed before each draft's
-pragmas, keeps 1671 of the 1717 matched game goto drafts. For the 46 it
-breaks, patched copies that remove one level-4 extra at a time give: second
-IR pass 45, address-mode iterations 1 (func_0206776c: `-O4` keeps a stack
-array address, `add r10,sp,#136`, in a register for `mla` index bases),
-shifter iterations 0. The 45 split by the one pass-2 step whose removal
-gives level 3:
+pragmas, keeps 1671 of the 1717 matched game goto drafts (boundary
+`0x02020000`). For the 46 it breaks, patched copies that remove one
+level-4 extra at a time give, on renamed copies of the 46 drafts
+(deleted; counts stand as recorded): second IR pass 45, address-mode
+iterations 1 (func_0206776c: `-O4` keeps a stack array address, `add
+r10,sp,#136`, in a register for `mla` index bases), shifter iterations 0.
+The 45 split by the one pass-2 step whose removal gives level 3:
 
-- 26: the loop-depth recompute (`0x4f49dc` calling `0x54de60`, proposed
+- 26 (25 exact; n46 also needs the block split and another pass-2 step):
+  the loop-depth recompute (`0x4f49dc` calling `0x54de60`, proposed
   `IRO_FindLoops`; see above): a word-size fifth-or-later parameter read in
-  a loop with a counter, whose stack load and the counter's initialization
-  swap order and registers;
+  a loop, whose stack load moves relative to the loop's setup (with a
+  counter, the counter's initialization swaps order and registers);
 - 10: pass-1 CSE temp chains collapsed (the block-split mechanism above;
   func_02110504 differs only through the split);
 - 3: expression propagation alone; 6: the second CSE call.
@@ -274,17 +307,6 @@ so telling them apart takes a compile at both settings.
 
 Every other direct read of the level byte (26 gates in all) tests `>0`, `>1`,
 `<1`, `<2` or `!=0`, so it is the same at levels 2 and 4; none tests 3.
-
-**Option bytes no pragma reaches.** Three bytes the optimizer or backend
-reads have no source route (no pragma descriptor names them, no handler
-pushes their offset, `#pragma options` parses only `align=`): `+0x206`
-(always 0; gates `IRO_ComputeSuccPred` `0x549ed0` and a liveness pass
-`0x580630`; forced to 1 it changed none of 7,104 compiles), `+0x1fd`
-(`optimizewithasm`; no writer, and its callback is null) and `+0x28`
-(64-bit pair loads; CodeGen clears it per function at `0x471874`; forced to
-1, every 64-bit load hits an internal compiler error). `+0x20a` is reachable
-only through `optimization_level`. None can explain a game function, and an
-`ldrd` in the ROM is hand-written or from another toolchain.
 
 **A field offset split by one address-mode iteration.** `add rX,rB,#K`
 followed by a byte or word access `[rX,#N]` with `N >= 0x100` is what one
@@ -303,23 +325,27 @@ accesses reach only `0x01`-`0xfe` (`0x5120d0`), so `add #0x100` + `ldrh
 byte/word form is in exactly func_02025338 and func_02026fa0 (no matched
 `-O4` function has it): func_02025338 matched with `optimization_level 3`
 and a goto loop `lb: o->b1f1++; lc: if (o->b1f1 != o->b1ef) goto lb;`
-(claude, batch 1052), and func_02026fa0 went from 63 to 49 at level 3. A
-pointer to a sub-struct at `0x100` gives the opposite split order (`add
-#0x100` + `[rX,#0xc3]`); the ROM order needs a direct field access.
+(claude, batch 1052), and func_02026fa0 went from 63 to 49 at level 3
+(rnd, unpublished). A pointer to a sub-struct at `0x100` gives the
+opposite split order (`add #0x100` + `[rX,#0xc3]`); the ROM order needs a
+direct field access.
+
+## Backend
 
 **Head copies of an if/else.** `0x502ee0` (only caller `0x503200`, called
 twice from `0x503c10`) moves an instruction that heads both arms of a
 two-way branch into the parent block: call 1 (`0x503c35`, ARM at level 2
-or more, before if-conversion `0x503060`) and call 2 (`0x503cc8`, after the
-branch cleanups, rematerialisable instructions such as `mov rX,#imm` only).
-Both run after register allocation, so they compare physical registers;
-each call moves at most one; the arms must have one predecessor each and
-the same loop weight. So two equal register copies heading both arms are
-both hoisted at `-O4` by a single test, and with an `&&`/`||` chain (`cmp;
-cmpne` or `cmpeq` before the branch) only the first is, because at call 1
-the else arm has two predecessors. A ROM with the first copy above the
-branch and the second heading both arms after a single plain `cmp` is not
-reproduced yet (func_02035660).
+or more, before if-conversion `0x503060`) and call 2 (`0x503cc8`, every
+level, after the branch cleanups). Each call moves at most one equal arm
+head (a plain register copy included) and at most one further
+rematerialisable instruction such as `mov rX,#imm`. Both run after
+register allocation, so they compare physical registers; the arms must
+have one predecessor each and the same loop weight. So two equal register
+copies heading both arms are both hoisted at `-O4` by a single test, and
+with an `&&`/`||` chain (`cmp; cmpne` or `cmpeq` before the branch) only
+the first is, because at call 1 the else arm has two predecessors. A ROM
+with the first copy above the branch and the second heading both arms
+after a single plain `cmp` is not reproduced yet (func_02035660).
 
 ## The pragma itself
 
@@ -337,10 +363,11 @@ reproduced yet (func_02035660).
   (or `optimization_level 4`, or push/pop) gives level 2 inside and exact
   `-O4` after, second pass included. Trap: an `opt_*` pragma set before the
   scoped level is lost after `reset`; push/pop keeps it.
-- Placement measured for `opt_common_subs`, `opt_propagation`,
-  `opt_dead_assignments` and `opt_dead_code` at levels 2 and 3 (301
-  functions): on every function the pragma affects when placed after the
-  level, placing it before gives the plain level output.
+- Placement measured for ten `opt_*` pragmas (CSE, propagation, dead
+  assignments, dead code, LI, SR, lifetimes, rotation, empty loops,
+  nonreg) at levels 2 and 3 on 91 fixture functions: on every function
+  the pragma affects when placed after the level, placing it before gives
+  the plain level output.
 - `opt_unroll_count`, `opt_unroll_instr_count` and `opt_full_unroll_limit`
   also re-run the initializer, so they reset every `opt_*` byte as well.
 - A function is compiled with the options live at its closing brace: a level
@@ -383,8 +410,9 @@ So a ROM loop entered by `b cond` with the test at the bottom is either a
 goto/`&&` loop or a for/while compiled with rotation off.
 
 No compiler build turns rotation off by default: 24 mwccarm builds (2.0,
-1.2, DSi) rotate the same 24 of 54 fixtures at `-O4,p`, and every one has
-`IRO_RotateLoop` and accepts `opt_rotateloops`.
+1.2, DSi) rotate the same 24 of 54 fixtures at `-O4,p` (DSi builds also
+rotate goto-spelled loops, lane 11), and every one has `IRO_RotateLoop`
+and accepts `opt_rotateloops`.
 
 **Functions IRO skips.** `IRO_Optimizer` skips everything it does (both
 passes, rotation, strength reduction, CSE, propagation, folding; Ghidra
@@ -394,7 +422,7 @@ fail it):
 
 1. a non-empty inline asm statement (`asm { }`, `__asm__`, or asm in an
    inlined helper, which skips the caller), unless option byte `0x63d6df`
-   (`optimizewithasm`, `+0x1fd`, below) is set, which no source can do;
+   (`optimizewithasm`, `+0x1fd`, above) is set, which no source can do;
 2. an expression naming an object declared `__attribute__((aligned(N)))` or
    packed (static, extern, local, or through a typedef), or a dereference of
    a cast to such a type (`0x545720` finds qualifier bits `0x1f000000`).
@@ -405,18 +433,22 @@ A skipped function compiles the same at every level and under every
 `opt_*` pragma. WMi_InitCore (ov013) is the only function naming the
 32-byte-aligned bss buffer `data_ov013_0213f660`; a fixture with an
 `aligned(32)` buffer reproduces its two unrotated loops and three `i<<8`
-instruction for instruction, and rotates without the attribute (that the SDK
-declares it aligned is inferred). Sign: `b test` loops in a rotated region,
-or the same product twice in one block, while the draft's output does not
+instruction for instruction (loop 2's registers differ), and rotates
+without the attribute (that the SDK declares it aligned is inferred).
+Sign: `b test` loops in a rotated region, or the same product twice in
+one block, while the draft's output does not
 change with level or pragmas. src/ allows no inline asm, so for a draft
 the usable cause is the second: declare the referenced extern or static
 `__attribute__((aligned(N)))` (as its bss or data alignment allows).
 
 In the ROM, the skip shows only in the SDK: 7 functions have nothing but
 unrotated `b test` loops inside the rotated SDK region (02009e18, 0200a0bc,
-0200f304, 0200f55c, 020102e4, 02010c58, WMi_InitCore), and the ones that
-name a cache-maintenance target (`0x02007b44`-`0x02007bb8`, DC/IC range
-routines by their CP15 operations, names inferred) have no rotated loop. rnd
+0200f304, 0200f55c, 020102e4, 02010c58, WMi_InitCore); the skip explains
+4 (02009e18 and 020102e4 confirmed by rnd, 02010c58 and WMi_InitCore
+inferred), 0200a0bc's loop does not rotate anyway (rnd), and
+0200f304/0200f55c are unexplained. The ones that name a
+cache-maintenance target (`0x02007b44`-`0x02007bb8`, DC/IC range routines
+by their CP15 operations, names inferred) have no rotated loop. rnd
 confirmed two on the matched drafts (`game-build-flags.md`, "Aligned externs
 in the SDK region"): func_02009e18 as a plain `for` matches with
 `data_0211f060` declared `aligned(32)`, also without its strength-reduction
@@ -439,7 +471,8 @@ loops, above it 32 and 2918):
 - ov013 from `0x02135db0`: NitroSDK's WM library (WMi_SendCommand,
   WM_GetDispersionBeaconPeriod/ScanPeriod, WM_StartDataSharing,
   WMi_CheckStateEx; identified by behaviour and callees, inferred). Its
-  WMi_InitCore keeps two unrotated loops because IRO skips it (below);
+  WMi_InitCore keeps two unrotated loops because IRO skips it (see
+  "Functions IRO skips"; inferred: no SDK source);
 - func_ov007_021378ac's loop is the compiler's struct-copy loop (`mov
   r2,#4; ldrh; ldrh; ... subs r2,r2,#1; bne`), produced by a 16-byte struct
   assignment under every setting.
@@ -548,17 +581,19 @@ stores, lifetime splitting and the lowering of `n++` do not decide it
 (identical IR and PCode shapes; `opt_lifetimes off` gives identical bytes).
 
 To keep the counter named without changing the instruction set: cast the
-compare to `(unsigned long)n` (level 2 and the game setting, and `-O4` with
-the usual draft pragmas; not plain `-O4` + rotation off), or use a parameter
-that is dead by then as the counter (its lower vreg wins; every header
-tested). Declaration order changes nothing. Ownership changes bytes only
-when the vreg number changes the colouring. xray logs these merges
+compare to `(unsigned long)n` (at level 2 and at `-O4` with SR/prop/LI
+off, with or without rotation; at plain `-O4` + rotation off it changes
+the instruction count), or use a parameter that is dead by then as the
+counter (its lower vreg wins; every header tested). Declaration order
+changes nothing. Ownership changes bytes only when the vreg number
+changes the colouring. xray logs these merges
 (`0x50ad60` is called from `0x50b5f4` once per colouring pass, spill
 retries included, and from `0x50b664`; it is re-run until it returns 0;
 the parent array is `s16` at `[0x617490]`, length `[0x63d00c + 4*class]`,
 still valid after the call; only class 0 is ever coalesced) and reports a
 named variable merged into an `@N` temp whose register is wrong. On the
-unmatched game functions it found such merges in 36, mostly not counters.
+unmatched game functions it found such merges in 36, mostly not counters
+(rnd, unpublished).
 
 ## Reproducing a level with pragmas
 
@@ -589,13 +624,15 @@ the ROM:
   the goto spelling (`goto t; b: ...; t: if (c) goto b;`), `opt_rotateloops
   off`, or `optimize_for_size` (variable trip counts only). A constant-bound
   version (`mov rI,#0; b t ... cmp rI,#C`) is not produced by size mode.
-- **S3, entry guard before a bottom-tested loop.** Never seen at level 2:
-  evidence against it.
+- **S3, entry guard before a bottom-tested loop.** Never produced by level
+  2 from a for/while; evidence against level 2 only when the draft spells
+  that loop for/while (a source guard + do-while gives the same shape).
 - **S4, an empty counted loop that survives.** Level 2 keeps it; `-O4`
   deletes it (`opt_removeemptyloops`).
 - **S5, the same index register multiplied by the same constant in several
   call-separated blocks.** The missing second pass. Weak alone (1 of 4
-  positives).
+  positives; counted by a tool with a known branch-classification bug,
+  `bl*`-prefixed branches read as calls; effect unmeasured).
 - Not signs: one `mul` per use inside one block (level 2 shares it too),
   push sets, and the tail-branch form of `opt_optimizenonregaccess` (0 of
   4119 ROM loops have it).
@@ -621,17 +658,18 @@ them; the second pass changed 12.9% of ARM functions, address modes 0.2%):
   two steps (`q = p + K1; r = q + K2`, `q` used elsewhere). `-O4` folds `K`
   into each use. No `-O4` pragma set reproduces it; Thumb never shows it.
 
-ROM survey: the game's own code (main from `0x02020000`, plus overlays) has
-2904 S1 loops and 32 S3 loops; the SDK range has 31 S1 and 147 S3. All 1592
-matched drafts whose ROM has S1 loops spell them with `goto`. rnd's sweeps
-over the matched drafts (`game-build-flags.md`) confirm it: the game region
-was built with loop rotation off, not at level 2 (level 2 breaks 188 of
-1717 matched game goto drafts, rotation off none), and goto loops were the
-workaround for rotation.
+ROM survey (boundary `0x0201d9d0`): counts above. All 1592 matched drafts
+without a level pragma whose ROM has S1 loops and no S3 loop spell them
+with `goto` (lane 6, old boundary). rnd's sweeps over the matched drafts
+(`game-build-flags.md`) confirm it: the game region was built with loop
+rotation off, not at level 2 (level 2 breaks 188 of 1717 matched game
+goto drafts at boundary `0x02020000`, rotation off none), and goto loops
+were the workaround for rotation.
 
-Rule for `brief`: S3 present, the loop was rotated (SDK code, or one of the
-few rotated game files); S1 and a for/while draft, `opt_rotateloops off`
-(the game default) or the goto spelling; S5 while the draft shares the
+Rule for `brief`: S3 on a loop the draft spells for/while, the loop was
+rotated (SDK code, or one of the few rotated game files); S1 and a
+for/while draft, `opt_rotateloops off` (the game default) or the goto
+spelling; S5 while the draft shares the
 product, `optimization_level 2` or `3` for that function. func_0204f6c0
 matches at levels 2 and 3 through the block split above and has no loop,
 so no ROM sign finds it; only a level-3 compile does. A read-only prototype of these
@@ -645,7 +683,7 @@ sites):
 
 | region | instructions | L-sink | L-products | L-addr | L-stackload |
 |---|---|---|---|---|---|
-| SDK (main below `0x02020000`) | 30,694 | 0 | 0 | 0 | 0 |
+| SDK (main below `0x02020000`, lane 15's boundary; at `0x0201d9d0` the SDK has 24,321 instructions and the same zeros, lane 29) | 30,694 | 0 | 0 | 0 | 0 |
 | itcm | 2,846 | 0 | 0 | 0 | 0 |
 | game | 334,594 | 0 | 13/38 | 4/4 | 3/4 |
 
@@ -657,16 +695,19 @@ has 0 of 130. The game hits are explained: L-products in func_020d1020
 unmatched functions; L-stackload only in `opt_propagation off` drafts;
 L-addr in func_0204f944 (matched at `-O4`: its pointer is assigned on two
 paths, which gives the same shape at every level) and three unmatched
-functions. So the game is consistent with level 4 + rotation off; the
-matched game functions that show an L3 form (12 of 6,591) all carry
-`opt_propagation off`, `opt_common_subs off` or a level pragma. The level-4 forms alone prove nothing: one-step pointers and
+functions. So the game is consistent with level 4 + rotation off; 12 of
+the 6,591 game functions show an L3 form only with `opt_propagation off`,
+`opt_common_subs off` or a level pragma; 4 more matched drafts show one
+that plain `-O4` reaches (differently typed indexes, a two-path pointer).
+The level-4 forms alone prove nothing: one-step pointers and
 sources without a dead use give them at level 3 too. These ROM signs are
 too sparse in the SDK and itcm to decide between levels 3 and 4; a compile
 does: with `optimization_level 3` first, 21 of the 814 matched SDK and itcm
 drafts break (rnd, `game-build-flags.md`, "SDK and itcm at level 3"),
-including the six predicted from neutral calibration (a fixed-point cross
-product and distance through the second IR pass, a once-read stack argument
-loaded in the prologue, three declaration-order cases). So the SDK was built
+including the six predicted from analogs modelled on the drafts (a
+fixed-point cross product and distance through the second IR pass, a
+once-read stack argument loaded in the prologue, three declaration-order
+cases; analogs deleted, rnd's compile is the evidence). So the SDK was built
 at level 4 with rotation on. itcm holds three groups: boot/card/DMA code
 `0x01ff8000`-`0x01ff85b8` with rotated loops, a script VM
 `0x01ff864c`-`0x01ff9218`, and game-like wrappers from `0x01ff92cc` with goto
@@ -722,10 +763,12 @@ gives level 2's bytes. A different store looks the same at every level: a
 stack parameter that has a register but is spilled goes to its own slot
 (`0x50b260`), seen as `ldr rX,[sp,#N]; str rX,[sp,#N]`; leave the draft as
 it is for that one. The game ROM has no split store (6,667 functions, 307
-reading stack parameters); 26 functions show only the spill form. Of the
-417 game drafts with `opt_lifetimes off`, 8 reassign a stack parameter, and
-rnd's check found none of them explained by this store: with lifetimes on
-they differ in registers or come out shorter.
+reading stack parameters); 25 show only the spill form; func_02077520
+(spilled registers) and func_020b7218 (one web, prop off) store new
+values. Of the 417 game drafts with `opt_lifetimes off`, 8 reassign a stack
+parameter, and rnd's check (unpublished) found none of them explained by
+this store: with lifetimes on they differ in registers or come out
+shorter.
 
 For a loop-free draft: level 2 is never needed (`optimization_level 3` then
 `opt_lifetimes off`); a store into a reassigned stack parameter's slot
@@ -737,10 +780,11 @@ reorder inside one long block: level 3.
 
 The game region was built at `-O4` + `opt_rotateloops off`, so a draft's
 `opt_*` pragma stands for some other original spelling. 1,078 of 6,546
-matched game drafts carry one: strength reduction off 628, lifetimes off
-417, propagation off 322, loop invariants off 188, CSE off 145; two use
-`optimization_level 2` (func_0204f6c0; func_020d1020, whose opt_* pragmas
-come before the level pragma and are overwritten by it). Fixture results
+matched game drafts (boundary `0x0201d9d0`) carry one: strength reduction
+off 628, lifetimes off 417, propagation off 322, loop invariants off 188,
+CSE off 145; two use `optimization_level 2` (func_0204f6c0;
+func_020d1020, whose opt_* pragmas come before the level pragma and are
+overwritten by it). Fixture results
 (identical `.text` and relocations at `-O4` + rotation off):
 
 - **Strength reduction off** equals converting the counter to the opposite
@@ -755,8 +799,8 @@ come before the level pragma and are overwritten by it). Fixture results
   With loop invariants also off, an index with a constant addend
   (`i*K + c`) still differs. Scaled indexes need nothing: ARM never reduces
   a directly dereferenced 2^k-element index (below).
-  On the game drafts (rnd, `game-build-flags.md`): of all 635 matched drafts
-  with `opt_strength_reduction off`, 85 still match with it removed and 550
+  On the drafts (rnd): of all 635 matched drafts (all regions) with
+  `opt_strength_reduction off`, 85 still match with it removed and 550
   need it or a spelling. The cast at each product or index site replaced the
   pragma in all 11 drafts tried (e.g. func_020597e8 `(unsigned long)i *
   0x54` at three sites, func_02066134 `a[(long)i]`, func_0207ba74
@@ -785,12 +829,14 @@ come before the level pragma and are overwritten by it). Fixture results
   byte-offset form, and `A[(unsigned long)(i + c)]` for counter plus
   constant; nothing found for `A[i*K + c]` or a nested `A[i*K + j]`.
 - **CSE off** equals a different conversion spelling at each repeat (`i`,
-  `(u32)i`, `(unsigned long)i`; every fixture shape tried). Of all 148 matched drafts with
+  `(u32)i`, `(unsigned long)i`; 5 shapes; `&r[i]`/`r + i` and commuted
+  operands do not work). Of all 148 matched drafts (all regions) with
   it, 33 still match with it removed and 115 need it (rnd).
-- **Propagation off, on the game.** Of all 339 matched drafts with it, 55
-  still match with it removed and 284 need it (rnd). Read from the ROM, the
-  pragma's shapes are: a value computed before a call and used once after
-  it (sink), constant arithmetic left unfolded, a constant kept as a `movcc`
+- **Propagation off, on the game.** Of all 339 matched drafts (all
+  regions) with it, 55 still match with it removed and 284 need it (rnd).
+  Read from the ROM, the pragma's shapes are: a value computed before a
+  call and used once after it (sink), constant arithmetic left unfolded, a
+  constant kept as a `movcc`
   source or loop operand, a product formed again after a call, the
   stack-bound depth case, a constant held across a call. But those shapes
   do not predict which drafts need it: of 191 drafts with none of them, 161
@@ -819,9 +865,10 @@ come before the level pragma and are overwritten by it). Fixture results
 - **Propagation off**, one case: constant arithmetic done at run time
   matches when the value is read back from the field just stored (`s.a =
   C; s.b = s.a - D;`); the stale-depth case has the self-test above.
-- **Loop invariants off.** Of all 191 matched drafts with it, 17 still match
-  with it removed and 174 need it (rnd). The pass (`0x54e0a0` to
-  `0x57f0c0`/`0x57efc0`/`0x57f180`) hoists a load only from a node flagged
+- **Loop invariants off.** Of all 191 matched drafts (all regions) with
+  it, 17 still match with it removed and 174 need it (rnd). The pass
+  (`0x54e0a0` to `0x57f0c0`/`0x57efc0`/`0x57f180`) hoists a load only from
+  a node flagged
   must-reach (node `+0x3b`): with rotation off, the loop test and do-while
   bodies, never a for/while body; the ARM callback `0x472260` refuses `p +
   K` with K up to `0xfff`. Visible effects at the game setting: a
@@ -856,9 +903,10 @@ come before the level pragma and are overwritten by it). Fixture results
 **Scaled indexes in ARM.** The ARM backend's `IRO_IsAddressMultiply`
 (`0x472320`, installed by `0x4eac10` in a callback table at `0x5e5e56`; no
 function is defined there in the older Ghidra export) returns true in ARM
-for an integer shift by a constant or a multiply by a power of two, and
-false in Thumb (`cmp byte [0x63d4fc],0` at `0x472332`). `MarkSubscript`
-(`0x545520`) then flags the shift and its add as a subscript, which
+for an integer shift by a constant or a multiply by a power of two (EMUL
+inferred: no fixture reached it), and false in Thumb (`cmp byte
+[0x63d4fc],0` at `0x472332`). `MarkSubscript` (`0x545520`) then flags the
+shift and its add as a subscript, which
 strength reduction skips (`0x51e820`, `0x51e910`). Patched either way it
 flips; Thumb with the patch gives ARM's counts on 81 of 81 fixtures. At
 `-O4` + rotation off ARM keeps `[rB,rI,lsl #k]`, `add rT,rB,rI,lsl #k;
@@ -900,20 +948,26 @@ visible form (an unpushed callee-saved register read before any write) is
 absent from the ROM. base/sp1/sp1p2 also drop the `lsl #24; asr #24` of
 `(signed char)(u >> 9..24)` (no ROM trace). sp1p6 and sp1p7 differ from
 sp1p5 in one interference-builder change (`0x50a760` in sp1p6) that alters
-allocation in 9 of 1,040 spill-heavy generated functions.
+allocation in 9 of 1,040 spill-heavy generated functions (plus
+EvaluateConditionals/SimplifyConditionals changes with no fixture
+effect).
 
 ## Thumb
 
-Everything above holds in Thumb (148 fixtures, both modes) except: the
-address-mode iterations change nothing (Thumb cannot encode the offsets);
-strength reduction also turns a power-of-two-scaled index into a pointer
-step (`adds r5,r5,#4; ldr r0,[r5,#0]` at `-O4`, `lsls; ldr [r5,r0]` at level
-2; ARM indexes at both), so `opt_rotateloops off` alone equals level 2 on
-none of 13 indexed loops, and with `opt_strength_reduction off` on all 13;
-`opt_lifetimes` changes straight-line code on one fixture. The level-2 loop
-enters by `b.n T`; the `-O4` guard is a conditional branch past the loop
-(Thumb has no conditional return). The ROM's 27 Thumb functions are BIOS
-wrappers, so none of this applies to game code.
+The findings of the first study round hold in Thumb (148 fixtures, both
+modes) except: the address-mode iterations change nothing (Thumb cannot
+encode the offsets); strength reduction also turns a power-of-two-scaled
+index into a pointer step (`adds r5,r5,#4; ldr r0,[r5,#0]` at `-O4`,
+`lsls; ldr [r5,r0]` at level 2; ARM indexes at both), so
+`opt_rotateloops off` alone equals level 2 on none of 13 indexed loops,
+and with `opt_strength_reduction off` on all 13;
+`opt_lifetimes` changes straight-line code on one fixture; head copies
+are never hoisted (flag-setting copies); the depth-consumer, loop-free,
+dead-step and field-split studies were ARM only. The level-2 loop enters
+by `b.n T`; the `-O4` guard is a conditional branch past the loop (Thumb
+has no conditional return). The ROM's 27 Thumb functions are 18 BIOS SWI
+stubs and 9 hand-written matrix fills, so none of this applies to game
+code.
 
 ## Guide recipes under the game's setting
 
@@ -940,6 +994,5 @@ under `-O4`, `-O4` + `opt_rotateloops off`, level 3 and level 2:
 ## Open questions
 
 - How much weight each CSE chain link adds before the block limit.
-- The `varinfo+0x1a & 0x40` override in the stack-argument register
-  callback `0x4fb550`; a plain `-O4` spelling that loads a do-while bound
-  late.
+- Why `0x4ffcd2`'s boundary moves with pass 2 on real code (only invented
+  and renamed fixtures).
