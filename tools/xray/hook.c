@@ -23,7 +23,8 @@
  * xray.py:
  *   F name                       function (once per coloring pass)
  *   P class nreal nvirt k volmask spill-round next reg:state...
- *   B index                      basic block
+ *   B index succ...              basic block (coloring pass: then its
+ *                                successors' indexes; none for an exit)
  *   I ptr hdr                    pcode (hdr: its 0x2e header bytes, hex)
  *   A kind class effect reg val  pcode argument
  *   N vreg flags cost degree obj name: neighbours
@@ -232,8 +233,15 @@ static void dump_graph(void) {
 	putc_('\n');
 
 	for (b = pcbasicblocks; b; b = *(u8 **)b) {
+		u8 *l;
 		puts_("B ");
 		putd(*(s32 *)(b + 0x1c));
+		/* successors: edge list at block +0x10 (+4 next edge, +0x10
+		 * the successor block; 0x4f7b30 walks it for liveness) */
+		for (l = *(u8 **)(b + 0x10); l; l = *(u8 **)(l + 4)) {
+			putc_(' ');
+			putd(*(s32 *)(*(u8 **)(l + 0x10) + 0x1c));
+		}
 		putc_('\n');
 		for (pc = *(u8 **)(b + 0x14); pc; pc = *(u8 **)pc) {
 			s32 argc = *(s16 *)(pc + 0x2c), a;
@@ -517,6 +525,7 @@ void xray_sched(void *block) {
 }
 
 /* Each scheduling decision (every pick, with its ready candidates):
+ *   V live limit                 the pressure test's two counts, then
  *   K cycle pressure chosen: pcode/latest/uncovers/height/rank/press ...
  * pressure 1 = register pressure is high and the pick is by the press
  * estimate (0x4fea30, lower first); otherwise by deadline (latest <=
@@ -545,6 +554,13 @@ u8 *xray_select(u8 *head, u32 counter) {
 			ready++;
 	pressure = coloring_flag && (high_pressure() & 0xff);
 	if (ready > 0) {
+		/* V live limit: 0x616680 / 0x61667c, which high_pressure
+		 * compares (limit <= live; pikmin lane 98) */
+		puts_("V ");
+		putd(*(s32 *)0x616680);
+		putc_(' ');
+		putd(*(s32 *)0x61667c);
+		putc_('\n');
 		puts_("K ");
 		putd(counter);
 		putc_(' ');
