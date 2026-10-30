@@ -30,7 +30,7 @@ extern s32 _s32_div_f(s32, s32);
 extern s32 func_02090f08(void);
 extern void *func_02090f8c(void);
 extern s32 func_02090f60(void);
-extern u32 func_020d70e0(Cr *, u32);
+extern u16 func_020d70e0(Cr *, u32);
 extern Q *func_01ffa034(Q *, void *, s32, Q *);
 
 #define W(a, v) (*(vu32 *)(a) = (v))
@@ -66,7 +66,7 @@ void func_020d52e0(S *s)
     u32 xl;
     u32 yal;
     s16 xx;
-    u32 col;
+    u16 col;
     u32 xrl;
     u32 w0;
     u32 w1;
@@ -114,7 +114,7 @@ void func_020d52e0(S *s)
         if (m < a) {
             a = (s32)((u32)sc * (u32)m);
         } else {
-            a = a * sc;
+            a = (s32)((u32)sc * (u32)a);
         }
         sc = a / 4096;
         limx = _s32_div_f(0x101000, sc);
@@ -211,11 +211,11 @@ ob:
     q.s[3] = xr;
     q.s[7] = ya;
     c3 = col;
+    o = out;
     rc2 = func_02090f8c();
     oe = func_01ffa034(&q, rc2, func_02090f60(), out);
     W(0x4000500, 1);
     if (oe != out) {
-        o = out;
         do {
             j = 0;
             goto emit_check1;
@@ -242,10 +242,10 @@ ob:
         q.c[3] = c3;
         q.s[3] = xr;
         q.s[7] = sy;
+        o = out;
         rc2 = func_02090f8c();
         oe = func_01ffa034(&q, rc2, func_02090f60(), out);
         if (oe != out) {
-            o = out;
             do {
                 j = 0;
                 goto emit_check2;
@@ -274,10 +274,10 @@ ob:
         q.c[3] = col;
         q.s[3] = xr;
         q.s[7] = yb;
+        o = out;
         rc2 = func_02090f8c();
         oe = func_01ffa034(&q, rc2, func_02090f60(), out);
         if (oe != out) {
-            o = out;
             do {
                 j = 0;
                 goto emit_check3;

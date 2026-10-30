@@ -14,14 +14,14 @@ void func_020f2d3c(u32 idx)
     u8 v;
     u8 k = 1;
     u8 m;
-cond:
-    if (k >= 0xff) goto done;
+    goto cond;
+body:
         i = 0; z = i;
         mn = 0x100;
         goto c1;
     b1:
         if (func_020f28a0(mask, i, z, (void *)z) != 0) {
-            v = func_020f21b8(i)->b2;
+            v = func_020f21b8(i)->b2 & 0xff;
             if (v >= k) { if (v < mn) mn = v; }
         }
         i++;
@@ -43,7 +43,8 @@ cond:
             data_0211e482[idx] = k;
         }
     k++;
-    goto cond;
+cond:
+    if (k < 0xff) goto body;
 done:
     if (data_0211e482[idx] == -1) data_0211e482[idx] = k - 1;
 }

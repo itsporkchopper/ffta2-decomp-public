@@ -1,3 +1,4 @@
+#pragma optimization_level 3
 #include "types.h"
 #pragma opt_propagation off
 
@@ -68,6 +69,7 @@ void func_020b3208(S *self, T *o, C *p)
     s32 px;
     s32 t14;
     u8 *cnt;
+    u8 *q;
     s32 maxB;
     s32 maxA;
     Cb cb;
@@ -91,12 +93,13 @@ void func_020b3208(S *self, T *o, C *p)
     idx = 0;
     self->f36 = 0;
     self->f3c = 0xffff;
-    cnt = &self->f36;
     maxA = p->f34;
     maxB = p->f38;
     row = 0;
     goto rowcond;
 rowbody:
+    q = (u8 *)self + 0x24;
+    cnt = q + 0x12;
     b.x = self->f1c + a.x;
     col = 0;
     goto colcond;
@@ -105,8 +108,8 @@ colbody:
     t14 = o->f96 * row;
     px = o->f94 * col;
     if (func_020a4d00(&a, &b) == 0) goto step;
-    func_020b1708((u8 *)self + 0x24);
-    if (cb(o->f84, (u8 *)self + 0x24, &c, idx) == 0) {
+    func_020b1708(q);
+    if (cb(o->f84, q, &c, idx) == 0) {
         (*cnt)++;
         goto next;
     }
@@ -117,7 +120,7 @@ colbody:
     HW_PUSH[0xb] = px;
     HW_PUSH[0xb] = t14;
     HW_PUSH[0xb] = 0;
-    func_020b13b4((u8 *)self + 0x24, &c, (s16)px, (s16)t14, 0x1000);
+    func_020b13b4(q, &c, (s16)px, (s16)t14, 0x1000);
     HW_PUSH[1] = 1;
     if (maxB < c.f38) {
         maxB = c.f38;
@@ -132,7 +135,6 @@ colbody:
 step:
     b.x = b.x + o->f94;
 next:
-    cnt = &self->f36;
     col++;
     idx++;
 colcond:
