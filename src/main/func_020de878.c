@@ -23,7 +23,7 @@ static inline void setb(Child *c, u32 v)
 void func_020de878(Obj *o, s32 flag)
 {
     u32 i;
-    u8 z;
+    s8 z;
     u8 one;
     u32 t;
 
