@@ -109,8 +109,7 @@ runs, so turn both off to stop it.
   (fixtures): value unused, `x op= v` vs `x = x op v` on `o->f`
   (immediate offset), `p[3]`, `*p`, a global or stack field (not a
   bit-field), a register local with a variable operand (not s16 `>>=`);
-  `++x`/`x++`/`x += 1` (pointers: prop on); `y = (x = x op v)` vs
-  `x = x op v; y = x`.
+  `++x`/`x++`/`x += 1` (pointers: prop on).
 - Report to the integrator, do not work around: "X is not a symbol" (name
   plus original `bl` target); a trailing `add sp; pop` or lone `bx lr`
   listed as its own symbol (`tools/find_fragments.py --merge`); a
@@ -716,9 +715,10 @@ runs, so turn both off to stop it.
   folds into the `mla`; write the ROM's mla operand first.
   `#pragma opt_common_subs off` stops `smull` turning into `umull` + `mla`.
 - `+*&|^==!=`: int constant right, float left; else the costlier
-  operand goes right (const 0, load 1, call 4; ties keep order).
-  ROM costlier left: `t = X; t OP Y`; calls in separate statements
-  (`q = f(c); r = g();`); `x = y OP x` becomes `x OP= y`: write
+  operand goes right (const 0, load 1, call 4; tie: as is).
+  ROM costlier left: `t = X; t OP Y`. Calls run left-first in that
+  tree (argument calls first, all before its loads/store); else
+  `t = g();` first. `x = y OP x` is `x OP= y`: write
   `w2 = i + w` or `sa = r.d; sa += a;` (func_02034164); add into
   the other operand (`w += t; base += w/10;`).
 
