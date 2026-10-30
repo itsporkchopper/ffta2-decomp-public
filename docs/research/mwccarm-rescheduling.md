@@ -313,7 +313,7 @@ native code; no fresh positive runtime examples are claimed:
 |586cb0 / `586d30`|Registered halfword extension `0x15` (`iEXTH`) references logical-right-shift producer `0x33` (`iSHRI`) whose third operand has constant tag 2 and signed value greater than 16; `50b870` finds no intervening read of the producer's output. Construct copy `0x0e` at `586d24`, transfer the producer association, then delete the extension.|Producer/operand and exclusive dependency-interval facts; no local mode, coloring or Block-flag gate.|
 |5874b0 / `58750f`|Opcode `0x1d1` references producer `0x203`, whose destination/source differ, with no intervening definition of the tested source; replace with `0x1d6`.|Actual register identities and dependency interval.|
 |588ad0 / `588b2e`|Opcode `0x1d1` has flag `0x800` and destination absent from reverse liveness; replace with `0x21c` and preserve the specified metadata/flag.|Actual reverse-live bitmap; precedes 5874b0 in this opcode's chain.|
-|58d660 / `58d714`|Current store has condition `0x0e`, primary flag `0x80` clear and its required alias payload. Scan backward within the same owner; the first same-opcode candidate with positive native `58ce70` address-match result is detached. PCode and alias barriers can stop the scan, in the order below.|Actual flags, alias records and supported matcher result. Current store remains; one earlier instruction is deleted, without construction. Uncovered store/Thumb matching remains an explicit input.|
+|58d660 / `58d714`|Current store has condition `0x0e`, primary flag `0x80` clear and its required alias payload. Scan backward within the same owner; the first same-opcode candidate with positive native `58ce70` address-match result is detached. PCode and alias barriers can stop the scan, in the order below.|Actual flags, alias records and the mode/form matcher contract. Current store remains; one earlier instruction is deleted, without construction. Selected Thumb cases and remaining coverage limits are below.|
 |58dce0 / `58dd66`|Opcode `0x6d`, `0xf3` or `0xc0`, mode 2, references constant producer `0x81`; native split helper returns nonzero encodable part. Insert two same-opcode immediate operations, then delete original.|Producer/constant/encodability IR contract; full constructor metadata remains external.|
 |58dc90 / none|Coloring inactive, opcode `0x1e0` or `0x1e1`, and no conditional use before the next flag definition; change opcode to `0x1df`, add flag `0x200`, return success.|Closed local CFG has no list helper; scheduled bit is preserved.|
 
@@ -413,10 +413,34 @@ no constructor or alias/operand-metadata transfer in this callback.
 The alias-overlap contract and selected native ARM address comparisons are
 reused from their existing proofs. The corrected v6 duplicate-load wrapper is
 load-only; its rejection of a store does not supply a native store-matcher
-answer. Full Thumb and uncovered store/address forms remain external matcher
-inputs. Unmodeled forms must remain unknown rather than advancing the scan as
-though the matcher returned false. No new matcher model or runtime positive is
-claimed, and current IR/alias production and phase eligibility remain inputs.
+answer. Selected same-opcode Thumb store cases are established below; other
+Thumb/address forms remain outside that proof. Unmodeled forms must remain
+unknown rather than advancing the scan as though the matcher returned false.
+No new executable matcher model or runtime positive is claimed, and current
+IR/alias production and phase eligibility remain inputs.
+
+For Thumb mode, `58ce70` selects `58cbb0`. With both stores having opcode `0x20c`,
+`0x20d` or `0x20e`, the shared prefix first requires zero from the DEF query on
+the earlier store's base, then zero from crossed-memory query `58bdb0`. Their
+valid list/operand/alias inputs remain required. Stored-value registers are
+neither compared nor queried by that DEF check. After this prefix:
+
+| Same opcode | Native address comparison |
+|---|---|
+|`0x20c`|Both third-operand tags 2: equal base-register fields and equal 32-bit immediate payloads. Both tags 4: equal raw two-dword reference payloads through `58cb70`, with no additional base-register equality check. Other tag combinations return zero.|
+|`0x20d`|Equal base-register fields only; this branch does not compare third-operand tags or offsets.|
+|`0x20e`|The actual default path clears EAX and returns zero after the shared prefix.|
+
+All three descriptors have three operand slots, including the printed base-only
+`0x20d` form. The tag-4 payload comparison uses fields at PCode `+0x4c`/`+0x50`;
+these are distinct from alias metadata `+0x1c`. The crossing helper's alias
+checks use crossed instruction/current store arguments and their own valid
+alias domain; the outer scan's null-payload query skip does not remove those
+requirements. For valid completed same-opcode Thumb `0x20e` queries, the matcher
+therefore supplies no positive deletion match to `58d660`. This is a native
+zero result, independent of the load-only wrapper's store rejection. The audit
+closes these three native cases without extending that executable wrapper,
+auditing other Thumb arms or establishing new store runtime positives.
 
 Registration also invokes preprocessing `5871f0`, outside callback dispatch.
 For a block with flags mask `0x113` clear, a copy followed by an accepted
