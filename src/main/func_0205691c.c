@@ -1,3 +1,4 @@
+#pragma opt_rotateloops off
 #include "types.h"
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -120,7 +121,7 @@ b3:
                 r3++;
             }
 c3:
-            if (r3 < 8) goto b3;
+            if (!(r3 < 8)) goto n2; goto b3;
         } else {
             func_02009594(tmp, 0, 9);
             ip = r7 + r8;
