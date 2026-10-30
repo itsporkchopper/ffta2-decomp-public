@@ -581,8 +581,8 @@ runs, so turn both off to stop it.
   keep the other call result in its own local.
 - Bool returns: ne-first
   `switch (f()) { default: return 0; case 0: return 1; }`; eq-first
-  `static inline BOOL z(a) { return f(a, 6) == 0; }` or
-  `if (f() == 0) return 0; return 1;`.
+  `static inline BOOL z(a) { return f(a, 6) == 0; }` or, right after
+  an if/else join, `if (f() == 0) return 0; return 1;`.
 - Inlined bool helpers followed by `cmp #0`: `tst; movne 1; moveq 0`:
   `static inline chk(id) { return (f(id, 8) & M) != 0; }` (a local flag
   does not work); `cmp; moveq #1; movne #0`:
@@ -783,9 +783,9 @@ runs, so turn both off to stop it.
   leaving one inline.
 - A spilled param or local stored or reloaded at the wrong point: the
   value's narrow type. Params take the callers' types, all together
-  (`s16 x, s16 y, u8 fl`, func_020a67a4; `u8 y, u16 h`, func_020934d0;
-  func_020c9ae8, func_02102a88). Locals: u8 with a callee returning u8
-  (func_020b6b4c) or u8 callee params (func_02077520); each copy of an s8
+  (`s16 x, s16 y, u8 fl`, func_020a67a4; `u8 y, u16 h`, func_020934d0).
+  Locals: u8 with a callee returning u8 (func_020b6b4c) or u8 callee
+  params (func_02077520); each copy of an s8
   as s8 (func_ov003_021344f0); loaded fields' exact types (func_020c670c).
 - Stack traffic: a dead `str r0,[sp]` of a call result: `volatile` local
   plus a temp (`rr = f(); a0 = rr; o->f = rr;`); a stack param reloaded
