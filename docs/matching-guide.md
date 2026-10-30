@@ -122,7 +122,7 @@ runs, so turn both off to stop it.
   can match after a search. Within a few diffs a sweep alone rarely helps;
   read the asm. `--modes roles` anneals locals' roles safely:
   func_020be910 matched; role splits then declaration order matched
-  func_ov011_0213dec0 (42 -> 16 -> 0).
+  func_ov011_0213dec0.
 - Remove leftover `volatile`s one at a time (fixed four); removing an
   unused extern or local can flip a cmov or register. Search narrow types
   per local, param and return, signedness exhaustively.
@@ -290,7 +290,7 @@ runs, so turn both off to stop it.
   (func_020fecf0); one s32 counter for every outer loop of both switch
   cases (func_02087060); one u8 i for all counters (func_020d29d4).
 - A ROM register holding several values is one source variable: merge
-  with casts (58 -> 0). func_020e40bc: one s32 local per ROM register,
+  with casts. func_020e40bc: one s32 local per ROM register,
   declared after r6,q (a u32 with `(s32)` at the use split into a temp,
   96 -> 0); func_ov003_0213aa0c: gate/p as one `B *` (cast to `A *`), t as
   the flag and both loop counters. Which variable a loop reuses matters
@@ -308,8 +308,8 @@ runs, so turn both off to stop it.
   if/else arms so its def is cross-block (func_020af900).
 - `search.py`'s wide mode tries these respellings (signed long and both
   full-range enums for each eligible s32 local, unsigned long for u32);
-  from the plain-s32 drafts it rematched func_ov007_02136304 (4 -> 0)
-  and func_01ff98bc (24 -> 0).
+  from the plain-s32 drafts it rematched func_ov007_02136304
+  and func_01ff98bc.
 - A reused signed local or temp as
   `enum { I_MIN = -2147483647, I_MAX = 2147483647 } i;`
   (func_ov007_02136304) or with `MIN = (-2147483647 - 1)` plus natural
@@ -324,7 +324,7 @@ runs, so turn both off to stop it.
   with locals in r4-r11: copy params into locals declared in ROM order
   (exact 0x600-byte match); a param in r4 ahead of locals: `s32 a = a0;`
   declared first, common_subs off too. State-machine switches: try
-  lifetimes off (+ propagation off) on the whole file first (61 -> 0).
+  lifetimes off (+ propagation off) on the whole file first.
 - A block temp (`{ s32 xx = base + i; ... }`) gets a scratch register.
 - `*p++` in an expression pushes p to the highest register; `*p; p++;`
   restores declaration order. `list[i++] = x` pushes i to the lowest;
@@ -334,7 +334,7 @@ runs, so turn both off to stop it.
 
 - Write bases and offsets inline at each use, not as a named local:
   `a->f5fa4` not `p = a + 0x5000`; `self + 0x11008` not
-  `k = self + 0x11000`; `base + 0x4c0 + 0xc000` (96 -> 4); then re-sweep
+  `k = self + 0x11000`; `base + 0x4c0 + 0xc000`; then re-sweep
   pragmas. No pointer locals at all: `*(s32 *)(e + 4 + i * 0x30)`
   (func_ov003_02139924), `g->arr[i].x` (func_ov003_0213d348),
   `data.p + i*0x18 + off` (func_ov004_0213a4c8); the element address per
@@ -389,10 +389,11 @@ runs, so turn both off to stop it.
 
 ### Loop shape
 
-- Every loop the ROM enters with `b cond`:
-  `goto cond; body: ...; cond: if (...) goto body;`; with `continue`:
-  `goto cond; body: ...; next: i++; cond: if (...) goto body;`; test first:
-  `w: if (cond) { body; goto w; }` (func_0210337c); mid-loop exit:
+- `b cond` loop entry: the game region (from 0x02020000, overlays) was
+  built without loop rotation: `for`/`while` under `#pragma
+  opt_rotateloops off` (6/6 goto loops rewritten matched; breaks no game
+  goto draft; not 0x020415a0-0x020416a4, ov013 0x021360a0-0x021374d8), or
+  `goto cond; body: ...; cond: if (...) goto body;`. Mid-loop exit:
   `for (;;) { ...; if (x) break; ... }`.
 - `subs; bne` count loop: `u32 count; do { ... } while (--count);`
   (func_ov005_02137160).
@@ -422,7 +423,7 @@ runs, so turn both off to stop it.
   a pointer; the base inline, `*(u16 *)((u8 *)q + 0x66 + i * 0x38)`, with
   propagation off; test `data.t[i].a` then `e = &data.t[i]`, lifetimes +
   propagation off.
-- A repeated `i*stride` mul being CSEd: `ents[(u32)i].f` (76 -> 8). Raw
+- A repeated `i*stride` mul being CSEd: `ents[(u32)i].f`. Raw
   offsets as a typed array (`E e[6]; e[i].busy`) under lifetimes + LI +
   SR off. A store after a call recomputing `i*stride`: compute
   `void **pp = (void **)(base + i * K)` before the call, `*pp = 0` after,
@@ -552,7 +553,7 @@ runs, so turn both off to stop it.
   it (search.py mutate tries the fold, func_02098fec).
 - Constants mwcc hoists itself (0, 0x1c; non-immediates such as 0x195
   built from one pool word) match only as plain literals without
-  propagation off; then permute statements (305 -> 125).
+  propagation off; then permute statements.
 - A constant the ROM keeps in a register needs a local under propagation
   off: `u32 one = 1;`, `u32 base = K;`,
   `{ s32 a3 = 3; f(p, 0xd, a3, 0xc, 1); }`.
@@ -774,7 +775,7 @@ runs, so turn both off to stop it.
   other address-taken objects as separate locals in reverse memory order.
   Two u8 out-params: `u8 pr[2]` passed as `&pr[1], &pr[0]`.
 - A local struct whose address is never taken is scalarised: spilled
-  fields need separate declarations permuted for slot order (147 -> 0).
+  fields need separate declarations permuted for slot order.
 - `#pragma opt_lifetimes off` puts spilled locals at the ROM's slots
   (`volatile` locals land wrong); spilled hoisted temps take slots in
   declaration order; turn hoisted `a+K` bases into explicit locals,

@@ -1,0 +1,35 @@
+# Which compiler options the game region was built with
+
+Sweeps over the matched drafts, 2026-10-29 (rnd; main 7ca6a655 to
+8673f6ac). Each prepends one pragma to a matched draft that contains a loop
+(`goto`, `for`, `while` or `do`) and scores it; a draft "still matches" at
+score 0. Region: SDK is main below 0x02020000, game is main from
+0x02020000 plus the overlays (pikmin's ROM survey: game loops are almost all
+entered with `b cond` and tested at the bottom, unrotated; SDK loops are
+mostly rotated, with the test copied before the body).
+
+| Pragma prepended | Game goto drafts | Game drafts without goto | SDK drafts |
+|---|---|---|---|
+| `opt_rotateloops off` | 1717 / 1717 | 142 / 151 | 145 / 206 |
+| `optimization_level 2` | 1529 / 1717 | 138 / 151 | not run |
+| `optimize_for_size on` | 815 / 1717 | 105 / 151 | not run |
+
+Rotation off changes nothing in game code except nine drafts whose loops
+the ROM does rotate, clustered in a few files: func_020415a0,
+func_02041624, func_0204164c, func_020416a4, func_ov007_021378ac,
+func_ov013_021360a0, func_ov013_02136a30, func_ov013_02136ac0,
+func_ov013_021374d8. Level 2 and size optimization each break many drafts,
+so neither is the game's setting; a build with loop rotation off (or a
+compiler without it) fits.
+
+Rewrites: six matched game goto loops written as plain `for`/`while`
+(func_0201f590, func_02036a84, func_02048528, func_ov004_02133704,
+func_02048978, func_0204ab94) score 11, 5, 6, 2, 6 and 4 at the default
+options and 0 under `#pragma opt_rotateloops off` (also 0 under
+`optimization_level 2`). The goto spelling was a workaround for rotation.
+
+Unmatched drafts: neither `opt_rotateloops off` nor
+`opt_optimizenonregaccess off` alone improved any of the 108; search.py's
+pragma mode tries both. `optimization_level 2` matched func_0204f6c0 (see
+mwcc-regalloc.md, 'Loop counters copied by CSE'). What each option does:
+pikmin's write-up, `docs/research/mwccarm-optimization-level.md`.
