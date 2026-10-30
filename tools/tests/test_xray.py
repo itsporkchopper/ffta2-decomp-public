@@ -115,6 +115,15 @@ Z f
                                          115: {"name": "@307"}, 114: {"name": "@309"}})
         self.assertEqual(xray.absorbed(p, final), [(203, 121)])
 
+    def test_whatif_tags_follow_the_numbering_classes(self):
+        # params < @N < named locals < temps (pikmin lane 85)
+        self.assertEqual(xray._pair_tag("P", "T", False), "no spelling")
+        self.assertEqual(xray._pair_tag("L", "L", False), "register-only")
+        self.assertEqual(xray._pair_tag("L", "K", False), "needs a pragma")
+        self.assertEqual(xray._pair_tag("L", "K", True), "statement move")
+        self.assertEqual(xray._pair_tag("T", "T", False), "statement move")
+        self.assertEqual(xray._worst(["register-only", "needs a pragma"]), "needs a pragma")
+
     def test_pre_allocation_rank_still_breaks_the_tie(self):
         decision = {"cycle": 1, "pressure": 0}
         chosen = {"latest": 0, "uncovers": 0, "height": 3, "rank": 1, "press": 0}

@@ -47,7 +47,10 @@ mismatch it says why the order came out that way (degree, sweep) and
 tries two kinds of what-if on the dumped graph: renumbering one vreg
 (a source change that creates it earlier or later; numbering rules in
 docs/research/mwcc-regalloc.md) and removing one or two overlaps (the
-ROM's code does not keep those values live together).
+ROM's code does not keep those values live together). Each what-if also
+shows the match score its colours alone predict (a lower bound when the
+source change moves statements) and a tag: register-only, statement
+move, needs a pragma, or no spelling (pikmin lane 94).
 """
 from __future__ import annotations
 import contextlib
@@ -561,6 +564,9 @@ def run(func: str, src: Path | None, all_passes: bool = False):
         if r.returncode or not dump.exists():
             sys.exit("COMPILE ERROR\n" + (r.stdout + r.stderr).strip())
         text = dump.read_text()
+        # The object (identical to the original compiler's) for match.py's
+        # check, which scores the what-ifs without another compile.
+        run.obj = obj.read_bytes() if obj.exists() else None
     passes, finals = parse(text)
     ps = [p for p in passes if p.func == func]
     fs = [f for f in finals if f.func == func]
@@ -629,6 +635,9 @@ def rom_votes(func: str, src: Path | None, p: Pass, final: Final):
                     if v >= p.nreal:
                         votes.setdefault(v, Counter())[r] += 1
                     break
+    # The two instruction texts, for the what-ifs' predicted scores.
+    rom_votes.texts = ([t for _, t in rom], [t for _, t in ours])
+    rom_votes.offsets = [o for o, _ in ours]
     return votes, len(pairs), seen, lines
 
 
@@ -906,6 +915,285 @@ def absorbed(p: Pass, final) -> list:
             if nm(v) not in ("", "-", "?") and not nm(v).startswith("@") and (nm(r) in ("", "-") or nm(r).startswith("@"))]
 
 
+# -- what-if consequences: predicted score, tag, caveats (pikmin lane 94) ----
+#
+# xray's "N left" counts traced vregs whose register differs from the ROM's;
+# match.py's score counts aligned instruction differences, so the two differ
+# (func_ov003_0213a300: 2 vregs, score 4). For each what-if the report also
+# prints the score the what-if's colours alone would give: our text with its
+# registers changed, and each block the after-allocation scheduler ran on
+# scheduled again under the register dependences those colours make. That
+# holds only when the source change leaves the instructions and their order
+# before allocation alone; the tag says how far a source change can do that.
+
+TAGS = ("register-only", "statement move", "needs a pragma", "no spelling")
+# Register names as objdump (and so match.py check) prints them.
+OBJDUMP_REG = {10: "sl", 11: "fp", 12: "ip", 13: "sp", 14: "lr", 15: "pc"}
+
+
+def _canon(t: str) -> str:
+    return REG_RE.sub(lambda m: f"r{REG_NUM[m.group(0)]}", t)
+
+
+def text_score(rom: list, ours: list) -> int:
+    """match.py's score metric (score_detail: difflib over _norm_insn of the
+    ROM's and our instruction text). Relocation targets, which match.py also
+    counts, do not show in the text, and a match there is 0, not max(1, ...)."""
+    sys.path.insert(0, str(TOOLS))
+    from match import _norm_insn
+    a = [_norm_insn(_canon(t)) for t in rom]
+    b = [_norm_insn(_canon(t)) for t in ours]
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    return sum(max(i2 - i1, j2 - j1) for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag != "equal")
+
+
+def _reg_succ(order: list, args: dict) -> dict:
+    """after_allocation's register dependences: a write (operand k) before the
+    next readers and the next writer of that register (the producer's latency
+    when k == 0, else 0), a read before the next writer (0). {p: {q: latency}}."""
+    succ = {p: {} for p in order}
+    defs, uses = {}, {}
+    for p in reversed(order):
+        regs = [(k, a) for k, a in enumerate(args[p]) if a[0] == 0 and a[1] == 0]
+        for k, a in regs:
+            if a[2] & 2:
+                for q in uses.get(a[3], []) + defs.get(a[3], []):
+                    if q != p and q not in succ[p]:
+                        succ[p][q] = None if k == 0 else 0
+                defs[a[3]], uses[a[3]] = [p], []
+        for k, a in regs:
+            if a[2] & 1:
+                for q in defs.get(a[3], []):
+                    if q != p and q not in succ[p]:
+                        succ[p][q] = 0
+                uses.setdefault(a[3], []).append(p)
+    return succ
+
+
+def whatif_text(p: Pass, final: Final, ours: list, col: dict) -> "tuple[list, int]":
+    """Our instruction text (`ours`, one per final pcode) with the colours
+    `col` (vreg -> register): operands re-registered as rom_votes pairs them,
+    and each block the after-allocation scheduler ran on scheduled again (its
+    dumped DAG minus the edges our registers explain, plus the edges the new
+    registers make). Returns (text, blocks whose order changes). pikmin lane
+    94: rebuilds every after-allocation DAG of 15 drafts (301 blocks) and
+    predicts a fixture's text after a renumbering exactly."""
+    ptrs = [ptr for ptr, _, _, _ in final.pcode]
+    fargs = {ptr: a for ptr, _, _, a in final.pcode}
+    new, text = {}, {}
+    for (ptr, _, _, a), t in zip(final.pcode, ours):
+        pre = p.pcode.get(ptr)
+        if pre is None or len(pre) != len(a):
+            new[ptr], text[ptr] = a, t
+            continue
+        new[ptr] = [(x[0], x[1], x[2], col.get(y[3], x[3]) if x[0] == 0 and x[1] == p.cls and y[3] >= p.nreal
+                     else x[3]) for x, y in zip(a, pre)]
+        cand = [(x[3], y[3]) for x, y in zip(a, pre) if x[0] == 0 and x[1] == p.cls]
+        used = [False] * len(cand)
+
+        def sub(m, cand=cand, used=used):
+            r = REG_NUM[m.group(0)]
+            for k, (fr, v) in enumerate(cand):
+                if not used[k] and fr == r:
+                    used[k] = True
+                    c = col.get(v, r) if v >= p.nreal else r
+                    return m.group(0) if c == r or c < 0 else OBJDUMP_REG.get(c, f"r{c}")
+            return m.group(0)
+        text[ptr] = REG_RE.sub(sub, t)
+    at = {ptr: i for i, ptr in enumerate(ptrs)}
+    order = list(ptrs)
+    last = {}
+    for b in final.blocks:
+        if not b["coloring"]:
+            last[b.get("block", id(b))] = b
+    moved = 0
+    for b in last.values():
+        dag = b["dag"]
+        prog = list(dag)
+        if not prog or any(q not in at or q not in fargs for q in prog) or set(prog) != set(b["order"]):
+            continue
+        lat = {q: dag[q]["latency"] for q in prog}
+        cyc = {q: dag[q]["cycles"] for q in prog}
+        old = _reg_succ(prog, fargs)
+        keep = {q: [(s, l) for s, l in dag[q]["succ"] if s not in old[q]] for q in prog}
+        try:
+            if list_schedule(prog, {q: list(dag[q]["succ"]) for q in prog}, lat, cyc) != b["order"]:
+                continue
+            regs = _reg_succ(prog, new)
+            succ = {}
+            for q in prog:
+                d = dict(keep[q])
+                for s, l in regs[q].items():
+                    d[s] = max(d.get(s, 0), lat[q] if l is None else l)
+                succ[q] = list(d.items())
+            out = list_schedule(prog, succ, lat, cyc)
+        except ValueError:
+            continue
+        if out != b["order"]:
+            moved += 1
+            for i, q in zip(sorted(at[q] for q in b["order"]), out):
+                order[i] = q
+    return [text[q] for q in order], moved
+
+
+def _pragma_off(path: Path, func: str, name: str) -> bool:
+    """Whether the last `#pragma NAME` before FUNC's definition turns it off."""
+    try:
+        text = path.read_text()
+    except OSError:
+        return False
+    m = re.search(rf"^[^\n#]*\b{re.escape(func)}\s*\([^;]*$", text, re.M)
+    head = text[:m.start()] if m else text
+    last = re.findall(rf"^\s*#\s*pragma\s+{name}\s+(on|off|reset)\b", head, re.M)
+    return bool(last) and last[-1] == "off"
+
+
+def _vclass(p: Pass, v: int, params: list, consts: set) -> str:
+    """P param, N @N object, L named local, K constant/address temp, T temp.
+    Numbering: P < N < L < T (pikmin lane 85)."""
+    if v in consts:
+        return "K"
+    return {"param": "P", "frontend": "N", "local": "L"}.get(kind(p, v, params), "T")
+
+
+def _pair_tag(ch: str, cl: str, prop_off: bool) -> str:
+    """How source can number `hi` (class ch, now below lo) above `lo` (class cl).
+    register-only: declaration order of two cross-block locals (lane 85
+    t3_two/t3_two_yx: same instructions). statement move: code generation
+    order of temps (prop off: lane 85 t2/t7), an @N web's own variable or
+    its variable's first use (lane 94 n.c), a cross-block value made
+    block-local. needs a pragma: a constant held in a local is propagated
+    away unless opt_propagation is off (lane 85 t5; func_020525e8 18, and
+    517 with the pragma). no spelling: a parameter is numbered first and a
+    local copy of it is colored as the parameter (lanes 26, 40)."""
+    if ch == "P":
+        return "no spelling"
+    if ch == "L" and cl == "L":
+        return "register-only"
+    if cl == "K" and ch in "LN":
+        return "statement move" if prop_off else "needs a pragma"
+    return "statement move"
+
+
+def _worst(tags) -> str:
+    return max(tags, key=TAGS.index) if tags else TAGS[1]
+
+
+def crossed(p: Pass, v: int, pos: float) -> list:
+    """The neighbours of v between its number and `pos`: a renumbering's
+    outcome changes only when it crosses one (lane 94: 48 of 48 what-ifs on
+    15 drafts), so the source change must put v past every one of them."""
+    lo, hi = min(v, pos), max(v, pos)
+    return sorted(u for u in set(p.nodes[v]["adj"]) if u in p.nodes and not p.nodes[u]["flags"] & 4
+                  and u >= p.nreal and lo < u < hi)
+
+
+def pressure_blocks(p: Pass, final: Final, vregs) -> list:
+    """Indexes of before-allocation schedules holding a definition of any of
+    `vregs` that picked an instruction in register-pressure mode (a K record
+    with its pressure flag set). xray's scheduler model reproduces 645 of 684
+    such schedules in 15 drafts and fails only in pressure mode (lane 94), so
+    whether a statement move changes the order there cannot be predicted."""
+    want = set(vregs)
+    defs = {ptr for ptr in p.order for a in p.pcode[ptr]
+            if a[0] == 0 and a[1] == p.cls and a[2] & 2 and a[3] in want}
+    return [i for i, b in enumerate(final.blocks)
+            if b["coloring"] and defs & set(b["dag"]) and any(d["pressure"] for d in b["decisions"])]
+
+
+def score_context(func: str, src: Path | None) -> dict:
+    """match.py's check rows for the object run() compiled (no compile):
+    [(differs, offset, ROM text, our text)], the count of wrong relocation
+    targets, and our instruction texts in final pcode order (by the offsets
+    rom_votes aligned). The score is match.py's score_detail on these rows."""
+    sys.path.insert(0, str(TOOLS))
+    from match import check, compiler_for
+    import tempfile
+    ctx = dict(rows=None, extra=0, ours=None)
+    if getattr(run, "obj", None) is None:
+        return ctx
+    with tempfile.TemporaryDirectory() as tmp:
+        o = Path(tmp) / "out.o"
+        o.write_bytes(run.obj)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            ok = check(func, src, compiler_for(func), obj=o)
+    out = buf.getvalue()
+    if ok or out.startswith("COMPILE ERROR"):
+        return ctx
+    rows = []
+    for line in out.splitlines():
+        m = re.match(r"^([! ])\s*([0-9a-f]+) (.*?)\s*\| ?(.*)$", line)
+        if m:
+            rows.append((m.group(1) == "!", int(m.group(2), 16), m.group(3).strip(), m.group(4).strip()))
+    ctx["rows"], ctx["extra"] = rows, out.count("we point to")
+    at = {off: i for i, (_, off, _, _) in enumerate(rows)}
+    offs = getattr(rom_votes, "offsets", [])
+    if all(o in at and rows[at[o]][3] for o in offs):
+        ctx["ours"] = [rows[at[o]][3] for o in offs]
+        ctx["at"] = [at[o] for o in offs]
+    return ctx
+
+
+def rows_score(rows: list, extra: int, floor: bool = True) -> int:
+    """match.py's score_detail metric on check rows (floor: at least 1, as
+    for a function check did not match; a what-if's rows can reach 0)."""
+    sys.path.insert(0, str(TOOLS))
+    from match import _norm_insn
+    left, right = [], []
+    for bad, _, a, b in rows:
+        if not bad and a:
+            b = a
+        if a:
+            left.append(_norm_insn(a))
+        if b:
+            right.append(_norm_insn(b))
+    sm = difflib.SequenceMatcher(None, left, right, autojunk=False)
+    diff = sum(max(i2 - i1, j2 - j1) for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag != "equal") + extra
+    return max(1, diff) if floor else diff
+
+
+def score_now(ctx: dict) -> "int | None":
+    if ctx.get("rows") is None:
+        return None
+    return rows_score(ctx["rows"], ctx["extra"])
+
+
+def consequence(p: Pass, final: Final, col: dict, actual: dict, tag: str, vregs, ctx: dict) -> "tuple[object, str]":
+    """(predicted score, note) of a what-if whose colours are `col`: our
+    instructions re-registered and re-scheduled (whatif_text) in match.py's
+    check rows; an instruction whose text is unchanged keeps its row."""
+    full = dict(actual)
+    full.update(col)
+    notes = []
+    if ctx.get("ours") is not None:
+        text, moved = whatif_text(p, final, ctx["ours"], full)
+        rows = list(ctx["rows"])
+        for i, t in zip(ctx["at"], text):
+            bad, off, a, b = rows[i]
+            if t != b:
+                rows[i] = (True, off, a, t)
+        score = rows_score(rows, ctx["extra"], floor=False)
+    else:
+        rom, ours = rom_votes.texts
+        text, moved = whatif_text(p, final, ours, full)
+        score = text_score(rom, text)
+        notes.append("score from the aligned text, not match.py's rows")
+    vol = p.volmask
+    saved = lambda c: {r for r in c.values() if r >= 0 and not vol >> r & 1}
+    if saved(full) != saved(actual):
+        notes.append("callee-saved set changes: push/pop and sp offsets not modelled")
+    if moved:
+        notes.append(f"the new registers also reorder {moved} block(s) after allocation (included)")
+    if tag in ("statement move",):
+        pb = pressure_blocks(p, final, vregs)
+        if pb:
+            notes.append(f"caveat: a value sits in {len(pb)} block(s) scheduled in register-pressure mode before "
+                         f"allocation, where a statement move may reorder instructions unpredictably "
+                         f"(func_ov003_0213a300: predicted 0, measured 13)")
+    return score, "; ".join(notes)
+
+
 def report(func: str, src: Path | None, show_all: bool = False, fast: bool = False) -> int:
     path, sym, ps, final, _ = run(func, src)
     p = ps[-1]
@@ -956,6 +1244,15 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
           f"({', '.join(rname(r) for r in p.nonvol)}).")
     print("Push order comes from simplify: sweeps over vregs in ascending number, pushing those whose "
           f"degree (interfering registers left) is below K={p.k}; the last pushed is colored first.")
+    ctx = score_context(func, src)
+    now = score_now(ctx)
+    if now is None:
+        rom_text, our_text = rom_votes.texts
+        now = text_score(rom_text, our_text)
+    print(f"score now {now} (match.py's score of this object: instructions, "
+          f"not vregs). Each what-if below gives its vregs left, the score its colors alone predict "
+          f"(registers changed and the after-allocation schedule rerun; valid only if the source change "
+          f"keeps the instructions and their order before allocation), and a tag: {', '.join(TAGS)}.")
     _, cands = _candidates(p, want)
     for v in sorted(cands, key=lambda v: pos[v]):
         sw, how, d0 = info[v]
@@ -973,32 +1270,82 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
         print("renumberings that help (a later vreg number is pushed later in its sweep, so colored earlier):")
     params = param_names(path.read_text() if path.exists() else "", func)
     consts = constants(p)
+    prop_off = propagation_off(path, func)
+    lt_off = _pragma_off(path, func, "opt_lifetimes")
+
+    def nm(u):
+        return p.nodes[u]["name"] or "temp"
+
+    def tail(left, score, tag, note):
+        return f": {left} left, predicted score {score} [{tag}]" + (f"\n    {note}" if note else "")
+    rows = []
     for left, v, side, u in moves:
-        print(f"  number v{v} ({p.nodes[v]['name'] or 'temp'}, lines {lns(v)}) just {side} "
-              f"v{u} ({p.nodes[u]['name'] or 'temp'}, lines {lns(u)}): {left} left")
+        pos_ = u + (0.5 if side == "above" else -0.5)
+        cross = crossed(p, v, pos_) or [u]
+        pairs = [(v, w) if pos_ > v else (w, v) for w in cross]
+        tag = _worst([_pair_tag(_vclass(p, h, params, consts), _vclass(p, l, params, consts), prop_off)
+                      for h, l in pairs])
+        score, note = consequence(p, final, simulate(p, {v: pos_})[1], actual, tag, [v] + cross, ctx)
+        rows.append((score, left, v, side, u, pos_, cross, tag, note))
+    for score, left, v, side, u, pos_, cross, tag, note in sorted(rows, key=lambda r: (r[0], r[1])):
+        print(f"  number v{v} ({nm(v)}, lines {lns(v)}) just {side} v{u} ({nm(u)}, lines {lns(u)})"
+              + tail(left, score, tag, note))
+        print(f"    crosses {len(cross)} neighbour(s), each must end on the other side of v{v}: " +
+              ", ".join(f"v{w} ({nm(w)}, {_vclass(p, w, params, consts)})" for w in cross[:8]) +
+              (f" and {len(cross) - 8} more" if len(cross) > 8 else "") +
+              " (P param, N @N, L named local, K constant, T temp)")
         hi, lo = (v, u) if side == "above" else (u, v)
         print(f"    {renumber_hint(p, hi, lo, params, info, consts)}")
     edges = whatif_edges(p, want, deadline=deadline + WHATIF_SECONDS / 2)
     if edges:
-        print("overlaps whose removal helps (the ROM's code keeps these values apart):")
+        print("overlaps whose removal helps (the ROM's code keeps these values apart; a statement move holds "
+              "only when a may-alias store or call keeps the scheduler from joining them again, pikmin lane 94):")
+    rows = []
     for left, v, c in edges:
-        others = ", ".join(f"v{u} ({p.nodes[u]['name'] or 'temp'}, lines {lns(u)})" for u in c)
-        print(f"  v{v} ({p.nodes[v]['name'] or 'temp'}) not live with {others}: {left} left")
+        col = simulate(p, drop={frozenset((v, u)) for u in c})[1]
+        score, note = consequence(p, final, col, actual, "statement move", (v,) + tuple(c), ctx)
+        rows.append((score, left, v, c, note))
+    for score, left, v, c, note in sorted(rows, key=lambda r: (r[0], r[1])):
+        others = ", ".join(f"v{u} ({nm(u)}, lines {lns(u)})" for u in c)
+        print(f"  v{v} ({nm(v)}) not live with {others}" + tail(left, score, "statement move", note))
     lates = whatif_late(p, want)
     if lates:
         print(f"degree what-ifs (a vreg whose degree reaches K={p.k} waits for a later sweep and is colored "
               f"first: keep more values live across it, e.g. separate locals instead of reused params, "
-              f"without opt_lifetimes off; func_020faea8):")
+              f"without opt_lifetimes off; func_020faea8; no instruction-neutral spelling measured, "
+              f"pikmin lane 94):")
+    rows = []
     for left, _, c in lates:
-        print("  " + " and ".join(f"v{v} ({p.nodes[v]['name'] or 'temp'})" for v in c) + f" colored first: {left} left")
+        score, note = consequence(p, final, simulate(p, late=set(c))[1], actual, "no spelling", c, ctx)
+        rows.append((score, left, c, note))
+    for score, left, c, note in sorted(rows, key=lambda r: (r[0], r[1])):
+        print("  " + " and ".join(f"v{v} ({nm(v)}, degree {info[v][2]} of K={p.k})" for v in c)
+              + " colored first" + tail(left, score, "no spelling", note))
     merges = whatif_merge(p, want, deadline=deadline + WHATIF_SECONDS)
     if merges:
         print("merges that help (one variable for two values the ROM keeps in one register, never live together; "
               "realised only under `#pragma opt_lifetimes off`, or by a parameter whose incoming value is read, "
               "since with lifetimes on a reused variable's later value is split off; pikmin lane 85):")
+    rows = []
     for left, a, b, as_ in merges:
-        print(f"  v{a} ({p.nodes[a]['name'] or 'temp'}, lines {lns(a)}) + v{b} ({p.nodes[b]['name'] or 'temp'}, "
-              f"lines {lns(b)}) as one variable numbered like v{as_}: {left} left")
+        q = merged(p, a, b)
+        col = simulate(q, {a: as_} if as_ != a else None)[1]
+        col[b] = col.get(a)
+        # A temp's value is read only in its own region: given to a variable, its
+        # copy is forwarded and dies, so it stays a temp (pikmin lane 40; tried
+        # on func_ov003_0213a300 and func_ov007_0213a70c: no change).
+        kinds = (kind(p, a, params), kind(p, b, params))
+        # A parameter keeps a later value in its own vreg only when its incoming
+        # value is read (lane 85 t3_param); a parameter beside an @N web of its
+        # own shows that it is not, so only opt_lifetimes off merges them.
+        param = "param" in kinds and "frontend" not in kinds
+        tag = ("no spelling" if "temp" in kinds else
+               "statement move" if param or lt_off else "needs a pragma")
+        score, note = consequence(p, final, col, actual, tag, (a, b), ctx)
+        rows.append((score, left, a, b, as_, tag, note))
+    for score, left, a, b, as_, tag, note in sorted(rows, key=lambda r: (r[0], r[1])):
+        print(f"  v{a} ({nm(a)}, lines {lns(a)}) + v{b} ({nm(b)}, lines {lns(b)}) as one variable numbered "
+              f"like v{as_}" + tail(left, score, tag, note))
     if whatif.stopped:
         print(f"(what-ifs stopped at their time limits, {WHATIF_SECONDS:.0f} s each; "
               f"XRAY_WHATIF_SECONDS=N for longer)")
