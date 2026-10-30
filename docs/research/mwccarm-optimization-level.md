@@ -88,7 +88,7 @@ used only as counterfactuals. "Identical" means equal `.text` bytes and equal
 | new value stored to an incoming slot (`str r1,[sp,#16]`) | lifetimes on, kept web weighs < 4; at `-O4` a fresh local | "Functions without loops" |
 | `ldr rX,[sp,#N]; str rX,[sp,#N]`, later new values (`streq`) to the same slot | spill to its own slot at every level; leave the draft | same |
 | held `add rX,rB,#K` whose uses could absorb `K` (L-addr, ARM) | two-step pointer at level 3 (link variables reassigned, or each used twice), or a pointer set on two paths | "Asm signs of a lower level", "Backend propagation iterations", "Functions without loops" |
-| `mov rA,#1; add rA,rA,#1` feeding `rsb`/`mul` where `-O4` shifts | `x + x` left unfolded: level 3 (18 of 20 generated cases) | "Functions without loops" |
+| `mov rA,#1; add rA,rA,#1` feeding `rsb`/`mul` where `-O4` shifts | `x + x` left unfolded: level 3 (18 of 20 generated cases; no ROM function has it) | "Functions without loops" |
 | preheader `add rX,rB,#lo` + in-loop byte/word `[rX,#0x1xx]` op-store | field op-assign, one address-mode iteration: levels 1-3 with an add update; any level for `\|=`, `-=`, `--` | "A field offset split by one address-mode iteration" |
 | `add #0x100` + `[rX,#lo]`, or two adds low first + `[rX]` | high first: halfword/`ldrsb` or beyond-`0xfff` plain access, sub-struct pointer; two adds: halfword/`ldrsb` op-assign, byte/word update beyond `0xfff`, or level 0 | "Who holds the field address, and how it splits" |
 | stack base `add rX,sp,#K` recomputed per read | level 3 only with a register-freeing partner | "Stack-array bases" |
@@ -1099,7 +1099,10 @@ r0,r0,r0,lsl #1; mul r0,r6,r0`, 176 bytes, against `-O4`'s `lsl
 r0,r6,#1`, 156). On the generated functions the pair (within three
 instructions) appears in 18 at level 3 and 2 at `-O4`, none in both;
 so it points to level 3 but `-O4` can give it (inferred: when the two
-operands become equal only in pass 2's cleanup).
+operands become equal only in pass 2's cleanup). No ROM function has it
+(7,620 ARM functions, checked with def-use: the add must read the `mov`'s
+value; a text-only scan gives 5 false hits where the register is
+reloaded in between), so it cannot place any ffta2 function.
 
 A reassigned stack parameter stored to its incoming slot: lifetime
 splitting (`0x4f4b35`) runs before CountUsage (`0x4f43b1`); the parameter
