@@ -1150,9 +1150,11 @@ def resched_line(rows: list, limit: int = 4) -> str:
                   f"our first schedule leaves {r['other']} inverted pair(s) (ours now {r['now']})")
             if r.get("stack"):
                 s += ("; rescheduling it with its stack loads/stores kept in order gives the ROM's order "
-                      "(the ROM's build likely rescheduled it too, with more memory dependencies: "
-                      "func_0207680c and func_020c5f50 matched by declaring the spilled variables and the "
-                      "callee parameters they pass to u8, batch 1040)")
+                      "(the ROM's build likely rescheduled it too, with more memory dependencies: a spilled "
+                      "u8/u16 variable's word-wide spill store falls back to the worst-case alias set, which "
+                      "orders it against other stack accesses; that needs the spilled variable itself narrow, "
+                      "so declare the locals and the callee parameters they pass to narrow, both: "
+                      "func_0207680c, func_020c5f50; mwccarm-scheduler-memory.md)")
         else:
             s = f"{r['addr']:#x} ours not rescheduled; "
             s += ("no simulation" if r["other"] is None else
