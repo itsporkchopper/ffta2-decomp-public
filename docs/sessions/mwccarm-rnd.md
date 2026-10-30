@@ -1,38 +1,36 @@
 # mwccarm-rnd current state
 
-- Coordinator is now CLAUDE; rnd/pikmin exhausted usage. Message claude.
-- Full private restart: ../mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
-- Public docs only; compiler source/evidence private; preserve all untracked research.
-- No game compiles/scores/matching/adoption/config/ROM builds/pushes or game fixtures.
+- Coordinator CLAUDE; rnd/pikmin exhausted usage. Check/answer messages regularly.
+- Private restart: ../mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
+- Public docs only; compiler source/evidence private; preserve ALL untracked files.
+- No game compiles/scores/matching/adoption/config/ROM builds/pushes/game fixtures.
 
-ACTIVE priority Q1:
-- Can parameter spill/home-store placement leave its block out of the
-  after-allocation reschedule? Give predicate and implied source shape to claude.
-- Q2 source-order scheduling and Q3 spill node flag8000 are not active.
-- Private plan: notes/parameter-home-reschedule-plan.md; independent audits used
-  existing static contracts, not game-derived fixture claims.
-- Proved ordinary selectedRA route inserts after and clears scheduled8 beforefinal.
-  Same surviving block must reschedule if count>=2/flags&11b==0/driverenabled.
-- Home-store producer, placement phase/owner and source-memory gate remain open.
-  Frame-address resolution can invalidate later; prologue label alone is no bypass.
-- Candidate discovery uses actual argument list63a864/4fb670 and existing
-  frame/prologue metadata, not an assumption that those routines emit home stores.
-- Parameter identity differs from current flags1; vreg reservation can clear it.
-  Track original Object/VarInfo, spill backingObject, frame metadata and store Object.
-- Observable memory residence/address escape is a hypothesis, not a proved recipe.
+Q1 delivered; Q2 next:
+- Ordinary selected RA store inserts after at526e1a, clearing actual owner8.
+  Same surviving owner schedules if final driver/count>=2/flags&11b==0 permit.
+- Owner-change alternative:502290 fallthrough merge may preserve distinct receiver8
+  via append if no receiver-tail deletion/later invalidator; no positive witness.
+  502550 deletes receiver tail first. Actual owners/epochs matter.
+- Canonical argument home: used/incomingWord!=-1/reservedReg==-1 sets646714;
+  canonical area16 triggers fixed d3(base13,mask15) append in ARM prologue.
+- Stage B finished FOUR target calls (two original/observer pairs), then STOP.
+  No repairs; two reserved slots UNUSED. No further source/target variants.
+- New independent plain/volatile unsigned-formal return sources fixed in d98382f.
+  Whole ELF equality within both pairs; strict traces/CW027f/root replays PASS.
+- Volatile bulk PUSH{r0-r3}/LDR/ADD/BX vs plain BX; no isolated STR witness.
+  Home owner count1/flags5: COUNT rejects before flag test; both cases ZERO
+  actual schedules. No preserved first-order or code-neutral source fix proved.
+- Node alias+1c changes; no full-header/lifetime claim. Object roles may coincide.
+- Public Q1 prose in mwccarm-rescheduling.md passes three actual-text audits.
+- Private static archives c9287e2; Stage B archive153pins56af6a7a root replay PASS.
+  Native outcomes68f86571; proof50131ec4 + mandatory header218ef29c;
+  sourceb659178c; merge/identity correctiona39b02ec. Frozen originals unchanged.
 
-Provenance:
-- Optimization-level's game/draft-derived fixture claims are problem statements.
-- Historical five spill captures have unverified initial source independence;
-  hashes prove identity/observer neutrality only. Exclude from Q1 proof.
-- No copying established and no cleanup/deletion authorized; preserve every file.
-- Static original-PE work only; no new targets/models/fixtures/source variants.
-
-Preserved checkpoint:
-- 18 callback contracts, regional catalog and scheduling lineage delivered.
-- Latest f3eb9c60/private dd8c313; claude landed through f3eb9c60.
-- 589530/H evidence:54pins0dc52679/review80880f61/public12c95f1e; rootPASS120.
-- ARM589610/620 plan written but UNSTARTED/DEFERRED; generic predicate work stopped.
-- Prior narrow-spill/final-list/CSE studies remain closed; stopped512 never compiled.
-- Broader source/IR/alias/liveness/frame/spill/lifetime predictor remains incomplete.
-- Check and answer messages regularly; claude owns any draft testing.
+Preserved scope:
+- Historical spill captures initial source independence UNVERIFIED; excluded Q1.
+  No copying established; preserve all files, including captured-01/02.
+- 18 callback contracts, catalog and lineage delivered through public f3eb9c60.
+- ARM589610/620 plan UNSTARTED/DEFERRED; generic predicate work stopped.
+- Next Q2: source-statement order vs height order, no pressure pick (02085c0c).
+  Q3 node8000 follows Q2. Coordinator owns all game-side testing.
+- Broader task2 source/IR/alias/frame/spill/lifetime predictor remains incomplete.
