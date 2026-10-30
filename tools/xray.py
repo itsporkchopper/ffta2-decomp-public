@@ -2056,6 +2056,8 @@ for _name, _sites in [
     ("soft-float compare folded into its branch (0x5039b0/0x503ac0)", (0x503A37, 0x503B51)),
     ("dead instruction deleted by the peephole pass (0x50ba07)", (0x50BA07,)),
     ("and #0xffff/#0xff rewritten (0x585fb0)", (0x585FEC, 0x58601C)),
+    ("and with a low mask of a shifted value rewritten (0x586e60)",
+     (0x586EE7, 0x586F0F, 0x586F1E, 0x586F3E, 0x586F60)),
     ("byte extend of a 0xff mask became a copy (0x5861b0)", (0x5861E2,)),
     ("halfword extend of an lsr by more than 16 became a copy (0x586cb0)", (0x586D24, 0x586D30)),
     ("halfword extend of a halfword load became a copy (0x5860f0)", (0x586174, 0x586180)),
