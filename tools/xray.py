@@ -927,10 +927,13 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
             print(f"{pos[v]:>5} {'v%d' % v:>5} {n['name'] or '-':<10} {rname(c) if c >= 0 else 'spill':>4} "
                   f"{rom:<12} {len(n['adj']):>4}  {lns(v)}{'  <-' if bad else ''}")
     for v, r in absorbed(p, final):
-        print(f"copy coalescing merged {p.nodes[v]['name']} (v{v}) into {p.nodes[r]['name'] or 'a temp'} "
-              f"(v{r}) before coloring: the lower vreg survives, so {p.nodes[v]['name']} takes v{r}'s number. "
-              f"A counter merged into a conversion temp (@N = (conv)n left by CSE): to keep its own number, "
-              f"`(unsigned long){p.nodes[v]['name']}` in the compare, or a parameter dead by then as the counter "
+        if r not in want or want[r] == actual.get(r):
+            continue
+        nv = p.nodes[v]["name"]
+        print(f"v{r} ({p.nodes[r]['name'] or 'temp'}) is {nv} too: copy coalescing merged {nv} (v{v}) into it "
+              f"before coloring and the lower vreg survives, so {nv} is colored with v{r}'s number. A loop "
+              f"counter merged into its conversion temp (@N = (conv){nv} left by CSE) keeps its own number with "
+              f"`(unsigned long){nv}` in the compare, or a parameter dead by then as the counter "
               f"(mwccarm-optimization-level.md, 'Who owns the merged counter')")
     bad = mismatches(actual, want)
     if not bad:
