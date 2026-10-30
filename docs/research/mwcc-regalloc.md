@@ -648,6 +648,60 @@ Layouts used (sp1p5):
 - Object: +8 HashNameNode*, name string at +0xa.
 - PCodeBlock: +0 next, +0x14 first pcode, +0x1c index.
 
+## Final snapshot and emitted instruction order
+
+The final hook is the call at `471d6d` to `4fe660`. It records the linked Z list
+before calling the original helper. When enabled, the final scheduler
+(`4ff8c0`, called at `471d51`) runs before this hook; layout and encoding have
+not finished. The
+retained offset fixture has an ADD/MOV swap: their cached +0x24 fields remain
+`7c`/`80`, while final list order and ELF words put MOV at `7c`, ADD at `80`.
+Layout `4f8970` writes those fields; final scheduling can relink instructions
+without updating them. Later layout rewrites the offsets.
+
+Current xray maps by final-list position, with an instruction-count check;
+it does not use +0x24. On the verified ordinary ARM late paths, surviving
+instructions keep their flattened order. Literal replacement `515130` and
+direct-call lowering `517010` replace one instruction at the same position.
+ARM946E's `ff` indirect call stays one instruction; the `77` form on the verified valid-target path expands
+to two. Literal-pool placement `515740` can split a block and add a skip branch
+or padding, while preserving the old instruction sublist's order. Pool data
+are excluded from the decoded code stream. See also
+[mutations after final scheduling](mwccarm-rescheduling.md#mutations-after-final-scheduling).
+
+For these code-only ARM lists, with accurate code/data classification and no
+other filtering loss, late processing adds a nonnegative number of code
+instructions. Equal counts therefore exclude those additions and retain the
+positional association. This is a bounded result, rather than a general
+one-PCode/one-instruction identity rule.
+
+The decoder premise matters. A neutral literal `0xe51f0010` itself decodes as
+`ldr r0,[pc,#-16]`. Before `925d8632`, pool inference processed that data word
+and falsely removed a real EOR from a seven-instruction function; the count
+check rejected it at 7/6. A one-bit control literal retained 7/7. The current
+filter ignores a word already identified as pool data, and both saved cases
+now retain 7/7. All 122 positions in three earlier ARM fixtures were also
+checked against encoded opcode classes, physical operands and immediates.
+
+The examined single-reference, one-word mid-function pool fallback inserts a
+branch after the old literal load, with the pool immediately after that branch. A synthetic replay of this
+native-derived layout exposed another condition: objdump prints its zero-offset
+load as `[pc]`, which the original matcher missed. The resulting false data
+inference could remove the old load and cancel the added branch's count,
+passing the guard with the old literal PCode paired to the branch. This was
+a model witness, without a larger source compilation.
+
+`8673f6ac` recognizes `[pc]` as a zero-offset literal load. On this route the
+real load now identifies its pool before inference reaches the data word;
+the fake load is ignored, the added branch stays in the code stream, and the
+count guard rejects the additional instruction. Current-source replays check
+both the saved programs and this synthetic layout. No unsafe equal-count
+case remains established on the reviewed paths after these fixes. The larger
+fixture was stopped before any compiler run.
+Arbitrary Thumb alignment/long branches, pre-existing data directives,
+backward-first-use or unreferenced data, and unclosed Block-flag writer cases
+are outside this ordinary ARM conclusion.
+
 ## Pitfall: host calls after a spill
 
 A kernel32 call (WriteFile, GetEnvironmentStrings) from the hook after
