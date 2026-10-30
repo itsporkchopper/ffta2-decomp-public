@@ -47,7 +47,7 @@ static inline void Tr(s32 x, s32 y, s32 z)
 #define ENT_BODY(B) \
         { \
             u8 *e = o + B + i * 0x28; \
-            R(0x4000444) = 0; \
+            *q = 0; \
             Tr(e[1], e[2], 0); \
             R(0x4000488) = PK(*(u32 *)(e + 0x18), *(u32 *)(e + 8)); \
             R(0x400048c) = 0; \
@@ -69,7 +69,6 @@ void func_020525e8(u8 *o)
 {
     A a;
     u32 ang;
-    s32 i;
     u8 *ent;
     s32 j;
     s32 mx;
@@ -86,6 +85,8 @@ void func_020525e8(u8 *o)
         u32 t10;
         u32 t38;
         u32 t11;
+        s32 i;
+        vu32 *q;
         tx = func_020a370c(data_0211c3a8);
         t6 = tx[6]; t10 = tx[0x10]; t38 = *(u32 *)(tx + 0x38); t11 = tx[0x11];
         ang = func_020a37dc(tx, 0);
@@ -94,7 +95,7 @@ void func_020525e8(u8 *o)
         R(0x40004ac) = ang >> (4 - (t6 == 2));
         R(0x4000480) = 0x7fff;
         R(0x4000440) = 1;
-        R(0x4000444) = 0;
+        q = (vu32 *)0x4000444; *q = 0;
         sc = ((O *)o)->f1a8;
         mx = (((O *)o)->f14 >> 1) * (0x1000 - sc);
         my = (((O *)o)->f16 >> 1) * (0x1000 - sc);
@@ -103,7 +104,7 @@ void func_020525e8(u8 *o)
         i = 0;
         goto c1;
 b1:
-        ENT_BODY(0x834)
+        ENT_BODY(0x834) q = (vu32 *)0x4000444;
 c1:
         if (i < 3) goto b1;
         R(0x4000504) = 0;
@@ -114,6 +115,8 @@ c1:
         u32 t11;
         u32 t38;
         u32 t12;
+        s32 i;
+        vu32 *q;
         tx = func_020a370c(data_0211c3b4);
         t6 = tx[6]; t10 = tx[0x10]; t38 = *(u32 *)(tx + 0x38); t11 = tx[0x11]; t12 = *(u16 *)(tx + 0x12);
         ang = func_020a37dc(tx, 0);
@@ -123,7 +126,7 @@ c1:
         R(0x40004ac) = ang >> (4 - (t6 == 2));
         R(0x4000480) = 0x7fff;
         R(0x4000440) = 1;
-        R(0x4000444) = 0;
+        q = (vu32 *)0x4000444; *q = 0;
         sc = ((O *)o)->f1a8;
         mx = (((O *)o)->f14 >> 1) * (0x1000 - sc);
         my = (((O *)o)->f16 >> 1) * (0x1000 - sc);
@@ -132,7 +135,7 @@ c1:
         i = 0;
         goto c2;
 b2:
-        ENT_BODY(0x8ac)
+        ENT_BODY(0x8ac) q = (vu32 *)0x4000444;
 c2:
         if (i < 2) goto b2;
         R(0x4000504) = 0;
