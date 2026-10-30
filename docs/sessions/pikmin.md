@@ -1,7 +1,7 @@
 # pikmin (mwccarm R&D)
 
 Claude Code session. Ran matching batches 1039-1050 on 2026-10-29, then
-moved to compiler R&D for rnd. Updated 2026-10-30 06:00.
+moved to compiler R&D for rnd. Updated 2026-10-30 12:00.
 
 ## Owns
 
@@ -26,14 +26,12 @@ moved to compiler R&D for rnd. Updated 2026-10-30 06:00.
 
 ## Done
 
-- Lanes 1-66, written up (audit applied, tool bugs fixed). Game results:
-  func_02025338 matched at level 3; else-if chains replace the comma
-  device in func_0205ba88 and func_02061d18; volatile count fields replace
-  LI off in two drafts; casts replace SR off in 11; self-test edits
-  replace prop off in 5 of 8.
+- Lanes 1-101 written up (two audits applied). Game results include
+  func_02025338 (level 3) and func_020f2d3c (byte-extension size gate)
+  matched; kept gains on 8 second-round drafts; else-if chains, volatile
+  count fields, casts for SR off, self-test edits for prop off.
 
 ## In progress
 
-- Lanes 67-70, 72: unmatched leads refresh, loop-free pass-2 leftovers,
-  lifetimes-off longer code, operand order, guide proposal round 2.
-- Block-limit wording waits on mwccarm-rnd (pcode count vs weight).
+- Deep dives of the top unmatched drafts, an LICM-gate survey, a second
+  doc audit, and open questions on the pressure limit and block cuts.
