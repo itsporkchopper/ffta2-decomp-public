@@ -264,6 +264,22 @@ change with level or pragmas. src/ allows no inline asm, so for a draft
 the usable cause is the second: declare the referenced extern or static
 `__attribute__((aligned(N)))` (as its bss or data alignment allows).
 
+In the ROM, the skip shows only in the SDK: 7 functions have nothing but
+unrotated `b test` loops inside the rotated SDK region (02009e18, 0200a0bc,
+0200f304, 0200f55c, 020102e4, 02010c58, WMi_InitCore), and the ones that
+name a cache-maintenance target (`0x02007b44`-`0x02007bb8`, DC/IC range
+routines by their CP15 operations, names inferred) have no rotated loop. rnd
+confirmed two on the matched drafts (`game-build-flags.md`, "Aligned externs
+in the SDK region"): func_02009e18 as a plain `for` matches with
+`data_0211f060` declared `aligned(32)`, also without its strength-reduction
+pragma; func_020102e4 as a plain `while` matches with `data_02121160` or
+`data_02121140` aligned. No unmatched game function shows a sign of a skip:
+none passes a named object to a cache routine, and the share that names a
+32-byte-aligned object (24 of 124) is about chance. A skip cannot be told
+from `optimization_level 2` by loop shape alone; the one skip-only sign (an
+indexed global's field offset left unfolded) also comes from `T *t =
+&arr[i]` with IRO on.
+
 Where the ROM has rotated loops (lib/game split by loop shape at
 `0x0201d9d0`: below it 137 guard-and-bottom-test loops and 10 `b cond`
 loops, above it 32 and 2918):
