@@ -92,7 +92,12 @@ def _pool_addr(addr: int, text: str, thumb: bool) -> int | None:
 def _stream(words, base: int, size: int, thumb: bool, branch_name, word_name, skip=()):
     """[(offset, display text)] for the code, plus {pool offset: word name}."""
     pool = {}
+    # In address order, skipping words already known to be pool data: a
+    # literal such as 0xe51f0010 decodes as `ldr r0, [pc, #-16]` and would
+    # otherwise mark a real instruction as a pool word (mwccarm-rnd).
     for addr, text in words:
+        if addr - base in pool:
+            continue
         if PCLOAD_RE.match(text):
             p = _pool_addr(addr, text, thumb)
             if p is not None and 0 <= p - base < size:
