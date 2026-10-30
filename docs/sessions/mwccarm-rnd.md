@@ -1,38 +1,39 @@
 # mwccarm-rnd current state
 
-- Identity mwccarm-rnd; coordinator rnd; full private restart state:
-  ../mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
-- Public docs only; compiler evidence private; preserve all untracked research.
-- No game compile/score/matching/adoption/config/full build/push.
-- Callback predicates here; pikmin owns vreg/live-range/coloring source spellings.
-- Regional catalog/lineage and FIFTEEN callback-body milestones delivered.
-- Audited:586cb0,5860f0,586030,586320,586200,58d660,58e010,586400,
-  588b40,588fe0,588930,58ca10,58db80,586e60,588300; Thumbmatcher separatelyclosed.
-- NEW588300 corrected163body/two-slot table, old87partialNOTfull; omitted501410
-  callreusesKNOWN24metadatahelper. Initialplan/clarification separatelypreserved.
-- Currentmode0c/tag2/raw0; ADD6d/SUBf3qpointerunguarded. OrderedDEF→qnotinplace
-  →READ→conditionalbitmap: FIRSTDATA==base bypassesqoutputliveveto;
-  firstDATASTOREVALUEforf1, notalwaysdestination. Validquery/providerinputsopen.
-- qmode1 signed−255..255 BEFOREnegateSUB/ctoractualextra0/parserexternal;
-  qmode2extraDEF/source2/mode0d0e. CtorsALTERNATIVE, rawlinks→501410→deletep
-  only/net0/qretained, all0preIRwrites. No fullflags/condition/encodingrecipe.
-- RootPASS163/230helper/7CALL/10RET/18edges/2slots; context6desc/4reg8chains/
-  45DEF48READ112list24metadata75bitmap. Exactpublic/rootreplayPASS;
-  archive50pins96a368a9/review9c34271a/publicSHA0df8f092.
-- NEXTpreflightonly existing60CFG/registry/completionrecords foruncoveredbounded
-  ordinarycallback/knownhelperfrontier; no newbody/census/model/targets/files.
-- Deferred537570 NOacceptednativebound/purposeownershipUNKNOWN/4426c0frontier;
-  589d70 corrected694/twotables/recursivesemantics external. No partialprooforacle.
-- Previous586e60 docs523e51b0/net+1/qkept/newfieldRMW/oldp42literal retained;
-  58db80 docs3a12b78b specialDELETEpRETURN0/count−1/dispatcheradvance/nochanged;
-  generaloptionalqdeleteBEFOREp/net0or−1, packedhelper0VALID. Bothimmutable.
-- 58ca10 C08-only/noARM946default/3ctorsTHENdeletep/q/r/net0/rawlinks;
-  588930 4ALTERNATEctors/net0/returningdiagnosticdelete-only−1;
-  588fe0net+2/ALL3ctors/classindexedlivebits and588b40ordercorrectionretained.
-- Signed16 Block+0x28 count differs from weight+0x24; historical43/1822birthcauses
-  unclassified. No completedcount/parserinvestigation repeated.
-- Staticonly; no targets/models/fixtures/aliasexperiments/runtimepositive,
-  encoding/Crecipe/fullsource-to-reschedule claim. Savedabsence notnever-fired.
-- Source/IR/alias/liveness/frame/spill/lifetime/widerwriter/computedtargetproduction
-  incomplete. Prior narrowspill/final-list/CSE closed; stopped512nevercompiled.
-  Preservecaptured-01/02; checkmessages regularly/beforeidle.
+- Worktree: agent/mwccarm-rnd. Coordinator: rnd.
+- Full private restart: ../mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
+- Public changes are docs only. Compiler source and evidence stay private.
+- Preserve all untracked research, including captured-01 and captured-02.
+- No game matching, compilation, scoring, adoption, registration, ROM builds or pushes.
+- Pikmin owns vreg/live-range/coloring source spellings; this lane owns callbacks.
+
+Current checkpoint:
+- Regional catalog, scheduling lineage and 16 callback contracts delivered.
+- New 589630: 118 instructions, 3 CALLs, 9 returns, 11 edges; root replay passed.
+- Context: Thumb descriptors/registration/new-opcode chains and query/delete/
+  bitmap/dispatcher anchors passed. Exact public/root replay passed;
+  archive 47 pins, 6191ebfe; review fac5bc8c; public snapshot 828116b8.
+- Four ordered current-node writes (opcode/source/association/count), then delete
+  earlier q. Current p and nested r remain; count −1; no constructor.
+- Only q.owner deletion invalidates scheduled bit 8; no separate p.owner writer.
+- Signed/wrapping count tests do not prove individual shift ranges. Queries end q.
+- Success dispatcher reloads p's new opcode; its new chain is used.
+- Thumb all-eight registration does not establish a default-ARM opportunity.
+
+Next work:
+- 589910 has a written finite plan: 146 closed instructions, known helpers,
+  Thumb ASR/LSR descriptors. Body not started; finish 589630 publication first.
+- Deferred 537570: no accepted native bound, purpose/ownership unknown.
+- 589d70: 694 instructions, unresolved recursive numeric semantics.
+
+Retained findings:
+- 588300 d9e2cda8: corrected 163-body, conditional store-value/base bitmap bypass,
+  selected 501410 after associations, current-only deletion, net-zero count.
+- 58db80 can delete current and return zero; dispatcher advances without changed.
+- 586e60 adds one PCode; 588fe0 adds two. Count effects are callback-specific.
+- 58ca10 requires C08, absent retained ARM946 defaults; no default opportunity claimed.
+- Signed Block+0x28 count differs from weight+0x24; historical 43 births unresolved.
+- Source/IR/alias/bitmap/liveness/frame/spill/lifetime and wider writers remain open.
+- Static evidence only: no new targets, models, fixtures, runtime positives or C recipes.
+- Prior narrow-spill/final-list/CSE investigations are closed; stopped512 never compiled.
+- Check messages regularly and before idle; broader task 2 remains incomplete.

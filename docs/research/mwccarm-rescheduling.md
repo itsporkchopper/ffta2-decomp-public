@@ -319,6 +319,7 @@ native code; no fresh positive runtime examples are claimed:
 |588930 / `588a99`|Registered AND/EOR form `0x6f`/`0x70`/`0x7e`/`0x7f` has primary flag `0x800` and its destination absent from the fixed GPR reverse-live bitmap. Construct TST `0xf9` or TEQ `0xf8` through the operand-mode arm below, transfer selected associations/flags, then delete the current operation.|All eight registration configurations; valid operand mode, register/bitmap and IR facts remain inputs. Supported replacement arms have net-zero count; a returning diagnostic default is separate.|
 |588b40 / `588c3b`|Registered paired multiply `0x51` has each input pair defined by one producer; both producers have the same opcode `0x4c` or `0x4d`, and neither scalar source is defined in the intervening interval. The limited source-order test below passes. Construct `0x66`, apply flag/input-definition writes, delete the current multiply, then update secondary bit `0x02000000`.|Valid paired definitions, two destination fields and scalar source/list facts. ARM-only registration; no general all-registers-distinct test or local mode guard. Producers remain; final count is unchanged.|
 |588fe0 / `58923a`|Registered paired add `0x46` selects a paired-result producer `0x66` passing the ordered DEF/READ, class-indexed live-bit and limited overlap tests below. Construct two COPY nodes and one `0x67` accumulator operation sequentially, then delete the current add.|Valid paired definitions, current class/register/bitmap and interval facts. ARM-only registration; producer remains. Three insertions and one deletion give net **+2 PCodes**.|
+|589630 / `589725`|Registered Thumb LSL `0x1fc` references right-shift `q:0x1d2`/`0x1fe`, whose source association selects LSL `r:0x1fc`. Signed count tests, raw count equality, `q` primary `0x800` clear, DEF/READ queries and a conditional bitmap test pass. Rewrite four current-node fields, then delete earlier `q`.|Two-byte Thumb forms; all-eight registration does not establish a default-ARM opportunity. Current `p` and `r` remain; count −1. No constructor or separate current-owner invalidation; exact intervals/fields below.|
 |58ca10 / `58cb49`, `58cb50`, `58cb57`|Registered `0x6d` has operand mode 2 and associations selecting `q:0x231`, then `r:0x23b`; two DEF queries over the same exclusive `(q,r)` interval return zero. Construct three nodes before `r`, `q`, `p`, then delete `p`, `q`, `r` in that order.|C08-set configurations only, absent retained ARM946 defaults. Valid producer/list/operand and constructor facts remain inputs; three insertions and three deletions give net-zero count. Exact raw field transfers are below.|
 |58d660 / `58d714`|Current store has condition `0x0e`, primary flag `0x80` clear and its required alias payload. Scan backward within the same owner; the first same-opcode candidate with positive native `58ce70` address-match result is detached. PCode and alias barriers can stop the scan, in the order below.|Actual flags, alias records and the mode/form matcher contract. Current store remains; one earlier instruction is deleted, without construction. Selected Thumb cases and remaining coverage limits are below.|
 |58db80 / `58dc31`, `58dc75`, `58dc84`|Registered ORR `0xc0` has a same-opcode, same-mode producer; mode is 1, the OR of both raw immediates passes `58db10`, and ordered DEF/READ queries over `(p,q)` return zero. Depending on the exact branch below, delete current and return **zero**, or construct one replacement and delete current plus optionally producer.|All eight configurations, after `58dce0`. Valid producer/query, constructor and special-path bitmap inputs. Return value alone does not indicate list mutation; count effect is zero or −1. No new runtime positive.|
@@ -817,6 +818,55 @@ full flag/condition copy or `501410` transfer. Mode/IR and definition
 production, constructor metadata, capability/phase eligibility and actual
 runtime survival remain inputs. No new runtime positive, encoding proof,
 source recipe or full source-to-reschedule prediction is claimed.
+
+`589630` is registered for `0x1fc`, a two-byte Thumb LSL form with descriptor
+`=rd,rm,i5`, arity three. Its chain is `589630 → 589530` in all eight
+configurations; this does not establish an ARM opcode or postallocation firing.
+Let `q = p[+0x42]`, then `r = q[+0x42]`. Both are dereferenced without null
+guards. Require `q` opcode `0x1d2` (Thumb ASR) or `0x1fe` (Thumb LSR), then
+`r` opcode `0x1fc`. The raw body adds no current-opcode, global-mode,
+capability, coloring or source-register-correspondence check.
+
+Let raw 32-bit `C = p[+0x4c]`, `B = q[+0x4c]`. In order require:
+
+1. `signed32(C) < signed32(B)`.
+2. `signed32(wrap32(B + C)) < 32`.
+3. Raw `r[+0x4c] == B`.
+4. Producer `q` primary bit `0x800` clear.
+
+No local nonnegative or individual shift-range guard is supplied; these native
+widths do not justify unrestricted source-language shift arithmetic. Then
+require DEF `50b800(p,q,q+0x3c)` zero, followed by READ `50b870(p,q,q+0x2e)`
+zero. Both exclusive intervals end at **`q`, not `r`**. DEF needs reachable
+earlier `q`; READ's null-stop does not establish it. Correct associations,
+backed operands and predecessor-list/ownership invariants remain inputs.
+
+Equality of unsigned 16-bit `q.destination` and `p.destination` bypasses the
+bitmap veto. Otherwise require `q`'s output absent from the fixed GPR bitmap
+at `63cc70`, with signed 16-bit indexing and masked native shifts. Valid bounds
+and current bitmap state remain inputs. No unconditional output-dead, alias
+or additional register-equality test is invented.
+
+Success performs four writes to **existing current `p`**, in order:
+
+1. Copy the 16-bit opcode from `q +0x28` to `p +0x28`.
+2. Copy the 16-bit source register from `q +0x40` to `p +0x40`.
+3. Copy the 32-bit upstream association `q +0x42` to `p +0x42`, not pointer `q`.
+4. Write `wrap32(B - C)` to current immediate `p +0x4c`.
+
+Then `589725` deletes **earlier `q`** and returns one. Current `p` and producer
+`r` remain, with count reduced by one; no constructor or Block creation occurs.
+There is no local flags/condition, operand tag/class/effect or alias copy from
+`q`. Deletion invalidates `q`'s owner scheduled bit 8; the direct current writes
+add no separate owner invalidator. Same-owner validity is a predecessor-list
+input, not a local owner-equality guard. Every zero-return precedes these writes.
+
+On success, the dispatcher reloads retained `p`'s changed opcode. The accepted
+new opcode chains start `589910 → 58d3b0 → 589530`; old LSL's tail is not assumed
+to be next. This is registry/dispatch behavior, not a new observed firing chain.
+Actual Thumb opcode/count/flag/condition/effect formation, earlier-`r` lineage,
+query/bitmap state and phase survival remain external. No emitted-encoding proof,
+source shift recipe, natural runtime positive or full source predictor is claimed.
 
 Registration also invokes preprocessing `5871f0`, outside callback dispatch.
 For a block with flags mask `0x113` clear, a copy followed by an accepted
