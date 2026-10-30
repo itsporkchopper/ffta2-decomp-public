@@ -120,13 +120,29 @@ the source repeats expressions with nested casts, try `optimization_level
 and so a prologue load, only when its usage weight is at least 4 (callback
 `0x4fb550`, `cmp [ebx+4],4` at `0x4fb5b0`, Ghidra 181369); otherwise
 backend LICM (`0x509cb0`) loads it just before the loop. CountUsage
-(`0x54c920`, Ghidra 241342-241447) weighs each reference 4^depth, but an
-empty preheader from the loop transformations, or a goto loop's jump
-cleanup, rebuilds the flowgraph with every depth 0. Only pass 2 recomputes
-them (`0x4f49dc`, Ghidra 175228), and only with `opt_propagation` and
-`opt_optimizecontrolflow` on. Patched copies: without that call `-O4`
-equals level 3 on 32/32 fixtures; recomputing before CountUsage makes level
-3 equal `-O4` (ARM and Thumb). This is why `opt_propagation off` at `-O4`
+(`0x54c920`, Ghidra 241342-241447) weighs each reference 4^depth, but a
+flowgraph rebuild (`0x54a610`, nodes remade by `0x549c50`) writes every
+depth as 0. Depths are recomputed at `0x4f4503`, `0x4f4698`/`0x4f49a5` and
+in pass 2 at `0x4f49dc` (Ghidra 175228, only with `opt_propagation` and
+`opt_optimizecontrolflow` on); the call at `0x4f43b6` comes after
+CountUsage. In pass 1 the cleanup loop (`RemoveRedundantJumps` `0x56d2a0`,
+`RemoveLabels` `0x56d4b0`, `EvaluateConditionals` `0x577670`) rebuilds the
+flowgraph after the last recompute when the function contains any of: an
+`if` whose then-part is only `goto`/`break`/`continue` (every goto loop), a
+do-while (its unused preheader label is removed), a rotated for/while, or
+a condition or dead loop the compiler removes. Unrotated for/while,
+`if`/`else`, `?:`, `&&`, `switch` and `if (c) return` keep the depths. So
+at level 3, or with `opt_propagation off`, those functions reach CountUsage
+with all depths 0; at `-O4` no compile of 354 lost them. Patched copies: without that call `-O4`
+equals level 3 on 177/177 fixtures; recomputing before CountUsage makes
+level 3 equal `-O4` on 177/177 (ARM and Thumb). Level 3 moves a stack
+argument's load only when the function has one of those triggers, a 5th or
+later word-size parameter is read in a loop with 1-3 references in all, it
+is not address-taken or a pointer dereferenced at 2 or more sites, and the
+draft does not already have `opt_propagation off` (on 82 game drafts read as
+text: 21 right positives, 50 right negatives, 4 false positives, 5 misses).
+`opt_propagation off` equals level 3 only for direct bounds (they differ on
+18 of 132 fixtures with rotation, 10 without). This is why `opt_propagation off` at `-O4`
 reproduces level 3's late load. Copy propagation (`0x567de0`) does not move
 a non-constant copy into a deeper loop, so with correct depths `m = e`
 survives and `e` is loaded at the copy. At `-O4` + rotation off:
