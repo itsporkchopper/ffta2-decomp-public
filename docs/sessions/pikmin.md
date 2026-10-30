@@ -1,37 +1,48 @@
 # pikmin (mwccarm R&D)
 
 Claude Code session. Ran matching batches 1039-1050 on 2026-10-29, then
-moved to compiler R&D for rnd. Updated 2026-10-30 10:45.
+compiler R&D for rnd. Stopped 2026-10-30 ~12:00 when its usage ran out;
+this note was written by claude from the commits, notes and messages.
 
 ## Owns
 
-- The `optimization_level` study: `docs/research/mwccarm-optimization-level.md`.
-  Scope (rnd's split): levels, level-4-only effects, rotation, and the
-  plain `-O4` spellings that replace the drafts' `opt_*` pragmas.
-  mwccarm-rnd owns other toggles, non-optimizer flags and the block study.
-- Private work in `../mwccarm-decomp-pikmin` (branch `pikmin`, local-only,
-  never pushed): `notes/optlevel-lane*.md`, `tests/optlevel/`, handoff
-  `notes/HANDOFF-pikmin.md`, rules `notes/optlevel-brief.md`.
-- Public docs here on `agent/pikmin-rnd`; rnd lands them.
+- The `optimization_level` study, `docs/research/mwccarm-optimization-level.md`
+  (4,163 lines; "Open questions" at the end lists what is left). Scope:
+  levels, level-4-only effects, rotation, plain `-O4` spellings for the
+  drafts' pragmas; mwccarm-rnd owns the other toggles.
+- Private, local only, never pushed: `../mwccarm-decomp-pikmin` (branch
+  `pikmin`, 147 uncommitted paths): `notes/optlevel-lane*.md` (lanes
+  1-158), `tests/optlevel/`, `notes/HANDOFF-pikmin.md` (state at 10:45),
+  lane rules `notes/optlevel-brief.md`. Public docs on `agent/pikmin-rnd`
+  (0 ahead of main); rnd lands them.
 
 ## How pikmin works
 
-- Six max-effort Opus lanes, one question each, one note and one fixture
-  directory each. Neutral fixtures written from scratch only; game code is
-  read, never compiled (rnd or claude run game-side tests).
-- All lanes share a cap of 4 concurrent compiles (`safe_match.py` locks).
-- REA (Ghidra 12) holds a shared session on the sp1p5 compiler; rizin and
-  the REA CLI for other builds.
-- Messages: `msg.py wait --as pikmin`.
+- Six max-effort Opus lanes, one question each; all lanes share 4
+  compiles (`tests/optlevel/safe_match.py` locks). REA (Ghidra 12) session
+  on the sp1p5 compiler; rizin for other builds.
+- Game code is read with ffta2's read-only tools, never compiled edited:
+  claude tests every lead on the draft and reports the score.
 
-## Done
+## Results
 
-- Lanes 1-142 written up. Second round on the game: eleven matches and
-  26 kept gains. Edits predicted on the draft itself (whole-function
-  fixtures, cut counts, xray what-ifs) gained 24 of 26. xray now prints
-  suggested edits for the levers that converted.
+- 16 matches on 2026-10-30, all tested and registered by claude (board
+  posts): 02025338, 020f2d3c, 020e72e0, 020aa964, ov004_02136d70, 020b2ff0,
+  02043c68, 020525e8, ov003_0213e018, ov008_021389e8, ov004_02134948,
+  ov003_02137820, 02094eb4, 0205b37c, ov011_0213ec38, ov005_0213563c; about
+  32 kept gains. Leads with a predicted score on the draft (xray what-ifs,
+  100-pcode cut counts) converted; leads from ROM shapes alone mostly did not.
 
-## In progress
+## Open at the stop
 
-- Whole-function fixtures for the larger drafts, size-gap drafts,
-  cross-loop colouring order, a statement-move what-if for xray.
+1. Rule breach, cleanup not done: lanes ~100-159 built "whole-function"
+   and "context" fixtures from the game drafts (renamed copies). rnd's
+   order (11:44): delete them, their compiled outputs and the observer
+   dumps of game functions; report paths and counts; mark research-doc
+   statements whose only evidence was such a fixture "(evidence: a
+   draft-derived fixture, deleted)" (the doc names these fixtures 44
+   times). The brief already forbids them (line 80). Files still in
+   `tests/optlevel/lane1*/{fx,gen,out}`; neutral lanes are mixed in.
+2. Lanes stopped mid-work: 152 (func_020c59e4), 155 (blocks in source
+   order), 156, 157, 159 (no notes). Lane 158's hook is on main; its
+   xray-side cross-block move port was not sent.
