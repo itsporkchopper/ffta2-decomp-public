@@ -310,6 +310,7 @@ native code; no fresh positive runtime examples are claimed:
 |5861b0 / `5861e2`|Opcode `0x14` references a producer with opcode `0x2f` and immediate `0xff`; replace with copy opcode `0x0e`.|Surviving producer/IR; no local register-equality or coloring gate.|
 |586200 / `586300`|A registered base-plus-immediate memory opcode in the mapping below has zero displacement and references `ADD` producer `0x08`, whose output differs from its first input. Two `50b800` queries find no intervening DEF of either ADD input. Construct the mapped base-plus-register opcode at `5862c5`, transfer both input-definition associations and selected metadata, then delete the old memory operation.|Valid producer/list/operand facts and registered opcode domain; no local mode, coloring or live-bitmap gate. First data register is a load destination or store value.|
 |586320 / `5863e7`|Base-plus-immediate memory opcode `0x19`/`0x1d`/`0x22`/`0x37`/`0x3a`/`0x3f` has zero displacement and references `ADDI` producer `0x09` with different output/base registers. No intervening DEF of that base is found by `50b800`; mode guards below pass. Construct the same memory opcode at `5863c3` using the producer's base/immediate, copy flags/base-producer association, apply metadata `501410`, then delete the old operation.|Valid producer/list/operand facts and actual mode; no local coloring gate. The first data register is a load destination or store value according to opcode.|
+|586400 / `586499` or `58651e`|Registered word-indexed load/store `0x24`/`0x41` has an eligible `SHLI` producer `0x31` on its base or index association: producer output differs from source, raw count field is 2, and no intervening DEF of that source. Try the base producer first, then the index producer on valid test failures. Construct scaled form `0x23`/`0x40`, propagate associations/selected metadata, then delete the current memory instruction.|ARM-only registration; queried producers must be valid and backward-reachable. Both replacement paths have net-zero count and retain producers. No local mode or coloring guard.|
 |586cb0 / `586d30`|Registered halfword extension `0x15` (`iEXTH`) references logical-right-shift producer `0x33` (`iSHRI`) whose third operand has constant tag 2 and signed value greater than 16; `50b870` finds no intervening read of the producer's output. Construct copy `0x0e` at `586d24`, transfer the producer association, then delete the extension.|Producer/operand and exclusive dependency-interval facts; no local mode, coloring or Block-flag gate.|
 |5874b0 / `58750f`|Opcode `0x1d1` references producer `0x203`, whose destination/source differ, with no intervening definition of the tested source; replace with `0x1d6`.|Actual register identities and dependency interval.|
 |588ad0 / `588b2e`|Opcode `0x1d1` has flag `0x800` and destination absent from reverse liveness; replace with `0x21c` and preserve the specified metadata/flag.|Actual reverse-live bitmap; precedes 5874b0 in this opcode's chain.|
@@ -391,6 +392,35 @@ All six registered opcodes select nondefault cases. Other raw switch inputs
 call diagnostic `44d0a0`; if it returns, control reaches construction without a
 defined mapped opcode. This raw domain has no established abort or return-zero
 contract and is outside the supported registered-domain predicate.
+
+`586400` registers only `0x24`/`0x41` in the four retained ARM configurations;
+neither chain is registered in the Thumb configurations. Its body has no local
+mode test or current-opcode whitelist. The two registered mappings are `0x24 -> 0x23`
+(`iLDWX -> iLDWS`) and `0x41 -> 0x40` (`iSTWX -> iSTWS`).
+
+The preferred trial queries the original base's producer association. An opcode,
+register-inequality, raw-count-2 or DEF-query failure leads to the index-producer
+trial; the fallback returns zero if its corresponding tests fail. Producer
+pointers are dereferenced without null guards. Correct association/operand
+invariants remain inputs: the body does not validate a shift-immediate tag or
+compare the producer's output with the current address-register field. The raw
+32-bit count comparison is not itself a shift operation or encoding check.
+There is no zero-displacement test on the current memory operation.
+
+| Successful trial | New base | New scaled index |
+|---|---|---|
+|Preferred base producer; construct `586500`, delete `58651e`|Original index register and its association|Shift producer's source and its upstream association|
+|Fallback index producer; construct `58647b`, delete `586499`|Original base register and its association|Shift producer's source and its upstream association|
+
+If both producers qualify, the preferred trial wins. Associations copied without
+querying them are not separately tested for null. Both paths preserve the first
+data register (load destination or store value), invoke `501410` and delete only
+the current memory operation. They retain the shift producer, clear the owner's
+scheduled bit through insertion/deletion and preserve final PCode count. There
+is no full old flag/condition copy. Constructor defaults, metadata production,
+phase eligibility and actual opcode survival remain inputs. The input numbers
+also occur in `586200`'s mapping; no runtime predecessor relationship or new
+positive observation is established by that numerical connection.
 
 `58d660` registers ARM word/halfword/byte stores `0xee`/`0xf1`/`0xef` and
 Thumb stores `0x20c`/`0x20d`/`0x20e`; all three Thumb opcodes are word-store
