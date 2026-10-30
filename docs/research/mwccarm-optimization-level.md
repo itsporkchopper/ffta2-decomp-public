@@ -89,7 +89,7 @@ bytes and equal `.text` relocations.
   game drafts"). A second round from backend mechanisms (two-exit tails,
   constant regions, unswitching after backend LICM, its size gate, the
   100-pcode cut, vreg numbering) and the size-class drafts' leads (narrow
-  types, pack order) gave claude kept gains on 27 drafts, twelve of them
+  types, pack order) gave claude kept gains on 32 drafts, fifteen of them
   matches: func_020f2d3c (a redundant `& 0xff` closing the size gate),
   func_020e72e0 (narrowed types plus a temp that keeps the 100-pcode cut in
   place), func_020aa964 (a natural spelling that moves its cut, 18 -> 2,
@@ -110,15 +110,23 @@ bytes and equal `.text` relocations.
   so the 100-pcode cut falls between the sixth table and its call) and
   func_02094eb4 (loop invariants and lifetimes off with a copy at each
   arm's head, so backend LICM keeps an extension in both arms, out of
-  head-copy hoisting's reach; size gap +0x10 closed); with
-  func_02025338 (level 3, first round) thirteen in all. func_020d52e0's
+  head-copy hoisting's reach; size gap +0x10 closed), func_0205b37c
+  (loop invariants off and a record's start values read inside the
+  loop, so backend LICM hoists their reloads into a preheader block of
+  their own and the record copy keeps source order),
+  func_ov011_0213ec38 (lifetimes off with each post-increment copy split
+  into statements, so the counter keeps a local's number) and
+  func_ov005_0213563c (propagation off, a table through a pointer local
+  and a held constant passed as a literal, so the call block keeps its
+  first schedule's pressure pick); with
+  func_02025338 (level 3, first round) sixteen in all. func_020d52e0's
   and func_020508f0's size gaps closed too. A size census of 78
   unmatched drafts (observer compiles) found 10 that differ in size,
   two by three or more instructions: func_02094eb4 (since matched) and
   func_020c59e4. Edits whose score was predicted on the draft itself
   (the cut count, xray what-ifs, fixtures that reproduce the draft's
   own region or whole function, a statement-move model on the draft's
-  rebuilt graph) converted in 29 of 31, eight of
+  rebuilt graph) converted in 36 of 39, eight of
   them from surveys of every unmatched draft's what-ifs (the six a fixture
   showed keep the same instructions in the same order, all at the predicted
   score; among them func_ov004_0213a670 20 -> 17, a field read into a
@@ -129,12 +137,19 @@ bytes and equal `.text` relocations.
   123 (about 125), a prototype fix, func_ov008_021389e8 5 -> 0
   (predicted 0), a cut placement, func_ov003_02137820 5 -> 0 (predicted
   0), three stacked edits on func_020508f0, 180 -> 172 -> 161 -> 149
-  (predicted 172, about 169, about 149), and four steps together on
-  func_02094eb4, 9 -> 0 (predicted a match); fixtures of a loop's entry
+  (predicted 172, about 169, about 149), four steps together on
+  func_02094eb4, 9 -> 0 (predicted a match), func_0205b37c 4 -> 0,
+  func_ov011_0213ec38 37 -> 0 and func_ov005_0213563c 2 -> 0 (each
+  predicted a match), and
+  func_02072ffc 107 -> 104 -> 101 and func_02085c0c 17 -> 12 (each
+  exactly as predicted); fixtures of a loop's entry
   and a colouring simulation on the draft's graph predicted
-  func_ov004_02134948 2 -> 0 (matched); the two that failed were
+  func_ov004_02134948 2 -> 0 (matched); the three that failed were two
   colour-only what-ifs on edits that change code (func_02065780: a
-  statement move across a call, then lifetimes off and new variables).
+  statement move across a call, then lifetimes off and new variables)
+  and a statement move on func_ov003_021372b8 priced with a numbering
+  error since corrected (predicted 37, 39 unchanged; the corrected
+  model predicts 39).
   Edits backed only by small fixtures mostly lost score on the game ("The
   unmatched game drafts", second round). No prototype correction left in
   the drafts changes output: a return type acts only through a 100-pcode
@@ -162,7 +177,10 @@ bytes and equal `.text` relocations.
   rematerialisation"). xray now prints a suggested edit with a predicted
   score for the numbering levers that converted: four of seven pre-edit
   drafts hinted, no hint on a known negative among 75 current drafts
-  ("Vreg numbering and xray's what-ifs", xray's hints).
+  ("Vreg numbering and xray's what-ifs", xray's hints). `xray.py whatif
+  FUNC --move L:T` prices a statement move whose first schedule keeps
+  its order, and the report lists the moves that would help (same
+  section, statement moves).
 
 ## Index by symptom
 
@@ -192,7 +210,7 @@ bytes and equal `.text` relocations.
 | both copies hoisted; after `cmp; cmpne` only the first | plain if/else; `&&`/`\|\|` chain | "Head copies of an if/else" |
 | an extension (`lsl; asr`) kept in both arms that each run a loop, a copy's pair hoisted above the branch, where ours hoists the extension too | loop invariants off (backend LICM gives it a preheader of its own) and the copy written at each arm's head; lifetimes off for one `cur` vreg (func_02094eb4) | same |
 | loop counter in a low `@N` temp's register | pass-2 CSE merge (or a compare cast); pre-call element pointer with another index type, `(unsigned long)` compare | "Loop counters merged into `@N` temps" |
-| named local in a temp's register | one of four temp-copy shapes | "A named variable in the wrong register" |
+| named local in a temp's register | one of four temp-copy shapes; under lifetimes off a counter merged with its post-increment temps (split `a[k] = s[i]; i++; k++;`, func_ov011_0213ec38); a conversion read twice (write it in its one use, func_02085c0c) | "A named variable in the wrong register" |
 | scaled `[rB,rI,lsl #k]` / pointer step / `mul` per site | `base[i]` (ARM, no pragma) / strength reduction on / SR off or opposite-signedness casts | "Scaled indexes in ARM", "Strength reduction off" |
 | same `counter*size` product twice (L-products, S5) | missing second pass, or SR/CSE/propagation off | "Asm signs of a lower level in a ROM function" |
 | value computed before a `bl`, held callee-saved, used once after (L-sink) | level 3, propagation or dead assignments off; self-test device | "Asm signs of a lower level in a ROM function", "Propagation off, on the game" |
@@ -205,7 +223,7 @@ bytes and equal `.text` relocations.
 | the ROM's cut must fall inside one statement (no count change before it puts the cut there) | under propagation off, split the statement into named terms (`a = X + Y` as `y = Y; x = X; a = x + y;`): each adds a boundary | same |
 | a 64-bit product as `umull` + two `mla` where the other side has `smull` (or the reverse) | the sign extension is in an earlier block than the product: a 100-pcode cut between them (one draft's fixture) | same |
 | order or registers only; operand order | single-use temps pasted, left-first walk; right-first: swap, kept statement, else propagation off | "Propagation off when only order or registers differ" |
-| `OP rd,rX,rY` operand order (`add and orr eor mul`, `cmp` of `==`/`!=`) | frontend cost swap: equal costs keep source order; X cheaper, both orders identical; X costlier, a named temp | same |
+| `OP rd,rX,rY` operand order (`add and orr eor mul`, `cmp` of `==`/`!=`) | frontend cost swap: equal costs keep source order; X cheaper, both orders identical; X costlier: a shift operand Y written `v * (1 << n)` (cost 2, same code), else a named temp (which renumbers: a variable-index table read costs 2, a field 1, and the staged load can recolour a region, func_ov000_01ffd29c) | same |
 | `bl` order within one statement; a load before or after a `bl` | left-first walk of the cost-swapped tree (a call costs 4), calls before the statement's other code; other orders need a named local | same (call order) |
 | u16 pack `orr rD,rLo,rHi,lsl #16` (A) or `orr rD,rHi,rLo,lsr #16` (B) | the half whose shift comes first in instruction order takes the slot: hi first A, lo first B; sharing and CSE flip it | "Shifter operands and u16-pair packs" |
 | `lsl` kept though its uses could take it; of two shifted operands one folded | one use refuses (stored value, argument, return, byte/halfword access, shift); the earlier shift takes the slot | same |
@@ -225,7 +243,10 @@ bytes and equal `.text` relocations.
 | an add placed before a branch where the ROM has it in the arm (in the arm, two registers swap) | the pointer must number below the product it shares: `e = &arr[i];` written before `o = i * K;`, then the add in the arm | same |
 | one row of like products in other registers, through an inline function where a macro row matches | an expression's result numbers before its operands; the inline's parameter assignment is a statement, numbered first | same |
 | two loads' registers swapped, same instructions, in a draft with propagation off | a load in its own statement numbers there: read it inline in its use, or split the statement that must number it later (fixture-checked xray what-ifs) | "Vreg numbering and xray's what-ifs" |
-| two temps' registers swapped in one block, same instructions | move a statement so that its temp numbers between them (temps number at the statement's new place) and check that the first schedule keeps the order (statement-move model; func_020d52e0) | same |
+| two temps' registers swapped in one block, same instructions | move a statement so that its temp numbers between them (temps number at the statement's new place) and check that the first schedule keeps the order: `xray.py whatif FUNC --move L:T` and the report's "statement moves that help" (func_020d52e0) | same |
+| a record copy's loads in another order (a field with a longer chain after it loaded first), the copy and later reloads or subtractions in one block | loop invariants off and the values computed from the record written inside the loop: backend LICM hoists them into a preheader block of their own, the copy block keeps input order (func_0205b37c) | "Scheduler tie-breaks" |
+| a loop's hoisted constants and base in other registers than the ROM's, same instructions | each keeps its code-generator number (one per use, per loop); loops whose constants do not interfere cannot reorder each other; what decides is which of the loop's own values are pushed in a later sweep | "Backend loop-invariant motion and unswitching", "Colouring order and the 8-clique rule" |
+| spill slots: a parameter's slot first on the ROM's side, ours a `volatile` local's slot after the spill slots | slots go to spilled vregs in ascending number, so the ROM spilled the parameter itself; a `volatile` local shifts every slot (func_02072ffc) | "The unmatched game drafts" |
 | callee-saved registers permuted among values live across calls, same instructions | eight such values: the cheapest (tie: highest vreg) gets fp, the rest r4-sl by descending vreg; declaration order | "Colouring order and the 8-clique rule" |
 | a value live across no call in a callee-saved register where the other side uses ip or lr | obtained r4-fp come before ip and lr when r0-r3 are blocked (inferred) | same |
 | a loop counter and a hoisted address or constant in each other's registers, same instructions | equal neighbour sets, one sweep, colour by number: a pointer local declared after the counter numbers the address below it (propagation on): a global's address plain, an integer I/O address re-assigned at the loop bottom; a `mov #imm` constant has no code-free spelling | same |
@@ -241,7 +262,7 @@ bytes and equal `.text` relocations.
 | `mov r6,r0 ... mov r2,r6` (an argument value kept callee-saved) where ours has one `mov r2,r0` | copy coalescing merged it into the argument register (no degree test); lifetimes off with the variable reused for a call-crossing value keeps it out (fixtures) | "Copy coalescing before colouring" |
 | an invariant op and a `mov rX,#0` at a loop entry in the other order | rank tie: IR-hoisted op first; `opt_loop_invariants off` puts it after | "Scheduler tie-breaks" |
 | a loop's preheader `add` of an address held in a variable before a load where the ROM has the load first, registers right | rank tie in one block: assign the address just after the loop-test label, so backend LICM hoists it into its own preheader block after the load (written at the body's top, two registers swap) | same |
-| `ldr r1,=X; mov r0,#K; ...; mov r2\|r3,r0` (pool load before r0 with a copy of r0's constant) | table as its own statement under propagation off (fixtures): `mov r2` before the copy a pressure pick, the copy first a 100-pcode cut before the call (func_ov003_02137820 matched with tables through one local placing it); without the copy, height (fixtures; on func_ov005_0213563c it did not) | same |
+| `ldr r1,=X; mov r0,#K; ...; mov r2\|r3,r0` (pool load before r0 with a copy of r0's constant) | table as its own statement under propagation off (fixtures): `mov r2` before the copy a pressure pick, the copy first a 100-pcode cut before the call (func_ov003_02137820 matched with tables through one local placing it); without the copy, height (fixtures); a constant held in a local (`one = 1;` under propagation off) leaves a copy that is deleted after allocation and gets the block rescheduled there, out of pressure mode: pass the literal (func_ov005_0213563c matched) | same |
 | a long block's instructions in statement order, loads not lifted, where ours lifts them (or the reverse) | register-pressure mode: 14 or more values live at the pick; fewer values carried into the block leave it | same ("Register-pressure mode") |
 | `add rX,sp,#K` before the first `bl`, then `mov r3,rX` / `mov r1,rX` | pointer to the stack array assigned before the calls | "The unmatched game drafts" |
 | an indexed load `mla rA,q,w,off; ldr [row,rA]` where ours has `mla rA,q,w,row; ldr [off,rA]` | the offset terms grouped in parentheses before the base is added (fixtures; one game gain) | same (second round) |
@@ -1185,6 +1206,23 @@ stop it, and a fresh preheader block is always inserted (`0x505960`).
   drafts), the ROM holds one more long-lived value in that loop: a
   spilled rematerialisable value, not a skipped hoist (inferred from
   the asm; the rule is in "Spill choice and rematerialisation").
+- Hoisted values keep their numbers (binary read of the move path;
+  fixture dumps). For an invariant pcode that passes the move check
+  `0x5089b0`, `0x508cb0` makes no allocation call and checks that the
+  value's definition record (`0x63a6c8 + vreg * 10`) points at this
+  pcode; its two calls `0x4f8820` and `0x4f8870` read as unlinking the
+  pcode and appending it to the preheader (inferred from the
+  pseudocode, not opened). So a hoisted constant keeps the number code
+  generation gave it at its statement, and the order in which LICM
+  visits loops cannot change a number. On a whole-function fixture of
+  func_020866b4 each of its three loops has its own three `0xf` clamp
+  constants, numbered at the three clamp assignments in code order,
+  with no reuse across loops or clamps (the ROM also has three per
+  loop); the `mov rA,rB` copies between them are made after colouring
+  (absent from the colouring graph). Each loop's base, a pool load,
+  numbers above every temp. What then orders a loop's constants
+  against its body is in "Colouring order and the 8-clique rule"
+  (hoisted constants and the loop's own values).
 
 Matcher rules: two loops with identical bodies differing in one source
 register, entered `cmp X,#0; beq; b`, with invariant work still inside
@@ -1228,6 +1266,29 @@ hooked dumps).
   order does not split a join block's rank tie; constants repeated at
   the end of both arms are tail-merged after allocation but change the
   arm code.
+- A record copy split from what is computed from it. func_0205b37c
+  copies a three-field record to a local before a loop, then reloads
+  two fields from the stack and subtracts them from targets. In ours
+  the copy, both reloads and both subtractions are one first-schedule
+  block; one field's chain (load, store, reload, subtract) is taller
+  than the next field's, so the loads go in field order 1, 3, 2, the
+  base dies at the third load, and that load takes the base's register
+  (the ROM: 1, 2, 3, the base dying at the last). With `#pragma
+  opt_loop_invariants off` and the reloads and differences written in
+  the loop where they are used, backend LICM hoists them (with the
+  divide constant) into a preheader block of their own; the copy block
+  then holds only loads and stores of equal height, the tie goes to
+  input order, and the blocks merge after the first schedule, giving
+  the ROM's interleaving after allocation (observed in first-schedule
+  dumps of a whole-function fixture: 181 of 181 instructions equal to
+  the draft's with registers kept before, to the ROM's after,
+  relocations equal). Both halves are needed: the pragma alone changes
+  nothing, and the in-loop reads with loop invariants on are hoisted by
+  the IR pass into the copy block and renumber the function (51 to 75
+  rows off the ROM on the fixture). Moving only the differences or
+  only one field into the loop, or reordering the statements, does not
+  reach it. Game: 4 -> 0, matched (claude; the inline `(s16)` start
+  terms in the loop, the unused locals dropped).
 - Call-argument moves. The first schedule's input is `mov r0,#K; ldr
   r1,=tab; mov r2,#K; mov r3,r0; bl`. Code generation loads each constant
   argument separately (`0x4f6270`, static reading). The repeated zero
@@ -1261,9 +1322,21 @@ hooked dumps).
   the ov003 order is not reachable (inferred from the cost: no pick in that
   window ends a value, so pressure cannot drop between the `ldr` and the
   r3/r2 pick). Rule: r2 before the copy, a pressure pick; the copy before
-  r2, a cut before the call. On the game func_ov005_0213563c lost score
-  with this spelling (claude; "The unmatched game drafts", second round).
-  func_ov003_02137820 matched with it (claude, 5 -> 0). Its evidence was
+  r2, a cut before the call. On the game func_ov005_0213563c first lost
+  score with this spelling (2 -> 14). A whole-function fixture (222 of
+  222 instructions register-exact with the draft, every first-schedule
+  decision equal in all 39 blocks) showed why: the draft passes a
+  constant held in a local, `one = 1;`, and under propagation off that
+  is a load and a copy; the copy after call 3 sits in the request block
+  and is deleted after allocation, so the block is rescheduled after
+  allocation, where there is no pressure mode, and `mov r0` goes first
+  (it uncovers the `r3` copy). With the literal `1` passed in the six
+  calls the block keeps its first schedule, whose pressure pick (equal
+  cost, input order) takes the table load first: the ROM's 222 words,
+  relocations equal. Matched with the three steps together (claude,
+  2 -> 0); the literal alone, or with the table statement but
+  propagation on, leaves 2. func_ov003_02137820 matched with it
+  (claude, 5 -> 0). Its evidence was
   a whole-function fixture: 780 of 780 instructions equal to the draft's
   with registers kept, statement counts equal to the draft's at every
   cut. Propagation off alone gives identical bytes, relocations and pool
@@ -1392,12 +1465,14 @@ after allocation never use it (`[0x63a364]` is 0 there).
   predicted 134 -> about 125 (122-128). Game: 134 -> 123, kept
   (claude). The same for g as well puts the first body's input order
   in the ROM's set, but its colours do not follow (fixture 128, not
-  recommended). What is left in the first body is colouring order
-  across the loops: ours colours the second loop's three constants
-  (the 31s) before the first's, so the second loop takes the low
-  registers the ROM gives the first (on the fixture's graph, a what-if
-  colouring the first body's constants and base first takes that body
-  from 43 to 27 rows). No construct for that order was found.
+  recommended). What is left in the first body is colouring: the
+  ROM colours the first loop's three constants and its base before
+  that loop's body values, ours does not. The second loop's constants,
+  coloured earlier in ours, never interfere with the first's, so the
+  order across the loops is not the cause; three of the first body's
+  own values are pushed in a later sweep and take the low registers
+  ("Colouring order and the 8-clique rule", hoisted constants and the
+  loop's own values). No construct for the ROM's order was found.
 
 Matcher rule: a block is in pressure mode at a pick when the values
 live there (the block's live-in, plus values defined so far and used
@@ -1434,7 +1509,9 @@ on func_02026fa0's dump, pool-address constants number above every code
 generator temp. Objects number in one walk of a prepended list, so a later
 nested block numbers lower too (func_02065780: function-level locals above
 the `if` block's, those above the else block's; fixtures). Code generator
-temps number in code order. A named local holding a call result or a sum,
+temps number in code order; temps made by a later backend pass (a
+division's expansion) number block by block, each block walked backward
+(statement moves, below). A named local holding a call result or a sum,
 defined and used in one basic block, gets a temp for its value and a dead
 object, so only code order counts there; a load into such a local keeps the
 object (fixtures). In one colouring sweep the higher number is coloured
@@ -1663,10 +1740,11 @@ variable above an earlier one.
   predicts 90 against 78 measured; names declared twice are skipped),
   func_020aa964 at 2 (no wrong vreg left there), and func_020525e8's
   pool word plus an immediate.
-- Statement moves as a graph what-if (a private model on the draft's
-  own dump). Liveness (`0x4f80f0`, `0x4f7b30`) and interference
-  (`0x50a5d0`) rebuilt from the dump equal the compiler's on 82 of 82
-  drafts and four fixtures: live sets, edges, and the colours of the
+- Statement moves as a graph what-if (a model on the draft's own dump;
+  its `same`-gated part is now in xray, below). Liveness (`0x4f80f0`,
+  `0x4f7b30`) and interference (`0x50a5d0`) rebuilt from the dump
+  equal the compiler's on 82 of 82 drafts and four fixtures: live
+  sets, edges, and the colours of the
   rebuilt graph. A moved statement's temps take numbers between those of
   the statements around its new place (named locals and `@N` objects
   keep theirs), and its definitions gain or lose edges with the values
@@ -1693,7 +1771,75 @@ variable above an earlier one.
   coloured first, and the two take the ROM's registers (first-schedule
   order unchanged; a region fixture gives the same 117 instructions in
   the same order with the ROM's swap): 46 -> 30, kept, exactly as
-  predicted (claude).
+  predicted (claude). Now in xray for the moves the first schedule
+  keeps: `xray.py whatif FUNC [SRC] --move L:T` moves the statement on
+  line L to just before line T's (`L:T+`: just after), combinable
+  with the other what-if options, and
+  prints the gate, the flags, the renumbered temps, the colours and
+  `score now N, predicted M`. The report has a section "statement
+  moves that help" after the declaration swaps: up to six moves whose
+  gate is `same`, whose colours change and whose predicted score is
+  below the current one. The gate needs nothing beyond xray's dump: it
+  replays the moved block's first schedule, taking pick k's pressure
+  flag and costs from the dumped decision k (both depend only on the
+  picks before it, so while the replay agrees with the dump they are the
+  compiler's own), and stops at the first pick that differs; replaying
+  every one of 4,246 dumped first-schedule blocks on its own input gives
+  the dumped order. Only `same` moves are scored: the first schedule
+  keeps its order, so the colouring graph is the dumped one and
+  numbering alone acts, which the colouring simulation prices exactly.
+  `changed` and `unknown` moves are printed as unreliable (numbering
+  only) and never listed in the report; a constant crossing a call is
+  never listed. Checks: on the 82 drafts' dumps the `same` rows equal
+  the private model's on line, target, numbering, wrong vregs and
+  predicted score (2,298 rows, no gate contradiction; the model's
+  `changed` rows that cross a call in a pressure block are `unknown`
+  here, since the moved pcode joins a ready set the dump priced without
+  it); live, func_0203f708's kept move undone predicts 71 (71 before
+  it), func_020d52e0's line-168 move undone 46 (46 before it), and the
+  same move on its pre-edit dump 30 (30 after). Limits: cross-block moves
+  and `changed` gates (the liveness lever, func_ov003_0213e018's second
+  move) need each block's successors, which the dump does not give
+  (branch targets are label pointers); adding them to the hook changes
+  its key, so every checkout would rebuild its hooked compiler, and
+  that was left out. The cut flag is now any statement or target in a
+  block with a 100-pcode cut, so uncut blocks entered at 90 or more are
+  no longer flagged. `--move` takes the first statement of a line that
+  holds several, and the score filter can list a move that adds a wrong
+  vreg while lowering the score.
+- Temps made by a later backend pass number backward within a block.
+  The first live use of the move what-if, func_ov003_021372b8's line 100
+  moved after line 97 (one statement: a field load, a `mul` and the
+  `/4096` expansion), predicted 37 and scored 39, unchanged (claude). The
+  gate was right (`same`, no call crossed, propagation off); the
+  numbering was not. The expansion's temps (`asr #11`, `add lsr #20`,
+  `add asr #12`) are made by a backend pass after code generation, which
+  numbers the blocks in order but walks each block backward, so a later
+  statement's later-pass temps take lower numbers; load-address temps
+  (`lda`) go forward. Over the 82 dumps, consecutive later-pass temps of
+  one block go down in statement 477 times and up 247 (179 of the up
+  steps `lda`); across blocks up 1,079, down 26. A fixture with two
+  `/4096` and two `/10` statements, the one moved above the other,
+  keeps the moved statement's expansion temps below the other's, as the
+  rule says. xray now places a moved statement's later-pass temps among
+  the block's later-pass temps in reverse statement order (a temp
+  counts as later-pass when it is past a population cut or numbered
+  after a temp of one of the next eight statements) and code
+  generation's temps as before: the fixture's moved text is predicted
+  exactly (12 lines off before the fix), func_ov003_021372b8's move
+  predicts 39, its report lists no move, and every check above keeps
+  its score. On the 82 dumps 396 `same` rows renumber differently and
+  30 change wrong count or score. Limit (the test is local): a
+  later-pass temp of a function's last statements has no later
+  statement to compare with and is renumbered forward if moved.
+- An unchanged block keeps its dumped order. xray's what-if text
+  rescheduled every block after allocation, and the dependence edges
+  into a block's last instruction reordered blocks whose registers all
+  stay: func_020d52e0 with its own colours scored 50 against 46 (also
+  func_02026fa0 51 against 49, func_020486b0 5 against 3, func_020d1e80
+  16 against 14). A block whose registers all stay is no longer
+  rescheduled; the predicted scores of existing what-ifs move where that
+  applied.
 
 **Spill choice and rematerialisation** (binary read, fixtures, and
 `xray passes` on unmodified drafts).
@@ -2045,6 +2191,39 @@ hint). It misses an address that is a pool word plus an immediate
 (func_020525e8's `sub` off its I/O base's pool load, before that draft
 matched), whose kind it does not take ("Vreg numbering and xray's
 what-ifs", xray's hints).
+
+Hoisted constants and the loop's own values (func_020866b4's
+whole-function fixture, every vreg equal to the draft's; simplify
+replayed on its dumps; the hoisted numbers in "Backend loop-invariant
+motion and unswitching"). In the ROM the first loop's base and three
+constants are coloured before every value of that loop's body: base
+r0, constants r1, r2, r4 (r3 is a physical neighbour: the loop test
+loads into it; inferred from the colour rule and the ROM's preheader
+registers). Ours does this in the second loop, not the first: there
+three body values (an object pointer, a table load, a count load) still
+have degree 14 to 16 at their second-sweep visit, are pushed in the
+third sweep after the four, and so are coloured first and take r0-r2.
+The other loops are not the cause: no value of the second loop is a
+neighbour of a first-loop constant, so the order in which the two
+loops' constants are pushed cannot change the first loop's colours.
+Why the first loop and not the second (inferred from the adjacency):
+the outer counter is held in a register across the first loop, and the
+second loop's is spilled. The exact condition (what-ifs on the fixture
+graphs): all four must still have degree 14 or more at their
+second-sweep visit, so that they too go in the third sweep, after the
+body values. With the g product also held in a local, each is one
+neighbour short (13, 12, 11 and 10 as each is pushed); one more common
+neighbour left unpushed (a body value kept past the second sweep, or
+the b table load numbered above the base) gives the ROM's order and
+takes the first body from 43 rows off to 22, the fixture from 127 to
+106. On the graph now in the game (the b product held only) no
+colour-order what-if goes below the fixture's 121: no colour-only gain
+is left there. 44 constructs compiled on the fixture (constant
+spellings, a shared constant local or `static const`, declaration
+orders and types, clamp forms, loop forms, the counter or `e` in a
+block, statement orders with g held) each give one of the two graphs'
+colour classes or add code. The g-held graph alone is 6 rows worse on
+the fixture, so a lever there would replace the kept spelling.
 
 **Copy coalescing before colouring** (binary read; a hooked copy that
 prints every scan, byte-identical output, the decision replayed from
@@ -2899,6 +3078,37 @@ overwritten by it). Fixture results
     they are equal (cap 200); an integer multiply adds 1 after the swap
     (`a*b` 3, `a*12` 2); a call is 4 whatever its arguments. So `a+b`,
     `q[i]` are 2, `a*b`, `(a+b)+(c+d)`, `c ? a : b` 3, `f()*b` 5.
+  - Where the costs are written (binary read; 39 probes through a
+    traced copy, each `(s64)(T) * (F)`). Leaves (`0x4cbfe0`, zero-filled):
+    integer and float constants and an object's address cost 0. The
+    one-operand builder `0x4cc0b0` (indirection, conversion, `-`, `~`)
+    keeps the child's cost and makes a 0 into 1, so a read of a variable
+    is 1, and so is a cast of an array object, `(char *)tab`. The
+    two-operand builder `0x4cc100` (add, subtract, shifts, `& | ^`,
+    compares, the comma, a member offset) gives the child cost plus 1
+    when the two are equal (cap 200), else the larger, so a constant
+    child never raises it. The multiply builder `0x4cc220` adds 1 after
+    the swap (`0x4cc362`) for an integer result wider than two bytes;
+    `x*0` and `x*1` are folded first and leave no node. An index or a
+    pointer-plus-integer (`0x4ccbb0`) is scaled through that multiply
+    builder, then added: a variable-index read of 4-byte elements is
+    IND(ADD(address 0, MUL 2)) = 2 (every spelling tried: `k[t]`,
+    `*(t+k)`, 2-D, through a pointer or parameter, cast or negated
+    index, 2-byte elements, `*(s32 *)((char *)t + (k << 2))`, whose cast
+    makes the base 1); byte elements, scaled by 1, cost 1. Field reads
+    of a local or parameter cost 1 in every spelling (`(&w)->q`, `((s32
+    *)&w)[1]`, `(s64)w.q`, identities such as `w.q ^ 0`, `- 0`, `/ 1`,
+    `1 ? w.q : 0` fold at parse time); a comma `(k, w.q)` and a field at
+    a variable index cost 2. A `?:` with constant arms costs 2.
+  - A natural cost lever: `v * 16` for `v << 4`. The multiply costs 2
+    (a shift by a constant 1) and the optimizer emits the same `lsl`, so
+    it raises an operand to 2 with no new code; a cost tie then keeps
+    source order (fixture: exactly one `orr`'s operands exchange). Sent
+    for func_020d52e0's line-129 `orr`, where a `?:` with constant arms
+    (2) faces the shifted field (1): predicted 33 -> 32 rows, not yet
+    compiled on the game. A scan of the unmatched drafts for exchanged
+    commutative sources found only this and func_ov000_01ffd29c (below);
+    the others are colouring, slots or statement order.
   - After the swap, codegen keeps the tree's order (`OP rd,rL,rR`, `mul
     rd,rL,rR`, `cmp rL,rR`; `mla` takes the product's order), except that
     a shift-by-constant operand of `+ & | ^` always takes the shifter
@@ -2954,8 +3164,10 @@ overwritten by it). Fixture results
     eor mul`, an `mla` product, `cmp` of `==`/`!=`): cost(X) = cost(Y),
     write `X OP Y` (the other order swaps the operands); cost(X) <
     cost(Y), both orders give identical bytes, stop trying the other
-    order; cost(X) > cost(Y), no inline order gives it: put X in a named
-    local (`t = X; ... t OP Y`; cost 1, pasted back at `-O4`), as for
+    order; cost(X) > cost(Y), no inline order gives it: if Y is `v <<
+    n`, write `v * (1 << n)` (cost 2, the same code, a tie); otherwise
+    put X in a named local, which can renumber (below) (`t = X; ... t
+    OP Y`; cost 1, pasted back at `-O4`), as for
     `add rd,sum,c` from `a+b+c` or `eor rd,mul,a`. An integer constant is
     always the immediate; a soft-float constant is always argument 0
     (`_fadd(2.0f, a)`; `float k = 2.0f; a + k` gives `_fadd(a, 2.0f)`).
@@ -2963,6 +3175,35 @@ overwritten by it). Fixture results
     `-`, shifts and pointer compares follow the source order. Reorder or
     regroup calls so the swaps give the ROM's call order, or split the
     statement (`t = f1(a); t + f0()`).
+  - The named temp renumbers (func_ov000_01ffd29c; a fixture equal to
+    the draft's 46 instructions with registers kept, hooked dumps). In
+    the ROM's `smull` the high half shares a register with Rs, which
+    holds a record field, so the table entry is the first operand. A
+    variable-index table read `tab[k]` costs 2 (as `q[i]` above) and
+    a field 1, so `fxm(tab[k], l.y)` becomes (field, table)
+    whatever the source order; equal costs (two tables, a constant
+    index) keep it, and every field-side spelling costs 1 (above). A
+    named temp for the table read
+    (the lever above; the draft's third product already has it) gives
+    the ROM's operand order but 39 rows off where the draft has 4: the
+    staged load and its address number in their own statement, ahead
+    of the previous product's temps, and the sweep order changes. The
+    graph is the same role for role, and renumbering only the table
+    addresses changes no colour, so the ROM looked like our graph and
+    numbering with the table as the first operand and no temp. A zero
+    term confirms it: `fxm(tab[k], l.y + (i - i))` (or `(i ^ i)`) gives
+    the field side cost 2, the tie keeps the source order, the
+    optimizer deletes the term, and the code generator's tree is ours
+    with the multiply's operands exchanged, no temp: the fixture is
+    ROM-exact, 46 of 46 instructions with registers. `(i & 0)` and `(0 *
+    i)` fold at parse time (cost 1, unchanged) and the comma keeps the
+    order but puts the field in a temp (17). So the original had
+    something on the field side costing 2 at parse time that the
+    optimizer removed; what is not known. 54 staging placements and
+    orders, block scopes, an inline helper, and table reads spelled as
+    byte-pointer sums (new shift code) all stayed at 35 or more. The
+    zero term was sent as an edit (predicted a match; not natural code),
+    not yet compiled on the game.
   - Matcher rule: read the ROM (the first-schedule input, `xray.py sched`,
     where the scheduler lifted a taller chain) as a left-first walk per
     statement; a single-use local is computed where it is used, wherever
@@ -3009,7 +3250,28 @@ overwritten by it). Fixture results
   `(unsigned long)` in the compare or the conversion's type declared, the
   third by splitting `x[k] = ...; k++;`, the second only with a different
   push list, the fourth not without new instructions. Casts on two game
-  drafts (func_02085c0c, func_020a88d8) did not flip them.
+  drafts (func_02085c0c, func_020a88d8) did not flip them. Two later
+  game results (whole-function fixtures register-exact with the drafts
+  before the edit): func_02085c0c's `u8` local was coalesced into a CSE
+  conversion temp (numbered below every local, so coloured after two
+  pointer locals); one use written as the conversion itself, `(u8)(v
+  >> 3) * tw` for `r6 * tw`, leaves one conversion use and no temp;
+  with `r6` then declared after `r5` and the two pointer locals'
+  declarations swapped, the colour order is the ROM's: 17 -> 12, as
+  predicted (claude). The rest is one block the ROM computes in
+  statement order where our first schedule (no pressure pick) orders
+  by height; every statement and declaration order, labels and an
+  empty `if` left it unchanged on the fixture. Under
+  `opt_lifetimes off` func_ov011_0213ec38's copy loops,
+  `a[k++] = s[i++];`, coalesced every post-increment temp into `i` and
+  `k`, and each union kept a temp's low number, so `i` was coloured
+  after four locals; split as `a[k] = s[i]; i++; k++;` the counters keep
+  their declaration numbers. With `i = 0;` at the head of each arm
+  (the zero holder then leaves an else-if test's region, which gives
+  that test's `moveq r0,#0`) and `i` reused as the final loop's counter:
+  37 -> 0, matched (claude; the fixture: 287 of 287 instructions equal
+  to the draft's before, the ROM's after, registers exact, immediates
+  blanked; lifetimes off alone 79 rows off, with the split 18).
 - **Propagation off**, one case: constant arithmetic done at run time
   matches when the value is read back from the field just stored (`s.a =
   C; s.b = s.a - D;`); the stale-depth case has the self-test above.
@@ -3253,15 +3515,18 @@ examined (before the second round) for counter merges, 100-pcode cuts,
 stack-argument loads, the IRO skip and held field addresses, and none had a
 difference those explain; the second round below found mechanisms with game
 gains in ten of them (six mixed, four schedule), and later edits in
-twelve more (func_02065780; func_ov004_0213a670, mixed;
+seventeen more (func_02065780, func_ov004_0213a670, func_02072ffc,
+func_ov011_0213ec38 and func_02085c0c, mixed;
 func_ov004_02136d70, func_02043c68, func_ov003_021372b8, func_020b2ff0,
-func_0208d128, func_020866b4, func_ov004_02134948 and
-func_ov003_02137820, schedule;
+func_0208d128, func_020866b4, func_ov004_02134948,
+func_ov003_02137820, func_0205b37c and func_ov005_0213563c, schedule;
 func_020525e8 and
 func_ov008_021389e8, registers), plus two size-class drafts,
 func_ov003_0213e018 (-4 bytes) and func_02094eb4 (+0x10). Merged
 `@N` roots with the wrong register (4 functions, func_020fb4c4's counter
-among them): the what-if left every mismatch (func_02085c0c got worse).
+among them): the what-if left every mismatch (func_02085c0c got worse;
+it later gained by removing the merge itself, "A named variable in the
+wrong register").
 Cuts at 100 pcodes (16 cuts in 8 functions): the ROM orders no pair across
 the 12 cuts that stay separate; the 2 crossings are at cuts whose blocks
 are later scheduled together. A ROM-only cut leaves no record in our
@@ -3270,7 +3535,12 @@ reorders, late loads in another register, or local slots; none loads in the
 prologue on one side and before a loop on the other. IRO skip: no draft or
 header names an `aligned`, `packed` or `asm` object. Held field addresses:
 func_02026fa0's already match ("Who holds the field address, and how it
-splits").
+splits"). A later triage (observer compiles of every unmodified draft,
+late in the second round): 81 unmatched functions with drafts (size
+above 4 bytes, not hand-written asm), 75 of them never reproduced by a
+whole-function fixture; the two at score 2, func_020a0024 and
+func_ov005_0213563c, were then given one each (the second matched;
+second round and below).
 
 What causes the first inversion (xray sched's first pair; the pair's
 pick read in the block's first and after-allocation schedules, then
@@ -3308,7 +3578,9 @@ and scored 427 (from 16); func_020aa964, `o += 0x1c;` moved into the `if`
 arm or its call argument, removed the inversion but swapped two
 registers (21, from 18). func_020b3684,
 func_020aa33c and func_ov000_01ffd29c already have an order-fixing edit
-in `attempts.tsv`, which costs registers. The other 40 had no edit in
+in `attempts.tsv`, which costs registers (for func_ov000_01ffd29c, the
+named temp that undoes the frontend cost swap renumbers: "Propagation
+off when only order or registers differ"). The other 40 had no edit in
 the first round.
 `xray.list_schedule` does not model pressure-mode picks (12 of the 46
 deciding blocks use them); the model in "Register-pressure mode" does.
@@ -3371,6 +3643,12 @@ deciding blocks use them); the model in "Register-pressure mode" does.
 | 020866b4 | input order at a tied pressure pick ("Register-pressure mode"; the whole-function fixture above, with the first body's live-in checked equal to the ROM's; predicted about 125, 122-128) | in the `APPLY` macro, `s32 db;`, the b product as `db = (data_0212eb3c.cnt * (t)->b[jj]) >> 12;` and `b8 = db + b8;` (one spelling for all three bodies) | 134 -> 123, kept |
 | 020508f0 | an inline that gives the ROM's translate; a value computed before a call and spilled; block-scoped differences numbered after the first quad's temps; a wider type ("The unmatched game drafts"; a whole-function fixture with every vreg equal to the draft's; predicted 172, then about 169, then about 149) | E3: the six-line translate as the draft's unused `G3_Translate(a->h4, a->h6 + 9, a->w0);`, `vx, vy, vw` dropped; E1: `xe = (x0 + w) << 12;` after `ye = (y0 + h) << 12;`, passed to the four `G3_TexCoord` calls; E2: the early `ys2`/`ye2` dropped, assigned as `u32` locals in a block around the second quad after the first quad's `G3_End();`; E4: `u` as `s32` | E3 172; with E1 + E2 161; with E4 149, kept (E3 and E4 without E1/E2: 189) |
 | 02094eb4 | an `(s8)` extension kept in both arms: backend LICM's own preheader, out of head-copy hoisting's reach; one `cur` vreg under lifetimes off ("Head copies of an if/else"; a whole-function fixture equal to the draft's 112 words with registers, the ROM's 108 after; predicted MATCH) | `#pragma opt_loop_invariants off` and `opt_lifetimes off` added (propagation and SR off kept); `r2 = 0; r1 = 0;` for `r2 = n; r1 = n;`; the `cur = c;` / `cur = b;` before each if moved to the head of each arm in place of `s32 bx = (s8)b;` / `s32 cx = (s8)c;`; in the loops `r1 = b;` / `r2 = c;` for `r1 = bx;` / `r2 = cx;` | 9 -> 0 (size +0x10 closed): MATCHED |
+| ov003_021372b8 | statement move numbering a temp (xray's `--move` what-if, `same` gate; predicted 37) | line 100 (`x = ...`, a load, a `mul` and a `/4096` expansion) moved after line 97 | 39 -> 39, no change; draft kept. The prediction had the expansion's later-pass temps numbered forward; numbered per block backward, as the compiler does, the corrected what-if predicts 39 ("Vreg numbering and xray's what-ifs") |
+| 0205b37c | a record copy's load order split from its reloads by backend LICM ("Scheduler tie-breaks"; a whole-function fixture, 181 of 181 instructions equal to the draft's with registers kept before, the ROM's after; predicted 0) | `#pragma opt_loop_invariants off`; the start values `(s16)v1.x` / `(s16)v1.z` and their differences written inline in the first ramp loop, the unused locals dropped | 4 -> 0: MATCHED (the pragma alone or the in-loop reads alone fail on the fixture) |
+| 02072ffc | instruction shape of the second loop; declaration order (a whole-function fixture, 243 of 243 instructions register-exact with the draft; predicted 104, then 101) | in one compile, the loop's two `f0` reads through the raw address `*(u32 *)((u8 *)buf + i * 0x2c)`, `e` kept for the bitfields and `f8`, and `s32 found;` declared after `s32 acc;` (either part alone 149 or 107 on the fixture); then on top a declaration order found by search (no mechanism) | 107 -> 104, then 101, kept |
+| ov011_0213ec38 | under lifetimes off, post-increment temps coalesced into the counter ("A named variable in the wrong register"; a whole-function fixture, 287 of 287 instructions equal to the draft's before, the ROM's after; predicted 0) | `opt_lifetimes off`; each `a[k++] = s[i++];` as `a[k] = s[i]; i++; k++;`; `i = 0;` at the head of each arm; `i` reused as the final loop's counter | 37 -> 0 (0x480 bytes): MATCHED |
+| ov005_0213563c | `ldr r1` first at a pressure pick; a held constant's deleted copy gets the call block rescheduled after allocation ("Scheduler tie-breaks"; a whole-function fixture, 222 of 222 instructions register-exact with the draft and every first-schedule decision equal before, the ROM's words after; predicted 0) | `#pragma opt_propagation off`; `s32 one;` and the six `one = 1;` dropped, `c->cb(1);`; `u8 *p;`, line 110 as `p = data_ov005_02138d94; func_020a41dc(0, p, 3, 0);` | 2 -> 0: MATCHED (the earlier try without the literal 14, above) |
+| 02085c0c | a local coalesced into a CSE conversion temp (same section; a whole-function fixture, 94 of 94 instructions register-exact with the draft; predicted 12) | `r11 = (u8)(v >> 3) * tw;` for `r6 * tw`; `u8 r6;` declared after `u8 r5;`; `u8 *r7;` before `u8 *r8;` | 17 -> 12, kept; left: a block the ROM computes in statement order, and one post-allocation tie |
 
 The held stack address (fixtures): `o = out;` written after the calls
 gives a fresh `add rX,sp,#K` at each use; before the site's first call,
@@ -3411,8 +3689,9 @@ value used on both sides of a clamp is computed twice; named once
 (`t = i << 12;`) it gives CSE on's bytes.
 
 What converted (counted from the table's rows from func_020aa964 on). Edits
-whose score was predicted on the draft itself converted in 29 of 31, all 29
-kept (func_020508f0's first two as steps of its kept 149): the cut
+whose score was predicted on the draft itself converted in 36 of 39, all 36
+kept (func_020508f0's first two as steps of its kept 149, func_02072ffc's
+first as a step of its kept 101): the cut
 count read from func_020aa964's own compile (+5 needed, +4 not: 2 and
 23 on the game), the same count on func_020e72e0 (+3 from the
 types, -3 from the temp, the cut back at 102: matched) and on
@@ -3456,19 +3735,32 @@ move model on the draft's rebuilt graph, the first schedule unchanged:
 body's live-in checked against the ROM's: 123 against about 125); and
 func_020508f0's three steps (a whole-function fixture with every vreg
 equal to the draft's: 172 against 172, 161 against about 169, 149
-against about 149); and func_02094eb4's four steps (a whole-function
+against about 149); func_02094eb4's four steps (a whole-function
 fixture equal to the draft's words with registers before, the ROM's
-after: matched, 0 against 0). The type change was predicted only on
+after: matched, 0 against 0); and six from later whole-function
+fixtures, each register-exact with the draft before the edit:
+func_0205b37c's loop invariants off with the reads in the loop (the
+ROM's code after: matched, 0 against 0), func_ov011_0213ec38's four
+steps (the ROM's code after: matched, 0 against 0),
+func_ov005_0213563c's three (the ROM's words after: matched, 0 against
+0), func_02072ffc's two
+(104 against 104, then 101 against 101) and func_02085c0c's three
+together (12 against 12). The type change was predicted only on
 top of the other edits; on the translate edit alone it scored 189
 (against 172).
-The two that failed were colour-only what-ifs on
-func_02065780's draft graph for edits that change code: a statement moved
+The three that failed: two colour-only what-ifs on
+func_02065780's draft graph for edits that change code, a statement moved
 across a call without a fixture check (77 against 73, above the 75 kept; a
 statement move's prediction is a lower bound) and, on top, `opt_lifetimes
 off` with new variables (93 against about 51), which the what-if does not
-model. What-ifs that only renumber (declarations, or a statement move a
-fixture showed keeps the instructions and their order) held; ones whose
-edit adds a pragma or new variables did not. Edits backed only by small
+model; and xray's first `--move` prediction on func_ov003_021372b8 (37
+against 39, unchanged), a renumbering error in the what-if (later-pass
+temps placed forward), not the gate; corrected, it predicts 39 ("Vreg
+numbering and xray's what-ifs"). What-ifs that only renumber
+(declarations, or a statement move a fixture showed keeps the
+instructions and their order) held, apart from the numbering error
+just named; ones whose edit adds a pragma or new variables did not.
+Edits backed only by small
 fixtures, a scheduling model or the ROM's asm gained in 2 of 10
 (func_020d4be0 82 -> 73; func_0205691c 33 -> 32, inside the 31-32 its
 fixture predicted); the other eight lost score. A paired cut lead with a
@@ -3556,7 +3848,54 @@ func_0205691c's other lead, a plain `buf` instead of its volatile reads
 numbered by its declaration would be), is a knife edge on the draft's
 graph: with the cost a fixture measured, `buf` takes fp and two other
 values spill, where the ROM keeps one of them in fp (simulation,
-inferred input; not compiled). Tie-breaks: func_0208d128 and
+inferred input). A whole-function fixture (422 of 422 instructions
+register-exact with the draft, the draft's 32 rows off the ROM)
+confirms the loss: with the five volatile reads made plain it is 61.
+`buf` (spill cost 1045) takes fp and the destination base, a
+rematerialisable stack address (cost 1016), is spilled. At the
+competing spill pick `buf` has 44 neighbours left and the base 43;
+`buf` would need a cost of 1039 or less, or one more remaining
+neighbour (the only value adjacent to `buf` and not to the base is a
+lifetimes-off local). A search over declaration orders, the glyph
+call's argument spelling and that local's type found nothing below 61
+with plain `buf` (and nothing below 32 with the volatile reads).
+func_02072ffc went 107 -> 101 as its whole-function fixture predicted
+(second round). Its spill slots show what is left: they go to spilled
+vregs in ascending number ("Vreg numbering and xray's what-ifs"), and
+the ROM's first slot
+is the pointer parameter's, so the ROM spills the parameter itself,
+not a `volatile` local copy; the draft's `volatile` local takes a slot
+after the spill slots and shifts every slot, so in that form the slot
+rows cannot match. At the call where 15 values are live and 8
+callee-saved registers exist, the ROM keeps eight values there, three
+of them byte locals, and spills the parameter, five other locals and a
+fourth byte local; ours keeps another local and spills two of the
+byte locals. With the parameter used directly the first colouring pass
+picks the parameter last and colours it optimistically; the
+simulation gives the ROM's spill set exactly when those three byte
+locals cost 5 or more (now 3 each), which needs a second read run
+separated by a kill, or another definition in the same web. Reordering
+the field stores around them leaves their cost at 3, and a search over
+natural edits in that form reached 121 at best.
+func_02041130's four rows are an after-allocation pick: a field load
+of height 5 loses to an `asr` of height 6 at one cycle, so it needs
+another dependence graph, not another order; on a whole-function
+fixture (265 instructions register-exact with the draft) all 30 orders
+of the five statements around it, the zeros written together, the
+field read into a local in three places, an array for the pair, other
+types, block scopes and two negation spellings left it there or made
+it worse (7 to 14). The byte-identical twins func_ov003_02134b0c and
+func_ov004_02135a80 (32) are not colouring only, as `attempts.tsv`
+says: on a fixture register-exact with the draft, the best colour
+order over every renumbering of its interference graph still leaves 9
+wrong vregs, and one vreg gets conflicting ROM registers, so the ROM's
+graph differs (liveness or the first schedule). 2,880 variants
+(pragmas, locals, types, declaration places, clamp forms) all stayed
+at 32 or above; the loaded halfwords stay anonymous temps in every
+spelling, where the ROM loads them into two locals' own registers, and
+the ROM's third-channel shifts land outside those registers, so each
+of the two is not one web there (inferred: lifetimes on, or the shifts
+not assigned back). Tie-breaks: func_0208d128 and
 func_ov004_02134948 flip with the address written in the loop body
 (tried earlier: the order comes right, registers cost; func_0208d128
 later gained through numbering, and func_ov004_02134948 matched with
@@ -3599,10 +3938,15 @@ interleaving of the body's statement chains the ROM's order needs
 exactly that live-in; it differs in the input order at a pressure pick
 tied between a truncation and two multiplies ("Register-pressure
 mode"). The b channel's product held in a local written as the left
-operand gave 134 -> 123 (kept). Left: colouring order across the
-loops; the ROM's pattern is the reverse of ours (low constants in the
-first loop and high ones in the second, where ours has high, then
-low). Three different spellings of the macro, one per use, lower each
+operand gave 134 -> 123 (kept). Left: the first loop's constants and
+base, which the ROM colours before that loop's body values and ours
+after three of them. It looked like colouring order across the loops
+(the ROM's low constants in the first loop and high ones in the
+second, ours the reverse), but the loops' constants never interfere,
+so that order cannot matter; the condition and the 44 constructs tried
+are in "Colouring order and the 8-clique rule" (hoisted constants and
+the loop's own values). Three different spellings of the macro, one
+per use, lower each
 region on the fixture (found by search, not a mechanism; not compiled
 on the game).
 func_020508f0 (180 before the edits below) was rebuilt as a
@@ -3653,10 +3997,25 @@ its own after the load's, and program order then puts the load first
 func_020a0024's entry block is rescheduled after allocation, where `mov
 sl,r0` beats the spill store `str r1,[sp]` on uncovers; the store would
 need height 14, and every edge it could gain gives at most 13 (inferred
-from the keys). Whether a parameter with a stack home from the start
-(its address taken) changes that block is untested: `(void)&param`
-gives no stack home (fixtures: bytes identical to the spilled form), so
-no code-free spelling reaches it.
+from the keys). A whole-function fixture (324 of 324 instructions
+register-exact with the draft, first-schedule and after-allocation
+decisions equal in all 133 blocks) confirms it from the block's
+dependence graph: `mov sl,r0` has height 13 (an anti-dependence into
+`mov r0,#0` and the field loads), the spill stores 12 with the `bl` as
+their only successor at latency 0. The store first needs height 14 (a
+latency-1 edge to `mov r0,#0`) or a full tie (a latency-1 edge to the
+`bl` and a place before `mov sl` in the input); a spill store is
+inserted after the first schedule, behind `mov r0`, and its only edges
+are anti-dependence or memory edges at latency 0, so no spelling that
+keeps the parameter a spilled register value reaches either. Tried,
+each identical in that block or worse elsewhere: `(void)&param`, an
+`if (0)` use of its address, a block-local pointer to it (no stack
+home, identical bytes), the parameters copied into an array (promoted,
+identical), `volatile` local copies (homes at the frame's top, every
+slot shifted, 91-110 rows), `volatile` parameters (158 or more), types
+and statement orders. Left: an extra node or edge in the entry block
+that leaves no instruction, or a store the after-allocation pass does
+not reschedule (not a spill insertion), neither found.
 func_ov007_0213a70c's two swapped values (a call result read twice, as two
 argument copies, and the next statement's call result) tie in the last
 colouring pass's spill pick: nothing is left below degree 14, both cost 2
@@ -3749,8 +4108,11 @@ are correctness only, predicted to leave every score unchanged.
   defines stack-object addresses (the fixtures cover globals only), and
   which source colours func_ov003_0213be28's `++` loop counter before its
   three hoisted temps ("Colouring order and the 8-clique rule").
-- Which natural construct colours func_020866b4's first-loop constants
-  and base before the second loop's ("Register-pressure mode"), and
+- Which natural construct keeps func_020866b4's first-loop constants
+  and base at degree 14 or more until the third sweep, so they are
+  coloured before that loop's body values (one more long-lived value
+  in the body would do it on the g-held graph; "Colouring order and the
+  8-clique rule"), and
   which spelling makes one of the one-degree or one-position changes
   that give func_020508f0's remaining colouring, such as the first
   quad's first vertex pack numbered after `(u16)t1` ("The unmatched
@@ -3766,11 +4128,31 @@ are correctness only, predicted to leave every score unchanged.
   ("The unmatched game drafts").
 - A spelling that gives func_020a88d8's `add` the ROM's operand order
   while keeping `fa` in r0 ("The unmatched game drafts").
-- What lowers a plain `buf`'s cost or degree in func_0205691c below the
-  value the ROM keeps in fp, and a source shape that keeps
+- A code-neutral way to give func_0205691c's plain `buf` one more
+  remaining neighbour at its competing spill pick, or a cost of 1039
+  or less (now 1045), and a source shape that keeps
   func_0201fa3c's sum live into its loop's constant preheader block (an
   invariant `sum + 1` inside the loop, hoisted there by backend LICM)
   without new code ("The unmatched game drafts").
+- What gives three of func_02072ffc's byte locals a spill cost of 5
+  or more (a second read run, or another definition in the web) while
+  the fourth stays a spill pick; with that and the pointer parameter
+  used directly, the simulation gives the ROM's spill set ("The
+  unmatched game drafts").
+- The natural field-side spelling in func_ov000_01ffd29c that costs 2
+  at parse time and leaves no code (a zero term `+ (i - i)` does it, so
+  the original had something the optimizer removed), and which pass
+  deletes such a term under propagation off ("Propagation off when only
+  order or registers differ").
+- Whether a parameter's spill store can be placed by a pass that leaves
+  its block out of the after-allocation reschedule, which would keep
+  func_020a0024's entry block in its first-schedule order ("The
+  unmatched game drafts").
+- What puts func_02085c0c's remaining block in statement order in the
+  ROM, where our first schedule orders it by height with no pressure
+  pick (pressure mode, or a block boundary), and which source gives
+  func_ov003_02134b0c's twins the ROM's interference graph ("The
+  unmatched game drafts").
 - Whether the operand-first, result-first and statement-split numbering
   edits also convert with propagation on: xray hints them only with it
   off, since every conversion had it ("Vreg numbering and xray's
