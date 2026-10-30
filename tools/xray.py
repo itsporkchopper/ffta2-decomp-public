@@ -1074,6 +1074,11 @@ def whatif_text(p: Pass, final: Final, ours: list, col: dict) -> "tuple[list, in
         cyc = {q: dag[q]["cycles"] for q in prog}
         old = _reg_succ(prog, fargs)
         keep = {q: [(s, l) for s, l in dag[q]["succ"] if s not in old[q]] for q in prog}
+        # The block's last instruction (its branch or return) stays last: the
+        # dumped DAG has edges into it from only some instructions, and new
+        # heights could pick it earlier (pikmin lane 125, func_0201fa3c: an
+        # add landed after the `b`).
+        end = b["order"][-1]
         try:
             if list_schedule(prog, {q: list(dag[q]["succ"]) for q in prog}, lat, cyc) != b["order"]:
                 continue
@@ -1083,6 +1088,8 @@ def whatif_text(p: Pass, final: Final, ours: list, col: dict) -> "tuple[list, in
                 d = dict(keep[q])
                 for s, l in regs[q].items():
                     d[s] = max(d.get(s, 0), lat[q] if l is None else l)
+                if q != end:
+                    d.setdefault(end, 0)
                 succ[q] = list(d.items())
             out = list_schedule(prog, succ, lat, cyc)
         except ValueError:
