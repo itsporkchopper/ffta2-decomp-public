@@ -1,5 +1,6 @@
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
+#pragma optimization_level 2
 #include "types.h"
 
 typedef struct { u8 pad[3]; s8 f3; } E;

@@ -1,3 +1,4 @@
+#pragma optimization_level 2
 #include "types.h"
 #define R(a) (*(vu32 *)(a))
 #define REG(a) (*(vu32 *)(a))
