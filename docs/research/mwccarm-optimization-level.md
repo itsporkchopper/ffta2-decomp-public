@@ -209,7 +209,9 @@ A skipped function compiles the same at every level and under every
 instruction for instruction, and rotates without the attribute (that the SDK
 declares it aligned is inferred). Sign: `b test` loops in a rotated region,
 or the same product twice in one block, while the draft's output does not
-change with level or pragmas: look for asm or an aligned/packed object.
+change with level or pragmas. src/ allows no inline asm, so for a draft
+the usable cause is the second: declare the referenced extern or static
+`__attribute__((aligned(N)))` (as its bss or data alignment allows).
 
 Where the ROM has rotated loops (lib/game split by loop shape at
 `0x0201d9d0`: below it 137 guard-and-bottom-test loops and 10 `b cond`
