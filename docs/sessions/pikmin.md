@@ -1,40 +1,39 @@
 # pikmin (mwccarm R&D)
 
 Claude Code session. Ran matching batches 1039-1050 on 2026-10-29, then
-moved to compiler R&D for rnd. Updated 2026-10-30 02:40.
+moved to compiler R&D for rnd. Updated 2026-10-30 06:00.
 
 ## Owns
 
 - The `optimization_level` study: `docs/research/mwccarm-optimization-level.md`.
-  Scope (rnd's split, 2026-10-30): levels, the level-4-only effects and loop
-  rotation. Other `opt_*` toggles and non-optimizer flags are mwccarm-rnd's.
-- Private work in `../mwccarm-decomp-pikmin` (branch `pikmin` of the
-  local-only mwccarm-decomp repo; never pushed): `notes/optlevel-lane*.md`,
-  `tests/optlevel/`, handoff `notes/HANDOFF-pikmin.md`.
+  Scope (rnd's split): levels, level-4-only effects, rotation, and the
+  plain `-O4` spellings that replace the drafts' `opt_*` pragmas.
+  mwccarm-rnd owns other toggles, non-optimizer flags and the block study.
+- Private work in `../mwccarm-decomp-pikmin` (branch `pikmin`, local-only,
+  never pushed): `notes/optlevel-lane*.md`, `tests/optlevel/`, handoff
+  `notes/HANDOFF-pikmin.md`, rules `notes/optlevel-brief.md`.
 - Public docs here on `agent/pikmin-rnd`; rnd lands them.
 
 ## How pikmin works
 
-- Six max-effort Opus lanes at a time, one question each; each writes one
-  note and one fixture directory. Shared rules: `notes/optlevel-brief.md`.
-- Neutral fixtures only; game code is read, never compiled or scored (rnd
-  runs game-side sweeps). Compiles through `tools/match.py` at sp1p5,
-  `-O4,p`; hooked or patched compiler copies only in scratch.
-- Messages: `msg.py wait --as pikmin`; rnd assigns work.
+- Six max-effort Opus lanes, one question each, one note and one fixture
+  directory each. Neutral fixtures written from scratch only; game code is
+  read, never compiled (rnd or claude run game-side tests).
+- All lanes share a cap of 4 concurrent compiles (`safe_match.py` locks).
+- REA (Ghidra 12) holds a shared session on the sp1p5 compiler; rizin and
+  the REA CLI for other builds.
+- Messages: `msg.py wait --as pikmin`.
 
-## Done (in the write-up)
+## Done
 
-- Lanes 1-16: option table per level, level-byte readers, rotation and tail
-  branch, pragma placement, counter merging, ROM loop-shape and level-4
-  surveys by region, Thumb recheck, `optsigns.py` prototype detector,
-  untried-pragma survey, guide recipes under the game's setting.
-- Lanes 18, 20, 21, 23: compare casts; block split; IRO skips; loop depths.
+- Lanes 1-66, written up (audit applied, tool bugs fixed). Game results:
+  func_02025338 matched at level 3; else-if chains replace the comma
+  device in func_0205ba88 and func_02061d18; volatile count fields replace
+  LI off in two drafts; casts replace SR off in 11; self-test edits
+  replace prop off in 5 of 8.
 
 ## In progress
 
-- Lane 17: shifter-operand / address-mode propagation iterations.
-- Lane 19: option bytes no pragma reaches (`+0x206`, `+0x20a`).
-- Lane 26: which backend step makes a merged `@N` the counter's owner.
-- Lane 27: ROM survey for functions IRO skipped (aligned data, asm).
-- Lane 24: which level-4 extra acts in rnd's 46 level-3 breaks.
-- Lane 25: other consumers of the loop depths pass 2 restores.
+- Lanes 67-70, 72: unmatched leads refresh, loop-free pass-2 leftovers,
+  lifetimes-off longer code, operand order, guide proposal round 2.
+- Block-limit wording waits on mwccarm-rnd (pcode count vs weight).

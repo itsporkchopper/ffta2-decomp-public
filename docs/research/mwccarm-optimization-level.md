@@ -330,6 +330,99 @@ and a goto loop `lb: o->b1f1++; lc: if (o->b1f1 != o->b1ef) goto lb;`
 opposite split order (`add #0x100` + `[rX,#0xc3]`); the ROM order needs a
 direct field access.
 
+**Who holds the field address, and how it splits.** Four steps, the same
+at every level from 1 up; none is the IR loop-invariant pass, and no
+`opt_*` pragma reaches any of them (fixtures and traced compiles):
+
+1. ExpandIR3 (`0x582dd0`, after the IR passes) turns `++`/`--` into `+=
+   1`/`-= 1` (`0x583330`) and every op-assign `*A op= v` into `t = A; *t
+   = *t op v` unless `A` is a plain object (`0x5830d0`, temp from
+   `0x581cb0`). Instruction selection emits `add t,o,#F` and accesses
+   `[t,#0]`. Plain loads and stores, `o->f = o->f + 1` and `t = o->f;
+   o->f = t + 1` are not op-assigns and select `[o,#F]` directly.
+2. Backend loop-invariant motion (`0x509cb0`, first call `0x471de3`, in
+   CodeGen; gated only by level above 0 and a loop) moves that `add`
+   into the preheader, after the counter's initialization. Level 3 with
+   that call NOPed equals `-O4` on all 9 loop fixtures: the `add` stays
+   in the loop and step 3 folds it.
+3. A peephole (`0x586320`, via `0x50ba40`) folds `add t,b,#K` into
+   `[b,#K]`, with no range check, only within one block. So straight
+   code folds at levels 2-4; at level 1 every statement is its own block
+   and straight code splits too.
+4. PCode expansion splits a constant that is not an immediate. A
+   surviving `add` is split low chunk first (`0x50fcc0` with `0x5013c0`:
+   `0x1c3` gives `#0xc3` + `#0x100`, `0x7f4` gives `#0x3f4` + `#0x400`).
+   An out-of-range displacement is split high chunk first (`0x50e9c0`;
+   limit `0xfff` for `ldr`/`ldrb`/`str`/`strb`, `0xff` for halfword and
+   signed byte): `add t,b,#(D & ~limit)` + `[t,#D & limit]`. That is
+   where the `add #0x100` + `ldrh [rX,#0xe8]` above comes from. The
+   address-mode iterations fold what is left, as above.
+
+On 289 matrix functions (4 types, 7-9 offsets, 11 forms), in a loop: a
+byte/word update at a non-immediate offset up to `0xfff` splits low
+first at levels 2-3 and folds at `-O4` (as above); beyond `0xfff`, two
+adds + `[rX]` at every level; a halfword or `ldrsb` update at `0x100` or
+more, `add rX,o,#F` (or two adds, low first) + `[rX]` at every level; a
+halfword plain access or `h = h + 1`, high first at every level. A local
+`p = &o->f` or a window `(u8 *)o + F` splits like `o->f++` (the user
+pointer holds the address, so it sits where it is written, not after the
+counter's initialization); `o->a[i]++` is not held. Global and stack
+struct fields fold at every level from 1; level 0 folds nothing.
+
+Matcher rule: a preheader `add rX,rB,#lo` with an in-loop `[rX,#hi]`
+load-op-store is an op-assign on the field, at levels 1-3 with an add
+update or at any level with `|=`, `-=`, `--`; the `add` after the
+counter's initialization points to the direct field, at the pointer's
+assignment to a local pointer (one observed pair). An in-loop `[rB,#F]`
+there is `-O4` with an add update, or `o->f = o->f + 1` at any level.
+High first (`add #hi` + `[rX,#lo]`) is a halfword or `ldrsb` plain
+access, a byte/word plain access beyond `0xfff`, or a sub-struct pointer
+at `hi`. Two adds low first + `[rX]` is a halfword or `ldrsb` op-assign,
+a byte/word update beyond `0xfff`, or level 0. func_02026fa0's preheader
+(`mov r7,#0; mov r6,#0x2000; add r5,r8,#0xeb; add r4,r8,#0x100`) fits:
+the byte `add` after the counter is `p->b1eb++` held by step 2, and `add
+r4,r8,#0x100` with `[r4,#0xe8]` is a halfword plain access, not `h++`
+(inferred, not checked on the draft).
+
+**Op-assign or explicit form** (16,360 generated functions: 15 lvalue
+kinds, four widths, 14 operators and inc/dec, five contexts, value used
+or not; at `-O4` + rotation off, under each draft pragma and at levels 1
+to 3). Stop trying (identical at `-O4`, under every draft pragma set and
+at levels 2 and 3): `x op= v` and `x = x op v` give identical bytes on a
+global scalar, `o->f` at an immediate offset, a global or stack struct
+field, `p[3]`, `ga[3]` and `*p`, for every operator and width, value
+discarded or used; on a register local or parameter with a variable
+operand (except `s16` `>>=`) or a single constant update (except `>>=`);
+also `x += 1` vs `++x`, `x++` vs `++x` (not bit-fields), and `y = (x = x
+op v)` vs `x = x op v; y = x`. Loop invariants, strength reduction and
+lifetimes off never decide it. Where they differ:
+
+- Register variables, through `IRO_PropagateSelfAssignments` (`0x56a3b0`,
+  propagation on): only op-assigns qualify. Two constant updates of a
+  narrow variable fold into one (`x += 3; use(0); x += 5;` gives one `add
+  #8; and #0xff` after the call; the explicit form keeps two ops held
+  across the call). A `u8`/`u16` `x >>= c` read once later becomes `lsr
+  #c` with no mask (explicit: `asr #c; and #0xff`). `y = x++` sinks the
+  increment past a call at levels 2-4; the explicit `y = x; x = x + 1;`
+  sinks only at `-O4` with CSE on.
+- `s16` `x >>= c` on a register variable re-extends (`lsl #14; asr #16`
+  for `c` = 2; `asr; lsl #16; asr #16` for a variable); `x = x >> c`
+  gives a bare `asr`, under every setting.
+- A variable-index narrow element with a variable operand and `+ | & ^`:
+  `p[k] op= v` gives `add rD,rLoad,rV`, the explicit form `add
+  rD,rV,rLoad` (the front end swapped `p[k] + v`); registers only.
+- A global struct bit-field in byte or halfword storage: op-assign, `++`
+  and `--` load `ldr rB,=gb+4` and access `[rB]`; the explicit form
+  `ldr rB,=gb` + `[rB,#4]`.
+- An unsigned bit-field `o->bf--` with the value unused gives `add
+  #0xff` (`u8`; `add #0xff; add #0xff00` for `u16`); every other
+  spelling gives `sub #1`.
+- Smaller cases: `y = o->f++` in a loop on a narrow field adds a `mov`
+  copy of the old value; `d[k++] = v` copies `k` before the step
+  (`d[k] = v; k++;` does not); with CSE off an op-assign on a stack-passed
+  index reloads it after a call; with propagation off `p++; use(*p);
+  p--;` uses writeback (`[r4,#1]!`).
+
 ## Backend
 
 **Head copies of an if/else.** `0x502ee0` (only caller `0x503200`, called
@@ -345,7 +438,48 @@ copies heading both arms are both hoisted at `-O4` by a single test, and
 with an `&&`/`||` chain (`cmp; cmpne` or `cmpeq` before the branch) only
 the first is, because at call 1 the else arm has two predecessors. A ROM
 with the first copy above the branch and the second heading both arms
-after a single plain `cmp` is not reproduced yet (func_02035660).
+after a single plain `cmp` comes from one of two shapes (below).
+
+**One copy hoisted after a single compare** (641 generated fixtures and
+75 follow-up runs).
+Two shapes give it; every other single-test form hoists both copies or
+none (47 condition kinds in plain if/else, goto layouts, `return` in one
+arm, `?:` copies, if/else in a loop):
+
+- S1, a single-case switch written case first: `switch (v) { case K:
+  <arm 1> break; default: <arm 2> break; }`. The dispatch emits `cmp
+  v,#K; beq case` and a block holding only `b default`; call 1's equality
+  test (`0x502970`) rejects that branch as an arm head, so nothing moves;
+  the branch cleanup `0x5034b0` (call at `0x503c95`, in the fixed point)
+  then inverts the test to `bne default` and deletes the jump block, and
+  call 2 moves exactly one copy (with that call NOPed, nothing is
+  hoisted). It holds for parameters, globals, narrow fields, call results
+  and masked or shifted values, for K = 0, 1, -1, 1000, at `-O4` +
+  rotation off, level 2 and level 1; in Thumb nothing moves. Written
+  default first, or with two cases, it does not. The final branch is
+  always `bne` to the default arm (the inverse of the dispatch's `beq`),
+  with the case arm falling through; no switch form gave `beq`, nor did
+  a case value meaning "nonzero" (a 1-bit field, `& 1`, `>> 31`; a
+  materialised bool turns the copies into `mov #0`).
+- S2, a plain `if (c)` whose arms, after the two equal copies, also start
+  with an equal load consumed in the arm's first block (`if (s->f)
+  tick();`, `p = *s->q;`): call 1 moves the load, which schedules first
+  (inferred: it lies on the longer dependence path), call 2 moves copy 1,
+  and copy 2 stays. At plain `-O4` with rotated loops the guard's
+  loop-bound load plays that role by itself. A load with no consumer in
+  the block schedules after the copies, and both copies are hoisted.
+
+Plain if/else with copy-and-`goto` arms gives a third form: call 1
+hoists the first copy, then if-conversion (`0x503060`) predicates the
+other arm (`movne; bne`), so call 2 finds no diamond. Rule: ROM `bne` to
+the second arm with the first arm falling through, S1; another equal
+instruction hoisted as well, whose consumer still heads both arms, S2.
+On the game (rnd): func_02035660 with `switch (x) { case 0: <else arm>
+break; default: <then arm> break; }` gives the ROM's one-copy-hoist
+hunk but with `bne` for the ROM's `beq` (score 8 -> 7); no shape gives
+`beq`, so its condition is an open residual. Its unpredicated arm
+(`beq; mov r6,r4; b`) fits S1's jump block, where call 1 hoists nothing
+and if-conversion sees no convertible arm (inferred).
 
 ## The pragma itself
 
@@ -465,6 +599,8 @@ Where the ROM has rotated loops (lib/game split by loop shape at
 loops, above it 32 and 2918):
 
 - the main-region SDK;
+- itcm's boot code, in one function, func_01ff85b8 (see "itcm by
+  population");
 - the doubly linked list module `0x020415a0`-`0x020416c4` (append, prepend,
   unlink, find, membership, count; 4 loop functions need rotation, its
   neighbours are unrotated): one file built with rotation on (inferred);
@@ -708,10 +844,41 @@ including the six predicted from analogs modelled on the drafts (a
 fixed-point cross product and distance through the second IR pass, a
 once-read stack argument loaded in the prologue, three declaration-order
 cases; analogs deleted, rnd's compile is the evidence). So the SDK was built
-at level 4 with rotation on. itcm holds three groups: boot/card/DMA code
-`0x01ff8000`-`0x01ff864c` with rotated loops, a script VM
-`0x01ff864c`-`0x01ff9218`, and game-like wrappers from `0x01ff92cc` with goto
-loops; its one level-3 break is func_01ffa5b4.
+at level 4 with rotation on.
+
+**itcm by population.** itcm's 60 functions (56 C, all matched; 4
+hand-written) fall in three groups, read from the ROM and the drafts (no
+compile):
+
+| population | range | functions | loops | likely setting |
+|---|---|---|---|---|
+| boot/card/DMA | `0x01ff8000`-`0x01ff864c` | 8 C + 4 asm | one rotated (func_01ff85b8) | SDK-like, `-O4` + rotation on (weak) |
+| script VM | `0x01ff864c`-`0x01ff92cc` | 25 | 24 loop-free, one goto loop | undetermined |
+| game-like | `0x01ff92cc`-`0x01ffad04` | 23 | 9 `b test` loops, all goto | `-O4` + rotation off |
+
+func_01ff9218 belongs to the VM (its context struct has the VM's layout:
+`top` at `0x200`, `glob`/`loc` at `0x2c8`/`0x2cc`). The boot group's only
+rotated loop is func_01ff85b8's middle `while`: the ROM repeats `cmp
+r8,#0; beq` before the body and keeps the loop invariants inside that
+guard, which a `while` under rotation off does not give. func_01ff83a8's
+guard is a source guard + do-while (level-neutral); the other boot loops
+are empty polls, rotation-neutral (inferred from one game analog,
+func_0208f29c). So the boot group's rotation rests on one function as
+spelled, and a rotated-region test must end at `0x01ff864c`, not before
+func_01ff85b8. The VM leans game-like only by its goto loop (inferred).
+The game-like group uses game globals and callees and the game's pragma
+trio (lifetimes, propagation, strength reduction off); its level 4 rests
+on func_01ffa5b4, itcm's one level-3 break (a level-3 respelling may
+exist), and rotation off is inferred (goto hides it). No itcm function
+has a stack-argument loop bound, `u64` code or a byte/word update at
+offset `0x100` or more, and no itcm draft needs a level pragma. Which
+level-4 extra breaks func_01ffa5b4 is inferred by elimination: not the
+loop depths (four register parameters, and its `opt_propagation off`
+removes the recompute), not expression propagation (also gated by
+propagation), not the shifter iterations (no `u64`), the address-mode
+iterations unlikely (offsets below `0x70`); most likely pass 2's
+`IRO_CommonSubs` (a value shared across a branch or call at `-O4`), not
+yet compiled.
 
 For a draft: L-addr in the ROM while the draft folds the offset, assign the
 pointer on two paths or put `optimization_level 3` first; L-sink,
@@ -833,6 +1000,42 @@ overwritten by it). Fixture results
   `(u32)i`, `(unsigned long)i`; 5 shapes; `&r[i]`/`r + i` and commuted
   operands do not work). Of all 148 matched drafts (all regions) with
   it, 33 still match with it removed and 115 need it (rnd).
+- **What CSE off changes.** Byte `+0x1ff` gates exactly the two
+  `IRO_CommonSubs` calls (`0x4f46d6`, one per pass): a copy skipping them
+  equals `opt_common_subs off` on all 11,200 generated functions, and one
+  skipping only the preparation `0x579430` equals `-O4`. Backend local
+  CSE (`0x505100`) depends on the level, not on this byte, and merges
+  same-block repeats either way. On two generated corpora at the game
+  setting (751 of 6,400 and 1,335 of 4,800 functions changed), 60% and
+  87% of the changes are visible repeats (a product, sum, shift or field
+  load again after a call or join; a stack argument reloaded after a
+  call; a repeat folded into a shifter operand); the rest are operand
+  order (the other operand takes a commutative op's shifter slot),
+  registers (a global read twice in one block), schedule order, and a
+  stack argument kept in a register (inferred: its usage weight). It
+  interacts with the other pragmas: with strength reduction off it acts
+  on 408 and 86 functions where it is inert at the game setting (SR off
+  leaves index products for CSE), never the reverse; with propagation
+  off it acts on 35 and 519 more and stops acting on 27 and 21. So in a
+  draft with both, the CSE pragma may be needed only because
+  propagation is off. Spellings that give its bytes on fixtures (at the
+  game setting and with SR, propagation or lifetimes off): a product in
+  a size context as `n * sizeof(T)` (a `size_t` product, so another
+  expression; not for an `s16` count, where `smulbb` becomes `mul`, and
+  in a loop with SR on it also stops SR on that product); an inline
+  accessor whose index parameter has the other signedness, at one of the
+  two sites only (`static inline T *at(T *a, u32 k)` for an `s32` index;
+  at both sites they merge again); for a load on both sides of a join,
+  only another lvalue type at one read (`*(u32 *)&v->h`), natural only
+  through a second typedef view. No spelling for commuted operands, a
+  shift form of the product, a named temp (CSE on's bytes), operand
+  order, or a global read twice. ROM shapes (read only, 115 drafts that
+  need the pragma against 300 control drafts): the same load twice with
+  no store or call between, across an if-converted join (`ldr r3,[r5];
+  ldr ip,[r5]`), 11 against 0, a CSE-off sign; a stack argument reloaded
+  after a call, 15 against 6 (also a propagation-off shape); one element
+  address in two forms (`ldrb rX,[rB,rI,lsl #k]` + `add rP,rB,rI,lsl
+  #k`), 26 against 2, but plain `-O4` makes it too.
 - **Propagation off, on the game.** Of all 339 matched drafts (all
   regions) with it, 55 still match with it removed and 284 need it (rnd).
   Read from the ROM, the pragma's shapes are: a value computed before a
@@ -848,6 +1051,67 @@ overwritten by it). Fixture results
   constant shapes. Two `-O4` shapes look like pragma shapes and are not:
   `mov rX,#K; rsb rX,rX,#0` (how `-O4` builds `-K`) and `umull` + `mla` for
   a 64-bit multiply by a literal (propagation off gives `smull`).
+- **Propagation off when only order or registers differ.** On two
+  generated corpora at the game setting (6,400 and 2,400 functions),
+  propagation off changes 2,445 and 788; 619 and 398 of those differ
+  only in order or registers, and 149 and 313 of those show none of the
+  ROM shapes above. Copies that skip one propagation-gated call at a
+  time decide each: expression propagation 373 of the 462 invisible
+  cases, self-assignment propagation 74, copy propagation 3; pass 2's
+  depth recompute decided none of the 1,017 order and register cases.
+  - Expression propagation (`0x568650`) pastes a named temp's expression
+    into its use when the temp has a single use in the same flowgraph
+    node, no store or call between kills its inputs, and the types agree;
+    the definition then dies. Code generation walks the use's statement
+    tree: the scalar binary handler `0x537830` reserves the parent's vreg,
+    then emits the left operand, then the right, then the operation, with
+    no cost or register-need ordering; an assignment (`0x4f6790`) emits
+    the value before the address, call arguments go left to right, a
+    compare left then right. So at `-O4` a pasted temp is computed, loads
+    included, at its operand's position in a left-first walk of its use;
+    with propagation off each temp is computed and numbered at its own
+    statement. The scheduler only breaks ties in that input order (with
+    scheduling off on both sides the differences stay). On ARM a
+    conversion of a variable (`s16 e1 = b`) is pasted at every use, even
+    a second one (observed, not traced).
+  - The frontend (`0x4e3700`) puts the cheaper operand of an inline `+ *
+    & | ^` first, but a named temp is a cost-1 leaf, so pasted temps keep
+    source order. Propagation off evaluates operands in definition order
+    but combines them in source operand order (`sub rd,u,t` with `t`
+    computed first); no single `-O4` expression does both.
+  - Matcher rule: read the ROM (the first-schedule input, `xray.py sched`,
+    where the scheduler lifted a taller chain) as a left-first walk per
+    statement; a single-use local is computed where it is used, wherever
+    its definition stands. If the operands are computed in source operand
+    order, write them so; for `+ * & | ^`, a costlier operand computed
+    and listed first needs a named temp (`t = big; x = t | small;`). If
+    the right operand is computed first but listed second (two register
+    operands), no `-O4` expression gives it: when the late operand is a
+    shifter operand, swap the commutative operands; otherwise the early
+    one comes from a kept statement (a second use, an earlier block, or a
+    store or call between that may alias its load); with none of those,
+    propagation off is likely. A single-use value computed before a call
+    and used after it is pasted past the call; if it feeds a value used
+    twice, compute that value before the call. Spellings derived this way
+    fixed 7 of the 373 expression-propagation cases (the shifter-slot
+    swap; a kept consumer moved before a call), so most have none.
+  - Self-assignment propagation (`0x56a3b0`; only skipping both its calls
+    undoes it): `x = E; x op= c;` before a goto or do-while loop is
+    merged into one statement (registers renumber, the `orr`/`lsl` moves
+    after the counter's `mov #0`). Natural spelling: join it, `x = E |
+    1;`, or read a new variable `y = x | 1;` in the loop (identical with
+    lifetimes, SR, CSE or LI also off); it equals propagation off on 75
+    of 97 generated functions where the pragma acts, but changes 91 of
+    303 where the pragma is inert, so use it only where the pragma acts.
+    `x = x | 1`, reordering and retyping do not. 45 of the 74 need pass
+    1's stale depths; every `+=` case does, so at correct depths `+=`
+    seems exempt (inferred: `0x569c20`, not traced).
+  - Copy propagation, order only: a constant argument held in a variable
+    (`{ s32 a = 7; f(GP, 0x11, a, ...); }`: propagation off sets `r2`
+    before `r1`; 13 spellings failed), and the 0-first boolean (below).
+    No spelling either for loads into named locals, or for a stored
+    constant read back by its high half (an instruction difference,
+    `lsr #16` against `asr`).
 - **A named variable in the wrong register.** A value takes the lowest
   vreg among the copy endpoints that survive backend CSE: parameters, then
   `@N` temps (a later temp numbers lower), then named locals (reverse
@@ -866,6 +1130,44 @@ overwritten by it). Fixture results
 - **Propagation off**, one case: constant arithmetic done at run time
   matches when the value is read back from the field just stored (`s.a =
   C; s.b = s.a - D;`); the stale-depth case has the self-test above.
+- **A boolean flag set 0 first.** The ROM's `cmp; mov<cc> rD,#0;
+  mov<!cc> rD,#1` (the 0 under the tested condition) is what drafts got
+  with `fl = c ? 0 : (fl = 0, 1);` and propagation off; plain `-O4` gives
+  `mov<cc> #1; mov<!cc> #0`. The frontend lowers `c ? 0 : 1` and `if (c)
+  fl = 0; else fl = 1;` to the same diamond. RebuildCondExpressions
+  (`0x56f640`, from `IRO_RegenerateExpressions` `0x571760`, gated by
+  `opt_rebuildconditionals` `+0x214`) sends a join node with exactly two
+  predecessors to `0x56e480`, which builds `fl = ECOND(c, 0, 1)` when
+  each arm holds nothing but an assignment to the same local; then
+  `0x563bf0`, in `IRO_DoTransformations` (`opt_arithtransformation`
+  `+0x213`), folds an ECOND with arms {0, 1} into a compare value, which
+  code generation gives 1 first. A diamond left alone is if-converted
+  then-arm first, the ROM's order (both lowerings observed, not traced).
+  Propagation off keeps the comma arm as two statements (`@12 = 1; @9 =
+  @12`), so `0x56e480` rejects it; any one of the copy or expression
+  propagation calls left on reduces it and the rebuild fires. ROM census
+  over the drafts: 0-first pairs 20 in propagation-off drafts and 71 in
+  plain `-O4` ones, 1-first 107 and 919. Natural spelling (fixtures; the
+  same bytes with and without propagation off): give the join a third
+  predecessor, an else-if chain into one variable ending in one
+  `return`: `if (A) fl = 0; else if (B == K) fl = 0; else fl = 1; return
+  fl;`. Only the last guard has to join the chain (earlier `return 0;`
+  guards may stay), a `goto` to the shared return works too, and the
+  last test may sit in an `else` block after other work, or follow a
+  guard arm that calls and then sets 0. Arm order is source order:
+  writing the 1 arm first gives 1 first. On the game (rnd): func_0205ba88
+  and func_02061d18 match with the chain, with and without `opt_propagation
+  off`, so neither needs the comma device or the pragma (the matching
+  guide now gives this form first). Whether the 71
+  plain 0-first drafts all have such a join is not checked. No spelling
+  for a single two-armed diamond with no other way into its join: `fl =
+  (a == b)`, `!x`, `c ? 0 : 1`, if/else, `if (c) return 0; return 1;`,
+  `fl = 1; if (c) fl = 0;`, a one-case switch and a store to a field in
+  both arms all fail (as the flag, a return value, an argument or a
+  field). There, `opt_rebuildconditionals off` or
+  `opt_arithtransformation off` with a plain spelling gives the device's
+  bytes on fixtures (one field store only with the latter); both are
+  function-wide and act elsewhere.
 - **Loop invariants off.** Of all 191 matched drafts (all regions) with
   it, 17 still match with it removed and 174 need it (rnd). The pass
   (`0x54e0a0` to `0x57f0c0`/`0x57efc0`/`0x57f180`) hoists a load only from
