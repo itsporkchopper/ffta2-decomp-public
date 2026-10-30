@@ -691,7 +691,7 @@ the named counter with three products: `<=` and reversed tests, `for`
 instead of goto, `i = i + 1`, a per-iteration copy, an `(s32)` index, the
 `ms` call first (4 products). The draft needs the counter numbered late
 (`xray whatif --at v31=225`); which source makes the counter a late temp
-is open. No matched function has this loop shape.
+is open (answered below: `optimization_level 2`).
 Further controls: every counter type of 32 bits or less (`u8`, `s8`,
 `u16`, `s16`, `int`, `unsigned`, `u32`) gets the copy and three products;
 `long` and `unsigned long` keep the named counter and share one product.
@@ -712,7 +712,20 @@ never helps. search.py's pragma mode now tries level 2 with every set.
 On a `for` version of this section's loop (rnd fixture, `opt_strength_
 reduction off`): level 4 shares one `i * 0x14` product, level 2 makes
 three, level 3 none (the pointer is stepped), the counter named `i` in
-each. Which front-end pass level 2 switches off is not established.
+each. Mechanism (pikmin, 2026-10-29, neutral fixtures and a patched
+compiler both ways): at level 4 and up, option +0x20a (0x63d6ec, no
+pragma) runs the IR optimizer's pass loop twice; the second common
+subexpression pass (0x579e00) unifies the `@N = (ulong)i` conversion
+copies the first left into one low-numbered temp that becomes the
+counter. Levels 2 and 3 run one pass, so `i` stays named; with mixed
+strides one pass still merges, but into a late temp next to `i`. No
+opt_* pragma, alone or all together, stops it at -O4.
+`#pragma optimization_level N` re-runs the option initializer, so opt_*
+pragmas before it are overwritten; write it first. Level 2 is -O4 with
+eight options off (loop invariants, strength reduction, lifetimes,
+unrolling, vectorizing, empty-loop removal, loop rotation, non-register
+access optimization) plus the single pass and a backend address-mode
+change; level 3 keeps the eight.
 
 Further neutral controls (mwccarm-rnd, 2026-10-29) separate retaining three
 products from making the counter late:

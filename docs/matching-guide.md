@@ -219,10 +219,10 @@ runs, so turn both off to stop it.
   compare of a u32: cnt s32, `tmp[(u32)i]` (func_020b7504, func_020fecf0).
   But func_020c7d1c's call result matched as u32 cast `(s32)` at its
   compare, func_020eae64's count as its own u32 declared after the index.
-  Also @ temps: a variable reused as a later loop counter (give that loop
-  a fresh one, func_02077520); j in `list[j++] = v` (write
-  `list[j] = v; j++;`, func_020f3be4); an index counter merged
-  into an @N temp: `#pragma optimization_level 2` (func_020d1020).
+  Also @ temps: a local reused as a later counter (give that loop a
+  new one, func_02077520); j in `list[j++] = v` (write `list[j] = v;
+  j++;`, func_020f3be4); a counter in a low @N temp: `#pragma
+  optimization_level 2`/3 first (resets opt_*: func_020d1020).
 - A constant the ROM keeps in a later callee-saved register than a loop
   counter: the code generator's constant temp is numbered above every
   local. Hold it in a local under `#pragma opt_propagation off` (u8 for a
