@@ -30,6 +30,60 @@ actually occurred, whether an intervening operation cleared `0x8`, and whether
 the final driver and block gates permit scheduling. Upstream transformation
 success must be predicted separately from the helper's effect.
 
+## Block lineage and hook sites
+
+The historical 43 of 1822 final schedules without an earlier schedule are
+first-observed schedules. Existing logs do not distinguish newly created blocks
+from existing blocks that grew or became eligible. `Y` records the actual Block
+pointer **after** scheduling; `O` records its resulting PCode list. Neither is a
+birth event. Parsed schedule records do not retain `Y` as an identity field
+(the parser uses it transiently for mutation attribution). List intersections
+used by reports do not establish native parent/child lineage. `M` logs mutations only
+while the affected block has bit `0x8` set; absence of `M` is not absence of change.
+
+The decimal-100 codegen boundary is separate from late pool flag `0x100`.
+`0x4ffc90` checks the current signed 16-bit PCode count at selected statement
+boundaries. At level 4, count 100 stays and count 101 starts an empty successor
+before lowering the next statement. A statement can overshoot 100. The helper
+moves no existing PCode suffix and emits no explicit branch PCode on this path;
+it creates a CFG edge. Report a boundary **after the old block's M PCodes**, with
+old/new pointers, rather than a cut at PCode 100 of M.
+
+| Observation | Native hook contract |
+|---|---|
+|Statement boundary|Calls to `4ffc90` at `500316`, `500358`, `500370`, `500390`, `5003ad`, `5003cc`, `5003f4`; `void(u32 weight)`, callers zero-extend statement u16 `+8`.|
+|Count boundary|CALL `4ffce0 -> 4f8740`, after signed count `>100` at `4ffccd`. `4f8740` is `void(void)`; incidental EAX is not a Block return.|
+|Other boundary reason|CALL `4ffcc2 -> 4f8740` when `sym` byte `63d733 !=0`, signed count `>0`, and signed optimization-level byte `63d6dd <=1`.|
+|Actual boundary birth|CALL `4f871e -> 4f85e0`, `Block*(void)`, returns new Block in EAX and writes current pointer `63a224`. Snapshot old/current pointers before and after the outer request.|
+|Other fresh blocks|Observe constructor returns from `4f85e0`, `4f8b10`, `514b90`, `514c50`; retain caller and phase. This selected inventory is not compiler-wide allocation coverage.|
+|Merge and unlink|`4f8c40(A,B)` transfers B's body into existing A; snapshot both lists before/after. `4f8750` unlinks and sets `0x20`; it does not free the Block.|
+|Procedure binding|Read native procedure `63a7b0`, assigned at `4718b3` before lowering. Stock hook `cur_proc` is assigned too late. Reset `4f8240` (canonical CALL `47194b`) starts a new epoch; native Block IDs restart.|
+
+The current statement pointer is `63a89c`; `63a328` and Block `+24` carry
+statement **weight**, not a source line or PCode index. For each paired event
+record sequence/parent IDs, procedure epoch, constructor generation, caller,
+phase, actual pointer, Block ID `+1c`, raw/signed count `+28`, flags `+2a`, weight,
+head/tail `+14/+18`, and ordered PCode pointers with owner `+8`. A pointer or ID
+alone does not prove lifetime across resets. At scheduler entry/return retain
+actual identity and both lists; record driver/block skip inputs too. Reject
+truncated or unpaired records, cycles, count/list disagreement and unknown
+lifetimes before claiming complete lineage. An observational hook must preserve
+the original call/return contract and pass whole-ELF neutrality controls.
+
+There are established ways to change scheduling regions without this boundary.
+`502290` can merge compatible adjacent blocks through `4f8c40` when their signed
+count sum is below 100 (plus CFG, flags and equal raw byte `+2c` guards). An
+existing neutral trace demonstrates one Block growing from 2 to 5 PCodes through
+movement and merging. In the supplied existing 10-to-68 raw trace, both `Y`
+records name the same pointer: 8 original members survive, 46 come from other
+earlier `O` lists, and 14 were absent from every earlier `O` list. Those 14 are
+not thereby proven newly allocated. This establishes changed membership, not
+the exact merge/birth sequence or the causes of the 43 historical schedules.
+The initial `4fce80(0)` loop
+work can create blocks after the first scheduler but before allocation; spills
+and frame work can grow existing lists. The normal late-pool `514ca0` suffix
+split occurs after the final scheduler and cannot explain an earlier schedule.
+
 ## Established transformation inputs
 
 Allocation-dependent means that the exact condition uses assigned physical
