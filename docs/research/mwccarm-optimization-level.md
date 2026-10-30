@@ -152,13 +152,37 @@ survives and `e` is loaded at the copy. At `-O4` + rotation off:
 | in the prologue | the argument used directly |
 | just before a for/while loop | `m = e;` after the last call before the loop |
 | just before a do-while or goto loop, bound held as a named copy | `m = *(volatile s32 *)&e;` after the call |
-| just before a do-while or goto loop, bound held as the argument itself | no `-O4` spelling: `opt_propagation off` or `optimization_level 3`, first |
+| just before a do-while or goto loop, bound held as the argument itself | a never-true self-test (below), or `opt_propagation off` / `optimization_level 3` first |
 
 The last two rows give the same instructions with registers swapped; on the
 5-argument do-while fixture the copy form is `ldr r5,[sp,#16]` with the
 counter in r4, the stale-depth form `ldr r4,[sp,#16]` with the counter in
 r5. Try both when the ROM loads the bound late. A late `ldrsh`/`ldrb` of a `short`/`u8` argument is plain
 `-O4` (loop invariants).
+
+**A plain `-O4` spelling for the stale form.** Add a test that can never be
+true after an existing assignment: `v = EXPR; ... if (v != EXPR) v = 0;`
+(or a clamp `if (v > EXPR) v = EXPR;`). Pass 1's CSE gives `EXPR` a temp,
+pass 2's expression propagation puts it on both sides, and only pass 2's
+cleanup-loop `EvaluateConditionals` (after the depth recompute at
+`0x4f49dc`) decides the test; its flowgraph rebuild zeroes every depth, so
+the loop read weighs 1. On fixtures (goto and do-while loops; fifth to
+seventh arguments; a pointer end bound; ARM and Thumb) this gives the
+bytes of `opt_propagation off` and of level 3 + rotation off. Conditions:
+`v` stays live after the test; `EXPR` is something CSE takes (register
+arithmetic, a load, `&p[i]`; not a copy, a constant, a global, `&p[2]` or
+`base + small constant`); the `if` body is a real statement; the test can
+be anywhere in the function. It resets every loop, so a for/while stack
+bound in the same function also loads late; if the ROM loads that one in
+the prologue, keep the pragma. On the 228 generated functions where
+`opt_propagation off` acts only through depths, 70 had a usable
+initializer; 63 of them became byte-identical, 7 differ by a register swap.
+On the game drafts (rnd, `game-build-flags.md`): func_02044748 matches at
+plain `-O4` (keeping its strength-reduction pragma) with `y2 = ddy * i + y;
+if (y2 != ddy * i + y) y2 = 0;`; func_020eeebc and func_020b7218 do not
+(76 and 29), so they need propagation off for propagation itself. Copies,
+`register`, `long`, `enum`, other compare spellings, `e = e`, `e += 0`,
+volatile reads and `&e` do not give the stale form.
 
 What else the reset depths reach: five IR readers use node depth
 (CountUsage; copy propagation's deeper-node rule `0x567de0`; inc/dec and
