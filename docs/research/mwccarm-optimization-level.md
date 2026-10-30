@@ -18,7 +18,7 @@ used only as counterfactuals. "Identical" means equal `.text` bytes and equal
   2. option `+0x20a` (PPC `copts.multiplepasses`), set only at level 4, with
      no pragma: the IR optimizer runs its pass loop twice;
   3. two backend propagation drivers that iterate up to 4 times only at
-     level 4 (one shown to change output).
+     level 4 (both change output on some code).
 - Level 3 = level 4 without items 2 and 3. Level 2 = level 3 with the eight
   bytes off. No `opt_*` pragma set at `-O4` reproduces level 2 or level 3 in
   general; it does on fixtures where items 2 and 3 change nothing.
@@ -74,8 +74,25 @@ when a use predicate set the retry flag `0x63a87c` (PPC `AddPropagation.c`
 pointer: `q = p + 0x104; r = q + 4; use(q); usei(*r); use(r)` recomputes
 `add r0,base,#264` at the last call at `-O4` but keeps `r` in a callee-saved
 register at levels 1-3 (one more pushed register). Thumb cannot encode the
-offset, so it is identical there. The shifter driver changed nothing in
-7,200 generated functions.
+offset, so it is identical there. Each address-mode iteration roughly
+halves a chain `q[k] = q[k-1] + 4`: iteration 4 still matters for 8-15 links,
+and 16 or more would need a fifth.
+
+The retry flag is set only when a later candidate meets a pcode that an
+earlier rewrite in the same iteration replaced (shifter: "use deleted" test
+`0x5111a6`, flag written at `0x51140a`). The shifter driver's second
+iteration changes output only in ARM code with `u64`: its one new rewrite
+folds a `mov rd,#0` high word, which in ARM comes only from `(u64)u32` and
+64-bit shifts by 32 or more (expanded in `0x50fcc0`), triggered by a
+difference of two separately shifted values. Fixture: `-O4` gives `rsc
+rH,rH,#0` (96 bytes); one iteration (levels 1-3) keeps `mov r4,#0` in a
+callee-saved register and uses `sbc r6,r4,r6` (100 bytes). It changed 95 of
+1,200 and 326 of 3,600 generated `u64` functions, none in Thumb (the earlier
+7,200 had no `u64`); iterations 3 and 4 never changed shifter output. Both
+level-4 shapes can be spelled at level 3 (`u64 y = b, x = a;`; a one-step
+address), so neither proves level 4. The level-3 sign is a held `mov rZ,#0`
+read as a register in another block or after calls while other zeros fold
+to `#0`.
 
 **Pass 2 moves scheduling-block splits.** func_0204f6c0 (no loop) matches
 at levels 2 and 3, not at `-O4`. A neutral analog gives all 153 of its ROM
@@ -121,6 +138,17 @@ invariants).
 
 Every other direct read of the level byte (26 gates in all) tests `>0`, `>1`,
 `<1`, `<2` or `!=0`, so it is the same at levels 2 and 4; none tests 3.
+
+**Option bytes no pragma reaches.** Three bytes the optimizer or backend
+reads have no source route (no pragma descriptor names them, no handler
+pushes their offset, `#pragma options` parses only `align=`): `+0x206`
+(always 0; gates `IRO_ComputeSuccPred` `0x549ed0` and a liveness pass
+`0x580630`; forced to 1 it changed none of 7,104 compiles), `+0x1fd`
+(`optimizewithasm`; no writer, and its callback is null) and `+0x28`
+(64-bit pair loads; CodeGen clears it per function at `0x471874`; forced to
+1, every 64-bit load hits an internal compiler error). `+0x20a` is reachable
+only through `optimization_level`. None can explain a game function, and an
+`ldrd` in the ROM is hand-written or from another toolchain.
 
 ## The pragma itself
 
@@ -195,7 +223,7 @@ fail it):
 
 1. a non-empty inline asm statement (`asm { }`, `__asm__`, or asm in an
    inlined helper, which skips the caller), unless option byte `0x63d6df`
-   (`optimizewithasm`, 0 under the project flags, no pragma) is set;
+   (`optimizewithasm`, `+0x1fd`, below) is set, which no source can do;
 2. an expression naming an object declared `__attribute__((aligned(N)))` or
    packed (static, extern, local, or through a typedef), or a dereference of
    a cast to such a type (`0x545720` finds qualifier bits `0x1f000000`).
@@ -472,11 +500,7 @@ under `-O4`, `-O4` + `opt_rotateloops off`, level 3 and level 2:
 
 ## Open questions
 
-- A source shape that makes the shifter-operand iterations (`0x511ec0`)
-  visible.
 - The backend step that makes the merged `@N` the counter's register.
-- Option `+0x206` (no pragma, always 0) gates `0x549ed0` and `0x580630`
-  after lifetime splitting.
 - The exact pcodes each CSE chain link adds before the 100-pcode split.
 - The `varinfo+0x1a & 0x40` override in the stack-argument register
   callback `0x4fb550`; a plain `-O4` spelling that loads a do-while bound
