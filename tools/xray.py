@@ -2069,6 +2069,8 @@ for _name, _sites in [
     ("paired multiply rewritten to one long multiply (0x588b40)", (0x588C0B, 0x588C3B)),
     ("paired add expanded into two copies and a long add (0x588fe0)", (0x589165, 0x5891A1, 0x5891EB, 0x58923A)),
     ("constant operand split into two immediates (0x58dce0)", (0x58DD66,)),
+    ("redundant or constant-operand instruction deleted or rewritten (0x58db80)",
+     (0x58DC31, 0x58DC56, 0x58DC75, 0x58DC84)),
     ("operation moved after a copy (0x5871f0)", (0x5871AD, 0x5871B7)),
     ("out-of-range stack offset expanded (0x4fcc40)", (0x4FCCA3,)),
     ("store forwarded to a later load (0x58d730)", (0x58DAF3,)),
