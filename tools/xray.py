@@ -1298,6 +1298,12 @@ def whatif_text(p: Pass, final: Final, ours: list, col: dict) -> "tuple[list, in
         try:
             if list_schedule(prog, {q: list(dag[q]["succ"]) for q in prog}, lat, cyc) != b["order"]:
                 continue
+            # A block whose registers all stay is scheduled as before (the
+            # edges into its last instruction below would otherwise move it:
+            # func_020d52e0 scored 50 with its own colours, against 46;
+            # pikmin lane 144)
+            if all(new[q] == fargs[q] for q in prog):
+                continue
             regs = _reg_succ(prog, new)
             succ = {}
             for q in prog:
