@@ -185,11 +185,31 @@ goto/`&&` loop or a for/while compiled with rotation off.
 
 No compiler build turns rotation off by default: 24 mwccarm builds (2.0,
 1.2, DSi) rotate the same 24 of 54 fixtures at `-O4,p`, and every one has
-`IRO_RotateLoop` and accepts `opt_rotateloops`. Per function, an inline
-`asm { }` statement anywhere in the body stops rotation and the rest of IRO:
-`IRO_Optimizer` skips its pass loop when predicate `0x545850` fails (Ghidra
-175026-175066, 235978-236030; it fails on statement kind `0x10`, inferred to
-be the asm statement). Volatile accesses do not stop it.
+`IRO_RotateLoop` and accepts `opt_rotateloops`.
+
+**Functions IRO skips.** `IRO_Optimizer` skips everything it does (both
+passes, rotation, strength reduction, CSE, propagation, folding; Ghidra
+175066-175363) when predicate `0x545850` fails; the backend runs as usual.
+It fails for two causes (fixtures compiled at `-O4` equal a copy patched to
+fail it):
+
+1. a non-empty inline asm statement (`asm { }`, `__asm__`, or asm in an
+   inlined helper, which skips the caller), unless option byte `0x63d6df`
+   (`optimizewithasm`, 0 under the project flags, no pragma) is set;
+2. an expression naming an object declared `__attribute__((aligned(N)))` or
+   packed (static, extern, local, or through a typedef), or a dereference of
+   a cast to such a type (`0x545720` finds qualifier bits `0x1f000000`).
+   Pointer parameters, aligned struct types or members, `sizeof`,
+   `volatile`, address-taken locals and varargs do not trigger it.
+
+A skipped function compiles the same at every level and under every
+`opt_*` pragma. WMi_InitCore (ov013) is the only function naming the
+32-byte-aligned bss buffer `data_ov013_0213f660`; a fixture with an
+`aligned(32)` buffer reproduces its two unrotated loops and three `i<<8`
+instruction for instruction, and rotates without the attribute (that the SDK
+declares it aligned is inferred). Sign: `b test` loops in a rotated region,
+or the same product twice in one block, while the draft's output does not
+change with level or pragmas: look for asm or an aligned/packed object.
 
 Where the ROM has rotated loops (lib/game split by loop shape at
 `0x0201d9d0`: below it 137 guard-and-bottom-test loops and 10 `b cond`
@@ -202,8 +222,7 @@ loops, above it 32 and 2918):
 - ov013 from `0x02135db0`: NitroSDK's WM library (WMi_SendCommand,
   WM_GetDispersionBeaconPeriod/ScanPeriod, WM_StartDataSharing,
   WMi_CheckStateEx; identified by behaviour and callees, inferred). Its
-  WMi_InitCore keeps two unrotated constant loops; a fixture of that shape
-  rotates, so the cause is open;
+  WMi_InitCore keeps two unrotated loops because IRO skips it (below);
 - func_ov007_021378ac's loop is the compiler's struct-copy loop (`mov
   r2,#4; ldrh; ldrh; ... subs r2,r2,#1; bne`), produced by a 16-byte struct
   assignment under every setting.
@@ -268,12 +287,33 @@ exact bytes on the base fixture, affects only that loop, and needs strength
 reduction and propagation off (and `opt_rotateloops off` for for/while).
 `long`/`size_t` counters also stay named but share one product.
 
-Not reproduced: func_020d1020's report that a cast in the compare
-(`(u32)n >= lim`) brought the merging back at level 2. In 77 neutral
-fixtures no compare cast changed the counter's owner: index conversions
-produce `long`/`ulong`, compare casts `int`/`uint`, and the provider match
-(`0x5430f0`) requires equal result types. The only compare conversion seen
-CSE'd was one duplicated by loop rotation.
+**A cast in the compare.** func_020d1020's merge came back with a cast in
+the counter compare. A compare cast pairs only with a conversion of the
+counter to the same type (`int`/`uint`) in the loop body: a call or
+`static inline` parameter of that type, or an implicit conversion (an `s32`
+counter against a `u32` limit, a `u16` counter promoted to `int`). Index
+conversions are `long`/`ulong` and never pair. This happens in the first
+`IRO_CommonSubs` call (`0x579fa0`): equality `0x519710` compares result
+types through `0x5430f0`; availability `0x5796d0` (Ghidra 272917-272998)
+takes the intersection over the body's predecessors, so the test's
+conversion becomes the provider (temp from `0x579e00`) only when every
+predecessor computes it:
+
+- goto loops tested at the bottom merge at levels 2, 3 and 4;
+- rotated for/while (and a test copied by hand before the loop) merge only
+  with propagation off or a non-constant start, since propagation folds a
+  constant start into the copied test;
+- `for (;;) { if (c) break; ... }` never merges.
+
+Fixture pair (an `s32` counter passed to an inline `u32` parameter, level
+2): plain keeps `n` as owner; `(u32)n` in the compare makes `@28` the owner.
+`(unsigned long)n` keeps the same unsigned compare without merging. Level
+changes only which temp absorbs the counter. With strength reduction off it
+is a register swap only, so no ROM sign shows it. For a draft: if xray shows
+the counter owned by a low `@N` of the compare's type and the ROM keeps it
+separate, declare the counter with the parameter's type (func_020d1020's
+fix) or cast to `(unsigned long)`/`(long)`; if the ROM merges it, cast the
+compare to the type the body passes the counter as.
 
 ## Reproducing a level with pragmas
 
@@ -432,11 +472,9 @@ under `-O4`, `-O4` + `opt_rotateloops off`, level 3 and level 2:
 
 - A source shape that makes the shifter-operand iterations (`0x511ec0`)
   visible.
-- The game's cast-in-compare effect; untested lead: a test duplicated by
-  hand or by rotation carrying the same conversion.
+- The backend step that makes the merged `@N` the counter's register.
 - Option `+0x206` (no pragma, always 0) gates `0x549ed0` and `0x580630`
   after lifetime splitting.
-- Why WMi_InitCore's loops are unrotated.
 - The exact pcodes each CSE chain link adds before the 100-pcode split.
 - The `varinfo+0x1a & 0x40` override in the stack-argument register
   callback `0x4fb550`; a plain `-O4` spelling that loads a do-while bound
