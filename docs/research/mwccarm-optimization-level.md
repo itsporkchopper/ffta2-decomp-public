@@ -750,7 +750,22 @@ come before the level pragma and are overwritten by it). Fixture results
   byte-offset form, and `A[(unsigned long)(i + c)]` for counter plus
   constant; nothing found for `A[i*K + c]` or a nested `A[i*K + j]`.
 - **CSE off** equals a different conversion spelling at each repeat (`i`,
-  `(u32)i`, `(unsigned long)i`; 5 shapes).
+  `(u32)i`, `(unsigned long)i`; 10 shapes). Of all 148 matched drafts with
+  it, 33 still match with it removed and 115 need it (rnd).
+- **Propagation off, on the game.** Of all 339 matched drafts with it, 55
+  still match with it removed and 284 need it (rnd). Read from the ROM, the
+  pragma's shapes are: a value computed before a call and used once after
+  it (sink), constant arithmetic left unfolded, a constant kept as a `movcc`
+  source or loop operand, a product formed again after a call, the
+  stack-bound depth case, a constant held across a call. But those shapes
+  do not predict which drafts need it: of 191 drafts with none of them, 161
+  still need the pragma, so most of its effect in the game is on
+  instruction order or register choice, which the ROM alone cannot show.
+  On fixtures the sink also yields to the self-test (`t = E; if (t != E) t
+  = 0;`), a matching device; no natural spelling is known for the
+  constant shapes. Two `-O4` shapes look like pragma shapes and are not:
+  `mov rX,#K; rsb rX,rX,#0` (how `-O4` builds `-K`) and `umull` + `mla` for
+  a 64-bit multiply by a literal (propagation off gives `smull`).
 - **A named variable in the wrong register.** A value takes the lowest
   vreg among the copy endpoints that survive backend CSE: parameters, then
   `@N` temps (a later temp numbers lower), then named locals (reverse
