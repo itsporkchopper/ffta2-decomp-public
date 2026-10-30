@@ -18,6 +18,10 @@ one gets.
                                blocks code generation cut at 100 pcodes
     xray.py slots FUNC [SRC]   each stack slot: our variable there and the
                                ROM's offset at the same instructions
+    xray.py counts FUNC [SRC] [--all]
+                               per-statement pcode counts in each block
+                               code generation cut at 100 pcodes, and how
+                               many to add or remove to move the cut
     xray.py whatif FUNC [SRC] [--order a,b,c] [--at x=N] [--late a,b] [--drop a:b] [--merge a:b]
                                several what-ifs at once (names or vN): --order
                                gives those vregs their numbers in that order
@@ -97,6 +101,19 @@ PATCHES = [
     (0x4FF824, 0x4FF590, "_xray_select"),
     (0x471AFA, 0x50B610, "_xray_coalesce"),
     (0x471BED, 0x50B610, "_xray_coalesce"),
+    # Code generation's 11 outer statement-lowering calls (Q records;
+    # docs/research/mwccarm-codegen-counting.md).
+    (0x50031D, 0x526270, "_xray_lower_10"),
+    (0x50032D, 0x500240, "_xray_lower_0c"),
+    (0x50033D, 0x5002A0, "_xray_lower_0e"),
+    (0x500349, 0x500270, "_xray_lower_0d"),
+    (0x500361, 0x4FFCF0, "_xray_lower_04"),
+    (0x50037E, 0x4FFD80, "_xray_lower_06"),
+    (0x50039E, 0x4FFD80, "_xray_lower_07"),
+    (0x5003B6, 0x4FFD50, "_xray_lower_03"),
+    (0x5003C0, 0x4FFD10, "_xray_lower_02"),
+    (0x5003E5, 0x500140, "_xray_lower_08"),
+    (0x500400, 0x5000D0, "_xray_lower_05"),
 ]
 # Every call to the pcode list routines that clear a block's scheduled
 # flag, to the three routines that insert through them for their caller,
@@ -318,6 +335,7 @@ class Final:
         self.blocks = []     # scheduled blocks: dict(dag, decisions, order)
         self.splits = []     # code generation's 100-pcode block splits: (old block, new block, count)
         self.unions = []     # copy coalescing before coloring: (merged vreg, root vreg)
+        self.lowers = []     # statement lowerings (Q records): dict(site, depth, offset, old, oldn, new, newn)
 
 
 def _arg(h: str):
@@ -340,6 +358,7 @@ def parse(text: str):
     by_block = {}        # Block ptr -> its last schedule
     splits = []          # L records since the last Z
     unions = []          # U records since the last Z
+    lowers = []          # Q records since the last Z
     cur = None
     last_ptr = None
     for line in text.splitlines():
@@ -355,6 +374,7 @@ def parse(text: str):
             cur.blocks, sched, owner, by_block = sched, [], {}, {}
             cur.splits, splits = splits, []
             cur.unions, unions = unions, []
+            cur.lowers, lowers = lowers, []
             finals.append(cur)
         elif tag == "D":
             f = rest.split()
@@ -386,6 +406,13 @@ def parse(text: str):
         elif tag == "L":
             old, new, n = rest.split()
             splits.append((int(old, 16), int(new, 16), int(n)))
+        elif tag == "Q":
+            f = rest.split()
+            # loc: the statement's source location record, a file pointer then
+            # the statement's byte offset in that file (u32, little-endian)
+            off = struct.unpack_from("<I", bytes.fromhex(f[3]), 4)[0] if f[3] != "-" else None
+            lowers.append(dict(site=int(f[0], 16), depth=int(f[1]), offset=off, old=int(f[4], 16),
+                               oldn=int(f[5]), new=int(f[6], 16), newn=int(f[7])))
         elif tag == "O":
             sched[-1]["order"] = [int(x, 16) for x in rest.split()]
             for x in sched[-1]["order"]:
@@ -2595,6 +2622,66 @@ def sched_report(func: str, src: Path | None, blocks: list | None = None) -> int
     return 0
 
 
+CUT_LIMIT = 100  # 0x4ffc90 opens a new block once the current one holds more
+
+
+def counts_report(func: str, src: Path | None, show_all: bool = False) -> int:
+    """Per-statement pcode counts in the blocks code generation cut at its
+    100-pcode limit: for each statement (Q records, in lowering order) its
+    source line, the block's count when it began and its net count, and
+    how many counted pcodes would move the cut one statement either way.
+    Counts are raw linked pcodes (each append or insert 1, each delete -1;
+    docs/research/mwccarm-codegen-counting.md); the cut check runs at each
+    statement's start."""
+    path, sym, ps, final, _ = run(func, src)
+    text = Path(path).read_bytes() if Path(path).is_absolute() else (ROOT / path).read_bytes()
+    lowers = getattr(final, "lowers", [])
+    if not lowers:
+        print(f"{func}: no statement lowering records (hook too old? rebuild with 'xray.py build')")
+        return 1
+
+    def where(off):
+        if off is None or off >= len(text):
+            return "?", ""
+        line = text.count(b"\n", 0, off) + 1
+        end = text.find(b"\n", off)
+        return line, text[off:end if end >= 0 else len(text)].decode("latin-1").strip()[:48]
+
+    cut_old = {old: (new, n) for old, new, n in final.splits}
+    blocks = []      # [(block, [records])] in lowering order, by the block each record began in
+    for q in lowers:
+        if not blocks or blocks[-1][0] != q["old"]:
+            blocks.append((q["old"], []))
+        blocks[-1][1].append(q)
+    print(f"{func}: {len(lowers)} statement lowering(s), {len(final.splits)} block(s) cut at the "
+          f"{CUT_LIMIT}-pcode limit")
+    if not final.splits and not show_all:
+        print("no cut; --all lists every block")
+        return 0
+    for b, recs in blocks:
+        cut = cut_old.get(b)
+        if cut is None and not show_all:
+            continue
+        print()
+        print(f"block {b:#x}" + (f": cut once it held {cut[1]} pcodes (next statement opened {cut[0]:#x})"
+                                 if cut else ""))
+        for q in recs:
+            line, s = where(q["offset"])
+            net = q["newn"] - q["oldn"] if q["new"] == q["old"] else None
+            tail = f"+{net}" if net is not None else f"-> block {q['new']:#x} (count {q['newn']})"
+            ind = "  " * q["depth"]
+            print(f"  {q['oldn']:4d} {tail:>9}  {ind}{line}: {s}")
+        if cut is not None:
+            # The cut statement is the first one that began in the new block;
+            # the check sees this block's count at that statement's start.
+            starts = [q["oldn"] for q in recs] + [cut[1]]
+            last = starts[-2] if len(starts) > 1 else 0
+            print(f"  cut: the next statement began at {cut[1]} (> {CUT_LIMIT}); remove "
+                  f"{cut[1] - CUT_LIMIT} counted pcode(s) before it to keep it in this block, or add "
+                  f"{CUT_LIMIT + 1 - last} before the last statement above to cut one statement earlier")
+    return 0
+
+
 SP_OFF_RE = re.compile(r"\[sp(?:, #(-?(?:0x[0-9a-f]+|\d+)))?\]|\bsp, #(0x[0-9a-f]+|\d+)")
 
 
@@ -2883,6 +2970,10 @@ def main() -> int:
         return 0
     if a[0] == "slots":
         return slots_report(a[1], Path(a[2]) if len(a) > 2 else None)
+    if a[0] == "counts":
+        show = "--all" in a
+        a = [x for x in a if x != "--all"]
+        return counts_report(a[1], Path(a[2]) if len(a) > 2 else None, show)
     if a[0] == "passes":
         return passes_report(a[1], Path(a[2]) if len(a) > 2 else None)
     if a[0] == "whatif":

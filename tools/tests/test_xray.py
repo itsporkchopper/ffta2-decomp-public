@@ -115,6 +115,16 @@ Z f
                                          115: {"name": "@307"}, 114: {"name": "@309"}})
         self.assertEqual(xray.absorbed(p, final), [(203, 121)])
 
+    def test_lowering_record_gives_the_statement_offset_and_counts(self):
+        # A statement lowered through 0x500361 at byte offset 0x9a8 of its
+        # file, the block's count going 0 -> 5 (func_02035660's dump).
+        final = xray.parse("Q 0x00500361 0 0x6c9350a8 88c1306ca8090000 0x6c93b588 0 0x6c93b588 5\n"
+                           "Q 0x0050039e 0 0x6c906508 88c1306ca8090000 0x6c93b588 5 0x6c93b890 0\n"
+                           "Z f\n")[1][0]
+        self.assertEqual([(q["site"], q["offset"], q["oldn"], q["newn"]) for q in final.lowers],
+                         [(0x500361, 0x9a8, 0, 5), (0x50039e, 0x9a8, 5, 0)])
+        self.assertEqual(final.lowers[1]["new"], 0x6c93b890)
+
     def test_whatif_tags_follow_the_numbering_classes(self):
         # params < @N < named locals < temps (pikmin lane 85)
         self.assertEqual(xray._pair_tag("P", "T", False), "no spelling")
