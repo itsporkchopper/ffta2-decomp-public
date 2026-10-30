@@ -392,10 +392,10 @@ runs, so turn both off to stop it.
 - `b cond` loop entry: game code (main from 0x0201d9d0, overlays) was
   built without loop rotation: `for`/`while` under `#pragma
   opt_rotateloops off` (6/6 rewrites matched; not 0x020415a0-0x020416c4
-  or ov013 SDK code from 0x02135db0), or `goto cond; body: ...; cond:
-  if (...) goto body;`. Top-tested (not from rotation off): `w: if
+  or ov013 SDK code at 0x02135db0+), or `goto cond; body: ...; cond:
+  if (...) goto body;`. Top-tested (rotation off won't): `w: if
   (cond) { body; goto w; }` (func_0210337c). Mid-loop exit: `for (;;)
-  { ...; if (x) break; }`.
+  { if (x) break; }`.
 - `subs; bne` count loop: `u32 count; do { ... } while (--count);`
   (func_ov005_02137160).
 - Tail `blt body; b exit`: a dead `p = 0;` before `goto exit`; a dummy
