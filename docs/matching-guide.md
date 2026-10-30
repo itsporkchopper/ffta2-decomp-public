@@ -688,8 +688,8 @@ runs, so turn both off to stop it.
 - Shifts: `u32 t = (u16)(o->ec >> 1)` gives `lsl #15; lsr #16`;
   `(s16)(w >> 1)` on a u32 `lsl #15; asr #16`; `u32 s = (u16)(a << 1)`
   keeps `a<<17`; `((u32)h << N) >> 31` gives lsr, `(u16 << N) >> 31` asr;
-  `u32 ci = c & 1;` gives `and #1`. An s16 local: `x >>= c` re-extends
-  (`lsl #16-c; asr #16`), `x = x >> c` is one `asr` (fixtures).
+  `u32 ci = c & 1;` gives `and #1`. s16 `x >>= c` re-extends (`lsl;
+  asr #16`) in loops, if-arms or prop off; `x = x >> c`: one `asr`.
 
 ### Bitfields and flag words
 
@@ -715,12 +715,12 @@ runs, so turn both off to stop it.
 - mla operands: in `x = p1; x = p2 + x;` p2 is the standalone `mul` and p1
   folds into the `mla`; write the ROM's mla operand first.
   `#pragma opt_common_subs off` stops `smull` turning into `umull` + `mla`.
-- `+*&|^`: integer constant goes right; else may swap if left costs more. Put calls
-  in separate statements (`q = f(c); r = g();`); split `w = i + w` into
-  `w2 = i + w`; accumulate into the other operand
-  (`w += t; base += w / 10;`). A swapped commutative sum: a new variable
-  loaded first, `sa = r.d; sa += a;` (`a = r.d + a` and `a += r.d` did
-  not, func_02034164).
+- `+*&|^==!=`: int constant right, float left; else the costlier
+  operand goes right (const 0, load 1, call 4; ties keep order).
+  ROM costlier left: `t = X; t OP Y`; calls in separate statements
+  (`q = f(c); r = g();`); `x = y OP x` becomes `x OP= y`: write
+  `w2 = i + w` or `sa = r.d; sa += a;` (func_02034164); add into
+  the other operand (`w += t; base += w/10;`).
 
 ### Runtime helpers and soft float
 
