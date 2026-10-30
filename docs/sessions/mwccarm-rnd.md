@@ -5,7 +5,7 @@
 - Public docs only; compiler source/evidence private; preserve ALL untracked files.
 - No game compiles/scores/matching/adoption/config/ROM builds/pushes/game fixtures.
 
-Q5 closed count/hook contract; scoped source-line audit STOP:
+Q5 delivered f938f221; scoped research STOP / waiting:
 - LinkedPCodeappend/insert+1/delete-1 opcodeindependent; constructor/orphan/
   IR-CSElinkalone0. Csourceforms0..manydelegated,not universalper-formtable.
 - Block+28 signed16count,100stays/>100beforeselectedstmt startsEMPTYsuccessor.
@@ -14,15 +14,16 @@ Q5 closed count/hook contract; scoped source-line audit STOP:
   Fullsupportedlowerer11CALLmap incl0e2actions. CacheentryFNode,nest/frame/
   owner tuples; changedowner subtractioninvalid,sameowner isNETonly.
 - SourcepositionaddressFNode+0x16;31instr4f8f20 readsno recordfields/count.
-  Helpersopaque: NULLnotunconditionalclear,earlyretnoLOCALstore≠globalunchanged.
-  Statementpointeracceptabletocoordinator; no parser/helperwidening.
+  EBXdirectFNode;63a89cdispatcherwrites precedeopaquehelpers:compareatentry.
+  Staticline/filelayoutUNKNOWN;no parser/helperwidening.
 - Countdoc4769da8b/emission7a03368b THREEactualtextreviewsPASS. Correctedold
   Position/split andLine labels; reserve-before-child claimboundedtomodeledplans.
 - Finalprivatearchive evidence/codegen-block-count-v1:92pinsbd6d444f root
   body31/11hook/schema/publicsnapshot replaysPASS. Mandatoryzero14bc481d.
   Oldschemas/failedreview-races retained; no oldmanifestrefresh/locatorrerun.
 - NewQ5targets/models/fixtures/toolimplementationZERO. AllbodytasksSTOP.
-  Nextcommitdocs/privatecheckpoint/reportclaude; he picksnextquestion.
+  Private5cb5382;claudereportsmain6368f565implements11hooks/sourceoffset.
+  Hisruntimevalidationnotindependentlyrepeated;17:32nothingqueued,STOP/wait.
 
 Delivered checkpoints:
 - Q4public4a154ab8 landedmainbc4ddcf5/private81867a7. Fixedneutralpair2calls,
