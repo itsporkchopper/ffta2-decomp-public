@@ -303,6 +303,7 @@ native code; no fresh positive runtime examples are claimed:
 | Callback / delete CALL | Exact local trigger and replacement | Required state |
 |---|---|---|
 |585fb0 / `585fec` or `58601c`|Opcode `0x0b` immediate `0xffff` becomes opcode `0x16`; `0xff` becomes `0x14`. Insert before, then delete original.|IR/immediate predicate if the same instruction survives.|
+|586030 / `5860c0`|Byte extension `0x13`/`0x14` references producer `0x18..0x1a` (`iLDB`/`iLDBD`/`iLDBX`); `50b870` finds no intervening read, and the producer destination is absent from current reverse-live bitmap `63cc70`. Set/clear producer secondary flag `0x02000000`, construct copy at `5860b4`, transfer producer association, then delete extension.|Actual producer/operand identities, valid bitmap index and current reverse liveness; no local coloring or mode gate.|
 |5860f0 / `586180`|Extension `0x15`/`0x16` references producer `0x1c..0x1e` (`iLDH`/`iLDHD`/`iLDHX`); `50b870` finds no intervening read, and the producer destination is absent from reverse-live bitmap `63cc70`. Set/clear producer secondary flag `0x02000000`, construct copy at `586174`, transfer producer association, then delete extension.|Actual producer/operand identities, valid bitmap index and current reverse liveness; no local coloring or mode gate.|
 |5861b0 / `5861e2`|Opcode `0x14` references a producer with opcode `0x2f` and immediate `0xff`; replace with copy opcode `0x0e`.|Surviving producer/IR; no local register-equality or coloring gate.|
 |586cb0 / `586d30`|Registered halfword extension `0x15` (`iEXTH`) references logical-right-shift producer `0x33` (`iSHRI`) whose third operand has constant tag 2 and signed value greater than 16; `50b870` finds no intervening read of the producer's output. Construct copy `0x0e` at `586d24`, transfer the producer association, then delete the extension.|Producer/operand and exclusive dependency-interval facts; no local mode, coloring or Block-flag gate.|
@@ -331,6 +332,14 @@ relationship remain external invariants. The raw body clears the flag for
 other consumer opcodes too, outside its registered domain. Invalid or negative
 register indices are outside the bitmap contract. No machine encoding or new
 positive runtime observation is claimed here.
+
+For the byte-extension callback `586030`, opcode `0x13` sets the producer's
+secondary `+0x10` bit `0x02000000` and `0x14` clears it, before replacement.
+Opcode `0x13` has this callback alone; `0x14` first tries `5861b0`, then
+`586030`, in all eight retained configurations. Its separate native body
+establishes the interval-read, bitmap and producer-range guards; the producer
+owner is not separately invalidated by the flag write. Valid IR/lifetime and
+phase-survival limits remain the same bounded inputs described above.
 
 Registration also invokes preprocessing `5871f0`, outside callback dispatch.
 For a block with flags mask `0x113` clear, a copy followed by an accepted
