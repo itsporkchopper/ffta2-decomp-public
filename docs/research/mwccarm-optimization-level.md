@@ -231,9 +231,23 @@ explains 394 goto-loop functions, 30% of the goto-loop differences from
 (5.9%) are this reset, 227 of them stack-argument loads; sinks and shared
 products that need `opt_propagation off` are propagation itself. A dead
 loop step that the ROM keeps (an `add rP,rP,#size` or a counter never read)
-comes from `MarkRemovableLoopDefs` at depth 0: `optimization_level 3` or
-`opt_optimizecontrolflow off` reproduces it, `opt_propagation off` does
-not.
+comes from `MarkRemovableLoopDefs` (`0x56cfc0`, with `0x56cf40`,
+`0x56ceb0`, via DeadStore `0x56d040`) at depth 0. It removes a variable's
+loop steps only when every definition of it in a loop, and every use those
+reach, lies in a loop (depth tested `!= 0` four times) and each such use is
+a side-effect-free assignment to the same variable; with every depth 0
+nothing is removed (forcing those tests to pass makes level 3 equal `-O4`
+on 22 of 22 fixtures). `optimization_level 3` reproduces the kept step;
+`opt_optimizecontrolflow off` does on 40 of 44 fixtures and `opt_propagation
+off` on 28 of 44 (it fails when the reader is a constant-false test). The
+natural `-O4` spelling: reuse the variable. If the same variable is
+assigned in another loop (before, after or enclosing) to a value with a
+real reader (a call result, a dereferenced pointer, a value read twice),
+its dead step is kept at every level (4 of 4 fixtures, other loops
+unchanged); `c += f()` and `c += *vol` are kept too. A dead counter on its
+own is always removed. The ROM has 19 dead steps in only 2 of 6,429 ARM
+functions: func_0206776c (matched) and func_02035660 (unmatched, 18 steps
+in 10 loops; the reuse lead went to a matching batch).
 
 **Which extra acts in game code.** rnd's sweep (`game-build-flags.md`):
 `optimization_level 3` + `opt_rotateloops off`, placed before each draft's
