@@ -91,12 +91,12 @@ void func_020b3208(S *self, T *o, C *p)
     idx = 0;
     self->f36 = 0;
     self->f3c = 0xffff;
+    cnt = &self->f36;
     maxA = p->f34;
     maxB = p->f38;
     row = 0;
     goto rowcond;
 rowbody:
-    cnt = &self->f36;
     b.x = self->f1c + a.x;
     col = 0;
     goto colcond;
@@ -132,6 +132,7 @@ colbody:
 step:
     b.x = b.x + o->f94;
 next:
+    cnt = &self->f36;
     col++;
     idx++;
 colcond:
