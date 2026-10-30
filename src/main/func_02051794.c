@@ -118,15 +118,15 @@ void func_02051794(S *s, C *c, s32 mode, P pp)
     mw = 0;
     pb = pp.b;
     pa = pp.a;
-    i = 0;
     off = 0;
-    z = i;
     maxa = -1;
     if (cc != 0) maxb = cc;
     s->f688 = mw;
     s->f198 = c->f404;
     s->f68c = c->f0;
     off = s->f67c == 2 ? 6 : off;
+    i = 0;
+    z = i;
 
     goto c1;
 b1:
