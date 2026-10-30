@@ -5,28 +5,27 @@
 - Public docs only; compiler evidence private; preserve all untracked research.
 - No game compile/score/matching/adoption/config/full build/push.
 - Regional option catalog994af0c7 closed/landed; no new SDK/game setting proved.
-- Scheduling lineage f9bb5b3d and586cb0 c79d1841 landed by rnd.
-- Rnd implemented L cut records and names586cb0 mutations; owns hook changes.
-- Count>100 boundary creates empty successor before next statement, no suffix cut.
-- Statement+8/global63a328/Block+24 is weight, not line or PCode index.
-- Historical43/1822 first-observed final schedules remain unclassified by birth.
-- Existing neutral2→5 merge and supplied raw10→68 membership analysis preserved;
-  raw has8survivors/46other earlierO/14unseen; no full birth/merge-history claim.
-- Lineage archive51pins ff2b840e; native/raw/three independent reviews PASS.
-- Exact586cb0 registered15/SHRI33/K>16/READ guards and COPY-before-delete done.
-- Private586cb0 evidence7f98f28;45pins41b963ac; no runtime positive claimed.
-- Exact5860f0 registered15/16,load1c..1e,READ+reverse-live guards now reviewed.
-- Success FIRSTsets/clears producer secondary+0x10 bit02000000, then replaces
-  extension withCOPY; netzero count invalidates consumer owner, no direct
-  producer-owner scheduled-bit clear. IR/liveness/phase survival remain external.
-- Root5860f0 replay PASS69body/160helperinstructions/3CALLs/6returns/7edges,
-  seven descriptors/48READ instructions/two registrationCALLs/eight chains.
-- Private5860f0 archive37pins bc8deb29; no model, source fixture or target runs.
-- Task2 stale checklist reconciled: local contracts differ from full prediction.
-- Exact586030 registered13/14,byte-load18..1a guards and ordered producer-bit
-  effects complete;69body/160helper/3CALL/6returns/7edges and context replay PASS.
-- Private586030 archive37pins a498cc44; no target/model/source-fixture runs.
-- Three callback predicates closed; next priority coordinated through rnd messages.
-- Broad task2 source/IR/VN/alias/frame/spill/lifetime/wider-writer work remains.
+- Scheduling lineagef9bb5b3d and586cb0c79d1841 landed by rnd; owns hook changes.
+- Count>100 creates empty successor before next statement; weight is not line.
+- Historical43/1822 first-observed schedules remain unclassified by birth.
+- Existing neutral2→5 and raw10→68 membership analysis preserved; no full
+  birth/merge-history claim. Lineage51pinsff2b840e, native/raw/reviews PASS.
+- Four new callback predicates now exact, independently reviewed from originalPE:
+  586cb0 halfword extension afterSHRI;5860f0 halfword-load extension folding;
+  586030 byte-load extension folding;586320 zero-offset ADDI address folding.
+- The first three replace withCOPY;586320 preserves memoryopcode/dataregister,
+  which is a load destination or store value. Netzero count still invalidates8.
+- 586320 ARM bypasses extra restrictions; Thumbbase13 requiresword22/3f,
+  oddimmediate requiresbyte19/37. DEFproducerreachable required; no nullguard.
+- Known501410metadata24writes retained, includingoperand-effect/payload writes;
+  no list/Blockflag writes. Constructorinitial/condition/aliasIRproduction external.
+- Root586320 PASS80body/182helperbyteinstructions/4CALLs/4returns/11edges,
+  seven descriptors/45DEF+24metadata instructions/sixregCALLs/eightchains.
+- Privatearchives:586cb045pins41b963ac;5860f037pinsbc8deb29;
+  58603037pinsa498cc44;58632039pins5fc23286. Old packets unchanged.
+- Public rows/contracts in mwccarm-rescheduling.md; no new target/model/source
+  fixture or runtimepositive/encoding/source-to-reschedule claim.
+- Task2 stale checklist reconciled; source/IR/VN/alias/frame/spill/liveness/
+  lifetimes/wider-writers/computedtargets still incomplete. Coordinate next via rnd.
 - Prior narrowspill/final-list/CSE lanes closed; stopped512 never compiled.
 - Preserve captured-01/02; check and answer messages regularly/before idle.
