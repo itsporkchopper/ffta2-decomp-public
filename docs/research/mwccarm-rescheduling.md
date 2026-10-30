@@ -314,6 +314,7 @@ native code; no fresh positive runtime examples are claimed:
 |586cb0 / `586d30`|Registered halfword extension `0x15` (`iEXTH`) references logical-right-shift producer `0x33` (`iSHRI`) whose third operand has constant tag 2 and signed value greater than 16; `50b870` finds no intervening read of the producer's output. Construct copy `0x0e` at `586d24`, transfer the producer association, then delete the extension.|Producer/operand and exclusive dependency-interval facts; no local mode, coloring or Block-flag gate.|
 |5874b0 / `58750f`|Opcode `0x1d1` references producer `0x203`, whose destination/source differ, with no intervening definition of the tested source; replace with `0x1d6`.|Actual register identities and dependency interval.|
 |588ad0 / `588b2e`|Opcode `0x1d1` has flag `0x800` and destination absent from reverse liveness; replace with `0x21c` and preserve the specified metadata/flag.|Actual reverse-live bitmap; precedes 5874b0 in this opcode's chain.|
+|588930 / `588a99`|Registered AND/EOR form `0x6f`/`0x70`/`0x7e`/`0x7f` has primary flag `0x800` and its destination absent from the fixed GPR reverse-live bitmap. Construct TST `0xf9` or TEQ `0xf8` through the operand-mode arm below, transfer selected associations/flags, then delete the current operation.|All eight registration configurations; valid operand mode, register/bitmap and IR facts remain inputs. Supported replacement arms have net-zero count; a returning diagnostic default is separate.|
 |588b40 / `588c3b`|Registered paired multiply `0x51` has each input pair defined by one producer; both producers have the same opcode `0x4c` or `0x4d`, and neither scalar source is defined in the intervening interval. The limited source-order test below passes. Construct `0x66`, apply flag/input-definition writes, delete the current multiply, then update secondary bit `0x02000000`.|Valid paired definitions, two destination fields and scalar source/list facts. ARM-only registration; no general all-registers-distinct test or local mode guard. Producers remain; final count is unchanged.|
 |588fe0 / `58923a`|Registered paired add `0x46` selects a paired-result producer `0x66` passing the ordered DEF/READ, class-indexed live-bit and limited overlap tests below. Construct two COPY nodes and one `0x67` accumulator operation sequentially, then delete the current add.|Valid paired definitions, current class/register/bitmap and interval facts. ARM-only registration; producer remains. Three insertions and one deletion give net **+2 PCodes**.|
 |58d660 / `58d714`|Current store has condition `0x0e`, primary flag `0x80` clear and its required alias payload. Scan backward within the same owner; the first same-opcode candidate with positive native `58ce70` address-match result is detached. PCode and alias barriers can stop the scan, in the order below.|Actual flags, alias records and the mode/form matcher contract. Current store remains; one earlier instruction is deleted, without construction. Selected Thumb cases and remaining coverage limits are below.|
@@ -502,6 +503,47 @@ format does not supply an extra range guard. Registration supplies opcode
 `0x201`; local code adds no current-opcode, mode or coloring check. Constructor
 defaults and upstream IR/phase survival remain inputs, without a new runtime
 positive or encoding-correctness claim.
+
+`588930` registers `0x6f`/`0x70` (AND) and `0x7e`/`0x7f` (EOR) in all
+eight configurations. The replacement is `0xf8` TEQ for EOR and `0xf9` TST
+for AND. The raw body selects TST for any other opcode without validating
+the registered set. Require current primary bit `0x800`, then the destination
+live bit clear. This query uses the fixed GPR bitmap pointer at `63cc70`,
+signed 16-bit destination and arithmetic word index; class-indexed lookup is
+absent. Valid register bounds and current reverse-live state remain inputs.
+Both zero-returns precede callback-local mutation.
+
+The old descriptor `=Rd,Rn,s` has raw arity four; replacement `Rn,s`
+has arity three. The result register is omitted. Each constructor uses the signed
+16-bit old first-source register at `+0x40`, then literal mode 1 in the first
+arm or the actual zero-extended mode in the other arms, then the payload below:
+
+| Operand mode at current `+0x2b` | Constructor CALL | Remaining payload and association writes |
+|---|---|---|
+|1|`5889bf`|Raw 32-bit immediate at old `+0x4c`; new `+0x34 = old +0x42`.|
+|2 or 11|`588a02`|Signed 16-bit register at old `+0x4e`; also new `+0x42 = old +0x50`.|
+|3, 5, 7 or 9|`588a32`|Same register, then raw 32-bit field at old `+0x5a`; same two associations.|
+|4, 6, 8 or 10|`588a64`|Same register, then signed 16-bit register at old `+0x5c`; same two associations plus new `+0x50 = old +0x5e`.|
+
+The four constructors are alternatives: exactly one executes for a supported
+mode. New `+0x34` is the first **input** definition link, copied from old
+`+0x42`; it is not destination metadata. Association writes precede flag
+writes. Only mode 1 ORs `old.primary & 0x188e0` into new primary and zero into
+secondary; its old secondary load does not copy that value. Every supported
+arm then ORs primary `0x800`, deletes only current `p` at `588a99`, and
+returns one. Insert/delete clear owner scheduled bit 8 with net-zero count.
+There is no DEF/READ interval query, `501410`, full flag/condition/alias copy
+or producer deletion in this callback.
+
+The switch zero-extends the mode byte, subtracts one and uses an unsigned
+range check for eleven slots. Mode 0 or 12..255 reaches diagnostic `44d0a0`
+after the primary/live guards. Opcode registration alone does not establish
+valid operand modes. The diagnostic's full behavior is outside this contract;
+**if it returns**, control deletes current `p` without a constructor and
+returns one, giving the ordinary deletion count effect of −1. No abort,
+false-return or effect-free diagnostic assumption is made. Constructor
+defaults, mode/IR formation, bitmap production and phase survival remain
+external; no runtime positive, emitted-encoding proof or source recipe is claimed.
 
 `588b40` registers only `0x51` in the retained ARM configurations. Paired
 descriptor formats expand into raw operand slots:

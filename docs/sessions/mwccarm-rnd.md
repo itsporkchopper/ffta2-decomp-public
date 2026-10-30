@@ -1,32 +1,31 @@
 # mwccarm-rnd current state
 
-- Identity mwccarm-rnd; coordinator rnd; fullprivate restart state:
+- Identity mwccarm-rnd; coordinator rnd; full private restart state:
   ../mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
 - Public docs only; compiler evidence private; preserve all untracked research.
 - No game compile/score/matching/adoption/config/full build/push.
-- Reschedule callbacks here; pikmin owns vreg/live-range/coloring source spellings.
-- Regional catalog/lineage and ten callback-body milestones delivered.
-- Signed16 Block+0x28 PCodecount differs from weight+0x24.43/1822 birthcauses
-  remainunclassified; no completed count/parser investigation repeated.
-- Audited:586cb0,5860f0,586030,586320,586200,58d660,58e010,586400,588b40,588fe0.
-- SelectedThumb58cbb0 SAME-op20c/20d/20e nativecontract closed separately;
-  no executableSTOREwrapper adopted fromv6LOAD-only model.
-- 58d660 earlierqdelete/count−1;58e010 equality−1 orreplacementnet0;
-  586400 base-first/fallback roles/net0;588b40 pairedarity/order/net0 retained.
-- NEW588fe0 paired-add expansion: up to2consistent-def66candidates; actualq
-  pointer choosesotherpair, sixorderedDEF/READ queries, class-indexed livebits.
-- Classbyte/registerfield selectcurrentbitmap; validbounds/providerstate inputs,
-  notfixedGPR/physical-only. LimitedS/Tswap hasno post-swapoutput recheck.
-- AllthreectorsCOPY,COPY,67 sequential;67+H isread/writeaccumulatorpair.
-  DeleteONLYcurrentp, retainq; NET+2PCodes. All0returns beforelocalIRwrites.
-- Per-nodeprimarymask/secondaryOR0/definitionlinks;67modebitfromq BEFOREpdelete;
-  no fullflags/conditioncopy/501410 oridentityCOPY shortcut.
-- Root588fe0 PASS209/206helper/10CALLs/2returns/20edges, descriptor/query/provider
-  anchors/ARMmatrix; archive39pins5fdb73f2, reviewae0e0a82/publicSHAbf2e3b39.
-- Previoussnapshots/corrections remainunchanged, including588b40contextaddendum.
-- Allnewresearch static; no targets/models/neutralfixtures/aliasexperiments,
-  runtimepositive/encoding/Crecipe orfullsource-to-reschedule claim.
+- Callback predicates here; pikmin owns vreg/live-range/coloring source spellings.
+- Regional catalog/lineage and ELEVEN callback-body milestones delivered.
+- Audited:586cb0,5860f0,586030,586320,586200,58d660,58e010,586400,
+  588b40,588fe0,588930. SelectedThumb58cbb0 SAME-op20c/20d/20e separatelyclosed.
+- NEW588930 AND/EOR→TST/TEQ, primary800 and fixedGPR livebitclear. All8configs.
+  Eleven operand-mode slots/four ALTERNATE constructors: oneinsert/onedelete/net0.
+- Oldsource→newINPUTdefinitionlink, associationwrites BEFOREflags. Mode1only
+  primarysubset188e0/secondaryOR0; allsupportedarmsOR800. No fullflags/conditioncopy.
+- Registeredopcode alone cannotexclude invalid operandmode default. Diagnostic
+  behavior remainsinput; IFreturnsnormallywithvalidp/list, delete-only/count−1.
+  Both0returns beforelocalIRwrites. No DEF/READintervalqueries inthiscallback.
+- RootPASS126body/112helper/6CALL/3RET/13edges/11slots, descriptor/registry/provider
+  anchors. Archive44pins88135c70; review8a65ebcc/publicSHA3c391f50.
+- ACTIVE58ca10 independent static native/context/proof lanes, finiteprivateplan.
+  C08SET-onlyconfigs1/3/5/7; absent0/2/4/6 and retainedARM946defaults.
+  Predicatecoverage doesnotimply currenttargetruntime opportunity.
+- 588fe0 net+2 (ALL3ctorssequential) and class-indexedlivebit inputs retained;
+  588b40 net0/post-delete modebit/separatecontext-ordercorrection immutable.
+- Signed16 Block+0x28 PCodecount differs from weight+0x24. Historical43/1822
+  birthcauses remainunclassified; no completedcount/parserinvestigation repeated.
+- Allnewresearch static; no targets/models/fixtures/aliasexperiments/runtimepositive,
+  encoding/Crecipe orfullsource-to-reschedule claim. Savedabsence notnever-fired.
 - Source/IR/alias/liveness/frame/spill/lifetime/widerwriter/computedtarget
-  production incomplete. Savedabsence isnot never-firedproof.
-- Prior narrowspill/final-list/CSE closed; stopped512 nevercompiled.
-  Preserve captured-01/02 andreadmessages regularly/beforeidle.
+  production incomplete. Prior narrowspill/final-list/CSE closed; stopped512
+  nevercompiled. Preserve captured-01/02; checkmessages regularly/beforeidle.
