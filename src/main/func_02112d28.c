@@ -1,3 +1,4 @@
+#pragma opt_propagation off
 #include "types.h"
 
 typedef struct {
@@ -99,6 +100,7 @@ extern void func_02053788(s32, void *);
 extern void func_020e0b90(s32);
 extern void func_0205361c(s32 *);
 
+#pragma opt_loop_invariants off
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
 s32 func_02112d28(u8 *o)
@@ -176,15 +178,15 @@ cond1:
     w.s1.n = w.s2.f1a;
     i = 0;
     pc = &w.ents.e[0].h[2];
-    pA = w.s1.A;
-    mC = (s32)&w.ents.e[0].h[0];
-    pf = w.fl;
-    mA = (s32)w.s1.B;
     goto cond2;
 body2:
     {
         s32 t0, k0;
         t0 = func_020850f8(*(u16 *)((u8 *)pc + i * 8), 0, 0);
+        pA = w.s1.A;
+        mC = (s32)&w.ents.e[0].h[0];
+        pf = w.fl;
+        mA = (s32)w.s1.B;
         k0 = pf[i];
         pA[i] = t0;
         ((s32 *)mA)[i] = func_020850f8(*(u16 *)((u8 *)((u16 *)mC + i * 4) + k0 * 2), 0, 0);

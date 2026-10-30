@@ -36,6 +36,7 @@ extern void func_020a2ae8(u32 a);
 
 void func_ov007_0213ad48(S *a) {
     s32 mid;
+    s32 step;
     s32 spc;
     s32 r4;
     s32 r11;
@@ -64,6 +65,7 @@ void func_ov007_0213ad48(S *a) {
         return;
     }
     r4 = func_020b3968(w);
+    step = r4;
     if (a->f1d6 <= r4) {
         return;
     }
@@ -122,7 +124,7 @@ void func_ov007_0213ad48(S *a) {
     } else if (r7 & 0x80) {
         if (r9 + r4 < a->f1d6) {
             if (r6 & 0x400) {
-                r9 += r4;
+                r9 += step;
             } else {
                 r9 += 1;
             }

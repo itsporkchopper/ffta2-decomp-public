@@ -26,6 +26,7 @@ extern u8 (data_ov007_02142778)[];
 extern u8 (data_ov007_02142970)[];
 
 #pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 #define G(id) func_020b1888(a + 0x24, id)
@@ -48,11 +49,11 @@ void func_ov007_02138c00(u8 *a, s32 b)
             r5 = 6;
         }
     }
-    p9 = (s32)(data_ov007_02142383 + r5 * 4);
-    t = data_ov007_02142308;
     i = 0;
+    t = data_ov007_02142308;
     goto c1;
 b1:
+    p9 = (s32)(data_ov007_02142383 + r5 * 4);
     o = G(t[i]);
     if (b != 0) {
         u32 x = *(u8 *)(i + p9);
