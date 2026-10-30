@@ -42,8 +42,9 @@ used by reports do not establish native parent/child lineage. `M` logs mutations
 while the affected block has bit `0x8` set; absence of `M` is not absence of change.
 
 The decimal-100 codegen boundary is separate from late pool flag `0x100`.
-`0x4ffc90` checks the current signed 16-bit PCode count at selected statement
-boundaries. At level 4, count 100 stays and count 101 starts an empty successor
+`0x4ffc90` checks the current signed 16-bit PCode count at **Block +0x28** at
+selected statement boundaries. At level 4, count 100 stays and count 101 starts
+an empty successor
 before lowering the next statement. A statement can overshoot 100. The helper
 moves no existing PCode suffix and emits no explicit branch PCode on this path;
 it creates a CFG edge. Report a boundary **after the old block's M PCodes**, with
@@ -59,8 +60,9 @@ old/new pointers, rather than a cut at PCode 100 of M.
 |Merge and unlink|`4f8c40(A,B)` transfers B's body into existing A; snapshot both lists before/after. `4f8750` unlinks and sets `0x20`; it does not free the Block.|
 |Procedure binding|Read native procedure `63a7b0`, assigned at `4718b3` before lowering. Stock hook `cur_proc` is assigned too late. Reset `4f8240` (canonical CALL `47194b`) starts a new epoch; native Block IDs restart.|
 
-The current statement pointer is `63a89c`; `63a328` and Block `+24` carry
-statement **weight**, not a source line or PCode index. For each paired event
+The current statement pointer is `63a89c`; `63a328` and Block `+0x24` carry
+statement **weight**, a separate field from the PCode count at `+0x28`.
+The weight is not a source line or PCode index. For each paired event
 record sequence/parent IDs, procedure epoch, constructor generation, caller,
 phase, actual pointer, Block ID `+1c`, raw/signed count `+28`, flags `+2a`, weight,
 head/tail `+14/+18`, and ordered PCode pointers with owner `+8`. A pointer or ID
@@ -306,6 +308,7 @@ native code; no fresh positive runtime examples are claimed:
 |586030 / `5860c0`|Byte extension `0x13`/`0x14` references producer `0x18..0x1a` (`iLDB`/`iLDBD`/`iLDBX`); `50b870` finds no intervening read, and the producer destination is absent from current reverse-live bitmap `63cc70`. Set/clear producer secondary flag `0x02000000`, construct copy at `5860b4`, transfer producer association, then delete extension.|Actual producer/operand identities, valid bitmap index and current reverse liveness; no local coloring or mode gate.|
 |5860f0 / `586180`|Extension `0x15`/`0x16` references producer `0x1c..0x1e` (`iLDH`/`iLDHD`/`iLDHX`); `50b870` finds no intervening read, and the producer destination is absent from reverse-live bitmap `63cc70`. Set/clear producer secondary flag `0x02000000`, construct copy at `586174`, transfer producer association, then delete extension.|Actual producer/operand identities, valid bitmap index and current reverse liveness; no local coloring or mode gate.|
 |5861b0 / `5861e2`|Opcode `0x14` references a producer with opcode `0x2f` and immediate `0xff`; replace with copy opcode `0x0e`.|Surviving producer/IR; no local register-equality or coloring gate.|
+|586200 / `586300`|A registered base-plus-immediate memory opcode in the mapping below has zero displacement and references `ADD` producer `0x08`, whose output differs from its first input. Two `50b800` queries find no intervening DEF of either ADD input. Construct the mapped base-plus-register opcode at `5862c5`, transfer both input-definition associations and selected metadata, then delete the old memory operation.|Valid producer/list/operand facts and registered opcode domain; no local mode, coloring or live-bitmap gate. First data register is a load destination or store value.|
 |586320 / `5863e7`|Base-plus-immediate memory opcode `0x19`/`0x1d`/`0x22`/`0x37`/`0x3a`/`0x3f` has zero displacement and references `ADDI` producer `0x09` with different output/base registers. No intervening DEF of that base is found by `50b800`; mode guards below pass. Construct the same memory opcode at `5863c3` using the producer's base/immediate, copy flags/base-producer association, apply metadata `501410`, then delete the old operation.|Valid producer/list/operand facts and actual mode; no local coloring gate. The first data register is a load destination or store value according to opcode.|
 |586cb0 / `586d30`|Registered halfword extension `0x15` (`iEXTH`) references logical-right-shift producer `0x33` (`iSHRI`) whose third operand has constant tag 2 and signed value greater than 16; `50b870` finds no intervening read of the producer's output. Construct copy `0x0e` at `586d24`, transfer the producer association, then delete the extension.|Producer/operand and exclusive dependency-interval facts; no local mode, coloring or Block-flag gate.|
 |5874b0 / `58750f`|Opcode `0x1d1` references producer `0x203`, whose destination/source differ, with no intervening definition of the tested source; replace with `0x1d6`.|Actual register identities and dependency interval.|
@@ -358,6 +361,34 @@ payload `+0x1c` according to primary bit `0x20`. Its closed body has no list or
 Block-flag writes; insertion/deletion invalidate the old operation's owner with
 net-zero final count. Constructor defaults, condition metadata and upstream
 alias/IR production remain external. No new positive runtime capture is claimed.
+
+`586200` follows `586320` for all six memory opcodes. Its resolved 39-slot
+switch has these exact registered mappings; word outputs `0x24`/`0x41` are
+unscaled `iLDWX`/`iSTWX`, rather than scaled `0x23`/`0x40`:
+
+| Input opcode | Replacement opcode |
+|---|---|
+|`0x19`|`0x1a`|
+|`0x1d`|`0x1e`|
+|`0x22`|`0x24`|
+|`0x37`|`0x38`|
+|`0x3a`|`0x3b`|
+|`0x3f`|`0x41`|
+
+The producer is retained. The callback transfers the two ADD inputs' definition
+associations, conditionally ORs secondary flag `0x02000000`, then calls `501410`.
+That helper's own secondary-subset OR applies regardless of the earlier
+primary-bit condition; this is **not a full flag-word copy**. Insertion/deletion
+clear the consumer owner's scheduled bit despite net-zero final count. The
+producer must be valid and backward-reachable for both DEF queries. The body
+does not check for a null producer or compare its output with the second ADD input.
+Current IR, constructor
+metadata and phase/opcode survival remain inputs, with no new runtime positive.
+
+All six registered opcodes select nondefault cases. Other raw switch inputs
+call diagnostic `44d0a0`; if it returns, control reaches construction without a
+defined mapped opcode. This raw domain has no established abort or return-zero
+contract and is outside the supported registered-domain predicate.
 
 Registration also invokes preprocessing `5871f0`, outside callback dispatch.
 For a block with flags mask `0x113` clear, a copy followed by an accepted

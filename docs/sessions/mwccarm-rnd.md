@@ -1,31 +1,31 @@
 # mwccarm-rnd current state
 
-- Identity mwccarm-rnd; coordinator rnd; resumed 2026-10-30.
+- Identity mwccarm-rnd; coordinator rnd; resumed after root capacity stall.
 - Private state: ../mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
 - Public docs only; compiler evidence private; preserve all untracked research.
 - No game compile/score/matching/adoption/config/full build/push.
-- Regional option catalog994af0c7 closed/landed; no new SDK/game setting proved.
-- Scheduling lineagef9bb5b3d and586cb0c79d1841 landed by rnd; owns hook changes.
-- Count>100 creates empty successor before next statement; weight is not line.
+- Stay on reschedule callbacks; pikmin owns active vreg/live-range/coloring lanes.
+- Regional catalog994af0c7 and earlier lineage/callback docs delivered/landed.
+- Count>100 compares signed16 Block+0x28; statement weight at+0x24 is separate.
 - Historical43/1822 first-observed schedules remain unclassified by birth.
-- Existing neutral2→5 and raw10→68 membership analysis preserved; no full
-  birth/merge-history claim. Lineage51pinsff2b840e, native/raw/reviews PASS.
-- Four new callback predicates now exact, independently reviewed from originalPE:
-  586cb0 halfword extension afterSHRI;5860f0 halfword-load extension folding;
-  586030 byte-load extension folding;586320 zero-offset ADDI address folding.
-- The first three replace withCOPY;586320 preserves memoryopcode/dataregister,
-  which is a load destination or store value. Netzero count still invalidates8.
-- 586320 ARM bypasses extra restrictions; Thumbbase13 requiresword22/3f,
-  oddimmediate requiresbyte19/37. DEFproducerreachable required; no nullguard.
-- Known501410metadata24writes retained, includingoperand-effect/payload writes;
-  no list/Blockflag writes. Constructorinitial/condition/aliasIRproduction external.
-- Root586320 PASS80body/182helperbyteinstructions/4CALLs/4returns/11edges,
-  seven descriptors/45DEF+24metadata instructions/sixregCALLs/eightchains.
-- Privatearchives:586cb045pins41b963ac;5860f037pinsbc8deb29;
-  58603037pinsa498cc44;58632039pins5fc23286. Old packets unchanged.
-- Public rows/contracts in mwccarm-rescheduling.md; no new target/model/source
-  fixture or runtimepositive/encoding/source-to-reschedule claim.
-- Task2 stale checklist reconciled; source/IR/VN/alias/frame/spill/liveness/
-  lifetimes/wider-writers/computedtargets still incomplete. Coordinate next via rnd.
+- Existing neutral2→5 and raw10→68 evidence preserved; no full birth-history claim.
+- Five additional static predicates reviewed from originalPE:586cb0,5860f0,
+  586030,586320,586200. No new target/model/source fixture or runtimepositive.
+- 586320 folds ADDI address input with exact ARM/Thumb restrictions and known
+  metadata501410 effects; load destination/store value roles kept distinct.
+- 586200 fallback uses ADD08 plus two exclusive DEF queries; exact mappings
+  19→1a,1d→1e,22→24,37→38,3a→3b,3f→41. Word outputs24/41 are unscaled.
+- It transfers two ADD-input definition associations and selected metadata;
+  no fullflag-word copy. Netzero instruction count still invalidates owner8.
+- All six registered inputs avoid diagnostic default; raw default may reach
+  construction if44d0a0 returns, with no defined mapped opcode. No abort claim.
+- Root586200 replay PASS91body/182helperbyteinstructions/6CALLs/2returns/
+  14edges/39slots plus13descriptors/45DEF+24metadata/6regCALLs/8chains.
+- Static586200 parent24pins2dac611c preserved with historicalpendingpublication;
+  separate actualpublication8pinscc32cef5 closes wording review. PublicSHA d7ed6c82.
+- Existing static archives and preflight corrections remain immutable.
+- Source/IR/VN/alias/frame/spill/liveness/lifetimes/wider-writers/computedtargets
+  remain incomplete; complete source-to-reschedule prediction is not established.
+- Lane87 game target list is reference only; no game probes planned.
 - Prior narrowspill/final-list/CSE lanes closed; stopped512 never compiled.
-- Preserve captured-01/02; check and answer messages regularly/before idle.
+- Preserve captured-01/02; read and answer messages before idle/on resume.
