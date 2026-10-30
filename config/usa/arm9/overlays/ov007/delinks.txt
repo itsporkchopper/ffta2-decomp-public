@@ -1151,3 +1151,15 @@ src/ov007/func_ov007_0213f250.c:
 src/ov007/func_ov007_0213d4f4.c:
     complete
     .text       start:0x0213d4f4 end:0x0213d78c
+
+src/ov007/func_ov007_02139868.c:
+    complete
+    .text       start:0x02139868 end:0x02139b10
+
+src/ov007/func_ov007_02138c00.c:
+    complete
+    .text       start:0x02138c00 end:0x02138dfc
+
+src/ov007/func_ov007_0213ad48.c:
+    complete
+    .text       start:0x0213ad48 end:0x0213af90
