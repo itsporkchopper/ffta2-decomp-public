@@ -36,6 +36,14 @@ static inline void initq(Q *q, s16 x, s16 y, s16 z, s16 u, s16 v)
     q->v = v;
 }
 
+static inline void initq2(Q *q, s16 v, s16 x, s16 y, s16 z, s16 u)
+{
+    q->x = x;
+    q->y = y;
+    q->z = z;
+    q->u = u;
+    q->v = v;
+}
 
 #define REG(a) (*(vu32 *)(a))
 static inline void G3_Color(u32 c) { REG(0x4000480) = c; }
@@ -91,7 +99,7 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             if (r1 == total) {
             if (s->w) {
                 h = s->fb << 19;
-                initq(&q[0], s->x, s->y, cv, (t = s->f4) + 0x1e, s->f6);
+                initq2(&q[0], s->f6, s->x, s->y, cv, (t = s->f4) + 0x1e);
                 COPYMOD(h >> 16, 0x20, -=);
             } else {
                 h = s->fb << 19;
