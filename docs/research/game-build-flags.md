@@ -60,3 +60,21 @@ code-generation and ABI settings. It also separates the historical matrix
 cohorts and score semantics. No additional SDK-versus-game setting is
 established there; a code shape or an unchanged draft alone does not identify
 the original flag.
+
+## Aligned externs in the SDK region
+
+pikmin (lane 27) traced unrotated loops in the rotated SDK region to
+functions the compiler's IR optimizer skips because they name an object
+declared `__attribute__((aligned(N)))` (`mwccarm-optimization-level.md`,
+'Functions IRO skips'). Checked on matched drafts (rnd, 2026-10-30, main
+2e755563), each goto loop rewritten as a plain `for`/`while`:
+
+| Function | Plain loop | Plus the aligned(32) extern |
+|---|---|---|
+| func_02009e18 (`data_0211f060`) | 13 | 0, also without its `opt_strength_reduction off` |
+| func_020102e4 (`data_02121160` or `data_02121140`) | 14 | 0 with either; 10 without the `volatile` read |
+| func_0200a0bc (`data_0211f060`) | 0 | 0 (its loop does not rotate) |
+
+So these SDK functions were plain loops over aligned buffers. Which of
+func_020102e4's two objects is aligned is not determined. No unmatched game
+function shows this sign (lane 27).
