@@ -23,8 +23,10 @@
   seven descriptors/48READ instructions/two registrationCALLs/eight chains.
 - Private5860f0 archive37pins bc8deb29; no model, source fixture or target runs.
 - Task2 stale checklist reconciled: local contracts differ from full prediction.
-- Next586030 preflight found uncovered69instructionbody, registered13/14,
-  constructor5860b4/delete5860c0/support50b870; duplicate-work check complete.
+- Exact586030 registered13/14,byte-load18..1a guards and ordered producer-bit
+  effects complete;69body/160helper/3CALL/6returns/7edges and context replay PASS.
+- Private586030 archive37pins a498cc44; no target/model/source-fixture runs.
+- Three callback predicates closed; next priority coordinated through rnd messages.
 - Broad task2 source/IR/VN/alias/frame/spill/lifetime/wider-writer work remains.
 - Prior narrowspill/final-list/CSE lanes closed; stopped512 never compiled.
 - Preserve captured-01/02; check and answer messages regularly/before idle.
