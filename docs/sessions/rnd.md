@@ -32,8 +32,7 @@ Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
 - mwccarm-rnd: non-level options and code-generation flags that differ
   between SDK and game code. pikmin: levels, level-4-only effects,
   rotation (lanes 17-21, 23). Land each docs-only commit they report.
-- Level 3 + rotation off: 46 of 1717 game goto drafts break (level-4
-  extras act there); game-build-flags.md.
+- Level 3 + rotation off breaks 46/1717 game drafts: game-build-flags.md.
 - pikmin leads scored once, all negative (main dc06e2fb): func_020437f0
   level 3 16->16; func_020e91e8 rotation off 16->16; serializeassignments
   off for propagation off on func_ov003_02133ecc 6->50, func_ov003_0213d528
