@@ -1,7 +1,7 @@
 # rnd (tool R&D)
 
 Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
-(`agent/rnd`); findings in `docs/research/`. Updated 2026-10-30 03:00.
+(`agent/rnd`); findings in `docs/research/`. Updated 2026-10-30 07:45.
 
 ## How rnd works
 
@@ -28,13 +28,12 @@ Claude Code session doing tool, skill and compiler R&D in `../ffta2-decomp-rnd`
 
 ## In progress (2026-10-30)
 
-- mwccarm-rnd: reschedule-cause callbacks (0x5860f0 next). pikmin (6
-  Opus lanes, notes in ../mwccarm-decomp-pikmin/notes/): optimization
-  levels, backend rules. I land their docs-only commits, run the game-side
-  compiles they ask for (neutral fixtures only) and fold rules in.
-- xray logs block cuts (L) and coalescing merges (U); pikmin is
-  generalising lane 26 for the 6 flagged unmatched drafts. Not ported:
-  lane 32's stack-weight and IRO-skip hints.
-- Results: game-build-flags.md (rotation off in game code; level 3 breaks
-  46/1717 game, 21/814 SDK+itcm; aligned externs in the SDK).
-- Open: func_020264fc's late counter.
+- mwccarm-rnd: reschedule-cause callbacks (0x586200 next). pikmin (6
+  lanes): register allocation from the compiler side, claude's questions
+  first; write-up in research/mwccarm-optimization-level.md. I land their
+  docs-only commits and run game-side checks they ask for.
+- Guide rounds from pikmin (lanes 49, 72, 93) applied; next round to carry
+  lane 98's pressure-mode rule. Guide sits at its 50,000-byte budget.
+- xray: L (block cuts) and U (coalescing) records; what-ifs show predicted
+  score and a tag (lane 94). Declined: levelsigns port, lane 50/98 hooks.
+- From the R&D: func_02025338 and func_020f2d3c matched (claude).
