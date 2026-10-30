@@ -5,34 +5,33 @@
 - Public docs only; compiler source/evidence private; preserve ALL untracked files.
 - No game compiles/scores/matching/adoption/config/ROM builds/pushes/game fixtures.
 
-Q2 static reconciliation delivered; Q3 next:
-- Source-looking ROM order does not establish that final scheduling was skipped.
-- Existing4ff590 eligibility:preds0/earliest<=cycle/canIssue; no eligible means
-  tick/advancecycle, no source-order fallback. Normal dueboolean/uncovers/height,
-  rank onlycoloring; exacttie firsteligible CURRENT DAG input, not Cstatement.
-- Reported postRAcycle12 latest5/6 BOTHdue,uncovers0tie:height5 beats4 ifeligible.
-  Inputorder cannotreverseit; unready node cannot win anytie. Pressure/rank off.
-- No comparator gap/newbody needed. Missingactualowner/phase/mutationhistory,
-  finalpreparedcount/11bflags/driver and different IR/edges/readyinputs remain.
-- No source-levelsameIRoverride or unchanged-output selectedspill elimination
-  proved. Store-vs-defdelete bothclearactualowner8. ROMhistory is not observable.
-- Q2 publicbridge passes THREEactualtextreviews doc264f8120; private archive
-  evidence/scheduler-source-order-stagea-v1:35pinsf46e434e rootreplay PASS.
-  Q2 ZEROnewtargets/models/bodies/variants; no neutralruntimeorderpositive.
-- Q3 next: node8000 in spill choice; do not conflate it with order retention.
+Q3 CLOSED LOCAL NEGATIVE / STOP:
+- IGN.flagsU16+2c/stride0x36 is distinct from PCode.primaryU32+c.
+- Approved FOURroots50b5e0/50b260/50b170/50b4a0:323instructions/cap600,
+  11CALLs/59branches/4RET,22typedstores,nineIGNflagORs (4/8,10/20,40).
+- No direct8000producer/wholeflagcopy identified. Existing8000 preserved.
+  Eight externalcall sites/initialization/alias effects remain unknown.
+- No globalabsence/unreachability/Cmeaning/sourceconstruct claim. No widening.
+  Claude15:12 says REPORT+STOP; he picks next question. No body tasks active.
+- New public mwccarm-spill-flag8000.md passes THREEactualtextreviews7231dcb5.
+- Private finalarchive evidence/spill-flag8000-stageb-v1:127pinsc0fa6b3f,
+  rootoriginalPE/CFG/22storematrix/publicbinding replayPASS. Native7dab0a1d,
+  source45c1617d,proof8245f1c1; mandatorywording8e50b931 preserved separately.
+- PCode.prev+4 isbackward; noSTANDALONEbyte2dstore, U16ORwritesbothbytes.
+  StaleEBX/nullInfo/extraArg20skip preserved; no normalization of valuepaths.
+- Plan+GOprivate0fcdc76. Q3 ZEROtargets/models/sourcevariants/gamecapture reads.
 
-Q1 checkpoint:
-- Public15d86dee landedmain82cefdea; private012934d. Canonical incoming-reg
-  home used/incoming!=-1/reg==-1→646714→area16→ARMd3(13,15)append.
-- FOURtargetcalls STOP (2wholeELFneutralpairs); no repairs, no more variants.
-  Volatileformal bulkPUSH/LDR/ADD/BX, homecount1flags5 COUNTskip beforeflags.
-  Bothcases ZEROactualschedules; no isolatedSTR/order/code-neutralfixwitness.
-- TrueRAinsert526e1a clearsowner8; conditional502290distinctreceivermerge can
-  preserve receiver8 ifno receiverdelete/laterinvalidator; positiveunobserved.
-- Headeralias+1c changes; no fullheader/lifetime claim. Objectrolesmaycoincide.
-- Archive153pins56af6a7a rootreplayPASS; frozen originals unchanged.
+Earlier delivered:
+- Q2 c8f1761a landed: fixedpostRAcycle12inputs forceheight5over4; source-like
+  ROMorder doesNOTprove noreschedule. Missingactualowner/history/readyinputs.
+  Private0cff5ef/archive35pinsf46e434e rootreplayPASS; no sourcefix proved.
+- Q1 15d86dee landed: trueRAinsert clearsactualowner8; conditionaldistinctreceiver
+  merge canpreserve8 ifnoreceiverdelete/laterinvalidator, positiveunobserved.
+- FOURneutralcompiler calls STOP (2wholeELFpairs), no repairs/morevariants.
+  Volatilebulkhome count1flags5 COUNTskip; bothcases ZEROactualschedules.
+  Private012934d/archive153pins56af6a7a PASS; no code-neutral sourcefix.
 
 Preserved scope:
-- Historical captures sourceindependence UNVERIFIED, excluded; preservecaptured01/02.
+- Historicalcaptures originUNVERIFIED, excluded; preserve captured-01/02/allfiles.
 - 18callbacks/catalog/lineage delivered; ARM589610/620 UNSTARTED/DEFERRED.
-- Broader task2 source/IR/alias/frame/spill/lifetime predictor remains incomplete.
+- Full task2 source/IR/alias/frame/spill/lifetime predictor remains incomplete.
