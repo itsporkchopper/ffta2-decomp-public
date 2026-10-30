@@ -65,11 +65,13 @@ lc:
             G->cur = idx;
         } else if ((keys2 & 0x200) != 0) {
             s32 idx = G->cur;
+            St **gp;
+            gp = &data_ov003_0213f0a0;
             for (;;) {
                 idx--;
-                if (idx < 0) idx = (s16)((u32)G->n - 1u);
-                if (G->cur == idx) break;
-                if (func_ov003_0213bdb8(G->items[idx].f14) != 0 && func_ov003_0213c4e0((s32)((u32)off + (u32)idx)) != 0) {
+                if (idx < 0) idx = (s16)((u32)(*gp)->n - 1u);
+                if ((*gp)->cur == idx) break;
+                if (func_ov003_0213bdb8((*gp)->items[idx].f14) != 0 && func_ov003_0213c4e0((s32)((u32)off + (u32)idx)) != 0) {
                     i = 1;
                     break;
                 }

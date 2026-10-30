@@ -37,7 +37,8 @@ void func_ov004_0213a670(A *arg)
     }
     s->f8 = 0;
     if (s->fc == 2) {
-        u8 *c = (u8 *)(s->f10 * 0x118);
+        s32 n = s->f10;
+        u8 *c = (u8 *)(n * 0x118);
         int v;
         c = *(u8 **)((s32)data_ov004_0213e0c8.p + 0x120 + (s32)c);
         v = *c + 1;
