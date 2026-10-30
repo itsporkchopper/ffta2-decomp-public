@@ -6,6 +6,7 @@ The dump is mwccarm 2.0/sp1p5's own coloring of
 (build/research/vregs/t2.c), pcode lines left out.
 """
 import sys
+import types
 import unittest
 from pathlib import Path
 
@@ -104,6 +105,15 @@ Z f
         self.assertIsNone(xray.split_count(final, other))
         row = {"addr": 0x10, "now": 1, "after": False, "other": None, "split": 101}
         self.assertIn("once it held 101 pcodes", xray.resched_line([row]))
+
+    def test_union_record_names_a_counter_merged_into_a_temp(self):
+        # Copy coalescing merged n (v203) into @295 (v121) and one temp into
+        # another (func_020d1020 at -O4); only the named one is reported.
+        final = xray.parse("U 203 121\nU 115 114\nZ f\n")[1][0]
+        self.assertEqual(final.unions, [(203, 121), (115, 114)])
+        p = types.SimpleNamespace(nodes={203: {"name": "n"}, 121: {"name": "@295"},
+                                         115: {"name": "@307"}, 114: {"name": "@309"}})
+        self.assertEqual(xray.absorbed(p, final), [(203, 121)])
 
     def test_pre_allocation_rank_still_breaks_the_tie(self):
         decision = {"cycle": 1, "pressure": 0}

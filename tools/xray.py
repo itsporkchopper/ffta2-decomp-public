@@ -88,6 +88,8 @@ PATCHES = [
     (0x4FF7BB, 0x4FF530, "_xray_dag"),
     (0x4FF8E8, 0x4FF750, "_xray_sched"),
     (0x4FF824, 0x4FF590, "_xray_select"),
+    (0x471AFA, 0x50B610, "_xray_coalesce"),
+    (0x471BED, 0x50B610, "_xray_coalesce"),
 ]
 # Every call to the pcode list routines that clear a block's scheduled
 # flag, to the three routines that insert through them for their caller,
@@ -306,6 +308,7 @@ class Final:
         self.pcode = []      # [(ptr, offset, op, args)]
         self.blocks = []     # scheduled blocks: dict(dag, decisions, order)
         self.splits = []     # code generation's 100-pcode block splits: (old block, new block, count)
+        self.unions = []     # copy coalescing before coloring: (merged vreg, root vreg)
 
 
 def _arg(h: str):
@@ -327,6 +330,7 @@ def parse(text: str):
     owner = {}           # pcode ptr -> the scheduled block it was last in
     by_block = {}        # Block ptr -> its last schedule
     splits = []          # L records since the last Z
+    unions = []          # U records since the last Z
     cur = None
     last_ptr = None
     for line in text.splitlines():
@@ -341,6 +345,7 @@ def parse(text: str):
             cur = Final(rest)
             cur.blocks, sched, owner, by_block = sched, [], {}, {}
             cur.splits, splits = splits, []
+            cur.unions, unions = unions, []
             finals.append(cur)
         elif tag == "D":
             f = rest.split()
@@ -366,6 +371,9 @@ def parse(text: str):
         elif tag == "Y":
             by_block[int(rest, 16)] = sched[-1]
             sched[-1]["block"] = int(rest, 16)
+        elif tag == "U":
+            v, r = rest.split()
+            unions.append((int(v), int(r)))
         elif tag == "L":
             old, new, n = rest.split()
             splits.append((int(old, 16), int(new, 16), int(n)))
@@ -879,6 +887,15 @@ def analyse(func: str, src: Path | None, seconds: float = 20) -> dict:
     return out
 
 
+def absorbed(p: Pass, final) -> list:
+    """Named variables copy coalescing merged into an @N or code
+    generator temp before coloring: [(merged vreg, root vreg)]."""
+    def nm(v):
+        return p.nodes.get(v, {}).get("name") or ""
+    return [(v, r) for v, r in getattr(final, "unions", [])
+            if nm(v) not in ("", "-", "?") and not nm(v).startswith("@") and (nm(r) in ("", "-") or nm(r).startswith("@"))]
+
+
 def report(func: str, src: Path | None, show_all: bool = False, fast: bool = False) -> int:
     path, sym, ps, final, _ = run(func, src)
     p = ps[-1]
@@ -909,6 +926,12 @@ def report(func: str, src: Path | None, show_all: bool = False, fast: bool = Fal
             rom = ", ".join(f"{rname(r)}x{k}" for r, k in vc.most_common(3)) if vc else ""
             print(f"{pos[v]:>5} {'v%d' % v:>5} {n['name'] or '-':<10} {rname(c) if c >= 0 else 'spill':>4} "
                   f"{rom:<12} {len(n['adj']):>4}  {lns(v)}{'  <-' if bad else ''}")
+    for v, r in absorbed(p, final):
+        print(f"copy coalescing merged {p.nodes[v]['name']} (v{v}) into {p.nodes[r]['name'] or 'a temp'} "
+              f"(v{r}) before coloring: the lower vreg survives, so {p.nodes[v]['name']} takes v{r}'s number. "
+              f"A counter merged into a conversion temp (@N = (conv)n left by CSE): to keep its own number, "
+              f"`(unsigned long){p.nodes[v]['name']}` in the compare, or a parameter dead by then as the counter "
+              f"(mwccarm-optimization-level.md, 'Who owns the merged counter')")
     bad = mismatches(actual, want)
     if not bad:
         print("every traced virtual register has the ROM's register")

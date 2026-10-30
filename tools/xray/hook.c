@@ -6,8 +6,10 @@
  *   call buildinterferencegraph(proc)  ->  xray_build(proc)
  *   call colorgraph(simplifygraph())   ->  xray_color(pushed)
  *   call insertspillcode()             ->  xray_spill()
- * and one in the CodeGen pipeline (0x471d6d, after the FINAL CODE point):
+ * and three in the CodeGen pipeline (0x471d6d, after the FINAL CODE point;
+ * 0x471afa and 0x471bed, the coalescing driver):
  *   call 0x4fe660(proc)                ->  xray_final(proc)
+ *   call 0x50b610()                    ->  xray_coalesce()
  * and two in the scheduler (0x4ff7bb, 0x4ff8e8):
  *   call computedeadlines()            ->  xray_dag()
  *   call scheduleblock(block)          ->  xray_sched(block)
@@ -679,5 +681,37 @@ void xray_statement(u32 weight) {
 		putc_(' ');
 		putd(n);
 		putc_('\n');
+	}
+}
+
+/* Copy coalescing before coloring: CodeGen calls the driver 0x50b610 at
+ * 0x471afa and (optimization level > 0) 0x471bed; for class 0 (the only
+ * one coalesced on ARM) it unions the two sides of each removable copy,
+ * the lower vreg becoming the root (0x50aef6), and renames operands to
+ * roots (pikmin lane 32). The parent array (s16 per vreg, [0x617490],
+ * length used_virtual_registers[0] at 0x63d00c) stays valid after the
+ * driver returns; it is rebuilt each call, so only a call that ran (the
+ * class had virtual registers) is dumped:
+ *   U v root                          vreg v was merged into root */
+#define coalesce_parent (*(s16 **)0x617490)
+#define used_vregs (*(s32 *)0x63d00c)
+#define first_vreg (*(s32 *)0x63a2bc)
+
+void xray_coalesce(void) {
+	s32 n = used_vregs, v, r;
+	int ran = n != first_vreg;
+	((void_t)0x50b610)();
+	if (!ran || !enabled() || !coalesce_parent)
+		return;
+	for (v = 0; v < n; v++) {
+		for (r = v; coalesce_parent[r] != r && r >= 0 && r < n;)
+			r = coalesce_parent[r];
+		if (r != v) {
+			puts_("U ");
+			putd(v);
+			putc_(' ');
+			putd(r);
+			putc_('\n');
+		}
 	}
 }
