@@ -164,8 +164,8 @@ ob:
         W(0x400048c, w2);
         W(0x400048c, 0);
         col = func_020d70e0(cr, s->h5a[i]);
-        w3 = yal | xrl;
         W(0x4000480, col);
+        w3 = yal | xrl;
         W(0x400048c, w3);
         W(0x400048c, 0);
         if (i == 0 && ya > sy) {
