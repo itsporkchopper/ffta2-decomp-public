@@ -39,10 +39,10 @@ extern Q *func_01ffa034(Q *, void *, s32, Q *);
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
+#pragma opt_propagation off
 void func_020d52e0(S *s)
 {
     s16 rc[4];
-    u32 c3;
     Q *o;
     Q *oe;
     Q out[20];
@@ -61,6 +61,7 @@ void func_020d52e0(S *s)
     u32 ybl;
     Q q;
     s32 limx;
+    u16 c3;
     s32 limy;
     u32 xl;
     u32 yal;
@@ -143,26 +144,26 @@ ob:
     if (func_02090f08() == 0) {
         W(0x4000500, 1);
         col = func_020d70e0(cr, s->h5a[i]);
+        yal = (u32)(u16)(s16)ya << 16;
         xl = (u16)xx;
-        yal = (u16)(s16)ya;
-        w0 = (yal << 16) | xl;
+        w0 = yal | xl;
         W(0x4000480, col);
         W(0x400048c, w0);
         W(0x400048c, 0);
         col = func_020d70e0(cr, s->h5a[i + 1]);
-        ybl = (u16)(s16)yb;
-        w1 = (ybl << 16) | xl;
+        ybl = (u32)(u16)(s16)yb << 16;
+        w1 = ybl | xl;
         W(0x4000480, col);
         W(0x400048c, w1);
         W(0x400048c, 0);
         col = func_020d70e0(cr, s->h5a[i + 1]);
         xrl = (u16)xr;
-        w2 = (ybl << 16) | xrl;
+        w2 = ybl | xrl;
         W(0x4000480, col);
         W(0x400048c, w2);
         W(0x400048c, 0);
         col = func_020d70e0(cr, s->h5a[i]);
-        w3 = (yal << 16) | xrl;
+        w3 = yal | xrl;
         W(0x4000480, col);
         W(0x400048c, w3);
         W(0x400048c, 0);
@@ -183,9 +184,9 @@ ob:
             W(0x400048c, w1);
             W(0x400048c, 0);
             ybl = (u16)(s16)(sy + limy);
-            W(0x400048c, (ybl << 16) | (u16)xx);
+            W(0x400048c, (u16)xx | (ybl << 16));
             W(0x400048c, 0);
-            W(0x400048c, (ybl << 16) | (u16)xr);
+            W(0x400048c, (u16)xr | (ybl << 16));
             W(0x400048c, 0);
             W(0x400048c, w2);
             W(0x400048c, 0);
