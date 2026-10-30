@@ -166,6 +166,43 @@ fixtures were excluded from this proof. Compiler source, observer, source-origin
 records, raw traces and independent corrections remain private. The finite
 probe stopped after four calls with no repairs or source changes.
 
+## Source-looking order and final-driver skips
+
+A block whose emitted instructions resemble source order has not thereby been
+shown to skip final scheduling. Its earlier input list, dependencies, readiness,
+selection keys or block ownership can differ. The current compilation's spill
+and merge events establish its history, not the history of a reference binary.
+
+The closed selector `4ff590` first requires zero remaining predecessors,
+earliest cycle no later than the current cycle, and a successful issue test.
+With no eligible candidate it returns null; scheduler `4ff750` advances the
+cycle rather than falling back to source order. Ordinary priority compares
+whether the candidate is due, then larger `uncovers`, then larger height, then
+lower rank only while coloring is active. Numerical latest values are not a
+separate ordering key once both candidates are due. Exact ties retain the first
+eligible node in the current DAG list. The pressure path requires coloring and
+`4fea00` returning a nonzero low byte; it uses strictly lower cost, with equal
+cost retaining the first eligible node. Post-allocation selection ignores rank
+and pressure under this driver contract.
+
+Consequently, at cycle 12, two eligible post-allocation candidates with
+latest/uncovers/height 5/0/5 and 6/0/4 must select the height-5 candidate. Reversing
+the input list cannot reverse that choice. A candidate with an unmet predecessor
+cannot win a tie either. These are conditional native-policy conclusions, not a
+reconstruction of the reference binary's hidden scheduling decisions.
+
+To establish order retention, bind the actual final owner and phase, whether it
+was previously scheduled, every intervening invalidator or owner transfer, and
+its prepared final count and flags. The exclusions remain driver disabled,
+count below two, or any flag under `0x11b` set. Removing one reported spill does
+not prove bit `0x8` survives other mutations. Switching a selected spilled
+definition between store insertion and deletion also invalidates its actual
+owner. Conversely, a merge into a distinct scheduled receiver can preserve the
+receiver's bit under the conditions above. No general C spelling that removes
+these invalidations while leaving the remaining output unchanged is established.
+Source statements must also be bound to the surviving PCode list; frontend
+traversal and optimizer rewrites prevent equating those orders automatically.
+
 ## Established transformation inputs
 
 Allocation-dependent means that the exact condition uses assigned physical
