@@ -309,8 +309,12 @@ edges among the stack slots (func_0207680c: store #68 -> store #64 ->
 reload #68) and that schedule is the ROM's. `resched:` now tries a
 reschedule with each block's stack loads/stores kept in program order and
 says so when it gives the ROM's order exactly (both drafts; 3 of 77
-rescheduled blocks in the census sample). Why the narrow slots get those
-edges is not established.
+rescheduled blocks in the census sample). Why: a byte or halfword
+variable spilled as itself gets a word-wide spill store, which exceeds its
+size, so its alias falls back to the worst-case set and orders it against
+other stack accesses; with only the locals or only the parameters narrow,
+a word-sized temp is spilled instead and nothing changes
+([mwccarm-scheduler-memory.md](mwccarm-scheduler-memory.md)).
 
 Which source forms leave such a copy (2026-10-28, synthetic one-block
 functions, `-O4,p`; counted: pre-allocation pcode deleted later, and
