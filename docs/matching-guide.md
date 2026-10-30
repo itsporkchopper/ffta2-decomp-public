@@ -391,7 +391,7 @@ runs, so turn both off to stop it.
 
 - `b cond` loop entry: game code (main from 0x0201d9d0, overlays) was
   built without loop rotation: `for`/`while` under `#pragma
-  opt_rotateloops off` (6/6 rewrites matched; not 0x020415a0-0x020416c4
+  opt_rotateloops off` (not 0x020415a0-0x020416c4
   or ov013 SDK code at 0x02135db0+), or `goto cond; body: ...; cond:
   if (...) goto body;`. Top-tested (rotation off won't): `w: if
   (cond) { body; goto w; }` (func_0210337c). Mid-loop exit: `for (;;)
@@ -446,18 +446,18 @@ runs, so turn both off to stop it.
   and high pressure favors freeing registers. "Not ready yet" names the
   dependency (often a store that must follow a load in source order).
 - A block is scheduled again after allocation only if a later pass added
-  or deleted an instruction in it (spill code, a copy deleted because both
-  sides got the same register). `brief`'s resched line says per block
-  whether ours was and whether the other choice gives the ROM's order.
+  or deleted an instruction in it (spill code, a copy whose sides share a
+  register); `brief`'s resched line names the pass per block.
   Copies that get deleted come only from a store used as a call argument
   with a constant, parameter or call result (`f(8, o->b = 6, 1)`,
   func_ov011_0213f77c), a chained constant store (`o->c = o->b = 6`) or a
   parameter passed on; local copies and `k + 1` values never do
   (mwcc-regalloc.md).
-- The scheduler splits a long block by pcode count (sched lists the
-  blocks). Split at the wrong point: drop a copy (func_020f9f84) or add
-  raw pcode (`x0 = v3[0] = expr` chains, func_02034164; probe with dead
-  duplicate stores).
+- The scheduler splits a block at 100 pcodes (sched lists the blocks).
+  Split at the wrong point: drop a copy (func_020f9f84) or add raw pcode
+  (`x0 = v3[0] = expr` chains, func_02034164; probe with dead duplicate
+  stores); no loop, repeated nested casts: `optimization_level 3`
+  (func_0204f6c0).
 
 ### Store order and duplicated stores
 
@@ -745,12 +745,11 @@ runs, so turn both off to stop it.
 
 ### Stack layout and spills
 
-- Slot order (StackFrame.c's assign_locals_to_memory, checked on ARM):
-  passes by size, objects of at most 1, 2, 4, 8, ... 512 bytes, then the
-  rest; each pass takes the locals list in order (declared locals
-  last-declared first) from offset 0 up. So a smaller object sits lower
-  and the later-declared of two same-size locals sits lower. Spill slots
-  (registers that ran out) come first, one per spilled vreg in ascending
+- Slot order (checked on ARM): passes by size, objects of at most 1, 2,
+  4, 8, ... 512 bytes, then the rest; each pass takes the locals list in
+  order (declared locals last-declared first) from offset 0 up. So a
+  smaller object sits lower and the later-declared of two same-size locals
+  sits lower. Spill slots come first, one per spilled vreg in ascending
   vreg number: swap two spill slots by swapping the vregs' numbering.
   `python3 tools/xray.py slots FUNC` names each slot (variable, spilled
   vreg) and the ROM's offset for it.
@@ -789,8 +788,9 @@ runs, so turn both off to stop it.
   as s8 (func_ov003_021344f0); loaded fields' exact types (func_020c670c).
 - Stack traffic: a dead `str r0,[sp]` of a call result: `volatile` local
   plus a temp (`rr = f(); a0 = rr; o->f = rr;`); a stack param reloaded
-  after a call: `*(volatile s16 *)&d`; reloaded only when needed:
-  `m = *(volatile s32 *)&param;` before the loop.
+  after a call: `*(volatile s16 *)&d`; a stack loop bound loaded just
+  before a for/while: `m = e;` after the last call; before a do/goto loop:
+  `m = *(volatile s32 *)&e;` (mwccarm-optimization-level.md).
 
 ### Struct copies and by-value structs
 
