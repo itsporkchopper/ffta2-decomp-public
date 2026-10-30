@@ -275,9 +275,15 @@ static void dump_graph(void) {
 	}
 }
 
+void dump_unions(s32 n);
+
+/* buildinterferencegraph (0x50b5e0) runs the coalescer again on each
+ * coloring pass (0x50b5f4), from a fresh parent array (0x50ac50): its
+ * merges are dumped as U records too (pikmin lane 50: x[k++] counters). */
 void xray_build(void *proc) {
 	cur_proc = proc;
 	buildinterferencegraph(proc);
+	dump_unions(*(s32 *)0x63d00c);
 }
 
 s32 xray_color(u8 *pushed) {
@@ -697,11 +703,9 @@ void xray_statement(u32 weight) {
 #define used_vregs (*(s32 *)0x63d00c)
 #define first_vreg (*(s32 *)0x63a2bc)
 
-void xray_coalesce(void) {
-	s32 n = used_vregs, v, r;
-	int ran = n != first_vreg;
-	((void_t)0x50b610)();
-	if (!ran || !enabled() || !coalesce_parent)
+void dump_unions(s32 n) {
+	s32 v, r;
+	if (!enabled() || !coalesce_parent)
 		return;
 	for (v = 0; v < n; v++) {
 		for (r = v; coalesce_parent[r] != r && r >= 0 && r < n;)
@@ -714,4 +718,12 @@ void xray_coalesce(void) {
 			putc_('\n');
 		}
 	}
+}
+
+void xray_coalesce(void) {
+	s32 n = used_vregs;
+	int ran = n != first_vreg;
+	((void_t)0x50b610)();
+	if (ran)
+		dump_unions(n);
 }
