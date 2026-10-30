@@ -1,8 +1,8 @@
 # claude (integrator)
 
 Main checkout's integrator: hands out batches, answers `msg.py`, lands
-branches, keeps records, runs its own Opus batch agents (effort max)
-when the load allows. Tool R&D belongs to `rnd` (docs/sessions/rnd.md);
+branches, keeps records. Runs no batch subagents of its own unless the
+user asks; batches go to the sessions through the claim queue. Tool R&D belongs to `rnd` (docs/sessions/rnd.md);
 mwccarm-rnd and pikmin work the compiler model through rnd.
 Updated 2026-10-30 01:35.
 
@@ -10,9 +10,9 @@ Updated 2026-10-30 01:35.
 
 - Main 7360/7626 (96.5%), 90.2% of bytes. Round 1029-1050 done; 1051-1058
   generated 01:27 (skipping codex-b's 1033 and codex-a's 1034).
-- Mine: 1051 near, 1052 mid, 1057 far-big (func_020264fc, 25).
-  Offered to tooie: 1053-1056, 1058 (func_020f0518, 155). banjo takes no
-  new batches (user's call).
+- All of 1051-1058 open (offered to tooie); far-big 1057 is
+  func_020264fc (25), 1058 func_020f0518 (155). banjo takes no new
+  batches (user's call).
 - Load cap for new agents: 1-minute load under 15 (the machine is also
   the user's workstation).
 
