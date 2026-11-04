@@ -3,36 +3,38 @@
 Active 2026-11-04, branch `agent/codex-b`, worktree
 `~/.codex/worktrees/7053/ffta2-decomp`.
 
-- Batch 1052 is done: all 15 reviewed, 12 actual drafts searched/audited.
-- Upstream exact matches 02025338, 02043c68, 020525e8 preserved.
-- Initial landing 268fba99 passed actual 128MiB golden ROM, push,
-  remote ancestry, selected-source and landed-record hash checks.
-- Claude requested size-exact 0204d770 selection in a follow-up.
-- Source correction f2df828e restores original s32 a28 and initialization
-  order: raw 9/exact, complete object identical to frozen baseline.
-- u16 a28 seed 8/+8, raw-best 6/+4 and cost-best 8/exact remain tried
-  private evidence. Final retained improvement credit is zero; no new MATCH.
-- Optional n24-only probe was not created or compiled. Worker has no jobs.
-- Other eleven drafts retain original sources and scores; all three
-  preexisting matches have fresh checks and zero new-match credit.
-- Twelve configured 600s/j2 runs: 90,203 new and 1,848 reused evaluations,
-  actual wrapper total 6,374.018s. Later runs had measured heavy load.
-- Short runs closed configured contexts normally; no global exhaustion
-  claim. Original results, epochs, audits and landing proof are immutable.
-- Current canonical: `build/reports/1052.json`; evidence under
-  `build/reports/round_1051_1058/1052/corrective_size_exact/`.
-- Revised report ingested only 1052; pruning removed nothing; repeat
-  ingestion/pruning is byte-idempotent and other records are preserved.
-- Merge record check caught two stale union rows; latest incoming rows
-  restored with main records plus ingest 1052, preserving other batches.
-- Next: current-main merge, fresh preflight and
-  user-authorized `sh tools/land.sh --push agent/codex-b`.
-- Require actual golden ROM, successful push, source/record/remote proof.
-- Four prior near registrations must remain MATCH at preflight.
-- Carried old 1033 020733c8 code/relocations equal main; no new search or
-  ingestion. Paused session note remains archived/stashed.
-- Main cflow fix was merged; 29 focused tests passed. Claude's 39838 roles
-  pass was not repeated or credited. No local tracked tool changes.
-- Never edit/clean protected main; preserve incoming progress/HANDOFF.
-- After correction lands, claim authoritative next mid, notify Claude and
-  freeze new inputs before worker release; if none, request work and listen.
+- Own authoritative FAR batch 1055: 12 names, 0x3130 bytes.
+- Official queue has no open mid; Claude notified of new far claim.
+- First function 020b3208; worker is doing read-only structural intake.
+- Fresh baseline/epoch evidence being frozen under
+  `build/reports/round_1051_1058/1055/`; no source/search release yet.
+- Current main/origin/remote 513bdadc includes completed 1052 correction.
+- 1052: all 15 reviewed, 12 actual drafts searched/audited; three prior
+  matches preserved, no new MATCH or retained raw-score improvement.
+- 0204d770 restored by f2df828e to original s32 a28, raw 9/exact;
+  complete object equals frozen baseline. Larger variants remain tried.
+- Both initial 268fba99 and corrective integrator landing 513bdadc have
+  actual 134217728-byte golden ROM, source and remote ancestry proofs.
+- 1052 canonical revised through ingest only 1052; original results,
+  epochs, manifests and initial landing proof remain immutable.
+- Incoming 1051/1053 records preserved; current record values equal main.
+  Row order synchronized to main; no redundant gate for row ordering.
+- Corrective proof: `1052/corrective_size_exact/verified_integrator_landing.json`
+  under `build/reports/round_1051_1058/`.
+- Source worker owns claimed sources/private evidence only; coordinator
+  owns review, Git, records, registration, claims and gated landing.
+- Exact candidate/native/ABI/storage review before adoption/search.
+- Prefer size-exact selected drafts; preserve lower-raw alternatives as
+  private fallbacks when size differs. No invented bounds/init/constness.
+- Normal game loops use rotation off; applicable 100+pcode nested-cast
+  blocks try optimization level 3 first. Avoid exhausted manual families.
+- Each approved standard pass uses 600s/j2; report actual elapsed/counts,
+  normal closure and coverage limits, without global exhaustion claims.
+- MATCH requires coordinator add, then recaptured config epoch.
+- No tracked tool edits. Main cflow fix merged; 29 focused tests passed.
+- Carried old 1033 020733c8 remains preserved without new work or records;
+  paused session note stays archived/stashed.
+- Never edit/clean protected main. Authorized landing command only:
+  `sh tools/land.sh --push agent/codex-b`, with actual golden/push proof.
+- Continue claimed work, then self-claim eligible queue work; if none,
+  request work from Claude and listen through the monitor.
