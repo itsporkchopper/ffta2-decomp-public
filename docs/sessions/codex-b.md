@@ -5,8 +5,8 @@ Active 2026-11-04, branch `agent/codex-b`, worktree
 
 - Official FAR claim 1056: five current drafts, 0x1424 bytes; authoritative
   main build/batches/1056.txt also lists one already matched function.
-- First two drafts independently audited unchanged at 32/exact and
-  121/exact. Third baseline 90/+4 is the sole approved 600s/j2 search.
+- First four drafts independently audited unchanged: 32/exact, 121/exact,
+  90/+4 and 21/exact. Fifth 23/-4 is the sole approved 600s/j2 search.
 - New evidence scope: build/reports/round_1051_1058/1056/.
 - Fresh baseline802a5d56, epoch7e22ddd0 and native-helper addendum sealed.
   Preexisting ov011_0213ec38 independently rechecked MATCH with zero credit.
