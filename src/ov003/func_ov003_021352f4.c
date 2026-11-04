@@ -180,9 +180,10 @@ jc:
     goto kc;
 kb:
     {
-        Q *q = data_ov003_0213f0a0->a254[j];
+        G *fresh_g = *(G *volatile *)&data_ov003_0213f0a0;
+        Q *q = fresh_g->a254[j];
         j++;
-        q->f4c = data_ov003_0213f0a0->f1c0->f4c;
+        q->f4c = fresh_g->f1c0->f4c;
         q->f44 = data_ov003_0213f0a0->f1c0->f44;
     }
 kc:

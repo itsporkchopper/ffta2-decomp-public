@@ -3,33 +3,33 @@
 Active 2026-11-04, branch `agent/codex-b`, worktree
 `~/.codex/worktrees/7053/ffta2-decomp`.
 
-- Batch 1052: all 15 entries reviewed; 12 actual drafts searched/audited.
-- Upstream matches 02025338, 02043c68, 020525e8 preserved, zero new credit.
-- Only changed draft: 0204d770 raw 9/exact to 6/+4, still NO MATCH.
-  Source commit `68e186f7`: u16 a28 and reordered n24 initialization.
-- Credit: one historical recovery point plus two new raw-score points.
-- Independent native entry-state proof, exact remaining code/pool and
-  all 43 relocations preserve frame, partial storage and call payloads.
-- Other 11 drafts remain unchanged: 0202d250=7, 02031dbc=7,
-  02035660=7/+4, 02039838=8, 020437f0=16, 020455fc=8, 0204af24=8,
-  0204e4ac=12, 02051794=7, 0205a7ac=7, 020ff458=13.
-- Canonical `build/reports/1052.json` binds all selected sources/audits.
-  Private evidence: `build/reports/round_1051_1058/1052/`.
-- Twelve configured 600s/j2 runs: 90,203 new and 1,848 reused evaluations;
-  actual wrapper total 6,374.018s. Later runs had measured heavy load.
-- Short runs closed configured contexts normally; no global exhaustion
-  claim. Sealed reporting errata retain exact times and evaluation counts.
-- Source worker is idle with no owned jobs; coordinator owns integration.
-- Main 589bf654 merged at ef32c16a; 29 focused cflow tests passed.
-  Claude's 120s 39838 roles pass was not repeated or credited.
-- Four prior near registrations preserved; fresh checks required at gate.
-- Carried old 1033 020733c8 equals main code/relocations; no re-ingestion
-  or new search. Paused session note remains archived/stashed.
-- Ingested only 1052; prune removed nothing. Repeated ingestion/pruning
-  is byte-idempotent; other attempt rows and batch notes are preserved.
-- Next: docs commit and claim completion, merge current main and preflight.
-- Authorized `sh tools/land.sh --push agent/codex-b`; require actual
-  golden 128MiB ROM hash, successful push and remote ancestry proof.
-- Never edit/clean protected main; preserve incoming progress/HANDOFF.
-- After landing self-claim eligible work, notify Claude and freeze anew;
-  if none, request work from Claude and listen through the monitor.
+- Batch 1058 complete: func_020f0518 independently retained 155/+4,
+  source 65967b6f and whole object d5e6ccb3 unchanged; zero new credit.
+- Canonical 1058.json sealed 63df2663, selected manifest 5e110677 under
+  build/reports/round_1051_1058/1058/. All 48 evidence-manifest entries checked.
+- One configured 1800s/j2 pass measured 1801.480306s, 20432 new/0 reused,
+  normal exit 1/done; bounded contexts, not global exhaustion.
+- Model predicted 153 with scheduling caveat; staging actually 398/+20
+  and frame 432 vs native 424 shifted unknown storage, so rejected.
+- Preserve unwritten ox/oy, SA.h paths, opaque fourth V4 word and all
+  native partial-object/call/ABI timing; no capacity/init/disjoint guesses.
+- Baseline 443d999d, epoch 87a23abd/addendum 3bd1c0b6 and scope 0fde0f11 sealed.
+  BOTH actual interpreters/real executables/framework libraries hashed
+  and identified before worker activity, then rechecked at final.
+- Ingested only 1058, prune removed nothing; repeat byte-idempotent,
+  nonowned rows/other batch notes preserved. Source worker idle, no jobs.
+- Gate evidence is 1058/final_gate/{preflight,launch,completion,
+  verified_landing}.json. Require successful actual golden 128MiB ROM,
+  push, refs/ancestry and source/config/record blobs before next work;
+  inspect these proofs before repeating any gate.
+- Next: official next claim; if none, request Claude work and listen with
+  monitor active. Never generate batches or start unclaimed functions.
+- 1057 gate f7441631 retained 25/exact, zero credit; canonical 9183d341.
+  Original interpreter prelaunch gap remains honestly qualified in its
+  sealed companions/round-root erratum. No historical artifacts rewritten.
+- 1056 gate fc804e9e zero new credit; 1055 gate b043fe5c delivered one MATCH,
+  648 bytes and 44 new raw points. 1052 correction/old 1033 archives intact.
+- Never edit/clean protected main, config, HANDOFF or records by hand.
+  Official registration/ingestion/pruning only; source/docs separate.
+- Gate only explicitly authorized sh tools/land.sh --push agent/codex-b.
+- No tracked tools edits; Python 3.9/selftest required before any.

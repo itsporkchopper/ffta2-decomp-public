@@ -4117,6 +4117,21 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   alternatives when internal cost differs: raw 6/+4 was retained over
   cost-best 8/exact. Native prefix-state and exact body/pool/relocation
   proofs preserve storage/call payloads. Source-filename debug metadata
+  differences after copying were checked independently. Size-exact
+  follow-up after initial landing 268fba99: restore func_0204d770 to
+  original s32 a28, raw 9/exact. The u16 a28 variants (seed 8/+8, raw-best
+  6/+4 and cost-best 8/exact) are tried evidence, with zero retained
+  improvement credit. Three preexisting matches remain preserved; no new
+  MATCHes; final total raw score 109. All twelve configured 600s/j2 search
+  results and their original epochs remain sealed: 90203 new, 1848 reused
+  evaluations, 6374.018 actual wrapper seconds. Short runs closed
+  configured contexts normally; no global exhaustion claim. Later passes
+  document measured high-load coverage limits. The optional s32-a28
+  n24-only probe was not created or compiled; only a read-only brief
+  completed before that path was closed. Original native
+  entry-state/body/pool/43-relocation proofs and all larger alternatives
+  remain archived. The current restored complete object equals the frozen
+  size-exact baseline.
   differences after copying were checked independently.
 - Batch 1051 (near, 0/14): No new matches, improvements or source edits:8
   original valid baselines retained at4/4/4/3/3/2/4/4 aligned score;486b0
@@ -4146,3 +4161,51 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   extraobserverwrites. Evidence and exact runtime/tool/source hashes/PID
   closures: build/reports/codex_a_1053_work. Seed validity alone never
   authorizes final outputs. No exhaustive compiler-space claim.
+- Batch 1055 (far, 1/12): One new MATCH: func_020b3208, 648 bytes, by
+  three declaration-pair swaps restoring native stack locations. It was
+  registered and golden-ROM landed at efb42d13. Frozen batch raw total 713
+  to 669: 43 new points from this MATCH plus one from func_ov003_021352f4,
+  zero historical recovery credit. The ninth draft adds one native
+  G-pointer read with a fresh holder shared by destination and first
+  source, then retains the post-store reload. Its 60-byte loop is
+  native-identical at -4; full-function frame/spill mismatch remains, so
+  it is still unregistered at raw 103/-4. All other ten sources remain
+  frozen baselines. One MATCH required no search. Eleven standard passes
+  requested 600s/j2 each: 127217 new, 1723 reused evaluations; actual
+  wrapper total 4218.250s. Early configured-context closure is not global
+  exhaustion; no padded or duplicate runs. Preserve stronger
+  exact-size/lower-raw alternatives privately when rankings differ. All
+  candidates received ABI, alias/event and partial-storage review before
+  adoption.
+- Batch 1056 (far, 1/6): Six authoritative entries include preserved
+  upstream MATCH ov011_0213ec38; it earns no new match/points credit. Five
+  current drafts reviewed with exact input epochs, source/object/native
+  audits, ABI/value-domain/partial-storage checks. Frozen raw total 287 to
+  287: 0 new points, 0 historical recovery. All private/rejected
+  alternatives and stronger fallbacks preserved; no invented bounds,
+  initialization or alias independence. Five configured default 600s/j2
+  passes measured 1056.690s total, 32642 new/5762 reused evaluations.
+  Normal early context closure is not global exhaustion; no padding or
+  duplicate manual families.
+- Batch 1057 (far-big, 0/1): One large function independently reviewed
+  against full current Ghidra/native ASM, prior histories and all 66 call
+  ABI sites. Frozen raw total 25 to 25: 0 new points and 0 historical
+  recovery. One standard pass requested 1800s/j2 and measured 1801.613s,
+  24669 new/5 reused evaluations. Normal configured-context closure is not
+  global exhaustion; no padding or duplicate historical families. Runtime
+  provenance limitation: the initial epoch hashed coordinator Python 3.14;
+  actual worker CLT Python 3.9 executable/framework content was first
+  captured after launch. Separate hashes/stats were rechecked at final,
+  and selected whole-object reproduction is exact across interpreters.
+  Sealed run evidence is unchanged; this is not retroactive prelaunch
+  hashing.
+- Batch 1058 (far-big, 0/1): One large function reviewed against complete
+  current Ghidra/native ASM, prior histories and 48 call ABI sites. Frozen
+  raw total 155 to 155: 0 new points and 0 historical recovery. One
+  standard pass requested 1800s/j2 and measured 1801.480s, 20432 new/0
+  reused evaluations. Bounded configured contexts, not global exhaustion;
+  no padding or obsolete-seed replay. Both actual coordinator/worker
+  interpreters, resolved executables and runtime libraries were hashed and
+  identified before worker activity; full epoch/runtime identity rechecked
+  at final. Partial storage and native output/frame/callback timing remain
+  explicit adoption constraints.
