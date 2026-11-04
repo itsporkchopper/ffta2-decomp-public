@@ -7,9 +7,9 @@ Active 2026-11-04, branch `agent/codex-b`, worktree
   Authoritative main build/batches/1060.txt is read only.
 - New evidence: build/reports/round_1059_1066/1060/.
   Runtime-complete baseline 5f370994/epoch 4c6bf4c8/addendum 64a251ad sealed.
-- First 0202d250 current 600s/j2 pass completed 7/exact (26464 new/662 reused),
-  awaiting sealed READY/independent audit; no source changes. Second intake
-  is read only, no next search released.
+- First 0202d250 independently audited unchanged 7/exact; actual 600.502s,
+  26464 new/662 reused. Second 02031dbc is sole 600s/j2 search, session 38381
+  /group 48639; no source changes. Immediate READY/audit required on closure.
 - Several functions are prior 1052 drafts. Preserve sealed histories and
   try genuinely new counts/scheduling/what-if/guide levers; do not blindly
   replay exhausted families or re-ingest old reports. Current MID default
