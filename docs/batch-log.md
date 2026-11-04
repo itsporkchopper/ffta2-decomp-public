@@ -4149,3 +4149,15 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   produced no gain; novelty notestablished and excluded from
   primarycoverage. Evidence/caller-domain/ABI/alias/MMIO/unwritten proofs
   and PID/hash/runtime closures remain undercodex_a_1051_work.
+- Batch 1053 (mid, 0/3): No new matches, improvements or source edits. Two
+  original valid baselines retained at5/10, both exact size; third entry
+  ov008_021389e8 already registered and freshlyMATCH, no newcredit. Parent
+  verified all3source hashes/scores/checks. 40319 evaluator-new/0reused
+  across two configured600s sweeps. ov007 actual600.488337875s
+  normalbudget closure; ov009569.652938292s natural exhaustion.
+  Independent seed audits plus hash-bound whole
+  weighted/raw/native/callee/alias/unwritten proofs; no repeatroles,
+  supplemental/reserve runs, narrow inputs, speculative extents/const or
+  extraobserverwrites. Evidence and exact runtime/tool/source hashes/PID
+  closures: build/reports/codex_a_1053_work. Seed validity alone never
+  authorizes final outputs. No exhaustive compiler-space claim.

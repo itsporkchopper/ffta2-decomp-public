@@ -23,7 +23,9 @@ Active 2026-11-04, branch `agent/codex-b`, worktree
   `build/reports/round_1051_1058/1052/corrective_size_exact/`.
 - Revised report ingested only 1052; pruning removed nothing; repeat
   ingestion/pruning is byte-idempotent and other records are preserved.
-- Next: corrective docs commit, current-main merge, fresh preflight and
+- Merge record check caught two stale union rows; latest incoming rows
+  restored with main records plus ingest 1052, preserving other batches.
+- Next: current-main merge, fresh preflight and
   user-authorized `sh tools/land.sh --push agent/codex-b`.
 - Require actual golden ROM, successful push, source/record/remote proof.
 - Four prior near registrations must remain MATCH at preflight.
