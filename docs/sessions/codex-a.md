@@ -1,7 +1,7 @@
 # Codex A
 
 - Worktree: ../ffta2-decomp-codex-a; branch: agent/codex-a.
-- Active claim1054 (far),11 unmatched,0x3830bytes; preflight next.
+- Active claim 1054 (far), 11 unmatched, 0x3830 bytes; workers running.
 - 1053 complete, ingested and claim done: two unchanged drafts, no new matches.
 - Final scores ov007_0213a70c5 / ov009_0213456c10, both exact size.
 - ov008_021389e8 preexisting registered; parent freshly MATCH, no new credit.
@@ -16,7 +16,10 @@
 - 1051 records91fc86bb landed byClaude; no gains,8retained+6preexistingMATCH.
 - Existing workers use6.1SolHigh; private candidates/proofs only.
 - Root sole tracked writer; registration only freshMATCH via match.py add.
-- Next: clean compiler boundary, merge latestmain, messages/brief/attempts/board.
+- Latest main/origin merged at clean boundary; frozen manifest codex_a_1054_work/baseline.json.
+- 1054 first: 26fa0/3f708/45218/508f0; middle: 5691c/65780/71d24.
+- 1054 last: 72ffc/866b4/a42d0/a88d8; preexisting b2ff0 freshly MATCH.
+- Next: review private proposals, copy only proved gains, report/ingest/claim done.
 - Avoid prior exhausted source/roles families; only concrete novel grounded seeds.
 - Inbox monitorPID11390/session29843 active, shared cursor untouched.
 - No full build or push here; Claude lands with ROM SHA-1 gate.
