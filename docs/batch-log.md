@@ -4238,3 +4238,22 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   Caller-local range proof preserves incoming widths, stack history and
   callback behavior; baseline wins tie. All jobs closed.
   Evidence:build/reports/codex_a_1059_work.
+- Batch 1061 (mid, 2/15): Two new registered matches: func_0209c930
+  (0x124,8->0) and func_020c4364 (0x5b0,9->0), total1748bytes. Paired
+  native-proven producer/local/consumer types restore allocation/spill
+  alias scheduling; initial read order also matters in9c930. Unknown
+  incoming widths unchanged. Independent whole
+  source/native/domain/physical-slot audit and parent freshMATCH checks
+  bind exact adopted hashes. Thirteen other frozen baselines retained
+  unchanged, all exact size. Five configured600s sweeps
+  evaluated18752new/0cached; successful closures5.216992875s
+  and3.446276958s; remaining three exhausted budget without gains. Ten
+  functions closed focused diagnostic exhaustion without repeated sweeps.
+  No supplemental runs, recursive best rounds or size regressions
+  retained. Parent verified all15source hashes/scores/checks. Full
+  contracts, exceptional and unwritten-slot evidence, exact
+  tool/seed/runtime hashes and PID closures under
+  build/reports/codex_a_1061_work. All worker jobs closed. Sources
+  committed2bffed48; full ROM SHA-1 gate remains integrator
+  responsibility. Verified recipe condensed into matching-guide within
+  existing budget.

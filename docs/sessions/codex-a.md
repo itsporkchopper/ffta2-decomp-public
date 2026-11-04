@@ -1,28 +1,25 @@
 # Codex A
 
 - Worktree: ../ffta2-decomp-codex-a; branch: agent/codex-a.
-- Active claim 1061 (mid): fifteen unmatched, 0x6494 bytes; three workers auditing.
-- Latest merged main/origin132a0922; clean compiler boundary before next work.
-- 1059 complete, ingested and claim done: eight unchanged drafts, no new matches.
-- Scores4/4/4/3/3/2/4/4;486b0 size+4, others exact size.
-- All eight original source hashes/scores/checks freshly parent verified.
-- Canonical build/reports/1059.json; private evidence codex_a_1059_work.
-- Updated xray/cflow diagnostics audited; seven no-new-seed, no repeated search.
-- New743ac paired-byte ABI spelling passed independent whole/native review.
-- One configured600s search naturally exhausted433.290253292s,19833new/0cached.
-- Final weighted/raw equals approved seed8badaded; native output equals baseline.
-- Baseline wins tie; all jobs closed; no source/config changes.
-- 1054 records7911eff1 ready forClaude; eleven unchanged drafts,172979new.
-- Coordinator rejected a42d0 85/-40 against86/-4; private tried evidence only.
-- Worker preference:6.1SolHigh; private candidates/proofs only.
-- Root sole tracked writer; register only freshMATCH with match.py add.
-- Frozen manifest: build/reports/codex_a_1061_work/baseline.json.
-- First scope: 8b840/8d128/951fc/970d8/9a46c; middle: 9c930/a6fd4/aa33c/b3684/b3cf8.
-- Last scope: c4364/d1e80/de878/e91e8/eaafc; private worker proposals only.
-- Next: review offers, adopt only proved gains, report/ingest and claim done.
-- Novel grounded seeds only; no exhausted roles, reserve or recursive sweeps.
-- Preserve full domains, aliases, callbacks/MMIO, exceptional/unwritten behavior.
-- Larger size gaps do not count as gains for marginal raw aligned score changes.
+- Active claim 1062 (mid): eleven unmatched, 0x2908 bytes; preflight next.
+- 1061 complete, ingested and claim done: two new registered MATCH functions.
+- Source commit2bffed48: 0209c930 (0x124) and 020c4364 (0x5b0), total1748bytes.
+- Exact source hashes and whole native/ABI/domain/physical-slot proofs verified.
+- Independent audit: codex_a_1061_work/worker_first/independent_audit/audit.json.
+- Thirteen other drafts retained unchanged, all exact size.
+- Five single sweeps:18752new/0cached; ten no-search diagnostic exhaustions.
+- Successful early closures5.217s and3.446s; three budget closures, no gains.
+- Canonical build/reports/1061.json; parent_final validates all15hashes/scores/checks.
+- Paired proven producer/local/consumer widths fix spill alias scheduling.
+- Verified recipe condensed into guide at49998bytes; docbudget passes.
+- All worker/search PIDs closed, no supplemental rounds.
+- Claude landed1054/1059records through d5698954; main132a0922 last merged.
+- Next: commit1061docs, merge latestmain, freeze1062manifest and assign workers.
+- Always take queued work; if empty, messageClaude and wait for assignments.
+- Worker preference6.1SolHigh; private candidates/proofs only.
+- Root sole tracked writer; register only freshMATCH via match.py add.
+- Preserve full domains, aliases, observers, exceptions and unwritten stack history.
+- No size regressions for marginal raw gains; baseline wins ties.
 - Inbox monitorPID90525/session82093 active; shared cursor untouched.
 - No full build or push here; Claude lands with ROM SHA-1 gate.
 - HANDOFF integrator-owned; overwrite this note, at most40lines.
