@@ -1,3 +1,4 @@
+#pragma opt_rotateloops off
 #pragma opt_lifetimes off
 #include "types.h"
 typedef enum { K_MIN=(-2147483647-1), K_MAX=2147483647 } K;
@@ -36,10 +37,10 @@ extern void func_ov003_0213c898(N *n, s32 arg);
     }
 
 void func_ov003_0213ca88(s32 a0, s32 a1, s32 mode, s32 off) {
+    signed long i;
     E *e;
-    s32 n;
-    s32 i;
     K k;
+    s32 n;
     N *p;
     Pl *pool;
     pool = (Pl *)(data_ov003_0213f0a0 + 0x2de0);
@@ -74,7 +75,7 @@ mb:
     if (k == 0) goto next;
     if (func_ov003_0213c4f8(e[i].a, e[i].b, mode, -1) == 0) goto next;
     if (a0 == e[i].a) {
-        {          p = &pool->nodes[pool->cnt];          k = 0;          goto node_a_cond;      a2:          p->kid[k] = 0;          k++;      node_a_cond:          if (k < 8) goto a2;          p->parent = 0;          p->flag = 0;          pool->cnt = (s32)((u32)pool->cnt + 1u);          p->b2 = e[i].b;          p->id = i;          k = 0;          goto a3;      a4:          if (pool->nodes[0].kid[k] == 0) { pool->nodes[0].kid[k] = p; goto next; }          k++;      a3:          if (k < 8) goto a4;      }
+        {          p = &pool->nodes[pool->cnt];          k = 0;          goto node_a_cond;      a2:          p->kid[k] = 0;          k++;      node_a_cond:          if (k < 8) goto a2;          p->parent = 0;          p->flag = 0;          pool->cnt = (s32)((u32)pool->cnt + 1u);          p->b2 = e[i].b;          p->id = i;          k = 0;          goto a3;      a4:          if (pool->nodes[0].kid[k] == 0) { pool->nodes[0].kid[k] = p; goto next; }          k++;      a3:          if (!(k < 8)) goto next; goto a4;      }
     } else if (a0 == e[i].b) {
         {          p = &pool->nodes[pool->cnt];          k = 0;          goto b1;      b2:          p->kid[k] = 0;          k++;      b1:          if (k < 8) goto b2;          p->parent = 0;          p->flag = 0;          pool->cnt = (s32)((u32)pool->cnt + 1u);          p->b2 = e[i].a;          p->id = i;          k = 0;          goto b3;      b4:          if (pool->nodes[0].kid[k] == 0) { pool->nodes[0].kid[k] = p; goto next; }          k++;      b3:          if (k < 8) goto b4;      }
     }

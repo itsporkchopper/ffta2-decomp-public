@@ -13,7 +13,9 @@ it, then copy it into src/ yourself.
 
 Modes, in the order they run:
   pragma  file-level `#pragma opt_X off` sets of size 0-3 over the five
-          pragmas in use, plus the draft's own set with one added or removed;
+          pragmas in use, plus the draft's own set with one added or removed,
+          opt_rotateloops / opt_optimizenonregaccess off alone or on the
+          draft's set, each also with `#pragma optimization_level 2` first;
           the best few sets are kept and every later mode runs under each
   type    per local: u8/s8/u16/s16/u32/s32, repeated until nothing
           improves. Only plain scalar locals declared once, one per
@@ -146,6 +148,17 @@ import searchhist  # noqa: E402
 
 PRAGMAS = ["opt_strength_reduction", "opt_lifetimes", "opt_propagation",
            "opt_loop_invariants", "opt_common_subs"]
+# Tried one at a time on top of the draft's set and alone: loop rotation
+# (a test copied before for/while bodies) and the single-exit loop block
+# (pikmin, 2026-10-29: two of the eight options level 2 turns off).
+PRAGMAS_ALONE = ["opt_rotateloops", "opt_optimizenonregaccess"]
+# Every pragma set is also tried with this (func_020d1020 matched with it:
+# loop counters stay named locals; 1 of 108 drafts matched in a sweep). It
+# re-runs the option initializer, overwriting opt_* pragmas before it, so it
+# is written first. Level 3 (the eight options on, level 2's two un-pragma'd
+# changes) is tried on the draft's set and alone.
+LEVEL = "optimization_level 2"
+LEVEL3 = "optimization_level 3"
 INT_TYPES = ["u8", "s8", "u16", "s16", "u32", "s32"]
 # Full-width respellings for the wide mode; {E} becomes a unique enumerator prefix.
 WIDE_TYPES = {
@@ -1018,13 +1031,14 @@ def split_decls(lines: list[str], body: tuple[int, int]) -> list[str]:
     return out
 
 
-PRAGMA_RE = re.compile(r"\s*#pragma\s+opt_\w+\s+(off|on|reset)\s*$")
+PRAGMA_RE = re.compile(r"\s*#pragma\s+(opt_\w+\s+(off|on|reset)|optimization_level\s+\d+)\s*$")
 
 
 def set_pragmas(lines: list[str], def_idx: int, offs: list[str]) -> tuple[list[str], int]:
-    """Replace file-level opt_* pragmas before the definition with `offs`,
-    placed where the draft had its first one (else after the last
-    #include, else just before the definition)."""
+    """Replace file-level opt_* and optimization_level pragmas before the
+    definition with `offs` (opt_X names turned off, or LEVEL), placed
+    where the draft had its first one (else after the last #include, else
+    just before the definition)."""
     head = lines[:def_idx]
     first = next((i for i, l in enumerate(head) if PRAGMA_RE.match(l)), None)
     if first is None:
@@ -1033,16 +1047,19 @@ def set_pragmas(lines: list[str], def_idx: int, offs: list[str]) -> tuple[list[s
     before = [l for l in head[:first] if not PRAGMA_RE.match(l)]
     after = [l for l in head[first:] if not PRAGMA_RE.match(l)]
     tail = [l for l in lines[def_idx:] if not re.match(r"\s*#pragma\s+opt_\w+\s+reset\s*$", l)]
-    new_head = before + [f"#pragma {p} off" for p in offs] + after
+    levels = [f"#pragma {p}" for p in offs if p.startswith("optimization_level")]
+    new_head = before + levels + [f"#pragma {p} off" for p in offs
+                                  if not p.startswith("optimization_level")] + after
     return new_head + tail, len(new_head)
 
 
 def current_pragmas(lines: list[str], def_idx: int) -> list[str]:
     out = []
     for l in lines[:def_idx]:
-        m = re.match(r"\s*#pragma\s+(opt_\w+)\s+off\s*$", l)
-        if m and m.group(1) not in out:
-            out.append(m.group(1))
+        m = re.match(r"\s*#pragma\s+(opt_\w+)\s+off\s*$", l) or \
+            re.match(r"\s*#pragma\s+(optimization_level\s+\d+)\s*$", l)
+        if m and " ".join(m.group(1).split()) not in out:
+            out.append(" ".join(m.group(1).split()))
     return out
 
 
@@ -1194,6 +1211,10 @@ class Search:
         sets.append(cur)
         sets += [cur + [p] for p in PRAGMAS if p not in cur]
         sets += [[q for q in cur if q != p] for p in cur]
+        sets += [cur + [p] for p in PRAGMAS_ALONE if p not in cur] + [[p] for p in PRAGMAS_ALONE]
+        sets += [s + [LEVEL] for s in sets if not any(q.startswith("optimization_level") for q in s)]
+        base = [q for q in cur if not q.startswith("optimization_level")]
+        sets += [base + [LEVEL3], [LEVEL3]]
         uniq = {}
         for s in sets:
             uniq.setdefault(tuple(sorted(s)), s)
@@ -2861,6 +2882,9 @@ class Search:
                 else:
                     order.insert(j, order.pop(i))
                     what = f"move declaration {order[j]}"
+                inits = m.init_names()
+                if [n for n in order if n in set(inits)] != inits:
+                    return None     # an initializer may read a variable declared above it
             elif r < 0.84:
                 if "moves" not in c:
                     c["moves"] = self.moves(cur_text)

@@ -30,7 +30,7 @@ extern s32 _s32_div_f(s32, s32);
 extern s32 func_02090f08(void);
 extern void *func_02090f8c(void);
 extern s32 func_02090f60(void);
-extern u32 func_020d70e0(Cr *, u32);
+extern u16 func_020d70e0(Cr *, u32);
 extern Q *func_01ffa034(Q *, void *, s32, Q *);
 
 #define W(a, v) (*(vu32 *)(a) = (v))
@@ -39,11 +39,10 @@ extern Q *func_01ffa034(Q *, void *, s32, Q *);
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
+#pragma opt_propagation off
 void func_020d52e0(S *s)
 {
     s16 rc[4];
-    u32 c3;
-    Q *o;
     Q *oe;
     Q out[20];
     s16 sx;
@@ -61,11 +60,12 @@ void func_020d52e0(S *s)
     u32 ybl;
     Q q;
     s32 limx;
+    u16 c3;
     s32 limy;
     u32 xl;
     u32 yal;
     s16 xx;
-    u32 col;
+    u16 col;
     u32 xrl;
     u32 w0;
     u32 w1;
@@ -73,6 +73,7 @@ void func_020d52e0(S *s)
     u32 w2;
     u32 w3;
     Cr *cr;
+    Q *o;
 
     if (s->f84 == 0) {
         return;
@@ -113,7 +114,7 @@ void func_020d52e0(S *s)
         if (m < a) {
             a = (s32)((u32)sc * (u32)m);
         } else {
-            a = a * sc;
+            a = (s32)((u32)sc * (u32)a);
         }
         sc = a / 4096;
         limx = _s32_div_f(0x101000, sc);
@@ -125,7 +126,7 @@ void func_020d52e0(S *s)
     W(0x4000440, 2);
     W(0x4000444, 0);
     W(0x40004a8, 0x20000000);
-    W(0x40004a4, ((s->fl.f4 ? 0x8000 : 0) | ((r4->f8 << 4) | 0xc0)) | (alpha << 16));
+    W(0x40004a4, ((s->fl.f4 ? 0x8000 : 0) | ((r4->f8 * 16) | 0xc0)) | (alpha << 16));
     func_0208fac0(&sx, &sy);
     xx = sx;
     xr = (s16)(xx + limx);
@@ -134,7 +135,8 @@ void func_020d52e0(S *s)
     i = 0;
     goto oc;
 ob:
-    ya = s->h12 + ((s32)((u32)wd * s->h4a[i]) >> 12);
+    ya = (s32)((u32)wd * s->h4a[i]) >> 12;
+    ya = s->h12 + ya;
     yb = s->h12 + ((s32)((u32)wd * s->h4a[i + 1]) >> 12);
     if (i != 0 && i != n - 2) {
         if (yb <= sy) goto nx;
@@ -143,27 +145,27 @@ ob:
     if (func_02090f08() == 0) {
         W(0x4000500, 1);
         col = func_020d70e0(cr, s->h5a[i]);
+        yal = (u32)(u16)(s16)ya << 16;
         xl = (u16)xx;
-        yal = (u16)(s16)ya;
-        w0 = (yal << 16) | xl;
+        w0 = yal | xl;
         W(0x4000480, col);
         W(0x400048c, w0);
         W(0x400048c, 0);
         col = func_020d70e0(cr, s->h5a[i + 1]);
-        ybl = (u16)(s16)yb;
-        w1 = (ybl << 16) | xl;
+        ybl = (u32)(u16)(s16)yb << 16;
+        w1 = ybl | xl;
         W(0x4000480, col);
         W(0x400048c, w1);
         W(0x400048c, 0);
         col = func_020d70e0(cr, s->h5a[i + 1]);
         xrl = (u16)xr;
-        w2 = (ybl << 16) | xrl;
+        w2 = ybl | xrl;
         W(0x4000480, col);
         W(0x400048c, w2);
         W(0x400048c, 0);
         col = func_020d70e0(cr, s->h5a[i]);
-        w3 = (yal << 16) | xrl;
         W(0x4000480, col);
+        w3 = yal | xrl;
         W(0x400048c, w3);
         W(0x400048c, 0);
         if (i == 0 && ya > sy) {
@@ -183,9 +185,9 @@ ob:
             W(0x400048c, w1);
             W(0x400048c, 0);
             ybl = (u16)(s16)(sy + limy);
-            W(0x400048c, (ybl << 16) | (u16)xx);
+            W(0x400048c, (u16)xx | (ybl << 16));
             W(0x400048c, 0);
-            W(0x400048c, (ybl << 16) | (u16)xr);
+            W(0x400048c, (u16)xr | (ybl << 16));
             W(0x400048c, 0);
             W(0x400048c, w2);
             W(0x400048c, 0);
@@ -210,11 +212,11 @@ ob:
     q.s[3] = xr;
     q.s[7] = ya;
     c3 = col;
+    o = out;
     rc2 = func_02090f8c();
     oe = func_01ffa034(&q, rc2, func_02090f60(), out);
     W(0x4000500, 1);
     if (oe != out) {
-        o = out;
         do {
             j = 0;
             goto emit_check1;
@@ -241,10 +243,10 @@ ob:
         q.c[3] = c3;
         q.s[3] = xr;
         q.s[7] = sy;
+        o = out;
         rc2 = func_02090f8c();
         oe = func_01ffa034(&q, rc2, func_02090f60(), out);
         if (oe != out) {
-            o = out;
             do {
                 j = 0;
                 goto emit_check2;
@@ -273,10 +275,10 @@ ob:
         q.c[3] = col;
         q.s[3] = xr;
         q.s[7] = yb;
+        o = out;
         rc2 = func_02090f8c();
         oe = func_01ffa034(&q, rc2, func_02090f60(), out);
         if (oe != out) {
-            o = out;
             do {
                 j = 0;
                 goto emit_check3;

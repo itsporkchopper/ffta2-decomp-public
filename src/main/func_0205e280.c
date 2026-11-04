@@ -6,7 +6,7 @@ extern s32 func_020416a4(void *n);
 extern void *func_0205d820(void *o);
 extern u32 func_020b4e18(void *o, u32 k);
 extern void func_0205e1b4(void *n, u32 x);
-extern void func_0205def4(void *n, u32 x);
+extern void func_0205def4(void *n, s32 x);
 extern u32 func_020623ec(u32 o);
 extern u32 func_020b5424(u32 o, s32 k);
 extern s32 func_0205f014(void *s, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
@@ -62,13 +62,13 @@ void func_0205e280(u8 *self)
     u32 q;
     S *s;
     N *n;
-    s32 i;
+    s32 r7;
     u32 t;
     s32 nf;
+    s32 i;
     s32 rem2;
     s32 v;
     u8 a;
-    s32 r7;
     u8 b;
     u8 c;
     s32 nf2;
@@ -88,15 +88,15 @@ void func_0205e280(u8 *self)
     nf2 = (SS(self)->b1 == 0);
     t = func_0204925c();
     if (t % 60 < 30) {
-        SS(self)->b3 = 0;
-        i = 0;
+        *((u8 *)self + 0x26ad) &= ~8;
+        r7 = 0;
     } else {
-        SS(self)->b3 = 1;
-        i = 0x1f;
+        *((u8 *)self + 0x26ad) |= 8;
+        r7 = 0x1f;
     }
     q = func_0204925c();
     rem2 = q % func_020416a4(SS(self)->head);
-    v = i * SS(self)->cnt;
+    v = r7 * SS(self)->cnt;
     r7 = v / 31;
     if (r7 < 0) r7 = 0;
     if (r7 > 0x1f) r7 = 0x1f;

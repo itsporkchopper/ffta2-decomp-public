@@ -103,29 +103,30 @@ void func_02051794(S *s, C *c, s32 mode, P pp)
     s32 maxa;
     s32 maxb;
     u8 pa;
-    u32 mw;
     s32 i;
     s32 m;
     s32 cc;
     s32 z;
+    u32 mw;
     s32 off;
     s32 tmp;
     u32 pb;
+    u32 fl;
 
     cc = pp.c;
     maxb = -1;
     mw = 0;
     pb = pp.b;
     pa = pp.a;
-    i = 0;
-    off = mw;
-    z = i;
+    off = 0;
     maxa = -1;
     if (cc != 0) maxb = cc;
     s->f688 = mw;
     s->f198 = c->f404;
     s->f68c = c->f0;
-    if (s->f67c == 2) off = 6;
+    off = s->f67c == 2 ? 6 : off;
+    i = 0;
+    z = i;
 
     goto c1;
 b1:
@@ -215,12 +216,12 @@ c2:
     {
         if (maxa <= 0) maxa = 1;
         z = s->f68d + 2;
-        mw = s->f68c > s->f68d;
+        fl = s->f68c > s->f68d;
         pb = maxa << 6;
         i = 0;
         goto l1c;
 l1b:
-        if (mw || (i != 0 && i != z - 1)) {
+        if (fl || (i != 0 && i != z - 1)) {
             s->f81c[i] = (s32)func_020a1768(1, pb);
         }
         i++;
@@ -231,7 +232,7 @@ l1c:
             i = 0;
             goto l2c;
 l2b:
-            if (mw || (i != 0 && i != z - 1)) {
+            if (fl || (i != 0 && i != z - 1)) {
                 s->f81c[i + z] = (s32)func_020a1768(1, pb);
             }
             i++;
@@ -239,7 +240,7 @@ l2c:
             if (i < z) goto l2b;
         }
         func_02051684(s);
-        if (mw == 0) {
+        if (fl == 0) {
             s->f698 = 0;
             return;
         }

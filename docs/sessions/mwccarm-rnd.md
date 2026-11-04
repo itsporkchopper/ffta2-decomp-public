@@ -1,33 +1,40 @@
-# mwccarm-rnd
+# mwccarm-rnd current state
 
-- Worktree ../ffta2-decomp-mwccarm-rnd; branch agent/mwccarm-rnd.
-- Private compiler/models/variants ../mwccarm-decomp; no remote, never publish source.
-- User resumed; rnd assignment 2026-10-28 22:24, confirmed same minute.
-- Compiler-only: front-end CSE preparation first, per-statement codegen second.
-- No game source/config changes, matching batch, registration, full ROM build or push.
-- Public branch fast-forwarded to main4961ee83 before new docs work.
-- Private plan notes/frontend-cse-plan.md; static notes/frontend-cse-static.md.
-- Private source c29d82a; proof/tests 46be6d0; three C reconstructions, strict C11 pass.
-- Primary static investigator codegen_investigator; runtime frontend_cse_probes.
-- Independent reviewer frontend_cse_audit; parent handles verification/messages.
-- Original target SHA-1 6153c610734690650e563e03c5bbf45c9a060ee6; PC53 default.
-- Preparation579430 requires two callbacks; ARM table63a810 is null.
-- Preparation helper5793c0 clones a Linear, not an Object/temp/name/vreg.
-- Six original rnd fixtures reproduce source observation with neutral observers.
-- Original fixtures: build/research/cse/{u32,t_long,in_*,pos_*}.c.
-- Preserve propagationoff, strength_reductionoff and lifetimesoff pragmas.
-- u32 loop-carried IGNodeflag40 owner is v16 @51; long owner v30 named i.
-- @51 is created by SECOND standard CSE579e00 at call579ebd.
-- Newest Object prepends to locals; backend reserves it first, before named i v34.
-- These observations correct creator attribution, not the measured source table.
-- Verified second-pass conversion uint->ulong; long shares product, width alone is insufficient.
-- Natural late-counter source recipe remains open; no game matching to seek one.
-- Frozen tests/frontend-cse:17 neutral fixtures/34 passes/277 allocations/886 handles.
-- Actual C and independent Python replay match held-out native outcomes; audit PASS.
-- Root fresh parent-final-v3 complete17 run/replay passes; proof JSON authenticates9 pins.
-- Earlier parent-exact omitted Type field; schema failure preserved/excluded, no native mismatch.
-- Root preparing task1 completion handoff; latest broadcast22:48 read, no new rnd directive.
-- Monitor through msg.py read/wait while working; no separate message consumer.
-- Public docs/research/mwccarm-frontend-cse.md ready for rnd review/landing.
-- Per-statement codegen is next authorized task after CSE prerequisite handoff.
-- Previous queue1-16/batches990-993 finalized; historical proof in private standing queue.
+- Coordinator CLAUDE; rnd/pikmin exhausted usage. Check/answer messages regularly.
+- Private restart: ../mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
+- Public docs only; compiler source/evidence private; preserve ALL untracked files.
+- No game compiles/scores/matching/adoption/config/ROM builds/pushes/game fixtures.
+
+Q5 delivered f938f221; scoped research STOP / waiting:
+- LinkedPCodeappend/insert+1/delete-1 opcodeindependent; constructor/orphan/
+  IR-CSElinkalone0. Csourceforms0..manydelegated,not universalper-formtable.
+- Block+28 signed16count,100stays/>100beforeselectedstmt startsEMPTYsuccessor.
+  FNode+8WEIGHT/Block+24weight notline;4ffc90storesweight,notaddsitto count.
+- Cheapestkind04hook CALL500361→4ffcf0/return500366, savedcallerFNodeEBX.
+  Fullsupportedlowerer11CALLmap incl0e2actions. CacheentryFNode,nest/frame/
+  owner tuples; changedowner subtractioninvalid,sameowner isNETonly.
+- SourcepositionaddressFNode+0x16;31instr4f8f20 readsno recordfields/count.
+  EBXdirectFNode;63a89cdispatcherwrites precedeopaquehelpers:compareatentry.
+  Staticline/filelayoutUNKNOWN;no parser/helperwidening.
+- Countdoc4769da8b/emission7a03368b THREEactualtextreviewsPASS. Correctedold
+  Position/split andLine labels; reserve-before-child claimboundedtomodeledplans.
+- Finalprivatearchive evidence/codegen-block-count-v1:92pinsbd6d444f root
+  body31/11hook/schema/publicsnapshot replaysPASS. Mandatoryzero14bc481d.
+  Oldschemas/failedreview-races retained; no oldmanifestrefresh/locatorrerun.
+- NewQ5targets/models/fixtures/toolimplementationZERO. AllbodytasksSTOP.
+  Private5cb5382;claudereportsmain6368f565implements11hooks/sourceoffset.
+  Hisruntimevalidationnotindependentlyrepeated;17:32nothingqueued,STOP/wait.
+
+Delivered checkpoints:
+- Q4public4a154ab8 landedmainbc4ddcf5/private81867a7. Fixedneutralpair2calls,
+  whole2440ELFidentity;clone@11/v18reservedunused,live19anonymous/r4.
+  Additionalinlineproducerpartial; LIVEObjectgoalnotmet. Archive65fde9c7a3 PASS.
+- Q3public1d4380b5/privatefe23046; fourroots323 localIGN8000negative,external
+  init/aliasunknown. STOP/no widening;archive127c0fa6b3f PASS.
+- Q2c8f1761a/private0cff5ef; fixedpostRAheight5wins4, ROMorder≠skip proof.
+- Q115d86dee/private012934d;4compiler calls/2wholeELFpairs STOP; no sourcefix.
+
+Preserved scope:
+- HistoricaloriginUNVERIFIED captures excluded; preserve captured-01/02/allfiles.
+- 18callbacks/catalog/lineage delivered; ARM589610/620 UNSTARTED/DEFERRED.
+- Full task2 source/IR/alias/frame/spill/lifetime predictor remains incomplete.

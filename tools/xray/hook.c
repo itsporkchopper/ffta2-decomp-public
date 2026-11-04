@@ -6,8 +6,10 @@
  *   call buildinterferencegraph(proc)  ->  xray_build(proc)
  *   call colorgraph(simplifygraph())   ->  xray_color(pushed)
  *   call insertspillcode()             ->  xray_spill()
- * and one in the CodeGen pipeline (0x471d6d, after the FINAL CODE point):
+ * and three in the CodeGen pipeline (0x471d6d, after the FINAL CODE point;
+ * 0x471afa and 0x471bed, the coalescing driver):
  *   call 0x4fe660(proc)                ->  xray_final(proc)
+ *   call 0x50b610()                    ->  xray_coalesce()
  * and two in the scheduler (0x4ff7bb, 0x4ff8e8):
  *   call computedeadlines()            ->  xray_dag()
  *   call scheduleblock(block)          ->  xray_sched(block)
@@ -21,7 +23,8 @@
  * xray.py:
  *   F name                       function (once per coloring pass)
  *   P class nreal nvirt k volmask spill-round next reg:state...
- *   B index                      basic block
+ *   B index succ...              basic block (coloring pass: then its
+ *                                successors' indexes; none for an exit)
  *   I ptr hdr                    pcode (hdr: its 0x2e header bytes, hex)
  *   A kind class effect reg val  pcode argument
  *   N vreg flags cost degree obj name: neighbours
@@ -230,8 +233,15 @@ static void dump_graph(void) {
 	putc_('\n');
 
 	for (b = pcbasicblocks; b; b = *(u8 **)b) {
+		u8 *l;
 		puts_("B ");
 		putd(*(s32 *)(b + 0x1c));
+		/* successors: edge list at block +0x10 (+4 next edge, +0x10
+		 * the successor block; 0x4f7b30 walks it for liveness) */
+		for (l = *(u8 **)(b + 0x10); l; l = *(u8 **)(l + 4)) {
+			putc_(' ');
+			putd(*(s32 *)(*(u8 **)(l + 0x10) + 0x1c));
+		}
 		putc_('\n');
 		for (pc = *(u8 **)(b + 0x14); pc; pc = *(u8 **)pc) {
 			s32 argc = *(s16 *)(pc + 0x2c), a;
@@ -273,9 +283,15 @@ static void dump_graph(void) {
 	}
 }
 
+void dump_unions(s32 n);
+
+/* buildinterferencegraph (0x50b5e0) runs the coalescer again on each
+ * coloring pass (0x50b5f4), from a fresh parent array (0x50ac50): its
+ * merges are dumped as U records too (pikmin lane 50: x[k++] counters). */
 void xray_build(void *proc) {
 	cur_proc = proc;
 	buildinterferencegraph(proc);
+	dump_unions(*(s32 *)0x63d00c);
 }
 
 s32 xray_color(u8 *pushed) {
@@ -497,6 +513,9 @@ void xray_sched(void *block) {
 	scheduleblock(block);
 	if (!enabled())
 		return;
+	puts_("Y ");
+	putx((u32)block);
+	putc_('\n');
 	puts_("O");
 	for (pc = *(u8 **)((u8 *)block + 0x14); pc; pc = *(u8 **)pc) {
 		putc_(' ');
@@ -506,6 +525,7 @@ void xray_sched(void *block) {
 }
 
 /* Each scheduling decision (every pick, with its ready candidates):
+ *   V live limit                 the pressure test's two counts, then
  *   K cycle pressure chosen: pcode/latest/uncovers/height/rank/press ...
  * pressure 1 = register pressure is high and the pick is by the press
  * estimate (0x4fea30, lower first); otherwise by deadline (latest <=
@@ -534,6 +554,13 @@ u8 *xray_select(u8 *head, u32 counter) {
 			ready++;
 	pressure = coloring_flag && (high_pressure() & 0xff);
 	if (ready > 0) {
+		/* V live limit: 0x616680 / 0x61667c, which high_pressure
+		 * compares (limit <= live; pikmin lane 98) */
+		puts_("V ");
+		putd(*(s32 *)0x616680);
+		putc_(' ');
+		putd(*(s32 *)0x61667c);
+		putc_('\n');
 		puts_("K ");
 		putd(counter);
 		putc_(' ');
@@ -563,4 +590,221 @@ u8 *xray_select(u8 *head, u32 counter) {
 		putc_('\n');
 	}
 	return chosen;
+}
+
+/* Pcode list changes that clear a block's scheduled flag (block +0x2a
+ * bit 8), so the final scheduler runs on it again: delete 0x4f8820(pc),
+ * insert before 0x4f8870(anchor, pc), insert after 0x4f88f0(anchor, pc).
+ * xray.py redirects all 278 calls to them here (pcode +8 block). A change
+ * to a block whose flag is set, i.e. the first since it was scheduled:
+ *   M op site pcode anchor coloring via block   op d/b/a; site the
+ *                                     caller's return address; anchor 0 for
+ *                                     a delete
+ *   Y block                           before each O: the block scheduled
+ * The constructors 0x4f83c0/0x4f8410 (variadic) and prepend 0x4f88c0 insert
+ * through those routines for their own caller, the pass that made the
+ * change: a thunk per routine keeps that caller's return address on a
+ * stack (16 deep; deeper calls go straight through, never seen in
+ * practice) while it runs, and an insert from inside one is logged with
+ * site = that caller and via = the return address inside the routine. */
+typedef void (*del_t)(u8 *);
+typedef void (*ins_t)(u8 *, u8 *);
+
+u32 wrap_stack[16];
+u32 wrap_depth;
+u32 wrap_target[3] = {0x4f83c0, 0x4f8410, 0x4f88c0};
+
+#define WRAP(name, i)                                                                \
+	__attribute__((naked)) void name(void) {                                     \
+		__asm__("movl _wrap_depth, %ecx\n\t"                                     \
+			"cmpl $16, %ecx\n\t"                                               \
+			"jae 1f\n\t"                                                       \
+			"popl _wrap_stack(,%ecx,4)\n\t"                                   \
+			"incl _wrap_depth\n\t"                                             \
+			"calll *_wrap_target+" #i "*4\n\t"                                 \
+			"decl _wrap_depth\n\t"                                             \
+			"movl _wrap_depth, %ecx\n\t"                                       \
+			"pushl _wrap_stack(,%ecx,4)\n\t"                                  \
+			"ret\n"                                                             \
+			"1:\tjmpl *_wrap_target+" #i "*4");                                 \
+	}
+WRAP(xray_construct_before, 0)
+WRAP(xray_construct_after, 1)
+WRAP(xray_prepend, 2)
+
+/* Return addresses of the list calls inside the three routines. */
+static int wrapped(u32 ret) {
+	return wrap_depth && (ret == 0x4f83fb || ret == 0x4f844f || ret == 0x4f88d6);
+}
+
+static void mutation(char op, u8 *pc, u8 *anchor, u8 *block, void *site) {
+	u32 via = 0;
+	if (wrapped((u32)site)) {
+		via = (u32)site;
+		site = (void *)wrap_stack[wrap_depth - 1];
+	}
+	puts_("M ");
+	putc_(op);
+	putc_(' ');
+	putx((u32)site);
+	putc_(' ');
+	putx((u32)pc);
+	putc_(' ');
+	putx((u32)anchor);
+	putc_(' ');
+	putd(coloring_flag);
+	putc_(' ');
+	putx(via);
+	putc_(' ');
+	putx((u32)block);
+	putc_('\n');
+}
+
+static int scheduled(u8 *pc) {
+	return state != 2 && (*(u16 *)(*(u8 **)(pc + 8) + 0x2a) & 8) && enabled();
+}
+
+void xray_delete(u8 *pc) {
+	if (scheduled(pc))
+		mutation('d', pc, 0, *(u8 **)(pc + 8), __builtin_return_address(0));
+	((del_t)0x4f8820)(pc);
+}
+
+void xray_insert_before(u8 *anchor, u8 *pc) {
+	if (scheduled(anchor))
+		mutation('b', pc, anchor, *(u8 **)(anchor + 8), __builtin_return_address(0));
+	((ins_t)0x4f8870)(anchor, pc);
+}
+
+void xray_insert_after(u8 *anchor, u8 *pc) {
+	if (scheduled(anchor))
+		mutation('a', pc, anchor, *(u8 **)(anchor + 8), __builtin_return_address(0));
+	((ins_t)0x4f88f0)(anchor, pc);
+}
+
+/* Code generation starts each statement with 0x4ffc90(weight), which
+ * opens a new block (0x4f8740) when the current one (0x63a224) already
+ * holds more than 100 pcodes (count, s16 at block +0x28; mwccarm-rnd).
+ * xray.py redirects its 7 calls here:
+ *   L old new count                   the current block changed: old held
+ *                                     count pcodes when the statement began */
+typedef void (*stmt_t)(u32);
+#define cur_block (*(u8 **)0x63a224)
+
+void xray_statement(u32 weight) {
+	u8 *old = cur_block;
+	s32 n = old ? *(s16 *)(old + 0x28) : 0;
+	((stmt_t)0x4ffc90)(weight);
+	if (cur_block != old && enabled()) {
+		puts_("L ");
+		putx((u32)old);
+		putc_(' ');
+		putx((u32)cur_block);
+		putc_(' ');
+		putd(n);
+		putc_('\n');
+	}
+}
+
+/* Code generation lowers each statement through one of 11 outer calls in
+ * its dispatcher (docs/research/mwccarm-codegen-counting.md; mwccarm-rnd
+ * Q5). xray.py redirects each to a wrapper here that records the current
+ * block and its pcode count (s16 at block +0x28) before and after the call:
+ *   Q site depth fnode loc oldblock oldcount newblock newcount
+ * site is the call's address, depth the nesting of these calls, fnode the
+ * statement node (global 0x63a89c at entry), loc 8 hex bytes at fnode +0x16
+ * (its source location record; the line field is not decoded here). The
+ * same block before and after gives the statement's net pcode count. */
+static int lower_depth;
+
+static void lower_rec(u32 site, u8 *fnode, u8 *ob, s32 oc) {
+	if (!enabled())
+		return;
+	puts_("Q ");
+	putx(site);
+	putc_(' ');
+	putd(lower_depth);
+	putc_(' ');
+	putx((u32)fnode);
+	putc_(' ');
+	if (fnode)
+		puthex(fnode + 0x16, 8);
+	else
+		puts_("-");
+	putc_(' ');
+	putx((u32)ob);
+	putc_(' ');
+	putd(oc);
+	putc_(' ');
+	putx((u32)cur_block);
+	putc_(' ');
+	putd(cur_block ? *(s16 *)(cur_block + 0x28) : 0);
+	putc_('\n');
+}
+
+#define LOWER_PRE \
+	u8 *fnode = *(u8 **)0x63a89c; \
+	u8 *ob = cur_block; \
+	s32 oc = ob ? *(s16 *)(ob + 0x28) : 0; \
+	u32 r; \
+	lower_depth++;
+#define LOWER_POST(site) \
+	lower_depth--; \
+	lower_rec(site, fnode, ob, oc); \
+	return r;
+#define LOWER1(name, site, target) \
+	u32 name(u32 a) { LOWER_PRE r = ((u32 (*)(u32))target)(a); LOWER_POST(site) }
+#define LOWER2(name, site, target) \
+	u32 name(u32 a, u32 b) { LOWER_PRE r = ((u32 (*)(u32, u32))target)(a, b); LOWER_POST(site) }
+#define LOWER3(name, site, target) \
+	u32 name(u32 a, u32 b, u32 c) { LOWER_PRE r = ((u32 (*)(u32, u32, u32))target)(a, b, c); LOWER_POST(site) }
+
+LOWER1(xray_lower_10, 0x50031d, 0x526270)
+LOWER1(xray_lower_0c, 0x50032d, 0x500240)
+LOWER1(xray_lower_0e, 0x50033d, 0x5002a0)
+LOWER1(xray_lower_0d, 0x500349, 0x500270)
+LOWER1(xray_lower_04, 0x500361, 0x4ffcf0)
+LOWER3(xray_lower_06, 0x50037e, 0x4ffd80)
+LOWER3(xray_lower_07, 0x50039e, 0x4ffd80)
+LOWER1(xray_lower_03, 0x5003b6, 0x4ffd50)
+LOWER1(xray_lower_02, 0x5003c0, 0x4ffd10)
+LOWER3(xray_lower_08, 0x5003e5, 0x500140)
+LOWER2(xray_lower_05, 0x500400, 0x5000d0)
+
+/* Copy coalescing before coloring: CodeGen calls the driver 0x50b610 at
+ * 0x471afa and (optimization level > 0) 0x471bed; for class 0 (the only
+ * one coalesced on ARM) it unions the two sides of each removable copy,
+ * the lower vreg becoming the root (0x50aef6), and renames operands to
+ * roots (pikmin lane 32). The parent array (s16 per vreg, [0x617490],
+ * length used_virtual_registers[0] at 0x63d00c) stays valid after the
+ * driver returns; it is rebuilt each call, so only a call that ran (the
+ * class had virtual registers) is dumped:
+ *   U v root                          vreg v was merged into root */
+#define coalesce_parent (*(s16 **)0x617490)
+#define used_vregs (*(s32 *)0x63d00c)
+#define first_vreg (*(s32 *)0x63a2bc)
+
+void dump_unions(s32 n) {
+	s32 v, r;
+	if (!enabled() || !coalesce_parent)
+		return;
+	for (v = 0; v < n; v++) {
+		for (r = v; coalesce_parent[r] != r && r >= 0 && r < n;)
+			r = coalesce_parent[r];
+		if (r != v) {
+			puts_("U ");
+			putd(v);
+			putc_(' ');
+			putd(r);
+			putc_('\n');
+		}
+	}
+}
+
+void xray_coalesce(void) {
+	s32 n = used_vregs;
+	int ran = n != first_vreg;
+	((void_t)0x50b610)();
+	if (ran)
+		dump_unions(n);
 }

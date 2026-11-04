@@ -1,3 +1,4 @@
+#pragma optimization_level 2
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 #include "types.h"

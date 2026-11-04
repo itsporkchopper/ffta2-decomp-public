@@ -53,7 +53,7 @@ extern s32 func_020e89a0(void);
 extern void func_ov004_02134844(s32 a);
 extern u32 func_ov004_02136a60(s32 p, s32 b, u8 *out, s32 idx);
 extern s32 func_020a3ef4(void);
-extern void func_0201f188(s32 a);
+extern s32 func_0201f188(s32 a);
 extern u32 func_020a41dc(s32 a, void *b, s32 c, s32 d);
 extern u32 func_020a4850(void *a, s32 b);
 extern void func_020a4768(void *a);

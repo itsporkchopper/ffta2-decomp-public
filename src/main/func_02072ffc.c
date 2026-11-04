@@ -29,22 +29,23 @@ extern s32 func_02070acc(void *buf, void *p);
 void func_02072ffc(u8 *pg, u16 k, s32 obj, s32 pobj2, u16 *p5, u16 *p6, u8 p7, u8 p8, s32 p9, E *buf, s32 cnt)
 {
     u8 coords[4];
-    u8 t26;
-    u8 s18, s14;
-    Q *q;
-    s32 sz;
+    u8 *volatile g;
     P m;
     s32 obj2;
-    P m2;
-    E *e;
-    s32 found;
-    s32 i;
-    u8 *volatile g;
-    u8 t25;
+    u8 s18;
     u8 t24;
-    s32 acc;
+    u8 s14;
+    s32 sz;
+    s32 i;
+    u8 t25;
+    E *e;
     s32 n;
+    s32 acc;
+    u8 t26;
     u8 t27;
+    Q *q;
+    P m2;
+    s32 found;
     g = pg;
     obj2 = pobj2;
     *p6 = 0;
@@ -103,8 +104,8 @@ c1: if (i < n) goto b1;
     goto c2;
 b2: e = (E *)((u8 *)buf + i * 0x2c);
     if (e->f28.b10) found = 1;
-    acc |= e->f0;
-    if (e->f0 & 0xc) {
+    acc |= *(u32 *)((u8 *)buf + i * 0x2c);
+    if (*(u32 *)((u8 *)buf + i * 0x2c) & 0xc) {
         if (*(s16 *)p6 == 0) *p6 = e->f8;
         if (e->f28.b12) { s16 old = *(s16 *)p6; s16 neg = -1; *p6 = old * neg; }
         goto d2;

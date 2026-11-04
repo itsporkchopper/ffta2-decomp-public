@@ -19,6 +19,7 @@ extern void func_020afc78(O *o, u32 a, u32 b);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 #pragma opt_common_subs off
 void func_ov007_02139868(u8 *a, s32 mode, u8 *e, u8 *tbl, s32 flag)
 {
@@ -39,10 +40,10 @@ void func_ov007_02139868(u8 *a, s32 mode, u8 *e, u8 *tbl, s32 flag)
     } else {
         func_020b039c(o);
     }
-    list = e + 8;
     i = 0;
     goto cond;
 body:
+    list = e + 8;
     off = i * 10;
     if (*(u16 *)(list + off) == 0xffff) return;
     o4 = G(*(u16 *)(list + off));
@@ -52,7 +53,7 @@ body:
     if (i < tbl[0]) {
         switch (mode) {
         case 0:
-            pal = a[i + 0x2e4];
+            pal = (a + i)[0x2e4];
             func_020b0dd4(o4, (u8)i, *(u32 *)(a + 0x2e8) + (i + 4) * 0x80, 0x80);
             func_020b0b7c(o4, pal);
             func_020b0b90(o4, (u8)i);
@@ -64,13 +65,13 @@ body:
             o4->f = (flag != 0) ? r5 : 0;
             if (flag != 0) {
                 pal = 8;
-                if (tbl[i * 4 + 4] != 0) {
+                if ((tbl + i * 4)[4] != 0) {
                     pal = 0xb;
                 }
                 func_020b0b7c(o, pal);
             }
             o = G(*(u16 *)(e + off + 0x10));
-            func_020afb64(o, (tbl[i * 4 + 4] != 0 && flag != 0) ? 1 : 0);
+            func_020afb64(o, ((tbl + i * 4)[4] != 0 && flag != 0) ? 1 : 0);
             break;
         case 2:
             r5 = 0;
@@ -88,14 +89,14 @@ body:
         func_020b039c(ob);
     }
     r5 = 1;
-    if (tbl[i * 4 + 4] == 0) {
+    if ((tbl + i * 4)[4] == 0) {
         r5 = 0;
-    } else if (tbl[i * 4 + 4] == 0xff) {
+    } else if ((tbl + i * 4)[4] == 0xff) {
         r5 = 0;
     }
     func_020afb64(oc, r5);
     if (r5 != 0) {
-        func_020afc78(oc, 0, tbl[i * 4 + 4]);
+        func_020afc78(oc, 0, (tbl + i * 4)[4]);
     }
     i++;
 cond:

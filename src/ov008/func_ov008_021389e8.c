@@ -28,7 +28,7 @@ extern u32 data_ov008_02139bd8[];
 extern u32 data_ov008_02139bb0[];
 extern u8 data_ov008_02139c6c[];
 
-extern void func_021013f4(P *p);
+extern void func_021013f4(void);
 extern void func_02009594(void *p, u32 v, u32 n);
 extern void func_02101bc0(void *p, u32 a, u32 b);
 extern u32 func_02101c54(void *p);
@@ -53,7 +53,7 @@ void func_ov008_021389e8(P *p)
     u32 t;
     data_ov008_02139b40.f8 = 0;
     data_ov008_02139b40.fc = 0;
-    func_021013f4(p);
+    func_021013f4();
     func_02009594(data_ov008_02139c48, 0, 0x24);
     data_ov008_02139c48[6] = -1;
     data_ov008_02139c48[7] = 5;

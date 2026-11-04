@@ -212,11 +212,11 @@ l10c:
             k++;
         } else {
             buf1[cnt] = a->fc[k];
-            if (cnt == 0) {
-                n->e[cnt].b0 = sh;
-            } else {
+            if (cnt != 0) {
                 q = (E8 *)(cnt - 1);
                 { u32 tt = func_02085318(buf1 + (s32)q, 0) & 0xff; n->e[cnt].b0 = sh + (n->e[(s32)q].b0 + tt); }
+            } else {
+                n->e[cnt].b0 = sh;
             }
             {
                 u32 off = (u32)cnt * 4;

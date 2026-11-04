@@ -365,7 +365,6 @@ last_done:;
             s32 ch;
             r3 = 0;
             r4 = 0;
-            r2 = (s32)(Q + 0xd91);
             r1 = b1;
             goto find_cond;
 find_body:
@@ -374,6 +373,7 @@ find_body:
             if (r1 == ch) { r3 = 1; goto find_done; }
             r4++;
 find_cond:
+            r2 = (s32)(Q + 0xd91);
             if (r4 < 5) goto find_body;
 find_done:;
             *(s32 *)(self + 0x208) = r3;

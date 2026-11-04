@@ -1,3 +1,4 @@
+#pragma opt_rotateloops off
 #include "types.h"
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -120,7 +121,7 @@ b3:
                 r3++;
             }
 c3:
-            if (r3 < 8) goto b3;
+            if (!(r3 < 8)) goto n2; goto b3;
         } else {
             func_02009594(tmp, 0, 9);
             ip = r7 + r8;
@@ -171,7 +172,7 @@ b7:
         goto c8;
 b8:
         *(u32 *)(*(u8 *volatile *)&buf + (((o[0x370] * r4 + r5) << 5) + (r6 << 2))) =
-            *(u32 *)(r7 + r6 * w4 + ((r5 << 2) + ((r4 * w4) << 3)));
+            *(u32 *)(r7 + (r6 * w4 + ((r5 << 2) + ((r4 * w4) << 3))));
         r6++;
 c8:
         if (r6 < 8) goto b8;

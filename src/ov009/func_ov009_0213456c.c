@@ -76,7 +76,6 @@ u32 func_ov009_0213456c(C *c)
 {
     s32 k;
     s32 idx;
-    u32 local10;
     s32 x;
     s32 n;
     s32 y;
@@ -84,6 +83,7 @@ u32 func_ov009_0213456c(C *c)
     Buf *b;
     Rec *r;
     u32 local14;
+    u32 local10;
     D *d;
     u8 *saved;
 
@@ -137,7 +137,7 @@ u32 func_ov009_0213456c(C *c)
             b->rec[x].b5 = 1;
         }
         off = k * 0x2c;
-        r = (Rec *)((u8 *)b + (0x2c + off));
+        r = &b->rec[k];
         r->b4 = 1;
         r->b5 = 0;
         r->b6 = ((s8)idx);

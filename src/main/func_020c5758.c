@@ -3,17 +3,17 @@
 typedef struct { u8 x, y; } Pr;
 typedef struct { u32 f0; u8 pad[0x10004]; u8 t[1]; } S;
 
-extern u32 func_0205ea6c(u32 a, u32 b);
+extern u16 func_0205ea6c(u32 a, u32 b);
 extern s32 func_0205d368(u8 *buf, u32 a, u32 b, u32 c);
-extern s32 func_02045f50(u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h);
+extern s32 func_02045f50(u8 *buf, u32 a, u16 b, u16 c, u32 d, u32 e, u32 f, s32 g, s32 h);
 extern u32 func_02045bc4(u32 a, u32 b, u32 c, u32 d, u32 e);
 
 #pragma opt_strength_reduction off
-u32 func_020c5758(S *s, u32 a, u32 idx, u32 b, u32 c, u8 d, u8 e)
+u32 func_020c5758(S *s, u32 a, u32 idx, u32 b, u16 c, u8 d, u8 e)
 {
     u8 buf[0x14];
     s32 cnt;
-    u32 id;
+    u16 id;
     s32 k;
     u32 acc;
     s32 n;

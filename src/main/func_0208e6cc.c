@@ -48,6 +48,7 @@ static inline void fr(void *p) { if (p) func_0201f188(p); }
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
+#pragma opt_loop_invariants off
 static inline s32 idle(G *g, s32 r4)
 {
     return (func_0208ac30(g->f1c8) == 0) ? 1 : r4;
@@ -122,12 +123,11 @@ s32 func_0208e6cc(void)
             if (idle(data_0212eea8.p, r4) == 0) r4 = 1;
             else data_0212eea8.p->f0 = 7;
         } else {
-            T *t = data_0212eec0;
             r5 = r4;
             r6 = r4;
             goto c6;
         l6:
-            r5 += t->e[r6].f2;
+            r5 += data_0212eec0->e[r6].f2;
             r6++;
         c6:
             if (r6 < ((volatile G *)data_0212eea8.p)->fa8) goto l6;
@@ -149,10 +149,9 @@ s32 func_0208e6cc(void)
             s32 i;
             r5 = r4;
             i = r4;
-            r6 = (s32)data_0212eec0;
             goto c7;
         l7:
-            r5 += ((T *)r6)->e[i].f3;
+            r5 += data_0212eec0->e[i].f3;
             i++;
         c7:
             if (i < ((volatile G *)data_0212eea8.p)->fa8) goto l7;

@@ -1203,6 +1203,13 @@ class Model:
                 and len(self.decls[v.decl][2]) == 1 and not v.array and not v.escaped
                 and (int_range(v.type) is not None or "*" in v.type.split())]
 
+    def init_names(self) -> list:
+        """Top-level variables declared with an initializer, in source
+        order: an initializer can read the ones before it, so they keep
+        that order (the others may move)."""
+        return [self.vars[d[2][0]].name for d in self.decls
+                if d[3] and any(self.vars[i].init for i in d[2])]
+
     # -- emission
     def emit(self, assign: dict, order: list, fresh: dict, types: dict = None) -> str:
         """The source with web w's occurrences renamed to assign[w], the
@@ -1228,6 +1235,9 @@ class Model:
                     inserts.append((self.toks[b - 1].end, self.toks[b - 1].end, ")"))
         text, toks = self.text, self.toks
         edits = list(inserts)
+        inits = self.init_names()
+        if [n for n in order if n in set(inits)] != inits:
+            raise ValueError("initialized declarations out of order")
         tops = [d for d in self.decls if d[3]]
         if tops:
             a, b = toks[tops[0][0]].start, toks[tops[-1][1]].end
@@ -1345,21 +1355,70 @@ def _keep_macro(params: list, body: str) -> bool:
     return True
 
 
+CAST_T = r"[A-Za-z_][\w ]*\*+"
+OPERAND_RE = re.compile(r"[A-Za-z_]\w*(?:(?:->|\.)[A-Za-z_]\w*|\[[^\[\]]*\])*$")
+
+
+def _close(text: str, i: int) -> int:
+    """Index of the parenthesis closing the one at text[i], or -1."""
+    depth = 0
+    for k in range(i, len(text)):
+        depth += {"(": 1, ")": -1}.get(text[k], 0)
+        if depth == 0:
+            return k
+    return -1
+
+
+def _one_operand(e: str) -> bool:
+    """e is one postfix operand (x, p->f, a[i].g) or one parenthesized
+    group: nothing a cast in front of it could bind less tightly than."""
+    e = e.strip()
+    if e.startswith("("):
+        return _close(e, 0) == len(e) - 1
+    return bool(OPERAND_RE.match(e))
+
+
+def _outer_cast_of_cast(text: str) -> str:
+    """(A *)((B *)E) -> (A *)(E) where the parenthesized group is exactly
+    the cast of one operand; (A *)((u8 *)p + 4) keeps its inner cast (it
+    scales the addition)."""
+    pat = re.compile(r"\((" + CAST_T + r")\)\(")
+    out, pos = [], 0
+    for m in pat.finditer(text):
+        if m.start() < pos:
+            continue
+        g = m.end() - 1
+        end = _close(text, g)
+        if end < 0:
+            continue
+        inner = text[g + 1:end].strip()
+        while inner.startswith("(") and _close(inner, 0) == len(inner) - 1 and \
+                not re.match(r"\(" + CAST_T + r"\)", inner):
+            inner = inner[1:-1].strip()
+        im = re.match(r"\((" + CAST_T + r")\)", inner)
+        if not im or not _one_operand(inner[im.end():]):
+            continue
+        out.append(text[pos:m.start()])
+        out.append(f"({m.group(1)})({inner[im.end():].strip()})")
+        pos = end + 1
+    out.append(text[pos:])
+    return "".join(out)
+
+
 def collapse_casts(text: str) -> str:
-    """((A *)((B *)x)) -> ((A *)x) and (A *)((B *)E) -> (A *)(E): a pointer
-    converted twice is the pointer converted once (object pointers on this
-    target); then (A *)(x) -> (A *)x."""
-    T = r"[A-Za-z_][\w ]*\*+"
+    """((A *)((B *)x)) -> ((A *)x) and (A *)((B *)E) -> (A *)(E) for one
+    operand E: a pointer converted twice is the pointer converted once
+    (object pointers on this target); then (A *)(x) -> (A *)x. A cast
+    applied before pointer arithmetic is kept: (A *)((u8 *)p + 4) is not
+    (A *)(p + 4)."""
     rules = [
-        (re.compile(r"\(\((" + T + r")\)\(\((" + T + r")\)([A-Za-z_]\w*)\)\)"),
+        (re.compile(r"\(\((" + CAST_T + r")\)\(\((" + CAST_T + r")\)([A-Za-z_]\w*)\)\)"),
          lambda m: f"(({m.group(1)}){m.group(3)})"),
-        (re.compile(r"\((" + T + r")\)\((\(*)\((" + T + r")\)"),
-         lambda m: f"({m.group(1)})({m.group(2)}"),
-        (re.compile(r"\((" + T + r")\)\(([A-Za-z_]\w*)\)"),
+        (re.compile(r"\((" + CAST_T + r")\)\(([A-Za-z_]\w*)\)"),
          lambda m: f"({m.group(1)}){m.group(2)}"),
     ]
     while True:
-        new = text
+        new = _outer_cast_of_cast(text)
         for pat, fn in rules:
             new = pat.sub(fn, new)
         if new == text:

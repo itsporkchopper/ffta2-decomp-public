@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 
 typedef struct {
     s32 p0, p4, p8;
@@ -38,7 +39,8 @@ void func_ov004_0213dc64(Arg *arg, s32 idx)
     goto c;
 b:
     {
-        s32 ch = ((s8 *)(d + (u32)idx * 5u))[k + 0x74];
+        s8 *row = (s8 *)(d + (u32)idx * 5u);
+        s32 ch = (row + k)[0x74];
         if (ch == 0) goto done;
         r = func_020a506c(buf, *(u16 *)(d + ch * 2 + 0x2c));
 w:
@@ -46,7 +48,7 @@ w:
             arg->cb(1);
             goto w;
         }
-        (*(u8 **)(data_ov004_0213e0c8 + 8))[n + 0x8d98] = r + 0xd;
+        ((*(u8 **)(data_ov004_0213e0c8 + 8)) + n)[0x8d98] = r + 0xd;
         func_02085c0c(blk + n * 0x80, buf, 0, 3, 0x10, 0x10, 0);
         n++;
         k++;

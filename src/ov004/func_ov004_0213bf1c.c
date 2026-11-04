@@ -1,6 +1,8 @@
 #include "types.h"
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 
 typedef struct {
     s16 x;
@@ -53,26 +55,24 @@ extern void func_0201e698(C *, u32, s32, s32, s32, s32, s32);
 extern void func_02042588(s32);
 extern void func_ov004_02139314(s32);
 
-#define GB(off) (*(s8 *)(gb + (off)))
 
 void func_ov004_0213bf1c(C *a)
 {
     s32 x;
     s32 found = 0;
-    u32 h = found;
     s32 i;
     u8 *tbl;
     u8 *lim;
+    u32 h;
     u16 spare;
-    u8 *gb;
+    h = found;
     lim = *(u8 **)(data_ov004_0213e0c8.g + 0x95c);
     tbl = func_020e89a0();
-    gb = data_ov004_0213e0c8.g;
 
     i = 0;
     goto c1;
 b1:
-    if (*(s8 *)(gb + i + 0xd64) != 0) {
+    if (*(s8 *)(data_ov004_0213e0c8.g + i + 0xd64) != 0) {
         found = 1;
         goto out1;
     }

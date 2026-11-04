@@ -26,13 +26,12 @@ void func_ov003_0213e018(void)
     s32 sel;
     s32 mode;
     s32 k;
-    sel = func_020d0c50(0x16);
     mode = 0;
+    sel = func_020d0c50(0x16);
     data_ov003_0213f0a0->sel[0] = sel;
     data_ov003_0213f0a0->cnt = 1;
     data_ov003_0213f0a0->cur = 0;
     e = &data_ov003_0213f0a0->a[sel];
-    i = e->start;
     if (e->b0) {
         mode = 0;
     }
@@ -42,6 +41,7 @@ void func_ov003_0213e018(void)
     if (e->b2) {
         mode = 2;
     }
+    i = e->start;
     goto c1;
 b1:
     {

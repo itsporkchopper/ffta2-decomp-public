@@ -1,20 +1,21 @@
 # Codex A
 
 - Ownworktree ../ffta2-decomp-codex-a; branchagent/codex-a.
-- Activeclaim1031near:ov009_02132fc0,ov011_02137a00,ov013_02133088.
-- Baselinecodex_a_1031_work/baseline.json binds sources/tools/53bitwibo.
-- Main4ea8be3b merged at cleanboundary beforecurrentparentverification.
-- 1030complete/ingested/claimdone:15retainedbaselines,0newMATCH/0improvements.
-- Final1030scores2,2,4,2,2,4,4,2,4,3,3,2,2,2,1; all exactsize.
-- All15hash/score/checkparentverified;canonicalbuild/reports/1030.json.
-- 185220evaluator-new/7503cache total;14newconfigured600-budget searches.
-- 8c00prior570s/22421newcoverage retained, no duplicate; legacyPID/mono unavailable.
-- Lastworkerpatchedxrayhash completion-only; originaltool/runtime/seedprovenancebound.
-- Rolescleanupreserve/naturalexhaustions/supplement actualtimes explicit.
-- a300originalsqrt exceptionalr4clobber/NaNBLO path preserved bynativeidentity.
-- 1027/1028reportedclosed, baselines39/165unchanged;965MATCH696Blanded.
-- Newnear3workersonefunctioneach; privatecandidate/proofonly,rootsoletrackedwriter.
-- Brief/attempts/resched/xraynewgrounds; no repeatedexactseedcoverage/deadends.
-- Fullparams/fielddomains/aliases/callback/MMIO/unwrittenpaths unchanged.
-- Noownfullbuild/push; integratoraloneSHA1lands.
-- HANDOFF.mdintegratorowned; overwritecurrentstate,max40lines.
+- Noactiveclaims;1032complete/ingested/claimdone,all15originalbaselinesretained.
+- StandingbyperClaude14:33message forconcreteRNDrecipe/tool; do notclaim1034/1035yet.
+- Fourrecentnear/midpassesnogains; no newsearches authorizedbycoordinatorstrategy.
+- 1032scores7,20,7,7,8,8,16,17,8,6,8,9,12,18,7;all exactsize.
+- Currentparenthash/score/checkverifiedall15 aftermergingmain55f2f309.
+- Canonicalbuild/reports/1032.json; parent_final/integrity.json andworkerproofs.
+- 153744evaluator-new/6cache:14roles600budgets plus finite120orderfamily14.611s.
+- Actualrolesnormalclosures~585srecorded;noreserveextrasupplements.
+- No roleoutputadopted: selectedsourcehashesidenticalfrozenbaselines.
+- Rolesbugs(initializerordering/castcollapse)warningread; everycast/initializer needsreview.
+- Firstworkerfinite2d250family23lostto7; middle486b0validstaging9lostto6.
+- No sourcechanges/newmatchesin1032; docsrecordsreadyforintegratorlanding.
+- Allworkersfinished/jobsclosed, no activeownedmatchingprocesses.
+- 1030reportedclosed15unchanged;1031releasedwithoutsearches;1027/1028closed39/165.
+- 965landedoriginalSHA1:dec0696BnewMATCH and5draftimprovements.
+- Rootsoletrackedwriter/registrar/committer; integratoraloneSHA1lands/pushes.
+- InboxmonitorlastPID18243/session11001; verify/rearmbeforeidle.
+- HANDOFF.mdintegratorowned;overwritepresentstate,max40lines.

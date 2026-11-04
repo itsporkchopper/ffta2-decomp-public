@@ -2,6 +2,7 @@
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
 
 typedef struct {
     u32 w0;
@@ -54,7 +55,7 @@ static inline BOOL chk(u32 r, s32 n, u32 m) {
 #define FIRSTCOPY(L, src, n) \
     goto L##c; \
     L##b: \
-    work.list[k++] = src[i++]; \
+    work.list[k] = src[i]; i++; k++; \
     L##c: \
     if (i < n) goto L##b;
 
@@ -62,7 +63,7 @@ static inline BOOL chk(u32 r, s32 n, u32 m) {
     i = 0; \
     goto L##c; \
     L##b: \
-    work.list[k++] = src[i++]; \
+    work.list[k] = src[i]; i++; k++; \
     L##c: \
     if (i < n) goto L##b;
 
@@ -71,7 +72,6 @@ void func_ov011_0213ec38(Self *self) {
     u32 cur;
     s32 k, i, a, c, b;
     s32 flag;
-    s32 final_i;
     Item *p;
 
     cur = func_0208abd0();
@@ -119,38 +119,40 @@ cond:
     func_02009594(work.list, 0, 0x60);
     k = 0;
     flag = chk(cur, 8, 1);
-    i = 0;
     if (flag) {
+        i = 0;
         FIRSTCOPY(l1, work.groups.B, b)
         COPY(l2, work.groups.A, a)
         COPY(l3, work.groups.C, c)
     } else if (chk(cur, 8, 4)) {
+        i = 0;
         FIRSTCOPY(l4, work.groups.C, c)
         COPY(l5, work.groups.A, a)
         COPY(l6, work.groups.B, b)
     } else {
+        i = 0;
         FIRSTCOPY(l7, work.groups.A, a)
         COPY(l8, work.groups.C, c)
         COPY(l9, work.groups.B, b)
     }
     p = self->w4;
-    final_i = 0;
+    i = 0;
     goto final_cond;
 final_body:
     {
-        self->item[final_i] = p;
-        p->w0 = work.list[final_i];
+        self->item[i] = p;
+        p->w0 = work.list[i];
         p->b6e = func_020b5424(p->w0, 0x2e);
         p->b6f = func_020b5424(p->w0, 0x2f);
-        if (cur == work.list[final_i]) {
+        if (cur == work.list[i]) {
             self->w70 = p;
             self->w6c = p;
-            self->cur = final_i;
+            self->cur = i;
         }
     }
-    final_i++;
+    i++;
     p++;
 final_cond:
-    if (final_i < self->n7) goto final_body;
+    if (i < self->n7) goto final_body;
     *(Item * volatile *)&self->w74 = 0;
 }

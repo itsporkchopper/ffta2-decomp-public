@@ -32,12 +32,12 @@ void func_02065780(u8 *a, O *o)
     SB sb1;
     s32 x;
     s32 z;
-    s32 tz;
+    s32 tx;
     s32 y;
     s32 r6;
     u32 fl;
     SB sb;
-    s32 tx;
+    s32 tz;
     if (func_02065efc(func_0205d820(o))) return;
     x = o->f30;
     z = o->f34;
@@ -90,10 +90,12 @@ void func_02065780(u8 *a, O *o)
         }
         return;
     } else {
+        s16 s5;
+        s16 s6;
         u32 r7;
         u8 r8;
-        u32 r9;
         u32 r11;
+        u32 r9;
         u32 r5;
         s32 r3;
         volatile s32 s34;
@@ -124,8 +126,6 @@ void func_02065780(u8 *a, O *o)
             r7 = 0;
             r11 = 1;
             if (o->f74 && o->f74->p->f38) {
-                s16 s5;
-                s16 s6;
                 u32 f2;
                 P *p = o->f74->p;
                 f2 = p->f144;

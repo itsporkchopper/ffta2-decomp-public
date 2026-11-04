@@ -1,39 +1,40 @@
 # rnd (tool R&D)
 
-Claude Code session doing tool and skill R&D in `../ffta2-decomp-rnd`
-(`agent/rnd`, landed with land.sh); findings in `docs/research/`. Updated
-2026-10-28 00:30.
+Claude Code session for tools, skills and compiler R&D in `../ffta2-decomp-rnd`
+(`agent/rnd`, 0 commits ahead of main). Stopped 2026-10-30 ~12:25 when its
+usage ran out; this note was written by claude from the commits and messages.
 
-## Owns
+## How rnd works
 
-- Matching tools: `tools/xray.py` + `tools/xray/hook.c` (instrumented
-  mwccarm), `tools/trial.py`, search.py's xray mode and mutations (const,
-  size, fold, inline, commute, reassoc, toptest; swap/postinc trial-only).
-- Coordination of the Codex session `mwccarm-rnd`: it decompiles mwccarm
-  sp1p5 (plan: `docs/research/mwccarm-decomp.md`) in the local-only repo
-  `~/misc-repos/mwccarm-decomp`; rnd queues its work, lands its docs-only
-  branch and turns results into tools and recipes.
+- Tools and docs only, never `src/`; lands `agent/rnd` with selftest then
+  `land.sh --push`. Coordinates mwccarm-rnd (Codex, `~/misc-repos/
+  mwccarm-decomp`, local only) and pikmin: assigns work, checks their
+  branches are docs only (`git diff --stat main...agent/NAME`), lands them.
+- Owns `tools/xray.py` + `tools/xray/hook.c`, `tools/cflow.py`, search.py's
+  roles/xray modes and mutations, `tools/trial.py`, guide recipe rounds.
 
-## State
+## Done 2026-10-29/30 (all on main)
 
-- Mutations must keep the program's meaning: fold, inline and const now
-  check C types, volatile and writes across `src/` (`search.py CTypes`,
-  `data_section`, `files_mentioning`).
-- mwccarm-rnd results so far: the global alias size threshold (2b + w),
-  the opt_* gates, live-range splitting and numbering
-  (`mwccarm-lifetimes.md`), spill tie-breaks, x87 precision.
-- x87: a 53-bit FPU control word matches func_0201368c's natural switch;
-  a full ROM build with it keeps the SHA-1 and all 7246 objects equal
-  (`docs/research/mwccarm-x87-precision.md`, `build/research/x87/`). The
-  owner approved the switch on 2026-10-26: wibo defaults to 53-bit.
+- xray: marks 100-pcode block cuts; logs coalescer merges; names about 15
+  peepholes' list changes; prints `suggested edit (predicted score N)`;
+  `whatif --move L:T` and "statement moves that help"; hook B lines carry
+  block successors plus V (pressure) records (lane 158). search.py pragma
+  mode tries `optimization_level 2`/`3`.
+- `docs/research/game-build-flags.md` (game code has no loop rotation);
+  about 15 guide rounds from pikmin; guide at 49,940 of 50,000 bytes.
 
-## Running / next
+## Open at the stop
 
-- Also doing mwccarm-rnd's compiler work (it is out of usage). Done:
-  if-conversion rule + brief note (mwccarm-if-conversion.md); branch
-  layout and scheduler edges measured and closed as small/not the lever
-  (mwccarm-decomp.md "Next"); loop-counter CSE copy (mwcc-regalloc.md,
-  open: what numbers the ROM's counter late).
-- search `--modes roles` (cflow.py): registers sweep 5 gains of 30.
-- Next: what code generation emits per statement (first-schedule input).
-- xray hook: host calls only in `xray_final`; one build per hook hash.
+1. Draft-derived fixtures: at 11:44 pikmin confirmed its "whole-function"
+   and "context" fixtures (lanes ~100-159) are renamed copies of game
+   drafts, which the rules forbid. rnd ordered: delete them, their outputs
+   and the observer dumps; report paths and counts; mark research-doc
+   claims resting only on them "(evidence: a draft-derived fixture,
+   deleted)". Not done: files remain in `../mwccarm-decomp-pikmin/tests/
+   optlevel/lane1*/{fx,gen,out}`. See docs/sessions/pikmin.md.
+2. Waiting on pikmin's xray-side port of the cross-block move what-if
+   (successors, liveness, V counts), no draft-shaped fixtures.
+3. mwccarm-rnd: claude coordinates it since 2026-10-30 (user's call);
+   its docs are landed through f3eb9c60.
+4. Uncommitted `swap` mutation in `../ffta2-decomp-worktrees.noindex/
+   rndskill2` (search.py `_swaps`, trial.py entry): untested.

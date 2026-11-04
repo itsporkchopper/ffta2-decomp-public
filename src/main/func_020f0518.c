@@ -1,6 +1,4 @@
-#pragma opt_strength_reduction off
-#pragma opt_propagation off
-#pragma opt_loop_invariants off
+#pragma optimization_level 2
 #include "types.h"
 
 typedef struct { s16 x, y, z; } V3s;
@@ -73,6 +71,7 @@ extern void func_ov000_01ffcab4(SA *, M44 *, Quad *, u32, UV *, s32, s32, s32, s
 
 #define NRM(p) if ((p).x != 0 || (p).y != 0 || (p).z != 0) func_02002f9c(&(p), &(p))
 #define DIRV(p, hi, lo) { s16 dy = a->y[hi] - a->y[lo]; s16 dx = a->x[hi] - a->x[lo]; (p).x = dx; (p).z = 0; (p).y = dy; NRM(p); }
+static inline s32 FX_Mul(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
 #define FXM(a, b) ((s32)(((s64)(a) * (b) + 0x800) >> 12))
 #define FXC(v) ((s32)((v) > 0.0f ? 0.5f + 4096.0f * (v) : 4096.0f * (v) - 0.5f))
 
@@ -92,22 +91,20 @@ void func_020f0518(A *a)
     s16 oy;
     float f1;
     float f2;
-    G *g;
     E *e;
     s32 h1;
     s32 n;
     s32 i;
     s32 i2;
-    s32 val;
+    G *g;
+    s16 val;
     s32 ni;
-    signed long j;
-    s32 vx;
-    s32 vy;
+    s32 j;
     u16 v30;
     s32 v2c;
-    s32 stA;
+    s16 stA;
     s16 stB;
-    enum { V20_MIN = (-2147483647 - 1), V20_MAX = 2147483647 } v20;
+    s32 v20;
 
     func_02001ec0(&mtx);
     if (a->pb[0] == 0) return;
@@ -131,7 +128,6 @@ void func_020f0518(A *a)
         ox = ox << 5;
         oy = oy << 5;
     }
-    g = (G *)(u32)g;
     j = 0;
     goto cj;
 bj:
@@ -191,8 +187,8 @@ bj:
         func_ov000_01ffc76c(&s, &mtx, &q, v30, v20, a->f20c, func_ov000_01ffcf98(), func_ov000_01ffd03c(), 2);
         i++;
     c5:
-        if (i < g->n - 1) goto b5;
-        break;
+        if (!(i < g->n - 1)) break;
+        goto b5;
     }
     case 2: {
         if (func_ov000_01fffb84(e, &q144, 0, a->f28) == 0) goto nj;
@@ -211,23 +207,22 @@ bj:
         s.l = q144.b8;
         s.m = q144.w4;
         if (g->f2 == 1) {
-            v2c = FXM((1 << (q144.b9 + 12)) / (g->n - 1), func_ov000_01ffeff4(e->tr78, a->f28));
+            v2c = FX_Mul((1 << (q144.b9 + 12)) / (g->n - 1), func_ov000_01ffeff4(e->tr78, a->f28));
         } else {
             v2c = (1 << (q144.b9 + 12)) / (g->n - 1);
         }
         f1 = 0.01f * (float)(1 << q144.b9);
         f2 = 0.01f * (float)(1 << q144.b10);
         v8c = func_ov000_01fff130(e, a->f28);
-        vx = v8c.x;
-        v8c.x = FXM(vx, FXC(f1));
-        vy = v8c.y;
-        v8c.y = FXM(vy, FXC(f2));
-        v8c.x = v8c.x + a->off[j].x;
+        v8c.x = FX_Mul(v8c.x, FXC(f1));
+        v8c.y = FX_Mul(v8c.y, FXC(f2));
+        v8c.x += a->off[j].x;
+        v8c.y += a->off[j].y;
+        uv.v[0].y = v8c.y;
+        uv.v[1].y = 1 << (q144.b10 + 12 + v8c.y);
+        uv.v[2].y = v8c.y;
+        uv.v[3].y = 1 << (q144.b10 + 12 + v8c.y);
         i2 = 0;
-        v8c.y = v8c.y + a->off[j].y;
-        uv.v[3].y = uv.v[1].y = 1 << (q144.b10 + (12 + v8c.y));
-        uv.v[3].y = uv.v[1].y = 1 << (q144.b10 + (12 + v8c.y));
-        uv.v[2].y = uv.v[0].y = v8c.y;
         goto c2;
     lb2:
         if (i2 < g->n / 2) val = (s16)(stA * i2 + a->h210);
@@ -275,8 +270,8 @@ bj:
         func_ov000_01ffcab4(&s, &mtx, &q, v30, &uv, v20, a->f20c, 0, 0, func_ov000_01ffcf98(), func_ov000_01ffd03c(), 2);
         i2++;
     c2:
-        if (i2 < g->n - 1) goto lb2;
-        break;
+        if (!(i2 < g->n - 1)) break;
+        goto lb2;
     }
     }
 nj:

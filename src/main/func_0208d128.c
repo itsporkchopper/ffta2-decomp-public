@@ -36,6 +36,14 @@ static inline void initq(Q *q, s16 x, s16 y, s16 z, s16 u, s16 v)
     q->v = v;
 }
 
+static inline void initq2(Q *q, s16 v, s16 x, s16 y, s16 z, s16 u)
+{
+    q->x = x;
+    q->y = y;
+    q->z = z;
+    q->u = u;
+    q->v = v;
+}
 
 #define REG(a) (*(vu32 *)(a))
 static inline void G3_Color(u32 c) { REG(0x4000480) = c; }
@@ -91,7 +99,7 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             if (r1 == total) {
             if (s->w) {
                 h = s->fb << 19;
-                initq(&q[0], s->x, s->y, cv, (t = s->f4) + 0x1e, s->f6);
+                initq2(&q[0], s->f6, s->x, s->y, cv, (t = s->f4) + 0x1e);
                 COPYMOD(h >> 16, 0x20, -=);
             } else {
                 h = s->fb << 19;
@@ -127,12 +135,12 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             }
             em = 1;
             col = 0;
-            fw = (FW *)((u8 *)s + 0x12);
             goto s1_fc;
         s1_fb:
             *(u16 *)FWAT(fw, col) |= 2;
             col = (u8)(col + 1);
         s1_fc:
+            fw = (FW *)((u8 *)s + 0x12);
             if (col < s->fb) goto s1_fb;
             cnt = (u8)(cnt + s->fb);
             }
@@ -161,12 +169,12 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
                 }
                 em = 1;
                 col = 0;
-                fw = (FW *)((u8 *)s + 0x16);
                 goto s2_fc;
             s2_fb:
                 *(u16 *)FWAT(fw, col) |= 2;
                 col = (u8)(col + 1);
             s2_fc:
+                fw = (FW *)((u8 *)s + 0x16);
                 if (col < s->fb) goto s2_fb;
                 cnt = (u8)(cnt + s->fb);
             }

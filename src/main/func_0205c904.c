@@ -12,14 +12,14 @@ void func_0205c904(void *p, void *o, u32 px, u32 py, u8 *outx, u8 *outy)
     u32 tmp[12];
     s32 cnt;
     s8 cx, cy;
-    const s8 *t;
     s32 best;
     s32 j;
     u32 k;
+    const s8 *t;
     s8 nx, ny;
     s32 d;
 
-    *(volatile u8 *)outx = px;
+    *outx = px;
     *outy = py;
     cnt = func_020bb9e0(5, 0, tmp, 0xc);
     cx = (u8)func_020b5424(p, 0x2e);
@@ -40,7 +40,8 @@ bk:
         void *q = func_0205d774(px, py);
         if (q != 0 && q != o) goto nk;
     }
-    d = (s32)((u32)func_02011d18(nx - px) + (u32)func_02011d18(ny - py));
+    d = func_02011d18(nx - px);
+    d += func_02011d18(ny - py);
     if (best > d) {
         best = d;
         *outx = nx;

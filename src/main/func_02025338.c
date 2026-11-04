@@ -1,10 +1,5 @@
-#pragma opt_propagation off
+#pragma optimization_level 3
 #include "types.h"
-
-typedef struct Q {
-    u8 pad[0x100];
-    u8 b100;
-} Q;
 
 typedef struct O {
     u8 pad[0x1ef];
@@ -44,8 +39,6 @@ u32 func_02025338(O *o)
 {
     N *n;
     N *nx;
-    Q *p;
-    u32 off;
 
     if (o->b1f4 != 0) {
         o->b1f4 = o->b1f4 - 1;
@@ -57,11 +50,9 @@ body:
     nx = n->next;
     if (n->o == o) {
         if (o->b1f1 != o->b1ef) {
-            off = 0xf1;
-            p = (Q *)((u8 *)o + off);
             goto lc;
 lb:
-            p->b100++;
+            o->b1f1++;
 lc:
             if (o->b1f1 != o->b1ef) goto lb;
         }

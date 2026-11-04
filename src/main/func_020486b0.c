@@ -8,11 +8,13 @@ void func_020486b0(u16 *dst, u16 *src, u32 tint, s32 t, u32 n)
     s32 R0, G0, B0;
     s32 r, g, b;
     s32 a, c, d;
-    u32 i;
-    u32 cnt;
+    unsigned long i;
+    {
+        u32 t0 = tint;
+        tint = n;
+        func_0204867c(t0, &R0, &G0, &B0);
+    }
     i = 0;
-    func_0204867c(tint, &R0, &G0, &B0);
-    cnt = n;
     tt = t << 12;
     goto cond;
 body:
@@ -39,5 +41,5 @@ body:
     dst[i] = (r >> 12) | ((g >> 12) << 5) | ((b >> 12) << 10);
     i++;
 cond:
-    if (i < cnt) goto body;
+    if (i < tint) goto body;
 }

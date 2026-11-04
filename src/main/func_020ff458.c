@@ -43,11 +43,11 @@ void func_020ff458(O *o)
     L l;
     u8 buf[4];
     s32 i;
+    signed long i2;
     u8 one;
     E *eb;
     void *n;
     void *p5;
-    u32 flag;
     X *xx;
     u32 j;
     void *x;
@@ -57,6 +57,7 @@ void func_020ff458(O *o)
     u32 u;
     C *cc;
     u32 mode;
+    u32 flag;
     s32 hh;
     func_020f5b00(o->h84, &l);
     func_020f5ad4(o->h84, &o->h9c, l.b18 == 3);
@@ -77,15 +78,14 @@ void func_020ff458(O *o)
         o->fd8_1 = 1;
     }
     k = o->ba1 << 7;
-    n = func_0201f134(5, k >= 0 ? k : -k, 5, 0);
-    o->fc0 = (u32)n;
+    n = (void *)(o->fc0 = (u32)func_0201f134(5, k >= 0 ? k : -k, 5, 0));
     eb = o->e;
     i = 0;
     one = 1;
     goto c1;
 b1:
     {
-    u32 hv = o->a[i].h2 + 0x2f8 + 0x2800;
+    u32 hv = o->a[i].h2 + 0x2af8;
     j = o->b86;
     eb[j].h = hv;
     q = &eb[j];
@@ -103,7 +103,8 @@ c1:
     xx = func_020b1888((u8 *)o + 0x24, 0x4a);
     func_020b020c(xx, 0xaff8, 0);
     u = func_02085498(0xaff8, xx->f1c);
-    xx->hc = ((s32)(xx->h10 - u)) / 2 + xx->hc;
+    u = xx->h10 - u;
+    xx->hc = ((s32)u) / 2 + xx->hc;
     func_020b020c(func_020b1888((u8 *)o + 0x24, 0x49), 0x42a5, 0);
     func_020b37c4(o->fd4, ((s16 *)o->fd4)[0x9e / 2], o->b86, 0);
     func_020b020c(func_020b1888((u8 *)o + 0x24, 0x41), 0x42a6, 0);
@@ -117,27 +118,27 @@ c1:
     func_020afc78(p5, 0, func_020b8978(o->h9e));
     o->fd8_0 = func_020bc078(o->h9e, 0);
     func_020afb64(func_020b1888((u8 *)o + 0x24, 0x61), 0);
-    i = 0;
+    i2 = 0;
     goto c2;
 b2:
-    cc = &o->c[i];
+    cc = &o->c[i2];
     cc->b2 = 4;
-    hh = o->hb2[i];
-    t = &data_0211b494[i];
+    hh = o->hb2[i2];
+    t = &data_0211b494[i2];
     if (hh == 0) {
         mode = 3;
         flag = 0;
     } else {
         mode = 4;
         flag = 1;
-        if (func_020fc330(i & 0xff, hh) != 0) cc->b2 = 0;
+        if (func_020fc330(i2 & 0xff, hh) != 0) cc->b2 = 0;
     }
     x = func_020b1888((u8 *)o + 0x24, t->h0);
     func_020afb64(x, flag);
-    if (flag != 0) func_020afc78(x, 0, o->hb2[i]);
+    if (flag != 0) func_020afc78(x, 0, o->hb2[i2]);
     func_020e655c(x, mode);
     func_020afb64(func_020b1888((u8 *)o + 0x24, t->h2), flag);
-    if (o->hb2[i] > 0) {
+    if (o->hb2[i2] > 0) {
         xx = func_020b1888((u8 *)o + 0x24, t->h6);
         xx->f8 &= ~0x400000;
         xx = func_020b1888((u8 *)o + 0x24, t->h4);
@@ -155,9 +156,9 @@ b2:
         xx = func_020b1888((u8 *)o + 0x24, t->h8);
     }
     xx->f8 &= ~0x400000;
-    i++;
+    i2++;
 c2:
-    if (i < 4) goto b2;
+    if (i2 < 4) goto b2;
     func_02009594(buf, 0, 4);
     buf[0] = o->hb2[0];
     buf[1] = o->hb2[1];

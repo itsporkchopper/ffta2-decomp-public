@@ -6,6 +6,7 @@ The dump is mwccarm 2.0/sp1p5's own coloring of
 (build/research/vregs/t2.c), pcode lines left out.
 """
 import sys
+import types
 import unittest
 from pathlib import Path
 
@@ -84,6 +85,54 @@ Z f
         reason = xray.why(decision, chosen, other, coloring=bool(block["coloring"]))
         self.assertIn("program order", reason)
         self.assertNotIn("rank", reason)
+
+    def test_split_record_marks_the_cut_block(self):
+        # Code generation cut block 6c3798c0 at 101 pcodes (func_0204f6c0 at
+        # -O4); the record comes before the function's schedules.
+        dump = """L 6c3798c0 6c37bbc8 101
+D 1 3 5e7650
+Y 6c3798c0
+O 6c366c50
+D 1 3 5e7650
+Y 6c3770a0
+O 6c366d50
+Z f
+"""
+        final = xray.parse(dump)[1][0]
+        self.assertEqual(final.splits, [(0x6c3798c0, 0x6c37bbc8, 101)])
+        cut, other = final.blocks
+        self.assertEqual(xray.split_count(final, cut), 101)
+        self.assertIsNone(xray.split_count(final, other))
+        row = {"addr": 0x10, "now": 1, "after": False, "other": None, "split": 101}
+        self.assertIn("once it held 101 pcodes", xray.resched_line([row]))
+
+    def test_union_record_names_a_counter_merged_into_a_temp(self):
+        # Copy coalescing merged n (v203) into @295 (v121) and one temp into
+        # another (func_020d1020 at -O4); only the named one is reported.
+        final = xray.parse("U 203 121\nU 115 114\nZ f\n")[1][0]
+        self.assertEqual(final.unions, [(203, 121), (115, 114)])
+        p = types.SimpleNamespace(nodes={203: {"name": "n"}, 121: {"name": "@295"},
+                                         115: {"name": "@307"}, 114: {"name": "@309"}})
+        self.assertEqual(xray.absorbed(p, final), [(203, 121)])
+
+    def test_lowering_record_gives_the_statement_offset_and_counts(self):
+        # A statement lowered through 0x500361 at byte offset 0x9a8 of its
+        # file, the block's count going 0 -> 5 (func_02035660's dump).
+        final = xray.parse("Q 0x00500361 0 0x6c9350a8 88c1306ca8090000 0x6c93b588 0 0x6c93b588 5\n"
+                           "Q 0x0050039e 0 0x6c906508 88c1306ca8090000 0x6c93b588 5 0x6c93b890 0\n"
+                           "Z f\n")[1][0]
+        self.assertEqual([(q["site"], q["offset"], q["oldn"], q["newn"]) for q in final.lowers],
+                         [(0x500361, 0x9a8, 0, 5), (0x50039e, 0x9a8, 5, 0)])
+        self.assertEqual(final.lowers[1]["new"], 0x6c93b890)
+
+    def test_whatif_tags_follow_the_numbering_classes(self):
+        # params < @N < named locals < temps (pikmin lane 85)
+        self.assertEqual(xray._pair_tag("P", "T", False), "no spelling")
+        self.assertEqual(xray._pair_tag("L", "L", False), "register-only")
+        self.assertEqual(xray._pair_tag("L", "K", False), "needs a pragma")
+        self.assertEqual(xray._pair_tag("L", "K", True), "statement move")
+        self.assertEqual(xray._pair_tag("T", "T", False), "statement move")
+        self.assertEqual(xray._worst(["register-only", "needs a pragma"]), "needs a pragma")
 
     def test_pre_allocation_rank_still_breaks_the_tie(self):
         decision = {"cycle": 1, "pressure": 0}

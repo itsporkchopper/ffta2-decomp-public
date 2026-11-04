@@ -65,11 +65,13 @@ lc:
             G->cur = idx;
         } else if ((keys2 & 0x200) != 0) {
             s32 idx = G->cur;
+            St **gp;
+            gp = &data_ov003_0213f0a0;
             for (;;) {
                 idx--;
-                if (idx < 0) idx = (s16)((u32)G->n - 1u);
-                if (G->cur == idx) break;
-                if (func_ov003_0213bdb8(G->items[idx].f14) != 0 && func_ov003_0213c4e0((s32)((u32)off + (u32)idx)) != 0) {
+                if (idx < 0) idx = (s16)((u32)(*gp)->n - 1u);
+                if ((*gp)->cur == idx) break;
+                if (func_ov003_0213bdb8((*gp)->items[idx].f14) != 0 && func_ov003_0213c4e0((s32)((u32)off + (u32)idx)) != 0) {
                     i = 1;
                     break;
                 }
@@ -115,8 +117,8 @@ lc:
             if (G->hov != best) {
             if (bestDist <= 4) {
                 It *it = &G->items[best];
-                s32 snapy = it->y;
                 s32 snapx = it->x;
+                s32 snapy = ((volatile It *)it)->y;
                 o[1] = (s32)((u32)snapx << 12);
                 o[2] = (s32)((u32)snapy << 12);
                 G->spd = 0;
@@ -168,8 +170,7 @@ lc:
         func_ov003_0213bd30(o);
         reached = 0;
         if (best != -1) {
-            It *it = &G->items[best];
-            if (it->x == o[1] / 4096 && it->y == o[2] / 4096) reached = 1;
+            if (G->items[best].x == o[1] / 4096 && G->items[best].y == o[2] / 4096) reached = 1;
         }
         *out = reached;
         if ((keys & 0xf0) == 0 && reached != 0) return 1;

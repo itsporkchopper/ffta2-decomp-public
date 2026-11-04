@@ -157,8 +157,10 @@ extern void func_ov003_021372b8(void);
 
 #define WAIT(c) for (;;) { if (c) break; self->cb(1); }
 
+#pragma opt_propagation off
 void func_ov003_02137820(Self *self)
 {
+    u8 *p;
     H *h0, *h1, *h2, *h4, *h3, *h5, *h6, *h7, *h8;
     s32 z0, z1, z2, z3;
     R *r;
@@ -187,14 +189,22 @@ void func_ov003_02137820(Self *self)
     data_ov003_0213f0a0->f1a8 = func_0201db30(6, func_020a4c64, 0, 0xa9);
     data_ov003_0213f0a0->f1ac = func_0201db30(6, func_0208f96c, 0, 0xab);
     func_020912b8(0x82);
-    func_020a41dc(0, data_ov003_0213ee6c, 2, 0);
-    func_020a41dc(0, data_ov003_0213ee78, 2, 0);
-    func_020a41dc(0, data_ov003_0213ee84, 2, 0);
-    func_020a41dc(0, data_ov003_0213ee90, 2, 0);
-    func_020a41dc(0, data_ov003_0213ee9c, 2, 0);
-    func_020a41dc(0, data_ov003_0213eea8, 2, 0);
-    func_020a41dc(0, data_ov003_0213eeb4, 2, 0);
-    func_020a41dc(0, data_ov003_0213eec0, 3, 0);
+    p = data_ov003_0213ee6c;
+    func_020a41dc(0, p, 2, 0);
+    p = data_ov003_0213ee78;
+    func_020a41dc(0, p, 2, 0);
+    p = data_ov003_0213ee84;
+    func_020a41dc(0, p, 2, 0);
+    p = data_ov003_0213ee90;
+    func_020a41dc(0, p, 2, 0);
+    p = data_ov003_0213ee9c;
+    func_020a41dc(0, p, 2, 0);
+    p = data_ov003_0213eea8;
+    func_020a41dc(0, p, 2, 0);
+    p = data_ov003_0213eeb4;
+    func_020a41dc(0, p, 2, 0);
+    p = data_ov003_0213eec0;
+    func_020a41dc(0, p, 3, 0);
     data_ov003_0213f0a0->f184 = func_020a41dc(0, data_ov003_0213eecc, 1, 0);
     data_ov003_0213f0a0->f178 = func_020a41dc(0, data_ov003_0213eed8, 1, 0);
     data_ov003_0213f0a0->f17c = func_020a41dc(0, data_ov003_0213eee4, 2, 0);

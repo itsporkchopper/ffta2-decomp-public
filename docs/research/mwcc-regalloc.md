@@ -73,6 +73,10 @@ are in [mwccarm-lifetimes.md](mwccarm-lifetimes.md).
    Cross-block t6 uses u21/t22 themselves. Codegen numbering follows handler
    execution, including unused reservations made before recursively lowering
    operands; final instruction order alone does not recover the numbers.
+   An expression's result is reserved before its operands are lowered: in
+   `(a+b)*(c+d)` the product gets v20, the sums v21 and v22, so the sums
+   are colored before the product. Handler table, helper contracts and
+   evidence: [mwccarm-codegen-emission.md](mwccarm-codegen-emission.md).
 4. Lifetime splitting (0x5811f0) keeps the first AND last connected
    definition/use components on the original Object; middle components get
    new temps. Ordinary overwritten locals have an isolated synthetic entry
@@ -262,18 +266,59 @@ after-allocation block schedules dumped from six drafts.
 Which blocks get the after-allocation pass: the pcode list routines
 (delete 0x4f8820, insert before 0x4f8870, insert after 0x4f88f0) clear
 the block's scheduled flag (block +0x2a bit 8), so any block that gains or
-loses an instruction after its first schedule is scheduled again:
-`rewritepcode` deleting a copy whose two sides got the same register,
-spill code, peephole changes. `match.py brief` prints a `resched:` line
+loses an instruction after its first schedule is scheduled again. Every
+such call site, by pass and condition:
+[mwccarm-rescheduling.md](mwccarm-rescheduling.md). The xray hook
+redirects all 278 calls (and the constructors 0x4f83c0/0x4f8410 and
+prepend 0x4f88c0, logged under their own caller) and records the first
+change to each scheduled block; objects are unchanged (33 functions,
+hook on and off). Over 80 schedule/mixed census drafts (2664 changes):
+conditional move-up 0x5024e0 716, spill reload 0x526dc0 495, reload or
+rematerialization 0x592ba0 277, block merge 0x4f8c40 260, spill store
+201, stack address resolution 0x4fcfa0 183, epilogue duplication 111,
+child-head move 90, spilled definition deleted 78, local CSE 0x505100 40,
+coalesced copy 0x50ad60 35, out-of-range stack offset 0x4fcc40 45,
+others under 25 (store forwarding, loop hoisting, address-mode folding
+among them). Of
+1822 after-allocation block schedules, 43 have no logged change, all
+blocks with no recorded schedule before allocation. This establishes a first
+observed schedule, not a new Block birth: an existing block can become eligible
+later, and the current hook does not record births. See
+[Block lineage and hook sites](mwccarm-rescheduling.md#block-lineage-and-hook-sites).
+Changes are attributed by
+the Block the hook saw, since a moved pcode's old block can differ. The copy
+in banjo's `f(8, self->b605 = 6, 1)` (func_ov011_0213f77c, ours 0x248)
+is deleted by the coalescer during allocation (0x50afdd), not by color
+rewriting (0x513ba6, never a first change in the sample; later
+changes are not logged). func_02050e28's literal 0
+becoming `mov r6, r8` in the ROM (`mov r5, r8` in mwccarm-rnd's controls)
+is after-allocation local CSE; our draft keeps `mov r6, #0`, so ours logs
+no such change (blocked before allocation in loop preheaders:
+[mwccarm-constant-registers.md](mwccarm-constant-registers.md)).
+`match.py brief` prints a `resched:` line
 (xray `resched_row`) for each block with an inverted pair: whether ours was
-scheduled again after allocation, the spill loads/stores and other
+scheduled again after allocation and which pass changed it first
+("first changed by"; only the first change is logged, so a later one can
+also need removing), the spill loads/stores and other
 instructions added and removed since its first schedule, and the inverted
 pairs left by the other choice (the simulated after-allocation order for a
 block ours scheduled once, its first-schedule order for one ours scheduled
 again). Batch 1029's six cases: func_0204c124 needs the reschedule;
 func_0207680c and func_020c5f50 are in our first schedule's order (ours
-reschedules because of spill code); func_02076bb8, func_02041130 and
-func_020a652c are neither.
+reschedules because of a spill reload, 0x526dc0); func_02076bb8,
+func_02041130 and func_020a652c are neither. Batch 1040 matched the first
+two without stopping the reschedule: with the spilled variables and the
+callee parameters they pass declared u8, the after-allocation DAG gains
+edges among the stack slots (func_0207680c: store #68 -> store #64 ->
+reload #68) and that schedule is the ROM's. `resched:` now tries a
+reschedule with each block's stack loads/stores kept in program order and
+says so when it gives the ROM's order exactly (both drafts; 3 of 77
+rescheduled blocks in the census sample). Why: a byte or halfword
+variable spilled as itself gets a word-wide spill store, which exceeds its
+size, so its alias falls back to the worst-case set and orders it against
+other stack accesses; with only the locals or only the parameters narrow,
+a word-sized temp is spilled instead and nothing changes
+([mwccarm-scheduler-memory.md](mwccarm-scheduler-memory.md)).
 
 Which source forms leave such a copy (2026-10-28, synthetic one-block
 functions, `-O4,p`; counted: pre-allocation pcode deleted later, and
@@ -284,13 +329,26 @@ whether the block was scheduled again):
 | `f(8, o->b = 6, 1)` (store of a constant as argument) | yes |
 | `f(8, o->b = k, 1)` (k a parameter), `f(8, o->w = h(), 1)` | yes |
 | `o->c = o->b = 6` | yes |
-| `f(k, 0, 1)` (a parameter passed on) | yes |
+| `f(k, 0, 1)` (historical ABI unrecorded) | ABI-dependent: new r0 control coalesces literal arguments; k's copies disappear earlier (below) |
 | `o->b = 6; f(8, 6, 1)` | no |
 | `f(8, o->b = k + 1, 1)`, `o->c = o->b = k + 1`, `o->w = o->b = h()` | no |
 | `y = k + 1; o->a = y; f(y, 0, 1)` (also with the store after the call) | no |
 | `x = h(); o->b = x; f(x, 0, 1)`, `x = h(); g(x)` | no |
 | `y = x;` local copies, with or without `opt_propagation off` | no |
 | `f(8, y = k + 1, 1)`, `o->a = (y = k + 1)` (local assignment as value) | no |
+
+The original scratch fixtures were not saved. New explicit neutral controls
+with `void f3(int, int, int)` distinguish the ABI: when k is the sole parameter
+in r0, backend CSE `505100` removes its outgoing copy and `509d00` removes the
+dead incoming copy before graph coalescing. The two later `50afdd` deletions
+are the literal 0/1 argument copies. With caller `(o, k)`, k arrives in r1 and
+its incoming copy also coalesces; the outgoing r1-to-r0 move remains. These are
+new causal controls, not replays of the lost fixtures. Nonvolatile byte-store
+and chained-constant controls directly retain a copy at the first schedule,
+delete it through coalescing, and schedule the block a second time. An
+after-allocation reschedule does not mean the invalidation happened after
+coloring. Detailed phase evidence and the separate ARM VLA mechanism are in
+[the rescheduling study](mwccarm-rescheduling.md#arm-source-controls-and-the-vla-mechanism).
 
 On func_0204c124 (block 0x3bc, which the resched line says needs the
 reschedule), 16 rewrites of line 219 (a local copy of the call result, the
@@ -451,9 +509,12 @@ register operands (reads and writes 2, write only 4, no write 1). The
 copy carries 0x10 from creation; no pragma clears it. `xray.py sched`
 names each rank.
 
-Blocks are split before the first schedule (0x4ffc90, at -O4): at a
-statement boundary once the block's raw pcode count exceeds 100 (raw
-pcode, not C statements or final instructions). In func_ov003_02137820
+Before the first schedule, `0x4ffc90` checks selected statement boundaries:
+at -O4, a signed raw PCode count greater than 100 starts an empty successor
+before lowering the next statement. Count 100 stays; 101 starts a successor.
+Existing PCodes stay in the old block, and one statement can overshoot the
+threshold. See [the hook contract](mwccarm-rescheduling.md#block-lineage-and-hook-sites).
+In func_ov003_02137820
 seven extra pointer copies (removed as dead before the first schedule,
 so adding no height) took a region from 94 to 101 pcodes; the split put
 the constant before the copy at equal cost in pressure mode, 5 -> 2
@@ -584,13 +645,69 @@ Layouts used (sp1p5):
   +0x2c flags (1 spilled, 2 pushed, 4 coalesced, 0x200 register pair),
   +0x2e degree, +0x32 edge list (edge: +4/+8 next for the lower/higher
   end, +0xc low vreg, +0xe high vreg).
-- PCode: +0 next, +4 prev, +8 block, +0x24 byte offset in the final code,
+- PCode: +0 next, +4 prev, +8 block, +0x24 cached byte offset,
   +0x28 opcode, +0x2a condition (0xe = AL), +0x2c argc, +0x2e args of 0xe
   bytes (kind 0 = register, class, effect 1 read / 2 write / 4 last use,
-  reg). The same PCode objects survive coloring, scheduling and peephole,
-  so a final instruction's offset maps back to its virtual registers.
+  reg). A surviving PCode object can connect virtual and physical operands,
+  but later passes can replace objects. The +0x24 offset can also be stale
+  after adjacent instructions move; validate final order and encoded bytes
+  before mapping an instruction address back to a virtual register.
 - Object: +8 HashNameNode*, name string at +0xa.
 - PCodeBlock: +0 next, +0x14 first pcode, +0x1c index.
+
+## Final snapshot and emitted instruction order
+
+The final hook is the call at `471d6d` to `4fe660`. It records the linked Z list
+before calling the original helper. When enabled, the final scheduler
+(`4ff8c0`, called at `471d51`) runs before this hook; layout and encoding have
+not finished. The
+retained offset fixture has an ADD/MOV swap: their cached +0x24 fields remain
+`7c`/`80`, while final list order and ELF words put MOV at `7c`, ADD at `80`.
+Layout `4f8970` writes those fields; final scheduling can relink instructions
+without updating them. Later layout rewrites the offsets.
+
+Current xray maps by final-list position, with an instruction-count check;
+it does not use +0x24. On the verified ordinary ARM late paths, surviving
+instructions keep their flattened order. Literal replacement `515130` and
+direct-call lowering `517010` replace one instruction at the same position.
+ARM946E's `ff` indirect call stays one instruction; the `77` form on the verified valid-target path expands
+to two. Literal-pool placement `515740` can split a block and add a skip branch
+or padding, while preserving the old instruction sublist's order. Pool data
+are excluded from the decoded code stream. See also
+[mutations after final scheduling](mwccarm-rescheduling.md#mutations-after-final-scheduling).
+
+For these code-only ARM lists, with accurate code/data classification and no
+other filtering loss, late processing adds a nonnegative number of code
+instructions. Equal counts therefore exclude those additions and retain the
+positional association. This is a bounded result, rather than a general
+one-PCode/one-instruction identity rule.
+
+The decoder premise matters. A neutral literal `0xe51f0010` itself decodes as
+`ldr r0,[pc,#-16]`. Before `925d8632`, pool inference processed that data word
+and falsely removed a real EOR from a seven-instruction function; the count
+check rejected it at 7/6. A one-bit control literal retained 7/7. The current
+filter ignores a word already identified as pool data, and both saved cases
+now retain 7/7. All 122 positions in three earlier ARM fixtures were also
+checked against encoded opcode classes, physical operands and immediates.
+
+The examined single-reference, one-word mid-function pool fallback inserts a
+branch after the old literal load, with the pool immediately after that branch. A synthetic replay of this
+native-derived layout exposed another condition: objdump prints its zero-offset
+load as `[pc]`, which the original matcher missed. The resulting false data
+inference could remove the old load and cancel the added branch's count,
+passing the guard with the old literal PCode paired to the branch. This was
+a model witness, without a larger source compilation.
+
+`8673f6ac` recognizes `[pc]` as a zero-offset literal load. On this route the
+real load now identifies its pool before inference reaches the data word;
+the fake load is ignored, the added branch stays in the code stream, and the
+count guard rejects the additional instruction. Current-source replays check
+both the saved programs and this synthetic layout. No unsafe equal-count
+case remains established on the reviewed paths after these fixes. The larger
+fixture was stopped before any compiler run.
+Arbitrary Thumb alignment/long branches, pre-existing data directives,
+backward-first-use or unreferenced data, and unclosed Block-flag writer cases
+are outside this ordinary ARM conclusion.
 
 ## Pitfall: host calls after a spill
 
@@ -635,7 +752,7 @@ the named counter with three products: `<=` and reversed tests, `for`
 instead of goto, `i = i + 1`, a per-iteration copy, an `(s32)` index, the
 `ms` call first (4 products). The draft needs the counter numbered late
 (`xray whatif --at v31=225`); which source makes the counter a late temp
-is open. No matched function has this loop shape.
+is open (answered below: `optimization_level 2`).
 Further controls: every counter type of 32 bits or less (`u8`, `s8`,
 `u16`, `s16`, `int`, `unsigned`, `u32`) gets the copy and three products;
 `long` and `unsigned long` keep the named counter and share one product.
@@ -643,4 +760,69 @@ The copy is numbered among the first vregs (v16-v20 of 16-92) whether the
 loop is at the top level, inside an `if`, inside a `switch` case, in an
 inner block or in a `static inline` helper. So a late counter number in the ROM
 does not come from any of these forms.
+
+`#pragma optimization_level 2` is such a form (pikmin, batch 1049):
+func_020d1020 matched (39 -> 0) with it beside its opt_* pragmas, its
+array-index counters staying named locals instead of merging into low
+`@N` CSE temps; one u32 counter per ROM register, loop tails as
+`if (!c) break; goto body;`, and no cast in the compare (a cast brought
+the merge back). A sweep of levels 1/2/3 over the 108 unmatched drafts
+(rnd, main f8f335d8) matched func_0204f6c0 at level 2 (4 -> 0; also
+level 3) and took func_ov008_0213429c 122 -> 108, but it placed the level
+after the drafts' opt_* pragmas, undoing them. Rerun with the level first
+(main 7325fe97, both of those now carry it): func_02026fa0 63 -> 62 and
+func_ov003_021352f4 104 -> 103 at level 2 or 3; level 1 never helps.
+search.py's pragma mode tries level 2 with every set.
+On a `for` version of this section's loop (rnd fixture, `opt_strength_
+reduction off`): level 4 shares one `i * 0x14` product, level 2 makes
+three, level 3 none (the pointer is stepped), the counter named `i` in
+each. Mechanism (pikmin, 2026-10-29, neutral fixtures and a patched
+compiler both ways): at level 4 and up, option +0x20a (0x63d6ec, no
+pragma) runs the IR optimizer's pass loop twice; the second common
+subexpression pass (0x579e00) unifies the `@N = (ulong)i` conversion
+copies the first left into one low-numbered temp that becomes the
+counter. Levels 2 and 3 run one pass, so `i` stays named; with mixed
+strides one pass still merges, but into a late temp next to `i`. No
+opt_* pragma, alone or all together, stops it at -O4.
+`#pragma optimization_level N` re-runs the option initializer, so opt_*
+pragmas before it are overwritten; write it first. Level 2 is -O4 with
+eight options off (loop invariants, strength reduction, lifetimes,
+unrolling, vectorizing, empty-loop removal, loop rotation, non-register
+access optimization) plus the single pass and a backend address-mode
+change; level 3 keeps the eight.
+
+Further neutral controls (mwccarm-rnd, 2026-10-29) separate retaining three
+products from making the counter late:
+
+| Control | Actual products | Counter and remaining later persistent values |
+|---|---|---|
+| Signed/unsigned 64-bit counter with index narrowing | 1 | The counter reserves v30/v31 and remains earlier than computed values |
+| CSE off, one used byte-offset holder | 3 | Counter v17/r9; three array bases and three stored-zero values remain later |
+| Three used array-base holders, default propagation | 3 | Counter v20/r6; three stored-zero values remain later |
+| Same holders, propagation off, one or three named zeros | 3 | Counter v21/r5 or v23/r5; the DD base and a persistent stride value remain later |
+| One additional used DD-base holder, propagation off | 3 | Counter v22/r4; the named DD base is v16, while the stride remains v42/r11 |
+
+The 64-bit fixtures each exercise fourteen actual rejected narrowing candidates;
+the parent multiplication still shares. The offset control has one actual counter
+web feeding all three products. Its stored zeros capture the initial zero before
+the loop; the backedge bypasses those captures. The fresh canonical CSE-off
+baseline has six MULs plus one MLA, so it has seven multiply-containing sites;
+the historical six-MUL note lacks the original scratch needed for exact replay.
+
+The base/zero controls each retain eight mutually interfering persistent values.
+With propagation off, three named zeros become one backend value; the one-zero
+and three-zero controls have identical text and relocations. Extra source names
+therefore do not establish distinct live values or a later effective counter.
+Frontend Object reservation, computed vreg, active representative and physical
+color must be checked separately. The additional DD holder changes the order
+of a genuinely used base value and retains the same counter web and three
+products. All twelve active virtual nodes correspond to the prior one-zero
+control with identical flags, costs and complete neighbor sets, including
+physical constraints. Reordering only the DD base in that earlier graph predicts
+the measured active push order, simplify decisions and colors. Inactive slots
+differ (33 versus 34 allocatable slots overall). The counter is last among the
+seven principal values simplified in the same sweep; the stride simplifies earlier and keeps r11. This is a bounded
+source ordering result. The r4 counter remains a named Object, with a higher
+persistent stride vreg; it does not establish a late anonymous counter creator
+or a source recipe for the original function.
 
