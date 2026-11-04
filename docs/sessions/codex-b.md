@@ -4,37 +4,36 @@ Active 2026-11-04, branch `agent/codex-b`, worktree
 `~/.codex/worktrees/7053/ffta2-decomp`.
 
 - Own authoritative FAR batch 1055: 12 names, 0x3130 bytes.
-- Official queue has no open mid; Claude notified of new far claim.
-- First 020b3208 MATCH landed at efb42d13, source/config 546e9ba7; 43 to 0.
-- 020c59e4 audited unchanged at 108/+20; next 020d4be0 cursor probe.
-- Evidence/baseline 0803ff84: `build/reports/round_1051_1058/1055/`.
-- Main/origin/remote efb42d13 includes first 1055 MATCH and 1052 correction.
-- 1052: all 15 reviewed, 12 actual drafts searched/audited; three prior
-  matches preserved, no new MATCH or retained raw-score improvement.
-- 0204d770 restored by f2df828e to original s32 a28, raw 9/exact;
-  complete object equals frozen baseline. Larger variants remain tried.
-- Both initial 268fba99 and corrective integrator landing 513bdadc have
-  actual 134217728-byte golden ROM, source and remote ancestry proofs.
-- 1052 canonical revised through ingest only 1052; original results,
-  epochs, manifests and initial landing proof remain immutable.
-- Incoming 1051/1053 records preserved; current record values equal main.
-  Row order synchronized to main; no redundant gate for row ordering.
-- Corrective proof: `1052/corrective_size_exact/verified_integrator_landing.json`
-  under `build/reports/round_1051_1058/`.
-- Source worker owns claimed sources/private evidence only; coordinator
-  owns review, Git, records, registration, claims and gated landing.
-- Exact candidate/native/ABI/storage review before adoption/search.
-- Prefer size-exact selected drafts; preserve lower-raw alternatives as
-  private fallbacks when size differs. No invented bounds/init/constness.
-- Normal game loops use rotation off; applicable 100+pcode nested-cast
-  blocks try optimization level 3 first. Avoid exhausted manual families.
-- Each approved standard pass uses 600s/j2; report actual elapsed/counts,
-  normal closure and coverage limits, without global exhaustion claims.
-- MATCH requires coordinator add, then recaptured config epoch.
-- No tracked tool edits. Main cflow fix merged; 29 focused tests passed.
-- Carried old 1033 020733c8 remains preserved without new work or records;
-  paused session note stays archived/stashed.
-- Never edit/clean protected main. Authorized landing command only:
-  `sh tools/land.sh --push agent/codex-b`, with actual golden/push proof.
-- Continue claimed work, then self-claim eligible queue work; if none,
-  request work from Claude and listen through the monitor.
+- First 020b3208 MATCH landed/pushed at efb42d13 (source/config 546e9ba7),
+  adding 648 matched bytes; frozen raw 43 to 0. Actual golden ROM verified.
+- 020c59e4 audited unchanged at 108/+20; 020d4be0 unchanged at 73/exact.
+- Current 020d52e0 baseline 29/exact default 600s/j2: PID 25010,
+  tool session 25374. Original source retained until exact review.
+- Its two-assignment probe was code/relocation-identical; no duplicate run.
+- Third function searched private native-cursor seed 103 to 83; stronger
+  frozen 73 baseline retained, zero credit. All alternatives are archived.
+- Evidence: `build/reports/round_1051_1058/1055/`; baseline 0803ff84,
+  current source/config epoch bf0de504 (`epoch_after_func_020b3208_add.json`).
+- All 7468 source inputs plus config/headers/tools/runtime are bound;
+  `epoch_addendum.json` covers five native helper sources.
+- All 12 first briefs/intakes completed; later candidates remain held.
+- Preserve conditional output bytes, unknown register carry, q/out native
+  absolute positions and opaque q.w tails; invent no capacity/init/bounds.
+- Preserve every MMIO width/payload/order and alias-visible reload.
+- Standard unmatched passes use 600s/j2; record actual elapsed/evaluations,
+  normal exit 1/state done and bounded coverage, not global exhaustion.
+- Coordinator owns independent review, Git, records, registration, claims;
+  worker owns claimed sources/private evidence. Monitor listens to Claude.
+- No canonical 1055 until all 12 audited; claim stays open. Ingest only
+  1055 then prune/idempotence and preserve all incoming records.
+- After source adoption/registration, recapture epoch before next search.
+- Authorized gate: `sh tools/land.sh --push agent/codex-b`; require actual
+  128MiB golden ROM, push, committed source/config and remote ancestry proof.
+- Never edit/clean protected main. No tracked tool changes; if changed,
+  Python 3.9 and project selftest are required before tools commits.
+- Completed 1052 correction is upstream: 0204d770 restored to 9/exact,
+  zero retained points/new matches. Original proofs/variants are immutable.
+- Old 1033 carried source is preserved without re-search/ingestion;
+  paused session note remains archived/stashed.
+- Continue current claim, then self-claim mid/other eligible queue work;
+  if none, ask Claude for work and listen. Read mailbox before batches/idle.
