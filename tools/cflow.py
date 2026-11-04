@@ -341,6 +341,8 @@ class Model:
             t, nxt = self._peek(), self._peek(1)
             if t is None or nxt is None:
                 raise Unsupported("declaration")
+            if t.text == "(" and nxt.text == "*" and type_toks:
+                return self._fnptr_decl(first, node, " ".join(type_toks), top, end)
             if t.text in ("{", "(", ";"):
                 raise Unsupported("aggregate or function-pointer declaration")
             if t.text == "*":
@@ -386,6 +388,38 @@ class Model:
             self._take(";")
             break
         self.decls.append((first, self.pos - 1, ids, top))
+        return node
+
+    def _fnptr_decl(self, first, node, ret, top, end) -> Node:
+        """`R (*name)(params) [= E];`, one declarator: a function pointer
+        local. Its type is the whole declarator shape, so no other local can
+        hold it, and it is pinned (escaped): roles never retypes, merges or
+        hoists it. Calls through it are ordinary uses of name."""
+        self._take("(")
+        self._take("*")
+        ni = self.pos
+        name = self._take()
+        if name.kind != "id":
+            raise Unsupported("declarator")
+        self._take(")")
+        pa, pb = self._paren()
+        params = "".join(t.text for t in self.toks[pa:pb])
+        ty = f"{ret} (*)({params})"
+        v = Var(len(self.vars), name.text, ty, False, False, (self.pos, end), len(self.decls), False)
+        v.escaped = True
+        self.vars.append(v)
+        if self._peek().text == "=":
+            v.init = True
+            self._take("=")
+            a, b = self._span_to((";",))
+            self._expr(a, b, node)
+            self._occ(node, ni, v, "def")
+            node.kills.add(v.id)
+        self.scopes[-1][v.name] = v
+        if self._peek().text != ";":
+            raise Unsupported("function-pointer declaration with several declarators")
+        self._take(";")
+        self.decls.append((first, self.pos - 1, [v.id], top))
         return node
 
     def _paren(self):
