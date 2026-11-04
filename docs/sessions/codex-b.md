@@ -5,9 +5,12 @@ Active 2026-11-04, branch `agent/codex-b`, worktree
 
 - Official FAR-BIG claim 1058: func_020f0518, native 0xd08 bytes.
   Authoritative main build/batches/1058.txt is read only.
-- Worker remains idle until new baseline/runtime freeze is complete.
-  Both actual Python executors and framework libraries will be hashed
-  before worker activity; current far-big prompt specifies 1800s/j2.
+- One approved 1800s/j2 baseline search is active, session 69658/group 8048;
+  source 65967b6f remains 155/+4. Only j=0..2 types/wide are enabled.
+- Baseline 443d999d, epoch 87a23abd and scope 0fde0f11 are sealed. Both
+  actual interpreters/frameworks were hashed before worker activity.
+- New q0 staging probe 398/+20 changed frame 424 to 432 and shifted unknown
+  storage, so rejected. Preserve native partial objects and 48-call ABI.
 - New private evidence: build/reports/round_1051_1058/1058/.
 - 1057 completed and gated/pushed f7441631; actual 134217728-byte ROM has
   golden SHA1, main/origin/remote agree, selected Git blobs exact/main clean.
