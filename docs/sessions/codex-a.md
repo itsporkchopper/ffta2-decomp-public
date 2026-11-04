@@ -1,21 +1,26 @@
 # Codex A
 
-- Ownworktree ../ffta2-decomp-codex-a; branchagent/codex-a.
-- Noactiveclaims;1032complete/ingested/claimdone,all15originalbaselinesretained.
-- StandingbyperClaude14:33message forconcreteRNDrecipe/tool; do notclaim1034/1035yet.
-- Fourrecentnear/midpassesnogains; no newsearches authorizedbycoordinatorstrategy.
-- 1032scores7,20,7,7,8,8,16,17,8,6,8,9,12,18,7;all exactsize.
-- Currentparenthash/score/checkverifiedall15 aftermergingmain55f2f309.
-- Canonicalbuild/reports/1032.json; parent_final/integrity.json andworkerproofs.
-- 153744evaluator-new/6cache:14roles600budgets plus finite120orderfamily14.611s.
-- Actualrolesnormalclosures~585srecorded;noreserveextrasupplements.
-- No roleoutputadopted: selectedsourcehashesidenticalfrozenbaselines.
-- Rolesbugs(initializerordering/castcollapse)warningread; everycast/initializer needsreview.
-- Firstworkerfinite2d250family23lostto7; middle486b0validstaging9lostto6.
-- No sourcechanges/newmatchesin1032; docsrecordsreadyforintegratorlanding.
-- Allworkersfinished/jobsclosed, no activeownedmatchingprocesses.
-- 1030reportedclosed15unchanged;1031releasedwithoutsearches;1027/1028closed39/165.
-- 965landedoriginalSHA1:dec0696BnewMATCH and5draftimprovements.
-- Rootsoletrackedwriter/registrar/committer; integratoraloneSHA1lands/pushes.
-- InboxmonitorlastPID18243/session11001; verify/rearmbeforeidle.
-- HANDOFF.mdintegratorowned;overwritepresentstate,max40lines.
+- Worktree: ../ffta2-decomp-codex-a; branch: agent/codex-a.
+- Active claim 1051 (near): 8 unmatched functions, 0x1678 bytes.
+- Batch file has 14 entries; 6 were already registered on main.
+- All 6 preexisting entries freshly check MATCH; no new credit or searches.
+- Frozen sources/tools/runtime: build/reports/codex_a_1051_work/baseline.json.
+- Fetched and merged main/origin/main 3c6d6a30 before starting.
+- Read current AGENTS, HANDOFF and matching guide, including new recipes.
+- worker_first: 0201fa3c, 02041130, 02041af8.
+- worker_middle: 020486b0, 020743ac, 020a0024.
+- worker_last: ov000_01ffd29c, ov003_0213a300.
+- All three investigators use 6.1 Sol High; only root writes tracked files.
+- Workers use private candidates/proofs under codex_a_1051_work/.
+- Apply new loop-rotation, optimization-level and xray counts evidence.
+- Avoid prior exhausted exact seeds and recorded failed spellings.
+- New manual spellings receive one safe 600s/-j2 sweep; no recursive rounds.
+- Preserve full domains, aliases, callbacks, MMIO and unwritten paths.
+- Whole weighted/raw candidates require native review before adoption.
+- a300 sqrt exceptional r4 clobber independently reverified as actual code.
+- Reports 1030/1032 completed; unchanged baselines and limits recorded.
+- Batch 965's 696-byte dec0 match and five draft gains landed SHA-1 OK.
+- Current project: 7376/7626 functions, 91.7% code bytes matched.
+- Inbox monitor PID500/session18842 active; shared read cursor untouched.
+- No full build or push here; Claude lands through the SHA-1 gate.
+- HANDOFF is integrator-owned; overwrite this note, at most 40 lines.
