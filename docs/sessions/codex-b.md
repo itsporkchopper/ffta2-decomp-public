@@ -5,7 +5,7 @@ Only worktree: ~/.codex/worktrees/7053/ffta2-decomp.
 
 - Sole MID 1060 claim: 15 functions/0x60e8, authoritative main batch file.
   Evidence: build/reports/round_1059_1066/1060/.
-- First eleven READY results independently audited; all source unchanged,
+- First twelve READY results independently audited; all source unchanged,
   zero retained points/new matches. No canonical 1060 report yet.
 - Seventh search completed normally before pause, no signal issued;
   resumed with one fresh final validation, no repeated search.
@@ -14,8 +14,8 @@ Only worktree: ~/.codex/worktrees/7053/ffta2-decomp.
   Original result, both immutable companions and supplemental audits bound;
   no further ninth family, source adoption or repeat search.
 - Tenth retained 7/exact after 600.481671s; both saved rankings are baseline.
-- Eleventh retained 7/exact after 600.782822s. Twelfth 020733c8 released
-  under refreshed epoch; preserve unwritten t40/opaque native frame history.
+- Twelfth retained 7/exact after 600.726916s under refreshed epoch;
+  unwritten t40/opaque native frame history preserved. Thirteenth released.
 - Baseline 5f370994 and old epoch 4c6bf4c8/addendum 64a251ad sealed. BOTH actual
   Python executors/frameworks prehashed and identities verified at final.
 - Main/origin 5993877b merged cleanly at c7436853; external matches retained.
