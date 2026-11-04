@@ -5,10 +5,10 @@ Active 2026-11-04, branch `agent/codex-b`, worktree
 
 - Own authoritative FAR batch 1055: 12 names, 0x3130 bytes.
 - Official queue has no open mid; Claude notified of new far claim.
-- First 020b3208 MATCH registered, source/config commit 546e9ba7; 43 to 0
-  via three declaration-pair swaps. First-match gate pending; next source
-  adoption held. Baseline 0803ff84: `build/reports/round_1051_1058/1055/`.
-- Current main/origin/remote 513bdadc includes completed 1052 correction.
+- First 020b3208 MATCH landed at efb42d13, source/config 546e9ba7; 43 to 0.
+- Next 020c59e4 baseline 108/+20 default 600s/j2 running, PID 53760.
+- Evidence/baseline 0803ff84: `build/reports/round_1051_1058/1055/`.
+- Main/origin/remote efb42d13 includes first 1055 MATCH and 1052 correction.
 - 1052: all 15 reviewed, 12 actual drafts searched/audited; three prior
   matches preserved, no new MATCH or retained raw-score improvement.
 - 0204d770 restored by f2df828e to original s32 a28, raw 9/exact;
