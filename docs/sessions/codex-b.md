@@ -5,10 +5,11 @@ Active 2026-11-04, branch `agent/codex-b`, worktree
 
 - Official FAR claim 1056: five current drafts, 0x1424 bytes; authoritative
   main build/batches/1056.txt also lists one already matched function.
-- Source worker is doing read-only intake; no candidate/search released.
+- First two drafts independently audited unchanged at 32/exact and
+  121/exact. Third baseline 90/+4 is the sole approved 600s/j2 search.
 - New evidence scope: build/reports/round_1051_1058/1056/.
-- Next: freeze current sources, objects, native bytes, tools, headers,
-  config and runtime, then independently approve each exact search scope.
+- Fresh baseline802a5d56, epoch7e22ddd0 and native-helper addendum sealed.
+  Preexisting ov011_0213ec38 independently rechecked MATCH with zero credit.
 - Per-function brief/prior/Ghidra/native/calls/domain review required;
   current FAR budget 600 seconds, j2. Preserve strongest safe fallback.
 - Completed 1055 landed/pushed at b043fe5c; main/origin/remote equal.
