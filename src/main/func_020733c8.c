@@ -50,9 +50,9 @@ extern void func_0206d6bc(void);
 s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, s32 p6, s32 p7, s32 p8, s32 p9, s32 p10, s32 p11)
 {
     s16 s6c;
-    u32 arr138[18];
+    u32 (arr138)[18];
     S2 s70;
-    u8 buf88[0xb0];
+    u8 (buf88)[0xb0];
     s16 s6a;
     void *ent;
     s32 bf;
@@ -118,7 +118,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, s32 p6, s32 p7, s32 p8
     if (p9 != 0) {
         s70.a = 0x235b;
     } else if (p10 != 0) {
-        s70.a = p10 + 0x234d;
+        s70.a = (u32)p10 + 0x234d;
     } else {
         s70.a = wp->f0 + 0xbb8;
     }
@@ -180,7 +180,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, s32 p6, s32 p7, s32 p8
             break;
         }
     }
-    cnt4c = cnt44 - 1;
+    cnt4c = (s32)((u32)cnt44 - 1);
     hd = (Hd *)(g + 0xc000);
     for (;;) {
         if (func_020c37a8(p11) != 0) {
@@ -200,7 +200,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, s32 p6, s32 p7, s32 p8
         }
         if (cnt44 > 1 && func_02047068(wp->f0) == 0) {
             if (r10 & 0x110) {
-                i9++;
+                i9 = (s32)((u32)i9 + 1);
                 if (i9 >= cnt44) i9 = 0;
                 t40 = func_02072ffc(g, wp->f0, obj, arr138[i9], &s60, &s5e, p6, p7, p10 != 0, buf88, 4);
                 {
@@ -213,7 +213,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, s32 p6, s32 p7, s32 p8
                     func_020e035c(s60, s5e);
                 }
             } else if (r10 & 0x220) {
-                i9--;
+                i9 = (s32)((u32)i9 - 1);
                 if (i9 < 0) i9 = cnt4c;
                 t40 = func_02072ffc(g, wp->f0, obj, arr138[i9], &s60, &s5e, p6, p7, p10 != 0, buf88, 4);
                 {
@@ -279,7 +279,7 @@ L3c50:
                 func_020a2ae8(1);
                 func_020479fc(0, 0);
                 func_02072a50(arr138, cnt44, 0);
-                outp[0] = p6;
+                *(volatile u8 *)outp = p6;
                 outp[1] = p7;
                 ((Out2 *)(outp + 2))->f3 = (u8)p10;
                 r10 = 1;

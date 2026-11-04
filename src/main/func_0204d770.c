@@ -76,7 +76,7 @@ void func_0204d770(void *x, Y *y, u8 *s, u32 len, s32 copy, s32 flag)
     D desc;
     Q rect;
     s32 i2c;
-    s32 a28;
+    u16 a28;
     u8 n24;
     s32 f20;
     s32 f1c;
@@ -93,7 +93,6 @@ void func_0204d770(void *x, Y *y, u8 *s, u32 len, s32 copy, s32 flag)
     s32 r7;
     s32 i;
     a28 = 0;
-    n24 = 0;
     f20 = 0;
     f1c = 0;
     f18 = 0;
@@ -103,6 +102,7 @@ void func_0204d770(void *x, Y *y, u8 *s, u32 len, s32 copy, s32 flag)
     p = s;
     v6 = 0;
     c0 = 0;
+    n24 = 0;
     goto outer_cond;
 outer_body:
     cnt = 0;

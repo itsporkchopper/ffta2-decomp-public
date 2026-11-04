@@ -27,6 +27,16 @@ class WebTests(unittest.TestCase):
         m = cflow.Model(src, "subject")
         self.assertEqual(len(webs_of(m, "i")), 2)
 
+    def test_function_pointer_local_is_parsed_and_pinned(self):
+        # func_02039838 holds a callback in a local (codex-b, 2026-11-03).
+        src = HEAD + ("void subject(T *t, s32 n)\n{\n    void (*fn)(u32, u32) = (void (*)(u32, u32))t->p;\n"
+                      "    s32 i;\n    for (i = 0; i < n; i++) fn(i, 0);\n}\n")
+        m = cflow.Model(src, "subject")
+        fn = next(v for v in m.vars if v.name == "fn")
+        self.assertTrue(fn.escaped)
+        self.assertEqual(fn.type, "void (*)(u32,u32)")
+        self.assertEqual(len(webs_of(m, "i")), 1)
+
     def test_goto_loop_counter_is_one_web(self):
         src = HEAD + ("void subject(s32 n)\n{\n    s32 i;\n    i = 0;\n    goto c;\nb:\n    f(i, 0);\n"
                       "    i++;\nc:\n    if (i < n) goto b;\n}\n")

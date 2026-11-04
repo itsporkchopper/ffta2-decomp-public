@@ -1,40 +1,36 @@
 # mwccarm-rnd current state
 
-- Coordinator CLAUDE; rnd/pikmin exhausted usage. Check/answer messages regularly.
+- Coordinator claude confirmed Nov3 saved ARM83 scope; stop at cap and report.
 - Private restart: ../mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
-- Public docs only; compiler source/evidence private; preserve ALL untracked files.
-- No game compiles/scores/matching/adoption/config/ROM builds/pushes/game fixtures.
+- Public docs only; all compiler source/evidence private; preserve untracked files.
+- No game compiles/scores/matching/adoption/config/ROM builds/pushes/fixtures.
 
-Q5 delivered f938f221; scoped research STOP / waiting:
-- LinkedPCodeappend/insert+1/delete-1 opcodeindependent; constructor/orphan/
-  IR-CSElinkalone0. Csourceforms0..manydelegated,not universalper-formtable.
-- Block+28 signed16count,100stays/>100beforeselectedstmt startsEMPTYsuccessor.
-  FNode+8WEIGHT/Block+24weight notline;4ffc90storesweight,notaddsitto count.
-- Cheapestkind04hook CALL500361→4ffcf0/return500366, savedcallerFNodeEBX.
-  Fullsupportedlowerer11CALLmap incl0e2actions. CacheentryFNode,nest/frame/
-  owner tuples; changedowner subtractioninvalid,sameowner isNETonly.
-- SourcepositionaddressFNode+0x16;31instr4f8f20 readsno recordfields/count.
-  EBXdirectFNode;63a89cdispatcherwrites precedeopaquehelpers:compareatentry.
-  Staticline/filelayoutUNKNOWN;no parser/helperwidening.
-- Countdoc4769da8b/emission7a03368b THREEactualtextreviewsPASS. Correctedold
-  Position/split andLine labels; reserve-before-child claimboundedtomodeledplans.
-- Finalprivatearchive evidence/codegen-block-count-v1:92pinsbd6d444f root
-  body31/11hook/schema/publicsnapshot replaysPASS. Mandatoryzero14bc481d.
-  Oldschemas/failedreview-races retained; no oldmanifestrefresh/locatorrerun.
-- NewQ5targets/models/fixtures/toolimplementationZERO. AllbodytasksSTOP.
-  Private5cb5382;claudereportsmain6368f565implements11hooks/sourceoffset.
-  Hisruntimevalidationnotindependentlyrepeated;17:32nothingqueued,STOP/wait.
+Closed task2 increment: ARM589610/589620 bindings via589560
+- Exactly83 NEW instructions: wrappers6+6, unregisteredhelper71/table5; reuse
+  frozenH589430103. No other bodies/targets/newmodels/fixtures. Scope STOP.
+- F(p,0)/F(p,1) forwardEAX; mode3/5/7/qMOVsamemode/bothAL/conditionaloverlap
+  guards thenH(q,p,i). Currentselector0/1 fields+40/+4e; qfieldsFIXED.
+- Success count32/source16/association32 orderedwrites THENdeleteearlierq;
+  p/opcode kept/netcount−1/qowner scheduled8clear only. No ctor/listmove.
+- Exact16descriptors/16registrations/all8configs/128chains; C08/C20 retained.
+  p32SOURCEcompare/test vsDESTMOV/arithmetic; registrationnotARM-only.
+- Native1fb50e16/context16c821c3; mandatoryargcSIGNEXTENDd8be3bad preserved.
+  RootoriginalPE verifiersPASS83/H103/table5/119or249supportanchors.
+- Actual publicreschedulingdoc29324d12: native/source/proofwordingPASS.
+  Originalrolelabel finding retained; finalselector/offsetlabels corrected.
+- Finalarchive evidence/peephole589610-620-v1:134pinsb0733a59; portable
+  rootreplayPASS. Reportdocscommitclaudeforlanding; awaitassignment/no widening.
 
-Delivered checkpoints:
-- Q4public4a154ab8 landedmainbc4ddcf5/private81867a7. Fixedneutralpair2calls,
-  whole2440ELFidentity;clone@11/v18reservedunused,live19anonymous/r4.
-  Additionalinlineproducerpartial; LIVEObjectgoalnotmet. Archive65fde9c7a3 PASS.
-- Q3public1d4380b5/privatefe23046; fourroots323 localIGN8000negative,external
-  init/aliasunknown. STOP/no widening;archive127c0fa6b3f PASS.
-- Q2c8f1761a/private0cff5ef; fixedpostRAheight5wins4, ROMorder≠skip proof.
-- Q115d86dee/private012934d;4compiler calls/2wholeELFpairs STOP; no sourcefix.
+Completed checkpoints; do not repeat:
+- Eighteen prior local callback milestones through589530/H589430: f3eb9c60;
+  private dd8c313. OldThumbi0 archive immutable; newARMbindings separate.
+- Q5f938f221/private5cb5382; countunit+11lowerer hooks. 53aabc2b/2a7a160 saved
+  coordinator6368f565 tool/sourceoffset report; no independent runtime rerun.
+- Q4: neutral2440ELF pair; reserved Object unused/livevalueanonymous. Partial
+  inline producer, LIVEObject goal unmet. Q3localIGN8000negative/externalunknown.
+- Q2height5wins4; Q1fourcalls/twoELFpairs/no sourcefix. All Q1-Q5 closed.
 
 Preserved scope:
 - HistoricaloriginUNVERIFIED captures excluded; preserve captured-01/02/allfiles.
-- 18callbacks/catalog/lineage delivered; ARM589610/620 UNSTARTED/DEFERRED.
 - Full task2 source/IR/alias/frame/spill/lifetime predictor remains incomplete.
+- Existing byte hashes/raw logs/failed packets immutable; no manifest refresh.

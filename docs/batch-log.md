@@ -4106,3 +4106,15 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   registers (by semantic label) and candidate memory edges; it pinpointed
   the all-loads->stores + store-chain edges (75 -> 31) before any source
   change.
+- Batch 1052 (mid, 3/15): Three entries were already matched at claim time
+  and are preserved with zero new-match credit. No new MATCHes.
+  func_0204d770 improves raw 9/exact to 6/+4, comprising one historical
+  recovery point and two new points. All twelve configured default passes
+  used 600 seconds and two workers; exact elapsed times and evaluation
+  counts are bound individually. Short runs closed configured contexts
+  normally; no global-exhaustion, padding or repeat claim. Later passes
+  report measured high-load coverage limits. Preserve raw-best
+  alternatives when internal cost differs: raw 6/+4 was retained over
+  cost-best 8/exact. Native prefix-state and exact body/pool/relocation
+  proofs preserve storage/call payloads. Source-filename debug metadata
+  differences after copying were checked independently.
