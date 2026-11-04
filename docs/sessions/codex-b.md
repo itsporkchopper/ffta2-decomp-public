@@ -5,12 +5,14 @@ Active 2026-11-03, branch `agent/codex-b`, worktree
 
 - Own authoritative mid batch 1052 (15 names, 0x59c8 bytes).
 - Preserve upstream matches 02025338, 02043c68, 020525e8, zero new credit.
-- Five of twelve actual drafts independently closed unchanged:
-  0202d250=7, 02031dbc=7, 02035660=7/+4, 02039838=8, 020437f0=16.
-- Required default passes completed; natural early exhaustion is recorded
+- Six of twelve actual drafts independently closed unchanged:
+  0202d250=7, 02031dbc=7, 02035660=7/+4, 02039838=8,
+  020437f0=16 and 020455fc=8.
+- Required default passes completed; normal early search closure is recorded
   honestly (39838 217s, 437f0 3.7s); no duplicate/padded runs.
 - Native-store 35660 seed searched at 22/exact size, no gain; retain 7/+4.
-- Next: amended 020455fc default; j type variants allowed by 0..2 proof.
+- 020455fc j type search allowed by 0..2 proof; closed normally at 370s.
+- Next: 0204af24 baseline default with unknown fullwords frozen.
 - Later 4e4ac f 0..1/j 0..9 types allowed; unknown fullwords remain frozen.
 - Evidence and present state: `build/reports/round_1051_1058/1052/`.
 - Canonical 1052 remains unwritten until all15 entries have final audits.
