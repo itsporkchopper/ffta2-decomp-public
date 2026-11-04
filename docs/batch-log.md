@@ -4177,3 +4177,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   exact-size/lower-raw alternatives privately when rankings differ. All
   candidates received ABI, alias/event and partial-storage review before
   adoption.
+- Batch 1056 (far, 1/6): Six authoritative entries include preserved
+  upstream MATCH ov011_0213ec38; it earns no new match/points credit. Five
+  current drafts reviewed with exact input epochs, source/object/native
+  audits, ABI/value-domain/partial-storage checks. Frozen raw total 287 to
+  287: 0 new points, 0 historical recovery. All private/rejected
+  alternatives and stronger fallbacks preserved; no invented bounds,
+  initialization or alias independence. Five configured default 600s/j2
+  passes measured 1056.690s total, 32642 new/5762 reused evaluations.
+  Normal early context closure is not global exhaustion; no padding or
+  duplicate manual families.
