@@ -2108,6 +2108,8 @@ for _name, _sites in [
     ("loop-invariant code moved out (0x508cb0)", (0x508CE3,)),
     ("add/sub folded into an address mode (0x586920)", (0x586C19,)),
     ("pointer increment after a store merged into it (0x589290)", (0x589376, 0x58939E, 0x5893A5)),
+    ("shift producer folded into its user's shifter operand and deleted (0x589610/0x589620 via 0x589560)",
+     (0x589518,)),
     ("constant built by a cheaper recipe (0x58de60)",
      (0x58DEB7, 0x58DEF1, 0x58DF05, 0x58DF3F, 0x58DF53, 0x58DFA4, 0x58DFC4, 0x58DEC0, 0x58DF14, 0x58DF62,
       0x58DFD3)),
