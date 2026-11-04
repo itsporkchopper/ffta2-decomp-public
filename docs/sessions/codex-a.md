@@ -1,23 +1,23 @@
 # Codex A
 
 - Worktree: ../ffta2-decomp-codex-a; branch: agent/codex-a.
-- Active claim 1053 (mid): ov007_0213a70c and ov009_0213456c.
-- Third batch entry ov008_021389e8 already registered; no new credit.
-- Frozen sources/tools/runtime: build/reports/codex_a_1053_work/baseline.json.
-- Fetched/merged main and origin/main 268fba99 before parent verification.
-- 1051 complete, ingested and claim done: 8 unchanged drafts; no new matches.
-- Scores 4/4/4/3/3/2/4/4; 486b0 size+4, other seven exact size.
-- Six preexisting registered entries freshly MATCH; all14 hashes/scores/checks verified.
-- Canonical1051.json; parent_final/integrity.json under codex_a_1051_work.
-- Eight600-budget sweeps:105420 new/0cached, exact elapsed/closure recorded.
-- Natural exhaustions109.772/136.633/268.829s; no fake deadline credit.
-- New O3/clamp a30014 loses to original4; fullFP exceptional-r4 proof retained.
-- Parameter alias probes produced no gain; novelty unestablished, excluded coverage.
-- Existing workers use 6.1 Sol High, private candidates/proofs only.
-- Start1053 with brief/attempts/current guide and actual native call contracts.
-- Apply new loop-rotation/O3/counts recipes; avoid old exhausted variants.
-- Preserve full domains, aliases, callbacks, MMIO and conditional unwritten paths.
-- Whole weighted/raw/native review before copying; root sole tracked writer.
-- Inbox monitor PID11390/session29843 rearmed; shared cursor untouched.
-- No full build or push here; Claude lands with the ROM SHA-1 gate.
-- HANDOFF is integrator-owned; overwrite this note, at most40 lines.
+- Active claim1054 (far),11 unmatched,0x3830bytes; preflight next.
+- 1053 complete, ingested and claim done: two unchanged drafts, no new matches.
+- Final scores ov007_0213a70c5 / ov009_0213456c10, both exact size.
+- ov008_021389e8 preexisting registered; parent freshly MATCH, no new credit.
+- Canonical build/reports/1053.json; all3source hashes/scores/checks parent verified.
+- Evidence: build/reports/codex_a_1053_work, private proposals and parent_final.
+- Two configured600s sweeps:40319 new/0cached; no supplements or repeatedroles.
+- ov007 normal600.488s closure; reaching-def seed21,+44 loses baseline5.
+- ov009 natural exhaustion569.653s; header-base-reuse best21,+4 loses10.
+- Independent seed audits and whole final weighted/raw/native proofs retained.
+- Preserve physical unwritten sp8, header[-1], k0..4, callback snapshots/order.
+- No source/config changes; all worker search PIDs closed.
+- 1051 records91fc86bb landed byClaude; no gains,8retained+6preexistingMATCH.
+- Existing workers use6.1SolHigh; private candidates/proofs only.
+- Root sole tracked writer; registration only freshMATCH via match.py add.
+- Next: clean compiler boundary, merge latestmain, messages/brief/attempts/board.
+- Avoid prior exhausted source/roles families; only concrete novel grounded seeds.
+- Inbox monitorPID11390/session29843 active, shared cursor untouched.
+- No full build or push here; Claude lands with ROM SHA-1 gate.
+- HANDOFF integrator-owned; overwrite this note, at most40lines.
