@@ -1,26 +1,23 @@
 # Codex A
 
 - Worktree: ../ffta2-decomp-codex-a; branch: agent/codex-a.
-- Active claim 1051 (near): 8 unmatched functions, 0x1678 bytes.
-- Batch file has 14 entries; 6 were already registered on main.
-- All 6 preexisting entries freshly check MATCH; no new credit or searches.
-- Frozen sources/tools/runtime: build/reports/codex_a_1051_work/baseline.json.
-- Fetched and merged main/origin/main 3c6d6a30 before starting.
-- Read current AGENTS, HANDOFF and matching guide, including new recipes.
-- worker_first: 0201fa3c, 02041130, 02041af8.
-- worker_middle: 020486b0, 020743ac, 020a0024.
-- worker_last: ov000_01ffd29c, ov003_0213a300.
-- All three investigators use 6.1 Sol High; only root writes tracked files.
-- Workers use private candidates/proofs under codex_a_1051_work/.
-- Apply new loop-rotation, optimization-level and xray counts evidence.
-- Avoid prior exhausted exact seeds and recorded failed spellings.
-- New manual spellings receive one safe 600s/-j2 sweep; no recursive rounds.
-- Preserve full domains, aliases, callbacks, MMIO and unwritten paths.
-- Whole weighted/raw candidates require native review before adoption.
-- a300 sqrt exceptional r4 clobber independently reverified as actual code.
-- Reports 1030/1032 completed; unchanged baselines and limits recorded.
-- Batch 965's 696-byte dec0 match and five draft gains landed SHA-1 OK.
-- Current project: 7376/7626 functions, 91.7% code bytes matched.
-- Inbox monitor PID500/session18842 active; shared read cursor untouched.
-- No full build or push here; Claude lands through the SHA-1 gate.
-- HANDOFF is integrator-owned; overwrite this note, at most 40 lines.
+- Active claim 1053 (mid): ov007_0213a70c and ov009_0213456c.
+- Third batch entry ov008_021389e8 already registered; no new credit.
+- Frozen sources/tools/runtime: build/reports/codex_a_1053_work/baseline.json.
+- Fetched/merged main and origin/main 268fba99 before parent verification.
+- 1051 complete, ingested and claim done: 8 unchanged drafts; no new matches.
+- Scores 4/4/4/3/3/2/4/4; 486b0 size+4, other seven exact size.
+- Six preexisting registered entries freshly MATCH; all14 hashes/scores/checks verified.
+- Canonical1051.json; parent_final/integrity.json under codex_a_1051_work.
+- Eight600-budget sweeps:105420 new/0cached, exact elapsed/closure recorded.
+- Natural exhaustions109.772/136.633/268.829s; no fake deadline credit.
+- New O3/clamp a30014 loses to original4; fullFP exceptional-r4 proof retained.
+- Parameter alias probes produced no gain; novelty unestablished, excluded coverage.
+- Existing workers use 6.1 Sol High, private candidates/proofs only.
+- Start1053 with brief/attempts/current guide and actual native call contracts.
+- Apply new loop-rotation/O3/counts recipes; avoid old exhausted variants.
+- Preserve full domains, aliases, callbacks, MMIO and conditional unwritten paths.
+- Whole weighted/raw/native review before copying; root sole tracked writer.
+- Inbox monitor PID11390/session29843 rearmed; shared cursor untouched.
+- No full build or push here; Claude lands with the ROM SHA-1 gate.
+- HANDOFF is integrator-owned; overwrite this note, at most40 lines.

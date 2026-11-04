@@ -4118,3 +4118,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   cost-best 8/exact. Native prefix-state and exact body/pool/relocation
   proofs preserve storage/call payloads. Source-filename debug metadata
   differences after copying were checked independently.
+- Batch 1051 (near, 0/14): No new matches, improvements or source edits:8
+  original valid baselines retained at4/4/4/3/3/2/4/4 aligned score;486b0
+  size+4,other7exactsize. Six other batchfile entries alreadyregistered,
+  all freshly checkMATCH, separately listed as preexisting/no credit.
+  All14 sourcehashes/scores/checks parent-verified aftercurrentmain merge.
+  105420 evaluator-new/0reused across8 requested600-budget new-spelling
+  sweeps; natural exhaustions109.771707916(d29c),136.633338(486b0),268.829
+  (41af8),othersnormal600sclosures. Whole best/raw and native contracts
+  reviewed; no repeat oldroles rounds, reserve supplements, narrowed
+  inputs, speculative extents/constness or extra observer writes. a300 new
+  O3/clamp seed and search14 lostto baseline4; candidate nativeFPregion
+  retainsfyinr4 across exceptional sqrtclobber and following uses,
+  preserving actual machine behavior. Middle29 full-width signature probes
+  produced no gain; novelty notestablished and excluded from
+  primarycoverage. Evidence/caller-domain/ABI/alias/MMIO/unwritten proofs
+  and PID/hash/runtime closures remain undercodex_a_1051_work.
