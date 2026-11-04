@@ -5,7 +5,7 @@ Only worktree: ~/.codex/worktrees/7053/ffta2-decomp.
 
 - Sole MID 1060 claim: 15 functions/0x60e8, authoritative main batch file.
   Evidence: build/reports/round_1059_1066/1060/.
-- First ten READY results independently audited; all source unchanged,
+- First eleven READY results independently audited; all source unchanged,
   zero retained points/new matches. No canonical 1060 report yet.
 - Seventh search completed normally before pause, no signal issued;
   resumed with one fresh final validation, no repeated search.
@@ -14,11 +14,12 @@ Only worktree: ~/.codex/worktrees/7053/ffta2-decomp.
   Original result, both immutable companions and supplemental audits bound;
   no further ninth family, source adoption or repeat search.
 - Tenth retained 7/exact after 600.481671s; both saved rankings are baseline.
-- Eleventh 0205a7ac sole 600s/j2 search: session 23972/group 71717.
-  Preserve unknown h[3] history; 12-15 require sequential READY/audit release.
-- Baseline 5f370994, epoch 4c6bf4c8/addendum 64a251ad unchanged. BOTH actual
+- Eleventh retained 7/exact after 600.782822s. Twelfth 020733c8 released
+  under refreshed epoch; preserve unwritten t40/opaque native frame history.
+- Baseline 5f370994 and old epoch 4c6bf4c8/addendum 64a251ad sealed. BOTH actual
   Python executors/frameworks prehashed and identities verified at final.
-- Last main/origin 132a0922, protected main clean; resume fetch needed no merge.
+- Main/origin 5993877b merged cleanly at c7436853; external matches retained.
+  New epoch 6187fca7 and post-merge preservation/remaining scope packets bound.
   Pause state archived; USER_RESUMED.json records honest reconciliation.
 - Use new counts/scheduler/suggested edits/what-if levers; no exhausted replay.
   V2 helpers bind exact packet path/SHA and automatic declaration-split reach.
