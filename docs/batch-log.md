@@ -4161,3 +4161,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   extraobserverwrites. Evidence and exact runtime/tool/source hashes/PID
   closures: build/reports/codex_a_1053_work. Seed validity alone never
   authorizes final outputs. No exhaustive compiler-space claim.
+- Batch 1055 (far, 1/12): One new MATCH: func_020b3208, 648 bytes, by
+  three declaration-pair swaps restoring native stack locations. It was
+  registered and golden-ROM landed at efb42d13. Frozen batch raw total 713
+  to 669: 43 new points from this MATCH plus one from func_ov003_021352f4,
+  zero historical recovery credit. The ninth draft adds one native
+  G-pointer read with a fresh holder shared by destination and first
+  source, then retains the post-store reload. Its 60-byte loop is
+  native-identical at -4; full-function frame/spill mismatch remains, so
+  it is still unregistered at raw 103/-4. All other ten sources remain
+  frozen baselines. One MATCH required no search. Eleven standard passes
+  requested 600s/j2 each: 127217 new, 1723 reused evaluations; actual
+  wrapper total 4218.250s. Early configured-context closure is not global
+  exhaustion; no padded or duplicate runs. Preserve stronger
+  exact-size/lower-raw alternatives privately when rankings differ. All
+  candidates received ABI, alias/event and partial-storage review before
+  adoption.
