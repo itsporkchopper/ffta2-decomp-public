@@ -4209,3 +4209,51 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   identified before worker activity; full epoch/runtime identity rechecked
   at final. Partial storage and native output/frame/callback timing remain
   explicit adoption constraints.
+- Batch 1054 (far, 0/12): No new matches, improvements or source changes.
+  Eleven unchanged drafts retained; preexisting func_020b2ff0 freshly
+  MATCH, no new credit. Parent verified all twelve source hashes, scores
+  and checks before merging current main; none of these sources changed in
+  the merge. Ten configured 600s sweeps evaluated 172979 new variants and
+  reused zero. Actual per-run time and closure in private proposals;
+  natural exhaustions 555.298s (508f0) and 461.250s (45218). 26fa0 closed
+  after manual exhaustion without redundant search. No supplemental or
+  recursive best rounds. Rejected a42d0 85/-40 candidate despite one-point
+  aligned gain over 86/-4: larger size gap and weighted cost105 versus88.
+  Coordinator override recorded; candidate remains private tried evidence.
+  All worker jobs closed. Whole weighted/raw native, callee, MMIO,
+  exceptional and conditional-unwritten proofs preserved under
+  build/reports/codex_a_1054_work.
+- Batch 1059 (near, 0/8): All eight source hashes and baseline scores
+  remain unchanged from1051:4/4/4/3/3/2/4/4;486b0 size+4,others exact
+  size. No new matches, improvements or source changes. Parent freshly
+  checked all eight hashes/scores/native checks. Focused audit used
+  updated cflow/xray diagnostics, not falsely identical old tools.
+  Search.py/match.py/runtime are unchanged. Seven functions had no novel
+  grounded seed, so no repeated sweeps;1051 coverage is historical only.
+  New paired-byte743ac spelling received one configured600s sweep,
+  naturally exhausted433.290253292s,19833new/0cached; no supplemental
+  rounds. Paired743ac whole weighted/raw source/native output equals
+  independently audited seed
+  SHA8badaded95a4d172aa05c55db8e274317a0e2920c74ec7d984746a47ec3befd4.
+  Caller-local range proof preserves incoming widths, stack history and
+  callback behavior; baseline wins tie. All jobs closed.
+  Evidence:build/reports/codex_a_1059_work.
+- Batch 1061 (mid, 2/15): Two new registered matches: func_0209c930
+  (0x124,8->0) and func_020c4364 (0x5b0,9->0), total1748bytes. Paired
+  native-proven producer/local/consumer types restore allocation/spill
+  alias scheduling; initial read order also matters in9c930. Unknown
+  incoming widths unchanged. Independent whole
+  source/native/domain/physical-slot audit and parent freshMATCH checks
+  bind exact adopted hashes. Thirteen other frozen baselines retained
+  unchanged, all exact size. Five configured600s sweeps
+  evaluated18752new/0cached; successful closures5.216992875s
+  and3.446276958s; remaining three exhausted budget without gains. Ten
+  functions closed focused diagnostic exhaustion without repeated sweeps.
+  No supplemental runs, recursive best rounds or size regressions
+  retained. Parent verified all15source hashes/scores/checks. Full
+  contracts, exceptional and unwritten-slot evidence, exact
+  tool/seed/runtime hashes and PID closures under
+  build/reports/codex_a_1061_work. All worker jobs closed. Sources
+  committed2bffed48; full ROM SHA-1 gate remains integrator
+  responsibility. Verified recipe condensed into matching-guide within
+  existing budget.

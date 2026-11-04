@@ -1,23 +1,28 @@
 # Codex A
 
 - Worktree: ../ffta2-decomp-codex-a; branch: agent/codex-a.
-- Active claim1054 (far),11 unmatched,0x3830bytes; preflight next.
-- 1053 complete, ingested and claim done: two unchanged drafts, no new matches.
-- Final scores ov007_0213a70c5 / ov009_0213456c10, both exact size.
-- ov008_021389e8 preexisting registered; parent freshly MATCH, no new credit.
-- Canonical build/reports/1053.json; all3source hashes/scores/checks parent verified.
-- Evidence: build/reports/codex_a_1053_work, private proposals and parent_final.
-- Two configured600s sweeps:40319 new/0cached; no supplements or repeatedroles.
-- ov007 normal600.488s closure; reaching-def seed21,+44 loses baseline5.
-- ov009 natural exhaustion569.653s; header-base-reuse best21,+4 loses10.
-- Independent seed audits and whole final weighted/raw/native proofs retained.
-- Preserve physical unwritten sp8, header[-1], k0..4, callback snapshots/order.
-- No source/config changes; all worker search PIDs closed.
-- 1051 records91fc86bb landed byClaude; no gains,8retained+6preexistingMATCH.
-- Existing workers use6.1SolHigh; private candidates/proofs only.
-- Root sole tracked writer; registration only freshMATCH via match.py add.
-- Next: clean compiler boundary, merge latestmain, messages/brief/attempts/board.
-- Avoid prior exhausted source/roles families; only concrete novel grounded seeds.
-- Inbox monitorPID11390/session29843 active, shared cursor untouched.
+- Active claim 1062 (mid): eleven unmatched, 0x2908 bytes; three workers active.
+- 1061 complete, ingested and claim done: two new registered MATCH functions.
+- Source commit2bffed48: 0209c930 (0x124) and 020c4364 (0x5b0), total1748bytes.
+- Exact source hashes and whole native/ABI/domain/physical-slot proofs verified.
+- Independent audit: codex_a_1061_work/worker_first/independent_audit/audit.json.
+- Thirteen other drafts retained unchanged, all exact size.
+- Five single sweeps:18752new/0cached; ten no-search diagnostic exhaustions.
+- Successful early closures5.217s and3.446s; three budget closures, no gains.
+- Canonical build/reports/1061.json; parent_final validates all15hashes/scores/checks.
+- Paired proven producer/local/consumer widths fix spill alias scheduling.
+- Verified recipe condensed into guide at49998bytes; docbudget passes.
+- All worker/search PIDs closed, no supplemental rounds.
+- Claude landed1054/1059records through d5698954; main132a0922 last merged.
+- 1061 docs/report commit57743bc2 ready to land with source2bffed48.
+- 1062 manifest frozen in codex_a_1062_work; latest main/origin already merged.
+- First: f28a0/ff458/ov000_b8bc/ov003_3ecc; middle: ov003_d528/e294/ov004_5b34/a670.
+- Last: ov007_9b10/a70c/ov009_456c; next review offers and report/ingest.
+- Always take queued work; if empty, messageClaude and wait for assignments.
+- Worker preference6.1SolHigh; private candidates/proofs only.
+- Root sole tracked writer; register only freshMATCH via match.py add.
+- Preserve full domains, aliases, observers, exceptions and unwritten stack history.
+- No size regressions for marginal raw gains; baseline wins ties.
+- Inbox monitorPID90525/session82093 active; shared cursor untouched.
 - No full build or push here; Claude lands with ROM SHA-1 gate.
 - HANDOFF integrator-owned; overwrite this note, at most40lines.

@@ -783,12 +783,12 @@ research/mwccarm-optimization-level.md.
   (`volatile` locals land wrong); spilled hoisted temps take slots in
   declaration order; turn hoisted `a+K` bases into explicit locals,
   leaving one inline.
-- A spilled param or local stored or reloaded at the wrong point: the
-  value's narrow type. Params take the callers' types, all together
-  (`s16 x, s16 y, u8 fl`, func_020a67a4; `u8 y, u16 h`, func_020934d0).
-  Locals: u8 with a callee returning u8 (func_020b6b4c) or u8 callee
-  params (func_02077520); each copy of an s8
-  as s8 (func_ov003_021344f0); loaded fields' exact types (func_020c670c).
+- Spill stored/reloaded at the wrong point: narrow types (they order
+  spills even in word slots). Params: callers' types, all together
+  (func_020a67a4, func_020934d0); locals: callees' return/param types
+  (func_020b6b4c, func_02077520, func_020c4364, func_0209c930 plus read
+  order); s8 copies as s8 (func_ov003_021344f0); loaded fields' exact
+  types (func_020c670c). Every value must fit.
 - Stack traffic: a dead `str r0,[sp]` of a call result: `volatile` local
   plus a temp (`rr = f(); a0 = rr; o->f = rr;`); a stack param reloaded
   after a call: `*(volatile s16 *)&d`; a stack loop bound loaded just

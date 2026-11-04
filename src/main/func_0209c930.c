@@ -3,26 +3,26 @@ typedef struct { u32 pad : 9; s32 f : 1; } B;
 typedef struct { u8 b0, b1, b2, b3, b4, b5, b6, b7; u16 h8; u16 ha; } T;
 typedef struct { u8 pad[0x42]; u8 b42; } W;
 extern T *func_020bcb88(void);
-extern s32 func_020d0c50(s32 a);
+extern u8 func_020d0c50(u32 a);
 extern B *func_020bca7c(void);
 extern void func_020bcf10(void);
 extern W *func_02083348(void);
-extern void func_02089458(u32 a);
-extern void func_0208947c(u32 a, u32 b, u32 c, u32 d);
-extern void func_020894b8(s32 a);
+extern void func_02089458(u16 a);
+extern void func_0208947c(u8 a, u8 b, u8 c, u8 d);
+extern void func_020894b8(s16 a);
 s32 func_0209c930(void *self, u32 c0)
 {
     T *t;
-    u32 id;
-    u32 c;
-    u32 hi;
-    u32 w;
-    u32 lo;
+    u16 id;
+    u8 c;
+    u8 hi;
+    u8 w;
+    u8 lo;
     t = func_020bcb88();
-    hi = (((u8 *)c0)[5] >> 4) & 1;
-    lo = ((u8 *)c0)[5] & 0xf;
     id = (u16)(((u8 *)c0)[2] | (((u8 *)c0)[3] << 8));
+    lo = ((u8 *)c0)[5] & 0xf;
     c = ((u8 *)c0)[4];
+    hi = (((u8 *)c0)[5] >> 4) & 1;
     w = func_020d0c50(0x16);
     if (func_020bca7c()->f == 0) func_020bcf10();
     if (id == 0xffff) {
