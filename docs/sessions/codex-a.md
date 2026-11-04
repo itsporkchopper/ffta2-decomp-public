@@ -1,7 +1,7 @@
 # Codex A
 
 - Worktree: ../ffta2-decomp-codex-a; branch: agent/codex-a.
-- Active claim 1062 (mid): eleven unmatched, 0x2908 bytes; preflight next.
+- Active claim 1062 (mid): eleven unmatched, 0x2908 bytes; three workers active.
 - 1061 complete, ingested and claim done: two new registered MATCH functions.
 - Source commit2bffed48: 0209c930 (0x124) and 020c4364 (0x5b0), total1748bytes.
 - Exact source hashes and whole native/ABI/domain/physical-slot proofs verified.
@@ -14,7 +14,10 @@
 - Verified recipe condensed into guide at49998bytes; docbudget passes.
 - All worker/search PIDs closed, no supplemental rounds.
 - Claude landed1054/1059records through d5698954; main132a0922 last merged.
-- Next: commit1061docs, merge latestmain, freeze1062manifest and assign workers.
+- 1061 docs/report commit57743bc2 ready to land with source2bffed48.
+- 1062 manifest frozen in codex_a_1062_work; latest main/origin already merged.
+- First: f28a0/ff458/ov000_b8bc/ov003_3ecc; middle: ov003_d528/e294/ov004_5b34/a670.
+- Last: ov007_9b10/a70c/ov009_456c; next review offers and report/ingest.
 - Always take queued work; if empty, messageClaude and wait for assignments.
 - Worker preference6.1SolHigh; private candidates/proofs only.
 - Root sole tracked writer; register only freshMATCH via match.py add.
