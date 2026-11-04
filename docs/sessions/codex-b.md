@@ -5,13 +5,13 @@ worktree `~/.codex/worktrees/7053/ffta2-decomp` only.
 
 - Sole MID 1060 claim: 15 functions/0x60e8; authoritative main batch file.
   Evidence build/reports/round_1059_1066/1060/.
-- First seven results/coordinator audits verified unchanged; zero credit.
+- First eight results/coordinator audits verified unchanged; zero credit.
   Seventh 0204af24 search completed normally before pause, no signal sent:
   600.449569s, 21140 new/648 reused, exit 1/done, literal snapshots/best.
   One fresh final validation after resume completed; no repeated search.
-- Eighth 0204d770 finite n24-only probe now released after seventh audit.
-  Keep restored s32 a28, move only n24=0 after c0=0; no source adoption.
-  Candidate must stay native-size and score<=9; no old u16/larger revival.
+- Eighth retained 9/exact: n24-only 11/exact and generated 5/+4 rejected,
+  zero new credit; complete source/object remain original. Ninth 0204e4ac
+  is sole 600s/j2 search, session 8403/group 24191, f/j-only safe types.
 - Baseline 5f370994, epoch 4c6bf4c8/addendum 64a251ad all current; BOTH actual
   Python executors/frameworks prehashed and identities verified again.
 - main/origin 132a0922, protected main clean; no incoming merge needed.
