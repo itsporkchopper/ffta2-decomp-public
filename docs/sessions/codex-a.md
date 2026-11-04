@@ -1,25 +1,25 @@
 # Codex A
 
 - Worktree: ../ffta2-decomp-codex-a; branch: agent/codex-a.
-- Active claim 1059 (near): eight unmatched functions; preflight next.
-- Merged latest main/origin 132a0922 at a clean compiler boundary.
-- 1054 complete, reported, ingested and claim done: eleven unchanged drafts.
-- No new matches, draft gains or source/config changes.
-- Preexisting func_020b2ff0 freshly MATCH; no new credit.
-- Parent checked all twelve frozen source hashes/scores/checks.
-- Canonical build/reports/1054.json; evidence codex_a_1054_work.
-- Ten configured 600s sweeps: 172979 new/0 cached; all worker jobs closed.
-- Natural closures 555.298s (508f0), 461.250s (45218); exact times in report.
-- 26fa0 manual exhaustion, no redundant search.
-- Coordinator rejected a42d0 85/-40 versus baseline86/-4 (cost105 vs88).
-- That candidate remains private tried evidence; baseline source retained.
-- 1053 records488ed8ce landed; no gains, two retained plus one priorMATCH.
-- Worker model preference: 6.1 Sol High; private candidates/proofs only.
-- Root sole tracked writer; registration only via match.py add on fresh MATCH.
-- Next: brief/attempts/board and novel structural lead for claimed1059 only.
-- Do not repeat exhausted 1051/1053/1054 seed families or blind anneals.
-- Preserve full domains, aliases, callbacks/MMIO and unwritten physical slots.
-- Larger size gaps do not count as progress for one raw aligned point.
-- Inbox monitor PID90525/session82093 active; shared read cursor untouched.
-- No full build or push here; Claude lands with the ROM SHA-1 gate.
-- HANDOFF belongs to integrator; overwrite this note, at most40 lines.
+- Active claim 1061 (mid): fifteen unmatched, 0x6494 bytes; preflight next.
+- Latest merged main/origin132a0922; clean compiler boundary before next work.
+- 1059 complete, ingested and claim done: eight unchanged drafts, no new matches.
+- Scores4/4/4/3/3/2/4/4;486b0 size+4, others exact size.
+- All eight original source hashes/scores/checks freshly parent verified.
+- Canonical build/reports/1059.json; private evidence codex_a_1059_work.
+- Updated xray/cflow diagnostics audited; seven no-new-seed, no repeated search.
+- New743ac paired-byte ABI spelling passed independent whole/native review.
+- One configured600s search naturally exhausted433.290253292s,19833new/0cached.
+- Final weighted/raw equals approved seed8badaded; native output equals baseline.
+- Baseline wins tie; all jobs closed; no source/config changes.
+- 1054 records7911eff1 ready forClaude; eleven unchanged drafts,172979new.
+- Coordinator rejected a42d0 85/-40 against86/-4; private tried evidence only.
+- Worker preference:6.1SolHigh; private candidates/proofs only.
+- Root sole tracked writer; register only freshMATCH with match.py add.
+- Next: merge latestmain, freeze1061manifest, read messages/brief/attempts/board.
+- Novel grounded seeds only; no exhausted roles, reserve or recursive sweeps.
+- Preserve full domains, aliases, callbacks/MMIO, exceptional/unwritten behavior.
+- Larger size gaps do not count as gains for marginal raw aligned score changes.
+- Inbox monitorPID90525/session82093 active; shared cursor untouched.
+- No full build or push here; Claude lands with ROM SHA-1 gate.
+- HANDOFF integrator-owned; overwrite this note, at most40lines.
