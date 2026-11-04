@@ -4187,3 +4187,15 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   passes measured 1056.690s total, 32642 new/5762 reused evaluations.
   Normal early context closure is not global exhaustion; no padding or
   duplicate manual families.
+- Batch 1057 (far-big, 0/1): One large function independently reviewed
+  against full current Ghidra/native ASM, prior histories and all 66 call
+  ABI sites. Frozen raw total 25 to 25: 0 new points and 0 historical
+  recovery. One standard pass requested 1800s/j2 and measured 1801.613s,
+  24669 new/5 reused evaluations. Normal configured-context closure is not
+  global exhaustion; no padding or duplicate historical families. Runtime
+  provenance limitation: the initial epoch hashed coordinator Python 3.14;
+  actual worker CLT Python 3.9 executable/framework content was first
+  captured after launch. Separate hashes/stats were rechecked at final,
+  and selected whole-object reproduction is exact across interpreters.
+  Sealed run evidence is unchanged; this is not retroactive prelaunch
+  hashing.
