@@ -4117,6 +4117,21 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   alternatives when internal cost differs: raw 6/+4 was retained over
   cost-best 8/exact. Native prefix-state and exact body/pool/relocation
   proofs preserve storage/call payloads. Source-filename debug metadata
+  differences after copying were checked independently. Size-exact
+  follow-up after initial landing 268fba99: restore func_0204d770 to
+  original s32 a28, raw 9/exact. The u16 a28 variants (seed 8/+8, raw-best
+  6/+4 and cost-best 8/exact) are tried evidence, with zero retained
+  improvement credit. Three preexisting matches remain preserved; no new
+  MATCHes; final total raw score 109. All twelve configured 600s/j2 search
+  results and their original epochs remain sealed: 90203 new, 1848 reused
+  evaluations, 6374.018 actual wrapper seconds. Short runs closed
+  configured contexts normally; no global exhaustion claim. Later passes
+  document measured high-load coverage limits. The optional s32-a28
+  n24-only probe was not created or compiled; only a read-only brief
+  completed before that path was closed. Original native
+  entry-state/body/pool/43-relocation proofs and all larger alternatives
+  remain archived. The current restored complete object equals the frozen
+  size-exact baseline.
   differences after copying were checked independently.
 - Batch 1051 (near, 0/14): No new matches, improvements or source edits:8
   original valid baselines retained at4/4/4/3/3/2/4/4 aligned score;486b0
