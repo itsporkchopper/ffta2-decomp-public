@@ -7,8 +7,8 @@ Active 2026-11-04, branch `agent/codex-b`, worktree
 - First 020b3208 MATCH landed/pushed at efb42d13 (source/config 546e9ba7),
   adding 648 matched bytes; frozen raw 43 to 0. Actual golden ROM verified.
 - 020c59e4 audited unchanged at 108/+20; 020d4be0 unchanged at 73/exact.
-- Current 020d52e0 baseline 29/exact default 600s/j2: PID 25010,
-  tool session 25374. Original source retained until exact review.
+- Current 0210414c baseline 22/exact default 600s/j2: PID 55614,
+  tool session 12742. Original source retained until exact review.
 - Its two-assignment probe was code/relocation-identical; no duplicate run.
 - Third function searched private native-cursor seed 103 to 83; stronger
   frozen 73 baseline retained, zero credit. All alternatives are archived.
