@@ -3,34 +3,31 @@
 Active 2026-11-04, branch `agent/codex-b`, worktree
 `~/.codex/worktrees/7053/ffta2-decomp`.
 
-- FAR batch 1055 complete: all twelve sources/results independently audited.
-- Canonical `build/reports/1055.json` sealed (f1dcfb7b), selected manifest
-  d7b4d182 under `build/reports/round_1051_1058/1055/`.
-- New MATCH 020b3208: 43 to 0, 648 bytes, source/config 546e9ba7;
-  already golden-ROM landed/pushed at efb42d13 with actual remote proof.
-- Ninth 021352f4: 104/-8 to 103/-4, source commit 84f8250f, still NO MATCH.
-  One fresh G read feeds destination/first source, then G reloads after
-  the first store; all 355 old words map and native 60-byte loop is exact.
-  Original frame/spill mismatch remains. Other ten sources are unchanged.
-- Raw total 713 to 669; 44 new points, no historical recovery credit.
-- Eleven configured 600s/j2 searches: actual 4218.249505s, 127217 new,
-  1723 reused. Normal early context closure is not global exhaustion.
-- All rejected/private alternatives retained; exact-size fallbacks kept.
-- Report ingested only 1055; prune removed nothing; repeat byte-idempotent,
-  nonowned attempts and other batch notes preserved. Worker is idle.
-- Current input epoch 3bd2f5d9 (`epoch_after_func_021352f4_adopt.json`),
-  baseline 0803ff84 and native-helper source addendum remain immutable.
-- Next: docs commit/claim done, fetch/merge main, reconcile records through
-  tools, fresh fail-closed preflight and final user-authorized gate.
-- Gate only `sh tools/land.sh --push agent/codex-b`; verify actual 128MiB
-  golden ROM, successful push, source/config/record hashes and ancestry.
-- Never edit/clean protected main; preserve all incoming work/HANDOFF.
-- Preserve opaque q.w/partial output bytes and unknown r8/r7 carry;
-  invent no capacity, initialization, immutable-data or disjointness rule.
-- No tracked tool edits; Python 3.9/selftest required for any future edits.
-- Completed 1052 correction is upstream: 0204d770 restored to 9/exact,
-  zero retained points/new matches, all original proofs archived.
-- Old 1033 source remains preserved without re-search/ingestion; paused
-  session note remains archived/stashed.
-- After final gate, self-claim authoritative mid/other eligible work and
-  notify Claude; if none, request work and listen through the monitor.
+- Official FAR claim 1056: five current drafts, 0x1424 bytes; authoritative
+  main build/batches/1056.txt also lists one already matched function.
+- Source worker is doing read-only intake; no candidate/search released.
+- New evidence scope: build/reports/round_1051_1058/1056/.
+- Next: freeze current sources, objects, native bytes, tools, headers,
+  config and runtime, then independently approve each exact search scope.
+- Per-function brief/prior/Ghidra/native/calls/domain review required;
+  current FAR budget 600 seconds, j2. Preserve strongest safe fallback.
+- Completed 1055 landed/pushed at b043fe5c; main/origin/remote equal.
+  Actual 134217728-byte ROM SHA1 is the required golden value.
+  Full proof: 1055/final_gate/verified_landing.json.
+- 1055 canonical f1dcfb7b and selected manifest d7b4d182 sealed;
+  one MATCH/648 bytes, 44 new points, raw total 713 to 669.
+- 020b3208 declaration order MATCH; 021352f4 fresh G pointer read improves
+  104/-8 to 103/-4 but remains unregistered with a frame mismatch.
+- All 1055 results/audits/rejected alternatives preserved; claim done.
+- Eleven searches measured 4218.249505 seconds, 127217 new/1723 reused;
+  configured early closure is not global exhaustion.
+- 1052 correction remains upstream: 0204d770 restored to 9/exact,
+  zero retained points/new matches. Old 1033 stays preserved, not reopened.
+- Never edit/clean protected main, config, HANDOFF or records by hand.
+  Use official registration/ingestion/pruning tools; source/docs separate.
+- Gate only user-authorized sh tools/land.sh --push agent/codex-b;
+  verify actual ROM, push, refs/ancestry and all selected Git blobs.
+- Preserve partial/unknown storage, callback/global/alias timing, ABI
+  widths and MMIO; infer no capacity, init, immutability or disjointness.
+- No tracked tools edits; Python 3.9/selftest required before any.
+- Check messages before batches/idle; notify Claude and monitor replies.
