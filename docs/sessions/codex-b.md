@@ -5,9 +5,9 @@ Active 2026-11-04, branch `agent/codex-b`, worktree
 
 - Own authoritative FAR batch 1055: 12 names, 0x3130 bytes.
 - Official queue has no open mid; Claude notified of new far claim.
-- First function 020b3208; worker is doing read-only structural intake.
-- Fresh baseline/epoch evidence being frozen under
-  `build/reports/round_1051_1058/1055/`; no source/search release yet.
+- First 020b3208: 43/exact; private declaration probe approved for three
+  stack pairs. No adoption/search approved. Fresh baseline 0803ff84 and
+  helper epoch addendum: `build/reports/round_1051_1058/1055/`.
 - Current main/origin/remote 513bdadc includes completed 1052 correction.
 - 1052: all 15 reviewed, 12 actual drafts searched/audited; three prior
   matches preserved, no new MATCH or retained raw-score improvement.
