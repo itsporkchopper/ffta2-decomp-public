@@ -4199,3 +4199,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   and selected whole-object reproduction is exact across interpreters.
   Sealed run evidence is unchanged; this is not retroactive prelaunch
   hashing.
+- Batch 1058 (far-big, 0/1): One large function reviewed against complete
+  current Ghidra/native ASM, prior histories and 48 call ABI sites. Frozen
+  raw total 155 to 155: 0 new points and 0 historical recovery. One
+  standard pass requested 1800s/j2 and measured 1801.480s, 20432 new/0
+  reused evaluations. Bounded configured contexts, not global exhaustion;
+  no padding or obsolete-seed replay. Both actual coordinator/worker
+  interpreters, resolved executables and runtime libraries were hashed and
+  identified before worker activity; full epoch/runtime identity rechecked
+  at final. Partial storage and native output/frame/callback timing remain
+  explicit adoption constraints.

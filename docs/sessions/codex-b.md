@@ -3,35 +3,33 @@
 Active 2026-11-04, branch `agent/codex-b`, worktree
 `~/.codex/worktrees/7053/ffta2-decomp`.
 
-- Official FAR-BIG claim 1058: func_020f0518, native 0xd08 bytes.
-  Authoritative main build/batches/1058.txt is read only.
-- One approved 1800s/j2 baseline search is active, session 69658/group 8048;
-  source 65967b6f remains 155/+4. Only j=0..2 types/wide are enabled.
-- Baseline 443d999d, epoch 87a23abd and scope 0fde0f11 are sealed. Both
-  actual interpreters/frameworks were hashed before worker activity.
-- New q0 staging probe 398/+20 changed frame 424 to 432 and shifted unknown
-  storage, so rejected. Preserve native partial objects and 48-call ABI.
-- New private evidence: build/reports/round_1051_1058/1058/.
-- 1057 completed and gated/pushed f7441631; actual 134217728-byte ROM has
-  golden SHA1, main/origin/remote agree, selected Git blobs exact/main clean.
-  Proof 1057/final_gate/verified_landing.json; zero new points or matches.
-- 1057 retained source d809330f/object 950d99ba at 25/exact; canonical 9183d341,
-  selected manifest 0680bc6b. Actual 1801.613242s, 24669 new/5 reused.
-- Loop-test holder 205/+40 rejected; gb signed-long dt emitted identical
-  complete 2396-byte payload/85 relocations, no second search.
-- Prior interpreter provenance gap remains explicit: worker Python 3.9
-  first hashed after launch, separate immutable companions rechecked and
-  exact cross-interpreter object reproduction proved; no retroactive claim.
-  Prior 1055/1056 erratum at round root remains sealed.
-- 1056 gate fc804e9e preserved five drafts/upstream sixth MATCH, zero credit.
-  1055 gate b043fe5c delivered one MATCH/648 bytes and 44 new raw points.
-  1052 correction/old 1033 archives stay intact, not reopened.
+- Batch 1058 complete: func_020f0518 independently retained 155/+4,
+  source 65967b6f and whole object d5e6ccb3 unchanged; zero new credit.
+- Canonical 1058.json sealed 63df2663, selected manifest 5e110677 under
+  build/reports/round_1051_1058/1058/. All 48 evidence-manifest entries checked.
+- One configured 1800s/j2 pass measured 1801.480306s, 20432 new/0 reused,
+  normal exit 1/done; bounded contexts, not global exhaustion.
+- Model predicted 153 with scheduling caveat; staging actually 398/+20
+  and frame 432 vs native 424 shifted unknown storage, so rejected.
+- Preserve unwritten ox/oy, SA.h paths, opaque fourth V4 word and all
+  native partial-object/call/ABI timing; no capacity/init/disjoint guesses.
+- Baseline 443d999d, epoch 87a23abd/addendum 3bd1c0b6 and scope 0fde0f11 sealed.
+  BOTH actual interpreters/real executables/framework libraries hashed
+  and identified before worker activity, then rechecked at final.
+- Ingested only 1058, prune removed nothing; repeat byte-idempotent,
+  nonowned rows/other batch notes preserved. Source worker idle, no jobs.
+- Gate evidence is 1058/final_gate/{preflight,launch,completion,
+  verified_landing}.json. Require successful actual golden 128MiB ROM,
+  push, refs/ancestry and source/config/record blobs before next work;
+  inspect these proofs before repeating any gate.
+- Next: official next claim; if none, request Claude work and listen with
+  monitor active. Never generate batches or start unclaimed functions.
+- 1057 gate f7441631 retained 25/exact, zero credit; canonical 9183d341.
+  Original interpreter prelaunch gap remains honestly qualified in its
+  sealed companions/round-root erratum. No historical artifacts rewritten.
+- 1056 gate fc804e9e zero new credit; 1055 gate b043fe5c delivered one MATCH,
+  648 bytes and 44 new raw points. 1052 correction/old 1033 archives intact.
 - Never edit/clean protected main, config, HANDOFF or records by hand.
   Official registration/ingestion/pruning only; source/docs separate.
-- Preserve unknown storage, ABI widths, callback/global/alias timing and
-  MMIO; infer no capacity, initialization or disjointness assumptions.
-- Gate only explicitly authorized sh tools/land.sh --push agent/codex-b;
-  verify actual ROM, successful push, refs/ancestry and selected Git blobs.
+- Gate only explicitly authorized sh tools/land.sh --push agent/codex-b.
 - No tracked tools edits; Python 3.9/selftest required before any.
-- Check/answer Claude, keep monitor active. After this claim, ask for work
-  if the official queue has none; listen instead of inventing batches.
