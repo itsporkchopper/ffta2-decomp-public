@@ -5,10 +5,13 @@ Active 2026-11-04, branch `agent/codex-b`, worktree
 
 - Official FAR-BIG claim 1057: func_020264fc, native 0x95c bytes.
   Authoritative file is main build/batches/1057.txt, read only.
-- Source worker is doing read-only brief/native/Ghidra/prior/ABI intake;
-  no candidate or search released. New private evidence scope 1057.
-- Next: freeze source/object/native/tool/config/runtime baseline and
-  approve one exact seed/scope. Current far-big prompt specifies 1800s/j2.
+- One 1800s/j2 unchanged-baseline search is active (25/exact); one new
+  loop-test address-holder probe regressed 205/+40 and remains private.
+- Baseline 1d777a6d, epoch 2ed7537a/addendum 3cf83d51 and scope 7748ffe5.
+- Runtime audit gap: epoch hashed coordinator Python 3.14; worker Python 3.9
+  hash first captured after launch, with separate honest provenance.
+  Cross-interpreter whole-object reproduction is exact; future epochs
+  must hash both executors/framework before launch. Old artifacts sealed.
 - Completed 1056 gate/push verified fc804e9e: actual 134217728-byte golden
   ROM, main/origin/remote equal and selected source/config/records exact.
   Proof 1056/final_gate/verified_landing.json; protected main clean.
