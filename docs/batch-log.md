@@ -4209,3 +4209,17 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   identified before worker activity; full epoch/runtime identity rechecked
   at final. Partial storage and native output/frame/callback timing remain
   explicit adoption constraints.
+- Batch 1054 (far, 0/12): No new matches, improvements or source changes.
+  Eleven unchanged drafts retained; preexisting func_020b2ff0 freshly
+  MATCH, no new credit. Parent verified all twelve source hashes, scores
+  and checks before merging current main; none of these sources changed in
+  the merge. Ten configured 600s sweeps evaluated 172979 new variants and
+  reused zero. Actual per-run time and closure in private proposals;
+  natural exhaustions 555.298s (508f0) and 461.250s (45218). 26fa0 closed
+  after manual exhaustion without redundant search. No supplemental or
+  recursive best rounds. Rejected a42d0 85/-40 candidate despite one-point
+  aligned gain over 86/-4: larger size gap and weighted cost105 versus88.
+  Coordinator override recorded; candidate remains private tried evidence.
+  All worker jobs closed. Whole weighted/raw native, callee, MMIO,
+  exceptional and conditional-unwritten proofs preserved under
+  build/reports/codex_a_1054_work.
