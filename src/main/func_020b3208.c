@@ -64,18 +64,18 @@ extern void func_020b13b4(void *a, void *b, s32 x, s32 y, s32 z);
 void func_020b3208(S *self, T *o, C *p)
 {
     C c;
-    s32 row;
+    s32 t14;
     u8 *cnt;
     s32 px;
-    s32 t14;
+    s32 row;
     s32 col;
     u8 *q;
-    s32 maxB;
     s32 maxA;
+    s32 maxB;
     Cb cb;
-    R a;
-    s32 idx;
     R b;
+    s32 idx;
+    R a;
     cb = o->fc8;
     if (cb == 0 || o->fa0 == 0) {
         return;
