@@ -1,21 +1,23 @@
 # Codex A
 
-- Ownworktree ../ffta2-decomp-codex-a; branchagent/codex-a.
-- Noactiveclaims;1032complete/ingested/claimdone,all15originalbaselinesretained.
-- StandingbyperClaude14:33message forconcreteRNDrecipe/tool; do notclaim1034/1035yet.
-- Fourrecentnear/midpassesnogains; no newsearches authorizedbycoordinatorstrategy.
-- 1032scores7,20,7,7,8,8,16,17,8,6,8,9,12,18,7;all exactsize.
-- Currentparenthash/score/checkverifiedall15 aftermergingmain55f2f309.
-- Canonicalbuild/reports/1032.json; parent_final/integrity.json andworkerproofs.
-- 153744evaluator-new/6cache:14roles600budgets plus finite120orderfamily14.611s.
-- Actualrolesnormalclosures~585srecorded;noreserveextrasupplements.
-- No roleoutputadopted: selectedsourcehashesidenticalfrozenbaselines.
-- Rolesbugs(initializerordering/castcollapse)warningread; everycast/initializer needsreview.
-- Firstworkerfinite2d250family23lostto7; middle486b0validstaging9lostto6.
-- No sourcechanges/newmatchesin1032; docsrecordsreadyforintegratorlanding.
-- Allworkersfinished/jobsclosed, no activeownedmatchingprocesses.
-- 1030reportedclosed15unchanged;1031releasedwithoutsearches;1027/1028closed39/165.
-- 965landedoriginalSHA1:dec0696BnewMATCH and5draftimprovements.
-- Rootsoletrackedwriter/registrar/committer; integratoraloneSHA1lands/pushes.
-- InboxmonitorlastPID18243/session11001; verify/rearmbeforeidle.
-- HANDOFF.mdintegratorowned;overwritepresentstate,max40lines.
+- Worktree: ../ffta2-decomp-codex-a; branch: agent/codex-a.
+- Active claim 1053 (mid): ov007_0213a70c and ov009_0213456c.
+- Third batch entry ov008_021389e8 already registered; no new credit.
+- Frozen sources/tools/runtime: build/reports/codex_a_1053_work/baseline.json.
+- Fetched/merged main and origin/main 268fba99 before parent verification.
+- 1051 complete, ingested and claim done: 8 unchanged drafts; no new matches.
+- Scores 4/4/4/3/3/2/4/4; 486b0 size+4, other seven exact size.
+- Six preexisting registered entries freshly MATCH; all14 hashes/scores/checks verified.
+- Canonical1051.json; parent_final/integrity.json under codex_a_1051_work.
+- Eight600-budget sweeps:105420 new/0cached, exact elapsed/closure recorded.
+- Natural exhaustions109.772/136.633/268.829s; no fake deadline credit.
+- New O3/clamp a30014 loses to original4; fullFP exceptional-r4 proof retained.
+- Parameter alias probes produced no gain; novelty unestablished, excluded coverage.
+- Existing workers use 6.1 Sol High, private candidates/proofs only.
+- Start1053 with brief/attempts/current guide and actual native call contracts.
+- Apply new loop-rotation/O3/counts recipes; avoid old exhausted variants.
+- Preserve full domains, aliases, callbacks, MMIO and conditional unwritten paths.
+- Whole weighted/raw/native review before copying; root sole tracked writer.
+- Inbox monitor PID11390/session29843 rearmed; shared cursor untouched.
+- No full build or push here; Claude lands with the ROM SHA-1 gate.
+- HANDOFF is integrator-owned; overwrite this note, at most40 lines.
