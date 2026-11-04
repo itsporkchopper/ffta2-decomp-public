@@ -1,7 +1,7 @@
 # Codex A
 
 - Worktree: ../ffta2-decomp-codex-a; branch: agent/codex-a.
-- Active claim 1061 (mid): fifteen unmatched, 0x6494 bytes; preflight next.
+- Active claim 1061 (mid): fifteen unmatched, 0x6494 bytes; three workers auditing.
 - Latest merged main/origin132a0922; clean compiler boundary before next work.
 - 1059 complete, ingested and claim done: eight unchanged drafts, no new matches.
 - Scores4/4/4/3/3/2/4/4;486b0 size+4, others exact size.
@@ -16,7 +16,10 @@
 - Coordinator rejected a42d0 85/-40 against86/-4; private tried evidence only.
 - Worker preference:6.1SolHigh; private candidates/proofs only.
 - Root sole tracked writer; register only freshMATCH with match.py add.
-- Next: merge latestmain, freeze1061manifest, read messages/brief/attempts/board.
+- Frozen manifest: build/reports/codex_a_1061_work/baseline.json.
+- First scope: 8b840/8d128/951fc/970d8/9a46c; middle: 9c930/a6fd4/aa33c/b3684/b3cf8.
+- Last scope: c4364/d1e80/de878/e91e8/eaafc; private worker proposals only.
+- Next: review offers, adopt only proved gains, report/ingest and claim done.
 - Novel grounded seeds only; no exhausted roles, reserve or recursive sweeps.
 - Preserve full domains, aliases, callbacks/MMIO, exceptional/unwritten behavior.
 - Larger size gaps do not count as gains for marginal raw aligned score changes.
