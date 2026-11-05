@@ -125,6 +125,14 @@ Z f
                          [(0x500361, 0x9a8, 0, 5), (0x50039e, 0x9a8, 5, 0)])
         self.assertEqual(final.lowers[1]["new"], 0x6c93b890)
 
+    def test_spill_count_record_adds_l_d_c_to_its_node(self):
+        # func_02072ffc's t26 (v54): cost 3 = 2*1 + 1 - 0.
+        p = xray.parse("F f\nP 0 16 32 14 0x0000500f 0 0 4:0\n"
+                       "N 54 0x00000002 3 20 t26: 16\nH 54 1 1 0\nS 54\nC 54=10/0\nR 1\n")[0][0]
+        n = p.nodes[54]
+        self.assertEqual((n["L"], n["D"], n["C"]), (1, 1, 0))
+        self.assertEqual(n["cost"], 2 * n["L"] + n["D"] - n["C"])
+
     def test_whatif_tags_follow_the_numbering_classes(self):
         # params < @N < named locals < temps (pikmin lane 85)
         self.assertEqual(xray._pair_tag("P", "T", False), "no spelling")

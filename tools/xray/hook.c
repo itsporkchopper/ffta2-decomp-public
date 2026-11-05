@@ -280,6 +280,18 @@ static void dump_graph(void) {
 			e = reg < hi ? *(u8 **)(e + 4) : *(u8 **)(e + 8);
 		}
 		putc_('\n');
+		/* the spill-cost counts 0x592340 combines into the cost above:
+		 * H v L D C (node +0x10 read regions, +0x14 definitions, +0x18
+		 * copies; docs/research/mwccarm-byte-spill-costs.md) */
+		puts_("H ");
+		putd(i);
+		putc_(' ');
+		putd(*(s32 *)(n + 0x10));
+		putc_(' ');
+		putd(*(s32 *)(n + 0x14));
+		putc_(' ');
+		putd(*(s32 *)(n + 0x18));
+		putc_('\n');
 	}
 }
 

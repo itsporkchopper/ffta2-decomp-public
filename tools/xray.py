@@ -451,6 +451,10 @@ def parse(text: str):
             v, flags, cost, _deg, name = (head.split() + [""])[:5]
             cur.nodes[int(v)] = dict(flags=int(flags, 0), cost=int(cost), name=name,
                                      adj=[int(x) for x in adj.split()])
+        elif tag == "H":
+            v, ll, dd, cc = rest.split()
+            if isinstance(cur, Pass) and int(v) in cur.nodes:
+                cur.nodes[int(v)].update(L=int(ll), D=int(dd), C=int(cc))
         elif tag == "S":
             cur.push = [int(x) for x in rest.split()]
         elif tag == "C":
@@ -2807,8 +2811,9 @@ def passes_report(func: str, src: Path | None) -> int:
                     else " (to the stack: str after each def, ldr before each use)")
         for v in picks:
             n = p.nodes[v]
+            ldc = f" (L {n['L']}, D {n['D']}, C {n['C']})" if "L" in n else ""
             print(f"  spill pick v{v} {n['name'] or '(temp)'}: cost {n['cost']}"
-                  f"{' = L - D - C' if v in rm else ' = 2L - 1 - C' if n['flags'] & 0x8000 else ' = 2L + D - C'}, degree {info[v][2]} at start, "
+                  f"{' = L - D - C' if v in rm else ' = 2L - 1 - C' if n['flags'] & 0x8000 else ' = 2L + D - C'}{ldc}, degree {info[v][2]} at start, "
                   f"sweep {info[v][0]}{'  -> spilled' + how(v) if v in spilled else '  -> got ' + rname(actual[v])}")
         for v in spilled:
             if v not in picks:
