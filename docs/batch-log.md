@@ -4273,3 +4273,23 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   raw-5/+4 eighth variant rejected under size-exact selection; ninth
   post-result finite probes preserved separately without rewriting sealed
   evidence.
+- Batch 1062 (mid, 1/11): New registered MATCH
+  func_ov000_01ffb8bc,6->0,0x33cbytes: replace first two pure inline pack
+  calls with equivalent macros,17->11 rawpcodes each, moving100-pcode
+  boundary by12 trace-free pcodes. All six input domains, memory/MMIO
+  order, retries and conditional output slots retained. Independent whole
+  source/native/callee audit and parent freshMATCH bind adopted hash. d528
+  exact-size draft improves17/+4->16/0 through proven paired halfword
+  getter/local/consumer widths and independent initialization order;
+  raw15/+4 rejected for size regression. Shared keys stays fullword,
+  incoming domains and physical flSP20/outSP24/callback history preserved.
+  Nine other frozen drafts unchanged. Four configured600s
+  sweeps:49771new/0cached; b8bc successful1.632906709s,
+  d528600.433225042s, e294natural54.400202541s,5b34600.545941583s. Seven
+  focused no-search exhaustions avoided repeated families. Whole
+  weighted/raw outputs reviewed; all jobs closed; no supplemental rounds
+  or size regressions retained. Source/config commit e3a85ba5; full ROM
+  SHA-1 build remains integrator responsibility. Parent verified
+  all11hashes/scores/checks after latest main merge. Complete provenance,
+  independent audits and PID closures: build/reports/codex_a_1062_work.
+  Verified count-boundary recipe added within guide budget.
