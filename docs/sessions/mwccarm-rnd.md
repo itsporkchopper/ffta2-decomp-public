@@ -16,13 +16,16 @@ Argument effect4 frontier: static work only.
 - Private790869b4 saves writer, query/insertion and existing trace-window audits.
 - Three permanent archives contain19 complete audit packets; root replays pass.
 - Writer is conditional on current kind/class/read status and absent membership.
-- Independent prior-definition/removal audits agree; final proof/archive closing.
+- Prior-definition/removal is independently closed and saved privately in
+  5b0568f3; all nine archived audit replays pass.
 - Those local passes remove definition keys then add read keys under explicit
   representation and storage assumptions. Neither clears preexisting effect4.
 - Initialization, logical liveness, outer traversal and actual writer history
   remain unproved. Endpoint trace differences do not exclude transient writes.
-- Next: independent metadata for a bounded85-row setup/traversal scaffold,
-  reusing older graph facts; no full-parent or helper semantic authorization.
+- Active: two independent semantic audits of the accepted85-row setup/
+  traversal scaffold, reusing older graph facts. All six callees remain opaque.
+- Separate two-helper metadata agrees; no helper-body or full-parent GO.
+  Initialization, preservation across the excluded body and history stay inputs.
 
 Completed studies remain closed: self-SUB, bitmap leaf, spill preparation,
 annotation loop, Q1–Q5, ARM wrappers and earlier local predicates.
