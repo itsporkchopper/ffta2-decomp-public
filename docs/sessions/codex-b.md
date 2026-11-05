@@ -12,8 +12,8 @@ Worktree ~/.codex/worktrees/7053/ffta2-decomp.
   Last checkpoint 271s/14649 new; evaluation count is a lower bound.
   Both saved rankings equal baseline 12/exact. No final result exists.
 - Original interrupted directory/epochs/control artifacts remain literal.
-  Resume requires one separate 317s/j2/seed2 history-reusing segment,
-  not a repeated full600 pass or resumed process state. Helpers under review.
+  Separate approved 317s/j2/seed2 history-reusing segment is sole active job:
+  session66780/group69885; no repeated full600 pass or process-state resume.
 - USER_RESUMED_2.json binds reconciliation; prior pause note archived.
   All15 source hashes and BOTH prebound runtime identities unchanged.
 - Main/origin 5993877b; fresh fetch found no new main. Prior clean merge
