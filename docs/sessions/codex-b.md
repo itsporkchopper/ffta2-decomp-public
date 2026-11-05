@@ -15,12 +15,14 @@ ACTIVE after explicit user resume; agent/codex-b, only worktree 7053.
 - Official ingest 1060/prune byte-idempotent; nonowned rows/blocks preserved.
   Local batch-index metadata corrected from authoritative readonly index;
   official reingest fixed MID header, separate corrective proof sealed.
-- Main/origin 5993877b merged cleanly; external matches/registrations kept.
-  Active epoch 6187fca7; both actual interpreters/frameworks prebound and
+- Main/origin 14773220 merged cleanly; external matches/registrations kept.
+  Run epoch 6187fca7; final-gate epoch d6bdd7f2 binds incoming main only.
+  Both actual interpreters/frameworks prebound and
   reverified. All 15 fresh source/whole-object checks reproduce baseline.
 - Eighth/thirteenth larger low-raw variants rejected; ninth long/wrap
   regressions and both supplemental immutable companions/audits retained.
-- Next: docs/records commit, claim done, fail-closed preflight and authorized
+- Claim 1060 done; records reconciled from latest main and only 1060
+  reingested/pruned idempotently. Next: fail-closed preflight and authorized
   sh tools/land.sh --push agent/codex-b. Verify actual 128MiB golden ROM,
   push, live refs/ancestry, source/config/record blobs, protected main clean.
 - Never edit/clean protected main/config/HANDOFF/records by hand;

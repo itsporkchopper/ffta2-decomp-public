@@ -4257,22 +4257,6 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   committed2bffed48; full ROM SHA-1 gate remains integrator
   responsibility. Verified recipe condensed into matching-guide within
   existing budget.
-- Batch 1060 (mid, 0/15): All 15 MID functions reviewed against current
-  native ASM/Ghidra, ABI and prior history; current
-  counts/scheduler/what-if levers inspected. Raw total remains 137; zero
-  new points/matches. All owned sources and incoming sources/registrations
-  preserved; external matches from main retained. Fourteen normal 600s/j2
-  scopes plus a final interrupted segment (283.402611s, exit -15) and
-  separate 317s/j2/seed2 continuation measured 6630.768s total. Normal
-  segments report 175037 new/14557 reused evaluations; interrupted last
-  checkpoint adds at least 14,649 new, not a final count. Early closure is
-  configured contexts only, no global-exhaustion claim. No completed
-  search repeated. Both actual interpreter executables/frameworks and
-  compiler/runtime/input epochs prebound before work. Automatic
-  declaration splitting included in type-scope reachability review. Larger
-  raw-5/+4 eighth variant rejected under size-exact selection; ninth
-  post-result finite probes preserved separately without rewriting sealed
-  evidence.
 - Batch 1062 (mid, 1/11): New registered MATCH
   func_ov000_01ffb8bc,6->0,0x33cbytes: replace first two pure inline pack
   calls with equivalent macros,17->11 rawpcodes each, moving100-pcode
@@ -4293,3 +4277,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   all11hashes/scores/checks after latest main merge. Complete provenance,
   independent audits and PID closures: build/reports/codex_a_1062_work.
   Verified count-boundary recipe added within guide budget.
+- Batch 1060 (mid, 0/15): All 15 MID functions reviewed against current
+  native ASM/Ghidra, ABI and prior history; current
+  counts/scheduler/what-if levers inspected. Raw total remains 137; zero
+  new points/matches. All owned sources and incoming sources/registrations
+  preserved; external matches from main retained. Fourteen normal 600s/j2
+  scopes plus a final interrupted segment (283.402611s, exit -15) and
+  separate 317s/j2/seed2 continuation measured 6630.768s total. Normal
+  segments report 175037 new/14557 reused evaluations; interrupted last
+  checkpoint adds at least 14,649 new, not a final count. Early closure is
+  configured contexts only, no global-exhaustion claim. No completed
+  search repeated. Both actual interpreter executables/frameworks and
+  compiler/runtime/input epochs prebound before work. Automatic
+  declaration splitting included in type-scope reachability review. Larger
+  raw-5/+4 eighth variant rejected under size-exact selection; ninth
+  post-result finite probes preserved separately without rewriting sealed
+  evidence.
