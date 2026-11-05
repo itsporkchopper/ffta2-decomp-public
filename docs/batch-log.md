@@ -4318,3 +4318,15 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   coordinator verification object/native/runtime proofs are current
   evidence; the old run and interpreter limitation remain separately
   labeled history, not new work or retroactively repaired provenance.
+- Batch 1066 (far-big, 0/1): Specific coordinator guidance forbids
+  repeating the completed 1058 1800-second pass without a genuinely new
+  lever. Current source/object/native, flags, compiler and model inputs
+  equal that prior case; the two known FXM cuts, pressure-caveated
+  renumber and failed staging were already reviewed. New zero-identity
+  research is bounded and supplies no supported game/source-order lever
+  here. Current review performed no candidate probe or search: zero new
+  evaluations, reused evaluations and search seconds; raw 155/+4 retained
+  with zero points or matches. Fresh coordinator verification
+  object/native/runtime proofs are current evidence; the old run and its
+  complete prework identity proof remain separately labeled history, not
+  new work.
