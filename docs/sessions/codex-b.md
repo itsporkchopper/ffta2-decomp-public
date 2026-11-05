@@ -1,34 +1,31 @@
 # Codex B
 
-ACTIVE after explicit user resume 2026-11-04; agent/codex-b only.
-Worktree ~/.codex/worktrees/7053/ffta2-decomp.
+ACTIVE after explicit user resume; agent/codex-b, only worktree 7053.
 
-- Held MID 1060: 15 authoritative functions/0x60e8.
-  Evidence build/reports/round_1059_1066/1060/.
-- Fourteen final results/coordinator audits reverified; all source unchanged,
-  zero retained points/new matches. No canonical 1060 report yet.
-- Final 02085c0c default600 was genuinely SIGTERM'd on user pause:
-  actual 283.402611s, exit -15, stable epoch, progress still running.
-  Last checkpoint 271s/14649 new; evaluation count is a lower bound.
-  Both saved rankings equal baseline 12/exact. No final result exists.
-- Original interrupted directory/epochs/control artifacts remain literal.
-  Separate approved 317s/j2/seed2 history-reusing segment is sole active job:
-  session66780/group69885; no repeated full600 pass or process-state resume.
-- USER_RESUMED_2.json binds reconciliation; prior pause note archived.
-  All15 source hashes and BOTH prebound runtime identities unchanged.
-- Main/origin 5993877b; fresh fetch found no new main. Prior clean merge
-  c7436853 preserved external matches/registrations. Active epoch 6187fca7,
-  original epoch 4c6bf4c8/baseline5f370994/addendum64a251ad remain sealed.
-- Eighth larger raw5/+4 and thirteenth raw12/+8 variants remain private,
-  rejected for correct-size baselines. Ninth long/wrap probes regressed;
-  original result and both supplemental companions/audits are immutable.
-- After final READY: independent audit, digest-bound canonical manifest,
-  official ingest/prune/idempotence and nonowned preservation, docs commit,
-  claim done, fail-closed authorized land.sh --push agent/codex-b.
-- Verify actual128MiB golden ROM SHA1, push, live refs/ancestry and Git blobs.
-  Never edit/clean protected main, config, HANDOFF or records by hand;
-  no direct full build/ninja/configure/push or tracked tools edits.
-- Preserve partial storage, ABI widths and callback/alias/MMIO timing;
-  no guessed bounds/init/disjointness. Rejected sources earn no credit.
-- Monitor resumed. After integration immediately claim eligible MID/other
-  work, notify Claude; if none remains request work and keep listening.
+- MID 1060 all 15 READY and independently audited. All source unchanged;
+  raw total 137 retained, zero new matches/points. Source worker idle.
+- Canonical build/reports/1060.json SHA b03b1957; selected manifest 65746ff2.
+  Evidence build/reports/round_1059_1066/1060/, canonical_audit approved.
+- Original final search was SIGTERM'd: exit -15 / 283.402611s; checkpoint
+  14,649 evaluations is a lower bound. Separate approved 317s/j2/seed2
+  continuation closed normally in 318.400870s, 13,243 new/914 reused.
+  Original partial files preserved literally; no repeated full 600 pass.
+- Total measured search 6630.768125s; normal segments 175,037 new / 14,557 reused;
+  interrupted checkpoint raises new-evaluation lower bound to 189,686.
+- Official ingest 1060/prune byte-idempotent; nonowned rows/blocks preserved.
+  Local batch-index metadata corrected from authoritative readonly index;
+  official reingest fixed MID header, separate corrective proof sealed.
+- Main/origin 5993877b merged cleanly; external matches/registrations kept.
+  Active epoch 6187fca7; both actual interpreters/frameworks prebound and
+  reverified. All 15 fresh source/whole-object checks reproduce baseline.
+- Eighth/thirteenth larger low-raw variants rejected; ninth long/wrap
+  regressions and both supplemental immutable companions/audits retained.
+- Next: docs/records commit, claim done, fail-closed preflight and authorized
+  sh tools/land.sh --push agent/codex-b. Verify actual 128MiB golden ROM,
+  push, live refs/ancestry, source/config/record blobs, protected main clean.
+- Never edit/clean protected main/config/HANDOFF/records by hand;
+  official add/remove/ingest/prune only, no direct full build/push/tools edits.
+- Preserve partial storage, ABI widths, callback/alias/MMIO order; no
+  invented bounds/init/disjointness. Rejected alternatives earn no credit.
+- Monitor active. Immediately claim eligible MID/other work after gate,
+  notify Claude; request work and listen if queue empty. Explicit pause stops.
