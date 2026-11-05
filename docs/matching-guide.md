@@ -442,15 +442,15 @@ research/mwccarm-optimization-level.md.
   u16 packs: hi first, `(u32)(u16)y << 16 | (u16)x`, gives `orr
   rD,rLo,rHi,lsl #16` (func_020508f0); lo first, `lsr #16`
   (func_020d52e0; "Shifter operands and u16-pair packs").
-- Code generation starts a new block at a statement once one holds
-  over 100 pcodes (`xray.py counts FUNC`: each statement's count, how many
-  to add or remove). Cut wrong: add trace-free pcodes
-  before it (an `s32` temp for a read, a non-void prototype: +1 per
-  call, func_ov004_02136d70), drop a copy (func_020f9f84) or add raw
-  pcode (`x0 = v3[0] = expr` chains, func_02034164); no loop, nested
-  casts: `optimization_level 3` (func_0204f6c0); "Moving a cut with
-  trace-free pcodes". The ROM's cut inside one statement: under
-  propagation off split it into named terms (`a = X + Y` as `y = Y;
+- Blocks split at statement boundaries after over 100 pcodes
+  (`xray.py counts FUNC`). Move a cut with trace-free pcodes:
+  add an s32 read temp or non-void prototype (+1/call,
+  func_ov004_02136d70), drop a copy (func_020f9f84) or inline
+  pack temps (macro: func_ov000_01ffb8bc), add raw pcodes
+  (`x0 = v3[0] = expr`, func_02034164); loop-free nested casts:
+  `optimization_level 3` (func_0204f6c0). See "Moving a cut with
+  trace-free pcodes". If the ROM cuts inside a statement, under
+  propagation off split named terms (`a = X + Y` -> `y = Y;
   x = X; a = x + y;`): func_02043c68 matched.
 
 ### Store order and duplicated stores
