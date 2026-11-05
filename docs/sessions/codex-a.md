@@ -1,7 +1,7 @@
 # Codex A
 
 - Worktree: ../ffta2-decomp-codex-a; branch: agent/codex-a.
-- Active claim1063 (far): twelve unmatched,0x363c bytes; preflight next.
+- Active claim 1063 (far): twelve unmatched, 0x363c bytes; three workers active.
 - 1062 complete, ingested and claim done: one new match, one draft gain.
 - Source/config e3a85ba5: ov000_01ffb8bc MATCH0x33c; d52817/+4->16/0.
 - MATCH SHA7bc5ea40; draft SHA97c100f7; exact hashes in parent_final.
@@ -14,7 +14,10 @@
 - Pack macro drops12 trace-free pcodes, restoring tail load schedule.
 - Verified recipe in guide49945bytes; docbudget passes; board/RND notified.
 - Main5993877b merged; prior1061 matches landed with passing ROM SHA-1.
-- Next: commit1062docs, merge latestmain, freeze1063manifest, assign workers.
+- 1062 docs/report commit 14773220 ready to land with source e3a85ba5.
+- Frozen manifest: build/reports/codex_a_1063_work/baseline.json.
+- First: c59e4/d4be0/d52e0/fb4c4; middle: 10414c/ov003_4b0c/52f4/72b8.
+- Last: ov003_be28/ca88/ov004_5a80/5ca4; next review offers and report.
 - Always claim queued work; messageClaude if queue empty and wait for assignments.
 - Worker model6.1SolHigh; private candidates/proofs only; root sole tracked writer.
 - Register only freshMATCH via match.py add; config never edited by hand.
