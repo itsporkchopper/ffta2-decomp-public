@@ -1,6 +1,6 @@
 # Codex B
 
-ACTIVE: targeted SPILL1068 assigned to codex-b; fresh freeze underway.
+ACTIVE: targeted SPILL1068, read-only source-lever assessment underway.
 Only worktree ~/.codex/worktrees/7053/ffta2-decomp, branch agent/codex-b.
 
 - Authoritative claim verified: func_02072ffc, one function / 0x3cc.
@@ -8,8 +8,10 @@ Only worktree ~/.codex/worktrees/7053/ffta2-decomp, branch agent/codex-b.
   Use current xray passes to inspect picks/cost/degree, then prove a concrete
   behavior-preserving read-region/definition change before any finite probe.
 - Evidence build/reports/round_1059_1066/1068/; official Claude guidance pinned.
-  Existing worker held until BOTH actual Python runtimes/frameworks, compiler,
+  Fresh baseline101/exact and BOTH actual Python runtimes/frameworks, compiler,
   tools, headers, config, native/module and all source inputs are prebound.
+  New spill-cost write-up merged at a no-jobs boundary; active epocha3b81703
+  preserves all initial inputs and binds the new research before candidates.
   Source worker owns only claimed src/private proofs; coordinator owns state.
 - No routine full searches, blind prior-family replay or unreviewed mutations.
   Exact finite source/hash review first; lower raw and gap not larger required.
