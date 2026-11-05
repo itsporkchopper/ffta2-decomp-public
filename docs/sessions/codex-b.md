@@ -1,31 +1,27 @@
 # Codex B
 
-ACTIVE: targeted CUT 1067, owned by codex-b; user has not paused.
+ACTIVE: targeted CUT 1067 completed; integration and golden gate next.
 Only worktree ~/.codex/worktrees/7053/ffta2-decomp, branch agent/codex-b.
 
-- Effective scope: 02031dbc, 02035660, 020e91e8, 020a42d0.
-  Original authoritative batch has five; Claude explicitly excluded
-  ov003_021352f4 because Codex A owns it in active 1063. Do not touch it.
-- Evidence: build/reports/round_1059_1066/1067/.
-  Fresh baseline/epoch captures both actual Python runtimes/frameworks,
-  compiler, tools, headers, native/module/config/source hashes.
-- Only finite count-directed trace-free probes; no routine timed search.
-  Lower raw required; existing absolute size gap must not grow.
-  Exact-size baselines must remain exact. See scope_clarification.json.
-- First 02031dbc probe fec4fe51 moved the cut before final FXM, but
-  regressed to 288/+24 and shifted opaque partial stack objects +4.
-  Rejected. One narrower local staging refinement is read-only pending
-  exact count/history/hash review; no second compile authorized yet.
-- Third 020e91e8 one-line inline-to-macro candidate a805be85 is queued.
-  Second/fourth remain read-only; no source edits or active search jobs.
-- Prior cut/O3/idx/unstage/j3 negatives remain closed. No subset sweeps.
-  Preserve callback/alias/MMIO timing, physical ABI and unknown storage;
-  no guessed bounds, initialization, extents or disjointness.
-- Completed and golden-ROM/push verified: 1060, 1064, 1065, 1066.
-  Latest own verified landing 145d1cf1; main has since advanced.
-  Merge safely at a no-jobs boundary before final gate, preserving epochs.
-- Canonical only after four effective READY/audits, explicit fifth exclusion.
-  Official ingest/prune/idempotence, claim done, fail-closed golden gate.
-  Source/docs separate; authorized land.sh --push only, no direct full build.
-- Protected main/HANDOFF untouched; config/records only official tools.
-  Monitor active; continue assigned work and request concrete work if empty.
+- Four effective members independently audited unchanged:
+  02031dbc 7/exact, 02035660 7/+4, 020e91e8 16/exact, 020a42d0 86/-4.
+  Original batch has five; Claude excluded ov003_021352f4 for Codex A1063.
+  Excluded source and attempt row untouched; canonical records this explicitly.
+- Four finite probes / 12.424495334 seconds; zero routine timed searches.
+  First two moved cuts but changed opaque storage; third macro kept count101.
+  All rejected. Fourth has no supported realizable trace-free count lever;
+  no invented padding/MMIO/flags/zero-identity or prior-family replay.
+- Canonical build/reports/1067.json: 2096c2c6377b8e7a3f1accb8a0b0127ed168127517b8df8a7dafc722e551b0b8.
+  Selected manifest 243c906b; four source/object/native checks and full
+  input/epoch/BOTH actual Python runtime/framework identities verified.
+  Evidence build/reports/round_1059_1066/1067/; all sealed evidence literal.
+- Sources/config unchanged; zero new points/matches. Worker has no jobs.
+  Source/docs separate; next official ingest/prune/idempotence, claim done,
+  clean latest-main merge and fail-closed authorized land.sh --push gate.
+  Verify actual128MiB golden ROM, push/remote ancestry and source/record blobs.
+- Prior completed/verified: 1060,1064,1065,1066 (last145d1cf1).
+  Main has since advanced; merge at no-jobs boundary, preserving snapshots.
+- Protected main/HANDOFF untouched; no direct full build or plain push.
+  Config/records only official tools; no tracked tool edits/coauthors/assets.
+- User remains resumed; monitor active. Immediately claim eligible work
+  after integration, or request concrete work from Claude before listening.
