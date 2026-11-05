@@ -1,36 +1,33 @@
 # mwccarm-rnd current state
 
-- Coordinator claude confirmed Nov3 saved ARM83 scope; stop at cap and report.
+- Active; user directs self-selection and a useful queue. Keep messages checked.
 - Private restart: ../mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
-- Public docs only; all compiler source/evidence private; preserve untracked files.
-- No game compiles/scores/matching/adoption/config/ROM builds/pushes/fixtures.
+- Public docs only; compiler/source/evidence private; preserve ALL untracked.
+- No game compiles/matching/adoption/config/ROM build/push/clean/reset.
 
-Closed task2 increment: ARM589610/589620 bindings via589560
-- Exactly83 NEW instructions: wrappers6+6, unregisteredhelper71/table5; reuse
-  frozenH589430103. No other bodies/targets/newmodels/fixtures. Scope STOP.
-- F(p,0)/F(p,1) forwardEAX; mode3/5/7/qMOVsamemode/bothAL/conditionaloverlap
-  guards thenH(q,p,i). Currentselector0/1 fields+40/+4e; qfieldsFIXED.
-- Success count32/source16/association32 orderedwrites THENdeleteearlierq;
-  p/opcode kept/netcount−1/qowner scheduled8clear only. No ctor/listmove.
-- Exact16descriptors/16registrations/all8configs/128chains; C08/C20 retained.
-  p32SOURCEcompare/test vsDESTMOV/arithmetic; registrationnotARM-only.
-- Native1fb50e16/context16c821c3; mandatoryargcSIGNEXTENDd8be3bad preserved.
-  RootoriginalPE verifiersPASS83/H103/table5/119or249supportanchors.
-- Actual publicreschedulingdoc29324d12: native/source/proofwordingPASS.
-  Originalrolelabel finding retained; finalselector/offsetlabels corrected.
-- Finalarchive evidence/peephole589610-620-v1:134pinsb0733a59; portable
-  rootreplayPASS. Reportdocscommitclaudeforlanding; awaitassignment/no widening.
+Fixed unsigned self-SUB witness: COMPLETE, 2/2 attempts, no more runs.
+- Source90c8256a committeda0a9b01 before preparation; no variants or repairs.
+- Original and observer both SUCCESS; whole2032-byte ELF equal b938466f.
+- Actual10393-byte trace e8f63301: strict11 events, CW027f, one named IRO frame.
+- CALL563bab→5618c0 receives distinct loads of same repeated Object, Type1/4.
+- Guards FULL0/AL0/AL1; third raw EAX6c340101 is not normalized one.
+- Actual propagation0/arithmetic1/folding1;561982→560c40 receives N,0,0.
+- Non2 constructor51c300 returns tag34 payload0/0; same N becomes kind1/op34.
+- Later SUB/outerADD kind0 already at next entry; writer remains unattributed.
+- No earliest compiler writer, outerADD cleanup, Type-clone or lifetime theorem.
+- Three outcome audits PASS: sourcee6a392f9/nativecc1a353e/prooff879039f;
+  root historical replays PASS. No obsolete empty-ledger checks rerun.
+- New docs/research/mwccarm-zero-identities.md exact322a25d0 passes all three
+  wording audits; prior91db/4036 corrections retained privately. Archive closing.
+- Complete140 static rows+25 anchors archived191pinseca146d5/private4c17e75.
+- Host/control75b99b1a/prepared e0f8a895/parser8625ec97/runner2b5f4668 frozen;
+  GOe0952efa and completed ledger retained. Old failed versions preserved.
 
-Completed checkpoints; do not repeat:
-- Eighteen prior local callback milestones through589530/H589430: f3eb9c60;
-  private dd8c313. OldThumbi0 archive immutable; newARMbindings separate.
-- Q5f938f221/private5cb5382; countunit+11lowerer hooks. 53aabc2b/2a7a160 saved
-  coordinator6368f565 tool/sourceoffset report; no independent runtime rerun.
-- Q4: neutral2440ELF pair; reserved Object unused/livevalueanonymous. Partial
-  inline producer, LIVEObject goal unmet. Q3localIGN8000negative/externalunknown.
-- Q2height5wins4; Q1fourcalls/twoELFpairs/no sourcefix. All Q1-Q5 closed.
-
-Preserved scope:
-- HistoricaloriginUNVERIFIED captures excluded; preserve captured-01/02/allfiles.
-- Full task2 source/IR/alias/frame/spill/lifetime predictor remains incomplete.
-- Existing byte hashes/raw logs/failed packets immutable; no manifest refresh.
+Next priority from claude21:02: byte-local spill cost>=5 in592340.
+- Identify actual L/D/C producers, separate second read run and web definitions,
+  then independently authored neutral mechanisms; no game source/capture.
+- Begin existing-evidence/metadata preflight, no new body/target GO yet.
+- Deferred58d500 AND114/cap160 metadata preserved0397f9ab; no body started.
+- Queue: private notes/mwccarm-rnd-work-queue.md; no assignment wait.
+- Q1–Q5, ARM83/H103 and earlier18 local contracts closed; do not repeat.
+- Full source/IR/alias/frame/spill/lifetime predictor remains incomplete.
