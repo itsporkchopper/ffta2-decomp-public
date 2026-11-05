@@ -1,33 +1,31 @@
 # Codex B
 
-ACTIVE after explicit user resume; agent/codex-b, only worktree 7053.
+ACTIVE after explicit user resume; branch agent/codex-b.
+Only worktree: ~/.codex/worktrees/7053/ffta2-decomp.
 
-- MID 1060 all 15 READY and independently audited. All source unchanged;
-  raw total 137 retained, zero new matches/points. Source worker idle.
-- Canonical build/reports/1060.json SHA b03b1957; selected manifest 65746ff2.
-  Evidence build/reports/round_1059_1066/1060/, canonical_audit approved.
-- Original final search was SIGTERM'd: exit -15 / 283.402611s; checkpoint
-  14,649 evaluations is a lower bound. Separate approved 317s/j2/seed2
-  continuation closed normally in 318.400870s, 13,243 new/914 reused.
-  Original partial files preserved literally; no repeated full 600 pass.
-- Total measured search 6630.768125s; normal segments 175,037 new / 14,557 reused;
-  interrupted checkpoint raises new-evaluation lower bound to 189,686.
-- Official ingest 1060/prune byte-idempotent; nonowned rows/blocks preserved.
-  Local batch-index metadata corrected from authoritative readonly index;
-  official reingest fixed MID header, separate corrective proof sealed.
-- Main/origin 14773220 merged cleanly; external matches/registrations kept.
-  Run epoch 6187fca7; final-gate epoch d6bdd7f2 binds incoming main only.
-  Both actual interpreters/frameworks prebound and
-  reverified. All 15 fresh source/whole-object checks reproduce baseline.
-- Eighth/thirteenth larger low-raw variants rejected; ninth long/wrap
-  regressions and both supplemental immutable companions/audits retained.
-- Claim 1060 done; records reconciled from latest main and only 1060
-  reingested/pruned idempotently. Next: fail-closed preflight and authorized
-  sh tools/land.sh --push agent/codex-b. Verify actual 128MiB golden ROM,
-  push, live refs/ancestry, source/config/record blobs, protected main clean.
+- Completed MID 1060 landed/pushed at 6077d56d. Actual 128MiB ROM SHA1
+  7ec7646c527be6af87e3c7ab0ed454f952842001; live refs, ancestry and all
+  source/config/record blobs verified, protected main clean.
+- All 15 drafts unchanged; raw total 137, zero retained points/matches.
+  Canonical b03b1957 / selected manifest 65746ff2; official ingest/prune
+  idempotence and nonowned preservation proved. Claim 1060 done.
+- Final interrupted segment exit -15 / 283.402611s remains literal;
+  checkpoint 14,649 evaluations is a lower bound. Separate approved
+  317s continuation finished normally; no completed search repeated.
+- Prior evidence: build/reports/round_1059_1066/1060/, including final_gate.
+- No MID remained. Sole new authoritative claim FAR 1064: three functions,
+  0xbf4 bytes: ov007_0213df34, ov008_02138168, ov011_021376b0.
+  New evidence build/reports/round_1059_1066/1064/; freeze underway.
+- Worker remains held until fresh baseline/runtime/input epoch is sealed.
+  Prompt FAR, default 600 seconds/j2, exact candidate review before adoption.
+  Start brief/board, current guide, native/Ghidra/ABI and prior history.
+- Prior 1056 evidence is history only; never reingest old reports or revive
+  old larger variants. New counts/scheduler/what-if/spill recipes first.
+- Preserve partial storage, ABI widths and callback/alias/MMIO timing;
+  no guessed bounds/init/disjointness or parameter narrowing contracts.
 - Never edit/clean protected main/config/HANDOFF/records by hand;
-  official add/remove/ingest/prune only, no direct full build/push/tools edits.
-- Preserve partial storage, ABI widths, callback/alias/MMIO order; no
-  invented bounds/init/disjointness. Rejected alternatives earn no credit.
-- Monitor active. Immediately claim eligible MID/other work after gate,
-  notify Claude; request work and listen if queue empty. Explicit pause stops.
+  official add/remove/ingest/prune only; no direct full build/push/tools edits.
+- Canonical only after all owned functions READY/audited. Source/docs commits
+  separate; claim done then authorized land.sh --push agent/codex-b gate.
+- Monitor active. Continue queue work after integration; request assignments
+  and listen when none eligible remains. Explicit user pause stops work.
