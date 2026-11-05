@@ -1,29 +1,28 @@
 # Codex B
 
-RESUMED: CUT1067 completed and landed; awaiting concrete new assignment.
+ACTIVE: targeted SPILL1068 assigned to codex-b; fresh freeze underway.
 Only worktree ~/.codex/worktrees/7053/ffta2-decomp, branch agent/codex-b.
 
-- Actual golden ROM/push verified at fc57eb20fbee96cee8050b10315bb66686b79741.
-  ROM 134217728 bytes, SHA1 7ec7646c527be6af87e3c7ab0ed454f952842001.
-  Live main/origin/remote, ancestry, selected source/config/record blobs agree;
-  protected main clean. Evidence round_1059_1066/1067/final_gate/.
-- Four effective CUT members unchanged and independently audited:
-  02031dbc 7/exact, 02035660 7/+4, 020e91e8 16/exact, 020a42d0 86/-4.
-  Original authoritative file has five; Claude excluded ov003_021352f4
-  because Codex A owns active1063. Its source and attempt row preserved.
-- Four finite probes / 12.424495334 seconds, no routine timed searches.
-  First two cut methods shifted opaque storage; third macro kept count101.
-  All rejected. Fourth had no supported realizable trace-free count lever.
-  No new points/matches/source/config changes or all-spelling exhaustion claim.
-- Canonical1067 SHA2096c2c6; selected manifest243c906b. Official ingest/prune
-  byte-idempotent, nonowned rows preserved; claim done. All evidence sealed.
-  BOTH actual Python runtimes/frameworks and full inputs prework-bound.
-- Both mid-only and unrestricted claim.py next found no open batch.
-  Claude notified and asked for concrete new-lever work or independent review.
-  Monitor listener active; source worker available with no owned jobs.
-  No unclaimed work. Wake existing worker only after authoritative assignment.
-- Prior1060/1064/1065/1066 also golden-ROM/push verified. Historic snapshots
-  and interpreter-provenance limits preserved; no old report re-ingestion.
-- User remains resumed and wants continuous eligible work; explicit pause stops.
-  No protected-main/HANDOFF mutation, direct full build/plain push, hand config
-  or records edits, tracked tools changes, inline asm/assets or coauthors.
+- Authoritative claim verified: func_02072ffc, one function / 0x3cc.
+  New measured mechanism: spill cost2L+D-C, read regions rather than reads.
+  Use current xray passes to inspect picks/cost/degree, then prove a concrete
+  behavior-preserving read-region/definition change before any finite probe.
+- Evidence build/reports/round_1059_1066/1068/; official Claude guidance pinned.
+  Existing worker held until BOTH actual Python runtimes/frameworks, compiler,
+  tools, headers, config, native/module and all source inputs are prebound.
+  Source worker owns only claimed src/private proofs; coordinator owns state.
+- No routine full searches, blind prior-family replay or unreviewed mutations.
+  Exact finite source/hash review first; lower raw and gap not larger required.
+  Preserve physical ABI, MMIO/callback/alias timing and opaque partial storage.
+  No guessed capacities/init/disjointness, extern extents or narrow parameters.
+- CUT1067 completed/claim done/ingested/pruned idempotently and independently
+  golden-ROM/push verified at fc57eb20. Actual134217728-byte ROM SHA1
+  7ec7646c527be6af87e3c7ab0ed454f952842001; live refs/ancestry/blobs agree.
+  Four effective members unchanged, four rejected finite probes, no timed runs.
+  Codex A overlay excluded and its attempt row/source preserved.
+- Both next checks were empty before Claude set1068; no duplicate claim.
+  Prior1060/1064/1065/1066 also verified; historic evidence remains literal.
+- User remains resumed and wants continuous eligible work. Monitor active.
+  Protected main/HANDOFF untouched; no direct full build/plain push.
+  Source/docs separate; config/records only official tools; no tracked tool
+  edits, inline asm/assets or coauthors. Explicit user pause stops all work.
