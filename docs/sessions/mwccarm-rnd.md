@@ -24,8 +24,10 @@ Argument effect4 frontier: static work only.
   remain unproved. Endpoint trace differences do not exclude transient writes.
 - Active: two independent semantic audits of the accepted85-row setup/
   traversal scaffold, reusing older graph facts. All six callees remain opaque.
-- Separate two-helper metadata agrees; no helper-body or full-parent GO.
-  Initialization, preservation across the excluded body and history stay inputs.
+- Seven metadata packets are privately archived and replayed successfully.
+- Separate helper49 audit is queued after each scaffold packet is frozen;
+  one external callee stays opaque. Full-parent semantics remain outside.
+  Initialization and preservation across the excluded body are still unproved.
 
 Completed studies remain closed: self-SUB, bitmap leaf, spill preparation,
 annotation loop, Q1–Q5, ARM wrappers and earlier local predicates.
