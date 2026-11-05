@@ -4307,3 +4307,14 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   unbounded callback/helper data and alias timing. Both actual
   executors/frameworks, compiler/runtime/clang/objdump and ROM module
   inputs prebound; used probe helpers directly manifested.
+- Batch 1065 (far-big, 0/1): Specific coordinator guidance forbids
+  repeating the completed 1057 1800-second pass without a genuinely new
+  lever. Current source/object/native, flags, compiler and model inputs
+  equal that prior case; the only known cut is in an already-matched tail.
+  New zero-identity research is bounded and supplies no supported
+  game/source-order lever here. Current review performed no candidate
+  probe or search: zero new evaluations, reused evaluations and search
+  seconds; raw 25/exact retained with zero points or matches. Fresh
+  coordinator verification object/native/runtime proofs are current
+  evidence; the old run and interpreter limitation remain separately
+  labeled history, not new work or retroactively repaired provenance.
