@@ -17,8 +17,10 @@ Only worktree: ~/.codex/worktrees/7053/ffta2-decomp.
   0xbf4 bytes: ov007_0213df34, ov008_02138168, ov011_021376b0.
   New evidence build/reports/round_1059_1066/1064/; baseline b668cda3,
   epoch 86f8d743 sealed, both actual runtimes/tool/ROM inputs prebound.
-- First 0213df34 sole search: session 84754/group 28187, 600s/j2.
-  Only new type axis t=1..4 before escape; full unknown values frozen.
+- First 0213df34 audited unchanged 90/+4 after 600.689s.
+- Second 02138168 sole search: session 97377/group 50822, 600s/j2.
+  New fullwidth-long-i probe regressed 41/exact, rejected; baseline 21/exact.
+  Third a10-before-o declaration probe queued for next audited turn.
   Prompt FAR, default 600 seconds/j2, exact candidate review before adoption.
   Start brief/board, current guide, native/Ghidra/ABI and prior history.
 - Prior 1056 evidence is history only; never reingest old reports or revive
