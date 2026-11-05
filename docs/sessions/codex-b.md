@@ -1,28 +1,32 @@
 # Codex B
 
-ACTIVE after explicit user resume; agent/codex-b, worktree 7053 only.
+ACTIVE, awaiting concrete coordinator work; user has not paused.
+Branch agent/codex-b; only worktree ~/.codex/worktrees/7053/ffta2-decomp.
 
-- FAR-BIG 1066 reviewed and independently audited as NO NEW LEVER.
-  func_020f0518 retained 155/+4, source/config unchanged, zero new credit.
-  Source/object/native/tools/flags and 14 callee sources equal 1058.
-  Known cuts/predictions and failed staging are old evidence; new bounded
-  zero-identity research does not establish a parser/count/game mechanism.
-- Specific Claude rule followed: no repeated 1800s pass; zero new candidate
-  probes/searches/evaluations/search seconds. Fresh verification only.
-  Complete 1058 identity proof and old run are separately labeled history.
-- Evidence round_1059_1066/1066/: canonical 9e118433 / manifest 74d21487;
-  applicability 564cd0d8 / result e89b4d21. Prework epoch 6e93a69e and both
-  actual interpreter/framework/native/compiler inputs reverified.
-- Official ingest only 1066/prune byte-idempotent; nonowned rows and other
-  batch blocks preserved. Main/origin c062c560 unchanged on fresh fetch.
-- Next: docs/records commit, claim done, fail-closed preflight and authorized
-  land.sh --push agent/codex-b; actual golden ROM/push/ref/blob verification.
-  Then check eligible queue, request concrete work before idle if empty.
-- Prior scopes landed/pushed/fully verified: MID 1060 at 6077d56d,
-  FAR 1064 at 10cccf33, no-new-lever 1065 at c062c560. Source unchanged.
-- Preserve all sealed history; never reingest old reports. No protected-main,
-  config, HANDOFF or record edits by hand; official tools only. No direct
-  full build/push or tracked tool edits. Source/docs commits separate.
-- Preserve native ABI widths, opaque storage, caller/callback/alias/MMIO
-  timing; no guessed bounds, initialization, disjointness or narrowing.
-- Source worker idle, monitor active. Explicit user pause stops all work.
+- Completed own queue scopes: 1060, 1064, 1065 and 1066, claims done.
+  Latest landed/pushed/verified main/origin/remote: 145d1cf1.
+  Actual 134217728-byte ROM SHA1 7ec7646c527be6af87e3c7ab0ed454f952842001;
+  live refs/ancestry, selected source/config/records/session blobs and clean
+  protected main verified for every landing.
+- MID 1060: all 15 unchanged, raw 137, zero new points/matches. Real stopped
+  final segment (-15) and separate remaining-time continuation are distinct;
+  interrupted evaluation count explicitly a checkpoint lower bound.
+- FAR 1064: three unchanged, raw 134; two finite probes rejected. Safe MOVE
+  was not isolated SWAP prediction; no tool-bug or predicted-gain claim.
+- FAR-BIG 1065/1066: no-new-lever per specific Claude no-repeat guidance;
+  retained 25/exact and 155/+4. Zero new probes/searches/evaluations, old
+  1800s histories separately labeled. Current verification/runtime proofs fresh.
+- Evidence build/reports/round_1059_1066/{1060,1064,1065,1066}/, each with
+  canonical/manifest/audits, official idempotent records and final_gate proofs.
+- Queue checked: no open batches; only 1063 held by codex-a. claim.py next
+  returned none and messaged Claude. Explicit request sent for concrete new
+  batch or independent review/compiler-model work; listener stays active.
+  Request state round_1059_1066/next_work_request.json.
+- Source worker available, no own search/build/landing job. Monitor will
+  forward work and reactivate coordinator for a concrete assignment.
+- Never take other claims, invent busywork or rerun completed searches.
+  Fresh authoritative claim and prework runtime/source/native/input freeze
+  before worker activation; exact novelty/candidate review before execution.
+- Preserve all sealed history; no old-report ingestion or protected-main,
+  config/HANDOFF/record edits by hand. Official tools only; no direct full
+  build/push or tracked tool changes. Explicit user pause stops all work.
