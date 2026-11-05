@@ -15,8 +15,10 @@ Only worktree: ~/.codex/worktrees/7053/ffta2-decomp.
 - Prior evidence: build/reports/round_1059_1066/1060/, including final_gate.
 - No MID remained. Sole new authoritative claim FAR 1064: three functions,
   0xbf4 bytes: ov007_0213df34, ov008_02138168, ov011_021376b0.
-  New evidence build/reports/round_1059_1066/1064/; freeze underway.
-- Worker remains held until fresh baseline/runtime/input epoch is sealed.
+  New evidence build/reports/round_1059_1066/1064/; baseline b668cda3,
+  epoch 86f8d743 sealed, both actual runtimes/tool/ROM inputs prebound.
+- First 0213df34 sole search: session 84754/group 28187, 600s/j2.
+  Only new type axis t=1..4 before escape; full unknown values frozen.
   Prompt FAR, default 600 seconds/j2, exact candidate review before adoption.
   Start brief/board, current guide, native/Ghidra/ABI and prior history.
 - Prior 1056 evidence is history only; never reingest old reports or revive
