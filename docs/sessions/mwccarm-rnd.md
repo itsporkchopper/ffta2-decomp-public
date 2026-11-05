@@ -1,35 +1,29 @@
 # mwccarm-rnd current state
 
-- Active; choose useful work, keep queue and messages current.
+- Active; choose useful work and check coordinator messages regularly.
 - Private restart: ../mwccarm-decomp/notes/HANDOFF-mwccarm-rnd.md.
-- Public docs only; compiler/source/evidence private; preserve ALL untracked.
-- No game work, matching, adoption, config, ROM build, push, clean or reset.
+- Public docs only; compiler/source/raw evidence private. Preserve all untracked.
+- No game work, matching, adoption, config, ROM builds, pushes, clean or reset.
 
-Byte-spill case CLOSED2/2 SUCCESS, no further compiler calls.
-- Public96e8ada5/exact0c224 deliveredclaude; privatebf6b0878.
-- Archive71a81a4d rootfullhistoricalPASS13peerpackets/18preflightdeps/119nodes/
-  marker/10readgroups/3finalwordingreviews/live18+18postpins; realimagesuntracked.
-- Whole3016-byteELFs equal25432993; rawtrace733432bytes1c1a9ac4;30events/CW027f.
-- Bytewebs cost5 withL2D1C0; conditionalbytecost7 L3D2C1/samewebtwoDEFs.
-  COPYunitD1+C1cancel; other-registereffect4splits, nottextread/callcount.
-- Source03e/e0e1055,GO444,control23fe/prepared94d3/parser8078/observer2998.
-- No furthercase/source/pressure/capturevariants or liveemptyledgerpreflights.
+Byte-spill case is closed: two successful compiler calls, no further runs.
+- Public96e8ada5 writeup delivered; privatebf6b0878 / archive71a81a4d.
+- Identical complete3016-byte ELFs; all119 cost-node and marker checks passed.
+- Cost5 occurs with two read regions and one definition; no second DEF needed.
+- Other-register effect4 splits pending regions; textual read/call counts do not.
+- No new case, source, pressure, capture or live empty-ledger preflight variants.
 
-Active: exact Arg.effects4 production frontier, static/read-only only.
-- 54-rowreversebitmapleaf4f7f50 closedtypednegative; private74cb0dcd/archive0f8d.
-  SixstaticreplaysPASS; clearsDEFthenREADsets, noArg4test/write/currentclassgate.
-- Fixedliteralquery29hits/0pairs; ONEcandidate50aa92 in475-rowparent.
-  OnlyNEW30-rowloop+16anchorsauthorized; nofull475/caller/helperexpansion.
-- Native df76612e/source3b9e2b55 verifyconditional ORw4 at50aa92: kind0/current
-  class/READ1, query509e30(Saddress,capturedreg), FULL EAXzero→CURRENTwordOR4;
-  bothoutcomesreloadreg→509e60. Helpers/persistence/actualhistoryexternal.
-- Final46rowproof/archive running. Twohelpers14+26rows metadata abe3/d0b7
-  verified, nohelpersemanticGOyet. Preheader509ea0remainsopaque.
-- Existingtrace windowc47:1then3bit4additions, nootherArgchanges; selected
-  26/27/28/32flags5 and3physical13CALLflags7 alreadyGRAPH_PRE. NoABA/writerclaim.
-- Next complete46proof then boundedhelpercontracts/current-window crossaudit.
-  Keepoldallhashes/failedversions unchanged; no model-suite/target execution.
+Argument effect4 frontier: static work only.
+- Private790869b4 saves writer, query/insertion and existing trace-window audits.
+- Three permanent archives contain19 complete audit packets; root replays pass.
+- Writer is conditional on current kind/class/read status and absent membership.
+- Independent prior-definition/removal audits agree; final proof/archive closing.
+- Those local passes remove definition keys then add read keys under explicit
+  representation and storage assumptions. Neither clears preexisting effect4.
+- Initialization, logical liveness, outer traversal and actual writer history
+  remain unproved. Endpoint trace differences do not exclude transient writes.
+- Next: independent metadata for a bounded85-row setup/traversal scaffold,
+  reusing older graph facts; no full-parent or helper semantic authorization.
 
-Completed/reused: selfSUB2/2/publicfb439/private7400/archiveb74ea622; spill67/122;
-Q1–Q5, ARM83/H103 and earlierlocalpredicates. Deferred58d500metadata preserved.
-Full source/IR/alias/frame/spill/lifetime predictor remains incomplete.
+Completed studies remain closed: self-SUB, bitmap leaf, spill preparation,
+annotation loop, Q1–Q5, ARM wrappers and earlier local predicates.
+The complete source/IR/alias/frame/spill/lifetime predictor remains incomplete.
