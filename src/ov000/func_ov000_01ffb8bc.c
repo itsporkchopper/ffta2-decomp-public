@@ -69,6 +69,7 @@ typedef struct {
 typedef struct { s32 x, y, z; } V3;
 typedef struct { u32 a, b; } P8;
 
+#define pkm(hi, lo) ((u16)(s16)((lo) >> 8) | ((u32)(u16)(s16)((hi) >> 8) << 16))
 static inline u32 pk(s32 hi, s32 lo)
 {
     s16 h = hi >> 8;
@@ -119,10 +120,10 @@ void func_ov000_01ffb8bc(Src *p, u32 a1, u16 *a2, u16 *a3, s32 *a4, u32 a5)
     r4->f70 = 0x22232223;
     r4->f8c = 0x23;
     r4->f5c = a3[0];
-    r4->f60 = pk(a4[1], a4[0]);
+    r4->f60 = pkm(a4[1], a4[0]);
     r4->f64 = a2[0] | ((u32)a2[1] << 16);
     r4->f68 = a2[2];
-    r4->f6c = pk(a4[4], a4[3]);
+    r4->f6c = pkm(a4[4], a4[3]);
     r4->f74 = a2[3] | ((u32)a2[4] << 16);
     r4->f78 = a2[5];
     r4->f7c = pk(a4[7], a4[6]);

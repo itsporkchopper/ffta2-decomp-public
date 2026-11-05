@@ -1,10 +1,10 @@
 #pragma opt_propagation off
-#include "types.h"
-
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
+#include "types.h"
+
 
 typedef struct Self {
     u8 pad[0xc];
@@ -86,15 +86,15 @@ extern void func_ov003_02139e78(Self *, s32, s32);
 extern void func_ov003_0213b58c(Self *);
 extern s32 func_ov003_021388c0(void);
 extern u16 func_0201ead8(void);
-extern u32 func_0201eac8(void);
-extern u32 func_0201eae8(void);
-extern u32 func_020ca450(void);
+extern u16 func_0201eac8(void);
+extern u16 func_0201eae8(void);
+extern u16 func_020ca450(void);
 extern s32 func_ov003_0213d348(void);
 extern s32 func_ov003_02136568(void);
 extern void func_020ca4ac(void);
 extern u16 func_ov003_0213d408(u32);
 extern void func_ov003_02133824(Self *);
-extern s32 func_ov003_0213be28(u32, u32, u16 *, s32, s32 *, s32);
+extern s32 func_ov003_0213be28(u32, u16, u16 *, s32, s32 *, s32);
 extern void func_ov003_02132fc0(s32);
 extern u32 func_ov003_0213a170(Self *, s32, s32);
 extern u32 func_ov003_0213d2b0(E18 *);
@@ -113,10 +113,10 @@ void func_ov003_0213d528(Self *self0, s32 a1)
 {
     s32 keys;
     s32 none;
-    u32 keys2;
+    u16 keys2;
     s32 i;
     u16 fl;
-    u32 k;
+    u16 k;
     E8 *e;
     u8 *hdr;
     u8 *bb;
@@ -206,8 +206,8 @@ c1:
     c2:
         if (i < n) goto b2;
     }
-    prev = 1;
     cur = none = -1;
+    prev = 1;
     data_ov003_0213f0a0->b8391 = prev;
     for (;;) {
         func_ov003_0213b58c(self);
