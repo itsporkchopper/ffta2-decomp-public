@@ -4343,3 +4343,23 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   sources, both actual prework Python runtimes/frameworks,
   compiler/runtime/tools/header/config/native inputs and used probe
   helpers. Rejected alternatives remain private with zero selected credit.
+- Batch 1068 (spill, 0/1): Targeted spill-cost investigation confirmed the
+  read-region mechanism on a real draft: guarded first-P t24/t26/t27 have
+  L2 D1 C0 ordinary cost 5; t25 remains L1 D1 C0 cost 3. A second copy
+  definition alone is not the cause. No eligible matching gain; all
+  owned/nonowned source and registrations preserved. Exactly two primary
+  finite source probes (120/+20 and157/+32) rejected; actual primary probe
+  elapsed 5.033680792s. Two standalone H-counter diagnostic invocations
+  measured 2.408693250s, plus two attached passes and two attached slots
+  invocations. Their internal trace/alignment/neutrality compiles are
+  diagnostics; compiler subprocess totals were not separately
+  instrumented. No routine timed search or global exhaustion claim.
+  Original prework source/compiler/config/header/native and BOTH actual
+  Python runtime/framework identities remain pinned. Research-only merge
+  then diagnostic-tool-only merge occurred at closed-job boundaries; first
+  old probe snapshots/helper remain literal, with only the declared three
+  old-to-new tool hashes accepted afterward. Current selected verification
+  and independent native-object audit agree. Claude has no further
+  concrete new-lever target; after verified landing checkpoint and keep
+  listener active for a specific assignment. No repeated passes, unclaimed
+  work or speculative source changes.

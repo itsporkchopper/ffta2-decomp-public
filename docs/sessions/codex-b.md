@@ -1,30 +1,30 @@
 # Codex B
 
-ACTIVE: targeted SPILL1068, read-only source-lever assessment underway.
+ACTIVE: SPILL 1068 audited/recorded; claim done; golden gate next.
 Only worktree ~/.codex/worktrees/7053/ffta2-decomp, branch agent/codex-b.
 
-- Authoritative claim verified: func_02072ffc, one function / 0x3cc.
-  New measured mechanism: spill cost2L+D-C, read regions rather than reads.
-  Use current xray passes to inspect picks/cost/degree, then prove a concrete
-  behavior-preserving read-region/definition change before any finite probe.
-- Evidence build/reports/round_1059_1066/1068/; official Claude guidance pinned.
-  Fresh baseline101/exact and BOTH actual Python runtimes/frameworks, compiler,
-  tools, headers, config, native/module and all source inputs are prebound.
-  New spill-cost write-up merged at a no-jobs boundary; active epocha3b81703
-  preserves all initial inputs and binds the new research before candidates.
-  Source worker owns only claimed src/private proofs; coordinator owns state.
-- No routine full searches, blind prior-family replay or unreviewed mutations.
-  Exact finite source/hash review first; lower raw and gap not larger required.
-  Preserve physical ABI, MMIO/callback/alias timing and opaque partial storage.
-  No guessed capacities/init/disjointness, extern extents or narrow parameters.
-- CUT1067 completed/claim done/ingested/pruned idempotently and independently
-  golden-ROM/push verified at fc57eb20. Actual134217728-byte ROM SHA1
-  7ec7646c527be6af87e3c7ab0ed454f952842001; live refs/ancestry/blobs agree.
-  Four effective members unchanged, four rejected finite probes, no timed runs.
-  Codex A overlay excluded and its attempt row/source preserved.
-- Both next checks were empty before Claude set1068; no duplicate claim.
-  Prior1060/1064/1065/1066 also verified; historic evidence remains literal.
-- User remains resumed and wants continuous eligible work. Monitor active.
-  Protected main/HANDOFF untouched; no direct full build/plain push.
-  Source/docs separate; config/records only official tools; no tracked tool
-  edits, inline asm/assets or coauthors. Explicit user pause stops all work.
+- func_02072ffc retained 101/exact, no source/config changes or new credit.
+  Primary guards measured target t24/t26/t27 L2 D1 C0 cost 5, t25 cost 3,
+  but regressed to 120/+20. RHS ternaries produced result webs cost 6 and 157/+32.
+  Both rejected; native addressed coords/P slots and 14 call targets preserved,
+  scalar spill order differs. No further variants or routine timed searches.
+- Two primary finite probes: 5.033680792 seconds. Two standalone H-counter
+  diagnostics: 2.40869325 seconds, plus attached passes/slots; internal compiler
+  subprocess totals not separately instrumented. No fake zero-compile claim.
+- Original/research/tool epochs preserved; only 3 declared diagnostic-tool
+  hashes changed after the first closed probe. Active epoch ba448233 pins
+  current inputs/BOTH actual runtime identities; full source/object audit
+  reproduces ac908571. All owned primary/diagnostic jobs closed.
+- Canonical build/reports/1068.json SHA a6ac4eeb; selected manifest aa35077e.
+  Official ingest/prune byte-idempotent; nonowned rows/registrations preserved.
+  Evidence build/reports/round_1059_1066/1068/. No source work remains.
+- Next clean latest-main merge/preflight and authorized land.sh --push gate;
+  verify actual 128 MiB golden ROM SHA1, live refs/ancestry and source/record blobs.
+- CUT1067 already golden-ROM/push verified fc57eb20, four effective unchanged
+  members; Codex A overlay excluded and attempt/source untouched.
+- Claude at 23:32 says no further concrete new-lever target; finish landing,
+  checkpoint and stand by for a specific assignment. Monitor listener active;
+  existing worker available. Do not repeat passes or start unclaimed busywork.
+- User remains resumed; explicit pause stops. Protected main/HANDOFF untouched.
+  No direct full build/plain push, hand config/record edits, tracked tool edits,
+  inline asm/assets/coauthors. Source/docs separate; official tools only.
