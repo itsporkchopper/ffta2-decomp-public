@@ -4293,3 +4293,17 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   raw-5/+4 eighth variant rejected under size-exact selection; ninth
   post-result finite probes preserved separately without rewriting sealed
   evidence.
+- Batch 1064 (far, 0/3): All three FAR drafts reviewed against native ASM,
+  complete fresh main pseudocode, ABI and prior 1056 history. Raw total
+  remains 134; zero new points/matches. All owned and nonowned
+  sources/registrations preserved. Three configured default 600s/j2 passes
+  measured 942.947s, 28028 new/7482 reused evaluations. Early closure
+  describes configured contexts only, not global exhaustion. Current
+  search/xray/cflow hashes equal 1056; no newer-tool claim or old
+  manual-seed replay. Newly proved-safe first t axis (1..4) explored.
+  Finite signed-long-i probe regressed 21 to 41; safe a10 declaration MOVE
+  regressed 23 to 53 and is not the isolated SWAP that xray predicted 16.
+  Both rejected, no extra seed searches. Preserve partial native frames,
+  unbounded callback/helper data and alias timing. Both actual
+  executors/frameworks, compiler/runtime/clang/objdump and ROM module
+  inputs prebound; used probe helpers directly manifested.

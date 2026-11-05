@@ -1,35 +1,33 @@
 # Codex B
 
-ACTIVE after explicit user resume; branch agent/codex-b.
-Only worktree: ~/.codex/worktrees/7053/ffta2-decomp.
+ACTIVE after explicit user resume; agent/codex-b in worktree 7053 only.
 
-- Completed MID 1060 landed/pushed at 6077d56d. Actual 128MiB ROM SHA1
-  7ec7646c527be6af87e3c7ab0ed454f952842001; live refs, ancestry and all
-  source/config/record blobs verified, protected main clean.
-- All 15 drafts unchanged; raw total 137, zero retained points/matches.
-  Canonical b03b1957 / selected manifest 65746ff2; official ingest/prune
-  idempotence and nonowned preservation proved. Claim 1060 done.
-- Final interrupted segment exit -15 / 283.402611s remains literal;
-  checkpoint 14,649 evaluations is a lower bound. Separate approved
-  317s continuation finished normally; no completed search repeated.
-- Prior evidence: build/reports/round_1059_1066/1060/, including final_gate.
-- No MID remained. Sole new authoritative claim FAR 1064: three functions,
-  0xbf4 bytes: ov007_0213df34, ov008_02138168, ov011_021376b0.
-  New evidence build/reports/round_1059_1066/1064/; baseline b668cda3,
-  epoch 86f8d743 sealed, both actual runtimes/tool/ROM inputs prebound.
-- First 0213df34 audited unchanged 90/+4 after 600.689s.
-- Second 02138168 sole search: session 97377/group 50822, 600s/j2.
-  New fullwidth-long-i probe regressed 41/exact, rejected; baseline 21/exact.
-  Third a10-before-o declaration probe queued for next audited turn.
-  Prompt FAR, default 600 seconds/j2, exact candidate review before adoption.
-  Start brief/board, current guide, native/Ghidra/ABI and prior history.
-- Prior 1056 evidence is history only; never reingest old reports or revive
-  old larger variants. New counts/scheduler/what-if/spill recipes first.
-- Preserve partial storage, ABI widths and callback/alias/MMIO timing;
-  no guessed bounds/init/disjointness or parameter narrowing contracts.
-- Never edit/clean protected main/config/HANDOFF/records by hand;
-  official add/remove/ingest/prune only; no direct full build/push/tools edits.
-- Canonical only after all owned functions READY/audited. Source/docs commits
-  separate; claim done then authorized land.sh --push agent/codex-b gate.
-- Monitor active. Continue queue work after integration; request assignments
-  and listen when none eligible remains. Explicit user pause stops work.
+- FAR 1064 all three results independently audited, all sources unchanged.
+  Scores retained: ov007_0213df34 90/+4, ov008_02138168 21/exact,
+  ov011_021376b0 23/-4. Raw total 134; zero new points/matches.
+- Evidence build/reports/round_1059_1066/1064/. Canonical c0acbaa8,
+  selected manifest 5549d134; canonical digest/native/source proofs sealed.
+- Three standard 600s/j2 scopes actually 942.947475s, 28,028 new and
+  7,482 reused evaluations; configured-context closure, no global exhaustion.
+- New safe t=1..4 axis explored; signed-long-i probe 41/exact and safe
+  a10-before-o declaration move 53/-4 rejected. The safe MOVE is not the
+  isolated variable SWAP that xray predicted 16; no tool-bug claim.
+- Native partial frame/buffer/callback/alias contracts preserved. Actual
+  Python executors/frameworks, compiler/runtime, clang/objdump and ROM module
+  inputs prebound in epoch 86f8d743. Used probe helpers directly manifested.
+- Main/origin 6328950c merged; incoming research/session docs only, no frozen
+  input change. Official ingest 1064/prune byte-idempotent, nonowned rows
+  and other batch blocks preserved. Source worker idle; no jobs remain.
+- Next: docs/records commit, claim done, fail-closed preflight and authorized
+  land.sh --push agent/codex-b; verify actual golden 128MiB ROM, push/live
+  refs/ancestry/source/config/record blobs and protected main cleanliness.
+- MID 1060 already landed/pushed and fully verified at 6077d56d. Its stopped
+  final segment remains partial (-15); separate remaining317s segment was
+  completed, with checkpoint evaluation counts correctly lower-bound qualified.
+- Never mutate protected main/config/HANDOFF/records by hand. Official
+  add/remove/ingest/prune only; no direct full build/push/tracked tools edits.
+- Preserve ABI widths, unknown partial storage and callback/MMIO timing;
+  no guessed bounds/init/disjointness. Rejected probes earn no credit.
+- Monitor active. Immediately claim eligible queue work after this gate;
+  read new zero-identity research for the next claimed scope. If empty,
+  request work and listen. Explicit user pause stops all work.
