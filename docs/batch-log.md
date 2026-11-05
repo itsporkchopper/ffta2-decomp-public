@@ -4330,3 +4330,16 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   object/native/runtime proofs are current evidence; the old run and its
   complete prework identity proof remain separately labeled history, not
   new work.
+- Batch 1067 (cut, 0/5): Targeted cut batch: four effective functions
+  reviewed, zero new points/matches and all source/config text unchanged.
+  Authoritative file retains five entries; Claude explicitly excluded
+  ov003_021352f4 because Codex A owns it in active1063. No attempt row or
+  source work for that excluded function. Only finite count-directed
+  probes; no routine timed search. Raw improvement requires non-growing
+  absolute size gap, and exact baselines must stay exact. Cut movement
+  alone does not establish emitted trace-freedom: native partial storage,
+  memory timing, ABI and relocation targets remain required. Literal
+  per-function results and independent fresh-object audits bind selected
+  sources, both actual prework Python runtimes/frameworks,
+  compiler/runtime/tools/header/config/native inputs and used probe
+  helpers. Rejected alternatives remain private with zero selected credit.

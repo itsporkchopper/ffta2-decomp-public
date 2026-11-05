@@ -1,6 +1,6 @@
 # Codex B
 
-ACTIVE: targeted CUT 1067 completed; integration and golden gate next.
+ACTIVE: CUT1067 report/records audited; claim done; golden gate next.
 Only worktree ~/.codex/worktrees/7053/ffta2-decomp, branch agent/codex-b.
 
 - Four effective members independently audited unchanged:
@@ -16,9 +16,10 @@ Only worktree ~/.codex/worktrees/7053/ffta2-decomp, branch agent/codex-b.
   input/epoch/BOTH actual Python runtime/framework identities verified.
   Evidence build/reports/round_1059_1066/1067/; all sealed evidence literal.
 - Sources/config unchanged; zero new points/matches. Worker has no jobs.
-  Source/docs separate; next official ingest/prune/idempotence, claim done,
-  clean latest-main merge and fail-closed authorized land.sh --push gate.
-  Verify actual128MiB golden ROM, push/remote ancestry and source/record blobs.
+  Official ingest/prune is byte-idempotent; nonowned records preserved.
+  Latest main merged cleanly with all frozen inputs unchanged.
+  Next fail-closed authorized land.sh --push gate.
+  Verify actual 128MiB golden ROM, push/remote ancestry and source/record blobs.
 - Prior completed/verified: 1060,1064,1065,1066 (last145d1cf1).
   Main has since advanced; merge at no-jobs boundary, preserving snapshots.
 - Protected main/HANDOFF untouched; no direct full build or plain push.
