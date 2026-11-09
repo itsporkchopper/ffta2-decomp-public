@@ -129,6 +129,8 @@ void func_ov003_0213d528(Self *self0, s32 a1)
     E18 *base;
     s32 idx;
     s32 h;
+    s32 t1;
+    s32 n1;
 
     self = self0;
     func_020e89a0();
@@ -150,21 +152,21 @@ void func_ov003_0213d528(Self *self0, s32 a1)
         }
         i++;
     }
-    keys = (s32)data_ov003_0213f0a0->f8360;
-    cur = data_ov003_0213f0a0->f8364;
+    t1 = (s32)data_ov003_0213f0a0->f8360;
+    n1 = data_ov003_0213f0a0->f8364;
     i = 0;
     goto c1;
 b1:
     {
         s32 off = i * 0x30;
-        if (idx != *(s32 *)(bb + off) && *(s32 *)((u8 *)keys + off + 0x14) == 9) {
+        if (idx != *(s32 *)(bb + off) && *(s32 *)((u8 *)t1 + off + 0x14) == 9) {
             func_ov003_021337f4(*(s32 *)(bb + off), 1);
         }
     }
     i++;
 c1:
-    bb = (u8 *)keys + 0x18;
-    if (i < cur) goto b1;
+    bb = (u8 *)t1 + 0x18;
+    if (i < n1) goto b1;
     func_ov003_02138e10(1);
     func_ov003_02139924(idx);
     hdr = data_ov003_0213f0a0->fdc;
@@ -194,18 +196,16 @@ c1:
     func_ov003_0213d2dc();
     self->cb(1);
     data_ov003_0213f0a0->f1bc->f50 = 1;
-    {
-        s32 n = data_ov003_0213f0a0->f8364;
-        E30 *t = data_ov003_0213f0a0->f8360;
-        i = 0;
-        goto c2;
-    b2:
-        t->b1f = 1;
-        t++;
-        i++;
-    c2:
-        if (i < n) goto b2;
-    }
+    cur = data_ov003_0213f0a0->f8364;
+    keys = (s32)data_ov003_0213f0a0->f8360;
+    i = 0;
+    goto c2;
+b2:
+    ((E30 *)keys)->b1f = 1;
+    keys += 0x30;
+    i++;
+c2:
+    if (i < cur) goto b2;
     prev = 1;
     cur = none = -1;
     data_ov003_0213f0a0->b8391 = prev;

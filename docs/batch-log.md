@@ -4437,3 +4437,8 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   at six and func_020846c8's pal at one, whose only caller func_0205691c
   passes `and r3,r3,#0xff`), which fixed the entry block's last str/add
   swap.
+- Batch 1073 (mid, 2/8): func_ov003_02133ecc: matched from the claude_1069
+  lead by counting in a second local c (declared first, with a) instead of
+  reusing a, with propagation on and literals for 0 and 1. Report written
+  by the integrator: the agent was stopped at the one-hour limit. The
+  other five functions of the batch were not reported on.
