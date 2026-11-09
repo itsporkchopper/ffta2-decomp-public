@@ -2,6 +2,7 @@
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
+#pragma opt_propagation off
 
 typedef struct {
     s16 h0;
@@ -40,20 +41,26 @@ extern s32 func_ov011_02137674(s32 *, s32 *);
 extern u8 func_ov011_02137600(Self *);
 extern s32 func_020e0bfc(s32, s32);
 
-s32 func_ov011_021376b0(Self *self) {
+s32 func_ov011_021376b0(Self *self0) {
+    Tab *tab;
+    Ent *p;
+    u8 *o;
+    s32 k;
+    u32 a5;
+    u32 a10;
     u32 l10;
     s32 r;
     u32 x;
     L8 l8;
-    u8 *o = func_ov011_021345dc(self);
-    Tab *tab = self->tab;
-    Ent *p;
-    u32 a10;
-    s32 k;
-    u32 a5;
+    s32 w;
+    Self *volatile self;
     u8 buf[100];
-    *(volatile s16 *)&tab->h0 = 0;
-    if (self->w208 != 0x63 && self->w208 != 0x64 && self->w208 != 0x65) goto go;
+    self = self0;
+    o = func_ov011_021345dc(self0);
+    tab = self->tab;
+    tab->h0 = 0;
+    w = self->w208;
+    if (w != 0x63 && w != 0x64 && w != 0x65) goto go;
     tab->h2 = 0;
     return 0;
 go:
@@ -87,7 +94,7 @@ go:
         if (func_0208a674(&l8, a5) != 0 || p->b4) {
             r = func_020b7c40(o, (u8)k, &l10);
             if (k == a10 || p->b4 || r != 0) {
-                tab->w[tab->h2] = (u8)k;
+                tab->w[tab->h2] = k & 0xff;
                 tab->h2 = tab->h2 + 1;
             }
         }
@@ -109,5 +116,6 @@ b2:
 c2:
     if (k < tab->h2) goto b2;
 fin:
-    return func_020e0bfc(0x25, tab->h2 > 1);
+    x = tab->h2 <= 1 ? 0 : (x = 0, 1);
+    return func_020e0bfc(0x25, x);
 }

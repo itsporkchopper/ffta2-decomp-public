@@ -178,37 +178,41 @@ b4:
         j++;
 c4:
         if (j < 10) goto b4;
-        i = 0;
+        m = 0;
         goto c5;
 b5:
         j = 0;
-        switch (buf[i]) {
+        switch (buf[m]) {
         default:
-            m = 4;
+            i = 4;
             break;
         case 1:
-            m = 5;
+            i = 5;
             break;
         case 2:
-            m = 2;
+            i = 2;
             break;
         case 3:
-            m = 1;
+            i = 1;
             break;
         case 4:
             G40.f10++;
             if (G40.f10 >= 4) {
                 G40.f10 = 0;
             }
-            m = (G40.f10 / 2 > 0) ? 3 : 1;
+            if (G40.f10 / 2 > 0) {
+                i = 3;
+            } else {
+                i = 1;
+            }
             j = -3;
-            func_02102c24(&TAB[14], i, i, 0x80, 0x5d, 1, 0, -1);
+            func_02102c24(&TAB[14], m, m, 0x80, 0x5d, 1, 0, -1);
             break;
         }
-        func_02102a88(-1, &TAB[m], (s16)(C[13] - i * C[15]), (s16)(j + (C[14] + B.f48)), 1, 0, -1, 0);
-        i++;
+        func_02102a88(-1, &TAB[i], (s16)(C[13] - m * C[15]), (s16)(j + (C[14] + B.f48)), 1, 0, -1, 0);
+        m++;
 c5:
-        if (i < 5) goto b5;
+        if (m < 5) goto b5;
         ((volatile u8 *)((u32 *)TAB)[13])[0x5d] = B.f4c;
         func_02102a88(-1, &TAB[6], 0x80, (s16)(B.f48 + 0x60), 3, 0, -1, 0);
         func_02102a88(-1, &TAB[14], 0x80, (s16)(B.f48 + 0x60), 2, 0, -1, 0);
