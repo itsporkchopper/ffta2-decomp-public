@@ -96,7 +96,6 @@ void func_020866b4(void)
     s32 k;
     u8 cr;
     u8 cg;
-    U *u;
     u32 j;
     T *t2;
     s32 r2;
@@ -199,12 +198,11 @@ nx5:
     k++;
 cd5:
     if (k < 2) goto bd5;
-    u = &data_0212edd8;
     i = 0;
     goto cd6;
 bd6:
-    APPLY(u, i)
+    APPLY((&data_0212edd8), i)
     i++;
 cd6:
-    if (i < u->n) goto bd6;
+    if (i < data_0212edd8.n) goto bd6;
 }

@@ -3,10 +3,10 @@
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
 extern s32 func_020b5424(s32 a, s32 b);
-extern s32 func_02090384(void *buf, s32 x, s32 y);
+extern s32 func_02090384(void *buf, u8 x, u8 y);
 extern s32 func_02011d18(s32 v);
 extern s32 func_020428e0(s32 h, void *buf);
-extern s32 func_020449c0(u8 *out, s32 a, s32 x, s32 y, s32 dx, s32 dy, s32 range, s32 thr, s32 ang, s32 ua, s32 ub);
+extern s32 func_020449c0(u8 *out, s32 a, s32 x, s32 y, s32 dx, s32 dy, s32 range, s32 thr, s32 ang, u8 ua, u8 ub);
 s32 func_02045218(u8 *out, s32 a, s32 x, s32 y, s8 tx, s8 ty, s32 e, s32 f) {
     s32 dx;
     s32 t;
@@ -14,8 +14,8 @@ s32 func_02045218(u8 *out, s32 a, s32 x, s32 y, s8 tx, s8 ty, s32 e, s32 f) {
     s32 h;
     s32 dy;
     s32 n = 0;
-    s32 uy;
-    s32 ux;
+    u8 uy;
+    u8 ux;
     h = func_020b5424(a, 0x45);
     uy = (u8)y;
     ux = (u8)x;
