@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 typedef struct {
     u32 f0, f4, f8, fc;
     s16 f10, f12;
@@ -42,8 +43,11 @@ void func_0209a46c(S *s)
     case 1: {
         W w;
         u32 b[4];
+        u32 one;
         u32 n = 0x909b;
-        switch (o->f10) {
+        u16 k;
+        k = o->f10;
+        switch (k) {
         case 0:
             func_02091a9c(o->f12);
             func_02091b20(o->f14);
@@ -78,17 +82,17 @@ void func_0209a46c(S *s)
             func_02084e74(n, b);
         }
         func_02009594(&w, 0, 0x24);
+        one = 1;
         w.b3 = 1;
         w.f18 = 0;
-        w.f12 = 0x40;
-        w.f1c = 1;
-        w.f12 = 0x40;
-        w.f0 = 1;
-        w.f4 = 0;
-        w.f8 = 1;
-        w.fc = 0;
-        w.b3 = 0;
+        w.f1c = one;
         w.f10 = 0x7fff;
+        w.f0 = one;
+        w.f4 = 0;
+        w.f8 = one;
+        w.fc = 0;
+        w.f12 = 0x40;
+        w.b3 = 0;
         w.b5 = 1;
         { u32 id = func_02054da8(&w, b);
         o->f8 = id;

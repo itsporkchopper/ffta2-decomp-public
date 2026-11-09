@@ -4393,3 +4393,17 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   batch 1073, not 1070; not touched. Process note: ran two read-only git
   commands (git log) at the start before re-reading the no-git rule; no
   git writes.
+- Batch 1072 (mid, 2/15): Degree exactly 14: a value pushed in sweep 2
+  that the ROM colors late can drop to sweep 1 when one neighbour gets a
+  number below it. Hold that neighbour in a cross-block named local (used
+  in several blocks, e.g. a switch selector across the dispatch: k =
+  o->f10; switch (k)) declared after the value, under propagation off;
+  xray whatif --at vNEIGH=X.5 predicts it (func_0209a46c). A local used
+  within one block stays a codegen temp and does not renumber Two
+  constants swapped (0 and 1 in r5/lr) at a stack-struct init: hold the
+  later-first-used one in a local (one = 1;) under propagation off so it
+  numbers as a local; keep the ROM store order (func_0209a46c) A loop
+  storing an invariant select is unswitched into two loops; ?: and if/else
+  put the flag==0 loop first, switch (flag) { default: v = 0; break; case
+  0: v = 1; } puts the default one first; c = o->f28[i] as its own
+  statement keeps the loads before the value (func_020de878)

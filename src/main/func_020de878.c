@@ -15,27 +15,23 @@ typedef struct Obj {
     u32 f88_18 : 1;
 } Obj;
 
-static inline void setb(Child *c, u32 v)
-{
-    c->f8_27 = v;
-}
-
+#pragma opt_rotateloops off
 void func_020de878(Obj *o, s32 flag)
 {
+    Child *c;
     u32 i;
-    s8 z;
-    u8 one;
-    u32 t;
+    u32 v;
 
-    one = 1;
-    t = (flag == 0);
-    ((volatile Obj *)o)->f88_18 = t;
-    i = 0;
-    z = i;
-    goto c0;
-b0:
-    o->f28[i]->f8_27 = flag != 0 ? z : one;
-    i++;
-c0:
-    if (i < o->f2c) goto b0;
+    o->f88_18 = (flag == 0);
+    for (i = 0; i < o->f2c; i++) {
+        c = o->f28[i];
+        switch (flag) {
+        default:
+            v = 0;
+            break;
+        case 0:
+            v = 1;
+        }
+        c->f8_27 = v;
+    }
 }
