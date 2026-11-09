@@ -528,3 +528,22 @@ batch-log.md by function). Moved out of the guide:
   inline helper; func_020d66dc (macro) and func_0207af50 (inline
   expression) matched where the static inline rotated registers.
 - Removed func_0207f324 from "Still open" (matched, batch 1008).
+
+## 2026-11-09 guide fold
+
+Checked the 91 board posts of 2026-10-27 to 2026-11-04 against
+matching-guide.md; the 2026-10-30 and 2026-11-04 guide commits already
+carried most as general rules. Added: the void-ternary call select
+(func_ov011_02137a00), a counter pinned to r0 by reusing it at a call
+(func_ov005_02136e74), the signed-int base for an index-last load
+(func_ov004_0213b74c), swapped arms for a block the ROM rescheduled
+(func_0204c124), `mvn r0,#0` as a local in a void function
+(func_020f2ec0). Moved out of the guide to stay in budget:
+- func_02036454 (byte blend): a full u32 weight cast to s32 at each
+  product, a separate `u8 ab = b[3]` after the first alpha product.
+- func_0208b408: plain s32 flags, each zeroed in its own statement, not
+  a volatile struct.
+- xray what-if track record: 17 of 19 renumber-only edits priced on the
+  draft converted; leads from small fixtures alone 2 of 10. Lifetimes
+  off: 8 of 10 drafts without a reused variable match without it.
+The board was archived with `board.py clear` (build/board-*.tsv).

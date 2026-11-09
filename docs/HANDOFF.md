@@ -56,10 +56,9 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
   straggler (score 3-6) has had several agents and searches. New
   matches came from a new cause (cut position, spill alias edges,
   narrow types), not from more search time.
-- Due: fold the board posts since 2026-10-27 into the guide (it is 55
-  bytes under its budget, so merge text first), `board.py clear`,
-  `records.py prune`, then a `batches_by_score.py` run above 1069
-  (skipping 1063).
+- Queue 1070-1077 is open (generated 2026-11-09, skipping 1063). The
+  board was folded into the guide and cleared on 2026-11-09
+  (`docs/history.md`).
 
 ## How work flows
 
