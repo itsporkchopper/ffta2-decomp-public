@@ -60,7 +60,7 @@ void func_0201fa3c(u8 *a, u32 *o0, u32 *o1, u32 *o2)
         return;
     }
     j = 0;
-    p = data_02126e30[0] + pl->off;
+    p = (u8 *)*(u32 *)data_02126e30 + pl->off;
     a1 = pl->f1;
     cnt = data_02126e30[0][pl->off];
     a0 = pl->hi;

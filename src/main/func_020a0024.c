@@ -17,7 +17,7 @@ static inline s32 inrect(s32 px, s32 py, s32 ry, s32 rx, s32 rw, s32 rh) {
     if (py < ry || py > b) return 0;
     return 1;
 }
-void func_020a0024(u8 *self, u32 k1, u32 k2, s32 x0) {
+void func_020a0024(u8 *self, u16 k1, u16 k2, s32 x0) {
     s32 ox;
     s32 oy;
     s32 minx;
@@ -25,19 +25,20 @@ void func_020a0024(u8 *self, u32 k1, u32 k2, s32 x0) {
     enum { SEARCH_W23_MIN = (-2147483647 - 1), SEARCH_W23_MAX = 2147483647 } x;
     enum { SEARCH_W24_MIN = (-2147483647 - 1), SEARCH_W24_MAX = 2147483647 } y;
     u8 *sf;
-    s32 ka;
     s32 maxx;
     s32 maxy;
     s32 found;
     s32 f;
-    s32 kb;
-    s32 kc;
-    s32 kd;
+    u8 kb;
+    u8 kc;
+    u8 kd;
+    u8 ka;
     s16 hx;
     s16 hy;
     u8 tb[2];
     s32 (*cb)(void);
     u32 bit;
+    s32 lim;
     sf = self;
 
     f = 0;
@@ -109,13 +110,13 @@ void func_020a0024(u8 *self, u32 k1, u32 k2, s32 x0) {
             cb = *(s32 (**)(void))(sf + 0x18);
             if (cb != 0) { if (cb() == 0) return; }
             found = 0;
-            ka = maxx - 1;
+            lim = maxx - 1;
             goto c3;
         b3:
             x++;
             if (func_0209ffd4(x, oy) != 0) { found = 1; x = ox; goto e3; }
         c3:
-            if (ka > x) goto b3;
+            if (lim > x) goto b3;
         e3:
             if (found == 0) x = minx - 1;
         }

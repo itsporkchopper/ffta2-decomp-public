@@ -24086,3 +24086,15 @@ src/main/func_0209c930.c:
 src/main/func_020c4364.c:
     complete
     .text       start:0x020c4364 end:0x020c4914
+
+src/main/func_020486b0.c:
+    complete
+    .text       start:0x020486b0 end:0x020487c4
+
+src/main/func_0201fa3c.c:
+    complete
+    .text       start:0x0201fa3c end:0x0201fc38
+
+src/main/func_020a0024.c:
+    complete
+    .text       start:0x020a0024 end:0x020a0534

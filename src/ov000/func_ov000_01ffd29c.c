@@ -13,7 +13,6 @@ extern s32 data_027e1358[];
 #pragma opt_loop_invariants off
 void func_ov000_01ffd29c(V4 *src, s32 *out)
 {
-    s32 a, b, c;
     s32 i;
     V4 l;
     s32 tx, ty, tz;
@@ -21,10 +20,9 @@ void func_ov000_01ffd29c(V4 *src, s32 *out)
     i = 0;
     goto cond;
 body:
-    ty = fxm(data_027e1338[i], l.y);
-    tx = fxm(data_027e1328[i], l.x);
-    c = data_027e1348[i];
-    tz = fxm(c, l.z);
+    ty = fxm(data_027e1338[i], l.y + (i - i));
+    tx = fxm(data_027e1328[i], l.x + (i - i));
+    tz = fxm(data_027e1348[i], l.z + (i - i));
     out[i] = data_027e1358[i] + (tz + (tx + ty));
     i++;
 cond:
