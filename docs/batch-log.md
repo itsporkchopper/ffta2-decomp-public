@@ -4363,3 +4363,8 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   concrete new-lever target; after verified landing checkpoint and keep
   listener active for a specific assignment. No repeated passes, unclaimed
   work or speculative source changes.
+- Batch 1069 (?, 0/2): A loop bound that is a stack parameter stays the
+  named parameter vreg (loaded at entry, before the first call) only with
+  propagation on and a plain u32/s32 counter; 'unsigned long i' or
+  propagation off turns it into a late-loaded temp (func_020486b0,
+  unmatched).
