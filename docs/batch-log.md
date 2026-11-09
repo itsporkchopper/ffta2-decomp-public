@@ -4442,3 +4442,6 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   reusing a, with propagation on and literals for 0 and 1. Report written
   by the integrator: the agent was stopped at the one-hour limit. The
   other five functions of the batch were not reported on.
+- Batch 1074 (far, 2/12): Report written by the integrator: the agent was
+  stopped at the one-hour limit. The other eight functions of the batch
+  were not reported on.
