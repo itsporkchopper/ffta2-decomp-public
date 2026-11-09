@@ -4368,3 +4368,33 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   propagation on and a plain u32/s32 counter; 'unsigned long i' or
   propagation off turns it into a late-loaded temp (func_020486b0,
   unmatched).
+- Batch 1071 (mid, 3/15): func_0204d770 matched (9/exact -> 0): xray
+  showed the entry block's post-RA order fell back to program order for
+  equal keys. Two fixes together: (1) the first zero-assigned local in
+  source becomes the zero holder register (ROM's i2c stored straight from
+  r4; others through the mov r0,r4 copy), so i2c = 0 went first; (2) every
+  spilled local holding only narrow values got its value type (u16 a28
+  sum, u8 f20/f18 flags, s8 f1c from an S8 field, s16 f14 from an s16
+  field, u8 c0 counter). Narrow spill Objects fall into the worst-case
+  alias set (docs/research/mwccarm-scheduler-memory.md), so their word
+  spill stores chain in source order and get greater heights than s32
+  stores and param spills. Each narrowing alone scored worse or equal;
+  only all together matched. func_02051794 matched (7 -> 0) with three
+  changes: maxa = -1 moved first (the first -1-assigned local is the
+  constant holder stored straight from r2; later ones go through the mov
+  r0,r2 copy); the second loop's pb = (maxb + 1) << 6 written inside the
+  loop at the call, and the mode switch reading *(s32 *)&mode in the loop
+  instead of a volatile read before it. Backend LICM hoists such
+  invariants (even with opt_loop_invariants off) into a preheader block
+  placed after the loop-init block, so they land after i = 0 in program
+  order; the post-RA tie then follows that order. func_02085c0c matched
+  (12 -> 0): the draft's hand-hoisted m34 = s1c*tw, m38 = v*tw, r11 =
+  r6*tw (lifetimes and LI off) put them in the same block as r5/r6/ry = 0;
+  written inline in the loop expressions instead, the backend LICM (which
+  runs even with opt_loop_invariants off) hoists them into a separate
+  preheader block, which gives the ROM's second s1c reload and
+  source-order schedule (12 -> 2). search.py then narrowed the stack param
+  pal to u8 (verified in the ROM: the seven call sites (relocs.txt) pass 0
+  at six and func_020846c8's pal at one, whose only caller func_0205691c
+  passes `and r3,r3,#0xff`), which fixed the entry block's last str/add
+  swap.
