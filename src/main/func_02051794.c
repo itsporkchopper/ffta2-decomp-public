@@ -104,7 +104,6 @@ void func_02051794(S *s, C *c, s32 mode, P pp)
     s32 maxb;
     u8 pa;
     s32 i;
-    s32 m;
     s32 cc;
     s32 z;
     u32 mw;
@@ -113,13 +112,13 @@ void func_02051794(S *s, C *c, s32 mode, P pp)
     u32 pb;
     u32 fl;
 
+    maxa = -1;
     cc = pp.c;
     maxb = -1;
     mw = 0;
     pb = pp.b;
     pa = pp.a;
     off = 0;
-    maxa = -1;
     if (cc != 0) maxb = cc;
     s->f688 = mw;
     s->f198 = c->f404;
@@ -137,7 +136,6 @@ b1:
     i++;
 c1:
     if (i < s->f68c) goto b1;
-    m = *(volatile s32 *)&mode;
     i = 0;
     goto c2;
 b2:
@@ -190,7 +188,7 @@ b2:
             d.fc = c->q[i];
             d.f15c.f2 = c->f50c.f0;
             d.f15c.f0 = 1;
-            switch (m) {
+            switch (*(s32 *)&mode) {
             case 1:
                 d.x = s->x + 0x10 + off + mw + pa;
                 break;
@@ -228,12 +226,11 @@ l1b:
 l1c:
         if (i < z) goto l1b;
         if (maxb > 0) {
-            pb = (maxb + 1) << 6;
             i = 0;
             goto l2c;
 l2b:
             if (fl || (i != 0 && i != z - 1)) {
-                s->f81c[i + z] = (s32)func_020a1768(1, pb);
+                s->f81c[i + z] = (s32)func_020a1768(1, (maxb + 1) << 6);
             }
             i++;
 l2c:
