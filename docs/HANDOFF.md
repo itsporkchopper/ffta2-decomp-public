@@ -10,14 +10,16 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
 
-- 96.7% of functions and 91.3% of code bytes match (2026-10-30;
+- 96.8% of functions and 91.9% of code bytes match (2026-11-09;
   `tools/status.py` or `tools/progress.py` for the current figures).
   `ninja` rebuilds a ROM with the original SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
-- 255 functions are unmatched; 124 of them are hand-written assembly
+- 246 functions are unmatched; 124 of them are hand-written assembly
   (`tools/asm_functions.txt`). The best drafts of the rest sit
   unregistered in `src/`; the next agent on a function starts from its
   draft and its `docs/attempts.tsv` row (`match.py brief FUNC`).
+  `tools/census.py` splits them by kind: 56% of the bytes are schedule
+  differences, 17% registers.
 - Large functions hold much of the unmatched bytes: in the 2026-10-30
   batches, the 9 functions of 0x800 bytes or more are 33% of them.
 - Game code (main >= 0x0201d9d0 and the overlays) was built without loop
@@ -36,18 +38,28 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Current round
 
-- Batches 1051-1058 (`batches_by_score.py 1051`, skipping Codex B's 1033
-  and Codex A's 1034): near 1051, mid 1052-1053, far 1054-1056, far-big
-  1057 (func_020264fc) and 1058 (func_020f0518).
-- Queue: `python3 tools/claim.py list`. Sessions take their next batch
-  with `claim.py next --as NAME` and mark it with `claim.py done`.
+- Batches 1059-1068 (2026-11-04): near 1059, mid 1060-1062, far
+  1063-1064, far-big 1065-1066, then two targeted ones, cut 1067
+  (100-pcode cuts) and spill 1068 (spill costs). All done and landed
+  except far 1063, which Codex A still holds.
+- The user paused Codex A, Codex B and mwccarm-rnd on 2026-11-05; each
+  waits for the user's explicit resume. Do not assign them work before
+  that. Their state: `docs/sessions/`.
 - Codex A (`agent/codex-a`, `../ffta2-decomp-codex-a`) and Codex B
   (`agent/codex-b`, `~/.codex/worktrees/7053/ffta2-decomp`, its own
-  `build/`) work mid batches. Their state: `docs/sessions/`.
-- R&D: rnd (tools), mwccarm-rnd and pikmin (compiler model, through rnd);
-  findings in `docs/research/`.
-- After the round: fold board posts into the guide, `records.py prune`,
-  then a new `batches_by_score.py` run above 1058.
+  `build/`) take batches with `claim.py next --as NAME`; queue:
+  `python3 tools/claim.py list`.
+- R&D: mwccarm-rnd (compiler model, coordinated by claude); rnd and
+  pikmin are out of usage. Findings in `docs/research/`.
+- What is left is near the tools' limit: the 2026-11-04 batches matched
+  3 of the 60 functions tried (all in mid 1061-1062), and every
+  straggler (score 3-6) has had several agents and searches. New
+  matches came from a new cause (cut position, spill alias edges,
+  narrow types), not from more search time.
+- Due: fold the board posts since 2026-10-27 into the guide (it is 55
+  bytes under its budget, so merge text first), `board.py clear`,
+  `records.py prune`, then a `batches_by_score.py` run above 1069
+  (skipping 1063).
 
 ## How work flows
 

@@ -2,29 +2,31 @@
 
 Main checkout's integrator: hands out batches, answers `msg.py`, lands
 branches, keeps records. Runs no batch subagents of its own unless the
-user asks; batches go to the sessions through the claim queue. Tool R&D belongs to `rnd` (docs/sessions/rnd.md);
-Coordinates mwccarm-rnd since 2026-10-30 (rnd/pikmin out of usage).
-Updated 2026-10-30 10:30.
+user asks; batches go to the sessions through the claim queue.
+Coordinates mwccarm-rnd since 2026-10-30 (rnd and pikmin out of usage).
+Updated 2026-11-09.
 
 ## State
 
-- Main 7371/7626 (96.7%), 91.3% of bytes. 1051-1058 generated 01:27
-  (skipping codex-b's 1033, codex-a's 1034); 11 matched 2026-10-30 from
-  pikmin's compiler leads, tested and registered here (board posts).
-- All of 1051-1058 open (offered to tooie); far-big 1057 is
-  func_020264fc (25), 1058 func_020f0518 (155). banjo takes no new
-  batches (user's call).
-- Load cap: 1-minute load under 15 (also the user's workstation).
+- Main 7380/7626 (96.8%), 91.9% of bytes. Batches 1059-1068 done and
+  landed except far 1063 (codex-a's claim).
+- codex-a, codex-b and mwccarm-rnd are paused by the user since
+  2026-11-05 and wait for the user's resume; send them nothing new.
+- Own matching goes in `claude-src` (`agent/claude-src`), records and
+  docs in `claude-docs` (`agent/claude-docs`), both under
+  `../ffta2-decomp-worktrees.noindex/`.
+- 2026-11-09 hand pass (report 1069): new leads on func_020486b0 and
+  func_ov003_02133ecc, no match; see their `attempts.tsv` rows.
+- Load cap: 1-minute load under 15 before search.py, permute.py or
+  trial.py (also the user's workstation).
 
 ## Checks before registering or keeping a draft
 
 - Type narrowing / sign flips: every assigned value fits; no flip feeds
   /, %, >> or a compare; a small type shifted high needs a `(u32)` cast.
 - Unused trailing param recipe: local assigned before any read, and the
-  ROM writes that register before reading it (func_02064f50,
-  func_ov008_02134fe0).
-- Global sizes: match the spacing to the next symbol in symbols.txt
-  (accepted exception: func_ov013_02134100's undersized G8 view).
+  ROM writes that register before reading it.
+- Global sizes: match the spacing to the next symbol in symbols.txt.
 - No global load moved across a store unless the ROM does it.
 - Roles-mode and search outputs: types of reassigned locals unchanged,
   reused locals not read after their new role.
@@ -34,7 +36,5 @@ Updated 2026-10-30 10:30.
 ## Open
 
 - Asked the user (no answer yet): a game-wide `opt_rotateloops off`
-  default (one gated full build with the exceptions in
-  docs/research/game-build-flags.md left rotating), and `caffeinate -is`
-  for long runs (overnight sleep stretched search.py time boxes).
-- Guide fold due at round end: pikmin's 1040-1050 lessons, board posts.
+  default (one gated full build), and `caffeinate -is` for long runs.
+- Guide fold of the board posts since 2026-10-27, then `board.py clear`.
