@@ -4407,3 +4407,6 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   put the flag==0 loop first, switch (flag) { default: v = 0; break; case
   0: v = 1; } puts the default one first; c = o->f28[i] as its own
   statement keeps the loads before the value (func_020de878)
+- Batch 1074 (far, 2/12): Report written by the integrator: the agent was
+  stopped at the one-hour limit. The other eight functions of the batch
+  were not reported on.
