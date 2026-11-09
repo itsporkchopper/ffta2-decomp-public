@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 
 typedef struct Ed { s16 a, b, c, d; } Ed;
 typedef struct Pt { s16 x, y; } Pt;
@@ -41,7 +42,6 @@ void func_ov003_0213e294(Self *self)
     float px;
     float py;
     float fn;
-    s32 lim;
     s32 cnt;
     G *g;
 
@@ -72,7 +72,6 @@ void func_ov003_0213e294(Self *self)
     cnt = 0;
     flag = 0;
     fn = (float)n;
-    lim = n * 0x1e0;
     k = 1;
     goto cond;
 body:
@@ -97,7 +96,7 @@ body:
             data_ov003_0213f0a0->q->y = (s32)y;
             data_ov003_0213f0a0->p->y = data_ov003_0213f0a0->q->y;
             g = data_ov003_0213f0a0;
-            g->s8888 = (g->s8884 * k) / lim;
+            g->s8888 = (g->s8884 * k) / (n * 0x1e0);
             func_ov003_0213dd74();
             func_ov003_02134d80();
             self->fn(1);
@@ -112,7 +111,7 @@ body:
     }
     k++;
 cond:
-    if (k < lim) goto body;
+    if (k < n * 0x1e0) goto body;
     self->fn(0x78);
     func_020cac64(1);
     func_ov003_0213b58c(self);
