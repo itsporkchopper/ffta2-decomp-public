@@ -4407,3 +4407,8 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   put the flag==0 loop first, switch (flag) { default: v = 0; break; case
   0: v = 1; } puts the default one first; c = o->f28[i] as its own
   statement keeps the loads before the value (func_020de878)
+- Batch 1073 (mid, 2/8): func_ov003_02133ecc: matched from the claude_1069
+  lead by counting in a second local c (declared first, with a) instead of
+  reusing a, with propagation on and literals for 0 and 1. Report written
+  by the integrator: the agent was stopped at the one-hour limit. The
+  other five functions of the batch were not reported on.
