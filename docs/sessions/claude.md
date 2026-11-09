@@ -37,4 +37,4 @@ Updated 2026-11-09.
 
 - Asked the user (no answer yet): a game-wide `opt_rotateloops off`
   default (one gated full build), and `caffeinate -is` for long runs.
-- Guide fold of the board posts since 2026-10-27, then `board.py clear`.
+- Queue 1070-1077 open for the sessions once the user resumes them.
