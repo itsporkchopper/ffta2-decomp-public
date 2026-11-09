@@ -4368,3 +4368,28 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   propagation on and a plain u32/s32 counter; 'unsigned long i' or
   propagation off turns it into a late-loaded temp (func_020486b0,
   unmatched).
+- Batch 1070 (near, 4/8): func_020486b0 matched with no pragmas: the
+  reloaded stack locals g/b (in a sum and again as call args) were CSE
+  temps numbered in the wrong order (str+stmib vs stm). s32 copies
+  propagate away; u32 copies 'gv = g; c = gv + G0;' declared 'u32 bv, gv;'
+  after 'unsigned long i' survive as named locals, and the stack bound
+  param 'unsigned long n' keeps the counter out of its (ulong) conversion
+  temp. func_0201fa3c matched: reading the shared global once through
+  another type, p = (u8 *)*(u32 *)data_02126e30 + pl->off, keeps the two
+  reads apart for front-end CSE (backend local CSE still loads once),
+  fixing the base/p register swap and the cnt/q order; common_subs off as
+  a diagnostic showed the flip. func_020a0024 matched: param k1's entry
+  spill store needs a memory edge, which narrow spill Objects give (word
+  spill of a 2-byte Object aliases the worst-case set): k1/k2 u16 (only
+  caller passes ldrh u16 key states), key masks ka..kd u8 so k1 = ka needs
+  no truncation, a fresh s32 lim for maxx - 1 instead of reusing ka, kb
+  declared before ka so ka wins fp at the equal-cost spill pick (xray.py
+  passes). func_ov000_01ffd29c matched with the zero term from
+  docs/research/mwccarm-optimization-level.md: fxm(tab[i], l.y + (i - i))
+  ties the frontend operand costs (table read 2, field 1) so smull keeps
+  source order; behaviour-preserving but not a natural spelling; the
+  integrator may hold it until the natural field-side spelling is found.
+  func_ov003_02133ecc (lead in build/reports/claude_1069_leads/) is in
+  batch 1073, not 1070; not touched. Process note: ran two read-only git
+  commands (git log) at the start before re-reading the no-git rule; no
+  git writes.
