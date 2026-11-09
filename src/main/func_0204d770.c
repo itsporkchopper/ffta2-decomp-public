@@ -92,8 +92,8 @@ void func_0204d770(void *x, Y *y, u8 *s, u32 len, s32 copy, s32 flag)
     s32 v6;
     s32 r7;
     s32 i;
-    a28 = 0;
     n24 = 0;
+    a28 = 0;
     f20 = 0;
     f1c = 0;
     f18 = 0;

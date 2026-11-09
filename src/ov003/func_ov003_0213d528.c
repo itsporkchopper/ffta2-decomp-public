@@ -206,8 +206,8 @@ c1:
     c2:
         if (i < n) goto b2;
     }
-    cur = none = -1;
     prev = 1;
+    cur = none = -1;
     data_ov003_0213f0a0->b8391 = prev;
     for (;;) {
         func_ov003_0213b58c(self);
