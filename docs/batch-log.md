@@ -4445,3 +4445,18 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
 - Batch 1074 (far, 2/12): Report written by the integrator: the agent was
   stopped at the one-hour limit. The other eight functions of the batch
   were not reported on.
+- Batch 1075 (far, 0/2): A value assigned from ?: in one arm is coalesced
+  into the ?: temp and takes its vreg number, the lowest, so it is
+  coloured last among the loop's values; writing that arm as if/else lets
+  it keep its variable's number, then pick the variable by web order
+  (func_ov008_02138168, 21 -> 5; xray prints 'vN is X too: copy coalescing
+  merged'). The backend hoists a single-use stack address argument (add
+  rX,sp,#K into the preheader) only while a callee-saved register is free:
+  with 7 register values plus one hoisted address the second stays at the
+  call; with 8 none is hoisted; a value moved to memory (volatile local
+  copy of the param) frees one and the second address hoists
+  (func_ov011_021376b0 probes, 23 -> 10). An address used twice in the
+  loop is always shared and hoisted. (u8)k at a call and at a store are
+  CSEd into a callee-saved register; spelling one of them k & 0xff keeps
+  two ands as the ROM has. le-first movle #0 / movgt #1 for a > flag: x =
+  v <= 1 ? 0 : (x = 0, 1) under propagation off.
