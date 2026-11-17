@@ -4649,3 +4649,48 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   guarded-native proofs, exact source/runtime hashes, actualstock P5/P6
   matrices and strict logs retained. Protected
   source/config/tools/docs/include hashes unchanged.
+- Batch 1099 (mid, 0/1): One actual-stockP6 xray-only profile, not a
+  pragma/type/mutate sweep. Every retained best source is byte-identical
+  to owned draft, preserving full domains/calls/MMIO widths and order. All
+  7695 protected files unchanged; no source/config/tools/docs/include
+  changes or commits; all processes closed.
+- Batch 1100 (far-big, 0/1): One actual-stockP6 xray-only profile, not a
+  pragma/type/mutate sweep. Every retained best source is byte-identical
+  to owned draft, preserving full domains/calls/MMIO widths and order. All
+  7695 protected files unchanged; no source/config/tools/docs/include
+  changes or commits; all processes closed.
+- Batch 1101 (mid, 0/1): One actual-stockP6 xray-only profile, not a
+  pragma/type/mutate sweep. Every retained best source is byte-identical
+  to owned draft, preserving full domains/calls/MMIO widths and order. All
+  7695 protected files unchanged; no source/config/tools/docs/include
+  changes or commits; all processes closed.
+- Batch 1102 (mid, 0/1): StockP6 hash2819dea7 pinned; candidate strict
+  checked with actualstockP5/P6. Guard observer remains diagnostic only,
+  freshly gated for each distinct source. No broadpragma/type/mutate
+  grids, structural rewriting, extra controls, or tracked
+  source/config/tools/docs/include changes.
+- Batch 1103 (far, 0/1): StockP6 hash2819dea7 pinned; candidate strict
+  checked with actualstockP5/P6. Guard observer remains diagnostic only,
+  freshly gated for each distinct source. No broadpragma/type/mutate
+  grids, structural rewriting, extra controls, or tracked
+  source/config/tools/docs/include changes.
+- Batch 1104 (near, 0/1): StockP6 hash2819dea7 pinned; candidate strict
+  checked with actualstockP5/P6. Guard observer remains diagnostic only,
+  freshly gated for each distinct source. No broadpragma/type/mutate
+  grids, structural rewriting, extra controls, or tracked
+  source/config/tools/docs/include changes.
+- Batch 1105 (far, 0/1): One actual-stock6 xray-only search (120s
+  cap,-j2,--no-history): 1 new/0 reused variants; P6 39 -> 39, candidate
+  P5 39. No adopted source change; full candidate/diff and strict P5/P6
+  logs retained. No pragma/type/mutate grid or structural rewrite; tracked
+  protected hashes unchanged.
+- Batch 1106 (mid, 0/1): One actual-stock6 xray-only search (120s
+  cap,-j2,--no-history): 1 new/0 reused variants; P6 14 -> 14, candidate
+  P5 14. No adopted source change; full candidate/diff and strict P5/P6
+  logs retained. No pragma/type/mutate grid or structural rewrite; tracked
+  protected hashes unchanged.
+- Batch 1107 (mid, 0/1): One actual-stock6 xray-only search (120s
+  cap,-j2,--no-history): 1 new/0 reused variants; P6 15 -> 15, candidate
+  P5 15. No adopted source change; full candidate/diff and strict P5/P6
+  logs retained. No pragma/type/mutate grid or structural rewrite; tracked
+  protected hashes unchanged.

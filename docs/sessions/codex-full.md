@@ -2,7 +2,7 @@
 
 - User resumed with resume4; continue autonomously toward full matching decomp.
 - Coordinator tree ../ffta2-decomp-codex-compiler, branch agent/codex-compiler.
-- Verified main0d6d25e7:7426/7626 functions;1403292/1508502 codebytes.
+- Verified mainb2e53cf6:7426/7626 functions;1403292/1508502 codebytes.
 - ROM SHA-1:7ec7646c527be6af87e3c7ab0ed454f952842001, latest link40s.
 - This run landed33 matches:30 ARM return stubs plus3 stock-sp1p6 functions.
 - P6 matches:ov007a70c(0x51c),020fb4c4(0x7f4),0202d250(0x324).
@@ -24,12 +24,14 @@
 -14 cost-change functions,6 protection,5 forcedpicks,2 actualcolorchanges.
 -1094/1095 no defaultgain;1096 newMATCH; records/source landed0d6d25e7.
 -1097:020d52e0 improved29->27 bothcompilers; onlyconstantinitorder swapped.
-- Source20395c86, independently reviewed; pendinggatedlanding with records.
+- Source20395c86 and records landedb2e53cf6, originalROMhash reverified.
 -1098:020d4be0 retained73; two grounded controls failed, sourceunchanged.
-- Active1099-1101:codex-guard-rest-a;1102-1104:codex-guard-rest-b.
-- Active1105-1107:codex-guard-rest-c; each own fresh tree/assignedclaims.
-- Each runs one targetedP6xray pass on the9 remaining measuredcost cases.
+-1099-1107:9 remaining measuredcost cases finishedP6xray, allsourcesunchanged.
+- NativeP5/P6scores agree; allguardedproofs/protectedhashes verified.
+- Allclaims closed/processesfinished; canonicalreports ingested on thisbranch.
 - main-leftovers unique16 drafts all equal reviewed809/810/814 initial snapshots.
 - Audit main_leftovers_audit_20261117.json: no overlookedmatch/newfamily.
 - Main stays clean. Never push; strict match.py add and SHA-gated land.sh only.
-- Next:land1097 gain,review9 targetedP6results,register only strict stock matches.
+- CurrentR&D:12 neutral scalar-storage/scope/inline cells, not gamecandidates.
+- a300 inline-family audit checks priorhistory before anynewmatchingclaim.
+- Next:grounded source-web experiments only; no repeatbroadsweeps.
