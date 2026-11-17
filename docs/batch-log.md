@@ -4463,3 +4463,6 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
 - Batch 1076 (far-big, 0/1): func_020264fc remains25 at exact0x95c after
   targeted allocation and verified record-layout probes; no source changes
   retained.
+- Batch 1083 (new-small, 30/30): All 30 four-byte ARM stubs compile to the
+  original lone bx lr with a plain empty void function; no pragmas or
+  search needed.
