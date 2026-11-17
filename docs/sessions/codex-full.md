@@ -2,25 +2,18 @@
 
 - User resumed 2026-11-17; continue autonomously until paused or full decomp.
 - Coordinator: ../ffta2-decomp-codex-compiler, branch agent/codex-compiler.
-- Verified main db9dd201: 7426/7626 functions, 1403292/1508502 code bytes.
+- Verified main e55483b3: 7426/7626 functions, 1403292/1508502 code bytes.
 - Original ROM SHA1: 7ec7646c527be6af87e3c7ab0ed454f952842001. No pushes.
 - Overall 33 new matches landed: 30 ARM stubs plus a70c/fb4c4/2d250.
 - Remaining 200: 124 handwritten asm, 18 BIOS Thumb, 58 genuine C drafts.
 - Historical Codex A/B stay paused; branches and evidence untouched.
 - Guarded P6 diagnostic tools landed 8f92d401; stock compiler is authority.
-- 23 unit + 4 native tests and both Python 3.9 selftests passed at release.
-- 59-source census: 224 models reproduce; only 2 actual color changes.
 - Batch 1096: declaration-only 2d250 P6 MATCH, P5 still 7; ROM gated.
 - Batch 1097: safe d52 initialization order improves 29 to 27; landed.
-- Records through 1129 ingested here; size-control docs await landing.
-- 1113: all 14 f0518 ordinary stack objects already match ROM placement.
-- Padding, inline outgoing space, ordinary volatile-product placement ruled out.
+- Records through 1135 ingested here; residual-control docs await landing.
 - 1114: a300 bare assignment scores 4, retains baseline 3; E2 root still first.
-- Named copies disappear before coalescing; no demonstrated root-order control.
 - 1115: e91e8 later pc read scores 427/+4; baseline 16 retained.
-- Floating builtins already conservative; no demonstrated FP ABI correction.
 - Direct 1554 calls/663 pairs and 42 indirect sites: no genuine prototype fix.
-- Indirect target closure remains qualified; no callback narrowing adopted.
 - 1116-1121: all 24 compiler paths audited, no gains or matches.
 - DSi 1.6 sp1/sp2 are identical aliases; 15 legacy array errors disclosed.
 - 1122-1124: frozen portable arrays pass layout/P5 native identity gates.
@@ -33,8 +26,15 @@
 - Zero unsupported; no source adoption. P5/P6 ON differ only in d52e0.
 - Independently verified 3229 artifact hashes; original reports archived.
 - Evidence: build/reports/size_control_1127 through size_control_1129/.
-- Read-only plans: size1127 large, size1128 near, size1129 trial coverage.
+- 1130 paired volatile fixes event order but swaps roles: 10 to 46, no adoption.
+- 1131 natural float multiplication is native-identical: score 8 retained.
+- 1132 stock-gated graphs: v66 loses physical-r0 edge, r1 becomes r0.
+- Same coloring order/costs; v211 swaps r0 to r1. No source-anchor basis.
+- 1135 FC-only is native-identical: 10 retained; aa33c avenue closed.
+- 1133 loop address placement rotates 3 words, remains 13; no adoption.
+- 1134 local reuse affects earlier key loop, 59 to 61; no adoption.
+- Independent reviews accept full-domain source equivalence, not the regressions.
+- Current read-only: size1127 a88d8 type/lifetime, size1128/1129 disjoint others.
 - Prior source evidence preserved; originals archived before report enrichment.
 - Exhausted: generic versions/pragma levels, a300 volatile/max helper families.
-- Candidate archaeology: 3.2M rows/654 sources, no overlooked score-zero seed.
 - Guide 49,962 bytes; no budget increase. No new source changes this resume.

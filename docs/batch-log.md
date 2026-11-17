@@ -4885,3 +4885,40 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   scores remain retained P5 scores. Cached brief diagnostics invoke20
   read-only git common-dir probes; coordinator clarified incidental root
   discovery is permitted. No git mutations.
+- Batch 1130 (mid, 0/1): Three native compiles only: fresh unchangedP5 and
+  one frozen candidate P5/P6. No followup variants/search/observers.
+  Candidate negative establishes local access ordering mechanism but not a
+  matching source remedy. Baseline score10 and source retained.
+- Batch 1131 (mid, 0/1): Exactly3 stock compiler invocations: fresh
+  unchangedP5, one frozen candidateP5 and same candidateP6. Current
+  defaultP5 score8 retained. Complete
+  actualargv/source/header/compiler/DLL/wibo/environment before/after pins
+  plus native/call/frame/relocation outputs retained;7,695 protected files
+  unchanged. The proposed generated-runtime-helper versus explicit-call
+  representation produces identical stock native code for this exact
+  source. This one bounded test is closed; no followup variants.
+- Batch 1132 (mid, 0/1): One stock-gated P5 diagnostic source pair; both
+  complete native+reloc and raw-object parity gates passed. Five total
+  compiler processes includes one archived stock orphan after runner
+  missing-import recovery; four accepted pair processes. No new source
+  variation. Baseline score10 retained. Paired volatility fixes event
+  ordering but removes a physical-r0 interference edge and reverses the
+  common pointer role.
+- Batch 1133 (mid, 0/1): Exactly3 serialized stock compiler invocations:
+  unchangedP5, candidateP5, candidateP6; no additional
+  variants/search/observer. Current source, headers, config, tools and
+  docs unchanged; no registration, override, git mutation or full build.
+  Frozen candidate SHA256
+  34671c127748e67aa396d8567705d7d44d2fb88370a264a9ce660e8a643befd7.
+- Batch 1134 (mid, 0/1): Exactly3 actual stock compiler invocations: fresh
+  unchangedP5 and the one frozen candidateP5/P6. Canonical currentP5
+  score59 retained. Actualargv/source/header/compiler/DLL/wibo/environment
+  before/after pins and complete allocated native/relocation/call/frame
+  outputs retained.7,695 protected files unchanged. Bounded
+  current-candidate coverage:85,522 score rows/25 retained sources, no
+  exact prior candidate or retained count-storage representation. This
+  closes that representation change with a measured regression.
+- Batch 1135 (mid, 0/1): Three actual stock compiles only; one frozen
+  FC-read-only candidate, no observers or further variants. CandidateP5/P6
+  are complete-native no-ops versus freshP5. Baseline10 remains canonical;
+  no source adoption.
