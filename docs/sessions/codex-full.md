@@ -26,9 +26,10 @@
 - Run6 binds inputs, compares actual object to stock6, then exposes graph.
 - E FUNC final marker detects otherwise silent complete-record truncation.
 - Tool plan/spec: docs/superpowers/{plans,specs}/2026-11-17-sp1p6-xray*.
-- Task1 committed9df8de97; Task2 native tests passed, full verification next.
-- Native tests include two positives/debug, ARM/Thumb controls, real stock search.
-- Root owns tracked writes; investigate1076b prepares metadata-only59-source census.
-- Next: finish Task2/selftests, fresh independent review, gated landing, census.
+- Tool implementation and review fixes committed;23 unit+4 native tests pass.
+- Full selftest passed both Python3.9 invocations; review had two P2s, both fixed.
+- Root owns tracked writes; initial59-source census gates passed,224 model passes agree.
+- Census:14 cost changes,6 protection,5 forced picks,2 colors; no adjacency changes.
+- Next: gated landing, rerun census under final validation, measured matching work.
 - Native diagnostics guide experiments; only strict match.py add registers code.
 - Main stays clean; no pushes. Never repeat unchanged broad searches.
