@@ -5,13 +5,11 @@
 - Verified main e5a2ddae: 7425/7626 functions, 1402488/1508502 code bytes.
 - ROM SHA-1: 7ec7646c527be6af87e3c7ab0ed454f952842001 (latest full gate).
 - This run landed 32 matches: 30 ARM return stubs, ov007a70c, 020fb4c4.
-- Both non-stubs strictly match stock sp1p6; overrides are landed on main.
 - fb4c4: opt_lifetimes off plus uninitialized h declared below q, 0x7f4 bytes.
 - Five independently reviewed unregistered draft gains remain preserved.
 - Remaining: 59 C drafts, 124 listed handwritten asm, 18 Thumb BIOS routines.
 - Historical Codex A/B sessions remain paused; their branches untouched.
 - Batch1063 reclaimed, completed/ingested/landed after preserving421 files.
-- Archive: build/reports/codex_reclaimed1063_archive_20261116.
 - Batches1086-1093: all59 drafts, stockP6 pragma-only,3762 new variants, no gain.
 - Independent audit: build/reports/p6_round_audit.json;236 strict logs checked.
 - Candidates/current-main source hashes agree; all batch processes closed.
@@ -30,6 +28,12 @@
 - Full selftest passed both Python3.9 invocations; review had two P2s, both fixed.
 - Root owns tracked writes; initial59-source census gates passed,224 model passes agree.
 - Census:14 cost changes,6 protection,5 forced picks,2 colors; no adjacency changes.
-- Next: gated landing, rerun census under final validation, measured matching work.
+- Reviewed tools landed on main8f92d401; full-ROM original SHA-1 reverified.
+- Reviewed census also passes59/59 native gates and224 allocator simulations.
+- Census evidence: build/reports/sp6_guard_census_reviewed_20261117/.
+- Active1094:codex-guard-near,ov003a300;1095:codex-guard-far,02045218.
+- Active1096:codex-guard-mid(root),0202d250; investigator assists via scratch.
+- All three own fresh worktrees/claims. No further matches or source adoption yet.
+- Next: inspect bounded allocator/ABI followups; keep all call/store domains.
 - Native diagnostics guide experiments; only strict match.py add registers code.
 - Main stays clean; no pushes. Never repeat unchanged broad searches.
