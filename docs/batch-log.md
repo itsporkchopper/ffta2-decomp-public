@@ -4524,3 +4524,8 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   default selected-override MATCH. Full audit identities, source/object
   hashes and strictlogs: build/reports/codex_full_compiler_audit.json;
   parent proof: codex_compiler1084/parent_versions.json.
+- Batch 1085 (near, 0/1): Exactly12 bounded candidates; no timed search.
+  Source still equals start snapshot. Root owns registration/adoption and
+  claim completion. Parent reproduces final3; originalsource unchanged.
+  Fullfieldbitfield/union control evidence copied
+  tobuild/reports/b1085/evidence.
