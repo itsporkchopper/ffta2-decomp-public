@@ -228,7 +228,7 @@ def link_coff(obj: bytes, base: int) -> "tuple[bytes, int, dict]":
     return bytes(image), total, syms
 
 
-def patch_exe(exe: bytes, obj: bytes) -> bytes:
+def patch_exe(exe: bytes, obj: bytes, rw_guard: bool = False) -> bytes:
     d = bytearray(exe)
     pe = struct.unpack_from("<I", d, 0x3C)[0]
     nsec = struct.unpack_from("<H", d, pe + 6)[0]
@@ -255,8 +255,10 @@ def patch_exe(exe: bytes, obj: bytes) -> bytes:
         o = opt + optsz + 40 * i
         if d[o:o + 5] == b".text":
             text_vsz, text_va, text_rsz, text_raw = struct.unpack_from("<IIII", d, o + 8)
+    hook_ranges = []
     for at, target, sym in PATCHES:
         off = at - imagebase - text_va + text_raw
+        hook_ranges.append((off, off + 5))
         rel = struct.unpack_from("<i", d, off + 1)[0]
         if d[off] != 0xE8 or at + 5 + rel != target:
             sys.exit(f"xray: {at:#x} is not a call to {target:#x}; wrong compiler build?")
@@ -274,27 +276,40 @@ def patch_exe(exe: bytes, obj: bytes) -> bytes:
         if len(offs) != n:
             sys.exit(f"xray: {len(offs)} calls to {t:#x}, expected {n}; wrong compiler build?")
         for off in offs:
+            hook_ranges.append((off, off + 5))
             at = off - text_raw + text_va + imagebase
             struct.pack_into("<i", d, off + 1, syms[sym] - (at + 5))
+    if rw_guard:
+        from xray_compiler import GUARD_NEW, GUARD_OFFSET, GUARD_OLD, apply_rw_guard
+        apply_rw_guard(exe, hook_ranges)  # pinned pristine input and non-overlap
+        if d[GUARD_OFFSET:GUARD_OFFSET + len(GUARD_OLD)] != GUARD_OLD:
+            sys.exit("xray: observer changed the RW guard window")
+        d[GUARD_OFFSET:GUARD_OFFSET + len(GUARD_NEW)] = GUARD_NEW
     return bytes(d)
 
 
-def build() -> Path:
+def build(directory: Path | None = None, rw_guard: bool = False) -> Path:
     """Build build/xray/2.0/sp1p5/mwccarm.exe. build/ is shared by every
     worktree, so the exe is written under a temporary name and renamed:
     two first runs at once each produce a whole file."""
-    od = out_dir()
+    od = directory if directory is not None else out_dir()
+    if rw_guard and directory is None:
+        raise ValueError("xray: guarded observers require a private temporary directory")
     od.mkdir(parents=True, exist_ok=True)
     tag = f"{os.getpid()}"
     obj = od / f"hook.{tag}.obj"
     subprocess.run(["clang", "-target", "i386-pc-windows-msvc", "-O2", "-ffreestanding",
                     "-fno-stack-protector", "-fno-builtin", "-fno-asynchronous-unwind-tables",
                     "-c", str(SRC_DIR / "hook.c"), "-o", str(obj)], check=True)
-    exe = patch_exe((ORIG_DIR / "mwccarm.exe").read_bytes(), obj.read_bytes())
+    exe = patch_exe((ORIG_DIR / "mwccarm.exe").read_bytes(), obj.read_bytes(), rw_guard=rw_guard)
     obj.unlink()
     for f in ORIG_DIR.iterdir():
         if f.suffix.lower() == ".dll":
             link = od / f.name
+            if rw_guard:
+                import shutil
+                shutil.copyfile(f, link)
+                continue
             try:
                 link.symlink_to(f)
             except FileExistsError:
