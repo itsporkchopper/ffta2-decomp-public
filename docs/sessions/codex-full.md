@@ -1,39 +1,35 @@
 # Codex Full
 
-- Goal: full matching decompilation; user resumed with resume4 on 2026-11-17.
-- Coordinator: ../ffta2-decomp-codex-compiler, branch agent/codex-compiler.
-- Verified main e5a2ddae: 7425/7626 functions, 1402488/1508502 code bytes.
-- ROM SHA-1: 7ec7646c527be6af87e3c7ab0ed454f952842001 (latest full gate).
-- This run landed 32 matches: 30 ARM return stubs, ov007a70c, 020fb4c4.
-- fb4c4: opt_lifetimes off plus uninitialized h declared below q, 0x7f4 bytes.
-- Five independently reviewed unregistered draft gains remain preserved.
-- Remaining: 59 C drafts, 124 listed handwritten asm, 18 Thumb BIOS routines.
-- Historical Codex A/B sessions remain paused; their branches untouched.
-- Batch1063 reclaimed, completed/ingested/landed after preserving421 files.
-- Batches1086-1093: all59 drafts, stockP6 pragma-only,3762 new variants, no gain.
-- Independent audit: build/reports/p6_round_audit.json;236 strict logs checked.
-- Candidates/current-main source hashes agree; all batch processes closed.
-- 1087 has source-only protection evidence; other7 full protected audits empty.
-- Reports enriched with prior source evidence and ingested on this branch.
-- Originals archived under build/reports/p6_round_ingest_20261117.
-- R&D identified p6 EffectRead guard: restores single-block protection/costs.
-- Private proof: build/reports/codex_sp6_guard_validation/final_summary.json.
-- No global p5/p6 equivalence claim; stock compiler always matching authority.
-- New tools/xray_compiler.py implements native-payload and relocation gates.
-- Guarded observer is temporary per run; no new binary/trace/proof cache.
-- Run6 binds inputs, compares actual object to stock6, then exposes graph.
-- E FUNC final marker detects otherwise silent complete-record truncation.
-- Tool plan/spec: docs/superpowers/{plans,specs}/2026-11-17-sp1p6-xray*.
-- Tool implementation and review fixes committed;23 unit+4 native tests pass.
-- Full selftest passed both Python3.9 invocations; review had two P2s, both fixed.
-- Root owns tracked writes; initial59-source census gates passed,224 model passes agree.
-- Census:14 cost changes,6 protection,5 forced picks,2 colors; no adjacency changes.
-- Reviewed tools landed on main8f92d401; full-ROM original SHA-1 reverified.
-- Reviewed census also passes59/59 native gates and224 allocator simulations.
-- Census evidence: build/reports/sp6_guard_census_reviewed_20261117/.
-- Active1094:codex-guard-near,ov003a300;1095:codex-guard-far,02045218.
-- Active1096:codex-guard-mid(root),0202d250; investigator assists via scratch.
-- All three own fresh worktrees/claims. No further matches or source adoption yet.
-- Next: inspect bounded allocator/ABI followups; keep all call/store domains.
-- Native diagnostics guide experiments; only strict match.py add registers code.
-- Main stays clean; no pushes. Never repeat unchanged broad searches.
+- User resumed with resume4; continue autonomously toward full matching decomp.
+- Coordinator tree ../ffta2-decomp-codex-compiler, branch agent/codex-compiler.
+- Verified main0d6d25e7:7426/7626 functions;1403292/1508502 codebytes.
+- ROM SHA-1:7ec7646c527be6af87e3c7ab0ed454f952842001, latest link40s.
+- This run landed33 matches:30 ARM return stubs plus3 stock-sp1p6 functions.
+- P6 matches:ov007a70c(0x51c),020fb4c4(0x7f4),0202d250(0x324).
+- 0202d250: only uninitialized scalar declarations reordered, candidatef6e6d9d5.
+- ActualstockP5 still7, P6strictMATCH; override2eea4e2e,sourcea9d78a76.
+- Source independently reviewed:build/reports/guard_1096/source_review.md.
+- Remaining58 C drafts,124 listed handwritten asm,18 Thumb BIOS routines.
+- Historical Codex A/B sessions remain paused; branches/evidence untouched.
+- Batches1086-1093:59 drafts,3762 fresh stockP6pragma variants,no gain.
+- Original reports preserved; prior source evidence retained during ingest.
+- 1087 protected snapshot unavailable; source hashes verified, gap disclosed.
+- Reviewed guarded allocation tools landed8f92d401, never matching authority.
+- Temporary p5+RWguard observer perrun; directstockP6 native+relocation gate.
+- Inputs bound, malformed/truncated observations refused; no new proof cache.
+- Tool review2P2findings fixed;23 unit+4 native+twoPython3.9 selftests passed.
+- Release evidence/decisions:build/reports/sp6_xray_release_20261117/.
+- Reviewed census:sp6_guard_census_reviewed_20261117,59 nativegates perlane.
+- All224 allocator simulations reproduce compiler push/color; no adjacencydelta.
+-14 cost-change functions,6 protection,5 forcedpicks,2 actualcolorchanges.
+-1094/1095 no defaultgain;1096 newMATCH; records/source landed0d6d25e7.
+-1097:020d52e0 improved29->27 bothcompilers; onlyconstantinitorder swapped.
+- Source20395c86, independently reviewed; pendinggatedlanding with records.
+-1098:020d4be0 retained73; two grounded controls failed, sourceunchanged.
+- Active1099-1101:codex-guard-rest-a;1102-1104:codex-guard-rest-b.
+- Active1105-1107:codex-guard-rest-c; each own fresh tree/assignedclaims.
+- Each runs one targetedP6xray pass on the9 remaining measuredcost cases.
+- main-leftovers unique16 drafts all equal reviewed809/810/814 initial snapshots.
+- Audit main_leftovers_audit_20261117.json: no overlookedmatch/newfamily.
+- Main stays clean. Never push; strict match.py add and SHA-gated land.sh only.
+- Next:land1097 gain,review9 targetedP6results,register only strict stock matches.

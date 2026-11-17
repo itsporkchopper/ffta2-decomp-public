@@ -4628,3 +4628,24 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   register for a missing logical argument. func_ov000_01ffe3bc updates
   PRNG state; preserve call count/order and signed half truncation.
   Evidence: build/reports/sp6_guard_1096_investigation_20261117/.
+- Batch 1097 (far, 0/1): Retained only ownedsource two-line
+  initialization-order change forrootreview; no config/tools/docs/include
+  changes, commits, registration orfullbuild. Fullnative
+  source/compilerhashes andproofs retained. Measuredguardcompetition
+  changes v288/v321/v363 correspond to three softwareoutputcursors and do
+  not alter actualcolors. Newgain comes from diagnosed entryblock
+  spillstore/mov source-ordertie, not a compiler-specific claim.
+  Failedfamily: moving pure w1 fullwidth OR
+  afterexistingvolatilecolorstore does not change the register-pressure
+  scheduling decision; no broadpragma/order/type sweeps,
+  speculativepacking, narrowing, Qlayout orconditionaloutput
+  initialization changes.
+- Batch 1098 (far, 0/1): Guard-changed v321 corresponds to the clip
+  context, not the coordinate/color register residual; its current native
+  r7 already agrees withROM. Two grounded controls only: immutable
+  array-address carrier; same carrier plus one propagationoff setting. No
+  broad pragma/type sweep, cursor rewrite, narrowing, or
+  color/clipping/layout changes. Both rejected/no gain. Fresh
+  guarded-native proofs, exact source/runtime hashes, actualstock P5/P6
+  matrices and strict logs retained. Protected
+  source/config/tools/docs/include hashes unchanged.
