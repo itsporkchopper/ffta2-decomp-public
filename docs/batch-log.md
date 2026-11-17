@@ -4460,3 +4460,6 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   CSEd into a callee-saved register; spelling one of them k & 0xff keeps
   two ands as the ROM has. le-first movle #0 / movgt #1 for a > flag: x =
   v <= 1 ? 0 : (x = 0, 1) under propagation off.
+- Batch 1076 (far-big, 0/1): func_020264fc remains25 at exact0x95c after
+  targeted allocation and verified record-layout probes; no source changes
+  retained.
