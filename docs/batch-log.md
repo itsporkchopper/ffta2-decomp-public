@@ -4463,3 +4463,10 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
 - Batch 1083 (new-small, 30/30): All 30 four-byte ARM stubs compile to the
   original lone bx lr with a plain empty void function; no pragmas or
   search needed.
+- Batch 1079 (mid, 0/15): Moving initq2 z-store before x/y
+  improves0208d12810->8 at exact size; stack-local store order affects
+  pre-allocation numbering even when final native store order is
+  unchanged. All15 freshly compiled/scored; no fullword index or FP domain
+  narrowing adopted. Evidence: build/reports/1079-work/final-manifest.json
+  and probe result files. Focused120s search completed, all1079 worker
+  processes closed.
