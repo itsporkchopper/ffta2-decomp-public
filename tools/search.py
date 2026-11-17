@@ -39,7 +39,7 @@ Modes, in the order they run:
   decl    permutations of the top declaration block (multi-variable
           declarations are split one per line first)
   xray    edits aimed at the register allocator (tools/xray.py, needs
-          clang, sp1p5 functions only): runs xray's renumbering what-ifs on
+          clang, sp1p5 or gated sp1p6): runs xray's renumbering what-ifs on
           the current best and tries the matching declaration move
           (declare A before B) and the order moves of the lines that make
           either value; up to 4 rounds while it improves
@@ -1542,7 +1542,7 @@ class Search:
             from match import compiler_for
         except Exception:
             return []
-        if not shutil.which("clang") or compiler_for(self.func) != "2.0/sp1p5":
+        if not shutil.which("clang") or not xray.diagnostic_supported(compiler_for(self.func)):
             return []
         path = self.outdir / "tmp" / "xray.c"
         path.write_text(text)

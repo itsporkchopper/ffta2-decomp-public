@@ -605,11 +605,14 @@ UNCOSTED = ("(a what-if above needed a spill pick in a pass whose compile needed
 
 # -- compile and map ---------------------------------------------------------
 
-def run(func: str, src: Path | None, all_passes: bool = False):
+def run(func: str, src: Path | None, all_passes: bool = False, debug: bool = False):
+    run.obj, run.proof = None, None
     sys.path.insert(0, str(TOOLS))
     from match import CC_FLAGS, compiler_for, include_dirs, load_symbols, source_path
-    if compiler_for(func) != "2.0/sp1p5":
-        sys.exit(f"xray: {func} builds with mwccarm {compiler_for(func)}; the hook knows only 2.0/sp1p5")
+    from xray_compiler import P6, guarded_observation, supported, validate_graphs
+    version = compiler_for(func)
+    if not supported(version):
+        sys.exit(f"xray: unsupported diagnostic compiler {version} for {func}")
     # A function outside symbols.txt (a compiler experiment) needs its
     # SRC; it is ARM unless the file is .thumb.c. Only commands that
     # compare with the ROM need a real symbol.
@@ -617,12 +620,27 @@ def run(func: str, src: Path | None, all_passes: bool = False):
     if sym is None and src is None:
         sys.exit(f"xray: {func} is not in symbols.txt; give its source file")
     path = src or source_path(sym)
+    includes = [ROOT / d for d in include_dirs()]
+    flags = " ".join(CC_FLAGS).split() + [x for d in includes for x in ("-i", str(d))]
+    if (sym.mode == "thumb") if sym is not None else str(path).endswith(".thumb.c"):
+        flags.append("-thumb")
+    if version == P6:
+        try:
+            text, obj_bytes, proof = guarded_observation(ROOT, path, func, flags, includes,
+                                                       WIBO, build, all_passes, debug)
+            passes, finals = parse(text)
+            validate_graphs(passes, finals, func)
+        except (ValueError, OSError, IndexError, KeyError, struct.error, subprocess.CalledProcessError) as e:
+            sys.exit(str(e))
+        ps, fs = [p for p in passes if p.func == func], [f for f in finals if f.func == func]
+        run.obj, run.proof = obj_bytes, proof
+        print("xray: p5+RW guard; native parity with stock sp1p6 verified for this input", file=sys.stderr)
+        return path, sym, ps, fs[-1], text
     exe = out_dir() / "mwccarm.exe"
     if not exe.exists():
         build()
-    flags = " ".join(CC_FLAGS).split() + [x for d in include_dirs() for x in ("-i", str(ROOT / d))]
-    if (sym.mode == "thumb") if sym is not None else str(path).endswith(".thumb.c"):
-        flags.append("-thumb")
+    if debug:
+        flags.append("-g")
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
         dump = Path(tmp) / "xray.txt"
@@ -2276,7 +2294,7 @@ def resched_line(rows: list, limit: int = 4) -> str:
 
 def sched_brief(func: str, src: Path | None = None) -> "tuple[str, str]":
     """(sched line, resched line) for match.py brief from one xray run."""
-    if compiler_for_func(func) != "2.0/sp1p5":
+    if not diagnostic_supported(compiler_for_func(func)):
         return "", ""
     out, rows = io.StringIO(), []
     with contextlib.redirect_stdout(out):
@@ -2745,7 +2763,7 @@ def slots_report(func: str, src: Path | None) -> int:
     # number; a rematerializable one gets none (0x592a10 skips node+8 != 0).
     # Line them up with the slots the named spilled locals hold.
     spill = {}
-    if compiler_for(func) == "2.0/sp1p5":
+    if diagnostic_supported(compiler_for(func)):
         try:
             with contextlib.redirect_stdout(io.StringIO()):
                 ps1 = run(func, src, all_passes=True)[2]
@@ -2853,7 +2871,7 @@ def passes_report(func: str, src: Path | None) -> int:
 
 def summary(func: str, src: Path | None = None) -> str:
     """One line for match.py brief: the mismatched vregs, or ''."""
-    if compiler_for_func(func) != "2.0/sp1p5":
+    if not diagnostic_supported(compiler_for_func(func)):
         return ""
     path, sym, ps, final, _ = run(func, src)
     p = ps[-1]
@@ -2871,6 +2889,11 @@ def compiler_for_func(func: str) -> str:
     sys.path.insert(0, str(TOOLS))
     from match import compiler_for
     return compiler_for(func)
+
+
+def diagnostic_supported(version: str) -> bool:
+    from xray_compiler import supported
+    return supported(version)
 
 
 def resolve_vreg(p: Pass, name: str) -> int:

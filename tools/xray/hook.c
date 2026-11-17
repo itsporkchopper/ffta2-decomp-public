@@ -443,6 +443,13 @@ void xray_final(void *proc) {
 				}
 			}
 		}
+		/* A final record can end at a valid operand boundary even when
+		 * truncated. Emit a terminator only after the entire final dump. */
+		if (!truncated) {
+			puts_("E ");
+			putname((const u8 *)proc);
+			putc_('\n');
+		}
 		if (truncated)
 			puts_("T dump truncated\n");
 		truncated = 0;
