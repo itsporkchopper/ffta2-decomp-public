@@ -4710,3 +4710,30 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   worsened shape andsize. No trackedfileschanged; protectedsnapshotexact;
   no fullbuild/config/tools/docs/commits/push. Twofamilies only;
   current154gain retained.
+- Batch 1110 (far-big, 0/1):
+  Broadtypedquadhelperfamilywasalreadyusedinbatch655;
+  thisexperimentcontrolsONLYexactcurrent-body extraction
+  withby-referencecaptures, not
+  oldnormalization/privatevector/product-temp/store-orderchanges. Negative
+  result closes theseexacttwoforms; no morefamilies/flags/grids attempted.
+  No tracked/source/config/tools/docs/include changes;
+  protectedsnapshotunchanged; allprocessesclosed.
+- Batch 1111 (mid, 0/1): Bounded immutable-seed crossover: current: 7/4
+  P5, 7/4 P6; plain_pre_7_source_baseline: 8/0 P5, 8/0 P6;
+  C4_exact_type_alias_parser_seed: 8/0 P5, 8/0 P6. Fresh strict
+  checks/native objects and guarded direct-stock parity retained. No
+  cost/protection/forced/color signal and no compiler-specific useful
+  gain; no xray search or source variant. Current source retained. Prior
+  P6 coverage was unestablished, not proven absent. Historical P5 size
+  rejections were not used to infer P6 behavior. No
+  source/config/tools/docs changes, override, registration, commit or
+  fullbuild.
+- Batch 1112 (far, 0/1): Bounded immutable-seed crossover: current: 86/-4
+  P5, 86/-4 P6; fullword_bit_slice_pack_and_lifetimes_profile_raw_best:
+  85/-40 P5, 85/-40 P6. Fresh strict checks/native objects and guarded
+  direct-stock parity retained. No cost/protection/forced/color signal and
+  no compiler-specific useful gain; no xray search or source variant.
+  Current source retained. Prior P6 coverage was unestablished, not proven
+  absent. Historical P5 size rejections were not used to infer P6
+  behavior. No source/config/tools/docs changes, override, registration,
+  commit or fullbuild.

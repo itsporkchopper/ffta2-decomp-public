@@ -1,6 +1,6 @@
 # Codex Full
 
-- PAUSED at user request2026-11-17; do not restart until user resumes.
+- User resumed2026-11-17; continue autonomous matching until user pauses.
 - Coordinator ../ffta2-decomp-codex-compiler, branch agent/codex-compiler.
 - Verified main3b561864:7426/7626 functions,1403292/1508502 codebytes.
 - ROM SHA-1:7ec7646c527be6af87e3c7ab0ed454f952842001; main stays clean.
@@ -31,9 +31,9 @@
 - Reports:main_leftovers_audit_20261117,candidate_archaeology_20261117.
 -1110exactquadextractions native-identical154/+4; reportsdone,noadoption.
 -1111/1112safeoldseedP6crossovers native-identical; reportsdone,noadoption.
--1110-1112canonicalreports needingest;1108/1109records+guide alreadycommitted.
-- Coordinator docs commits6f881c68/e7f7154a are not yet landed.
-- Allworkerscompleted,claimsclosed; preserveall artifacts/worktrees.
+-1110-1112canonicalreports nowingested;1108/1109records+guide committed.
+- Saved documentation and pendingreporting prepared for gated local landing.
+- Previousworkers completed; new research targets spill/base and call contracts.
 - Guide links docs/research/sp1p6-xray.md; guideunder50000-bytebudget.
 - Keep source/report hashes, prior detailedattempts, fullcall/MMIO/domainsemantics.
-- Onresume:ingestpendingreports,reviewcheckpointdocs,then choose a new grounded lead.
+- Next:land checkpointdocs,verify fresh research evidence,claim before matching edits.
