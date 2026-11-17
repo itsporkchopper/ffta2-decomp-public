@@ -4922,3 +4922,23 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   FC-read-only candidate, no observers or further variants. CandidateP5/P6
   are complete-native no-ops versus freshP5. Baseline10 remains canonical;
   no source adoption.
+- Batch 1136 (mid, 0/1): Three actual stock compiles only; one source
+  control, no observers/search/followups. Explicit packed bottom-y scalar
+  does not remove duplicate SUB under current settings. Baseline149/+4
+  retained. Independent source review and exact native FIFO Boolean-DAG
+  proof pass; candidate is negative evidence only.
+- Batch 1137 (mid, 0/1): Exactly3 serialized stock compiler invocations:
+  fresh unchangedP5, frozen candidateP5, same candidateP6. Fresh baseline
+  reproduces1128 full allocated payload+relocations. One P6 preflight
+  halted before invoking compiler because tool-injected CODEX_TOOL_CALL_ID
+  changed. Both complete environment manifests retained; every other
+  environment variable and source/header/compiler/DLL/wibo/flag pin equal.
+  No completed compile repeated. Current source, include, config, tools
+  and docs unchanged across7695 protected paths. No registration, compiler
+  override, git mutation, full build or push. Canonical unmatched score103
+  describes worker current source at closure; proposed semantic
+  correction141 is explicitly separate for root adoption/ingestion. Root
+  adopted semantic repair on agent/codex-compiler after independent
+  source/native review; default score141 reproduced twice. Higher score
+  honestly replaces103 because old alias behavior differed fromROM. No
+  registration or override.
