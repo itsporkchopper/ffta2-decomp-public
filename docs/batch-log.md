@@ -4471,3 +4471,9 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   independently reproduced; no matches. Exact-size d528 seed and e91e8
   one-pcode cut rewrite were rejected for higher scores; detailed controls
   and source domains retained in codex_full1080 evidence.
+- Batch 1077 (far-big, 0/1): Commuting signed multiply operands can
+  slightly change code generation even when both operands are already
+  halfword values; validate size and native metrics separately. Existing
+  recovered search was allowed to finish naturally; verified PID9897
+  exited. All new finite probe sessions closed; no background matching
+  process remains for1077.
