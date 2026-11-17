@@ -4466,3 +4466,8 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
 - Batch 1083 (new-small, 30/30): All 30 four-byte ARM stubs compile to the
   original lone bx lr with a plain empty void function; no pragmas or
   search needed.
+- Batch 1080 (mid, 0/15): Two exact-size drafts improved:020aa33c11to10
+  andov0040213a67017to15; source commit02c969b5. All15 current scores
+  independently reproduced; no matches. Exact-size d528 seed and e91e8
+  one-pcode cut rewrite were rejected for higher scores; detailed controls
+  and source domains retained in codex_full1080 evidence.

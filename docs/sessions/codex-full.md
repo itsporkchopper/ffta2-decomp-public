@@ -1,28 +1,30 @@
 # Codex Full
 
-- Active: user resumed full matching decompilation 2026-11-16.
-- Coordinator tree: ../ffta2-decomp-codex-full; branch agent/codex-full.
-- Main349ec9ac:7423/7626 funcs,1399144/1508502 bytes;30stubs landed.
-- Batch1076 done/no gain:func020264fc25/exact0x95c;src unchanged.
-- Own claim1080:15mid funcs; investigate1076b ready for new diagnosis.
-- Failed probes: /tmp/codex_1076_first.c31; off_ulong/u32/s32 all25.
-- gb loop55pcodes; no100pcode cut. Offset/base allocation differs.
-- Claim1077:codex-1077 tree;recover1077 watches9897,source154/+4 retained.
-- Search9897: /tmp/b1077_search, input /tmp/b1077_variants/b1077_n10_i10.c.
-- Search time1800s,2workers; do not restart solely for lost tool handle.
-- Original1077 score155/+4; running scratch search starts161/+12.
-- Batch1083 done:30ARM stubs, commitsc70cee87/349ec9ac landed locally.
-- These4-byte stubs were excluded by queue/census size filters; no drafts.
-- Claim1078 active codex-near tree, worker tiny1083 (4near funcs).
-- Claim1079:codex-mid tree;recover1077 works15mid while9897 runs.
-- Queue1081-1082 open;1080 claimedcodex-full;1076/1083 done.
-- Historical1063 belongs codex-a; no cross-owner source edits.
-- Remaining original233:61C>4B,30ARM stubs,124asm,18Thumb BIOS.
-- Evidence: fresh check/score; only match.py add registers matched funcs.
-- Ingest canonical reports in owning worktree; src/docs commits separate.
-- Local landing through land.sh SHA1 gate; never push without user request.
-- No full build in agent trees; HANDOFF remains main-integrator owned.
-- All fresh branches start main d526b9dd. Main stays clean.
-- ROM SHA1 verified7ec7646c527be6af87e3c7ab0ed454f952842001;link47s.
-- Permuter session30067/PID30470:600s2workers each41130/ov003a300.
-- Next:diagnose1080,review1077/78/79 outcomes;no pushes.
+- Goal active: complete the matching decompilation; user resumed 2026-11-16.
+- Coordinator: ../ffta2-decomp-codex-full, branch agent/codex-full.
+- Main 349ec9ac: 7423/7626 functions, 1399144/1508502 code bytes.
+- Batch 1083 landed 30 previously skipped four-byte ARM return stubs.
+- Its ROM SHA-1: 7ec7646c527be6af87e3c7ab0ed454f952842001; link 47 s.
+- Batches 1076-1083 complete; canonical reports build/reports/NNN.json.
+- 1076: func_020264fc stays 25, exact size; no source changes.
+- 1077: func_020f0518 155 -> 154, same +4-byte gap; source 5e52a579.
+- 1078: ov003_0213a300 4 -> 3, exact size; source cfc1d40f.
+- 1079: func_0208d128 10 -> 8, exact size; source 6d1b85be.
+- 1080: func_020aa33c 11 -> 10; ov004_0213a670 17 -> 15, both exact.
+- Both 1080 changes are committed in 02c969b5.
+- 1081 and 1082 retain all baseline sources; rejected probes recorded.
+- Independent review approves all five draft changes; none are registered.
+- Review: build/reports/codex_full_round_review.txt.
+- Parent final scores and native checks are saved with each batch evidence.
+- PID 9897 search ended naturally after 1801 s, 19372 new variants, no gain.
+- Permuter session 30067 ended: two 600 s runs, no improvement.
+- New score-3 focused search ended: 3166 variants, no further gain.
+- Aggregate families on ov003a300 and ov0088168 closed with object proofs.
+- Research evidence: build/reports/b1078 and b1081; full1080 evidence copied.
+- Compiler audit active: recover1077 compares sp1p6/sp1p2 on owned 49 drafts.
+- Audit result: build/reports/codex_full_compiler_audit.json when finished.
+- Historic batch 1063 remains reserved for codex-a; no source edits there.
+- True remainder: 61 C drafts plus 124 listed asm and 18 Thumb BIOS routines.
+- Next: land six reviewed branches together through tools/land.sh, without push.
+- Then verify final ROM, records, and compiler-audit results before new work.
+- Main stays clean. HANDOFF belongs to its integrator; never edit it here.
