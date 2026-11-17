@@ -1503,22 +1503,28 @@ does not reach the count), so a return type acts only through a
 100-pcode cut. A survey of every draft's prototypes found no other
 correction that changes output ("The unmatched game drafts").
 
-**Vreg numbering and xray's what-ifs.** Classes, low to high: parameters,
-`@N` objects, named locals (first declared highest), code generator temps;
-on func_02026fa0's dump, pool-address constants number above every code
-generator temp. Objects number in one walk of a prepended list, so a later
-nested block numbers lower too (func_02065780: function-level locals above
-the `if` block's, those above the else block's; fixtures). Code generator
+**Vreg numbering and xray's what-ifs.** In the tested optimized ARM path,
+eligible parameters reserve vregs first, followed by one walk of the
+transformed prepend-local list (`0x4fb670`, reservation `0x4fb430`), then
+code generator results. There is no separate `@N` class or name sort.
+Later-created temporary Objects commonly precede reverse-declaration-order
+locals because they were prepended, subject to allocation eligibility.
+The alternate `0x4fb6e0` has an `@`/flag test; do not apply it to this path
+(`0x4fbba0` selects `0x4fb670` when `0x63bb1c` is nonzero). On
+func_02026fa0's dump, pool-address constants number above every code
+generator temp. In the retained func_02065780 fixtures, later nested-block
+locals precede earlier ones in the transformed list. Code generator
 temps number in code order; temps made by a later backend pass (a
 division's expansion) number block by block, each block walked backward
 (statement moves, below). A named local holding a call result or a sum,
 defined and used in one basic block, gets a temp for its value and a dead
 object, so only code order counts there; a load into such a local keeps the
 object (fixtures). In one colouring sweep the higher number is coloured
-first. Lifetime-split webs (fixtures) number between the parameters and the
-named locals, by first use: the variable whose first web comes first
-numbers highest (declaration order does not matter), and a later web of one
-variable above an earlier one.
+first. Lifetime-split Objects are created through `0x4a49c0` and prepended
+through `0x4a3e90`; their transformed list positions govern reservations.
+The fixture web order follows optimizer variable/component traversal, not
+a general source-first-use or anonymous-name rule. See
+[mwccarm-lifetimes.md](mwccarm-lifetimes.md) for the measured split order.
 
 - Two CSE temps: the later-created one takes the lower vreg, so in one
   sweep it is coloured second. A fixture passing two CSE'd loads as the
@@ -3238,7 +3244,7 @@ overwritten by it). Fixture results
     constant read back by its high half (an instruction difference,
     `lsr #16` against `asr`).
 - **A named variable in the wrong register.** A value takes the lowest vreg
-  among the copy endpoints that survive backend CSE (numbering classes in
+  among the copy endpoints that survive backend CSE (numbering stages in
   "Vreg numbering and xray's what-ifs"). A named local loses its number
   when a temp copy of its value is read outside that copy's region: merged
   by the coalescer, or all its reads forwarded, or folded away by IR
@@ -3253,8 +3259,8 @@ overwritten by it). Fixture results
   drafts (func_02085c0c, func_020a88d8) did not flip them. Two later
   game results (whole-function fixtures register-exact with the drafts
   before the edit): func_02085c0c's `u8` local was coalesced into a CSE
-  conversion temp (numbered below every local, so coloured after two
-  pointer locals); one use written as the conversion itself, `(u8)(v
+  conversion temp (numbered below the declared locals in that fixture,
+  so coloured after two pointer locals); one use written as the conversion itself, `(u8)(v
   >> 3) * tw` for `r6 * tw`, leaves one conversion use and no temp;
   with `r6` then declared after `r5` and the two pointer locals'
   declarations swapped, the colour order is the ROM's: 17 -> 12, as
@@ -3367,9 +3373,12 @@ overwritten by it). Fixture results
   share one vreg. `IRO_SplitLifetimes` (`0x5811f0`) runs once after the
   pass loop; it splits non-volatile locals and parameters without a
   bitfield type (two webs join through a reaching definition or a
-  read-modify-write); the entry web and the earliest real web keep the
-  original object, every web in between becomes an `@N` numbered before
-  all declared locals. No free construct joins two webs (dead reads, `v =
+  read-modify-write). Its first and last connected definition/use components
+  retain the original Object; renamed middle components become `@N` Objects
+  prepended through `0x4a49c0`/`0x4a3e90`. Their list positions, not their
+  names, place them before older Objects. For an ordinary overwritten local,
+  the retained components are commonly the synthetic entry and earliest real
+  web; see [mwccarm-lifetimes.md](mwccarm-lifetimes.md). No free construct joins two webs (dead reads, `v =
   v`, `volatile`, block scope: none). Declaring one variable per web
   matched lifetimes off on 49 of 120 neutral functions, but on three game
   drafts the hand split was identical to just deleting the pragma (the
