@@ -4463,3 +4463,9 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
 - Batch 1083 (new-small, 30/30): All 30 four-byte ARM stubs compile to the
   original lone bx lr with a plain empty void function; no pragmas or
   search needed.
+- Batch 1082 (far, 0/10): All10 functions freshly checked/compiled/scored.
+  Bounded natural source-shape candidates were unchanged/worse; all
+  baseline source files retained. No blind timed sweep, new registration
+  or size regression adopted. Evidence:
+  build/reports/1082-work/final-manifest.json, baseline native checks and
+  both finite probe result sets. All1082 probe processes closed.
