@@ -1,30 +1,34 @@
 # Codex Full
 
-- Goal active: full matching decompilation; user resumed 2026-11-16.
-- Latest coordinator tree: ../ffta2-decomp-codex-compiler, agent/codex-compiler.
-- Verified code state adaae6ed: 7424/7626 funcs, 1400452/1508502 bytes.
-- ROM SHA-1: 7ec7646c527be6af87e3c7ab0ed454f952842001; final link 41 s.
-- Added 31 matches: 30 four-byte ARM return stubs (1083), one ov007 (1084).
-- ov007_0213a70c matches only among tested versions with sp1p6, 0x51c bytes.
-- Override 4b004da1; registration 07e4eeca; records adaae6ed, all landed.
-- tools/selftest.sh passed both Python 3.9 invocations before tools commit.
-- Full 49-function compiler audit: sp1p6 yields this sole match; sp1p2 no gains.
-- Audit: build/reports/codex_full_compiler_audit.json, includes native hashes.
-- Five unregistered draft improvements also landed, independently reviewed:
-- 020f0518 155 -> 154 (+4 bytes); 0208d128 10 -> 8 (exact size).
-- 020aa33c 11 -> 10; ov004a670 17 -> 15; ov003a300 4 -> 3 (all exact).
-- Review: build/reports/codex_full_round_review.txt; parent checks in reports.
-- Batches 1076-1084 done and ingested. All their search/permuter jobs closed.
-- Remaining: 60 C drafts, 124 listed asm functions, 18 Thumb BIOS routines.
-- Reclaimed historical batch 1063 as codex-reclaimed after read-only audit.
-- Its old worktree is clean and fully on main; all historical worker PIDs gone.
-- Old Codex A/B sessions remain paused; their branches and evidence preserved.
-- Archive: build/reports/codex_reclaimed1063_archive_20261116 (421 hashed files).
-- 1063: ../ffta2-decomp-codex-reclaimed, agent/codex-reclaimed, twelve functions.
-- Worker investigate_paused_claim starts with fresh compiler audit, then ROM.
-- Its artifacts: build/reports/codex_reclaimed1063_work; canonical 1063.json next.
-- New claim 1085: codex-near, ov003a300 score 3; full-word memory-bitfield probes.
-- Worker investigate1076b uses only scratch; root sole tracked writer there.
-- Do not repeat rejected local aggregate, type/order, or unchanged broad sweeps.
-- Main stays clean; never push. Use match.py add and SHA-1-gated land.sh.
-- Next: review live 1063/1085 results, register only strict matches, continue queue.
+- Goal: full matching decompilation; user resumed with resume4 on 2026-11-17.
+- Coordinator: ../ffta2-decomp-codex-compiler, branch agent/codex-compiler.
+- Verified main e5a2ddae: 7425/7626 functions, 1402488/1508502 code bytes.
+- ROM SHA-1: 7ec7646c527be6af87e3c7ab0ed454f952842001 (latest full gate).
+- This run landed 32 matches: 30 ARM return stubs, ov007a70c, 020fb4c4.
+- Both non-stubs strictly match stock sp1p6; overrides are landed on main.
+- fb4c4: opt_lifetimes off plus uninitialized h declared below q, 0x7f4 bytes.
+- Five independently reviewed unregistered draft gains remain preserved.
+- Remaining: 59 C drafts, 124 listed handwritten asm, 18 Thumb BIOS routines.
+- Historical Codex A/B sessions remain paused; their branches untouched.
+- Batch1063 reclaimed, completed/ingested/landed after preserving421 files.
+- Archive: build/reports/codex_reclaimed1063_archive_20261116.
+- Batches1086-1093: all59 drafts, stockP6 pragma-only,3762 new variants, no gain.
+- Independent audit: build/reports/p6_round_audit.json;236 strict logs checked.
+- Candidates/current-main source hashes agree; all batch processes closed.
+- 1087 has source-only protection evidence; other7 full protected audits empty.
+- Reports enriched with prior source evidence and ingested on this branch.
+- Originals archived under build/reports/p6_round_ingest_20261117.
+- R&D identified p6 EffectRead guard: restores single-block protection/costs.
+- Private proof: build/reports/codex_sp6_guard_validation/final_summary.json.
+- No global p5/p6 equivalence claim; stock compiler always matching authority.
+- New tools/xray_compiler.py implements native-payload and relocation gates.
+- Guarded observer is temporary per run; no new binary/trace/proof cache.
+- Run6 binds inputs, compares actual object to stock6, then exposes graph.
+- E FUNC final marker detects otherwise silent complete-record truncation.
+- Tool plan/spec: docs/superpowers/{plans,specs}/2026-11-17-sp1p6-xray*.
+- Task1 committed9df8de97; Task2 native tests passed, full verification next.
+- Native tests include two positives/debug, ARM/Thumb controls, real stock search.
+- Root owns tracked writes; investigate1076b prepares metadata-only59-source census.
+- Next: finish Task2/selftests, fresh independent review, gated landing, census.
+- Native diagnostics guide experiments; only strict match.py add registers code.
+- Main stays clean; no pushes. Never repeat unchanged broad searches.

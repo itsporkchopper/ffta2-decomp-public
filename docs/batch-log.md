@@ -4549,3 +4549,49 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   claim completion. Parent reproduces final3; originalsource unchanged.
   Fullfieldbitfield/union control evidence copied
   tobuild/reports/b1085/evidence.
+- Batch 1086 (near, 0/4): One bounded sp1p6 pragma-only pass per function,
+  120-second caps at -j2: 259 new variants, zero reused, no improvements;
+  finite grids exhausted in 1.8-3.1 seconds each. No declaration
+  follow-up: no substantive sp1p6 gain. Every best.c is byte-identical
+  source text to the corresponding tracked draft, preserving all input
+  domains, calls, FP behavior and MMIO. Compiler matrix, SHA256
+  source/candidate/compiler identities, progress runtime identifiers and
+  strict p5/p6 logs are in build/reports/p6_1086/. All protected files
+  unchanged.
+- Batch 1087 (mid, 0/15): No tracked source/config/tools/docs changes.
+  Candidates and compiler identity preserved in build/reports/p6_1087.
+  Matrix records configured and sp1p6 baselines with candidate scores,
+  sizes, hashes and strict checks; no causal read/write inference made.
+  Round audit: only source hashes were captured for1087; a complete
+  protected-file before/after snapshot is unavailable. The other seven
+  batch protected audits show no changes.
+- Batch 1088 (mid, 0/15): Attempted all 15 functions with one bounded
+  sp1p6 pragma-only pass each (120-second caps, -j2); 953 newly evaluated
+  variants. Gains: none; strict P6 zeroes: none. Two grounded1080 controls
+  tested once per compiler; seed bodies preserved and bound by SHA256. No
+  body rewrites, narrowing, or extra P5 grids. No
+  source/config/tools/docs/include changes. Source/candidate/compiler
+  identities, sizes, strict checks and runtime-bound progress are under
+  build/reports/p6_1088/.
+- Batch 1089 (mid, 0/2): No tracked source/config/tools/docs changes.
+  Candidates and compiler identity preserved in build/reports/p6_1089.
+  Matrix records configured and sp1p6 baselines with candidate scores,
+  sizes, hashes and strict checks; no causal read/write inference made.
+- Batch 1090 (far, 0/12): No tracked source/config/tools/docs changes.
+  Candidates and compiler identity preserved in build/reports/p6_1090.
+  Matrix records configured and sp1p6 baselines with candidate scores,
+  sizes, hashes and strict checks; no causal read/write inference made.
+- Batch 1091 (far, 0/9): No tracked source/config/tools/docs changes.
+  Candidates and compiler identity preserved in build/reports/p6_1091.
+  Matrix records configured and sp1p6 baselines with candidate scores,
+  sizes, hashes and strict checks; no causal read/write inference made.
+- Batch 1092 (far-big, 0/1): One bounded stocksp1p6 pragma-only sweep per
+  function:120-second cap,-j2. CompilerSHA256 validated against
+  stock2819dea7. Strict P5/P6 logs and runtime-bound progress retained. No
+  body/source/config/tools/docs/include changes; no broad searches,
+  followups, adoption, commits or registration.
+- Batch 1093 (far-big, 0/1): One bounded stocksp1p6 pragma-only sweep per
+  function:120-second cap,-j2. CompilerSHA256 validated against
+  stock2819dea7. Strict P5/P6 logs and runtime-bound progress retained. No
+  body/source/config/tools/docs/include changes; no broad searches,
+  followups, adoption, commits or registration.
