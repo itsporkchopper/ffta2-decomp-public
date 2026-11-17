@@ -4510,3 +4510,9 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   v/constant3 coloring; ordinary wrappers collapse to same graph5,
   signed32bitfield grows machinery29/57. Sourceunchanged, familyclosed;
   evidence b1081/aggregate_evidence.
+- Batch 1082 (far, 0/10): All10 functions freshly checked/compiled/scored.
+  Bounded natural source-shape candidates were unchanged/worse; all
+  baseline source files retained. No blind timed sweep, new registration
+  or size regression adopted. Evidence:
+  build/reports/1082-work/final-manifest.json, baseline native checks and
+  both finite probe result sets. All1082 probe processes closed.
