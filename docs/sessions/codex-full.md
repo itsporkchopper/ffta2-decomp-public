@@ -1,38 +1,39 @@
 # Codex Full
 
-- User resumed2026-11-17; work autonomously until paused or full decomp.
-- Coordinator ../ffta2-decomp-codex-compiler, branch agent/codex-compiler.
-- Verified main264b0771:7426/7626functions,1403292/1508502bytes.
-- ROM SHA1 7ec7646c527be6af87e3c7ab0ed454f952842001. No pushes.
-- Overall33 matches landed:30ARMstubs plus a70c/fb4c4/2d250 underP6.
-- Remaining200:124handwrittenasm,18BIOSThumb,58C drafts.
-- HistoricalA/B sessions remainpaused; branches/evidence untouched.
-- GuardedP6 tools landed8f92d401; stockcompiler alone decides matching.
-- Records through1137 ingested;1136/1137 docs await landing.
-- Source4a41f737 repairs352f4 alias ordering; source landing pending.
-- Source hash e39efc14711e773d24eba01f982497910f4f61179b38fca222443b876a0321fb.
-- Old103/-4 reads f120/f124 after overlappingQstores; new141/-4 fixes that.
-- New order:x,snapshots,storeQ.f4,y,storeQ.f8; earlierG.f124 store retained.
-- Intentional ROMbehavior repair; no initializer-based nonalias assumption.
-- Native32externalreads,9stores,13loopinputs matchROM; P5/P6 payloads equal.
-- Independent source4624aliascases/all65536signed16x pass; root141twice.
-- Still unregistered; no config/override changes. FullROMgate pending.
-- Proof:1137_work and source_review_1137_20261117 underbuild/reports.
-- Prior33 matches allROMgated;1096 decl-only2d250P6MATCH,P5still7.
-- Safe1097 d52 init order29to27 landed; no domain assumptions.
-- 1113 f0518 stack objects matchROM; padding paths ruledout.
-- Prototype audits found no viable newfix; closure gaps qualified.
-- 1116-1121 all24 compiler paths checked; no gains,15legacy errors.
-- 1122-1124 portable arrays pass layout/native gates; legacy cells allworse.
-- 1125-1126 all120approved a670 declarations checked; baseline15 retained.
-- 1127-1129 all58drafts/232stockcompiles:sizeONnogain,allOFFgatespass.
-- 1130 aa33c pairedvolatile10to46;1132 r0edge removal proves role swap.
-- 1135 FC-only nativeidentical10;1131 floatspelling identical8.
-- 1133 loopplacement remains13;1134reuse59to61;1136sharedlane149to150.
-- All above nongains rejected; originalreports archived before ingestion.
-- Pure/const attrs liveIRO; global-only asm binding unusable.
-- Fourfixtures:explicitconst44to36; synthesized arithmetic alreadyequal.
-- e91e8 latecallfence unconditional; constattrs cannot remove it.
-- Research:compiler_declaration_controls_20261117{,_fixture},e91e8_const_audit.
-- All3 agents finished scopes; next recommended systematic memory-order audit.
-- Guide49962bytes; no budgetincrease. No newmatches thisresume.
+- User resumed 2026-11-17; continue until explicitly paused or full decomp.
+- Coordinator: ../ffta2-decomp-codex-compiler, branch agent/codex-compiler.
+- Verified main 4858f1df: 7426/7626 functions, 1403292/1508502 code bytes.
+- Original ROM SHA1: 7ec7646c527be6af87e3c7ab0ed454f952842001. No pushes.
+- Overall 33 matches landed: 30 ARM stubs plus a70c/fb4c4/2d250 under P6.
+- Remaining 200: 124 handwritten asm, 18 BIOS Thumb, 58 C drafts.
+- Historical Codex A/B remain paused; branches and evidence untouched.
+- Guarded P6 tools landed 8f92d401; stock compiler alone decides matching.
+- Records through 1140 ingested here; audit records await landing.
+- Source 4a41f737 repairs 352f4 alias ordering; landed with ROM gate.
+- Current source hash: e39efc14711e773d24eba01f982497910f4f61179b38fca222443b876a0321fb.
+- Old 103/-4 snapshots followed overlapping stores; new 141/-4 fixes order.
+- Order: table x, f120/f124 snapshots, Q.f4 store, table y, Q.f8 store.
+- Intentional ROM behavior repair; no initializer-based nonalias assumption.
+- Native prefix: 32 external reads, 9 stores, 13 loop inputs equal ROM.
+- Independent review: 4624 overlap cases and all 65536 signed16 x values.
+- P5/P6 native payloads equal; root stock score 141 twice; unregistered.
+- 1139 also pairs 247 suffix instructions with exact role/slot mappings.
+- Prior 33 matches ROM-gated; 1096 declaration-only 2d250 P6 MATCH, P5 7.
+- Safe 1097 d52 initialization order 29 to 27 landed; full domain retained.
+- 1113 f0518 stack objects match ROM; padding paths ruled out.
+- Prototype audits found no viable new fix; closure gaps qualified.
+- 1116-1121: all 24 compiler paths checked; no gains, 15 legacy errors.
+- 1122-1124: portable arrays pass layout/native gates; legacy cells worse.
+- 1125-1126: all 120 approved a670 declaration orders; baseline 15 retained.
+- 1127-1129: 58 drafts, 232 stock compiles; size ON no gain, OFF gates pass.
+- 1130/1132/1135 aa33c factors and r0-edge role swap fully diagnosed.
+- 1131 float spelling, 1133 loop placement, 1134 reuse, 1136 lane all rejected.
+- Pure/const attrs act at IRO; global-only asm binding is unusable.
+- Four fixtures: explicit const 44 to 36; synthesized arithmetic equal.
+- e91e8 late call fence unconditional; source const cannot remove it.
+- 1138-1140: all 58 memory-order triaged, no new unqualified repair.
+- Explicit gaps: 372b8 unsupported mode, 508f0 packed values, pointer domains.
+- Current agents: size1127 aggregate promotion, size1128 a88d8 graph legality,
+  size1129 baseline 508f0 packed MMIO values; research only, no new claims.
+- Reports under build/reports; originals archived before note enrichment.
+- Guide 49,962 bytes, no budget increase. No new matches this resume.

@@ -4942,3 +4942,34 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   source/native review; default score141 reproduced twice. Higher score
   honestly replaces103 because old alias behavior differed fromROM. No
   registration or override.
+- Batch 1138 (mid, 0/19): Read-only memory-order triage;19 exact-current
+  sources bound to retained fresh actualstockP5 baseline1127. No new
+  compiles, search, observers, source variants, matches or changes. No
+  supported alias-order repair candidate.17 scoped regions have no
+  supported changed external effect; this is not whole-function
+  equivalence. ov003_021372b8 has exact mapped-native mode3 counterexample
+  at+1a8 (arg3=-2 ROM/-1 P5) from uninitialized switch-default values;
+  initialized0/1/2 domain and safe C repair unresolved. 020508f0
+  actual64/34 MMIO write address-width sequences paired; packed-value/path
+  proof unresolved. Detailed scope/provenance/limits:
+  build/reports/memory_order_1138/report.json and coverage.md. Retain all
+  original defaultP5 scores.
+- Batch 1139 (mid, 0/19): All19 assigned functions triaged against
+  source-bound actual stock P5 native artifacts;352f4 uses landed1137
+  candidate141/-4. No game compile/search/observer/variant/tracked
+  edit/git command. Exact role/path proofs cover11 regions across7
+  functions; repaired352f4 suffix247 instructions and both f0518 quad
+  endpoints additionally checked. MMIO d52e0 writes preserve
+  addresses,widths,values and order. One conditional b3684 mapped-native
+  interval divergence: i=O+78 changes O.f88 from6 ROM to0 current. Known
+  caller passes stack input, so whole-call reachability/normal gameplay
+  error is unproved; no repair candidate generated. All scope/domain gaps
+  retained in memory_order_1139/coverage.json.
+- Batch 1140 (mid, 0/20): All20 current
+  source/header/toolchain/flags/native/relocation bindings verified
+  against retained fresh1129 stockP5; retained default scores unchanged.
+  No confirmed semantic defect or supported repair. No game compile,
+  search, observer, source variant, src/config/tools/docs edit or git
+  mutation. Scoped review only; four functions explicitly qualify
+  quiet-memory or indirect-caller domains. Detailed coverage and proofs:
+  build/reports/memory_order_1140/report.json.
