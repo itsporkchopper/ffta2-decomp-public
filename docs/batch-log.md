@@ -4973,3 +4973,28 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   mutation. Scoped review only; four functions explicitly qualify
   quiet-memory or indirect-caller domains. Detailed coverage and proofs:
   build/reports/memory_order_1140/report.json.
+- Batch 1141 (mid, 0/1): Exactly one frozen in-arm shift candidate,
+  stockP5 baseline and candidateP5/P6 plus one native-gated candidateP5
+  observer: four compiler processes. Target interference is removed, but
+  no score gain; current source and retainedP5 score59 unchanged. No
+  source/config/tools/docs edits, git, search, follow-up variants,
+  registration or full build.
+- Batch 1142 (mid, 0/1): One endpoint-capture follow-up on1141, three
+  actual-stock compiles plus one candidateP5 observer; four total
+  processes. Specific physicalr2 constraint removed, but stockP5/P6
+  remain59/exact size. Desired role map is legal; actual lowest-free
+  cascade differs. Source/native proof scope and dead
+  callee-save/private-stack qualification are explicit. No
+  source/config/tools/docs/git/search/adoption changes.
+- Batch 1143 (mid, 0/1): One frozen distribution candidate, currentP5 and
+  candidateP5/P6 plus one native-gated observer: four processes. Candidate
+  regresses59->73/+24. First scheduling removes intended raw/endpoint
+  overlap; distinct raw/shifted identities survive. Full-byte native
+  caller proof and layout mapping pass; extra nativebranches remain.
+  Retain current59; no adoption/followups/tracked edits. Numbering
+  correction: optimized ARM uses one transformed prepend-Object list
+  at0x4fb670, not an anonymous-name class sort. Earlier blanket
+  class/first-use rules are superseded by
+  docs/research/mwccarm-optimization-level.md and
+  color_priority_a88d8_followup_20261117 primary proof; frozen historical
+  reports retained.

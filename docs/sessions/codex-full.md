@@ -2,13 +2,13 @@
 
 - User resumed 2026-11-17; continue until explicitly paused or full decomp.
 - Coordinator: ../ffta2-decomp-codex-compiler, branch agent/codex-compiler.
-- Verified main 4858f1df: 7426/7626 functions, 1403292/1508502 code bytes.
+- Verified main d6da30d9: 7426/7626 functions, 1403292/1508502 code bytes.
 - Original ROM SHA1: 7ec7646c527be6af87e3c7ab0ed454f952842001. No pushes.
 - Overall 33 matches landed: 30 ARM stubs plus a70c/fb4c4/2d250 under P6.
 - Remaining 200: 124 handwritten asm, 18 BIOS Thumb, 58 C drafts.
 - Historical Codex A/B remain paused; branches and evidence untouched.
 - Guarded P6 tools landed 8f92d401; stock compiler alone decides matching.
-- Records through 1140 ingested here; audit records await landing.
+- Records through 1143 ingested; records/numbering correction await landing.
 - Source 4a41f737 repairs 352f4 alias ordering; landed with ROM gate.
 - Current source hash: e39efc14711e773d24eba01f982497910f4f61179b38fca222443b876a0321fb.
 - Old 103/-4 snapshots followed overlapping stores; new 141/-4 fixes order.
@@ -27,13 +27,14 @@
 - 1125-1126: all 120 approved a670 declaration orders; baseline 15 retained.
 - 1127-1129: 58 drafts, 232 stock compiles; size ON no gain, OFF gates pass.
 - 1130/1132/1135 aa33c factors and r0-edge role swap fully diagnosed.
-- 1131 float spelling, 1133 loop placement, 1134 reuse, 1136 lane all rejected.
+- 1141 neutral seed removes one edge; 1142 legal roles stay59; 1143 rejects73/+24.
 - Pure/const attrs act at IRO; global-only asm binding is unusable.
 - Four fixtures: explicit const 44 to 36; synthesized arithmetic equal.
 - e91e8 late call fence unconditional; source const cannot remove it.
 - 1138-1140: all 58 memory-order triaged, no new unqualified repair.
-- Explicit gaps: 372b8 unsupported mode, 508f0 packed values, pointer domains.
-- Current agents: size1127 aggregate promotion, size1128 a88d8 graph legality,
-  size1129 baseline 508f0 packed MMIO values; research only, no new claims.
+- Gaps: 372b8 unsupported mode and qualified pointer domains remain.
+- 508f0 seven-path command/argument values proved under RAM/frame assumptions.
+- No active source claim. size1128 checks original-source post-flag shift staging.
+- size1129 checks a300 assignment/comparison constraints; size1127 reviews plans.
 - Reports under build/reports; originals archived before note enrichment.
 - Guide 49,962 bytes, no budget increase. No new matches this resume.
