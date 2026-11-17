@@ -2,18 +2,17 @@
 
 - User resumed 2026-11-17; continue autonomously until paused or full decomp.
 - Coordinator: ../ffta2-decomp-codex-compiler, branch agent/codex-compiler.
-- Verified main 55c38759: 7426/7626 functions, 1403292/1508502 code bytes.
+- Verified main db9dd201: 7426/7626 functions, 1403292/1508502 code bytes.
 - Original ROM SHA1: 7ec7646c527be6af87e3c7ab0ed454f952842001. No pushes.
 - Overall 33 new matches landed: 30 ARM stubs plus a70c/fb4c4/2d250.
 - Remaining 200: 124 handwritten asm, 18 BIOS Thumb, 58 genuine C drafts.
 - Historical Codex A/B stay paused; branches and evidence untouched.
 - Guarded P6 diagnostic tools landed 8f92d401; stock compiler is authority.
-- Release archive: build/reports/sp6_xray_release_20261117/.
 - 23 unit + 4 native tests and both Python 3.9 selftests passed at release.
 - 59-source census: 224 models reproduce; only 2 actual color changes.
 - Batch 1096: declaration-only 2d250 P6 MATCH, P5 still 7; ROM gated.
 - Batch 1097: safe d52 initialization order improves 29 to 27; landed.
-- Records through 1126 ingested here; coordinator docs await landing.
+- Records through 1129 ingested here; size-control docs await landing.
 - 1113: all 14 f0518 ordinary stack objects already match ROM placement.
 - Padding, inline outgoing space, ordinary volatile-product placement ruled out.
 - 1114: a300 bare assignment scores 4, retains baseline 3; E2 root still first.
@@ -28,12 +27,13 @@
 - All 15 legacy cells then compile but worsen; original sources retained.
 - 1125-1126: all 120 approved same-scope ov004 a670 declarations checked.
 - Baseline 15 retained; no match/gain; unsafe permutations rejected up front.
-- Current claims 1127/1128/1129: codex-version-a/b/c, disjoint 19/19/20.
-- One caller-only optimize_for_size ON control under stock P5/P6 per draft.
-- First require inserted OFF to reproduce current P5 payload and relocations.
-- Fixed bodies/types/pragmas; artifact-only candidates; no broad grids.
-- Assignments: build/reports/size_control_assignments_20261117.json.
-- Reports: size_control_1127 through size_control_1129; agents size1127-1129.
+- 1127-1129: all 58 drafts, 232 fresh stock compiles; no gains/matches.
+- All 58 inserted size-OFF controls reproduce baseline native and relocations.
+- Size-ON changes 52/58 functions under each version; every change worsens.
+- Zero unsupported; no source adoption. P5/P6 ON differ only in d52e0.
+- Independently verified 3229 artifact hashes; original reports archived.
+- Evidence: build/reports/size_control_1127 through size_control_1129/.
+- Read-only plans: size1127 large, size1128 near, size1129 trial coverage.
 - Prior source evidence preserved; originals archived before report enrichment.
 - Exhausted: generic versions/pragma levels, a300 volatile/max helper families.
 - Candidate archaeology: 3.2M rows/654 sources, no overlooked score-zero seed.

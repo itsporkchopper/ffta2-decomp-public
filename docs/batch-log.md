@@ -4854,3 +4854,34 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   strict object checks agree. No match or nonzero gain; no
   source/config/tools/docs edits, compiler override, registration or full
   build.
+- Batch 1127 (mid, 0/19): Exactly one caller-only size pragma inserted
+  before parsed target definition after existing pragmas; helpers, source
+  bodies, types and signatures unchanged. Fresh unchanged stockP5
+  baselines; OFF must equal all allocated native sections and relocations
+  before ON stockP5 and stockP6. Complete environment, source, headers,
+  DLLs, compiler, runtime, argv and native evidence retained. No
+  src/config/tools/docs edits, searches, observer compiles, overrides,
+  registration, Git mutations, full build or push. Mandatory brief
+  performs internal read-only git rev-parse root discovery through
+  searchhist.runs.
+- Batch 1128 (mid, 0/19): Fresh strict matches, if any, are candidates in
+  the evidence report; no source adoption/registration/override. 19 frozen
+  caller-only pragma controls; native payloads, relocations, score/size,
+  call/frame evidence and runtime/input hashes retained. Earlier reports
+  preserved; complete environment hash binds each fresh compiler
+  invocation.
+- Batch 1129 (mid, 0/20): 20 fresh unchanged stockP5 baselines
+  reproduce1118; all20 caller-only sizeOFF controls reproduce complete
+  allocated native payload and relocations.40 sizeON controls under actual
+  P5/P6 compile successfully; no strict matches or score gains. SizeON
+  changes18/20 functions under each compiler and regresses all18 changed
+  scores;020437f0 and ov004_02135a80 stay native-identical. P5/P6 sizeON
+  native payload+relocs are identical for all20. No extra native helper
+  functions or executable sections. Only40 frozen scratch sources each
+  containing one insertion were created. Full protected tree hashes
+  and1191 prior report file hashes unchanged. No
+  source/config/tools/docs/include edits, search/grid/observer, git
+  mutation/fullbuild/override/registration/push. Canonical unmatched
+  scores remain retained P5 scores. Cached brief diagnostics invoke20
+  read-only git common-dir probes; coordinator clarified incidental root
+  discovery is permitted. No git mutations.
