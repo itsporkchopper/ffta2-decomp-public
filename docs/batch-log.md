@@ -4477,3 +4477,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   recovered search was allowed to finish naturally; verified PID9897
   exited. All new finite probe sessions closed; no background matching
   process remains for1077.
+- Batch 1078 (near, 0/4): No source changes adopted; all four final
+  checks/scores reproduce baselines4,4,3,4. sp1p6 andsp1p2 checks
+  reproduce the same mismatch counts on all four; no compiler override
+  needed. Evidence and scratch variants: build/reports/b1078/. Coordinator
+  owns separate permuter sweep for02041130 andov0030213a300. Claim1078
+  intentionally remains open for coordinator permuter follow-on. All
+  source variants are rejected scratch controls; no source/config edits
+  were made for this batch. Integrator permuter
+  follow-on:600seconds2workers each for02041130 andov0030213a300; both
+  reached timeout with no improvedoutput. Fresh parent scores
+  remain4/4/3/4; originalsources unchanged. ov0030213a300
+  improves4to3/exactsize through signed comparison orientation. Retained
+  unregistered; independent semantic review passes. Additional
+  aggregate/fieldtype families eliminated by object/relocation identity.
+  New3score seed:180s focused pragma/wide/order/decl/xray/mutate search
+  evaluated3166new/0reused with no furthergain; source3 retained.

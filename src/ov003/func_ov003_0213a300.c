@@ -90,7 +90,7 @@ ibody:
         lx = px;
         py = 4096.0f * (float)g->sy[0];
         ly = py;
-        { Q *q = g->p1c4; s32 w = ((E2 *)((s32)g->ents + 0x24))[cur].w; if (q->w48 < w) q->w48 = w; }
+        { Q *q = g->p1c4; s32 w = ((E2 *)((s32)g->ents + 0x24))[cur].w; if (w > q->w48) q->w48 = w; }
         j = 1;
         goto jcond;
 jbody:
