@@ -114,6 +114,32 @@ class CompilerGuardsTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "ambiguous"):
             self.m.native_signature(b, "f")
 
+    def test_native_gate_rejects_invalid_table_links_and_layouts(self):
+        a, b = self.objects()
+        original = a.read_bytes()
+        shoff = struct.unpack_from("<I", original, 32)[0]
+        cases = [(4, 6, 6), (4, 9, 1), (5, 9, 1), (4, 7, 99),
+                 (5, 6, 1), (4, 1, 2), (5, 7, 99)]
+        for section, field, value in cases:
+            with self.subTest(section=section, field=field, value=value):
+                malformed = bytearray(original)
+                struct.pack_into("<I", malformed, shoff + section * 40 + field * 4, value)
+                b.write_bytes(malformed)
+                with self.assertRaises(ValueError):
+                    self.m.require_native_parity(a, b, "f")
+
+    def test_xpc_relocations_require_all_four_instruction_bytes(self):
+        for kind in (15, 16):
+            with self.subTest(kind=kind):
+                _, b = self.objects(reloc=kind)
+                raw = bytearray(b.read_bytes())
+                shoff = struct.unpack_from("<I", raw, 32)[0]
+                rel_off = struct.unpack_from("<I", raw, shoff + 4 * 40 + 16)[0]
+                struct.pack_into("<I", raw, rel_off, 6)
+                b.write_bytes(raw)
+                with self.assertRaisesRegex(ValueError, "relocation outside"):
+                    self.m.native_signature(b, "f")
+
     def test_identity_binds_nested_headers_flags_environment_and_executable(self):
         src, hdr, nested, exe = [self.root / n for n in ("f.c", "a.h", "b.h", "cc.exe")]
         src.write_text('#include "a.h"\nint f(void) { return N; }\n')
@@ -158,6 +184,21 @@ class CompilerGuardsTest(unittest.TestCase):
         identity = self.m.input_identity(logical / "f.c", [], [], [], {})
         header.write_text("#define N 3\n")
         self.assertNotEqual(identity, self.m.input_identity(logical / "f.c", [], [], [], {}))
+
+    def test_import_header_mutation_changes_identity(self):
+        src, header = self.root / "f.c", self.root / "local.h"
+        src.write_text('#import "local.h"\nextern int g(int); int f(int p) { return g(p)+N; }\n')
+        header.write_text("#define N 7\n")
+        identity = self.m.input_identity(src, [self.root], [], [], {})
+        header.write_text("#define N 8\n")
+        self.assertNotEqual(identity, self.m.input_identity(src, [self.root], [], [], {}))
+
+    def test_trigraph_preprocessing_is_explicitly_refused(self):
+        src, header = self.root / "f.c", self.root / "local.h"
+        src.write_text('#pragma trigraphs on\n??=include "local.h"\nint f(void) { return N; }\n')
+        header.write_text("#define N 7\n")
+        with self.assertRaisesRegex(ValueError, "trigraph"):
+            self.m.input_identity(src, [self.root], [], [], {})
 
 
 def complete_trace():

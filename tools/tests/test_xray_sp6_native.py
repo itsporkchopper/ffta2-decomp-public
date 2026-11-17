@@ -56,6 +56,24 @@ class NativeGuardedTest(unittest.TestCase):
                     self.observe("neutral", source)
                     self.observe("neutral", source, debug=True)
 
+    def test_import_dependencies_are_bound_and_trigraphs_refused(self):
+        source, header = self.root / "import.c", self.root / "local.h"
+        header.write_text("#define N 7\n")
+        source.write_text('#import "local.h"\nextern int g(int);\nint f(int p) { return g(p)+N; }\n')
+        self.observe("f", source)
+        proof = xray.run.proof
+        self.assertIn(str(header.absolute()), proof["identity"]["files"])
+        header.write_text("#define N 8\n")
+        self.observe("f", source)
+        self.assertNotEqual(proof["identity"], xray.run.proof["identity"])
+        source.write_text('#pragma trigraphs on\n??=include "local.h"\n'
+                          'extern int g(int); int f(int p) { return g(p)+N; }\n')
+        with patch.dict(os.environ, MWCC="2.0/sp1p6"):
+            with self.assertRaisesRegex(SystemExit, "trigraph"):
+                xray.run("f", source)
+        self.assertIsNone(xray.run.obj)
+        self.assertIsNone(xray.run.proof)
+
     def test_real_search_uses_guarded_graph_and_actual_stock_scoring(self):
         func = "func_020fb4c4"
         original = match.source_path(match.load_symbols()[func]).read_text()

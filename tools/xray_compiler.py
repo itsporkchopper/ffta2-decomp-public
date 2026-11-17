@@ -66,11 +66,15 @@ def input_identity(source, includes, flags, executables, environment):
         data = path.read_bytes()
         files[str(path)] = dict(resolved=str(path.resolve()), sha256=digest(data))
         text = data.decode("utf-8")
+        # MWCC can enable trigraph translation with an in-source pragma.
+        # Refuse before lexical scanning rather than miss a hidden directive.
+        if re.search(r"\?\?[=/\x27()!<>-]", text):
+            raise ValueError("xray: unsupported trigraph preprocessing in " + str(path))
         text = re.sub(r"\\\r?\n", "", text)
         tokens = r'''"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|/\*.*?\*/|//[^\n]*'''
         text = re.sub(tokens, lambda m: " " + "\n" * m.group().count("\n")
                       if m.group().startswith(("/*", "//")) else m.group(), text, flags=re.S)
-        for match in re.finditer(r"^\s*#\s*(?:include|include_next)\b([^\n]*)", text, re.M):
+        for match in re.finditer(r"^\s*#\s*(?:include|include_next|import)\b([^\n]*)", text, re.M):
             arg = match.group(1).strip()
             literal = re.fullmatch(r'"([^"\n]+)"|<([^>\n]+)>', arg)
             if not literal or "include_next" in match.group(0):
@@ -107,11 +111,45 @@ def native_signature(path, func):
         if entsize != 40 or not count or names >= count or shoff + count * 40 > len(raw):
             raise ValueError("invalid section table")
         headers = [struct.unpack_from("<10I", raw, shoff + i * 40) for i in range(count)]
+        if headers[names][1] != 3:
+            raise ValueError("invalid section-name string table")
         for h in headers[1:]:
             if h[1] != 8 and h[4] + h[5] > len(raw):
                 raise ValueError("truncated section")
-            if h[1] in (2, 4, 9) and (not h[9] or h[5] % h[9]):
-                raise ValueError("invalid record table")
+            expected = {2: 16, 4: 12, 9: 8}.get(h[1])
+            if expected and (h[9] != expected or h[5] % expected):
+                raise ValueError("invalid record table layout")
+        symtabs = [i for i, h in enumerate(headers) if h[1] == 2]
+        if len(symtabs) != 1:
+            raise ValueError("unsupported symbol table multiplicity")
+        symidx = symtabs[0]
+        symtab = headers[symidx]
+        if symtab[6] >= count or headers[symtab[6]][1] != 3:
+            raise ValueError("invalid symbol string-table link")
+        nsyms = symtab[5] // 16
+        if not nsyms or symtab[7] > nsyms:
+            raise ValueError("invalid symbol table local boundary")
+
+        def string_at(table, offset):
+            if offset >= table[5] or b"\0" not in raw[table[4] + offset:table[4] + table[5]]:
+                raise ValueError("invalid string-table offset")
+
+        for h in headers:
+            string_at(headers[names], h[0])
+        for i in range(nsyms):
+            nameoff, _, _, _, _, secidx = struct.unpack_from("<IIIBBH", raw, symtab[4] + i * 16)
+            string_at(headers[symtab[6]], nameoff)
+            if secidx >= count and secidx not in (0xFFF1, 0xFFF2):
+                raise ValueError("invalid symbol section index")
+        for h in headers:
+            if h[1] not in (4, 9):
+                continue
+            if h[6] != symidx or not 0 < h[7] < count:
+                raise ValueError("invalid relocation table link/target")
+            for at in range(h[4], h[4] + h[5], h[9]):
+                off, info = struct.unpack_from("<II", raw, at)
+                if info >> 8 >= nsyms or off >= headers[h[7]][5]:
+                    raise ValueError("invalid relocation symbol/offset")
         data, sections, symbols, relocs = read_elf(Path(path))
         alloc = {i: s["name"] for i, s in enumerate(sections) if headers[i][2] & 2}
         if len(set(alloc.values())) != len(alloc):
@@ -157,7 +195,7 @@ def native_signature(path, func):
             for off, kind, sym, addend in relocs.get(i, []):
                 if kind not in BRANCH_RELOCS | {2}:
                     raise ValueError("unsupported native relocation " + str(kind))
-                width = 2 if kind in (15, 16) else 4
+                width = 4  # includes XPC25 and the two-halfword THM_XPC22
                 if off < 0 or off + width > s["size"]:
                     raise ValueError("relocation outside section")
                 rs.append((off, kind, target(sym), addend))
