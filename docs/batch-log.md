@@ -4463,3 +4463,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
 - Batch 1083 (new-small, 30/30): All 30 four-byte ARM stubs compile to the
   original lone bx lr with a plain empty void function; no pragmas or
   search needed.
+- Batch 1081 (mid, 0/3): No source/config edits adopted. All final
+  check+score commands reproduce baselines5/10/10. sp1p6 andsp1p2 checks
+  reproduce baseline mismatch counts5/10/7; no compiler override
+  indicated. All rejected bounded scratch controls and native diagnostics:
+  build/reports/b1081/. final_manifest.json records sources/hashes. Root
+  owns claim completion; no own processes remain. Additional36 aggregate
+  candidates: struct/union/one32-bitfield holders fail to change
+  v/constant3 coloring; ordinary wrappers collapse to same graph5,
+  signed32bitfield grows machinery29/57. Sourceunchanged, familyclosed;
+  evidence b1081/aggregate_evidence.
