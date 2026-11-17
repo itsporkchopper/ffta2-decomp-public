@@ -1,30 +1,30 @@
 # Codex Full
 
-- Goal active: complete the matching decompilation; user resumed 2026-11-16.
-- Coordinator: ../ffta2-decomp-codex-full, branch agent/codex-full.
-- Main 349ec9ac: 7423/7626 functions, 1399144/1508502 code bytes.
-- Batch 1083 landed 30 previously skipped four-byte ARM return stubs.
-- Its ROM SHA-1: 7ec7646c527be6af87e3c7ab0ed454f952842001; link 47 s.
-- Batches 1076-1083 complete; canonical reports build/reports/NNN.json.
-- 1076: func_020264fc stays 25, exact size; no source changes.
-- 1077: func_020f0518 155 -> 154, same +4-byte gap; source 5e52a579.
-- 1078: ov003_0213a300 4 -> 3, exact size; source cfc1d40f.
-- 1079: func_0208d128 10 -> 8, exact size; source 6d1b85be.
-- 1080: func_020aa33c 11 -> 10; ov004_0213a670 17 -> 15, both exact.
-- Both 1080 changes are committed in 02c969b5.
-- 1081 and 1082 retain all baseline sources; rejected probes recorded.
-- Independent review approves all five draft changes; none are registered.
-- Review: build/reports/codex_full_round_review.txt.
-- Parent final scores and native checks are saved with each batch evidence.
-- PID 9897 search ended naturally after 1801 s, 19372 new variants, no gain.
-- Permuter session 30067 ended: two 600 s runs, no improvement.
-- New score-3 focused search ended: 3166 variants, no further gain.
-- Aggregate families on ov003a300 and ov0088168 closed with object proofs.
-- Research evidence: build/reports/b1078 and b1081; full1080 evidence copied.
-- Compiler audit active: recover1077 compares sp1p6/sp1p2 on owned 49 drafts.
-- Audit result: build/reports/codex_full_compiler_audit.json when finished.
-- Historic batch 1063 remains reserved for codex-a; no source edits there.
-- True remainder: 61 C drafts plus 124 listed asm and 18 Thumb BIOS routines.
-- Next: land six reviewed branches together through tools/land.sh, without push.
-- Then verify final ROM, records, and compiler-audit results before new work.
-- Main stays clean. HANDOFF belongs to its integrator; never edit it here.
+- Goal active: full matching decompilation; user resumed 2026-11-16.
+- Latest coordinator tree: ../ffta2-decomp-codex-compiler, agent/codex-compiler.
+- Verified code state adaae6ed: 7424/7626 funcs, 1400452/1508502 bytes.
+- ROM SHA-1: 7ec7646c527be6af87e3c7ab0ed454f952842001; final link 41 s.
+- Added 31 matches: 30 four-byte ARM return stubs (1083), one ov007 (1084).
+- ov007_0213a70c matches only among tested versions with sp1p6, 0x51c bytes.
+- Override 4b004da1; registration 07e4eeca; records adaae6ed, all landed.
+- tools/selftest.sh passed both Python 3.9 invocations before tools commit.
+- Full 49-function compiler audit: sp1p6 yields this sole match; sp1p2 no gains.
+- Audit: build/reports/codex_full_compiler_audit.json, includes native hashes.
+- Five unregistered draft improvements also landed, independently reviewed:
+- 020f0518 155 -> 154 (+4 bytes); 0208d128 10 -> 8 (exact size).
+- 020aa33c 11 -> 10; ov004a670 17 -> 15; ov003a300 4 -> 3 (all exact).
+- Review: build/reports/codex_full_round_review.txt; parent checks in reports.
+- Batches 1076-1084 done and ingested. All their search/permuter jobs closed.
+- Remaining: 60 C drafts, 124 listed asm functions, 18 Thumb BIOS routines.
+- Reclaimed historical batch 1063 as codex-reclaimed after read-only audit.
+- Its old worktree is clean and fully on main; all historical worker PIDs gone.
+- Old Codex A/B sessions remain paused; their branches and evidence preserved.
+- Archive: build/reports/codex_reclaimed1063_archive_20261116 (421 hashed files).
+- 1063: ../ffta2-decomp-codex-reclaimed, agent/codex-reclaimed, twelve functions.
+- Worker investigate_paused_claim starts with fresh compiler audit, then ROM.
+- Its artifacts: build/reports/codex_reclaimed1063_work; canonical 1063.json next.
+- New claim 1085: codex-near, ov003a300 score 3; full-word memory-bitfield probes.
+- Worker investigate1076b uses only scratch; root sole tracked writer there.
+- Do not repeat rejected local aggregate, type/order, or unchanged broad sweeps.
+- Main stays clean; never push. Use match.py add and SHA-1-gated land.sh.
+- Next: review live 1063/1085 results, register only strict matches, continue queue.
