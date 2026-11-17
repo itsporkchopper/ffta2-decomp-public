@@ -55,6 +55,7 @@ static inline s32 f20(u32 p) { return (func_020b4e18(p, 8) & 0x20) != 0; }
 #define SYS (func_020672ec() + 0x6c + 0xc400)
 #define SYS2 (func_020672ec() + 0x1b8 + 0x9c00)
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 s32 func_020fb4c4(u32 A, u32 B, u8 C, u8 D, DD *d)
 {
@@ -64,9 +65,9 @@ s32 func_020fb4c4(u32 A, u32 B, u8 C, u8 D, DD *d)
     u32 y;
     u32 nxt;
     s32 f3c;
-    u32 h;
     s32 f38;
     u32 q;
+    u32 h;
     s32 f34;
     s32 f30;
     s32 j;
