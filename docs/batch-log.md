@@ -4595,3 +4595,36 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   stock2819dea7. Strict P5/P6 logs and runtime-bound progress retained. No
   body/source/config/tools/docs/include changes; no broad searches,
   followups, adoption, commits or registration.
+- Batch 1094 (near, 0/1): Guard cost/forcedpick/push change concerns inner
+  q stores, not the currently mismatching max-comparison temps. It does
+  not prove a stockP6 matching benefit here. Reusing k still lowers to an
+  independent max-value temporary; shared q declaration changes its graph
+  node ID but retains cost192/color r5 and native code. Two controls
+  exhausted; no repeated pragma/type/order/aggregate sweep. An initial
+  shared-q scratch spelling placed a declaration after a statement and
+  failed C89 syntax; corrected declaration placement in the same control.
+  Initial error source/logs retained. No tracked edits.
+- Batch 1095 (far, 0/1): LastUse guard restores protection on abs(dx)
+  tempv56, cost0, removes it from forced competition and rotates five
+  named registers relative to ROM. P6xray observer parity verified per
+  source; native stockP5/P6 checks remain authority. Moving dy computation
+  past first abs changes tempforced competition (cost2) and lowers
+  P6score48->35, but does not beat retained P5score22. No
+  repeatedpragma/type/order sweeps, narrowing, inlineabs/MMIO/ABI changes,
+  or sourceadoption. Protected 7695 files unchanged; all
+  matching/diagnostic processes finished.
+- Batch 1096 (mid, 1/1): Guarded sp1p6 allocation diagnostics found a
+  strict actual-stock6 match after18 fresh xray declaration variants
+  (15->5->0). Move uninitialized s32 declarations w4 before w0 and w2
+  before w3; types, calls, PRNG order, expressions and initializers
+  unchanged. Actual stock5 still differs by7; add only the
+  function-specific sp1p6 override. Independently reviewed source and
+  strict relocation-aware checks:
+  build/reports/guard_1096/source_review.md. Candidate SHA256 f6e6d9d5119f
+  f552f136c76f0ea55f227c1cf7699f1ca5a51c2f0d010311490c,0x324bytes. Eight
+  preceding consumer-staging/explicit-output ABI controls had no useful
+  gain. func_ov000_01fff130 takes2 logical args plus a hidden16-byte
+  structure result pointer; do not mistake the third physical input
+  register for a missing logical argument. func_ov000_01ffe3bc updates
+  PRNG state; preserve call count/order and signed half truncation.
+  Evidence: build/reports/sp6_guard_1096_investigation_20261117/.
