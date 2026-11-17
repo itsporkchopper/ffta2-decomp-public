@@ -106,9 +106,13 @@ void func_020aa33c(void)
     case 5:
         r4 = ((T74 *)data_02130174)->f2;
         if (r4 != 0) {
-            t = 0x1000 - (r4 << 6);
-            ((volatile T510 *)data_02130510)->f1b8 = t;
-            ((volatile T510 *)data_02130510)->f1c0 = -t;
+            {
+                s32 pos;
+                t = (s32)((u32)r4 << 6) - 0x1000;
+                pos = -t;
+                ((volatile T510 *)data_02130510)->f1b8 = pos;
+                ((volatile T510 *)data_02130510)->f1c0 = t;
+            }
             ((volatile T74 *)data_02130174)->f2 = r4 + 1;
             if (((T74 *)data_02130174)->f2 > 0) ((T74 *)data_02130174)->f2 = 0;
         } else {

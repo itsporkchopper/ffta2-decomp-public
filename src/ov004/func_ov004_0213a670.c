@@ -25,8 +25,8 @@ void func_ov004_0213a670(A *arg)
     int one;
     s = arg->s;
     h = func_0201de00(func_ov004_0213a650, data_ov004_0213e0c8.p + 0x198 + 0xc00, 0x2000, s->fc, mat, 0, 0);
-    x = (s->f0 << 12) / 100;
-    y = -(s->f4 << 12) / 100;
+    x = ((s32)((u32)((volatile S *)s)->f0 << 12)) / 100;
+    y = (s32)(0u - ((u32)((volatile S *)s)->f4 << 12)) / 100;
     one = 1; m = mat; k = -100;
     for (;;) {
         func_0200157c(m);
