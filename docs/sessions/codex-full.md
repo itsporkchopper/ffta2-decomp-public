@@ -1,39 +1,38 @@
 # Codex Full
 
-- User resumed2026-11-17; continue autonomous matching until user pauses.
+- User resumed2026-11-17; continue autonomousmatching until user pauses.
 - Coordinator ../ffta2-decomp-codex-compiler, branch agent/codex-compiler.
-- Verified main3b561864:7426/7626 functions,1403292/1508502 codebytes.
-- ROM SHA-1:7ec7646c527be6af87e3c7ab0ed454f952842001; main stays clean.
-- This run landed33 matches:30 ARM return stubs +3 stock-sp1p6 functions.
-- P6matches:ov007a70c(0x51c),020fb4c4(0x7f4),0202d250(0x324).
-- 0202d250:declaration-only sourcef6e6d9d5; P5still7,P6strictMATCH.
-- Its override2eea4e2e/sourcea9d78a76 independently reviewed andROMgated.
-- Remaining200=124asm+18BIOSThumb+58C; no overlaps/unknown/tiny omissions.
-- Historical CodexA/B sessions remain paused; branches/evidence untouched.
--1086-1093:59drafts,3762freshP6pragmavariants,no gain; records landed.
--1087fullprotected snapshot unavailable; verifiedsourcehashes,gap disclosed.
-- Reviewed guardeddiagnostics landed8f92d401, never matching authority.
-- Fresh temporaryp5+RWguard observer requires stockP6 native+relocation parity.
-- Release evidence/rulings:build/reports/sp6_xray_release_20261117/.
--23unit+4native+bothPython3.9selftests passed;2P2reviewfindings fixed.
-- Reviewed59-sourcecensus passes59gatesperlane;224models reproducepush/color.
--14costchange funcs,6protection,5forcedpicks,2colors; noadjacencychanges.
--1094/1095nogain;1096MATCH;1097default29->27;1098retained73.
--1097source20395c86+records landedb2e53cf6, independently reviewed.
--1099-1107:9remainingcostcasesP6xray,no gains; reports/nativeproofsverified.
--1108:a300 four scalar-returncases7/8,+8; retained3,sourceunchanged.
--1109:f0518 controls381/-4 and213/+64; retained154/+4,sourceunchanged.
-- Its case5delta:2MOVs+roundedproductspill/reload, no omittedarithmetic.
-- Historical655typedquadhelper proven; exactcurrentorder extraction notshown.
--12neutral scalarcells:register/const/scope nativeidentical,no newlever.
-- main-leftovers16drafts exactly reviewed809/810/814 snapshots; no merge.
-- Archaeology3.2Mscorerows/654sources:0score0, no actionableunreviewedseed.
-- Reports:main_leftovers_audit_20261117,candidate_archaeology_20261117.
--1110exactquadextractions native-identical154/+4; reportsdone,noadoption.
--1111/1112safeoldseedP6crossovers native-identical; reportsdone,noadoption.
--1110-1112canonicalreports nowingested;1108/1109records+guide committed.
-- Saved documentation and pendingreporting prepared for gated local landing.
-- Previousworkers completed; new research targets spill/base and call contracts.
-- Guide links docs/research/sp1p6-xray.md; guideunder50000-bytebudget.
-- Keep source/report hashes, prior detailedattempts, fullcall/MMIO/domainsemantics.
-- Next:land checkpointdocs,verify fresh research evidence,claim before matching edits.
+- Verified main55c38759:7426/7626functions,1403292/1508502codebytes.
+- ROMSHA1:7ec7646c527be6af87e3c7ab0ed454f952842001; no pushes.
+-33matcheslanded overall:30ARMstubs+ov007a70c/fb4c4/2d250(stockP6).
+- Remaining200=124asm+18BIOSThumb+58C; no missing/tiny unclassifieddrafts.
+- HistoricalA/Bsessions staypaused; their branches/evidence untouched.
+- GuardedP6tools landed8f92d401; stockcompiler alwaysmatchingauthority.
+-23unit+4native+bothPython3.9selftests;2reviewP2s fixed;releaseproofs archived.
+-59sourcecensus:224modelsreproduce;14cost,6protection,5forced,2colorchanges.
+-1096declaration-only0x324MATCHsourcef6e6d9d5; P5still7;fullROMgated.
+-1097default29->27 source20395c86 also reviewed/landedb2e53cf6.
+-1086-1112reportsingested; no othermatches; prior sourceevidence retained.
+-1113frame:ordinary14objects alreadymatchROM; qbase961 rematerializesretry.
+- Padding/largeinlineoutgoing/volatileordinaryproduct placement ruledout.
+-1114a300bareassignment4/exact; earliestIR stillE2first, baseline3retained.
+- Namedtemps removedbeforecoalescing505100/509d00; no rootorderlever.
+-1115e91e8pc-readlate correctseventorder but427/+4; declsearchnoprogess.
+- Original16retained; nativeCfloat builtins alreadygenericclobber; no FPABI fix.
+- Directaudit1554calls/663pairs andindirect42sites: no genuineprototypefix.
+- Indirecttargetclosuregaps qualified; no callbacknarrowing/adoption.
+-1113-1115reportsingested on coordinatorbranch, pendingnextdocslanding.
+-1116-1118:406newstock2.0versionchecks,no matches/gains/errors.
+-1119-1121:812remainingprofilechecks+oneP2currentd52check,nogains/matches.
+-15unsupportedcells:five1.2releases rejectzeroarrayplacement in3drafts.
+- Allsource/runtime/nativeinputs/protectedclosureverified; P5baselines retained.
+- All24installationpaths examined; DSi1.6sp1/sp2exe+DLLalias disclosed.
+- Compilercoverage/remaining_compiler_compat/version_NNN evidence underreports.
+-1116-1121reportsingested; initialreports archived inresume_version_audits.
+- Currentplanning:legacy_array_port_plan_20261117; no gamechanges/claimsyet.
+- Mustprovelayout/access/nativeP5identity beforeunlocking15unsupportedchecks.
+- a300volatile/load/scalarhelperfamiliesalreadytested; do notrepeat.
+- Main-leftovers16sourcesallhistoricallyreviewed; archivalonly.
+- Archaeology3.2Mrows/654sources:0score0; no actionablelostseed.
+- Guide49,962bytes links research/sp1p6-xray.md; no budgetincrease.
+- Next:grounded sourceportabilityornewmeasuredsourcecause; no exhaustedgrids.

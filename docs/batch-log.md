@@ -4737,3 +4737,86 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   absent. Historical P5 size rejections were not used to infer P6
   behavior. No source/config/tools/docs changes, override, registration,
   commit or fullbuild.
+- Batch 1113 (far-big, 0/1): ARM ordinary locals are assigned once in
+  classes size 1, size 2, sizes 3..8, sizes 9..64, and sizes >64. All
+  final offset changes here come from the common outgoing/spill prefix; no
+  individual repacking was observed. The case2 frame base is initially
+  hoisted, then rematerialized on the second coloring after spill-driven
+  low-field expansions. The second physical spill is a->x[i2], not the old
+  presumed y[ni]. The final four spill bytes use alignment slack,
+  preserving the 424-byte frame. Read-only private observer output matched
+  stock sp1p5 whole ELF, allocated native payload, and relocations for
+  each measured input. Stock remained authoritative. No source control was
+  justified; investigate the actual interference/spill-victim difference
+  using the recorded object and vreg map.
+- Batch 1114 (near, 0/1): One case cap reached; zero searches, additional
+  variants, or followup cases. Source unchanged; no registration or
+  override. Actual firstPCode contradicts the intended OLD-first creation;
+  graph renumbering remains a diagnostic wish, not supplied by this
+  expression spelling. 7696 protected file content hashes unchanged;
+  original compilers/launcher verified unchanged. No git/fullbuild/push.
+  Existing observer reused without modification.
+- Batch 1115 (far-big, 0/1): No actual wrong call target: +0x558
+  relocation label is shifted FP calls; +0xfd8 self-call is align
+  display-only. +0x578 stack tag is pG/pBl scheduling with same slots. r5
+  lifetime/cost/degree/register stays stable; removing pc root changes lv
+  allocation and global frame/spills. Restoring a ROM read order can
+  worsen global matching. Independent known101-pcode c2B cut unchanged; no
+  repeated mask/helper/dv/type/pragma families. Two authorized families
+  exhausted, tracked source unchanged.
+- Batch 1116 (mid, 0/19): Audited 19 unchanged sources across seven
+  installed stock releases (133 exact-source/version pairs) plus 19 fresh
+  P5 native baselines; no source edits or overrides. Strict authoritative
+  match.check and match.score_detail consumed retained native objects,
+  with actual argv, code and relocation evidence, stock
+  exe/DLL/runtime/header identities and protected-file closure. Prior
+  historical all-version cohorts were not source-bound to these inputs;
+  this is new recovered exact-pair coverage, not a claim that the sources
+  were never historically compiled. Canonical unmatched scores remain
+  configured P5.
+- Batch 1117 (mid, 0/19): 19 fresh P5 baselines plus133 assigned
+  unchanged-source/version pairs; strict native and relocation checks,
+  objects and identities preserved. All
+  source/header/config/tool/flags/runtime/DLL/wibo/x87 pins equal before
+  and after. No observers, searches, variants or tracked edits. Coverage
+  is exact-source/version evidence, not a never-tested historical claim.
+- Batch 1118 (mid, 0/20): Exactly140 frozen current-source/version
+  alternate pairs plus20fresh defaultP5 baselines; all160 compile
+  successfully and strict-check NO MATCH. No score improvements over each
+  currentP5 baseline. Seven releases
+  only:2.0/base,sp1,sp1p7,sp2,sp2p2,sp2p3,sp2p4. These pairs lacked
+  preserved source-bound results; no claim that historical sweeps never
+  tried them. P6/P2/1.2/DSi not executed.
+  Source/header/projectflags/mode/exe/DLL/wibo/x87 identities and exact
+  argv pinned. Source/config/tools/docs/include protected snapshots agree.
+  No
+  observer/search/sourcevariants/override/registration/git/fullbuild/push.
+  Root owns integration.
+- Batch 1119 (mid, 0/19): 266 actual stock installation-path checks on 19
+  unchanged sources; dsi/1.6sp2 is a known byte-identical exe/DLL alias of
+  dsi/1.6sp1 and was directly checked, yielding 247 unique
+  source/binary-profile pairs. Reused 19 P5 native baselines only after
+  complete input fingerprint and prior artifact verification; canonical
+  unmatched scores stay configured P5. Alternate scores are metadata, not
+  matches. No source, tool, config, doc, flag or binary changes; exact
+  stock native objects, relocation-aware strict logs, executed argv,
+  identities and protected closure retained.
+- Batch 1120 (mid, 0/19): 266 remaining-profile cells plus1 changed-source
+  P2; actual stock native/relocation checks and identities retained.
+  Fourteen installations represent13 distinct exe/DLL profiles; dsi/1.6sp1
+  and1.6sp2 both checked, disclosed alias. P5 evidence reused only after
+  same input/path/environment/runtime/native fingerprint validation; no
+  source/config/tool/doc edits, overrides or registrations.
+- Batch 1121 (mid, 0/20): All 280 authorized installation-profile cells
+  executed directly. 275 strict nonmatches; no strict match or score
+  improvement. Five func_020ff458/1.2 cells fail source compilation and
+  are unsupported, not negative matching results. Fourteen installation
+  profiles contain thirteen unique executable/DLL sets: dsi/1.6sp1 and
+  dsi/1.6sp2 are a known complete-binary alias. Both paths were tested,
+  without treating them as independent code generators. All twenty prior
+  P5 baselines reused only after full
+  source/path/header/flags/mode/runtime/DLL/launcher/x87/cwd/argv/tool and
+  artifact pin checks. No 2.0 compiler rerun, observer, search, source
+  variant, override, registration, git, full build, or push. Protected
+  inputs unchanged. Missing historical exact rows do not establish
+  never-attempted coverage.
