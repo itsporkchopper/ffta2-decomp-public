@@ -1,6 +1,6 @@
 # Codex Full
 
-- User resumed resume4; continue autonomously to full matching decomp.
+- PAUSED at user request2026-11-17; do not restart until user resumes.
 - Coordinator ../ffta2-decomp-codex-compiler, branch agent/codex-compiler.
 - Verified main3b561864:7426/7626 functions,1403292/1508502 codebytes.
 - ROM SHA-1:7ec7646c527be6af87e3c7ab0ed454f952842001; main stays clean.
@@ -29,7 +29,11 @@
 - main-leftovers16drafts exactly reviewed809/810/814 snapshots; no merge.
 - Archaeology3.2Mscorerows/654sources:0score0, no actionableunreviewedseed.
 - Reports:main_leftovers_audit_20261117,candidate_archaeology_20261117.
-- Currentplans:exactquadstatementextraction; safeoldseed/P6coverage checks.
+-1110exactquadextractions native-identical154/+4; reportsdone,noadoption.
+-1111/1112safeoldseedP6crossovers native-identical; reportsdone,noadoption.
+-1110-1112canonicalreports needingest;1108/1109records+guide alreadycommitted.
+- Coordinator docs commits6f881c68/e7f7154a are not yet landed.
+- Allworkerscompleted,claimsclosed; preserveall artifacts/worktrees.
 - Guide links docs/research/sp1p6-xray.md; guideunder50000-bytebudget.
 - Keep source/report hashes, prior detailedattempts, fullcall/MMIO/domainsemantics.
-- Next:bounded new source/compiler combinations; no repeatbroadsweeps/pushes.
+- Onresume:ingestpendingreports,reviewcheckpointdocs,then choose a new grounded lead.
