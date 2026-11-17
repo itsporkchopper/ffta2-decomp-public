@@ -108,6 +108,7 @@ void func_ov003_021352f4(Self *self, s32 flag, P *tbl, s32 idx)
     s32 a8;
     s32 j;
     s32 handle;
+    s32 tbl_x;
 
     handle = func_020b1cfc(0, 0x7c, func_ov003_02136128, 0);
     g = data_ov003_0213f0a0;
@@ -133,11 +134,12 @@ void func_ov003_021352f4(Self *self, s32 flag, P *tbl, s32 idx)
     ex0 = g->ec;
     a8 = (s32)(((u32)(e->y * 2 - tp->y) << 12) - (u32)g->f0);
     ey0 = g->f0;
-    q0->f4 = (s32)((u32)tbl[idx].x << 12);
-    q0->f8 = (s32)((u32)tbl[idx].y << 12);
-    a6 = (s32)((0x4au - (u32)g->f124) << 12);
-    i = (flag == 0) ? 0x100 : 0;
+    tbl_x = tbl[idx].x;
     a11 = (s32)((0x80u - (u32)g->f120) << 12);
+    a6 = (s32)((0x4au - (u32)g->f124) << 12);
+    q0->f4 = (s32)((u32)tbl_x << 12);
+    q0->f8 = (s32)((u32)tbl[idx].y << 12);
+    i = (flag == 0) ? 0x100 : 0;
     q0->pad48 = H8(data_ov003_0213f0a0)->f360[idx].f24;
     H8(data_ov003_0213f0a0)->f39c = 1;
     goto cond;
