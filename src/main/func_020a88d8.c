@@ -126,9 +126,16 @@ b1b:
             u8 s0 = data_02130768[i0 * 0x30];
             u8 s1 = data_02130769[i0 * 0x30];
             s32 n;
+            u32 shifted_count;
             if (s1 < s0 / 2) n = s1 + 1; else n = s0 - s1;
-            if (s1 == s0 - 1) data_02130510.f6bc = 1; else data_02130510.f6bc = 0;
-            func_020ac1bc(*(u32 *)(data_02130740 + (u32)i0 * 0x30), data_02130744 + (u32)i0 * 0x30, (s32)((u32)n << 12));
+            if (s1 == s0 - 1) {
+                data_02130510.f6bc = 1;
+                shifted_count = (u32)n << 12;
+            } else {
+                data_02130510.f6bc = 0;
+                shifted_count = (u32)n << 12;
+            }
+            func_020ac1bc(*(u32 *)(data_02130740 + (u32)i0 * 0x30), data_02130744 + (u32)i0 * 0x30, (s32)shifted_count);
             data_0213073c[i0 * 0x30] = 0;
             goto L2;
         }
