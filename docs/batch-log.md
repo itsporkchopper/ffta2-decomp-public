@@ -4493,3 +4493,10 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   aggregate/fieldtype families eliminated by object/relocation identity.
   New3score seed:180s focused pragma/wide/order/decl/xray/mutate search
   evaluated3166new/0reused with no furthergain; source3 retained.
+- Batch 1079 (mid, 0/15): Moving initq2 z-store before x/y
+  improves0208d12810->8 at exact size; stack-local store order affects
+  pre-allocation numbering even when final native store order is
+  unchanged. All15 freshly compiled/scored; no fullword index or FP domain
+  narrowing adopted. Evidence: build/reports/1079-work/final-manifest.json
+  and probe result files. Focused120s search completed, all1079 worker
+  processes closed.

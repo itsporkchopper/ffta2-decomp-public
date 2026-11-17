@@ -38,9 +38,9 @@ static inline void initq(Q *q, s16 x, s16 y, s16 z, s16 u, s16 v)
 
 static inline void initq2(Q *q, s16 v, s16 x, s16 y, s16 z, s16 u)
 {
+    q->z = z;
     q->x = x;
     q->y = y;
-    q->z = z;
     q->u = u;
     q->v = v;
 }
