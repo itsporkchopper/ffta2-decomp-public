@@ -4524,3 +4524,23 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   default selected-override MATCH. Full audit identities, source/object
   hashes and strictlogs: build/reports/codex_full_compiler_audit.json;
   parent proof: codex_compiler1084/parent_versions.json.
+- Batch 1063 (far, 1/12): Reclaimed into fresh codex-reclaimed
+  identity/worktree after root preserved421 files under
+  build/reports/codex_reclaimed1063_archive_20261116. Paused Codex A
+  worktree/branch/evidence left unchanged. Fresh brief, args and strict
+  default check completed for all12; no hidden argument flags. All12
+  original sources compared under actual sp1p5/sp1p6/sp1p2 executables
+  with recorded hashes. Only fb4c4 changed: baseline127→55 with sp1p6.
+  fb4c4: sp1p6 plus opt_lifetimes off and moving h declaration after q
+  strictly MATCHES0x7f4. Search configured600s/j2 ended
+  naturally31s,402new/0reused; modes pragma,wide,order,decl. No parameter
+  narrowing or body changes. Candidate sp1p5/sp1p2 scores137/exact. Parent
+  independently verified both versions, adopted the unchanged-body
+  candidate, added the specific sp1p6 override and registered through
+  match.py add. Prior hash-proven unchanged sp1p5 probes/sweeps not
+  repeated. All remaining11 frozen sources retained. No full
+  build/git/tool/doc/manual-config edits by this worker. Parent verifies
+  all11 unchanged source hashes against preserved archive and reproduces
+  their finalscores; configuredfb4c4checkMATCH. tools/selftest.sh passes
+  bothPython3.9invocations; independentread-onlyreview findsnoissues.
+  Parentproof codex_reclaimed1063_work/parent.
