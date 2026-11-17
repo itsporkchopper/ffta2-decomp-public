@@ -2,13 +2,13 @@
 
 - User resumed 2026-11-17; continue until explicitly paused or full decomp.
 - Coordinator: ../ffta2-decomp-codex-compiler, branch agent/codex-compiler.
-- Verified main d6da30d9: 7426/7626 functions, 1403292/1508502 code bytes.
+- Verified main 31636ebc: 7426/7626 functions, 1403292/1508502 code bytes.
 - Original ROM SHA1: 7ec7646c527be6af87e3c7ab0ed454f952842001. No pushes.
 - Overall 33 matches landed: 30 ARM stubs plus a70c/fb4c4/2d250 under P6.
 - Remaining 200: 124 handwritten asm, 18 BIOS Thumb, 58 C drafts.
 - Historical Codex A/B remain paused; branches and evidence untouched.
 - Guarded P6 tools landed 8f92d401; stock compiler alone decides matching.
-- Records through 1143 ingested; records/numbering correction await landing.
+- Records through 1145 ingested; gain records/source await landing.
 - Source 4a41f737 repairs 352f4 alias ordering; landed with ROM gate.
 - Current source hash: e39efc14711e773d24eba01f982497910f4f61179b38fca222443b876a0321fb.
 - Old 103/-4 snapshots followed overlapping stores; new 141/-4 fixes order.
@@ -27,14 +27,14 @@
 - 1125-1126: all 120 approved a670 declaration orders; baseline 15 retained.
 - 1127-1129: 58 drafts, 232 stock compiles; size ON no gain, OFF gates pass.
 - 1130/1132/1135 aa33c factors and r0-edge role swap fully diagnosed.
-- 1141 neutral seed removes one edge; 1142 legal roles stay59; 1143 rejects73/+24.
+- Source be26fc13: a88d8 flag-arm shifts safely improve59to57; P5/P6 equal.
 - Pure/const attrs act at IRO; global-only asm binding is unusable.
 - Four fixtures: explicit const 44 to 36; synthesized arithmetic equal.
 - e91e8 late call fence unconditional; source const cannot remove it.
 - 1138-1140: all 58 memory-order triaged, no new unqualified repair.
 - Gaps: 372b8 unsupported mode and qualified pointer domains remain.
 - 508f0 seven-path command/argument values proved under RAM/frame assumptions.
-- No active source claim. size1128 checks original-source post-flag shift staging.
-- size1129 checks a300 assignment/comparison constraints; size1127 reviews plans.
+- a88d8 current hash8bc22ac3a82ad0fc0f161d74de3f35659a025eccc82c139deb61b13b10074421.
+- All65536 nativecases preserve call-entryr0-r14/NZCV/memory; source ACCEPT.
 - Reports under build/reports; originals archived before note enrichment.
 - Guide 49,962 bytes, no budget increase. No new matches this resume.

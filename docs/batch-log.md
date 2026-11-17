@@ -4998,3 +4998,21 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   docs/research/mwccarm-optimization-level.md and
   color_priority_a88d8_followup_20261117 primary proof; frozen historical
   reports retained.
+- Batch 1144 (mid, 0/1): One frozen original-source join-stage candidate;
+  fresh stockP5 baseline, stockP5/P6 candidate, one native-gated P5
+  observer: four processes. Candidate changes13localwords and
+  regresses59→64/0. Shift/ADD tie order changes but raw/product
+  interference remains. Source/native caller-domain proofs pass with
+  deadr3/r6/private-callee-stack qualification. Retain current59; no
+  adoption or extra experiment.
+- Batch 1145 (mid, 0/1): One frozen flag-arm shift candidate: fresh P5
+  baseline, P5/P6 candidate and one native-gated P5 observer; exactly four
+  compiler processes. Candidate improves 59 to 57 at unchanged size. It
+  keeps raw/endpoint overlap, removes raw/product conflict and merges the
+  two shifts after coloring; six native tail words match ROM. Independent
+  source and complete changed-region native proofs pass. Preserve gain for
+  root review; canonical current stays 59 pending adoption. Root adopted
+  safe draft improvement59to57, source
+  be26fc130802c06c0a9c5ee11cd4794ad6872223; independently
+  defaultstockchecked57 twice, source/nativefullbyte-domainproofs pass. No
+  match, override or registration.
