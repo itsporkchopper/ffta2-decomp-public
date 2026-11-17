@@ -17,9 +17,10 @@ Metrowerks CodeWarrior for NITRO 2.0sp1p5 (`mwccarm`), flags in
 overlays) was built with loop rotation off, the SDK with it on
 (research/game-build-flags.md). Levels 2 and 3 break 188 and 46 of 1717
 game drafts: per function only, before any `opt_*` (they reset them).
-`opt_*` pragmas are the normal tool. Overrides (AGENTS.md): func_0206e8f8
-sp1p6, func_01ff8300 sp1p5 or older, SDK func_0201149c sp1p2; on a
-stuck function try `MWCC=2.0/sp1p6` (SDK: also `2.0/sp1p2`).
+`opt_*` pragmas are the usual tool. Versions:
+`tools/compiler_overrides.txt`. Try `MWCC=2.0/sp1p6` (SDK: also `2.0/sp1p2`).
+For guarded sp1p6 xray, see
+[sp1p6 diagnostics](research/sp1p6-xray.md).
 
 ## mwccarm idioms seen in this ROM
 

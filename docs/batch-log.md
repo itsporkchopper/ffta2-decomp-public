@@ -4694,3 +4694,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   P5 15. No adopted source change; full candidate/diff and strict P5/P6
   logs retained. No pragma/type/mutate grid or structural rewrite; tracked
   protected hashes unchanged.
+- Batch 1108 (near, 0/1): Planning audit
+  located359savedCfiles/194definitionhashes;all3unique historical
+  inlinehelpers returnvoidandwrite throughQ*. Scalar-return family
+  narrowlynew;parameterorder aloneold.
+  Audit:build/reports/a300_inline_family_audit_20261117.json.
+  Actual4scalar-return cases add4vregs(353->357),but realmax-loadcolors
+  remainwrong. The extraIDs didnot supply the desired relative coloring
+  inthese4cases;newselector + comparison survives andregresses size.
+  Family stoppedafter4. All4rejected; no changesoutside scratch evidence.
+  Stockcompiler/nativeobject/observedobject/trace/sourcehashes and guarded
+  proofs validated. No trackedsource/config/tools/docs/include changes.
+- Batch 1109 (far-big, 0/1): Size+4 is a netcodegen mismatch, not proof of
+  one removableisolatedinstruction; safefielddataflow simplification
+  worsened shape andsize. No trackedfileschanged; protectedsnapshotexact;
+  no fullbuild/config/tools/docs/commits/push. Twofamilies only;
+  current154gain retained.
