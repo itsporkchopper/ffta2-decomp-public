@@ -4516,3 +4516,11 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   or size regression adopted. Evidence:
   build/reports/1082-work/final-manifest.json, baseline native checks and
   both finite probe result sets. All1082 probe processes closed.
+- Batch 1084 (mid, 1/1): Compiler audit of49current drafts under
+  sp1p5/sp1p6/sp1p2 finds ov0070213a70c byte-identical with sp1p6 (0x51c
+  bytes); defaultsp1p5 differs5. Source unchanged; compiler_overrides.txt
+  entry plus match.py add registration. Other48drafts gain nothing under
+  either alternate. Parent independently verified both compiler checks and
+  default selected-override MATCH. Full audit identities, source/object
+  hashes and strictlogs: build/reports/codex_full_compiler_audit.json;
+  parent proof: codex_compiler1084/parent_versions.json.
