@@ -92,8 +92,8 @@ void func_020d52e0(S *s)
             return;
         }
     }
-    limy = 0xc0;
     limx = 0x100;
+    limy = 0xc0;
     sc = func_0208fc5c();
     if (sc > 0 && sc < 0x1000) {
         s32 m;
