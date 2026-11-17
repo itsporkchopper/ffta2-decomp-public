@@ -12,3 +12,5 @@
 # every 2.0 version (base..sp2p4) and worse under every 1.2 and dsi one.
 func_0206e8f8 2.0/sp1p6
 func_0201149c 2.0/sp1p2
+# 2026-11-16: sp1p6 matches current source; sp1p5 differs by 5.
+func_ov007_0213a70c 2.0/sp1p6
