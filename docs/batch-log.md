@@ -4500,3 +4500,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   narrowing adopted. Evidence: build/reports/1079-work/final-manifest.json
   and probe result files. Focused120s search completed, all1079 worker
   processes closed.
+- Batch 1081 (mid, 0/3): No source/config edits adopted. All final
+  check+score commands reproduce baselines5/10/10. sp1p6 andsp1p2 checks
+  reproduce baseline mismatch counts5/10/7; no compiler override
+  indicated. All rejected bounded scratch controls and native diagnostics:
+  build/reports/b1081/. final_manifest.json records sources/hashes. Root
+  owns claim completion; no own processes remain. Additional36 aggregate
+  candidates: struct/union/one32-bitfield holders fail to change
+  v/constant3 coloring; ordinary wrappers collapse to same graph5,
+  signed32bitfield grows machinery29/57. Sourceunchanged, familyclosed;
+  evidence b1081/aggregate_evidence.
