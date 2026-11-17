@@ -252,11 +252,11 @@ bj:
         if (pb[4].x != 0 || pb[4].y != 0 || pb[4].z != 0) func_02002f9c(&pb[4], &pb[4]);
         q.v[0].x = a->x[i2] - FXM(val, pb[3].y) - ox;
         ni = i2 + 1;
-        q.v[0].y = oy + (a->y[i2] + FXM(val, pb[3].x));
+        q.v[0].y = oy + (a->y[i2] + FXM(pb[3].x, val));
         q.v[1].z = 0;
         q.v[0].z = 0;
         q.v[1].x = a->x[i2] + FXM(val, pb[3].y) - ox;
-        q.v[1].y = oy + (a->y[i2] - FXM(val, pb[3].x));
+        q.v[1].y = oy + (a->y[i2] - FXM(pb[3].x, val));
         q.v[2].x = a->x[ni] - FXM(val, pb[4].y) - ox;
         uv.v[1].x = uv.v[0].x = v2c * i2 - v8c.x;
         uv.v[3].x = uv.v[2].x = v2c * ni - v8c.x;
