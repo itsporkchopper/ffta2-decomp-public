@@ -1,38 +1,40 @@
 # Codex Full
 
-- User resumed2026-11-17; continue autonomousmatching until user pauses.
-- Coordinator ../ffta2-decomp-codex-compiler, branch agent/codex-compiler.
-- Verified main55c38759:7426/7626functions,1403292/1508502codebytes.
-- ROMSHA1:7ec7646c527be6af87e3c7ab0ed454f952842001; no pushes.
--33matcheslanded overall:30ARMstubs+ov007a70c/fb4c4/2d250(stockP6).
-- Remaining200=124asm+18BIOSThumb+58C; no missing/tiny unclassifieddrafts.
-- HistoricalA/Bsessions staypaused; their branches/evidence untouched.
-- GuardedP6tools landed8f92d401; stockcompiler alwaysmatchingauthority.
--23unit+4native+bothPython3.9selftests;2reviewP2s fixed;releaseproofs archived.
--59sourcecensus:224modelsreproduce;14cost,6protection,5forced,2colorchanges.
--1096declaration-only0x324MATCHsourcef6e6d9d5; P5still7;fullROMgated.
--1097default29->27 source20395c86 also reviewed/landedb2e53cf6.
--1086-1112reportsingested; no othermatches; prior sourceevidence retained.
--1113frame:ordinary14objects alreadymatchROM; qbase961 rematerializesretry.
-- Padding/largeinlineoutgoing/volatileordinaryproduct placement ruledout.
--1114a300bareassignment4/exact; earliestIR stillE2first, baseline3retained.
-- Namedtemps removedbeforecoalescing505100/509d00; no rootorderlever.
--1115e91e8pc-readlate correctseventorder but427/+4; declsearchnoprogess.
-- Original16retained; nativeCfloat builtins alreadygenericclobber; no FPABI fix.
-- Directaudit1554calls/663pairs andindirect42sites: no genuineprototypefix.
-- Indirecttargetclosuregaps qualified; no callbacknarrowing/adoption.
--1113-1115reportsingested on coordinatorbranch, pendingnextdocslanding.
--1116-1118:406newstock2.0versionchecks,no matches/gains/errors.
--1119-1121:812remainingprofilechecks+oneP2currentd52check,nogains/matches.
--15unsupportedcells:five1.2releases rejectzeroarrayplacement in3drafts.
-- Allsource/runtime/nativeinputs/protectedclosureverified; P5baselines retained.
-- All24installationpaths examined; DSi1.6sp1/sp2exe+DLLalias disclosed.
-- Compilercoverage/remaining_compiler_compat/version_NNN evidence underreports.
--1116-1121reportsingested; initialreports archived inresume_version_audits.
-- Currentplanning:legacy_array_port_plan_20261117; no gamechanges/claimsyet.
-- Mustprovelayout/access/nativeP5identity beforeunlocking15unsupportedchecks.
-- a300volatile/load/scalarhelperfamiliesalreadytested; do notrepeat.
-- Main-leftovers16sourcesallhistoricallyreviewed; archivalonly.
-- Archaeology3.2Mrows/654sources:0score0; no actionablelostseed.
-- Guide49,962bytes links research/sp1p6-xray.md; no budgetincrease.
-- Next:grounded sourceportabilityornewmeasuredsourcecause; no exhaustedgrids.
+- User resumed 2026-11-17; continue autonomously until paused or full decomp.
+- Coordinator: ../ffta2-decomp-codex-compiler, branch agent/codex-compiler.
+- Verified main 55c38759: 7426/7626 functions, 1403292/1508502 code bytes.
+- Original ROM SHA1: 7ec7646c527be6af87e3c7ab0ed454f952842001. No pushes.
+- Overall 33 new matches landed: 30 ARM stubs plus a70c/fb4c4/2d250.
+- Remaining 200: 124 handwritten asm, 18 BIOS Thumb, 58 genuine C drafts.
+- Historical Codex A/B stay paused; branches and evidence untouched.
+- Guarded P6 diagnostic tools landed 8f92d401; stock compiler is authority.
+- Release archive: build/reports/sp6_xray_release_20261117/.
+- 23 unit + 4 native tests and both Python 3.9 selftests passed at release.
+- 59-source census: 224 models reproduce; only 2 actual color changes.
+- Batch 1096: declaration-only 2d250 P6 MATCH, P5 still 7; ROM gated.
+- Batch 1097: safe d52 initialization order improves 29 to 27; landed.
+- Records through 1126 ingested here; coordinator docs await landing.
+- 1113: all 14 f0518 ordinary stack objects already match ROM placement.
+- Padding, inline outgoing space, ordinary volatile-product placement ruled out.
+- 1114: a300 bare assignment scores 4, retains baseline 3; E2 root still first.
+- Named copies disappear before coalescing; no demonstrated root-order control.
+- 1115: e91e8 later pc read scores 427/+4; baseline 16 retained.
+- Floating builtins already conservative; no demonstrated FP ABI correction.
+- Direct 1554 calls/663 pairs and 42 indirect sites: no genuine prototype fix.
+- Indirect target closure remains qualified; no callback narrowing adopted.
+- 1116-1121: all 24 compiler paths audited, no gains or matches.
+- DSi 1.6 sp1/sp2 are identical aliases; 15 legacy array errors disclosed.
+- 1122-1124: frozen portable arrays pass layout/P5 native identity gates.
+- All 15 legacy cells then compile but worsen; original sources retained.
+- 1125-1126: all 120 approved same-scope ov004 a670 declarations checked.
+- Baseline 15 retained; no match/gain; unsafe permutations rejected up front.
+- Current claims 1127/1128/1129: codex-version-a/b/c, disjoint 19/19/20.
+- One caller-only optimize_for_size ON control under stock P5/P6 per draft.
+- First require inserted OFF to reproduce current P5 payload and relocations.
+- Fixed bodies/types/pragmas; artifact-only candidates; no broad grids.
+- Assignments: build/reports/size_control_assignments_20261117.json.
+- Reports: size_control_1127 through size_control_1129; agents size1127-1129.
+- Prior source evidence preserved; originals archived before report enrichment.
+- Exhausted: generic versions/pragma levels, a300 volatile/max helper families.
+- Candidate archaeology: 3.2M rows/654 sources, no overlooked score-zero seed.
+- Guide 49,962 bytes; no budget increase. No new source changes this resume.

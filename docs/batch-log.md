@@ -4820,3 +4820,37 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   variant, override, registration, git, full build, or push. Protected
   inputs unchanged. Missing historical exact rows do not establish
   never-attempted coverage.
+- Batch 1122 (far, 0/1): Only the exact frozen candidate was checked; P5
+  original and candidate both freshly compiled. Actual DWARF sizeof and
+  all aggregate member/bitfield layouts retained; natural alignment
+  contract preserved without added probes or flags. Strict alternative
+  matches, if any, require coordinator review and registration; no
+  cosmetic portability adoption.
+- Batch 1123 (mid, 0/1): Only the exact frozen candidate was checked; P5
+  original and candidate both freshly compiled. Actual DWARF sizeof and
+  all aggregate member/bitfield layouts retained; natural alignment
+  contract preserved without added probes or flags. Strict alternative
+  matches, if any, require coordinator review and registration; no
+  cosmetic portability adoption.
+- Batch 1124 (far-big, 0/1): Only the exact frozen candidate was checked;
+  P5 original and candidate both freshly compiled. Actual DWARF sizeof and
+  all aggregate member/bitfield layouts retained; natural alignment
+  contract preserved without added probes or flags. Strict alternative
+  matches, if any, require coordinator review and registration; no
+  cosmetic portability adoption.
+- Batch 1125 (mid, 0/1): 13 actual stockP5 invocations: fresh current
+  source plus12 unique approved states, identity baseline reused. No zero
+  or new compiler/source modes. Frozen validator unchanged; runtime
+  adapter separately hashed. Original/type/signature/initializer/body
+  contract and native access/call/frame checks pass; no
+  game/config/tool/doc edits. The two finite declaration groups are now
+  covered on source SHA256
+  0a7737b93f5a475b6f7c46de9273652cd50bf1156fe70cd9846774038d995c45. No
+  broader family novelty or exhaustion claim.
+- Batch 1126 (mid, 0/1): Only the frozen 120 permutations at slots
+  1,2,3,6,7 were admitted. Same scope; no hoist and no globally
+  novel-family claim. Original 1125 sources, objects and actual argv
+  retain their original paths. Full recorded input/manifests verify; fresh
+  strict object checks agree. No match or nonzero gain; no
+  source/config/tools/docs edits, compiler override, registration or full
+  build.
