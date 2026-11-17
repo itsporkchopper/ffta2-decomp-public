@@ -16,3 +16,5 @@ func_0201149c 2.0/sp1p2
 func_ov007_0213a70c 2.0/sp1p6
 # 2026-11-16: this candidate matches sp1p6; sp1p5 scores 137.
 func_020fb4c4 2.0/sp1p6
+# 2026-11-17: declaration-order candidate matches sp1p6; sp1p5 differs by 7.
+func_0202d250 2.0/sp1p6
