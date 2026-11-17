@@ -4544,3 +4544,8 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   their finalscores; configuredfb4c4checkMATCH. tools/selftest.sh passes
   bothPython3.9invocations; independentread-onlyreview findsnoissues.
   Parentproof codex_reclaimed1063_work/parent.
+- Batch 1085 (near, 0/1): Exactly12 bounded candidates; no timed search.
+  Source still equals start snapshot. Root owns registration/adoption and
+  claim completion. Parent reproduces final3; originalsource unchanged.
+  Fullfieldbitfield/union control evidence copied
+  tobuild/reports/b1085/evidence.
