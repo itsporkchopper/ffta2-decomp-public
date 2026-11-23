@@ -13,8 +13,10 @@ extern void func_02009594(void *p, s32 v, s32 n);
 #pragma opt_propagation off
 void func_0210414c(void)
 {
+    s32 z;
+    s32 z1;
     s32 lim;
-    const u8 *tb;
+    const u8 *tw;
     const u8 *tc;
     s32 off;
     s32 i;
@@ -30,17 +32,19 @@ void func_0210414c(void)
     m = func_020978fc();
     if (m == 0) return;
     i = 0;
-    lim = (m + 1) / 2 - 1;
-    tc = (const u8 *)data_0211e776;
+    lim = (m + 1) / 2;
     goto c1;
 b1:
-    if (i > lim) {
+    if (i > lim - 1) {
+        tc = (const u8 *)data_0211e776;
+        z1 = 0;
+        tw = (const u8 *)data_0211e778;
         off = i * 6;
         dst = (i & 1) == 0 ? a : b;
         j = 0;
         goto c2;
 b2:
-        func_02009594(dst + (T(tc, off) + j * 32) * 2, 0, T(data_0211e778, off) * 2);
+        func_02009594(dst + (T(tc, off) + j * 32) * 2, z1, T(tw, off) * 2);
         j++;
 c2:
         if (j < T(data_0211e77a, off)) goto b2;
@@ -52,16 +56,14 @@ c1:
         if (m != 4) return;
         if (func_020d3a5c() != 0x6e) return;
     }
-    i = 0;
+    tc = (const u8 *)data_0211e778;
     k = (m - 1) / 2;
     if (k & 1) a = b;
-    tc = (const u8 *)data_0211e778;
+    i = 0;
     dst = a;
-    tb = (const u8 *)data_0211e77a;
-    j = 0;
     goto c3;
 b3:
-    j = 0;
+    j = z;
     goto c4;
 b4:
     {
@@ -73,5 +75,7 @@ c4:
     if (j < T(tc, k * 6)) goto b4;
     i++;
 c3:
-    if (i < T(tb, k * 6)) goto b3;
+    z = 0;
+    tw = (const u8 *)data_0211e77a;
+    if (i < T(tw, k * 6)) goto b3;
 }
