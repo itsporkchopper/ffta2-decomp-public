@@ -1,6 +1,5 @@
 #include "types.h"
-#pragma opt_strength_reduction off
-#pragma opt_propagation off
+#pragma optimization_level 2
 #define R(a) (*(vu32 *)(a))
 #define REG(a) (*(vu32 *)(a))
 static inline void G3_TexImageParam(u32 fmt, u32 gen, u32 s, u32 t, u32 rep, u32 flip, u32 pl0, u32 addr)
@@ -43,7 +42,11 @@ static inline u32 PK(u32 hi, u32 lo)
 void func_0204e4ac(O *o, s32 a)
 {
     s32 f = 0;
+    u8 *e;
     s32 j;
+    u8 k;
+    s32 lr;
+    s32 r6;
     s16 A[9];
     s16 B[9];
     u8 buf[0x54];
@@ -98,14 +101,9 @@ void func_0204e4ac(O *o, s32 a)
     R(0x40004a4) = 0x1b0000c0 | (o->f196 << 16);
     R(0x4000480) = (u16)o->f1ac;
     R(0x4000500) = 1;
-    j = 0;
-    goto cond;
-body:
-    {
-        u8 *e = o->ent + j * 0x28;
-        s32 lr, r6;
-        u8 k;
-        if (e[0] == 0) goto out;
+    for (j = 0; j < 9; j++) {
+        e = o->ent + j * 0x28;
+        if (e[0] == 0) break;
         k = 0;
         R(0x4000444) = k;
         sc = o->f1a8;
@@ -128,30 +126,12 @@ body:
             lr = *((u8 *)o + 0x19);
             r6 = *((u8 *)o + 0x1a);
             if (j < 3) {
-                k = 0;
-                goto s0c;
-            s0b:
-                lr += A[k];
-                k++;
-            s0c:
-                if (k < j) goto s0b;
+                for (k = 0; k < j; k++) lr += A[k];
             } else if (j < 6) {
-                k = 3;
-                goto s3c;
-            s3b:
-                lr += A[k];
-                k++;
-            s3c:
-                if (k < j) goto s3b;
+                for (k = 3; k < j; k++) lr += A[k];
                 r6 += B[0];
             } else {
-                k = 6;
-                goto s6c;
-            s6b:
-                lr += A[k];
-                k++;
-            s6c:
-                if (k < j) goto s6b;
+                for (k = 6; k < j; k++) lr += A[k];
                 r6 += B[0] + B[3];
             }
             R(0x4000470) = lr;
@@ -171,11 +151,7 @@ body:
             R(0x400048c) = 0;
         }
         R(0x4000448) = 1;
-        j++;
     }
-cond:
-    if (j < 9) goto body;
-out:
     R(0x4000504) = 0;
     R(0x4000448) = 1;
 }
