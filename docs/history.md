@@ -572,3 +572,28 @@ The board was archived with `board.py clear` (build/board-*.tsv).
   board was folded into the guide and cleared on 2026-11-09
   (`docs/history.md`).
 
+
+## Round of 2026-11-22 to 2026-11-23 (moved from HANDOFF on 2026-11-23)
+
+- Batches 1149-1187 (Claude Opus agents at effort max, one to five
+  functions each, cut by hand in `build/batches/`): 49 matches, 93.0% ->
+  97.6% of code bytes. What worked: a concrete compiler cause per
+  function (xray what-ifs stacked, `optimization_level 2`, invariants
+  written in the loop under LI off, the one-live-value pressure-mode
+  trigger, cut moves by counted pcodes, spill-tie fixes), each batch's
+  lessons passed to the next prompt (`docs/batch-log.md`, 1149-1187).
+- Batches 1188-1195 (2026-11-23, Claude Fable agents at effort max, one
+  function each, the user allowed Fable): all 8 remaining claude-owned
+  drafts matched in under three hours. Causes: a kept draft pragma
+  (func_020e91e8's `opt_dead_code off` zeroed loop weights;
+  func_ov003_021352f4's `opt_propagation off` misplaced a 100-pcode
+  cut), the propagation one-use rule (func_020866b4), a spill tie fixed
+  by pressure mode (func_ov003_0213d528), a 64-bit copy that keeps a
+  param copy's own vreg (func_02045218), compiler version sp1p6 on the
+  natural spelling (func_ov009_0213456c), `extern const` reads hoisted
+  by backend LICM plus a one-move vreg renumber search (func_020264fc),
+  and the unit's own data definitions (func_020aa33c, now one file with
+  func_020aa2b8 owning .data 0x0211d2ac-0x0211d2e8 and .bss
+  0x02130174-0x021301bc). Prompts: `build/batches/prompts/`; agents'
+  scripts and notes: `build/research/scratch-1188` .. `scratch-1195`
+  and `scratch-1149-1187` (local only).
