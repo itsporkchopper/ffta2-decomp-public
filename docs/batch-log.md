@@ -5745,3 +5745,37 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   smull (15+e). Model prediction: to keep it late, the source must stay
   live past it within the block. Process: one read-only git status was run
   by mistake in this batch (no changes made).
+- Batch 1189 (near, 1/1): func_020866b4 (32 -> MATCH): in all three APPLY
+  loops only the red extract (p & 0x1f) and the red product were in each
+  other's registers. Simulating a renumber on xray's graph (b1186's
+  harness, xray.simulate(number=...)) showed that numbering the extract
+  just after the product gives the ROM's colours in all three loops, and
+  the post-allocation reschedule under those registers was already the
+  ROM's order. Fix: each channel's extract in its own once-read u8 (xr,
+  xg, xb), the delta named and on the left: xr = p & 0x1f; dr = (cnt *
+  t->r[j]) >> 12; r8 = dr + xr;. Expression propagation folds 'x = E' into
+  its use only when x is read once after it in the same basic block; a
+  clamp test ending the block is a read. Observed: with 'r8 = p & 0x1f; r8
+  = r8 + d; if (r8 > 0x1f)' the red extract stays a statement, numbered
+  where it is written, while g8/b8, tested in later blocks, fold into
+  their sums; testing g8 first moved the kept statement to green
+  (control). Sum into a different variable to fold it. Read from the PPC
+  source only (extern/ref/mweppc/src/optimizer/IroPropagate.c, ARM
+  IRO_ExpressionPropagation 0x568650; not tested on ARM): the count is
+  useCount == 1, reads after a redefinition count too, and the definition
+  must reach no read in another block. Observed in the first schedule
+  (b1189_fs.py): a folded u8 extract keeps its conversion as a rank-0 copy
+  pcode right after the 'and #31' (deleted by coalescing before
+  colouring), so the extract has height 7 like the other channels' and
+  wins their tie on program order. 'r8 = dr + (p & 0x1f)' has no copy:
+  height 6, picked 14 cycles later, numbering right but first-schedule
+  conflicts (136). 'r8 = dr + xr' with u8 xr, or '(u8)(p & 0x1f)' inline,
+  matched. The product written inline on the left ('(cnt * r[j] >> 12) +
+  xr') scores 25, the extract numbered first again (observed; by the
+  guide's operand-cost rule the parser moves the cheaper operand left
+  before propagation); a named delta keeps its side. Scratch:
+  /Users/jocole/misc-repos/ffta2-decomp/build/research/scratch-1189/
+  (b1189_notes.md; b1189_try.py TAG FILE prints score, b1186's per-loop
+  value/colour analysis and each loop's values in vreg order; b1189_fs.py
+  SRC [LOOP] [-c] prints the first schedule's picks with keys and
+  candidates).
