@@ -68,11 +68,9 @@ extern u8 *func_ov000_01ffd03c(void);
 extern void func_ov000_01ffc76c(SA *, M44 *, Quad *, u32, s32, s32, void *, u8 *, s32);
 extern void func_ov000_01ffcab4(SA *, M44 *, Quad *, u32, UV *, s32, s32, s32, s32, void *, u8 *, s32);
 
-
 #define NRM(p) if ((p).x != 0 || (p).y != 0 || (p).z != 0) func_02002f9c(&(p), &(p))
 #define DIRV(p, hi, lo) { s16 dy = a->y[hi] - a->y[lo]; s16 dx = a->x[hi] - a->x[lo]; (p).x = dx; (p).z = 0; (p).y = dy; NRM(p); }
 static inline s32 FX_Mul(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
-#define FXM(a, b) ((s32)(((s64)(a) * (b) + 0x800) >> 12))
 #define FXC(v) ((s32)((v) > 0.0f ? 0.5f + 4096.0f * (v) : 4096.0f * (v) - 0.5f))
 
 void func_020f0518(A *a)
@@ -98,7 +96,6 @@ void func_020f0518(A *a)
     s32 i2;
     G *g;
     s16 val;
-    s32 ni;
     s32 j;
     u16 v30;
     s32 v2c;
@@ -169,18 +166,17 @@ bj:
         pa[4].x = pa[1].x + pa[2].x;
         pa[4].y = pa[1].y + pa[2].y;
         if (pa[4].x != 0 || pa[4].y != 0 || pa[4].z != 0) func_02002f9c(&pa[4], &pa[4]);
-        q.v[1].y = oy + (a->y[i] - FXM(val, pa[3].x));
-        q.v[1].x = a->x[i] + FXM(val, pa[3].y) - ox;
-        q.v[0].x = a->x[i] - FXM(val, pa[3].y) - ox;
-        q.v[0].y = oy + (a->y[i] + FXM(val, pa[3].x));
+        q.v[0].x = a->x[i] - FX_Mul(val, pa[3].y) - ox;
+        q.v[0].y = oy + (a->y[i] + FX_Mul(val, pa[3].x));
         q.v[0].z = 0;
-        ni = i + 1;
-        q.v[1].z = q.v[0].z;
-        q.v[2].z = q.v[1].z;
-        q.v[2].x = a->x[ni] - FXM(val, pa[4].y) - ox;
-        q.v[2].y = oy + (a->y[ni] + FXM(val, pa[4].x));
-        q.v[3].x = a->x[ni] + FXM(val, pa[4].y) - ox;
-        q.v[3].y = oy + (a->y[ni] - FXM(val, pa[4].x));
+        q.v[1].x = a->x[i] + FX_Mul(val, pa[3].y) - ox;
+        q.v[1].y = oy + (a->y[i] - FX_Mul(val, pa[3].x));
+        q.v[1].z = 0;
+        q.v[2].x = a->x[i + 1] - FX_Mul(val, pa[4].y) - ox;
+        q.v[2].y = oy + (a->y[i + 1] + FX_Mul(val, pa[4].x));
+        q.v[2].z = 0;
+        q.v[3].x = a->x[i + 1] + FX_Mul(val, pa[4].y) - ox;
+        q.v[3].y = oy + (a->y[i + 1] - FX_Mul(val, pa[4].x));
         q.v[3].z = 0;
         if (g->f0) mtx.m[14] = 0x14000;
         else mtx.m[14] = a->f200;
@@ -250,21 +246,22 @@ bj:
         pb[4].x = pb[1].x + pb[2].x;
         pb[4].y = pb[1].y + pb[2].y;
         if (pb[4].x != 0 || pb[4].y != 0 || pb[4].z != 0) func_02002f9c(&pb[4], &pb[4]);
-        q.v[0].x = a->x[i2] - FXM(val, pb[3].y) - ox;
-        ni = i2 + 1;
-        q.v[0].y = oy + (a->y[i2] + FXM(pb[3].x, val));
-        q.v[1].z = 0;
+        q.v[0].x = a->x[i2] - FX_Mul(val, pb[3].y) - ox;
+        q.v[0].y = oy + (a->y[i2] + FX_Mul(val, pb[3].x));
         q.v[0].z = 0;
-        q.v[1].x = a->x[i2] + FXM(val, pb[3].y) - ox;
-        q.v[1].y = oy + (a->y[i2] - FXM(pb[3].x, val));
-        q.v[2].x = a->x[ni] - FXM(val, pb[4].y) - ox;
-        uv.v[1].x = uv.v[0].x = v2c * i2 - v8c.x;
-        uv.v[3].x = uv.v[2].x = v2c * ni - v8c.x;
-        q.v[3].y = oy + (a->y[ni] - FXM(val, pb[4].x));
-        q.v[2].y = oy + (a->y[ni] + FXM(val, pb[4].x));
-        q.v[2].z = q.v[1].z;
-        q.v[3].x = a->x[ni] + FXM(val, pb[4].y) - ox;
-        q.v[3].z = q.v[2].z;
+        q.v[1].x = a->x[i2] + FX_Mul(val, pb[3].y) - ox;
+        q.v[1].y = oy + (a->y[i2] - FX_Mul(val, pb[3].x));
+        q.v[1].z = 0;
+        q.v[2].x = a->x[i2 + 1] - FX_Mul(val, pb[4].y) - ox;
+        q.v[2].y = oy + (a->y[i2 + 1] + FX_Mul(val, pb[4].x));
+        q.v[2].z = 0;
+        q.v[3].x = a->x[i2 + 1] + FX_Mul(val, pb[4].y) - ox;
+        q.v[3].y = oy + (a->y[i2 + 1] - FX_Mul(val, pb[4].x));
+        q.v[3].z = 0;
+        uv.v[0].x = v2c * i2 - v8c.x;
+        uv.v[1].x = v2c * i2 - v8c.x;
+        uv.v[2].x = v2c * (i2 + 1) - v8c.x;
+        uv.v[3].x = v2c * (i2 + 1) - v8c.x;
         if (g->f0) mtx.m[14] = 0x14000;
         else mtx.m[14] = a->f200;
         func_ov000_01ffcab4(&s, &mtx, &q, v30, &uv, v20, a->f20c, 0, 0, func_ov000_01ffcf98(), func_ov000_01ffd03c(), 2);
