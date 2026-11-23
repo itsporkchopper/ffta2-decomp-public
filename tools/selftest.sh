@@ -66,6 +66,7 @@ for py in $pys; do
   run 0 "$py" -B tools/progress.py
   run 0 sh -c "\"$py\" -B tools/sweep.py $F --no-pragmas | grep -q 'best score seen: 0'"
   for tool in spill blockmodel alias renumber; do run 0 "$py" -B tools/$tool.py --help; done
+  run 0 sh -c "\"$py\" -B tools/rename.py which func_02018940 | grep -q _fadd"
   run 2 "$py" -B tools/fix_undefined.py --help
   if [ $bad -eq 0 ]; then echo "ok [$py $v]"; else fail=1; fi
 done
