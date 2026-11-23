@@ -1,0 +1,170 @@
+kind	symbol	proposed_name	confidence	evidence
+func	func_020b1888	Table_FindEntryById	medium	Linear search of t->list[0..count) returning the entry whose first-field u16 pointer value equals id; 816 call sites.
+func	func_020b27f8	Stub_ReturnZero	high	Body is only `return 0`; 137 references (used as a default handler).
+func	func_020caed0	DataTable_GetPtr	medium	Clamps idx to 0x2d and returns data_02131458[idx].v unless the paired word at +4 is nonzero; callers index the result as fixed-size record tables.
+func	func_020cb068	DataTable4_GetEntry	medium	Returns &DataTable_GetPtr(4)[i] with 52-byte records, i clamped to 0..0x335.
+func	func_020cb288	DataTable11_GetEntry	medium	Returns &DataTable_GetPtr(11)[i] with 100-byte records, i clamped to 0..0x1ff.
+func	func_020cb3bc	DataTable16_GetEntry	medium	Returns DataTable_GetPtr(16) + idx*40, idx clamped to 0..411.
+data	data_02131458	gDataTables	medium	Array of 8-byte {ptr, busy} pairs indexed 0..0x2d by func_020caed0; data_0213145c is its +4 field.
+func	func_020d0be4	Data0212b0a0_GetFlagBits	medium	Returns func_02083330() (data_0212b0a0 block) + 0x2694, the byte array the bit get/set helpers below operate on.
+func	func_020d0bf8	Data0212b0a0_GetFlag	medium	Clamps index to 0x7ff and calls the bit-test helper func_0208a674 on the flag array from func_020d0be4. Block role (data_0212b0a0) not identified, so the prefix is mechanical.
+func	func_020d0c20	Data0212b0a0_SetFlag	medium	Clamps index to 0x7ff and calls the bit-set/clear helper func_0208a6a4(array, idx, value) on the same flag array. Block role (data_0212b0a0) not identified, so the prefix is mechanical.
+func	func_020d0c50	Data0212b0a0_GetFlagByte	medium	Clamps index to 0x257 and returns the byte at flagArray + 0x100 + idx (byte table right after the 0x800 flag bits).
+func	func_020e89a0	Data0212b0a0_GetBlock29ec	low	Only returns func_02083330() + 0x29ec; role of the sub-block not read.
+func	func_020bd270	Data0212b0a0_GetBlock80	low	Only returns func_02083330() + 0x80; role of the sub-block not read.
+func	func_020f21b8	Data0212b0a0_GetWordSlot	low	Returns a u32* into a 0x200-entry array at func_02083330() + 0x2a90, NULL when i >= 0x200; meaning of the words not read.
+func	func_020bca7c	GetBlock02129aa0	low	Thin wrapper over func_0208333c which returns &data_02129aa0; role of that block not read.
+func	func_020b2800	UiObj_CallHandler	medium	Calls the function pointer in the object's first word with (o, msg), returning 0 when it is NULL; callers pass 12-byte constant message structs.
+func	func_020b278c	UiObj_SetRect	medium	Stores four u16 at +0x1c..+0x22 and the halves of the last two at +0x6c/+0x6e (size and half-size).
+func	func_020a38e8	List_GetEntryClamped	medium	Returns o->f8 + i with 8-byte entries, i clamped to 0..o->f7-1, NULL for a NULL owner.
+func	func_020e8b6c	GetData021318a8	low	Plain getter of the word data_021318a8; meaning of the value not read.
+func	func_020e5d3c	CmdList_Push	medium	Appends an 8-byte {u8 type, u32 value} entry to the array at o+0x9c and increments the u8 count at o+0xa0.
+func	func_020b1cfc	UiObj_Create	medium	Uses the given object or allocates one (pool func_020b1a04 when size <= 0xc0, else heap func_0201f134) and then calls the initialiser func_020b1bc4 with an is-new flag.
+func	func_020b4e18	Rec_GetField	medium	Switch on a property id clamped to 0..0x29 returning one field of an 0x52-byte record (ids above 0xd blocked when flag 0x40 of field fa is set); 1069 call sites.
+func	func_020b5278	SubRec_GetField	medium	Same getter pattern for property ids 0x2c..0x4a over a second record (u16/u8/s16 fields at +4..+0x47).
+func	func_020b5424	Rec_GetSubField	medium	Fetches field 1 of the record (the pointer in its first word) with func_020b4e18 and passes it to the 0x2c..0x4a getter func_020b5278.
+func	func_020b59a8	TableRec_GetField	medium	Getter for property ids 0x4c..0xb5 that looks its two index arguments up in data tables 0 and 1 (func_020caff0, func_020cafb4) and returns fields of those rows.
+func	func_020b6140	Rec_GetTableField	medium	Passes record bytes +5 and +6 as the two table indexes to func_020b59a8, zeroing the first for ids 0x53..0x58/0xb3/0xb4 when func_020b5110 is true.
+func	func_020b5110	Rec_IsField6In9dToA2	low	Returns 1 when record field 6 is one of 0x9d..0xa2; what that id range denotes was not established.
+func	func_020b5980	Rec_TestBit	medium	Gets the pointer property 0x27 (record + 0x28) and bit-tests index b in it with func_0208a674.
+func	func_020caff0	DataTable0_GetEntry	medium	Returns &DataTable_GetPtr(0)[i], i clamped to 0..0x71.
+func	func_020cafb4	DataTable1_GetEntry	medium	Returns &DataTable_GetPtr(1)[i], i clamped to 0..0xa2.
+func	func_020cad6c	DataTable_Load	medium	For a table slot (idx clamped to 0x2d) that is neither loaded nor busy, picks a default heap (6 for tables 8..15, else 7) and starts a load through func_020a4004 using the table at data_0211d4ec.
+func	func_020d0c78	Data0212b0a0_SetFlagByte	medium	Clamps index to 0x257 and writes the byte at flagArray + 0x100 + idx; setter twin of func_020d0c50.
+func	func_020e88e8	Data0212b0a0_GetFlagByteA9	low	Calls func_020d0c50 with (u16)(a + 0xa9); meaning of the 0xa9 base not established.
+func	func_020a370c	ResCache_FindByName	medium	Scans the 0x18 entries of data_0212f50c comparing each entry's name with the key via func_02014120 and returns the match.
+data	data_0212f50c	gResCache	medium	0x18-entry array scanned by name in func_020a370c before func_020a41dc loads a file.
+func	func_020a41dc	ResCache_GetOrLoad	medium	Returns the cached entry for a name or else formats a path (data_0211d10c with the language id from func_0201d65c, or data_0211d128) and opens it with func_020a3ce8.
+func	func_020a1768	Heap_AllocById	medium	Rounds the size up to 16 and allocates from data_0212f12c[i] via func_020864ac with a per-range alignment argument (4/3/6); id 1 is redirected to 8 when func_0201f53c() == 9.
+func	func_020a18a4	Heap_FreeById	medium	Frees *p in data_0212f12c[i] via func_020865d0 with the same id mapping as func_020a1768 and sets *p to -1 on success.
+data	data_0212f12c	gHeaps	medium	Array of heap descriptors indexed by heap id in func_020a1768/func_020a18a4.
+func	func_020ca9bc	PtrSet8_Add	medium	Stores p in the first free slot of the 8-pointer array data_02131178 unless already present.
+func	func_020caa18	PtrSet8_Remove	medium	Clears the slot of data_02131178 equal to p, or every slot when p is NULL.
+func	func_020ca7b4	HitRects_FindAt	medium	Returns the index of the first rect whose flags match the mask and whose x0..x1/y0..y1 contain (x, y), -1 when disabled or none.
+func	func_020b48d4	UiObj_ForwardToHitRects	low	Calls func_020ca724(w->f8c, b) when the object has a pointer at +0x8c; func_020ca724 not read.
+func	func_020b48f4	UiObj_SetFlagC4Bit4	low	Stores b in bit 4 of the word at +0xc4 and then calls func_020b48d4 with the same value.
+func	func_020b274c	UiObj_SetBit2	low	Sets state bit 2 (or calls func_020b20b0 when bit 0 is set) then func_020b20d0; used with 1 by the show path and 0 by the close path.
+func	func_020b25c8	UiObj_ShowTree	low	Clears bit 5 and calls func_020b274c(o,1)/func_020b2148(o,1) on the object and every descendant returned by the iterator func_020b1d90; show/hide meaning inferred from the 1/0 arguments only.
+func	func_020b2658	UiObj_HideTree	low	Calls func_020b2148(o,0) and sends the constant message data_0211a9bc to every descendant's handler; hide meaning inferred from the 0 argument only.
+func	func_020b26d8	UiObj_RequestClose	low	Sets bit 5, then either sends message data_0211a9c8 and calls func_020b1fdc, or calls func_020b2658; close meaning inferred from the call order.
+func	func_020b1fdc	UiObj_Close	low	Sends constant message data_0211a9a4 to the handler, then calls func_020b1f68 (bit 0 clear) or func_020b274c(o,0) and sets bit 6; destroy/close meaning inferred.
+func	func_020e50b8	UiObj_CloseOrFlag	low	Calls func_020b1fdc when byte +0x84 is 1, otherwise sets bit 0 of the word at +0x80.
+func	func_020b0b7c	Obj_SetByte1c	low	Only stores a byte at +0x1c; role of the field not read.
+func	func_020b0b90	Obj_SetByte1a	low	Only stores a byte at +0x1a; role of the field not read.
+func	func_020afb64	Obj_SetBit22WithChildren	low	Writes bit 22 of the flags word on the object and on its f1e child entries starting at arr[d->f4 + 1]; meaning of the bit not read.
+func	func_020df1ac	Slot6_FindById	low	Scans the 6 object pointers at data_02131644.f14 + 0x8c for an active one (func_020dea24) whose +0x7c equals the id; subsystem not identified.
+func	func_020e0b90	Slot6_StopById	low	Looks the id up with func_020df1ac and calls func_020dea48(obj, 0); subsystem not identified.
+func	func_020e0cc0	Slot6_QueryById	low	Looks the id up with func_020df1ac and returns func_020deecc(obj) when its flag is set; subsystem not identified.
+func	func_020e0ac0	Slot6_Start	low	Stops any slot matching (a, d) or id b, takes a slot with func_020df214(a, c) and starts it with func_020de914(q, b, d, c); subsystem not identified.
+func	func_020e8a70	Data0212b0a0_GetBlock29ecBit	low	Returns bit 0 of the byte at func_020e89a0() + 0x6c + i; meaning not established.
+func	func_020a3ef4	Slots0212f32c_AllIdle	low	Returns 1 only when none of the 0x14 entries of data_0212f32c has a nonzero +8 field; the table's role was not read.
+data	data_02131420	gTouch	high	0x18-byte struct cleared by func_020ca4f8 and filled each frame in func_020ca554 from a 4-u16 touch sample (x, y, touch, validity) with 0x100/0xc0 screen bounds checks.
+func	func_020ca4f8	Touch_Init	high	Clears data_02131420 (0x18 bytes), sets its enabled byte and runs the touch-panel init/calibration calls func_0200d9c8/func_0200da40/func_0200dad4.
+func	func_020ca554	Touch_Update	high	Polls a touch sample until ready, converts it, and on touch==1 && validity==0 within 256x192 updates start/current position and the press/hold flag word h14.
+func	func_020ca450	Touch_GetFlags	medium	Returns the per-frame flag word h14 of data_02131420, or 0 when touch is disabled or func_0201eac8() is nonzero.
+func	func_020ca3f8	Touch_GetPos	high	Writes the current touch x/y (hc, he) through two u8 pointers and returns 1 when func_020ca450() reports a touch, else zeroes them.
+func	func_020ca4e4	Touch_Disable	medium	Clears the enabled byte (+0x10) of data_02131420 that every other touch function tests first.
+func	func_020ca484	Touch_SetFlags	low	Overwrites the flag word h14 and sets byte b13 when the value is 0; purpose of b13 (it blocks the update) only partly read.
+func	func_020ca4bc	Touch_Cancel	low	Zeroes the flag word h14 and sets byte b12; effect of b12 not read.
+func	func_02102a10	Oam_GetBuffer	medium	Returns data_02131d04, the 8-byte-per-entry table that func_02102a44 fills with 0xc0 up to index 0x7f.
+func	func_02102a44	Oam_ClearRange	medium	Fills entries a..b (b defaults to 0x7f) of the 8-byte-entry table data_02131d04 with 0xc0 bytes and stores a as the next index in data_02131cf0.f10.
+data	data_02131d04	gOamBuffer	medium	128 entries of 8 bytes reset to 0xc0 (off-screen Y) by func_02102a44; OAM reading rests on the entry size, count and fill value.
+func	func_021143f0	LibHeap_Alloc	medium	Rounds size up to 4 and allocates from heap descriptor data_02132f3c + a*0x14 via func_020864ac, mapping the -1 failure value to 0.
+func	func_021144c8	LibHeap_Free	medium	Frees b in heap descriptor data_02132f3c + a*0x14 via func_020865d0; twin of func_021143f0.
+data	data_02132f3c	gLibHeaps	medium	Array of 0x14-byte heap descriptors indexed by heap id in func_021143f0/func_021144c8.
+func	func_02101bc0	File_OpenFormatted	low	Formats a name with data_0211e71c and func_0201d65c(), opens it via func_0201fce4(data_02131cf0.f0, ...), allocates a buffer and starts a read; the file layer's identity was not read.
+func	func_02101c54	File_FinishLoad	low	Once func_02020000() is nonzero closes the handle, copies three header words, allocates f10 bytes and copies the payload from offset 12; async-load reading inferred.
+func	func_02101b20	StartTaskOnce	low	Guarded by data_02131cf0.f8, creates a task with func_0201db30(3, func_0210148c, 0x1000, 0xbc) or runs func_0210148c directly; what the task does was not read.
+func	func_02112360	SetFlag02132634_38	low	Only sets data_02132634.f38 = 1; role not read.
+func	func_01ff8480	MIi_DmaSetParams	medium	ITCM: disables interrupts, writes src/dst/ctrl to the DMA channel registers at 0x040000b0 + n*12, restores interrupts (NitroSDK MI DMA helper shape).
+func	func_01ff84c0	MIi_DmaSetParams_wait	medium	ITCM: same as func_01ff8480 plus two dummy reads of 0x040000b0 and the channel-0 dummy transfer 0x81400001 (NitroSDK MI DMA helper shape).
+func	func_01ff8530	MIi_DmaSetParams_noInt	medium	ITCM: writes src/dst/ctrl to the DMA channel registers without touching interrupts.
+func	func_01ff8554	MIi_DmaSetParams_wait_noInt	medium	ITCM: no-interrupt variant with the dummy reads and channel-0 0x81400001 workaround.
+func	func_01ff81e4	OSi_DoResetSystem	medium	ITCM: spins until data_0211ed2c is nonzero, clears IME (0x04000208), then calls the ROM reload func_01ff8300 and func_01ff8218.
+data	data_0211ed2c	OSi_IsResetOccurred	medium	Volatile u16 flag polled by the ITCM reset routine func_01ff81e4 before it disables interrupts.
+func	func_01ff8300	OSi_ReloadRomData	medium	ITCM: optionally re-reads the 0x160-byte header to 0x027ffe00 through func_01ff83a8, takes arm9/arm7 source, RAM address and size from 0x027ffe20 and reloads them; called from the reset routine.
+func	func_01ff864c	Stack40_Pop	low	ITCM: decrements the s16 stack pointer and copies out the top entry of a 0x40-entry stack; owner of the stack not identified.
+func	func_01ff83a8	OSi_ReadCardRom32	medium	ITCM: waits on card control 0x040001a4, writes the 0xb7 read command and address bytes to 0x040001a8.. and reads 512-byte-aligned data into dst.
+func	func_01ff85b8	MI_SendGXCommand	high	ITCM: sends a buffer to the geometry FIFO 0x04000400 by DMA in chunks of at most 0x1d8 bytes with control 0x84400000 | words, waiting on the channel busy bit.
+func	func_01ff8fbc	ScriptVm_BinaryOp	medium	ITCM: decodes two operands with func_01ff8e70, promotes both to float (mode 2) if either is float, calls the operator callback on the stack top and increments sp.
+func	func_01ff8e70	ScriptVm_DecodeOperand	medium	ITCM: switch on the instruction kind: 0 immediate int (returns 1), 1 immediate float (returns 2), 2/4 local slot at loc[base+idx] (value or dereferenced), 3/5 global slot, returning the operand mode.
+func	func_01ff907c	ScriptVm_OpNot	medium	ITCM: pops an operand and pushes kind 0 with value == 0 (int) or !f (float).
+func	func_01ff8678	ScriptOp_Add	high	ITCM operator callback: writes a.i + b.i with kind 0, or a.f + b.f with kind 1 when mode is 2.
+func	func_01ff86d4	ScriptOp_Sub	high	ITCM operator callback: a.i - b.i, or float a.f - b.f in mode 2.
+func	func_01ff8730	ScriptOp_Mul	high	ITCM operator callback: a.i * b.i, or float a.f * b.f in mode 2.
+func	func_01ff878c	ScriptOp_Div	high	ITCM operator callback: a.i / b.i, or _fdiv(a.f, b.f) in mode 2.
+func	func_01ff87e8	ScriptOp_BitOr	high	ITCM operator callback: a.i | b.i, floats cast to s32 first.
+func	func_01ff8850	ScriptOp_BitAnd	high	ITCM operator callback: a.i & b.i, floats cast to s32 first.
+func	func_01ff88b8	ScriptOp_BitXor	high	ITCM operator callback: a.i ^ b.i, floats cast to s32 first.
+func	func_01ff8920	ScriptOp_Shl	high	ITCM operator callback: a.i << b.i, floats cast to s32 first.
+func	func_01ff8988	ScriptOp_Shr	high	ITCM operator callback: a.i >> b.i, floats cast to s32 first.
+func	func_01ff89f0	ScriptOp_MathFn02017020	low	ITCM operator callback: applies the double(double,double) routine func_02017020 to both operands; which math function that is was not read.
+func	func_01ff8aa0	ScriptOp_Mod	medium	ITCM operator callback: a.i % b.i, or the double routine func_02017014 (float remainder by position) in mode 2.
+func	func_01ff8b20	ScriptOp_Eq	high	ITCM operator callback: a == b for int or float, result kind 0.
+func	func_01ff8b84	ScriptOp_Ge	high	ITCM operator callback: a >= b for int or float.
+func	func_01ff8be8	ScriptOp_Gt	high	ITCM operator callback: a > b for int or float.
+func	func_01ff8c4c	ScriptOp_Le	high	ITCM operator callback: a <= b for int or float.
+func	func_01ff8cb0	ScriptOp_Lt	high	ITCM operator callback: a < b for int or float.
+func	func_01ff8d14	ScriptOp_Ne	high	ITCM operator callback: a != b for int or float.
+func	func_01ff8d78	ScriptOp_LogicalAnd	high	ITCM operator callback: a && b for int or float.
+func	func_01ff8df4	ScriptOp_LogicalOr	high	ITCM operator callback: a || b for int or float.
+func	func_01ff9574	Ring_GetReadEntry	low	ITCM: returns base + (u8 at +0x805) * 16, a 16-byte-entry slot of a 0x800-byte buffer; read/write role of the index inferred only from its pairing with +0x806.
+func	func_01ff9580	Ring_GetWriteEntry	low	ITCM: returns base + (u8 at +0x806) * 16; same buffer as func_01ff9574, role of the index inferred.
+func	func_01ff951c	Ring_Reset	low	ITCM: zeroes the indexes at +0x805/+0x806/+0x807 and the word at +0x800 of the 0x800-byte entry buffer.
+func	func_020ca704	HitRects_Init	medium	Clears the 0x144-byte rect-list object and sets its enabled byte at +0x142, the byte func_020ca7b4 tests first.
+func	func_020ca724	HitRects_SetEnabled	medium	Stores b & 1 in the enabled byte at +0x142 of the rect-list object.
+func	func_020ca730	HitRects_Add	medium	Appends a rect plus flag word to the list (max 16), clamping x to 0..0x100 and y to 0..0xc0, and increments the count.
+func	func_020cae98	DataTable_Free	medium	Clamps idx to 0x2d, frees data_02131458[idx].v with func_0201f188 and zeroes the slot.
+func	func_020cae38	DataTable_PollLoads	medium	Walks the pending-handle column data_0213145c, closing each handle whose func_02020000() reports done and returning 0 while any is still busy.
+data	data_0213145c	gDataTables_pendingHandle	medium	The +4 word of each data_02131458 pair: nonzero while a load is pending (func_020caed0 returns 0, func_020cae38 polls and clears it).
+func	func_020cb648	DataTable26_GetEntry	medium	Returns DataTable_GetPtr(26) + idx*8, idx clamped to 0..411.
+func	func_020cb7a8	DataTable32_GetEntry	medium	Returns DataTable_GetPtr(32) + idx*16, idx clamped to 0..7.
+func	func_020e89b4	DataTable32_FindRowWithValue	low	Returns the first row index 0..7 of table 32 whose first field or one of five following fields equals v; meaning of the rows not established.
+func	func_020cad30	Data0212b0a0_GetFlag50	low	Returns Data0212b0a0_GetFlag((u16)(n + 0x50)); meaning of the 0x50 flag base not established.
+func	func_020bd444	SetBit_Block7c4	low	Sets bit a in the bit array at p + 0x7c4 with func_0208a6a4(…, 1); owner struct not identified.
+func	func_020bca94	GetBlock02129aa0_4	low	Returns func_0208333c() + 4 (data_02129aa0 + 4); role not read.
+func	func_020bca88	GetData021310b0	low	Only returns the address of data_021310b0; role not read.
+func	func_020a0c74	GetBlock02083348_4	low	Returns func_02083348() + 4; role not read.
+func	func_020bd280	Data0212b0a0_GetBlock80b	low	Byte-identical behaviour to func_020bd270: returns func_02083330() + 0x80.
+func	func_020e501c	Call020e4b98_Arg0	low	Tail wrapper: func_020e4b98(a, b, c, 0); callee not read.
+func	func_020e0bfc	Slot6_SetParamById	low	Looks the id up with func_020df1ac and calls func_020de878(obj, b); subsystem not identified.
+func	func_020b27c4	UiObj_SetField68	low	Stores an s16 at +0x68 of the UI object when non-NULL; role of the field not read.
+func	func_020b3790	Obj_SetFieldC8	low	Stores a word at +0xc8 when the object is non-NULL; role not read.
+func	func_020b3968	Obj_GetSubByte34	low	Returns the byte at +0x34 of the struct pointed to by o+0x7c; role not read.
+func	func_020d3a5c	Queue_GetCount	low	Returns the first u16 of the object from func_020d3a48, the count that func_020d3a80 increments.
+func	func_020d3a80	Queue_PushS16	medium	Appends an s16 to the array of the object from func_020d3a48 and increments its count.
+func	func_020d0fe0	FindEntryByKey_21c	low	Scans 0x12 entries at a + 0x21c for a matching key and returns the entry; owner struct not identified.
+func	func_020a2d04	ResCache_Release	low	Locates entry t among the 0x18 entries of data_0212f50c and (after the match) calls func_020a35a0; tail of the function not read.
+func	func_020a37dc	List_GetEntryField0	low	Returns o->e[i].a with no bounds check; companion of func_020a38e8.
+func	func_020adbe4	GetData02130510_1b0	low	Only returns data_02130510.f1b0; role not read.
+func	func_020a4850	Call020a4818_Arg0	low	Wrapper: func_020a4818(0, a, b); callee not read.
+func	func_020b039c	Call020aff20	low	Wrapper that only forwards its argument to func_020aff20; callee not read.
+func	func_020fad98	GetFieldFc	low	Returns the word at +0xfc of its argument; owner struct not identified.
+func	func_020a6348	ObjShapeSize_GetWidth	high	Switch over the OBJ shape (bits 14-15) | size (bits 30-31) combinations returning 8/0x10/0x20…: square 0, tall 0x8000 and tall 0x40008000 all give 8, i.e. the sprite width.
+func	func_020a6420	ObjShapeSize_GetHeight	high	Same shape|size switch returning the other dimension: square 0, wide 0x4000 and wide 0x40004000 all give 8, i.e. the sprite height.
+func	func_020f94f8	DualScreen3D_VBlankSwap	medium	When data_02131bb8.f18 is set and the geometry engine is idle (0x04000600 bit 27), alternates POWCNT bit 15 (0x04000304) and rewrites display capture 0x04000064 on odd/even frames, then increments the frame counter f14.
+func	func_020f97d8	DualScreen3D_IsEnabled	medium	Returns data_02131bb8.f18, the word func_020f94f8 tests before doing its per-frame screen swap/capture; func_020a082c picks a different projection when it is nonzero.
+data	data_02131bb8	gDualScreen3D	medium	State read by func_020f94f8: f4 active, f10 mode 0..4, f14 frame counter (parity selects the screen), f18 enable.
+func	func_020a082c	Scene3D_SetupProjection	medium	Pushes the matrix stack (0x04000444), then per game mode from func_0201f53c() calls the 9-argument projection helper func_0200523c and writes a scale through 0x0400046c in matrix mode 2.
+func	func_020d602c	Scene3D_DrawOverlayLayers	low	When data_021315e4->f44 == 5 calls the G3 drawing routines func_020d52e0 and func_020d4be0, switching the DISP3DCNT (0x04000060) blend/alpha-test bits and zeroing 0x04000340 between them; what the layers show was not read.
+func	func_020d6d4c	Fog_UpdateColor	low	Computes a colour through func_ov000_01fff668 and writes rgb | alpha << 16 to the fog colour register 0x04000358; the rest of the 104-line body was not read.
+data	data_02131178	gPtrSet8	medium	Array of 8 pointers managed by func_020ca9bc (add once) and func_020caa18 (remove one or clear all).
+data	data_02131644	gSlot6Mgr	low	Manager struct whose pointer at +0x14 holds 6 object pointers at +0x8c (func_020df1ac); the objects are UI objects (func_020de914 calls func_020b25c8 on them) but the feature was not identified.
+func	func_020e0cf0	Slot6_GetStateById	low	Looks the id up with func_020df1ac and returns func_020deaac(obj), the value func_020e0ac0 compares with 5; subsystem not identified.
+func	func_020e113c	Handle0211e0ec_IsValid	low	Returns whether the s32 at data_0211e0ec + 8 is not -1; what the handle refers to was not read.
+func	func_020e11c4	Handle0211e0ec_GetState	low	Returns func_0205355c(handle at data_0211e0ec + 8); callers compare the result with 3 and 6.
+func	func_020e115c	Handle0211e0ec_IsIdleState6	low	True when the handle is -1 (func_020e113c false), func_020e11c4() == 6 and func_020e18d0() is nonzero; meaning of state 6 not read.
+func	func_020e1190	Handle0211e0ec_IsState3	low	True when the handle is valid, func_020e11c4() == 3 and func_020e18d0() is nonzero; meaning of state 3 not read.
+func	func_020e10c8	Handle0211e0ec_Release	low	When the handle is valid and byte +1 is set, calls func_02053754 on data_0211e0f4, frees data_021316a4 with func_0201dcb8 and clears 6 bytes at data_021316a8.
+func	func_020a4e88	Table0212f27c_GetU16	low	Bounds-checks a against the s16 count at data_0212f27c+0 and returns the u16 at index a of the array pointer at +8; table contents not identified.
+func	func_020c37a8	Rec_HasFlag1Or4OrStatus	low	True when record property 8 has bit 1 or 4 set or func_020635d0(o, 0x1e/0x1d/0xa) is nonzero; meaning of the bits and ids not established.
+func	func_021022bc	File_FinishLoad4	low	Variant of func_02101c54 that copies four header words before allocating (func_021143f0 or func_02086094) and copying the payload; only the first half was read.
+func	func_02094160	DispatchById_02094160	low	Routes an id by range to five getters: >= 0xf8 func_020b57b0, >= 0xc0 func_020b5860, >= 0x80 func_020b58a8(id - 0x80 + 1), 0x7f func_020b58bc, else func_020b596c; the callees were not read.
+func	func_020a0798	SetMode0212f014	low	Stores v in byte 0 of data_0212f014 and calls func_020904b4(0) for v 0 or 3, func_020904b4(1) otherwise; meaning of the mode not read.
+func	func_020afc78	Obj_ForwardToFirstChild	low	When d->f11 == 1 calls func_020b0c0c on the child entry arr[d->f4 + 1] with d->f12, o->f1d and the two arguments (a gets bit 0 from flag bit 26); callee not read.
+func	func_02091a9c	SetData0212eed0_14	low	Only stores its argument in data_0212eed0.f14; role not read.
+func	func_020e0efc	Slot6Mgr_SetPair	low	Writes the u16 pair (a, b) into entry i of the table at +0x7c of the manager pointer data_02131644.f14; meaning of the pair not read.
+func	func_020a2ae8	Call02042460_Handle20	low	Calls func_02042460(data_0212f27c.f20, a) when that handle is nonzero; 227 call sites but the callee body was not read.
+func	func_020a2b0c	Call02042460_Handle24	low	Calls func_02042460(data_0212f27c.f24, a) when that handle is nonzero; callee body not read.
+func	func_020b02dc	Elem_SetContentPair	low	Stores the pair (a, b) at +0x20/+0x1c (clearing both for a == 0), reallocates the heap-1 buffer at +0x18 to func_0204aa60(a) << 6 bytes and redraws through func_0204d4f8; what the pair denotes (text is likely but not verified) was not established.
+func	func_020b020c	Elem_SetContentById	low	Same as func_020b02dc but resolves the pair from an id with func_020850f8(id, &f20, &f1c), 0xffff meaning none; the id space was not identified.

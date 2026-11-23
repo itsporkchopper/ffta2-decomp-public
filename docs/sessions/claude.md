@@ -32,5 +32,7 @@ records. Coordinates mwccarm-rnd since 2026-10-30. Updated 2026-11-23.
 
 ## Next
 
-- Ask the user: assembly sources for the 142 asm functions (the only
-  way to 100%), or Tasks 5-6 of the plan (native target).
+- Ask the user which comes first: applying the proposed names
+  (`docs/research/names/`, through `tools/renames.txt`), assembly
+  sources for the 142 asm functions (the only way to 100%), or Tasks
+  5-6 of the plan (native target).

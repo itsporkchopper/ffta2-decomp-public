@@ -59,6 +59,9 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
   aliases, overlap queries, section-base scan), `renumber.py` (is the
   colour model exact; vreg renumberings that give the ROM's registers;
   the ordering spec to write source against).
+- Naming: 707 proposed names for functions, globals and the overlays
+  (what each overlay is) in `docs/research/names/` (README there).
+  Proposals only, nothing applied to `config/` or `src/`.
 - Not done: a first-schedule what-if (reordered statements, moved cut)
   in `blockmodel.py`; `match.py add` for a file with data sections.
 - Codex A, Codex B and mwccarm-rnd stay paused until the user resumes

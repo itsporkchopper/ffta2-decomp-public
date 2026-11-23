@@ -1,0 +1,225 @@
+kind	symbol	proposed_name	confidence	evidence
+func	func_02011d18	abs	high	C source: returns -x when x<0 (MSL abs), 160 refs
+func	func_02006be8	OS_SPrintf	high	C source: variadic (buf, fmt, ...) builds va_list and tail-calls the va version func_02006c10
+func	func_020021a8	MTX_Concat44	high	C source: 4x4 fx32 matrix product with >>12, uses a temp when dst==b
+func	func_02017378	__str2dec	high	C source: fills MSL decimal {sign,exp,sig.length,sig.text} from digit string with round-half handling
+func	func_02008e98	OS_Terminate	high	C source: infinite loop of func_02008b2c (disable irq) then func_02008ea8 (halt)
+func	func_02002cc0	FX_ModS32	high	C source: DIVCNT(0x04000280)=0, numer/denom written, waits busy, returns DIVREM_RESULT 0x040002a8
+func	func_02002c84	FX_DivS32	high	C source: DIVCNT(0x04000280)=0, numer/denom written, waits busy, returns DIV_RESULT 0x040002a0
+func	func_020072d4	OS_SleepThread	high	C source: irq off, current thread ->queue=q and inserted into q, state=0 (waiting), reschedule, irq restore
+func	func_02007324	OS_WakeupThread	high	C source: irq off, pops every thread from queue setting state=1 (ready) and clearing queue/link, reschedule
+func	func_0200738c	OS_WakeupThreadDirect	high	C source: irq off, thread->state=1, reschedule, irq restore
+func	func_02006e24	OSi_RescheduleThread	medium	called after every thread state change in OS_SleepThread/OS_WakeupThread/OS_WakeupThreadDirect sources
+func	func_02006c4c	OSi_InsertThreadToQueue	medium	called as (queue, currentThread) from OS_SleepThread source
+func	func_02006cc4	OSi_RemoveLinkFromQueue	medium	called in OS_WakeupThread source loop to pop the head thread of a thread queue; body not read
+func	func_02009d74	PushCommand_impl	high	C source: allocs SND command (func_02009ffc(1)), stores id + 4 args at [1..5], pushes it (func_0200a084)
+func	func_02009ffc	SND_AllocCommand	medium	called with flag 1 (block) and returns a 6-word command packet in PushCommand_impl source
+func	func_0200a084	SND_PushCommand	medium	receives the filled command packet in PushCommand_impl source
+func	func_0200a0bc	SND_FlushCommand	high	C source: flags&1 blocking, waits while pending count>=8, sends reserve list via PXI fifo func_0200ac9c
+func	func_02009eec	SND_RecvCommandReply	high	C source: flags&1 blocks with OS_SpinWait(100) until finished tag changes, then returns the head of the wait list
+func	func_0200a618	SNDi_GetFinishedCommandTag	medium	compared against the stored current tag in SND_RecvCommandReply source
+func	func_02008b9c	OS_SpinWait	high	asm: subs r0,#4; bhs self; bx lr; called with 100 in SND_RecvCommandReply wait loop
+func	func_02002d30	VEC_Subtract	high	C source: r = a - b on three fx32 components
+func	func_02003124	VEC_Distance	high	C source: 64-bit sum of squared deltas written to SQRT_PARAM 0x040002b8, returns (SQRT_RESULT+1)>>1
+func	func_0200ae98	FSi_TranslateCommand	high	C source: marks archive 0x100/0x200, calls user proc if mask bit set else table data_021193bc[cmd], handles result 8 -> clear mask
+func	func_0200ae3c	FSi_ReleaseCommand	medium	called as (file, result) from FSi_TranslateCommand source on completion
+func	func_0200ac9c	PXI_SendWordByFifo	high	C source: packs tag:5/err:1/data:26, checks FIFO_CNT 0x04000184 error/full bits, writes SEND_FIFO 0x04000188, returns 0/-1/-2
+func	func_0200ac2c	PXI_SetFifoRecvCallback	high	C source: stores callback in table[tag] and sets/clears bit tag in shared work 0x027ffc00+0x388
+func	func_02004bac	G3_LoadMtx44	high	C source: writes opcode 0x16 (MTX_LOAD_4x4) to GXFIFO 0x04000400 then sends the 64-byte matrix
+func	func_02006440	GX_SendFifo64B	medium	receives the MtxFx44 pointer right after the GXFIFO opcode write in G3_LoadMtx44 source
+func	func_02002018	MTX_ScaleApply44	high	C source: rows 0-2 of a 4x4 scaled by x,y,z (>>12), row 3 copied when src!=dst
+func	func_0201a864	NNS_FndGetNextListObject	high	C source: returns list->head when obj==0 else link at obj+list->offset ->next
+func	func_0200f12c	RTCi_BCD2HEX	medium	C source: validates 8 BCD nibbles (<10) and converts to binary; matches RTC convert helper
+func	func_02004774	G2S_GetBG2ScrPtr	high	C source: sub DISPCNT 0x04001000 bg mode + BG2CNT 0x0400100c screen base (<<11, or <<14 for mode 5 bitmap) in 0x06200000
+func	func_02009034	MI_DmaCopy16	high	C source: checks src, waits DMAxCNT busy bit, sets (size>>1)|0x80000000 via ITCM helper, waits again
+func	func_02008f44	MI_DmaCopy32	high	C source: same as MI_DmaCopy16 with (size>>2)|0x84000000 (32-bit immediate)
+func	func_02009364	MIi_CheckDma0SourceAddress	high	C source: only for dmaNo 0, computes src end by direction mode and terminates if the range is in main RAM/0x04000000+
+func	func_01ff84c0	MIi_DmaSetParams_wait	medium	ITCM helper called as (dmaNo, src, dest, ctrl) by the synchronous MI_DmaCopy16/32 sources between busy waits
+func	func_02003690	GX_VRAMCNT_SetLCDC_	medium	C source: for each bank bit writes 0x80 (enable, LCDC mode) to VRAMCNT_A..I 0x04000240-0x04000249
+func	func_0200c470	FS_CloseFile	high	C source: sends command 8 (CLOSEFILE), then arc=NULL, command=0xe (INVALID), clears IS_FILE|IS_DIR 0x30
+func	func_0200bd48	FSi_SendCommand	medium	called as (file, 8) by FS_CloseFile source and returns BOOL
+func	func_0200523c	G3i_OrthoW_	high	C source: builds ortho matrix via func_02002958 (7 params + mtx), if draw sets MTX_MODE 0x04000440=0 and loads it
+func	func_02009594	MI_CpuFill8	high	asm: (dest, data, size) byte fill with odd-address ldrh/strh fixups then 32-bit word loop; 952 refs
+func	func_02009650	MI_CpuCopy8	high	asm: (src, dest, size) byte copy with odd/misaligned halfword paths; 434 refs
+func	func_02008b2c	OS_DisableInterrupts	high	asm: mrs cpsr, orr #0x80, msr cpsr_c, returns old I bit
+func	func_02008b40	OS_RestoreInterrupts	high	asm: mrs cpsr, bic #0x80, orr r0, msr cpsr_c, returns old I bit
+func	func_02007b44	DC_InvalidateRange	high	asm: loop mcr p15,0,r0,c7,c6,1 over 32-byte lines for (addr, size)
+func	func_02007b7c	DC_FlushRange	high	asm: loop mcr p15 c7,c10,4 (wait write buffer) + c7,c14,1 (clean+invalidate) over 32-byte lines
+func	func_02007b60	DC_StoreRange	high	asm: loop mcr p15,0,r0,c7,c10,1 (clean data cache line) over 32-byte lines
+func	func_020093e0	MIi_CpuCopy16	high	asm: (src, dest, size) ldrh/strh loop stepping 2
+func	func_02009430	MIi_CpuCopy32	high	asm: (src, dest, size) ldm/stm one-word loop until dest end
+func	func_02009414	MIi_CpuClear32	high	asm: (data, dest, size) stm r1!,{r0} loop until dest+size
+func	func_02009458	MIi_CpuClearFast	high	asm: (data, dest, size) stores 8 copies per 32-byte block via stm then word tail
+func	func_02001ec0	MTX_Identity44_	high	asm: writes 16 words with 0x1000 on the diagonal and 0 elsewhere
+func	func_02017f20	_dfix	high	asm: double (r0:r1) to s32, exponent bias constant 0x41e, saturates to 0x7fffffff/0x80000000
+func	func_02002c5c	FX_DivAsync	high	asm: DIVCNT 0x04000280=1 (64/32), numer = a<<32, denom = b, no wait
+func	func_02002bc8	FX_GetDivResult	high	asm: waits DIVCNT busy bit, reads 64-bit DIV_RESULT 0x040002a0, rounds (+0x80000) and shifts >>20
+func	func_02002b60	FX_Div	high	C source: FX_DivAsync(a, b) then returns FX_GetDivResult(); 71 refs
+func	func_02008ea8	OS_Halt	high	asm: mcr p15,0,r0,c7,c0,4 (wait for interrupt) with r0=0
+func	func_02006c10	OS_VSPrintf	high	asm: tail-calls func_02006c28(buf, 0x7fffffff, fmt, va)
+func	func_02006c28	OS_VSNPrintf	medium	target of OS_VSPrintf with inserted size 0x7fffffff (dst, len, fmt, va)
+func	func_020110d0	MATH_QSort	high	asm: (head, num, width, comp, stackBuf); allocs clz-sized stack when buf NULL, calls comp via blx, byte swap loop
+func	func_02004430	disableBankForX_	high	C source: reads+clears a GXState bank field, writes 0 to VRAMCNT regs for each bit, unlocks VRAM with lock id data_0211e8e2
+func	func_02004300	resetBankForX_	high	C source: reads+clears a GXState bank field, ORs it into lcdc state data_0211e8e4 and sets those banks to LCDC
+func	func_020040c8	GX_SetBankForLCDC	high	C source: gGXState.lcdc |= mask then writes VRAMCNT LCDC mode for the mask
+func	func_02008e10	OSi_UnlockVram	medium	called as ((u16)bank, lockId) by disableBankForX_ source
+data	data_0211e8e4	gGXState	high	u16 array of VRAM bank assignments: [0] lcdc OR-accumulated, [4] tex, [9] sub_bg, [10] sub_obj written by the GX_SetBankFor* sources
+data	data_0211e8e2	GXi_VRamLockId	medium	u16 passed as lock id to the VRAM unlock call in disableBankForX_
+func	func_02003584	GX_SetGraphicsMode	high	C source: stores dispMode in data_0211e8e0, writes DISPCNT 0x04000000 dispMode<<16 | bgMode | bg0_2d3d<<3 gated by display-on flag
+data	data_0211e8e0	sDispMode	medium	u16 saved display mode written by GX_SetGraphicsMode source
+data	data_0211b980	sIsDispOn	medium	u16 flag gating the dispMode bits in GX_SetGraphicsMode source (s32 at +4 is the GX DMA id)
+data	data_0211b984	GXi_DmaId	high	s32 compared to -1 then used as the DMA channel in GXS_LoadOAM source
+func	func_020054d8	GXS_LoadOAM	high	C source: copies (src, 0x07000400+offset, size) by DMA32 when dma id != -1 and size > 0x30 else MIi_CpuCopy32
+func	func_0201a804	NNS_FndRemoveListObject	high	C source: unlinks obj from list via link at obj+offset, fixing head/tail
+func	func_0201a6fc	NNS_FndAppendListObject	high	C source: if empty sets first object else links after tail
+func	func_0201a6d0	SetFirstObject	medium	called by NNS_FndAppendListObject source when list head is NULL
+func	func_0201a6b8	NNS_FndInitList	high	C source: head=tail=NULL, count=0, offset=arg
+func	func_02014120	strcmp	high	C source: byte compare then word-aligned compare of two C strings returning difference
+func	func_020140f0	strcat	high	C source: seeks to dst terminator then copies src including NUL, returns dst
+func	func_02013f5c	sprintf	high	C source: variadic (buf, fmt, ...) calling func_02013ef4(buf, -1, fmt, ap)
+func	func_02013ef4	vsnprintf	medium	called as (buf, size=-1, fmt, ap) from sprintf source
+func	func_02014270	strstr	high	C source: returns s when needle empty, scans for first char then compares remainder
+func	func_02013fbc	strlen	high	C source: counts bytes until NUL
+func	func_02011e04	memcpy	medium	C source: byte copy of n bytes returning dst; MSL placement next to abs, could be __copy helper
+func	func_02009264	MI_StopDma	high	C source: irq off, clears DMAxCNT_H timing bits 0x3a00 and enable 0x8000, for ch0 writes dummy 0x81400001
+func	func_020091fc	MI_WaitDma	high	C source: irq off, spins on DMAxCNT busy bit, ch0 dummy write 0x81400001
+func	func_02009164	MI_DmaCopy32Async	high	C source: (dmaNo, src, dest, size, callback, arg); enters DMA callback and sets ctrl (size>>2)|0xc4000000 (irq) or 0x84000000
+func	func_0200667c	OSi_EnterDmaCallback	medium	called as (dmaNo, callback, arg) only when callback != NULL in MI_DmaCopy32Async source; body not read
+func	func_01ff8480	MIi_DmaSetParams	medium	ITCM helper called as (dmaNo, src, dest, ctrl) by MI_DmaCopy32Async source
+func	func_0200c56c	FS_ReadFile	medium	C source: forwards (file, dst, len) to func_0200c2b4 with 4th arg 0 (async=FALSE)
+func	func_0200c2b4	FSi_ReadFileCore	medium	4-arg core called by FS_ReadFile wrapper with trailing async flag
+func	func_0200c148	FS_InitFile	high	C source: zeroes link/arc/stat fields and sets command = 0xe (FS_COMMAND_INVALID)
+func	func_0200ac78	PXI_IsCallbackReady	high	C source: tests bit tag of shared work (0x027ffc00+0x388)[proc]
+func	func_0200a2e4	SND_GetCurrentCommandTag	high	C source: irq off, returns current tag or finished-tag field depending on reserve list being empty
+func	func_0200a278	SND_WaitForCommandProc	high	C source: checks tag finished, drains replies, requests command proc, then blocks on SND_RecvCommandReply(1)
+func	func_0200a310	SND_IsFinishedCommandTag	medium	predicate on a tag polled by SND_WaitForCommandProc source
+func	func_0200a478	RequestCommandProc	medium	called between reply polls in SND_WaitForCommandProc and at end of SND_FlushCommand
+data	data_0211ed80	sSndCommandWork	low	struct of SND command statics (free list, current tag, reserve list head/tail, wait list, counts) used by SND_FlushCommand/RecvCommandReply; SDK has separate statics
+data	data_0211eda4	sWaitingCommandListQueue	medium	array indexed by read position returning SNDCommand* in SND_RecvCommandReply source
+func	func_020030c8	VEC_MultAdd	high	C source: dst = v2 + (a * v1 >> 12) per component, (a, v1, v2, dst)
+func	func_02002f9c	VEC_Fx16Normalize	high	C source: s16 vector, DIV 0x1000000<<32 / len2 and SQRT of len2<<2 via 0x04000280/0x040002b0, scales components
+func	func_02002e84	VEC_Normalize	high	C source: fx32 vector, same hardware div+sqrt reciprocal-length normalisation
+func	func_02002e24	VEC_Mag	high	C source: 64-bit sum of squares << 2 to SQRT_PARAM, returns (result+1)>>1
+func	func_0200157c	MTX_Identity43_	high	asm: writes 12 words with 0x1000 at indices 0,4,8
+func	func_02000c90	MTX_Scale22_	high	thumb asm: m[0]=x, m[1]=m[2]=0, m[3]=y
+func	func_02001650	MTX_Scale43_	high	thumb asm: 12 words, m[0]=x, m[4]=y, m[8]=z, rest 0
+func	func_02002160	MTX_RotY44_	high	C source: (mtx, sin, cos) sets m[0]=m[10]=cos, m[8]=sin, m[2]=-sin, m[5]=m[15]=0x1000
+func	func_02004f78	G3X_GetClipMtx	high	C source: returns -1 if GXSTAT 0x04000600 busy bit 27 else copies CLIPMTX_RESULT 0x04000640 to dst, returns 0
+func	func_02009568	MI_Copy64B	high	asm: ldm/stm of 4x3 words then 4 words = 16 words (64 bytes), (src, dest); used by G3X_GetClipMtx
+func	func_020035ec	GXS_SetGraphicsMode	high	C source: sub DISPCNT 0x04001000 low 3 bits (bg mode) replaced
+func	func_0200467c	G2S_GetBG0ScrPtr	high	C source: sub BG0CNT 0x04001008 screen base field -> 0x06200000 + (base<<11)
+func	func_020113c0	string_put_char	medium	C source: {len, ptr} dst_string: writes c if len>0, decrements, advances ptr (STD_TVSNPrintf helper)
+func	func_020113f0	string_fill_char	medium	C source: fills min(len,n) copies of c into dst_string and advances ptr by n (STD_TVSNPrintf helper)
+func	func_02007f74	OS_SetArenaLo	high	C source: ((u32*)0x027ffda0)[id] = v (HW arena lo table)
+func	func_02007f60	OS_SetArenaHi	high	C source: ((u32*)0x027ffdc4)[id] = v (HW arena hi table)
+func	func_02007eb8	OS_GetInitArenaLo	high	C source: switch on arena id returning fixed low addresses (main 0x02143e20, DTCM, shared 0x027ff000, wram 0x037f8000)
+func	func_02007dd4	OS_GetInitArenaHi	high	C source: switch on arena id returning high addresses (main 0x023e0000, mainEx 0x02700000, ITCM 0x02000000, DTCM minus irq/sys stack)
+func	func_02006738	OS_EnableIrqMask	high	C source: IME 0x04000208 saved/cleared, IE 0x04000210 |= mask, returns previous IE
+func	func_02006768	OS_DisableIrqMask	high	C source: IME saved/cleared, IE &= ~mask, returns previous IE
+func	func_020064d4	OSi_IrqCallback	high	C source: takes+clears callback from table[index], calls it with arg, sets irq check flag bit at DTCM 0x027e3ff8
+data	data_0211e93c	OSi_IrqCallbackInfo	high	12-byte {func, enable, arg} table indexed by OSi_IrqCallback source
+data	data_0211b988	OSi_IrqCallbackInfoIndex	high	u16 table mapping callback index to irq bit number in OSi_IrqCallback source
+func	func_02002b70	FX_Sqrt	high	C source: returns 0 for x<=0, else SQRTCNT=1, param = x<<32, returns the result getter
+func	func_02002c30	FX_GetSqrtResult	medium	tail of FX_Sqrt source returning the hardware sqrt result
+func	func_02008634	OS_GetTick	high	C source: irq off, reads TM0CNT 0x04000100 and 48-bit tick counter, +1 if IF timer0 pending and count not wrapped, returns (hi<<16)|cnt
+func	func_020052a0	G3i_LookAt_	high	C source: builds 4x3 via func_02001db8(camPos, camUp, target, mtx), if draw sets MTX_MODE=2 and loads 4x3
+func	func_02001db8	MTX_LookAt	medium	called as (3 vec ptrs, Mtx43 out) by G3i_LookAt_ source
+func	func_02004bc8	G3_LoadMtx43	high	C source: writes opcode 0x17 (MTX_LOAD_4x3) to GXFIFO 0x04000400 then sends the 48-byte matrix
+func	func_02002958	MTX_OrthoW	high	C source: (t,b,l,r,n,f,scaleW,mtx) hardware reciprocals of r-l, t-b, n-f; m[15]=scaleW, m[11]=0 (ortho, not frustum)
+func	func_0200e610	PMi_SendPxiData	medium	C source: loops PXI_SendWordByFifo(tag 8 = PM, data, 0) until it returns 0
+func	func_02009b4c	SND_StopTimer	high	C source: for each of 8 alarm bits calls func_0200a558(i), then pushes command 0xd (STOP_TIMER) with 4 args
+func	func_0200a558	SNDi_IncAlarmId	medium	called per set alarm bit before the STOP_TIMER command in SND_StopTimer source
+func	func_02007ba0	DC_WaitWriteBufferEmpty	high	asm: mcr p15,0,r0,c7,c10,4 with r0=0
+func	func_02006b38	OS_GetLockID	medium	asm: clz scan of two 32-bit flag words allocating an id starting at 0x40
+func	func_02006ba0	OS_ReleaseLockID	medium	asm: id-0x40 (or -0x60 for second word) selects bit 0x80000000>>n in the lock id flag words
+func	func_02004be4	G3_MultMtx44	high	C source: writes opcode 0x18 (MTX_MULT_4x4) to GXFIFO then sends 64-byte matrix
+func	func_020031a0	FX_Atan2Idx	high	C source: octant selection on signs/magnitudes of (y, x), FX_Div then s16 table lookup, returns u16 angle
+data	data_02118774	FX_AtanIdxTable_	medium	const s16 table indexed by the quotient in FX_Atan2Idx source
+func	func_0200b138	FSi_SeekDirDirect	low	C source: sets file flag 4, copies arc base to dir pos, index=v, runs command 2 (SEEKDIR) via FSi_TranslateCommand; exact SDK name unverified
+data	data_021193bc	fsi_default_command_table	medium	table of command handlers indexed by command id in FSi_TranslateCommand source
+data	data_021208c8	FifoRecvCallbackTable	high	callback array indexed by fifo tag in PXI_SetFifoRecvCallback source
+func	func_0201a87c	NNS_FndGetPrevListObject	high	C source: returns list->tail when obj==0 else link at obj+offset ->prev
+func	func_0201aa50	InitMBlock	medium	C source: (region, signature) builds an exp-heap block header {magic, attr, size, prev, next} at region start
+func	func_0201aa20	AppendMBlock	medium	C source: (list, block, prev) inserts a block with prev/next at +8/+0xc into a head/tail list
+func	func_0201a9f8	RemoveMBlock	medium	C source: (list, block) unlinks a block with prev/next at +8/+0xc from a head/tail list
+func	func_0200c3b8	FS_OpenFileFast	medium	C source: takes file + {arc, file_id} by value, fails when arc is NULL, stores id at file+0x30 and sends a command
+func	func_0200b078	FSi_ReadTable	low	C source: {arc, pos} param: sets arc flag 0x200, calls arc table-read callback (arc, dst, pos, len) and sleeps on async result; name from memory
+func	func_02009df0	SNDi_LockMutex	medium	C source: func_02007974(&data_0211ed4c) one-liner paired with the unlock at 0x02009e04
+func	func_02009e04	SNDi_UnlockMutex	medium	C source: func_020079f8(&data_0211ed4c) one-liner
+func	func_02007974	OS_LockMutex	medium	takes &sndMutex in SNDi_LockMutex wrapper; lies in the OS thread/mutex address block
+func	func_020079f8	OS_UnlockMutex	medium	takes &sndMutex in SNDi_UnlockMutex wrapper
+data	data_0211ed4c	sSndMutex	medium	only argument of the SND lock/unlock wrappers
+func	func_020097d8	MI_UncompressLZ8	medium	asm: reads 32-bit header, size = header>>8, per flag byte tests 8 bits from 0x80 (LZ77 loop)
+func	func_020086d4	OSi_SetTimer	high	C source: OS_GetTick, TM1CNT 0x04000106=0, delta = alarm->fire - now, installs timer-1 callback and enables its irq
+func	func_020066c4	OSi_EnterTimerCallback	medium	called as (timerNo=1, handler, arg=0) in OSi_SetTimer source
+func	func_020089d0	OSi_AlarmHandler	medium	handler installed for timer 1 by OSi_SetTimer source
+func	func_0200670c	OS_SetIrqMask	high	C source: IME saved/cleared, IE 0x04000210 = mask, returns previous IE
+func	func_020065f4	OS_SetIrqFunction	high	C source: loops 22 irq bits; DMA (8-11) and timer (3-6) bits go to OSi_IrqCallbackInfo, others to the DTCM irq table
+func	func_02005588	GXS_LoadOBJ	high	C source: copies (src, 0x06600000+offset, size) by DMA32 if size>0x30 else MIi_CpuCopy32
+func	func_0200542c	GXS_LoadOBJPltt	high	C source: copies (src, 0x05000600+offset, size) by DMA16 if size>0x1c else MIi_CpuCopy16
+func	func_020050fc	G3X_GetPositionTestResult	high	C source: -1 if GXSTAT 0x04000600 bit0 busy else reads POS_RESULT 0x04000620..0x0400062c into vec and w
+func	func_02004fd4	G3X_SetClearColor	high	C source: CLEAR_COLOR 0x04000350 = rgb | alpha<<16 | polyID<<24 | fog 0x8000, CLEAR_DEPTH 0x04000354 = depth
+func	func_02004c00	G3_MultMtx43	high	C source: opcode 0x19 (MTX_MULT_4x3) to GXFIFO then 48-byte send
+func	func_0200641c	GX_SendFifo48B	medium	receives the Mtx43 pointer after the opcode write in G3_LoadMtx43/G3_MultMtx43 sources
+func	func_02004190	GX_SetBankForSubOBJ	high	C source: updates gGXState[10], VRAMCNT_D 0x04000243=0x84 or VRAMCNT_I 0x04000249=0x82 (sub OBJ mappings)
+func	func_020040e8	GX_SetBankForSubBG	high	C source: updates gGXState[9] with cases 4 (C), 0x80 (H), 0x180 (H+I)
+func	func_02003cd4	GX_SetBankForTex	high	C source: updates gGXState[4], toggles DISP3DCNT 0x04000060 texture bits, writes VRAMCNT_A.. = 0x83 (texture slot)
+func	func_02002cfc	VEC_Add	high	C source: r = a + b on three fx32 components
+func	func_02001668	MTX_ScaleApply43	high	C source: calls the 3x3 scale-apply then copies translation row src[9..11]
+func	func_02000dc0	MTX_ScaleApply33	medium	called as (src, dst, x, y, z) for the 3x3 part by MTX_ScaleApply43 source
+func	func_02000e80	MTX_RotZ33_	high	thumb asm: m[0]=cos, m[1]=sin, m[3]=-sin, m[4]=cos, m[8]=0x1000, rest 0
+func	func_02000dac	MTX_Scale33_	high	thumb asm: 9 words, m[0]=x, m[4]=y, m[8]=z, rest 0
+func	func_02016b14	fabs	high	C source: clears sign bit of the high word of a double
+func	func_02009b24	SND_StartTimer	high	C source: pushes SND command 0xc (START_TIMER) with 4 mask/flag args
+func	func_02009544	MI_Copy48B	high	asm: four ldm/stm of 3 words = 12 words (48 bytes), (src, dest)
+func	func_02009528	MI_Copy36B	medium	called as (src, dst) to copy the 3x3 part when src!=dst in MTX_TransApply43 source
+func	func_020093b8	MIi_CpuClear16	high	asm: (data, dest, size) strh loop stepping 2
+func	func_02008ec4	MI_DmaFill32	medium	C source: (dmaNo, dest, data, size), returns on size 0, waits DMAxCNT busy then sets up fill under irq lock
+func	func_02008d34	OS_GetMacAddress	high	C source: MI_CpuCopy8(0x027ffcf4, dst, 6) from shared system work
+func	func_020073dc	OS_RescheduleThread	high	C source: irq off, OSi_RescheduleThread, irq restore
+func	func_02006798	OS_ResetRequestIrqMask	high	C source: IME saved/cleared, writes mask to IF 0x04000214, returns previous IF
+func	func_020057c0	GXS_LoadBG2Scr	high	C source: base = G2S_GetBG2ScrPtr(), copies (src, base+offset, size) by DMA16 if size>0x1c else MIi_CpuCopy16
+func	func_02004b84	G2x_SetBlendBrightness_	high	C source: (BLDCNT ptr, plane, brightness): negative -> plane|0xc0 and BLDY=-b, else plane|0x80 and BLDY=b
+func	func_02004b68	G2x_SetBlendAlpha_	high	C source: writes (plane1|0x40) | plane2<<8 | (ev1 | ev2<<8)<<16 to BLDCNT/BLDALPHA pair
+func	func_02004a70	G2S_GetBG3CharPtr	high	C source: sub BG3CNT 0x0400100e char base (bits 2-5)<<14 + 0x06200000, NULL for bitmap modes
+func	func_020049d8	G2S_GetBG2CharPtr	high	C source: sub BG2CNT 0x0400100c char base <<14 + 0x06200000, NULL for bitmap
+func	func_02004914	G2S_GetBG0CharPtr	high	C source: sub BG0CNT 0x04001008 char base <<14 + 0x06200000
+func	func_0200486c	G2S_GetBG3ScrPtr	high	C source: sub DISPCNT mode switch + BG3CNT 0x0400100e screen base
+func	func_020045bc	GX_DisableBankForLCDC	high	C source: disableBankForX_(&gGXState.lcdc)
+func	func_02002d64	VEC_DotProduct	high	C source: 64-bit sum of products of two VecFx32, +0x800 >> 12
+func	func_02002ba4	FX_GetDivResultFx64c	high	C source: waits DIVCNT busy, returns raw 64-bit DIV_RESULT 0x040002a0
+func	func_0200213c	MTX_RotX44_	high	C source: (mtx, sin, cos) sets m[5]=m[10]=cos, m[6]=sin, m[9]=-sin, m[0]=0x1000
+func	func_02001ff8	MTX_Scale44_	high	thumb asm: 4x4 with m[0]=x, m[5]=y, m[10]=z written among zero fills
+func	func_02001a44	MTX_Concat43	high	C source: (a, b, ab) 4x3 fx32 product using a temp when ab==b
+func	func_020015a4	MTX_TransApply43	high	C source: copies 3x3 if src!=dst, translation row = src[9..11] + (x,y,z)*rows >>12
+func	func_02017a68	__fpclassifyd	high	C source: classifies a double by exponent field 0x7ff00000 and mantissa (NaN/inf/zero/subnormal)
+func	func_02016aec	copysign	high	C source: magnitude of x with sign bit of y in the high word
+func	func_020171f4	__timesdec	medium	C source signature: (decimal *result, const decimal *x, const decimal *y) on the MSL decimal type
+func	func_02017098	__rounddec	low	(decimal *, s32 digits) helper called from __str2dec round-up path; could be an increment/round static, body not read fully
+func	func_020140a0	strncpy	high	C source: copies up to n chars, zero-fills the remainder after NUL, returns dst
+func	func_02013fd8	strcpy	high	C source: (dst, src) alignment-aware word copy with NUL detection, returns dst
+func	func_02012e04	round_decimal	medium	C source: (decimal *dec, int new_length) MSL printf.c static signature
+func	func_02011444	string_put_string	medium	C source: copies min(len, room) bytes into {len, ptr} dst_string (STD_TVSNPrintf helper)
+func	func_0201108c	MATH_CountPopulation	high	C source: classic 0x55555555/0x33333333/0x0f0f0f0f popcount returning low byte
+func	func_0200c57c	FS_SeekFile	medium	C source: (file, offset, origin) switch on origin 0/1/2 against file top/pos/bottom at +0x24/+0x2c/+0x28
+func	func_0200c428	FS_OpenFile	medium	C source: resolves a file id via func_0200c330 then FS_OpenFileFast(file, id)
+func	func_0200c330	FS_ConvertPathToFileID	medium	fills the {arc, file_id} struct consumed by FS_OpenFileFast in FS_OpenFile source
+func	func_0200fdf0	CARDi_SetRomOp	high	C source: waits ROMCTRL 0x040001a4 busy, writes 0xc0 to 0x040001a1 and the 8 command bytes at 0x040001a8..
+func	func_0200e084	PMi_DummyCallback	medium	C source: (result, arg) stores result into *arg; passed as callback by the sync PM wrappers
+func	func_0200e044	PMi_WaitBusy	medium	C source: loops while the PM work lock flag at +0x18 is set; called after each async PM request in sync wrappers
+func	func_02007748	OS_GetConsoleType	high	C source: returns cached constant 0x82000001; arena init tests (result & 3) == 1 (4MB size)
+data	data_0211b998	OSi_ConsoleTypeCache	medium	u32 assigned 0x82000001 and returned by OS_GetConsoleType source
+func	func_02007788	OS_SendMessage	high	C source: irq off, sleeps on send queue while full (if flags&1), stores msg at (first+count)%size, count++, wakes receive queue
+func	func_02007b10	DC_FlushAll	medium	asm: nested set/index loop issuing mcr p15 c7,c10,4 then per-index cache ops
+func	func_02005ac0	GXS_LoadBG2Char	high	C source: base = G2S_GetBG2CharPtr(), DMA32 if size>0x30 else MIi_CpuCopy32
+func	func_02005940	GXS_LoadBG0Char	high	C source: base = G2S_GetBG0CharPtr(), DMA32 if size>0x30 else MIi_CpuCopy32
+func	func_02005880	GXS_LoadBG3Scr	high	C source: base = G2S_GetBG3ScrPtr(), DMA16 if size>0x1c else MIi_CpuCopy16
+func	func_02005640	GXS_LoadBG0Scr	high	C source: base = G2S_GetBG0ScrPtr(), DMA16 if size>0x1c else MIi_CpuCopy16
+func	func_02003eac	GX_SetBankForTexPltt	high	C source: updates gGXState[5], writes VRAMCNT_E/F/G (0x04000244-6) texture palette mappings
+func	func_02002c00	FX_InvAsync	high	C source: DIVCNT=1, numer = 0x1000<<32, denom = a, no wait
+func	func_02002184	MTX_RotZ44_	high	C source: (mtx, sin, cos) sets m[0]=m[5]=cos, m[1]=sin, m[4]=-sin, m[10]=0x1000
+func	func_02001f20	MTX_TransApply44	high	C source: copies first 48 bytes if src!=dst, row 3 = src[12..15] + (x,y,z)*rows >>12
+func	func_02001500	MTX_MultVec33	high	C source: out = vec * 3x3 fx32 matrix with >>12
+func	func_02000954	INITi_CpuClear32	high	asm: (data, dest, size) word clear loop inside crt0, called from the startup code at 0x02000874
+func	func_0200ba5c	FSi_NextCommand	medium	C source: (archive) under irq lock walks the archive command list and flags to pick the next file command
+func	func_0200bc70	FSi_ExecuteAsyncCommand	low	C source: (file) loop that marks the file 0x40 under irq lock and runs its command; body not read fully

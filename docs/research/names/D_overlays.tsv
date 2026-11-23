@@ -1,0 +1,111 @@
+kind	symbol	proposed_name	confidence	evidence
+overlay	ov000	fast_math_3d_resident	medium	20.6KB always-loaded code at 0x01ffad20 (below main), 81 funcs called from main 600+ times and using DTCM data 75 times: fixed-point vec3 add (func_ov000_01ffe94c), 12-bit fx transform by the matrix at data_027e1328 (func_ov000_01ffd29c), 64-bit LCG random (func_ov000_01ffe3bc); no strings
+overlay	ov001	empty_stub	high	32-byte overlay with no symbols at 0x02132fc0; placeholder
+overlay	ov002	subsystem_setup_sequence	medium	single function func_ov002_02132fc0 is a state machine (o->state 1..8) calling ~20 one-shot main subsystem setup functions with func_020210b4(0) (world map passes 3, staff roll 6), then waiting on loads and fades; no data; that it runs at boot rather than for another scene is not shown by the code
+overlay	ov003	world_map	high	strings worldmap/World.bin, worldmap/AREA_%02d_%s.bin, node_gra_tex, Eria_Weather, Air_Line/ship_line and area names (GRASS, MORLABELLA, DELGANTUA...); heavy soft-float use for path/node motion
+overlay	ov004	auction_main	high	strings AuctionMain.sbn, auction/%s/%s, Auc_bet_timingGauge_bar.tex, Auc_Tip.tex, pointsign/figure textures
+overlay	ov005	auction_bidding_sub	medium	strings auction/Auc_bet_timingGauge_bar.tex, auc_foundation, auc_sys; shares auc_ resources with ov004/ov006 so an auction sub-screen (bet/timing gauge)
+overlay	ov006	auction_area_select	medium	strings mini_world_gra, worldmap/mini_world_mini.bin, auction/ss_rule.plt, ss_not_rule_sel.plt, auc_foundation: auction region/rule selection on the mini world map
+overlay	ov007	status_clan_quest_windows	medium	strings bt_status, bt_battle_status, pub_clan, quest_report; 295 funcs and 62 distinct entry targets called from several main ranges (0x0206b7xx, 0x020f7xxx, 0x02101xxx, 0x02105xxx-0x02106xxx), so a shared set of unit-status, clan and quest-report windows rather than one screen
+overlay	ov008	shop	medium	strings shop_icons and hensei (party/equipment resource); 11 entry points called from main
+overlay	ov009	save_load_data_screen	low	only strings are Data, help, win_sys_1, win_title, com_figure; 18 funcs; calls func_0210cee4/0210dd04/0210ced4 family that ov014 also uses; 'Data' resource name is the only domain hint
+overlay	ov010	title_screen	high	string 'title' resource plus win_title/win_sys_1; 15 funcs, one entry func_ov010_02134a4c called from main
+overlay	ov011	party_menu_hensei	high	strings hensei, Hensei_4bit, hensei_icons, hensei_item, bt_status (hensei = party formation/equip); largest overlay (68.8KB, 237 funcs)
+overlay	ov012	character_make_name_entry	medium	strings cha_make and name; 76 funcs, 3 entry points from main
+overlay	ov013	wireless_wm_library_and_link_play	high	strings Wireless and ffta2; 32.5KB bss; contains NitroSDK WM-style command senders (func_ov013_021360a0 sends a command buffer over PXI tag 10) and a WH-style state machine (state setter func_ov013_02134a04, 68 callers); calls low main SDK cache/irq functions instead of the UI layer
+overlay	ov014	save_game_write	medium	4 funcs: func_ov014_02133100 picks one of two alternating blocks ((idx+1)&1) and one of 4 0x2c-byte slot entries in a 0x69c8-byte buffer and writes via the func_0210dxxx family that ov009 (Data screen) also uses; shows message 0x90a5 while working and 0x90a7 on failure, then waits for a key
+overlay	ov015	staff_roll_credits	high	strings sroll_back, sroll_001, sroll_%03d; state machine func_ov015_0213300c loads, runs and tears down a scrolling screen
+overlay	ov016	empty_stub	high	32-byte overlay with no symbols at 0x02132fc0
+overlay	ov017	empty_stub	high	32-byte overlay with no symbols at 0x0213f0c0 (separate address slot)
+func	func_ov002_02132fc0	Setup_SequenceStep	medium	switch on o->state 1..8: calls ~20 one-shot main init functions, waits on func_02020014/func_020cae38, then advances state; boot vs other scene not verified
+func	func_ov014_02132fc0	SaveWrite_ShowMessageWindow	medium	calls self->cb(8), builds a 0x24 param struct, opens a window for id (0x90a5 from caller) with func_02054da8 and yields until func_0205355c(h)==2
+func	func_ov014_02133084	SaveWrite_ShowMessageWaitKey	medium	calls func_ov014_02132fc0 then loops self->cb(1) until func_0201ead8()&3 or a touch (func_020ca3f8), then closes via func_0201e80c
+func	func_ov014_02133100	SaveWrite_WriteSlot	medium	validates with func_0210cf9c, finds block and free entry among 4 x 0x2c entries, marks entry used, shows message 0x90a5, writes via func_0210d770/func_0210d828, returns 1 on error
+func	func_ov014_02133354	SaveWrite_Main	medium	only entry called from main (0x0208958c): allocs 0x69c8 buffer (func_0201f134), calls func_ov014_02133100, frees, shows 0x90a7 via func_0210dd04 on failure
+func	func_ov015_0213300c	StaffRoll_StateStep	high	switch on self->state 3..8: clears data_ov015_02133680, loads resources (func_ov015_02132fc0), creates task func_02098ea4(0x11), waits for it to finish, tears down; overlay strings are sroll_%03d
+func	func_ov015_02132fc0	StaffRoll_LoadResources	medium	stores two func_020a41dc(0, name, 1, 0) results into data_ov015_02133680.b/.c from name strings at 0x02133640/0x0213364c (sroll_back, sroll_001)
+func	func_ov015_02133164	StaffRoll_WindowProc	medium	switch on msg->type; case 1 stores msg args, sizes itself 0x100x0xc0 with func_020b278c and starts a fade (func_0208a55c)
+data	data_ov015_02133680	gStaffRoll	medium	16-byte bss struct cleared in state 3: +0 task/object pointer from func_02098ea4(0x11), +4 and +8 resource handles from func_020a41dc
+func	func_ov003_02132fc0	WorldMap_PlaySound	low	if (a & 0x8000) func_020a2b30(a & 0x7fff) else func_020a2ae8(a): both forward to func_02042460 on handles in data_0212f27c (+0x28 / +0x20); 21 callers; that these handles are sound players is not verified
+func	func_ov004_02134510	Auction_PlaySound	low	same dispatcher as func_ov003_02132fc0 with a third bank: 0x8000 -> func_020a2b30, 0x4000 -> func_020a2b54, else func_020a2ae8; 17 callers; sound meaning not verified
+func	func_ov003_02133630	WorldMap_SetWidget174State	low	func_020b274c(state->f174, a) then func_020ca724(state->f174 + 0x7c, a & 0xff); 23 callers; f174 is a UI node (parent/child tree struct in func_020b274c), which one is unknown
+func	func_ov003_02133740	WorldMap_SetWidget164State	low	one-liner func_020b274c(state->f164, a); 14 callers
+func	func_ov003_0213366c	WorldMap_SetWidget168State	low	one-liner func_020b274c(state->f168, a); 11 callers
+func	func_ov003_02133760	WorldMap_ReleaseHandle8388	medium	if state s16 +0x8388 != -1: func_0204c884(id) (removes the node with that id from list data_021299d0), sets it to -1; if arg also sets s16 +0x10a to -1
+func	func_ov003_021337b4	WorldMap_ReleaseHandle837c	medium	same pattern for state s16 +0x837c: func_0204c884 then store -1
+func	func_ov003_0213c4e0	WorldMap_GetFlag6A	medium	returns func_020d0bf8(x + 0x6a); func_020d0bf8 clamps id to 0x7ff and bit-tests a flag array, so this reads story flag 0x6a+x (per-area/node flag)
+func	func_ov003_0213c4d0	WorldMap_GetFlag51	medium	func_020cad30(a + 1), and func_020cad30(n) is func_020d0bf8(n + 0x50): reads flag 0x51+a
+data	data_ov003_0213f0a0	gWorldMap	high	only bss symbol of ov003 (pointer), 93 references; a 0x8dc4-byte heap state struct allocated in func_ov003_02137820: +0x144..+0x1ac UI node pointers passed to func_020b26d8/func_020b274c, +0x10a s16 id, +0x837c and +0x8388 s16 handles (-1 = none), +0x8460/0x8464/0x8468 words set to 0/0x1f/0 in the main loop
+func	func_ov003_02136e2c	WorldMap_Exit	medium	entry called twice from main (0x020caa9c, 0x020cab74); starts by calling func_020b26d8 on every UI node pointer in the state (+0x144, +0x148, +0x14c ...): teardown
+func	func_ov003_0213e87c	WorldMap_Main	medium	entry called from main 0x020cab5c right after func_ov003_02137820; reads story var 0x16/0x14 (func_020d0c50), clears flag 0x7c2, runs sub-inits then a 'top:' loop calling func_ov003_0213e018
+func	func_ov003_02137820	WorldMap_Init	high	entry from main 0x020cab54: waits func_02020014, allocates the 0x8dc4-byte state with func_0201f134(6, 0x8dc4, 3, 1) into data_ov003_0213f0a0, zeroes it, sets handles +0x837c/+0x8388/+0x8394/+0x8398 to -1 and creates tasks with func_0201db30
+func	func_ov013_02134a04	WH_ChangeSysState	high	one-liner data_ov013_0213d200 = a; 68 callers; callers pass 3 before teardown and 10 on failed reset, matching the NitroSDK wh.c sample state enum (BUSY=3, FATAL=10)
+func	func_ov013_02134a14	WH_SetError	high	if (state - 9 > 1) data_ov013_0213e574 = a: stores an error code unless state is 9 or 10 (ERROR/FATAL), the exact shape of wh.c WH_SetError; 43 callers
+func	func_ov013_02135668	WH_GetSystemState	high	returns data_ov013_0213d200
+data	data_ov013_0213d200	sSysState	high	written only via func_ov013_02134a04, read by func_ov013_02135668 and compared with 1,4,5,6,9,10 in func_ov013_02135cc0
+data	data_ov013_0213e574	sErrCode	high	written by func_ov013_02134a14 unless state is 9 or 10
+data	data_ov013_0213e57c	sConnectMode	medium	switched on in func_ov013_02135cc0 (case 3 ...) to choose which end-of-session routine to call, as wh.c WH_Finalize does with sConnectMode
+func	func_ov013_02135cc0	WH_Finalize	medium	returns if state==1; if state is not 4/5/6 sets state 3 and resets; else sets state 3 and switches on connect mode to end sharing, falling back to reset: same flow as wh.c WH_Finalize
+func	func_ov013_02135ca4	WH_Reset	medium	if (func_ov013_021355b0() == 0) func_ov013_02134a04(10): try reset, go to state 10 (FATAL) on failure
+func	func_ov013_021360a0	WMi_SendCommand	medium	varargs (id, n, ...): gets a buffer from func_ov013_02136048, stores id and n words, flushes 0x100 bytes (func_02007b60), sends it with func_0200ac9c(10, p, 0), returns 8 on failure: shape of NitroSDK WMi_SendCommand (PXI tag 10 = WM, 8 = FIFO error)
+func	func_ov013_02136230	WMi_CheckStateEx	medium	varargs (n, ...): returns func_ov013_021361cc() error if set, refreshes 2 bytes of status (func_02007b44) and compares against the n listed values, default return 3 (illegal state)
+func	func_ov013_021361bc	WMi_GetSystemWork	medium	returns data_ov013_0213f5c0.p; 14 callers
+func	func_ov013_02136030	WMi_SetCallbackTable	medium	data_ov013_0213f5c0.p->f18[a] = b: stores a per-command callback; 14 callers
+data	data_ov013_0213f5c0	wmSysWork	medium	struct whose first word p is the WM work pointer: p->f4 status buffer, p->f18[] callback table; 12 references
+func	func_ov013_02132fdc	Wireless_SetPhase	medium	if data_ov013_021381e0.f1c != v: stores v there and zeroes f10, f6, f2 (per-phase counters); 12 callers
+data	data_ov013_021381e0	gWirelessSession	medium	first bss symbol, 14 refs: +0x8 u16 sequence counter incremented per send in func_ov013_02133dc8, +0xc busy flag, +0x1c phase (compared with 1,5,6)
+func	func_ov013_021348bc	Wireless_Main	medium	entry from main 0x02057530: calls func_ov013_021346fc(self), waits on data_02129a6b becoming non-zero while yielding self->cb(1), then switches on it and spawns task func_ov013_02134100
+func	func_ov013_02133dc8	Wireless_BuildSendPacket	medium	entry from main 0x02057578: returns if busy, increments sequence f8, fills a packet from func_ov013_02133324 (3 bitfields plus seq) and switches on phase 5/6
+func	func_ov010_02134a4c	Title_Main	high	only entry from main (0x021129e4), 0xcdc bytes: calls func_ov010_0213400c(a), fades in (func_0208a55c), loops on a selection index kept in data_ov010_021357a0 +0xec/+0xf0/+0xf4; overlay resource is 'title'
+data	data_ov010_021357a0	gTitle	medium	pointer to title state; +0xec/+0xf0/+0xf4 hold the saved selection values read at the start of func_ov010_02134a4c
+func	func_ov004_0213d284	Auction_Main	high	only entry from main (0x020e8850), 0x9e0 bytes: calls func_ov004_02136d70(a), sets data_021318a6 from state table sa[k], then runs the round loop yielding a->cb
+data	data_ov004_0213e0c8	gAuction	high	bss struct {u32 a; u8 *p; u8 *q}, 91 refs; q + 0x114 + i*0x118 is a per-bidder block holding pointers [b] and an s8 'out' flag at +0x14+b (func_ov004_0213459c/02134554)
+func	func_ov004_0213459c	Auction_GetBidderSlotValue	medium	base = g.q + 0x114 + a*0x118; e = ptrs[b]; returns *e when e non-null, *e != 0 and s8 flag [0x14 + b] == 0, else 0; 19 callers
+func	func_ov004_02134554	Auction_IsBidderSlotActive	medium	same lookup as func_ov004_0213459c but returns 1/0
+func	func_ov005_021388cc	AuctionSub_Main	medium	only entry from main (0x020f6530): runs 4 local init functions, registers func_ov005_02136b98 via func_0201ddf8, copies u16 at save +0x25e0 to state +0x158 each loop, runs a st state loop
+data	data_ov005_02138dc0	gAuctionSub	medium	only bss symbol (pointer), 52 refs: +0x34 object passed to func_0205384c/func_02053788, +0x158 copy of u16 save+0x25e0, +0x15c selection, +0x3e8 handle
+func	func_ov005_02136210	AuctionSub_SetWindowText	low	func_0205384c(state->p34); func_02084e74(id, buf); func_02053fdc(p34, b != 0); func_02053788(p34, buf): fetches a 16-byte record for id and gives it to the object at +0x34; 18 callers; that it is text is inferred from ov014 using the same func_02084e74 with message ids
+func	func_ov011_02143858	PartyMenu_StateStep	medium	entry from main 0x0208aab4: switch on self->w8 3/5/6; loads (func_ov011_02142df8), waits func_020885bc, then sets state from func_ov011_02143350()
+func	func_ov011_0213ff40	PartyMenu_ScreenAStep	low	entry from main 0x0208ab28: switch on self->st starting at 3, calls func_ov011_0213f0b8(self) and func_ov011_0213eb10 then func_020a512c(5); which screen is not identified
+func	func_ov011_02140174	PartyMenu_ScreenBStep	low	entry from main 0x0208ab30 next to func_ov011_0213ff40: same switch shape, uses func_ov011_0213f0b8/0213eaa8/0213ec38; which screen is not identified
+data	data_ov011_02143ca0	gPartyMenu	medium	pointer loaded as G *g at the top of both func_ov011_0213ff40 and func_ov011_02140174; +0x6c/+0x70 object pointers
+func	func_ov011_021345dc	PartyMenu_GetSelectedEntry	low	o = *(self + 0x84); returns *o->p6c or 0; 34 callers (most-called in ov011); what the entry is (unit/item) not verified
+func	func_ov011_02134638	PartyMenu_HideWithChildren	low	func_020b48f4(self->o, 0), clears byte +0x1fc, calls func_020b2658 on self and its two children at +0x1cc; 21 callers; func_020b2658 meaning (hide vs close) not verified
+func	func_ov012_02133764	CharaMake_StateStep	medium	entry from main 0x02113340: switch on self[2] states 3,5,4.. using data_ov012_021375c0; overlay resources cha_make and name
+func	func_ov012_021373fc	CharaMake_Start	medium	entry from main: if data_ov012_021375c8 == 0 spawns func_ov012_02136e48 with func_020b1cfc(0, 0x204, fn, args)
+func	func_ov012_02137440	CharaMake_IsDone	medium	returns 1 when data_ov012_021375c8 == 0 else 0
+data	data_ov012_021375c8	gCharaMakeInstance	medium	non-zero while the object spawned by func_ov012_021373fc exists; tested by both entry helpers
+func	func_ov009_02134c90	DataScreen_Main	medium	only entry from main (0x0210cf38): func_0210ceb4(0), builds UI (func_ov009_02133684, func_ov009_02134a5c), fades in, then switches on the chosen item and on func_0210ced4() result
+func	func_ov000_01ffe94c	Vec3_AddTo	high	a->x += b->x; a->y += b->y; a->z += b->z; 47 calls from main
+func	func_ov000_01fff110	Vec2_AddScalarNext	medium	v->x += k; v->y += k; returns v + 1 (16-byte element); 34 calls from main
+func	func_ov000_01fff638	Tri_AddScalarXY	medium	applies func_ov000_01fff110 to three consecutive 16-byte vertices and returns the pointer +0x34; 50 calls from main
+func	func_ov000_01ffd29c	Mtx_TransformVec	low	fx multiply ((s64)a*b + 0x800) >> 12 of the input x/y/z by rows of data_027e1328[i] and neighbours in a loop into out; 45 calls from main; exact matrix layout not read in full
+func	func_ov000_01ffd224	Mtx_GetCurrent	medium	func_02009650(a, data_027e1328, 0x40): copies the 0x40-byte (4x4 s32) block at DTCM 0x027e1328 to the caller; 37 calls from main
+func	func_ov000_01ffe3bc	Rand_Next	high	n==0 returns 0; else s = r->m * r->s + r->a on u64 state data_027e12d0, stores s and scales the high word by n: 64-bit LCG random in [0,n); 34 calls from main
+func	func_ov000_01ffe028	Mtx_BuildFromRotation	low	switch on c (0,1,...): case 1 resets b with func_02001ec0 then applies three per-axis functions with a[1], a[2], a[0] in that order (rotation order variants); axis meaning inferred from the three-call pattern
+func	func_ov000_01fff130	Anim_EvalVec3Curves	medium	returns 3 values by value: all 0 when mode bits f2==0, all 0x1000 (fx 1.0) when f2==1, otherwise evaluates up to three 16-byte curve tracks c[0..2] with func_ov000_01fff070(track, arg, 0/1), sharing tracks per b31/b32 and blending pairs with func_ov000_01ffee74; 77 calls from main
+func	func_ov007_0213dda4	Ov7Win_WidgetDeactivateTree	medium	returns if null or bits b2/b3 at +0x80 set; switch on type byte a[0x7c]: type 0 clears a[0x87] and recurses into children at +0xac/+0xb0/+0xb4, type 4 clears a[0x85] and recurses into +0xe8/+0xec/+0xf0; 20 refs
+func	func_ov007_0213dc8c	Ov7Win_WidgetIsBit0Set	medium	returns bit0 of the s32 bitfield at o+0x80, or 1 when o is null; 11 refs
+func	func_ov007_0213dedc	Ov7Win_WidgetDismiss	medium	null check; if bit b3 (func_ov007_0213de80) is set destroys it (func_ov007_0213de9c -> func_020b1fdc), else deactivates the tree (func_ov007_0213dda4) and sets flag 0x10 at +0x80; 8 calls from main
+func	func_ov007_0213deb0	Ov7Win_WidgetReapIfDone	medium	returns o while bit b3 at +0x80 is clear; once set calls func_ov007_0213de9c(o) (func_020b1fdc) and returns 0, so callers write back the pointer; 7 calls from main
+func	func_ov007_0213e6b4	Ov7Win_EntryIsUnset	low	func_ov007_0213d4f4(a, &s) fills a 6-byte record; returns s.f != 0 && s.v == 0xffff; 7 calls from main; record meaning unknown
+func	func_ov007_02135614	Ov7Win_QueryState2d4	low	returns 0 if data_ov007_02142960 null, else func_020e51f0(state->f2d4, &data_ov007_021428d8); 9 refs
+data	data_ov007_02142960	gOv7WinState	low	bss pointer null-checked before use, 19 refs; +0x2d4 handle passed to func_020e51f0; which window owns it is not identified
+func	func_ov008_02138cb0	Shop_GetStateFieldC	medium	returns data_ov008_02139b40.fc; called 3 times from main
+func	func_ov008_02138c64	Shop_OpenSelected	low	calls func_ov008_0213763c, then func_ov008_02137b08 with the u16 from the 0x30-byte entry table at state+0x334 indexed by byte state[0x1715], then spawns task func_ov008_021389e8; 3 calls from main
+data	data_ov008_02139b40	gShop	medium	bss state with 22 refs: +0xc word returned by func_ov008_02138cb0, +0x10 object pointer, +0x334 table of 0x30-byte entries, +0x1715 current entry index
+func	func_ov007_0213de80	Ov7Win_WidgetIsDoneFlag	medium	returns bit b3 of the bitfield at o+0x80, or 1 when o is null
+func	func_ov007_0213de9c	Ov7Win_WidgetDestroy	medium	null check then func_020b1fdc(o)
+func	func_ov004_02134750	Auction_FindCurrentBidderIndex	medium	loops i<6 over 0x118-byte blocks of g.q comparing s8 at block+0x127 with s8 g.q[0x96c]; returns the matching index or 6: six participants
+func	func_ov004_02138430	Auction_DrawGaugePair	low	returns if a or b is 0; computes x = state.p[0x9a4] - 13 + a*e/100 and calls func_020a4698 twice on handle p+0x30 at (x-3, d-0x15) and (x+1, d-0xe); percent-scaled position suggests a gauge marker; 8 callers
+func	func_ov005_02136334	AuctionSub_WaitKeyOrTouch	medium	clears input (func_0201eb08, func_020ca4ac) then loops reading func_0201ead8 and touch (func_020ca450 & 2, func_020ca3f8) yielding c->cb; 14 callers
+func	func_ov005_0213627c	AuctionSub_WaitWindowDoneOrInput	medium	loops until func_02053574(state->p34) == 8 or key/touch input, yielding c->cb; 11 callers
+func	func_ov005_02133088	AuctionSub_QueueEntry	low	takes a slot from func_ov005_02132fc0 and fills {u8 used=1, u8 d, s16 b, s16 c, s16 a, s16 e}; 10 callers; what is queued (sprite/effect) not identified
+func	func_ov005_02135c10	AuctionSub_CheckEntryFlagAndList	low	p = func_020cb6c4(v); if u16 p[0x2a] is non-zero and flag func_020d0bf8(h) is set returns; otherwise scans data_021318e4[] for v; 13 callers; rest of body not read
+func	func_ov005_021335f8	AuctionSub_Call3e8	low	one-liner func_020e8a70(state->f3e8); 14 callers; callee not identified
+func	func_ov011_0213d448	PartyMenu_CompareByField7	medium	qsort-style comparator: func_020b4e18(*a, 7) - func_020b4e18(*b, 7), where func_020b4e18(record, id) is a field getter on a 0x50+ byte record; 14 refs
+func	func_ov011_0213d390	PartyMenu_GetSlotObject	medium	clamps i to 0..15 and returns self->p88[i] (16 pointers at +0x88) or 0; 12 callers
+func	func_ov011_0213f328	PartyMenu_PollWindowInput	low	switch on func_0205355c(self->w0) window state; in state 3 reads keys (func_0201ead8) and touch unless flags&4; 12 callers; remaining cases not read
+func	func_ov011_0213ff04	PartyMenu_Request2	low	zeroes an 8-byte struct, sets byte2 = 2 and returns func_020e007c(0, a, &s); 10 callers; callee not identified
+data	data_ov007_02142970	gOv7WinMode	low	most-referenced ov007 symbol (25 refs): byte [0] is a mode switched on in 6+ functions and compared with 0 and 2, byte [1] is a value stored by a setter and passed to func_020f4f40(a, v), +0xc a pointer; mode meanings not identified
+data	data_ov011_02143ca8	gPartyMenuCtx	medium	0x14c-byte bss struct zeroed with func_02009594(&g, 0, 0x14c) then h0 = 1; 16 refs; getters return +0x8, +0xc, +0x140 and bytes +0x144/+0x145; h0 is switched on as a mode

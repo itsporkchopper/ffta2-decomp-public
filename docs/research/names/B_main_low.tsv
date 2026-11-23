@@ -1,0 +1,223 @@
+kind	symbol	proposed_name	confidence	evidence
+func	func_0201f188	MemFree	high	NULL-checks ptr, finds the containing heap (func_0201a9b4 over heap list data_0212199c) and frees block at ptr-0x10 (func_0201af2c); 236 call sites.
+func	func_0201f134	MemAllocFromHeap	high	Looks up heap entry by id (func_0201eec0), returns 0 if size<=0 or no handle, else allocs with align 0x20 from front or -0x20 from tail by 4th arg (func_0201aefc).
+func	func_0201eec0	GetHeapEntry	high	Clamps id to 0x10 and returns &data_0212604c[id] (8-byte {u32, handle} entries).
+data	data_0212604c	gHeapTable	high	17 entries of {u32 a; u32 heapHandle} indexed by heap id in func_0201eec0; handle passed to the allocator.
+func	func_0208610c	MemFreeThunk	high	Body is a single tail call to func_0201f188 (MemFree).
+func	func_02086094	MemAllocSigned	high	Allocs abs(n) from heap id a via func_0201f134 with tag 6; n>=0 selects front, n<0 tail.
+func	func_02030454	MemFreeAny	medium	Tries func_021144c8(0/3/1/2, ptr) in turn and falls back to MemFree(ptr) when none claims it.
+func	func_02030214	MemAllocByCategory	medium	Maps index through table data_0211bf90 to a heap id (4 = switch on mode data_0211bf8c to func_021143f0 pools or heaps 5/6) and allocs abs(n) with front/tail by sign.
+data	data_0211bf90	gAllocCategoryHeapIds	medium	s32 table indexed by category in func_02030214; value is a heap id passed to func_0201f134, 4 means mode-dependent.
+data	data_0211bf8c	gAllocMode	low	Switch selector 1..6 in func_02030214 choosing which pool/heap category-4 allocations use; meaning of modes not established.
+func	func_0201eb88	RandNext	high	64-bit LCG step state = mul*state + add on data_02126004, returns the high 32 bits.
+data	data_02126004	gRngState	high	Struct of three u64 {state, multiplier, increment} updated by the LCG in func_0201eb88.
+func	func_020415ec	ListRemove	high	Unlinks node b from a doubly linked list (next at 0, prev at 4), clears its links, returns head (advanced if b was head).
+func	func_020415a0	ListAppend	high	Walks next pointers to the tail of list a, links b after it, returns head (b if list empty).
+func	func_020415d8	ListPrepend	high	Links b in front of a (b->next=a, a->prev=b) and returns b as new head.
+func	func_02041624	ListFindByKey	high	Walks next pointers and returns the first node whose field at 0xc equals the key, else 0.
+func	func_0208a674	BitArrayTest	high	Returns (p[i>>3] >> (i&7)) & 1, 0 if p is NULL.
+func	func_0208a6a4	BitArraySet	high	Clears bit i of byte array p then sets it if v != 0; no-op on NULL.
+func	func_02053150	FindObjById	high	Walks data_021299e8.list->head via next (offset 4) and returns the node whose id (offset 8) matches.
+func	func_0205355c	GetObjStateById	medium	FindObjById(id) then returns field 0x1a4, or 6 when not found.
+func	func_02086148	PoolAllocEntry	high	Scans pool idx's array of 0x14-byte entries for one with used bit (0x10 bit0) clear, sets it and returns it.
+func	func_020861a0	PoolAllocEntryThunk	high	Direct pass-through call to func_02086148(pool, idx).
+func	func_0204a954	IsCodeC0	low	Returns (v & 0xc0) == 0xc0; tag test on a byte, domain meaning not established.
+func	func_0204a984	GetCodeC0Index	low	Returns v & 0x1f when top two bits are set (func_0204a954), else -1.
+func	func_0204a968	CodeC0IndexEquals	low	Returns w == func_0204a984(v).
+func	func_020883f4	SetPairAt	low	Stores a into data_0212eb1c[i] and b into data_0212eb2c[i]; role of the two s32 arrays not established.
+func	func_020672ec	GetGameState	high	Returns the pointer in data_02129a74; 849 call sites and batch-log notes it is the main game-state struct (fields at 0x3dd0, 0x9db8, vtable at 0xc90c).
+data	data_02129a74	gGameState	high	Pointer returned by func_020672ec to the main game-state struct that callers index with large offsets.
+func	func_0201e8a8	PadUpdate	high	Reads REG_KEYINPUT (0x04000130) and the X/Y shadow (0x027fffa8), computes held/pressed/released and auto-repeat into data_02125fe4.
+data	data_02125fe4	gPad	high	0x18-byte input state: +0 held, +2 newly pressed, +4 pressed with auto-repeat, +6 released, +8 previous, +0xa lock frames, +0xc repeat delay, +0xd repeat interval, +0xe repeat mask, +0x14 disable flag.
+func	func_0201eac8	PadGetHeld	high	Returns gPad.f0, which func_0201e8a8 sets to the current key mask.
+func	func_0201ead8	PadGetPressed	high	Returns gPad.f2 = keys & (keys ^ prev), the newly pressed keys.
+func	func_0201eae8	PadGetRepeat	high	Returns gPad.f4 = pressed keys OR'd with held keys on auto-repeat ticks.
+func	func_0201eaf8	PadGetReleased	high	Returns gPad.f6 = ~keys & prev.
+func	func_0201e858	PadInit	high	Zeroes the 0x18-byte gPad, sets repeat delay 0x10, interval 4, repeat mask 0xff0, then clears the disable flag.
+func	func_0201ea78	PadReset	high	Clears held/pressed/repeat/released and repeat state in gPad and sets the lock counter (+0xa) to 1 frame.
+func	func_0201eab4	PadEnable	medium	Sets gPad.f14 = 0; func_0201e8a8 zeroes all input while bit 0 of f14 is set.
+func	func_0201eb1c	PadDisable	medium	Sets gPad.f14 = 1 and resets pad state, so func_0201e8a8 reports no keys.
+func	func_0201f53c	GetCurrentSceneId	medium	Returns u16 data_02126160, which func_0201f1f4 sets from the pending request and uses to index the scene table data_021260d8 to spawn the scene task.
+data	data_02126160	gCurrentSceneId	medium	u16 set in func_0201f1f4 from the request struct and used as index into data_021260d8 {fn, stackSize} for func_0201db30.
+data	data_021260d8	gSceneTable	medium	12-byte entries indexed by scene id; fields +0 and +4 (written by func_0201f384) are passed as fn and stack size to func_0201db30 in func_0201f1f4.
+func	func_0201f4f8	RequestSceneChange	medium	Saves current id data_02126160/615c as previous (data_02126162..), stores a|0x8000 in data_0212615e and calls func_02101230(a).
+func	func_0201db30	TaskCreate	high	Allocs a task block from heap a (plain callback fn, or with its own stack of size stk and stack-canary words 0x12345678..), sets id/state and links it into the list at data_02125a28.
+data	data_02125a28	gTaskListHead	high	Head of the singly linked task list the scheduler func_0201d9d0 iterates and unlinks from.
+data	data_02125a2c	gCurrentTask	high	Set to the task being run inside the scheduler loop func_0201d9d0 and cleared after; TaskCreate stores it as the new task's parent field +0x18.
+func	func_0201dcb8	TaskKill	high	Sets the task state byte at +2 to 1; the scheduler func_0201d9d0 unlinks and MemFrees tasks whose state is 1; 73 call sites.
+func	func_0201fc38	FileEntryAlloc	medium	Finds a free slot (state 0) among 0x60 0x20-byte entries in data_0212622c, resolves name a to offset/size via the archive directory (func_0201fa3c), sets state 1.
+data	data_0212622c	gFileEntries	medium	Array of 0x60 entries of 0x20 bytes {s8 state; u8; u8 idx; u8 type; offset; size; ...} scanned by func_0201fc38.
+func	func_0201fe38	FileEntryOpen	medium	Calls func_0201fc38(name, 0).
+func	func_0201fea0	FileEntryGetSize	medium	Returns entry field 8, which func_0201fe48 uses as the allocation size for the read buffer.
+func	func_0201fe48	FileEntryOpenAndRead	medium	Opens an entry, allocs its size (field 8) from heap b and starts a read into that buffer (func_0201ff60).
+func	func_0201ff60	FileEntryStartRead	medium	Stores buffer and length into the entry, sets state 2 and calls func_0201fea8.
+func	func_0201ff28	FileEntryUnqueue	medium	Removes the entry's index from the 0x60-byte queue data_02127704 by writing 0xff.
+func	func_0201ffe8	FileEntryClose	medium	Unqueues the entry (func_0201ff28) and sets state 0 (free); 121 call sites.
+func	func_02020000	FileEntryIsDone	medium	Returns entry state == 3.
+data	data_02127704	gFileEntryQueue	medium	0x60 bytes of entry indices (0xff = empty) searched in func_0201ff28.
+func	func_02084844	MsgGroupFindIndex	medium	Searches 0x2f 0x20-byte entries for the one whose u16 base id (data_0212e4ec) covers x in [base, base+1000).
+func	func_0208481c	MsgGroupGetNumber	medium	Returns the entry's base id / 1000.
+func	func_02084a98	MsgGroupGetLoadState	medium	Maps group number*1000 to its data_0212e4e8 entry and returns 1 while a file entry is pending (f8/f14), 0 if nothing loaded, 2 when data pointers are present.
+func	func_02084ca0	MsgGroupFreeEntry	medium	Frees both data buffers (MemFree thunk) and closes both file entries of data_0212e4e8[i], zeroing its fields.
+func	func_02084d38	MsgGroupUnload	medium	Converts group number x to an entry index via x*1000 and frees it with func_02084ca0; 102 call sites.
+func	func_020850f8	MsgGetString	high	Message id -> group (id/1000 entry of data_0212e4e8, loaded from JD_message_%d.pak) and index (hardware-divider remainder mod 1000), bounds-checked against the table count; returns table base + offset from the 10-byte record; ids 1 and 0x32e8 go to func_020fa2ac; 198 call sites.
+data	data_0212e4e8	gMsgGroups	high	0x2f entries of 0x20 bytes filled by func_02084af8 from JD_message_%d.pak: base id u16 at +4, file entries at +8/+0x14, loaded tables at +0x10/+0x1c; indexed by message id/1000.
+func	func_0205d828	ActorListFindByUnit	medium	Searches the list at mgr+0x25a0 (mgr = gameState+0x9db8) for the node whose key at +0xc matches; callers fall back to unit-record properties (func_020b5424(key, prop)) when absent, so the key is a unit handle; 196 call sites. "Unit" is inferred from that fallback, not tied to the RAM map.
+func	func_0205d820	ActorGetUnit	medium	Returns the u32 at +0xc, the key func_0205d828 matches and that func_02064d9c passes to the unit property getter func_020b5424. "Unit" is inferred from that fallback, not tied to the RAM map.
+func	func_020643cc	UnitActorIsIdle	low	Looks up the unit's actor via func_0205d828 and returns 1 if missing or its list at +0xc4 is empty (func_020643b8).
+func	func_020643b8	ActorQueueIsEmpty	low	Returns *(u32*)(o+0xc4) == 0; +0xc4 is the list head func_02064358 appends nodes to.
+func	func_020635d0	UnitTestFlag27Bit	medium	BitArrayTest on the bit array func_020b4e18(o, 0x27) returns, bit k; 73 call sites.
+func	func_02062f00	UnitSetFlag27Bit	medium	BitArraySet(func_020b4e18(o, 0x27), b, c).
+func	func_020621f8	UnitTestFlag27Bit1	medium	Calls func_020b5980(a, 1), which tests bit 1 of the array from func_020b4e18(a, 0x27).
+func	func_0208ac10	GetData0212ee9cMode	low	Returns the u8 at data_0212ee9c+0; callers compare it with 0,3,4,5,7 but the meaning is not established.
+func	func_0208ac20	SetData0212ee9cMode	low	Stores a u8 into data_0212ee9c+0.
+func	func_0205373c	ObjStopById	low	FindObjById then func_0204eabc, which sets field 0x1a0 to 3 and releases the handle at 0x19c.
+func	func_0205e974	ActorSetField5aUnlessLocked	low	Writes v to byte 0x5a unless bit 2 of byte 0xf4 is set.
+func	func_02083330	GetData0212b0a0	low	Returns the address of data_0212b0a0; struct contents not examined.
+func	func_0207b998	GetField3c	low	Returns u32 at offset 0x3c of its argument; owner struct not established.
+func	func_0208f048	IsData0212eea8StateAtLeast2	low	Returns data_0212eea8 != NULL && *data_0212eea8 >= 2.
+func	func_0208f200	IsData0212eea8State16	low	Returns func_0208f048() && *data_0212eea8 == 0x10.
+func	func_02086670	GetUnitProp4aOrZero	low	Returns 0 for id -1 else func_020b58a8(id), which reads property 0x4a of the record func_020b5874(id) returns.
+func	func_020835a4	TransferQueuePush	medium	If the queue manager data_0212e4a4 exists, forwards (queue, id, dst, src, size, 0) to func_02083470, which appends a 16-byte {src, dst, size, id} request to a ring buffer and adds size to the pending total at +0x800.
+func	func_02084af8	MsgGroupLoad	high	If group b is not loaded, formats the name "system/rom/JD_message_%d.pak" (data_0211ca4c) with func_0201d63c(), opens sub-file b as a file entry, allocs its size from heap a and starts the read into data_0212e4e8[i].
+func	func_02084e74	MsgGetRecordCopy	medium	Finds the group for id x, reads the record's u32 length and offset from the 10-byte table entry, allocs length bytes from heap 5 and copies the data into the caller's struct.
+func	func_0205361c	ObjDestroyById	medium	Looks up *p in the data_021299e8 list, runs a per-type (0..3) teardown, unlinks it from the list and frees it; sets *p to -1 when no list.
+data	data_021299e8	gObjManager	medium	Struct {u32; List *list {head, u16 count}; Obj *cur} whose list func_02053150 searches by id (node next at +4, id at +8, type at +0xc).
+func	func_0205370c	ObjPauseById	low	FindObjById then func_0204ea48(o,1), func_0204ea60(o,1), func_0204ea90(o); effects of those setters not examined.
+func	func_0205668c	ObjEnableSlotById	low	FindObjById then func_02056640(o, i, 1).
+func	func_020427d8	MemAllocHeap5	high	Allocs abs(a) bytes from heap id 5 (tag 4) via func_0201f134, front if a>=0 else tail.
+func	func_02085864	DListAppend	high	Appends node n (prev at 0, next at 4) to the tail of the list at *head, or makes it the head when empty.
+func	func_020835f8	TransferQueuePushAndFree	medium	Same as func_020835a4 but passes 1 as the last argument, which makes func_02083470 flag the request (or MemFreeAny the source at once) so the source buffer is freed.
+func	func_02042534	SndPlayerSetVolumeFade	medium	Scales v (0..100) to 0..127 in 20.12 fixed point and either sets current volume (+0xa8) at once (t==0) or stores start/target/frames for a fade; sibling func_02042460 passes +0xa8/0x1000 to an SDK sound-handle call.
+func	func_02042460	SndPlayerStart	medium	On a 0xc4-ish player struct with a sound handle at +0x94: starts sequence b on the handle (func_0201cfd4/func_0201cf8c) then applies volume aa8/0x1000 (func_0201b4f0).
+data	data_0212903c	gSndPlayers	low	Array of the player structs (handle at +0x94, volume fade fields at +0xa8..0xbc) declared by func_02042460/func_02042534; indexing not examined.
+func	func_0206e018	UnitGetTilePos	medium	Finds the unit's actor in gameState+0x9db8 and returns its position/32 (func_0205d9f8); without an actor reads unit properties 0x2e and 0x2f instead. "Unit" is inferred from that fallback, not tied to the RAM map.
+func	func_0206e6ac	ActorCallWithManager	low	Finds key a in the list at gameState+0x9db8 and forwards to func_02059be4(mgr, actor, b, c, d, e, 0).
+func	func_0205ea6c	UnitGetNthValidEntry25	low	Unless func_02065f28(o), scans the 5 u16 entries of property 0x25 and returns the n-th non-zero one that passes func_02048a78.
+func	func_0205ec60	ActorSetVisible	low	Clears (v!=0) or sets bit 3 of u16 flags at 0xda, forwards v to func_0203edc8 on the attached object at +0x74->+0x10, returns the previous state from func_0205ec1c.
+func	func_0208fac0	GetData0212eea8XY	low	When func_0208f048() holds, copies s16 fields +0x20 and +0x22 of *data_0212eea8 to the outputs.
+func	func_020475bc	CompareMagnitudeSign	low	Compares func_02011d18(a) with func_02011d18(b) and returns 1/2 (a larger, by sign of a) or 3/0 (by sign of b).
+func	func_02064358	ActorQueuePush	low	Creates a node with func_02063ddc(a), sets its u16 at 0x12 to 1 and ListAppends it to the list at o+0xc4.
+func	func_02083348	GetData0212b0a0Alt	low	Second accessor returning the address of data_0212b0a0, identical body to func_02083330.
+func	func_02064d9c	ActorGetProp30	low	Reads byte 0x142 of the attached object (+0x74->+0x10) or falls back to unit property 0x30 (func_020b5424) of the actor's key (+0xc).
+func	func_0206deac	UnitGetProp30ViaActor	low	Finds the actor for key a in the list at gameState+0x9db8 and returns func_02064d9c(actor), or unit property 0x30 when there is none.
+func	func_02020014	FileEntriesAllDone	medium	Loops all 0x60 entries of data_0212622c and returns 0 if any non-free entry fails func_02020000 (state == 3), else 1.
+func	func_0201f568	GetCurrentSceneArg	low	Returns u16 data_0212615c, which func_0201f4f8 saves alongside the scene id data_02126160 as the previous pair.
+func	func_0201e80c	ObjStopWaitAndDestroy	medium	Optionally stops object *p (func_0205373c), yields the task (t->f0c(1)) until its state (func_0205355c) is 5, then destroys it (func_0205361c).
+func	func_0201dcf4	TaskPause	high	Sets the pause byte (+4), which the scheduler func_0201d9d0 skips on, and yields if the task is the running one (data_02125a2c).
+func	func_0207b9a0	GetFirstWordOfArg2	low	Returns b[0], ignoring the first argument.
+func	func_0206d8f4	GameStateSetFlagC930Bit0	low	Sets or clears bit 0 of the u32 at gameState+0xc930 and passes the result to func_020adc48.
+func	func_0204ab94	MsgStrSizeWithNul	medium	Counts bytes up to the terminating 0, stepping 2 for bytes with top bits 0xc0 (two-byte codes, func_0204a954), and returns length+1.
+func	func_0204abc8	MsgStrCopy	medium	Copies a string keeping two-byte 0xc0-prefixed codes together, writes the terminator and returns bytes written.
+func	func_0204ab30	MsgStrLineLength	medium	Returns byte length up to NUL or control codes 0xc0|0 and 0xc0|1 (func_0204a968), stepping over two-byte codes.
+func	func_02085414	MsgStrLineWidth	medium	Sums per-glyph values from func_02085318 until NUL or control code 0/1; same walk as func_0204ab30.
+func	func_020304c8	SetAllocMode1	low	Stores 1 into data_0211bf8c, the selector switched on in func_02030214.
+func	func_02027de8	HandleDispatchGet	low	Dispatches on the top nibble of handle h (1/2/3 → func_02025178/02021930/020236b4; 0xffffffff → func_020f9bbc); what the handle classes are is not established.
+func	func_02027e44	HandleDispatchRelease	low	Same top-nibble dispatch as func_02027de8 with void callees func_0202532c/020219fc/020237f0.
+func	func_02086244	DListFreeAllToPool	high	Walks the list at *head, unlinks each node (func_020858ac) and returns it to the pool (func_020861ac).
+func	func_020858ac	DListRemove	high	Unlinks node n (prev at 0, next at 4) from the list at *head, fixing head/neighbours and clearing its links.
+func	func_020643e8	ActorsAllQueuesEmpty	low	Walks the actor list at p+0x25a0 and returns 1 only if every node has an empty +0xc4 list (func_020643b8).
+func	func_02062228	UnitsDifferInFlag8Bit0	low	Compares bit 0 of func_020b4e18(x, 8) for the two arguments and returns whether they differ (likely opposing sides, not verified).
+func	func_0201ecf0	LineStepperIsDone	medium	Returns cnt <= 0 on a Bresenham-style struct {x0,y0,x1,y1,sx,sy,dx,dy,err,half,cnt} as declared in the matched source.
+func	func_0205e984	ActorSetField60UnlessLocked	low	Writes v to u16 at 0x60 unless bit 3 of byte 0xf4 is set.
+func	func_020538e0	ObjSetCurrentById	medium	Finds object id, clears flag 0x10 (at +0x270) on the previous gObjManager.cur, makes this one cur and sets its flag 0x10.
+func	func_02053924	ObjClearCurrentById	medium	Clears flag 0x10 at +0x270 on object id and resets gObjManager.cur if it pointed to it.
+func	func_02041e10	UnloadCurrentOverlay	medium	If data_0211c114 != -1 calls FS_UnloadOverlay(0) and sets data_0211c114 to -1.
+data	data_0211c114	gLoadedOverlayId	medium	s32 compared with -1 before FS_UnloadOverlay and reset to -1 afterwards in func_02041e10.
+func	func_0207c654	S16ArrayContains	high	Linear search of n s16 values for v, returns 1 if found.
+func	func_02036aac	FindNodeByIdAB	low	Searches the list at data_02128f1c->head for a node with matching s16 id (+0xc) and s8 pair (+0xe, +0xf).
+func	func_0203a94c	Printf_0203a838	medium	Variadic wrapper: builds a va_list after fmt and calls func_0203a838(o, fmt, ap).
+func	func_0201eb08	PadClearPressed	high	Sets gPad.f2 (newly pressed keys) to 0.
+func	func_0205a4e8	Clamp0To31	high	Clamps a signed value to 0..0x1f and returns it as u16 (a 5-bit colour channel range).
+func	func_0208fdc4	SetData0212eea8Rgb	low	For a==0 splits a BGR555 colour b into three 5-bit bytes at +0xd0..0xd2 of *data_0212eea8; a==1/2 forward to func_020d6188.
+func	func_0208b00c	IsData0212eea8State13To16	low	Returns whether *data_0212eea8 (u16 state) is in 0xd..0x10.
+func	func_0205d774	Call0205d6ecWith1	low	Thunk: func_0205d6ec(a, b, 1).
+func	func_0206e100	ActorCall02059b60	low	Finds the actor for key a in the gameState+0x9db8 list and calls func_02059b60(mgr, actor, 0).
+func	func_0205ebfc	ActorGetAttachedValue	low	Returns func_0203edf0 of the attached object (+0x74->+0x10), or -1 when none.
+func	func_02059264	ActorSetAttachedValue	low	Forwards v to func_0203f330 on the attached object (+0x74->+0x10) when present.
+func	func_020427b8	MemAllocHeap5Front	high	Takes abs(a) and calls func_0201f134(5, a, 4, 0): heap id 5 with the direction flag fixed at 0.
+func	func_02041dd0	LoadOverlaySlot	medium	If n differs from data_0211c114, unloads the current one (func_02041e10), calls FS_LoadOverlay(0, n) and records n.
+func	func_0205d9f8	ActorGetTilePos	medium	Writes s16 position fields +0x30 and +0x34 divided by 32 to two u8 outputs (pixel position to grid cell).
+func	func_0206dfac	ActorGetScreenPosByUnit	low	Finds the actor for key a in the gameState+0x9db8 list and copies three u16 at +0x3c, +0x3e, +0x40 to the output.
+func	func_020642b0	ActorCall020642a0ByKey	low	Looks up key via func_0205d828 and calls func_020642a0(a, node, c) when found.
+func	func_0205e9ac	ActorSetBytes54UnlessLocked	low	Writes a,b to bytes 0x54/0x55 unless bit 5 of byte 0xf4 is set.
+func	func_0205e9c0	ActorSetField58IfAllowed	low	Writes x to u16 0x58 unless func_02065fb4 or func_02065d94 hold for the actor's key (+0xc).
+func	func_0205eaec	ActorSetFields4cIfAllowed	low	Writes a,b to +0x4c/+0x50 unless bit 4 of byte 0xf4 is set or func_02065d94(key) holds.
+func	func_02065d94	UnitProp6Is84	low	Returns func_020b4e18(a, 6) == 0x84; meaning of property 6 value 0x84 not established.
+func	func_02065fb4	UnitKind02065d80Is2	low	Returns func_02065d80(a) == 2.
+func	func_02059694	SetFlag2cBit0	low	Sets or clears bit 0 of the u32 at +0x2c by a boolean.
+func	func_020304b8	SetAllocMode	low	Stores v into data_0211bf8c, the selector switched on in func_02030214.
+func	func_0204c8d8	ObjArrayTranslate	medium	Adds dx,dy to the s16 x,y at +0xa/+0xc of each non-NULL pointer in an array of n.
+func	func_02049d5c	RandNext16	high	Returns func_0201eb88() (the LCG) truncated to u16.
+func	func_02047564	DirToDelta	high	Maps direction 0..3 to a unit step (0:+y, 1:-x, 2:+x, 3:-y) written to s8 x,y.
+func	func_0201dd54	TaskResume	high	Clears the pause byte at +4 that func_0201d9d0 checks before running a task.
+func	func_020566b0	ObjDisableSlotById	low	FindObjById then func_02056640(o, i, 0); counterpart of func_0205668c.
+func	func_0204aa4c	MakeCodeC0	low	Returns v | 0xc0, the tag func_0204a954 tests for.
+func	func_0204a9a0	GetSecondByte	low	Returns p[1], the argument byte after a 0xc0-tagged code byte.
+func	func_020496cc	WaitUntil020496fc	low	Yields the task (o->f(1)) in a loop until func_020496fc(a) is non-zero.
+func	func_020416a4	ListCount	high	Counts nodes by following next pointers at offset 0 until NULL.
+func	func_0201fa04	FileEntriesHasFree	medium	Scans the 0x60 entries of data_0212622c and returns 1 when one has state 0.
+func	func_0208b124	Grid_GetCell	medium	Bounds-checks x,y against u8 width/height at +8/+9 and returns the 12-byte cell at +0xc indexed x + w*y.
+func	func_0207b980	GetField14	low	Returns u32 at offset 0x14 of its argument; owner struct not established.
+func	func_0205395c	ObjGetFlag270Bit4ById	low	FindObjById and return bit 4 of the flags at +0x270 (the bit func_020538e0 sets for the current object), 0 if missing.
+func	func_0201f558	SetCurrentSceneArg	low	Stores a u16 into data_0212615c, the value func_0201f568 returns.
+func	func_0201f384	SceneTableSet	medium	Writes a to +0 and b to +4 of the 12-byte entry n of data_021260d8, the fields func_0201f1f4 passes to func_0201db30 as fn and stack size.
+func	func_0208fd7c	SetData0212eea8FieldCc	low	For a==0 stores b at +0xcc of *data_0212eea8, a==1 forwards to func_020d6170.
+func	func_0208fea4	SetData0212eea8FieldD3	low	For a==0 stores byte b at +0xd3 of *data_0212eea8, a==1/2 forward to func_020d61f4.
+func	func_02089508	GetData0212ee1eByte8	low	Returns u8 at +8 of data_0212ee1e.
+func	func_020894f8	SetData0212ee1eByte8	low	Stores u8 at +8 of data_0212ee1e.
+func	func_02029ee4	Thunk_02029ef0	low	Pass-through call to func_02029ef0 with the same four arguments.
+func	func_020490e8	Call02049090WithAllocator	low	Calls func_02049090 passing allocator func_020427d8 (heap 5) or func_02042724 depending on d.
+func	func_0201d9d0	TaskRunAll	high	Iterates the task list at data_02125a28 running each task that is not dead or paused (callback or stack-switched coroutine via func_0201de84), then unlinks and frees tasks with state 1.
+func	func_0201dcc4	TaskKillById	high	Walks the task list and sets state 1 (dead) on every task whose s16 id matches.
+func	func_0201dd24	TaskPauseById	high	Walks the task list and sets the pause byte on every task whose s16 id matches.
+func	func_0201fce4	FileEntryOpenPacked	medium	Reads two consecutive 6-byte directory records for sub-file c from pack header a, allocs a free entry in data_0212622c and fills its offset (+4) and size (+8, difference of the two offsets <<2) for file b.
+func	func_0201fea8	FileEntryEnqueue	medium	Finds a free (0xff) slot in the queue data_02127704 (slots 0..0xf for priority 0, 0x10..0x5f for priority 1) and stores the entry index there.
+data	data_0211ca4c	sMessagePakPathFmt	high	Bytes at this address in arm9.bin are the string "system/rom/JD_message_%d.pak", passed as the format in func_02084af8.
+func	func_02083470	TransferQueuePushImpl	medium	Builds a request {src d, dst c, size e, 6-bit id, free flag}; runs it at once via func_01ff94dc when data_0212e4a4.f4 is set, else appends it to the ring buffer (func_01ff9580/func_01ff9534) and adds its size to +0x800.
+func	func_020836e8	TransferQueueContains	medium	Scans both ring buffers of data_0212e4a4 (16-byte entries, head index at +0x805, capacity +0x804, count +0x807) for an entry with fields a and b matching.
+data	data_0212e4a4	gTransferQueue	medium	Pointer to two 0x808-byte ring buffers of 16-byte copy requests used by func_02083470/func_020836e8; +4 is an immediate-mode flag.
+func	func_02029dd8	GetSlotValueOrMinus1	low	Picks a byte from data_021289dc->f10[i] or data_02128854[i] depending on bit c, maps it through func_02086664 and returns -1 on failure; what the slots hold is not established.
+func	func_02086664	ZeroToOne	high	Returns 1 when a == 0, else a.
+func	func_02085914	DListRemoveAndFree	high	Unlinks node from the list (func_020858ac) then frees it (MemFree thunk func_0208610c).
+func	func_0207b990	GetFirstWordOfArg2Alt	low	Returns b[0], ignoring the first argument; identical body to func_0207b9a0.
+func	func_0206e718	UnitActorSetFlag2cBit0	low	Finds the unit's actor in the gameState+0x9db8 list and calls func_02059694(actor, b), which sets/clears bit 0 at +0x2c.
+func	func_0205d570	GetSelectedActorUnit	low	Returns func_0205d820 (actor's unit, +0xc) of the actor func_0205d4f8() returns, or 0; which actor func_0205d4f8 selects was not read.
+func	func_0204ea48	ObjSetFlagB1	low	Stores v into bitfield b1 of the object's flag word.
+func	func_0204ea60	ObjSetFlagB2	low	Stores v into bitfield b2 of the object's flag word.
+func	func_0204c884	FindAndCall0204bdacById	low	Walks the list at data_021299d0 (next at +4, s16 id at +8) and calls func_0204bdac on the node with matching id.
+func	func_0204867c	Bgr555ToFx12	high	Splits a BGR555 colour into r,g,b 5-bit channels and shifts each left 12 (fx32) into three outputs.
+func	func_0206e078	UnitActorCall0205da24	low	Finds the unit's actor and forwards (actor, b, c, d) to func_0205da24.
+func	func_0206d858	UnitActorSetField5a	low	Finds the unit's actor and calls func_0205e974(actor, b) (guarded write of byte 0x5a).
+func	func_02065d80	UnitGetProp7e	low	Returns (u8)func_020b6140(a, 0x7e).
+func	func_0205d9b0	ActorGetTilePosOrTarget	medium	If the pointer at +0x70 is set, returns its s16 +0x14/+0x18 divided by 32, else the actor's own tile position (func_0205d9f8).
+func	func_0205d83c	ActorGetUnitTilePos	medium	Reads unit properties 0x2e and 0x2f (func_020b5424) of the actor's unit (+0xc) into two u8 outputs, the same pair func_0206e018 uses as the fallback for position/32. "Unit" is inferred from that fallback, not tied to the RAM map.
+func	func_0206dd80	GameStateGetByteC936	low	Returns the byte at gameState+0xc936 (func_0206ddd4 sets it to 2).
+func	func_0201f698	SetData021276f8	low	Stores a byte into data_021276f8, which func_0201f6a8 (file system init) zeroes.
+func	func_02026e88	InitSubsystems02026e88	low	Calls four void init/update functions in sequence (func_02026f94, func_02030180, func_02028070, func_020215f4).
+func	func_0201ddf8	TaskSetPostCallback	medium	Stores v at task +0x48, the callback the scheduler func_0201d9d0 calls after resuming a stack task.
+func	func_02086658	PackBits14And30	low	Returns (a << 14) | (b << 30).
+func	func_0208333c	GetData02129aa0	low	Returns the address of data_02129aa0.
+func	func_0206dc30	GameStateClearWordC5e2	low	Writes 0 to the u16 at gameState+0xc5e2.
+func	func_020670a8	UnitSetFlag3fBit4	low	Sets bit 4 of byte 0x3f in the record func_020b4e18(a, 1) returns.
+func	func_0205967c	SetFlagDaBit14	low	Sets or clears 0x4000 in the u16 at +0xda by a boolean.
+func	func_02047790	WaitUntil02047768	low	Yields the task (callback at +0xc with 1) until func_02047768() is non-zero.
+func	func_0206e4c4	UnitActorCall0205b9cc	low	Finds the unit's actor and forwards (mgr, actor, b, c) to func_0205b9cc.
+func	func_0206df28	UnitActorCall0205d96c	low	Calls func_0205d96c(actor of unit a, b).
+func	func_020709b0	Call02070784With0	low	Thunk: func_02070784(a, b, 0).
+func	func_02020e98	GetVolumePercentScaled	low	Returns data_021277b4 * 100 / 127 / 10000 (a 0..127 fixed-point volume converted to percent); owner of data_021277b4 not read.
+func	func_02052fbc	ObjSetBoolField	low	Sets a field to 0 when v == 0 and 1 otherwise.
+func	func_0203f438	Lookup0203f350WithFallback	low	Calls func_0203f350(a, b, a[0x143]) and retries with 0 when that returns 0.
+func	func_0201ebc8	LineStepperInit	high	Stores endpoints, computes |dx|,|dy| with step signs, half = dy>>1, err = 0 and cnt = dy (Bresenham setup stepping along y).
+func	func_0201ec58	LineStepperStep	high	While cnt > 0: decrements cnt, advances y by sy, accumulates err += dx and steps x by sx while err >= dy.
+func	func_0201ffa4	FileEntryReadBlocking	medium	Same setup as func_0201ff60 (buffer, length, state 2, enqueue) then yields with func_0201e21c(1) until func_02020000 reports done.
+func	func_02030338	MemAllocByCategoryAlt	medium	Same category/mode dispatch as func_02030214, but mode 1 calls func_0211445c instead of func_021143f0 and the non-4 categories alloc abs(n) with the direction flag fixed at 0.
+func	func_0204ac60	MsgStrConcat	medium	Copies s then t into d, keeping two-byte 0xc0-prefixed codes together, writes the terminator and returns total bytes including NUL.
+func	func_0204b328	MsgStrNextSegment	low	Scans the string; returns 0 at control code 1 or end, and on control code 0 returns the pointer two bytes on when that is neither control code 1 nor NUL; what codes 0/1 mean (line/page break) is inferred.
+func	func_02070478	PanelPrintf	low	Variadic: binds text buffer q->e[n].b to the text context q->f38 (func_0203a788), formats fmt with the va_list (func_0203a838) and draws at x (func_0203a9c4).
+func	func_02070174	PanelRelease	low	Decrements refcount at +0x46 and at zero closes up to 5 file entries (func_0201ffe8) and frees 5 buffers (MemFree), then zeroes the 0x88-byte struct.
+func	func_02053a58	ObjGetCursorIndexById	low	Returns byte 0x31a for object types 0/1 or 0x68e for type 2 (the index func_02053aa8 uses into the type-2 item array), 0 if not found.
+func	func_02053aa8	ObjGetSelectedItemById	medium	For a type-2 object returns u16 items[sel] where items is at +0x69c and sel is the byte at +0x68e.
+func	func_02053ae0	ObjFindItemIndexById	medium	For a type-2 object searches the u16 item array at +0x69c (count byte at +0x68c) for v and returns its index, 0 if absent.
+func	func_020290b4	FindNodeByIdAndField9c	low	Walks the list at data_02128b60->first (next at +0xe8) for a node with u16 +0xf4 == a and u16 at (+0xe0)->+0x9c == b.
+func	func_02054da8	ObjCreateFromParams	low	Creates an object via func_020544b4(p, q[0], q[1]), optionally initialises it from q (func_020502c0), copies two flag bits and returns its id.
