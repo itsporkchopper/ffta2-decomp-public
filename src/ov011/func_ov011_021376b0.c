@@ -51,18 +51,19 @@ s32 func_ov011_021376b0(Self *self0) {
     s32 r;
     u32 x;
     s32 w;
-    struct { Self *self; L8 l8; u32 l10; } st;
+    s32 z;
+    struct { L8 l8; u32 l10; } st;
     u8 buf[100];
-    st.self = self0;
     o = func_ov011_021345dc(self0);
-    tab = st.self->tab;
-    tab->h0 = 0;
-    w = st.self->w208;
+    tab = self0->tab;
+    z = 0;
+    tab->h0 = z;
+    w = self0->w208;
     if (w != 0x63 && w != 0x64 && w != 0x65) goto go;
     tab->h2 = 0;
     return 0;
 go:
-    func_ov011_02134bbc(st.self);
+    func_ov011_02134bbc(self0);
     a5 = (u8)func_020b4e18(o, 5);
     a10 = (u8)func_020b4e18(o, 0xa);
     if (func_0208ac10() == 3) {
@@ -102,8 +103,8 @@ go:
     }
 done:
     func_0208a780(buf, tab->w, 4, tab->h2, func_ov011_02137674);
-    a10 = func_ov011_02137600(st.self);
-    k = 0;
+    a10 = func_ov011_02137600(self0);
+    k = z;
     goto c2;
 b2:
     if (a10 == tab->w[k]) {

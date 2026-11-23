@@ -205,12 +205,11 @@ body:
         cb2: if (k < ((volatile O *)o)->h12) goto bb2;
         }
     } else if (t == 1) {
-        k = 0;
         sum = (s32)o->f188;
-        switch (data_02128b8c.f0) {
-        case 0:
-            r5 = k;
-            r6 = r5;
+        if (data_02128b8c.f0 != 0) {
+            k = 0;
+            r5 = 0;
+            r6 = 0;
             goto cd1;
         bd1: sum++; r5 += 3; r6 += 6; k++;
         cd1: if (k < ((volatile O *)o)->h10) goto bd1;
@@ -218,10 +217,10 @@ body:
             goto cd2;
         bd2: sum++; r5 += 4; r6 += 8; k++;
         cd2: if (k < ((volatile O *)o)->h12) goto bd2;
-            break;
-        default:
-            r5 = k;
-            r6 = r5;
+        } else {
+            k = 0;
+            r5 = 0;
+            r6 = 0;
             goto cc1;
         bc1: sum++; r5 += 3; r6 += 6; k++;
         cc1: if (k < ((volatile O *)o)->h10) goto bc1;
@@ -229,7 +228,6 @@ body:
             goto cc2;
         bc2: sum++; r5 += 4; r6 += 8; k++;
         cc2: if (k < ((volatile O *)o)->h12) goto bc2;
-            break;
         }
     } else {
         pr[0] = fxm(pr[0], 0x29);

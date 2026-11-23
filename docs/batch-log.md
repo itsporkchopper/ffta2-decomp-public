@@ -5625,3 +5625,29 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   first schedule's' only checks the first pre-RA block overlapping a
   post-RA block; when an if-converted diamond merged a later block into it
   (ov004's last block), check each pre-RA block's order separately.
+- Batch 1182 (near, 2/2): func_02035660 (1 -> 0): one of two equal head
+  copies hoisted above a plain cmp #0; beq (the S1 single-case switch
+  always gives bne). The lever is the def of the zero both copies come
+  from, k = 0;, at the head of each arm of a plain if/else: r5 = k; r6 =
+  r5; and r5 = 0; r6 = 0; both match, an extra k = 0 in the parent changes
+  nothing, and without it the if/else hoists both copies. Dump of the
+  match: at the arm's first schedule mov k,#0 heads the block (height 4
+  over the copies' 3), head-copy call 1 (0x502ee0) moves it into the
+  parent (logged), the first copy is in the parent and the second in both
+  arms in the final code (call 2, inferred). This closes the 'no shape
+  gives beq' residual in research/mwccarm-optimization-level.md (Head
+  copies of an if/else). func_ov011_021376b0 (9 -> 0; can leave the
+  guide's Still open list): an exact spill tie between the param (2L+D-C =
+  6, L 4) and the hoisted &l10 lda (L-D-C = 6), both degree 15, spilled
+  the higher vreg (the address). Fix: self as a plain register param (no
+  stack struct), and under propagation off a one-def s32 z = 0 stored as
+  tab->h0 = z and reused as the loop-2 init k = z;. z is still live after
+  the strh, so the strh no longer ends a reload region of the param (L 4
+  -> 3, cost 4, spilled first); z, live through the loop, is the cheapest
+  pick and spills as remat (no code, no slot); insertspillcode still
+  reloads before each read, so the 4 reloads match. l8/l10 stay one
+  12-byte struct (separate locals scored 2, slot order). Spill ties: print
+  every candidate's L, D, C and current degree at each spill pick. A copy
+  of a param into another local does not raise C (it is forwarded before
+  allocation, even under propagation off); a value kept live across the
+  store that ends a reload region lowers L by one.
