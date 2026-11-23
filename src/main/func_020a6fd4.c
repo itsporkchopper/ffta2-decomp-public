@@ -197,13 +197,13 @@ L7398:
             func_02061300(w.arr, r4, 0x14);
             ap = w.arr;
             r6 = r4;
-            n = data_02130510.f6c0;
             goto c7654;
         b7644:
-            if (ap[r6] == h) r4++;
+            { s32 v = ap[r6]; if (v == h) r4++; }
             r6++;
         c7654:
-            if ((s32)r6 < (s32)n) goto b7644;
+            pb = &data_02130510;
+            if ((s32)r6 < (s32)pb->f6c0) goto b7644;
             w.w18 = w.w18 + r4;
             func_02009594(&w.a, 0, 0x18);
             w.a.a = 2;

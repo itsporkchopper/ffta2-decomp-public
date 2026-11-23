@@ -2,10 +2,10 @@
 
 extern u32 func_020a0788(void);
 extern void func_0207244c(u8 *a);
-extern u32 func_0205d570(u8 *a, u32 b, u32 c);
+extern u32 func_0205d570(u8 *a, u8 b, u8 c);
 extern void func_02090640(void);
 extern void func_020727a0(u32 a, u32 b, u32 c);
-extern void func_020a06e4(u32 a, u32 b);
+extern void func_020a06e4(u8 a, u8 b);
 extern void func_0206d8f4(u32 a);
 extern void func_0206dfac(u32 a, s16 *b);
 extern void func_0206ddd4(s32 a, s32 b, s32 c);
@@ -31,7 +31,7 @@ typedef struct { u8 pad[0x90c]; struct { u32 p[3]; void (*f)(u32); } *t; u8 pad2
 
 static inline s32 nz(u32 v){ switch (v) { default: return 1; case 0x10000001: return 0; } }
 
-u32 func_020743ac(u32 *a, u8 *b, u32 c, u32 z, u32 *d, S *src, u32 m, u32 n)
+u32 func_020743ac(u32 *a, u8 *b, u32 c, u32 z, u32 *d, S *src, u8 m, u8 n)
 {
     u32 v;
     u32 tk;
