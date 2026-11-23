@@ -21,8 +21,11 @@ extern void func_ov003_0213bd30(s32 *o);
 
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
+#pragma opt_dead_assignments off
 s32 func_ov003_0213be28(u16 keys, u16 keys2, u16 *flag, s32 off, s32 *out, s32 val) {
+    s32 fl;
     s32 i;
+    s32 idx;
     s32 bestDist = 0x7fffffff;
     s32 best;
     s32 *o = *(s32 **)((u8 *)G + 0x1bc);
@@ -48,46 +51,42 @@ lc:
     if (i < G->n) goto lb;
     }
     if ((keys2 & 0x300) != 0 || (*flag & 2) != 0) {
-        i = 0;
+        fl = 0;
         if ((*flag & 2) != 0) {
-            i = 1;
+            fl = 1;
             G->cur = val;
             *(volatile u16 *)flag = 0;
+            goto done;
         } else if ((keys2 & 0x100) != 0) {
-            s32 idx;
-            s32 k;
-            St **gq;
-            s32 z;
             idx = G->cur;
-            gq = &data_ov003_0213f0a0;
-            k = 0x30;
-            z = 0;
             for (;;) {
                 idx++;
-                if (idx >= (*gq)->n) idx = z;
-                if ((*gq)->cur == idx) break;
-                if (func_ov003_0213bdb8(((It *)((u8 *)(*gq)->items + idx * k))->f14) != 0 && func_ov003_0213c4e0((s32)((u32)off + (u32)idx)) != 0) {
-                    i = 1;
+                if (idx >= G->n) idx = 0;
+                if (G->cur == idx) break;
+                if (func_ov003_0213bdb8(G->items[idx].f14) != 0 && func_ov003_0213c4e0((s32)((u32)off + (u32)idx)) != 0) {
+                    fl = 1;
                     break;
                 }
             }
             G->cur = idx;
         } else if ((keys2 & 0x200) != 0) {
-            s32 idx = G->cur;
-            St **gp;
-            gp = &data_ov003_0213f0a0;
+            idx = G->cur;
             for (;;) {
                 idx--;
-                if (idx < 0) idx = (s16)((u32)(*gp)->n - 1u);
-                if ((*gp)->cur == idx) break;
-                if (func_ov003_0213bdb8((*gp)->items[idx].f14) != 0 && func_ov003_0213c4e0((s32)((u32)off + (u32)idx)) != 0) {
-                    i = 1;
+                if (idx < 0) idx = (s16)((u32)G->n - 1u);
+                if (G->cur == idx) break;
+                if (func_ov003_0213bdb8(G->items[idx].f14) != 0 && func_ov003_0213c4e0((s32)((u32)off + (u32)idx)) != 0) {
+                    fl = 1;
                     break;
                 }
             }
             G->cur = idx;
+        } else {
+            goto done;
         }
-        if (i == 0) return -1;
+        i = idx;
+    done:
+        if (fl == 0) return -1;
         if ((keys & 0xf0) != 0) *out = 1;
         {
             s32 c = G->cur;
@@ -99,19 +98,19 @@ lc:
         return 1;
     } else {
         s32 reached;
-        i = 0;
+        fl = 0;
         if ((keys & 0x40) != 0) {
-            i = 1;
+            fl = 1;
             o[2] = (s32)((u32)o[2] - 0x3000u);
         } else if ((keys & 0x80) != 0) {
             o[2] = (s32)((u32)o[2] + 0x3000u);
-            i = 1;
+            fl = 1;
         }
         if ((keys & 0x10) != 0) {
-            i = 1;
+            fl = 1;
             o[1] = (s32)((u32)o[1] + 0x3000u);
         } else if ((keys & 0x20) != 0) {
-            i = 1;
+            fl = 1;
             o[1] = (s32)((u32)o[1] - 0x3000u);
         }
         if (best != -1) {
@@ -162,7 +161,7 @@ lc:
                         if (o[2] >= ((s32)((u32)ty << 12))) o[2] = ((s32)((u32)ty << 12));
                     }
                 }
-                if (i == 0) {
+                if (fl == 0) {
                     G->spd = (s32)((u32)G->spd + 0x88u);
                 } else {
                     G->spd = (s32)((u32)G->spd - 0x88u);
