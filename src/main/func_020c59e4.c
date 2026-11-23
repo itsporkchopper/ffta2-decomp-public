@@ -26,29 +26,35 @@ extern s32 func_020c0fa0(void *s, u8 *base, u32 n, u32 b, u32 x, u32 y, u32 z);
 extern u8 *func_020c4bec(S *s);
 extern u32 func_0201eb88(u32 a);
 
-typedef struct { s32 lim; u8 *q; W *w; s32 total; u8 *base; s32 t; s32 cnt2; s32 ij; u8 b2c; u8 b2d; } L;
-
-
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
-s32 func_020c59e4(S *s, u32 id, s32 flag)
+#pragma opt_lifetimes off
+s32 func_020c59e4(S *s, u32 id, s32 flag, s32 x)
 {
+    s32 ij;
+    s32 cnt2;
+    u8 t;
+    u8 *base;
+    s32 total;
+    W *w;
+    u8 *q;
+    s32 lim;
+    u8 b2d;
+    u8 b2c;
     s8 *buf;
-    L l;
     u16 *cp;
+    s32 y;
 
     if (flag >= 0) {
-        l.lim = flag & 0xff;
+        lim = flag & 0xff;
     } else {
-        l.lim = func_020b5424(s->f0, 0x34) & 0xff;
+        lim = func_020b5424(s->f0, 0x34) & 0xff;
     }
-    l.q = func_0205d828(func_020672ec() + 0x9db8, s->f0);
-    l.total = (s16)s->w * (s16)s->h;
-    buf = (s8 *)__alloca(l.total);
+    q = func_0205d828(func_020672ec() + 0x9db8, s->f0);
+    total = (s16)s->w * (s16)s->h;
+    buf = (s8 *)__alloca(total);
     {
-        u32 yy;
-        s32 x;
-        s32 y;
+        u8 yy;
         y = 0;
         goto yc;
     yb:
@@ -69,7 +75,7 @@ s32 func_020c59e4(S *s, u32 id, s32 flag)
         if (y < s->h) goto yb;
     }
     *(volatile s32 *)&s->n = 0;
-    l.base = (u8 *)s + 8 + 0x10000;
+    base = (u8 *)s + 8 + 0x10000;
     {
         Ent *ent;
         s32 k;
@@ -85,8 +91,8 @@ s32 func_020c59e4(S *s, u32 id, s32 flag)
             s32 c;
             ux = func_020b5424(o, 0x2e);
             uy = func_020b5424(o, 0x2f);
-            c = func_020c5758(s, l.base, 0x200, ent->f10, id, ux & 0xff, uy & 0xff);
-            func_020c5850(s, buf, ent->f10, id, l.base, c);
+            c = func_020c5758(s, base, 0x200, ent->f10, id, ux & 0xff, uy & 0xff);
+            func_020c5850(s, buf, ent->f10, id, base, c);
         }
         k = func_020c968c(s, k, id);
     kc:
@@ -94,46 +100,44 @@ s32 func_020c59e4(S *s, u32 id, s32 flag)
     }
     {
         s32 wd;
-        s32 rx;
-        s32 ry;
         u8 *e2;
-        l.w = func_020c0d74(s);
-        cp = &l.w->cnt;
-        l.ij = 0;
+        w = func_020c0d74(s);
+        cp = &w->cnt;
+        ij = 0;
         *cp = 0;
         goto ic;
     ib:
-        if (buf[l.ij] > 0) {
+        if (buf[ij] > 0) {
             wd = s->w;
-            ry = (u8)(l.ij / wd);
-            rx = (u8)(l.ij % wd);
-            if (wd > rx && s->h > ry) {
-                l.w->arr[(*cp)++] = l.ij;
-                e2 = func_020c2910(s, rx, ry);
-                e2[2] = func_020c56fc(s, buf, rx, ry);
+            y = (u8)(ij / wd);
+            x = (u8)(ij % wd);
+            if (wd > x && s->h > y) {
+                w->arr[w->cnt++] = ij;
+                e2 = func_020c2910(s, x, y);
+                e2[2] = func_020c56fc(s, buf, x, y);
             }
         }
-        l.ij++;
+        ij++;
     ic:
-        if (l.ij < l.total) goto ib;
+        if (ij < total) goto ib;
     }
     {
         u8 *e;
         u8 *q2;
         s32 m;
         Pr *p;
-        l.ij = 0;
+        ij = 0;
         goto jc;
     jb:
-        func_020c41a4(s, l.ij, &l.b2d, &l.b2c);
-        l.cnt2 = func_020c5758(s, l.base, 0x200, s->f0, id, l.b2d, l.b2c);
-        l.t = func_020c56fc(s, buf, l.b2d, l.b2c) & 0xff;
+        func_020c41a4(s, ij, &b2d, &b2c);
+        cnt2 = func_020c5758(s, base, 0x200, s->f0, id, b2d, b2c);
+        t = func_020c56fc(s, buf, b2d, b2c);
         m = 0;
         goto mc;
     mb:
-        p = &((Pr *)l.base)[m];
-        if (func_020c0300(s->f0, id, ((Pr *)l.base)[m].x, p->y) == 0) goto mnext;
-        if (func_020c09ec(l.q, (s8)p->x, (s8)p->y, l.lim) == 0) goto mnext;
+        p = &((Pr *)base)[m];
+        if (func_020c0300(s->f0, id, ((Pr *)base)[m].x, p->y) == 0) goto mnext;
+        if (func_020c09ec(q, (s8)p->x, (s8)p->y, lim) == 0) goto mnext;
         q2 = func_020c2910(s, p->x, p->y);
         e = func_020c4bec(s);
         if (e == 0) {
@@ -141,19 +145,19 @@ s32 func_020c59e4(S *s, u32 id, s32 flag)
         }
         { u8 a = q2[0], b = q2[1]; e[4] = a; e[5] = b; }
         { u8 a = q2[2], b = q2[3]; e[6] = a; e[7] = b; }
-        e[6] = l.t;
+        e[6] = t;
         e[7] = func_0201eb88(0);
-        e[2] = l.b2d;
-        e[3] = l.b2c;
+        e[2] = b2d;
+        e[3] = b2c;
         e[0] = p->x;
         e[1] = p->y;
     mnext:
         m++;
     mc:
-        if (m < l.cnt2) goto mb;
-        l.ij++;
+        if (m < cnt2) goto mb;
+        ij++;
     jc:
-        if (l.ij < l.w->cnt) goto jb;
+        if (ij < w->cnt) goto jb;
     }
     return s->n;
 }
