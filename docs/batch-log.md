@@ -5016,3 +5016,31 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   be26fc130802c06c0a9c5ee11cd4794ad6872223; independently
   defaultstockchecked57 twice, source/nativefullbyte-domainproofs pass. No
   match, override or registration.
+- Batch 1152 (near, 2/2): func_020743ac (entry stack-param load ldr m
+  placed between ldr src / str src home spill): give m and n their
+  caller-declared u8 type AND declare the callees they are passed to with
+  u8 params (func_0205d570(u8 *, u8, u8), func_020a06e4(u8, u8)). The sole
+  ROM caller, func_02074614 (relocs: 0x020746e4), passes both with ldrb,
+  so the values fit. u8 passed to u8 keeps the word ArgInit ldr at entry,
+  and the matched build's post-RA DAG has a memory edge ldr fp,[sp,#112]
+  -> str r0,[sp,#116] (latency 2), which puts the load at 0x10. This fits
+  the 1-byte-Object worst-case alias set
+  (research/mwccarm-scheduler-memory.md). With u32 callee params the u8
+  params are loaded lazily with ldrb; with u32 params there is no edge.
+  Found via matched func_02102c24, whose u8 stack params load with ldr and
+  carry such an edge. func_020a6fd4 (count-loop bound, element and base in
+  rotated registers): with LI on, the IR pass hoists data_02130510.f6c0
+  into a low @temp, which is coloured last. The fix reads it through the
+  existing pointer local, re-set in the loop test: pb = &data_02130510; if
+  ((s32)r6 < (s32)pb->f6c0) goto body; (the file has opt_propagation off).
+  The IR then leaves the load in the loop (inferred cause: pb is assigned
+  inside the loop). Backend LICM hoists it with its code-generator number
+  from the test line: v381, above the element v377 and ap v129, so it is
+  coloured first (r0), as with LI off. LI does not have to be off for the
+  whole function. The fix also needs { s32 v = ap[r6]; if (v == h) r4++; }
+  for cmp load,h (without it the score is 1). When no height explains the
+  scheduler's order (xray sched: the other instruction has a higher
+  height), an edge is missing. Add candidate edges to the post-RA DAG and
+  simulate it with xray.list_schedule to find the one that reproduces the
+  ROM. Then find matched functions whose post-RA DAG has that kind of edge
+  and copy their spelling.
