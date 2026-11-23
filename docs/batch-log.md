@@ -5947,3 +5947,45 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   read of a value whose every read feeds a call argument; (e) block
   merging (0x502290) runs once before the loop passes and again only after
   allocation, so a preheader is never merged before colouring.
+- Batch 1195 (near, 0/1): mwccarm addresses a variable that the
+  translation unit defines with an initialiser (static or not, `= 0` too)
+  as section base + offset: one pool word for the TU's .bss or .data and a
+  per-variable displacement, with backend CSE sharing the base across
+  variables. Uninitialised definitions and externs use their own symbol,
+  and `&var` passed as a value uses the variable's symbol even then.
+  Signatures in the ROM: one base word used by many functions with small
+  offsets, offsets reached by one function only (its function-scope
+  statics, in function address order), and the same address twice in one
+  pool (base word plus &var word). func_020aa33c and the matched
+  func_020ab6e8 both have 0x0211d2ac twice; func_020ab6e8 spells the
+  second word `data_0211d2b4 - 8` (the guide's 'Literal pool entries'
+  cites func_020ab68c for it, whose pool has no such word). Alias
+  consequence, which extern struct views cannot reproduce: each access
+  keeps its own variable's whole-object alias, and a base register created
+  for another variable turns it into the worst-case alias (alias union
+  0x559600 adds both objects to worst_case_ptr). Function-scope statics
+  start outside worst_case_ptr (they join worst_case_func), so a store to
+  one has no memory edge to the epilogue pop and `add sp` is scheduled
+  before it; a union puts it back in. Check for this before modelling
+  aliases when a draft's remaining diffs are store/load order between two
+  globals reached through one base register, or `add sp` before the last
+  global store of a block, and the base word is shared by many functions.
+  Section layout of such definitions (model in /Users/jocole/misc-repos/ff
+  ta2-decomp/build/research/scratch-1195/b1195_laysim.py, 22 of 22
+  probes): those seen before the first generated function are kept
+  last-in-first-out and sorted by ascending size with MSL qsort (a
+  heapsort, unstable); once a function has been generated every
+  definition, file-level or function-scope static, is allocated at once in
+  source order. The ROM's two blocks are in forward order. `match.py
+  check` prints MATCH for a source that defines its own data: a pool word
+  relocating to the object's own .bss/.data section symbol is only
+  compared when the ROM has no relocation there. /Users/jocole/misc-repos/
+  ffta2-decomp/build/research/scratch-1195/v/b1195_tu2.c is such a file;
+  it must not be registered or ingested as a match. Tools left in
+  /Users/jocole/misc-repos/ffta2-decomp/build/research/scratch-1195/
+  (README.txt): b1195_cmp.py (function against the ROM tolerating another
+  data layout, with the displacement map), b1195_scan2.py (CFG-aware ROM
+  scan: which function reaches which offset of a base word),
+  obs/b1195_run.py (b1187's alias observer; the b1187 runner resolved the
+  source path after importing match.py, which changes the working
+  directory, so resolve it first).
