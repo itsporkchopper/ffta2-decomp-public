@@ -1,4 +1,5 @@
 #pragma optimization_level 3
+#pragma opt_loop_invariants off
 #include "types.h"
 
 typedef struct S {
@@ -71,7 +72,7 @@ void func_02026fa0(u32 idx)
     u8 *q;
     P *p;
     u8 n;
-    volatile u32 a;
+    u32 a;
     u32 f;
     u32 b;
     u32 m;

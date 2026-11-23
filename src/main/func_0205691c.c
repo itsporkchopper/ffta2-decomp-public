@@ -18,9 +18,10 @@ extern void func_020835f8(s32 a, s32 b, void *c, s32 d);
 extern void func_020835a4(s32 a, s32 b, void *c, s32 d);
 typedef struct { u8 n; u8 pad[3]; u32 a[1]; } G;
 typedef struct { u8 tmp[9]; u8 dst[0x80]; u8 src[0x80]; } B;
-void func_0205691c(u8 *o, s32 p1, s32 p2, u8 *p3, u8 *p5)
+void func_0205691c(u8 *o, u8 p1, u8 p2, u8 *p3, u8 *p5)
 {
     signed long r4;
+    signed long r4a;
     u8 *ip;
     s32 r5;
     s32 r6;
@@ -28,7 +29,6 @@ void func_0205691c(u8 *o, s32 p1, s32 p2, u8 *p3, u8 *p5)
     s32 r8;
     s32 r3;
     s32 w4;
-    s32 sp2c;
     u8 *buf;
     s32 sp24;
     s32 sp20;
@@ -47,7 +47,7 @@ void func_0205691c(u8 *o, s32 p1, s32 p2, u8 *p3, u8 *p5)
         buf = func_02030214(*(s32 *)(o + 0x38c) * 2, 0);
         *(u8 **)(o + 0x390) = buf;
         func_02009594(buf, 0, *(s32 *)(o + 0x38c));
-        r7 = (u8 *)((u32)*(u8 *volatile *)&buf + (u32)*(s32 *)(o + 0x38c));
+        r7 = (u8 *)((u32)buf + (u32)*(s32 *)(o + 0x38c));
         func_02009594(r7, 0, *(s32 *)(o + 0x38c));
         sp20 = func_020845c8();
         r6 = *(s16 *)(o + 0x12) & 7;
@@ -83,20 +83,19 @@ plain:
         r6 = 0;
         goto c1;
 b1:
-        r4 = r6 << 3;
+        r4a = r6 << 3;
         if (r6 < 8) {
             a = r6 << 2;
-            func_02009650(&src[a], &dst[r4], 4);
-            func_02009650(&src[a + 0x20], &dst[r4 + 4], 4);
+            func_02009650(&src[a], &dst[r4a], 4);
+            func_02009650(&src[a + 0x20], &dst[r4a + 4], 4);
         } else {
             b = (r6 - 8) << 2;
-            func_02009650(&src[b + 0x40], &dst[r4], 4);
-            func_02009650(&src[b + 0x60], &dst[r4 + 4], 4);
+            func_02009650(&src[b + 0x40], &dst[r4a], 4);
+            func_02009650(&src[b + 0x60], &dst[r4a + 4], 4);
         }
         r6++;
 c1:
         if (r6 < 16) goto b1;
-        sp2c = sp24 & 1;
         r6 = 0;
         goto c2;
 b2:
@@ -106,7 +105,7 @@ b2:
         } else if ((u32)r8 >= *(u32 *)(o + 0x38c)) {
             goto done;
         }
-        if (sp2c == 0) {
+        if ((sp24 & 1) == 0) {
             r3 = 0;
             ip = r7 + r8;
             goto c3;
@@ -171,7 +170,7 @@ b7:
         r6 = 0;
         goto c8;
 b8:
-        *(u32 *)(*(u8 *volatile *)&buf + (((o[0x370] * r4 + r5) << 5) + (r6 << 2))) =
+        *(u32 *)(buf + (((o[0x370] * r4 + r5) << 5) + (r6 << 2))) =
             *(u32 *)(r7 + (r6 * w4 + ((r5 << 2) + ((r4 * w4) << 3))));
         r6++;
 c8:
@@ -230,16 +229,16 @@ c11:
         *(u8 **)(o + 0x380) = (u8 *)((u32)p5 + (((o[0x371] - 1u) * o[0x370]) << 5));
         return;
     }
-    func_020835f8(sp14, *(u16 *)(o + 0x37c) << 5, *(u8 *volatile *)&buf, o[0x370] << 5);
+    func_020835f8(sp14, *(u16 *)(o + 0x37c) << 5, buf, o[0x370] << 5);
     r4 = 1;
     goto c12;
 b12:
     {
         s32 ww = o[0x370];
-        func_020835a4(sp14, *(u16 *)(o + r4 * 2 + 0x37c) << 5, *(u8 *volatile *)&buf + ((r4 * ww) << 5), ww << 5);
+        func_020835a4(sp14, *(u16 *)(o + r4 * 2 + 0x37c) << 5, buf + ((r4 * ww) << 5), ww << 5);
         r4++;
     }
 c12:
     if (r4 < o[0x371]) goto b12;
-    *(u8 **)(o + 0x380) = (u8 *)((u32)*(u8 *volatile *)&buf + (((o[0x371] - 1u) * o[0x370]) << 5));
+    *(u8 **)(o + 0x380) = (u8 *)((u32)buf + (((o[0x371] - 1u) * o[0x370]) << 5));
 }

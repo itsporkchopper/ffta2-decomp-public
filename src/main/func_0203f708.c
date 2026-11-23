@@ -14,6 +14,11 @@ typedef struct {
     u8 p0[0x36 - 0x14];
     u16 f36;
 } XX;
+#define REG(a) (*(vu32 *)(a))
+static inline void G3_PushMtx(void) { REG(0x4000444) = 0; }
+static inline void G3_PopMtx(s32 n) { REG(0x4000448) = n; }
+static inline void G3_Translate(s32 x, s32 y, s32 z) { REG(0x4000470) = x; REG(0x4000470) = y; REG(0x4000470) = z; }
+static inline void G3_Scale(s32 x, s32 y, s32 z) { REG(0x400046c) = x; REG(0x400046c) = y; REG(0x400046c) = z; }
 extern const s16 data_02114774[8192];
 extern void func_020052ec(s32 a, s32 b);
 extern s32 func_0203f6f0(s32 a);
@@ -27,16 +32,15 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
     s32 vv[4][3];
     s16 pts[12];
     u16 col[4];
-    s32 f2;
-    s32 h;
-    s32 ang;
+    s32 sx;
     s32 sy;
+    s32 f2;
+    s32 ang;
     s32 tx;
-    s32 z;
+    s16 z;
     u8 *r2;
     s32 k2;
     s32 off;
-    s32 z0;
     s32 sc;
     s32 ty;
     s32 f4;
@@ -44,7 +48,7 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
     s32 i;
     Ent *en;
     s32 w;
-    s32 sx;
+    s32 h;
     s32 xo;
     s32 yo;
     s32 q;
@@ -93,16 +97,13 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
         sx = sy;
         sy = tmp;
     }
-    z0 = 0;
-    *(vu32 *)0x4000444 = z0;
-    *(vu32 *)0x4000470 = v->x + sx;
-    *(vu32 *)0x4000470 = v->y + 8 + sy;
-    *(vu32 *)0x4000470 = (u32)zz0 << 7;
-    ty = ty0;
+    G3_PushMtx();
+    G3_Translate(v->x + sx, v->y + 8 + sy, zz0 << 7);
     tx = tx0;
+    ty = ty0;
     ang = rot;
     if (f2) {
-        tx = (s32)((u32)tx * (u32)(z0 - 1));
+        { s32 m1 = -1; tx = tx * m1; }
         ang = (u16)(0x10000 - ang);
     }
     if (f4) {
@@ -110,17 +111,11 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
         ang = (u16)(0x10000 - ang);
         ty = ty * m2;
     }
-    *(vu32 *)0x4000470 = tx;
-    *(vu32 *)0x4000470 = ty;
-    *(vu32 *)0x4000470 = 0;
+    G3_Translate(tx, ty, 0);
     i = (ang >> 4) * 2;
     func_020052ec(data_02114774[i], data_02114774[i + 1]);
-    *(vu32 *)0x400046c = scx;
-    *(vu32 *)0x400046c = scy;
-    *(vu32 *)0x400046c = scz;
-    *(vu32 *)0x4000470 = 0u - (u32)tx;
-    *(vu32 *)0x4000470 = 0u - (u32)ty;
-    *(vu32 *)0x4000470 = 0;
+    G3_Scale(scx, scy, scz);
+    G3_Translate(-tx, -ty, 0);
     switch (x->f0->f10[3]) {
     case 0:
         d.f70 = 1;
@@ -211,16 +206,18 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
             d.f84 = 2;
         }
         {
-            s16 yb = yo + en->h;
-            s16 xb = xo + en->w;
-            pts[1] = (s16)yo;
-            pts[10] = (s16)yo;
-            pts[4] = yb;
-            pts[7] = yb;
-            pts[6] = xb;
-            pts[9] = xb;
-            pts[0] = (s16)xo;
-            pts[3] = (s16)xo;
+            s16 x1 = xo + en->w;
+            s16 y1 = yo + en->h;
+            s16 x0 = xo;
+            s16 y0 = yo;
+            pts[1] = y0;
+            pts[10] = y0;
+            pts[4] = y1;
+            pts[7] = y1;
+            pts[6] = x1;
+            pts[9] = x1;
+            pts[0] = x0;
+            pts[3] = x0;
             pts[11] = z;
             pts[8] = pts[11];
             pts[5] = pts[11];
@@ -231,7 +228,7 @@ s32 func_0203f708(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 
         k2++;
     } while (k2 < cnt);
     p2 = (s32)((u32)p2 + 1);
-    *(vu32 *)0x4000448 = 1;
+    G3_PopMtx(1);
     if (p2 > 0x14) p2 = 0x11;
     return p2;
 }
