@@ -5869,3 +5869,81 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   `xray.py counts` for the cut and try the plain statement order with
   propagation on before more searching; the search cannot move a cut by 4
   statements.
+- Batch 1192 (near, 1/1): func_ov003_0213d528 (9 -> 0, 0x84c, registered).
+  Disclosure for the integrator: the match uses the guide's pressure-mode
+  lever with SIX one-def rematerialisable locals, not one. Source: named
+  `none` with `cur = -1; none = cur; prev = 1; g->b8391 = prev;` after
+  loop 2 and the reset `cur = none`; plus `p3e = &data_0213143e; p3d =
+  &data_0213143d; pfl = &fl; pout = &out; k6 = 6; k10 = 10;` assigned just
+  before `cur = g->f8364` and each used once in the main loop (`*p3e > 0
+  || *p3d > 0`, be28(.., pfl, .., pout, ..), 2fc0(k6), 2fc0(k10)). All six
+  are assigned unconditionally before every read, every value fits its
+  type, no load or store moves; pass 1 spills them as rematerialisable (no
+  code, no slot). `#pragma opt_common_subs off` was not needed and is
+  dropped (the other four inherited pragmas are: every other subset of the
+  five, also with rotateloops/optimizecontrolflow off, scores 2 or more).
+  Cause (observed with xray dumps; scripts in
+  build/research/scratch-1192/): the final colouring pass has one spill
+  pick among the 8-clique {self0, idx, base, cur, e, i, keys, pool base},
+  all degree 15: base costs 65 (L32 D1 C0). With the literal `cur = -1` in
+  the loop (batch-1150 spelling, exact code, 38) cur costs 67: the in-loop
+  -1 is an `mvn`, which the cheap-constant preheader veto (0x502050: only
+  mov-encodable immediates) does not cover, so pre-RA local CSE turns its
+  hoisted def into a copy of cur; that copy is spilled and its store `str
+  cur,[sp,#28]` sits in the backend LICM preheader block, always a new
+  block of weight 1 (0x505960), so cur gets L 25. Cost what-if: base >= 67
+  or cur in (49, 65] gives 0 vregs off. With a named `none = cur` the
+  store is in the same block as `mvn cur`, and L stays 24 (65 = 65, tie to
+  the higher vreg, cur, declared before base) only if no last-use operand
+  sits between the mvn and the copy in that block's first schedule. In
+  normal mode the copy is a DAG leaf (height 1) and always lands after
+  `add r1,g,#0x8000` (last use of g) or after prev's spill store: L 25,
+  base picked (49). In pressure mode (live >= 14) picks follow program
+  order: the block has 6 live-in values, so 6 more values live across it
+  give V 12,13,14 and pressure from cycle 2: ldr =data; mvn cur; mov
+  none,cur; mov prev,#1; ldr g; add; strb. The post-allocation reschedule
+  then gives the ROM order from DAG heights. Inferred: the original also
+  had at least 12 values live into that block. Measured limits of the
+  spelling: 6, 7, 8 or 9 such locals match; 5 scores 14 (mov prev lands
+  after ldr g, no prev reload) and 4 scores 50. None may equal 1 or -1 (a
+  live holder of 1 makes `prev = 1` a CSE copy of it: 16). A u16 store
+  needs a u16 holder (`s32 k400` for `fl = k400` made a
+  non-rematerialisable conversion temp and an extra slot: 34). Placement:
+  anywhere from just before `func_ov003_02139e78(self, 0xc, i)` to loop
+  2's test block is 0; before `self->cb(2)` 2..26 and at the function top
+  6..9 (earlier blocks' first schedules enter pressure mode). Statement
+  order in the block must be cur, none, prev, store (prev first builds -1
+  as `sub` from the 1 holder). Block weights (the integrator's question),
+  dumped directly with the batch-1191 `bw` hook in a private xray build
+  (b1192_weights.py): search loop 8, loop 1 8, loop 2 8, main loop 8,
+  everything else 1, LICM preheader 1; cur = b21(w1 def) b24(w8 use)
+  b25(w1 def) b26(w1 use) b33(w8 def) b37(w8 use) b47(w8 use) b48(w8 def);
+  base = b5(w1 def) + 4 reads at w8. They are the natural-loop depths, so
+  the 65-vs-67 tie was not a mispriced weight. With weights W (main loop)
+  and W2 (loop 2) cur <= base needs W2 + 1 <= W. Under `opt_dead_code off`
+  the main loop drops to weight 1 (loop 2 stays 8: 124), and an
+  unreachable `goto b2;` into loop 2's body then drops loop 2 to 1 as
+  well: in IRO's dominator pass (0x54a3c0) a predecessor-less node gets
+  dom = {itself}, so every node reached through a node with such a
+  predecessor loses its dominators and a loop whose latch is reached that
+  way is not detected (0x54ded0). This explains batch 1191's lost weights:
+  with dead code kept, the unreachable fall-out after a `goto`/`break`
+  that ends a switch or if body is such a node. With dead code removal on,
+  the unreachable goto changes nothing. Negative results worth keeping:
+  (a) all 89 boolean optimizer pragmas (on and off) over the
+  literal-in-loop spelling: 38 everywhere except opt_optimizecontrolflow
+  off 40, dont_inline on 44, optimize_for_size 66, opt_dead_code off 124,
+  opt_returnloopdepthinstatementvalue on 131, opt_repositioncode on 192;
+  all 32 subsets of the five inherited pragmas, each with
+  rotateloops/optimizecontrolflow off: 38 at best; (b)
+  `opt_returnloopdepthinstatementvalue` (option +0x22f, byte 0x63d711)
+  makes 0x5483d0 return the raw loop depth as the statement weight (0
+  outside loops) instead of 8^depth: an undocumented lever on every spill
+  cost; (c) a block's weight is that of the statement that emits its first
+  pcode (0x4ffc90 sets it only while the block is empty; labels do not);
+  (d) tail merge (0x502a40) needs a strict diamond with equal weights and
+  stops at calls, head merge (0x502ee0) moves instructions before the
+  parent's branch, duplicated switch arms are not merged: none can hide a
+  read of a value whose every read feeds a call argument; (e) block
+  merging (0x502290) runs once before the loop passes and again only after
+  allocation, so a preheader is never merged before colouring.

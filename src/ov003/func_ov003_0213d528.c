@@ -1,7 +1,6 @@
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-#pragma opt_common_subs off
 #pragma opt_loop_invariants off
 #include "types.h"
 
@@ -131,6 +130,12 @@ void func_ov003_0213d528(Self *self0, s32 a1)
     s32 h;
     s32 t1;
     s32 n1;
+    s8 *p3e;
+    s8 *p3d;
+    u16 *pfl;
+    s32 *pout;
+    s32 k6;
+    s32 k10;
 
     self = self0;
     func_020e89a0();
@@ -196,6 +201,12 @@ c1:
     func_ov003_0213d2dc();
     self->cb(1);
     data_ov003_0213f0a0->f1bc->f50 = 1;
+    p3e = &data_0213143e;
+    p3d = &data_0213143d;
+    pfl = &fl;
+    pout = &out;
+    k6 = 6;
+    k10 = 10;
     cur = data_ov003_0213f0a0->f8364;
     keys = (s32)data_ov003_0213f0a0->f8360;
     i = 0;
@@ -206,8 +217,9 @@ b2:
     i++;
 c2:
     if (i < cur) goto b2;
+    cur = -1;
+    none = cur;
     prev = 1;
-    cur = none = -1;
     data_ov003_0213f0a0->b8391 = prev;
     for (;;) {
         func_ov003_0213b58c(self);
@@ -236,14 +248,14 @@ c2:
                 keys = func_ov003_0213d408(keys);
             }
         }
-        if ((fl & 0x400) || data_0213143e > 0 || data_0213143d > 0) {
+        if ((fl & 0x400) || *p3e > 0 || *p3d > 0) {
             func_ov003_02133824(self);
         }
         out = 0;
-        res = func_ov003_0213be28(keys, keys2, &fl, e->b1, &out, idx);
+        res = func_ov003_0213be28(keys, keys2, pfl, e->b1, pout, idx);
         if (prev != out && (prev = out) != 0) {
             if (idx != cur) cur = none;
-            func_ov003_02132fc0(6);
+            func_ov003_02132fc0(k6);
         }
         if (res >= 0 && data_ov003_0213f0a0->h106 == idx && (fl & 1)) {
             data_ov003_0213f0a0->f1bc->f50 = 0;
@@ -262,7 +274,7 @@ c2:
                     func_ov003_021344f0(self, keys, &base[idx]);
                     break;
                 case 10: case 11:
-                    func_ov003_02132fc0(10);
+                    func_ov003_02132fc0(k10);
                     break;
                 }
             }
