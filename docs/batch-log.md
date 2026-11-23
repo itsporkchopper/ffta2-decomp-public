@@ -5451,3 +5451,31 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   with no register conflict (func_0208d128's else arm: lsl r7,fp -> bl).
   For func_0208d128 xray predicted 4 for the ROM colours; keeping those
   edges predicted 0, which the match confirmed.
+- Batch 1172 (far-big, 1/1): func_020f0518 154 (+4 bytes) -> 0. The fix
+  was to undo the hand-ordered quad statements and write both quad
+  builders the natural way: v[0].x, v[0].y, v[0].z = 0 ... v[3].z = 0 with
+  literal zeros and no z copies, then the four uv.v[k].x stores after the
+  quad. Each FX product is a call to the existing static inline FX_Mul;
+  each call adds +1 counted pcode over the FXM macro. a->x[i + 1] / a->y[i
+  + 1] and v2c * (i2 + 1) replace the named ni = i + 1, and the IR CSE
+  builds a +2 temp before v[2].x. Measured on the final source: block 1
+  holds 101 at the end of v[2].x, so the 100-pcode cut falls before the
+  4th product's CSE group, which becomes umull+2 mla on the earlier
+  (s64)val. The case 2 preheader keeps add r8, sp, #88, and allocation
+  takes three coloring passes with pass 2 spilling (frame 388), as in the
+  ROM. With FX_Mul but the named ni: 102 at the cut, two passes, frame
+  384, score 307. With FX_Mul in both loops but i + 1 only in case 5: 41.
+  Checks for structural probes of a big draft, applied before the score:
+  frame size, total size, the multiply forms (smull vs umull+mla), hoisted
+  bases in each loop preheader, and the number of coloring passes and
+  spill slots (xray.py passes/slots). The statement order that matched
+  first scored 446, then 307, while the hand-tuned draft sat at 154. This
+  block's first schedule ran in pressure mode throughout (xray.py raw V
+  records 36-48 live, limit 14). There a pick follows program order unless
+  another ready pcode has a strictly lower press key. With the named ni,
+  case 5's a+ni*2 add (ni's last use there; case 2 keeps ni live for uv)
+  had press 15 and was picked ahead of the pa[4].y load (48). With i + 1
+  inline, the load goes first and the 3rd product's smull beats the x[i]
+  reload (47 < 48), as in the ROM. To see these picks, print each
+  pre-allocation block's K records with candidate names (xray.run() ->
+  final.blocks[k]['decisions']).
