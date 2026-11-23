@@ -74,6 +74,7 @@ extern s32 func_020d6320(void);
 }
 #define APPLY(t, jj) { \
     u8 r8, g8, b8; \
+    u16 *o = (t)->out; \
     u16 p = (t)->pal[jj]; \
     s32 db; \
     r8 = p & 0x1f; \
@@ -86,7 +87,7 @@ extern s32 func_020d6320(void);
     if (r8 > 0x1f) r8 = 0x1f; \
     if (g8 > 0x1f) g8 = 0x1f; \
     if (b8 > 0x1f) b8 = 0x1f; \
-    (t)->out[jj] = r8 | (g8 << 5) | (b8 << 10); \
+    o[jj] = r8 | (g8 << 5) | (b8 << 10); \
 }
 
 void func_020866b4(void)
