@@ -9,10 +9,8 @@ records. Coordinates mwccarm-rnd since 2026-10-30. Updated 2026-11-23.
 - Stopped at 19:00 on 2026-11-23 as the user asked. Batches 1188-1195
   are done, ingested and landed; no agent is running and no claude claim
   is open.
-- Main 7483/7626 (98.1%), 98.6% of code bytes. One C draft is left,
-  func_ov003_0213a300 (3), Codex's claim 1148: ask the user before
-  taking it. HANDOFF's "Current round" has what the new tools say
-  about it.
+- Main 7484/7626 (98.1%), 98.7% of code bytes. No C draft is left;
+  the 142 unmatched functions are hand-written assembly.
 - Own docs/tools work goes in `claude-docs` (`agent/claude-docs`), own
   source edits in `claude-src`, both under
   `../ffta2-decomp-worktrees.noindex/`.
@@ -34,5 +32,5 @@ records. Coordinates mwccarm-rnd since 2026-10-30. Updated 2026-11-23.
 
 ## Next
 
-- With the user's word: func_ov003_0213a300 with `renumber.py` and
-  `spill.py`; then the 18 BIOS stubs and Tasks 5-6 of the plan.
+- Ask the user: assembly sources for the 142 asm functions (the only
+  way to 100%), or Tasks 5-6 of the plan (native target).
