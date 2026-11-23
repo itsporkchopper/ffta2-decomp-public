@@ -5240,3 +5240,20 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   first-schedule order before editing source, re-run xray.simulate on the
   pass graph with that block's interference rebuilt (smull defs also
   interfere with its sources).
+- Batch 1163 (far, 0/4): func_02065780 (75 -> 5): an argument value the
+  ROM keeps callee-saved (mov r6,r0 ... mov r2,r6) is coalesced into r2
+  unless it crosses a call; opt_lifetimes off plus reusing that variable
+  for a later call-crossing role (a switch-table index) fixed it once
+  every other multi-web variable was split or merged to the ROM's register
+  map (fda reloads split; a last-block selector reusing a call-crossing
+  s32 so it lands in a callee-saved register). Post-allocation
+  constant-holder CSE: when the ROM has literal mov #1/#0 after calls
+  where ours copies from a callee-saved holder (moveq r7,r8), move the
+  holder's assignment above the nearest if-diamond: the join ends the
+  holder's region (func_02065780 88 -> 32 under lifetimes off).
+  Call-argument temps in the wrong scratch registers: give a narrowed
+  argument (u8 t = r3;) or a literal argument (s8 zz = 0;, typed as the
+  callee's param) a named local as the first statement of the call's
+  block; it renumbers the temps and moves their colours (func_02065780 25
+  -> 5). func_020d4be0: hold an address passed to and compared after a
+  call in its cursor local before the call (o = out).
