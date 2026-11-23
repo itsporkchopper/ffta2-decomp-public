@@ -134,6 +134,8 @@ research/mwccarm-optimization-level.md.
   the pointer (`return o`), from a search loop not the index.
 - `mvn r0,#0` before a conditional pop can be a local set early in a
   void function, not a return value (func_020f2ec0).
+- A void draft whose callers use r0 returns a value: `return 0;` at the
+  early exit (func_02072ffc).
 - Struct returns: two s32 is `s64`; 16 bytes (`V4 f(O *, s32)`) and 64
   bytes (`M44 f(...)`) use a hidden r0 return pointer.
 
@@ -150,6 +152,10 @@ research/mwccarm-optimization-level.md.
   webs (a local's later ranges), cross-block locals (first declared
   highest), codegen temps (incl. locals used within one block) in code
   order ("Vreg numbering and xray's what-ifs").
+- No single what-if fixes it: stack `whatif --order/--at` to 0, then make
+  each a source edit (func_02039838). The only zero what-if merges webs:
+  `optimization_level 2`, one local per ROM register, if/else for an
+  inner `?:` (func_0204e4ac, func_ov008_02138168).
 - A local xray shows as an `@N` temp coloured after every local: a
   conversion at a use makes it a compiler temp; without the conversion it
   is a real local whose declaration order counts. A u8 passed to a u32
@@ -324,6 +330,10 @@ research/mwccarm-optimization-level.md.
   (func_020e40bc); `s3 = self + 0x3c4;` for the other spill slot
   (func_020bdd30). Such temps are numbered after the locals
   (func_020c7448).
+- A value in a preheader of its own: under LI off write it in the loop
+  body (call args, divisions, a bound re-read via a pointer in the
+  test); backend LICM hoists it late (func_0207413c, func_ov004_0213a670,
+  func_020a6fd4, func_020455fc).
 - A shift, address or constant the ROM keeps in an outermost loop
   that holds loops, hoisted by ours: backend LICM (not LI) skips such
   a loop at 33+ counted pcodes (not copies, constants or addresses).
@@ -429,6 +439,10 @@ research/mwccarm-optimization-level.md.
   fewer values live into the block leave that mode, a call does not
   split it. "Not ready yet" names the dependency (often a store that
   must follow a load in source order).
+- Pressure mode turns on one live value (`xray.py raw`: V live,limit per
+  pick): drop a `volatile` on a spilled local or split a lifetimes-off
+  role (func_0207c7a0, func_0205a7ac); add one with a one-def constant
+  local under propagation off, set on every read path (func_020d4be0).
 - A block is scheduled again after allocation only if a later pass added
   or deleted an instruction in it (spill code, a copy whose sides share a
   register: mwcc-regalloc.md lists the spellings that leave one, such as
@@ -454,7 +468,9 @@ research/mwccarm-optimization-level.md.
   func_ov004_02136d70), drop a copy (func_020f9f84) or inline
   pack temps (macro: func_ov000_01ffb8bc), add raw pcodes
   (`x0 = v3[0] = expr`, func_02034164); loop-free nested casts:
-  `optimization_level 3` (func_0204f6c0). See "Moving a cut with
+  `optimization_level 3` (func_0204f6c0). Large drafts: natural order
+  first, then +2 per bare `v = (T)v;` (func_020a42d0), +1 per static
+  inline FX_Mul call (func_020f0518). See "Moving a cut with
   trace-free pcodes". If the ROM cuts inside a statement, under
   propagation off split named terms (`a = X + Y` -> `y = Y;
   x = X; a = x + y;`): func_02043c68 matched.
@@ -514,7 +530,8 @@ research/mwccarm-optimization-level.md.
 - Neighbour symbols that are fields: data_0212f098 = data_0212f054+0x44,
   `((u32 *)((u8 *)&data_0212f054 + 0x44))[i]`;
   `((E *)&data_0212f0dc[0].b)[i].a`; data_0212ef62/63/64 as one
-  `{u8 a; u8 b; u16 c;}` array.
+  `{u8 a; u8 b; u16 c;}` array; data_021306d8 = data_02130510+0x1c8
+  (func_020a88d8). Never size an array from the gap to an interior label.
 - Sort comparators loading `*a` by ldrh, `*b` by ldrb (func_020c0450
   family): `E *pa = &data_02131168->e[*a]; E *pb = &data_02131168->e[*b];`
   comparing `pa->X` with `pb->X`, file-level propagation off.
@@ -794,6 +811,11 @@ research/mwccarm-optimization-level.md.
   (func_020b6b4c, func_02077520, func_020c4364, func_0209c930 plus read
   order); s8 copies as s8 (func_ov003_021344f0); loaded fields' exact
   types (func_020c670c). Every value must fit.
+- Spill-to-load memory edges: narrow params as the caller loads them,
+  narrow callee prototypes and a byte call result (func_020743ac,
+  func_020733c8); s16 locals need LI off (func_02041130). A pick lost by
+  a hair: one more neighbour (split a role) or reload (a store at the
+  end of both arms, func_02041af8).
 - Stack traffic: a dead `str r0,[sp]` of a call result: `volatile` local
   plus a temp (`rr = f(); a0 = rr; o->f = rr;`); a stack param reloaded
   after a call: `*(volatile s16 *)&d`; a stack loop bound loaded just
@@ -840,35 +862,8 @@ research/mwccarm-optimization-level.md.
 
 ### SDK, MSL and GX source shapes
 
-- main 0x02000000-0x02010000 is NitroSDK; write the known SDK shape:
-  MTX_Concat33/43 with reused `register x,y,z / xx,yy,zz`; MTX_RotAxis33
-  with s64 t, ss, xx, yy, zz from s32 inputs, s32 results, `x*x*t` /
-  `t*x*y` order (func_02000e98); OS_CreateThread's chained
-  `head = tail = 0`; OS_InitThread's stack bound as one ternary, f188
-  stored before f184 (func_02006eec); CP divider static inlines, a
-  non-volatile u64 store for stm, `(s16)((t << 2) >> 9)` not
-  `(t << 9) >> 16` (func_0200dce0); CARD lock fields volatile
-  (func_0200f414).
-- func_02032f64: `#pragma opt_dead_code off` kept the ROM's empty
-  counting `for` loop (a goto form lost it); its s64 field halves: a
-  block `s64 v = n;`, then both stores through `(volatile GG *)g` (f0
-  then f8).
-- SMULL then UMULL is signed 64-bit lowering: s32 trig locals, then
-  explicit s64 copies in ROM sign-extension order (func_ov000_01ffd76c).
-- Hardware: `*(vu32 *)0xADDR`; `stm` over hardware registers needs plain
-  non-volatile u32 stores; DISPCNT/BGxCNT: a local
-  `volatile DC *d = (volatile DC *)0x04000000;` per engine block.
-- GX: NitroSDK-shaped static inlines (G3_TexImageParam with 8 args,
-  G3_TexPlttBase, `G3_TexCoord(s32 s, s32 t)` doing `(u16)(s16)(s >> 8)`
-  inside, G3_Vtx(s16)) with values passed directly (func_020a0a68,
-  func_020e67f8); triples via `static inline tr(x,y,z)`; TEXIMAGE
-  `(addr>>3)|(fmt<<26)|(s<<20)|(t<<23)|K`.
-- ov000 vertex packing: an inline
-  `pk(hi, lo) { s16 h = hi >> 8; s16 l = lo >> 8; return (u16)l |
-  ((u32)(u16)h << 16); }`, no volatile, and a word pair copied as
-  `*(P8 *)&r4->f88 = *(P8 *)data_027e1174` (`P8 { u32 a, b; }`) so both
-  loads precede the stores (func_ov000_01ffc3f8, func_ov000_01ffcab4,
-  func_ov000_01ffbfac).
+- NitroSDK (main 0x02000000-0x02010000), MSL, GX and hardware-register
+  shapes: research/sdk-source-shapes.md.
 - Hand asm, label it at once: inline `clz`, mrs/msr, `stm ^`, CP15
   mcr/mrc, `cmp; blt A; b B; A: op; B: blt` chains, `swp`, MI_Cpu
   fill/copy, LZ/RL/Huff decoders, CP_SaveContext/RestoreContext,
@@ -876,8 +871,5 @@ research/mwccarm-optimization-level.md.
 
 ## Still open
 
-- A stack-param spill placed before/after other prologue copies (narrow
-  types first; causes in research/mwccarm-spills.md): func_020743ac,
-  func_020455fc.
-- Large spill-heavy functions whose slots and callee-saved assignment
-  differ throughout: func_020a6fd4, func_02072ffc.
+- A spill-pick tie off by one cost unit with no natural spelling found:
+  func_ov003_0213d528, func_ov011_021376b0 (attempts rows).
