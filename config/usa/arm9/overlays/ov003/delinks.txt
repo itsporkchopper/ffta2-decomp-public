@@ -443,3 +443,7 @@ src/ov003/func_ov003_0213e294.c:
 src/ov003/func_ov003_0213ca88.c:
     complete
     .text       start:0x0213ca88 end:0x0213cd84
+
+src/ov003/func_ov003_021372b8.c:
+    complete
+    .text       start:0x021372b8 end:0x02137538

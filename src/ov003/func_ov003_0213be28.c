@@ -20,21 +20,23 @@ extern void func_ov003_0213bd30(s32 *o);
 #define G data_ov003_0213f0a0
 
 #pragma opt_strength_reduction off
-s32 func_ov003_0213be28(u32 keys, u32 keys2, u16 *flag, s32 off, s32 *out, s32 val) {
+#pragma opt_propagation off
+s32 func_ov003_0213be28(u16 keys, u16 keys2, u16 *flag, s32 off, s32 *out, s32 val) {
     s32 i;
     s32 bestDist = 0x7fffffff;
-    s32 best = -1;
+    s32 best;
     s32 *o = *(s32 **)((u8 *)G + 0x1bc);
     {
-    s32 cy = o[2];
-    s32 cx = o[1];
+    s32 cx = o[1] / 4096;
+    s32 cy = o[2] / 4096;
+    best = -1;
     i = 0;
     goto lc;
 lb:
     if (func_ov003_0213c4e0((s32)((u32)off + (u32)i)) != 0) {
         It *it = &G->items[i];
-        s32 dx = (s32)((u32)(cx / 4096) - (u32)it->x);
-        s32 dy = (s32)((u32)(cy / 4096) - (u32)it->y);
+        s32 dx = (s32)((u32)cx - (u32)it->x);
+        s32 dy = (s32)((u32)cy - (u32)it->y);
         s32 d = dx * dx + dy * dy;
         if (d < bestDist && d < 400) {
             best = i;
@@ -52,12 +54,19 @@ lc:
             G->cur = val;
             *(volatile u16 *)flag = 0;
         } else if ((keys2 & 0x100) != 0) {
-            s32 idx = G->cur;
+            s32 idx;
+            s32 k;
+            St **gq;
+            s32 z;
+            idx = G->cur;
+            gq = &data_ov003_0213f0a0;
+            k = 0x30;
+            z = 0;
             for (;;) {
                 idx++;
-                if (idx >= G->n) idx = 0;
-                if (G->cur == idx) break;
-                if (func_ov003_0213bdb8(G->items[idx].f14) != 0 && func_ov003_0213c4e0((s32)((u32)off + (u32)idx)) != 0) {
+                if (idx >= (*gq)->n) idx = z;
+                if ((*gq)->cur == idx) break;
+                if (func_ov003_0213bdb8(((It *)((u8 *)(*gq)->items + idx * k))->f14) != 0 && func_ov003_0213c4e0((s32)((u32)off + (u32)idx)) != 0) {
                     i = 1;
                     break;
                 }
@@ -117,10 +126,10 @@ lc:
             if (G->hov != best) {
             if (bestDist <= 4) {
                 It *it = &G->items[best];
-                s32 snapx = it->x;
-                s32 snapy = ((volatile It *)it)->y;
-                o[1] = (s32)((u32)snapx << 12);
-                o[2] = (s32)((u32)snapy << 12);
+                s32 snapx = it->x << 12;
+                s32 snapy = it->y;
+                o[1] = snapx;
+                o[2] = snapy << 12;
                 G->spd = 0;
                 G->cur = best;
                 G->hov = best;
@@ -129,14 +138,13 @@ lc:
                 s32 tx = it->x;
                 s32 txf = (s32)((u32)tx << 12);
                 s32 ty = it->y;
-                s32 ox = o[1];
-                s32 dxf = (s32)(((u32)(s32)((u32)tx << 12)) - (u32)ox);
+                s32 dxf = (s32)(((u32)(s32)((u32)tx << 12)) - (u32)o[1]);
                 s32 dyf = ((s32)((u32)ty << 12)) - o[2];
                 s32 ddx = dxf / 4096;
                 if (ddx == 0) {
                     o[1] = txf;
                 } else {
-                    o[1] = (s32)((u32)ox + (u32)((s32)((u32)dxf * (u32)G->spd) / 4096));
+                    o[1] += dxf * G->spd / 4096;
                     if (dxf < 0) {
                         if (o[1] <= txf) o[1] = txf;
                     } else {
