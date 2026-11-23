@@ -5016,3 +5016,27 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   be26fc130802c06c0a9c5ee11cd4794ad6872223; independently
   defaultstockchecked57 twice, source/nativefullbyte-domainproofs pass. No
   match, override or registration.
+- Batch 1151 (near, 3/3): When xray reports that no single what-if fixes a
+  register swap, stack several (`xray.py whatif FUNC --at vA=N --order
+  vB,vC --order ...`) until it predicts 0, then find one spelling per
+  what-if. In func_02039838 none of the three edits scored better alone
+  (18, 9, 8 against a baseline of 8), and all three together scored 0:
+  hoisting the block declaration `s32 cnt;` above `fn` (cross-block
+  locals: first declared numbers highest), computing `sh` before the
+  `mask` load, and computing `nxt` before the `g` load. func_020970d8: the
+  second loop's counter and the call result had identical neighbour sets,
+  so only their numbering decided the order, and the result temp always
+  numbers above any counter. Lifetimes off made both loops share one
+  counter web (colored first, r4). The reused local `v` also had to be
+  split into one named local per role (v, fl, bits): with lifetimes off
+  alone its three webs merged, and the counter dropped below K one sweep
+  earlier (pushed in sweep 4, not 5), so it was no longer colored first.
+  `tools/xray.py`'s simulate() with an info dict shows each vreg's sweep
+  and starting degree. func_0208b840: an inner-loop invariant `off = i *
+  0x3c` becomes an IR loop-invariant @N object (numbered low, degree 14,
+  colored before the loop's temps), even with lifetimes off. With
+  `opt_loop_invariants off` and the product written inline as `((u8 *)base
+  + i * 0x3c)[0x43]`, the backend hoists the mul under its own codegen
+  number; xray on the final source shows it as v158, between the base load
+  v157 and the add v159. The spelling `base[i * 0x3c + 0x43]` hoists
+  `+0x43` too.
