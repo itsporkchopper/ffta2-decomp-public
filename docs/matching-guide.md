@@ -2,12 +2,9 @@
 
 ## Loop
 
-Commands: AGENTS.md's "Matching one function" and the tools'
-docstrings. A `!` marks differing instructions in `check`'s diff.
-
-Rules (with AGENTS.md's): plain C (C89-ish, mwcc extensions), `#include
-"types.h"`; define no data: tables and strings stay where they are
-(`extern const char data_0211abcd[];`).
+Commands: AGENTS.md's "Matching one function". A `!` marks differing
+instructions in `check`'s diff. Rules (with AGENTS.md's): plain C, mwcc
+extensions, `#include "types.h"`; define no data (`extern` it).
 
 ## Compiler
 
@@ -18,21 +15,17 @@ overlays) was built with loop rotation off, the SDK with it on
 (research/game-build-flags.md). Levels 2 and 3 break 188 and 46 of 1717
 game drafts: per function only, before any `opt_*` (they reset them).
 `opt_*` pragmas are the usual tool. Versions:
-`tools/compiler_overrides.txt`. Try `MWCC=2.0/sp1p6` (SDK: also `2.0/sp1p2`).
+`tools/compiler_overrides.txt`. Try `MWCC=2.0/sp1p6` (SDK: also `2.0/sp1p2`)
+on the natural spelling too: func_ov009_0213456c is 0 there, its
+sp1p5-tuned draft 10 under every version.
 For guarded sp1p6 xray, see
 [sp1p6 diagnostics](research/sp1p6-xray.md).
 
 ## mwccarm idioms seen in this ROM
 
-- `ldr ip, =func; bx ip` at the end = tail call (`return func(...)` or a call
-  as the last statement of a void function).
-- `ldr r1, [r4, r5, lsl #3]` = indexing an array of 8-byte structs: declare a
-  struct of the right size instead of doing pointer arithmetic.
-- `lsl #16; lsr #16` = u16 truncation (`asr`: s16), `and #0xff` = u8;
-  other `lsl #N; lsr #M` pairs are bitfields.
-- `smull` by a magic number is `/ N`; FX_Mul `(s64)a * b >> 12` is
-  `smull` + `lsr #0xc`/`orr ... lsl #0x14`.
-- `push {r3, lr}` with r3 unused = 8-byte stack alignment, normal.
+- `ldr r1, [r4, r5, lsl #3]`: an array of 8-byte structs, not pointer
+  arithmetic.
+- FX_Mul `(s64)a * b >> 12` is `smull` + `lsr #0xc`/`orr ... lsl #0x14`.
 
 ## Recipes by symptom
 
@@ -49,8 +42,7 @@ research/mwccarm-optimization-level.md.
 
 - Ghidra pseudocode first for a structurally wrong draft (AGENTS.md);
   its signatures can omit live arguments.
-- Look for a matched sibling with the same callees and copy its source
-  (func_ov000_01ffedb4 from func_ov000_01fff070).
+- Copy a matched sibling with the same callees (`match.py siblings`).
 - `match.py args FUNC`: check each callee's real arg count (`<<` rows)
   before permuting. Confirm flags against the callee (func_02009650 sets
   r3 before every read: no 4th arg). Tails are followed through a
@@ -429,6 +421,9 @@ research/mwccarm-optimization-level.md.
 
 ### Instruction order (scheduling)
 
+- Propagation folds `x = E` into its use only when x has one use in the
+  block (a clamp test counts): sum into another variable, delta first,
+  `xr = p & 31; r8 = dr + xr;` (func_020866b4).
 - `python3 tools/xray.py sched FUNC`: the compiler's own scheduling
   decisions against the ROM's order. It runs before register allocation
   (again after it for blocks changed since): per cycle it takes a due
@@ -511,8 +506,8 @@ research/mwccarm-optimization-level.md.
   `pf = &abs_04000300` after the flag store (func_02010c58).
 - Volatile accesses in ROM order, often two together (either alone
   failed in func_0210b2c0: a row pointer via `volatile A *`, the first
-  table load via `const volatile u16 *`): func_0210e4cc, func_02084284,
-  func_0208817c, func_02084408 (zero stores around a global's store).
+  table load via `const volatile u16 *`): func_0210e4cc, func_02084408
+  (zero stores around a global's store).
 - `r5 = field; r5 &= 255;` for `r5 = field & 255` kept the ROM's base
   reloads across six u8 blocks (func_0206776c).
 - A neighbour array written as an offset of the previous symbol,
@@ -535,6 +530,10 @@ research/mwccarm-optimization-level.md.
 - Sort comparators loading `*a` by ldrh, `*b` by ldrb (func_020c0450
   family): `E *pa = &data_02131168->e[*a]; E *pb = &data_02131168->e[*b];`
   comparing `pa->X` with `pb->X`, file-level propagation off.
+- Data the original unit defines with an initialiser is addressed as
+  section base + offset through one pool word per section, with
+  per-variable aliases: no extern reproduces it. src/main/func_020aa33c.c
+  defines its unit's data (integrator only; batch-log 1195).
 - Volatile reads: `volatile G *` stops reuse of a cached global pointer;
   `((void *volatile *)p)[0]` for `ldr r2,[r0]; cmp; ldrne r0,[r0]`;
   `((volatile T *)o)->flags` in a static inline BOOL helper.
@@ -774,6 +773,13 @@ research/mwccarm-optimization-level.md.
 
 ### Stack layout and spills
 
+- Recheck inherited pragmas: `opt_dead_code off` left loop blocks at
+  weight 1, mispricing spills (func_020e91e8: `opt_rotateloops off` +
+  `opt_optimizecontrolflow off`); `opt_propagation off` with hand
+  ordering misplaced a 100-pcode cut (func_ov003_021352f4).
+- A hoisted in-loop -1 (mvn) that copies a variable costs it a preheader
+  read: a named copy in its own block, in pressure mode through one-def
+  rematerialised locals (func_ov003_0213d528: six).
 - Slot order (mwcc-regalloc.md, "Stack slots"): a smaller object sits
   lower, and of two same-size locals the later-declared; spill slots
   come first, one per spilled vreg in ascending number (swap two by
@@ -871,5 +877,4 @@ research/mwccarm-optimization-level.md.
 
 ## Still open
 
-- A spill-pick tie off by one cost unit with no natural spelling found:
-  func_ov003_0213d528, func_ov011_021376b0 (attempts rows).
+- The drafts left: HANDOFF.
