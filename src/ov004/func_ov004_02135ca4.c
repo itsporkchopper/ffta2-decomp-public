@@ -6,7 +6,6 @@ typedef struct { u32 heads[4]; s8 active; u8 pad11; s8 count; u8 pad13[5]; N nod
 extern G (data_ov004_0213e0c8);
 extern s8 (data_ov004_0213dd80[]);
 extern s8 (data_021318a6[]);
-extern s32 _s32_div_f(s32, s32);
 extern u8 *func_020b1084(void *a, u32 b, s32 c, void *d);
 extern u8 *func_020b1888(void *a, s32 b);
 extern void func_020b278c(void *self, s32 a, s32 b, u32 c, u32 d);
@@ -28,6 +27,8 @@ extern void func_020a4600(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, u32 h
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+#pragma opt_propagation off
+#pragma opt_loop_invariants off
 s32 func_ov004_02135ca4(u8 *self, s32 *msg)
 {
     s32 k;
@@ -35,6 +36,11 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
     s32 flag18;
     s32 v14;
     s32 v10;
+    s32 r4;
+    s32 y;
+    s32 z; /* matching aid: always 0 where read (the ROM passes 1000); its
+              def only adds one live value to the first schedule. Not
+              set on every path in C; a second def breaks the match. */
     switch (*msg) {
     case 1: {
         u8 *r;
@@ -46,7 +52,7 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
             r = func_020b1084(self + 0x24, arg, 0, self);
         }
         t = func_020b1888(self + 0x24, 0x1e);
-        *(volatile s32 *)(Q + 0x9a4) = *(s16 *)(t + 0xc);
+        *(s32 *)(Q + 0x9a4) = *(s16 *)(t + 0xc);
         func_020b278c(self, *(s16 *)(r + 4), *(s16 *)(r + 6), *(u16 *)(r + 8), *(u16 *)(r + 0xa));
         if (self != 0) self[0x6b] = 1;
         func_020b25c8(self);
@@ -58,16 +64,17 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
             goto kc;
         kb:
             {
-                s32 x;
-                s8 n;
+                N *e2;
                 E *ent = (E *)(Q + 0x114) + k;
-                s32 j;
+                N *q;
                 s32 i;
+                s32 x;
+                s32 j;
                 flag18 = 0;
                 if (ent->active == 0) goto kn;
                 func_020b2910(self);
-                i = 0;
                 j = 0;
+                i = 0;
                 base = (k * 0x1a + 0xe) << 12;
                 x = 0x24000;
                 goto ac;
@@ -90,6 +97,7 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
                     if (i < 0x10) goto fb;
                     if (f == 0) {
                         s32 t = x;
+                        s8 n;
                         n = data_ov004_0213dd80[W32(0x68)];
                         if (n != 0) {
                             i = 0;
@@ -109,12 +117,12 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
                     }
                 }
                 if (W32(0x9a0) == 0) {
-                    N *e2 = ent->nodes;
                     i = 0;
                     goto ic;
                 ib:
                     {
-                        N *q = e2 + i;
+                        e2 = ent->nodes;
+                        q = e2 + i;
                         if (e2[i].active == 0) goto in;
                         if (q->delay != 0) {
                             q->delay = (s32)((u32)q->delay - 1);
@@ -143,10 +151,11 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
                 ic:
                     if (i < 0x10) goto ib;
                 }
-                x = base / 4096;
-                func_ov004_021357c8(self, 0x1a, (s16)(x + 0xd), (s16)(k * 0xc8 + 0x64), ent->count, 0);
+                y = base / 4096;
+                func_ov004_021357c8(self, 0x1a, (s16)(y + 0xd), (s16)(k * 0xc8 + 0x64), ent->count, 0);
+                z = 0;
                 if (k == 0 && flag18 != 0 && W32(0x68) != 4) {
-                    s32 r4 = v14;
+                    r4 = v14;
                     if (r4 >= 0xc0) {
                         r4 -= 0x36;
                         func_ov004_02135a2c(self, (s16)r4, (s16)v10, 0xfa0);
@@ -165,18 +174,19 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
                     {
                         s32 pl;
                         u8 *e = Q + i * 8;
-                        s32 fl = *(s8 *)(e + 0x7a8);
+                        s32 fl;
                         u32 tex;
-                        s32 xx = *(s32 *)(e + 0x7a4);
+                        x = *(s32 *)(e + 0x7a4);
+                        fl = *(s8 *)(e + 0x7a8);
                         if (fl == 0) {
                             tex = *(u32 *)(Q + 0x40);
                             pl = 0;
                         } else {
-                            pl = c1;
                             tex = *(u32 *)(Q + 0x44);
+                            pl = c1;
+                            c1++;
                         }
-                        if (fl != 0) c1++;
-                        func_020a4600(tex, (s16)(xx / 4096), (s16)x, 0, 0, (pl + 1) & 0xff, 0x1f, *(u32 *)(self + 0x44));
+                        func_020a4600(tex, (s16)(x / 4096), (s16)y, 0, 0, (pl + 1) & 0xff, 0x1f, *(u32 *)(self + 0x44));
                     }
                     i++;
                 mc:
@@ -197,8 +207,8 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
                 u8 *g = Q;
                 s32 v = *(s32 *)(g + k * 4 + 0xd0);
                 if (v >= 0) {
-                    s32 d = _s32_div_f((s32)((u32)v * 0xd1), *(s32 *)(g + 0x64));
-                    func_020a4600(*(u32 *)(g + 0x48), (s16)(*(s32 *)(g + 0x9a4) - 8 + d), 0xa9, (s16)0x3e8, 0, 1, 0x1f, *(u32 *)(self + 0x44));
+                    s32 d = *(s32 *)(g + 0x9a4) - 8 + (s32)((u32)v * 0xd1) / *(s32 *)(g + 0x64);
+                    func_020a4600(*(u32 *)(g + 0x48), (s16)d, 0xa9, (s16)(z + 1000), 0, 1, 0x1f, *(u32 *)(self + 0x44));
                 }
             }
             k++;
