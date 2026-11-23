@@ -5016,3 +5016,17 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   be26fc130802c06c0a9c5ee11cd4794ad6872223; independently
   defaultstockchecked57 twice, source/nativefullbyte-domainproofs pass. No
   match, override or registration.
+- Batch 1150 (far-big, 0/1): A stack slot stored once before a loop from
+  the register of a value set just before it, and loaded conditionally
+  inside the loop (`ldrne rX,[sp,#K]`), can be a hoisted constant rather
+  than a variable: an in-loop `x = -1;` that backend LICM moves to its own
+  preheader block, CSE makes a copy of the in-region -1 holder, and the
+  allocator stack-spills (mvn is not rematerialisable). Try the literal in
+  the loop. A -1 written after a 1 in the same region is built as `sub
+  rD,rH,#2` from the 1's holder (func_ov003_0213d528); write the -1 first,
+  and the 1 stays a plain mov. For the integrator: on func_ov003_0213d528
+  the hoisted -1 became a copy of cur before allocation, although the
+  preheader veto in research/mwccarm-constant-registers.md should stop
+  that; it seems to cover only cheap mov-immediate constants. A variable
+  read in that LICM preheader block pays one more L at the block's entry,
+  which can flip a spill-pick tie.
