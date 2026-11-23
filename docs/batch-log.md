@@ -5535,3 +5535,17 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   0x2c declared before e fixed e/off; then search.py found s8 t25 (u8
   scores 14; safe: its only use is the strb) and m.fe = k moved after m.d
   (beside m.fc: 2).
+- Batch 1178 (near, 1/4): search.py --modes roles found the key step on a
+  register-swap draft no other mode had moved (func_020f28a0 30 -> 6 in 40
+  s): it puts a loop counter on a dead parameter; try it on any draft
+  whose swap involves a param coloured before a local. A dead s32 param
+  can carry a value of another type through casts (flag = (s32)buf.ids;
+  ((u16 *)flag)[k]): the param's vreg gains that role's interference,
+  reaches the sweep of another param and, numbered above it, is coloured
+  first (func_020f28a0 matched). An unused trailing stack param (never
+  read) used as a local gets a param vreg number (below every @N web),
+  with no code. A first-schedule pressure-mode tie between an address base
+  add and an index product follows program order: a named off = i * K
+  declared before the base pointer (index read as (T *)((u8 *)base + off))
+  put the product first and removed a dead-store workaround (func_02035660
+  3 -> 1).
