@@ -5521,3 +5521,22 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   only when no store/ALU op is ready, so give the waiting cycles another
   load (sc = e->h24 moved next to sc2 = e->h26) to keep the later e->p28
   load behind the add.
+- Batch 1177 (near, 1/4): func_020eaafc (13 -> 0): loop bases numbered in
+  volatile-access order where the ROM needs another order. Drop volatile
+  and make same-object rows may-alias: store-row0 -> load-row1 dependences
+  give the ROM's paired ld/st schedule, while statements in base order
+  give the hoisted bases' numbers (904 < 930 < 95c < 988). Row 1 as `((u16
+  *)((u8 *)A + 0x2c))[i]` stays an atomic pooled base, while `A[1][i]` and
+  `(A + 22)[i]` fold to [base+i*2,#0x2c]. Call arguments must be `A + 22`
+  (pooled) to share that pool word; the cast form is ldr+add there.
+  Several arrays always used as a pair (func_020eaaa8 picks 904/930 or
+  95c/988 by a flag) can be one object with two rows. May-alias within an
+  object is a scheduling lever with no code change. An address-taken stack
+  struct can hold a spilled value plus the address-taken locals beside it
+  in slot order. It reproduced the ROM's colours and slots where the
+  allocator's own spill tie went the wrong way (func_ov003_0213d528,
+  func_ov011_021376b0). It changes the first schedule, though: a memory
+  load has latency, and store chains raise heights, so check the block's
+  first-schedule picks. Two-def tricks to raise a spill cost (base = f140;
+  base = &base[b1]; q = &l10; pl10 = q) are merged before allocation (D
+  stays 1).
