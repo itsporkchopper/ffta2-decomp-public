@@ -5409,3 +5409,20 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   col) before the vertex's u16 pack statements, not after, frees col first
   in program order, so the zero takes r0 and the ybl spill store stays at
   the block end (23 -> 0).
+- Batch 1169 (near, 1/4): func_020a42d0 2 -> 0: the ROM's 100-pcode cut
+  fell between the last G3_Vtx's two stores (needed +9 counted pcodes
+  before the xy store). A variable reassigned from a bare cast of itself
+  as its own statement ('v = X; v = (T)v;', e.g. cc = ...; cc = (u16)cc;)
+  is not forwarded: +2 counted copies, deleted before the first schedule,
+  no code change. Second defs that are arithmetic (v = v + 1, v & 0xffff,
+  v << 3) are forwarded and add 0; a self-assignment v = v is deleted (0).
+  In a multi-use variable an extra statement costs its ops + 1 copy (col =
+  col & 0xffff: +2). Inline helper bodies are a cheap place to add
+  trace-free pcodes per call: G3_TexCoord written 's32 a = s >> 8; a =
+  (s16)a; REG = (u32)(u16)a | ((u32)(u16)(s16)(t >> 8) << 16);' adds +6
+  over four calls with identical code; u8 for a byte local used in three
+  products adds +1 (one extension at the use). The backend CSE merges
+  duplicate pcode computations (same input vregs) that IR CSE left apart
+  (opt_common_subs off fixture: two (u16)(s16)(x >> 8) give one
+  computation), but not equivalent forms with different pcodes ((u32)x >>
+  8 vs x >> 8 before an (s16) cast).

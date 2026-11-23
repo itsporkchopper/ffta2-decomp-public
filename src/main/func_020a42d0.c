@@ -8,7 +8,12 @@ static inline void G3_TexImageParam(u32 fmt, u32 gen, u32 s, u32 t, u32 rep, u32
 { *(vu32 *)0x40004a8 = (addr >> 3) | (fmt << 26) | (gen << 30) | (s << 20) | (t << 23) | (rep << 16) | (flip << 18) | (pl0 << 29); }
 static inline void G3_PolygonAttr(u32 light, u32 mode, u32 cull, u32 id, u32 alpha, u32 misc)
 { *(vu32 *)0x40004a4 = light | (mode << 4) | (cull << 6) | misc | (id << 24) | (alpha << 16); }
-static inline void G3_TexCoord(s32 s, s32 t) { *(vu32 *)0x4000488 = (u32)(u16)(s16)(s >> 8) | ((u32)(u16)(s16)(t >> 8) << 16); }
+static inline void G3_TexCoord(s32 s, s32 t)
+{
+    s32 a = s >> 8;
+    a = (s16)a;
+    *(vu32 *)0x4000488 = (u32)(u16)a | ((u32)(u16)(s16)(t >> 8) << 16);
+}
 static inline void G3_Vtx(s16 x, s16 y, s16 z) { *(vu32 *)0x400048c = (u32)(u16)x | ((u32)(u16)y << 16); *(vu32 *)0x400048c = (u32)(u16)z; }
 static inline void G3_Translate(s32 x, s32 y, s32 z) { *(vu32 *)0x04000470 = x; *(vu32 *)0x04000470 = y; *(vu32 *)0x04000470 = z; }
 void func_020a42d0(O *o, S *s, P *p, s32 flag) {
@@ -21,7 +26,7 @@ void func_020a42d0(O *o, S *s, P *p, s32 flag) {
     s16 fc;
     s32 cb;
     s32 xb;
-    s32 b;
+    u8 b;
     s32 y0;
     s32 x1;
     s32 cr;
@@ -91,7 +96,8 @@ void func_020a42d0(O *o, S *s, P *p, s32 flag) {
     cr = cr / 31;
     cg = cg / 31;
     cb = cb / 31;
-    cc = (u16)((u8)cr | ((u8)cg << 5) | ((u8)cb << 10));
+    cc = (u8)cr | ((u8)cg << 5) | ((u8)cb << 10);
+    cc = (u16)cc;
     *(vu32 *)0x04000480 = cc;
     G3_TexCoord(xa, ys);
     G3_Vtx(0, 0, 0);
