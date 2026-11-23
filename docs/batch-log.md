@@ -5082,3 +5082,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   that; it seems to cover only cheap mov-immediate constants. A variable
   read in that LICM preheader block pays one more L at the block's entry,
   which can flip a spill-pick tie.
+- Batch 1149 (far-big, 0/1): A named index temp for a sub-expression used
+  three times across a 100-pcode cut (j3 = r5 + 3) costs 2 in the earlier
+  block and saves 1 per use, moving the later cut by one statement:
+  func_02035660 7 -> 3; block-local and function-level declarations both
+  work. xray.py counts with opt_common_subs removed shows where IR CSE
+  would put such index temps (+2 per temp, -1 per use): a quick way to
+  find a 1-2 pcode cut shift in a common_subs-off draft. Duplicate stores
+  to one stack field in the same block are deleted before the first
+  schedule; only a store to a field rewritten in a later block survives to
+  steer a first-schedule pick (func_02035660's f24).
