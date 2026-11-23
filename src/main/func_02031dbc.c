@@ -60,13 +60,16 @@ extern void func_02000e80(void *, s32, s32);
 extern void func_02000dac(void *, s32, s32, s32);
 extern void func_02000dc0(void *, void *, s32, s32, s32);
 extern void func_020012e0(void *, void *, void *);
-extern void func_02000ff0(void *, void *);
+extern s32 func_02000ff0(void *, void *);
 extern void func_02002d30(void *, void *, void *);
 extern void func_02002cfc(void *, void *, void *);
 extern void func_02001500(void *, void *, void *);
 extern void func_ov000_01ffbbf8(void *, void *, void *, s32, s32, u32, void *, u32);
 extern void func_ov000_01ffbfac(void *, void *, void *, s32, s32, u32, void *, u32, void *, u32);
 
+static inline s16 SinIdx(s32 i) { return data_02114774[i * 2]; }
+static inline s16 CosIdx(s32 i) { return data_02114774[i * 2 + 1]; }
+static inline s32 AngIdx(u16 a) { return a >> 4; }
 #define fxm(a, b) ((s32)(((s64)(a) * (b) + 0x800) >> 12))
 
 void func_02031dbc(u8 *self0)
@@ -92,10 +95,10 @@ void func_02031dbc(u8 *self0)
     s32 time;
     W4 *color;
     s32 vx;
-    s32 tt;
     s32 vy;
     s32 cs;
     s32 sn;
+    s32 pp;
 
     if (self[0] == 0) return;
     c = *(u8 **)(self + 0x10);
@@ -269,31 +272,31 @@ body:
         ang = func_ov000_01ffeff4(c + 0xfc + i * 16, *(s32 *)(self + 0x28));
         l.v1b8.z = ang;
         if (data_021289dc->b5 == 1 && data_021289dc->b6 == 1) {
-            idx = (u16)ang >> 4;
-            cs = data_02114774[idx * 2 + 1]; sn = data_02114774[idx * 2]; func_02000e80(&l.m9c, sn, cs);
+            idx = AngIdx(ang);
+            cs = CosIdx(idx); sn = SinIdx(idx); func_02000e80(&l.m9c, sn, cs);
             func_ov000_01fff130(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
             func_02000dac(&l.m144, (s32)(0u - (u32)l.v1b8.x), (s32)(0u - (u32)l.v1b8.y), l.v1b8.z);
         } else if (data_021289dc->b5 == 1) {
             ang = (s32)(0u - (u32)l.v1b8.z);
-            idx = (u16)ang >> 4;
+            idx = AngIdx(ang);
             l.v1b8.z = ang;
-            cs = data_02114774[idx * 2 + 1]; sn = data_02114774[idx * 2]; func_02000e80(&l.m9c, sn, cs);
+            cs = CosIdx(idx); sn = SinIdx(idx); func_02000e80(&l.m9c, sn, cs);
             func_ov000_01fff130(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
             func_02000dac(&l.m144, (s32)(0u - (u32)l.v1b8.x), l.v1b8.y, l.v1b8.z);
         } else if (data_021289dc->b6 == 1) {
             ang = (s32)(0u - (u32)l.v1b8.z);
-            idx = (u16)ang >> 4;
+            idx = AngIdx(ang);
             l.v1b8.z = ang;
-            cs = data_02114774[idx * 2 + 1]; sn = data_02114774[idx * 2]; func_02000e80(&l.m9c, sn, cs);
+            cs = CosIdx(idx); sn = SinIdx(idx); func_02000e80(&l.m9c, sn, cs);
             func_ov000_01fff130(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
             func_02000dac(&l.m144, l.v1b8.x, (s32)(0u - (u32)l.v1b8.y), l.v1b8.z);
         }
         func_020012e0(&l.m144, &l.m9c, &l.m144);
     } else {
         ang = func_ov000_01ffeff4(c + 0xfc + i * 16, *(s32 *)(self + 0x28));
-        idx = (u16)ang >> 4;
+        idx = AngIdx(ang);
         l.v1b8.z = ang;
-        cs = data_02114774[idx * 2 + 1]; sn = data_02114774[idx * 2]; func_02000e80(&l.m144, sn, cs);
+        cs = CosIdx(idx); sn = SinIdx(idx); func_02000e80(&l.m144, sn, cs);
         func_ov000_01fff130(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
         func_02000dc0(&l.m144, &l.m144, l.v1b8.x, l.v1b8.y, l.v1b8.z);
     }
@@ -329,12 +332,12 @@ after:
     if (c2.b[3] == 0) return;
     l.t168.b4[0] = c2.b[3];
     if (flag != 0) {
-        ang = func_ov000_01ffeff4(c + 0xfc + i * 16, *(s32 *)(self + 0x28));
+        { s32 tm = *(s32 *)(self + 0x28); s32 a = func_ov000_01ffeff4(c + 0xfc + i * 16, tm); ang = a; }
         idx = (u16)((u16)ang * (u32)-1);
-        idx = (u16)idx >> 4;
-        cs = data_02114774[idx * 2 + 1]; sn = data_02114774[idx * 2]; func_02000e80(&l.me4, sn, cs);
+        idx = AngIdx(idx);
+        cs = CosIdx(idx); sn = SinIdx(idx); func_02000e80(&l.me4, sn, cs);
         func_02000ff0(&l.me4, &l.mc0);
-        func_ov000_01fff130(&l.v1b8, c + 0x184 + o34, *(s32 *)(self + 0x28));
+        { s32 tm = *(s32 *)(self + 0x28); func_ov000_01fff130(&l.v1b8, c + 0x184 + o34, tm); }
         func_02002d30(&l.t108[1], &l.t108[0], &l.t6c[0]);
         func_02002d30(&l.t108[3], &l.t108[0], &l.t6c[1]);
         vx = l.v1b8.x;
@@ -342,8 +345,8 @@ after:
         vy = l.v1b8.y;
         l.t6c[0].y = fxm(l.t6c[0].y, vy);
         l.t6c[1].x = fxm(l.t6c[1].x, vx);
-        tt = l.t6c[1].y;
-        l.t6c[1].y = fxm(tt, vy);
+        pp = fxm(l.t6c[1].y, vy);
+        l.t6c[1].y = pp;
         func_02002cfc(&l.t108[0], &l.t6c[0], &l.t108[1]);
         func_02002cfc(&l.t108[1], &l.t6c[1], &l.t108[2]);
         func_02002cfc(&l.t108[0], &l.t6c[1], &l.t108[3]);

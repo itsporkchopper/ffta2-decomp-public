@@ -5152,3 +5152,26 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   statement inside the loop body: backend LICM hoists it keeping its
   codegen number (between e1's temp and the loop temps), so it takes ip
   instead of the already-obtained r8.
+- Batch 1155 (mid, 1/3): A ROM store placed after the next call's argument
+  adds, with its value in r3, means the block's end was scheduled out of
+  register-pressure mode, so the store is in a new 100-pcode block. Split
+  the product from its store ('pp = fxm(..); field = pp;'). Then add
+  trace-free pcodes before it until the store statement is entered at 101
+  (func_02031dbc): an s32 prototype for a callee that really returns
+  (MTX_Inverse33, func_02000ff0), SDK-style SinIdx/CosIdx/AngIdx inlines,
+  s32 read temps for a call argument, and a named call result ('s32 a =
+  f(..); ang = a;'). A cut before the product fails. The rounding
+  constants #0x800/#0 stay in held registers in the new block (mov
+  ip,#2048; adds/adc with registers); this persists with opt_common_subs
+  off, and only a call between the blocks cleared it in these tests (an
+  indirect store did not). The s64 sign word of a multiplier reused from
+  the earlier block gives umull+mla; it is smull again when the multiplier
+  goes through a fresh copy local. Register-pressure mode is decided by
+  the live count. Each call argument defined straight into r0-r2 adds 1 to
+  it until that register's last use in the block. A long block with
+  several calls therefore stays in pressure mode to its end, and only a
+  codegen cut resets the count (func_02031dbc's tail). Arguments of an
+  inlined call are evaluated right to left. To move a load earlier in a
+  block's input order, move its parameter to the right in the inline's
+  parameter list (func_0208d128: (q,x,y,v,z,u) gives the ROM's load
+  order).
