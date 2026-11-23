@@ -5779,3 +5779,50 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   value/colour analysis and each loop's values in vreg order; b1189_fs.py
   SRC [LOOP] [-c] prints the first schedule's picks with keys and
   candidates).
+- Batch 1191 (near, 1/1): func_020e91e8 (16 -> 0), region 1: `#pragma
+  opt_dead_code off` was the cause. Observed with a private xray hook that
+  prints each block's loop weight (u32 at block +0x24): under it the outer
+  `while (node)` loop and the first r4 loop had weight 1 (only inner loops
+  8/64); in toy tests under it some loops lose their count (an outer
+  no-condition `for` around another one, a `while` around a `for` whose
+  body ends in `break`) and others keep it (plain nested while/for), so
+  its effect on weights is per shape. That left the loop unrotated and the
+  stack params in memory (which is why search kept it) but priced every
+  spill cost at weight 1, where copies (C, unweighted) cancel reads: d
+  cost 2 against the lv conversion temp's 5, so d spilled and the temp
+  took fp; the draft's `pc` load before the pf8 calls only papered over
+  it. Re-running xray.simulate with the outer loop's blocks at weight 8
+  (costs recomputed by a re-implementation of 0x592340 that reproduced 999
+  of 999 nodes) predicted the ROM's pick before any source edit (temp 40,
+  d 51). The ROM is the stale-depth form of 'Pass 2 restores loop depths'
+  (mwccarm-optimization-level.md): CountUsage sees depth 0 (lv, cb, a204,
+  a208, a20c weigh 3 < 4 and stay in memory, only t gets the entry ldr/str
+  pair) while backend block weights are correct. Spelling:
+  `opt_rotateloops off` + `opt_optimizecontrolflow off` in place of
+  `opt_dead_code off` (the pass-2 depth recompute is gated on that option;
+  observed on the final source: entry block 7 pcodes, outer loop weight 8,
+  r4 loops 64, palette loop 64). Equivalent, also 0: `opt_rotateloops off`
+  plus a never-true self-test `k0 = node->k; if (k0 != node->k) k0 = 0;`.
+  `opt_propagation off` (353) and `optimization_level 3` (292) give the
+  same param shape but not the code. With the weights right, the natural
+  `pc = r5->h24` after pf8 and `float tt` declared after `K *r6` (xray
+  what-if: tt numbered just below r6) left only region 2. Region 2 (asr
+  r0,r0,#10 before c2G's add/str): the ROM's 100-pcode cut is between
+  c2G's product and its accumulate, not before c2B. Block B then starts
+  with `add c2G` and c2B's chain, and the post-allocation reschedule puts
+  the asr in the c2G reload's latency gap (ldr; asr; add; str). The asr
+  cannot be at the end of block A: 55 values are live there (e = 41), so
+  an in-place shift costs 16 and any shift whose source dies 15, both
+  below a smull's 15+e. Spelling: a full-range enum temp on two channels,
+  `tq = fxm(..); c2R += tq; tq = fxm(..); c2G += tq;`: the enum blocks
+  forwarding (two lowerings per channel, +1 trace-free pcode each), counts
+  82 -> 90 -> 92 -> 101, cut before `c2G += tq`. Tools left in
+  /Users/jocole/misc-repos/ffta2-decomp/build/research/scratch-1191/
+  (README.txt there): xray/hook.c with the block-weight record,
+  b1191_wraw.py (weights of any variant), b1191_cost.py (L/D/C estimator),
+  b1191_h2.py (weight what-if + simulate), b1191_sim.py (traced spill
+  picks), b1191_low.py (pcode count per statement lowering). Worth turning
+  into xray subcommands: a wrong loop weight is invisible in `xray.py
+  passes` (costs look plausible) and only shows as a spill pick no
+  numbering fixes. Only one other source carries `opt_dead_code off`
+  (src/main/func_02032f64.c, matched); none of the 8 open drafts does.

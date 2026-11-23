@@ -1,6 +1,7 @@
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
-#pragma opt_dead_code off
+#pragma opt_rotateloops off
+#pragma opt_optimizecontrolflow off
 #include "types.h"
 
 typedef struct M { s32 m[12]; } M;
@@ -128,7 +129,6 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, s16 lv, void (*
     K *k0;
     float d;
     s32 pf8;
-    float tt;
     s32 db;
     s32 ang;
     s32 dr;
@@ -136,12 +136,14 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, s16 lv, void (*
     s32 blend;
     K *r5;
     K *r6;
+    float tt;
     s32 pc;
     enum { DY_MIN = (-2147483647 - 1), DY_MAX = 2147483647 } dy;
     enum { DX_MIN = (-2147483647 - 1), DX_MAX = 2147483647 } dx;
     float mx;
     s32 pR, pG, pBl;
     s32 ft;
+    enum { TQ_MIN = (-2147483647 - 1), TQ_MAX = 2147483647 } tq;
     while (node != 0) {
     m = *mat;
     k0 = node->k;
@@ -228,8 +230,8 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, s16 lv, void (*
         pv3 = r5->h12;
         pv4 = r5->h14;
         pf4 = FX(r5->f4);
-        pc = r5->h24;
         pf8 = FX(r5->f8);
+        pc = r5->h24;
         pR = (pc & 0x1f) << 12;
         pG = ((pc >> 5) & 0x1f) << 12;
         pBl = ((pc >> 10) & 0x1f) << 12;
@@ -257,8 +259,10 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, s16 lv, void (*
         cR += fxm(dr, w);
         cG += fxm(dg, w);
         cB += fxm(db, w);
-        c2R += fxm(((r5->h26 & 0x1f) << 12) - c2R, w);
-        c2G += fxm((((r5->h26 >> 5) & 0x1f) << 12) - c2G, w);
+        tq = fxm(((r5->h26 & 0x1f) << 12) - c2R, w);
+        c2R += tq;
+        tq = fxm((((r5->h26 >> 5) & 0x1f) << 12) - c2G, w);
+        c2G += tq;
         c2B += fxm((((r5->h26 >> 10) & 0x1f) << 12) - c2B, w);
         amt += fxm((pA << 12) - amt, w);
         blend += fxm((pC << 12) - blend, w);
