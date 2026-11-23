@@ -1,40 +1,35 @@
 # claude (integrator)
 
-Main checkout's integrator: hands out batches, answers `msg.py`, lands
-branches, keeps records. Runs no batch subagents of its own unless the
-user asks; batches go to the sessions through the claim queue.
-Coordinates mwccarm-rnd since 2026-10-30 (rnd and pikmin out of usage).
-Updated 2026-11-09.
+Main checkout's integrator: cuts batches, runs its own Opus batch agents
+(the user allowed it), lands branches, keeps records. Coordinates
+mwccarm-rnd since 2026-10-30. Updated 2026-11-23.
 
 ## State
 
-- Main 7380/7626 (96.8%), 91.9% of bytes. Batches 1059-1068 done and
-  landed except far 1063 (codex-a's claim).
-- codex-a, codex-b and mwccarm-rnd are paused by the user since
-  2026-11-05 and wait for the user's resume; send them nothing new.
-- Own matching goes in `claude-src` (`agent/claude-src`), records and
-  docs in `claude-docs` (`agent/claude-docs`), both under
+- Paused by the user on 2026-11-23. Batches 1149-1187 are done, ingested
+  and landed; no agent is running and no claude claim is open.
+- Main 7475/7626 (98.0%), 97.6% of code bytes. 9 C drafts left (HANDOFF
+  lists them with scores).
+- Own docs/tools work goes in `claude-docs` (`agent/claude-docs`), own
+  source edits in `claude-src`, both under
   `../ffta2-decomp-worktrees.noindex/`.
-- 2026-11-09 hand pass (report 1069): new leads on func_020486b0 and
-  func_ov003_02133ecc, no match; see their `attempts.tsv` rows.
-- Load cap: 1-minute load under 15 before search.py, permute.py or
-  trial.py (also the user's workstation).
+- Batches were cut by hand: `build/batches/NNN.txt` lines
+  `name 0xADDR size=0xN arm`, then append to index.txt and queue.txt and
+  `claim.py set NNN claude`. Prompts: header + variant from
+  docs/agent-prompt.md, plus a round-context paragraph and the numbered
+  recipe list (now in the guide and batch-log).
 
 ## Checks before registering or keeping a draft
 
-- Type narrowing / sign flips: every assigned value fits; no flip feeds
-  /, %, >> or a compare; a small type shifted high needs a `(u32)` cast.
-- Unused trailing param recipe: local assigned before any read, and the
-  ROM writes that register before reading it.
-- Global sizes: match the spacing to the next symbol in symbols.txt.
-- No global load moved across a store unless the ROM does it.
-- Roles-mode and search outputs: types of reassigned locals unchanged,
-  reused locals not read after their new role.
+- Narrowing / sign flips: every value fits; check the matched callers.
+- Reused dead params or helper locals: assigned before every read.
+- Extern sizes: never the gap to an interior label (func_020aa33c).
 - `#pragma optimization_level N` resets earlier opt_* pragmas: put it
   first.
 
-## Open
+## Next
 
-- Asked the user (no answer yet): a game-wide `opt_rotateloops off`
-  default (one gated full build), and `caffeinate -is` for long runs.
-- Queue 1070-1077 open for the sessions once the user resumes them.
+- func_ov003_0213a300 (3) is still Codex's claim 1148; ask the user
+  before taking it.
+- The remaining 8 had 3-5 passes each; their attempts rows name the
+  exact leads. Consider making the b1181 block model a tool first.

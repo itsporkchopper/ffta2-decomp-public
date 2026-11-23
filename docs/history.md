@@ -547,3 +547,28 @@ carried most as general rules. Added: the void-ternary call select
   draft converted; leads from small fixtures alone 2 of 10. Lifetimes
   off: 8 of 10 drafts without a reused variable match without it.
 The board was archived with `board.py clear` (build/board-*.tsv).
+
+## Round of 2026-11-04 to 2026-11-09 (moved from HANDOFF on 2026-11-23)
+
+- Batches 1059-1068 (2026-11-04): near 1059, mid 1060-1062, far
+  1063-1064, far-big 1065-1066, then two targeted ones, cut 1067
+  (100-pcode cuts) and spill 1068 (spill costs). All done and landed
+  except far 1063, which Codex A still holds.
+- The user paused Codex A, Codex B and mwccarm-rnd on 2026-11-05; each
+  waits for the user's explicit resume. Do not assign them work before
+  that. Their state: `docs/sessions/`.
+- Codex A (`agent/codex-a`, `../ffta2-decomp-codex-a`) and Codex B
+  (`agent/codex-b`, `~/.codex/worktrees/7053/ffta2-decomp`, its own
+  `build/`) take batches with `claim.py next --as NAME`; queue:
+  `python3 tools/claim.py list`.
+- R&D: mwccarm-rnd (compiler model, coordinated by claude); rnd and
+  pikmin are out of usage. Findings in `docs/research/`.
+- What is left is near the tools' limit: the 2026-11-04 batches matched
+  3 of the 60 functions tried (all in mid 1061-1062), and every
+  straggler (score 3-6) has had several agents and searches. New
+  matches came from a new cause (cut position, spill alias edges,
+  narrow types), not from more search time.
+- Queue 1070-1077 is open (generated 2026-11-09, skipping 1063). The
+  board was folded into the guide and cleared on 2026-11-09
+  (`docs/history.md`).
+
