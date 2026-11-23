@@ -55,6 +55,11 @@ static inline s32 limf(O *o)
     if (o != 0) return o->fa0;
     return 0;
 }
+static inline s32 posB(O *o)
+{
+    if (o != 0) return o->fa8 + o->fa2 + o->f9e * (o->fa6 + o->fa4);
+    return 0;
+}
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 s32 func_020b3cf8(O *o, u16 *p9, u16 k8, s32 flag, u16 k5)
@@ -107,7 +112,7 @@ s32 func_020b3cf8(O *o, u16 *p9, u16 k8, s32 flag, u16 k5)
     }
     if (r6 == -1) goto L3fc4;
     n = func_020b3ce8(o);
-    if (n + r6 != posf(o)) {
+    if (n + r6 != posB(o)) {
         r5 = 1;
         if (func_020b3a44(o, n, n + r6) != 0) {
             func_020b39dc(o, 0, 0);
@@ -163,6 +168,7 @@ L3fc4:
         u16 hq;
         s32 ip;
         s32 a0;
+        s32 k;
         u8 *p4;
         sc = o->f96 * v7 - 0x18;
         s4 = o->f9c;
@@ -178,10 +184,10 @@ L3fc4:
         } else {
             hq = sc - s8;
         }
-        a1 = hq;
+        a1 = hq + s8 / 2;
+        k = s10 * 0x14;
         p4 = o->f8c + 4;
-        a1 = a1 + s8 / 2;
-        ip = *(s32 *)(p4 + s10 * 0x14);
+        ip = *(s32 *)(p4 + k);
         s = pr[0] - ip;
         a0 = a1 + s8 / 2;
         if (s > a0) {

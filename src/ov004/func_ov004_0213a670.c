@@ -1,5 +1,6 @@
 #include "types.h"
 #pragma opt_propagation off
+#pragma opt_loop_invariants off
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G data_ov004_0213e0c8;
@@ -23,12 +24,16 @@ void func_ov004_0213a670(A *arg)
     S *s;
     int h;
     int one;
+    int f0;
+    int f4;
     s = arg->s;
     h = func_0201de00(func_ov004_0213a650, data_ov004_0213e0c8.p + 0x198 + 0xc00, 0x2000, s->fc, mat, 0, 0);
-    x = ((s32)((u32)((volatile S *)s)->f0 << 12)) / 100;
-    y = (s32)(0u - ((u32)((volatile S *)s)->f4 << 12)) / 100;
-    one = 1; m = mat; k = -100;
+    f0 = (s32)((u32)s->f0 << 12);
+    f4 = (s32)((u32)s->f4 << 12);
     for (;;) {
+        one = 1; m = mat; k = -100;
+        x = f0 / 100;
+        y = (s32)(0u - (u32)f4) / 100;
         func_0200157c(m);
         func_020015a4(m, m, x, y, k);
         func_02001668(m, m, 0x1000, 0x1000, 0x1000);
