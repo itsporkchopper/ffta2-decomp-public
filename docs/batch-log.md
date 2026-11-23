@@ -5700,3 +5700,24 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   'v = X; v = (T)v;' blocks forwarding of X into the next statement, so it
   splits a statement at a 100-pcode cut like an enum temp, with a plain
   s32 (func_020e91e8 c2B channel).
+- Batch 1187 (near, 0/2): Store/epilogue order: a global store gets a
+  memory edge to the epilogue pop (worst_case_ptr alias) only if its
+  Object is a WCP member. A non-const global joins on any make_alias; a
+  const object stays out unless a compound op (+=, ++) on it is compiled
+  (seen in mini tests; the cause is inferred). One cause of `add sp`
+  before a function's last global `str` is a store Object outside WCP.
+  Another is a latency-0 WAR on a callee-saved base (func_0209ab40). const
+  on an object the function writes is a probe only, never a registrable
+  declaration. Alias offsets: each pool-load def keeps the offset of the
+  access it was created for. A use's alias offset is that retained offset
+  plus its own immediate, checked against the declared size. Which def
+  reaches a use decides whether a far field's large offset applies: in
+  func_020aa33c the entry's 0x864 def does not reach case 5. A private
+  observer hooking 0x559450/0x5597e0/0x591b00/0x591bf0 and the scheduler's
+  0x559ba0 calls (scratchpad b1187/obs) prints every alias and overlap
+  decision; its object is identical to stock. Pressure-mode first schedule
+  (b1181 cost model): cost = 16 - (1+e) per operand at its last use + e
+  per new value. An instruction that is its source's last use (15) beats a
+  smull (15+e). Model prediction: to keep it late, the source must stay
+  live past it within the block. Process: one read-only git status was run
+  by mistake in this batch (no changes made).
