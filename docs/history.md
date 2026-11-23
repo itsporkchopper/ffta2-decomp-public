@@ -597,3 +597,10 @@ The board was archived with `board.py clear` (build/board-*.tsv).
   0x02130174-0x021301bc). Prompts: `build/batches/prompts/`; agents'
   scripts and notes: `build/research/scratch-1188` .. `scratch-1195`
   and `scratch-1149-1187` (local only).
+- Batch 1148 (2026-11-23, taken over from Codex with the user's word):
+  func_ov003_0213a300 matched in minutes once `blockmodel.py` showed no
+  order difference and `renumber.py` named the numbering to reach (the
+  q->w48 load before the indexed load): a pointer local for the element,
+  `old = q->w48` read first, `if (old < w)`. The three parts only match
+  together. With it every C function matches; the 18 BIOS `svc` stubs
+  were listed as asm the same day.
