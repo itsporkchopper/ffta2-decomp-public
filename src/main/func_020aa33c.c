@@ -8,7 +8,7 @@ typedef struct {
     u8 pad2[0x864 - 0x76e];
     u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1; u32 b6 : 1; u32 b7 : 1; u32 b8 : 1;
 } T510;
-extern u32 data_02130510[];
+extern u32 data_02130510[3];
 
 
 typedef struct {
@@ -108,12 +108,11 @@ void func_020aa33c(void)
         if (r4 != 0) {
             {
                 s32 pos;
-                t = (s32)((u32)r4 << 6) - 0x1000;
-                pos = -t;
-                ((volatile T510 *)data_02130510)->f1b8 = pos;
-                ((volatile T510 *)data_02130510)->f1c0 = t;
+                pos = 0x1000 - (s32)((u32)r4 << 6);
+                ((T510 *)data_02130510)->f1b8 = pos;
+                ((T510 *)data_02130510)->f1c0 = -pos;
             }
-            ((volatile T74 *)data_02130174)->f2 = r4 + 1;
+            ((T74 *)data_02130174)->f2 = r4 + 1;
             if (((T74 *)data_02130174)->f2 > 0) ((T74 *)data_02130174)->f2 = 0;
         } else {
             t = 0x1000;

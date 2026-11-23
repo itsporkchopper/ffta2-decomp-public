@@ -5205,3 +5205,16 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   in the post-RA DAG), so the zero no longer wins the uncovers tie and mov
   r7, r0 goes first. search.py on the score-3 draft stayed at 3 (log
   normal).
+- Batch 1158 (mid, 0/4): A param the ROM spills for real but ours keeps
+  (volatile-local drafts): check xray passes for an exact cost/degree tie
+  with a hoisted lda (the tie keeps the higher vreg, so the param is never
+  picked); move a use so two reads share a reload region to prove the
+  target, then look for a C/L asymmetry rather than more search
+  (func_ov011_021376b0). Register-only swap of a value with two webs (r4
+  vs ROM r5): reuse a later loop's local for it under opt_lifetimes off so
+  the single vreg interferes with that loop's r4 counter (func_020ff458 p5
+  -> x, 13 -> 9). In these tests unsized extern arrays were exempt from
+  the may-alias size rule; the symbol-gap size (data_02130510[3]) made far
+  fields may-alias and kept their stores before another global's store, so
+  a natural rsb spelling replaced volatile stores (func_020aa33c, 10 ->
+  5).
