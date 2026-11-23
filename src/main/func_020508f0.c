@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma opt_propagation off
 #pragma opt_common_subs off
 
 typedef struct A {
@@ -52,14 +53,26 @@ static inline void G3_Vtx(s16 x, s16 y, s16 z) { REG(0x400048c) = ((u32)(u16)y <
 void func_020508f0(A *a)
 {
     u32 n = a->b8;
-    u32 k, ang, p9, q, d;
-    s32 c, ya, yb;
+    u32 k;
+    u32 ang;
+    u32 p9;
+    u32 q;
+    u32 d;
+    s16 c;
+    u16 ya;
+    s16 yb;
     s32 m;
-    u32 xe, ys, ye, xs;
+    u32 xe;
+    u32 ye;
+    u32 ys;
+    u32 xs;
     R *r;
     s16 t1;
-    s32 u;
-    u32 x0, y0, w, h;
+    s16 u;
+    u32 x0;
+    u32 y0;
+    u32 w;
+    u32 h;
     T *t;
 
     if (n == 0) return;
@@ -75,15 +88,20 @@ void func_020508f0(A *a)
         y0 = r ? r->h2 : 0;
         w = r ? r->h4 : 0;
         h = r ? r->h6 : 0;
-        W(0x40004a8, (t->w38 >> 3) | ((u32)t->b6 << 26) | (t->b10 << 20) | (t->b11 << 23) | 0x20000000);
+        G3_TexImageParam(t->b6, 0, t->b10, t->b11, 0, 0, 1, t->w38);
         xs = x0 << 12;
         ys = y0 << 12;
         ye = (y0 + h) << 12;
         xe = (x0 + w) << 12;
         G3_TexPlttBase(func_020a37dc(t, 0), t->b6);
         t1 = 4 - (w >> 1);
+        t1 = (s16)t1;
         c = -2 - h;
+        c = (s16)c;
         u = w + t1;
+        u = (s16)u;
+        t1 = (s16)t1;
+        c = (s16)c;
         G3_Begin(1);
         G3_TexCoord(xs, ys);
         G3_Vtx(t1, c, 0);
@@ -97,15 +115,18 @@ void func_020508f0(A *a)
         {
         u32 ys2 = ys - 0x800;
         u32 ye2 = ye - 0x800;
+        s16 yy;
+        s32 yt;
         G3_Begin(1);
-        ya = m + h + 2;
-        yb = ya - h;
+        yt = m + h + 2;
+        yb = yt - h;
+        yy = yt;
         G3_TexCoord(xs, ye2);
         G3_Vtx(t1, yb, 0);
         G3_TexCoord(xs, ys2);
-        G3_Vtx(t1, ya, 0);
+        G3_Vtx(t1, yy, 0);
         G3_TexCoord(xe, ys2);
-        G3_Vtx(u, ya, 0);
+        G3_Vtx(u, yy, 0);
         G3_TexCoord(xe, ye2);
         G3_Vtx(u, yb, 0);
         G3_End();
