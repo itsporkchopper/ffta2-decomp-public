@@ -17,8 +17,11 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 - The 142 unmatched functions are hand-written assembly
   (`tools/asm_functions.txt`: 124 routines and the 18 Thumb `svc` BIOS
   stubs at 0x02000000, listed 2026-11-23). Reaching 100% needs
-  assembly sources in the build (not started; no C can express them
-  under the no-inline-asm rule).
+  assembly sources in the build (not started). Triage of the 124
+  (`build/research/asm-triage-20261123.md`, local): 118 certain asm, 2
+  likely, 4 compiler-shaped but with instructions C cannot express
+  without inline asm (`clz` in func_ov008_0213429c and func_0210aca0;
+  `mov sp`/`msr` in func_02008c78 and func_020084ac).
 - One source holds two functions and defines data:
   `src/main/func_020aa33c.c` (with func_020aa2b8; .data
   0x0211d2ac-0x0211d2e8, .bss 0x02130174-0x021301bc). Its delinks entry
