@@ -46,15 +46,16 @@ void func_ov003_021372b8(void)
     G *g;
     Slot *s;
     s32 x;
+    s32 ox;
+    s32 oy;
     s32 y;
+    G *h0;
+    s32 gx;
+    s32 gy;
     s32 sx;
     s32 sy;
-    s32 gy;
-    s32 oy;
-    s32 ox;
     s32 n1;
     s32 n2;
-    s32 gx;
     s32 id;
 
     g = data_ov003_0213f0a0;
@@ -72,42 +73,38 @@ body:
     func_0200157c((u8 *)s + 0x14);
     switch (s->h2) {
     case 0: {
-        G *h = data_ov003_0213f0a0;
+        h0 = data_ov003_0213f0a0;
         sx = s->f4;
-        sy = s->f8;
-        gx = h->f128;
-        gy = h->f12c;
-        sx = (s32)((u32)sx - (u32)gx);
-        sy = (s32)((u32)sy - (u32)gy);
-        ox = h->fec;
-        oy = h->ff0;
-        x = (s32)((float)sx * h->f110);
-        y = (s32)((float)sy * h->f110);
+        y = s->f8;
+        gx = h0->f128;
+        gy = h0->f12c;
+        sx = sx - gx;
+        y = y - gy;
+        ox = h0->fec;
+        oy = h0->ff0;
+        x = (s32)((float)sx * h0->f110);
+        y = (s32)((float)y * h0->f110);
         x = x + gx - ox;
         y = y + gy - oy;
         break;
     }
     case 1: {
         G *h = data_ov003_0213f0a0;
-        sx = s->f4;
-        n1 = (s32)(0u - (u32)h->f118);
-        n2 = (s32)(0u - (u32)h->f11c);
-        sy = s->f8;
-        sx = (s32)((u32)sx - (u32)n1);
-        sx = (s32)((u32)sx - (u32)h->f130);
-        sy = (s32)((u32)sy - (u32)n2);
-        sy = (s32)((u32)sy - (u32)h->f134);
-        x = (s32)((u32)h->f130 + (u32)((s32)((u32)sx * (u32)h->f138) / 4096));
-        y = (s32)((u32)h->f134 + (u32)((s32)((u32)sy * (u32)h->f138) / 4096));
+        n1 = -h->f118;
+        n2 = -h->f11c;
+        sx = s->f4 - n1 - h->f130;
+        sy = s->f8 - n2 - h->f134;
+        x = h->f130 + (sx * h->f138) / 4096;
+        y = h->f134 + (sy * h->f138) / 4096;
         break;
     }
     case 2:
-        x = ((volatile Slot *)s)->f4;
-        y = ((volatile Slot *)s)->f8;
+        x = s->f4;
+        y = s->f8;
         break;
     }
-    func_020015a4((u8 *)s + 0x14, (u8 *)s + 0x14, x / 100, (s32)(0u - ((u32)y + (u32)s->fc)) / 100, (s32)(0u - (u32)s->f48));
-    func_02001668((u8 *)s + 0x14, (u8 *)s + 0x14, (s32)((u32)s->f54 * (u32)s->f44), s->f44, 0x1000);
+    func_020015a4((u8 *)s + 0x14, (u8 *)s + 0x14, x / 100, -(y + s->fc) / 100, -s->f48);
+    func_02001668((u8 *)s + 0x14, (u8 *)s + 0x14, s->f54 * s->f44, s->f44, 0x1000);
 next:
     i++;
 cond:
@@ -116,8 +113,8 @@ cond:
     id = g->h837c;
     if (id == -1) return;
     ox = g->fec;
-    x = (s32)((u32)g->f8380 - (u32)(ox / 4096));
-    y = (s32)((u32)g->f8384 - (u32)(g->ff0 / 4096));
+    x = g->f8380 - ox / 4096;
+    y = g->f8384 - g->ff0 / 4096;
     {
         u32 w = (u32)func_0204d720(id);
         if ((s32)((u32)x - (w >> 1)) < 5) {
