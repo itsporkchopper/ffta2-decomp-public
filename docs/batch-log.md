@@ -5307,3 +5307,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   block; it renumbers the temps and moves their colours (func_02065780 25
   -> 5). func_020d4be0: hold an address passed to and compared after a
   call in its cursor local before the call (o = out).
+- Batch 1167 (near, 1/4): func_020733c8: entry stack-param loads the ROM
+  lifts above the memset args need height 13 in the post-RA entry DAG.
+  Narrow params (p6/p7 u8, p10 u16 as the caller loads them) with u8
+  callee prototypes alone only get zero-latency sp-WAR edges to the calls;
+  declaring the spilled call result irq u8 (func_020a0788 returns a byte)
+  makes its word spill store worst-case, so the narrow ArgInit loads get a
+  latency-2 WAR memory edge to it. The file declares func_02072804's h and
+  k u8 although its matched definition has s8: the ROM passes them
+  unextended, so that is intentional. xray's raw dump has a V record (live
+  count, limit) before each first-schedule K pick; printing them per cycle
+  shows which pick misses pressure mode by one value, and a variant with
+  an extra real load/store confirms the target before hunting for a
+  trace-free spelling. Observed in func_ov004_02135b34's last block and
+  single-block func_020b3684: assignments whose web lies inside one block
+  (r4 = 10; s.g = r4, x = i->f4; o->f84 = x) became codegen temps rather
+  than joining the variable's vreg, with lifetimes on and off.
