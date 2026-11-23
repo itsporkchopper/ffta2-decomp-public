@@ -24380,3 +24380,6 @@ src/main/func_020866b4.c:
 src/main/func_020e91e8.c:
     complete
     .text       start:0x020e91e8 end:0x020ea1f8
+src/main/func_02045218.c:
+    complete
+    .text       start:0x02045218 end:0x0204540c
