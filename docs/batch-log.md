@@ -5270,3 +5270,23 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   named lo assigned before a named hi (u32 l = (u16)x; u32 h = y << 16;)
   keeps the lo's lsr in the orr and numbers h below the orr result
   (func_020d52e0, a documented dead end until now).
+- Batch 1162 (far, 2/4): func_0205691c: buf has to spill in pass 1 but
+  lost the spill pick to the hoisted loop-2 dst base, 1045/44 = 23.75
+  against 1016/43 = 23.63. Splitting the lifetimes-off r4's loop-1 role
+  into its own variable (r4a = r6 << 3) gives buf one more neighbour (the
+  dst base does not get it), so buf scores 1045/45 = 23.22 and is picked
+  first (checked with simulate() on the matching source). Splitting r4's
+  switch-result role instead did not help. A simulate() with costs
+  overridden shows such near-tie flips. func_0205691c: a slot swap between
+  buf and a spilled parity flag came from a backend-LICM temp: write the
+  test inline in the loop ((sp24 & 1) == 0) and make buf an ordinary
+  spilled local (no volatile views); a hoisted temp numbers above every
+  local, so its spill slot comes last. Entry spill-store order: params
+  narrowed to u8, as the only caller (0x020572f4) passes ldrb bytes.
+  func_0203f708: a spilled s32 that only ever holds (s16) values, declared
+  s16, gets narrow-spill alias edges to the stack-array stores, which
+  fixed two store/convert schedules. G3 MMIO as NitroSDK inlines
+  (G3_PushMtx/G3_Translate/G3_Scale/G3_PopMtx) evaluates the args before
+  the stores. A -1 built from the push's 0 (sub rX,rZero,#1 + mul) is s32
+  m1 = -1; tx = tx * m1. A quad's corners are s16 locals x1, y1, x0, y0 in
+  that order.
