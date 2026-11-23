@@ -60,7 +60,7 @@ static inline void G3_Scale(s32 x, s32 y, s32 z) { W(0x400046c, x); W(0x400046c,
 #pragma opt_lifetimes off
 void func_020d4be0(S *s)
 {
-    Cr *r11;
+    Q *o;
     signed long j;
     s32 alpha;
     s32 xs[4];
@@ -68,7 +68,7 @@ void func_020d4be0(S *s)
     Q out[20];
     u32 col;
     R *r9;
-    Q *o;
+    Cr *r11;
     s32 i;
     Q q;
     s32 flag;
@@ -211,12 +211,14 @@ sc_:
     if (j < 4) goto sb;
 sdone:
     if (j == 4) {
-        void *rc = func_02090f8c();
-        s32 cnt = func_02090f60();
-        oe = func_01ff98bc(&q, rc, cnt, out);
-        if (oe != out) {
+        void *rc;
+        s32 cnt;
+        o = out;
+        rc = func_02090f8c();
+        cnt = func_02090f60();
+        oe = func_01ff98bc(&q, rc, cnt, o);
+        if (oe != o) {
             W(0x4000500, 1);
-            o = out;
             do {
                 j = 0;
                 goto ec_;

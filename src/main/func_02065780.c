@@ -1,6 +1,7 @@
 #include "types.h"
 #pragma opt_propagation off
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
 typedef struct { u8 pad[0xa]; s16 f0a; s16 f0c; } S38;
 typedef struct { u8 pad[0x38]; S38 *f38; u8 pad2[0x24]; s8 f60; u8 pad3[0xe1]; u8 f142; u8 pad4; u32 f144; u16 f148; u16 f14a; } P;
 typedef struct { u8 pad[0x10]; P *p; } Q;
@@ -36,6 +37,7 @@ void func_02065780(u8 *a, O *o)
     s32 y;
     s32 r6;
     u32 fl;
+    u32 fl2;
     SB sb;
     s32 tz;
     if (func_02065efc(func_0205d820(o))) return;
@@ -61,11 +63,11 @@ void func_02065780(u8 *a, O *o)
         if (o->f74) {
             if (func_02058200(o->f74->p->f14a)) r5 = 0;
         }
-        fl = o->fda;
-        if (fl & 0x400) r5 = 0;
+        fl2 = o->fda;
+        if (fl2 & 0x400) r5 = 0;
         if (o->ff4 & 0x80) r5 = 0;
         if (r5) return;
-        r5 = (fl & 0x100) != 0;
+        r5 = (fl2 & 0x100) != 0;
         switch (func_020622f8(func_0205d820(o), r5)) {
         case 0x68: case 0x6a: case 0x86:
             tab = data_02119ce0; m = 4; break;
@@ -77,32 +79,32 @@ void func_02065780(u8 *a, O *o)
             tab = data_02119cd8; m = 4; break;
         }
         {
-            u32 idx = o->f74->p->f60;
+            r6 = o->f74->p->f60;
         lp:
-            if (idx >= m) {
-                idx = (u16)(idx - m);
+            if ((u32)r6 >= m) {
+                r6 = (u16)(r6 - m);
                 goto lp;
             }
             r7 = 1;
             if (func_0205eb20(o)) r7 |= 0x40000;
             if (o->f74->p->f142 == 2 || o->f74->p->f142 == 3) r7 |= 2;
-            func_0203c504(*(void **)(a + 0x269c), tab[idx], o->fc8, o->fca, o->fcc, o->f4c, 0x1000, r7, 0, 0x15, o->f5a, 0, 0, 0, 8, o->f60, (s16)(o->f64 - 5 + o->f5c));
+            func_0203c504(*(void **)(a + 0x269c), tab[r6], o->fc8, o->fca, o->fcc, o->f4c, 0x1000, r7, 0, 0x15, o->f5a, 0, 0, 0, 8, o->f60, (s16)(o->f64 - 5 + o->f5c));
         }
         return;
     } else {
         s16 s5;
         s16 s6;
         u32 r7;
-        u8 r8;
+        u32 r8;
         u32 r11;
         u32 r9;
         u32 r5;
         s32 r3;
         volatile s32 s34;
-        if (y < r6) r6 = y;
         s34 = 0;
-        func_02065600(o, x, r6, z, 0, &o->fce);
         r8 = 1;
+        if (y < r6) r6 = y;
+        func_02065600(o, x, r6, z, 0, &o->fce);
         r5 = func_02065d80(func_0205d820(o));
         if (r5 <= 1) {
             r9 = *(u32 *)(a + 0x26a4);
@@ -123,8 +125,8 @@ void func_02065780(u8 *a, O *o)
             }
         } else {
             r9 = *(u32 *)(a + 0x26a8);
-            r7 = 0;
             r11 = 1;
+            r7 = 0;
             if (o->f74 && o->f74->p->f38) {
                 u32 f2;
                 P *p = o->f74->p;
@@ -147,18 +149,20 @@ void func_02065780(u8 *a, O *o)
                 }
             }
         }
-        fl = o->fda;
-        if (fl & 0x4000) r3 = o->fef;
-        else if (fl & 0x40) r3 = o->fef;
+        x = o->fda;
+        if (x & 0x4000) r3 = o->fef;
+        else if (x & 0x40) r3 = o->fef;
         else r3 = (o->fef * o->f5a) / 31;
         if (r9 == 0) return;
         if (r3 <= 0) return;
         {
+            u8 t = r3;
+            s8 zz = 0;
             s32 c = o->fcc;
-            s32 r6b = o->f5c;
-            u32 r5b = (fl & 2) ? 0x16 : 0x15;
-            if (r6b >= 0) r6b = 0;
-            func_0203c30c(r9, r7, (s16)(s34 + o->fc8), o->fca, (s16)(c + r6b), r8, 0, r5b, (u8)r3, r11, (u32)&o->fce);
+            s6 = o->f5c;
+            if (x & 2) x = 0x16; else x = 0x15;
+            if (s6 >= 0) s6 = 0;
+            func_0203c30c(r9, r7, (s16)(s34 + o->fc8), o->fca, (s16)(c + s6), r8, zz, x, t, r11, (u32)&o->fce);
         }
     }
 }
