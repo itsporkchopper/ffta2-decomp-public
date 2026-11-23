@@ -155,12 +155,20 @@ void func_02065780(u8 *a, O *o)
         if (r9 == 0) return;
         if (r3 <= 0) return;
         {
-            u8 t = r3;
-            s32 sel;
+            u8 t;
             s8 zz = 0;
+            s32 sel;
             s32 c = o->fcc;
             r6 = o->f5c;
-            if (r5 & 2) sel = 0x16; else sel = 0x15;
+            switch (r5 & 2) {
+            default:
+                sel = 0x16;
+                break;
+            case 0:
+                sel = 0x15;
+                break;
+            }
+            t = r3;
             if (r6 >= 0) r6 = 0;
             func_0203c30c(r9, r7, (s16)(o->fc8 + s34), o->fca, (s16)(c + r6), r8, zz, sel, t, r11, (u32)&o->fce);
         }

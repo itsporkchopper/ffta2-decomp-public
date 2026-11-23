@@ -5550,3 +5550,24 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   pre-allocation order (the later write's value was born after the earlier
   one's last use); listing those chains is a quick test of which
   statements share a cut block before searching orders.
+- Batch 1176 (near, 2/4): func_020b3684 matched from a first-schedule pick
+  one live value short of pressure mode: write the statements in the ROM's
+  memory order (f84, f80, zeros, f88), then chain the zero stores in pairs
+  (o->fa2 = o->fa8 = 0; o->fa4 = o->fa6 = 0;). Each pair's chain value is
+  a copy pcode, deleted before the final code, that the first schedule
+  counts as live, so live reaches 14 (press=1) where mov r1,r0 is picked;
+  one four-store chain in the same order scored 30. Judge such variants by
+  the V/K picks: the plain ROM order scored 19. func_02065780: the if/else
+  selector 'if (f & 2) sel = A; else sel = B;' under lifetimes off merged
+  sel into a low @N select temp coloured last. The ne-first 'switch (f &
+  2) { default: sel = A; break; case 0: sel = B; }' keeps sel a named
+  local (xray: v33 sel, r5), and its declaration after zz gives it the ROM
+  register (t = r3 also moved after the selector). Observed in
+  func_020aa33c: PCode+0x1c in xray raw's final I records is the
+  instruction's alias pointer. In-bounds direct accesses of one complete
+  global share a whole-object pointer, accesses with 2*off+width > size
+  share the worst-case pointer, and incomplete arrays share a whole
+  pointer and never get the worst-case one. Two offset-0 accesses straight
+  after a fresh pool load (0x190, 0x41c) had their own pointers. Comparing
+  the pointers per instruction shows which accesses can have cross-object
+  memory edges.
