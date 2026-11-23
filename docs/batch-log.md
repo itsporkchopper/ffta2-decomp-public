@@ -5604,3 +5604,24 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   declared before the base pointer (index read as (T *)((u8 *)base + off))
   put the product first and removed a dead-store workaround (func_02035660
   3 -> 1).
+- Batch 1181 (far, 1/2): func_ov004_02135b34 matched by simulating its
+  last block end to end offline and annealing the statement order: first
+  schedule with pressure mode as mwccarm-optimization-level.md describes
+  (live = live-in plus uses counters, cost 16-(1+e) per ending use +e per
+  def still used, input order = codegen order; reproduced the dumped first
+  schedules of three variants), interference rebuilt for the block's vregs
+  from xray's pass dump (matched the dump), xray.simulate with temps
+  renumbered in creation order, then list_schedule with the rendered
+  registers; the order it found compiled to MATCH on the first try.
+  Scripts (scratch, not durable): /private/tmp/claude-501/-Users-jocole-mi
+  sc-repos-ffta2-decomp/eed85ce1-375b-4f64-9de0-05a9050f59f9/scratchpad/b1
+  181/ b1181_fs.py, b1181_model.py, b1181_search.py, b1181_post.py. Before
+  chasing a scheduling diff after a post-RA reschedule, rebuild that
+  block's post-RA DAG with the ROM's registers (keep dumped edges except
+  our anti/output ones; separate spill slots do not alias) and
+  list_schedule the ROM order itself: the ties left are the only
+  program-order constraints, everything else is the allocation (ov003: 3
+  ties, 5 value colours). xray's resched line 'the ROM's order is our
+  first schedule's' only checks the first pre-RA block overlapping a
+  post-RA block; when an if-converted diamond merged a later block into it
+  (ov004's last block), check each pre-RA block's order separately.
