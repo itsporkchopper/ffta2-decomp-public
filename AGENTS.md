@@ -5,8 +5,8 @@ goal is C source under `src/` that rebuilds a ROM byte-identical to the
 original (SHA-1 `7ec7646c527be6af87e3c7ab0ed454f952842001`).
 
 Read `docs/HANDOFF.md` first (current state and round), then run
-`python3 tools/status.py` for live numbers: progress, landings, agent
-branches, the batch queue and running processes.
+`python3 tools/status.py` for live numbers: progress, landings,
+branches, the batch queue, processes.
 
 ## Layout
 
@@ -14,7 +14,7 @@ branches, the batch queue and running processes.
   `ov000`-`ov015`; Thumb functions use `.thumb.c`). Unregistered drafts of
   unmatched functions live here too.
 - `config/usa/arm9/`: dsd config. `symbols.txt` and `relocs.txt` describe
-  the ROM; `delinks.txt` lists registered (matched) sources.
+  the ROM; `delinks.txt` lists registered sources.
 - `include/types.h`: shared types (u8/u16/u32/s8/s16/s32/BOOL/fx32).
 - `tools/`: each tool's docstring says what it does and how to call it.
   Matching: `match.py` (check/score/add plus brief, lines, regs, args,
@@ -40,8 +40,8 @@ branches, the batch queue and running processes.
 ## Setup
 
 `sh tools/setup.sh` (macOS arm64 or Linux x86_64) fetches wibo, dsd and
-objdiff, unpacks the ROM and mwccarm 2.0/sp1p5 from `blobs/`, configures
-and builds. Needs python3, ninja, arm-none-eabi binutils, git, curl.
+objdiff, unpacks the ROM and mwccarm from `blobs/`, configures and
+builds. Needs python3, ninja, arm-none-eabi binutils, git, curl.
 
 ## Matching one function
 
@@ -79,7 +79,8 @@ pattern; they are too long to read whole.
   target. `check` must print MATCH; the full build is the final proof.
 - Register only with `match.py add` (or `remove`). Never edit `config/` by
   hand.
-- One function per file, named exactly as in `symbols.txt`; declare
+- One function per file, named exactly as in `symbols.txt` (except
+  `src/main/func_020aa33c.c`); declare
   callees and data as `extern` with their `symbols.txt` names. No inline
   asm. No game text, dialogue or asset bytes in source files.
 - The compiler is mwccarm 2.0/sp1p5 with the flags in `tools/configure.py`.
@@ -92,7 +93,7 @@ pattern; they are too long to read whole.
 - Commit messages are terse conventional plain English (`src:`, `tools:`,
   `docs:`, `config:`). Commit `tools/` and `docs/` changes separately from
   `src/` matches. No co-author or attribution lines.
-- The tools must run on Python 3.9 (macOS `/usr/bin/python3`) and newer.
+- The tools must run on Python 3.9 (macOS `/usr/bin/python3`) and up.
   Run `sh tools/selftest.sh` before committing a change to `tools/`.
 
 ## Branches, landing and records
