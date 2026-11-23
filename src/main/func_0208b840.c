@@ -37,6 +37,7 @@ extern void *func_0201f134(s32, s32, s32, s32);
 extern void func_0201f188(void *);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 void func_0208b840(S *s)
 {
     u32 a;
@@ -50,7 +51,6 @@ void func_0208b840(S *s)
     u8 ub[8];
     u8 ua[8];
     u16 *arr;
-    u32 off;
     u32 i;
     F2 *f2;
     s32 cnt;
@@ -147,11 +147,10 @@ cF:
     i = 0;
     goto cG;
 bG:
-    off = i * 0x3c;
     k = 0;
     goto cG2;
 bG2:
-    if (ub[k] == ((u8 *)s->fd0)[off + 0x43]) goto dG;
+    if (ub[k] == ((u8 *)s->fd0 + i * 0x3c)[0x43]) goto dG;
     k++;
 cG2:
     cnt = ((volatile S *)s)->b18;
@@ -172,11 +171,10 @@ cG:
     i = s->h16;
     goto cH;
 bH:
-    off = i * 0x3c;
     k = 0;
     goto cH2;
 bH2:
-    if (ua[k] == ((u8 *)s->fd0)[off + 0x3f]) goto dH;
+    if (ua[k] == ((u8 *)s->fd0 + i * 0x3c)[0x3f]) goto dH;
     k++;
 cH2:
     cnt = ((volatile S *)s)->b2c;

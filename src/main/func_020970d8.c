@@ -25,6 +25,7 @@ extern void func_020972e0(void);
 static inline BOOL t20(void *o) { return (func_020b4e18(o, 8) & 0x20) != 0; }
 static inline BOOL t80(void *o) { return (func_020b4e18(o, 8) & 0x80) != 0; }
 
+#pragma opt_lifetimes off
 void func_020970d8(s32 i)
 {
     P *p = func_020bca94();
@@ -34,6 +35,8 @@ body:
     {
         u8 *r9;
         u32 v;
+        u32 fl;
+        u32 bits;
         v = (u16)((u32)func_020b5278(p, 0x38) >> 16);
         if (v == 0) goto next;
         switch (v >> 8) {
@@ -53,20 +56,20 @@ body:
         p->f14 |= func_020ba044(r9);
         func_020b9e78(p);
         func_020b8c0c(r9);
-        v = 0;
+        fl = 0;
         if (t20(r9)) {
             if (t80(r9)) {
-                v = 1;
+                fl = 1;
             }
         }
-        if (v != 0) goto next;
+        if (fl != 0) goto next;
         if (func_020b5980(r9, 1) != 0) goto next;
         func_02059a0c(func_020672ec() + 0x1b8 + 0x9c00, r9);
         func_0209703c(r9, p->b8, p->b9);
-        v = (u32)func_020b5278(p, 0x3a);
-        if (v & 1) func_0206d858(r9, 0);
-        if (v & 2) func_0206dd28(r9, 0);
-        if (v & 4) func_0206dcc8(r9);
+        bits = (u32)func_020b5278(p, 0x3a);
+        if (bits & 1) func_0206d858(r9, 0);
+        if (bits & 2) func_0206dd28(r9, 0);
+        if (bits & 4) func_0206dcc8(r9);
     }
 next:
     i++;

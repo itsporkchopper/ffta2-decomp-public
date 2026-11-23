@@ -211,18 +211,19 @@ b4c:
     for (;;) {
         if (func_02029e7c(o->f6d) != -1) {
             s32 idx = o->f6d;
-            G *g = data_021289dc;
             s32 nxt = idx + 1;
+            G *g = data_021289dc;
             u32 mask;
             s32 sh;
             u32 fb;
-            mask = g->f224;
             sh = (u8)nxt - 1;
+            mask = g->f224;
             /* mwcc emits ARM register shifts: counts32..255 (including low-byte255) test zero. */
             if (((mask & (1 << sh)) >> sh) != 0) {
+                s32 cnt;
                 void (*fn)(u32, u32, u32, u32) = g->f204;
                 if (fn != 0) {
-                    s32 cnt = g->f1ef;
+                    cnt = g->f1ef;
                     fb = g->f10[idx];
                     if (cnt == 1 || idx == cnt - 1) {
                         fn((*(G *volatile *)&data_021289dc)->f208, fb, 0, cnt - 1);
