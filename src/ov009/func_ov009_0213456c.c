@@ -79,12 +79,10 @@ u32 func_ov009_0213456c(C *c)
     s32 x;
     s32 n;
     s32 y;
-    u32 off;
     Buf *b;
     Rec *r;
     u32 local14;
     u32 local10;
-    D *d;
     u8 *saved;
 
     func_0201e698(c, 0xcb94, 0x40, 1, 0, 0, 0);
@@ -136,20 +134,18 @@ u32 func_ov009_0213456c(C *c)
         if (x >= 0) {
             b->rec[x].b5 = 1;
         }
-        off = k * 0x2c;
         r = &b->rec[k];
         r->b4 = 1;
         r->b5 = 0;
-        r->b6 = ((s8)idx);
+        r->b6 = idx;
         r->b7 = -1;
         b->count++;
-        b->hA = ((s8)idx);
+        b->hA = idx;
         data_ov009_02134e6c->w2c = 1;
         func_02091a9c(idx + 1);
         local10 = func_ov009_021349a4(c, 0x90a5, 0x40);
-        d = (D *)((u8 *)b + 0x34 + off);
-        *d = b->rec[x].d;
-        *(u16 *)((u8 *)b + (0x50 + off)) |= 0x8000;
+        b->rec[k].d = b->rec[x].d;
+        b->rec[k].d.h1c |= 0x8000;
         func_0210d6f4(data_ov009_02134e68, saved + 8);
         if (func_0210d770(c, k, data_ov009_02134e68, data_ov009_02134e62) == 1) {
             func_ov009_02133ddc(c, &local10, k);
@@ -159,7 +155,7 @@ u32 func_ov009_0213456c(C *c)
             func_ov009_02133ddc(c, &local10, k);
             return 4;
         }
-        data_ov009_02134e6c->e[idx].d = *d;
+        data_ov009_02134e6c->e[idx].d = b->rec[k].d;
         data_ov009_02134e6c->e[idx].w0 = 1;
         data_ov009_02134e6c->w2c = 0;
         func_0201e80c(c, &local10, 0);

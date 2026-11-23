@@ -70,3 +70,7 @@ src/ov009/func_ov009_02133bcc.c:
 src/ov009/func_ov009_02132fc0.c:
     complete
     .text       start:0x02132fc0 end:0x02133478
+
+src/ov009/func_ov009_0213456c.c:
+    complete
+    .text       start:0x0213456c end:0x021349a4
