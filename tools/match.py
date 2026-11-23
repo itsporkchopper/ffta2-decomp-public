@@ -138,7 +138,13 @@ def module_image(module: str) -> tuple[int, bytes]:
 
 def source_path(sym: Sym) -> Path:
     suffix = ".thumb.c" if sym.mode == "thumb" else ".c"
-    return ROOT / "src" / sym.module / f"{sym.name}{suffix}"
+    path = ROOT / "src" / sym.module / f"{sym.name}{suffix}"
+    if not path.exists():
+        # A function registered inside another function's file.
+        for mod, name, start, end in registered_files():
+            if mod == sym.module and start <= sym.addr < end and (ROOT / name).exists():
+                return ROOT / name
+    return path
 
 
 # --------------------------------------------------------------------------
@@ -410,13 +416,41 @@ def show_asm(func: str):
 DELINK_FILE_RE = re.compile(r"^(\S.*):$")
 
 
-def matched_functions() -> set[str]:
-    done = set()
+DELINK_TEXT_RE = re.compile(r"^\s+\.text\s+start:0x([0-9a-f]+) end:0x([0-9a-f]+)")
+
+
+def registered_files():
+    """Yield (module, source path, text start, text end) per delinks.txt entry."""
     for mod, d in module_dirs():
+        name = None
         for line in (d / "delinks.txt").read_text().splitlines():
             m = DELINK_FILE_RE.match(line)
             if m:
-                done.add(Path(m.group(1)).name.split(".")[0])
+                name = m.group(1)
+                continue
+            m = DELINK_TEXT_RE.match(line)
+            if m and name:
+                yield mod, name, int(m.group(1), 16), int(m.group(2), 16)
+                name = None
+
+
+def matched_functions() -> set[str]:
+    """Functions with a registered source: the file's own name, plus every
+    function inside the .text range of a file that holds more than one
+    (src/main/func_020aa33c.c holds func_020aa2b8 too)."""
+    done = set()
+    wide = []
+    syms = load_symbols()
+    for mod, name, start, end in registered_files():
+        func = Path(name).name.split(".")[0]
+        done.add(func)
+        s = syms.get(func)
+        if s is None or s.addr != start or s.addr + s.size != end:
+            wide.append((mod, start, end))
+    if wide:
+        for s in syms.values():
+            if s.kind == "function" and any(m == s.module and a <= s.addr < e for m, a, e in wide):
+                done.add(s.name)
     return done
 
 
