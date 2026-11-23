@@ -6,7 +6,7 @@
 #
 # Checks: every tools/*.py parses with that interpreter's grammar, the unit
 # tests in tools/tests pass, and match.py (score/check/args/diff/siblings/
-# info/brief/lines/align), xray.py (when clang is installed), search.py, census.py, records.py, board.py, ingest.py, progress.py,
+# info/brief/lines/align), xray.py (when clang is installed), search.py, census.py, records.py, board.py, ingest.py, progress.py, sweep.py,
 # claim.py, msg.py and status.py run on a matched function. Also checks the size
 # budgets of the docs every agent reads whole (tools/docbudget.sh). Writes only
 # under build/selftest/.
@@ -64,6 +64,7 @@ for py in $pys; do
   run 0 "$py" -B tools/board.py all
   run 2 "$py" -B tools/ingest.py
   run 0 "$py" -B tools/progress.py
+  run 0 sh -c "\"$py\" -B tools/sweep.py $F --no-pragmas | grep -q 'best score seen: 0'"
   run 2 "$py" -B tools/fix_undefined.py --help
   if [ $bad -eq 0 ]; then echo "ok [$py $v]"; else fail=1; fi
 done
