@@ -124,3 +124,24 @@ func_0200d70c
 _ffix
 func_ov008_0213429c
 func_0200f1ac
+# 2026-11-23: the 18 NitroSDK BIOS call stubs in the secure area (Thumb
+# `svc #N; bx lr`, some with a mov before or after): each verified in
+# match.py asm. C cannot express svc without inline asm.
+VBlankIntrWait
+Halt
+RLUnCompReadNormalWrite8bit
+LZ77UnCompReadByCallbackWrite16bit
+WaitByLoop
+CpuFastSet
+HuffUnCompReadByCallback
+Div
+RLUnCompReadByCallbackWrite16bit
+IsDebugger
+CpuSet
+SoftReset
+Mod
+BitUnPack
+Sqrt
+IntrWait
+GetCRC16
+LZ77UnCompReadNormalWrite8bit

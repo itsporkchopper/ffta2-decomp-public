@@ -10,14 +10,15 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
 
-- 98.1% of functions (7483/7626) and 98.6% of code bytes match
-  (2026-11-23; `tools/status.py` for current figures). `ninja` rebuilds
-  a ROM with the original SHA-1 `7ec7646c527be6af87e3c7ab0ed454f952842001`.
-- 143 functions are unmatched: 124 hand-written assembly
-  (`tools/asm_functions.txt`), 18 Thumb BIOS stubs at 0x02000000, and one
-  C draft, func_ov003_0213a300 (score 3; claim 1148, Codex
-  codex-version-c since 2026-11-17, no session running: ask the user
-  before taking it). What is known about it is under "Current round".
+- Every C function matches: 98.1% of functions (7484/7626) and 98.7% of
+  code bytes (2026-11-23; `tools/status.py` for current figures).
+  `ninja` rebuilds a ROM with the original SHA-1
+  `7ec7646c527be6af87e3c7ab0ed454f952842001`.
+- The 142 unmatched functions are hand-written assembly
+  (`tools/asm_functions.txt`: 124 routines and the 18 Thumb `svc` BIOS
+  stubs at 0x02000000, listed 2026-11-23). Reaching 100% needs
+  assembly sources in the build (not started; no C can express them
+  under the no-inline-asm rule).
 - One source holds two functions and defines data:
   `src/main/func_020aa33c.c` (with func_020aa2b8; .data
   0x0211d2ac-0x0211d2e8, .bss 0x02130174-0x021301bc). Its delinks entry
@@ -41,17 +42,11 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 ## Current round
 
 - Stopped at the user's 19:00 limit on 2026-11-23. Batches 1188-1195
-  (one function each) matched all 8 drafts claude owned; all landed, no
-  agent running, no claude claim open. Round notes: `docs/history.md`.
-- func_ov003_0213a300 (the last C draft, not claude's): `blockmodel.py
-  post` shows no order difference left, only two swapped registers at
-  0x238/0x23c (r1/r2) and the compare direction at 0x248 that follows
-  from them; `alias.py bases` finds no section-base word; `sweep.py`
-  finds no compiler version or pragma change that helps. `renumber.py`:
-  the model is exact; numbering `w` (v172) after the `q->w48` load
-  (v173) on line 93 gives the ROM's registers at both loads and the
-  store, but the source must also produce the mirrored compare
-  (`cmp q->w48, w` + `strlt`); `if (q->w48 < w)` alone scores 4.
+  matched all 8 drafts claude owned, and batch 1148 (taken over from
+  Codex with the user's word) matched func_ov003_0213a300 in minutes
+  from the new tools' spec (`renumber.py`: number the q->w48 load
+  before the indexed load; `blockmodel.py`: no order difference). No C
+  draft, agent or claim is open. Round notes: `docs/history.md`.
 - Tools written on 2026-11-23 from the agents' private scripts, each
   validated against real compiles (docstrings say what is exact):
   `sweep.py` (compiler versions and pragma changes for a draft),
