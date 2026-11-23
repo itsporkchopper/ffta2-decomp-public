@@ -16,10 +16,9 @@ extern C data_02131a30;
 extern u32 data_02131a08[];
 extern u32 data_021319e4[];
 extern u32 data_021319bc[];
+/* two 22-entry rows each, 0x2c bytes apart */
 extern u16 data_0213195c[];
-extern u16 data_02131988[];
 extern u16 data_02131904[];
-extern u16 data_02131930[];
 extern u8 data_02131aa0[];
 
 extern void func_02009594(void *p, s32 v, u32 n);
@@ -39,19 +38,10 @@ extern void func_02101d4c(void *p);
 extern void func_0210289c(void *p);
 extern void func_02102e30(void *o, s32 a, void *b);
 
-static inline void fix2(u16 *a, u16 *b, s32 i)
-{
-    u16 x = ((volatile u16 *)a)[i];
-    u16 y = ((volatile u16 *)b)[i];
-    ((volatile u16 *)a)[i] = (x & 0xfff) + 0x3f | 0x2000;
-    ((volatile u16 *)b)[i] = (y & 0xfff) + 0x7f | 0x2000;
-}
-
 void func_020eaafc(O *o)
 {
     s32 m1;
     s32 i;
-    u16 x, y;
 
     func_02009594(data_02131a7c, 0, 0x24);
     data_02131a7c[6] = -1;
@@ -91,22 +81,18 @@ void func_020eaafc(O *o)
     }
 
     func_02009650(data_02131a30.f18 + 0x188 + 0x400, data_0213195c, 0x2c);
-    func_02009650(data_02131a30.f18 + 0x1c8 + 0x400, data_02131988, 0x2c);
+    func_02009650(data_02131a30.f18 + 0x1c8 + 0x400, data_0213195c + 22, 0x2c);
     func_02009650(data_02131a30.f18 + 0x188 + 0x400, data_02131904, 0x2c);
-    func_02009650(data_02131a30.f18 + 0x1c8 + 0x400, data_02131930, 0x2c);
+    func_02009650(data_02131a30.f18 + 0x1c8 + 0x400, data_02131904 + 22, 0x2c);
 
     {
         i = 0;
         goto lcond;
     lbody:
-        x = (((volatile u16 *)data_02131904)[i] & 0xfff) + 0x3f | 0x2000;
-        y = (((volatile u16 *)data_0213195c)[i] & 0xfff) + 0x7f | 0x2000;
-        ((volatile u16 *)data_02131904)[i] = x;
-        ((volatile u16 *)data_0213195c)[i] = y;
-        x = (((volatile u16 *)data_02131930)[i] & 0xfff) + 0x3f | 0x2000;
-        y = (((volatile u16 *)data_02131988)[i] & 0xfff) + 0x7f | 0x2000;
-        ((volatile u16 *)data_02131930)[i] = x;
-        ((volatile u16 *)data_02131988)[i] = y;
+        data_02131904[i] = (data_02131904[i] & 0xfff) + 0x3f | 0x2000;
+        ((u16 *)((u8 *)data_02131904 + 0x2c))[i] = (((u16 *)((u8 *)data_02131904 + 0x2c))[i] & 0xfff) + 0x3f | 0x2000;
+        data_0213195c[i] = (data_0213195c[i] & 0xfff) + 0x7f | 0x2000;
+        ((u16 *)((u8 *)data_0213195c + 0x2c))[i] = (((u16 *)((u8 *)data_0213195c + 0x2c))[i] & 0xfff) + 0x7f | 0x2000;
         i++;
     lcond:
         if (i < 0x16) goto lbody;

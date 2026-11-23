@@ -48,23 +48,21 @@ s32 func_ov011_021376b0(Self *self0) {
     s32 k;
     u32 a5;
     u32 a10;
-    u32 l10;
     s32 r;
     u32 x;
-    L8 l8;
     s32 w;
-    Self *volatile self;
+    struct { Self *self; L8 l8; u32 l10; } st;
     u8 buf[100];
-    self = self0;
+    st.self = self0;
     o = func_ov011_021345dc(self0);
-    tab = self->tab;
+    tab = st.self->tab;
     tab->h0 = 0;
-    w = self->w208;
+    w = st.self->w208;
     if (w != 0x63 && w != 0x64 && w != 0x65) goto go;
     tab->h2 = 0;
     return 0;
 go:
-    func_ov011_02134bbc(self);
+    func_ov011_02134bbc(st.self);
     a5 = (u8)func_020b4e18(o, 5);
     a10 = (u8)func_020b4e18(o, 0xa);
     if (func_0208ac10() == 3) {
@@ -90,9 +88,9 @@ go:
             goto done;
         }
         p = func_020cb02c(k);
-        func_020b7ffc((u8 *)p + 4, &l8);
-        if (func_0208a674(&l8, a5) != 0 || p->b4) {
-            r = func_020b7c40(o, (u8)k, &l10);
+        func_020b7ffc((u8 *)p + 4, &st.l8);
+        if (func_0208a674(&st.l8, a5) != 0 || p->b4) {
+            r = func_020b7c40(o, (u8)k, &st.l10);
             if (k == a10 || p->b4 || r != 0) {
                 tab->w[tab->h2] = k & 0xff;
                 tab->h2 = tab->h2 + 1;
@@ -104,7 +102,7 @@ go:
     }
 done:
     func_0208a780(buf, tab->w, 4, tab->h2, func_ov011_02137674);
-    a10 = func_ov011_02137600(self);
+    a10 = func_ov011_02137600(st.self);
     k = 0;
     goto c2;
 b2:
