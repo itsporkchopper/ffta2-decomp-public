@@ -5346,3 +5346,30 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   uses) can be a post-allocation CSE deletion that needs the first
   holder's register to survive, not a source-level sharing
   (func_020508f0).
+- Batch 1166 (far, 1/2): func_ov004_02135ca4: a call block one live value
+  short of first-schedule pressure mode (14+ live) matched with a one-def
+  constant local under propagation off: 's32 z; z = 0;' just before the
+  block, read only after the loop as (s16)(z + 1000). It counts as live in
+  the first schedule (+1); xray passes shows pass 1 spilling it as
+  rematerializable (cost L - D - C = -7: def re-emitted at the use, no
+  stack slot). The ROM's 'add r0,r0,#1000' (1000 built from k's zero
+  holder) gave it away. The def position sets which blocks see the +1 (kb
+  top 12, case start 2). Caveat for review: z's only def is inside the kb
+  body, so the C source reads z uninitialised when the kb loop never
+  reaches it (Q+0x40/0x44 zero or no active entry); the object always
+  passes 1000 like the ROM. A second def breaks the rematerialization
+  (init at declaration 69, z = 0 at case start too 51). The first
+  schedule's input order is the dumped DAG key order (xray
+  Final.blocks[i]['dag'] dict order). A small list scheduler with the
+  pressure model (live = live-in + defs still used - finished uses; cost
+  16 - (1+e) per ending use + e per new def) reproduced a 30-pcode dump
+  exactly. Test +1 live-in or live-out what-ifs in it before editing
+  source. Here the ROM order needed +1 live from the second call's
+  arguments on. Other func_ov004_02135ca4 fixes: put c1++ in the else arm
+  (one cmp drives both predicated arms); reuse the outer x for the loop's
+  loaded value so it takes a callee-saved register and the data-address
+  literal stays in the loop; read e2 = ent->nodes inside the loop body
+  under LI off; declare locals in ROM colour order (e2, ent, q, i, x, j).
+  A division the ROM does as a plain _s32_div_f bl matched with the /
+  operator inside one named sum, d = g->9a4 - 8 + (s32)((u32)v * 0xd1) /
+  g->64 (unsigned wrap kept).
