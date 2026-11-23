@@ -5745,3 +5745,67 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   smull (15+e). Model prediction: to keep it late, the source must stay
   live past it within the block. Process: one read-only git status was run
   by mistake in this batch (no changes made).
+- Batch 1193 (near, 1/1): func_02045218 (6 -> MATCH, registered with
+  match.py add, stock sp1p5). Start state: src held the batch-1185 draft
+  (schedule right, x r7 / abs(dx) call temp sl swapped;
+  build/reports/1185.json), not the 1179 draft the brief and the attempts
+  row describe. Final source: x reused for the func_020428e0 result, out's
+  and y's values copied into locals through a 64-bit temp (s64 q; q =
+  (s32)out; b = (s32)q; q = y; yy = (s32)q;), locals declared dx, dy, b,
+  t, yy, n, pragmas only opt_common_subs off + opt_lifetimes off. Dropped:
+  opt_propagation off, opt_loop_invariants off, the 'b = out; out = a'
+  param-reassign trick, the separate ang local. Every copy is exact (s32
+  -> s64 -> s32), no narrowing added, x and q are assigned before each
+  read. Lesson, copy of a register param into a local (observed): a plain
+  'yy = y' merges back into the param's vreg in the first coalescer scan,
+  so the value is numbered and coloured as a param (here y before n in the
+  last ascending sweep: n r8 / y r9 swapped, score 16, b1193_P0). Copied
+  through a 64-bit temp (s64 q; q = y; yy = (s32)q;) the local keeps its
+  own vreg and its declaration-order number, and the param vreg merges
+  into the incoming register in the later scan (xray unions 19->3, 16->0),
+  so the entry code is unchanged (mov r8, r3). Inferred, not traced: the
+  paired 64-bit vreg is what the first scan does not merge. It replaces
+  the param-reassign tricks (out = a; y = yy << 24) with no code and no
+  schedule change. Other spellings that also matched: (s32)(((s64)y << 32)
+  >> 32), (u64)(u32)y << 32 then >> 32, and an s64 'xy' parameter for x/y
+  (a pun, not used). Lesson, the x / call-temp swap (observed): 't =
+  f(dx); if (t < f(dy))' always leaves f(dx) in an anonymous call temp
+  (cost 2, the first stall pick, coloured last). With x reused for the
+  later call result (x = func_020428e0(h, cell)) the node x interferes
+  with t, cannot take r7, and the temp gets r7 by itself; the 1185 draft's
+  separate ang local removed that interference and caused the swap.
+  Question a helper local that splits a reused param: the reuse can be
+  what the ROM's colours need. Backend facts read in
+  build/research/ghidra/mwccarm.c against the PPC reference and checked by
+  experiment (b1193_notes.md has the experiments): local CSE 0x505100 is
+  ValueNumbering.c over extended basic blocks (a block with two
+  predecessors resets the state; a 100-pcode cut's successor does not).
+  Its copy forwarding (0x504d50, 0x5041d0) rewrites a read of v to v's
+  copy root when the root is a virtual register with the same value
+  number, so an assignment 'v = E' read in the same extended block is read
+  from E's temp and 'mov v,temp' dies in 0x509d00 before the first
+  coalescer scan; a read in a join block keeps it (union temp->v). A copy
+  from r0 records root 0 = none (call results root at their first virtual
+  temp); a copy of a param still in r1-r3 roots at that physical register
+  and is never forwarded, which is why 'out = a; f(out, ..)' at the top of
+  a function survives. Equal first instructions of both arms of a diamond
+  are hoisted into the parent after allocation (0x502ee0, one instruction
+  per diamond; an arm whose value is a copy schedules the copy first, rank
+  0): a def written at the head of both ?: arms becomes one unconditional
+  instruction (b1193_T2). A dummy 'if (c) { dead store }' before the real
+  if (opt_dead_assignments off) makes the next block a join but leaves a
+  duplicate cmp: empty-arm removal 0x5028a0 and block merge 0x502290 run
+  before predecessor redundancy 0x502b70 (b1193_H2, score 1). sp1p6 check
+  asked mid-batch: nothing matches under MWCC=2.0/sp1p6. Registered draft
+  52 (0 under sp1p5); natural spellings (plain params, no pragmas, no
+  copies; b1193_nat1..nat4 in the scratch directory, nat2 copied)
+  135/41/50/53 under sp1p6 and 135/67/70/73 under sp1p5; tricks removed
+  one at a time 52-58. No compiler override is needed. Files:
+  /Users/jocole/misc-repos/ffta2-decomp/build/research/scratch-1193/
+  (b1193_notes.md, b1193_FL_final_MATCH.c = src, b1193_P0_16_n_y_swap.c,
+  b1193_base_1185_draft_6.c, b1193_H2_score1_dup_cmp.c,
+  b1193_X2_score1_crossblock_use.c, b1193_T2_headmerge_demo.c,
+  b1193_W1_s64param_MATCH.c, b1193_Z5_MATCH.c, b1193_FI_MATCH.c,
+  b1193_nat2_natural_41_sp1p6.c; scripts b1193_try.py (score, colour
+  order, unions, pcode per block), b1193_dump.py, b1193_eff.py,
+  b1193_mk.py). Board post made for func_02045218.
