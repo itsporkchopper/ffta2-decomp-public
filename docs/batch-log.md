@@ -5104,3 +5104,33 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   scored worse alone (16 -> 29) matched under level 2; volatile row reads
   replaced by a plain const s32 *p = (const s32 *)m access path (not CSEd
   with the else-branch reloads).
+- Batch 1154 (near, 1/4): func_02041130: spill stores whose order the ROM
+  fixes only through memory edges. The ROM keeps the unknown-pointer load
+  ldr [r9,#8] ahead of the ax/ay spill stores and chains the two stores.
+  Treating the two narrow spill stores and the block's four
+  unknown-pointer loads as worst-case aliases reproduces the ROM block
+  exactly in xray.list_schedule: 9 edges (6 load->store, 1 store->store, 2
+  store->load). Declaring ax, ay s16 alone did nothing, because loop
+  invariants (LI) hoisted the loop-invariant (int)ax conversion into a
+  word @N temp, and that temp is what got spilled. With #pragma
+  opt_loop_invariants off the s16 Objects themselves spill and it matches.
+  Check xray.py passes: the spilled vreg must be the narrow named local,
+  not an @N. Backend LICM size gate diagnosis: copy tools/xray/hook.c to
+  scratch and add a hook on the call at 0x509b14 (cdecl, one arg) ->
+  0x585ee0. Replicate its count: blocks are walked from loop+0x24
+  (node->+4 block, block+0x14 first pcode, pcode+0 next); skip pcode
+  flags&0x10 and pcodes where 0x501000(pcode) != 0; the gate opens if
+  count <= 32 (only for loops with inner loops, loop+0xc != 0, and weight
+  loop+0x50 <= 8). Patch it through xray.PATCHES and
+  build(directory=scratch). It prints counts per LICM call and can force
+  the gate per call. A call result held in a local instead of a reload,
+  and byte-offset spellings that let CSE share a shift between loads, each
+  removed one counted pcode and left the bytes unchanged (func_02041af8).
+  First-schedule pressure mode can be approximated from xray's pre-RA
+  block dump: live = a live-in count (fitted, 1 or 5 here), then per pick
+  +1 per def-only argument whose register has later uses (a physical
+  argument register counts again at each def) and -1 when a register's
+  last use is picked. Mode is on at live >= 14. With a fitted live-in this
+  reproduced the dumped press flags of func_020b3684 and
+  func_ov004_02135b34, and shows when one more live value would turn a
+  height pick into an input-order pick.

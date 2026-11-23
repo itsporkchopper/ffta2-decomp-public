@@ -73,6 +73,7 @@ extern void func_02041994(s32 *m);
 extern s32 func_02002b60(s32 a, s32 b);
 
 #pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 void func_02041130(S *o)
 {
     s32 m[4];
@@ -82,7 +83,7 @@ void func_02041130(S *o)
     Q *q;
     T *t;
     s16 ox, oy;
-    s32 ax, ay;
+    s16 ax, ay;
     s32 i;
 
     if (o->f0 == 0) {
