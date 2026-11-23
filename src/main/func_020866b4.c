@@ -72,17 +72,23 @@ extern s32 func_020d6320(void);
     (t)->g[j] = (((cg - vg) << 12) * data_0212eb3c.sc / data_0212ed3c.hb4) / 100; \
     (t)->b[j] = (((cb - vb) << 12) * data_0212eb3c.sc / data_0212ed3c.hb4) / 100; \
 }
+/* Each channel's extract (xr, xg, xb) and delta (dr, dg, db) is read once, so
+ * expression propagation folds both into the sum, delta first. Summing into the
+ * extract's own variable would keep red's extract a separate earlier statement:
+ * r8's first clamp test shares the block, a second use. */
 #define APPLY(t, jj, r8) { \
     u16 p = (t)->pal[jj]; \
-    s32 dg, db; \
-    r8 = p & 0x1f; \
-    g8 = (u8)((p & 0x3e0) >> 5); \
-    b8 = (u8)((p & 0x7c00) >> 10); \
-    r8 = r8 + ((data_0212eb3c.cnt * (t)->r[jj]) >> 12); \
+    s32 dr, dg, db; \
+    u8 xr, xg, xb; \
+    xr = p & 0x1f; \
+    xg = (p & 0x3e0) >> 5; \
+    xb = (p & 0x7c00) >> 10; \
+    dr = (data_0212eb3c.cnt * (t)->r[jj]) >> 12; \
     dg = (data_0212eb3c.cnt * (t)->g[jj]) >> 12; \
     db = (data_0212eb3c.cnt * (t)->b[jj]) >> 12; \
-    g8 = dg + g8; \
-    b8 = db + b8; \
+    r8 = dr + xr; \
+    g8 = dg + xg; \
+    b8 = db + xb; \
     if (r8 > 0x1f) r8 = 0x1f; \
     if (g8 > 0x1f) g8 = 0x1f; \
     if (b8 > 0x1f) b8 = 0x1f; \
