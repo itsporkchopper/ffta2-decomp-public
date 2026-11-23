@@ -5826,3 +5826,46 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   passes` (costs look plausible) and only shows as a spill pick no
   numbering fixes. Only one other source carries `opt_dead_code off`
   (src/main/func_02032f64.c, matched); none of the 8 open drafts does.
+- Batch 1188 (near, 1/1): func_ov003_021352f4 (27 -> 0): the draft's
+  opt_propagation off was wrong. Dropping it and writing the setup in
+  plain source order (x1, y1, x0 = g->ec, y0 = g->f0, deltas written with
+  the x0/y0 locals, the two 0x80/0x4a terms, q0, q0->f4 = tbl[idx].x <<
+  12, q0->f8 = tbl[idx].y << 12; no named idx*4 offset, no tbl_x local, no
+  volatile reload in the k loop) matched with only opt_strength_reduction
+  off + opt_lifetimes off (both still needed). Under propagation off every
+  named temp costs copy pcodes, so the 100-pcode cut fell 4 statements
+  early; with it on the cut lands between the two tbl stores, which puts
+  the idx<<2 def and the y add in different blocks (the ROM's unfolded
+  add) with no hand-named offset. Method that found it, reusable for a
+  block rescheduled after allocation: (1) build the post-RA DAG from the
+  ROM's own instructions (register RAW/WAW with producer latency, WAR 0,
+  memory load->later stores / store->later loads and stores, calls as
+  fences, first edge kept) and replay the ROM order through the list
+  scheduler; with zero key violations the order is forced by the registers
+  and only the tied picks constrain the pre-RA order, so the target is the
+  colouring. (2) Read the ROM's register reuse chains as a partial order
+  on the pre-RA order (a later value in a register was born after the
+  earlier one's last use; a temp in rN had r0..rN-1 blocked by values live
+  across it). (3) Run candidate statement orders and cut positions through
+  a first-schedule model with pressure costs and check that partial order
+  before editing source. The draft's own input order gave 6 violations in
+  the model (which reproduced the draft's dumped pre-RA order exactly),
+  the plain statement order with the cut after the first tbl store gave 0,
+  and the compiler then produced exactly the modelled pre-RA order (xray
+  dump) and a MATCH. Scripts and notes: build/research/scratch-1188/
+  (b1188_dag.py, b1188_fs.py, b1188_hyp.py, b1188_rominv.py,
+  b1188_view.py; validated on the 27 draft, v/b1188_base27.c). With
+  propagation on, a local that holds a load which a later expression loads
+  again (ex0 = g->ec; a7 = ... - g->ec) is replaced by a low-numbered CSE
+  temp (@N): wrong spill set and registers (63). Write the later
+  expression with the local (a7 = ... - ex0) so the local keeps its own
+  vreg (0). In a pressure-mode first schedule a load that ends no value
+  (cost 16+e) is still picked early when it is the only ready node in the
+  one-cycle latency gap after a pointer load: here tbl[idx].x right after
+  the global pointer load, ahead of the fields read through it. Its index
+  shift (last in the input) had already been picked in an earlier gap, at
+  cycle 26, before pressure mode began (observed in the dump). A draft
+  stuck after long order searches under opt_propagation off: check
+  `xray.py counts` for the cut and try the plain statement order with
+  propagation on before more searching; the search cannot move a cut by 4
+  statements.

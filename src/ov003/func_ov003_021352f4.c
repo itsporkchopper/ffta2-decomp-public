@@ -1,7 +1,6 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-#pragma opt_propagation off
 
 typedef struct { s16 x, y; } P;
 typedef struct { u16 a; u16 h2; s32 f4; s32 f8; s32 fc; u8 pad[0x44 - 0x10]; s32 f44; s32 pad48; s32 f4c; } Q;
@@ -106,8 +105,6 @@ void func_ov003_021352f4(Self *self, s32 flag, P *tbl, s32 idx)
     Q *q0;
     s32 w;
     s32 j;
-    s32 tbl_x;
-    s32 o4;
 
     data_ov003_0213f0a0->f160 = func_020b1cfc(0, 0x7c, func_ov003_02136128, 0);
     func_020b25c8(data_ov003_0213f0a0->f160);
@@ -121,19 +118,17 @@ void func_ov003_021352f4(Self *self, s32 flag, P *tbl, s32 idx)
     data_ov003_0213f0a0->f12c = (s32)((u32)tp->y << 12);
     data_ov003_0213f0a0->f120 = (t[sel].x - e->x) * 2;
     data_ov003_0213f0a0->f124 = (tp->y - e->y) * 2;
-    v10 = (s32)((u32)(tp->y - 0x4a) << 12);
-    ey0 = data_ov003_0213f0a0->f0;
-    q0 = data_ov003_0213f0a0->a1c4[0];
-    a7 = (s32)(((u32)(e->x * 2 - t[sel].x) << 12) - (u32)data_ov003_0213f0a0->ec);
-    o4 = idx * 4;
     v14 = (s32)((u32)(t[sel].x - 0x80) << 12);
+    v10 = (s32)((u32)(tp->y - 0x4a) << 12);
     ex0 = data_ov003_0213f0a0->ec;
-    a8 = (s32)(((u32)(e->y * 2 - tp->y) << 12) - (u32)data_ov003_0213f0a0->f0);
-    tbl_x = *(s16 *)((u8 *)tbl + o4);
-    a6 = (s32)((0x4au - (u32)data_ov003_0213f0a0->f124) << 12);
+    ey0 = data_ov003_0213f0a0->f0;
+    a7 = (s32)(((u32)(e->x * 2 - t[sel].x) << 12) - (u32)ex0);
+    a8 = (s32)(((u32)(e->y * 2 - tp->y) << 12) - (u32)ey0);
     a11 = (s32)((0x80u - (u32)data_ov003_0213f0a0->f120) << 12);
-    q0->f4 = (s32)((u32)tbl_x << 12);
-    q0->f8 = (s32)((u32)*(s16 *)((u8 *)tbl + o4 + 2) << 12);
+    a6 = (s32)((0x4au - (u32)data_ov003_0213f0a0->f124) << 12);
+    q0 = data_ov003_0213f0a0->a1c4[0];
+    q0->f4 = (s32)((u32)tbl[idx].x << 12);
+    q0->f8 = (s32)((u32)tbl[idx].y << 12);
     q0->pad48 = H8(data_ov003_0213f0a0)->f360[idx].f24;
     if (flag == 0) i = 0x100; else i = 0;
     H8(data_ov003_0213f0a0)->f39c = 1;
@@ -177,10 +172,9 @@ jc:
     goto kc;
 kb:
     {
-        G *fresh_g = *(G *volatile *)&data_ov003_0213f0a0;
-        Q *q = fresh_g->a254[j];
+        Q *q = data_ov003_0213f0a0->a254[j];
         j++;
-        q->f4c = fresh_g->f1c0->f4c;
+        q->f4c = data_ov003_0213f0a0->f1c0->f4c;
         q->f44 = data_ov003_0213f0a0->f1c0->f44;
     }
 kc:
