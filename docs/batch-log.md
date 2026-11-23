@@ -5689,3 +5689,14 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   block ended earlier: move the 100-pcode cut one statement earlier
   (func_020508f0). One read-only git status was run by mistake in this
   batch.
+- Batch 1183 (near, 1/2): A dead store at a join under #pragma
+  opt_dead_assignments off (i = idx; after an if/else-if whose arms each
+  run a loop on idx) survives to lifetime splitting and joins the webs
+  that reach it into one vreg; the backend deletes it before allocation,
+  no code. func_ov003_0213be28: two exclusive loops' index then had the
+  union's degree (sweep 3) and the object's number, coloured right after
+  the flag (flag in its own local declared before idx); route paths that
+  never assign idx past the dead read with goto so every read is defined.
+  'v = X; v = (T)v;' blocks forwarding of X into the next statement, so it
+  splits a statement at a 100-pcode cut like an enum temp, with a plain
+  s32 (func_020e91e8 c2B channel).
