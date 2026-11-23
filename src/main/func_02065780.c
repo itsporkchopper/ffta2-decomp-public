@@ -31,15 +31,15 @@ typedef struct { u8 pad[4]; u32 f4; u8 b0, b1; u8 pad2[2]; } SB;
 void func_02065780(u8 *a, O *o)
 {
     SB sb1;
-    s32 x;
+    s16 x;
     s32 z;
     s32 tx;
     s32 y;
+    s32 tz;
     s32 r6;
     u32 fl;
     u32 fl2;
     SB sb;
-    s32 tz;
     if (func_02065efc(func_0205d820(o))) return;
     x = o->f30;
     z = o->f34;
@@ -92,15 +92,14 @@ void func_02065780(u8 *a, O *o)
         }
         return;
     } else {
-        s16 s5;
         s16 s6;
         u32 r7;
         u32 r8;
         u32 r11;
         u32 r9;
-        u32 r5;
         s32 r3;
-        volatile s32 s34;
+        u32 r5;
+        s32 s34;
         s34 = 0;
         r8 = 1;
         if (y < r6) r6 = y;
@@ -128,20 +127,20 @@ void func_02065780(u8 *a, O *o)
             r11 = 1;
             r7 = 0;
             if (o->f74 && o->f74->p->f38) {
-                u32 f2;
+                u32 f5;
                 P *p = o->f74->p;
-                f2 = p->f144;
-                if (p->f142 > 1) f2 ^= 2;
-                f2 ^= o->f2c & 0xe00006;
-                s5 = o->f74->p->f38->f0a;
+                f5 = p->f144;
+                if (p->f142 > 1) f5 ^= 2;
+                f5 ^= o->f2c & 0xe00006;
+                x = o->f74->p->f38->f0a;
                 s6 = o->f74->p->f38->f0c;
-                if (func_02040740(o->f74->p->f148)) f2 &= ~6;
-                if (f2 & 2) s5 *= -1;
-                if (f2 & 4) s6 *= -1;
-                if (f2 & 0x200000) s5 *= -1;
-                if (f2 & 0x400000) s6 *= -1;
-                if (f2 & 0x800000) s5 = s6;
-                s34 = s5;
+                if (func_02040740(o->f74->p->f148)) f5 &= ~6;
+                if (f5 & 2) x *= -1;
+                if (f5 & 4) s6 *= -1;
+                if (f5 & 0x200000) x *= -1;
+                if (f5 & 0x400000) s6 *= -1;
+                if (f5 & 0x800000) x = s6;
+                s34 = x;
             }
             if (!func_02040740(func_020622f8(func_0205d820(o), 1))) {
                 if (o->f74) {
@@ -149,20 +148,21 @@ void func_02065780(u8 *a, O *o)
                 }
             }
         }
-        x = o->fda;
-        if (x & 0x4000) r3 = o->fef;
-        else if (x & 0x40) r3 = o->fef;
+        r5 = o->fda;
+        if (r5 & 0x4000) r3 = o->fef;
+        else if (r5 & 0x40) r3 = o->fef;
         else r3 = (o->fef * o->f5a) / 31;
         if (r9 == 0) return;
         if (r3 <= 0) return;
         {
             u8 t = r3;
+            s32 sel;
             s8 zz = 0;
             s32 c = o->fcc;
-            s6 = o->f5c;
-            if (x & 2) x = 0x16; else x = 0x15;
-            if (s6 >= 0) s6 = 0;
-            func_0203c30c(r9, r7, (s16)(s34 + o->fc8), o->fca, (s16)(c + s6), r8, zz, x, t, r11, (u32)&o->fce);
+            r6 = o->f5c;
+            if (r5 & 2) sel = 0x16; else sel = 0x15;
+            if (r6 >= 0) r6 = 0;
+            func_0203c30c(r9, r7, (s16)(o->fc8 + s34), o->fca, (s16)(c + r6), r8, zz, sel, t, r11, (u32)&o->fce);
         }
     }
 }
