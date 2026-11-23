@@ -13,8 +13,9 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 - 98.1% of functions (7483/7626) and 98.6% of code bytes match
   (2026-11-23; `tools/status.py` for current figures). `ninja` rebuilds
   a ROM with the original SHA-1 `7ec7646c527be6af87e3c7ab0ed454f952842001`.
-- 143 functions are unmatched: 124 hand-written assembly
-  (`tools/asm_functions.txt`), 18 Thumb BIOS stubs at 0x02000000, and one
+- 143 functions are unmatched: 142 hand-written assembly
+  (`tools/asm_functions.txt`: 124 routines and the 18 Thumb `svc` BIOS
+  stubs at 0x02000000, listed 2026-11-23), and one
   C draft, func_ov003_0213a300 (score 3; claim 1148, Codex
   codex-version-c since 2026-11-17, no session running: ask the user
   before taking it). What is known about it is under "Current round".
