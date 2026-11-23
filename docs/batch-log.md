@@ -5651,3 +5651,13 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   of a param into another local does not raise C (it is forwarded before
   allocation, even under propagation off); a value kept live across the
   store that ends a reload region lowers L by one.
+- Batch 1184 (near, 0/2): Spill-pick ties: a value whose live range lies
+  inside the other's never has the higher degree, so only cost can flip
+  the pick; recompute L/D/C per block from the dump to see which reads
+  cost a run before trying spellings. Recipe (34) needs two reads of the
+  value in one block split by another value's last use; if each read is
+  alone in its block (block-start runs) keeping a value live cannot lower
+  L. func_ov009_0213456c: the natural struct spelling reproduces the ROM's
+  h1c address form and the mul shared across calls, but is unconfirmed as
+  the source; what is left is the pass-1 colouring order of the copy
+  cursors.
