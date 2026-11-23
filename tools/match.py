@@ -472,6 +472,10 @@ def add(func: str, mwcc: str = MWCC_DEFAULT):
     if f"{rel}:" in text:
         print(f"{rel} already registered")
         return
+    for mod, name, start, end in registered_files():
+        if mod == sym.module and start <= sym.addr < end:
+            sys.exit(f"{func} is inside {name}, a registered file that holds "
+                     "several functions; its delinks entry is kept by hand")
     if not text.endswith("\n"):
         text += "\n"
     text += f"\n{rel}:\n    complete\n    .text       start:0x{sym.addr:08x} end:0x{sym.addr + sym.size:08x}\n"
@@ -488,6 +492,10 @@ def remove(func: str):
     lock = open(ROOT / "build" / ".delinks.lock", "w")
     fcntl.flock(lock, fcntl.LOCK_EX)
     blocks = re.split(r"\n(?=\S)", path.read_text())
+    for b in blocks:
+        if b.startswith(f"{rel}:") and len([l for l in b.splitlines()[1:] if l.strip().startswith(".")]) > 1:
+            sys.exit(f"{rel} owns more than .text (data the file defines): "
+                     "its delinks entry is kept by hand, not by add/remove")
     kept = [b for b in blocks if not b.startswith(f"{rel}:")]
     if len(kept) == len(blocks):
         print(f"{rel} not registered")
