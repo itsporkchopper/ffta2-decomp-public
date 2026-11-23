@@ -24273,3 +24273,19 @@ src/main/func_020d1e80.c:
 src/main/func_02031dbc.c:
     complete
     .text       start:0x02031dbc end:0x02032bb8
+
+src/main/func_020455fc.c:
+    complete
+    .text       start:0x020455fc end:0x020456c8
+
+src/main/func_0204af24.c:
+    complete
+    .text       start:0x0204af24 end:0x0204b328
+
+src/main/func_0207c7a0.c:
+    complete
+    .text       start:0x0207c7a0 end:0x0207d114
+
+src/main/func_0205a7ac.c:
+    complete
+    .text       start:0x0205a7ac end:0x0205ae9c

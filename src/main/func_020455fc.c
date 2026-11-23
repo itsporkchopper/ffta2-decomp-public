@@ -1,13 +1,9 @@
 #include "types.h"
-extern s32 func_02045f50(u8 *buf, s32 a, s32 b, s32 c, s32 j, s32 d, s32 e, s32 f, s32 g);
+extern s32 func_02045f50(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 a5, s32 a6, s8 a7, s32 a8);
 #pragma opt_strength_reduction off
-#pragma opt_lifetimes off
-BOOL func_020455fc(s32 a, s32 b, u16 c, u16 d, s32 e, s32 f, s32 g) {
+#pragma opt_loop_invariants off
+BOOL func_020455fc(s32 a, u16 b, u16 c, u8 d, s32 e, s8 f, s32 g) {
     u8 buf[0x200];
-    u8 *p1 = buf + 1;
-    u32 ug = (u8)g;
-    u32 uf = (u8)f;
-    u8 *p0 = buf;
     s32 j = 0;
     s32 n;
     s32 k;
@@ -20,7 +16,7 @@ bj:
     k = 0;
     goto ck;
 bk:
-    if (uf == p0[k * 2] && ug == p1[k * 2]) {
+    if ((u8)f == buf[k * 2] && (u8)g == (buf + 1)[k * 2]) {
         found = 1;
         goto done;
     }

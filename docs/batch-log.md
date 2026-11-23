@@ -5175,3 +5175,33 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   block's input order, move its parameter to the right in the inline's
   parameter list (func_0208d128: (q,x,y,v,z,u) gives the ROM's load
   order).
+- Batch 1156 (mid, 4/4): func_020455fc (guide Still open: entry spill
+  stores b,c,d before the stack-param loads): params narrowed to the
+  matched callee func_02045f50's types (u16 b, u16 c, u8 d, s8 f; extern
+  copied exactly from its definition) so their spill stores and the word
+  ArgInit loads join the worst-case alias set, plus #pragma
+  opt_loop_invariants off with (u8)f, (u8)g and buf + 1 written inline in
+  the inner loop: backend LICM puts the ands/adds in their own preheader
+  block, so the entry block's first schedule keeps the param copies first
+  (rank 0). xray/list_schedule showed the needed post-RA input order. b is
+  u16 although func_020636dc passes a u32 call result (v14); b only
+  reaches the callee's u16 pA and the bytes are identical. func_0204af24:
+  a dead count load the ROM puts in n's register (r5) needs n's def and
+  use in different blocks (i = n - 1 after the predicated if, type kept in
+  its own variable t so h = *f8 can precede the if); then the p/n colour
+  order needed opt_common_subs off, and with CSE off a loop test value
+  reused in the body must be spelled (c = p[n]) != 0 in the test.
+  func_0207c7a0 and func_0205a7ac: first-schedule register-pressure picks
+  (14+ live) off by one live value. func_0207c7a0: a draft 'void *volatile
+  t' was a plain local the allocator spills anyway; as a vreg it is live
+  through the body (+1), flipping a const/load pick and an argument-add
+  pick. func_0205a7ac: r8 (one web under lifetimes off) held both the b10
+  coordinate and the loop counter, so its live-out bit kept it counted
+  through the call block; a separate local bz for the coordinate fixed the
+  registers (score 3). The rest: bx/bz/rx/ry as s16 locals with
+  func_020429d8 declared (s16, s16, s16, s16, void *) as other matched
+  callers do (rx/ry only avoid truncation at the s16 call); the narrow
+  spill reload of bx then carries memory edges to the zero stores (checked
+  in the post-RA DAG), so the zero no longer wins the uncovers tie and mov
+  r7, r0 goes first. search.py on the score-3 draft stayed at 3 (log
+  normal).
