@@ -6137,3 +6137,24 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   left their vreg numbers in codegen order under lifetimes off
   (b1190_reuse.py; in these variants only values live across blocks, dt
   and k, kept an object's low number).
+- Batch 1148 (near, 1/1): func_ov003_0213a300 (3 -> MATCH, registered):
+  line 93 respelled from `{ Q *q = g->p1c4; s32 w = ((E2 *)((s32)g->ents +
+  0x24))[cur].w; if (w > q->w48) q->w48 = w; }` to `{ Q *q = g->p1c4; E2
+  *e2 = &((E2 *)((s32)g->ents + 0x24))[cur]; s32 old = q->w48; s32 w =
+  e2->w; if (old < w) q->w48 = w; }`: the element address in a named
+  pointer local, the clamped field read into a local before the element,
+  compare written `old < w`. No type, extern or pragma change. The three
+  parts only match together (match.py score of 21 line-93 spellings,
+  build/research/scratch-1148/b1148_try.py, table in b1148_notes.txt): old
+  read before w without the pointer local 13 (size 0x554, instructions
+  differ from 0x218 on); w before old with `old < w` 4; pointer local with
+  `if (q->w48 < e2->w) q->w48 = e2->w` 4; all three 0. Other 4s: `!(q->w48
+  >= w)`, `>=` with else or goto, a `s32 *pw = &g->p1c4->w48` local,
+  embedded assignments. Measured numbering (xray.py --all --fast, dumps in
+  scratch-1148/b1148_xray_*_all.txt): the matched source's two line-93
+  load temps are v175 (r2, 2 instructions: q->w48) and v176 (r1, 3
+  instructions: the indexed load), i.e. the indexed load is numbered after
+  the q->w48 load as renumber.py spec asked; the baseline had the indexed
+  load v172 and q->w48 v173. renumber.py check on the matched source:
+  model EXACT on both passes; xray: every traced virtual register has the
+  ROM's register.
