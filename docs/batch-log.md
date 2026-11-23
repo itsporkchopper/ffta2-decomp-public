@@ -5175,3 +5175,25 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   block's input order, move its parameter to the right in the inline's
   parameter list (func_0208d128: (q,x,y,v,z,u) gives the ROM's load
   order).
+- Batch 1159 (mid, 4/4): A pre-loop value that ROM computes in the loop
+  preheader, beside backend-hoisted invariants, can be written inside the
+  loop body under opt_loop_invariants off. Backend LICM moves it into the
+  preheader, which our first-schedule dump of func_ov004_0213a670 shows as
+  its own block, so liveness and colouring change. func_0207413c:
+  (s8)f,(s8)g as call args. func_ov004_0213a670: loads and shifts before
+  the loop, divisions and the one/m/k locals in the body. The entry block
+  then schedules the call-result copy after the loads (rank 0 at a height
+  tie). func_ov007_02139b10: hand-made field pointers replaced by plain
+  l.e[i].a / l.e[i].b. func_020b3cf8: one inline site's loads were in a
+  pressure-mode first-schedule order, and ROM needs that block rescheduled
+  after allocation. Writing that site's inline as 'if (o != 0) return
+  expr; return 0;' gave ROM's order. The dump shows the compute arm now
+  ends in a branch pcode that a later pass deletes, so the block is
+  scheduled again after allocation. The other sites kept the 'if (o == 0)
+  return 0;' form. func_020b3cf8 scratch-register swap in one block: a
+  sweep of all 30 dependency-valid orders of six statements matched. The
+  enabling spellings were the merged a1 = hq + s8 / 2 and the product in a
+  named temp k = s10 * 0x14, then mid; k; p4; ld; pos; a0. To test a
+  first-schedule order before editing source, re-run xray.simulate on the
+  pass graph with that block's interference rebuilt (smull defs also
+  interfere with its sources).
