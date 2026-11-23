@@ -37,8 +37,8 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 ## Current round
 
 - Paused by the user on 2026-11-23 after batches 1149-1187 (Claude
-  Opus agents, one to four functions each, built by hand in
-  `build/batches/`): 55 matches, 93.0% -> 97.6% of code bytes. All
+  Opus agents, one to five functions each, built by hand in
+  `build/batches/`): 49 matches, 93.0% -> 97.6% of code bytes. All
   landed; no claims open except 1148 (func_ov003_0213a300, Codex
   codex-version-c since 2026-11-17, no session running).
 - What worked: a concrete compiler cause per function (xray what-ifs
