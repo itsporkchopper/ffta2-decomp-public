@@ -11,6 +11,7 @@ extern void func_020479fc(u32 a, u32 b);
 extern u32 func_02073f44(u32 a, u8 *b, u32 c, u32 d, void *e, u8 f, u8 g, u32 h, u32 i, u16 j, u32 k);
 
 #pragma opt_propagation off
+#pragma opt_loop_invariants off
 typedef struct { u32 w[4]; u32 lo : 6; u32 mid : 18; u32 m : 4; u32 hi : 4; } S;
 typedef struct { u8 a; u8 b; u8 pad[2]; u32 c; } O;
 typedef struct { u8 pad[0x30]; s16 x; s16 pad2; s16 y; } P;
@@ -20,8 +21,6 @@ static inline s32 nz(u32 v){ switch (v) { default: return 1; case 0x10000001: re
 
 u32 func_0207413c(O *out, u8 *b, u32 c, P *d, u32 *e, S *src, u8 f, u8 g, u32 h)
 {
-    s8 gg;
-    s8 ff;
     S s;
     u32 r;
     u32 tk;
@@ -32,14 +31,12 @@ u32 func_0207413c(O *out, u8 *b, u32 c, P *d, u32 *e, S *src, u8 f, u8 g, u32 h)
     func_020cb068((u16)*e);
     *(u32 *)(b + 0xc930) &= ~1;
     flag = ((W *)(b + 0xc000))->f930 != 0;
-    gg = (s8)g;
-    ff = (s8)f;
 
     for (;;) {
         func_020727a0(c, (u16)*e, 4);
         func_0206d8f4(0);
         r = func_0205ea6c(c, 0);
-        if (func_02072480(b, c, r, (u16)*e, (u8)(d->x / 32), (u8)(d->y / 32), ff, gg, 1) == 0) {
+        if (func_02072480(b, c, r, (u16)*e, (u8)(d->x / 32), (u8)(d->y / 32), (s8)f, (s8)g, 1) == 0) {
             func_0206d8f4(flag);
             func_020727a0(c, (u16)*e, tk);
             func_020479fc(0, 1);
