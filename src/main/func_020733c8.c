@@ -6,12 +6,12 @@ typedef struct { u16 a; u8 b2; u8 pad2; u32 pad3; } S2;
 typedef struct { u8 a; u8 b; u16 w; } Out;
 typedef struct { u16 pad : 3; u16 f3 : 5; } Out2;
 extern void func_02009594(void *p, s32 v, s32 n);
-extern s32 func_020a0788(void);
+extern u8 func_020a0788(void);
 extern s32 func_0206d8f4(s32 a);
 extern void func_0206d6d8(void);
 extern s32 func_0205ea6c(s32 o, s32 k);
 extern s32 func_02072480(u8 *g, s32 a, s32 b, u16 c, u8 e, u8 f, s8 h, s8 k, s32 d);
-extern s32 func_02072804(u32 *out, u8 *g, s32 obj, void *cmp, H *wp, s32 h, s32 k, s32 fl);
+extern s32 func_02072804(u32 *out, u8 *g, s32 obj, void *cmp, H *wp, u8 h, u8 k, s32 fl);
 extern void func_02072a50(u32 *a, s32 n, s32 v);
 extern void func_020478e4(s32 a, s32 b, s32 c, void *d);
 extern s32 func_020cb068(u32 a);
@@ -21,10 +21,10 @@ extern void func_020a06a0(s16 *a, s16 *b, s16 *c);
 extern s32 func_02072a84(u32 *a, s32 n, u32 x, u32 y);
 extern s32 func_0206e018(s32 o, u8 *x, u8 *y);
 extern void func_020a06e4(u8 x, u8 y);
-extern s32 func_02072ffc(u8 *g, u16 k, s32 obj, s32 obj2, s16 *p5, s16 *p6, s32 p7, s32 p8, s32 p9, void *buf, s32 cnt);
+extern s32 func_02072ffc(u8 *g, u16 k, s32 obj, s32 obj2, s16 *p5, s16 *p6, u8 p7, u8 p8, s32 p9, void *buf, s32 cnt);
 extern void func_020e035c(u8 a, s16 b);
 extern s32 func_020c37a8(s32 a);
-extern void func_02072e3c(u8 *g, s32 n, s32 obj, u16 r4v, s32 p5, u8 A, u8 B, s32 C, s32 D, s32 E, s32 F, s32 G, void *arr, s32 an);
+extern void func_02072e3c(u8 *g, s32 n, s32 obj, u16 r4v, s32 p5, u8 A, u8 B, u8 C, u8 D, s32 E, s32 F, s32 G, void *arr, s32 an);
 extern s32 func_020e02d4(s32 a);
 extern s32 func_020ca6e0(s32 a);
 extern void func_020ca730(s32 h, s32 *r, s32 n);
@@ -40,14 +40,14 @@ extern void func_020a2ae8(s32 a);
 extern void func_020479fc(s32 a, s32 b);
 extern void *func_0205d784(void *a, u32 b, u32 c);
 extern s32 func_0205d820(void *a);
-extern s32 func_02071d24(u8 *g, s32 obj, s32 v2, u16 k, u8 a, u8 b, s32 c, s32 d, s32 e, s32 f, s32 p9, s16 *l);
+extern s32 func_02071d24(u8 *g, s32 obj, s32 v2, u16 k, u8 a, u8 b, u8 c, u8 d, s32 e, s32 f, s32 p9, s16 *l);
 extern void func_020caa18(s32 h);
 extern void func_020e06b0(void);
 extern void func_0206d6bc(void);
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 
-s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, s32 p6, s32 p7, s32 p8, s32 p9, s32 p10, s32 p11)
+s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, s32 p9, u16 p10, s32 p11)
 {
     s16 s6c;
     u32 (arr138)[18];
@@ -72,7 +72,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, s32 p6, s32 p7, s32 p8
     s16 s5a;
     u8 s55;
     s32 cnt4c;
-    s32 irq;
+    u8 irq;
     s32 cnt44;
     s32 flag34;
     s32 t40;
