@@ -10,23 +10,27 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
 
-- 98.0% of functions (7475/7626) and 97.6% of code bytes match
+- 98.1% of functions (7483/7626) and 98.6% of code bytes match
   (2026-11-23; `tools/status.py` for current figures). `ninja` rebuilds
   a ROM with the original SHA-1 `7ec7646c527be6af87e3c7ab0ed454f952842001`.
-- 151 functions are unmatched: 124 hand-written assembly
-  (`tools/asm_functions.txt`), 18 Thumb BIOS stubs at 0x02000000, and 9 C
-  drafts (`tools/census.py`): func_ov003_0213a300 (3), func_020aa33c (5,
-  only via a wrong array size; 21 legal), func_02045218 (6),
-  func_ov003_0213d528 (9), func_ov009_0213456c (10), func_020e91e8 (16),
-  func_020264fc (25), func_ov003_021352f4 (27), func_020866b4 (32). Each
-  draft's `docs/attempts.tsv` row (`match.py brief FUNC`) holds its leads.
+- 143 functions are unmatched: 124 hand-written assembly
+  (`tools/asm_functions.txt`), 18 Thumb BIOS stubs at 0x02000000, and one
+  C draft, func_ov003_0213a300 (score 3; claim 1148, Codex
+  codex-version-c since 2026-11-17, no session running: ask the user
+  before taking it). What is known about it is under "Current round".
+- One source holds two functions and defines data:
+  `src/main/func_020aa33c.c` (with func_020aa2b8; .data
+  0x0211d2ac-0x0211d2e8, .bss 0x02130174-0x021301bc). Its delinks entry
+  and the two bounding symbols were written by hand; `match.py add`
+  writes .text only, so do not `remove` and re-`add` it.
 - Game code (main >= 0x0201d9d0 and the overlays) was built without loop
   rotation: write loops as for/while under `#pragma opt_rotateloops off`
   (`docs/research/game-build-flags.md`; the guide's "Loop shape").
-- Model: Claude batch agents run on Opus at effort max (A/B in
-  `docs/history.md`; `docs/agent-prompt.md`).
+- Model: Claude batch agents at effort max; Opus by the written rule,
+  Fable when the user allows it (2026-11-23: Fable matched all 8 drafts
+  that several Opus passes had left; `docs/history.md`).
 - Compiler: mwccarm 2.0/sp1p5, except the functions in
-  `tools/compiler_overrides.txt` (func_0206e8f8 needs sp1p6, the NitroSDK
+  `tools/compiler_overrides.txt` (six: five need sp1p6, the NitroSDK
   printf func_0201149c sp1p2). Our wibo starts it at 53-bit x87 precision
   as Windows does (`tools/wibo/x87-precision.patch`, 2026-10-26): with a
   stock 64-bit wibo, func_0201368c's switch builds wrong. Precision-only
@@ -36,22 +40,29 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Current round
 
-- Paused by the user on 2026-11-23 after batches 1149-1187 (Claude
-  Opus agents, one to five functions each, built by hand in
-  `build/batches/`): 49 matches, 93.0% -> 97.6% of code bytes. All
-  landed; no claims open except 1148 (func_ov003_0213a300, Codex
-  codex-version-c since 2026-11-17, no session running).
-- What worked: a concrete compiler cause per function (xray what-ifs
-  stacked, `optimization_level 2`, invariants written in the loop under
-  LI off, the one-live-value pressure-mode trigger, cut moves by
-  counted pcodes, spill-tie fixes), with each batch's lessons passed
-  to the next prompt. The guide has them; the full numbered list is in
-  `docs/batch-log.md` (grep 1149-1187).
-- Offline models the agents built, kept outside git:
-  `build/research/b1181-block-model/` (first-schedule and post-RA
-  block simulation plus statement-order anneal, func_ov004_02135b34)
-  and `build/research/b1187-alias-observer/` (alias decisions per
-  access). Worth turning into tools if the last drafts need them.
+- Stopped at the user's 19:00 limit on 2026-11-23. Batches 1188-1195
+  (one function each) matched all 8 drafts claude owned; all landed, no
+  agent running, no claude claim open. Round notes: `docs/history.md`.
+- func_ov003_0213a300 (the last C draft, not claude's): `blockmodel.py
+  post` shows no order difference left, only two swapped registers at
+  0x238/0x23c (r1/r2) and the compare direction at 0x248 that follows
+  from them; `alias.py bases` finds no section-base word; `sweep.py`
+  finds no compiler version or pragma change that helps. `renumber.py`:
+  the model is exact; numbering `w` (v172) after the `q->w48` load
+  (v173) on line 93 gives the ROM's registers at both loads and the
+  store, but the source must also produce the mirrored compare
+  (`cmp q->w48, w` + `strlt`); `if (q->w48 < w)` alone scores 4.
+- Tools written on 2026-11-23 from the agents' private scripts, each
+  validated against real compiles (docstrings say what is exact):
+  `sweep.py` (compiler versions and pragma changes for a draft),
+  `spill.py` (block loop weights, spill costs L/D/C, picks, cost
+  what-ifs), `blockmodel.py` (first-schedule picks, 100-pcode cuts,
+  post-allocation replay with the ROM's registers), `alias.py` (memory
+  aliases, overlap queries, section-base scan), `renumber.py` (is the
+  colour model exact; vreg renumberings that give the ROM's registers;
+  the ordering spec to write source against).
+- Not done: a first-schedule what-if (reordered statements, moved cut)
+  in `blockmodel.py`; `match.py add` for a file with data sections.
 - Codex A, Codex B and mwccarm-rnd stay paused until the user resumes
   them (`docs/sessions/`).
 

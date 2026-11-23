@@ -19,14 +19,14 @@ branches, the batch queue, processes.
 - `tools/`: each tool's docstring says what it does and how to call it.
   Matching: `match.py` (check/score/add plus brief, lines, regs, args,
   diff, siblings), `search.py` (variant search; shared history in
-  `searchhist.py`), `permute.py`, `ghidra_export.py` (pseudocode cache
-  in `build/ghidra/c/`). Coordination: `claim.py` (batch queue),
-  `status.py` (project state), `msg.py` (messages), `board.py` (confirmed
-  fixes), `worktree.sh`, `land.sh`. Records: `ingest.py`, `records.py`.
-  Planning: `census.py` (unmatched code by kind of difference),
-  `regions.py` (split a large function between agents),
-  `batches_by_score.py`. Data: `renames.txt` (runtime helper names),
-  `asm_functions.txt` (hand-written asm, never decompile).
+  `searchhist.py`), `permute.py`, `ghidra_export.py` (pseudocode in
+  `build/ghidra/c/`). Causes: `sweep.py`, `spill.py`, `blockmodel.py`,
+  `alias.py`, `renumber.py`. Coordination: `claim.py` (batch queue),
+  `status.py`, `msg.py` (messages), `board.py` (confirmed fixes),
+  `worktree.sh`, `land.sh`. Records: `ingest.py`, `records.py`.
+  Planning: `census.py`, `regions.py`, `batches_by_score.py`. Data:
+  `renames.txt` (runtime helper names), `asm_functions.txt`
+  (hand-written asm, never decompile).
 - `docs/`: `HANDOFF.md` (current state, integrator-owned), `sessions/`
   (one current-state note per working session), `history.md` (earlier
   rounds; grep it), `matching-guide.md` (recipes by symptom and the
