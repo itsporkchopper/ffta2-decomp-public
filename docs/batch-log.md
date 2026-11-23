@@ -5307,3 +5307,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   block; it renumbers the temps and moves their colours (func_02065780 25
   -> 5). func_020d4be0: hold an address passed to and compared after a
   call in its cursor local before the call (o = out).
+- Batch 1165 (near, 1/3): Spill-pick lever without code change: a store
+  after an if/else (s->f1c = 0) written at the end of both arms re-reads
+  the base pointer once per arm (estimatespillcosts L +1 net, 2L+D-C 60 ->
+  62) and is tail-merged back to one str; that flipped a
+  param-vs-hoisted-constant spill pick (func_02041af8 82 -> 0 once the
+  outer-loop LICM gate was open). estimatespillcosts L counts stretches
+  between any last-use (K) operand or call, per block; a just-stored field
+  reloaded as a call arg (forwarded only post-alloc to mov rX,r0) still
+  counts at coloring, while a load-load repeat is CSE'd pre-alloc. Loading
+  a value inside both arms instead of before the if adds regions but its
+  arg copy then schedules after the constant arg, so head-copy hoisting
+  stops after the load. A preheader mov #0 that post-alloc CSE turned into
+  a copy of an earlier zero holder is backend-LICM-hoisted (pre-alloc CSE
+  vetoes preheaders); a named local assigned in the loop body loses its
+  number to the hoisted temp because CSE#2 (0x471adc) propagates the
+  loop-live temp into its reads.
