@@ -5451,3 +5451,17 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   with no register conflict (func_0208d128's else arm: lsl r7,fp -> bl).
   For func_0208d128 xray predicted 4 for the ROM colours; keeping those
   edges predicted 0, which the match confirmed.
+- Batch 1174 (far, 1/2): func_02072ffc matched: the void draft returns s32
+  (both callers use the count): return 0 at the early exit keeps the
+  shared *p6/*p5 zero in r0 through the exit arm (exit temps r1/r2) and
+  puts pg's entry spill store first; return n at the end. func_02072ffc's
+  spill set came from loop shapes, not byte spill costs: buf as an integer
+  with *(s32 *)(buf + 4 + i * 0x2c) gives the hoisted base + mul +
+  [base,off] load (pointer spellings give mla); (u8 *)buf + off + 8
+  escapes the int-add CSE with e (addeq in the arm); reading f0 above the
+  b10 test put pg in the spilled set (143 -> 94). Under opt_lifetimes off
+  one counter variable for all four loops became one vreg (r1 in every
+  loop) once the second block got its own byte locals; a named off = i *
+  0x2c declared before e fixed e/off; then search.py found s8 t25 (u8
+  scores 14; safe: its only use is the strb) and m.fe = k moved after m.d
+  (beside m.fc: 2).
