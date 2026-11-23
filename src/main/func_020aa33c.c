@@ -3,27 +3,66 @@
 typedef struct {
     struct { s32 f0; u8 pad[0x2c]; } e[9];
     s32 f1b0, f1b4, f1b8, f1bc, f1c0;
-    u8 pad[0x76d - 0x1c4];
+    u8 pad[0x6d6 - 0x1c4];
+    u8 f6d6;
+    u8 pad1[0x76d - 0x6d7];
     u8 f76d;
     u8 pad2[0x864 - 0x76e];
     u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1; u32 b6 : 1; u32 b7 : 1; u32 b8 : 1;
 } T510;
-/* Lead only: [3] is the gap to the next label, not the object's size
-   (T510 reaches 0x864; func_020a6fd4 reads 0x6c0). Do not register a
-   match that depends on this size. */
-extern u32 data_02130510[3];
+extern T510 data_02130510;
 
 
-typedef struct {
-    s16 f0; s16 f2; u8 pad[0x10]; s32 f14; u8 pad2[0x14]; u32 f2c; u32 f30; s32 f34; s32 f38; s32 f3c; void *f40; void *f44;
-} T74;
-extern u32 data_02130174[];
+/* Two adjacent functions of one original translation unit share this file,
+   an exception to one function per file: func_020aa33c only matches when the
+   unit's own initialised variables are real definitions (addressed as section
+   base + offset, with function-scope statics), and they must be defined after
+   func_020aa2b8 to land at the ROM's offsets. This file owns .bss
+   0x02130174-0x021301bc and .data 0x0211d2ac-0x0211d2e8; other functions of
+   the unit reach them through data_02130174 and data_0211d2ac. */
+extern void func_02101ea8(void *, s32);
+extern void func_02007b7c(u32, u32);
+extern void func_0200542c(u32, u32, u32);
+extern void func_0208610c(void *a);
+extern struct { u32 pad[4]; u32 f10; u32 f14; u32 f18; } data_02130dec;
+extern char data_02130dc8[];
 
+void func_020aa2b8(void)
+{
+    if (data_02130510.f6d6 == 0) {
+        func_02101ea8(data_02130dc8, 0);
+    }
+    data_02130dec.f18 = 0;
+    func_02007b7c(data_02130dec.f14, data_02130dec.f10);
+    func_0200542c(data_02130dec.f14, data_02130dec.f18, data_02130dec.f10);
+    if (data_02130510.f6d6 != 0) return;
+    func_0208610c((void *)data_02130dec.f14);
+    data_02130dec.f14 = 0;
+}
 
-typedef struct { s32 f0; s32 f4; s32 f8; s32 fc; u8 pad[0x28]; s32 f38; } Tac;
-extern u32 data_0211d2ac[];
-
-extern u8 data_0211d2b4[], data_0211d2b8[];
+/* .bss block of the TU: 0x02130174 */
+s16 data_02130174 = 0;      /* +0x00 */
+static s16 v2 = 0;          /* +0x02 */
+static s32 b04 = 0;
+static s32 b08 = 0;
+static s32 b0c = 0;
+static s32 b10 = 0;
+static s32 state = 0;       /* +0x14 */
+static s32 b18 = 0;
+static s32 b1c = 0;
+static s32 b20 = 0;
+static s32 b24 = 0;
+static s32 b28 = 0;
+static u32 v2c = 0;         /* +0x2c */
+/* .data block of the TU: 0x0211d2ac */
+s32 data_0211d2ac = -1;     /* +0x00 */
+static s32 d04 = 1;
+s32 data_0211d2b4 = -1;     /* +0x08 */
+s32 data_0211d2b8 = -1;     /* +0x0c */
+s16 data_0211d2bc = -16;    /* +0x10 */
+s16 data_0211d2be[15] = { 17, 47, 77, 128, 179, 209, 239, 269, 299, 299, 299, 299, 299, 299, 299 };
+static s32 d30 = 1;         /* +0x30 (func_020a9804 only) */
+static s32 d34 = 1;         /* +0x34 (func_020a9fd4 only) */
 
 extern s32 func_02057344(s32 a);
 extern s32 func_02057330(s32 a);
@@ -53,7 +92,6 @@ extern void *func_020a5b6c(void *a);
 extern void func_020a5c04(void *);
 extern s32 func_020a5c70(void *);
 extern void *func_02086094(s32 a, s32 b);
-extern void func_0208610c(void *a);
 extern void func_020adf88(void);
 extern void func_020883f4(s32 a, s32 b, s32 c);
 extern s32 func_020bb9e0(s32 a, s32 b, u32 *c, s32 d);
@@ -72,61 +110,68 @@ void func_020aa33c(void)
     s32 r4;
     s32 t;
     void *entry;
+    static u32 v30 = 0;     /* data_02130174 + 0x30..0x44: used by this function only */
+    static s32 v34 = 0;
+    static s32 v38 = 0;
+    static s32 v3c = 0;
+    static void *v40 = 0;
+    static void *v44 = 0;
+    static s32 d38 = 1;     /* data_0211d2ac + 0x38: used by this function only */
 
-    if (((T510 *)data_02130510)->b6 == 1 && ((T510 *)data_02130510)->b8 == 0 && ((T74 *)data_02130174)->f14 != 9) return;
-    if (((T74 *)data_02130174)->f14 == 10) return;
-    switch (((T74 *)data_02130174)->f14) {
+    if (data_02130510.b6 == 1 && data_02130510.b8 == 0 && state != 9) return;
+    if (state == 10) return;
+    switch (state) {
     case 1:
-        ((T74 *)data_02130174)->f2 += 2;
-        if (((T74 *)data_02130174)->f2 < 0) return;
-        ((T74 *)data_02130174)->f2 = 0;
-        if (func_02057344(((Tac *)data_0211d2ac)->fc) == 1) return;
-        x4 = ((Tac *)data_0211d2ac)->fc;
+        v2 += 2;
+        if (v2 < 0) return;
+        v2 = 0;
+        if (func_02057344(data_0211d2b8) == 1) return;
+        x4 = data_0211d2b8;
         func_020af650(1, 0);
         func_020af750(&x4);
         return;
     case 2:
-        ((T74 *)data_02130174)->f0 -= 4;
-        if (((T74 *)data_02130174)->f0 > 0) return;
-        ((T74 *)data_02130174)->f0 = 0;
-        t = ((T74 *)data_02130174)->f30;
-        ((T74 *)data_02130174)->f30 = t + 1;
+        data_02130174 -= 4;
+        if (data_02130174 > 0) return;
+        data_02130174 = 0;
+        t = v30;
+        v30 = t + 1;
         if ((u32)t <= 0x14) return;
-        ((T74 *)data_02130174)->f30 = 0;
-        ((T74 *)data_02130174)->f0 = 0x100;
-        ((T74 *)data_02130174)->f14 = 3;
+        v30 = 0;
+        data_02130174 = 0x100;
+        state = 3;
         return;
     case 3:
-        ((T74 *)data_02130174)->f0 -= 0xc;
-        if (((T74 *)data_02130174)->f0 > 0) return;
-        r4 = func_02057330(((Tac *)data_0211d2ac)->f8);
-        ((T74 *)data_02130174)->f0 = 0;
-        if (func_02057344(((Tac *)data_0211d2ac)->f8) == 1) return;
-        x0 = ((Tac *)data_0211d2ac)->f8;
+        data_02130174 -= 0xc;
+        if (data_02130174 > 0) return;
+        r4 = func_02057330(data_0211d2b4);
+        data_02130174 = 0;
+        if (func_02057344(data_0211d2b4) == 1) return;
+        x0 = data_0211d2b4;
         func_020af478(1, r4);
         func_020af508(&x0);
         return;
     case 5:
-        r4 = ((T74 *)data_02130174)->f2;
+        r4 = v2;
         if (r4 != 0) {
             {
                 s32 pos;
                 pos = 0x1000 - (s32)((u32)r4 << 6);
-                ((T510 *)data_02130510)->f1b8 = pos;
-                ((T510 *)data_02130510)->f1c0 = -pos;
+                data_02130510.f1b8 = pos;
+                data_02130510.f1c0 = -pos;
             }
-            ((T74 *)data_02130174)->f2 = r4 + 1;
-            if (((T74 *)data_02130174)->f2 > 0) ((T74 *)data_02130174)->f2 = 0;
+            v2 = r4 + 1;
+            if (v2 > 0) v2 = 0;
         } else {
             t = 0x1000;
-            ((T510 *)data_02130510)->f1b8 = t;
-            ((T510 *)data_02130510)->f1c0 = -t;
+            data_02130510.f1b8 = t;
+            data_02130510.f1c0 = -t;
         }
         return;
     case 7:
         func_020a88d8();
         func_020a90f8(0);
-        func_020a6ce8(((T510 *)data_02130510)->e[4].f0, 0);
+        func_020a6ce8(data_02130510.e[4].f0, 0);
         return;
     case 10:
         func_020a88d8();
@@ -135,21 +180,21 @@ void func_020aa33c(void)
         break;
     case 9:
     case 11:
-        if (((Tac *)data_0211d2ac)->f38 != 0) {
-            ((T74 *)data_02130174)->f38 = func_02084af8(5, 0xe, 1);
-            ((T74 *)data_02130174)->f3c = func_02084af8(5, 0xf, 1);
-            ((Tac *)data_0211d2ac)->f38 = 0;
+        if (d38 != 0) {
+            v38 = func_02084af8(5, 0xe, 1);
+            v3c = func_02084af8(5, 0xf, 1);
+            d38 = 0;
         }
-        if (((T74 *)data_02130174)->f38 != 0) {
+        if (v38 != 0) {
             if (func_02084a98(0xe) != 2) return;
         }
-        if (((T74 *)data_02130174)->f3c != 0) {
+        if (v3c != 0) {
             if (func_02084a98(0xf) != 2) return;
         }
-        t = ((T74 *)data_02130174)->f34;
+        t = v34;
         if (t == 0) {
-            r4 = ((T74 *)data_02130174)->f2c;
-            ((T74 *)data_02130174)->f2c = r4 + 1;
+            r4 = v2c;
+            v2c = r4 + 1;
             if (r4 == 1) {
                 func_020040c8(4);
                 func_02009594((void *)0x6840000, 0, 0x20000);
@@ -158,9 +203,9 @@ void func_020aa33c(void)
                 return;
             }
         }
-        if (t == 0 && ((T74 *)data_02130174)->f2c > 1) {
+        if (t == 0 && v2c > 1) {
             if (func_020aa05c() == 0) return;
-            ((T74 *)data_02130174)->f34 = 1;
+            v34 = 1;
             func_020aa068();
             func_020af528();
             func_020af614();
@@ -169,38 +214,38 @@ void func_020aa33c(void)
             i = 0;
             goto c1;
         b1:
-            if ((entry = func_020a5b6c((void *)((T510 *)data_02130510)->e[i].f0)) != 0) func_020a5c04(entry);
+            if ((entry = func_020a5b6c((void *)data_02130510.e[i].f0)) != 0) func_020a5c04(entry);
             i++;
         c1:
             if (i < 9) goto b1;
-            if (((Tac *)data_0211d2ac)->f8 != -1) {
-                r4 = func_02057330(((Tac *)data_0211d2ac)->f8);
-                func_020af508((u32 *)data_0211d2b4);
+            if (data_0211d2b4 != -1) {
+                r4 = func_02057330(data_0211d2b4);
+                func_020af508((u32 *)&data_0211d2b4);
                 func_020af478(1, r4);
             }
-            if (((Tac *)data_0211d2ac)->fc != -1) {
-                func_020af750((u32 *)data_0211d2b8);
+            if (data_0211d2b8 != -1) {
+                func_020af750((u32 *)&data_0211d2b8);
                 func_020af650(1, 0);
             }
-            if (((Tac *)data_0211d2ac)->f0 != -1) {
-                r4 = func_02057330(((Tac *)data_0211d2ac)->f0);
-                func_020af5f4(data_0211d2b4 - 8);
+            if (data_0211d2ac != -1) {
+                r4 = func_02057330(data_0211d2ac);
+                func_020af5f4(&data_0211d2ac);
                 func_020af564(1, r4);
             }
-            if (((T74 *)data_02130174)->f38 != 0) {
+            if (v38 != 0) {
                 func_02084d38(0xe);
-                ((T74 *)data_02130174)->f38 = 0;
+                v38 = 0;
             }
-            if (((T74 *)data_02130174)->f3c == 0) return;
+            if (v3c == 0) return;
             func_02084d38(0xf);
-            ((T74 *)data_02130174)->f3c = 0;
+            v3c = 0;
             return;
         }
         if (t == 0) return;
         i = 0;
         goto c2;
     b2:
-        if ((entry = func_020a5b6c((void *)((T510 *)data_02130510)->e[i].f0)) != 0) {
+        if ((entry = func_020a5b6c((void *)data_02130510.e[i].f0)) != 0) {
             if (func_020a5c70(entry) == 0) goto d2;
         }
         i++;
@@ -208,10 +253,10 @@ void func_020aa33c(void)
         if (i < 9) goto b2;
     d2:
         if (i != 9) return;
-        if (((T510 *)data_02130510)->f76d == 1) {
-            if (((T74 *)data_02130174)->f40 == 0 && ((T74 *)data_02130174)->f44 == 0) {
-                ((T74 *)data_02130174)->f40 = func_02086094(5, 0xf00);
-                ((T74 *)data_02130174)->f44 = func_02086094(5, 0xc0);
+        if (data_02130510.f76d == 1) {
+            if (v40 == 0 && v44 == 0) {
+                v40 = func_02086094(5, 0xf00);
+                v44 = func_02086094(5, 0xc0);
                 func_020adf88();
                 func_020883f4(2, 2 - 6, 0);
                 func_020bb9e0(2, 0, arr, 6);
@@ -223,17 +268,17 @@ void func_020aa33c(void)
             c3:
                 if (i < 6) goto b3;
             }
-            if (func_020ae6a0(((T74 *)data_02130174)->f40, ((T74 *)data_02130174)->f44) == 0) return;
-            func_0208610c(((T74 *)data_02130174)->f40);
-            ((T74 *)data_02130174)->f40 = 0;
-            func_0208610c(((T74 *)data_02130174)->f44);
-            ((T74 *)data_02130174)->f44 = 0;
+            if (func_020ae6a0(v40, v44) == 0) return;
+            func_0208610c(v40);
+            v40 = 0;
+            func_0208610c(v44);
+            v44 = 0;
         }
-        ((T74 *)data_02130174)->f14 = 7;
+        state = 7;
         func_020a90f8(1);
         func_020aa964();
-        ((T74 *)data_02130174)->f34 = 0;
-        ((Tac *)data_0211d2ac)->f38 = 1;
+        v34 = 0;
+        d38 = 1;
         return;
     }
 }
