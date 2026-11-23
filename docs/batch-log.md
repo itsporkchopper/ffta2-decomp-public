@@ -5535,3 +5535,18 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   0x2c declared before e fixed e/off; then search.py found s8 t25 (u8
   scores 14; safe: its only use is the strb) and m.fe = k moved after m.d
   (beside m.fc: 2).
+- Batch 1175 (far-big, 0/1): An index shift the ROM shares between `ldrsh
+  [base, rI]` and an unfolded `add rA, base, rI` comes from a named offset
+  (`o = idx * 4;`) defined in an earlier 100-pcode cut block than both
+  reads: codegen folds a same-block shift def into an add operand but not
+  a cross-block one; place the def late in the first block so its temp
+  numbers after the setup temps (it then took scratch r1 like the ROM). A
+  pointer `e = (T8 *)((u8 *)base + 0x8000) + mi` read as e->x gives the
+  ROM's `[base, mi<<3]` x loads plus `[e, #2]` y loads and numbers e
+  before base (fixed a base/pointer register swap that b[mi].x indexing
+  gave); `i = c ? K : 0` under lifetimes off merges i into the ?: temp's
+  low vreg, if/else keeps i's own number so declaration order sets it. Two
+  writes of one ROM register in a post-allocation block give a
+  pre-allocation order (the later write's value was born after the earlier
+  one's last use); listing those chains is a quick test of which
+  statements share a cut block before searching orders.
