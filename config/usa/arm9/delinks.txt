@@ -24339,3 +24339,11 @@ src/main/func_020f0518.c:
 src/main/func_020a88d8.c:
     complete
     .text       start:0x020a88d8 end:0x020a90bc
+
+src/main/func_020b3684.c:
+    complete
+    .text       start:0x020b3684 end:0x020b3790
+
+src/main/func_02065780.c:
+    complete
+    .text       start:0x02065780 end:0x02065d24

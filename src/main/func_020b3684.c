@@ -61,12 +61,10 @@ O *func_020b3684(I *i)
     o->f7c = func_020b1cfc(0, 0x7c, func_020b3490, 0);
     c = o->f7c;
     o->f84 = i->f4;
-    o->f88 = i->f8;
     o->f80 = i->f0;
-    o->fa8 = 0;
-    o->fa2 = 0;
-    o->fa6 = 0;
-    o->fa4 = 0;
+    o->fa2 = o->fa8 = 0;
+    o->fa4 = o->fa6 = 0;
+    o->f88 = i->f8;
     o->f94 = i->f10;
     o->f96 = i->f12;
     o->f9e = i->fc;
