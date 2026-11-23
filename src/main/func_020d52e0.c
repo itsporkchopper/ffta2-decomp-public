@@ -152,15 +152,15 @@ ob:
         W(0x400048c, w0);
         W(0x400048c, 0);
         col = func_020d70e0(cr, s->h5a[i + 1]);
+        W(0x4000480, col);
         ybl = (u32)(u16)(s16)yb << 16;
         w1 = ybl | xl;
-        W(0x4000480, col);
         W(0x400048c, w1);
         W(0x400048c, 0);
         col = func_020d70e0(cr, s->h5a[i + 1]);
+        W(0x4000480, col);
         xrl = (u16)xr;
         w2 = ybl | xrl;
-        W(0x4000480, col);
         W(0x400048c, w2);
         W(0x400048c, 0);
         col = func_020d70e0(cr, s->h5a[i]);
