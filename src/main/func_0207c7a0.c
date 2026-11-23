@@ -103,7 +103,7 @@ extern void func_0201dcb8(void *p);
 u32 func_0207c7a0(G *a0, S *s, O *o)
 {
     struct { u8 pb[4]; s32 xx; u32 x; s32 flag; T tt; u8 buf[0x40]; } l;
-    void *volatile t;
+    void *t;
     R *r;
     u8 *h;
     u32 id;

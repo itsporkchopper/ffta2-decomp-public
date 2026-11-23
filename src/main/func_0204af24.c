@@ -24,6 +24,7 @@ extern u8 *func_020fa2ac(void *p, s32 n);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
+#pragma opt_common_subs off
 s32 func_0204af24(u8 *dst, P *p)
 {
     u8 buf[0x100];
@@ -35,6 +36,8 @@ s32 func_0204af24(u8 *dst, P *p)
     s32 flag;
     s32 j;
     s32 base;
+    s32 t;
+    s32 c;
 
     out = 0;
     n = 0;
@@ -45,18 +48,18 @@ s32 func_0204af24(u8 *dst, P *p)
         base = func_0204ab30(dst);
         out = buf;
     }
-    h = p->type;
-    switch (h) {
+    t = p->type;
+    switch (t) {
     default:
         return base;
     case 0:
     case 1:
         n = p->fc;
-        i = n - 1;
         flag = 1;
         j = 0;
-        if (h == 1) flag = j;
         h = *(s32 *)p->f8;
+        if (t == 1) flag = j;
+        i = n - 1;
         goto c01;
 b01:
         {
@@ -97,7 +100,7 @@ c2:
     case 5:
     case 6:
     case 7:
-        switch (h) {
+        switch (t) {
         case 5:
             out[0] = func_0204aa4c(0xd);
             out[1] = func_0204aa58(0xd, (s32)p->f8);
@@ -120,10 +123,10 @@ c2:
         i = (s32)p->f8;
         goto c3;
 b3:
-        out[n] = func_0204a9b4(((s8 *)i)[n]);
+        out[n] = func_0204a9b4(c);
         n++;
 c3:
-        if (((s8 *)i)[n] != 0) goto b3;
+        if ((c = ((s8 *)i)[n]) != 0) goto b3;
         out[n] = 0;
         if (p->mode == 1) func_0204ac60(dst, dst, out);
         return n + 1 + base;
@@ -132,7 +135,6 @@ c3:
         goto c4;
 b4:
         {
-            s32 c = ((s8 *)i)[n];
             if (c >= 0x30 && c <= 0x39) {
                 out[n] = func_0204a9a8(c - 0x30);
             } else if ((c >= 0x61 && c <= 0x7a) || (c >= 0x41 && c <= 0x5a)) {
@@ -143,7 +145,7 @@ b4:
             n++;
         }
 c4:
-        if (((s8 *)i)[n] != 0) goto b4;
+        if ((c = ((s8 *)i)[n]) != 0) goto b4;
         out[n] = 0;
         if (p->mode == 1) func_0204ac60(dst, dst, out);
         return n + 1 + base;

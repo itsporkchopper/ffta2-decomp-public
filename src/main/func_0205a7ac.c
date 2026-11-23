@@ -13,7 +13,7 @@ extern void func_02059be4(void *a, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void func_02059b60(void *a, void *n, s32 f);
 extern void func_02059264(void *o, s32 v);
 extern void func_02059694(void *o, s32 v);
-extern s32 func_020429d8(s32 a, s32 b, s32 c, s32 d, void *t);
+extern s32 func_020429d8(s16 a, s16 b, s16 c, s16 d, void *t);
 extern s32 func_02042924(s32 x, s32 y, void *t);
 extern void func_02002d30(V *a, V *b, V *out);
 extern void func_020030c8(s32 t, V *dir, V *base, V *out);
@@ -46,7 +46,10 @@ void func_0205a7ac(Ctx *c)
     St *s = *(St **)((u8 *)c + 8);
     u32 t;
     s32 r6;
-    s32 bx;
+    s16 bx;
+    s16 bz;
+    s16 rx;
+    s16 ry;
     s32 r7;
     s32 r8;
     s32 r9;
@@ -63,17 +66,17 @@ void func_0205a7ac(Ctx *c)
     r7 = func_02064510(r4, func_02064d9c(s->obj));
     r4 = func_02062464(func_0205d820(s->obj));
     func_02059be4(s->a, s->obj, r4, func_02064d9c(s->obj), (r7 | 0x82) & 0xff, 0, 1);
-    r9 = (s16)(s->x * 32 + 16);
-    r4 = (s16)(s->y * 32 + 16);
+    rx = (s16)(s->x * 32 + 16);
+    ry = (s16)(s->y * 32 + 16);
     bx = (s16)(b11 * 32 + 16);
-    r8 = (s16)(b10 * 32 + 16);
-    r7 = func_020429d8(bx, r8, r9, r4, (void *)t);
-    dst.z = r4 << 12;
+    bz = (s16)(b10 * 32 + 16);
+    r7 = func_020429d8(bx, bz, rx, ry, (void *)t);
     cur.x = bx << 12;
-    cur.z = r8 << 12;
-    dst.x = r9 << 12;
-    ((volatile V *)&cur)->y = 0;
-    ((volatile V *)&dst)->y = 0;
+    cur.z = bz << 12;
+    dst.x = rx << 12;
+    dst.z = ry << 12;
+    cur.y = 0;
+    dst.y = 0;
     func_02002d30(&dst, &cur, &dir);
     r8 = 0;
     goto lc;
@@ -87,8 +90,8 @@ lb:
     r8 += 0x333;
 lc:
     if (r8 <= 0x1000) goto lb;
-    s->obj->x = r9;
-    s->obj->y = r4;
+    s->obj->x = rx;
+    s->obj->y = ry;
     if (r7 != 0) {
         r4 = 1;
         w1:
