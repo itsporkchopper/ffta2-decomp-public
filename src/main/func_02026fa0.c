@@ -95,11 +95,11 @@ body:
     }
     q = (u8 *)p->t;
     data_02128f1c = q + 0x10;
-    data_021289d8 = q;
     data_02128f34 = q + 0x1c;
     data_02128b64 = q + 0x220;
     data_02128b84 = q + 0x224;
     data_02128b74 = q + 0x228;
+    data_021289d8 = q;
     data_02128b60 = (u8 *)p + 0x38;
     data_02128f30 = (u8 *)p + 0x40;
     data_02128b80 = (u8 *)p + 0x88;

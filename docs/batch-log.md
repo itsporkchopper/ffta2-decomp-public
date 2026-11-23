@@ -5651,3 +5651,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   of a param into another local does not raise C (it is forwarded before
   allocation, even under propagation off); a value kept live across the
   store that ends a reload region lowers L by one.
+- Batch 1179 (far, 1/3): func_02026fa0 matched from its siblings'
+  statement order: a block rescheduled after allocation hides the source
+  order (final order identical, registers off), so copy the order of
+  matched siblings storing the same globals (func_02027cec/func_02027b58)
+  before any pressure/numbering analysis. A param that the ROM colours
+  like a local (numbered among the locals) can be a local copy made at the
+  top (b = out); the copy merges back into the param in the generic
+  coalescing scan unless the param is reassigned while the copy is live by
+  a def that survives: a copy of another param passed as the next call's
+  argument (`out = a; f(out, ..)`), or a value whose single use sits in a
+  later flowgraph node (before a call's ?: argument). The param then
+  merges into its incoming register (one mov). Same-node defs, call
+  results, ?:/if-else results and conversions are forwarded or pasted
+  (probe: remove the ?: and the copy merges again). An uninitialised read
+  of the copy (live at entry) also keeps it separate (fixture), but
+  changes code.
