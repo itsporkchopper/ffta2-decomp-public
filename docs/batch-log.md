@@ -5205,3 +5205,18 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   in the post-RA DAG), so the zero no longer wins the uncovers tie and mov
   r7, r0 goes first. search.py on the score-3 draft stayed at 3 (log
   normal).
+- Batch 1161 (far, 1/4): Lifetimes-off 8-clique in a switch arm
+  (func_ov003_021372b8): reuse the variable that is live at the join as
+  the arm's intermediate (y = s->f8 - gy), hoist the arm's block pointer
+  to a function-level local, and take the declaration order from permuting
+  xray.simulate numbering of the named vregs (a short script over
+  xray.run/rom_votes/simulate); the other arm's temps matched with one
+  statement per coordinate (sx = s->f4 - n1 - h->f130). A post-RA tie
+  between a hoisted LI partial (cx/4096's asr/add at the preheader end)
+  and an earlier constant: compute the division before the loop instead;
+  the final asr #12 still folds into the in-loop use, and statements
+  placed after it then follow it in program order (func_ov003_0213be28).
+  u16 pack B form with the hi in a callee-saved register: a block with a
+  named lo assigned before a named hi (u32 l = (u16)x; u32 h = y << 16;)
+  keeps the lo's lsr in the orr and numbers h below the orr result
+  (func_020d52e0, a documented dead end until now).
