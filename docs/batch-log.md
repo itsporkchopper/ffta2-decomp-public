@@ -5667,3 +5667,25 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   (probe: remove the ?: and the copy merges again). An uninitialised read
   of the copy (live at entry) also keeps it separate (fixture), but
   changes code.
+- Batch 1180 (far, 1/2): func_020508f0 (149 -> MATCH): opt_propagation off
+  plus the SDK inline G3_TexImageParam (args assigned right to left) gave
+  the ROM's load order (138); search type mode put Vtx-only values in
+  s16/u16 (c, yb s16; u, ya u16), which removed the callee-saved 8-clique
+  stall and shared the -2<<16 constant (14, +16 bytes); by hand: s16 u
+  with self-casts restoring the cut (9), a separate s16 yy for the first
+  quad-2 value (exact size, 6) and an s32 yt so yb = yt - h stays full
+  width (2); under propagation off a bare self-cast adds +1 counted pcode,
+  and five put the 100-pcode cut before the second G3_Begin(1) (measured),
+  fixing the last orr/str swap. Vet search narrowings: it also proposed u8
+  for a quotient that can exceed 255. Schedule-only diffs: map the ROM's
+  registers onto our vregs by value identity, check that each ROM
+  register's values have disjoint live ranges in our first schedule, then
+  rerun xray.list_schedule on the post-RA block with register edges
+  rebuilt from the ROM's registers; if it reproduces the ROM order, only
+  colouring is left (func_020866b4: t->out[j] at the store and dg/db
+  statements made all three loops compatible). A post-RA pick decided by
+  'uncovers' through a WAR with a following statement's reuse of the
+  register inside our block (str r9 before mov r9,#1) can mean the ROM's
+  block ended earlier: move the 100-pcode cut one statement earlier
+  (func_020508f0). One read-only git status was run by mistake in this
+  batch.
