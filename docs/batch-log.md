@@ -5373,3 +5373,23 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   A division the ROM does as a plain _s32_div_f bl matched with the /
   operator inside one named sum, d = g->9a4 - 8 + (s32)((u32)v * 0xd1) /
   g->64 (unsigned wrap kept).
+- Batch 1170 (far, 2/4): Lifetimes off: a pointer local assigned in the
+  join block after an if() (the loop preheader) is lowered as a fresh temp
+  and loses the variable's web; set it before the if, or re-set it inside
+  the loop (backend LICM hoists the def and keeps the variable's vreg).
+  func_0210414c: part-2 table pointers sharing part-1 pointer registers
+  (tc 776->778, tw 778->77a) matched this way. Backend LICM hoists in-loop
+  re-sets in program order: 'tc = A; z1 = 0; tw = B;' at the top of the
+  loop body gave the ROM's tc, zero, tw, 77a preheader order; a named zero
+  local set in the loop stays rematerializable (cheapest stall pick, fp)
+  and post-RA local CSE still turns it into 'mov fp, r8'. 'if (i > lim -
+  1)' with 'lim = (m + 1) / 2' makes IR LI put the sub in its own
+  preheader block after 'mov i,#0' (fixes a rank-2-before-rank-4 tie).
+  Also: 'i = 0' after the preceding 'if (k & 1) a = b;' (same block as the
+  preheader) turned the hoisted zero into the ROM's 'mov rX, r8'; a named
+  zero 'z = 0;' re-set in the outer loop test (then 'j = z;') numbered it
+  below the hoisted 776 temp, fixing an r0/r1 swap. Pressure-mode first
+  schedule (func_020d52e0): writing the MMIO colour store W(0x4000480,
+  col) before the vertex's u16 pack statements, not after, frees col first
+  in program order, so the zero takes r0 and the ybl spill store stays at
+  the block end (23 -> 0).
