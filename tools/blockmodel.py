@@ -1040,6 +1040,9 @@ def cmd_check(c: Ctx) -> int:
 
 def main() -> int:
     argv = sys.argv[1:]
+    if argv and argv[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
     if len(argv) < 2 or argv[0] not in ("blocks", "lines", "first", "post", "check"):
         print(__doc__)
         return 1
