@@ -44,7 +44,7 @@ extern s32 func_02029d7c(s32);
 extern s32 func_02029dd8(s32);
 extern s32 func_02086670(s32);
 extern u32 func_0205d828(void *, u32);
-extern void func_020d1d28(O *, S *, u32, u32);
+extern void func_020d1d28(O *, S *, u32, s32);
 extern void func_020d1d6c(O *, S *, C *, u32, u32, u32);
 
 #pragma opt_strength_reduction off
@@ -61,6 +61,7 @@ void func_020d1e80(S *s)
     O *o;
     u32 cg;
     u32 yb;
+    u32 ic;
     s32 col;
     u8 *g;
     u32 za;
@@ -73,13 +74,12 @@ void func_020d1e80(S *s)
     u32 cr;
     u32 v;
     u32 xb;
-    u32 ic;
-    void *pn;
     u32 xa_0;
     u32 xa_1;
     u32 xa_2;
     u32 xa_3;
     u32 lp_4;
+    void *pn;
     u32 ia_5;
     u32 xa_5;
     u32 ia_6;

@@ -1,6 +1,7 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 extern u8 *func_0209157c();
 extern void func_02095120();
 extern void func_02009650();
@@ -13,14 +14,20 @@ void func_020951fc(u32 a, u32 b, u32 c)
 {
     L l;
     E *s;
-    E *d;
-    E *p;
     E *t;
+    E *p;
+    E *q1;
+    E *q2;
+    E *d1;
+    E *s1;
+    E *s2;
+    E *d2;
+    E *s3;
+    E *d3;
     s32 n;
-    s32 i;
-    s32 j;
     s32 e1;
     s32 e2;
+    s32 i;
     s = (E *)func_0209157c(b);
     t = (E *)func_0209157c(c);
     func_02095120(&l, s, t);
@@ -32,14 +39,15 @@ void func_020951fc(u32 a, u32 b, u32 c)
     e2 = func_020950f0(l.b2);
     n = 0;
     if (l.f0 == 0) {
-        E *q = l.b1;
         i = e1 - 1;
         goto c1;
     b1:
-        d = &p[n];
+        q1 = l.b1;
+        s1 = &q1[i];
+        d1 = &p[n];
         n++;
-        d->c = q[i].c;
-        d->d = q[i].d;
+        d1->c = s1->c;
+        d1->d = s1->d;
         i--;
     c1:
         if (i >= 0) goto b1;
@@ -48,25 +56,26 @@ void func_020951fc(u32 a, u32 b, u32 c)
         n += e1;
     }
     if (l.f1 == 0) {
-        func_02009650(&l.b2[1].a - 0 + 0, &p[n], e2 * 4 - 1);
+        func_02009650(&l.b2[1], &p[n], e2 * 4 - 1);
         n += e2 - 1;
     } else {
-        E *q = l.b2;
-        j = e2 - 2;
+        i = e2 - 2;
         goto c2;
     b2:
-        d = &p[n];
+        q2 = l.b2;
+        s2 = &q2[i];
+        d2 = &p[n];
         n++;
-        d->c = q[j].c;
-        d->d = q[j].d;
-        j--;
+        d2->c = s2->c;
+        d2->d = s2->d;
+        i--;
     c2:
-        if (j >= 0) goto b2;
+        if (i >= 0) goto b2;
     }
-    s = &p[n - 1];
-    d = &p[n];
-    d->c = s->c;
-    d->d = s->d;
-    d->b = 0xff;
+    s3 = &p[n - 1];
+    d3 = &p[n];
+    d3->c = s3->c;
+    d3->d = s3->d;
+    d3->b = 0xff;
     func_020915b8(a);
 }
