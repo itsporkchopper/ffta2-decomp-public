@@ -62,6 +62,32 @@ extern u16 func_02085a18(s32 y, s32 u, s32 v, u8 *ro, u8 *go, u8 *bo);
 extern s32 func_020835a4(u32 a, u32 b, u16 *c, u32 size);
 extern s32 func_020d6320(void);
 
+#define CALC(t, vr, vg, vb) { \
+    u16 p = (t)->pal[j]; \
+    vb = (u8)((p & 0x7c00) >> 10); \
+    vg = (u8)((p & 0x3e0) >> 5); \
+    vr = p & 0x1f; \
+    func_02085a18(func_020859f0(vr, vg, vb), -11563, 0x1bbb, &cr, &cg, &cb); \
+    (t)->r[j] = (((cr - vr) << 12) * data_0212eb3c.sc / data_0212ed3c.hb4) / 100; \
+    (t)->g[j] = (((cg - vg) << 12) * data_0212eb3c.sc / data_0212ed3c.hb4) / 100; \
+    (t)->b[j] = (((cb - vb) << 12) * data_0212eb3c.sc / data_0212ed3c.hb4) / 100; \
+}
+#define APPLY(t, jj, r8) { \
+    u16 p = (t)->pal[jj]; \
+    s32 dg, db; \
+    r8 = p & 0x1f; \
+    g8 = (u8)((p & 0x3e0) >> 5); \
+    b8 = (u8)((p & 0x7c00) >> 10); \
+    r8 = r8 + ((data_0212eb3c.cnt * (t)->r[jj]) >> 12); \
+    dg = (data_0212eb3c.cnt * (t)->g[jj]) >> 12; \
+    db = (data_0212eb3c.cnt * (t)->b[jj]) >> 12; \
+    g8 = dg + g8; \
+    b8 = db + b8; \
+    if (r8 > 0x1f) r8 = 0x1f; \
+    if (g8 > 0x1f) g8 = 0x1f; \
+    if (b8 > 0x1f) b8 = 0x1f; \
+    (t)->out[jj] = r8 | (g8 << 5) | (b8 << 10); \
+}
 
 void func_020866b4(void)
 {
@@ -75,11 +101,14 @@ void func_020866b4(void)
     s32 r2;
     s32 g2;
     Nd *node;
+    U *u;
     u8 b;
     s32 r;
     s32 g;
     u8 b2;
     u8 cb;
+    u8 ra, rb, rc;
+    u8 g8, b8;
 
     i = 0;
     goto c0;
@@ -122,16 +151,7 @@ b1:
         j = 0;
         goto cd1;
     bd1:
-        {
-            u16 p = t->pal[j];
-            b = (u8)((p & 0x7c00) >> 10);
-            g = (u8)((p & 0x3e0) >> 5);
-            r = p & 0x1f;
-            func_02085a18(func_020859f0(r, g, b), -11563, 0x1bbb, &cr, &cg, &cb);
-            t->r[j] = (((cr - r) << 12) * data_0212eb3c.sc / data_0212ed3c.hb4) / 100;
-            t->g[j] = (((cg - g) << 12) * data_0212eb3c.sc / data_0212ed3c.hb4) / 100;
-            t->b[j] = (((cb - b) << 12) * data_0212eb3c.sc / data_0212ed3c.hb4) / 100;
-        }
+        CALC(t, r, g, b)
         j++;
     cd1:
         if (j < t->n / 2) goto bd1;
@@ -141,23 +161,7 @@ b1:
     j = 0;
     goto cd2;
 bd2:
-    {
-        u8 r8, g8, b8;
-        u16 p = t->pal[j];
-        s32 dg, db;
-        r8 = p & 0x1f;
-        g8 = (u8)((p & 0x3e0) >> 5);
-        b8 = (u8)((p & 0x7c00) >> 10);
-        dg = (data_0212eb3c.cnt * t->g[j]) >> 12;
-        db = (data_0212eb3c.cnt * t->b[j]) >> 12;
-        b8 = db + b8;
-        r8 = r8 + ((data_0212eb3c.cnt * t->r[j]) >> 12);
-        g8 = g8 + dg;
-        if (r8 > 0x1f) r8 = 0x1f;
-        if (g8 > 0x1f) g8 = 0x1f;
-        if (b8 > 0x1f) b8 = 0x1f;
-        t->out[j] = r8 | (g8 << 5) | (b8 << 10);
-    }
+    APPLY(t, j, ra)
     j++;
 cd2:
     if (j < t->n / 2) goto bd2;
@@ -178,16 +182,7 @@ bd5:
         j = 0;
         goto cd3;
     bd3:
-        {
-            u16 p = t2->pal[j];
-            b2 = (u8)((p & 0x7c00) >> 10);
-            g2 = (u8)((p & 0x3e0) >> 5);
-            r2 = p & 0x1f;
-            func_02085a18(func_020859f0(r2, g2, b2), -11563, 0x1bbb, &cr, &cg, &cb);
-            t2->r[j] = (((cr - r2) << 12) * data_0212eb3c.sc / data_0212ed3c.hb4) / 100;
-            t2->g[j] = (((cg - g2) << 12) * data_0212eb3c.sc / data_0212ed3c.hb4) / 100;
-            t2->b[j] = (((cb - b2) << 12) * data_0212eb3c.sc / data_0212ed3c.hb4) / 100;
-        }
+        CALC(t2, r2, g2, b2)
         j++;
     cd3:
         if (j < t2->n / 2) goto bd3;
@@ -196,24 +191,7 @@ bd5:
         j = 0;
         goto cd4;
     bd4:
-        {
-            u8 r8, g8, b8;
-            u16 p = t2->pal[j];
-            s32 dr, dg, db;
-            r8 = p & 0x1f;
-            g8 = (u8)((p & 0x3e0) >> 5);
-            b8 = (u8)((p & 0x7c00) >> 10);
-            dr = (data_0212eb3c.cnt * t2->r[j]) >> 12;
-            dg = (data_0212eb3c.cnt * t2->g[j]) >> 12;
-            db = (data_0212eb3c.cnt * t2->b[j]) >> 12;
-            g8 = g8 + dg;
-            b8 = b8 + db;
-            r8 = dr + r8;
-            if (r8 > 0x1f) r8 = 0x1f;
-            if (g8 > 0x1f) g8 = 0x1f;
-            if (b8 > 0x1f) b8 = 0x1f;
-            t2->out[j] = r8 | (g8 << 5) | (b8 << 10);
-        }
+        APPLY(t2, j, rb)
         j++;
     cd4:
         if (j < t2->n / 2) goto bd4;
@@ -223,26 +201,12 @@ nx5:
     k++;
 cd5:
     if (k < 2) goto bd5;
+    u = &data_0212edd8;
     i = 0;
     goto cd6;
 bd6:
-    {
-        u8 r8, g8, b8;
-        u16 p = data_0212edd8.pal[i];
-        s32 db;
-        r8 = p & 0x1f;
-        g8 = (u8)((p & 0x3e0) >> 5);
-        b8 = (u8)((p & 0x7c00) >> 10);
-        db = (data_0212eb3c.cnt * data_0212edd8.b[i]) >> 12;
-        r8 = r8 + ((data_0212eb3c.cnt * data_0212edd8.r[i]) >> 12);
-        g8 = g8 + ((data_0212eb3c.cnt * data_0212edd8.g[i]) >> 12);
-        b8 = db + b8;
-        if (r8 > 0x1f) r8 = 0x1f;
-        if (g8 > 0x1f) g8 = 0x1f;
-        if (b8 > 0x1f) b8 = 0x1f;
-        data_0212edd8.out[i] = r8 | (g8 << 5) | (b8 << 10);
-    }
+    APPLY(u, i, rc)
     i++;
 cd6:
-    if (i < data_0212edd8.n) goto bd6;
+    if (i < u->n) goto bd6;
 }
