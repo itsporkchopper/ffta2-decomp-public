@@ -5500,3 +5500,24 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   the global's stores (store-store edge), which fixed func_020a88d8's last
   block; extern globals at their real size stop worst-case aliasing
   (data_02130174, 0x58).
+- Batch 1173 (far, 1/2): func_020d4be0 66 -> 0: the ROM colours a hoisted
+  I/O base and a hoisted loop zero between named locals in an 8-clique, so
+  both must be objects: opt_propagation off, `vu32 *b = (vu32
+  *)0x4000480;` set before the inner loop with the positive-offset stores
+  as b[k] (negative-offset addresses kept literal so they stay hoisted
+  subs of b), the zero as a declared `z` stored by the loop, declarations
+  in ROM colour order (col, o, z, j, b, ...). LICM preheader order: an
+  inner-loop-hoisted def leads the preheader's input order, but rank-2
+  subs of a pre-loop base still win the first picks unless the block is in
+  pressure mode from its first pick; two one-def constant locals (`one =
+  1; kk = 0x1000;` before the loop, used at existing constant store/arg)
+  raised the preheader's first V record to 14, both spilled
+  rematerialisable (xray passes). Put the zero's def in an inner loop's
+  test block whose CSE scope reaches no other zero (sb loop `sc_: z =
+  0;`): in the do-while body it made j = 0 a copy of z, in the eb_ test
+  block it replaced the END store's mov #0. A post-RA order forced by
+  register reuse (add r0 / ldr r0 after stores of r0) comes from
+  first-schedule interference: in a pressure-mode block a load is picked
+  only when no store/ALU op is ready, so give the waiting cycles another
+  load (sc = e->h24 moved next to sc2 = e->h26) to keep the later e->p28
+  load behind the add.
