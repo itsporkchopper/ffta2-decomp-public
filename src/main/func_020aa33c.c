@@ -8,6 +8,9 @@ typedef struct {
     u8 pad2[0x864 - 0x76e];
     u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1; u32 b6 : 1; u32 b7 : 1; u32 b8 : 1;
 } T510;
+/* Lead only: [3] is the gap to the next label, not the object's size
+   (T510 reaches 0x864; func_020a6fd4 reads 0x6c0). Do not register a
+   match that depends on this size. */
 extern u32 data_02130510[3];
 
 
