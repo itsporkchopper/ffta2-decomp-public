@@ -36,13 +36,19 @@ static inline void initq(Q *q, s16 x, s16 y, s16 z, s16 u, s16 v)
     q->v = v;
 }
 
-static inline void initq2(Q *q, s16 v, s16 x, s16 y, s16 z, s16 u)
+static inline s32 initqw(Q *q, S *s, s16 x, s16 y, s16 z, s16 base, s16 v)
 {
+    s32 u;
+    s32 hh;
+    u = base + 0x1e;
+    hh = s->fb << 19;
     q->z = z;
     q->x = x;
     q->y = y;
     q->u = u;
+    *(u16 *)&q->u = (u16)u;
     q->v = v;
+    return hh;
 }
 
 #define REG(a) (*(vu32 *)(a))
@@ -98,8 +104,7 @@ void func_0208d128(s32 unused, S *sp0, s32 unused2)
             if (row < 2) goto s0_rb;
             if (r1 == total) {
             if (s->w) {
-                h = s->fb << 19;
-                initq2(&q[0], s->f6, s->x, s->y, cv, (t = s->f4) + 0x1e);
+                h = initqw(&q[0], s, s->x, s->y, cv, ((volatile S *)s)->f4, s->f6);
                 COPYMOD(h >> 16, 0x20, -=);
             } else {
                 h = s->fb << 19;

@@ -5426,3 +5426,28 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   (opt_common_subs off fixture: two (u16)(s16)(x >> 8) give one
   computation), but not equivalent forms with different pcodes ((u32)x >>
   8 vs x >> 8 before an (s16) cast).
+- Batch 1168 (near, 2/4): func_0208d128 (matched): the case-0 w-arm needed
+  numbering f6 < f4 < y < x < add < fb (found by trying all 720 orders of
+  the block's six vregs on xray's pass graph). Spelling: an inline
+  initqw(q, s, x, y, z, base, v) whose body does u = base + 0x1e; hh =
+  s->fb << 19; the stores; return hh, with s32 u, the f4 argument read
+  through ((volatile S *)s)->f4 (otherwise the load is pasted forward into
+  u's def), and the u store written twice (q->u = u; *(u16 *)&q->u =
+  (u16)u;) so expression propagation cannot paste the add into the strh;
+  the duplicate store is removed, and with two different conversions no
+  lsl/asr is left (q->u = u twice leaves one). func_020ff458 (matched):
+  ldrb j / lsl j,#2 in swapped registers at two sites: opt_common_subs off
+  and off = o->b86 << 2; q = &e[o->b86]; *(u16 *)((u8 *)e + off) = v; the
+  matching build's dump shows one ldrb per site numbered just above its
+  lsl (v95 < v96, v125 < v126) and feeding both the lsl and q's add, so
+  the second ldrb was merged before the first schedule. Loop: hv = h2 +
+  0x2f8; ...; hv += 0x2800 (one register for both adds). mov rI,#0 before
+  the base add: re-set eb = o->e; one = 1; at the loop-test label (c1:)
+  instead of before the loop (body-only versions fix the order but the
+  hoisted temps colour before i). xray's what-if text predictions drop a
+  call's barrier edge whenever our registers also explain it (a WAR on r3
+  into the bl) and then let the instruction float past the call. The
+  dumped DAGs show every earlier instruction has an edge into a bl even
+  with no register conflict (func_0208d128's else arm: lsl r7,fp -> bl).
+  For func_0208d128 xray predicted 4 for the ROM colours; keeping those
+  edges predicted 0, which the match confirmed.
