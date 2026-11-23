@@ -49,11 +49,14 @@ u8 *func_02041af8(S *s, u8 *p)
 ibody:
     {
         base = s->f14;
-        e = base + i;
+        e = (E *)((u8 *)base + (i << 3));
         func_02009650(c, e, 1);
         c++;
-        e->f4 = func_02030214(base[i].f0 << 4, 0);
-        func_02009594(e->f4, 0, base[i].f0 << 4);
+        {
+            u8 *q = func_02030214(*((u8 *)base + (i << 3)) << 4, 0);
+            e->f4 = q;
+            func_02009594(q, 0, *((u8 *)base + (i << 3)) << 4);
+        }
         j = 0;
         goto jcond;
     jbody:
@@ -79,10 +82,11 @@ icond:
     if (data_0211c110 == 4) {
         s->f20 = func_020a1768(4, n);
         func_020835f8(0x13, s->f20, s->f1c, s->f18);
+        s->f1c = 0;
     } else {
         s->f20 = func_020a1768(6, n);
         func_020835f8(0x21, s->f20, s->f1c, s->f18);
+        s->f1c = 0;
     }
-    s->f1c = 0;
     return c + n;
 }
