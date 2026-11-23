@@ -5989,3 +5989,19 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   obs/b1195_run.py (b1187's alias observer; the b1187 runner resolved the
   source path after importing match.py, which changes the working
   directory, so resolve it first).
+- Batch 1194 (near, 1/1): func_ov009_0213456c is an sp1p6 build: the
+  natural struct spelling is a strict MATCH under MWCC=2.0/sp1p6 and 44
+  under sp1p5, while the hand-tuned draft scored 10 under every version. A
+  version sweep run only on a draft tuned to sp1p5 can miss this: retry
+  MWCC=2.0/sp1p6 on the NATURAL spelling of the other open drafts,
+  especially spill-pick problems. When all 14 registers are live in a
+  block the first spill pick is coloured last: replay simplify with the
+  stuck candidates' cost/degree (scratch-1194/b1194_picks.py) to see which
+  value the ROM must have picked first before any spelling work. Here it
+  had to be the struct-copy store cursor; sp1p5 prices it 8 (L3), the
+  guarded sp1p6 observer reports L1, cost 4. ROM-wide, inline struct
+  copies with both cursors in ip/lr are src=lr,dst=ip in 9 of 13 (the dst
+  cursor is numbered one above the src cursor and coloured first);
+  src=ip,dst=lr occurs where the cursors are spill picks (func_02077520,
+  xrayed) or, read from the asm only, where the src is the param's
+  register (func_020c0064).
