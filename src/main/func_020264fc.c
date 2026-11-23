@@ -22,11 +22,14 @@ extern struct {
     u8 pad[0x3a9];
     s32 w[30];
 } data_02128340;
-extern s32 data_0211bf80;
-extern struct { u32 n; u32 p[4]; } data_02128584[];
-extern struct { V3 *v; u32 p[4]; } data_02128588[];
-extern struct { V3 *v; u32 p[4]; } data_0212858c[];
-extern struct { u16 *h; u32 p[4]; } data_02128590[];
+extern const s32 data_0211bf80;
+typedef struct { u32 n; u32 p[4]; } PN;
+typedef struct { V3 *v; u32 p[4]; } PV;
+typedef struct { u16 *h; u32 p[4]; } PH;
+extern PN data_02128584[];
+extern PV data_02128588[];
+extern PV data_0212858c[];
+extern PH data_02128590[];
 extern struct { u8 b; u8 p[0x13]; } data_02128594[];
 typedef struct { s32 v; u32 p[7]; } E32;
 
@@ -146,7 +149,7 @@ void func_020264fc(void)
         if (data_02128308.b0 == 0 && data_02128308.b34 == 1) {
             data_02128308.b0 = 2;
         }
-        data_02128340.h0 = data_02128340.h0 - data_0211bf80;
+        data_02128340.h0 = data_02128340.h0 - *(s32 *)&data_0211bf80;
         if (data_02128340.h0 <= 0) {
             base = func_020672ec();
             list = *(u32 **)(base + 0xc358);
@@ -201,7 +204,7 @@ void func_020264fc(void)
             goto ec;
         eb:
             {
-                s32 dt = data_0211bf80;
+                s32 dt = *(s32 *)&data_0211bf80;
                 s32 a = dt * ((E32 *)((u8 *)&data_02128340 + 4))[oi].v + ((E32 *)((u8 *)&data_02128340 + 8))[oi].v;
                 s32 b = dt * ((E32 *)((u8 *)&data_02128340 + 12))[oi].v + ((E32 *)((u8 *)&data_02128340 + 16))[oi].v;
                 s32 c = dt * ((E32 *)((u8 *)&data_02128340 + 20))[oi].v + ((E32 *)((u8 *)&data_02128340 + 24))[oi].v;
@@ -239,28 +242,34 @@ void func_020264fc(void)
                     if (k < (((volatile u32 *)&data_02128584[oi].n)[0] >> 1)) goto fb;
                     data_02128594[oi].b = 2;
                 } else if (data_02128594[oi].b == 2) {
-                    s32 dt = data_0211bf80;
+                    PV *b88; PV *b8c; PH *b90; PV *e88; PV *e8c; PH *e90; PN *b84; PN *e84;
                     k = 0;
                     goto gc;
                 gb:
                     {
-                        s32 vx = data_02128588[oi].v[k].x;
-                        s32 px = data_0212858c[oi].v[k].x;
-                        s32 vy = data_02128588[oi].v[k].y;
-                        s32 py = data_0212858c[oi].v[k].y;
-                        s32 vz = data_02128588[oi].v[k].z;
-                        s32 pz = data_0212858c[oi].v[k].z;
-                        s32 x = dt * vx + px;
-                        s32 y = dt * vy + py;
-                        s32 z = dt * vz + pz;
-                        data_0212858c[oi].v[k].x = x;
-                        data_0212858c[oi].v[k].y = y;
-                        data_0212858c[oi].v[k].z = z;
-                        data_02128590[oi].h[k] = (u16)((x >> 12 & 0x1f) | ((y >> 12 & 0x1f) << 5) | ((z >> 12 & 0x1f) << 10));
+                        s32 dt; s32 py; s32 x; s32 y; s32 z; u32 kk;
+                        kk = k * 12;
+                        b88 = data_02128588;
+                        e88 = b88 + oi;
+                        dt = *(s32 *)&data_0211bf80;
+                        b8c = data_0212858c;
+                        e8c = b8c + oi;
+                        x = e88->v[k].x * dt + e8c->v[k].x;
+                        py = ((V3 *)((u8 *)e8c->v + kk))->y;
+                        y = ((V3 *)((u8 *)e88->v + kk))->y * dt + py;
+                        z = ((V3 *)((u8 *)e88->v + kk))->z * dt + ((V3 *)((u8 *)e8c->v + kk))->z;
+                        e8c->v[k].x = x;
+                        e8c->v[k].y = y;
+                        e8c->v[k].z = z;
+                        b90 = data_02128590;
+                        e90 = b90 + oi;
+                        e90->h[k] = (u16)((x >> 12 & 0x1f) | ((y >> 12 & 0x1f) << 5) | ((z >> 12 & 0x1f) << 10));
                     }
                     k++;
                 gc:
-                    cnt = ((volatile u32 *)&data_02128584[oi].n)[0];
+                    b84 = data_02128584;
+                    e84 = b84 + oi;
+                    cnt = e84->n;
                     if (k < (cnt >> 1)) goto gb;
                     {
                         u32 off = oi * 20;
@@ -273,7 +282,7 @@ void func_020264fc(void)
         ec:
             if (active != 0) goto eb;
             {
-                s32 dt = data_0211bf80;
+                s32 dt = *(s32 *)&data_0211bf80;
                 s32 a = data_02128340.w[0] * dt + data_02128340.w[1];
                 s32 b = data_02128340.w[8] * dt + data_02128340.w[9];
                 s32 c = data_02128340.w[16] * dt + data_02128340.w[17];
@@ -283,7 +292,7 @@ void func_020264fc(void)
                 func_0208fdc4(0, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
             }
             {
-                s32 dt = data_0211bf80;
+                s32 dt = *(s32 *)&data_0211bf80;
                 s32 a = data_02128340.w[2] * dt + data_02128340.w[3];
                 s32 b = data_02128340.w[10] * dt + data_02128340.w[11];
                 s32 c = data_02128340.w[18] * dt + data_02128340.w[19];
@@ -293,7 +302,7 @@ void func_020264fc(void)
                 func_0208fdc4(2, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
             }
             {
-                s32 dt = data_0211bf80;
+                s32 dt = *(s32 *)&data_0211bf80;
                 s32 a = data_02128340.w[4] * dt + data_02128340.w[5];
                 s32 b = data_02128340.w[12] * dt + data_02128340.w[13];
                 s32 c = data_02128340.w[20] * dt + data_02128340.w[21];
