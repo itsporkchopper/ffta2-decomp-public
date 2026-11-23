@@ -14,7 +14,6 @@ extern void func_02009594(void *p, s32 v, s32 n);
 void func_0210414c(void)
 {
     s32 lim;
-    const u8 *ta;
     const u8 *tb;
     const u8 *tc;
     s32 off;
@@ -33,8 +32,6 @@ void func_0210414c(void)
     i = 0;
     lim = (m + 1) / 2 - 1;
     tc = (const u8 *)data_0211e776;
-    tb = (const u8 *)data_0211e778;
-    ta = (const u8 *)data_0211e77a;
     goto c1;
 b1:
     if (i > lim) {
@@ -43,10 +40,10 @@ b1:
         j = 0;
         goto c2;
 b2:
-        func_02009594(dst + (T(tc, off) + j * 32) * 2, 0, T(tb, off) * 2);
+        func_02009594(dst + (T(tc, off) + j * 32) * 2, 0, T(data_0211e778, off) * 2);
         j++;
 c2:
-        if (j < T(ta, off)) goto b2;
+        if (j < T(data_0211e77a, off)) goto b2;
     }
     i++;
 c1:

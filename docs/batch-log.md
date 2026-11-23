@@ -5240,3 +5240,18 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   first-schedule order before editing source, re-run xray.simulate on the
   pass graph with that block's interference rebuilt (smull defs also
   interfere with its sources).
+- Batch 1160 (mid, 0/5): A 'mov rX,#0' the ROM keeps before hoisted
+  invariant ands (ours puts them first by pre-RA rank 2 < 4):
+  opt_loop_invariants off makes backend LICM place the ands in a separate
+  preheader block after the zero (func_020f28a0 loop 4, pre-RA dump
+  checked); in a call loop, tc explicit with the other two tables inline
+  reproduced the ROM's tc, zero, 778, 77a preheader (func_0210414c, 22 ->
+  20). xray's ROM votes align instruction text ignoring registers, so
+  after a post-RA reschedule they can assign the wrong ROM register to a
+  vreg; mapping ROM and our defs by value identity (opcode + operand value
+  ids from function entry) gives exact per-vreg targets, and a
+  same-ROM-register edge then flags a statement order the ROM cannot have
+  (twin: hi |= g << 5 must precede the bl computation). A loop-invariant
+  local the ROM keeps in ip (the only free volatile) was coloured first,
+  i.e. pushed alone in the last sweep: declaring it last made the twin's
+  iw compile to rsb ip.
