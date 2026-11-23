@@ -5255,3 +5255,26 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   local the ROM keeps in ip (the only free volatile) was coloured first,
   i.e. pushed alone in the last sweep: declaring it last made the twin's
   iw compile to rsb ip.
+- Batch 1164 (far, 1/3): alloca functions: ROM locals at fp+slots reloaded
+  at every use are register locals the allocator spilled, not a frame
+  struct; write plain locals in reverse slot order, opt_lifetimes off so a
+  variable reused by two loops (ij) keeps one web and one slot, and reuse
+  the loop counters for values the ROM keeps in the same registers (x/y =
+  ij % w, ij / w). func_020c59e4 108 -> 0, also via an unused 4th param as
+  the inner counter (numbered below the yy conversion temp), u8 t for a
+  byte call result (slot order) and w->arr[w->cnt++] for the ROM's
+  mov-copy post-increment. A draft's opt_common_subs off can be what keeps
+  G3 texcoord packs in B form: with CSE on, lo-first SDK inlines
+  (G3_TexCoord (u16)(s16)(s>>8) | ..., G3_Vtx(s16,s16,s16) with s16
+  arguments) give the ROM's A form and size; then give each spilled
+  shifted value (y0 << 12) its own named local so the spill pick/slot
+  order follows declaration order (func_020a42d0 86 -> 2). To place a
+  post-allocation spill store (or another tail-order difference) rerun
+  xray.list_schedule on the block's dumped DAG split at each statement
+  boundary (a simulated 100-pcode cut) and confirm with one probe compile
+  padded at the block start: func_020a42d0's ROM order appears only with
+  the cut between the last G3_Vtx's two stores (+9/+10 counted pcodes). A
+  constant built twice where the ROM shares it (sub rK,rZero,#K at two
+  uses) can be a post-allocation CSE deletion that needs the first
+  holder's register to survive, not a source-level sharing
+  (func_020508f0).
