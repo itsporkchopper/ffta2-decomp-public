@@ -5667,3 +5667,17 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   (probe: remove the ?: and the copy merges again). An uninitialised read
   of the copy (live at entry) also keeps it separate (fixture), but
   changes code.
+- Batch 1185 (near, 0/2): For an if-converted block that is rescheduled
+  after allocation, replay xray.list_schedule over the dumped post-RA DAG
+  with a permuted input order. An edge stays valid when the moved
+  instruction shares no register with the ones it crosses. The replay
+  shows which first-schedule order the ROM needs before any source edit
+  (func_02045218: a def placed before call 1's ?: can never reach the
+  ROM's order). Under opt_lifetimes off with propagation off, t = f(a); if
+  (t < f(b)) keeps the call result in an anonymous temp, not in t's vreg.
+  A self-copy, goto label, another holder variable or a named temp for the
+  second call do not change that, so t's colour web cannot absorb it. A
+  param reassigned to keep a copy apart (out = a style) is coalesced to
+  its physical register before the first schedule. Its uses are then not
+  credited as last uses in pressure-mode costs (17, not 15), which can
+  flip pressure picks in the block that reads it.
