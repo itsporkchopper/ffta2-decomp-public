@@ -5104,3 +5104,21 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   scored worse alone (16 -> 29) matched under level 2; volatile row reads
   replaced by a plain const s32 *p = (const s32 *)m access path (not CSEd
   with the else-branch reloads).
+- Batch 1157 (mid, 3/4): 8-value stall where the ROM colours some members
+  a sweep later than numbering allows (params before locals): split a role
+  the ROM keeps in the same register off a reused variable
+  (func_ov003_0213ca88: edge-test flag ok split off counter k). Observed
+  on the registered source: at the stall ok and k are at degree 14 and the
+  other seven at 15; after the a1 pick ok, k, e, pool go in one sweep and
+  a0, mode, off, i in the next. Then order declarations (pool, e, k, ok, i
+  last). xray whatif --late a0,mode,off,i --order k,e,pool predicted it
+  before editing. An s32 local passed to a u32 callee parameter is a
+  conversion @N temp numbered below every named local (func_020d1e80's
+  col); declaring the callee parameter s32 (ABI-neutral; the matched
+  definition func_020d1d28 has u32 d) keeps it a named local whose number
+  follows declaration order. func_020951fc: lifetimes off with one counter
+  for two loops (union degree 15 >= K, coloured first, r0); s = &q[i]
+  computed before d = &p[n]; the loop base 'q = l.b1;' as the first
+  statement inside the loop body: backend LICM hoists it keeping its
+  codegen number (between e1's temp and the loop temps), so it takes ip
+  instead of the already-obtained r8.
