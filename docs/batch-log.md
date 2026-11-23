@@ -5745,3 +5745,71 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   smull (15+e). Model prediction: to keep it late, the source must stay
   live past it within the block. Process: one read-only git status was run
   by mistake in this batch (no changes made).
+- Batch 1190 (near, 1/1): func_020264fc: 25 -> MATCH, registered with
+  match.py add; the registered src/main/func_020264fc.c scores 0 under
+  2.0/base, sp1p5, sp1p6, sp1p7, sp2 and sp2p4 (no override needed). FOR
+  THE INTEGRATOR TO ACCEPT OR VETO: the source declares `extern const s32
+  data_0211bf80;` for a scalar that lies in .data and reads it as `*(s32
+  *)&data_0211bf80` at all six sites. Observed: `grep -rn 0211bf80
+  config/` (main, itcm, dtcm and every overlay) finds the symbol and
+  exactly one relocation (relocs.txt, from 0x02026e18, this function's
+  pool); no other file in src/ names it; this function only reads it; no
+  data is defined. Inferred: it is a static of the original TU, which is
+  why the ROM keeps its load hoisted across the loop's pointer stores. The
+  guide already lists `extern const T tab[]` as a recipe for hoisting
+  loads above stores and src/main has const externs in the .data range
+  (func_02012f28.c). If a const view of a .data scalar is not wanted:
+  `python3 tools/match.py remove func_020264fc`, restore the draft (25)
+  from /Users/jocole/misc-repos/ffta2-decomp/build/research/scratch-1190/b
+  1190_orig.c, and note that the board post of 2026-11-23 for
+  func_020264fc (b1190) then describes a spelling that was not accepted.
+  The volatile cast on the case-2 loop bound was removed (plain `cnt =
+  e84->n`); the case-1 loop's volatile cast is the draft's, untouched. A
+  global scalar with one relocation in the ROM whose load stays hoisted
+  across pointer stores. Observed: `extern const` plus every read spelled
+  `*(s32 *)&g` leaves the rest of the function byte-identical (score stays
+  25 on the draft) and an in-loop read is then hoisted into the backend
+  LICM's own preheader block; a plain extern scalar is not hoisted;
+  `extern s32 g[]` is hoisted earlier, into the block of `k = 0`, with a
+  low object vreg. Inferred (from the mweppc reference source Alias.c plus
+  this behaviour, not read in mwccarm): the backend alias analysis keeps a
+  const object out of its worst-case pointer set, and the cast hides the
+  const from the front end. Observed: assigning the base pointers inside
+  the loop (`b88 = data_02128588; e88 = b88 + oi;`, the count's base at
+  the test label, the last base just before its store) puts the pool loads
+  in that LICM block in statement order, and the merged preheader comes
+  out as in the ROM (=g, k=0, =A, [g], =B, =C). Where an element address
+  `base + k*12` gets its vreg number (observed on this function's
+  variants): with `e->v[k].x` in the first statement and `((V3 *)((u8
+  *)e->v + kk))->y` / `->z` later (kk = k * 12 as the first statement) the
+  x load is an indexed load with no add and the add is numbered in the y
+  statement; with the same spelling for all three the add is numbered in
+  the x statement. A value loaded by its own statement before that
+  expression (`py = ...; y = V.y * dt + py;`) is numbered below the add;
+  inline it is numbered above (6 instead of 0). Pointer locals for the
+  element score 17/57. Inferred cause: the front end shares the address
+  expression only between identical spellings. Method that closed it after
+  score-driven random search stalled at 15: take the nearest compiled
+  variant, check that the offline colour model reproduces its wrong
+  registers exactly (it did: the same 6), then try every single move of
+  one value in its vreg numbering on the target pre-RA order with
+  xray.simulate (/Users/jocole/misc-repos/ffta2-decomp/build/research/scra
+  tch-1190/b1190_edit.py, seconds). One move (the element add numbered
+  after py) gave the ROM colours; b1190_tol.py then lists the positions
+  each value may take and which input orders first-schedule to the target
+  order, a specification a source edit can be written against
+  (b1190_e5.py: second variant tried scored 0). Notes, models and
+  variants:
+  /Users/jocole/misc-repos/ffta2-decomp/build/research/scratch-1190/
+  (README.txt, b1190_notes.md). Negative results (all 'output unchanged'
+  observations, causes not traced): natural for-loop spellings of the loop
+  (5 spellings x 8 pragma sets, b1190_nat.py) score the same under
+  2.0/sp1p5 and sp1p6, and the old draft scored 25 under base, sp1p2,
+  sp1p5, sp1p6, sp1p7, sp2 and sp2p4, so this was not a compiler-version
+  case; in the first-schedule model, live-in 6..9 reaches no other
+  ROM-compatible order (b1190_live.py); an unused label or `goto l; l: ;`
+  inside the loop body left every score unchanged at all 12 positions
+  (b1190_lbl.py); reusing function-level variables for the loop's values
+  left their vreg numbers in codegen order under lifetimes off
+  (b1190_reuse.py; in these variants only values live across blocks, dt
+  and k, kept an object's low number).
