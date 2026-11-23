@@ -5479,3 +5479,24 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   reload (47 < 48), as in the ROM. To see these picks, print each
   pre-allocation block's K records with candidate names (xray.run() ->
   final.blocks[k]['decisions']).
+- Batch 1171 (far, 3/4): A variable's first value loaded and used only in
+  its own block stays a separate early temp; put the variable's next
+  update below an if so the loaded value crosses a block edge and the load
+  writes the variable's own vreg (merged with its later webs under
+  lifetimes off). Twins: hi = pb & 0x8000 above the first clamp, pa >>= 5;
+  pb >>= 5 below it, one channel variable c, block-local x/y per channel,
+  lifetimes+propagation+LI off, locals declared i, pa, pb, c, hi, iw.
+  Result-before-operand numbering can be steered: under propagation off,
+  separate x = pa & 31 / y = pb & 31 statements number the operands before
+  the mla/mul; an inline (e->f4 + v - e->fa) with e->f4 += v numbers the
+  sum after the difference (func_020a88d8 cases 2 and 4). A loop bound the
+  ROM loads after the counter's mov is a test-inline read hoisted by
+  backend LICM under opt_loop_invariants off; a stack param read only in
+  the loop test is loaded in that LICM preheader under propagation off, so
+  copy it to a local before the loop (m = n) to keep its ldr in the entry
+  block. A pointer to a labelled sub-object of a bigger global
+  (data_021306d8 = data_02130510 + 0x1c8) aliases as a separate object;
+  spelling it (X *)&data_02130510.b1c8 makes its stores same-object with
+  the global's stores (store-store edge), which fixed func_020a88d8's last
+  block; extern globals at their real size stop worst-case aliasing
+  (data_02130174, 0x58).

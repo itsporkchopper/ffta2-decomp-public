@@ -1,35 +1,49 @@
 #include "types.h"
 #pragma opt_loop_invariants off
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 
 
 void func_ov003_02134b0c(u16 *a, u16 *b, u16 *dst, u32 w, int n)
 {
-    u32 iw = 0x100 - w;
-    int i = 0;
+    int i;
+    u16 pa, pb;
+    u32 c;
+    u32 hi;
+    u32 iw;
+    int m;
+    iw = 0x100 - w;
+    i = 0;
+    m = n;
     goto test;
 body:
+    pb = *b++;
+    pa = *a++;
+    i++;
     {
-        u16 pb = *b++;
-        u16 pa = *a++;
-        s32 r;
-        u32 g, bl;
-        u32 hi;
-        i++;
-        r = ((pa & 0x1f) * iw + (pb & 0x1f) * w) >> 8;
-        pa >>= 5;
-        hi = pb & 0x8000;
-        pb >>= 5;
-        if (r > 0x1f) r = 0x1f;
-        hi |= r;
-        g = ((pa & 0x1f) * iw + (pb & 0x1f) * w) >> 8;
-        pa >>= 5;
-        pb >>= 5;
-        if (g > 0x1f) g = 0x1f;
-        bl = ((pa & 0x1f) * iw + (pb & 0x1f) * w) >> 8;
-        hi |= g << 5;
-        if (bl > 0x1f) bl = 0x1f;
-        *(volatile u16 *)dst++ = hi | (bl << 10);
+        u32 x = pa & 0x1f;
+        u32 y = pb & 0x1f;
+        c = (x * iw + y * w) >> 8;
     }
+    hi = pb & 0x8000;
+    if (c > 0x1f) c = 0x1f;
+    pa >>= 5;
+    pb >>= 5;
+    hi |= c;
+    {
+        u32 x = pa & 0x1f;
+        u32 y = pb & 0x1f;
+        c = (x * iw + y * w) >> 8;
+    }
+    if (c > 0x1f) c = 0x1f;
+    hi |= c << 5;
+    {
+        u32 x = ((u32)pa >> 5) & 0x1f;
+        u32 y = ((u32)pb >> 5) & 0x1f;
+        c = (x * iw + y * w) >> 8;
+    }
+    if (c > 0x1f) c = 0x1f;
+    *dst++ = hi | (c << 10);
 test:
-    if (i < n / 2) goto body;
+    if (i < m / 2) goto body;
 }

@@ -17,7 +17,6 @@ typedef struct { u32 h; u32 g; } Q;
 typedef struct { u8 pad[0x90]; A a[0x18]; u8 p1[0x2dc + 0x5400 - 0x90 - 0x18 * 0x2f4]; Q q[0x18]; } P;
 extern P *data_0213050c;
 extern M (data_02130510);
-extern X (data_021306d8);
 extern u32 (data_021306dc[]);
 extern u8 (data_0213073c[]);
 extern u8 (data_02130740[]);
@@ -25,7 +24,7 @@ extern u8 (data_02130744[]);
 extern u8 (data_02130768[]);
 extern u8 (data_02130769[]);
 extern s16 (data_0211d2bc[]);
-extern struct { u8 pad[0x10]; s32 f10; s32 f14; } data_02130174;
+extern struct { u8 pad[0x10]; s32 f10; s32 f14; u8 pad2[0x58 - 0x18]; } data_02130174;
 extern s32 func_020a87e8(void);
 extern s32 func_02020000(u32);
 extern void func_0201ffe8(u32);
@@ -55,6 +54,7 @@ extern void func_020aea28(void);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
+#pragma opt_loop_invariants off
 void func_020a88d8(void)
 {
     //DECL
@@ -64,7 +64,6 @@ void func_020a88d8(void)
     A *a;
     u8 found;
     u32 k;
-    s32 n1;
     X *x;
     Q *q;
     u8 kk;
@@ -106,7 +105,6 @@ cq:
             data_02130510.f1b0 = 3;
             k1 = data_02130510.e[4].key;
             i3 = 0;
-            n1 = data_02130510.b1c9;
             goto c1;
 b1:
             if (k1 != data_021306dc[i3]) {
@@ -115,7 +113,7 @@ b1:
             }
             i3++;
 c1:
-            if (i3 < n1) goto b1;
+            if (i3 < data_02130510.b1c9) goto b1;
             k1 = 0;
             goto L3;
         }
@@ -123,10 +121,11 @@ c1:
         goto c1b;
 b1b:
         if (data_0213073c[i0 * 0x30] != 0) {
+            s32 s1;
             u8 s0 = data_02130768[i0 * 0x30];
-            u8 s1 = data_02130769[i0 * 0x30];
             s32 n;
             u32 shifted_count;
+            s1 = data_02130769[i0 * 0x30];
             if (s1 < s0 / 2) n = s1 + 1; else n = s0 - s1;
             if (s1 == s0 - 1) {
                 data_02130510.f6bc = 1;
@@ -175,12 +174,11 @@ b2:
             }
         } else {
             res = 0;
-            v = e->f4 + v;
-            if ((s32)((u32)(v - e->fa) * (u32)(e->f4 - e->fa)) <= 0) {
+            if ((s32)((u32)(e->f4 + v - e->fa) * (u32)(e->f4 - e->fa)) <= 0) {
                 e->f4 = e->fa;
                 e->fc = 0;
             } else {
-                e->f4 = v;
+                e->f4 += v;
             }
         }
         i0++;
@@ -197,7 +195,7 @@ c2:
         return;
     case 3:
     L3:
-        x = &data_021306d8;
+        x = (X *)&data_02130510.b1c8;
         found = 1;
         j = 0;
         goto c3;
@@ -239,7 +237,7 @@ b3c:
         i3++;
 c3c:
         if (i3 < 9) goto b3c;
-        x = &data_021306d8;
+        x = (X *)&data_02130510.b1c8;
         i3 = 0;
         goto c3d;
 b3d:
@@ -273,7 +271,6 @@ b3f:
             e->key = 0;
         } else {
             j = 0;
-            n1 = x->b1;
             goto c3g;
 b3g:
             k = x->ids[j];
@@ -283,10 +280,10 @@ b3g:
             }
             j++;
 c3g:
-            if (j < n1) goto b3g;
+            if (j < x->b1) goto b3g;
             e->key = x->n34[i3];
             e->f2d = (func_020b4e18(e->key, 8) & 1) != 0;
-            e->f4 = (data_0211d2bc + kk)[i3];
+            e->f4 = data_0211d2bc[i3 + kk];
             e->fa = data_0211d2bc[i3];
             if (i3 == 4) {
                 e->fc = func_02002c84((e->fa - e->f4) * 2, 10);
@@ -321,7 +318,7 @@ b4:
                 e->f4 = e->fa;
                 e->fc = 0;
             } else {
-                e->f4 = e->f4 + e->fc;
+                e->f4 += e->fc;
             }
         }
         i5++;
@@ -340,7 +337,7 @@ c4:
     case 5:
     L5:
         if (data_02130510.f860 == 0) {
-            x5 = &data_021306d8;
+            x5 = (X *)&data_02130510.b1c8;
             found5 = 0;
             first = 1;
             j = 0;
