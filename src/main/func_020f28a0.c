@@ -1,4 +1,5 @@
 #pragma opt_common_subs off
+#pragma opt_loop_invariants off
 #include "types.h"
 typedef struct { u8 lo : 4; u8 f : 3; } F;
 typedef struct {
@@ -30,13 +31,13 @@ extern s32 func_020f513c(u32 id);
 s32 func_020f28a0(u32 mask, s32 id, s32 flag, u16 *src)
 {
     S buf;
-    s32 found;
-    F *q;
-    s32 n;
     s32 i;
-    s32 j;
-    u16 *ids;
+    F *q;
     C2 *c;
+    s32 n;
+    s32 k;
+    u16 *ids;
+    F *t;
     c = 0;
     q = func_020f21b8(id);
     if (src == 0) c = func_020cb288(id);
@@ -50,14 +51,14 @@ s32 func_020f28a0(u32 mask, s32 id, s32 flag, u16 *src)
     if (mask & 0x400) {
         if (q->lo == 5) return 1;
         n = COUNT();
-        i = 0;
+        k = 0;
         ids = buf.ids;
         goto c1;
     b1:
-        if (func_020f21b8(ids[i])->lo == 0xa) return 1;
-        i++;
+        if (func_020f21b8(ids[k])->lo == 0xa) return 1;
+        k++;
     c1:
-        if (i < n) goto b1;
+        if (k < n) goto b1;
     }
     if (mask & 0x4000) {
         if (q->lo == 8) return 1;
@@ -112,32 +113,32 @@ s32 func_020f28a0(u32 mask, s32 id, s32 flag, u16 *src)
     }
     if (mask & 0x2100) {
         n = COUNT();
-        id = found = 0;
-        ids = buf.ids;
+        k = i = 0;
+        flag = (s32)buf.ids; /* flag is dead here: it holds the ids base */
         goto c3;
     b3:
-        if (func_020f2330(func_020f21b8(ids[id])) != 0) {
-            found = 1;
+        if (func_020f2330(func_020f21b8(((u16 *)flag)[k])) != 0) {
+            i = 1;
             goto e3;
         }
-        id++;
+        k++;
     c3:
-        if (id < n) goto b3;
+        if (k < n) goto b3;
     e3:
         ids = buf.ids;
-        j = 0;
+        k = 0;
         goto c4;
     b4:
         {
-            F *t = func_020f21b8(ids[j]);
-            if (found == 0 && (mask & 0x100) != 0) {
+            t = func_020f21b8(ids[k]);
+            if (i == 0 && (mask & 0x100) != 0) {
                 if (t->lo == 3) return 1;
             }
-            if ((mask & 0x2000) != 0 && found != 0) return 1;
+            if ((mask & 0x2000) != 0 && i != 0) return 1;
         }
-        j++;
+        k++;
     c4:
-        if (j < n) goto b4;
+        if (k < n) goto b4;
     }
     id = 0;
     goto c5;

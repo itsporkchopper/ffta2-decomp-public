@@ -113,14 +113,13 @@ body:
     e = &in->e[i];
     pr = in->pr[i];
     setg(in->d[i], in->g[i][1], in->g[i][0]);
-    w.s.f24 = 0;
     w.s.f0 = 0;
     w.s.f4 = 0x1f;
     w.s.fc = e->c8;
     w.s.f10 = 0;
     w.s.f14 = e->c9 - 3;
     w.s.f18 = e->c10 - 3;
-    { E *pe = (E *)((u8 *)p3 + 0x204); if (pe[i].t == 0) w.s.f1c = 3; else if (pe[i].t == 1) w.s.f1c = 2; else if (pe[i].t == 4) w.s.f1c = 1; else if (pe[i].t == 5) w.s.f1c = 0; }
+    { s32 off = i * 0xd8; E *pe = (E *)((u8 *)p3 + 0x204); if (((E *)((u8 *)pe + off))->t == 0) w.s.f1c = 3; else if (((E *)((u8 *)pe + off))->t == 1) w.s.f1c = 2; else if (((E *)((u8 *)pe + off))->t == 4) w.s.f1c = 1; else if (((E *)((u8 *)pe + off))->t == 5) w.s.f1c = 0; }
     w.s.f20 = 0;
     w.s.f24 = 0;
     w.s.f28 = e->a;
