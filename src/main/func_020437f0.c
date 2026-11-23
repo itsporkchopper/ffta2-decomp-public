@@ -1,4 +1,5 @@
 #include "types.h"
+#pragma optimization_level 2
 typedef struct { s32 v[3]; } R;
 extern const s32 data_02119b74[];
 extern s32 func_02002b70(s32 x);
@@ -6,13 +7,10 @@ extern s32 func_02002b60(s32 a, s32 b);
 #define FM(a, b) ((s32)(((s64)(a) * (b) + 0x800) >> 12))
 static inline s32 fxm(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
 void func_020437f0(s32 *out, R *m) {
-    volatile R *vm = (volatile R *)m;
-    s32 a = vm[0].v[0];
-    s32 b = vm[1].v[1];
-    s32 c = vm[2].v[2];
+    const s32 *p = (const s32 *)m;
     s32 tr;
     s32 s, inv, i, j, k, d0, d1, d2;
-    tr = (s32)((u32)a + (u32)b + (u32)c);
+    tr = (s32)((u32)p[0] + (u32)p[4] + (u32)p[8]);
     if (tr >= 0) {
         s = func_02002b70((s32)((u32)tr + 0x1000));
         out[3] = (s32)((((s64)s << 11) + 0x800) >> 12);
@@ -33,7 +31,7 @@ void func_020437f0(s32 *out, R *m) {
         out[i] = s >> 1;
         inv = s;
         if (s != 0) inv = func_02002b60(0x800, s);
-        out[j] = fxm((s32)((u32)m[i].v[j] + (u32)m[j].v[i]), inv);
+        out[j] = fxm((s32)((u32)m[j].v[i] + (u32)m[i].v[j]), inv);
         out[k] = fxm((s32)((u32)m[k].v[i] + (u32)m[i].v[k]), inv);
         out[3] = fxm((s32)((u32)m[k].v[j] - (u32)m[j].v[k]), inv);
     }

@@ -5092,3 +5092,15 @@ the matching guide on 2026-10-24). The guide's recipes summarise these;
   to one stack field in the same block are deleted before the first
   schedule; only a store to a field rewritten in a later block survives to
   steer a first-schedule pick (func_02035660's f24).
+- Batch 1153 (near, 3/4): Web merges xray predicts (a variable's webs as
+  one) are realised by #pragma optimization_level 2: under plain
+  opt_lifetimes off func_0204e4ac's CSE-merged counter j stayed a low @N
+  temp (76), under level 2 it is a named local (0); then one local per ROM
+  register (from the draft's xray, the ROM register of every @N web) and
+  block locals hoisted. func_ov008_02138168 matched under either. Under
+  lifetimes off/level 2 an inner ?: keeps its own conditional-lowering @N
+  temp, so the web is not joined: write it as if/else assigning the
+  variable (func_ov008_02138168). func_020437f0: a commutative swap that
+  scored worse alone (16 -> 29) matched under level 2; volatile row reads
+  replaced by a plain const s32 *p = (const s32 *)m access path (not CSEd
+  with the else-branch reloads).

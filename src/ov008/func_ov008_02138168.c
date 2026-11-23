@@ -51,16 +51,20 @@ extern u32 func_ov008_02133634(u32 a, u8 b);
 #define B data_ov008_02139b60
 #define G40 data_ov008_02139b40
 
-#pragma opt_strength_reduction off
-#pragma opt_loop_invariants off
+#pragma optimization_level 2
 void func_ov008_02138168(void)
 {
     s32 i;
     s32 j;
+    s32 t;
     s32 k;
     s32 m;
     s32 idx;
     s32 v;
+    s32 ka;
+    s32 kb;
+    s32 mb;
+    s32 kc;
     u8 buf[8];
 
     func_02102a44(0, -1);
@@ -84,7 +88,11 @@ b1:
     goto c2;
 b2:
     m = 0;
-    v = (data_ov008_02139b6d[i] & (1 << j)) ? 3 : 4;
+    if (data_ov008_02139b6d[i] & (1 << j)) {
+        v = 3;
+    } else {
+        v = 4;
+    }
     if (B.f8 != 0) {
         if (B.f14 & (1 << j)) {
             m = -3;
@@ -98,102 +106,102 @@ c2:
 c1:
     if (i < B.f11) goto b1;
     if (B.flag1 == 1) {
-        i = 0x12;
+        j = 0x12;
         switch (B.f11) {
         case 2:
             if (B.f8 != 0) {
-                i = 0x13;
+                j = 0x13;
             } else if (B.h[0] != 0) {
-                i = 0x1a;
+                j = 0x1a;
             } else if (B.h[1] != 0) {
-                i = 0x1b;
+                j = 0x1b;
             } else if (B.h[2] != 0) {
-                i = 0x1c;
+                j = 0x1c;
             }
             break;
         case 3:
             if (B.f8 == 0) {
                 if (B.h[0] != 0) {
                     if (B.h[1] != 0) {
-                        i = 0x14;
+                        j = 0x14;
                     } else if (B.h[2] != 0) {
-                        i = 0x16;
+                        j = 0x16;
                     } else {
-                        i = 0x1a;
+                        j = 0x1a;
                     }
                 } else if (B.h[1] != 0) {
                     if (B.h[2] != 0) {
-                        i = 0x15;
+                        j = 0x15;
                     } else {
-                        i = 0x1b;
+                        j = 0x1b;
                     }
                 } else {
-                    i = 0x1c;
+                    j = 0x1c;
                 }
             }
         }
-        j = 0;
+        i = 0;
         goto c3;
 b3:
-        if (B.f14 & (1 << j)) {
-            func_02102a88(-1, &TAB[i], (s16)((u8)(C[15] * (4 - j)) + 0x80), 0x60, 2, 0, -1, 0);
+        if (B.f14 & (1 << i)) {
+            func_02102a88(-1, &TAB[j], (s16)((u8)(C[15] * (4 - i)) + 0x80), 0x60, 2, 0, -1, 0);
         }
-        j++;
+        i++;
 c3:
-        if (j < 5) goto b3;
+        if (i < 5) goto b3;
     }
     if (B.f10 == 1) {
-        i = func_020cb60c(B.f6);
+        j = func_020cb60c(B.f6);
         func_02009594(buf, 1, 5);
-        j = 0;
+        i = 0;
         goto c4;
 b4:
-        switch (*(u32 *)(G40.p + G40.p[0x1715] * 0x30 + j * 4 + 0x33c)) {
+        switch (*(u32 *)(G40.p + G40.p[0x1715] * 0x30 + i * 4 + 0x33c)) {
         case 0:
             break;
         case 1:
-            k = func_ov008_02133634(i, j) - 1;
-            if (buf[k] != 1) {
-                if (buf[k] != 0) break;
+            ka = func_ov008_02133634(j, i) - 1;
+            if (buf[ka] != 1) {
+                if (buf[ka] != 0) break;
             }
-            buf[k] = 2;
+            buf[ka] = 2;
             break;
         case 2:
-            k = func_ov008_02133634(i, j);
-            if (B.f13 == k) {
-                m = k - 1;
-                buf[m] = 4;
+            kb = func_ov008_02133634(j, i);
+            if (B.f13 == kb) {
+                mb = kb - 1;
+                buf[mb] = 4;
             } else {
-                m = k - 1;
-                buf[m] = 3;
+                mb = kb - 1;
+                buf[mb] = 3;
             }
             break;
         case 3:
-            k = func_ov008_02133634(i, j) - 1;
-            if (buf[k] == 1) {
-                buf[k] = 0;
+            kc = func_ov008_02133634(j, i) - 1;
+            if (buf[kc] == 1) {
+                buf[kc] = 0;
             }
             break;
         }
-        j++;
+        i++;
 c4:
-        if (j < 10) goto b4;
-        m = 0;
+        if (i < 10) goto b4;
+        i = 0;
         goto c5;
 b5:
         j = 0;
-        switch (buf[m]) {
+        switch (buf[i]) {
         default:
-            i = 4;
+            t = 4;
             break;
         case 1:
-            i = 5;
+            t = 5;
             break;
         case 2:
-            i = 2;
+            t = 2;
             break;
         case 3:
-            i = 1;
+            t = 1;
             break;
         case 4:
             G40.f10++;
@@ -201,18 +209,18 @@ b5:
                 G40.f10 = 0;
             }
             if (G40.f10 / 2 > 0) {
-                i = 3;
+                t = 3;
             } else {
-                i = 1;
+                t = 1;
             }
             j = -3;
-            func_02102c24(&TAB[14], m, m, 0x80, 0x5d, 1, 0, -1);
+            func_02102c24(&TAB[14], i, i, 0x80, 0x5d, 1, 0, -1);
             break;
         }
-        func_02102a88(-1, &TAB[i], (s16)(C[13] - m * C[15]), (s16)(j + (C[14] + B.f48)), 1, 0, -1, 0);
-        m++;
+        func_02102a88(-1, &TAB[t], (s16)(C[13] - i * C[15]), (s16)(j + (C[14] + B.f48)), 1, 0, -1, 0);
+        i++;
 c5:
-        if (m < 5) goto b5;
+        if (i < 5) goto b5;
         ((volatile u8 *)((u32 *)TAB)[13])[0x5d] = B.f4c;
         func_02102a88(-1, &TAB[6], 0x80, (s16)(B.f48 + 0x60), 3, 0, -1, 0);
         func_02102a88(-1, &TAB[14], 0x80, (s16)(B.f48 + 0x60), 2, 0, -1, 0);
@@ -222,4 +230,3 @@ c5:
     }
     func_02102d24();
 }
-#pragma opt_strength_reduction reset
