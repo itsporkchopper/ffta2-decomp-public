@@ -38,6 +38,7 @@ extern void func_02009594(void *a, u32 b, u32 c);
 extern void func_020ebd08(void *a);
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 void func_020ff458(O *o)
 {
     L l;
@@ -47,7 +48,6 @@ void func_020ff458(O *o)
     u8 one;
     E *eb;
     void *n;
-    void *p5;
     X *xx;
     u32 j;
     void *x;
@@ -108,14 +108,14 @@ c1:
     func_020b020c(func_020b1888((u8 *)o + 0x24, 0x49), 0x42a5, 0);
     func_020b37c4(o->fd4, ((s16 *)o->fd4)[0x9e / 2], o->b86, 0);
     func_020b020c(func_020b1888((u8 *)o + 0x24, 0x41), 0x42a6, 0);
-    p5 = func_020b1888((u8 *)o + 0x24, 0x2e);
+    x = func_020b1888((u8 *)o + 0x24, 0x2e);
     if (!o->fd8_2) o->ba0 = func_020fc084(o->ba0, 2);
-    func_020afc78(p5, 0, o->ba0);
+    func_020afc78(x, 0, o->ba0);
     func_020bd290(o->ba0);
     func_020b020c(func_020b1888((u8 *)o + 0x24, 0x42), 0x42a7, 0);
-    p5 = func_020b1888((u8 *)o + 0x24, 0x31);
+    x = func_020b1888((u8 *)o + 0x24, 0x31);
     if (!o->fd8_2) o->h9e = func_020fc084(o->h9e, 1);
-    func_020afc78(p5, 0, func_020b8978(o->h9e));
+    func_020afc78(x, 0, func_020b8978(o->h9e));
     o->fd8_0 = func_020bc078(o->h9e, 0);
     func_020afb64(func_020b1888((u8 *)o + 0x24, 0x61), 0);
     i2 = 0;
