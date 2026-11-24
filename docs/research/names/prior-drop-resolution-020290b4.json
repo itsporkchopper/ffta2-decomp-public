@@ -1,0 +1,28 @@
+{
+  "status": "independently approved;source renamed andacceptance appended,originaldrop preserved",
+  "old": "func_020290b4",
+  "new": "EfxTransform_Find",
+  "baseline": "ec33fe60a4efd564aeb255bc4dafe06d503915dc",
+  "old_row_line": 433,
+  "old_row_bytes_utf8": "func\tfunc_020290b4\t\tdrop\tCompound-key lookup is clear but graphical-runtime node domain is unproven; trace node constructors and binary resource at node+0xe0.\n",
+  "old_row_sha256": "4baed780a4a020d87ff8dafdab5c3f8b88832c8d3525f6b357cd00f911cf9ca6",
+  "approved_row_bytes_utf8": "func\tfunc_020290b4\tEfxTransform_Find\tfix\tHistorical drop gap resolved in separate proof: resource700 copy/bind -> table+220 -> runtime constructor descriptor+e0 -> actual position/rotation/scale matrices -> direct matrix consumers; lookup matches runtime key+f4 and resource index+9c. Requires independent approval before append/application.\n",
+  "approved_row_sha256": "dd0f8619c440571bbab64e65f9f2e07d2947c1cead9865d7ac42f03ba178eebc",
+  "canonical_before_rows": 2475,
+  "canonical_before_sha256": "f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64",
+  "independent_verdict_sha256": "c6cb552b6cedf8dc3bc0658d61739af14e2b1a700ff993d04243f5e795fb945a",
+  "new_evidence_sha256": "a78b631673e8f3403ad17f7233aa49d312496fd4ab7eff281e7f4c3e5a636b32",
+  "original_missing_proof": "Compound-key lookup is clear but graphical-runtime node domain is unproven; trace node constructors and binary resource at node+0xe0.",
+  "new_primary_proof": [
+    "Efx_CreateResourceGroup binds table state to group+220; func_02028db8 allocates32 resource slots",
+    "Efx_ParseResource and command parser identify actual EFX700 payload copy and bind paths; resource index+9c and kind+9e",
+    "func_02029174 reads that resource table and installs source at runtime+e0 while binding key+f4/context+f6 and list",
+    "func_020286b0 evaluates position/rotation/scale and func_02028874 builds both actual matrices with translations+30/+70",
+    "func_0203a254 checks lookup then constructs missing resource-key pair; func_02030e0c and func_0202c0e8 pass lookup result directly to Mtx_SetCurrent and Mtx_TransformPoint"
+  ],
+  "history_action": "Preserve every old byte;append one acceptance;accepted-old identifiers remain unique",
+  "canonical_after_rows": 2515,
+  "canonical_after_sha256": "1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74",
+  "accepted_old_count_after": 1,
+  "all_old_ledger_bytes_preserved": true
+}
