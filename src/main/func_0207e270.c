@@ -14,7 +14,7 @@ typedef struct { u8 pad[8]; u16 h8; } Vv;
 extern V4 func_0204304c(void *obj, s32 mode, float t);
 extern I3 *func_020eca98(I3 *a, I3 *b);
 extern s32 func_020ecb28(s32 a, s32 b);
-extern void func_0206dc30(void);
+extern void Battle_ClearArrowCardInstances(void);
 extern void func_0206dc48(s32 a, s32 b, s32 c, u32 d, u32 e, u32 f);
 extern Ent *func_0207b998(Fc *f);
 extern Ent *func_0207b9b0(Fc *f);
@@ -28,7 +28,7 @@ extern s32 UnitActor_IsQueueEmptyByUnit(void *a, u32 b);
 extern u32 func_0205913c(void *a, u32 b);
 extern s32 Array_ContainsS16(void *a, u32 b, u32 c);
 extern Vv *func_0207c150(u32 a, u8 *b);
-extern void func_020a2b0c(u32 v);
+extern void Sound_PlayBattleEffect(u32 v);
 extern void UnitActor_QueueAnimationWaitByUnit(u32 id);
 extern s32 func_020591ec(u32 a);
 
@@ -90,7 +90,7 @@ body:
         sp8 = (s32)func_020eca98(&ia, &ib);
         r8 = func_020ecb28(r8, sp8);
     }
-    func_0206dc30();
+    Battle_ClearArrowCardInstances();
     func_0206dc48((s16)(s32)(100.0f * vb.x), (s16)(s32)(100.0f * vb.y), (s16)(s32)(100.0f * vb.z), 0x1f, 0, r8);
     o->f0c(1);
     va = vb;
@@ -108,7 +108,7 @@ cond:
                 func_0207db8c(s, 0, Unit_GetProperty(*(u32 *)((u8 *)e2 + 0x10), 2) & 0xff, 0);
             }
             UnitActor_QueueAnimationByUnit(*(u32 *)((u8 *)e + 0x10), e->h6a, e->b1b, 0, 0);
-            func_0206dc30();
+            Battle_ClearArrowCardInstances();
             func_02021c9c(Unit_GetProperty(*(u32 *)((u8 *)e + 0x10), 2) & 0xff);
             do {
                 o->f0c(1);
@@ -117,7 +117,7 @@ cond:
                 for (;;) {
                     if (Array_ContainsS16(buf, func_0205913c(buf, r8h), 0) != 0) {
                         Vv *v = func_0207c150(s->f0c->h2e, s->f08 + 0xc);
-                        if (s->f0c->h12_3 == 0 && v != 0) func_020a2b0c(v->h8);
+                        if (s->f0c->h12_3 == 0 && v != 0) Sound_PlayBattleEffect(v->h8);
                         UnitActor_QueueAnimationWaitByUnit(*(u32 *)((u8 *)e + 0x10));
                         break;
                     }
@@ -134,14 +134,14 @@ cond:
     if (*(u32 *)((u8 *)e + 0x10) != 0) {
         id = Unit_GetProperty(*(u32 *)((u8 *)e + 0x10), 2) & 0xff;
         func_0207db8c(s, id, 0, 0);
-        func_0206dc30();
+        Battle_ClearArrowCardInstances();
     } else {
         r11 = (r8 - sp8 >= 0) ? -1 : 1;
-        func_020a2b0c(0x20);
+        Sound_PlayBattleEffect(0x20);
         i = 0;
         goto c2;
     b2:
-        func_0206dc30();
+        Battle_ClearArrowCardInstances();
         func_0206dc48((s16)(s32)(100.0f * vb.x), (s16)(s32)(100.0f * vb.y), (s16)(s32)(100.0f * vb.z), 0x1f, 0, r8 & 0xff);
         o->f0c(1);
         r8 = r8 + r11;
@@ -151,6 +151,6 @@ cond:
     c2:
         if (i < 0xc) goto b2;
     }
-    func_0206dc30();
+    Battle_ClearArrowCardInstances();
     s->b2 = 0;
 }

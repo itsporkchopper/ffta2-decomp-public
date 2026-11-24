@@ -93,7 +93,7 @@ extern void func_020b0b84(void *p, s32 v);
 extern Dim *UiTexture_GetRect(void *a, s32 b);
 extern void func_020afb54(void *p, void *f, Obj *o, s32 c);
 extern void UiElement_SetVisibleWithChildren(void *p, s32 v);
-extern void func_020b039c(void *p);
+extern void UiText_Clear(void *p);
 extern void UiObj_SetRect(Obj *o, s32 a, s32 b, s32 c, s32 d);
 extern void func_020b2574(Obj *o, const void *t);
 extern void func_020dd6f8(Obj *o);
@@ -101,7 +101,7 @@ extern void func_020dd6b4(Obj *o);
 extern void func_020dd2e4(s32 h);
 extern s32 func_020dd178(s32 a, s32 *out);
 extern s32 func_020dd344(s32 h);
-extern void func_020b020c(void *p, u32 a, s32 z);
+extern void UiText_SetMessage(void *p, u32 a, s32 z);
 extern s32 func_02085498(s32 a, s32 b);
 extern void func_020b048c(void *p, u8 f);
 extern s32 func_020bc2f8(s32 h);
@@ -167,7 +167,7 @@ s32 func_020ddc10(Obj *o, s32 *msg)
         UiElement_SetVisibleWithChildren(UiElement_FindById(o->f24, ent->h4), 0);
         p2 = UiElement_FindById(o->f24, ent->h6);
         p2->f8 |= 0x40000000;
-        func_020b039c(UiElement_FindById(o->f24, ent->h30));
+        UiText_Clear(UiElement_FindById(o->f24, ent->h30));
         UiObj_SetRect(o, rec->f4, rec->f6, rec->f8, rec->fa);
         func_020b2574(o, data_0211b064 + o->f85 * 16);
         o->f84 = 2;
@@ -199,10 +199,10 @@ s32 func_020ddc10(Obj *o, s32 *msg)
                         if (data_0211dee8 != -1) {
                             ((Part3 *)q)->f27 = 1;
                             ((Part3 *)q)->f18 = data_0211dee8;
-                            func_020b020c(q, o->f86, 0);
+                            UiText_SetMessage(q, o->f86, 0);
                         } else {
                             ((Part3 *)q)->f27 = 0;
-                            func_020b020c(q, o->f86, 0);
+                            UiText_SetMessage(q, o->f86, 0);
                         }
                         q->f8_27 = (o->f98_4 != 0);
                         switch (o->f88) {

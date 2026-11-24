@@ -1,6 +1,6 @@
 #include "types.h"
 extern s32 Text_IsControlCode();
-extern void func_0204a9a0();
+extern void Text_GetControlArgument();
 extern s32 Text_GetControlCode();
 extern s32 func_02085318();
 u32 func_02084d58(u32 n, u8 *s)
@@ -19,7 +19,7 @@ body:
         cur = (u8)(cur + func_02085318(s + i, z3));
         goto next2;
     }
-    func_0204a9a0(s + i);
+    Text_GetControlArgument(s + i);
     switch (Text_GetControlCode(s[i])) {
     case 0:
     case 1:

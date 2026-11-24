@@ -3,7 +3,7 @@
 typedef struct { u32 pad[2]; u32 pad2 : 22; u32 f : 1; u32 pad4 : 9; s16 x; s16 y; } B;
 
 extern B *UiElement_FindById(void *p, u32 i);
-extern void func_020b020c(B *b, u32 id, u32 z);
+extern void UiText_SetMessage(B *b, u32 id, u32 z);
 extern u32 func_020f5ff8(u32 a);
 extern void func_ov007_02136964(B *b, u32 a);
 
@@ -13,7 +13,7 @@ u32 func_ov007_02137468(u8 *p, void *l, u32 unused, u32 idx)
     B *a = UiElement_FindById(l, 5);
     B *b;
     B *c;
-    func_020b020c(a, (u16)(v + 0x2710), 0);
+    UiText_SetMessage(a, (u16)(v + 0x2710), 0);
     b = UiElement_FindById(l, 0x15);
     a->x = b->x;
     a->y = b->y;

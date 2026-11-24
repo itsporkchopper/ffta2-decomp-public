@@ -1,6 +1,6 @@
 #pragma opt_lifetimes off
 #include "types.h"
-extern u8 *func_020bca94(void);
+extern u8 *BattleSlot_GetArray(void);
 extern u32 BattleSlot_GetProperty(u8 *o, u32 k);
 extern u32 Unit_GetProperty(u8 *o, u32 m);
 static inline BOOL z(u8 *o) {
@@ -18,7 +18,7 @@ void func_020bc3bc(u16 val) {
     s32 b;
     s32 a;
     s32 zero;
-    p = func_020bca94();
+    p = BattleSlot_GetArray();
     i = 0;
     goto c1;
 b1:
@@ -38,7 +38,7 @@ n1:
     p += 0x48;
 c1:
     if (i < 0x12) goto b1;
-    p = func_020bca94();
+    p = BattleSlot_GetArray();
     i = zero = 0;
     goto c2;
 b2:

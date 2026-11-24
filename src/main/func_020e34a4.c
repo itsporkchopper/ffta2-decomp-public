@@ -2,7 +2,7 @@
 extern void func_020e33a0(s32, void *);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern void *func_020e501c(void *, s32, void *);
+extern void *ResourceLoad_Start(void *, s32, void *);
 extern void *func_020e51f0(void *, void *);
 extern void *func_020b1084(void *, void *, s32, void *);
 extern void *UiElement_FindById(void *, u32);
@@ -48,7 +48,7 @@ s32 func_020e34a4(O *o, u32 *m) {
         if (o->f7c == 4 && o->f84 == 0) o->f84 = 2;
         o->f80 = 1;
         MI_CpuFill8((u8 *)o + 0x94, 0, 0x2c);
-        o->fc8 = func_020e501c(&loc, 1, o);
+        o->fc8 = ResourceLoad_Start(&loc, 1, o);
         break;
     }
     case 7: {

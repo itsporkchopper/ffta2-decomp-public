@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern s32 Unit_GetProperty(void *o, s32 n);
-extern u8 *func_020bca94(void);
+extern u8 *BattleSlot_GetArray(void);
 extern void *BattleSlot_GetProperty(void *p, s32 n);
 extern s32 _s32_div_f(s32 a, s32 b);
 
@@ -20,7 +20,7 @@ u8 func_020b8dcc(void)
     s32 s9;
     s32 s10;
 
-    p = func_020bca94();
+    p = BattleSlot_GetArray();
     sum = 0;
     cnt = 0;
     i = 0;

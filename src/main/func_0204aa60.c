@@ -1,7 +1,7 @@
 #include "types.h"
 extern BOOL Text_IsControlCode(u32 v);
 extern BOOL Text_ControlCodeEquals(u32 v, s32 w);
-extern u32 func_0204a9a0(u8 *p);
+extern u32 Text_GetControlArgument(u8 *p);
 extern u8 *func_020fa2ac(u32 a, u32 *b);
 s32 func_0204aa60(u8 *s)
 {
@@ -14,7 +14,7 @@ body:
     if (Text_IsControlCode(c) == 0) {
         n++;
     } else if (Text_ControlCodeEquals(c, 10)) {
-        n += func_0204aa60(func_020fa2ac(func_0204a9a0(s + i), &x));
+        n += func_0204aa60(func_020fa2ac(Text_GetControlArgument(s + i), &x));
     } else if (Text_ControlCodeEquals(c, 11)) {
         n++;
     }

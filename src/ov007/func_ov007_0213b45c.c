@@ -83,8 +83,8 @@ extern void func_ov007_0213b2e4(void *, void *);
 extern u8 func_ov007_02136894(u32, void *, void *, u32);
 extern u32 Mem_AllocFromHeap(u32, u32, u32, u32);
 extern void Mem_Free(void *);
-extern void *func_020e501c(void *, u32, void *);
-extern void func_020e0efc(u32, u32, u32);
+extern void *ResourceLoad_Start(void *, u32, void *);
+extern void UiTextPanel_SetGroupOffset(u32, u32, u32);
 extern void UiTextPanel_Show(u32, u32, u32, u32);
 extern void func_ov007_0213b340(void *);
 extern void func_020b2574(void *, void *);
@@ -100,7 +100,7 @@ extern void func_ov007_0213afc8(void *);
 extern void func_020b3be0(void *, u32, u32, u32);
 extern void HitRects_Unregister(void *);
 extern void MenuWidget_CloseTree(void *);
-extern void func_020a2ae8(u32);
+extern void Sound_PlayMenuEffect(u32);
 extern void UiTextPanel_HideById(u32);
 extern void UiObj_Destroy(void *);
 extern void MenuWidget_Destroy(void *);
@@ -212,15 +212,15 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
             m[0].w = 5;
             cnt++;
         }
-        o->f400 = func_020e501c(m, cnt, o);
+        o->f400 = ResourceLoad_Start(m, cnt, o);
         if (o->f404 == 0) {
             o->f404 = o->f400;
         }
         break;
     }
     case 7: {
-        func_020e0efc(0, 0, 0);
-        func_020e0efc(2, 0, 0xad);
+        UiTextPanel_SetGroupOffset(0, 0, 0);
+        UiTextPanel_SetGroupOffset(2, 0, 0xad);
         if (o->f1d2 != 0xffff) {
             UiTextPanel_Show(0, o->f1d5, o->f1d2, 0);
         }
@@ -318,13 +318,13 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
             MenuWidget_CloseTree(o->f3fc);
         }
         if (o->f84 != 1 && !o->f2ec_3) {
-            func_020a2ae8(4);
+            Sound_PlayMenuEffect(4);
         }
         UiTextPanel_HideById(o->f1d5);
         break;
     case 6:
-        func_020e0efc(0, 0, 0);
-        func_020e0efc(2, 0, 0xad);
+        UiTextPanel_SetGroupOffset(0, 0, 0);
+        UiTextPanel_SetGroupOffset(2, 0, 0xad);
         o->f80_3 = 1;
         if (o->f80_4) {
             UiObj_Destroy(o);

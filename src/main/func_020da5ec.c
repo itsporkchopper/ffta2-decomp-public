@@ -2,7 +2,7 @@
 
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 extern const char data_0211dec4[];
-extern s32 func_0201fa04(void);
+extern s32 FileEntry_HasFreeSlot(void);
 extern void OS_SPrintf(char *, const char *, s32);
 extern s32 FileEntry_Open(char *);
 extern s32 FileEntry_GetSize(void);
@@ -19,7 +19,7 @@ void func_020da5ec(T *t, s32 a)
     s32 m, h, n;
 
 w1:
-    if (func_0201fa04() <= 0) {
+    if (FileEntry_HasFreeSlot() <= 0) {
         t->f0c(1);
         goto w1;
     }

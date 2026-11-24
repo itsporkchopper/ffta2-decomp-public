@@ -48,7 +48,7 @@ extern u32 Unit_GetProperty(u32, u32);
 extern u32 Unit_GetBattleSlotProperty(u32, u32);
 extern void func_02061300(void *, u32, u32);
 extern void func_0204af24(void *, void *);
-extern void func_0204ac60(void *, s32, void *);
+extern void Text_Concat(void *, s32, void *);
 extern void func_020a6b64(u32);
 extern void func_020a6e40(void *, s32, s32);
 extern void func_020a6f00(u32, u32, u32);
@@ -210,7 +210,7 @@ L7398:
             w.a.e = (u8 *)&w.w18;
             func_0204af24(w.buf34, &w.a);
             r9 = Msg_GetString(0x237b, 0, 0);
-            func_0204ac60(data_02130f0c, r9, w.buf34);
+            Text_Concat(data_02130f0c, r9, w.buf34);
             w.b.f8 = (u32)data_02130f0c;
             w.b.h0 = 0xb8 - (Text_GetLineWidth(data_02130f0c, 0) >> 1);
             data_02130510.f6d0 = func_02056fb4(&w.b);

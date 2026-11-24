@@ -32,7 +32,7 @@ extern void func_ov013_021359d4(void);
 extern void func_ov013_02136734(void *f);
 extern void func_ov013_0213563c(s32 a);
 extern void func_0201ddf0(void *self, void *f);
-extern void func_0201ddf8(void *self, void *f);
+extern void Task_SetPostCallback(void *self, void *f);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_ov013_02134024(void *self, s32 id);
 extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
@@ -43,7 +43,7 @@ extern void Wireless_SetPhase(s32 a);
 extern s32 Pad_GetPressed(void);
 extern s32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32 a);
-extern void func_020e0bfc(s32 a, s32 b);
+extern void UiTextPanel_SetNormalBrightnessById(s32 a, s32 b);
 extern s32 func_020574cc(void);
 extern void func_020539bc(s32 a, s32 b);
 extern void UiObj_SetVisible(s32 a, s32 b);
@@ -87,7 +87,7 @@ void func_ov013_02134100(Self *self)
     func_ov013_02136734(func_ov013_02132fc0);
     func_ov013_0213563c(0x400563);
     func_0201ddf0(self, func_ov013_02133f30);
-    func_0201ddf8(self, func_ov013_02133fa0);
+    Task_SetPostCallback(self, func_ov013_02133fa0);
     MI_CpuFill8(data_ov013_0213d1a0, 0, 0x40);
     MI_CpuFill8(gWirelessSendPacket, 0, 0x20);
     i = 0;
@@ -119,23 +119,23 @@ c0:
                 if (UiTextPanel_GetTouchStateById(1) == 3) r8 = 2;
             }
             if (r8 & 2) {
-                func_020e0bfc(1, 0);
+                UiTextPanel_SetNormalBrightnessById(1, 0);
                 data_02129a6b = 2;
             }
         }
         if (func_020574cc() == 1) {
-            func_020e0bfc(1, 0);
+            UiTextPanel_SetNormalBrightnessById(1, 0);
             data_02129a6b = 2;
         }
         if (data_02129a6b == 2) {
             if (data_ov013_0213d18e != 6 && data_ov013_0213d18e != 5 && data_ov013_0213d18e != 4) {
-                func_020e0bfc(1, 0);
+                UiTextPanel_SetNormalBrightnessById(1, 0);
                 data_ov013_0213d18e = 2;
             }
             break;
         } else if (data_ov013_0213d18c == 0 && GF.f8 >= 0x960) {
             data_ov013_0213d18e = 3;
-            func_020e0bfc(1, 0);
+            UiTextPanel_SetNormalBrightnessById(1, 0);
             break;
         }
         data_ov013_02138200++;
@@ -193,7 +193,7 @@ done:
         for (;;) { if (WH_GetSystemState() == 1) break; self->cb(1); }
     }
     func_0201ddf0(self, 0);
-    func_0201ddf8(self, 0);
+    Task_SetPostCallback(self, 0);
     if (WH_GetSystemState() == 2) func_ov013_021350f8();
     WirelessManager_Finalize();
     for (;;) { if (WH_GetSystemState() == 1) break; self->cb(1); }

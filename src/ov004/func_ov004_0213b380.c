@@ -34,7 +34,7 @@ extern Glob gAuction;
 extern Rec *func_020b1084(void *, void *, s32, void *);
 extern void UiObj_SetRect(Obj *, s32, s32, s32, s32);
 extern Item *UiElement_FindById(void *, s32);
-extern void func_020b3790(void *, void *);
+extern void UiList_SetItemDrawCallback(void *, void *);
 extern void func_020b4c24(void *, void *, s32, s32);
 extern void func_ov004_0213b1cc(Obj *);
 extern void func_ov004_0213b090(void);
@@ -76,7 +76,7 @@ L1: {
         UiObj_SetRect(o, r->f4, r->f6, r->f8, r->fa);
         it = UiElement_FindById(o->sub + 0, 0x15);
         o->f7c = it->f14;
-        func_020b3790(o->f7c, func_ov004_0213b090);
+        UiList_SetItemDrawCallback(o->f7c, func_ov004_0213b090);
         if (o->f7c != 0) *(s8 *)(o->f7c + 0xb9) = -1;
         if (o->f7c != 0) *(s8 *)(o->f7c + 0xb8) = -1;
         func_020b4c24(o->f7c, o->f80, 0xffff, 0);

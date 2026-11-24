@@ -11,7 +11,7 @@ extern void HitRects_Init(void *a);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void HitRects_Add(void *a, void *b, u32 c);
 extern void *UiElement_FindById(void *a, u32 b);
-extern void func_020b020c(void *a, u32 b, u32 c);
+extern void UiText_SetMessage(void *a, u32 b, u32 c);
 extern void HitRects_SetEnabled(void *a, u32 b);
 extern void HitRects_Register(void *a);
 extern void HitRects_Unregister(void *a);
@@ -34,7 +34,7 @@ u32 func_ov003_021365d4(u8 *o, u32 *ev)
         box[2] = ((Obj *)o)->f1c + ((Obj *)o)->f20;
         box[3] = ((Obj *)o)->f1e + ((Obj *)o)->f22;
         HitRects_Add(o + 0x7c, box, 4);
-        func_020b020c(UiElement_FindById(o + 0x24, 2), 0x23c9, 0);
+        UiText_SetMessage(UiElement_FindById(o + 0x24, 2), 0x23c9, 0);
         break;
     }
     case 5:

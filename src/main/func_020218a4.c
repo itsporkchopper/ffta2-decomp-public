@@ -13,7 +13,7 @@ extern struct {
 } data_02127d0c;
 extern u32 data_02127d14[][4];
 
-extern void func_020304b8(u32);
+extern void Mem_SetAllocMode(u32);
 extern void Mem_ResetAllocMode(void);
 extern u32 func_02027b58(u32, s32);
 
@@ -37,7 +37,7 @@ body:
         if (x == 0) {
             return 0;
         }
-        func_020304b8(6);
+        Mem_SetAllocMode(6);
         r = func_02027b58(x, n);
         Mem_ResetAllocMode();
         return r;

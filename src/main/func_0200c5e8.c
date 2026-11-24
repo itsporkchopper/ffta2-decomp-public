@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern s32 func_020106b0(u32);
-extern void func_0200c09c(u32, u32);
+extern void FS_NotifyArchiveAsyncEnd(u32, u32);
 
 void func_0200c5e8(u32 a)
 {
@@ -11,5 +11,5 @@ void func_0200c5e8(u32 a)
     } else {
         v = 0;
     }
-    func_0200c09c(a, v);
+    FS_NotifyArchiveAsyncEnd(a, v);
 }

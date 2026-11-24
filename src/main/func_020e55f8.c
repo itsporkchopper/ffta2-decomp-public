@@ -38,7 +38,7 @@ extern u32 Touch_GetFlags();
 extern u32 Touch_GetPos(u8 *a, u8 *b);
 extern void UiObj_HideTree(O *o);
 extern void UiObj_RequestDestroy(O *o);
-extern void func_020b27c4(u32 h, s32 v);
+extern void UiObj_SetDrawPriority(u32 h, s32 v);
 extern void func_020e552c(u32 h);
 extern BOOL func_020e5540(u32 h);
 extern void func_020e5560(u32 h);
@@ -55,8 +55,8 @@ extern void SndPlayer_Start(void *p, u32 v);
 extern void SndPlayer_FadeVolume(u32 a, u32 b, u32 c);
 extern const u32 data_0211b188[];
 extern u32 func_020a2aac(u32 v);
-extern void func_020a2ae8(u32 v);
-extern void func_020a2b0c(u32 v);
+extern void Sound_PlayMenuEffect(u32 v);
+extern void Sound_PlayBattleEffect(u32 v);
 extern void func_020a2b30(u32 v);
 extern void func_020a2b54(u32 v);
 extern void func_0208a49c(u32 a, u32 b, s32 c, u32 d);
@@ -165,7 +165,7 @@ top:
             a.o = o;
             o->tab[p->b0] = ((u32 (*)(A11 *))p->fn)(&a);
             if (o->tab[p->b0] != 0 && p->hc != 0)
-                func_020b27c4(o->tab[p->b0], (s16)(p->hc + 100));
+                UiObj_SetDrawPriority(o->tab[p->b0], (s16)(p->hc + 100));
         }
         r6 = 1;
         break;
@@ -254,8 +254,8 @@ top:
         r6 = 1;
         if (func_020a2aac(data_0211b188[idx]) != 0) {
             switch (idx) {
-            case 0: func_020a2ae8(lo); break;
-            case 1: func_020a2b0c(lo); break;
+            case 0: Sound_PlayMenuEffect(lo); break;
+            case 1: Sound_PlayBattleEffect(lo); break;
             case 2: func_020a2b30(lo); break;
             case 3: func_020a2b54(lo); break;
             }

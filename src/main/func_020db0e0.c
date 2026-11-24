@@ -2,11 +2,11 @@
 
 typedef struct { u8 pad[0xac]; s32 fac; } O;
 typedef struct { s32 f0; s32 f4; } Msg;
-extern struct { O *f0; } data_02131644;
+extern struct { O *f0; } gUiWindows;
 extern const char data_0211afe8[];
 extern void func_020e52fc(O *);
 extern void MI_CpuCopy8(s32, void *, s32);
-extern s32 func_020e501c(const char *, s32, O *);
+extern s32 ResourceLoad_Start(const char *, s32, O *);
 extern void func_020daff4(O *);
 extern void func_020e55f8(void);
 extern void ResourceLoad_RequestDestroy(s32);
@@ -18,8 +18,8 @@ s32 func_020db0e0(O *self, Msg *m)
     case 1:
         func_020e52fc(self);
         MI_CpuCopy8(m->f4, (u8 *)self + 0xb0, 8);
-        self->fac = func_020e501c(data_0211afe8, 1, self);
-        data_02131644.f0 = self;
+        self->fac = ResourceLoad_Start(data_0211afe8, 1, self);
+        gUiWindows.f0 = self;
         break;
     case 7:
         func_020daff4(self);
@@ -32,7 +32,7 @@ s32 func_020db0e0(O *self, Msg *m)
             ResourceLoad_RequestDestroy(self->fac);
             self->fac = 0;
         }
-        data_02131644.f0 = 0;
+        gUiWindows.f0 = 0;
         break;
     default:
         return Stub_ReturnZero(self, 0);

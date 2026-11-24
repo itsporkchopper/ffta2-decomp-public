@@ -27,8 +27,8 @@ typedef struct R { u16 h0, h2, h4, h6; } R;
 extern const u8 data_0211c39c[];
 extern T *UiTexture_FindByName(const void *p);
 extern R *UiTexture_GetRect(T *t, s32 i);
-extern s32 func_020a37dc(T *t, s32 z);
-extern s32 func_020a4e88(s32 v);
+extern s32 UiTexture_GetPaletteAddress(T *t, s32 z);
+extern s32 UiColor_Get(s32 v);
 extern s32 _s32_div_f(s32 a, s32 b);
 
 #define REG(a) (*(vu32 *)(a))
@@ -93,7 +93,7 @@ void func_020508f0(A *a)
         ys = y0 << 12;
         ye = (y0 + h) << 12;
         xe = (x0 + w) << 12;
-        G3_TexPlttBase(func_020a37dc(t, 0), t->b6);
+        G3_TexPlttBase(UiTexture_GetPaletteAddress(t, 0), t->b6);
         t1 = 4 - (w >> 1);
         t1 = (s16)t1;
         c = -2 - h;
@@ -133,7 +133,7 @@ void func_020508f0(A *a)
         }
     }
     W(0x40004a8, 0x20000000);
-    W(0x4000480, func_020a4e88(a->be));
+    W(0x4000480, UiColor_Get(a->be));
     W(0x4000500, 1);
     G3_Vtx(0, 0, -80);
     G3_Vtx(0, m, -80);
@@ -152,7 +152,7 @@ void func_020508f0(A *a)
     W(0x4000470, (u16)ya);
     W(0x4000470, 0);
     W(0x40004a4, 0x1f00c0);
-    W(0x4000480, func_020a4e88(a->bf));
+    W(0x4000480, UiColor_Get(a->bf));
     W(0x4000500, 1);
     G3_Vtx(0, 0, 0);
     G3_Vtx(0, d, 0);

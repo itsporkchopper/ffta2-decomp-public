@@ -10,11 +10,11 @@ extern void UnitActor_QueueAnimationByUnit(void *, s32, s32, s32, s32);
 extern s32 Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
 extern s32 Unit_GetDataProperty(void *, s32);
-extern void func_020a2b0c(s32);
+extern void Sound_PlayBattleEffect(s32);
 extern s32 func_02021c5c(s32);
 extern s32 func_02021c94(s32);
 extern void func_02027e44(s32);
-extern void func_0206e718(void *, s32);
+extern void UnitActor_SetVisibleByUnit(void *, s32);
 extern void UnitActor_QueueStateAnimationByUnit(s32, void *, s32);
 extern void func_02024948(s32, s32);
 extern s32 func_020249b8(s32);
@@ -39,7 +39,7 @@ c1:
         do {
             t->f0c(q);
         } while (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, p) == 0);
-        func_020a2b0c(Unit_GetDataProperty(p, 0x7d));
+        Sound_PlayBattleEffect(Unit_GetDataProperty(p, 0x7d));
         h = func_02021c5c(k);
         k = 1;
         do {
@@ -47,7 +47,7 @@ c1:
         } while (func_02021c94(h) == 0);
         t->f0c(0x1e);
         func_02027e44(h);
-        func_0206e718(p, 0);
+        UnitActor_SetVisibleByUnit(p, 0);
         return;
     case 1:
         flags = 1;
@@ -63,7 +63,7 @@ b3:
         t->f0c(flags);
 c3:
         if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, p) == 0) goto b3;
-        func_020a2b0c(Unit_GetDataProperty(p, 0x7d));
+        Sound_PlayBattleEffect(Unit_GetDataProperty(p, 0x7d));
         func_02024948(q, k);
         k = 1;
         goto c4;

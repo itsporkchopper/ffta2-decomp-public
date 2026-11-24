@@ -1,6 +1,6 @@
 #include "types.h"
 extern void func_0206d518(u32 a);
-extern void func_0206e718(u32 a, u32 b);
+extern void UnitActor_SetVisibleByUnit(u32 a, u32 b);
 #pragma opt_strength_reduction off
 void func_ov007_02139808(u8 *a, s32 b)
 {
@@ -12,7 +12,7 @@ body:
     {
         u32 p = *(u32 *)(a + i * 4 + 0x394);
         if (p != 0) {
-            func_0206e718(p, b != 0 ? 1 : 0);
+            UnitActor_SetVisibleByUnit(p, b != 0 ? 1 : 0);
         }
     }
     i++;

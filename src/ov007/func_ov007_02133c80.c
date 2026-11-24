@@ -40,18 +40,18 @@ extern u8 data_ov007_02142264[];
 extern H16 data_ov007_0214226c;
 extern u8 data_ov007_021428ac[];
 
-extern u32 func_020e501c(void *a, u32 b, void *c);
+extern u32 ResourceLoad_Start(void *a, u32 b, void *c);
 extern R *func_020b1084(void *a, u32 b, u32 c, void *d);
 extern void *UiElement_FindById(void *a, u32 b);
-extern void func_020afc78(void *a, u32 b, u32 c);
-extern void func_020b020c(void *a, u32 b, u32 c);
+extern void UiNumber_SetValue(void *a, u32 b, u32 c);
+extern void UiText_SetMessage(void *a, u32 b, u32 c);
 extern void UiObj_SetRect(S *a, s32 b, s32 c, u32 d, u32 e);
 extern void func_020b2574(S *a, void *b);
-extern void func_020b27c4(S *a, u32 b);
+extern void UiObj_SetDrawPriority(S *a, u32 b);
 extern void UiObj_ShowTree(S *a);
 extern u32 func_020e51f0(u32 a, void *b);
 extern void func_020dfe44(u32 a);
-extern void func_020e0efc(u32 a, u32 b, u32 c);
+extern void UiTextPanel_SetGroupOffset(u32 a, u32 b, u32 c);
 extern void UiObj_HideTree(S *a);
 extern void UiObj_Destroy(S *a);
 extern void func_020dff30(u32 a);
@@ -80,7 +80,7 @@ u32 func_ov007_02133c80(S *a, Msg *m)
             a->f88 = 1;
             flag--;
         }
-        a->f90 = func_020e501c(data_ov007_02142264, flag, a);
+        a->f90 = ResourceLoad_Start(data_ov007_02142264, flag, a);
         break;
     case 7:
         v = a->f8c;
@@ -89,19 +89,19 @@ u32 func_ov007_02133c80(S *a, Msg *m)
         } else {
             r = func_020b1084(a->sub, v, 0x10, a);
         }
-        func_020afc78(UiElement_FindById(a->sub, 0xd), 0, a->f85 + 1);
-        func_020afc78(UiElement_FindById(a->sub, 0xf), 0, a->f86);
-        func_020b020c(UiElement_FindById(a->sub, 0xc), (u16)(a->f84 + 0xfa0), 0);
+        UiNumber_SetValue(UiElement_FindById(a->sub, 0xd), 0, a->f85 + 1);
+        UiNumber_SetValue(UiElement_FindById(a->sub, 0xf), 0, a->f86);
+        UiText_SetMessage(UiElement_FindById(a->sub, 0xc), (u16)(a->f84 + 0xfa0), 0);
         UiObj_SetRect(a, r->s4, r->s6, r->u8, r->u10);
         buf = data_ov007_0214226c;
         func_020b2574(a, &buf);
-        func_020b27c4(a, 0x65);
+        UiObj_SetDrawPriority(a, 0x65);
         UiObj_ShowTree(a);
         if (a->f88 == 0) {
             data_0212f28c = func_020e51f0(a->f90, data_ov007_021428ac);
         }
         func_020dfe44(0);
-        func_020e0efc(2, 0, 0x2c);
+        UiTextPanel_SetGroupOffset(2, 0, 0x2c);
         break;
     case 5:
         a->b0 = 1;

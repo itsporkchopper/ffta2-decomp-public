@@ -26,13 +26,13 @@ typedef struct { u8 pad[5]; u8 b5; } Q;
 
 extern G gShop;
 extern void UiElement_SetVisibleWithChildren(u32 h, u32 v);
-extern void func_020b020c(W *w, u32 a, u32 b);
+extern void UiText_SetMessage(W *w, u32 a, u32 b);
 extern u32 func_02106e44(u32 a);
-extern u32 func_020a4e88(u32 a);
+extern u32 UiColor_Get(u32 a);
 extern void func_020b0460(W *w, u32 a);
 extern u32 func_020f151c(u32 a);
 extern u32 func_02106eec(u32 a);
-extern void func_020afc78(u32 h, u32 a, u32 b);
+extern void UiNumber_SetValue(u32 h, u32 a, u32 b);
 extern Q *func_020cb444(u32 a);
 extern u32 func_020a51d4(u32 a, u32 b);
 extern void func_020b0dd4(u32 h, u32 a, u32 b, u32 c);
@@ -73,21 +73,21 @@ u32 func_ov008_02136434(O *o, u32 r1, u32 r2, s32 idx)
         o->wa0->f |= 0x400000;
         UiElement_SetVisibleWithChildren(o->h98, 0);
     }
-    func_020b020c(o->wac, (u16)(v + 0x2af8), 0);
+    UiText_SetMessage(o->wac, (u16)(v + 0x2af8), 0);
     if (func_02106e44(v) != 0) {
         o->wac->f &= ~0x8000000;
-        func_020b0460(o->wac, func_020a4e88(0));
+        func_020b0460(o->wac, UiColor_Get(0));
     } else {
         o->wac->f |= 0x8000000;
-        func_020b0460(o->wac, func_020a4e88(0));
+        func_020b0460(o->wac, UiColor_Get(0));
     }
     t = (u8)func_020f151c(v);
     u = func_02106eec(v);
     UiElement_SetVisibleWithChildren(o->hc4, 0);
     UiElement_SetVisibleWithChildren(o->ha8, 1);
     UiElement_SetVisibleWithChildren(o->ha4, 1);
-    func_020afc78(o->ha8, 0, u);
-    func_020afc78(o->ha4, 0, t);
+    UiNumber_SetValue(o->ha8, 0, u);
+    UiNumber_SetValue(o->ha4, 0, t);
     switch (func_020cb444(v)->b5) {
     case 0:
     case 1:

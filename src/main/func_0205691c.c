@@ -9,7 +9,7 @@ extern void MI_CpuCopy8(void *s, void *d, s32 n);
 extern s32 func_020845c8(void);
 extern void func_020846c8(u32 c, u8 *buf, s32 a, u32 b);
 extern s32 Text_IsControlCode(u32 c);
-extern u32 func_0204a9a0(u8 *p);
+extern u32 Text_GetControlArgument(u8 *p);
 extern u32 Text_GetControlCode(u32 c);
 extern s32 func_02085318(u8 *p, s32 v);
 extern void func_020845a0(s32 v);
@@ -59,7 +59,7 @@ void func_0205691c(u8 *o, u8 p1, u8 p2, u8 *p3, u8 *p5)
         goto cond;
 body:
         if (Text_IsControlCode(p3[r5]) == 0) goto plain;
-        r4 = func_0204a9a0(p3 + r5);
+        r4 = Text_GetControlArgument(p3 + r5);
         switch (Text_GetControlCode(p3[r5])) {
         default:
             r5++;

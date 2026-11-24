@@ -4,7 +4,7 @@ typedef struct { u8 p[0x10]; u32 f10; } R;
 extern P gSystemDataTables[];
 extern P gSystemDataPendingRequests[];
 extern u32 data_02131444;
-extern u8 data_0211d4ec[];
+extern u8 gSystemDataPakPath[];
 extern R *func_020a4004(u32 a, u8 *b, u32 c, s32 d, s32 e, s32 f);
 void SystemData_LoadTable(u32 idx, s32 a)
 {
@@ -27,7 +27,7 @@ void SystemData_LoadTable(u32 idx, s32 a)
         }
     }
     {
-        R *r = func_020a4004(g, data_0211d4ec, n, t, 1, 1);
+        R *r = func_020a4004(g, gSystemDataPakPath, n, t, 1, 1);
         gSystemDataTables[n].v = r->f10;
         gSystemDataPendingRequests[n].v = (u32)r;
     }

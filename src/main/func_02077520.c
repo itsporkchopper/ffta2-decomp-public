@@ -98,7 +98,7 @@ extern void func_020670a8(u32);
 extern void func_02067010(u32);
 extern void func_020758d8(u8 *, void *, Rs *, s32, u32, u32, u32, u32, u32, u32, u32, u32, u32, void *, u32);
 extern s32 func_02071be8(Rs *, s32);
-extern s32 func_020709b0(Rs *, s32);
+extern s32 BattleResult_GetOutcomeFlags(Rs *, s32);
 extern s32 func_02076274(Rs *, s32);
 extern s32 func_020762ac(Rs *, s32);
 extern s32 func_020762e4(Rs *, s32);
@@ -130,8 +130,8 @@ extern s32 func_020967dc(s32);
 extern s32 func_0209648c(u32, u32, u32, u32, s32);
 extern void func_02066b14(s32);
 extern s32 func_020ac130(s32);
-extern void func_0206e718(s32, s32);
-extern void func_0206d858(s32, s32);
+extern void UnitActor_SetVisibleByUnit(s32, s32);
+extern void UnitActor_SetAlphaByUnit(s32, s32);
 extern s32 func_02047518(u16);
 extern s32 func_02066dc8(u32 *, s32);
 extern s32 func_020474c0(u16);
@@ -551,7 +551,7 @@ l78744:
         sc0 = (R *)((u8 *)sc0 + 0x38);
         r->n = r->n + 1;
     }
-    q.q144 = func_020709b0(res, r7);
+    q.q144 = BattleResult_GetOutcomeFlags(res, r7);
     if (p7 == 0) {
         if (func_02076274(res, r7) != 0 || func_020762ac(res, r7) != 0) {
             if (func_020762ac(res, r7) != 0) {
@@ -651,7 +651,7 @@ l78744:
         G8(0xc937) = 0;
         func_020758d8(g, sc0, res, r7, s8c, s88, 0, 0, p13 ? 0 : e->f38, r6, ((u16 *)sc0)[3], id, d->kind, p8, 1);
         func_02075690(p0, res, r7, e->f38, r6);
-        q.q148 = func_020709b0(res, r7);
+        q.q148 = BattleResult_GetOutcomeFlags(res, r7);
         r->n = r->n + 1;
         if (p13 != 0) e->f35 = 8; else e->f35 = 1;
     }
@@ -864,8 +864,8 @@ c79aa0:
                 hv = func_0209648c((u8)hv, 0x80, sc4[0], sc4[1], dirv);
                 func_02066b14(hv);
                 func_020ac130(hv);
-                func_0206e718(hv, 1);
-                func_0206d858(hv, 0);
+                UnitActor_SetVisibleByUnit(hv, 1);
+                UnitActor_SetAlphaByUnit(hv, 0);
                 r = func_0207b8dc(e, 0, 0);
                 r->f10 = hv;
                 r->dir = dirv;

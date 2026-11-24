@@ -81,7 +81,7 @@ extern u8 data_027e10b4[];
 extern u8 data_027e1274[];
 extern u8 data_027e1244[];
 extern u32 func_ov000_01ffcf68(void);
-extern BOOL func_020f97d8(void);
+extern BOOL DualScreen3D_IsEnabled(void);
 extern BOOL func_020f97e8(void);
 extern void G3_LoadMtx44(void *);
 extern void G3_LoadMtx43(void *);
@@ -107,7 +107,7 @@ void func_ov000_01ffbbf8(Src *p, u32 a1, Q *q, s32 v, s16 w0, u16 w1, s32 *a4, u
     r4->fc = p->f30 >> (4 - (p->f2c == 2));
     *(vu32 *)0x4000444 = 0;
     *(vu32 *)0x4000440 = 0;
-    if (func_020f97d8() && !func_020f97e8()) G3_LoadMtx44(data_027e10b4);
+    if (DualScreen3D_IsEnabled() && !func_020f97e8()) G3_LoadMtx44(data_027e10b4);
     else G3_LoadMtx44(data_027e1274);
     *(vu32 *)0x4000440 = 2;
     *(vu32 *)0x4000444 = 0;

@@ -11,8 +11,8 @@ extern u32 func_02093c0c(void);
 extern u32 func_02093c1c(void);
 extern void func_02085078(u32 a, u32 b, u32 c, void *d);
 extern E *UiElement_FindById(void *a, u32 b);
-extern void func_020b02dc(E *e, u32 a, u32 b);
-extern u32 func_0204b328(u32 a);
+extern void UiText_SetString(E *e, u32 a, u32 b);
+extern u32 Text_GetNextSegment(u32 a);
 extern void func_020b2574(void *o, const u8 *p);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ShowTree(void *o);
@@ -37,14 +37,14 @@ s32 func_0209c2c8(u8 *o, M *m)
         }
         r7 = buf[1];
         r8 = buf[2];
-        func_020b02dc(UiElement_FindById(o + 0x24, 0), r7, r8);
+        UiText_SetString(UiElement_FindById(o + 0x24, 0), r7, r8);
         i = 0;
         goto c1;
     b1:
         {
             E *e = UiElement_FindById(o + 0x24, tab.h[i]);
             e->f8 &= ~0x400000;
-            func_020b02dc(e, 0, 0);
+            UiText_SetString(e, 0, 0);
             i++;
         }
     c1:
@@ -55,11 +55,11 @@ s32 func_0209c2c8(u8 *o, M *m)
         b2:
             {
                 E *e;
-                r7 = func_0204b328(r7);
+                r7 = Text_GetNextSegment(r7);
                 e = UiElement_FindById(o + 0x24, tab.h[i]);
                 if (r7 == 0) goto done;
                 e->f8 |= 0x400000;
-                func_020b02dc(e, r7, r8);
+                UiText_SetString(e, r7, r8);
                 i++;
             }
         c2:

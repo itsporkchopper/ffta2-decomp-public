@@ -56,8 +56,8 @@ extern u32 func_02107120(void);
 extern P *func_020b1084(void *, u32, u32, void *);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern u8 *UiElement_FindById(void *, u32);
-extern void func_020b3790(void *, void *);
-extern u32 func_020b3968(void *);
+extern void UiList_SetItemDrawCallback(void *, void *);
+extern u32 UiList_GetVisibleRowCount(void *);
 extern void *Mem_AllocByCategory(u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 func_020a5278(void *, u32, u32);
@@ -65,21 +65,21 @@ extern void func_020b0c04(u32, u32);
 extern void func_020b4c24(void *, void *, u32, u32);
 extern void func_020b2574(void *, void *);
 extern void UiObj_ShowTree(void *);
-extern void func_020a2ae8(u32);
+extern void Sound_PlayMenuEffect(u32);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
 extern void func_020b472c(void *, u32, u32, u32, u32);
 extern void func_ov008_02136230(u32);
-extern void func_020e0efc(u32, u32, u32);
+extern void UiTextPanel_SetGroupOffset(u32, u32, u32);
 extern void UiTextPanel_Show(u32, u32, u32, u32);
 extern void func_020e0c78(u32, u32);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
 extern void UiTextPanel_HideById(u32);
 extern void Mem_FreeAny(void *);
-extern void func_020a2d04(u32);
+extern void UiTexture_Release(u32);
 extern s32 Stub_ReturnZero(void *, u32);
 extern s32 func_ov008_02136434(void);
 
@@ -117,7 +117,7 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
         if (o->x88 != 0) {
             *(u32 *)(o->x88 + 0xc4) |= 0x40;
         }
-        func_020b3790(o->x88, func_ov008_02136434);
+        UiList_SetItemDrawCallback(o->x88, func_ov008_02136434);
         x = o->x88;
         if (x != 0) {
             r4 = *(u8 **)(x + 0x7c);
@@ -139,7 +139,7 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
         o->hc8 = (u32)UiElement_FindById(r4 + 0x24, 0x21);
         o->hcc = (u32)UiElement_FindById(r4 + 0x24, 0x24);
         o->wc4->hi = 1;
-        o->b8c = func_020b3968(o->x88);
+        o->b8c = UiList_GetVisibleRowCount(o->x88);
         o->p90 = Mem_AllocByCategory(o->b8c * 4, 0);
         i = 0;
         goto c1;
@@ -158,7 +158,7 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
         tbl = data_ov008_02139a9c;
         func_020b2574(o, &tbl);
         UiObj_ShowTree(o);
-        func_020a2ae8(0xc);
+        Sound_PlayMenuEffect(0xc);
         break;
     }
     case 12: {
@@ -199,7 +199,7 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
             }
             gShop.p->f19d = v;
             func_ov008_02136230(o->f80);
-            func_020a2ae8(8);
+            Sound_PlayMenuEffect(8);
             break;
         }
         case 0x8001:
@@ -211,7 +211,7 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
         }
         break;
     case 3:
-        func_020e0efc(2, 0, 0xad);
+        UiTextPanel_SetGroupOffset(2, 0, 0xad);
         UiTextPanel_Show(1, 0x4a, 0x23de, 0);
         func_020e0c78(0x4a, 0);
         break;
@@ -232,7 +232,7 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
         if (i < o->b8c) goto b2;
         Mem_FreeAny(o->p90);
         o->p90 = 0;
-        func_020a2d04(o->p94);
+        UiTexture_Release(o->p94);
         break;
     }
     default:

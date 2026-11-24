@@ -11,7 +11,7 @@ extern s32 func_020da914(u8 *, s32);
 extern s32 func_0210ce84(void);
 extern void SaveData_SetFlag(s32, s32);
 extern void func_0210cec4(s32);
-extern void func_0201f558(s32);
+extern void Scene_SetSubmode(s32);
 extern s32 func_0210dca4(u8 *);
 extern void func_0201e544(s32);
 extern void func_020849c0(void);
@@ -40,29 +40,29 @@ void func_021129c8(u8 *o)
         break;
     case 1:
         func_0210cec4(0);
-        func_0201f558(0);
+        Scene_SetSubmode(0);
         r = 8;
         break;
     case 2:
         if (func_0210dca4(o) != 0) {
             func_0201e544(1);
-            func_0201f558(0);
+            Scene_SetSubmode(0);
             r = 9;
         } else {
-            func_0201f558(0);
+            Scene_SetSubmode(0);
             r = 2;
         }
         break;
     case 3:
         func_0210cec4(3);
-        func_0201f558(0);
+        Scene_SetSubmode(0);
         r = 8;
         break;
     case 4:
         func_020849c0();
         func_02093694();
         func_02101108(o);
-        func_0201f558(0);
+        Scene_SetSubmode(0);
         r = 9;
         break;
     case 6:

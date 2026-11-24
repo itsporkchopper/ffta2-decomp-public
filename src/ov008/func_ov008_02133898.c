@@ -34,7 +34,7 @@ typedef struct {
 } S;
 
 extern u8 *gShop;
-extern void func_020b020c(O *o, u32 a, u32 b);
+extern void UiText_SetMessage(O *o, u32 a, u32 b);
 extern void UiElement_SetVisibleWithChildren(u32 a, u32 b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_ov008_02133634(u32 p, u32 i);
@@ -55,7 +55,7 @@ u32 func_ov008_02133898(S *s, u32 a, u32 b, u32 idx)
 
     q = G + 0x334;
     e = q + idx * 0x30;
-    func_020b020c(s->o90, (u16)(*(u16 *)(q + idx * 0x30) + 0x5dc0), 0);
+    UiText_SetMessage(s->o90, (u16)(*(u16 *)(q + idx * 0x30) + 0x5dc0), 0);
     {u32 t = *(u16 *)(q + idx * 0x30); if (t == *(u16 *)(G + 0x18bc)) {
         s->o90->f27 = 1;
     } else {

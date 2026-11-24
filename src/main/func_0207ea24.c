@@ -10,7 +10,7 @@ typedef struct { u8 pad[0xc]; Y *f0c; } PP;
 
 extern X *func_0207b998(void *a);
 extern void func_020ed700(u32 a, u32 b, void *c, u32 d);
-extern void func_0206dc30(void);
+extern void Battle_ClearArrowCardInstances(void);
 extern V3 func_0204304c(void *buf, u32 a, float t);
 extern void func_0206dc48(s32 a, s32 b, s32 c, u32 d, u32 e, u32 f);
 extern void func_0206dc98(u32 a);
@@ -28,7 +28,7 @@ void func_0207ea24(S *s) {
 
     x = func_0207b998(((PP *)p)->f0c);
     func_020ed700(((PP *)p)->f0c->f38, x->f10, &w.buf, 0);
-    func_0206dc30();
+    Battle_ClearArrowCardInstances();
     cnt = 0;
     t = 0;
     goto cond;
@@ -48,6 +48,6 @@ cond:
     if (t < w.buf.lim) goto body;
     id = Unit_GetProperty(x->f10, 2) & 0xff;
     func_0207db8c(p, id, 0, 0);
-    func_0206dc30();
+    Battle_ClearArrowCardInstances();
     p->f28 &= ~4;
 }

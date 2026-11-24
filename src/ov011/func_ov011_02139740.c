@@ -56,7 +56,7 @@ typedef struct { u8 pad[8]; s32 idx; } Msg;
 
 extern void *PartyMenu_GetSelectedEntry(void *);
 extern void func_020a2b54(s32);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern void func_020f1f18(void *, void *);
 extern void func_ov011_02138abc(void *);
 extern void func_ov011_02138ecc(void *);
@@ -123,7 +123,7 @@ s32 func_ov011_02139740(Obj *o, Msg *m)
                     + (*(s16 *)(s + 0xa8) + *(s16 *)(s + 0xa2));
             }
             st->fl.mid = v;
-            func_020a2ae8(1);
+            Sound_PlayMenuEffect(1);
             e->f1 = 1;
             bank->cur = slot;
         }

@@ -39,7 +39,7 @@ extern s32 func_020b7c40(u8 *, u32, u32 *);
 extern void func_0208a780(void *, void *, s32, s32, void *);
 extern s32 func_ov011_02137674(s32 *, s32 *);
 extern u8 func_ov011_02137600(Self *);
-extern s32 func_020e0bfc(s32, s32);
+extern s32 UiTextPanel_SetNormalBrightnessById(s32, s32);
 
 s32 func_ov011_021376b0(Self *self0) {
     Tab *tab;
@@ -116,5 +116,5 @@ c2:
     if (k < tab->h2) goto b2;
 fin:
     x = tab->h2 <= 1 ? 0 : (x = 0, 1);
-    return func_020e0bfc(0x25, x);
+    return UiTextPanel_SetNormalBrightnessById(0x25, x);
 }

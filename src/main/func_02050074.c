@@ -17,8 +17,8 @@ typedef struct O {
 extern void func_02050748(O *o, s32 v);
 extern s32 func_0204efb4(void *p);
 extern void func_0204eabc(O *o);
-extern void func_0204ea48(O *o, s32 v);
-extern void func_0204ea60(O *o, s32 v);
+extern void Obj_SetUpdateEnabled(O *o, s32 v);
+extern void Obj_SetDrawEnabled(O *o, s32 v);
 
 s32 func_02050074(O *o)
 {
@@ -62,8 +62,8 @@ s32 func_02050074(O *o)
         func_02050748(o, 0);
         switch (o->f380) {
         case 0:
-            func_0204ea48(o, 0);
-            func_0204ea60(o, 0);
+            Obj_SetUpdateEnabled(o, 0);
+            Obj_SetDrawEnabled(o, 0);
             o->f1a4 = 5;
             break;
         case 1:
@@ -71,8 +71,8 @@ s32 func_02050074(O *o)
             o->f1a8 -= 0x300;
             if (o->f1a8 > 0xd6) break;
             o->f1a8 = 0;
-            func_0204ea48(o, 0);
-            func_0204ea60(o, 0);
+            Obj_SetUpdateEnabled(o, 0);
+            Obj_SetDrawEnabled(o, 0);
             o->f1a4 = 5;
             break;
         }

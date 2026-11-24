@@ -22,11 +22,11 @@ typedef struct {
 
 extern Ent *ItemData_GetRecord(u32 a);
 extern u32 Msg_GetString(u32 a, u32 b, u32 *c);
-extern void func_020b02dc(Obj *o, u32 h, u32 sz);
+extern void UiText_SetString(Obj *o, u32 h, u32 sz);
 extern s32 func_0204aa60(u32 h);
-extern u32 func_0204b328(u32 h);
+extern u32 Text_GetNextSegment(u32 h);
 extern void Text_Copy(u8 *d, u32 s);
-extern void func_0204ac60(u8 *d, u8 *s, u32 t);
+extern void Text_Concat(u8 *d, u8 *s, u32 t);
 extern BOOL func_02048a78(u32 id);
 
 void func_0210ad1c(u32 base, u32 incoming_h, u32 id, u8 *dst)
@@ -63,17 +63,17 @@ initial_loop_test:
     }
     h = Msg_GetString((u16)(id + 0x9858), 0, &sz);
     p->f18 = base;
-    func_020b02dc(p, h, sz);
+    UiText_SetString(p, h, sz);
     p->f8 |= 0x400000;
     if (h != 0) base += (u32)func_0204aa60(h) << 6;
-    if (h != 0) h = func_0204b328(h);
+    if (h != 0) h = Text_GetNextSegment(h);
     b->f18 = base;
-    func_020b02dc(b, h, 0);
+    UiText_SetString(b, h, 0);
     b->f8 |= 0x400000;
     if (h != 0) base += (u32)func_0204aa60(h) << 6;
-    if (h != 0) h = func_0204b328(h);
+    if (h != 0) h = Text_GetNextSegment(h);
     d->f18 = base;
-    func_020b02dc(d, h, 0);
+    UiText_SetString(d, h, 0);
     d->f8 |= 0x400000;
     if (id != 0 && e != 0) {
         x = Msg_GetString((u16)(e->h0 + 0x4662), 0, &sz);
@@ -81,33 +81,33 @@ initial_loop_test:
         if (func_02048a78(id) != 0) {
             if (e->b24 == 1) {
                 x = Msg_GetString(0x4661, 0, &sz);
-                func_0204ac60(dst, dst, x);
+                Text_Concat(dst, dst, x);
             } else {
                 x = Msg_GetString(0x4660, 0, &sz);
-                func_0204ac60(dst, dst, x);
+                Text_Concat(dst, dst, x);
             }
         }
         if (e->b4 != 0) {
             x = Msg_GetString(0x465f, 0, &sz);
-            func_0204ac60(dst, dst, x);
+            Text_Concat(dst, dst, x);
             x = Msg_GetString((u16)(e->b4 + 0x46bc), 0, &sz);
-            func_0204ac60(dst, dst, x);
+            Text_Concat(dst, dst, x);
         }
         if (e->b12 != 0) {
             h = Msg_GetString((u16)(e->b12 + 0x46c4), 0, &sz);
-            func_020b02dc(d, h, sz);
+            UiText_SetString(d, h, sz);
         }
         if (h != 0) base += (u32)func_0204aa60(h) << 6;
         c->f18 = base;
-        func_020b02dc(c, dst, sz);
+        UiText_SetString(c, dst, sz);
     } else {
         if (id >= 0x19c && id < 0x1af) ok = 1; else ok = 0;
         if (ok != 0) {
             if (h != 0) base += (u32)func_0204aa60(h) << 6;
             c->f18 = base;
-            func_020b02dc(c, Msg_GetString(0x4686, 0, &sz), sz);
+            UiText_SetString(c, Msg_GetString(0x4686, 0, &sz), sz);
         } else {
-            func_020b02dc(c, 0, 0);
+            UiText_SetString(c, 0, 0);
         }
     }
     c->f8 |= 0x400000;

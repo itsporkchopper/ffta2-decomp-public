@@ -28,7 +28,7 @@ extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *x, u8 *y);
 extern s32 func_020ca90c(s32 a, u32 x, u32 y);
 extern s32 HitRects_FindAt(s32 h, u32 x, u32 y, s32 z);
-extern void func_020a2ae8(s32 n);
+extern void Sound_PlayMenuEffect(s32 n);
 extern void Obj_SetCurrentById(s32 n);
 extern void HitRects_Register(s32 h);
 extern void HitRects_Unregister(s32 h);
@@ -94,7 +94,7 @@ s32 func_0204efb4(M *pp)
             break;
         case 14:
             if (e->f4 != 0xff && p->cbd4(p->ow, e->f6, e->f7) != 0) {
-                func_020a2ae8(e->f4 + 0x11);
+                Sound_PlayMenuEffect(e->f4 + 0x11);
                 e->f4 = 0xff;
             }
             break;
@@ -192,7 +192,7 @@ s32 func_0204efb4(M *pp)
                         ow->f1a4 = (q->sel > q->s6) ? 0xa : 0xb;
                         q->s4 = -1;
                         k = 0;
-                        func_020a2ae8(8);
+                        Sound_PlayMenuEffect(8);
                     }
                 } else if (t & 2) {
                     r = HitRects_FindAt(ow->f19c, xy[1], xy[0], 1);
@@ -213,21 +213,21 @@ s32 func_0204efb4(M *pp)
                 ow->f19c = 0;
                 ow->f1a4 = 7;
                 if (ow->b9 == 0) {
-                    func_020a2ae8(1);
+                    Sound_PlayMenuEffect(1);
                     *(u32 *)((u8 *)ow + 0x270) |= 0x40;
                 }
                 p->state = 4;
                 break;
             }
             ow->f1a4 = 8;
-            if (ow->b9 == 0) func_020a2ae8(10);
+            if (ow->b9 == 0) Sound_PlayMenuEffect(10);
         } else if (k & 2) {
             if (p->b2 == 0) {
                 HitRects_Unregister(ow->f19c);
                 ow->f19c = 0;
                 ow->f1a4 = 9;
                 if (ow->b10 == 0) {
-                    func_020a2ae8(4);
+                    Sound_PlayMenuEffect(4);
                     if (ow->fc == 1) *(u32 *)((u8 *)ow + 0x270) |= 0x40;
                 }
                 p->state = 4;
@@ -240,14 +240,14 @@ s32 func_0204efb4(M *pp)
             q->sel = r - 1;
             q->s6 = ((volatile Q *)q)->sel;
             q->s4 = q->s6;
-            func_020a2ae8(8);
+            Sound_PlayMenuEffect(8);
             ow->f1a4 = 10;
         } else if (k & 0x80) {
             if (q->sel == q->n - 1) q->sel = 0;
             else q->sel = q->sel + 1;
             q->s6 = q->sel;
             q->s4 = q->s6;
-            func_020a2ae8(8);
+            Sound_PlayMenuEffect(8);
             ow->f1a4 = 11;
         } else if (k & 0x20) {
             ow->f1a4 = 12;

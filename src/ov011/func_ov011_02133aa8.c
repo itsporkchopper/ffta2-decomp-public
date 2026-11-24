@@ -20,7 +20,7 @@ extern s32 func_ov011_021339a0(Self *);
 extern s32 func_ov011_021339c4(Self *);
 extern s32 func_ov011_02133a04(Self *);
 extern s32 func_ov011_02133a44(Self *);
-extern s32 func_0205395c(s32);
+extern s32 Obj_IsCurrentById(s32);
 extern void Obj_SetCurrentById(s32);
 extern s32 func_020956f4(void);
 extern void UiTextPanel_Show(s32, s32, s32, s32);
@@ -28,7 +28,7 @@ extern void func_020a0798(s32);
 extern void func_020a0670(s32);
 extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
 extern s32 PartyMenu_PollWindowInput(void *, void *, s32, u32);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern void func_ov011_02140d58(void *);
 extern s32 Stub_ReturnZero(void *, s32);
 
@@ -59,7 +59,7 @@ s32 func_ov011_02133aa8(Self *self, u32 *msg) {
             break;
         case 7:
             if (self->obj[0][2] == 0x10) {
-                if (func_0205395c(self->h) == 0) {
+                if (Obj_IsCurrentById(self->h) == 0) {
                     Obj_SetCurrentById(self->h);
                 }
                 self->st = 1;
@@ -91,7 +91,7 @@ s32 func_ov011_02133aa8(Self *self, u32 *msg) {
             break;
         case 9:
             self->h84 = func_ov011_0213f1fc(0xcb76, &self->w59c, 0, 1, 0);
-            func_020a2ae8(0xb);
+            Sound_PlayMenuEffect(0xb);
             self->st = 0xa;
             break;
         case 10:

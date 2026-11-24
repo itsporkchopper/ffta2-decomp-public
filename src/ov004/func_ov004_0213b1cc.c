@@ -31,8 +31,8 @@ typedef struct {
 extern void *UiElement_FindById(void *, s32);
 extern Flags *func_020e89a0(void);
 extern void *Msg_GetString(u16, s32, s32 *);
-extern void func_020b02dc(void *, void *, s32);
-extern void *func_0204b328(void *);
+extern void UiText_SetString(void *, void *, s32);
+extern void *Text_GetNextSegment(void *);
 
 void func_ov004_0213b1cc(Obj *o)
 {
@@ -62,9 +62,9 @@ void func_ov004_0213b1cc(Obj *o)
     i = 0;
     goto cond;
 body:
-    func_020b02dc(items[i], h, out);
+    UiText_SetString(items[i], h, out);
     if (h != 0) {
-        h = func_0204b328(h);
+        h = Text_GetNextSegment(h);
     }
     i++;
 cond:

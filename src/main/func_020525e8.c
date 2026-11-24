@@ -5,7 +5,7 @@
 
 extern u32 *func_02053b38(void);
 extern u8 *UiTexture_FindByName(const void *p);
-extern u32 func_020a37dc(u8 *t, s32 z);
+extern u32 UiTexture_GetPaletteAddress(u8 *t, s32 z);
 extern void func_0204e4ac(void *o, s32 a);
 extern void func_02050890(void *a, void *o);
 extern void func_020508f0(void *a);
@@ -89,7 +89,7 @@ void func_020525e8(u8 *o)
         vu32 *q;
         tx = UiTexture_FindByName(data_0211c3a8);
         t6 = tx[6]; t10 = tx[0x10]; t38 = *(u32 *)(tx + 0x38); t11 = tx[0x11];
-        ang = func_020a37dc(tx, 0);
+        ang = UiTexture_GetPaletteAddress(tx, 0);
         R(0x40004a8) = TEXP(t6, t38, t10, t11);
         R(0x40004a4) = 0x1b1f00c0;
         R(0x40004ac) = ang >> (4 - (t6 == 2));
@@ -119,7 +119,7 @@ c1:
         vu32 *q;
         tx = UiTexture_FindByName(data_0211c3b4);
         t6 = tx[6]; t10 = tx[0x10]; t38 = *(u32 *)(tx + 0x38); t11 = tx[0x11]; t12 = *(u16 *)(tx + 0x12);
-        ang = func_020a37dc(tx, 0);
+        ang = UiTexture_GetPaletteAddress(tx, 0);
         ang += t12;
         R(0x40004a8) = TEXP(t6, t38, t10, t11);
         R(0x40004a4) = 0x1b1f00c0;

@@ -10,7 +10,7 @@ extern s32 func_020a25e8(s32 a);
 extern void func_020a25c4(void);
 extern s32 func_020a5268(void);
 extern void TransferQueue_Push(s32 a, s32 b, s32 c, s32 d);
-extern s32 func_020836e8(s32 a, s32 b);
+extern s32 GraphicsTransferQueue_ContainsTransfer(s32 a, s32 b);
 extern void func_020a5000(s32 a);
 extern s32 func_020a4ebc(u32 a);
 extern void func_020a4ed4(s32 a, s32 b);
@@ -39,7 +39,7 @@ c1:
     TransferQueue_Push(1, s->f10c, func_020a5268(), 0x60);
     do {
         o->wait(1);
-    } while (func_020836e8(func_020a5268(), s->f10c) != 0);
+    } while (GraphicsTransferQueue_ContainsTransfer(func_020a5268(), s->f10c) != 0);
     func_020a5000(3);
     Battle_GetContext()->b--;
 top:
@@ -63,7 +63,7 @@ c2:
         TransferQueue_Push(0, n->f10, r7, n->f1e);
         do {
             o->wait(1);
-        } while (func_020836e8(r7, n->f10) != 0);
+        } while (GraphicsTransferQueue_ContainsTransfer(r7, n->f10) != 0);
         func_020a5000(r6);
         Mem_Free(r7);
         Battle_GetContext()->b--;

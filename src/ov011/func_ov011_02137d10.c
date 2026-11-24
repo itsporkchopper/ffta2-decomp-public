@@ -30,7 +30,7 @@ typedef struct {
     s32 w8;
 } Arg;
 
-extern s32 func_020e115c(void);
+extern s32 HelpWindow_IsClosed(void);
 extern u8 func_ov011_0213dcd8(Rec *, s32, u32, s32, s32);
 extern s32 func_0208ac10(void);
 extern Obj *UiElement_FindById(void *, s32);
@@ -42,7 +42,7 @@ s32 func_ov011_02137d10(Self *self, Arg *arg) {
         r = 0;
     }
     if (self->rec->f0) {
-        if (func_020e115c() != 0) {
+        if (HelpWindow_IsClosed() != 0) {
             r = 1;
         }
     }

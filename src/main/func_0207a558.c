@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
-extern s32 func_0205d570(u8 *, u32, u32);
+extern s32 UnitActor_FindUnitAtTile(u8 *, u32, u32);
 
 s32 func_0207a558(u8 *a, s32 key, s32 *arr, s32 unused, s32 pdx, s32 pdy)
 {
@@ -13,7 +13,7 @@ s32 func_0207a558(u8 *a, s32 key, s32 *arr, s32 unused, s32 pdx, s32 pdy)
     s32 add;
     s32 t;
     for (;;) {
-        r = func_0205d570(a + 0x1b8 + 0x9c00, (u8)x, (u8)y);
+        r = UnitActor_FindUnitAtTile(a + 0x1b8 + 0x9c00, (u8)x, (u8)y);
         if (r == 0) break;
         if (r != key) {
             add = 1;

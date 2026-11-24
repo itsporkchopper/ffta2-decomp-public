@@ -1,13 +1,13 @@
 #include "types.h"
 extern void func_01ff9218(void *, const void *, ...);
-extern void *func_020bca88(void);
+extern void *Battle_GetUnitTable(void);
 extern u32 Unit_GetBattleSlotProperty(void *, u32);
 extern const u8 data_0211c4f4[];
 s32 func_02068bb0(u8 *self)
 {
     u32 sc, s8;
     void *s4;
-    void **tab = func_020bca88();
+    void **tab = Battle_GetUnitTable();
     s32 i;
     func_01ff9218(self, data_0211c4f4, &s4, &sc, &s8);
     *(void **)(self + 0x208) = 0;

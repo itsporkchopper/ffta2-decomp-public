@@ -56,7 +56,7 @@ extern void func_02063e1c(O *, u32);
 extern W *Task_Create(u32, u32, u32, u32);
 extern u16 func_02059280(O *);
 extern u8 UnitActor_GetDirection(O *);
-extern void func_020a2b0c(u32);
+extern void Sound_PlayBattleEffect(u32);
 extern void Task_Pause(u32);
 extern void Task_Resume(u32);
 extern void UnitActor_SetPaletteUpdatesEnabled(O *, u32);
@@ -178,7 +178,7 @@ body:
             t->h14 = t->h14 - 1;
             return;
         }
-        func_020a2b0c(t->h16_);
+        Sound_PlayBattleEffect(t->h16_);
         break;
     case 10:
         if (t->b14 != 0) {

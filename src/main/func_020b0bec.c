@@ -16,9 +16,9 @@ typedef struct {
     u16 h1e;
 } O;
 
-extern u32 func_020a4e88(u32 a);
+extern u32 UiColor_Get(u32 a);
 
 void func_020b0bec(O *o, u32 v)
 {
-    o->h1e = func_020a4e88(v);
+    o->h1e = UiColor_Get(v);
 }

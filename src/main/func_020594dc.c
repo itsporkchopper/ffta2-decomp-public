@@ -6,7 +6,7 @@ typedef struct O { u8 pad[0x74]; N *f74; } O;
 typedef struct { u8 pad[0x2000]; u8 pad2[0x5a8]; O *f5a8; u8 pad3[4]; N **f5b0; } W;
 
 extern void func_02063e1c(O *, u32);
-extern void func_0203f438(I *, u32);
+extern void SpriteAnim_SetFrame(I *, u32);
 
 #pragma opt_common_subs off
 void func_020594dc(W *w, u32 v)
@@ -21,7 +21,7 @@ void func_020594dc(W *w, u32 v)
     goto cond;
 body:
     if (w->f5b0[i] != 0) {
-        func_0203f438(w->f5b0[i]->p10, t);
+        SpriteAnim_SetFrame(w->f5b0[i]->p10, t);
     }
     i++;
 cond:

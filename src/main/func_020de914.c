@@ -19,8 +19,8 @@ typedef struct Obj {
 extern const u8 data_0211e0d0[];
 
 extern void *UiElement_FindById(void *p, s32 n);
-extern void func_020b02dc(void *p, const void *t, s32 z);
-extern void func_020b020c(void *p, u32 a, s32 z);
+extern void UiText_SetString(void *p, const void *t, s32 z);
+extern void UiText_SetMessage(void *p, u32 a, s32 z);
 extern void func_020de63c(Obj *o, s32 a, void *p);
 extern void UiImage_SetPaletteIndex(void *p, s32 v);
 extern void func_020de878(Obj *o, s32 v);
@@ -38,9 +38,9 @@ s32 func_020de914(Obj *o, s32 a1, u8 a2, u32 a3)
     if (a3 == 0x23dd) o->f88_20 = 1;
     h = UiElement_FindById(o->f24, 2);
     if ((u16)(a3 + 0x22 + 0xdc00) <= 1) {
-        func_020b02dc(h, data_0211e0d0, 0);
+        UiText_SetString(h, data_0211e0d0, 0);
     } else {
-        func_020b020c(h, a3, 0);
+        UiText_SetMessage(h, a3, 0);
     }
     func_020de63c(o, a2, h);
     if (a3 == 0x23ca || a3 == 0x2339) {

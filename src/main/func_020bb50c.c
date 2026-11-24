@@ -1,5 +1,5 @@
 #include "types.h"
-extern u8 *func_020bd280(void);
+extern u8 *UnitRoster_GetArray(void);
 extern u32 Unit_GetProperty(u8 *o, u32 m);
 extern u32 Unit_TestFlagSafe(u8 *o, u32 k);
 extern s32 func_020bb4e0(u32 *a, u32 *b);
@@ -24,7 +24,7 @@ s32 func_020bb50c(u32 *out, s32 max, s32 mode) {
     s32 n;
     s32 a;
     s32 b;
-    o = func_020bd280();
+    o = UnitRoster_GetArray();
     n = 0;
     i = 0;
     goto cond;

@@ -25,7 +25,7 @@ typedef struct Gl {
     Obj *f18;
 } Gl;
 
-extern Gl data_02131644;
+extern Gl gUiWindows;
 extern void *data_0212f28c;
 extern Tbl data_0211b094;
 
@@ -48,7 +48,7 @@ s32 func_020de4e8(Obj *self, s32 *msg)
         } else {
             r = func_020b1084(self->f24, g, 6, self);
         }
-        data_02131644.f18 = self;
+        gUiWindows.f18 = self;
         self->f7e = 0;
         UiObj_SetRect(self, r->f4, r->f6, r->f8, r->fa);
         t = data_0211b094;
@@ -67,7 +67,7 @@ s32 func_020de4e8(Obj *self, s32 *msg)
         self->f7c = 6;
         break;
     case 2:
-        data_02131644.f18 = 0;
+        gUiWindows.f18 = 0;
         break;
     default:
         return Stub_ReturnZero(self, 0);

@@ -2,7 +2,7 @@
 typedef struct { u8 valid; u8 pad[3]; u32 flags; u32 w8; } B;
 typedef struct { u8 b0; u8 b1; } S;
 extern u8 *Battle_GetContext(void);
-extern s32 func_0205d570(void *, u8, u8);
+extern s32 UnitActor_FindUnitAtTile(void *, u8, u8);
 extern s32 func_02065fb4();
 extern s32 Unit_GetProperty();
 extern s32 func_02061d90();
@@ -33,7 +33,7 @@ BOOL func_020928bc(B *a, B *b, s32 c, s32 d, s32 x, s32 y, S *s, u32 fl)
         if (a->flags & 0x200) {
             if (s->b1 != 4) return 0;
         }
-        h = func_0205d570(Battle_GetContext() + 0x1b8 + 0x9c00, x, y);
+        h = UnitActor_FindUnitAtTile(Battle_GetContext() + 0x1b8 + 0x9c00, x, y);
         if (h != 0) {
             if (func_02065fb4() != 0) return 0;
             if (bit(h, 0x20)) return 0;
@@ -67,7 +67,7 @@ BOOL func_020928bc(B *a, B *b, s32 c, s32 d, s32 x, s32 y, S *s, u32 fl)
         if (loc.flags & 8) return 0;
         h = func_020428e0(s, &loc);
         if ((u32)h > (u32)sb) return 0;
-        h2 = func_0205d570(Battle_GetContext() + 0x1b8 + 0x9c00, c, k);
+        h2 = UnitActor_FindUnitAtTile(Battle_GetContext() + 0x1b8 + 0x9c00, c, k);
         if (h2 != 0) {
             if (func_02065fb4() != 0) return 0;
             q1 = bit(h2, 1) ? 1 : 0;
@@ -81,7 +81,7 @@ one:
         return 1;
     case 2:
         if (a->flags & 8) return 0;
-        h = func_0205d570(Battle_GetContext() + 0x1b8 + 0x9c00, x, y);
+        h = UnitActor_FindUnitAtTile(Battle_GetContext() + 0x1b8 + 0x9c00, x, y);
         if (h != 0) {
             if (func_02065fb4() != 0) return 0;
         }

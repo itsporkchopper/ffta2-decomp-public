@@ -56,14 +56,14 @@ extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 SystemData_GetTable(s32 v);
 extern void func_0210c044(void *out, s32 a, void *buf, void *buf2, void *p);
-extern s32 func_020e501c(void *tbl, s32 n, void *o);
+extern s32 ResourceLoad_Start(void *tbl, s32 n, void *o);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, s32 c, s32 d);
 extern void *func_020e51f0(void *a, const void *b);
 extern void UiObj_ShowTree(void *o);
 extern void *func_0210b5a8(s32 a, void *b, s32 c);
 extern void *func_0210bca4(s32 a, void *b, s32 c, void *d, s32 e);
 extern void *func_0210c00c(u32 a, s32 b);
-extern void func_020e0efc(s32 a, s32 b, s32 c);
+extern void UiTextPanel_SetGroupOffset(s32 a, s32 b, s32 c);
 extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
 extern void UiTextPanel_HideById(s32 a);
 extern void func_0210cc84(void *p);
@@ -79,7 +79,7 @@ extern s32 HitRects_FindAt(void *p, u32 a, u32 b, s32 c);
 extern void func_0210b1d8(void *o, u32 v);
 extern void func_0210b8fc(void *o, void *row);
 extern void func_0210c2a0(void *o);
-extern void func_020a2ae8(s32 v);
+extern void Sound_PlayMenuEffect(s32 v);
 extern s32 UiTextPanel_GetTouchStateById(s32 v);
 extern void func_0210b9c8(void *p);
 extern s32 func_0210bd5c(void *p);
@@ -152,7 +152,7 @@ u32 func_0210c2d0(O *o, Msg *m)
         rp = &t[n];
         rp->a = 0xb; rp->b = 0xff; rp->c = 8;
         n = ++F(o, 0x409, u8);
-        F(o, 0x450, s32) = func_020e501c(t, n, o);
+        F(o, 0x450, s32) = ResourceLoad_Start(t, n, o);
         UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
         break;
     }
@@ -180,8 +180,8 @@ u32 func_0210c2d0(O *o, Msg *m)
         }
         F(o, 0x400, void *) = func_0210c00c(v, F(o, 0x404, s32));
         if (o != 0) o->f78 &= ~0x80;
-        func_020e0efc(0, 0, 0);
-        func_020e0efc(2, 0, 0xb0);
+        UiTextPanel_SetGroupOffset(0, 0, 0);
+        UiTextPanel_SetGroupOffset(2, 0, 0xb0);
         UiTextPanel_Show(0, F(o, 0x408, u8), (s32)abs_000023de, 0);
         break;
     }
@@ -260,7 +260,7 @@ u32 func_0210c2d0(O *o, Msg *m)
                 if (F(o, 0x3fc, void *) != 0) func_0210b8fc(F(o, 0x3fc, void *), &o->rows[o->h376]);
                 func_0210c2a0(o);
                 F(o, 0x85, u8) = 3;
-                func_020a2ae8(8);
+                Sound_PlayMenuEffect(8);
                 break;
             }
         }
@@ -270,7 +270,7 @@ u32 func_0210c2d0(O *o, Msg *m)
             }
             if (a & 2) {
                 F(o, 0x85, u8) = 2;
-                func_020a2ae8(4);
+                Sound_PlayMenuEffect(4);
             }
         } else {
             if (F(o, 0x85, u8) == 0) func_0210b9c8(F(o, 0x3fc, void *));

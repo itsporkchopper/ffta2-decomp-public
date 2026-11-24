@@ -91,7 +91,7 @@ extern void func_ov011_0213d3b8(G *, s32);
 extern void func_0210a9d0(s32);
 extern void func_0210a9e0(s32, s32);
 extern void func_020e6328(s32);
-extern void func_020e0efc(s32, s32, s32);
+extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void func_0208a55c(s32, s32, s32);
 extern void func_020e02b8(s32);
 extern s32 func_0208a5bc(void);
@@ -103,20 +103,20 @@ extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
 extern s32 PartyMenu_PollWindowInput(void *, s32, s32, s32);
 extern void UiTextPanel_HideById(s32);
 extern void Obj_RequestCloseById(s32);
-extern s32 func_020e115c(void);
-extern void func_020a2ae8(s32);
+extern s32 HelpWindow_IsClosed(void);
+extern void Sound_PlayMenuEffect(s32);
 extern void func_ov011_0213dcd8(G *, s32, s32, s32, s32);
-extern s32 func_020e1190(void);
+extern s32 HelpWindow_IsReady(void);
 extern void func_ov011_0213e7fc(G *, void *);
 extern void func_020a06e4(s32, s32);
 extern void Obj_DestroyById(void *);
-extern void func_020e10c8(void);
+extern void HelpWindow_RequestClose(void);
 extern s32 func_02101b84(void);
 extern s32 func_02112334(void);
 extern void func_0208ac20(s32);
 extern s32 func_ov011_0213fe90(G *, s32, s32, s32);
-extern s32 func_020e0cf0(s32);
-extern s32 func_020e113c(void);
+extern s32 UiTextPanel_GetStateById(s32);
+extern s32 HelpWindow_IsCreated(void);
 extern void func_ov011_0213d2fc(G *);
 extern s32 func_ov011_0213d340(G *);
 extern void func_ov011_0213ead8(G *);
@@ -265,7 +265,7 @@ void func_ov011_0214158c(Task *task) {
             func_0210a9d0(0);
             func_0210a9e0(0, -14);
             func_020e6328(0);
-            func_020e0efc(0, 0, -32);
+            UiTextPanel_SetGroupOffset(0, 0, -32);
             func_ov011_0213d3b8(g, 0);
         }
         func_0208a55c(0x30, 0x10, 0);
@@ -314,8 +314,8 @@ void func_ov011_0214158c(Task *task) {
         task->st = 0xb;
         return;
     case 12:
-        if (func_020e115c() == 0) return;
-        func_020a2ae8(0xb);
+        if (HelpWindow_IsClosed() == 0) return;
+        Sound_PlayMenuEffect(0xb);
         g->fd0 = func_ov011_0213f1fc(0xcb75, 0, 0, 1, 0);
         task->st = 0xd;
         return;
@@ -325,7 +325,7 @@ void func_ov011_0214158c(Task *task) {
         task->st = 0xe;
         return;
     case 14:
-        if (func_020e1190() == 0) return;
+        if (HelpWindow_IsReady() == 0) return;
         if (g->fcc != -1) Obj_SetCurrentById(g->fcc);
         task->st = 0xb;
         return;
@@ -356,7 +356,7 @@ void func_ov011_0214158c(Task *task) {
                 task->st = 0x32;
                 return;
             }
-            func_020e10c8();
+            HelpWindow_RequestClose();
             g->fl.b0 = 0;
             task->st = 0x33;
             return;
@@ -383,9 +383,9 @@ void func_ov011_0214158c(Task *task) {
     case 51:
         if (func_02101b84() == 0) return;
         if (func_02112334() != 0) return;
-        if (func_020e115c() == 0) return;
+        if (HelpWindow_IsClosed() == 0) return;
         g->h5ee = 0;
-        func_020e0efc(0, 0, -32);
+        UiTextPanel_SetGroupOffset(0, 0, -32);
         func_ov011_0213d3b8(g, 0);
         g->b602 = 0x35;
         g->b604 = 2;
@@ -425,12 +425,12 @@ void func_ov011_0214158c(Task *task) {
         task->st = func_ov011_0213fe90(g, task->st, 0x10, 0);
         return;
     case 18:
-        x = func_020e0cf0(0x20);
+        x = UiTextPanel_GetStateById(0x20);
         if (x != 0 && x < 5) return;
         task->st = 0x14;
         return;
     case 20:
-        if (func_020e113c() != 0) return;
+        if (HelpWindow_IsCreated() != 0) return;
         func_ov011_0213dc54(g);
         func_ov011_0213d2fc(g);
         task->st = 0x39;
@@ -489,10 +489,10 @@ void func_ov011_0214158c(Task *task) {
         if (a & 0x400) {
             if (func_0208ac10() == 0 || func_0208ac10() == 4) {
                 if (g->fl.b8 != 0) {
-                    func_020a2ae8(0xa);
+                    Sound_PlayMenuEffect(0xa);
                     return;
                 }
-                func_020a2ae8(1);
+                Sound_PlayMenuEffect(1);
                 g->h5ee = 0x13;
                 g->f5f4 = -1;
                 g->f5f8 = -1;
@@ -508,10 +508,10 @@ void func_ov011_0214158c(Task *task) {
         }
         if (a & 2) {
             if (g->fl.b4 == 0) {
-                func_020a2ae8(0xa);
+                Sound_PlayMenuEffect(0xa);
                 return;
             }
-            func_020a2ae8(4);
+            Sound_PlayMenuEffect(4);
             if (func_0208ac10() == 5) {
                 if (func_0210aa84() != 0) {
                     g->h5ee = 0x14;
@@ -564,7 +564,7 @@ void func_ov011_0214158c(Task *task) {
         if (g->fl.b2 != 0) return;
         func_020a06e4(g->p6c->b6e, g->p6c->b6f);
         if (func_0208ac10() == 5 && flag_set(Unit_GetProperty(g->p6c->o, 8), 0x200)) {
-            func_020a2ae8(0xb);
+            Sound_PlayMenuEffect(0xb);
             g->b612 = 1;
             g->fd0 = func_ov011_0213f1fc(0xcb75, 0, 0, g->b612, 0);
             g->b602 = 0x35;
@@ -578,7 +578,7 @@ void func_ov011_0214158c(Task *task) {
         UiTextPanel_HideById(0x26);
         return;
     case 56:
-        if (func_020e0cf0(0x26) != 0) return;
+        if (UiTextPanel_GetStateById(0x26) != 0) return;
         g->b602 = 9;
         task->st = 7;
         return;

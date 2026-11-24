@@ -25,7 +25,7 @@ extern u8 *func_020e89a0(void);
 extern u32 SaveData_GetByteVariable(u32);
 extern u32 func_020e89b4(u32);
 extern int func_020e8a70(int);
-extern void func_02091a9c(int);
+extern void Text_SetPrimaryArgument(int);
 extern void func_02091b20(int);
 extern int func_ov004_021392c0(O *, int);
 extern int func_ov004_021387ac(O *, int, int);
@@ -95,7 +95,7 @@ int func_ov004_0213932c(O *o)
             data_02131cc8 = *(s8 *)(q + 0x973);
             data_02131cd4 = data_021318a6 + 0xfa0;
             hh = *(u16 *)(r5 + data_021318a6 * 2 + 0x2c);
-            func_02091a9c(hh);
+            Text_SetPrimaryArgument(hh);
             func_02091b20(1);
             r4 = func_ov004_021392c0(o, hh);
             { int t2 = r10; r10 = 0xac22; if (func_020e8a70(t2) != 0) r10 = 0xac23; }

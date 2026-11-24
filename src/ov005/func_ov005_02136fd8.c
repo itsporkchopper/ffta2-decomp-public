@@ -9,9 +9,9 @@ typedef struct G { u8 pad[0x3f4]; u32 v; } G;
 extern G *gAuctionSub;
 extern u8 *func_020cb700(s32);
 extern void *UiElement_FindById(void *, s32);
-extern void func_020b020c(void *, u16, s32);
+extern void UiText_SetMessage(void *, u16, s32);
 extern H *func_020e89a0(void);
-extern void func_020afc78(void *, s32, s32);
+extern void UiNumber_SetValue(void *, s32, s32);
 extern void UiElement_SetVisibleWithChildren(void *, s32);
 
 s32 func_ov005_02136fd8(void *unused, void *w, void *unused2, u32 idx)
@@ -26,7 +26,7 @@ s32 func_ov005_02136fd8(void *unused, void *w, void *unused2, u32 idx)
     Z *z;
     t = func_020cb700(0);
     q = UiElement_FindById(w, 0);
-    func_020b020c(q, idx + 0x1bd8, 0);
+    UiText_SetMessage(q, idx + 0x1bd8, 0);
     q->f = gAuctionSub->v;
     n = 0;
     h = func_020e89a0();
@@ -42,7 +42,7 @@ s32 func_ov005_02136fd8(void *unused, void *w, void *unused2, u32 idx)
     case 8: n = h->s[8]; break;
     case 9: n = h->s[9]; break;
     }
-    func_020afc78(UiElement_FindById(w, 1), 0, n);
+    UiNumber_SetValue(UiElement_FindById(w, 1), 0, n);
     r = UiElement_FindById(w, 0xb);
     lim = t[idx * 4];
     z = r->p;

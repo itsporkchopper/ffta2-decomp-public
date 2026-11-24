@@ -96,7 +96,7 @@ extern void func_0208a49c(s32, s32, s32, s32);
 extern s32 func_ov007_0213da58(s32);
 extern s32 func_02105194(S *);
 extern void func_ov007_0213daf0(s32, s32, u32, void *);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern s32 func_02105844(S *);
 extern s32 func_ov007_02141cdc(s32);
 extern void func_ov007_02141a3c(s32, s32);
@@ -271,7 +271,7 @@ s32 func_02105a00(S *s)
                     q->a3 = e->f1;
                 }
             }
-            func_020a2ae8(8);
+            Sound_PlayMenuEffect(8);
             break;
         case 3:
             r4 = func_02105844(s);
@@ -325,7 +325,7 @@ s32 func_02105a00(S *s)
         r4 = func_0210533c(s);
         if (r4 == 0xffff) break;
         func_ov007_02142130(s->fa0, r4);
-        func_020a2ae8(8);
+        Sound_PlayMenuEffect(8);
         break;
     case 16:
         func_ov007_02141cf8(s->fa0, &x8);

@@ -35,7 +35,7 @@ typedef struct Spec {
     Obj *f28;
 } Spec;
 
-extern Gl data_02131644;
+extern Gl gUiWindows;
 
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_020e5e08(Spec *s);
@@ -50,7 +50,7 @@ s32 func_020de3a4(Obj *self, s32 *msg)
 
     switch (*msg) {
     case 1:
-        data_02131644.f1c = self;
+        gUiWindows.f1c = self;
         self->f7c = 0xffff;
         s.f24 = self->f7c;
         s.f28 = self;
@@ -81,7 +81,7 @@ s32 func_020de3a4(Obj *self, s32 *msg)
         UiObj_Destroy(self->f84);
         self->f84 = 0;
         self->f7e = 0xff;
-        data_02131644.f1c = 0;
+        gUiWindows.f1c = 0;
         break;
     default:
         return Stub_ReturnZero(self, 0);

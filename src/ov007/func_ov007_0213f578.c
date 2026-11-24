@@ -8,20 +8,20 @@ extern Tbl data_ov007_021427d0;
 extern u8 data_ov007_021427c8[];
 extern Cfg *func_020b1084(u8 *p, u32 a, u32 b, u8 *c);
 extern u8 *UiElement_FindById(u8 *p, u32 n);
-extern void func_020b3790(u32 a, void *b);
-extern void func_020b020c(u8 *e, u32 a, u32 b);
+extern void UiList_SetItemDrawCallback(u32 a, void *b);
+extern void UiText_SetMessage(u8 *e, u32 a, u32 b);
 extern u32 Mem_AllocFromHeap(u32 a, u32 b, u32 c, u32 d);
 extern void Mem_Free(u32 a);
 extern void func_ov007_0213f250(u8 *p, u32 id);
 extern BOOL func_ov007_0213f478(u8 *p, u8 *base, u32 unused, s32 idx);
-extern u32 func_020e501c(u8 *a, u32 b, u8 *c);
+extern u32 ResourceLoad_Start(u8 *a, u32 b, u8 *c);
 extern u32 func_020e524c(u32 a);
 extern void ResourceLoad_RequestDestroy(u32 a);
 extern void func_020b0c04(u8 *e, u32 a);
 extern void UiObj_SetRect(u8 *p, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b2574(u8 *p, Tbl *t);
 extern void UiObj_ShowTree(u8 *p);
-extern void func_020b27c4(u8 *p, u32 v);
+extern void UiObj_SetDrawPriority(u8 *p, u32 v);
 extern void UiObj_Destroy(u8 *p);
 extern void UiObj_HideTree(u8 *p);
 extern s32 Stub_ReturnZero(u8 *p, u32 v);
@@ -44,11 +44,11 @@ s32 func_ov007_0213f578(u8 *p, u32 *m)
         }
         v = *(u32 *)(UiElement_FindById(p + 0x24, 8) + 0x14);
         *(u32 *)(p + 0xac) = v;
-        func_020b3790(v, func_ov007_0213f478);
-        func_020b020c(UiElement_FindById(p + 0x24, 9), 0x42a5, 0);
+        UiList_SetItemDrawCallback(v, func_ov007_0213f478);
+        UiText_SetMessage(UiElement_FindById(p + 0x24, 9), 0x42a5, 0);
         *(u32 *)(p + 0xa8) = Mem_AllocFromHeap(5, 0x300, 5, *(u32 *)(p + 0x80) = 0);
         func_ov007_0213f250(p, a[0]);
-        *(u32 *)(p + 0xb0) = func_020e501c(data_ov007_021427c8, 1, p);
+        *(u32 *)(p + 0xb0) = ResourceLoad_Start(data_ov007_021427c8, 1, p);
         UiObj_SetRect(p, c->a, c->b, c->c, c->d);
         break;
     }
@@ -66,7 +66,7 @@ s32 func_ov007_0213f578(u8 *p, u32 *m)
         t = data_ov007_021427d0;
         func_020b2574(p, &t);
         UiObj_ShowTree(p);
-        func_020b27c4(p, 0x63);
+        UiObj_SetDrawPriority(p, 0x63);
         if (p != 0) {
             *(u32 *)(p + 0x70) = 0x4e20;
         }

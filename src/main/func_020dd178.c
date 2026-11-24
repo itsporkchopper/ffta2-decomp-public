@@ -18,7 +18,7 @@ typedef struct {
     S *f24;
 } G;
 
-extern G data_02131644;
+extern G gUiWindows;
 
 extern u32 func_020a4990(u32 id);
 extern u32 func_020a48b0(u32 id);
@@ -36,7 +36,7 @@ u32 func_020dd178(u32 id, u32 *out)
     if (out != 0) {
         *out = 1;
     }
-    if (data_02131644.f24 == 0) {
+    if (gUiWindows.f24 == 0) {
         return 0;
     }
     h = func_020a4990(id);
@@ -44,7 +44,7 @@ u32 func_020dd178(u32 id, u32 *out)
         i = 0;
         goto c1;
     b1:
-        e = &data_02131644.f24->e[i];
+        e = &gUiWindows.f24->e[i];
         if (h == e->f0) {
             e->b4++;
             return h;
@@ -56,7 +56,7 @@ u32 func_020dd178(u32 id, u32 *out)
     i = 0;
     goto c2;
 b2:
-    e = &data_02131644.f24->e[i];
+    e = &gUiWindows.f24->e[i];
     if (e->f0 == 0) goto d2;
     i++;
 c2:

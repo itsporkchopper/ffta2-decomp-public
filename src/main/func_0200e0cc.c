@@ -20,7 +20,7 @@ extern u32 data_02120a34;
 extern void func_0200ab20(void);
 extern s32 PXI_IsCallbackReady(u32, u32);
 extern void PXI_SetFifoRecvCallback(u32, void *);
-extern void func_0200795c(void *);
+extern void OS_InitMutex(void *);
 extern void func_0200e170(void);
 
 void func_0200e0cc(void)
@@ -39,6 +39,6 @@ void func_0200e0cc(void)
     for (i = 0; i < 5; i++) {
         data_02120a4c[i].a = 0;
     }
-    func_0200795c(&data_02120a34);
+    OS_InitMutex(&data_02120a34);
     data_02120a0c.f10 = *(u32 *)0x27ffc3c;
 }

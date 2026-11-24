@@ -81,9 +81,9 @@ extern void func_020552a8(O *o, A *a);
 extern void func_02054fa8(O *o, s32 i);
 extern void func_02055018(O *o, s32 i);
 extern s32 func_02053f8c(void);
-extern s32 func_020a37dc(R *r, s32 v);
-extern void func_0204ea48(O *o, s32 v);
-extern void func_0204ea60(O *o, s32 v);
+extern s32 UiTexture_GetPaletteAddress(R *r, s32 v);
+extern void Obj_SetUpdateEnabled(O *o, s32 v);
+extern void Obj_SetDrawEnabled(O *o, s32 v);
 extern void DList_Append(O *o, L *l);
 extern void func_02051794(O *o, u8 *b, P2 c);
 extern s32 func_0204c7f0(W *w);
@@ -327,10 +327,10 @@ cj:
     {
         s32 k = func_02053f8c();
         s32 w = r->h12;
-        o->f190 = k * w + func_020a37dc(r, 0);
+        o->f190 = k * w + UiTexture_GetPaletteAddress(r, 0);
     }
-    func_0204ea48(o, 0);
-    func_0204ea60(o, 0);
+    Obj_SetUpdateEnabled(o, 0);
+    Obj_SetDrawEnabled(o, 0);
     o->h194 = 5;
     o->f1a0 = 0;
     if (o->f680 == 3) o->f1a8 = 0;

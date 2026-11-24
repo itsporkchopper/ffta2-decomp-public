@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x2f2]; u8 f2f2 : 1; u8 pad2[0x2f4 - 0x2f3]; } B;
 typedef struct { u8 e[0x90]; B b[0x18]; } G;
 extern G *data_0213050c;
 extern char data_02130174[];
-extern char data_0211d30c[];
+extern char gAtlPakPath[];
 extern char abs_00000101[];
 extern char abs_00000102[];
 extern char abs_00000103[];
@@ -12,7 +12,7 @@ extern s32 Unit_TestFlagSafe(void *o, u32 b);
 extern s32 Unit_GetDataProperty(void *o, u32 b);
 extern u32 func_020a5bb4(void *o);
 extern void FileEntry_Close(void *p);
-extern void *func_0201fce4(void *a, void *b, s32 c, s32 d);
+extern void *FileEntry_OpenPacked(void *a, void *b, s32 c, s32 d);
 extern u32 FileEntry_GetSize(void);
 extern s32 Mem_AllocSigned(s32 a, s32 b);
 extern void FileEntry_StartRead(void *a, s32 b, s32 c);
@@ -55,7 +55,7 @@ s32 func_020a5524(void *o, void **hp, s32 *szp, s32 a3)
         FileEntry_Close(*hp);
         *hp = 0;
     }
-    *hp = func_0201fce4(*(void **)(data_02130174 + 8), data_0211d30c, r4, 1);
+    *hp = FileEntry_OpenPacked(*(void **)(data_02130174 + 8), gAtlPakPath, r4, 1);
     *szp = FileEntry_GetSize();
     if (a3 == 0) {
         a3 = Mem_AllocSigned(5, *szp);

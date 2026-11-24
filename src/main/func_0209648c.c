@@ -33,7 +33,7 @@ extern void func_02096210(s32 p, Q *q, s32 n);
 extern u8 *Unit_GetProperty(s32 p, s32 k);
 extern u8 *Battle_GetContext(void);
 extern void func_02059a0c(u8 *a, s32 p);
-extern void func_0206d858(s32 p, s32 k);
+extern void UnitActor_SetAlphaByUnit(s32 p, s32 k);
 extern s32 func_020ba924(L *l);
 
 static inline BOOL chk(s32 p, u32 m)
@@ -105,7 +105,7 @@ s32 func_0209648c(s32 a, u32 b, u32 c, u32 d, u8 e)
         func_02059a0c(Battle_GetContext() + 0x1b8 + 0x9c00, p);
     }
     if (fl != 0) {
-        func_0206d858(p, 0);
+        UnitActor_SetAlphaByUnit(p, 0);
         t = (T *)Unit_GetProperty(p, 1);
         if ((b & 0x40) != 0 && t != 0) {
             t->b1a |= 1;

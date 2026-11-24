@@ -2,7 +2,7 @@
 extern s32 func_02091b70(void);
 extern void func_02091b88(s32);
 extern s32 func_020bb9e0(u32, u32, void *, u32);
-extern u8 *func_020bd280(void);
+extern u8 *UnitRoster_GetArray(void);
 extern u32 Unit_GetProperty(void *, u32);
 static inline s32 z6(void *p) { return Unit_GetProperty(p, 6) == 0; }
 static inline s32 f2(void *p) { return (Unit_GetProperty(p, 8) & 2) != 0; }
@@ -25,7 +25,7 @@ void *func_020fbe50(s32 a0, s32 b)
     }
     a = 0;
     if (r5 == 0) {
-        r6 = func_020bd280();
+        r6 = UnitRoster_GetArray();
         goto c1;
 b1:
         if (z6(r6) != 0) goto nx;

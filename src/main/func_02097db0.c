@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern u8 *func_020bca94(void);
+extern u8 *BattleSlot_GetArray(void);
 extern void *BattleSlot_GetProperty(void *, s32);
 extern void func_02097bf0(void *);
 
 void func_02097db0(void)
 {
-    u8 *p = func_020bca94();
+    u8 *p = BattleSlot_GetArray();
     s32 i = 0;
     goto cond;
 body:

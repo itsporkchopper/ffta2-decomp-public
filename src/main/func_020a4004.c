@@ -1,16 +1,16 @@
 #include "types.h"
 typedef struct { u8 pad[0x10]; s32 f10; } S;
-extern S *func_0201fce4(s32, s32, s32, s32);
+extern S *FileEntry_OpenPacked(s32, s32, s32, s32);
 extern s32 FileEntry_GetSize(S *);
 extern s32 Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void FileEntry_StartRead(S *, s32, s32);
-extern void func_0201ffa4(S *, s32, s32);
+extern void FileEntry_ReadBlocking(S *, s32, s32);
 extern void FileEntry_Close(S *);
 s32 func_020a4004(s32 a, s32 b, s32 c, s32 d, s32 mode, s32 x) {
     S *s;
     s32 r4, r6, f, m;
     r4 = 0;
-    s = func_0201fce4(a, b, c, *(s8 *)&x);
+    s = FileEntry_OpenPacked(a, b, c, *(s8 *)&x);
     r6 = FileEntry_GetSize(s);
     if (mode == 1) {
         m = r6;
@@ -24,7 +24,7 @@ s32 func_020a4004(s32 a, s32 b, s32 c, s32 d, s32 mode, s32 x) {
         m = r6;
         f = r6 < 0 ? r4 : (m = r6, 1);
         r4 = Mem_AllocFromHeap(d, m >= 0 ? m : -m, 2, f);
-        func_0201ffa4(s, r4, m);
+        FileEntry_ReadBlocking(s, r4, m);
     }
     FileEntry_Close(s);
     return r4;

@@ -6,7 +6,7 @@ typedef struct O { u8 pad[0x7c]; P *p; } O;
 extern B *func_020e89a0(void);
 extern void *UiElement_FindById(void *, s32);
 extern void UiElement_SetVisibleWithChildren(void *, u8);
-extern void func_020b020c(void *, u16, s32);
+extern void UiText_SetMessage(void *, u16, s32);
 
 s32 func_ov005_02137384(O *o, void *w, s32 unused, u32 id)
 {
@@ -44,6 +44,6 @@ s32 func_ov005_02137384(O *o, void *w, s32 unused, u32 id)
         if (b->g0) r4 = 0x1be7;
         break;
     }
-    func_020b020c(UiElement_FindById(w, 5), r4, 0);
+    UiText_SetMessage(UiElement_FindById(w, 5), r4, 0);
     return 1;
 }

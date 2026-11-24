@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern u8 data_0211d520[];
-extern u8 data_0211d540[];
+extern u8 gEntryDataRomIndexPath[];
+extern u8 gEntryDataPakPath[];
 extern u32 data_02131448[];
 extern u32 data_02131450[];
 extern void func_020cba08(void);
@@ -17,9 +17,9 @@ void func_020cb968(u32 a, u32 b)
     u8 *nm;
 
     func_020cba08();
-    h = func_020a3f8c(data_0211d520, 7, 0);
+    h = func_020a3f8c(gEntryDataRomIndexPath, 7, 0);
     i = 0;
-    nm = data_0211d540;
+    nm = gEntryDataPakPath;
     goto cond;
 body:
     {

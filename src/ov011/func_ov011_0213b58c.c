@@ -8,11 +8,11 @@ typedef struct {
 } Self;
 
 extern u8 *UiElement_FindById(void *, s32);
-extern void func_020b039c(void *);
+extern void UiText_Clear(void *);
 
 s32 func_ov011_0213b58c(Self *self) {
     if (self->f21) {
-        func_020b039c(UiElement_FindById(self->x24, 0x10));
+        UiText_Clear(UiElement_FindById(self->x24, 0x10));
     }
     return 0;
 }

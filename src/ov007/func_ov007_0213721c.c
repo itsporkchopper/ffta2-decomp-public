@@ -7,8 +7,8 @@ typedef struct { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } B;
 extern B *UiElement_FindById(void *p, u32 i);
 extern u8 *func_020cb288(u32 id);
 extern u32 func_020f513c(u32 id);
-extern void func_020b020c(B *b, u32 id, u32 z);
-extern void func_020afc78(B *b, u32 a, u32 v);
+extern void UiText_SetMessage(B *b, u32 id, u32 z);
+extern void UiNumber_SetValue(B *b, u32 a, u32 v);
 extern u32 func_020f4f08(u32 id);
 extern u32 func_020f4f30(u32 id);
 extern u32 func_020f4f40(u32 id, u32 a);
@@ -33,9 +33,9 @@ u32 func_ov007_0213721c(u8 *p, void *l, u32 unused, u32 idx)
     b = UiElement_FindById(l, 4);
     b->f = func_020f513c(id) != 0;
     b = UiElement_FindById(l, 5);
-    func_020b020c(b, (u16)(id + 0x1770), 0);
+    UiText_SetMessage(b, (u16)(id + 0x1770), 0);
     b = UiElement_FindById(l, 7);
-    func_020afc78(b, 0, info[2]);
+    UiNumber_SetValue(b, 0, info[2]);
     if (func_020f4f08(id) == 2) {
         v = info[0x10];
     } else {
@@ -43,7 +43,7 @@ u32 func_ov007_0213721c(u8 *p, void *l, u32 unused, u32 idx)
     }
     if (v != 0) {
         b = UiElement_FindById(l, 0xa);
-        func_020afc78(b, 0, v);
+        UiNumber_SetValue(b, 0, v);
     } else {
         i = 0;
         goto cond;
@@ -64,7 +64,7 @@ cond:
     case 6:
         v = func_020f4f40(id, data_ov007_02142970[1]);
         b = UiElement_FindById(l, 0xe);
-        func_020afc78(b, 0, v);
+        UiNumber_SetValue(b, 0, v);
         break;
     case 4:
     case 5:

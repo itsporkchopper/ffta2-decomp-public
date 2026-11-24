@@ -8,12 +8,12 @@ typedef struct {
     void *w84;
 } Self;
 
-extern void func_020a2d04(void *);
+extern void UiTexture_Release(void *);
 extern void func_020a3924(void *);
 
 void func_ov011_0213f154(Self *self) {
-    func_020a2d04(self->w80);
-    func_020a2d04(self->w84);
+    UiTexture_Release(self->w80);
+    UiTexture_Release(self->w84);
     func_020a3924(self->w78);
     self->w78 = 0;
     func_020a3924(self->w7c);

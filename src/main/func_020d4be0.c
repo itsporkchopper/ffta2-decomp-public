@@ -38,7 +38,7 @@ extern R *func_020d4b58(u32);
 extern Cr *func_020d4bb0(u32);
 extern void Map_GetViewPosition(s16 *, s16 *);
 extern void func_ov000_01ffd06c(s32, s32, s32, s32);
-extern u32 func_020a37dc(Pt *, s32);
+extern u32 UiTexture_GetPaletteAddress(Pt *, s32);
 extern Sp *UiTexture_GetRect(Pt *, u32);
 extern s32 func_02090f08(void);
 extern void *func_02090f8c(void);
@@ -107,7 +107,7 @@ void func_020d4be0(S *s)
     G3_TexImageParam(s->p70->b6, 1, s->p70->b10, s->p70->b11, 0, 0, 1, s->p70->f38);
     {
         u32 t = s->p70->b6;
-        u32 v = func_020a37dc(s->p70, 0);
+        u32 v = UiTexture_GetPaletteAddress(s->p70, 0);
         W(0x40004ac, v >> (4 - (t == 2)));
     }
     if (s->fl.f3) {

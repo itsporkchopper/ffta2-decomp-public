@@ -60,7 +60,7 @@ typedef struct {
 extern s32 func_0208ac10(void);
 extern void func_0210a9e0(s32, s32);
 extern void func_020e6328(s32);
-extern void func_020e0efc(s32, s32, s32);
+extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void func_ov011_02134aec(Self *);
 extern void func_ov011_02134b1c(Self *, s32, s32);
 extern s32 func_ov011_021346bc(Self *, s32);
@@ -83,7 +83,7 @@ s32 func_ov011_02135348(Self *self) {
     if (func_0208ac10() == 5) {
         func_0210a9e0(0, -0xe);
         func_020e6328(0);
-        func_020e0efc(0, 0, -0x20);
+        UiTextPanel_SetGroupOffset(0, 0, -0x20);
     }
     func_ov011_02134aec(self);
     func_ov011_02134b1c(self, 3, 0x23c0);

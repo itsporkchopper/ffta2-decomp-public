@@ -9,7 +9,7 @@ extern void func_020a57e0(u8 *, u32 *, s32, s32);
 extern void func_02085d84(u8 *);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern s32 TransferQueue_Push(u32, u32, void *, u32);
-extern s32 func_020836e8(u32, u32);
+extern s32 GraphicsTransferQueue_ContainsTransfer(u32, u32);
 #pragma opt_strength_reduction off
 s32 func_020ae6a0(u8 *a, u8 *b) {
     s32 i;
@@ -57,7 +57,7 @@ body:
         }
         r = 0;
     } else if (e->f0 == 4) {
-        if (func_020836e8((u32)blk, e->f1c) == 0 && func_020836e8((u32)tgt, (i + 2) << 5) == 0) {
+        if (GraphicsTransferQueue_ContainsTransfer((u32)blk, e->f1c) == 0 && GraphicsTransferQueue_ContainsTransfer((u32)tgt, (i + 2) << 5) == 0) {
             e->f0 = 6;
             goto next;
         }

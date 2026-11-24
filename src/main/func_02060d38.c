@@ -2,7 +2,7 @@
 
 #pragma opt_strength_reduction off
 
-extern s32 *func_020bca88(void);
+extern s32 *Battle_GetUnitTable(void);
 extern s32 func_02060c64(s32 a, s32 b, s32 c);
 extern s32 func_02060bcc(s32 a);
 extern void func_02060c90(void *o, s32 id);
@@ -13,10 +13,10 @@ s32 func_02060d38(u8 *out, s32 unused, s32 b, s32 c)
     i = n = 0;
     goto cond;
 body:
-    if (func_020bca88()[i] == 0) goto next;
-    if (func_02060c64(func_020bca88()[i], b, c) != 0) goto next;
-    if (func_02060bcc(func_020bca88()[i]) == 0) goto next;
-    func_02060c90(out + n * 12, func_020bca88()[i]);
+    if (Battle_GetUnitTable()[i] == 0) goto next;
+    if (func_02060c64(Battle_GetUnitTable()[i], b, c) != 0) goto next;
+    if (func_02060bcc(Battle_GetUnitTable()[i]) == 0) goto next;
+    func_02060c90(out + n * 12, Battle_GetUnitTable()[i]);
     n++;
 next:
     i++;

@@ -8,9 +8,9 @@ extern T *func_020b1084(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
 extern B *UiElement_FindById(void *a, u32 b);
 extern u32 SaveData_GetByteVariable(u32 a);
-extern void func_020b020c(void *a, u32 b, u32 c);
+extern void UiText_SetMessage(void *a, u32 b, u32 c);
 extern void func_020b0468(void *a, u32 b);
-extern void func_020b27c4(void *a, u32 b);
+extern void UiObj_SetDrawPriority(void *a, u32 b);
 extern u32 Stub_ReturnZero(void *a, u32 b);
 
 u32 func_ov003_02136128(O *a, u32 *b)
@@ -31,10 +31,10 @@ u32 func_ov003_02136128(O *a, u32 *b)
         UiObj_SetRect(a, t->a, t->b, t->c, t->d);
         n = SaveData_GetByteVariable(0x16);
         h = UiElement_FindById((u8 *)a + 0x24, 0);
-        func_020b020c(h, (u16)(n + 0xfa0), 0);
+        UiText_SetMessage(h, (u16)(n + 0xfa0), 0);
         func_020b0468(h, 1);
         if (a != 0) a->f70 = 0x20000;
-        func_020b27c4(a, 0x62);
+        UiObj_SetDrawPriority(a, 0x62);
         if (a != 0) a->f6b = 1;
     case 8:
         flag = 0;

@@ -13,7 +13,7 @@ typedef struct {
 
 extern G *data_021315e4;
 extern s32 func_020d3d18(void);
-extern void func_020a2d04(void *);
+extern void UiTexture_Release(void *);
 extern void Mem_Free(void *);
 
 static inline void fr(void *p)
@@ -32,7 +32,7 @@ BOOL func_020d5f44(void)
         return 0;
     }
     if (data_021315e4->p70 != 0) {
-        func_020a2d04(data_021315e4->p70);
+        UiTexture_Release(data_021315e4->p70);
         data_021315e4->p70 = 0;
     }
     if (data_021315e4->p80 != 0) {

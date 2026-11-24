@@ -1,11 +1,11 @@
 #include "types.h"
 extern u8 *func_020bca7c(void);
-extern u8 *func_020bca94(void);
+extern u8 *BattleSlot_GetArray(void);
 extern u8 *BattleSlot_GetProperty(u8 *o, u32 k);
 typedef struct { u32 idx : 8; } S;
 void func_020bcea8(u8 *a) {
     S *s = (S *)func_020bca7c();
-    u8 *p = func_020bca94();
+    u8 *p = BattleSlot_GetArray();
     s32 i;
     if (a == 0) return;
     i = 0;

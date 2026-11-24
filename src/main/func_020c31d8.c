@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 *func_020bca88(void);
+extern u32 *Battle_GetUnitTable(void);
 extern s32 func_02063414(u32 a, u32 b);
 extern s32 Unit_GetProperty(u32 a, s32 b);
 extern s32 func_020621f8(u32 a);
@@ -15,7 +15,7 @@ void func_020c31d8(u32 *o, CB *cb)
     goto cond;
 body:
     {
-        p = func_020bca88()[i];
+        p = Battle_GetUnitTable()[i];
         if (p == 0) goto next;
         if (func_02063414(*o, p) == 0) goto next;
         if (chk(p)) goto next;

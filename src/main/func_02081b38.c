@@ -11,8 +11,8 @@ extern s32 func_020621f8(void *);
 extern void func_0205d654(void *);
 extern void func_0205cddc(S *, N *);
 extern void Unit_SetFlag(void *, s32, s32);
-extern void func_0206e718(void *, s32);
-extern void func_0206d858(void *, s32);
+extern void UnitActor_SetVisibleByUnit(void *, s32);
+extern void UnitActor_SetAlphaByUnit(void *, s32);
 extern s32 func_020620c4(void *);
 extern s32 func_020ad8fc(void *);
 extern s32 func_02065f28(void *);
@@ -21,7 +21,7 @@ extern void func_020ad82c(void *);
 extern s32 func_020adbe4(void);
 extern void func_020ad95c(void *, s32);
 extern s32 func_020ad9e4(void);
-extern void func_02047790(T *);
+extern void UnitSelection_WaitUntilIdle(T *);
 extern void func_020611b8(void *, s32, s32, s32, void *, s32, s32);
 extern void func_020ad2dc(void *, s32, s32);
 extern void func_0205d69c(void *);
@@ -65,8 +65,8 @@ loop:
         Unit_SetFlag(o, 1, 1);
         goto adv;
 c7c:
-        func_0206e718(o, 1);
-        func_0206d858(o, 0x1f);
+        UnitActor_SetVisibleByUnit(o, 1);
+        UnitActor_SetAlphaByUnit(o, 0x1f);
         goto adv;
     }
     if (func_020620c4(o) != 0) goto adv;
@@ -96,7 +96,7 @@ jc1:
             t->f0c(1);
         } while (func_020ad9e4() == 0);
     }
-    func_02047790(t);
+    UnitSelection_WaitUntilIdle(t);
     func_020611b8((u8 *)s + 0x2400 + 0x1c8, 0, 0x18, 0, p, i, *(u16 *)((u8 *)s + 0x2600 + 0xae));
     if (func_020adbe4() != 0 && i != 0) {
         func_020ad2dc(p, i & 0xff, 1);

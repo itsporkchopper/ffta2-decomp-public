@@ -69,14 +69,14 @@ extern u8 data_ov007_02142970[];
 extern Ob *UiElement_FindById(void *a, u32 b);
 extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
 extern u32 Unit_GetProperty(u32 a, u32 b);
-extern void func_020b020c(void *a, u32 b, u32 c);
-extern void func_020afc78(void *a, u32 b, u32 c);
+extern void UiText_SetMessage(void *a, u32 b, u32 c);
+extern void UiNumber_SetValue(void *a, u32 b, u32 c);
 extern u32 func_020f5230(u32 a);
 extern Q *func_0206d78c(u32 a);
 extern u32 Msg_GetString(u32 a, u32 b, void *c);
 extern u32 Text_GetSizeWithTerminator(u32 a);
 extern void func_0204acf4(void *a, u32 b, u32 c);
-extern void func_020b02dc(void *a, u32 b, u32 c);
+extern void UiText_SetString(void *a, u32 b, u32 c);
 extern void UiImage_SetTextureRectIndex(void *a, u32 b);
 
 u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
@@ -118,16 +118,16 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
         if (r4->f8 != 0) {
             r6->f0c = sp4->f0c;
             r6->f0e = sp4->f0e;
-            func_020b020c(r6, (u16)Unit_GetProperty(r4->f8, 9), r7);
-            func_020afc78(sp0, r7, Unit_GetProperty(r4->f8, 0xe));
+            UiText_SetMessage(r6, (u16)Unit_GetProperty(r4->f8, 9), r7);
+            UiNumber_SetValue(sp0, r7, Unit_GetProperty(r4->f8, 0xe));
             r7 = 1;
         } else {
             r6->f0c = r11->f0c;
             r6->f0e = r11->f0e;
             if (func_020f5230(r4->id) != 0) {
-                func_020b020c(r6, 0x430f, r7);
+                UiText_SetMessage(r6, 0x430f, r7);
             } else if (data_ov007_02142970[0] == 2) {
-                func_020b020c(r6, 0x42a3, r7);
+                UiText_SetMessage(r6, 0x42a3, r7);
             } else {
                 r6->b22 = 0;
             }
@@ -173,10 +173,10 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
         r5 = (Ob *)Text_GetSizeWithTerminator(t7);
         n0 = Text_GetSizeWithTerminator(t11);
         if ((u32)r5 + n0 > 0x3e) {
-            func_020b02dc(r6, t7, sp8);
+            UiText_SetString(r6, t7, sp8);
         } else {
             func_0204acf4((u8 *)a + 0x3a4, t7, t11);
-            func_020b02dc(r6, (u8 *)a + 0x3a4, sp8);
+            UiText_SetString(r6, (u8 *)a + 0x3a4, sp8);
         }
         r7 = 1;
     }

@@ -8,7 +8,7 @@ extern s32 Unit_TestFlag(u32 o, u32 n);
 extern u32 Battle_GetContext(void);
 extern u32 func_020fae00(u32 a, u32 b, u32 c);
 extern u32 func_020fae50(u32 a, u32 b, u32 c);
-extern Q *func_020fad98(u32 a);
+extern Q *BattleMapObject_GetTileData(u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern s32 func_020932d4(u32 a, u32 b, u32 c, u32 d);
@@ -30,7 +30,7 @@ s32 func_020c09ec(S *s, u32 b, u32 c, u32 d)
         y = (u8)c;
         goto cond;
     body:
-        q = func_020fad98(p);
+        q = BattleMapObject_GetTileData(p);
         if (flag(o, 8)) {
             if (q->m == 2) return 0;
         } else {

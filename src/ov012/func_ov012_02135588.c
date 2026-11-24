@@ -13,7 +13,7 @@ extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern s32 UiObj_CallHandler(u32, s32 *);
 extern void func_ov012_02135514(O *, s32);
-extern void func_020a2ae8(u32);
+extern void Sound_PlayMenuEffect(u32);
 
 void func_ov012_02135588(O *o)
 {
@@ -73,5 +73,5 @@ void func_ov012_02135588(O *o)
     m[2] = sel;
     m[1] = 2;
     UiObj_CallHandler(o->w94, m);
-    func_020a2ae8(8);
+    Sound_PlayMenuEffect(8);
 }

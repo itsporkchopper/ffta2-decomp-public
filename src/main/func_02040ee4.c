@@ -25,7 +25,7 @@ typedef struct {
 
 extern s32 func_02030e0c(void);
 extern void func_02040f7c(S *s);
-extern s32 func_020f97d8(void);
+extern s32 DualScreen3D_IsEnabled(void);
 extern void func_0204a874(s32 a);
 
 s32 func_02040ee4(S *s)
@@ -42,7 +42,7 @@ s32 func_02040ee4(S *s)
     s->f210 = 0;
     s->f214 = 0;
     func_02040f7c(s);
-    if (func_020f97d8() != 0) {
+    if (DualScreen3D_IsEnabled() != 0) {
         func_0204a874(1);
     }
     return 1;

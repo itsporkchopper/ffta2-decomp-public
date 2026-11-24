@@ -27,7 +27,7 @@ extern void func_020b2574(S *, Q *);
 extern s32 Heap_AllocById(u32, u32);
 extern void func_02107854(u32, u32);
 extern void func_0210a9e0(u32, u32);
-extern void func_020e0efc(u32, u32, u32);
+extern void UiTextPanel_SetGroupOffset(u32, u32, u32);
 extern void UiTextPanel_Show(u32, u32, s32, u32);
 extern void UiTextPanel_HideById(u32);
 extern void UiObj_ShowTree(s32);
@@ -62,8 +62,8 @@ s32 func_021078a0(S *self, M *msg)
             } else {
                 func_0210a9e0(0, -0x4a);
             }
-            func_020e0efc(0, 0, 0);
-            func_020e0efc(2, 0, 0xad);
+            UiTextPanel_SetGroupOffset(0, 0, 0);
+            UiTextPanel_SetGroupOffset(2, 0, 0xad);
             UiTextPanel_Show(0, 0x4a, (s32)abs_000023de, 0);
         }
         if (self->f80 != 0) UiObj_ShowTree(self->f80);
@@ -85,7 +85,7 @@ s32 func_021078a0(S *self, M *msg)
             Heap_FreeById(1, &self->fc8);
             self->fc8 = -1;
         }
-        func_020e0efc(2, 0, 0);
+        UiTextPanel_SetGroupOffset(2, 0, 0);
         self->f84 |= 4;
         break;
     default:

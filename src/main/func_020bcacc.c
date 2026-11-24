@@ -1,5 +1,5 @@
 #include "types.h"
-extern u8 *func_0208333c(void);
+extern u8 *SaveData_GetSecondaryBlock(void);
 u8 *func_020bcacc(void) {
-    return func_0208333c() + 0x12dc;
+    return SaveData_GetSecondaryBlock() + 0x12dc;
 }

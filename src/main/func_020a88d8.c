@@ -29,7 +29,7 @@ extern s32 func_020a87e8(void);
 extern s32 FileEntry_IsDone(u32);
 extern void FileEntry_Close(u32);
 extern void Mem_FreeThunk(u32);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern void func_020ac1bc(u32, void *, s32);
 extern void func_020a5eb8(void);
 extern void func_020adb38(void);
@@ -166,7 +166,7 @@ b2:
                 res = 0;
                 data_02130510.f1b8 += (u32)data_02130510.f1bc;
                 if (data_02130510.f1b8 >= 0x2000 && data_02130510.f1bc >= 0) {
-                    if (data_02130510.f1bc != 0) func_020a2ae8(8);
+                    if (data_02130510.f1bc != 0) Sound_PlayMenuEffect(8);
                     data_02130510.f1b8 = 0x2000;
                     res = 1;
                     data_02130510.f1bc = 0;

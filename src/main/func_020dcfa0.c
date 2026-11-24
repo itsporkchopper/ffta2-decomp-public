@@ -28,7 +28,7 @@ typedef struct {
 
 typedef struct { u32 pad[10]; void *f28; } G1;
 
-extern G1 data_02131644;
+extern G1 gUiWindows;
 extern Z *data_0212f28c;
 extern const L data_0211b054;
 
@@ -57,7 +57,7 @@ u32 func_020dcfa0(O *o, Msg *m)
         } else {
             z = func_020b1084(o->f24, g, 0, o);
         }
-        data_02131644.f28 = o;
+        gUiWindows.f28 = o;
         o->b7c = 0;
         o->b7e = m->f4;
         o->b7d = m->f8;
@@ -86,7 +86,7 @@ u32 func_020dcfa0(O *o, Msg *m)
         UiObj_Destroy(o);
         break;
     case 2:
-        data_02131644.f28 = 0;
+        gUiWindows.f28 = 0;
         break;
     default:
         return Stub_ReturnZero(o, 0);

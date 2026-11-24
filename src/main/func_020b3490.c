@@ -51,7 +51,7 @@ typedef struct S {
 extern void func_020b3208(S *s, T *t, void *p);
 extern void func_02050890(W *w, s32 x);
 extern void func_020508f0(W *w);
-extern u32 func_020b3968(T *t);
+extern u32 UiList_GetVisibleRowCount(T *t);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern s32 Stub_ReturnZero(S *s, s32 x);
 
@@ -83,7 +83,7 @@ s32 func_020b3490(S *s, s32 *msg)
         w.f4 = nx;
         w.f6 = -s->f1e;
         w.fa = t->f9c;
-        v = func_020b3968(t);
+        v = UiList_GetVisibleRowCount(t);
         w.f9 = v;
         w.f8 = t->f96 * (v & 0xff);
         if (t == 0) {

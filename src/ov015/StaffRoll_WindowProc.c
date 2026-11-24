@@ -27,7 +27,7 @@ extern void SndPlayer_Start(u32 a, s32 b);
 extern void func_0208a55c(s32 a, s32 b, s32 c);
 extern void UiObj_ShowTree(Self *self);
 extern void OS_SPrintf(void *buf, void *fmt, s32 n);
-extern void func_020a2d04(u32 a);
+extern void UiTexture_Release(u32 a);
 extern u32 UiTexture_GetOrLoad(s32 a, void *b, s32 c, s32 d);
 extern s32 func_020a3f2c(u32 a);
 extern void SndPlayer_FadeVolume(u32 a, s32 b, s32 c);
@@ -94,7 +94,7 @@ s32 StaffRoll_WindowProc(Self *self, Msg *msg)
         case 4: {
             u8 buf[0x20];
             OS_SPrintf(buf, data_ov015_02133658, self->f92 + 1);
-            func_020a2d04(self->f80);
+            UiTexture_Release(self->f80);
             self->f80 = UiTexture_GetOrLoad(0, buf, 1, 0);
             self->f91 = 5;
             break;
@@ -105,7 +105,7 @@ s32 StaffRoll_WindowProc(Self *self, Msg *msg)
             if (func_020a3f2c(self->f80) != 0) self->f91 = 0;
             break;
         case 6:
-            func_020a2d04(self->f80);
+            UiTexture_Release(self->f80);
             self->f8c = 0x3c;
             SndPlayer_FadeVolume(gStaffRoll.a, 0x3c, 0);
             func_0208a55c(0x21, 0x3c, 0);

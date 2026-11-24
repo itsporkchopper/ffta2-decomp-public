@@ -2,7 +2,7 @@
 
 extern u8 data_0211cbc4[];
 extern u8 *UiTexture_FindByName(u8 *);
-extern u8 *func_020a37dc(u8 *, s32);
+extern u8 *UiTexture_GetPaletteAddress(u8 *, s32);
 
 typedef struct {
     u32 f0; u8 f4; u8 pad[7];
@@ -24,7 +24,7 @@ u8 *func_0208dde0(O *o)
     o->f28 = *(u32 *)(r + 0x38);
     o->f2c = o->f0c;
     n = *(u16 *)(r + 0x12);
-    o->f30 = (u32)func_020a37dc(r, 0) + n * 14;
+    o->f30 = (u32)UiTexture_GetPaletteAddress(r, 0) + n * 14;
     o->f0 = 0;
     o->f4 = 0x1f;
     return r;

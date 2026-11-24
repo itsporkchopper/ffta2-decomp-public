@@ -23,7 +23,7 @@ extern struct { u16 a; u16 b; } data_021299e0;
 extern const s16 data_02114774[8192];
 extern u8 *UiTexture_FindByName(void *p);
 extern u16 *UiTexture_GetRect(u8 *p, s32 n);
-extern s32 func_020a37dc(u8 *p, s32 n);
+extern s32 UiTexture_GetPaletteAddress(u8 *p, s32 n);
 
 typedef struct { u8 p0[0x10]; s16 f10; s16 f12; u16 f14; } O;
 
@@ -60,7 +60,7 @@ void func_0204f6c0(O *o, s32 a1, s32 a2)
     b6 = g[6];
     a11 = g[0x11];
     h12 = *(u16 *)(g + 0x12);
-    r = func_020a37dc(g, 0);
+    r = UiTexture_GetPaletteAddress(g, 0);
     r += h12;
     off = 0;
     c = off;

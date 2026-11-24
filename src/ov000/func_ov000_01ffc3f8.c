@@ -79,9 +79,9 @@ extern Pool *data_027e1070;
 extern Blk data_027e117c;
 extern u32 data_027e1174[];
 extern u32 func_ov000_01ffcf68(void);
-extern void func_02000d70(u32, void *);
+extern void MTX_Copy33To44_(u32, void *);
 extern void Map_GetViewPosition(s16 *, s16 *);
-extern u32 func_020f97d8(void);
+extern u32 DualScreen3D_IsEnabled(void);
 extern double _dflt(s32);
 extern void G3_MultMtx44(void *);
 extern u32 G3X_GetPositionTestResult(void *, void *);
@@ -107,13 +107,13 @@ void func_ov000_01ffc3f8(Src *p, u32 a1, s32 *pos, u16 *a2, u16 a3, s32 *a4, u32
     r4->f8 = (p->f28 >> 3) | (p->fc << 26) | (p->f10 << 30) | (p->f14 << 20)
            | (p->f18 << 23) | (p->f1c << 16) | (p->f20 << 18) | (p->f24 << 29);
     r4->fc = p->f30 >> (4 - (p->f2c == 2));
-    func_02000d70(a1, (u8 *)r4 + 0x14);
+    MTX_Copy33To44_(a1, (u8 *)r4 + 0x14);
     Map_GetViewPosition(&x, &y);
     pos[0] = (s32)((u32)pos[0] - (u32)(((x + 0x80) * 0x1000) / 100));
     pos[1] = (s32)((u32)pos[1] + (u32)(((y + 0x60) * 0x1000) / 100));
     r4->f44 = pos[0];
     r4->f48 = pos[1];
-    if (func_020f97d8() != 0) {
+    if (DualScreen3D_IsEnabled() != 0) {
         v = pos[2];
         if (_dflt(v) == 81920.0) goto plain;
         goto add;

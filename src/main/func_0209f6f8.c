@@ -1,10 +1,10 @@
 #include "types.h"
-extern u8 *func_02094160(s32 a);
+extern u8 *Unit_ResolveSelector(s32 a);
 extern s32 Unit_GetProperty(u8 *p, s32 a);
 extern s32 func_020b81f0(u32 a, u32 b, u32 c);
 extern void func_020b84ac(u8 *p, u32 a, u32 b, u32 c);
 s32 func_0209f6f8(u8 *self, u8 *cmd) {
-    u8 *p = func_02094160(cmd[2]);
+    u8 *p = Unit_ResolveSelector(cmd[2]);
     u16 idw = cmd[3] | (cmd[4] << 8);
     u32 id = idw;
     u32 kind = 0;

@@ -14,7 +14,7 @@ typedef struct {
 } M;
 
 extern void func_020b37c4(void *p, s32 a, s32 b, s32 c);
-extern s32 func_020b3968(void *p);
+extern s32 UiList_GetVisibleRowCount(void *p);
 extern void MI_CpuCopy8(void *a, void *b, s32 n);
 extern void func_020b3be0(void *p, s32 a, s32 b, s32 c);
 
@@ -25,7 +25,7 @@ void func_0210b8fc(O *o, M *m)
 
     func_020b37c4(o->f1e8, *(s16 *)(o->f1e8 + 0x9e), (s16)m->h2, 0);
     if (m->h2 != 0) {
-        n = func_020b3968(o->f1e8);
+        n = UiList_GetVisibleRowCount(o->f1e8);
         if (m->h2 <= n) {
             m->h4 = 0;
         } else if (m->h2 - m->h4 < n) {

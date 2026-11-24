@@ -12,7 +12,7 @@ extern H data_ov005_02138d16;
 extern T *func_020b1084(void *, s32, s32, void *);
 extern void UiObj_SetRect(void *, s32, s32, s32, s32);
 extern u8 *UiElement_FindById(void *, s32);
-extern void func_020b3790(void *, void *);
+extern void UiList_SetItemDrawCallback(void *, void *);
 extern void func_020b2574(void *, void *);
 extern void UiObj_ShowTree(void *);
 extern u32 Pad_GetPressed(void);
@@ -53,7 +53,7 @@ L1:
         }
         UiObj_SetRect(o, t->s4, t->s6, t->u8, t->ua);
         o->p = *(Pc **)(UiElement_FindById((u8 *)o + 0x24, 0x15) + 0x14);
-        func_020b3790(o->p, func_ov005_02136fd8);
+        UiList_SetItemDrawCallback(o->p, func_ov005_02136fd8);
         if (o->p != 0) o->p->bb = -1;
         if (o->p != 0) o->p->b9 = 4;
         {

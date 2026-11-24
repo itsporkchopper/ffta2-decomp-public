@@ -63,7 +63,7 @@ typedef struct {
 extern void func_020e52fc(O *o);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern s32 Obj_GetStateById(s32 h);
-extern s32 func_02053a58(s32 h);
+extern s32 Obj_GetChoiceIndexById(s32 h);
 extern void UiObj_CallHandler(u32 a, void *r);
 extern void func_020e2534(O *o);
 extern void func_020e24e0(O *o);
@@ -136,7 +136,7 @@ s32 func_020e2588(O *o, M *m)
                 if (o->fa8_1) {
                     func_020e2534(o);
                 } else if (o->fe0_0 && o->f7c != 0) {
-                    r = func_02053a58(o->fdc);
+                    r = Obj_GetChoiceIndexById(o->fdc);
                     l.q.a = r;
                     if (r != o->fb4) {
                         o->fb4 = r;

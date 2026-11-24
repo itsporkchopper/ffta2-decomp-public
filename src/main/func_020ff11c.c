@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x24]; u8 b24[0x58]; u8 b7c; u8 pad7d[3]; u16 h80; u16 h
 typedef struct { u32 id; u32 *p; } M;
 extern u8 data_0211e648[];
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
-extern u32 func_020e501c(void *a, s32 b, void *c);
+extern u32 ResourceLoad_Start(void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(u32 a);
 extern void func_020fecf0(O *o);
 extern void func_020fee04(O *o);
@@ -21,7 +21,7 @@ s32 func_020ff11c(O *o, M *m)
         o->f90 = 0;
         MI_CpuFill8(o->f94, 0, 0xc);
         o->b7c = 1;
-        o->fa4 = func_020e501c(data_0211e648, 4, o);
+        o->fa4 = ResourceLoad_Start(data_0211e648, 4, o);
         break;
     case 7:
         func_020fecf0(o);

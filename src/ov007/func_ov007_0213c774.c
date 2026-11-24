@@ -29,7 +29,7 @@ extern void func_ov007_0213c4f0(void *, u32);
 extern u32 func_ov007_021362d0(u32, u32);
 extern void func_ov007_0213a268(void *, u32);
 extern void func_ov007_0213bdf4(void *, u32);
-extern void func_020a2ae8(u32);
+extern void Sound_PlayMenuEffect(u32);
 extern void func_ov007_0213ad48(void *);
 
 void func_ov007_0213c774(O *o)
@@ -120,7 +120,7 @@ void func_ov007_0213c774(O *o)
                 if (o->ff0 != 0) {
                     func_ov007_0213bdf4(o->ff0, o->f88);
                 }
-                func_020a2ae8(8);
+                Sound_PlayMenuEffect(8);
             }
         }
         if (changed) {

@@ -1,8 +1,8 @@
 #include "types.h"
 typedef struct { u32 f0; u16 *f4; u16 *f8; u32 fc; u32 f10; } C;
 extern void func_020d1cd4(u32, u32, u32, u32, u32, u32);
-extern void func_0205e9c0(u32, u32);
-extern void func_0205eaec(u32, u32, u32);
+extern void UnitActor_SetRotation(u32, u32);
+extern void UnitActor_SetScale(u32, u32, u32);
 void func_020d1d6c(u32 a, u8 *o, C *c, u32 dr, u32 dg, u32 db)
 {
     u32 i = 0;
@@ -25,6 +25,6 @@ body:
 cond:
     if (i < c->fc / 2) goto body;
     func_020d1cd4(a, c->f0, c->f10, (u32)c->f8, c->fc, o[0x21b]);
-    func_0205e9c0(c->f0, (u16)*(u32 *)(o + 0x200));
-    func_0205eaec(c->f0, *(u32 *)(o + 0x208), *(u32 *)(o + 0x20c));
+    UnitActor_SetRotation(c->f0, (u16)*(u32 *)(o + 0x200));
+    UnitActor_SetScale(c->f0, *(u32 *)(o + 0x208), *(u32 *)(o + 0x20c));
 }

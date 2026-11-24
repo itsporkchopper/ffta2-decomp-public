@@ -29,7 +29,7 @@ extern s32 func_0210d93c(void *self, s32 a, void *b, s32 c);
 extern void BitArray_Set(void *p, s32 a, s32 b);
 extern u32 Rand_NextU32(s32 a);
 extern s32 func_0210d6c4(Q *q);
-extern void func_02091a9c(s32 a);
+extern void Text_SetPrimaryArgument(s32 a);
 extern s32 SaveWrite_ShowMessageWindow(void *self, s32 a, s32 b);
 extern void func_0210d6f4(void *p, void *q);
 extern s32 func_0210d770(void *self, s32 a, void *b, s32 c);
@@ -75,7 +75,7 @@ s32 SaveWrite_WriteSlot(void *self, u8 *p, s32 arg)
     ent->f7 = -1;
     q->f4 += 1;
     q->fa = r4;
-    func_02091a9c(r4 + 1);
+    Text_SetPrimaryArgument(r4 + 1);
     h = SaveWrite_ShowMessageWindow(self, 0x90a5, 0x40);
     *(D *)((u8 *)q + r11 + 0x34) = q->e[r5].d;
     func_0210d6f4(p + 0x1b8, r7);

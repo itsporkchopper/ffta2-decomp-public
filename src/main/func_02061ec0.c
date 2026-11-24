@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 *func_020bca94(void);
+extern u8 *BattleSlot_GetArray(void);
 extern s32 func_02061da8(s32 a);
 extern void func_0205d8f0(s32 a, s32 b);
 extern void Unit_SetFlag(s32 a, s32 b, s32 c);
@@ -30,7 +30,7 @@ s32 func_02061ec0(s32 a)
     u8 *p;
     s32 flag;
 
-    p = func_020bca94();
+    p = BattleSlot_GetArray();
     res = func_02061da8(a);
     func_0205d8f0(a, 0);
     Unit_SetFlag(a, 0x3b, 0);

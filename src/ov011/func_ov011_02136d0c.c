@@ -68,7 +68,7 @@ typedef struct {
 } Self;
 
 extern s32 func_0208ac10(void);
-extern void func_020e0efc(s32, s32, s32);
+extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void func_ov011_021346bc(Self *, s32);
 extern Obj *UiElement_FindById(void *, s32);
 extern void func_ov011_02134aec(Self *);
@@ -84,7 +84,7 @@ extern void func_020b37c4(void *, s32, s16, s32);
 extern void func_020b0c04(void *, void *);
 extern void func_020b0dd4(void *, s32, void *, s32);
 extern void UiImage_SetPaletteIndex(void *, u32);
-extern void func_020b02dc(void *, u32, s32);
+extern void UiText_SetString(void *, u32, s32);
 extern s32 func_020e0ea0(s32);
 extern void UiObj_SetRect(void *, s16, s16, u16, u16);
 extern void func_020b4c84(void *, void *, s32, s32);
@@ -102,7 +102,7 @@ s32 func_ov011_02136d0c(Self *self) {
     u32 v;
     u16 r4;
     if (func_0208ac10() == 5) {
-        func_020e0efc(0, 0, 0);
+        UiTextPanel_SetGroupOffset(0, 0, 0);
     }
     func_ov011_021346bc(self, 0x6f4);
     if (func_0208ac10() == 3 || func_0208ac10() == 6) {
@@ -169,7 +169,7 @@ cond:
     func_020b0c04(p, self->in->w80);
     func_020b0dd4(p, 0, tab, 0x80);
     UiImage_SetPaletteIndex(p, ((Tab *)tab)->b80);
-    func_020b02dc(UiElement_FindById(self->x24, 0x14), *(u32 *)(tab + 0x6a0), 0);
+    UiText_SetString(UiElement_FindById(self->x24, 0x14), *(u32 *)(tab + 0x6a0), 0);
     r4 = self->h22;
     UiObj_SetRect(self, self->h1c, func_020e0ea0(0) - r4 - 1, self->h20, r4);
     func_020b4c84(self->rec, self->x88, 0xffff, 0);

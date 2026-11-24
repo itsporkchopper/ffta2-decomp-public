@@ -44,13 +44,13 @@ typedef struct O {
 typedef struct { u8 pad[0x274]; T *row[256]; } Rows274;
 typedef struct { u8 pad[0x474]; T *row[256]; } Rows474;
 extern void func_02052f38(O *o, s32 v);
-extern void func_02052fbc(O *o, s32 v);
+extern void Obj_SetChoiceIndicatorsVisible(O *o, s32 v);
 extern void func_02050e28(O *o);
-extern void func_0204c8d8(void *p, s32 a, s32 b, s32 c);
+extern void TextObject_TranslateArray(void *p, s32 a, s32 b, s32 c);
 extern void func_0204c918(void *p, s32 a, s32 b, s32 c);
 extern void func_02050d98(O *o, s32 v);
-extern void func_0204ea48(O *o, s32 v);
-extern void func_0204ea60(O *o, s32 v);
+extern void Obj_SetUpdateEnabled(O *o, s32 v);
+extern void Obj_SetDrawEnabled(O *o, s32 v);
 extern void func_02051d68(O *o);
 extern void func_0204ccb4(s32 a, s32 b);
 extern void func_0204cc08(s32 a, s32 b);
@@ -75,7 +75,7 @@ s32 func_02050fd8(O *o)
     switch (o->f1a0) {
     case 0:
         func_02052f38(o, 0);
-        func_02052fbc(o, 0);
+        Obj_SetChoiceIndicatorsVisible(o, 0);
         break;
     case 1:
         o->f1a4 = 1;
@@ -83,26 +83,26 @@ s32 func_02050fd8(O *o)
         if (o->h194 > 0) break;
         switch (o->f680) {
         case 0:
-            func_02052fbc(o, 1);
+            Obj_SetChoiceIndicatorsVisible(o, 1);
             func_02050e28(o);
             break;
         case 1:
-            func_02052fbc(o, 1);
+            Obj_SetChoiceIndicatorsVisible(o, 1);
             if (o->x <= o->h694) break;
             o->x -= 16;
-            func_0204c8d8((u8 *)o + 0x274, o->b68c, -16, 0);
-            func_0204c8d8((u8 *)o + 0x474, o->b68c, -16, 0);
+            TextObject_TranslateArray((u8 *)o + 0x274, o->b68c, -16, 0);
+            TextObject_TranslateArray((u8 *)o + 0x474, o->b68c, -16, 0);
             func_0204c918((u8 *)o + 0x674, 1, -16, 0);
             if (o->x > o->h694) break;
             func_02050d98(o, v);
             func_02050e28(o);
             break;
         case 2:
-            func_02052fbc(o, 1);
+            Obj_SetChoiceIndicatorsVisible(o, 1);
             if (o->x >= o->h694) break;
             o->x += 16;
-            func_0204c8d8((u8 *)o + 0x274, o->b68c, 16, 0);
-            func_0204c8d8((u8 *)o + 0x474, o->b68c, 16, 0);
+            TextObject_TranslateArray((u8 *)o + 0x274, o->b68c, 16, 0);
+            TextObject_TranslateArray((u8 *)o + 0x474, o->b68c, 16, 0);
             func_0204c918((u8 *)o + 0x674, 1, 16, 0);
             if (o->x < o->h694) break;
             func_02050d98(o, v);
@@ -110,12 +110,12 @@ s32 func_02050fd8(O *o)
             break;
         case 3:
             func_02052f38(o, 0);
-            func_02052fbc(o, 0);
+            Obj_SetChoiceIndicatorsVisible(o, 0);
             if (o->f1a8 >= 0x1000) break;
             o->f1a8 += 0x300;
             if (o->f1a8 < 0x1000) break;
             o->f1a8 = 0x1000;
-            func_02052fbc(o, 1);
+            Obj_SetChoiceIndicatorsVisible(o, 1);
             func_02050e28(o);
             break;
         }
@@ -131,45 +131,45 @@ s32 func_02050fd8(O *o)
         switch (o->f680) {
         case 0:
             func_02052f38(o, 0);
-            func_02052fbc(o, 0);
-            func_0204ea48(o, 0);
-            func_0204ea60(o, 0);
+            Obj_SetChoiceIndicatorsVisible(o, 0);
+            Obj_SetUpdateEnabled(o, 0);
+            Obj_SetDrawEnabled(o, 0);
             o->f1a4 = 5;
             break;
         case 1:
             if (o->x >= 0x100) break;
             o->x += 16;
-            func_0204c8d8((u8 *)o + 0x274, o->b68c, 16, 0);
-            func_0204c8d8((u8 *)o + 0x474, o->b68c, 16, 0);
+            TextObject_TranslateArray((u8 *)o + 0x274, o->b68c, 16, 0);
+            TextObject_TranslateArray((u8 *)o + 0x474, o->b68c, 16, 0);
             func_0204c918((u8 *)o + 0x674, 1, 16, 0);
             if (o->x < 0x100) break;
             o->x = 0x100;
-            func_0204ea48(o, 0);
-            func_0204ea60(o, 0);
+            Obj_SetUpdateEnabled(o, 0);
+            Obj_SetDrawEnabled(o, 0);
             o->f1a4 = 5;
             break;
         case 2:
             if (o->x <= -o->w14) break;
             o->x -= 16;
-            func_0204c8d8((u8 *)o + 0x274, o->b68c, four - 0x14, 0);
-            func_0204c8d8((u8 *)o + 0x474, o->b68c, -16, 0);
+            TextObject_TranslateArray((u8 *)o + 0x274, o->b68c, four - 0x14, 0);
+            TextObject_TranslateArray((u8 *)o + 0x474, o->b68c, -16, 0);
             func_0204c918((u8 *)o + 0x674, 1, -16, 0);
             a = o->w14;
             if (o->x > -a) break;
             o->x = -a;
-            func_0204ea48(o, 0);
-            func_0204ea60(o, 0);
+            Obj_SetUpdateEnabled(o, 0);
+            Obj_SetDrawEnabled(o, 0);
             o->f1a4 = 5;
             break;
         case 3:
             func_02052f38(o, 0);
-            func_02052fbc(o, 0);
+            Obj_SetChoiceIndicatorsVisible(o, 0);
             if (o->f1a8 <= 0xd6) break;
             o->f1a8 -= 0x300;
             if (o->f1a8 > 0xd6) break;
             o->f1a8 = 0;
-            func_0204ea48(o, 0);
-            func_0204ea60(o, 0);
+            Obj_SetUpdateEnabled(o, 0);
+            Obj_SetDrawEnabled(o, 0);
             o->f1a4 = 5;
             break;
         }

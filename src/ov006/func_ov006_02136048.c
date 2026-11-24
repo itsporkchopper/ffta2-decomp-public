@@ -13,7 +13,7 @@ extern void func_ov006_0213593c(CB *);
 extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 
 u16 func_ov006_02136048(CB *a)
 {
@@ -25,7 +25,7 @@ u16 func_ov006_02136048(CB *a)
             if (UiTextPanel_GetTouchStateById(0x80) == 3) r = 2;
         }
         if (r & 2) {
-            func_020a2ae8(4);
+            Sound_PlayMenuEffect(4);
             break;
         }
         func_ov006_02135db8();

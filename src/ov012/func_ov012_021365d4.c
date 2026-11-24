@@ -13,7 +13,7 @@ extern void func_ov012_02136548(O *);
 extern void func_ov012_02136594(O *);
 extern void func_ov012_0213633c(O *, u32);
 extern u32 func_ov012_02134d34(void *, u16, u16);
-extern void func_020a2ae8(u32);
+extern void Sound_PlayMenuEffect(u32);
 extern void func_ov012_02135b84(void *, u32);
 extern void func_ov012_021364c0(O *);
 
@@ -36,7 +36,7 @@ void func_ov012_021365d4(O *o, s32 msg)
     default:
         r = func_ov012_02134d34(o->a, (u16)msg, (u16)(msg >> 16));
         if (r == 0xffff) return;
-        func_020a2ae8(1);
+        Sound_PlayMenuEffect(1);
         func_ov012_02135b84(o->c, r);
         func_ov012_021364c0(o);
         return;

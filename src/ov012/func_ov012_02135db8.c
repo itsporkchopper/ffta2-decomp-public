@@ -14,7 +14,7 @@ typedef struct O {
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern s32 UiObj_CallHandler(u32, s32 *);
-extern void func_020a2ae8(u32);
+extern void Sound_PlayMenuEffect(u32);
 
 void func_ov012_02135db8(O *o, s32 x)
 {
@@ -69,5 +69,5 @@ void func_ov012_02135db8(O *o, s32 x)
     m[1] = 3;
     m[2] = o->w88;
     UiObj_CallHandler(o->wb8, m);
-    func_020a2ae8(8);
+    Sound_PlayMenuEffect(8);
 }

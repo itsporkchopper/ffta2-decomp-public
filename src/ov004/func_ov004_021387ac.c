@@ -18,10 +18,10 @@ extern int Touch_GetPos(u8 *, u8 *);
 extern Q *func_020e89a0(void);
 extern void Msg_CopyRecord(u16, void *);
 extern void MI_CpuFill8(void *, int, int);
-extern int func_02054da8(C *, void *);
+extern int Obj_CreateMessageWindow(C *, void *);
 extern void Obj_RequestOpenById(int);
 extern int func_02053d0c(int);
-extern int func_02053a58(int);
+extern int Obj_GetChoiceIndexById(int);
 extern void func_02053e70(int, int, int);
 extern int Obj_GetStateById(int);
 extern void Obj_RequestCloseById(int);
@@ -71,10 +71,10 @@ int func_ov004_021387ac(O *o, u32 id, int val)
     c.h5 = val;
     c.w0 = 1;
     c.w2 = 1;
-    h1 = func_02054da8(&c, buf);
+    h1 = Obj_CreateMessageWindow(&c, buf);
     Obj_RequestOpenById(h1);
     r8 = func_02053d0c(h1);
-    r9 = func_02053a58(h1);
+    r9 = Obj_GetChoiceIndexById(h1);
     if (!q->f4) {
         func_02053e70(h1, (r8 ^ 1) & 0xff, 1);
     }
@@ -95,7 +95,7 @@ int func_ov004_021387ac(O *o, u32 id, int val)
     c.fl |= 0x400;
     c.b6 = 0xfc;
     c.b7 = 0x38;
-    h2 = func_02054da8(&c, buf);
+    h2 = Obj_CreateMessageWindow(&c, buf);
     Obj_RequestOpenById(h2);
     result = 1;
     for (;;) {
@@ -103,7 +103,7 @@ int func_ov004_021387ac(O *o, u32 id, int val)
         o->fn(1);
     }
     for (;;) {
-        r7 = func_02053a58(h1);
+        r7 = Obj_GetChoiceIndexById(h1);
         st = Obj_GetStateById(h1);
         if (st == 7) {
             if (r7 == r8) result = 0;

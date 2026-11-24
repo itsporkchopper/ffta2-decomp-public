@@ -28,7 +28,7 @@ typedef struct {
 
 extern u8 *PartyMenu_GetSelectedEntry(void *);
 extern s32 func_020b87b0(u8 *, s32);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern void func_ov011_02136310(void *, s32);
 
 s32 func_ov011_02136454(Self *self, s32 n) {
@@ -47,7 +47,7 @@ s32 func_ov011_02136454(Self *self, s32 n) {
         return 0;
     }
     if (*(u16 *)(ent + 0x8c) == 0 || *(u16 *)(ent + 0x8e) == 0x60 || *(u16 *)(ent + 0x8e) == 0x62) {
-        func_020a2ae8(0xa);
+        Sound_PlayMenuEffect(0xa);
         return 0;
     }
     if (*(u16 *)(ent + 0x8e) == 0x64 && func_020b87b0(o, 0) != 0) {

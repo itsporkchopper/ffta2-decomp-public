@@ -62,7 +62,7 @@ extern s32 Task_Create(s32, void *, s32, s32);
 extern void func_02083fd0(void);
 extern void func_020840a0(void);
 extern void func_ov000_01ffb4f0(void);
-extern void func_020a082c(void);
+extern void Scene3D_SetupProjection(void);
 extern void func_020a0820(void);
 extern void func_0208f96c(void);
 extern void func_ov006_02133be8(s32);
@@ -76,7 +76,7 @@ extern s32 func_02101e54(void *);
 extern void func_ov006_02134cd0(CB *);
 extern void func_020f655c(void);
 extern s32 UiTexture_GetOrLoad(s32, void *, s32, s32);
-extern s32 func_020a4850(void *, s32);
+extern s32 UiLayout_Load(void *, s32);
 extern s32 UiResource_AreLoadsComplete(void);
 extern H *FileEntry_OpenAndRead(void *, s32);
 extern s32 FileEntry_GetSize(H *);
@@ -98,10 +98,10 @@ extern void func_ov006_02134d80(CB *);
 extern void func_ov006_021346dc(s32);
 extern void func_ov006_02133e00(CB *);
 extern s32 func_ov006_02133578(s32, s32, s32, s32, s32);
-extern void func_0201ddf8(CB *, void *);
+extern void Task_SetPostCallback(CB *, void *);
 extern void func_ov006_02135ce8(void);
 extern void func_020e0f28(void);
-extern void func_020e0efc(s32, s32, s32);
+extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void UiTextPanel_Show(s32, s32, s32, s32);
 extern void func_ov006_0213399c(s32);
 extern u8 *func_ov006_02132fc0(void);
@@ -147,7 +147,7 @@ w0:
     data_ov006_02136200->f0 = Task_Create(6, func_02083fd0, 0, 0xa9);
     data_ov006_02136200->f4 = Task_Create(6, func_020840a0, 0, 0xad);
     data_ov006_02136200->f8 = Task_Create(6, func_ov000_01ffb4f0, 0, 0xb0);
-    data_ov006_02136200->fc = Task_Create(6, func_020a082c, 0, 0xab);
+    data_ov006_02136200->fc = Task_Create(6, Scene3D_SetupProjection, 0, 0xab);
     data_ov006_02136200->f10 = Task_Create(6, func_020a0820, 0, 0xa8);
     data_ov006_02136200->f14 = Task_Create(6, func_0208f96c, 0, 0xac);
     switch (data_ov006_02136100) {
@@ -193,9 +193,9 @@ w0:
     data_ov006_02136200->f28 = UiTexture_GetOrLoad(0, data_ov006_02136130, 3, 0);
     UiTexture_GetOrLoad(0, data_ov006_02136144, 3, 0);
     UiTexture_GetOrLoad(0, data_ov006_02136154, 2, 0);
-    data_ov006_02136200->f18 = func_020a4850(data_ov006_02136160, 1);
-    data_ov006_02136200->f1c = func_020a4850(data_ov006_02136168, 1);
-    data_0212f280 = func_020a4850(data_ov006_02136174, 2);
+    data_ov006_02136200->f18 = UiLayout_Load(data_ov006_02136160, 1);
+    data_ov006_02136200->f1c = UiLayout_Load(data_ov006_02136168, 1);
+    data_0212f280 = UiLayout_Load(data_ov006_02136174, 2);
 w3:
     if (UiResource_AreLoadsComplete() == 0) { a->f(1); goto w3; }
     h0 = FileEntry_OpenAndRead(data_ov006_0213617c, 6);
@@ -259,14 +259,14 @@ w5:
         func_ov006_02133e00(a);
         *(s32 *)((u8 *)data_ov006_02136200 + 0x444) = func_ov006_02133578(0, 0xb, 0x40, 0, 0);
     }
-    func_0201ddf8(a, func_ov006_02135ce8);
+    Task_SetPostCallback(a, func_ov006_02135ce8);
     a->f(2);
     x = data_021318a6;
     e = (u8 *)data_ov006_02136200 + x * 8;
     x = *(s16 *)(e + 0x54) + *(s16 *)(e + 0x58) / 2;
     y = *(s16 *)(e + 0x56) + *(s16 *)(e + 0x5a) / 2;
     func_020e0f28();
-    func_020e0efc(2, 0, 0x70);
+    UiTextPanel_SetGroupOffset(2, 0, 0x70);
     UiTextPanel_Show(0, 0x80, 0x23de, 0);
     func_ov006_0213399c(0);
     spr = func_ov006_02132fc0();

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_020566b0(s32 h, u32 v);
+extern void Obj_EnableChoiceById(s32 h, u32 v);
 extern void Obj_DisableChoiceById(s32 h, u32 v);
 
 void func_020e5fac(u8 *o, u32 v, s32 flag)
@@ -10,6 +10,6 @@ void func_020e5fac(u8 *o, u32 v, s32 flag)
     if (o[0x80] != 0x81) return;
     h = *(s32 *)(o + 0x100);
     if (h == -1) return;
-    if (flag != 0) func_020566b0(h, v & 0xff);
+    if (flag != 0) Obj_EnableChoiceById(h, v & 0xff);
     else Obj_DisableChoiceById(h, v & 0xff);
 }

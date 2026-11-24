@@ -14,7 +14,7 @@ typedef struct {
     u32 f1c;
 } Ent;
 
-extern void func_0201fea8(Ent *e);
+extern void FileEntry_Enqueue(Ent *e);
 
 void FileEntry_StartRead(Ent *e, u32 a, u32 b)
 {
@@ -22,5 +22,5 @@ void FileEntry_StartRead(Ent *e, u32 a, u32 b)
     e->f14 = 0;
     e->f18 = b;
     e->state = 2;
-    func_0201fea8(e);
+    FileEntry_Enqueue(e);
 }

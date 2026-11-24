@@ -30,7 +30,7 @@ typedef struct {
 } O;
 typedef struct { s32 f0; s32 f4; s32 f8; } Msg;
 
-extern struct { u8 pad[0x38]; O *f38; } data_02131644;
+extern struct { u8 pad[0x38]; O *f38; } gUiWindows;
 extern const char data_0211b010[];
 extern const u8 data_0211b114[];
 extern const u16 data_0211b030[];
@@ -39,7 +39,7 @@ extern char abs_00000171[];
 extern void MI_CpuCopy8(s32, void *, s32);
 extern s32 func_020f63dc(void);
 extern s32 SaveData_GetFlag(s32);
-extern s32 func_020e501c(const char *, s32, O *);
+extern s32 ResourceLoad_Start(const char *, s32, O *);
 extern void UiObj_SetRect(O *, s32, s32, s32, s32);
 extern s32 func_021069fc(void *, s32);
 extern s32 func_020daf58(O *, S *);
@@ -76,9 +76,9 @@ s32 func_020dbac8(O *o, Msg *m)
         if (SaveData_GetFlag((s32)abs_000007cd) != 0) {
             ((B1 *)&o->fc8)->f = 1;
         }
-        o->fd4 = func_020e501c(data_0211b010, 4, o);
+        o->fd4 = ResourceLoad_Start(data_0211b010, 4, o);
         UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
-        data_02131644.f38 = o;
+        gUiWindows.f38 = o;
         break;
     case 7:
         if (o->st2 == 0) {
@@ -255,7 +255,7 @@ s32 func_020dbac8(O *o, Msg *m)
         }
         return 0;
     case 2:
-        data_02131644.f38 = 0;
+        gUiWindows.f38 = 0;
         break;
     default:
         return Stub_ReturnZero(o, 0);

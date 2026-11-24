@@ -45,10 +45,10 @@ typedef struct {
 
 extern void func_020b491c(void *, s32, s32);
 extern Obj *UiElement_FindById(void *, s32);
-extern void func_020b02dc(void *, u32, s32);
+extern void UiText_SetString(void *, u32, s32);
 extern void UiElement_SetVisibleWithChildren(void *, u8);
 extern s32 func_020b8978(u32);
-extern void func_020afc78(void *, s32, s32);
+extern void UiNumber_SetValue(void *, s32, s32);
 extern void func_020afcdc(void *, u32);
 extern void func_020b0c04(void *, u32);
 extern void func_020b0dd4(void *, s32, void *, s32);
@@ -64,11 +64,11 @@ s32 func_ov011_021370e0(Self *self, void *a, s32 b, s32 c) {
         x = 0;
     }
     func_020b491c(self->rec, b, c);
-    func_020b02dc(UiElement_FindById(a, 0xc), e->w0, 0);
+    UiText_SetString(UiElement_FindById(a, 0xc), e->w0, 0);
     o = UiElement_FindById(a, 0xd);
     UiElement_SetVisibleWithChildren(o, x);
     if (x != 0) {
-        func_020afc78(o, 0, func_020b8978(e->lo));
+        UiNumber_SetValue(o, 0, func_020b8978(e->lo));
     }
     o = UiElement_FindById(a, 5);
     UiElement_SetVisibleWithChildren(o, x);

@@ -15,16 +15,16 @@ typedef struct {
 } Self;
 
 extern s32 Obj_GetStateById(s32);
-extern u16 func_02053a58(s32);
+extern u16 Obj_GetChoiceIndexById(s32);
 extern void Obj_RequestCloseById(s32);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern void Obj_DestroyById(void *);
 extern void func_020a0670(s32);
 
 s32 func_ov011_0213f68c(Self *self) {
     switch (Obj_GetStateById(self->wd0)) {
     case 7:
-        self->h5f0 = func_02053a58(self->wd0);
+        self->h5f0 = Obj_GetChoiceIndexById(self->wd0);
         Obj_RequestCloseById(self->wd0);
         break;
     case 9:
@@ -35,7 +35,7 @@ s32 func_ov011_0213f68c(Self *self) {
         Obj_RequestCloseById(self->wd0);
         break;
     case 2:
-        func_020a2ae8(0xb);
+        Sound_PlayMenuEffect(0xb);
         break;
     case 5:
         Obj_DestroyById(&self->wd0);

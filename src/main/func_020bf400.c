@@ -18,12 +18,12 @@ typedef struct {
 } S;
 
 extern u16 data_02131104;
-extern s32 func_02053aa8(u32 h);
+extern s32 Obj_GetSelectedItemById(u32 h);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 
 u16 func_020bf400(S *s)
 {
-    s32 a = func_02053aa8(s->f84);
+    s32 a = Obj_GetSelectedItemById(s->f84);
     switch (s->state) {
     case 0:
         switch (a) {

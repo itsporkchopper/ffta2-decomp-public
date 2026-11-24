@@ -3,7 +3,7 @@ typedef struct {
     u8 pad0[4]; u8 f4; u8 pad5[5]; u16 fa; u8 pad_c[0x28 - 0xc];
     u8 f28[0xc]; u16 f34; u16 f36; u16 f38;
 } O;
-extern O *func_020bd280(void);
+extern O *UnitRoster_GetArray(void);
 extern u32 Unit_GetProperty(O *o, u32 m);
 extern void MI_CpuFill8(void *, u32, u32);
 static inline BOOL z(O *o) {
@@ -13,7 +13,7 @@ static inline BOOL has(O *o, u32 m) {
     return (Unit_GetProperty(o, 8) & m) != 0;
 }
 void func_020bc9d0(void) {
-    O *o = func_020bd280();
+    O *o = UnitRoster_GetArray();
     s32 i = 0;
     goto cond;
 body:

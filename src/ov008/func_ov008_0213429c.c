@@ -30,7 +30,7 @@ extern void *Mem_AllocSigned(u32 a, u32 b);
 extern void MATH_QSort(void *base, u32 n, u32 size, void *cmp, void *buf);
 extern void Mem_FreeThunk(void *p);
 extern void func_020b37c4(void *a, s32 b, u32 c, u32 d);
-extern s32 func_020b3968(void *a);
+extern s32 UiList_GetVisibleRowCount(void *a);
 extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
 extern void func_ov008_021336c0(u32 a);
 extern s32 func_ov008_02134284(void *a, void *b);
@@ -197,8 +197,8 @@ d4:
         G[0x1715] = 0;
         G[0x1716] = 0;
     }
-    if (G[0x1716] > G[0x1714] - func_020b3968(s->x88)) {
-        G[0x1716] = G[0x1714] - func_020b3968(s->x88);
+    if (G[0x1716] > G[0x1714] - UiList_GetVisibleRowCount(s->x88)) {
+        G[0x1716] = G[0x1714] - UiList_GetVisibleRowCount(s->x88);
     }
     func_020b3be0(s->x88, G[0x1716], G[0x1715], 0);
     func_ov008_021336c0(s->w80);

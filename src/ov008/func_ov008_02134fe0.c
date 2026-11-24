@@ -104,7 +104,7 @@ extern void func_020f2088(u32 a, u32 b);
 extern void func_0210a534(u32 a, u32 b);
 extern void func_ov008_02138114(void);
 extern u32 func_0204bb00(u32 a, u32 b);
-extern void func_02091a9c(u32 a);
+extern void Text_SetPrimaryArgument(u32 a);
 extern void func_020a2b30(u32 a);
 extern void func_020535b4(u32 h, u32 a, u32 b);
 extern void func_02053e10(u32 h, u32 a);
@@ -116,7 +116,7 @@ extern void func_0204bce8(u32 a);
 extern u32 Touch_GetFlags(void);
 extern u32 Pad_GetPressed(void);
 extern u32 UiTextPanel_GetTouchStateById(u32 a);
-extern void func_020a2ae8(u32 a);
+extern void Sound_PlayMenuEffect(u32 a);
 extern void MsgGroup_Unload(u32 a);
 extern void func_020a2a64(u32 a);
 extern void func_ov008_02134ec0(Obj *o);
@@ -408,7 +408,7 @@ b10:
         o->cb(1);
 c10:
         if (func_0204bb00(gShop->pending18ba, 0) == 0) goto b10;
-        func_02091a9c(gShop->pending18ba);
+        Text_SetPrimaryArgument(gShop->pending18ba);
         func_020a2b30(0);
         h2c = func_02106fdc(0xc35e, 0, -1, 0);
         func_020535b4(h2c, 0, -0x20);
@@ -453,7 +453,7 @@ c13:
                 }
             }
             if (y & 0x300) {
-                func_020a2ae8(0x10);
+                Sound_PlayMenuEffect(0x10);
                 if (i == 0) {
                     i = 1;
                     MenuTransition_Start(7, o);

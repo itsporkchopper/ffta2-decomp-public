@@ -20,22 +20,22 @@ typedef struct {
     s32 f6 : 1;
 } Self;
 
-extern s32 func_020e1190(void);
-extern s32 func_020e115c(void);
+extern s32 HelpWindow_IsReady(void);
+extern s32 HelpWindow_IsClosed(void);
 extern s32 func_02112334(void);
 extern BOOL func_ov011_0213e868(Self *, s32);
 extern BOOL func_ov011_0213e8f8(Self *, s32);
 extern void func_ov011_0213e7fc(Self *, Item *);
 extern void func_ov011_021429cc(Item *);
-extern s32 func_0205395c(s32);
+extern s32 Obj_IsCurrentById(s32);
 extern void Obj_ClearCurrentById(s32);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 
 s32 func_ov011_0213e984(Self *self, u32 keys, s32 flag) {
     s32 r4 = 0;
     s32 r5 = 0;
-    if (func_020e1190() == 0) {
-        if (func_020e115c() == 0) {
+    if (HelpWindow_IsReady() == 0) {
+        if (HelpWindow_IsClosed() == 0) {
             return 0xb;
         }
     }
@@ -59,11 +59,11 @@ s32 func_ov011_0213e984(Self *self, u32 keys, s32 flag) {
             func_ov011_021429cc(self->w6c);
         }
         if (self->wcc != -1) {
-            if (func_0205395c(self->wcc) != 0) {
+            if (Obj_IsCurrentById(self->wcc) != 0) {
                 Obj_ClearCurrentById(self->wcc);
             }
         }
-        func_020a2ae8(8);
+        Sound_PlayMenuEffect(8);
         return 0x11;
     }
     return 0xb;

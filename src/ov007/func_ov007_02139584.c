@@ -48,7 +48,7 @@ extern u32 func_0210649c(void);
 extern u32 ClanPub_GetResource(void);
 extern T *func_020b1084(void *a, u32 b, u32 c, void *d);
 extern O *UiElement_FindById(void *a, u32 b);
-extern void func_020b020c(O *o, u32 a, u32 b);
+extern void UiText_SetMessage(O *o, u32 a, u32 b);
 extern void func_ov007_0213953c(A *a, u32 b);
 extern void UiObj_SetRect(A *a, s32 b, s32 c, u32 d, u32 e);
 extern void HitRects_Init(void *a);
@@ -95,7 +95,7 @@ u32 func_ov007_02139584(A *a, u32 *m)
         *(u32 *)((u8 *)a + 0x80) = 0;
         a->f1c8 = d[0];
         a->f1ca = *(u16 *)(d + 2);
-        func_020b020c(UiElement_FindById((u8 *)a + 0x24, 0xa), a->f1ca, 0);
+        UiText_SetMessage(UiElement_FindById((u8 *)a + 0x24, 0xa), a->f1ca, 0);
         func_ov007_0213953c(a, *(u32 *)(d + 4));
         UiObj_SetRect(a, t->s4, (s16)(t->ua * a->f1c8 + t->s6), t->u8, t->ua);
         HitRects_Init((u8 *)a + 0x84);

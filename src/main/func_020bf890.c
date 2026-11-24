@@ -112,22 +112,22 @@ extern u32 BattleSlot_GetProperty(u32 a, u32 b);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void Obj_RequestOpenById(s32 h);
 extern s32 MsgGroup_GetLoadState(u32 a);
-extern s32 func_0205395c(s32 h);
+extern s32 Obj_IsCurrentById(s32 h);
 extern void Obj_ClearCurrentById(s32 h);
 extern void Obj_SetCurrentById(s32 h);
-extern s32 func_02053aa8(s32 h);
-extern s32 func_02053a58(s32 h);
+extern s32 Obj_GetSelectedItemById(s32 h);
+extern s32 Obj_GetChoiceIndexById(s32 h);
 extern u32 func_02053d5c(s32 h, s32 a);
 extern void Obj_RequestCloseById(s32 h);
 extern s32 Obj_GetStateById(s32 h);
 extern void Obj_DestroyById(s32 *h);
-extern s32 func_020e1190(void);
-extern s32 func_020e115c(void);
-extern s32 func_020e0cf0(s32 a);
+extern s32 HelpWindow_IsReady(void);
+extern s32 HelpWindow_IsClosed(void);
+extern s32 UiTextPanel_GetStateById(s32 a);
 extern s32 UiTextPanel_GetTouchStateById(s32 a);
-extern void func_020e0bfc(s32 a, s32 b);
+extern void UiTextPanel_SetNormalBrightnessById(s32 a, s32 b);
 extern u32 Pad_GetPressed(void);
-extern void func_020a2ae8(s32 a);
+extern void Sound_PlayMenuEffect(s32 a);
 extern void func_020bf788(S *s);
 extern u32 func_020bf400(S *s);
 extern u32 func_020bf5e8(S *s, s32 a);
@@ -195,10 +195,10 @@ s32 func_020bf890(S *s, u32 *msg)
         switch (msg[1]) {
         case 0x8000:
             func_020bf788(s);
-            if (func_020e0cf0(0x10) == 4) {
+            if (UiTextPanel_GetStateById(0x10) == 4) {
                 s32 f;
                 f = func_020bf400(s) == 0xffff ? 0 : (f = 0, 1);
-                func_020e0bfc(0x10, f);
+                UiTextPanel_SetNormalBrightnessById(0x10, f);
             }
         case 0x8003:
             break;
@@ -207,7 +207,7 @@ s32 func_020bf890(S *s, u32 *msg)
         }
         s->w2.st = func_020bf5e8(s, msg[1] == 0x8000);
         if (s->w2.st != 0) {
-            if (func_0205395c(s->f84) != 0) {
+            if (Obj_IsCurrentById(s->f84) != 0) {
                 Obj_ClearCurrentById(s->f84);
             }
         }
@@ -220,11 +220,11 @@ s32 func_020bf890(S *s, u32 *msg)
             func_020b281c(s, 0, 0);
         }
         if (s->w2.st != 0) {
-            if (func_020e1190() != 0 || func_020e115c() != 0) {
+            if (HelpWindow_IsReady() != 0 || HelpWindow_IsClosed() != 0) {
                 s->w2.st = 0;
             }
             if (s->w2.st == 0) {
-                if (func_0205395c(s->f84) == 0) {
+                if (Obj_IsCurrentById(s->f84) == 0) {
                     Obj_SetCurrentById(s->f84);
                 }
             }
@@ -233,9 +233,9 @@ s32 func_020bf890(S *s, u32 *msg)
         if (s->w.x15 != 0) {
             if ((Pad_GetPressed() & 0x800) || UiTextPanel_GetTouchStateById(0x10) == 3) {
                 u32 st;
-                func_020a2ae8(8);
+                Sound_PlayMenuEffect(8);
                 func_020bf788(s);
-                func_020b2844(s, 0x8003, func_02053aa8(s->f84));
+                func_020b2844(s, 0x8003, Obj_GetSelectedItemById(s->f84));
                 st = s->w2.st;
                 if (st == 6) {
                     func_020919bc(0);
@@ -251,7 +251,7 @@ s32 func_020bf890(S *s, u32 *msg)
                     if (func_020bf380(s) != 0) goto fe34;
                     goto next;
                 } else {
-                    func_020a2ae8(10);
+                    Sound_PlayMenuEffect(10);
                 }
             }
         }
@@ -259,23 +259,23 @@ s32 func_020bf890(S *s, u32 *msg)
         switch (Obj_GetStateById(s->f84)) {
         case 7:
             if (s->f7de == 0) {
-                func_020a2ae8(10);
+                Sound_PlayMenuEffect(10);
             } else {
-                func_020a2ae8(1);
+                Sound_PlayMenuEffect(1);
                 func_020bebe0(s);
-                data_02131130[s->w.state].a = func_02053aa8(s->f84);
-                data_02131132[s->w.state].b = func_02053d5c(s->f84, func_02053a58(s->f84));
+                data_02131130[s->w.state].a = Obj_GetSelectedItemById(s->f84);
+                data_02131132[s->w.state].b = func_02053d5c(s->f84, Obj_GetChoiceIndexById(s->f84));
                 Obj_RequestCloseById(s->f84);
                 s->w.x15 = 0;
             }
             break;
         case 8:
-            func_020a2ae8(10);
+            Sound_PlayMenuEffect(10);
             break;
         case 9:
             if (func_020bf140(s) != 0) {
             fe34:
-                func_020a2ae8(4);
+                Sound_PlayMenuEffect(4);
                 data_02131130[s->w.state].a = 0;
                 data_02131132[s->w.state].b = 0;
                 Obj_RequestCloseById(s->f84);
@@ -285,15 +285,15 @@ s32 func_020bf890(S *s, u32 *msg)
         case 10:
         case 11:
             if (s->f7de != 0) {
-                func_020b2844(s, 0x8000, func_02053aa8(s->f84));
+                func_020b2844(s, 0x8000, Obj_GetSelectedItemById(s->f84));
             }
             break;
         case 2:
             if (func_020919a4() != 0) {
-                if (func_020e115c() != 0) {
+                if (HelpWindow_IsClosed() != 0) {
                     u32 st;
                     func_020bf788(s);
-                    func_020b2844(s, 0x8003, func_02053aa8(s->f84));
+                    func_020b2844(s, 0x8003, Obj_GetSelectedItemById(s->f84));
                     st = s->w2.st;
                     if (st == 6) {
                         func_020919bc(0);
@@ -301,10 +301,10 @@ s32 func_020bf890(S *s, u32 *msg)
                         func_020919bc(1);
                     }
                 } else {
-                    func_020b2844(s, 0x8000, func_02053aa8(s->f84));
+                    func_020b2844(s, 0x8000, Obj_GetSelectedItemById(s->f84));
                 }
             } else {
-                func_020b2844(s, 0x8000, func_02053aa8(s->f84));
+                func_020b2844(s, 0x8000, Obj_GetSelectedItemById(s->f84));
             }
             s->w.x15 = 1;
             break;

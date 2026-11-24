@@ -53,7 +53,7 @@ extern void func_ov007_0213dbe4(u32, void *);
 extern u32 func_ov007_0213da58(u32);
 extern s32 func_020f77b4(void *);
 extern void func_ov007_0213daf0(u32, u32, u32, void *);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern void func_020e63cc(s32);
 extern void func_020f1358(u32, s32);
 extern u32 func_020f76e4(void *);
@@ -222,7 +222,7 @@ s32 func_020f795c(Sx *self)
                         d->d = e->b1;
                     }
                 }
-                func_020a2ae8(8);
+                Sound_PlayMenuEffect(8);
                 break;
             }
         }

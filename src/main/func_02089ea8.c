@@ -32,7 +32,7 @@ extern void func_020e6338(u32 z, Q *q);
 extern u32 Obj_GetStateById(u32 h);
 extern void func_020e639c(void);
 extern void Obj_RequestCloseById(u32 h);
-extern s32 func_02053aa8(u32 h);
+extern s32 Obj_GetSelectedItemById(u32 h);
 extern void Obj_DestroyById(u32 *h);
 
 s32 func_02089ea8(T *t, u16 b)
@@ -103,7 +103,7 @@ out:
         case 7:
             func_020e639c();
             Obj_RequestCloseById(h);
-            r = func_02053aa8(h);
+            r = Obj_GetSelectedItemById(h);
             break;
         case 9:
             r = -1;

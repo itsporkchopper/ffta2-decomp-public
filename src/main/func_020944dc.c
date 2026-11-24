@@ -1,6 +1,6 @@
 #include "types.h"
 extern u8 *Battle_GetContext(void);
-extern u8 *func_020bca94(void);
+extern u8 *BattleSlot_GetArray(void);
 extern u32 BattleSlot_GetProperty();
 extern u32 Unit_GetProperty(u32, u32);
 extern void UnitActor_QueueStateAnimationByUnit();
@@ -10,7 +10,7 @@ void func_020944dc(u32 a)
     u8 *p;
     u32 h;
     s32 i;
-    p = func_020bca94();
+    p = BattleSlot_GetArray();
     i = 0;
     goto cond;
 body:

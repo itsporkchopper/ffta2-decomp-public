@@ -1,13 +1,13 @@
 #include "types.h"
 typedef struct { u32 w[16]; } Blk64;
-extern BOOL func_020f97d8(void);
+extern BOOL DualScreen3D_IsEnabled(void);
 extern BOOL func_020f97e8(void);
 extern void G3i_OrthoW_(u32 a, u32 b, s32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i);
 extern Blk64 data_027e10f4;
 extern Blk64 data_027e1204;
 Blk64 *func_ov000_01ffcf98(void)
 {
-    if (func_020f97d8()) {
+    if (DualScreen3D_IsEnabled()) {
         if (!func_020f97e8()) {
             G3i_OrthoW_(0x2400, 0xc00, -0x1000, 0x1000, 0, 0x80000, 0x1000, 1, (u32)&data_027e10f4);
         } else {

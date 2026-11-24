@@ -18,10 +18,10 @@ typedef struct Arg {
     s32 f8;
 } Arg;
 
-extern Gl data_02131644;
+extern Gl gUiWindows;
 extern s32 func_020deb14(Obj *o, void *m);
 
-extern void func_020b27c4(Obj *o, s32 a);
+extern void UiObj_SetDrawPriority(Obj *o, s32 a);
 extern s32 UiObj_Create(s32 a, s32 b, void *f, Arg *g);
 extern void UiObj_SetRect(Obj *o, s32 a, s32 b, s32 c, s32 d);
 extern void UiObj_ShowTree(Obj *o);
@@ -35,8 +35,8 @@ s32 func_020def9c(Obj *o, s32 *msg)
 
     switch (*msg) {
     case 1:
-        data_02131644.f14 = o;
-        func_020b27c4(o, 0x5a);
+        gUiWindows.f14 = o;
+        UiObj_SetDrawPriority(o, 0x5a);
         a.f4 = 0;
         a.f8 = 9;
         o->h[0] = UiObj_Create(0, 0x1d0, func_020deb14, &a);
@@ -67,7 +67,7 @@ s32 func_020def9c(Obj *o, s32 *msg)
         i++;
     cond:
         if (i < 6) goto body;
-        data_02131644.f14 = 0;
+        gUiWindows.f14 = 0;
         break;
     default:
         return Stub_ReturnZero(o, 0);

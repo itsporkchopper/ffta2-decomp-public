@@ -3,7 +3,7 @@ typedef struct { u8 pad[0xc]; void (*fn)(s32); } W;
 typedef struct { u8 pad0[2]; u16 h2; u8 pad4[2]; u16 h6; } A;
 typedef struct { u8 pad[4]; s32 f4; s32 f8; } B;
 extern u8 data_0211c128[];
-extern s32 func_0201fa04(void);
+extern s32 FileEntry_HasFreeSlot(void);
 extern s32 FileEntry_Open(void *p);
 extern s32 FileEntry_GetSize(s32 h);
 extern A *Mem_AllocHeap5(s32 n);
@@ -17,7 +17,7 @@ extern s32 func_020a25e8(s32 a);
 extern void func_0203c1c8(B *a, A *b, s32 c, s32 d);
 extern s32 func_0203c210(A *a, s32 b);
 extern s32 func_0203c24c(A *a, s32 b);
-extern s32 func_020836e8(s32 a, s32 b);
+extern s32 GraphicsTransferQueue_ContainsTransfer(s32 a, s32 b);
 extern void Mem_Free(A *a);
 
 #pragma opt_lifetimes off
@@ -29,7 +29,7 @@ void func_02047dd8(B **out, W *w)
     A *r5;
     s32 sz;
 w1:
-    if (func_0201fa04() <= 0) {
+    if (FileEntry_HasFreeSlot() <= 0) {
         w->fn(1);
         goto w1;
     }
@@ -59,7 +59,7 @@ c4:
     if ((r7 = func_0203c24c(r5, r4->f8)) == 0) goto b4;
     do {
         w->fn(1);
-    } while (func_020836e8(r6, r4->f4) != 0 || func_020836e8(r7, r4->f8) != 0);
+    } while (GraphicsTransferQueue_ContainsTransfer(r6, r4->f4) != 0 || GraphicsTransferQueue_ContainsTransfer(r7, r4->f8) != 0);
     Mem_Free(r5);
     *out = r4;
 }

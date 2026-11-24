@@ -8,7 +8,7 @@ extern u8 *UiElement_FindById(u8 *p, u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void UiObj_SetRect(u8 *p, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ShowTree(u8 *p);
-extern void func_020b27c4(u8 *p, u32 v);
+extern void UiObj_SetDrawPriority(u8 *p, u32 v);
 extern void UiObj_Destroy(u8 *p);
 extern void UiObj_HideTree(u8 *p);
 extern s32 Stub_ReturnZero(u8 *p, u32 v);
@@ -38,7 +38,7 @@ s32 func_ov007_0213e9b8(u8 *p, u32 *m)
         *(u32 *)(p + 0x80) = 0;
         UiObj_SetRect(p, c->a, c->b, c->c, c->d);
         UiObj_ShowTree(p);
-        func_020b27c4(p, 0x63);
+        UiObj_SetDrawPriority(p, 0x63);
         if (p != 0) {
             *(u32 *)(p + 0x70) = 0x4e20;
         }

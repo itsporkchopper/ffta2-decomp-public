@@ -3,7 +3,7 @@
 typedef struct { s32 f0; s32 f4; s32 f8; } Cfg;
 typedef struct { s32 f0; s32 f4; s32 f8; } Msg;
 typedef struct { u8 pad[0x7c]; s32 f7c; u8 pad2[0x10]; s32 f90; } O;
-extern struct { s32 f0; O *f4; } data_02131644;
+extern struct { s32 f0; O *f4; } gUiWindows;
 extern void func_020e52fc(O *);
 extern void func_020daac8(O *, s32);
 extern void func_020e55f8(O *);
@@ -22,7 +22,7 @@ s32 func_020dadd0(O *self, Msg *m)
 
     switch (m->f0) {
     case 1:
-        data_02131644.f4 = self;
+        gUiWindows.f4 = self;
         func_020e52fc(self);
         self->f7c = m->f4;
         func_020daac8(self, m->f8);
@@ -60,7 +60,7 @@ s32 func_020dadd0(O *self, Msg *m)
         }
         break;
     case 2:
-        data_02131644.f4 = 0;
+        gUiWindows.f4 = 0;
         break;
     default:
         return Stub_ReturnZero(self, 0);

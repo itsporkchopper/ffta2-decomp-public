@@ -70,7 +70,7 @@ extern void func_ov007_021342a4(S *a, s32 idx, void *src, s32 cnt, s32 flag);
 extern u32 func_ov007_0213451c(S *a);
 extern void func_ov007_021340a4(S *a);
 extern u32 func_ov007_0213dc38(u32 a, u32 b);
-extern void func_020a2ae8(u32 a);
+extern void Sound_PlayMenuEffect(u32 a);
 extern u32 func_020f5054(u32 a);
 extern BOOL func_ov007_02133fdc(S *a);
 extern BOOL func_020f5230(u32 a);
@@ -128,7 +128,7 @@ u32 func_ov007_02134580(S *a, u32 state)
         func_ov007_021340a4(a);
         a->f2c8 = func_ov007_0213dc38(a->id, r4);
         a->b4 = 0;
-        func_020a2ae8(0xc);
+        Sound_PlayMenuEffect(0xc);
         break;
     case 6:
         r4 = 0;
@@ -177,7 +177,7 @@ u32 func_ov007_02134580(S *a, u32 state)
         a->f2d0 = func_020e6010(&q);
         func_020e5354();
         if (r4 == 0) {
-            func_020a2ae8(1);
+            Sound_PlayMenuEffect(1);
         }
         break;
     case 8:
@@ -193,13 +193,13 @@ u32 func_ov007_02134580(S *a, u32 state)
         }
         a->f2c0 = func_ov007_02133f08(e[2], a->idx, a->count, k);
         a->b4 = 1;
-        func_020a2ae8(0xc);
+        Sound_PlayMenuEffect(0xc);
         break;
     case 11:
         func_ov007_0213450c();
         if (a->f2c0 != 0) {
             MenuWidget_CloseTree(a->f2c0);
-            func_020a2ae8(5);
+            Sound_PlayMenuEffect(5);
         }
         break;
     case 12:
@@ -227,7 +227,7 @@ u32 func_ov007_02134580(S *a, u32 state)
         func_ov007_0213413c(a, 0);
         if (a->f2c4 != 0) {
             MenuWidget_CloseTree(a->f2c4);
-            func_020a2ae8(5);
+            Sound_PlayMenuEffect(5);
         }
         func_0208a49c(1, 3, 0x10, 0);
         break;

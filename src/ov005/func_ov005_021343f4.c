@@ -9,7 +9,7 @@ extern T16 data_ov005_02138d06;
 
 extern P *func_020b1084(void *, u32, u32, void *);
 extern void *UiElement_FindById(void *, u32);
-extern void func_020afc78(void *, u32, u32);
+extern void UiNumber_SetValue(void *, u32, u32);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void func_020b2574(void *, void *);
 extern void UiObj_ShowTree(void *);
@@ -35,7 +35,7 @@ s32 func_ov005_021343f4(Obj *o, s32 *msg)
         break;
     }
     case 8:
-        func_020afc78(UiElement_FindById(o->sub24, 2), 0, *(u32 *)(gAuctionSub + 0x158));
+        UiNumber_SetValue(UiElement_FindById(o->sub24, 2), 0, *(u32 *)(gAuctionSub + 0x158));
     default:
         return Stub_ReturnZero(o, 0);
     }

@@ -22,7 +22,7 @@ typedef struct {
     s32 f90;
 } W;
 
-extern s32 func_02020e98(void);
+extern s32 AudioStream_GetVolumePercent(void);
 extern void func_02020b00(void);
 extern s32 func_02020ae4(void);
 extern void func_02020b14(void);
@@ -33,7 +33,7 @@ s32 func_0210099c(W *self)
     switch (self->st) {
     case 1:
         if (self->fl.b1 != 0) {
-            if (func_02020e98() != 0) {
+            if (AudioStream_GetVolumePercent() != 0) {
                 break;
             }
             *(u32 *)&self->fl &= ~2;

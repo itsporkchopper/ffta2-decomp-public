@@ -2,7 +2,7 @@
 typedef struct { s16 x; s16 y; u8 f4; u8 f5; u8 f6; u8 f7; u8 f8; u8 f9; u8 fa; u8 fb; u8 fc; u8 fd; u16 fe; } Ent;
 typedef struct { u8 n; u8 p[3]; Ent *tab; } Grp;
 typedef struct { u32 w; u16 h; u16 pad; } Out;
-extern u32 func_02086658(u32 a, u32 b);
+extern u32 Oam_PackShapeAndSize(u32 a, u32 b);
 extern u32 func_02086644(u32 a, u32 b, u32 c, u32 d);
 extern void func_020a64fc(Out *o);
 #pragma opt_strength_reduction off
@@ -22,7 +22,7 @@ void func_020a652c(Grp *g, s16 x, s16 y, s8 fl, u8 a, s8 b)
     goto cond;
 body:
     e = &g->tab[i];
-    v8 = func_02086658(e->fb, e->fc);
+    v8 = Oam_PackShapeAndSize(e->fb, e->fc);
     u9 = e->fd;
     if (*(s8 *)&b != -1) u9 = *(s8 *)&b;
     if (fl != -1) {

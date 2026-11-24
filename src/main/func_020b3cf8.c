@@ -32,7 +32,7 @@ typedef struct O {
 } O;
 typedef struct { u8 pad[0xc4]; s32 lo : 8; s32 b8 : 1; } OS;
 
-extern u32 func_020b3968(O *o);
+extern u32 UiList_GetVisibleRowCount(O *o);
 extern u32 func_020b397c(O *o);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(u8 *p, s32 x, s32 y, s32 k);
@@ -79,7 +79,7 @@ s32 func_020b3cf8(O *o, u16 *p9, u16 k8, s32 flag, u16 k5)
     s32 t;
     s32 s;
 
-    v7 = (s16)func_020b3968(o);
+    v7 = (s16)UiList_GetVisibleRowCount(o);
     v4 = (s16)func_020b397c(o);
     if (v7 > o->f9c) {
         v7 = o->f9c;

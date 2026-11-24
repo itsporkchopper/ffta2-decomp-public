@@ -17,7 +17,7 @@ typedef struct {
     u32 f148_3 : 1;
 } Obj;
 
-extern void func_020a2ae8(s32 n);
+extern void Sound_PlayMenuEffect(s32 n);
 
 #pragma opt_strength_reduction off
 void func_0204b678(Obj *o, s32 n)
@@ -38,7 +38,7 @@ body:
         p[i].cnt = (u16)(p[i].cnt + 0xffff);
         if (p[i].cnt == 0) {
             if (o->f148_3 != 0) {
-                func_020a2ae8(14);
+                Sound_PlayMenuEffect(14);
             }
         }
     }

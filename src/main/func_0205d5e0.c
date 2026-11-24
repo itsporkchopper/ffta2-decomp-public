@@ -1,8 +1,8 @@
 #include "types.h"
-extern u32 *func_020bca88(void);
+extern u32 *Battle_GetUnitTable(void);
 s32 func_0205d5e0(s32 i)
 {
-    u32 *t = func_020bca88();
+    u32 *t = Battle_GetUnitTable();
     s32 j = i + 1;
     goto cond;
 body:

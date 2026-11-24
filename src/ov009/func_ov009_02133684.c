@@ -48,7 +48,7 @@ extern void func_0208f96c(void);
 extern u32 UiTexture_GetOrLoad(s32 a, void *p, s32 b, s32 c);
 extern void func_020a4768(void *p);
 extern u32 func_020a477c(void *p);
-extern u32 func_020a4850(void *p, s32 a);
+extern u32 UiLayout_Load(void *p, s32 a);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void *func_02098ea4(s32 a);
 extern s32 func_02042268(void *a);
@@ -106,7 +106,7 @@ u32 func_ov009_02133684(C *c)
     s.c = 3;
     s.d = 2;
     gSaveMenu->w0 = func_020a477c(&s);
-    data_0212f280 = func_020a4850(data_ov009_02134e44, 2);
+    data_0212f280 = UiLayout_Load(data_ov009_02134e44, 2);
     one = 1;
     for (;;) {
         if (UiResource_AreLoadsComplete()) break;

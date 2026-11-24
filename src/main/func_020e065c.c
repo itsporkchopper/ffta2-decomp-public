@@ -1,11 +1,11 @@
 #include "types.h"
 
 typedef struct { s16 f1c, f1e; u16 f20, f22; } R;
-extern struct { s32 pad[8]; u8 *r; } data_02131644;
+extern struct { s32 pad[8]; u8 *r; } gUiWindows;
 
 s32 func_020e065c(s32 *o)
 {
-    u8 *r = data_02131644.r;
+    u8 *r = gUiWindows.r;
 
     if (r == 0 || o == 0) return 0;
     o[0] = *(s16 *)(r + 0x1c);

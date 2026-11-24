@@ -42,7 +42,7 @@ typedef struct Rc {
 } Rc;
 
 extern I *UiElement_FindById(void *p, u32 id);
-extern s32 func_020b3968(W *w);
+extern s32 UiList_GetVisibleRowCount(W *w);
 extern s32 func_020b397c(W *w);
 extern void HitRects_Add(void *dst, Rc *r, s32 n);
 
@@ -100,5 +100,5 @@ icond:
     if (col < func_020b397c(w)) goto ibody;
     row++;
 ocond:
-    if (row < func_020b3968(w)) goto obody;
+    if (row < UiList_GetVisibleRowCount(w)) goto obody;
 }

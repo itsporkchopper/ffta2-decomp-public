@@ -18,14 +18,14 @@ extern void func_02091a4c(s32 a, s32 b);
 extern void func_02096050(void);
 extern s32 func_02091b04(void);
 extern void func_02020ef0(u32 a, u32 b);
-extern s32 func_02020e98(void);
+extern s32 AudioStream_GetVolumePercent(void);
 extern void func_02020b00(void);
 extern s32 func_02020ae4(void);
 extern void func_02020b14(void);
 extern s32 func_02089b4c(T *t);
 extern void func_02093b84(u32 a);
 extern void func_02093acc(u32 a);
-extern void func_020d3a80(u32 a);
+extern void EventScript_Enqueue(u32 a);
 extern P *func_020bcb88(void);
 extern void func_02098db0(u32 a, u32 b);
 
@@ -58,7 +58,7 @@ s32 func_02089bcc(T *t)
     if (func_02091b04() != 0) {
         func_02020ef0(0x20, 0);
         for (;;) {
-            if (func_02020e98() == 0) break;
+            if (AudioStream_GetVolumePercent() == 0) break;
             t->f0c(1);
         }
         func_02020b00();
@@ -77,7 +77,7 @@ s32 func_02089bcc(T *t)
         func_02093b84(0);
         func_02093e0c(0x28);
         func_02093acc(0);
-        func_020d3a80(2);
+        EventScript_Enqueue(2);
     } else {
         func_02093e0c(r4);
         t->f0c(1);

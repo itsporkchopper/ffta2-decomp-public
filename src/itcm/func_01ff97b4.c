@@ -4,13 +4,13 @@ typedef struct {
     u32 arr[0x80];
     u16 count;
 } G;
-extern G *data_0212e4a4;
+extern G *gGraphicsTransferState;
 extern void Mem_FreeAny(u32 a);
 void func_01ff97b4(void)
 {
     s32 i;
     G *p;
-    if (data_0212e4a4 == 0) {
+    if (gGraphicsTransferState == 0) {
         return;
     }
     i = 0;
@@ -19,7 +19,7 @@ body:
     Mem_FreeAny(p->arr[i]);
     i++;
 cond:
-    p = data_0212e4a4;
+    p = gGraphicsTransferState;
     if (i < p->count) goto body;
     p->count = 0;
 }

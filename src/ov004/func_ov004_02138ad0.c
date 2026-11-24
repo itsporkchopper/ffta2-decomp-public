@@ -12,10 +12,10 @@ typedef struct {
 typedef struct { u32 pad[3]; void (*fn)(int); } O;
 extern void Msg_CopyRecord(u32, void *);
 extern void MI_CpuFill8(void *, int, int);
-extern int func_02054da8(C *, void *);
+extern int Obj_CreateMessageWindow(C *, void *);
 extern void Obj_RequestOpenById(int);
 extern int Obj_GetStateById(int);
-extern int func_02053a58(int);
+extern int Obj_GetChoiceIndexById(int);
 extern int func_02053d0c(int);
 extern void Obj_CloseAndDestroy(O *, int *, int);
 
@@ -41,13 +41,13 @@ int func_ov004_02138ad0(O *o, u32 id, u32 val)
     c.w0 = 1;
     c.w6 = 0;
     c.w2 = 1;
-    h = func_02054da8(&c, buf);
+    h = Obj_CreateMessageWindow(&c, buf);
     Obj_RequestOpenById(h);
     for (;;) {
         if (Obj_GetStateById(h) == 7) break;
         o->fn(1);
     }
-    r = func_02053a58(h);
+    r = Obj_GetChoiceIndexById(h);
     r = (r != func_02053d0c(h)) ? 1 : 0;
     Obj_CloseAndDestroy(o, &h, 1);
     return r;

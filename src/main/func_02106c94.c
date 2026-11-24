@@ -13,7 +13,7 @@ extern void func_0210a300(S *);
 extern s32 SaveData_GetFlag(s32);
 extern void func_02099e94(void);
 extern void func_02093d0c(s32);
-extern void func_02094160(s32);
+extern void Unit_ResolveSelector(s32);
 extern u32 func_020a48b0(void);
 extern void func_02099e50(u32, s32);
 extern s32 UiResource_AreLoadsComplete(void);
@@ -40,7 +40,7 @@ w2:
         t = 1;
     w3:
         if (func_02091bfc() != 0) { s->fc(t); goto w3; }
-        func_02094160(0x1a);
+        Unit_ResolveSelector(0x1a);
         func_02099e50(func_020a48b0(), 1);
         t = 1;
     w4:

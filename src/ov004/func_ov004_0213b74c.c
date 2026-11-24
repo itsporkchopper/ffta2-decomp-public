@@ -47,7 +47,7 @@ extern s32 Stub_ReturnZero(Obj *, s32);
 extern void UiObj_SetRect(Obj *, s32, s32, s32, s32);
 extern void *func_020b1084(void *, void *, s32, void *);
 extern void *UiElement_FindById(void *, s32);
-extern void func_020b3790(void *, void *);
+extern void UiList_SetItemDrawCallback(void *, void *);
 extern void UiObj_ShowTree(Obj *);
 extern void func_ov004_0213b554(void);
 extern s32 Pad_GetPressed(void);
@@ -85,7 +85,7 @@ s32 func_ov004_0213b74c(Obj *o, s32 *msg)
         it = UiElement_FindById((u8 *)o + 0x24, 0x15);
         o->f7c = *(Sub **)((u8 *)it + 0x14);
         if (o->f7c != 0) o->f7c->b6 = 1;
-        func_020b3790(o->f7c, func_ov004_0213b554);
+        UiList_SetItemDrawCallback(o->f7c, func_ov004_0213b554);
         UiObj_ShowTree(o);
         break;
     }

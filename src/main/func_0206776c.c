@@ -15,7 +15,7 @@ extern u32 func_0206fdb8(u8 *a, s32 b, u32 c, void *d, void *e);
 extern void Battle_SetUnitSelectionEnabled(s32 a);
 extern void func_020a0798(s32 a);
 extern u32 UnitActor_FindByUnit(void *a, u32 b);
-extern void func_0205d83c(void *n, u8 *a, u8 *b);
+extern void UnitActor_GetBattleSlotPosition(void *n, u8 *a, u8 *b);
 extern u32 func_0205d784(void *a, u32 b, u32 c);
 extern u32 UnitActor_GetUnit(void);
 extern void SaveData_SetByteVariable(u32 a, u32 b);
@@ -23,7 +23,7 @@ extern s32 func_02049b38(u32 a, s32 b, u32 c);
 extern void func_02082b24(u8 *self, u32 r9, u32 r8, u32 d, u32 e);
 extern void func_020700dc(void *);
 extern s32 func_020701f8(void *);
-extern void func_02070174(void *);
+extern void BattleCalc_Release(void *);
 extern u32 func_020751f8(void *a, u8 *b, u32 c, u32 d, void *e, void *f, u32 g, u32 h);
 extern void func_020e0834(void);
 extern void MsgGroup_Unload(s32 a);
@@ -64,7 +64,7 @@ extern void Unit_SetFlag(u32 a, u32 b, u32 c);
 extern void func_0207bbfc(u32, void *, void *, s32, s32, s32, s32, s32);
 extern void UnitActor_GetRenderPositionByUnit(u32 a, s16 *b);
 extern void func_0206ddd4(s32 a, s32 b, s32 c);
-extern s32 func_0206dd80(void);
+extern s32 Battle_GetCameraMoveState(void);
 extern s32 func_020adb74(void);
 extern s32 func_020ade84(u32 a);
 extern void func_020827f8(void *, u32, s32, s32);
@@ -219,7 +219,7 @@ top:
         MI_CpuFill8(&w[0], 0, 0x10);
         w[0].f0 = 0x70;
         w[0].f4 = (u16)func_020b82c8(0x70, 0xa);
-        func_0205d83c((void *)UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, A), &en[0].b0, &en[0].b1);
+        UnitActor_GetBattleSlotPosition((void *)UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, A), &en[0].b0, &en[0].b1);
         r5 = *(u32 *)(self + 0x208) & 0xff;
         F(u32, 0xc930) |= 0x20000000;
         en[0].fl.f3 = r5;
@@ -243,7 +243,7 @@ top:
         MsgGroup_Unload(0x2f);
         MsgGroup_Unload(0x1e);
         MsgGroup_Unload(0x1f);
-        func_02070174(Battle_GetContext() + 0x6c + 0xc400);
+        BattleCalc_Release(Battle_GetContext() + 0x6c + 0xc400);
         if (r4 == 0) goto top;
         {
             u8 *g5 = Battle_GetContext();
@@ -267,7 +267,7 @@ c15:
         *(u32 *)(self + 0x208) = 0x8000031f;
         w[0].f0 = 0x31f;
         w[0].f4 = 0;
-        func_0205d83c((void *)UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, A), &en[0].b0, &en[0].b1);
+        UnitActor_GetBattleSlotPosition((void *)UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, A), &en[0].b0, &en[0].b1);
         func_020a0798(0);
         r6 = (u32)Battle_GetContext();
         A = func_02067370((u8 *)r6, F(u32, 0xc90c), r4, A);
@@ -373,13 +373,13 @@ f230:
         UnitActor_GetRenderPositionByUnit(A0, pos);
         func_0206ddd4(pos[0] - 0x80, pos[1] - 0x78, 0x10);
         r4 = 1;
-        WAITWHILE(func_0206dd80() != 0)
+        WAITWHILE(Battle_GetCameraMoveState() != 0)
     }
 l82c8:
     func_0206d6d8();
     if (st != 0) {
         r6 = 0;
-        func_02070174(Battle_GetContext() + 0x6c + 0xc400);
+        BattleCalc_Release(Battle_GetContext() + 0x6c + 0xc400);
         r4 = 1;
         goto wcond;
 wbody:
@@ -498,7 +498,7 @@ fe:
         WAIT(1);
         func_0208328c(0);
     }
-    func_02070174(Battle_GetContext() + 0x6c + 0xc400);
+    BattleCalc_Release(Battle_GetContext() + 0x6c + 0xc400);
     if (st == 0) goto top;
     r4 = (u32)Battle_GetContext();
     func_020827f8((void *)r4, F(u32, 0xc91c), 0, 1);

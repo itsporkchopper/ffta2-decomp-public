@@ -45,7 +45,7 @@ extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(u8 *, u32, u32, u32);
 extern s32 func_020ca90c(u8 *, u32, u32);
 extern s32 func_020ca85c(u8 *, u32, u32, u32);
-extern void func_020a2ae8(u32);
+extern void Sound_PlayMenuEffect(u32);
 extern void func_02051d2c(S *, s32);
 extern void func_02051684(S *);
 extern s32 _s32_div_f(s32, s32);
@@ -114,7 +114,7 @@ top:
                     else s->f1a4 = 0xb;
                     s->h902 = -1;
                     r5 = 0;
-                    func_020a2ae8(8);
+                    Sound_PlayMenuEffect(8);
                 }
             } else if (r9 & 2) {
                 r0 = HitRects_FindAt(s->f19c, pr[1], pr[0], 1);
@@ -141,12 +141,12 @@ top:
         if (s->a79c[s->b68e] & 1) {
             s->f1a4 = 8;
             if (s->b9) return;
-            func_020a2ae8(0xa);
+            Sound_PlayMenuEffect(0xa);
             return;
         } else {
             s->f1a4 = 7;
             if (s->b9) return;
-            func_020a2ae8(1);
+            Sound_PlayMenuEffect(1);
             return;
         }
     }
@@ -154,7 +154,7 @@ top:
         s->h830 = r5;
         s->f1a4 = 9;
         if (s->b10) return;
-        func_020a2ae8(4);
+        Sound_PlayMenuEffect(4);
         return;
     }
     r6 = s->f828();
@@ -248,13 +248,13 @@ top:
         }
         s->h900 = s->b68f;
         s->h902 = s->h900;
-        func_020a2ae8(8);
+        Sound_PlayMenuEffect(8);
         return;
     }
     if (r6 & 0x40) {
         if (s->b68e != 0) {
             s->b68e = s->b68e - 1;
-            func_020a2ae8(8);
+            Sound_PlayMenuEffect(8);
             if (s->b68f != 0) {
                 s->b68f = s->b68f - 1;
             } else {
@@ -269,7 +269,7 @@ top:
         }
         if ((r5 & 0x40) == 0) return;
         s->b68e = s->b68c - 1;
-        func_020a2ae8(8);
+        Sound_PlayMenuEffect(8);
         if (s->b68d < s->b68c) s->b68f = s->b68d - 1;
         else s->b68f = s->b68c - 1;
         if (s->b698 != 0) {
@@ -284,7 +284,7 @@ top:
     if (r6 & 0x80) {
         if (s->b68e < s->b68c - 1) {
             s->b68e = s->b68e + 1;
-            func_020a2ae8(8);
+            Sound_PlayMenuEffect(8);
             if (s->b68f < s->b68d - 1) {
                 s->b68f = s->b68f + 1;
             } else {
@@ -299,7 +299,7 @@ top:
         }
         if ((r5 & 0x80) == 0) return;
         s->b68e = 0;
-        func_020a2ae8(8);
+        Sound_PlayMenuEffect(8);
         s->b68f = 0;
         if (s->b698 != 0) {
             func_02051d2c(s, (s16)((s->b68c - s->b68d) << 4));

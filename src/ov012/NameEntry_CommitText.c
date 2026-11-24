@@ -2,7 +2,7 @@
 
 extern u8 *SaveData_GetMetadata(void);
 extern s32 func_0204b47c(u32);
-extern void func_0204ac60(u8 *, u8 *, u8 *);
+extern void Text_Concat(u8 *, u8 *, u8 *);
 
 #pragma opt_strength_reduction off
 void NameEntry_CommitText(u8 *o)
@@ -39,7 +39,7 @@ d2:
     *t = 0;
     goto c3;
 b3:
-    func_0204ac60(t, t, o + 0x90 + i * 2);
+    Text_Concat(t, t, o + 0x90 + i * 2);
     i++;
 c3:
     if (i <= j) goto b3;

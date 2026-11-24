@@ -15,7 +15,7 @@ extern s32 func_0210d6c4(R *r);
 extern u32 func_02089700(T *t, u32 a, u32 b);
 extern void func_0210d798(u8 *e, s32 a);
 extern u32 SaveData_GetMainBlock(void);
-extern u32 func_0208333c(void);
+extern u32 SaveData_GetSecondaryBlock(void);
 extern void func_0210d6f4(u8 *a, u32 b);
 extern void func_02089840(u8 *a, u32 b);
 extern s32 func_0210d770(T *t, s32 i, u8 *a, u32 *p);
@@ -65,7 +65,7 @@ s32 func_020898e8(T *t, u32 *p)
     h = func_02089700(t, 0x90a5, 0x48);
     func_0210d798((u8 *)r7 + 0x34 + r4 * 0x2c, 2);
     func_0210d6f4(r8 + 0x1b8, SaveData_GetMainBlock());
-    func_02089840(r8 + 0x35c0, func_0208333c());
+    func_02089840(r8 + 0x35c0, SaveData_GetSecondaryBlock());
     if (func_0210d770(t, r4, r8 + 0x1b8, p) == 1) {
         Obj_CloseAndDestroy(t, &h, 0);
         return 1;

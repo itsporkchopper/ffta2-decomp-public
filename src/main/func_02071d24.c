@@ -14,7 +14,7 @@ extern s32 func_020470b4(s32);
 extern Pt *Mem_AllocHeap5(s32);
 extern s32 func_0205d784(s32, s32, s32);
 extern void *func_020fae00(s32, s32, s32);
-extern u32 *func_020fad98(void *);
+extern u32 *BattleMapObject_GetTileData(void *);
 extern s32 Unit_GetProperty(s32, s32);
 extern u32 func_020fad24(u32 *);
 extern s32 Dir_FromDelta(s32, s32);
@@ -79,7 +79,7 @@ lb:
         {
             void *p = func_020fae00(a + 0xc728, buf[idx].x, buf[idx].y);
             if (p != 0) {
-                u32 *q = func_020fad98(p);
+                u32 *q = BattleMapObject_GetTileData(p);
                 BOOL bb = (Unit_GetProperty(b, 8) & 1) != 0;
                 if (!bb) r11 |= func_020fad24(q);
                 else r11 |= ((B17 *)q)->b17;

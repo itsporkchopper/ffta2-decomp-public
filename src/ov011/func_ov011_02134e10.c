@@ -15,16 +15,16 @@ typedef struct {
     u32 f15 : 1;
 } Self;
 
-extern s32 func_020e1190(void);
-extern void func_020e10c8(void);
+extern s32 HelpWindow_IsReady(void);
+extern void HelpWindow_RequestClose(void);
 extern void func_020a0670(s32);
 extern void func_020a0798(s32);
 extern s32 func_ov011_0213f1fc(s32, s32, s32, u8, s32);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 
 void func_ov011_02134e10(Self *self) {
-    if (func_020e1190() != 0) {
-        func_020e10c8();
+    if (HelpWindow_IsReady() != 0) {
+        HelpWindow_RequestClose();
         self->b1fc = 6;
     }
     func_020a0670(1);

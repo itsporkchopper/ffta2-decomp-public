@@ -9,7 +9,7 @@ typedef struct { u8 a; u8 b; u8 pad[2]; void *p; } S;
 extern const u8 data_0211b5e2[];
 extern void func_020e52fc();
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
-extern u32 func_020e501c(S *s, s32 a, void *o);
+extern u32 ResourceLoad_Start(S *s, s32 a, void *o);
 extern P *func_020b1084(void *a, u32 b, s32 c, void *d);
 extern void func_020fca64(O *o, u32 a, u32 b);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
@@ -40,7 +40,7 @@ s32 func_020fce0c(O *o, M *m)
             s.a = 5;
             s.b = 0xff;
             s.p = (u8 *)o + 0xb8;
-            o->fd8 = func_020e501c(&s, 1, o);
+            o->fd8 = ResourceLoad_Start(&s, 1, o);
         } else {
             o->fd8 = 0;
             o->fa8 |= 0x100;

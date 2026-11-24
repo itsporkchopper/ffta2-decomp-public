@@ -27,11 +27,11 @@ extern s32 func_0207dac8(void *it, s32 n);
 extern void func_0207d910(u32 a, void *b, u32 c);
 extern s32 func_0207d8b0(u32 a, u32 b, u32 c, void *d, u32 e, void *f, u32 g, u32 h);
 extern s32 func_02046fd8(u32 v);
-extern void func_0206e4c4(u32 a, u32 b, u32 c);
+extern void UnitActor_QueueFadeByUnit(u32 a, u32 b, u32 c);
 extern void func_0206ee28(u32 a, u32 b);
 extern void func_0207d6ec(O *o, u32 a, u32 b, void *it);
 extern V *func_0207c150(u32 a, u8 *b);
-extern void func_020a2b0c(u32 v);
+extern void Sound_PlayBattleEffect(u32 v);
 extern void func_0206e334(u32 id);
 extern void func_0206e20c(u32 id);
 extern void func_0206e248(u32 id, u32 a, u32 b);
@@ -128,7 +128,7 @@ kbody:
         if (it->h4 & 0x4000) {
             if (r7 == 0 || func_02046fd8(r11) != 0) {
                 if (!((o->f28 << 22) >> 31)) {
-                    if (!tst400(h)) func_0206e4c4(h, 0x10, 1);
+                    if (!tst400(h)) UnitActor_QueueFadeByUnit(h, 0x10, 1);
                 }
             }
         }
@@ -138,7 +138,7 @@ kbody:
             ret = 0x12;
         } else if (it->h4 & 0x80) {
             V *v = func_0207c150(o->h20, o->f08 + 0xc);
-            if (v != 0 && s2c->f16_4) func_020a2b0c(v->ha);
+            if (v != 0 && s2c->f16_4) Sound_PlayBattleEffect(v->ha);
             ret = 0x20;
         } else if (it->h4 & 4) {
             ret = 0x50;

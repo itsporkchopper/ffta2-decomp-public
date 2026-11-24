@@ -24,7 +24,7 @@ typedef struct {
 } S;
 typedef struct { s32 v; u8 pad[0x10]; } E14;
 #define WW ((W *)w8)
-extern s32 func_020b3968(W *w);
+extern s32 UiList_GetVisibleRowCount(W *w);
 extern u16 Pad_GetHeld(void);
 extern u16 Pad_GetRepeat(void);
 extern u32 Touch_GetFlags(void);
@@ -32,7 +32,7 @@ extern u32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 func_020ca85c(void *a, u32 b, u32 c, u32 d);
 extern s32 HitRects_FindAt(void *a, u32 b, u32 c, u32 d);
 extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
-extern void func_020a2ae8(u32 a);
+extern void Sound_PlayMenuEffect(u32 a);
 
 void func_ov007_0213ad48(S *a) {
     s32 mid;
@@ -64,7 +64,7 @@ void func_ov007_0213ad48(S *a) {
     if (w == 0) {
         return;
     }
-    r4 = func_020b3968(w);
+    r4 = UiList_GetVisibleRowCount(w);
     step = r4;
     if (a->f1d6 <= r4) {
         return;
@@ -136,6 +136,6 @@ void func_ov007_0213ad48(S *a) {
     }
     if (changed) {
         func_020b3be0(a->p3e4, r9, r9, 0);
-        func_020a2ae8(8);
+        Sound_PlayMenuEffect(8);
     }
 }

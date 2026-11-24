@@ -24,7 +24,7 @@ extern s32 func_02094e74(u8 *h, u32 a);
 extern void LineStepper_Init(void *p, s32 a, s32 b, s32 c, s32 d);
 extern void LineStepper_Step(void *p);
 extern s32 LineStepper_IsDone(void *p);
-extern void func_0206e078(u8 *h, s16 *a, s16 *b, s16 *c);
+extern void UnitActor_GetWorldPositionByUnit(u8 *h, s16 *a, s16 *b, s16 *c);
 extern void func_0206e0bc(u8 *h, s32 a, s32 b, s32 c);
 extern void func_02094ddc(u8 *h, u32 a, u32 b);
 extern s32 func_020941b8(void);
@@ -105,7 +105,7 @@ void func_0209ac94(S *s)
         LineStepper_Init(&o->e1, func_02094e74(h, 0), 0, 0, 0x10);
         p = 0;
         q = 0;
-        func_0206e078(h, &L.x, &L.y, &L.z);
+        UnitActor_GetWorldPositionByUnit(h, &L.x, &L.y, &L.z);
         switch (o->f4c) {
         case 0: p = L.z; q = (s16)(p + o->f4d); break;
         case 2: p = L.x; q = (s16)(p + o->f4d); break;
@@ -121,7 +121,7 @@ void func_0209ac94(S *s)
         LineStepper_Step(&o->e1);
         func_02094ddc(h, 0, o->e1 & 0xff);
         LineStepper_Step(&o->e0);
-        func_0206e078(h, &L.x, &L.y, &L.z);
+        UnitActor_GetWorldPositionByUnit(h, &L.x, &L.y, &L.z);
         switch (o->f4c) {
         case 0: L.z = o->e0; break;
         case 2: L.x = o->e0; break;

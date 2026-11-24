@@ -12,13 +12,13 @@ extern void func_ov005_0213563c(O *);
 extern void func_ov005_02136e74(void);
 extern void func_ov005_02133004(void);
 extern void func_ov005_021330c4(void);
-extern void func_0201ddf8(void *, void *);
+extern void Task_SetPostCallback(void *, void *);
 extern void func_ov005_02136b98(void);
 extern void func_ov005_02135004(s32, s32, s32);
 extern u8 *func_020bd270(void);
 extern void func_020917dc(s32);
 extern s32 func_02091bfc(void);
-extern void func_02094160(s32);
+extern void Unit_ResolveSelector(s32);
 extern s32 func_020a48b0(void);
 extern void func_02099e50(s32, s32);
 extern s32 UiResource_AreLoadsComplete(void);
@@ -43,7 +43,7 @@ s32 AuctionSub_Main(O *obj)
     func_ov005_02136e74();
     func_ov005_02133004();
     func_ov005_021330c4();
-    func_0201ddf8(obj, func_ov005_02136b98);
+    Task_SetPostCallback(obj, func_ov005_02136b98);
     *(s32 *)(gAuctionSub + 0x15c) = 0;
     func_ov005_02135004(*(s32 *)(gAuctionSub + 0x15c), *p4 != 6, 0);
     st = 0;
@@ -52,7 +52,7 @@ s32 AuctionSub_Main(O *obj)
     *(s32 *)(gAuctionSub + 0x158) = *(u16 *)(sv + 0x25e0);
     func_020917dc(2);
     w1: if (func_02091bfc() != 0) { obj->cb(1); goto w1; }
-    func_02094160(0x1b);
+    Unit_ResolveSelector(0x1b);
     func_02099e50(func_020a48b0(), 1);
     w2: if (UiResource_AreLoadsComplete() == 0) { obj->cb(1); goto w2; }
     for (;;) {

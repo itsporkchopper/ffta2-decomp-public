@@ -2,9 +2,9 @@
 
 typedef struct P { struct P *self; u32 f4; u8 b8; u8 b9; u8 pad[0xa]; u32 f14; u8 pad2[0x30]; } P;
 typedef struct { u32 pad : 17; u32 f17 : 1; u32 f18 : 1; } B;
-extern P *func_020bca94(void);
+extern P *BattleSlot_GetArray(void);
 extern void *BattleSlot_GetProperty(void *, s32);
-extern u8 *func_020bd280(void);
+extern u8 *UnitRoster_GetArray(void);
 extern u8 *func_020bcaa4(void);
 extern u8 *func_020bcab8(void);
 extern u32 func_020ba044(void *);
@@ -15,7 +15,7 @@ extern s32 Unit_TestFlagSafe(void *, s32);
 extern u8 *Battle_GetContext(void);
 extern void func_02059a0c(u8 *, void *);
 extern void func_0209703c(void *, s32, s32);
-extern void func_0206d858(void *, s32);
+extern void UnitActor_SetAlphaByUnit(void *, s32);
 extern void func_0206dd28(void *, s32);
 extern void func_0206dcc8(void *);
 extern B *func_020ba37c(s32);
@@ -28,7 +28,7 @@ static inline BOOL t80(void *o) { return (Unit_GetProperty(o, 8) & 0x80) != 0; }
 #pragma opt_lifetimes off
 void func_020970d8(s32 i)
 {
-    P *p = func_020bca94();
+    P *p = BattleSlot_GetArray();
     i = 0;
     goto cond;
 body:
@@ -41,7 +41,7 @@ body:
         if (v == 0) goto next;
         switch (v >> 8) {
         case 0:
-            r9 = func_020bd280() + ((v & 0xff) - 1) * 0x11c;
+            r9 = UnitRoster_GetArray() + ((v & 0xff) - 1) * 0x11c;
             break;
         case 1:
             r9 = func_020bcaa4() + ((v & 0xff) - 1) * 0x11c;
@@ -67,7 +67,7 @@ body:
         func_02059a0c(Battle_GetContext() + 0x1b8 + 0x9c00, r9);
         func_0209703c(r9, p->b8, p->b9);
         bits = (u32)BattleSlot_GetProperty(p, 0x3a);
-        if (bits & 1) func_0206d858(r9, 0);
+        if (bits & 1) UnitActor_SetAlphaByUnit(r9, 0);
         if (bits & 2) func_0206dd28(r9, 0);
         if (bits & 4) func_0206dcc8(r9);
     }

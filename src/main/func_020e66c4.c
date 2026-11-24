@@ -14,13 +14,13 @@ typedef struct {
     u8 flag : 1;
 } G;
 extern G data_021316ec;
-extern s32 func_020f97d8(void);
+extern s32 DualScreen3D_IsEnabled(void);
 extern void func_020e6d78(void *p);
 extern void func_020e6bf0(u32 a, void *p, s32 c);
 void func_020e66c4(void)
 {
     s32 i;
-    if (func_020f97d8() != 0) {
+    if (DualScreen3D_IsEnabled() != 0) {
         return;
     }
     if (data_021316ec.b1b0 == 0) {

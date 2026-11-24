@@ -1,13 +1,13 @@
 #include "types.h"
 extern struct { u8 pad[0x28]; u32 f28; } data_0212e4b0;
-extern u8 data_0211ca28[];
+extern u8 gMsgRomIndexPathFmt[];
 extern void Mem_FreeThunk();
 extern u32 func_0201d63c(void);
 extern void OS_SPrintf();
 extern u32 FileEntry_Open();
 extern u32 FileEntry_GetSize(void);
 extern u32 Mem_AllocFromHeap();
-extern void func_0201ffa4();
+extern void FileEntry_ReadBlocking();
 extern void FileEntry_Close();
 void func_02084898(void)
 {
@@ -17,11 +17,11 @@ void func_02084898(void)
         Mem_FreeThunk();
         data_0212e4b0.f28 = 0;
     }
-    OS_SPrintf(buf, data_0211ca28, func_0201d63c());
+    OS_SPrintf(buf, gMsgRomIndexPathFmt, func_0201d63c());
     h = FileEntry_Open(buf);
     sz = FileEntry_GetSize();
     r = Mem_AllocFromHeap(0, sz, 6, 0);
     data_0212e4b0.f28 = r;
-    func_0201ffa4(h, r, sz);
+    FileEntry_ReadBlocking(h, r, sz);
     FileEntry_Close(h);
 }

@@ -23,7 +23,7 @@ typedef struct {
 
 extern void Msg_CopyRecord(u16 a, void *b);
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
-extern u32 func_02054da8(Cfg *a, void *b);
+extern u32 Obj_CreateMessageWindow(Cfg *a, void *b);
 extern void func_02054f48(u32 a, u32 b);
 extern void Obj_RequestOpenById(u32 a);
 extern s32 Obj_GetStateById(u32 a);
@@ -57,7 +57,7 @@ void func_ov003_021343bc(Obj *obj, u32 a, s16 b)
     cfg.fc = 2;
     cfg.f0 = 1;
     cfg.f8 = 1;
-    h = func_02054da8(&cfg, buf);
+    h = Obj_CreateMessageWindow(&cfg, buf);
     func_02054f48(h, 0);
     Obj_RequestOpenById(h);
     k = 1;

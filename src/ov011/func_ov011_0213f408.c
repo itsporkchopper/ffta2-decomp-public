@@ -37,11 +37,11 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern void func_020a0670(s32);
 extern void func_020a0798(s32);
 extern u32 Unit_GetProperty(u32, s32);
-extern void func_02091a9c(u32);
+extern void Text_SetPrimaryArgument(u32);
 extern u32 func_0210aa84(void);
 extern u8 *func_020bd270(void);
 extern void Msg_CopyRecord(u32, void *);
-extern s32 func_02054da8(void *, void *);
+extern s32 Obj_CreateMessageWindow(void *, void *);
 extern void Obj_RequestOpenById(s32);
 
 s32 func_ov011_0213f408(Self *self) {
@@ -56,13 +56,13 @@ s32 func_ov011_0213f408(Self *self) {
     self->w620 &= ~0x200;
     switch (self->h5ee) {
     case 10:
-        func_02091a9c(Unit_GetProperty(*self->w6c, 9));
+        Text_SetPrimaryArgument(Unit_GetProperty(*self->w6c, 9));
         self->b60a = 0xf;
         self->b60b = 0xa;
         id += 4;
         break;
     case 11:
-        func_02091a9c(Unit_GetProperty(*self->w6c, 9));
+        Text_SetPrimaryArgument(Unit_GetProperty(*self->w6c, 9));
         self->b60a = 0x1f;
         self->b60b = 0xa;
         id += 7;
@@ -90,7 +90,7 @@ s32 func_ov011_0213f408(Self *self) {
         }
         break;
     case 20:
-        func_02091a9c(func_0210aa84());
+        Text_SetPrimaryArgument(func_0210aa84());
         id = *(u32 *)(func_020bd270() + 0x25dc);
         if (func_0210aa84() <= id) {
             self->b60a = 0x2f;
@@ -122,7 +122,7 @@ s32 func_ov011_0213f408(Self *self) {
     s.f1 = 1;
     s.f3 = 1;
     s.f0 = 1;
-    self->wd0 = func_02054da8(&s, buf);
+    self->wd0 = Obj_CreateMessageWindow(&s, buf);
     Obj_RequestOpenById(self->wd0);
     return 0x18;
 }

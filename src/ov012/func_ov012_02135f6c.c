@@ -58,7 +58,7 @@ extern P *func_020b1084(void *, u32, u32, void *);
 extern void UiObj_SetRect(O *, s32, s32, u32, u32);
 extern u8 *UiElement_FindById(void *, u32);
 extern void func_020b37c4(u8 *, u32, u32, u32);
-extern void func_020b3790(u8 *, void *);
+extern void UiList_SetItemDrawCallback(u8 *, void *);
 extern void func_020b4ad4(u8 *, u32, u32, u32);
 extern void Text_Copy(void *, void *);
 extern void NameEntry_WriteCharacter(O *, void *);
@@ -107,7 +107,7 @@ s32 func_ov012_02135f6c(O *o, M *m)
         UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
         o->wb4 = (u8 *)((u32 *)UiElement_FindById(o->sub, 0xc))[5];
         func_020b37c4(o->wb4, o->b86, o->b86, 0);
-        func_020b3790(o->wb4, func_ov012_02135a10);
+        UiList_SetItemDrawCallback(o->wb4, func_ov012_02135a10);
         func_020b4ad4(o->wb4, o->wb8 + 0x98, 1, 4);
         i = 0;
         *(u32 *)((u8 *)o + 0x80) = 0;

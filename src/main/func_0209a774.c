@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[8]; u32 f8; u8 pad2[1]; u8 fd; u8 pad3[2]; u8 e0[0x16]; u8 e1[0x16]; u8 e2[0x16]; u32 f54; s16 f58; s16 f5a; s16 f5c; u16 f5e; } O;
 typedef struct { u32 pad; u32 pad2; O *o; } S;
-extern void func_0206e078(u32 a, s16 *b, s16 *c, s16 *d);
+extern void UnitActor_GetWorldPositionByUnit(u32 a, s16 *b, s16 *c, s16 *d);
 extern void func_0206e0bc(u32 a, s32 b, s32 c, s32 d);
 extern s32 FX_Sqrt(s32 a);
 extern s32 _s32_div_f(s32 a, s32 b);
@@ -18,7 +18,7 @@ void func_0209a774(S *s)
     case 0: {
         s16 tx, ty, tz;
         s16 d;
-        func_0206e078(o->f8, &x, &y, &z);
+        UnitActor_GetWorldPositionByUnit(o->f8, &x, &y, &z);
         tx = x + o->f58;
         ty = y + o->f5a;
         tz = z + o->f5c;

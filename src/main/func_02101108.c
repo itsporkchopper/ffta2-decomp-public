@@ -6,7 +6,7 @@ typedef struct {
 } Cb;
 
 extern void *data_02131cf0;
-extern const char data_0211e6fc[];
+extern const char gMenuNcRomIndexPathFmt[];
 extern void Mem_Free(void *);
 extern s32 func_0201d65c(void);
 extern void OS_SPrintf(char *, const char *, s32);
@@ -25,7 +25,7 @@ void func_02101108(Cb *p)
     if (data_02131cf0 != 0) {
         Mem_Free(data_02131cf0);
     }
-    OS_SPrintf(buf, data_0211e6fc, func_0201d65c());
+    OS_SPrintf(buf, gMenuNcRomIndexPathFmt, func_0201d65c());
     a = FileEntry_Open(buf);
     b = FileEntry_GetSize(a);
     data_02131cf0 = Mem_AllocFromHeap(0, b, 6, 0);

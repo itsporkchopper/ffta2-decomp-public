@@ -41,11 +41,11 @@ typedef struct {
 typedef struct { u32 pad[4]; void *f10; } G1;
 typedef struct { u32 pad; s32 f4; } G2;
 
-extern G1 data_02131644;
+extern G1 gUiWindows;
 extern G2 data_0211dee8;
 extern const u8 data_0211b034[];
 
-extern void *func_020e501c(const void *a, s32 b, void *c);
+extern void *ResourceLoad_Start(const void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(void *p);
 extern void UiObj_SetRect(void *o, u16 a, u16 b, s32 c, u16 d);
 extern void UiObj_ShowTree(void *o);
@@ -62,9 +62,9 @@ u32 func_020dc0d4(O *o, Msg *m)
     case 1:
         o->b7c = m->f4;
         o->h7e = o->b7c * 5;
-        o->f80 = func_020e501c(data_0211b034, 2, o);
+        o->f80 = ResourceLoad_Start(data_0211b034, 2, o);
         UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
-        { s32 k = -1; G1 *g = &data_02131644; G2 *h = &data_0211dee8; g->f10 = o; h->f4 = k; }
+        { s32 k = -1; G1 *g = &gUiWindows; G2 *h = &data_0211dee8; g->f10 = o; h->f4 = k; }
         break;
     case 7: {
         struct { u8 n; Pr x[3]; Pr y[3]; } s;
@@ -171,7 +171,7 @@ u32 func_020dc0d4(O *o, Msg *m)
             ResourceLoad_RequestDestroy(o->f80);
             o->f80 = 0;
         }
-        data_02131644.f10 = 0;
+        gUiWindows.f10 = 0;
         break;
     default:
         return Stub_ReturnZero(o, 0);

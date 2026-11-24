@@ -36,7 +36,7 @@ extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
 extern void func_02111804(void);
 extern s32 MenuGraphics_FinishResourceLoad(void *);
 extern s32 func_02101f58(void *);
-extern s32 func_021022bc(void *);
+extern s32 MenuGraphics_FinishTilemapLoad(void *);
 extern s32 func_02111894(void);
 extern void func_02101da8(void *);
 extern void func_0210206c(void *, s32);
@@ -76,8 +76,8 @@ void func_021125e4(u8 *o)
     for (;;) {
         if (MenuGraphics_FinishResourceLoad(&data_02132778) != 0
             && func_02101f58(&data_02132754) != 0
-            && func_021022bc(&data_02132704[0]) != 0
-            && func_021022bc(&data_02132704[1]) != 0) break;
+            && MenuGraphics_FinishTilemapLoad(&data_02132704[0]) != 0
+            && MenuGraphics_FinishTilemapLoad(&data_02132704[1]) != 0) break;
         (*(void (**)(s32))(o + 0xc))(1);
     }
     s = 1;

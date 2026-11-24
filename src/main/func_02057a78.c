@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } O;
 extern u32 func_0203c210(u32 a, u32 b);
-extern s32 func_020836e8(u32 a, u32 b);
+extern s32 GraphicsTransferQueue_ContainsTransfer(u32 a, u32 b);
 void func_02057a78(u32 a, u32 b, O *o)
 {
     u32 r;
@@ -13,5 +13,5 @@ c1:
     if (r == 0) goto b1;
     do {
         o->cb(1);
-    } while (func_020836e8(r, b) != 0);
+    } while (GraphicsTransferQueue_ContainsTransfer(r, b) != 0);
 }

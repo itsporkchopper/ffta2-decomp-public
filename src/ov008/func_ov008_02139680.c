@@ -29,9 +29,9 @@ extern u32 func_ov008_02139618(O *o, M *m);
 extern void HitRects_Register();
 extern void HitRects_Unregister();
 extern void UiObj_SetHitTestEnabled();
-extern s32 func_020e1190();
-extern s32 func_020e115c();
-extern void func_020e10c8();
+extern s32 HelpWindow_IsReady();
+extern s32 HelpWindow_IsClosed();
+extern void HelpWindow_RequestClose();
 extern void UiTextPanel_HideById();
 extern void Mem_Free();
 extern s32 Pad_GetPressed();
@@ -40,7 +40,7 @@ extern s32 Pad_GetHeld();
 extern s32 Touch_GetFlags();
 extern s32 UiTextPanel_GetTouchStateById();
 extern s32 func_020b472c();
-extern void func_020a2ae8();
+extern void Sound_PlayMenuEffect();
 extern void func_020b3630();
 extern void UiObj_RequestDestroy();
 extern u32 Stub_ReturnZero();
@@ -63,8 +63,8 @@ u32 func_ov008_02139680(O *o, M *m)
         break;
     case 4:
         HitRects_Unregister(o->f8c);
-        if (func_020e1190() != 0) {
-            func_020e10c8();
+        if (HelpWindow_IsReady() != 0) {
+            HelpWindow_RequestClose();
             o->f1d6 = 6;
         }
         UiObj_SetHitTestEnabled(o->f7c, 0);
@@ -92,11 +92,11 @@ u32 func_ov008_02139680(O *o, M *m)
         }
         if (func_020b472c(o->f7c, a, b, c, d) == 0) {
             if (a & 0x800) {
-                func_020a2ae8(8);
+                Sound_PlayMenuEffect(8);
                 func_020b3630(o->f7c, 0x8003);
                 if (o->f7c != 0) o->f7c->flags &= ~0x20;
             } else if (a & 0x100) {
-                func_020a2ae8(8);
+                Sound_PlayMenuEffect(8);
                 func_020b3630(o->f7c, 0x8002);
             }
         }
@@ -104,7 +104,7 @@ u32 func_ov008_02139680(O *o, M *m)
     }
     case 8:
         if (o->f1d6 != 0) {
-            if (func_020e1190() != 0 || func_020e115c() != 0) {
+            if (HelpWindow_IsReady() != 0 || HelpWindow_IsClosed() != 0) {
                 o->f1d6 = 0;
             }
         }

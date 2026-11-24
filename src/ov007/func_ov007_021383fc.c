@@ -61,7 +61,7 @@ extern void *func_ov007_02136dbc(u32 a, u32 b);
 extern void *func_ov007_02136f9c(u32 a);
 extern u32 func_ov007_02137c84(u32 a, u32 b);
 extern void *func_ov007_02137b5c(u32 a, u32 b, It *c);
-extern void func_020e0efc(u32 a, u32 b, u32 c);
+extern void UiTextPanel_SetGroupOffset(u32 a, u32 b, u32 c);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern void func_ov007_0213dd40(void *p, u32 a);
 extern u32 MenuWidget_IsReady(void *p);
@@ -77,7 +77,7 @@ extern u32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(void *a, u32 b, u32 c, u32 d);
 extern void func_ov007_02136a64(void *p, u32 a);
 extern void func_ov007_021371d0(void *p, It *e, u32 c);
-extern void func_020a2ae8(u32 a);
+extern void Sound_PlayMenuEffect(u32 a);
 extern void func_ov007_02136df4(void *p, u32 a);
 extern u32 func_020f8780(u32 a, u32 b);
 extern u32 func_02106518(u32 a, u32 b);
@@ -152,8 +152,8 @@ u32 func_ov007_021383fc(A *a, u32 *m)
             MenuWidget_Dismiss(a->pb4);
         }
         a->pb4 = func_ov007_02137b5c(a->f88, a->mode, &a->s->e[a->s->cur]);
-        func_020e0efc(0, 0, 0);
-        func_020e0efc(2, 0, 0xad);
+        UiTextPanel_SetGroupOffset(0, 0, 0);
+        UiTextPanel_SetGroupOffset(2, 0, 0xad);
         UiTextPanel_Show(0, a->f88, 0x23de, 0);
         if (a != 0) {
             a->f78_7 = 0;
@@ -265,7 +265,7 @@ u32 func_ov007_021383fc(A *a, u32 *m)
                         if (a->pb4 != 0) {
                             func_ov007_021371d0(a->pb4, &a->s->e[a->s->cur], 0);
                         }
-                        func_020a2ae8(8);
+                        Sound_PlayMenuEffect(8);
                     }
                 }
                 if (r6 == 0 && a->pb0 != 0 && (r4 & 0x800)) {

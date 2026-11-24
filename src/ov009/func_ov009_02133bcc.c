@@ -30,7 +30,7 @@ extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(void *a, u32 b, u32 c, u32 d);
 extern s32 func_020ca90c(void *a, u32 b, u32 c);
-extern void func_020a2ae8(s32 a);
+extern void Sound_PlayMenuEffect(s32 a);
 extern s32 UiTextPanel_GetTouchStateById(s32 a);
 extern void func_0210ceb4(s32 a);
 extern void HitRects_Unregister(void *a);
@@ -62,7 +62,7 @@ s32 func_ov009_02133bcc(C *c, s32 mode, s32 sel)
                 if (gSaveMenu->w20 != sel) {
                     prev = -1;
                     keys = 0;
-                    func_020a2ae8(8);
+                    Sound_PlayMenuEffect(8);
                 }
             } else if (t & 2) {
                 r = HitRects_FindAt(o->o80, bx[1], bx[0], 1);
@@ -80,25 +80,25 @@ s32 func_ov009_02133bcc(C *c, s32 mode, s32 sel)
         if (keys & 0x40) {
             sel--;
             if (sel < 0) sel = 1;
-            func_020a2ae8(8);
+            Sound_PlayMenuEffect(8);
         }
         if (keys & 0x80) {
             sel++;
             if (sel > 1) sel = 0;
-            func_020a2ae8(8);
+            Sound_PlayMenuEffect(8);
         }
         gSaveMenu->w20 = sel;
         if (keys & 1) {
             if (mode == 1) break;
             if (gSaveMenu->e[sel].w0 != 0) {
-                func_020a2ae8(1);
+                Sound_PlayMenuEffect(1);
                 break;
             }
-            func_020a2ae8(0xa);
+            Sound_PlayMenuEffect(0xa);
         }
         if (keys & 2) {
             sel = -1;
-            func_020a2ae8(4);
+            Sound_PlayMenuEffect(4);
             func_0210ceb4(3);
             break;
         }

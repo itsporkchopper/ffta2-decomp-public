@@ -54,7 +54,7 @@ extern void func_020f65f8(void *);
 extern void func_020e639c(void);
 extern void func_020f6cc0(void *, u32);
 extern void func_020f6824(void *, s32);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern void func_0208a49c(s32, s32, s32, s32);
 extern void func_020f710c(O *);
 
@@ -179,7 +179,7 @@ s32 func_020f7274(O *o, u32 st)
         break;
     case 22:
         func_020f677c(o->fc8);
-        func_020a2ae8(5);
+        Sound_PlayMenuEffect(5);
         break;
     case 24:
         func_0208a49c(1, 3, 0x10, 0);

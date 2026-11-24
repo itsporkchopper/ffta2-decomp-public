@@ -3,7 +3,7 @@
 #include "types.h"
 typedef struct { u32 v; u32 k; } B;
 typedef struct { u32 self; u8 p[0x20]; u32 f24; u32 a[18]; s16 h70; } O;
-extern u32 *func_020bca88(void);
+extern u32 *Battle_GetUnitTable(void);
 extern s32 func_02063414(u32 a, u32 b);
 extern s32 Unit_GetProperty(u32 a, s32 b);
 extern s32 func_0206d828(u32 a);
@@ -35,7 +35,7 @@ s32 func_020c3d00(O *o, u32 fl, u32 mode)
     f40 = fl & 0x40;
     goto c1;
 b1:
-    p = func_020bca88()[i];
+    p = Battle_GetUnitTable()[i];
     if (p == 0) goto nx;
     if (func_02063414(o->self, p) == 0) goto nx;
     if (chk(p)) {

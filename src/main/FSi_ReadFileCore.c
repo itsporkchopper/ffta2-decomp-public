@@ -12,7 +12,7 @@ typedef struct O {
 } O;
 
 extern u32 FSi_SendCommand(O *, u32);
-extern s32 func_0200c4ac(O *);
+extern s32 FS_WaitAsync(O *);
 
 s32 FSi_ReadFileCore(O *o, u32 a, s32 n, s32 z)
 {
@@ -34,7 +34,7 @@ s32 FSi_ReadFileCore(O *o, u32 a, s32 n, s32 z)
     }
     FSi_SendCommand(o, 0);
     if (z == 0) {
-        if (func_0200c4ac(o) != 0) {
+        if (FS_WaitAsync(o) != 0) {
             n = o->f2c - s;
         } else {
             n = -1;

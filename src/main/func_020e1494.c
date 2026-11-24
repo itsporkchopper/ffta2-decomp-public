@@ -19,7 +19,7 @@ extern u32 Text_GetSizeWithTerminator(u8 *);
 extern void func_02084f5c(u8 *, u32, u32, void *);
 extern s32 Scene_GetCurrentId(void);
 extern void func_020a19d0(s32, u32);
-extern s32 func_02054da8(void *, void *);
+extern s32 Obj_CreateMessageWindow(void *, void *);
 extern void Obj_RequestOpenById(void);
 extern void Mem_FreeThunk(void *);
 
@@ -60,7 +60,7 @@ void func_020e1494(A *a)
         w.s.fl |= 0x800;
         func_020a19d0(data_0211e0ec.f4, 0x3200);
     }
-    data_0211e0ec.f8 = func_02054da8(&w.s, w.buf);
+    data_0211e0ec.f8 = Obj_CreateMessageWindow(&w.s, w.buf);
     Obj_RequestOpenById();
     if (p != 0) Mem_FreeThunk(p);
     data_021316a8 = *(T6 *)a;

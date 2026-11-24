@@ -22,7 +22,7 @@ typedef struct {
 
 extern Slot data_02127f28[8];
 extern void func_02036c8c(u32);
-extern void func_020304b8(u32);
+extern void Mem_SetAllocMode(u32);
 extern void func_02036c9c(void);
 extern void Mem_ResetAllocMode(void);
 extern s32 func_02027b58(Obj *, s32);
@@ -43,7 +43,7 @@ b:
     if (s->id == id) {
         if (s->fc == 0) return 0;
         func_02036c8c(2);
-        func_020304b8(4);
+        Mem_SetAllocMode(4);
         if (func_02027b58(s->fc, v) == 0) {
             func_02036c9c();
             Mem_ResetAllocMode();

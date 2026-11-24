@@ -24,7 +24,7 @@ extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 func_020b472c(void *, u32, u32, u32, u32);
 extern void func_020e0c78(s32, s32);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern void func_020b3630(void *, u32);
 
 void func_ov011_021383ac(Self *self) {
@@ -53,7 +53,7 @@ void func_ov011_021383ac(Self *self) {
     }
     if (a & 0x800) {
         func_020e0c78(0x20, 1);
-        func_020a2ae8(8);
+        Sound_PlayMenuEffect(8);
         func_020b3630(self->map, 0x8003);
         return;
     }
@@ -79,7 +79,7 @@ void func_ov011_021383ac(Self *self) {
         }
     }
     if (a & 0x100) {
-        func_020a2ae8(8);
+        Sound_PlayMenuEffect(8);
         func_020b3630(self->map, 0x8002);
         return;
     }

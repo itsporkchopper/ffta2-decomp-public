@@ -51,7 +51,7 @@ extern void func_020e52fc(O *o);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern s32 Obj_GetStateById(s32 h);
 extern void Obj_SetCurrentById(s32 h);
-extern s32 func_02053a58(s32 h);
+extern s32 Obj_GetChoiceIndexById(s32 h);
 extern void UiObj_CallHandler(u32 a, void *r);
 extern void func_020e2184(O *o);
 extern void func_020e2130(O *o);
@@ -60,7 +60,7 @@ extern void Obj_RequestCloseById(s32 h);
 extern void Obj_DestroyById(s32 *h);
 extern s32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32 v);
-extern void func_020a2ae8(s32 v);
+extern void Sound_PlayMenuEffect(s32 v);
 
 s32 func_020e21d8(O *o, M *m)
 {
@@ -107,7 +107,7 @@ s32 func_020e21d8(O *o, M *m)
             if (o->fa8_1) {
                 func_020e2184(o);
             } else if (o->f7c != 0) {
-                h = func_02053a58(o->f100);
+                h = Obj_GetChoiceIndexById(o->f100);
                 q.a = h;
                 q.b = 0;
                 if (h != o->ffa) {
@@ -119,7 +119,7 @@ s32 func_020e21d8(O *o, M *m)
                 if (o->ffc != 0 && r == 3) {
                     if (Touch_GetFlags() & 2) {
                         if (UiTextPanel_GetTouchStateById(o->ffc) == 3) {
-                            func_020a2ae8(4);
+                            Sound_PlayMenuEffect(4);
                             r = 9;
                         }
                     }

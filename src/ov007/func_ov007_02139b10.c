@@ -34,7 +34,7 @@ extern u8 data_ov007_02142692[];
 extern u32 func_020e524c(u32 a);
 extern Obj *UiElement_FindById(void *a, u32 b);
 extern void func_020b0c04(void *a, u32 b);
-extern void func_020b039c(void *a);
+extern void UiText_Clear(void *a);
 extern void func_ov007_02139868(void *a, u32 b, void *c, void *d, u32 e);
 
 typedef struct {
@@ -104,8 +104,8 @@ F3:
     func_ov007_02139868(a, 2, data_ov007_02142692, &l, b);
     o = UiElement_FindById((u8 *)a + 0x24, 0x3f);
     o->f8 &= ~0x400000;
-    func_020b039c(o);
+    UiText_Clear(o);
     o = UiElement_FindById((u8 *)a + 0x24, 0x40);
     o->f8 &= ~0x400000;
-    func_020b039c(o);
+    UiText_Clear(o);
 }

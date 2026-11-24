@@ -1,13 +1,13 @@
 #include "types.h"
 typedef struct { u8 pad[0x84]; } T;
 extern T gUiTextureCache[];
-extern void func_020a2d04(T *);
+extern void UiTexture_Release(T *);
 void func_020a2c4c(void) {
     T *p = gUiTextureCache;
     s32 i = 0;
     goto cond;
 body:
-    func_020a2d04(p);
+    UiTexture_Release(p);
     i++;
     p++;
 cond:

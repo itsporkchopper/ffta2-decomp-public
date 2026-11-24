@@ -59,7 +59,7 @@ extern void UiObj_SetRect(O *o, s32 a, s32 b, u32 c, u32 d);
 extern u32 func_ov007_021369cc(O *o, B **out);
 extern void HitRects_Init(void *p);
 extern u8 func_ov007_021361a4(u32 m, u32 i);
-extern void func_020b020c(B *b, u32 id, u32 z);
+extern void UiText_SetMessage(B *b, u32 id, u32 z);
 extern s32 func_02085498(u32 id, u32 v);
 extern void HitRects_Add(void *p, Rc *r, u32 n);
 extern void func_ov007_02136a64(O *o, u32 idx);
@@ -115,7 +115,7 @@ u32 func_ov007_02136af8(O *o, M *m)
 b1:
             {
                 u32 t = data_ov007_021425c6[func_ov007_021361a4(o->b1c8, (u8)i)];
-                func_020b020c(arr[i], t, 0);
+                UiText_SetMessage(arr[i], t, 0);
                 rc.x0 = o->x + arr[i]->xc;
                 rc.y0 = o->y + arr[i]->ye;
                 rc.x1 = rc.x0 + func_02085498(t, 0);

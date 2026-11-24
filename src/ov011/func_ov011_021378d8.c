@@ -21,11 +21,11 @@ typedef struct {
     Tab *tab;
 } Self;
 
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern u32 func_ov011_02137258(Self *, u8, u16 *, s32 *);
 extern void *UiElement_FindById(void *, s32);
 extern u32 Msg_GetString(u16, s32, s32);
-extern void func_020b02dc(void *, u32, s32);
+extern void UiText_SetString(void *, u32, s32);
 extern void func_020b37c4(void *, s32, s16, s32);
 extern void func_020b3be0(void *, s32, s32, s32);
 
@@ -35,7 +35,7 @@ void func_ov011_021378d8(Self *self) {
     u32 n;
     void *o;
     if (tab->h2 <= 1) {
-        func_020a2ae8(0xa);
+        Sound_PlayMenuEffect(0xa);
         return;
     }
     if (self->h200 & 0x100) {
@@ -51,8 +51,8 @@ void func_ov011_021378d8(Self *self) {
     }
     n = func_ov011_02137258(self, tab->w[tab->h0], &out, 0);
     o = UiElement_FindById(self->x24, 0x15);
-    func_020b02dc(o, Msg_GetString(out, 0, 0), 0);
+    UiText_SetString(o, Msg_GetString(out, 0, 0), 0);
     func_020b37c4(self->rec, self->rec->h9e, (u16)n, 0);
     func_020b3be0(self->rec, 0, 0, 1);
-    func_020a2ae8(8);
+    Sound_PlayMenuEffect(8);
 }

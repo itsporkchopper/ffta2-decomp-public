@@ -14,9 +14,9 @@ extern void SndPlayer_FadeVolume(u32, s32, s32);
 extern void SndPlayer_Start(u32, s32);
 extern s32 strstr(char *, const char *);
 extern void func_020a2ba0(s32);
-extern void func_020a2b0c(s32);
+extern void Sound_PlayBattleEffect(s32);
 extern void func_020a2b78(s32);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern u32 func_0209179c(s32);
 extern u32 func_020f9bdc(void);
 
@@ -29,12 +29,12 @@ void func_0203869c(void *a, S *s)
     }
     if (strstr(s->name, data_0211bfbc) != 0) {
         func_020a2ba0(100 - s->vol);
-        func_020a2b0c(s->f2a - 1);
+        Sound_PlayBattleEffect(s->f2a - 1);
         return;
     }
     if (strstr(s->name, data_0211bfd0) != 0) {
         func_020a2b78(100 - s->vol);
-        func_020a2ae8(s->f2a - 1);
+        Sound_PlayMenuEffect(s->f2a - 1);
         return;
     }
     if (strstr(s->name, data_0211bfe4) != 0) {

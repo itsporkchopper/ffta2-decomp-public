@@ -3,7 +3,7 @@ typedef struct { u8 pad[0xda]; u16 f; } O;
 extern u32 UnitActor_GetUnit(O *);
 extern u32 Unit_TestFlag(u32, u32);
 extern void func_0205967c(O *, u32);
-extern void func_02059694(O *, u32);
+extern void UnitActor_SetVisible(O *, u32);
 extern u32 func_02063e38(u32);
 void func_02063f04(O *o)
 {
@@ -15,7 +15,7 @@ void func_02063f04(O *o)
     }
     if (Unit_TestFlag(r4, 0xe) != 0) {
         func_0205967c(o, 1);
-        func_02059694(o, 0);
+        UnitActor_SetVisible(o, 0);
     }
     if (Unit_TestFlag(r4, 0xb) != 0) {
         o->f |= 0x100;

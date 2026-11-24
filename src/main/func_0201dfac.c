@@ -7,11 +7,11 @@ typedef struct Hd { u32 h; u32 a, b, c; } Hd;
 extern Q data_02125a3c[];
 extern u8 data_02125e50[];
 extern u8 data_027e0068[];
-extern void func_02007240(void *t);
+extern void OS_DestroyThread(void *t);
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 s);
 extern void func_0201def8(s32 i);
-extern void func_02007034(void *t, void *fn, u32 arg, void *stk, u32 size, u32 prio);
+extern void OS_CreateThread(void *t, void *fn, u32 arg, void *stk, u32 size, u32 prio);
 
 void func_0201dfac(Hd s0)
 {
@@ -26,7 +26,7 @@ void func_0201dfac(Hd s0)
     if ((e->id >> 8) != (x >> 8)) return;
     if (e->fn == 0) return;
     off = qi * 0xc0;
-    func_02007240(data_02125e50 + off);
+    OS_DestroyThread(data_02125e50 + off);
     s = OS_DisableInterrupts();
     h = q->head;
     ee = q->e;
@@ -35,5 +35,5 @@ void func_0201dfac(Hd s0)
         q->head = (h + 1) % 32;
     }
     OS_RestoreInterrupts(s);
-    func_02007034(data_02125e50 + off, func_0201def8, qi, data_027e0068 + (qi << 11) + 0x800, 0x800, qi + 0x14);
+    OS_CreateThread(data_02125e50 + off, func_0201def8, qi, data_027e0068 + (qi << 11) + 0x800, 0x800, qi + 0x14);
 }

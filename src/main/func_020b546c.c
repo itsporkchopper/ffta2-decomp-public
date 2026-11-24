@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 *func_020bca94(void);
+extern u8 *BattleSlot_GetArray(void);
 extern u32 BattleSlot_GetProperty(void *r, s32 id);
 extern u32 Unit_GetProperty(void *w, s32 id);
 extern u32 Unit_TestFlagSafe(void *w, s32 id);
@@ -41,7 +41,7 @@ u32 func_020b546c(s32 id)
     s32 a;
     s32 b;
 
-    p = func_020bca94();
+    p = BattleSlot_GetArray();
     n = 0;
     MI_CpuFill8(list, 0, 0x48);
     i = 0;

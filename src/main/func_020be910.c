@@ -1,8 +1,8 @@
 #include "types.h"
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 func_020e0cf0(s32 a);
+extern s32 UiTextPanel_GetStateById(s32 a);
 extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
-extern void func_020e0bfc(s32 a, s32 b);
+extern void UiTextPanel_SetNormalBrightnessById(s32 a, s32 b);
 extern u32 func_02055ab0(void *p, u8 *q);
 extern void Obj_DisableChoiceById(u32 a, s32 b);
 extern void func_020566d4(u32 a, s32 b);
@@ -80,15 +80,15 @@ s32 func_020be910(u8 *self0, s32 flag)
     l.w4 = 1;
     l.w8 = 1;
     l.wc = 3;
-    r = func_020e0cf0(0x10);
+    r = UiTextPanel_GetStateById(0x10);
     if (r == 0 || r >= 5) {
         UiTextPanel_Show(0, 0x10, 0x233b, 0);
     }
     if (((IdBits *)p)->id == 0) {
-        r2 = func_020e0cf0(0x20);
+        r2 = UiTextPanel_GetStateById(0x20);
         if (r2 == 0 || r2 >= 5) {
             UiTextPanel_Show(0, 0x20, 0x23a4, 1);
-            func_020e0bfc(0x20, (*(u32 *)(p + 0x5ac) & 1) != 0);
+            UiTextPanel_SetNormalBrightnessById(0x20, (*(u32 *)(p + 0x5ac) & 1) != 0);
             r6 = 0xa0;
         }
     }

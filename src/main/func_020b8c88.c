@@ -2,7 +2,7 @@
 #include "types.h"
 
 extern s32 Unit_GetProperty(void *o, s32 n);
-extern u8 *func_020bd280(void);
+extern u8 *UnitRoster_GetArray(void);
 extern s32 _s32_div_f(s32 a, s32 b);
 
 static inline BOOL z6(void *o) { return Unit_GetProperty(o, 6) == 0; }
@@ -15,7 +15,7 @@ u8 func_020b8c88(u32 flags)
     s32 sum;
     s32 cnt;
 
-    p = func_020bd280();
+    p = UnitRoster_GetArray();
     sum = 0;
     cnt = 0;
     i = 0;

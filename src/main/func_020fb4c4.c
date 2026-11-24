@@ -3,7 +3,7 @@ typedef struct { u32 f0, f4, f8; void (*fc)(u32); } DD;
 typedef struct { u32 h, q, x, y; u16 s10, s12; u8 b14, b15; u8 pad16[2]; u8 f18[12]; u8 f24[12]; } E;
 typedef struct { u32 f0; } L;
 extern void MI_CpuFill8(void *, u32, u32);
-extern u32 *func_020bca88(void);
+extern u32 *Battle_GetUnitTable(void);
 extern u32 Unit_GetProperty(u32, u32);
 extern u32 Unit_GetBattleSlotProperty(u32, u32);
 extern u32 func_020fae00(u32, u32, u32);
@@ -15,8 +15,8 @@ extern void func_020700dc(void *);
 extern s32 func_020701f8(void *);
 extern u32 func_020634ec(u32);
 extern u32 func_02062464(u32);
-extern u32 func_020fad98(u32);
-extern u32 func_02070478(void *, s32, u32, const void *, ...);
+extern u32 BattleMapObject_GetTileData(u32);
+extern u32 BattleCalc_CallFunction(void *, s32, u32, const void *, ...);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern u32 func_020623ec(u32);
 extern void func_020fb060(E *, u32, u32, DD *);
@@ -26,7 +26,7 @@ extern void func_020faa60(u32);
 extern s32 Unit_TestFlagSafe(u32, u32);
 extern s32 func_020621f8(u32);
 extern s32 func_02063524(u32);
-extern void func_02070174(void *);
+extern void BattleCalc_Release(void *);
 extern void func_0206eb8c(u32);
 extern void func_02049b38(u32, s32, DD *);
 extern void func_02082154(u8 *, u32, DD *);
@@ -92,10 +92,10 @@ s32 func_020fb4c4(u32 A, u32 B, u8 C, u8 D, DD *d)
     i = 0;
     goto fc;
 fb:
-    if (func_020bca88()[i] == 0) goto fnx;
-    if (z6(func_020bca88()[i]) != 0) goto fnx;
-    if (f20(func_020bca88()[i]) != 0) goto fnx;
-    arr[n] = func_020bca88()[i];
+    if (Battle_GetUnitTable()[i] == 0) goto fnx;
+    if (z6(Battle_GetUnitTable()[i]) != 0) goto fnx;
+    if (f20(Battle_GetUnitTable()[i]) != 0) goto fnx;
+    arr[n] = Battle_GetUnitTable()[i];
     n++;
 fnx:
     i++;
@@ -133,8 +133,8 @@ qb:
     f38 = f38 | func_020634ec(h);
     w[cnt].b14 = f38;
     w[cnt].s10 = func_02062464(h);
-    x = func_02070478(SYS, 4, 0x4001, &data_0211e610, h, func_020fad98(q), 0);
-    y = func_02070478(SYS, 0, 0x4001, &data_0211e618, h, func_020fad98(q), x, 0);
+    x = BattleCalc_CallFunction(SYS, 4, 0x4001, &data_0211e610, h, BattleMapObject_GetTileData(q), 0);
+    y = BattleCalc_CallFunction(SYS, 0, 0x4001, &data_0211e618, h, BattleMapObject_GetTileData(q), x, 0);
     MI_CpuCopy8(Battle_GetContext() + 0x4c0 + 0xc000, w[cnt].f18, 0xc);
     MI_CpuCopy8(Battle_GetContext() + 0xb4 + 0xc400, w[cnt].f24, 0xc);
     w[cnt].s12 = func_020623ec(h);
@@ -153,7 +153,7 @@ jc:
     if (f3c == 0) return 0;
     if (f3c != 0) {
     if (f34 != 0) {
-        func_02070174(SYS);
+        BattleCalc_Release(SYS);
         f34 = 0;
     }
     func_0206eb8c(h);
@@ -212,7 +212,7 @@ n4:
     i++;
 c4:
     if (i < cnt) goto b4;
-    func_02070174(SYS);
+    BattleCalc_Release(SYS);
     func_0206eb8c(h);
     f34 = 0;
 lad0:
@@ -226,7 +226,7 @@ lad0:
     hc1:
         if (head != 0) goto hb1;
     }
-    if (f34 != 0) func_02070174(SYS);
+    if (f34 != 0) BattleCalc_Release(SYS);
     if (B != 0 && cnt != 0) {
         func_02082388(Battle_GetContext(), d, f30, f30, 0);
         ScriptVm_PushArguments(G(0x910), &data_0211e624);

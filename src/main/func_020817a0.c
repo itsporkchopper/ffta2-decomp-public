@@ -17,11 +17,11 @@ extern Q *UnitActor_FindByUnit(s32, void *);
 extern s32 func_02059654(void);
 extern void UnitActor_GetRenderPositionByUnit(void *, void *);
 extern void func_0206ddd4(s32, s32, s32);
-extern s32 func_0206dd80(void);
+extern s32 Battle_GetCameraMoveState(void);
 extern void func_0208158c(void *, s32, s32, void *);
 extern s32 func_0206d828(void *);
 extern s32 func_0206d7fc(void *);
-extern void func_0206e4c4(void *, s32, s32);
+extern void UnitActor_QueueFadeByUnit(void *, s32, s32);
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
 extern s32 func_02103248(void *);
 extern void Unit_GetTilePosition(void *, void *, void *);
@@ -65,7 +65,7 @@ top:
 b1:
         s->f90c->f0c(1);
 c1:
-        if (func_0206dd80() != 0) goto b1;
+        if (Battle_GetCameraMoveState() != 0) goto b1;
     }
     f = n->f18;
     switch (f & 0x7f) {
@@ -80,7 +80,7 @@ c1:
         if (q != 0) {
             q->f4 |= 1;
             if (func_0206d828(n->f10) != 0 && func_0206d7fc(n->f10) != 0) {
-                func_0206e4c4(n->f10, 0x10, 1);
+                UnitActor_QueueFadeByUnit(n->f10, 0x10, 1);
                 goto c2;
 b2:
                 s->f90c->f0c(1);

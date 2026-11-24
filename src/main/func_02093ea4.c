@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 Unit_GetProperty(u32, u32);
-extern u32 func_020bd280();
+extern u32 UnitRoster_GetArray();
 extern u32 func_020ba970();
 extern u32 func_020b98a0();
 extern void MI_CpuFill8();
@@ -32,7 +32,7 @@ u32 func_02093ea4(S *a)
     case 0:
         if (a->q.f0 == 0) {
             found = 0;
-            h = func_020bd280();
+            h = UnitRoster_GetArray();
             i = 0;
             goto c1;
         b1:

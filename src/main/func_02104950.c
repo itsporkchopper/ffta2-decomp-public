@@ -15,7 +15,7 @@ extern s32 data_02132240;
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_020978fc(void);
 extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
-extern s32 func_021022bc(void *);
+extern s32 MenuGraphics_FinishTilemapLoad(void *);
 extern void func_0210414c(void);
 extern void func_021023e4(void *, s32);
 extern s32 func_02102514(void *);
@@ -51,7 +51,7 @@ void func_02104950(W *w)
     MenuGraphics_BeginResourceLoad(data_0213231c, 0x21, 2);
     MenuGraphics_BeginResourceLoad(data_02132344, 0x22, 2);
 w1:
-    if (func_021022bc(data_021322cc) == 0 || func_021022bc(data_0213231c) == 0 || func_021022bc(data_02132344) == 0) {
+    if (MenuGraphics_FinishTilemapLoad(data_021322cc) == 0 || MenuGraphics_FinishTilemapLoad(data_0213231c) == 0 || MenuGraphics_FinishTilemapLoad(data_02132344) == 0) {
         w->cb(1);
         goto w1;
     }

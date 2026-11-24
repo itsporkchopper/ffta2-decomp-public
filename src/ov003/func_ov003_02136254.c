@@ -12,7 +12,7 @@ typedef struct G {
     u8 pad2[0x8376 - 0x836c]; s8 f8376; u8 pad3; u32 f8378;
 } G;
 extern G *gWorldMap;
-extern void func_020b27c4(Obj *o, u32 a);
+extern void UiObj_SetDrawPriority(Obj *o, u32 a);
 extern void func_020b286c(Obj *o, u32 a);
 extern u32 Stub_ReturnZero(Obj *o, u32 a);
 extern void func_020a4600(void *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, void *h);
@@ -23,7 +23,7 @@ u32 func_ov003_02136254(Obj *o, u32 *ev)
     switch (code) {
     case 1:
         if (o != 0) o->f70 = 0x20000;
-        func_020b27c4(o, 0x64);
+        UiObj_SetDrawPriority(o, 0x64);
         if (o != 0) o->f6b = 1;
         break;
     case 8:

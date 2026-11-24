@@ -1,11 +1,11 @@
 #include "types.h"
 typedef struct { u32 p0[2]; u32 f8; u32 pc[4]; void *f1c; } S;
-extern s32 func_02094160(u32 a);
+extern s32 Unit_ResolveSelector(u32 a);
 extern s32 Unit_GetProperty(s32 o, s32 m);
 extern void func_0206e74c(s32 o, u32 b, u32 c);
 static inline BOOL z(s32 o) { return Unit_GetProperty(o, 6) == 0; }
 s32 func_0209f030(S *s, u8 *a) {
-    s32 o = func_02094160(a[2]);
+    s32 o = Unit_ResolveSelector(a[2]);
     if (z(o)) return 0x10;
     func_0206e74c(o, (u16)(a[3] | (a[4] << 8)), 1);
     s->f8 = o;

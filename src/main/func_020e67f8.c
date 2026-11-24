@@ -40,9 +40,9 @@ typedef struct {
 extern G data_021316ec;
 extern char data_0211e260[];
 extern T *UiTexture_FindByName(char *k);
-extern s32 func_020a37dc(T *t, s32 i);
+extern s32 UiTexture_GetPaletteAddress(T *t, s32 i);
 extern Q *UiTexture_GetRect(T *t, s32 i);
-extern s32 func_020f97d8(void);
+extern s32 DualScreen3D_IsEnabled(void);
 extern s32 Map_IsInitialized(void);
 extern s32 Map_GetViewPosition(s16 *a, s16 *b);
 extern s32 func_020e6e58(u32 id, u32 f4);
@@ -100,11 +100,11 @@ void func_020e67f8(void)
     a = t->b10;
     b = t->b11;
     c = t->w38;
-    x0 = func_020a37dc(t, 0);
+    x0 = UiTexture_GetPaletteAddress(t, 0);
     h = t->h12;
-    x1 = func_020a37dc(t, 0);
+    x1 = UiTexture_GetPaletteAddress(t, 0);
     x1 += h;
-    if (func_020f97d8() != 0) {
+    if (DualScreen3D_IsEnabled() != 0) {
         return;
     }
     if (data_021316ec.b1b1 <= 1) {

@@ -23,9 +23,9 @@ typedef struct {
 typedef struct { u32 w[4]; } Q;
 
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern void Msg_CopyRecord(u32, void *);
-extern u32 func_02054da8(void *, void *);
+extern u32 Obj_CreateMessageWindow(void *, void *);
 extern void Obj_RequestOpenById(void);
 
 u32 func_02106fdc(u32 a, u32 b, s32 c, u32 d)
@@ -50,10 +50,10 @@ u32 func_02106fdc(u32 a, u32 b, s32 c, u32 d)
     t.f18 = d;
     if (c != 0) {
         t.b0 = 1;
-        if (c > 0) func_020a2ae8(c);
+        if (c > 0) Sound_PlayMenuEffect(c);
     }
     Msg_CopyRecord((u16)a, &q);
-    r = func_02054da8(&t, &q);
+    r = Obj_CreateMessageWindow(&t, &q);
     Obj_RequestOpenById();
     return r;
 }

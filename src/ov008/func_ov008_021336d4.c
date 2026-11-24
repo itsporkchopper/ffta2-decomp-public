@@ -11,8 +11,8 @@ typedef struct {
 
 extern u8 *gShop;
 extern u32 Msg_GetString(u32 a, u32 b, u32 c);
-extern void func_020b02dc(u32 a, u32 b, u32 c);
-extern u32 func_0204b328(u32 a);
+extern void UiText_SetString(u32 a, u32 b, u32 c);
+extern u32 Text_GetNextSegment(u32 a);
 
 void func_ov008_021336d4(S *s)
 {
@@ -22,13 +22,13 @@ void func_ov008_021336d4(S *s)
     }
     s->f = 0;
     r = Msg_GetString((u16)(*(u16 *)(gShop + gShop[0x1715] * 0x30 + 0x334) + 0xcf08), 0, 0);
-    func_020b02dc(s->w88, r, 0);
+    UiText_SetString(s->w88, r, 0);
     if (r != 0) {
-        r = func_0204b328(r);
+        r = Text_GetNextSegment(r);
     }
-    func_020b02dc(s->w8c, r, 0);
+    UiText_SetString(s->w8c, r, 0);
     if (r != 0) {
-        r = func_0204b328(r);
+        r = Text_GetNextSegment(r);
     }
-    func_020b02dc(s->w90, r, 0);
+    UiText_SetString(s->w90, r, 0);
 }

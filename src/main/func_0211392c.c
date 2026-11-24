@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern void func_02091a9c(void);
+extern void Text_SetPrimaryArgument(void);
 
 s32 func_0211392c(s32 a)
 {
-    func_02091a9c();
+    Text_SetPrimaryArgument();
     return a;
 }

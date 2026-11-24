@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern s32 data_02131690[2][2];
-extern s32 data_02131644[];
+extern s32 gUiWindows[];
 extern void func_020a4b40(void);
 extern void UiObj_Destroy(s32 p);
 extern void func_020e0f6c(void);
@@ -27,9 +27,9 @@ c2:
     i++;
 c1:
     if (i < 2) goto b1;
-    if (data_02131644[9] != 0) UiObj_Destroy(data_02131644[9]);
-    if (data_02131644[8] != 0) UiObj_Destroy(data_02131644[8]);
-    if (data_02131644[7] != 0) UiObj_Destroy(data_02131644[7]);
-    if (data_02131644[6] != 0) UiObj_Destroy(data_02131644[6]);
+    if (gUiWindows[9] != 0) UiObj_Destroy(gUiWindows[9]);
+    if (gUiWindows[8] != 0) UiObj_Destroy(gUiWindows[8]);
+    if (gUiWindows[7] != 0) UiObj_Destroy(gUiWindows[7]);
+    if (gUiWindows[6] != 0) UiObj_Destroy(gUiWindows[6]);
     func_020e0f6c();
 }

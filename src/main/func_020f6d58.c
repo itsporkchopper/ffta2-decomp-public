@@ -52,7 +52,7 @@ extern s32 func_020e5490(void *);
 extern s32 func_020e5540(void *);
 extern void UiObj_HideTree(O *);
 extern void func_020f6cc0(void *, u32);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern void func_020e5560(void *);
 extern s32 Stub_ReturnZero(O *, s32);
 
@@ -134,7 +134,7 @@ s32 func_020f6d58(O *o, Msg *m)
         if (!chk39()) {
             o->f84 = 2;
         } else {
-            func_020a2ae8(10);
+            Sound_PlayMenuEffect(10);
         }
         break;
     case 6:

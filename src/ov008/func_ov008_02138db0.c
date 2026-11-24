@@ -7,7 +7,7 @@ typedef struct {
 } G;
 
 extern G *data_ov008_02139d10;
-extern void func_020a2d04(u32 a);
+extern void UiTexture_Release(u32 a);
 extern void func_020a3924(u32 a);
 extern void Mem_Free(void *p);
 
@@ -17,8 +17,8 @@ void func_ov008_02138db0(void)
     if (g == 0) {
         return;
     }
-    func_020a2d04(g->f4);
-    func_020a2d04(g->f8);
+    UiTexture_Release(g->f4);
+    UiTexture_Release(g->f8);
     func_020a3924(g->f0);
     g->f0 = 0;
     Mem_Free(data_ov008_02139d10);

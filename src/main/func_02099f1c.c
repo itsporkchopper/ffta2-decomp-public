@@ -9,7 +9,7 @@ extern u32 func_02093c1c(void);
 extern void func_02085078(u32 a, u32 b, u32 c, void *d);
 extern u32 func_02054034(void *a, void *b);
 extern s32 Obj_GetStateById(u32 a);
-extern void func_02053a58(u32 a);
+extern void Obj_GetChoiceIndexById(u32 a);
 extern void func_02099e94(void);
 extern void func_020991a8(S *s);
 void func_02099f1c(S *s)
@@ -38,7 +38,7 @@ void func_02099f1c(S *s)
     case 2:
         switch (Obj_GetStateById(o->f8)) {
         case 6: o->fd = 4; break;
-        case 7: func_02053a58(o->f8); func_020916d0(); break;
+        case 7: Obj_GetChoiceIndexById(o->f8); func_020916d0(); break;
         }
         break;
     case 4:

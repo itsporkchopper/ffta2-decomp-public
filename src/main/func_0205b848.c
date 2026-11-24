@@ -23,7 +23,7 @@ typedef struct S {
     void (*fc)(s32);
 } S;
 
-extern void func_02059694(O *, s32);
+extern void UnitActor_SetVisible(O *, s32);
 extern void UnitActor_SetAnimationPaused(O *, s32);
 extern void UnitActor_SetAlpha(O *, u8);
 extern void *List_Remove(void *, void *);
@@ -35,7 +35,7 @@ void func_0205b848(S *self)
     s32 v = x->o->f5a << 12;
     s32 step;
     u32 i;
-    func_02059694(x->o, 1);
+    UnitActor_SetVisible(x->o, 1);
     if (x->cnt != 0 && v < 0x1f) {
         step = (0x1f000 - v) / x->cnt;
         if (step <= 0) step = 1;
@@ -53,7 +53,7 @@ void func_0205b848(S *self)
         if (i < x->cnt) goto lb;
     }
     UnitActor_SetAlpha(x->o, 0x1f);
-    func_02059694(x->o, 1);
+    UnitActor_SetVisible(x->o, 1);
     UnitActor_SetAnimationPaused(x->o, 0);
     x->o->fc4->f12 = 0;
     x->o->fc4 = List_Remove(x->o->fc4, x->o->fc4);

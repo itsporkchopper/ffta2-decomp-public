@@ -35,7 +35,7 @@ extern s32 func_02029d7c(s32);
 extern s32 func_02029dd8(s32);
 extern s32 Unit_GetByBattleSlot(s32);
 extern u32 UnitActor_FindByUnit(void *, u32);
-extern void func_0205e9ac(u32, u32, s32);
+extern void UnitActor_SetPivot(u32, u32, s32);
 extern u32 func_0205eb7c(void *, u32, void *);
 extern void *Mem_AllocByCategory(u32, u32);
 extern u32 UnitActor_GetPaletteAddress(u32);
@@ -46,7 +46,7 @@ static inline void add(S *s, O *o, u8 *g, u32 idx, u32 h)
 {
     void *tmp;
     s->e[idx].f0 = h;
-    func_0205e9ac(h, 0, -8);
+    UnitActor_SetPivot(h, 0, -8);
     if (o->f_fd == 1 && o->b1 == 0) {
         s->e[idx].fc = func_0205eb7c(g + 0x1b8 + 0x9c00, h, &tmp);
         s->e[idx].f8 = Mem_AllocByCategory(s->e[idx].fc, 0);

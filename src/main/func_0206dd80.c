@@ -1,8 +1,0 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
-extern u8 *UnitActor_FindByUnit(u8 *, u32);
-
-u8 func_0206dd80(void)
-{
-    return Battle_GetContext()[0xc936];
-}

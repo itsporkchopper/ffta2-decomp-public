@@ -23,24 +23,24 @@ typedef struct O {
     u8 f90[1];
 } O;
 
-extern s32 data_02131644[];
+extern s32 gUiWindows[];
 extern const char data_0211b0dc[];
 extern const char data_0211e0e0[];
 extern const S16 data_0211b104;
 
-extern s32 func_020e501c(const char *a, s32 b, void *c);
+extern s32 ResourceLoad_Start(const char *a, s32 b, void *c);
 extern s32 func_020e51f0(s32 a, const char *b);
 extern Q *func_020b1084(void *a, s32 b, s32 c, void *d);
 extern u8 *UiElement_FindById(void *p, s32 n);
-extern void func_020b3790(void *a, void *b);
+extern void UiList_SetItemDrawCallback(void *a, void *b);
 extern void func_020df370(void);
 extern void func_020df488(O *o);
 extern void UiObj_SetRect(O *o, s32 a, s32 b, s32 c, s32 d);
 extern void func_020b2574(O *o, void *p);
 extern void UiObj_ShowTree(O *o);
-extern void func_020e0efc(s32 a, s32 b, s32 c);
+extern void UiTextPanel_SetGroupOffset(s32 a, s32 b, s32 c);
 extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
-extern void func_020a2ae8(s32 n);
+extern void Sound_PlayMenuEffect(s32 n);
 extern void HitRects_Init(void *p);
 extern void HitRects_Add(void *p, void *r, s32 n);
 extern void HitRects_Register(void *p);
@@ -69,30 +69,30 @@ s32 func_020df578(O *self, M *m)
 
     switch (m->id) {
     case 1:
-        data_02131644[2] = (s32)self;
+        gUiWindows[2] = (s32)self;
         self->f7c = m->a;
         self->f80 = m->b;
         self->f84 = 1;
         self->f85 = 0;
-        self->f8c = func_020e501c(data_0211b0dc, 5, self);
+        self->f8c = ResourceLoad_Start(data_0211b0dc, 5, self);
         break;
     case 7:
         h = func_020e51f0(self->f8c, data_0211e0e0);
         if (self == 0) q = 0;
         else q = func_020b1084((u8 *)self + 0x24, h, 0xa, self);
         self->f88 = *(O **)(UiElement_FindById((u8 *)self + 0x24, 0x16) + 0x14);
-        func_020b3790(self->f88, func_020df370);
+        UiList_SetItemDrawCallback(self->f88, func_020df370);
         func_020df488(self);
         UiObj_SetRect(self, q->h4, q->h6, q->h8, q->ha);
         buf = data_0211b104;
         func_020b2574(self, &buf);
         UiObj_ShowTree(self);
-        func_020e0efc(0, 0, 0);
-        func_020e0efc(2, 0, 0);
+        UiTextPanel_SetGroupOffset(0, 0, 0);
+        UiTextPanel_SetGroupOffset(2, 0, 0);
         UiTextPanel_Show(0, 3, 0x23de, 0);
         break;
     case 3:
-        func_020a2ae8(0x16);
+        Sound_PlayMenuEffect(0x16);
         self->f84 = 3;
         break;
     case 5:
@@ -131,7 +131,7 @@ s32 func_020df578(O *self, M *m)
         if (self->f85 != old) {
             s32 w;
             if (self->f88 != 0 && (w = self->f88->f7c) != 0) func_020b1834((u8 *)w + 0x24);
-            func_020a2ae8(8);
+            Sound_PlayMenuEffect(8);
         }
         break;
     case 10:
@@ -140,7 +140,7 @@ s32 func_020df578(O *self, M *m)
     case 4:
         HitRects_Unregister(self->f90);
         func_020e0bc8(0);
-        func_020a2ae8(3);
+        Sound_PlayMenuEffect(3);
         self->f84 = 5;
         if (self != 0) self->f78 |= 0x80;
         break;
@@ -149,7 +149,7 @@ s32 func_020df578(O *self, M *m)
             ResourceLoad_RequestDestroy(self->f8c);
             self->f8c = 0;
         }
-        data_02131644[2] = 0;
+        gUiWindows[2] = 0;
         break;
     default:
         return Stub_ReturnZero(self, 0);

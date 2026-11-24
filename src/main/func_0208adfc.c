@@ -3,8 +3,8 @@
 typedef struct { s32 a; s32 b; } E;
 
 extern void func_0208ac30(E *);
-extern s32 func_0201fa04(void);
-extern s32 func_0201fce4(s32, s32, s32, s32);
+extern s32 FileEntry_HasFreeSlot(void);
+extern s32 FileEntry_OpenPacked(s32, s32, s32, s32);
 extern s32 func_02020060(s32);
 extern void func_02020068(s32, s32);
 extern s32 FileEntry_GetSize(s32);
@@ -18,7 +18,7 @@ s32 func_0208adfc(E *e, s32 kind, s32 x, s32 y, s32 z, s32 *out)
     E *p;
 
     func_0208ac30(e);
-    if (func_0201fa04() < 1) return 0;
+    if (FileEntry_HasFreeSlot() < 1) return 0;
     i = 0;
     goto cond;
 body:
@@ -30,7 +30,7 @@ cond:
 found:
     if (i == 4) return 0;
     p->b = 0;
-    p->a = func_0201fce4(x, y, z, 1);
+    p->a = FileEntry_OpenPacked(x, y, z, 1);
     w = func_02020060(x);
     if (w != 0) {
         p->b = Mem_AllocFromHeap(6, w >= 0 ? w : -w, 5, 1);

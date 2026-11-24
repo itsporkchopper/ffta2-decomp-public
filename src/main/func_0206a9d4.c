@@ -23,8 +23,8 @@ extern const char data_0211c620[];
 extern const char data_0211c624[];
 extern void func_020700dc(s32);
 extern s32 func_020701f8(s32);
-extern void func_02070174(s32);
-extern void func_020a2b0c(s32);
+extern void BattleCalc_Release(s32);
+extern void Sound_PlayBattleEffect(s32);
 extern s32 Unit_GetDirection(s32);
 extern void UnitActor_QueueAnimationByUnit(s32, s32, s32, s32, s32);
 extern void UnitActor_QueueAnimationWaitByUnit(s32);
@@ -47,7 +47,7 @@ extern void func_0208328c(s32);
 extern void func_0207bbfc(s32, s32, void *, s32, s32, s32, s32, s32);
 extern void func_020473b0(s16 *, s32, s32, s32, u8);
 extern void func_0206ddd4(s32, s32, s32);
-extern s32 func_0206dd80(void);
+extern s32 Battle_GetCameraMoveState(void);
 extern void func_020827f8(s32, s32, s32, s32);
 extern void func_020676d4(void);
 extern void func_020b9e78(void);
@@ -56,7 +56,7 @@ extern void func_020e70fc(void);
 extern void func_020e70ac(void);
 extern void func_020ada80(void);
 extern s32 func_020634ec(s32);
-extern s32 func_02070478();
+extern s32 BattleCalc_CallFunction();
 extern s32 func_02062464(s32);
 extern s32 abs(s32);
 extern void func_0206cf80(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -107,8 +107,8 @@ B:
     goto Lend;
     {
     L2: {
-        func_02070174(Battle_GetContext() + 0x6c + 0xc400);
-        func_020a2b0c(0x2a);
+        BattleCalc_Release(Battle_GetContext() + 0x6c + 0xc400);
+        Sound_PlayBattleEffect(0x2a);
         tmp = Unit_GetDirection(a);
         UnitActor_QueueAnimationByUnit(a, 0x27, tmp, 0, 0);
         UnitActor_QueueAnimationWaitByUnit(a);
@@ -164,7 +164,7 @@ B:
         Unit_SetFlag(a, 0x33, r4);
         (*(T **)(Battle_GetContext() + 0xc90c))->f0c(1);
         func_0208328c(0);
-        func_02070174(Battle_GetContext() + 0x6c + 0xc400);
+        BattleCalc_Release(Battle_GetContext() + 0x6c + 0xc400);
         {
             s32 x = Unit_GetBattleSlotProperty(a, 0x2e);
             s32 y = Unit_GetBattleSlotProperty(a, 0x2f);
@@ -175,7 +175,7 @@ B:
     b3:
         (*(T **)(Battle_GetContext() + 0xc90c))->f0c(1);
     c3:
-        if (func_0206dd80() != 0) goto b3;
+        if (Battle_GetCameraMoveState() != 0) goto b3;
         r4 = Battle_GetContext();
         func_020827f8(r4, *(s32 *)(Battle_GetContext() + 0xc91c), 0, 0);
         func_020676d4();
@@ -193,11 +193,11 @@ B:
         func_020e7098();
         done = func_020634ec(a);
         if (cmd == 0xc) {
-            r4 = func_02070478(Battle_GetContext() + 0x6c + 0xc400, 4, 0x4002, data_0211c61c, a);
+            r4 = BattleCalc_CallFunction(Battle_GetContext() + 0x6c + 0xc400, 4, 0x4002, data_0211c61c, a);
             r9 = 0;
             if (r4 < 0) r9 = 1;
         } else {
-            r4 = func_02070478(Battle_GetContext() + 0x6c + 0xc400, 4, 0x4003, data_0211c620, a);
+            r4 = BattleCalc_CallFunction(Battle_GetContext() + 0x6c + 0xc400, 4, 0x4003, data_0211c620, a);
             r4 = -r4;
             r9 = 1;
             if (r4 > 0) r9 = 0;
@@ -209,7 +209,7 @@ B:
         }
         MI_CpuFill8((void *)(Battle_GetContext() + 0x4c0 + 0xc000), 0, 0xc);
         MI_CpuFill8((void *)(Battle_GetContext() + 0xb4 + 0xc400), 0, 0xc);
-        r7 = func_02070478(Battle_GetContext() + 0x6c + 0xc400, 0, 0x4002, data_0211c624, a, r4, 0);
+        r7 = BattleCalc_CallFunction(Battle_GetContext() + 0x6c + 0xc400, 0, 0x4002, data_0211c624, a, r4, 0);
         q6 = Battle_GetContext();
         q5 = Battle_GetContext();
         r11 = abs(r4);

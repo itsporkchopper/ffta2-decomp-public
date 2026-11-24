@@ -6,16 +6,16 @@ extern void OS_SPrintf(void *, const char *, ...);
 extern s32 FileEntry_Open(void *);
 extern s32 FileEntry_GetSize(s32);
 extern void FileEntry_Close(s32);
-extern const char data_0211d0d8[];
-extern const char data_0211d0f4[];
+extern const char gUiTextureSizeLocalizedPathFmt[];
+extern const char gUiTextureSizeSharedPathFmt[];
 s32 func_020a3754(s32 k) {
     u8 buf[0x80];
     s32 a, b;
     MI_CpuFill8(buf, 0, 0x80);
     if (func_020a287c(k) != 0) {
-        OS_SPrintf(buf, data_0211d0d8, func_0201d65c(), k);
+        OS_SPrintf(buf, gUiTextureSizeLocalizedPathFmt, func_0201d65c(), k);
     } else {
-        OS_SPrintf(buf, data_0211d0f4, k);
+        OS_SPrintf(buf, gUiTextureSizeSharedPathFmt, k);
     }
     a = FileEntry_Open(buf);
     b = FileEntry_GetSize(a);

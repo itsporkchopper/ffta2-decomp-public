@@ -16,7 +16,7 @@ typedef struct {
     u8 b1a, b1b, b1c, b1d;
 } S;
 extern G *gWorldMap;
-extern void func_020b27c4(Obj *o, u32 a);
+extern void UiObj_SetDrawPriority(Obj *o, u32 a);
 extern u32 Stub_ReturnZero(Obj *o, u32 a);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020a42d0(void *, void *, void *, s32);
@@ -31,7 +31,7 @@ u32 func_ov003_02136404(Obj *o, u32 *ev)
     switch (ev[0]) {
     case 1:
         if (o != 0) o->f70 = 0x20000;
-        func_020b27c4(o, 0x64);
+        UiObj_SetDrawPriority(o, 0x64);
         if (o != 0) o->f6b = 1;
         break;
     case 11:

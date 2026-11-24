@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u8 pad[0xa]; u16 h; } O;
-extern u8 *func_020bca94(void);
+extern u8 *BattleSlot_GetArray(void);
 extern O *BattleSlot_GetProperty(void *, s32);
 extern u32 Unit_GetProperty(void *, s32);
 
@@ -17,7 +17,7 @@ void func_0209790c(void)
     s32 i;
     s32 a;
     s32 b;
-    p = func_020bca94();
+    p = BattleSlot_GetArray();
     i = 0;
     goto cond;
 body:

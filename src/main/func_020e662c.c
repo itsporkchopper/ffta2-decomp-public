@@ -5,7 +5,7 @@ extern char data_0211e240[];
 extern s32 FileEntry_Open(char *name);
 extern s32 FileEntry_GetSize(s32 h);
 extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
-extern void func_0201ffa4(s32 h, void *buf, s32 n);
+extern void FileEntry_ReadBlocking(s32 h, void *buf, s32 n);
 extern void FileEntry_Close(s32 h);
 void func_020e662c(void)
 {
@@ -16,6 +16,6 @@ void func_020e662c(void)
     h = FileEntry_Open(data_0211e240);
     n = FileEntry_GetSize(h);
     data_021316e0.f0 = Mem_AllocFromHeap(0, n, 6, 0);
-    func_0201ffa4(h, data_021316e0.f0, n);
+    FileEntry_ReadBlocking(h, data_021316e0.f0, n);
     FileEntry_Close(h);
 }

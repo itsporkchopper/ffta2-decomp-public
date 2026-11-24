@@ -7,7 +7,7 @@ typedef struct {
     u8 f20; u8 f21; u8 pad2[2]; u8 f24[12];
 } T;
 extern s32 Unit_GetProperty(u32, s32);
-extern W *func_020fad98(u32);
+extern W *BattleMapObject_GetTileData(u32);
 extern void func_020fa7c8(u8);
 extern u32 func_02022f10(void);
 extern u32 func_020242f0(u32, u32);
@@ -29,7 +29,7 @@ void func_020fb060(A *a, u32 b, u32 c, D *d)
     u32 r4;
     s32 v;
     loc = Unit_GetProperty(a->f0, 2);
-    func_020fa7c8(func_020fad98(a->f4)->c);
+    func_020fa7c8(BattleMapObject_GetTileData(a->f4)->c);
     r4 = func_020242f0(func_02022f10(), 1);
     func_020496cc(r4, d);
     MI_CpuFill8(&t, 0, 0x30);

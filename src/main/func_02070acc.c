@@ -16,7 +16,7 @@ extern s32 Unit_TestFlagSafe(u32 w, u32 v);
 extern s32 Unit_TestFlag(u32 o, s32 k);
 extern void Unit_SetFlag(u32 a, u32 b, u32 c);
 extern s32 func_02047068(u32 a);
-extern u32 func_02070478(void *q, s32 n, s32 x, const void *tab, ...);
+extern u32 BattleCalc_CallFunction(void *q, s32 n, s32 x, const void *tab, ...);
 extern void func_02067154(u32 a);
 extern void func_020670a8(u32 a);
 extern s32 func_0206f204(u32 a, s32 probability);
@@ -29,7 +29,7 @@ extern void func_02063574(u32 o);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern s32 func_020ebfb4(void *p, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern s32 func_02062228(u32 a, u32 b);
-extern u32 func_020709b0(void *a, s32 n);
+extern u32 BattleResult_GetOutcomeFlags(void *a, s32 n);
 extern void func_02066fd4(u32 a);
 extern s32 func_020ec1ac(void *o, u32 id);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -218,7 +218,7 @@ lbody:
         r8->f28 &= ~0x10;
     }
     if (func_02047068(b->id) != 0) Unit_SetFlag(r6, 0xe, 0);
-    v78 = func_02070478(b->g + 0x6c + 0xc400, 2, r10, data_0211c83c, b->o1, r6, b->id, r5);
+    v78 = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 2, r10, data_0211c83c, b->o1, r6, b->id, r5);
     if (r5 != 0) {
         if (func_02047068(b->id) != 0) Unit_SetFlag(r6, 0xe, v58);
     }
@@ -231,7 +231,7 @@ lbody:
             if (v2c != 0 || v44 != 0) {
                 Unit_SetFlag(r6, 1, 0);
                 Unit_SetFlag(r6, 2, 0);
-                v78 = func_02070478(b->g + 0x6c + 0xc400, 2, r10, data_0211c848, b->o1, r6, b->id, 1);
+                v78 = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 2, r10, data_0211c848, b->o1, r6, b->id, 1);
                 if (v78 != 0) v70 = 1;
                 Unit_SetFlag(r6, 1, v2c);
                 Unit_SetFlag(r6, 2, v44);
@@ -252,7 +252,7 @@ lbody:
             Unit_SetFlag(r6, 2, 0);
         }
         p24 = (u32 *)(p8c + r7);
-        *(u32 *)(p8c + r7) = func_02070478(b->g + 0x6c + 0xc400, 1, v80, data_0211c854, b->o1, r6, b->id, r5);
+        *(u32 *)(p8c + r7) = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 1, v80, data_0211c854, b->o1, r6, b->id, r5);
         if (v70 != 0) {
             Unit_SetFlag(r6, 1, v2c);
             Unit_SetFlag(r6, 2, v44);
@@ -268,11 +268,11 @@ lbody:
     *(u32 *)(r11 + r7) = 0;
     if (b->fl.f7) v7c = 2;
     if (v7c != 0) {
-        *(u32 *)(r11 + r7) = func_02070478(b->g + 0x6c + 0xc400, 4, v7c, data_0211c860, b->o1, r6, b->id, r5);
+        *(u32 *)(r11 + r7) = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 4, v7c, data_0211c860, b->o1, r6, b->id, r5);
         if (v70 != 0 && (s32)*(u32 *)(r11 + r7) < 0) *(u32 *)(r11 + r7) = 0;
     }
     v20 = ((E *)r11)[n].f0;
-    v3c = func_02070478(b->g + 0x6c + 0xc400, 0, r4, data_0211c86c, b->o1, r6, b->id, 1, v20);
+    v3c = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, r4, data_0211c86c, b->o1, r6, b->id, 1, v20);
     mc = v3c & 0xc;
     if (mc != 0) {
         s32 *e = (s32 *)(r11 + n * 0x2c);
@@ -357,7 +357,7 @@ lok:
         if (r5 != 0) goto l197c;
         MI_CpuFill8(b->g + 0x4c0 + 0xc000, 0, 0xc);
         MI_CpuFill8(b->g + 0xb4 + 0xc400, 0, 0xc);
-        if (func_02070478(b->g + 0x6c + 0xc400, 0, r4, data_0211c878, b->o1, r6, b->id, 1, *(u32 *)(r11 + r7)) & 0x2000)
+        if (BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, r4, data_0211c878, b->o1, r6, b->id, 1, *(u32 *)(r11 + r7)) & 0x2000)
             r8->f0 |= 0x2000;
         goto l197c;
     } else if (ok != 0) {
@@ -390,12 +390,12 @@ lok:
     if (r4 == 0xa8) r8->f28 |= 0x100;
     v34 = 0;
     if (v68 == 0) v34 = func_020634ec(r6);
-    r8->f0 |= func_02070478(b->g + 0x6c + 0xc400, 0, r4, data_0211c884, b->o1, r6, b->id, r5, v20);
+    r8->f0 |= BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, r4, data_0211c884, b->o1, r6, b->id, r5, v20);
     if (v64 != 0) {
         if ((s32)v28 > 0) {
             u32 x;
             o94 = n * 0x2c;
-            x = func_02070478(b->g + 0x6c + 0xc400, 0, 1, data_0211c890, b->o1, r6, b->id, r5, v28);
+            x = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, 1, data_0211c890, b->o1, r6, b->id, r5, v28);
             *(u32 *)(a + o94) |= x;
             *(u32 *)(a + o94) &= ~8;
         }
@@ -436,10 +436,10 @@ l197c:
     if (r5 != 0 && r10 == 0x25) {
         if (v7c == 0x60 || v7c == 0x17 || v7c == 0x13) r8->f28 |= 0x1000;
     }
-    func_02070478(b->g + 0x6c + 0xc400, 0, 0x4005, data_0211c89c, b->o1, r6);
+    BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, 0x4005, data_0211c89c, b->o1, r6);
     if (r5 == 0 && ((V40 *)v40p)->u.s.b24 != 0 && r6 != 0) {
         if (func_02062228(b->o1, r6) != 0) {
-            if ((func_020709b0(a + r7, 1) & 7) == 2) {
+            if ((BattleResult_GetOutcomeFlags(a + r7, 1) & 7) == 2) {
                 func_02066fd4(r6);
                 if (b->o1 != 0) func_020670a8(b->o1);
             }
@@ -461,7 +461,7 @@ lexit:
         if (func_020ec1ac(b->g + 0x94 + 0xc400, r6) != 0) G32(0xc930) |= 8;
     }
     if (r5 == 0 && b->fl.f2 == 0) {
-        func_02070478(b->g + 0x6c + 0xc400, 0, 0x4006, data_0211c8a4, b->o1, r6, b->id);
+        BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, 0x4006, data_0211c8a4, b->o1, r6, b->id);
     }
     if (b->o1 != 0) {
         u8 *p = (u8 *)Unit_GetProperty(b->o1, 1);

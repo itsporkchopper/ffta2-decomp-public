@@ -4,7 +4,7 @@ typedef struct { float x, y, z; } V3;
 typedef struct { u8 pad[0x10]; s16 h10, h12, h14; u8 pad2[0x0e]; s32 f24, f28; u16 pad2c; u8 b2e; u8 pad2f; s32 f30; void *f34; } S;
 typedef struct { u8 pad[8]; S *s; void (*wait)(s32); } O;
 extern void func_0204304c(V4 *out, V4 *pts, s32 n, float t);
-extern void func_020a2b0c(s32 a);
+extern void Sound_PlayBattleEffect(s32 a);
 extern void func_02103318(void *a, S *s);
 void func_0210337c(O *o)
 {
@@ -24,7 +24,7 @@ void func_0210337c(O *o)
     s->f24 = 0x1000;
     s->f28 = 0x1000;
     s->b2e = 0x1f;
-    func_020a2b0c(0x25);
+    Sound_PlayBattleEffect(0x25);
     t = 0.0f;
     for (;;) {
         if (t >= 2.0f) t = 2.0f;

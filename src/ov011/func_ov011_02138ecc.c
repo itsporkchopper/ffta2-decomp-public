@@ -55,7 +55,7 @@ typedef struct {
     s16 ha8;
 } Map;
 
-extern s32 func_020b3968(void *);
+extern s32 UiList_GetVisibleRowCount(void *);
 extern u32 func_020a51d4(void *, u32);
 
 #pragma opt_lifetimes off
@@ -94,5 +94,5 @@ body:
     i++;
     s->r.f0 = 1;
 cond:
-    if (i < func_020b3968(self->map)) goto body;
+    if (i < UiList_GetVisibleRowCount(self->map)) goto body;
 }

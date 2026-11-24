@@ -8,7 +8,7 @@ extern void func_0210aa58(void);
 extern s32 func_0210aa68(void);
 extern void UiObj_RequestDestroy(void *p);
 extern void UiObj_HideTree(void *p);
-extern void func_020a2ae8(s32 a);
+extern void Sound_PlayMenuEffect(s32 a);
 
 void func_021088c4(s32 a, s32 b, C *c, void *d, void *e, void *f, void *g)
 {
@@ -41,6 +41,6 @@ void func_021088c4(s32 a, s32 b, C *c, void *d, void *e, void *f, void *g)
         UiObj_HideTree(g);
     }
     if (a != 0) {
-        func_020a2ae8(5);
+        Sound_PlayMenuEffect(5);
     }
 }

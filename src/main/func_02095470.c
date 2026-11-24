@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 func_02094160(s32 a);
+extern s32 Unit_ResolveSelector(s32 a);
 extern s32 func_02095374(u8 *p, s32 a, s32 b);
 extern u32 func_02090298(s32 a, s32 b);
 extern void MI_CpuCopy8(void *d, void *s, u32 n);
@@ -21,7 +21,7 @@ s32 func_02095470(u8 *p, s32 a1, s32 a2, s32 a3, s32 e4, s32 e5, s32 e6)
     s32 q;
     
 
-    q = func_02094160(a1);
+    q = Unit_ResolveSelector(a1);
     if (q == 0) {
         return 0;
     }

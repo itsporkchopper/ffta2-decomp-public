@@ -7,7 +7,7 @@ extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern void func_02010f88(void *);
 extern void func_02010f9c(void);
-extern void func_02007034(void *, void *, void *, void *, u32, u32);
+extern void OS_CreateThread(void *, void *, void *, void *, u32, u32);
 extern void OS_WakeupThreadDirect(void *);
 void func_02010efc(S *a) {
     u32 irq = OS_DisableInterrupts();
@@ -16,7 +16,7 @@ void func_02010efc(S *a) {
         func_02010f88((u8 *)a + 0xc4);
         func_02010f88(data_0212156c);
         a->fc0 = 0;
-        func_02007034(a, (void *)func_02010f9c, a, data_02121990, 0x400, 0x14);
+        OS_CreateThread(a, (void *)func_02010f9c, a, data_02121990, 0x400, 0x14);
         OS_WakeupThreadDirect(a);
     }
     OS_RestoreInterrupts(irq);

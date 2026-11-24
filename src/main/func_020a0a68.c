@@ -6,7 +6,7 @@ typedef struct { s32 x, y, z; } VecFx32;
 extern const u8 data_0211cf20[];
 extern T *UiTexture_FindByName(const void *p);
 extern R *UiTexture_GetRect(T *t, s32 i);
-extern u32 func_020a37dc(T *t, s32 z);
+extern u32 UiTexture_GetPaletteAddress(T *t, s32 z);
 #define REG(a) (*(vu32 *)(a))
 static inline void G3_TexImageParam(u32 fmt, u32 gen, u32 s, u32 t, u32 rep, u32 flip, u32 pl0, u32 addr)
 { REG(0x40004a8) = (addr >> 3) | (fmt << 26) | (gen << 30) | (s << 20) | (t << 23) | (rep << 16) | (flip << 18) | (pl0 << 29); }
@@ -33,7 +33,7 @@ void func_020a0a68(VecFx32 *pt) {
     w = r ? r->c : 0;
     h = r ? r->d : 0;
     G3_TexImageParam(t->f6, 0, t->f10, t->f11, 0, 0, 1, t->f38);
-    G3_TexPlttBase(func_020a37dc(t, 0), t->f6);
+    G3_TexPlttBase(UiTexture_GetPaletteAddress(t, 0), t->f6);
     G3_PolygonAttr(0, 0, 3, 0, 31, 0);
     G3_Color(0x7fff);
     G3_MtxMode(1);

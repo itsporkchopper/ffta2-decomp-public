@@ -1,13 +1,13 @@
 #include "types.h"
 typedef struct { s32 f[8]; u16 h20; } G;
 extern G data_0212ef38;
-extern void func_0201f558();
+extern void Scene_SetSubmode();
 extern void func_02093b84();
 extern void func_020d3b50();
 extern void func_020bcae0();
 void func_02093a8c(u16 a, s32 b, s32 c)
 {
-    func_0201f558(0);
+    Scene_SetSubmode(0);
     func_02093b84(1);
     data_0212ef38.h20 = a;
     func_020d3b50(b);

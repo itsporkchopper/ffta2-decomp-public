@@ -13,13 +13,13 @@ typedef struct E { u8 b0, b1, b2, b3; } E;
 
 extern s32 func_0205f014(void *a, u8 *b, s32 c, s32 d, s32 e, s32 f, s32 g);
 extern void UnitActor_SetAnimationPaused(u8 *b, s32 x);
-extern void func_020a2b0c();
+extern void Sound_PlayBattleEffect();
 extern void func_02090384(void *buf, s32 x, s32 y);
 extern u8 *Unit_GetBattleSlotProperty(u8 *o, s32 k);
 extern s32 func_020428e0(void *a, void *b);
 extern void func_02042e4c(void *out, void *p, void *q, s32 t);
 extern s32 func_02042924(s32 x, s32 y, void *p);
-extern void func_0203f438(void *p, s32 x);
+extern void SpriteAnim_SetFrame(void *p, s32 x);
 extern float _ffltu(u32 v);
 extern void func_0204304c(void *out, void *p, s32 n, float t);
 extern void func_02059018(void *a, u8 *b, s32 c, s32 d);
@@ -82,7 +82,7 @@ top:
         if (S16(0x84) == 0) {
             if (func_0205f014(a, b, 1, cmd->b0, 0, 0, 0) == 0) return 0;
             UnitActor_SetAnimationPaused(b, 1);
-            if (U16(0xda) & 4) func_020a2b0c(0x2f);
+            if (U16(0xda) & 4) Sound_PlayBattleEffect(0x2f);
             S32(0x8c) = S16(0x30) << 8;
             S32(0x90) = S16(0x32) << 8;
             S32(0x94) = S16(0x34) << 8;
@@ -112,7 +112,7 @@ top:
         S16(0x34) = (s32)L.l64[2] >> 8;
         v = S16(0x84) >> 4;
         if (U8(0x86) & 1) v += 2;
-        func_0203f438(*(u8 **)(*(u8 **)(b + 0x74) + 0x10), v & 3);
+        SpriteAnim_SetFrame(*(u8 **)(*(u8 **)(b + 0x74) + 0x10), v & 3);
         if (S16(0x84) >= 0x20) U8(0x87) = 0xff;
         break;
     case 1:
@@ -128,8 +128,8 @@ top:
             }
             if (func_0205f014(a, b, 1, cmd->b0, again, again, again) == 0) return 0;
             S32(0x8c) = 0;
-            if (U8(0x86) & 1) func_0203f438(*(u8 **)(*(u8 **)(b + 0x74) + 0x10), 3);
-            else func_0203f438(*(u8 **)(*(u8 **)(b + 0x74) + 0x10), 1);
+            if (U8(0x86) & 1) SpriteAnim_SetFrame(*(u8 **)(*(u8 **)(b + 0x74) + 0x10), 3);
+            else SpriteAnim_SetFrame(*(u8 **)(*(u8 **)(b + 0x74) + 0x10), 1);
             /* fallthrough */
         case 1:
             if (S32(0x8c) > 0) {
@@ -227,7 +227,7 @@ top:
             U8(0x87) = 2;
             S32(0x8c) = S16(0x32) << 12;
             S32(0x90) = 0x3000;
-            func_020a2b0c(0x30);
+            Sound_PlayBattleEffect(0x30);
             return 0;
         case 2:
             S32(0x8c) = S32(0x8c) + S32(0x90);
@@ -296,7 +296,7 @@ top:
                 MI_CpuFill8(b + 0x8c, 0, 0x14);
                 S32(0x8c) = S16(0x32) << 12;
                 S32(0x90) = i << 12;
-                func_020a2b0c(0x32);
+                Sound_PlayBattleEffect(0x32);
             } else {
                 S32(0x8c) = S16(0x32) << 12;
                 S32(0x90) = FX_DivS32(L.l24, 0x18);
@@ -322,7 +322,7 @@ top:
                 S32(0xac) = S32(0xa0);
                 S32(0xb0) = j << 8;
                 S32(0x98) = 0;
-                func_020a2b0c(0x32, 0);
+                Sound_PlayBattleEffect(0x32, 0);
             }
             S32(0x8c) = S32(0x8c) + S32(0x90);
             S32(0x98) = S32(0x98) + S16(0x82);
@@ -337,7 +337,7 @@ top:
             S16(0x32) = v;
             v = S32(0x98) >> 4;
             if (U8(0x86) & 1) v += 2;
-            func_0203f438(*(u8 **)(*(u8 **)(b + 0x74) + 0x10), v & 3);
+            SpriteAnim_SetFrame(*(u8 **)(*(u8 **)(b + 0x74) + 0x10), v & 3);
             if (S32(0x98) >= 0x20) {
                 S32(0x98) = 0;
                 S16(0x96) = S16(0x96) + 1;
@@ -349,7 +349,7 @@ top:
                         func_02059618(b, 1);
                         UnitActor_SetAnimationPaused(b, 0);
                         MI_CpuFill8(b + 0x8c, 0, 0x14);
-                        func_020a2b0c(0x32);
+                        Sound_PlayBattleEffect(0x32);
                         S32(0x8c) = S16(0x32) << 12;
                         v = func_0205f3d4(UnitActor_GetUnit(b), cmd->b2, cmd->b3);
                         S32(0x90) = (v << 12) + 0x18000;
@@ -372,7 +372,7 @@ top:
                     v = S32(0x94) / 6;
                     if (v <= 0) v = 1;
                     S32(0x94) = S32(0x94) + v;
-                    if (S32(0x94) > 0x80) func_020a2b0c(0x32);
+                    if (S32(0x94) > 0x80) Sound_PlayBattleEffect(0x32);
                 }
                 if (S32(0x94) > 0x100) S32(0x94) = 0x100;
                 S16(0x32) = (S32(0x8c) + (S32(0x94) * (S32(0x90) - S32(0x8c)) >> 8)) >> 12;
@@ -384,7 +384,7 @@ top:
             }
             if (func_0205f014(a, b, 2, cmd->b0, 0, 0, 0) == 0) return 0;
             U8(0x87) = 7;
-            func_020a2b0c(0x31);
+            Sound_PlayBattleEffect(0x31);
             break;
         case 7:
             i = S32(0x90);

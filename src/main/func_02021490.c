@@ -20,7 +20,7 @@ extern void func_02021458(void *);
 extern void func_020276b8(u32);
 extern s32 Scene_GetCurrentId(void);
 extern s32 Scene_GetSubmode(void);
-extern void func_020304b8(u32);
+extern void Mem_SetAllocMode(u32);
 extern void func_02036c8c(u32);
 extern void func_02021af4(void);
 extern void func_02036c9c(void);
@@ -51,7 +51,7 @@ cond:
     if (Scene_GetCurrentId() == 2 && Scene_GetSubmode() != 2 && Scene_GetSubmode() != 3
         && Scene_GetSubmode() != 4 && Scene_GetSubmode() != 5 && Scene_GetSubmode() != 6
         && Scene_GetSubmode() != 7 && Scene_GetSubmode() != 8) {
-        func_020304b8(2);
+        Mem_SetAllocMode(2);
         func_02036c8c(0);
         func_02021af4();
         func_02036c9c();
@@ -59,15 +59,15 @@ cond:
         return;
     }
     if (Scene_GetCurrentId() == 4 || Scene_GetCurrentId() == 6) {
-        func_020304b8(3);
+        Mem_SetAllocMode(3);
         func_020d0ef0();
         Mem_ResetAllocMode();
     } else if (Scene_GetCurrentId() == 5) {
-        func_020304b8(3);
+        Mem_SetAllocMode(3);
         func_020d0f5c();
         Mem_ResetAllocMode();
     } else if (Scene_GetCurrentId() == 9) {
-        func_020304b8(2);
+        Mem_SetAllocMode(2);
         func_02036c8c(0);
         func_020d0f88();
         func_02036c9c();

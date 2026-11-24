@@ -44,7 +44,7 @@ extern u8 data_ov007_02142284[];
 extern S *gClanPubWindow;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
-extern u32 func_020e501c(void *a, u32 b, void *c);
+extern u32 ResourceLoad_Start(void *a, u32 b, void *c);
 extern void ResourceLoad_RequestDestroy(u32 a);
 extern void UiObj_SetRect(S *a, u32 b, u32 c, u32 d, u32 e);
 extern u32 Stub_ReturnZero(S *a, u32 b);
@@ -92,7 +92,7 @@ u32 func_ov007_02135158(S *a, M *m)
                 a->b7 = 1;
             }
         }
-        a->f2d4 = func_020e501c(data_ov007_02142284, 0xc, a);
+        a->f2d4 = ResourceLoad_Start(data_ov007_02142284, 0xc, a);
         a->b7c = 1;
         UiObj_SetRect(a, 0, 0, 0x100, 0xc0);
         func_ov007_0213d78c(2);

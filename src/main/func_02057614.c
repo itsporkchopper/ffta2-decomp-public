@@ -12,7 +12,7 @@ typedef struct {
     u8 f936;
 } G;
 extern G *Battle_GetContext(void);
-extern s32 func_0206dd80(void);
+extern s32 Battle_GetCameraMoveState(void);
 extern s32 func_02043738(void *p);
 extern void func_02047850(void);
 extern s32 func_020a0788(void);
@@ -45,7 +45,7 @@ void func_02057614(void)
     s16 x8, x6, x4;
     s32 e, r4, r6, r5, r7;
     if (Battle_GetContext() == 0) return;
-    if (func_0206dd80() != 0) {
+    if (Battle_GetCameraMoveState() != 0) {
         if (func_02043738(PTR(0xc594)) != 0) Battle_GetContext()->f936 = 0;
     }
     func_02047850();

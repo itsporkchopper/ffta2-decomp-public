@@ -22,7 +22,7 @@ extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 func_020ca90c(s32, s32, s32);
 extern void func_020a0708(s16 *, s16 *);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern void func_ov011_02142b48(P *, s32);
 extern void func_ov011_02142af8(P *);
 extern void func_020a0798(s32);
@@ -73,7 +73,7 @@ s32 func_ov011_02140ab4(Self *self) {
         }
     }
     if (r5 & 2) {
-        func_020a2ae8(4);
+        Sound_PlayMenuEffect(4);
         func_ov011_02142b48(r4, 0x1f);
         i = 0;
         goto c1;

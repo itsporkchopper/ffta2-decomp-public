@@ -14,7 +14,7 @@ typedef struct { u32 f0; u32 f4; G *f8; } H;
 extern H data_02132410;
 extern void func_0210a3b0(s32);
 extern u16 Pad_GetPressed(void);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
@@ -67,5 +67,5 @@ cond:
         }
     }
     if (f == 0) return;
-    func_020a2ae8(8);
+    Sound_PlayMenuEffect(8);
 }

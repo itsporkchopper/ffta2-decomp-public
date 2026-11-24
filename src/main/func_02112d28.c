@@ -86,14 +86,14 @@ extern s32 func_02055ab0(void *, void *);
 extern void Obj_RequestOpenById(s32 id);
 extern void Obj_SetCurrentById(s32);
 extern void Msg_CopyRecord(u32, void *);
-extern s32 func_02054da8(void *, void *);
+extern s32 Obj_CreateMessageWindow(void *, void *);
 extern void UiTextPanel_Show(s32, s32, s32, s32);
 extern s32 Obj_GetStateById(s32);
 extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern void Obj_RequestCloseById(s32);
-extern s32 func_02053a58(s32);
+extern s32 Obj_GetChoiceIndexById(s32);
 extern void func_02056700(s32, s32, s32, s32);
 extern void func_0205384c(s32);
 extern void func_02053788(s32, void *);
@@ -212,7 +212,7 @@ cond2:
     w.st.f14 = 0xfc;
     w.st.f10 = 2;
     w.st.f15 = 0x28;
-    w.h2 = func_02054da8(&w.st, w.buf);
+    w.h2 = Obj_CreateMessageWindow(&w.st, w.buf);
     Obj_RequestOpenById(w.h2);
     last = 0xfe;
     UiTextPanel_Show(0, 1, 0x23df, 0);
@@ -222,7 +222,7 @@ cond2:
         k = Touch_GetFlags();
         if (st == 3 && (k & 2) != 0) {
             if (UiTextPanel_GetTouchStateById(1) == 3) {
-                func_020a2ae8(4);
+                Sound_PlayMenuEffect(4);
                 st = 9;
             }
         }
@@ -231,11 +231,11 @@ cond2:
             Obj_RequestCloseById(w.h2);
             break;
         }
-        idx = func_02053a58(w.h1);
+        idx = Obj_GetChoiceIndexById(w.h1);
         if (st == 7 || (d = (s32)((u32)st - 0xc), (u32)d <= 1)) {
             d = (s32)((u32)st - 0xc);
             pf[idx] = pf[idx] ^ 1;
-            if ((u32)d <= 1) func_020a2ae8(1);
+            if ((u32)d <= 1) Sound_PlayMenuEffect(1);
             func_02056700(w.h1, idx, Msg_GetString(*(u16 *)((u8 *)((&w.ents.e[0].h[0]) + idx * 4) + pf[idx] * 2), 0, 0), 1);
             last = 0xfe;
         }

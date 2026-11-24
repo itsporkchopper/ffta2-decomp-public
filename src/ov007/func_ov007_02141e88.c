@@ -22,7 +22,7 @@ struct S {
 extern u32 data_ov007_02142940[];
 extern void UiTextPanel_HideById(u32 v);
 extern u32 func_020e51f0(u32 a, void *b);
-extern void func_020e0efc(u32 a, u32 b, s32 c);
+extern void UiTextPanel_SetGroupOffset(u32 a, u32 b, s32 c);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern void func_ov007_02141d7c(void *s);
 extern void func_ov007_021401b4(void *o, u32 v);
@@ -58,8 +58,8 @@ void func_ov007_02141e88(S *s, s32 flag)
         if (!s->g2) return;
         if (s->g3) return;
         r = func_020e51f0(s->p730, data_ov007_02142940);
-        func_020e0efc(0, 0, -0x36);
-        func_020e0efc(2, 0, 0xad);
+        UiTextPanel_SetGroupOffset(0, 0, -0x36);
+        UiTextPanel_SetGroupOffset(2, 0, 0xad);
         UiTextPanel_Show(0, 0x71, 0x23de, 1);
         s->c[0] = func_ov007_0213ef98(r);
         s->c[1] = func_ov007_0213f7c8(s->h86, r);

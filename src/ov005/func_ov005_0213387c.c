@@ -13,15 +13,15 @@ extern T16 data_ov005_02138cd6;
 extern void func_020b18dc(void *, u32);
 extern P *func_020b1084(void *, u32, u32, void *);
 extern u32 *UiElement_FindById(void *, u32);
-extern void func_020b3790(void *, void *);
+extern void UiList_SetItemDrawCallback(void *, void *);
 extern void func_020b37c4(void *, s32, u32, u32);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
-extern void func_020b020c(void *, u32, u32);
+extern void UiText_SetMessage(void *, u32, u32);
 extern void func_020b3be0(void *, u32, u32, u32);
 extern void func_020b2574(void *, void *);
 extern void func_020b4c24(void *, void *, u32, u32);
 extern void UiObj_ShowTree(void *);
-extern void func_020e0efc(u32, u32, u32);
+extern void UiTextPanel_SetGroupOffset(u32, u32, u32);
 extern void UiTextPanel_Show(u32, u32, u32, u32);
 extern void HitRects_Register(void *);
 extern void UiTextPanel_HideById(u32);
@@ -66,10 +66,10 @@ s32 func_ov005_0213387c(Obj *o, s32 *msg)
             }
         }
         o->f7c = (u8 *)UiElement_FindById(&o->pad[0x24], 0x18)[5];
-        func_020b3790(o->f7c, func_ov005_02133614);
+        UiList_SetItemDrawCallback(o->f7c, func_ov005_02133614);
         func_020b37c4(o->f7c, *(s16 *)(o->f7c + 0x9e), 6, 0);
         UiObj_SetRect(o, p->s4, p->s6, p->h8, p->ha);
-        func_020b020c(UiElement_FindById(&o->pad[0x24], 0x19), 0x3e89, 0);
+        UiText_SetMessage(UiElement_FindById(&o->pad[0x24], 0x19), 0x3e89, 0);
         func_020b3be0(o->f7c, 0, 4, 1);
         t = data_ov005_02138cd6;
         func_020b2574(o, &t);
@@ -86,7 +86,7 @@ s32 func_ov005_0213387c(Obj *o, s32 *msg)
             *(u8 *)(o->f7c + 0xbf) = 1;
         }
         UiObj_ShowTree(o);
-        func_020e0efc(2, 0, 0x9d);
+        UiTextPanel_SetGroupOffset(2, 0, 0x9d);
         UiTextPanel_Show(1, 1, 0x23de, 0);
         goto L_ret;
     }

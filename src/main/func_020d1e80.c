@@ -36,7 +36,7 @@ extern struct {
 } *data_021289dc;
 
 extern s32 Battle_GetContext(void);
-extern C *func_020d0fe0(S *, u32);
+extern C *BattleEffect_FindActorPaletteRecord(S *, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern u32 func_ov000_01fff668(void *, u32);
 extern void Curve_EvaluateVector(void *, void *, u32);
@@ -92,7 +92,7 @@ void func_020d1e80(S *s)
     o = s->f10;
     if (data_021315cc.f0 != 0) {
         if (o->f_fd == 1 && o->f_fc == 2) {
-            e = func_020d0fe0(s, data_021315cc.f8);
+            e = BattleEffect_FindActorPaletteRecord(s, data_021315cc.f8);
             if (e != 0) MI_CpuCopy8((void *)data_021315cc.fc, e->f4, data_021315cc.f10);
             data_021315cc.f0 = 0;
         }
@@ -218,7 +218,7 @@ void func_020d1e80(S *s)
             xa_7 = *(u32 *)(g + 0xc358);
             goto c7;
         b7:
-            func_020d0fe0(s, xa_7);
+            BattleEffect_FindActorPaletteRecord(s, xa_7);
             if (xa_7 != z7) func_020d1d28(o, s, xa_7, col);
             xa_7 = *(u32 *)xa_7;
         c7:
@@ -229,7 +229,7 @@ void func_020d1e80(S *s)
             xa_8 = *(u32 *)(g + 0xc358);
             goto c8;
         b8:
-            func_020d0fe0(s, xa_8);
+            BattleEffect_FindActorPaletteRecord(s, xa_8);
             if (xa_8 != z8) func_020d1d28(o, s, xa_8, col);
             xa_8 = *(u32 *)xa_8;
         c8:
@@ -256,14 +256,14 @@ void func_020d1e80(S *s)
     case 1:
         xb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
         if (xb == 0) return;
-        eb = func_020d0fe0(s, xb);
+        eb = BattleEffect_FindActorPaletteRecord(s, xb);
         if (eb == 0) return;
         func_020d1d6c(o, s, eb, cb, cg, cr);
         return;
     case 2:
         xb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(*(s8 *)(s->f4 + 0x10b))));
         if (xb == 0) return;
-        eb = func_020d0fe0(s, xb);
+        eb = BattleEffect_FindActorPaletteRecord(s, xb);
         if (eb == 0) return;
         func_020d1d6c(o, s, eb, cb, cg, cr);
         return;
@@ -275,11 +275,11 @@ void func_020d1e80(S *s)
         xb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, xb);
         yb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, yb);
         if (xb == 0) return;
-        eb = func_020d0fe0(s, xb);
+        eb = BattleEffect_FindActorPaletteRecord(s, xb);
         if (eb == 0) return;
         func_020d1d6c(o, s, eb, cb, cg, cr);
         if (yb == 0) return;
-        eb = func_020d0fe0(s, yb);
+        eb = BattleEffect_FindActorPaletteRecord(s, yb);
         if (eb == 0) return;
         func_020d1d6c(o, s, eb, cb, cg, cr);
         return;
@@ -305,7 +305,7 @@ void func_020d1e80(S *s)
             xb = *(u32 *)xb;
             goto e4c;
         }
-        eb = func_020d0fe0(s, xb);
+        eb = BattleEffect_FindActorPaletteRecord(s, xb);
         if (eb == 0) return;
         func_020d1d6c(o, s, eb, cb, cg, cr);
         xb = *(u32 *)xb;
@@ -318,7 +318,7 @@ void func_020d1e80(S *s)
     e5b:
         xb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(ib5)));
         if (xb == 0) return;
-        eb = func_020d0fe0(s, xb);
+        eb = BattleEffect_FindActorPaletteRecord(s, xb);
         if (eb == 0) return;
         func_020d1d6c(o, s, eb, cb, cg, cr);
         ib5++;
@@ -328,7 +328,7 @@ void func_020d1e80(S *s)
     case 6:
         xb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
         if (xb == 0) return;
-        eb = func_020d0fe0(s, xb);
+        eb = BattleEffect_FindActorPaletteRecord(s, xb);
         if (eb == 0) return;
         func_020d1d6c(o, s, eb, cb, cg, cr);
         ib6 = 0;
@@ -336,7 +336,7 @@ void func_020d1e80(S *s)
     e6b:
         xb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(ib6)));
         if (xb == 0) return;
-        eb = func_020d0fe0(s, xb);
+        eb = BattleEffect_FindActorPaletteRecord(s, xb);
         if (eb == 0) return;
         func_020d1d6c(o, s, eb, cb, cg, cr);
         ib6++;
@@ -350,7 +350,7 @@ void func_020d1e80(S *s)
         goto e7c;
     e7b:
         if (xb == (u32)g) goto e7n;
-        eb = func_020d0fe0(s, xb);
+        eb = BattleEffect_FindActorPaletteRecord(s, xb);
         if (eb == 0) return;
         func_020d1d6c(o, s, eb, cb, cg, cr);
     e7n:
@@ -365,7 +365,7 @@ void func_020d1e80(S *s)
         goto e8c;
     e8b:
         if (xb == (u32)g) goto e8n;
-        eb = func_020d0fe0(s, xb);
+        eb = BattleEffect_FindActorPaletteRecord(s, xb);
         if (eb == 0) return;
         func_020d1d6c(o, s, eb, cb, cg, cr);
     e8n:

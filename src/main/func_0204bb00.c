@@ -14,7 +14,7 @@ extern s32 Heap_AllocById(s32 a, s32 b);
 extern void func_020a1670(u8 *a, s32 b, s32 c, s32 d);
 extern void func_020a169c(u8 *a, s32 b, s32 c, s32 d);
 extern void MI_CpuCopy8(s32 a, u8 *b, s32 c);
-extern s32 func_020836e8(s32 a, s32 b);
+extern s32 GraphicsTransferQueue_ContainsTransfer(s32 a, s32 b);
 
 s32 func_0204bb00(u32 a, s32 i)
 {
@@ -51,8 +51,8 @@ s32 func_0204bb00(u32 a, s32 i)
         data_02129998.state = 3;
         break;
     case 3:
-        if (func_020836e8((s32)data_021299b4[i], data_021299c4[i]) == 0) {
-            if (func_020836e8((s32)data_021299ac[i], data_021299bc[i]) == 0) {
+        if (GraphicsTransferQueue_ContainsTransfer((s32)data_021299b4[i], data_021299c4[i]) == 0) {
+            if (GraphicsTransferQueue_ContainsTransfer((s32)data_021299ac[i], data_021299bc[i]) == 0) {
                 data_02129998.state = 4;
             }
         }

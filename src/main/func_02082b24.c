@@ -16,7 +16,7 @@ extern void func_020496cc(u32, T *);
 extern void Unit_GetTilePosition(u32, u8 *, u8 *);
 extern s32 Dir_FromDelta(s32, s32);
 extern s32 Unit_GetDirection(u32);
-extern u32 func_020490e8(const void *, u32 *, T *, u32);
+extern u32 File_ReadAllocated(const void *, u32 *, T *, u32);
 extern u32 func_0203a760(u32, u32);
 extern u8 *Mem_AllocHeap5(u32);
 extern void func_0203a788(void *, u32, u32, void *);
@@ -72,9 +72,9 @@ void func_02082b24(u8 *self, T *r9, u32 r8, u32 d, u32 e)
         ang = Unit_GetDirection(r8);
     }
     if (e != 0) {
-        r7 = func_020490e8(data_0211c968, &sz, r9, 1);
+        r7 = File_ReadAllocated(data_0211c968, &sz, r9, 1);
     } else {
-        r7 = func_020490e8(data_0211c984, &sz, r9, 1);
+        r7 = File_ReadAllocated(data_0211c984, &sz, r9, 1);
     }
     sz = func_0203a760(r7, 0x800);
     buf = Mem_AllocHeap5(sz);

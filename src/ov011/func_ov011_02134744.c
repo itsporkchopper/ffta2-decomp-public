@@ -54,7 +54,7 @@ extern void UiObj_SetRect(void *, s16, s16, u16, u16);
 extern u8 *UiElement_FindById(void *, u16);
 extern void func_020b4c24(void *, void *, s32, s32);
 extern void UiObj_SetHitTestEnabled(void *, s32);
-extern void func_020b3790(void *, u32);
+extern void UiList_SetItemDrawCallback(void *, u32);
 extern void func_020b2574(void *, u32);
 
 static inline u16 *getr(Self *self, u32 wc, u16 h4) {
@@ -99,7 +99,7 @@ void func_ov011_02134744(Self *self, u32 *msg) {
         UiObj_SetHitTestEnabled(self->o7c, 0);
         self->b1fc = 6;
         if (cfg->w2c != 0) {
-            func_020b3790(self->o7c, cfg->w2c);
+            UiList_SetItemDrawCallback(self->o7c, cfg->w2c);
         }
     }
     func_020b2574(self, data_ov011_02143c4c[cfg->h8]);

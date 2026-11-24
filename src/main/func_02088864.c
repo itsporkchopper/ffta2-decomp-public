@@ -8,7 +8,7 @@ extern s32 Scene_GetSubmode(void);
 extern void func_020dffe4(s32 a);
 extern void func_020a4b40(void);
 extern void UiTexture_FindByName(const char *s);
-extern void func_020a2d04(void);
+extern void UiTexture_Release(void);
 extern void func_020e1940(void);
 
 void func_02088864(void)
@@ -20,9 +20,9 @@ void func_02088864(void)
     func_020dffe4(0);
     func_020a4b40();
     UiTexture_FindByName(data_0211cb44);
-    func_020a2d04();
+    UiTexture_Release();
     UiTexture_FindByName(data_0211cb54);
-    func_020a2d04();
+    UiTexture_Release();
     func_020e1940();
     g->f60 = 0;
 }

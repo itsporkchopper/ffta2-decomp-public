@@ -14,7 +14,7 @@ typedef struct Ent {
 extern s32 data_02131b8c;
 
 extern Ent *UiElement_FindById(void *p, s32 n);
-extern void func_020b020c(Ent *e, u32 a, s32 z);
+extern void UiText_SetMessage(Ent *e, u32 a, s32 z);
 extern s32 func_020df2a0(Obj *o, u32 idx, s32 *out);
 extern s32 Unit_GetProperty(s32 a, s32 b);
 
@@ -26,7 +26,7 @@ s32 func_020df370(Obj *o, void *p, s32 unused, u32 id)
     u32 n;
 
     e = UiElement_FindById(p, 2);
-    func_020b020c(e, (u16)(id + 0x23b7), 0);
+    UiText_SetMessage(e, (u16)(id + 0x23b7), 0);
     r = func_020df2a0(o, id, &flag);
     e->f8_27 = (flag != 0);
     e = UiElement_FindById(p, 3);
@@ -39,7 +39,7 @@ s32 func_020df370(Obj *o, void *p, s32 unused, u32 id)
             n = (u16)(r + 0x2af8);
         }
     }
-    func_020b020c(e, n, 0);
+    UiText_SetMessage(e, n, 0);
     e->f8_27 = (flag != 0);
     return 1;
 }

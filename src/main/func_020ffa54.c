@@ -13,7 +13,7 @@ typedef struct { u8 pad[0x14]; O *f14; } X;
 typedef struct { u16 h0; u16 pad; u32 f4; u32 f8; } I;
 extern u8 data_0211e668[];
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
-extern u32 func_020e501c(void *a, s32 b, void *c);
+extern u32 ResourceLoad_Start(void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(u32 a);
 extern u32 func_020e5238(u32 a, s32 b);
 extern u32 func_020e524c(u32 a);
@@ -22,7 +22,7 @@ extern void SndPlayer_FadeVolume(u32 a, s32 b, s32 c);
 extern void func_020cad60(s32 a);
 extern R *func_020b1084(void *a, u32 b, s32 c, void *d);
 extern X *UiElement_FindById(void *a, s32 b);
-extern void func_020b3790(void *a, void *b);
+extern void UiList_SetItemDrawCallback(void *a, void *b);
 extern void func_020ff364(void);
 extern void func_020b0c04(void *a, u32 b);
 extern void func_020f516c(u32 a);
@@ -62,7 +62,7 @@ s32 func_020ffa54(O *o, M *m)
         o->h82 = 0x3c;
         o->b7c = 1;
         MI_CpuFill8(o->fc4, 0, 0x10);
-        o->fe4 = func_020e501c(data_0211e668, 2, o);
+        o->fe4 = ResourceLoad_Start(data_0211e668, 2, o);
         break;
     case 7:
         func_020cad60(0);
@@ -73,7 +73,7 @@ s32 func_020ffa54(O *o, M *m)
             r = func_020b1084((u8 *)o + 0x24, k, 1, o);
         }
         o->fd4 = UiElement_FindById((u8 *)o + 0x24, 0x48)->f14;
-        func_020b3790(o->fd4, func_020ff364);
+        UiList_SetItemDrawCallback(o->fd4, func_020ff364);
         v = func_020e524c(o->fe4);
         if (o->fd4 != 0) {
             w = *(u32 *)((u8 *)o->fd4 + 0x7c);

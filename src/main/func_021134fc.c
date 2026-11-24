@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 func_02094160(u32);
+extern s32 Unit_ResolveSelector(u32);
 extern s32 Unit_GetProperty(s32, s32);
 extern s32 Unit_TestFlagSafe(s32, s32);
 extern s32 func_020bae00(s32, u32);
@@ -11,7 +11,7 @@ extern s32 func_020ba3b4(u32, s32, s32, s32);
 #pragma opt_lifetimes off
 s32 func_021134fc(u32 a, s32 b, s32 c)
 {
-    s32 (*g)(u32) = func_02094160;
+    s32 (*g)(u32) = Unit_ResolveSelector;
     s32 r = 0;
     s32 h;
     s32 bb = b;

@@ -21,7 +21,7 @@ extern void func_02059454(void *a, B *b, s32 x);
 extern s32 func_0203eeb8(void *p, s32 d);
 extern void func_02065e5c(B *b, Sl *s, s32 d, s32 x);
 extern s32 func_02065dfc(B *b, Sl *s, s32 d);
-extern void func_0203f438(void *p, s32 x);
+extern void SpriteAnim_SetFrame(void *p, s32 x);
 
 #define H4A(s) (*(u16 *)((s)->f10 + 0x14a))
 #define B142(s) ((s)->f10[0x142])
@@ -56,7 +56,7 @@ s32 func_0205f014(void *a, B *b, s32 c, s32 d, s32 e, s32 f, s32 g)
     if (func_0203eeb8(b->f74->f10, d) == 0) d = 0;
     if (b->f74 != 0 && func_02065dfc(b, b->f74, d) == 0) {
         func_02065e5c(b, b->f74, d, 0);
-        func_0203f438(b->f74->f10, 0);
+        SpriteAnim_SetFrame(b->f74->f10, 0);
         if (fl != 0 || func_0205902c(a, b, c, e, f, g) != 0) {
             if (b->f74 == 0) return 1;
             func_02059454(a, b, 1);

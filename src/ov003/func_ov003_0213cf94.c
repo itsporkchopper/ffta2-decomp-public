@@ -17,8 +17,8 @@ extern s16 func_0204c7f0(Buf *b);
 extern u32 func_020f5a20(u32 a);
 extern O *UiElement_FindById(u8 *a, u32 b);
 extern u32 Msg_GetString(u32 a, u32 b, u32 c);
-extern void func_020b02dc(O *o, u32 t, u32 c);
-extern u32 func_0204b328(u32 t);
+extern void UiText_SetString(O *o, u32 t, u32 c);
+extern u32 Text_GetNextSegment(u32 t);
 void func_ov003_0213cf94(u8 *p, u32 x)
 {
     s32 cur = gWorldMap->cur;
@@ -59,23 +59,23 @@ void func_ov003_0213cf94(u8 *p, u32 x)
         o3 = UiElement_FindById(gWorldMap->obj + 0x24, 0xf);
         o4 = UiElement_FindById(gWorldMap->obj + 0x24, 0x10);
         t = Msg_GetString((u16)id2, 0, 0);
-        func_020b02dc(o1, t, 0);
+        UiText_SetString(o1, t, 0);
         o1->f = 1;
         if (t != 0) {
-            t = func_0204b328(t);
+            t = Text_GetNextSegment(t);
         }
         o2->f = (t != 0);
-        func_020b02dc(o2, t, 0);
+        UiText_SetString(o2, t, 0);
         if (t != 0) {
-            t = func_0204b328(t);
+            t = Text_GetNextSegment(t);
         }
         o3->f = (t != 0);
-        func_020b02dc(o3, t, 0);
+        UiText_SetString(o3, t, 0);
         if (t != 0) {
-            t = func_0204b328(t);
+            t = Text_GetNextSegment(t);
         }
         o4->f = (t != 0);
-        func_020b02dc(o4, t, 0);
+        UiText_SetString(o4, t, 0);
         gWorldMap->f390 = 1;
         gWorldMap->f392 = 1;
         func_ov003_02133740(1);

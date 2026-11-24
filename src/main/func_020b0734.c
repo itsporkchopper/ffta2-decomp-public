@@ -67,7 +67,7 @@ typedef struct {
 extern X *UiTexture_GetRect(A *a, u32 b);
 extern u32 func_020b060c(O *o);
 extern u32 func_020b05dc(O *o);
-extern u16 func_020a4e88(s32 a);
+extern u16 UiColor_Get(s32 a);
 extern u16 func_020b0654(u16 a, u8 b, u16 c);
 
 static inline void Tr(s32 x, s32 y, s32 z)
@@ -163,7 +163,7 @@ void func_020b0734(O *o, B *b, W *w)
     *(vu32 *)0x0400046c = 0x1000;
     *(vu32 *)0x0400046c = 0x1000;
     h9 = o->h1e;
-    c1 = func_020b0654(func_020a4e88(((u8 *)o)[0x18]), b3f, h9);
+    c1 = func_020b0654(UiColor_Get(((u8 *)o)[0x18]), b3f, h9);
     switch (((u8 *)o)[0x20]) {
     case 0:
     default:
@@ -173,12 +173,12 @@ void func_020b0734(O *o, B *b, W *w)
         break;
     case 1:
         c3 = c1;
-        c2 = col = func_020b0654(func_020a4e88(((u8 *)o)[0x19]), b3f, h9);
+        c2 = col = func_020b0654(UiColor_Get(((u8 *)o)[0x19]), b3f, h9);
         break;
     case 2:
         c2 = c1;
         c3 = c1;
-        c1 = col = func_020b0654(func_020a4e88(((u8 *)o)[0x19]), b3f, h9);
+        c1 = col = func_020b0654(UiColor_Get(((u8 *)o)[0x19]), b3f, h9);
         break;
     }
     *(vu32 *)0x04000500 = 1;

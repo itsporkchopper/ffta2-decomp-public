@@ -5,8 +5,8 @@ extern struct { u8 pad[0x42]; u16 h[6]; } data_0211b594;
 extern E *UiElement_FindById(void *p, u32 id);
 extern void UiElement_SetVisibleWithChildren(E *e, u32 v);
 extern void func_020b0458(E *e, u8 v);
-extern void func_020b02dc(E *e, u32 a, u32 b);
-extern u32 func_0204b328(u32 a);
+extern void UiText_SetString(E *e, u32 a, u32 b);
+extern u32 Text_GetNextSegment(u32 a);
 void func_020fca64(O *o, u32 a, u32 idx)
 {
     s32 flag = 0;
@@ -57,34 +57,34 @@ c:
         u32 k = flag != 0 ? 0x12 : 0x13;
         e = UiElement_FindById((u8 *)o + 0x24, 0x35);
         func_020b0458(e, k);
-        func_020b02dc(e, a, 0);
+        UiText_SetString(e, a, 0);
         e->f8 |= 0x400000;
         e2 = UiElement_FindById((u8 *)o + 0x24, 0x36);
-        x = func_0204b328(a);
+        x = Text_GetNextSegment(a);
         func_020b0458(e2, k);
-        func_020b02dc(e2, x, 0);
+        UiText_SetString(e2, x, 0);
         e2->f8 |= 0x400000;
         e2 = UiElement_FindById((u8 *)o + 0x24, 0x37);
-        y = func_0204b328(x);
+        y = Text_GetNextSegment(x);
         func_020b0458(e2, k);
-        func_020b02dc(e2, y, 0);
+        UiText_SetString(e2, y, 0);
         e2->f8 |= 0x400000;
         e2 = UiElement_FindById((u8 *)o + 0x24, 0x38);
         func_020b0458(e2, k);
-        func_020b02dc(e2, 0, 0);
+        UiText_SetString(e2, 0, 0);
         e2->f8 |= 0x400000;
     } else {
         e = UiElement_FindById((u8 *)o + 0x24, 0x35);
-        func_020b02dc(e, 0, 0);
+        UiText_SetString(e, 0, 0);
         e->f8 &= ~0x400000;
         e = UiElement_FindById((u8 *)o + 0x24, 0x36);
-        func_020b02dc(e, 0, 0);
+        UiText_SetString(e, 0, 0);
         e->f8 &= ~0x400000;
         e = UiElement_FindById((u8 *)o + 0x24, 0x37);
-        func_020b02dc(e, 0, 0);
+        UiText_SetString(e, 0, 0);
         e->f8 &= ~0x400000;
         e = UiElement_FindById((u8 *)o + 0x24, 0x38);
-        func_020b02dc(e, 0, 0);
+        UiText_SetString(e, 0, 0);
         e->f8 &= ~0x400000;
     }
 }

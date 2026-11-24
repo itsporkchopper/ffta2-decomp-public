@@ -4,7 +4,7 @@ typedef struct { u8 n; u8 p[3]; Ent *tab; } Grp;
 typedef struct { u32 w; u16 h; u16 pad; } Out;
 typedef struct { u8 p[0x1c0]; s32 f1c0; } G;
 extern G data_02130510;
-extern u32 func_02086658(u32 a, u32 b);
+extern u32 Oam_PackShapeAndSize(u32 a, u32 b);
 extern s32 ObjShapeSize_GetWidth(u32 v);
 extern s32 ObjShapeSize_GetHeight(u32 v);
 extern void func_020a64fc(Out *o);
@@ -32,7 +32,7 @@ body:
     t0 = g->tab;
     off = i << 4;
     e = &t0[i];
-    v4 = func_02086658(e->fb, e->fc);
+    v4 = Oam_PackShapeAndSize(e->fb, e->fc);
     A = ObjShapeSize_GetWidth(v4);
     w = ObjShapeSize_GetHeight(v4);
     y0 = e->y;

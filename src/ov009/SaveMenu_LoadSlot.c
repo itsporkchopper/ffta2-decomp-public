@@ -27,7 +27,7 @@ extern s8 data_ov009_02134e60;
 extern s32 func_0210cee4(void);
 extern s32 func_0210ced4(void);
 extern s32 func_ov009_02133bcc(C *c, s32 a, s32 b);
-extern void func_02091a9c(s32 a);
+extern void Text_SetPrimaryArgument(s32 a);
 extern s32 func_0201e554(void *, u32, u32, u32, u32, u32);
 extern u32 func_ov009_021349a4(C *c, u32 a, u32 b);
 extern s32 func_0210d52c(C *c, void *buf, void *p);
@@ -64,7 +64,7 @@ u32 SaveMenu_LoadSlot(C *c)
         if (idx < 0) {
             return 0;
         }
-        func_02091a9c(idx + 1);
+        Text_SetPrimaryArgument(idx + 1);
         if (func_0201e554(c, 0xcb88, 0x40, 0, 0, 0) != 0) {
             continue;
         }
@@ -107,7 +107,7 @@ u32 SaveMenu_LoadSlot(C *c)
         }
         Obj_CloseAndDestroy(c, &local, 0);
         gSaveMenu->w2c = 0;
-        func_02091a9c(idx + 1);
+        Text_SetPrimaryArgument(idx + 1);
         func_ov009_02133db0(c, 0xcb8a);
         func_0210cef4(idx);
         func_0210ceb4(2);

@@ -7,7 +7,7 @@ extern struct {
     s32 (*f10)(u32, u32, u32, u32);
     u32 f14;
 } data_02131bd4;
-extern void func_020a2b0c(void);
+extern void Sound_PlayBattleEffect(void);
 BOOL func_020f8d00(void)
 {
     u32 n, m;
@@ -21,11 +21,11 @@ BOOL func_020f8d00(void)
             data_02131bd4.f4 = m;
             if (m == data_02131bd4.fc) {
                 r = cb(data_02131bd4.f14, (data_02131bd4.f8 + data_02131bd4.fc)[-1], 0, data_02131bd4.fc - 1);
-                if (r > 0) func_020a2b0c();
+                if (r > 0) Sound_PlayBattleEffect();
                 return 0;
             }
             r = cb(data_02131bd4.f14, (data_02131bd4.f8 + m)[-1], data_02131bd4.f8[m], m - 1);
-            if (r > 0) func_020a2b0c();
+            if (r > 0) Sound_PlayBattleEffect();
         }
         goto ret1;
     }

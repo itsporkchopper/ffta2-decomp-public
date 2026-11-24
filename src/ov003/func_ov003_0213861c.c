@@ -21,8 +21,8 @@ extern void func_ov003_0213366c(s32);
 extern s32 func_020cad30(s32);
 extern O *UiElement_FindById(void *, s32);
 extern void *Msg_GetString(u32, s32, void *);
-extern void func_020b02dc(O *, void *, s32);
-extern O *func_0204b328(void *);
+extern void UiText_SetString(O *, void *, s32);
+extern O *Text_GetNextSegment(void *);
 
 void func_ov003_0213861c(void)
 {
@@ -57,25 +57,25 @@ void func_ov003_0213861c(void)
         b = UiElement_FindById(gWorldMap->f168 + 0x24, 5);
         c = UiElement_FindById(gWorldMap->f168 + 0x24, 6);
         r7 = Msg_GetString((u16)v, 0, &sp0);
-        func_020b02dc(a, r7, sp0);
+        UiText_SetString(a, r7, sp0);
         a->b22 = 1;
-        a = func_0204b328(r7);
+        a = Text_GetNextSegment(r7);
         b->b22 = (a != 0);
         if (a != 0) {
-            func_020b02dc(b, a, sp0);
+            UiText_SetString(b, a, sp0);
         } else {
-            func_020b02dc(b, 0, 0);
+            UiText_SetString(b, 0, 0);
         }
         if (a != 0) {
-            a = func_0204b328(a);
+            a = Text_GetNextSegment(a);
             c->b22 = (a != 0);
             if (a != 0) {
-                func_020b02dc(c, a, sp0);
+                UiText_SetString(c, a, sp0);
             } else {
-                func_020b02dc(c, 0, 0);
+                UiText_SetString(c, 0, 0);
             }
         } else {
-            func_020b02dc(c, 0, 0);
+            UiText_SetString(c, 0, 0);
             c->b22 = 0;
         }
         gWorldMap->b8393 = 1;

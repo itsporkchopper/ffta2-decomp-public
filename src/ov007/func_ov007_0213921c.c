@@ -40,7 +40,7 @@ extern void func_ov007_0213916c(A *a, u32 b, u32 c);
 extern void func_ov007_021391fc(A *a);
 extern void UiObj_SetRect(A *a, s32 b, s32 c, u32 d, u32 e);
 extern void func_020b2574(A *a, B *b);
-extern void func_020b27c4(A *a, u32 b);
+extern void UiObj_SetDrawPriority(A *a, u32 b);
 extern void UiObj_ShowTree(A *a);
 extern void UiObj_HideTree(A *a);
 extern void func_020afd68(O *o);
@@ -111,9 +111,9 @@ cnd:
         buf = data_ov007_02142612;
         func_020b2574(a, &buf);
         if (data_ov007_02142970[0] != 2) {
-            func_020b27c4(a, 0x63);
+            UiObj_SetDrawPriority(a, 0x63);
         } else {
-            func_020b27c4(a, 0x65);
+            UiObj_SetDrawPriority(a, 0x65);
         }
         UiObj_ShowTree(a);
         break;

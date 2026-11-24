@@ -57,7 +57,7 @@ extern s32 func_020b2844(void *, s32, s32);
 extern s32 func_020efb70(void *, u8);
 extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
 extern s32 PartyMenu_PollWindowInput(void *, void *, s32, u32);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern s32 func_ov011_02133d18(Self *);
 extern void func_ov011_02133d98(Self *);
 extern void func_ov011_02133f08(Self *);
@@ -140,7 +140,7 @@ s32 func_ov011_02133f78(Self *self, u32 *msg) {
             case 7:
                 if (func_020efb70(self->ctx->p6c->o, self->w90) != 0) {
                     self->h = func_ov011_0213f1fc(0xcb2a, &self->h84, 1, 1, 0);
-                    func_020a2ae8(0xb);
+                    Sound_PlayMenuEffect(0xb);
                     func_0210a748(0);
                     self->st = 4;
                 } else {
@@ -149,7 +149,7 @@ s32 func_ov011_02133f78(Self *self, u32 *msg) {
                 break;
             case 8:
                 self->h = func_ov011_0213f1fc(func_ov011_02133d18(self), &self->h84, 1, 1, 0);
-                func_020a2ae8(0xb);
+                Sound_PlayMenuEffect(0xb);
                 func_0210a748(0);
                 self->st = 3;
                 break;
@@ -218,7 +218,7 @@ s32 func_ov011_02133f78(Self *self, u32 *msg) {
         switch (msg[1]) {
         case 0x8005:
             func_021114bc((s8)(u8)self->w90);
-            func_020a2ae8(8);
+            Sound_PlayMenuEffect(8);
             self->ctx->w5f8 = self->lo;
             self->ctx->w5fc = self->ctx->h5ec;
             self->ctx->h600 = 0xd;
@@ -240,7 +240,7 @@ s32 func_ov011_02133f78(Self *self, u32 *msg) {
                 }
             }
             if (self->f0) {
-                func_020a2ae8(0x10);
+                Sound_PlayMenuEffect(0x10);
                 self->st = 2;
                 func_0210a748(0);
             }

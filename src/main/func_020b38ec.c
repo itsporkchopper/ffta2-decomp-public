@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 func_020b3968(u8 *o);
+extern u32 UiList_GetVisibleRowCount(u8 *o);
 extern void UiObj_SetRect(u8 *o, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b17d0(u8 *p);
 
@@ -12,7 +12,7 @@ void func_020b38ec(u8 *o, s32 n)
     if (o == 0) {
         return;
     }
-    v = func_020b3968(o) & 0xff;
+    v = UiList_GetVisibleRowCount(o) & 0xff;
     if (v == n) {
         return;
     }

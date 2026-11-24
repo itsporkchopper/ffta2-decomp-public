@@ -6,14 +6,14 @@ typedef struct { G *p; G *q; } P;
 extern F data_02131170;
 extern P data_02131168;
 extern B *Battle_GetContext(void);
-extern void func_02070174(void *);
+extern void BattleCalc_Release(void *);
 extern void func_0201dfac(u32);
 extern void FileEntry_Close(s32);
 extern void Mem_Free(void *);
 extern void func_0203a800(s32);
 void func_020c2e84(void)
 {
-    func_02070174((u8 *)Battle_GetContext() + 0xc46c);
+    BattleCalc_Release((u8 *)Battle_GetContext() + 0xc46c);
     if ((u32)data_02131170.f0 != 0) {
         func_0201dfac(*(u32 *)&data_02131170);
         data_02131170.f0 = 0;

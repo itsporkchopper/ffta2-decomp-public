@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern s32 data_02131690[2][2];
-extern s32 data_02131644[];
+extern s32 gUiWindows[];
 extern void func_020b1754(s32 p, s32 a);
 
 void func_020dffe4(s32 a)
@@ -21,6 +21,6 @@ c2:
     i++;
 c1:
     if (i < 2) goto b1;
-    if (data_02131644[8] != 0) func_020b1754(data_02131644[8] + 0x24, a);
-    if (data_02131644[6] != 0) func_020b1754(data_02131644[6] + 0x24, a);
+    if (gUiWindows[8] != 0) func_020b1754(gUiWindows[8] + 0x24, a);
+    if (gUiWindows[6] != 0) func_020b1754(gUiWindows[6] + 0x24, a);
 }

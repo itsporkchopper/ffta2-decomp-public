@@ -6,7 +6,7 @@ typedef struct { u8 pad[8]; s32 f8; } T;
 extern E9C data_0212ee9c;
 extern void func_0208ac00(s32);
 extern void func_0208ac20(s32);
-extern void func_020bd280(void);
+extern void UnitRoster_GetArray(void);
 extern void func_0208abe0(void);
 extern void func_02041e44(s32, s32);
 extern void func_02041e74(s32);
@@ -16,7 +16,7 @@ extern void func_020918e4(s32);
 extern void func_02091984(s32);
 extern s32 func_02093c6c(s32);
 extern void func_020d3aa4(void);
-extern void func_020d3a80(s32);
+extern void EventScript_Enqueue(s32);
 extern void Scene_RequestChange(s32);
 extern void func_ov011_02143858(T *);
 
@@ -32,7 +32,7 @@ void func_0208a94c(T *t)
             func_0208ac20(0);
         }
         if (data_0212ee9c.b0 == 0 || data_0212ee9c.b0 == 5) {
-            func_020bd280();
+            UnitRoster_GetArray();
             func_0208abe0();
         }
         if ((u8)(data_0212ee9c.b0 + 0xfc) <= 1) {
@@ -58,13 +58,13 @@ void func_0208a94c(T *t)
                 func_02091984(1);
                 r = func_02093c6c(4);
                 func_020d3aa4();
-                func_020d3a80(8);
+                EventScript_Enqueue(8);
                 break;
             case 6:
                 func_02091984(1);
                 r = func_02093c6c(6);
                 func_020d3aa4();
-                func_020d3a80(8);
+                EventScript_Enqueue(8);
                 break;
             }
         }

@@ -18,7 +18,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 s);
 extern void OS_SleepThread(u32 n);
-extern void func_02007130(void);
+extern void OS_ExitThread(void);
 extern struct { u32 a; u8 pad[0x22]; u8 b; } data_02121568;
 
 void func_02010f9c(Obj *self)
@@ -49,5 +49,5 @@ void func_02010f9c(Obj *self)
         self->c0 = 0;
         OS_RestoreInterrupts(s);
     }
-    func_02007130();
+    OS_ExitThread();
 }

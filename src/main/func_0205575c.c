@@ -48,7 +48,7 @@ typedef struct {
 extern Tab *func_02085850(s32);
 extern Rect *func_0208582c(s32);
 extern s32 func_02053f8c(void);
-extern s32 func_020a37dc(Tab *, s32);
+extern s32 UiTexture_GetPaletteAddress(Tab *, s32);
 
 s32 func_0205575c(O *o, C *c)
 {
@@ -92,7 +92,7 @@ s32 func_0205575c(O *o, C *c)
         s->w30 = t->f38;
         q = func_02053f8c();
         hh = t->h12;
-        s->w34 = q * hh + func_020a37dc(t, 0);
+        s->w34 = q * hh + UiTexture_GetPaletteAddress(t, 0);
         s->w38 = x;
         s->w48 = y;
         s->w3c = x;
@@ -136,7 +136,7 @@ s32 func_0205575c(O *o, C *c)
         s2->w30 = t2->f38;
         q2 = func_02053f8c();
         hh2 = t2->h12;
-        s2->w34 = q2 * hh2 + func_020a37dc(t2, 0);
+        s2->w34 = q2 * hh2 + UiTexture_GetPaletteAddress(t2, 0);
         s2->w38 = x2;
         s2->w48 = y2;
         s2->w3c = x2;

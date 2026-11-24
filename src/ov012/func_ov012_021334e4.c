@@ -3,8 +3,8 @@
 extern u8 *UiElement_FindById(u8 *, s32);
 extern void func_020b0458(u8 *, s32);
 extern u32 Msg_GetString(u32, s32, s32);
-extern u32 func_0204b328(u32);
-extern void func_020b02dc(u8 *, u32, s32);
+extern u32 Text_GetNextSegment(u32);
+extern void UiText_SetString(u8 *, u32, s32);
 
 void func_ov012_021334e4(u8 *self) {
     u8 *p = *(u8 **)(self + 0x14);
@@ -23,14 +23,14 @@ void func_ov012_021334e4(u8 *self) {
     y = 0;
     if (((u16 *)(self + 0x1c))[self[0x27]] == 0xffff) return;
     x = Msg_GetString(((u16 *)(self + 0x1c))[self[0x27]], 0, 0);
-    if (x != 0) y = func_0204b328(x);
+    if (x != 0) y = Text_GetNextSegment(x);
     if (x != 0 && y != 0) {
-        func_020b02dc(b, x, 0);
-        func_020b02dc(c, y, 0);
+        UiText_SetString(b, x, 0);
+        UiText_SetString(c, y, 0);
         *(u32 *)(b + 8) |= 0x400000;
         *(u32 *)(c + 8) |= 0x400000;
     } else {
-        func_020b02dc(a, x, 0);
+        UiText_SetString(a, x, 0);
         *(u32 *)(a + 8) |= 0x400000;
     }
 }

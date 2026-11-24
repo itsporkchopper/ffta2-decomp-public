@@ -5,7 +5,7 @@ extern u8 data_027e0000[];
 extern void func_01ff95cc(void);
 extern void func_02057564(void);
 extern void func_020882ec(void);
-extern void func_020f94f8(void);
+extern void DualScreen3D_SwapOnVBlank(void);
 extern void func_0201e1b8(void);
 
 #pragma opt_propagation off
@@ -19,7 +19,7 @@ void func_0201d6c0(void)
         func_02057564();
     }
     func_020882ec();
-    func_020f94f8();
+    DualScreen3D_SwapOnVBlank();
     ((u32 *)data_027e0000)[0xffe] |= 1;
     func_0201e1b8();
 }

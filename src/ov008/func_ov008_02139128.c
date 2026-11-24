@@ -39,7 +39,7 @@ extern void func_020b18dc(void *p, u32 a);
 extern W *func_020b1084(void *p, W *w, u32 a, void *o);
 extern u32 *UiElement_FindById(void *p, u32 a);
 extern void UiObj_SetHitTestEnabled(u32 a, u32 b);
-extern void func_020b3790(u32 a, void *f);
+extern void UiList_SetItemDrawCallback(u32 a, void *f);
 extern void func_020b2574(void *o, void *p);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void func_ov008_02138fb4(void);
@@ -63,7 +63,7 @@ void func_ov008_02139128(O *o)
     }
     o->f7c = UiElement_FindById(o->base, 0xb)[5];
     UiObj_SetHitTestEnabled(o->f7c, 0);
-    func_020b3790(o->f7c, func_ov008_02138fb4);
+    UiList_SetItemDrawCallback(o->f7c, func_ov008_02138fb4);
     func_020b2574(o, data_ov008_02139ad0);
     UiObj_SetRect(o, w->f4, w->f6, w->f8, w->fa);
 }

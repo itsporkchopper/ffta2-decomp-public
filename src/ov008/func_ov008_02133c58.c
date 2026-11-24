@@ -40,11 +40,11 @@ extern Q *func_020b1084(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(S *s, s32 a, s32 b, u32 c, u32 d);
 extern u32 *UiElement_FindById(void *a, u32 b);
 extern void UiObj_SetHitTestEnabled(X *x, u32 a);
-extern void func_020b3790(X *x, void *f);
+extern void UiList_SetItemDrawCallback(X *x, void *f);
 extern void func_020b4c24(X *x, void *a, u32 b, u32 c);
 extern void func_020b2574(S *s, T *t);
 extern void UiObj_ShowTree(S *s);
-extern void func_020a2ae8(u32 a);
+extern void Sound_PlayMenuEffect(u32 a);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
@@ -53,9 +53,9 @@ extern void func_020b472c(X *x, u32 a, u32 b, u32 c, u32 d);
 extern void func_ov008_021336c0(u32 a);
 extern void func_ov008_02137b08(u32 a);
 extern u32 SaveData_GetFlag(u32 a);
-extern void func_020e0efc(u32 a, u32 b, u32 c);
+extern void UiTextPanel_SetGroupOffset(u32 a, u32 b, u32 c);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
-extern void func_020e0bfc(u32 a, u32 b);
+extern void UiTextPanel_SetNormalBrightnessById(u32 a, u32 b);
 extern void HitRects_Register(void *a);
 extern void HitRects_Unregister(void *a);
 extern void UiTextPanel_HideById(u32 a);
@@ -122,7 +122,7 @@ u32 func_ov008_02133c58(S *s, u32 *m)
         s->w[26] = (u32)UiElement_FindById(y + 0x24, 0x25);
         s->w[27] = (u32)UiElement_FindById(y + 0x24, 0x26);
         s->w[28] = (u32)UiElement_FindById(y + 0x24, 0x27);
-        func_020b3790(s->x88, func_ov008_02133898);
+        UiList_SetItemDrawCallback(s->x88, func_ov008_02133898);
         func_020b4c24(s->x88, s->x100, 0xffff, 0);
         if (s->x88 != 0) {
             ((u8 *)s->x88)[0xbf] = 0x4a;
@@ -130,7 +130,7 @@ u32 func_ov008_02133c58(S *s, u32 *m)
         t = data_ov008_02139a5c;
         func_020b2574(s, &t);
         UiObj_ShowTree(s);
-        func_020a2ae8(0xc);
+        Sound_PlayMenuEffect(0xc);
         break;
     case 12:
         G[0x1717] = 0;
@@ -160,7 +160,7 @@ u32 func_ov008_02133c58(S *s, u32 *m)
             *(u16 *)(G + 0x1718) = *(u16 *)(G + G[0x1715] * 0x30 + 0x334);
             func_ov008_021336c0(s->w80);
             func_ov008_02137b08(*(u16 *)(G + 0x1718));
-            func_020a2ae8(8);
+            Sound_PlayMenuEffect(8);
             break;
         case 0x8001:
             if (s->x88 == 0) {
@@ -169,31 +169,31 @@ u32 func_ov008_02133c58(S *s, u32 *m)
                 v = s->x88->h9e * (s->x88->ha6 + s->x88->ha4) + (s->x88->ha8 + s->x88->ha2);
             }
             if (*(u16 *)(G + 0x18bc) == *(u16 *)(G + (u8)v * 0x30 + 0x334)) {
-                func_020a2ae8(0xa);
+                Sound_PlayMenuEffect(0xa);
             } else {
-                func_020a2ae8(1);
+                Sound_PlayMenuEffect(1);
                 *(u32 *)G = 1;
             }
             break;
         case 0x8002:
             if (SaveData_GetFlag(0x30) != 0 || G[0x18b2] != 0) {
                 G[0x1717] = 1;
-                func_020a2ae8(4);
+                Sound_PlayMenuEffect(4);
             } else {
-                func_020a2ae8(0xa);
+                Sound_PlayMenuEffect(0xa);
             }
             break;
         }
         break;
     case 3:
-        func_020e0efc(2, 0, 0xad);
+        UiTextPanel_SetGroupOffset(2, 0, 0xad);
         UiTextPanel_Show(0, 0x4a, 0x23de, 0);
         break;
     case 8:
         if (SaveData_GetFlag(0x30) == 0 && G[0x18b2] == 0) {
-            func_020e0bfc(0x4a, 0);
+            UiTextPanel_SetNormalBrightnessById(0x4a, 0);
         } else {
-            func_020e0bfc(0x4a, 1);
+            UiTextPanel_SetNormalBrightnessById(0x4a, 1);
         }
         break;
     case 5:

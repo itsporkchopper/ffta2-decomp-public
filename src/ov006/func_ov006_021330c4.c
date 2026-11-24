@@ -28,15 +28,15 @@ extern R *func_020b1084(void *, u32, u32, void *);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void UiObj_ShowTree(void *);
 extern s32 Stub_ReturnZero(void *, u32);
-extern void func_020b27c4(void *, u32);
+extern void UiObj_SetDrawPriority(void *, u32);
 extern F *UiElement_FindById(void *, u32);
 extern s32 func_020e89b4(s32);
 extern s32 func_020e8a70(s32);
 extern s32 func_020e88e8(s32);
-extern void func_020b020c(void *, u32, u32);
-extern void func_020b02dc(void *, u32, u32);
+extern void UiText_SetMessage(void *, u32, u32);
+extern void UiText_SetString(void *, u32, u32);
 extern void Msg_GetString(u32, u32 *, u32 *);
-extern u32 func_0204b328(u32);
+extern u32 Text_GetNextSegment(u32);
 
 s32 func_ov006_021330c4(u8 *a, u32 *b)
 {
@@ -51,7 +51,7 @@ s32 func_ov006_021330c4(u8 *a, u32 *b)
             r = func_020b1084(a + 0x24, g, 4, a);
         }
         UiObj_SetRect(a, r->s4, r->s6, r->u8, r->ua);
-        func_020b27c4(a, 0x64);
+        UiObj_SetDrawPriority(a, 0x64);
         f = UiElement_FindById(a + 0x24, 3);
         f->flags &= ~0x400000;
         f = UiElement_FindById(a + 0x24, 2);
@@ -73,22 +73,22 @@ s32 func_ov006_021330c4(u8 *a, u32 *b)
         } else {
             v = y + 0x32c8;
         }
-        func_020b020c(UiElement_FindById(a + 0x24, 1), (u16)v, 0);
+        UiText_SetMessage(UiElement_FindById(a + 0x24, 1), (u16)v, 0);
         g2 = data_ov006_02136200;
         if (g2->f5d0 != 0) {
             g2->f5d0 = 0;
             Msg_GetString((u16)data_ov006_02136200->f5d4, tmp, 0);
-            func_020b02dc(UiElement_FindById(a + 0x24, 4), tmp[0], 0);
+            UiText_SetString(UiElement_FindById(a + 0x24, 4), tmp[0], 0);
             p = UiElement_FindById(a + 0x24, 5);
             if (tmp[0] != 0) {
-                tmp[0] = func_0204b328(tmp[0]);
+                tmp[0] = Text_GetNextSegment(tmp[0]);
             }
-            func_020b02dc(p, tmp[0], 0);
+            UiText_SetString(p, tmp[0], 0);
             p = UiElement_FindById(a + 0x24, 6);
             if (tmp[0] != 0) {
-                tmp[0] = func_0204b328(tmp[0]);
+                tmp[0] = Text_GetNextSegment(tmp[0]);
             }
-            func_020b02dc(p, tmp[0], 0);
+            UiText_SetString(p, tmp[0], 0);
         }
         break;
     }

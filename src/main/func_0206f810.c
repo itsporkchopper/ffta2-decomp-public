@@ -11,7 +11,7 @@ extern void func_02057d50(void *p);
 extern void func_0203db14(void *p);
 extern void func_0203cb3c(void *p);
 extern void func_020924d0(void);
-extern void func_02070174(void *p);
+extern void BattleCalc_Release(void *p);
 extern void func_0206ef60(void);
 extern void func_0206ed84(void);
 extern void func_0206dbec(void);
@@ -37,7 +37,7 @@ void func_0206f810(void)
         func_0203db14(gBattleControl.p + 0x3dec);
         func_0203cb3c(gBattleControl.p);
         func_020924d0();
-        func_02070174(gBattleControl.p + 0xc46c);
+        BattleCalc_Release(gBattleControl.p + 0xc46c);
         func_0206ef60();
         func_0206ed84();
         func_0206dbec();

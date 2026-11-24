@@ -101,14 +101,14 @@ extern s32 Task_Create(s32, void *, s32, s32);
 extern void func_02083fd0(void);
 extern void func_020840a0(void);
 extern void func_ov000_01ffb4f0(void);
-extern void func_020a082c(void);
+extern void Scene3D_SetupProjection(void);
 extern void func_020a0820(void);
 extern void func_020a4c54(void);
 extern void func_020a4c64(void);
 extern void func_0208f96c(void);
 extern void func_020912b8(s32);
 extern s32 UiTexture_GetOrLoad(s32, void *, s32, s32);
-extern s32 func_020a4850(void *, s32);
+extern s32 UiLayout_Load(void *, s32);
 extern s32 UiResource_AreLoadsComplete(void);
 extern s32 SaveData_GetByteVariable(s32);
 extern H *FileEntry_OpenAndRead(void *, s32);
@@ -139,7 +139,7 @@ extern s32 func_02098ea4(s32);
 extern s32 func_02042268(s32);
 extern void func_ov003_02137208(void);
 extern void func_ov003_02134bc0(s32, s32);
-extern void func_0201ddf8(void *, void *);
+extern void Task_SetPostCallback(void *, void *);
 extern void SndPlayer_Start(s32, s32);
 extern void func_ov003_02136404(void);
 extern void func_ov003_02136850(void);
@@ -183,7 +183,7 @@ void WorldMap_Init(Self *self)
     gWorldMap->f190 = Task_Create(6, func_02083fd0, 0, 0xa8);
     gWorldMap->f194 = Task_Create(6, func_020840a0, 0, 0xac);
     gWorldMap->f198 = Task_Create(6, func_ov000_01ffb4f0, 0, 0xae);
-    gWorldMap->f19c = Task_Create(6, func_020a082c, 0, 0xaa);
+    gWorldMap->f19c = Task_Create(6, Scene3D_SetupProjection, 0, 0xaa);
     gWorldMap->f1a0 = Task_Create(6, func_020a0820, 0, 0xa7);
     gWorldMap->f1a4 = Task_Create(6, func_020a4c54, 0, 0xa6);
     gWorldMap->f1a8 = Task_Create(6, func_020a4c64, 0, 0xa9);
@@ -210,8 +210,8 @@ void WorldMap_Init(Self *self)
     gWorldMap->f17c = UiTexture_GetOrLoad(0, data_ov003_0213eee4, 2, 0);
     gWorldMap->f180 = UiTexture_GetOrLoad(0, data_ov003_0213eef0, 2, 0);
     gWorldMap->f188 = UiTexture_GetOrLoad(0, data_ov003_0213eefc, 2, 0);
-    gWorldMap->f18c = func_020a4850(data_ov003_0213ef0c, 1);
-    data_0212f280 = func_020a4850(data_ov003_0213ef18, 2);
+    gWorldMap->f18c = UiLayout_Load(data_ov003_0213ef0c, 1);
+    data_0212f280 = UiLayout_Load(data_ov003_0213ef18, 2);
     WAIT(UiResource_AreLoadsComplete());
     gWorldMap->h100 = SaveData_GetByteVariable(0x16);
     gWorldMap->h102 = gWorldMap->h100;
@@ -377,7 +377,7 @@ void WorldMap_Init(Self *self)
         s32 a = SaveData_GetByteVariable(0x16);
         func_ov003_02134bc0(a, SaveData_GetByteVariable(0x16));
     }
-    func_0201ddf8(self, func_ov003_021372b8);
+    Task_SetPostCallback(self, func_ov003_021372b8);
     self->cb(2);
     if (gWorldMap->f8470 != 0) {
         SndPlayer_Start(gWorldMap->f8470, 0);

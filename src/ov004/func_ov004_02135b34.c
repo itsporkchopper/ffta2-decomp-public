@@ -3,7 +3,7 @@
 #pragma opt_propagation off
 extern u8 *gAuction[];
 extern s32 _s32_div_f(s32 a, s32 b);
-extern u16 func_020a4e88(u32 a);
+extern u16 UiColor_Get(u32 a);
 extern void func_ov004_02135a80(u16 *a, u16 *b, u16 *c, s32 d, s32 e);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020a42d0(u32 a, void *b, u32 c, s32 flag);
@@ -40,8 +40,8 @@ void func_ov004_02135b34(u8 *self)
         r6 = (s32)((u32)r6 - (u32)p);
         r8 = (s32)((u32)q - (u32)p);
     }
-    v0 = func_020a4e88(0x20);
-    v1 = func_020a4e88(0x21);
+    v0 = UiColor_Get(0x20);
+    v1 = UiColor_Get(0x21);
     func_ov004_02135a80(&v0, &v1, &v2, _s32_div_f((s32)((u32)r6 << 8), r8), 2);
     r6 = _s32_div_f((s32)((u32)r6 * 5), r8);
     if (r6 > 5) r6 = 5;

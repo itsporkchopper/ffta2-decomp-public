@@ -6,7 +6,7 @@ extern void func_0206ee28(void *, s32);
 extern void UnitActor_QueueAnimationByUnit(void *, s32, s32, s32, s32);
 extern s32 Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
-extern void func_020a2b0c(s32);
+extern void Sound_PlayBattleEffect(s32);
 extern void func_02080edc(S *, A *);
 extern s32 func_02024a94(s32);
 extern s32 func_020242f0(s32, s32);
@@ -40,7 +40,7 @@ void func_02080f38(S *s, A *a)
                 s->f90c->f0c(1);
             } while (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, a->f38) == 0);
         }
-        func_020a2b0c(0x50);
+        Sound_PlayBattleEffect(0x50);
         func_02080edc(s, a);
         return;
     case 0x341: case 0x343: case 0x34b:
@@ -82,7 +82,7 @@ void func_02080f38(S *s, A *a)
         switch (a->f30) {
         case 0x344:
         case 0x34a:
-            func_020a2b0c(0x50);
+            Sound_PlayBattleEffect(0x50);
             func_02080edc(s, a);
             break;
         case 0x343:

@@ -27,7 +27,7 @@ extern void MI_CpuCopy8(void *a, void *b, u32 n);
 extern void MenuGraphics_BeginResourceLoad(void *p, u32 a, u32 b);
 extern BOOL MenuGraphics_FinishResourceLoad(void *p);
 extern BOOL func_02101f58(void *p);
-extern BOOL func_021022bc(void *p);
+extern BOOL MenuGraphics_FinishTilemapLoad(void *p);
 extern BOOL func_021026a4(void *p);
 extern void func_02101df8(void *p);
 extern void func_02101d4c(void *p);
@@ -79,8 +79,8 @@ void func_0210e4cc(u32 sel, O *o)
         o->fn(1);
         if (MenuGraphics_FinishResourceLoad(&data_02132ba0) == 0) continue;
         if (func_02101f58(&data_02132b7c) == 0) continue;
-        if (func_021022bc(&data_02132b2c) == 0) continue;
-        if (func_021022bc(&data_02132b54) == 0) continue;
+        if (MenuGraphics_FinishTilemapLoad(&data_02132b2c) == 0) continue;
+        if (MenuGraphics_FinishTilemapLoad(&data_02132b54) == 0) continue;
         break;
     }
     func_02101df8(&data_02132ba0);
@@ -135,7 +135,7 @@ c1:
             i = 0;
             goto c2;
 b2:
-            if (func_021022bc(data_0213279c + i * 0x28) == 0) goto d2;
+            if (MenuGraphics_FinishTilemapLoad(data_0213279c + i * 0x28) == 0) goto d2;
             i++;
 c2:
             if (i < 0x14) goto b2;

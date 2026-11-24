@@ -58,7 +58,7 @@ extern s32 func_0210d550(void *buf);
 extern s32 func_0210d59c(void *e, void *p);
 extern void func_ov009_021341e0(C *c, u32 *p, s32 idx, u32 flag);
 extern s32 func_0210d674(void *e, s32 a);
-extern void func_02091a9c(s32 a);
+extern void Text_SetPrimaryArgument(s32 a);
 extern s32 func_0210d93c(C *c, s32 x, void *p, void *q);
 extern s32 func_0210d828(C *c, void *e, s32 n, void *p);
 extern void BitArray_Set(void *p, u32 a, u32 b);
@@ -110,7 +110,7 @@ u32 func_ov009_0213456c(C *c)
         }
         x = func_0210d674(b, idx);
         if (x >= 0) {
-            func_02091a9c(idx + 1);
+            Text_SetPrimaryArgument(idx + 1);
             if (func_0201e554(c, 0xcb85, 0x40, 0, 0, 0) != 0) {
                 continue;
             }
@@ -142,7 +142,7 @@ u32 func_ov009_0213456c(C *c)
         b->count++;
         b->hA = idx;
         gSaveMenu->w2c = 1;
-        func_02091a9c(idx + 1);
+        Text_SetPrimaryArgument(idx + 1);
         local10 = func_ov009_021349a4(c, 0x90a5, 0x40);
         b->rec[k].d = b->rec[x].d;
         b->rec[k].d.h1c |= 0x8000;
@@ -159,7 +159,7 @@ u32 func_ov009_0213456c(C *c)
         gSaveMenu->e[idx].w0 = 1;
         gSaveMenu->w2c = 0;
         Obj_CloseAndDestroy(c, &local10, 0);
-        func_02091a9c(idx + 1);
+        Text_SetPrimaryArgument(idx + 1);
         func_ov009_02133db0(c, 0xcb86);
         func_0210cef4(idx);
         func_0210ceb4(0);

@@ -59,11 +59,11 @@ typedef struct {
 
 extern D data_02131104;
 extern u32 data_02131100;
-extern s32 func_02053aa8(u32 h);
+extern s32 Obj_GetSelectedItemById(u32 h);
 extern void Obj_ClearCurrentById(u32 h);
 extern void UiTextPanel_HideById(s32 a);
 extern void func_020e086c(u32 a);
-extern void func_020e10c8(void);
+extern void HelpWindow_RequestClose(void);
 extern void func_020e639c(void);
 extern void MsgGroup_Unload(s32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
@@ -72,7 +72,7 @@ extern s32 func_020beb74(s32 a);
 
 void func_020bebe0(S *s)
 {
-    s32 a = func_02053aa8(s->f84);
+    s32 a = Obj_GetSelectedItemById(s->f84);
     R *r = &s->r;
     switch (s->w.state) {
     case 0:
@@ -105,7 +105,7 @@ void func_020bebe0(S *s)
             MsgGroup_Unload(0x1f);
             UiTextPanel_HideById(0x10);
             UiTextPanel_HideById(0x20);
-            func_020e10c8();
+            HelpWindow_RequestClose();
         }
         break;
     case 1:
@@ -115,7 +115,7 @@ void func_020bebe0(S *s)
             s->f5b8 = 0;
             UiTextPanel_HideById(0x10);
             func_020e086c(data_02131100);
-            func_020e10c8();
+            HelpWindow_RequestClose();
         } else {
             s->w.fA = 0;
             s->w.fC = 1;
@@ -158,7 +158,7 @@ void func_020bebe0(S *s)
             }
             UiTextPanel_HideById(0x10);
             func_020e086c(data_02131100);
-            func_020e10c8();
+            HelpWindow_RequestClose();
         }
         if (s->w.state != 6) {
             data_02131104.a = t->a;
@@ -186,7 +186,7 @@ void func_020bebe0(S *s)
         s->f5bc = 6;
         UiTextPanel_HideById(0x10);
         func_020e086c(data_02131100);
-        func_020e10c8();
+        HelpWindow_RequestClose();
         break;
     case 8:
         s->w.fA = 1;
@@ -196,7 +196,7 @@ void func_020bebe0(S *s)
         s->f5bc = 3;
         UiTextPanel_HideById(0x10);
         func_020e086c(data_02131100);
-        func_020e10c8();
+        HelpWindow_RequestClose();
         break;
     case 9:
         s->w.fA = 1;
@@ -207,7 +207,7 @@ void func_020bebe0(S *s)
         UiTextPanel_HideById(0x10);
         func_020e086c(data_02131100);
         func_020e639c();
-        func_020e10c8();
+        HelpWindow_RequestClose();
         break;
     case 7: {
         T *e = &s->t[a - 10];
@@ -217,7 +217,7 @@ void func_020bebe0(S *s)
         s->f5bc = 2;
         UiTextPanel_HideById(0x10);
         func_020e086c(data_02131100);
-        func_020e10c8();
+        HelpWindow_RequestClose();
         break;
     }
     case 11: {
@@ -229,7 +229,7 @@ void func_020bebe0(S *s)
         s->f5bc = 1;
         UiTextPanel_HideById(0x10);
         func_020e086c(data_02131100);
-        func_020e10c8();
+        HelpWindow_RequestClose();
         break;
     }
     case 12: {
@@ -241,7 +241,7 @@ void func_020bebe0(S *s)
         s->f5bc = 10;
         UiTextPanel_HideById(0x10);
         func_020e086c(data_02131100);
-        func_020e10c8();
+        HelpWindow_RequestClose();
         break;
     }
     }

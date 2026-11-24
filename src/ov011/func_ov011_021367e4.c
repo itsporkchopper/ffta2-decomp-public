@@ -76,13 +76,13 @@ extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
-extern s32 func_020e0cf0(s32);
+extern s32 UiTextPanel_GetStateById(s32);
 extern s32 func_020b472c(Rec *, u32, u32, u32, u32);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern void func_020b3630(Rec *, s32);
 extern s32 func_02112334(void);
-extern s32 func_020e1190(void);
-extern s32 func_020e115c(void);
+extern s32 HelpWindow_IsReady(void);
+extern s32 HelpWindow_IsClosed(void);
 extern void UiObj_SetHitTestEnabled(Rec *, s32);
 extern void func_020a0670(s32);
 extern void func_020e02b8(s32);
@@ -128,13 +128,13 @@ s32 func_ov011_021367e4(Self *self, u32 *msg) {
         }
         if (func_020b472c(self->rec, a, b, c, d) == 0) {
             if (a & 0x800) {
-                func_020a2ae8(8);
+                Sound_PlayMenuEffect(8);
                 func_020b3630(self->rec, 0x8003);
             } else if (b & 0x300) {
                 self->h200 = b;
                 func_020b3630(self->rec, 0x8004);
             } else if (a & 0x400) {
-                if (func_020e0cf0(0x22) == 4) {
+                if (UiTextPanel_GetStateById(0x22) == 4) {
                     func_020b3630(self->rec, 0x8005);
                 }
             }
@@ -147,7 +147,7 @@ s32 func_ov011_021367e4(Self *self, u32 *msg) {
             self->rec->f5 = v;
         }
         if (self->b1fc != 0) {
-            if (func_020e1190() != 0 || func_020e115c() != 0) {
+            if (HelpWindow_IsReady() != 0 || HelpWindow_IsClosed() != 0) {
                 self->b1fc = 0;
             }
             if (self->f8) {

@@ -67,7 +67,7 @@ extern void Obj_RequestOpenById(s32);
 extern s32 Obj_GetStateById(s32);
 extern void Obj_SetCurrentById(s32);
 extern void Obj_ClearCurrentById(s32);
-extern u32 func_02053a58(s32);
+extern u32 Obj_GetChoiceIndexById(s32);
 extern void Obj_CloseAndDestroy(Self *, s32 *, s32);
 extern void func_020cab04(Self *, u32);
 extern void func_0201f578(u32, u32);
@@ -76,7 +76,7 @@ extern void func_020caa84(Self *, s32);
 extern void func_ov003_02133ecc(void);
 extern void func_ov003_021340cc(u32);
 extern void func_020d3aa4(void);
-extern void func_020d3a80(s16);
+extern void EventScript_Enqueue(s16);
 extern s32 func_02093acc(s32);
 extern u32 func_ov003_02139e78(Self *, s32, s32);
 extern void func_ov003_0213b58c(Self *);
@@ -198,7 +198,7 @@ void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
         self->fn(i);
     }
     Obj_ClearCurrentById(h);
-    i = func_02053a58(h);
+    i = Obj_GetChoiceIndexById(h);
     Obj_CloseAndDestroy(self, &h, 0);
     if (r5 != 0) {
         if (a == i) {
@@ -230,7 +230,7 @@ void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
         if (d == i) {
             func_02093c6c(0xd);
             func_020d3aa4();
-            func_020d3a80(2);
+            EventScript_Enqueue(2);
             func_02093acc(1);
             func_ov003_02139e78(self, 0xd, 1);
             func_ov003_0213b58c(self);

@@ -14,9 +14,9 @@ extern C *func_020cb288(u32);
 extern u32 Unit_GetProperty(u32, u32);
 extern void *Msg_GetString(u32, u32, u32);
 extern u32 Text_GetSizeWithTerminator(void *);
-extern void func_0204ac60(void *, void *, void *);
+extern void Text_Concat(void *, void *, void *);
 extern s32 Text_GetLineLength(void *);
-extern u32 func_0204aa4c(u32);
+extern u32 Text_MakeControlCode(u32);
 extern u32 func_0204aa58(u32, u32);
 extern s32 func_0204acf4(void *, void *, void *);
 #define APP(bp, h, idv) \
@@ -26,9 +26,9 @@ extern s32 func_0204acf4(void *, void *, void *);
         v = (u32)Msg_GetString(v, 0, 0); \
         m = Text_GetSizeWithTerminator(x); \
         if (m + Text_GetSizeWithTerminator((void *)v) > 0x3e) return 0; \
-        func_0204ac60(bp, x, (void *)v); \
+        Text_Concat(bp, x, (void *)v); \
         v = Text_GetLineLength(bp); \
-        (bp)[v] = func_0204aa4c(0); \
+        (bp)[v] = Text_MakeControlCode(0); \
         ((bp) + 1)[v] = func_0204aa58(0, 0); \
         ((bp) + 2)[v] = 0; \
     }
@@ -109,11 +109,11 @@ s32 func_020fc46c(A *a)
         v = (u32)Msg_GetString((u16)(t->fc + r8), 0, 0);
         m = Text_GetSizeWithTerminator(x);
         if (m + Text_GetSizeWithTerminator((void *)v) > 0x3e) return 0;
-        func_0204ac60(w.a, x, (void *)v);
+        Text_Concat(w.a, x, (void *)v);
         v = Text_GetLineLength(w.a);
-        (w.a)[v] = func_0204aa4c(9);
+        (w.a)[v] = Text_MakeControlCode(9);
         ((w.a) + 1)[v] = func_0204aa58(9, 0);
-        ((w.a) + 2)[v] = func_0204aa4c(1);
+        ((w.a) + 2)[v] = Text_MakeControlCode(1);
         ((w.a) + 3)[v] = func_0204aa58(1, 0);
         ((w.a) + 4)[v] = 0;
     }

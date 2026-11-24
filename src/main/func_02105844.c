@@ -59,7 +59,7 @@ extern u32 func_0210533c(S *);
 extern s32 func_ov007_02142180(s32, u32);
 extern void func_ov007_0213daf0(s32, s32, u32, void *);
 extern void func_ov007_02142130(s32, u32);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 
 s32 func_02105844(S *s)
 {
@@ -97,7 +97,7 @@ s32 func_02105844(S *s)
         func_ov007_0213daf0(s->f9c, r5, r6, &buf);
         s->b1 = 1;
         func_ov007_02142130(s->fa0, r6);
-        func_020a2ae8(8);
+        Sound_PlayMenuEffect(8);
     }
     return 0;
 }

@@ -18,7 +18,7 @@ typedef struct {
 
 extern struct { u32 pad[1]; W *f4; } data_02131ce0;
 extern const char data_0211b660[];
-extern s32 func_020e501c(const char *, s32, W *);
+extern s32 ResourceLoad_Start(const char *, s32, W *);
 extern void UiObj_SetRect(W *, s32, s32, s32, s32);
 extern void UiObj_ShowTree(W *);
 extern void UiObj_RequestDestroy(W *);
@@ -36,7 +36,7 @@ s32 func_02100734(W *self, M *m)
         self->fa8 = 0;
         self->fac = 0;
         self->fb0 = 0;
-        self->fb4 = func_020e501c(data_0211b660, 0x11, self);
+        self->fb4 = ResourceLoad_Start(data_0211b660, 0x11, self);
         self->st = 1;
         UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
         data_02131ce0.f4 = self;

@@ -9,7 +9,7 @@ typedef struct {
 typedef struct { u8 pad[0x218]; St *st; } Obj;
 
 extern void Heap_FreeById(u32, void *);
-extern void func_020b039c(void *);
+extern void UiText_Clear(void *);
 
 s32 func_ov011_0213ac9c(Obj *o)
 {
@@ -26,7 +26,7 @@ s32 func_ov011_0213ac9c(Obj *o)
     goto cond;
 body:
     if (st->p[i] != 0) {
-        func_020b039c(st->p[i]);
+        UiText_Clear(st->p[i]);
     }
     i++;
 cond:

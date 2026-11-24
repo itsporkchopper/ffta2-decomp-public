@@ -53,11 +53,11 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 *UnitActor_FindByUnit(void *g, u32 h);
 extern s32 func_02059668(u8 *h);
 extern s32 Unit_TestFlag(u32 h, u32 k);
-extern void func_0206e4c4(u32 h, u32 k, u32 z);
+extern void UnitActor_QueueFadeByUnit(u32 h, u32 k, u32 z);
 extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *g, u32 h);
 extern void func_0205967c(u8 *h, u32 z);
-extern void func_02059694(u8 *h, u32 z);
+extern void UnitActor_SetVisible(u8 *h, u32 z);
 extern void UnitActor_SetAnimationPaused(u8 *h, u32 z);
 extern void func_0207c564(S *s, Vt *v);
 extern void func_0207c49c(u32 a, u32 b, u32 c, Vt *v);
@@ -70,7 +70,7 @@ extern void func_0206db7c(u32 a, u32 b, u32 c, u32 d, u32 e, Vt *v);
 extern void func_0206db0c(u32 a, u32 b, u32 c, u32 d, u32 e, Vt *v);
 extern float _fmul(float a, float b);
 extern s32 _ffix(float a);
-extern void *func_020490e8(void *a, void *b, Vt *v, u32 z);
+extern void *File_ReadAllocated(void *a, void *b, Vt *v, u32 z);
 extern void *func_0203a7b8(void *a, u32 b, void *c);
 extern void OS_SPrintf(void *d, const void *s, u32 a);
 extern const u8 data_0211c8f8[];
@@ -119,11 +119,11 @@ u32 func_0207c7a0(G *a0, S *s, O *o)
         h = UnitActor_FindByUnit((u8 *)a0 + 0x1b8 + 0x9c00, s->f38);
         if (func_02059668(h) != 0) {
             if (Unit_TestFlag(s->f38, 0xe) == 0) {
-                func_0206e4c4(s->f38, 0x10, 1);
+                UnitActor_QueueFadeByUnit(s->f38, 0x10, 1);
                 WAIT_LOAD(1)
                 func_0205967c(h, 0);
-                func_02059694(h, 1);
-                func_0206e4c4(s->f38, 0x10, 0);
+                UnitActor_SetVisible(h, 1);
+                UnitActor_QueueFadeByUnit(s->f38, 0x10, 0);
                 WAIT_LOAD(2)
                 UnitActor_SetAnimationPaused(h, 1);
             }
@@ -148,14 +148,14 @@ u32 func_0207c7a0(G *a0, S *s, O *o)
         func_0206db7c(0, 0, 0, 0, 1, a0->vt);
     }
     if (s->b35 != 7 && s->b35 != 8) goto notgame;
-    o->f8 = func_0203a7b8(func_020490e8((void *)data_0211c8f8, &l.x, a0->vt, 1), 0x800, func_020da5b8);
+    o->f8 = func_0203a7b8(File_ReadAllocated((void *)data_0211c8f8, &l.x, a0->vt, 1), 0x800, func_020da5b8);
     goto afterstr;
 notgame:
     {
         u32 k = s->h12;
         if (k != 0 && k <= 4) {
             OS_SPrintf(l.buf, data_0211c914, k);
-            o->f8 = func_0203a7b8(func_020490e8(l.buf, &l.xx, a0->vt, 1), 0x800, func_020da5b8);
+            o->f8 = func_0203a7b8(File_ReadAllocated(l.buf, &l.xx, a0->vt, 1), 0x800, func_020da5b8);
         }
     }
 afterstr:

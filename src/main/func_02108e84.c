@@ -108,7 +108,7 @@ extern void func_0210a3b0(s32);
 extern void UiObj_SetHitTestEnabled();
 extern s32 func_0210a5f8(s32);
 extern void func_021088c4(s32, s32, void *, void *, void *, void *, void *);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern s32 func_0210a3c0(void);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
@@ -133,7 +133,7 @@ extern void func_021121f0(s32);
 extern void func_02112928(u32, s32, void *);
 extern void func_ov008_02138e8c(u32);
 extern s32 func_02108d98(void);
-extern void func_020e0bfc(s32, s32);
+extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 func_02108df4(void);
 extern s32 func_02106eec(u32);
 extern s32 func_02108e2c(void);
@@ -335,7 +335,7 @@ L_92b8:
             data_0211e82c.b8 = 0xff;
             goto L_a158;
         }
-        func_020a2ae8(8);
+        Sound_PlayMenuEffect(8);
         func_021088c4(0, 0, a, r6, r7, r8, 0);
         r4 = 1;
     L_942c:
@@ -436,7 +436,7 @@ L_9524:
                 }
             }
         L_97f4:
-            func_020a2ae8(1);
+            Sound_PlayMenuEffect(1);
             if (data_02132410.f8->f4 == 0 || data_02132410.f8->f4 == 2) {
                 s32 cnd;
                 if (r4 != 0 && (u32)r4 < 0x19c) cnd = 1;
@@ -466,7 +466,7 @@ L_9524:
             goto L_a148;
         }
         if (r5 & 2) {
-            func_020a2ae8(4);
+            Sound_PlayMenuEffect(4);
             if (data_02132410.f8->f4 != 2) {
                 func_021088c4(0, 1, a, r6, r7, r8, x2c);
                 goto L_a158;
@@ -492,12 +492,12 @@ L_9524:
         if (data_02132410.f8->f4 != 2 && (r5 & 0x200) && func_ov008_02138f5c() == 0) {
             func_ov008_02138f08(0);
             if (data_02132410.f0 != 0) {
-                func_020a2ae8(0x10);
+                Sound_PlayMenuEffect(0x10);
                 data_02132410.f0 = 0;
                 MenuTransition_Start(8, a);
                 func_0211213c(*data_02132410.f8->fa0c);
             } else {
-                func_020a2ae8(0x10);
+                Sound_PlayMenuEffect(0x10);
                 data_02132410.f0 = 1;
                 func_021121f0(0);
                 func_02112928(*data_02132410.f8->fa0c, 1, a);
@@ -507,7 +507,7 @@ L_9524:
         }
         if (data_02132410.f8->f4 == 2) goto L_a148;
         if ((r5 & 0x100) == 0 || *data_02132410.f8->fa0c == 0) goto L_a148;
-        func_020a2ae8(8);
+        Sound_PlayMenuEffect(8);
         func_021088c4(0, 0, a, r6, r7, r8, 0);
         r4 = 1;
     L_9b10:
@@ -525,12 +525,12 @@ L_9524:
             if (func_ov008_02138f5c() == 0) {
                 func_ov008_02138f08(r11);
                 if (data_02132410.f0 != 0) {
-                    func_020a2ae8(0x10);
+                    Sound_PlayMenuEffect(0x10);
                     data_02132410.f0 = r5;
                     MenuTransition_Start(8, a);
                     func_0211213c(*data_02132410.f8->fa0c);
                 } else {
-                    func_020a2ae8(0x10);
+                    Sound_PlayMenuEffect(0x10);
                     data_02132410.f0 = r10;
                     func_021121f0(0);
                     func_02112928(*data_02132410.f8->fa0c, 1, a);
@@ -554,7 +554,7 @@ L_9524:
     case 3:
         if (func_02108d98() != 0) {
             data_02132410.f8->f0 = 2;
-            func_020e0bfc(0x49, 0);
+            UiTextPanel_SetNormalBrightnessById(0x49, 0);
         }
         goto L_a148;
     case 4:
@@ -603,9 +603,9 @@ L_9524:
         if (r5 & 1) {
             data_02132410.f8->f0 = 4;
             r5 = 0;
-            func_020e0bfc(0x49, 1);
+            UiTextPanel_SetNormalBrightnessById(0x49, 1);
             func_02108dd4();
-            func_020a2ae8(1);
+            Sound_PlayMenuEffect(1);
             if (data_02132410.f8->f4 == 0) {
                 sp18 = r7->b8c;
                 sp1c = -r11 * sp18;
@@ -635,9 +635,9 @@ L_9524:
         }
         if (r5 & 2) {
             data_02132410.f8->f0 = 4;
-            func_020e0bfc(0x49, 1);
+            UiTextPanel_SetNormalBrightnessById(0x49, 1);
             func_02108dd4();
-            func_020a2ae8(4);
+            Sound_PlayMenuEffect(4);
             goto L_a148;
         }
         r4 = 0;
@@ -713,7 +713,7 @@ L_9524:
         }
         func_02108e6c(r7->b8c);
         if (sp14 != 0) {
-            if (sp10 != 0) func_020a2ae8(0xa);
+            if (sp10 != 0) Sound_PlayMenuEffect(0xa);
             else func_020a2b30(1);
         }
         goto L_a148;

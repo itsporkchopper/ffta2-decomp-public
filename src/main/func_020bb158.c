@@ -1,5 +1,5 @@
 #include "types.h"
-extern u8 *func_020bd280(void);
+extern u8 *UnitRoster_GetArray(void);
 extern u32 Unit_GetProperty(u8 *o, u32 m);
 static inline BOOL z(u8 *o) {
     return Unit_GetProperty(o, 6) == 0;
@@ -9,7 +9,7 @@ static inline BOOL has(u8 *o, u32 m) {
 }
 #pragma opt_strength_reduction off
 s32 func_020bb158(u32 a, u8 **out, s32 max) {
-    u8 *o = func_020bd280();
+    u8 *o = UnitRoster_GetArray();
     s32 n = 0;
     s32 i = 0;
     goto cond;

@@ -1,7 +1,7 @@
 #include "types.h"
 extern void func_020a3924(u32);
 extern void ResourceLoad_RequestDestroy(u32);
-extern void func_020a2d04(u32);
+extern void UiTexture_Release(u32);
 extern void MsgGroup_Unload(u32);
 extern void SystemData_FreeTable(u32);
 extern void func_02099e94(void);
@@ -47,7 +47,7 @@ body:
             }
             break;
         case 2:
-            func_020a2d04(e->f8);
+            UiTexture_Release(e->f8);
             break;
         case 3:
             MsgGroup_Unload(e->f4);
@@ -88,7 +88,7 @@ body:
             break;
         }
         case 11:
-            func_020a2d04(e->f8);
+            UiTexture_Release(e->f8);
             break;
         case 12:
             func_0206d7b8(e->f8);

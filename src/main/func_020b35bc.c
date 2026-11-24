@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_020a2ae8(s32 a);
+extern void Sound_PlayMenuEffect(s32 a);
 
 void func_020b35bc(u8 *o, u32 k)
 {
@@ -28,5 +28,5 @@ void func_020b35bc(u8 *o, u32 k)
     if (v == -1) {
         return;
     }
-    func_020a2ae8(v);
+    Sound_PlayMenuEffect(v);
 }

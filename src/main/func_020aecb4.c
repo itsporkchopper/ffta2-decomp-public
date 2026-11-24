@@ -20,7 +20,7 @@ extern u32 G2S_GetBG0CharPtr(void);
 extern u32 G2S_GetBG2CharPtr(void);
 extern void MI_CpuCopy8(u32, u32, u32);
 extern void MenuGraphics_BeginResourceLoad(u32 *, u32, u32);
-extern s32 func_021022bc(u32 *);
+extern s32 MenuGraphics_FinishTilemapLoad(u32 *);
 extern s32 MenuGraphics_FinishResourceLoad(u32 *);
 extern void func_021023e4(u32 *, u32);
 extern void func_02101d1c(u32 *);
@@ -96,7 +96,7 @@ void func_020aecb4(Ctx *c)
 body1:
     c->f0c(1);
 cond1:
-    if (func_021022bc(B) == 0) goto body1;
+    if (MenuGraphics_FinishTilemapLoad(B) == 0) goto body1;
     if (MenuGraphics_FinishResourceLoad(C) == 0) goto body1;
     func_021023e4(B, 2);
     C[4] = 0xe0;

@@ -42,7 +42,7 @@ extern struct {
     s32 n;
 } data_02127d0c;
 
-extern void func_020304b8(u32);
+extern void Mem_SetAllocMode(u32);
 extern void Mem_ResetAllocMode(void);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
@@ -59,7 +59,7 @@ u32 func_02021668(u8 a, void *src, u32 size, u8 d)
     X x2;
     B b;
 
-    func_020304b8(6);
+    Mem_SetAllocMode(6);
     MI_CpuFill8(&x2, 0, 0x22c);
     x2.b0 = 2;
     x2.b1 = 1;

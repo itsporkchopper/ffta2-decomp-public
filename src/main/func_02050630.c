@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct O { u8 pad0[0x300]; s16 pad300[0x54 / 2]; s16 ids[10]; s16 ids2[10]; } O;
-extern void func_0204c884(s32 id);
+extern void TextObject_DestroyById(s32 id);
 
 #pragma opt_lifetimes off
 void func_02050630(O *o)
@@ -10,7 +10,7 @@ void func_02050630(O *o)
     goto c1;
 b1:
     if (o->ids[i] != -1) {
-        func_0204c884(o->ids[i]);
+        TextObject_DestroyById(o->ids[i]);
         o->ids[i] = -1;
     }
     i++;
@@ -20,7 +20,7 @@ c1:
     goto c2;
 b2:
     if (o->ids2[i] != -1) {
-        func_0204c884(o->ids2[i]);
+        TextObject_DestroyById(o->ids2[i]);
         o->ids2[i] = -1;
     }
     i++;

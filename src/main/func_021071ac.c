@@ -55,7 +55,7 @@ extern void UiObj_ShowTree(S *);
 extern void HitRects_SetEnabled(void *, u32);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
-extern void func_020b020c(E *, u32, u32);
+extern void UiText_SetMessage(E *, u32, u32);
 extern u16 func_020afaa0(E *);
 extern void HitRects_Add(void *, s32 *, u32);
 extern s32 Stub_ReturnZero(S *, u32);
@@ -129,7 +129,7 @@ s32 func_021071ac(S *self, M *msg)
             if (i == data_02132410.f8->fa10) {
                 a->f8 |= 0x400000;
                 b->f8 &= ~0x400000;
-                func_020b020c(self->fc8, (u16)(i + 0x4656), 0);
+                UiText_SetMessage(self->fc8, (u16)(i + 0x4656), 0);
             } else {
                 a->f8 &= ~0x400000;
                 b->f8 |= 0x400000;

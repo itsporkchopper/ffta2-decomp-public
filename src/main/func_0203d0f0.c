@@ -25,8 +25,8 @@ static inline BOOL fl(u32 v)
 }
 extern u8 data_0211c0d8[];
 extern u8 data_0211c0f4[];
-extern s32 func_0201fa04(void);
-extern u32 func_0201fce4(u32 a, void *b, u32 c, s32 d);
+extern s32 FileEntry_HasFreeSlot(void);
+extern u32 FileEntry_OpenPacked(u32 a, void *b, u32 c, s32 d);
 extern u32 FileEntry_GetSize(u32 h);
 extern void FileEntry_StartRead(u32 a, void *b, u32 c);
 extern void func_0201ff84(u32 a, void *b, u32 c, u32 d);
@@ -79,8 +79,8 @@ top:
     switch (t->b5f) {
     case 0:
         if (t->f10 == 0) {
-            if (func_0201fa04() <= 0) return;
-            t->f14 = func_0201fce4(c->f3de8, data_0211c0d8, t->fc, 1);
+            if (FileEntry_HasFreeSlot() <= 0) return;
+            t->f14 = FileEntry_OpenPacked(c->f3de8, data_0211c0d8, t->fc, 1);
             sz = FileEntry_GetSize(t->f14);
             t->f10 = (void *)c->f3de0(sz);
             FileEntry_StartRead(t->f14, t->f10, sz);
@@ -106,7 +106,7 @@ top:
             Mem_Free(t);
             return;
         }
-        if (func_0201fa04() <= 0) {
+        if (FileEntry_HasFreeSlot() <= 0) {
             t->n++;
             return;
         }
@@ -215,12 +215,12 @@ c3:
     case 1:
     case 2:
         if (t->f18 != 0) {
-            if (func_0201fa04() <= 0) break;
+            if (FileEntry_HasFreeSlot() <= 0) break;
             i = (s32)t->f18;
             j = (s32)((E8 *)((u8 *)((P8 *)t->f60->f18)->tab + 0) + IN->fc);
             if (IN->f14 == 0) {
                 IN->f10 = (void *)c->f3de0(JE->h2);
-                IN->f14 = (void *)func_0201fce4(c->f3de4, data_0211c0f4, t->fc & ~0x80000000, 1);
+                IN->f14 = (void *)FileEntry_OpenPacked(c->f3de4, data_0211c0f4, t->fc & ~0x80000000, 1);
                 func_0201ff84((u32)IN->f14, IN->f10, JE->w4, JE->h2);
                 break;
             }

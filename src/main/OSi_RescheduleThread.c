@@ -21,7 +21,7 @@ typedef struct { u16 f0; u8 pad2[10]; Cb cb; } P;
 extern P data_0211e9c8;
 
 extern u32 func_02008b90(void);
-extern T *func_020073b4(void);
+extern T *OS_SelectThread(void);
 extern u32 func_020076b0(T *);
 extern void func_020076fc(T *);
 
@@ -40,7 +40,7 @@ void OSi_RescheduleThread(void)
         return;
     }
     prev = *data_0211e9a4.cur;
-    next = func_020073b4();
+    next = OS_SelectThread();
     if (prev == next || next == 0) {
         return;
     }

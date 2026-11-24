@@ -14,7 +14,7 @@ extern u8 data_027e0000[];
 extern u64 OS_GetTick(void);
 extern void OS_DisableIrqMask(u32);
 extern void OSi_SetTimer(A *);
-extern void func_020087b0(A *, u64);
+extern void OSi_InsertAlarm(A *, u64);
 void func_020089e0(void) {
     A *a;
     A *n;
@@ -46,7 +46,7 @@ void func_020089e0(void) {
     }
     if (*(u64 *)&a->per_lo != 0) {
         a->fn = fn;
-        func_020087b0(a, 0);
+        OSi_InsertAlarm(a, 0);
     }
     if (data_0211ed0c.head != 0) {
         OSi_SetTimer(data_0211ed0c.head);

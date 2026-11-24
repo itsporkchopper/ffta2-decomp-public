@@ -13,12 +13,12 @@ typedef struct {
     u8 b1d;
 } O;
 
-extern void *func_020a37dc(A *a, u32 b);
+extern void *UiTexture_GetPaletteAddress(A *a, u32 b);
 
 void *func_020b05dc(O *o)
 {
     A *a = o->a;
-    void *r = func_020a37dc(a, o->b1d);
+    void *r = UiTexture_GetPaletteAddress(a, o->b1d);
     if (o->b1d == 0) {
         r = (void *)((u32)r + o->b1c * a->h12);
     }

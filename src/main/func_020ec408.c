@@ -13,7 +13,7 @@ extern void func_020ec94c(void);
 extern s32 func_020ec984(void);
 extern u8 *func_0201d65c(void);
 extern void OS_SPrintf(char *, const u8 *, ...);
-extern Tbl *func_020490e8(char *, u32 *, T *, u32);
+extern Tbl *File_ReadAllocated(char *, u32 *, T *, u32);
 extern u32 func_020e8e90(Tbl *, Tbl *);
 extern u32 func_020e8ea4(Tbl *, Tbl *);
 extern u32 Heap_AllocById(u32, u32);
@@ -71,9 +71,9 @@ c0:
         t2 = 0;
     } else {
         OS_SPrintf(buf, (u8 *)data_0211e338, func_0201d65c());
-        r6 = func_020490e8(buf, &sz1, self, 1);
+        r6 = File_ReadAllocated(buf, &sz1, self, 1);
         OS_SPrintf(buf, (u8 *)data_0211e35c, func_0201d65c());
-        r7 = func_020490e8(buf, &sz2, self, 1);
+        r7 = File_ReadAllocated(buf, &sz2, self, 1);
         w.f18 = r6->f4;
         r4 = (Tk *)func_020e8e90(r6, r7);
         v1 = Heap_AllocById(1, ((u16 *)r7)[1] << 4);

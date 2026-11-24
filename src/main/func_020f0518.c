@@ -56,7 +56,7 @@ extern void MTX_Identity44_(M44 *);
 extern Col func_ov000_01fff668(void *, s32);
 extern void func_ov000_01ffeb28(Col *, Col *, Col *);
 extern s32 Scene_GetCurrentId(void);
-extern s32 func_020f97d8(void);
+extern s32 DualScreen3D_IsEnabled(void);
 extern s32 Map_GetViewPosition(s16 *, s16 *);
 extern u8 func_ov000_01ffcf68(void);
 extern void *func_ov000_01fffb84(E *, Q144 *, void *, s32);
@@ -114,7 +114,7 @@ void func_020f0518(A *a)
     if (a->f1d0.w != 0x10101010) func_ov000_01ffeb28(&c68, &c68, &a->f1d0);
     if (c68.c.a == 0) return;
     if (Scene_GetCurrentId() == 2) {
-        if (func_020f97d8() == 0) {
+        if (DualScreen3D_IsEnabled() == 0) {
             Map_GetViewPosition(&ox, &oy);
         } else {
             ox = -0x80;

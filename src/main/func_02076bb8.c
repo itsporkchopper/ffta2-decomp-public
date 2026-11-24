@@ -12,7 +12,7 @@ extern s32 func_020429d8(s16 a, s16 b, s16 c, s16 d, u32 e);
 extern s32 func_02042924(s16 a, s16 b, u32 c);
 extern s32 abs(s32 a);
 extern u32 func_02090298(u32 a, u32 b);
-extern s16 func_02070478(void *p, u32 a, u32 b, const void *c, u32 d, u32 e, u32 f);
+extern s16 BattleCalc_CallFunction(void *p, u32 a, u32 b, const void *c, u32 d, u32 e, u32 f);
 extern u32 Unit_TestFlagSafe(u32 id, u32 k);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *d, void *s, u32 n);
@@ -122,7 +122,7 @@ s32 func_02076bb8(u8 *g, s32 x, s32 y, u16 d, u32 e, u32 id, Ent *ent, u32 a8, u
             r4 = func_02042924(bx, by, f24);
             r4 = abs(r4 - func_02042924(ax, cy, f24));
             flag = (func_02090298(ux, uy) & 2) ? 1 : 0;
-            ent->h14e = func_02070478(g + 0x6c + 0xc400, 4, 0x4000, data_0211c8dc, id, r4 / 16, flag);
+            ent->h14e = BattleCalc_CallFunction(g + 0x6c + 0xc400, 4, 0x4000, data_0211c8dc, id, r4 / 16, flag);
             if (ent->h14e != 0) {
                 rr = Unit_TestFlagSafe(id, 1);
                 ent->h144 |= 1;
@@ -131,7 +131,7 @@ s32 func_02076bb8(u8 *g, s32 x, s32 y, u16 d, u32 e, u32 id, Ent *ent, u32 a8, u
                 ent->b14c = 1;
                 MI_CpuFill8(g + 0x4c0 + 0xc000, 0, 0xc);
                 MI_CpuFill8(g + 0xb4 + 0xc400, 0, 0xc);
-                func_02070478(g + 0x6c + 0xc400, 0, 0x4002, data_0211c8e4, id, ent->h14e, a9);
+                BattleCalc_CallFunction(g + 0x6c + 0xc400, 0, 0x4002, data_0211c8e4, id, ent->h14e, a9);
                 MI_CpuCopy8(g + 0xb4 + 0xc400, ent->c15c, 0xc);
                 MI_CpuCopy8(g + 0x4c0 + 0xc000, ent->c168, 0xc);
                 flag = 0;

@@ -8,7 +8,7 @@ extern s32 Obj_GetStateById(s32);
 extern s32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern void Obj_RequestCloseById(s32);
-extern u8 func_02053a58(s32);
+extern u8 Obj_GetChoiceIndexById(s32);
 extern void Obj_DestroyById(void *);
 
 BOOL PartyMenu_PollWindowInput(Self *self, u8 *out, u32 flags, s32 c) {
@@ -30,7 +30,7 @@ BOOL PartyMenu_PollWindowInput(Self *self, u8 *out, u32 flags, s32 c) {
         break;
     case 7:
         if (c != 0 && out != 0) {
-            *out = func_02053a58(self->w0);
+            *out = Obj_GetChoiceIndexById(self->w0);
         }
         break;
     case 9:

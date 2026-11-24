@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 data_02131644[];
+extern s32 gUiWindows[];
 extern char data_02131688[];
 extern void func_020dbac8(void);
 extern void UiObj_Create(s32 a, s32 b, void *c, void *d);
@@ -9,7 +9,7 @@ void func_020dfab8(char *s)
 {
     struct { s32 a; char *b; s32 c; } t;
 
-    if (data_02131644[14] != 0) return;
+    if (gUiWindows[14] != 0) return;
     if (s == 0) s = data_02131688;
     t.b = s;
     UiObj_Create(0, 0xe0, func_020dbac8, &t);

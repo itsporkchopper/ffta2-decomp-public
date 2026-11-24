@@ -103,8 +103,8 @@ extern u32 UnitActor_GetPaletteAddress(void *node);
 extern void TransferQueue_Push(u32, u32, u32, u32);
 extern void UnitActor_SetPaletteUpdatesEnabled(void *, u32);
 extern void Map_SetLayerColor(s32 a, s32 b);
-extern void func_0208fea4(s32 a, s32 b);
-extern void func_0208fd7c(s32 a, s32 b);
+extern void Map_SetLayerColorIntensity(s32 a, s32 b);
+extern void Map_SetLayerColorMode(s32 a, s32 b);
 extern void func_0208ffa4(s32 a, s32 b);
 extern u16 func_0205e994(void *);
 extern void *Mem_AllocByCategory(u32, u32);
@@ -114,7 +114,7 @@ extern u8 func_0208ffd0(s32 a);
 extern s32 func_02029d7c(s32);
 extern s32 Unit_GetByBattleSlot(s32);
 extern u8 *UnitActor_FindByUnit(u8 *, u32);
-extern void func_0205d9b0(u8 *h, u8 *a, u8 *b);
+extern void UnitActor_GetEffectiveTilePosition(u8 *h, u8 *a, u8 *b);
 extern void func_0208a5f0(s16 *a, s16 *b, s16 *c, u32 tx, u32 ty);
 extern s32 func_02029dd8(s32);
 extern void func_020a06a0(s16 *a, s16 *b, s16 *c);
@@ -332,15 +332,15 @@ b21a:
 c21a:
             if (nd != 0) goto b21a;
             Map_SetLayerColor(0, 0x7fff);
-            func_0208fea4(0, 0x1f);
-            func_0208fd7c(0, 0);
+            Map_SetLayerColorIntensity(0, 0x1f);
+            Map_SetLayerColorMode(0, 0);
             Map_SetLayerColor(2, 0x7fff);
-            func_0208fea4(2, 0x1f);
-            func_0208fd7c(2, 0);
+            Map_SetLayerColorIntensity(2, 0x1f);
+            Map_SetLayerColorMode(2, 0);
             Map_SetLayerColor(1, 0x7fff);
             func_0208ffa4(1, 0x1f);
-            func_0208fea4(1, 0x1f);
-            func_0208fd7c(1, 0);
+            Map_SetLayerColorIntensity(1, 0x1f);
+            Map_SetLayerColorMode(1, 0);
         } else {
             u8 *g;
             if (data_02128340.b0) break;
@@ -429,12 +429,12 @@ c21b:
                 data_02128340.f3fc = ((0x1f - cb) << 12) / e->f4;
                 data_02128340.f41c = ((0x1fU - ca) << 12) / e->f4;
             }
-            func_0208fea4(0, 0x1f);
-            func_0208fd7c(0, 0);
-            func_0208fea4(2, 0x1f);
-            func_0208fd7c(2, 0);
-            func_0208fea4(1, 0x1f);
-            func_0208fd7c(1, 0);
+            Map_SetLayerColorIntensity(0, 0x1f);
+            Map_SetLayerColorMode(0, 0);
+            Map_SetLayerColorIntensity(2, 0x1f);
+            Map_SetLayerColorMode(2, 0);
+            Map_SetLayerColorIntensity(1, 0x1f);
+            Map_SetLayerColorMode(1, 0);
             data_02128340.b0 = 1;
             data_02128340.b1 = 1;
             data_02128340.h0 = e->f4;
@@ -451,14 +451,14 @@ c21b:
         case 1: {
             u8 *h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(data_02128f44->cur)));
             if (h == 0) break;
-            func_0205d9b0(h, (u8 *)&s4e, (u8 *)&s4c);
+            UnitActor_GetEffectiveTilePosition(h, (u8 *)&s4e, (u8 *)&s4c);
             func_0208a5f0(&s4a, &s48, &s46, (u8)s4e, (u8)s4c);
             goto show;
         }
         case 2: {
             u8 *h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(data_02128f44->cur)));
             if (h == 0) break;
-            func_0205d9b0(h, (u8 *)&s4e, (u8 *)&s4c);
+            UnitActor_GetEffectiveTilePosition(h, (u8 *)&s4e, (u8 *)&s4c);
             func_0208a5f0(&s4a, &s48, &s46, (u8)s4e, (u8)s4c);
             goto show;
         }
@@ -478,7 +478,7 @@ b2b:
                 if (hh == 0) goto n2b;
                 h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, hh);
                 if (h == 0) goto n2b;
-                func_0205d9b0(h, (u8 *)&s4e, (u8 *)&s4c);
+                UnitActor_GetEffectiveTilePosition(h, (u8 *)&s4e, (u8 *)&s4c);
                 func_0208a5f0(&s4a, &s48, &s46, (u8)s4e, (u8)s4c);
                 if (cnt++ == 0) {
                     maxx = s4a;

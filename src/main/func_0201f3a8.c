@@ -17,22 +17,22 @@ extern void func_0201f1d8(void);
 extern void func_021011b8(void);
 extern void func_0201e4dc(void);
 
-extern void func_0201f384(u32 n, void (*f)(void), u32 b);
+extern void Scene_RegisterTask(u32 n, void (*f)(void), u32 b);
 extern void Task_Create(u32 a, void (*f)(void), u32 b, u32 c);
 
 void func_0201f3a8(void)
 {
-    func_0201f384(0, func_0201f1d4, 0);
-    func_0201f384(1, func_020da84c, 0);
-    func_0201f384(2, func_02088db0, 0);
-    func_0201f384(3, func_0208a94c, 0);
-    func_0201f384(7, func_021132ac, 0);
-    func_0201f384(10, func_021146e4, 0);
-    func_0201f384(4, func_020cab40, 0x2000);
-    func_0201f384(5, func_020e883c, 0x2000);
-    func_0201f384(6, func_020f64b0, 0x2000);
-    func_0201f384(8, func_0210cf24, 0x2000);
-    func_0201f384(9, func_021129c8, 0x2000);
+    Scene_RegisterTask(0, func_0201f1d4, 0);
+    Scene_RegisterTask(1, func_020da84c, 0);
+    Scene_RegisterTask(2, func_02088db0, 0);
+    Scene_RegisterTask(3, func_0208a94c, 0);
+    Scene_RegisterTask(7, func_021132ac, 0);
+    Scene_RegisterTask(10, func_021146e4, 0);
+    Scene_RegisterTask(4, func_020cab40, 0x2000);
+    Scene_RegisterTask(5, func_020e883c, 0x2000);
+    Scene_RegisterTask(6, func_020f64b0, 0x2000);
+    Scene_RegisterTask(8, func_0210cf24, 0x2000);
+    Scene_RegisterTask(9, func_021129c8, 0x2000);
     func_0201e4dc();
     Task_Create(0, func_0201f1f4, 0, 1);
     Task_Create(0, func_0201f1e4, 0, 0x401);

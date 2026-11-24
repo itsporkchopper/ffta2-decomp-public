@@ -31,7 +31,7 @@ extern void func_0208de6c(void *, void *, OO *, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u8 func_02090250(s32, s32);
 extern void func_02092154(s16 *, s16 *, s16 *, s32, s32, s32);
-extern C12 *func_0208b124(void *, u32, u32);
+extern C12 *Map_GetCell(void *, u32, u32);
 extern s32 func_0208df08(S *, C12 *, s32);
 extern BOOL func_0208b0bc(void *, void *);
 extern void func_0208d128(s32, S *, s32);
@@ -79,7 +79,7 @@ xbody:
     s.fa = 0x1f;
     ret = func_02090250(x, y);
     func_02092154(&av_, &bb_, &c_, x, ret, y);
-    cp = func_0208b124(l_b, x, y);
+    cp = Map_GetCell(l_b, x, y);
     l_ret = func_0208df08(&s, cp, ((N *)np)->lo);
     row = 0;
     goto rowcond;

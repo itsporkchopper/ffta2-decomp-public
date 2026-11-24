@@ -9,7 +9,7 @@ typedef struct T2 { u32 w[4]; } T2;
 
 extern void Msg_CopyRecord(u16 a, T2 *o);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 func_02054da8(S *s, T2 *t);
+extern u32 Obj_CreateMessageWindow(S *s, T2 *t);
 extern void Obj_RequestOpenById(void);
 extern u32 Obj_GetStateById(u32 h);
 extern void Obj_RequestCloseById(u32 h);
@@ -51,7 +51,7 @@ void func_0201e698(T *t, u32 a, u32 b, u32 c, s32 d, u32 e, u32 f)
         s.b5 = 1;
     }
     if (e != 0) s.f18 = e;
-    h = func_02054da8(&s, &t2);
+    h = Obj_CreateMessageWindow(&s, &t2);
     Obj_RequestOpenById();
     if (q == 0) {
         for (;;) {

@@ -10,7 +10,7 @@ extern T16 data_ov005_02138ce6;
 extern u8 *func_020e89a0(void);
 extern P *func_020b1084(void *, u32, u32, void *);
 extern void *UiElement_FindById(void *, u32);
-extern void func_020b020c(void *, u16, u32);
+extern void UiText_SetMessage(void *, u16, u32);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void func_020b2574(void *, void *);
 extern void UiObj_ShowTree(void *);
@@ -37,7 +37,7 @@ s32 func_ov005_021341ac(Obj *o, s32 *msg)
         }
         v = *(u16 *)(q + 0x5c + *(s32 *)(gAuctionSub + 0x3e8) * 2) + 0x2af8;
         w = UiElement_FindById(o->sub24, 5);
-        func_020b020c(w, v, 0);
+        UiText_SetMessage(w, v, 0);
         UiObj_SetRect(o, p->s4, p->s6, p->h8, p->ha);
         t = data_ov005_02138ce6;
         func_020b2574(o, &t);

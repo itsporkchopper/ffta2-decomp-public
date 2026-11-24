@@ -14,7 +14,7 @@ extern void func_0205b654(void *a, u32 b);
 extern Q *Mem_AllocHeap5Tail(u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_0206df80(u32 a, void *b);
-extern void func_0206e078(u32 a, u16 *b, u16 *c, u16 *d);
+extern void UnitActor_GetWorldPositionByUnit(u32 a, u16 *b, u16 *c, u16 *d);
 extern u8 Unit_GetDirection(u32 a);
 extern void func_0206df54(u32 a, void *b);
 extern u32 Dir_FromDelta(s32 a, s32 b);
@@ -39,7 +39,7 @@ body:
         MI_CpuFill8(q, 0, 0x74);
         func_0206df80(e->f14, q->f10);
         *(V3s *)&q->h64 = *(V3s *)&q->h24;
-        func_0206e078(e->f10, &q->h64, &q->h66, &q->h68);
+        UnitActor_GetWorldPositionByUnit(e->f10, &q->h64, &q->h66, &q->h68);
         q->b70 = Unit_GetDirection(e->f10);
         q->f6c = e->f10;
         func_0206df54(e->f10, q->f10);

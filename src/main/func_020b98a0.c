@@ -7,7 +7,7 @@ typedef struct {
 } U;
 
 extern u32 Unit_GetProperty(U *u, u32 n);
-extern U *func_020bd280(void);
+extern U *UnitRoster_GetArray(void);
 extern U *func_020bcaa4(void);
 extern U *func_020bcab8(void);
 
@@ -26,7 +26,7 @@ U *func_020b98a0(s32 arg)
 
     switch (sel) {
     case 0:
-        b = func_020bd280();
+        b = UnitRoster_GetArray();
         n = 0x18;
         break;
     case 1:

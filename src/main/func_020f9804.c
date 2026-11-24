@@ -1,12 +1,12 @@
 #include "types.h"
 typedef struct { u16 h0; u16 p2; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; } G;
-extern G data_02131bb8;
+extern G gDualScreen3D;
 typedef struct { u8 p[0x40]; u16 f40; u8 f42; u8 p43; u32 f44; } D;
 extern D data_02131bec;
 typedef struct { u32 a; u8 b; u32 c, d, e, f, g, h, i, j, k, l, m; } SA;
 typedef struct { s16 v[12]; } SB;
 typedef struct { s32 v[12]; } SC;
-extern u32 func_020f97d8(void);
+extern u32 DualScreen3D_IsEnabled(void);
 extern void func_ov000_01ffcab4(SA *, void *, SB *, u32, SC *, u32, u32, u32, u32, u32, u32, u32);
 void func_020f9804(void)
 {
@@ -14,7 +14,7 @@ void func_020f9804(void)
     SB b;
     SC c;
     u8 n;
-    if (func_020f97d8() == 0 || data_02131bb8.f4 == 0) return;
+    if (DualScreen3D_IsEnabled() == 0 || gDualScreen3D.f4 == 0) return;
     n = data_02131bec.f42;
     if (n <= 1) return;
     a.a = 0;

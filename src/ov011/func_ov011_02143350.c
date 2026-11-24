@@ -32,7 +32,7 @@ extern void func_020a2a08(s32);
 extern void func_020a512c(s32);
 extern void func_020a4f64(s32, s32);
 extern void func_020887f8(void);
-extern void *func_020a4850(void *, s32);
+extern void *UiLayout_Load(void *, s32);
 extern void func_ov011_02143ae0(s32);
 extern s32 func_020888c0(void);
 extern s32 func_020a5178(void);
@@ -111,8 +111,8 @@ s32 func_ov011_02143350(void) {
             func_020a4f64(2, g->w1c + 0x10000);
         }
         func_020887f8();
-        data_0212f28c = func_020a4850(data_ov011_02143c84, 2);
-        data_0212f280 = func_020a4850(data_ov011_02143c90, 2);
+        data_0212f28c = UiLayout_Load(data_ov011_02143c84, 2);
+        data_0212f280 = UiLayout_Load(data_ov011_02143c90, 2);
         func_ov011_02143ae0(6);
         data_ov011_02143ca8.h0 = 10;
         break;

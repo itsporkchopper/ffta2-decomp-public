@@ -15,15 +15,15 @@ typedef struct {
     u8 b5;
 } Pkt;
 
-extern s32 func_020e115c(void);
-extern s32 func_020e1190(void);
-extern void func_020e10c8(void);
+extern s32 HelpWindow_IsClosed(void);
+extern s32 HelpWindow_IsReady(void);
+extern void HelpWindow_RequestClose(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_0208ac10(void);
 extern void func_020e167c(s32);
 extern void func_020e1494(Pkt *);
 extern void func_020e1708(Pkt *);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern u16 func_ov011_0213d7e4(Self *, s32, u32);
 
 static inline void build(Pkt *p, u16 v) {
@@ -41,11 +41,11 @@ static inline void build(Pkt *p, u16 v) {
 s32 func_ov011_0213dcd8(Self *self, s32 a, u32 b, s32 c, s32 d) {
     u16 v;
     Pkt pkt;
-    if (func_020e115c()) {
+    if (HelpWindow_IsClosed()) {
         if (c != 0 || d != 0) {
             v = func_ov011_0213d7e4(self, a, b);
             if (v == 0xffff) {
-                func_020a2ae8(10);
+                Sound_PlayMenuEffect(10);
             } else {
                 build(&pkt, v);
                 if (func_0208ac10() == 3) {
@@ -58,9 +58,9 @@ s32 func_ov011_0213dcd8(Self *self, s32 a, u32 b, s32 c, s32 d) {
                 return 3;
             }
         }
-    } else if (func_020e1190()) {
+    } else if (HelpWindow_IsReady()) {
         if (c != 0 && d == 0) {
-            func_020e10c8();
+            HelpWindow_RequestClose();
             return 6;
         }
         v = func_ov011_0213d7e4(self, a, b);

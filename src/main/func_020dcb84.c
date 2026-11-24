@@ -29,17 +29,17 @@ typedef struct {
 
 typedef struct { u32 pad[12]; void *f30; } G1;
 
-extern G1 data_02131644;
+extern G1 gUiWindows;
 extern const u8 data_0211e080[];
 
 extern void func_020e52fc(void *o);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
-extern void *func_020e501c(void *a, s32 b, void *c);
+extern void *ResourceLoad_Start(void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(void *p);
 extern s32 func_02091b04(void);
 extern void func_02020ef0(s32 a, s32 b);
 extern void func_020dca44(void *o);
-extern s32 func_02020e98(void);
+extern s32 AudioStream_GetVolumePercent(void);
 extern void func_02020b00(void);
 extern s32 func_02020ae4(void);
 extern void func_02020b14(void);
@@ -63,21 +63,21 @@ u32 func_020dcb84(O *o, Msg *m)
             o->t.b9 = 0xff;
             o->t.fc = v;
         }
-        o->fb0 = func_020e501c(&o->t, 2, o);
+        o->fb0 = ResourceLoad_Start(&o->t, 2, o);
         o->a = 0;
         o->b = 0;
         if (func_02091b04() != 0) {
             func_02020ef0(0x1e, 0);
             o->a = -1;
         }
-        data_02131644.f30 = o;
+        gUiWindows.f30 = o;
         break;
     case 7:
         func_020dca44(o);
         break;
     case 8:
         if (o->a != 0) {
-            if (func_02020e98() != 0) break;
+            if (AudioStream_GetVolumePercent() != 0) break;
             o->a = 0;
             func_02020b00();
             o->b = -1;
@@ -97,7 +97,7 @@ u32 func_020dcb84(O *o, Msg *m)
         if (o->fb4 == 1) {
             func_020bc9d0();
         }
-        data_02131644.f30 = 0;
+        gUiWindows.f30 = 0;
         break;
     default:
         return Stub_ReturnZero(o, 0);

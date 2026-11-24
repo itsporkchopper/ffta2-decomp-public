@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern s32 *func_020bca88(void);
+extern s32 *Battle_GetUnitTable(void);
 
 void func_020b8c48(s32 x)
 {
-    s32 *t = func_020bca88();
+    s32 *t = Battle_GetUnitTable();
     s32 i;
     if (x == 0) {
         return;

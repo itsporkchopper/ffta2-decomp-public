@@ -9,7 +9,7 @@ extern u32 func_0201ed70(void);
 extern void func_02113ddc(u32 a);
 extern void func_02008ba8(void);
 extern void func_02003500(void);
-extern void func_020074bc(u32 a);
+extern void OS_Sleep(u32 a);
 extern void func_02008c78(u32 a);
 
 void func_0201edbc(void)
@@ -36,6 +36,6 @@ void func_0201edbc(void)
     *(vu32 *)0x04001000 &= ~0x10000;
     func_02008ba8();
     func_02008ba8();
-    func_020074bc(300);
+    OS_Sleep(300);
     func_02008c78(*(u32 *)0x027ffc20 + 1);
 }

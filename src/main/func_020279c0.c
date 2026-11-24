@@ -6,7 +6,7 @@ extern void *data_021289dc;
 extern void *data_02128b60;
 extern void *data_02128f30;
 extern void *data_02128b80;
-extern B *func_02030338(u32 size, u32 z);
+extern B *Mem_AllocTailByCategory(u32 size, u32 z);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void func_02029040(void);
 extern void func_02038d80(void);
@@ -18,7 +18,7 @@ B *func_020279c0(B *a)
     B *h;
     u8 t;
     if (a == 0) return 0;
-    n = func_02030338(0x22c, 0);
+    n = Mem_AllocTailByCategory(0x22c, 0);
     MI_CpuCopy8(a, n, 0x22c);
     t = a->type;
     h = data_021289f0[t];

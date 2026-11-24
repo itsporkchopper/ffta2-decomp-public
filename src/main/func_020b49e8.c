@@ -30,7 +30,7 @@ typedef struct Rc {
     s32 a, b, c, d;
 } Rc;
 
-extern s32 func_020b3968(W *w);
+extern s32 UiList_GetVisibleRowCount(W *w);
 extern void HitRects_Add(void *dst, Rc *r, s32 n);
 
 void func_020b49e8(W *w, void *dst)
@@ -41,7 +41,7 @@ void func_020b49e8(W *w, void *dst)
     if (!w->b7 || w->faa == 0) {
         return;
     }
-    y2 = w->f96 * func_020b3968(w);
+    y2 = w->f96 * UiList_GetVisibleRowCount(w);
     x = w->f80->f1c + w->f1c - 2;
     y = w->f80->f1e + w->f1e - 2;
     if (w->b0 == 0) {

@@ -27,11 +27,11 @@ extern s32 data_0212f280;
 extern void func_020e8964(CB *, s32);
 extern void UiTextPanel_HideById(s32);
 extern void func_02027e44(s32);
-extern void func_0204c884(s32);
+extern void TextObject_DestroyById(s32);
 extern void UiObj_RequestDestroy(s32);
 extern s32 func_020b204c(s32);
 extern void func_020e0f6c(void);
-extern void func_0201ddf8(CB *, s32);
+extern void Task_SetPostCallback(CB *, s32);
 extern void Task_Kill(s32);
 extern void SubOam_ClearRange(s32, s32);
 extern void func_02102d24(void);
@@ -66,7 +66,7 @@ body:
     i++;
 cond:
     if (i < 4) goto body;
-    if (data_ov006_02136200->sfc != -1) func_0204c884(data_ov006_02136200->sfc);
+    if (data_ov006_02136200->sfc != -1) TextObject_DestroyById(data_ov006_02136200->sfc);
     UiObj_RequestDestroy(data_ov006_02136200->f20);
     UiObj_RequestDestroy(data_ov006_02136200->f24);
     UiObj_RequestDestroy(data_ov006_02136200->f110);
@@ -84,7 +84,7 @@ cond:
     h = 0;
   w3:
     if (func_020b204c(h) == 0) { a->f(1); goto w3; }
-    func_0201ddf8(a, 0);
+    Task_SetPostCallback(a, 0);
     Task_Kill(data_ov006_02136200->f0);
     Task_Kill(data_ov006_02136200->f4);
     Task_Kill(data_ov006_02136200->f8);

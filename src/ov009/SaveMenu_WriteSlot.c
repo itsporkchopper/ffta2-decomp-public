@@ -62,7 +62,7 @@ extern void func_02113fac(void);
 extern void func_02113fc0(void);
 extern void func_ov009_021341e0(C *c, u32 *p, s32 idx, u32 flag);
 extern s32 func_0210d674(void *e, s32 a);
-extern void func_02091a9c(s32 a);
+extern void Text_SetPrimaryArgument(s32 a);
 extern s32 func_0210d93c(C *c, s32 x, void *p, void *q);
 extern s32 func_0210d828(C *c, void *e, s32 n, void *p);
 extern s32 func_0210d6c4(void *b);
@@ -111,7 +111,7 @@ u32 SaveMenu_WriteSlot(C *c)
         } else {
             x = func_0210d674(b, idx);
             if (x >= 0) {
-                func_02091a9c(idx + 1);
+                Text_SetPrimaryArgument(idx + 1);
                 if (func_0201e554(c, 0xcb85, 0x40, 0, 0, 0) != 0) {
                     continue;
                 }
@@ -139,7 +139,7 @@ u32 SaveMenu_WriteSlot(C *c)
         } else {
             v = 0x90a5;
         }
-        func_02091a9c(idx + 1);
+        Text_SetPrimaryArgument(idx + 1);
         local8 = func_ov009_021349a4(c, v, 0x40);
         d = &b->rec[k].d;
         func_0210d798(d, 4);
@@ -165,7 +165,7 @@ u32 SaveMenu_WriteSlot(C *c)
         func_02113fc0();
         gSaveMenu->w2c = 0;
         Obj_CloseAndDestroy(c, &local8, 0);
-        func_02091a9c(idx + 1);
+        Text_SetPrimaryArgument(idx + 1);
         func_ov009_02133db0(c, 0xcb86);
         func_0210cef4(idx);
         func_0210ceb4(0);

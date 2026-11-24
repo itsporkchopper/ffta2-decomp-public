@@ -3,7 +3,7 @@ typedef struct { s32 a, b, c, d; } V;
 typedef struct { u8 pad[0x1e5]; u8 f1e5_0 : 1; u8 f1e5_1 : 1; u8 pad2[0x7f]; u8 f265_0 : 1; u8 f265_1 : 1; } D;
 typedef struct { u8 pad[0xe0]; u8 *d; u8 pad2[0xc]; s32 f0f0; u8 pad3[0xa0]; s32 f194; s32 f198; } S;
 extern s32 func_020286b0(S *s);
-extern s32 func_02029ee4(u8 *a, S *s, u8 *c, V *out);
+extern s32 Curve_EvaluateAttachedPosition(u8 *a, S *s, u8 *c, V *out);
 extern void func_020284b8(u8 *a, s32 b, V *c, V *d, V *e, s32 f);
 extern void func_020283a0(u8 *a, s32 b, V *c, V *d, V *e);
 extern s32 func_ov000_01ffe910(V *a, V *b);
@@ -29,8 +29,8 @@ s32 func_02029990(S *self, u32 unused)
     d = self->d;
 
     if (func_020286b0(self) == 0) return 1;
-    if (func_02029ee4(d + 0xac, self, (u8 *)self + 0xfc, &A) == 0) return 0;
-    if (func_02029ee4(d + 0x130, self, (u8 *)self + 0x148, &Dv) == 0) return 0;
+    if (Curve_EvaluateAttachedPosition(d + 0xac, self, (u8 *)self + 0xfc, &A) == 0) return 0;
+    if (Curve_EvaluateAttachedPosition(d + 0x130, self, (u8 *)self + 0x148, &Dv) == 0) return 0;
     if (((D *)d)->f1e5_1) {
         func_020284b8(d + 0x1b4, self->f0f0, &A, &Dv, &B, self->f194);
     } else {

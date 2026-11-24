@@ -18,8 +18,8 @@ typedef struct {
 } O;
 extern G gShop;
 extern u32 Msg_GetString(u32 a, u32 b, u32 c);
-extern void func_020b02dc(u32 a, u32 b, u32 c);
-extern u32 func_0204b328(u32 a);
+extern void UiText_SetString(u32 a, u32 b, u32 c);
+extern u32 Text_GetNextSegment(u32 a);
 
 void func_ov008_02136244(O *o)
 {
@@ -41,13 +41,13 @@ void func_ov008_02136244(O *o)
     } else {
         r = Msg_GetString(0x9858, 0, 0);
     }
-    func_020b02dc(o->o88, r, 0);
+    UiText_SetString(o->o88, r, 0);
     if (r != 0) {
-        r = func_0204b328(r);
+        r = Text_GetNextSegment(r);
     }
-    func_020b02dc(o->o8c, r, 0);
+    UiText_SetString(o->o8c, r, 0);
     if (r != 0) {
-        r = func_0204b328(r);
+        r = Text_GetNextSegment(r);
     }
-    func_020b02dc(o->o90, r, 0);
+    UiText_SetString(o->o90, r, 0);
 }

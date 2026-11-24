@@ -20,7 +20,7 @@ typedef struct {
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_020e6010(void *p);
 extern void func_020e5354(void);
-extern void func_020e0efc(u32 a, u32 b, u32 c);
+extern void UiTextPanel_SetGroupOffset(u32 a, u32 b, u32 c);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern u8 func_ov007_021359e8(u32 a, u32 b);
 
@@ -66,8 +66,8 @@ u32 func_ov007_02135a68(u8 *a, u32 sel, u16 b)
     }
     r = func_020e6010(&s);
     func_020e5354();
-    func_020e0efc(0, 0, 0);
-    func_020e0efc(2, 0, 0xad);
+    UiTextPanel_SetGroupOffset(0, 0, 0);
+    UiTextPanel_SetGroupOffset(2, 0, 0xad);
     UiTextPanel_Show(0, 0x20, 0x23de, 0);
     return r;
 }

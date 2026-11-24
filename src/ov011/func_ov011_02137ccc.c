@@ -8,7 +8,7 @@ typedef struct {
 } Self;
 
 extern void *UiElement_FindById(void *, s32);
-extern void func_020b039c(void *);
+extern void UiText_Clear(void *);
 
 s32 func_ov011_02137ccc(Self *self) {
     if (self->f21) {
@@ -18,7 +18,7 @@ s32 func_ov011_02137ccc(Self *self) {
         } else {
             p = UiElement_FindById((u8 *)self + 0x24, 0x10);
         }
-        func_020b039c(p);
+        UiText_Clear(p);
     }
     return 0;
 }

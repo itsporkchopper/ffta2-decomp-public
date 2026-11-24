@@ -45,7 +45,7 @@ extern void func_02098edc(s32);
 extern s32 func_02098ea4(s32);
 extern void func_0209178c(s32, s32);
 extern s32 func_02042268(s32);
-extern void func_02091a9c(u32);
+extern void Text_SetPrimaryArgument(u32);
 extern void func_020bd2fc(u32);
 extern void func_020f1358(u32, s32);
 extern s32 func_020bd290(s32);
@@ -153,13 +153,13 @@ b2:
                 data_02131cc0.value = 0x1be7;
                 break;
             case 9:
-                func_02091a9c(*(u16 *)(lim + 2));
+                Text_SetPrimaryArgument(*(u16 *)(lim + 2));
                 data_02131cc0.value = 0x1be8;
                 func_020bd2fc(*(u16 *)(lim + 2));
                 v = 0xac30;
                 break;
             case 8:
-                func_02091a9c(*(u16 *)(lim + 2));
+                Text_SetPrimaryArgument(*(u16 *)(lim + 2));
                 data_02131cc0.value = 0x1bea;
                 func_020f1358(*(u16 *)(lim + 2), 1);
                 spare = *(u16 *)(lim + 2);

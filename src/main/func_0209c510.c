@@ -5,7 +5,7 @@ extern struct { u32 f0, f4; R *f8; u32 fc, f10, f14; } data_0212eff8;
 extern const char data_0211cecc[];
 extern u32 func_0209c718(void);
 extern void func_02024d9c(s32 a);
-extern u32 func_020a4850(const char *a, s32 b);
+extern u32 UiLayout_Load(const char *a, s32 b);
 extern s32 func_02024dd8(void);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void func_0209c488(O *o);
@@ -28,7 +28,7 @@ void func_0209c510(R *r)
             return;
         }
         func_02024d9c(o->b14 + 1);
-        o->f10 = func_020a4850(data_0211cecc, 2);
+        o->f10 = UiLayout_Load(data_0211cecc, 2);
         o->st = 1;
         return;
     case 1:

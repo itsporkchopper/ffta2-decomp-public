@@ -9,7 +9,7 @@ typedef struct { u8 n; u8 pad[7]; s16 h[4]; F fl[4]; } T;
 struct Obj { u8 pad0[0xc]; s32 type; u8 pad[0x318 - 0x10]; T t; };
 extern void func_0204cdb4(s32 a, s32 b);
 extern void Obj_DisableChoiceById(s32 id, u32 a);
-extern void func_020566b0(s32 id, u32 a);
+extern void Obj_EnableChoiceById(s32 id, u32 a);
 void func_02053e70(s32 id, u32 i, s32 on)
 {
     Obj *o = Obj_FindById(id);
@@ -43,7 +43,7 @@ void func_02053e70(s32 id, u32 i, s32 on)
         break;
     case 2:
         if (on != 0) Obj_DisableChoiceById(id, i);
-        else func_020566b0(id, i);
+        else Obj_EnableChoiceById(id, i);
         break;
     }
 }

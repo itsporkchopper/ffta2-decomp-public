@@ -38,8 +38,8 @@ typedef struct {
 typedef struct { u8 pad[0x24]; u8 lo : 5; u8 f5 : 1; u8 rest : 2; } E;
 extern struct { u32 f0; u32 f4_unused; Q *f8; } data_02132410;
 extern void UiElement_SetVisibleWithChildren(void *o, s32 f);
-extern void func_020afc78(void *o, s32 a, s32 b);
-extern void func_020b020c(void *o, u32 a, s32 b);
+extern void UiNumber_SetValue(void *o, s32 a, s32 b);
+extern void UiText_SetMessage(void *o, u32 a, s32 b);
 extern u32 func_020f1534(u32 id);
 extern u32 func_020f151c(u32 id);
 extern s32 func_0210ab28(u32 id);
@@ -47,7 +47,7 @@ extern s32 func_02106eec(u32 id);
 extern s32 func_02107140(u32 id, s32 a, u32 b);
 extern s32 func_02107174(u32 id, u32 a, u32 b);
 extern void func_020b0dd4(void *o, s32 a, s32 b, s32 c);
-extern u32 func_020b3968(W *w);
+extern u32 UiList_GetVisibleRowCount(W *w);
 extern void *func_020a51d4(s32 a, u32 id);
 extern void UiImage_SetPaletteIndex(void *o, void *p);
 extern E *ItemData_GetRecord(u32 id);
@@ -84,7 +84,7 @@ s32 func_02107ae4(O *o, s32 x, s32 y, u32 idx)
     } else {
         UiElement_SetVisibleWithChildren(o->f1dc, 0);
     }
-    func_020b020c(o->f1f0, (u16)(data_02132410.f8->h8[idx] + 0x2af8), 0);
+    UiText_SetMessage(o->f1f0, (u16)(data_02132410.f8->h8[idx] + 0x2af8), 0);
     r7 = func_020f1534(id) & 0xff;
     r8 = func_020f151c(id) & 0xff;
     if (data_02132410.f8->f4 == 0) {
@@ -113,12 +113,12 @@ s32 func_02107ae4(O *o, s32 x, s32 y, u32 idx)
     UiElement_SetVisibleWithChildren(o->f1ec, 1);
     UiElement_SetVisibleWithChildren(o->f1e8, 1);
     UiElement_SetVisibleWithChildren(o->f1e4, 1);
-    func_020afc78(o->f1ec, 0, r6);
-    func_020afc78(o->f1e8, 0, r7);
-    func_020afc78(o->f1e4, 0, r8);
+    UiNumber_SetValue(o->f1ec, 0, r6);
+    UiNumber_SetValue(o->f1e8, 0, r7);
+    UiNumber_SetValue(o->f1e4, 0, r8);
     if (o->f84 == 1) {
         func_020b0dd4(o->f20c, 0, o->f1d4[r9], 0x80);
-        if (r9 == (s32)func_020b3968(o->f88) - 1 || r9 == data_02132410.f8->ba08 - 1) {
+        if (r9 == (s32)UiList_GetVisibleRowCount(o->f88) - 1 || r9 == data_02132410.f8->ba08 - 1) {
             o->f84 = 0;
         }
     }

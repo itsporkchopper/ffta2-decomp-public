@@ -52,7 +52,7 @@ extern char data_0211e298[];
 extern char data_0211e2a8[];
 extern char data_021316e8[];
 
-extern u32 func_0201fce4(void *, void *, s32, s32);
+extern u32 FileEntry_OpenPacked(void *, void *, s32, s32);
 extern u32 FileEntry_GetSize(u32);
 extern void *Mem_AllocSigned(s32, s32);
 extern void FileEntry_StartRead(u32, void *, u32);
@@ -62,9 +62,9 @@ extern void func_020e729c(void *, S *, s32);
 extern void Mem_FreeThunk(void *);
 extern s32 func_02087e5c(void);
 extern void *UiTexture_FindByName(void *);
-extern u32 func_020a37dc(void *, s32);
+extern u32 UiTexture_GetPaletteAddress(void *, s32);
 extern void TransferQueue_Push(s32, void *, u32, u32);
-extern s32 func_020836e8(u32, void *);
+extern s32 GraphicsTransferQueue_ContainsTransfer(u32, void *);
 extern s32 func_020859f0(s32, s32, s32);
 extern void func_02085a18(s32, s32, s32, u8 *, u8 *, u8 *);
 extern void func_020a169c(void *, u32, u32, s32);
@@ -112,34 +112,34 @@ void func_020e72e0(A *a)
     char *nm = data_0211e26c;
     switch (a->f8->f10) {
     case 0:
-        hs[0] = func_0201fce4(g, nm, 0, 1);
-        hs[1] = func_0201fce4(g, nm, 1, 1);
-        hs[2] = func_0201fce4(g, nm, 2, 1);
+        hs[0] = FileEntry_OpenPacked(g, nm, 0, 1);
+        hs[1] = FileEntry_OpenPacked(g, nm, 1, 1);
+        hs[2] = FileEntry_OpenPacked(g, nm, 2, 1);
         break;
     case 1:
-        hs[0] = func_0201fce4(g, nm, 3, 1);
-        hs[1] = func_0201fce4(g, nm, 4, 1);
-        hs[2] = func_0201fce4(g, nm, 5, 1);
+        hs[0] = FileEntry_OpenPacked(g, nm, 3, 1);
+        hs[1] = FileEntry_OpenPacked(g, nm, 4, 1);
+        hs[2] = FileEntry_OpenPacked(g, nm, 5, 1);
         break;
     case 2:
-        hs[0] = func_0201fce4(g, nm, 6, 1);
-        hs[1] = func_0201fce4(g, nm, 7, 1);
-        hs[2] = func_0201fce4(g, nm, 8, 1);
+        hs[0] = FileEntry_OpenPacked(g, nm, 6, 1);
+        hs[1] = FileEntry_OpenPacked(g, nm, 7, 1);
+        hs[2] = FileEntry_OpenPacked(g, nm, 8, 1);
         break;
     case 3:
-        hs[0] = func_0201fce4(g, nm, 9, 1);
-        hs[1] = func_0201fce4(g, nm, 10, 1);
-        hs[2] = func_0201fce4(g, nm, 11, 1);
+        hs[0] = FileEntry_OpenPacked(g, nm, 9, 1);
+        hs[1] = FileEntry_OpenPacked(g, nm, 10, 1);
+        hs[2] = FileEntry_OpenPacked(g, nm, 11, 1);
         break;
     case 4:
-        hs[0] = func_0201fce4(g, nm, 12, 1);
-        hs[1] = func_0201fce4(g, nm, 13, 1);
-        hs[2] = func_0201fce4(g, nm, 14, 1);
+        hs[0] = FileEntry_OpenPacked(g, nm, 12, 1);
+        hs[1] = FileEntry_OpenPacked(g, nm, 13, 1);
+        hs[2] = FileEntry_OpenPacked(g, nm, 14, 1);
         break;
     case 5:
-        hs[0] = func_0201fce4(g, nm, 15, 1);
-        hs[1] = func_0201fce4(g, nm, 16, 1);
-        hs[2] = func_0201fce4(g, nm, 17, 1);
+        hs[0] = FileEntry_OpenPacked(g, nm, 15, 1);
+        hs[1] = FileEntry_OpenPacked(g, nm, 16, 1);
+        hs[2] = FileEntry_OpenPacked(g, nm, 17, 1);
         break;
     }
     i = 0;
@@ -189,7 +189,7 @@ c3:
     a->f8->b8_1 = 1;
     if (func_02087e5c() != 0 && a->f8->b8_0 == 0) {
         P *pe = UiTexture_FindByName(data_0211e288);
-        pal = func_020a37dc(pe, 0);
+        pal = UiTexture_GetPaletteAddress(pe, 0);
         n = *(u16 *)((u8 *)pe + 0x12);
         buf = Mem_AllocSigned(5, n);
         TransferQueue_Push(0x24, buf, pal + 0x6894000, n);
@@ -197,7 +197,7 @@ c3:
     bw:
         a->fc(1);
     cw:
-        if (func_020836e8(pal + 0x6894000, buf) != 0) goto bw;
+        if (GraphicsTransferQueue_ContainsTransfer(pal + 0x6894000, buf) != 0) goto bw;
         i = 0;
         goto c4;
     b4:
@@ -233,7 +233,7 @@ bl:
             b6 = t->b6;
             b11 = t->b11;
             w38 = t->w38;
-            v = func_020a37dc(t, 0);
+            v = UiTexture_GetPaletteAddress(t, 0);
             func_020e71b0(a->f8);
             if (a->f8->b8_0 == 0) {
                 if (Map_IsInitialized() != 0) Map_GetViewPosition(&L.x3e, &L.y3c);

@@ -13,7 +13,7 @@ typedef struct {
     s8 f6e;
 } O;
 extern O *data_02128f3c;
-extern void *func_02030338(s32, s32);
+extern void *Mem_AllocTailByCategory(s32, s32);
 extern void func_0203a21c(void *, void *, s32, s32);
 extern s32 func_0203a254(void *, s32);
 extern void func_0203a24c(void *);
@@ -28,7 +28,7 @@ void func_02039ce8(O *o, void *p, s32 r)
     goto cond;
 body:
     if (o->a[i] == 0) {
-        o->a[i] = func_02030338(0x10, 0);
+        o->a[i] = Mem_AllocTailByCategory(0x10, 0);
         if (r == -1) {
             if (o->b0 == 0) r = 0;
         }

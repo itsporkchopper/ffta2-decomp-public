@@ -21,14 +21,14 @@ typedef struct {
 
 extern S gSndPlayers[];
 
-extern u32 func_0201fce4(u32, u32, u32, u32);
+extern u32 FileEntry_OpenPacked(u32, u32, u32, u32);
 extern s32 FileEntry_GetSize(u32);
 extern void FileEntry_Close(u32);
 extern S *func_02042080(u32, u32);
 
 S *func_0204222c(u32 a, u32 b, u32 c, u32 d)
 {
-    u32 r = func_0201fce4(a, b, c, 1);
+    u32 r = FileEntry_OpenPacked(a, b, c, 1);
     if (FileEntry_GetSize(r) == 0) {
         FileEntry_Close(r);
         return 0;

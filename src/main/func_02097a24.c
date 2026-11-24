@@ -3,7 +3,7 @@
 typedef struct { u8 pad[0xa]; u16 h; } O;
 extern s32 func_020cbab8(void);
 extern u32 func_02096a58(s32);
-extern u8 *func_020bd280(void);
+extern u8 *UnitRoster_GetArray(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u32 Unit_GetProperty(void *, s32);
 extern void func_0208a780(void *, void *, s32, s32, void *);
@@ -39,7 +39,7 @@ s32 func_02097a24(void)
         return n;
     }
     key = func_02096a58(0) & 0xff;
-    q = func_020bd280();
+    q = UnitRoster_GetArray();
     MI_CpuFill8(arr, 0, 0x30);
     i = 0;
     goto c1;

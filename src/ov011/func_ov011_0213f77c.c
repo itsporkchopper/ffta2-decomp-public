@@ -33,23 +33,23 @@ extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetPressed(void);
 extern s32 func_ov011_0213ea98(Self *, u32);
 extern s32 func_0208ac10(void);
-extern s32 func_020e115c(void);
-extern s32 func_020e1190(void);
+extern s32 HelpWindow_IsClosed(void);
+extern s32 HelpWindow_IsReady(void);
 extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
-extern void func_020a2ae8(s32);
-extern void func_020e10c8(void);
+extern void Sound_PlayMenuEffect(s32);
+extern void HelpWindow_RequestClose(void);
 extern void func_020e02b8(s32);
 extern void UiTextPanel_HideById(s32);
 extern void func_020a0670(s32);
 extern void Obj_RequestCloseById(s32);
-extern s32 func_02053aa8(s32);
-extern s32 func_0205395c(s32);
+extern s32 Obj_GetSelectedItemById(s32);
+extern s32 Obj_IsCurrentById(s32);
 extern void Obj_ClearCurrentById(s32);
 extern s32 SaveData_GetFlag(s32);
 extern void SaveData_SetFlag(s32, s32);
 extern void func_020a0798(s32);
-extern void func_020e0bfc(s32, s32);
+extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 Unit_GetProperty(u32, s32);
 extern void func_ov011_0213dc54(Self *);
 extern void Msg_LoadGroup(s32, s32, s32);
@@ -70,7 +70,7 @@ s32 func_ov011_0213f77c(Self *self) {
         r4 = func_ov011_0213ea98(self, (u16)(Pad_GetRepeat() & 0x300));
         if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 6) {
             if (r4 == 0xb) {
-                if (func_020e115c() != 0 || func_020e1190() != 0) {
+                if (HelpWindow_IsClosed() != 0 || HelpWindow_IsReady() != 0) {
                     r6 = Pad_GetPressed();
                     if (Touch_GetFlags() & 2) {
                         if (UiTextPanel_GetTouchStateById(0x23) == 3) {
@@ -79,14 +79,14 @@ s32 func_ov011_0213f77c(Self *self) {
                     }
                     if (r6 & 0x400) {
                         if (self->f8) {
-                            func_020a2ae8(10);
+                            Sound_PlayMenuEffect(10);
                         } else {
-                            func_020a2ae8(1);
+                            Sound_PlayMenuEffect(1);
                             self->h5ee = 0x12;
                             self->w5f4 = -1;
                             self->w5f8 = -1;
                             self->w5fc = -1;
-                            func_020e10c8();
+                            HelpWindow_RequestClose();
                             func_020e02b8(0);
                             UiTextPanel_HideById(0x26);
                             UiTextPanel_HideById(0x23);
@@ -99,9 +99,9 @@ s32 func_ov011_0213f77c(Self *self) {
         }
         return r4;
     case 7:
-        if (func_020e1190() != 0 || func_020e115c() != 0) {
-            self->h5ee = func_02053aa8(self->hcc);
-            if (func_0205395c(self->hcc) != 0) {
+        if (HelpWindow_IsReady() != 0 || HelpWindow_IsClosed() != 0) {
+            self->h5ee = Obj_GetSelectedItemById(self->hcc);
+            if (Obj_IsCurrentById(self->hcc) != 0) {
                 Obj_ClearCurrentById(self->hcc);
             }
             switch (self->h5ee) {
@@ -111,10 +111,10 @@ s32 func_ov011_0213f77c(Self *self) {
                     self->h5f0 = 0xcb7f;
                     SaveData_SetFlag(0x46, 1);
                     self->b602 = 0x1b;
-                    func_020a2ae8(1);
+                    Sound_PlayMenuEffect(1);
                     func_020a0798(0);
-                    func_020e0bfc(0x23, 0);
-                    func_020e10c8();
+                    UiTextPanel_SetNormalBrightnessById(0x23, 0);
+                    HelpWindow_RequestClose();
                     return 0x19;
                 }
                 break;
@@ -148,47 +148,47 @@ s32 func_ov011_0213f77c(Self *self) {
                 self->f0 = 0;
             }
             if (!self->f0) {
-                func_020e10c8();
+                HelpWindow_RequestClose();
             }
             UiTextPanel_HideById(0x26);
             UiTextPanel_HideById(0x23);
-            func_020a2ae8(1);
+            Sound_PlayMenuEffect(1);
             Obj_RequestCloseById(self->hcc);
         }
         break;
     case 8:
-        if (func_020e1190() != 0 || func_020e115c() != 0) {
-            self->h5ee = func_02053aa8(self->hcc);
+        if (HelpWindow_IsReady() != 0 || HelpWindow_IsClosed() != 0) {
+            self->h5ee = Obj_GetSelectedItemById(self->hcc);
             switch (self->h5ee) {
             case 3:
             case 5:
             case 6:
                 if (chk(*self->p6c, 8, 0x200)) {
-                    if (func_0205395c(self->hcc) != 0) {
+                    if (Obj_IsCurrentById(self->hcc) != 0) {
                         Obj_ClearCurrentById(self->hcc);
                     }
-                    func_020e10c8();
+                    HelpWindow_RequestClose();
                     return 0xc;
                 }
                 break;
             }
-            func_020a2ae8(10);
+            Sound_PlayMenuEffect(10);
         }
         break;
     case 9:
-        if (func_020e1190() != 0 || func_020e115c() != 0) {
+        if (HelpWindow_IsReady() != 0 || HelpWindow_IsClosed() != 0) {
             self->h5ee = 0;
             if (!self->f5) {
-                func_020a2ae8(10);
+                Sound_PlayMenuEffect(10);
             } else {
-                func_020a2ae8(4);
+                Sound_PlayMenuEffect(4);
                 Obj_RequestCloseById(self->hcc);
-                func_020e10c8();
+                HelpWindow_RequestClose();
                 self->f0 = 0;
                 if (func_0208ac10() == 0 || func_0208ac10() == 4) {
                     func_ov011_0213d3b8(self, 1);
                 }
-                if (func_0205395c(self->hcc) != 0) {
+                if (Obj_IsCurrentById(self->hcc) != 0) {
                     Obj_ClearCurrentById(self->hcc);
                 }
                 if (func_0208ac10() != 3 && func_0208ac10() != 6) {

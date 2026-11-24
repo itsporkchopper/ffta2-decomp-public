@@ -23,7 +23,7 @@ typedef struct O {
 } O;
 
 extern W *UiElement_FindById(void *, u32);
-extern void func_020b02dc(W *, void *, u32);
+extern void UiText_SetString(W *, void *, u32);
 
 s32 func_ov012_02135a10(O *o, void *sub, s32 unused, s32 i)
 {
@@ -42,7 +42,7 @@ s32 func_ov012_02135a10(O *o, void *sub, s32 unused, s32 i)
         p = 0;
     }
     if (o->f1) {
-        func_020b02dc(c, p, 0);
+        UiText_SetString(c, p, 0);
         if (i == o->b86 - 1) o->f1 = 0;
     } else {
         c->w20 = (u32)p;

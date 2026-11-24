@@ -13,15 +13,15 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 UiTexture_FindByName(const char *s);
 extern void UiTexture_GetOrLoad(u32 a, const char *b, u32 c, u32 d);
 extern s32 func_020a3f2c();
-extern void func_020a2d04();
+extern void UiTexture_Release();
 extern void func_020916d0();
 extern u32 func_02093c0c(void);
 extern u32 func_02093c1c(void);
 extern void func_02085078(u32 a, u32 b, u32 c, void *d);
-extern u32 func_02054da8(void *a, void *b);
+extern u32 Obj_CreateMessageWindow(void *a, void *b);
 extern void Obj_RequestOpenById();
 extern s32 Obj_GetStateById(u32 a);
-extern void func_02053a58(u32 a);
+extern void Obj_GetChoiceIndexById(u32 a);
 extern void Obj_DestroyById(void *p);
 extern void func_020991a8(S *s);
 void func_0209a114(S *s)
@@ -66,7 +66,7 @@ void func_0209a114(S *s)
         w.f12 = (s8)o->f14 + 0x10;
         t = func_02093c0c();
         func_02085078(t, func_02093c1c(), o->f10, b);
-        o->f8 = func_02054da8(&w, b);
+        o->f8 = Obj_CreateMessageWindow(&w, b);
         Obj_RequestOpenById();
         o->fd = 2;
         break;
@@ -74,7 +74,7 @@ void func_0209a114(S *s)
     case 2:
         switch (Obj_GetStateById(o->f8)) {
         case 5:
-            func_02053a58(o->f8);
+            Obj_GetChoiceIndexById(o->f8);
             func_020916d0();
             Obj_DestroyById(&o->f8);
             break;
@@ -84,7 +84,7 @@ void func_0209a114(S *s)
     case 4:
         if (o->f19 != 0) {
             UiTexture_FindByName(data_0211cec0);
-            func_020a2d04();
+            UiTexture_Release();
         }
         func_020991a8(s);
         break;

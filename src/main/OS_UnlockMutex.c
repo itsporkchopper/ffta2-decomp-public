@@ -8,7 +8,7 @@ extern struct { u32 w0; T *cur; } data_0211e9c8;
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern void OS_WakeupThread(void *);
-extern void func_02007ab4(T *, M *);
+extern void OSi_DequeueItem(T *, M *);
 
 void OS_UnlockMutex(M *m)
 {
@@ -17,7 +17,7 @@ void OS_UnlockMutex(M *m)
 
     if (m->owner == t) {
         if (--m->count == 0) {
-            func_02007ab4(t, m);
+            OSi_DequeueItem(t, m);
             m->owner = 0;
             OS_WakeupThread(m);
         }

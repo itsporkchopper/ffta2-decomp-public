@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct O { u8 pad0[0x300]; s16 pad300[0x54 / 2]; s16 ids[3]; } O;
-extern void func_0204c884(s32 id);
+extern void TextObject_DestroyById(s32 id);
 
 void func_0204fde0(O *o)
 {
@@ -9,7 +9,7 @@ void func_0204fde0(O *o)
     goto cond;
 body:
     if (o->ids[i] != -1) {
-        func_0204c884(o->ids[i]);
+        TextObject_DestroyById(o->ids[i]);
         o->ids[i] = -1;
     }
     i++;

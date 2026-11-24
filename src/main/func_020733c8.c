@@ -36,7 +36,7 @@ extern s32 Pad_GetPressed(void);
 extern s32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(s32 h, u32 x, u32 y, s32 z);
-extern void func_020a2ae8(s32 a);
+extern void Sound_PlayMenuEffect(s32 a);
 extern void func_020479fc(s32 a, s32 b);
 extern void *func_0205d784(void *a, u32 b, u32 c);
 extern s32 UnitActor_GetUnit(void *a);
@@ -208,7 +208,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
                     s32 b = (wp->f8 == 2);
                 func_02072e3c(g, obj, arr138[i9], wp->f0, flag30, (u8)(P->h30 / 32), (u8)(P->h34 / 32), p6, p7, p9, b, a, buf88, t40);
                 }
-                func_020a2ae8(6);
+                Sound_PlayMenuEffect(6);
                 if (func_02047068(wp->f0) == 0) {
                     func_020e035c(s60, s5e);
                 }
@@ -221,7 +221,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
                     s32 b = (wp->f8 == 2);
                 func_02072e3c(g, obj, arr138[i9], wp->f0, flag30, (u8)(P->h30 / 32), (u8)(P->h34 / 32), p6, p7, p9, b, a, buf88, t40);
                 }
-                func_020a2ae8(6);
+                Sound_PlayMenuEffect(6);
                 if (func_02047068(wp->f0) == 0) {
                     func_020e035c(s60, s5e);
                 }
@@ -230,9 +230,9 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
 L3c50:
         if (r10 & 2) {
             if (wp->f8 == 4) {
-                func_020a2ae8(0xa);
+                Sound_PlayMenuEffect(0xa);
             } else {
-                func_020a2ae8(4);
+                Sound_PlayMenuEffect(4);
                 func_02072a50(arr138, cnt44, 0);
                 ((Hd *)(g + 0xc000))->p->f(1);
                 func_020727a0(p11, wp->f0, irq);
@@ -274,9 +274,9 @@ L3c50:
             }
             if (func_020c37a8(p11) != 0) r10 = 1;
             if (r10 == 0) {
-                func_020a2ae8(0xa);
+                Sound_PlayMenuEffect(0xa);
             } else {
-                func_020a2ae8(1);
+                Sound_PlayMenuEffect(1);
                 func_020479fc(0, 0);
                 func_02072a50(arr138, cnt44, 0);
                 *(volatile u8 *)outp = p6;

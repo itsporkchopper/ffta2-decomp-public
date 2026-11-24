@@ -18,7 +18,7 @@ typedef struct {
     S *f24;
 } G;
 
-extern G data_02131644;
+extern G gUiWindows;
 extern void func_020dd2a0(E *e);
 
 #pragma opt_strength_reduction off
@@ -27,13 +27,13 @@ void func_020dd2e4(u32 id)
     s32 i;
     E *e;
 
-    if (data_02131644.f24 == 0) {
+    if (gUiWindows.f24 == 0) {
         return;
     }
     i = 0;
     goto c;
 b:
-    e = &data_02131644.f24->e[i];
+    e = &gUiWindows.f24->e[i];
     if (id == e->f0) goto d;
     i++;
 c:

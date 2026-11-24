@@ -27,20 +27,20 @@ typedef struct {
 } Self;
 
 extern void func_02111634(u32);
-extern void func_020e0bfc(s32, s32);
-extern s32 func_020e115c(void);
+extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
+extern s32 HelpWindow_IsClosed(void);
 extern void func_ov011_0213dcd8(Big *, s32, u32, s32, s32);
 
 void func_ov011_0213b5b8(Self *self, Msg *msg) {
     u32 c = (u16)(u16)self->p218[msg->w8].id;
     s32 five = 1;
     func_02111634(c);
-    func_020e0bfc(0x24, c != 0 ? five : 0);
+    UiTextPanel_SetNormalBrightnessById(0x24, c != 0 ? five : 0);
     if (msg->w4 != 0x8003) {
         five = 0;
     }
     if (self->p84->f0) {
-        if (func_020e115c() != 0) {
+        if (HelpWindow_IsClosed() != 0) {
             five = 1;
         }
     }

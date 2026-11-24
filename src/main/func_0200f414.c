@@ -6,7 +6,7 @@ extern u8 data_02121140[];
 extern void MIi_CpuClearFast(u32, u32 *, u32);
 extern void DC_FlushRange(u32 *, u32);
 extern void MI_CpuCopy8(u32, u32, u32);
-extern void func_02007034(u32 *, void *, u32, u8 *, u32, u32);
+extern void OS_CreateThread(u32 *, void *, u32, u8 *, u32, u32);
 extern void OS_WakeupThreadDirect(u32 *);
 extern void PXI_SetFifoRecvCallback(u32, void *);
 extern void func_0201048c(void);
@@ -35,7 +35,7 @@ void func_0200f414(void) {
     g->f10 = 0;
     g->f110 = 0;
     g->f10c = 0;
-    func_02007034(g->o44, func_0201048c, 0, data_02121140, 0x400, g->f108);
+    OS_CreateThread(g->o44, func_0201048c, 0, data_02121140, 0x400, g->f108);
     OS_WakeupThreadDirect(g->o44);
     PXI_SetFifoRecvCallback(0xb, func_02010458);
     if (!isNormal()) {

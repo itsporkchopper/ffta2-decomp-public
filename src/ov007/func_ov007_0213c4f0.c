@@ -35,7 +35,7 @@ extern u32 data_02131b88;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_020e6010(void *p);
 extern void func_020e5354(void);
-extern void func_020a2ae8(u32);
+extern void Sound_PlayMenuEffect(u32);
 extern u32 func_020f4f30(u32);
 
 void func_ov007_0213c4f0(O *o, u32 k)
@@ -74,6 +74,6 @@ void func_ov007_0213c4f0(O *o, u32 k)
     s.g0 = 1;
     o->ff8 = func_020e6010(&s);
     func_020e5354();
-    func_020a2ae8(1);
+    Sound_PlayMenuEffect(1);
     o->fd2 = 0;
 }

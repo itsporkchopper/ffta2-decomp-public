@@ -32,8 +32,8 @@ typedef struct {
 
 extern void func_020b491c(void *, s32, s32);
 extern Sub *UiElement_FindById(void *, s32);
-extern void func_020b02dc(void *, u32, s32);
-extern s32 func_020a4e88(s32);
+extern void UiText_SetString(void *, u32, s32);
+extern s32 UiColor_Get(s32);
 extern void func_020b0460(void *, s32);
 extern void UiElement_SetVisibleWithChildren(void *, s32);
 extern void func_020afcdc(void *, s32);
@@ -48,16 +48,16 @@ s32 func_ov011_0213b710(Self *self, void *cont, s32 a, s32 idx) {
     }
     func_020b491c(self->o, a, idx);
     p = UiElement_FindById(cont, 5);
-    func_020b02dc(p, it->w0, 0);
+    UiText_SetString(p, it->w0, 0);
     if (!it->f25 && !it->f27) {
         p->f27 = 1;
     } else {
         p->f27 = 0;
     }
     if (!it->f25 && it->f27) {
-        func_020b0460(p, func_020a4e88(0x2a));
+        func_020b0460(p, UiColor_Get(0x2a));
     } else {
-        func_020b0460(p, func_020a4e88(0));
+        func_020b0460(p, UiColor_Get(0));
     }
     p = UiElement_FindById(cont, 8);
     UiElement_SetVisibleWithChildren(p, (u8)flag);

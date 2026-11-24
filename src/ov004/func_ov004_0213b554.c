@@ -43,9 +43,9 @@ typedef struct {
 
 extern Glob gAuction;
 extern void *UiElement_FindById(void *, s32);
-extern void func_020b020c(void *, u16, s32);
+extern void UiText_SetMessage(void *, u16, s32);
 extern u16 *func_020e89a0(void);
-extern void func_020afc78(void *, s32, s32);
+extern void UiNumber_SetValue(void *, s32, s32);
 extern s32 _s32_div_f(s32, s32);
 extern void UiImage_SetTextureRectIndex(void *, u8);
 
@@ -61,7 +61,7 @@ s32 func_ov004_0213b554(void *unused, void *a, s32 unused2, s32 idx)
     Item *it13;
 
     it = UiElement_FindById(a, 0);
-    func_020b020c(it, (u16)((u32)idx + 0x1bd8), 0);
+    UiText_SetMessage(it, (u16)((u32)idx + 0x1bd8), 0);
     it->f22 = *(u32 *)((u8 *)gAuction.ctx + 0x8ef0) & 1;
     v = 0;
     tbl = func_020e89a0();
@@ -77,7 +77,7 @@ s32 func_ov004_0213b554(void *unused, void *a, s32 unused2, s32 idx)
     case 8: v = tbl[8]; break;
     case 9: v = tbl[9]; break;
     }
-    func_020afc78(UiElement_FindById(a, 1), 0, v);
+    UiNumber_SetValue(UiElement_FindById(a, 1), 0, v);
     i11 = UiElement_FindById(a, 0xb);
     w = i11->sub->fc;
     if ((s32)v >= limits[idx * 4]) {

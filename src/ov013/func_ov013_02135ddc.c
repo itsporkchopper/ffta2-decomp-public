@@ -32,7 +32,7 @@ extern void func_0200ab20(void);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
 extern void DC_InvalidateRange(void *p, u32 n);
 extern void MI_DmaFill32(u32 a, void *b, s32 c, u32 d);
-extern void func_02007760(void *a, void *b, s32 c);
+extern void OS_InitMessageQueue(void *a, void *b, s32 c);
 extern void DC_StoreRange(void *p, u32 n);
 extern void OS_SendMessage(void *a, void *b, s32 c);
 extern void PXI_SetFifoRecvCallback(s32 a, void *f);
@@ -89,7 +89,7 @@ b1:
     i++;
 c1:
     if (i < 16) goto b1;
-    func_02007760(data_ov013_0213f5c8, data_ov013_0213f5e8, 10);
+    OS_InitMessageQueue(data_ov013_0213f5c8, data_ov013_0213f5e8, 10);
     i = 0;
     goto c2;
 b2:

@@ -39,7 +39,7 @@ extern u8 data_ov008_02139ba0[];
 extern R *func_020cb60c(u32 v);
 extern u16 *ItemRecipe_GetData(s32 v);
 extern void func_020a2b54(u32 v);
-extern void func_020a2ae8(u32 v);
+extern void Sound_PlayMenuEffect(u32 v);
 extern void func_020a2b30(u32 v);
 extern void func_0210cdcc(u32 a, u32 b, u32 c);
 extern void func_02102d6c(void *a, u32 b, s32 c, s32 d, u32 e, void *f, u32 g);
@@ -81,7 +81,7 @@ void func_ov008_02137bdc(u32 a0, u32 a1)
             func_020a2b54(1);
             func_0210cdcc(a0, id, 0);
         } else {
-            func_020a2ae8(10);
+            Sound_PlayMenuEffect(10);
         }
     } else {
         func_020a2b54(0);

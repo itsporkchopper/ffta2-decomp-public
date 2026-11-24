@@ -17,7 +17,7 @@ typedef struct {
 extern struct { u32 f0; u32 f4_unused; Q *f8; } data_02132410;
 extern s32 func_02108524(u16 *out, s32 type);
 extern void func_020b37c4(W *w, s32 a, u32 b, u32 c);
-extern u32 func_020b3968(W *w);
+extern u32 UiList_GetVisibleRowCount(W *w);
 extern void func_020b3be0(W *w, s32 a, u32 b, u32 c);
 extern void func_0211213c(u32 a);
 
@@ -41,9 +41,9 @@ void func_02108730(O *o, s32 row, s32 flag)
         }
     }
     cnt = data_02132410.f8->ba08;
-    if (v > (s32)(cnt - func_020b3968(o->f88))) {
+    if (v > (s32)(cnt - UiList_GetVisibleRowCount(o->f88))) {
         cnt = data_02132410.f8->ba08;
-        v = cnt - func_020b3968(o->f88);
+        v = cnt - UiList_GetVisibleRowCount(o->f88);
     }
     if (data_02132410.f8->ba09 >= cnt) {
         data_02132410.f8->ba09 = cnt - 1;

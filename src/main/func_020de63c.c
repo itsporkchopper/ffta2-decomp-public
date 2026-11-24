@@ -58,7 +58,7 @@ typedef struct Obj {
     s32 f88_19 : 1;
 } Obj;
 
-extern Gl data_02131644;
+extern Gl gUiWindows;
 extern void *data_0212f280;
 extern const u16 data_0211b078[];
 
@@ -85,16 +85,16 @@ void func_020de63c(Obj *o, u8 a1, P *p)
     if (o->f88_19 == 0) {
         t = rec->f4;
         o->f1c = t;
-        o->f1c = t + *(s16 *)(data_02131644.f14 + o->f86 * 4 + 0x7c);
+        o->f1c = t + *(s16 *)(gUiWindows.f14 + o->f86 * 4 + 0x7c);
         o->f1e = rec->f6 - rec->fa * a1;
-        o->f1e = o->f1e + *(s16 *)(data_02131644.f14 + o->f86 * 4 + 0x7e);
+        o->f1e = o->f1e + *(s16 *)(gUiWindows.f14 + o->f86 * 4 + 0x7e);
     } else {
         t = rec->f4;
         o->f1c = t;
-        o->f1c = t + ((Ent *)data_02131644.f14)->f84;
+        o->f1c = t + ((Ent *)gUiWindows.f14)->f84;
         t = rec->f6;
         o->f1e = t;
-        o->f1e = t + ((Ent *)data_02131644.f14)->f86;
+        o->f1e = t + ((Ent *)gUiWindows.f14)->f86;
     }
     if (o->f88_19 == 0 && p->f20 != 0) {
         m = 0;

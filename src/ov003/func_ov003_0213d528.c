@@ -104,8 +104,8 @@ extern u32 func_ov003_0213a300(Self *, u8 *, u8 *, s32, s32, s32);
 extern void func_ov003_02133760(s32);
 extern void func_ov003_02133740(s32);
 extern void *UiElement_FindById(void *, s32);
-extern void func_020b02dc(void *, s32, s32);
-extern void func_020b039c(void *);
+extern void UiText_SetString(void *, s32, s32);
+extern void UiText_Clear(void *);
 extern void func_ov003_02134eb0(Self *, s32);
 
 void func_ov003_0213d528(Self *self0, s32 a1)
@@ -320,17 +320,17 @@ done:
     {
         void *p;
         p = UiElement_FindById(gWorldMap->f164 + 0x24, 0xb);
-        func_020b02dc(p, 0, 0);
-        func_020b039c(p);
+        UiText_SetString(p, 0, 0);
+        UiText_Clear(p);
         p = UiElement_FindById(gWorldMap->f164 + 0x24, 0xe);
-        func_020b02dc(p, 0, 0);
-        func_020b039c(p);
+        UiText_SetString(p, 0, 0);
+        UiText_Clear(p);
         p = UiElement_FindById(gWorldMap->f164 + 0x24, 0xf);
-        func_020b02dc(p, 0, 0);
-        func_020b039c(p);
+        UiText_SetString(p, 0, 0);
+        UiText_Clear(p);
         p = UiElement_FindById(gWorldMap->f164 + 0x24, 0x10);
-        func_020b02dc(p, 0, 0);
-        func_020b039c(p);
+        UiText_SetString(p, 0, 0);
+        UiText_Clear(p);
     }
     WorldMap_PlaySound(0x8002);
     SaveData_SetByteVariable(0x14, 0);

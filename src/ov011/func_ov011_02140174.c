@@ -58,8 +58,8 @@ extern s32 func_ov011_0213dc90(G *);
 extern s32 func_ov011_0213e4cc(G *);
 extern s32 func_ov011_0213f77c(G *);
 extern s32 func_ov011_0213fe90(G *, s32, s32, s32);
-extern s32 func_020e0cf0(s32);
-extern s32 func_020e113c(void);
+extern s32 UiTextPanel_GetStateById(s32);
+extern s32 HelpWindow_IsCreated(void);
 extern void func_ov011_0213d2fc(G *);
 extern s32 func_ov011_0213d340(G *);
 extern void func_ov011_0213ead8(G *);
@@ -165,7 +165,7 @@ void func_ov011_02140174(Self *self) {
         self->st = func_ov011_0213fe90(g, self->st, 0x10, 0);
         break;
     case 18:
-        r = func_020e0cf0(0x20);
+        r = UiTextPanel_GetStateById(0x20);
         if (r == 0 || r >= 5) {
             if (g->p6c != g->p70) {
                 g->p6c = g->p70;
@@ -176,7 +176,7 @@ void func_ov011_02140174(Self *self) {
         }
         break;
     case 19:
-        if (func_020e113c() == 0) {
+        if (HelpWindow_IsCreated() == 0) {
             func_ov011_0213dc54(g);
             func_ov011_0213d2fc(g);
             self->st = 0x14;

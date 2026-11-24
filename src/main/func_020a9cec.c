@@ -10,7 +10,7 @@ extern s32 MenuGraphics_FinishResourceLoad(void *);
 extern void func_02101df8(void *);
 extern s32 func_02101f58(void *);
 extern void func_021020b0(void *, s32);
-extern s32 func_021022bc(void *);
+extern s32 MenuGraphics_FinishTilemapLoad(void *);
 extern void func_0210241c(void *, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void func_021025a8(void *, s32, s32);
@@ -31,14 +31,14 @@ s32 func_020a9cec(void)
     if (func_02101f58(data_02130eac) == 0) r = 0;
     else func_021020b0(data_02130eac, 0);
     if (data_02130174.f14 != 0xc && data_02130174.f14 != 0xd) {
-        if (func_021022bc(data_02130e34) == 0) r = 0;
+        if (MenuGraphics_FinishTilemapLoad(data_02130e34) == 0) r = 0;
         else func_0210241c(data_02130e34, 0);
-        if (func_021022bc(data_02130e84) == 0) r = 0;
+        if (MenuGraphics_FinishTilemapLoad(data_02130e84) == 0) r = 0;
     } else {
-        if (func_021022bc(data_02130e84) == 0) r = 0;
+        if (MenuGraphics_FinishTilemapLoad(data_02130e84) == 0) r = 0;
         else func_0210241c(data_02130e84, 0);
     }
-    if (func_021022bc(&data_02130e5c) != 0) {
+    if (MenuGraphics_FinishTilemapLoad(&data_02130e5c) != 0) {
         if (data_02130e5c.f18 != 0) {
             MI_CpuCopy8(data_02130e5c.f18, data_0213038c, 0x180);
             MI_CpuCopy8(data_02130e5c.f18 + 0x1c0, data_0213028c, 0x100);

@@ -1,12 +1,12 @@
 #include "types.h"
 typedef struct { u8 p[0xac]; s32 fac; u8 b0, b1, b2; } S;
 typedef struct { u8 p[0x24]; s32 f24, f28, f2c; u16 h30; } M;
-extern void func_02000d4c(void);
+extern void MTX_Identity33_(void);
 extern void MTX_Scale33_(void *, s32, s32, s32);
 extern u16 func_020d7034(void *);
 void func_0208c688(M *m, S *s)
 {
-    func_02000d4c();
+    MTX_Identity33_();
     MTX_Scale33_(m, 0x1000, 0x1000, 0x80000);
     m->f24 = 0;
     m->f28 = 0;

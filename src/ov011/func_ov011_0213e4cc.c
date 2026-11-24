@@ -26,7 +26,7 @@ typedef struct {
 extern void func_020a0798(s32);
 extern void func_020a0670(s32);
 extern s32 func_0208ac10(void);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern s32 func_ov011_0213dcd8(Self *, s32, s32, s32, s32);
 extern s32 Obj_GetStateById(s32);
 extern void Obj_RequestOpenById(s32);
@@ -54,7 +54,7 @@ s32 func_ov011_0213e4cc(Self *self) {
         func_020a0798(4);
         func_020a0670(0);
         if (func_0208ac10() == 5) {
-            func_020a2ae8(0xc);
+            Sound_PlayMenuEffect(0xc);
             self->h5ee = 0x14;
             return 0xf;
         }

@@ -1,13 +1,13 @@
 #include "types.h"
-extern void func_0201f558();
+extern void Scene_SetSubmode();
 extern void func_02093a8c();
 extern void func_02093e0c();
-extern void func_020d3a80();
+extern void EventScript_Enqueue();
 s32 func_02093c6c(s32 a)
 {
     s32 n;
     if (a == 10) {
-        func_0201f558(0);
+        Scene_SetSubmode(0);
         return 3;
     }
     if (a == 13) a = 10;
@@ -19,11 +19,11 @@ s32 func_02093c6c(s32 a)
     } else {
         func_02093e0c((u16)(n + 0x20));
     }
-    func_020d3a80(0);
+    EventScript_Enqueue(0);
     if (a == 12) {
-        func_0201f558(8);
+        Scene_SetSubmode(8);
     } else {
-        func_0201f558((u16)(n + 1));
+        Scene_SetSubmode((u16)(n + 1));
     }
     return 2;
 }

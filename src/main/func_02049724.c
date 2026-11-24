@@ -2,13 +2,13 @@
 typedef struct { u8 p[0xc]; void (*f)(u32); } O;
 typedef struct N { struct N *next; u8 p0[0xc]; u32 f10; u32 f14; u8 p1[4]; u8 type; } N;
 extern void func_02049b38(u32 a, u32 b, O *o);
-extern void func_02091a9c(u32 a);
+extern void Text_SetPrimaryArgument(u32 a);
 extern void func_020e0fa0(u32 a, u32 b);
 extern s32 func_020e0ff4(void);
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern void func_020922fc(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
 extern void func_0206ddd4(s32 a, s32 b, u32 c);
-extern s32 func_0206dd80(void);
+extern s32 Battle_GetCameraMoveState(void);
 extern void func_02049578(u32 a, O *o);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_QueueStateAnimationByUnit(u8 *p, u32 a, u32 b);
@@ -22,11 +22,11 @@ body:
         func_02049b38(0x90cf, 6, o);
         break;
     case 0:
-        func_02091a9c(*(u16 *)((u8 *)n + 0x10));
+        Text_SetPrimaryArgument(*(u16 *)((u8 *)n + 0x10));
         func_02049b38(0x9098, 5, o);
         break;
     case 1:
-        func_02091a9c(*(u16 *)((u8 *)n + 0x10));
+        Text_SetPrimaryArgument(*(u16 *)((u8 *)n + 0x10));
         func_02049b38(0x9099, 5, o);
         break;
     case 2: {
@@ -50,7 +50,7 @@ body:
         break;
     }
     case 5:
-        func_02091a9c(*(u16 *)((u8 *)n + 0x10));
+        Text_SetPrimaryArgument(*(u16 *)((u8 *)n + 0x10));
         func_02049b38(0x90ce, 5, o);
         break;
     case 6:
@@ -69,9 +69,9 @@ body:
         i = 1;
         goto c8;
     l8: o->f(i);
-    c8: if (func_0206dd80() != 0) goto l8;
+    c8: if (Battle_GetCameraMoveState() != 0) goto l8;
         func_02049578(n->f10, o);
-        func_02091a9c(*(u16 *)((u8 *)n + 0x14));
+        Text_SetPrimaryArgument(*(u16 *)((u8 *)n + 0x14));
         func_02049b38(0x90e6, 5, o);
         UnitActor_QueueStateAnimationByUnit(Battle_GetContext() + 0x9db8, n->f10, 0);
         i = 1;
@@ -81,7 +81,7 @@ body:
         break;
     }
     case 9:
-        func_02091a9c(*(u16 *)((u8 *)n + 0x10));
+        Text_SetPrimaryArgument(*(u16 *)((u8 *)n + 0x10));
         func_02049b38(0x90e7, 5, o);
         break;
     }

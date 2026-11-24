@@ -6,8 +6,8 @@ typedef struct O { u8 pad[0x7c]; P *p; } O;
 extern B *func_020e89a0(void);
 extern void *UiElement_FindById(void *, s32);
 extern void *Msg_GetString(u16, s32, s32 *);
-extern void func_020b02dc(void *, void *, s32);
-extern void *func_0204b328(void *);
+extern void UiText_SetString(void *, void *, s32);
+extern void *Text_GetNextSegment(void *);
 
 void func_ov005_02137504(O *o)
 {
@@ -52,8 +52,8 @@ void func_ov005_02137504(O *o)
     i = 0;
     goto c;
 b:
-    func_020b02dc(w[i], h, out);
-    if (h != 0) h = func_0204b328(h);
+    UiText_SetString(w[i], h, out);
+    if (h != 0) h = Text_GetNextSegment(h);
     i++;
 c:
     if (i < 3) goto b;

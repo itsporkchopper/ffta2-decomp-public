@@ -15,7 +15,7 @@ extern void func_020d6c9c(u32 v);
 extern s32 func_02048b6c(u32 v);
 extern void func_02024750(void *a, s32 b, u32 c, void *d, u32 e, u32 f);
 extern s32 func_0207d4b4(u32 v);
-extern void func_020a2b0c(u32 v);
+extern void Sound_PlayBattleEffect(u32 v);
 extern s32 func_02048b24(u32 v);
 extern s32 func_02048b50(u32 v);
 
@@ -38,13 +38,13 @@ void func_0207d6ec(O *o, u32 b, u8 c, T *t) {
     func_02024750(v->f0, func_02048b6c(o->f20) != 0 ? 6 : 4, b, &c, 1, 0);
     if (o->f0c->f12_3 != 0) return;
     if (func_0207d4b4(o->f20) == 0) {
-        func_020a2b0c(v->f8);
+        Sound_PlayBattleEffect(v->f8);
         return;
     }
     if (func_02048b24(o->f20) != 0) {
-        func_020a2b0c(0x22);
+        Sound_PlayBattleEffect(0x22);
         return;
     }
     if (func_02048b50(o->f20) == 0) return;
-    func_020a2b0c(0x12);
+    Sound_PlayBattleEffect(0x12);
 }

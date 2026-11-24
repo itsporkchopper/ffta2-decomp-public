@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 *func_020bca88(void);
+extern u32 *Battle_GetUnitTable(void);
 extern u32 Unit_GetProperty(u32 o, u32 m);
 extern u32 Unit_GetBattleSlotProperty(u32 o, s32 k);
 extern s32 Unit_TestFlag(u32 o, s32 k);
@@ -19,8 +19,8 @@ u32 func_02062f24(u32 o)
     i = r;
     goto cond;
 body:
-    if (func_020bca88()[i] != 0) {
-        e = func_020bca88()[i];
+    if (Battle_GetUnitTable()[i] != 0) {
+        e = Battle_GetUnitTable()[i];
         if (!has(e, 0x20)) {
             if (Unit_TestFlag(e, 0x14) != 0) {
                 t = Unit_GetBattleSlotProperty(e, 0x44);

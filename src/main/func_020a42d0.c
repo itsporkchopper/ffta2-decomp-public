@@ -2,7 +2,7 @@
 typedef struct { s32 f0; s32 f4; s16 f8; s16 fa; s16 fc; s16 fe; u16 f10; u16 f12; u16 f14; u16 f16; u16 f18; u8 f1a; u8 f1b; u8 f1c; u8 f1d; } S;
 typedef struct { u8 pad0[6]; u8 f6; u8 pad1[5]; u16 fc; u8 pad2[2]; u8 f10; u8 f11; u16 f12; u8 pad3[0x24]; u32 f38; } O;
 typedef struct { u8 pad[0x34]; s32 f34; s32 f38; u8 f3c; u8 f3d; u8 f3e; u8 f3f; } P;
-extern u32 func_020a37dc(O *, s32);
+extern u32 UiTexture_GetPaletteAddress(O *, s32);
 
 static inline void G3_TexImageParam(u32 fmt, u32 gen, u32 s, u32 t, u32 rep, u32 flip, u32 pl0, u32 addr)
 { *(vu32 *)0x40004a8 = (addr >> 3) | (fmt << 26) | (gen << 30) | (s << 20) | (t << 23) | (rep << 16) | (flip << 18) | (pl0 << 29); }
@@ -72,7 +72,7 @@ void func_020a42d0(O *o, S *s, P *p, s32 flag) {
     G3_TexImageParam(o->f6, 0, o->f10, o->f11, 0, 0, 1, o->f38);
     f6 = o->f6;
     h12 = o->f12;
-    v = func_020a37dc(o, s->f0);
+    v = UiTexture_GetPaletteAddress(o, s->f0);
     v = s->f1d * h12 + v;
     *(vu32 *)0x040004ac = v >> (4 - (f6 == 2));
     G3_PolygonAttr(0, 0, 3, s->f1a, s->f1b, 0);

@@ -71,7 +71,7 @@ extern s32 func_0210b5e4();
 
 extern Z *func_020b1084(void *a, void *b, s32 c, void *d);
 extern E *UiElement_FindById(void *p, u32 id);
-extern void func_020b3790(void *p, void *fn);
+extern void UiList_SetItemDrawCallback(void *p, void *fn);
 extern s32 func_020e524c(u32 v);
 extern void func_020b0c04(void *p, s32 v);
 extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
@@ -109,7 +109,7 @@ u32 func_0210ba24(O *o, Msg *m)
             z = func_020b1084(o->f24, fp, 0xd, o);
         }
         o->f1e8 = UiElement_FindById(o->f24, 0x2b)->f14;
-        func_020b3790(o->f1e8, func_0210b5e4);
+        UiList_SetItemDrawCallback(o->f1e8, func_0210b5e4);
         if (o->f1e8 != 0) o->f1e8->bb9 = -1;
         q = a->fc;
         o->f1ec = q;

@@ -8,17 +8,17 @@ typedef struct {
     void *c;
 } O;
 
-extern void func_020a2ae8(u32);
+extern void Sound_PlayMenuEffect(u32);
 extern void NameEntry_CommitText(void *);
 extern void func_ov012_021363e0(O *);
 
 void func_ov012_02136594(O *o)
 {
     if (o->f8c_1 == 0) {
-        func_020a2ae8(10);
+        Sound_PlayMenuEffect(10);
         return;
     }
-    func_020a2ae8(1);
+    Sound_PlayMenuEffect(1);
     NameEntry_CommitText(o->c);
     func_ov012_021363e0(o);
 }

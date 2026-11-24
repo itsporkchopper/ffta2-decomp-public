@@ -1,6 +1,6 @@
 #include "types.h"
 extern struct { s8 b0; u8 pad; s16 h2; u16 h4; } data_0211e47c;
-extern u8 *func_020bd280(void);
+extern u8 *UnitRoster_GetArray(void);
 extern u32 Unit_GetProperty(u8 *, s32);
 extern void *func_020f21b8(u32);
 extern s32 func_020f2330(void *);
@@ -11,7 +11,7 @@ void func_020f62d4(void)
     u8 *p;
     s32 i;
     u32 v;
-    p = func_020bd280();
+    p = UnitRoster_GetArray();
     data_0211e47c.b0 = 0;
     i = 0;
     goto cond;

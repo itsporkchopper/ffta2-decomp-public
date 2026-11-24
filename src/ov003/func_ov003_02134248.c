@@ -19,7 +19,7 @@ typedef struct {
 extern G *gWorldMap;
 extern void UiObj_RequestDestroy(void *);
 extern void Mem_Free(void *);
-extern void func_020a2d04(void *);
+extern void UiTexture_Release(void *);
 extern void func_02027e44(u32);
 extern void func_ov003_02133760(s32);
 extern void func_ov003_02138ea8(void);
@@ -43,7 +43,7 @@ void func_ov003_02134248(void)
     }
     func_ov003_02133760(0);
     if (gWorldMap->f8368 != 0) {
-        func_020a2d04(gWorldMap->f8368);
+        UiTexture_Release(gWorldMap->f8368);
         gWorldMap->f8368 = 0;
     }
     if (gWorldMap->fdc != 0) {

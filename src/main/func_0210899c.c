@@ -20,7 +20,7 @@ typedef struct { s32 a, b, c, d; } R;
 extern T *func_020b1084(void *a, u32 b, s32 c, void *d);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern E *UiElement_FindById(void *a, s32 id);
-extern void func_020b020c(void *a, u32 b, s32 c);
+extern void UiText_SetMessage(void *a, u32 b, s32 c);
 extern void *UiTexture_FindByName(void *a);
 extern void func_020b0c04(void *a, void *b);
 extern u32 func_020a51d4(void *a, u32 b);
@@ -28,7 +28,7 @@ extern void UiImage_SetPaletteIndex(void *a, u32 b);
 extern void UiImage_SetTextureRectIndex(void *a, u32 b);
 extern void HitRects_Init(void *a);
 extern void HitRects_Add(void *a, R *r, s32 n);
-extern void func_020afc78(void *a, s32 b, s32 c);
+extern void UiNumber_SetValue(void *a, s32 b, s32 c);
 extern void UiObj_ShowTree(void *o);
 extern void HitRects_Register(void *a);
 extern void HitRects_Unregister(void *a);
@@ -57,7 +57,7 @@ s32 func_0210899c(O *o, s32 *m)
         o->h1c2 = m[1];
         o->b1c1 = 1;
         UiObj_SetRect(o, t->h4, t->h6, t->h8, t->ha);
-        func_020b020c(UiElement_FindById(o->f24, 0x20), (u16)(o->h1c2 + 0x2af8), 0);
+        UiText_SetMessage(UiElement_FindById(o->f24, 0x20), (u16)(o->h1c2 + 0x2af8), 0);
         h = UiElement_FindById(o->f24, 0x22);
         func_020b0c04(h, UiTexture_FindByName(data_0211e84c));
         UiImage_SetPaletteIndex(h, func_020a51d4(0, o->h1c2));
@@ -110,9 +110,9 @@ s32 func_0210899c(O *o, s32 *m)
         r.c = x1;
         r.d = y1;
         HitRects_Add(o->f7c, &r, 8);
-        func_020afc78(UiElement_FindById(o->f24, 0x14), 0, 0);
-        func_020afc78(UiElement_FindById(o->f24, 9), 0, 0);
-        func_020afc78(UiElement_FindById(o->f24, 0xc), 0, 0);
+        UiNumber_SetValue(UiElement_FindById(o->f24, 0x14), 0, 0);
+        UiNumber_SetValue(UiElement_FindById(o->f24, 9), 0, 0);
+        UiNumber_SetValue(UiElement_FindById(o->f24, 0xc), 0, 0);
         UiObj_ShowTree(o);
         break;
     }
@@ -133,9 +133,9 @@ s32 func_0210899c(O *o, s32 *m)
         } else {
             v = func_02106eec(o->h1c2);
         }
-        func_020afc78(UiElement_FindById(o->f24, 0x14), 0, v);
-        func_020afc78(UiElement_FindById(o->f24, 9), 0, o->b1c1);
-        func_020afc78(UiElement_FindById(o->f24, 0xc), 0, o->b1c1 * v);
+        UiNumber_SetValue(UiElement_FindById(o->f24, 0x14), 0, v);
+        UiNumber_SetValue(UiElement_FindById(o->f24, 9), 0, o->b1c1);
+        UiNumber_SetValue(UiElement_FindById(o->f24, 0xc), 0, o->b1c1 * v);
         break;
     }
     case 4:

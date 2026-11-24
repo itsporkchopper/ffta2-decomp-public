@@ -49,11 +49,11 @@ extern s32 func_02029d7c(s32);
 extern s32 func_02029dd8(s32);
 extern s32 Unit_GetByBattleSlot(s32);
 extern void *UnitActor_FindByUnit(u8 *, s32);
-extern E *func_020d0fe0(S *, void *);
+extern E *BattleEffect_FindActorPaletteRecord(S *, void *);
 extern void UnitActor_SetColor(void *, s32);
 extern void UnitActor_SetAlpha(void *, s32);
-extern void func_0205e9c0(void *, s32);
-extern void func_0205eaec(void *, s32, s32);
+extern void UnitActor_SetRotation(void *, s32);
+extern void UnitActor_SetScale(void *, s32, s32);
 extern void UnitActor_SetPaletteUpdatesEnabled(void *, s32);
 extern u16 *Mem_AllocByCategory(u32, s32);
 extern void Mem_FreeAny(void *);
@@ -87,8 +87,8 @@ extern void TransferQueue_PushAndFree(s32, void *, void *, u32);
 #define BLK_TAIL(e, f) \
         } \
     } \
-    func_0205e9c0((e)->p0, 0); \
-    func_0205eaec((e)->p0, 0x1000, 0x1000); \
+    UnitActor_SetRotation((e)->p0, 0); \
+    UnitActor_SetScale((e)->p0, 0x1000, 0x1000); \
     if ((f)->b1 == 0 && data_02128340.b0 == 0) { \
         UnitActor_SetPaletteUpdatesEnabled((e)->p0, 1); \
     }
@@ -136,7 +136,7 @@ void func_020d29d4(S *self)
     case 1:
         o = OBJ(func_02029d7c, (s8)SEL(self));
         if (o == 0) goto fin;
-        e = func_020d0fe0(self, o);
+        e = BattleEffect_FindActorPaletteRecord(self, o);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
             bufs[0] = Mem_AllocByCategory(e->c, 2);
@@ -147,7 +147,7 @@ void func_020d29d4(S *self)
     case 2:
         o = OBJ(func_02029dd8, (s8)SEL(self));
         if (o == 0) goto fin;
-        e = func_020d0fe0(self, o);
+        e = BattleEffect_FindActorPaletteRecord(self, o);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
             bufs[0] = Mem_AllocByCategory(e->c, 2);
@@ -165,7 +165,7 @@ void func_020d29d4(S *self)
             t2 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, b);
         }
         if (t == 0) goto fin;
-        e = func_020d0fe0(self, t);
+        e = BattleEffect_FindActorPaletteRecord(self, t);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
             bufs[0] = Mem_AllocByCategory(e->c, 2);
@@ -173,7 +173,7 @@ void func_020d29d4(S *self)
             BLK_SHOW(e, 0)
         BLK_TAIL(e, f)
         if (t2 == 0) goto fin;
-        e = func_020d0fe0(self, t2);
+        e = BattleEffect_FindActorPaletteRecord(self, t2);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
             bufs[1] = Mem_AllocByCategory(e->c, 2);
@@ -210,7 +210,7 @@ void func_020d29d4(S *self)
             it = it->next;
             goto c4;
         }
-        e = func_020d0fe0(self, it);
+        e = BattleEffect_FindActorPaletteRecord(self, it);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
             bufs[idx] = Mem_AllocByCategory(e->c, 2);
@@ -229,7 +229,7 @@ void func_020d29d4(S *self)
     b5:
         o = OBJ(func_02029dd8, i);
         if (o == 0) goto fin;
-        e = func_020d0fe0(self, o);
+        e = BattleEffect_FindActorPaletteRecord(self, o);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
             bufs[i] = Mem_AllocByCategory(e->c, 2);
@@ -244,7 +244,7 @@ void func_020d29d4(S *self)
     case 6:
         o = OBJ(func_02029d7c, (s8)SEL(self));
         if (o == 0) goto fin;
-        e = func_020d0fe0(self, o);
+        e = BattleEffect_FindActorPaletteRecord(self, o);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
             bufs[0] = Mem_AllocByCategory(e->c, 2);
@@ -256,7 +256,7 @@ void func_020d29d4(S *self)
     b6:
         o = OBJ(func_02029dd8, i);
         if (o == 0) goto fin;
-        e = func_020d0fe0(self, o);
+        e = BattleEffect_FindActorPaletteRecord(self, o);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
             bufs[i + 1] = Mem_AllocByCategory(e->c, 2);
@@ -275,7 +275,7 @@ void func_020d29d4(S *self)
         goto c7;
     b7:
         if (it != t) {
-            e = func_020d0fe0(self, it);
+            e = BattleEffect_FindActorPaletteRecord(self, it);
             if (e == 0) goto fin;
             BLK_HEAD(e, f)
                 bufs[i] = Mem_AllocByCategory(e->c, 2);
@@ -296,7 +296,7 @@ void func_020d29d4(S *self)
         goto c8;
     b8:
         if (it != t) {
-            e = func_020d0fe0(self, it);
+            e = BattleEffect_FindActorPaletteRecord(self, it);
             if (e == 0) goto fin;
             BLK_HEAD(e, f)
                 bufs[i] = Mem_AllocByCategory(e->c, 2);

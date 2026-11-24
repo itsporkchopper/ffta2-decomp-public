@@ -29,9 +29,9 @@ typedef struct {
 
 extern void func_020b491c(u32, s32, s32);
 extern Flg *UiElement_FindById(s32, s32);
-extern void func_020b02dc(Flg *, u32, s32);
+extern void UiText_SetString(Flg *, u32, s32);
 extern void func_020b0460(Flg *, s32);
-extern s32 func_020a4e88(s32);
+extern s32 UiColor_Get(s32);
 extern void UiElement_SetVisibleWithChildren(Flg *, u8);
 extern void func_020afcdc(Flg *, u32);
 
@@ -44,12 +44,12 @@ s32 func_ov011_0213c674(Self *self, s32 p, s32 a, s32 idx) {
     }
     func_020b491c(self->w7c, a, idx);
     f = UiElement_FindById(p, 5);
-    func_020b02dc(f, e->w0, 0);
+    UiText_SetString(f, e->w0, 0);
     if (e->f10) {
-        func_020b0460(f, func_020a4e88(0x2a));
+        func_020b0460(f, UiColor_Get(0x2a));
         f->f27 = 0;
     } else {
-        func_020b0460(f, func_020a4e88(0));
+        func_020b0460(f, UiColor_Get(0));
         f->f27 = !e->f9;
     }
     f = UiElement_FindById(p, 7);

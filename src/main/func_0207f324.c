@@ -63,7 +63,7 @@ extern s32 func_02048b24(u32 a);
 extern s32 func_02048b6c(u32 a);
 extern s32 func_02048a3c(u32 a);
 extern s32 func_02048c64(u32 a, u32 b);
-extern void func_020a2b0c(u32 a);
+extern void Sound_PlayBattleEffect(u32 a);
 extern void UnitActor_SetAnimationPaused(u32 a, u32 b);
 extern u32 func_0207f220(W *w);
 extern void func_0202443c(E *e);
@@ -117,7 +117,7 @@ static inline s32 ltff(A *a) { return (s32)(a->h4 < 0xff); }
             if (w->v12 == 0 || w->v12 > 4) { \
                 WAITLOOP(w->f38, wa##N, wb##N); \
                 UnitActor_QueueAnimationByUnit(w->f38, a->h4, w->b34, (u8)(((lq.f28.b1 && lq.h20 != 0) ? 0x40 : 0) | 2), 0); \
-                if (w->v12 == 0 && lq.f28.b1 && func_02048b88(lq.h20) != 0 && rec68->h2 != 0xfffb) func_020a2b0c(0x4c); \
+                if (w->v12 == 0 && lq.f28.b1 && func_02048b88(lq.h20) != 0 && rec68->h2 != 0xfffb) Sound_PlayBattleEffect(0x4c); \
                 WAITLOOP(w->f38, wc##N, wd##N); \
                 UnitActor_SetAnimationPaused(r5, 0); \
             } \
@@ -329,16 +329,16 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         rr = func_0207c150(lq.h20, &a->fc);
         if (lq.f28.b1) {
             if (func_02048b24(lq.h20) != 0) {
-                func_020a2b0c(0x4b);
+                Sound_PlayBattleEffect(0x4b);
                 sp0c = 1;
             } else if (func_02048b88(lq.h20) != 0) {
-                if (w->v12 == 0) func_020a2b0c(*(u8 *)(ItemData_GetRecord(lq.h20) + 0xd));
+                if (w->v12 == 0) Sound_PlayBattleEffect(*(u8 *)(ItemData_GetRecord(lq.h20) + 0xd));
                 sp0c = 1;
             }
         }
         if (rr != 0 && sp0c == 0) {
             if (lq.f28.b1 && func_02048b6c(lq.h20) != 0) {
-                if (rec68->h2 != 0xfffb) func_020a2b0c(0x4c);
+                if (rec68->h2 != 0xfffb) Sound_PlayBattleEffect(0x4c);
             } else if (rr != 0) {
                 if (func_02048a3c(lq.h20) == 0 && !r4->p16_5) {
                     sp08 = 0;
@@ -347,7 +347,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
                     }
                     func_02024750(rr->f0, func_0207c314((u8)a->h6), sp60, 0, 0, sp08);
                 }
-                if (func_02048c64(lq.h20, sp64) != 0 && rr != 0 && w->v12 == 0) func_020a2b0c(*(u16 *)((u8 *)rr + 8));
+                if (func_02048c64(lq.h20, sp64) != 0 && rr != 0 && w->v12 == 0) Sound_PlayBattleEffect(*(u16 *)((u8 *)rr + 8));
             }
         }
         if (r11 == 0 || !r11->p1b_4) func_02048c64(lq.h20, sp64);
@@ -370,18 +370,18 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         }
     }
     if (fM == 0 && Array_ContainsS16(buf104, r6, 0xf) != 0) {
-        func_020a2b0c(0x17);
+        Sound_PlayBattleEffect(0x17);
         fM = 1;
     }
     if (sp20 == 0 && Array_ContainsS16(buf104, r6, 0x16) != 0) {
         sp20 = 1;
-        func_020a2b0c(0x5a);
+        Sound_PlayBattleEffect(0x5a);
     }
     if (Array_ContainsS16(buf104, r6, 0x15) != 0) {
         switch (sp1c) {
-        case 0: func_020a2b0c(0x30); break;
-        case 1: func_020a2b0c(0x31); break;
-        case 2: func_020a2b0c(0x32); break;
+        case 0: Sound_PlayBattleEffect(0x30); break;
+        case 1: Sound_PlayBattleEffect(0x31); break;
+        case 2: Sound_PlayBattleEffect(0x32); break;
         }
         sp1c = (u8)(sp1c + 1);
     }
@@ -411,7 +411,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     }
     if (fK == 0 && Array_ContainsS16(buf104, r6, 0x10) != 0) {
         fK = 1;
-        func_020a2b0c(0x57);
+        Sound_PlayBattleEffect(0x57);
     }
     if (fI == 0 && Array_ContainsS16(buf104, r6, 0xe) != 0) {
         fI = 1;
@@ -439,7 +439,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     }
     if (sp10 != 0) {
         if (lq.f28.b1) {
-            if (func_02048b24(lq.h20) != 0 || func_02048b6c(lq.h20) != 0) func_020a2b0c(*(u8 *)(ItemData_GetRecord(lq.h20) + 0xd));
+            if (func_02048b24(lq.h20) != 0 || func_02048b6c(lq.h20) != 0) Sound_PlayBattleEffect(*(u8 *)(ItemData_GetRecord(lq.h20) + 0xd));
         }
         if (r11 != 0 && r11->p1b_4) {
             Tk *tk;

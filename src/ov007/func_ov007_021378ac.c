@@ -25,7 +25,7 @@ typedef struct { u8 pad[0xbf]; u8 fbf; } Q;
 extern void func_020b18dc(void *p, u32 i);
 extern R *func_020b1084(void *p, void *a, u32 b, void *c);
 extern P14 *UiElement_FindById(void *p, u32 i);
-extern void func_020b3790(void *p, void *f);
+extern void UiList_SetItemDrawCallback(void *p, void *f);
 extern void func_ov007_021371d0(O *o, void *a, u32 b);
 extern void UiObj_SetRect(O *o, s32 a, s32 b, u32 c, u32 d);
 extern void func_ov007_02137724(O *o);
@@ -91,7 +91,7 @@ u32 func_ov007_021378ac(O *o, u32 *m)
                 ((Q *)o->f1d8)->fbf = v1;
             }
         }
-        func_020b3790(o->f1d8, func_ov007_0213751c);
+        UiList_SetItemDrawCallback(o->f1d8, func_ov007_0213751c);
         func_ov007_021371d0(o, *(void **)(a + 4), 1);
         *(u32 *)((u8 *)o + 0x80) = 0;
         UiObj_SetRect(o, r->a4, r->a6, r->a8, r->aa);

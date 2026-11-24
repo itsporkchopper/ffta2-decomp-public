@@ -17,7 +17,7 @@ extern void func_ov004_02138c80(void);
 
 extern void Msg_CopyRecord(u32, void *);
 extern void MI_CpuFill8(void *, int, int);
-extern int func_02054da8(C *, void *);
+extern int Obj_CreateMessageWindow(C *, void *);
 extern void Obj_RequestOpenById(int);
 extern int Obj_GetStateById(int);
 extern int func_020e8b6c(void);
@@ -59,7 +59,7 @@ void func_ov004_02138cfc(O *o, u32 id, int val)
     c.h5 = 0x30;
     c.fl &= ~1;
     c.fl &= ~2;
-    h = func_02054da8(&c, buf);
+    h = Obj_CreateMessageWindow(&c, buf);
     t = Task_Create(6, func_ov004_02138c80, 0x800, o->s);
     func_ov004_02133fb8(1);
     func_ov004_02139164();

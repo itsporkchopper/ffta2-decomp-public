@@ -1,12 +1,12 @@
 #include "types.h"
 typedef struct { u8 pad[0x88]; s32 cnt; } P;
 typedef struct { u32 pad[5]; P *f14; } G;
-extern G data_02131644;
+extern G gUiWindows;
 extern void func_020def9c(void);
 extern void UiObj_Create(u32, u32, void (*)(void), u32);
 void func_020e0f28(void)
 {
-    P *p = data_02131644.f14;
+    P *p = gUiWindows.f14;
     if (p != 0) {
         p->cnt++;
         return;

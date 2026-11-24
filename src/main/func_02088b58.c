@@ -20,7 +20,7 @@ extern s32 func_020cb248(s32);
 extern s32 func_020cb288(s32);
 extern void func_02093a8c(s32, s32, s32);
 extern void func_0209180c(void);
-extern void func_020d3a80(void);
+extern void EventScript_Enqueue(void);
 extern void SystemData_FreeTable(s32);
 extern s32 func_0206f084(void);
 extern void func_020891c4(void);
@@ -86,7 +86,7 @@ s32 func_02088b58(void)
             b = func_020cb288(h);
             func_02093a8c(h, a, b);
             func_0209180c();
-            func_020d3a80();
+            EventScript_Enqueue();
             if (data_0212ee1e.fb != 0) {
                 SystemData_FreeTable(10);
                 data_0212ee1e.fb = 0;

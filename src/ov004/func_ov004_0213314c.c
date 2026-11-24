@@ -8,7 +8,7 @@ extern Node *List_FindByKey(Node *l, u32 k);
 extern Node *List_Remove(Node *l, void *k);
 extern Node *List_Prepend(Node *l, void *k);
 extern void func_0203f1f0(u8 *o, u32 v);
-extern void func_0203f438(u8 *o, u32 v);
+extern void SpriteAnim_SetFrame(u8 *o, u32 v);
 extern void func_0203f330(u8 *o, u32 v);
 extern BOOL func_02040040(u8 *o);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
@@ -25,7 +25,7 @@ BOOL func_ov004_0213314c(u8 *a, Ctx *c, Cmd *cmd) {
                 func_0203f1f0(c->cur->obj, cmd->b & 0xff);
                 return 0;
             }
-            func_0203f438(c->cur->obj, 0);
+            SpriteAnim_SetFrame(c->cur->obj, 0);
             func_0203f330(c->cur->obj, (cmd->flags & 1) ? 1 : 0);
             *(u32 *)(c->cur->obj + 0x144) &= ~0x400;
             if (((cmd->flags & 2) ? 1 : 0) != 0) {

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 func_020bca94(void);
+extern s32 BattleSlot_GetArray(void);
 extern s32 BattleSlot_GetProperty(s32 a, s32 b);
 extern s32 Unit_GetProperty(s32 a, s32 b);
 extern s32 Unit_TestFlagSafe(s32 a, s32 b);
@@ -17,7 +17,7 @@ void func_020955ac(void)
     s32 i;
     
 
-    p = func_020bca94();
+    p = BattleSlot_GetArray();
     i = 0;
     goto cond;
 body:

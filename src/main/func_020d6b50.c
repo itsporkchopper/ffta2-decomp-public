@@ -16,8 +16,8 @@ typedef struct {
     u8 p226[0];
 } O;
 extern void Map_SetLayerColor(s32 a, s32 b);
-extern void func_0208fea4(s32 a, s32 b);
-extern void func_0208fd7c(s32 a, s32 b);
+extern void Map_SetLayerColorIntensity(s32 a, s32 b);
+extern void Map_SetLayerColorMode(s32 a, s32 b);
 extern s32 func_02026ed0(void);
 extern void func_0208ffa4(s32 a, s32 b);
 extern void func_0208fc84(s32 a, s32 b, s32 c);
@@ -32,21 +32,21 @@ void func_020d6b50(u8 *o)
     if (r->ff0 == 0 && r->fe != 0) {
         if (r->fc & 1) {
             Map_SetLayerColor(0, 0x7fff);
-            func_0208fea4(0, 0x1f);
-            func_0208fd7c(0, 0);
+            Map_SetLayerColorIntensity(0, 0x1f);
+            Map_SetLayerColorMode(0, 0);
         }
         if (r->fc & 2) {
             Map_SetLayerColor(2, 0x7fff);
-            func_0208fea4(2, 0x1f);
-            func_0208fd7c(2, 0);
+            Map_SetLayerColorIntensity(2, 0x1f);
+            Map_SetLayerColorMode(2, 0);
         }
         if (r->fc & 4) {
             Map_SetLayerColor(1, *(u16 *)(o + 0x224));
             if (func_02026ed0() == 0) {
                 func_0208ffa4(1, o[0x226]);
             }
-            func_0208fea4(1, o[0x227]);
-            func_0208fd7c(1, 0);
+            Map_SetLayerColorIntensity(1, o[0x227]);
+            Map_SetLayerColorMode(1, 0);
         }
     }
     if (r->ff1 == 0) {

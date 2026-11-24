@@ -29,7 +29,7 @@ typedef struct Tk {
     X *f8;
 } Tk;
 
-extern void func_0205e9ac(O *, s32, s32);
+extern void UnitActor_SetPivot(O *, s32, s32);
 extern Tk *Task_Create(s32, void *, s32, s32);
 extern void func_0205bb24(void);
 extern void func_0205bac4(O *, s32);
@@ -50,7 +50,7 @@ void func_0205bc68(S *self)
     x = self->f8;
     flag = 0;
     if (x->f4->fda & 4) {
-        func_0205e9ac(x->f4, 0, -16);
+        UnitActor_SetPivot(x->f4, 0, -16);
         flag = 1;
         x->f4->ff4 |= 0x20;
     }
@@ -113,6 +113,6 @@ c3:
     x->f4->ff4 &= ~0x40;
     x->f4->ff4 &= ~0x20;
     x->f4->ff4 &= ~8;
-    func_0205e9ac(x->f4, 0, 0);
+    UnitActor_SetPivot(x->f4, 0, 0);
     x->f10 = 1;
 }

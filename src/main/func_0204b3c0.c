@@ -2,7 +2,7 @@
 
 extern s32 Text_IsControlCode(u32 c);
 extern s32 Text_ControlCodeEquals(u32 c, s32 m);
-extern u32 func_0204a9a0(u8 *p);
+extern u32 Text_GetControlArgument(u8 *p);
 extern u32 func_020fa2ac(u32 a, s32 b);
 extern s32 func_0204ac18(u8 *dst, u32 v);
 
@@ -18,7 +18,7 @@ body:
         }
         dst[o++] = src[i];
     } else {
-        o += func_0204ac18(dst + o, func_020fa2ac(func_0204a9a0(src + i), 0));
+        o += func_0204ac18(dst + o, func_020fa2ac(Text_GetControlArgument(src + i), 0));
         i++;
     }
     i++;

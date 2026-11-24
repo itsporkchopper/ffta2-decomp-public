@@ -2,7 +2,7 @@
 extern void func_02094264();
 extern void func_020943ec();
 extern void func_0206ef60();
-extern u32 func_02094160();
+extern u32 Unit_ResolveSelector();
 extern void func_0209420c();
 void func_02094458(s32 a, u32 b)
 {
@@ -15,5 +15,5 @@ void func_02094458(s32 a, u32 b)
         func_0206ef60();
         return;
     }
-    func_0209420c(func_02094160(b));
+    func_0209420c(Unit_ResolveSelector(b));
 }

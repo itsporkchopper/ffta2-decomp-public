@@ -7,13 +7,13 @@ typedef struct O {
     u32 hi : 9;
 } O;
 extern O *UiElement_FindById(void *a, u32 b);
-extern void func_020b020c(O *o, u32 a, u32 b);
-extern void func_020b039c(O *o);
+extern void UiText_SetMessage(O *o, u32 a, u32 b);
+extern void UiText_Clear(O *o);
 extern void func_020b0dd4(O *o, u32 a, u32 b, u32 c);
 extern void UiImage_SetPaletteIndex(O *o, u32 a);
 extern void UiImage_SetTextureRectIndex(O *o, u32 a);
 extern void UiElement_SetVisibleWithChildren(O *o, u8 a);
-extern void func_020afc78(O *o, u32 a, u32 b);
+extern void UiNumber_SetValue(O *o, u32 a, u32 b);
 
 #define G(id) UiElement_FindById(a + 0x24, id)
 
@@ -36,9 +36,9 @@ void func_ov007_02139868(u8 *a, s32 mode, u8 *e, u8 *tbl, s32 flag)
 
     o = G(*(u16 *)e);
     if (flag != 0) {
-        func_020b020c(o, *(u16 *)(e + 2), 0);
+        UiText_SetMessage(o, *(u16 *)(e + 2), 0);
     } else {
-        func_020b039c(o);
+        UiText_Clear(o);
     }
     i = 0;
     goto cond;
@@ -84,9 +84,9 @@ body:
     }
     o4->f = r5;
     if (flag != 0 && text != 0xffff) {
-        func_020b020c(ob, text, 0);
+        UiText_SetMessage(ob, text, 0);
     } else {
-        func_020b039c(ob);
+        UiText_Clear(ob);
     }
     r5 = 1;
     if ((tbl + i * 4)[4] == 0) {
@@ -96,7 +96,7 @@ body:
     }
     UiElement_SetVisibleWithChildren(oc, r5);
     if (r5 != 0) {
-        func_020afc78(oc, 0, (tbl + i * 4)[4]);
+        UiNumber_SetValue(oc, 0, (tbl + i * 4)[4]);
     }
     i++;
 cond:

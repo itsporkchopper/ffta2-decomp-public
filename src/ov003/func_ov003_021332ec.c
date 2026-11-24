@@ -41,7 +41,7 @@ extern void Msg_GetString(u32, void *, void *);
 extern void *func_02055ab0(void *, void *);
 extern s32 func_0201d61c(void);
 extern u32 func_020d3a5c(void);
-extern void *func_02053ae0(void *, u32);
+extern void *Obj_FindItemIndexById(void *, u32);
 extern void Obj_DisableChoiceById(void *, void *);
 extern void Obj_RequestOpenById(void *);
 extern s32 Obj_GetStateById(void *);
@@ -51,8 +51,8 @@ extern void func_ov003_021376d8(void);
 extern void func_020cab04(void *, s32);
 extern void Obj_SetCurrentById(void *);
 extern void Obj_ClearCurrentById(void *);
-extern s32 func_02053a58(void *);
-extern s32 func_02053aa8(void *);
+extern s32 Obj_GetChoiceIndexById(void *);
+extern s32 Obj_GetSelectedItemById(void *);
 extern void Obj_CloseAndDestroy(void *, void *, s32);
 extern void func_0201f578(s32, s32);
 extern s32 func_02093c6c(s32);
@@ -95,11 +95,11 @@ s32 func_ov003_021332ec(Self *self)
     z->cnt = s.b1a;
     h = func_02055ab0(&s, z);
     if (func_0201d61c() != 0) {
-        Obj_DisableChoiceById(h, func_02053ae0(h, 1));
+        Obj_DisableChoiceById(h, Obj_FindItemIndexById(h, 1));
     }
     if (func_020d3a5c() < 0x46) {
-        Obj_DisableChoiceById(h, func_02053ae0(h, 0));
-        func_02053ae0(h, 1);
+        Obj_DisableChoiceById(h, Obj_FindItemIndexById(h, 0));
+        Obj_FindItemIndexById(h, 1);
         Obj_DisableChoiceById(h, (void *)1);
     }
     Obj_RequestOpenById(h);
@@ -128,8 +128,8 @@ s32 func_ov003_021332ec(Self *self)
         self->wait(r4);
     }
     Obj_ClearCurrentById(h);
-    r6 = func_02053a58(h);
-    r4 = func_02053aa8(h);
+    r6 = Obj_GetChoiceIndexById(h);
+    r4 = Obj_GetSelectedItemById(h);
     Obj_CloseAndDestroy(self, &h, 0);
     data_0213143c = r6;
     if (r7 != 0) {

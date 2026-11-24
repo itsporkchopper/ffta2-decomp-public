@@ -45,7 +45,7 @@ typedef struct {
 
 extern Slot data_02127f28[8];
 extern void func_02036c8c(u32);
-extern void func_020304b8(u32);
+extern void Mem_SetAllocMode(u32);
 extern void func_02036c9c(void);
 extern void Mem_ResetAllocMode(void);
 extern void MI_CpuFill8(void *, u32, u32);
@@ -61,7 +61,7 @@ u32 func_02023424(u8 a, void *b, s32 c, u32 d)
     Req req;
 
     func_02036c8c(2);
-    func_020304b8(4);
+    Mem_SetAllocMode(4);
     i = 0;
     goto c;
 bd:

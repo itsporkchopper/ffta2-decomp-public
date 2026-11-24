@@ -11,12 +11,12 @@ typedef struct O {
     s16 fa8;
 } O;
 
-extern u32 func_020b3968(O *o);
+extern u32 UiList_GetVisibleRowCount(O *o);
 extern u32 func_020b397c(O *o);
 
 s32 func_020b3a44(O *o, s32 a, s32 b)
 {
-    s32 v5 = (s16)func_020b3968(o);
+    s32 v5 = (s16)UiList_GetVisibleRowCount(o);
     s32 v6 = (s16)func_020b397c(o);
     s32 n = o->fa0;
     s32 x;

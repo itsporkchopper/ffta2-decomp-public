@@ -1,27 +1,27 @@
 #include "types.h"
-extern u8 data_0211c078[];
-extern u8 data_0211c098[];
+extern u8 gUnitCgRomIndexPath[];
+extern u8 gUnitSstRomIndexPath[];
 extern struct { u32 a, b, c; } data_02128f94;
 extern u32 FileEntry_Open(void *p);
 extern s32 FileEntry_GetSize(u32 h);
 extern u32 Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
-extern void func_0201ffa4(u32 h, u32 p, s32 n);
+extern void FileEntry_ReadBlocking(u32 h, u32 p, s32 n);
 extern void FileEntry_Close(u32 h);
 void func_0203c8b0(void)
 {
     u32 h;
     s32 n;
     u32 p;
-    h = FileEntry_Open(data_0211c078);
+    h = FileEntry_Open(gUnitCgRomIndexPath);
     n = FileEntry_GetSize(h);
     p = Mem_AllocFromHeap(0, n >= 0 ? n : -n, 4, 0);
     data_02128f94.b = p;
-    func_0201ffa4(h, p, n);
+    FileEntry_ReadBlocking(h, p, n);
     FileEntry_Close(h);
-    h = FileEntry_Open(data_0211c098);
+    h = FileEntry_Open(gUnitSstRomIndexPath);
     n = FileEntry_GetSize(h);
     p = Mem_AllocFromHeap(0, n >= 0 ? n : -n, 4, 0);
     data_02128f94.c = p;
-    func_0201ffa4(h, p, n);
+    FileEntry_ReadBlocking(h, p, n);
     FileEntry_Close(h);
 }

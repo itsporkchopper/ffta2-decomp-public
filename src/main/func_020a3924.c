@@ -3,7 +3,7 @@ typedef struct { u8 pad[0xc]; u16 fc; } T;
 extern s32 func_020a3b14(u8 *);
 extern s32 func_020a3b34(u8 *, s32);
 extern T *UiTexture_FindByName(s32);
-extern void func_020a2d04(T *);
+extern void UiTexture_Release(T *);
 extern void Mem_Free(u8 *);
 void func_020a3924(u8 *o) {
     s32 buf[20];
@@ -27,7 +27,7 @@ c1:
 b2:
         t = UiTexture_FindByName(buf[i]);
         if (t != 0 && (t->fc & 0x80) != 0) {
-            func_020a2d04(t);
+            UiTexture_Release(t);
         }
         i++;
 c2:

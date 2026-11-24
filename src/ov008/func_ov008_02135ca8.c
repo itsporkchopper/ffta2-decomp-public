@@ -30,7 +30,7 @@ extern void *UiElement_FindById(void *a, u32 b);
 extern void HitRects_Init(void *a);
 extern void func_020b2574(void *a, void *b);
 extern void UiObj_ShowTree(void *a);
-extern void func_020b020c(void *a, u32 b, u32 c);
+extern void UiText_SetMessage(void *a, u32 b, u32 c);
 extern u16 func_020afaa0(void *a);
 extern void HitRects_Add(void *a, void *b, u32 c);
 extern void HitRects_SetEnabled(void *a, u32 b);
@@ -98,7 +98,7 @@ b1:
                 if (i == gShop[1][0x19e]) {
                     a->fl = 1;
                     b->fl = 0;
-                    func_020b020c(m->f_d0, (u16)(i + 0x46b5), 0);
+                    UiText_SetMessage(m->f_d0, (u16)(i + 0x46b5), 0);
                 } else {
                     a->fl = 0;
                     b->fl = 1;

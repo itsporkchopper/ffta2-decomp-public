@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u32 func_02085224(u32 a, u32 b);
-extern u32 func_0204b328(void);
+extern u32 Text_GetNextSegment(void);
 
 u8 func_ov007_021367d8(u32 a, u32 *out, u32 max)
 {
@@ -14,7 +14,7 @@ body:
     if (n >= max) {
         goto done;
     }
-    r = func_0204b328();
+    r = Text_GetNextSegment();
 cond:
     if (r != 0) goto body;
 done:

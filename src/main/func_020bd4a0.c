@@ -1,7 +1,7 @@
 #include "types.h"
 extern s32 data_02131100;
 extern void func_020e086c(s32 v);
-extern s32 func_020e113c(void);
+extern s32 HelpWindow_IsCreated(void);
 extern u16 *AbilityData_GetRecord(s32 v);
 extern u32 *func_020a0c74(void);
 extern void func_020e08a0(u32 v);
@@ -15,11 +15,11 @@ void func_020bd4a0(s32 unused, s32 a, s32 b)
         if (b <= 0) return;
         data_02131100 = 1;
         p = AbilityData_GetRecord(b);
-        func_020e086c(z(func_020e113c()));
+        func_020e086c(z(HelpWindow_IsCreated()));
         func_020e08a0(((*func_020a0c74() << 27) >> 31) != 0 ? *p : (u16)(b + 0x3b8 + 0x800));
     } else {
         data_02131100 = 1;
-        func_020e086c(z(func_020e113c()));
+        func_020e086c(z(HelpWindow_IsCreated()));
         func_020e08a0((u16)b);
     }
 }

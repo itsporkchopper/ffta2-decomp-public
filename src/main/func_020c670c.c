@@ -22,7 +22,7 @@ extern Ent *List_Remove(Ent *h, Ent *e);
 extern s32 Unit_TestFlag(u32 o, u32 n);
 extern s32 func_020670c8(u32 o);
 extern s32 func_020670e4(u32 o);
-extern u32 *func_020bca88(void);
+extern u32 *Battle_GetUnitTable(void);
 extern u32 Unit_GetProperty(u32 o, u32 n);
 extern u32 Unit_GetBattleSlotProperty(u32 o, u32 n);
 extern u32 func_02062228(u32 e, u32 o);
@@ -104,9 +104,9 @@ c0:
     k = 0;
     goto ck;
 bk:
-    if (func_020bca88()[k] == 0) goto nk;
-    if (fl(func_020bca88()[k], 8, 0x20)) goto nk;
-    o = func_020bca88()[k];
+    if (Battle_GetUnitTable()[k] == 0) goto nk;
+    if (fl(Battle_GetUnitTable()[k], 8, 0x20)) goto nk;
+    o = Battle_GetUnitTable()[k];
     r4 = 0;
     r9 = func_02062228(*(volatile u32 *)&e, o);
     if (c != 0) r9 ^= 1;

@@ -42,7 +42,7 @@ extern O *gNameEntryWindow;
 extern u8 data_ov012_02137558[];
 extern u8 data_ov012_021375b4[];
 
-extern void *func_020e501c(void *, u32, void *);
+extern void *ResourceLoad_Start(void *, u32, void *);
 extern void func_020847bc(void);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void UiObj_ShowTree(void);
@@ -55,7 +55,7 @@ extern void *func_ov012_02134f04(u32, void *);
 extern void *func_ov012_021353d8(u32, u32, s32, void *, void *);
 extern void *func_ov012_021359c8(u32, u32, s32, void *, void *);
 extern void *func_ov012_02136210(u32, void *, void *);
-extern void func_020a2ae8(u32);
+extern void Sound_PlayMenuEffect(u32);
 extern void HitRects_Register(void *);
 extern void func_ov012_0213624c(O *, u32);
 extern void func_ov012_021364c0(O *);
@@ -100,7 +100,7 @@ s32 func_ov012_02136e48(O *o, u32 *m)
         o->f88 = 5;
         o->f8c = 0;
         o->f90 = 5;
-        o->f200 = func_020e501c(data_ov012_02137558, 8, o);
+        o->f200 = ResourceLoad_Start(data_ov012_02137558, 8, o);
         func_020847bc();
         UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
         break;
@@ -119,7 +119,7 @@ s32 func_ov012_02136e48(O *o, u32 *m)
         o->arr[5] = func_ov012_021359c8(o->f85, o->f87, -1, r4, o);
         o->arr[6] = func_ov012_02136210(o->f85, r4, o);
         if (o != 0) o->f78_7 = 0;
-        func_020a2ae8(12);
+        Sound_PlayMenuEffect(12);
         break;
     case 8:
         if (o->b0 == 0 && o->f84 == 1) {

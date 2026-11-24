@@ -29,7 +29,7 @@ typedef struct {
 extern void *UiElement_FindById(void *a, u32 b);
 extern void func_020b0dd4(void *a, u32 b, u32 c, u32 d);
 extern void UiImage_SetPaletteIndex(void *a, u32 b);
-extern void func_020b020c(void *a, u32 b, u32 c);
+extern void UiText_SetMessage(void *a, u32 b, u32 c);
 extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
 extern void func_020b0c0c(void *a, u32 b, u32 c, u32 d, u32 e);
 
@@ -69,7 +69,7 @@ u32 func_ov007_0213a3bc(S *a, void *b, u32 c, u32 d) {
         UiImage_SetPaletteIndex(o, p10);
     }
     o = UiElement_FindById(b, 4);
-    func_020b020c(o, t->id, 0);
+    UiText_SetMessage(o, t->id, 0);
     if (a->f6) {
         o->f22 = 0;
     }

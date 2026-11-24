@@ -16,7 +16,7 @@ extern s32 func_020978fc(void);
 extern s32 func_020f61ec(void);
 extern s32 MenuGraphics_FinishResourceLoad(void *o);
 extern s32 func_02101f58(void *o);
-extern s32 func_021022bc(void *o);
+extern s32 MenuGraphics_FinishTilemapLoad(void *o);
 extern s32 func_021026a4(void *o);
 extern void func_0210414c(void);
 extern void func_02101df8(void *o);
@@ -107,10 +107,10 @@ top:
         || MenuGraphics_FinishResourceLoad(data_021323b4) == 0
         || func_02101f58(data_02132390) == 0
         || func_02101f58(data_0213236c) == 0
-        || func_021022bc(data_021322cc) == 0
-        || func_021022bc(data_021322f4) == 0
-        || func_021022bc(data_0213231c) == 0
-        || func_021022bc(data_02132344) == 0
+        || MenuGraphics_FinishTilemapLoad(data_021322cc) == 0
+        || MenuGraphics_FinishTilemapLoad(data_021322f4) == 0
+        || MenuGraphics_FinishTilemapLoad(data_0213231c) == 0
+        || MenuGraphics_FinishTilemapLoad(data_02132344) == 0
         || MenuGraphics_FinishResourceLoad(data_021322a8) == 0
         || func_021026a4(data_02132280) == 0) {
         w->wait(1);

@@ -44,9 +44,9 @@ extern E *UiElement_FindById(void *p, u32 id);
 extern u32 func_020a51d4(void *a, u32 b);
 extern void func_020b0dd4(void *p, s32 a, void *b, s32 c);
 extern void UiImage_SetPaletteIndex(void *p, s32 v);
-extern void func_020b020c(void *p, u32 v, u32 z);
+extern void UiText_SetMessage(void *p, u32 v, u32 z);
 extern s32 func_020f151c(u32 id);
-extern void func_020afc78(void *p, s32 a, s32 b);
+extern void UiNumber_SetValue(void *p, s32 a, s32 b);
 extern void UiElement_SetVisibleWithChildren(void *p, s32 v);
 
 u32 func_0210b5e4(O *o, void *sub, s32 unused, u32 idx)
@@ -79,10 +79,10 @@ u32 func_0210b5e4(O *o, void *sub, s32 unused, u32 idx)
     func_020b0dd4(e, 0, addr, 0x80);
     UiImage_SetPaletteIndex(e, r);
     e = UiElement_FindById(sub, 4);
-    func_020b020c(e, (u16)(id + 0x2af8), 0);
+    UiText_SetMessage(e, (u16)(id + 0x2af8), 0);
     e->b27 = a;
     r = func_020f151c(id);
-    func_020afc78(UiElement_FindById(sub, 5), 0, r);
+    UiNumber_SetValue(UiElement_FindById(sub, 5), 0, r);
     k = (s32)p->b5 >= 2 ? (s32)p->b5 - 2 : 0;
     e = UiElement_FindById(sub, 9);
     e->b22 = t.r[k].a;

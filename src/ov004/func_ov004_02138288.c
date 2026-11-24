@@ -16,7 +16,7 @@ typedef struct { u32 w[2]; u32 a : 22; u32 f : 1; } F;
 extern s8 data_021318a6;
 extern u8 *func_020b1084(u8 *, u32, int, u8 *);
 extern void UiObj_SetRect(u8 *, int, int, int, int);
-extern void func_020b27c4(u8 *, int);
+extern void UiObj_SetDrawPriority(u8 *, int);
 extern void UiObj_ShowTree(u8 *);
 extern int Stub_ReturnZero(u8 *, int);
 extern u8 *UiElement_FindById(u8 *, int);
@@ -44,7 +44,7 @@ int func_ov004_02138288(u8 *obj, int *arg)
         }
         UiObj_SetRect(obj, *(s16 *)(r + 4), *(s16 *)(r + 6), *(u16 *)(r + 8), *(u16 *)(r + 10));
         UiElement_SetVisibleWithChildren(UiElement_FindById(obj + 0x24, 0x14), 0);
-        func_020b27c4(obj, 0x64);
+        UiObj_SetDrawPriority(obj, 0x64);
         UiObj_ShowTree(obj);
         break;
     }

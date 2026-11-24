@@ -1,8 +1,8 @@
 #include "types.h"
-extern u32 data_0212e4a4;
-extern s32 func_02083470(u32, u32, u32, u32, u32, u32);
+extern u32 gGraphicsTransferState;
+extern s32 GraphicsTransferQueue_Submit(u32, u32, u32, u32, u32, u32);
 s32 TransferQueue_Push(u32 a, u32 b, u32 c, u32 d)
 {
-    if (data_0212e4a4 == 0) return 0;
-    return func_02083470(data_0212e4a4, a, b, c, d, 0);
+    if (gGraphicsTransferState == 0) return 0;
+    return GraphicsTransferQueue_Submit(gGraphicsTransferState, a, b, c, d, 0);
 }

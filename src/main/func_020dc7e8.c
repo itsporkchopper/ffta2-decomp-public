@@ -13,10 +13,10 @@ typedef struct {
 
 typedef struct { u32 pad[13]; void *f34; } G1;
 
-extern G1 data_02131644;
+extern G1 gUiWindows;
 extern const u8 data_0211b04c[];
 
-extern void *func_020e501c(const void *a, s32 b, void *c);
+extern void *ResourceLoad_Start(const void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(void *p);
 extern void *func_020e50ec(void *p);
 extern void func_020e52fc(void *o);
@@ -31,8 +31,8 @@ u32 func_020dc7e8(O *o, Msg *m)
     case 1:
         func_020e52fc(o);
         o->bac = 0;
-        o->f1a4 = func_020e501c(data_0211b04c, 1, o);
-        data_02131644.f34 = o;
+        o->f1a4 = ResourceLoad_Start(data_0211b04c, 1, o);
+        gUiWindows.f34 = o;
         break;
     case 7:
         if (o->bac == 0) {
@@ -63,7 +63,7 @@ u32 func_020dc7e8(O *o, Msg *m)
         }
         break;
     case 2:
-        data_02131644.f34 = 0;
+        gUiWindows.f34 = 0;
         break;
     default:
         return Stub_ReturnZero(o, 0);

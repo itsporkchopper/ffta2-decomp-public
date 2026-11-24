@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-extern u32 *func_020bca88(void);
+extern u32 *Battle_GetUnitTable(void);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern s32 func_02063414(u32 a, u32 b);
 extern s32 func_0205d368(u8 *buf, u32 a, u32 b, u8 c);
@@ -14,7 +14,7 @@ u32 func_020c0c70(u32 self, u32 a, u32 b, u32 c, u8 e)
     s32 n;
     s32 j;
     u32 *p;
-    p = func_020bca88();
+    p = Battle_GetUnitTable();
     i = 0;
     goto ocond;
 obody:

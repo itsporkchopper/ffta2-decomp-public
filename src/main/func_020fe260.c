@@ -25,7 +25,7 @@ typedef struct O {
 typedef struct { u8 a; u8 b; u32 c; } S;
 extern u32 func_020f5904(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 func_020e501c(void *s, u32 n, void *o);
+extern u32 ResourceLoad_Start(void *s, u32 n, void *o);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ShowTree(void *o);
 extern void *func_020e5238(u32 a, u32 b);
@@ -93,7 +93,7 @@ s32 func_020fe260(O *o, M *m)
             s[1].c = h;
             n++;
         }
-        o->fb0 = func_020e501c(s, n, o);
+        o->fb0 = ResourceLoad_Start(s, n, o);
         break;
     case 7:
         UiObj_SetRect(o, 0, 0, 0x100, 0xc0);

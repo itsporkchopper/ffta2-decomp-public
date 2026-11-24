@@ -12,7 +12,7 @@ extern void func_020473b0(s16 *o, u32 a, u32 b, u32 c, u8 d);
 extern void UnitActor_GetRenderPositionByUnit(u32 a, s16 *b);
 extern u32 func_020a0788(void);
 extern void func_020727a0(u32 a, u32 b, u32 c);
-extern s32 func_0206dd80(void);
+extern s32 Battle_GetCameraMoveState(void);
 
 typedef struct { u8 pad[0x90c]; struct { u32 p[3]; void (*f)(u32); } *t; } W;
 
@@ -50,7 +50,7 @@ u32 func_02073f44(u32 a, u8 *b, u32 c, u32 d, u32 *e, u8 f, u8 g, u32 h, u32 i, 
 body:
         ((W *)(b + 0xc000))->t->f(1);
 cond:
-        if (func_0206dd80() != 0) goto body;
+        if (Battle_GetCameraMoveState() != 0) goto body;
         func_020727a0(k, (u16)*e, tk);
     }
     return r;

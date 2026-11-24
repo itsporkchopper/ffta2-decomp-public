@@ -29,9 +29,9 @@ typedef struct {
 extern G *gSaveMenu;
 extern W *UiElement_FindById(void *a, u32 b);
 extern void UiElement_SetVisibleWithChildren(void *w, u32 v);
-extern void func_020afc78(void *w, u32 a, u32 v);
-extern void func_020b020c(void *w, u32 s, u32 z);
-extern void func_020b02dc(void *w, void *p, u32 z);
+extern void UiNumber_SetValue(void *w, u32 a, u32 v);
+extern void UiText_SetMessage(void *w, u32 s, u32 z);
+extern void UiText_SetString(void *w, void *p, u32 z);
 extern s32 func_020845d8(void);
 
 u32 func_ov009_02132fc0(u32 a, void *p, u32 c, u32 idx)
@@ -88,7 +88,7 @@ u32 func_ov009_02132fc0(u32 a, void *p, u32 c, u32 idx)
         w = UiElement_FindById(p, 0x5a);
         w->w8 &= ~0x400000;
         w = UiElement_FindById(p, 0x5b);
-        func_020b020c(w, 0xcb8c, 0);
+        UiText_SetMessage(w, 0xcb8c, 0);
         w->w8 |= 0x400000;
         w = UiElement_FindById(p, 0x7a);
         w->w8 &= ~0x400000;
@@ -132,11 +132,11 @@ u32 func_ov009_02132fc0(u32 a, void *p, u32 c, u32 idx)
         }
         w = UiElement_FindById(p, 0x5a);
         w->w8 |= 0x400000;
-        func_020afc78(UiElement_FindById(p, 0x49), 0, e->h24);
-        func_020afc78(UiElement_FindById(p, 0x4d), 0, e->b26);
-        func_020afc78(UiElement_FindById(p, 0x50), 0, e->b27);
-        func_020afc78(UiElement_FindById(p, 0x53), 0, e->w4);
-        func_020afc78(UiElement_FindById(p, 0x56), 0, e->w8);
+        UiNumber_SetValue(UiElement_FindById(p, 0x49), 0, e->h24);
+        UiNumber_SetValue(UiElement_FindById(p, 0x4d), 0, e->b26);
+        UiNumber_SetValue(UiElement_FindById(p, 0x50), 0, e->b27);
+        UiNumber_SetValue(UiElement_FindById(p, 0x53), 0, e->w4);
+        UiNumber_SetValue(UiElement_FindById(p, 0x56), 0, e->w8);
         w2 = UiElement_FindById(p, 0x5a);
         i = 0;
         s = e->arr;
@@ -149,8 +149,8 @@ u32 func_ov009_02132fc0(u32 a, void *p, u32 c, u32 idx)
     cond:
         if (i < 20) goto body;
         e->arr[19] = 0;
-        func_020b02dc(w2, e->arr, 0);
-        func_020afc78(UiElement_FindById(p, 0x46), 0, e->b23);
+        UiText_SetString(w2, e->arr, 0);
+        UiNumber_SetValue(UiElement_FindById(p, 0x46), 0, e->b23);
         w = UiElement_FindById(p, 0x5b);
         w->w8 &= ~0x400000;
         w = UiElement_FindById(p, 0x7a);
@@ -166,6 +166,6 @@ u32 func_ov009_02132fc0(u32 a, void *p, u32 c, u32 idx)
             w->w8 &= ~0x400000;
         }
     }
-    func_020afc78(UiElement_FindById(p, 0x44), 0, idx + 1);
+    UiNumber_SetValue(UiElement_FindById(p, 0x44), 0, idx + 1);
     return 1;
 }

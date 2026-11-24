@@ -50,7 +50,7 @@ typedef struct Self {
 extern G *gWorldMap;
 extern void *data_0212f280;
 extern void UiObj_RequestDestroy(void *);
-extern void func_020a2d04(void *);
+extern void UiTexture_Release(void *);
 extern void Mem_Free(void *);
 extern void func_020e0f6c(void);
 extern s32 func_020b204c(s32);
@@ -86,11 +86,11 @@ void WorldMap_Exit(Self *self)
         UiObj_RequestDestroy(gWorldMap->f170);
     }
     if (gWorldMap->f836c != 0) {
-        func_020a2d04(gWorldMap->f836c);
+        UiTexture_Release(gWorldMap->f836c);
         gWorldMap->f836c = 0;
     }
     if (gWorldMap->fe8 != 0) {
-        func_020a2d04(gWorldMap->fe8);
+        UiTexture_Release(gWorldMap->fe8);
         gWorldMap->fe8 = 0;
     }
     Mem_Free(gWorldMap->f8370);

@@ -68,7 +68,7 @@ extern u8 data_0211bf60[];
 extern u8 data_0211bf70[];
 extern u8 data_0211bf78[];
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_020304b8(u32);
+extern void Mem_SetAllocMode(u32);
 extern void Mem_ResetAllocMode(void);
 extern s32 func_020304dc(u32, u32);
 extern u32 func_020278d8(void *);
@@ -91,7 +91,7 @@ void func_020254d4(N *n)
     u8 *e;
 
     if (n->w24 == 5) {
-        func_020304b8(5);
+        Mem_SetAllocMode(5);
     }
     MI_CpuFill8(&q, 0, 0x24c);
     q.b0 = 1;

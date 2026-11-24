@@ -34,7 +34,7 @@ typedef struct {
     u32 f0;
 } Msg;
 
-extern G data_02131644;
+extern G gUiWindows;
 
 extern void UiObj_SetRect(void *o, u16 a, u16 b, s32 c, u16 d);
 extern void UiObj_ShowTree(void *o);
@@ -53,7 +53,7 @@ u32 func_020dd464(S2 *o, Msg *m)
     {
         s32 i;
         u32 z;
-        data_02131644.f24 = (S *)o;
+        gUiWindows.f24 = (S *)o;
         z = i = 0;
         goto c1;
     b1:
@@ -74,7 +74,7 @@ u32 func_020dd464(S2 *o, Msg *m)
         i = 0;
         goto c2;
     b2:
-        e = &data_02131644.f24->e[i];
+        e = &gUiWindows.f24->e[i];
         if (e->f0 != 0) {
             if (e->flag != 0) {
                 if (func_020a3f2c(e->f0) == 0) {
@@ -96,7 +96,7 @@ u32 func_020dd464(S2 *o, Msg *m)
         i = z = 0;
         goto c3;
     b3:
-        e = &data_02131644.f24->e[i];
+        e = &gUiWindows.f24->e[i];
         if (e->f0 != 0) {
             func_020a49c0(e->f0);
             e->f0 = z;
@@ -104,7 +104,7 @@ u32 func_020dd464(S2 *o, Msg *m)
         i++;
     c3:
         if (i < 2) goto b3;
-        data_02131644.f24 = 0;
+        gUiWindows.f24 = 0;
         break;
     }
     default:

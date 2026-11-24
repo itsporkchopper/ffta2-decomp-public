@@ -14,13 +14,13 @@ typedef struct {
 
 extern u32 data_0213110c[4];
 extern u16 data_02131104;
-extern s32 func_02053aa8(u32 h);
+extern s32 Obj_GetSelectedItemById(u32 h);
 extern void func_020bd4a0(S *s, s32 a, s32 b);
-extern void func_02091a9c(u32 a);
+extern void Text_SetPrimaryArgument(u32 a);
 
 void func_020bf788(S *s)
 {
-    s32 a = func_02053aa8(s->f84);
+    s32 a = Obj_GetSelectedItemById(s->f84);
     if (s->f31 != 0) {
         data_0213110c[3] = *(u32 *)((u8 *)s + 0x5c4 + (a - 10) * 4);
     }
@@ -40,7 +40,7 @@ void func_020bf788(S *s)
         func_020bd4a0(s, 1, 0xb883);
         break;
     case 6:
-        func_02091a9c(data_02131104);
+        Text_SetPrimaryArgument(data_02131104);
         func_020bd4a0(s, 1, 0xb88d);
         break;
     }

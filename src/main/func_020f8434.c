@@ -7,7 +7,7 @@ extern const u8 data_0211b3f4[];
 extern void func_0211431c(void);
 extern void func_0211426c(void);
 extern void func_0211408c(void);
-extern u32 func_020e501c(const u8 *, s32, u8 *);
+extern u32 ResourceLoad_Start(const u8 *, s32, u8 *);
 extern void ResourceLoad_RequestDestroy(u32);
 extern void UiObj_SetRect(u8 *, s32, s32, s32, s32);
 extern s32 Stub_ReturnZero(u8 *, s32);
@@ -41,7 +41,7 @@ s32 func_020f8434(u8 *self, u32 *msg)
         *(u32 *)(self + 0xd4) = 0;
         *(u32 *)(self + 0xd8) = 0;
         *(u32 *)(self + 0xdc) = 0;
-        *(u32 *)(self + 0xe0) = func_020e501c(data_0211b3f4, 0x14, self);
+        *(u32 *)(self + 0xe0) = ResourceLoad_Start(data_0211b3f4, 0x14, self);
         self[0x7c] = 1;
         UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
         func_ov007_0213d78c(0);

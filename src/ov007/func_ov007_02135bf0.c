@@ -33,7 +33,7 @@ extern S *data_ov007_02142968;
 extern u8 data_ov007_021422e4[];
 extern u8 data_ov007_021422f4[];
 extern u32 func_ov007_02135ba8(u32 sel, void *a, u32 b);
-extern u32 func_020e501c(void *a, u32 b, void *c);
+extern u32 ResourceLoad_Start(void *a, u32 b, void *c);
 extern void UiObj_SetRect(S *a, u32 b, u32 c, u32 d, u32 e);
 extern u32 Stub_ReturnZero(S *a, u32 b);
 extern void UiObj_ShowTree(S *a);
@@ -80,7 +80,7 @@ u32 func_ov007_02135bf0(S *a, M *m)
             break;
         }
         a->b85 = func_ov007_02135ba8(a->b84, a->arr, sz);
-        a->dc = func_020e501c(tbl, cnt, a);
+        a->dc = ResourceLoad_Start(tbl, cnt, a);
         UiObj_SetRect(a, 0, 0, 0x100, 0xc0);
         break;
     }

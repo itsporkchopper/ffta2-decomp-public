@@ -14,7 +14,7 @@ extern s32 MsgGroup_GetLoadState(u32);
 extern void Msg_LoadGroup(u32, u32, s32);
 extern s32 SystemData_GetTable(u32);
 extern void SystemData_LoadTable(u32, s32);
-extern u32 func_02094160(u32);
+extern u32 Unit_ResolveSelector(u32);
 extern u32 func_020a48b0(u32);
 extern void func_02099e50(u32, u32);
 extern u32 func_0201d63c(void);
@@ -24,7 +24,7 @@ extern u32 FileEntry_Open(void *);
 extern s32 FileEntry_GetSize(u32);
 extern u32 Mem_AllocFromHeap(u32, s32, s32, s32);
 extern void FileEntry_StartRead(u32, u32, s32);
-extern u32 func_0201fce4(u32, void *, u32, s32);
+extern u32 FileEntry_OpenPacked(u32, void *, u32, s32);
 extern u32 func_02098ea4(u32);
 extern s32 func_020a2aac(u32);
 extern void func_020a2a64(u32);
@@ -185,7 +185,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
                 switch (s->a) {
                 case 0:
                     c = s->b != 0 ? 1 : 0;
-                    func_02099e50(func_020a48b0(func_02094160(s->f4 & 0xff)), c);
+                    func_02099e50(func_020a48b0(Unit_ResolveSelector(s->f4 & 0xff)), c);
                     break;
                 case 1:
                     c = s->b != 0 ? 1 : 0;
@@ -236,7 +236,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
                         nm = buf58;
                         break;
                     }
-                    q->fc = func_0201fce4(r5, nm, x9, 1);
+                    q->fc = FileEntry_OpenPacked(r5, nm, x9, 1);
                     x9 = FileEntry_GetSize(q->fc);
                     n = r6->b1;
                     if (n == 0xff) n = 6;

@@ -28,7 +28,7 @@ typedef struct {
 extern u8 data_0211b5f4[];
 extern u8 data_0211b5fc[];
 extern u8 data_0211e63c[];
-extern u32 func_020e501c(void *s, s32 a, void *o);
+extern u32 ResourceLoad_Start(void *s, s32 a, void *o);
 extern void func_020fd1ec(O *o);
 extern void func_020fd074(O *o, u32 b);
 extern u32 func_020e51f0(u32 a, void *b);
@@ -68,11 +68,11 @@ s32 func_020fd510(O *o, M *m)
         if (o->b92 != 4) { if (o->b92 != 5) { if (o->b92 != 6) o->f9c |= 4; } }
         o->b7c = 1;
         if (((s32)(o->f9c << 31) >> 31) != 0) {
-            o->f124 = func_020e501c(data_0211b5f4, 2, o);
+            o->f124 = ResourceLoad_Start(data_0211b5f4, 2, o);
         } else if (((s32)(o->f9c << 29) >> 31) != 0) {
-            o->f124 = func_020e501c(data_0211b5fc, 1, o);
+            o->f124 = ResourceLoad_Start(data_0211b5fc, 1, o);
         } else {
-            o->f124 = func_020e501c(0, 0, o);
+            o->f124 = ResourceLoad_Start(0, 0, o);
         }
         break;
     case 7:

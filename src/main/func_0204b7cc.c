@@ -38,7 +38,7 @@ extern const u8 (data_0211c354[]);
 extern struct { u32 pad0; u8 b4; } data_02129998;
 extern T *UiTexture_FindByName(const void *p);
 extern R *UiTexture_GetRect(T *t, s32 i);
-extern s32 func_020a37dc(T *t, s32 z);
+extern s32 UiTexture_GetPaletteAddress(T *t, s32 z);
 
 #define REG(a) (*(vu32 *)(a))
 static inline void G3_TexImageParam(u32 fmt, u32 gen, u32 s, u32 t, u32 rep, u32 flip, u32 pl0, u32 addr)
@@ -108,7 +108,7 @@ void func_0204b7cc(S *s0)
         a11 = t->b10;
         a9 = t->b11;
         tex = t->w38;
-        sz = sza * szb + func_020a37dc(t, 0);
+        sz = sza * szb + UiTexture_GetPaletteAddress(t, 0);
         px = r ? r->h0 : 0;
         py = r ? r->h2 : 0;
         pw = (r ? r->h4 : 0) & 0xff;

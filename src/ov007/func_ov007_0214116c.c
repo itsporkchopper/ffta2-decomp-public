@@ -34,7 +34,7 @@ extern u8 data_ov007_02142930[];
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
-extern u32 func_020e501c(void *a, u32 b, void *c);
+extern u32 ResourceLoad_Start(void *a, u32 b, void *c);
 extern void UiObj_SetRect(P *p, s32 a, s32 b, u32 c, u32 d);
 extern void func_ov007_021407ac(P *p);
 extern void UiObj_ShowTree(P *p);
@@ -44,7 +44,7 @@ extern u32 Stub_ReturnZero(P *p, u32 v);
 extern u32 func_020e51f0(u32 a, void *b);
 extern u32 func_ov007_02140504(u32 a, Fl *b);
 extern u32 func_ov007_02140004(void *a, s32 b, u32 c, P *d, Fl *e);
-extern void func_020e0efc(s32 a, s32 b, s32 c);
+extern void UiTextPanel_SetGroupOffset(s32 a, s32 b, s32 c);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern u32 func_ov007_0213f7c8(u32 a, u32 b);
 extern u32 func_ov007_0213f214(u32 a, u32 b, u32 c);
@@ -114,7 +114,7 @@ u32 func_ov007_0214116c(P *p, M *m)
         p->obj[4] = 0;
         p->obj[2] = 0;
         p->f728 = 0;
-        p->f730 = func_020e501c(data_ov007_02142858, 2, p);
+        p->f730 = ResourceLoad_Start(data_ov007_02142858, 2, p);
         UiObj_SetRect(p, 0, 0, 0x100, 0xc0);
         break;
     }
@@ -134,8 +134,8 @@ u32 func_ov007_0214116c(P *p, M *m)
         loc.b1 = p->f72c.b6;
         p->obj[6] = func_ov007_02140504(r4, &loc);
         p->obj[5] = func_ov007_02140004(p->cells, p->f704, r4, p, &loc);
-        func_020e0efc(0, 0, -0x36);
-        func_020e0efc(2, 0, 0xad);
+        UiTextPanel_SetGroupOffset(0, 0, -0x36);
+        UiTextPanel_SetGroupOffset(2, 0, 0xad);
         if (p->f72c.b4 == 0) {
             UiTextPanel_Show(0, 0x71, 0x23de, 1);
             p->obj[1] = func_ov007_0213f7c8(p->f86, r4);

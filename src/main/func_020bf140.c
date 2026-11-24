@@ -61,11 +61,11 @@ extern struct { u16 a; u16 b; u16 c; } data_02131130;
 extern u32 func_020566ec(u32 h);
 extern void Obj_ClearCurrentById(u32 h);
 extern void MsgGroup_Unload(s32 a);
-extern void func_020a2ae8(s32 a);
+extern void Sound_PlayMenuEffect(s32 a);
 extern void func_020e0834(void);
 extern void UiTextPanel_HideById(s32 a);
 extern void func_020e086c(u32 a);
-extern void func_020e10c8(void);
+extern void HelpWindow_RequestClose(void);
 extern void func_020e639c(void);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 
@@ -87,7 +87,7 @@ s32 func_020bf140(S *s)
     case 12:
     L1c8:
         if ((s->f5ac & 4) == 0) {
-            func_020a2ae8(10);
+            Sound_PlayMenuEffect(10);
             return 0;
         }
         if (f != 0) {
@@ -104,7 +104,7 @@ s32 func_020bf140(S *s)
         UiTextPanel_HideById(0x10);
         UiTextPanel_HideById(0x20);
         func_020e086c(data_02131100);
-        func_020e10c8();
+        HelpWindow_RequestClose();
         return 1;
     case 1:
     case 2:

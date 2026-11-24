@@ -24,9 +24,9 @@ typedef struct {
 
 extern void Obj_ClearCurrentById(u32 a);
 extern void MsgGroup_Unload(s32 a);
-extern void func_020a2ae8(s32 a);
+extern void Sound_PlayMenuEffect(s32 a);
 extern void UiTextPanel_HideById(s32 a);
-extern void func_020e10c8(void);
+extern void HelpWindow_RequestClose(void);
 
 s32 func_020bf380(S *s)
 {
@@ -39,10 +39,10 @@ s32 func_020bf380(S *s)
         s->w.fA = 1;
         s->f5b8 = 0;
         s->f5b4 = 0x10000007;
-        func_020a2ae8(1);
+        Sound_PlayMenuEffect(1);
         UiTextPanel_HideById(0x10);
         UiTextPanel_HideById(0x20);
-        func_020e10c8();
+        HelpWindow_RequestClose();
         return 1;
     default:
         return 0;

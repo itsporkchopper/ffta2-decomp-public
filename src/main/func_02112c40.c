@@ -5,7 +5,7 @@ extern s32 func_0210ce84(void);
 extern s32 SaveData_GetFlag(s32);
 extern void func_0208a55c(s32, s32, s32);
 extern s32 func_0208a5bc(void);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern void func_02112b20(u8 *, s32, s32);
 extern void SaveData_SetFlag(s32, s32);
 
@@ -21,7 +21,7 @@ void func_02112c40(u8 *o, s32 cb)
         (*(void (**)(s32))(o + 0xc))(1);
     }
     (*(void (**)(s32))(o + 0xc))(cb);
-    func_020a2ae8(0x16);
+    Sound_PlayMenuEffect(0x16);
     func_02112b20(o, 0x90cd, 0x50);
     SaveData_SetFlag(0x37, 1);
     SaveData_SetFlag(0x74a, 1);

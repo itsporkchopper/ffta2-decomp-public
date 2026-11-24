@@ -3,13 +3,13 @@
 typedef struct L { struct L *prev; struct L *next; u8 pad[0xf4 - 8]; void *f4; } L;
 typedef struct G { L *f0; L *head; L *tail; } G;
 extern G *data_02128b80;
-extern L *func_02030338(s32 n, s32 z);
+extern L *Mem_AllocTailByCategory(s32 n, s32 z);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 
 L *func_0202f93c(void)
 {
     G *g = data_02128b80;
-    L *l = func_02030338(0x13c, 0);
+    L *l = Mem_AllocTailByCategory(0x13c, 0);
     if (l == 0) return 0;
     MI_CpuFill8(l, 0, 0x13c);
     l->f4 = 0;

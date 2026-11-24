@@ -6,7 +6,7 @@ extern u8 *Battle_GetContext(void);
 extern Q *UnitActor_FindByUnit(u8 *p, u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern s32 BattleSlot_GetProperty(u32 a, u32 b);
-extern void func_0205d83c(Q *q, u8 *d, u8 *e);
+extern void UnitActor_GetBattleSlotPosition(Q *q, u8 *d, u8 *e);
 extern s32 func_020934d0(void *c0, u32 b, u32 c, u8 *d, u8 *e, u16 n);
 extern s32 func_020c09ec(Q *q, u32 a, u32 b, u16 n);
 
@@ -19,7 +19,7 @@ s32 func_020c610c(u32 *a, u32 b, u32 c, u8 *d, u8 *e)
     n = BattleSlot_GetProperty(Unit_GetProperty(*a, 1), 0x34);
     r = 0;
     if (q->c0 == 0) {
-        func_0205d83c(q, d, e);
+        UnitActor_GetBattleSlotPosition(q, d, e);
         r = 1;
         goto done;
     }

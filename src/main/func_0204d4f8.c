@@ -4,7 +4,7 @@ extern u32 func_0204aa60(u8 *p);
 extern u8 *Mem_AllocSigned(s32 n, s32 size);
 extern s32 Text_IsControlCode(s32 c);
 extern s32 Text_ControlCodeEquals(s32 c, s32 k);
-extern u8 *func_0204a9a0(u8 *p);
+extern u8 *Text_GetControlArgument(u8 *p);
 extern u8 *func_020fa2ac(u8 *p, s32 v);
 extern u32 Text_GetLineLength(void);
 extern s32 func_020845c8(void);
@@ -39,7 +39,7 @@ body:
     c = p[i];
     if (Text_IsControlCode(c) != 0) {
         if (Text_ControlCodeEquals(c, 10) != 0) {
-            t = func_020fa2ac(func_0204a9a0(p + i), 0);
+            t = func_020fa2ac(Text_GetControlArgument(p + i), 0);
             cnt = Text_GetLineLength();
             h = func_020845c8();
             j = 0;

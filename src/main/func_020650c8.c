@@ -14,7 +14,7 @@ extern void func_020479fc(u32, u32);
 extern void func_02061540(u32, u32, u32, F *);
 extern BOOL func_020c37a8(u32);
 extern void UiTextPanel_Show(u32, u32, u32, u32);
-extern void func_020e0bfc(u32, u32);
+extern void UiTextPanel_SetNormalBrightnessById(u32, u32);
 extern void func_02047dd8(B *, F *);
 extern void func_02049518(F *, u32, u32, u32, u32);
 extern void UnitActor_GetTilePosition(O *, u8 *, u8 *);
@@ -24,7 +24,7 @@ extern void func_02082ac4(u8 *);
 extern u32 Pad_GetPressed(void);
 extern u32 func_02064c54(u32, O *, u8 *, u8 *);
 extern void *func_020a0c74(void);
-extern void func_020a2ae8(u32);
+extern void Sound_PlayMenuEffect(u32);
 extern void func_0206e8f8(u32, u32, u32);
 extern void UnitActor_QueueStateAnimationByUnit(u8 *, u32, u32);
 extern BOOL UnitActor_IsQueueEmptyByUnit(u8 *, u32);
@@ -50,7 +50,7 @@ u32 func_020650c8(u32 a, O *o, u32 c, u32 d, u32 e, F *f)
     func_02061540(a, UnitActor_GetUnit(o), c, f);
     if (!func_020c37a8(UnitActor_GetUnit(o))) {
         UiTextPanel_Show(0, 3, 0x23de, 0);
-        func_020e0bfc(3, d);
+        UiTextPanel_SetNormalBrightnessById(3, d);
     }
     f->fn(1);
     func_02047dd8(&l.b, f);
@@ -105,7 +105,7 @@ dpad:
         if (r6 != r4) {
             r6 = r4;
             l.b21 = 0xff;
-            func_020a2ae8(6);
+            Sound_PlayMenuEffect(6);
             func_0206e8f8(UnitActor_GetUnit(o), r4, 0);
             G = Battle_GetContext();
             UnitActor_QueueStateAnimationByUnit(G + 0x1b8 + 0x9c00, UnitActor_GetUnit(o), 0);
@@ -121,12 +121,12 @@ dpad:
             Unit_GetProperty(UnitActor_GetUnit(o), 1)[10] = l.b20;
             if (e) func_020479fc(0, 1);
             func_020e0bc8(0);
-            func_020a2ae8(1);
+            Sound_PlayMenuEffect(1);
             r4 = 1;
             break;
         } else if (r8 & 2) {
             if (d == 0) {
-                func_020a2ae8(0xa);
+                Sound_PlayMenuEffect(0xa);
             } else {
                 r4 = 1;
                 for (;;) {
@@ -134,7 +134,7 @@ dpad:
                     f->fn(r4);
                 }
                 func_020e0bc8(0);
-                func_020a2ae8(4);
+                Sound_PlayMenuEffect(4);
                 func_020a0798(v14);
                 r4 = 0;
                 break;

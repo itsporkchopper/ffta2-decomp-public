@@ -29,8 +29,8 @@ extern void func_020249c8(void *);
 extern u32 func_020b82c8(s32, s32);
 extern void func_0206c760(s32, s32, u32, s32);
 extern void func_02063574(s32);
-extern u32 func_02070478(void *, s32, s32, const char *, s32);
-extern void func_02070174(void *);
+extern u32 BattleCalc_CallFunction(void *, s32, s32, const char *, s32);
+extern void BattleCalc_Release(void *);
 extern void func_0206cea0(u32, s32, s32, Vt *);
 extern void func_020611b8(void *, s32, s32, s32, s32 *, s32, s32);
 extern s32 func_020adbe4(void);
@@ -97,9 +97,9 @@ s32 func_0206cf80(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 p4, u16 p5, s32 p6, s32 p7
             if (func_02063524(p2) != 0) func_02063574(p2);
         } else {
             if (!c400(p2) && c1(p2) && Unit_TestFlagSafe(p2, 2) == 0) {
-                r6 = (u16)func_02070478(a0 + 0x6c + 0xc400, 4, 0x4007, data_0211c6c8, p2);
+                r6 = (u16)BattleCalc_CallFunction(a0 + 0x6c + 0xc400, 4, 0x4007, data_0211c6c8, p2);
             }
-            func_02070174((u8 *)Battle_GetContext() + 0x6c + 0xc400);
+            BattleCalc_Release((u8 *)Battle_GetContext() + 0x6c + 0xc400);
             if (r6 != 0) func_0206cea0(r6, q[1], q[0], vt);
             if (Unit_TestFlagSafe(p2, 2) == 0 && !c400(p2)) {
                 func_020611b8((u8 *)Battle_GetContext() + 0x380 + 0xc000, 0, 0x18, 0, &p2, 1, 0x32);
@@ -120,7 +120,7 @@ s32 func_0206cf80(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 p4, u16 p5, s32 p6, s32 p7
         }
         func_02082388(a0, vt, 0, 0, 0);
     } else {
-        func_02070174((u8 *)Battle_GetContext() + 0x6c + 0xc400);
+        BattleCalc_Release((u8 *)Battle_GetContext() + 0x6c + 0xc400);
     }
     if (func_020adbe4() != 0) func_020ad788();
     if (r4 != 0) UnitActor_QueueStateAnimationByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p2, 0);

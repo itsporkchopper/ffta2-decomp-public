@@ -108,7 +108,7 @@ extern void func_02111714(void *);
 extern void func_020e639c(void);
 extern void func_0211218c(void);
 extern void func_02111788(void);
-extern void func_020e0efc(u32, u32, u32);
+extern void UiTextPanel_SetGroupOffset(u32, u32, u32);
 extern void UiTextPanel_HideById(u32);
 extern void func_ov011_021349ec(Obj *, void *);
 extern s32 Pad_GetPressed(void);
@@ -126,10 +126,10 @@ extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
 extern s32 func_02101b84(void);
 extern void ItemInfo_RequestRefresh(void);
 extern void func_ov011_02139310(Obj *, s32);
-extern s32 func_020e115c(void);
+extern s32 HelpWindow_IsClosed(void);
 extern void func_020e0c38(u32, u32);
 extern void func_020e0c78(u32, u32);
-extern void func_020a2ae8(u32);
+extern void Sound_PlayMenuEffect(u32);
 extern void func_020a2b54(u32);
 extern void func_ov011_02138abc(Obj *);
 extern void func_ov011_02138ecc(Obj *);
@@ -205,7 +205,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
             }
         }
         o->f84->f11 = o->f12;
-        func_020e0efc(2, 0, 0);
+        UiTextPanel_SetGroupOffset(2, 0, 0);
         UiTextPanel_HideById(0x24);
         if (!o->f17) {
             UiTextPanel_HideById(0x49);
@@ -301,7 +301,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
             o->f13 = 0;
         }
         if (o->b1fc != 0) {
-            if (func_020e115c() != 0) {
+            if (HelpWindow_IsClosed() != 0) {
                 o->b1fc = 0;
             }
             if (o->b1fc == 0 && !o->f15 && !o->f16) {
@@ -356,7 +356,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
             break;
         }
         case 3:
-            func_020a2ae8(0xb);
+            Sound_PlayMenuEffect(0xb);
             o->h212 = 0xcb92;
             o->f14 = 1;
             *(u32 *)o->f1f4 = func_ov011_0213f1fc(o->h212, &o->f1f8, 1, 0, 0);
@@ -365,7 +365,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
         case 4:
             if (st->fl.f16) {
                 if (o->h202 != 0) {
-                    func_020a2ae8(0xa);
+                    Sound_PlayMenuEffect(0xa);
                 }
             } else {
                 if (st->h6 == z - 1) {
@@ -386,7 +386,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
                     z = func_ov011_02139c18(o, st->h6);
                 }
                 if (z != 0) {
-                    func_020a2ae8(8);
+                    Sound_PlayMenuEffect(8);
                     func_ov011_021392a8(o);
                 }
             }
@@ -401,7 +401,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
             }
             o->f17 = 1;
             bank = &o->st->banks[o->st->bank];
-            func_020a2ae8(8);
+            Sound_PlayMenuEffect(8);
             o->f84->b603 = 0xf;
             o->f84->w5f8 = *bank->s[bank->order[m->idx]].a;
             o->f84->w5fc = o->f84->h5ec;
@@ -430,7 +430,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
                 }
             }
             if (o->f13) {
-                func_020a2ae8(0x10);
+                Sound_PlayMenuEffect(0x10);
                 o->b1fc = 6;
                 UiObj_SetHitTestEnabled(o->sub, 0);
             }

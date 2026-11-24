@@ -33,7 +33,7 @@ extern void func_0203412c(void *o, void *e, void *r);
 extern s16 *func_ov000_01ffb4cc(void);
 extern s16 *func_ov000_01ffb4d8(void);
 extern s32 *func_ov000_01ffb4e4(void);
-extern void func_02000e98(void *m, void *v, s32 sn, s32 cs);
+extern void MTX_RotAxis33(void *m, void *v, s32 sn, s32 cs);
 extern void MTX_MultVec33(void *v, void *m, void *o);
 extern void MTX_Scale44_(void *m, s32 x, s32 y, s32 z);
 extern void MTX_Identity44_(void *m);
@@ -135,7 +135,7 @@ top:
         ang = (u16)s->f28 >> 4;
         ang <<= 1;
         cs = data_02114774[ang + 1];
-        func_02000e98(m, axis, data_02114774[ang], cs);
+        MTX_RotAxis33(m, axis, data_02114774[ang], cs);
         sx = -0x1000;
         sy = -0x1000;
         j = 0;

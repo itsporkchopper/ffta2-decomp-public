@@ -26,8 +26,8 @@ typedef struct G {
 
 extern G *data_ov006_02136200;
 extern s8 data_021318a6;
-extern void func_020a2ae8(s32);
-extern void func_0204c884(s32);
+extern void Sound_PlayMenuEffect(s32);
+extern void TextObject_DestroyById(s32);
 extern void func_0204d684(u32, void *);
 extern s32 Text_GetLineWidth(u32, u32);
 extern s16 func_0204c7f0(void *);
@@ -49,11 +49,11 @@ void func_ov006_0213399c(s32 a)
         g->f250 = g->f24c;
         if (data_ov006_02136200->f24c != 0) {
             if (a != 0 && data_ov006_02136200->f25c != 0) {
-                func_020a2ae8(8);
+                Sound_PlayMenuEffect(8);
             }
             data_ov006_02136200->f25c = 1;
             if (data_ov006_02136200->hfc != -1) {
-                func_0204c884(data_ov006_02136200->hfc);
+                TextObject_DestroyById(data_ov006_02136200->hfc);
             }
             func_0204d684((u16)(s16)(data_ov006_02136200->f24c + 0xfa0), &b);
             g = data_ov006_02136200;
@@ -78,7 +78,7 @@ void func_ov006_0213399c(s32 a)
             data_ov006_02136200->hfc = func_0204c7f0(&b);
         } else {
             if (data_ov006_02136200->hfc != -1) {
-                func_0204c884(data_ov006_02136200->hfc);
+                TextObject_DestroyById(data_ov006_02136200->hfc);
                 data_ov006_02136200->hfc = -1;
             }
         }

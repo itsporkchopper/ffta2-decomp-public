@@ -9,7 +9,7 @@ typedef struct {
 } W;
 typedef struct { u32 pad; u32 pad2; u32 f8; u8 pad3[1]; u8 fd; u8 pad4[2]; u16 f10; u16 f12; u8 f14; u8 pad5; u16 f16; } O;
 typedef struct { u32 pad; u32 pad2; O *o; } S;
-extern void func_02091a9c(u32 a);
+extern void Text_SetPrimaryArgument(u32 a);
 extern void func_02091b20(u32 a);
 extern u32 func_02091894();
 extern s32 func_0204bb00(u32 a, u32 b);
@@ -19,7 +19,7 @@ extern u32 func_02093c0c(void);
 extern u32 func_02093c1c(void);
 extern void func_02085078(u32 a, u32 b, u32 c, void *d);
 extern void Msg_CopyRecord(u32 a, void *b);
-extern u32 func_02054da8(void *a, void *b);
+extern u32 Obj_CreateMessageWindow(void *a, void *b);
 extern void Obj_RequestOpenById(s32);
 extern s32 Obj_GetStateById(u32 a);
 extern void Obj_DestroyById(void *p);
@@ -49,29 +49,29 @@ void func_0209a46c(S *s)
         k = o->f10;
         switch (k) {
         case 0:
-            func_02091a9c(o->f12);
+            Text_SetPrimaryArgument(o->f12);
             func_02091b20(o->f14);
             if (o->f14 != 1) n += 1;
             break;
         case 1:
-            func_02091a9c(o->f12);
+            Text_SetPrimaryArgument(o->f12);
             func_02091b20(o->f14);
             if (o->f14 == 1) n += 2; else n += 3;
             break;
         case 2:
-            func_02091a9c(o->f12);
+            Text_SetPrimaryArgument(o->f12);
             n += 5;
             break;
         case 3:
-            func_02091a9c(o->f12);
+            Text_SetPrimaryArgument(o->f12);
             n += 6;
             break;
         case 4:
-            func_02091a9c(o->f12);
+            Text_SetPrimaryArgument(o->f12);
             n += 4;
             break;
         case 0x400:
-            func_02091a9c(o->f12);
+            Text_SetPrimaryArgument(o->f12);
             func_02091b20(o->f14);
             n = o->f16;
             break;
@@ -94,7 +94,7 @@ void func_0209a46c(S *s)
         w.f12 = 0x40;
         w.b3 = 0;
         w.b5 = 1;
-        { u32 id = func_02054da8(&w, b);
+        { u32 id = Obj_CreateMessageWindow(&w, b);
         o->f8 = id;
         Obj_RequestOpenById(id); }
         o->fd = 2;

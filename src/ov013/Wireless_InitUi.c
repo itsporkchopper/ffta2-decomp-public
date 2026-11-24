@@ -12,7 +12,7 @@ extern Q *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020a4768(void *a);
 extern s32 func_020a477c(void *a);
-extern u32 func_020a4850(void *a, s32 b);
+extern u32 UiLayout_Load(void *a, s32 b);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void func_020e0f28(void);
 extern s32 UiObj_Create(s32 a, s32 b, void *c, s32 d);
@@ -32,7 +32,7 @@ void Wireless_InitUi(Self *self)
     sp.e = 2;
     data_ov013_0213d190->f0 = func_020a477c(&sp);
     if (data_0212f280 == 0) {
-        data_0212f280 = func_020a4850(data_ov013_021381d4, 2);
+        data_0212f280 = UiLayout_Load(data_ov013_021381d4, 2);
     }
     for (;;) {
         if (UiResource_AreLoadsComplete() != 0) break;

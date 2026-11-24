@@ -9,7 +9,7 @@ extern u32 data_0212f280;
 extern const u8 data_0211b23c[];
 extern s32 func_020917cc(void);
 extern void Overlay_LoadSlot(u32);
-extern u32 func_020a4850(const u8 *, s32);
+extern u32 UiLayout_Load(const u8 *, s32);
 extern s32 MsgGroup_GetLoadState(s32);
 extern void Msg_LoadGroup(s32, s32, s32);
 extern s32 func_02091bfc(void);
@@ -21,7 +21,7 @@ extern void Mem_Free(Q *);
 extern void func_020e0f6c(void);
 extern void func_020a3924(u32);
 extern void MsgGroup_Unload(s32);
-extern void func_020e0efc(s32, s32, s32);
+extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void Overlay_UnloadCurrent(void);
 extern void func_02088120(s32, s32);
 extern u8 *func_020cb288(u32);
@@ -51,14 +51,14 @@ void func_020f87d0(u32 *self)
     case 0:
         if (func_020917cc() != 1) return;
         Overlay_LoadSlot(data_0211e48c);
-        data_0212f280 = func_020a4850(data_0211e4a8, 2);
+        data_0212f280 = UiLayout_Load(data_0211e4a8, 2);
         if (MsgGroup_GetLoadState(0x11) == 0) Msg_LoadGroup(6, 0x11, 1);
         self[2] = 1;
     case 1:
         if (MsgGroup_GetLoadState(0x11) != 2) return;
         if (UiResource_AreLoadsComplete() == 0) return;
         func_020e0f28();
-        func_020e0efc(2, 0, 0xad);
+        UiTextPanel_SetGroupOffset(2, 0, 0xad);
         if (data_02131b7c.q != 0) {
             self[2] = 6;
             return;
@@ -95,7 +95,7 @@ void func_020f87d0(u32 *self)
             func_020a3924(data_0212f280);
             data_0212f280 = 0;
             MsgGroup_Unload(0x11);
-            func_020e0efc(2, 0, 0);
+            UiTextPanel_SetGroupOffset(2, 0, 0);
             Overlay_UnloadCurrent();
             func_02088120(2, 1);
             r5 = 1;
@@ -145,7 +145,7 @@ void func_020f87d0(u32 *self)
             func_020a3924(data_0212f280);
             data_0212f280 = 0;
             MsgGroup_Unload(0x11);
-            func_020e0efc(2, 0, 0);
+            UiTextPanel_SetGroupOffset(2, 0, 0);
             Overlay_UnloadCurrent();
             self[2] = 10;
             r5 = 10;

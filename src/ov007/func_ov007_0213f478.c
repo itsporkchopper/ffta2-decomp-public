@@ -7,7 +7,7 @@ extern Ent *UiElement_FindById(u8 *p, u32 n);
 extern u32 func_020a51d4(u8 *a, u32 b);
 extern void func_020b0dd4(Ent *e, u32 a, u8 *b, u32 c);
 extern void UiImage_SetPaletteIndex(Ent *e, u32 a);
-extern void func_020b020c(Ent *e, u32 a, u32 b);
+extern void UiText_SetMessage(Ent *e, u32 a, u32 b);
 
 BOOL func_ov007_0213f478(u8 *p, u8 *base, u32 unused, s32 idx)
 {
@@ -44,6 +44,6 @@ BOOL func_ov007_0213f478(u8 *p, u8 *base, u32 unused, s32 idx)
         func_020b0dd4(e, 0, d, 0x80);
         UiImage_SetPaletteIndex(e, t);
     }
-    func_020b020c(UiElement_FindById(base, 4), q->a, 0);
+    UiText_SetMessage(UiElement_FindById(base, 4), q->a, 0);
     return 1;
 }

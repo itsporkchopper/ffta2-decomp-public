@@ -1,5 +1,5 @@
 #include "types.h"
-extern u8 *func_020bca94(void);
+extern u8 *BattleSlot_GetArray(void);
 extern u32 BattleSlot_GetProperty(u8 *o, u32 k);
 extern u32 Unit_GetProperty(u32 o, u32 m);
 static inline BOOL z(u32 o) {
@@ -15,7 +15,7 @@ s32 func_020bb3e4(u32 *out, s32 max, BOOL (*pred)(u32)) {
     s32 n;
     s32 i;
     s32 f;
-    p = func_020bca94();
+    p = BattleSlot_GetArray();
     n = 0;
     i = 0;
     goto cond;

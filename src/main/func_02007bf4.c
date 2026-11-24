@@ -10,7 +10,7 @@ extern void func_02008314(void);
 extern void func_02009a4c(void);
 extern void func_02008ad0(void);
 extern void func_02008ddc(void);
-extern void func_02006eec(void);
+extern void OS_InitThread(void);
 extern void func_02008bc4(void);
 extern void func_02010ba4(void);
 extern void func_020103dc(void);
@@ -29,7 +29,7 @@ void func_02007bf4(void)
     func_02009a4c();
     func_02008ad0();
     func_02008ddc();
-    func_02006eec();
+    OS_InitThread();
     func_02008bc4();
     func_02010ba4();
     func_020103dc();

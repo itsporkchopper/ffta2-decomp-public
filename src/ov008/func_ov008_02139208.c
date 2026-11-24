@@ -86,13 +86,13 @@ extern void func_020a5450();
 extern void func_020b37c4();
 extern void func_020b18dc();
 extern void func_020b17d0();
-extern s32 func_020e0cf0();
+extern s32 UiTextPanel_GetStateById();
 extern void UiTextPanel_Show();
 extern u8 *UiElement_FindById();
 extern void func_020b0c04();
 extern void func_020b0dd4();
 extern void UiImage_SetPaletteIndex();
-extern void func_020b02dc();
+extern void UiText_SetString();
 extern s32 func_020e0ea0();
 extern void UiObj_SetRect();
 extern void func_020b4c24();
@@ -144,7 +144,7 @@ cond:
     if (n != 0) func_020b18dc((u8 *)n + 0x24, 0x18);
     n = (s32)(o->f7c ? o->f7c->f7c : 0);
     if (n != 0) func_020b17d0((u8 *)n + 0x24);
-    if (func_020e0cf0(0x48) != 4) {
+    if (UiTextPanel_GetStateById(0x48) != 4) {
         UiTextPanel_Show(0, 0x48, 0x233b, 0);
     }
     d = (D *)UiElement_FindById(o->f24, 0x13);
@@ -152,7 +152,7 @@ cond:
     func_020b0dd4(d, 0, a, 0x80);
     UiImage_SetPaletteIndex(d, a->f80);
     d = (D *)UiElement_FindById(o->f24, 0x14);
-    func_020b02dc(d, a->t[0].f0, 0);
+    UiText_SetString(d, a->t[0].f0, 0);
     i = o->f22;
     UiObj_SetRect(o, o->f1c, (s16)(func_020e0ea0(0) - i - 1), o->f20, i);
     func_020b4c24(o->f7c, o->f8c, 0xffff, 0);

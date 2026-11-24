@@ -23,8 +23,8 @@ typedef struct {
 
 extern void func_020b491c(void *, s32, s32);
 extern Obj *UiElement_FindById(void *, s32);
-extern void func_020b02dc(void *, u32, s32);
-extern s32 func_020a4e88(s32);
+extern void UiText_SetString(void *, u32, s32);
+extern s32 UiColor_Get(s32);
 extern void func_020b0460(void *, s32);
 extern u32 func_020b0b98(void *);
 extern void UiImage_SetTextureRectIndex(void *, u32);
@@ -38,16 +38,16 @@ s32 func_ov011_02136528(Self *self, void *a, s32 b, s32 c) {
     z = 0;
     func_020b491c(self->rec, b, c);
     o = UiElement_FindById(a, 8);
-    func_020b02dc(o, e->w88, z);
+    UiText_SetString(o, e->w88, z);
     if (e->f0 && !e->f1) {
         o->w8 |= 0x8000000;
     } else {
         o->w8 &= ~0x8000000;
     }
     if (e->f0 && e->f1) {
-        func_020b0460(o, func_020a4e88(0x2a));
+        func_020b0460(o, UiColor_Get(0x2a));
     } else {
-        func_020b0460(o, func_020a4e88(0));
+        func_020b0460(o, UiColor_Get(0));
     }
     o = UiElement_FindById(a, 0xa);
     v = func_020b0b98(o);

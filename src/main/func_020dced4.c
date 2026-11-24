@@ -13,9 +13,9 @@ typedef struct {
 
 typedef struct { u32 pad[11]; void *f2c; } G1;
 
-extern G1 data_02131644;
+extern G1 gUiWindows;
 
-extern void *func_020e501c(const void *a, s32 b, void *c);
+extern void *ResourceLoad_Start(const void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(void *p);
 extern void func_020e52fc(void *o);
 extern void func_020e55f8(void *o);
@@ -28,8 +28,8 @@ u32 func_020dced4(O *o, Msg *m)
     case 1:
         func_020e52fc(o);
         o->bac = 0;
-        o->f1ac = func_020e501c(0, 0, o);
-        data_02131644.f2c = o;
+        o->f1ac = ResourceLoad_Start(0, 0, o);
+        gUiWindows.f2c = o;
         break;
     case 7:
         func_020dcd3c(o);
@@ -46,7 +46,7 @@ u32 func_020dced4(O *o, Msg *m)
             ResourceLoad_RequestDestroy(o->f1ac);
             o->f1ac = 0;
         }
-        data_02131644.f2c = 0;
+        gUiWindows.f2c = 0;
         break;
     default:
         return Stub_ReturnZero(o, 0);

@@ -1,9 +1,9 @@
 #include "types.h"
-extern u8 *data_0212e4a4;
+extern u8 *gGraphicsTransferState;
 #pragma opt_loop_invariants off
 BOOL func_020837b8(u32 add)
 {
-    u8 *p = data_0212e4a4;
+    u8 *p = gGraphicsTransferState;
     s32 i;
     u32 sum;
     s32 idx;

@@ -1,8 +1,8 @@
 #include "types.h"
-extern u8 *func_020bd280(void);
+extern u8 *UnitRoster_GetArray(void);
 extern BOOL func_020bae78(u8 *o, s32 id);
 BOOL func_020bb110(s32 id) {
-    u8 *o = func_020bd280();
+    u8 *o = UnitRoster_GetArray();
     s32 i = 0;
     goto cond;
 body:

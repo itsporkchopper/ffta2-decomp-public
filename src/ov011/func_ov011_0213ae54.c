@@ -13,7 +13,7 @@ typedef struct {
 
 extern void func_ov011_02134744(void *, void *);
 extern s32 func_ov011_0213471c(void *);
-extern void func_020b27c4(void *, s32);
+extern void UiObj_SetDrawPriority(void *, s32);
 extern void Stub_ReturnZero(void *, s32);
 extern void HitRects_SetEnabled(void *, s32);
 extern void HitRects_Register(void *);
@@ -23,7 +23,7 @@ s32 func_ov011_0213ae54(Self *self, s32 *msg) {
     switch (msg[0]) {
     case 1:
         func_ov011_02134744(self, msg);
-        func_020b27c4(self, 0x65);
+        UiObj_SetDrawPriority(self, 0x65);
         break;
     case 3:
         if (self->f1d8 != 0) {

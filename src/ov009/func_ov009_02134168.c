@@ -15,7 +15,7 @@ typedef struct {
 extern G *gSaveMenu;
 extern void Obj_CloseAndDestroy(u32 a, u32 b, u32 c);
 extern void func_0210dd04(u32 a, u32 b);
-extern void func_02091a9c(u32 a);
+extern void Text_SetPrimaryArgument(u32 a);
 extern void func_ov009_02133db0(u32 a, u32 b);
 
 void func_ov009_02134168(u32 a, u32 b, s32 idx, u32 flag)
@@ -25,7 +25,7 @@ void func_ov009_02134168(u32 a, u32 b, s32 idx, u32 flag)
         func_0210dd04(a, 0x90ab);
     }
     gSaveMenu->w2c = 0;
-    func_02091a9c(idx + 1);
+    Text_SetPrimaryArgument(idx + 1);
     func_ov009_02133db0(a, 0xcb83);
     gSaveMenu->e[idx].w0 = 0;
 }

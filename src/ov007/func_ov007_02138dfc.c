@@ -13,9 +13,9 @@ typedef struct O {
 extern u32 func_ov007_021361d8(u32 a);
 extern u8 *func_020cb288(u32 a);
 extern O *UiElement_FindById(void *a, u32 b);
-extern void func_020b020c(O *o, u32 a, u32 b);
+extern void UiText_SetMessage(O *o, u32 a, u32 b);
 extern void UiElement_SetVisibleWithChildren(O *o, u8 a);
-extern void func_020afc78(O *o, u32 a, u32 b);
+extern void UiNumber_SetValue(O *o, u32 a, u32 b);
 extern u32 func_020f4f08(u32 a);
 extern u32 func_020f4f30(u32 a);
 extern u32 func_020f5054(u32 a);
@@ -47,12 +47,12 @@ void func_ov007_02138dfc(u8 *a, s32 b)
         o = G(0x2f);
         o->f = b;
         if (b != 0) {
-            func_020b020c(o, (u16)(*(u16 *)(a + 0x86) + 0x1770), 0);
+            UiText_SetMessage(o, (u16)(*(u16 *)(a + 0x86) + 0x1770), 0);
         }
         t = G(0x30);
         UiElement_SetVisibleWithChildren(t, b);
         if (b != 0) {
-            func_020afc78(t, 0, r5[2]);
+            UiNumber_SetValue(t, 0, r5[2]);
         }
         i = 0;
         goto c1;
@@ -82,7 +82,7 @@ c2:
                 UiElement_SetVisibleWithChildren(G(0x40), 0);
             } else {
                 r4 = (u8)func_020f5054(*(u16 *)(a + 0x86));
-                func_020afc78(G(0x4d), 0, r4);
+                UiNumber_SetValue(G(0x4d), 0, r4);
                 UiElement_SetVisibleWithChildren(G(0x38), 0);
             }
         }
@@ -101,7 +101,7 @@ c2:
             t = G(0x33);
             UiElement_SetVisibleWithChildren(t, b);
             if (b != 0) {
-                func_020afc78(t, (u32)r5, func_020f4f40(*(u16 *)(a + 0x86), *(u32 *)(data_ov007_02142970 + 4)));
+                UiNumber_SetValue(t, (u32)r5, func_020f4f40(*(u16 *)(a + 0x86), *(u32 *)(data_ov007_02142970 + 4)));
             }
             break;
         }
@@ -117,7 +117,7 @@ c2:
         o = G(0x2f);
         o->f = b;
         if (b != 0) {
-            func_020b020c(o, (u16)(*(u16 *)(a + 0x86) + 0x1f40), 0);
+            UiText_SetMessage(o, (u16)(*(u16 *)(a + 0x86) + 0x1f40), 0);
         }
         UiElement_SetVisibleWithChildren(G(0x40), 0);
         return;
@@ -125,7 +125,7 @@ c2:
         o = G(0x2f);
         o->f = b;
         if (b != 0) {
-            func_020b020c(o, (u16)(*(u16 *)(a + 0x86) + 0x2710), 0);
+            UiText_SetMessage(o, (u16)(*(u16 *)(a + 0x86) + 0x2710), 0);
         }
         UiElement_SetVisibleWithChildren(G(0x40), 0);
         return;

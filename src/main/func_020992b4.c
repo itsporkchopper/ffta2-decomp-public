@@ -31,7 +31,7 @@ extern s32 func_020425c8(s32, s32);
 extern void func_0209178c(s32, s32);
 extern s32 func_02020ae4(void);
 extern void func_02020b14(void);
-extern s32 func_02020e98(void);
+extern s32 AudioStream_GetVolumePercent(void);
 extern s32 func_020a2a14(s32);
 extern s32 func_020cad54(void);
 extern s32 func_02089508(void);
@@ -61,7 +61,7 @@ extern s32 func_02088a04(void);
 extern s32 func_02088a1c(void);
 extern void func_020887f8(void);
 extern s32 func_020888c0(void);
-extern u32 func_020a4850(const char *, s32);
+extern u32 UiLayout_Load(const char *, s32);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void func_020dfe44(s32);
 extern s32 func_02098e98(void);
@@ -118,7 +118,7 @@ void func_020992b4(A *a)
         t->fd = 1;
         return;
     case 39:
-        r = func_02020e98();
+        r = AudioStream_GetVolumePercent();
         if (t->fc == (u8)r) t->fd = 1;
         return;
     case 40:
@@ -256,8 +256,8 @@ void func_020992b4(A *a)
             return;
         case 2:
             if (func_020888c0() == 0) return;
-            if (data_0212f28c == 0) data_0212f28c = func_020a4850(data_0211ce74, 2);
-            if (data_0212f280 == 0) data_0212f280 = func_020a4850(data_0211ce80, 2);
+            if (data_0212f28c == 0) data_0212f28c = UiLayout_Load(data_0211ce74, 2);
+            if (data_0212f280 == 0) data_0212f280 = UiLayout_Load(data_0211ce80, 2);
             t->fc = 3;
             return;
         case 3:
@@ -280,8 +280,8 @@ void func_020992b4(A *a)
             return;
         case 2:
             if (func_020888c0() == 0) return;
-            if (data_0212f28c == 0) data_0212f28c = func_020a4850(data_0211ce88, 2);
-            if (data_0212f280 == 0) data_0212f280 = func_020a4850(data_0211ce94, 2);
+            if (data_0212f28c == 0) data_0212f28c = UiLayout_Load(data_0211ce88, 2);
+            if (data_0212f280 == 0) data_0212f280 = UiLayout_Load(data_0211ce94, 2);
             t->fc = 3;
             return;
         case 3:

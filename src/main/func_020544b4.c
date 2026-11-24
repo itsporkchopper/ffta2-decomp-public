@@ -72,12 +72,12 @@ extern G gObjManager;
 extern void *Mem_AllocSigned(s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void func_0204e430(Obj *);
-extern void func_0204ea48(Obj *, s32);
-extern void func_0204ea60(Obj *, s32);
+extern void Obj_SetUpdateEnabled(Obj *, s32);
+extern void Obj_SetDrawEnabled(Obj *, s32);
 extern Tab *func_02085850(s32);
 extern Rect *func_0208582c(s32);
 extern s32 func_02053f8c(void);
-extern s32 func_020a37dc(Tab *, s32);
+extern s32 UiTexture_GetPaletteAddress(Tab *, s32);
 extern void *UiTexture_FindByName(const u8 *);
 extern Rect *UiTexture_GetRect(void *, s32);
 extern void DList_Append(Obj *, void *);
@@ -122,7 +122,7 @@ Obj *func_020544b4(Par *p, u32 a, s32 b)
         s->w30 = t1->f38;
         q = func_02053f8c();
         hh1 = t1->h12;
-        s->w34 = q * hh1 + func_020a37dc(t1, 0);
+        s->w34 = q * hh1 + UiTexture_GetPaletteAddress(t1, 0);
         s->w38 = x;
         s->w48 = y;
         s->w3c = x;
@@ -312,10 +312,10 @@ c3:
         o->f18c = t->f38;
         q = func_02053f8c();
         hh = t->h12;
-        o->f190 = q * hh + func_020a37dc(t, 0);
+        o->f190 = q * hh + UiTexture_GetPaletteAddress(t, 0);
     }
-    func_0204ea48(o, 0);
-    func_0204ea60(o, 0);
+    Obj_SetUpdateEnabled(o, 0);
+    Obj_SetDrawEnabled(o, 0);
     o->x194pad = 0;
     o->f1a0 = 0;
     if (o->f380 == 1) o->f1a8 = 0;

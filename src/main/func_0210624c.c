@@ -19,7 +19,7 @@ typedef struct { void *f0; u32 f4; G *f8; } H;
 
 extern H data_02132400;
 extern u8 data_0211b738[];
-extern u32 func_020e501c(void *, u32, void *);
+extern u32 ResourceLoad_Start(void *, u32, void *);
 extern void UiObj_SetRect(S *, s32, s32, u32, u32);
 extern void func_ov007_0213d78c(u32);
 extern void func_ov007_0213d7ac(u32);
@@ -49,7 +49,7 @@ s32 func_0210624c(S *self, M *msg)
         self->f98 = 0;
         self->f9c = 0;
         self->fa0 = 0;
-        self->fa4 = func_020e501c(data_0211b738, 0x17, self);
+        self->fa4 = ResourceLoad_Start(data_0211b738, 0x17, self);
         self->f7c = 1;
         UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
         func_ov007_0213d78c(1);

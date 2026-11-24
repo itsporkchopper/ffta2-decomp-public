@@ -5,7 +5,7 @@ typedef struct {
 } Vec;
 
 extern void VEC_Normalize(Vec *src, Vec *dst);
-extern void func_02002da0(Vec *a, Vec *b, Vec *dst);
+extern void VEC_CrossProduct(Vec *a, Vec *b, Vec *dst);
 extern s32 VEC_DotProduct(Vec *a, Vec *b);
 
 void MTX_LookAt(Vec *pos, Vec *up, Vec *target, s32 *dst) {
@@ -17,9 +17,9 @@ void MTX_LookAt(Vec *pos, Vec *up, Vec *target, s32 *dst) {
     v.y = pos->y - target->y;
     v.z = pos->z - target->z;
     VEC_Normalize(&v, &v);
-    func_02002da0(up, &v, &m);
+    VEC_CrossProduct(up, &v, &m);
     VEC_Normalize(&m, &m);
-    func_02002da0(&v, &m, &w);
+    VEC_CrossProduct(&v, &m, &w);
     dst[0] = m.x;
     dst[1] = w.x;
     dst[2] = v.x;

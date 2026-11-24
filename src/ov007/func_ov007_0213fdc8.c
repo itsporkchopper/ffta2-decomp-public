@@ -12,7 +12,7 @@ extern Tbl data_ov007_02142800;
 extern void func_ov007_0213f8f0();
 extern Rc *func_020b1084(u8 *p, u32 a, u32 b, u8 *c);
 extern Ob *UiElement_FindById(u8 *p, u32 i);
-extern void func_020b3790(u32 a, void *b);
+extern void UiList_SetItemDrawCallback(u32 a, void *b);
 extern void func_020b3be0(u32 a, u32 b, u32 c, u32 d);
 extern void UiObj_SetRect(u8 *p, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b2574(u8 *p, Tbl *t);
@@ -44,7 +44,7 @@ s32 func_ov007_0213fdc8(u8 *p, s32 *m)
         }
         o = UiElement_FindById(p + 0x24, 0);
         *(u32 *)(p + 0x88) = o->e;
-        func_020b3790(*(u32 *)(p + 0x88), func_ov007_0213f8f0);
+        UiList_SetItemDrawCallback(*(u32 *)(p + 0x88), func_ov007_0213f8f0);
         func_020b3be0(*(u32 *)(p + 0x88), 0, a->b, 0);
         *(s16 *)(p + 0x8c) = o->a;
         *(s16 *)(p + 0x8e) = o->b;

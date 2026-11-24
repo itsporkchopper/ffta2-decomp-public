@@ -43,7 +43,7 @@ extern void *UiElement_FindById(void *p, s32 n);
 extern void UiImage_SetPaletteIndex(void *p, s32 v);
 extern void func_020b2574(Obj *o, const void *t);
 extern void UiObj_SetRect(Obj *o, s32 a, s32 b, s32 c, s32 d);
-extern void func_020b27c4(Obj *o, s32 a);
+extern void UiObj_SetDrawPriority(Obj *o, s32 a);
 extern s32 Stub_ReturnZero(Obj *o, s32 a);
 extern void func_020de61c(Obj *o);
 extern void func_020dedb8(Obj *o, void *buf);
@@ -81,7 +81,7 @@ s32 func_020deb14(Obj *self, Msg *msg)
         if (self->f84 == 0xb) self->f88_19 = 1;
         self->f88_17 = 1;
         func_020de61c(self);
-        func_020b27c4(self, 0x5a);
+        UiObj_SetDrawPriority(self, 0x5a);
         UiObj_SetRect(self, r->f4, r->f6, r->f8, r->fa);
         break;
     case 3:

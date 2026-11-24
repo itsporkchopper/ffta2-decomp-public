@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_lifetimes off
 extern s32 func_02093c2c(void);
-extern u32 func_02094160(u32 a);
+extern u32 Unit_ResolveSelector(u32 a);
 extern void ScriptVm_PushArguments(s32 a, const void *fmt, u32 b, u32 c, s32 d, s32 e, s32 f);
 extern void func_0203a9c4(s32 a, u32 b, u32 c);
 extern void func_020918a4(void);
@@ -19,8 +19,8 @@ s32 func_0209e468(u8 *self, u8 *p) {
     y = p[7] | (p[8] << 8);
     z = p[9] | (p[10] << 8);
     id = p[2];
-    if (p[3] != 0) a = func_02094160(p[3]);
-    if (p[4] != 0) b = func_02094160(p[4]);
+    if (p[3] != 0) a = Unit_ResolveSelector(p[3]);
+    if (p[4] != 0) b = Unit_ResolveSelector(p[4]);
     ScriptVm_PushArguments(h, data_0211cef4, a, b, x, y, z);
     func_0203a9c4(h, id, 1);
     func_020918a4();

@@ -12,7 +12,7 @@ extern s32 func_020623ec(void *o);
 extern void func_02059be4(void *a, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void func_02059b60(void *a, void *n, s32 f);
 extern void UnitActor_SetAnimationPaused(void *o, s32 v);
-extern void func_02059694(void *o, s32 v);
+extern void UnitActor_SetVisible(void *o, s32 v);
 extern s32 func_020429d8(s16 a, s16 b, s16 c, s16 d, void *t);
 extern s32 func_02042924(s32 x, s32 y, void *t);
 extern void VEC_Subtract(V *a, V *b, V *out);
@@ -21,7 +21,7 @@ extern s32 FX_Div(s32 a, s32 b);
 extern void UnitActor_SetColor(void *o, u32 v);
 extern void UnitActor_SetAlpha(void *o, u32 v);
 extern BOOL func_0205a4c4(void *o);
-extern void func_020a2b0c(s32 n);
+extern void Sound_PlayBattleEffect(s32 n);
 extern s32 Unit_GetDataProperty(void *o, s32 n);
 extern void func_0206ee84(void *a, s32 b, s32 c, s32 d);
 extern void func_0206edd0(s32 a, void *p, u32 b);
@@ -108,7 +108,7 @@ lc:
     r8 = s->obj->z << 12;
     if (s->m < 0) {
         r9 = r8 - (r6 << 12);
-        func_020a2b0c(Unit_GetDataProperty(UnitActor_GetUnit(s->obj), 0x7d));
+        Sound_PlayBattleEffect(Unit_GetDataProperty(UnitActor_GetUnit(s->obj), 0x7d));
 l1:
         z = r8 >> 12;
         if (r6 < z) {
@@ -144,7 +144,7 @@ l2:
     if (r4 == 0 && s->fn == 0) goto ac00;
     if (s->fn == 0) func_0206ee84(UnitActor_GetUnit(s->obj), r4, 0, 0);
     UnitActor_SetAnimationPaused(s->obj, 0);
-    func_020a2b0c(0x12);
+    Sound_PlayBattleEffect(0x12);
     r4 = func_020623ec(UnitActor_GetUnit(s->obj));
     func_02059be4(s->a, s->obj, r4, UnitActor_GetDirection(s->obj), 2, 0, 1);
     func_02059b60(s->a, s->obj, 1);
@@ -156,7 +156,7 @@ ac00:
 special:
     r4 = ((r8 - (r6 << 12)) >> 1) + (r6 << 12);
     func_02059be4(s->a, s->obj, 5, UnitActor_GetDirection(s->obj), 4, 0, 1);
-    func_020a2b0c(0x30);
+    Sound_PlayBattleEffect(0x30);
     r9 = 1;
 w2:
     if (func_0205a4c4(s->obj) == 0) { c->yield(r9); goto w2; }
@@ -168,7 +168,7 @@ l3:
         r7 += 0xfae;
         r8 -= r7;
         c->yield(1);
-        if (r9 > 8) { func_020a2b0c(0x31); r9 = 0; }
+        if (r9 > 8) { Sound_PlayBattleEffect(0x31); r9 = 0; }
         r9++;
         goto l3;
     }
@@ -182,7 +182,7 @@ l4:
         if (r7 < r4) r7 = r4;
         r8 -= r7;
         c->yield(1);
-        if (r9 > 8) { func_020a2b0c(0x31); r9 = 0; }
+        if (r9 > 8) { Sound_PlayBattleEffect(0x31); r9 = 0; }
         r9++;
         goto l4;
     }
@@ -196,7 +196,7 @@ end:
     if (s->fn != 0) s->fn(UnitActor_GetUnit(s->obj), s->f10, c);
     s->obj->z = func_02042924(s->obj->x, s->obj->y, (void *)t);
     if (s->m < 0) {
-        func_02059694(s->obj, 0);
+        UnitActor_SetVisible(s->obj, 0);
         func_0206edd0(0xe, h, Unit_GetProperty(UnitActor_GetUnit(s->obj), 2) & 0xff);
     }
     r4 = 1;

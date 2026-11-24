@@ -10,12 +10,12 @@ typedef struct {
 } P;
 
 extern s32 Text_GetLineLength(u8 *s);
-extern s32 func_0204ac60(u8 *d, u8 *s, u8 *t);
+extern s32 Text_Concat(u8 *d, u8 *s, u8 *t);
 extern s32 Text_Copy(u8 *d, u8 *s);
 extern u8 func_0204a9a8(s32 v);
 extern u8 func_0204a9b4(s32 v);
 extern u8 func_0204a9c8(s32 v);
-extern u8 func_0204aa4c(s32 v);
+extern u8 Text_MakeControlCode(s32 v);
 extern u8 func_0204aa58(s32 a, s32 b);
 extern s32 func_020859ac(s32 h, s32 i);
 extern s32 func_02085960(s32 h);
@@ -81,7 +81,7 @@ b01:
 c01:
         if (i >= 0) goto b01;
         out[j] = 0;
-        if (p->mode == 1) func_0204ac60(dst, dst, out);
+        if (p->mode == 1) Text_Concat(dst, dst, out);
         return j + 1 + base;
     case 2:
         h = *(s32 *)p->f8;
@@ -95,19 +95,19 @@ b2:
 c2:
         if (i >= 0) goto b2;
         out[n] = 0;
-        if (p->mode == 1) func_0204ac60(dst, dst, out);
+        if (p->mode == 1) Text_Concat(dst, dst, out);
         return n + 1 + base;
     case 5:
     case 6:
     case 7:
         switch (t) {
         case 5:
-            out[0] = func_0204aa4c(0xd);
+            out[0] = Text_MakeControlCode(0xd);
             out[1] = func_0204aa58(0xd, (s32)p->f8);
             n += 2;
             break;
         case 6:
-            out[0] = func_0204aa4c(0xd);
+            out[0] = Text_MakeControlCode(0xd);
             out[1] = func_0204aa58(0xd, 6);
             n += 2;
             break;
@@ -117,7 +117,7 @@ c2:
             break;
         }
         out[n] = 0;
-        if (p->mode == 1) func_0204ac60(dst, dst, out);
+        if (p->mode == 1) Text_Concat(dst, dst, out);
         return n + 1 + base;
     case 3:
         i = (s32)p->f8;
@@ -128,7 +128,7 @@ b3:
 c3:
         if ((c = ((s8 *)i)[n]) != 0) goto b3;
         out[n] = 0;
-        if (p->mode == 1) func_0204ac60(dst, dst, out);
+        if (p->mode == 1) Text_Concat(dst, dst, out);
         return n + 1 + base;
     case 4:
         i = (s32)p->f8;
@@ -147,17 +147,17 @@ b4:
 c4:
         if ((c = ((s8 *)i)[n]) != 0) goto b4;
         out[n] = 0;
-        if (p->mode == 1) func_0204ac60(dst, dst, out);
+        if (p->mode == 1) Text_Concat(dst, dst, out);
         return n + 1 + base;
     case 8:
         Text_Copy(out, func_020fa2ac(p->f8, 0));
-        if (p->mode == 1) func_0204ac60(dst, dst, out);
+        if (p->mode == 1) Text_Concat(dst, dst, out);
         return Text_GetLineLength(dst) + 1;
     case 9:
-        out[0] = func_0204aa4c(0xb);
+        out[0] = Text_MakeControlCode(0xb);
         out[1] = func_0204aa58(0xb, (s32)p->f8);
         out[2] = 0;
-        if (p->mode == 1) func_0204ac60(dst, dst, out);
+        if (p->mode == 1) Text_Concat(dst, dst, out);
         return Text_GetLineLength(dst) + 1;
     }
 }

@@ -17,7 +17,7 @@ extern void func_02083fd0(void);
 extern void func_020840a0(void);
 extern void func_ov000_01ffb4f0(void);
 extern void func_020a0820(void);
-extern void func_020a082c(void);
+extern void Scene3D_SetupProjection(void);
 extern void func_020f64fc(void);
 extern void func_02106c94(void);
 extern void func_020f87d0(void);
@@ -47,7 +47,7 @@ void func_02088ebc(s32 m)
     g->p[10] = Task_Create(0, func_020840a0, 0, 0xb9);
     g->p[11] = Task_Create(6, func_ov000_01ffb4f0, 0, 0xbb);
     g->p[12] = Task_Create(4, func_020a0820, 0, 0xad);
-    g->p[13] = Task_Create(4, func_020a082c, 0, 0xb7);
+    g->p[13] = Task_Create(4, Scene3D_SetupProjection, 0, 0xb7);
     if (r == 7 || r == 10) return;
     switch (m) {
     case 2:

@@ -9,7 +9,7 @@ extern S *func_02099128(s32, s32, s32, void *);
 extern void func_02099f1c(void);
 extern s32 UnitData_GetProperty(u8, u8, s32);
 extern void func_02099e50(s32, s32);
-extern P *func_02094160(u8);
+extern P *Unit_ResolveSelector(u8);
 extern s32 Unit_GetProperty(void *, s32);
 extern void func_020bc948(void);
 extern s32 Unit_GetDirection(void *);
@@ -49,7 +49,7 @@ S *func_02099b98(A *a, u8 *b, s32 c)
         t->f12 = b[5] & 0xf;
         t->f13 = (b[5] >> 4) & 1;
         t->f14 = (b[5] >> 5) & 1;
-        p = func_02094160(b[4]);
+        p = Unit_ResolveSelector(b[4]);
         fl = bit8(p, 1);
         if (b[4] >= 0xf8) {
             s32 r7 = 0;

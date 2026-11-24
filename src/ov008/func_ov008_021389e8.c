@@ -33,7 +33,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MenuGraphics_BeginResourceLoad(void *p, u32 a, u32 b);
 extern u32 MenuGraphics_FinishResourceLoad(void *p);
 extern u32 func_02101f58(void *p);
-extern u32 func_021022bc(void *p);
+extern u32 MenuGraphics_FinishTilemapLoad(void *p);
 extern u32 func_021026a4(void *p);
 extern u32 Mem_AllocByCategory(u32 a, u32 b);
 extern void MI_CpuCopy8(u32 dst, u32 src, u32 n);
@@ -76,7 +76,7 @@ void func_ov008_021389e8(P *p)
     for (;;) {
         if (MenuGraphics_FinishResourceLoad(data_ov008_02139c48) != 0
             && func_02101f58(data_ov008_02139c24) != 0
-            && func_021022bc(data_ov008_02139bfc) != 0
+            && MenuGraphics_FinishTilemapLoad(data_ov008_02139bfc) != 0
             && MenuGraphics_FinishResourceLoad(data_ov008_02139bd8) != 0
             && func_021026a4(data_ov008_02139bb0) != 0) {
             break;

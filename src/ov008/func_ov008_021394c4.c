@@ -13,24 +13,24 @@ typedef struct {
     u16 f1d4;
 } O;
 
-extern s32 func_020e115c();
-extern s32 func_020e1190();
-extern void func_020a2ae8();
+extern s32 HelpWindow_IsClosed();
+extern s32 HelpWindow_IsReady();
+extern void Sound_PlayMenuEffect();
 extern void MI_CpuFill8();
 extern void func_020e167c();
 extern void func_020e1494();
-extern void func_020e10c8();
+extern void HelpWindow_RequestClose();
 extern void func_020e1708();
 
 u32 func_ov008_021394c4(O *o, u32 m, s32 a, s32 b)
 {
     u16 id;
     P p;
-    if (func_020e115c() != 0) {
+    if (HelpWindow_IsClosed() != 0) {
         if (a == 0 && b == 0) goto ret0;
         id = m + 0x7918;
         if (id == 0xffff) {
-            func_020a2ae8(10);
+            Sound_PlayMenuEffect(10);
             goto ret0;
         }
         MI_CpuFill8(&p, 0, 6);
@@ -42,9 +42,9 @@ u32 func_ov008_021394c4(O *o, u32 m, s32 a, s32 b)
         o->f1d4 = id;
         return 3;
     }
-    if (func_020e1190() == 0) goto ret0;
+    if (HelpWindow_IsReady() == 0) goto ret0;
     if (a != 0 && b == 0) {
-        func_020e10c8();
+        HelpWindow_RequestClose();
         return 6;
     }
     id = m + 0x7918;

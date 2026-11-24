@@ -10,8 +10,8 @@ extern void OS_SPrintf(void *, const char *, ...);
 extern E *func_020a3ce8(void *, s32);
 extern s32 func_020a2d50(u32);
 extern s32 func_020a1810(s32, s32);
-extern const char data_0211d10c[];
-extern const char data_0211d128[];
+extern const char gUiTextureLoadLocalizedPathFmt[];
+extern const char gUiTextureLoadSharedPathFmt[];
 T *UiTexture_GetOrLoad(s32 a, s32 name, u32 c, s32 d) {
     u8 buf[0x80];
     T *t;
@@ -22,9 +22,9 @@ T *UiTexture_GetOrLoad(s32 a, s32 name, u32 c, s32 d) {
     }
     t = func_020a2c7c(name);
     if (func_020a287c(name) != 0) {
-        OS_SPrintf(buf, data_0211d10c, func_0201d65c(), name);
+        OS_SPrintf(buf, gUiTextureLoadLocalizedPathFmt, func_0201d65c(), name);
     } else {
-        OS_SPrintf(buf, data_0211d128, name);
+        OS_SPrintf(buf, gUiTextureLoadSharedPathFmt, name);
     }
     e = func_020a3ce8(buf, 5);
     if (e == 0) {

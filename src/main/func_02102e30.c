@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[0xc]; void (*f)(u32 a); } O;
-extern const char data_0211e734[];
+extern const char gMenuSubResPosCopyPathFmt[];
 extern u32 func_0201d65c(void);
 extern void OS_SPrintf(char *buf, const char *fmt, u32 n);
 extern u32 FileEntry_Open(char *name);
@@ -21,7 +21,7 @@ void func_02102e30(O *o, u32 sel, void *dst)
     u8 *src;
     s32 i;
     u32 off;
-    OS_SPrintf(name, data_0211e734, func_0201d65c());
+    OS_SPrintf(name, gMenuSubResPosCopyPathFmt, func_0201d65c());
     h = FileEntry_Open(name);
     n = FileEntry_GetSize();
     buf = Mem_AllocSigned(5, n);

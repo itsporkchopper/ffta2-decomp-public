@@ -24,7 +24,7 @@ extern s32 Text_GetLineWidth(u8 *s, s32 v);
 extern s32 Text_IsControlCode(u32 c);
 extern s32 Text_ControlCodeEquals(u32 c, s32 w);
 extern u32 Text_GetControlCode(u32 c);
-extern u32 func_0204a9a0(u8 *p);
+extern u32 Text_GetControlArgument(u8 *p);
 extern s32 Text_GetLineLength(u8 *s);
 extern u8 *func_020fa2ac(u32 a, s32 b);
 extern u32 FX_ModS32(u32 a, u32 b);
@@ -70,7 +70,7 @@ body:
     goto icond;
 ibody:
     if (Text_IsControlCode(*r6) == 0) goto plain;
-    r4 = func_0204a9a0(r6);
+    r4 = Text_GetControlArgument(r6);
     switch (Text_GetControlCode(*r6)) {
     default:
         r6 += 2;

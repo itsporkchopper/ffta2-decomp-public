@@ -20,7 +20,7 @@ extern s32 Map_IsLoaded(void);
 extern void func_0208a5f0(s16 *a, s16 *b, s16 *c, u8 d, u8 e);
 extern s32 func_02092234(s16 *a, s16 *b, s16 *c, s32 d, u8 e);
 extern void func_02091fe4(s16 *a, s16 *b, s16 *c, s16 d, s16 e, s16 f);
-extern s32 func_020f97d8(void);
+extern s32 DualScreen3D_IsEnabled(void);
 extern s32 Map_GetViewPosition(s16 *a, s16 *b);
 extern Mt *func_020f9acc(void);
 extern s32 func_02029d7c(s32 a);
@@ -32,9 +32,9 @@ extern s32 _dfix(double d);
 extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
 extern s32 Unit_GetDirection(s32 a);
 extern void func_0206deec(s32 a, s16 *v);
-extern void func_0206df28(s32 a, s16 *v);
+extern void UnitActor_GetEffectiveRenderPositionByUnit(s32 a, s16 *v);
 extern s32 Unit_GetDataProperty(s32 a, s32 b);
-extern void func_0205d9b0(u8 *h, u8 *a, u8 *b);
+extern void UnitActor_GetEffectiveTilePosition(u8 *h, u8 *a, u8 *b);
 extern void func_02029d1c(s32 i, s8 *a, s8 *b);
 extern void func_02026268(s32 a, u8 *b, u8 *c);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -67,7 +67,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
         FIN;
     case 6:
     L_6:
-        if (func_020f97d8() == 0) {
+        if (DualScreen3D_IsEnabled() == 0) {
             s16 sx, sy;
             Map_GetViewPosition(&sx, &sy);
             loc.x = (s32)((u32)loc.x + (u32)(((sx + 0x80) * 0x1000) / 100));
@@ -78,12 +78,12 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
     case 7: {
         s16 sx, sy;
         Map_GetViewPosition(&sx, &sy);
-        if (func_020f97d8() == 0) goto L_6;
+        if (DualScreen3D_IsEnabled() == 0) goto L_6;
         loc.y = (s32)((u32)loc.y + (u32)(0x1eb8));
         FIN;
     }
     case 8:
-        if (func_020f97d8() == 0) goto L_6;
+        if (DualScreen3D_IsEnabled() == 0) goto L_6;
         {
             Mt *src = func_020f9acc();
             loc.x = src->x;
@@ -144,24 +144,24 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
                 q0 = Unit_GetDataProperty(r7, 0x84);
                 break;
             case 1:
-                func_0205d9b0(h, &p, &q);
+                UnitActor_GetEffectiveTilePosition(h, &p, &q);
                 func_0208a5f0(&vv[0], &vv[1], &vv[2], p, q);
                 break;
             case 2:
-                func_0206df28(r7, vv);
+                UnitActor_GetEffectiveRenderPositionByUnit(r7, vv);
                 q1 = Unit_GetDataProperty(r7, 0x85);
                 if ((u8)(k + 0xfe) <= 1) q1 = -q1;
                 q0 = Unit_GetDataProperty(r7, 0x86);
                 break;
             case 3:
-                func_0206df28(r7, vv);
+                UnitActor_GetEffectiveRenderPositionByUnit(r7, vv);
                 q1 = Unit_GetDataProperty(r7, 0x81);
                 if ((u8)(k + 0xfe) <= 1) q1 = -q1;
                 q0 = Unit_GetDataProperty(r7, 0x82);
                 if (k == 1 || k == 3) q0 += 8;
                 break;
             case 4:
-                func_0206df28(r7, vv);
+                UnitActor_GetEffectiveRenderPositionByUnit(r7, vv);
                 func_02029d1c(0, &q1, &q0);
                 q1 *= -1;
                 break;
@@ -245,7 +245,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
             u8 *h = UnitActor_FindByUnit((u8 *)(base + 0x9c00), Unit_GetByBattleSlot(func_02029dd8(i)));
             if (h != 0) {
                 u8 p, q;
-                func_0205d9b0(h, &p, &q);
+                UnitActor_GetEffectiveTilePosition(h, &p, &q);
                 func_0208a5f0(&sx, &sy, &sz, p, q);
                 if (cnt++ == 0) {
                     minx = maxx = sx;

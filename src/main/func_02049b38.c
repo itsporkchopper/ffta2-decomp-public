@@ -10,11 +10,11 @@ extern s32 func_0204bb00(u16 a, u32 b);
 extern u32 func_02085774(u16 a);
 extern void Msg_CopyRecord(u16 a, void *b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 func_02054da8(A *a, void *b);
+extern u32 Obj_CreateMessageWindow(A *a, void *b);
 extern void Obj_RequestOpenById(u32 h);
 extern u32 Obj_GetStateById(u32 h);
 extern void func_0203b700(s32 a);
-extern u32 func_02053a58(u32 h);
+extern u32 Obj_GetChoiceIndexById(u32 h);
 extern void Obj_DestroyById(u32 *h);
 extern void Obj_RequestCloseById(u32 h);
 extern u32 Pad_GetPressed(void);
@@ -48,7 +48,7 @@ u32 func_02049b38(u32 a, s32 b, O *o)
     x.f12 = 0x40;
     x.f8 = 1;
     x.b0 = (b >= 0);
-    h = func_02054da8(&x, B);
+    h = Obj_CreateMessageWindow(&x, B);
     Obj_RequestOpenById(h);
     do { o->f(1); } while (Obj_GetStateById(h) != 3);
     func_0203b700(b);
@@ -65,7 +65,7 @@ u32 func_02049b38(u32 a, s32 b, O *o)
         if ((t & 3) != 0 || s == 9 || s == 7) break;
     }
     if (s == 7) {
-        r = func_02053a58(h);
+        r = Obj_GetChoiceIndexById(h);
     } else if (s == 9) {
         r = 0xfe;
     } else {

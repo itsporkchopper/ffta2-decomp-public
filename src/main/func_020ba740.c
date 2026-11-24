@@ -8,8 +8,8 @@ typedef struct {
 
 extern u32 Unit_GetProperty(void *u, u32 n);
 extern u8 *BattleSlot_GetProperty(void *p, u32 n);
-extern u8 *func_020bca94(void);
-extern u8 *func_020bd280(void);
+extern u8 *BattleSlot_GetArray(void);
+extern u8 *UnitRoster_GetArray(void);
 
 static inline BOOL z6(void *u)
 {
@@ -35,7 +35,7 @@ void func_020ba740(X *x)
         id = 1;
         goto c1;
     b1:
-        D = (u32)func_020bca94();
+        D = (u32)BattleSlot_GetArray();
         found = 0;
         i = 0;
         goto c2;
@@ -72,7 +72,7 @@ void func_020ba740(X *x)
         goto c3;
     b3:
         found = 0;
-        u = func_020bd280();
+        u = UnitRoster_GetArray();
         id = 0;
         goto c4;
     b4:

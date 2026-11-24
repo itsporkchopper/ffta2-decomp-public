@@ -29,7 +29,7 @@ extern void HitRects_Init(void *a);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void HitRects_Add(void *a, void *b, u32 c);
 extern void func_020b2574(void *o, void *a);
-extern void func_020b27c4(void *o, u32 a);
+extern void UiObj_SetDrawPriority(void *o, u32 a);
 extern void UiObj_ShowTree(void *o);
 extern void HitRects_SetEnabled(void *a, u32 b);
 extern void HitRects_Register(void *a);
@@ -73,7 +73,7 @@ u32 func_ov007_0213c0d4(Obj *o, u32 *ev)
         HitRects_Add((u8 *)o + 0x84, box, 2);
         arr = data_ov007_021426fc;
         func_020b2574(o, &arr);
-        func_020b27c4(o, 0x61);
+        UiObj_SetDrawPriority(o, 0x61);
         UiObj_ShowTree(o);
         break;
     }

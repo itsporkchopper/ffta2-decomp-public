@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void **func_020bca88(void);
+extern void **Battle_GetUnitTable(void);
 extern u8 *Unit_GetProperty(void *p, u32 n);
 
 void *func_020ba268(u32 a, u32 b)
@@ -9,7 +9,7 @@ void *func_020ba268(u32 a, u32 b)
     u8 *t;
     s32 i;
 
-    tab = func_020bca88();
+    tab = Battle_GetUnitTable();
     i = 0;
     goto cond;
 body:

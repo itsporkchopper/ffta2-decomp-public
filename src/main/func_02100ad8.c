@@ -41,7 +41,7 @@ extern struct { u32 pad[2]; W *f8; } data_02131ce0;
 extern const char data_0211b6e8[];
 extern s32 func_020cbab8(void);
 extern s32 SystemData_GetTable(s32);
-extern s32 func_020e501c(const char *, s32, W *);
+extern s32 ResourceLoad_Start(const char *, s32, W *);
 extern void UiObj_SetRect(W *, s32, s32, s32, s32);
 extern s32 func_02091b04(void);
 extern void func_02020ef0(s32, s32);
@@ -69,7 +69,7 @@ s32 func_02100ad8(W *self, M *m)
                 r5 = 4;
             }
         }
-        self->f90 = func_020e501c(data_0211b6e8, r5, self);
+        self->f90 = ResourceLoad_Start(data_0211b6e8, r5, self);
         UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
         if (func_02091b04() != 0) {
             func_02020ef0(0x1e, 0);

@@ -3,7 +3,7 @@ extern void func_01ff9218(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, s32);
 extern const char data_0211dc6c[];
-extern void func_0205eaec(void *, s32, s32);
+extern void UnitActor_SetScale(void *, s32, s32);
 s32 func_020d805c(void *s)
 {
     s32 id;
@@ -14,6 +14,6 @@ s32 func_020d805c(void *s)
     p = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, id);
     if (fa > 0) u = 0.5f + 4096.0f * fa; else u = 4096.0f * fa - 0.5f;
     if (fb > 0) v = 0.5f + 4096.0f * fb; else v = 4096.0f * fb - 0.5f;
-    func_0205eaec(p, (s32)v, (s32)u);
+    UnitActor_SetScale(p, (s32)v, (s32)u);
     return 2;
 }

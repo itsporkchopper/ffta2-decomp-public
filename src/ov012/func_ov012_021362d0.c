@@ -7,7 +7,7 @@ typedef struct { u8 pad[0x1e4]; A *a; u32 pad2; void *b; void *c; void *d; } O;
 extern void func_ov012_021346a4(A *);
 extern void func_020b1834(void *);
 extern void func_ov012_021354f0(void *, u32);
-extern void func_020a2ae8(u32);
+extern void Sound_PlayMenuEffect(u32);
 
 void func_ov012_021362d0(O *o, u8 v)
 {
@@ -22,6 +22,6 @@ void func_ov012_021362d0(O *o, u8 v)
     if (o->c != 0) {
         func_ov012_021354f0(o->c, v);
     }
-    func_020a2ae8(1);
+    Sound_PlayMenuEffect(1);
     *((u8 *)o + 0x87) = v;
 }

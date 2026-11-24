@@ -4,7 +4,7 @@ typedef struct { u32 id; u32 *p; } M;
 typedef struct { u8 pad[4]; s16 h4; s16 h6; u16 h8; u16 ha; } R;
 extern R *func_020b1084(void *a, u32 b, s32 c, void *d);
 extern void *UiElement_FindById(void *a, s32 b);
-extern void func_020b020c(void *a, u32 b, s32 c);
+extern void UiText_SetMessage(void *a, u32 b, s32 c);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ShowTree(void *o);
 extern void Stub_ReturnZero(void *o, s32 a);
@@ -20,7 +20,7 @@ s32 func_020ff268(O *o, M *m)
         } else {
             r = func_020b1084(o->b24, k, 3, o);
         }
-        func_020b020c(UiElement_FindById(o->b24, 7), 0xaff9, 0);
+        UiText_SetMessage(UiElement_FindById(o->b24, 7), 0xaff9, 0);
         o->b7c = 3;
         UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
         UiObj_ShowTree(o);

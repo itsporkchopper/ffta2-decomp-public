@@ -62,12 +62,12 @@ extern void func_020b7ffc(void *, void *);
 extern s32 BitArray_Test(void *, s32);
 extern void func_020b37c4(Obj *, s16, s32, s32);
 extern void func_020b3be0(Obj *, s32, s32, s32);
-extern void func_020e0bfc(s32, s32);
+extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 func_021121d0(void);
 extern void func_021114e8(u32);
 extern void func_02111634(u32);
 extern u8 *UiElement_FindById(void *, s32);
-extern void func_020b02dc(void *, void *, s32);
+extern void UiText_SetString(void *, void *, s32);
 extern s32 func_020e0ea0(s32);
 extern void UiObj_SetRect(void *, s16, s16, u16, u16);
 extern void func_020b4c84(Obj *, void *, s32, s32);
@@ -221,7 +221,7 @@ cond2:
 done2:
     func_020b3be0(self->o, 0, self->w214, 0);
     if (self->w214 == 0) {
-        func_020e0bfc(0x24, 0);
+        UiTextPanel_SetNormalBrightnessById(0x24, 0);
     }
     {
         Obj *o = self->o;
@@ -244,7 +244,7 @@ done2:
     }
     {
         u8 *p = UiElement_FindById(self->x24, 0x10);
-        func_020b02dc(p, Msg_GetString((u8)Unit_GetProperty(obj, 0xb) + 0x7d0, 0, 0), 0);
+        UiText_SetString(p, Msg_GetString((u8)Unit_GetProperty(obj, 0xb) + 0x7d0, 0, 0), 0);
     }
     {
         u16 h22 = self->h22;

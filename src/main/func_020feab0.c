@@ -7,7 +7,7 @@ typedef struct { Pt p[4]; } T;
 typedef struct { u8 b0; u8 b1; u16 h2; u32 f4; u32 f8; } I;
 extern T data_0211b640;
 extern u32 func_020a4ebc(u32 a);
-extern u32 func_020e501c(void *a, s32 b, void *c);
+extern u32 ResourceLoad_Start(void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(u32 a);
 extern R *func_020b1084(void *a, u32 b, s32 c, void *d);
 extern void func_020fe9d8(void *o, u32 a);
@@ -37,7 +37,7 @@ s32 func_020feab0(O *o, M *m)
         req.b0 = 10;
         req.b1 = 5;
         req.f8 = v << 16;
-        o->f8c = func_020e501c(&req, 1, o);
+        o->f8c = ResourceLoad_Start(&req, 1, o);
         break;
     case 7:
         k = o->f88;

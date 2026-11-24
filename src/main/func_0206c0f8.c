@@ -12,8 +12,8 @@ extern s32 Unit_TestFlagSafe(u32, s32);
 extern G *Battle_GetContext(void);
 extern void func_020700dc(void *);
 extern s32 func_020701f8(void *);
-extern u32 func_02070478(void *, s32, s32, const char *, u32);
-extern void func_02070174(void *);
+extern u32 BattleCalc_CallFunction(void *, s32, s32, const char *, u32);
+extern void BattleCalc_Release(void *);
 extern u32 func_02024904(void);
 extern void func_02024918(u32);
 extern void func_020496cc(u32, Vt *);
@@ -50,8 +50,8 @@ s32 func_0206c0f8(void *s)
             if (func_020701f8((u8 *)Battle_GetContext() + 0x6c + 0xc400) != 0) break;
             Battle_GetContext()->vt->f(r4);
         }
-        r4 = (u16)func_02070478((u8 *)Battle_GetContext() + 0x6c + 0xc400, 4, 0x4007, data_0211c6a4, id);
-        func_02070174((u8 *)Battle_GetContext() + 0x6c + 0xc400);
+        r4 = (u16)BattleCalc_CallFunction((u8 *)Battle_GetContext() + 0x6c + 0xc400, 4, 0x4007, data_0211c6a4, id);
+        BattleCalc_Release((u8 *)Battle_GetContext() + 0x6c + 0xc400);
     }
     r5 = func_02024904();
     func_020496cc(r5, Battle_GetContext()->vt);

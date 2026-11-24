@@ -51,7 +51,7 @@ extern u32 Touch_GetFlags(void);
 extern void HitRects_Register(void *);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, u32, u32, u32);
-extern void func_020a2ae8(u32);
+extern void Sound_PlayMenuEffect(u32);
 extern void func_020a2b30(u32);
 extern void Pad_ClearPressed(void);
 extern s32 func_ov010_02133f7c(void);
@@ -173,7 +173,7 @@ l2c:
                     if (gTitle->wec != sel) {
                         psel = -1;
                         keys = 0;
-                        func_020a2ae8(8);
+                        Sound_PlayMenuEffect(8);
                     }
                 } else if (w.t & 2) {
                     r = HitRects_FindAt((u8 *)obj + 0x7c, w.cx, w.cy, 1);
@@ -196,14 +196,14 @@ e0:
                 if (sel < 0) {
                     sel = 4;
                 }
-                func_020a2ae8(8);
+                Sound_PlayMenuEffect(8);
             } else if (keys & 0x80) {
                 sel++;
                 if (sel > 4) {
                     sel = 0;
                 }
                 cnt = 0;
-                func_020a2ae8(8);
+                Sound_PlayMenuEffect(8);
             }
             gTitle->wec = sel;
             flag = 0;
@@ -222,7 +222,7 @@ e0:
                     if (sel == 0) {
                         obj = gTitle->w28;
                         HitRects_Register((u8 *)obj + 0x7c);
-                        func_020a2ae8(1);
+                        Sound_PlayMenuEffect(1);
                         UiObj_SetVisible(gTitle->w20, 0);
                         UiObj_SetVisible(gTitle->w28, 1);
                         Pad_ClearPressed();
@@ -244,7 +244,7 @@ e0:
                                     if (gTitle->wf0 != r6) {
                                         p1 = -1;
                                         keys = 0;
-                                        func_020a2ae8(8);
+                                        Sound_PlayMenuEffect(8);
                                     }
                                 } else if (ta & 2) {
                                     r = HitRects_FindAt((u8 *)obj + 0x7c, w.cx, w.cy, 1);
@@ -271,7 +271,7 @@ ep1:
                                     r6 = 1;
                                 }
                                 cnt = 0;
-                                func_020a2ae8(8);
+                                Sound_PlayMenuEffect(8);
                                 p1 = r6;
                             } else if (keys & 0x80) {
                                 r6++;
@@ -279,7 +279,7 @@ ep1:
                                     r6 = 0;
                                 }
                                 cnt = 0;
-                                func_020a2ae8(8);
+                                Sound_PlayMenuEffect(8);
                                 p1 = r6;
                             }
                             gTitle->wf0 = r6;
@@ -287,7 +287,7 @@ ep1:
                                 HitRects_Unregister(0);
                                 r6 = 0;
                                 p1 = 0;
-                                func_020a2ae8(4);
+                                Sound_PlayMenuEffect(4);
                                 UiObj_SetVisible(gTitle->w28, r6);
                                 UiObj_SetVisible(gTitle->w20, 1);
                                 cnt = r6;
@@ -308,7 +308,7 @@ ep1:
                     } else if (sel == 4) {
                         obj = gTitle->w2c;
                         HitRects_Register((u8 *)obj + 0x7c);
-                        func_020a2ae8(1);
+                        Sound_PlayMenuEffect(1);
                         UiObj_SetVisible(gTitle->w20, 0);
                         UiObj_SetVisible(gTitle->w2c, 1);
                         Pad_ClearPressed();
@@ -330,7 +330,7 @@ ep1:
                                     if (gTitle->wf4 != r7) {
                                         p2 = -1;
                                         keys = 0;
-                                        func_020a2ae8(8);
+                                        Sound_PlayMenuEffect(8);
                                     }
                                 } else if (tb & 2) {
                                     r = HitRects_FindAt((u8 *)obj + 0x7c, w.cx, w.cy, 1);
@@ -358,7 +358,7 @@ ep2:
                                 }
                                 cnt = 0;
                                 p2 = r7;
-                                func_020a2ae8(8);
+                                Sound_PlayMenuEffect(8);
                             } else if (keys & 0x80) {
                                 r7++;
                                 if (r7 > 2) {
@@ -366,21 +366,21 @@ ep2:
                                 }
                                 cnt = 0;
                                 p2 = r7;
-                                func_020a2ae8(8);
+                                Sound_PlayMenuEffect(8);
                             }
                             gTitle->wf4 = r7;
                             if (keys & 2) {
                                 HitRects_Unregister(0);
                                 r7 = func_ov010_02133f7c();
                                 p2 = r7;
-                                func_020a2ae8(4);
+                                Sound_PlayMenuEffect(4);
                                 UiObj_SetVisible(gTitle->w2c, 0);
                                 UiObj_SetVisible(gTitle->w20, 1);
                                 cnt = 0;
                                 break;
                             } else if (keys & 1) {
                                 done = 1;
-                                func_020a2ae8(1);
+                                Sound_PlayMenuEffect(1);
                                 break;
                             } else {
                                 cnt++;
@@ -393,11 +393,11 @@ ep2:
                         }
                     } else {
                         done = 1;
-                        func_020a2ae8(1);
+                        Sound_PlayMenuEffect(1);
                         goto fin;
                     }
                 } else {
-                    func_020a2ae8(0xa);
+                    Sound_PlayMenuEffect(0xa);
                 }
             }
             if (done != 0) {
@@ -491,7 +491,7 @@ fin:
                     if (func_0208a5bc() != 0) break;
                     a->cb(one);
                 }
-                func_020a2ae8(0xb);
+                Sound_PlayMenuEffect(0xb);
                 if (func_0201e554(a, 0xcb90, 0x20, 0, 0, 1) != 0) {
                     done = 0;
                 }

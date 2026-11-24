@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern s32 data_02131644[];
+extern s32 gUiWindows[];
 
 s32 func_020dfa9c(void)
 {
-    switch (data_02131644[15]) {
+    switch (gUiWindows[15]) {
     default: return 0;
     case 0: return 1;
     }

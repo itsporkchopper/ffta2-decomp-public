@@ -13,7 +13,7 @@ extern u32 func_020face4(void *, u32);
 extern void func_020ba308(u32);
 extern u32 Unit_GetProperty(u32, u32);
 extern void func_020fab54(void *, u32, u32, u32, u32);
-extern R *func_020fad98(void);
+extern R *BattleMapObject_GetTileData(void);
 extern void func_02064028(void *);
 static inline BOOL bit(u32 h)
 {
@@ -38,7 +38,7 @@ L2:
     } else if (n->f35 == 0xb) {
         u32 t = bit(n->f38);
         func_020fab54((u8 *)self + 0x328 + 0xc400, (u8)n->f36, n->f10, n->f11, t);
-        r = func_020fad98();
+        r = BattleMapObject_GetTileData();
         r->fl = (bit(n->f38) == 0);
         r->hi = (n->f36 & 0xff00) >> 8;
     }

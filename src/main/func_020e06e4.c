@@ -5,7 +5,7 @@ typedef struct { u32 pad[7]; P *f1c; } G;
 typedef struct { s32 f0; s32 f4; s32 b0 : 1; } M;
 typedef struct { u8 pad[8]; s32 f8; u32 pad2[3]; u32 pad3 : 2; u32 f20_2 : 1; u32 rest : 29; s32 fc; } X;
 typedef struct { u8 pad[8]; u32 f8; u32 fc; u8 pad2[0x10]; u32 pad3 : 2; u32 b2 : 1; u32 rest : 29; } Y;
-extern G data_02131644;
+extern G gUiWindows;
 extern void func_020de37c(void *);
 extern s32 func_020de348(void *);
 extern u8 *func_020e5f40(void *);
@@ -22,7 +22,7 @@ void func_020e06e4(u32 a, M *m)
     void *h;
     P *p;
     Y *y;
-    p = data_02131644.f1c;
+    p = gUiWindows.f1c;
     t = 0;
     if (p == 0) return;
     p->f7c = a;

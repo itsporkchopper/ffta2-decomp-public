@@ -55,7 +55,7 @@ typedef struct {
 
 extern void func_020e52fc(O *o);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
-extern s32 func_020e501c(R *r, s32 v, O *o);
+extern s32 ResourceLoad_Start(R *r, s32 v, O *o);
 extern void func_020e6130(O *o, u32 a, u32 b);
 extern void func_020e61d0(O *o, u16 v);
 extern void func_020e2948(O *o);
@@ -93,7 +93,7 @@ s32 func_020e2ae4(O *o, M *m)
             r.a = 5;
             r.b = 0xff;
             r.p = o->fbc;
-            o->fe0 = func_020e501c(&r, 1, o);
+            o->fe0 = ResourceLoad_Start(&r, 1, o);
         } else {
             o->fe0 = 0;
             o->fa8_8 = 1;

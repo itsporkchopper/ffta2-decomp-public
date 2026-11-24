@@ -9,9 +9,9 @@ extern u8 data_ov007_02142870[];
 extern u32 func_020f513c(u32 a);
 extern u8 *func_020cb288(u32 a);
 extern Ent *UiElement_FindById(u8 *p, u32 n);
-extern void func_020b020c(Ent *e, u32 a, u32 b);
+extern void UiText_SetMessage(Ent *e, u32 a, u32 b);
 extern void UiElement_SetVisibleWithChildren(Ent *e, u32 a);
-extern void func_020afc78(Ent *e, u32 a, u32 b);
+extern void UiNumber_SetValue(Ent *e, u32 a, u32 b);
 extern u32 func_ov007_0213e2a4(u32 a);
 extern void UiImage_SetTextureRectIndex(Ent *e, u32 a);
 extern void UiImage_SetPaletteIndex(Ent *e, u32 a);
@@ -42,14 +42,14 @@ void func_ov007_0213f250(u8 *p, u32 id)
     e = UiElement_FindById(p + 0x24, 0xf);
     e->f = on;
     if (on) {
-        func_020b020c(e, (u16)(id + 0x1770), 0);
+        UiText_SetMessage(e, (u16)(id + 0x1770), 0);
     }
     e = UiElement_FindById(p + 0x24, 0x14);
     e->f = on;
     e2 = UiElement_FindById(p + 0x24, 0x11);
     UiElement_SetVisibleWithChildren(e2, (u8)on);
     if (on) {
-        func_020afc78(e2, 0, ((u8 *)r5)[2]);
+        UiNumber_SetValue(e2, 0, ((u8 *)r5)[2]);
     }
     e2 = UiElement_FindById(p + 0x24, 0x10);
     r5 = func_ov007_0213e2a4(id);

@@ -27,7 +27,7 @@ typedef struct Gl {
     Obj *f20;
 } Gl;
 
-extern Gl data_02131644;
+extern Gl gUiWindows;
 extern void *data_0212f28c;
 extern Tbl data_0211b084;
 
@@ -53,7 +53,7 @@ s32 func_020de1e4(Obj *self, s32 *msg)
         } else {
             r = func_020b1084(self->f24, g, 3, self);
         }
-        data_02131644.f20 = self;
+        gUiWindows.f20 = self;
         self->f7d = 0;
         self->f7e = 0;
         a = UiElement_FindById(self->f24, 0xe);
@@ -76,7 +76,7 @@ s32 func_020de1e4(Obj *self, s32 *msg)
         self->f7c = 6;
         break;
     case 2:
-        data_02131644.f20 = 0;
+        gUiWindows.f20 = 0;
         break;
     default:
         return Stub_ReturnZero(self, 0);

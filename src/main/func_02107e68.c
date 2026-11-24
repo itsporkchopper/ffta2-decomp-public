@@ -56,16 +56,16 @@ extern u8 data_0211e1ec[];
 extern T *func_020b1084(void *a, u32 b, s32 c, void *d);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern E *UiElement_FindById(void *a, s32 id);
-extern void func_020b3790(void *w, void *fn);
+extern void UiList_SetItemDrawCallback(void *w, void *fn);
 extern void func_020b4c24(void *w, void *a, s32 b, s32 c);
-extern u32 func_020b3968(void *w);
+extern u32 UiList_GetVisibleRowCount(void *w);
 extern void *Mem_AllocByCategory(u32 n, s32 z);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void *func_020a5278(void *a, s32 b, s32 c);
 extern void func_020b0c04(void *a, void *b);
 extern void func_020b2574(void *o, Pt *p);
 extern void UiObj_ShowTree(void *o);
-extern void func_020a2ae8(s32 a);
+extern void Sound_PlayMenuEffect(s32 a);
 extern void HitRects_Register(void *a);
 extern void HitRects_Unregister(void *a);
 extern s32 Pad_GetPressed(void);
@@ -75,7 +75,7 @@ extern s32 Touch_GetFlags(void);
 extern void func_020b472c(void *w, s32 a, s32 b, s32 c, s32 d);
 extern void func_0211213c(u32 a);
 extern void Mem_FreeAny(void *p);
-extern void func_020a2d04(void *p);
+extern void UiTexture_Release(void *p);
 extern s32 Stub_ReturnZero(void *o, s32 a);
 extern void func_02107ae4(void);
 
@@ -99,7 +99,7 @@ s32 func_02107e68(O *o, s32 *m)
         if (w != 0) {
             ((W0 *)w)->fc4 |= 0x40;
         }
-        func_020b3790(o->f88, func_02107ae4);
+        UiList_SetItemDrawCallback(o->f88, func_02107ae4);
         func_020b4c24(o->f88, ((u8 *)o + 0x90), 0xffff, 0);
         {
             void *b = o->f88 ? ((W0 *)o->f88)->f7c : 0;
@@ -120,7 +120,7 @@ s32 func_02107e68(O *o, s32 *m)
         o->f1f4->f8.b22 = 0;
         o->f1f8->f8.b22 = 0;
         o->f200->f8.b31 = 1;
-        o->b8d = func_020b3968(o->f88);
+        o->b8d = UiList_GetVisibleRowCount(o->f88);
         o->f1d4 = Mem_AllocByCategory(o->b8d << 2, 0);
         i = 0;
         goto lc1;
@@ -136,7 +136,7 @@ s32 func_02107e68(O *o, s32 *m)
         func_020b2574(o, buf.p);
         o->b84 &= ~2;
         UiObj_ShowTree(o);
-        func_020a2ae8(0xc);
+        Sound_PlayMenuEffect(0xc);
         break;
     }
     case 5:
@@ -182,7 +182,7 @@ s32 func_02107e68(O *o, s32 *m)
             if (data_02132410.f8->f4 != 2) {
                 func_0211213c(*data_02132410.f8->fa0c);
             }
-            func_020a2ae8(8);
+            Sound_PlayMenuEffect(8);
             ((S *)o)->f = 1;
             o->f7c->f = 1;
             o->f80->f = 1;
@@ -210,7 +210,7 @@ s32 func_02107e68(O *o, s32 *m)
         if (i < o->b8d) goto lb2;
         Mem_FreeAny(o->f1d4);
         o->f1d4 = 0;
-        func_020a2d04(o->f1d8);
+        UiTexture_Release(o->f1d8);
         break;
     }
     case 6:

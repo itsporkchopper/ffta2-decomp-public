@@ -2,7 +2,7 @@
 #pragma opt_strength_reduction off
 typedef struct { s32 a; s32 b; } E;
 typedef struct { u8 pad[0xc]; u16 fc; u8 pad2[0xa]; s32 f18; u8 pad3[0x18]; s32 f34; u8 pad4[4]; E e[8]; s32 f7c; s32 f80; } O;
-extern s32 func_020836e8(s32, s32);
+extern s32 GraphicsTransferQueue_ContainsTransfer(s32, s32);
 s32 func_020a34f8(O *o) {
     E *t;
     E *q;
@@ -14,7 +14,7 @@ s32 func_020a34f8(O *o) {
     a = o->f7c;
     b = o->f80;
     if (a != 0 && b != -1) {
-        if (func_020836e8(a, b) != 0) {
+        if (GraphicsTransferQueue_ContainsTransfer(a, b) != 0) {
             return 0;
         }
     }
@@ -28,7 +28,7 @@ body:
     a = q->b;
     b = t[i].a;
     if (a != 0 && b != -1) {
-        if (func_020836e8(a, b) != 0) {
+        if (GraphicsTransferQueue_ContainsTransfer(a, b) != 0) {
             return 0;
         }
     }

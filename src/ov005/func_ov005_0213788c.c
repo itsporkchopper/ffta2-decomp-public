@@ -9,15 +9,15 @@ extern O *UiObj_Create(s32, s32, void *, s32);
 extern void func_ov005_02137160(void);
 extern void func_ov005_021376b8(void);
 extern void func_ov005_021374c0(void);
-extern void func_020e0efc(s32, s32, s32);
+extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void UiTextPanel_Show(s32, s32, s32, s32);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 extern void UiObj_SetVisible(void *, s32);
 extern u32 Pad_GetPressed(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern void func_020ca4ac(void);
-extern void func_020a2ae8(s32);
-extern void func_020e0bfc(s32, s32);
+extern void Sound_PlayMenuEffect(s32);
+extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern void Pad_ClearPressed(void);
 extern void UiTextPanel_HideById(s32);
 extern void UiObj_RequestDestroy(void *);
@@ -32,9 +32,9 @@ void func_ov005_0213788c(C *c)
     a = UiObj_Create(0, 0x1c4, func_ov005_02137160, 0);
     b = UiObj_Create(0, 0x1c4, func_ov005_021376b8, 0);
     func_ov005_021374c0();
-    func_020e0efc(0, 0, -0xac);
+    UiTextPanel_SetGroupOffset(0, 0, -0xac);
     UiTextPanel_Show(0, 0x80, 0x3e98, 0);
-    func_020e0efc(2, 0, 0xad);
+    UiTextPanel_SetGroupOffset(2, 0, 0xad);
     UiTextPanel_Show(1, 0x81, 0x23de, 0);
     UiObj_SetHitTestEnabled(b->p, 0);
     UiObj_SetVisible(b, 0);
@@ -49,9 +49,9 @@ void func_ov005_0213788c(C *c)
                 c->cb(1);
             }
             if (r & 0x400) {
-                func_020a2ae8(0xc);
+                Sound_PlayMenuEffect(0xc);
                 UiObj_SetVisible(b, 1);
-                func_020e0bfc(0x80, 0);
+                UiTextPanel_SetNormalBrightnessById(0x80, 0);
                 UiObj_SetHitTestEnabled(a->p, 0);
                 UiObj_SetHitTestEnabled(b->p, 1);
                 gAuctionSub->v3f4 = 0;
@@ -64,7 +64,7 @@ void func_ov005_0213788c(C *c)
                         c->cb(1);
                     }
                     if (r & 2) {
-                        func_020a2ae8(4);
+                        Sound_PlayMenuEffect(4);
                         break;
                     }
                     c->cb(1);
@@ -74,7 +74,7 @@ void func_ov005_0213788c(C *c)
                 UiObj_SetHitTestEnabled(b->p, 0);
                 UiObj_SetHitTestEnabled(a->p, 1);
                 UiObj_SetVisible(b, 0);
-                func_020e0bfc(0x80, 1);
+                UiTextPanel_SetNormalBrightnessById(0x80, 1);
             }
         }
         c->cb(1);

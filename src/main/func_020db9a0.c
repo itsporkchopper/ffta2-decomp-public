@@ -11,7 +11,7 @@ typedef struct {
     s32 fd0;
     s32 fd4;
 } O;
-extern struct { s32 f0; s32 f4; } data_02131644;
+extern struct { s32 f0; s32 f4; } gUiWindows;
 extern s32 func_020e5540(void);
 extern void func_020e5560(s32);
 extern void func_020dafbc(s32);
@@ -51,7 +51,7 @@ void func_020db9a0(O *o)
         }
         break;
     case 5:
-        if (data_02131644.f4 != 0) return;
+        if (gUiWindows.f4 != 0) return;
         if (o->fd4 != 0) {
             o->fd4 = func_020e50ec(o->fd4);
         }

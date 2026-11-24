@@ -36,8 +36,8 @@ extern u32 func_ov000_01fff668(void *p, u32 v);
 extern void Curve_EvaluateVector(V4 *out, void *p, u32 v);
 extern void func_ov000_01ffd048(s32 a, s32 b);
 extern void Map_SetLayerColor(s32 a, s32 b);
-extern void func_0208fd7c(s32 a, s32 b);
-extern void func_0208fea4(s32 a, s32 b);
+extern void Map_SetLayerColorMode(s32 a, s32 b);
+extern void Map_SetLayerColorIntensity(s32 a, s32 b);
 extern s32 func_02026ed0(void);
 extern void func_0208ffa4(s32 a, s32 b);
 extern void func_0208fc84(s32 a, s32 b, s32 c);
@@ -99,13 +99,13 @@ void func_020d66dc(O *o)
         } else if (r->ffd == 1) {
             func_ov000_01ffd048(0x1f, c5);
             if (r->ffc & 1) {
-                func_0208fd7c(0, 2);
-                func_0208fea4(0, 0x1f);
+                Map_SetLayerColorMode(0, 2);
+                Map_SetLayerColorIntensity(0, 0x1f);
                 Map_SetLayerColor(0, 0x1f);
             }
             if (r->ffc & 4) {
-                func_0208fd7c(1, 2);
-                func_0208fea4(1, 0x1f);
+                Map_SetLayerColorMode(1, 2);
+                Map_SetLayerColorIntensity(1, 0x1f);
                 Map_SetLayerColor(1, 0x1f);
             }
         }

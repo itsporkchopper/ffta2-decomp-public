@@ -15,7 +15,7 @@ extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern void func_02092114(u8 *out, u8 *in);
 extern void func_020922fc(s16 *a, s16 *b, s16 *c, s32 d, s32 e);
 extern void func_0206ddd4(s32 a, s32 b, s32 c);
-extern s32 func_0206dd80(void);
+extern s32 Battle_GetCameraMoveState(void);
 
 void func_02061540(s32 a, s32 id, s32 unused, C *c)
 {
@@ -38,7 +38,7 @@ void func_02061540(s32 a, s32 id, s32 unused, C *c)
     func_0206ddd4(o1 - 0x80, o2 - 0x78, 0x1e);
     x = 1;
 w:
-    if (func_0206dd80() != 0) {
+    if (Battle_GetCameraMoveState() != 0) {
         c->fn(x);
         goto w;
     }

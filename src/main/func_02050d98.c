@@ -9,13 +9,13 @@ typedef struct O {
     s16 h694;
 } O;
 extern void func_0204cb30(void *p, s32 a, s32 b);
-extern void func_0204c8d8(void *p, s32 a, s32 b, s32 c);
+extern void TextObject_TranslateArray(void *p, s32 a, s32 b, s32 c);
 extern void func_0204cad4(void *p, s32 a, s32 b);
 
 void func_02050d98(O *o, s32 d)
 {
     func_0204cb30((u8 *)o + 0x274, o->b68c, (s16)(o->h694 + 0x10 + d));
-    func_0204c8d8((u8 *)o + 0x474, o->b68c, (s16)(o->h694 - o->x), 0);
+    TextObject_TranslateArray((u8 *)o + 0x474, o->b68c, (s16)(o->h694 - o->x), 0);
     func_0204cad4((u8 *)o + 0x674, 1, (s16)(o->h694 + 0xf));
     o->x = o->h694;
 }

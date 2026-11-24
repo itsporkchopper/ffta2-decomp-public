@@ -12,7 +12,7 @@ extern struct { u32 w0; T *cur; } data_0211e9c8;
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern void OS_SleepThread(void *);
-extern void func_02007a90(T *, M *);
+extern void OSi_EnqueueTail(T *, M *);
 
 void OS_LockMutex(M *m)
 {
@@ -23,7 +23,7 @@ void OS_LockMutex(M *m)
         if (m->owner == 0) {
             m->owner = t;
             m->count++;
-            func_02007a90(t, m);
+            OSi_EnqueueTail(t, m);
             break;
         }
         if (m->owner == t) {

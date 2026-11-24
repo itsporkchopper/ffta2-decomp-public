@@ -11,7 +11,7 @@ extern void func_ov012_0213467c(A *, u32);
 extern void func_020b1834(void *);
 extern void func_ov012_02134fd0(void *, u32);
 extern void func_ov012_021362d0(O *, u8);
-extern void func_020a2ae8(u32);
+extern void Sound_PlayMenuEffect(u32);
 
 void func_ov012_0213633c(O *o, u8 v)
 {
@@ -19,7 +19,7 @@ void func_ov012_0213633c(O *o, u8 v)
     u8 *p;
     u8 m;
     if (*((u8 *)oo + 0x86) == v) return;
-    func_020a2ae8(9);
+    Sound_PlayMenuEffect(9);
     if (oo->a != 0) {
         func_ov012_0213467c(oo->a, v);
         if (oo->a->f9c != 0 && (p = oo->a->f9c->f7c) != 0) {

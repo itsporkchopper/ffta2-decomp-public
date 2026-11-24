@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 *func_020bca88(void);
+extern u32 *Battle_GetUnitTable(void);
 extern u32 Unit_GetProperty(u32 o, u32 m);
 extern s32 Unit_GetBattleSlotProperty(u32 o, s32 k);
 static inline BOOL has(u32 o, u32 m) {
@@ -18,7 +18,7 @@ s32 func_02044f84(u8 *out, u32 a, u8 x, u8 y, s32 flag) {
     i = n = 0;
     goto cond;
 body:
-    o = func_020bca88()[i];
+    o = Battle_GetUnitTable()[i];
     if (o == 0) goto next;
     if (!has(o, 8)) goto next;
     if (has(o, 0x20)) goto next;

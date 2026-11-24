@@ -86,7 +86,7 @@ extern Blk data_027e117c;
 extern u32 data_027e1174[];
 extern u32 data_027e1068;
 extern u32 func_ov000_01ffcf68(void);
-extern void func_02000d70(u32, void *);
+extern void MTX_Copy33To44_(u32, void *);
 extern void G3_MultMtx44(void *);
 extern u32 G3X_GetPositionTestResult(void *, void *);
 extern u32 G3X_GetClipMtx(void *);
@@ -113,7 +113,7 @@ void func_ov000_01ffb53c(Src *p, u32 a1, V3 *a8, u16 *a2, u16 *a3, s32 *a4, u32 
     r4->f8 = (p->f28 >> 3) | (p->fc << 26) | (p->f10 << 30) | (p->f14 << 20)
            | (p->f18 << 23) | (p->f1c << 16) | (p->f20 << 18) | (p->f24 << 29);
     r4->fc = p->f30 >> (4 - (p->f2c == 2));
-    func_02000d70(a1, (u8 *)r4 + 0x14);
+    MTX_Copy33To44_(a1, (u8 *)r4 + 0x14);
     r4->f44 = a8->x;
     r4->f48 = a8->y;
     r4->f4c = a8->z;

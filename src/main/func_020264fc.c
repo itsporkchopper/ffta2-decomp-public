@@ -34,7 +34,7 @@ extern struct { u8 b; u8 p[0x13]; } data_02128594[];
 typedef struct { s32 v; u32 p[7]; } E32;
 
 extern void func_02036c8c(u32);
-extern void func_020304b8(u32);
+extern void Mem_SetAllocMode(u32);
 extern void func_02023c1c(void);
 extern void func_02036c9c(void);
 extern void Mem_ResetAllocMode(void);
@@ -53,15 +53,15 @@ extern u32 UnitActor_GetPaletteAddress(void *);
 extern void TransferQueue_Push(u32, u32, u32, u32);
 extern void UnitActor_SetPaletteUpdatesEnabled(void *, u32);
 extern void Map_SetLayerColor(u32, u32);
-extern void func_0208fea4(u32, u32);
-extern void func_0208fd7c(u32, u32);
+extern void Map_SetLayerColorIntensity(u32, u32);
+extern void Map_SetLayerColorMode(u32, u32);
 extern void func_0208ffa4(u32, u32);
 extern s32 func_0208ffd0(u32);
 extern void Mem_FreeAny(void *);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_0202833c(void);
 extern u32 func_020a2804(u32);
-extern s32 func_020836e8(u32, u32);
+extern s32 GraphicsTransferQueue_ContainsTransfer(u32, u32);
 extern s32 _s32_div_f(s32, s32);
 
 void func_020264fc(void)
@@ -80,7 +80,7 @@ void func_020264fc(void)
     s32 d;
 
     func_02036c8c(2);
-    func_020304b8(4);
+    Mem_SetAllocMode(4);
     func_02023c1c();
     func_02036c9c();
     Mem_ResetAllocMode();
@@ -88,7 +88,7 @@ void func_020264fc(void)
     data_02128768 = 1;
     if (func_02021c4c() != 0) {
         func_02036c8c(0);
-        func_020304b8(6);
+        Mem_SetAllocMode(6);
         func_02026fa0(2);
         func_020228ac();
         func_02036c9c();
@@ -96,7 +96,7 @@ void func_020264fc(void)
     }
     func_02026fa0(1);
     func_02036c8c(2);
-    func_020304b8(4);
+    Mem_SetAllocMode(4);
     func_02026fa0(3);
     func_02036c9c();
     Mem_ResetAllocMode();
@@ -166,15 +166,15 @@ void func_020264fc(void)
         lc:
             if (list != 0) goto lb;
             Map_SetLayerColor(0, 0x7fff);
-            func_0208fea4(0, 0x1f);
-            func_0208fd7c(0, 0);
+            Map_SetLayerColorIntensity(0, 0x1f);
+            Map_SetLayerColorMode(0, 0);
             Map_SetLayerColor(2, 0x7fff);
-            func_0208fea4(2, 0x1f);
-            func_0208fd7c(2, 0);
+            Map_SetLayerColorIntensity(2, 0x1f);
+            Map_SetLayerColorMode(2, 0);
             Map_SetLayerColor(1, 0x7fff);
             func_0208ffa4(1, 0x1f);
-            func_0208fea4(1, 0x1f);
-            func_0208fd7c(1, 0);
+            Map_SetLayerColorIntensity(1, 0x1f);
+            Map_SetLayerColorMode(1, 0);
             k = 0;
             goto dc;
         db:
@@ -218,7 +218,7 @@ void func_020264fc(void)
             }
             if (data_02128340.f1 == 1) {
                 if (data_02128594[oi].b == 0) {
-                    if (func_020836e8(func_020a2804(UnitActor_GetPaletteAddress(active)), (u32)data_02128590[oi].h) == 0) {
+                    if (GraphicsTransferQueue_ContainsTransfer(func_020a2804(UnitActor_GetPaletteAddress(active)), (u32)data_02128590[oi].h) == 0) {
                         data_02128594[oi].b = 1;
                     }
                 } else if (data_02128594[oi].b == 1) {

@@ -10,7 +10,7 @@ extern void func_0211426c(void);
 extern void func_020a4768(void *);
 extern void func_020a477c(void *);
 extern void func_02107130(void);
-extern u32 func_020a4850(void *, u32);
+extern u32 UiLayout_Load(void *, u32);
 extern void func_020a4ed4(s32, s32);
 extern void func_020a512c(s32);
 extern void SystemData_LoadTable(s32, s32);
@@ -34,7 +34,7 @@ void func_02106b80(S *a, s32 b)
     func_020a477c(&l);
     func_02107130();
     if (b == 0) {
-        data_0212f280 = func_020a4850(data_0211e844, 2);
+        data_0212f280 = UiLayout_Load(data_0211e844, 2);
     }
     if (b == 0) {
         i = 0;

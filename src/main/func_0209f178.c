@@ -25,7 +25,7 @@ extern void func_0206f000(void);
 extern void Mem_Free(u8 *p);
 extern void func_020d3b0c(void);
 extern s32 func_02091914(void);
-extern void func_020d3a80(s32 a);
+extern void EventScript_Enqueue(s32 a);
 extern u32 *func_02093bec(void);
 extern s32 func_020d3aec(void);
 extern s32 func_020918f4(void);
@@ -72,7 +72,7 @@ s32 func_0209f178(S *self, u8 *cmd) {
             self->flag = 0;
         }
         func_020d3b0c();
-        func_020d3a80((s16)func_02091914());
+        EventScript_Enqueue((s16)func_02091914());
         t = func_02093bec();
         self->f14 = (u8 *)t + t[func_020d3aec()];
         self->f10 = func_020918f4();

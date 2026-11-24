@@ -9,12 +9,12 @@ typedef struct T2 { u32 w[4]; } T2;
 
 extern void Msg_CopyRecord(u16 a, T2 *o);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 func_02054da8(S *s, T2 *t);
+extern u32 Obj_CreateMessageWindow(S *s, T2 *t);
 extern void Obj_RequestOpenById(void);
 extern u32 Obj_GetStateById(u32 h);
-extern u32 func_02053a58(u32 h);
+extern u32 Obj_GetChoiceIndexById(u32 h);
 extern void Obj_RequestCloseById(u32 h);
-extern void func_020a2ae8(u32 a);
+extern void Sound_PlayMenuEffect(u32 a);
 extern void Obj_DestroyById(u32 *h);
 
 s32 func_0208959c(T *t, u16 a)
@@ -38,14 +38,14 @@ s32 func_0208959c(T *t, u16 a)
     s.fc = 0;
     s.f18 = 0;
     s.h12 = 0x20;
-    h = func_02054da8(&s, &t2);
+    h = Obj_CreateMessageWindow(&s, &t2);
     Obj_RequestOpenById();
     goto cond;
 body:
     {
         switch (Obj_GetStateById(h)) {
         case 7:
-            r = func_02053a58(h);
+            r = Obj_GetChoiceIndexById(h);
             Obj_RequestCloseById(h);
             break;
         case 9:
@@ -53,7 +53,7 @@ body:
             Obj_RequestCloseById(h);
             break;
         case 2:
-            func_020a2ae8(0xb);
+            Sound_PlayMenuEffect(0xb);
             break;
         case 5:
             Obj_DestroyById(&h);

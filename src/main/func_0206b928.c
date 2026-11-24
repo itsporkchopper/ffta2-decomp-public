@@ -6,7 +6,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void func_ov007_02135800(s32 *, u8 *, s32);
 extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
-extern void func_0206e4c4(s32, s32, s32);
+extern void UnitActor_QueueFadeByUnit(s32, s32, s32);
 extern void func_020adca4(s32, s32);
 extern s32 UnitActor_FindByUnit(u8 *, s32);
 extern void func_0205cddc(u8 *, s32);
@@ -14,7 +14,7 @@ extern void func_020baa44(s32);
 extern void func_020441e0(s32, u8 *, u8 *);
 extern void func_020ba9f8(s32, u32, u32, s32);
 extern s32 func_02059a0c(u8 *, s32);
-extern void func_02059694(s32, s32);
+extern void UnitActor_SetVisible(s32, s32);
 extern void UnitActor_SetAlpha(s32, s32);
 extern void func_0206e544(s32, u32, s32, s32);
 extern void func_0206bcec(s32, s32);
@@ -39,7 +39,7 @@ void func_0206b928(void)
     goto c1;
 b1: x1 = g[i];
     if (x1 != 0 && x1 != *(s32 *)((u8 *)Battle_GetContext()->f940 + i * 4 + 0x18)) {
-        func_0206e4c4(x1, 16, 1);
+        UnitActor_QueueFadeByUnit(x1, 16, 1);
         func_020adca4(g[i], 0);
         fl[i] = 1;
     }
@@ -67,7 +67,7 @@ b4: if (g[i] != 0 && (fl[i] != 0 || g[i] != Battle_GetContext()->f940[i])) {
         func_020441e0(i, &pr[1], &pr[0]);
         func_020ba9f8(g[i], pr[1], pr[0], 0);
         x4 = func_02059a0c(Battle_GetContext()->f9db8, g[i]);
-        func_02059694(x4, 1);
+        UnitActor_SetVisible(x4, 1);
         UnitActor_SetAlpha(x4, 0);
         func_0206e544(g[i], b2[i], i == 0, 1);
     }
@@ -76,7 +76,7 @@ c4: if ((u32)i < 6) goto b4;
     func_0206bcec(1, 1);
     i = 0;
     goto c5;
-b5: func_0206e4c4(*(s32 *)((u8 *)Battle_GetContext()->f940 + i * 4 + 0x18), 16, 0);
+b5: UnitActor_QueueFadeByUnit(*(s32 *)((u8 *)Battle_GetContext()->f940 + i * 4 + 0x18), 16, 0);
     i++;
 c5: if ((u32)i < 6) goto b5;
     goto c6;

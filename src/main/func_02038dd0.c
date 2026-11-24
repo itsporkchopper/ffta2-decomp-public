@@ -4,7 +4,7 @@ typedef struct { void *a[16]; u32 f40; u32 f44; } H;
 typedef struct { u32 f0; void *e[128]; } TT;
 extern TT *data_02128f34;
 extern H *data_02128f30;
-extern void *func_02030338(s32, s32);
+extern void *Mem_AllocTailByCategory(s32, s32);
 extern void func_02039574(void *, void *);
 
 void func_02038dd0(s32 id)
@@ -17,7 +17,7 @@ void func_02038dd0(s32 id)
         goto cond;
 body:
         if (h->a[i] == 0) {
-            data_02128f30->a[i] = func_02030338(0x78, 0);
+            data_02128f30->a[i] = Mem_AllocTailByCategory(0x78, 0);
             func_02039574(data_02128f30->a[i], data_02128f34->e[id]);
             return;
         }

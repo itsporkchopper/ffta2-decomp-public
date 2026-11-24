@@ -58,7 +58,7 @@ extern u32 func_020f151c(u32);
 extern u32 func_02106e44(u32);
 extern u32 func_02106eec(u32);
 extern void func_02107098(void *, void *, u32, u32, u32, u32);
-extern void func_020a2ae8(u32);
+extern void Sound_PlayMenuEffect(u32);
 extern void func_020a2b30(u32);
 extern void UiObj_SetHitTestEnabled(void *, u32);
 extern u32 func_02106fdc(u32, u32, u32, u32);
@@ -176,7 +176,7 @@ lc1:
                     func_02107098(o, b->x88, 0xc35a, 1, 0xb, 0);
                     break;
                 }
-                func_020a2ae8(1);
+                Sound_PlayMenuEffect(1);
                 {
                     s32 q = v - 0x1af;
                     if (gShop.p->bits[q >> 3] & (1 << (q & 7))) {
@@ -205,7 +205,7 @@ lc1:
             }
             if (m & 2) {
                 func_020e0c78(0x4a, 1);
-                func_020a2ae8(4);
+                Sound_PlayMenuEffect(4);
                 func_021088c4(0, 1, o, a, b, c, 0);
                 goto done;
             }
@@ -263,7 +263,7 @@ lc1:
                 gShop.p->mode = 3;
                 func_02108dd4();
                 d = -gShop.p->f19f;
-                func_020a2ae8(1);
+                Sound_PlayMenuEffect(1);
                 func_020e63cc(cnt * -d);
                 m = 1;
                 goto lc3;
@@ -276,7 +276,7 @@ lc1:
             } else if (m & 2) {
                 func_02108dd4();
                 gShop.p->mode = 3;
-                func_020a2ae8(4);
+                Sound_PlayMenuEffect(4);
             } else {
                 u32 ch = 0;
                 u8 mx = func_020f151c(v);

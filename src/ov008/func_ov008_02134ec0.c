@@ -10,7 +10,7 @@ extern u32 Obj_GetStateById(s32 a);
 extern void func_02099e94(void);
 extern void func_02093d0c(u32 a);
 extern u32 func_02091bfc(void);
-extern void func_02094160(u32 a);
+extern void Unit_ResolveSelector(u32 a);
 extern u32 func_020a48b0(void);
 extern void func_02099e50(u32 a, u32 b);
 extern u32 UiResource_AreLoadsComplete(void);
@@ -36,7 +36,7 @@ w1:
         p->cb(1);
         goto w1;
     }
-    func_02094160(0x1a);
+    Unit_ResolveSelector(0x1a);
     func_02099e50(func_020a48b0(), 1);
     for (;;) {
         if (UiResource_AreLoadsComplete() != 0) {

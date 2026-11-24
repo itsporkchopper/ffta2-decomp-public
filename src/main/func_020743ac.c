@@ -2,14 +2,14 @@
 
 extern u32 func_020a0788(void);
 extern void func_0207244c(u8 *a);
-extern u32 func_0205d570(u8 *a, u8 b, u8 c);
+extern u32 UnitActor_FindUnitAtTile(u8 *a, u8 b, u8 c);
 extern void func_02090640(void);
 extern void func_020727a0(u32 a, u32 b, u32 c);
 extern void func_020a06e4(u8 a, u8 b);
 extern void Battle_SetUnitSelectionEnabled(u32 a);
 extern void UnitActor_GetRenderPositionByUnit(u32 a, s16 *b);
 extern void func_0206ddd4(s32 a, s32 b, s32 c);
-extern s32 func_0206dd80(void);
+extern s32 Battle_GetCameraMoveState(void);
 extern void func_020479fc(u32 a, u32 b);
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 func_020c37a8(u32 a);
@@ -46,7 +46,7 @@ u32 func_020743ac(u32 *a, u8 *b, u32 c, u32 z, u32 *d, S *src, u8 m, u8 n)
 
     tk = func_020a0788();
     func_0207244c(b + 0x1b8 + 0x9c00);
-    r6 = func_0205d570(b + 0x1b8 + 0x9c00, m, n);
+    r6 = UnitActor_FindUnitAtTile(b + 0x1b8 + 0x9c00, m, n);
     if (r6 == 0) return 0;
     for (;;) {
         func_02090640();
@@ -59,7 +59,7 @@ u32 func_020743ac(u32 *a, u8 *b, u32 c, u32 z, u32 *d, S *src, u8 m, u8 n)
 body:
         ((W *)(b + 0xc000))->t->f(1);
 cond:
-        if (func_0206dd80() != 0) goto body;
+        if (Battle_GetCameraMoveState() != 0) goto body;
         s = *src;
         s.w[2] = r6;
         s.lo = 0xc;

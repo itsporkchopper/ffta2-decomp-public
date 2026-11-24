@@ -6,7 +6,7 @@
     .extern Mem_FreeThunk
     .extern gShop
     .extern func_020b37c4
-    .extern func_020b3968
+    .extern UiList_GetVisibleRowCount
     .extern func_020b3be0
     .extern func_020cb60c
     .extern ItemRecipe_GetData
@@ -410,7 +410,7 @@ func_ov008_0213429c:
 .L_0213482c:
     ldr r0, [sp, #0x4]
     ldr r0, [r0, #0x88]
-    bl func_020b3968
+    bl UiList_GetVisibleRowCount
     ldr r1, .L_021348b4
     ldr r1, [r1]
     add r1, r1, #0x1000
@@ -421,7 +421,7 @@ func_ov008_0213429c:
     ble .L_0213487c
     ldr r0, [sp, #0x4]
     ldr r0, [r0, #0x88]
-    bl func_020b3968
+    bl UiList_GetVisibleRowCount
     ldr r1, .L_021348b4
     ldr r1, [r1]
     add r1, r1, #0x1000

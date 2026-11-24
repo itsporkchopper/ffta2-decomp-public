@@ -56,7 +56,7 @@ extern void func_0204e430(Obj *);
 extern void func_0204ea90(Obj *);
 extern void DList_Append(Obj *, void *);
 extern void func_0204fcb8(Obj *, u8 *, s32);
-extern s32 func_020a37dc(Tab *, s32);
+extern s32 UiTexture_GetPaletteAddress(Tab *, s32);
 
 s32 func_02054034(Par *p0, u8 *q0)
 {
@@ -174,7 +174,7 @@ c1:
     o->f184 = t->b10;
     o->f188 = t->b11;
     o->f18c = t->f38;
-    o->f190 = func_020a37dc(t, 0);
+    o->f190 = UiTexture_GetPaletteAddress(t, 0);
     o->fl270.b1 = 1;
     o->fl270.b2 = 1;
     o->fl270.b5 = p->f14.b1;

@@ -1,7 +1,7 @@
 #include "types.h"
 extern void func_020e52fc(void *);
 extern void MI_CpuFill8(void *, s32, s32);
-extern void *func_020e501c(void *, s32, void *);
+extern void *ResourceLoad_Start(void *, s32, void *);
 extern void func_020e2e28(void *);
 extern void Task_Kill(void *);
 extern void UiObj_HideTree(void *);
@@ -57,7 +57,7 @@ s32 func_020e3088(O *o, u32 *m) {
             s.e = 0xff;
             s.d = 7;
             s.f = *(u32 *)(r4 + 4);
-            o->e8 = func_020e501c(&s, 2, o);
+            o->e8 = ResourceLoad_Start(&s, 2, o);
         }
         break;
     }

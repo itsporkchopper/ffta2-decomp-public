@@ -33,12 +33,12 @@ extern void func_02061540(s32 a, s32 b, s32 c, C *d);
 extern s32 func_020c37a8(s32 a);
 extern u8 *Battle_GetContext(void);
 extern void func_02049518(C *c, s32 a, s32 b, s32 d, s32 e);
-extern void func_020a2ae8(s32 a);
+extern void Sound_PlayMenuEffect(s32 a);
 extern void func_020479fc(s32 a, s32 b);
 extern void Unit_GetTilePosition(s32 a, u8 *x, u8 *y);
 extern void func_020473b0(s16 *out, s32 a, s32 b, s32 c, s32 d);
 extern void func_0206ddd4(s32 a, s32 b, s32 c);
-extern s32 func_0206dd80(void);
+extern s32 Battle_GetCameraMoveState(void);
 extern void func_02082ac4();
 extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
 extern void Battle_SetUnitSelectionEnabled(s32 a);
@@ -95,7 +95,7 @@ w1:
         w.y12 = s->b19;
         r6 = 1;
         func_020a06e4(w.x13, w.y12);
-        func_020a2ae8(6);
+        Sound_PlayMenuEffect(6);
         func_020479fc(0, 0);
         Unit_GetTilePosition(b, &w.c11, &w.c10);
         func_020473b0(w.v14, w.c11, w.c10, w.x13, w.y12);
@@ -105,11 +105,11 @@ w1:
 w2:
         cb->fn(r4);
 c2:
-        if (func_0206dd80() != 0) goto w2;
+        if (Battle_GetCameraMoveState() != 0) goto w2;
         func_02049518(cb, 8, 1, 0xa9, 0);
         Battle_GetContext();
         func_02082ac4();
-        func_020a2ae8(1);
+        Sound_PlayMenuEffect(1);
         func_020a0798(0);
     } else {
         UiTextPanel_Show(0, 3, 0x23de, 0);
@@ -122,7 +122,7 @@ c2:
             r4 = func_02061600(Pad_GetPressed());
             if (r4 & 2) {
                 r6 = 0;
-                func_020a2ae8(4);
+                Sound_PlayMenuEffect(4);
                 func_020e0bc8(0);
                 break;
             }
@@ -130,11 +130,11 @@ c2:
                 func_0209050c(&w.x13, &w.y12);
                 if (func_020932d4(p->c0, w.x13, w.y12, r5) != 0) {
                     r6 = 1;
-                    func_020a2ae8(1);
+                    Sound_PlayMenuEffect(1);
                     func_020e0bc8(0);
                     break;
                 }
-                func_020a2ae8(10);
+                Sound_PlayMenuEffect(10);
             }
             cb->fn(1);
         }

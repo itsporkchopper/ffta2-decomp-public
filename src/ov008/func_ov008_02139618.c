@@ -20,7 +20,7 @@ typedef struct {
     s32 f8;
 } M;
 
-extern s32 func_020e115c();
+extern s32 HelpWindow_IsClosed();
 extern u32 func_ov008_021394c4(O *o, u16 a, s32 b, s32 c);
 
 u32 func_ov008_02139618(O *o, M *m)
@@ -29,7 +29,7 @@ u32 func_ov008_02139618(O *o, M *m)
     s32 r = 1;
     if (m->f4 != 0x8003) r = 0;
     if (o->f1d8 != 0) {
-        if (func_020e115c() != 0) r = 1;
+        if (HelpWindow_IsClosed() != 0) r = 1;
     }
     return func_ov008_021394c4(o, e->f4, r, 0);
 }

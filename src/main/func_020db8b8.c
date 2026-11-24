@@ -11,10 +11,10 @@ typedef struct {
 } L;
 typedef struct { u8 pad[0xd0]; s32 fd0; } O;
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_02091a9c(s32);
+extern void Text_SetPrimaryArgument(s32);
 extern s32 func_020e6010(L *);
 extern void func_020e5354(void);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern void func_020dafbc(s32);
 
 void func_020db8b8(O *o, s32 a, s32 flag)
@@ -23,7 +23,7 @@ void func_020db8b8(O *o, s32 a, s32 flag)
     MI_CpuFill8(&l, 0, 0x34);
     *(O **)((u8 *)&l + 0x28) = o;
     if (flag != 0) {
-        func_02091a9c(a + 0x2ee0);
+        Text_SetPrimaryArgument(a + 0x2ee0);
         l.h24 = 0x90d0;
         l.b0 = 1;
     } else {
@@ -44,6 +44,6 @@ void func_020db8b8(O *o, s32 a, s32 flag)
     l.a0 = 1;
     o->fd0 = func_020e6010(&l);
     func_020e5354();
-    func_020a2ae8(1);
+    Sound_PlayMenuEffect(1);
     func_020dafbc(1);
 }

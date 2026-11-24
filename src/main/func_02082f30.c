@@ -22,7 +22,7 @@ extern u32 Unit_GetBattleSlotProperty(u32, u32);
 extern u32 Unit_FindAtTile(u32, u32);
 extern s32 Unit_TestFlag(u32, u32);
 extern s32 func_02070acc(void *, void *);
-extern u32 func_020709b0(void *, s32);
+extern u32 BattleResult_GetOutcomeFlags(void *, s32);
 extern u32 func_020669c4(u32);
 extern N *func_02082efc(void *);
 extern N *List_Append(N *, N *);
@@ -77,7 +77,7 @@ body:
     MI_CpuFill8(buf, 0, 0xb0);
     r = func_02070acc(buf, &l);
     if (r == 0) goto next;
-    fl = func_020709b0(buf, r);
+    fl = BattleResult_GetOutcomeFlags(buf, r);
     r9 = fl & 7;
     if ((fl & 0x40) == 0) {
         if (r9 == 2 || r9 == 0) goto next;

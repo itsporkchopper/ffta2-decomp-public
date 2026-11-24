@@ -10,7 +10,7 @@ extern void func_020a57e0(u8 *, u32 *, s32, s32);
 extern void func_02085d84(u8 *);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern s32 TransferQueue_Push(u32, u32, void *, u32);
-extern s32 func_020836e8(u32, u32);
+extern s32 GraphicsTransferQueue_ContainsTransfer(u32, u32);
 extern void func_020a5c04(P *);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -66,8 +66,8 @@ body:
             goto next;
         }
         if (e->f0 == 4) {
-            if (func_020836e8((u32)a, e->f1c) != 0) goto next;
-            if (func_020836e8(b, (i + 2) << 5) != 0) goto next;
+            if (GraphicsTransferQueue_ContainsTransfer((u32)a, e->f1c) != 0) goto next;
+            if (GraphicsTransferQueue_ContainsTransfer(b, (i + 2) << 5) != 0) goto next;
             e->f0 = 5;
             if (i >= 5) goto next;
             if (data_02130c80[(u32)(i + 1)].f0 != 1) goto next;

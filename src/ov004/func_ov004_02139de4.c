@@ -10,7 +10,7 @@ extern void SaveData_GetByteVariable(int);
 extern int func_020e89b4(void);
 extern u8 *func_020e89a0(void);
 extern int func_020e8a70(int);
-extern void func_02091a9c(int);
+extern void Text_SetPrimaryArgument(int);
 extern void func_02091b20(int);
 extern int func_ov004_021392c0(void *, int);
 extern void func_ov004_021355c8(void *, int);
@@ -32,7 +32,7 @@ void func_ov004_02139de4(void *a)
     q = func_020e89a0();
     if (func_020e8a70(r)) {
         h = *(u16 *)(q + data_021318a6 * 2 + 0x2c);
-        func_02091a9c(h);
+        Text_SetPrimaryArgument(h);
         func_02091b20(1);
         r = func_ov004_021392c0(a, h);
         func_ov004_021355c8(a, 0xabf7);

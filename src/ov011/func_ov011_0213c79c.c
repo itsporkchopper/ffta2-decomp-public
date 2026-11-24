@@ -54,11 +54,11 @@ extern s32 Pad_GetHeld(void);
 extern s32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 func_020b472c(void *, s32, s32, s32, s32);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern void func_020b3630(void *, s32);
 extern s32 func_02112334(void);
-extern s32 func_020e1190(void);
-extern s32 func_020e115c(void);
+extern s32 HelpWindow_IsReady(void);
+extern s32 HelpWindow_IsClosed(void);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 extern void func_02111788(void);
 extern s32 Stub_ReturnZero(Self *, s32);
@@ -97,7 +97,7 @@ s32 func_ov011_0213c79c(Self *self, u32 *msg) {
         }
         if (func_020b472c(self->o7c, a, b, c, d) == 0) {
             if (a & 0x800) {
-                func_020a2ae8(8);
+                Sound_PlayMenuEffect(8);
                 func_020b3630(self->o7c, 0x8003);
             }
             if (b & 0x300) {
@@ -114,7 +114,7 @@ s32 func_ov011_0213c79c(Self *self, u32 *msg) {
             self->o7c->f5 = v;
         }
         if (self->b1fc != 0) {
-            if (func_020e1190() != 0 || func_020e115c() != 0) {
+            if (HelpWindow_IsReady() != 0 || HelpWindow_IsClosed() != 0) {
                 self->b1fc = 0;
             }
             if (self->b1fc == 0) {

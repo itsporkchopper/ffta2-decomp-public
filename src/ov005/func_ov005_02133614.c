@@ -8,11 +8,11 @@ extern u8 *gAuctionSub;
 extern const u8 data_021318ac[4];
 
 extern u32 *UiElement_FindById(void *, u32);
-extern void func_020b020c(void *, u32, u32);
+extern void UiText_SetMessage(void *, u32, u32);
 extern void UiElement_SetVisibleWithChildren(void *, u32);
 extern void UiImage_SetTextureRectIndex(void *, u32);
 extern u8 *func_020cb770(u32);
-extern void func_020afc78(void *, u32, u32);
+extern void UiNumber_SetValue(void *, u32, u32);
 extern void func_020afc1c(void *, u32);
 extern void func_020b18c4(void *, u32);
 
@@ -33,7 +33,7 @@ u32 func_ov005_02133614(Obj *o, void *h, u32 unused, s32 idx)
     Ent4 *p;
     u8 t[4];
 
-    func_020b020c(UiElement_FindById(h, 4), (u16)(idx + 0x3e9b), 0);
+    UiText_SetMessage(UiElement_FindById(h, 4), (u16)(idx + 0x3e9b), 0);
     {
         s32 v;
         u8 *sb = o->sub;
@@ -50,7 +50,7 @@ u32 func_ov005_02133614(Obj *o, void *h, u32 unused, s32 idx)
     }
     if (idx >= 0 && idx <= 3) {
         p = (Ent4 *)(func_020cb770(0) + 4) + idx;
-        func_020afc78(UiElement_FindById(h, 6), 0, p->h2);
+        UiNumber_SetValue(UiElement_FindById(h, 6), 0, p->h2);
         t[0] = data_021318ac[0];
         t[1] = data_021318ac[1];
         t[2] = data_021318ac[2];
@@ -65,7 +65,7 @@ u32 func_ov005_02133614(Obj *o, void *h, u32 unused, s32 idx)
             func_020afc1c(UiElement_FindById(h, 6), 0);
             func_020afc1c(UiElement_FindById(h, 0xb), 0);
         }
-        func_020afc78(UiElement_FindById(h, 0xb), 0, idx);
+        UiNumber_SetValue(UiElement_FindById(h, 0xb), 0, idx);
     } else {
         void *q;
         func_020b18c4(h, 0x10);

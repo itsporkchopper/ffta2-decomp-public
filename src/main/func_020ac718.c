@@ -8,7 +8,7 @@ extern s16 data_0211d2bc[];
 extern s16 data_0213051c[];
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_020acea4(s32);
-extern void func_020a2ae8(s32);
+extern void Sound_PlayMenuEffect(s32);
 extern void func_02061300(void *, s32, s32);
 extern void func_020ada80(void);
 extern s32 func_020a5e30(s32, void *, s32);
@@ -54,7 +54,7 @@ s32 func_020ac718(s32 mode) {
             if (n <= 6 && data_02130510.f6c0 == n) {
                 func_020acea4(data_02130510.f6f4);
                 if (data_02130510.f76c == 1) {
-                    func_020a2ae8(8);
+                    Sound_PlayMenuEffect(8);
                 }
                 return 1;
             }
@@ -118,7 +118,7 @@ s32 func_020ac718(s32 mode) {
             if (n <= 6 && data_02130510.f6c0 == 1) {
                 func_020acea4(data_02130c04[n - 1]);
                 if (data_02130510.f76c == 1) {
-                    func_020a2ae8(8);
+                    Sound_PlayMenuEffect(8);
                 }
                 return 1;
             }

@@ -2,13 +2,13 @@
 typedef struct { u8 pad[8]; u32 f8; u8 pad2; u8 fd; u8 pad3[0x46]; u32 f54; u16 f58; u16 f5a; u16 f5c; u16 f5e; } O;
 typedef struct { u8 pad[8]; O *o; } R;
 extern R *func_02099128(u32 a, void *b, s32 c, u32 *d);
-extern u32 func_02094160(u32 a);
+extern u32 Unit_ResolveSelector(u32 a);
 extern void func_0209a774(void);
 R *func_0209a6e4(u32 *a, u8 *b)
 {
     R *r = func_02099128(0x60, func_0209a774, *(s16 *)a[1], a);
     O *o = r->o;
-    o->f8 = func_02094160(b[2]);
+    o->f8 = Unit_ResolveSelector(b[2]);
     o->fd = 0;
     o->f58 = b[3] | (b[4] << 8);
     o->f5a = b[5] | (b[6] << 8);

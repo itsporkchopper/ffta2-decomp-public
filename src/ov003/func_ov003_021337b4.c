@@ -1,11 +1,11 @@
 #include "types.h"
 extern u8 *gWorldMap;
-extern void func_0204c884(void);
+extern void TextObject_DestroyById(void);
 void func_ov003_021337b4(void)
 {
     if (*(s16 *)(gWorldMap + 0x837c) == -1) {
         return;
     }
-    func_0204c884();
+    TextObject_DestroyById();
     *(s16 *)(gWorldMap + 0x837c) = -1;
 }

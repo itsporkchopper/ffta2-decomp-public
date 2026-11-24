@@ -40,10 +40,10 @@ typedef struct {
 
 extern s32 func_ov011_02135680(Self *);
 extern void func_ov011_02134638(Self *);
-extern void func_020e10c8(void);
+extern void HelpWindow_RequestClose(void);
 extern void func_020e02b8(s32);
 extern void *Unit_GetProperty(u32 *, s32);
-extern void func_02091a9c(void *);
+extern void Text_SetPrimaryArgument(void *);
 extern void *PartyMenu_GetSelectedEntry(Self *);
 extern u32 func_0210a768(void *, s32);
 extern void func_020e639c(void);
@@ -71,7 +71,7 @@ s32 func_ov011_02135740(Self *self, u32 *msg) {
         self->q->w5f8 = 0;
         self->q->h600 = 0xe;
         self->fl &= ~0x200;
-        func_020e10c8();
+        HelpWindow_RequestClose();
         func_ov011_02134638(self);
         func_020e02b8(0);
         return 0;
@@ -96,7 +96,7 @@ s32 func_ov011_02135740(Self *self, u32 *msg) {
         idx = msg[2];
         if (idx == 5) {
             if (!e->f90) {
-                func_02091a9c(Unit_GetProperty(*self->q->p6c, 9));
+                Text_SetPrimaryArgument(Unit_GetProperty(*self->q->p6c, 9));
                 if (self->o != 0) {
                     self->o->bba = 0xb;
                 }
@@ -111,7 +111,7 @@ s32 func_ov011_02135740(Self *self, u32 *msg) {
         self->q->w5f8 = 0;
         self->q->h600 = 0x15;
         self->fl &= ~0x200;
-        func_020e10c8();
+        HelpWindow_RequestClose();
         func_020e639c();
         func_0210aa58();
         func_ov011_02134638(self);

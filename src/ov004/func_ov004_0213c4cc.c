@@ -32,11 +32,11 @@ extern void UiObj_SetHitTestEnabled(void *, s32);
 extern void func_ov004_0213bf1c(C *);
 extern void func_ov004_0213b74c(void);
 extern void func_ov004_0213b380(void);
-extern void func_020e0efc(s32, s32, s32);
+extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void UiTextPanel_Show(s32, s32, s32, s32);
 extern void UiObj_SetVisible(Obj *, s32);
-extern void func_020a2ae8(s32);
-extern void func_020e0bfc(s32, s32);
+extern void Sound_PlayMenuEffect(s32);
+extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 Pad_GetPressed(void);
 extern void func_020ca4ac(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
@@ -86,10 +86,10 @@ w1:
     r4 = UiObj_Create(0, 0x1c4, func_ov004_0213b380, 0);
     flag = flag2 = *(s8 *)(gAuction.g + 0x8d9d);
     if (flag != 0) {
-        func_020e0efc(0, 0, -0xac);
+        UiTextPanel_SetGroupOffset(0, 0, -0xac);
         UiTextPanel_Show(0, 0x80, 0x3e98, 0);
     }
-    func_020e0efc(2, 0, 0xad);
+    UiTextPanel_SetGroupOffset(2, 0, 0xad);
     UiTextPanel_Show(1, 0x81, 0x23de, 0);
     UiObj_SetHitTestEnabled(r4->f7c, 0);
     UiObj_SetVisible(r4, 0);
@@ -98,13 +98,13 @@ w1:
     }
 loop:
     if (*(s8 *)(gAuction.g + 0xd61) != 0) {
-        func_020a2ae8(4);
+        Sound_PlayMenuEffect(4);
         goto done;
     }
     if (flag != 0) {
-        func_020a2ae8(0xc);
+        Sound_PlayMenuEffect(0xc);
         UiObj_SetVisible(r4, 1);
-        func_020e0bfc(0x80, 0);
+        UiTextPanel_SetNormalBrightnessById(0x80, 0);
         UiObj_SetHitTestEnabled(r4->f7c, 1);
         *(s32 *)(gAuction.g + 0x8ef0) = 0;
         Pad_ClearPressed();
@@ -116,7 +116,7 @@ loop:
                 a->cb(1);
             }
             if (k & 2) {
-                func_020a2ae8(4);
+                Sound_PlayMenuEffect(4);
                 break;
             }
             a->cb(1);
@@ -126,7 +126,7 @@ loop:
         UiObj_SetHitTestEnabled(r11->f7c, 1);
         UiObj_SetHitTestEnabled(r4->f7c, 0);
         UiObj_SetVisible(r4, 0);
-        func_020e0bfc(0x80, 1);
+        UiTextPanel_SetNormalBrightnessById(0x80, 1);
         flag = 0;
     }
     k = Pad_GetPressed();
@@ -138,9 +138,9 @@ loop:
         }
     }
     if (flag2 != 0 && (k & 0x400)) {
-        func_020a2ae8(0xc);
+        Sound_PlayMenuEffect(0xc);
         UiObj_SetVisible(r4, 1);
-        func_020e0bfc(0x80, 0);
+        UiTextPanel_SetNormalBrightnessById(0x80, 0);
         UiObj_SetHitTestEnabled(r11->f7c, 0);
         UiObj_SetHitTestEnabled(r4->f7c, 1);
         *(s32 *)(gAuction.g + 0x8ef0) = 0;
@@ -153,7 +153,7 @@ loop:
                 a->cb(1);
             }
             if (k & 2) {
-                func_020a2ae8(4);
+                Sound_PlayMenuEffect(4);
                 break;
             }
             a->cb(1);
@@ -163,7 +163,7 @@ loop:
         UiObj_SetHitTestEnabled(r11->f7c, 1);
         UiObj_SetHitTestEnabled(r4->f7c, 0);
         UiObj_SetVisible(r4, 0);
-        func_020e0bfc(0x80, 1);
+        UiTextPanel_SetNormalBrightnessById(0x80, 1);
     }
     a->cb(1);
     goto loop;

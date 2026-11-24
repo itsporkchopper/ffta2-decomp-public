@@ -22,10 +22,10 @@ extern W *UiElement_FindById(void *p, u32 i);
 extern void func_020b4c24(void *a, void *b, u32 c, u32 d);
 extern u32 func_0210ced4(void);
 extern void func_ov009_02133478(void *a);
-extern void func_020b020c(void *w, u16 s, u32 z);
-extern void func_020b3790(void *p, void *f);
+extern void UiText_SetMessage(void *w, u16 s, u32 z);
+extern void UiList_SetItemDrawCallback(void *p, void *f);
 extern void UiObj_ShowTree(void *p);
-extern void func_020e0efc(u32 a, u32 b, u32 c);
+extern void UiTextPanel_SetGroupOffset(u32 a, u32 b, u32 c);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern void HitRects_Register(void *p);
 extern void HitRects_Unregister(void *p);
@@ -59,10 +59,10 @@ u32 func_ov009_0213350c(A *a, u32 *b)
             s = 0xcb8e;
             break;
         }
-        func_020b020c(w, s, 0);
-        func_020b3790(a->p7c, func_ov009_02132fc0);
+        UiText_SetMessage(w, s, 0);
+        UiList_SetItemDrawCallback(a->p7c, func_ov009_02132fc0);
         UiObj_ShowTree(a);
-        func_020e0efc(2, 0, 0xad);
+        UiTextPanel_SetGroupOffset(2, 0, 0xad);
         UiTextPanel_Show(0, 1, 0x23de, 0);
         break;
     case 5:

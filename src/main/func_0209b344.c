@@ -26,7 +26,7 @@ extern void LineStepper_Init(void *p, s32 a, s32 b, s32 c, s32 d);
 extern void LineStepper_Step(void *p);
 extern s32 LineStepper_IsDone(void *p);
 extern void func_02094ddc(u8 *h, u32 a, u32 b);
-extern void func_0206e078(u8 *h, s16 *a, s16 *b, s16 *c);
+extern void UnitActor_GetWorldPositionByUnit(u8 *h, s16 *a, s16 *b, s16 *c);
 extern void func_0206e0bc(u8 *h, s32 a, s32 b, s32 c);
 extern u32 func_0209179c(u32 a);
 extern void SndPlayer_Start(u32 a, u32 b);
@@ -110,7 +110,7 @@ void func_0209b344(S *s)
         h = o->f8;
         LineStepper_Init((u8 *)o + 0x26, 0, 0, 0x1f, 0x10);
         func_02094ddc(h, 0, 0);
-        func_0206e078(h, &L.x, &L.y, &L.z);
+        UnitActor_GetWorldPositionByUnit(h, &L.x, &L.y, &L.z);
         a = 0;
         b = 0;
         switch (o->f48) {
@@ -134,7 +134,7 @@ void func_0209b344(S *s)
         LineStepper_Step((u8 *)o + 0x26);
         func_02094ddc(h, 0, *(s16 *)((u8 *)o + 0x26) & 0xff);
         LineStepper_Step((u8 *)o + 0x10);
-        func_0206e078(h, &L.x, &L.y, &L.z);
+        UnitActor_GetWorldPositionByUnit(h, &L.x, &L.y, &L.z);
         switch (o->f48) {
         case 0: L.z = *(s16 *)((u8 *)o + 0x10); break;
         case 2: L.x = *(s16 *)((u8 *)o + 0x10); break;

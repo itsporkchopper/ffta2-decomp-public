@@ -40,7 +40,7 @@ extern s32 func_020e89b4(s32);
 extern u32 UiTexture_GetOrLoad(s32, void *, s32, s32);
 extern void func_020a4768(void *);
 extern u32 func_020a477c(void *);
-extern u32 func_020a4850(void *, s32);
+extern u32 UiLayout_Load(void *, s32);
 extern u8 *func_020e89a0(void);
 extern s32 func_ov005_021335f8(void);
 extern void func_ov005_02138b14(void *);
@@ -117,7 +117,7 @@ void func_ov005_0213563c(C *c)
     s.c = 3;
     s.d = 2;
     *(u32 *)(gAuctionSub + 0x38) = func_020a477c(&s);
-    data_0212f280 = func_020a4850(data_ov005_02138dac, 2);
+    data_0212f280 = UiLayout_Load(data_ov005_02138dac, 2);
     for (;;) {
         if (UiResource_AreLoadsComplete()) break;
         c->cb(1);

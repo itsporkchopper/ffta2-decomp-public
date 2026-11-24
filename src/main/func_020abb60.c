@@ -23,7 +23,7 @@ extern s32 func_020a5524(s32, void *, void *, s32);
 extern void func_02102954(void *, s32);
 extern void Mem_FreeThunk(void *);
 extern void func_02101ea8(void *, s32);
-extern void *func_020bca88(void);
+extern void *Battle_GetUnitTable(void);
 extern void func_02061300(void *, s32, s32);
 extern s32 FX_DivS32(s32, s32);
 extern s32 Unit_GetProperty(s32, s32);
@@ -139,7 +139,7 @@ c0:
             data_02130dec.f14 = 0;
         }
         data_02130510.f6d6 = 0;
-        list = func_020bca88();
+        list = Battle_GetUnitTable();
         j = 0;
         i = 0;
         e = 0;

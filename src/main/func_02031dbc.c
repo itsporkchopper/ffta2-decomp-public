@@ -53,14 +53,14 @@ extern P4 *func_020573b0(void *);
 extern P4 *func_020573d0(void);
 extern u8 *func_ov000_01fffb84(void *, void *, void *, s32);
 extern void Curve_EvaluateVector(V16 *, void *, s32);
-extern s32 func_020f97d8(void);
+extern s32 DualScreen3D_IsEnabled(void);
 extern s32 FX_Div(s32, s32);
 extern s32 Curve_EvaluateChannel(void *, s32);
 extern void MTX_RotZ33_(void *, s32, s32);
 extern void MTX_Scale33_(void *, s32, s32, s32);
 extern void MTX_ScaleApply33(void *, void *, s32, s32, s32);
-extern void func_020012e0(void *, void *, void *);
-extern s32 func_02000ff0(void *, void *);
+extern void MTX_Concat33(void *, void *, void *);
+extern s32 MTX_Inverse33(void *, void *);
 extern void VEC_Subtract(void *, void *, void *);
 extern void VEC_Add(void *, void *, void *);
 extern void MTX_MultVec33(void *, void *, void *);
@@ -244,7 +244,7 @@ body:
     }
     o34 = i * 0x34;
     Curve_EvaluateVector(&l.v1b8, c + 0x94 + o34, *(s32 *)(self + 0x28));
-    if (func_020f97d8() != 0) {
+    if (DualScreen3D_IsEnabled() != 0) {
         l.p138.x = l.v1b8.x >> 8;
         l.p138.y = l.v1b8.y >> 8;
     } else {
@@ -291,7 +291,7 @@ body:
             Curve_EvaluateVector(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
             MTX_Scale33_(&l.m144, l.v1b8.x, (s32)(0u - (u32)l.v1b8.y), l.v1b8.z);
         }
-        func_020012e0(&l.m144, &l.m9c, &l.m144);
+        MTX_Concat33(&l.m144, &l.m9c, &l.m144);
     } else {
         ang = Curve_EvaluateChannel(c + 0xfc + i * 16, *(s32 *)(self + 0x28));
         idx = AngIdx(ang);
@@ -336,7 +336,7 @@ after:
         idx = (u16)((u16)ang * (u32)-1);
         idx = AngIdx(idx);
         cs = CosIdx(idx); sn = SinIdx(idx); MTX_RotZ33_(&l.me4, sn, cs);
-        func_02000ff0(&l.me4, &l.mc0);
+        MTX_Inverse33(&l.me4, &l.mc0);
         { s32 tm = *(s32 *)(self + 0x28); Curve_EvaluateVector(&l.v1b8, c + 0x184 + o34, tm); }
         VEC_Subtract(&l.t108[1], &l.t108[0], &l.t6c[0]);
         VEC_Subtract(&l.t108[3], &l.t108[0], &l.t6c[1]);

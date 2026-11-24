@@ -60,13 +60,13 @@ typedef struct { u32 a; u16 b; } Oam;
 
 extern u32 data_0211c10c;
 extern const s16 data_02114774[];
-extern s32 func_020f97d8(void);
+extern s32 DualScreen3D_IsEnabled(void);
 extern s32 func_020f97e8(void);
 extern void func_020f9b58(s32 a);
 extern s32 Map_IsLoaded(void);
 extern void Map_GetViewPosition(s16 *a, s16 *b);
 extern void G2x_SetBlendAlpha_(u32 a, s32 b, s32 c, s32 d, s32 e);
-extern u32 func_02086658(u32 a, u32 b);
+extern u32 Oam_PackShapeAndSize(u32 a, u32 b);
 extern u32 func_02086644(u32 a, u32 b, u32 c, u32 d);
 extern void func_02041934(Oam *o);
 extern void func_02041994(s32 *m);
@@ -102,7 +102,7 @@ void func_02041130(S *o)
     ay = 0;
     q = p->f158;
     if (o->f8 != 0) {
-        if (func_020f97d8() == 0) {
+        if (DualScreen3D_IsEnabled() == 0) {
             tx = 0;
             ty = 0;
             if (Map_IsLoaded() != 0) {
@@ -130,7 +130,7 @@ body:
         s32 dx;
         s32 dy;
         s32 x, y;
-        a6 = func_02086658(it->fb, it->fc);
+        a6 = Oam_PackShapeAndSize(it->fb, it->fc);
         a7 = func_02086644(it->f4, it->f6, it->f7, it->f8);
         dx = 0;
         dy = 0;
@@ -157,7 +157,7 @@ body:
         }
         x = ax + (dx + (it->x + ox));
         y = ay + (dy + (it->y + oy));
-        if (func_020f97d8() != 0) {
+        if (DualScreen3D_IsEnabled() != 0) {
             if (y >= 0xc0) {
                 goto next;
             }

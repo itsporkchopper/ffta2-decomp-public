@@ -24,7 +24,7 @@ extern B16 data_ov012_02137545;
 extern void func_ov012_02134d18(void *, s32 *, s32 *);
 extern s32 func_ov012_02135ca0(void *);
 extern void func_ov012_021366c0(O *, u32, s32);
-extern void func_020a2ae8(u32);
+extern void Sound_PlayMenuEffect(u32);
 
 #pragma opt_strength_reduction off
 u32 func_ov012_02136760(O *o, u32 idx, u32 kind, u32 dir, s32 val)
@@ -173,7 +173,7 @@ u32 func_ov012_02136760(O *o, u32 idx, u32 kind, u32 dir, s32 val)
         return 0;
     }
     func_ov012_021366c0(o, idx, r10);
-    func_020a2ae8(8);
+    Sound_PlayMenuEffect(8);
     return 1;
 }
 #pragma opt_strength_reduction reset

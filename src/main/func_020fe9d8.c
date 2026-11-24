@@ -8,7 +8,7 @@ extern u32 func_020a51d4(void *a, u32 b);
 extern void func_020b0dd4(void *a, u32 b, void *c, s32 d);
 extern void UiImage_SetPaletteIndex(void *a, u32 b);
 extern void UiImage_SetTextureRectIndex(void *a, u32 b);
-extern void func_020b020c(void *a, u32 b, s32 c);
+extern void UiText_SetMessage(void *a, u32 b, s32 c);
 void func_020fe9d8(O *o, void *p)
 {
     s32 i;
@@ -27,5 +27,5 @@ cond:
     func_020b0dd4(q, o->b80, o->b90, 0x80);
     UiImage_SetPaletteIndex(q, r);
     UiImage_SetTextureRectIndex(q, o->b80);
-    func_020b020c(UiElement_FindById(o->b24, 4), (u16)(o->h82 + 0x2af8), 0);
+    UiText_SetMessage(UiElement_FindById(o->b24, 4), (u16)(o->h82 + 0x2af8), 0);
 }

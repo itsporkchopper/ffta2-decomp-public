@@ -11,7 +11,7 @@ extern u32 data_ov008_02139b00;
 extern u16 data_ov008_02139b04[];
 extern void (*data_ov008_02139b10[])(S *s);
 
-extern void *func_02094160(u32 a);
+extern void *Unit_ResolveSelector(u32 a);
 extern u32 func_020a48b0(void *object);
 extern void func_02099e50(u32 a, u32 b);
 extern u32 UiResource_AreLoadsComplete(void);
@@ -25,11 +25,11 @@ extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern u32 Touch_GetPos(u8 *a, u8 *b);
 extern u32 Obj_GetStateById(u32 h);
-extern u32 func_02053a58(u32 h);
+extern u32 Obj_GetChoiceIndexById(u32 h);
 extern void Obj_SetCurrentById(u32 h);
 extern void Obj_RequestCloseById(u32 h);
 extern void Obj_DestroyById(u32 *h);
-extern void func_020a2ae8(u32 a);
+extern void Sound_PlayMenuEffect(u32 a);
 extern void func_02088120(u32 a, u32 b);
 
 u32 func_ov008_02133234(S *s)
@@ -47,7 +47,7 @@ u32 func_ov008_02133234(S *s)
     idx = 0;
     fl1 = idx;
     prev = 5;
-    func_02099e50(func_020a48b0(func_02094160(0x1a)), 1);
+    func_02099e50(func_020a48b0(Unit_ResolveSelector(0x1a)), 1);
 w0:
     if (UiResource_AreLoadsComplete() == 0) {
         s->cb(1);
@@ -87,7 +87,7 @@ w0:
     }
     func_ov008_0213306c(&h, idx);
     for (;;) {
-        idx = func_02053a58(h);
+        idx = Obj_GetChoiceIndexById(h);
         if (Obj_GetStateById(data_ov008_02139b00) == 3) {
             Obj_SetCurrentById(h);
         }
@@ -112,7 +112,7 @@ w0:
             break;
         case 9:
             if (SaveData_GetFlag(0x4c) == 1 && SaveData_GetFlag(0x30) == 0) {
-                func_020a2ae8(10);
+                Sound_PlayMenuEffect(10);
             } else {
                 Obj_RequestCloseById(h);
                 func_ov008_02133034((u32 *)(data_ov008_02139b04 - 2), 0xc352);

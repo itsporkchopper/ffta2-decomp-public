@@ -5,7 +5,7 @@ typedef struct { u32 w; u16 h; u16 pad; } Out;
 typedef struct { u8 p[0x1b8]; s32 f1b8; } G;
 extern G data_02130510;
 extern char abs_04001050[];
-extern u32 func_02086658(u32 a, u32 b);
+extern u32 Oam_PackShapeAndSize(u32 a, u32 b);
 extern void func_020a64fc(Out *o);
 extern void G2x_SetBlendAlpha_(s32 a, s32 b, s32 c, s32 d, s32 e);
 #pragma opt_lifetimes off
@@ -21,7 +21,7 @@ void func_020a68ec(Grp *g, s32 x0, s32 y0, s32 fl0, u8 a)
     Out o;
     fl = fl0; y = y0; x = x0;
     e = g->tab;
-    v5 = func_02086658(e->fb, e->fc);
+    v5 = Oam_PackShapeAndSize(e->fb, e->fc);
     kk = ((data_02130510.f1b8 - 0x1000) << 5) / 4096;
     {
         u32 fe = e->fe;

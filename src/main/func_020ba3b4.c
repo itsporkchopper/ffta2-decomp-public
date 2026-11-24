@@ -12,7 +12,7 @@ typedef struct {
 extern u32 Unit_GetProperty(U *u, u32 n);
 extern s32 Unit_TestFlagSafe(U *u, u32 n);
 extern U *BattleSlot_GetProperty(void *p, u32 n);
-extern u8 *func_020bca94(void);
+extern u8 *BattleSlot_GetArray(void);
 extern W *func_020bca7c(void);
 
 static inline BOOL z6(U *u)
@@ -48,7 +48,7 @@ s32 func_020ba3b4(u32 arg, s32 a1, s32 a2, s32 a3)
     s32 i;
     u32 r9;
     u32 r10;
-    p = func_020bca94();
+    p = BattleSlot_GetArray();
     m4 = arg & 4;
     i = cnt = 0;
     m8 = arg & 8;

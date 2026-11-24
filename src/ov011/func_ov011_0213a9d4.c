@@ -46,7 +46,7 @@ typedef struct {
 extern void *UiElement_FindById(void *, u32);
 extern s32 func_020afaa0(void *);
 extern void HitRects_Add(void *, void *, u32);
-extern void func_020b020c(void *, u32, u32);
+extern void UiText_SetMessage(void *, u32, u32);
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -112,7 +112,7 @@ body2:
     if (sel == i) {
         *(volatile u32 *)&st->p[i]->w8 |= 0x400000;
         q[i]->w8 &= ~0x400000;
-        func_020b020c(w, (u16)(i + 0x4656), 0);
+        UiText_SetMessage(w, (u16)(i + 0x4656), 0);
     } else if (bank->h990 != 0) {
         st->p[i]->w8 &= ~0x400000;
         q[i]->w8 |= 0x400000;

@@ -1,5 +1,5 @@
 #include "types.h"
-extern void *data_02131178[8];
+extern void *gHitRectRegistry[8];
 void HitRects_Register(void *p)
 {
     s32 i;
@@ -7,15 +7,15 @@ void HitRects_Register(void *p)
     i = 0;
     goto c1;
 b1:
-    if (p == data_02131178[i]) return;
+    if (p == gHitRectRegistry[i]) return;
     i++;
 c1:
     if (i < 8) goto b1;
     i = 0;
     goto c2;
 b2:
-    if (data_02131178[i] == 0) {
-        data_02131178[i] = p;
+    if (gHitRectRegistry[i] == 0) {
+        gHitRectRegistry[i] = p;
         return;
     }
     i++;

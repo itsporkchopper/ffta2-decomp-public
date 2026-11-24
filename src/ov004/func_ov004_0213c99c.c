@@ -29,7 +29,7 @@ typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
 extern void Msg_CopyRecord(u16 a, U *u);
 extern u8 *func_020e89a0(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern u32 func_02054da8(T *t, U *u);
+extern u32 Obj_CreateMessageWindow(T *t, U *u);
 extern s32 func_02053d0c(u32 h);
 extern void func_02053e70(u32 h, s32 a, s32 b);
 extern void func_02053cdc(u32 h, s32 v);
@@ -37,7 +37,7 @@ extern void func_020880d8(s32, s32);
 extern void func_020880bc(s32, s32);
 extern void Obj_RequestOpenById(u32 h);
 extern s32 Obj_GetStateById(u32 h);
-extern s32 func_02053a58(u32 h);
+extern s32 Obj_GetChoiceIndexById(u32 h);
 extern void func_0208a55c(s32, s32, s32);
 extern void Obj_CloseAndDestroy(void *self, u32 *h, s32 v);
 
@@ -70,7 +70,7 @@ s32 func_ov004_0213c99c(C *self, s32 id, s32 unused)
     t.a = 1;
     t.e = 0x7fff;
     t.f = 0x7fff;
-    h = func_02054da8(&t, &u);
+    h = Obj_CreateMessageWindow(&t, &u);
     if (!g->b4) {
         func_02053e70(h, func_02053d0c(h), 1);
     }
@@ -87,7 +87,7 @@ w1:
     k = 1;
 w2:
     if (Obj_GetStateById(h) == 7) {
-        k = func_02053a58(h);
+        k = Obj_GetChoiceIndexById(h);
         if (k == func_02053d0c(h)) r = 1;
     } else if (Obj_GetStateById(h) != 9) {
         self->cb(k);

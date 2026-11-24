@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 func_02094160(u32 a);
+extern u32 Unit_ResolveSelector(u32 a);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern u32 func_02096a58(u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
@@ -15,10 +15,10 @@ s32 func_0209e540(u8 *self, u8 *p) {
     u32 t;
     u8 s[2];
     a = 0; flag = 0;
-    h = func_02094160(p[3]);
+    h = Unit_ResolveSelector(p[3]);
     switch (p[2]) {
     case 0:
-        t = func_02094160(p[4]);
+        t = Unit_ResolveSelector(p[4]);
         if (t == 0) return 0x10;
         Unit_GetTilePosition(t, &s[1], &s[0]);
         flag = 1;

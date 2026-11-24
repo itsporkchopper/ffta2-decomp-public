@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 *func_020a37dc(u8 *, s32);
+extern u8 *UiTexture_GetPaletteAddress(u8 *, s32);
 
 typedef struct {
     u8 pad[0xc];
@@ -25,7 +25,7 @@ void func_0208de6c(u16 *a, u8 *b, O *o, s32 mode)
     }
     o->f2c = o->f0c;
     k = *(u16 *)(b + 0x12);
-    o->f30 = (u32)func_020a37dc(b, 0) + w * k;
+    o->f30 = (u32)UiTexture_GetPaletteAddress(b, 0) + w * k;
     sh = 4 - (o->f2c == 2);
     *(vu32 *)0x40004ac = o->f30 >> sh;
 }

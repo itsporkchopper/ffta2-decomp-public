@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void func_0204c8cc(void *p);
-extern void func_0204c884(s32 v);
+extern void TextObject_DestroyById(s32 v);
 
 typedef struct {
     u8 pad0[0x274];
@@ -37,6 +37,6 @@ b2:
     i++;
 c2:
     if (i < s->f68c) goto b2;
-    func_0204c884(s->f674);
+    TextObject_DestroyById(s->f674);
     s->f674 = -1;
 }

@@ -13,10 +13,10 @@ extern u8 data_02125e50[];
 extern u8 data_02125f10[];
 extern u8 data_027e0868[];
 extern u8 data_027e1068[];
-extern void func_02006eec(void);
-extern void func_020073f8(u32 a, u32 b);
+extern void OS_InitThread(void);
+extern void OS_SetThreadStackWarningOffset(u32 a, u32 b);
 extern void func_0201def8(s32 i);
-extern void func_02007034(void *t, void *fn, u32 arg, void *stk, u32 size, u32 prio);
+extern void OS_CreateThread(void *t, void *fn, u32 arg, void *stk, u32 size, u32 prio);
 
 void func_0201e0ac(u32 a)
 {
@@ -39,9 +39,9 @@ icond:
     i++;
 ocond:
     if (i < 2) goto obody;
-    func_02006eec();
+    OS_InitThread();
     data_02125e4c = data_0211e9c8[1];
-    func_020073f8(data_0211e9c8[1], a);
-    func_02007034(data_02125e50, func_0201def8, 0, data_027e0868, 0x800, 0x14);
-    func_02007034(data_02125f10, func_0201def8, 1, data_027e1068, 0x800, 0x16);
+    OS_SetThreadStackWarningOffset(data_0211e9c8[1], a);
+    OS_CreateThread(data_02125e50, func_0201def8, 0, data_027e0868, 0x800, 0x14);
+    OS_CreateThread(data_02125f10, func_0201def8, 1, data_027e1068, 0x800, 0x16);
 }

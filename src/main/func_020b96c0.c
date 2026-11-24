@@ -8,8 +8,8 @@ typedef struct {
 
 extern u32 Unit_GetProperty(U *u, u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern U *func_020bd280(void);
-extern U *func_020bca94(void);
+extern U *UnitRoster_GetArray(void);
+extern U *BattleSlot_GetArray(void);
 extern U *BattleSlot_GetProperty(U *q, u32 n);
 extern s32 func_020b95c0(U *a, U *b);
 extern u16 func_020b92f4(U *u);
@@ -43,7 +43,7 @@ void func_020b96c0(U *u, s32 flag)
     if (nz4(u)) return;
     if (u->fc & 0x8000) return;
     MI_CpuFill8(buf, 0, 0x54);
-    p = func_020bd280();
+    p = UnitRoster_GetArray();
     i = 0;
     goto c1;
 b1:
@@ -59,7 +59,7 @@ b1:
 c1:
     if (i < 0x18) goto b1;
     if (flag != 0) {
-        q = (u8 *)func_020bca94();
+        q = (u8 *)BattleSlot_GetArray();
         i = 0;
         goto c2;
     b2:

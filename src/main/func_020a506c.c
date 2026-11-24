@@ -2,7 +2,7 @@
 typedef struct { void *h; } G;
 extern G data_0212f30c;
 extern u8 *data_0212f290[];
-extern char data_0211d264[];
+extern char gItemIconPakReadOnePathFmt[];
 extern s32 func_020a4ebc(u32 b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void OS_SPrintf(void *buf, void *fmt, u32 n);
@@ -18,7 +18,7 @@ u32 func_020a506c(u32 a, u32 b)
     if (g->h != 0) return 0;
     idx = func_020a4ebc(b);
     MI_CpuFill8(buf, 0, 0x40);
-    OS_SPrintf(buf, data_0211d264, idx);
+    OS_SPrintf(buf, gItemIconPakReadOnePathFmt, idx);
     g->h = FileEntry_Open(buf);
     goto cond;
 body:

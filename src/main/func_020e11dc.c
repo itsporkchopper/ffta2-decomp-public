@@ -9,14 +9,14 @@ extern R *ItemData_GetRecord(u32);
 extern u8 *Msg_GetString(u16, u32, u32);
 extern void Text_Copy(u8 *, u8 *);
 extern s32 func_02048a78(u32);
-extern void func_0204ac60(u8 *, u8 *, u8 *);
+extern void Text_Concat(u8 *, u8 *, u8 *);
 extern void func_0204adf8(u8 *, u8 *, u8 *);
 extern u32 Text_GetSizeWithTerminator(u8 *);
 extern u32 Text_GetLineLength(u8 *);
-extern u8 func_0204aa4c(u32);
+extern u8 Text_MakeControlCode(u32);
 extern u8 func_0204aa58(u32, u32);
 
-#define TAIL(s, n) do { u8 *q; u8 c; (s)[n] = func_0204aa4c(0); c = func_0204aa58(0, 0); q = (s) + (n); q[1] = c; q[2] = 0; } while (0)
+#define TAIL(s, n) do { u8 *q; u8 c; (s)[n] = Text_MakeControlCode(0); c = func_0204aa58(0, 0); q = (s) + (n); q[1] = c; q[2] = 0; } while (0)
 
 static inline BOOL rng1(u32 v)
 {
@@ -42,14 +42,14 @@ void func_020e11dc(u8 *s, u32 id)
         Text_Copy(s, Msg_GetString(rec->h0 + 0x4662, 0, 0));
         if (func_02048a78(id) != 0) {
             if (rec->fl == 1) {
-                func_0204ac60(s, s, Msg_GetString(0x4661, 0, 0));
+                Text_Concat(s, s, Msg_GetString(0x4661, 0, 0));
             } else {
-                func_0204ac60(s, s, Msg_GetString(0x4660, 0, 0));
+                Text_Concat(s, s, Msg_GetString(0x4660, 0, 0));
             }
         }
         if (rec->f4 != 0) {
-            func_0204ac60(s, s, Msg_GetString(0x465f, 0, 0));
-            func_0204ac60(s, s, Msg_GetString(rec->f4 + 0x46bc, 0, 0));
+            Text_Concat(s, s, Msg_GetString(0x465f, 0, 0));
+            Text_Concat(s, s, Msg_GetString(rec->f4 + 0x46bc, 0, 0));
         }
         n = Text_GetSizeWithTerminator(s) - 1;
         TAIL(s, n);

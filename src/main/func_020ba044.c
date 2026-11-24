@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u32 Unit_GetProperty(void *u, u32 n);
-extern u8 *func_020bd280(void);
+extern u8 *UnitRoster_GetArray(void);
 extern u8 *func_020bcaa4(void);
 extern u8 *func_020bcab8(void);
 
@@ -16,7 +16,7 @@ u32 func_020ba044(u8 *u)
     s32 i;
 
     if (z6(u)) return 0;
-    p = func_020bd280();
+    p = UnitRoster_GetArray();
     i = 0;
     goto c1;
 b1:

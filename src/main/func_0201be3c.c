@@ -7,7 +7,7 @@ extern void SND_StopTimer(u32 a, u32 b, u32 c, u32 d);
 extern u32 SND_GetCurrentCommandTag(void);
 extern void SND_FlushCommand(u32 a);
 extern void SND_WaitForCommandProc(u32 a);
-extern s32 func_0200781c(void *p, u32 a, u32 b);
+extern s32 OS_ReceiveMessage(void *p, u32 a, u32 b);
 extern void func_0201b334(s32 a);
 extern void func_0201b304(u32 a);
 extern void func_0201b350(s32 a);
@@ -24,7 +24,7 @@ void func_0201be3c(void)
         r = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
         SND_WaitForCommandProc(r);
-        while (func_0200781c(data_0212477c, 0, 0) != 0) {
+        while (OS_ReceiveMessage(data_0212477c, 0, 0) != 0) {
         }
     }
     if (g->f28 != 0) func_0201b334(g->f28);

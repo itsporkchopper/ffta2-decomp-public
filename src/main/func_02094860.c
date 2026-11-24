@@ -2,7 +2,7 @@
 #include "types.h"
 extern u32 Unit_GetProperty(u32, u32);
 extern u32 BattleSlot_GetProperty();
-extern u32 func_02094160();
+extern u32 Unit_ResolveSelector();
 extern void func_020bd200();
 static inline BOOL z6(u32 a) { return Unit_GetProperty(a, 6) == 0; }
 static inline BOOL m8(u32 a, u32 m) { return (Unit_GetProperty(a, 8) & m) != 0; }
@@ -23,7 +23,7 @@ void func_02094860(u32 a, u32 b)
     if (n) return;
     n = (u8)Unit_GetProperty(h, 3);
     if (n < 0xc0) return;
-    h = func_02094160((u8)(b + 0x7f));
+    h = Unit_ResolveSelector((u8)(b + 0x7f));
     t = (u8)Unit_GetProperty(h, 3);
     if (t >= 0xc0) b = (u8)(t - 0xbf);
     else b = 0x1f;

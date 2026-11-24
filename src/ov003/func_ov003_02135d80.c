@@ -10,7 +10,7 @@ extern u32 UiElement_FindById(void *a, u32 b);
 extern void func_020afd68(u32 a);
 extern void UiElement_SetVisibleWithChildren(u32 a, u32 b);
 extern void func_020afbc0(u32 a, u32 b);
-extern void func_020b27c4(void *a, u32 b);
+extern void UiObj_SetDrawPriority(void *a, u32 b);
 extern u32 Stub_ReturnZero(void *a, u32 b);
 
 u32 func_ov003_02135d80(O *a, u32 *b)
@@ -29,7 +29,7 @@ u32 func_ov003_02135d80(O *a, u32 *b)
         }
         UiObj_SetRect(a, t->a, t->b, t->c, t->d);
         if (a != 0) a->f70 = 0x20000;
-        func_020b27c4(a, 0x62);
+        UiObj_SetDrawPriority(a, 0x62);
         if (a != 0) a->f6b = 1;
     case 8:
         h = UiElement_FindById((u8 *)a + 0x24, 0);

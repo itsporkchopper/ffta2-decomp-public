@@ -15,7 +15,7 @@ extern G gObjManager;
 extern const u8 data_0211c3c0[];
 extern u8 *UiTexture_FindByName(const u8 *a);
 extern s32 func_02053f8c(void);
-extern s32 func_020a37dc(u8 *h, s32 a);
+extern s32 UiTexture_GetPaletteAddress(u8 *h, s32 a);
 extern u16 *UiTexture_GetRect(u8 *h, s32 a);
 u8 *func_02053b38(void)
 {
@@ -30,7 +30,7 @@ u8 *func_02053b38(void)
     h = UiTexture_FindByName(data_0211c3c0);
     a = func_02053f8c();
     b = *(u16 *)(h + 0x12);
-    gObjManager.list->f1c = a * b + func_020a37dc(h, 0);
+    gObjManager.list->f1c = a * b + UiTexture_GetPaletteAddress(h, 0);
     if (gObjManager.list->f60 == 0) {
         s[0] = UiTexture_GetRect(h, 0);
         s[1] = UiTexture_GetRect(h, 1);

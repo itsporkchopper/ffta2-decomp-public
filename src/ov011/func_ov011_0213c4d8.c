@@ -48,13 +48,13 @@ typedef struct {
     Item *p218;
 } Self;
 
-extern void func_020e10c8(void);
+extern void HelpWindow_RequestClose(void);
 extern void func_ov011_02134638(Self *);
 
 s32 func_ov011_0213c4d8(Self *self, Msg *msg) {
     Item *it = self->p218 + msg->w8;
     if (it->f9) {
-    func_020e10c8();
+    HelpWindow_RequestClose();
     self->p84->t.h600 = 6;
     self->p84->t.b613 = 0;
     self->p84->t.h614[0] = 0xffff;

@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern u8 *data_02131644[];
+extern u8 *gUiWindows[];
 
 s32 func_020dfd94(void)
 {
-    u8 *p = data_02131644[10];
+    u8 *p = gUiWindows[10];
 
     if (p == 0) return 0;
     switch (p[0x7c]) {

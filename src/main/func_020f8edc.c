@@ -3,7 +3,7 @@
 #define CAT(a, b) CAT2(a, b)
 typedef struct { u32 a, b, c; void (*w)(s32); } S;
 typedef struct { u32 next; u32 p4; u32 p8; u32 c; u8 pad[0x4a]; u8 b5a; } N;
-extern struct { u16 h0; u16 p2; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; } data_02131bb8;
+extern struct { u16 h0; u16 p2; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; } gDualScreen3D;
 extern struct { u32 f0; u32 f4; u8 *f8; s32 fc; } data_02131bd4;
 extern u32 data_0211e4b0;
 extern void G3X_SetClearColor(s32, s32, s32, s32, s32);
@@ -17,7 +17,7 @@ extern void func_02090b20(s32);
 extern void func_020880d8(s32, s32);
 extern s32 func_02090e34(void);
 extern s32 func_02086dfc(s32);
-extern s32 func_02020e98(void);
+extern s32 AudioStream_GetVolumePercent(void);
 extern void func_02020ef0(s32, s32);
 extern void func_02089214(s32);
 extern void func_020ab8f0(void);
@@ -76,9 +76,9 @@ void func_020f8edc(S *self)
     s32 v;
     u32 ok;
     s32 r9;
-    data_02131bb8.f4 = 0;
+    gDualScreen3D.f4 = 0;
     for (;;) {
-        if (data_02131bb8.f14 >= 1) {
+        if (gDualScreen3D.f14 >= 1) {
             G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
             break;
         }
@@ -125,7 +125,7 @@ void func_020f8edc(S *self)
     func_020880d8(3, 0x3c);
     WHILE(func_02090e34());
     UNTIL(func_02086dfc(3));
-    v = func_02020e98();
+    v = AudioStream_GetVolumePercent();
     func_02020ef0(0x78, v / 4);
     func_02089214(0);
     func_020ab8f0();
@@ -145,11 +145,11 @@ void func_020f8edc(S *self)
     G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
     func_020f8ba0(buf);
     WAIT(1);
-    data_02131bb8.f4 = 1;
+    gDualScreen3D.f4 = 1;
     func_02083460(1);
     func_020f8dc8();
     for (;;) {
-        if (func_020f8df0() != 0 && data_02131bb8.fc != 0 && func_02042268() != 0) {
+        if (func_020f8df0() != 0 && gDualScreen3D.fc != 0 && func_02042268() != 0) {
             func_02083460(0);
             func_020f8e20();
             break;
@@ -168,17 +168,17 @@ void func_020f8edc(S *self)
     }
     for (;;) {
         if (func_020a1734(1) == 0) {
-            func_020425a8(data_02131bb8.fc, 4);
+            func_020425a8(gDualScreen3D.fc, 4);
             WAIT(6);
             func_020f8cc4(self);
             break;
         }
         WAIT(1);
     }
-    data_02131bb8.f14 = 0;
-    data_02131bb8.f18 = 0;
-    data_02131bb8.f4 = 0;
-    data_02131bb8.h0 = 0;
+    gDualScreen3D.f14 = 0;
+    gDualScreen3D.f18 = 0;
+    gDualScreen3D.f4 = 0;
+    gDualScreen3D.h0 = 0;
     WAIT(1);
     {
         vu16 *r = (vu16 *)0x4000304;

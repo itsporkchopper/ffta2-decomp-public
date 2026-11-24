@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_0204c8d8(void *a, u32 b, s32 c, s32 d);
+extern void TextObject_TranslateArray(void *a, u32 b, s32 c, s32 d);
 extern void func_0204c918(void *a, u32 b, s32 c, s32 d);
 
 typedef struct {
@@ -17,7 +17,7 @@ void func_02051614(S *s, s32 dx, s32 dy)
 {
     s->x = s->x + dx;
     s->y = s->y + dy;
-    func_0204c8d8(&s->a[0], s->f68c, dx, dy);
-    func_0204c8d8((u8 *)s + 0x474, s->f68c, dx, dy);
+    TextObject_TranslateArray(&s->a[0], s->f68c, dx, dy);
+    TextObject_TranslateArray((u8 *)s + 0x474, s->f68c, dx, dy);
     func_0204c918((u8 *)s + 0x674, 1, dx, dy);
 }

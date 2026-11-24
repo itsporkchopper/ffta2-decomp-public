@@ -4,7 +4,7 @@ typedef struct { u8 pad0[4]; u8 *f4; u8 pad[0x14]; u8 *f1c; } G;
 extern G data_0212e4b0;
 
 extern s32 Text_IsControlCode(s32);
-extern s32 func_0204a9a0(u8 *);
+extern s32 Text_GetControlArgument(u8 *);
 extern s32 Text_GetControlCode(s32);
 extern s32 func_020fa2ac(s32, s32);
 extern s32 Text_GetLineWidth(s32, s32);
@@ -20,7 +20,7 @@ s32 func_02085318(u8 *p)
         return 0;
     }
     if (Text_IsControlCode(r4) != 0) {
-        r4 = func_0204a9a0(p);
+        r4 = Text_GetControlArgument(p);
         switch (Text_GetControlCode(*p) - 10) {
         case 0:
             return Text_GetLineWidth(func_020fa2ac(r4, 0), 0);

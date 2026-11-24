@@ -65,8 +65,8 @@ extern void func_ov011_021383ac(Self *);
 extern s32 func_02112334(void);
 extern s32 func_02101b84(void);
 extern void func_ov011_0213855c(Self *);
-extern s32 func_020e1190(void);
-extern s32 func_020e115c(void);
+extern s32 HelpWindow_IsReady(void);
+extern s32 HelpWindow_IsClosed(void);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 extern s32 PartyMenu_PollWindowInput(void *, void *, s32, s32);
 extern void func_020a0670(s32);
@@ -77,8 +77,8 @@ extern void *PartyMenu_GetSelectedEntry(Self *);
 extern s32 func_021116a0(void *, s32);
 extern s32 func_02111664(void *);
 extern s32 func_02112928(u16, s32, s32);
-extern void func_020a2ae8(s32);
-extern void func_020e10c8(void);
+extern void Sound_PlayMenuEffect(s32);
+extern void HelpWindow_RequestClose(void);
 extern s32 func_ov011_0213f1fc(u32, void *, s32, s32, s32);
 extern void func_ov011_02134638(Self *);
 extern void UiTextPanel_HideById(s32);
@@ -123,7 +123,7 @@ s32 func_ov011_021385e8(Self *self, Msg *m) {
             self->f13 = 0;
         }
         if (self->b1fc != 0) {
-            if (func_020e1190() != 0 || func_020e115c() != 0) {
+            if (HelpWindow_IsReady() != 0 || HelpWindow_IsClosed() != 0) {
                 self->b1fc = 0;
             }
             if (self->b1fc == 0 && !self->f14) {
@@ -185,7 +185,7 @@ s32 func_ov011_021385e8(Self *self, Msg *m) {
                 }
             }
             if (self->f13) {
-                func_020a2ae8(0x10);
+                Sound_PlayMenuEffect(0x10);
                 self->b1fc = 6;
                 UiObj_SetHitTestEnabled(self->map, 0);
             }
@@ -194,8 +194,8 @@ s32 func_ov011_021385e8(Self *self, Msg *m) {
             if (self->f1e4 != 0) {
                 r = self->f1e4(self, m);
                 if (r == 2) {
-                    if (func_020e1190() != 0) {
-                        func_020e10c8();
+                    if (HelpWindow_IsReady() != 0) {
+                        HelpWindow_RequestClose();
                         self->b1fc = 6;
                     }
                     self->f14 = 1;
@@ -214,8 +214,8 @@ s32 func_ov011_021385e8(Self *self, Msg *m) {
             if (self->w20c != -1) {
                 self->rec->f12 = 1;
                 UiTextPanel_HideById(0x20);
-                if (func_020e1190() != 0) {
-                    func_020e10c8();
+                if (HelpWindow_IsReady() != 0) {
+                    HelpWindow_RequestClose();
                     self->b1fc = 6;
                 }
             }

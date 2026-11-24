@@ -42,10 +42,10 @@ typedef struct {
 } S;
 extern u32 data_02131b8c;
 extern P *UiElement_FindById(void *a, u32 b);
-extern u32 func_020b3968(Q *q);
+extern u32 UiList_GetVisibleRowCount(Q *q);
 extern void func_020b38ec(Q *q, s32 index);
 extern void func_020b18dc(void *a, u32 b);
-extern void func_020b3790(Q *q, void *cb);
+extern void UiList_SetItemDrawCallback(Q *q, void *cb);
 extern u32 func_020e524c(u32 a);
 extern void func_020b0c04(void *a, u32 b);
 extern u32 func_ov007_0213a3bc(void);
@@ -57,7 +57,7 @@ void func_ov007_0213a578(S *a) {
     Src *s;
     a->p3ec = UiElement_FindById((u8 *)a + 0x24, 0x65)->p14;
     if (a->f3f6 == 0) {
-        a->f3f6 = func_020b3968(a->p3ec);
+        a->f3f6 = UiList_GetVisibleRowCount(a->p3ec);
         *(u16 *)((u8 *)a->p3ec + 0x98) = 0;
         func_020b38ec(a->p3ec, 0);
     }
@@ -65,7 +65,7 @@ void func_ov007_0213a578(S *a) {
     if (t != 0) {
         func_020b18dc(t + 0x24, 0x3e);
     }
-    func_020b3790(a->p3ec, func_ov007_0213a3bc);
+    UiList_SetItemDrawCallback(a->p3ec, func_ov007_0213a3bc);
     if (a->f84 != 0) {
         return;
     }

@@ -20,8 +20,8 @@ extern u8 *func_020e89a0(void);
 extern void Obj_SetCurrentById(void *);
 extern s32 Obj_GetStateById(void *);
 extern s32 SaveData_GetFlag(s32);
-extern void func_020a2ae8(s32);
-extern s32 func_02053a58(void *);
+extern void Sound_PlayMenuEffect(s32);
+extern s32 Obj_GetChoiceIndexById(void *);
 extern void AuctionSub_SetWindowText(u32, s32);
 extern void Obj_ClearCurrentById(void *);
 extern void func_02053754(void *);
@@ -49,15 +49,15 @@ again:
         if (s == 7) break;
         if (s == 9) {
             if (SaveData_GetFlag(0x4a) == 0) {
-                func_020a2ae8(10);
+                Sound_PlayMenuEffect(10);
                 c->cb(1);
                 continue;
             }
-            func_020a2ae8(4);
+            Sound_PlayMenuEffect(4);
             d = 4;
             break;
         }
-        d = func_02053a58(h);
+        d = Obj_GetChoiceIndexById(h);
         if (d != prev) {
             prev = d;
             AuctionSub_SetWindowText(data_ov005_02138d40[d], 1);
@@ -88,7 +88,7 @@ w1:
         for (;;) {
             s = Obj_GetStateById(gAuctionSub->h);
             if (s == 7) {
-                s32 t = func_02053a58(gAuctionSub->h);
+                s32 t = Obj_GetChoiceIndexById(gAuctionSub->h);
                 if (t == func_02053d0c(gAuctionSub->h)) r4 = 0;
                 else r4 = 1;
                 break;
