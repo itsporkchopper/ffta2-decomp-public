@@ -1,6 +1,6 @@
 #include "types.h"
-extern BOOL func_0204a954(u32 v);
-extern BOOL func_0204a968(u32 v, s32 w);
+extern BOOL Text_IsControlCode(u32 v);
+extern BOOL Text_ControlCodeEquals(u32 v, s32 w);
 
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
@@ -14,22 +14,22 @@ s32 func_0204acf4(u8 *d, u8 *s, u8 *t)
     j = i = 0;
     goto cond1;
 body1:
-    if (func_0204a954(e)) {
+    if (Text_IsControlCode(e)) {
         d[i] = s[i];
         i++;
     }
     d[i] = s[i];
     i++;
     c = d[i - 2];
-    if (func_0204a968(c, 0)) goto next;
-    if (func_0204a968(c, 1)) goto next;
+    if (Text_ControlCodeEquals(c, 0)) goto next;
+    if (Text_ControlCodeEquals(c, 1)) goto next;
 cond1:
     e = s[i];
     if (e != 0) goto body1;
 next:
     goto cond2;
 body2:
-    if (func_0204a954(e)) {
+    if (Text_IsControlCode(e)) {
         d[i] = t[j];
         j++;
         i++;
@@ -38,8 +38,8 @@ body2:
     j++;
     i++;
     c = d[i - 2];
-    if (func_0204a968(c, 0)) goto end;
-    if (func_0204a968(c, 1)) goto end;
+    if (Text_ControlCodeEquals(c, 0)) goto end;
+    if (Text_ControlCodeEquals(c, 1)) goto end;
 cond2:
     e = t[j];
     if (e != 0) goto body2;

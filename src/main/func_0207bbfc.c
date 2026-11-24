@@ -50,7 +50,7 @@ extern void func_0207ad14(O *a, G *g, void *buf);
 extern void func_0207bac4(O *a);
 extern void Mem_Free(void *p);
 extern s32 func_0207ba38(void *a, void *b);
-extern D data_02129a74;
+extern D gBattleControl;
 
 u32 func_0207bbfc(O *a, G *g, L *l, s32 n, u32 p5, u8 p6, u8 p7, u32 p8)
 {
@@ -129,7 +129,7 @@ c3:
         if (x != 0 && y != 0) goto b3;
         func_02072690(a, s2c);
         if (s30->b35 != 1) s30->b35 = 9;
-        data_02129a74.h10 = s30->h2e;
+        gBattleControl.h10 = s30->h2e;
         x = func_0207b998(s30);
         goto c5;
 b5:

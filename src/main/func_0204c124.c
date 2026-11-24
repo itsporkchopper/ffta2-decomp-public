@@ -94,9 +94,9 @@ extern L data_021299d0;
 extern N *Mem_AllocSigned(s32 heap, s32 size);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_0204ab30(u8 *s);
-extern s32 func_0204a954(u32 c);
+extern s32 Text_IsControlCode(u32 c);
 extern u8 func_0204a9a0(u8 *p);
-extern s32 func_0204a984(u32 c);
+extern s32 Text_GetControlCode(u32 c);
 extern u8 *func_020fa2ac(s32 v, s32 z);
 extern s32 func_02085318(u8 *p, s32 z);
 extern E8 *func_0204baac(N *n);
@@ -153,9 +153,9 @@ N *func_0204c124(A *a)
         len = func_0204ab30(a->fc);
         goto lc;
 lb:
-        if (func_0204a954(a->fc[k]) != 0) {
+        if (Text_IsControlCode(a->fc[k]) != 0) {
             v5 = func_0204a9a0(a->fc + k);
-            t = func_0204a984(a->fc[k]);
+            t = Text_GetControlCode(a->fc[k]);
             switch (t - 10) {
             case 0:
                 str = func_020fa2ac(v5, 0);

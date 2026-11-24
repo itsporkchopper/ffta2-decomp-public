@@ -62,13 +62,13 @@ typedef struct {
 
 extern void func_020e52fc(O *o);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
-extern s32 func_0205355c(s32 h);
+extern s32 Obj_GetStateById(s32 h);
 extern s32 func_02053a58(s32 h);
 extern void func_020b2800(u32 a, void *r);
 extern void func_020e2534(O *o);
 extern void func_020e24e0(O *o);
 extern void func_020e1cc0(s32 h);
-extern void func_0205373c(s32 h);
+extern void Obj_RequestCloseById(s32 h);
 extern void func_0205361c(s32 *h);
 extern s32 func_020ca450(void);
 extern void func_020e605c(O *o, u16 v);
@@ -112,7 +112,7 @@ s32 func_020e2588(O *o, M *m)
         switch (o->fa3) {
         case 1:
             if (o->fa8_5) {
-                r = func_0205355c(o->fdc);
+                r = Obj_GetStateById(o->fdc);
                 if (r == 2) {
                     o->fa3 = 2;
                     if (o->fe0_0 && o->f7c != 0) {
@@ -125,7 +125,7 @@ s32 func_020e2588(O *o, M *m)
             break;
         case 2:
             if (o->fe0_2) {
-                r = func_0205355c(o->fdc);
+                r = Obj_GetStateById(o->fdc);
                 if (r == 4) {
                     o->fa3 = 3;
                 }
@@ -143,7 +143,7 @@ s32 func_020e2588(O *o, M *m)
                         l.q.cmd = 0xf;
                         func_020b2800(o->f7c, &l.q);
                     }
-                    r = func_0205355c(o->fdc);
+                    r = Obj_GetStateById(o->fdc);
                     l.q.cmd = 0;
                     switch (r) {
                     case 7:
@@ -165,7 +165,7 @@ s32 func_020e2588(O *o, M *m)
             break;
         case 3:
             if (o->fdc != -1) {
-                r = func_0205355c(o->fdc);
+                r = Obj_GetStateById(o->fdc);
                 if (r != 5 && r != 6) {
                     goto e2;
                 }
@@ -201,7 +201,7 @@ s32 func_020e2588(O *o, M *m)
         break;
     case 2:
         if (o->fdc != -1) {
-            func_0205373c(o->fdc);
+            Obj_RequestCloseById(o->fdc);
             func_0205361c(&o->fdc);
             o->fdc = -1;
         }

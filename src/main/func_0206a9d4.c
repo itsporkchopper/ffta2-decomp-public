@@ -16,7 +16,7 @@ typedef struct {
     u32 w18;
 } St;
 extern void func_01ff9218(void *, const char *, ...);
-extern s32 func_020672ec(void);
+extern s32 Battle_GetContext(void);
 extern const char data_0211c614[];
 extern const char data_0211c61c[];
 extern const char data_0211c620[];
@@ -28,8 +28,8 @@ extern void func_020a2b0c(s32);
 extern s32 func_0206deac(s32);
 extern void func_0206e6ac(s32, s32, s32, s32, s32);
 extern void func_0206e100(s32);
-extern s32 func_020643cc(s32, s32);
-extern void func_02062f00(s32, s32, s32);
+extern s32 UnitActor_IsQueueEmptyByUnit(s32, s32);
+extern void Unit_SetFlag(s32, s32, s32);
 extern s32 func_020b4e18(s32, s32);
 extern s32 func_020adbe4(void);
 extern void func_020ad788(void);
@@ -37,7 +37,7 @@ extern void func_020642b0(s32, s32, s32);
 extern s32 func_0205ea6c(s32, s32);
 extern s32 func_020621f8(s32);
 extern s32 func_0205d8b0(s32);
-extern s32 func_020635d0(s32, s32);
+extern s32 Unit_TestFlag(s32, s32);
 extern s32 func_02071c1c(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void func_020e7098(void);
@@ -69,7 +69,7 @@ extern void func_020660f4(s32, s32, s32);
 #define WAIT_ON(cond) \
     goto c##__LINE__; \
     b##__LINE__: \
-    (*(T **)(func_020672ec() + 0xc90c))->f0c(1); \
+    (*(T **)(Battle_GetContext() + 0xc90c))->f0c(1); \
     c##__LINE__: \
     if (cond) goto b##__LINE__;
 
@@ -80,10 +80,10 @@ s32 func_0206a9d4(void *self)
     s32 tmp;
     func_01ff9218(self, data_0211c614, &a, &cmd);
     done = 0;
-    func_020700dc(func_020672ec() + 0x6c + 0xc400);
+    func_020700dc(Battle_GetContext() + 0x6c + 0xc400);
     for (;;) {
-        if (func_020701f8(func_020672ec() + 0x6c + 0xc400) != 0) break;
-        (*(T **)(func_020672ec() + 0xc90c))->f0c(1);
+        if (func_020701f8(Battle_GetContext() + 0x6c + 0xc400) != 0) break;
+        (*(T **)(Battle_GetContext() + 0xc90c))->f0c(1);
     }
     if (cmd > 12) goto A;
     if (cmd >= 12) goto L6;
@@ -107,27 +107,27 @@ B:
     goto Lend;
     {
     L2: {
-        func_02070174(func_020672ec() + 0x6c + 0xc400);
+        func_02070174(Battle_GetContext() + 0x6c + 0xc400);
         func_020a2b0c(0x2a);
         tmp = func_0206deac(a);
         func_0206e6ac(a, 0x27, tmp, 0, 0);
         func_0206e100(a);
         goto c1;
     b1:
-        (*(T **)(func_020672ec() + 0xc90c))->f0c(1);
+        (*(T **)(Battle_GetContext() + 0xc90c))->f0c(1);
     c1:
-        if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, a) == 0) goto b1;
-        func_02062f00(a, 2, 0);
+        if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a) == 0) goto b1;
+        Unit_SetFlag(a, 2, 0);
         *(s16 *)(a + 0x34) = func_020b4e18(a, 0x1e);
         if (func_020adbe4() != 0) {
             func_020ad788();
         }
-        func_020642b0(func_020672ec() + 0x1b8 + 0x9c00, a, 0);
+        func_020642b0(Battle_GetContext() + 0x1b8 + 0x9c00, a, 0);
         goto c2;
     b2:
-        (*(T **)(func_020672ec() + 0xc90c))->f0c(1);
+        (*(T **)(Battle_GetContext() + 0xc90c))->f0c(1);
     c2:
-        if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, a) == 0) goto b2;
+        if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a) == 0) goto b2;
         goto Lend;
     }
     L35: {
@@ -139,8 +139,8 @@ B:
         if (func_020621f8(a) != 0) goto Lend;
         if (func_0205d8b0(a) == 0) goto Lend;
         r5 = func_0205d8b0(a);
-        r4 = func_020635d0(a, 0x33);
-        if (func_02071c1c(func_020672ec(), 0x31f, a, r5) == 0) goto Lend;
+        r4 = Unit_TestFlag(a, 0x33);
+        if (func_02071c1c(Battle_GetContext(), 0x31f, a, r5) == 0) goto Lend;
         MI_CpuFill8(&st, 0, 0x1c);
         func_020e7098();
         st.f0 = 0;
@@ -149,22 +149,22 @@ B:
         st.w10 = 0;
         st.wc = 0x31f;
         st.f14 = 1;
-        r5 = func_020672ec();
+        r5 = Battle_GetContext();
         *(s32 *)(r5 + 0xc91c) = func_0207b874();
         func_0208328c(1);
         st.f13 = 1;
-        func_02062f00(a, 0x33, 0);
+        Unit_SetFlag(a, 0x33, 0);
         {
-            s32 b1 = func_020672ec();
-            s32 b2 = func_020672ec();
+            s32 b1 = Battle_GetContext();
+            s32 b2 = Battle_GetContext();
             s32 x = func_020b5424(a, 0x2e);
             s32 y = func_020b5424(a, 0x2f);
             func_0207bbfc(*(s32 *)(b1 + 0xc91c), b2, &st, 1, a, (u8)x, (u8)y, 0);
         }
-        func_02062f00(a, 0x33, r4);
-        (*(T **)(func_020672ec() + 0xc90c))->f0c(1);
+        Unit_SetFlag(a, 0x33, r4);
+        (*(T **)(Battle_GetContext() + 0xc90c))->f0c(1);
         func_0208328c(0);
-        func_02070174(func_020672ec() + 0x6c + 0xc400);
+        func_02070174(Battle_GetContext() + 0x6c + 0xc400);
         {
             s32 x = func_020b5424(a, 0x2e);
             s32 y = func_020b5424(a, 0x2f);
@@ -173,11 +173,11 @@ B:
         func_0206ddd4(pos[0], pos[1], 0x10);
         goto c3;
     b3:
-        (*(T **)(func_020672ec() + 0xc90c))->f0c(1);
+        (*(T **)(Battle_GetContext() + 0xc90c))->f0c(1);
     c3:
         if (func_0206dd80() != 0) goto b3;
-        r4 = func_020672ec();
-        func_020827f8(r4, *(s32 *)(func_020672ec() + 0xc91c), 0, 0);
+        r4 = Battle_GetContext();
+        func_020827f8(r4, *(s32 *)(Battle_GetContext() + 0xc91c), 0, 0);
         func_020676d4();
         func_020b4e18(a, 1);
         func_020b9e78();
@@ -193,11 +193,11 @@ B:
         func_020e7098();
         done = func_020634ec(a);
         if (cmd == 0xc) {
-            r4 = func_02070478(func_020672ec() + 0x6c + 0xc400, 4, 0x4002, data_0211c61c, a);
+            r4 = func_02070478(Battle_GetContext() + 0x6c + 0xc400, 4, 0x4002, data_0211c61c, a);
             r9 = 0;
             if (r4 < 0) r9 = 1;
         } else {
-            r4 = func_02070478(func_020672ec() + 0x6c + 0xc400, 4, 0x4003, data_0211c620, a);
+            r4 = func_02070478(Battle_GetContext() + 0x6c + 0xc400, 4, 0x4003, data_0211c620, a);
             r4 = -r4;
             r9 = 1;
             if (r4 > 0) r9 = 0;
@@ -207,15 +207,15 @@ B:
         } else {
             r10 = func_02062464(a);
         }
-        MI_CpuFill8((void *)(func_020672ec() + 0x4c0 + 0xc000), 0, 0xc);
-        MI_CpuFill8((void *)(func_020672ec() + 0xb4 + 0xc400), 0, 0xc);
-        r7 = func_02070478(func_020672ec() + 0x6c + 0xc400, 0, 0x4002, data_0211c624, a, r4, 0);
-        q6 = func_020672ec();
-        q5 = func_020672ec();
+        MI_CpuFill8((void *)(Battle_GetContext() + 0x4c0 + 0xc000), 0, 0xc);
+        MI_CpuFill8((void *)(Battle_GetContext() + 0xb4 + 0xc400), 0, 0xc);
+        r7 = func_02070478(Battle_GetContext() + 0x6c + 0xc400, 0, 0x4002, data_0211c624, a, r4, 0);
+        q6 = Battle_GetContext();
+        q5 = Battle_GetContext();
         r11 = abs(r4);
-        q4 = func_020672ec();
+        q4 = Battle_GetContext();
         func_0206cf80(q6, *(s32 *)(q5 + 0xc90c), a, r11, r7, r10, r9,
-                      q4 + 0x4c0 + 0xc000, func_020672ec() + 0xb4 + 0xc400, done);
+                      q4 + 0x4c0 + 0xc000, Battle_GetContext() + 0xb4 + 0xc400, done);
         func_020e70fc();
         func_020e70ac();
         func_020adb38();
@@ -228,16 +228,16 @@ B:
     }
     Lend:
     if (done != 0) {
-        func_020660f4(func_020672ec() + 0x1b8 + 0x9c00, 0, 0);
+        func_020660f4(Battle_GetContext() + 0x1b8 + 0x9c00, 0, 0);
         for (;;) {
             s32 r;
-            if (func_020672ec() == 0) {
+            if (Battle_GetContext() == 0) {
                 r = 1;
             } else {
-                r = func_020643e8(func_020672ec() + 0x1b8 + 0x9c00);
+                r = func_020643e8(Battle_GetContext() + 0x1b8 + 0x9c00);
             }
             if (r != 0) break;
-            (*(T **)(func_020672ec() + 0xc90c))->f0c(1);
+            (*(T **)(Battle_GetContext() + 0xc90c))->f0c(1);
         }
     }
     return 2;

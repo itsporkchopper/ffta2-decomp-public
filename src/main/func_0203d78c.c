@@ -13,7 +13,7 @@ typedef struct {
     void *f3dc0; void *f3dc4; void *f3dc8; void *f3dcc; void *f3dd0;
 } C;
 extern void Mem_Free(void *p);
-extern void func_0201ffe8(void *p);
+extern void FileEntry_Close(void *p);
 extern void *List_Remove(void *l, void *n);
 extern L *List_FindByKey(void *l, u32 k);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -63,7 +63,7 @@ ibody:
                         n->f8--;
                         if (n->f8 <= 0) {
                             if (n->f10 != 0) Mem_Free(n->f10);
-                            if (n->f14 != 0) func_0201ffe8(n->f14);
+                            if (n->f14 != 0) FileEntry_Close(n->f14);
                             r->f18 = List_Remove(r->f18, n);
                             Mem_Free(n);
                         }

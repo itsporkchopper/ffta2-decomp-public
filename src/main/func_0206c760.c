@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[0xc91c]; u32 f91c; } G;
-extern G *func_020672ec(void);
+extern G *Battle_GetContext(void);
 extern void func_020e7098(void);
 extern void func_0206c800(s32, s32, s32, s32);
 extern void func_02070174(void *);
@@ -14,15 +14,15 @@ void func_0206c760(s32 a, s32 b, s32 c, s32 d)
 {
     func_020e7098();
     func_0206c800(a, b, c, d);
-    func_02070174((u8 *)func_020672ec() + 0xc46c);
+    func_02070174((u8 *)Battle_GetContext() + 0xc46c);
     {
-        G *g1 = func_020672ec();
-        G *g2 = func_020672ec();
+        G *g1 = Battle_GetContext();
+        G *g2 = Battle_GetContext();
         func_020827f8(g1, g2->f91c, 0, 0);
     }
     func_020b9e78(func_020b4e18(a, 1));
-    func_0207270c(func_020672ec()->f91c);
-    func_020672ec()->f91c = 0;
+    func_0207270c(Battle_GetContext()->f91c);
+    Battle_GetContext()->f91c = 0;
     func_020e70fc();
     func_020e70ac();
 }

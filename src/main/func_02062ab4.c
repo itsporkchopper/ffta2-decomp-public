@@ -5,7 +5,7 @@ typedef struct { u8 pad[0xc]; void (*cb)(s32); } V;
 extern A *func_020cb14c(u32 h);
 extern B *func_020cb068(u32 h);
 extern u32 func_020624e4(u8 *o, s32 op, u32 id, u8 mode, u16 *a, u16 *b);
-extern u8 *func_0205d820(u8 *o);
+extern u8 *UnitActor_GetUnit(u8 *o);
 extern u32 func_020622f8(u8 *o, s32 x);
 extern void func_02059018(u32 a, u8 *o, u32 r, s32 z);
 extern s32 func_0205e880(u32 a, u8 *o, s32 b, u32 r, u32 h1, u32 h2, s32 z);
@@ -28,7 +28,7 @@ u32 func_02062ab4(u32 a, u8 *o, u32 id, u16 k, u16 h, u8 mode, s32 flag, V *v)
     } else {
         r = func_020624e4(o, op, id, mode, &b1, &b2);
     }
-    if ((u16)(func_020622f8(func_0205d820(o), 0) + 0xff86) <= 1) {
+    if ((u16)(func_020622f8(UnitActor_GetUnit(o), 0) + 0xff86) <= 1) {
         if (r == 0x36) r = 7;
     }
     if (r == 0xff) goto end;

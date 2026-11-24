@@ -94,7 +94,7 @@ extern u32 func_ov008_021376b4(u32 a);
 extern void func_ov008_02137bdc(void *p, u32 a);
 extern u32 func_02106fdc(u32 a, u32 b, u32 c, u32 d);
 extern u32 func_ov008_02134c9c(Obj *o, u32 h);
-extern u32 func_0205355c(u32 h);
+extern u32 Obj_GetStateById(u32 h);
 extern void func_0205361c(u32 *h);
 extern void func_020d0c20(u32 a, u32 b);
 extern void func_02101ba0(u32 a);
@@ -117,7 +117,7 @@ extern u32 func_020ca450(void);
 extern u32 Pad_GetPressed(void);
 extern u32 func_020e0cc0(u32 a);
 extern void func_020a2ae8(u32 a);
-extern void func_02084d38(u32 a);
+extern void MsgGroup_Unload(u32 a);
 extern void func_020a2a64(u32 a);
 extern void func_ov008_02134ec0(Obj *o);
 extern void func_021144c8(u32 a, u8 *p);
@@ -305,7 +305,7 @@ mainloop:
 b8:
             o->cb(1);
 c8:
-            if (func_0205355c(h34) != 5) goto b8;
+            if (Obj_GetStateById(h34) != 5) goto b8;
             func_0205361c(&h34);
             func_0210cd6c(a, 1);
             break;
@@ -380,7 +380,7 @@ c16:
 b9:
         o->cb(1);
 c9:
-        if (func_0205355c(h30) != 5) goto b9;
+        if (Obj_GetStateById(h30) != 5) goto b9;
         func_0205361c(&h30);
         func_0210cd6c(a, 1);
         sp0c = 0;
@@ -417,7 +417,7 @@ c10:
 b11:
         o->cb(1);
 c11:
-        if (func_0205355c(h2c) != 2) goto b11;
+        if (Obj_GetStateById(h2c) != 2) goto b11;
         b = func_02107ac4();
         ((V *)b)->f84_0 = 1;
         ((V *)b)->hcc = data_ov008_02139b40->pending18ba;
@@ -432,7 +432,7 @@ c12:
         if (func_02101b84() == 0) goto b12;
         func_02053e10(h2c, 0);
         for (;;) {
-            if (func_0205355c(h2c) == 5) {
+            if (Obj_GetStateById(h2c) == 5) {
                 func_0204bce8(0);
                 func_0205361c(&h2c);
                 func_020b26d8(b);
@@ -488,7 +488,7 @@ waitA:
     o->cb(1);
     goto loopA;
 done:
-    func_02084d38(0x35);
+    MsgGroup_Unload(0x35);
     if (sp10 != 0) {
         func_020a2a64(8);
     }

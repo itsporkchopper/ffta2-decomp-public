@@ -22,7 +22,7 @@ extern void Mem_Free(void *);
 extern s32 func_020a506c(void *, u32);
 extern s32 func_020a5178(void);
 extern void func_02085c0c(void *, void *, s32, s32, s32, s32, s32);
-extern void func_02011e04(void *, void *, s32);
+extern void memcpy(void *, void *, s32);
 
 #pragma opt_strength_reduction off
 void func_ov006_02134d80(CB *a)
@@ -55,7 +55,7 @@ body:
 cond:
     if (i < 5) goto body;
 done:
-    func_02011e04(data_ov006_02136200->f484 + 0x6000, buf, 0x200);
+    memcpy(data_ov006_02136200->f484 + 0x6000, buf, 0x200);
     Mem_Free(buf);
 }
 #pragma opt_strength_reduction reset

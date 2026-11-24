@@ -1,6 +1,6 @@
 #include "types.h"
 extern s32 Msg_LoadGroup(u32, u32, u32);
-extern s32 func_02084a98(u32);
+extern s32 MsgGroup_GetLoadState(u32);
 void func_02067668(u32 *p)
 {
     u32 one = 1;
@@ -15,7 +15,7 @@ cond:
     c = 1;
     b = 0x2f;
     for (;;) {
-        if (func_02084a98(b) == 2) return;
+        if (MsgGroup_GetLoadState(b) == 2) return;
         ((void (*)(u32))p[3])(c);
     }
 }

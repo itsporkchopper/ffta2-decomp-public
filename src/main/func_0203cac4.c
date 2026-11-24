@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct N { struct N *next; u8 pad[0x10]; u32 f14; } N;
-extern void func_0201ffe8(u32 h);
+extern void FileEntry_Close(u32 h);
 extern void Mem_Free(void *p);
 void func_0203cac4(N *p)
 {
@@ -9,7 +9,7 @@ void func_0203cac4(N *p)
 body:
     {
         n = p->next;
-        if (p->f14 != 0) func_0201ffe8(p->f14);
+        if (p->f14 != 0) FileEntry_Close(p->f14);
         Mem_Free(p);
         p = n;
     }

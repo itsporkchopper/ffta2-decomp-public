@@ -53,9 +53,9 @@ extern u32 func_020b4e18(u32 a, u32 b);
 extern Nd *func_0207b998(W *w);
 extern Nd *func_0207b9a0(W *w, Nd *n);
 extern void func_0207db8c(Q *q, u32 b, u32 c, u32 d);
-extern u8 *func_020672ec(void);
-extern s32 func_020643cc(u8 *a, u32 b);
-extern u32 func_0205d828(u8 *a, u32 b);
+extern u8 *Battle_GetContext(void);
+extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, u32 b);
+extern u32 UnitActor_FindByUnit(u8 *a, u32 b);
 extern void func_0205e754(u32 a, u32 b, u32 c, u32 d);
 extern void func_0206e6ac(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern s32 func_02048b88(u32 a);
@@ -100,7 +100,7 @@ extern struct { u8 b0, b1; u8 b2 : 1; } data_02128340;
 static inline s32 ltff(A *a) { return (s32)(a->h4 < 0xff); }
 #define YIELD(n) (ctx->vt->fc(n))
 #define OTHER ((u8 *)ctx + 0x1b8 + 0x9c00)
-#define WAITLOOP(x, LB, LC) goto LC; LB: YIELD(1); LC: if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, (x)) == 0) goto LB
+#define WAITLOOP(x, LB, LC) goto LC; LB: YIELD(1); LC: if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, (x)) == 0) goto LB
 
 #define UNPACK(yy) \
     fA = (u8)(yy).f11a.b7; fB = (u8)(yy).f11a.b0; fC = (u8)(yy).f11a.b1; fD = (u8)(yy).f11a.b2; \
@@ -273,7 +273,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         }
     }
     if (w->f38 == 0) r5 = 0;
-    else r5 = func_0205d828(OTHER, w->f38);
+    else r5 = UnitActor_FindByUnit(OTHER, w->f38);
     switch (a->h4 < 0xff) {
     default:
         if (r4->b6 == 0xfe && r4->b7 != 0) break;
@@ -306,7 +306,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         }
     }
     if (w->f38 == 0) goto done;
-    r5 = func_0205d828(OTHER, w->f38);
+    r5 = UnitActor_FindByUnit(OTHER, w->f38);
     r11 = func_0207b998(w);
     top:
     r10 = 0;
@@ -475,7 +475,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
             if (func_0207d880(w) != 0) lq.b22 = 1;
         }
     }
-    if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, w->f38) == 0) goto top;
+    if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, w->f38) == 0) goto top;
     if (func_020591ec(r5) == 0 && func_020591cc(r5) == 0) goto top;
     if (lq.f28.b5) {
         if (func_020591ec(r5) == 0) goto top;
@@ -518,8 +518,8 @@ done:
     investigator_cleanup_body:
         YIELD(1);
     investigator_cleanup_cond:
-        if (func_020672ec() == 0) v = 1;
-        else v = func_020643e8(func_020672ec() + 0x1b8 + 0x9c00);
+        if (Battle_GetContext() == 0) v = 1;
+        else v = func_020643e8(Battle_GetContext() + 0x1b8 + 0x9c00);
         if (v == 0) goto investigator_cleanup_body;
     }
     func_0207d230(&lq);

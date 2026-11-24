@@ -12,8 +12,8 @@ extern void func_02024918(s32);
 extern N *func_0207b998(void *);
 extern N *func_0207b9a0(void *, N *);
 extern s32 func_020b4e18(void *, s32);
-extern s32 func_020672ec(void);
-extern Q *func_0205d828(s32, void *);
+extern s32 Battle_GetContext(void);
+extern Q *UnitActor_FindByUnit(s32, void *);
 extern s32 func_02059654(void);
 extern void func_0206dfac(void *, void *);
 extern void func_0206ddd4(s32, s32, s32);
@@ -22,7 +22,7 @@ extern void func_0208158c(void *, s32, s32, void *);
 extern s32 func_0206d828(void *);
 extern s32 func_0206d7fc(void *);
 extern void func_0206e4c4(void *, s32, s32);
-extern s32 func_020643cc(s32, void *);
+extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
 extern s32 func_02103248(void *);
 extern void func_0206e018(void *, void *, void *);
 extern s32 func_0210364c(void *, s32, s32);
@@ -47,7 +47,7 @@ top:
     sel = 0;
     func_020b4e18(n->f10, 2);
     {
-        Q *q = func_0205d828(func_020672ec() + 0x9db8, n->f10);
+        Q *q = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, n->f10);
         if (q != 0) {
             if (func_02059654() == 0) sel = 1;
         }
@@ -76,7 +76,7 @@ c1:
         func_0208158c(n->f10, k, f | (sel != 0 ? 0x80 : 0), s->f90c);
         break;
     case 2: {
-        Q *q = func_0205d828((s32)s->f9db8, n->f10);
+        Q *q = UnitActor_FindByUnit((s32)s->f9db8, n->f10);
         if (q != 0) {
             q->f4 |= 1;
             if (func_0206d828(n->f10) != 0 && func_0206d7fc(n->f10) != 0) {
@@ -85,7 +85,7 @@ c1:
 b2:
                 s->f90c->f0c(1);
 c2:
-                if (func_020643cc(func_020672ec() + 0x9db8, n->f10) == 0) goto b2;
+                if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, n->f10) == 0) goto b2;
             }
         }
         break;

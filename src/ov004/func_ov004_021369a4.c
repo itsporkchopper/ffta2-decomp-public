@@ -4,10 +4,10 @@ extern const char data_ov004_0213df00[];
 extern const char data_ov004_0213df10[];
 extern s32 func_0201d65c(void);
 extern void OS_SPrintf(char *buf, const char *fmt, ...);
-extern s32 func_0201fe38(char *buf);
-extern s32 func_0201fea0(void);
+extern s32 FileEntry_Open(char *buf);
+extern s32 FileEntry_GetSize(void);
 extern s32 Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
-extern void func_0201ff60(s32 a, s32 b, s32 c);
+extern void FileEntry_StartRead(s32 a, s32 b, s32 c);
 
 s32 func_ov004_021369a4(s32 id, s32 *out, s32 *sz)
 {
@@ -19,11 +19,11 @@ s32 func_ov004_021369a4(s32 id, s32 *out, s32 *sz)
     } else {
         OS_SPrintf(buf, data_ov004_0213df10, data_ov004_0213dec4[id]);
     }
-    *out = func_0201fe38(buf);
-    n = func_0201fea0();
+    *out = FileEntry_Open(buf);
+    n = FileEntry_GetSize();
     a = n; neg = n < 0 ? 0 : (a = n, 1); if (a < 0) a = -a;
     h = Mem_AllocFromHeap(6, a, 3, neg);
     if (n != 0) *sz = n;
-    func_0201ff60(*out, h, n);
+    FileEntry_StartRead(*out, h, n);
     return h;
 }

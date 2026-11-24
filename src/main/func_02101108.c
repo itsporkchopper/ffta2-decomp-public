@@ -10,12 +10,12 @@ extern const char data_0211e6fc[];
 extern void Mem_Free(void *);
 extern s32 func_0201d65c(void);
 extern void OS_SPrintf(char *, const char *, s32);
-extern s32 func_0201fe38(char *);
-extern s32 func_0201fea0(s32);
+extern s32 FileEntry_Open(char *);
+extern s32 FileEntry_GetSize(s32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
-extern void func_0201ff60(s32, void *, s32);
-extern s32 func_02020000(s32);
-extern void func_0201ffe8(s32);
+extern void FileEntry_StartRead(s32, void *, s32);
+extern s32 FileEntry_IsDone(s32);
+extern void FileEntry_Close(s32);
 
 void func_02101108(Cb *p)
 {
@@ -26,14 +26,14 @@ void func_02101108(Cb *p)
         Mem_Free(data_02131cf0);
     }
     OS_SPrintf(buf, data_0211e6fc, func_0201d65c());
-    a = func_0201fe38(buf);
-    b = func_0201fea0(a);
+    a = FileEntry_Open(buf);
+    b = FileEntry_GetSize(a);
     data_02131cf0 = Mem_AllocFromHeap(0, b, 6, 0);
-    func_0201ff60(a, data_02131cf0, b);
+    FileEntry_StartRead(a, data_02131cf0, b);
     goto cond;
 body:
     p->cb(1);
 cond:
-    if (func_02020000(a) == 0) goto body;
-    func_0201ffe8(a);
+    if (FileEntry_IsDone(a) == 0) goto body;
+    FileEntry_Close(a);
 }

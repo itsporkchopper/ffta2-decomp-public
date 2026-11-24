@@ -18,8 +18,8 @@ extern u32 func_020b4e18(u8 *h, u32 a);
 extern void func_020248b8(u32 a, void *b, u32 c);
 extern void func_020248f8(u32 a, u32 b);
 extern void func_02094bec(u8 *h, u32 a, u32 b);
-extern void *func_020672ec(void);
-extern s32 func_020643cc(void *a, u32 b);
+extern void *Battle_GetContext(void);
+extern s32 UnitActor_IsQueueEmptyByUnit(void *a, u32 b);
 extern s32 func_02094e74(u8 *h, u32 a);
 extern void LineStepper_Init(void *p, s32 a, s32 b, s32 c, s32 d);
 extern void LineStepper_Step(void *p);
@@ -89,7 +89,7 @@ void func_0209ac94(S *s)
             o->fd = o->f4e;
             return;
         }
-        if (func_020643cc((u8 *)func_020672ec() + 0x1b8 + 0x9c00, r) == 0) return;
+        if (UnitActor_IsQueueEmptyByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, r) == 0) return;
         o->f10 = 0;
         o->fd = o->f4e;
         break;

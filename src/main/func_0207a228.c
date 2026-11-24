@@ -39,7 +39,7 @@ typedef struct Ent {
 extern Loc *func_020b4e18(u32, u32);
 extern s32 func_020901dc(u32, u32);
 extern s32 func_02090298(u32, u32);
-extern void func_02062f00(u32, u32, u32);
+extern void Unit_SetFlag(u32, u32, u32);
 extern s32 func_020b5424(s32, s32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_02070acc(void *, void *);
@@ -64,9 +64,9 @@ s32 func_0207a228(u32 a, Ent *e, s32 key, s8 dx, s32 pdy)
         u32 owner;
         s32 t, u;
         *(s16 *)(q + 0xee) = -1;
-        func_02062f00(e->owner, 0xe, 0);
-        func_02062f00(e->owner, 7, 0);
-        func_02062f00(e->owner, 8, 0);
+        Unit_SetFlag(e->owner, 0xe, 0);
+        Unit_SetFlag(e->owner, 7, 0);
+        Unit_SetFlag(e->owner, 8, 0);
         y = p->y;
         x = p->x;
         t = func_020b5424(key, 0x2f);
@@ -89,7 +89,7 @@ s32 func_0207a228(u32 a, Ent *e, s32 key, s8 dx, s32 pdy)
         w.r.b12 = x;
         w.r.b13 = y;
         func_02070acc(w.buf, &w.r);
-        func_02062f00(e->owner, 1, 1);
+        Unit_SetFlag(e->owner, 1, 1);
         return 1;
     }
     return 0;

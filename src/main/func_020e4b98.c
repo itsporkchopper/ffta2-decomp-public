@@ -10,7 +10,7 @@ extern const L data_0211b17c;
 extern u32 func_020a3b14(u32 p);
 extern u32 func_020a370c(u32 p);
 extern u32 func_020a3f2c();
-extern u32 func_02084a98(u32 p);
+extern u32 MsgGroup_GetLoadState(u32 p);
 extern u32 func_020a2aac(u32 p);
 extern s32 func_020e19a0(u32 p, u32 *buf, u32 n);
 extern void func_020b2800(u32 cb, L *l);
@@ -49,7 +49,7 @@ b2:
         switch (func_020a3f2c()) { case 0: goto fail; }
         goto next;
     case 3: {
-        u32 r = func_02084a98(a[i].p);
+        u32 r = MsgGroup_GetLoadState(a[i].p);
         if (r == 0 || r == 1) goto fail;
         switch (r) { case 2: goto next; }
         goto fail;

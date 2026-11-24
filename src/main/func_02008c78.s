@@ -5,7 +5,7 @@
     .extern OS_SetIrqMask
     .extern OS_Terminate
     .extern func_01ff81e4
-    .extern func_02006b38
+    .extern OS_GetLockID
     .extern func_02008c4c
     .extern func_0200f5d8
     .global func_02008c78
@@ -23,7 +23,7 @@ func_02008c78:
     beq .L_02008ca0
     bl OS_Terminate
 .L_02008ca0:
-    bl func_02006b38
+    bl OS_GetLockID
     mov r0, r0, lsl #16
     mov r0, r0, lsr #16
     bl func_0200f5d8

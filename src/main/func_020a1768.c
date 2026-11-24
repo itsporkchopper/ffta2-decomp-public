@@ -2,7 +2,7 @@
 typedef struct { u32 a, b, c, d, e; } E;
 extern E data_0212f12c[];
 extern u8 data_0212f054[];
-extern u32 func_0201f53c(void);
+extern u32 Scene_GetCurrentId(void);
 extern u32 func_020a1810(u32, u32);
 extern u32 func_020864ac(E *, u32, void *, u32);
 u32 func_020a1768(s32 i, u32 n) {
@@ -10,7 +10,7 @@ u32 func_020a1768(s32 i, u32 n) {
     if (i == 2) {
         return func_020a1810(i, n);
     }
-    if (func_0201f53c() == 9 && i == 1) {
+    if (Scene_GetCurrentId() == 9 && i == 1) {
         i = 8;
     }
     if (i < 8) {

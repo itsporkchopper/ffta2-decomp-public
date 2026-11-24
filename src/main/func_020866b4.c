@@ -54,12 +54,12 @@ extern T data_0212ed98[];
 extern U data_0212edd8;
 extern struct { u8 pad[0xb4]; u16 hb4; } data_0212ed3c;
 
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern u32 func_020a2804(u32 id);
 extern s32 func_020836e8(u32 a, u16 *p);
 extern s32 func_020859f0(s32 a, s32 b, s32 c);
 extern u16 func_02085a18(s32 y, s32 u, s32 v, u8 *ro, u8 *go, u8 *bo);
-extern s32 func_020835a4(u32 a, u32 b, u16 *c, u32 size);
+extern s32 TransferQueue_Push(u32 a, u32 b, u16 *c, u32 size);
 extern s32 func_020d6320(void);
 
 #define CALC(t, vr, vg, vb) { \
@@ -144,7 +144,7 @@ c0:
     if (data_0212eb3c.cnt >= data_0212ed3c.hb4) {
         return;
     }
-    node = *(Nd **)(func_020672ec() + 0xc358);
+    node = *(Nd **)(Battle_GetContext() + 0xc358);
     *(volatile u32 *)&data_0212eb3c.cnt = data_0212eb3c.cnt + 1;
     if (node == 0) goto done1;
     i = 0;
@@ -171,7 +171,7 @@ bd2:
     j++;
 cd2:
     if (j < t->n / 2) goto bd2;
-    func_020835a4(1, t->id, t->out, t->n);
+    TransferQueue_Push(1, t->id, t->out, t->n);
 skip1:
     node = node->next;
     i++;
@@ -201,7 +201,7 @@ bd5:
         j++;
     cd4:
         if (j < t2->n / 2) goto bd4;
-        func_020835a4(1, t2->id, t2->out, t2->n);
+        TransferQueue_Push(1, t2->id, t2->out, t2->n);
     }
 nx5:
     k++;

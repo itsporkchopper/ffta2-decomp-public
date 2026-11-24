@@ -13,8 +13,8 @@ extern u32 func_020967dc(u32 a);
 extern u32 func_020cb068(u32 a);
 extern s32 func_02063d78(u32 a, u32 b, u32 c, u32 d, s32 e, s32 f, u32 g, void *h);
 extern s32 func_020b5980(u32 w, u32 v);
-extern s32 func_020635d0(u32 o, s32 k);
-extern void func_02062f00(u32 a, u32 b, u32 c);
+extern s32 Unit_TestFlag(u32 o, s32 k);
+extern void Unit_SetFlag(u32 a, u32 b, u32 c);
 extern s32 func_02047068(u32 a);
 extern u32 func_02070478(void *q, s32 n, s32 x, const void *tab, ...);
 extern void func_02067154(u32 a);
@@ -159,7 +159,7 @@ s32 func_02070acc(u8 *a, B *b)
     if (b->o2 != 0) v6c = func_020b5980(b->o2, 1);
     if (b->o1 != 0) func_020b5980(b->o1, 1);
     if (b->fl.f4) v18 = 1; else v18 = 0;
-    v58 = func_020635d0(r6, 0xe);
+    v58 = Unit_TestFlag(r6, 0xe);
     i = 0;
     p8c = a + 4;
     r11 = a + 8;
@@ -217,10 +217,10 @@ lbody:
         r8 = (E *)(a + r7);
         r8->f28 &= ~0x10;
     }
-    if (func_02047068(b->id) != 0) func_02062f00(r6, 0xe, 0);
+    if (func_02047068(b->id) != 0) Unit_SetFlag(r6, 0xe, 0);
     v78 = func_02070478(b->g + 0x6c + 0xc400, 2, r10, data_0211c83c, b->o1, r6, b->id, r5);
     if (r5 != 0) {
-        if (func_02047068(b->id) != 0) func_02062f00(r6, 0xe, v58);
+        if (func_02047068(b->id) != 0) Unit_SetFlag(r6, 0xe, v58);
     }
     if (r10 == 0x12 || r10 == 0x14 || r10 - 0x16 <= 1) {
         if (v18 != 0) v78 = 1;
@@ -229,12 +229,12 @@ lbody:
             v2c = func_020b5980(r6, 1);
             v44 = func_020b5980(r6, 2);
             if (v2c != 0 || v44 != 0) {
-                func_02062f00(r6, 1, 0);
-                func_02062f00(r6, 2, 0);
+                Unit_SetFlag(r6, 1, 0);
+                Unit_SetFlag(r6, 2, 0);
                 v78 = func_02070478(b->g + 0x6c + 0xc400, 2, r10, data_0211c848, b->o1, r6, b->id, 1);
                 if (v78 != 0) v70 = 1;
-                func_02062f00(r6, 1, v2c);
-                func_02062f00(r6, 2, v44);
+                Unit_SetFlag(r6, 1, v2c);
+                Unit_SetFlag(r6, 2, v44);
             }
         }
     }
@@ -248,14 +248,14 @@ lbody:
         if (v70 != 0) {
             v2c = func_020b5980(r6, 1);
             v44 = func_020b5980(r6, 2);
-            func_02062f00(r6, 1, 0);
-            func_02062f00(r6, 2, 0);
+            Unit_SetFlag(r6, 1, 0);
+            Unit_SetFlag(r6, 2, 0);
         }
         p24 = (u32 *)(p8c + r7);
         *(u32 *)(p8c + r7) = func_02070478(b->g + 0x6c + 0xc400, 1, v80, data_0211c854, b->o1, r6, b->id, r5);
         if (v70 != 0) {
-            func_02062f00(r6, 1, v2c);
-            func_02062f00(r6, 2, v44);
+            Unit_SetFlag(r6, 1, v2c);
+            Unit_SetFlag(r6, 2, v44);
         }
         if (r5 == 0 && *p24 == 0) {
             func_02067154(r6);
@@ -364,7 +364,7 @@ lok:
         *(u16 *)(b->g + 0xc400 + 0xae) = 1 << i;
     }
     r8->f0 = 0;
-    v30 = func_020635d0(r6, 1);
+    v30 = Unit_TestFlag(r6, 1);
     MI_CpuFill8(b->g + 0x4c0 + 0xc000, 0, 0xc);
     MI_CpuFill8(b->g + 0xb4 + 0xc400, 0, 0xc);
     func_0205d62c(&buf, r6);
@@ -406,7 +406,7 @@ lok:
             if (func_02063524(r6) == 0) goto l18ac;
             if (v68 != 0) goto l18ac;
         }
-        if (func_020635d0(r6, 1) != 0) {
+        if (Unit_TestFlag(r6, 1) != 0) {
             u32 t28 = r8->f28;
             if (((t28 << 25) >> 31) == 0) {
                 r8->f28 = t28 | 0x40;

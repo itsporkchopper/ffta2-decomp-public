@@ -24,7 +24,7 @@ typedef struct S {
 } S;
 
 extern void func_0205e930(O *, s32);
-extern void func_0205e974(O *, u8);
+extern void UnitActor_SetAlpha(O *, u8);
 extern void func_02059694(O *, s32);
 extern void *List_Remove(void *, void *);
 extern void Mem_Free(void *);
@@ -47,7 +47,7 @@ void func_0205b74c(S *self)
             v -= step;
             if (v < 0) v = 0;
             func_0205e930(x->o, 0);
-            func_0205e974(x->o, v >> 12);
+            UnitActor_SetAlpha(x->o, v >> 12);
             func_0205e930(x->o, 1);
             self->fc(1);
             i++;
@@ -56,7 +56,7 @@ void func_0205b74c(S *self)
         if (i < x->cnt) goto lb;
     }
     func_0205e930(x->o, 0);
-    func_0205e974(x->o, 0);
+    UnitActor_SetAlpha(x->o, 0);
     func_02059694(x->o, 0);
     x->o->fc4->f12 = 0;
     x->o->fc4 = List_Remove(x->o->fc4, x->o->fc4);

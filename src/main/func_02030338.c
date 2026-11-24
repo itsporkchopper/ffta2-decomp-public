@@ -3,8 +3,8 @@ extern s32 func_021013e4(void);
 extern s32 func_021143f0(s32 a, s32 b);
 extern s32 func_0211445c(s32 a, s32 b);
 extern s32 Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
-extern s32 data_0211bf90[];
-extern s32 data_0211bf8c;
+extern s32 gAllocCategoryHeapIds[];
+extern s32 gAllocMode;
 static inline s32 ab(s32 k, s32 n)
 {
     s32 f;
@@ -15,9 +15,9 @@ static inline s32 ab(s32 k, s32 n)
 }
 s32 func_02030338(s32 n, s32 i)
 {
-    s32 t = data_0211bf90[i];
+    s32 t = gAllocCategoryHeapIds[i];
     if (t == 4) {
-        switch (data_0211bf8c) {
+        switch (gAllocMode) {
         case 1:
             if (func_021013e4() == 3) return func_0211445c(1, n);
             return func_0211445c(0, n);

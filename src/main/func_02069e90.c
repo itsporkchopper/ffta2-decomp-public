@@ -3,9 +3,9 @@ typedef struct { u8 pad[0x5a]; u8 f5a; } H;
 typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
 extern const char data_0211c598[];
 extern void func_01ff9218(void *, const char *, ...);
-extern u8 *func_020672ec(void);
-extern H *func_0205d828(u8 *a, s32 b);
-extern void func_0205e974(void *p, s32 a);
+extern u8 *Battle_GetContext(void);
+extern H *UnitActor_FindByUnit(u8 *a, s32 b);
+extern void UnitActor_SetAlpha(void *p, s32 a);
 extern s32 func_020e0300(s32 a);
 extern s32 func_020e02d4(s32 a);
 extern void func_020478e4(s32 a, s32 b, s32 c, s32 d);
@@ -18,15 +18,15 @@ s32 func_02069e90(void *self)
     s32 v, i, t, z;
     s32 r;
     func_01ff9218(self, data_0211c598, &a, &b);
-    h = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, a);
+    h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
     v = h->f5a;
     if (h != 0) {
         t = 1;
     w:
         v -= b;
         if (v > 0) {
-            func_0205e974(h, (u8)v);
-            ((V *)*(u32 *)(func_020672ec() + 0xc000 + 0x90c))->f0c(t);
+            UnitActor_SetAlpha(h, (u8)v);
+            ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
             goto w;
         }
         i = 0;
@@ -39,18 +39,18 @@ s32 func_02069e90(void *self)
         if (r != 0 && r == a) {
             if (func_020e02d4(i) != 6 && func_020e02d4(i) != 0) {
                 func_020478e4(z, z, i, z);
-                ((V *)*(u32 *)(func_020672ec() + 0xc000 + 0x90c))->f0c(v);
+                ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(v);
             }
         w2:
             if (func_020e02d4(i) != 6 && func_020e02d4(i) != 0) {
-                ((V *)*(u32 *)(func_020672ec() + 0xc000 + 0x90c))->f0c(t);
+                ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
                 goto w2;
             }
         }
         i++;
     cond:
         if (i < 2) goto body;
-        func_0205cddc(func_020672ec() + 0x1b8 + 0x9c00, h);
+        func_0205cddc(Battle_GetContext() + 0x1b8 + 0x9c00, h);
         func_020baa44(a);
     }
     return 2;

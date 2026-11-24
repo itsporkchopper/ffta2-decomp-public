@@ -17,7 +17,7 @@ typedef struct {
     s32 fh[1];
 } O;
 
-extern s32 func_0205355c(s32 h);
+extern s32 Obj_GetStateById(s32 h);
 extern void func_0205361c(s32 *h);
 
 void func_020e24e0(O *o)
@@ -28,7 +28,7 @@ void func_020e24e0(O *o)
     if (o != 0) {
         o->f78_7 = 1;
     }
-    if (func_0205355c(*(s32 *)((u8 *)o + 0xdc)) != 6) {
+    if (Obj_GetStateById(*(s32 *)((u8 *)o + 0xdc)) != 6) {
         func_0205361c((s32 *)((u8 *)o + 0xdc));
     }
     *(s32 *)((u8 *)o + 0xdc) = -1;

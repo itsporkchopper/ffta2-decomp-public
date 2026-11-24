@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_propagation off
 typedef struct O { u8 pad[0x20]; u16 *f20; u16 *f24; } O;
-extern void func_020835a4(s32 a, s32 b, void *c, u32 d);
+extern void TransferQueue_Push(s32 a, s32 b, void *c, u32 d);
 
 void func_020e8778(O *o, u8 *rgb)
 {
@@ -27,5 +27,5 @@ body:
     i++;
 cond:
     if (i < 0x100) goto body;
-    func_020835a4(0xf, 0, o->f24, 0x200);
+    TransferQueue_Push(0xf, 0, o->f24, 0x200);
 }

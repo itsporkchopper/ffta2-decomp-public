@@ -39,7 +39,7 @@ extern s32 func_020ca7b4(s32 h, u32 x, u32 y, s32 z);
 extern void func_020a2ae8(s32 a);
 extern void func_020479fc(s32 a, s32 b);
 extern void *func_0205d784(void *a, u32 b, u32 c);
-extern s32 func_0205d820(void *a);
+extern s32 UnitActor_GetUnit(void *a);
 extern s32 func_02071d24(u8 *g, s32 obj, s32 v2, u16 k, u8 a, u8 b, u8 c, u8 d, s32 e, s32 f, s32 p9, s16 *l);
 extern void func_020caa18(s32 h);
 extern void func_020e06b0(void);
@@ -247,7 +247,7 @@ L3c50:
                     } else {
                         MI_CpuFill8(&s70, 0, 8);
                         s70.b2 = 2;
-                        func_020478e4(func_0205d820(ent), 1, 0, &s70);
+                        func_020478e4(UnitActor_GetUnit(ent), 1, 0, &s70);
                         func_0206d8f4(flag34);
                     }
                 }

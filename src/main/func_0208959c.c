@@ -7,13 +7,13 @@ typedef struct S {
 } S;
 typedef struct T2 { u32 w[4]; } T2;
 
-extern void func_02084e74(u16 a, T2 *o);
+extern void Msg_CopyRecord(u16 a, T2 *o);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_02054da8(S *s, T2 *t);
 extern void func_0205370c(void);
-extern u32 func_0205355c(u32 h);
+extern u32 Obj_GetStateById(u32 h);
 extern u32 func_02053a58(u32 h);
-extern void func_0205373c(u32 h);
+extern void Obj_RequestCloseById(u32 h);
 extern void func_020a2ae8(u32 a);
 extern void func_0205361c(u32 *h);
 
@@ -25,7 +25,7 @@ s32 func_0208959c(T *t, u16 a)
     s32 r = 0;
     s32 run = 1;
     MI_CpuFill8(&t2, 0, 0x10);
-    func_02084e74(a, &t2);
+    Msg_CopyRecord(a, &t2);
     MI_CpuFill8(&s, 0, 0x24);
     s.f1c = 1;
     s.h10 = 0x7fff;
@@ -43,14 +43,14 @@ s32 func_0208959c(T *t, u16 a)
     goto cond;
 body:
     {
-        switch (func_0205355c(h)) {
+        switch (Obj_GetStateById(h)) {
         case 7:
             r = func_02053a58(h);
-            func_0205373c(h);
+            Obj_RequestCloseById(h);
             break;
         case 9:
             r = 2;
-            func_0205373c(h);
+            Obj_RequestCloseById(h);
             break;
         case 2:
             func_020a2ae8(0xb);

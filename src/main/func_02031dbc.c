@@ -58,7 +58,7 @@ extern s32 FX_Div(s32, s32);
 extern s32 func_ov000_01ffeff4(void *, s32);
 extern void MTX_RotZ33_(void *, s32, s32);
 extern void MTX_Scale33_(void *, s32, s32, s32);
-extern void func_02000dc0(void *, void *, s32, s32, s32);
+extern void MTX_ScaleApply33(void *, void *, s32, s32, s32);
 extern void func_020012e0(void *, void *, void *);
 extern s32 func_02000ff0(void *, void *);
 extern void VEC_Subtract(void *, void *, void *);
@@ -298,14 +298,14 @@ body:
         l.v1b8.z = ang;
         cs = CosIdx(idx); sn = SinIdx(idx); MTX_RotZ33_(&l.m144, sn, cs);
         func_ov000_01fff130(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
-        func_02000dc0(&l.m144, &l.m144, l.v1b8.x, l.v1b8.y, l.v1b8.z);
+        MTX_ScaleApply33(&l.m144, &l.m144, l.v1b8.x, l.v1b8.y, l.v1b8.z);
     }
     goto after;
 flagset:
     func_ov000_01fff130(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
     MTX_Scale33_(&l.m144, l.v1b8.x, l.v1b8.y, l.v1b8.z);
     if (data_021289dc != 0 && data_021289dc->b5 == 1) {
-        func_02000dc0(&l.m144, &l.m144, -0x1000, 0x1000, 0x1000);
+        MTX_ScaleApply33(&l.m144, &l.m144, -0x1000, 0x1000, 0x1000);
     }
     j = 0;
     goto c3;

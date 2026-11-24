@@ -2,8 +2,8 @@
 typedef struct { u8 p[0xc]; void (*f)(u32); } O;
 extern u32 func_0206deac(u32 a);
 extern void func_0206e6ac(u32 a, u32 b, u32 c, u32 d, u32 e);
-extern u8 *func_020672ec(void);
-extern s32 func_020643cc(u8 *p, u32 a);
+extern u8 *Battle_GetContext(void);
+extern s32 UnitActor_IsQueueEmptyByUnit(u8 *p, u32 a);
 extern u32 func_020b4e18(u32 a, u32 b);
 extern u32 func_02021c9c(u32 a);
 extern s32 func_02021cc4(u32 a);
@@ -13,13 +13,13 @@ void func_02049578(u32 a, O *o)
     func_0206e6ac(a, 2, func_0206deac(a), 0, 0);
     goto c1;
 l1: o->f(1);
-c1: if (func_020643cc(func_020672ec() + 0x9db8, a) == 0) goto l1;
+c1: if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, a) == 0) goto l1;
     o->f(0x10);
     h = func_02021c9c((u8)func_020b4e18(a, 2));
     func_0206e6ac(a, 3, func_0206deac(a), 0, 0);
     goto c2;
 l2: o->f(1);
-c2: if (func_020643cc(func_020672ec() + 0x9db8, a) == 0) goto l2;
+c2: if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, a) == 0) goto l2;
     o->f(6);
 l3: o->f(1);
     if (func_02021cc4(h) == 0) goto l3;

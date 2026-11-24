@@ -4,11 +4,11 @@ extern u8 data_0211ca28[];
 extern void Mem_FreeThunk();
 extern u32 func_0201d63c(void);
 extern void OS_SPrintf();
-extern u32 func_0201fe38();
-extern u32 func_0201fea0(void);
+extern u32 FileEntry_Open();
+extern u32 FileEntry_GetSize(void);
 extern u32 Mem_AllocFromHeap();
 extern void func_0201ffa4();
-extern void func_0201ffe8();
+extern void FileEntry_Close();
 void func_02084898(void)
 {
     u8 buf[0x40];
@@ -18,10 +18,10 @@ void func_02084898(void)
         data_0212e4b0.f28 = 0;
     }
     OS_SPrintf(buf, data_0211ca28, func_0201d63c());
-    h = func_0201fe38(buf);
-    sz = func_0201fea0();
+    h = FileEntry_Open(buf);
+    sz = FileEntry_GetSize();
     r = Mem_AllocFromHeap(0, sz, 6, 0);
     data_0212e4b0.f28 = r;
     func_0201ffa4(h, r, sz);
-    func_0201ffe8(h);
+    FileEntry_Close(h);
 }

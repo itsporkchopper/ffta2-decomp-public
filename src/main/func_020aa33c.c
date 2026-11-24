@@ -78,8 +78,8 @@ extern void func_020a88d8(void);
 extern void func_020a90f8(s32 a);
 extern void func_020a6ce8(s32 a, s32 b);
 extern s32 Msg_LoadGroup(s32 a, s32 b, s32 c);
-extern s32 func_02084a98(s32 a);
-extern void func_02084d38(s32 a);
+extern s32 MsgGroup_GetLoadState(s32 a);
+extern void MsgGroup_Unload(s32 a);
 extern void GX_SetBankForLCDC(s32 a);
 extern void GX_SetBankForSubBG(s32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
@@ -93,7 +93,7 @@ extern void func_020a5c04(void *);
 extern s32 func_020a5c70(void *);
 extern void *Mem_AllocSigned(s32 a, s32 b);
 extern void func_020adf88(void);
-extern void func_020883f4(s32 a, s32 b, s32 c);
+extern void Bg_SetSubScroll(s32 a, s32 b, s32 c);
 extern s32 func_020bb9e0(s32 a, s32 b, u32 *c, s32 d);
 extern void func_020ae200(u32 a);
 extern s32 func_020ae6a0(void *a, void *b);
@@ -186,10 +186,10 @@ void func_020aa33c(void)
             d38 = 0;
         }
         if (v38 != 0) {
-            if (func_02084a98(0xe) != 2) return;
+            if (MsgGroup_GetLoadState(0xe) != 2) return;
         }
         if (v3c != 0) {
-            if (func_02084a98(0xf) != 2) return;
+            if (MsgGroup_GetLoadState(0xf) != 2) return;
         }
         t = v34;
         if (t == 0) {
@@ -233,11 +233,11 @@ void func_020aa33c(void)
                 func_020af564(1, r4);
             }
             if (v38 != 0) {
-                func_02084d38(0xe);
+                MsgGroup_Unload(0xe);
                 v38 = 0;
             }
             if (v3c == 0) return;
-            func_02084d38(0xf);
+            MsgGroup_Unload(0xf);
             v3c = 0;
             return;
         }
@@ -258,7 +258,7 @@ void func_020aa33c(void)
                 v40 = Mem_AllocSigned(5, 0xf00);
                 v44 = Mem_AllocSigned(5, 0xc0);
                 func_020adf88();
-                func_020883f4(2, 2 - 6, 0);
+                Bg_SetSubScroll(2, 2 - 6, 0);
                 func_020bb9e0(2, 0, arr, 6);
                 i = 0;
                 goto c3;

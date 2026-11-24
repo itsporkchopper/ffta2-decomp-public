@@ -10,7 +10,7 @@ typedef struct {
 } Out;
 extern void func_02034d14(Out *);
 extern void MI_CpuCopy8(void *, void *, u32);
-extern void *func_02030214(u32, u32);
+extern void *Mem_AllocByCategory(u32, u32);
 extern s32 func_02036aac(s32, s32, s32);
 u8 *func_02034e48(Out *o, u8 *in) {
     u8 *p;
@@ -38,7 +38,7 @@ u8 *func_02034e48(Out *o, u8 *in) {
         if (o->d) {
             o->f20 = (u32)p;
         } else {
-            o->f20 = (u32)func_02030214(n, 0);
+            o->f20 = (u32)Mem_AllocByCategory(n, 0);
             MI_CpuCopy8(p, (void *)o->f20, n);
         }
         p += n;
@@ -53,7 +53,7 @@ u8 *func_02034e48(Out *o, u8 *in) {
             o->f24 = (u32)p;
             p += n;
         } else {
-            o->f24 = (u32)func_02030214(n, 0);
+            o->f24 = (u32)Mem_AllocByCategory(n, 0);
             MI_CpuCopy8(p, (void *)o->f24, n);
             p += n;
         }
@@ -64,7 +64,7 @@ u8 *func_02034e48(Out *o, u8 *in) {
             o->f28 = (u32)p;
             p += n;
         } else {
-            o->f28 = (u32)func_02030214(n, 0);
+            o->f28 = (u32)Mem_AllocByCategory(n, 0);
             MI_CpuCopy8(p, (void *)o->f28, n);
             p += n;
         }
@@ -75,7 +75,7 @@ u8 *func_02034e48(Out *o, u8 *in) {
             o->f2c = (u32)p;
             p += n;
         } else {
-            o->f2c = (u32)func_02030214(n, 0);
+            o->f2c = (u32)Mem_AllocByCategory(n, 0);
             MI_CpuCopy8(p, (void *)o->f2c, n);
             p += n;
         }
@@ -94,10 +94,10 @@ u8 *func_02034e48(Out *o, u8 *in) {
             o->f174 = (u32)p;
             p += n;
         } else {
-            o->f170 = (u32)func_02030214(n, 0);
+            o->f170 = (u32)Mem_AllocByCategory(n, 0);
             MI_CpuCopy8(p, (void *)o->f170, n);
             p += n;
-            o->f174 = (u32)func_02030214(n, 0);
+            o->f174 = (u32)Mem_AllocByCategory(n, 0);
             MI_CpuCopy8(p, (void *)o->f174, n);
             p += n;
         }
@@ -106,7 +106,7 @@ u8 *func_02034e48(Out *o, u8 *in) {
     if (o->d) {
         o->f188 = (u32)p;
     } else {
-        o->f188 = (u32)func_02030214(n, 0);
+        o->f188 = (u32)Mem_AllocByCategory(n, 0);
         MI_CpuCopy8(p, (void *)o->f188, n);
     }
     p += n;
@@ -115,11 +115,11 @@ u8 *func_02034e48(Out *o, u8 *in) {
         if (o->d) {
             o->f180 = (u32)p;
         } else {
-            o->f180 = (u32)func_02030214(n, 0);
+            o->f180 = (u32)Mem_AllocByCategory(n, 0);
             MI_CpuCopy8(p, (void *)o->f180, n);
         }
         p += n;
-        o->f184 = (u32)func_02030214(o->h1c << 2, 0);
+        o->f184 = (u32)Mem_AllocByCategory(o->h1c << 2, 0);
         n = 0;
         goto c1c;
         b1c: {

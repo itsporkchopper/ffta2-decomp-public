@@ -8,7 +8,7 @@ extern void func_02026e88(void);
 extern void func_02083d20(void);
 extern void func_02088618(void);
 extern void func_020cae98(s32);
-extern void func_02084d38(s32);
+extern void MsgGroup_Unload(s32);
 extern void func_020a2c4c(void);
 extern void func_020a3cb8(void);
 extern void func_020b1950(void);
@@ -29,9 +29,9 @@ void func_ov011_02142edc(void) {
         func_020cae98(0xc);
     }
     if (func_0208ac10() == 5) {
-        func_02084d38(0x32);
+        MsgGroup_Unload(0x32);
     }
-    func_02084d38(0x34);
+    MsgGroup_Unload(0x34);
     func_020a2c4c();
     func_020a3cb8();
     func_020b1950();

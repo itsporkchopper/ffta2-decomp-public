@@ -4,8 +4,8 @@ typedef struct { u32 f0, f4, f8, fc; } L;
 typedef struct { u8 pad[0x30]; s16 f30; u16 pad2; s16 f34; } H;
 typedef struct { u32 f0, f4; u8 pad[8]; u32 k : 6; u32 x : 1; u32 flag : 1; } E;
 typedef struct { u8 pad[0x10]; u32 f10; u16 f14; u16 f16; u8 pad2[4]; u32 f1c; u8 f20; } Q;
-extern u8 *func_020672ec(void);
-extern H *func_0205d828(void *p, s32 id);
+extern u8 *Battle_GetContext(void);
+extern H *UnitActor_FindByUnit(void *p, s32 id);
 extern void func_020a06e4(u8 a, u8 b);
 extern void func_020a0798(s32 a);
 extern u32 func_020b4e18(s32 a, s32 b);
@@ -23,7 +23,7 @@ extern void func_020c0064(void *p);
 extern u32 func_0206fd30(E *e, L *d, M *m);
 u32 func_0206fdb8(u8 *a, s32 b, u32 c, L *d, E *e)
 {
-    H *h = func_0205d828(a + 0x9db8, b);
+    H *h = UnitActor_FindByUnit(a + 0x9db8, b);
     s32 x = h->f34;
     s32 y = h->f30;
     Q *q;
@@ -71,7 +71,7 @@ u32 func_0206fdb8(u8 *a, s32 b, u32 c, L *d, E *e)
         }
     } else {
         func_0206d8f4((c & 8) != 0);
-        *(u32 *)(func_020672ec() + 0xc930) &= ~1;
+        *(u32 *)(Battle_GetContext() + 0xc930) &= ~1;
         func_020c0064(e);
         switch (func_0206fd30(e, d, *(M **)(a + 0xc90c)) - 0x10000001) {
         case 4:

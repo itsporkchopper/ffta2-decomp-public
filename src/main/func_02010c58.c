@@ -13,7 +13,7 @@ extern void DC_InvalidateRange(void *, u32);
 extern void MI_DmaCopy16(u32, u32, void *, u32);
 extern BOOL func_02010904(void);
 extern void MIi_CpuCopy32(u32, void *, u32);
-extern void func_02007b10(void);
+extern void DC_FlushAll(void);
 extern void func_02010b0c(u32);
 extern void WaitByLoop(u32);
 #define IME (*(vu16 *)0x4000208)
@@ -66,7 +66,7 @@ c2:
         *(u8 *)0x27fff9a = 1;
     }
     MIi_CpuCopy32(0xffff0020, data_021213c4, 0x9c);
-    func_02007b10();
+    DC_FlushAll();
     func_02010b0c((((u32)data_021213c0 - 0x2000000) >> 5 << 6) | 1);
     goto cond;
 body:

@@ -9,7 +9,7 @@ typedef struct Node {
 extern struct { Node *p0; u32 p4; } data_02127cfc;
 extern u8 data_02127cf8[];
 extern void DList_Remove(Node *, u8 *);
-extern void func_02030454(Node *);
+extern void Mem_FreeAny(Node *);
 extern void func_020230f4(void);
 
 s32 func_02023118(u8 key)
@@ -31,6 +31,6 @@ e:
     if (n == 0) return 0;
     DList_Remove(m, data_02127cf8 + 4);
     if (data_02127cfc.p0 == 0) func_020230f4();
-    func_02030454(m);
+    Mem_FreeAny(m);
     return 1;
 }

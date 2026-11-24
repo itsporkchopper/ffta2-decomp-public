@@ -26,7 +26,7 @@ extern G data_0211e0ec;
 extern P data_021316a8;
 extern void func_020e168c(void);
 extern void func_0205384c(s32 w);
-extern void func_02084e74(u16 id, void *buf);
+extern void Msg_CopyRecord(u16 id, void *buf);
 extern void func_020a19d0(s32 h, s32 n);
 extern void func_02053788(s32 w, void *buf);
 extern void *Mem_AllocSigned(s32 a, s32 b);
@@ -54,7 +54,7 @@ void func_020e1708(P *p)
     data_0211e0ec.f1 = 0;
     if (data_021316a8.f4.b.b0 == 1 && p->f4.b.b0 == 1) {
         func_0205384c(w);
-        func_02084e74(p->f0, buf);
+        Msg_CopyRecord(p->f0, buf);
         func_020a19d0(data_0211e0ec.h, 0x3200);
         func_02053788(data_0211e0ec.w, buf);
         data_0211e0ec.f1 = 1;

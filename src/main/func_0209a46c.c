@@ -18,10 +18,10 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_02093c0c(void);
 extern u32 func_02093c1c(void);
 extern void func_02085078(u32 a, u32 b, u32 c, void *d);
-extern void func_02084e74(u32 a, void *b);
+extern void Msg_CopyRecord(u32 a, void *b);
 extern u32 func_02054da8(void *a, void *b);
 extern void func_0205370c(s32);
-extern s32 func_0205355c(u32 a);
+extern s32 Obj_GetStateById(u32 a);
 extern void func_0205361c(void *p);
 extern void func_020991a8(S *s);
 void func_0209a46c(S *s)
@@ -79,7 +79,7 @@ void func_0209a46c(S *s)
         if (o->f10 == 0x400) {
             func_02085078(func_02093c0c(), func_02093c1c(), n, b);
         } else {
-            func_02084e74(n, b);
+            Msg_CopyRecord(n, b);
         }
         MI_CpuFill8(&w, 0, 0x24);
         one = 1;
@@ -101,7 +101,7 @@ void func_0209a46c(S *s)
         break;
     }
     case 2:
-        switch (func_0205355c(o->f8)) {
+        switch (Obj_GetStateById(o->f8)) {
         case 5: func_0205361c(&o->f8); break;
         case 6: o->fd = 4; break;
         }

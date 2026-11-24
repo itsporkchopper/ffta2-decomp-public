@@ -10,8 +10,8 @@ typedef struct T {
 extern struct { u8 pad[8]; T **cur; } data_0211e9a4;
 
 extern u32 OS_DisableInterrupts(void);
-extern void func_02006c4c(void *, T *);
-extern void func_02006e24(void);
+extern void OSi_InsertLinkToQueue(void *, T *);
+extern void OSi_RescheduleThread(void);
 extern void OS_RestoreInterrupts(u32);
 
 void OS_SleepThread(void *q)
@@ -21,9 +21,9 @@ void OS_SleepThread(void *q)
 
     if (q != 0) {
         t->q78 = q;
-        func_02006c4c(q, t);
+        OSi_InsertLinkToQueue(q, t);
     }
     t->state = 0;
-    func_02006e24();
+    OSi_RescheduleThread();
     OS_RestoreInterrupts(s);
 }

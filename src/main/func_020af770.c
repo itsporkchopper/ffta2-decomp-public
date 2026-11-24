@@ -1,6 +1,6 @@
 #include "types.h"
 extern struct { s16 f0; s16 f2; u32 pad[4]; s32 f14; u32 pad2[4]; s32 f28; } data_02130174;
-extern void func_020883f4(s32, s32, s32);
+extern void Bg_SetSubScroll(s32, s32, s32);
 extern void func_020af650(s32, u32);
 void func_020af770(u32 a)
 {
@@ -12,7 +12,7 @@ void func_020af770(u32 a)
     if (data_02130174.f14 != 0xc) {
         data_02130174.f14 = 1;
         r = 2;
-        func_020883f4(r, 0x100, 0xc0);
+        Bg_SetSubScroll(r, 0x100, 0xc0);
     }
     data_02130174.f0 = 0;
     data_02130174.f2 = -0x20;

@@ -13,7 +13,7 @@ extern void func_02096bec(s32, u8 *, u8 *);
 extern s32 func_02096b14(void);
 extern s32 func_020ba268(u32, u32);
 extern void func_020ba9f8(void *, u32, u32, u32);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern void func_02059a0c(u8 *, void *);
 
 static inline BOOL t800(void *o) { return (func_020b4e18(o, 8) & 0x800) != 0; }
@@ -82,7 +82,7 @@ after:
             BitArray_Set(func_020b4e18(q, 0x27), 3, 1);
         }
         func_020ba9f8(q, pr[1], pr[0], key);
-        func_02059a0c(func_020672ec() + 0x1b8 + 0x9c00, q);
+        func_02059a0c(Battle_GetContext() + 0x1b8 + 0x9c00, q);
         res = 1;
     }
     i++;

@@ -25,12 +25,12 @@ typedef struct {
 
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
 
-extern void func_02084e74(u16 a, U *u);
+extern void Msg_CopyRecord(u16 a, U *u);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 func_02054da8(T *t, U *u);
 extern void func_02054f48(u32 h, s32 v);
 extern void func_0205370c(u32 h);
-extern s32 func_0205355c(u32 h);
+extern s32 Obj_GetStateById(u32 h);
 extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
@@ -44,7 +44,7 @@ void func_ov004_021355c8(C *self, s32 id)
     u8 bytes[2];
     u32 r;
 
-    func_02084e74((u16)id, &u);
+    Msg_CopyRecord((u16)id, &u);
     MI_CpuFill8(&t, 0, 0x24);
     t.f3 = 1;
     t.f0 = 0;
@@ -64,7 +64,7 @@ void func_ov004_021355c8(C *self, s32 id)
     {
         s32 k = 1;
         for (;;) {
-            if (func_0205355c(h) == 2) break;
+            if (Obj_GetStateById(h) == 2) break;
             self->cb(k);
         }
     }

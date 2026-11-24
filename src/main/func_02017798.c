@@ -18,7 +18,7 @@ extern u32 func_020179c0(u64);
 extern u64 _ll_ufrom_d(double);
 extern void func_02017414(decimal *, s32);
 extern void func_02017128(decimal *, u64);
-extern void func_020171f4(decimal *, const decimal *, const decimal *);
+extern void MslDecimal_MultiplySignificands(decimal *, const decimal *, const decimal *);
 
 
 static inline s32 ctz64(u64 x) { return func_020179c0((x & -x) - 1); }
@@ -54,6 +54,6 @@ void func_02017798(decimal *d, double x)
     n = 53 - ctz(frac);
     func_02017414(&pow_d, exp - n);
     func_02017128(&int_d, _ll_ufrom_d(func_02016db0(frac, n)));
-    func_020171f4(d, &int_d, &pow_d);
+    MslDecimal_MultiplySignificands(d, &int_d, &pow_d);
     d->sign = sign;
 }

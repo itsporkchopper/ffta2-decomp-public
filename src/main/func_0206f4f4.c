@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u32 f0; u8 f4; u8 pad[3]; u32 f8; u32 fc; } G;
-extern G data_02129a74;
+extern G gBattleControl;
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } M;
 extern void *func_02042798(u32 a);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -22,10 +22,10 @@ void func_0206f4f4(M *m)
     struct { u8 st[12]; u8 buf[0x140]; } l;
     u8 *r4;
     u8 f;
-    data_02129a74.f0 = 0;
+    gBattleControl.f0 = 0;
     MI_CpuFill8(l.buf, 0, 0x140);
     func_02049108(l.st, l.buf, 8);
-    data_02129a74.f8 = 0;
+    gBattleControl.f8 = 0;
     func_020477e0();
     func_020440a0();
     func_020440a0();
@@ -42,7 +42,7 @@ void func_0206f4f4(M *m)
     func_0203da7c(r4 + 0x3dec, r4);
     func_02057918(r4 + 0x9db8, r4 + 0x3dec);
     for (;;) {
-        f = data_02129a74.f4;
+        f = gBattleControl.f4;
         if (f & 1) break;
         m->cb(1);
     }
@@ -53,5 +53,5 @@ void func_0206f4f4(M *m)
     func_02022e8c(0);
     func_020491e4(l.st, m);
     *(void **)(r4 + 0xc90c) = m;
-    *(u8 **)&data_02129a74 = r4;
+    *(u8 **)&gBattleControl = r4;
 }

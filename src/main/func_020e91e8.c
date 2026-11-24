@@ -89,7 +89,7 @@ extern void MTX_Concat43(M *, M *, M *);
 extern s32 FX_Div(s32, s32);
 extern s32 func_02048134(u32);
 extern s32 func_020836e8(void *, void *);
-extern void func_020835a4(s32, void *, void *, u32);
+extern void TransferQueue_Push(s32, void *, void *, u32);
 
 #define FX(e) ((s32)(((e) > 0.0f) ? (0.5f + 4096.0f * (e)) : (4096.0f * (e) - 0.5f)))
 
@@ -371,7 +371,7 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, s16 lv, void (*
     c3:
         if ((s32)i < c.p0->b0) goto b3;
         if (func_020836e8(node->pal, node->f10) == 0) {
-            func_020835a4(1, node->f10, node->pal, c.p0->b0 * 2);
+            TransferQueue_Push(1, node->f10, node->pal, c.p0->b0 * 2);
         }
     }
     if (node->cb != 0) node->cb(&m, self, &c);

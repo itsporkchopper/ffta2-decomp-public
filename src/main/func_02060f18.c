@@ -7,7 +7,7 @@ typedef struct O {
 } O;
 
 extern s32 func_02060b98(u32 id);
-extern s32 func_020635d0(u32 id, s32 b);
+extern s32 Unit_TestFlag(u32 id, s32 b);
 extern s32 func_020b4e18(u32 id, s32 b);
 extern s32 func_020d0c50(s32 a);
 
@@ -26,7 +26,7 @@ s32 func_02060f18(O *o)
     r5 = 0;
     if (o->b6 != 0) r5++;
     if (o->b7 != 0) r5--;
-    if (func_020635d0(o->id, 0x23) != 0) r5--;
+    if (Unit_TestFlag(o->id, 0x23) != 0) r5--;
     if (r5 > 0) r4 = (s16)(r4 * 2);
     else if (r5 < 0) r4 = r4 >> 1;
 

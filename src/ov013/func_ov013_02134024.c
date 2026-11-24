@@ -13,19 +13,19 @@ typedef struct { u8 p[0xc]; void (*cb)(s32); } Self;
 extern u8 data_ov013_02138201;
 extern u8 data_ov013_02138200;
 
-extern void func_02084e74(u16 a, void *b);
+extern void Msg_CopyRecord(u16 a, void *b);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_02054da8(S *a, void *b);
 extern void func_02054f48(s32 a, s32 b);
 extern void func_0205370c(s32 a);
-extern s32 func_0205355c(s32 a);
+extern s32 Obj_GetStateById(s32 a);
 
 s32 func_ov013_02134024(Self *self, u32 id)
 {
     u8 buf[0x10];
     S s;
     s32 h;
-    func_02084e74(id, buf);
+    Msg_CopyRecord(id, buf);
     MI_CpuFill8(&s, 0, 0x24);
     s.f8 = 1;
     s.b3 = 1;
@@ -42,7 +42,7 @@ s.f8 = 1;
     func_02054f48(h, 0);
     func_0205370c(h);
     for (;;) {
-        if (func_0205355c(h) == 2) break;
+        if (Obj_GetStateById(h) == 2) break;
         self->cb(1);
     }
     data_ov013_02138201 = 1;

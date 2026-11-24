@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct N { struct N *next; } N;
-extern struct { N *f0; u32 f4; N *f8; } data_0211ed80;
+extern struct { N *f0; u32 f4; N *f8; } gSndCommandState;
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 u32 func_0200a39c(void) {
@@ -9,7 +9,7 @@ u32 func_0200a39c(void) {
     N *p;
     s = OS_DisableInterrupts();
     n = 0;
-    p = data_0211ed80.f8;
+    p = gSndCommandState.f8;
     while (p != 0) {
         p = p->next;
         n++;

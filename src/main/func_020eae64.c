@@ -75,7 +75,7 @@ extern s32 func_020fa2ac(s32 a, s32 b);
 extern void func_0204abc8(void *a, s32 b);
 extern s32 Msg_GetString(s32 a, s32 b, s32 c);
 extern s32 func_02056fb4(void *q);
-extern s32 func_0201f53c(void);
+extern s32 Scene_GetCurrentId(void);
 extern s32 func_020caed0(s32 a);
 extern void func_02102a44(s32 a, s32 b);
 extern void func_02102a88(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
@@ -85,20 +85,20 @@ extern s32 func_020f638c(void);
 extern s32 func_020e8900(s32 a);
 extern s32 func_020f6290(void);
 extern s32 func_020f61ec(void);
-extern s32 func_02084a98(s32 a);
+extern s32 MsgGroup_GetLoadState(s32 a);
 extern void func_0205361c(void *p);
 extern s32 func_020ef40c(void);
 extern s32 func_020ef450(void);
 extern s32 func_020ef41c(void);
 extern void func_0204ac60(void *a, void *b, s32 c);
 extern s32 func_020d0c50(s32 a);
-extern u8 *func_02083330(void);
+extern u8 *SaveData_GetMainBlock(void);
 extern s32 func_020ef500(s32 a);
 extern s32 func_020ef4c8(s32 a, s32 b);
 extern void func_0204af24(void *a, void *b);
 extern s32 G2S_GetBG0ScrPtr(void);
 extern void func_020eaaa8(void *o, s32 f);
-extern void func_020883f4(s32 a, s32 b, s32 c);
+extern void Bg_SetSubScroll(s32 a, s32 b, s32 c);
 extern void func_02102d24(void);
 
 #define SV() (func_020bd270() + 0x2000)
@@ -159,7 +159,7 @@ c1:
         func_0204abc8(q.f8, Msg_GetString(0x23c2, 0, 0));
     }
     data_0211e2d4[0] = func_02056fb4(&q);
-    if (func_0201f53c() == 4) {
+    if (Scene_GetCurrentId() == 4) {
         goto wc;
     wb:
         o->f0c(1);
@@ -294,7 +294,7 @@ c1:
             wb2:
                 o->f0c(1);
             wc2:
-                if (func_02084a98(7) != 2) goto wb2;
+                if (MsgGroup_GetLoadState(7) != 2) goto wb2;
                 func_0204abc8(q.f8, Msg_GetString((u16)(n + 0x358 + 0x1800), 0, 0));
                 if (data_0211e2d4[3] != -1) func_0205361c(data_0211e2e0);
                 data_0211e2d4[3] = func_02056fb4(&q);
@@ -323,7 +323,7 @@ c1:
                     MI_CpuFill8(&q, 0, 0x28);
                     q.f18 = 1;
                     q.f10 = 0;
-                    if ((((u32)(func_02083330() + 0x2000)[0xa8d] << 28) >> 31) == 1) {
+                    if ((((u32)(SaveData_GetMainBlock() + 0x2000)[0xa8d] << 28) >> 31) == 1) {
                         q.a = P[0x64 / 2];
                         q.b = P[0x66 / 2];
                         w.x14 = func_020ef4c8(func_020ef500(k), 1);
@@ -366,7 +366,7 @@ c1:
             }
             data_021318ec.f8 = (s32)((u32)data_021318ec.f8 + 0x424u);
             if (data_021318ec.f8 >= 0x100000) data_021318ec.f8 = 0;
-            func_020883f4(2, 0, data_021318ec.f8 >> 12);
+            Bg_SetSubScroll(2, 0, data_021318ec.f8 >> 12);
         }
         func_02102d24();
         o->f0c(1);

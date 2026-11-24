@@ -3,9 +3,9 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_020a287c(s32);
 extern s32 func_0201d65c(void);
 extern void OS_SPrintf(void *, const char *, ...);
-extern s32 func_0201fe38(void *);
-extern s32 func_0201fea0(s32);
-extern void func_0201ffe8(s32);
+extern s32 FileEntry_Open(void *);
+extern s32 FileEntry_GetSize(s32);
+extern void FileEntry_Close(s32);
 extern const char data_0211d0d8[];
 extern const char data_0211d0f4[];
 s32 func_020a3754(s32 k) {
@@ -17,8 +17,8 @@ s32 func_020a3754(s32 k) {
     } else {
         OS_SPrintf(buf, data_0211d0f4, k);
     }
-    a = func_0201fe38(buf);
-    b = func_0201fea0(a);
-    func_0201ffe8(a);
+    a = FileEntry_Open(buf);
+    b = FileEntry_GetSize(a);
+    FileEntry_Close(a);
     return b;
 }

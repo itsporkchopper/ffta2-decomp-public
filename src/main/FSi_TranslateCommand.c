@@ -3,11 +3,11 @@ typedef struct P P;
 typedef struct O O;
 struct P { u8 pad0[0xc]; u8 q[0x10]; u32 f1c; u8 pad20[0x34]; s32 (*fn)(O *, u32); u32 mask; };
 struct O { u8 pad0[8]; P *p; u32 flags; u32 f10; s32 res; };
-extern s32 (*data_021193bc[])(O *);
+extern s32 (*gFsDefaultCommandHandlers[])(O *);
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern void OS_SleepThread(void *);
-extern void func_0200ae3c(O *, s32);
+extern void FSi_ReleaseCommand(O *, s32);
 static inline BOOL fa(O *o) { switch (o->flags & 4) { default: return 1; case 0: return 0; } }
 static inline BOOL fa2(O *o) { return (((volatile O *)o)->flags & 4) != 0; }
 static inline BOOL fb(P *p) { switch (p->f1c & 0x200) { default: return 1; case 0: return 0; } }
@@ -33,7 +33,7 @@ s32 FSi_TranslateCommand(O *o, u32 i) {
     } else {
         r = 7;
     }
-    if (r == 7) r = data_021193bc[i](o);
+    if (r == 7) r = gFsDefaultCommandHandlers[i](o);
     if (r == 6) {
         if (fa(o)) {
             u32 irq = OS_DisableInterrupts();
@@ -48,7 +48,7 @@ s32 FSi_TranslateCommand(O *o, u32 i) {
     } else {
         if (!fa2(o)) {
             p->f1c &= ~0x100;
-            func_0200ae3c(o, r);
+            FSi_ReleaseCommand(o, r);
         } else {
             p->f1c &= ~0x200;
             o->res = r;

@@ -16,14 +16,14 @@ extern void *data_0212f28c;
 extern void *data_0212f280;
 
 extern void func_02088ebc(s32);
-extern s32 func_0208f048(void);
+extern s32 Map_IsInitialized(void);
 extern void func_020a0798(s32);
 extern void func_020a0670(s32);
 extern void func_020a07e0(s32);
 extern s32 func_0208ac10(void);
 extern void func_0208fa14(s32);
 extern void func_0208f0f0(s32);
-extern s32 func_0208f200(void);
+extern s32 Map_IsLoaded(void);
 extern void func_02090234(s32, s32, s32);
 extern void func_0208fb68(s32, s32);
 extern void func_020a07cc(void);
@@ -79,7 +79,7 @@ s32 func_ov011_02143350(void) {
         data_ov011_02143ca8.h0 = 4;
         break;
     case 4:
-        if (func_0208f048() == 0) break;
+        if (Map_IsInitialized() == 0) break;
         {
             s32 v = 0x1772;
             func_020a0798(0);
@@ -92,7 +92,7 @@ s32 func_ov011_02143350(void) {
         data_ov011_02143ca8.h0 = 5;
         break;
     case 5:
-        if (func_0208f200() == 0) break;
+        if (Map_IsLoaded() == 0) break;
         if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 5) {
             func_02090234(0, 0, 0);
             func_0208fb68(5, 0);

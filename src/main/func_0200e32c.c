@@ -16,7 +16,7 @@ typedef struct {
 
 extern T data_02120a0c;
 extern s32 func_0200e008(void);
-extern void func_0200e610(u32);
+extern void PMi_SendPxiData(u32);
 
 u32 func_0200e32c(u32 a, u32 b, u32 c, u32 d)
 {
@@ -29,6 +29,6 @@ u32 func_0200e32c(u32 a, u32 b, u32 c, u32 d)
     data_02120a0c.f20 = d;
     data_02120a0c.r[a].a = 0;
     data_02120a0c.r[a].p = b;
-    func_0200e610(x | 0x3000000);
+    PMi_SendPxiData(x | 0x3000000);
     return 0;
 }

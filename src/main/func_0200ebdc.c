@@ -7,7 +7,7 @@ typedef struct { u32 a : 3; u32 p0 : 5; u32 b : 6; u32 p1 : 2; u32 c : 7; } Fc;
 typedef struct { u32 p0 : 7; u32 b7 : 1; u32 p1 : 7; u32 b15 : 1; u32 p2 : 7; u32 b23 : 1; } Fd;
 typedef struct { u16 lo : 4; u16 p0 : 2; u16 b6 : 1; } Fe;
 extern G data_02120a74;
-extern u32 func_0200f12c(u32);
+extern u32 RTC_ConvertBcdToBinary(u32);
 extern u32 func_0200f20c(u32 *);
 extern BOOL func_0200f1d4(void);
 void func_0200ebdc(u32 tag, u32 data, u32 err) {
@@ -35,29 +35,29 @@ void func_0200ebdc(u32 tag, u32 data, u32 err) {
         switch (data_02120a74.f18) {
         case 0: {
             u32 *p = data_02120a74.fc;
-            p[0] = func_0200f12c(((Fa *)0x027ffde8)->a);
-            p[1] = func_0200f12c(((Fa *)0x027ffde8)->b);
-            p[2] = func_0200f12c(((Fa *)0x027ffde8)->c);
+            p[0] = RTC_ConvertBcdToBinary(((Fa *)0x027ffde8)->a);
+            p[1] = RTC_ConvertBcdToBinary(((Fa *)0x027ffde8)->b);
+            p[2] = RTC_ConvertBcdToBinary(((Fa *)0x027ffde8)->c);
             p[3] = func_0200f20c(p);
             break;
         }
         case 1: {
             u32 *p = data_02120a74.fc;
-            p[0] = func_0200f12c(((Fb *)0x027ffdec)->a);
-            p[1] = func_0200f12c(((Fb *)0x027ffdec)->b);
-            p[2] = func_0200f12c(((Fb *)0x027ffdec)->c);
+            p[0] = RTC_ConvertBcdToBinary(((Fb *)0x027ffdec)->a);
+            p[1] = RTC_ConvertBcdToBinary(((Fb *)0x027ffdec)->b);
+            p[2] = RTC_ConvertBcdToBinary(((Fb *)0x027ffdec)->c);
             break;
         }
         case 2: {
             u32 *p = data_02120a74.fc;
-            p[0] = func_0200f12c(*(vu32 *)0x027ffde8 & 0xff);
-            p[1] = func_0200f12c(((Fa *)0x027ffde8)->b);
-            p[2] = func_0200f12c(((Fa *)0x027ffde8)->c);
+            p[0] = RTC_ConvertBcdToBinary(*(vu32 *)0x027ffde8 & 0xff);
+            p[1] = RTC_ConvertBcdToBinary(((Fa *)0x027ffde8)->b);
+            p[2] = RTC_ConvertBcdToBinary(((Fa *)0x027ffde8)->c);
             p[3] = func_0200f20c(p);
             p = (u32 *)data_02120a74.f10;
-            p[0] = func_0200f12c(((Fb *)0x027ffdec)->a);
-            p[1] = func_0200f12c(((Fb *)0x027ffdec)->b);
-            p[2] = func_0200f12c(((Fb *)0x027ffdec)->c);
+            p[0] = RTC_ConvertBcdToBinary(((Fb *)0x027ffdec)->a);
+            p[1] = RTC_ConvertBcdToBinary(((Fb *)0x027ffdec)->b);
+            p[2] = RTC_ConvertBcdToBinary(((Fb *)0x027ffdec)->c);
             break;
         }
         case 6: {
@@ -77,8 +77,8 @@ void func_0200ebdc(u32 tag, u32 data, u32 err) {
         case 8: {
             u32 *p = data_02120a74.fc;
             p[0] = ((Fc *)0x027ffdec)->a;
-            p[1] = func_0200f12c(((Fc *)0x027ffdec)->b);
-            p[2] = func_0200f12c(((Fc *)0x027ffdec)->c);
+            p[1] = RTC_ConvertBcdToBinary(((Fc *)0x027ffdec)->b);
+            p[2] = RTC_ConvertBcdToBinary(((Fc *)0x027ffdec)->c);
             p[3] = res;
             if (((Fd *)0x027ffdec)->b7) p[3] += 1;
             if (((Fd *)0x027ffdec)->b15) p[3] += 2;

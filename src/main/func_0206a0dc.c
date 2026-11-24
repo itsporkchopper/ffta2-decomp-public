@@ -1,12 +1,12 @@
 #include "types.h"
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void func_01ff9218(void *, const char *, ...);
-extern s32 func_020672ec(void);
+extern s32 Battle_GetContext(void);
 extern const char data_0211c5ac[];
 s32 func_0206a0dc(S *s)
 {
     s32 a;
     func_01ff9218(s, data_0211c5ac, &a);
-    s->f208 = (*(u32 *)(func_020672ec() + 0xc930) & 8) ? 1 : 0;
+    s->f208 = (*(u32 *)(Battle_GetContext() + 0xc930) & 8) ? 1 : 0;
     return 2;
 }

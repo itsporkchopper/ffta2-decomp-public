@@ -59,11 +59,11 @@ extern s32 func_020e501c(R *r, s32 v, O *o);
 extern void func_020e6130(O *o, u32 a, u32 b);
 extern void func_020e61d0(O *o, u16 v);
 extern void func_020e2948(O *o);
-extern s32 func_0205355c(s32 h);
+extern s32 Obj_GetStateById(s32 h);
 extern void func_020e2a80(O *o);
 extern void func_020e2a14(O *o);
 extern void func_020e1cc0(s32 h);
-extern void func_0205373c(s32 h);
+extern void Obj_RequestCloseById(s32 h);
 extern void func_0205361c(s32 *h);
 extern s32 func_020e5490(O *o);
 extern u32 Pad_GetPressed(void);
@@ -121,7 +121,7 @@ s32 func_020e2ae4(O *o, M *m)
         switch (o->fa3) {
         case 1:
             if (o->fa8_5) {
-                s = func_0205355c(o->fdc);
+                s = Obj_GetStateById(o->fdc);
                 if (s != 2 && s != 3) {
                     goto e1;
                 }
@@ -139,7 +139,7 @@ s32 func_020e2ae4(O *o, M *m)
             break;
         case 3:
             if (o->fdc != -1) {
-                s = func_0205355c(o->fdc);
+                s = Obj_GetStateById(o->fdc);
                 if (s != 5 && s != 6) {
                     goto e2;
                 }
@@ -165,7 +165,7 @@ s32 func_020e2ae4(O *o, M *m)
         break;
     case 2:
         if (o->fdc != -1) {
-            func_0205373c(o->fdc);
+            Obj_RequestCloseById(o->fdc);
             func_0205361c(&o->fdc);
             o->fdc = -1;
         }

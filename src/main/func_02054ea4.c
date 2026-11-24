@@ -4,7 +4,7 @@ typedef struct { u8 pad[8]; s32 id; u8 pad1[0x384 - 0xc]; s32 f384; } Obj;
 
 extern Obj *func_020544b4(void *p, s32 a, s32 b);
 extern s32 func_02085318(u8 *s, s32 z);
-extern s32 func_0204a954(s32 c);
+extern s32 Text_IsControlCode(s32 c);
 extern void func_02050438(Obj *o, Lst *l);
 
 s32 func_02054ea4(void *p, Lst *l)
@@ -22,7 +22,7 @@ body:
     goto icond;
 ibody:
     w = (u8)(w + func_02085318(str + j, z));
-    if (func_0204a954(str[j]) != 0) j++;
+    if (Text_IsControlCode(str[j]) != 0) j++;
     j++;
 icond:
     str = l->s[i];

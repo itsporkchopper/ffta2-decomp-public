@@ -4,13 +4,13 @@ typedef struct {
     s8 state;
     u8 pad[0x1f];
 } Ent;
-extern Ent data_0212622c[];
+extern Ent gFileEntries[];
 
 u32 func_0201fa04(void)
 {
     s32 i;
     Ent *e;
-    e = data_0212622c;
+    e = gFileEntries;
     i = 0x5f;
     goto cond;
 body:

@@ -20,7 +20,7 @@ typedef struct {
 } Req;
 
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_02084e74(s32, void *);
+extern void Msg_CopyRecord(s32, void *);
 extern s32 func_02085774(s32);
 extern s32 func_02054da8(void *, void *);
 extern void func_0205370c(s32);
@@ -30,7 +30,7 @@ s32 func_ov011_0213f1fc(s32 a, s32 *out, u32 f, u32 flags, u32 e) {
     u32 buf[4];
     s32 r;
     MI_CpuFill8(buf, 0, 0x10);
-    func_02084e74(a, buf);
+    Msg_CopyRecord(a, buf);
     if (out != 0) {
         *out = func_02085774(a) != 0;
     }

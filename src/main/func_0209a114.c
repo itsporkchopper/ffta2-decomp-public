@@ -20,7 +20,7 @@ extern u32 func_02093c1c(void);
 extern void func_02085078(u32 a, u32 b, u32 c, void *d);
 extern u32 func_02054da8(void *a, void *b);
 extern void func_0205370c();
-extern s32 func_0205355c(u32 a);
+extern s32 Obj_GetStateById(u32 a);
 extern void func_02053a58(u32 a);
 extern void func_0205361c(void *p);
 extern void func_020991a8(S *s);
@@ -72,7 +72,7 @@ void func_0209a114(S *s)
         break;
     }
     case 2:
-        switch (func_0205355c(o->f8)) {
+        switch (Obj_GetStateById(o->f8)) {
         case 5:
             func_02053a58(o->f8);
             func_020916d0();

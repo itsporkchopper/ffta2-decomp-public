@@ -1,6 +1,6 @@
 #include "types.h"
 extern struct { u8 p[0x30]; s32 f30; } *data_0212eea8;
-extern s32 func_0208f048(void);
+extern s32 Map_IsInitialized(void);
 extern s32 _s32_div_f(s32, s32);
 extern void G3i_OrthoW_(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_0208f56c(s32 a)
@@ -8,7 +8,7 @@ void func_0208f56c(s32 a)
     s32 d = 0x1000;
     s32 x, y;
     *(vu32 *)0x4000440 = 0;
-    if (func_0208f048() != 0) {
+    if (Map_IsInitialized() != 0) {
         if (data_0212eea8->f30 != 0) d = data_0212eea8->f30;
     }
     x = _s32_div_f(0xc0000, d);

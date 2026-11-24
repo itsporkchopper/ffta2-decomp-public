@@ -64,7 +64,7 @@ extern s32 func_0201d61c(void);
 extern void func_02053dd4(s32, R8 *);
 extern void func_020535b4(s32, s32, s32);
 extern void func_0205370c(s32);
-extern s32 func_0205355c(s32);
+extern s32 Obj_GetStateById(s32);
 extern void func_020538e0(s32);
 extern void func_02053924(s32);
 extern u32 func_02053a58(s32);
@@ -182,7 +182,7 @@ void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
     func_020535b4(h, 0, (s16)(u16)(0x58 - (rr.b6 / 2)));
     func_0205370c(h);
     i = 1;
-    tl1: if (func_0205355c(h) != 2) {
+    tl1: if (Obj_GetStateById(h) != 2) {
         self->fn(i);
         goto tl1;
     }
@@ -190,11 +190,11 @@ void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
     r5 = 0;
     i = 1;
     for (;;) {
-        if (func_0205355c(h) == 7) {
+        if (Obj_GetStateById(h) == 7) {
             r5 = 1;
             break;
         }
-        if (func_0205355c(h) == 9) break;
+        if (Obj_GetStateById(h) == 9) break;
         self->fn(i);
     }
     func_02053924(h);

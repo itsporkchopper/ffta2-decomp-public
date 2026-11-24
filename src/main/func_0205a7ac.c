@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { s32 x, y, z; } V;
-extern void *func_0205d820(void *o);
+extern void *UnitActor_GetUnit(void *o);
 extern u32 func_020b5424(void *o, s32 n);
 extern u32 func_020b4e18(void *o, s32 n);
 extern void func_0205d9f8(void *o, u8 *a, u8 *b);
@@ -19,7 +19,7 @@ extern void VEC_Subtract(V *a, V *b, V *out);
 extern void VEC_MultAdd(s32 t, V *dir, V *base, V *out);
 extern s32 FX_Div(s32 a, s32 b);
 extern void func_0205e984(void *o, u32 v);
-extern void func_0205e974(void *o, u32 v);
+extern void UnitActor_SetAlpha(void *o, u32 v);
 extern BOOL func_0205a4c4(void *o);
 extern void func_020a2b0c(s32 n);
 extern s32 func_020b6140(void *o, s32 n);
@@ -60,11 +60,11 @@ void func_0205a7ac(Ctx *c)
 
 
     s->obj->ff4 |= 0x80;
-    t = func_020b5424(func_0205d820(s->obj), 0x45);
+    t = func_020b5424(UnitActor_GetUnit(s->obj), 0x45);
     func_0205d9f8(s->obj, &b11, &b10);
     r4 = func_020475bc((s8)(s->x - b11), (s8)(s->y - b10));
     r7 = func_02064510(r4, func_02064d9c(s->obj));
-    r4 = func_02062464(func_0205d820(s->obj));
+    r4 = func_02062464(UnitActor_GetUnit(s->obj));
     func_02059be4(s->a, s->obj, r4, func_02064d9c(s->obj), (r7 | 0x82) & 0xff, 0, 1);
     rx = (s16)(s->x * 32 + 16);
     ry = (s16)(s->y * 32 + 16);
@@ -108,7 +108,7 @@ lc:
     r8 = s->obj->z << 12;
     if (s->m < 0) {
         r9 = r8 - (r6 << 12);
-        func_020a2b0c(func_020b6140(func_0205d820(s->obj), 0x7d));
+        func_020a2b0c(func_020b6140(UnitActor_GetUnit(s->obj), 0x7d));
 l1:
         z = r8 >> 12;
         if (r6 < z) {
@@ -122,7 +122,7 @@ l1:
             r4 = v >> 12;
             func_0205e984(s->obj, (u16)(r4 | (r4 << 5) | (r4 << 10)));
             if (r4 < 8) r4 = 8;
-            func_0205e974(s->obj, r4 & 0xff);
+            UnitActor_SetAlpha(s->obj, r4 & 0xff);
             c->yield(1);
             goto l1;
         }
@@ -142,10 +142,10 @@ l2:
     s->obj->z = func_02042924(s->obj->x, s->obj->y, (void *)t);
     r4 = s->m;
     if (r4 == 0 && s->fn == 0) goto ac00;
-    if (s->fn == 0) func_0206ee84(func_0205d820(s->obj), r4, 0, 0);
+    if (s->fn == 0) func_0206ee84(UnitActor_GetUnit(s->obj), r4, 0, 0);
     func_02059264(s->obj, 0);
     func_020a2b0c(0x12);
-    r4 = func_020623ec(func_0205d820(s->obj));
+    r4 = func_020623ec(UnitActor_GetUnit(s->obj));
     func_02059be4(s->a, s->obj, r4, func_02064d9c(s->obj), 2, 0, 1);
     func_02059b60(s->a, s->obj, 1);
     goto end;
@@ -193,11 +193,11 @@ l4:
 w3:
     if (func_0205a4c4(s->obj) == 0) { c->yield(r4); goto w3; }
 end:
-    if (s->fn != 0) s->fn(func_0205d820(s->obj), s->f10, c);
+    if (s->fn != 0) s->fn(UnitActor_GetUnit(s->obj), s->f10, c);
     s->obj->z = func_02042924(s->obj->x, s->obj->y, (void *)t);
     if (s->m < 0) {
         func_02059694(s->obj, 0);
-        func_0206edd0(0xe, h, func_020b4e18(func_0205d820(s->obj), 2) & 0xff);
+        func_0206edd0(0xe, h, func_020b4e18(UnitActor_GetUnit(s->obj), 2) & 0xff);
     }
     r4 = 1;
     w4:

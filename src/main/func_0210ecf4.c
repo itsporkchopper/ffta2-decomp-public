@@ -8,7 +8,7 @@ extern G data_02132bc4[];
 extern G6 data_02132634[];
 extern u32 data_021326d4;
 
-extern void func_020883f4(u32 a, s32 b, u32 c);
+extern void Bg_SetSubScroll(u32 a, s32 b, u32 c);
 extern u32 Pad_GetPressed(void);
 extern void func_02111568(void);
 extern void func_02111504(void);
@@ -22,7 +22,7 @@ void func_0210ecf4(void)
     u32 one;
     switch (data_02132bc4[0].f8) {
     case 0:
-        func_020883f4(3, 0x7e - data_02132bc4[0].fc, 1);
+        Bg_SetSubScroll(3, 0x7e - data_02132bc4[0].fc, 1);
         return;
     case 1:
         data_02132bc4[0].fc = data_02132bc4[0].fc + data_02132bc4[0].f12;
@@ -33,7 +33,7 @@ void func_0210ecf4(void)
             data_02132bc4[0].f12 = 0;
             data_02132bc4[0].f8 = 2;
         }
-        func_020883f4(3, 0x7e - data_02132bc4[0].fc, 1);
+        Bg_SetSubScroll(3, 0x7e - data_02132bc4[0].fc, 1);
         return;
     case 2:
         if (data_02132bc4[0].f0 != 4) return;
@@ -55,7 +55,7 @@ void func_0210ecf4(void)
         } else {
             if (data_021326d4 == 2) data_021326d4 = 0;
         }
-        func_020883f4(3, 0x7e - data_02132bc4[0].fc, 1);
+        Bg_SetSubScroll(3, 0x7e - data_02132bc4[0].fc, 1);
         return;
     case 4:
         one = 1;
@@ -71,7 +71,7 @@ void func_0210ecf4(void)
         } else {
             if (data_021326d4 == 2 && data_02132bc4[0].f4 != 2) data_021326d4 = 0;
         }
-        func_020883f4(3, 0x7e - data_02132bc4[0].fc, 1);
+        Bg_SetSubScroll(3, 0x7e - data_02132bc4[0].fc, 1);
         return;
     }
 }

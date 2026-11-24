@@ -8,15 +8,15 @@ typedef struct {
 extern u32 func_02091a8c(void);
 extern s32 func_0204bb00(u16 a, u32 b);
 extern u32 func_02085774(u16 a);
-extern void func_02084e74(u16 a, void *b);
+extern void Msg_CopyRecord(u16 a, void *b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_02054da8(A *a, void *b);
 extern void func_0205370c(u32 h);
-extern u32 func_0205355c(u32 h);
+extern u32 Obj_GetStateById(u32 h);
 extern void func_0203b700(s32 a);
 extern u32 func_02053a58(u32 h);
 extern void func_0205361c(u32 *h);
-extern void func_0205373c(u32 h);
+extern void Obj_RequestCloseById(u32 h);
 extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern void func_0204bce8(u32 a);
@@ -36,7 +36,7 @@ u32 func_02049b38(u32 a, s32 b, O *o)
         k = 0;
     }
     w = func_02085774((u16)a);
-    func_02084e74((u16)a, B);
+    Msg_CopyRecord((u16)a, B);
     MI_CpuFill8(&x, 0, 0x24);
     x.f18 = 0;
     x.f1c = 1;
@@ -50,12 +50,12 @@ u32 func_02049b38(u32 a, s32 b, O *o)
     x.b0 = (b >= 0);
     h = func_02054da8(&x, B);
     func_0205370c(h);
-    do { o->f(1); } while (func_0205355c(h) != 3);
+    do { o->f(1); } while (Obj_GetStateById(h) != 3);
     func_0203b700(b);
     r = 1;
     for (;;) {
         o->f(1);
-        s = func_0205355c(h);
+        s = Obj_GetStateById(h);
         if (w == 0) {
             t = Pad_GetPressed();
             if (func_020ca450() & 2) t = 1;
@@ -70,9 +70,9 @@ u32 func_02049b38(u32 a, s32 b, O *o)
         r = 0xfe;
     } else {
         r = 0xff;
-        func_0205373c(h);
+        Obj_RequestCloseById(h);
     }
-    do { o->f(1); } while (func_0205355c(h) != 5);
+    do { o->f(1); } while (Obj_GetStateById(h) != 5);
     o->f(1);
     func_0205361c(&h);
     o->f(1);

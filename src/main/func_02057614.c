@@ -11,7 +11,7 @@ typedef struct {
     u8 pad934[2];
     u8 f936;
 } G;
-extern G *func_020672ec(void);
+extern G *Battle_GetContext(void);
 extern s32 func_0206dd80(void);
 extern s32 func_02043738(void *p);
 extern void func_02047850(void);
@@ -36,20 +36,20 @@ extern void func_0203f180(void *p);
 extern void func_02066280(void *p);
 extern const u8 data_0211c434[], data_0211c438[], data_0211c43c[];
 
-#define F(off) (*(s16 *)((u8 *)func_020672ec() + (off)))
-#define U32(off) (*(u32 *)((u8 *)func_020672ec() + (off)))
-#define PTR(off) ((void *)((u8 *)func_020672ec() + (off)))
+#define F(off) (*(s16 *)((u8 *)Battle_GetContext() + (off)))
+#define U32(off) (*(u32 *)((u8 *)Battle_GetContext() + (off)))
+#define PTR(off) ((void *)((u8 *)Battle_GetContext() + (off)))
 
 void func_02057614(void)
 {
     s16 x8, x6, x4;
     s32 e, r4, r6, r5, r7;
-    if (func_020672ec() == 0) return;
+    if (Battle_GetContext() == 0) return;
     if (func_0206dd80() != 0) {
-        if (func_02043738(PTR(0xc594)) != 0) func_020672ec()->f936 = 0;
+        if (func_02043738(PTR(0xc594)) != 0) Battle_GetContext()->f936 = 0;
     }
     func_02047850();
-    if (func_020672ec()->f930 & 2) {
+    if (Battle_GetContext()->f930 & 2) {
         if (func_020a0788() != 0) {
             func_020a06a0(&x8, &x6, &x4);
             func_02092234(&x8, &x6, &x4, x8 & 0xff, x4 & 0xff);
@@ -59,37 +59,37 @@ void func_02057614(void)
         if (e == 0 || e == 6) {
             func_020e08d4(F(0xc938));
         } else {
-            G *g = func_020672ec();
+            G *g = Battle_GetContext();
             if (*(s16 *)((u8 *)g + 0xc93a) != F(0xc938)) func_020e0950(F(0xc938));
         }
         {
-            G *g = func_020672ec();
+            G *g = Battle_GetContext();
             *(s16 *)((u8 *)g + 0xc93a) = F(0xc938);
         }
     }
-    if (*((u8 *)func_020672ec() + 0xc464) == 1) func_020575c8(PTR(0x9db8));
+    if (*((u8 *)Battle_GetContext() + 0xc464) == 1) func_020575c8(PTR(0x9db8));
     func_020440a0();
     if (U32(0xc920) != 0) func_02047f5c(U32(0xc920));
-    func_0203cc98(func_020672ec());
-    func_0203d0f0(func_020672ec());
+    func_0203cc98(Battle_GetContext());
+    func_0203d0f0(Battle_GetContext());
     func_02064a48(PTR(0x9db8));
-    if (func_020672ec()->f930 & 1) {
-        func_0203a94c(func_020672ec()->f910, data_0211c434);
-        r4 = func_0203a9c4(func_020672ec()->f910, 4, 1);
-        func_0203a94c(func_020672ec()->f910, data_0211c438);
-        r6 = func_0203a9c4(func_020672ec()->f910, 6, 1);
-        r7 = (func_020672ec()->f930 & 0x10) ? 1 : 0;
+    if (Battle_GetContext()->f930 & 1) {
+        func_0203a94c(Battle_GetContext()->f910, data_0211c434);
+        r4 = func_0203a9c4(Battle_GetContext()->f910, 4, 1);
+        func_0203a94c(Battle_GetContext()->f910, data_0211c438);
+        r6 = func_0203a9c4(Battle_GetContext()->f910, 6, 1);
+        r7 = (Battle_GetContext()->f930 & 0x10) ? 1 : 0;
         {
-            G *g = func_020672ec();
-            r5 = func_02061bdc((u8 *)g + 0x9db8, r4, r6, func_020672ec()->f914, r7);
+            G *g = Battle_GetContext();
+            r5 = func_02061bdc((u8 *)g + 0x9db8, r4, r6, Battle_GetContext()->f914, r7);
         }
         {
-            G *g = func_020672ec();
+            G *g = Battle_GetContext();
             g->f930 &= ~0x10;
         }
         if (r5 != r4) {
-            func_0203a94c(func_020672ec()->f910, data_0211c43c, r5);
-            func_0203a9c4(func_020672ec()->f910, 5, 1);
+            func_0203a94c(Battle_GetContext()->f910, data_0211c43c, r5);
+            func_0203a9c4(Battle_GetContext()->f910, 5, 1);
         }
     }
     func_0205e280(PTR(0x9db8));

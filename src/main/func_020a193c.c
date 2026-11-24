@@ -1,9 +1,9 @@
 #include "types.h"
 typedef struct { u32 a, b, c, d, e; } E;
 extern E data_0212f12c[];
-extern u32 func_0201f53c(void);
+extern u32 Scene_GetCurrentId(void);
 u32 func_020a193c(s32 i, u32 off) {
-    if (func_0201f53c() == 9 && i == 1) {
+    if (Scene_GetCurrentId() == 9 && i == 1) {
         i = 8;
     }
     switch (i) {

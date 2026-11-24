@@ -19,7 +19,7 @@ typedef struct {
 extern void func_02041a68(S *s);
 extern void MI_CpuCopy8(u8 *src, void *dst, u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void *func_02030214(u32 n, u32 b);
+extern void *Mem_AllocByCategory(u32 n, u32 b);
 extern void *Mem_AllocSigned(s32 a, u32 n);
 extern s32 func_020a1768(s32 a, u32 n);
 extern void func_020835f8(s32 a, s32 b, u8 *c, u32 d);
@@ -41,7 +41,7 @@ u8 *func_02041af8(S *s, u8 *p)
     func_02041a68(s);
     MI_CpuCopy8(p, &s->f10, 1);
     c = p + 1;
-    s->f14 = func_02030214(s->f10 << 3, 0);
+    s->f14 = Mem_AllocByCategory(s->f10 << 3, 0);
     MI_CpuFill8(s->f14, 0, s->f10 << 3);
     i = 0;
     ten = 10;
@@ -53,7 +53,7 @@ ibody:
         MI_CpuCopy8(c, e, 1);
         c++;
         {
-            u8 *q = func_02030214(*((u8 *)base + (i << 3)) << 4, 0);
+            u8 *q = Mem_AllocByCategory(*((u8 *)base + (i << 3)) << 4, 0);
             e->f4 = q;
             MI_CpuFill8(q, 0, *((u8 *)base + (i << 3)) << 4);
         }

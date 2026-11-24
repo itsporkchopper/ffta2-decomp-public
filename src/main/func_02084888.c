@@ -1,7 +1,7 @@
 #include "types.h"
-extern s32 func_02084844();
-extern s32 func_0208481c();
+extern s32 MsgGroup_FindIndex();
+extern s32 MsgGroup_GetNumber();
 s32 func_02084888()
 {
-    return func_0208481c(func_02084844());
+    return MsgGroup_GetNumber(MsgGroup_FindIndex());
 }

@@ -41,7 +41,7 @@ typedef struct S {
 } S;
 
 extern s32 func_0205f014(void *, O *, s32, u8, s32, s32, s32);
-extern void func_0205e974(O *, u8);
+extern void UnitActor_SetAlpha(O *, u8);
 extern void *List_Remove(void *, void *);
 extern void Mem_Free(void *);
 
@@ -68,7 +68,7 @@ c1:
     i = 0;
     goto c2;
 b2:
-    func_0205e974(a->f8, (6 - i) * 31 / 6);
+    UnitActor_SetAlpha(a->f8, (6 - i) * 31 / 6);
     a->f8->f32 += 5;
     a->f4->f30 = (s16)v1.x + (i * (gx - (s16)v1.x)) / 6;
     a->f4->f34 = (s16)v1.z + (i * (gz - (s16)v1.z)) / 6;
@@ -78,7 +78,7 @@ c2:
     if (i < 6) goto b2;
     a->f4->f30 = gx;
     a->f4->f34 = gz;
-    func_0205e974(a->f8, 0);
+    UnitActor_SetAlpha(a->f8, 0);
     *(V *)&a->f8->f30 = a->v;
     goto c3;
 b3:
@@ -88,14 +88,14 @@ c3:
     i = 0;
     goto c4;
 b4:
-    func_0205e974(a->f8, i * 31 / 6);
+    UnitActor_SetAlpha(a->f8, i * 31 / 6);
     a->f8->f32 = (s16)a->v.y + ((6 - i) * 32) / 6;
     self->fc(1);
     i++;
 c4:
     if (i < 6) goto b4;
     a->f8->f32 = (s16)a->v.y;
-    func_0205e974(a->f8, 0x1f);
+    UnitActor_SetAlpha(a->f8, 0x1f);
     goto c5;
 b5:
     self->fc(1);

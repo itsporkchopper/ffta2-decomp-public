@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x14]; s32 f14; } H;
 extern H data_02130174;
 typedef struct { u32 f0; void *k; u32 f8; u32 fc; } S;
 extern u32 func_020a5bb4(void *k);
-extern void func_020835a4(s32 a, u32 b, void *c, u32 d);
+extern void TransferQueue_Push(s32 a, u32 b, void *c, u32 d);
 extern s32 func_020836e8(void *a, u32 b);
 
 s32 func_020a5c70(S *s)

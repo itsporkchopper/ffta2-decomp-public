@@ -20,7 +20,7 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern H *func_020cb068(u32);
 extern u32 func_020b5424(u32, u32);
 extern u32 func_0205d774(u32, u32);
-extern s32 func_020635d0(u32, u32);
+extern s32 Unit_TestFlag(u32, u32);
 extern s32 func_02070acc(void *, void *);
 extern u32 func_020709b0(void *, s32);
 extern u32 func_020669c4(u32);
@@ -55,7 +55,7 @@ void func_02082f30(u32 self, Sf *out_, u32 r7_, u8 *r6_, s32 n, u16 h)
 body:
     r4 = func_0205d774(r6[i * 2], (r6 + i * 2)[1]);
     if (r4 == 0) goto next;
-    if (func_020635d0(r4, 0x14) == 0) goto next;
+    if (Unit_TestFlag(r4, 0x14) == 0) goto next;
     r10 = (r6 + i * 2)[1];
     r9 = r6[i * 2];
     MI_CpuFill8(&l, 0, 0x1c);

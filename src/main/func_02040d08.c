@@ -11,7 +11,7 @@ typedef struct {
 } S;
 
 extern s32 func_020a1768(s32 a, u32 n);
-extern void func_020835a4(s32 a, s32 b, u32 c, u32 d);
+extern void TransferQueue_Push(s32 a, s32 b, u32 c, u32 d);
 extern u32 data_02128fa4;
 
 s32 func_02040d08(S *s)
@@ -32,6 +32,6 @@ s32 func_02040d08(S *s)
             break;
         }
     }
-    func_020835a4(14, s->f1c, s->f18, s->f14);
+    TransferQueue_Push(14, s->f1c, s->f18, s->f14);
     return 1;
 }

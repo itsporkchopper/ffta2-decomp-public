@@ -5,7 +5,7 @@ extern u32 func_020046d0();
 extern u32 G2S_GetBG2ScrPtr();
 extern u32 G2S_GetBG3ScrPtr();
 extern void MI_CpuFill8(u32 a, u32 b, u32 c);
-extern void func_02030454(u8 *p);
+extern void Mem_FreeAny(u8 *p);
 extern void func_021144c8(u32 a, u8 *p);
 extern void Mem_FreeThunk(u8 *p);
 void func_021025a8(O *o, u32 a, s32 c)
@@ -33,7 +33,7 @@ void func_021025a8(O *o, u32 a, s32 c)
     }
     if (o->f18 != 0) {
         if (o->b == 1) {
-            func_02030454(o->f18);
+            Mem_FreeAny(o->f18);
         } else if (o->c == 1) {
             func_021144c8(4, o->f18);
         } else {

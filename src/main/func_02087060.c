@@ -52,9 +52,9 @@ extern U data_0212edd8;
 extern u8 data_0212eb54[];
 extern struct { u8 pad[0xb4]; u16 hb4; } data_0212ed3c;
 
-extern u8 *func_020672ec(void);
-extern void func_02030454(void *p);
-extern void *func_02030214(u32 n, u32 z);
+extern u8 *Battle_GetContext(void);
+extern void Mem_FreeAny(void *p);
+extern void *Mem_AllocByCategory(u32 n, u32 z);
 extern u32 func_020a2804(u32 id);
 extern s32 func_020859f0(s32 a, s32 b, s32 c);
 extern u16 func_02085a18(s32 y, s32 u, s32 v, u8 *ro, u8 *go, u8 *bo);
@@ -73,17 +73,17 @@ extern u16 *func_020d62c4(void *a);
 
 
 #define FREE5(t) { \
-    if ((t)->pal != 0) func_02030454((t)->pal); \
-    if ((t)->out != 0) func_02030454((t)->out); \
-    if ((t)->r != 0) func_02030454((t)->r); \
-    if ((t)->g != 0) func_02030454((t)->g); \
-    if ((t)->b != 0) func_02030454((t)->b); \
+    if ((t)->pal != 0) Mem_FreeAny((t)->pal); \
+    if ((t)->out != 0) Mem_FreeAny((t)->out); \
+    if ((t)->r != 0) Mem_FreeAny((t)->r); \
+    if ((t)->g != 0) Mem_FreeAny((t)->g); \
+    if ((t)->b != 0) Mem_FreeAny((t)->b); \
 }
 #define ALLOC4(t) { \
-    (t)->out = func_02030214((t)->n, 0); \
-    (t)->r = func_02030214(((t)->n >> 1) << 2, 0); \
-    (t)->g = func_02030214(((t)->n >> 1) << 2, 0); \
-    (t)->b = func_02030214(((t)->n >> 1) << 2, 0); \
+    (t)->out = Mem_AllocByCategory((t)->n, 0); \
+    (t)->r = Mem_AllocByCategory(((t)->n >> 1) << 2, 0); \
+    (t)->g = Mem_AllocByCategory(((t)->n >> 1) << 2, 0); \
+    (t)->b = Mem_AllocByCategory(((t)->n >> 1) << 2, 0); \
 }
 
 /* Locals are deliberately shared across unrelated roles (one counter j0 for every
@@ -154,14 +154,14 @@ s32 func_02087060(A *a0)
         cd2:
             if (j0 < 2) goto bd2;
             t = (T *)&data_0212edd8;
-            if (((U *)t)->pal != 0) func_02030454(((U *)t)->pal);
-            if (((U *)t)->r != 0) func_02030454(((U *)t)->r);
-            if (((U *)t)->g != 0) func_02030454(((U *)t)->g);
-            if (((U *)t)->b != 0) func_02030454(((U *)t)->b);
+            if (((U *)t)->pal != 0) Mem_FreeAny(((U *)t)->pal);
+            if (((U *)t)->r != 0) Mem_FreeAny(((U *)t)->r);
+            if (((U *)t)->g != 0) Mem_FreeAny(((U *)t)->g);
+            if (((U *)t)->b != 0) Mem_FreeAny(((U *)t)->b);
             MI_CpuFill8(data_0212eb54, 0, 0x2a8);
             data_0212eb3c.f2bc = -1;
         }
-        s = func_020672ec();
+        s = Battle_GetContext();
         node1 = *(Nd **)(s + 0xc358);
         data_0212eb3c.n = 0;
         goto wc;
@@ -177,7 +177,7 @@ s32 func_02087060(A *a0)
         t = &data_0212eb58[j0];
         t->n = func_0205eb7c(s + 0x1b8 + 0x9c00, node1, &x);
         t->id = func_0205ebfc(node1);
-        t->pal = func_02030214(t->n, 0);
+        t->pal = Mem_AllocByCategory(t->n, 0);
         func_0208364c(0x24, t->pal, func_020a2804(t->id), t->n);
         ALLOC4(t)
         func_0205ec60(node1, 0);
@@ -187,7 +187,7 @@ s32 func_02087060(A *a0)
         if (j0 < data_0212eb3c.n) goto bd3;
         t = &data_0212ed98[0];
         func_02090a4c(&t->id, t);
-        func_0208364c(0x24, t->pal = func_02030214(t->n, 0), t->id + 0x6894000, t->n);
+        func_0208364c(0x24, t->pal = Mem_AllocByCategory(t->n, 0), t->id + 0x6894000, t->n);
         ALLOC4(t)
         if (func_020d6320() != 0) {
             sz = 0x40;
@@ -196,16 +196,16 @@ s32 func_02087060(A *a0)
             e = func_020a370c(buf);
             t->id = func_020a37dc(e, 0);
             t->n = *(u16 *)(e + 0x12);
-            func_0208364c(0x24, t->pal = func_02030214(t->n, 0), t->id + 0x6894000, t->n);
+            func_0208364c(0x24, t->pal = Mem_AllocByCategory(t->n, 0), t->id + 0x6894000, t->n);
             ALLOC4(t)
         }
         un = &data_0212edd8;
         un->out = func_020d62c4(&un->n);
-        un->pal = func_02030214(un->n * 2, 0);
+        un->pal = Mem_AllocByCategory(un->n * 2, 0);
         MI_CpuCopy8(un->out, un->pal, un->n * 2);
-        un->r = func_02030214(un->n * 4, 0);
-        un->g = func_02030214(un->n * 4, 0);
-        un->b = func_02030214(un->n * 4, 0);
+        un->r = Mem_AllocByCategory(un->n * 4, 0);
+        un->g = Mem_AllocByCategory(un->n * 4, 0);
+        un->b = Mem_AllocByCategory(un->n * 4, 0);
         j0 = 0;
         goto cd4;
     bd4:
@@ -227,7 +227,7 @@ s32 func_02087060(A *a0)
         if (data_0212eb3c.b7 == 0) {
             return 0;
         }
-        node0 = *(Nd **)(func_020672ec() + 0xc358);
+        node0 = *(Nd **)(Battle_GetContext() + 0xc358);
         j0 = 0;
         goto cd6;
     bd6:

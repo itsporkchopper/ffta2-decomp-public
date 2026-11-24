@@ -4,14 +4,14 @@ typedef struct {
     u32 (*f3ddc)(void);
 } C;
 extern u8 data_0211c0bc[];
-extern u32 func_0201fe38(void *p);
-extern u32 func_0201fea0(u32 h);
-extern void func_0201ff60(u32 a, u32 b, u32 c);
+extern u32 FileEntry_Open(void *p);
+extern u32 FileEntry_GetSize(u32 h);
+extern void FileEntry_StartRead(u32 a, u32 b, u32 c);
 void func_0203c9ac(C *p, u32 *out)
 {
     u32 r;
-    out[0] = func_0201fe38(data_0211c0bc);
-    r = func_0201fea0(out[0]);
+    out[0] = FileEntry_Open(data_0211c0bc);
+    r = FileEntry_GetSize(out[0]);
     out[1] = p->f3ddc();
-    func_0201ff60(out[0], out[1], r);
+    FileEntry_StartRead(out[0], out[1], r);
 }

@@ -3,9 +3,9 @@
 typedef struct { u8 pad0[4]; u8 *f4; u8 pad[0x14]; u8 *f1c; } G;
 extern G data_0212e4b0;
 
-extern s32 func_0204a954(s32);
+extern s32 Text_IsControlCode(s32);
 extern s32 func_0204a9a0(u8 *);
-extern s32 func_0204a984(s32);
+extern s32 Text_GetControlCode(s32);
 extern s32 func_020fa2ac(s32, s32);
 extern s32 func_02085414(s32, s32);
 extern s32 func_0204ba74(s32);
@@ -19,9 +19,9 @@ s32 func_02085318(u8 *p)
     if (p == 0) {
         return 0;
     }
-    if (func_0204a954(r4) != 0) {
+    if (Text_IsControlCode(r4) != 0) {
         r4 = func_0204a9a0(p);
-        switch (func_0204a984(*p) - 10) {
+        switch (Text_GetControlCode(*p) - 10) {
         case 0:
             return func_02085414(func_020fa2ac(r4, 0), 0);
         case 2:

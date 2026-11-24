@@ -3,12 +3,12 @@ typedef struct { u16 a; } H;
 typedef struct { u16 p0, p1, a; } H2;
 extern H2 *func_020e8cb4(H *h, u32 i);
 extern u32 func_020e8c10(void *h);
-extern void func_020835a4(u32 a, u32 b, void *c, u32 d);
+extern void TransferQueue_Push(u32 a, u32 b, void *c, u32 d);
 void *func_020e8bd4(H *h, u32 i, u32 b)
 {
     u8 *p = (u8 *)h + h->a * 16;
     H2 *q = func_020e8cb4(h, i);
     p += q->a * 16;
-    func_020835a4(0, b, p, func_020e8c10(q));
+    TransferQueue_Push(0, b, p, func_020e8c10(q));
     return p;
 }

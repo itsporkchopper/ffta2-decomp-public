@@ -14,7 +14,7 @@ extern void func_0204a2bc(u32, u32, u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020278d8(void *);
 extern void func_020304dc(u32, u32);
-extern void func_02030454(u32);
+extern void Mem_FreeAny(u32);
 extern void func_02021f40(void);
 
 void func_02021af4(void)
@@ -31,6 +31,6 @@ void func_02021af4(void)
     b.h4 = 0;
     func_020278d8(&b);
     func_020304dc(r4, r5);
-    func_02030454(r4);
+    Mem_FreeAny(r4);
     func_02021f40();
 }

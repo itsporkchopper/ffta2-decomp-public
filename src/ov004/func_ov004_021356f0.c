@@ -25,7 +25,7 @@ typedef struct {
     u32 f5 : 1;
 } T;
 
-extern void func_02084e74(u16 a, U *u);
+extern void Msg_CopyRecord(u16 a, U *u);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 func_02054da8(T *t, U *u);
 extern void func_02054f48(u32 h, s32 v);
@@ -40,7 +40,7 @@ void func_ov004_021356f0(void *self, s32 id, s32 c)
     u32 h;
     s32 k;
 
-    func_02084e74((u16)id, &u);
+    Msg_CopyRecord((u16)id, &u);
     MI_CpuFill8(&t, 0, 0x24);
     t.a = 1;
     t.c = 0;

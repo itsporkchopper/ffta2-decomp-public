@@ -17,11 +17,11 @@ typedef struct {
     u32 b3 : 1;
 } St;
 
-extern void func_02084e74(u32, void *);
+extern void Msg_CopyRecord(u32, void *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_02054da8(St *, void *);
 extern void func_0205370c(void);
-extern s32 func_0205355c(s32);
+extern s32 Obj_GetStateById(s32);
 extern void Pad_ClearPressed(void);
 extern s32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
@@ -41,7 +41,7 @@ void func_02112b20(u8 *o, s32 id, s16 v)
     W w;
     s32 r;
 
-    func_02084e74((u16)id, w.buf);
+    Msg_CopyRecord((u16)id, w.buf);
     MI_CpuFill8(&w.st, 0, 0x24);
     w.st.f0 = 1;
     w.st.b3 = 1;
@@ -61,7 +61,7 @@ void func_02112b20(u8 *o, s32 id, s16 v)
     w.h = func_02054da8(&w.st, w.buf);
     func_0205370c();
     for (;;) {
-        if (func_0205355c(w.h) == 2) break;
+        if (Obj_GetStateById(w.h) == 2) break;
         (*(void (**)(s32))(o + 0xc))(1);
     }
     Pad_ClearPressed();

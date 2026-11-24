@@ -5,7 +5,7 @@ typedef struct {
     u8 pad3[0x18]; u32 arr[8]; u32 f80; u32 f84;
 } Q;
 typedef struct { u8 pad[0x208]; u32 f208; u8 pad2[0xc4]; Q *q; } S;
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern u32 func_0206f264(void);
 extern s32 func_020cceb0(void);
 extern void func_01ff9218(void *, const char *, ...);
@@ -85,7 +85,7 @@ s32 func_02070224(S *self, s32 msg)
             if (b12 == 0) {
                 self->f208 = q->f44 & (1 << c12);
             } else {
-                self->f208 = (*(u32 *)(func_020672ec() + 0xc930) & 0x20000000) != 0;
+                self->f208 = (*(u32 *)(Battle_GetContext() + 0xc930) & 0x20000000) != 0;
             }
             break;
         }

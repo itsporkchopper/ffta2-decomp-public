@@ -22,9 +22,9 @@ extern s32 func_0206deac(void *);
 extern void func_020250a8(void *, s32);
 extern void func_0202443c(void *);
 extern s32 func_020496a4(s32);
-extern s32 func_020672ec(void);
+extern s32 Battle_GetContext(void);
 extern s32 func_020643e8(s32);
-extern s32 func_020643cc(s32, void *);
+extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
 extern s32 func_0206ef30(void);
 extern s32 func_0205d368(void *, void *, s32, s32);
 extern s32 func_020fae00(void *, s32, s32);
@@ -69,15 +69,15 @@ b0:
 l1:
     t->f0c(1);
     if (func_020496a4(h) == 0) goto l1;
-    if (func_020672ec() == 0) {
+    if (Battle_GetContext() == 0) {
         v = 1;
     } else {
-        v = func_020643e8(func_020672ec() + 0x9db8);
+        v = func_020643e8(Battle_GetContext() + 0x9db8);
     }
     if (v == 0) goto l1;
 l2:
     t->f0c(1);
-    if (func_020643cc(func_020672ec() + 0x9db8, n->f10) == 0) goto l2;
+    if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, n->f10) == 0) goto l2;
     if (func_0206ef30() == 0) goto l2;
     n = func_0207b9a0(list, n);
 c0:

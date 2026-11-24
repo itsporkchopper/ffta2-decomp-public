@@ -5,7 +5,7 @@ typedef struct G { u8 pad[0x34]; void *h; } G;
 extern G *data_ov005_02138dc0;
 extern s32 func_ov005_02136934(void);
 extern void *func_ov005_021344ec(G *, s32, s32);
-extern s32 func_0205355c(void *);
+extern s32 Obj_GetStateById(void *);
 extern void Pad_ClearPressed(void);
 extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
@@ -23,7 +23,7 @@ s32 func_ov005_021369cc(C *c, s32 a)
     void *p;
     data_ov005_02138dc0->h = func_ov005_021344ec(data_ov005_02138dc0, func_ov005_02136934(), 1);
 w1:
-    if (func_0205355c(data_ov005_02138dc0->h) != 3) {
+    if (Obj_GetStateById(data_ov005_02138dc0->h) != 3) {
         c->cb(1);
         goto w1;
     }
@@ -44,7 +44,7 @@ w1:
     }
     p = func_ov005_0213402c(a);
 w2:
-    if (func_0205355c(p) != 3) {
+    if (Obj_GetStateById(p) != 3) {
         c->cb(1);
         goto w2;
     }

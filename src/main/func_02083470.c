@@ -6,7 +6,7 @@ extern void func_01ff94dc(En *);
 extern s32 func_01ff92cc(Buf *);
 extern En *func_01ff9580(Buf *);
 extern void func_01ff9534(Buf *);
-extern void func_02030454(u32);
+extern void Mem_FreeAny(u32);
 BOOL func_02083470(Buf *buf, u32 id, u32 c, u32 d, u32 e, u32 f)
 {
     if (e == 0) return 0;
@@ -17,7 +17,7 @@ BOOL func_02083470(Buf *buf, u32 id, u32 c, u32 d, u32 e, u32 f)
         l.c = e;
         l.id = (u8)id;
         func_01ff94dc(&l);
-        if (f != 0) func_02030454(d);
+        if (f != 0) Mem_FreeAny(d);
         return 1;
     } else {
         En *t;
@@ -32,7 +32,7 @@ BOOL func_02083470(Buf *buf, u32 id, u32 c, u32 d, u32 e, u32 f)
             buf->f800 = buf->f800 + t->c;
             return 1;
         }
-        if (f != 0) func_02030454(d);
+        if (f != 0) Mem_FreeAny(d);
         return 0;
     }
 }

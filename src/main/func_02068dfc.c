@@ -2,8 +2,8 @@
 typedef struct { u8 pad[0xc0]; void *f0c0; } H;
 extern const char data_0211c508[];
 extern void func_01ff9218(void *, const char *, ...);
-extern u8 *func_020672ec(void);
-extern H *func_0205d828(u8 *a, s32 b);
+extern u8 *Battle_GetContext(void);
+extern H *UnitActor_FindByUnit(u8 *a, s32 b);
 extern void func_02090140(u8 *a, u8 *b);
 extern void *func_02092664(u8 a, u8 b);
 extern void func_020926cc(void *p, s32 x);
@@ -15,7 +15,7 @@ s32 func_02068dfc(void *self)
     u8 a, b;
     H *h;
     func_01ff9218(self, data_0211c508, &x);
-    h = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, x);
+    h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, x);
     if (h != 0) {
         if (h->f0c0 != 0) return 2;
         func_02090140(&a, &b);

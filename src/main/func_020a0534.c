@@ -1,7 +1,7 @@
 #include "types.h"
 extern u8 data_0212f014[];
 extern void func_0209fbb0(void *p);
-extern s32 func_0208f200(void);
+extern s32 Map_IsLoaded(void);
 extern void func_0209fbfc(void *p);
 extern void func_0209fcd8(void *p);
 void func_020a0534(u8 *self) {
@@ -11,7 +11,7 @@ void func_020a0534(u8 *self) {
         *(s32 *)(self + 8) = 1;
         break;
     case 1:
-        if (func_0208f200() == 0) return;
+        if (Map_IsLoaded() == 0) return;
         func_0209fbfc(data_0212f014);
         *(s32 *)(self + 8) = 2;
         break;

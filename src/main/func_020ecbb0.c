@@ -9,12 +9,12 @@ extern const char data_0211e3b8[];
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 func_0201fa04(void);
 extern void OS_SPrintf(char *, const char *, s32);
-extern void *func_0201fe38(char *);
-extern u32 func_0201fea0(void *);
+extern void *FileEntry_Open(char *);
+extern u32 FileEntry_GetSize(void *);
 extern u16 *Mem_AllocHeap5(u32);
-extern void func_0201ff60(void *, void *, u32);
-extern s32 func_02020000(void *);
-extern void func_0201ffe8(void *);
+extern void FileEntry_StartRead(void *, void *, u32);
+extern s32 FileEntry_IsDone(void *);
+extern void FileEntry_Close(void *);
 extern u32 func_0203c1b8(void *);
 extern P *func_02042724(u32);
 extern u32 func_020a23b8(u32);
@@ -36,15 +36,15 @@ void func_020ecbb0(O *o, s32 b, T *t, u32 d)
     } else {
         OS_SPrintf(buf, data_0211e3b8, b + 1);
     }
-    h = func_0201fe38(buf);
-    n = func_0201fea0(h);
+    h = FileEntry_Open(buf);
+    n = FileEntry_GetSize(h);
     r4 = Mem_AllocHeap5(n);
-    func_0201ff60(h, r4, n);
+    FileEntry_StartRead(h, r4, n);
     for (;;) {
-        if (func_02020000(h) != 0) break;
+        if (FileEntry_IsDone(h) != 0) break;
         t->f0c(1);
     }
-    func_0201ffe8(h);
+    FileEntry_Close(h);
     n = func_0203c1b8(r4);
     o->f4 = func_02042724(n);
     func_0203c1c8(o->f4, r4, func_020a23b8(r4[1] << 4), d);

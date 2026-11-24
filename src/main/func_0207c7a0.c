@@ -50,12 +50,12 @@ extern u16 func_0207c0d0(S *s);
 extern R *func_020cb14c(u32 id);
 extern void func_020cb190(u32 id);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u8 *func_0205d828(void *g, u32 h);
+extern u8 *UnitActor_FindByUnit(void *g, u32 h);
 extern s32 func_02059668(u8 *h);
-extern s32 func_020635d0(u32 h, u32 k);
+extern s32 Unit_TestFlag(u32 h, u32 k);
 extern void func_0206e4c4(u32 h, u32 k, u32 z);
-extern u8 *func_020672ec(void);
-extern s32 func_020643cc(void *g, u32 h);
+extern u8 *Battle_GetContext(void);
+extern s32 UnitActor_IsQueueEmptyByUnit(void *g, u32 h);
 extern void func_0205967c(u8 *h, u32 z);
 extern void func_02059694(u8 *h, u32 z);
 extern void func_02059264(u8 *h, u32 z);
@@ -97,8 +97,8 @@ extern u32 func_020242f0(u32 a, u32 b);
 extern void func_020496cc(u32 a, Vt *v);
 extern void Task_Kill(void *p);
 
-#define WAIT_FREE() do { a0->vt->wait(1); } while (*(s32 *)(func_020672ec() + 0x3000 + 0xdd0) != 0)
-#define WAIT_LOAD(n) goto c##n; b##n: a0->vt->wait(1); c##n: if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, s->f38) == 0) goto b##n;
+#define WAIT_FREE() do { a0->vt->wait(1); } while (*(s32 *)(Battle_GetContext() + 0x3000 + 0xdd0) != 0)
+#define WAIT_LOAD(n) goto c##n; b##n: a0->vt->wait(1); c##n: if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, s->f38) == 0) goto b##n;
 
 u32 func_0207c7a0(G *a0, S *s, O *o)
 {
@@ -116,9 +116,9 @@ u32 func_0207c7a0(G *a0, S *s, O *o)
     *(u32 *)o->fc = 0;
     t = 0;
     if (s->f38 != 0) {
-        h = func_0205d828((u8 *)a0 + 0x1b8 + 0x9c00, s->f38);
+        h = UnitActor_FindByUnit((u8 *)a0 + 0x1b8 + 0x9c00, s->f38);
         if (func_02059668(h) != 0) {
-            if (func_020635d0(s->f38, 0xe) == 0) {
+            if (Unit_TestFlag(s->f38, 0xe) == 0) {
                 func_0206e4c4(s->f38, 0x10, 1);
                 WAIT_LOAD(1)
                 func_0205967c(h, 0);
@@ -161,7 +161,7 @@ notgame:
 afterstr:
     o->h4 = 0xff;
     if (s->f38 != 0 && s->b35 != 4 && s->b35 != 5 && s->b35 != 6) {
-        u8 *hh = func_0205d828((u8 *)a0 + 0x1b8 + 0x9c00, s->f38);
+        u8 *hh = UnitActor_FindByUnit((u8 *)a0 + 0x1b8 + 0x9c00, s->f38);
         u16 r9;
         Q *q;
         func_0206e018(s->f38, &l.pb[1], &l.pb[0]);
@@ -193,7 +193,7 @@ afterstr:
         }
         if (s->f20 == 0) {
             func_0206e8f8(s->f38, s->b34, 4);
-            do { a0->vt->wait(1); } while (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, s->f38) == 0);
+            do { a0->vt->wait(1); } while (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, s->f38) == 0);
             WAIT_FREE();
             return 0;
         }
@@ -201,7 +201,7 @@ afterstr:
     {
         u32 r5;
         func_020cb190((u16)s->f20);
-        h = func_0205d828((u8 *)a0 + 0x1b8 + 0x9c00, s->f38);
+        h = UnitActor_FindByUnit((u8 *)a0 + 0x1b8 + 0x9c00, s->f38);
         if (h != 0 && s->b35 != 4 && s->b35 != 5 && s->b35 != 6) {
             if ((s->h2c & 1) && s->h30 == 0x340) {
                 r5 = 7;
@@ -215,17 +215,17 @@ afterstr:
         if (r5 != 0xff) {
             u8 *r9;
             WAIT_FREE();
-            do { a0->vt->wait(1); } while (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, s->f38) == 0);
+            do { a0->vt->wait(1); } while (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, s->f38) == 0);
             if (s->b35 != 4 && s->b35 != 5 && s->b35 != 6) {
                 void *th;
                 u8 *st;
-                r9 = func_0205d828((u8 *)a0 + 0x1b8 + 0x9c00, s->f38);
+                r9 = UnitActor_FindByUnit((u8 *)a0 + 0x1b8 + 0x9c00, s->f38);
                 func_0206e6ac(s->f38, r5, s->b34, l.flag != 0 ? 0x40 : 0, 0);
                 goto cA;
 bA: a0->vt->wait(1);
-cA: if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, s->f38) == 0) goto bA;
+cA: if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, s->f38) == 0) goto bA;
                 func_0206e100(s->f38);
-                st = func_020672ec();
+                st = Battle_GetContext();
                 *(s8 *)(st + 0xc000 + 0x93c) = *(s8 *)(st + 0xc900 + 0x3c) + 1;
                 th = Task_Create(0xc, func_0207c684, 0x400, 0xa9);
                 ((T **)th)[2] = &l.tt;
@@ -257,13 +257,13 @@ cA: if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, s->f38) == 0) goto bA;
     if (o->f0 != 0) func_020496cc(o->f0, a0->vt);
     WAIT_FREE();
     if (s->f38 != 0) {
-        do { a0->vt->wait(1); } while (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, s->f38) == 0);
+        do { a0->vt->wait(1); } while (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, s->f38) == 0);
     }
     if (t != 0) {
         u8 *st;
         a0->vt->wait(1);
         Task_Kill(t);
-        st = func_020672ec();
+        st = Battle_GetContext();
         *(s8 *)(st + 0xc000 + 0x93c) = *(s8 *)(st + 0xc900 + 0x3c) - 1;
     }
 end:

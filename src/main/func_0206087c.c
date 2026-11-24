@@ -32,13 +32,13 @@ typedef struct W {
 } W;
 
 extern void func_0208fac0(s16 *a, s16 *b);
-extern u8 *func_020672ec(void);
-extern s32 func_0205d820(O *o);
+extern u8 *Battle_GetContext(void);
+extern s32 UnitActor_GetUnit(O *o);
 extern void func_020642b0(u8 *a, s32 b, s32 c);
 extern void func_0205d9f8(O *o, u8 *x, u8 *y);
 extern s32 func_020475bc(s32 a, s32 b);
 extern void func_0206e8f8(s32 a, s32 b, s32 c);
-extern s32 func_020643cc(u8 *a, s32 b);
+extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, s32 b);
 extern s32 func_020607ac(s32 a, O *b);
 extern s32 func_0209235c(s32 a, s32 b);
 extern void func_02092058(s16 *out, s16 *in);
@@ -61,14 +61,14 @@ void func_0206087c(s32 a, O *b, u8 *c, s32 d, E *e)
     b->hda_1 = 1;
     b->a = 0;
     func_0208fac0(&w.s8, &w.s6);
-    tb = func_020672ec();
-    func_020642b0(tb + 0x1b8 + 0x9c00, func_0205d820(b), 1);
+    tb = Battle_GetContext();
+    func_020642b0(tb + 0x1b8 + 0x9c00, UnitActor_GetUnit(b), 1);
     func_0205d9f8(b, &w.x5, &w.y4);
     v = func_020475bc((s8)(c[2] - w.x5), (s8)(c[3] - w.y4));
-    func_0206e8f8(func_0205d820(b), v, 4);
+    func_0206e8f8(UnitActor_GetUnit(b), v, 4);
     for (;;) {
-        tb = func_020672ec();
-        if (func_020643cc(tb + 0x1b8 + 0x9c00, func_0205d820(b)) != 0) break;
+        tb = Battle_GetContext();
+        if (UnitActor_IsQueueEmptyByUnit(tb + 0x1b8 + 0x9c00, UnitActor_GetUnit(b)) != 0) break;
         e->fn(1);
     }
     st = 0;

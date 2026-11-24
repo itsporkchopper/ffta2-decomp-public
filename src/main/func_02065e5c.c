@@ -1,12 +1,12 @@
 #include "types.h"
-extern u32 func_0205d820(void);
+extern u32 UnitActor_GetUnit(void);
 extern BOOL func_0206558c(u32);
 extern void func_020b5424(u32, u32);
 extern void func_0203f1f0(u8 *, u32);
 typedef struct { u8 pad[0x10]; u8 *p; } O;
 void func_02065e5c(u32 a, O *o, u32 c, u32 d)
 {
-    u32 h = func_0205d820();
+    u32 h = UnitActor_GetUnit();
     if (func_0206558c(h)) func_020b5424(h, 0x30);
     func_0203f1f0(o->p, c);
     if (d) o->p[0x142] = c;

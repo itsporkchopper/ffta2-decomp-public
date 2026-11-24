@@ -2,7 +2,7 @@
 
 typedef struct { void *p; } A;
 
-extern s32 func_020635d0(void *, s32);
+extern s32 Unit_TestFlag(void *, s32);
 extern s32 func_020bb9e0(s32, s32, void *, s32);
 extern s32 func_02062228(void *, s32);
 extern void *func_020b4e18(s32, s32);
@@ -14,9 +14,9 @@ s32 func_020ca144(A *a)
     s32 buf[12];
     s32 n, i, j, f;
     void *e;
-    if (func_020635d0(a->p, 0x1d) != 0) return 0;
-    if (func_020635d0(a->p, 0xa) != 0) return 0;
-    f = func_020635d0(a->p, 0x1e);
+    if (Unit_TestFlag(a->p, 0x1d) != 0) return 0;
+    if (Unit_TestFlag(a->p, 0xa) != 0) return 0;
+    f = Unit_TestFlag(a->p, 0x1e);
     n = func_020bb9e0(5, 0, buf, 0xc);
     i = 0;
     goto icond;

@@ -3,30 +3,30 @@
 extern u8 data_0211be84[];
 extern u8 data_0211bea0[];
 extern struct { u32 p0; u32 p4; u32 p8; u32 pc; } data_02127cfc;
-extern void *func_0201fe38(void *);
-extern u32 func_0201fea0(void *);
-extern void *func_02030214(u32, u32);
+extern void *FileEntry_Open(void *);
+extern u32 FileEntry_GetSize(void *);
+extern void *Mem_AllocByCategory(u32, u32);
 extern void func_0201ffa4(void *, void *, u32);
-extern void func_0201ffe8(void *);
+extern void FileEntry_Close(void *);
 extern u32 func_02022060(void *, u32);
-extern void func_02030454(void *);
+extern void Mem_FreeAny(void *);
 
 void func_02021f40(void)
 {
     void *h, *b;
     u32 sz;
-    h = func_0201fe38(data_0211be84);
-    sz = func_0201fea0(h);
-    b = func_02030214(sz, 2);
+    h = FileEntry_Open(data_0211be84);
+    sz = FileEntry_GetSize(h);
+    b = Mem_AllocByCategory(sz, 2);
     func_0201ffa4(h, b, sz);
-    func_0201ffe8(h);
+    FileEntry_Close(h);
     data_02127cfc.pc = func_02022060(b, 1);
-    func_02030454(b);
-    h = func_0201fe38(data_0211bea0);
-    sz = func_0201fea0(h);
-    b = func_02030214(sz, 2);
+    Mem_FreeAny(b);
+    h = FileEntry_Open(data_0211bea0);
+    sz = FileEntry_GetSize(h);
+    b = Mem_AllocByCategory(sz, 2);
     func_0201ffa4(h, b, sz);
-    func_0201ffe8(h);
+    FileEntry_Close(h);
     data_02127cfc.p4 = func_02022060(b, 0);
-    func_02030454(b);
+    Mem_FreeAny(b);
 }

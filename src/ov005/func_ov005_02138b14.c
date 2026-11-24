@@ -14,7 +14,7 @@ extern void func_020a512c(s32);
 extern u32 func_020a5278(const u8 *, s32, s32);
 extern s32 func_020a3ef4(void);
 extern void func_020a5000(s32);
-extern void func_02011e04(u8 *, u8 *, s32);
+extern void memcpy(u8 *, u8 *, s32);
 extern void Mem_Free(u8 *);
 
 #pragma opt_strength_reduction off
@@ -55,6 +55,6 @@ done:
     *(s32 *)(data_ov005_02138dc0 + 0x480) = r;
     w3: if (func_020a3ef4() == 0) { obj->cb(1); goto w3; }
     func_020a5000(3);
-    func_02011e04(*(u8 **)(data_ov005_02138dc0 + 0xa8) + 0x6000, buf, 0x200);
+    memcpy(*(u8 **)(data_ov005_02138dc0 + 0xa8) + 0x6000, buf, 0x200);
     Mem_Free(buf);
 }

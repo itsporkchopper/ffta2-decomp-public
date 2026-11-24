@@ -4,8 +4,8 @@ typedef struct { u8 pad[0xc000 + 0x90c]; T *f90c; } S;
 typedef struct { u8 pad[0x30]; u16 f30; u16 f32; u8 f34; u8 pad2[3]; void *f38; } A;
 extern void func_0206ee28(void *, s32);
 extern void func_0206e6ac(void *, s32, s32, s32, s32);
-extern s32 func_020672ec(void);
-extern s32 func_020643cc(s32, void *);
+extern s32 Battle_GetContext(void);
+extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
 extern void func_020a2b0c(s32);
 extern void func_02080edc(S *, A *);
 extern s32 func_02024a94(s32);
@@ -15,7 +15,7 @@ extern void func_0206dcf8(void *);
 extern void func_020496cc(s32, void *);
 extern s32 func_020b4e18(void *, s32);
 extern void func_02024ad4(s32, s32);
-extern s32 func_0205d828(s32, void *);
+extern s32 UnitActor_FindByUnit(s32, void *);
 extern void func_0205967c(s32, s32);
 extern void func_02027e44(s32);
 extern void func_02049674(s32, void *);
@@ -38,7 +38,7 @@ void func_02080f38(S *s, A *a)
             func_0206e6ac(a->f38, 0x19, a->f34, 2, 0);
             do {
                 s->f90c->f0c(1);
-            } while (func_020643cc(func_020672ec() + 0x9db8, a->f38) == 0);
+            } while (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, a->f38) == 0);
         }
         func_020a2b0c(0x50);
         func_02080edc(s, a);
@@ -70,7 +70,7 @@ void func_02080f38(S *s, A *a)
             s->f90c->f0c(0x82);
             func_0206ee28(a->f38, 0x1b);
             s->f90c->f0c(0x82);
-            func_0205967c(func_0205d828(func_020672ec() + 0x9db8, a->f38), 1);
+            func_0205967c(UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, a->f38), 1);
             func_02027e44(r4);
             func_0206dcf8(a->f38);
         } else {
@@ -78,7 +78,7 @@ void func_02080f38(S *s, A *a)
         }
         do {
             s->f90c->f0c(1);
-        } while (func_020643cc(func_020672ec() + 0x9db8, a->f38) == 0);
+        } while (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, a->f38) == 0);
         switch (a->f30) {
         case 0x344:
         case 0x34a:

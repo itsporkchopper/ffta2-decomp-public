@@ -28,7 +28,7 @@ extern s32 SND_RecvCommandReply(u32);
 extern u32 SND_GetCurrentCommandTag(void);
 extern void SND_FlushCommand(u32);
 extern void SND_WaitForCommandProc(u32);
-extern void func_0201ffe8(u32);
+extern void FileEntry_Close(u32);
 extern void Mem_Free(u32);
 
 #pragma opt_strength_reduction off
@@ -46,7 +46,7 @@ void func_020423a0(S *s)
     SND_FlushCommand(2);
     SND_WaitForCommandProc(r);
     if (s->aa0 != 0) {
-        func_0201ffe8(s->aa0);
+        FileEntry_Close(s->aa0);
         s->aa0 = 0;
     }
     j = 0;

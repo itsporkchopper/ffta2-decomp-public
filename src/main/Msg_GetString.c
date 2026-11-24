@@ -5,8 +5,8 @@ extern E gMsgGroups[];
 
 extern s32 func_020fa2ac(s32, s32);
 extern void func_02084888(s32);
-extern s32 func_02084a98(void);
-extern s32 func_02084844(s32);
+extern s32 MsgGroup_GetLoadState(void);
+extern s32 MsgGroup_FindIndex(s32);
 extern u32 FX_ModS32(s32, s32);
 extern void MI_CpuCopy8(u8 *, void *, u32);
 
@@ -36,10 +36,10 @@ s32 Msg_GetString(s32 id, s32 *out1, s32 *out2)
         return func_020fa2ac(1, 0);
     }
     func_02084888(id);
-    if (func_02084a98() != 2) {
+    if (MsgGroup_GetLoadState() != 2) {
         return 0;
     }
-    e = &gMsgGroups[func_02084844(id)];
+    e = &gMsgGroups[MsgGroup_FindIndex(id)];
     idx = FX_ModS32(id, 1000);
     t = e->f10;
     if (*(u16 *)t <= idx) {

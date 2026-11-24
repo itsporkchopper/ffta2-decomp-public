@@ -1,6 +1,6 @@
 #include "types.h"
 extern s32 func_0205d2f4(u32 a, u32 b, u32 c, u32 d, u32 e);
-extern u32 func_0205d820(void *n);
+extern u32 UnitActor_GetUnit(void *n);
 void *func_0205d784(u8 *o, u32 x, u32 y)
 {
     void **n = *(void ***)(o + 0x25a0);
@@ -10,7 +10,7 @@ body:
         u32 a = (u8)(*(s16 *)((u8 *)n + 0x30) / 32);
         u32 b = (u8)(*(s16 *)((u8 *)n + 0x34) / 32);
         if (a == x && b == y) return n;
-        if (func_0205d2f4(func_0205d820(n), a, b, x, y)) return n;
+        if (func_0205d2f4(UnitActor_GetUnit(n), a, b, x, y)) return n;
     }
     n = (void **)*n;
 cond:

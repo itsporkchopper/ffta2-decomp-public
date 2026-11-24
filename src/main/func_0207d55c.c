@@ -10,7 +10,7 @@ extern u32 func_020b5424(u32 a, u32 b);
 extern s32 func_020475bc(s32 a, s32 b);
 extern void Dir_GetDelta(u32 a, s8 *b, s8 *c);
 extern N *func_0207d27c(O *o, u32 v);
-extern u32 func_0205d828(void *a, u32 b);
+extern u32 UnitActor_FindByUnit(void *a, u32 b);
 extern void func_0205b684(void *a, u32 b, u32 c, void *d, u32 e, u32 f, u32 g);
 
 #pragma opt_propagation off
@@ -43,7 +43,7 @@ void func_0207d55c(O *o, u32 a, u32 b, u32 c, u32 flag, u8 dir) {
     if (n->f71 < 1) return;
 go:
     n->f71 = ((volatile N *)n)->f71 + 1;
-    x = func_0205d828(o->f14 + 0x1b8 + 0x9c00, b);
-    y = func_0205d828(o->f14 + 0x1b8 + 0x9c00, c);
+    x = UnitActor_FindByUnit(o->f14 + 0x1b8 + 0x9c00, b);
+    y = UnitActor_FindByUnit(o->f14 + 0x1b8 + 0x9c00, c);
     func_0205b684(o->f14 + 0x1b8 + 0x9c00, x, y, n->f64, n->f70, r, flag);
 }

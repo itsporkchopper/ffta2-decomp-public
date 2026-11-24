@@ -16,9 +16,9 @@ typedef struct O {
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern void OS_WakeupThread(void *);
-extern void func_0200ae3c(P *, u32);
-extern u32 func_0200ba5c(O *);
-extern void func_0200bc70(u32);
+extern void FSi_ReleaseCommand(P *, u32);
+extern u32 FSi_NextCommand(O *);
+extern void FSi_ExecuteAsyncCommand(u32);
 
 static inline BOOL has(u32 v, u32 m)
 {
@@ -36,12 +36,12 @@ void func_0200c09c(O *o, u32 v)
     if (has(o->f1c, 0x100)) {
         P *q = o->f24;
         o->f1c &= ~0x100;
-        func_0200ae3c(q, v);
-        r = func_0200ba5c(o);
+        FSi_ReleaseCommand(q, v);
+        r = FSi_NextCommand(o);
         if (r == 0) {
             return;
         }
-        func_0200bc70(r);
+        FSi_ExecuteAsyncCommand(r);
         return;
     } else {
         P *p = o->f24;

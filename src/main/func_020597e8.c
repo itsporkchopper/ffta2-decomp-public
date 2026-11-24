@@ -1,9 +1,9 @@
 #include "types.h"
-extern void *func_0205d828(void *a);
+extern void *UnitActor_FindByUnit(void *a);
 extern void *func_02057dcc(void *a);
 extern u32 Rand_NextU32(s32 z);
 extern void func_0205e984(void *n, s32 v);
-extern void func_0205e974(void *n, s32 v);
+extern void UnitActor_SetAlpha(void *n, s32 v);
 extern void func_0203f468(void *p);
 extern u32 func_020b4e18(u32 id, s32 n);
 extern s32 func_0205975c(void *a);
@@ -37,7 +37,7 @@ void *func_020597e8(A *a, u32 id, u32 c, u32 d, u32 e)
     s32 v;
     u32 base;
     s32 i;
-    void *t = func_0205d828(a);
+    void *t = UnitActor_FindByUnit(a);
     if (t != 0) return t;
     n = func_02057dcc(a);
     base = *(u32 *)0x027ffc3c;
@@ -45,7 +45,7 @@ void *func_020597e8(A *a, u32 id, u32 c, u32 d, u32 e)
     n->f14 = 0x5d588b65;
     n->f18 = 0x269ec3;
     func_0205e984(n, 0x7fff);
-    func_0205e974(n, 0x1f);
+    UnitActor_SetAlpha(n, 0x1f);
     n->fc = id;
     func_0203f468(n->f1c);
     if (fl(id)) v = 5; else v = func_0205975c(a);

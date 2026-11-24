@@ -6,8 +6,8 @@ extern void func_02092154(s16 *a, s16 *b, s16 *c, u32 x, u32 bb, u32 y);
 extern s32 func_02062208(void *o);
 extern s32 func_02090ae8(void);
 extern s32 func_02065fcc(void *o);
-extern void *func_0205d820(void *o);
-extern s32 func_020635d0(void *o, s32 k);
+extern void *UnitActor_GetUnit(void *o);
+extern s32 Unit_TestFlag(void *o, s32 k);
 
 void func_0205cce4(u8 *o)
 {
@@ -32,7 +32,7 @@ void func_0205cce4(u8 *o)
             *(u16 *)(o + 0xda) &= ~4;
         }
     }
-    if (func_020635d0(func_0205d820(o), 0xb) != 0) {
+    if (Unit_TestFlag(UnitActor_GetUnit(o), 0xb) != 0) {
         *(u16 *)(o + 0xda) |= 0x100;
     }
 }

@@ -24,13 +24,13 @@ extern float _ffltu(u32 v);
 extern void func_0204304c(void *out, void *p, s32 n, float t);
 extern void func_02059018(void *a, u8 *b, s32 c, s32 d);
 extern void func_02059618(u8 *b, s32 x);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern s32 func_0205f368(void *a, s32 x, s32 y, u8 *b);
 extern void VEC_Subtract(void *a, void *b, void *c);
 extern s32 FX_DivS32(s32 a, s32 b);
 extern void VEC_Add(void *a, void *b, void *c);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void *func_0205d820(u8 *b);
+extern void *UnitActor_GetUnit(u8 *b);
 extern s32 func_0205f3d4(void *p, s32 x, s32 y);
 extern void func_0208328c(s32 x);
 extern s32 func_0205f404(void *p);
@@ -216,7 +216,7 @@ top:
             U8(0x94) = 8;
             return 0;
         case 1:
-            if (*(s32 *)(func_020672ec() + 0x3dd0) != 0) return 0;
+            if (*(s32 *)(Battle_GetContext() + 0x3dd0) != 0) return 0;
             if (U8(0x94) != 0) {
                 U8(0x94) = U8(0x94) - 1;
                 return 0;
@@ -351,7 +351,7 @@ top:
                         MI_CpuFill8(b + 0x8c, 0, 0x14);
                         func_020a2b0c(0x32);
                         S32(0x8c) = S16(0x32) << 12;
-                        v = func_0205f3d4(func_0205d820(b), cmd->b2, cmd->b3);
+                        v = func_0205f3d4(UnitActor_GetUnit(b), cmd->b2, cmd->b3);
                         S32(0x90) = (v << 12) + 0x18000;
                         if (S32(0x90) >= S32(0x8c)) S32(0x94) = 0x100;
                     }
@@ -389,7 +389,7 @@ top:
         case 7:
             i = S32(0x90);
             j = i >> 12;
-            v = func_0205f3d4(func_0205d820(b), cmd->b2, cmd->b3);
+            v = func_0205f3d4(UnitActor_GetUnit(b), cmd->b2, cmd->b3);
             S16(0x32) = j;
             if (v < (i >> 12)) {
                 S32(0x90) = S32(0x90) + S32(0x98);
@@ -411,17 +411,17 @@ top:
         if (U8(0x87) == 0) {
             MI_CpuFill8(b + 0x8c, again, 8);
             func_0208328c(1);
-            if (func_0205f404(func_0205d820(b)) != 0) S32(0x8c) = func_020248a0();
+            if (func_0205f404(UnitActor_GetUnit(b)) != 0) S32(0x8c) = func_020248a0();
             else S32(0x8c) = func_02024888();
             U8(0x87) = U8(0x87) + 1;
         } else if (U8(0x87) == 1) {
             if (U8(0x90) != 0) break;
             if (func_020496fc(S32(0x8c)) == 0) break;
             U8(0x90) = 1;
-            L.l10 = func_020b4e18(func_0205d820(b), 2);
+            L.l10 = func_020b4e18(UnitActor_GetUnit(b), 2);
             U8(0x87) = U8(0x87) + 1;
             func_020248b8(S32(0x8c), &L.l10, 1);
-            if (func_0205f404(func_0205d820(b)) != 0) {
+            if (func_0205f404(UnitActor_GetUnit(b)) != 0) {
                 U8(0x93) = 0x32;
                 break;
             }
@@ -445,10 +445,10 @@ top:
         break;
     case 0x31:
         if (U8(0x87) == 0) {
-            func_020b4e18(func_0205d820(b), 2);
+            func_020b4e18(UnitActor_GetUnit(b), 2);
             S16(0x30) = cmd->b2 * 32 + 16;
             S16(0x34) = cmd->b3 * 32 + 16;
-            S16(0x32) = func_0205f3d4(func_0205d820(b), cmd->b2, cmd->b3);
+            S16(0x32) = func_0205f3d4(UnitActor_GetUnit(b), cmd->b2, cmd->b3);
             if (U8(0x93) < 2) {
                 U8(0x93) = U8(0x93) + 1;
                 break;

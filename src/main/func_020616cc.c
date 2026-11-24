@@ -25,13 +25,13 @@ typedef struct P {
 extern s32 func_020b5424(s32 a, s32 b);
 extern void func_020a06e4(s32 a, s32 b);
 extern void func_020a0798(s32 a);
-extern P *func_0205d828(s32 a, s32 b);
+extern P *UnitActor_FindByUnit(s32 a, s32 b);
 extern s32 func_020927b4(Q *q);
 extern s32 func_02066f5c(s32 a);
 extern void func_02093240(Q *q, s32 a, s32 b);
 extern void func_02061540(s32 a, s32 b, s32 c, C *d);
 extern s32 func_020c37a8(s32 a);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern void func_02049518(C *c, s32 a, s32 b, s32 d, s32 e);
 extern void func_020a2ae8(s32 a);
 extern void func_020479fc(s32 a, s32 b);
@@ -57,7 +57,7 @@ extern s32 abs(s32 v);
 extern void func_0205dac0(P *p, u8 *buf, s32 x, s32 y, s32 z);
 extern void func_0206087c(s32 a, P *p, u8 *buf, s32 d, C *c);
 extern void func_020642a0(s32 a, P *p, s32 b);
-extern s32 func_020643cc(u8 *a, s32 b);
+extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, s32 b);
 extern void func_0205cca8(P *p);
 
 s32 func_020616cc(s32 a, s32 b, s32 c, s32 d, s32 p5, s32 p6, s32 p7, C *cb)
@@ -79,7 +79,7 @@ s32 func_020616cc(s32 a, s32 b, s32 c, s32 d, s32 p5, s32 p6, s32 p7, C *cb)
     y0 = (u8)func_020b5424(b, 0x2f);
     func_020a06e4(x0, y0);
     func_020a0798(4);
-    p = func_0205d828(a, b);
+    p = UnitActor_FindByUnit(a, b);
 w1:
     if (func_020927b4(p->c0) != 0) {
         cb->fn(1);
@@ -89,7 +89,7 @@ w1:
     func_02093240(p->c0, (u8)func_02066f5c(b), (u16)t34);
     func_02061540(a, b, p5, cb);
     if (func_020c37a8(b) != 0) {
-        s = *(S **)(func_020672ec() + 0xc92c);
+        s = *(S **)(Battle_GetContext() + 0xc92c);
         func_02049518(cb, 8, 1, 0xa9, 0);
         w.x13 = s->b18;
         w.y12 = s->b19;
@@ -107,7 +107,7 @@ w2:
 c2:
         if (func_0206dd80() != 0) goto w2;
         func_02049518(cb, 8, 1, 0xa9, 0);
-        func_020672ec();
+        Battle_GetContext();
         func_02082ac4();
         func_020a2ae8(1);
         func_020a0798(0);
@@ -152,10 +152,10 @@ c2:
             func_020479fc(0, 1);
             func_020477d4();
             func_02061540(a, b, p5, cb);
-            tb = func_020672ec();
+            tb = Battle_GetContext();
             *(s16 *)(tb + 0xc900 + 0x3e) = func_02093394(p->c0, w.buf, w.x13, w.y12) - 1;
             if (p->c0 == 0 || (p->c0 != 0 && p->c0->b14 == 3)) {
-                tb = func_020672ec();
+                tb = Battle_GetContext();
                 r4 = abs(x0 - w.x13);
                 *(s16 *)(tb + 0xc900 + 0x3e) = r4 + abs(y0 - w.y12);
             }
@@ -164,7 +164,7 @@ c2:
             func_0206087c(a, p, w.buf, 2, cb);
             func_020642a0(a, p, 0);
 w3:
-            if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, b) == 0) {
+            if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, b) == 0) {
                 cb->fn(1);
                 goto w3;
             }

@@ -1,10 +1,10 @@
 #include "types.h"
 extern void func_01ff9218(void *, const char *, ...);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern const char data_0211dd00[];
-extern void *func_0205d828(void *, s32);
+extern void *UnitActor_FindByUnit(void *, s32);
 extern void func_0206e6ac(s32, u32, u32, u32, u32);
-extern s32 func_020643cc(void *, s32);
+extern s32 UnitActor_IsQueueEmptyByUnit(void *, s32);
 extern s32 func_0205911c(s16 *, void *, s32);
 extern void func_02059248(void *, s32, s32);
 extern s32 func_020591ec(void *);
@@ -22,11 +22,11 @@ s32 func_020d8b00(S *s)
     s32 n;
     w = s->f2d0;
     func_01ff9218(s, data_0211dd00, &a, &b, &c, &d, &e);
-    o = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, a);
+    o = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
     if (b != 0xff) func_0206e6ac(a, (u16)b, c & 0xff, 0, 0);
 w0:
     w->vt->f(1);
-    if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, a) == 0) goto w0;
+    if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a) == 0) goto w0;
     goto test;
 top:
     i = 0;
@@ -66,6 +66,6 @@ fbody:
     i++;
 fcond:
     if (i < 4) goto fbody;
-    func_02059454(func_020672ec() + 0x1b8 + 0x9c00, o, 1);
+    func_02059454(Battle_GetContext() + 0x1b8 + 0x9c00, o, 1);
     return 2;
 }

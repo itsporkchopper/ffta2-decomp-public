@@ -8,7 +8,7 @@ extern u32 func_0205ec1c(O *);
 extern u32 func_02064d9c(O *);
 extern u32 func_02058bd8(void *, O *, u32, u32, u32, u32, u32, u32, u32);
 extern void func_0205ec60(O *, u32);
-extern void *func_0205d820(O *);
+extern void *UnitActor_GetUnit(O *);
 extern u32 func_02065d80(void *);
 extern u32 func_02065d94(void *);
 extern void func_0206606c(O *, u32);
@@ -21,8 +21,8 @@ u32 func_0205902c(void *w, O *o, u32 a, u32 b, u32 c, u32 d)
     r = func_02058bd8(w, o, a, b, 0, c, func_02064d9c(o), d, t);
     if (r == 0) return r;
     func_0205ec60(o, t);
-    if (func_02065d80(func_0205d820(o)) == 2) {
-        if (func_02065d94(func_0205d820(o)) == 0) {
+    if (func_02065d80(UnitActor_GetUnit(o)) == 2) {
+        if (func_02065d94(UnitActor_GetUnit(o)) == 0) {
             o->f74->p10->f144 |= 0x80000;
         }
     }

@@ -7,10 +7,10 @@ extern u8 data_0211cdfc[];
 extern s32 func_0201d63c();
 extern void OS_SPrintf();
 extern s32 func_0201fce4();
-extern s32 func_0201fea0();
+extern s32 FileEntry_GetSize();
 extern s32 Mem_AllocFromHeap();
 extern void func_0201ffa4();
-extern void func_0201ffe8();
+extern void FileEntry_Close();
 extern s32 func_0203a760();
 extern void MI_CpuFill8();
 extern void func_0203a788();
@@ -35,12 +35,12 @@ void func_02093738(s32 a)
     data_0212ef38.f[4] = (s32)base + base[3];
     OS_SPrintf(buf, data_0211cdfc, func_0201d63c());
     h = func_0201fce4(n, buf, a, 1);
-    n = func_0201fea0();
+    n = FileEntry_GetSize();
     if (n > 0) {
         p = Mem_AllocFromHeap(2, n >= 0 ? n : -n, 2, 0);
         func_0201ffa4(h, p, n);
     }
-    func_0201ffe8(h);
+    FileEntry_Close(h);
     if (n > 0) {
         data_0212ef38.f[1] = p;
         data_0212ef38.f[5] = p;

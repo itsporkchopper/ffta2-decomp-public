@@ -20,9 +20,9 @@ typedef struct Y {
     u32 own : 1;
 } Y;
 
-extern s32 func_0204a954(s32 c);
-extern s32 func_0204a968(s32 c, s32 k);
-extern s32 func_0204a984(s32 c);
+extern s32 Text_IsControlCode(s32 c);
+extern s32 Text_ControlCodeEquals(s32 c, s32 k);
+extern s32 Text_GetControlCode(s32 c);
 extern u8 func_0204a9a0(u8 *p);
 extern u8 *func_020fa2ac(u32 v, s32 *out);
 extern u32 func_0204ab30(u8 *s);
@@ -108,9 +108,9 @@ outer_body:
     cnt = 0;
     goto inner_cond;
 inner_body:
-    if (func_0204a954(*p) == 0) goto plain;
+    if (Text_IsControlCode(*p) == 0) goto plain;
     r7 = func_0204a9a0(p);
-    switch (func_0204a984(*p)) {
+    switch (Text_GetControlCode(*p)) {
     case 2: y->f10 = 2; break;
     case 3: y->f10 = 1; break;
     case 4:
@@ -185,8 +185,8 @@ inner_body:
     case 6:
     case 9:
     case 14:
-        if (func_0204a984(*p) == 14) f18 = 1;
-        y->e[y->cnt].kind = func_0204a984(*p);
+        if (Text_GetControlCode(*p) == 14) f18 = 1;
+        y->e[y->cnt].kind = Text_GetControlCode(*p);
         y->e[y->cnt].x = r7;
         if (cnt == 0) {
             if (i2c == 0) {
@@ -219,7 +219,7 @@ plain:
         buf54[cnt] = 0;
         break;
     }
-    if (func_0204a968(*p, 11) != 0) {
+    if (Text_ControlCodeEquals(*p, 11) != 0) {
         cnt = cnt + 1;
         buf92[cnt] = p[1];
         values[cnt] = v6;
@@ -233,12 +233,12 @@ plain:
             break;
         }
     }
-    if (func_0204a954(*p) != 0) p++;
+    if (Text_IsControlCode(*p) != 0) p++;
     p++;
     cnt = cnt + 1;
 inner_cond:
-    if (func_0204a968(*p, 0) != 0) goto inner_exit;
-    if (func_0204a968(*p, 1) == 0) goto inner_body;
+    if (Text_ControlCodeEquals(*p, 0) != 0) goto inner_exit;
+    if (Text_ControlCodeEquals(*p, 1) == 0) goto inner_body;
 inner_exit:
     if (cnt != 0) {
         s32 j;
@@ -377,7 +377,7 @@ inner_exit:
             }
         }
     }
-    if (func_0204a968(*p, 1) != 0) {
+    if (Text_ControlCodeEquals(*p, 1) != 0) {
         if (copy != 0) {
             u32 offset = (p + 2) - s;
             if (len != offset) {
@@ -402,7 +402,7 @@ inner_exit:
         }
         goto finish;
     } else {
-        if (func_0204a954(*p) != 0) p++;
+        if (Text_IsControlCode(*p) != 0) p++;
         i2c++;
         p++;
         if (S32(x, 0xc) == 0 && i2c >= c0 + 3) {

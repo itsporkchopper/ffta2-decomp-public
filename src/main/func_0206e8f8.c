@@ -2,8 +2,8 @@
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
 typedef struct E { struct E *next; struct E *prev; u8 pad[8]; u8 kind; u8 val; u16 fl; u16 arg; } E;
-extern u8 *func_020672ec(void);
-extern u8 *func_0205d828(u8 *a, s32 b);
+extern u8 *Battle_GetContext(void);
+extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
 extern s32 func_020622f8(s32 a, s32 b);
 extern s32 func_02040740(s32 v);
 extern s32 func_02064d9c(u8 *a);
@@ -28,7 +28,7 @@ s32 func_0206e8f8(s32 a, s32 b, u16 c)
     s32 step;
     s32 q;
 
-    h = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, a);
+    h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
     if (h == 0) return 0;
     if (func_02040740(func_020622f8(a, 0)) != 0) return 0;
     if (b == func_02064d9c(h)) return 0;
@@ -60,7 +60,7 @@ s32 func_0206e8f8(s32 a, s32 b, u16 c)
         }
     }
     if (c == 0) {
-        n = func_02064358(func_020672ec() + 0x1b8 + 0x9c00, h);
+        n = func_02064358(Battle_GetContext() + 0x1b8 + 0x9c00, h);
         n->kind = 0;
         n->arg = r6;
         n->fl = (u8)((r9 ? 2 : 0) | 1 | (r10 ? 4 : 0));
@@ -78,13 +78,13 @@ s32 func_0206e8f8(s32 a, s32 b, u16 c)
         }
         q = p + step;
         for (;;) {
-            n = func_02064358(func_020672ec() + 0x1b8 + 0x9c00, h);
+            n = func_02064358(Battle_GetContext() + 0x1b8 + 0x9c00, h);
             n->kind = 0;
             n->arg = r6;
             n->fl = (u8)((r9 ? 2 : 0) | 1 | (r10 == 0 ? 0 : 4));
             n->val = data_0211a188[func_0206de14(q)];
             if (q == last) break;
-            n = func_02064358(func_020672ec() + 0x1b8 + 0x9c00, h);
+            n = func_02064358(Battle_GetContext() + 0x1b8 + 0x9c00, h);
             n->kind = 5;
             n->arg = c;
             n->fl = (u8)((r9 ? 2 : 0) | 1 | (r10 ? 4 : 0));

@@ -4,8 +4,8 @@ typedef struct { u8 pad[0x508]; u32 h; u32 f50c; u32 g; u8 p2[0x520 - 0x514]; } 
 typedef struct { u32 h; u32 g; } C;
 typedef struct { u8 p0[0x90]; A a[0x18]; u8 p1[0x4778 - 0x90 - 0x18 * 0x2f4]; B b[3]; u8 p2[0x56dc - 0x4778 - 3 * 0x520]; C c[0x18]; } G;
 extern G *data_0213050c;
-extern s32 func_02020000(u32);
-extern void func_0201ffe8(u32);
+extern s32 FileEntry_IsDone(u32);
+extern void FileEntry_Close(u32);
 extern void Mem_FreeThunk(u32);
 extern void func_021144c8(s32, void *);
 #pragma opt_strength_reduction off
@@ -23,8 +23,8 @@ body_a:
     {
         a = &data_0213050c->a[i];
         if (a->h != 0) {
-            if (func_02020000(a->h) != 0) {
-            func_0201ffe8(a->h);
+            if (FileEntry_IsDone(a->h) != 0) {
+            FileEntry_Close(a->h);
             a->h = 0;
             if (a->g != 0) {
                 Mem_FreeThunk(a->g);
@@ -45,8 +45,8 @@ body_b:
     {
         b = &data_0213050c->b[i];
         if (b->h != 0) {
-            if (func_02020000(b->h) != 0) {
-            func_0201ffe8(b->h);
+            if (FileEntry_IsDone(b->h) != 0) {
+            FileEntry_Close(b->h);
             b->h = 0;
             if (b->g != 0) {
                 Mem_FreeThunk(b->g);
@@ -67,8 +67,8 @@ body_c:
     {
         c = &data_0213050c->c[i];
         if (c->h != 0) {
-            if (func_02020000(c->h) != 0) {
-            func_0201ffe8(c->h);
+            if (FileEntry_IsDone(c->h) != 0) {
+            FileEntry_Close(c->h);
             c->h = 0;
             if (c->g != 0) {
                 Mem_FreeThunk(c->g);

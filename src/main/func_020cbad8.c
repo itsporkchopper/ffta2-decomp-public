@@ -4,7 +4,7 @@ extern void func_01ff9218(void *, const char *, ...);
 extern u32 func_020fad24(u32 *);
 extern void func_020fbcf8(u8 *);
 extern void func_020fbd34(u8 *);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern s32 func_0203c0d8(void *, u32);
 extern const char data_0211d55c[];
 extern const char data_0211d564[];
@@ -73,10 +73,10 @@ s32 func_020cbad8(Self *self, u32 id)
         self->f208 = (*e) >> 24;
         return 2;
     case 6:
-        func_020fbcf8(func_020672ec() + 0xc728);
+        func_020fbcf8(Battle_GetContext() + 0xc728);
         return 2;
     case 7:
-        func_020fbd34(func_020672ec() + 0xc728);
+        func_020fbd34(Battle_GetContext() + 0xc728);
         return 2;
     default:
         return func_0203c0d8(self, id);

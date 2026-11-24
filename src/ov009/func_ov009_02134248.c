@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 *func_02083330(void);
+extern u8 *SaveData_GetMainBlock(void);
 extern u8 *func_02083348(void);
 extern s32 func_020845d8(void);
 
@@ -12,7 +12,7 @@ void func_ov009_02134248(void)
     s32 v;
     s32 i;
 
-    func_02083330();
+    SaveData_GetMainBlock();
     p = func_02083348() + 0x18;
     v = func_020845d8();
     i = 0;

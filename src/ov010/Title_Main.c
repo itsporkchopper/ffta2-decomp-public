@@ -63,7 +63,7 @@ extern void func_02113fc0(void);
 extern s32 func_0210cf9c(u16 *);
 extern u32 func_0201d63c(void);
 extern s32 func_0210d16c(u32, u16 *, u8 *, u32, u32);
-extern void func_02006ba0(u32);
+extern void OS_ReleaseLockID(u32);
 extern void func_021129b8(s32);
 extern void func_0201e698(A *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern s32 func_0201e554(A *a, u32 b, u32 c, u32 d, u32 e, u32 f);
@@ -445,7 +445,7 @@ fin:
                     w.key[3] = 0x47;
                     w.key[4] = func_0201d63c();
                     r = func_0210d16c(0, &w.buf36, w.key, 5, r - 5);
-                    func_02006ba0(w.buf36);
+                    OS_ReleaseLockID(w.buf36);
                     w.buf36 = 0;
                     if (r != 0) {
                         func_0208a55c(0x20, 0xf, 0);

@@ -5,7 +5,7 @@
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 typedef struct { u8 pad[0xc93d]; s8 f93d; } S;
 typedef struct { u8 pad0[0xc000 + 0x90c]; T *f90c; } Z;
-extern s32 func_020672ec(void);
+extern s32 Battle_GetContext(void);
 extern void func_02059a8c(s32, s32);
 extern void func_0206ed84(void);
 extern void func_020660f4(s32, s32, s32);
@@ -39,19 +39,19 @@ void func_02082388(S *s, T *t, s32 a, s32 b, s32 e)
     func_02059a8c((s32)s + 0x9db8, 1);
     func_0206ed84();
     if (a == 0) {
-        func_020660f4(func_020672ec() + 0x9db8, b, 0);
+        func_020660f4(Battle_GetContext() + 0x9db8, b, 0);
         for (;;) {
-            if (func_020672ec() == 0) {
+            if (Battle_GetContext() == 0) {
                 v = 1;
             } else {
-                v = func_020643e8(func_020672ec() + 0x9db8);
+                v = func_020643e8(Battle_GetContext() + 0x9db8);
             }
             if (v != 0) break;
             t->f0c(1);
         }
     }
     for (;;) {
-        if (*(s32 *)(func_020672ec() + 0x3dd0) == 0) break;
+        if (*(s32 *)(Battle_GetContext() + 0x3dd0) == 0) break;
         t->f0c(1);
     }
     func_02081b38((s32)s + 0x9db8, e, t);
@@ -67,10 +67,10 @@ void func_02082388(S *s, T *t, s32 a, s32 b, s32 e)
     func_0206ec2c();
     do {
         t->f0c(1);
-        if (func_020672ec() == 0) {
+        if (Battle_GetContext() == 0) {
             v = 1;
         } else {
-            v = func_020643e8(func_020672ec() + 0x9db8);
+            v = func_020643e8(Battle_GetContext() + 0x9db8);
         }
     } while (v == 0);
     func_02022e8c(0);

@@ -2,7 +2,7 @@
 extern void func_020a3924(u32);
 extern void func_020e50b8(u32);
 extern void func_020a2d04(u32);
-extern void func_02084d38(u32);
+extern void MsgGroup_Unload(u32);
 extern void func_020cae98(u32);
 extern void func_02099e94(void);
 extern void Mem_Free(u32);
@@ -50,7 +50,7 @@ body:
             func_020a2d04(e->f8);
             break;
         case 3:
-            func_02084d38(e->f4);
+            MsgGroup_Unload(e->f4);
             break;
         case 4:
             func_020cae98(e->f4);

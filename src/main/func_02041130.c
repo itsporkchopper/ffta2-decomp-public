@@ -63,7 +63,7 @@ extern const s16 data_02114774[];
 extern s32 func_020f97d8(void);
 extern s32 func_020f97e8(void);
 extern void func_020f9b58(s32 a);
-extern s32 func_0208f200(void);
+extern s32 Map_IsLoaded(void);
 extern void func_0208fac0(s16 *a, s16 *b);
 extern void G2x_SetBlendAlpha_(u32 a, s32 b, s32 c, s32 d, s32 e);
 extern u32 func_02086658(u32 a, u32 b);
@@ -105,7 +105,7 @@ void func_02041130(S *o)
         if (func_020f97d8() == 0) {
             tx = 0;
             ty = 0;
-            if (func_0208f200() != 0) {
+            if (Map_IsLoaded() != 0) {
                 func_0208fac0(&tx, &ty);
             }
             ax = (s16)-tx;

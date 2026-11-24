@@ -1,8 +1,8 @@
 #include "types.h"
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern void *data_0211e628;
 extern u32 func_02070478(void *, u32, u32, void *, void *, void *, u32);
 u16 func_020fbd7c(void *a, void *b)
 {
-    return func_02070478(func_020672ec() + 0x6c + 0xc400, 4, 0x4001, &data_0211e628, a, b, 1);
+    return func_02070478(Battle_GetContext() + 0x6c + 0xc400, 4, 0x4001, &data_0211e628, a, b, 1);
 }

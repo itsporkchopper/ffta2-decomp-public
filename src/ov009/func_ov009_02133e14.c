@@ -57,7 +57,7 @@ extern s32 func_0210d550(void *buf);
 extern s32 func_0210d59c(void *e, void *p);
 extern void func_0210d874(void *e, s32 a, s32 b);
 extern void func_0210d798(void *p, u32 a);
-extern void *func_02083330(void);
+extern void *SaveData_GetMainBlock(void);
 extern void func_02113fac(void);
 extern void func_02113fc0(void);
 extern void func_ov009_021341e0(C *c, u32 *p, s32 idx, u32 flag);
@@ -143,7 +143,7 @@ u32 func_ov009_02133e14(C *c)
         local8 = func_ov009_021349a4(c, v, 0x40);
         d = &b->rec[k].d;
         func_0210d798(d, 4);
-        func_0210d6f4(data_ov009_02134e68, func_02083330());
+        func_0210d6f4(data_ov009_02134e68, SaveData_GetMainBlock());
         func_02113fac();
         if (func_0210d770(c, k, data_ov009_02134e68, data_ov009_02134e62) == 1) {
             func_ov009_02133ddc(c, &local8, k);

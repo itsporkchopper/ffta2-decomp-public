@@ -6,7 +6,7 @@ typedef struct {
 
 extern void FX_InvAsync(s32 v);
 extern s32 FX_GetDivResult(void);
-extern void func_02009528(const M33 *src, M33 *dst);
+extern void MI_Copy36B(const M33 *src, M33 *dst);
 
 s32 func_02000ff0(const M33 *src, M33 *dst) {
     M33 tmp;
@@ -60,7 +60,7 @@ s32 func_02000ff0(const M33 *src, M33 *dst) {
     k6 = ((s64)src->m[0] * src->m[4] - (s64)src->m[3] * src->m[1]) >> 12;
     p->m[8] = ((s64)inv * k6) >> 12;
     if (p == &tmp) {
-        func_02009528(&tmp, dst);
+        MI_Copy36B(&tmp, dst);
     }
     return 0;
 }

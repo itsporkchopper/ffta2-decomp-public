@@ -13,7 +13,7 @@ extern T data_0211e9d8;
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern void func_02006d7c(T *);
-extern void func_02006e24(void);
+extern void OSi_RescheduleThread(void);
 
 u32 func_02007414(T *t, u32 prio)
 {
@@ -37,7 +37,7 @@ u32 func_02007414(T *t, u32 prio)
         }
         t->prio = prio;
         func_02006d7c(t);
-        func_02006e24();
+        OSi_RescheduleThread();
     }
     OS_RestoreInterrupts(s);
     return 1;

@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 func_020672ec(void);
+extern u32 Battle_GetContext(void);
 extern void func_0206d970(s32);
 extern s32 func_020917ac(void);
 extern void func_020918e4(u32);
@@ -9,7 +9,7 @@ extern void func_02083314(void);
 s32 func_0209cc68(u32 *o, u8 *p)
 {
     s32 r;
-    if (func_020672ec() != 0) func_0206d970(0);
+    if (Battle_GetContext() != 0) func_0206d970(0);
     switch (p[2]) {
     case 2: r = 2; break;
     case 3: r = 5; break;

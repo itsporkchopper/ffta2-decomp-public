@@ -8,7 +8,7 @@ extern void *data_02128f34;
 extern void *data_02128b64;
 extern void *data_02128b84;
 extern void *data_02128b74;
-extern A *func_02030214(u32 size, u32 z);
+extern A *Mem_AllocByCategory(u32 size, u32 z);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void func_02036744(void);
 extern void func_0203887c(void);
@@ -22,7 +22,7 @@ A *func_020278d8(A *a)
     A *h;
     u8 t;
     if (a == 0) return 0;
-    n = func_02030214(0x24c, 0);
+    n = Mem_AllocByCategory(0x24c, 0);
     MI_CpuCopy8(a, n, 0x24c);
     t = a->type;
     h = data_021289e0[t];

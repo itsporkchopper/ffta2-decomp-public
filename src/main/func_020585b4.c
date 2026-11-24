@@ -12,7 +12,7 @@ typedef struct O {
 } O;
 typedef struct { u8 pad[0x2000]; u8 pad2[0x5a4]; u32 f5a4; } W;
 
-extern void *func_0205d820(O *);
+extern void *UnitActor_GetUnit(O *);
 extern u32 func_02062208(void *);
 extern u32 func_02062378(O *, u32, u32);
 extern u32 func_020582e0(W *, u32, u32, u32, u32, u32);
@@ -38,7 +38,7 @@ extern void func_02058054(O *, N *);
 extern I *func_02058190(W *, u32);
 extern I *func_0203dc74(u32, u32, u32, u32, u32);
 
-static inline BOOL bit20(O *o) { return (func_020b4e18(func_0205d820(o), 8) & 0x20) != 0; }
+static inline BOOL bit20(O *o) { return (func_020b4e18(UnitActor_GetUnit(o), 8) & 0x20) != 0; }
 
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
@@ -53,7 +53,7 @@ u32 func_020585b4(W *w, O *o, u32 a, u32 b, u32 p4, u32 p5, u32 p6, u32 p7, u32 
     u32 r4;
     I *ip;
     if (p7 != 0) {
-        if (func_02062208(func_0205d820(o)) == 0) return 1;
+        if (func_02062208(UnitActor_GetUnit(o)) == 0) return 1;
     }
     one = 1;
     if (a == 0xff) {

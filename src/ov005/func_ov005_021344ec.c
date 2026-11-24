@@ -16,7 +16,7 @@ extern u8 *func_020e89a0(void);
 extern void *func_020b1cfc(u32, u32, void *, u32);
 extern s32 func_ov005_021335f8(void);
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_02084e74(u16, void *);
+extern void Msg_CopyRecord(u16, void *);
 extern void func_02054034(void *, void *);
 extern s32 func_ov005_0213430c(void);
 extern s32 func_ov005_021341ac(void);
@@ -45,6 +45,6 @@ void func_ov005_021344ec(s32 unused, s32 a, s32 b)
     r.f8 = 1;
     r.fc = b ? 1 : 0;
     r.b10 = 0xf8;
-    func_02084e74(a, buf);
+    Msg_CopyRecord(a, buf);
     func_02054034(&r, buf);
 }

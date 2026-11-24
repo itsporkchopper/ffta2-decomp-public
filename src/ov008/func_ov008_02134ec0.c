@@ -5,8 +5,8 @@ typedef struct { u32 a; u32 b; u32 c; void (*cb)(u32); } CB;
 extern s32 data_ov008_02139b00;
 extern u32 func_020d0bf8(u32 a);
 extern void func_020d0c20(u32 a, u32 b);
-extern void func_0205373c(s32 a);
-extern u32 func_0205355c(s32 a);
+extern void Obj_RequestCloseById(s32 a);
+extern u32 Obj_GetStateById(s32 a);
 extern void func_02099e94(void);
 extern void func_02093d0c(u32 a);
 extern u32 func_02091bfc(void);
@@ -21,9 +21,9 @@ void func_ov008_02134ec0(CB *p)
         return;
     }
     func_020d0c20(0x30, 1);
-    func_0205373c(data_ov008_02139b00);
+    Obj_RequestCloseById(data_ov008_02139b00);
     for (;;) {
-        if (func_0205355c(data_ov008_02139b00) == 6) {
+        if (Obj_GetStateById(data_ov008_02139b00) == 6) {
             data_ov008_02139b00 = -1;
             break;
         }

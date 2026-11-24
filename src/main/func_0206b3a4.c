@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0xc]; void (*f)(s32); } Vt;
 typedef struct { u8 pad[0xc90c]; Vt *vt; u8 pad2[0x30]; u8 *f940; } G;
 typedef struct { u8 pad[0x208]; s32 f208; } S;
-extern G *func_020672ec(void);
+extern G *Battle_GetContext(void);
 extern void func_01ff9218(void *, const char *, ...);
 extern const char data_0211c65c[];
 extern s32 func_0209be24(s32, s32);
@@ -15,7 +15,7 @@ s32 func_0206b3a4(void *s)
     if (func_0209be24(a, 0) != 0) {
         func_0209c0b0(a, 0);
         goto c;
-    b: func_020672ec()->vt->f(1);
+    b: Battle_GetContext()->vt->f(1);
     c: if (func_0209c0d0() == 0) goto b;
     }
     return 2;

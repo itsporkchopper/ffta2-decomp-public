@@ -17,10 +17,10 @@ typedef struct B {
 
 extern void FS_InitFile(B *);
 extern BOOL func_0200c370(B *, u32, u32, u32, u32);
-extern s32 func_0200c56c(B *, F *, u32);
+extern s32 FS_ReadFile(B *, F *, u32);
 extern void FS_CloseFile(B *);
 extern S func_0200c878(F *);
-extern BOOL func_0200c3b8(B *, S);
+extern BOOL FS_OpenFileFast(B *, S);
 
 BOOL func_0200c8a0(F *f, u32 flag, u32 n, u32 c, u32 e1, u32 e2, u32 e3, u32 e4)
 {
@@ -45,14 +45,14 @@ BOOL func_0200c8a0(F *f, u32 flag, u32 n, u32 c, u32 e1, u32 e2, u32 e3, u32 e4)
     if (!func_0200c370(&b, c, (u32)r6 + off, (u32)r6 + r7, -1)) {
         return 0;
     }
-    if (func_0200c56c(&b, f, 0x20) != 0x20) {
+    if (FS_ReadFile(&b, f, 0x20) != 0x20) {
         FS_CloseFile(&b);
         return 0;
     }
     FS_CloseFile(&b);
     f->f20 = flag;
     s = func_0200c878(f);
-    if (!func_0200c3b8(&b, s)) {
+    if (!FS_OpenFileFast(&b, s)) {
         return 0;
     }
     f->f24 = b.f24;

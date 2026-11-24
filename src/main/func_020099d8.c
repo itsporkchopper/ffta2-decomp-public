@@ -1,7 +1,7 @@
 #include "types.h"
 extern void func_020092e0(u32, s32);
 extern void MIi_CheckDma0SourceAddress(u32, u32, u32, u32);
-extern void func_01ff8480(u32, u32, u32, u32);
+extern void MIi_DmaSetParams(u32, u32, u32, u32);
 void func_020099d8(u32 ch, u32 a, u32 b, u32 size) {
     vu32 *ctl;
     func_020092e0(ch, -1);
@@ -11,5 +11,5 @@ void func_020099d8(u32 ch, u32 a, u32 b, u32 size) {
     }
     ctl = (vu32 *)(0x40000b0 + (ch * 3 + 2) * 4);
     while (*ctl & 0x80000000) {}
-    func_01ff8480(ch, a, b, 0xaf000001);
+    MIi_DmaSetParams(ch, a, b, 0xaf000001);
 }

@@ -25,7 +25,7 @@ extern void func_0210221c(void *p, u32 a, u32 b);
 extern void func_021025a8(void *p, u32 a, u32 b);
 extern void func_02101ea8(void *p, u32 a);
 extern void func_02102954(void *p, u32 a);
-extern void func_02030454(u32 a);
+extern void Mem_FreeAny(u32 a);
 extern void func_ov008_0213770c(void);
 extern void func_0205361c(void *p);
 
@@ -40,7 +40,7 @@ void func_ov008_02138cc0(void)
     func_021025a8(data_ov008_02139bfc, 0, 1);
     func_02101ea8(data_ov008_02139bd8, 1);
     func_02102954(data_ov008_02139bb0, 1);
-    func_02030454(data_ov008_02139b60.f44);
+    Mem_FreeAny(data_ov008_02139b60.f44);
     func_ov008_0213770c();
     i = 0;
     goto c;

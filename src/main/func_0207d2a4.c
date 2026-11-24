@@ -9,7 +9,7 @@ typedef struct { u8 pad[0x38]; u32 f38; } Z;
 extern void func_0206e018(u32 a, u8 *b, u8 *c);
 extern E *func_0207b998(Z *z);
 extern E *func_0207b9a0(Z *z, E *e);
-extern u32 func_0205d828(void *a, u32 b);
+extern u32 UnitActor_FindByUnit(void *a, u32 b);
 extern void func_0205b654(void *a, u32 b);
 extern Q *Mem_AllocHeap5Tail(u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
@@ -34,7 +34,7 @@ void func_0207d2a4(O *o, Z *z) {
     goto cond;
 body:
     if (e->f14 != 0) {
-        func_0205b654(o->f14 + 0x1b8 + 0x9c00, func_0205d828(o->f14 + 0x1b8 + 0x9c00, e->f10));
+        func_0205b654(o->f14 + 0x1b8 + 0x9c00, UnitActor_FindByUnit(o->f14 + 0x1b8 + 0x9c00, e->f10));
         q = Mem_AllocHeap5Tail(0x74);
         MI_CpuFill8(q, 0, 0x74);
         func_0206df80(e->f14, q->f10);

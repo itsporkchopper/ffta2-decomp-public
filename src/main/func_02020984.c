@@ -30,7 +30,7 @@ extern s32 data_021277d4;
 extern s32 data_021277dc;
 extern s32 data_021277d8;
 
-extern void func_0200c56c(u8 *o, void *p, s32 n);
+extern void FS_ReadFile(u8 *o, void *p, s32 n);
 
 void func_02020984(void)
 {
@@ -40,9 +40,9 @@ void func_02020984(void)
     u32 id;
     Hdr *h;
     s32 t, t2;
-    func_0200c56c(data_021277f0, &data_021277c0, 0x10);
-    func_0200c56c(data_021277f0, data_021277d0, 0xc);
-    func_0200c56c(data_021277f0, &data_021277d0->e[0], data_021277d0->cnt * 8);
+    FS_ReadFile(data_021277f0, &data_021277c0, 0x10);
+    FS_ReadFile(data_021277f0, data_021277d0, 0xc);
+    FS_ReadFile(data_021277f0, &data_021277d0->e[0], data_021277d0->cnt * 8);
     h = data_021277d0;
     t = data_021277c0.f4 - 0x10;
     t2 = t - 0x14;

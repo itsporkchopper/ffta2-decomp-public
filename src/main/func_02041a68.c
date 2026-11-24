@@ -11,7 +11,7 @@ typedef struct {
 } S;
 
 extern void func_020419f0(u8 *e);
-extern void func_02030454(u8 *p);
+extern void Mem_FreeAny(u8 *p);
 extern void Mem_FreeThunk(u32 p);
 extern void func_020a18a4(s32 a, s32 *b);
 
@@ -26,7 +26,7 @@ void func_02041a68(S *s)
         i++;
     cond:
         if (i < s->f10) goto body;
-        func_02030454(s->f14);
+        Mem_FreeAny(s->f14);
         s->f14 = 0;
     }
     s->f10 = 0;

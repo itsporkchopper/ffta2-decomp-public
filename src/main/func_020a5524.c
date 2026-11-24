@@ -11,11 +11,11 @@ extern u32 func_020b4e18(void *o, u32 b);
 extern s32 func_020b5980(void *o, u32 b);
 extern s32 func_020b6140(void *o, u32 b);
 extern u32 func_020a5bb4(void *o);
-extern void func_0201ffe8(void *p);
+extern void FileEntry_Close(void *p);
 extern void *func_0201fce4(void *a, void *b, s32 c, s32 d);
-extern u32 func_0201fea0(void);
+extern u32 FileEntry_GetSize(void);
 extern s32 Mem_AllocSigned(s32 a, s32 b);
-extern void func_0201ff60(void *a, s32 b, s32 c);
+extern void FileEntry_StartRead(void *a, s32 b, s32 c);
 static inline s32 f80(void *o) { return (func_020b4e18(o, 8) & 0x80) != 0; }
 static inline s32 f1(void *o) { return (func_020b4e18(o, 8) & 1) != 0; }
 s32 func_020a5524(void *o, void **hp, s32 *szp, s32 a3)
@@ -52,14 +52,14 @@ s32 func_020a5524(void *o, void **hp, s32 *szp, s32 a3)
         data_0213050c->b[func_020a5bb4(o)].f2f2 = 0;
     }
     if (*hp != 0) {
-        func_0201ffe8(*hp);
+        FileEntry_Close(*hp);
         *hp = 0;
     }
     *hp = func_0201fce4(*(void **)(data_02130174 + 8), data_0211d30c, r4, 1);
-    *szp = func_0201fea0();
+    *szp = FileEntry_GetSize();
     if (a3 == 0) {
         a3 = Mem_AllocSigned(5, *szp);
     }
-    func_0201ff60(*hp, a3, *szp);
+    FileEntry_StartRead(*hp, a3, *szp);
     return a3;
 }

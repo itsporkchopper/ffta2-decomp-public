@@ -1,11 +1,11 @@
 #include "types.h"
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern void func_020adc48(u32);
 void func_0206d8f4(u32 a)
 {
-    *(u32 *)(func_020672ec() + 0xc930) &= ~1;
+    *(u32 *)(Battle_GetContext() + 0xc930) &= ~1;
     if (a != 0) {
-        *(u32 *)(func_020672ec() + 0xc930) |= 1;
+        *(u32 *)(Battle_GetContext() + 0xc930) |= 1;
     }
-    func_020adc48((*(u32 *)(func_020672ec() + 0xc930) & 1) != 0);
+    func_020adc48((*(u32 *)(Battle_GetContext() + 0xc930) & 1) != 0);
 }

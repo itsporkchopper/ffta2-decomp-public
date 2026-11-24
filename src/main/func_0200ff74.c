@@ -13,7 +13,7 @@ extern void func_02007bac(void);
 extern void DC_StoreRange(u32, u32);
 extern void DC_InvalidateRange(u32, u32);
 extern void DC_WaitWriteBufferEmpty(void);
-extern void func_02007b10(void);
+extern void DC_FlushAll(void);
 extern void OS_SetIrqFunction(u32, void *);
 extern void OS_ResetRequestIrqMask(u32);
 extern void OS_EnableIrqMask(u32);
@@ -68,7 +68,7 @@ BOOL func_0200ff74(S *a) {
             DC_InvalidateRange(r9, r5);
             DC_WaitWriteBufferEmpty();
         } else {
-            func_02007b10();
+            DC_FlushAll();
         }
         OS_SetIrqFunction(0x80000, (void *)func_0200fea4);
         OS_ResetRequestIrqMask(0x80000);

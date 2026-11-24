@@ -2,12 +2,12 @@
 
 typedef struct { s32 f0; s32 chan; } G;
 
-extern G data_0211b980;
-extern u16 data_0211e8e0[];
+extern G gGxDisplayState;
+extern u16 gGxSavedDisplayMode[];
 extern void func_02003630(void);
-extern s32 func_02006b38(void);
+extern s32 OS_GetLockID(void);
 extern void OS_Terminate(void);
-extern void func_02008ec4(s32, u32, u32, u32);
+extern void MI_DmaFill32(s32, u32, u32, u32);
 extern void MIi_CpuClear32(u32, u32, u32);
 
 void func_0200334c(void)
@@ -18,21 +18,21 @@ void func_0200334c(void)
     *(volatile u16 *)0x04000304 = (*(volatile u16 *)0x04000304 & 0xfffffdf1) | 0xe | 0x200;
     *(volatile u16 *)0x04000304 |= 1;
     func_02003630();
-    if (data_0211e8e0[1] == 0) {
+    if (gGxSavedDisplayMode[1] == 0) {
         do {
-            r = func_02006b38();
+            r = OS_GetLockID();
             if (r == -3) {
                 OS_Terminate();
             }
-            data_0211e8e0[1] = r;
-        } while (data_0211e8e0[1] == 0);
+            gGxSavedDisplayMode[1] = r;
+        } while (gGxSavedDisplayMode[1] == 0);
     }
     *(volatile u16 *)0x04000004 = 0;
     *(volatile u32 *)0x04000000 = 0;
-    if (data_0211b980.chan != -1) {
-        func_02008ec4(data_0211b980.chan, 0x04000008, 0, 0x60);
+    if (gGxDisplayState.chan != -1) {
+        MI_DmaFill32(gGxDisplayState.chan, 0x04000008, 0, 0x60);
         *(volatile u16 *)0x0400006c = 0;
-        func_02008ec4(data_0211b980.chan, 0x04001000, 0, 0x70);
+        MI_DmaFill32(gGxDisplayState.chan, 0x04001000, 0, 0x70);
     } else {
         MIi_CpuClear32(0, 0x04000008, 0x60);
         *(volatile u16 *)0x0400006c = 0;

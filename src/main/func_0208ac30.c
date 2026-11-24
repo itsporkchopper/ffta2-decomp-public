@@ -2,8 +2,8 @@
 
 typedef struct { s32 a; void *b; } E;
 
-extern s32 func_02020000(s32);
-extern void func_0201ffe8(s32);
+extern s32 FileEntry_IsDone(s32);
+extern void FileEntry_Close(s32);
 extern void Mem_Free(void *);
 
 static inline void fr(void *p)
@@ -24,11 +24,11 @@ s32 func_0208ac30(E *e)
 body:
     p = &e[i];
     if (e[i].a == 0) goto next;
-    if (func_02020000(e[i].a) != 1) {
+    if (FileEntry_IsDone(e[i].a) != 1) {
         n++;
         goto next;
     }
-    func_0201ffe8(p->a);
+    FileEntry_Close(p->a);
     p->a = 0;
     if (p->b != 0) {
         fr(p->b);

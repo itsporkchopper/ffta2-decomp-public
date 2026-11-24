@@ -28,7 +28,7 @@ extern void func_020a0670(s32);
 extern s32 func_0208ac10(void);
 extern void func_020a2ae8(s32);
 extern s32 func_ov011_0213dcd8(Self *, s32, s32, s32, s32);
-extern s32 func_0205355c(s32);
+extern s32 Obj_GetStateById(s32);
 extern void func_0205370c(s32);
 extern void func_020538e0(s32);
 extern void func_ov011_0213d3ec(Self *);
@@ -60,7 +60,7 @@ s32 func_ov011_0213e4cc(Self *self) {
         }
         func_ov011_0213dcd8(self, 1, 0, 1, 1);
         if (self->wcc != -1) {
-            if (func_0205355c(self->wcc) == 5) {
+            if (Obj_GetStateById(self->wcc) == 5) {
                 func_0205370c(self->wcc);
                 func_020538e0(self->wcc);
                 if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 6) {

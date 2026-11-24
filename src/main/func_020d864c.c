@@ -1,7 +1,7 @@
 #include "types.h"
 extern void func_01ff9218(void *, const char *, ...);
-extern u8 *func_020672ec(void);
-extern void *func_0205d828(void *, s32);
+extern u8 *Battle_GetContext(void);
+extern void *UnitActor_FindByUnit(void *, s32);
 extern const char data_0211dcc4[];
 extern void *Mem_AllocHeap5(u32);
 extern void MI_CpuFill8(void *, s32, u32);
@@ -21,7 +21,7 @@ s32 func_020d864c(S *s)
     n = Mem_AllocHeap5(sz + 0x70);
     MI_CpuFill8(n, 0, sz + 0x70);
     n->f14 = b;
-    n->f10 = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, a);
+    n->f10 = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
     n->fc = a;
     n->f18 = c;
     w->f11c = List_Prepend(w->f11c, n);

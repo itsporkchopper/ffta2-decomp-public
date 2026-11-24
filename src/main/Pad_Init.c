@@ -6,7 +6,7 @@ typedef struct K {
 } K;
 extern K gPad;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void func_0201eab4(s32 a);
+extern void Pad_Enable(s32 a);
 
 void Pad_Init(void)
 {
@@ -18,5 +18,5 @@ void Pad_Init(void)
     k->fe = 0xff0;
     k->f8 = 0x2fff;
     k->f14 = 0;
-    func_0201eab4(0);
+    Pad_Enable(0);
 }

@@ -44,25 +44,25 @@ typedef struct L {
 extern u32 data_0211db74;
 extern D data_02128340;
 extern Cnt *data_021289dc;
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern s32 func_02029d7c(s32);
 extern s32 func_02029dd8(s32);
-extern s32 func_02086670(s32);
-extern void *func_0205d828(u8 *, s32);
+extern s32 Unit_GetByBattleSlot(s32);
+extern void *UnitActor_FindByUnit(u8 *, s32);
 extern E *func_020d0fe0(S *, void *);
 extern void func_0205e984(void *, s32);
-extern void func_0205e974(void *, s32);
+extern void UnitActor_SetAlpha(void *, s32);
 extern void func_0205e9c0(void *, s32);
 extern void func_0205eaec(void *, s32, s32);
 extern void func_0205ec60(void *, s32);
-extern u16 *func_02030214(u32, s32);
-extern void func_02030454(void *);
+extern u16 *Mem_AllocByCategory(u32, s32);
+extern void Mem_FreeAny(void *);
 extern void func_020835f8(s32, void *, void *, u32);
 
 #define BLK_HEAD(e, f) \
     if ((f)->b0 == 1 && (f)->b1 == 0) { \
         func_0205e984((e)->p0, 0x7fff); \
-        func_0205e974((e)->p0, 0x1f); \
+        UnitActor_SetAlpha((e)->p0, 0x1f); \
         if ((f)->fd == 1) {
 
 #define CAT(a, b) a##b
@@ -81,7 +81,7 @@ extern void func_020835f8(s32, void *, void *, u32);
             if (data_0211db74 != 0) { \
                 func_020835f8(1, (e)->p10, ((u16 * volatile *)bufs)[k], (e)->c); \
             } else { \
-                func_02030454(((u16 * volatile *)bufs)[k]); \
+                Mem_FreeAny(((u16 * volatile *)bufs)[k]); \
             }
 
 #define BLK_TAIL(e, f) \
@@ -94,7 +94,7 @@ extern void func_020835f8(s32, void *, void *, u32);
     }
 
 #define OBJ(fn, ex) \
-    func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(fn(ex)))
+    UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(fn(ex)))
 
 #define SEL(self) ((self)->p4[0x10b])
 
@@ -114,7 +114,7 @@ void func_020d29d4(S *self)
     u8 i;
     void *t;
 
-    g = func_020672ec();
+    g = Battle_GetContext();
     f = self->p10;
     switch (f->st) {
     case 0:
@@ -124,7 +124,7 @@ void func_020d29d4(S *self)
         e = (E *)((u8 *)self + 0x21c + i * 0x14);
         if (e == 0 || e->p0 == 0) goto fin;
         BLK_HEAD(e, f)
-            bufs[i] = func_02030214(e->c, 2);
+            bufs[i] = Mem_AllocByCategory(e->c, 2);
             COPY(e, bufs[i], *(u32 *)((u8 *)self + i * 0x14 + 0x228))
             BLK_SHOW(e, i)
         BLK_TAIL(e, f)
@@ -139,7 +139,7 @@ void func_020d29d4(S *self)
         e = func_020d0fe0(self, o);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
-            bufs[0] = func_02030214(e->c, 2);
+            bufs[0] = Mem_AllocByCategory(e->c, 2);
             COPY(e, bufs[0], e->c)
             BLK_SHOW(e, 0)
         BLK_TAIL(e, f)
@@ -150,7 +150,7 @@ void func_020d29d4(S *self)
         e = func_020d0fe0(self, o);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
-            bufs[0] = func_02030214(e->c, 2);
+            bufs[0] = Mem_AllocByCategory(e->c, 2);
             COPY(e, bufs[0], e->c)
             BLK_SHOW(e, 0)
         BLK_TAIL(e, f)
@@ -159,16 +159,16 @@ void func_020d29d4(S *self)
         {
             s32 a = func_02029d7c((s8)SEL(self));
             s32 b = func_02029dd8((s8)SEL(self));
-            a = func_02086670(a);
-            b = func_02086670(b);
-            t = func_0205d828(g + 0x1b8 + 0x9c00, a);
-            t2 = func_0205d828(g + 0x1b8 + 0x9c00, b);
+            a = Unit_GetByBattleSlot(a);
+            b = Unit_GetByBattleSlot(b);
+            t = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, a);
+            t2 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, b);
         }
         if (t == 0) goto fin;
         e = func_020d0fe0(self, t);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
-            bufs[0] = func_02030214(e->c, 2);
+            bufs[0] = Mem_AllocByCategory(e->c, 2);
             COPY(e, bufs[0], e->c)
             BLK_SHOW(e, 0)
         BLK_TAIL(e, f)
@@ -176,7 +176,7 @@ void func_020d29d4(S *self)
         e = func_020d0fe0(self, t2);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
-            bufs[1] = func_02030214(e->c, 2);
+            bufs[1] = Mem_AllocByCategory(e->c, 2);
             COPY(e, bufs[1], e->c)
             BLK_SHOW(e, 1)
         BLK_TAIL(e, f)
@@ -195,12 +195,12 @@ void func_020d29d4(S *self)
         goto cj;
     bj:
         {
-            s32 v = func_02086670(func_02029dd8(i));
+            s32 v = Unit_GetByBattleSlot(func_02029dd8(i));
             if (v == 0) {
                 i = data_021289dc->n;
                 goto xj;
             }
-            if (it == func_0205d828(g + 0x1b8 + 0x9c00, v)) goto xj;
+            if (it == UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, v)) goto xj;
             i++;
         }
     cj:
@@ -213,7 +213,7 @@ void func_020d29d4(S *self)
         e = func_020d0fe0(self, it);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
-            bufs[idx] = func_02030214(e->c, 2);
+            bufs[idx] = Mem_AllocByCategory(e->c, 2);
             COPY(e, bufs[idx], e->c)
             BLK_SHOW(e, idx)
             idx++;
@@ -232,7 +232,7 @@ void func_020d29d4(S *self)
         e = func_020d0fe0(self, o);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
-            bufs[i] = func_02030214(e->c, 2);
+            bufs[i] = Mem_AllocByCategory(e->c, 2);
             COPY(e, bufs[i], e->c)
             BLK_SHOW(e, i)
         BLK_TAIL(e, f)
@@ -247,7 +247,7 @@ void func_020d29d4(S *self)
         e = func_020d0fe0(self, o);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
-            bufs[0] = func_02030214(e->c, 2);
+            bufs[0] = Mem_AllocByCategory(e->c, 2);
             COPY(e, bufs[0], e->c)
             BLK_SHOW(e, 0)
         BLK_TAIL(e, f)
@@ -259,7 +259,7 @@ void func_020d29d4(S *self)
         e = func_020d0fe0(self, o);
         if (e == 0) goto fin;
         BLK_HEAD(e, f)
-            bufs[i + 1] = func_02030214(e->c, 2);
+            bufs[i + 1] = Mem_AllocByCategory(e->c, 2);
             COPY(e, bufs[i + 1], e->c)
             BLK_SHOW(e, i + 1)
         BLK_TAIL(e, f)
@@ -278,7 +278,7 @@ void func_020d29d4(S *self)
             e = func_020d0fe0(self, it);
             if (e == 0) goto fin;
             BLK_HEAD(e, f)
-                bufs[i] = func_02030214(e->c, 2);
+                bufs[i] = Mem_AllocByCategory(e->c, 2);
                 COPY(e, bufs[i], e->c)
                 BLK_SHOW(e, i)
                 i++;
@@ -299,7 +299,7 @@ void func_020d29d4(S *self)
             e = func_020d0fe0(self, it);
             if (e == 0) goto fin;
             BLK_HEAD(e, f)
-                bufs[i] = func_02030214(e->c, 2);
+                bufs[i] = Mem_AllocByCategory(e->c, 2);
                 COPY(e, bufs[i], e->c)
                 BLK_SHOW(e, i)
                 i++;
@@ -317,12 +317,12 @@ fin:
     goto cleanup_cond;
 cleanup_body:
     if (*(u16 **)((u8 *)e + i * 0x14) != 0) {
-        func_02030454(*(u16 **)((u8 *)e + i * 0x14));
+        Mem_FreeAny(*(u16 **)((u8 *)e + i * 0x14));
         *(u16 **)((u8 *)e + i * 0x14) = 0;
     }
     if (*(void **)((u8 *)it + i * 0x14) != 0) {
         void **pp = (void **)((u8 *)it + i * 0x14);
-        func_02030454(*(void **)((u8 *)it + i * 0x14));
+        Mem_FreeAny(*(void **)((u8 *)it + i * 0x14));
         *pp = 0;
     }
     i++;

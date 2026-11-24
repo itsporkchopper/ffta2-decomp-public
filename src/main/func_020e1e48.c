@@ -34,11 +34,11 @@ typedef struct {
 extern void func_020e52fc(O *o);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern void func_020e5efc(O *o, u16 v);
-extern s32 func_0205355c(s32 h);
+extern s32 Obj_GetStateById(s32 h);
 extern void func_020e1df4(O *o);
 extern void func_020e1da0(O *o);
 extern void func_020e1cc0(s32 h);
-extern void func_0205373c(s32 h);
+extern void Obj_RequestCloseById(s32 h);
 extern void func_0205361c(s32 *h);
 
 s32 func_020e1e48(O *o, M *m)
@@ -64,7 +64,7 @@ s32 func_020e1e48(O *o, M *m)
         switch (o->fa3) {
         case 1:
             if (o->fa8_5) {
-                r = func_0205355c(o->ff4);
+                r = Obj_GetStateById(o->ff4);
                 if (r != 2 && r != 3) {
                     goto e1;
                 }
@@ -79,7 +79,7 @@ s32 func_020e1e48(O *o, M *m)
             break;
         case 3:
             if (o->ff4 != -1) {
-                r = func_0205355c(o->ff4);
+                r = Obj_GetStateById(o->ff4);
                 if (r != 5 && r != 6) {
                     goto e2;
                 }
@@ -94,7 +94,7 @@ s32 func_020e1e48(O *o, M *m)
         break;
     case 2:
         if (o->ff4 != -1) {
-            func_0205373c(o->ff4);
+            Obj_RequestCloseById(o->ff4);
             func_0205361c(&o->ff4);
             o->ff4 = -1;
         }

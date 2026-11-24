@@ -68,8 +68,8 @@ extern u8 func_0208fef0(s32 a);
 extern u8 func_0208ffd0(s32 a);
 extern void func_020d66dc(void *o);
 extern u32 Util_ZeroToOne(u32 a);
-extern u32 func_02086670(u32 a);
-extern u8 *func_020672ec(void);
+extern u32 Unit_GetByBattleSlot(u32 a);
+extern u8 *Battle_GetContext(void);
 
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
@@ -111,13 +111,13 @@ BOOL func_020d6478(O *o)
         } else {
             t = Util_ZeroToOne(data_0212876c.fe4);
         }
-        data_02128308.f4 = func_02086670(t);
+        data_02128308.f4 = Unit_GetByBattleSlot(t);
         g = data_021289dc;
         n = 0;
         if (g->h1f2.f9 == 0) {
             goto c1;
         b1:
-            t = func_02086670(Util_ZeroToOne(g->f10[n]));
+            t = Unit_GetByBattleSlot(Util_ZeroToOne(g->f10[n]));
             k = n + 1;
             data_0212830c[k] = t;
             n = k;
@@ -127,7 +127,7 @@ BOOL func_020d6478(O *o)
         } else {
             goto c2;
         b2:
-            t = func_02086670(Util_ZeroToOne(data_02128854[n]));
+            t = Unit_GetByBattleSlot(Util_ZeroToOne(data_02128854[n]));
             k = n + 1;
             data_0212830c[k] = t;
             n = k;
@@ -135,7 +135,7 @@ BOOL func_020d6478(O *o)
             if (n < data_0212876c.f1e8) goto b2;
         }
     }
-    p = *(N **)(func_020672ec() + 0xc358);
+    p = *(N **)(Battle_GetContext() + 0xc358);
     goto c3;
 b3:
     if (p->fef <= 1) {

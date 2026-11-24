@@ -1,5 +1,5 @@
 #include "types.h"
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern void func_0206dbec(void);
 extern s32 func_020eca4c(u32, u32, u32, u32);
 extern void func_020ecbb0(u8 *, s32, u32, u32);
@@ -13,7 +13,7 @@ void func_0206db7c(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f)
         r = func_020eca4c(a, b, c, d);
     }
     {
-        u8 *p = func_020672ec();
-        func_020ecbb0(p + 0xc5e0, r, f, *(u32 *)(*(u8 **)(func_020672ec() + 0xc454) + 8));
+        u8 *p = Battle_GetContext();
+        func_020ecbb0(p + 0xc5e0, r, f, *(u32 *)(*(u8 **)(Battle_GetContext() + 0xc454) + 8));
     }
 }

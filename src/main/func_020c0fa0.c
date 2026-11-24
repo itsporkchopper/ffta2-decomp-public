@@ -2,8 +2,8 @@
 typedef struct { u32 pad[8]; u32 f20; } O;
 typedef struct { u32 pad[8]; u32 b0 : 1; u32 b1 : 1; } P;
 extern P *func_020cb068(u32 a);
-extern u32 func_020672ec(void);
-extern u32 func_0205d828(u32 a, u32 b);
+extern u32 Battle_GetContext(void);
+extern u32 UnitActor_FindByUnit(u32 a, u32 b);
 extern u32 func_020c0c70(u32 self, u32 a, u32 b, u32 c, u32 e);
 extern O *func_020c0dd0(u32 *s, u32 a, u32 b);
 extern s32 func_020c0df0(u32 *s, u32 a, u32 b, O *o);
@@ -31,7 +31,7 @@ s32 func_020c0fa0(u32 *s, u8 *a, s32 n, u16 d3, u8 e0, u8 f0, u32 g0)
     s32 k, fl;
     s8 dx, dy, vx, vy;
     r = func_020cb068(d3);
-    w = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, *s);
+    w = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, *s);
     i = total = 0;
     e = e0;
     f = f0;

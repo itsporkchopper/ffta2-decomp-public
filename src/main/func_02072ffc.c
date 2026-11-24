@@ -22,7 +22,7 @@ typedef struct { u32 f0; s32 f4; s32 f8; u8 pad[0x1c]; F28 f28; } E;
 typedef struct { u8 pad[8]; u8 f8; u8 f9; } Q;
 extern void func_0206e018(s32 o, u8 *x, u8 *y);
 extern Q *func_020b4e18(s32 o, s32 k);
-extern s32 func_0205d828(void *a, s32 b);
+extern s32 UnitActor_FindByUnit(void *a, s32 b);
 extern s32 func_020b5424(s32 o, s32 k);
 extern void func_020709c0(void *pg, s32 o, s32 b, s32 c, s32 d, u16 e);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -60,7 +60,7 @@ s32 func_02072ffc(u8 *pg, u16 k, s32 obj, s32 obj2, s16 *p5, s16 *p6, u8 p7, u8 
     }
     func_0206e018(obj, &coords[3], &coords[2]);
     q = func_020b4e18(obj, 1);
-    if (func_0205d828(pg + 0x1b8 + 0x9c00, obj2) != 0) {
+    if (UnitActor_FindByUnit(pg + 0x1b8 + 0x9c00, obj2) != 0) {
         func_0206e018(obj2, &coords[1], &coords[0]);
     } else {
         coords[1] = p7;

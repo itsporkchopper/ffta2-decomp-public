@@ -1,11 +1,11 @@
 #include "types.h"
 typedef struct { u8 p0[0xd3]; u8 fd3; } G;
 extern G *data_0212eea8;
-extern s32 func_0208f048();
+extern s32 Map_IsInitialized();
 extern void func_020d61f4();
 void func_0208fea4(s32 a, u8 b)
 {
-    func_0208f048();
+    Map_IsInitialized();
     switch (a) {
     case 0:
         data_0212eea8->fd3 = b;

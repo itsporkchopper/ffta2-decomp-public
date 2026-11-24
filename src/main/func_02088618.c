@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void func_020cae98(s32 a);
-extern void func_02084d38(s32 a);
+extern void MsgGroup_Unload(s32 a);
 extern s32 func_0201f568(void);
 extern void func_0204bce8(s32 a);
 extern void func_020a2c4c(void);
@@ -15,9 +15,9 @@ void func_02088618(void)
     func_020cae98(0x15);
     func_020cae98(2);
     func_020cae98(3);
-    func_02084d38(0x2f);
-    func_02084d38(0x1e);
-    func_02084d38(0x1f);
+    MsgGroup_Unload(0x2f);
+    MsgGroup_Unload(0x1e);
+    MsgGroup_Unload(0x1f);
     if (func_0201f568() == 7) {
         func_0204bce8(0);
     }

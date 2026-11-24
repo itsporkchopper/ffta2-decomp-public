@@ -3,13 +3,13 @@ typedef struct { u8 pad[0xc93c]; s8 b; } G;
 typedef struct N { u8 pad[0xc]; u32 id; s32 f10; s32 f14; s32 f18; u16 f1c; u16 f1e; } N;
 typedef struct { u8 pad[0x100]; N *l100; void *l104; s32 pad2; s32 f10c; } S;
 typedef struct { u8 pad[8]; S *s; void (*wait)(s32); } O;
-extern G *func_020672ec(void);
+extern G *Battle_GetContext(void);
 extern void func_020a512c(s32 a);
 extern s32 func_020a5178(void);
 extern s32 func_020a25e8(s32 a);
 extern void func_020a25c4(void);
 extern s32 func_020a5268(void);
-extern void func_020835a4(s32 a, s32 b, s32 c, s32 d);
+extern void TransferQueue_Push(s32 a, s32 b, s32 c, s32 d);
 extern s32 func_020836e8(s32 a, s32 b);
 extern void func_020a5000(s32 a);
 extern s32 func_020a4ebc(u32 a);
@@ -27,7 +27,7 @@ void func_021036b0(O *o)
     s32 r7;
     s32 r4;
     N *n;
-    func_020672ec()->b++;
+    Battle_GetContext()->b++;
     func_020a512c(5);
     goto c1;
 w1:
@@ -36,16 +36,16 @@ c1:
     if (func_020a5178() == 0) goto w1;
     s->f10c = func_020a25e8(0x60);
     if (s->f10c == -1) func_020a25c4();
-    func_020835a4(1, s->f10c, func_020a5268(), 0x60);
+    TransferQueue_Push(1, s->f10c, func_020a5268(), 0x60);
     do {
         o->wait(1);
     } while (func_020836e8(func_020a5268(), s->f10c) != 0);
     func_020a5000(3);
-    func_020672ec()->b--;
+    Battle_GetContext()->b--;
 top:
     n = s->l100;
     if (n != 0) {
-        func_020672ec()->b++;
+        Battle_GetContext()->b++;
         r6 = func_020a4ebc((u16)n->id);
         func_020a4ed4(r6, 5);
         goto c2;
@@ -60,13 +60,13 @@ c2:
         r4 = func_020a51d4(r7, (u16)n->id);
         n->f10 = func_020a23b8(n->f1e);
         n->f14 = s->f10c + n->f1c * r4;
-        func_020835a4(0, n->f10, r7, n->f1e);
+        TransferQueue_Push(0, n->f10, r7, n->f1e);
         do {
             o->wait(1);
         } while (func_020836e8(r7, n->f10) != 0);
         func_020a5000(r6);
         Mem_Free(r7);
-        func_020672ec()->b--;
+        Battle_GetContext()->b--;
         s->l100 = List_Remove(s->l100, n);
         s->l104 = List_Prepend(s->l104, n);
     }

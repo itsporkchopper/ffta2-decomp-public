@@ -1,6 +1,6 @@
 #include "types.h"
 extern u16 gGXState[];
-extern void func_02003690(u32);
+extern void GX_VRAMCNT_SetLCDC_(u32);
 void func_02003c28(s32 m) {
     gGXState[0] = ~m & (gGXState[0] | gGXState[8]);
     gGXState[8] = m;
@@ -17,5 +17,5 @@ void func_02003c28(s32 m) {
         *(vu32 *)0x04000000 &= ~0x80000000;
         break;
     }
-    func_02003690(gGXState[0]);
+    GX_VRAMCNT_SetLCDC_(gGXState[0]);
 }

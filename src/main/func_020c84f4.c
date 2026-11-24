@@ -18,7 +18,7 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_020c9e0c(u32 a, u8 *b, s32 c, s32 d, s32 e, u16 *f);
 extern u32 func_020b5424(u32 id, u32 k);
 extern s32 func_020c3f30(u8 *s, s32 a);
-extern s32 func_020635d0(u32 a, s32 b);
+extern s32 Unit_TestFlag(u32 a, s32 b);
 extern s32 func_020c670c(u8 *s, s32 a, s32 b, s32 c, u32 d);
 extern void func_020c7448(u8 *s, s32 a);
 extern s32 func_020c82bc(u8 *s, s32 a, s32 b, s32 c, u16 *o, u8 *p, u8 *q);
@@ -110,7 +110,7 @@ b4:
         q[9] = r8->f7;
     case 2:
         if (func_020c3f30(self, 0) <= 0) goto nx;
-        if (func_020c670c(self, 3, func_020635d0(so, 0x1e), func_020635d0(so, 0x1d), so) <= 0) goto nx;
+        if (func_020c670c(self, 3, Unit_TestFlag(so, 0x1e), Unit_TestFlag(so, 0x1d), so) <= 0) goto nx;
         func_020c7448(self, 0);
         func_020c7448(self, a);
         r = func_020c82bc(self, b, c, (s32)s5, ob, s4, 0);

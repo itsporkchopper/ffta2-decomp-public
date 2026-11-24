@@ -17,7 +17,7 @@ typedef struct {
     void *ff4;
 } G;
 extern G *data_0212eea8;
-extern s32 func_0208f200(void);
+extern s32 Map_IsLoaded(void);
 extern void func_ov000_01ffd06c(s32, s32, s32, s32);
 extern void func_ov000_01ffd05c(s32);
 extern s32 func_0208cafc(void *);
@@ -30,7 +30,7 @@ void func_0208f614(void)
     s32 n;
     vu32 *g;
     vu16 *d;
-    if (func_0208f200() == 0) return;
+    if (Map_IsLoaded() == 0) return;
     if (data_0212eea8->fl.b0 == 0) return;
     func_ov000_01ffd06c(data_0212eea8->f24, data_0212eea8->f26, data_0212eea8->f34, 0);
     g = (vu32 *)0x4000440;

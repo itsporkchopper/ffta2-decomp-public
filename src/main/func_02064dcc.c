@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 func_020635d0(u32, u32);
+extern u32 Unit_TestFlag(u32, u32);
 extern void func_02064f50(u32, u32, u32);
 extern s32 func_020bb9e0(u32, u32, u32 *, u32);
 extern u32 func_020b4e18(u32, u32);
@@ -12,7 +12,7 @@ void func_02064dcc(u32 a, s32 b, s32 c)
     u32 found;
     s32 n, i;
     s32 dx, dy;
-    if (func_020635d0(a, 0x1d) != 0 || func_020635d0(a, 0x1e) != 0) {
+    if (Unit_TestFlag(a, 0x1d) != 0 || Unit_TestFlag(a, 0x1e) != 0) {
         func_02064f50(a, b, c);
         return;
     }

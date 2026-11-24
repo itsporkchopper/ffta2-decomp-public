@@ -22,9 +22,9 @@ typedef struct {
 extern S data_0212903c[];
 
 extern S *func_02042058(u32);
-extern s32 func_0201fea0(u32);
+extern s32 FileEntry_GetSize(u32);
 extern u32 Mem_AllocFromHeap(u32, u32, u32, u32);
-extern void func_0201ff60(u32, u32, s32);
+extern void FileEntry_StartRead(u32, u32, s32);
 extern void func_0201b4c4(void *);
 
 #pragma opt_strength_reduction off
@@ -36,7 +36,7 @@ S *func_02042080(u32 a, u32 idx)
     s = func_02042058(idx);
     s->aa4 = idx;
     s->aa0 = a;
-    r = func_0201fea0(a);
+    r = FileEntry_GetSize(a);
     switch (idx) {
     case 0:
     case 1:
@@ -64,7 +64,7 @@ S *func_02042080(u32 a, u32 idx)
         s->a98 = Mem_AllocFromHeap(5, 0x4b000, 1, 0);
         s->f5 = 1;
     }
-    func_0201ff60(s->aa0, s->a98, r);
+    FileEntry_StartRead(s->aa0, s->a98, r);
     func_0201b4c4(s->h94);
     j = 0;
     goto cond;

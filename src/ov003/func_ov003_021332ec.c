@@ -44,7 +44,7 @@ extern u32 func_020d3a5c(void);
 extern void *func_02053ae0(void *, u32);
 extern void func_0205668c(void *, void *);
 extern void func_0205370c(void *);
-extern s32 func_0205355c(void *);
+extern s32 Obj_GetStateById(void *);
 extern s32 func_020d0c50(s32);
 extern void func_ov003_021377d0(void);
 extern void func_ov003_021376d8(void);
@@ -105,7 +105,7 @@ s32 func_ov003_021332ec(Self *self)
     func_0205370c(h);
     r4 = 1;
     for (;;) {
-        if (func_0205355c(h) == 2) break;
+        if (Obj_GetStateById(h) == 2) break;
         self->wait(r4);
     }
     if (data_0213143e != 0) {
@@ -120,11 +120,11 @@ s32 func_ov003_021332ec(Self *self)
     r7 = 0;
     r4 = 1;
     for (;;) {
-        if (func_0205355c(h) == 7) {
+        if (Obj_GetStateById(h) == 7) {
             r7 = 1;
             break;
         }
-        if (func_0205355c(h) == 9) break;
+        if (Obj_GetStateById(h) == 9) break;
         self->wait(r4);
     }
     func_02053924(h);

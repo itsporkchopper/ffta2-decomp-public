@@ -77,7 +77,7 @@ extern Blk data_027e117c;
 extern u32 data_027e1174[];
 extern u32 func_ov000_01ffcf68(void);
 extern void MI_Copy64B(u32, void *);
-extern u32 func_0201f53c(void);
+extern u32 Scene_GetCurrentId(void);
 extern u32 func_020f97d8(void);
 extern void func_0208fac0(s16 *, s16 *);
 extern double func_02018038(u32);
@@ -115,7 +115,7 @@ void func_ov000_01ffcab4(Src *p, u32 a1, u16 *a2, u32 a3, s32 *a4, u32 a5, u32 a
     r4->fc = p->f30 >> (4 - (p->f2c == 2));
     MI_Copy64B(a1, (u8 *)r4 + 0x14);
     if (a9 == 0 && a10 == 0) {
-        if (func_0201f53c() == 2 || func_0201f53c() == 3) {
+        if (Scene_GetCurrentId() == 2 || Scene_GetCurrentId() == 3) {
             if (func_020f97d8() == 0) {
                 func_0208fac0(&x, &y);
                 r4->f44 = (s32)((u32)r4->f44 - (u32)(((x + 0x80) * 0x1000) / 100));

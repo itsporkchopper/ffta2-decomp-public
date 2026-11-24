@@ -1,11 +1,11 @@
 #include "types.h"
-extern u8 *func_02083330(void);
+extern u8 *SaveData_GetMainBlock(void);
 extern void *func_020caed0(s32 n);
 extern void func_020f46b4(u32 id);
 extern void func_020f4838(u32 id);
 void func_020f52e8(void)
 {
-    u8 *p = func_02083330() + 0x390 + 0x3000;
+    u8 *p = SaveData_GetMainBlock() + 0x390 + 0x3000;
     u32 i;
     if (func_020caed0(11) == 0) {
         p[2]++;

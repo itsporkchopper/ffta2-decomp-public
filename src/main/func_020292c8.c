@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_02030454(void *p);
+extern void Mem_FreeAny(void *p);
 
 typedef struct { u8 *first; u32 b; } G;
 extern G *data_02128b60;
@@ -12,7 +12,7 @@ void func_020292c8(void)
     goto cond;
 body:
     next = *(u8 **)(p + 0xe8);
-    func_02030454(p);
+    Mem_FreeAny(p);
     p = next;
 cond:
     if (p != 0) goto body;

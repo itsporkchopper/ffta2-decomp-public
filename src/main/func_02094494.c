@@ -1,10 +1,10 @@
 #include "types.h"
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern u32 func_020b4e18(u32, u32);
 extern void func_020642b0();
 static inline BOOL z6(u32 a) { return func_020b4e18(a, 6) == 0; }
 u32 func_02094494(u32 a, u32 b)
 {
-    if (!z6(a)) func_020642b0(func_020672ec() + 0x1b8 + 0x9c00, a, b);
+    if (!z6(a)) func_020642b0(Battle_GetContext() + 0x1b8 + 0x9c00, a, b);
     return a;
 }

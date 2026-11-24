@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u32 pad[5]; u32 f14; u8 *f18; s32 f1c; u32 a:1; u32 b:1; } O;
-extern void func_02030454(u8 *p);
+extern void Mem_FreeAny(u8 *p);
 extern void func_02086118(u8 *p);
 extern void Mem_FreeThunk(u8 *p);
 extern u32 func_020a22e8(u32 a, u32 off);
@@ -21,7 +21,7 @@ void func_0210221c(O *o, u32 a, s32 c)
     }
     if (o->f18 != 0) {
     if (o->a == 1) {
-        func_02030454(o->f18);
+        Mem_FreeAny(o->f18);
     } else if (o->b == 1) {
         func_02086118(o->f18);
     } else {

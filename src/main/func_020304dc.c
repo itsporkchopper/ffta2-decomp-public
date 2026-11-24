@@ -11,7 +11,7 @@ extern s32 data_0211bf9c;
 extern C *data_021289d8;
 extern u32 data_027e1368;
 extern s32 strcmp(const char *a, const char *b);
-extern u8 *func_02030214(s32 n, s32 i);
+extern u8 *Mem_AllocByCategory(s32 n, s32 i);
 extern void func_02030adc(u8 *p, s32 n);
 extern void MI_CpuCopy8(u8 *src, u8 *dst, s32 n);
 extern void MI_CpuFill8(u8 *dst, s32 v, s32 n);
@@ -73,7 +73,7 @@ body:
             if (c->f2_2) {
                 c->f23c = p;
             } else {
-                data_021289d8->f23c = func_02030214(r10, 0);
+                data_021289d8->f23c = Mem_AllocByCategory(r10, 0);
                 MI_CpuCopy8(p, data_021289d8->f23c, (r10 / 16) * 16);
             }
             r6 = data_021289d8->f23c;
@@ -107,7 +107,7 @@ body:
             if (c->f2_2) {
                 c->f240 = p;
             } else {
-                data_021289d8->f240 = func_02030214(r10, 0);
+                data_021289d8->f240 = Mem_AllocByCategory(r10, 0);
                 MI_CpuCopy8(p, data_021289d8->f240, (r10 / 16) * 16);
             }
             r6 = data_021289d8->f240;
@@ -138,7 +138,7 @@ body:
             if (*(u16 *)(q + 2) == 0x700) goto b7;
         x7:
             r10 = (q - p) - 4;
-            data_021289d8->f244 = func_02030214(r10, 0);
+            data_021289d8->f244 = Mem_AllocByCategory(r10, 0);
             MI_CpuCopy8(p, data_021289d8->f244, (r10 / 16) * 16);
             r6 = data_021289d8->f244;
             q = r6 + 4;
@@ -184,7 +184,7 @@ body:
             t = *(u16 *)(q + 2);
             if (t == 0x600 || t == 0x610 || t == 0x620) goto b1;
         d1:
-            data_021289d8->f248 = func_02030214(r10, 0);
+            data_021289d8->f248 = Mem_AllocByCategory(r10, 0);
             len = (s32)r6;
             q = p + 4;
             r8 = 0;

@@ -15,7 +15,7 @@ extern s32 func_0210d230(void *b);
 extern void func_0210d3cc(void *b);
 extern s32 func_0210d16c(s32 o, void *h, void *buf, s32 n, s32 c);
 extern s32 func_0210d2fc(void *h, s32 n);
-extern void func_02006ba0(u32 h);
+extern void OS_ReleaseLockID(u32 h);
 
 s32 func_0210d460(void)
 {
@@ -37,7 +37,7 @@ s32 func_0210d460(void)
         }
         if (r4 == 0) r4 = func_0210d2fc(&s.h, r5);
     }
-    func_02006ba0(s.h);
+    OS_ReleaseLockID(s.h);
     s.h = 0;
     if (r4 != 1) return 0;
     if (r6 == 1) return 0x400;

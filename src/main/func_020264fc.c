@@ -45,19 +45,19 @@ extern void func_020228ac(void);
 extern void func_0206dcc8(u32);
 extern void func_0206dcf8(u32);
 extern void func_0206dd60(s32);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern void func_0205e984(void *, u32);
-extern void func_0205e974(void *, u32);
+extern void UnitActor_SetAlpha(void *, u32);
 extern u32 func_0205eb7c(void *, void *, void *);
 extern u32 func_0205ebfc(void *);
-extern void func_020835a4(u32, u32, u32, u32);
+extern void TransferQueue_Push(u32, u32, u32, u32);
 extern void func_0205ec60(void *, u32);
 extern void func_0208fdc4(u32, u32);
 extern void func_0208fea4(u32, u32);
 extern void func_0208fd7c(u32, u32);
 extern void func_0208ffa4(u32, u32);
 extern s32 func_0208ffd0(u32);
-extern void func_02030454(void *);
+extern void Mem_FreeAny(void *);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_0202833c(void);
 extern u32 func_020a2804(u32);
@@ -151,15 +151,15 @@ void func_020264fc(void)
         }
         data_02128340.h0 = data_02128340.h0 - *(s32 *)&data_0211bf80;
         if (data_02128340.h0 <= 0) {
-            base = func_020672ec();
+            base = Battle_GetContext();
             list = *(u32 **)(base + 0xc358);
             goto lc;
         lb:
             func_0205e984(list, 0x7fff);
-            func_0205e974(list, 0x1f);
+            UnitActor_SetAlpha(list, 0x1f);
             if (data_02128340.f1 == 1) {
                 u32 r6 = func_0205eb7c(base + 0x1b8 + 0x9c00, list, &sp8);
-                func_020835a4(1, func_0205ebfc(list), sp8, r6);
+                TransferQueue_Push(1, func_0205ebfc(list), sp8, r6);
                 func_0205ec60(list, 1);
             }
             list = (u32 *)*list;
@@ -180,15 +180,15 @@ void func_020264fc(void)
         db:
             {
                 if (data_02128588[k].v != 0) {
-                    func_02030454(data_02128588[k].v);
+                    Mem_FreeAny(data_02128588[k].v);
                     data_02128588[k].v = 0;
                 }
                 if (data_0212858c[k].v != 0) {
-                    func_02030454(data_0212858c[k].v);
+                    Mem_FreeAny(data_0212858c[k].v);
                     data_0212858c[k].v = 0;
                 }
                 if (data_02128590[k].h != 0) {
-                    func_02030454(data_02128590[k].h);
+                    Mem_FreeAny(data_02128590[k].h);
                     data_02128590[k].h = 0;
                 }
                 MI_CpuFill8(&data_02128584[k], 0, 0x14);
@@ -200,7 +200,7 @@ void func_020264fc(void)
             func_0202833c();
         } else {
             oi = 0;
-            active = *(u32 **)(func_020672ec() + 0xc358);
+            active = *(u32 **)(Battle_GetContext() + 0xc358);
             goto ec;
         eb:
             {
@@ -214,7 +214,7 @@ void func_020264fc(void)
                 ((E32 *)((u8 *)&data_02128340 + 24))[oi].v = c;
                 ((E32 *)((u8 *)&data_02128340 + 32))[oi].v = d;
                 func_0205e984(active, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
-                func_0205e974(active, (d >> 12) & 0xff);
+                UnitActor_SetAlpha(active, (d >> 12) & 0xff);
             }
             if (data_02128340.f1 == 1) {
                 if (data_02128594[oi].b == 0) {
@@ -273,7 +273,7 @@ void func_020264fc(void)
                     if (k < (cnt >> 1)) goto gb;
                     {
                         u32 off = oi * 20;
-                        func_020835a4(1, func_0205ebfc(active), *(u32 *)((u8 *)data_02128590 + off), cnt);
+                        TransferQueue_Push(1, func_0205ebfc(active), *(u32 *)((u8 *)data_02128590 + off), cnt);
                     }
                 }
             }

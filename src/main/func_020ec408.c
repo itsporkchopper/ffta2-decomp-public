@@ -7,7 +7,7 @@ typedef struct { u8 pad[8]; void *f8; } Tk;
 typedef struct { u32 pad : 8; u32 f : 1; } B;
 extern const char data_0211e338[], data_0211e35c[];
 extern void MI_CpuFill8(void *, u32, u32);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern void func_02082154(u8 *, u32, T *);
 extern void func_020ec94c(void);
 extern s32 func_020ec984(void);
@@ -58,7 +58,7 @@ void func_020ec408(T *self)
     MI_CpuFill8(&w, 0, 0x1c);
     w.fc = (self->f8 & 1) != 0;
     w.f10 = (self->f8 & 2) != 0;
-    func_02082154(func_020672ec(), 0, self);
+    func_02082154(Battle_GetContext(), 0, self);
     func_020ec94c();
     goto c0;
 b0:
@@ -125,6 +125,6 @@ b3:
 c3:
     if (func_020ec9dc() == 0) goto b3;
     func_020ec72c(1);
-    func_02082388(func_020672ec(), self, w.f10, 0, 0);
+    func_02082388(Battle_GetContext(), self, w.f10, 0, 0);
     func_020499a4(0x90d1, -1, 1, self);
 }

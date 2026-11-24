@@ -3,9 +3,9 @@ typedef struct { u32 pad : 12; u32 m : 4; u32 pad2 : 1; u32 b17 : 1; } Q;
 typedef struct { u8 pad[0xc0]; u32 fc0; } S;
 typedef struct { u32 f0; u8 f4; u8 f5; } G;
 extern G *data_02131168;
-extern u32 func_0205d820(S *s);
-extern s32 func_020635d0(u32 o, u32 n);
-extern u32 func_020672ec(void);
+extern u32 UnitActor_GetUnit(S *s);
+extern s32 Unit_TestFlag(u32 o, u32 n);
+extern u32 Battle_GetContext(void);
 extern u32 func_020fae00(u32 a, u32 b, u32 c);
 extern u32 func_020fae50(u32 a, u32 b, u32 c);
 extern Q *func_020fad98(u32 a);
@@ -23,9 +23,9 @@ s32 func_020c09ec(S *s, u32 b, u32 c, u32 d)
     Q *q;
     u32 o;
     u32 f;
-    o = func_0205d820(s);
-    if (func_020635d0(o, 0x1d) == 0) {
-        p = func_020fae00(func_020672ec() + 0x328 + 0xc400, (u8)b, (u8)c);
+    o = UnitActor_GetUnit(s);
+    if (Unit_TestFlag(o, 0x1d) == 0) {
+        p = func_020fae00(Battle_GetContext() + 0x328 + 0xc400, (u8)b, (u8)c);
         x = (u8)b;
         y = (u8)c;
         goto cond;

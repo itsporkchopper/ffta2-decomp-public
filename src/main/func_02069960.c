@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
 extern const char data_0211c570[];
 extern void func_01ff9218(void *, const char *, ...);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern s32 func_0206558c(s32 a);
 extern s32 func_020c37a8(s32 a);
 extern void func_02049518(u32 a, s32 b, s32 c, s32 d, s32 e);
@@ -12,10 +12,10 @@ extern void func_020a2ae8(s32 a);
 extern void func_020c2aac(s32 a, u32 b, s32 c);
 extern s32 func_020c2fc0(void);
 extern void func_020c2e84(void);
-extern u8 *func_0205d828(u8 *a, s32 b);
+extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
 extern s32 func_020650c8(u8 *a, u8 *h, s32 b, s32 c, s32 d, u32 e);
 extern void func_020642b0(u8 *p, s32 a, s32 b);
-extern s32 func_020643cc(u8 *p, s32 a);
+extern s32 UnitActor_IsQueueEmptyByUnit(u8 *p, s32 a);
 #pragma opt_propagation off
 s32 func_02069960(S *self)
 {
@@ -26,7 +26,7 @@ s32 func_02069960(S *self)
     func_01ff9218(self, data_0211c570, &a, &b, &c, &d);
     if (func_0206558c(a) != 0) {
         if (func_020c37a8(a) != 0) {
-            u32 v = *(u32 *)(func_020672ec() + 0xc000 + 0x90c);
+            u32 v = *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c);
             t = 0;
             func_02049518(v, 4, 1, 0xa9, t);
         }
@@ -37,29 +37,29 @@ s32 func_02069960(S *self)
     }
     if (func_020c37a8(a) != 0) {
         if (d != 0) func_020479fc(a, 1);
-        if (*(u32 *)(func_020672ec() + 0xc000 + 0x92c) == 0) {
-            func_020c2aac(a, *(u32 *)(func_020672ec() + 0xc000 + 0x90c), 4);
+        if (*(u32 *)(Battle_GetContext() + 0xc000 + 0x92c) == 0) {
+            func_020c2aac(a, *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c), 4);
             t = 1;
         w:
             if (func_020c2fc0() != 0) {
-                ((V *)*(u32 *)(func_020672ec() + 0xc000 + 0x90c))->f0c(t);
+                ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
                 goto w;
             }
             func_020c2e84();
         }
     }
-    h = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, a);
+    h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
     if (h != 0) {
-        g = func_020672ec();
-        self->f208 = func_020650c8(g + 0x1b8 + 0x9c00, h, b, c, d, *(u32 *)(func_020672ec() + 0xc000 + 0x90c));
+        g = Battle_GetContext();
+        self->f208 = func_020650c8(g + 0x1b8 + 0x9c00, h, b, c, d, *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c));
         if (self->f208 == 0) {
-            func_020642b0(func_020672ec() + 0x1b8 + 0x9c00, a, 0);
+            func_020642b0(Battle_GetContext() + 0x1b8 + 0x9c00, a, 0);
             t = 1;
             goto c1;
         b1:
-            ((V *)*(u32 *)(func_020672ec() + 0xc000 + 0x90c))->f0c(t);
+            ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
         c1:
-            if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, a) == 0) goto b1;
+            if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a) == 0) goto b1;
         }
     }
     return 2;

@@ -5,7 +5,7 @@ extern u16 data_0211a238[];
 extern E data_0212e4ec[];
 extern void func_02084898(void);
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_02084d38();
+extern void MsgGroup_Unload();
 extern void func_02084bc0();
 extern void func_020a97ac(void);
 void func_0208492c(void)
@@ -20,11 +20,11 @@ body:
     i++;
 cond:
     if (i < 0x2f) goto body;
-    func_02084d38(0);
+    MsgGroup_Unload(0);
     func_02084bc0(8, 0);
-    func_02084d38(1);
+    MsgGroup_Unload(1);
     func_02084bc0(8, 1);
-    func_02084d38(9);
+    MsgGroup_Unload(9);
     func_02084bc0(8, 9);
     func_020a97ac();
 }

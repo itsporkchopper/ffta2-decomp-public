@@ -5,7 +5,7 @@ typedef struct { u32 f0; u32 f4; u32 w8; u32 fc; u32 f10; u8 name[0x80]; } D;
 typedef struct { u8 pad0[0x20]; T t20; u32 w2c; T t30; u8 *path; u32 isdir; T *out; } F;
 extern s32 FSi_TranslateCommand(F *, u32);
 extern s32 func_0200b028(u8 *, u8 *, u32);
-extern void func_0200b138(F *, u32);
+extern void FSi_SeekDirDirect(F *, u32);
 s32 func_0200b388(F *f) {
     D d;
     u8 *path = f->path;
@@ -38,7 +38,7 @@ s32 func_0200b388(F *f) {
                     goto next;
                 }
                 if ((n == 2) & (path[1] == 0x2e)) {
-                    if (*(u16 *)((u8 *)f + 0x24) != 0) func_0200b138(f, *(u32 *)((u8 *)f + 0x2c));
+                    if (*(u16 *)((u8 *)f + 0x24) != 0) FSi_SeekDirDirect(f, *(u32 *)((u8 *)f + 0x2c));
                     path += 2;
                     goto next;
                 }

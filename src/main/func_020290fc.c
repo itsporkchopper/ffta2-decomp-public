@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_02030454(void *p);
+extern void Mem_FreeAny(void *p);
 
 typedef struct Node {
     u8 pad0[0xe4];
@@ -25,7 +25,7 @@ body:
         else data_02128b60->first = next;
         if (next != 0) next->prev = n->prev;
         else data_02128b60->last = n->prev;
-        func_02030454(n);
+        Mem_FreeAny(n);
     }
     n = next;
 cond:

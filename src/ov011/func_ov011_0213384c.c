@@ -11,19 +11,19 @@ typedef struct {
     u32 fl;
 } Self;
 
-extern s32 func_0205355c(void *);
+extern s32 Obj_GetStateById(void *);
 extern u32 Pad_GetRepeat(void);
 extern s32 func_ov011_0213ea98(void *, u16);
 extern s32 func_0205395c(void *);
 extern void func_02053924(void *);
 extern u16 func_02053aa8(void *);
 extern void func_020a2ae8(s32);
-extern void func_0205373c(void *);
+extern void Obj_RequestCloseById(void *);
 extern void func_ov011_0213fd48(void *, s32);
 extern void func_0205361c(void *);
 
 s32 func_ov011_0213384c(Self *self) {
-    switch (func_0205355c(self->h)) {
+    switch (Obj_GetStateById(self->h)) {
     case 3:
         if (func_ov011_0213ea98(self->obj, Pad_GetRepeat() & 0x300) == 0x11) {
             self->obj[0][2] = 0x15;
@@ -43,7 +43,7 @@ s32 func_ov011_0213384c(Self *self) {
         }
         self->fl |= 2;
         func_020a2ae8(1);
-        func_0205373c(self->h);
+        Obj_RequestCloseById(self->h);
         func_ov011_0213fd48(self->obj, 2);
         break;
     case 9:
@@ -51,7 +51,7 @@ s32 func_ov011_0213384c(Self *self) {
         if (func_0205395c(self->h) != 0) {
             func_02053924(self->h);
         }
-        func_0205373c(self->h);
+        Obj_RequestCloseById(self->h);
         break;
     case 5:
         func_0205361c(&self->h);

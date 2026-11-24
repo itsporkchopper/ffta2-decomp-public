@@ -8,10 +8,10 @@ typedef struct { u8 b0, b1, b2, b3; } E;
 typedef struct { T *p; T *q; } P;
 extern P data_02131168;
 extern const char data_0211d4cc[];
-extern B *func_020672ec(void);
+extern B *Battle_GetContext(void);
 extern void func_020700dc(void *);
 extern s32 func_020701f8(void *);
-extern R *func_0205d828(void *, s32);
+extern R *UnitActor_FindByUnit(void *, s32);
 extern void func_02090140(u8 *, u8 *);
 extern s32 func_02092664(s32, s32);
 extern void func_020926cc(s32, s32);
@@ -21,7 +21,7 @@ extern T *Mem_AllocHeap5(s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_020b5424(s32, s32);
 extern s32 Rand_NextU32(s32);
-extern s32 func_020635d0(s32, s32);
+extern s32 Unit_TestFlag(s32, s32);
 extern s32 func_020b5980(s32, s32);
 extern s32 func_020ca144(T *);
 extern s32 func_020bb9e0(s32, s32, s32 *, s32);
@@ -51,10 +51,10 @@ void func_020c2aac(s32 p0, O *p1, s32 p2)
     s32 n;
     s32 cnt;
     s32 sum;
-    B *bb = func_020672ec();
+    B *bb = Battle_GetContext();
     bb->f = bb->f + 1;
-    func_020700dc((u8 *)func_020672ec() + 0xc46c);
-    r6 = func_0205d828((u8 *)func_020672ec() + 0x1b8 + 0x9c00, p0);
+    func_020700dc((u8 *)Battle_GetContext() + 0xc46c);
+    r6 = UnitActor_FindByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p0);
     if (r6->fc0 == 0) {
         func_02090140(&c1, &c0);
         r6->fc0 = func_02092664(c1, c0);
@@ -87,14 +87,14 @@ l1:
     n++;
 c1:
     if (n < cnt) goto l1;
-    if (func_020635d0(p0, 0x20) != 0) t->fl &= ~1;
+    if (Unit_TestFlag(p0, 0x20) != 0) t->fl &= ~1;
     flag = chk(p0);
     if (flag != 0) t->fl &= ~2;
     if (func_020ca144(t) != 0) t->fl |= 8;
     n = func_020bb9e0(5, 0, buf, 0xc);
     cnt = 0;
     sum = 0;
-    if (func_020635d0(p0, 0x1d) != 0) {
+    if (Unit_TestFlag(p0, 0x1d) != 0) {
         i = 0;
         goto c2;
     l2:
@@ -103,7 +103,7 @@ c1:
         i++;
     c2:
         if (i < n) goto l2;
-    } else if (func_020635d0(p0, 0x1e) != 0) {
+    } else if (Unit_TestFlag(p0, 0x1e) != 0) {
         i = 0;
         goto c3a;
     l3a:
@@ -142,10 +142,10 @@ c1:
 l4:
     p1->fn(1);
 c4:
-    if (func_020701f8((u8 *)func_020672ec() + 0xc46c) == 0) goto l4;
+    if (func_020701f8((u8 *)Battle_GetContext() + 0xc46c) == 0) goto l4;
     t->f1c = Mem_AllocFromHeap(0xc, 0x1700, 4, 0);
     MI_CpuFill8((void *)t->f1c, 0xff, 0x1700);
-    func_02082a98(func_020672ec());
+    func_02082a98(Battle_GetContext());
     data_02131168.q = 0;
     data_02131168.p = t;
 }

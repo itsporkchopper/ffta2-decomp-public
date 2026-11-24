@@ -11,7 +11,7 @@ extern s32 func_02020014(void);
 extern s32 func_0206f084(void);
 extern void func_02093e0c(u32 a);
 extern u32 *func_020bca7c(void);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern void func_020bcea8(u32 a);
 extern void func_0208fac0(s16 *a, s16 *b);
 extern void func_02091a4c(s32 a, s32 b);
@@ -51,7 +51,7 @@ s32 func_02089bcc(T *t)
     func_02093e0c(0x28);
     p = func_020bca7c();
     *p |= 0x200;
-    func_020bcea8(*(u32 *)(func_020672ec() + 0xc918));
+    func_020bcea8(*(u32 *)(Battle_GetContext() + 0xc918));
     func_0208fac0(&pr[1], &pr[0]);
     func_02091a4c(pr[1], pr[0]);
     func_02096050();

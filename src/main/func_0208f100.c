@@ -3,7 +3,7 @@ typedef struct { u16 f0; u16 f2; u8 f4, f5, f6; u8 p[0x100 - 7 + 0xa8 - 0]; u16 
 typedef struct { u8 p[0x11]; u8 f11; u8 q[2]; u16 f14; } T;
 extern G *data_0212eea8;
 extern T *data_0212eec0;
-extern s32 func_0208f048(void);
+extern s32 Map_IsInitialized(void);
 extern s32 func_0208f268(void);
 
 static inline void set1(u16 a, u8 *b)
@@ -26,7 +26,7 @@ static inline void set1(u16 a, u8 *b)
 void func_0208f100(u16 a, u8 *b)
 {
     s32 i;
-    if (func_0208f048() == 0) return;
+    if (Map_IsInitialized() == 0) return;
     if (func_0208f268() == 0) return;
     set1(a, b);
     if (data_0212eea8->f5 == 4) data_0212eea8->f5 = 0;

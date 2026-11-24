@@ -3,7 +3,7 @@
 #pragma opt_strength_reduction off
 
 extern s32 abs(s32 v);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 
 void func_02061300(s32 *out, s32 start, s32 n)
 {
@@ -21,7 +21,7 @@ c0:
     if (start < 0) start = 0;
     goto cond;
 body:
-    out[i] = *(s32 *)(func_020672ec() + start * 4 + 0xc380);
+    out[i] = *(s32 *)(Battle_GetContext() + start * 4 + 0xc380);
     start++;
     i++;
 cond:

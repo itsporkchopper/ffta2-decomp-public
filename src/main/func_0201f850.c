@@ -15,14 +15,14 @@ typedef struct {
 
 extern u8 data_0212619c[];
 extern s8 data_02126194;
-extern u8 data_02127704[];
-extern Ent data_0212622c[];
+extern u8 gFileEntryQueue[];
+extern Ent gFileEntries[];
 extern s32 data_0211be18;
 
-extern void func_0200c57c(u8 *o, u32 a, u32 b);
-extern void func_0200c56c(u8 *o, u32 a, u32 b);
+extern void FS_SeekFile(u8 *o, u32 a, u32 b);
+extern void FS_ReadFile(u8 *o, u32 a, u32 b);
 extern void func_02020900(void);
-extern void func_020097d8(u32 a, u32 b);
+extern void MI_UncompressLZ8(u32 a, u32 b);
 extern void func_0200996c(u32 a, u32 b);
 extern void func_02009874(u32 a, u32 b);
 extern void func_0201df90(void);
@@ -39,10 +39,10 @@ top:
     i = 0;
     goto cond;
 body:
-    if (data_02127704[i] == 0xff) goto next;
-    e = &data_0212622c[data_02127704[i]];
+    if (gFileEntryQueue[i] == 0xff) goto next;
+    e = &gFileEntries[gFileEntryQueue[i]];
     if (e->state != 2) goto next;
-    data_02127704[i] = 0xff;
+    gFileEntryQueue[i] = 0xff;
     if (e->type == 0) {
         src = e->f10;
     } else {
@@ -50,7 +50,7 @@ body:
     }
     rem = e->f18;
     o = data_0212619c;
-    func_0200c57c(o, e->f4 + e->f14, 0);
+    FS_SeekFile(o, e->f4 + e->f14, 0);
     for (;;) {
         data_02126194 = 1;
         n = data_0211be18;
@@ -60,7 +60,7 @@ body:
             n = rem;
             rem = 0;
         }
-        func_0200c56c(o, src, n);
+        FS_ReadFile(o, src, n);
         if (data_02126194 == 2) {
             data_02126194 = 0;
             func_02020900();
@@ -76,7 +76,7 @@ body:
         case 0:
             break;
         case 1:
-            func_020097d8(e->f1c, e->f10);
+            MI_UncompressLZ8(e->f1c, e->f10);
             break;
         case 2:
             func_0200996c(e->f1c, e->f10);
@@ -92,7 +92,7 @@ body:
         case 8:
             switch (*(u32 *)e->f1c & 0xf0) {
             case 0x10:
-                func_020097d8(e->f1c, e->f10);
+                MI_UncompressLZ8(e->f1c, e->f10);
                 break;
             case 0x20:
                 func_02009874(e->f1c, e->f10);

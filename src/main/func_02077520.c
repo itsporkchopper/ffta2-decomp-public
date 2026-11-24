@@ -33,7 +33,7 @@ typedef struct { u8 pad[0xc]; u32 f0c; } O8;
 
 extern void MI_CpuFill8(void *, u32, u32);
 extern E *func_0207b898(u32);
-extern void func_02062f00(u32, u32, u32);
+extern void Unit_SetFlag(u32, u32, u32);
 extern void func_020709c0(u8 *, u32, s32, s32, s32, u16);
 extern u32 func_020b5424(u32, s32);
 extern u32 func_020b4e18(u32, u32);
@@ -113,7 +113,7 @@ extern void func_020766e8(u32, s32, s32, s32, s32, s32, s32, void *);
 extern s32 func_02048da8(u16);
 extern s32 func_02072d30(u16);
 extern s32 func_020760e8(R *, s16 *);
-extern s32 func_020635d0(u32, s32);
+extern s32 Unit_TestFlag(u32, s32);
 extern void func_02075f40(void *, u32, u32, u32, u32, u32, s32);
 extern void func_02076080(R *, u32);
 extern void Dir_GetDelta(u32, u8 *, u8 *);
@@ -141,9 +141,9 @@ extern s32 func_02063204(u32 *, s32, u8 *, s32);
 extern s32 func_0205cc84(u32, s32, s32);
 extern u32 Rand_NextU32(u32);
 extern u32 func_02059a0c(u8 *, u32);
-extern void func_0205e974(u32, u32);
-extern s32 func_020643cc(u8 *, u32);
-extern u8 *func_020672ec(void);
+extern void UnitActor_SetAlpha(u32, u32);
+extern s32 UnitActor_IsQueueEmptyByUnit(u8 *, u32);
+extern u8 *Battle_GetContext(void);
 extern s32 func_020ec1ac(u8 *, u32);
 extern s32 func_02048e08(u16);
 extern void func_020831d8(void *);
@@ -203,7 +203,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
     e->f2c = 0;
     if (d->b12) e->f2c |= 0x40;
     e->f35 = 0;
-    if (p7 == 0 && a3 != 0) func_02062f00(a3, 0xe, 0);
+    if (p7 == 0 && a3 != 0) Unit_SetFlag(a3, 0xe, 0);
     func_020709c0(g, a3, d->b13, p9, p13, (u16)d->fc);
     if (p9 != 0) e->f2c |= 1;
     if (p11 != 0) e->f2c |= 4;
@@ -693,7 +693,7 @@ l7926c:
         case 0x338:
         case 0x348:
         case 0x34b:
-            if (func_020635d0(r6, 3) == 0) goto n79a14;
+            if (Unit_TestFlag(r6, 3) == 0) goto n79a14;
         case 0x341:
         case 0x343:
         case 0x344:
@@ -946,12 +946,12 @@ l79d44:
                 s88 = func_02062e9c(tgt, id);
                 func_020758d8(g, r->u.el, res214, cnt, s8c, s88, 0, 0, 0, tgt, 0, 0, 0, p8, 1);
                 r->n = r->n + 1;
-                func_0205e974(func_02059a0c(g + 0x9db8, tl[k3]), 0);
+                UnitActor_SetAlpha(func_02059a0c(g + 0x9db8, tl[k3]), 0);
                 goto d7a11c;
             d7a10c:
                 (*(void (**)(u32))(*(u32 *)(g + 0xc90c) + 0xc))(1);
             d7a11c:
-                if (func_020643cc(func_020672ec() + 0x9db8, tl[k3]) == 0) goto d7a10c;
+                if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, tl[k3]) == 0) goto d7a10c;
                 goto n7a164;
             }
         n7a13c:

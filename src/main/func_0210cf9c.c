@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u16 func_02006b38(void);
+extern u16 OS_GetLockID(void);
 extern void func_0200f610(u32 a);
 extern void func_0200f620(u32 a);
 extern u32 func_0200fc14(u32 a);
@@ -16,7 +16,7 @@ static inline BOOL chk(void)
 s32 func_0210cf9c(u16 *p)
 {
     u32 r;
-    *p = func_02006b38();
+    *p = OS_GetLockID();
     func_0200f610(*p);
     r = func_0200fc14(0x1001);
     if (r == 0) func_0200f5c4();

@@ -6,7 +6,7 @@ extern void func_0205b930(void *);
 extern void func_0207d508(s32, s32, s32);
 extern s32 BitArray_Test(s32, s32);
 extern void func_0206e37c(s32, s32, s32);
-extern void *func_020672ec(void);
+extern void *Battle_GetContext(void);
 extern void func_020642b0(void *, s32, s32);
 extern void func_0206e2f0(s32, s32);
 extern void func_0206ec8c(s32, s32);
@@ -30,7 +30,7 @@ s32 func_0206cb50(u8 *g, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, u32 a6, s32 a7,
         }
         if (BitArray_Test(a4, 0xb) != 0) func_0206e37c(a1, 0, a7);
         if (BitArray_Test(a3, 9) != 0) {
-            func_020642b0((u8 *)func_020672ec() + 0x1b8 + 0x9c00, a1, 1);
+            func_020642b0((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, a1, 1);
             func_0206e2f0(a1, 1);
             o[1] = 1;
         }

@@ -41,7 +41,7 @@ extern const char data_0211bd1c[4];
 extern const char data_0211bd20[4];
 
 extern void func_02017918(Form *form, double x, Dec *dec);
-extern void func_02012e04(Dec *dec, s32 new_length);
+extern void MslDecimal_RoundAsciiDigits(Dec *dec, s32 new_length);
 
 #define ISUPPER(c) (((c) < 0 || (c) >= 128) ? 0 : (data_02119474[c] & 0x200))
 
@@ -117,7 +117,7 @@ char *func_02012f28(double x, char *buff, Fmt f)
     case 'g':
     case 'G':
         if (dec.length > prec) {
-            func_02012e04(&dec, prec);
+            MslDecimal_RoundAsciiDigits(&dec, prec);
         }
         if (dec.exp < -4 || dec.exp >= prec) {
             if (alt) {
@@ -144,7 +144,7 @@ char *func_02012f28(double x, char *buff, Fmt f)
     case 'E':
     e_format:
         if (dec.length > prec + 1) {
-            func_02012e04(&dec, prec + 1);
+            MslDecimal_RoundAsciiDigits(&dec, prec + 1);
         }
         n = dec.exp;
         sign = '+';
@@ -189,7 +189,7 @@ char *func_02012f28(double x, char *buff, Fmt f)
             frac = 0;
         }
         if (frac > prec) {
-            func_02012e04(&dec, dec.length - (frac - prec));
+            MslDecimal_RoundAsciiDigits(&dec, dec.length - (frac - prec));
             if ((frac = dec.length - dec.exp - 1) < 0) {
                 frac = 0;
             }

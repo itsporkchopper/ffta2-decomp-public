@@ -1,6 +1,6 @@
 #include "types.h"
 extern void func_020835f8(u32, u32, u32, u32);
-extern void func_020835a4(u32, u32, u32, u32);
+extern void TransferQueue_Push(u32, u32, u32, u32);
 void func_020a21fc(u32 k, u32 a, u32 b, u32 unused, u32 flag) {
     if (flag != 0) {
         switch (k) {
@@ -11,10 +11,10 @@ void func_020a21fc(u32 k, u32 a, u32 b, u32 unused, u32 flag) {
         }
     } else {
         switch (k) {
-        case 0: func_020835a4(0x14, b, a, unused); return;
-        case 1: func_020835a4(0x15, b, a, unused); return;
-        case 2: func_020835a4(0x16, b, a, unused); return;
-        case 3: func_020835a4(0x17, b, a, unused); return;
+        case 0: TransferQueue_Push(0x14, b, a, unused); return;
+        case 1: TransferQueue_Push(0x15, b, a, unused); return;
+        case 2: TransferQueue_Push(0x16, b, a, unused); return;
+        case 3: TransferQueue_Push(0x17, b, a, unused); return;
         }
     }
 }

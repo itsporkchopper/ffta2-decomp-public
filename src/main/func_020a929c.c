@@ -5,7 +5,7 @@
 typedef struct { void *f0; u32 *f4; } GG;
 extern GG data_021301f4;
 extern u8 data_02130ef4[];
-extern s32 func_02020000(void *);
+extern s32 FileEntry_IsDone(void *);
 extern void MI_CpuCopy8(u32, void *, u32);
 extern void func_020a9250(void);
 s32 func_020a929c(void)
@@ -14,7 +14,7 @@ s32 func_020a929c(void)
     s32 i;
     GG *g = &data_021301f4;
     if (g->f0 == 0 || g->f4 == 0) return 1;
-    if (func_02020000(g->f0) != 0) {
+    if (FileEntry_IsDone(g->f0) != 0) {
         i = 0;
         goto cond;
 body:

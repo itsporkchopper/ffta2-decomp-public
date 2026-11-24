@@ -2,10 +2,10 @@
 
 extern const char data_0211c938[];
 extern s32 func_01ff9218();
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern u32 func_0207b998(u32 a);
 extern u32 *func_0207b9a0(u32 a, u32 *b);
-extern u32 func_0205d828(u8 *a, u32 b);
+extern u32 UnitActor_FindByUnit(u8 *a, u32 b);
 extern void func_0205d9b0(u32 a, u8 *b, u8 *c);
 
 u32 func_0207eb6c(u32 self, u32 list)
@@ -18,7 +18,7 @@ u32 func_0207eb6c(u32 self, u32 list)
     goto cond;
     body:
     {
-        u32 r = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, p[4]);
+        u32 r = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, p[4]);
         if (r != 0) {
             func_0205d9b0(r, &c, &d);
             if (c == x && d == y) return p[4];

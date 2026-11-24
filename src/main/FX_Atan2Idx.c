@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern const s16 data_02118774[];
+extern const s16 gFxAtanIndexTable[];
 extern s32 FX_Div(s32, s32);
 
 u16 FX_Atan2Idx(s32 a, s32 b)
@@ -81,8 +81,8 @@ u16 FX_Atan2Idx(s32 a, s32 b)
     }
     if (flag != 0) {
         q = FX_Div(num, b);
-        return base + data_02118774[q >> 5];
+        return base + gFxAtanIndexTable[q >> 5];
     }
     q = FX_Div(num, b);
-    return base - data_02118774[q >> 5];
+    return base - gFxAtanIndexTable[q >> 5];
 }

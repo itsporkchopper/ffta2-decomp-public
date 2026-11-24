@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 func_020635d0(u32, s32);
+extern s32 Unit_TestFlag(u32, s32);
 extern s32 Rand_NextU16(void);
 extern s32 func_020bb9e0(u32, u32, u32 *, u32);
 extern BOOL func_02062228(u32, u32);
@@ -18,8 +18,8 @@ u8 func_02064f50(u32 a, s32 b, s32 c, s32 best)
     s8 dx;
     s8 dy;
     s32 sum;
-    if ((i = func_020635d0(a, 0x1d)) != 0) return Rand_NextU16() % 4;
-    f1e = func_020635d0(a, 0x1e);
+    if ((i = Unit_TestFlag(a, 0x1d)) != 0) return Rand_NextU16() % 4;
+    f1e = Unit_TestFlag(a, 0x1e);
     yo = 0;
     xo = 0;
     best = 0x400;

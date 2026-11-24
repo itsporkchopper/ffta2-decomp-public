@@ -43,7 +43,7 @@ extern s32 data_021277d8;
 extern s32 data_02127798;
 
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 func_0200c57c(void *p, u32 a, u32 b);
+extern s32 FS_SeekFile(void *p, u32 a, u32 b);
 extern void func_020201c0(void);
 extern void func_020201e8(void);
 extern void MIi_CpuCopy16(void *dst, void *src, u32 n);
@@ -85,7 +85,7 @@ void func_02020288(s32 a)
     n = data_021277bc;
     r9 = (u16 *)(data_02127790 + 0x2c80);
     if (n <= 0) {
-        func_0200c57c(&data_021277f0, (data_021277d0->cnt - 1) * 8 + 0x24, 0);
+        FS_SeekFile(&data_021277f0, (data_021277d0->cnt - 1) * 8 + 0x24, 0);
         m = data_021277c0[1] - 0x10;
         u = m - 0x14;
         data_021277bc = u - ((data_021277d0->cnt - 1) << 3);
@@ -149,7 +149,7 @@ void func_02020288(s32 a)
         data_02127778.a = data_02127768.a;
         data_02127778.b = data_02127768.b;
         data_021277bc = data_021277b8;
-        func_0200c57c(&data_021277f0, data_021277e0, 0);
+        FS_SeekFile(&data_021277f0, data_021277e0, 0);
         k = data_021277dc & 0x3ff;
         if (j == t) {
             goto cond;

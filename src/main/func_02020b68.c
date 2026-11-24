@@ -30,7 +30,7 @@ extern u32 SND_GetCurrentCommandTag(void);
 extern u32 SND_FlushCommand(u32);
 extern void SND_WaitForCommandProc(u32);
 extern void FS_CloseFile(void *);
-extern void func_0200c428(void *, u32);
+extern void FS_OpenFile(void *, u32);
 extern void func_02020984(void);
 extern void func_020201c0(void);
 extern s32 _s32_div_f(s32, s32);
@@ -78,7 +78,7 @@ void func_02020b68(u32 a)
     if (f != 0) {
         FS_CloseFile(&data_021277f0);
     }
-    func_0200c428(&data_021277f0, a);
+    FS_OpenFile(&data_021277f0, a);
     func_02020984();
     func_020201c0();
     data_021277ec = 0;

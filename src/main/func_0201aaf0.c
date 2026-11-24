@@ -37,9 +37,9 @@ typedef struct {
 } Heap;
 
 extern void func_0201a9cc(Range *r, void *blk);
-extern void *func_0201a9f8(L2 *l, void *blk);
-extern Blk *func_0201aa50(Range *r, u16 magic);
-extern void *func_0201aa20(L2 *l, void *n, void *after);
+extern void *ExpHeap_RemoveBlock(L2 *l, void *blk);
+extern Blk *ExpHeap_InitBlock(Range *r, u16 magic);
+extern void *ExpHeap_InsertBlockAfter(L2 *l, void *n, void *after);
 extern void MIi_CpuClear32(u32 a, u32 b, u32 c);
 
 u32 func_0201aaf0(Heap *h, void *blk, u32 addr, u32 size, u16 flag)
@@ -59,14 +59,14 @@ u32 func_0201aaf0(Heap *h, void *blk, u32 addr, u32 size, u16 flag)
     hi.end = lo.end;
     lo.end = r5;
     hi.start = size + addr;
-    p = func_0201a9f8((L2 *)h, blk);
+    p = ExpHeap_RemoveBlock((L2 *)h, blk);
     if (lo.end - lo.start >= 0x14) {
-        p = func_0201aa20((L2 *)h, func_0201aa50(&lo, 0x4652), p);
+        p = ExpHeap_InsertBlockAfter((L2 *)h, ExpHeap_InitBlock(&lo, 0x4652), p);
     } else {
         lo.end = lo.start;
     }
     if (hi.end - hi.start >= 0x14) {
-        func_0201aa20((L2 *)h, func_0201aa50(&hi, 0x4652), p);
+        ExpHeap_InsertBlockAfter((L2 *)h, ExpHeap_InitBlock(&hi, 0x4652), p);
     } else {
         hi.start = hi.end;
     }
@@ -76,7 +76,7 @@ u32 func_0201aaf0(Heap *h, void *blk, u32 addr, u32 size, u16 flag)
     }
     mid.start = r5;
     mid.end = hi.start;
-    b = func_0201aa50(&mid, 0x5544);
+    b = ExpHeap_InitBlock(&mid, 0x5544);
     b->attr &= ~0x8000;
     b->attr |= (flag & 1) << 15;
     e = lo.end;
@@ -85,6 +85,6 @@ u32 func_0201aaf0(Heap *h, void *blk, u32 addr, u32 size, u16 flag)
     g = h->grp & 0xff;
     b->attr &= ~0xff;
     b->attr |= g;
-    func_0201aa20((L2 *)((u8 *)h + 8), b, *(void **)((u8 *)h + 0xc));
+    ExpHeap_InsertBlockAfter((L2 *)((u8 *)h + 8), b, *(void **)((u8 *)h + 0xc));
     return addr;
 }

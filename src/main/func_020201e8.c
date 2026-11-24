@@ -7,7 +7,7 @@ extern u8 *data_02127790;
 extern u8 data_02127778[];
 extern u8 data_02127780[];
 
-extern s32 func_0200c56c(u8 *o, u8 *p, s32 n);
+extern s32 FS_ReadFile(u8 *o, u8 *p, s32 n);
 extern void OS_Terminate(void);
 extern void func_02020154(u8 *a, u8 *b, u8 *c, u8 *d, u8 *e);
 
@@ -20,7 +20,7 @@ void func_020201e8(void)
     if (n >= m) {
         n = m;
     }
-    r = func_0200c56c(data_021277f0, data_02127790, n);
+    r = FS_ReadFile(data_021277f0, data_02127790, n);
     if (r == -1) {
         OS_Terminate();
         return;

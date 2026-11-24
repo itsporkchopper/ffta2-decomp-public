@@ -2,8 +2,8 @@
 
 extern u32 func_0204aa60(u8 *p);
 extern u8 *Mem_AllocSigned(s32 n, s32 size);
-extern s32 func_0204a954(s32 c);
-extern s32 func_0204a968(s32 c, s32 k);
+extern s32 Text_IsControlCode(s32 c);
+extern s32 Text_ControlCodeEquals(s32 c, s32 k);
 extern u8 *func_0204a9a0(u8 *p);
 extern u8 *func_020fa2ac(u8 *p, s32 v);
 extern u32 func_0204ab30(void);
@@ -11,7 +11,7 @@ extern s32 func_020845c8(void);
 extern void func_020845e8(s32 c, u8 *dst, s32 n, s32 h);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_02083460(s32 v);
-extern void func_020835a4(s32 a, void *b, void *c, s32 d);
+extern void TransferQueue_Push(s32 a, void *b, void *c, s32 d);
 extern void Mem_FreeThunk(void *p);
 extern void func_020a1670(void *a, void *b, s32 n, s32 f);
 
@@ -37,8 +37,8 @@ u8 *func_0204d4f8(void *x, u8 *p, s32 unused, s32 flag)
     goto cond;
 body:
     c = p[i];
-    if (func_0204a954(c) != 0) {
-        if (func_0204a968(c, 10) != 0) {
+    if (Text_IsControlCode(c) != 0) {
+        if (Text_ControlCodeEquals(c, 10) != 0) {
             t = func_020fa2ac(func_0204a9a0(p + i), 0);
             cnt = func_0204ab30();
             h = func_020845c8();
@@ -51,7 +51,7 @@ body:
             j++;
         jc:
             if (j < cnt) goto jb;
-        } else if (func_0204a968(c, 11) != 0) {
+        } else if (Text_ControlCodeEquals(c, 11) != 0) {
             MI_CpuFill8(dst, 0, 0x40);
             k++;
         }
@@ -66,7 +66,7 @@ cond:
     if (k < n) goto body;
     if (flag != 0) {
         func_02083460(1);
-        func_020835a4(0, x, buf, size);
+        TransferQueue_Push(0, x, buf, size);
         func_02083460(0);
         Mem_FreeThunk(buf);
     } else {

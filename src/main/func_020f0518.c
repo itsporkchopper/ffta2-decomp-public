@@ -55,7 +55,7 @@ typedef struct {
 extern void MTX_Identity44_(M44 *);
 extern Col func_ov000_01fff668(void *, s32);
 extern void func_ov000_01ffeb28(Col *, Col *, Col *);
-extern s32 func_0201f53c(void);
+extern s32 Scene_GetCurrentId(void);
 extern s32 func_020f97d8(void);
 extern s32 func_0208fac0(s16 *, s16 *);
 extern u8 func_ov000_01ffcf68(void);
@@ -113,7 +113,7 @@ void func_020f0518(A *a)
     c68 = func_ov000_01fff668(g->col, a->f28);
     if (a->f1d0.w != 0x10101010) func_ov000_01ffeb28(&c68, &c68, &a->f1d0);
     if (c68.c.a == 0) return;
-    if (func_0201f53c() == 2) {
+    if (Scene_GetCurrentId() == 2) {
         if (func_020f97d8() == 0) {
             func_0208fac0(&ox, &oy);
         } else {

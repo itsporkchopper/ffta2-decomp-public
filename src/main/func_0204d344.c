@@ -5,8 +5,8 @@ typedef struct O {
 } O;
 typedef struct St { u32 w0; u32 w4; u8 *w8; u32 rest[3]; } St;
 
-extern s32 func_0204a954(s32 c);
-extern s32 func_0204a984(s32 c);
+extern s32 Text_IsControlCode(s32 c);
+extern s32 Text_GetControlCode(s32 c);
 extern u8 *func_0204a9a0(u8 *p);
 extern u32 func_0204ab30(u8 *s);
 extern s32 func_0204af24(u8 *out, St *st);
@@ -39,8 +39,8 @@ void func_0204d344(O *o)
     flag = 0;
     goto cond;
 body:
-    if (func_0204a954(o->s[i]) != 0) {
-        switch (func_0204a984(o->s[i]) - 10) {
+    if (Text_IsControlCode(o->s[i]) != 0) {
+        switch (Text_GetControlCode(o->s[i]) - 10) {
         case 0:
             MI_CpuFill8(&st, 0, 0x18);
             st.w0 = 8;

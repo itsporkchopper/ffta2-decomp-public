@@ -29,9 +29,9 @@ extern s32 func_0201d62c(void);
 extern s32 func_020f1aac(void);
 extern s32 func_020f1b68(void);
 extern void func_020e6338(u32 z, Q *q);
-extern u32 func_0205355c(u32 h);
+extern u32 Obj_GetStateById(u32 h);
 extern void func_020e639c(void);
-extern void func_0205373c(u32 h);
+extern void Obj_RequestCloseById(u32 h);
 extern s32 func_02053aa8(u32 h);
 extern void func_0205361c(u32 *h);
 
@@ -99,16 +99,16 @@ out:
     q.h12 = 0xfff;
     func_020e6338(0, &q);
     for (;;) {
-        switch (func_0205355c(h)) {
+        switch (Obj_GetStateById(h)) {
         case 7:
             func_020e639c();
-            func_0205373c(h);
+            Obj_RequestCloseById(h);
             r = func_02053aa8(h);
             break;
         case 9:
             r = -1;
             func_020e639c();
-            func_0205373c(h);
+            Obj_RequestCloseById(h);
             break;
         case 5:
             func_0205361c(&h);

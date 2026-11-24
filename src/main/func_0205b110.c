@@ -46,9 +46,9 @@ extern void Dir_GetDelta(u8, s8 *, s8 *);
 extern void func_02059694(O *, s32);
 extern s32 func_0205f014(void *, O *, s32, u8, s32, s32, s32);
 extern void func_0205d9f8(P *, u8 *, u8 *);
-extern void *func_0205d820(O *);
+extern void *UnitActor_GetUnit(O *);
 extern s16 func_0205f3d4(void *, u8, u8);
-extern void func_0205e974(O *, u8);
+extern void UnitActor_SetAlpha(O *, u8);
 extern void *List_Remove(void *, void *);
 extern void Mem_Free(void *);
 
@@ -82,10 +82,10 @@ cond:
     a->f8->f34 = a->f4->f34 + d[0] * 8;
     v1 = *(V *)&a->f4->f30;
     func_0205d9f8(a->f4, &e[1], &e[0]);
-    a->f8->f32 = func_0205f3d4(func_0205d820(a->f8), e[1], e[0]);
+    a->f8->f32 = func_0205f3d4(UnitActor_GetUnit(a->f8), e[1], e[0]);
     v2 = *(V *)&a->f8->f30;
     func_02059694(a->f8, 1);
-    func_0205e974(a->f8, 0);
+    UnitActor_SetAlpha(a->f8, 0);
     i = 0;
     x2 = (s16)v2.x;
     z2 = (s16)v2.z;
@@ -94,7 +94,7 @@ cond:
     goto lc;
 lb:
     {
-        func_0205e974(a->f8, i * 31 / 6);
+        UnitActor_SetAlpha(a->f8, i * 31 / 6);
         dx = d[0];
         a->f8->f30 = x2 + (6 - i) * dx * 2;
         dz = d[1];
@@ -106,7 +106,7 @@ lb:
     }
 lc:
     if (i < 6) goto lb;
-    func_0205e974(a->f8, 0x1f);
+    UnitActor_SetAlpha(a->f8, 0x1f);
     *(V *)&a->f8->f30 = v2;
     a->f4->f30 = (s16)v1.x - d[1] * 8;
     a->f4->f34 = (s16)v1.z - d[0] * 8;

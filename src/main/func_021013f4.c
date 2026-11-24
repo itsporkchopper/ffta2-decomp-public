@@ -7,7 +7,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern void GX_SetBankForSubBG(s32);
 extern void func_020043cc(void);
 extern void GX_SetBankForSubOBJ(s32);
-extern void func_020883f4(s32, s32, s32);
+extern void Bg_SetSubScroll(s32, s32, s32);
 
 void func_021013f4(void)
 {
@@ -19,8 +19,8 @@ void func_021013f4(void)
     func_020043cc();
     MI_CpuFill8((void *)0x068a0000, 0, 0x4000);
     GX_SetBankForSubOBJ(0x100);
-    func_020883f4(0, 0, 0);
-    func_020883f4(1, 0, 0);
-    func_020883f4(2, 0, 0);
-    func_020883f4(3, 0, 0);
+    Bg_SetSubScroll(0, 0, 0);
+    Bg_SetSubScroll(1, 0, 0);
+    Bg_SetSubScroll(2, 0, 0);
+    Bg_SetSubScroll(3, 0, 0);
 }

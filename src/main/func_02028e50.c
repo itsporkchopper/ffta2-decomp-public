@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_02030454(void *p);
+extern void Mem_FreeAny(void *p);
 
 typedef struct { void **tab; } G;
 extern G *data_02128b64;
@@ -13,7 +13,7 @@ void func_02028e50(void)
     goto cond;
 body:
     if (data_02128b64->tab[i] != 0) {
-        func_02030454(data_02128b64->tab[i]);
+        Mem_FreeAny(data_02128b64->tab[i]);
         data_02128b64->tab[i] = 0;
     }
     i++;

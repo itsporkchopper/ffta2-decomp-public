@@ -78,17 +78,17 @@ extern void func_020f655c(void);
 extern s32 func_020a41dc(s32, void *, s32, s32);
 extern s32 func_020a4850(void *, s32);
 extern s32 func_020a3ef4(void);
-extern H *func_0201fe48(void *, s32);
-extern s32 func_0201fea0(H *);
+extern H *FileEntry_OpenAndRead(void *, s32);
+extern s32 FileEntry_GetSize(H *);
 extern s32 func_020cae38(void);
-extern void func_0201ffe8(H *);
+extern void FileEntry_Close(H *);
 extern s32 func_020cb688(s32);
 extern s32 func_020a3828(s32, s32, s32);
 extern s32 func_020a34f8(s32, s32);
 extern void Mem_Free(s32);
 extern s32 func_020d0c50(s32);
 extern u8 *func_020e89a0(void);
-extern void func_02011e04(void *, void *, s32);
+extern void memcpy(void *, void *, s32);
 extern s32 func_020e89b4(s32);
 extern s32 func_020b1cfc(s32, s32, void *, s32);
 extern void func_ov006_02133038(void);
@@ -198,27 +198,27 @@ w0:
     data_0212f280 = func_020a4850(data_ov006_02136174, 2);
 w3:
     if (func_020a3ef4() == 0) { a->f(1); goto w3; }
-    h0 = func_0201fe48(data_ov006_0213617c, 6);
+    h0 = FileEntry_OpenAndRead(data_ov006_0213617c, 6);
     data_ov006_02136200->f108 = h0->f10;
-    h1 = func_0201fe48(data_ov006_0213619c, 6);
-    h2 = func_0201fe48(data_ov006_021361b4, 6);
-    h3 = func_0201fe48(data_ov006_021361d0, 6);
-    h4 = func_0201fe48(data_ov006_021361e4, 6);
+    h1 = FileEntry_OpenAndRead(data_ov006_0213619c, 6);
+    h2 = FileEntry_OpenAndRead(data_ov006_021361b4, 6);
+    h3 = FileEntry_OpenAndRead(data_ov006_021361d0, 6);
+    h4 = FileEntry_OpenAndRead(data_ov006_021361e4, 6);
     data_ov006_02136200->f30 = h1->f10;
-    data_ov006_02136200->f34 = func_0201fea0(h1);
+    data_ov006_02136200->f34 = FileEntry_GetSize(h1);
     data_ov006_02136200->f38 = h2->f10;
-    data_ov006_02136200->f3c = func_0201fea0(h2);
+    data_ov006_02136200->f3c = FileEntry_GetSize(h2);
     data_ov006_02136200->f40 = h3->f10;
-    data_ov006_02136200->f44 = func_0201fea0(h3);
+    data_ov006_02136200->f44 = FileEntry_GetSize(h3);
     data_ov006_02136200->f48 = h4->f10;
-    data_ov006_02136200->f4c = func_0201fea0(h4);
+    data_ov006_02136200->f4c = FileEntry_GetSize(h4);
 w4:
     if (func_02020014() == 0 || func_020cae38() == 0) { a->f(1); goto w4; }
-    func_0201ffe8(h0);
-    func_0201ffe8(h1);
-    func_0201ffe8(h2);
-    func_0201ffe8(h3);
-    func_0201ffe8(h4);
+    FileEntry_Close(h0);
+    FileEntry_Close(h1);
+    FileEntry_Close(h2);
+    FileEntry_Close(h3);
+    FileEntry_Close(h4);
     data_ov006_02136200->f114 = func_020cb688(0);
     data_ov006_02136200->f50 = func_020a3828(r5, data_ov006_02136200->f30, data_ov006_02136200->f34);
     data_ov006_02136200->f51 = func_020a3828(r5, data_ov006_02136200->f38, data_ov006_02136200->f3c);
@@ -236,9 +236,9 @@ w5:
         data_ov006_02136200->f5c0 = Mem_AllocFromHeap(6, 0x1000, 3, 1);
         data_ov006_02136200->f5c4 = Mem_AllocFromHeap(6, 0x400, 3, 1);
         data_ov006_02136200->f5c8 = Mem_AllocFromHeap(6, 0x400, 3, 1);
-        func_02011e04(data_ov006_02136200->f5c0, data_ov006_02136200->f484 + 0x6000, 0x1000);
-        func_02011e04(data_ov006_02136200->f5c4, data_ov006_02136200->f484 + 0x6000, 0x400);
-        func_02011e04(data_ov006_02136200->f5c8, data_ov006_02136200->f484 + 0x7000, 0x400);
+        memcpy(data_ov006_02136200->f5c0, data_ov006_02136200->f484 + 0x6000, 0x1000);
+        memcpy(data_ov006_02136200->f5c4, data_ov006_02136200->f484 + 0x6000, 0x400);
+        memcpy(data_ov006_02136200->f5c8, data_ov006_02136200->f484 + 0x7000, 0x400);
         data_ov006_02136200->f100 = func_020e89b4(sel);
         data_021318a6 = ((s8 *)(p + data_ov006_02136200->f100 * 5))[0x74];
     } else {

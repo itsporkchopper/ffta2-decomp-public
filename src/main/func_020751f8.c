@@ -8,7 +8,7 @@ extern u32 func_0204556c(u32 a);
 extern u32 func_020470d0(u32 a);
 extern u32 func_020470b4(u32 a);
 extern u32 func_020c37a8(u32 a);
-extern u8 *func_0205d828(u8 *a, u32 b);
+extern u8 *UnitActor_FindByUnit(u8 *a, u32 b);
 extern u32 func_02074614(u32 a, u8 *b, u32 c, void *d, u32 *e, u32 s, u32 f, u32 g, u32 h, u32 i, u32 j, u32 l, u32 k);
 extern void func_020727a0(u32 a, u32 b, u32 c);
 extern void func_0206d8f4(u32 a);
@@ -48,7 +48,7 @@ u32 func_020751f8(O *a, u8 *b, u32 c, u32 d, S16 *e, u32 f, u32 g, u32 h)
     } else if (d != 0 || func_0204556c((u16)e->w[0]) != 0 || (func_020470d0((u16)e->w[0]) != 0 && func_020c37a8(c) != 0) || func_020470b4((u16)e->w[0]) != 0) {
         s16 sx;
         s16 sy;
-        p = func_0205d828(b + 0x1b8 + 0x9c00, c);
+        p = UnitActor_FindByUnit(b + 0x1b8 + 0x9c00, c);
         sx = *(s16 *)(p + 0x30);
         sy = *(s16 *)(p + 0x34);
         v1 = (s8)(sx / 32);
@@ -60,7 +60,7 @@ u32 func_020751f8(O *a, u8 *b, u32 c, u32 d, S16 *e, u32 f, u32 g, u32 h)
         }
         r = func_02074614((u32)a, b, c, p, (u32 *)e, f, (u8)v1, (u8)v2, 0, 0, 0, d, h);
     } else {
-        p = func_0205d828(b + 0x1b8 + 0x9c00, c);
+        p = UnitActor_FindByUnit(b + 0x1b8 + 0x9c00, c);
         if (func_020c37a8(h) == 0) {
             func_020727a0(h, (u16)e->w[0], 1);
             func_0206d8f4(1);

@@ -1,6 +1,6 @@
 #include "types.h"
-extern u16 data_0211e8e2;
-extern void func_02008e10(u32, u32);
+extern u16 gGxVramLockId;
+extern void OSi_UnlockVram(u32, u32);
 u32 disableBankForX_(u16 *p) {
     u32 v = *p;
     *p = 0;
@@ -13,6 +13,6 @@ u32 disableBankForX_(u16 *p) {
     if (v & 0x40) *(vu8 *)0x04000246 = 0;
     if (v & 0x80) *(vu8 *)0x04000248 = 0;
     if (v & 0x100) *(vu8 *)0x04000249 = 0;
-    func_02008e10((u16)v, data_0211e8e2);
+    OSi_UnlockVram((u16)v, gGxVramLockId);
     return v;
 }

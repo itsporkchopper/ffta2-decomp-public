@@ -16,7 +16,7 @@ typedef struct {
 
 extern void func_0201fea8(Ent *e);
 extern void func_0201e21c(u32 a);
-extern u32 func_02020000(Ent *e);
+extern u32 FileEntry_IsDone(Ent *e);
 
 void func_0201ffa4(Ent *e, u32 a, u32 b)
 {
@@ -27,5 +27,5 @@ void func_0201ffa4(Ent *e, u32 a, u32 b)
     func_0201fea8(e);
     do {
         func_0201e21c(1);
-    } while (func_02020000(e) != 1);
+    } while (FileEntry_IsDone(e) != 1);
 }

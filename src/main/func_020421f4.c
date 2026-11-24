@@ -21,16 +21,16 @@ typedef struct {
 
 extern S data_0212903c[];
 
-extern u32 func_0201fe38(u32);
-extern s32 func_0201fea0(u32);
-extern void func_0201ffe8(u32);
+extern u32 FileEntry_Open(u32);
+extern s32 FileEntry_GetSize(u32);
+extern void FileEntry_Close(u32);
 extern S *func_02042080(u32, u32);
 
 S *func_020421f4(u32 a, u32 b)
 {
-    u32 r = func_0201fe38(a);
-    if (func_0201fea0(r) == 0) {
-        func_0201ffe8(r);
+    u32 r = FileEntry_Open(a);
+    if (FileEntry_GetSize(r) == 0) {
+        FileEntry_Close(r);
         return 0;
     }
     return func_02042080(r, b);

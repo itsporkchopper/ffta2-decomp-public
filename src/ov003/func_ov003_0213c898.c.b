@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct Node { s16 v; u8 p2; u8 flag; struct Node *kid[8]; } Node;
 extern u8 *gWorldMap;
-extern void func_02011e04(void *a, void *b);
+extern void memcpy(void *a, void *b);
 #define D (*(s32 *)(gWorldMap + 0x7df4))
 #define MX (*(s32 *)(gWorldMap + 0x7df0))
 void func_ov003_0213c898(Node *n, s32 arg) {
@@ -28,7 +28,7 @@ cond:
     if (found) return;
     if (n->flag == 0) return;
     if (D < MX) {
-        func_02011e04(gWorldMap + 0x7df8, gWorldMap + 0x7e18);
+        memcpy(gWorldMap + 0x7df8, gWorldMap + 0x7e18);
         MX = D;
     }
 }

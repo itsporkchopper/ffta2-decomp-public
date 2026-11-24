@@ -19,7 +19,7 @@ extern s32 func_0207ba74(Q *q);
 extern u16 func_020474f8(u32 a);
 extern u32 func_020b4e18(void *a, u32 b);
 extern s32 func_020621f8(void *a);
-extern s32 func_020635d0(void *a, u32 b);
+extern s32 Unit_TestFlag(void *a, u32 b);
 extern s32 func_020bae78(void *a, u32 b);
 extern void func_020b84c0(void *a, u32 b);
 extern Q *Mem_AllocHeap5(u32 a);
@@ -44,7 +44,7 @@ qbody:
             if (func_0207ba74(q) != 0
                 && (u16)func_020b4e18(q->f10, 0x29) == 0x360
                 && func_020621f8(q->f10) == 0
-                && func_020635d0(q->f10, 9) == 0
+                && Unit_TestFlag(q->f10, 9) == 0
                 && func_020bae78(q->f10, r9) == 0) {
                 func_020b84c0(q->f10, r9);
                 r6 = Mem_AllocHeap5(0x20);

@@ -14,7 +14,7 @@ extern void func_02028df0(void);
 extern void func_0202f3f4(void);
 extern void func_0202bbf4(void);
 extern void func_020277c8(A *n);
-extern void func_02030454(A *n);
+extern void Mem_FreeAny(A *n);
 
 void func_020275a0(A *n)
 {
@@ -39,5 +39,5 @@ void func_020275a0(A *n)
     data_02128b74 = (u8 *)n + 0x228;
     func_0202bbf4();
     func_020277c8(n);
-    func_02030454(n);
+    Mem_FreeAny(n);
 }

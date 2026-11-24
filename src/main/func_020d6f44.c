@@ -6,7 +6,7 @@ extern u32 data_02131610[];
 extern s32 data_021315ec;
 extern void func_02004fa8(void *p);
 extern void func_0208ff48(s32 a, s32 b);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern void func_0205eb34(N *n, s32 v);
 void func_020d6f44(O *o)
 {
@@ -31,7 +31,7 @@ c:
         func_0208ff48(1, 0);
     }
     if (r->fa4 & 8) {
-        n = *(N **)(func_020672ec() + 0xc358);
+        n = *(N **)(Battle_GetContext() + 0xc358);
         v = 0;
         goto c2;
     b2:

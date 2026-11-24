@@ -7,11 +7,11 @@
 typedef struct { u8 pad[0x1c]; u8 *f1c; } G2;
 extern G2 data_02132ae0;
 extern u8 data_02132d50[];
-extern void *func_02030214(u32 a, u32 b);
+extern void *Mem_AllocByCategory(u32 a, u32 b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
 extern void func_020835f8(u32 a, u8 *b, void *c, u32 d);
-extern void func_020835a4(u32 a, u8 *b, void *c, u32 d);
+extern void TransferQueue_Push(u32 a, u8 *b, void *c, u32 d);
 
 void func_0210e034(u32 sel, u32 v1, u32 v2)
 {
@@ -39,17 +39,17 @@ void func_0210e034(u32 sel, u32 v1, u32 v2)
     default: return;
     }
     if (v2 == 0) {
-        z = func_02030214(0x100, 0);
+        z = Mem_AllocByCategory(0x100, 0);
         MI_CpuFill8(z, 0, 0x100);
         func_020835f8(0x23, data_02132ae0.f1c + off, z, 0x100);
         return;
     }
     if (v1 >= v2) {
-        func_020835a4(0x23, data_02132ae0.f1c + off, data_02132d50, 0x100);
+        TransferQueue_Push(0x23, data_02132ae0.f1c + off, data_02132d50, 0x100);
         return;
     }
     n = (s32)((v2 - v1) * 0x3e) / (s32)v2 + 1;
-    buf = func_02030214(0x100, 0);
+    buf = Mem_AllocByCategory(0x100, 0);
     q = (u32)n >> 3;
     start = 7 - q;
     rem = n & 7;

@@ -3,7 +3,7 @@
 extern u32 data_021326e8[];
 extern void func_0210de1c(u32 idx, u32 a);
 extern u32 func_020a51d4(void *buf);
-extern void *func_02030214(u32 a, u32 b);
+extern void *Mem_AllocByCategory(u32 a, u32 b);
 extern void func_02085c0c(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void func_020a21fc(u32 a, void *b, u32 c, u32 d, u32 e);
 extern void func_020835f8(u32 a, u32 b, void *c, u32 d);
@@ -24,7 +24,7 @@ void func_0210de50(u32 idx, u32 flag, u32 sub)
         return;
     }
     r5 = (u8)func_020a51d4(buf);
-    r8 = func_02030214(0x80, 0);
+    r8 = Mem_AllocByCategory(0x80, 0);
     func_02085c0c(r8, buf, 0, 3, 0x10, 0x10, 0);
     func_020a21fc(sub, r8, data_021326e8[idx], 0x80, 1);
     switch (sub) {
@@ -43,8 +43,8 @@ void func_0210de50(u32 idx, u32 flag, u32 sub)
     case 6: a = 0x244; b = 0x284; break;
     default: a = 0; b = a; break;
     }
-    p = func_02030214(4, 0);
-    q = func_02030214(4, 0);
+    p = Mem_AllocByCategory(4, 0);
+    q = Mem_AllocByCategory(4, 0);
     p[0] = (data_021326e8[idx] >> 5) | ((r5 + 0xd) << 12);
     p[1] = p[0] + 1;
     q[0] = p[0] + 2;

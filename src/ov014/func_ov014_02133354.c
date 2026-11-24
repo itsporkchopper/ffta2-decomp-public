@@ -8,7 +8,7 @@ extern void func_0201f698(s32 a);
 extern void func_02113fac(void);
 extern s32 Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern s32 func_ov014_02133100(void *self, s32 h, u16 *out);
-extern void func_02006ba0(u32 a);
+extern void OS_ReleaseLockID(u32 a);
 extern void Mem_Free(s32 h);
 extern void func_02113fc0(void);
 extern void func_0201ee78(s32 a);
@@ -28,7 +28,7 @@ void func_ov014_02133354(void *self)
     func_02113fac();
     h = Mem_AllocFromHeap(5, 0x69c8, 3, 1);
     r = func_ov014_02133100(self, h, &w);
-    func_02006ba0(w);
+    OS_ReleaseLockID(w);
     w = 0;
     Mem_Free(h);
     func_02113fc0();

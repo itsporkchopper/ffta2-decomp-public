@@ -24,10 +24,10 @@ extern void func_ov008_0213306c(u32 *out, u32 a);
 extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern u32 Touch_GetPos(u8 *a, u8 *b);
-extern u32 func_0205355c(u32 h);
+extern u32 Obj_GetStateById(u32 h);
 extern u32 func_02053a58(u32 h);
 extern void func_020538e0(u32 h);
-extern void func_0205373c(u32 h);
+extern void Obj_RequestCloseById(u32 h);
 extern void func_0205361c(u32 *h);
 extern void func_020a2ae8(u32 a);
 extern void func_02088120(u32 a, u32 b);
@@ -69,7 +69,7 @@ w0:
                         pd1 = 1;
                     }
                 }
-                if (func_0205355c(data_ov008_02139b00) == 3) {
+                if (Obj_GetStateById(data_ov008_02139b00) == 3) {
                     if (pd1 & 3) {
                         break;
                     }
@@ -88,15 +88,15 @@ w0:
     func_ov008_0213306c(&h, idx);
     for (;;) {
         idx = func_02053a58(h);
-        if (func_0205355c(data_ov008_02139b00) == 3) {
+        if (Obj_GetStateById(data_ov008_02139b00) == 3) {
             func_020538e0(h);
         }
-        switch (func_0205355c(h)) {
+        switch (Obj_GetStateById(h)) {
         case 7:
             if (((u32 *)data_ov008_02139b10)[idx] != 0) {
-                func_0205373c(data_ov008_02139b00);
-                func_0205373c(h);
-                while (func_0205355c(data_ov008_02139b00) != 6 || func_0205355c(h) != 5) {
+                Obj_RequestCloseById(data_ov008_02139b00);
+                Obj_RequestCloseById(h);
+                while (Obj_GetStateById(data_ov008_02139b00) != 6 || Obj_GetStateById(h) != 5) {
                     s->cb(1);
                 }
                 data_ov008_02139b00 = -1;
@@ -114,7 +114,7 @@ w0:
             if (func_020d0bf8(0x4c) == 1 && func_020d0bf8(0x30) == 0) {
                 func_020a2ae8(10);
             } else {
-                func_0205373c(h);
+                Obj_RequestCloseById(h);
                 func_ov008_02133034((u32 *)(data_ov008_02139b04 - 2), 0xc352);
             }
             break;
@@ -125,7 +125,7 @@ w0:
             break;
         default:
             if (prev != idx) {
-                if (func_0205355c(h) == 3) {
+                if (Obj_GetStateById(h) == 3) {
                     if (data_ov008_02139b00 == -1) {
                         func_ov008_02132fc0((u32 *)(data_ov008_02139b04 - 2), data_ov008_02139b04[idx]);
                     } else {
@@ -152,16 +152,16 @@ done:
                 pd1 = 1;
             }
         }
-        if (func_0205355c(data_ov008_02139b00) == 3) {
+        if (Obj_GetStateById(data_ov008_02139b00) == 3) {
             if ((pd1 & 3) != 0 || ++cn1 >= 0x78) {
-                func_0205373c(data_ov008_02139b00);
+                Obj_RequestCloseById(data_ov008_02139b00);
                 break;
             }
         }
         s->cb(1);
     }
     for (;;) {
-        if (func_0205355c(data_ov008_02139b00) == 6) {
+        if (Obj_GetStateById(data_ov008_02139b00) == 6) {
             data_ov008_02139b00 = -1;
             break;
         }

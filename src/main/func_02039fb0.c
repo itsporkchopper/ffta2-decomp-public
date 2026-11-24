@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[4]; s16 id; } C;
 extern void func_0203a24c(C *);
-extern void func_02030454(C *);
+extern void Mem_FreeAny(C *);
 extern void func_0202fda8(s32);
 void func_02039fb0(C **l, s32 v) {
     s32 i;
@@ -11,7 +11,7 @@ void func_02039fb0(C **l, s32 v) {
 body:
     if (l[i] != 0 && v != l[i]->id) {
         func_0203a24c(l[i]);
-        func_02030454(l[i]);
+        Mem_FreeAny(l[i]);
         l[i] = 0;
     }
     i++;

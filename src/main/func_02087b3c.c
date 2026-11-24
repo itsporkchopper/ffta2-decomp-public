@@ -20,9 +20,9 @@ extern E data_0212eb58[];
 extern E data_0212ed98[];
 extern u32 data_0212edd8[];
 extern u8 data_0212eb54[];
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern s32 func_02087b14(void);
-extern void func_02030454(u32 a);
+extern void Mem_FreeAny(u32 a);
 extern void func_0205ec60(L *l, s32 a);
 extern s32 func_020d6320(void);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
@@ -37,7 +37,7 @@ void func_02087b3c(void)
     E *e2;
     u32 *w;
 
-    l = *(L **)(func_020672ec() + 0xc358);
+    l = *(L **)(Battle_GetContext() + 0xc358);
     if (func_02087b14() == 0) {
         return;
     }
@@ -45,11 +45,11 @@ void func_02087b3c(void)
     goto c1;
 b1:
     e = &data_0212eb58[i];
-    if (e->f4) func_02030454(e->f4);
-    if (e->f14) func_02030454(e->f14);
-    if (e->f8) func_02030454(e->f8);
-    if (e->fc) func_02030454(e->fc);
-    if (e->f10) func_02030454(e->f10);
+    if (e->f4) Mem_FreeAny(e->f4);
+    if (e->f14) Mem_FreeAny(e->f14);
+    if (e->f8) Mem_FreeAny(e->f8);
+    if (e->fc) Mem_FreeAny(e->fc);
+    if (e->f10) Mem_FreeAny(e->f10);
     if (l != 0) {
         func_0205ec60(l, 1);
         l = l->next;
@@ -64,20 +64,20 @@ b2:
         if (func_020d6320() == 0) goto n2;
     }
     e2 = &data_0212ed98[i];
-    if (e2->f4) func_02030454(e2->f4);
-    if (e2->f14) func_02030454(e2->f14);
-    if (e2->f8) func_02030454(e2->f8);
-    if (e2->fc) func_02030454(e2->fc);
-    if (e2->f10) func_02030454(e2->f10);
+    if (e2->f4) Mem_FreeAny(e2->f4);
+    if (e2->f14) Mem_FreeAny(e2->f14);
+    if (e2->f8) Mem_FreeAny(e2->f8);
+    if (e2->fc) Mem_FreeAny(e2->fc);
+    if (e2->f10) Mem_FreeAny(e2->f10);
 n2:
     i++;
 c2:
     if (i < 2) goto b2;
     w = data_0212edd8;
-    if (w[0]) func_02030454(w[0]);
-    if (w[1]) func_02030454(w[1]);
-    if (w[2]) func_02030454(w[2]);
-    if (w[3]) func_02030454(w[3]);
+    if (w[0]) Mem_FreeAny(w[0]);
+    if (w[1]) Mem_FreeAny(w[1]);
+    if (w[2]) Mem_FreeAny(w[2]);
+    if (w[3]) Mem_FreeAny(w[3]);
     MI_CpuFill8(data_0212eb54, 0, 0x2a8);
     data_0212eb3c.f2bc = -1;
 }

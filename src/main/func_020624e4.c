@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u16 t; u8 pad[6]; u16 h8; } S;
 extern S *func_020cb3bc(s32 id);
-extern u32 func_0205d820(u32 o);
+extern u32 UnitActor_GetUnit(u32 o);
 extern s32 func_02065d80(u32 o);
 u32 func_020624e4(u32 o, s32 op, s32 id, s32 mode, u16 *o1, u16 *o2)
 {
@@ -107,7 +107,7 @@ u32 func_020624e4(u32 o, s32 op, s32 id, s32 mode, u16 *o1, u16 *o2)
         *o2 = 3;
         return 9;
     case 0xfffa:
-        if (func_02065d80(func_0205d820(o)) == 0) return 0x42;
+        if (func_02065d80(UnitActor_GetUnit(o)) == 0) return 0x42;
         return 0x23;
     case 0xff:
     case 0xfffe:

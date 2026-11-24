@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void func_01ff9218(void *, const char *, ...);
-extern s32 func_020672ec(void);
+extern s32 Battle_GetContext(void);
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 extern const char data_0211c630[];
 extern void func_020ebef4(void *, s32);
@@ -17,13 +17,13 @@ s32 func_0206b0bc(S *s)
     func_020ebef4(buf, 0);
     goto c;
 b:
-    (*(T **)(func_020672ec() + 0xc90c))->f0c(1);
+    (*(T **)(Battle_GetContext() + 0xc90c))->f0c(1);
 c:
     if (func_020ebf50(buf) == 0) goto b;
-    r = func_020ec018(buf, a, *(u16 *)(func_020672ec() + 0xc93e));
+    r = func_020ec018(buf, a, *(u16 *)(Battle_GetContext() + 0xc93e));
     func_020ebf64(buf);
     if (r != 0) {
-        *(u32 *)(func_020672ec() + 0xc930) |= 8;
+        *(u32 *)(Battle_GetContext() + 0xc930) |= 8;
     }
     return 2;
 }

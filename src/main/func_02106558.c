@@ -24,7 +24,7 @@ extern u32 data_0212f280;
 extern s32 func_020917cc(void);
 extern void func_02041dd0(u32);
 extern u32 func_020a4850(void *, u32);
-extern s32 func_02084a98(u32);
+extern s32 MsgGroup_GetLoadState(u32);
 extern void Msg_LoadGroup(u32, u32, u32);
 extern s32 func_020a3ef4(void);
 extern void func_020e0f28(void);
@@ -41,7 +41,7 @@ extern void func_0210647c(void);
 extern void Mem_Free(void *);
 extern void func_020e0f6c(void);
 extern void func_020a3924(u32);
-extern void func_02084d38(u32);
+extern void MsgGroup_Unload(u32);
 extern void func_02041e10(void);
 extern void func_02088120(u32, u32);
 extern void func_02093d0c(u32);
@@ -69,10 +69,10 @@ void func_02106558(S *self)
         if (func_020917cc() != 1) return;
         func_02041dd0(data_0211e7f0);
         data_0212f280 = func_020a4850(data_0211e824, 2);
-        if (func_02084a98(0x11) == 0) Msg_LoadGroup(6, 0x11, 1);
+        if (MsgGroup_GetLoadState(0x11) == 0) Msg_LoadGroup(6, 0x11, 1);
         self->f8 = 1;
     case 1:
-        if (func_02084a98(0x11) != 2) return;
+        if (MsgGroup_GetLoadState(0x11) != 2) return;
         if (func_020a3ef4() == 0) return;
         func_020e0f28();
         if (data_02132400.f8 == 0) {
@@ -120,7 +120,7 @@ void func_02106558(S *self)
             func_020e0f6c();
             func_020a3924(data_0212f280);
             data_0212f280 = 0;
-            func_02084d38(0x11);
+            MsgGroup_Unload(0x11);
             func_02041e10();
             func_02088120(2, 1);
         }
@@ -154,7 +154,7 @@ void func_02106558(S *self)
             func_020e0f6c();
             func_020a3924(data_0212f280);
             data_0212f280 = 0;
-            func_02084d38(0x11);
+            MsgGroup_Unload(0x11);
             func_02041e10();
             v = 10;
             self->f8 = v;

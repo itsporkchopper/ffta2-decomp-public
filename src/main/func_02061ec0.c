@@ -3,7 +3,7 @@
 extern u8 *func_020bca94(void);
 extern s32 func_02061da8(s32 a);
 extern void func_0205d8f0(s32 a, s32 b);
-extern void func_02062f00(s32 a, s32 b, s32 c);
+extern void Unit_SetFlag(s32 a, s32 b, s32 c);
 extern void func_0205d878(s32 a, s32 b);
 extern s32 func_020b5278(u8 *p, s32 b);
 extern s32 func_020b4e18(s32 a, s32 b);
@@ -33,9 +33,9 @@ s32 func_02061ec0(s32 a)
     p = func_020bca94();
     res = func_02061da8(a);
     func_0205d8f0(a, 0);
-    func_02062f00(a, 0x3b, 0);
+    Unit_SetFlag(a, 0x3b, 0);
     func_0205d878(a, 0);
-    func_02062f00(a, 0x35, 0);
+    Unit_SetFlag(a, 0x35, 0);
     i = 0;
     goto cond;
 body:
@@ -51,12 +51,12 @@ body:
     flag = func_0205d8d0(o);
     if (flag == a) {
         func_0205d8f0(o, 0);
-        func_02062f00(o, 0x3b, 0);
+        Unit_SetFlag(o, 0x3b, 0);
     }
     flag = func_0205d8b0(o);
     if (flag == a) {
         func_0205d878(o, 0);
-        func_02062f00(o, 0x35, 0);
+        Unit_SetFlag(o, 0x35, 0);
     }
 next:
     i++;

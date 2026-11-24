@@ -6,7 +6,7 @@ extern void func_02041dd0(s32 a);
 extern void Auction_Main(void *o);
 extern void func_02041e10(void);
 extern void func_02093c6c(s32 a);
-extern void func_0201f4f8(void);
+extern void Scene_RequestChange(void);
 
 void func_020e883c(O *o)
 {
@@ -14,7 +14,7 @@ void func_020e883c(O *o)
     Auction_Main(o);
     func_02041e10();
     func_02093c6c(2);
-    func_0201f4f8();
+    Scene_RequestChange();
     for (;;) {
         o->f0c(1);
     }

@@ -31,7 +31,7 @@ extern void OS_RestoreInterrupts(u32 v);
 extern void func_0200ab20(void);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
 extern void DC_InvalidateRange(void *p, u32 n);
-extern void func_02008ec4(u32 a, void *b, s32 c, u32 d);
+extern void MI_DmaFill32(u32 a, void *b, s32 c, u32 d);
 extern void func_02007760(void *a, void *b, s32 c);
 extern void DC_StoreRange(void *p, u32 n);
 extern void OS_SendMessage(void *a, void *b, s32 c);
@@ -71,7 +71,7 @@ s32 func_ov013_02135ddc(u32 *a, u32 b, u32 c)
         return 4;
     }
     DC_InvalidateRange(a, c);
-    func_02008ec4(b, a, 0, c);
+    MI_DmaFill32(b, a, 0, c);
     data_ov013_0213f5c0.p = (P *)a;
     a[0] = (u32)a + 0x200;
     data_ov013_0213f5c0.p->f4 = data_ov013_0213f5c0.p->f0 + 0x300;

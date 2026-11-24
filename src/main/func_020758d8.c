@@ -2,7 +2,7 @@
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
-extern s32 func_020635d0(u32 id, u32 k);
+extern s32 Unit_TestFlag(u32 id, u32 k);
 extern s32 func_020755dc(u32 a, u32 id);
 extern s32 abs(s32 a);
 extern s32 func_020758a4(u32 a, u32 b);
@@ -52,7 +52,7 @@ void func_020758d8(u8 *g, O *out, E *arr, s32 count, u16 a5, u16 a6, u32 a7, u32
     s32 k;
     u32 m;
 
-    if (func_020635d0(id, 0x18) != 0 || func_020635d0(id, 9) != 0) flagA = 1;
+    if (Unit_TestFlag(id, 0x18) != 0 || Unit_TestFlag(id, 9) != 0) flagA = 1;
     i = 0;
     flagB = 0;
     flagC = 1;

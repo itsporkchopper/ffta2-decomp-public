@@ -16,7 +16,7 @@ extern SP data_02116774;
 extern s16 data_02117674[];
 extern s16 data_02114774[];
 extern V func_ov000_01fff130(A *a, s32 b);
-extern s32 func_0208f200(void);
+extern s32 Map_IsLoaded(void);
 extern void func_0208a5f0(s16 *a, s16 *b, s16 *c, u8 d, u8 e);
 extern s32 func_02092234(s16 *a, s16 *b, s16 *c, s32 d, u8 e);
 extern void func_02091fe4(s16 *a, s16 *b, s16 *c, s16 d, s16 e, s16 f);
@@ -25,11 +25,11 @@ extern s32 func_0208fac0(s16 *a, s16 *b);
 extern Mt *func_020f9acc(void);
 extern s32 func_02029d7c(s32 a);
 extern s32 func_02029dd8(s32 a);
-extern s32 func_02086670(s32 a);
-extern u32 func_020672ec(void);
+extern s32 Unit_GetByBattleSlot(s32 a);
+extern u32 Battle_GetContext(void);
 extern double _dflt(s32 a);
 extern s32 _dfix(double d);
-extern u8 *func_0205d828(u8 *a, s32 b);
+extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
 extern s32 func_0206deac(s32 a);
 extern void func_0206deec(s32 a, s16 *v);
 extern void func_0206df28(s32 a, s16 *v);
@@ -56,7 +56,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
     loc = func_ov000_01fff130(a, self->f0f0);
     switch (a->type) {
     default:
-        if (func_0208f200()) {
+        if (Map_IsLoaded()) {
             s16 sx, sy, sz;
             func_0208a5f0(&sx, &sy, &sz, 7, 7);
             loc.x = (s32)((u32)loc.x + (u32)((sx * 0x1000) / 100));
@@ -93,7 +93,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
         }
     case 5:
     L_5:
-        if (func_0208f200()) {
+        if (Map_IsLoaded()) {
             u32 p = self->f0f7, q;
             s16 vx, vy, vz;
             if (p == 0 && self->f0f8 == 0) {
@@ -111,7 +111,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
         ADD;
     case 9: {
         u8 n = a->sub + 1;
-        if (func_0208f200()) {
+        if (Map_IsLoaded()) {
             u8 p, q;
             s16 vx, vy, vz;
             func_02026268(n, &p, &q);
@@ -126,12 +126,12 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
     case 1: {
         s32 r = func_02029d7c(self->f0f6);
         if (r == -1) goto L_924;
-        r7 = func_02086670(r);
+        r7 = Unit_GetByBattleSlot(r);
     }
     L_15c:
         if (r7 == 0) goto L_924;
-        if (func_0208f200()) {
-            u8 *h = func_0205d828((u8 *)(func_020672ec() + 0x1b8 + 0x9c00), r7);
+        if (Map_IsLoaded()) {
+            u8 *h = UnitActor_FindByUnit((u8 *)(Battle_GetContext() + 0x1b8 + 0x9c00), r7);
             u8 p, q;
             s8 q1 = 0, q0 = 0;
             s32 k = func_0206deac(r7);
@@ -225,7 +225,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
     case 2: {
         s32 r = func_02029dd8(self->f0f6);
         if (r == -1) goto L_924;
-        r7 = func_02086670(r);
+        r7 = Unit_GetByBattleSlot(r);
         goto L_15c;
     }
     case 3: {
@@ -236,13 +236,13 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
         s16 maxx;
         s32 miny, maxy, maxz;
         s16 sx, sy, sz;
-        base = func_020672ec();
+        base = Battle_GetContext();
         base += 0x1b8;
         i = cnt;
         goto L3c;
     L3b:
         {
-            u8 *h = func_0205d828((u8 *)(base + 0x9c00), func_02086670(func_02029dd8(i)));
+            u8 *h = UnitActor_FindByUnit((u8 *)(base + 0x9c00), Unit_GetByBattleSlot(func_02029dd8(i)));
             if (h != 0) {
                 u8 p, q;
                 func_0205d9b0(h, &p, &q);

@@ -24,7 +24,7 @@ typedef struct O {
 
 extern L data_0212094c;
 extern P *func_0200bf18(u8 *, u32);
-extern u32 func_0200bd48(O *, u32);
+extern u32 FSi_SendCommand(O *, u32);
 
 static inline BOOL chk(P *p)
 {
@@ -87,5 +87,5 @@ u32 func_0200c170(O *o, u8 *path, u32 x, u32 y)
         o->f40 = 0;
         o->f44 = x;
     }
-    return func_0200bd48(o, 4);
+    return FSi_SendCommand(o, 4);
 }

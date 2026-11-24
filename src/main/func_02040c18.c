@@ -10,7 +10,7 @@ typedef struct {
     u32 f20;
 } S;
 
-extern void func_02030454(u32 p);
+extern void Mem_FreeAny(u32 p);
 extern void func_020a18a4(s32 a, s32 *b);
 
 void func_02040c18(S *s)
@@ -19,11 +19,11 @@ void func_02040c18(S *s)
     s->f12 = 0;
     s->f14 = 0;
     if (s->f18 != 0) {
-        func_02030454(s->f18);
+        Mem_FreeAny(s->f18);
         s->f18 = 0;
     }
     if (s->f20 != 0) {
-        func_02030454(s->f20);
+        Mem_FreeAny(s->f20);
         s->f20 = 0;
     }
     if (s->f1c != -1) {

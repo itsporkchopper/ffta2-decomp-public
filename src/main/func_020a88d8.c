@@ -26,8 +26,8 @@ extern u8 (data_02130769[]);
 extern s16 (data_0211d2bc[]);
 extern struct { u8 pad[0x10]; s32 f10; s32 f14; u8 pad2[0x58 - 0x18]; } data_02130174;
 extern s32 func_020a87e8(void);
-extern s32 func_02020000(u32);
-extern void func_0201ffe8(u32);
+extern s32 FileEntry_IsDone(u32);
+extern void FileEntry_Close(u32);
 extern void Mem_FreeThunk(u32);
 extern void func_020a2ae8(s32);
 extern void func_020ac1bc(u32, void *, s32);
@@ -84,8 +84,8 @@ void func_020a88d8(void)
 bq:
     q = &data_0213050c->q[i0];
     if (q->h != 0) {
-        if (func_02020000(q->h) != 0) {
-            func_0201ffe8(q->h);
+        if (FileEntry_IsDone(q->h) != 0) {
+            FileEntry_Close(q->h);
             q->h = 0;
             if (q->g != 0) {
                 Mem_FreeThunk(q->g);

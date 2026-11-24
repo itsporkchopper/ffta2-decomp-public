@@ -1,6 +1,6 @@
 #include "types.h"
-extern u8 *func_020672ec(void);
-extern u8 *func_0205d828(u8 *a, s32 b);
+extern u8 *Battle_GetContext(void);
+extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
 extern s32 func_02059280(void);
 extern s32 func_ov007_02135874(s32 a);
 extern s32 func_02065f28(s32 a);
@@ -11,7 +11,7 @@ extern void func_0205d21c(u8 *a, u8 *b, s32 c);
 
 void func_0206e544(s32 a, s32 b, s32 c, s32 d)
 {
-    u8 *h = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, a);
+    u8 *h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
     s32 cur, want;
     if (h == 0) return;
     cur = func_02059280();
@@ -27,5 +27,5 @@ void func_0206e544(s32 a, s32 b, s32 c, s32 d)
     }
     func_02059618(h, c != 0);
     if (d == 0) return;
-    func_0205d21c(func_020672ec() + 0x1b8 + 0x9c00, h, cur);
+    func_0205d21c(Battle_GetContext() + 0x1b8 + 0x9c00, h, cur);
 }

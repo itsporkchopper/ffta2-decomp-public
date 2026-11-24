@@ -6,7 +6,7 @@ typedef struct { u8 pad[0x14]; u16 f14; } R;
 typedef struct { u8 a[0xc]; u8 b[0xa0]; } W;
 extern void func_02040350(void *, s32);
 extern R *func_020cb14c(u32);
-extern s32 func_020672ec(void);
+extern s32 Battle_GetContext(void);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void func_0205ea30(void *);
 extern void MI_CpuFill8(void *, s32, s32);
@@ -34,7 +34,7 @@ void func_020812dc(S *s, A *a)
     func_02040350(s->f3dec, 0);
     r = func_020cb14c((u16)a->f1c);
     if (r->f14 != 0) {
-        u8 *p = (u8 *)func_020672ec();
+        u8 *p = (u8 *)Battle_GetContext();
         *(s8 *)(p + 0xc93c) = *(s8 *)(p + 0xc93c) + 1;
     }
     if (a->f38 != 0) {
@@ -53,11 +53,11 @@ void func_020812dc(S *s, A *a)
     do {
         do {
             s->f90c->f0c(1);
-        } while (*(s32 *)(func_020672ec() + 0x3dd0) != 0);
-        if (func_020672ec() == 0) {
+        } while (*(s32 *)(Battle_GetContext() + 0x3dd0) != 0);
+        if (Battle_GetContext() == 0) {
             v = 1;
         } else {
-            v = func_020643e8(func_020672ec() + 0x9db8);
+            v = func_020643e8(Battle_GetContext() + 0x9db8);
         }
     } while (v == 0);
     func_0207c410(&w.b[0xc]);
@@ -66,11 +66,11 @@ void func_020812dc(S *s, A *a)
     do {
         do {
             s->f90c->f0c(1);
-        } while (*(s32 *)(func_020672ec() + 0x3dd0) != 0);
-        if (func_020672ec() == 0) {
+        } while (*(s32 *)(Battle_GetContext() + 0x3dd0) != 0);
+        if (Battle_GetContext() == 0) {
             v = 1;
         } else {
-            v = func_020643e8(func_020672ec() + 0x9db8);
+            v = func_020643e8(Battle_GetContext() + 0x9db8);
         }
     } while (v == 0);
     for (;;) {
@@ -82,7 +82,7 @@ void func_020812dc(S *s, A *a)
         MI_CpuCopy8(&w.a, a->f38 + 0x44, 10);
     }
     if (r->f14 != 0) {
-        u8 *p = (u8 *)func_020672ec();
+        u8 *p = (u8 *)Battle_GetContext();
         *(s8 *)(p + 0xc93c) = *(s8 *)(p + 0xc93c) - 1;
     }
     func_02040350(s->f3dec, 1);
@@ -90,7 +90,7 @@ void func_020812dc(S *s, A *a)
 b1:
     s->f90c->f0c(1);
 c1:
-    if (*(s32 *)(func_020672ec() + 0x3dd0) != 0) goto b1;
+    if (*(s32 *)(Battle_GetContext() + 0x3dd0) != 0) goto b1;
     func_0206e60c();
     func_020832e8();
     goto c2;

@@ -1,14 +1,14 @@
 #include "types.h"
-extern u32 func_0200a310(u32);
+extern u32 SND_IsFinishedCommandTag(u32);
 extern u32 SND_RecvCommandReply(u32);
-extern void func_0200a478(void);
+extern void SndCommand_RequestProcessing(void);
 void SND_WaitForCommandProc(u32 n) {
-    if (func_0200a310(n)) return;
+    if (SND_IsFinishedCommandTag(n)) return;
     while (SND_RecvCommandReply(0) != 0) {}
-    if (func_0200a310(n)) return;
-    func_0200a478();
-    if (func_0200a310(n)) return;
+    if (SND_IsFinishedCommandTag(n)) return;
+    SndCommand_RequestProcessing();
+    if (SND_IsFinishedCommandTag(n)) return;
     do {
         SND_RecvCommandReply(1);
-    } while (func_0200a310(n) == 0);
+    } while (SND_IsFinishedCommandTag(n) == 0);
 }

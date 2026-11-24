@@ -7,7 +7,7 @@ extern u32 func_0203c118(void);
 extern void G3i_OrthoW_();
 extern void G3i_LookAt_();
 extern void func_0208817c(void);
-extern s32 func_0201f53c(void);
+extern s32 Scene_GetCurrentId(void);
 extern s32 func_0201f568(void);
 extern void func_020b2ff0();
 extern void func_020532e8(void);
@@ -31,7 +31,7 @@ void func_020840a0(void)
     a = data_0211a22c;
     G3i_LookAt_(q, &a, &b, 1, d);
     func_0208817c();
-    switch (func_0201f53c()) {
+    switch (Scene_GetCurrentId()) {
     default:
         func_020b2ff0(0);
         func_020532e8();

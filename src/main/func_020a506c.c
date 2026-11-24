@@ -6,7 +6,7 @@ extern char data_0211d264[];
 extern s32 func_020a4ebc(u32 b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void OS_SPrintf(void *buf, void *fmt, u32 n);
-extern void *func_0201fe38(void *buf);
+extern void *FileEntry_Open(void *buf);
 extern void func_0201ff84(void *h, u32 a, u32 off, u32 n);
 #pragma opt_propagation off
 u32 func_020a506c(u32 a, u32 b)
@@ -19,7 +19,7 @@ u32 func_020a506c(u32 a, u32 b)
     idx = func_020a4ebc(b);
     MI_CpuFill8(buf, 0, 0x40);
     OS_SPrintf(buf, data_0211d264, idx);
-    g->h = func_0201fe38(buf);
+    g->h = FileEntry_Open(buf);
     goto cond;
 body:
     b = (u16)(b - 0x100);

@@ -24,7 +24,7 @@ extern void MTX_Scale22_(s32 *, u32, u32);
 extern u8 *func_02102a10(void);
 extern void func_020a652c(u8 *, u32, u32, s32, u32, s32);
 extern void func_020a68ec(u8 *, u32, u32, s32, u32);
-extern void func_020883f4(s32, s32, s32);
+extern void Bg_SetSubScroll(s32, s32, s32);
 extern s32 func_02057330(s32);
 extern s32 func_02057344(s32);
 extern void func_020af564(s32, s32);
@@ -82,7 +82,7 @@ void func_020aa964(void)
         break;
     case 1:
         func_020a652c(data_02130d78.fc + 0x18, (s16)(data_02130174.f0 + 0x80), (s16)(data_02130174.f2 + 0x60), -1, 3, -1);
-        func_020883f4(2, (s16)-data_02130174.f0, (s16)-data_02130174.f2);
+        Bg_SetSubScroll(2, (s16)-data_02130174.f0, (s16)-data_02130174.f2);
         break;
     case 2:
         func_020a652c(data_02130d78.fc + 0x18, 0x80, 0x60, -1, 3, -1);
@@ -94,7 +94,7 @@ void func_020aa964(void)
         func_020a652c(data_02130d78.fc + 0x28, 0xec, 0x40, -1, 1, -1);
         func_020a652c(data_02130d78.fc, 0x80, 0x60, -1, 1, -1);
         func_020a652c(data_02130d78.fc + 8, (s16)(data_02130174.f0 + 0x80), (s16)(data_02130174.f2 + 0x60), -1, 3, -1);
-        func_020883f4(2, (s16)-data_02130174.f0, (s16)-data_02130174.f2);
+        Bg_SetSubScroll(2, (s16)-data_02130174.f0, (s16)-data_02130174.f2);
         break;
     case 4:
         data_02130174.f0 -= 0xc;
@@ -149,7 +149,7 @@ void func_020aa964(void)
             func_020a652c(data_02130d78.fc + 8, 0x80, 0x60, -1, 3, -1);
         }
         func_020a652c(data_02130d78.fc + 0x10, (s16)(data_02130174.f0 + 0x80), 0x60, -1, 3, -1);
-        func_020883f4(2, (s16)-data_02130174.f0, 0);
+        Bg_SetSubScroll(2, (s16)-data_02130174.f0, 0);
         break;
     case 5:
         if (data_0211d2ac.f3c != 0) {

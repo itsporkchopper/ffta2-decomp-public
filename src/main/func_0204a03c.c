@@ -11,8 +11,8 @@ extern void sprintf(char *d, const char *f, u32 a);
 extern void strcat(char *d, const char *s);
 extern u32 func_0201d65c(void);
 extern void OS_SPrintf(char *d, const char *f, u32 a);
-extern u32 func_0201fe38(char *s);
-extern void func_0201ff60(u32 a, u32 b, u32 c);
+extern u32 FileEntry_Open(char *s);
+extern void FileEntry_StartRead(u32 a, u32 b, u32 c);
 extern u32 Mem_AllocSigned(u32 a, u32 b);
 BOOL func_0204a03c(u32 k, u32 arg, u32 x, u32 idx)
 {
@@ -46,7 +46,7 @@ BOOL func_0204a03c(u32 k, u32 arg, u32 x, u32 idx)
     case 0: case 4: case 6: case 7:
         break;
     }
-    e->d = func_0201fe38(b);
-    func_0201ff60(e->d, e->c, e->b);
+    e->d = FileEntry_Open(b);
+    FileEntry_StartRead(e->d, e->c, e->b);
     return 1;
 }

@@ -53,23 +53,23 @@ extern char data_0211e2a8[];
 extern char data_021316e8[];
 
 extern u32 func_0201fce4(void *, void *, s32, s32);
-extern u32 func_0201fea0(u32);
+extern u32 FileEntry_GetSize(u32);
 extern void *Mem_AllocSigned(s32, s32);
-extern void func_0201ff60(u32, void *, u32);
-extern s32 func_02020000(u32);
-extern void func_0201ffe8(u32);
+extern void FileEntry_StartRead(u32, void *, u32);
+extern s32 FileEntry_IsDone(u32);
+extern void FileEntry_Close(u32);
 extern void func_020e729c(void *, S *, s32);
 extern void Mem_FreeThunk(void *);
 extern s32 func_02087e5c(void);
 extern void *func_020a370c(void *);
 extern u32 func_020a37dc(void *, s32);
-extern void func_020835a4(s32, void *, u32, u32);
+extern void TransferQueue_Push(s32, void *, u32, u32);
 extern s32 func_020836e8(u32, void *);
 extern s32 func_020859f0(s32, s32, s32);
 extern void func_02085a18(s32, s32, s32, u8 *, u8 *, u8 *);
 extern void func_020a169c(void *, u32, u32, s32);
 extern void func_020e71b0(S *);
-extern s32 func_0208f048(void);
+extern s32 Map_IsInitialized(void);
 extern void func_0208fac0(s16 *, s16 *);
 extern Q *func_020a38e8(void *, s32);
 extern void func_0206dfac(u32, s16 *);
@@ -146,9 +146,9 @@ void func_020e72e0(A *a)
     goto c1;
 b1:
     h = hs[i];
-    x = b54[i] = func_0201fea0(h);
+    x = b54[i] = FileEntry_GetSize(h);
     b48[i] = Mem_AllocSigned(5, x);
-    func_0201ff60(h, b48[i], x);
+    FileEntry_StartRead(h, b48[i], x);
     i++;
 c1:
     if (i < 3) goto b1;
@@ -159,13 +159,13 @@ w0:
 b2:
     h = hs[i];
     if (h != 0) {
-        if (func_02020000(h) == 0) {
+        if (FileEntry_IsDone(h) == 0) {
             ok = 0;
             goto n2;
         }
     }
     if (h != 0) {
-        func_0201ffe8(h);
+        FileEntry_Close(h);
         hs[i] = 0;
     }
 n2:
@@ -179,7 +179,7 @@ c2:
     i = 0;
     goto c3;
 b3:
-    if (hs[i] != 0) func_0201ffe8(hs[i]);
+    if (hs[i] != 0) FileEntry_Close(hs[i]);
     pp = b48[i];
     func_020e729c(pp, a->f8, i);
     Mem_FreeThunk(pp);
@@ -192,7 +192,7 @@ c3:
         pal = func_020a37dc(pe, 0);
         n = *(u16 *)((u8 *)pe + 0x12);
         buf = Mem_AllocSigned(5, n);
-        func_020835a4(0x24, buf, pal + 0x6894000, n);
+        TransferQueue_Push(0x24, buf, pal + 0x6894000, n);
         goto cw;
     bw:
         a->fc(1);
@@ -236,7 +236,7 @@ bl:
             v = func_020a37dc(t, 0);
             func_020e71b0(a->f8);
             if (a->f8->b8_0 == 0) {
-                if (func_0208f048() != 0) func_0208fac0(&L.x3e, &L.y3c);
+                if (Map_IsInitialized() != 0) func_0208fac0(&L.x3e, &L.y3c);
             }
             *(vu32 *)0x40004a8 = (w38 >> 3) | (b6 << 26) | 0x40000000 | (b10 << 20) | (b11 << 23) | 0x20000000;
             *(vu32 *)0x40004a4 = 0x1f1f00c0;

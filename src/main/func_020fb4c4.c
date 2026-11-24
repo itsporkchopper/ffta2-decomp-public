@@ -10,7 +10,7 @@ extern u32 func_020fae00(u32, u32, u32);
 extern u32 func_020fae50(u32, u32, u32);
 extern s32 func_020faf54(u32);
 extern void func_020e7098(void);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern void func_020700dc(void *);
 extern s32 func_020701f8(void *);
 extern u32 func_020634ec(u32);
@@ -51,9 +51,9 @@ extern void *data_0211e618;
 extern void *data_0211e624;
 static inline s32 z6(u32 p) { return func_020b4e18(p, 6) == 0; }
 static inline s32 f20(u32 p) { return (func_020b4e18(p, 8) & 0x20) != 0; }
-#define G(o) (*(u32 *)(func_020672ec() + 0xc000 + (o)))
-#define SYS (func_020672ec() + 0x6c + 0xc400)
-#define SYS2 (func_020672ec() + 0x1b8 + 0x9c00)
+#define G(o) (*(u32 *)(Battle_GetContext() + 0xc000 + (o)))
+#define SYS (Battle_GetContext() + 0x6c + 0xc400)
+#define SYS2 (Battle_GetContext() + 0x1b8 + 0x9c00)
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
@@ -135,8 +135,8 @@ qb:
     w[cnt].s10 = func_02062464(h);
     x = func_02070478(SYS, 4, 0x4001, &data_0211e610, h, func_020fad98(q), 0);
     y = func_02070478(SYS, 0, 0x4001, &data_0211e618, h, func_020fad98(q), x, 0);
-    MI_CpuCopy8(func_020672ec() + 0x4c0 + 0xc000, w[cnt].f18, 0xc);
-    MI_CpuCopy8(func_020672ec() + 0xb4 + 0xc400, w[cnt].f24, 0xc);
+    MI_CpuCopy8(Battle_GetContext() + 0x4c0 + 0xc000, w[cnt].f18, 0xc);
+    MI_CpuCopy8(Battle_GetContext() + 0xb4 + 0xc400, w[cnt].f24, 0xc);
     w[cnt].s12 = func_020623ec(h);
     w[cnt].h = h;
     w[cnt].q = q;
@@ -159,7 +159,7 @@ jc:
     func_0206eb8c(h);
     func_02049b38(0x90e3, -1, d);
     }
-    if (B != 0 && cnt != 0) func_02082154(func_020672ec(), 0, d);
+    if (B != 0 && cnt != 0) func_02082154(Battle_GetContext(), 0, d);
     fl = 0;
     i = 0;
     goto c3;
@@ -204,7 +204,7 @@ b4:
     if (func_02063524(w[i].h) == 0) goto n4;
 do4:
     func_0206c800(w[i].h, 0x3b, (u16)func_020b82c8(0x3b, 3), 3);
-    func_020826a0(func_020672ec(), G(0x91c));
+    func_020826a0(Battle_GetContext(), G(0x91c));
     func_0207270c(G(0x91c));
     G(0x91c) = 0;
     if (w[i].b14 == 0) func_02063574(w[i].h);
@@ -228,13 +228,13 @@ lad0:
     }
     if (f34 != 0) func_02070174(SYS);
     if (B != 0 && cnt != 0) {
-        func_02082388(func_020672ec(), d, f30, f30, 0);
+        func_02082388(Battle_GetContext(), d, f30, f30, 0);
         func_0203a94c(G(0x910), &data_0211e624);
         func_0203a9c4(G(0x910), 3, 1);
         if (f30 != 0) {
-            func_02082154(func_020672ec(), 0, d);
+            func_02082154(Battle_GetContext(), 0, d);
             func_020fb1b0(w, cnt, 0, d, &head);
-            func_02082388(func_020672ec(), d, 0, 0, 1);
+            func_02082388(Battle_GetContext(), d, 0, 0, 1);
         }
         if (head != 0) {
             func_02049724(head, d);
@@ -255,7 +255,7 @@ c5:
         if (i < cnt) goto b5;
 w5:
         d->fc(1);
-        if (func_020672ec() == 0) fl = 1;
+        if (Battle_GetContext() == 0) fl = 1;
         else fl = func_020643e8(SYS2);
         if (fl == 0) goto w5;
         func_020e70fc();

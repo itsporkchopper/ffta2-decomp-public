@@ -7,7 +7,7 @@ typedef struct {
     u8 idx;
     u8 type;
 } Ent;
-extern u8 data_02127704[];
+extern u8 gFileEntryQueue[];
 
 void func_0201fea8(Ent *e)
 {
@@ -15,7 +15,7 @@ void func_0201fea8(Ent *e)
     if (e->f1 == 0) {
         goto c1;
     b1:
-        if (data_02127704[i] == 0xff) goto d1;
+        if (gFileEntryQueue[i] == 0xff) goto d1;
         i++;
     c1:
         if (i < 0x10) goto b1;
@@ -28,11 +28,11 @@ void func_0201fea8(Ent *e)
         i = 0x10;
         goto c2;
     b2:
-        if (data_02127704[i] == 0xff) goto d2;
+        if (gFileEntryQueue[i] == 0xff) goto d2;
         i++;
     c2:
         if (i < 0x60) goto b2;
     d2: ;
     }
-    data_02127704[i] = e->idx;
+    gFileEntryQueue[i] = e->idx;
 }

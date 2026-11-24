@@ -4,10 +4,10 @@ typedef struct { s32 a; s32 b; } E;
 
 extern void func_0208ac30(E *);
 extern s32 func_0201fa04(void);
-extern s32 func_0201fe38(s32);
-extern s32 func_0201fea0(void);
+extern s32 FileEntry_Open(s32);
+extern s32 FileEntry_GetSize(void);
 extern s32 Mem_AllocFromHeap(s32, s32, s32, s32);
-extern void func_0201ff60(s32, s32, s32);
+extern void FileEntry_StartRead(s32, s32, s32);
 
 #pragma opt_strength_reduction off
 s32 func_0208acf4(E *e, s32 kind, s32 x, s32 *out)
@@ -29,8 +29,8 @@ cond:
 found:
     if (i == 4) return 0;
     p->b = 0;
-    p->a = func_0201fe38(x);
-    v = func_0201fea0();
+    p->a = FileEntry_Open(x);
+    v = FileEntry_GetSize();
     switch (kind) {
     case 6:
         r = Mem_AllocFromHeap(6, v >= 0 ? v : -v, 5, 1);
@@ -42,7 +42,7 @@ found:
         r = Mem_AllocFromHeap(kind, v >= 0 ? v : -v, 5, 0);
         break;
     }
-    func_0201ff60(p->a, r, v);
+    FileEntry_StartRead(p->a, r, v);
     if (out != 0) *out = v;
     return r;
 }

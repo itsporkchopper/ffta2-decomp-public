@@ -6,7 +6,7 @@ extern void VEC_Subtract(V *a, V *b, V *r);
 extern s32 VEC_Mag(V *v);
 extern s32 FX_Div(s32 a, s32 b);
 extern void VEC_MultAdd(s32 k, V *a, V *b, V *r);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern s32 func_0205d570(void *a, s32 x, s32 z);
 extern s32 func_02063414(s32 a, s32 b);
 extern u32 func_020b5424(s32 w, s32 id);
@@ -70,7 +70,7 @@ loop:
     x = ((P.x >> 12) / 32) & 0xff;
     z = ((P.z >> 12) / 32) & 0xff;
     if (k18 == x && k14 == z) goto after;
-    w = func_0205d570(func_020672ec() + 0x1b8 + 0x9c00, x, z);
+    w = func_0205d570(Battle_GetContext() + 0x1b8 + 0x9c00, x, z);
     if (w == a) w = 0;
     if (w != 0) {
         if (func_02063414(a, w) == 0) w = 0;

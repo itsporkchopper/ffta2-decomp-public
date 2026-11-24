@@ -3,7 +3,7 @@ extern s32 Pad_GetHeld(void);
 extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetPressed(void);
 extern s32 func_020ca450(void);
-extern s32 func_0208f048(void);
+extern s32 Map_IsInitialized(void);
 extern void func_0209fda8(u8 *self, s32 a);
 extern void func_020a0024(u8 *self, s32 a, s32 b, s32 c);
 extern void func_0209fe7c(u8 *self);
@@ -14,7 +14,7 @@ void func_0209fcd8(u8 *self) {
     s32 d = func_020ca450();
     if (self[4] == 0) return;
     if (self[3] != 0) return;
-    if (func_0208f048() == 0 || self[0] == 0) return;
+    if (Map_IsInitialized() == 0 || self[0] == 0) return;
     if (self[0] == 3) {
         func_0209fda8(self, a);
     } else {

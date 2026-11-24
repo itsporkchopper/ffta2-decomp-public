@@ -7,7 +7,7 @@ typedef struct {
     u16 h[1];
 } O;
 typedef struct { u8 p[0x388]; s32 m; } M;
-extern void *func_02030214(u32 a, s32 b);
+extern void *Mem_AllocByCategory(u32 a, s32 b);
 extern void MI_CpuFill8(void *a, s32 b, u32 c);
 extern void func_020835f8(s32 a, u32 b, void *c, u32 d);
 extern void func_020a21c8(s32 a, u32 b);
@@ -21,7 +21,7 @@ void func_02052fd4(O *o, s32 flag)
 body:
     {
         if (flag != 0) {
-            t = func_02030214(o->n0 << 5, 0);
+            t = Mem_AllocByCategory(o->n0 << 5, 0);
             MI_CpuFill8(t, 0, o->n0 << 5);
             switch (((M *)o)->m) {
             case 0: k = 0x14; break;

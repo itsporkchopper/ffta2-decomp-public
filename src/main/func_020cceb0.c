@@ -253,7 +253,7 @@ extern s32 func_02042924();
 extern s32 func_02048e20();
 extern s32 func_0205cac4();
 extern s32 func_0205cc84(s32, s8, s8);
-extern s32 func_0205d820();
+extern s32 UnitActor_GetUnit();
 extern s32 func_0205d878();
 extern s32 func_0205d8b0();
 extern s32 func_0205d8d0();
@@ -265,7 +265,7 @@ extern s32 func_02063eac();
 extern s32 func_02066b14();
 extern s32 func_02066b2c();
 extern s32 func_02066b44();
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern s32 func_0208a3f4();
 extern s32 func_0208a3fc();
 extern s32 BitArray_Test();
@@ -646,11 +646,11 @@ s32 func_020cceb0(S *s, u32 op)
         if (G.l_d8 != 0) {
             s32 o = func_020b4e18(G.l_d8, 0x27);
             if (l_ac != 0) {
-                if (BitArray_Test(o, l_b0) == 0) BitArray_Set(func_020672ec() + 0x4c0 + 0xc000, l_b0, 1);
-                BitArray_Set(func_020672ec() + 0xb4 + 0xc400, l_b0, 0);
+                if (BitArray_Test(o, l_b0) == 0) BitArray_Set(Battle_GetContext() + 0x4c0 + 0xc000, l_b0, 1);
+                BitArray_Set(Battle_GetContext() + 0xb4 + 0xc400, l_b0, 0);
             } else {
-                BitArray_Set(func_020672ec() + 0x4c0 + 0xc000, l_b0, 0);
-                if (BitArray_Test(o, l_b0) != 0) BitArray_Set(func_020672ec() + 0xb4 + 0xc400, l_b0, 1);
+                BitArray_Set(Battle_GetContext() + 0x4c0 + 0xc000, l_b0, 0);
+                if (BitArray_Test(o, l_b0) != 0) BitArray_Set(Battle_GetContext() + 0xb4 + 0xc400, l_b0, 1);
             }
             if (l_a8 == 0) {
                 if (s->f2d8 != 0) *(s32 *)0 = 1;
@@ -1001,15 +1001,15 @@ s32 func_020cceb0(S *s, u32 op)
         s32 *p;
         func_01ff9218(s, data_0211d9a0, &l_78);
         s->f208 = 0;
-        p = *(s32 **)(func_020672ec() + 0xc000 + 0x358);
+        p = *(s32 **)(Battle_GetContext() + 0xc000 + 0x358);
         goto cond;
     body:
-        if (hf(func_0205d820(p), 0x20) == 0) {
+        if (hf(UnitActor_GetUnit(p), 0x20) == 0) {
             if (l_78 & 1) {
-                if (hf(func_0205d820(p), 1) == 0) s->f208 += 1;
+                if (hf(UnitActor_GetUnit(p), 1) == 0) s->f208 += 1;
             }
             if (l_78 & 2) {
-                if (hf(func_0205d820(p), 1) != 0) s->f208 += 1;
+                if (hf(UnitActor_GetUnit(p), 1) != 0) s->f208 += 1;
             }
         }
         p = (s32 *)*p;
@@ -1032,7 +1032,7 @@ s32 func_020cceb0(S *s, u32 op)
     }
     case 0x6a2: {
         func_01ff9218(s, data_0211d9b4, &G.l_d8);
-        s->f208 = func_0205ea6c(G.l_d8, *(u8 *)((u8 *)(func_020672ec() + 0xc000) + 0x937));
+        s->f208 = func_0205ea6c(G.l_d8, *(u8 *)((u8 *)(Battle_GetContext() + 0xc000) + 0x937));
         return 2;
     }
     case 0x6a3: {

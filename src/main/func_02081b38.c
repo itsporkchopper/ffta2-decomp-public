@@ -5,12 +5,12 @@ typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 typedef struct N { struct N *next; u8 pad[0xf0]; u8 f4; } N;
 typedef struct { u8 pad[0x25a0]; N *head; } S;
 extern void MI_CpuFill8(void *, s32, s32);
-extern void *func_0205d820(N *);
+extern void *UnitActor_GetUnit(N *);
 extern s32 func_020b4e18(void *, s32);
 extern s32 func_020621f8(void *);
 extern void func_0205d654(void *);
 extern void func_0205cddc(S *, N *);
-extern void func_02062f00(void *, s32, s32);
+extern void Unit_SetFlag(void *, s32, s32);
 extern void func_0206e718(void *, s32);
 extern void func_0206d858(void *, s32);
 extern s32 func_020620c4(void *);
@@ -49,7 +49,7 @@ void func_02081b38(S *s, s32 flag, T *t)
     goto cond;
 loop:
     next = n->next;
-    o = func_0205d820(n);
+    o = UnitActor_GetUnit(n);
     if (m(o, 0x20)) goto adv;
     if (func_020621f8(o) != 0 || (n->f4 & 1)) {
         func_0205d654(o);
@@ -62,7 +62,7 @@ loop:
         b[i] = 1;
         p[i] = o;
         i++;
-        func_02062f00(o, 1, 1);
+        Unit_SetFlag(o, 1, 1);
         goto adv;
 c7c:
         func_0206e718(o, 1);
@@ -110,7 +110,7 @@ jc1:
 jb2:
     if (b[j] != 0) {
         if (c[j] == 0) {
-            func_02062f00(p[j], 1, 0);
+            Unit_SetFlag(p[j], 1, 0);
         }
         func_0205d69c(p[j]);
     }

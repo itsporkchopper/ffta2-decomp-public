@@ -13,7 +13,7 @@ typedef struct {
     u8 pad3[0x1c - 0x14];
 } T;
 extern void MI_CpuFill8(void *, u32, u32);
-extern G *func_020672ec(void);
+extern G *Battle_GetContext(void);
 extern u8 func_020b5424(s32, s32);
 extern u32 func_0207b874(void);
 extern void func_0208328c(s32);
@@ -31,16 +31,16 @@ void func_0206c800(s32 a, s32 b, s32 c, u8 d)
     t.f15 = 1;
     t.f1 = 1;
     {
-        G *g = func_020672ec();
+        G *g = Battle_GetContext();
         g->f91c = func_0207b874();
     }
     func_0208328c(1);
     {
-        G *g1 = func_020672ec();
-        G *g2 = func_020672ec();
+        G *g1 = Battle_GetContext();
+        G *g2 = Battle_GetContext();
         func_0207bbfc(g1->f91c, g2, &t, 1, a, t.a, t.b, 0);
     }
-    func_0207b980(func_020672ec()->f91c)[0x35] = d;
+    func_0207b980(Battle_GetContext()->f91c)[0x35] = d;
     func_0208328c(0);
-    func_020672ec()->vt->f(1);
+    Battle_GetContext()->vt->f(1);
 }

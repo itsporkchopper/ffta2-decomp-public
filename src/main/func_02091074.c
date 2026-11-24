@@ -16,7 +16,7 @@ extern void func_020d3aa4();
 extern s32 func_0208a3c8();
 extern void func_0208a378();
 extern s32 func_020d3afc();
-extern s32 func_0201f53c();
+extern s32 Scene_GetCurrentId();
 extern s32 func_020d3b40();
 extern void func_02091ba8();
 extern void func_020894f8(s32);
@@ -68,7 +68,7 @@ void func_02091074(S *s)
         return;
     }
     if (func_020d3afc() != 0) {
-        if (func_0201f53c() == 4) {
+        if (Scene_GetCurrentId() == 4) {
             if (func_020d3b40() != 4) {
                 r6 = 1;
             } else {
@@ -92,7 +92,7 @@ void func_02091074(S *s)
         r6 = 1;
     }
     if (r6 != 0) {
-        if (func_0201f53c() == 4) {
+        if (Scene_GetCurrentId() == 4) {
             if (func_020d3b40() == 4) func_02093b84(1);
         } else {
             switch (r5) {

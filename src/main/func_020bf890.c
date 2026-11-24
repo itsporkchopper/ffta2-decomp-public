@@ -111,15 +111,15 @@ extern void func_020c0064(R *r);
 extern u32 func_020b5278(u32 a, u32 b);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_0205370c(s32 h);
-extern s32 func_02084a98(u32 a);
+extern s32 MsgGroup_GetLoadState(u32 a);
 extern s32 func_0205395c(s32 h);
 extern void func_02053924(s32 h);
 extern void func_020538e0(s32 h);
 extern s32 func_02053aa8(s32 h);
 extern s32 func_02053a58(s32 h);
 extern u32 func_02053d5c(s32 h, s32 a);
-extern void func_0205373c(s32 h);
-extern s32 func_0205355c(s32 h);
+extern void Obj_RequestCloseById(s32 h);
+extern s32 Obj_GetStateById(s32 h);
 extern void func_0205361c(s32 *h);
 extern s32 func_020e1190(void);
 extern s32 func_020e115c(void);
@@ -213,9 +213,9 @@ s32 func_020bf890(S *s, u32 *msg)
         }
         goto end;
     case 8:
-        if (s->f7d4 != 0xff && func_02084a98(s->f7d4) != 2) goto end;
-        if (s->f7d5 != 0xff && func_02084a98(s->f7d5) != 2) goto end;
-        if (s->f7d6 != 0xff && func_02084a98(s->f7d6) != 2) goto end;
+        if (s->f7d4 != 0xff && MsgGroup_GetLoadState(s->f7d4) != 2) goto end;
+        if (s->f7d5 != 0xff && MsgGroup_GetLoadState(s->f7d5) != 2) goto end;
+        if (s->f7d6 != 0xff && MsgGroup_GetLoadState(s->f7d6) != 2) goto end;
         if (s->f7d4 != 0xff || s->f7d5 != 0xff || s->f7d6 != 0xff) {
             func_020b281c(s, 0, 0);
         }
@@ -256,7 +256,7 @@ s32 func_020bf890(S *s, u32 *msg)
             }
         }
     next:
-        switch (func_0205355c(s->f84)) {
+        switch (Obj_GetStateById(s->f84)) {
         case 7:
             if (s->f7de == 0) {
                 func_020a2ae8(10);
@@ -265,7 +265,7 @@ s32 func_020bf890(S *s, u32 *msg)
                 func_020bebe0(s);
                 data_02131130[s->w.state].a = func_02053aa8(s->f84);
                 data_02131132[s->w.state].b = func_02053d5c(s->f84, func_02053a58(s->f84));
-                func_0205373c(s->f84);
+                Obj_RequestCloseById(s->f84);
                 s->w.x15 = 0;
             }
             break;
@@ -278,7 +278,7 @@ s32 func_020bf890(S *s, u32 *msg)
                 func_020a2ae8(4);
                 data_02131130[s->w.state].a = 0;
                 data_02131132[s->w.state].b = 0;
-                func_0205373c(s->f84);
+                Obj_RequestCloseById(s->f84);
                 s->w.x15 = 0;
             }
             break;

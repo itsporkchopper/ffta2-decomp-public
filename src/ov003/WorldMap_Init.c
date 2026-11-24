@@ -111,10 +111,10 @@ extern s32 func_020a41dc(s32, void *, s32, s32);
 extern s32 func_020a4850(void *, s32);
 extern s32 func_020a3ef4(void);
 extern s32 func_020d0c50(s32);
-extern H *func_0201fe48(void *, s32);
+extern H *FileEntry_OpenAndRead(void *, s32);
 extern s32 func_020918b4(void);
-extern s32 func_0201fea0(H *);
-extern void func_0201ffe8(H *);
+extern s32 FileEntry_GetSize(H *);
+extern void FileEntry_Close(H *);
 extern u8 func_020a3828(s32, s32, s32);
 extern s32 func_020a34f8(s32, s32);
 extern s32 func_020a4120(void *, void *, void *, s32);
@@ -218,29 +218,29 @@ void WorldMap_Init(Self *self)
     gWorldMap->f110 = 0x3f800000;
     gWorldMap->fec = 0;
     gWorldMap->ff0 = 0;
-    h0 = func_0201fe48(data_ov003_0213ef20, 6);
-    h1 = func_0201fe48(data_ov003_0213ef38, 6);
-    h2 = func_0201fe48(data_ov003_0213ef4c, 6);
-    h3 = func_0201fe48(data_ov003_0213ef60, 6);
-    h4 = func_0201fe48(data_ov003_0213ef78, 6);
-    h5 = func_0201fe48(data_ov003_0213ef94, 6);
-    h6 = func_0201fe48(data_ov003_0213efac, 6);
+    h0 = FileEntry_OpenAndRead(data_ov003_0213ef20, 6);
+    h1 = FileEntry_OpenAndRead(data_ov003_0213ef38, 6);
+    h2 = FileEntry_OpenAndRead(data_ov003_0213ef4c, 6);
+    h3 = FileEntry_OpenAndRead(data_ov003_0213ef60, 6);
+    h4 = FileEntry_OpenAndRead(data_ov003_0213ef78, 6);
+    h5 = FileEntry_OpenAndRead(data_ov003_0213ef94, 6);
+    h6 = FileEntry_OpenAndRead(data_ov003_0213efac, 6);
     if (func_020918b4() != 0) {
-        h7 = func_0201fe48(data_ov003_0213efc0, 6);
+        h7 = FileEntry_OpenAndRead(data_ov003_0213efc0, 6);
         if (gWorldMap->h100 == 9) {
-            h8 = func_0201fe48(data_ov003_0213efd8, 6);
+            h8 = FileEntry_OpenAndRead(data_ov003_0213efd8, 6);
         } else {
-            h8 = func_0201fe48(data_ov003_0213eff0, 6);
+            h8 = FileEntry_OpenAndRead(data_ov003_0213eff0, 6);
         }
     } else {
         h7 = 0;
         h8 = h7;
     }
-    z0 = func_0201fea0(h0);
-    z1 = func_0201fea0(h1);
-    z2 = func_0201fea0(h2);
-    z3 = func_0201fea0(h3);
-    func_0201fea0(h4);
+    z0 = FileEntry_GetSize(h0);
+    z1 = FileEntry_GetSize(h1);
+    z2 = FileEntry_GetSize(h2);
+    z3 = FileEntry_GetSize(h3);
+    FileEntry_GetSize(h4);
     gWorldMap->fc0 = h0->f10;
     gWorldMap->fc4 = h1->f10;
     gWorldMap->fc8 = h2->f10;
@@ -256,16 +256,16 @@ void WorldMap_Init(Self *self)
         r = (R *)h8->f10;
     }
     WAIT(func_02020014());
-    func_0201ffe8(h0);
-    func_0201ffe8(h1);
-    func_0201ffe8(h2);
-    func_0201ffe8(h3);
-    func_0201ffe8(h4);
-    func_0201ffe8(h5);
-    func_0201ffe8(h6);
+    FileEntry_Close(h0);
+    FileEntry_Close(h1);
+    FileEntry_Close(h2);
+    FileEntry_Close(h3);
+    FileEntry_Close(h4);
+    FileEntry_Close(h5);
+    FileEntry_Close(h6);
     if (h7 != 0) {
-        func_0201ffe8(h7);
-        func_0201ffe8(h8);
+        FileEntry_Close(h7);
+        FileEntry_Close(h8);
     }
     gWorldMap->bfc = func_020a3828(gWorldMap->f178, gWorldMap->fc0, z0);
     gWorldMap->bfd = func_020a3828(gWorldMap->f178, gWorldMap->fc4, z1);

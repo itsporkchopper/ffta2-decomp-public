@@ -2,7 +2,7 @@
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 extern s32 func_02085318(u8 *p, s32 v);
-extern s32 func_0204a954(s32 c);
+extern s32 Text_IsControlCode(s32 c);
 void func_02056830(u8 *o, s32 m, s32 unused, u8 *p)
 {
     s32 i;
@@ -17,7 +17,7 @@ void func_02056830(u8 *o, s32 m, s32 unused, u8 *p)
     goto cond;
 body:
     sum = sum + func_02085318(p + i, 0);
-    if (func_0204a954(p[i]) != 0) {
+    if (Text_IsControlCode(p[i]) != 0) {
         i++;
         cnt++;
     }

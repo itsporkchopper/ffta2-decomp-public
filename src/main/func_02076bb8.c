@@ -16,7 +16,7 @@ extern s16 func_02070478(void *p, u32 a, u32 b, const void *c, u32 d, u32 e, u32
 extern u32 func_020b5980(u32 id, u32 k);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *d, void *s, u32 n);
-extern void func_02062f00(u32 id, u32 a, u32 b);
+extern void Unit_SetFlag(u32 id, u32 a, u32 b);
 extern u32 func_02063524(u32 id);
 extern void func_02063574(u32 id);
 extern void func_020767a0(void *g, u32 a, u32 id);
@@ -141,7 +141,7 @@ s32 func_02076bb8(u8 *g, s32 x, s32 y, u16 d, u32 e, u32 id, Ent *ent, u32 a8, u
                 }
                 if (nz(flag)) {
                     if (v1c != 0) {
-                        func_02062f00(id, 5, 0);
+                        Unit_SetFlag(id, 5, 0);
                     } else if (func_02063524(id) != 0) {
                         func_02063574(id);
                         v1c = 1;

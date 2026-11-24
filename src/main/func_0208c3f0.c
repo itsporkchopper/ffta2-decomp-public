@@ -12,14 +12,14 @@ typedef struct {
     E *e10c;
 } G;
 extern G *data_0212eea8;
-extern s32 func_0208f200(u32);
+extern s32 Map_IsLoaded(u32);
 E *func_0208c3f0(u32 id)
 {
     G *g;
     u8 i;
     H *h;
     E *e;
-    if (func_0208f200(id) == 0) return 0;
+    if (Map_IsLoaded(id) == 0) return 0;
     g = data_0212eea8;
     if (g->fl == 0) return 0;
     h = g->h100;

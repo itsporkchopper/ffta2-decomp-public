@@ -4,7 +4,7 @@
 #pragma opt_loop_invariants off
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 typedef struct { u8 pad[0xc93d]; s8 f93d; } S;
-extern s32 func_020672ec(void);
+extern s32 Battle_GetContext(void);
 extern void func_020660f4(s32, s32, s32);
 extern void func_02057d30(s32, s32);
 extern void func_0206f0bc(s32);
@@ -32,7 +32,7 @@ void func_02082154(S *s, u8 flag, T *t)
 /*D1*/
     s->f93d = s->f93d + 1;
     if (s->f93d > 1) return;
-    func_020660f4(func_020672ec() + 0x9db8, 1, 1);
+    func_020660f4(Battle_GetContext() + 0x9db8, 1, 1);
     func_02057d30((s32)s + 0x9db8, 0);
     func_0206f0bc(0);
     goto c1;
@@ -93,10 +93,10 @@ w5:
     func_02063e84((s32)s + 0x9db8);
     func_02059a8c((s32)s + 0x9db8, 0);
     for (;;) {
-        if (func_020672ec() == 0) {
+        if (Battle_GetContext() == 0) {
             v = 1;
         } else {
-            v = func_020643e8(func_020672ec() + 0x9db8);
+            v = func_020643e8(Battle_GetContext() + 0x9db8);
         }
         if (v != 0) return;
         t->f0c(1);

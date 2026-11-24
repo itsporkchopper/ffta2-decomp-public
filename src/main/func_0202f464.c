@@ -2,7 +2,7 @@
 
 typedef struct G { s32 **p; } G;
 extern G *data_02128b84;
-extern void func_02030454(s32 v);
+extern void Mem_FreeAny(s32 v);
 
 void func_0202f464(void)
 {
@@ -12,7 +12,7 @@ void func_0202f464(void)
     goto c;
 b:
     if (data_02128b84->p[i] != 0) {
-        func_02030454((s32)data_02128b84->p[i]);
+        Mem_FreeAny((s32)data_02128b84->p[i]);
         data_02128b84->p[i] = 0;
     }
     i++;

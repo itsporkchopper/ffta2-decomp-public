@@ -6,7 +6,7 @@ typedef struct N {
 } N;
 
 extern void DList_Remove(N *, N *);
-extern void func_02030454(N *);
+extern void Mem_FreeAny(N *);
 
 void func_02021458(N *head)
 {
@@ -17,7 +17,7 @@ void func_02021458(N *head)
 body:
     next = p->next;
     DList_Remove(p, head);
-    func_02030454(p);
+    Mem_FreeAny(p);
     p = next;
 cond:
     if (p != 0) goto body;

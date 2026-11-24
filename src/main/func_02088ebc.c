@@ -2,7 +2,7 @@
 
 typedef struct { void *p[0x18]; } G;
 extern G data_0212ee2c;
-extern s32 func_0201f53c(void);
+extern s32 Scene_GetCurrentId(void);
 extern void *Task_Create(s32, void *, s32, s32);
 extern void func_02057614(void);
 extern void func_0206fa3c(void);
@@ -29,7 +29,7 @@ extern void func_020a0648(void);
 void func_02088ebc(s32 m)
 {
     G *g = &data_0212ee2c;
-    s32 r = func_0201f53c();
+    s32 r = Scene_GetCurrentId();
     if (r == 2) {
         g->p[0] = Task_Create(6, func_02057614, 0, 0xaa);
         g->p[1] = Task_Create(6, func_0206fa3c, 0x2000, 0xa8);

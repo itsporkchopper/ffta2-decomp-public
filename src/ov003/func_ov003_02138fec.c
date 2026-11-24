@@ -98,12 +98,12 @@ extern const s32 data_ov003_0213ec60[];
 
 extern void sprintf(void *buf, const char *fmt, ...);
 extern void func_ov003_02134a30(void);
-extern s32 func_0201fe38(const char *name);
-extern s32 func_0201fea0(s32 h);
+extern s32 FileEntry_Open(const char *name);
+extern s32 FileEntry_GetSize(s32 h);
 extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
-extern void func_0201ff60(s32 h, void *dst, s32 n);
+extern void FileEntry_StartRead(s32 h, void *dst, s32 n);
 extern void func_0201ff84(s32 h, void *dst, s32 off, s32 n);
-extern void func_0201ffe8(s32 h);
+extern void FileEntry_Close(s32 h);
 extern void Mem_Free(void *p);
 extern s32 func_02020014(void);
 extern s32 func_020d0c50(u16 a);
@@ -165,21 +165,21 @@ void func_ov003_02138fec(CB *cb)
 
     sprintf(buf, data_ov003_0213f034, GP(s16, 0x100));
     func_ov003_02134a30();
-    h1 = func_0201fe38((char *)buf);
-    v = func_0201fea0(h1);
+    h1 = FileEntry_Open((char *)buf);
+    v = FileEntry_GetSize(h1);
     img = alloc(v);
-    func_0201ff60(h1, img, v);
+    FileEntry_StartRead(h1, img, v);
 
     sprintf(buf, data_ov003_0213f048, GP(s16, 0x100), data_ov003_0213edb8[GP(s16, 0x100)]);
-    h2 = func_0201fe38((char *)buf);
-    v = func_0201fea0(h2);
+    h2 = FileEntry_Open((char *)buf);
+    v = FileEntry_GetSize(h2);
     GP(void *, 0xdc) = alloc(v);
-    func_0201ff60(h2, GP(void *, 0xdc), v);
+    FileEntry_StartRead(h2, GP(void *, 0xdc), v);
 
     p = GP(u8 *, 0x13c) + func_020d0c50(0x16) * 8;
     start = p[1];
     end = p[2];
-    h3 = func_0201fe38(data_ov003_0213f064);
+    h3 = FileEntry_Open(data_ov003_0213f064);
     v = (end - start + 1) * 0x810;
     GP(void *, 0x8370) = Mem_AllocFromHeap(6, 0x600, 3, 1);
     GP(void *, 0xe0) = alloc2(v);
@@ -189,9 +189,9 @@ void func_ov003_02138fec(CB *cb)
         cb->cb(1);
         goto file_wait;
     }
-    func_0201ffe8(h1);
-    func_0201ffe8(h2);
-    func_0201ffe8(h3);
+    FileEntry_Close(h1);
+    FileEntry_Close(h2);
+    FileEntry_Close(h3);
 
     loc.a = 0;
     loc.b = img->w0;

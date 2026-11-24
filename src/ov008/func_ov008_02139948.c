@@ -14,13 +14,13 @@ typedef struct {
 extern G *data_ov008_02139d10;
 extern u32 func_020b1cfc();
 extern void Msg_LoadGroup();
-extern s32 func_02084a98();
+extern s32 MsgGroup_GetLoadState();
 extern s32 func_020a3ef4();
 extern s32 func_0211196c();
 extern s32 func_0211195c();
 extern void func_020b25c8();
 extern s32 func_020b204c();
-extern void func_02084d38();
+extern void MsgGroup_Unload();
 extern void Task_Kill();
 extern void func_ov008_02139680();
 
@@ -36,7 +36,7 @@ void func_ov008_02139948(A *a)
         a->state = 1;
         break;
     case 1:
-        if (func_02084a98(0x1f) != 2) return;
+        if (MsgGroup_GetLoadState(0x1f) != 2) return;
         if (func_020a3ef4() == 0) return;
         if (func_0211196c() == 0) return;
         if (func_0211195c() == 0) return;
@@ -46,7 +46,7 @@ void func_ov008_02139948(A *a)
     case 2:
         if (func_020b204c(g->f10) == 0) return;
         g->f10 = 0;
-        func_02084d38(0x1f);
+        MsgGroup_Unload(0x1f);
         if (g->fc != 0) {
             Task_Kill(g->fc);
             g->fc = 0;

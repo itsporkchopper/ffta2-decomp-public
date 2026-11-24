@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u16 gGXState[];
-extern void func_02003690(u32);
+extern void GX_VRAMCNT_SetLCDC_(u32);
 
 #define R(a) (*(volatile u8 *)(a))
 
@@ -73,5 +73,5 @@ void func_02003748(s32 m)
         R(0x4000246) = 0x81;
         break;
     }
-    func_02003690(gGXState[0]);
+    GX_VRAMCNT_SetLCDC_(gGXState[0]);
 }

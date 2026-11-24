@@ -1,11 +1,11 @@
 #include "types.h"
-extern BOOL func_0204a954(u32 v);
+extern BOOL Text_IsControlCode(u32 v);
 s32 func_0204ac18(u8 *d, u8 *s)
 {
     s32 i = 0;
     goto cond;
 body:
-    if (func_0204a954(s[i])) {
+    if (Text_IsControlCode(s[i])) {
         d[i] = s[i];
         i++;
     }

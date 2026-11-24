@@ -18,14 +18,14 @@ extern struct {
     u32 f4;
 } data_02126194;
 extern u8 data_0212619c[];
-extern u8 data_0212622c[];
-extern u8 data_02127704[];
+extern u8 gFileEntries[];
+extern u8 gFileEntryQueue[];
 extern u32 data_021276f4;
 
 extern s32 func_0201f7e4(const u8 *p);
 extern E *Mem_AllocFromHeap(u32 a, s32 b, u32 c, s32 d);
 extern void func_0201f814(const u8 *p, E *e, s32 n);
-extern void func_0200c428(u8 *p, const u8 *q);
+extern void FS_OpenFile(u8 *p, const u8 *q);
 
 void func_0201f6a8(void)
 {
@@ -47,18 +47,18 @@ void func_0201f6a8(void)
     data_02126e2c = Mem_AllocFromHeap(0, m, 1, f);
     func_0201f814(data_0211be54, data_02126e2c, n);
     data_02126194.f4 = data_02126e30->a;
-    func_0200c428(data_0212619c, data_0211be6c);
+    FS_OpenFile(data_0212619c, data_0211be6c);
     i = 0;
     goto c1;
 b1:
-    data_0212622c[i * 0x20] = 0;
+    gFileEntries[i * 0x20] = 0;
     i++;
 c1:
     if (i < 0x60) goto b1;
     i = 0;
     goto c2;
 b2:
-    data_02127704[i] = 0xff;
+    gFileEntryQueue[i] = 0xff;
     i++;
 c2:
     if (i < 0x60) goto b2;

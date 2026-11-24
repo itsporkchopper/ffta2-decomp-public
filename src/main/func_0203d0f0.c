@@ -27,18 +27,18 @@ extern u8 data_0211c0d8[];
 extern u8 data_0211c0f4[];
 extern s32 func_0201fa04(void);
 extern u32 func_0201fce4(u32 a, void *b, u32 c, s32 d);
-extern u32 func_0201fea0(u32 h);
-extern void func_0201ff60(u32 a, void *b, u32 c);
+extern u32 FileEntry_GetSize(u32 h);
+extern void FileEntry_StartRead(u32 a, void *b, u32 c);
 extern void func_0201ff84(u32 a, void *b, u32 c, u32 d);
-extern s32 func_02020000(u32 h);
-extern void func_0201ffe8(u32 h);
+extern s32 FileEntry_IsDone(u32 h);
+extern void FileEntry_Close(u32 h);
 extern void Mem_Free(void *p);
 extern void *List_Append(void *l, void *n);
 extern void *List_Prepend(void *l, void *n);
 extern void *List_Remove(void *l, void *n);
 extern N *List_FindByKey(void *l, u32 k);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_020097d8(void *d, void *s);
+extern void MI_UncompressLZ8(void *d, void *s);
 extern void func_0203cac4(void *p);
 extern BOOL func_0203cbb4(void *c, u32 a, u32 b, s32 j, s32 i);
 extern void func_0203cc04(void *r, void *c, u32 a);
@@ -81,14 +81,14 @@ top:
         if (t->f10 == 0) {
             if (func_0201fa04() <= 0) return;
             t->f14 = func_0201fce4(c->f3de8, data_0211c0d8, t->fc, 1);
-            sz = func_0201fea0(t->f14);
+            sz = FileEntry_GetSize(t->f14);
             t->f10 = (void *)c->f3de0(sz);
-            func_0201ff60(t->f14, t->f10, sz);
+            FileEntry_StartRead(t->f14, t->f10, sz);
             break;
         }
         if (t->f14 != 0) {
-            if (func_02020000(t->f14) != 0) {
-                func_0201ffe8(t->f14);
+            if (FileEntry_IsDone(t->f14) != 0) {
+                FileEntry_Close(t->f14);
                 t->f14 = 0;
             }
             break;
@@ -224,14 +224,14 @@ c3:
                 func_0201ff84((u32)IN->f14, IN->f10, JE->w4, JE->h2);
                 break;
             }
-            if (func_02020000((u32)IN->f14) == 0) break;
-            func_0201ffe8((u32)IN->f14);
+            if (FileEntry_IsDone((u32)IN->f14) == 0) break;
+            FileEntry_Close((u32)IN->f14);
             IN->f14 = 0;
             id = (u32)func_0203cf54(c);
             if (t->b5e & 2) IO->f10 = (void *)c->f3ddc(JE->h2);
             else IO->f10 = (void *)func_0203d054(c, JE->h2);
             IO->f14 = (void *)(u32)JE->h2;
-            func_020097d8(IN->f10, IO->f10);
+            MI_UncompressLZ8(IN->f10, IO->f10);
             t->f18 = List_Remove(t->f18, IN);
             if (fl(t->fc)) IO->fc = IN->fc | (t->fc << 16) | 0x80000000;
             else IO->fc = IN->fc | (t->fc << 16);

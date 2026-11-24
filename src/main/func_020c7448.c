@@ -6,7 +6,7 @@ typedef struct Ent {
 typedef struct { Ent *head; } L;
 typedef struct { u8 p[4]; u8 f4; u8 f5; } G;
 extern G *data_02131168;
-extern u32 func_020635d0(u32 o, u32 n);
+extern u32 Unit_TestFlag(u32 o, u32 n);
 extern L *func_020ca0dc(u32 *a);
 extern s32 func_02045748(u32 id);
 extern s32 Rand_NextU16(void);
@@ -49,7 +49,7 @@ void func_020c7448(u32 *a, u32 mode)
     u32 k;
     u32 A3;
 
-    fa = func_020635d0(a[0], 0x10);
+    fa = Unit_TestFlag(a[0], 0x10);
     cnt = 0;
     k = (u8)mode;
     l = func_020ca0dc(a);

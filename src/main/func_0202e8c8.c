@@ -26,11 +26,11 @@ typedef struct {
     u32 f12c, f130, f134;
 } O;
 
-extern void func_02030454(u32);
+extern void Mem_FreeAny(u32);
 
 void func_0202e8c8(O *o, u8 v)
 {
-    if (o->ff4 != 0) func_02030454(o->ff4);
+    if (o->ff4 != 0) Mem_FreeAny(o->ff4);
     o->f0c = 0;
     o->f0d = v;
     o->f10 = 0;

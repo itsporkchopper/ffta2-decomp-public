@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { void *f0; u32 f4; void *f8; } O;
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern void Task_Kill(void *);
 extern void *func_0203a800(void *);
 extern void Mem_Free(void *);
@@ -14,7 +14,7 @@ void func_020ebf64(O *o)
         t = func_0203a800(o->f0);
         if (t != 0) Mem_Free(t);
     }
-    s = func_020672ec();
+    s = Battle_GetContext();
     v = *(s8 *)(s + 0xc93c);
     *(u8 *)(s + 0xc93c) = v - 1;
 }

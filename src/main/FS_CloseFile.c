@@ -7,11 +7,11 @@ typedef struct O {
     u32 f10;
 } O;
 
-extern u32 func_0200bd48(O *, u32);
+extern u32 FSi_SendCommand(O *, u32);
 
 BOOL FS_CloseFile(O *o)
 {
-    if (func_0200bd48(o, 8) == 0) {
+    if (FSi_SendCommand(o, 8) == 0) {
         return 0;
     }
     o->f8 = 0;

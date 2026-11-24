@@ -12,8 +12,8 @@ typedef struct T {
 typedef struct { T *head; T *tail; } L;
 
 extern u32 OS_DisableInterrupts(void);
-extern T *func_02006cc4(L *);
-extern void func_02006e24(void);
+extern T *OSi_RemoveLinkFromQueue(L *);
+extern void OSi_RescheduleThread(void);
 extern void OS_RestoreInterrupts(u32);
 
 void OS_WakeupThread(L *l)
@@ -24,7 +24,7 @@ void OS_WakeupThread(L *l)
     if (l->head != 0) {
         if (l->head != 0) {
             do {
-                t = func_02006cc4(l);
+                t = OSi_RemoveLinkFromQueue(l);
                 t->state = 1;
                 t->f78 = 0;
                 t->f80 = 0;
@@ -33,7 +33,7 @@ void OS_WakeupThread(L *l)
         }
         l->tail = 0;
         l->head = 0;
-        func_02006e24();
+        OSi_RescheduleThread();
     }
     OS_RestoreInterrupts(s);
 }

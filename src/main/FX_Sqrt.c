@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 func_02002c30(void);
+extern u32 FX_GetSqrtResult(void);
 
 u32 FX_Sqrt(s32 a)
 {
@@ -10,5 +10,5 @@ u32 FX_Sqrt(s32 a)
     *(volatile u16 *)0x040002b0 = 1;
     *(volatile u32 *)0x040002b8 = 0;
     *(volatile u32 *)0x040002bc = a;
-    return func_02002c30();
+    return FX_GetSqrtResult();
 }

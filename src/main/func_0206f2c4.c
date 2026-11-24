@@ -1,5 +1,5 @@
 #include "types.h"
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern s32 func_0206f140(s32 a);
 extern void *func_02042798(void *a);
 extern void MI_CpuCopy8(void *a, void *b, s32 c);

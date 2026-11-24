@@ -85,14 +85,14 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_02055ab0(void *, void *);
 extern void func_0205370c(s32 id);
 extern void func_020538e0(s32);
-extern void func_02084e74(u32, void *);
+extern void Msg_CopyRecord(u32, void *);
 extern s32 func_02054da8(void *, void *);
 extern void func_020e0ac0(s32, s32, s32, s32);
-extern s32 func_0205355c(s32);
+extern s32 Obj_GetStateById(s32);
 extern u32 func_020ca450(void);
 extern s32 func_020e0cc0(s32);
 extern void func_020a2ae8(s32);
-extern void func_0205373c(s32);
+extern void Obj_RequestCloseById(s32);
 extern s32 func_02053a58(s32);
 extern void func_02056700(s32, s32, s32, s32);
 extern void func_0205384c(s32);
@@ -197,7 +197,7 @@ cond2:
     w.h1 = func_02055ab0(&w.s2, &w.s1);
     func_0205370c(w.h1);
     func_020538e0(w.h1);
-    func_02084e74(w.ids[w.fl[0]], w.buf);
+    Msg_CopyRecord(w.ids[w.fl[0]], w.buf);
     MI_CpuFill8(&w.st, 0, 0x24);
     w.st.f1c = 1;
     w.st.f8 = 1;
@@ -218,7 +218,7 @@ cond2:
     func_020e0ac0(0, 1, 0x23df, 0);
     pf = w.fl;
     for (;;) {
-        st = func_0205355c(w.h1);
+        st = Obj_GetStateById(w.h1);
         k = func_020ca450();
         if (st == 3 && (k & 2) != 0) {
             if (func_020e0cc0(1) == 3) {
@@ -227,8 +227,8 @@ cond2:
             }
         }
         if (st == 9) {
-            func_0205373c(w.h1);
-            func_0205373c(w.h2);
+            Obj_RequestCloseById(w.h1);
+            Obj_RequestCloseById(w.h2);
             break;
         }
         idx = func_02053a58(w.h1);
@@ -242,7 +242,7 @@ cond2:
         if (idx == last && (u32)d > 1) goto skip;
         last = idx;
         func_0205384c(w.h2);
-        func_02084e74(*(u16 *)((u8 *)&w.ids[idx * 2] + pf[idx] * 2), w.buf);
+        Msg_CopyRecord(*(u16 *)((u8 *)&w.ids[idx * 2] + pf[idx] * 2), w.buf);
         func_02053788(w.h2, w.buf);
 skip:
         (*(void (**)(s32))(o + 0xc))(1);
@@ -253,14 +253,14 @@ skip:
     func_020a0c74()->b2 = w.fl[2];
     func_020a0c74()->b4 = w.fl[3];
     for (;;) {
-        if (func_0205355c(w.h1) == 5) {
+        if (Obj_GetStateById(w.h1) == 5) {
             func_0205361c(&w.h1);
             break;
         }
         (*(void (**)(s32))(o + 0xc))(1);
     }
     for (;;) {
-        if (func_0205355c(w.h2) == 5) {
+        if (Obj_GetStateById(w.h2) == 5) {
             func_0205361c(&w.h2);
             break;
         }

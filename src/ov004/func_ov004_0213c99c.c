@@ -26,7 +26,7 @@ typedef struct {
 typedef struct { u8 pad0[0xa1]; u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; } G;
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
 
-extern void func_02084e74(u16 a, U *u);
+extern void Msg_CopyRecord(u16 a, U *u);
 extern u8 *func_020e89a0(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 func_02054da8(T *t, U *u);
@@ -36,7 +36,7 @@ extern void func_02053cdc(u32 h, s32 v);
 extern void func_020880d8(s32, s32);
 extern void func_020880bc(s32, s32);
 extern void func_0205370c(u32 h);
-extern s32 func_0205355c(u32 h);
+extern s32 Obj_GetStateById(u32 h);
 extern s32 func_02053a58(u32 h);
 extern void func_0208a55c(s32, s32, s32);
 extern void func_0201e80c(void *self, u32 *h, s32 v);
@@ -56,7 +56,7 @@ s32 func_ov004_0213c99c(C *self, s32 id, s32 unused)
     u32 h;
 
     g = (G *)func_020e89a0();
-    func_02084e74((u16)id, &u);
+    Msg_CopyRecord((u16)id, &u);
     MI_CpuFill8(&t, 0, 0x24);
     t.c = 0;
     t.f3 = 1;
@@ -79,17 +79,17 @@ s32 func_ov004_0213c99c(C *self, s32 id, s32 unused)
     func_0205370c(h);
     k = 1;
 w1:
-    if (func_0205355c(h) != 2) {
+    if (Obj_GetStateById(h) != 2) {
         self->cb(k);
         goto w1;
     }
     *(volatile u16 *)0x4000304 &= ~0x8000;
     k = 1;
 w2:
-    if (func_0205355c(h) == 7) {
+    if (Obj_GetStateById(h) == 7) {
         k = func_02053a58(h);
         if (k == func_02053d0c(h)) r = 1;
-    } else if (func_0205355c(h) != 9) {
+    } else if (Obj_GetStateById(h) != 9) {
         self->cb(k);
         goto w2;
     }

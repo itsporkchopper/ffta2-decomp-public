@@ -1,8 +1,8 @@
 #include "types.h"
 typedef struct { u32 v; u32 pad; } P;
 extern P data_0213145c[];
-extern s32 func_02020000(u32 p);
-extern void func_0201ffe8(u32 p);
+extern s32 FileEntry_IsDone(u32 p);
+extern void FileEntry_Close(u32 p);
 BOOL func_020cae38(void)
 {
     u32 p;
@@ -12,8 +12,8 @@ BOOL func_020cae38(void)
 body:
     p = data_0213145c[i].v;
     if (p != 0) {
-        if (func_02020000(p) != 0) {
-            func_0201ffe8(p);
+        if (FileEntry_IsDone(p) != 0) {
+            FileEntry_Close(p);
             data_0213145c[i].v = z;
         } else {
             return 0;

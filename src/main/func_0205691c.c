@@ -3,19 +3,19 @@
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
-extern void *func_02030214(s32 n, s32 i);
+extern void *Mem_AllocByCategory(s32 n, s32 i);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void MI_CpuCopy8(void *s, void *d, s32 n);
 extern s32 func_020845c8(void);
 extern void func_020846c8(u32 c, u8 *buf, s32 a, u32 b);
-extern s32 func_0204a954(u32 c);
+extern s32 Text_IsControlCode(u32 c);
 extern u32 func_0204a9a0(u8 *p);
-extern u32 func_0204a984(u32 c);
+extern u32 Text_GetControlCode(u32 c);
 extern s32 func_02085318(u8 *p, s32 v);
 extern void func_020845a0(s32 v);
 extern u32 func_020a2148(s32 a, s32 b);
 extern void func_020835f8(s32 a, s32 b, void *c, s32 d);
-extern void func_020835a4(s32 a, s32 b, void *c, s32 d);
+extern void TransferQueue_Push(s32 a, s32 b, void *c, s32 d);
 typedef struct { u8 n; u8 pad[3]; u32 a[1]; } G;
 typedef struct { u8 tmp[9]; u8 dst[0x80]; u8 src[0x80]; } B;
 void func_0205691c(u8 *o, u8 p1, u8 p2, u8 *p3, u8 *p5)
@@ -44,7 +44,7 @@ void func_0205691c(u8 *o, u8 p1, u8 p2, u8 *p3, u8 *p5)
     w4 = o[0x370] << 2;
     *(s32 *)(o + 0x38c) = w4 * (o[0x371] << 3);
     if (p5 == 0) {
-        buf = func_02030214(*(s32 *)(o + 0x38c) * 2, 0);
+        buf = Mem_AllocByCategory(*(s32 *)(o + 0x38c) * 2, 0);
         *(u8 **)(o + 0x390) = buf;
         MI_CpuFill8(buf, 0, *(s32 *)(o + 0x38c));
         r7 = (u8 *)((u32)buf + (u32)*(s32 *)(o + 0x38c));
@@ -58,9 +58,9 @@ void func_0205691c(u8 *o, u8 p1, u8 p2, u8 *p3, u8 *p5)
         r5 = 0;
         goto cond;
 body:
-        if (func_0204a954(p3[r5]) == 0) goto plain;
+        if (Text_IsControlCode(p3[r5]) == 0) goto plain;
         r4 = func_0204a9a0(p3 + r5);
-        switch (func_0204a984(p3[r5])) {
+        switch (Text_GetControlCode(p3[r5])) {
         default:
             r5++;
             break;
@@ -193,7 +193,7 @@ c6:
     goto c9;
 b9:
     {
-        u16 *h = func_02030214(0xf8, 0);
+        u16 *h = Mem_AllocByCategory(0xf8, 0);
         h[0] = func_020a2148(*(s32 *)(o + 0x388), o[0x370]);
         *(u16 *)(o + r4 * 2 + 0x37c) = h[0];
         h[0] = h[0] | ((u32)(*(s32 *)(o + 0x384) >> 2) << 12);
@@ -221,7 +221,7 @@ c9:
 b11:
         {
             s32 ww = o[0x370];
-            func_020835a4(sp14, *(u16 *)(o + r4 * 2 + 0x37c) << 5, p5 + ((r4 * ww) << 5), ww << 5);
+            TransferQueue_Push(sp14, *(u16 *)(o + r4 * 2 + 0x37c) << 5, p5 + ((r4 * ww) << 5), ww << 5);
             r4++;
         }
 c11:
@@ -235,7 +235,7 @@ c11:
 b12:
     {
         s32 ww = o[0x370];
-        func_020835a4(sp14, *(u16 *)(o + r4 * 2 + 0x37c) << 5, buf + ((r4 * ww) << 5), ww << 5);
+        TransferQueue_Push(sp14, *(u16 *)(o + r4 * 2 + 0x37c) << 5, buf + ((r4 * ww) << 5), ww << 5);
         r4++;
     }
 c12:

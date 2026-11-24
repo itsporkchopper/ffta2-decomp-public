@@ -11,7 +11,7 @@ typedef struct {
 } decimal;
 
 extern s32 func_0201702c(decimal *, s32);
-extern void func_02017098(decimal *, s32);
+extern void MslDecimal_IncrementDigits(decimal *, s32);
 
 void func_020170e8(decimal *d, s32 digits)
 {
@@ -26,6 +26,6 @@ void func_020170e8(decimal *d, s32 digits)
     r = func_0201702c(d, digits);
     d->sig.length = digits;
     if (r >= 0) {
-        func_02017098(d, digits);
+        MslDecimal_IncrementDigits(d, digits);
     }
 }

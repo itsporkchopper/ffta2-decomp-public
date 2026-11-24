@@ -17,7 +17,7 @@ extern s32 func_0201d65c(void);
 extern void OS_SPrintf(char *buf, const char *fmt, s32 a, s32 b);
 extern s32 func_02049018(char *name, u32 *sz, CB *c);
 extern s32 Mem_AllocHeap5Tail(u32 sz);
-extern void func_0201ff60(s32 a, s32 b, u32 c);
+extern void FileEntry_StartRead(s32 a, s32 b, u32 c);
 extern s32 func_020ee278(s32 *a, s32 n);
 extern s32 func_020a1768(s32 a, s32 b);
 extern void func_020e8b7c(D *a, s32 b);
@@ -39,7 +39,7 @@ body:
     OS_SPrintf(buf, data_0211e468, func_0201d65c(), data_0211e448[i]);
     h[i] = func_02049018(buf, &v, c);
     x = Mem_AllocHeap5Tail(v);
-    func_0201ff60(h[i], x, v);
+    FileEntry_StartRead(h[i], x, v);
     ((s32 *)((u8 *)s + 0x6bc))[i] = x;
     i++;
 cond:

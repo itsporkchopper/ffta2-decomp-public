@@ -2,7 +2,7 @@
 
 typedef struct { u32 f0; void *e[128]; } TT;
 extern TT *data_02128f34;
-extern void *func_02030214(s32, s32);
+extern void *Mem_AllocByCategory(s32, s32);
 extern void func_020392fc(void *);
 extern void func_020393f4(void *, s32);
 
@@ -19,7 +19,7 @@ void *func_020389a8(s32 i)
 body:
         if (data_02128f34->e[i] == 0) {
 alloc:
-            p = func_02030214(0x6c, 0);
+            p = Mem_AllocByCategory(0x6c, 0);
             if (p == 0) return 0;
             func_020392fc(p);
             func_020393f4(p, i);

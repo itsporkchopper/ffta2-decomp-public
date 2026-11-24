@@ -2,11 +2,11 @@
 
 extern void func_0210e3e0(void);
 extern void func_0210e378(void);
-extern void func_020883f4(u32 a, u32 b, u32 c);
+extern void Bg_SetSubScroll(u32 a, u32 b, u32 c);
 
 void func_0210e474(void)
 {
     func_0210e3e0();
     func_0210e378();
-    func_020883f4(3, 0, 0);
+    Bg_SetSubScroll(3, 0, 0);
 }

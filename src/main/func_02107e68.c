@@ -59,7 +59,7 @@ extern E *func_020b1888(void *a, s32 id);
 extern void func_020b3790(void *w, void *fn);
 extern void func_020b4c24(void *w, void *a, s32 b, s32 c);
 extern u32 func_020b3968(void *w);
-extern void *func_02030214(u32 n, s32 z);
+extern void *Mem_AllocByCategory(u32 n, s32 z);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void *func_020a5278(void *a, s32 b, s32 c);
 extern void func_020b0c04(void *a, void *b);
@@ -74,7 +74,7 @@ extern s32 Pad_GetHeld(void);
 extern s32 func_020ca450(void);
 extern void func_020b472c(void *w, s32 a, s32 b, s32 c, s32 d);
 extern void func_0211213c(u32 a);
-extern void func_02030454(void *p);
+extern void Mem_FreeAny(void *p);
 extern void func_020a2d04(void *p);
 extern s32 Stub_ReturnZero(void *o, s32 a);
 extern void func_02107ae4(void);
@@ -121,11 +121,11 @@ s32 func_02107e68(O *o, s32 *m)
         o->f1f8->f8.b22 = 0;
         o->f200->f8.b31 = 1;
         o->b8d = func_020b3968(o->f88);
-        o->f1d4 = func_02030214(o->b8d << 2, 0);
+        o->f1d4 = Mem_AllocByCategory(o->b8d << 2, 0);
         i = 0;
         goto lc1;
         lb1:
-        o->f1d4[i] = func_02030214(0x80, 0);
+        o->f1d4[i] = Mem_AllocByCategory(0x80, 0);
         MI_CpuFill8(o->f1d4[i], 0, 0x80);
         i++;
         lc1:
@@ -204,11 +204,11 @@ s32 func_02107e68(O *o, s32 *m)
         i = 0;
         goto lc2;
         lb2:
-        func_02030454(o->f1d4[i]);
+        Mem_FreeAny(o->f1d4[i]);
         i++;
         lc2:
         if (i < o->b8d) goto lb2;
-        func_02030454(o->f1d4);
+        Mem_FreeAny(o->f1d4);
         o->f1d4 = 0;
         func_020a2d04(o->f1d8);
         break;

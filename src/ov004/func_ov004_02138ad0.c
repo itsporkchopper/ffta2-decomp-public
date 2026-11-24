@@ -10,11 +10,11 @@ typedef struct {
 } C;
 
 typedef struct { u32 pad[3]; void (*fn)(int); } O;
-extern void func_02084e74(u32, void *);
+extern void Msg_CopyRecord(u32, void *);
 extern void MI_CpuFill8(void *, int, int);
 extern int func_02054da8(C *, void *);
 extern void func_0205370c(int);
-extern int func_0205355c(int);
+extern int Obj_GetStateById(int);
 extern int func_02053a58(int);
 extern int func_02053d0c(int);
 extern void func_0201e80c(O *, int *, int);
@@ -25,7 +25,7 @@ int func_ov004_02138ad0(O *o, u32 id, u32 val)
     u8 buf[16];
     C c;
     int r;
-    func_02084e74((u16)id, buf);
+    Msg_CopyRecord((u16)id, buf);
     MI_CpuFill8(&c, 0, 0x24);
     c.w7 = 1;
     c.fl |= 8;
@@ -44,7 +44,7 @@ int func_ov004_02138ad0(O *o, u32 id, u32 val)
     h = func_02054da8(&c, buf);
     func_0205370c(h);
     for (;;) {
-        if (func_0205355c(h) == 7) break;
+        if (Obj_GetStateById(h) == 7) break;
         o->fn(1);
     }
     r = func_02053a58(h);

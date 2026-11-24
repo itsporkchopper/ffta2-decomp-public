@@ -26,7 +26,7 @@ extern s32 _s32_div_f(s32, s32);
 extern void func_0202fdec(s32);
 extern s32 func_02039838(void *, s32);
 extern void func_0203965c(void *);
-extern void func_02030454(void *);
+extern void Mem_FreeAny(void *);
 
 #define GP (*(G **)g)
 #define GG ((G *)g)
@@ -83,7 +83,7 @@ b3:
     if (data_02128f30->a[i] != 0) {
         if (func_02039838(data_02128f30->a[i], dt) == 0) {
             func_0203965c(data_02128f30->a[i]);
-            func_02030454(data_02128f30->a[i]);
+            Mem_FreeAny(data_02128f30->a[i]);
             data_02128f30->a[i] = 0;
             r = 1;
         } else {

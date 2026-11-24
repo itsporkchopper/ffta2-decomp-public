@@ -22,7 +22,7 @@ typedef struct {
     u8 pad[0x44 - 0x27];
 } Obj;
 
-extern void *func_02030214(u32, u32);
+extern void *Mem_AllocByCategory(u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern u8 *func_02021e84(void *, u8 *);
 extern u8 *func_02021ee4(void *, u8 *);
@@ -40,13 +40,13 @@ Obj *func_02022060(u8 *src, u32 flag)
     s32 j;
     Obj *o;
 
-    o = func_02030214(0x44, 0);
+    o = Mem_AllocByCategory(0x44, 0);
     MI_CpuFill8(o, 0, 0x44);
     o->n24 = *src++;
     if (o->n24 != 0) {
-        o->f0 = func_02030214(o->n24 * 0x44, 0);
+        o->f0 = Mem_AllocByCategory(o->n24 * 0x44, 0);
         MI_CpuFill8(o->f0, 0, o->n24 * 0x44);
-        o->f4 = func_02030214(o->n24, 0);
+        o->f4 = Mem_AllocByCategory(o->n24, 0);
         MI_CpuFill8(o->f4, 0, o->n24);
         i = 0;
         goto c1;
@@ -60,15 +60,15 @@ Obj *func_02022060(u8 *src, u32 flag)
     }
     o->n25 = *src++;
     if (o->n25 != 0) {
-        o->f8 = func_02030214(o->n25 * 0x34, 0);
+        o->f8 = Mem_AllocByCategory(o->n25 * 0x34, 0);
         MI_CpuFill8(o->f8, 0, o->n25 * 0x34);
-        o->fc = func_02030214(o->n25 * 0x34, 0);
+        o->fc = Mem_AllocByCategory(o->n25 * 0x34, 0);
         MI_CpuFill8(o->fc, 0, o->n25 * 0x34);
-        o->f10 = func_02030214(o->n25 << 4, 0);
+        o->f10 = Mem_AllocByCategory(o->n25 << 4, 0);
         MI_CpuFill8(o->f10, 0, o->n25 << 4);
-        o->f14 = func_02030214(o->n25 * 0x44, 0);
+        o->f14 = Mem_AllocByCategory(o->n25 * 0x44, 0);
         MI_CpuFill8(o->f14, 0, o->n25 * 0x44);
-        o->f18 = func_02030214(o->n25, 0);
+        o->f18 = Mem_AllocByCategory(o->n25, 0);
         MI_CpuFill8(o->f18, 0, o->n25);
         i = 0;
         goto c2;
@@ -85,9 +85,9 @@ Obj *func_02022060(u8 *src, u32 flag)
     }
     o->n26 = *src++;
     if (o->n26 != 0) {
-        o->f1c = func_02030214(o->n26, 0);
+        o->f1c = Mem_AllocByCategory(o->n26, 0);
         MI_CpuFill8(o->f1c, 0, o->n26);
-        o->f20 = func_02030214(o->n26 << 2, 0);
+        o->f20 = Mem_AllocByCategory(o->n26 << 2, 0);
         MI_CpuFill8(o->f20, 0, o->n26 << 2);
         i = 0;
         goto c3;

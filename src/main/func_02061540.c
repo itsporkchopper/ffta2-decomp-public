@@ -10,7 +10,7 @@ typedef struct C {
     void (*fn)(s32 a);
 } C;
 
-extern P *func_0205d828(s32 a);
+extern P *UnitActor_FindByUnit(s32 a);
 extern s32 func_020b5424(s32 a, s32 b);
 extern void func_02092114(u8 *out, u8 *in);
 extern void func_020922fc(s16 *a, s16 *b, s16 *c, s32 d, s32 e);
@@ -24,7 +24,7 @@ void func_02061540(s32 a, s32 id, s32 unused, C *c)
     P *p;
     s32 x, y;
 
-    p = func_0205d828(a);
+    p = UnitActor_FindByUnit(a);
     if (p == 0) return;
     if (p->f74 == 0) {
         x = (u8)func_020b5424(id, 0x2e);

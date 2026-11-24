@@ -14,7 +14,7 @@ extern void *func_020a5b6c(void *k);
 extern void *func_020a59c8(void);
 extern s32 func_020b5980(void *o, u32 b);
 extern void func_020a5c04(void *p);
-extern void func_020835a4(s32 a, u32 b, void *c, u32 d);
+extern void TransferQueue_Push(s32 a, u32 b, void *c, u32 d);
 extern u32 func_020a5524(void *k, void *a, void *b, u32 c);
 extern s32 func_020a5778(void *h, u32 a, u32 b, u32 c);
 extern void func_020a57e0(void *a, void *b, u32 c, u32 d);
@@ -80,7 +80,7 @@ void func_020a5eb8(void)
                 if (cur->f518 != cur->f519) {
                     u32 c = data_0211d304[cur->f518];
                     if (c == 0) func_020a5c04(e3);
-                    else func_020835a4(0x23, e3->f8, cur->f8 + (c - 1) * 0x280, 0x280);
+                    else TransferQueue_Push(0x23, e3->f8, cur->f8 + (c - 1) * 0x280, 0x280);
                     cur->f519 = cur->f518;
                 }
             }
@@ -145,7 +145,7 @@ b1:
             if (sp0 == 0) MI_CpuCopy8(b->f280, b->f2a0, 0x20);
             else MI_CpuCopy8(b->f2c0, b->f2a0, 0x20);
         }
-        func_020835a4(0x1e, e->fc, b->f2a0, 0x20);
+        TransferQueue_Push(0x1e, e->fc, b->f2a0, 0x20);
     }
 nx:
     i++;

@@ -2,12 +2,12 @@
 #pragma opt_lifetimes off
 
 extern u32 func_020b5424(u32 o, s32 k);
-extern void *func_0205d820();
+extern void *UnitActor_GetUnit();
 extern void func_02090384(void *v, u32 a, u32 b);
 extern s32 func_020428e0(void *r, void *v);
 extern u32 func_020b6140(void *o, u32 k);
 extern s32 abs(s32 a);
-extern void *func_020672ec(void);
+extern void *Battle_GetContext(void);
 extern u32 func_0205d784(void *a, u32 b, u32 c);
 extern u32 func_020b4e18(void *o, u32 k);
 extern s32 func_020621f8(void *a);
@@ -42,13 +42,13 @@ void func_0205dac0(O *self, u8 *buf, s32 x, s32 y, s32 flag)
     u8 b2, b3;
 
     rec = (u8 *)func_020b5424(self->fc, 0x45);
-    sp18 = (u8)func_020b5424((u32)func_0205d820(self), 0x30);
+    sp18 = (u8)func_020b5424((u32)UnitActor_GetUnit(self), 0x30);
     func_02090384(&cur, x, y);
     sp14 = func_020428e0(rec, &cur);
     r8 = 0;
     r7 = rec[0];
     if (flag != 0) {
-        r7 = func_020b6140(func_0205d820(self), 0x5b);
+        r7 = func_020b6140(UnitActor_GetUnit(self), 0x5b);
     }
     p = buf;
     goto cond;
@@ -81,9 +81,9 @@ body:
     switch (r7) {
     case 2:
         if (r8 == 0) {
-            if (func_0205d784((u8 *)func_020672ec() + 0x1b8 + 0x9c00, x, y) != 0) {
-                void *r5v = func_0205d820();
-                if (bit20(r5v) || (func_020621f8(r5v) == 0 && func_02062228(func_0205d820(self), r5v) != 0)) {
+            if (func_0205d784((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, x, y) != 0) {
+                void *r5v = UnitActor_GetUnit();
+                if (bit20(r5v) || (func_020621f8(r5v) == 0 && func_02062228(UnitActor_GetUnit(self), r5v) != 0)) {
                     p[1] = 2;
                     r8 = 1;
                 }

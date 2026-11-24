@@ -4,12 +4,12 @@ typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 extern const char data_0211dec4[];
 extern s32 func_0201fa04(void);
 extern void OS_SPrintf(char *, const char *, s32);
-extern s32 func_0201fe38(char *);
-extern s32 func_0201fea0(void);
+extern s32 FileEntry_Open(char *);
+extern s32 FileEntry_GetSize(void);
 extern s32 Mem_AllocHeap5(void);
-extern void func_0201ff60(s32, s32, s32);
-extern s32 func_02020000(s32);
-extern void func_0201ffe8(s32);
+extern void FileEntry_StartRead(s32, s32, s32);
+extern s32 FileEntry_IsDone(s32);
+extern void FileEntry_Close(s32);
 extern void func_0203a7b8(s32, s32, void *);
 extern void func_020da5b8(void);
 
@@ -24,15 +24,15 @@ w1:
         goto w1;
     }
     OS_SPrintf(buf, data_0211dec4, a);
-    h = func_0201fe38(buf);
-    n = func_0201fea0();
+    h = FileEntry_Open(buf);
+    n = FileEntry_GetSize();
     m = Mem_AllocHeap5();
-    func_0201ff60(h, m, n);
+    FileEntry_StartRead(h, m, n);
 w2:
-    if (func_02020000(h) == 0) {
+    if (FileEntry_IsDone(h) == 0) {
         t->f0c(1);
         goto w2;
     }
-    func_0201ffe8(h);
+    FileEntry_Close(h);
     func_0203a7b8(m, 0x800, func_020da5b8);
 }

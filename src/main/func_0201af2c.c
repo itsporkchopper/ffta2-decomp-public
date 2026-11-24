@@ -6,7 +6,7 @@ typedef struct {
 } Range;
 
 extern void func_0201a9cc(Range *r, u8 *blk);
-extern void *func_0201a9f8(void *l, u8 *blk);
+extern void *ExpHeap_RemoveBlock(void *l, u8 *blk);
 extern u32 func_0201add4(void *l, Range *r);
 
 u32 func_0201af2c(u8 *h, u8 *p)
@@ -15,6 +15,6 @@ u32 func_0201af2c(u8 *h, u8 *p)
     u8 *blk = p - 0x10;
 
     func_0201a9cc(&r, blk);
-    func_0201a9f8(h + 0x2c, blk);
+    ExpHeap_RemoveBlock(h + 0x2c, blk);
     return func_0201add4(h + 0x24, &r);
 }

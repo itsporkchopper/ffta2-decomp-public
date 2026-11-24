@@ -1,8 +1,8 @@
 #include "types.h"
 
 extern s32 func_02085318();
-extern s32 func_0204a954(s32);
-extern s32 func_0204a968(s32, s32);
+extern s32 Text_IsControlCode(s32);
+extern s32 Text_ControlCodeEquals(s32, s32);
 
 u8 func_02085414(u8 *p)
 {
@@ -14,11 +14,11 @@ u8 func_02085414(u8 *p)
     goto cond;
 body:
     sum += func_02085318(p + i, 0);
-    if (func_0204a954(p[i]) != 0) {
+    if (Text_IsControlCode(p[i]) != 0) {
         i++;
     }
     i++;
 cond:
-    if (p[i] != 0 && func_0204a968(p[i], 0) == 0 && func_0204a968(p[i], 1) == 0) goto body;
+    if (p[i] != 0 && Text_ControlCodeEquals(p[i], 0) == 0 && Text_ControlCodeEquals(p[i], 1) == 0) goto body;
     return sum;
 }

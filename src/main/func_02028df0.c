@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_02030454(void *p);
+extern void Mem_FreeAny(void *p);
 extern void func_02028e50(void);
 
 typedef struct { u32 f0 : 8; } B;
@@ -13,11 +13,11 @@ void func_02028df0(void)
 {
     if (data_021289d8->flag) {
         if (data_021289d8->h244 != 0) {
-            func_02030454(data_021289d8->h244);
+            Mem_FreeAny(data_021289d8->h244);
             data_021289d8->h244 = 0;
         }
     } else {
         func_02028e50();
     }
-    func_02030454(data_02128b64->tab);
+    Mem_FreeAny(data_02128b64->tab);
 }

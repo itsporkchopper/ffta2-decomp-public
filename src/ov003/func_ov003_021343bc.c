@@ -21,12 +21,12 @@ typedef struct {
     u32 bit3 : 1;
 } Cfg;
 
-extern void func_02084e74(u16 a, void *b);
+extern void Msg_CopyRecord(u16 a, void *b);
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 func_02054da8(Cfg *a, void *b);
 extern void func_02054f48(u32 a, u32 b);
 extern void func_0205370c(u32 a);
-extern s32 func_0205355c(u32 a);
+extern s32 Obj_GetStateById(u32 a);
 extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
@@ -43,7 +43,7 @@ void func_ov003_021343bc(Obj *obj, u32 a, s16 b)
     u32 r9;
     u32 k;
 
-    func_02084e74((u16)a, buf);
+    Msg_CopyRecord((u16)a, buf);
     MI_CpuFill8(&cfg, 0, 0x24);
     cfg.f0 = 1;
     cfg.f18 = 0;
@@ -62,7 +62,7 @@ void func_ov003_021343bc(Obj *obj, u32 a, s16 b)
     func_0205370c(h);
     k = 1;
     for (;;) {
-        if (func_0205355c(h) == 2) {
+        if (Obj_GetStateById(h) == 2) {
             break;
         }
         obj->fn(k);

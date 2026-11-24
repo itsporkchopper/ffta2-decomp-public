@@ -71,7 +71,7 @@ extern s32 func_0203a58c(void *, s32, s32);
 extern s32 func_0202f804(s32, s32);
 extern void func_020290fc(s32, s32);
 extern void func_0203a24c(void *);
-extern void func_02030454(void *);
+extern void Mem_FreeAny(void *);
 extern void func_02039ce8(O *, void *, s32);
 extern s32 func_02029e7c(s32);
 
@@ -120,7 +120,7 @@ ck:
                 }
                 if (((void **)data_02128f3c)[i] != 0) {
                     func_0203a24c(e);
-                    func_02030454(e);
+                    Mem_FreeAny(e);
                     o->a[i] = 0;
                 }
             } else {

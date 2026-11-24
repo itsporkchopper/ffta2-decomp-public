@@ -102,7 +102,7 @@ extern s32 func_ov011_0213f68c(G *);
 extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
 extern s32 func_ov011_0213f328(void *, s32, s32, s32);
 extern void func_020e0b90(s32);
-extern void func_0205373c(s32);
+extern void Obj_RequestCloseById(s32);
 extern s32 func_020e115c(void);
 extern void func_020a2ae8(s32);
 extern void func_ov011_0213dcd8(G *, s32, s32, s32, s32);
@@ -310,7 +310,7 @@ void func_ov011_0214158c(Task *task) {
         func_020e0b90(0x26);
         func_020e0b90(0x23);
         func_020a0798(4);
-        func_0205373c(g->fcc);
+        Obj_RequestCloseById(g->fcc);
         task->st = 0xb;
         return;
     case 12:

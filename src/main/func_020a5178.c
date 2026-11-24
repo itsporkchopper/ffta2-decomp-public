@@ -1,8 +1,8 @@
 #include "types.h"
 typedef struct { void *f0; u32 f4; void *f8; u32 fc; } E;
 extern E data_0212f2cc[];
-extern s32 func_02020000(void *p);
-extern void func_0201ffe8(void *p);
+extern s32 FileEntry_IsDone(void *p);
+extern void FileEntry_Close(void *p);
 s32 func_020a5178(void)
 {
     E *t;
@@ -14,8 +14,8 @@ s32 func_020a5178(void)
     goto cond;
 body:
     if (t[i].f0 != 0) {
-        if (func_02020000(t[i].f0) != 0) {
-            func_0201ffe8(t[i].f0);
+        if (FileEntry_IsDone(t[i].f0) != 0) {
+            FileEntry_Close(t[i].f0);
             t[i].f0 = (void *)z;
         } else {
             return 0;

@@ -2,7 +2,7 @@
 
 extern u32 data_ov008_02139b54[];
 extern u32 func_020a51d4(void *buf, u32 a);
-extern void *func_02030214(u32 a, u32 b);
+extern void *Mem_AllocByCategory(u32 a, u32 b);
 extern void func_02085c0c(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void func_020a21fc(u32 a, void *b, u32 c, u32 d, u32 e);
 extern void func_020835f8(u32 a, u32 b, void *c, u32 d);
@@ -22,7 +22,7 @@ void func_ov008_02137778(u32 idx, u32 a1)
         return;
     }
     q = func_020a51d4(buf, a1);
-    p = func_02030214(0x80, 0);
+    p = Mem_AllocByCategory(0x80, 0);
     func_02085c0c(p, buf, 0, 3, 16, 16, 0);
     func_020a21fc(1, p, data_ov008_02139b54[idx], 0x80, 1);
     switch (idx) {
@@ -42,8 +42,8 @@ void func_ov008_02137778(u32 idx, u32 a1)
         r7 = r6 = 0;
         break;
     }
-    h1 = func_02030214(4, 0);
-    h2 = func_02030214(4, 0);
+    h1 = Mem_AllocByCategory(4, 0);
+    h2 = Mem_AllocByCategory(4, 0);
     h1[0] = (data_ov008_02139b54[idx] >> 5) | ((q + 13) << 12);
     h1[1] = h1[0] + 1;
     h2[0] = h1[0] + 2;

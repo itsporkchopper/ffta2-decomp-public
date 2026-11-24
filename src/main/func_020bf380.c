@@ -23,7 +23,7 @@ typedef struct {
 } S;
 
 extern void func_02053924(u32 a);
-extern void func_02084d38(s32 a);
+extern void MsgGroup_Unload(s32 a);
 extern void func_020a2ae8(s32 a);
 extern void func_020e0b90(s32 a);
 extern void func_020e10c8(void);
@@ -33,9 +33,9 @@ s32 func_020bf380(S *s)
     switch (s->w.state) {
     case 0:
         func_02053924(s->f84);
-        func_02084d38(0x2f);
-        func_02084d38(0x1e);
-        func_02084d38(0x1f);
+        MsgGroup_Unload(0x2f);
+        MsgGroup_Unload(0x1e);
+        MsgGroup_Unload(0x1f);
         s->w.fA = 1;
         s->f5b8 = 0;
         s->f5b4 = 0x10000007;

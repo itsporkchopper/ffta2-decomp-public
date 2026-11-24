@@ -9,7 +9,7 @@ typedef struct {
 } O;
 
 extern void MI_CpuCopy8(void *, void *, u32);
-extern u32 *func_02030214(u32, u32);
+extern u32 *Mem_AllocByCategory(u32, u32);
 
 u8 *func_02021dc4(O *o, u8 *src)
 {
@@ -19,7 +19,7 @@ u8 *func_02021dc4(O *o, u8 *src)
     o->bc = src[2];
     src += 3;
     if (o->bc != 0) {
-        o->p = func_02030214(o->bc << 3, 0);
+        o->p = Mem_AllocByCategory(o->bc << 3, 0);
         i = 0;
         goto cond;
     body:

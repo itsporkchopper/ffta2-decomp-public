@@ -8,7 +8,7 @@ typedef struct O {
     u32 f30, f34, f38;
 } O;
 
-extern u32 func_0200bd48(O *, u32);
+extern u32 FSi_SendCommand(O *, u32);
 
 BOOL func_0200c370(O *o, u32 a, u32 b, u32 c, u32 d)
 {
@@ -16,7 +16,7 @@ BOOL func_0200c370(O *o, u32 a, u32 b, u32 c, u32 d)
     o->f38 = d;
     o->f30 = b;
     o->f34 = c;
-    if (func_0200bd48(o, 7) == 0) {
+    if (FSi_SendCommand(o, 7) == 0) {
         return 0;
     }
     o->fc |= 0x10;

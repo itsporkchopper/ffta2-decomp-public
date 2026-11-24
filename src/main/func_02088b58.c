@@ -3,7 +3,7 @@
 extern struct { u8 pad[0xa]; u8 fa; u8 fb; } data_0212ee1e;
 extern s32 func_020894c8(void);
 extern void func_020894b8(s32);
-extern s32 func_0208f048(void);
+extern s32 Map_IsInitialized(void);
 extern void func_02088a54(void);
 extern s32 func_02088ac0(void);
 extern void func_02088b00(void);
@@ -37,7 +37,7 @@ s32 func_02088b58(void)
     s32 a, b, h;
     switch (func_020894c8()) {
     case 1:
-        if (func_0208f048() != 0) {
+        if (Map_IsInitialized() != 0) {
             func_02088a54();
             func_020894b8(2);
         }

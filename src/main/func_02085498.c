@@ -7,9 +7,9 @@ extern E gMsgGroups[];
 extern s32 func_020fa2ac(s32, s32);
 extern s32 func_02085258(s32);
 extern s32 func_02084d58(u32, u8 *, s32);
-extern s32 func_02084844(s32);
-extern s32 func_0208481c(void);
-extern s32 func_02084a98(void);
+extern s32 MsgGroup_FindIndex(s32);
+extern s32 MsgGroup_GetNumber(void);
+extern s32 MsgGroup_GetLoadState(void);
 extern u32 FX_ModS32(s32, s32);
 extern void MI_CpuCopy8(u8 *, void *, u32);
 
@@ -32,9 +32,9 @@ s32 func_02085498(s32 id, s32 arg)
         a = func_02085258(id) + 1;
         return func_02084d58(a, (u8 *)h, 0);
     }
-    e = (E *)func_02084844(id);
-    func_0208481c();
-    if (func_02084a98() != 2) {
+    e = (E *)MsgGroup_FindIndex(id);
+    MsgGroup_GetNumber();
+    if (MsgGroup_GetLoadState() != 2) {
         return 0;
     }
     e = &gMsgGroups[(s32)e];

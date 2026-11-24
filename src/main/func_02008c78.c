@@ -1,6 +1,6 @@
 #include "types.h"
 extern void OS_Terminate(void);
-extern u32 func_02006b38(void);
+extern u32 OS_GetLockID(void);
 extern void func_0200f5d8(u32);
 extern void MI_StopDma(u32);
 extern void OS_SetIrqMask(u32);
@@ -12,7 +12,7 @@ void func_02008c78(u32 arg) {
     if (cond != 0) {
         OS_Terminate();
     }
-    func_0200f5d8((u16)func_02006b38());
+    func_0200f5d8((u16)OS_GetLockID());
     MI_StopDma(0);
     MI_StopDma(1);
     MI_StopDma(2);

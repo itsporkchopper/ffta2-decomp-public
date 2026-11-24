@@ -1,12 +1,12 @@
 #include "types.h"
 typedef struct { u8 f0; u8 f1; u8 p2[2]; u32 f4; u8 f8; } S;
-extern s32 func_0208f200(void);
+extern s32 Map_IsLoaded(void);
 extern s32 func_02090384(S *, s32, u8);
 extern void func_02092154(s16 *, s16 *, s16 *, s32, s32, s32);
 s32 func_02092234(s16 *a, s16 *b, s16 *c, s32 d, u8 g)
 {
     S s;
-    if (func_0208f200() == 0) return 0;
+    if (Map_IsLoaded() == 0) return 0;
     if (func_02090384(&s, d, g) == 0) {
         func_02092154(a, b, c, d, 0, g);
         return 0;

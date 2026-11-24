@@ -10,8 +10,8 @@ typedef struct O {
     u16 fec;
 } O;
 
-extern void *func_0205d820(O *o);
-extern s32 func_020635d0(void *a, s32 i);
+extern void *UnitActor_GetUnit(O *o);
+extern s32 Unit_TestFlag(void *a, s32 i);
 extern u8 *func_020cb59c(s32 i);
 extern void MI_CpuCopy8();
 extern void func_0205eca8(O *o);
@@ -24,7 +24,7 @@ void func_0205ef90(O *o)
     o->fd8 = 0;
     goto cond;
 body:
-    if (func_020635d0(func_0205d820(o), i) != 0) {
+    if (Unit_TestFlag(UnitActor_GetUnit(o), i) != 0) {
         p = func_020cb59c(i);
         if (p[1] != 0) {
             o->fd8 = p[1];

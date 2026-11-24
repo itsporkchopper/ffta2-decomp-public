@@ -43,7 +43,7 @@ extern s32 func_020e8a94(s32);
 extern s32 func_020e88e8(s32);
 extern void func_020d0c20(s32, s32);
 extern s32 func_ov005_0213402c(s32);
-extern s32 func_0205355c(s32);
+extern s32 Obj_GetStateById(s32);
 
 /* p8 and k are overwritten before use; their slots preserve allocation. */
 s32 func_ov005_02137bdc(O *obj, s32 a1, u8 *p8, s32 k)
@@ -339,6 +339,6 @@ bonus_wait_cond:
         break;
     }
     r5 = func_ov005_0213402c(a1);
-    w4: if (func_0205355c(r5) != 3) { obj->cb(1); goto w4; }
+    w4: if (Obj_GetStateById(r5) != 3) { obj->cb(1); goto w4; }
     return r5;
 }

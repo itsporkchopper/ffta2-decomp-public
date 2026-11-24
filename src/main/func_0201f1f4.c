@@ -16,8 +16,8 @@ typedef struct {
 extern u32 data_02126168;
 extern u8 data_0212616c[];
 extern P *data_0212618c;
-extern u16 data_02126160;
-extern T data_021260d8[];
+extern u16 gCurrentSceneId;
+extern T gSceneTable[];
 extern u16 data_0212615e;
 
 extern void MI_CpuFill8(u8 *p, u32 v, u32 n);
@@ -46,11 +46,11 @@ void func_0201f1f4(O *self)
             MI_CpuFill8(data_0212616c, z, 8);
             data_0212618c->h4 = 1;
         }
-        data_02126160 = data_0212618c->h4;
+        gCurrentSceneId = data_0212618c->h4;
         if (data_0212618c->h4 == 9) {
             func_0201ee78(0);
         }
-        t = &data_021260d8[data_02126160];
+        t = &gSceneTable[gCurrentSceneId];
         Task_Create(0, t->a, t->b, 0x80);
         data_0212615e = 0xffff;
         self->state = 3;

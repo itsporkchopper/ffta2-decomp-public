@@ -4,15 +4,15 @@ typedef struct N N;
 struct N { u8 pad[0x18]; S *f18; };
 struct S { N *a; S *b; };
 typedef struct { u8 pad[0x18]; S s[4]; } O;
-extern void func_02009df0(void);
-extern void func_02009e04(void);
+extern void SNDi_LockMutex(void);
+extern void SNDi_UnlockMutex(void);
 extern void DC_StoreRange(void *, u32);
 void func_0200a72c(O *o, u32 i, N *n) {
-    func_02009df0();
+    SNDi_LockMutex();
     if (o->s[i].a != 0) {
         S *p;
         if (n == o->s[i].a) {
-            func_02009e04();
+            SNDi_UnlockMutex();
             return;
         }
         p = o->s[i].a->f18;
@@ -37,7 +37,7 @@ void func_0200a72c(O *o, u32 i, N *n) {
         o->s[i].b = x;
         o->s[i].a = n;
     }
-    func_02009e04();
+    SNDi_UnlockMutex();
     DC_StoreRange(o, 0x3c);
     DC_StoreRange(n, 0x3c);
 }

@@ -18,13 +18,13 @@ extern void func_0206dc30(void);
 extern void func_0206dc48(s32 a, s32 b, s32 c, u32 d, u32 e, u32 f);
 extern Ent *func_0207b998(Fc *f);
 extern Ent *func_0207b9b0(Fc *f);
-extern u32 func_0205d828(void *a, u32 b);
+extern u32 UnitActor_FindByUnit(void *a, u32 b);
 extern u32 func_020b4e18(u32 a, u32 b);
 extern void func_0207db8c(O6 *o, u32 id, u32 a, u32 b);
 extern void func_0206e6ac(u32 id, u32 a, u32 b, u32 c, u32 d);
 extern void func_02021c9c(u32 v);
-extern u8 *func_020672ec(void);
-extern s32 func_020643cc(void *a, u32 b);
+extern u8 *Battle_GetContext(void);
+extern s32 UnitActor_IsQueueEmptyByUnit(void *a, u32 b);
 extern u32 func_0205913c(void *a, u32 b);
 extern s32 Array_ContainsS16(void *a, u32 b, u32 c);
 extern Vv *func_0207c150(u32 a, u8 *b);
@@ -100,7 +100,7 @@ cond:
     e = func_0207b998(s->f0c);
     if (s->f0c->h2c & 2) {
         if (!s->b3) {
-            r8h = func_0205d828(s->f14 + 0x1b8 + 0x9c00, *(u32 *)((u8 *)e + 0x10));
+            r8h = UnitActor_FindByUnit(s->f14 + 0x1b8 + 0x9c00, *(u32 *)((u8 *)e + 0x10));
             {
                 Ent *e2 = func_0207b9b0(s->f0c);
                 s->b3 = 1;
@@ -112,7 +112,7 @@ cond:
             func_02021c9c(func_020b4e18(*(u32 *)((u8 *)e + 0x10), 2) & 0xff);
             do {
                 o->f0c(1);
-            } while (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, *(u32 *)((u8 *)e + 0x10)) == 0);
+            } while (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, *(u32 *)((u8 *)e + 0x10)) == 0);
             {
                 for (;;) {
                     if (Array_ContainsS16(buf, func_0205913c(buf, r8h), 0) != 0) {

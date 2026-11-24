@@ -9,9 +9,9 @@ typedef struct Out {
     s8 *start;
 } Out;
 
-extern void func_020113c0(Out *o, s8 c);
-extern void func_020113f0(Out *o, s8 c, s32 n);
-extern void func_02011444(Out *o, const s8 *s, s32 n);
+extern void StdFormat_PutChar(Out *o, s8 c);
+extern void StdFormat_FillChar(Out *o, s8 c, s32 n);
+extern void StdFormat_PutString(Out *o, const s8 *s, s32 n);
 
 #define VA_ARG(ap, T) (*(T *)((ap += (sizeof(T) + 3) & ~3) - ((sizeof(T) + 3) & ~3)))
 
@@ -41,11 +41,11 @@ s32 func_0201149c(s8 *dst, u32 len, const s8 *fmt, s8 *ap)
 
     while (*s) {
         if ((u32)(((u8)*s ^ 0x20) - 0xa1) < 0x3c) {
-            func_020113c0(&str, *s++);
+            StdFormat_PutChar(&str, *s++);
             if (*s)
-                func_020113c0(&str, *s++);
+                StdFormat_PutChar(&str, *s++);
         } else if (*s != '%') {
-            func_020113c0(&str, *s++);
+            StdFormat_PutChar(&str, *s++);
         } else {
             s32 flag = 0, width = 0, precision = -1, radix = 10;
             s8 hex = 'a' - 10;
@@ -129,12 +129,12 @@ s32 func_0201149c(s8 *dst, u32 len, const s8 *fmt, s8 *ap)
                     s32 c = VA_ARG(ap, s32);
                     width -= 1;
                     if (flag & F_MINUS) {
-                        func_020113c0(&str, (s8)c);
-                        func_020113f0(&str, ' ', width);
+                        StdFormat_PutChar(&str, (s8)c);
+                        StdFormat_FillChar(&str, ' ', width);
                     } else {
                         s8 pad = (s8)((flag & F_ZERO) ? '0' : ' ');
-                        func_020113f0(&str, pad, width);
-                        func_020113c0(&str, (s8)c);
+                        StdFormat_FillChar(&str, pad, width);
+                        StdFormat_PutChar(&str, (s8)c);
                     }
                     ++s;
                 }
@@ -151,12 +151,12 @@ s32 func_0201149c(s8 *dst, u32 len, const s8 *fmt, s8 *ap)
                 }
                 width -= n_bufs;
                 if (flag & F_MINUS) {
-                    func_02011444(&str, p_bufs, n_bufs);
-                    func_020113f0(&str, ' ', width);
+                    StdFormat_PutString(&str, p_bufs, n_bufs);
+                    StdFormat_FillChar(&str, ' ', width);
                 } else {
                     s8 pad = (s8)((flag & F_ZERO) ? '0' : ' ');
-                    func_020113f0(&str, pad, width);
-                    func_02011444(&str, p_bufs, n_bufs);
+                    StdFormat_FillChar(&str, pad, width);
+                    StdFormat_PutString(&str, p_bufs, n_bufs);
                 }
                 ++s;
             } break;
@@ -176,12 +176,12 @@ s32 func_0201149c(s8 *dst, u32 len, const s8 *fmt, s8 *ap)
             case '%':
                 if (p_start + 1 != s)
                     goto put_invalid;
-                func_020113c0(&str, *s++);
+                StdFormat_PutChar(&str, *s++);
                 break;
             default:
                 goto put_invalid;
             put_invalid:
-                func_02011444(&str, p_start, s - p_start);
+                StdFormat_PutString(&str, p_start, s - p_start);
                 break;
             put_hexadecimal:
                 radix = 16;
@@ -293,14 +293,14 @@ s32 func_0201149c(s8 *dst, u32 len, const s8 *fmt, s8 *ap)
                     width -= n_pad;
                 width -= n_prefix + n_buf;
                 if (!(flag & F_MINUS))
-                    func_020113f0(&str, ' ', width);
+                    StdFormat_FillChar(&str, ' ', width);
                 while (n_prefix > 0)
-                    func_020113c0(&str, prefix[--n_prefix]);
-                func_020113f0(&str, '0', n_pad);
+                    StdFormat_PutChar(&str, prefix[--n_prefix]);
+                StdFormat_FillChar(&str, '0', n_pad);
                 while (n_buf > 0)
-                    func_020113c0(&str, buf[--n_buf]);
+                    StdFormat_PutChar(&str, buf[--n_buf]);
                 if (flag & F_MINUS)
-                    func_020113f0(&str, ' ', width);
+                    StdFormat_FillChar(&str, ' ', width);
                 ++s;
             } break;
             }

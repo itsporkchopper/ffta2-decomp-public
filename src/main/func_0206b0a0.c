@@ -1,9 +1,9 @@
 #include "types.h"
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void func_01ff9218(void *, const char *, ...);
-extern s32 func_020672ec(void);
+extern s32 Battle_GetContext(void);
 s32 func_0206b0a0(S *s)
 {
-    *(u16 *)(func_020672ec() + 0xc93e) = 0;
+    *(u16 *)(Battle_GetContext() + 0xc93e) = 0;
     return 2;
 }

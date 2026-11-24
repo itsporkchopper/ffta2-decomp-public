@@ -6,16 +6,16 @@ typedef struct {
     u8 b606;
 } Self;
 
-extern s32 func_02084a98(u8);
+extern s32 MsgGroup_GetLoadState(u8);
 
 s32 func_ov011_0213dc90(Self *self) {
     if (self->b605 != 0xff) {
-        if (func_02084a98(self->b605) != 2) {
+        if (MsgGroup_GetLoadState(self->b605) != 2) {
             return 0;
         }
     }
     if (self->b606 != 0xff) {
-        if (func_02084a98(self->b606) != 2) {
+        if (MsgGroup_GetLoadState(self->b606) != 2) {
             return 0;
         }
     }

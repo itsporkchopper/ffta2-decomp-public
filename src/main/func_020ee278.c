@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern s32 func_02020000(s32 p);
-extern void func_0201ffe8(s32 p);
+extern s32 FileEntry_IsDone(s32 p);
+extern void FileEntry_Close(s32 p);
 
 s32 func_020ee278(s32 *a, s32 n)
 {
@@ -10,10 +10,10 @@ s32 func_020ee278(s32 *a, s32 n)
     goto cond;
 body:
     if (a[i] != 0) {
-        if (func_02020000(a[i]) == 0) {
+        if (FileEntry_IsDone(a[i]) == 0) {
             r = 0;
         } else {
-            func_0201ffe8(a[i]);
+            FileEntry_Close(a[i]);
             a[i] = 0;
         }
     }

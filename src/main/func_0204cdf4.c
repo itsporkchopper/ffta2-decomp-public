@@ -7,8 +7,8 @@ typedef struct O {
 } O;
 typedef struct Pk { u32 a; u32 acc; u32 z0; u32 z1; u8 b; u8 pad; u16 h; } Pk;
 
-extern s32 func_0204a954(s32 c);
-extern s32 func_0204a968(s32 c, s32 k);
+extern s32 Text_IsControlCode(s32 c);
+extern s32 Text_ControlCodeEquals(s32 c, s32 k);
 extern u32 func_0204a9a0(u8 *p);
 extern void func_0204b7cc(Pk *p);
 extern s32 func_02085318(u8 *p, s32 v);
@@ -45,8 +45,8 @@ void func_0204cdf4(O *o, u32 count, u8 *str, s32 flag)
     body_a:
         sh = j << 16;
         sh2 = sh + 0x10000;
-        if (func_0204a954(str[i]) != 0) {
-            if (func_0204a968(str[i], 11) != 0) {
+        if (Text_IsControlCode(str[i]) != 0) {
+            if (Text_ControlCodeEquals(str[i], 11) != 0) {
                 pk.a = func_0204a9a0(str + i);
                 pk.b = o->f1c;
                 pk.acc = acc;
@@ -154,7 +154,7 @@ void func_0204cdf4(O *o, u32 count, u8 *str, s32 flag)
         W(0x400048c, 0);
         W(0x4000448, 1);
         acc = acc + func_02085318(str + i2, 0);
-        if (func_0204a954(str[i2]) != 0) i2++;
+        if (Text_IsControlCode(str[i2]) != 0) i2++;
         j2++;
         k++;
         i2++;

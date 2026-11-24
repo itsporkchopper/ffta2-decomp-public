@@ -5,7 +5,7 @@ extern void func_0204a2bc(u32, u32, u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020278d8(void *);
 extern void func_020304dc(u32, u32);
-extern void func_02030454(u32);
+extern void Mem_FreeAny(u32);
 void func_020d0ca8(u32 a)
 {
     struct { u8 b0; u8 p1[3]; u16 h4; u8 rest[0x246]; } s;
@@ -17,5 +17,5 @@ void func_020d0ca8(u32 a)
     s.h4 = 0;
     func_020278d8(&s);
     func_020304dc(r4, r5);
-    func_02030454(r4);
+    Mem_FreeAny(r4);
 }

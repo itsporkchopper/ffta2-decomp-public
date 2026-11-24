@@ -17,7 +17,7 @@ extern N *func_02058ba4(O *);
 extern u8 *List_FindByKey(u8 *, u8 *);
 extern u8 *List_Remove(u8 *, u8 *);
 extern u8 *List_Append(u8 *, u8 *);
-extern void *func_0205d820(O *);
+extern void *UnitActor_GetUnit(O *);
 extern u32 func_02065d94(void *);
 extern void func_02040658(I *, u8 *);
 extern void func_02040640(I *, u8 *);
@@ -56,7 +56,7 @@ u32 func_02058bd8(W *w, O *o, u32 a, u32 b, u32 p4, u32 p5, u8 p6, u32 p7, u32 p
             o->f74->p10->f150 = List_Append(o->f74->p10->f150, (u8 *)o + 0x1c);
         }
     }
-    if (func_02065d94(func_0205d820(o)) != 0) {
+    if (func_02065d94(UnitActor_GetUnit(o)) != 0) {
         i = 0;
         goto cond;
     body:

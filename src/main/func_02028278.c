@@ -6,7 +6,7 @@ typedef struct E { u8 cnt; u8 name[0x43]; H *h; } E;
 typedef struct O { u8 pad[0xc]; void (*fn)(u32); } O;
 extern E data_02128a3c[4];
 extern u32 data_0211bf88;
-extern s32 func_02020000(u32 a);
+extern s32 FileEntry_IsDone(u32 a);
 extern void func_020423a0(H *h);
 extern void func_0202802c(E *e);
 
@@ -24,7 +24,7 @@ b1:
     e = &data_02128a3c[i];
     if (e->h == 0) goto n1;
     if (e->h->fa0 != 0) {
-        if (func_02020000(e->h->fa0) == 0) goto n1;
+        if (FileEntry_IsDone(e->h->fa0) == 0) goto n1;
     }
     func_020423a0(e->h);
     func_0202802c(e);

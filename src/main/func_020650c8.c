@@ -5,11 +5,11 @@ typedef struct { u8 pad[0x10]; u8 *p; } Q;
 typedef struct { u8 pad[0x3c]; u16 f3c; u16 f3e; u16 f40; u8 pad2[0x32]; Q *f74; } O;
 typedef struct { u8 pad[4]; s16 f4; s16 f6; s16 f8; u8 fb; u8 pad2[5]; } B;
 extern void MI_CpuFill8(void *, u32, u32);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern u8 func_02064d9c(O *);
 extern u32 func_020a0788(void);
 extern void func_020a0798(u32);
-extern u32 func_0205d820(O *);
+extern u32 UnitActor_GetUnit(O *);
 extern void func_020479fc(u32, u32);
 extern void func_02061540(u32, u32, u32, F *);
 extern BOOL func_020c37a8(u32);
@@ -27,7 +27,7 @@ extern void *func_020a0c74(void);
 extern void func_020a2ae8(u32);
 extern void func_0206e8f8(u32, u32, u32);
 extern void func_020642b0(u8 *, u32, u32);
-extern BOOL func_020643cc(u8 *, u32);
+extern BOOL UnitActor_IsQueueEmptyByUnit(u8 *, u32);
 extern u8 *func_020b4e18(u32, u32);
 extern void func_020e0bc8(u32);
 extern BOOL func_0205f014(u32, O *, u32, u32, u32, u32, u32);
@@ -40,21 +40,21 @@ u32 func_020650c8(u32 a, O *o, u32 c, u32 d, u32 e, F *f)
     u32 r4, r7, r8, v10, v18, v14;
     struct { u8 b1c; u8 b1d; u8 b1e; u8 b1f; u8 b20; u8 b21; u8 pad[2]; B b; } l;
     MI_CpuFill8(&l.b, 0, 0x10);
-    G = func_020672ec();
+    G = Battle_GetContext();
     G[0xc93c] = (s8)G[0xc93c] + 1;
     r6 = func_02064d9c(o);
     if (o->f74 == 0) v10 = 1; else v10 = *(u16 *)(o->f74->p + 0x14a);
     v14 = func_020a0788();
     func_020a0798(0);
-    if (e) func_020479fc(func_0205d820(o), 1);
-    func_02061540(a, func_0205d820(o), c, f);
-    if (!func_020c37a8(func_0205d820(o))) {
+    if (e) func_020479fc(UnitActor_GetUnit(o), 1);
+    func_02061540(a, UnitActor_GetUnit(o), c, f);
+    if (!func_020c37a8(UnitActor_GetUnit(o))) {
         func_020e0ac0(0, 3, 0x23de, 0);
         func_020e0bfc(3, d);
     }
     f->fn(1);
     func_02047dd8(&l.b, f);
-    G = func_020672ec();
+    G = Battle_GetContext();
     *(B **)(G + 0xc920) = &l.b;
     l.b20 = r6;
     l.b21 = r6;
@@ -69,20 +69,20 @@ u32 func_020650c8(u32 a, O *o, u32 c, u32 d, u32 e, F *f)
         l.b.f6 = l.b.f6 - 0x20;
     }
     for (;;) {
-        if (func_020c37a8(func_0205d820(o))) {
+        if (func_020c37a8(UnitActor_GetUnit(o))) {
             r4 = 0;
             func_02049518(f, 4, 1, 0xa9, r4);
             r8 = 1;
-            G = func_020672ec();
+            G = Battle_GetContext();
             l.b20 = *(u8 *)(*(u32 *)(G + 0xc92c) + 0x1a);
             if (l.b20 == 0xff) {
                 func_0205d9f8(o, &l.b1f, &l.b1e);
-                l.b20 = func_02064f50(func_0205d820(o), l.b1f, l.b1e);
+                l.b20 = func_02064f50(UnitActor_GetUnit(o), l.b1f, l.b1e);
             } else if (l.b20 == 0xfe) {
                 func_0205d9f8(o, &l.b1d, &l.b1c);
-                l.b20 = func_02064dcc(func_0205d820(o), l.b1d, l.b1c);
+                l.b20 = func_02064dcc(UnitActor_GetUnit(o), l.b1d, l.b1c);
             }
-            func_02082ac4(func_020672ec());
+            func_02082ac4(Battle_GetContext());
         } else {
             r8 = Pad_GetPressed();
             if (!(r8 & 0xf0)) r7 = func_02064c54(0, o, &l.b20, &l.b21);
@@ -106,19 +106,19 @@ dpad:
             r6 = r4;
             l.b21 = 0xff;
             func_020a2ae8(6);
-            func_0206e8f8(func_0205d820(o), r4, 0);
-            G = func_020672ec();
-            func_020642b0(G + 0x1b8 + 0x9c00, func_0205d820(o), 0);
+            func_0206e8f8(UnitActor_GetUnit(o), r4, 0);
+            G = Battle_GetContext();
+            func_020642b0(G + 0x1b8 + 0x9c00, UnitActor_GetUnit(o), 0);
             r4 = 1;
             for (;;) {
-                G = func_020672ec();
-                if (func_020643cc(G + 0x1b8 + 0x9c00, func_0205d820(o))) break;
+                G = Battle_GetContext();
+                if (UnitActor_IsQueueEmptyByUnit(G + 0x1b8 + 0x9c00, UnitActor_GetUnit(o))) break;
                 f->fn(r4);
             }
         }
         if (r8 & 1) {
-            if (func_020c37a8(func_0205d820(o))) f->fn(0x10);
-            func_020b4e18(func_0205d820(o), 1)[10] = l.b20;
+            if (func_020c37a8(UnitActor_GetUnit(o))) f->fn(0x10);
+            func_020b4e18(UnitActor_GetUnit(o), 1)[10] = l.b20;
             if (e) func_020479fc(0, 1);
             func_020e0bc8(0);
             func_020a2ae8(1);
@@ -142,12 +142,12 @@ dpad:
         }
         f->fn(1);
     }
-    G = func_020672ec();
+    G = Battle_GetContext();
     *(u32 *)(G + 0xc920) = 0;
     f->fn(1);
     func_02047f38(&l.b);
-    G = func_020672ec();
+    G = Battle_GetContext();
     G[0xc93c] = (s8)G[0xc93c] - 1;
-    if (r4) func_0209478c(func_020b4e18(func_0205d820(o), 1));
+    if (r4) func_0209478c(func_020b4e18(UnitActor_GetUnit(o), 1));
     return r4;
 }

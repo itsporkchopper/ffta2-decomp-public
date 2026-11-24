@@ -26,7 +26,7 @@ extern void MI_CpuCopy8(u8 *, F *, u32);
 extern void FS_InitFile(B *);
 extern void FS_CloseFile(B *);
 extern S func_0200c878(F *);
-extern BOOL func_0200c3b8(B *, S);
+extern BOOL FS_OpenFileFast(B *, S);
 extern BOOL func_0200c8a0(F *, u32, u32, u8 *, u32, u32, u32, u32);
 
 BOOL FS_LoadOverlayInfo(F *f, u32 flag, u32 n)
@@ -52,7 +52,7 @@ BOOL FS_LoadOverlayInfo(F *f, u32 flag, u32 n)
         f->f20 = flag;
         FS_InitFile(&b);
         s = func_0200c878(f);
-        if (!func_0200c3b8(&b, s)) {
+        if (!FS_OpenFileFast(&b, s)) {
             return 0;
         }
         f->f24 = b.f24;

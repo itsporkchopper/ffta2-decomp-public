@@ -10,7 +10,7 @@ typedef struct {
     } sig;
 } decimal;
 
-extern void func_02017098(decimal *, s32);
+extern void MslDecimal_IncrementDigits(decimal *, s32);
 
 void __str2dec(decimal *d, const char *s, s16 exp)
 {
@@ -44,5 +44,5 @@ void __str2dec(decimal *d, const char *s, s16 exp)
         }
     }
 up:
-    func_02017098(d, d->sig.length);
+    MslDecimal_IncrementDigits(d, d->sig.length);
 }

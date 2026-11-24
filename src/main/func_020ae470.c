@@ -9,7 +9,7 @@ extern s32 func_020a5778(u32 *, u32, s32, u32);
 extern void func_020a57e0(u8 *, u32 *, s32, s32);
 extern void func_02085d84(u8 *);
 extern void MI_CpuCopy8(void *, void *, s32);
-extern s32 func_020835a4(u32, u32, void *, u32);
+extern s32 TransferQueue_Push(u32, u32, void *, u32);
 extern s32 func_020836e8(u32, u32);
 extern void func_020a5c04(P *);
 #pragma opt_strength_reduction off
@@ -58,8 +58,8 @@ body:
             c2:
                 if (k < 5) goto b2;
                 MI_CpuCopy8(buf, a, 0x280);
-                func_020835a4(0x16, e->f1c, a, 0x280);
-                func_020835a4(0x1f, (i + 2) << 5, (void *)b, 0x20);
+                TransferQueue_Push(0x16, e->f1c, a, 0x280);
+                TransferQueue_Push(0x1f, (i + 2) << 5, (void *)b, 0x20);
                 e->f0 = 4;
             }
             r = 0;

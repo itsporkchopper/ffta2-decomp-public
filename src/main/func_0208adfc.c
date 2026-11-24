@@ -7,9 +7,9 @@ extern s32 func_0201fa04(void);
 extern s32 func_0201fce4(s32, s32, s32, s32);
 extern s32 func_02020060(s32);
 extern void func_02020068(s32, s32);
-extern s32 func_0201fea0(s32);
+extern s32 FileEntry_GetSize(s32);
 extern s32 Mem_AllocFromHeap(s32, s32, s32, s32);
-extern void func_0201ff60(s32, s32, s32);
+extern void FileEntry_StartRead(s32, s32, s32);
 
 #pragma opt_strength_reduction off
 s32 func_0208adfc(E *e, s32 kind, s32 x, s32 y, s32 z, s32 *out)
@@ -36,7 +36,7 @@ found:
         p->b = Mem_AllocFromHeap(6, w >= 0 ? w : -w, 5, 1);
         func_02020068(p->a, p->b);
     }
-    y = func_0201fea0(p->a);
+    y = FileEntry_GetSize(p->a);
     switch (kind) {
     case 6:
         kind = Mem_AllocFromHeap(6, y >= 0 ? y : -y, 5, 1);
@@ -48,7 +48,7 @@ found:
         kind = Mem_AllocFromHeap(kind, y >= 0 ? y : -y, 5, 0);
         break;
     }
-    func_0201ff60(p->a, kind, y);
+    FileEntry_StartRead(p->a, kind, y);
     if (out != 0) *out = y;
     return kind;
 }

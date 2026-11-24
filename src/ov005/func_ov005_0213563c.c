@@ -27,12 +27,12 @@ extern void func_0210285c(void *);
 extern void func_02101d1c(void *);
 extern s32 func_02102900(void *);
 extern s32 func_02101e54(void *);
-extern H *func_0201fe48(void *, s32);
-extern s32 func_0201fea0(void *);
+extern H *FileEntry_OpenAndRead(void *, s32);
+extern s32 FileEntry_GetSize(void *);
 extern void func_ov005_02133388(void *);
 extern s32 func_020cae38(void);
 extern s32 func_02020014(void);
-extern void func_0201ffe8(void *);
+extern void FileEntry_Close(void *);
 extern s32 func_ov005_021355c8(void *, s32, u8 *, void *);
 extern s32 func_020a3ef4(void);
 extern s32 func_020d0c50(s32);
@@ -86,15 +86,15 @@ void func_ov005_0213563c(C *c)
         if (func_02102900(data_ov005_02138dc0 + 0x160) && func_02101e54(data_ov005_02138dc0 + 0x188)) break;
         c->cb(1);
     }
-    h = func_0201fe48(data_ov005_02138d48, 6);
+    h = FileEntry_OpenAndRead(data_ov005_02138d48, 6);
     r4 = h->v;
-    r8 = func_0201fea0(h);
+    r8 = FileEntry_GetSize(h);
     func_ov005_02133388(c);
     for (;;) {
         if (func_020cae38() && func_02020014()) break;
         c->cb(1);
     }
-    func_0201ffe8(h);
+    FileEntry_Close(h);
     *(s32 *)(data_ov005_02138dc0 + 0x3e0) = func_ov005_021355c8(r4, r8, out, data_ov005_02138d6c);
     for (;;) {
         if (func_020a3ef4()) break;

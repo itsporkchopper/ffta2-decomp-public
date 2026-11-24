@@ -1,7 +1,7 @@
 #include "types.h"
 extern u32 data_0211c710[];
 extern void func_02049018(u32 a, s32 *b, s32 c);
-extern void func_0201ffe8(void);
+extern void FileEntry_Close(void);
 s32 func_0206f140(s32 a)
 {
     u32 i;
@@ -14,7 +14,7 @@ s32 func_0206f140(s32 a)
     goto cond;
 body:
     func_02049018(*p, &v, a);
-    func_0201ffe8();
+    FileEntry_Close();
     i++;
     if (m < v) m = v;
     p++;

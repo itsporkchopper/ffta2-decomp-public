@@ -95,25 +95,25 @@ extern void func_0203a008(u32, u32, u32);
 extern void func_02088108(s32, s32);
 extern void func_020880d8(s32, s32);
 extern void func_02028198(void *, void *, s32);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern void func_0205e984(void *a, s32 b);
-extern void func_0205e974(void *a, u8 b);
+extern void UnitActor_SetAlpha(void *a, u8 b);
 extern u32 func_0205eb7c(void *p, void *node, void *o);
 extern u32 func_0205ebfc(void *node);
-extern void func_020835a4(u32, u32, u32, u32);
+extern void TransferQueue_Push(u32, u32, u32, u32);
 extern void func_0205ec60(void *, u32);
 extern void func_0208fdc4(s32 a, s32 b);
 extern void func_0208fea4(s32 a, s32 b);
 extern void func_0208fd7c(s32 a, s32 b);
 extern void func_0208ffa4(s32 a, s32 b);
 extern u16 func_0205e994(void *);
-extern void *func_02030214(u32, u32);
+extern void *Mem_AllocByCategory(u32, u32);
 extern u32 func_020a2804(u32 id);
 extern u16 func_0208fe34(s32 a);
 extern u8 func_0208ffd0(s32 a);
 extern s32 func_02029d7c(s32);
-extern s32 func_02086670(s32);
-extern u8 *func_0205d828(u8 *, u32);
+extern s32 Unit_GetByBattleSlot(s32);
+extern u8 *UnitActor_FindByUnit(u8 *, u32);
 extern void func_0205d9b0(u8 *h, u8 *a, u8 *b);
 extern void func_0208a5f0(s16 *a, s16 *b, s16 *c, u32 tx, u32 ty);
 extern s32 func_02029dd8(s32);
@@ -316,16 +316,16 @@ c6a:
     case 21:
         if (func_02026ed0() == 1) func_02026ec0(2);
         if (e->f4 == 0) {
-            u8 *g = func_020672ec();
+            u8 *g = Battle_GetContext();
             Nd *nd = *(Nd **)(g + 0xc358);
             goto c21a;
 b21a:
             {
                 u32 m;
                 func_0205e984(nd, 0x7fff);
-                func_0205e974(nd, 0x1f);
+                UnitActor_SetAlpha(nd, 0x1f);
                 m = func_0205eb7c(g + 0x1b8 + 0x9c00, nd, &tmp);
-                func_020835a4(1, func_0205ebfc(nd), tmp, m);
+                TransferQueue_Push(1, func_0205ebfc(nd), tmp, m);
                 func_0205ec60(nd, 1);
                 nd = nd->next;
             }
@@ -344,7 +344,7 @@ c21a:
         } else {
             u8 *g;
             if (data_02128340.b0) break;
-            g = func_020672ec();
+            g = Battle_GetContext();
             nd = *(Nd **)(g + 0xc358);
             idx = 0;
             goto c21b;
@@ -365,11 +365,11 @@ b21b:
                 data_0212835c[idx][0] = ((0x1fU - ca) << 12) / e->f4;
                 func_0205ec60(nd, 0);
                 *(u32 *)(data_02128584 + idx * 0x14) = func_0205eb7c(g + 0x1b8 + 0x9c00, nd, &tmp2);
-                *(void **)(data_02128588 + idx * 0x14) = func_02030214((*(u32 *)(data_02128584 + idx * 0x14) * 0xc) >> 1, 2);
-                *(void **)(data_0212858c + idx * 0x14) = func_02030214((*(u32 *)(data_02128584 + idx * 0x14) * 0xc) >> 1, 2);
-                *(void **)(data_02128590 + idx * 0x14) = func_02030214(*(u32 *)(data_02128584 + idx * 0x14), 2);
+                *(void **)(data_02128588 + idx * 0x14) = Mem_AllocByCategory((*(u32 *)(data_02128584 + idx * 0x14) * 0xc) >> 1, 2);
+                *(void **)(data_0212858c + idx * 0x14) = Mem_AllocByCategory((*(u32 *)(data_02128584 + idx * 0x14) * 0xc) >> 1, 2);
+                *(void **)(data_02128590 + idx * 0x14) = Mem_AllocByCategory(*(u32 *)(data_02128584 + idx * 0x14), 2);
                 data_02128594[idx * 0x14] = 0;
-                func_020835a4(0x24, *(u32 *)(data_02128590 + idx * 0x14), func_020a2804(func_0205ebfc(nd)), *(u32 *)(data_02128584 + idx * 0x14));
+                TransferQueue_Push(0x24, *(u32 *)(data_02128590 + idx * 0x14), func_020a2804(func_0205ebfc(nd)), *(u32 *)(data_02128584 + idx * 0x14));
                 cursor = 0;
                 goto c21c;
 b21c:
@@ -444,19 +444,19 @@ c21b:
         func_0203a008(data_02128f3c, (u32)data_02128f44, e->f4);
         break;
     case 0x2b: {
-        u8 *g = func_020672ec();
+        u8 *g = Battle_GetContext();
         s32 v = e->f4;
         if (v == 0) v = 1;
         switch (*(u8 *)&e->f8) {
         case 1: {
-            u8 *h = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029d7c(data_02128f44->cur)));
+            u8 *h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(data_02128f44->cur)));
             if (h == 0) break;
             func_0205d9b0(h, (u8 *)&s4e, (u8 *)&s4c);
             func_0208a5f0(&s4a, &s48, &s46, (u8)s4e, (u8)s4c);
             goto show;
         }
         case 2: {
-            u8 *h = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(data_02128f44->cur)));
+            u8 *h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(data_02128f44->cur)));
             if (h == 0) break;
             func_0205d9b0(h, (u8 *)&s4e, (u8 *)&s4c);
             func_0208a5f0(&s4a, &s48, &s46, (u8)s4e, (u8)s4c);
@@ -473,10 +473,10 @@ c21b:
             goto c2b;
 b2b:
             {
-                s32 hh = func_02086670(func_02029dd8(cursor));
+                s32 hh = Unit_GetByBattleSlot(func_02029dd8(cursor));
                 u8 *h;
                 if (hh == 0) goto n2b;
-                h = func_0205d828(g + 0x1b8 + 0x9c00, hh);
+                h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, hh);
                 if (h == 0) goto n2b;
                 func_0205d9b0(h, (u8 *)&s4e, (u8 *)&s4c);
                 func_0208a5f0(&s4a, &s48, &s46, (u8)s4e, (u8)s4c);
@@ -510,7 +510,7 @@ c2b:
             func_0208a5f0(&s4a, &s48, &s46, (u8)s4e, (u8)s4c);
             goto show;
         case 6:
-            func_0206deec(func_02086670(func_02029d7c(data_02128f44->cur)), (s16 *)&s50);
+            func_0206deec(Unit_GetByBattleSlot(func_02029d7c(data_02128f44->cur)), (s16 *)&s50);
             s4a = s50.x;
             s48 = s50.y + 0xc;
         case 3:

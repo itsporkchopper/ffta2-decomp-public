@@ -13,7 +13,7 @@ typedef struct {
 typedef struct { S s; u8 buf[0xb0]; } L;
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 func_020b5424(u32, u32);
-extern u32 func_020672ec(void);
+extern u32 Battle_GetContext(void);
 extern u32 func_02070acc(void *, S *);
 extern void func_02070abc(void *, u32);
 void func_02064a78(u32 a, u32 b, u16 c)
@@ -25,7 +25,7 @@ void func_02064a78(u32 a, u32 b, u16 c)
     r6 = func_020b5424(a, 0x2e);
     r5 = func_020b5424(b, 0x2f);
     r4 = func_020b5424(b, 0x2e);
-    r = func_020672ec();
+    r = Battle_GetContext();
     MI_CpuFill8(&l.s, 0, 0x1c);
     l.s.w14 = 0x1000;
     l.s.f0 = 1;

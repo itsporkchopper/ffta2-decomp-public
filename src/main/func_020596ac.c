@@ -1,5 +1,5 @@
 #include "types.h"
-extern void *func_0205d820(void *p);
+extern void *UnitActor_GetUnit(void *p);
 extern u32 func_020b4e18(void *p, s32 n);
 typedef struct N { struct N *next; u8 p[0x60]; u32 f64; } N;
 typedef struct { u8 q[0x5a0]; N *f5a0; u32 f5a4; u32 f5a8; u8 *f5ac; } S;
@@ -14,7 +14,7 @@ BOOL func_020596ac(A *a, u32 id)
     goto c1;
 b1:
     {
-        BOOL b = (func_020b4e18(func_0205d820(n), 8) & 0x20) != 0;
+        BOOL b = (func_020b4e18(UnitActor_GetUnit(n), 8) & 0x20) != 0;
         if (b == 0 && n->f64 == id) return 1;
         n = n->next;
     }

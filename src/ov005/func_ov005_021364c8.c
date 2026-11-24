@@ -18,7 +18,7 @@ extern u16 data_ov005_02138ccc[];
 extern u32 data_02131cd8;
 extern u8 *func_020e89a0(void);
 extern void func_020538e0(void *);
-extern s32 func_0205355c(void *);
+extern s32 Obj_GetStateById(void *);
 extern s32 func_020d0bf8(s32);
 extern void func_020a2ae8(s32);
 extern s32 func_02053a58(void *);
@@ -45,7 +45,7 @@ again:
     func_020538e0(h);
     prev = d - 1;
     for (;;) {
-        s = func_0205355c(h);
+        s = Obj_GetStateById(h);
         if (s == 7) break;
         if (s == 9) {
             if (func_020d0bf8(0x4a) == 0) {
@@ -72,7 +72,7 @@ again:
         func_ov005_02136210(data_ov005_02138ccc[d], 1);
     }
 w1:
-    if (func_0205355c(h) != 6) {
+    if (Obj_GetStateById(h) != 6) {
         c->cb(1);
         goto w1;
     }
@@ -86,7 +86,7 @@ w1:
         func_0205448c(data_ov005_02138dc0->h, 1);
         func_ov005_02136210(0xac01, 1);
         for (;;) {
-            s = func_0205355c(data_ov005_02138dc0->h);
+            s = Obj_GetStateById(data_ov005_02138dc0->h);
             if (s == 7) {
                 s32 t = func_02053a58(data_ov005_02138dc0->h);
                 if (t == func_02053d0c(data_ov005_02138dc0->h)) r4 = 0;

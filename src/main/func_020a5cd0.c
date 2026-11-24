@@ -7,7 +7,7 @@ typedef struct { u8 used; u8 p1[3]; void *key; u32 f8; u32 fc; } E16;
 extern E16 *data_0213050c;
 typedef struct { u8 pad[0x14]; s32 f14; } H;
 extern H data_02130174;
-extern void func_020835a4(s32 a, u32 b, void *c, u32 d);
+extern void TransferQueue_Push(s32 a, u32 b, void *c, u32 d);
 void func_020a5cd0(void *key)
 {
     u8 *c;
@@ -50,6 +50,6 @@ c2:
     }
 d2:
     if (data_02130174.f14 == 10 || ent == 0) return;
-    func_020835a4(0x23, ent->f8, b, 0x280);
-    func_020835a4(0x1e, ent->fc, c, 0x20);
+    TransferQueue_Push(0x23, ent->f8, b, 0x280);
+    TransferQueue_Push(0x1e, ent->fc, c, 0x20);
 }

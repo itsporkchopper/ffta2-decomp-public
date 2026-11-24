@@ -31,8 +31,8 @@ extern void func_0206e0bc(u8 *h, s32 a, s32 b, s32 c);
 extern u32 func_0209179c(u32 a);
 extern void func_02042460(u32 a, u32 b);
 extern u32 func_02094494(u8 *h, u32 a);
-extern void *func_020672ec(void);
-extern s32 func_020643cc(void *a, u32 b);
+extern void *Battle_GetContext(void);
+extern s32 UnitActor_IsQueueEmptyByUnit(void *a, u32 b);
 extern void func_02094ab8(u8 *h);
 extern s32 func_020d0bf8(u32 a);
 extern void func_02066b14(u8 *h);
@@ -156,7 +156,7 @@ void func_0209b344(S *s)
             o->fd = o->f4f;
             return;
         }
-        if (func_020643cc((u8 *)func_020672ec() + 0x1b8 + 0x9c00, r) == 0) return;
+        if (UnitActor_IsQueueEmptyByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, r) == 0) return;
         o->f3c = 0;
         o->fd = o->f4f;
         break;

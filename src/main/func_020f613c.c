@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[0x3390]; u16 lo : 13; u16 a : 1; u16 b : 1; u16 c : 1; } S;
-extern S *func_02083330();
+extern S *SaveData_GetMainBlock();
 extern s32 func_020caed0(s32);
 typedef struct { u8 p[3]; u8 f : 1; } E;
 extern E *func_020cb288(u32);
@@ -23,6 +23,6 @@ body:
     i++;
 cond:
     if ((s32)i < 0x200) goto body;
-    func_02083330()->lo = n;
+    SaveData_GetMainBlock()->lo = n;
     if (n >= 0x12c) func_020d0c20(0x7cc, 1);
 }

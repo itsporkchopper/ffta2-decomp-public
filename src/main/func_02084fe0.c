@@ -9,17 +9,17 @@ typedef struct {
     u8 fc : 1;
 } S;
 
-extern s32 func_02084a98(s32);
-extern void func_02084844(u16);
+extern s32 MsgGroup_GetLoadState(s32);
+extern void MsgGroup_FindIndex(u16);
 extern u8 func_02084d58(u16, u8 *, s32);
 
 void func_02084fe0(u8 *str, s32 a, S *o)
 {
     o->fc = 0;
-    if (func_02084a98(a) != 2) {
+    if (MsgGroup_GetLoadState(a) != 2) {
         return;
     }
-    func_02084844(a * 1000);
+    MsgGroup_FindIndex(a * 1000);
     o->f2 = 0;
     goto cond;
 body:

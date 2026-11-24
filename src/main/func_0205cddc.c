@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct Nd { struct Nd *next; u32 f4, f8, fc; u8 *f10; } Nd;
-extern void *func_0205d820(void *o);
+extern void *UnitActor_GetUnit(void *o);
 extern s32 func_02065d94(void *o);
 extern Nd *List_Remove(Nd *l, Nd *n);
 extern Nd *List_FindByKey(Nd *l, void *k);
@@ -19,7 +19,7 @@ void func_0205cddc(u8 *a, u8 *o)
     Nd *n;
     Nd *nx;
     s32 i;
-    if (func_02065d94(func_0205d820(o)) != 0) {
+    if (func_02065d94(UnitActor_GetUnit(o)) != 0) {
         i = 0;
         goto c1;
     b1:
@@ -42,7 +42,7 @@ void func_0205cddc(u8 *a, u8 *o)
         *(u32 *)(a + 0x25b0) = 0;
         *(u32 *)(a + 0x25a8) = 0;
     }
-    func_020e7010(func_0205d820(o));
+    func_020e7010(UnitActor_GetUnit(o));
     func_0205ef2c(o);
     *(Nd **)(a + 0x25a0) = List_Remove(*(Nd **)(a + 0x25a0), (Nd *)o);
     n = *(Nd **)(o + 0x78);

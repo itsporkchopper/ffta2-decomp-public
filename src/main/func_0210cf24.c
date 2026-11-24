@@ -10,7 +10,7 @@ extern void func_02041dd0(s32 a);
 extern u16 func_ov009_02134c90(void *o);
 extern void func_02041e10(void);
 extern void func_0201eb38(void);
-extern void func_0201f4f8(u32 a);
+extern void Scene_RequestChange(u32 a);
 
 void func_0210cf24(O *o)
 {
@@ -20,7 +20,7 @@ void func_0210cf24(O *o)
     r = func_ov009_02134c90(o);
     func_02041e10();
     func_0201eb38();
-    func_0201f4f8((u16)r);
+    Scene_RequestChange((u16)r);
     one = 1;
     for (;;) {
         o->cb(one);

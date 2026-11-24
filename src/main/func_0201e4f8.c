@@ -2,7 +2,7 @@
 
 extern s32 data_02125fdc;
 extern s32 func_0210cf9c(u16 *p);
-extern void func_02006ba0(u32 a);
+extern void OS_ReleaseLockID(u32 a);
 
 s32 func_0201e4f8(void)
 {
@@ -11,7 +11,7 @@ s32 func_0201e4f8(void)
         if (func_0210cf9c(&v) < 0) {
             data_02125fdc = 1;
         }
-        func_02006ba0(v);
+        OS_ReleaseLockID(v);
         v = 0;
     }
     return data_02125fdc;

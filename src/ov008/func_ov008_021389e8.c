@@ -35,7 +35,7 @@ extern u32 func_02101c54(void *p);
 extern u32 func_02101f58(void *p);
 extern u32 func_021022bc(void *p);
 extern u32 func_021026a4(void *p);
-extern u32 func_02030214(u32 a, u32 b);
+extern u32 Mem_AllocByCategory(u32 a, u32 b);
 extern void MI_CpuCopy8(u32 dst, u32 src, u32 n);
 extern void func_02101df8(void *p);
 extern void func_021020b0(void *p, u32 a);
@@ -83,7 +83,7 @@ void func_ov008_021389e8(P *p)
         }
         p->cb(1);
     }
-    t = func_02030214(0x80, 0);
+    t = Mem_AllocByCategory(0x80, 0);
     data_ov008_02139b60.f44 = t;
     MI_CpuCopy8(data_ov008_02139bb0[6] + 0x380, t, 0x80);
     func_02101df8(data_ov008_02139c48);

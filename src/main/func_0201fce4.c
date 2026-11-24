@@ -21,7 +21,7 @@ typedef struct {
     u32 hi : 16;
 } T;
 
-extern Ent data_0212622c[];
+extern Ent gFileEntries[];
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
@@ -44,7 +44,7 @@ Ent *func_0201fce4(u8 *a, u32 b, s32 c, u32 d)
     MI_CpuCopy8(a + 4 + (c + 1) * 6, &tb, 6);
     pa = &ta;
     pb = &tb;
-    e = data_0212622c;
+    e = gFileEntries;
     i = 0;
     goto cond;
 body:

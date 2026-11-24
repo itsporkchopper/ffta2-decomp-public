@@ -5,7 +5,7 @@ extern s32 func_020a0788(void);
 extern void func_0206e018(s32 a, u8 *b, u8 *c);
 extern void func_020a0798(s32 a);
 extern void func_020a06e4(s32 a, s32 b);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern void func_02061540(u8 *p, s32 a, s32 b, u32 c);
 s32 func_0206922c(void *self)
 {
@@ -23,7 +23,7 @@ s32 func_0206922c(void *self)
 no:
     func_020a0798(0);
 done:
-    g = func_020672ec();
-    func_02061540(g + 0x1b8 + 0x9c00, a, b, *(u32 *)(func_020672ec() + 0xc000 + 0x90c));
+    g = Battle_GetContext();
+    func_02061540(g + 0x1b8 + 0x9c00, a, b, *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c));
     return 2;
 }

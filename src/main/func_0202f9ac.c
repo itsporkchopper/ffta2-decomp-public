@@ -7,7 +7,7 @@ typedef struct L {
 typedef struct G { L *f0; L *head; L *tail; } G;
 extern G *data_02128b80;
 extern void func_0202fa38(L *l);
-extern void func_02030454(void *p);
+extern void Mem_FreeAny(void *p);
 extern u32 func_0202f728(s32 id, s32 b);
 extern void func_020290fc(s32 id, s32 b);
 
@@ -23,8 +23,8 @@ void func_0202f9ac(L *l)
     else g->tail = l->prev;
     if (l->f4 != 0) {
         func_0202fa38(l);
-        func_02030454(l->f4);
+        Mem_FreeAny(l->f4);
     }
     if (func_0202f728(l->id, l->b) == 0) func_020290fc(l->id, l->b);
-    func_02030454(l);
+    Mem_FreeAny(l);
 }

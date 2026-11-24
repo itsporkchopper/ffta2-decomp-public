@@ -12,13 +12,13 @@ typedef struct {
     u8 c0, c1;
 } N;
 
-extern void func_02030454(u32);
+extern void Mem_FreeAny(u32);
 extern s32 func_020a18a4(s32, void *);
 
 void func_02036d10(N *n) {
     if (n->fl == 0) {
-        if (n->b0 != 0) func_02030454(n->b0);
-        if (n->b4 != 0) func_02030454(n->b4);
+        if (n->b0 != 0) Mem_FreeAny(n->b0);
+        if (n->b4 != 0) Mem_FreeAny(n->b4);
         if (n->b8 != -1) {
             if (func_020a18a4(1, &n->b8) == 0) {
                 if (func_020a18a4(2, &n->b8) == 0) {

@@ -2,12 +2,12 @@
 typedef struct N N;
 struct N { N *a; N *b; };
 typedef struct { u8 pad[0x18]; N *f18; } O;
-extern void func_02009df0(void);
-extern void func_02009e04(void);
+extern void SNDi_LockMutex(void);
+extern void SNDi_UnlockMutex(void);
 extern void DC_StoreRange(void *, u32);
 void func_0200a890(O *o) {
     N *p;
-    func_02009df0();
+    SNDi_LockMutex();
     p = o->f18;
     if (p != 0) {
         do {
@@ -18,5 +18,5 @@ void func_0200a890(O *o) {
             p = n;
         } while (p != 0);
     }
-    func_02009e04();
+    SNDi_UnlockMutex();
 }

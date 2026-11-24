@@ -1,6 +1,6 @@
 #include "types.h"
 #pragma opt_common_subs off
-extern BOOL func_0204a954(u8 c);
+extern BOOL Text_IsControlCode(u8 c);
 s32 func_0204ac60(u8 *d, u8 *s, u8 *t)
 {
     s32 i;
@@ -9,7 +9,7 @@ s32 func_0204ac60(u8 *d, u8 *s, u8 *t)
     j = i = 0;
     goto cond1;
 body1:
-    if (func_0204a954(c)) {
+    if (Text_IsControlCode(c)) {
         d[i] = s[i];
         i++;
     }
@@ -19,7 +19,7 @@ cond1:
     if ((c = s[i]) != 0) goto body1;
     goto cond2;
 body2:
-    if (func_0204a954(c)) {
+    if (Text_IsControlCode(c)) {
         d[i] = t[j];
         j++;
         i++;

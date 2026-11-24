@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u32 data_0211b998;
+extern u32 gOsConsoleTypeCache;
 
 u32 OS_GetConsoleType(void)
 {
-    return data_0211b998 = 0x82000001;
+    return gOsConsoleTypeCache = 0x82000001;
 }

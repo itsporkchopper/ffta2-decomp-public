@@ -10,7 +10,7 @@ typedef struct { u32 w; u8 pad[0xc]; u32 f10; u8 p14[4]; u8 b18; u8 b19; } LN;
 typedef struct { u32 pad : 12; u32 b12 : 1; } BF;
 extern s32 func_020c3980(O *o, u32 id);
 extern s32 func_020b8664(u32 u, u32 id);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern T *func_02082a50(u8 *g);
 extern void func_02082a30(u8 *g, T *t);
 extern s32 func_020470d0(u32 id);
@@ -39,9 +39,9 @@ s32 func_020c39e8(O *o, u32 id, u32 x, u32 y)
         if (s < 0) s = 0;
         o->h7c = s;
     }
-    t = func_02082a50(func_020672ec());
+    t = func_02082a50(Battle_GetContext());
     t->b1b |= 1;
-    func_02082a30(func_020672ec(), t);
+    func_02082a30(Battle_GetContext(), t);
     t->f10 = 0x80000000;
     t->h16 = id;
     t->h14 = lo;
@@ -90,7 +90,7 @@ s32 func_020c39e8(O *o, u32 id, u32 x, u32 y)
         q = func_020b4e18(o->u, 1);
         sx = func_020b5424(o->u, 0x2e) & 0xff;
         sy = func_020b5424(o->u, 0x2f) & 0xff;
-        n = *(LN **)(func_020672ec() + 0xc000 + 0x92c);
+        n = *(LN **)(Battle_GetContext() + 0xc000 + 0x92c);
         goto c0;
     b0:
         if (n->f10 == 0x40000000) {

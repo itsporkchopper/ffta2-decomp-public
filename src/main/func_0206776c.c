@@ -10,14 +10,14 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 func_020b4e18(u32 a, u32 b);
 extern u32 func_020b82c8(u32 a, u32 b);
 extern u32 func_020b8664(u32 a, u32 b);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern u32 func_0206fdb8(u8 *a, s32 b, u32 c, void *d, void *e);
 extern void func_0206d8f4(s32 a);
 extern void func_020a0798(s32 a);
-extern u32 func_0205d828(void *a, u32 b);
+extern u32 UnitActor_FindByUnit(void *a, u32 b);
 extern void func_0205d83c(void *n, u8 *a, u8 *b);
 extern u32 func_0205d784(void *a, u32 b, u32 c);
-extern u32 func_0205d820(void);
+extern u32 UnitActor_GetUnit(void);
 extern void func_020d0c78(u32 a, u32 b);
 extern s32 func_02049b38(u32 a, s32 b, u32 c);
 extern void func_02082b24(u8 *self, u32 r9, u32 r8, u32 d, u32 e);
@@ -26,7 +26,7 @@ extern s32 func_020701f8(void *);
 extern void func_02070174(void *);
 extern u32 func_020751f8(void *a, u8 *b, u32 c, u32 d, void *e, void *f, u32 g, u32 h);
 extern void func_020e0834(void);
-extern void func_02084d38(s32 a);
+extern void MsgGroup_Unload(s32 a);
 extern void func_0206eb8c(u32);
 extern s32 func_02098118(s32);
 extern void func_02097f74(s32, u8 *, u8 *);
@@ -60,7 +60,7 @@ extern u32 func_0205ea6c(u32 a, u32 b);
 extern s32 func_02045c74(s32 a, s32 b, s32 c);
 extern s32 func_02045c24(s32 a, s32 b, s32 c);
 extern u32 func_020ec228(void *o, u32 id);
-extern void func_02062f00(u32 a, u32 b, u32 c);
+extern void Unit_SetFlag(u32 a, u32 b, u32 c);
 extern void func_0207bbfc(u32, void *, void *, s32, s32, s32, s32, s32);
 extern void func_0206dfac(u32 a, s16 *b);
 extern void func_0206ddd4(s32 a, s32 b, s32 c);
@@ -88,9 +88,9 @@ typedef struct { u8 b0, b1; Fl fl; u32 p4, p8; W w; } En;
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } M;
 typedef struct { u8 pad[0x1c]; s16 h30; u8 pb[2]; } Hh;
 
-#define GM() (func_020672ec() + 0xc000)
-#define F(T, off) (*(T *)(func_020672ec() + (off)))
-#define WAIT(x) ((*(M **)(func_020672ec() + 0xc90c))->cb(x))
+#define GM() (Battle_GetContext() + 0xc000)
+#define F(T, off) (*(T *)(Battle_GetContext() + (off)))
+#define WAIT(x) ((*(M **)(Battle_GetContext() + 0xc90c))->cb(x))
 #define CAT2(a, b) a##b
 #define CAT(a, b) CAT2(a, b)
 #define WAITWHILE(cond) goto CAT(wc, __LINE__); CAT(wb, __LINE__): WAIT(r4); CAT(wc, __LINE__): if (cond) goto CAT(wb, __LINE__);
@@ -145,7 +145,7 @@ top:
     t74.h0e = func_020b4e18(A, 0x1d);
     if (C == 0) {
         F(u32, 0xc930) &= ~0x40000000;
-        *(u32 *)(self + 0x208) = func_0206fdb8(func_020672ec(), A, B, &w[0], &t74);
+        *(u32 *)(self + 0x208) = func_0206fdb8(Battle_GetContext(), A, B, &w[0], &t74);
     } else {
         w[0].f0 = 0x276;
         w[0].f4 = (u16)func_020b82c8(0x276, 0x82);
@@ -219,7 +219,7 @@ top:
         MI_CpuFill8(&w[0], 0, 0x10);
         w[0].f0 = 0x70;
         w[0].f4 = (u16)func_020b82c8(0x70, 0xa);
-        func_0205d83c((void *)func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, A), &en[0].b0, &en[0].b1);
+        func_0205d83c((void *)UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, A), &en[0].b0, &en[0].b1);
         r5 = *(u32 *)(self + 0x208) & 0xff;
         F(u32, 0xc930) |= 0x20000000;
         en[0].fl.f3 = r5;
@@ -229,27 +229,27 @@ top:
         break;
     case 13:
         if (func_02049b38(0x90b3, -1, F(u32, 0xc90c)) != 0) goto top;
-        func_02082b24(func_020672ec(), F(u32, 0xc90c), A, 0, 1);
+        func_02082b24(Battle_GetContext(), F(u32, 0xc90c), A, 0, 1);
         *(u32 *)(self + 0x208) = 0x80000000;
         return 2;
     case 14:
-        func_020700dc(func_020672ec() + 0x6c + 0xc400);
+        func_020700dc(Battle_GetContext() + 0x6c + 0xc400);
         r4 = 1;
-        WAITWHILE(func_020701f8(func_020672ec() + 0x6c + 0xc400) == 0)
+        WAITWHILE(func_020701f8(Battle_GetContext() + 0x6c + 0xc400) == 0)
         MI_CpuFill8(&w[0], 0, 0x10);
         r4 = A;
-        r4 = func_020751f8(&en[0], func_020672ec(), r4, 0, &w[0], &t74, 1, r4);
+        r4 = func_020751f8(&en[0], Battle_GetContext(), r4, 0, &w[0], &t74, 1, r4);
         func_020e0834();
-        func_02084d38(0x2f);
-        func_02084d38(0x1e);
-        func_02084d38(0x1f);
-        func_02070174(func_020672ec() + 0x6c + 0xc400);
+        MsgGroup_Unload(0x2f);
+        MsgGroup_Unload(0x1e);
+        MsgGroup_Unload(0x1f);
+        func_02070174(Battle_GetContext() + 0x6c + 0xc400);
         if (r4 == 0) goto top;
         {
-            u8 *g5 = func_020672ec();
-            r4 = (u32)func_020672ec();
-            func_0205d784(func_020672ec() + 0x1b8 + 0x9c00, en[0].b0, en[0].b1);
-            func_02082b24(g5, *(u32 *)((u8 *)r4 + 0xc90c), A, func_0205d820(), 0);
+            u8 *g5 = Battle_GetContext();
+            r4 = (u32)Battle_GetContext();
+            func_0205d784(Battle_GetContext() + 0x1b8 + 0x9c00, en[0].b0, en[0].b1);
+            func_02082b24(g5, *(u32 *)((u8 *)r4 + 0xc90c), A, UnitActor_GetUnit(), 0);
         }
         *(u32 *)(self + 0x208) = 0x80000000;
         return 2;
@@ -267,9 +267,9 @@ c15:
         *(u32 *)(self + 0x208) = 0x8000031f;
         w[0].f0 = 0x31f;
         w[0].f4 = 0;
-        func_0205d83c((void *)func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, A), &en[0].b0, &en[0].b1);
+        func_0205d83c((void *)UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, A), &en[0].b0, &en[0].b1);
         func_020a0798(0);
-        r6 = (u32)func_020672ec();
+        r6 = (u32)Battle_GetContext();
         A = func_02067370((u8 *)r6, F(u32, 0xc90c), r4, A);
         F(u32, 0xc918) = A;
         func_020675f0(1);
@@ -281,11 +281,11 @@ c15:
         return 2;
     }
 e78:
-    func_020700dc(func_020672ec() + 0x6c + 0xc400);
+    func_020700dc(Battle_GetContext() + 0x6c + 0xc400);
     r8 = 0;
     r4 = 1;
     for (;;) {
-        if (func_020701f8(func_020672ec() + 0x6c + 0xc400) != 0) break;
+        if (func_020701f8(Battle_GetContext() + 0x6c + 0xc400) != 0) break;
         WAIT(r4);
         r8++;
     }
@@ -309,7 +309,7 @@ e78:
             else func_020c0154(0, w[r7].f0, 1);
         }
         r4 = A;
-        st = func_020751f8((void *)r6, func_020672ec(), r4, r5, &w[r7], &t74, 0, r4);
+        st = func_020751f8((void *)r6, Battle_GetContext(), r4, r5, &w[r7], &t74, 0, r4);
         if (r5 == 0) {
             ((En *)r6)->fl.a0 = 1;
         } else if (r5 == 4) {
@@ -345,7 +345,7 @@ e78:
             goto l18c;
 l18c:
             r6 = 0;
-            if (func_0206fdb8(func_020672ec(), A, B, p14, &t40) == 0x20000000) {
+            if (func_0206fdb8(Battle_GetContext(), A, B, p14, &t40) == 0x20000000) {
                 fl20 = 1;
                 r7--;
                 goto f230;
@@ -354,7 +354,7 @@ l18c:
             r9 = A;
             {
                 u32 ok;
-                ok = func_020751f8((u8 *)en + r4, func_020672ec(), r9, r5, &w[r7], &t74, 0, r9);
+                ok = func_020751f8((u8 *)en + r4, Battle_GetContext(), r9, r5, &w[r7], &t74, 0, r9);
                 if (r5 == 0) ((En *)r8)->fl.a0 = 1;
                 if (ok == 0) r6 = 1;
             }
@@ -366,9 +366,9 @@ f230:
     if (st != 0) {
         func_020c0154(0, 0, 1);
         func_020e0834();
-        func_02084d38(0x2f);
-        func_02084d38(0x1e);
-        func_02084d38(0x1f);
+        MsgGroup_Unload(0x2f);
+        MsgGroup_Unload(0x1e);
+        MsgGroup_Unload(0x1f);
     } else {
         func_0206dfac(A0, pos);
         func_0206ddd4(pos[0] - 0x80, pos[1] - 0x78, 0x10);
@@ -379,7 +379,7 @@ l82c8:
     func_0206d6d8();
     if (st != 0) {
         r6 = 0;
-        func_02070174(func_020672ec() + 0x6c + 0xc400);
+        func_02070174(Battle_GetContext() + 0x6c + 0xc400);
         r4 = 1;
         goto wcond;
 wbody:
@@ -389,11 +389,11 @@ wbody:
 wcond:
         if (func_020ade84(func_020adb74()) == 0) goto wbody;
 wend:
-        func_020700dc(func_020672ec() + 0x6c + 0xc400);
+        func_020700dc(Battle_GetContext() + 0x6c + 0xc400);
         r4 = 1;
-        WAITWHILE(func_020701f8(func_020672ec() + 0x6c + 0xc400) == 0)
+        WAITWHILE(func_020701f8(Battle_GetContext() + 0x6c + 0xc400) == 0)
         if (!chk(A)) {
-            Hh *h = (Hh *)func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, A);
+            Hh *h = (Hh *)UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, A);
             func_0206eb8c(A);
             func_0206eb8c(A0);
             if (h != 0 && *(u32 *)((u8 *)h + 0xc0) != 0) {
@@ -427,12 +427,12 @@ wend:
         WAITWHILE(func_020e70c0() == 0)
         func_0203a94c((void *)F(u32, 0xc910), data_0211c4d4);
         func_0203a9c4((void *)F(u32, 0xc910), 2, 1);
-        r4 = (u32)func_020672ec();
+        r4 = (u32)Battle_GetContext();
         *(u32 *)((u8 *)r4 + 0xc91c) = func_0207b874();
         func_020ada80();
         func_0203a770(F(s32, 0xc4a4), 0x10);
         func_0208328c(1);
-        func_02057958(func_020672ec() + 0x1b8 + 0x9c00, 0x14);
+        func_02057958(Battle_GetContext() + 0x1b8 + 0x9c00, 0x14);
         if (r5 == 0) {
             if (func_02045c74(A, (u16)en[0].w.f0, func_0205ea6c(A, 0)) != 0 ||
                 func_02045c24(A, (u16)en[0].w.f0, func_0205ea6c(A, 0)) != 0)
@@ -462,7 +462,7 @@ cp2c:
         if (chk(A)) {
             Hh *h;
             A = func_02066ab0();
-            h = (Hh *)func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, A);
+            h = (Hh *)UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, A);
             v1c = (u8)(*(s16 *)((u8 *)h + 0x30) / 32);
             v18 = (u8)(*(s16 *)((u8 *)h + 0x34) / 32);
             en[0].b0 = v1c;
@@ -470,25 +470,25 @@ cp2c:
             en[0].fl.f3 = (u8)r5;
         }
         if (r5 != 0 && r5 < 0xc) {
-            if (func_020ec228(func_020672ec() + 0x94 + 0xc400, A) != 0) F(u32, 0xc930) |= 8;
+            if (func_020ec228(Battle_GetContext() + 0x94 + 0xc400, A) != 0) F(u32, 0xc930) |= 8;
         }
         if (r5 != 0) en[0].fl.a13 = 1;
         if (w[0].b8 != 0) F(u32, 0xc4ec) = w[0].fc;
-        r4 = (u32)func_020672ec();
-        func_0207bbfc(*(u32 *)((u8 *)r4 + 0xc91c), func_020672ec(), en, r7, A, v1c, v18, 0);
+        r4 = (u32)Battle_GetContext();
+        func_0207bbfc(*(u32 *)((u8 *)r4 + 0xc91c), Battle_GetContext(), en, r7, A, v1c, v18, 0);
         if (!chk(A0) && r5 == 0) {
             if ((u16)en[0].w.f0 == 0x31f) {
-                func_02062f00(A, 0x31, 0);
-                func_02062f00(A, 0x32, 0);
-                func_02062f00(A, 0x33, 0);
-                func_02062f00(A, 0x34, 0);
+                Unit_SetFlag(A, 0x31, 0);
+                Unit_SetFlag(A, 0x32, 0);
+                Unit_SetFlag(A, 0x33, 0);
+                Unit_SetFlag(A, 0x34, 0);
             }
         }
         r11 = 0;
         goto fc;
 fb:
         if (((u8 (*)[16])((u8 *)w + 8))[r11][0] == 0xa) {
-            *(u32 *)(*(u8 **)(func_020672ec() + 0xc91c) + 0x10) = A0;
+            *(u32 *)(*(u8 **)(Battle_GetContext() + 0xc91c) + 0x10) = A0;
             goto fe;
         }
         r11++;
@@ -498,12 +498,12 @@ fe:
         WAIT(1);
         func_0208328c(0);
     }
-    func_02070174(func_020672ec() + 0x6c + 0xc400);
+    func_02070174(Battle_GetContext() + 0x6c + 0xc400);
     if (st == 0) goto top;
-    r4 = (u32)func_020672ec();
+    r4 = (u32)Battle_GetContext();
     func_020827f8((void *)r4, F(u32, 0xc91c), 0, 1);
     func_020676d4();
-    func_020660f4(func_020672ec() + 0x1b8 + 0x9c00, 0, 0);
+    func_020660f4(Battle_GetContext() + 0x1b8 + 0x9c00, 0, 0);
     if (func_020620c4(A0) == 0) {
         F(u32, 0xc918) = 0;
     } else if (A0 != A) {
@@ -514,13 +514,13 @@ fe:
     }
     func_020e70fc();
     func_020e70ac();
-    func_020660f4(func_020672ec() + 0x1b8 + 0x9c00, 0, 0);
+    func_020660f4(Battle_GetContext() + 0x1b8 + 0x9c00, 0, 0);
     r5 = 1;
     r4 = r5;
     for (;;) {
-        u8 *g = func_020672ec();
+        u8 *g = Battle_GetContext();
         s32 ret;
-        if (g == 0) ret = r5; else ret = func_020643e8(func_020672ec() + 0x1b8 + 0x9c00);
+        if (g == 0) ret = r5; else ret = func_020643e8(Battle_GetContext() + 0x1b8 + 0x9c00);
         if (ret != 0) break;
         WAIT(r4);
     }

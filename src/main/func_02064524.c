@@ -37,7 +37,7 @@ typedef struct {
     u8 pad4[0xec - 0xe8];
     u16 hec;
 } O;
-extern u32 func_0205d820(O *);
+extern u32 UnitActor_GetUnit(O *);
 extern u32 func_020b4e18(u32, u32);
 extern u32 func_020624c8(O *);
 extern void func_02064420(u32, O *, u32);
@@ -48,7 +48,7 @@ extern u32 func_020591ac(O *);
 extern void func_02059578(u32, O *, u32);
 extern u32 func_020591cc(O *);
 extern u32 func_020591ec(O *);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern u32 func_0205d21c(u32, O *, u32);
 extern void func_02059018(u32, O *, u32, u32);
 extern void func_02059454(u32, O *, u32);
@@ -68,7 +68,7 @@ void func_02064524(u32 a, O *o)
 {
     T *t;
     u32 x;
-    func_020b4e18(func_0205d820(o), 8);
+    func_020b4e18(UnitActor_GetUnit(o), 8);
     t = o->list;
     goto cond;
 body:
@@ -105,7 +105,7 @@ body:
         if (func_020591ec(o) != 0) break;
         return;
     case 2:
-        if (*(u32 *)(func_020672ec() + 0x3dd0) != 0) return;
+        if (*(u32 *)(Battle_GetContext() + 0x3dd0) != 0) return;
         if (func_0205d21c(a, o, t->h14) != 0) break;
         {
             u32 hh = t->h12;
@@ -117,7 +117,7 @@ body:
         func_02064420(a, o, t->h12);
         return;
     case 13:
-        if (*(u32 *)(func_020672ec() + 0x3dd0) == 0) break;
+        if (*(u32 *)(Battle_GetContext() + 0x3dd0) == 0) break;
         return;
     case 3:
         func_02059018(a, o, t->h14, 0);
@@ -182,9 +182,9 @@ body:
         break;
     case 10:
         if (t->b14 != 0) {
-            Task_Pause(*(u32 *)(func_020672ec() + 0xc90c));
+            Task_Pause(*(u32 *)(Battle_GetContext() + 0xc90c));
         } else {
-            Task_Resume(*(u32 *)(func_020672ec() + 0xc90c));
+            Task_Resume(*(u32 *)(Battle_GetContext() + 0xc90c));
         }
         break;
     case 11:

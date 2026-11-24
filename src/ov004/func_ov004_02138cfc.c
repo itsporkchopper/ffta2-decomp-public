@@ -15,11 +15,11 @@ typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
 extern void func_ov004_02138c80(void);
 
-extern void func_02084e74(u32, void *);
+extern void Msg_CopyRecord(u32, void *);
 extern void MI_CpuFill8(void *, int, int);
 extern int func_02054da8(C *, void *);
 extern void func_0205370c(int);
-extern int func_0205355c(int);
+extern int Obj_GetStateById(int);
 extern int func_020e8b6c(void);
 extern int Task_Create(int, void *, int, int);
 extern void func_ov004_02133fb8(int);
@@ -46,7 +46,7 @@ void func_ov004_02138cfc(O *o, u32 id, int val)
     E *e = (E *)(gAuction.p + 0xa10);
     int i, j, cnt;
 
-    func_02084e74((u16)id, buf);
+    Msg_CopyRecord((u16)id, buf);
     MI_CpuFill8(&c, 0, 0x24);
     c.w7 = 1;
     c.w0 = 1;
@@ -67,7 +67,7 @@ void func_ov004_02138cfc(O *o, u32 id, int val)
     func_0208a55c(0, 0x10, 0);
     func_0205370c(h);
     for (;;) {
-        if (func_0205355c(h) == 2) break;
+        if (Obj_GetStateById(h) == 2) break;
         o->fn(1);
     }
     for (;;) {

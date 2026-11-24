@@ -58,7 +58,7 @@ extern void func_020b278c(void *, s32, s32, u32, u32);
 extern u8 *func_020b1888(void *, u32);
 extern void func_020b3790(void *, void *);
 extern u32 func_020b3968(void *);
-extern void *func_02030214(u32, u32);
+extern void *Mem_AllocByCategory(u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 func_020a5278(void *, u32, u32);
 extern void func_020b0c04(u32, u32);
@@ -78,7 +78,7 @@ extern void func_020e0c78(u32, u32);
 extern void func_020ca9bc(void *);
 extern void func_020caa18(void *);
 extern void func_020e0b90(u32);
-extern void func_02030454(void *);
+extern void Mem_FreeAny(void *);
 extern void func_020a2d04(u32);
 extern s32 Stub_ReturnZero(void *, u32);
 extern s32 func_ov008_02136434(void);
@@ -140,11 +140,11 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
         o->hcc = (u32)func_020b1888(r4 + 0x24, 0x24);
         o->wc4->hi = 1;
         o->b8c = func_020b3968(o->x88);
-        o->p90 = func_02030214(o->b8c * 4, 0);
+        o->p90 = Mem_AllocByCategory(o->b8c * 4, 0);
         i = 0;
         goto c1;
     b1:
-        o->p90[i] = (u32)func_02030214(0x80, 0);
+        o->p90[i] = (u32)Mem_AllocByCategory(0x80, 0);
         MI_CpuFill8((void *)o->p90[i], 0, 0x80);
         i++;
     c1:
@@ -226,11 +226,11 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
         i = 0;
         goto c2;
     b2:
-        func_02030454((void *)o->p90[i]);
+        Mem_FreeAny((void *)o->p90[i]);
         i++;
     c2:
         if (i < o->b8c) goto b2;
-        func_02030454(o->p90);
+        Mem_FreeAny(o->p90);
         o->p90 = 0;
         func_020a2d04(o->p94);
         break;

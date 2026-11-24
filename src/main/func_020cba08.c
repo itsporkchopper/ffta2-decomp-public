@@ -2,7 +2,7 @@
 
 extern u32 data_02131448[];
 extern u32 data_02131450[];
-extern void func_0201ffe8(u32);
+extern void FileEntry_Close(u32);
 extern void Mem_Free(u32);
 
 void func_020cba08(void)
@@ -11,7 +11,7 @@ void func_020cba08(void)
     goto cond;
 body:
     if (data_02131450[i] != 0) {
-        func_0201ffe8(data_02131450[i]);
+        FileEntry_Close(data_02131450[i]);
         data_02131450[i] = 0;
     }
     if (data_02131448[i] != 0) {

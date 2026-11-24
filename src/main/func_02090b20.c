@@ -6,7 +6,7 @@ typedef struct { u8 pad[0xa8]; u8 f_a8[0x18]; u32 c0; s32 b0 : 1; s32 b1 : 1; s3
 typedef struct { u8 pad[0xc4]; u32 w; } G2;
 typedef struct { u32 pad : 10; s32 f : 1; } Q;
 extern G *data_0212eea8;
-extern s32 func_0208f200();
+extern s32 Map_IsLoaded();
 extern void func_0208fb04(s16 *);
 extern s32 func_02090184(u8 *);
 extern s32 func_02090384(E *, u32, u32);
@@ -28,7 +28,7 @@ void func_02090b20(u32 a0)
     u32 sc;
     s32 t;
 
-    if (func_0208f200() == 0) return;
+    if (Map_IsLoaded() == 0) return;
     func_0208fb04(L.r);
     mn = 0x300;
     if (func_02090184(L.b) != 0) {

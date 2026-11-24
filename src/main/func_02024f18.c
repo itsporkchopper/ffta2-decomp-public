@@ -29,7 +29,7 @@ extern u8 data_02128340[];
 extern void func_020d6cac(u32);
 extern void func_0202532c(u32);
 extern void func_0202833c(void);
-extern void func_02030454(u32);
+extern void Mem_FreeAny(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 
 void func_02024f18(void)
@@ -58,15 +58,15 @@ void func_02024f18(void)
 body:
     e = &data_02128584[i];
     if (e->w4 != 0) {
-        func_02030454(e->w4);
+        Mem_FreeAny(e->w4);
         e->w4 = 0;
     }
     if (e->w8 != 0) {
-        func_02030454(e->w8);
+        Mem_FreeAny(e->w8);
         e->w8 = 0;
     }
     if (e->wc != 0) {
-        func_02030454(e->wc);
+        Mem_FreeAny(e->wc);
         e->wc = 0;
     }
     MI_CpuFill8(e, 0, 0x14);

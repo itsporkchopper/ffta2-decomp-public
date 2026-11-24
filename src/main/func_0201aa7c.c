@@ -25,7 +25,7 @@ typedef struct {
 } Obj;
 
 extern void func_0201a920(Obj *o, u32 id, u32 start, u32 end, u16 group);
-extern u8 *func_0201aa50(Range *r, u16 magic);
+extern u8 *ExpHeap_InitBlock(Range *r, u16 magic);
 
 Obj *func_0201aa7c(Obj *o, u32 end, u16 group)
 {
@@ -39,7 +39,7 @@ Obj *func_0201aa7c(Obj *o, u32 end, u16 group)
     o->f36 = z;
     r.start = (u8 *)o->start;
     r.end = (u8 *)o->end;
-    o->f24 = (u32)func_0201aa50(&r, 0x4652);
+    o->f24 = (u32)ExpHeap_InitBlock(&r, 0x4652);
     o->f28 = o->f24;
     o->f2c = 0;
     o->f30 = 0;

@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern s32 func_0204a954(u32 c);
-extern s32 func_0204a968(u32 c, s32 m);
+extern s32 Text_IsControlCode(u32 c);
+extern s32 Text_ControlCodeEquals(u32 c, s32 m);
 extern u32 func_0204a9a0(u8 *p);
 extern u32 func_020fa2ac(u32 a, s32 b);
 extern s32 func_0204ac18(u8 *dst, u32 v);
@@ -12,8 +12,8 @@ s32 func_0204b3c0(u8 *dst, u8 *src)
     s32 o = 0;
     goto cond;
 body:
-    if (func_0204a968(src[i], 10) == 0) {
-        if (func_0204a954(src[i]) != 0) {
+    if (Text_ControlCodeEquals(src[i], 10) == 0) {
+        if (Text_IsControlCode(src[i]) != 0) {
             dst[o++] = src[i++];
         }
         dst[o++] = src[i];
@@ -23,7 +23,7 @@ body:
     }
     i++;
 cond:
-    if (src[i] != 0 && func_0204a968(src[i], 1) == 0) goto body;
+    if (src[i] != 0 && Text_ControlCodeEquals(src[i], 1) == 0) goto body;
     dst[o] = 0;
     return o + 1;
 }

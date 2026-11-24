@@ -63,7 +63,7 @@ extern void func_020a2b30(u32);
 extern void func_020b48f4(void *, u32);
 extern u32 func_02106fdc(u32, u32, u32, u32);
 extern void *func_ov008_02134c9c(void *, u32);
-extern u32 func_0205355c(u32);
+extern u32 Obj_GetStateById(u32);
 extern void func_0205361c(u32 *);
 extern void func_02108d50(u32, s32);
 extern void func_020e0c78(u32, u32);
@@ -189,7 +189,7 @@ lc1:
                     lb2:
                         o->cb(k);
                     lc2:
-                        if (func_0205355c(h) != 5) goto lb2;
+                        if (Obj_GetStateById(h) != 5) goto lb2;
                         func_0205361c(&h);
                         func_020b48f4(b->x88, 1);
                         if (r == 0) {

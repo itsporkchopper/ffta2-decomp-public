@@ -2,7 +2,7 @@
 extern u32 data_02130174[];
 extern u32 data_0211d2ac[];
 extern struct { u32 pad[3]; u8 *fc; } data_02130d78;
-extern void func_020883f4(s32, s32, s32);
+extern void Bg_SetSubScroll(s32, s32, s32);
 extern void func_020af564(s32, u32);
 extern void func_020aa120(void);
 extern void func_020aa268(void);
@@ -30,7 +30,7 @@ void func_020af900(u32 a)
         r5 = 4;
     }
     data_02130174[5] = r5;
-    func_020883f4(2, 0x100, 0xc0);
+    Bg_SetSubScroll(2, 0x100, 0xc0);
     ((s16 *)data_02130174)[0] = 0x100;
     ((s16 *)data_02130174)[1] = 0;
     func_020af564(2, a);

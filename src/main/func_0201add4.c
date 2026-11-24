@@ -18,9 +18,9 @@ typedef struct {
     Blk *tail;
 } L2;
 
-extern Blk *func_0201a9f8(L2 *l, Blk *b);
-extern Blk *func_0201aa50(Range *r, u16 magic);
-extern Blk *func_0201aa20(L2 *l, Blk *n, Blk *after);
+extern Blk *ExpHeap_RemoveBlock(L2 *l, Blk *b);
+extern Blk *ExpHeap_InitBlock(Range *r, u16 magic);
+extern Blk *ExpHeap_InsertBlockAfter(L2 *l, Blk *n, Blk *after);
 
 BOOL func_0201add4(L2 *l, Range *r)
 {
@@ -37,7 +37,7 @@ BOOL func_0201add4(L2 *l, Range *r)
         }
         if ((u32)b == r->end) {
             cur.end = b->size + ((u32)b + 0x10);
-            func_0201a9f8(l, b);
+            ExpHeap_RemoveBlock(l, b);
         }
         break;
     }
@@ -45,12 +45,12 @@ BOOL func_0201add4(L2 *l, Range *r)
         u32 pe = prev->size + ((u32)prev + 0x10);
         if (pe == r->start) {
             cur.start = (u32)prev;
-            prev = func_0201a9f8(l, prev);
+            prev = ExpHeap_RemoveBlock(l, prev);
         }
     }
     if (cur.end - cur.start < 0x10) {
         return 0;
     }
-    func_0201aa20(l, func_0201aa50(&cur, 0x4652), prev);
+    ExpHeap_InsertBlockAfter(l, ExpHeap_InitBlock(&cur, 0x4652), prev);
     return 1;
 }

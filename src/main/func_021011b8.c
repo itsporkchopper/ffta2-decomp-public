@@ -10,7 +10,7 @@ extern s32 data_02132108;
 extern s32 data_02132104;
 extern void func_02101108(Cb *);
 extern void func_02100fa0(void);
-extern s32 func_0201f53c(void);
+extern s32 Scene_GetCurrentId(void);
 extern s32 func_02100f10(s32);
 extern void func_021010a0(void);
 
@@ -23,7 +23,7 @@ void func_021011b8(Cb *p)
     func_02100fa0();
     for (;;) {
         if (data_02132104 != 0) {
-            if (data_0213210c == func_02100f10(func_0201f53c())) {
+            if (data_0213210c == func_02100f10(Scene_GetCurrentId())) {
                 func_021010a0();
             }
         }

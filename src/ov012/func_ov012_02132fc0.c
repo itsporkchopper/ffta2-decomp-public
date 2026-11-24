@@ -29,7 +29,7 @@ extern s32 func_020cb288(s32);
 extern void func_020f5514(s32, s32);
 extern void func_020cae98(s32);
 extern void func_02089188(void);
-extern void func_02084d38(s32);
+extern void MsgGroup_Unload(s32);
 extern void func_02026e88(void);
 extern void func_02083d20(void);
 extern void func_020a2c4c(void);
@@ -103,7 +103,7 @@ void func_ov012_02132fc0(u32 *self) {
     }
     case 11:
         func_02089188();
-        func_02084d38(0x30);
+        MsgGroup_Unload(0x30);
         func_020cae98(0x2c);
         func_02026e88();
         func_02083d20();

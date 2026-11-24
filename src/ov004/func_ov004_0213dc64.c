@@ -19,7 +19,7 @@ extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern s32 func_020a506c(void *, u32);
 extern s32 func_020a5178(void);
 extern void func_02085c0c(void *, void *, s32, s32, s32, s32, s32);
-extern void func_02011e04(void *, void *, s32);
+extern void memcpy(void *, void *, s32);
 extern void Mem_Free(void *);
 extern u8 *data_ov004_0213e0c8_p;
 
@@ -56,6 +56,6 @@ w:
 c:
     if (k < 5) goto b;
 done:
-    func_02011e04(*(u8 **)(*(u8 **)gAuction + 0x3c) + 0x6000, blk, 0x200);
+    memcpy(*(u8 **)(*(u8 **)gAuction + 0x3c) + 0x6000, blk, 0x200);
     Mem_Free(blk);
 }

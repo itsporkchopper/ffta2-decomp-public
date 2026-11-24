@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void MIi_CheckDma0SourceAddress(s32, u32, u32, s32);
-extern void func_01ff8480(s32, u32, u32, u32);
+extern void MIi_DmaSetParams(s32, u32, u32, u32);
 
 void MI_SendGXCommand(s32 n, u32 src, u32 size) {
     vu32 *ctrl;
@@ -14,7 +14,7 @@ void MI_SendGXCommand(s32 n, u32 src, u32 size) {
     }
     while (size != 0) {
         u32 chunk = size > 0x1d8 ? 0x1d8 : size;
-        func_01ff8480(n, src, 0x4000400, 0x84400000 | (chunk >> 2));
+        MIi_DmaSetParams(n, src, 0x4000400, 0x84400000 | (chunk >> 2));
         size -= chunk;
         src += chunk;
     }

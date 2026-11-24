@@ -26,18 +26,18 @@ typedef struct S {
 
 extern struct { u32 w0; u8 *p; } data_02124db0;
 extern u8 data_02125428[];
-extern void func_02007974(void *a);
-extern void func_020079f8(void *a);
+extern void OS_LockMutex(void *a);
+extern void OS_UnlockMutex(void *a);
 extern void func_0201bc70(S *o);
 extern void func_0201d414(S *o);
 
 void func_0201d37c(S *o)
 {
     u8 *g;
-    func_02007974(data_02125428);
+    OS_LockMutex(data_02125428);
     g = data_02124db0.p;
     if (g != 0) {
-        func_02007974(g + 0x4c8);
+        OS_LockMutex(g + 0x4c8);
     }
     if (o->f1) {
         func_0201bc70(o);
@@ -46,9 +46,9 @@ void func_0201d37c(S *o)
         o->fn170(o);
     }
     func_0201d414(o);
-    func_020079f8(data_02125428);
+    OS_UnlockMutex(data_02125428);
     g = data_02124db0.p;
     if (g != 0) {
-        func_020079f8(g + 0x4c8);
+        OS_UnlockMutex(g + 0x4c8);
     }
 }

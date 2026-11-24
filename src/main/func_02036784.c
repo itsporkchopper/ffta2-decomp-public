@@ -19,7 +19,7 @@ extern G *data_02128f1c;
 extern void MI_CpuCopy8(void *, void *, u32);
 extern N *func_02036af4(K *);
 extern u32 func_02036be4(N *, u32);
-extern N *func_02030214(u32, u32);
+extern N *Mem_AllocByCategory(u32, u32);
 extern void func_02034c9c(N *, K *);
 extern u32 func_02034e48(N *, u32);
 extern void func_02036cb0(N *, K *);
@@ -49,37 +49,37 @@ u32 func_02036784(u32 a0)
     }
     switch (k.b) {
     case 0x54:
-        n = func_02030214(0x190, 0);
+        n = Mem_AllocByCategory(0x190, 0);
         func_02034c9c(n, &k);
         a = func_02034e48(n, a);
         break;
     case 0x52:
-        n = func_02030214(0xc8, 0);
+        n = Mem_AllocByCategory(0xc8, 0);
         func_02036cb0(n, &k);
         a = func_02036f48(n, a);
         break;
     case 0x50:
-        n = func_02030214(0x28, 0);
+        n = Mem_AllocByCategory(0x28, 0);
         func_02033e38(n, &k);
         a = func_02033f08(n, a);
         break;
     case 0x51:
-        n = func_02030214(0x1c, 0);
+        n = Mem_AllocByCategory(0x1c, 0);
         func_02037248(n, &k);
         a = func_020372e4(n, a);
         break;
     case 0x5b:
-        n = func_02030214(0x24, 0);
+        n = Mem_AllocByCategory(0x24, 0);
         func_02040bc8(n, &k);
         a = func_02040c88(n, a);
         break;
     case 0x5c:
-        n = func_02030214(0x24, 0);
+        n = Mem_AllocByCategory(0x24, 0);
         func_02041a18(n, &k);
         a = func_02041af8(n, a);
         break;
     case 0x5d:
-        n = func_02030214(0x30, 0);
+        n = Mem_AllocByCategory(0x30, 0);
         func_020e84c4(n, &k);
         a = func_020e8690(n, a);
         break;

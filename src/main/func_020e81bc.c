@@ -14,7 +14,7 @@ typedef struct O {
 extern Gl *data_021289dc;
 extern const s16 data_02114774[];
 extern void G2x_SetBlendAlpha_(s32 a, s32 b, s32 c, s32 d, s32 e);
-extern s32 func_0208f048(void);
+extern s32 Map_IsInitialized(void);
 extern s32 func_020f97d8(void);
 extern s32 func_020f97e8(void);
 extern void func_0208fac0(s16 *a, s16 *b);
@@ -48,7 +48,7 @@ void func_020e81bc(O *o)
     r7 = -(s16)(a / 4096);
     r8 = -(s16)(b / 4096);
     r6 = r5 = 0;
-    if (func_0208f048() != 0 && func_020f97d8() == 0) {
+    if (Map_IsInitialized() != 0 && func_020f97d8() == 0) {
         func_0208fac0(&px, &py);
         r7 = r7 + px;
         r8 = r8 + py;

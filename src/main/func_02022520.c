@@ -14,7 +14,7 @@ typedef struct {
     u8 n25;
 } Obj;
 
-extern void func_02030454(void *);
+extern void Mem_FreeAny(void *);
 extern void func_02021eb8(void *);
 extern void func_02021f1c(void *);
 extern void func_02021da0(void *);
@@ -34,11 +34,11 @@ b1:
 c1:
     if (i < o->n24) goto b1;
     if (o->f0 != 0) {
-        func_02030454(o->f0);
+        Mem_FreeAny(o->f0);
         o->f0 = 0;
     }
     if (o->f4 != 0) {
-        func_02030454(o->f4);
+        Mem_FreeAny(o->f4);
         o->f4 = 0;
     }
     i = 0;
@@ -52,31 +52,31 @@ b2:
 c2:
     if (i < o->n25) goto b2;
     if (o->f8 != 0) {
-        func_02030454(o->f8);
+        Mem_FreeAny(o->f8);
         o->f8 = 0;
     }
     if (o->fc != 0) {
-        func_02030454(o->fc);
+        Mem_FreeAny(o->fc);
         o->fc = 0;
     }
     if (o->f10 != 0) {
-        func_02030454(o->f10);
+        Mem_FreeAny(o->f10);
         o->f10 = 0;
     }
     if (o->f14 != 0) {
-        func_02030454(o->f14);
+        Mem_FreeAny(o->f14);
         o->f14 = 0;
     }
     if (o->f18 != 0) {
-        func_02030454(o->f18);
+        Mem_FreeAny(o->f18);
         o->f18 = 0;
     }
     if (o->f1c != 0) {
-        func_02030454(o->f1c);
+        Mem_FreeAny(o->f1c);
         o->f1c = 0;
     }
     if (o->f20 != 0) {
-        func_02030454(o->f20);
+        Mem_FreeAny(o->f20);
         o->f20 = 0;
     }
     func_02022494(o);

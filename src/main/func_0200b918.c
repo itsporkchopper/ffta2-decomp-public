@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x2c]; u32 f2c; u32 f30; } P;
 typedef struct { P *p; u32 pos; } X;
 typedef struct { u32 w0; u32 w4; } B;
 typedef struct { u8 pad0[8]; P *p; u8 pad[0x24]; u32 w30; u32 w34; u32 w38; } F;
-extern s32 func_0200b078(X *, void *, u32);
+extern s32 FSi_ReadTable(X *, void *, u32);
 extern s32 FSi_TranslateCommand(F *, u32);
 s32 func_0200b918(F *f) {
     B b;
@@ -16,7 +16,7 @@ s32 func_0200b918(F *f) {
     {
         x.p = p;
         x.pos = p->f2c + off;
-        r = func_0200b078(&x, &b, 8);
+        r = FSi_ReadTable(&x, &b, 8);
         if (r != 0) return r;
         f->w30 = b.w0;
         f->w34 = b.w4;

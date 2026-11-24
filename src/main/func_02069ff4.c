@@ -2,12 +2,12 @@
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern const char data_0211c5a0[];
 extern void func_01ff9218(void *, const char *, ...);
-extern u8 *func_020672ec(void);
-extern u8 *func_0205d828(u8 *a, s32 b);
+extern u8 *Battle_GetContext(void);
+extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
 s32 func_02069ff4(S *self)
 {
     s32 a;
     func_01ff9218(self, data_0211c5a0, &a);
-    self->f208 = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, a) != 0;
+    self->f208 = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a) != 0;
     return 2;
 }

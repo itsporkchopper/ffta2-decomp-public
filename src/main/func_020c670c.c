@@ -19,7 +19,7 @@ extern L *func_020ca0dc(A *a);
 extern H *func_020c9ef4(A *a);
 extern s32 func_020c6328(u32 a, H *h);
 extern Ent *List_Remove(Ent *h, Ent *e);
-extern s32 func_020635d0(u32 o, u32 n);
+extern s32 Unit_TestFlag(u32 o, u32 n);
 extern s32 func_020670c8(u32 o);
 extern s32 func_020670e4(u32 o);
 extern u32 *func_020bca88(void);
@@ -32,7 +32,7 @@ extern Ent *func_020ca0f8(L *l, u32 id, u32 o);
 extern s32 func_0204164c(Ent *h, Ent *e);
 extern Ent *List_Prepend(Ent *h, Ent *e);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 func_020672ec(void);
+extern u32 Battle_GetContext(void);
 extern u32 func_02070acc(void *buf, T *t);
 extern u32 func_02070784(void *buf, u32 n, u32 f);
 extern s32 func_020c66d8(void *buf, u32 n);
@@ -96,7 +96,7 @@ b0:
     { Ent *hh = ((volatile L *)l)->head; l->head = List_Remove(hh, hh); }
 c0:
     if (l->head != 0) goto b0;
-    if (func_020635d0(a->f0, 0x1d) == 0 && func_020635d0(a->f0, 0xa) == 0) fx = 1; else fx = 0;
+    if (Unit_TestFlag(a->f0, 0x1d) == 0 && Unit_TestFlag(a->f0, 0xa) == 0) fx = 1; else fx = 0;
     if (fx != 0) {
         fx = func_020670c8(a->f0);
         if (func_020670e4(a->f0) != 0) fx = 0;
@@ -138,7 +138,7 @@ bnd:
     c4 = a->f4;
     a0 = a->f0;
     id = nd->f10;
-    v4c = func_020672ec();
+    v4c = Battle_GetContext();
     MI_CpuFill8(&t, 0, 0x1c);
     t.f0 = v4c;
     t.f4 = a0;

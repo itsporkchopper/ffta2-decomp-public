@@ -1,5 +1,5 @@
 #include "types.h"
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern BOOL func_0206f084(void);
 extern s32 func_020643e8(void *p);
 extern void Task_PauseById(s32 a);
@@ -11,10 +11,10 @@ void func_0206f948(M *m)
     for (;;) {
         m->cb(1);
         if (func_0206f084() == 0) continue;
-        if (*(s32 *)(func_020672ec() + 0x3dd0) != 0) continue;
-        if (*(s32 *)(func_020672ec() + 0x3dd0) != 0) continue;
-        if (func_020672ec() == 0) r = 1;
-        else r = func_020643e8(func_020672ec() + 0x9db8);
+        if (*(s32 *)(Battle_GetContext() + 0x3dd0) != 0) continue;
+        if (*(s32 *)(Battle_GetContext() + 0x3dd0) != 0) continue;
+        if (Battle_GetContext() == 0) r = 1;
+        else r = func_020643e8(Battle_GetContext() + 0x9db8);
         if (r != 0) break;
     }
     Task_PauseById(0xa8);

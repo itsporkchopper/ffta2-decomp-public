@@ -3,7 +3,7 @@ typedef struct { u16 id; u8 v, f; } Ent;
 typedef struct { u8 p[3]; u8 n; Ent e[4]; } S;
 typedef struct { u8 p[3]; u8 b3; } R;
 typedef struct { u8 p[0x20]; u8 b20; } T;
-extern u8 *func_02083330(void);
+extern u8 *SaveData_GetMainBlock(void);
 extern s32 func_020caed0(u32 v);
 extern R *func_020f21b8(u32 id);
 extern T *func_020cb288(u32 id);
@@ -14,7 +14,7 @@ extern void func_020d0c20(u16 a, u32 b);
 #pragma opt_loop_invariants off
 void func_020f3870(u32 id, u32 val, s32 flag)
 {
-    S *s = (S *)(func_02083330() + 0x3390);
+    S *s = (S *)(SaveData_GetMainBlock() + 0x3390);
     R *r;
     u32 x;
     u16 a;

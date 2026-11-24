@@ -65,7 +65,7 @@ extern void func_020e0b90(s32 a);
 extern void func_020e086c(u32 a);
 extern void func_020e10c8(void);
 extern void func_020e639c(void);
-extern void func_02084d38(s32 a);
+extern void MsgGroup_Unload(s32 a);
 extern u32 func_020b4e18(u32 a, u32 b);
 extern u8 *func_020cb068(u32 a);
 extern s32 func_020beb74(s32 a);
@@ -100,9 +100,9 @@ void func_020bebe0(S *s)
                 s->f5b8 = s->w.nib;
                 break;
             }
-            func_02084d38(0x2f);
-            func_02084d38(0x1e);
-            func_02084d38(0x1f);
+            MsgGroup_Unload(0x2f);
+            MsgGroup_Unload(0x1e);
+            MsgGroup_Unload(0x1f);
             func_020e0b90(0x10);
             func_020e0b90(0x20);
             func_020e10c8();

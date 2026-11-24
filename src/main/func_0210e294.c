@@ -4,7 +4,7 @@ typedef struct { u8 pad[0xc]; u8 *fc; } G1;
 typedef struct { u8 pad[0x1c]; u8 *f1c; } G2;
 extern G1 data_02132634;
 extern G2 data_02132ae0;
-extern void *func_02030214(u32 a, u32 b);
+extern void *Mem_AllocByCategory(u32 a, u32 b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
 extern s32 func_0210dd54(u32 v);
@@ -16,7 +16,7 @@ void func_0210e294(u32 sel0, u32 v)
     u8 *buf;
     s32 t;
     u8 *g;
-    buf = func_02030214(0x200, 0);
+    buf = Mem_AllocByCategory(0x200, 0);
     MI_CpuFill8(buf, 0, 0x200);
     switch (sel) {
     case 0: sel = 0x2b00; break;

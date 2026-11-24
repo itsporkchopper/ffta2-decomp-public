@@ -16,15 +16,15 @@ extern int Pad_GetPressed(void);
 extern int func_020ca450(void);
 extern int Touch_GetPos(u8 *, u8 *);
 extern Q *func_020e89a0(void);
-extern void func_02084e74(u16, void *);
+extern void Msg_CopyRecord(u16, void *);
 extern void MI_CpuFill8(void *, int, int);
 extern int func_02054da8(C *, void *);
 extern void func_0205370c(int);
 extern int func_02053d0c(int);
 extern int func_02053a58(int);
 extern void func_02053e70(int, int, int);
-extern int func_0205355c(int);
-extern void func_0205373c(int);
+extern int Obj_GetStateById(int);
+extern void Obj_RequestCloseById(int);
 extern void func_0205384c(int);
 extern void func_02053788(int, void *);
 extern void func_0205361c(int *);
@@ -57,7 +57,7 @@ int func_ov004_021387ac(O *o, u32 id, int val)
     }
     retry = 0;
     q = func_020e89a0();
-    func_02084e74(id, buf);
+    Msg_CopyRecord(id, buf);
     MI_CpuFill8(&c, 0, 0x24);
     c.fl |= 8;
     c.fl &= ~1;
@@ -78,7 +78,7 @@ int func_ov004_021387ac(O *o, u32 id, int val)
     if (!q->f4) {
         func_02053e70(h1, (r8 ^ 1) & 0xff, 1);
     }
-    func_02084e74(arr[func_02053d0c(h1)], buf);
+    Msg_CopyRecord(arr[func_02053d0c(h1)], buf);
     MI_CpuFill8(&c, 0, 0x24);
     c.w7 = 1;
     c.w2 = 1;
@@ -99,31 +99,31 @@ int func_ov004_021387ac(O *o, u32 id, int val)
     func_0205370c(h2);
     result = 1;
     for (;;) {
-        if (func_0205355c(h1) == 3 && func_0205355c(h2) == 3) break;
+        if (Obj_GetStateById(h1) == 3 && Obj_GetStateById(h2) == 3) break;
         o->fn(1);
     }
     for (;;) {
         r7 = func_02053a58(h1);
-        st = func_0205355c(h1);
+        st = Obj_GetStateById(h1);
         if (st == 7) {
             if (r7 == r8) result = 0;
             else result = 1;
-            func_0205373c(h2);
+            Obj_RequestCloseById(h2);
             break;
         } else if (st == 9) {
             retry = 1;
-            func_0205373c(h2);
+            Obj_RequestCloseById(h2);
             break;
         } else if (r7 != r9 && (u32)(st - 10) <= 1) {
             r9 = r7;
             func_0205384c(h2);
-            func_02084e74(arr[r7], buf);
+            Msg_CopyRecord(arr[r7], buf);
             func_02053788(h2, buf);
         }
         o->fn(1);
     }
     for (;;) {
-        if (func_0205355c(h1) == 5 && func_0205355c(h2) == 5) break;
+        if (Obj_GetStateById(h1) == 5 && Obj_GetStateById(h2) == 5) break;
         o->fn(1);
     }
     func_0205361c(&h1);

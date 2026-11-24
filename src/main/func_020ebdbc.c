@@ -3,9 +3,9 @@ typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 extern const char data_0211e2f0[];
 extern void OS_SPrintf(char *, const char *, s32);
 extern void *func_02049018(char *, u32 *, T *);
-extern void func_0201ff60(void *, u32, u32);
-extern s32 func_02020000(void *);
-extern void func_0201ffe8(void *);
+extern void FileEntry_StartRead(void *, u32, u32);
+extern s32 FileEntry_IsDone(void *);
+extern void FileEntry_Close(void *);
 u32 func_020ebdbc(s32 a, u32 (*f)(u32), T *t)
 {
     u32 sz;
@@ -16,11 +16,11 @@ u32 func_020ebdbc(s32 a, u32 (*f)(u32), T *t)
     h = func_02049018(buf, &sz, t);
     if (h == 0) return 0;
     r = f(sz);
-    func_0201ff60(h, r, sz);
+    FileEntry_StartRead(h, r, sz);
     do {
         t->f0c(1);
-    } while (func_02020000(h) == 0);
+    } while (FileEntry_IsDone(h) == 0);
     t->f0c(1);
-    func_0201ffe8(h);
+    FileEntry_Close(h);
     return r;
 }

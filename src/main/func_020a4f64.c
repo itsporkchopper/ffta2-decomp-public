@@ -5,9 +5,9 @@ extern u32 data_0212f290[];
 extern char data_0211d244[];
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void OS_SPrintf(void *buf, void *fmt, u32 n);
-extern void *func_0201fe38(void *buf);
-extern u32 func_0201fea0(void);
-extern void func_0201ff60(void *a, u32 b, u32 c);
+extern void *FileEntry_Open(void *buf);
+extern u32 FileEntry_GetSize(void);
+extern void FileEntry_StartRead(void *a, u32 b, u32 c);
 void func_020a4f64(u32 idx, u32 b)
 {
     u8 buf[0x40];
@@ -15,8 +15,8 @@ void func_020a4f64(u32 idx, u32 b)
     if (e->f0 != 0 || e->f8 != 0) return;
     MI_CpuFill8(buf, 0, 0x40);
     OS_SPrintf(buf, data_0211d244, idx);
-    e->f0 = func_0201fe38(buf);
-    func_0201ff60(e->f0, b, func_0201fea0());
+    e->f0 = FileEntry_Open(buf);
+    FileEntry_StartRead(e->f0, b, FileEntry_GetSize());
     e->f8 = b;
     e->f4 = data_0212f290[idx];
     e->fc = 0;

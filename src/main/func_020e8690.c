@@ -3,7 +3,7 @@
 typedef struct O { u8 pad[0x10]; u32 f10, f14; u16 f18; u16 pad2; u32 f1c, f20, f24, f28, f2c; } O;
 extern void func_020e858c(O *o);
 extern void MI_CpuCopy8(void *dst, void *src, u32 n);
-extern void *func_02030214(u32 a, s32 b);
+extern void *Mem_AllocByCategory(u32 a, s32 b);
 extern void *func_02030338(u32 a, s32 b);
 
 u8 *func_020e8690(O *o, u8 *out)
@@ -15,8 +15,8 @@ u8 *func_020e8690(O *o, u8 *out)
     MI_CpuCopy8(out + 10, &o->f1c, 4);
     out += 14;
     if (o->f18 == 8) {
-        o->f20 = (u32)func_02030214(0x200, 0);
-        o->f24 = (u32)func_02030214(0x200, 0);
+        o->f20 = (u32)Mem_AllocByCategory(0x200, 0);
+        o->f24 = (u32)Mem_AllocByCategory(0x200, 0);
         MI_CpuCopy8(out, (void *)o->f20, 0x200);
         out += 0x200;
         o->f28 = (u32)func_02030338(o->f1c, 2);

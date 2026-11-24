@@ -12,9 +12,9 @@ extern void sprintf(char *d, const char *f, u32 a);
 extern void strcat(char *d, const char *s);
 extern u32 func_0201d65c(void);
 extern void OS_SPrintf(char *d, const char *f, u32 a);
-extern u32 func_0201fe38(char *s);
-extern u32 func_0201fea0(u32 a);
-extern void func_0201ffe8(u32 a);
+extern u32 FileEntry_Open(char *s);
+extern u32 FileEntry_GetSize(u32 a);
+extern void FileEntry_Close(u32 a);
 u32 func_02049dac(u32 k, u32 arg)
 {
     char b[256];
@@ -55,8 +55,8 @@ u32 func_02049dac(u32 k, u32 arg)
         strcat(b, a);
         break;
     }
-    r5 = func_0201fe38(b);
-    r4 = func_0201fea0(r5);
-    func_0201ffe8(r5);
+    r5 = FileEntry_Open(b);
+    r4 = FileEntry_GetSize(r5);
+    FileEntry_Close(r5);
     return r4;
 }

@@ -2,7 +2,7 @@
 extern u32 *func_020bca88(void);
 extern u32 func_020b4e18(u32 o, u32 m);
 extern u32 func_020b5424(u32 o, s32 k);
-extern s32 func_020635d0(u32 o, s32 k);
+extern s32 Unit_TestFlag(u32 o, s32 k);
 static inline BOOL has(u32 o, u32 m) {
     return (func_020b4e18(o, 8) & m) != 0;
 }
@@ -22,7 +22,7 @@ body:
     if (func_020bca88()[i] != 0) {
         e = func_020bca88()[i];
         if (!has(e, 0x20)) {
-            if (func_020635d0(e, 0x14) != 0) {
+            if (Unit_TestFlag(e, 0x14) != 0) {
                 t = func_020b5424(e, 0x44);
                 if ((u8)t == key) r = e;
             }

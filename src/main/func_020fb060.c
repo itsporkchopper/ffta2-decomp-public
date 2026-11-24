@@ -18,9 +18,9 @@ extern u32 func_0206deac(u32);
 extern void func_020250a8(void *, u32);
 extern void func_0202443c(void *);
 extern s32 func_020496a4(u32);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern s32 func_020643e8(void *);
-extern s32 func_020643cc(void *, u32);
+extern s32 UnitActor_IsQueueEmptyByUnit(void *, u32);
 extern s32 func_0206ef30(void);
 void func_020fb060(A *a, u32 b, u32 c, D *d)
 {
@@ -48,11 +48,11 @@ void func_020fb060(A *a, u32 b, u32 c, D *d)
 loop:
     d->fc(1);
     if (func_020496a4(r4) == 0) goto loop;
-    if (func_020672ec() == 0) v = 1;
-    else v = func_020643e8(func_020672ec() + 0x1b8 + 0x9c00);
+    if (Battle_GetContext() == 0) v = 1;
+    else v = func_020643e8(Battle_GetContext() + 0x1b8 + 0x9c00);
     if (v == 0) goto loop;
 loop2:
     d->fc(1);
-    if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, a->f0) == 0) goto loop2;
+    if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a->f0) == 0) goto loop2;
     if (func_0206ef30() == 0) goto loop2;
 }

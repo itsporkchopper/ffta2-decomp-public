@@ -19,7 +19,7 @@ extern s32 func_020b4e18(s32, s32);
 extern u32 func_020fad24(u32 *);
 extern s32 func_020475bc(s32, s32);
 extern s32 func_0209877c(s32, s32);
-extern s32 func_0205d820(s32);
+extern s32 UnitActor_GetUnit(s32);
 extern s32 func_02071c1c(s32, s32, s32, s32);
 extern s32 func_02045c74(s32, s32, s32);
 extern s32 func_020454e0(s32);
@@ -95,7 +95,7 @@ lb:
         } else if (i == 1 || (g == buf[idx].x && h == buf[idx].y)) {
             s32 t;
             if (ent == 0) t = 0;
-            else t = func_0205d820(ent);
+            else t = UnitActor_GetUnit(ent);
             r7 = func_02071c1c(a, d, b, t);
             s24 = (u8)(s24 + 1);
             if (s24 >= 8) {

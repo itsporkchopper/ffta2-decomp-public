@@ -43,7 +43,7 @@ extern s32 func_020e0cc0(s32);
 extern void func_020e0b90(s32);
 extern void func_020b26d8(Obj *);
 extern s32 func_020b204c(Obj *);
-extern u8 *func_02083330(void);
+extern u8 *SaveData_GetMainBlock(void);
 
 void func_ov004_0213c4cc(C *a)
 {
@@ -186,7 +186,7 @@ w3:
         goto w3;
     }
     src = (Pr *)(gAuction.g + 0x9f4);
-    dst = (Pr *)(func_02083330() + 0x29ec);
+    dst = (Pr *)(SaveData_GetMainBlock() + 0x29ec);
     n = 5;
     do {
         *dst = *src;

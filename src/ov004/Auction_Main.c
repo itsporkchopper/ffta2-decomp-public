@@ -51,7 +51,7 @@ extern u8 *func_020e89a0(void);
 extern void func_ov004_02136d70(C *);
 extern void func_ov004_021335fc(void);
 extern s32 func_ov004_0213364c(void);
-extern u8 *func_02083330(void);
+extern u8 *SaveData_GetMainBlock(void);
 extern u8 *Task_Create(s32, void *, s32, s32);
 extern void func_ov004_0213a2c4(void);
 extern void func_ov004_02133c7c(C *);
@@ -152,7 +152,7 @@ wa:
         u32 n;
         Pr *dst;
         Pr *src;
-        src = (Pr *)(func_02083330() + 0x1ec + 0x2800);
+        src = (Pr *)(SaveData_GetMainBlock() + 0x1ec + 0x2800);
         dst = (Pr *)p10;
         n = 5;
         do {

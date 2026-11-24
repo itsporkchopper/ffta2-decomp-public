@@ -5,8 +5,8 @@ typedef struct { u32 f0; u8 pad4[4]; u8 w; } S;
 typedef struct { u16 arr[0x400]; u16 cnt; } W;
 
 extern W *func_020c0d74(S *s);
-extern u8 *func_020672ec(void);
-extern u8 *func_0205d828(u8 *p, u32 a);
+extern u8 *Battle_GetContext(void);
+extern u8 *UnitActor_FindByUnit(u8 *p, u32 a);
 extern u16 func_0205ea6c(u32 a, u32 b);
 extern s32 func_02045f50(u8 *buf, u32 a, u16 b, u16 c, u32 d, u32 e, u32 f, s32 g, s32 h);
 extern u32 func_020b4e18(u32 a, u32 b);
@@ -29,7 +29,7 @@ BOOL func_020c5f50(S *s, u16 a, u8 x, u8 y, u32 flag)
     W *w;
     s32 sx;
     w = func_020c0d74(s);
-    q = func_0205d828(func_020672ec() + 0x9db8, s->f0);
+    q = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, s->f0);
     id = func_0205ea6c(s->f0, 0);
     sy = (s8)y;
     sx = (s8)x;

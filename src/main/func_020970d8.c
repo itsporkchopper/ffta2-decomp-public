@@ -12,7 +12,7 @@ extern void func_020b9e78(void *);
 extern void func_020b8c0c(void *);
 extern u32 func_020b4e18(void *, s32);
 extern s32 func_020b5980(void *, s32);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern void func_02059a0c(u8 *, void *);
 extern void func_0209703c(void *, s32, s32);
 extern void func_0206d858(void *, s32);
@@ -64,7 +64,7 @@ body:
         }
         if (fl != 0) goto next;
         if (func_020b5980(r9, 1) != 0) goto next;
-        func_02059a0c(func_020672ec() + 0x1b8 + 0x9c00, r9);
+        func_02059a0c(Battle_GetContext() + 0x1b8 + 0x9c00, r9);
         func_0209703c(r9, p->b8, p->b9);
         bits = (u32)func_020b5278(p, 0x3a);
         if (bits & 1) func_0206d858(r9, 0);
@@ -83,7 +83,7 @@ body2:
         B *b = func_020ba37c(i);
         if (b != 0) {
             b->f17 = b->f18;
-            func_020fa8f4(func_020672ec() + 0x328 + 0xc400, b);
+            func_020fa8f4(Battle_GetContext() + 0x328 + 0xc400, b);
         }
     }
     i++;

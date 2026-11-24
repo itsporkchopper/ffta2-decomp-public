@@ -14,19 +14,19 @@ typedef struct {
     u32 f1c;
 } Ent;
 
-extern Ent data_0212622c[];
-extern u32 func_02020000(Ent *e);
+extern Ent gFileEntries[];
+extern u32 FileEntry_IsDone(Ent *e);
 
 u32 func_02020014(void)
 {
     s32 i;
     Ent *e;
-    e = data_0212622c;
+    e = gFileEntries;
     i = 0x5f;
     goto cond;
 body:
     if (e->state != 0) {
-        if (func_02020000(e) == 0) {
+        if (FileEntry_IsDone(e) == 0) {
             return 0;
         }
     }

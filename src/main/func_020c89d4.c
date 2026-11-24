@@ -13,8 +13,8 @@ extern s32 func_020456c8(u32 a);
 extern s32 Rand_NextU16(void);
 extern void func_0208a780(void *a, void *b, s32 c, s32 d, void *e);
 extern s32 func_020c89b4(void *a, void *b);
-extern u8 *func_020672ec(void);
-extern u8 *func_0205d828(u8 *p, u32 id);
+extern u8 *Battle_GetContext(void);
+extern u8 *UnitActor_FindByUnit(u8 *p, u32 id);
 extern u32 func_020b5424(u32 id, u32 k);
 extern s32 func_020c4200(u8 *s, s32 k, u32 n);
 extern void func_020c41a4(u8 *s, s32 i, u8 *r, u8 *q);
@@ -78,7 +78,7 @@ cn:
     if (n != 0) goto bn;
     if (cnt == 0) return 0;
     func_0208a780(tmp, arr, 4, cnt, func_020c89b4);
-    h = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, *(u32 *)self);
+    h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, *(u32 *)self);
     lm = func_020b5424(*(u32 *)self, 0x34);
     total = func_020c4200(self, b, 1);
     tab = self + 8 + 0x10000;
@@ -92,7 +92,7 @@ bm:
         s0[0] = x;
         s0[1] = y;
     }
-    if (func_020fae00(func_020672ec() + 0x328 + 0xc400, x, y) != 0) goto nm;
+    if (func_020fae00(Battle_GetContext() + 0x328 + 0xc400, x, y) != 0) goto nm;
     if (*(u32 *)self == q) {
         if ((*(u32 *)(self + 0x11008) & 2) == 0) goto nm;
     } else if (q != 0) goto nm;

@@ -21,9 +21,9 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void MI_CpuCopy8(void *s, void *d, s32 n);
 extern void func_0204e430(u8 *o);
 extern s32 func_02085414(u8 *s, s32 v);
-extern s32 func_0204a954(u32 c);
-extern s32 func_0204a968(u32 c, s32 w);
-extern u32 func_0204a984(u32 c);
+extern s32 Text_IsControlCode(u32 c);
+extern s32 Text_ControlCodeEquals(u32 c, s32 w);
+extern u32 Text_GetControlCode(u32 c);
 extern u32 func_0204a9a0(u8 *p);
 extern s32 func_0204ab30(u8 *s);
 extern u8 *func_020fa2ac(u32 a, s32 b);
@@ -69,9 +69,9 @@ body:
     vals = frame.vals;
     goto icond;
 ibody:
-    if (func_0204a954(*r6) == 0) goto plain;
+    if (Text_IsControlCode(*r6) == 0) goto plain;
     r4 = func_0204a9a0(r6);
-    switch (func_0204a984(*r6)) {
+    switch (Text_GetControlCode(*r6)) {
     default:
         r6 += 2;
         break;
@@ -110,14 +110,14 @@ plain:
     vals[n] = hi | FX_ModS32(*(u32 *)(o + 0x384), 4);
     n = (u8)(n + 1);
 icond:
-    if (func_0204a968(*r6, 0) != 0) goto idone;
-    if (func_0204a968(*r6, 1) != 0) goto idone;
+    if (Text_ControlCodeEquals(*r6, 0) != 0) goto idone;
+    if (Text_ControlCodeEquals(*r6, 1) != 0) goto idone;
     if (*r6 != 0) goto ibody;
 idone:
     o[0x274] = n;
     MI_CpuCopy8(frame.vals, o + 0x278, 0xf8);
-    if (func_0204a968(*r6, 1) != 0 && *r6 == 0) goto end;
-    if (func_0204a954(*r6) != 0) r6++;
+    if (Text_ControlCodeEquals(*r6, 1) != 0 && *r6 == 0) goto end;
+    if (Text_IsControlCode(*r6) != 0) r6++;
     frame.line = (u8)(frame.line + 1);
     r6++;
 cond:

@@ -19,7 +19,7 @@ extern void func_02093694(void);
 extern void func_02101108(u8 *);
 extern s32 func_02093c6c(s32);
 extern void func_0201ee78(s32);
-extern void func_0201f4f8(u32);
+extern void Scene_RequestChange(u32);
 
 void func_021129c8(u8 *o)
 {
@@ -70,7 +70,7 @@ void func_021129c8(u8 *o)
         break;
     }
     func_0201ee78(1);
-    func_0201f4f8((u16)r);
+    Scene_RequestChange((u16)r);
     for (;;) {
         (*(void (**)(s32))(o + 0xc))(1);
     }

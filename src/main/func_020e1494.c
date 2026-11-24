@@ -11,13 +11,13 @@ typedef struct {
 } S;
 extern struct { u8 b0, b1; u8 pad[2]; s32 f4; s32 f8; } data_0211e0ec;
 extern T6 data_021316a8;
-extern void func_02084e74(u32, void *);
+extern void Msg_CopyRecord(u32, void *);
 extern u8 *Mem_AllocSigned(u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020e11dc(u8 *, u32);
 extern u32 func_0204ab94(u8 *);
 extern void func_02084f5c(u8 *, u32, u32, void *);
-extern s32 func_0201f53c(void);
+extern s32 Scene_GetCurrentId(void);
 extern void func_020a19d0(s32, u32);
 extern s32 func_02054da8(void *, void *);
 extern void func_0205370c(void);
@@ -29,7 +29,7 @@ void func_020e1494(A *a)
     struct { u32 buf[4]; S s; } w;
     if (data_0211e0ec.f8 != -1) return;
     if (a->f4_0 == 1) {
-        func_02084e74(a->h0, w.buf);
+        Msg_CopyRecord(a->h0, w.buf);
     } else {
         if (a->f4_1 != 1) return;
         p = Mem_AllocSigned(5, 0xc8);
@@ -54,7 +54,7 @@ void func_020e1494(A *a)
     w.s.fl = (w.s.fl & ~1) | 3;
     w.s.f18 = 0;
     w.s.fl = (w.s.fl & ~0x200) | ((data_0211e0ec.b0 & 1) << 9);
-    if (func_0201f53c() != 3) w.s.fl |= 0x1000;
+    if (Scene_GetCurrentId() != 3) w.s.fl |= 0x1000;
     func_020a19d0(-1, 0);
     if (data_0211e0ec.f4 != -1) {
         w.s.fl |= 0x800;

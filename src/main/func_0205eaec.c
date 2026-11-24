@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void *func_0205d820(void *o);
+extern void *UnitActor_GetUnit(void *o);
 extern u32 func_02065d94(void *a);
 
 typedef struct {
@@ -13,7 +13,7 @@ typedef struct {
 
 void func_0205eaec(O *o, u32 a, u32 b)
 {
-    void *t = func_0205d820(o);
+    void *t = UnitActor_GetUnit(o);
     if (o->f4 & 0x10) return;
     if (func_02065d94(t) == 0) {
         o->f4c = a;

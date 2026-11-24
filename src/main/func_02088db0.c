@@ -14,7 +14,7 @@ extern s32 func_020ab6e8(void);
 extern void func_020887b0(void);
 extern void func_020912e4(void);
 extern u16 func_020894e8(void);
-extern void func_0201f4f8(u16);
+extern void Scene_RequestChange(u16);
 extern void func_021013d4(s32);
 
 void func_02088db0(S *s)
@@ -50,7 +50,7 @@ void func_02088db0(S *s)
         return;
     case 5: {
         u32 v = func_020894e8();
-        func_0201f4f8(v & 0x7fff);
+        Scene_RequestChange(v & 0x7fff);
         if (v & 0x8000) func_021013d4(0x14);
         s->state = 6;
         return;

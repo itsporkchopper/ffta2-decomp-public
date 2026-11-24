@@ -60,7 +60,7 @@ extern u32 data_02131100;
 extern struct { u16 a; u16 b; u16 c; } data_02131130;
 extern u32 func_020566ec(u32 h);
 extern void func_02053924(u32 h);
-extern void func_02084d38(s32 a);
+extern void MsgGroup_Unload(s32 a);
 extern void func_020a2ae8(s32 a);
 extern void func_020e0834(void);
 extern void func_020e0b90(s32 a);
@@ -79,9 +79,9 @@ s32 func_020bf140(S *s)
     }
     switch (s->w.state) {
     case 0:
-        func_02084d38(0x2f);
-        func_02084d38(0x1e);
-        func_02084d38(0x1f);
+        MsgGroup_Unload(0x2f);
+        MsgGroup_Unload(0x1e);
+        MsgGroup_Unload(0x1f);
     case 6:
     case 11:
     case 12:
@@ -91,9 +91,9 @@ s32 func_020bf140(S *s)
             return 0;
         }
         if (f != 0) {
-            func_02084d38(0x2f);
-            func_02084d38(0x1e);
-            func_02084d38(0x1f);
+            MsgGroup_Unload(0x2f);
+            MsgGroup_Unload(0x1e);
+            MsgGroup_Unload(0x1f);
             data_02131100 = 0;
         }
         func_02053924(s->f84);

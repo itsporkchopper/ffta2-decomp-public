@@ -28,7 +28,7 @@ typedef struct {
 extern O *data_02128f3c;
 extern struct { u8 pad[0x1ef]; u8 f1ef; u8 pad2[0xc]; s32 f1fc; } *data_021289dc;
 extern void func_0203a24c(void *);
-extern void func_02030454(void *);
+extern void Mem_FreeAny(void *);
 extern void func_02039ce8(O *, void *, s32);
 extern s32 func_02029e7c(s32);
 
@@ -49,7 +49,7 @@ void func_020396a4(O *o)
 b1:
     if (o->a[i] != 0) {
         func_0203a24c(o->a[i]);
-        func_02030454(o->a[i]);
+        Mem_FreeAny(o->a[i]);
         o->a[i] = (void *)z;
     }
     i++;

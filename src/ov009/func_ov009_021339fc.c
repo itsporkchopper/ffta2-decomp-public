@@ -23,7 +23,7 @@ extern void func_02042534(void *a, s32 b, s32 c);
 extern void func_0208a55c(s32 a, s32 b, s32 c);
 extern s32 func_0208a5bc(void);
 extern void func_020423a0(void *a);
-extern void func_02006ba0(u32 a);
+extern void OS_ReleaseLockID(u32 a);
 extern void func_0201f698(s32 a);
 extern void func_020b26d8(void *a);
 extern s32 func_020b204c(void *a);
@@ -54,7 +54,7 @@ void func_ov009_021339fc(C *c)
         c->cb(one);
     }
     func_020423a0(data_ov009_02134e6c->w30);
-    func_02006ba0(data_ov009_02134e62);
+    OS_ReleaseLockID(data_ov009_02134e62);
     data_ov009_02134e62 = 0;
     func_0201f698(0);
     func_020b26d8(data_ov009_02134e6c->w4);

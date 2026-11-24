@@ -2,7 +2,7 @@
 #pragma opt_loop_invariants off
 extern u32 func_02062228(u32 a, u32 b);
 extern s32 func_02063414(u32 a, u32 b);
-extern s32 func_020635d0(u32 a, s32 b);
+extern s32 Unit_TestFlag(u32 a, s32 b);
 extern u32 Rand_NextU32(u32 a);
 extern s32 func_020b5424(u32 a, s32 b);
 extern s32 abs(s32 a);
@@ -27,10 +27,10 @@ void func_020c304c(u32 *o0, u32 q0)
     if (f != 0) {
         if (func_02063414(*o, q) == 0) return;
     }
-    if (func_020635d0(*o, 0x1d) != 0) {
+    if (Unit_TestFlag(*o, 0x1d) != 0) {
         if (Rand_NextU32(0) % 100 > 0x32) f ^= 1;
     }
-    if (func_020635d0(*o, 0x1e) != 0) f ^= 1;
+    if (Unit_TestFlag(*o, 0x1e) != 0) f ^= 1;
     cx = func_020b5424(q, 0x2e);
     cy = func_020b5424(q, 0x2f);
     r = func_020b5424(q, 0x34);

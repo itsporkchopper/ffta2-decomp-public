@@ -14,7 +14,7 @@ typedef struct {
 extern G data_0212095c;
 extern u8 data_02120974[];
 extern u8 data_0211b9a0[];
-extern u32 func_02006b38(void);
+extern u32 OS_GetLockID(void);
 extern void func_020103dc(void);
 extern void func_0200beec(void *);
 extern void func_0200bf58(void *, void *, u32);
@@ -31,7 +31,7 @@ void func_0200c6d8(u32 a)
     H *p;
 
     data_0212095c.f4 = a;
-    data_0212095c.f0 = func_02006b38();
+    data_0212095c.f0 = OS_GetLockID();
     data_0212095c.f8 = 0;
     data_0212095c.fc = 0;
     data_0212095c.f10 = 0;

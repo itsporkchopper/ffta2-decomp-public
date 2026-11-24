@@ -10,7 +10,7 @@ typedef struct {
     s32 wdc;
 } O;
 extern void func_0205384c(s32 w);
-extern void func_02084e74(u32 id, void *buf);
+extern void Msg_CopyRecord(u32 id, void *buf);
 extern void func_02053788(s32 w, void *buf);
 void func_020e605c(O *o, u32 id)
 {
@@ -26,7 +26,7 @@ void func_020e605c(O *o, u32 id)
             func_0205384c(o->wdc);
         }
         if (id != 0xffff) {
-            func_02084e74(id, buf);
+            Msg_CopyRecord(id, buf);
             func_02053788(o->wdc, buf);
         }
     }

@@ -20,12 +20,12 @@ extern O *func_020da5ec(T *, s32);
 extern void strcpy(char *, s32);
 extern void func_0203a800(O *);
 extern void Mem_Free(void);
-extern s32 func_0201fe38(char *);
-extern s32 func_0201fea0(void);
+extern s32 FileEntry_Open(char *);
+extern s32 FileEntry_GetSize(void);
 extern s32 Mem_AllocHeap5(void);
-extern void func_0201ff60(s32, s32, s32);
-extern s32 func_02020000(s32);
-extern void func_0201ffe8(s32);
+extern void FileEntry_StartRead(s32, s32, s32);
+extern s32 FileEntry_IsDone(s32);
+extern void FileEntry_Close(s32);
 extern O *func_0203a7b8(s32, s32, void *);
 extern s32 func_0207b9b8(Q *);
 extern void func_0203a97c(O *, const char *, s32, s32, s32);
@@ -53,17 +53,17 @@ top:
         strcpy(buf, o->f2d4);
         func_0203a800(o);
         Mem_Free();
-        o = (O *)func_0201fe38(buf);
-        st = func_0201fea0();
+        o = (O *)FileEntry_Open(buf);
+        st = FileEntry_GetSize();
         m = Mem_AllocHeap5();
-        func_0201ff60((s32)o, m, st);
+        FileEntry_StartRead((s32)o, m, st);
         st = 1;
 w2:
-        if (func_02020000((s32)o) == 0) {
+        if (FileEntry_IsDone((s32)o) == 0) {
             self->f0->f0c(st);
             goto w2;
         }
-        func_0201ffe8((s32)o);
+        FileEntry_Close((s32)o);
         o = func_0203a7b8(m, 0x800, func_020da5b8);
         o->f2d0 = self;
         st = 2;

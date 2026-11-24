@@ -9,9 +9,9 @@ extern G *gWorldMap;
 extern const char data_ov003_0213f014[];
 extern s32 func_020d0bf8(u16 a);
 extern void sprintf(void *buf, const char *fmt, s32 a);
-extern H *func_0201fe48(void *buf, s32 a);
-extern s32 func_02020000(H *h);
-extern void func_0201ffe8(H *h);
+extern H *FileEntry_OpenAndRead(void *buf, s32 a);
+extern s32 FileEntry_IsDone(H *h);
+extern void FileEntry_Close(H *h);
 extern void Mem_Free(void *p);
 
 #pragma opt_lifetimes off
@@ -30,15 +30,15 @@ body:
         s8 *src;
         s32 y;
         sprintf(buf, data_ov003_0213f014, start);
-        h = func_0201fe48(buf, 6);
+        h = FileEntry_OpenAndRead(buf, 6);
         im = h->img;
         for (;;) {
-            if (func_02020000(h) != 0) {
+            if (FileEntry_IsDone(h) != 0) {
                 break;
             }
             obj->cb(1);
         }
-        func_0201ffe8(h);
+        FileEntry_Close(h);
         half = w / 2;
         y = 0;
         src = im->d;

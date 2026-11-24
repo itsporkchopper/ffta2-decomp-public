@@ -1,7 +1,7 @@
 #include "types.h"
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern void func_01ff9218(void *, const void *, ...);
-extern u8 *func_0205d828(u8 *, u32);
+extern u8 *UnitActor_FindByUnit(u8 *, u32);
 extern void func_02042858(u32, s8 *, s8 *);
 extern void func_0205d83c(u8 *, u8 *, u8 *);
 extern void func_0205dac0(u8 *, u8 *, u8, u8, u32);
@@ -14,7 +14,7 @@ s32 func_02068c58(u8 *self)
     u8 *h;
     u32 x, y, z;
     func_01ff9218(self, data_0211c4fc, &L.s18, &L.s14, &L.s10);
-    h = func_0205d828(func_020672ec() + 0x9db8, L.s18);
+    h = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, L.s18);
     *(u32 *)(self + 0x208) = 0;
     if (h != 0) {
         func_02042858(L.s14, &L.s7, &L.s6);
@@ -32,8 +32,8 @@ s32 func_02068c58(u8 *self)
         L.buf.b5 = 0xff;
         func_0205dac0(h, (u8 *)&L.buf, L.s5, L.s4, z);
         {
-            u8 *a = func_020672ec();
-            u8 *b = func_020672ec();
+            u8 *a = Battle_GetContext();
+            u8 *b = Battle_GetContext();
             func_0206087c(a + 0x9db8, h, (u8 *)&L.buf, L.s10, *(u32 *)(b + 0xc90c));
         }
         *(u32 *)(self + 0x208) = 1;

@@ -17,7 +17,7 @@ typedef struct {
     s32 fdc;
 } O;
 
-extern void func_02084e74(u16 id, void *buf);
+extern void Msg_CopyRecord(u16 id, void *buf);
 extern s32 func_02054da8(void *a, void *b);
 extern void func_0205370c(void);
 extern void func_020b25c8(void *o);
@@ -28,7 +28,7 @@ void func_020e2464(O *o)
     if (o->fac == 0xffff) {
         return;
     }
-    func_02084e74(o->fac, buf);
+    Msg_CopyRecord(o->fac, buf);
     o->fdc = func_02054da8(o->fb8, buf);
     func_0205370c();
     o->fa3 = 1;

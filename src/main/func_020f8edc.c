@@ -7,9 +7,9 @@ extern struct { u16 h0; u16 p2; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f1
 extern struct { u32 f0; u32 f4; u8 *f8; s32 fc; } data_02131bd4;
 extern u32 data_0211e4b0;
 extern void G3X_SetClearColor(s32, s32, s32, s32, s32);
-extern u8 *func_020672ec(void);
-extern u32 func_02086670(u32);
-extern void func_0205e974(void *, u32);
+extern u8 *Battle_GetContext(void);
+extern u32 Unit_GetByBattleSlot(u32);
+extern void UnitActor_SetAlpha(void *, u32);
 extern u32 func_0208ffd0(s32);
 extern void func_0208ffa4(s32, u32);
 extern void func_0208fac0(s16 *, s16 *);
@@ -54,7 +54,7 @@ extern void func_020ab928(void);
 extern s32 func_020abb44(void);
 extern void func_02090aa4(void);
 extern s32 func_02090ae8(void);
-extern s32 func_0208f200(void);
+extern s32 Map_IsLoaded(void);
 extern s32 func_020f8cd8(void);
 extern void func_020880f0(s32, s32);
 extern s32 func_020f8d00(void);
@@ -85,7 +85,7 @@ void func_020f8edc(S *self)
         WAIT(1);
     }
     WAIT(0x1e);
-    st = func_020672ec();
+    st = Battle_GetContext();
     for (;;) {
         ok = 1;
         flag2 = 1;
@@ -98,13 +98,13 @@ void func_020f8edc(S *self)
             r9 = 0;
             goto ic;
         ib:
-            if (r6 == func_02086670(data_02131bd4.f8[r9])) goto id;
+            if (r6 == Unit_GetByBattleSlot(data_02131bd4.f8[r9])) goto id;
             r9++;
         ic:
             if (r9 < data_02131bd4.fc) goto ib;
         id:
             if (r9 == data_02131bd4.fc) {
-                func_0205e974(p, (u8)(r7 - 1));
+                UnitActor_SetAlpha(p, (u8)(r7 - 1));
                 ok = 0;
             }
         }
@@ -205,13 +205,13 @@ void func_020f8edc(S *self)
     UNTIL(func_020abb44());
     func_02090aa4();
     UNTIL(func_02090ae8());
-    UNTIL(func_0208f200());
+    UNTIL(Map_IsLoaded());
     UNTIL(func_020f8cd8());
-    st = func_020672ec();
+    st = Battle_GetContext();
     p = *(N **)(st + 0xc358);
     goto lc2;
 lb2:
-    if (p->c != 0) func_0205e974(p, 0x1f);
+    if (p->c != 0) UnitActor_SetAlpha(p, 0x1f);
     p = (N *)p->next;
 lc2:
     if (p != 0) goto lb2;

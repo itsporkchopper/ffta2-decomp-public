@@ -7,8 +7,8 @@ typedef struct { u16 arr[0x400]; u16 cnt; } W;
 
 extern void *__alloca(u32 n);
 extern s32 func_020b5424(u32 a, u32 b);
-extern u8 *func_020672ec(void);
-extern u8 *func_0205d828(u8 *p, u32 a);
+extern u8 *Battle_GetContext(void);
+extern u8 *UnitActor_FindByUnit(u8 *p, u32 a);
 extern s32 func_02044294(u8 x, u8 y);
 extern s32 func_020c9674(S *s, u32 id);
 extern Ent *func_020c96a4(S *s, s32 k);
@@ -50,7 +50,7 @@ s32 func_020c59e4(S *s, u32 id, s32 flag, s32 x)
     } else {
         lim = func_020b5424(s->f0, 0x34) & 0xff;
     }
-    q = func_0205d828(func_020672ec() + 0x9db8, s->f0);
+    q = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, s->f0);
     total = (s16)s->w * (s16)s->h;
     buf = (s8 *)__alloca(total);
     {

@@ -15,7 +15,7 @@ typedef struct {
 } G;
 
 extern G *data_02128fac;
-extern void func_020835a4(s32 a, u32 b, u32 c, u32 d);
+extern void TransferQueue_Push(s32 a, u32 b, u32 c, u32 d);
 extern void func_02041744(s32 a);
 extern void func_02041770(void);
 
@@ -27,7 +27,7 @@ void func_02041890(void)
     if (data_02128fac->fe == 0) {
         data_02128fac->f18 = 0;
     }
-    func_020835a4(0x12, data_02128fac->f0 << 3, data_02128fac->f4[data_02128fac->fc], data_02128fac->fd << 3);
+    TransferQueue_Push(0x12, data_02128fac->f0 << 3, data_02128fac->f4[data_02128fac->fc], data_02128fac->fd << 3);
     data_02128fac->fc++;
     if (data_02128fac->fc >= 2) {
         data_02128fac->fc = 0;

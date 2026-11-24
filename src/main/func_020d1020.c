@@ -27,17 +27,17 @@ extern struct {
 } *data_021289dc;
 extern u8 data_021315cc[];
 
-extern s32 func_020672ec(void);
+extern s32 Battle_GetContext(void);
 extern s32 func_02030e0c(u8 *, s32, s32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern s32 func_02029d7c(s32);
 extern s32 func_02029dd8(s32);
-extern s32 func_02086670(s32);
-extern u32 func_0205d828(void *, u32);
+extern s32 Unit_GetByBattleSlot(s32);
+extern u32 UnitActor_FindByUnit(void *, u32);
 extern void func_0205e9ac(u32, u32, s32);
 extern u32 func_0205eb7c(void *, u32, void *);
-extern void *func_02030214(u32, u32);
+extern void *Mem_AllocByCategory(u32, u32);
 extern u32 func_0205ebfc(u32);
 extern void func_0205ec60(u32, u32);
 extern void func_020d1e80(S *);
@@ -49,11 +49,11 @@ static inline void add(S *s, O *o, u8 *g, u32 idx, u32 h)
     func_0205e9ac(h, 0, -8);
     if (o->f_fd == 1 && o->b1 == 0) {
         s->e[idx].fc = func_0205eb7c(g + 0x1b8 + 0x9c00, h, &tmp);
-        s->e[idx].f8 = func_02030214(s->e[idx].fc, 0);
+        s->e[idx].f8 = Mem_AllocByCategory(s->e[idx].fc, 0);
         MI_CpuFill8(s->e[idx].f8, 0, s->e[idx].fc);
         s->e[idx].f10 = func_0205ebfc(h);
         if (data_0211db74 != 0) func_0205ec60(h, 0);
-        s->e[idx].f4 = func_02030214(s->e[idx].fc, 0);
+        s->e[idx].f4 = Mem_AllocByCategory(s->e[idx].fc, 0);
         MI_CpuCopy8(tmp, s->e[idx].f4, s->e[idx].fc);
     }
 }
@@ -73,7 +73,7 @@ u32 func_020d1020(S *s, s32 a, s32 b)
     u32 z7;
     u32 z8;
 
-    g = (u8 *)func_020672ec();
+    g = (u8 *)Battle_GetContext();
     if (func_02030e0c((u8 *)s, a, b) == 0) return 0;
     o = s->f10;
     MI_CpuFill8(s->e, 0, 0x168);
@@ -91,22 +91,22 @@ u32 func_020d1020(S *s, s32 a, s32 b)
         if (h == 0) break;
         goto b0;
     case 1:
-        x = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
+        x = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
         if (x == 0) break;
         add(s, o, g, 0, x);
         break;
     case 2:
-        x = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(*(s8 *)(s->f4 + 0x10b))));
+        x = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(*(s8 *)(s->f4 + 0x10b))));
         if (x == 0) break;
         add(s, o, g, 0, x);
         break;
     case 3:
         n = func_02029d7c(*(s8 *)(s->f4 + 0x10b));
         x = func_02029dd8(*(s8 *)(s->f4 + 0x10b));
-        n = func_02086670(n);
-        x = func_02086670(x);
-        x3 = func_0205d828(g + 0x1b8 + 0x9c00, n);
-        h = func_0205d828(g + 0x1b8 + 0x9c00, x);
+        n = Unit_GetByBattleSlot(n);
+        x = Unit_GetByBattleSlot(x);
+        x3 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, n);
+        h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, x);
         n = 0;
         if (x3 != 0) {
             add(s, o, g, 0, x3);
@@ -116,7 +116,7 @@ u32 func_020d1020(S *s, s32 a, s32 b)
         add(s, o, g, n, h);
         break;
     case 4:
-        z = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
+        z = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
         h4 = *(u32 *)(g + 0xc358);
         n = 0;
         goto c4;
@@ -125,12 +125,12 @@ u32 func_020d1020(S *s, s32 a, s32 b)
         i = 0;
         goto ci4;
     bi4:
-        x4 = func_02086670(func_02029dd8(i));
+        x4 = Unit_GetByBattleSlot(func_02029dd8(i));
         if (x4 == 0) {
             i = data_021289dc->n;
             goto ei4;
         }
-        if (h4 == func_0205d828(g + 0x1b8 + 0x9c00, x4)) goto ei4;
+        if (h4 == UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, x4)) goto ei4;
         i++;
     ci4:
         if (i < data_021289dc->n) goto bi4;
@@ -146,28 +146,28 @@ u32 func_020d1020(S *s, s32 a, s32 b)
         n = 0;
         goto c5;
     b5:
-        h = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(n)));
+        h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(n)));
         add(s, o, g, n, h);
         n++;
     c5:
         if (n >= data_021289dc->n) break;
         goto b5;
     case 6:
-        x = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
+        x = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
         if (x != 0) {
             add(s, o, g, 0, x);
         }
         n = 1;
         goto c6;
     b6:
-        h = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(n - 1)));
+        h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(n - 1)));
         add(s, o, g, n, h);
         n++;
     c6:
         if (n >= data_021289dc->n + 1) break;
         goto b6;
     case 7:
-        z7 = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
+        z7 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
         h = *(u32 *)(g + 0xc358);
         n = 0;
         goto c7;
@@ -181,7 +181,7 @@ u32 func_020d1020(S *s, s32 a, s32 b)
         if (h == 0) break;
         goto b7;
     case 8:
-        z8 = func_0205d828(g + 0x1b8 + 0x9c00, func_02086670(func_02029dd8(*(s8 *)(s->f4 + 0x10b))));
+        z8 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(*(s8 *)(s->f4 + 0x10b))));
         h = *(u32 *)(g + 0xc358);
         n = 0;
         goto c8;

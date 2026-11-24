@@ -40,7 +40,7 @@ extern u32 func_020b4e18(u32, s32);
 extern void func_02091a9c(u32);
 extern u32 func_0210aa84(void);
 extern u8 *func_020bd270(void);
-extern void func_02084e74(u32, void *);
+extern void Msg_CopyRecord(u32, void *);
 extern s32 func_02054da8(void *, void *);
 extern void func_0205370c(s32);
 
@@ -108,7 +108,7 @@ s32 func_ov011_0213f408(Self *self) {
     case 13: case 14: case 15: case 16: case 17: case 18: case 19:
         break;
     }
-    func_02084e74(id, buf);
+    Msg_CopyRecord(id, buf);
     MI_CpuFill8(&s, 0, 0x24);
     s.w1c = 1;
     s.w4 = 0;

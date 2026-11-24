@@ -3,7 +3,7 @@ extern s32 data_02131100;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020e06e4(s32 a, void *b);
 extern void func_020e086c(s32 v);
-extern s32 func_02084a98(s32 a);
+extern s32 MsgGroup_GetLoadState(s32 a);
 extern void Msg_LoadGroup(s32 a, s32 b, s32 c);
 extern u32 func_020b6140(u32 a, s32 b);
 extern u32 Msg_GetString(u32 a, s32 b, s32 c);
@@ -57,15 +57,15 @@ s32 func_020bd9b0(S *self, A *a, u8 *b)
     w.f24 = 1;
     w.f25 = 0;
     w.b1 = 3;
-    if (func_02084a98(0x2f) == 0) {
+    if (MsgGroup_GetLoadState(0x2f) == 0) {
         self->f7d4[0] = 0x2f;
         Msg_LoadGroup(5, 0x2f, 1);
     }
-    if (func_02084a98(0x1e) == 0) {
+    if (MsgGroup_GetLoadState(0x1e) == 0) {
         self->f7d4[1] = 0x1e;
         Msg_LoadGroup(5, 0x1e, 1);
     }
-    if (func_02084a98(0x1f) == 0) {
+    if (MsgGroup_GetLoadState(0x1f) == 0) {
         self->f7d4[2] = 0x1f;
         Msg_LoadGroup(5, 0x1f, 1);
     }

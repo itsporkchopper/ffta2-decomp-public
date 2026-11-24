@@ -28,7 +28,7 @@ typedef struct {
     s32 f8 : 1;
 } Self;
 
-extern s32 func_0205355c(s32);
+extern s32 Obj_GetStateById(s32);
 extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetPressed(void);
 extern s32 func_ov011_0213ea98(Self *, u32);
@@ -42,7 +42,7 @@ extern void func_020e10c8(void);
 extern void func_020e02b8(s32);
 extern void func_020e0b90(s32);
 extern void func_020a0670(s32);
-extern void func_0205373c(s32);
+extern void Obj_RequestCloseById(s32);
 extern s32 func_02053aa8(s32);
 extern s32 func_0205395c(s32);
 extern void func_02053924(s32);
@@ -65,7 +65,7 @@ s32 func_ov011_0213f77c(Self *self) {
     u32 r6;
     s32 t;
     u32 v;
-    switch (func_0205355c(self->hcc)) {
+    switch (Obj_GetStateById(self->hcc)) {
     case 3:
         r4 = func_ov011_0213ea98(self, (u16)(Pad_GetRepeat() & 0x300));
         if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 6) {
@@ -91,7 +91,7 @@ s32 func_ov011_0213f77c(Self *self) {
                             func_020e0b90(0x26);
                             func_020e0b90(0x23);
                             func_020a0670(1);
-                            func_0205373c(self->hcc);
+                            Obj_RequestCloseById(self->hcc);
                         }
                     }
                 }
@@ -153,7 +153,7 @@ s32 func_ov011_0213f77c(Self *self) {
             func_020e0b90(0x26);
             func_020e0b90(0x23);
             func_020a2ae8(1);
-            func_0205373c(self->hcc);
+            Obj_RequestCloseById(self->hcc);
         }
         break;
     case 8:
@@ -182,7 +182,7 @@ s32 func_ov011_0213f77c(Self *self) {
                 func_020a2ae8(10);
             } else {
                 func_020a2ae8(4);
-                func_0205373c(self->hcc);
+                Obj_RequestCloseById(self->hcc);
                 func_020e10c8();
                 self->f0 = 0;
                 if (func_0208ac10() == 0 || func_0208ac10() == 4) {

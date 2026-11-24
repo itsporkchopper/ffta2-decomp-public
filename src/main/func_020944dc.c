@@ -1,5 +1,5 @@
 #include "types.h"
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern u8 *func_020bca94(void);
 extern u32 func_020b5278();
 extern u32 func_020b4e18(u32, u32);
@@ -15,7 +15,7 @@ void func_020944dc(u32 a)
     goto cond;
 body:
     h = func_020b5278(p, 0x4a);
-    if (!z6(h)) func_020642b0(func_020672ec() + 0x1b8 + 0x9c00, h, a);
+    if (!z6(h)) func_020642b0(Battle_GetContext() + 0x1b8 + 0x9c00, h, a);
     i++;
     p += 0x48;
 cond:

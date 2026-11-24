@@ -12,7 +12,7 @@ extern void MI_CpuFill8(void *d, s32 v, u32 n);
 extern u32 func_020b8c88(u32 a);
 extern u32 func_020b8d64(u32 a, u32 b);
 extern s32 func_02093ea4(L *l);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern void func_02059a0c(u8 *a, s32 p);
 extern void func_020941b8(void);
 s32 func_0209d3f4(u32 *o, u8 *p)
@@ -38,7 +38,7 @@ s32 func_0209d3f4(u32 *o, u8 *p)
     l.b3 = func_020b8d64(l.b3, l.he);
     r6 = func_02093ea4(&l);
     if (r6 == 0) return 0x10;
-    func_02059a0c(func_020672ec() + 0x1b8 + 0x9c00, r6);
+    func_02059a0c(Battle_GetContext() + 0x1b8 + 0x9c00, r6);
     if (fl != 0) return 0x10;
     o[7] = (u32)func_020941b8;
     return 0x15;

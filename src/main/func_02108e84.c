@@ -119,7 +119,7 @@ extern s32 func_020ca7b4(void *, s32, s32, s32);
 extern s32 func_0210ab28(u32);
 extern s32 func_02107140(u32, s32, s32);
 extern s32 func_02106fdc(s32, s32, s32, s32);
-extern s32 func_0205355c(s32);
+extern s32 Obj_GetStateById(s32);
 extern void func_0205361c(s32 *);
 extern s32 func_020f1534(u32);
 extern s32 func_02107174(u32, u32, u32);
@@ -406,7 +406,7 @@ L_9524:
                 if (sp38 == -1) goto L_97f4;
                 func_020b48f4(r7->f88, 0);
                 r4 = 1;
-                WAITC(r4, func_0205355c(sp38) != 5)
+                WAITC(r4, Obj_GetStateById(sp38) != 5)
                 func_0205361c(&sp38);
                 func_020b48f4(r7->f88, 1);
                 goto L_a148;
@@ -424,7 +424,7 @@ L_9524:
                 if (sp38 == -1) goto L_97f4;
                 func_020b48f4(r7->f88, 0);
                 r4 = 1;
-                WAITC(r4, func_0205355c(sp38) != 5)
+                WAITC(r4, Obj_GetStateById(sp38) != 5)
                 func_0205361c(&sp38);
                 func_020b48f4(r7->f88, 1);
                 goto L_a148;

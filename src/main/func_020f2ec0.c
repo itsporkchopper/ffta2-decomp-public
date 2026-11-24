@@ -14,7 +14,7 @@ extern void func_020f6208(void);
 extern s32 func_020f2314(R *r);
 extern s32 func_020f22b0(R *r);
 extern s32 func_020f28a0(u32 a, u32 id, u32 b, P *p);
-extern u8 *func_02083330(void);
+extern u8 *SaveData_GetMainBlock(void);
 extern s32 func_020f2478(u32 id, W *w);
 extern void func_020f5ad4(u32 id, void *buf, u32 n);
 extern s32 func_020f2824(void *buf);
@@ -67,7 +67,7 @@ void func_020f2ec0(u32 id, u32 state, P *p)
     if (func_020f222c(r) != 0 || a != 0) func_020f6208();
     if (func_020f2314(r) != 0) {
         if ((a = func_020f28a0(0x200, id, 0, p)) == 0) return;
-        { u8 *g = func_02083330(); *(u16 *)(g + 0x3390) |= 0x2000; return; }
+        { u8 *g = SaveData_GetMainBlock(); *(u16 *)(g + 0x3390) |= 0x2000; return; }
     }
     if ((a = func_020f22b0(r)) == 0) return;
     if ((a = func_020f28a0(0x19c00, id, 1, p)) == 0) return;
@@ -80,8 +80,8 @@ void func_020f2ec0(u32 id, u32 state, P *p)
         if (func_020f2824(buf) == 0) n = 1;
     }
     if (n != 0) {
-        u8 *g = func_02083330(); *(u16 *)(g + 0x3390) |= 0x4000; return;
+        u8 *g = SaveData_GetMainBlock(); *(u16 *)(g + 0x3390) |= 0x4000; return;
     } else {
-        u8 *g = func_02083330(); *(u16 *)(g + 0x3390) |= 0x8000; return;
+        u8 *g = SaveData_GetMainBlock(); *(u16 *)(g + 0x3390) |= 0x8000; return;
     }
 }

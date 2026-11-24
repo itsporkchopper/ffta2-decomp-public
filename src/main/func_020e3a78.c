@@ -1,8 +1,8 @@
 #include "types.h"
 extern void func_020b26d8(void *);
-extern s32 func_020672ec(void);
+extern s32 Battle_GetContext(void);
 extern s32 func_020643e8(void *);
-extern s32 func_02084a98(u32);
+extern s32 MsgGroup_GetLoadState(u32);
 extern s32 func_020a370c(u32);
 extern s32 func_020a3f2c(u32);
 extern s32 func_020cae38(void);
@@ -10,8 +10,8 @@ extern s32 func_020a2a14(u32);
 extern s32 func_020a5178(void);
 extern s32 func_020cba64(void);
 extern s32 func_020a3ef4(void);
-extern s32 func_02020000(u32);
-extern void func_0201ffe8(u32);
+extern s32 FileEntry_IsDone(u32);
+extern void FileEntry_Close(u32);
 extern s32 func_02042268(u32);
 extern u32 func_020a5278(void *, u32, s32);
 extern void func_020a5000(s32);
@@ -45,8 +45,8 @@ void func_020e3a78(O *o) {
     }
     if (o->f8c & 0x1000) {
         s32 t;
-        if (func_020672ec() == 0) t = 1;
-        else t = func_020643e8((u8 *)func_020672ec() + 0x1b8 + 0x9c00);
+        if (Battle_GetContext() == 0) t = 1;
+        else t = func_020643e8((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00);
         if (t != 0) {
             o->f90 |= 0x1000;
             o->f8c &= ~0x1000;
@@ -62,7 +62,7 @@ body1:
         case 1:
             switch (e->type) {
             case 3:
-                if (func_02084a98(e->f4) == 2) e->state = 0;
+                if (MsgGroup_GetLoadState(e->f4) == 2) e->state = 0;
                 break;
             case 0: case 1:
                 e->state = 0;
@@ -99,7 +99,7 @@ body1:
         case 2:
             switch (e->type) {
             case 3:
-                if (func_02084a98(e->f4) == 2) e->state = 3;
+                if (MsgGroup_GetLoadState(e->f4) == 2) e->state = 3;
                 break;
             case 4:
                 if (func_020cae38() != 0) e->state = 3;
@@ -108,17 +108,17 @@ body1:
                 if (func_020a3ef4() != 0) e->state = 3;
                 break;
             case 6:
-                if (func_02020000(e->fc) != 0) {
+                if (FileEntry_IsDone(e->fc) != 0) {
                     u32 idx = (u16)e->f4;
-                    func_0201ffe8(e->fc);
+                    FileEntry_Close(e->fc);
                     e->fc = 0;
                     e->state = 3;
                     if (idx < 3) data_021316b4[0] &= ~(1 << idx);
                 }
                 break;
             case 7:
-                if (func_02020000(e->fc) != 0) {
-                    func_0201ffe8(e->fc);
+                if (FileEntry_IsDone(e->fc) != 0) {
+                    FileEntry_Close(e->fc);
                     e->fc = 0;
                     e->state = 3;
                 }

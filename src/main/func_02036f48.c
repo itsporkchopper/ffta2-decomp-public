@@ -20,7 +20,7 @@ typedef struct {
 extern G *data_021289d8;
 extern void func_02036d10(N *);
 extern void MI_CpuCopy8(void *, void *, u32);
-extern u32 func_02030214(u32, u32);
+extern u32 Mem_AllocByCategory(u32, u32);
 extern u32 func_0201f1bc(u32);
 extern s32 func_02036df0(N *);
 
@@ -54,7 +54,7 @@ u8 *func_02036f48(N *n, s8 *p0) {
             n->b4 = (u32)p;
             p += sz;
         } else {
-            n->b4 = func_02030214(sz, 2);
+            n->b4 = Mem_AllocByCategory(sz, 2);
             MI_CpuCopy8(p, (void *)n->b4, sz);
             p += sz;
         }
@@ -75,8 +75,8 @@ u8 *func_02036f48(N *n, s8 *p0) {
         n->b0 = (u32)p;
         p += sz;
     } else {
-        if (sz > func_0201f1bc(5)) n->b0 = func_02030214(sz, 0);
-        else n->b0 = func_02030214(sz, 2);
+        if (sz > func_0201f1bc(5)) n->b0 = Mem_AllocByCategory(sz, 0);
+        else n->b0 = Mem_AllocByCategory(sz, 2);
         MI_CpuCopy8(p, (void *)n->b0, sz);
         p += sz;
     }

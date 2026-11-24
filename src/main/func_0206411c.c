@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0x10]; u8 b10; u8 b11; u16 h12; u16 h14; } T;
 typedef struct { u8 pad[0xda]; u16 f; } O;
-extern u32 func_0205d820(O *);
+extern u32 UnitActor_GetUnit(O *);
 extern u32 func_020623ec(u32);
 extern u32 func_020624c8(O *);
 extern u32 func_020591cc(O *);
@@ -15,7 +15,7 @@ void func_0206411c(u32 a, O *o, u32 c, u32 d)
     u32 m;
     T *t;
     if (c != 0) {
-        u32 r7 = func_020623ec(func_0205d820(o));
+        u32 r7 = func_020623ec(UnitActor_GetUnit(o));
         if (d == 0 && r7 != func_020624c8(o)) goto other;
         if (func_020591cc(o) != 0) {
             func_02063e1c(o, 0);
@@ -39,7 +39,7 @@ other:
         if (f & 0x400) m = (u16)(m | 2);
     }
     t = func_02064358(a, o);
-    t->h14 = func_020623ec(func_0205d820(o));
+    t->h14 = func_020623ec(UnitActor_GetUnit(o));
     t->h12 = m;
     t->b10 = 0x10;
     t->b11 = func_02064d9c(o);
@@ -47,9 +47,9 @@ other:
     if (d != 0) {
         t->h14 = func_020624c8(o);
     } else {
-        t->h14 = func_020623ec(func_0205d820(o));
+        t->h14 = func_020623ec(UnitActor_GetUnit(o));
     }
     t->h12 = 1;
     t->b10 = 2;
-    t->b11 = func_020b5424(func_0205d820(o), 0x30);
+    t->b11 = func_020b5424(UnitActor_GetUnit(o), 0x30);
 }

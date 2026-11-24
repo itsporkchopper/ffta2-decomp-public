@@ -14,25 +14,25 @@ typedef struct {
     s32 f9 : 1;
 } Self;
 
-extern s32 func_0205355c(s32);
+extern s32 Obj_GetStateById(s32);
 extern u16 func_02053a58(s32);
-extern void func_0205373c(s32);
+extern void Obj_RequestCloseById(s32);
 extern void func_020a2ae8(s32);
 extern void func_0205361c(void *);
 extern void func_020a0670(s32);
 
 s32 func_ov011_0213f68c(Self *self) {
-    switch (func_0205355c(self->wd0)) {
+    switch (Obj_GetStateById(self->wd0)) {
     case 7:
         self->h5f0 = func_02053a58(self->wd0);
-        func_0205373c(self->wd0);
+        Obj_RequestCloseById(self->wd0);
         break;
     case 9:
         self->h5f0 = 0xff;
         if (self->f9) {
             self->h5f0 = 0;
         }
-        func_0205373c(self->wd0);
+        Obj_RequestCloseById(self->wd0);
         break;
     case 2:
         func_020a2ae8(0xb);

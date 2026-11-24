@@ -7,7 +7,7 @@ extern C *func_02030338(s32, s32);
 extern void func_0203a21c(C *, s32, s32, s32);
 extern s32 func_0203a254(C *, s32);
 extern void func_0203a24c(C *);
-extern void func_02030454(C *);
+extern void Mem_FreeAny(C *);
 
 s32 func_02039dc8(L *l, s32 a, u8 b, u8 c, u8 d) {
     s32 i;
@@ -25,7 +25,7 @@ body:
         if (func_0203a254(l->c[i], i) == 0) {
             if (l->c[i] != 0) {
                 func_0203a24c(l->c[i]);
-                func_02030454(l->c[i]);
+                Mem_FreeAny(l->c[i]);
                 l->c[i] = 0;
             }
             l->n++;

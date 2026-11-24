@@ -4,7 +4,7 @@ typedef struct { u16 h; u16 pad; s32 a; s32 b; } D34;
 extern D34 data_0212f034;
 extern const V3 data_0211a91c;
 extern const V3 data_0211a928;
-extern s32 func_0201f53c(void);
+extern s32 Scene_GetCurrentId(void);
 extern void func_ov000_01ffd158(s32 a, s32 b, u32 c, void *d);
 extern s32 func_020f97d8(void);
 extern s32 func_020f97e8(void);
@@ -22,7 +22,7 @@ void func_020a082c(void) {
     V3 v14;
     vu32 *g;
     *(vu32 *)0x4000444 = 0;
-    switch (func_0201f53c()) {
+    switch (Scene_GetCurrentId()) {
     case 2:
     case 3:
         func_ov000_01ffd158(data_0212f034.a, data_0212f034.b, data_0212f034.h, big);

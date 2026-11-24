@@ -37,7 +37,7 @@ extern void func_ov011_0213fd48(void *, s32);
 extern void func_020e02b8(s32);
 extern s32 func_020956f4(void);
 extern s32 func_020e02d4(s32);
-extern s32 func_02084a98(u32);
+extern s32 MsgGroup_GetLoadState(u32);
 extern void Msg_LoadGroup(u32, u32, s32);
 extern void *func_020a48b0(void *);
 extern void func_02099e50(void *, s32);
@@ -45,9 +45,9 @@ extern s32 func_020a3ef4(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_020b6140(void *, s32);
 extern u32 Rand_NextU32(s32);
-extern void func_02084e74(u16, void *);
+extern void Msg_CopyRecord(u16, void *);
 extern void *func_02054034(void *, void *);
-extern s32 func_0205355c(void *);
+extern s32 Obj_GetStateById(void *);
 extern void func_02099e94(void);
 extern void func_ov011_02140548(void *);
 extern s32 func_ov011_02140660(void *);
@@ -55,7 +55,7 @@ extern void *func_ov011_0213f1fc(s32, s32, s32, s32, s32);
 extern s32 func_ov011_0213f328(void *, s32, s32, s32);
 extern s32 func_ov011_0213ff04(void *);
 extern s32 func_ov011_02140700(void *);
-extern void func_02084d38(s32);
+extern void MsgGroup_Unload(s32);
 extern void func_020b2658(void *);
 extern s32 Stub_ReturnZero(void *, s32);
 
@@ -118,7 +118,7 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
             }
             break;
         case 2:
-            if (func_02084a98(self->a84) == 0) {
+            if (MsgGroup_GetLoadState(self->a84) == 0) {
                 Msg_LoadGroup(self->a88, self->a84, 1);
                 self->fl.f0 = 1;
             }
@@ -127,7 +127,7 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
             break;
         case 3:
             if (func_020a3ef4() != 0) {
-                if (func_02084a98(self->a84) == 2) {
+                if (MsgGroup_GetLoadState(self->a84) == 2) {
                     self->st = 4;
                 }
             }
@@ -144,13 +144,13 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
             a[2] = 1;
             r4 = func_020b6140(*((Ctx *)self->ctx)->p6c, 0xb5);
             r = Rand_NextU32(0);
-            func_02084e74((u16)(0xbb80 + (u8)(r4 + (u8)(r % 3))), b);
+            Msg_CopyRecord((u16)(0xbb80 + (u8)(r4 + (u8)(r % 3))), b);
             self->h = func_02054034(a, b);
             self->st = 5;
             break;
         }
         case 5:
-            switch (func_0205355c(self->h)) {
+            switch (Obj_GetStateById(self->h)) {
             case 6:
                 func_02099e94();
                 self->st = 6;
@@ -228,13 +228,13 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
             break;
         case 16:
             if (self->fl.f0) {
-                func_02084d38(0x30);
+                MsgGroup_Unload(0x30);
                 self->fl.f0 = 0;
             }
             self->st = 0x11;
             break;
         case 17:
-            if (func_02084a98(self->a84) == 0) {
+            if (MsgGroup_GetLoadState(self->a84) == 0) {
                 if (self->fl.f1) {
                     self->st = 0xc;
                 } else {

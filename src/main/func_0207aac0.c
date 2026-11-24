@@ -39,7 +39,7 @@ extern N *List_Remove(N *, N *);
 extern u32 List_Append(u32, void *);
 extern s32 func_020b5980(s32, s32);
 extern E *func_0207b8dc(void *, s32, s32);
-extern void func_02062f00(s32, s32, s32);
+extern void Unit_SetFlag(s32, s32, s32);
 extern u32 func_020b4e18(s32, s32);
 extern u16 func_02070478(void *, s32, s32, void *, s32);
 extern void func_020f1358(u32, s32);
@@ -90,7 +90,7 @@ b3:
     e->h1c = 0;
     if (n->b0) {
         e->b1b |= 0x80;
-        func_02062f00(e->f10, 5, 0);
+        Unit_SetFlag(e->f10, 5, 0);
         c->l10 = List_Append(c->l10, n);
         goto next;
     }

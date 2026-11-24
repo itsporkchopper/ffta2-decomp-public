@@ -2,7 +2,7 @@
 
 typedef struct { u8 pad[1]; u8 f1; } O;
 extern struct { u8 pad[3]; u8 flag : 1; u8 pad2[0x244]; void *f248; } *data_021289d8;
-extern void func_02030454(void *);
+extern void Mem_FreeAny(void *);
 extern void func_02038a58(s32);
 extern void func_0203887c(void);
 
@@ -25,7 +25,7 @@ b1:
 b2:
             {
                 O *o = e->o[j];
-                if (o && o->f1 == 0) func_02030454(o);
+                if (o && o->f1 == 0) Mem_FreeAny(o);
             }
             j++;
 c2:
@@ -35,7 +35,7 @@ c2:
 c1:
         if (i < 0x80) goto b1;
         if (data_021289d8->f248) {
-            func_02030454(data_021289d8->f248);
+            Mem_FreeAny(data_021289d8->f248);
             data_021289d8->f248 = 0;
         }
     } else {

@@ -17,7 +17,7 @@ extern void func_02091984(s32);
 extern s32 func_02093c6c(s32);
 extern void func_020d3aa4(void);
 extern void func_020d3a80(s32);
-extern void func_0201f4f8(s32);
+extern void Scene_RequestChange(s32);
 extern void func_ov011_02143858(T *);
 
 void func_0208a94c(T *t)
@@ -70,7 +70,7 @@ void func_0208a94c(T *t)
         }
         func_02041e74((s32)abs_0000000b);
         func_0208ac20(0);
-        func_0201f4f8(r);
+        Scene_RequestChange(r);
         return;
     default:
         func_ov011_02143858(t);

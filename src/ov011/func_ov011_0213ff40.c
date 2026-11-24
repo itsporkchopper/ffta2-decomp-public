@@ -32,7 +32,7 @@ extern void func_ov011_0213dad0(G *);
 extern s32 func_ov011_0213dc90(G *);
 extern s32 func_02084a08(void);
 extern s32 func_ov011_0213e4cc(G *);
-extern void func_02084d38(s32);
+extern void MsgGroup_Unload(s32);
 extern void func_ov011_0213d2fc(G *);
 extern s32 func_ov011_0213d340(G *);
 extern void func_ov011_0213f154(G *);
@@ -86,7 +86,7 @@ void func_ov011_0213ff40(Self *self) {
         break;
     case 16:
         if (!g->f1) {
-            func_02084d38(0x34);
+            MsgGroup_Unload(0x34);
             func_ov011_0213dc54(g);
             if (g->h600 != 1) {
                 g->h5ee = g->h600;

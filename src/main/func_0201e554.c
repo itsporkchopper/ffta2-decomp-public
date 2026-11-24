@@ -7,11 +7,11 @@ typedef struct S {
 } S;
 typedef struct T2 { u32 w[4]; } T2;
 
-extern void func_02084e74(u16 a, T2 *o);
+extern void Msg_CopyRecord(u16 a, T2 *o);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_02054da8(S *s, T2 *t);
 extern void func_0205370c(void);
-extern u32 func_0205355c(u32 h);
+extern u32 Obj_GetStateById(u32 h);
 extern u32 func_02053a58(u32 h);
 extern u32 func_02053d0c(u32 h);
 extern void func_0201e80c(T *t, u32 *h, u32 f);
@@ -22,7 +22,7 @@ BOOL func_0201e554(T *t, u32 a, s32 b, s32 c, u32 d, u32 e)
     S s;
     u32 h;
     BOOL r;
-    func_02084e74(a, &t2);
+    Msg_CopyRecord(a, &t2);
     MI_CpuFill8(&s, 0, 0x24);
     s.f8 = 0;
     s.b3 = 1;
@@ -43,12 +43,12 @@ BOOL func_0201e554(T *t, u32 a, s32 b, s32 c, u32 d, u32 e)
     func_0205370c();
     r = 1;
     for (;;) {
-        if (func_0205355c(h) == 7) {
+        if (Obj_GetStateById(h) == 7) {
             r = func_02053a58(h);
             if (r == func_02053d0c(h)) r = 0; else r = 1;
             break;
         }
-        if (func_0205355c(h) == 9) {
+        if (Obj_GetStateById(h) == 9) {
             r = 1;
             break;
         }

@@ -26,10 +26,10 @@ extern void func_020da5b8(void);
 extern void func_0203a97c(void *, const void *, u32, u32, s32);
 extern void Task_Pause(T *);
 extern u32 func_020b4e18(u32, u32);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern s32 func_020643e8(void *);
 extern void func_02049674(u32, T *);
-extern u32 func_0205d828(void *, u32);
+extern u32 UnitActor_FindByUnit(void *, u32);
 extern void func_0205cddc(void *, u32);
 extern void func_020611b8(void *, u32, u32, u32, u32 *, u32, u32);
 extern s32 func_020adbe4(void);
@@ -101,10 +101,10 @@ b2:
     r9->f0c(one);
 c2:
     {
-        u8 *t = func_020672ec();
+        u8 *t = Battle_GetContext();
         s32 v;
         if (t == 0) v = one;
-        else v = func_020643e8(func_020672ec() + 0x1b8 + 0x9c00);
+        else v = func_020643e8(Battle_GetContext() + 0x1b8 + 0x9c00);
         if (v == 0) goto b2;
     }
     r9->f0c(1);
@@ -113,9 +113,9 @@ c2:
 b3:
     r9->f0c(one);
 c3:
-    if (*(u32 *)(func_020672ec() + 0x3000 + 0xdd0) != 0) goto b3;
+    if (*(u32 *)(Battle_GetContext() + 0x3000 + 0xdd0) != 0) goto b3;
     if (d != 0) {
-        func_0205cddc(self + 0x1b8 + 0x9c00, func_0205d828(self + 0x1b8 + 0x9c00, d));
+        func_0205cddc(self + 0x1b8 + 0x9c00, UnitActor_FindByUnit(self + 0x1b8 + 0x9c00, d));
         func_020611b8(self + 0x380 + 0xc000, 0, 0x18, 0, &d, 1, *(u16 *)(self + 0xc400 + 0x66));
         if (func_020adbe4() != 0) {
             func_020ad2dc(&d, 1, 1);

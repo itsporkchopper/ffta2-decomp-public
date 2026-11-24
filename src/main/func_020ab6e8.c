@@ -1,6 +1,6 @@
 #include "types.h"
 #pragma opt_propagation off
-extern s32 func_0201f53c(void);
+extern s32 Scene_GetCurrentId(void);
 extern s32 func_0201f568(void);
 extern s32 func_02087e78(s32);
 extern void func_020880d8(s32, s32);
@@ -29,7 +29,7 @@ extern GB data_02130510;
 s32 func_020ab6e8(void)
 {
     s32 v;
-    if (func_0201f53c() == 2) {
+    if (Scene_GetCurrentId() == 2) {
         if (func_0201f568() != 0) {
             if (data_02130174.f28 == 0) {
                 return 1;

@@ -22,7 +22,7 @@ extern u8 data_02123dd8[];
 extern const s16 data_021189e8[];
 extern u32 func_0200a5ec(void);
 extern Ch *NNS_FndGetNextListObject(void *list, Ch *prev);
-extern u32 func_0200a310(u32 a);
+extern u32 SND_IsFinishedCommandTag(u32 a);
 extern void func_0201bac0(Ch *c);
 extern void func_0201d5ec(void *p);
 extern s32 func_0201d5b8(void *p);
@@ -47,7 +47,7 @@ void func_0201b63c(void)
     do {
         next = NNS_FndGetNextListObject(data_02123dd8, c);
         if (c->f2d == 0) {
-            if (func_0200a310(c->f30) != 0) {
+            if (SND_IsFinishedCommandTag(c->f30) != 0) {
                 c->f2d = 1;
             }
         }

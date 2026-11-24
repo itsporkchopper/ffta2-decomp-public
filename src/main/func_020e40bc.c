@@ -10,7 +10,7 @@ extern u32 func_020b4de8(void *, u32, s32);
 extern u32 func_020b4db4(void *, u32, s32);
 extern void func_020b4d90(void *);
 extern void MI_CpuFill8(void *, s32, s32);
-extern s32 func_02084a98(u32);
+extern s32 MsgGroup_GetLoadState(u32);
 extern void Msg_LoadGroup(u32, u32, s32);
 extern s32 func_020caed0(u32);
 extern void func_020cad6c(u32, s32);
@@ -20,10 +20,10 @@ extern void func_02099e50(u32, u32);
 extern u32 func_0201d63c(void);
 extern u32 func_0201d65c(void);
 extern void OS_SPrintf(void *, u32, u32);
-extern u32 func_0201fe38(void *);
-extern s32 func_0201fea0(u32);
+extern u32 FileEntry_Open(void *);
+extern s32 FileEntry_GetSize(u32);
 extern u32 Mem_AllocFromHeap(u32, s32, s32, s32);
-extern void func_0201ff60(u32, u32, s32);
+extern void FileEntry_StartRead(u32, u32, s32);
 extern u32 func_0201fce4(u32, void *, u32, s32);
 extern u32 func_02098ea4(u32);
 extern s32 func_020a2aac(u32);
@@ -146,7 +146,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
                 o->b85++;
                 break;
             case 3: {
-                s32 r = func_02084a98(r6->f4);
+                s32 r = MsgGroup_GetLoadState(r6->f4);
                 switch (r) {
                 case 0: {
                     n = r6->b1;
@@ -202,12 +202,12 @@ s32 func_020e40bc(O *op, u32 *mp) {
                 if ((u32)x8 < 3) {
                     if (data_021316c0[x8] == 0) {
                         OS_SPrintf(buf98, *(u32 *)(data_0211e0f4 + 4 + x8 * 4), func_0201d63c());
-                        q->fc = func_0201fe38(buf98);
-                        x9 = func_0201fea0(q->fc);
+                        q->fc = FileEntry_Open(buf98);
+                        x9 = FileEntry_GetSize(q->fc);
                         n = r6->b1;
                         if (n == 0xff) n = 6;
                         data_021316c0[x8] = Mem_AllocFromHeap(n, x9 >= 0 ? x9 : -x9, 5, 1);
-                        func_0201ff60(q->fc, data_021316c0[x8], x9);
+                        FileEntry_StartRead(q->fc, data_021316c0[x8], x9);
                         data_021316b4[0] |= 1 << x8;
                         q->state = 2;
                     } else {
@@ -237,11 +237,11 @@ s32 func_020e40bc(O *op, u32 *mp) {
                         break;
                     }
                     q->fc = func_0201fce4(r5, nm, x9, 1);
-                    x9 = func_0201fea0(q->fc);
+                    x9 = FileEntry_GetSize(q->fc);
                     n = r6->b1;
                     if (n == 0xff) n = 6;
                     q->f8 = Mem_AllocFromHeap(n, x9 >= 0 ? x9 : -x9, 5, 1);
-                    func_0201ff60(q->fc, q->f8, x9);
+                    FileEntry_StartRead(q->fc, q->f8, x9);
                     q->state = 2;
                 }
                 o->b85++;
@@ -250,12 +250,12 @@ s32 func_020e40bc(O *op, u32 *mp) {
             case 7: {
                 u32 nm = q->f4;
                 OS_SPrintf(buf18, nm, func_0201d65c());
-                q->fc = func_0201fe38(buf18);
-                x8 = func_0201fea0(q->fc);
+                q->fc = FileEntry_Open(buf18);
+                x8 = FileEntry_GetSize(q->fc);
                 n = r6->b1;
                 if (n == 0xff) n = 5;
                 q->f8 = Mem_AllocFromHeap(n, x8 >= 0 ? x8 : -x8, 5, 1);
-                func_0201ff60(q->fc, q->f8, x8);
+                FileEntry_StartRead(q->fc, q->f8, x8);
                 q->state = 2;
                 o->b85++;
                 break;

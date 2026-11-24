@@ -9,7 +9,7 @@ typedef struct {
 } N;
 extern void func_02037298(N *);
 extern void MI_CpuCopy8(void *, void *, u32);
-extern void *func_02030214(u32, u32);
+extern void *Mem_AllocByCategory(u32, u32);
 
 #pragma opt_strength_reduction off
 u8 *func_020372e4(N *n, u8 *p) {
@@ -23,7 +23,7 @@ u8 *func_020372e4(N *n, u8 *p) {
         n->p18 = (E *)p;
         p += sz;
     } else {
-        n->p18 = func_02030214(sz, 0);
+        n->p18 = Mem_AllocByCategory(sz, 0);
         MI_CpuCopy8(p, n->p18, sz);
         p += sz;
     }

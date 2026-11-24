@@ -44,12 +44,12 @@ extern void func_02091a4c(s16, s16);
 extern void func_02096050(void);
 extern void func_0208580c(s32);
 extern void func_0209c6ec(void);
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern F *func_020bca7c(void);
 extern void func_0206d94c(s32);
 extern void func_02094458(u32, u32);
 extern s32 func_020643e8(u8 *);
-extern s32 func_020643cc(u8 *, u32);
+extern s32 UnitActor_IsQueueEmptyByUnit(u8 *, u32);
 extern void func_0206eb8c(u32);
 extern s32 func_0206da64(u32);
 extern void func_0206d9d4(u32);
@@ -194,7 +194,7 @@ void func_020992b4(A *a)
         t->fd = 1;
         return;
     case 25:
-        if (func_020672ec() != 0) {
+        if (Battle_GetContext() != 0) {
             t->fd = 1;
             return;
         }
@@ -211,11 +211,11 @@ void func_020992b4(A *a)
         return;
     case 28:
         if (((volatile T *)t)->f8 == 0) {
-            if (func_020672ec() == 0) r = 1;
-            else r = func_020643e8(func_020672ec() + 0x1b8 + 0x9c00);
+            if (Battle_GetContext() == 0) r = 1;
+            else r = func_020643e8(Battle_GetContext() + 0x1b8 + 0x9c00);
             if (r != 0) t->fd = 1;
         } else {
-            if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, t->f8) == 0) return;
+            if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, t->f8) == 0) return;
             if (t->fc == 2) func_0206eb8c(t->f8);
             t->fd = 1;
         }

@@ -11,7 +11,7 @@ typedef struct {
 } decimal;
 
 extern void __str2dec(decimal *, const char *, s16);
-extern void func_020171f4(decimal *, const decimal *, const decimal *);
+extern void MslDecimal_MultiplySignificands(decimal *, const decimal *, const decimal *);
 extern const char data_0211bd30[];
 extern const char data_0211bd60[];
 extern const char data_0211bd88[];
@@ -105,7 +105,7 @@ void func_02017414(decimal *result, s32 n)
         return;
     default:
         func_02017414(&d1, (s32)(n + ((n & 0x80000000) >> 31)) >> 1);
-        func_020171f4(result, &d1, &d1);
+        MslDecimal_MultiplySignificands(result, &d1, &d1);
         if (n & 1) {
             d2 = *result;
             if (n > 0) {
@@ -113,7 +113,7 @@ void func_02017414(decimal *result, s32 n)
             } else {
                 __str2dec(&d1, data_0211bddc, -1);
             }
-            func_020171f4(result, &d2, &d1);
+            MslDecimal_MultiplySignificands(result, &d2, &d1);
         }
         return;
     }

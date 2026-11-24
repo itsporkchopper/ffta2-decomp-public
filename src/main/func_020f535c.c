@@ -6,7 +6,7 @@ extern s16 data_0211e482[];
 extern struct { u8 n; u8 p[11]; } data_02131b60;
 extern u16 data_02131b6c[];
 extern u8 data_02131b78[];
-extern u8 *func_02083330(void);
+extern u8 *SaveData_GetMainBlock(void);
 extern void *func_020caed0(s32 n);
 extern void func_020f4334(u32 id, u32 v);
 extern void func_020f52e8(void);
@@ -18,7 +18,7 @@ extern void func_020f62d4(void);
 void func_020f535c(void)
 {
     u32 i;
-    u8 *p = func_02083330() + 0x390 + 0x3000;
+    u8 *p = SaveData_GetMainBlock() + 0x390 + 0x3000;
     u32 z;
     if (func_020caed0(11) == 0) return;
     i = 0;

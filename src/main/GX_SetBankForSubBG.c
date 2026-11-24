@@ -1,6 +1,6 @@
 #include "types.h"
 extern u16 gGXState[];
-extern void func_02003690(u32);
+extern void GX_VRAMCNT_SetLCDC_(u32);
 void GX_SetBankForSubBG(s32 m) {
     gGXState[0] = ~m & (gGXState[0] | gGXState[9]);
     gGXState[9] = m;
@@ -22,5 +22,5 @@ L180:
 L80:
     *(vu8 *)0x04000248 = 0x81;
 end:
-    func_02003690(gGXState[0]);
+    GX_VRAMCNT_SetLCDC_(gGXState[0]);
 }

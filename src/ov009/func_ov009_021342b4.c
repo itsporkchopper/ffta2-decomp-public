@@ -38,7 +38,7 @@ extern s32 func_0210d674(void *e, s32 a);
 extern s32 func_0210d93c(C *c, s32 x, void *p, void *q);
 extern s32 func_0210d828(C *c, void *e, s32 n, void *p);
 extern void func_0210dd04(C *c, u32 a);
-extern void *func_02083330(void);
+extern void *SaveData_GetMainBlock(void);
 extern void MI_CpuCopy8(void *dst, void *src, u32 n);
 extern void func_ov009_02134248(void);
 extern s32 func_02093c6c(s32 a);
@@ -98,7 +98,7 @@ u32 func_ov009_021342b4(C *c)
             func_ov009_02134168(c, &local, idx, y == 1);
             continue;
         }
-        MI_CpuCopy8((u8 *)data_ov009_02134e68 + 8, func_02083330(), 0x3400);
+        MI_CpuCopy8((u8 *)data_ov009_02134e68 + 8, SaveData_GetMainBlock(), 0x3400);
         func_ov009_02134248();
         c->cb(0x1e);
         data_ov009_02134e60 = e->s[x].b[0x52];

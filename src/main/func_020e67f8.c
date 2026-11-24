@@ -43,7 +43,7 @@ extern T *func_020a370c(char *k);
 extern s32 func_020a37dc(T *t, s32 i);
 extern Q *func_020a38e8(T *t, s32 i);
 extern s32 func_020f97d8(void);
-extern s32 func_0208f048(void);
+extern s32 Map_IsInitialized(void);
 extern s32 func_0208fac0(s16 *a, s16 *b);
 extern s32 func_020e6e58(u32 id, u32 f4);
 extern u8 func_020e65ec(u32 id);
@@ -110,7 +110,7 @@ void func_020e67f8(void)
     if (data_021316ec.b1b1 <= 1) {
         return;
     }
-    if (func_0208f048() != 0) {
+    if (Map_IsInitialized() != 0) {
         func_0208fac0(&sx, &sy);
     }
     REG(0x40004a8) = (c >> 3) | (p6 << 26) | 0x40000000 | (a << 20) | (b << 23) | 0x20000000;

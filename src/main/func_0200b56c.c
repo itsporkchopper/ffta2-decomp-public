@@ -20,7 +20,7 @@ struct F {
 };
 extern u8 data_0211b99c[];
 extern void FS_InitFile(F *);
-extern void func_0200b138(F *, u32);
+extern void FSi_SeekDirDirect(F *, u32);
 extern s32 FSi_TranslateCommand(F *, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
 static inline BOOL fl(F *o, u32 m) { switch (o->flags & m) { default: return 1; case 0: return 0; } }
@@ -52,7 +52,7 @@ s32 func_0200b56c(F *o) {
             cnt = 0;
             h = 0x10000;
             do {
-                func_0200b138(&l, i);
+                FSi_SeekDirDirect(&l, i);
                 if (i == 0) cnt = l.w2c;
                 l.w30 = (u8 *)&l.d;
                 l.w34 = 1;
@@ -84,9 +84,9 @@ s32 func_0200b56c(F *o) {
         if (key != 0x10000) r8 += l.d.f10;
         r7 = h;
         if (h != 0) {
-            func_0200b138(&l, h);
+            FSi_SeekDirDirect(&l, h);
             do {
-                func_0200b138(&l, l.w2c);
+                FSi_SeekDirDirect(&l, l.w2c);
                 l.w30 = (u8 *)&l.d;
                 l.w34 = 1;
                 if (FSi_TranslateCommand(&l, 3) == 0) {
@@ -117,7 +117,7 @@ s32 func_0200b56c(F *o) {
     }
     MI_CpuCopy8(p, buf, sz);
     MI_CpuCopy8(data_0211b99c, buf + (off + sz), 2);
-    func_0200b138(&l, h);
+    FSi_SeekDirDirect(&l, h);
     if (key != 0x10000) {
         u32 n;
         l.w30 = (u8 *)&l.d;
@@ -137,7 +137,7 @@ s32 func_0200b56c(F *o) {
     }
     if (h != 0) {
         do {
-            func_0200b138(&l, l.w2c);
+            FSi_SeekDirDirect(&l, l.w2c);
             l.w30 = (u8 *)&l.d;
             l.w34 = 0;
             buf[r4 - 1] = 0x2f;

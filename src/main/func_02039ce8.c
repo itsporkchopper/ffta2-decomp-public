@@ -17,7 +17,7 @@ extern void *func_02030338(s32, s32);
 extern void func_0203a21c(void *, void *, s32, s32);
 extern s32 func_0203a254(void *, s32);
 extern void func_0203a24c(void *);
-extern void func_02030454(void *);
+extern void Mem_FreeAny(void *);
 
 void func_02039ce8(O *o, void *p, s32 r)
 {
@@ -37,7 +37,7 @@ body:
         if (func_0203a254(o->a[i], i) == 0) {
             if (o->a[i] != 0) {
                 func_0203a24c(o->a[i]);
-                func_02030454(o->a[i]);
+                Mem_FreeAny(o->a[i]);
                 o->a[i] = 0;
             }
             o->f6e++;

@@ -1,7 +1,7 @@
 #include "types.h"
 extern u16 gGXState;
-extern void func_02003690(u32);
+extern void GX_VRAMCNT_SetLCDC_(u32);
 void GX_SetBankForLCDC(u32 m) {
     gGXState |= m;
-    func_02003690(m);
+    GX_VRAMCNT_SetLCDC_(m);
 }

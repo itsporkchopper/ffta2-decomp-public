@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 *p; u8 f4; } G;
-extern G data_02129a74;
-extern u8 *func_020672ec(void);
+extern G gBattleControl;
+extern u8 *Battle_GetContext(void);
 extern void func_020c2e84(void);
 extern void Mem_Free(void *p);
 extern void func_02047f38(void);
@@ -15,14 +15,14 @@ extern void func_02070174(void *p);
 extern void func_0206ef60(void);
 extern void func_0206ed84(void);
 extern void func_0206dbec(void);
-#define F(o) (*(u32 *)(data_02129a74.p + (o)))
+#define F(o) (*(u32 *)(gBattleControl.p + (o)))
 void func_0206f810(void)
 {
     func_020c2e84();
-    if (data_02129a74.p != 0) {
+    if (gBattleControl.p != 0) {
         if (F(0xc940) != 0) {
-            Mem_Free((void *)*(u32 *)(func_020672ec() + 0xc940));
-            *(u32 *)(func_020672ec() + 0xc940) = 0;
+            Mem_Free((void *)*(u32 *)(Battle_GetContext() + 0xc940));
+            *(u32 *)(Battle_GetContext() + 0xc940) = 0;
         }
         if (F(0xc920) != 0) {
             func_02047f38();
@@ -33,16 +33,16 @@ void func_0206f810(void)
         if (F(0xc910) != 0) {
             Mem_Free(func_0203a800());
         }
-        func_02057d50(data_02129a74.p + 0x9db8);
-        func_0203db14(data_02129a74.p + 0x3dec);
-        func_0203cb3c(data_02129a74.p);
+        func_02057d50(gBattleControl.p + 0x9db8);
+        func_0203db14(gBattleControl.p + 0x3dec);
+        func_0203cb3c(gBattleControl.p);
         func_020924d0();
-        func_02070174(data_02129a74.p + 0xc46c);
+        func_02070174(gBattleControl.p + 0xc46c);
         func_0206ef60();
         func_0206ed84();
         func_0206dbec();
-        Mem_Free(data_02129a74.p);
+        Mem_Free(gBattleControl.p);
     }
-    data_02129a74.p = 0;
-    data_02129a74.f4 = 0;
+    gBattleControl.p = 0;
+    gBattleControl.f4 = 0;
 }

@@ -77,7 +77,7 @@ src/itcm/func_01ff8530.c:
     complete
     .text       start:0x01ff8530 end:0x01ff8554
 
-src/itcm/func_01ff8480.c:
+src/itcm/MIi_DmaSetParams.c:
     complete
     .text       start:0x01ff8480 end:0x01ff84c0
 
@@ -85,7 +85,7 @@ src/itcm/func_01ff97b4.c:
     complete
     .text       start:0x01ff97b4 end:0x01ff9808
 
-src/itcm/func_01ff84c0.c:
+src/itcm/MIi_DmaSetParams_wait.c:
     complete
     .text       start:0x01ff84c0 end:0x01ff8530
 

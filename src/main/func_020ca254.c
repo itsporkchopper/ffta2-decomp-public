@@ -9,8 +9,8 @@ extern void *func_0205ea6c(void *, s32);
 extern s32 func_0205d368(void *, s32, s32, s32);
 extern s32 func_020c5758(A *, void *, s32, s32, s32, s32, s32);
 extern u32 func_020b5424(void *, s32);
-extern u8 *func_020672ec(void);
-extern void *func_0205d828(void *, void *);
+extern u8 *Battle_GetContext(void);
+extern void *UnitActor_FindByUnit(void *, void *);
 extern s32 func_02045f50(void *, void *, void *, s32, s32, s32, s32, s32, s32);
 extern s32 func_020c09ec(void *, u32, u32, u32);
 
@@ -40,7 +40,7 @@ s32 func_020ca254(A *a, s32 b, s32 c, s32 d, s32 e)
     if (n == 0) return 0;
     q = p + n;
     h = (u16)func_020b5424(a->p, 0x34);
-    w = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, a->p);
+    w = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a->p);
     i = 0;
     goto icond;
 ibody:

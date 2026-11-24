@@ -7,12 +7,12 @@ typedef struct S {
 } S;
 typedef struct T2 { u32 w[4]; } T2;
 
-extern void func_02084e74(u16 a, T2 *o);
+extern void Msg_CopyRecord(u16 a, T2 *o);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_02054da8(S *s, T2 *t);
 extern void func_0205370c(void);
-extern u32 func_0205355c(u32 h);
-extern void func_0205373c(u32 h);
+extern u32 Obj_GetStateById(u32 h);
+extern void Obj_RequestCloseById(u32 h);
 extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
@@ -31,7 +31,7 @@ void func_0201e698(T *t, u32 a, u32 b, u32 c, s32 d, u32 e, u32 f)
     if (d > 0) {
         t->f0c(d);
     }
-    func_02084e74(a, &t2);
+    Msg_CopyRecord(a, &t2);
     MI_CpuFill8(&s, 0, 0x24);
     s.f1c = 1;
     s.fc = 0;
@@ -55,7 +55,7 @@ void func_0201e698(T *t, u32 a, u32 b, u32 c, s32 d, u32 e, u32 f)
     func_0205370c();
     if (q == 0) {
         for (;;) {
-            if (func_0205355c(h) == 2) break;
+            if (Obj_GetStateById(h) == 2) break;
             t->f0c(1);
         }
         for (;;) {
@@ -68,7 +68,7 @@ void func_0201e698(T *t, u32 a, u32 b, u32 c, s32 d, u32 e, u32 f)
             if ((r10 & 3) != 0) break;
             t->f0c(1);
         }
-        func_0205373c(h);
+        Obj_RequestCloseById(h);
     }
     func_0201e80c(t, &h, 1);
 }

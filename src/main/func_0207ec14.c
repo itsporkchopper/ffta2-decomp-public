@@ -35,7 +35,7 @@ typedef struct { u8 pad[8]; u8 pad2[0x200]; u32 f208; u8 pad3[0xc4]; P *f2d0; } 
 
 extern const char data_0211c940[], data_0211c948[], data_0211c94c[], data_0211c954[], data_0211c958[], data_0211c960[], data_0211c964[];
 extern s32 func_01ff9218();
-extern u8 *func_020672ec(void);
+extern u8 *Battle_GetContext(void);
 extern void func_0207db8c(Z_ *a, u32 b, u32 c, u32 d);
 extern u32 func_020b4e18(u32 a, u32 b);
 extern u32 func_0207eb6c(S *s, W *w);
@@ -50,7 +50,7 @@ extern s32 func_02048b50(u32 a);
 extern s32 func_02048a3c(u32 a);
 extern void func_02024750(u32 a, u32 b, u32 c, u8 *d, u32 e, u32 f);
 extern void func_0206e6ac(u32 a, u32 b, u32 c, u32 d, u32 e);
-extern s32 func_020643cc(u8 *a, u32 b);
+extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, u32 b);
 extern s32 func_020da5b8(S *s, u32 m);
 
 s32 func_0207ec14(S *self, u32 msg)
@@ -163,7 +163,7 @@ s32 func_0207ec14(S *self, u32 msg)
             body:
             p->f0->fc(1);
             wt:
-            if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, y->f0->f38) == 0) goto body;
+            if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, y->f0->f38) == 0) goto body;
             break;
         case 0:
             break;

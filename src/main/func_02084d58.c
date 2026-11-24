@@ -1,7 +1,7 @@
 #include "types.h"
-extern s32 func_0204a954();
+extern s32 Text_IsControlCode();
 extern void func_0204a9a0();
-extern s32 func_0204a984();
+extern s32 Text_GetControlCode();
 extern s32 func_02085318();
 u32 func_02084d58(u32 n, u8 *s)
 {
@@ -15,12 +15,12 @@ body:
         if (max < cur) max = cur;
         goto end;
     }
-    if (func_0204a954() == 0) {
+    if (Text_IsControlCode() == 0) {
         cur = (u8)(cur + func_02085318(s + i, z3));
         goto next2;
     }
     func_0204a9a0(s + i);
-    switch (func_0204a984(s[i])) {
+    switch (Text_GetControlCode(s[i])) {
     case 0:
     case 1:
         if (max < cur) max = cur;

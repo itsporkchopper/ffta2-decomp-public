@@ -3,8 +3,8 @@ typedef struct { u8 pad[0x14]; u16 x, y, z; } L;
 typedef struct { u8 pad[0x70]; L *f70; } O;
 extern const char data_0211dbf4[];
 extern void func_01ff9218(void *, const char *, ...);
-extern u8 *func_020672ec(void);
-extern O *func_0205d828(void *, s32);
+extern u8 *Battle_GetContext(void);
+extern O *UnitActor_FindByUnit(void *, s32);
 extern void func_0205da24(O *, s16 *, s16 *, s16 *);
 #pragma opt_propagation off
 s32 func_020d7938(void *self)
@@ -14,7 +14,7 @@ s32 func_020d7938(void *self)
     O *o;
     L *l;
     func_01ff9218(self, data_0211dbf4, &a, &b, &c, &d);
-    o = func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, a);
+    o = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
     l = o->f70;
     if (l == 0) {
         func_0205da24(o, &p[0], &p[1], &p[2]);

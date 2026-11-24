@@ -10,29 +10,29 @@ typedef struct {
     void *f3c;
 } Obj;
 
-extern void func_02030454(void *);
+extern void Mem_FreeAny(void *);
 
 void func_02022494(Obj *o)
 {
     o->f28 = 0;
     if (o->f2c != 0) {
-        func_02030454(o->f2c);
+        Mem_FreeAny(o->f2c);
         o->f2c = 0;
     }
     if (o->f30 != 0) {
-        func_02030454(o->f30);
+        Mem_FreeAny(o->f30);
         o->f30 = 0;
     }
     if (o->f34 != 0) {
-        func_02030454(o->f34);
+        Mem_FreeAny(o->f34);
         o->f34 = 0;
     }
     if (o->f38 != 0) {
-        func_02030454(o->f38);
+        Mem_FreeAny(o->f38);
         o->f38 = 0;
     }
     if (o->f3c != 0) {
-        func_02030454(o->f3c);
+        Mem_FreeAny(o->f3c);
         o->f3c = 0;
     }
 }

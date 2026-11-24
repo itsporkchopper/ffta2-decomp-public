@@ -6,7 +6,7 @@ extern void func_0203728c(N *);
 extern void func_02040c0c(N *);
 extern void func_02041a5c(N *);
 extern void func_020e8508(N *);
-extern void func_02030454(N *);
+extern void Mem_FreeAny(N *);
 
 void func_02036b48(N *n) {
     switch (n->t) {
@@ -20,5 +20,5 @@ void func_02036b48(N *n) {
     case 0x53: case 0x55: case 0x57: case 0x5a: break;
     default: return;
     }
-    func_02030454(n);
+    Mem_FreeAny(n);
 }

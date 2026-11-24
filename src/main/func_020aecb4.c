@@ -10,7 +10,7 @@ extern struct { u32 pad[7]; u32 f1c; } data_02130174x;
 extern u32 data_02130174[];
 extern void func_020adc24(void);
 extern void func_020ada80(void);
-extern void func_020883f4(s32, s32, s32);
+extern void Bg_SetSubScroll(s32, s32, s32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_02098690(u32 *);
 extern void Msg_GetString(u32, u32 *, u32 *);
@@ -59,7 +59,7 @@ void func_020aecb4(Ctx *c)
     r5 = 0x1800;
     func_020adc24();
     func_020ada80();
-    func_020883f4(3, r6, 0xc0);
+    Bg_SetSubScroll(3, r6, 0xc0);
     MI_CpuFill8(&A, r6, 0x28);
     A.f18 = 1;
     A.f10 = 0;
@@ -81,7 +81,7 @@ void func_020aecb4(Ctx *c)
     A.f18 = 3;
     A.f1c = 0;
     h = func_02056fb4(&A);
-    func_020883f4(2, 0, 0xc0);
+    Bg_SetSubScroll(2, 0, 0xc0);
     r8 = G2S_GetBG0CharPtr();
     MI_CpuCopy8(r8, G2S_GetBG2CharPtr(), 0x8000);
     MI_CpuFill8(B, 0, 0x28);
@@ -122,17 +122,17 @@ loop:
     if (r6 > 3) goto fin;
     r5 = (s32)(((s64)r5 * -1266 + 0x800) >> 12);
     r4 = 0;
-    func_020883f4(2, r4, r4);
-    func_020883f4(3, r4, r4);
+    Bg_SetSubScroll(2, r4, r4);
+    Bg_SetSubScroll(3, r4, r4);
     goto step;
 fin:
-    func_020883f4(2, 0, 0);
-    func_020883f4(3, 0, 0);
+    Bg_SetSubScroll(2, 0, 0);
+    Bg_SetSubScroll(3, 0, 0);
     goto after;
 step:
     i = r4 >> 12;
-    func_020883f4(2, 0, i);
-    func_020883f4(3, 0, i);
+    Bg_SetSubScroll(2, 0, i);
+    Bg_SetSubScroll(3, 0, i);
     c->f0c(1);
     goto loop;
 after:
@@ -165,7 +165,7 @@ after:
     MI_CpuCopy8(r4, G2S_GetBG0ScrPtr(), 0x800);
     func_021025a8(B, 2, 1);
     MI_CpuFill8((void *)G2S_GetBG2CharPtr(), 0, 0x8000);
-    func_020883f4(2, -4, 0);
+    Bg_SetSubScroll(2, -4, 0);
     c->f0c(1);
     {
         vu16 *p = (vu16 *)0x400100a;
