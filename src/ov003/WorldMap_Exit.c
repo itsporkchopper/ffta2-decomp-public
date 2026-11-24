@@ -54,7 +54,7 @@ extern void UiTexture_Release(void *);
 extern void Mem_Free(void *);
 extern void func_020e0f6c(void);
 extern s32 func_020b204c(s32);
-extern void func_ov003_021377d0(void);
+extern void WorldMap_ReleaseListedEffects(void);
 extern void Task_Kill(void *);
 extern void EventScript_DestroyQueueTask(void);
 extern void func_ov003_021337b4(void);
@@ -65,7 +65,7 @@ extern void func_020a2c4c(void);
 extern void func_020a3cb8(void);
 extern void func_020b1950(void);
 extern void SystemData_FreeTable(s32);
-extern void func_ov003_02136d40(Self *, s32);
+extern void WorldMap_FadeOutAndUnloadMusic(Self *, s32);
 extern void GraphicsHeap_Shutdown(void);
 
 void WorldMap_Exit(Self *self)
@@ -101,7 +101,7 @@ void WorldMap_Exit(Self *self)
         if (func_020b204c(r6) != 0) break;
         self->wait(r5);
     }
-    func_ov003_021377d0();
+    WorldMap_ReleaseListedEffects();
     self->wait(2);
     Task_Kill(gWorldMap->f190);
     Task_Kill(gWorldMap->f194);
@@ -136,7 +136,7 @@ void WorldMap_Exit(Self *self)
     if (gWorldMap->fe4 != 0) {
         Mem_Free(gWorldMap->fe4);
     }
-    func_ov003_02136d40(self, 0x10);
+    WorldMap_FadeOutAndUnloadMusic(self, 0x10);
     Mem_Free(gWorldMap);
     gWorldMap = 0;
     GraphicsHeap_Shutdown();

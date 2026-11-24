@@ -49,8 +49,8 @@ extern s8 data_021318a6;
 
 extern u8 *func_020e89a0(void);
 extern void func_ov004_02136d70(C *);
-extern void func_ov004_021335fc(void);
-extern s32 func_ov004_0213364c(void);
+extern void Auction_CreateSpriteSystem(void);
+extern s32 Auction_IsSpriteSystemReady(void);
 extern u8 *SaveData_GetMainBlock(void);
 extern u8 *Task_Create(s32, void *, s32, s32);
 extern void func_ov004_0213a2c4(void);
@@ -100,7 +100,7 @@ extern void func_ov004_0213a7ac(C *);
 extern void func_ov004_0213a964(C *);
 extern s32 func_ov004_0213cf50(void);
 extern s32 func_ov004_0213cb64(C *, u32);
-extern void func_ov004_0213d264(void);
+extern void Auction_UnregisterInputHitRects(void);
 extern s32 func_020e8b6c(void);
 extern void func_ov004_0213a468(C *);
 extern void func_ov004_02137d90(void);
@@ -116,7 +116,7 @@ extern s32 func_020d3a5c(void);
 extern s32 func_020ef450(void);
 extern void SaveData_SetByteVariable(s32, s32);
 extern void SaveData_SetFlag(s32, s32);
-extern void func_ov004_02133668(void);
+extern void Auction_DestroySpriteSystem(void);
 extern void func_ov004_021377fc(C *);
 
 #define DD (gAuction.d)
@@ -140,13 +140,13 @@ void Auction_Main(C *a)
     g = func_020e89a0();
     func_ov004_02136d70(a);
     data_021318a6 = DD->sa[DD->k];
-    func_ov004_021335fc();
+    Auction_CreateSpriteSystem();
     i = 1;
     goto wa;
 wa1:
     a->cb(i);
 wa:
-    if (func_ov004_0213364c() == 0) goto wa1;
+    if (Auction_IsSpriteSystemReady() == 0) goto wa1;
     p10 = &DD->pair[0].a;
     {
         u32 n;
@@ -300,7 +300,7 @@ w5:
     }
     if (DD->cur + 1 != DD->lim) {
         if (func_ov004_0213cb64(a, keys) != 0) {
-            func_ov004_0213d264();
+            Auction_UnregisterInputHitRects();
             goto after;
         }
     }
@@ -339,7 +339,7 @@ c7:
             SndPlayer_FadeVolume(s8v, 0x3c, 0x32);
             a->cb(0x3c);
         }
-        func_ov004_0213d264();
+        Auction_UnregisterInputHitRects();
         Auction_PlaySound(0x801d);
         a->cb(0x18);
         r4 = Task_Create(6, func_ov004_0213d064, 0x400, a->x);
@@ -397,7 +397,7 @@ c10:
     if (DD->sa[DD->k] != 0) goto top;
 end:
     REG &= ~0x8000;
-    func_ov004_0213d264();
+    Auction_UnregisterInputHitRects();
     Task_Kill(h14);
     func_ov004_0213c4cc(a);
     if (func_020d3a5c() == 0x172) {
@@ -406,6 +406,6 @@ end:
     SaveData_SetFlag(0x3a, 1);
     SaveData_SetFlag(0x711, 1);
     SaveData_SetFlag(0x4a, 1);
-    func_ov004_02133668();
+    Auction_DestroySpriteSystem();
     func_ov004_021377fc(a);
 }

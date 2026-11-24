@@ -4,30 +4,30 @@ typedef struct B { u8 type; u8 pad[0x1d3]; struct B *next; struct B *prev; } B;
 extern B *gEfxInstancesByType[4];
 extern void Efx_DestroyInstance(B *n);
 
-void Efx_ReleaseInstance(B *a)
+void Efx_ReleaseInstance(B *instanceToRelease)
 {
-    B *n;
-    B *nx;
-    u8 t;
-    if (a == 0) return;
-    t = a->type;
-    n = gEfxInstancesByType[t];
+    B *instance;
+    B *nextInstance;
+    u8 typeIndex;
+    if (instanceToRelease == 0) return;
+    typeIndex = instanceToRelease->type;
+    instance = gEfxInstancesByType[typeIndex];
     goto test;
 body:
-    nx = n->next;
-    if (n == a) {
-        if (n->prev == 0) {
-            gEfxInstancesByType[t] = nx;
+    nextInstance = instance->next;
+    if (instance == instanceToRelease) {
+        if (instance->prev == 0) {
+            gEfxInstancesByType[typeIndex] = nextInstance;
         } else {
-            n->prev->next = nx;
+            instance->prev->next = nextInstance;
         }
-        if (n->next != 0) {
-            n->next->prev = n->prev;
+        if (instance->next != 0) {
+            instance->next->prev = instance->prev;
         }
-        Efx_DestroyInstance(n);
+        Efx_DestroyInstance(instance);
         return;
     }
-    n = nx;
+    instance = nextInstance;
 test:
-    if (n != 0) goto body;
+    if (instance != 0) goto body;
 }

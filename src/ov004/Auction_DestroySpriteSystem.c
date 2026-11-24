@@ -2,12 +2,12 @@
 typedef struct Node Node;
 struct Node { Node *next; };
 extern u8 *data_ov004_0213e0c0;
-extern void func_ov004_021337f0(Node *n);
+extern void Auction_ReleaseSpriteContext(Node *n);
 extern void SpriteAnim_FreeManager(u8 *a);
 extern void SpriteResource_FreeCache(u8 *a);
 extern void Task_Kill(u32 a);
 extern void Mem_Free(u8 *a);
-void func_ov004_02133668(void) {
+void Auction_DestroySpriteSystem(void) {
     Node *n;
     Node *next;
     if (data_ov004_0213e0c0 == 0) return;
@@ -15,7 +15,7 @@ void func_ov004_02133668(void) {
     goto cond;
 body:
     next = n->next;
-    func_ov004_021337f0(n);
+    Auction_ReleaseSpriteContext(n);
     n = next;
 cond:
     if (n != 0) goto body;

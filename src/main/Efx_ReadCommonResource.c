@@ -5,28 +5,28 @@ extern u32 func_0201d65c(void);
 extern u32 FileEntry_Open(const char *s);
 extern void FileEntry_ReadBlocking(u32 a, u32 b, u32 c);
 extern void FileEntry_Close(u32 a);
-void Efx_ReadCommonResource(u32 k, u32 x, u32 b, u32 c)
+void Efx_ReadCommonResource(u32 resourceKind, u32 x, u32 sizeBytes, u32 buffer)
 {
-    char buf[64];
-    u32 r;
-    switch (k) {
+    char path[64];
+    u32 fileEntry;
+    switch (resourceKind) {
     case 0:
-        r = FileEntry_Open(data_0211c2b8);
+        fileEntry = FileEntry_Open(data_0211c2b8);
         break;
     case 4:
-        OS_SPrintf(buf, data_0211c2d0, func_0201d65c());
-        r = FileEntry_Open(buf);
+        OS_SPrintf(path, data_0211c2d0, func_0201d65c());
+        fileEntry = FileEntry_Open(path);
         break;
     case 6:
-        OS_SPrintf(buf, data_0211c2f4, func_0201d65c());
-        r = FileEntry_Open(buf);
+        OS_SPrintf(path, data_0211c2f4, func_0201d65c());
+        fileEntry = FileEntry_Open(path);
         break;
     case 8:
         break;
     case 7:
-        r = FileEntry_Open(data_0211c318);
+        fileEntry = FileEntry_Open(data_0211c318);
         break;
     }
-    FileEntry_ReadBlocking(r, c, b);
-    FileEntry_Close(r);
+    FileEntry_ReadBlocking(fileEntry, buffer, sizeBytes);
+    FileEntry_Close(fileEntry);
 }

@@ -5,7 +5,7 @@ extern G *gWorldMap;
 extern void SndPlayer_FadeVolume(void *a, u32 b, u32 c);
 extern void SndPlayer_UnloadArchive(void *a);
 
-void func_ov003_02136d40(u32 *a, u32 b)
+void WorldMap_FadeOutAndUnloadMusic(u32 *a, u32 b)
 {
     if (gWorldMap->p8470 == 0) return;
     SndPlayer_FadeVolume(gWorldMap->p8470, b, 0);

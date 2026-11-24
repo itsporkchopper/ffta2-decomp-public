@@ -10,7 +10,7 @@ extern S *gWorldMap;
 extern const s8 data_ov003_0213ee2c[];
 extern s32 SaveData_GetByteVariable(u32 a);
 extern void func_ov003_0213dd74(void);
-extern void func_ov003_02134d80(void);
+extern void WorldMap_ClampScrollOffset(void);
 void func_ov003_0213e6a0(void)
 {
     s32 k = (SaveData_GetByteVariable(0x16) == 9) ? 10 : 9;
@@ -24,5 +24,5 @@ void func_ov003_0213e6a0(void)
     gWorldMap->ox = (t[v].x + 0x80) << 12;
     gWorldMap->oy = 0;
     func_ov003_0213dd74();
-    func_ov003_02134d80();
+    WorldMap_ClampScrollOffset();
 }

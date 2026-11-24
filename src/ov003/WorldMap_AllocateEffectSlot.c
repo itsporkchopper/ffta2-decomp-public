@@ -3,7 +3,7 @@
 #pragma opt_strength_reduction off
 extern u8 *gWorldMap;
 
-u8 *func_ov003_02137158(void)
+u8 *WorldMap_AllocateEffectSlot(void)
 {
     u8 *b;
     s32 i, off;

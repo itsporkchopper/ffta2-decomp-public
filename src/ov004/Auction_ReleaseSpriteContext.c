@@ -5,7 +5,7 @@ typedef struct { u8 pad0[8]; s32 used; u8 pad1[0x90 - 12]; Node *l90; Node *l94;
 extern u8 *data_ov004_0213e0c0;
 extern Node *List_Remove(Node *l, void *k);
 extern void SpriteAnim_Release(u8 *a, u8 *o);
-void func_ov004_021337f0(Elem *e) {
+void Auction_ReleaseSpriteContext(Elem *e) {
     Node *n;
     Node *next;
     e->used = e->used - 1;

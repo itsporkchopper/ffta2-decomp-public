@@ -16,28 +16,28 @@ extern void func_0202bbf4(void);
 extern void Efx_ReleaseInstancesByResourceGroup(A *n);
 extern void Mem_FreeAny(A *n);
 
-void Efx_ReleaseResourceGroup(A *n)
+void Efx_ReleaseResourceGroup(A *group)
 {
-    if (n == 0) return;
-    if (n->prev != 0) {
-        n->prev->next = n->next;
+    if (group == 0) return;
+    if (group->prev != 0) {
+        group->prev->next = group->next;
     } else {
-        gEfxResourceGroupsByType[n->type] = n->next;
+        gEfxResourceGroupsByType[group->type] = group->next;
     }
-    if (n->next != 0) {
-        n->next->prev = n->prev;
+    if (group->next != 0) {
+        group->next->prev = group->prev;
     }
-    gEfxCurrentResourceGroup = n;
-    data_02128f1c = (u8 *)n + 0x10;
+    gEfxCurrentResourceGroup = group;
+    data_02128f1c = (u8 *)group + 0x10;
     func_02036774();
-    data_02128f34 = (u8 *)n + 0x1c;
+    data_02128f34 = (u8 *)group + 0x1c;
     func_020388bc();
-    data_02128b64 = (u8 *)n + 0x220;
+    data_02128b64 = (u8 *)group + 0x220;
     func_02028df0();
-    data_02128b84 = (u8 *)n + 0x224;
+    data_02128b84 = (u8 *)group + 0x224;
     func_0202f3f4();
-    data_02128b74 = (u8 *)n + 0x228;
+    data_02128b74 = (u8 *)group + 0x228;
     func_0202bbf4();
-    Efx_ReleaseInstancesByResourceGroup(n);
-    Mem_FreeAny(n);
+    Efx_ReleaseInstancesByResourceGroup(group);
+    Mem_FreeAny(group);
 }

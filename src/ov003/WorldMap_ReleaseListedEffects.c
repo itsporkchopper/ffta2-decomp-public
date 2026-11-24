@@ -2,15 +2,15 @@
 
 typedef struct G { u8 pad[0x254]; u32 arr[32]; } G;
 extern G *gWorldMap;
-extern void func_ov003_021371ec(u32 p);
+extern void WorldMap_ReleaseEffectSlot(u32 p);
 
-void func_ov003_021377d0(void)
+void WorldMap_ReleaseListedEffects(void)
 {
     s32 i = 0;
     u32 z = 0;
     goto cond;
 body:
-    func_ov003_021371ec(gWorldMap->arr[i]);
+    WorldMap_ReleaseEffectSlot(gWorldMap->arr[i]);
     gWorldMap->arr[i] = z;
     i++;
 cond:

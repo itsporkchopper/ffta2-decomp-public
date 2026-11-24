@@ -1,6 +1,6 @@
 #include "types.h"
 #pragma opt_strength_reduction off
-u8 *func_ov004_02133704(u8 *a) {
+u8 *Auction_FindFreeSpriteContext(u8 *a) {
     u32 i = 0;
     goto cond;
 body:

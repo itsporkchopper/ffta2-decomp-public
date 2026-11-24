@@ -50,7 +50,7 @@ extern void func_020d0f0c(s32 a, s32 b);
 extern void Efx_RequestHandleRelease(s32 a);
 extern void WorldMap_PlaySound(s32 a);
 extern void func_ov003_02138864(s32 i);
-extern Obj *func_ov003_02137158(void);
+extern Obj *WorldMap_AllocateEffectSlot(void);
 
 #define EN(i) (gWorldMap->e + (i))
 #define FLG8391 (*(s8 *)((u8 *)gWorldMap + 0x8391))
@@ -147,7 +147,7 @@ void func_ov003_0213896c(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
         if (c == 0) return;
         func_ov003_02138864(i);
         {
-            Obj *o = func_ov003_02137158();
+            Obj *o = WorldMap_AllocateEffectSlot();
             gWorldMap->p[i] = o;
             o->f44 = 0x1000;
             o->s2 = 1;

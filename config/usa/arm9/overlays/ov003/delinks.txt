@@ -12,7 +12,7 @@ src/ov003/func_ov003_021337f4.c:
     complete
     .text       start:0x021337f4 end:0x0213380c
 
-src/ov003/func_ov003_021371ec.c:
+src/ov003/WorldMap_ReleaseEffectSlot.c:
     complete
     .text       start:0x021371ec end:0x02137208
 
@@ -40,11 +40,11 @@ src/ov003/func_ov003_02134a30.c:
     complete
     .text       start:0x02134a30 end:0x02134b0c
 
-src/ov003/func_ov003_021377d0.c:
+src/ov003/WorldMap_ReleaseListedEffects.c:
     complete
     .text       start:0x021377d0 end:0x02137820
 
-src/ov003/func_ov003_02136d40.c:
+src/ov003/WorldMap_FadeOutAndUnloadMusic.c:
     complete
     .text       start:0x02136d40 end:0x02136da8
 
@@ -56,7 +56,7 @@ src/ov003/func_ov003_02133824.c:
     complete
     .text       start:0x02133824 end:0x02133990
 
-src/ov003/func_ov003_02136da8.c:
+src/ov003/WorldMap_LoadAndStartMusic.c:
     complete
     .text       start:0x02136da8 end:0x02136e2c
 
@@ -68,7 +68,7 @@ src/ov003/func_ov003_02136254.c:
     complete
     .text       start:0x02136254 end:0x02136404
 
-src/ov003/func_ov003_02134d80.c:
+src/ov003/WorldMap_ClampScrollOffset.c:
     complete
     .text       start:0x02134d80 end:0x02134dfc
 
@@ -76,7 +76,7 @@ src/ov003/func_ov003_021365d4.c:
     complete
     .text       start:0x021365d4 end:0x0213673c
 
-src/ov003/func_ov003_02134dfc.c:
+src/ov003/WorldMap_StepScrollOffset.c:
     complete
     .text       start:0x02134dfc end:0x02134eb0
 
@@ -136,11 +136,11 @@ src/ov003/func_ov003_0213ec3c.c:
     complete
     .text       start:0x0213ec3c end:0x0213ec60
 
-src/ov003/func_ov003_0213ebdc.c:
+src/ov003/WorldMap_StartMusicChange.c:
     complete
     .text       start:0x0213ebdc end:0x0213ec1c
 
-src/ov003/func_ov003_0213eb88.c:
+src/ov003/WorldMap_ChangeMusicTask.c:
     complete
     .text       start:0x0213eb88 end:0x0213ebdc
 
@@ -292,7 +292,7 @@ src/ov003/WorldMap_Exit.c:
     complete
     .text       start:0x02136e2c end:0x02137158
 
-src/ov003/func_ov003_02137158.c:
+src/ov003/WorldMap_AllocateEffectSlot.c:
     complete
     .text       start:0x02137158 end:0x021371ec
 
@@ -336,7 +336,7 @@ src/ov003/func_ov003_0213cd84.c:
     complete
     .text       start:0x0213cd84 end:0x0213cf94
 
-src/ov003/func_ov003_0213ec1c.c:
+src/ov003/WorldMap_IsMusicChangeComplete.c:
     complete
     .text       start:0x0213ec1c end:0x0213ec3c
 
@@ -364,7 +364,7 @@ src/ov003/func_ov003_0213c898.c:
     complete
     .text       start:0x0213c898 end:0x0213c98c
 
-src/ov003/func_ov003_02134c18.c:
+src/ov003/WorldMap_GetScrollBounds.c:
     complete
     .text       start:0x02134c18 end:0x02134d80
 
@@ -444,11 +444,11 @@ src/ov003/func_ov003_0213ca88.c:
     complete
     .text       start:0x0213ca88 end:0x0213cd84
 
-src/ov003/func_ov003_021372b8.c:
+src/ov003/WorldMap_UpdateEffectTransformsAndTextPosition.c:
     complete
     .text       start:0x021372b8 end:0x02137538
 
-src/ov003/func_ov003_02134b0c.c:
+src/ov003/WorldMap_BlendPalette.c:
     complete
     .text       start:0x02134b0c end:0x02134bc0
 

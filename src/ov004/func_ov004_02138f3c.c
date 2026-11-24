@@ -8,10 +8,10 @@ typedef struct { u16 a; u16 b; u32 c; u32 h; } E;
 extern void func_ov004_02139fd8(void);
 extern int func_020e8b6c(void);
 extern int UnitData_GetProperty(int, int, int);
-extern u32 func_ov004_0213374c(u32, u32);
+extern u32 Auction_CreateSpriteContext(u32, u32);
 extern void func_ov004_0213398c(u32, int, int, int);
 extern void func_ov004_021338ec(u32, int, int, int, int);
-extern int func_ov004_02133978(u32);
+extern int Auction_IsSpriteCommandQueueEmpty(u32);
 
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
@@ -42,7 +42,7 @@ b1:
             rb = UnitData_GetProperty(0, rb, 0x55);
         }
     }
-    rb = func_ov004_0213374c((u16)rb, (u16)ra);
+    rb = Auction_CreateSpriteContext((u16)rb, (u16)ra);
     e[(u32)i].h = rb;
     func_ov004_0213398c(rb, (s16)y, 0x94, -100);
     func_ov004_021338ec(rb, q->a, 2, 0, 1);
@@ -55,7 +55,7 @@ c1:
         i = 1;
         goto c2;
 b2:
-        if (func_ov004_02133978(e[i].h) == 1) y++;
+        if (Auction_IsSpriteCommandQueueEmpty(e[i].h) == 1) y++;
         i++;
 c2:
         if (i < func_020e8b6c()) goto b2;

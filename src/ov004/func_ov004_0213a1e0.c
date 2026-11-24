@@ -15,8 +15,8 @@ typedef struct {
 } E;
 
 extern int func_020e8b6c(void);
-extern int func_ov004_02133978(s32);
-extern void func_ov004_021337f0(s32);
+extern int Auction_IsSpriteCommandQueueEmpty(s32);
+extern void Auction_ReleaseSpriteContext(s32);
 
 #pragma opt_strength_reduction off
 void func_ov004_0213a1e0(A *arg)
@@ -45,7 +45,7 @@ c1:
         goto c2;
 b2:
         if (*(s32 *)(q + i * 12) != 0) {
-            if (func_ov004_02133978(*(s32 *)(q + i * 12)) == 1) done++;
+            if (Auction_IsSpriteCommandQueueEmpty(*(s32 *)(q + i * 12)) == 1) done++;
         }
         i++;
 c2:
@@ -58,7 +58,7 @@ c2:
     goto c3;
 b3:
     off = i * 12;
-    if (*(s32 *)(q2 + off) != 0) func_ov004_021337f0(*(s32 *)(q2 + off));
+    if (*(s32 *)(q2 + off) != 0) Auction_ReleaseSpriteContext(*(s32 *)(q2 + off));
     *(s32 *)(q2 + off) = 0;
     i++;
 c3:

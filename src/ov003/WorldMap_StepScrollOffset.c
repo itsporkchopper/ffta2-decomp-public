@@ -3,7 +3,7 @@
 typedef struct { u8 pad[0xec]; s32 ex; s32 ey; } G;
 extern G *gWorldMap;
 
-u32 func_ov003_02134dfc(s32 a, s32 b)
+u32 WorldMap_StepScrollOffset(s32 a, s32 b)
 {
     u32 r = 1;
     if (gWorldMap->ex < a) {

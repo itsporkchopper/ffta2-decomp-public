@@ -1,6 +1,6 @@
 #include "types.h"
-extern void func_ov003_0213ec1c(void);
+extern void WorldMap_IsMusicChangeComplete(void);
 void func_020cad54(void)
 {
-    func_ov003_0213ec1c();
+    WorldMap_IsMusicChangeComplete();
 }

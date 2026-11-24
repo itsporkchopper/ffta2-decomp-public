@@ -19,7 +19,7 @@ typedef struct {
 } F;
 
 extern T gPowerManagementState;
-extern E data_02120a50[];
+extern E gPowerRegisterOutputBufferView[];
 extern F gPowerRegisterResults[];
 extern void PMi_CallCallbackAndUnlock(u32);
 
@@ -37,8 +37,8 @@ void PMi_CommonCallback(u32 a, u32 b, u32 c)
     if (t >= 0x70 && t <= 0x74) {
         t -= 0x70;
         w = v;
-        if (data_02120a50[t].p != 0) {
-            *data_02120a50[t].p = w;
+        if (gPowerRegisterOutputBufferView[t].p != 0) {
+            *gPowerRegisterOutputBufferView[t].p = w;
         }
         gPowerRegisterResults[t].a = 1;
         v = 0;

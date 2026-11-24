@@ -2,7 +2,7 @@
 typedef struct Node Node;
 struct Node { Node *next; };
 extern void SpriteAnim_Draw(Node *n, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
-void func_ov004_021334a0(u8 *a) {
+void Auction_DrawSpriteAnimations(u8 *a) {
     Node *n = *(Node **)(a + 0x5fa4);
     goto cond;
 body:

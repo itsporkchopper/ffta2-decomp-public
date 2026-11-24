@@ -4,15 +4,15 @@ extern u32 EfxPool_StartSequence(u32 h, u32 b);
 extern u32 EfxCommon_StartSequence(u32 h, u32 b);
 extern u32 EfxMap_StartSequence(u32 h, u32 b);
 
-u32 Efx_StartHandleSequence(u32 h, u32 b)
+u32 Efx_StartHandleSequence(u32 handle, u32 selector)
 {
-    switch ((h >> 28) & 0xf) {
+    switch ((handle >> 28) & 0xf) {
     case 1:
-        return EfxPool_StartSequence(h, b);
+        return EfxPool_StartSequence(handle, selector);
     case 2:
-        return EfxCommon_StartSequence(h, b);
+        return EfxCommon_StartSequence(handle, selector);
     case 3:
-        return EfxMap_StartSequence(h, b);
+        return EfxMap_StartSequence(handle, selector);
     default:
         return 0;
     }

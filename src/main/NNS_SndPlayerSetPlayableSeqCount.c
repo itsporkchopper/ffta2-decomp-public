@@ -6,9 +6,9 @@ typedef struct {
     u8 pad[0x1c];
 } E;
 
-extern E data_0212423c[];
+extern E gNnsPlayerPlayableSequenceCountView[];
 
 void NNS_SndPlayerSetPlayableSeqCount(u32 i, u32 v)
 {
-    data_0212423c[i].f0 = (u16)v;
+    gNnsPlayerPlayableSequenceCountView[i].f0 = (u16)v;
 }

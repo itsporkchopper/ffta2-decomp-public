@@ -9,21 +9,21 @@ typedef struct N {
 extern G *gWorldMap;
 extern s32 SaveData_GetFlag(u32 a);
 extern void SaveData_SetFlag(u32 a, u32 b);
-extern void func_ov003_02136d40(u32 *a, u32 b);
+extern void WorldMap_FadeOutAndUnloadMusic(u32 *a, u32 b);
 extern void *EventAudio_LoadMidi(u32 a);
 extern s32 SndPlayer_FinishArchiveLoad(void *a);
 extern void SndPlayer_Start(void *a, u32 b);
-extern N *func_ov003_02137158(void);
+extern N *WorldMap_AllocateEffectSlot(void);
 extern u32 func_020d0f00(u32 a, void *b, void *c);
 extern void func_020d0f0c(u32 a, u32 b);
 extern s32 Efx_GetHandleStatus(u32 a);
-extern void func_ov003_021371ec(N *a);
+extern void WorldMap_ReleaseEffectSlot(N *a);
 
 u32 func_ov003_02139d40(u32 *a)
 {
     N *n;
     if (SaveData_GetFlag(0x2c) != 0) {
-    func_ov003_02136d40(a, 0x1e);
+    WorldMap_FadeOutAndUnloadMusic(a, 0x1e);
     gWorldMap->p8470 = EventAudio_LoadMidi(0x30);
     for (;;) {
         if (SndPlayer_FinishArchiveLoad(gWorldMap->p8470) != 0) break;
@@ -31,7 +31,7 @@ u32 func_ov003_02139d40(u32 *a)
     }
     SndPlayer_Start(gWorldMap->p8470, 0);
     SaveData_SetFlag(0x2c, 0);
-    n = func_ov003_02137158();
+    n = WorldMap_AllocateEffectSlot();
     n->w44 = 0x1000;
     n->h2 = 1;
     n->w4c = 0x1f;
@@ -45,7 +45,7 @@ body:
     ((void (*)(u32))a[3])(1);
 cond:
     if (Efx_GetHandleStatus(n->w10) != 5) goto body;
-    func_ov003_021371ec(n);
+    WorldMap_ReleaseEffectSlot(n);
     return 1;
     } else {
         return 0;

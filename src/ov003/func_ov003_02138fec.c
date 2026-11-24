@@ -112,7 +112,7 @@ extern void SaveData_SetFlag(u16 a, s32 b);
 extern void SaveData_SetByteVariable(u16 a, s32 b);
 extern s32 func_020d0f00(u8 a, void *b, void *c);
 extern void func_020d0f0c(s32 a, s32 b);
-extern Obj *func_ov003_02137158(void);
+extern Obj *WorldMap_AllocateEffectSlot(void);
 extern void func_ov003_02138ecc(void *obj, void *dst, u32 w, s32 start, s32 end, void *buf);
 extern void *func_020a4120(void *a, void *b, const char *c, s32 d);
 extern void func_020a3828(void *a, void *b, s32 c);
@@ -213,7 +213,7 @@ void func_ov003_02138fec(CB *cb)
     GP(void *, 0x8368) = res;
     Mem_Free(img);
     k = 0;
-    o = func_ov003_02137158();
+    o = WorldMap_AllocateEffectSlot();
     GP(Obj *, 0x1c4) = o;
     o->f44 = 0x1000;
     o->s2 = 1;
@@ -280,7 +280,7 @@ node_nine:
                 }
             }
 node_create:
-            o = func_ov003_02137158();
+            o = WorldMap_AllocateEffectSlot();
             ((Obj **)(gWorldMap + 0x1c4))[k] = o;
             o->f44 = 0x1000;
             o->s2 = 1;
@@ -321,7 +321,7 @@ node_create:
         if (idx == end) break;
         idx++;
     } while (1);
-    o = func_ov003_02137158();
+    o = WorldMap_AllocateEffectSlot();
     GP(Obj *, 0x887c) = o;
     o->f44 = 0x1000;
     o->s2 = 2;

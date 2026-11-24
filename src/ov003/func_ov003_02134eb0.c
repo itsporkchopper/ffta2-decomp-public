@@ -72,13 +72,13 @@ extern const s8 data_ov003_0213ee2c[];
 extern s32 SaveData_GetByteVariable(s32);
 extern void func_ov003_02134bc0(s32, s32);
 extern void func_ov003_0213ddb0(void);
-extern void func_ov003_02134d80(void);
-extern void func_ov003_021377d0(void);
+extern void WorldMap_ClampScrollOffset(void);
+extern void WorldMap_ReleaseListedEffects(void);
 extern void func_ov003_021376d8(void);
-extern void func_ov003_02134b0c(u16 *, u16 *, u16 *, u32, int);
+extern void WorldMap_BlendPalette(u16 *, u16 *, u16 *, u32, int);
 extern void func_020a3884(void *, u32, void *, u32);
-extern u32 func_ov003_02134dfc(s32, s32);
-extern void func_ov003_021371ec(void *);
+extern u32 WorldMap_StepScrollOffset(s32, s32);
+extern void WorldMap_ReleaseEffectSlot(void *);
 extern void func_ov003_02134248(void);
 
 #pragma opt_lifetimes off
@@ -104,13 +104,13 @@ void func_ov003_02134eb0(Self *self, s32 idx)
     gWorldMap->f12c = tp->y << 12;
     func_ov003_02134bc0(SaveData_GetByteVariable(0x16), idx);
     func_ov003_0213ddb0();
-    func_ov003_02134d80();
+    WorldMap_ClampScrollOffset();
     sx = gWorldMap->ec;
     sy = gWorldMap->f0;
     gWorldMap->ec = ex;
     gWorldMap->f0 = i;
     gWorldMap->mi = idx;
-    func_ov003_021377d0();
+    WorldMap_ReleaseListedEffects();
     func_ov003_021376d8();
     i = 0;
     goto cond;
@@ -154,13 +154,13 @@ kb:
     }
 kc:
     if (j < gWorldMap->n2d4) goto kb;
-    func_ov003_02134b0c(gWorldMap->c8, gWorldMap->c4, (u16 *)gWorldMap, i, 0x40);
-    func_ov003_02134b0c(gWorldMap->c8, gWorldMap->c0, (u16 *)gWorldMap + 0x20, i, 0x40);
-    func_ov003_02134b0c(gWorldMap->d0, gWorldMap->cc, (u16 *)gWorldMap + 0x40, i, 0x40);
+    WorldMap_BlendPalette(gWorldMap->c8, gWorldMap->c4, (u16 *)gWorldMap, i, 0x40);
+    WorldMap_BlendPalette(gWorldMap->c8, gWorldMap->c0, (u16 *)gWorldMap + 0x20, i, 0x40);
+    WorldMap_BlendPalette(gWorldMap->d0, gWorldMap->cc, (u16 *)gWorldMap + 0x40, i, 0x40);
     func_020a3884(gWorldMap->f178, gWorldMap->bfd, gWorldMap, 0x40);
     func_020a3884(gWorldMap->f178, gWorldMap->bfc, (u16 *)gWorldMap + 0x20, 0x40);
     func_020a3884(gWorldMap->f184, gWorldMap->bff, (u16 *)gWorldMap + 0x40, 0x40);
-    func_ov003_02134dfc(sx, sy);
+    WorldMap_StepScrollOffset(sx, sy);
     {
         T8 *b = (T8 *)((u8 *)gWorldMap + 0x83a0) + mi;
         gWorldMap->f118 = (((b->x * 2 - tp->x) << 12) - gWorldMap->ec);
@@ -173,11 +173,11 @@ cond:
     ((Q *)H8(gWorldMap)->f87c)->f4c = 0;
     H8(gWorldMap)->f398 = -1;
     H8(gWorldMap)->f39c = 0;
-    func_ov003_021371ec(H8(gWorldMap)->f87c);
+    WorldMap_ReleaseEffectSlot(H8(gWorldMap)->f87c);
     H8(gWorldMap)->f87c = 0;
     j = 1;
 wl:
-    if (func_ov003_02134dfc(sx, sy) != 1) {
+    if (WorldMap_StepScrollOffset(sx, sy) != 1) {
         self->fn(j);
         goto wl;
     }

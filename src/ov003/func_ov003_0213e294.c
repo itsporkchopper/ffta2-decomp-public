@@ -20,7 +20,7 @@ extern void func_ov003_021399a4(s16 *a, s32 n, void *c, void *d);
 extern float func_ov003_02139b78(float a, s32 n, void *c);
 extern float _fsqrt(float a);
 extern void func_ov003_0213dd74(void);
-extern void func_ov003_02134d80(void);
+extern void WorldMap_ClampScrollOffset(void);
 extern void func_020cab04(Self *, s32);
 extern void WorldMap_PlaySound(s32 x);
 extern void func_020cac64(s32 a);
@@ -98,7 +98,7 @@ body:
             g = gWorldMap;
             g->s8888 = (g->s8884 * k) / (n * 0x1e0);
             func_ov003_0213dd74();
-            func_ov003_02134d80();
+            WorldMap_ClampScrollOffset();
             self->fn(1);
             if (flag == 0) {
                 flag = 1;

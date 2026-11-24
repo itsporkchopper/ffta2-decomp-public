@@ -83,7 +83,7 @@ extern s32 data_0212f280;
 extern s8 data_ov003_0213ee2c[];
 extern u8 data_ov003_0213ee6c[], data_ov003_0213ee78[], data_ov003_0213ee84[], data_ov003_0213ee90[];
 extern u8 data_ov003_0213ee9c[], data_ov003_0213eea8[], data_ov003_0213eeb4[], data_ov003_0213eec0[];
-extern u8 data_ov003_0213eecc[], data_ov003_0213eed8[], data_ov003_0213eee4[], data_ov003_0213eef0[];
+extern u8 data_ov003_0213eecc[], data_ov003_0213eed8[], data_ov003_0213eee4[], gWorldMapWeatherWinTextureName[];
 extern u8 data_ov003_0213eefc[], data_ov003_0213ef0c[], data_ov003_0213ef18[];
 extern u8 gWorldMapSSelectPalettePath[], gWorldMapS01PalettePath[], gWorldMapSLocaPalettePath[], gWorldMapWolrdBackPalettePath[];
 extern u8 gWorldMapWolrdBack2PalettePath[], gWorldMapWorldMiniPath[], gWorldMapWorldPath[], gWorldMapShipLinePath[];
@@ -130,7 +130,7 @@ extern s32 func_020cb1d4(s32);
 extern s32 func_020cb20c(s32);
 extern void func_ov003_02133740(s32);
 extern void func_ov003_0213366c(s32);
-extern Obj *func_ov003_02137158(void);
+extern Obj *WorldMap_AllocateEffectSlot(void);
 extern s32 func_020d0f00(s32, void *, void *);
 extern void func_020d0f0c(s32, s32);
 extern void func_ov003_02133630(s32);
@@ -153,7 +153,7 @@ extern void func_ov003_02135ff0(void);
 extern void func_ov003_0213599c(void);
 extern void func_ov003_02135888(void);
 extern void func_ov003_021365d4(void);
-extern void func_ov003_021372b8(void);
+extern void WorldMap_UpdateEffectTransformsAndTextPosition(void);
 
 #define WAIT(c) for (;;) { if (c) break; self->cb(1); }
 
@@ -208,7 +208,7 @@ void WorldMap_Init(Self *self)
     gWorldMap->f184 = UiTexture_GetOrLoad(0, data_ov003_0213eecc, 1, 0);
     gWorldMap->f178 = UiTexture_GetOrLoad(0, data_ov003_0213eed8, 1, 0);
     gWorldMap->f17c = UiTexture_GetOrLoad(0, data_ov003_0213eee4, 2, 0);
-    gWorldMap->f180 = UiTexture_GetOrLoad(0, data_ov003_0213eef0, 2, 0);
+    gWorldMap->f180 = UiTexture_GetOrLoad(0, gWorldMapWeatherWinTextureName, 2, 0);
     gWorldMap->f188 = UiTexture_GetOrLoad(0, data_ov003_0213eefc, 2, 0);
     gWorldMap->f18c = UiLayout_Load(data_ov003_0213ef0c, 1);
     data_0212f280 = UiLayout_Load(data_ov003_0213ef18, 2);
@@ -339,7 +339,7 @@ void WorldMap_Init(Self *self)
     UiObj_ShowTree(gWorldMap->f174);
     func_ov003_02133740(0);
     func_ov003_0213366c(0);
-    o = func_ov003_02137158();
+    o = WorldMap_AllocateEffectSlot();
     gWorldMap->f1bc = o;
     o->f44 = 0x1000;
     o->h2 = 0;
@@ -348,7 +348,7 @@ void WorldMap_Init(Self *self)
     o->f48 = 0x15bf0;
     o->f10 = func_020d0f00(4, o->f14, o->f4c);
     func_020d0f0c(o->f10, 1);
-    o = func_ov003_02137158();
+    o = WorldMap_AllocateEffectSlot();
     gWorldMap->f1c0 = o;
     o->f44 = 0x1000;
     o->h2 = 0;
@@ -377,7 +377,7 @@ void WorldMap_Init(Self *self)
         s32 a = SaveData_GetByteVariable(0x16);
         func_ov003_02134bc0(a, SaveData_GetByteVariable(0x16));
     }
-    Task_SetPostCallback(self, func_ov003_021372b8);
+    Task_SetPostCallback(self, WorldMap_UpdateEffectTransformsAndTextPosition);
     self->cb(2);
     if (gWorldMap->f8470 != 0) {
         SndPlayer_Start(gWorldMap->f8470, 0);

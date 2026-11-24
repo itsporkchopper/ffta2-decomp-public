@@ -12,31 +12,31 @@ extern void func_02029040(void);
 extern void Efx_InitSequenceContexts(void);
 extern void func_0202f654(void);
 
-B *Efx_CreateInstance(B *a)
+B *Efx_CreateInstance(B *prototype)
 {
-    B *n;
-    B *h;
-    u8 t;
-    if (a == 0) return 0;
-    n = Mem_AllocTailByCategory(0x22c, 0);
-    MI_CpuCopy8(a, n, 0x22c);
-    t = a->type;
-    h = gEfxInstancesByType[t];
-    if (h != 0) {
-        h->prev = n;
+    B *instance;
+    B *head;
+    u8 typeIndex;
+    if (prototype == 0) return 0;
+    instance = Mem_AllocTailByCategory(0x22c, 0);
+    MI_CpuCopy8(prototype, instance, 0x22c);
+    typeIndex = prototype->type;
+    head = gEfxInstancesByType[typeIndex];
+    if (head != 0) {
+        head->prev = instance;
     } else {
-        h = 0;
+        head = 0;
     }
-    n->next = h;
-    n->prev = 0;
-    gEfxInstancesByType[t] = n;
-    gEfxCurrentInstance = n;
-    data_02128b60 = (u8 *)n + 0x38;
+    instance->next = head;
+    instance->prev = 0;
+    gEfxInstancesByType[typeIndex] = instance;
+    gEfxCurrentInstance = instance;
+    data_02128b60 = (u8 *)instance + 0x38;
     func_02029040();
-    gEfxCurrentSequenceSlots = (u8 *)n + 0x40;
+    gEfxCurrentSequenceSlots = (u8 *)instance + 0x40;
     Efx_InitSequenceContexts();
-    data_02128b80 = (u8 *)n + 0x88;
+    data_02128b80 = (u8 *)instance + 0x88;
     func_0202f654();
-    n->f214 = 0;
-    return n;
+    instance->f214 = 0;
+    return instance;
 }

@@ -6,7 +6,7 @@ extern void *EventAudio_LoadMidi(u32 a);
 extern s32 SndPlayer_FinishArchiveLoad(void *a);
 extern void SndPlayer_Start(void *a, u32 b);
 
-void func_ov003_02136da8(u32 *a, u32 b)
+void WorldMap_LoadAndStartMusic(u32 *a, u32 b)
 {
     if (gWorldMap->p8470 == 0) {
         gWorldMap->p8470 = EventAudio_LoadMidi(b);

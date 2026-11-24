@@ -6254,9 +6254,9 @@ data_02116774 kind:data(any) addr:0x02116774
 data_02117674 kind:data(any) addr:0x02117674
 gFxAtanIndexTable kind:data(any) addr:0x02118774
 gGxTexturePaletteBankPageBases kind:data(any) addr:0x02118878
-data_02118888 kind:data(any) addr:0x02118888
-data_0211888a kind:data(any) addr:0x0211888a
-data_0211888c kind:data(any) addr:0x0211888c
+gGxTextureFirstBankPageBaseView kind:data(any) addr:0x02118888
+gGxTextureSecondBankPageBaseView kind:data(any) addr:0x0211888a
+gGxTextureFirstBlockPageCountView kind:data(any) addr:0x0211888c
 data_021189e8 kind:data(any) addr:0x021189e8
 gSndVolumeTable kind:data(any) addr:0x021190e8
 gFsDefaultCommandHandlers kind:data(any) addr:0x021193bc
@@ -7519,8 +7519,8 @@ gGxSubObjExtPaletteVramBanks kind:bss addr:0x0211e8fc
 gGxExtendedPaletteLoadState kind:bss addr:0x0211e900
 gGxTextureLoadState kind:bss addr:0x0211e91c
 OSi_IrqCallbackInfo kind:bss addr:0x0211e93c
-data_0211e940 kind:bss addr:0x0211e940
-data_0211e944 kind:bss addr:0x0211e944
+gOsIrqCallbackEnableView kind:bss addr:0x0211e940
+gOsIrqCallbackArgumentView kind:bss addr:0x0211e944
 gOsTimerIrqCallbacks kind:bss addr:0x0211e96c
 data_0211e970 kind:bss addr:0x0211e970
 data_0211e974 kind:bss addr:0x0211e974
@@ -7572,7 +7572,7 @@ gPowerPostSleepCallbacks kind:bss addr:0x02120a20
 gPowerWorkLock kind:bss addr:0x02120a24
 gPowerMutex kind:bss addr:0x02120a34
 gPowerRegisterResults kind:bss addr:0x02120a4c
-data_02120a50 kind:bss addr:0x02120a50
+gPowerRegisterOutputBufferView kind:bss addr:0x02120a50
 data_02120a74 kind:bss addr:0x02120a74
 data_02120a78 kind:bss addr:0x02120a78
 data_02120aa0 kind:bss addr:0x02120aa0
@@ -7603,8 +7603,8 @@ gNnsSequenceFreeList kind:bss addr:0x02123dcc
 gNnsSequencePriorityList kind:bss addr:0x02123dd8
 gNnsSequencePlayers kind:bss addr:0x02123de4
 data_02124224 kind:bss addr:0x02124224
-data_0212423c kind:bss addr:0x0212423c
-data_02124240 kind:bss addr:0x02124240
+gNnsPlayerPlayableSequenceCountView kind:bss addr:0x0212423c
+gNnsPlayerAllocatableChannelMaskView kind:bss addr:0x02124240
 data_021246a8 kind:bss addr:0x021246a8
 gNnsStreamChannels kind:bss addr:0x021246f4
 data_02124774 kind:bss addr:0x02124774

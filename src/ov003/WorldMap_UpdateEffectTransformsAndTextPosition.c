@@ -40,7 +40,7 @@ extern void MTX_ScaleApply43(void *, void *, s32, s32, s32);
 extern s32 func_0204d720(s32);
 extern void func_0204c9c8(void *, s32, s32, s32);
 
-void func_ov003_021372b8(void)
+void WorldMap_UpdateEffectTransformsAndTextPosition(void)
 {
     s32 i;
     G *g;

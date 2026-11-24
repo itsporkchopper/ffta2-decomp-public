@@ -81,9 +81,9 @@ extern const s8 (data_ov003_0213ee2c[]);
 extern s32 UiObj_Create(s32, s32, void *, s32);
 extern void UiObj_ShowTree(s32);
 extern void func_ov003_02136128(void);
-extern void func_ov003_02134b0c(u16 *, u16 *, u16 *, u32, int);
+extern void WorldMap_BlendPalette(u16 *, u16 *, u16 *, u32, int);
 extern void func_020a3884(void *, u32, void *, u32);
-extern void func_ov003_021377d0(void);
+extern void WorldMap_ReleaseListedEffects(void);
 
 void func_ov003_021352f4(Self *self, s32 flag, P *tbl, s32 idx)
 {
@@ -179,9 +179,9 @@ kb:
     }
 kc:
     if (j < gWorldMap->n2d4) goto kb;
-    func_ov003_02134b0c(gWorldMap->c4, gWorldMap->c8, (u16 *)gWorldMap, i, 0x40);
-    func_ov003_02134b0c(gWorldMap->c0, gWorldMap->c8, (u16 *)gWorldMap + 0x20, i, 0x40);
-    func_ov003_02134b0c(gWorldMap->cc, gWorldMap->d0, (u16 *)gWorldMap + 0x40, i, 0x40);
+    WorldMap_BlendPalette(gWorldMap->c4, gWorldMap->c8, (u16 *)gWorldMap, i, 0x40);
+    WorldMap_BlendPalette(gWorldMap->c0, gWorldMap->c8, (u16 *)gWorldMap + 0x20, i, 0x40);
+    WorldMap_BlendPalette(gWorldMap->cc, gWorldMap->d0, (u16 *)gWorldMap + 0x40, i, 0x40);
     func_020a3884(gWorldMap->f178, gWorldMap->bfd, gWorldMap, 0x40);
     func_020a3884(gWorldMap->f178, gWorldMap->bfc, (u16 *)gWorldMap + 0x20, 0x40);
     func_020a3884(gWorldMap->f184, gWorldMap->bff, (u16 *)gWorldMap + 0x40, 0x40);
@@ -200,7 +200,7 @@ cond:
         gWorldMap->f1bc->fc = 0;
         gWorldMap->f1bc->h2 = 1;
         ((Q *)H8(gWorldMap)->f87c)->f4c = 0x1f;
-        func_ov003_021377d0();
+        WorldMap_ReleaseListedEffects();
         gWorldMap->f128 = 0;
         gWorldMap->f12c = 0;
     }

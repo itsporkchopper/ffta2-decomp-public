@@ -31,7 +31,7 @@ extern void func_ov004_0213af10(O *, int);
 extern void func_ov004_02137d90(void);
 extern void Obj_CloseAndDestroy(O *, int *, int);
 extern void func_ov004_021338ec(u32, int, int, int, int);
-extern int func_ov004_02133978(u32);
+extern int Auction_IsSpriteCommandQueueEmpty(u32);
 extern void func_ov004_02139840(O *, int, int);
 extern void func_020e8964(O *, int);
 extern void Task_Kill(int);
@@ -94,7 +94,7 @@ c1:
         i = 1;
         goto c2;
 b2:
-        if (func_ov004_02133978(e[i].h) == 1) cnt++;
+        if (Auction_IsSpriteCommandQueueEmpty(e[i].h) == 1) cnt++;
         i++;
 c2:
         if (i < func_020e8b6c()) goto b2;

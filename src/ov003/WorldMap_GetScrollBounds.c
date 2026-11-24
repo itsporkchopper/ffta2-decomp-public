@@ -7,7 +7,7 @@ typedef struct { u8 pad[0xf4]; s32 lx; s32 ly; u8 pad2[0x83a0 - 0xfc]; R r[21]; 
 extern G *gWorldMap;
 extern u32 func_020cad30(u32 i);
 
-void func_ov003_02134c18(s32 *o0, s32 *o1, s32 *o2, s32 *o3)
+void WorldMap_GetScrollBounds(s32 *o0, s32 *o1, s32 *o2, s32 *o3)
 {
     u32 i;
     s32 minX, maxX, minY, maxY;

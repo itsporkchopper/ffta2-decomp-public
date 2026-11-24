@@ -5,8 +5,8 @@ typedef struct G { u8 pad0[0x8391]; s8 b8391; s8 b8392; s8 b8393; } G;
 extern G *gWorldMap;
 extern P *func_020e89a0(void);
 extern u32 func_02100c70(void);
-extern void func_ov003_02136d40(u32 *a, u32 b);
-extern void func_ov003_02136da8(u32 *a, u32 b);
+extern void WorldMap_FadeOutAndUnloadMusic(u32 *a, u32 b);
+extern void WorldMap_LoadAndStartMusic(u32 *a, u32 b);
 extern void func_ov003_02133630(u32 a);
 extern void func_ov003_02133760(u32 a);
 extern void func_ov003_02133740(u32 a);
@@ -38,7 +38,7 @@ u32 func_ov003_02139e78(u32 *a, s32 b, s32 c)
     r = func_02100c70();
     if (r != 0) {
         bit = r & 1;
-        if (bit != 0) func_ov003_02136d40(a, 0x1e);
+        if (bit != 0) WorldMap_FadeOutAndUnloadMusic(a, 0x1e);
         func_ov003_02133630(0);
         func_ov003_02133760(1);
         gWorldMap->b8392 = 0;
@@ -50,7 +50,7 @@ u32 func_ov003_02139e78(u32 *a, s32 b, s32 c)
         }
         func_ov003_02133630(0);
         if (func_02100d28(a) == 1) {
-            if (bit != 0) func_ov003_02136da8(a, 0x26);
+            if (bit != 0) WorldMap_LoadAndStartMusic(a, 0x26);
             func_ov003_02133630(1);
             gWorldMap->b8391 = saved;
             if (saved != 0) func_ov003_02133740(1);
@@ -97,8 +97,8 @@ other:
 after:
         if ((ret & 1) != 0) {
             if (func_02100c54() == 1) {
-                func_ov003_02136d40(a, 0x1e);
-                if (func_02100d28(a) == 1) func_ov003_02136da8(a, 0x26);
+                WorldMap_FadeOutAndUnloadMusic(a, 0x1e);
+                if (func_02100d28(a) == 1) WorldMap_LoadAndStartMusic(a, 0x26);
             }
         }
         gWorldMap->b8391 = saved;

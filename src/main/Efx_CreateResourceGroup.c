@@ -16,38 +16,38 @@ extern void func_02028db8(void);
 extern void func_0202f3bc(void);
 extern void func_0202bbbc(void);
 
-A *Efx_CreateResourceGroup(A *a)
+A *Efx_CreateResourceGroup(A *prototype)
 {
-    A *n;
-    A *h;
-    u8 t;
-    if (a == 0) return 0;
-    n = Mem_AllocByCategory(0x24c, 0);
-    MI_CpuCopy8(a, n, 0x24c);
-    t = a->type;
-    h = gEfxResourceGroupsByType[t];
-    if (h != 0) {
-        h->prev = n;
+    A *group;
+    A *head;
+    u8 typeIndex;
+    if (prototype == 0) return 0;
+    group = Mem_AllocByCategory(0x24c, 0);
+    MI_CpuCopy8(prototype, group, 0x24c);
+    typeIndex = prototype->type;
+    head = gEfxResourceGroupsByType[typeIndex];
+    if (head != 0) {
+        head->prev = group;
     } else {
-        h = 0;
+        head = 0;
     }
-    n->next = h;
-    n->prev = 0;
-    gEfxResourceGroupsByType[t] = n;
-    n->f23c = 0;
-    n->f240 = 0;
-    n->f244 = 0;
-    n->f248 = 0;
-    gEfxCurrentResourceGroup = n;
-    data_02128f1c = (u8 *)n + 0x10;
+    group->next = head;
+    group->prev = 0;
+    gEfxResourceGroupsByType[typeIndex] = group;
+    group->f23c = 0;
+    group->f240 = 0;
+    group->f244 = 0;
+    group->f248 = 0;
+    gEfxCurrentResourceGroup = group;
+    data_02128f1c = (u8 *)group + 0x10;
     func_02036744();
-    data_02128f34 = (u8 *)n + 0x1c;
+    data_02128f34 = (u8 *)group + 0x1c;
     func_0203887c();
-    data_02128b64 = (u8 *)n + 0x220;
+    data_02128b64 = (u8 *)group + 0x220;
     func_02028db8();
-    data_02128b84 = (u8 *)n + 0x224;
+    data_02128b84 = (u8 *)group + 0x224;
     func_0202f3bc();
-    data_02128b74 = (u8 *)n + 0x228;
+    data_02128b74 = (u8 *)group + 0x228;
     func_0202bbbc();
-    return n;
+    return group;
 }

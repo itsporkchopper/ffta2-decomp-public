@@ -120,11 +120,11 @@ src/ov004/func_ov004_0213cf50.c:
     complete
     .text       start:0x0213cf50 end:0x0213cfc4
 
-src/ov004/func_ov004_02133470.c:
+src/ov004/Auction_UpdateSpriteSystemTask.c:
     complete
     .text       start:0x02133470 end:0x021334a0
 
-src/ov004/func_ov004_02133440.c:
+src/ov004/Auction_ProcessSpriteCommandQueues.c:
     complete
     .text       start:0x02133440 end:0x02133470
 
@@ -132,7 +132,7 @@ src/ov004/func_ov004_0213b1cc.c:
     complete
     .text       start:0x0213b1cc end:0x0213b380
 
-src/ov004/func_ov004_02133388.c:
+src/ov004/Auction_ProcessSpriteCommandQueue.c:
     complete
     .text       start:0x02133388 end:0x02133440
 
@@ -172,15 +172,15 @@ src/ov004/func_ov004_0213d064.c:
     complete
     .text       start:0x0213d064 end:0x0213d0c0
 
-src/ov004/func_ov004_021334f0.c:
+src/ov004/Auction_DrawSpriteSystemTask.c:
     complete
     .text       start:0x021334f0 end:0x02133508
 
-src/ov004/func_ov004_0213364c.c:
+src/ov004/Auction_IsSpriteSystemReady.c:
     complete
     .text       start:0x0213364c end:0x02133668
 
-src/ov004/func_ov004_021335fc.c:
+src/ov004/Auction_CreateSpriteSystem.c:
     complete
     .text       start:0x021335fc end:0x0213364c
 
@@ -200,7 +200,7 @@ src/ov004/func_ov004_0213a650.c:
     complete
     .text       start:0x0213a650 end:0x0213a670
 
-src/ov004/func_ov004_02133508.c:
+src/ov004/Auction_InitSpriteSystemTask.c:
     complete
     .text       start:0x02133508 end:0x021335fc
 
@@ -208,7 +208,7 @@ src/ov004/func_ov004_0213d128.c:
     complete
     .text       start:0x0213d128 end:0x0213d1d0
 
-src/ov004/func_ov004_0213d264.c:
+src/ov004/Auction_UnregisterInputHitRects.c:
     complete
     .text       start:0x0213d264 end:0x0213d284
 
@@ -220,19 +220,19 @@ src/ov004/func_ov004_02139de4.c:
     complete
     .text       start:0x02139de4 end:0x02139eac
 
-src/ov004/func_ov004_02133668.c:
+src/ov004/Auction_DestroySpriteSystem.c:
     complete
     .text       start:0x02133668 end:0x02133704
 
-src/ov004/func_ov004_02133704.c:
+src/ov004/Auction_FindFreeSpriteContext.c:
     complete
     .text       start:0x02133704 end:0x0213374c
 
-src/ov004/func_ov004_0213374c.c:
+src/ov004/Auction_CreateSpriteContext.c:
     complete
     .text       start:0x0213374c end:0x021337f0
 
-src/ov004/func_ov004_021337f0.c:
+src/ov004/Auction_ReleaseSpriteContext.c:
     complete
     .text       start:0x021337f0 end:0x021338a4
 
@@ -248,7 +248,7 @@ src/ov004/func_ov004_021338ec.c:
     complete
     .text       start:0x021338ec end:0x02133978
 
-src/ov004/func_ov004_02133978.c:
+src/ov004/Auction_IsSpriteCommandQueueEmpty.c:
     complete
     .text       start:0x02133978 end:0x0213398c
 
@@ -372,7 +372,7 @@ src/ov004/func_ov004_02133070.c:
     complete
     .text       start:0x02133070 end:0x02133090
 
-src/ov004/func_ov004_021334a0.c:
+src/ov004/Auction_DrawSpriteAnimations.c:
     complete
     .text       start:0x021334a0 end:0x021334f0
 

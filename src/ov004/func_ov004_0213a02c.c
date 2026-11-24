@@ -16,11 +16,11 @@ extern int func_020e8b6c(void);
 extern int func_020b28c4(u32);
 extern int UnitData_GetProperty(int, int, int);
 extern void func_ov004_02139fd8(void);
-extern int func_ov004_0213374c(u16, u16);
+extern int Auction_CreateSpriteContext(u16, u16);
 extern void func_ov004_0213398c(int, s16, s16, s16);
 extern void func_ov004_0213399c(int, int);
 extern void func_ov004_021338ec(int, int, int, int, int);
-extern int func_ov004_02133978(int);
+extern int Auction_IsSpriteCommandQueueEmpty(int);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -51,7 +51,7 @@ b1:
         a = UnitData_GetProperty(0, x, 0x58);
         x = UnitData_GetProperty(0, x, 0x55);
     }
-    x = func_ov004_0213374c(x, a);
+    x = Auction_CreateSpriteContext(x, a);
     a = i * 12;
     *(s32 *)((u8 *)e + a + 8) = x;
     func_ov004_0213398c(x, (s16)(((u32)(i + 1) << 31 >> 28) + 10), (s16)(i * 0x1a + 0x22), (s16)(i * 200 + base));
@@ -65,7 +65,7 @@ c1:
         i = 0;
         goto c2;
 b2:
-        if (func_ov004_02133978(e[i].e) == 1) cnt++;
+        if (Auction_IsSpriteCommandQueueEmpty(e[i].e) == 1) cnt++;
         i++;
 c2:
         if (i < func_020e8b6c()) goto b2;

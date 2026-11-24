@@ -1,32 +1,32 @@
 #include "types.h"
 
-typedef struct B { u8 type; u8 pad[0x1cf]; struct B *owner; struct B *next; struct B *prev; } B;
+typedef struct B { u8 type; u8 pad[0x1cf]; struct B *resourceGroup; struct B *next; struct B *prev; } B;
 extern B *gEfxInstancesByType[4];
 extern void Efx_DestroyInstance(B *n);
 
-void Efx_ReleaseInstancesByResourceGroup(B *a)
+void Efx_ReleaseInstancesByResourceGroup(B *resourceGroup)
 {
-    B *n;
-    B *nx;
-    u8 t;
-    if (a == 0) return;
-    t = a->type;
-    n = gEfxInstancesByType[t];
+    B *instance;
+    B *nextInstance;
+    u8 typeIndex;
+    if (resourceGroup == 0) return;
+    typeIndex = resourceGroup->type;
+    instance = gEfxInstancesByType[typeIndex];
     goto test;
 body:
-    nx = n->next;
-    if (n->owner == a) {
-        if (n->prev == 0) {
-            gEfxInstancesByType[t] = nx;
+    nextInstance = instance->next;
+    if (instance->resourceGroup == resourceGroup) {
+        if (instance->prev == 0) {
+            gEfxInstancesByType[typeIndex] = nextInstance;
         } else {
-            n->prev->next = nx;
+            instance->prev->next = nextInstance;
         }
-        if (n->next != 0) {
-            n->next->prev = n->prev;
+        if (instance->next != 0) {
+            instance->next->prev = instance->prev;
         }
-        Efx_DestroyInstance(n);
+        Efx_DestroyInstance(instance);
     }
-    n = nx;
+    instance = nextInstance;
 test:
-    if (n != 0) goto body;
+    if (instance != 0) goto body;
 }

@@ -8,8 +8,8 @@ extern u32 data_0212f280;
 
 extern u8 data_ov004_0213df74[], data_ov004_0213df80[], data_ov004_0213df8c[], data_ov004_0213df98[];
 extern u8 data_ov004_0213dfa4[], data_ov004_0213dfb0[], data_ov004_0213dfbc[], data_ov004_0213dfc8[];
-extern u8 data_ov004_0213dfd8[], data_ov004_0213dfe8[], data_ov004_0213dff8[], data_ov004_0213e00c[];
-extern u8 data_ov004_0213e018[], data_ov004_0213e024[], data_ov004_0213e030[], data_ov004_0213e038[];
+extern u8 gAuctionMiniWorldBackTextureName[], data_ov004_0213dfe8[], gAuctionFoundation4BitTextureName[], data_ov004_0213e00c[];
+extern u8 gAuctionLayoutName[], data_ov004_0213e024[], gAuctionSysResourceName[], data_ov004_0213e038[];
 extern u8 gAuctionSsNotRulePalettePath[], gAuctionSsNotRuleSelPalettePath[], gAuctionSsRulePalettePath[], gAuctionSsRuleSelPalettePath[];
 extern u8 gAuctionGaugePalettePath[], data_ov004_0213e0b8[];
 
@@ -187,18 +187,18 @@ ld:
     UiTexture_GetOrLoad(0, data_ov004_0213dfb0, 1, 0);
     UiTexture_GetOrLoad(0, data_ov004_0213dfbc, 1, 0);
     UiTexture_GetOrLoad(0, data_ov004_0213dfc8, 2, 0);
-    UiTexture_GetOrLoad(0, data_ov004_0213dfd8, 2, 0);
+    UiTexture_GetOrLoad(0, gAuctionMiniWorldBackTextureName, 2, 0);
     v5 = UiTexture_GetOrLoad(0, data_ov004_0213dfe8, 1, 0);
-    W32(0x30) = UiTexture_GetOrLoad(0, data_ov004_0213dff8, 1, 0);
+    W32(0x30) = UiTexture_GetOrLoad(0, gAuctionFoundation4BitTextureName, 1, 0);
     UiTexture_GetOrLoad(0, data_ov004_0213e00c, 3, 0);
-    W32(0x24) = UiLayout_Load(data_ov004_0213e018, 1);
+    W32(0x24) = UiLayout_Load(gAuctionLayoutName, 1);
     W32(0x28) = UiLayout_Load(data_ov004_0213e024, 1);
     func_020a4768(&sp);
     sp.c = 1;
     sp.d = 1;
     sp.e = 3;
     sp.f = 2;
-    sp.b = (u32)data_ov004_0213e030;
+    sp.b = (u32)gAuctionSysResourceName;
     W32(0x2c) = func_020a477c(&sp);
     data_0212f280 = UiLayout_Load(data_ov004_0213e038, 2);
     WAIT(UiResource_AreLoadsComplete());

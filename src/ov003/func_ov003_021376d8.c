@@ -20,7 +20,7 @@ typedef struct { s16 x, y; } P;
 extern G *gWorldMap;
 extern s8 data_ov003_0213ee2c[];
 extern s32 SaveData_GetFlag(u32);
-extern Slot *func_ov003_02137158(void);
+extern Slot *WorldMap_AllocateEffectSlot(void);
 extern s32 func_020d0f00(s32, void *, void *);
 extern void func_020d0f0c(s32, s32);
 
@@ -44,7 +44,7 @@ body:
         if (v > -1) {
             off = v << 2;
             q = (P *)((u8 *)tab + off);
-            s = func_ov003_02137158();
+            s = WorldMap_AllocateEffectSlot();
             gWorldMap->f254[gWorldMap->f2d4] = s;
             gWorldMap->f2d4++;
             s->f44 = 0x1000;

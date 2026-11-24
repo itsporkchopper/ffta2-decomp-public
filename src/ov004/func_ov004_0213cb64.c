@@ -10,7 +10,7 @@ typedef struct { u8 pad0[0x9a0]; s32 f9a0; u8 pad1[0xd58 - 0x9a4]; s32 d58; s32 
 typedef struct { u8 *p; u32 b; D *d; } G;
 
 extern G gAuction;
-extern void func_ov004_0213d264(void);
+extern void Auction_UnregisterInputHitRects(void);
 extern void func_ov004_021339a4(s32);
 extern void Task_Pause(s32);
 extern void Task_Resume(s32);
@@ -25,7 +25,7 @@ s32 func_ov004_0213cb64(C *a, u32 keys)
     s32 r;
     s32 i;
     if (!(keys & 8)) return 0;
-    func_ov004_0213d264();
+    Auction_UnregisterInputHitRects();
     func_ov004_021339a4(1);
     gAuction.d->f9a0 = 1;
     Task_Pause(gAuction.d->d58);

@@ -6,7 +6,7 @@ extern Node *List_Remove(Node *l, void *k);
 extern BOOL func_ov004_0213314c(u8 *a, Ctx *c, Node *n);
 extern BOOL SpriteAnim_IsLooping(u8 *o);
 extern BOOL SpriteAnim_IsFinished(u8 *o);
-void func_ov004_02133388(u8 *a, Ctx *c) {
+void Auction_ProcessSpriteCommandQueue(u8 *a, Ctx *c) {
     Node *n = c->list;
     Node *next;
     goto cond;

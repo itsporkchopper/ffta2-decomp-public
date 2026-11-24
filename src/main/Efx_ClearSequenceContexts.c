@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct { void *a[16]; u32 f40; u32 f44; } H;
+typedef struct { void *sequences[16]; u32 f40; u32 f44; } H;
 extern H *gEfxCurrentSequenceSlots;
 extern void EfxSequence_ClearCommands(void *);
 extern void Mem_FreeAny(void *);
@@ -11,10 +11,10 @@ void Efx_ClearSequenceContexts(void)
     s32 z = i;
     goto cond;
 body:
-    if (gEfxCurrentSequenceSlots->a[i] != 0) {
-        EfxSequence_ClearCommands(gEfxCurrentSequenceSlots->a[i]);
-        Mem_FreeAny(gEfxCurrentSequenceSlots->a[i]);
-        gEfxCurrentSequenceSlots->a[i] = (void *)z;
+    if (gEfxCurrentSequenceSlots->sequences[i] != 0) {
+        EfxSequence_ClearCommands(gEfxCurrentSequenceSlots->sequences[i]);
+        Mem_FreeAny(gEfxCurrentSequenceSlots->sequences[i]);
+        gEfxCurrentSequenceSlots->sequences[i] = (void *)z;
     }
     i++;
 cond:

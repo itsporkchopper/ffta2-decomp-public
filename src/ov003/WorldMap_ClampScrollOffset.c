@@ -2,12 +2,12 @@
 
 typedef struct { u8 pad[0xec]; s32 ex; s32 ey; } G;
 extern G *gWorldMap;
-extern void func_ov003_02134c18(s32 *a, s32 *b, s32 *c, s32 *d);
+extern void WorldMap_GetScrollBounds(s32 *a, s32 *b, s32 *c, s32 *d);
 
-void func_ov003_02134d80(void)
+void WorldMap_ClampScrollOffset(void)
 {
     s32 a, b, c, d;
-    func_ov003_02134c18(&a, &b, &c, &d);
+    WorldMap_GetScrollBounds(&a, &b, &c, &d);
     if (gWorldMap->ex < a) {
         gWorldMap->ex = a;
     } else if (gWorldMap->ex > b) {

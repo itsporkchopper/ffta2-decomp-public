@@ -13,8 +13,8 @@ extern void func_ov003_0213e6a0();
 extern void func_0201dd60();
 extern void func_ov003_0213e294();
 extern void func_ov003_0213ddb0();
-extern void func_ov003_02134d80();
-extern void func_ov003_021377d0();
+extern void WorldMap_ClampScrollOffset();
+extern void WorldMap_ReleaseListedEffects();
 extern void func_ov003_021376d8();
 extern void func_ov003_0213861c();
 extern void func_020cab04();
@@ -76,8 +76,8 @@ void WorldMap_Main(Obj *obj)
     r7 = SaveData_GetByteVariable(0x14);
     if (r7 == 0 && data_0213143e == 0 && data_0213143d == 0) {
         func_ov003_0213ddb0();
-        func_ov003_02134d80();
-        func_ov003_021377d0();
+        WorldMap_ClampScrollOffset();
+        WorldMap_ReleaseListedEffects();
         func_ov003_021376d8();
         func_ov003_0213861c();
         func_020cab04(obj, 0);
@@ -118,7 +118,7 @@ top:
                 r8 = -1;
             }
             func_ov003_0213ddb0();
-            func_ov003_02134d80();
+            WorldMap_ClampScrollOffset();
             func_ov003_0213ca2c();
             func_ov003_0213861c();
             if ((r9 & 0x400) || data_0213143e > 0 || data_0213143d > 0) {

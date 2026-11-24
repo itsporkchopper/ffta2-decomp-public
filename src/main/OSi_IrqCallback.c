@@ -2,8 +2,8 @@
 
 typedef struct { u32 v; u32 p1; u32 p2; } W;
 extern W OSi_IrqCallbackInfo[];
-extern W data_0211e940[];
-extern W data_0211e944[];
+extern W gOsIrqCallbackEnableView[];
+extern W gOsIrqCallbackArgumentView[];
 extern u16 OSi_IrqCallbackInfoIndex[];
 extern u8 data_027e0000[];
 extern void OS_DisableIrqMask(u32);
@@ -17,10 +17,10 @@ void OSi_IrqCallback(u32 i)
     fn = (void (*)(u32))OSi_IrqCallbackInfo[i].v;
     OSi_IrqCallbackInfo[i].v = 0;
     if (fn != 0) {
-        fn(data_0211e944[i].v);
+        fn(gOsIrqCallbackArgumentView[i].v);
     }
     ((u32 *)data_027e0000)[0xffe] |= m;
-    if (data_0211e940[i].v == 0) {
+    if (gOsIrqCallbackEnableView[i].v == 0) {
         OS_DisableIrqMask(m);
     }
 }

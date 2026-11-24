@@ -1,6 +1,6 @@
 #include "types.h"
 #pragma opt_propagation off
-typedef struct { u32 a, b, c, d; } E;
+typedef struct { u32 used, sizeBytes, buffer, fileEntry; } E;
 typedef struct { char c[15]; } S15;
 typedef struct { char a, b; } P2;
 typedef struct { P2 p[10]; } S20;
@@ -14,39 +14,39 @@ extern void OS_SPrintf(char *d, const char *f, u32 a);
 extern u32 FileEntry_Open(char *s);
 extern void FileEntry_StartRead(u32 a, u32 b, u32 c);
 extern u32 Mem_AllocSigned(u32 a, u32 b);
-BOOL Efx_StartLoadRequest(u32 k, u32 arg, u32 x, u32 idx)
+BOOL Efx_StartLoadRequest(u32 resourceKind, u32 resourceId, u32 sizeBytes, u32 requestIndex)
 {
-    char b[256];
-    char a[256];
-    E *e = &data_021298dc[idx];
-    e->b = x;
-    e->c = Mem_AllocSigned(5, x);
-    switch (k) {
+    char path[256];
+    char pathSuffix[256];
+    E *request = &data_021298dc[requestIndex];
+    request->sizeBytes = sizeBytes;
+    request->buffer = Mem_AllocSigned(5, sizeBytes);
+    switch (resourceKind) {
     case 1:
-        *(S15 *)b = *(S15 *)data_0211c23c;
-        sprintf(a, data_0211c24c, arg);
-        strcat(b, a);
+        *(S15 *)path = *(S15 *)data_0211c23c;
+        sprintf(pathSuffix, data_0211c24c, resourceId);
+        strcat(path, pathSuffix);
         break;
     case 2:
-        { S20 *q = (S20 *)b; *q = *(S20 *)data_0211c258; }
-        sprintf(a, data_0211c26c, arg);
-        strcat(b, a);
+        { S20 *q = (S20 *)path; *q = *(S20 *)data_0211c258; }
+        sprintf(pathSuffix, data_0211c26c, resourceId);
+        strcat(path, pathSuffix);
         break;
     case 3:
     case 5:
-        *(S15 *)b = *(S15 *)data_0211c278;
-        sprintf(a, data_0211c288, arg);
-        strcat(b, a);
+        *(S15 *)path = *(S15 *)data_0211c278;
+        sprintf(pathSuffix, data_0211c288, resourceId);
+        strcat(path, pathSuffix);
         break;
     case 8:
-        OS_SPrintf(b, data_0211c294, func_0201d65c());
-        sprintf(a, data_0211c2ac, arg);
-        strcat(b, a);
+        OS_SPrintf(path, data_0211c294, func_0201d65c());
+        sprintf(pathSuffix, data_0211c2ac, resourceId);
+        strcat(path, pathSuffix);
         break;
     case 0: case 4: case 6: case 7:
         break;
     }
-    e->d = FileEntry_Open(b);
-    FileEntry_StartRead(e->d, e->c, e->b);
+    request->fileEntry = FileEntry_Open(path);
+    FileEntry_StartRead(request->fileEntry, request->buffer, request->sizeBytes);
     return 1;
 }
