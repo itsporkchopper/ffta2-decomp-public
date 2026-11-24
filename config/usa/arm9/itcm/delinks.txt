@@ -224,3 +224,19 @@ src/itcm/func_01ff98bc.c:
 src/itcm/func_01ff9808.c:
     complete
     .text       start:0x01ff9808 end:0x01ff98bc
+
+src/itcm/func_01ff8000.s:
+    complete
+    .text       start:0x01ff8000 end:0x01ff8068
+
+src/itcm/func_01ff8068.s:
+    complete
+    .text       start:0x01ff8068 end:0x01ff81e4
+
+src/itcm/func_01ff8218.s:
+    complete
+    .text       start:0x01ff8218 end:0x01ff82e4
+
+src/itcm/func_01ff82e4.s:
+    complete
+    .text       start:0x01ff82e4 end:0x01ff8300

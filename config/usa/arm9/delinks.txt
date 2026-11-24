@@ -24390,3 +24390,547 @@ src/main/func_020264fc.c:
 src/main/DC_WaitWriteBufferEmpty.s:
     complete
     .text       start:0x02007ba0 end:0x02007bac
+
+src/main/VBlankIntrWait.s:
+    complete
+    .text       start:0x02000088 end:0x02000090
+
+src/main/Halt.s:
+    complete
+    .text       start:0x020000f8 end:0x020000fc
+
+src/main/RLUnCompReadNormalWrite8bit.s:
+    complete
+    .text       start:0x0200015c end:0x02000160
+
+src/main/LZ77UnCompReadByCallbackWrite16bit.s:
+    complete
+    .text       start:0x020001c0 end:0x020001c8
+
+src/main/WaitByLoop.s:
+    complete
+    .text       start:0x02000234 end:0x0200023c
+
+src/main/CpuFastSet.s:
+    complete
+    .text       start:0x02000284 end:0x0200028c
+
+src/main/HuffUnCompReadByCallback.s:
+    complete
+    .text       start:0x020002e0 end:0x020002e8
+
+src/main/Div.s:
+    complete
+    .text       start:0x02000364 end:0x0200036c
+
+src/main/RLUnCompReadByCallbackWrite16bit.s:
+    complete
+    .text       start:0x020003d0 end:0x020003d8
+
+src/main/IsDebugger.s:
+    complete
+    .text       start:0x02000428 end:0x02000430
+
+src/main/CpuSet.s:
+    complete
+    .text       start:0x02000490 end:0x02000498
+
+src/main/SoftReset.s:
+    complete
+    .text       start:0x020004f4 end:0x020004f8
+
+src/main/Mod.s:
+    complete
+    .text       start:0x0200055c end:0x02000564
+
+src/main/BitUnPack.s:
+    complete
+    .text       start:0x020005dc end:0x020005e4
+
+src/main/Sqrt.s:
+    complete
+    .text       start:0x02000634 end:0x02000638
+
+src/main/IntrWait.s:
+    complete
+    .text       start:0x020006a4 end:0x020006a8
+
+src/main/GetCRC16.s:
+    complete
+    .text       start:0x02000728 end:0x02000730
+
+src/main/LZ77UnCompReadNormalWrite8bit.s:
+    complete
+    .text       start:0x0200079c end:0x020007a0
+
+src/main/Entry.s:
+    complete
+    .text       start:0x02000800 end:0x02000954
+
+src/main/INITi_CpuClear32.s:
+    complete
+    .text       start:0x02000954 end:0x02000970
+
+src/main/func_02000970.s:
+    complete
+    .text       start:0x02000970 end:0x02000a1c
+
+src/main/func_02000a1c.s:
+    complete
+    .text       start:0x02000a1c end:0x02000aac
+
+src/main/func_02000ab0.s:
+    complete
+    .text       start:0x02000ab0 end:0x02000b98
+
+src/main/func_02000c78.s:
+    complete
+    .text       start:0x02000c78 end:0x02000c90
+
+src/main/MTX_Scale22_.s:
+    complete
+    .text       start:0x02000c90 end:0x02000c9c
+
+src/main/func_02000d4c.s:
+    complete
+    .text       start:0x02000d4c end:0x02000d70
+
+src/main/func_02000d70.s:
+    complete
+    .text       start:0x02000d70 end:0x02000dac
+
+src/main/MTX_Scale33_.s:
+    complete
+    .text       start:0x02000dac end:0x02000dc0
+
+src/main/MTX_RotZ33_.s:
+    complete
+    .text       start:0x02000e80 end:0x02000e98
+
+src/main/MTX_Identity43_.s:
+    complete
+    .text       start:0x0200157c end:0x020015a4
+
+src/main/MTX_Scale43_.s:
+    complete
+    .text       start:0x02001650 end:0x02001668
+
+src/main/func_0200169c.s:
+    complete
+    .text       start:0x0200169c end:0x020016b8
+
+src/main/MTX_Identity44_.s:
+    complete
+    .text       start:0x02001ec0 end:0x02001eec
+
+src/main/func_02001eec.s:
+    complete
+    .text       start:0x02001eec end:0x02001f20
+
+src/main/MTX_Scale44_.s:
+    complete
+    .text       start:0x02001ff8 end:0x02002018
+
+src/main/MTX_RotX44_.s:
+    complete
+    .text       start:0x0200213c end:0x02002160
+
+src/main/MTX_RotY44_.s:
+    complete
+    .text       start:0x02002160 end:0x02002184
+
+src/main/MTX_RotZ44_.s:
+    complete
+    .text       start:0x02002184 end:0x020021a8
+
+src/main/func_0200514c.s:
+    complete
+    .text       start:0x0200514c end:0x020051e0
+
+src/main/func_0200641c.s:
+    complete
+    .text       start:0x0200641c end:0x02006440
+
+src/main/func_02006440.s:
+    complete
+    .text       start:0x02006440 end:0x0200645c
+
+src/main/func_02006a6c.s:
+    complete
+    .text       start:0x02006a6c end:0x02006a78
+
+src/main/func_02006b38.s:
+    complete
+    .text       start:0x02006b38 end:0x02006ba0
+
+src/main/func_02006ba0.s:
+    complete
+    .text       start:0x02006ba0 end:0x02006be8
+
+src/main/func_0200762c.s:
+    complete
+    .text       start:0x0200762c end:0x020076b0
+
+src/main/func_020076b0.s:
+    complete
+    .text       start:0x020076b0 end:0x020076fc
+
+src/main/func_020076fc.s:
+    complete
+    .text       start:0x020076fc end:0x02007740
+
+src/main/func_02007ad8.s:
+    complete
+    .text       start:0x02007ad8 end:0x02007ae4
+
+src/main/func_02007ae4.s:
+    complete
+    .text       start:0x02007ae4 end:0x02007b10
+
+src/main/func_02007b10.s:
+    complete
+    .text       start:0x02007b10 end:0x02007b44
+
+src/main/DC_InvalidateRange.s:
+    complete
+    .text       start:0x02007b44 end:0x02007b60
+
+src/main/DC_StoreRange.s:
+    complete
+    .text       start:0x02007b60 end:0x02007b7c
+
+src/main/DC_FlushRange.s:
+    complete
+    .text       start:0x02007b7c end:0x02007ba0
+
+src/main/func_02007bac.s:
+    complete
+    .text       start:0x02007bac end:0x02007bb8
+
+src/main/func_02007bb8.s:
+    complete
+    .text       start:0x02007bb8 end:0x02007bd4
+
+src/main/func_02007bd4.s:
+    complete
+    .text       start:0x02007bd4 end:0x02007bf4
+
+src/main/func_020082bc.s:
+    complete
+    .text       start:0x020082bc end:0x020082d0
+
+src/main/func_020082d0.s:
+    complete
+    .text       start:0x020082d0 end:0x020082e0
+
+src/main/func_020082e0.s:
+    complete
+    .text       start:0x020082e0 end:0x020082f0
+
+src/main/func_020082f0.s:
+    complete
+    .text       start:0x020082f0 end:0x02008304
+
+src/main/func_02008304.s:
+    complete
+    .text       start:0x02008304 end:0x0200830c
+
+src/main/func_0200830c.s:
+    complete
+    .text       start:0x0200830c end:0x02008314
+
+src/main/func_02008384.s:
+    complete
+    .text       start:0x02008384 end:0x02008408
+
+src/main/func_02008408.s:
+    complete
+    .text       start:0x02008408 end:0x0200841c
+
+src/main/func_0200841c.s:
+    complete
+    .text       start:0x0200841c end:0x020084ac
+
+src/main/func_020084ac.s:
+    complete
+    .text       start:0x020084ac end:0x02008528
+
+src/main/func_020089d0.s:
+    complete
+    .text       start:0x020089d0 end:0x020089e0
+
+src/main/func_02008b18.s:
+    complete
+    .text       start:0x02008b18 end:0x02008b2c
+
+src/main/OS_DisableInterrupts.s:
+    complete
+    .text       start:0x02008b2c end:0x02008b40
+
+src/main/OS_RestoreInterrupts.s:
+    complete
+    .text       start:0x02008b40 end:0x02008b58
+
+src/main/func_02008b58.s:
+    complete
+    .text       start:0x02008b58 end:0x02008b6c
+
+src/main/func_02008b6c.s:
+    complete
+    .text       start:0x02008b6c end:0x02008b84
+
+src/main/func_02008b84.s:
+    complete
+    .text       start:0x02008b84 end:0x02008b90
+
+src/main/func_02008b90.s:
+    complete
+    .text       start:0x02008b90 end:0x02008b9c
+
+src/main/OS_SpinWait.s:
+    complete
+    .text       start:0x02008b9c end:0x02008ba8
+
+src/main/func_02008c78.s:
+    complete
+    .text       start:0x02008c78 end:0x02008d34
+
+src/main/func_02008dd4.s:
+    complete
+    .text       start:0x02008dd4 end:0x02008ddc
+
+src/main/OS_Halt.s:
+    complete
+    .text       start:0x02008ea8 end:0x02008eb4
+
+src/main/MIi_CpuClear16.s:
+    complete
+    .text       start:0x020093b8 end:0x020093e0
+
+src/main/MIi_CpuCopy16.s:
+    complete
+    .text       start:0x020093e0 end:0x02009414
+
+src/main/MIi_CpuClear32.s:
+    complete
+    .text       start:0x02009414 end:0x02009430
+
+src/main/MIi_CpuCopy32.s:
+    complete
+    .text       start:0x02009430 end:0x02009458
+
+src/main/MIi_CpuClearFast.s:
+    complete
+    .text       start:0x02009458 end:0x020094b4
+
+src/main/func_020094b4.s:
+    complete
+    .text       start:0x020094b4 end:0x0200950c
+
+src/main/func_0200950c.s:
+    complete
+    .text       start:0x0200950c end:0x02009528
+
+src/main/func_02009528.s:
+    complete
+    .text       start:0x02009528 end:0x02009544
+
+src/main/MI_Copy48B.s:
+    complete
+    .text       start:0x02009544 end:0x02009568
+
+src/main/MI_Copy64B.s:
+    complete
+    .text       start:0x02009568 end:0x02009594
+
+src/main/MI_CpuFill8.s:
+    complete
+    .text       start:0x02009594 end:0x02009650
+
+src/main/MI_CpuCopy8.s:
+    complete
+    .text       start:0x02009650 end:0x020097d0
+
+src/main/func_020097d0.s:
+    complete
+    .text       start:0x020097d0 end:0x020097d8
+
+src/main/func_020097d8.s:
+    complete
+    .text       start:0x020097d8 end:0x02009874
+
+src/main/func_02009874.s:
+    complete
+    .text       start:0x02009874 end:0x0200996c
+
+src/main/func_0200996c.s:
+    complete
+    .text       start:0x0200996c end:0x020099d8
+
+src/main/func_0200d44c.s:
+    complete
+    .text       start:0x0200d44c end:0x0200d6cc
+
+src/main/func_0200d6cc.s:
+    complete
+    .text       start:0x0200d6cc end:0x0200d70c
+
+src/main/func_0200d70c.s:
+    complete
+    .text       start:0x0200d70c end:0x0200d748
+
+src/main/func_0200f1ac.s:
+    complete
+    .text       start:0x0200f1ac end:0x0200f1c4
+
+src/main/MATH_QSort.s:
+    complete
+    .text       start:0x020110d0 end:0x020113c0
+
+src/main/_dadd.s:
+    complete
+    .text       start:0x02017b04 end:0x02017e1c
+
+src/main/_d2f.s:
+    complete
+    .text       start:0x02017e1c end:0x02017f20
+
+src/main/_dfix.s:
+    complete
+    .text       start:0x02017f20 end:0x02017f6c
+
+src/main/_ll_ufrom_d.s:
+    complete
+    .text       start:0x02017f6c end:0x02017ff8
+
+src/main/_dflt.s:
+    complete
+    .text       start:0x02017ff8 end:0x02018038
+
+src/main/func_02018038.s:
+    complete
+    .text       start:0x02018038 end:0x02018074
+
+src/main/_dmul.s:
+    complete
+    .text       start:0x02018074 end:0x020183d8
+
+src/main/func_020183d8.s:
+    complete
+    .text       start:0x020183d8 end:0x02018574
+
+src/main/_dsub.s:
+    complete
+    .text       start:0x0201858c end:0x02018940
+
+src/main/_fadd.s:
+    complete
+    .text       start:0x02018940 end:0x02018b5c
+
+src/main/_dgr.s:
+    complete
+    .text       start:0x02018b64 end:0x02018bfc
+
+src/main/_dleq.s:
+    complete
+    .text       start:0x02018bfc end:0x02018ca0
+
+src/main/_dls.s:
+    complete
+    .text       start:0x02018ca0 end:0x02018d3c
+
+src/main/_deq.s:
+    complete
+    .text       start:0x02018d3c end:0x02018dc8
+
+src/main/_dneq.s:
+    complete
+    .text       start:0x02018dc8 end:0x02018e54
+
+src/main/_fgeq.s:
+    complete
+    .text       start:0x02018e54 end:0x02018eb0
+
+src/main/_fgr.s:
+    complete
+    .text       start:0x02018eb0 end:0x02018f0c
+
+src/main/_fleq.s:
+    complete
+    .text       start:0x02018f0c end:0x02018f74
+
+src/main/_fls.s:
+    complete
+    .text       start:0x02018f74 end:0x02018fd0
+
+src/main/_feq.s:
+    complete
+    .text       start:0x02018fd0 end:0x02019038
+
+src/main/_fneq.s:
+    complete
+    .text       start:0x02019038 end:0x020190a0
+
+src/main/_fdiv.s:
+    complete
+    .text       start:0x020190ac end:0x02019464
+
+src/main/_f2d.s:
+    complete
+    .text       start:0x02019464 end:0x020194e8
+
+src/main/_ffix.s:
+    complete
+    .text       start:0x020194e8 end:0x0201951c
+
+src/main/_ffixu.s:
+    complete
+    .text       start:0x0201951c end:0x0201955c
+
+src/main/_fflt.s:
+    complete
+    .text       start:0x0201955c end:0x020195a4
+
+src/main/_ffltu.s:
+    complete
+    .text       start:0x020195a4 end:0x020195ec
+
+src/main/_fmul.s:
+    complete
+    .text       start:0x020195ec end:0x020197cc
+
+src/main/func_020197cc.s:
+    complete
+    .text       start:0x020197cc end:0x020198b0
+
+src/main/_fsub.s:
+    complete
+    .text       start:0x020198bc end:0x02019b34
+
+src/main/func_02019b34.s:
+    complete
+    .text       start:0x02019b34 end:0x02019cf4
+
+src/main/_ll_udiv.s:
+    complete
+    .text       start:0x02019cf4 end:0x02019d3c
+
+src/main/_s32_div_f.s:
+    complete
+    .text       start:0x02019d3c end:0x02019f48
+
+src/main/_u32_div_f.s:
+    complete
+    .text       start:0x02019f48 end:0x0201a12c
+
+src/main/_ddiv.s:
+    complete
+    .text       start:0x0201a144 end:0x0201a688
+
+src/main/func_0201de40.s:
+    complete
+    .text       start:0x0201de40 end:0x0201def0
+
+src/main/func_0210aca0.s:
+    complete
+    .text       start:0x0210aca0 end:0x0210ad1c
