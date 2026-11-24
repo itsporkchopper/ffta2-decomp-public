@@ -217,3 +217,150 @@ data	data_ov012_021375c8	gNameEntryWindow	fix	Holds actual name-entry window obj
 func	func_ov009_02134c90	SaveMenu_Main	fix	Routes menu choice to 021342b4 loading game-state bytes or 02133e14 writing save-slot payload/directory.
 func	func_ov000_01fff110	Curve_RelocateChannelTables	fix	Adds loaded base to two table pointers; 01fff070 consumes these same fields as point arrays for linear interpolation.
 func	func_ov000_01fff638	Curve_RelocateVectorTables	fix	Relocates three 16-byte curve channels and advances over group flags; 01fff130 evaluates matching group as three-component vector.
+func	func_0205361c	Obj_DestroyById	fix	Resolves object id, performs its type-specific teardown, unlinks/frees it, and invalidates the caller handle.
+data	data_021299e8	gObjManager	keep	Owns the list searched by Obj_FindById, object count, and current/focused object pointer.
+func	func_0205370c	Obj_RequestOpenById	fix	Enables update/draw then sets phase 1; 0204fa24 and 02050fd8 process that phase as opening animation.
+func	func_0205668c	Obj_DisableChoiceById	fix	Sets choice flag bit0; 02050fd8 greys that choice and 02051d68 rejects its confirmation.
+func	func_020835f8	TransferQueue_PushAndFree	fix	Passes ownership flag1 so 02083470 frees the source after execution or failed enqueue.
+func	func_02042534	SndPlayer_FadeVolume	fix	Stores clamped 0..127 target and frame count; 02041fa4 interpolates current volume and updates the sequence handle.
+func	func_02042460	SndPlayer_Start	fix	Starts a sequence on the player handle through archive sequence-start routines then applies the current volume.
+data	data_0212903c	gSndPlayers	keep	02041e88 initializes 11 archive/player records; 02041fa4 updates each active sequence handle and volume fade.
+func	func_0206e018	Unit_GetTilePosition	fix	Uses actor world x/z divided by32, falling back to battle-slot grid coordinates when no actor exists.
+func	func_0206e6ac	UnitActor_QueueAnimationByUnit	fix	Finds the actor then 02059be4 enqueues animation/direction commands consumed by 02064524 through 0205f014.
+func	func_0205ea6c	Unit_GetNthWeapon	fix	Scans five equipment IDs and accepts item kinds1..25; attack-range callers use the selected weapon ID.
+func	func_0205ec60	UnitActor_SetPaletteUpdatesEnabled	fix	Mirrors actor flag into draw-object0x20000;0203e4e0 tests it only to suppress changed-palette uploads, not drawing.
+func	func_0208fac0	Map_GetViewPosition	fix	Returns the camera/view offsets set by 0208b7ec and saved/restored around camera moves in 02073f44.
+func	func_020475bc	Dir_FromDelta	fix	Chooses the dominant delta axis and sign; 02076bb8 converts its result back with Dir_GetDelta.
+func	func_02064358	UnitActor_EnqueueCommand	fix	Allocates a 0x20-byte action node from the manager pool, marks it active and appends it to the actor queue.
+func	func_02083348	SaveData_GetMetadata	fix	Returns the main saved block base used by callers for name strings, map state and elapsed-time fields within its leading metadata region.
+func	func_02064d9c	UnitActor_GetDirection	fix	Returns active animation direction at draw-object+0x142, falling back to battle-slot direction property0x30.
+func	func_0206deac	Unit_GetDirection	fix	Uses the actor direction when present and otherwise the reciprocal battle-slot direction property0x30.
+func	func_02020014	FileEntry_AreAllDone	fix	Checks every allocated archive entry and returns false until each read reaches completed state3.
+func	func_0201f568	Scene_GetSubmode	fix	02100f10 combines scene2 with this 0..8 selector into distinct scene identities; 02093c6c sets it on entry.
+func	func_0201e80c	Obj_CloseAndDestroy	fix	Optionally requests closing, yields until close state5, then destroys and invalidates the caller handle.
+func	func_0207b9a0		drop	Only next pointer of an unclassified result node is established; trace 0207a444 and 0207bbfc with its head accessor0207b998.
+func	func_0206d8f4	Battle_SetUnitSelectionEnabled	fix	02057614 gates pad-driven unit selection through 02061bdc with this context flag and mirrors it to selection UI.
+func	func_0204ab94	Text_GetSizeWithTerminator	fix	Counts encoded-message bytes while skipping control-code arguments, then includes the terminating zero byte.
+func	func_0204abc8	Text_Copy	fix	Copies encoded-message bytes and terminator, preserving zero-valued control-code arguments and returning bytes copied.
+func	func_0204ab30	Text_GetLineLength	fix	Counts encoded-message bytes up to null or line-ending control opcodes0/1, skipping their argument bytes.
+func	func_02085414	Text_GetLineWidth	fix	Sums glyph/control expansion widths using 02085318 until the encoded-message line terminator.
+func	func_020304c8	Mem_ResetAllocMode	fix	Restores allocation selector1 after callers temporarily select another category-4 allocation pool.
+func	func_02027de8		drop	Dispatch result is lifecycle state but handle entity remains unproven; trace resource constructors0202443c/02023424 and their file loaders.
+func	func_02027e44		drop	Dispatch releases one of three handle classes but entity remains unproven; trace02024344/020276fc and loader resource paths.
+func	func_020643e8	UnitActor_AreAllQueuesEmpty	fix	Walks the established actor-manager list and requires every actor command queue to be empty.
+func	func_02062228		drop	Compares unit metadata bit0 but no faction/side meaning is established; trace bit writes in unit initialization before naming it.
+func	func_0201ecf0	LineStepper_IsDone	fix	Tests the counter initialized by LineStepper_Init and decremented by LineStepper_Step.
+func	func_0205e984	UnitActor_SetColor	fix	Writes BGR555 render color at actor+0x60, aliasing embedded render-instance+0x44 used for vertex colors.
+func	func_020538e0	Obj_SetCurrentById	fix	Clears prior object current flag, replaces the manager current pointer and marks the selected object current.
+func	func_02053924	Obj_ClearCurrentById	fix	Clears object current flag and nulls the manager pointer when it refers to that object.
+func	func_02041e10	Overlay_UnloadCurrent	fix	Unloads the tracked ARM9 overlay and resets its stored id to -1; ROM confirms the id remains live in r1.
+data	data_0211c114	gLoadedOverlayId	keep	Overlay loader records the loaded id here and unloader checks/resets it to -1.
+func	func_02036aac		drop	Keyed binary-resource lookup is clear but resource domain is unproven; follow02036784 type dispatch and02027338 rendering ownership.
+func	func_0203a94c	ScriptVm_PushArguments	fix	Parses d/f format arguments and pushes values in reverse order plus sentinel onto the bytecode VM argument stack.
+func	func_0208fdc4	Map_SetLayerColor	fix	Sets map-layer BGR555 tint consumed by 0208c688/0208cafc and forwards auxiliary map-layer colors to020d6188.
+func	func_0208b00c	Map_IsTileDataReady	fix	Guards tile queries after0208bcf4 parses map data into runtime tables and before map unloading state17.
+func	func_0205d774	Unit_FindAtTile	fix	Searches the18 unit pointers using their occupied-tile footprints, excluding records rejected by02061d90.
+func	func_0206e100	UnitActor_QueueAnimationWaitByUnit	fix	Queues type1;02064524 disables looping then waits until the attached animation is paused or complete.
+func	func_0205ebfc	UnitActor_GetPaletteAddress	fix	Returns attached animation channel0 palette address at draw-object+0x4c, passed to polygon palette-base emission.
+func	func_02059264	UnitActor_SetAnimationPaused	fix	Toggles attached animation flag0x200, which0203e4e0 tests before advancing frames.
+func	func_02041dd0	Overlay_LoadSlot	fix	Unloads any tracked overlay, loads a different requested ARM9 overlay id and records it.
+func	func_0205d9f8	UnitActor_GetTilePosition	fix	Converts actor world x/z coordinates to grid coordinates by dividing each by32.
+func	func_0206dfac	UnitActor_GetRenderPositionByUnit	fix	Copies the embedded render-instance x/y/z fields used by020400a0 from the actor selected by unit.
+func	func_020642b0	UnitActor_QueueStateAnimationByUnit	fix	Finds the unit actor then queues animation commands derived from its unit flags/current animation through0206411c.
+func	func_020b0b90	UiImage_SetTextureRectIndex	fix	Sets the image index read by 020b0734 to select its texture UV rectangle through UiTexture_GetRect.
+func	func_020afb64	UiElement_SetVisibleWithChildren	fix	Sets the element and child visibility bit tested by the element drawing loop in 020b13b4.
+func	func_020df1ac	UiTextPanel_FindById	fix	Searches the six message-text panels created by 020def9c using their active state and logical identifier.
+func	func_020e0b90	UiTextPanel_HideById	fix	Finds the named message panel and begins its hide transition through 020dea48.
+func	func_020e0cc0	UiTextPanel_GetTouchStateById	fix	Finds a visible panel and returns 020deecc touch hit, release or repeat state for its registered rectangle.
+func	func_020e0ac0	UiTextPanel_Show	fix	Reuses a message-panel slot, replaces its text and palette through 020de914 and begins its show transition.
+func	func_020e8a70		drop	The bit belongs to an unidentified saved region-related subblock; follow 020e89a0 and its world-map consumers to establish the field role.
+func	func_020a3ef4	UiResource_AreLoadsComplete	fix	Checks the twenty asynchronous resource slots whose updater 020a3d54 finishes DST texture uploads and DSL layout resource loads.
+func	func_020ca450	Touch_GetFlags	keep	Returns the frame flags produced by Touch_Update unless input is disabled or a physical pad button is held.
+func	func_020ca4e4	Touch_Disable	keep	Clears the enabled byte tested by Touch_Update, Touch_GetPos and the touch flag accessors.
+func	func_020ca484	Touch_SetFlags	keep	Overwrites the current touch flags and suppresses further touch flags until release when the value is zero.
+func	func_020ca4bc	Touch_SuppressRelease	fix	Clears current flags and sets the byte that makes Touch_Update discard the next release event.
+func	func_02102a10	SubOam_GetBuffer	fix	Returns the software OAM buffer that 02102d44 flushes and uploads specifically through GXS_LoadOAM.
+func	func_02102a44	SubOam_ClearRange	fix	Hides the selected software sprite entries with Y192 and resets the append cursor before the sub-engine OAM upload.
+data	data_02131d04	gSubOamBuffer	fix	The 128 eight-byte sprite entries are packed by 02102a88 and uploaded by 02102d44 through GXS_LoadOAM.
+func	func_021143f0	ResourceHeap_Alloc	fix	Allocates four-byte-aligned blocks from the separate resource heap descriptors used for graphics resource records and temporary buffers.
+func	func_021144c8	ResourceHeap_Free	fix	Returns a resource allocation to the corresponding free-list descriptor selected by heap ID.
+data	data_02132f3c	gResourceHeaps	fix	The five resource descriptors are initialized by 0211426c and used by resource allocation, loading and disposal routines.
+func	func_02101bc0	MenuGraphics_BeginResourceLoad	fix	Formats literal menu/nc_rom/%s/nc.pak and begins reading the indexed archive resource into a staging buffer.
+func	func_02101c54	MenuGraphics_FinishResourceLoad	fix	Waits for the archive request, copies its three header words and payload into owned storage and releases the staging buffer.
+func	func_02101b20	MenuTransition_Start	fix	Guards against concurrent transitions and runs 0210148c, which sequences fades and the selected menu operation through a yielding task.
+func	func_02112360	ItemInfo_RequestRefresh	fix	Sets the dirty flag consumed by item information tasks after the selected item or display parameters change.
+func	func_01ff8530	MIi_DmaSetParams_noInt	keep	Its four arguments and source/destination/control writes match the reference SDK routine without interrupt masking.
+func	func_01ff8554	MIi_DmaSetParams_wait_noInt	keep	Its four arguments, dummy reads and channel-zero workaround match the reference SDK no-interrupt wait variant.
+func	func_01ff81e4	OSi_DoResetSystem	keep	The zero-argument routine waits for the reset acknowledgement, disables IME, reloads the ROM and boots exactly as the reference SDK routine.
+data	data_0211ed2c	OSi_IsResetOccurred	keep	The volatile halfword is the reset acknowledgement polled by OSi_DoResetSystem and matches the SDK state variable.
+func	func_01ff8300	OSi_ReloadRomData	keep	Its zero-argument implementation reloads the ARM9 and ARM7 header ranges with the same ROM-base adjustment as the SDK routine.
+func	func_01ff864c	ScriptVm_PopOperand	fix	The logical-not and assignment opcode handlers use this routine to pop typed operand entries from their VM context stack.
+func	func_01ff83a8	OSi_ReadCardRom32	keep	The three-argument card-page command loop and aligned word copies match the reference SDK ROM-read routine.
+func	func_01ff8fbc	ScriptVm_ApplyBinaryOp	fix	Decodes two VM operands, selects the numeric mode and invokes the operator callback before pushing its result.
+func	func_01ff8e70	ScriptVm_DecodeOperand	keep	Decodes immediate values and direct or dereferenced local/global variable operands for the VM instruction handlers.
+func	func_01ff907c	ScriptVm_ApplyLogicalNot	fix	Pops and decodes one operand and pushes its logical negation as an integer value.
+func	func_01ff89f0	ScriptVm_ApplyPower	fix	Calls the exponentiation implementation 0201524c through 02017020 and stores either an integer or floating result.
+func	func_01ff8aa0	ScriptVm_ApplyModulo	fix	Uses signed integer remainder or the floating remainder implementation 02014eb0 through 02017014 according to operand mode.
+func	func_01ff9574	GraphicsTransferQueue_GetReadEntry	fix	Returns the head entry consumed by 01ff95cc during VBlank to dispatch queued graphics uploads.
+func	func_01ff9580	GraphicsTransferQueue_GetWriteEntry	fix	Returns the tail entry filled by 02083470 before the graphics transfer queue advances its write position.
+func	func_01ff951c	GraphicsTransferQueue_Reset	fix	Resets the transfer queue head, tail, count and pending-byte total before its producer and VBlank consumer use it.
+func	func_020ca704	HitRects_Init	keep	Clears all rectangle records and count then enables the set through the byte tested by HitRects_FindAt.
+func	func_020ca724	HitRects_SetEnabled	keep	Writes the enabled byte tested by HitRects_FindAt and the registered-set overlap check.
+func	func_020ca730	HitRects_Add	keep	Appends bounds and flags to the sixteen-entry hit rectangle set after clamping coordinates to the screen.
+func	func_020cae98	SystemData_FreeTable	fix	Frees the selected sysdata archive table pointer and clears its table slot.
+func	func_020cae38	SystemData_PollLoads	fix	Closes and clears completed sysdata file requests and reports whether every request has completed.
+data	data_0213145c	gSystemDataPendingRequests	fix	This is the request-handle member at plus four of each eight-byte system-data table slot, polled and cleared by 020cae38.
+func	func_020cb648	ItemRecipe_GetData	fix	Returns the three ingredient IDs matched against selected inventory materials by ov008_02137bdc to determine the resulting item.
+func	func_020cb7a8		drop	The eight rows group IDs used by world-map and auction code but their exact entity is unproved; inspect ov003_02133e80 and location presentation consumers.
+func	func_020e89b4		drop	It maps a primary or associated ID to the unidentified eight-row group; identify table32 through ov003_02133ecc before assigning a domain name.
+func	func_020cad30		drop	Only a saved-flag range used to gate world-map groups is proved; trace the corresponding setter and map presentation before naming the flag meaning.
+func	func_020bd444	BattleMenu_DisableEntry	fix	Sets the menu entry bit that 020bd55c skips while choosing an enabled battle-command selection.
+func	func_ov000_01ffd29c	Mtx_TransformPoint	fix	Applies fixed-point 3x3 linear transform plus matrix translation to xyz; translation makes this a point transform.
+func	func_ov000_01ffd224	Mtx_SetCurrent	fix	MI_CpuCopy8 copies FROM argument TO current matrix, so proposed getter reverses transfer direction.
+func	func_ov000_01ffe028	Mtx_BuildFromRotation	keep	Selects six angle-order builders; axis helpers build X/Y/Z rotations and concatenate them, with identity homogeneous rows.
+func	func_ov000_01fff130	Curve_EvaluateVector	fix	Evaluates three piecewise-linear curve channels with sharing/random combination and zero/unit defaults; Curve domain is proven without assuming Anim ownership.
+func	func_ov007_0213dda4	MenuWidget_CloseTree	fix	Recursively requests child closure and sets pending/closing bits; callbacks 021383fc/0213cc28 consume those bits then close parent.
+func	func_ov007_0213dc8c	MenuWidget_IsReady	fix	Returns readiness bit aggregated from child readiness in 021383fc/0213cc28; null children count as ready.
+func	func_ov007_0213dedc	MenuWidget_Dismiss	fix	Destroys already-closed widget or requests recursive closure and enables destruction on closed-message completion.
+func	func_ov007_0213deb0	MenuWidget_DestroyIfClosed	fix	Returns existing pointer until closed-message flag is set, then destroys widget and returns null.
+func	func_ov007_0213e6b4		drop	Entry record represents availability and optional referenced ID, not general unsetness; identify action types in 0213d4f4 before naming.
+func	func_ov007_02135614	ClanPub_GetResource	fix	Resource loader at owner +0x2d4 resolves verified pub_clan name through 020e51f0; 02135158 resource descriptor contains pub_clan pointer.
+data	data_ov007_02142960	gClanPubWindow	fix	Singleton is assigned by 02135158 callback whose resource descriptor 02142284 points to verified pub_clan string; cleared on destruction.
+func	func_ov008_02138cb0	Shop_IsPreviewReady	fix	Reads ready flag cleared during preview startup/teardown and set after preview assets load in 021389e8; main 0210148c waits for it.
+func	func_ov008_02138c64	Shop_OpenSelectedPreview	fix	Resets preview state, passes selected entry ID to preview initializer and spawns asset/draw task 021389e8.
+data	data_ov008_02139b40	gShop	keep	Shared block holds shop context pointers and preview lifecycle flags; 02138e04 loads verified shop_icons and 02138c64 selects current shop entry.
+func	func_ov007_0213de80	MenuWidget_IsClosed	fix	Reads flag set by close-complete message 6 in 021383fc/0213cc28; null widgets count as closed.
+func	func_ov007_0213de9c	MenuWidget_Destroy	fix	Null-safe destruction of same menu-widget family through generic node destructor 020b1fdc.
+func	func_ov004_02134750	Auction_FindCurrentBidderIndex	keep	Compares current participant identifier with each of six bidder identifiers initialized by 02136ad8 and returns matching index.
+func	func_ov004_02138430		drop	Draws two images at percent-scaled X but marker purpose is unknown; trace texture handle +0x30 creation and event record +0x954 before GaugePair.
+func	func_ov005_02136334	AuctionSub_WaitKeyOrTouch	keep	Clears inputs then yields until A/B or accepted touch; auction subscreen ownership is established by 0213563c resources.
+func	func_ov005_0213627c	AuctionSub_WaitWindowText	fix	Waits for text state 8; A/touch accelerates text through 0204ff50 and does not return early as proposed OrInput suggests.
+func	func_ov005_02133088	AuctionSub_QueueSprite	fix	Fills 10-byte entry consumed by 02136b98 into OAM renderer 02102a88 using frame index, x/y, and palette field.
+func	func_ov005_02135c10	AuctionSub_TryAddBidder	fix	Adds eligible identifier to bidder list 021318e4 only if absent and capacity remains; 02136ad8 maps that same list to bidder rows.
+func	func_ov005_021335f8		drop	Wrapper tests save-block byte +0x6c[area] bit 0 via 020e8a70; actual flag meaning is unproved, so Call3e8 is rejected.
+func	func_ov011_0213d448		drop	Comparator sorts on record byte +9 via field 7 but meaning is unproved; trace record writers before replacing numeric Field7.
+func	func_ov011_0213d390	PartyMenu_GetSlotObject	keep	Returns one of 16 panel/node objects created into +0x88 array by 0213ca74 after clamping slot index.
+func	func_ov011_0213f328	PartyMenu_PollWindowInput	keep	Polls window lifecycle, consumes A/B or touch, copies selection/cancel result and returns completion on state 6.
+func	func_ov011_0213ff04		drop	Option byte 2 selects an unknown display mode in 020e007c; follow 020dd648 and model/status presentation before naming Request2.
+data	data_ov007_02142970		drop	Ov7WinMode is an overlay-number placeholder and block contains several fields; trace mode-setting callers and 0213df34 resource ownership.
+data	data_ov011_02143ca8		drop	This is distinct bt_status lifecycle/list context rather than established hensei-menu singleton; trace 02143350/02142ffc to identify scene purpose.
+func	func_ov000_01fff070	Curve_EvaluateTrack	fix	Selects one of two point tables, optionally wraps x by track limit, and linearly interpolates adjacent points; consumed by 01ffeff4/01fff130.
+func	func_ov000_01ffeff4	Curve_EvaluateChannel	fix	Evaluates first curve track and optional second track then combines through 01ffee74; consumers 01fff130 evaluate three such channels.
+func	func_ov000_01ffee74	Curve_ApplyRandomVariation	fix	Uses curve mode to add/subtract bounded randomness, vary multiplicatively or choose between base/limit; called by channel evaluator.
+func	func_ov012_02135b14	NameEntry_WriteCharacter	fix	Copies encoded character string into current two-byte text slot, advances bounded cursor and requests text redraw; caller 02135b84 supplies selected character message.
+func	func_ov012_02135bb4	NameEntry_DeleteCharacter	fix	Moves cursor back when allowed, shifts following encoded character slots left and fills last slot with blank; called by name-entry backspace path.
+func	func_ov012_02135ce8	NameEntry_CommitText	fix	Trims blank character slots and concatenates retained text into save-state name field +0x2c or +0x18; called by confirm handler 02136594.
+func	func_ov009_021342b4	SaveMenu_LoadSlot	fix	Prompts for selected slot, reads payload using directory metadata, copies payload+8 into game state and records loaded slot/result.
+func	func_ov009_02133e14	SaveMenu_WriteSlot	fix	Prompts for destination, serializes game state, writes payload and checksummed directory, then updates displayed slot metadata.
+data	data_ov009_02134e6c	gSaveMenu	fix	Allocated in 02133684 and used by 02134c90/load/write routes for window, sound and save-directory/slot state.
+func	func_ov013_02133324	Wireless_GetSendPacket	fix	Returns data_ov013_0213d1e0 that 02133dc8 fills with sequence, mode flags and pending name for outgoing wireless data.
+data	data_ov013_0213d1e0	gWirelessSendPacket	fix	Buffer returned by 02133324, cleared in session start 02134100 and populated by outgoing packet builder 02133dc8.
+func	func_ov013_021346fc	Wireless_InitUi	fix	Allocates UI state, loads verified Wireless resource, creates root node and hides it until session needs it.
+func	func_ov013_0213480c	Wireless_DestroyUi	fix	Closes UI root and waits for completion, unloads Wireless/shared resources then frees and clears UI state; called by Wireless_Main.
+func	func_ov000_01ffd364	Mtx_RotateX	fix	Builds angle-indexed X-axis rotation with sine/cosine and concatenates it into caller matrix; invoked by rotation-order builder.
+func	func_ov000_01ffd3bc	Mtx_RotateY	fix	Builds angle-indexed Y-axis rotation with sine/cosine and concatenates it into caller matrix; invoked by rotation-order builder.
+func	func_ov000_01ffd414	Mtx_RotateZ	fix	Builds angle-indexed Z-axis rotation with sine/cosine and concatenates it into caller matrix; invoked by rotation-order builder.
+data	data_027e1328	gCurrentTransformMatrix	fix	Receives 0x40-byte matrix from 01ffd224 and supplies coefficient rows to point transformer 01ffd29c together with contiguous row symbols.
+func	func_ov015_021334c4	StaffRoll_CreateWindow	fix	Spawns staff-roll callback 02133164 with background/slide resource arguments and stores resulting window in global +0xc.
+func	func_ov015_0213350c	StaffRoll_IsWindowDone	fix	Polls stored staff-roll window completion and clears pointer when finished; StaffRoll_StateStep waits on it before audio teardown.
+data	data_0212b0a0	gMainSaveBlock	fix	The block is serialized as 0x3400 bytes by 0210d6f4 through 020898e8 and restored to the same address by 0210db3c.
