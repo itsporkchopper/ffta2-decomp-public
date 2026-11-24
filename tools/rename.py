@@ -15,11 +15,12 @@ comment.
 A pair is valid when OLD is a symbol in some symbols.txt, NEW is a C
 identifier that is not a keyword, not a symbol already, not the NEW of
 another pair, and not a word that already occurs anywhere in src/ or
-include/ (a local, field, typedef or macro of that name would collide).
+include/ (C, headers and assembly; a local, field, typedef, macro or
+assembly label of that name would collide).
 
 apply rewrites every whole-word occurrence of OLD in config/, src/,
 tools/asm_functions.txt and tools/compiler_overrides.txt, moves the
-source file src/MODULE/OLD(.thumb).c to NEW with `git mv` (delinks.txt
+source file src/MODULE/OLD(.thumb).c or .s to NEW with `git mv` (delinks.txt
 names it, so the path there changes with the word), and appends
 `OLD NEW` to tools/renames.txt (the record `which` reads; integrate.sh
 reapplies it harmlessly). docs/ keeps the old names: they are history,
@@ -84,7 +85,7 @@ def symbol_names() -> dict[str, str]:
 
 def tree_files() -> list[Path]:
     files = [p for p in (ROOT / "config").rglob("*.txt")]
-    files += [p for p in (ROOT / "src").rglob("*") if p.suffix in (".c", ".h")]
+    files += [p for p in (ROOT / "src").rglob("*") if p.suffix in (".c", ".h", ".s")]
     files += [ROOT / e for e in EXTRA if (ROOT / e).exists()]
     return files
 
@@ -93,7 +94,7 @@ def source_words() -> set[str]:
     words = set()
     for base in ("src", "include"):
         for p in (ROOT / base).rglob("*"):
-            if p.suffix in (".c", ".h"):
+            if p.suffix in (".c", ".h", ".s"):
                 words.update(WORD.findall(p.read_text(errors="replace")))
     return words
 
