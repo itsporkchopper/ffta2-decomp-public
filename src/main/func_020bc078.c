@@ -1,6 +1,6 @@
 #include "types.h"
 extern u8 *UnitRoster_GetArray(void);
-extern u32 func_020bbf5c(u8 *o, s32 a, s32 b);
+extern u32 Unit_EvaluateEquipmentLearningProgress(u8 *o, s32 a, s32 b);
 #pragma opt_strength_reduction off
 BOOL func_020bc078(s32 a, s32 b) {
     u8 *o;
@@ -11,7 +11,7 @@ BOOL func_020bc078(s32 a, s32 b) {
     i = 0;
     goto cond;
 body:
-    if (func_020bbf5c(o, a, b) != 0) r = 1;
+    if (Unit_EvaluateEquipmentLearningProgress(o, a, b) != 0) r = 1;
     i++;
     o += 0x11c;
 cond:

@@ -12,14 +12,14 @@ typedef struct {
 } Q;
 extern u32 *data_02128b80;
 extern void EfxNode_ProcessActivationSlots(s32 a, void *o);
-extern void func_02031abc(void *o, void *x);
+extern void EfxElement_Release(void *o, void *x);
 extern s32 FX_ModS32(s32 a, u32 b);
 extern s32 Curve_EvaluateChannel(void *a, s32 b);
 extern s32 FX_Div(s32 a, s32 b);
 extern void Vec3_AddTo(V4 *a, V4 *b);
 extern void func_ov000_01ffe444(V4 *a, s32 b);
 extern void func_ov000_01ffe49c(V4 *a, s32 b);
-extern void func_020316cc(void *o);
+extern void EfxElement_UpdatePositionHistory(void *o);
 extern u8 *EfxTransform_Find(void *h, u32 i);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
 extern u8 *EfxNode_Find(void *a, s32 b, s32 c);
@@ -39,7 +39,7 @@ s32 func_020313d0(Q *o, X *x, s32 dt)
     }
     if (o->f30 != 0 && o->f20 > (o->f30 << 12)) {
         EfxNode_ProcessActivationSlots(3, o);
-        func_02031abc(o, x);
+        EfxElement_Release(o, x);
         return 0;
     }
     n = (o->f20 >> 12) - o->f28;
@@ -101,7 +101,7 @@ cond:
         }
     }
     if (o->p10->b44 == 0) {
-        func_020316cc(o);
+        EfxElement_UpdatePositionHistory(o);
         EfxNode_ProcessActivationSlots(2, o);
     }
     return n;

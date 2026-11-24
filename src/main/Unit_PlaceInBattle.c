@@ -6,7 +6,7 @@ typedef struct {
 } UnitFlagsView;
 
 extern u8 *Unit_InitBattleSlot(UnitFlagsView *a);
-extern void func_020b8c0c(UnitFlagsView *a);
+extern void Battle_InsertUnitPointer(UnitFlagsView *a);
 
 u8 *Unit_PlaceInBattle(UnitFlagsView *unit, u8 tileX, u8 tileY, u8 direction)
 {
@@ -18,6 +18,6 @@ u8 *Unit_PlaceInBattle(UnitFlagsView *unit, u8 tileX, u8 tileY, u8 direction)
     battleSlot[8] = tileX;
     battleSlot[9] = tileY;
     battleSlot[0xa] = direction;
-    func_020b8c0c(unit);
+    Battle_InsertUnitPointer(unit);
     return battleSlot;
 }

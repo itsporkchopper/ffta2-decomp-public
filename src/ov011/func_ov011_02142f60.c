@@ -21,7 +21,7 @@ extern Ent *func_020cbac8(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_02091aac(void);
 extern void func_020963e8(void *, void *);
-extern u8 func_020b8c88(s32);
+extern u8 UnitRoster_CalculateBiasedGrowthAverage(s32);
 extern void Unit_InitRecord(void *, void *);
 extern void Unit_RerollDuplicateName(void *, s32);
 extern void func_02096098(void *, void *);
@@ -36,7 +36,7 @@ void func_ov011_02142f60(void) {
     MI_CpuFill8(lp, 0, 0x1c);
     e = base + func_02091aac();
     func_020963e8(lp, e);
-    lp->b3 = func_020b8c88(0);
+    lp->b3 = UnitRoster_CalculateBiasedGrowthAverage(0);
     if (lp->b3 < e->b2) lp->b3 = e->b2;
     if (lp->b3 > e->b3) lp->b3 = e->b3;
     Unit_InitRecord(d, lp);

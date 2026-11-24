@@ -15,7 +15,7 @@ typedef struct {
 typedef struct { u8 pad[0x16]; u8 pad16a : 4; u8 f16_4 : 1; } R;
 typedef struct { u8 pad[8]; u16 h8; u16 ha; } V;
 
-extern u32 func_020b58a8(u32 v);
+extern u32 Battle_GetUnitBySlotIndex(u32 v);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern E *func_0207d428(F *f, u32 id, s32 n);
 extern E *func_0207b9a8(F *f);
@@ -76,7 +76,7 @@ s32 func_0207db8c(O *o, u32 id, u32 a, u32 b) {
     u32 r11;
 
     if (id == 0) goto tail;
-    h = func_020b58a8(id);
+    h = Battle_GetUnitBySlotIndex(id);
     MI_CpuFill8(&buf, 0, 8);
     o->h24 = o->h24 + 1;
     e = func_0207d428(o->f0c, h, b);
@@ -198,7 +198,7 @@ after:
     if (r11 < 0x289 || r11 > 0x289 + 0xc) ret = -1;
 tail:
     if (a != 0) {
-        u32 h2 = func_020b58a8(a);
+        u32 h2 = Battle_GetUnitBySlotIndex(a);
         E *e2 = func_0207d428(o->f0c, h2, b + 1);
         if (e2 == 0) return -1;
         if (func_0207da14(e2) == 0) {

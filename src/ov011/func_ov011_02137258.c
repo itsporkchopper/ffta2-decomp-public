@@ -53,7 +53,7 @@ extern u32 Unit_GetProperty(u8 *, s32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern u16 func_020b6b4c(s32, void *, u8 *, M *);
 extern u32 Msg_GetString(u16, s32, s32);
-extern u8 *func_020bbde8(u8 *, u16, u16, u8, s32 *, s32, s32);
+extern u8 *Unit_GetAbilityProgressPointer(u8 *, u16, u16, u8, s32 *, s32, s32);
 extern void Mem_Free(void *);
 
 u16 func_ov011_02137258(Self *self, u8 a, u16 *out1, s32 *out2) {
@@ -120,7 +120,7 @@ body: {
         e->w0 = Msg_GetString(e->h4 + 0xbb8, 0, 0);
         h6 = e->h6;
         h4 = e->h4;
-        r = func_020bbde8(o, h4, h6, Unit_GetProperty(o, 6), &loc, 0, 1);
+        r = Unit_GetAbilityProgressPointer(o, h4, h6, Unit_GetProperty(o, 6), &loc, 0, 1);
         e->lo = loc;
         e->b17 = src->f4;
         e->b18 = src->f5;

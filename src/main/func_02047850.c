@@ -5,7 +5,7 @@ extern F data_021298bc[];
 extern E data_021298b8[];
 extern F data_021298b0[];
 extern u8 data_021298ac;
-extern s32 func_020b58a8();
+extern s32 Battle_GetUnitBySlotIndex();
 extern s32 func_020e007c(s32 a, s32 b, void *c);
 extern s32 func_020acea4(s32 a);
 #pragma opt_strength_reduction off
@@ -15,7 +15,7 @@ void func_02047850(void)
     goto cond;
 body:
     if (data_021298bc[i].f & 1) {
-        if (func_020e007c(i, func_020b58a8(data_021298b8[i].a), &data_021298b0[i]) != 0) {
+        if (func_020e007c(i, Battle_GetUnitBySlotIndex(data_021298b8[i].a), &data_021298b0[i]) != 0) {
             data_021298bc[i].f &= ~1;
         }
     }
@@ -23,7 +23,7 @@ body:
 cond:
     if (i < 2) goto body;
     if (data_021298ac != 0) {
-        if (func_020acea4(func_020b58a8()) != 0) {
+        if (func_020acea4(Battle_GetUnitBySlotIndex()) != 0) {
             data_021298ac = 0;
         }
     }

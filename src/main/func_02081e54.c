@@ -4,7 +4,7 @@
 typedef struct { u8 pad[0xa]; u16 f0a; u8 pad2[0x2c]; } E;
 typedef struct { u8 pad[0x1a]; u8 cnt : 4; u8 hi : 4; u8 f1b : 4; u8 hi2 : 4; u8 pad2[0x44]; E e[1]; } S;
 extern void MI_CpuFill8(void *, s32, s32);
-extern void *func_020b58a8(void *);
+extern void *Battle_GetUnitBySlotIndex(void *);
 extern s32 Battle_GetContext(void);
 extern void func_0207d8b0(s32, void *, s32, E *, s32, void *, s32, s32);
 extern void func_0207d910(void *, E *, s32);
@@ -17,7 +17,7 @@ s32 func_02081e54(S *s, void *x)
     void *h;
     s32 i;
     MI_CpuFill8(buf, 0, 8);
-    h = func_020b58a8(x);
+    h = Battle_GetUnitBySlotIndex(x);
     i = 0;
     goto cond;
 body:

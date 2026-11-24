@@ -12,7 +12,7 @@ extern U *UnitRoster_GetArray(void);
 extern U *BattleSlot_GetArray(void);
 extern U *BattleSlot_GetProperty(U *q, u32 n);
 extern s32 Unit_CheckGeneratedNameCollision(U *a, U *b);
-extern u16 func_020b92f4(U *u);
+extern u16 Unit_GenerateNameMessageId(U *u);
 
 static inline BOOL z6(U *unit)
 {
@@ -80,7 +80,7 @@ c1:
     k = 0;
     goto c3;
 b3:
-    candidateNameMessageId = func_020b92f4(unit);
+    candidateNameMessageId = Unit_GenerateNameMessageId(unit);
     found = 0;
     i = 0;
     goto c4;
@@ -100,5 +100,5 @@ e4:
     k++;
 c3:
     if (k < 0x2a) goto b3;
-    unit->nameMessageAndFlag = func_020b92f4(unit);
+    unit->nameMessageAndFlag = Unit_GenerateNameMessageId(unit);
 }

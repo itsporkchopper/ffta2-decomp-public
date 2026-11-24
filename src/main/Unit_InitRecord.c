@@ -27,9 +27,9 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern UnitTemplateInitView *UnitTemplate_GetData(void);
 extern u32 Unit_GetDataProperty(UnitInitRecordView *u, u32 n);
 extern u32 Unit_GetProperty(UnitInitRecordView *u, u32 n);
-extern s32 func_020b9054(UnitInitRecordView *u);
-extern u16 func_020b92f4(UnitInitRecordView *u);
-extern void func_020b92c4(UnitInitRecordView *u, UnitInitConfigView *s);
+extern s32 Unit_AdvanceGrowthStage(UnitInitRecordView *u);
+extern u16 Unit_GenerateNameMessageId(UnitInitRecordView *u);
+extern void Unit_CopyConfigurationLoadout(UnitInitRecordView *u, UnitInitConfigView *s);
 
 static inline BOOL tst(UnitInitRecordView *unit)
 {
@@ -66,7 +66,7 @@ UnitInitRecordView *Unit_InitRecord(UnitInitRecordView *unit, UnitInitConfigView
         if (templateData->f16 != 0) unit->f12 = templateData->f16;
     } else {
         unit->unitType = config->unitType;
-        unit->nameMessageAndFlag = func_020b92f4(unit);
+        unit->nameMessageAndFlag = Unit_GenerateNameMessageId(unit);
         unit->f10 = Unit_GetDataProperty(unit, 0x4d);
         unit->f12 = Unit_GetDataProperty(unit, 0x4e);
     }
@@ -82,12 +82,12 @@ UnitInitRecordView *Unit_InitRecord(UnitInitRecordView *unit, UnitInitConfigView
     i = 0;
     goto cond;
 body:
-    if (func_020b9054(unit) == 0) goto done;
+    if (Unit_AdvanceGrowthStage(unit) == 0) goto done;
     i++;
 cond:
     if (i < config->f3) goto body;
 done:
-    func_020b92c4(unit, config);
+    Unit_CopyConfigurationLoadout(unit, config);
     unit->f1d = 1;
     unit->f1e = Unit_GetDataProperty(unit, 0x6d);
     unit->f1f = Unit_GetDataProperty(unit, 0x6e);

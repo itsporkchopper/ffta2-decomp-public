@@ -2,7 +2,7 @@
 
 extern u32 Unit_GetProperty(void *w, s32 k);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern void *func_020b8dcc(s32 k);
+extern void *Battle_CalculateUnitGrowthAverage(s32 k);
 extern void *func_020f011c(void *p);
 extern u32 func_020f0078(void *p, s32 k);
 extern s32 func_020f1c18(u32 v, void *c);
@@ -32,7 +32,7 @@ u8 func_020b7818(void *w, s32 n, u16 *out, void *c)
         }
     }
     if (ok != 0) {
-        p = func_020f011c(func_020b8dcc(0));
+        p = func_020f011c(Battle_CalculateUnitGrowthAverage(0));
         cnt = 0;
         if (n <= 0) {
             return 0;

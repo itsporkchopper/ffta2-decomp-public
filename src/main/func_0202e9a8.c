@@ -52,7 +52,7 @@ typedef struct {
     s32 f12c, f130, f134;
 } O;
 
-extern void func_02031860(N *, void *, s32);
+extern void EfxElement_UpdateByKind(N *, void *, s32);
 extern V16 Curve_EvaluateVector(void *, s32);
 extern u32 EfxNode_GetSourceTransformId(void *);
 extern void *EfxTransform_Find(u32, u32);
@@ -82,7 +82,7 @@ u32 func_0202e9a8(O *o, s32 t)
     goto cond;
 body:
     nx = n->next;
-    func_02031860(n, o, t);
+    EfxElement_UpdateByKind(n, o, t);
     n = nx;
 cond:
     if (n != 0) goto body;

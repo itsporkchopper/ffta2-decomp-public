@@ -9,7 +9,7 @@ extern u8 *func_020bcaa4(void);
 extern u8 *func_020bcab8(void);
 extern u32 Unit_EncodeStorageReference(void *);
 extern void BattleSlot_UpdateDerivedProperties(void *);
-extern void func_020b8c0c(void *);
+extern void Battle_InsertUnitPointer(void *);
 extern u32 Unit_GetProperty(void *, s32);
 extern s32 Unit_TestFlagSafe(void *, s32);
 extern u8 *Battle_GetContext(void);
@@ -55,7 +55,7 @@ body:
         p->f14 = (u16)p->f14;
         p->f14 |= Unit_EncodeStorageReference(r9);
         BattleSlot_UpdateDerivedProperties(p);
-        func_020b8c0c(r9);
+        Battle_InsertUnitPointer(r9);
         fl = 0;
         if (t20(r9)) {
             if (t80(r9)) {

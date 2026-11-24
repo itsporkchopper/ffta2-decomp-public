@@ -10,7 +10,7 @@ typedef struct {
     u8 pad3[3];
 } S;
 extern void MI_CpuFill8(void *, s32, s32);
-extern u8 func_020b8c88(u16);
+extern u8 UnitRoster_CalculateBiasedGrowthAverage(u16);
 extern void *func_02093ea4(S *);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_GetOrCreateDefault(u8 *, void *);
@@ -30,7 +30,7 @@ s32 func_02097dec(A *a, s32 flag)
     s.b1e = 0;
     s.b1f = 4;
     s.b20 = 0;
-    s.b3 = func_020b8c88(s.h);
+    s.b3 = UnitRoster_CalculateBiasedGrowthAverage(s.h);
     if (flag != 0) {
         s.b20 = a->b8;
     }

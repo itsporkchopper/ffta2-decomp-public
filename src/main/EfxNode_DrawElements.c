@@ -2,7 +2,7 @@
 
 typedef struct N { u8 pad[0x14]; struct N *prev; struct N *next; } N;
 typedef struct F { u8 pad[0x264]; u8 f : 2; } F;
-extern void func_02031964(N *n, u8 *o);
+extern void EfxElement_DrawByKind(N *n, u8 *o);
 
 void EfxNode_DrawElements(u8 *node)
 {
@@ -13,7 +13,7 @@ void EfxNode_DrawElements(u8 *node)
         goto c1;
     b1:
         nextInTraversal = element->next;
-        func_02031964(element, node);
+        EfxElement_DrawByKind(element, node);
         element = nextInTraversal;
     c1:
         if (element != 0) goto b1;
@@ -23,7 +23,7 @@ void EfxNode_DrawElements(u8 *node)
     goto c2;
 b2:
     nextInTraversal = element->prev;
-    func_02031964(element, node);
+    EfxElement_DrawByKind(element, node);
     element = nextInTraversal;
 c2:
     if (element != 0) goto b2;

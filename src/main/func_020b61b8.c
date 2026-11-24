@@ -24,7 +24,7 @@ typedef struct {
 extern s32 ItemAbility_BuildLearningRows(void *o, u32 h, s32 k, void *buf);
 extern Rec *AbilityData_GetRecord(s32 id);
 extern u32 Unit_GetProperty(void *o, s32 k);
-extern u8 *func_020bbde8(void *o, s32 id, s32 a, u32 t, void *p, s32 x, s32 y);
+extern u8 *Unit_GetAbilityProgressPointer(void *o, s32 id, s32 a, u32 t, void *p, s32 x, s32 y);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -71,7 +71,7 @@ s32 func_020b61b8(u8 *o, s32 id, s32 a, Fl *f, s32 *out)
         }
     }
     if ((f->flags & 0xe) == 0) goto z;
-    r = func_020bbde8(o, id, a, Unit_GetProperty(o, 6) & 0xff, &buf14, 0, 0);
+    r = Unit_GetAbilityProgressPointer(o, id, a, Unit_GetProperty(o, 6) & 0xff, &buf14, 0, 0);
     if (r == 0) {
         if (out != 0) {
             *out = 1;

@@ -21,7 +21,7 @@ extern void UiElement_SetVisibleWithChildren(El *e, u32 v);
 extern void UiNumber_SetValue(El *e, u32 a, u32 b);
 extern u32 Unit_GetProperty(void *o, u32 a);
 extern void UiText_SetMessage(El *e, u32 a, u32 b);
-extern void func_020b9268(void *o, u32 a);
+extern void Unit_AddGrowthProgress(void *o, u32 a);
 void func_020fd948(O *o)
 {
     u8 *t;
@@ -66,7 +66,7 @@ void func_020fd948(O *o)
     r6 = Unit_GetProperty(o->f80, 0xe) & 0xff;
     if (r6 > 0x63) r6 = 0x63;
     UiNumber_SetValue(UiElement_FindById((u8 *)o + 0x24, 0x22), 0, r6);
-    func_020b9268(o->f80, o->b87 + o->h88);
+    Unit_AddGrowthProgress(o->f80, o->b87 + o->h88);
     r5 = Unit_GetProperty(o->f80, 0xe) & 0xff;
     if ((s32)r5 > (s32)r6) {
         if (r5 > 0x63) r5 = 0x63;

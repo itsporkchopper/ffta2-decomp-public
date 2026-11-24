@@ -2,18 +2,18 @@
 
 extern s32 *Battle_GetUnitTable(void);
 
-void func_020b8c0c(s32 x)
+void Battle_RemoveUnitPointer(s32 unit)
 {
-    s32 *t = Battle_GetUnitTable();
+    s32 *battleUnits = Battle_GetUnitTable();
     s32 i;
-    if (x == 0) {
+    if (unit == 0) {
         return;
     }
     i = 0;
     goto cond;
 body:
-    if (t[i] == 0) {
-            t[i] = x;
+    if (unit == battleUnits[i]) {
+            battleUnits[i] = 0;
             return;
         }
     i++;

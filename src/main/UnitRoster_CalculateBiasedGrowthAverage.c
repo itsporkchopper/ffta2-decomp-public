@@ -5,17 +5,17 @@ extern s32 Unit_GetProperty(void *o, s32 n);
 extern u8 *UnitRoster_GetArray(void);
 extern s32 _s32_div_f(s32 a, s32 b);
 
-static inline BOOL z6(void *o) { return Unit_GetProperty(o, 6) == 0; }
-static inline BOOL t20(void *o) { return (Unit_GetProperty(o, 8) & 0x20) != 0; }
+static inline BOOL z6(void *unit) { return Unit_GetProperty(unit, 6) == 0; }
+static inline BOOL t20(void *unit) { return (Unit_GetProperty(unit, 8) & 0x20) != 0; }
 
-u8 func_020b8c88(u32 flags)
+u8 UnitRoster_CalculateBiasedGrowthAverage(u32 flags)
 {
-    u8 *p;
+    u8 *rosterUnit;
     s32 i;
     s32 sum;
     s32 cnt;
 
-    p = UnitRoster_GetArray();
+    rosterUnit = UnitRoster_GetArray();
     sum = 0;
     cnt = 0;
     i = 0;
@@ -23,15 +23,15 @@ u8 func_020b8c88(u32 flags)
     goto cond;
 body:
 
-        if (!z6(p)) {
-            if (!t20(p)) {
-                sum += Unit_GetProperty(p, 0xe);
+        if (!z6(rosterUnit)) {
+            if (!t20(rosterUnit)) {
+                sum += Unit_GetProperty(rosterUnit, 0xe);
                 cnt++;
             }
         }
     
     i++;
-    p += 0x11c;
+    rosterUnit += 0x11c;
 cond:
     if (i < 0x18) goto body;
     if (cnt == 0) {

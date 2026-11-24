@@ -81,7 +81,7 @@ extern u8 data_02128584[], data_02128588[], data_0212858c[], data_02128590[], da
 extern void EfxNode_ReleaseExceptSerial(s32);
 extern void func_02029384(s32);
 extern void Efx_CopyInstanceStateToContext(A *);
-extern u32 func_020b58a8(u32);
+extern u32 Battle_GetUnitBySlotIndex(u32);
 extern void func_02091738(u32);
 extern void EfxAudio_PlaySoundEvent(u32, E *, s32, s32, s32);
 extern void func_02039f58(u32, u32);
@@ -215,7 +215,7 @@ body:
             data_02128f44 = b;
             data_02128f3c = sc;
             gEfxCurrentInstance->b1f1++;
-            func_02091738(func_020b58a8(x));
+            func_02091738(Battle_GetUnitBySlotIndex(x));
         } else {
             if (data_0212876c.bit4) a->fc |= 1 << k;
             gEfxCurrentInstance->b1f1++;
@@ -239,7 +239,7 @@ body:
             data_02128f44 = b;
             data_02128f3c = sc;
             gEfxCurrentInstance->b1f1++;
-            func_02091738(func_020b58a8(x));
+            func_02091738(Battle_GetUnitBySlotIndex(x));
         } else {
             if (data_0212876c.bit4) a->fc |= 1 << k;
             gEfxCurrentInstance->b1f1++;

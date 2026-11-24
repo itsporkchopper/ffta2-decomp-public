@@ -4056,7 +4056,7 @@ src/main/EfxTransform_Create.c:
     complete
     .text       start:0x02029174 end:0x020292c8
 
-src/main/func_020312cc.c:
+src/main/EfxElement_InitializeByKind.c:
     complete
     .text       start:0x020312cc end:0x020313d0
 
@@ -4084,7 +4084,7 @@ src/main/func_02027eb4.c:
     complete
     .text       start:0x02027eb4 end:0x02027ee4
 
-src/main/func_020316cc.c:
+src/main/EfxElement_UpdatePositionHistory.c:
     complete
     .text       start:0x020316cc end:0x02031740
 
@@ -4160,7 +4160,7 @@ src/main/EfxTransform_UpdateAttachedPath.c:
     complete
     .text       start:0x02029484 end:0x020294e4
 
-src/main/func_02031860.c:
+src/main/EfxElement_UpdateByKind.c:
     complete
     .text       start:0x02031860 end:0x02031964
 
@@ -4208,7 +4208,7 @@ src/main/func_0202c22c.c:
     complete
     .text       start:0x0202c22c end:0x0202c3f4
 
-src/main/func_02031964.c:
+src/main/EfxElement_DrawByKind.c:
     complete
     .text       start:0x02031964 end:0x02031abc
 
@@ -4276,7 +4276,7 @@ src/main/func_02026454.c:
     complete
     .text       start:0x02026454 end:0x020264fc
 
-src/main/func_0202e964.c:
+src/main/EfxNode_UpdateElementsFixedStep.c:
     complete
     .text       start:0x0202e964 end:0x0202e9a8
 
@@ -4384,7 +4384,7 @@ src/main/func_020301b4.c:
     complete
     .text       start:0x020301b4 end:0x02030214
 
-src/main/func_02031d54.c:
+src/main/EfxElement_RefreshTransformedPosition.c:
     complete
     .text       start:0x02031d54 end:0x02031dbc
 
@@ -14586,7 +14586,7 @@ src/main/Unit_GetBattleSlotProperty.c:
     complete
     .text       start:0x020b5424 end:0x020b5454
 
-src/main/func_020b5454.c:
+src/main/Unit_CompareBattleSlotIndices.c:
     complete
     .text       start:0x020b5454 end:0x020b546c
 
@@ -14598,15 +14598,15 @@ src/main/Unit_TestFlagSafe.c:
     complete
     .text       start:0x020b5980 end:0x020b59a8
 
-src/main/func_020b5860.c:
+src/main/Battle_FindUnitBySelector.c:
     complete
     .text       start:0x020b5860 end:0x020b5874
 
-src/main/func_020b58a8.c:
+src/main/Battle_GetUnitBySlotIndex.c:
     complete
     .text       start:0x020b58a8 end:0x020b58bc
 
-src/main/func_020b596c.c:
+src/main/Battle_FindUnitByTemplate.c:
     complete
     .text       start:0x020b596c end:0x020b5980
 
@@ -14614,7 +14614,7 @@ src/main/func_020b57b0.c:
     complete
     .text       start:0x020b57b0 end:0x020b57c4
 
-src/main/func_020b5874.c:
+src/main/BattleSlot_GetByOneBasedIndex.c:
     complete
     .text       start:0x020b5874 end:0x020b58a8
 
@@ -14622,11 +14622,11 @@ src/main/func_020b58bc.c:
     complete
     .text       start:0x020b58bc end:0x020b58d0
 
-src/main/func_020b58d0.c:
+src/main/BattleSlot_FindByUnitTemplate.c:
     complete
     .text       start:0x020b58d0 end:0x020b596c
 
-src/main/func_020b57c4.c:
+src/main/BattleSlot_FindByUnitSelector.c:
     complete
     .text       start:0x020b57c4 end:0x020b5860
 
@@ -14718,11 +14718,11 @@ src/main/func_020b8978.c:
     complete
     .text       start:0x020b8978 end:0x020b89a0
 
-src/main/func_020b8c0c.c:
+src/main/Battle_InsertUnitPointer.c:
     complete
     .text       start:0x020b8c0c end:0x020b8c48
 
-src/main/func_020b8c48.c:
+src/main/Battle_RemoveUnitPointer.c:
     complete
     .text       start:0x020b8c48 end:0x020b8c88
 
@@ -14790,15 +14790,15 @@ src/main/func_020b7afc.c:
     complete
     .text       start:0x020b7afc end:0x020b7c40
 
-src/main/func_020b9268.c:
+src/main/Unit_AddGrowthProgress.c:
     complete
     .text       start:0x020b9268 end:0x020b92c4
 
-src/main/func_020b92c4.c:
+src/main/Unit_CopyConfigurationLoadout.c:
     complete
     .text       start:0x020b92c4 end:0x020b92f4
 
-src/main/func_020b92f4.c:
+src/main/Unit_GenerateNameMessageId.c:
     complete
     .text       start:0x020b92f4 end:0x020b9360
 
@@ -14926,11 +14926,11 @@ src/main/func_020ba37c.c:
     complete
     .text       start:0x020ba37c end:0x020ba3b4
 
-src/main/func_020b8d64.c:
+src/main/Unit_AdjustGeneratedGrowthStage.c:
     complete
     .text       start:0x020b8d64 end:0x020b8dcc
 
-src/main/func_020b9054.c:
+src/main/Unit_AdvanceGrowthStage.c:
     complete
     .text       start:0x020b9054 end:0x020b9268
 
@@ -15038,7 +15038,7 @@ src/main/func_020baa44.c:
     complete
     .text       start:0x020baa44 end:0x020bacb8
 
-src/main/func_020b8c88.c:
+src/main/UnitRoster_CalculateBiasedGrowthAverage.c:
     complete
     .text       start:0x020b8c88 end:0x020b8d64
 
@@ -15210,7 +15210,7 @@ src/main/BattleMenu_DisableEntry.c:
     complete
     .text       start:0x020bd444 end:0x020bd45c
 
-src/main/func_020bbde8.c:
+src/main/Unit_GetAbilityProgressPointer.c:
     complete
     .text       start:0x020bbde8 end:0x020bbf0c
 
@@ -15334,7 +15334,7 @@ src/main/func_020bc0cc.c:
     complete
     .text       start:0x020bc0cc end:0x020bc154
 
-src/main/func_020bbf0c.c:
+src/main/ItemAbility_EvaluateProgressIncrement.c:
     complete
     .text       start:0x020bbf0c end:0x020bbf5c
 
@@ -15702,7 +15702,7 @@ src/main/func_020c2a20.c:
     complete
     .text       start:0x020c2a20 end:0x020c2aac
 
-src/main/func_020bbf5c.c:
+src/main/Unit_EvaluateEquipmentLearningProgress.c:
     complete
     .text       start:0x020bbf5c end:0x020bc078
 
@@ -21666,7 +21666,7 @@ src/main/EfxPool_ImportLoadedResource.c:
     complete
     .text       start:0x020254d4 end:0x02025764
 
-src/main/func_02031abc.c:
+src/main/EfxElement_Release.c:
     complete
     .text       start:0x02031abc end:0x02031bf8
 
@@ -21986,7 +21986,7 @@ src/main/func_020a6ec0.c:
     complete
     .text       start:0x020a6ec0 end:0x020a6f00
 
-src/main/func_020b8dcc.c:
+src/main/Battle_CalculateUnitGrowthAverage.c:
     complete
     .text       start:0x020b8dcc end:0x020b8ee0
 
@@ -22190,7 +22190,7 @@ src/main/func_020c3980.c:
     complete
     .text       start:0x020c3980 end:0x020c39e8
 
-src/main/func_020b8ee0.c:
+src/main/Unit_CalculateGrowthProperty.c:
     complete
     .text       start:0x020b8ee0 end:0x020b9054
 

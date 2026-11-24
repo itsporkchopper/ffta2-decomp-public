@@ -4,7 +4,7 @@
 typedef struct { s32 a; s32 b; } P;
 typedef struct { u8 pad0[0x10]; u8 *d; u8 pad1[0x24c - 0x14]; P p[2]; } O;
 extern s32 func_02030e0c(O *o, void *a, s32 b);
-extern void func_02031d54(O *o);
+extern void EfxElement_RefreshTransformedPosition(O *o);
 extern s32 Rand_NextBelow(s32 a);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -16,7 +16,7 @@ s32 func_02031c98(O *o, void *a, s32 b)
     s32 i;
     s32 off;
     if (func_02030e0c(o, a, b) == 0) return 0;
-    func_02031d54(o);
+    EfxElement_RefreshTransformedPosition(o);
     pa = o->d + 0x298;
     i = 0;
     pb = o->d + 0x29c;

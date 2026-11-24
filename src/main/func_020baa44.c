@@ -23,7 +23,7 @@ typedef struct {
 extern u32 Unit_GetProperty(void *u, u32 n);
 extern s32 Unit_TestFlagSafe(void *u, u32 n);
 extern W *func_020bca7c(void);
-extern void func_020b8c48(A *a);
+extern void Battle_RemoveUnitPointer(A *a);
 extern void func_02061ec0(A *a);
 extern void func_02098030(A *a);
 extern void BattleSlot_ClearRecord(void *t);
@@ -52,7 +52,7 @@ void func_020baa44(A *a)
     if (a == 0) return;
     t = (void *)Unit_GetProperty(a, 1);
     if (func_020bca7c()->f) {
-        func_020b8c48(a);
+        Battle_RemoveUnitPointer(a);
         return;
     }
     func_02061ec0(a);
@@ -97,6 +97,6 @@ void func_020baa44(A *a)
             MI_CpuFill8(a->f28, 0, 12);
         }
     }
-    func_020b8c48(a);
+    Battle_RemoveUnitPointer(a);
     if (tm(a, 0x10) || tm(a, 0x40)) Unit_ClearRecord(a);
 }

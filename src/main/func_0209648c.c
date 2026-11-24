@@ -25,8 +25,8 @@ extern Q *func_020cbac8(void);
 extern void MI_CpuFill8(void *d, s32 v, u32 n);
 extern void func_020963e8(L *l, Q *q);
 extern s32 UnitData_GetProperty(s32 a, s32 b, s32 c);
-extern u32 func_020b8c88(u32 a);
-extern u32 func_020b8d64(u32 a, u32 b);
+extern u32 UnitRoster_CalculateBiasedGrowthAverage(u32 a);
+extern u32 Unit_AdjustGeneratedGrowthStage(u32 a, u32 b);
 extern s32 func_02093ea4(L *l);
 extern void func_02096098(s32 p, Q *q);
 extern void func_02096210(s32 p, Q *q, s32 n);
@@ -86,11 +86,11 @@ s32 func_0209648c(s32 a, u32 b, u32 c, u32 d, u8 e)
         lp->he |= 0x20;
         break;
     }
-    lp->b3 = func_020b8c88(lp->he);
+    lp->b3 = UnitRoster_CalculateBiasedGrowthAverage(lp->he);
     if (lp->b3 < q->b2) lp->b3 = q->b2;
     if (lp->b3 > q->b3) lp->b3 = q->b3;
     if (q->b2 != q->b3) {
-        lp->b3 = func_020b8d64(lp->b3, lp->he);
+        lp->b3 = Unit_AdjustGeneratedGrowthStage(lp->b3, lp->he);
     }
     p = func_02093ea4(&l);
     func_02096098(p, q);
@@ -112,7 +112,7 @@ s32 func_0209648c(s32 a, u32 b, u32 c, u32 d, u8 e)
         }
     }
     } else {
-        lp->b3 = func_020b8c88(0);
+        lp->b3 = UnitRoster_CalculateBiasedGrowthAverage(0);
         if (lp->b3 < q->b2) lp->b3 = q->b2;
         if (lp->b3 > q->b3) lp->b3 = q->b3;
         p = UnitRoster_CreateUnit(lp);

@@ -276,7 +276,7 @@ extern s32 func_020984d8();
 extern s32 Unit_GetProperty();
 extern s32 func_020b51d4();
 extern s32 Unit_GetBattleSlotProperty();
-extern s32 func_020b58a8();
+extern s32 Battle_GetUnitBySlotIndex();
 extern s32 Unit_TestFlagSafe();
 extern s32 func_020ba3b4();
 extern s32 func_020bb9e0();
@@ -799,7 +799,7 @@ s32 func_020cceb0(S *s, u32 op)
         ScriptVm_ReadArguments(s, data_0211d8b4, &G.l_d8);
         r = Unit_GetBattleSlotProperty(G.l_d8, 0x44);
         s->f208 = r;
-        if (r != 0) s->f208 = func_020b58a8(r);
+        if (r != 0) s->f208 = Battle_GetUnitBySlotIndex(r);
         return 2;
     }
     case 0x668: {

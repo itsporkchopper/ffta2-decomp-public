@@ -14,7 +14,7 @@ extern ItemAbilityFieldsView *ItemData_GetRecord(u32);
 extern u32 Unit_GetProperty(u32, u32);
 extern u32 func_020b7f70(u32, u32);
 extern u32 func_020b82c8(u32, u32);
-extern u8 *func_020bbde8(u32, u32, u32, u32, s32 *, s32 *, u32);
+extern u8 *Unit_GetAbilityProgressPointer(u32, u32, u32, u32, s32 *, s32 *, u32);
 u32 ItemAbility_BuildLearningRows(u32 unit, u32 itemId, u32 clearRowCount, u8 *rows)
 {
     ItemAbilityFieldsView *itemData;
@@ -66,7 +66,7 @@ body:
             r11 = func_020b7f70(t, labelIds[i]);
             x10 = func_020b82c8(t, r11);
         }
-        abilityProgress = func_020bbde8(unit, abilityId, x10, r11, &progressLimit, &v30, 0);
+        abilityProgress = Unit_GetAbilityProgressPointer(unit, abilityId, x10, r11, &progressLimit, &v30, 0);
     }
     off = cnt * 12;
     row = rows + off;

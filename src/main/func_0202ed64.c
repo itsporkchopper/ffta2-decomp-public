@@ -27,7 +27,7 @@ extern void Vec3_AddTo(V4 *a, V4 *b);
 extern s32 func_ov000_01fff668(u8 *a, s32 b);
 extern void func_0202f014(O *o, s32 a, S *s);
 extern void func_0202f1a0(O *o, S *s);
-extern void func_020312cc(Nd *n, O *o, s32 t);
+extern void EfxElement_InitializeByKind(Nd *n, O *o, s32 t);
 
 void func_0202ed64(O *o, s32 t, S *s)
 {
@@ -96,5 +96,5 @@ void func_0202ed64(O *o, s32 t, S *s)
     a0 = rr;
     o->fdc = rr;
     if (s != 0) func_0202f1a0(o, s);
-    func_020312cc(n, o, t);
+    EfxElement_InitializeByKind(n, o, t);
 }

@@ -50,7 +50,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void ResourceHeap_Free(u32 a, void *p);
 extern void *ResourceHeap_Alloc(u32 a, u32 n);
 extern u32 func_020b6b4c(u32 a, void *p, u32 o, void *f);
-extern u32 func_020bbde8(u32 o, u32 a, u32 b, u32 c, void *d, u32 e, u32 f);
+extern u32 Unit_GetAbilityProgressPointer(u32 o, u32 a, u32 b, u32 c, void *d, u32 e, u32 f);
 
 void ItemInfo_RebuildDetailContent(u32 a)
 {
@@ -177,7 +177,7 @@ void ItemInfo_RebuildDetailContent(u32 a)
             b = e8->b;
             a2 = gItemInfoState.f24[i].a;
             t = Unit_GetProperty(o, 6);
-            gItemInfoState.f10[i] = func_020bbde8(o, a2, b, t & 0xff, &gItemInfoState.f18[i], 0, 1);
+            gItemInfoState.f10[i] = Unit_GetAbilityProgressPointer(o, a2, b, t & 0xff, &gItemInfoState.f18[i], 0, 1);
         }
         i++;
     c4:

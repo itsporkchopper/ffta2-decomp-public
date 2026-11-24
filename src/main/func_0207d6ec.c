@@ -6,7 +6,7 @@ typedef struct { u8 pad[0x16]; u8 pad16a : 4; u8 f16_4 : 1; } R;
 typedef struct { u8 pad[4]; u16 f4; } T;
 typedef struct { void *f0; u8 pad[4]; u16 f8; } V;
 
-extern u32 func_020b58a8(u32 v);
+extern u32 Battle_GetUnitBySlotIndex(u32 v);
 extern void func_0207c0b4(Q *q);
 extern R *func_020cb14c(void);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
@@ -24,7 +24,7 @@ void func_0207d6ec(O *o, u32 b, u8 c, T *t) {
     u32 r5;
     R *r4;
     V *v;
-    r5 = func_020b58a8(c);
+    r5 = Battle_GetUnitBySlotIndex(c);
     func_0207c0b4(o->f0c);
     r4 = func_020cb14c();
     x9 = o->f0c->f10;

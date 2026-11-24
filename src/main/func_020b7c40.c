@@ -19,7 +19,7 @@ extern void Mem_Free(void *p);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_020b6b4c(s32 a, void *p, s32 o, W *w);
 extern s32 func_020b5110(s32 o);
-extern u8 *func_020bbde8(s32 a, s32 id, s32 x, s32 t, u32 *cnt, s32 z0, s32 z1);
+extern u8 *Unit_GetAbilityProgressPointer(s32 a, s32 id, s32 x, s32 t, u32 *cnt, s32 z0, s32 z1);
 
 static inline BOOL z6(s32 a) { return Unit_GetProperty(a, 6) == 0; }
 
@@ -64,7 +64,7 @@ s32 func_020b7c40(s32 a, s32 b, Out *out)
     i = 0;
     goto cond;
 body:
-    p = func_020bbde8(a, buf[i].id, buf[i].x, t, &cnt, 0, 0);
+    p = Unit_GetAbilityProgressPointer(a, buf[i].id, buf[i].x, t, &cnt, 0, 0);
     if (flag != 0) {
         s2 = s2 + cnt;
         s1 = s1 + cnt;

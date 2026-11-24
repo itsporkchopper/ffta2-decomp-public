@@ -9,7 +9,7 @@ typedef struct G { s32 f0; L *head; L *tail; } G;
 extern G *data_02128b80;
 extern L *gEfxCurrentNode;
 extern Y *EfxTransform_Find(s32 id, s32 h);
-extern void func_0202e964(L *l);
+extern void EfxNode_UpdateElementsFixedStep(L *l);
 
 void func_0202fe54(void)
 {
@@ -26,7 +26,7 @@ b:
             x = y->x;
             if (x->b9e == 0 && (x->be8 == 0xb || x->be8 == 0x12) && l->z->b44 == 0x40) {
                 gEfxCurrentNode = l;
-                func_0202e964(l);
+                EfxNode_UpdateElementsFixedStep(l);
             }
         }
     }
