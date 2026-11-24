@@ -1,33 +1,36 @@
 # Naming campaign
 
-Goal active: meaningful function/global/parameter/local/field names. No push.
-Landed through24: main/naming base6b51c4c2, ROM SHA-1
-7ec7646c527be6af87e3c7ab0ed454f952842001; all7626 functions match.
-Prior2497 campaign names/4345 bindings,2804 named symbols/registry2775.
+Goal active: meaningful function, global, parameter, local and field names.
+No push. Main/naming committed base: 017b7c6bf032d7ce928e0a83bab5eaafc8ea00eb.
+Through checkpoint25: original ROM SHA-1 and all7626/1508502 match.
+SHA-1: 7ec7646c527be6af87e3c7ab0ed454f952842001. Gate83285 exit0,link41s.
+Landed2547 names/4595 bindings;2854 named symbols,registry2825.
 
-Checkpoint25 applied: exact EFX22/96 patchd7b7f731 then Unit25/154
-patch7085178a;250 new bindings,47 owners,1140 edits. Both independent
-reviews approve originals unchanged. Owner loops30746/1404 exited0,
-22+25 MATCH. Then landing25_verified.tsv applied via rename.py:50 valid,
-0refused,127 files rewritten/50 moved;check29660/apply4723 exit0.
-All47 scoped proposed files compose exactly with simultaneous50 aliases;
-landing25_postalias_scope_checks.json proves bytes/paths. asm_ref cleared.
+Checkpoint26 source APPLIED, not yet committed/gated. Exact original Unit17/67
+patchf5d2f6cf then EFX7/34 patch4dde712e:24 owners/101 bindings/507 edits.
+Peer verdicts8b63ac52/faef84c2 approve originals unchanged, no fixes.
+Owner loops76453/1886 exit0:17+7MATCH. Approved27 aliases then applied:
+session62668 exit0,27valid0refused,73files rewritten,27source moves.
+All24 scoped files equal exact proposed bytes after simultaneous27 aliases;
+landing26_postalias_scope_checks.json proves it;asm_ref safely cleared.
+Applied2574 campaign names/4696 bindings;2881named/registry2852.
+Anonymous5174functions/1364data/523BSS/3labels;ledger2661/2574accepts,
+87historical drops/83open;old four canonical resolutions unchanged.
+Durable30maps,9newresearch files,13planned doc commit paths. Full4author
+reports/4peer reviews/all4lead tables preserved;prior research unchanged.
+Mandatory Unit count erratum ae9edc1a/4869f65d;EFX oldhold receipt cf0a2572.
+Unit stronger research closures copied exactly from sealed proof objects.
 
-Current2547 campaign names/4595 scoped bindings;2854 named symbols,
-registry2825;anonymous5201functions/1364data/523BSS/3labels.
-Ledger2634 rows:2547 unique accepts,87 old drops/83 unresolved IDs.
-Zero new canonical drop resolutions;old four remain exact.
-EFX researchdropf6a8 and Unit researchevidenceefde8 separately closed.
-Mandatory EFX history and Unit two-reason errata copied exactly;original
-reports/lead tables and all4 peer reviews preserved in checkpoint25 evidence.
-Ten new durable files;prior research preserved. Review8 final aggregate
-active:full-tree/history/durable proof;selftest/commit/ROM gate pending.
-No checkpoint25 success claim until final independent verdict and full gate.
+Review8 final aggregate active against saved017b baseline ZIPs;final source,
+durable/history/selftest/diff proof pending. No26 full-ROM success claim yet.
+landing26_sources.json pins packets;durable_files.json lists new docs.
 
-Next UnitExtra02 SDK1:20 candidate helpers,0globals;37 rootbriefs PASS.
-Rawcapture6b+EFX22 preserved, later Unit154/global50 additive stage notified.
-Candidate20 owners disjoint;UI/resource cluster and unknown predicates held.
-Other investigators idle; all work read-only, root applies reviewed changes.
-Bounded-data plan remains unimplemented;unknown tails opaque.
-Canonical resolved-drop IDs02027e44/02027de8/020496cc/020290b4.
-Artifacts:build/research/names/naming-pass1. Other sessions remain paused.
+Gameb1 investigates UnitExtra03;initial017b snapshot frozen7752rawfiles,
+all7711production paths exact;1992TSVs screened/268unique copies retained.
+Initial34candidate+17support briefs13322/16118 exited0 at017b.
+Extra6support7594 exited0 at two-scope/pre-alias stage;later global27 stage
+notified. No candidate count treated as accepted. Old11research rows retained.
+All investigators read-only;root applies independently approved packets.
+Bounded-data support unimplemented;unknown tails remain opaque.
+Old resolved-drop IDs:02027e44,02027de8,020496cc,020290b4.
+Artifacts:build/research/names/naming-pass1/. Other sessions stay paused.

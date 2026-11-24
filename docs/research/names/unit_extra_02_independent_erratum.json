@@ -1,0 +1,36 @@
+{
+  "all_author_bytes_preserved": true,
+  "author_originals_modified": false,
+  "clarification": "7943 equals7941 initial paths plus the two unresolved TSVs only. The complete physical original tree additionally includes two documentation/erratum captures, totaling7945. Validation correctly records7945; final metadata field is incomplete if read as the whole physical tree.",
+  "complete_artifact_inventory_entries": 17269,
+  "complete_physical_original_tree_count": 7945,
+  "effect_on_names_sources_ABI_or_proofs": "none",
+  "exact_four_additions": [
+    {
+      "path": "build/research/names/naming-pass1/game_extra_05_unresolved.tsv",
+      "sha256": "beecf3ea18cfe1f4690e814197ae1e6841055371e849cf7eb040d34ea7d3a0d3"
+    },
+    {
+      "path": "build/research/names/naming-pass1/unit_extra_01_unresolved.tsv",
+      "sha256": "d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0"
+    },
+    {
+      "path": "docs/research/names/evidence-2026-11-24-efx-node-unit.md",
+      "sha256": "94e3049265069771ed714315347bde5159a61faa27e695a2b213092a9745687b"
+    },
+    {
+      "path": "docs/research/names/unit_extra_01_independent_erratum.md",
+      "sha256": "24536d213c376939ef266679f5269fb56495c38e32e2fc02cac1af57610c2862"
+    }
+  ],
+  "frozen_inventory_sha256": "790d2021ed754ae405a8d12e46ce160a6fa540295c85acbc9f0a3170806e38ba",
+  "frozen_metadata_field": "raw_file_count_with_additional_leads",
+  "frozen_metadata_sha256": "224475ebbfa52be25d3f4957deb92f163f3963c1cd7d10b4b4749a7c318a8775",
+  "frozen_metadata_value": 7943,
+  "initial_plus_two_unresolved_TSVs": 7943,
+  "initial_raw_file_list_count": 7941,
+  "mandatory_additive_clarification": true,
+  "physical_author_artifact_files_including_metadata_inventory": 17271,
+  "status": "MANDATORY_ADDITIVE_PROVENANCE_CLARIFICATION",
+  "validation_physical_count": 7945
+}

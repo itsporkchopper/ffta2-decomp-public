@@ -1,0 +1,18 @@
+{
+  "old_artifact": "efx_extra_06_unresolved.tsv",
+  "old_artifact_sha256": "ef4aa431783065bcd2d57bc93bd6e9c022b99e147f06230338ddca4a844925f1",
+  "old_row_number": 1,
+  "old_row": "func\tfunc_0202e964\t\tdrop\tSpecialized active-element update walk uses literal0x2000 through common kind dispatcher;its only caller applies an additional type-filtered transform condition. Hold whole-function label until that domain/ABI contract is independently complete.",
+  "old_symbol": "func_0202e964",
+  "old_decision_scope": "Noncanonical research hold;not an accepted/canonical decision",
+  "proposed_name": "EfxNode_UpdateElementsFixedStep",
+  "stronger_evidence": [
+    "complete common update dispatcher02031860 routes unchanged r0/r1/r2 by runtime kind",
+    "common update020313d0 consumes increment,updates accumulated state and vectors and invokes active-element recycling on expiration",
+    "normal node update0202e9a8 supplies variable increment to exactly the same dispatcher",
+    "actual0202e964 ROM sets r2=0x2000 and r1=node;successor is saved before each call",
+    "filtered caller0202fe54 is fully preserved without interpreting filter domain"
+  ],
+  "closure_limit": "The generic fixed-step operation is established;the prior hold about specialized domain is not solved by guessing it. No category,time-unit,selector semantics or ABI changes.",
+  "original_artifacts_preserved": true
+}

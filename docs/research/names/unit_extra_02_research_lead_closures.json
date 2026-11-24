@@ -1,0 +1,292 @@
+{
+  "status": "ADDITIVE_EXACT_RECEIPT_EXTRACTION",
+  "source_artifacts": {
+    "unit_extra_02_primary_proofs.json": "1097f3f0b1a89c2b6b278413a5fd27e901d135c5925aa60e7163081f8e89c26b",
+    "unit_extra_02_independent_proofs.json": "f72f0d159e39ea9f3d436023a918788cbd698c3b847d546a15c955608c380706"
+  },
+  "author_receipts": {
+    "historical_research_references_preserved": [
+      {
+        "path": "build/research/names/naming-pass1/game_extra_05_unresolved.tsv",
+        "file_sha256": "beecf3ea18cfe1f4690e814197ae1e6841055371e849cf7eb040d34ea7d3a0d3",
+        "line": 9,
+        "exact_row": "func_020bbde8\tReturns a unit ability byte pointer or sentinel after func_020bbb00 resolution.\tResolve search flags and sentinel semantics through 020bbb00 and all callers before a meaningful complete operation name.",
+        "row_sha256": "a5090ec085651bee55575f8c505e55e3d62b8459f71c28f079cc7206f438ba0b"
+      },
+      {
+        "path": "build/research/names/naming-pass1/unit_extra_01_unresolved.tsv",
+        "file_sha256": "d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0",
+        "line": 10,
+        "exact_row": "func_020b8c0c / func_020b8c48 / func_020baa44\tDirect insertion/removal and teardown effects are primary supporting evidence only, outside the announced25.\tConsider a separately screened naming partition; preserve lack of duplicate insertion protection and teardown flag-dependent retention.",
+        "row_sha256": "24a14b4e1490487c4a3ac233bdf681ac782b3f3b06f24c29e4d1611d4bc39cb1"
+      },
+      {
+        "path": "docs/research/names/B_main_low.tsv",
+        "file_sha256": "29a7aec8171ae1a02935c0c85e82b0170759dac379a3cf4c60f0e04e501f9041",
+        "line": 80,
+        "exact_row": "func\tfunc_02086670\tGetUnitProp4aOrZero\tlow\tReturns 0 for id -1 else func_020b58a8(id), which reads property 0x4a of the record func_020b5874(id) returns.",
+        "row_sha256": "a93bcd0f32035a6d67f79112e6dd709d9890c271cf07903dcb7dd2552665810e"
+      },
+      {
+        "path": "docs/research/names/C_main_high.tsv",
+        "file_sha256": "88becf22a61d4522389a2655150b5755d9693d7a2d475c547e638d2fe7e1002b",
+        "line": 162,
+        "exact_row": "func\tfunc_02094160\tDispatchById_02094160\tlow\tRoutes an id by range to five getters: >= 0xf8 func_020b57b0, >= 0xc0 func_020b5860, >= 0x80 func_020b58a8(id - 0x80 + 1), 0x7f func_020b58bc, else func_020b596c; the callees were not read.",
+        "row_sha256": "301c37803a08791fa58b6e3c7a5b966f333cae8711ceee17c71a66a76b434df0"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-sdk-main.md",
+        "file_sha256": "9b2538a6fee33530d84e1e88b6f25e27bbe826a13f8cf01cfa7cb479558ec056",
+        "line": 59,
+        "exact_row": "- Battle entries are 18 records of 0x48 bytes at func_020bca94(), backed by func_0208333c()+4. func_020b5874 selects slot id-1; func_020b5278 property0x4a returns entry+0. func_020b546c iterates the table, reads that pointer and uses func_020b4e18 plus unit flags; func_02086670 returns it via func_020b58a8, or null for -1. Unit_GetByBattleSlot describes the pointer result; proposed Prop4aOrZero concealed this established relationship.",
+        "row_sha256": "67d2811124fa8b93462e8ee51569e02868b3e772b0a00634f49060fae231a537"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-tables-overlays.md",
+        "file_sha256": "8e0e4d448609d5a9dab350010f4a9512ef83a5f8f8c9624dd7d9541a78630d0e",
+        "line": 16,
+        "exact_row": "- `func_020b5278` acts on battle-slot records. `func_020b5874` selects one of18 entries of size0x48 from `func_020bca94`. Property0x4a returns slot+0 (unit pointer); slot properties0x2e and0x2f read slot+8/+9 coordinates. Unit property1 returns its slot pointer, so `func_020b5424` accesses the reciprocal link.",
+        "row_sha256": "94ca977e0b36b328743976769eb606101bdf4177fce899e75237bfdd77543cca"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-24-efx-menu-auction.md",
+        "file_sha256": "2bc355e11717ca1b3147b2fa43fcc5a55884b0662323475eb8bf709d7abe036d",
+        "line": 547,
+        "exact_row": "func_020bbde8\tReturns a unit ability byte pointer or sentinel after func_020bbb00 resolution.\tResolve search flags and sentinel semantics through 020bbb00 and all callers before a meaningful complete operation name.",
+        "row_sha256": "a5090ec085651bee55575f8c505e55e3d62b8459f71c28f079cc7206f438ba0b"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-24-efx-node-unit.md",
+        "file_sha256": "94e3049265069771ed714315347bde5159a61faa27e695a2b213092a9745687b",
+        "line": 159,
+        "exact_row": "The full original bodies of every receiving caller were inspected, including the complete large event-op dispatcher `func_020cceb0`, the battle effect dispatcher `func_0206a9d4`, the item-info consumers and all involved ov007/008/011 consumers. All directly matched model definitions were checked. Further decisive support bodies include `Unit_GetTilePosition`, `Unit_GetDirection`, `Unit_GetBattleSlotProperty`, `UnitActor_GetTilePosition`, `func_020b851c`, `func_020bbf0c`, `func_020bbb00`, the name generator and message lookup/load path. These source bytes are included in the full immutable original tree even when they are not an immediate261-relocation endpoint.",
+        "row_sha256": "e2fb1a8d17175f9f1e0ada185b9ba5c4eb18f3bb908a31c77318f276ecb1a4a4"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-24-efx-node-unit.md",
+        "file_sha256": "94e3049265069771ed714315347bde5159a61faa27e695a2b213092a9745687b",
+        "line": 230,
+        "exact_row": "func_020b8c0c / func_020b8c48 / func_020baa44\tDirect insertion/removal and teardown effects are primary supporting evidence only, outside the announced25.\tConsider a separately screened naming partition; preserve lack of duplicate insertion protection and teardown flag-dependent retention.",
+        "row_sha256": "24a14b4e1490487c4a3ac233bdf681ac782b3f3b06f24c29e4d1611d4bc39cb1"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-24-efx-node-unit.md",
+        "file_sha256": "94e3049265069771ed714315347bde5159a61faa27e695a2b213092a9745687b",
+        "line": 317,
+        "exact_row": "`Unit_InitRecord` initializes common template/type/name/header fields before testing compact flag0x40. Compact records return at that point, before `func_020b92c4` equipment setup and later derived fields. The preserved0x8000 configuration flag controls clearing, not this early-return distinction. The caller-owned configuration view and original hidden-r0 template lookup stay exact.",
+        "row_sha256": "593ef171619aa11487828d1c2ed604671d8d7eac9908ad52f481c9860752a02a"
+      },
+      {
+        "path": "docs/research/names/unit_extra_01_independent_erratum.md",
+        "file_sha256": "24536d213c376939ef266679f5269fb56495c38e32e2fc02cac1af57610c2862",
+        "line": 5,
+        "exact_row": "`Unit_InitRecord` initializes common template/type/name/header fields before testing compact flag0x40. Compact records return at that point, before `func_020b92c4` equipment setup and later derived fields. The preserved0x8000 configuration flag controls clearing, not this early-return distinction. The caller-owned configuration view and original hidden-r0 template lookup stay exact.",
+        "row_sha256": "593ef171619aa11487828d1c2ed604671d8d7eac9908ad52f481c9860752a02a"
+      }
+    ],
+    "bbde8_separate_strengthened_closure": {
+      "old_rows": [
+        {
+          "path": "build/research/names/naming-pass1/game_extra_05_unresolved.tsv",
+          "file_sha256": "beecf3ea18cfe1f4690e814197ae1e6841055371e849cf7eb040d34ea7d3a0d3",
+          "line": 9,
+          "exact_row": "func_020bbde8\tReturns a unit ability byte pointer or sentinel after func_020bbb00 resolution.\tResolve search flags and sentinel semantics through 020bbb00 and all callers before a meaningful complete operation name.",
+          "row_sha256": "a5090ec085651bee55575f8c505e55e3d62b8459f71c28f079cc7206f438ba0b"
+        },
+        {
+          "path": "docs/research/names/evidence-2026-11-24-efx-menu-auction.md",
+          "file_sha256": "2bc355e11717ca1b3147b2fa43fcc5a55884b0662323475eb8bf709d7abe036d",
+          "line": 547,
+          "exact_row": "func_020bbde8\tReturns a unit ability byte pointer or sentinel after func_020bbb00 resolution.\tResolve search flags and sentinel semantics through 020bbb00 and all callers before a meaningful complete operation name.",
+          "row_sha256": "a5090ec085651bee55575f8c505e55e3d62b8459f71c28f079cc7206f438ba0b"
+        }
+      ],
+      "formal_drop_resolution": false,
+      "incoming_ROM_sites": [
+        {
+          "source_module": "ov011",
+          "source_address": 34829448,
+          "source_owner": "func_ov011_02137258",
+          "target_module": "main",
+          "target_address": 34323944,
+          "target_owner": "func_020bbde8",
+          "kind": "arm_call",
+          "word": "0xebfe1256"
+        },
+        {
+          "source_module": "main",
+          "source_address": 34300656,
+          "source_owner": "func_020b61b8",
+          "target_module": "main",
+          "target_address": 34323944,
+          "target_owner": "func_020bbde8",
+          "kind": "arm_call",
+          "word": "0xeb0016bc"
+        },
+        {
+          "source_module": "main",
+          "source_address": 34307420,
+          "source_owner": "func_020b7c40",
+          "target_module": "main",
+          "target_address": 34323944,
+          "target_owner": "func_020bbde8",
+          "kind": "arm_call",
+          "word": "0xeb001021"
+        },
+        {
+          "source_module": "main",
+          "source_address": 34309024,
+          "source_owner": "func_020b82fc",
+          "target_module": "main",
+          "target_address": 34323944,
+          "target_owner": "func_020bbde8",
+          "kind": "arm_call",
+          "word": "0xeb000e90"
+        },
+        {
+          "source_module": "main",
+          "source_address": 34309120,
+          "source_owner": "func_020b82fc",
+          "target_module": "main",
+          "target_address": 34323944,
+          "target_owner": "func_020bbde8",
+          "kind": "arm_call",
+          "word": "0xeb000e78"
+        },
+        {
+          "source_module": "main",
+          "source_address": 34309216,
+          "source_owner": "func_020b82fc",
+          "target_module": "main",
+          "target_address": 34323944,
+          "target_owner": "func_020bbde8",
+          "kind": "arm_call",
+          "word": "0xeb000e60"
+        },
+        {
+          "source_module": "main",
+          "source_address": 34537380,
+          "source_owner": "func_020efde8",
+          "target_module": "main",
+          "target_address": 34323944,
+          "target_owner": "func_020bbde8",
+          "kind": "arm_call",
+          "word": "0xebff2f8f"
+        },
+        {
+          "source_module": "main",
+          "source_address": 34666176,
+          "source_owner": "ItemInfo_RebuildDetailContent",
+          "target_module": "main",
+          "target_address": 34323944,
+          "target_owner": "func_020bbde8",
+          "kind": "arm_call",
+          "word": "0xebfeb1c8"
+        }
+      ],
+      "distinct_callers": [
+        "ItemInfo_RebuildDetailContent",
+        "func_020b61b8",
+        "func_020b7c40",
+        "func_020b82fc",
+        "func_020efde8",
+        "func_ov011_02137258"
+      ],
+      "gap": "Earlier lead required pointer/search/sentinel meaning and callers, not just a call to the resolver.",
+      "new_proof": "Complete resolver produces an index or negative status; wrapper accepts only0..199 and special-2, mapping these to unit+0x52+index or the original static0x80 byte. All six incoming bodies/eight calls show persistent completion/progress reads/writes, including direct setter, progress totals, item learning and percentage UI. Exact numeric eligibility selectors remain opaque and are not part of the new label.",
+      "ABI": "7 wrapper arguments;forwards9 arguments with fifth extra stack word atcallee entry+16;actual8-argument index-resolver never consumes that surplus word. Original s32 address return and incomplete extern remain unchanged."
+    },
+    "static_sentinel": {
+      "address": "0x0211aa04",
+      "configured_interval_bytes": 4,
+      "bytes_hex": "80000000",
+      "next_all_kind_symbol": "data_0211aa08",
+      "pointer_return_literal": "0x020bbf08",
+      "mutable_through_original_callers": true,
+      "no_global_name_proposed": true
+    }
+  },
+  "independent_receipts": {
+    "historical_research_rows": [
+      {
+        "exact_row": "func_020bbde8\tReturns a unit ability byte pointer or sentinel after func_020bbb00 resolution.\tResolve search flags and sentinel semantics through 020bbb00 and all callers before a meaningful complete operation name.",
+        "file_sha256": "beecf3ea18cfe1f4690e814197ae1e6841055371e849cf7eb040d34ea7d3a0d3",
+        "line": 9,
+        "path": "build/research/names/naming-pass1/game_extra_05_unresolved.tsv",
+        "row_sha256": "a5090ec085651bee55575f8c505e55e3d62b8459f71c28f079cc7206f438ba0b"
+      },
+      {
+        "exact_row": "func_020b8c0c / func_020b8c48 / func_020baa44\tDirect insertion/removal and teardown effects are primary supporting evidence only, outside the announced25.\tConsider a separately screened naming partition; preserve lack of duplicate insertion protection and teardown flag-dependent retention.",
+        "file_sha256": "d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0",
+        "line": 10,
+        "path": "build/research/names/naming-pass1/unit_extra_01_unresolved.tsv",
+        "row_sha256": "24a14b4e1490487c4a3ac233bdf681ac782b3f3b06f24c29e4d1611d4bc39cb1"
+      },
+      {
+        "exact_row": "func\tfunc_02086670\tGetUnitProp4aOrZero\tlow\tReturns 0 for id -1 else func_020b58a8(id), which reads property 0x4a of the record func_020b5874(id) returns.",
+        "file_sha256": "29a7aec8171ae1a02935c0c85e82b0170759dac379a3cf4c60f0e04e501f9041",
+        "line": 80,
+        "path": "docs/research/names/B_main_low.tsv",
+        "row_sha256": "a93bcd0f32035a6d67f79112e6dd709d9890c271cf07903dcb7dd2552665810e"
+      },
+      {
+        "exact_row": "func\tfunc_02094160\tDispatchById_02094160\tlow\tRoutes an id by range to five getters: >= 0xf8 func_020b57b0, >= 0xc0 func_020b5860, >= 0x80 func_020b58a8(id - 0x80 + 1), 0x7f func_020b58bc, else func_020b596c; the callees were not read.",
+        "file_sha256": "88becf22a61d4522389a2655150b5755d9693d7a2d475c547e638d2fe7e1002b",
+        "line": 162,
+        "path": "docs/research/names/C_main_high.tsv",
+        "row_sha256": "301c37803a08791fa58b6e3c7a5b966f333cae8711ceee17c71a66a76b434df0"
+      },
+      {
+        "exact_row": "- Battle entries are 18 records of 0x48 bytes at func_020bca94(), backed by func_0208333c()+4. func_020b5874 selects slot id-1; func_020b5278 property0x4a returns entry+0. func_020b546c iterates the table, reads that pointer and uses func_020b4e18 plus unit flags; func_02086670 returns it via func_020b58a8, or null for -1. Unit_GetByBattleSlot describes the pointer result; proposed Prop4aOrZero concealed this established relationship.",
+        "file_sha256": "9b2538a6fee33530d84e1e88b6f25e27bbe826a13f8cf01cfa7cb479558ec056",
+        "line": 59,
+        "path": "docs/research/names/evidence-2026-11-23-sdk-main.md",
+        "row_sha256": "67d2811124fa8b93462e8ee51569e02868b3e772b0a00634f49060fae231a537"
+      },
+      {
+        "exact_row": "- `func_020b5278` acts on battle-slot records. `func_020b5874` selects one of18 entries of size0x48 from `func_020bca94`. Property0x4a returns slot+0 (unit pointer); slot properties0x2e and0x2f read slot+8/+9 coordinates. Unit property1 returns its slot pointer, so `func_020b5424` accesses the reciprocal link.",
+        "file_sha256": "8e0e4d448609d5a9dab350010f4a9512ef83a5f8f8c9624dd7d9541a78630d0e",
+        "line": 16,
+        "path": "docs/research/names/evidence-2026-11-23-tables-overlays.md",
+        "row_sha256": "94ca977e0b36b328743976769eb606101bdf4177fce899e75237bfdd77543cca"
+      },
+      {
+        "exact_row": "func_020bbde8\tReturns a unit ability byte pointer or sentinel after func_020bbb00 resolution.\tResolve search flags and sentinel semantics through 020bbb00 and all callers before a meaningful complete operation name.",
+        "file_sha256": "2bc355e11717ca1b3147b2fa43fcc5a55884b0662323475eb8bf709d7abe036d",
+        "line": 547,
+        "path": "docs/research/names/evidence-2026-11-24-efx-menu-auction.md",
+        "row_sha256": "a5090ec085651bee55575f8c505e55e3d62b8459f71c28f079cc7206f438ba0b"
+      },
+      {
+        "exact_row": "The full original bodies of every receiving caller were inspected, including the complete large event-op dispatcher `func_020cceb0`, the battle effect dispatcher `func_0206a9d4`, the item-info consumers and all involved ov007/008/011 consumers. All directly matched model definitions were checked. Further decisive support bodies include `Unit_GetTilePosition`, `Unit_GetDirection`, `Unit_GetBattleSlotProperty`, `UnitActor_GetTilePosition`, `func_020b851c`, `func_020bbf0c`, `func_020bbb00`, the name generator and message lookup/load path. These source bytes are included in the full immutable original tree even when they are not an immediate261-relocation endpoint.",
+        "file_sha256": "94e3049265069771ed714315347bde5159a61faa27e695a2b213092a9745687b",
+        "line": 159,
+        "path": "docs/research/names/evidence-2026-11-24-efx-node-unit.md",
+        "row_sha256": "e2fb1a8d17175f9f1e0ada185b9ba5c4eb18f3bb908a31c77318f276ecb1a4a4"
+      },
+      {
+        "exact_row": "func_020b8c0c / func_020b8c48 / func_020baa44\tDirect insertion/removal and teardown effects are primary supporting evidence only, outside the announced25.\tConsider a separately screened naming partition; preserve lack of duplicate insertion protection and teardown flag-dependent retention.",
+        "file_sha256": "94e3049265069771ed714315347bde5159a61faa27e695a2b213092a9745687b",
+        "line": 230,
+        "path": "docs/research/names/evidence-2026-11-24-efx-node-unit.md",
+        "row_sha256": "24a14b4e1490487c4a3ac233bdf681ac782b3f3b06f24c29e4d1611d4bc39cb1"
+      },
+      {
+        "exact_row": "`Unit_InitRecord` initializes common template/type/name/header fields before testing compact flag0x40. Compact records return at that point, before `func_020b92c4` equipment setup and later derived fields. The preserved0x8000 configuration flag controls clearing, not this early-return distinction. The caller-owned configuration view and original hidden-r0 template lookup stay exact.",
+        "file_sha256": "94e3049265069771ed714315347bde5159a61faa27e695a2b213092a9745687b",
+        "line": 317,
+        "path": "docs/research/names/evidence-2026-11-24-efx-node-unit.md",
+        "row_sha256": "593ef171619aa11487828d1c2ed604671d8d7eac9908ad52f481c9860752a02a"
+      },
+      {
+        "exact_row": "`Unit_InitRecord` initializes common template/type/name/header fields before testing compact flag0x40. Compact records return at that point, before `func_020b92c4` equipment setup and later derived fields. The preserved0x8000 configuration flag controls clearing, not this early-return distinction. The caller-owned configuration view and original hidden-r0 template lookup stay exact.",
+        "file_sha256": "24536d213c376939ef266679f5269fb56495c38e32e2fc02cac1af57610c2862",
+        "line": 5,
+        "path": "docs/research/names/unit_extra_01_independent_erratum.md",
+        "row_sha256": "593ef171619aa11487828d1c2ed604671d8d7eac9908ad52f481c9860752a02a"
+      }
+    ]
+  },
+  "canonical_drop_resolutions": 0,
+  "production_mutations": false
+}
