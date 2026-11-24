@@ -24,7 +24,7 @@ extern S gSndPlayers[];
 extern s32 FileEntry_IsDone(u32);
 extern void FileEntry_Close(u32);
 extern void NNS_SndArcInitOnMemory(S *, u32);
-extern void func_0201cef0(u32);
+extern void NNS_SndArcPlayerSetup(u32);
 extern void NNS_SndHandleInit(void *);
 
 s32 SndPlayer_FinishArchiveLoad(S *player)
@@ -38,7 +38,7 @@ s32 SndPlayer_FinishArchiveLoad(S *player)
     FileEntry_Close(player->loadFileEntry);
     player->loadFileEntry = 0;
     NNS_SndArcInitOnMemory(player, player->archiveData);
-    func_0201cef0(0);
+    NNS_SndArcPlayerSetup(0);
     NNS_SndHandleInit(player->sequenceHandle);
     return 1;
 }

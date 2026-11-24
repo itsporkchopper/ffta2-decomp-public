@@ -80,7 +80,7 @@ typedef struct {
 extern void *Mem_AllocFromHeap();
 extern void MI_CpuFill8();
 extern u32 Msg_GetString();
-extern u32 func_020a51d4();
+extern u32 ItemIcon_CopyTextureAndGetPaletteIndex();
 extern s32 func_020efde8();
 extern void func_020a5450();
 extern void func_020b37c4();
@@ -115,7 +115,7 @@ void func_ov008_02139208(O *o)
     t = a->t;
     t->f4 = o->f1d0;
     t->f0 = Msg_GetString((u16)(t->f4 + 0x2af8), 0, 0);
-    a->f80 = func_020a51d4(a, t->f4);
+    a->f80 = ItemIcon_CopyTextureAndGetPaletteIndex(a, t->f4);
     n = func_020efde8(0, t->f4, 3, &a->t[4]);
     d = (D *)&a->t[1];
     i = 0;

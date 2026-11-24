@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u32 data_ov008_02139b54[];
-extern u32 func_020a51d4(void *buf, u32 a);
+extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *buf, u32 a);
 extern void *Mem_AllocByCategory(u32 a, u32 b);
 extern void func_02085c0c(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void SubBgChar_QueueTransfer(u32 a, void *b, u32 c, u32 d, u32 e);
@@ -21,7 +21,7 @@ void func_ov008_02137778(u32 idx, u32 a1)
         func_ov008_02137748(idx);
         return;
     }
-    q = func_020a51d4(buf, a1);
+    q = ItemIcon_CopyTextureAndGetPaletteIndex(buf, a1);
     p = Mem_AllocByCategory(0x80, 0);
     func_02085c0c(p, buf, 0, 3, 16, 16, 0);
     SubBgChar_QueueTransfer(1, p, data_ov008_02139b54[idx], 0x80, 1);

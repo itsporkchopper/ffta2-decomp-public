@@ -29,13 +29,13 @@ extern void func_0208fb68(s32, s32);
 extern void func_020a07cc(void);
 extern s32 ResourceHeap_Alloc(s32, s32);
 extern void Sound_RequestCommonBanks(s32);
-extern void func_020a512c(s32);
-extern void func_020a4f64(s32, s32);
+extern void ItemIcon_StartPaletteLoad(s32);
+extern void ItemIcon_StartBankRead(s32, s32);
 extern void func_020887f8(void);
 extern void *UiLayout_Load(void *, s32);
 extern void func_ov011_02143ae0(s32);
 extern s32 func_020888c0(void);
-extern s32 func_020a5178(void);
+extern s32 ItemIcon_PollLoads(void);
 extern s32 Sound_FinishCommonBankLoads(s32);
 extern s32 func_02112374(void);
 extern void func_020dfe44(s32);
@@ -54,7 +54,7 @@ extern void SndPlayer_Start(void *, s32);
 extern void func_ov011_02143318(void);
 extern s32 func_0208abb8(void);
 extern void func_ov011_021432ac(void);
-extern void func_020a5000(s32);
+extern void ItemIcon_UnloadSlot(s32);
 extern void ResourceHeap_Free(s32, s32);
 extern void Map_RequestUnload(void);
 extern s32 func_0208f268(void);
@@ -104,11 +104,11 @@ s32 func_ov011_02143350(void) {
     case 9:
         g->w1c = ResourceHeap_Alloc(0, 0x18000);
         Sound_RequestCommonBanks(8);
-        func_020a512c(7);
-        func_020a4f64(0, g->w1c);
-        func_020a4f64(1, g->w1c + 0x8000);
+        ItemIcon_StartPaletteLoad(7);
+        ItemIcon_StartBankRead(0, g->w1c);
+        ItemIcon_StartBankRead(1, g->w1c + 0x8000);
         if (func_0208ac10() != 5) {
-            func_020a4f64(2, g->w1c + 0x10000);
+            ItemIcon_StartBankRead(2, g->w1c + 0x10000);
         }
         func_020887f8();
         data_0212f28c = UiLayout_Load(data_ov011_02143c84, 2);
@@ -119,7 +119,7 @@ s32 func_ov011_02143350(void) {
     case 10:
         a = 0xd;
         b = func_020888c0();
-        c = func_020a5178();
+        c = ItemIcon_PollLoads();
         if (Sound_FinishCommonBankLoads(8) == 0 || b == 0) break;
         if (func_02112374() == 0 || c == 0) break;
         func_020dfe44(0);
@@ -170,10 +170,10 @@ s32 func_ov011_02143350(void) {
         break;
     case 15:
         func_ov011_021432ac();
-        func_020a5000(3);
-        func_020a5000(0);
-        func_020a5000(1);
-        func_020a5000(2);
+        ItemIcon_UnloadSlot(3);
+        ItemIcon_UnloadSlot(0);
+        ItemIcon_UnloadSlot(1);
+        ItemIcon_UnloadSlot(2);
         if (g->w1c != 0) {
             ResourceHeap_Free(0, g->w1c);
             g->w1c = 0;

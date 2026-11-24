@@ -6,7 +6,7 @@ typedef struct { u16 a, b; } Pt;
 typedef struct { Pt p[4]; } T;
 typedef struct { u8 b0; u8 b1; u16 h2; u32 f4; u32 f8; } I;
 extern T data_0211b640;
-extern u32 func_020a4ebc(u32 a);
+extern u32 ItemIcon_GetBankIndex(u32 a);
 extern u32 ResourceLoad_Start(void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(u32 a);
 extern R *func_020b1084(void *a, u32 b, s32 c, void *d);
@@ -33,7 +33,7 @@ s32 func_020feab0(O *o, M *m)
         o->f84 = in->f4;
         o->f88 = in->f8;
         o->b7c = 1;
-        v = func_020a4ebc(o->h82);
+        v = ItemIcon_GetBankIndex(o->h82);
         req.b0 = 10;
         req.b1 = 5;
         req.f8 = v << 16;

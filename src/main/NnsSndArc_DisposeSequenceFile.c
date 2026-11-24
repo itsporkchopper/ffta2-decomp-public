@@ -3,8 +3,8 @@
 extern void NnsSndArc_ClearDisposedFileAddress(u32 a, u32 b, u32 c);
 extern void SND_InvalidateSeqData(u32 a, u32 b);
 
-void NnsSndArc_DisposeSequenceFile(u32 a, u32 b, u32 c, u32 d)
+void NnsSndArc_DisposeSequenceFile(u32 mem, u32 sizeBytes, u32 ownerArchive, u32 fileId)
 {
-    NnsSndArc_ClearDisposedFileAddress(a, c, d);
-    SND_InvalidateSeqData(a, a + b);
+    NnsSndArc_ClearDisposedFileAddress(mem, ownerArchive, fileId);
+    SND_InvalidateSeqData(mem, mem + sizeBytes);
 }

@@ -19,8 +19,8 @@ extern u8 *func_020e89a0(void);
 extern s32 func_020e8a70(s32);
 extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void Mem_Free(void *);
-extern s32 func_020a506c(void *, u32);
-extern s32 func_020a5178(void);
+extern s32 ItemIcon_StartTextureRead(void *, u32);
+extern s32 ItemIcon_PollLoads(void);
 extern void func_02085c0c(void *, void *, s32, s32, s32, s32, s32);
 extern void memcpy(void *, void *, s32);
 
@@ -43,9 +43,9 @@ body:
     {
         s32 v = ((s8 *)(p + data_ov006_02136200->f100 * 5 + 0x74))[i];
         if (v == 0) goto done;
-        r = func_020a506c(tmp, ((u16 *)p)[v + 0x16]);
+        r = ItemIcon_StartTextureRead(tmp, ((u16 *)p)[v + 0x16]);
     w:
-        if (func_020a5178() == 0) { a->f(1); goto w; }
+        if (ItemIcon_PollLoads() == 0) { a->f(1); goto w; }
         data_ov006_02136200->f5cc[j] = r + 13;
         r = 0;
         func_02085c0c(buf + j * 0x80, tmp, r, 3, 16, 16, r);

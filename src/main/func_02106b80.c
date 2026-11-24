@@ -11,11 +11,11 @@ extern void func_020a4768(void *);
 extern void func_020a477c(void *);
 extern void func_02107130(void);
 extern u32 UiLayout_Load(void *, u32);
-extern void func_020a4ed4(s32, s32);
-extern void func_020a512c(s32);
+extern void ItemIcon_StartBankLoad(s32, s32);
+extern void ItemIcon_StartPaletteLoad(s32);
 extern void SystemData_LoadTable(s32, s32);
 extern s32 UiResource_AreLoadsComplete(void);
-extern s32 func_020a5178(void);
+extern s32 ItemIcon_PollLoads(void);
 extern s32 SystemData_PollLoads(void);
 extern void func_020e0f28(void);
 
@@ -40,18 +40,18 @@ void func_02106b80(S *a, s32 b)
         i = 0;
         goto cond;
     body:
-        func_020a4ed4(i, 4);
+        ItemIcon_StartBankLoad(i, 4);
         i++;
     cond:
         if (i < 3) goto body;
-        func_020a512c(5);
+        ItemIcon_StartPaletteLoad(5);
     }
     if (b == 0) {
         SystemData_LoadTable(0x19, -1);
         SystemData_LoadTable(0x1a, -1);
     }
     for (;;) {
-        if (UiResource_AreLoadsComplete() != 0 && func_020a5178() != 0 && SystemData_PollLoads() != 0) break;
+        if (UiResource_AreLoadsComplete() != 0 && ItemIcon_PollLoads() != 0 && SystemData_PollLoads() != 0) break;
         a->fc(1);
     }
     if (b != 0) return;

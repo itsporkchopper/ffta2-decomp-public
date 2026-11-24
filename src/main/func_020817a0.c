@@ -5,7 +5,7 @@ typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 typedef struct { u8 pad0[0x9db8]; u8 f9db8[8]; u8 pad[0xc000 + 0x90c - 0x9dc0]; T *f90c; } S;
 typedef struct { u8 pad[0x10]; void *f10; u32 pad3; u16 f18; u8 pad2; u8 lo : 7; u8 hi : 1; u16 f1c; } N;
 typedef struct { u8 pad[0xf4]; u8 f4; } Q;
-extern void func_021031b8(void *);
+extern void DropItemRenderer_Init(void *);
 extern s32 func_02024904(void);
 extern void func_020496cc(s32, void *);
 extern void func_02024918(s32);
@@ -23,12 +23,12 @@ extern s32 UnitActor_IsVisibleByUnit(void *);
 extern s32 UnitActor_GetAlphaByUnit(void *);
 extern void UnitActor_QueueFadeByUnit(void *, s32, s32);
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
-extern s32 func_02103248(void *);
+extern s32 DropItemRenderer_IsLoadFinished(void *);
 extern void Unit_GetTilePosition(void *, void *, void *);
-extern s32 func_0210364c(void *, s32, s32);
+extern s32 DropItemRenderer_SpawnBounceAtTile(void *, s32, s32);
 extern void func_020249c8(s32);
-extern s32 func_02103368(void *);
-extern void func_02103204(void *);
+extern s32 DropItemRenderer_HasInstances(void *);
+extern void DropItemRenderer_Destroy(void *);
 static inline BOOL hasf(void *p) { return (Unit_GetProperty(p, 8) & 0x400) != 0; }
 void func_020817a0(S *s, void *list, void *unused, s32 flag)
 {
@@ -37,7 +37,7 @@ void func_020817a0(S *s, void *list, void *unused, s32 flag)
     N *n;
     s32 sel;
     u32 f;
-    func_021031b8(w.obj);
+    DropItemRenderer_Init(w.obj);
     k = func_02024904();
     func_020496cc(k, s->f90c);
     func_02024918(k);
@@ -96,13 +96,13 @@ c2:
 b3:
     s->f90c->f0c(1);
 c3:
-    if (func_02103248(w.obj) == 0) goto b3;
+    if (DropItemRenderer_IsLoadFinished(w.obj) == 0) goto b3;
     Unit_GetTilePosition(n->f10, &w.b1, &w.b0);
     goto c4;
 b4:
     s->f90c->f0c(1);
 c4:
-    if (func_0210364c(w.obj, w.b1, w.b0) == 0) goto b4;
+    if (DropItemRenderer_SpawnBounceAtTile(w.obj, w.b1, w.b0) == 0) goto b4;
 adv:
     n = func_0207b9a0(list, n);
 next:
@@ -112,12 +112,12 @@ next:
 b5:
     s->f90c->f0c(1);
 c5:
-    if (func_02103248(w.obj) == 0) goto b5;
+    if (DropItemRenderer_IsLoadFinished(w.obj) == 0) goto b5;
     goto c6;
 b6:
     s->f90c->f0c(1);
 c6:
-    if (func_02103368(w.obj) != 0) goto b6;
-    func_02103204(w.obj);
+    if (DropItemRenderer_HasInstances(w.obj) != 0) goto b6;
+    DropItemRenderer_Destroy(w.obj);
     return;
 }

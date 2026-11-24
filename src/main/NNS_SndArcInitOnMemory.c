@@ -5,7 +5,7 @@ typedef struct H {
     u8 p0[0x10]; u32 f10; u8 p14[4]; u32 f18; u8 p1c[4]; u32 f20;
     u8 p24[0x0c]; u32 f30; u8 p34[0x50]; T *f84; u32 f88; u32 f8c; u32 f90;
 } H;
-extern H *data_02124d70;
+extern H *gNnsCurrentSoundArchive;
 extern void MIi_CpuCopy32(u32 a, void *b, u32 c);
 #pragma opt_strength_reduction off
 void NNS_SndArcInitOnMemory(H *h, u32 base)
@@ -27,5 +27,5 @@ void NNS_SndArcInitOnMemory(H *h, u32 base)
         } while (i < h->f84->n);
     }
     h->f30 = 0;
-    data_02124d70 = h;
+    gNnsCurrentSoundArchive = h;
 }

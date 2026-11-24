@@ -16,8 +16,8 @@ extern u8 gAuction[];
 extern u8 *func_020e89a0(void);
 extern s32 func_020e8a70(s32);
 extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
-extern s32 func_020a506c(void *, u32);
-extern s32 func_020a5178(void);
+extern s32 ItemIcon_StartTextureRead(void *, u32);
+extern s32 ItemIcon_PollLoads(void);
 extern void func_02085c0c(void *, void *, s32, s32, s32, s32, s32);
 extern void memcpy(void *, void *, s32);
 extern void Mem_Free(void *);
@@ -42,9 +42,9 @@ b:
         s8 *row = (s8 *)(d + (u32)idx * 5u);
         s32 ch = (row + k)[0x74];
         if (ch == 0) goto done;
-        r = func_020a506c(buf, *(u16 *)(d + ch * 2 + 0x2c));
+        r = ItemIcon_StartTextureRead(buf, *(u16 *)(d + ch * 2 + 0x2c));
 w:
-        if (func_020a5178() == 0) {
+        if (ItemIcon_PollLoads() == 0) {
             arg->cb(1);
             goto w;
         }

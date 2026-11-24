@@ -8,7 +8,7 @@ typedef struct { u32 f0; u8 pad[0x10]; u8 f14; u8 f15; u8 pad2[0x1a]; } E;
 #define F14 (ents[i].f14)
 #define F15 (ents[i].f15)
 typedef struct { u8 p[0x10]; u16 f10; u8 pad[0xa]; u8 f1c; u8 pad2[3]; } N;
-extern void func_021031b8(void *);
+extern void DropItemRenderer_Init(void *);
 extern u32 func_02024904(void);
 extern void func_020496cc(u32, DD *);
 extern void func_02024918(u32);
@@ -25,11 +25,11 @@ extern void *Mem_AllocHeap5(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void *List_Append(void *, void *);
 extern void func_020f1358(u32, u32);
-extern s32 func_02103248(void *);
-extern s32 func_0210364c(void *, u32, u32);
+extern s32 DropItemRenderer_IsLoadFinished(void *);
+extern s32 DropItemRenderer_SpawnBounceAtTile(void *, u32, u32);
 extern void func_020249c8(u32);
-extern s32 func_02103368(void *);
-extern void func_02103204(void *);
+extern s32 DropItemRenderer_HasInstances(void *);
+extern void DropItemRenderer_Destroy(void *);
 #pragma opt_strength_reduction off
 static inline BOOL chk(u32 id, u32 m) { return (Unit_GetProperty(id, 8) & m) != 0; }
 s32 func_020fb1b0(E *ents, s32 count, s32 flag, DD *d, void **head)
@@ -44,7 +44,7 @@ s32 func_020fb1b0(E *ents, s32 count, s32 flag, DD *d, void **head)
     s32 r5;
     s32 r6;
     u8 *pf;
-    func_021031b8(st);
+    DropItemRenderer_Init(st);
     res = 0;
     ctx = func_02024904();
     func_020496cc(ctx, d);
@@ -92,12 +92,12 @@ body:
 w1b:
         d->fc(1);
 w1c:
-        if (func_02103248(st) == 0) goto w1b;
+        if (DropItemRenderer_IsLoadFinished(st) == 0) goto w1b;
         goto w2c;
 w2b:
         d->fc(1);
 w2c:
-        if (func_0210364c(st, b15, b14) == 0) goto w2b;
+        if (DropItemRenderer_SpawnBounceAtTile(st, b15, b14) == 0) goto w2b;
     }
 next:
     i++;
@@ -108,12 +108,12 @@ cond:
 w3b:
     d->fc(1);
 w3c:
-    if (func_02103248(st) == 0) goto w3b;
+    if (DropItemRenderer_IsLoadFinished(st) == 0) goto w3b;
     goto w4c;
 w4b:
     d->fc(1);
 w4c:
-    if (func_02103368(st) != 0) goto w4b;
-    func_02103204(st);
+    if (DropItemRenderer_HasInstances(st) != 0) goto w4b;
+    DropItemRenderer_Destroy(st);
     return res;
 }

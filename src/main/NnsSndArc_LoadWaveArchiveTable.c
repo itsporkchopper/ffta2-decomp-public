@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern struct { u8 pad[0x38]; s32 w38; } data_02124d74;
-extern u8 data_02124d70[];
+extern struct { u8 pad[0x38]; s32 waveCount; } gNnsWaveArchiveHeaderScratch;
+extern u8 gNnsCurrentSoundArchive[];
 
 extern u32 NNS_SndArcGetFileAddress(u32 a);
 extern u32 NNS_SndArcReadFile(u32 a, void *b, u32 c, u32 d);
@@ -11,47 +11,47 @@ extern void MI_CpuCopy8(void *a, void *b, u32 c);
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern void DC_StoreRange(void *a, u32 b);
 extern void NNS_SndArcSetFileAddress(u32 a, void *b);
-extern void func_0201cd00(void);
+extern void NnsSndArc_DisposeWaveArchiveTable(void);
 
-typedef struct { u8 pad[0x38]; s32 w38; u32 body[1]; } B;
+typedef struct { u8 pad[0x38]; s32 waveCount; u32 waveTable[1]; } B;
 
 
-B *NnsSndArc_LoadWaveArchiveTable(u32 a, u32 b, u32 c)
+B *NnsSndArc_LoadWaveArchiveTable(u32 fileId, u32 heap, u32 setAddress)
 {
-    u32 r4;
-    B *r5;
-    u32 r6;
-    u32 r3;
-    u32 x;
-    r5 = (B *)NNS_SndArcGetFileAddress(a);
-    if (r5 == 0) {
-        if (NNS_SndArcReadFile(a, data_02124d70 + 4, 0x3c, 0) != 0x3c) {
+    u32 tableBytes;
+    B *waveArc;
+    u32 offsetTableBytes;
+    u32 ownerArchive;
+    u32 bytesRead;
+    waveArc = (B *)NNS_SndArcGetFileAddress(fileId);
+    if (waveArc == 0) {
+        if (NNS_SndArcReadFile(fileId, gNnsCurrentSoundArchive + 4, 0x3c, 0) != 0x3c) {
             return 0;
         }
-        r6 = data_02124d74.w38 * 4;
-        r4 = r6 * 2;
-        if (b == 0) {
+        offsetTableBytes = gNnsWaveArchiveHeaderScratch.waveCount * 4;
+        tableBytes = offsetTableBytes * 2;
+        if (heap == 0) {
             return 0;
         }
-        if (c == 0) {
-            r3 = 0;
+        if (setAddress == 0) {
+            ownerArchive = 0;
         } else {
-            r3 = NNS_SndArcGetCurrent();
+            ownerArchive = NNS_SndArcGetCurrent();
         }
-        r5 = (B *)NNS_SndHeapAlloc(b, r4 + 0x5c, (void *)func_0201cd00, r3, a);
-        if (r5 == 0) {
+        waveArc = (B *)NNS_SndHeapAlloc(heap, tableBytes + 0x5c, (void *)NnsSndArc_DisposeWaveArchiveTable, ownerArchive, fileId);
+        if (waveArc == 0) {
             return 0;
         }
-        x = NNS_SndArcReadFile(a, r5, r6 + 0x3c, 0);
-        if (x != r6 + 0x3c) {
+        bytesRead = NNS_SndArcReadFile(fileId, waveArc, offsetTableBytes + 0x3c, 0);
+        if (bytesRead != offsetTableBytes + 0x3c) {
             return 0;
         }
-        MI_CpuCopy8(r5->body, r5->body + r5->w38, r6);
-        MI_CpuFill8(r5->body, 0, r6);
-        DC_StoreRange(r5, r4 + 0x3c);
-        if (c != 0) {
-            NNS_SndArcSetFileAddress(a, r5);
+        MI_CpuCopy8(waveArc->waveTable, waveArc->waveTable + waveArc->waveCount, offsetTableBytes);
+        MI_CpuFill8(waveArc->waveTable, 0, offsetTableBytes);
+        DC_StoreRange(waveArc, tableBytes + 0x3c);
+        if (setAddress != 0) {
+            NNS_SndArcSetFileAddress(fileId, waveArc);
         }
     }
-    return r5;
+    return waveArc;
 }

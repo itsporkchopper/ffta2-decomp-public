@@ -1,8 +1,8 @@
 #include "types.h"
-extern u32 data_02124d70;
+extern u32 gNnsCurrentSoundArchive;
 u32 NNS_SndArcSetCurrent(u32 v)
 {
-    u32 old = data_02124d70;
-    data_02124d70 = v;
+    u32 old = gNnsCurrentSoundArchive;
+    gNnsCurrentSoundArchive = v;
     return old;
 }

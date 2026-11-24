@@ -48,7 +48,7 @@ extern s32 func_02107140(u32 id, s32 a, u32 b);
 extern s32 func_02107174(u32 id, u32 a, u32 b);
 extern void func_020b0dd4(void *o, s32 a, s32 b, s32 c);
 extern u32 UiList_GetVisibleRowCount(W *w);
-extern void *func_020a51d4(s32 a, u32 id);
+extern void *ItemIcon_CopyTextureAndGetPaletteIndex(s32 a, u32 id);
 extern void UiImage_SetPaletteIndex(void *o, void *p);
 extern E *ItemData_GetRecord(u32 id);
 extern s32 func_0210a4d8(u32 id);
@@ -122,7 +122,7 @@ s32 func_02107ae4(O *o, s32 x, s32 y, u32 idx)
             o->f84 = 0;
         }
     }
-    UiImage_SetPaletteIndex(o->f20c, func_020a51d4(o->f1d4[r9], id));
+    UiImage_SetPaletteIndex(o->f20c, ItemIcon_CopyTextureAndGetPaletteIndex(o->f1d4[r9], id));
     if (inr(id) != 0) {
         if (ItemData_GetRecord(id)->f5 == 1) {
             UiElement_SetVisibleWithChildren(o->f1e0, 1);

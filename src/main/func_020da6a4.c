@@ -32,7 +32,7 @@ extern void ScriptVm_PrepareEntryCall(O *, const char *, s32, s32, s32);
 extern s32 ScriptVm_ResumeAfterDelay(O *);
 extern Node *List_Remove(Node *, Node *);
 extern void UnitActorAfterimage_Destroy(Node *);
-extern void func_020d7330(void);
+extern void ItemIconRenderer_DestroyOwned(void);
 extern void Task_Kill(void);
 extern void BattleScript_DispatchNative(void);
 
@@ -90,7 +90,7 @@ body:
 cond:
     if (flag != 0) goto body;
     if (self->f120 != 0) {
-        func_020d7330();
+        ItemIconRenderer_DestroyOwned();
     }
     if (data_02131634 != 0) {
         Task_Kill();

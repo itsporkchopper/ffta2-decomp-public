@@ -5,7 +5,7 @@ extern T *UiTexture_FindByName(s32);
 extern T *func_020a2c7c(s32);
 extern E *UiResource_GetFreeLoadRequest(void);
 extern void func_020a3250(T *, s32, u32);
-extern void *func_020a5268(void);
+extern void *ItemIcon_GetPaletteData(void);
 extern s32 func_020a31b0(T *);
 extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
@@ -31,7 +31,7 @@ T *func_020a5278(s32 name, u8 a, u8 c)
     t->f0 = 0x60;
     t->f6 = 3;
     t->f7 = a;
-    t->f40 = func_020a5268();
+    t->f40 = ItemIcon_GetPaletteData();
     t->fc |= 0x40;
     t->fc &= ~4;
     n = func_020a31b0(t);

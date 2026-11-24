@@ -5,7 +5,7 @@ extern u32 func_02089508(void);
 extern void Sound_PlayBattleEffect(u32);
 extern E *func_02066134(O *);
 extern void func_02092234(u8 *, u8 *, u8 *, u32, u32);
-extern void func_02092058(u8 *, u8 *);
+extern void Map_ProjectWorldPositionVector(u8 *, u8 *);
 extern s32 func_0208fb5c(u8 *);
 extern u32 List_Prepend(u32, E *);
 void func_020662ac(O *o, u32 b, u32 c, u32 d, u32 e)
@@ -18,7 +18,7 @@ void func_020662ac(O *o, u32 b, u32 c, u32 d, u32 e)
     p = func_02066134(o);
     if (p == 0) return;
     func_02092234(s.buf, s.buf + 2, s.buf + 4, b, c);
-    func_02092058((u8 *)p + 0x10, s.buf);
+    Map_ProjectWorldPositionVector((u8 *)p + 0x10, s.buf);
     p->f14 = p->f14 + (func_0208fb5c(s.buf) + 6);
     p->f17 = 0;
     p->f18 = 0;

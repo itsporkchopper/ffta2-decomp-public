@@ -2,7 +2,7 @@
 
 extern u32 data_021326e8[];
 extern void func_0210de1c(u32 idx, u32 a);
-extern u32 func_020a51d4(void *buf);
+extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *buf);
 extern void *Mem_AllocByCategory(u32 a, u32 b);
 extern void func_02085c0c(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void SubBgChar_QueueTransfer(u32 a, void *b, u32 c, u32 d, u32 e);
@@ -23,7 +23,7 @@ void func_0210de50(u32 idx, u32 flag, u32 sub)
         func_0210de1c(idx, sub);
         return;
     }
-    r5 = (u8)func_020a51d4(buf);
+    r5 = (u8)ItemIcon_CopyTextureAndGetPaletteIndex(buf);
     r8 = Mem_AllocByCategory(0x80, 0);
     func_02085c0c(r8, buf, 0, 3, 0x10, 0x10, 0);
     SubBgChar_QueueTransfer(sub, r8, data_021326e8[idx], 0x80, 1);

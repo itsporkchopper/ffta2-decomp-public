@@ -13,7 +13,7 @@ typedef struct {
 } E;
 
 extern E data_02124224[];
-extern Ch data_02123de4[];
+extern Ch gNnsSequencePlayers[];
 extern void NNSi_SndPlayerStopSeq(Ch *c, u32 v);
 
 void NNS_SndPlayerStopSeqByPlayerNo(u32 idx, u32 v)
@@ -21,7 +21,7 @@ void NNS_SndPlayerStopSeqByPlayerNo(u32 idx, u32 v)
     s32 i;
     Ch *c;
     E *e = &data_02124224[idx];
-    c = data_02123de4;
+    c = gNnsSequencePlayers;
     for (i = 0; i < 16; i++, c++) {
         if (c->f2c != 0 && c->f4 == e) {
             NNSi_SndPlayerStopSeq(c, v);

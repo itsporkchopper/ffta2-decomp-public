@@ -2,7 +2,7 @@
 typedef struct E { u32 a[4]; } E;
 typedef struct T { u8 pad[8]; u32 n; E e[1]; } T;
 typedef struct H { u8 pad[0x34]; u8 f34[0x50]; T *f84; u32 f88; u32 f8c; u32 f90; } H;
-extern H *data_02124d70;
+extern H *gNnsCurrentSoundArchive;
 extern s32 FS_SeekFile(void *p, u32 a, u32 b);
 extern s32 FS_ReadFile(void *p, u8 *buf, s32 n);
 #pragma opt_lifetimes off
@@ -15,7 +15,7 @@ s32 NNS_SndArcReadFile(u32 idx, u8 *buf, s32 count, u32 off)
     s32 chunk;
     T *t;
     s32 n;
-    h = data_02124d70;
+    h = gNnsCurrentSoundArchive;
     t = h->f84;
     if (idx >= t->n) return -1;
     e = &t->e[idx];

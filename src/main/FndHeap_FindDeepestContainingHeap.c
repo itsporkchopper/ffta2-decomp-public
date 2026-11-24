@@ -11,26 +11,26 @@ typedef struct Node {
     u32 f0;
     u32 prev;
     u32 next;
-    List sub;
-    u32 start;
-    u32 end;
+    List childList;
+    u32 heapStart;
+    u32 heapEnd;
     u32 flags;
 } Node;
 
 extern Node *NNS_FndGetNextListObject(List *l, Node *n);
 
-Node *FndHeap_FindDeepestContainingHeap(List *l, u32 addr)
+Node *FndHeap_FindDeepestContainingHeap(List *heapList, u32 addr)
 {
-    Node *n;
-    Node *r;
+    Node *heapHead;
+    Node *childHeap;
 
-    for (n = NNS_FndGetNextListObject(l, 0); n != 0; n = NNS_FndGetNextListObject(l, n)) {
-        if (n->start <= addr && addr < n->end) {
-            r = FndHeap_FindDeepestContainingHeap(&n->sub, addr);
-            if (r == 0) {
-                r = n;
+    for (heapHead = NNS_FndGetNextListObject(heapList, 0); heapHead != 0; heapHead = NNS_FndGetNextListObject(heapList, heapHead)) {
+        if (heapHead->heapStart <= addr && addr < heapHead->heapEnd) {
+            childHeap = FndHeap_FindDeepestContainingHeap(&heapHead->childList, addr);
+            if (childHeap == 0) {
+                childHeap = heapHead;
             }
-            return r;
+            return childHeap;
         }
     }
     return 0;

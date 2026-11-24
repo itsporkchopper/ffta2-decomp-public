@@ -41,9 +41,9 @@ extern void func_ov011_0213eaa8(void);
 extern void func_ov011_0213ec38(G *);
 extern void func_02111458(u32);
 extern s32 func_ov011_0213ff04(u32);
-extern void func_020a512c(s32);
-extern void func_020a4ed4(s32, s32);
-extern s32 func_020a5178(void);
+extern void ItemIcon_StartPaletteLoad(s32);
+extern void ItemIcon_StartBankLoad(s32, s32);
+extern s32 ItemIcon_PollLoads(void);
 extern s32 func_021121b4(void);
 extern void func_ov011_0213fc90(G *);
 extern s32 UiResource_AreLoadsComplete(void);
@@ -65,7 +65,7 @@ extern s32 func_ov011_0213d340(G *);
 extern void func_ov011_0213ead8(G *);
 extern void Obj_DestroyById(s32 *);
 extern void func_ov011_0213f154(G *);
-extern void func_020a5000(s32);
+extern void ItemIcon_UnloadSlot(s32);
 extern void func_0211147c(void);
 extern void func_020a06e4(s32, s32);
 extern void func_ov011_0213f190(void);
@@ -87,14 +87,14 @@ void func_ov011_02140174(Self *self) {
         break;
     case 0x2f:
         if (func_ov011_0213ff04(g->p6c->w0) != 0) {
-            func_020a512c(5);
-            func_020a4ed4(0, 5);
-            func_020a4ed4(1, 5);
+            ItemIcon_StartPaletteLoad(5);
+            ItemIcon_StartBankLoad(0, 5);
+            ItemIcon_StartBankLoad(1, 5);
             self->st = 4;
         }
         break;
     case 4:
-        if (func_020a5178() != 0) {
+        if (ItemIcon_PollLoads() != 0) {
             if (func_021121b4() != 0) {
                 self->st = 5;
             }
@@ -188,9 +188,9 @@ void func_ov011_02140174(Self *self) {
                 func_ov011_0213ead8(g);
                 Obj_DestroyById(&g->wcc);
                 func_ov011_0213f154(g);
-                func_020a5000(3);
-                func_020a5000(0);
-                func_020a5000(1);
+                ItemIcon_UnloadSlot(3);
+                ItemIcon_UnloadSlot(0);
+                ItemIcon_UnloadSlot(1);
                 func_0211147c();
                 func_020a06e4(g->p6c->b6e, g->p6c->b6f);
                 self->st = 7;

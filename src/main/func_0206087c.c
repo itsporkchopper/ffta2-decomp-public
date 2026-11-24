@@ -41,7 +41,7 @@ extern void UnitActor_QueueTurnByUnit(s32 a, s32 b, s32 c);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, s32 b);
 extern s32 func_020607ac(s32 a, O *b);
 extern s32 func_0209235c(s32 a, s32 b);
-extern void func_02092058(s16 *out, s16 *in);
+extern void Map_ProjectWorldPositionVector(s16 *out, s16 *in);
 extern void func_02043f70(s32 *p, V3 *a, V3 *b, s32 c, s32 d);
 extern void VEC_Subtract(s32 *a, s32 *b, s32 *c);
 extern s32 VEC_Mag(s32 *a);
@@ -82,7 +82,7 @@ void func_0206087c(s32 a, O *b, u8 *c, s32 d, E *e)
         w.se = b->h34;
         w.sc = func_0209235c(w.sa, w.se);
         if ((s16)b->h32 > w.sc) w.sc = b->h32;
-        func_02092058(&w.s10, &w.sa);
+        Map_ProjectWorldPositionVector(&w.s10, &w.sa);
         w.s10 -= 0x80;
         w.s12 -= 0x78;
         if (st == 0) {

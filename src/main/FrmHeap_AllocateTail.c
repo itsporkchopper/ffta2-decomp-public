@@ -2,19 +2,19 @@
 
 extern void MIi_CpuClear32(u32 a, u32 b, u32 c);
 
-u32 FrmHeap_AllocateTail(u32 *h, u32 size, u32 align)
+u32 FrmHeap_AllocateTail(u32 *frameHeapHead, u32 sizeBytes, u32 alignment)
 {
-    u32 end = h[1];
-    u32 a = align - 1;
-    u32 p = ~a & (end - size);
-    u32 n;
-    if (p < h[0]) {
+    u32 tailAllocator = frameHeapHead[1];
+    u32 alignmentMask = alignment - 1;
+    u32 newTail = ~alignmentMask & (tailAllocator - sizeBytes);
+    u32 consumedBytes;
+    if (newTail < frameHeapHead[0]) {
         return 0;
     }
-    n = end - p;
-    if (((u8)h[-1]) & 1) {
-        MIi_CpuClear32(0, p, n);
+    consumedBytes = tailAllocator - newTail;
+    if (((u8)frameHeapHead[-1]) & 1) {
+        MIi_CpuClear32(0, newTail, consumedBytes);
     }
-    h[1] = p;
-    return p;
+    frameHeapHead[1] = newTail;
+    return newTail;
 }

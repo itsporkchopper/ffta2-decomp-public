@@ -8,7 +8,7 @@ extern void func_02099e94(void);
 extern void Mem_Free(u32);
 extern void SndPlayer_UnloadArchive(u32);
 extern void Sound_UnloadCommonBanks(u32);
-extern void func_020a5000(u32);
+extern void ItemIcon_UnloadSlot(u32);
 extern void func_0206d7b8(u32);
 extern void func_020cba08(void);
 extern u32 data_021316c0[];
@@ -82,8 +82,8 @@ body:
             u32 hi = (u16)(v >> 16);
             u32 lo = (u16)v;
             switch (lo) {
-            case 0: func_020a5000(hi); break;
-            case 1: func_020a5000(3); break;
+            case 0: ItemIcon_UnloadSlot(hi); break;
+            case 1: ItemIcon_UnloadSlot(3); break;
             }
             break;
         }

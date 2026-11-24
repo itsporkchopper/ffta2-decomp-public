@@ -17,7 +17,7 @@ typedef struct {
     s32 f90;
     s32 paletteAddress;
 } D;
-extern void func_0203c3dc(s32 p, s32 b, s32 c, s32 d, s32 e, s32 f, u32 flags, u16 ang);
+extern void Sprite_ApplyDrawTransform(s32 p, s32 b, s32 c, s32 d, s32 e, s32 f, u32 flags, u16 ang);
 extern s32 Texture_GetWidthCode(s32 a);
 extern s32 Texture_GetHeightCode(s32 a);
 extern void func_ov000_01ffb8bc(void *d, s32 a, void *pts, void *col, void *v, s32 h);
@@ -58,7 +58,7 @@ void SpriteFrame_DrawTransformed(Pk *frameSet, s32 frameId, s32 drawX, s32 drawY
     gx[11] = 0;
     gx[11] = 0;
     gx[11] = (u32)depthOffset << 7;
-    func_0203c3dc(0, drawX, (s16)((u32)drawY + (u32)(s32)verticalOffset), drawZ, scaleX, scaleY, flags, rotation);
+    Sprite_ApplyDrawTransform(0, drawX, (s16)((u32)drawY + (u32)(s32)verticalOffset), drawZ, scaleX, scaleY, flags, rotation);
     vertexColors[0] = vertexColors[1] = vertexColors[2] = vertexColors[3] = color;
     switch (frameSet->textureKind) {
     case 0:

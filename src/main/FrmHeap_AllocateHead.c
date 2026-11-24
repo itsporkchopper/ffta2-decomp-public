@@ -2,20 +2,20 @@
 
 extern void MIi_CpuClear32(u32 a, u32 b, u32 c);
 
-u32 FrmHeap_AllocateHead(u32 *h, u32 size, u32 align)
+u32 FrmHeap_AllocateHead(u32 *frameHeapHead, u32 sizeBytes, u32 alignment)
 {
-    u32 cur = h[0];
-    u32 a = align - 1;
-    u32 p = ~a & (a + cur);
-    u32 end = size + p;
-    u32 n;
-    if (end > h[1]) {
+    u32 headAllocator = frameHeapHead[0];
+    u32 alignmentMask = alignment - 1;
+    u32 alignedStart = ~alignmentMask & (alignmentMask + headAllocator);
+    u32 newHead = sizeBytes + alignedStart;
+    u32 consumedBytes;
+    if (newHead > frameHeapHead[1]) {
         return 0;
     }
-    n = end - cur;
-    if (((u8)h[-1]) & 1) {
-        MIi_CpuClear32(0, cur, n);
+    consumedBytes = newHead - headAllocator;
+    if (((u8)frameHeapHead[-1]) & 1) {
+        MIi_CpuClear32(0, headAllocator, consumedBytes);
     }
-    h[0] = end;
-    return p;
+    frameHeapHead[0] = newHead;
+    return alignedStart;
 }

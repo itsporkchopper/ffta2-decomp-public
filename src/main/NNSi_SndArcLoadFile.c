@@ -5,23 +5,23 @@ extern u32 NNS_SndHeapAlloc(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern u32 NNS_SndArcReadFile(u32 a, u32 b, u32 c, u32 d);
 extern void DC_StoreRange(u32 a, u32 b);
 
-u32 NNSi_SndArcLoadFile(u32 a, u32 b, u32 c, u32 d, u32 e)
+u32 NNSi_SndArcLoadFile(u32 fileId, u32 callback, u32 data1, u32 data2, u32 heap)
 {
-    u32 r5 = NNS_SndArcGetFileSize(a);
-    u32 r4;
-    if (r5 == 0) {
+    u32 fileSize = NNS_SndArcGetFileSize(fileId);
+    u32 buffer;
+    if (fileSize == 0) {
         return 0;
     }
-    if (e == 0) {
+    if (heap == 0) {
         return 0;
     }
-    r4 = NNS_SndHeapAlloc(e, r5 + 0x20, b, c, d);
-    if (r4 == 0) {
+    buffer = NNS_SndHeapAlloc(heap, fileSize + 0x20, callback, data1, data2);
+    if (buffer == 0) {
         return 0;
     }
-    if (r5 != NNS_SndArcReadFile(a, r4, r5, 0)) {
+    if (fileSize != NNS_SndArcReadFile(fileId, buffer, fileSize, 0)) {
         return 0;
     }
-    DC_StoreRange(r4, r5);
-    return r4;
+    DC_StoreRange(buffer, fileSize);
+    return buffer;
 }

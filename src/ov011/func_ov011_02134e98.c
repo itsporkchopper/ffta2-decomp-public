@@ -46,7 +46,7 @@ typedef struct {
 extern void *PartyMenu_GetSelectedEntry(Self *);
 extern u16 *Unit_GetProperty(void *, s32);
 extern void *Msg_GetString(s32, s32, s32);
-extern u32 func_020a51d4(void *, u16);
+extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *, u16);
 extern void func_020b1834(void *);
 extern void func_ov011_02134c58(Self *, s32, s32, s32);
 
@@ -81,7 +81,7 @@ body:
         e->h8c = tbl[i];
         e->p88 = Msg_GetString((u16)(e->h8c + 0x2af8), 0, 0);
         e->h8e = i + 0x17;
-        e->lo = func_020a51d4(e, e->h8c);
+        e->lo = ItemIcon_CopyTextureAndGetPaletteIndex(e, e->h8c);
         e->f84 = 1;
     }
     i++;

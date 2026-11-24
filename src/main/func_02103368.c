@@ -1,6 +1,0 @@
-#include "types.h"
-typedef struct { u8 pad[0xe8]; void *h; } O;
-BOOL func_02103368(O *o)
-{
-    return o->h != 0;
-}

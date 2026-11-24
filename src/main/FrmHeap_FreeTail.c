@@ -1,16 +1,16 @@
 #include "types.h"
 
 typedef struct N {
-    u32 f0, f4, f8;
-    struct N *next;
+    u32 tagName, headAllocator, tailAllocator;
+    struct N *previousState;
 } N;
 
-void FrmHeap_FreeTail(u32 *h)
+void FrmHeap_FreeTail(u32 *heapHead)
 {
-    N *n = (N *)h[11];
-    while (n != 0) {
-        n->f8 = h[7];
-        n = n->next;
+    N *state = (N *)heapHead[11];
+    while (state != 0) {
+        state->tailAllocator = heapHead[7];
+        state = state->previousState;
     }
-    h[10] = h[7];
+    heapHead[10] = heapHead[7];
 }

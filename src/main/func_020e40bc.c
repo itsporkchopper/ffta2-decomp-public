@@ -29,9 +29,9 @@ extern u32 EventAudio_LoadMidi(u32);
 extern s32 Sound_HasCommonBank(u32);
 extern void Sound_UnloadCommonBanks(u32);
 extern void Sound_RequestCommonBanks(u32);
-extern void func_020a4ed4(u32, u32);
-extern s32 func_020a5268();
-extern void func_020a512c(u32);
+extern void ItemIcon_StartBankLoad(u32, u32);
+extern s32 ItemIcon_GetPaletteData();
+extern void ItemIcon_StartPaletteLoad(u32);
 extern u32 func_0206d710(u32, u32, u32, u32);
 extern u16 *UnitActor_GetRenderInstanceByUnit(u32);
 extern void func_0206d758(u32, void *);
@@ -309,14 +309,14 @@ s32 func_020e40bc(O *op, u32 *mp) {
                 if (s == 0xff) s = 5;
                 switch (lo) {
                 case 0:
-                    func_020a4ed4(hi, s);
+                    ItemIcon_StartBankLoad(hi, s);
                     q->state = 2;
                     break;
                 case 1:
-                    if (func_020a5268(hi) != 0) {
+                    if (ItemIcon_GetPaletteData(hi) != 0) {
                         q->state = 1;
                     } else {
-                        func_020a512c(s);
+                        ItemIcon_StartPaletteLoad(s);
                         q->state = 2;
                     }
                     break;
@@ -330,8 +330,8 @@ s32 func_020e40bc(O *op, u32 *mp) {
                     q->state = 0;
                 } else {
                     q->g0 = 0;
-                    if (func_020a5268() == 0) {
-                        func_020a512c(5);
+                    if (ItemIcon_GetPaletteData() == 0) {
+                        ItemIcon_StartPaletteLoad(5);
                         q->g0 = 1;
                     }
                     a = 1;

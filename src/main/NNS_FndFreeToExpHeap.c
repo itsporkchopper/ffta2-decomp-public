@@ -5,16 +5,16 @@ typedef struct {
     u32 end;
 } Range;
 
-extern void func_0201a9cc(Range *r, u8 *blk);
+extern void ExpHeap_GetAllocationRegion(Range *r, u8 *blk);
 extern void *ExpHeap_RemoveBlock(void *l, u8 *blk);
-extern u32 func_0201add4(void *l, Range *r);
+extern u32 ExpHeap_RecycleRegion(void *l, Range *r);
 
-u32 NNS_FndFreeToExpHeap(u8 *h, u8 *p)
+u32 NNS_FndFreeToExpHeap(u8 *heap, u8 *memBlock)
 {
-    Range r;
-    u8 *blk = p - 0x10;
+    Range region;
+    u8 *blockHeader = memBlock - 0x10;
 
-    func_0201a9cc(&r, blk);
-    ExpHeap_RemoveBlock(h + 0x2c, blk);
-    return func_0201add4(h + 0x24, &r);
+    ExpHeap_GetAllocationRegion(&region, blockHeader);
+    ExpHeap_RemoveBlock(heap + 0x2c, blockHeader);
+    return ExpHeap_RecycleRegion(heap + 0x24, &region);
 }

@@ -3,7 +3,7 @@
 typedef struct { u8 b0, b1; u16 h2; s16 a, b, c; } E;
 typedef struct { u16 f0; u16 n; u32 pad; E e[1]; } S;
 typedef struct { u16 a, b, c; } T;
-extern void func_02092058(void *dst, void *src);
+extern void Map_ProjectWorldPositionVector(void *dst, void *src);
 
 void func_020ecdf4(S *s, u16 a, u16 b, u16 c, u8 p5, u16 p6, u8 p7)
 {
@@ -16,7 +16,7 @@ void func_020ecdf4(S *s, u16 a, u16 b, u16 c, u8 p5, u16 p6, u8 p7)
     t.c = c;
     t.a = a;
     e = &s->e[s->n];
-    func_02092058(&e->a, &t);
+    Map_ProjectWorldPositionVector(&e->a, &t);
     i = 0;
     goto cond;
 body:

@@ -13,7 +13,7 @@ typedef struct {
 
 extern S data_ov008_02139b60;
 extern H data_ov008_02139bb0;
-extern u32 func_020a51d4(void *buf, u32 a);
+extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *buf, u32 a);
 extern void *Mem_AllocByCategory(u32 a, u32 b);
 extern void func_02085c0c(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void TransferQueue_Push(u32 a, u8 *b, u32 c, u32 d);
@@ -28,7 +28,7 @@ void func_ov008_021378d0(u32 a)
         TransferQueue_Push(0x23, data_ov008_02139bb0.f1c + 0x380, data_ov008_02139b60.f44, 0x80);
         return;
     }
-    data_ov008_02139b60.f4c = func_020a51d4(buf, a) + 13;
+    data_ov008_02139b60.f4c = ItemIcon_CopyTextureAndGetPaletteIndex(buf, a) + 13;
     p = Mem_AllocByCategory(0x80, 0);
     func_02085c0c(p, buf, 0, 3, 16, 16, 0);
     TransferQueue_PushAndFree(0x23, data_ov008_02139bb0.f1c + 0x380, p, 0x80);

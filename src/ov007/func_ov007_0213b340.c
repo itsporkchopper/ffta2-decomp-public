@@ -5,7 +5,7 @@ extern void func_ov007_0213a310(void *, u32, u32);
 extern void func_ov007_0213a578(void *);
 extern void func_ov007_0213ac28(void *);
 extern void func_ov007_0213a268(void *, u32);
-extern u8 func_020a51d4(u8 *, u32);
+extern u8 ItemIcon_CopyTextureAndGetPaletteIndex(u8 *, u32);
 extern void func_020b3be0(u32, u32, u32, u32);
 
 typedef struct {
@@ -62,7 +62,7 @@ void func_ov007_0213b340(S *s)
         i = 0;
         goto c1;
     b1:
-        s->f2e0[i] = func_020a51d4(p, *(u16 *)(s->f2f0 + i * 4 + 6));
+        s->f2e0[i] = ItemIcon_CopyTextureAndGetPaletteIndex(p, *(u16 *)(s->f2f0 + i * 4 + 6));
         p += 0x80;
         i++;
     c1:
@@ -71,7 +71,7 @@ void func_ov007_0213b340(S *s)
         i = 0;
         goto c2;
     b2:
-        s->f2e4[i] = func_020a51d4(p, *(u16 *)(s->f3f8 + i * 4 + 0xa));
+        s->f2e4[i] = ItemIcon_CopyTextureAndGetPaletteIndex(p, *(u16 *)(s->f3f8 + i * 4 + 0xa));
         p += 0x80;
         i++;
     c2:

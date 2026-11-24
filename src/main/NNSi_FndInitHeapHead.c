@@ -8,18 +8,18 @@ typedef struct {
 } List;
 
 typedef struct {
-    u32 group : 8;
+    u32 options : 8;
     u32 rest : 24;
 } Flags;
 
 typedef struct Node {
-    u32 f0;
+    u32 signature;
     u32 prev;
     u32 next;
-    List sub;
-    u32 start;
-    u32 end;
-    Flags flags;
+    List childList;
+    u32 heapStart;
+    u32 heapEnd;
+    Flags attribute;
 } Node;
 
 extern u32 data_02121998;
@@ -30,19 +30,19 @@ extern void NNS_FndAppendListObject(List *l, Node *n);
 
 static inline void setopt(Node *n, u16 opt)
 {
-    *(u32 *)&n->flags = (*(u32 *)&n->flags & ~0xff) | (opt & 0xff);
+    *(u32 *)&n->attribute = (*(u32 *)&n->attribute & ~0xff) | (opt & 0xff);
 }
-void NNSi_FndInitHeapHead(Node *n, u32 id, u32 start, u32 end, u16 group)
+void NNSi_FndInitHeapHead(Node *heapHead, u32 signature, u32 heapStart, u32 heapEnd, u16 options)
 {
-    n->f0 = id;
-    n->start = start;
-    n->end = end;
-    *(u32 *)&n->flags = 0;
-    setopt(n, group);
-    NNS_FndInitList(&n->sub, 4);
+    heapHead->signature = signature;
+    heapHead->heapStart = heapStart;
+    heapHead->heapEnd = heapEnd;
+    *(u32 *)&heapHead->attribute = 0;
+    setopt(heapHead, options);
+    NNS_FndInitList(&heapHead->childList, 4);
     if (data_02121998 == 0) {
         NNS_FndInitList(&data_0212199c, 4);
         data_02121998 = 1;
     }
-    NNS_FndAppendListObject(FndHeap_FindParentList(n), n);
+    NNS_FndAppendListObject(FndHeap_FindParentList(heapHead), heapHead);
 }

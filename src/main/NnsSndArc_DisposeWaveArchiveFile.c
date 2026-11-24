@@ -4,9 +4,9 @@ extern void NnsSndArc_ClearDisposedFileAddress(u32 a, u32 b, u32 c);
 extern void SND_InvalidateWaveData(u32 a, u32 b);
 extern void SND_DestroyWaveArc(u32 a);
 
-void NnsSndArc_DisposeWaveArchiveFile(u32 a, u32 b, u32 c, u32 d)
+void NnsSndArc_DisposeWaveArchiveFile(u32 mem, u32 sizeBytes, u32 ownerArchive, u32 fileId)
 {
-    NnsSndArc_ClearDisposedFileAddress(a, c, d);
-    SND_InvalidateWaveData(a, a + b);
-    SND_DestroyWaveArc(a);
+    NnsSndArc_ClearDisposedFileAddress(mem, ownerArchive, fileId);
+    SND_InvalidateWaveData(mem, mem + sizeBytes);
+    SND_DestroyWaveArc(mem);
 }

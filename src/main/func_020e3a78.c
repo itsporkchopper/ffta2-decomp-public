@@ -7,14 +7,14 @@ extern s32 UiTexture_FindByName(u32);
 extern s32 func_020a3f2c(u32);
 extern s32 SystemData_PollLoads(void);
 extern s32 Sound_FinishCommonBankLoads(u32);
-extern s32 func_020a5178(void);
+extern s32 ItemIcon_PollLoads(void);
 extern s32 func_020cba64(void);
 extern s32 UiResource_AreLoadsComplete(void);
 extern s32 FileEntry_IsDone(u32);
 extern void FileEntry_Close(u32);
 extern s32 SndPlayer_FinishArchiveLoad(u32);
 extern u32 func_020a5278(void *, u32, s32);
-extern void func_020a5000(s32);
+extern void ItemIcon_UnloadSlot(s32);
 extern void UiObj_CallHandler(u32, void *);
 extern u8 data_0211b164[];
 extern u8 data_0211e1ec[];
@@ -87,7 +87,7 @@ body1:
                 if (Sound_FinishCommonBankLoads(e->f4) != 0) e->state = 0;
                 break;
             case 10:
-                if (func_020a5178() != 0) e->state = 0;
+                if (ItemIcon_PollLoads() != 0) e->state = 0;
                 break;
             case 13:
                 if (func_020cba64() != 0) e->state = 0;
@@ -130,16 +130,16 @@ body1:
                 if (Sound_FinishCommonBankLoads(e->f4) != 0) e->state = 3;
                 break;
             case 10:
-                if (func_020a5178() != 0) e->state = 3;
+                if (ItemIcon_PollLoads() != 0) e->state = 3;
                 break;
             case 11:
                 if (e->g1) {
-                    if (func_020a5178() != 0) {
+                    if (ItemIcon_PollLoads() != 0) {
                         e->f8 = func_020a5278(data_0211e1ec, (u16)e->f4, 3);
                         e->g1 = 0;
                     }
                 } else if (func_020a3f2c(e->f8) != 0) {
-                    if (e->g0) func_020a5000(3);
+                    if (e->g0) ItemIcon_UnloadSlot(3);
                     e->state = 3;
                 }
                 break;

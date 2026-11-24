@@ -1,10 +1,10 @@
 #include "types.h"
 typedef struct T { u32 n; u32 tab[1]; } T;
 typedef struct H { u8 pad[0x8c]; u8 *f8c; } H;
-extern H *data_02124d70;
+extern H *gNnsCurrentSoundArchive;
 u8 *NNS_SndArcGetPlayerInfo(s32 idx)
 {
-    H *h = data_02124d70;
+    H *h = gNnsCurrentSoundArchive;
     u8 *b = h->f8c;
     u32 o = *(u32 *)(b + 0x18);
     T *t = (T *)(o == 0 ? 0 : b + o);

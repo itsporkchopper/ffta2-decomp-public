@@ -12,7 +12,7 @@ typedef struct {
 extern s16 data_02119aa4[];
 extern s16 data_02119aa6[];
 extern s16 func_0209235c(s32 a, s32 b);
-extern void func_02092058(void *dst, void *src);
+extern void Map_ProjectWorldPositionVector(void *dst, void *src);
 extern s32 func_0208fb5c(void *v);
 
 #pragma opt_strength_reduction off
@@ -57,8 +57,8 @@ void SpriteInstance_UpdateProjectedPosition(u8 *animation, L *instance)
                     l.v1c.y = ((volatile V *)&l.v1c)->y - 0x10;
                 }
             }
-            func_02092058(&instance->projectedPosition, &l.v1c);
-            func_02092058(&l.v16, &l.v10);
+            Map_ProjectWorldPositionVector(&instance->projectedPosition, &l.v1c);
+            Map_ProjectWorldPositionVector(&l.v16, &l.v10);
             instance->projectedPosition.z = l.v16.z + func_0208fb5c(&l.v10);
         } else {
             l.v1c.x = instance->worldPosition.x;
@@ -67,8 +67,8 @@ void SpriteInstance_UpdateProjectedPosition(u8 *animation, L *instance)
             if (l.v1c.y < instance->worldPosition.y) {
                 l.v1c.y = instance->worldPosition.y;
             }
-            func_02092058(&instance->projectedPosition, &instance->worldPosition);
-            func_02092058(&l.v16, &l.v1c);
+            Map_ProjectWorldPositionVector(&instance->projectedPosition, &instance->worldPosition);
+            Map_ProjectWorldPositionVector(&l.v16, &l.v1c);
             instance->projectedPosition.z = l.v16.z + func_0208fb5c(&l.v1c);
         }
     } else {
@@ -76,15 +76,15 @@ void SpriteInstance_UpdateProjectedPosition(u8 *animation, L *instance)
         l.va.x = instance->worldPosition.x + 0x20;
         l.va.z = instance->worldPosition.z + 0x20;
         l.va.y = instance->worldPosition.y;
-        func_02092058(&instance->projectedPosition, &instance->worldPosition);
-        func_02092058(&l.v4, &l.va);
+        Map_ProjectWorldPositionVector(&instance->projectedPosition, &instance->worldPosition);
+        Map_ProjectWorldPositionVector(&l.v4, &l.va);
         instance->projectedPosition.z = l.v4.z + func_0208fb5c(&instance->worldPosition);
         i = 0;
         goto lc;
 lb:
             l.va.x = instance->worldPosition.x + data_02119aa4[i * 2];
             l.va.z = instance->worldPosition.z + data_02119aa6[i * 2];
-            func_02092058(&l.v4, &l.va);
+            Map_ProjectWorldPositionVector(&l.v4, &l.va);
             l.v4.z = l.v4.z + func_0208fb5c(&l.va);
             instance->f26[i] = l.v4.z;
             i++;

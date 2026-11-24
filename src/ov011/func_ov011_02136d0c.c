@@ -74,7 +74,7 @@ extern Obj *UiElement_FindById(void *, s32);
 extern void func_ov011_02134aec(Self *);
 extern void func_020e0c78(s32, s32);
 extern u32 Msg_GetString(u16, s32, s32);
-extern u32 func_020a51d4(void *, u32);
+extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *, u32);
 extern u8 *PartyMenu_GetSelectedEntry(Self *);
 extern s32 func_020efde8(u8 *, u32, s32, u8 *);
 extern u32 _u32_div_f(u32, u32);
@@ -122,7 +122,7 @@ s32 func_ov011_02136d0c(Self *self) {
     e = (Ent *)(tab + 0x6a0);
     e->h4 = self->w208;
     e->w0 = Msg_GetString(e->h4 + 0x2af8, 0, 0);
-    ((Tab *)tab)->b80 = func_020a51d4(tab, e->h4);
+    ((Tab *)tab)->b80 = ItemIcon_CopyTextureAndGetPaletteIndex(tab, e->h4);
     o = PartyMenu_GetSelectedEntry(self);
     if (self->in->h600 == 0x12 || self->in->h600 == 0x13 || self->in->h600 == 0x16) {
         o = 0;

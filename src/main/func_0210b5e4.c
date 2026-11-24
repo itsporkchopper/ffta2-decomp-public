@@ -41,7 +41,7 @@ extern const Tab data_0211b868;
 
 extern R *func_020cb444(u32 a);
 extern E *UiElement_FindById(void *p, u32 id);
-extern u32 func_020a51d4(void *a, u32 b);
+extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *a, u32 b);
 extern void func_020b0dd4(void *p, s32 a, void *b, s32 c);
 extern void UiImage_SetPaletteIndex(void *p, s32 v);
 extern void UiText_SetMessage(void *p, u32 v, u32 z);
@@ -74,7 +74,7 @@ u32 func_0210b5e4(O *o, void *sub, s32 unused, u32 idx)
         i1 = o->f1e8->h9e * o->f1e8->ha6 + (o->f1e8->ha8 + o->f1e8->ha2);
     }
     addr = o->f1e4 + ((idx - i1) << 7);
-    r = func_020a51d4(addr, id) & 0xff;
+    r = ItemIcon_CopyTextureAndGetPaletteIndex(addr, id) & 0xff;
     e = UiElement_FindById(sub, 0x10);
     func_020b0dd4(e, 0, addr, 0x80);
     UiImage_SetPaletteIndex(e, r);

@@ -7,13 +7,13 @@ extern const u8 data_0211e1ec[];
 extern u8 *func_020e89a0(void);
 extern s32 func_ov005_021335f8(void);
 extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
-extern s32 func_020a506c(u8 *, s32);
-extern s32 func_020a5178(void);
+extern s32 ItemIcon_StartTextureRead(u8 *, s32);
+extern s32 ItemIcon_PollLoads(void);
 extern void func_02085c0c(u8 *, u8 *, s32, s32, s32, s32, s32);
-extern void func_020a512c(s32);
+extern void ItemIcon_StartPaletteLoad(s32);
 extern u32 func_020a5278(const u8 *, s32, s32);
 extern s32 UiResource_AreLoadsComplete(void);
-extern void func_020a5000(s32);
+extern void ItemIcon_UnloadSlot(s32);
 extern void memcpy(u8 *, u8 *, s32);
 extern void Mem_Free(u8 *);
 
@@ -37,8 +37,8 @@ body:
         u8 *q = p8 + *(s32 *)(gAuctionSub + 0x3e8) * 5;
         s32 id = ((s8 *)(q + 0x74))[i];
         if (id == 0) goto done;
-        r = func_020a506c(tmp, *(u16 *)(p8 + id * 2 + 0x2c));
-        w1: if (func_020a5178() == 0) { obj->cb(1); goto w1; }
+        r = ItemIcon_StartTextureRead(tmp, *(u16 *)(p8 + id * 2 + 0x2c));
+        w1: if (ItemIcon_PollLoads() == 0) { obj->cb(1); goto w1; }
         *(gAuctionSub + n + 0x154) = r + 0xd;
         r = 0;
         func_02085c0c(buf + n * 128, tmp, 0, 3, 0x10, 0x10, r);
@@ -48,13 +48,13 @@ body:
 cond:
     if (i < 5) goto body;
 done:
-    r = func_020a506c(gAuctionSub + 0x400, *(u16 *)(p8 + *(s32 *)(gAuctionSub + 0x3e8) * 2 + 0x5c));
-    func_020a512c(5);
-    w2: if (func_020a5178() == 0) { obj->cb(1); goto w2; }
+    r = ItemIcon_StartTextureRead(gAuctionSub + 0x400, *(u16 *)(p8 + *(s32 *)(gAuctionSub + 0x3e8) * 2 + 0x5c));
+    ItemIcon_StartPaletteLoad(5);
+    w2: if (ItemIcon_PollLoads() == 0) { obj->cb(1); goto w2; }
     *(u32 *)(gAuctionSub + 0x3fc) = func_020a5278(data_0211e1ec, 1, 3);
     *(s32 *)(gAuctionSub + 0x480) = r;
     w3: if (UiResource_AreLoadsComplete() == 0) { obj->cb(1); goto w3; }
-    func_020a5000(3);
+    ItemIcon_UnloadSlot(3);
     memcpy(*(u8 **)(gAuctionSub + 0xa8) + 0x6000, buf, 0x200);
     Mem_Free(buf);
 }

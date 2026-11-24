@@ -18,7 +18,7 @@ typedef struct {
     u8 f41;
 } Ch;
 
-extern u8 data_02123dd8[];
+extern u8 gNnsSequencePriorityList[];
 extern const s16 data_021189e8[];
 extern u32 SND_GetPlayerStatus(void);
 extern Ch *NNS_FndGetNextListObject(void *list, Ch *prev);
@@ -40,12 +40,12 @@ void NNSi_SndPlayerMain(void)
     s32 lim = -0x8000;
 
     mask = SND_GetPlayerStatus();
-    c = NNS_FndGetNextListObject(data_02123dd8, 0);
+    c = NNS_FndGetNextListObject(gNnsSequencePriorityList, 0);
     if (c == 0) {
         return;
     }
     do {
-        next = NNS_FndGetNextListObject(data_02123dd8, c);
+        next = NNS_FndGetNextListObject(gNnsSequencePriorityList, c);
         if (c->f2d == 0) {
             if (SND_IsFinishedCommandTag(c->f30) != 0) {
                 c->f2d = 1;

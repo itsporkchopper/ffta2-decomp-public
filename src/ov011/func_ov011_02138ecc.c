@@ -56,7 +56,7 @@ typedef struct {
 } Map;
 
 extern s32 UiList_GetVisibleRowCount(void *);
-extern u32 func_020a51d4(void *, u32);
+extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *, u32);
 
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
@@ -90,7 +90,7 @@ body:
     if (p != 0) {
         v = *p;
     }
-    s->r.b80 = func_020a51d4(s, v);
+    s->r.b80 = ItemIcon_CopyTextureAndGetPaletteIndex(s, v);
     i++;
     s->r.f0 = 1;
 cond:

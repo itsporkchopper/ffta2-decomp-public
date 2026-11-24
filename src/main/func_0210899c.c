@@ -23,7 +23,7 @@ extern E *UiElement_FindById(void *a, s32 id);
 extern void UiText_SetMessage(void *a, u32 b, s32 c);
 extern void *UiTexture_FindByName(void *a);
 extern void func_020b0c04(void *a, void *b);
-extern u32 func_020a51d4(void *a, u32 b);
+extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *a, u32 b);
 extern void UiImage_SetPaletteIndex(void *a, u32 b);
 extern void UiImage_SetTextureRectIndex(void *a, u32 b);
 extern void HitRects_Init(void *a);
@@ -60,7 +60,7 @@ s32 func_0210899c(O *o, s32 *m)
         UiText_SetMessage(UiElement_FindById(o->f24, 0x20), (u16)(o->h1c2 + 0x2af8), 0);
         h = UiElement_FindById(o->f24, 0x22);
         func_020b0c04(h, UiTexture_FindByName(data_0211e84c));
-        UiImage_SetPaletteIndex(h, func_020a51d4(0, o->h1c2));
+        UiImage_SetPaletteIndex(h, ItemIcon_CopyTextureAndGetPaletteIndex(0, o->h1c2));
         UiImage_SetTextureRectIndex(h, m[2] & 0xff);
         HitRects_Init(o->f7c);
         x = o->h1c;

@@ -7,7 +7,7 @@ extern s32 data_021299ac[];
 extern struct { u32 pad0; u32 pad4; s32 f8; } data_02129998;
 extern void Heap_FreeById(s32 a, s32 *b);
 extern void Mem_FreeThunk(s32 p);
-extern void func_020a5000(s32 a);
+extern void ItemIcon_UnloadSlot(s32 a);
 
 void func_0204bce8(s32 i)
 {
@@ -26,7 +26,7 @@ void func_0204bce8(s32 i)
         data_021299ac[i] = 0;
     }
     if (data_02129998.f8 != 0) {
-        func_020a5000(3);
+        ItemIcon_UnloadSlot(3);
         data_02129998.f8 = 0;
     }
 }

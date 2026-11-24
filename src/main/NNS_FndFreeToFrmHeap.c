@@ -3,12 +3,12 @@
 extern void FrmHeap_FreeHead(u32 h);
 extern void FrmHeap_FreeTail(u32 h);
 
-void NNS_FndFreeToFrmHeap(u32 h, u32 flags)
+void NNS_FndFreeToFrmHeap(u32 heap, u32 mode)
 {
-    if (flags & 1) {
-        FrmHeap_FreeHead(h);
+    if (mode & 1) {
+        FrmHeap_FreeHead(heap);
     }
-    if (flags & 2) {
-        FrmHeap_FreeTail(h);
+    if (mode & 2) {
+        FrmHeap_FreeTail(heap);
     }
 }

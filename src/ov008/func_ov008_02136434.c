@@ -34,7 +34,7 @@ extern u32 func_020f151c(u32 a);
 extern u32 func_02106eec(u32 a);
 extern void UiNumber_SetValue(u32 h, u32 a, u32 b);
 extern Q *func_020cb444(u32 a);
-extern u32 func_020a51d4(u32 a, u32 b);
+extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(u32 a, u32 b);
 extern void func_020b0dd4(u32 h, u32 a, u32 b, u32 c);
 extern void UiImage_SetPaletteIndex(u32 h, u32 a);
 
@@ -113,7 +113,7 @@ u32 func_ov008_02136434(O *o, u32 r1, u32 r2, s32 idx)
         o->wbc->f |= 0x400000;
         break;
     }
-    m = func_020a51d4(o->p90[d], v);
+    m = ItemIcon_CopyTextureAndGetPaletteIndex(o->p90[d], v);
     func_020b0dd4(o->hb0, 0, o->p90[d], 0x80);
     UiImage_SetPaletteIndex(o->hb0, m);
     o->wc0->f &= ~0x400000;

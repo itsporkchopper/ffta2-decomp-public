@@ -4,7 +4,7 @@ extern const u16 data_0211b63a[];
 extern void *UiElement_FindById(void *a, s32 b);
 extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
 extern void func_020b0c04(void *a, void *b);
-extern u32 func_020a51d4(void *a, u32 b);
+extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *a, u32 b);
 extern void func_020b0dd4(void *a, u32 b, void *c, s32 d);
 extern void UiImage_SetPaletteIndex(void *a, u32 b);
 extern void UiImage_SetTextureRectIndex(void *a, u32 b);
@@ -23,7 +23,7 @@ cond:
     if (i < 3) goto body;
     q = UiElement_FindById(o->b24, 3);
     func_020b0c04(q, p);
-    r = func_020a51d4(o->b90, o->h82) & 0xff;
+    r = ItemIcon_CopyTextureAndGetPaletteIndex(o->b90, o->h82) & 0xff;
     func_020b0dd4(q, o->b80, o->b90, 0x80);
     UiImage_SetPaletteIndex(q, r);
     UiImage_SetTextureRectIndex(q, o->b80);

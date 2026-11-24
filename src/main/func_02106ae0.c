@@ -6,7 +6,7 @@ extern void func_020e0f6c(void);
 extern void func_02099e94(void);
 extern u32 func_02107120(void);
 extern void func_020a3924(u32);
-extern void func_020a5000(s32);
+extern void ItemIcon_UnloadSlot(s32);
 extern void SystemData_FreeTable(s32);
 extern void ResourceHeap_Shutdown(void);
 extern void ResourceHeap_InitDefaultLayout(void);
@@ -25,11 +25,11 @@ void func_02106ae0(S *a, s32 b)
         i = 0;
         goto cond;
     body:
-        func_020a5000(i);
+        ItemIcon_UnloadSlot(i);
         i++;
     cond:
         if (i < 3) goto body;
-        func_020a5000(3);
+        ItemIcon_UnloadSlot(3);
     }
     if (b != 0) return;
     SystemData_FreeTable(0x19);

@@ -1852,7 +1852,7 @@ src/main/FS_StopOverlay.c:
     complete
     .text       start:0x0200cd9c end:0x0200cdac
 
-src/main/func_0200ce4c.c:
+src/main/DGT_Hash2Reset.c:
     complete
     .text       start:0x0200ce4c end:0x0200ce9c
 
@@ -2024,15 +2024,15 @@ src/main/FSi_NextCommand.c:
     complete
     .text       start:0x0200ba5c end:0x0200bc70
 
-src/main/func_0200ce9c.c:
+src/main/DGT_Hash2SetSource.c:
     complete
     .text       start:0x0200ce9c end:0x0200cff0
 
-src/main/func_0200d1ec.c:
+src/main/DGT_Hash2CalcHmac.c:
     complete
     .text       start:0x0200d1ec end:0x0200d280
 
-src/main/func_0200cff0.c:
+src/main/DGT_Hash2GetDigest.c:
     complete
     .text       start:0x0200cff0 end:0x0200d1ec
 
@@ -2168,7 +2168,7 @@ src/main/FS_LoadArchive.c:
     complete
     .text       start:0x0200c00c end:0x0200c07c
 
-src/main/func_0200d280.c:
+src/main/Dgt_ComputeHmac.c:
     complete
     .text       start:0x0200d280 end:0x0200d438
 
@@ -2228,7 +2228,7 @@ src/main/NNS_FndFindContainHeap.c:
     complete
     .text       start:0x0201a9b4 end:0x0201a9cc
 
-src/main/func_0201a9cc.c:
+src/main/ExpHeap_GetAllocationRegion.c:
     complete
     .text       start:0x0201a9cc end:0x0201a9f8
 
@@ -2436,19 +2436,19 @@ src/main/NnsSeqPlayer_SetPriority.c:
     complete
     .text       start:0x0201bb94 end:0x0201bbf4
 
-src/main/func_0201bbf4.c:
+src/main/NNS_SndStrmFreeChannel.c:
     complete
     .text       start:0x0201bbf4 end:0x0201bc1c
 
-src/main/func_0201bc1c.c:
+src/main/NNS_SndStrmStart.c:
     complete
     .text       start:0x0201bc1c end:0x0201bc70
 
-src/main/func_0201bc70.c:
+src/main/NNS_SndStrmStop.c:
     complete
     .text       start:0x0201bc70 end:0x0201bc8c
 
-src/main/func_0201bc8c.c:
+src/main/NNS_SndStrmSetVolume.c:
     complete
     .text       start:0x0201bc8c end:0x0201bcf8
 
@@ -2468,19 +2468,19 @@ src/main/NnsSndArc_DisposeWaveArchiveFile.c:
     complete
     .text       start:0x0201ccd0 end:0x0201cd00
 
-src/main/func_0201cd00.c:
+src/main/NnsSndArc_DisposeWaveArchiveTable.c:
     complete
     .text       start:0x0201cd00 end:0x0201cd20
 
-src/main/func_0201cd20.c:
+src/main/NnsSndArc_DisposeSingleWave.c:
     complete
     .text       start:0x0201cd20 end:0x0201cd68
 
-src/main/func_0201bcf8.c:
+src/main/NnsStream_ForceStop.c:
     complete
     .text       start:0x0201bcf8 end:0x0201bd6c
 
-src/main/func_0201bd6c.c:
+src/main/NnsStream_ReleaseState.c:
     complete
     .text       start:0x0201bd6c end:0x0201bd9c
 
@@ -2496,7 +2496,7 @@ src/main/NNSi_SndCaptureStop.c:
     complete
     .text       start:0x0201be3c end:0x0201bf2c
 
-src/main/func_0201aa7c.c:
+src/main/ExpHeap_Init.c:
     complete
     .text       start:0x0201aa7c end:0x0201aaf0
 
@@ -2508,7 +2508,7 @@ src/main/ExpHeap_InitBlock.c:
     complete
     .text       start:0x0201aa50 end:0x0201aa7c
 
-src/main/func_0201cd68.c:
+src/main/NnsSndArc_LoadSingleWave.c:
     complete
     .text       start:0x0201cd68 end:0x0201ce30
 
@@ -2520,7 +2520,7 @@ src/main/NNSi_SndCaptureEndSleep.c:
     complete
     .text       start:0x0201bf8c end:0x0201c010
 
-src/main/func_0201ce30.c:
+src/main/NnsSndArc_LoadInstrumentWaves.c:
     complete
     .text       start:0x0201ce30 end:0x0201cef0
 
@@ -2580,7 +2580,7 @@ src/main/NNS_SndArcGetFileSize.c:
     complete
     .text       start:0x0201c364 end:0x0201c38c
 
-src/main/func_0201aaf0.c:
+src/main/ExpHeap_AllocateUsedBlock.c:
     complete
     .text       start:0x0201aaf0 end:0x0201ac70
 
@@ -2588,11 +2588,11 @@ src/main/func_0201702c.c:
     complete
     .text       start:0x0201702c end:0x02017098
 
-src/main/func_0201ac70.c:
+src/main/ExpHeap_AllocateHead.c:
     complete
     .text       start:0x0201ac70 end:0x0201ad24
 
-src/main/func_0201ad24.c:
+src/main/ExpHeap_AllocateTail.c:
     complete
     .text       start:0x0201ad24 end:0x0201add4
 
@@ -2676,7 +2676,7 @@ src/main/Task_Pause.c:
     complete
     .text       start:0x0201dcf4 end:0x0201dd24
 
-src/main/func_0201add4.c:
+src/main/ExpHeap_RecycleRegion.c:
     complete
     .text       start:0x0201add4 end:0x0201aec4
 
@@ -2828,7 +2828,7 @@ src/main/NnsSoundHeap_InitSection.c:
     complete
     .text       start:0x0201c644 end:0x0201c654
 
-src/main/func_0201cf8c.c:
+src/main/NNS_SndArcPlayerStartSeq.c:
     complete
     .text       start:0x0201cf8c end:0x0201cfd4
 
@@ -2836,7 +2836,7 @@ src/main/NnsSoundHeap_Init.c:
     complete
     .text       start:0x0201c654 end:0x0201c688
 
-src/main/func_0201cfd4.c:
+src/main/NNS_SndArcPlayerStartSeqArcEx.c:
     complete
     .text       start:0x0201cfd4 end:0x0201d080
 
@@ -2844,7 +2844,7 @@ src/main/NnsSoundHeap_CreateSection.c:
     complete
     .text       start:0x0201c688 end:0x0201c6c4
 
-src/main/func_0201d080.c:
+src/main/NnsSndArc_StartSequence.c:
     complete
     .text       start:0x0201d080 end:0x0201d17c
 
@@ -2852,7 +2852,7 @@ src/main/NnsSoundHeap_SynchronizeDisposal.c:
     complete
     .text       start:0x0201c6c4 end:0x0201c6e4
 
-src/main/func_0201d17c.c:
+src/main/NnsSndArc_StartArchiveSequence.c:
     complete
     .text       start:0x0201d17c end:0x0201d240
 
@@ -2936,27 +2936,27 @@ src/main/func_0201f590.c:
     complete
     .text       start:0x0201f590 end:0x0201f5bc
 
-src/main/func_0201d350.c:
+src/main/NnsArcStream_ReleasePlayer.c:
     complete
     .text       start:0x0201d350 end:0x0201d37c
 
-src/main/func_0201d478.c:
+src/main/NnsArcStream_ReleaseChannels.c:
     complete
     .text       start:0x0201d478 end:0x0201d49c
 
-src/main/func_0201d414.c:
+src/main/NnsArcStream_ShutdownPlayer.c:
     complete
     .text       start:0x0201d414 end:0x0201d478
 
-src/main/func_0201d37c.c:
+src/main/NnsArcStream_ForceStop.c:
     complete
     .text       start:0x0201d37c end:0x0201d414
 
-src/main/func_0201d49c.c:
+src/main/NnsArcStream_RemovePlayerCommands.c:
     complete
     .text       start:0x0201d49c end:0x0201d50c
 
-src/main/func_0201d50c.c:
+src/main/NnsArcStream_ReleaseCommand.c:
     complete
     .text       start:0x0201d50c end:0x0201d538
 
@@ -11688,7 +11688,7 @@ src/main/Map_ProjectWorldPosition.c:
     complete
     .text       start:0x02091fe4 end:0x02092058
 
-src/main/func_02092058.c:
+src/main/Map_ProjectWorldPositionVector.c:
     complete
     .text       start:0x02092058 end:0x020920c0
 
@@ -13818,11 +13818,11 @@ src/main/func_020a3f2c.c:
     complete
     .text       start:0x020a3f2c end:0x020a3f8c
 
-src/main/func_020a4ebc.c:
+src/main/ItemIcon_GetBankIndex.c:
     complete
     .text       start:0x020a4ebc end:0x020a4ed4
 
-src/main/func_020a4f64.c:
+src/main/ItemIcon_StartBankRead.c:
     complete
     .text       start:0x020a4f64 end:0x020a5000
 
@@ -13842,7 +13842,7 @@ src/main/UiColor_Get.c:
     complete
     .text       start:0x020a4e88 end:0x020a4ebc
 
-src/main/func_020a5000.c:
+src/main/ItemIcon_UnloadSlot.c:
     complete
     .text       start:0x020a5000 end:0x020a506c
 
@@ -13878,11 +13878,11 @@ src/main/func_020a477c.c:
     complete
     .text       start:0x020a477c end:0x020a4818
 
-src/main/func_020a512c.c:
+src/main/ItemIcon_StartPaletteLoad.c:
     complete
     .text       start:0x020a512c end:0x020a5178
 
-src/main/func_020a5268.c:
+src/main/ItemIcon_GetPaletteData.c:
     complete
     .text       start:0x020a5268 end:0x020a5278
 
@@ -13890,7 +13890,7 @@ src/main/UiTexture_GetOrLoad.c:
     complete
     .text       start:0x020a41dc end:0x020a42d0
 
-src/main/func_020a5178.c:
+src/main/ItemIcon_PollLoads.c:
     complete
     .text       start:0x020a5178 end:0x020a51d4
 
@@ -16618,7 +16618,7 @@ src/main/func_020d7318.c:
     complete
     .text       start:0x020d7318 end:0x020d7330
 
-src/main/func_020d7330.c:
+src/main/ItemIconRenderer_DestroyOwned.c:
     complete
     .text       start:0x020d7330 end:0x020d7368
 
@@ -16802,27 +16802,27 @@ src/main/BattleScriptNative_QueueUnitActorAnimation.c:
     complete
     .text       start:0x020d8d20 end:0x020d8dac
 
-src/main/func_020d8dac.c:
+src/main/BattleScriptNative_InitDropItemRenderer.c:
     complete
     .text       start:0x020d8dac end:0x020d8dd0
 
-src/main/func_020d8dd0.c:
+src/main/BattleScriptNative_DestroyDropItemRenderer.c:
     complete
     .text       start:0x020d8dd0 end:0x020d8de8
 
-src/main/func_020d8de8.c:
+src/main/BattleScriptNative_CreateDropItemInstance.c:
     complete
     .text       start:0x020d8de8 end:0x020d8e08
 
-src/main/func_020d8e08.c:
+src/main/BattleScriptNative_ReleaseDropItemInstance.c:
     complete
     .text       start:0x020d8e08 end:0x020d8e3c
 
-src/main/func_020d8e3c.c:
+src/main/BattleScriptNative_SetDropItemWorldPosition.c:
     complete
     .text       start:0x020d8e3c end:0x020d8e98
 
-src/main/func_020d8e98.c:
+src/main/BattleScriptNative_SetDropItemAlpha.c:
     complete
     .text       start:0x020d8e98 end:0x020d8ecc
 
@@ -16858,7 +16858,7 @@ src/main/func_020d9054.c:
     complete
     .text       start:0x020d9054 end:0x020d9070
 
-src/main/func_020d8ecc.c:
+src/main/BattleScriptNative_SetDropItemScale.c:
     complete
     .text       start:0x020d8ecc end:0x020d8f90
 
@@ -16910,39 +16910,39 @@ src/main/UnitActorAfterimage_Destroy.c:
     complete
     .text       start:0x020d78c0 end:0x020d7938
 
-src/main/func_020d94bc.c:
+src/main/BattleScriptNative_SetItemIconScale.c:
     complete
     .text       start:0x020d94bc end:0x020d9580
 
-src/main/func_020d936c.c:
+src/main/BattleScriptNative_SetItemIconRendererEnabled.c:
     complete
     .text       start:0x020d936c end:0x020d9420
 
-src/main/func_020d9420.c:
+src/main/BattleScriptNative_CreateItemIconInstance.c:
     complete
     .text       start:0x020d9420 end:0x020d94bc
 
-src/main/func_020d9580.c:
+src/main/BattleScriptNative_SetItemIconWorldPosition.c:
     complete
     .text       start:0x020d9580 end:0x020d95dc
 
-src/main/func_020d95dc.c:
+src/main/BattleScriptNative_SetItemIconAlpha.c:
     complete
     .text       start:0x020d95dc end:0x020d9610
 
-src/main/func_020d9610.c:
+src/main/BattleScriptNative_SetItemIconRotation.c:
     complete
     .text       start:0x020d9610 end:0x020d964c
 
-src/main/func_020d964c.c:
+src/main/BattleScriptNative_DestroyItemIconInstance.c:
     complete
     .text       start:0x020d964c end:0x020d9688
 
-src/main/func_020d9688.c:
+src/main/BattleScriptNative_SetItemIconDepthOffset.c:
     complete
     .text       start:0x020d9688 end:0x020d96bc
 
-src/main/func_020d96bc.c:
+src/main/BattleScriptNative_SetItemIconScreenOffset.c:
     complete
     .text       start:0x020d96bc end:0x020d9704
 
@@ -19838,7 +19838,7 @@ src/main/func_020fab54.c:
     complete
     .text       start:0x020fab54 end:0x020face4
 
-src/main/func_02102f6c.c:
+src/main/DropItemRenderer_DrawTask.c:
     complete
     .text       start:0x02102f6c end:0x02103064
 
@@ -19906,35 +19906,35 @@ src/main/func_020fd074.c:
     complete
     .text       start:0x020fd074 end:0x020fd1ec
 
-src/main/func_021031b8.c:
+src/main/DropItemRenderer_Init.c:
     complete
     .text       start:0x021031b8 end:0x02103204
 
-src/main/func_02103204.c:
+src/main/DropItemRenderer_Destroy.c:
     complete
     .text       start:0x02103204 end:0x02103248
 
-src/main/func_02103248.c:
+src/main/DropItemRenderer_IsLoadFinished.c:
     complete
     .text       start:0x02103248 end:0x0210325c
 
-src/main/func_0210325c.c:
+src/main/DropItemRenderer_WaitForLoad.c:
     complete
     .text       start:0x0210325c end:0x02103290
 
-src/main/func_02103290.c:
+src/main/DropItemRenderer_FindFreeInstance.c:
     complete
     .text       start:0x02103290 end:0x021032c4
 
-src/main/func_021032c4.c:
+src/main/DropItemRenderer_CreateInstance.c:
     complete
     .text       start:0x021032c4 end:0x02103318
 
-src/main/func_02103318.c:
+src/main/DropItemRenderer_ReleaseInstance.c:
     complete
     .text       start:0x02103318 end:0x02103368
 
-src/main/func_02103368.c:
+src/main/DropItemRenderer_HasInstances.c:
     complete
     .text       start:0x02103368 end:0x0210337c
 
@@ -19982,27 +19982,27 @@ src/main/func_0210219c.c:
     complete
     .text       start:0x0210219c end:0x0210221c
 
-src/main/func_0210364c.c:
+src/main/DropItemRenderer_SpawnBounceAtTile.c:
     complete
     .text       start:0x0210364c end:0x021036b0
 
-src/main/func_02103b04.c:
+src/main/ItemIconRenderer_DrawTask.c:
     complete
     .text       start:0x02103b04 end:0x02103b54
 
-src/main/func_02103b54.c:
+src/main/ItemIconRenderer_Init.c:
     complete
     .text       start:0x02103b54 end:0x02103bb8
 
-src/main/func_02103bb8.c:
+src/main/ItemIconRenderer_Destroy.c:
     complete
     .text       start:0x02103bb8 end:0x02103c1c
 
-src/main/func_02103c1c.c:
+src/main/ItemIconRenderer_FindFreeResource.c:
     complete
     .text       start:0x02103c1c end:0x02103c4c
 
-src/main/func_02103d6c.c:
+src/main/ItemIconRenderer_AreLoadsComplete.c:
     complete
     .text       start:0x02103d6c end:0x02103d94
 
@@ -20010,7 +20010,7 @@ src/main/MenuGraphics_FinishTilemapLoad.c:
     complete
     .text       start:0x021022bc end:0x021023e4
 
-src/main/func_02103de0.c:
+src/main/ItemIconRenderer_AddInstance.c:
     complete
     .text       start:0x02103de0 end:0x02103df8
 
@@ -20018,7 +20018,7 @@ src/main/func_021023e4.c:
     complete
     .text       start:0x021023e4 end:0x0210241c
 
-src/main/func_02103df8.c:
+src/main/ItemIconRenderer_RemoveInstance.c:
     complete
     .text       start:0x02103df8 end:0x02103e10
 
@@ -20078,19 +20078,19 @@ src/main/func_021011b8.c:
     complete
     .text       start:0x021011b8 end:0x02101230
 
-src/main/func_02103c4c.c:
+src/main/ItemIconRenderer_RetainResource.c:
     complete
     .text       start:0x02103c4c end:0x02103cf4
 
-src/main/func_02103cf4.c:
+src/main/ItemIconRenderer_ReleaseResource.c:
     complete
     .text       start:0x02103cf4 end:0x02103d6c
 
-src/main/func_02103d94.c:
+src/main/ItemIconInstance_Init.c:
     complete
     .text       start:0x02103d94 end:0x02103de0
 
-src/main/func_02103e10.c:
+src/main/ItemIconInstance_UpdateProjectedPosition.c:
     complete
     .text       start:0x02103e10 end:0x02103e7c
 
@@ -20306,7 +20306,7 @@ src/main/func_02100300.c:
     complete
     .text       start:0x02100300 end:0x02100734
 
-src/main/func_021036b0.c:
+src/main/ItemIconRenderer_LoadTask.c:
     complete
     .text       start:0x021036b0 end:0x021038b8
 
@@ -21646,7 +21646,7 @@ src/main/func_020f9d18.c:
     complete
     .text       start:0x020f9d18 end:0x020f9f84
 
-src/main/func_02103064.c:
+src/main/DropItemRenderer_LoadTask.c:
     complete
     .text       start:0x02103064 end:0x021031b8
 
@@ -21970,7 +21970,7 @@ src/main/func_020acfdc.c:
     complete
     .text       start:0x020acfdc end:0x020ad014
 
-src/main/func_020a4ed4.c:
+src/main/ItemIcon_StartBankLoad.c:
     complete
     .text       start:0x020a4ed4 end:0x020a4f64
 
@@ -22394,7 +22394,7 @@ src/main/func_0208a55c.c:
     complete
     .text       start:0x0208a55c end:0x0208a5a4
 
-src/main/func_020a51d4.c:
+src/main/ItemIcon_CopyTextureAndGetPaletteIndex.c:
     complete
     .text       start:0x020a51d4 end:0x020a5268
 
@@ -22646,7 +22646,7 @@ src/main/NNSi_FndInitHeapHead.c:
     complete
     .text       start:0x0201a920 end:0x0201a99c
 
-src/main/func_0201cef0.c:
+src/main/NNS_SndArcPlayerSetup.c:
     complete
     .text       start:0x0201cef0 end:0x0201cf8c
 
@@ -22698,7 +22698,7 @@ src/main/SpriteAnim_GetLayerResourceIds.c:
     complete
     .text       start:0x0203dbc4 end:0x0203dc10
 
-src/main/func_0203c3dc.c:
+src/main/Sprite_ApplyDrawTransform.c:
     complete
     .text       start:0x0203c3dc end:0x0203c504
 
@@ -23006,7 +23006,7 @@ src/main/func_020a929c.c:
     complete
     .text       start:0x020a929c end:0x020a934c
 
-src/main/func_020a506c.c:
+src/main/ItemIcon_StartTextureRead.c:
     complete
     .text       start:0x020a506c end:0x020a512c
 
@@ -23386,7 +23386,7 @@ src/main/func_020c82bc.c:
     complete
     .text       start:0x020c82bc end:0x020c8484
 
-src/main/func_0201d240.c:
+src/main/NNSi_SndArcStrmMain.c:
     complete
     .text       start:0x0201d240 end:0x0201d350
 
@@ -23530,7 +23530,7 @@ src/main/func_02102c24.c:
     complete
     .text       start:0x02102c24 end:0x02102d24
 
-src/main/func_021038b8.c:
+src/main/ItemIconRenderer_DrawInstance.c:
     complete
     .text       start:0x021038b8 end:0x02103b04
 
@@ -23751,7 +23751,7 @@ src/main/func_020faea8.c:
     complete
     .text       start:0x020faea8 end:0x020faf54
 
-src/main/func_0210337c.c:
+src/main/DropItemRenderer_RunBounceTask.c:
     complete
     .text       start:0x0210337c end:0x0210364c
 
@@ -24767,7 +24767,7 @@ src/main/MI_UncompressRL8.s:
     complete
     .text       start:0x0200996c end:0x020099d8
 
-src/main/func_0200d44c.s:
+src/main/DGTi_hash2_arm4_small.s:
     complete
     .text       start:0x0200d44c end:0x0200d6cc
 
