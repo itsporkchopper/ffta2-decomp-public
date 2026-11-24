@@ -1,22 +1,22 @@
 #include "types.h"
 typedef struct { u16 f0; u16 f2; u8 f4, f5, f6; u8 p[0x100 - 7 + 0xa8 - 0]; u16 fa8; } G;
 typedef struct { u8 p[0x11]; u8 f11; u8 q[2]; u16 f14; } T;
-extern G *data_0212eea8;
-extern T *data_0212eec0;
+extern G *gMapControl;
+extern T *gMapControlData;
 extern s32 Map_IsInitialized(void);
 extern s32 func_0208f268(void);
 
 static inline void set1(u16 a, u8 *b)
 {
-    data_0212eea8->f2 = a;
+    gMapControl->f2 = a;
     if (b != 0) {
-        data_0212eea8->f4 = b[0];
-        data_0212eea8->f5 = b[1];
-        data_0212eea8->f6 = b[2];
+        gMapControl->f4 = b[0];
+        gMapControl->f5 = b[1];
+        gMapControl->f6 = b[2];
     } else {
-        data_0212eea8->f4 = 0;
-        data_0212eea8->f5 = 0;
-        data_0212eea8->f6 = 0xff;
+        gMapControl->f4 = 0;
+        gMapControl->f5 = 0;
+        gMapControl->f6 = 0xff;
     }
 }
 
@@ -29,18 +29,18 @@ void func_0208f100(u16 a, u8 *b)
     if (Map_IsInitialized() == 0) return;
     if (func_0208f268() == 0) return;
     set1(a, b);
-    if (data_0212eea8->f5 == 4) data_0212eea8->f5 = 0;
+    if (gMapControl->f5 == 4) gMapControl->f5 = 0;
     i = 0;
-    ((u16 *)((u8 *)data_0212eea8 + 0x100))[0xa8 / 2] = i;
+    ((u16 *)((u8 *)gMapControl + 0x100))[0xa8 / 2] = i;
     goto cond;
 body:
-    if (data_0212eea8->f2 == ((T *)((u8 *)data_0212eec0 + i * 0x14))->f14) {
-        ((u16 *)((u8 *)data_0212eea8 + 0x100))[0xa8 / 2] = i;
+    if (gMapControl->f2 == ((T *)((u8 *)gMapControlData + i * 0x14))->f14) {
+        ((u16 *)((u8 *)gMapControl + 0x100))[0xa8 / 2] = i;
         goto done;
     }
     i++;
 cond:
-    if (i < data_0212eec0->f11) goto body;
+    if (i < gMapControlData->f11) goto body;
 done:
-    data_0212eea8->f0 = 3;
+    gMapControl->f0 = 3;
 }

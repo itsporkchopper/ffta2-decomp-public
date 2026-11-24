@@ -2,7 +2,7 @@
 typedef struct { u16 h0; u16 p2; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; } G;
 extern G gDualScreen3D;
 typedef struct { u8 p[0x40]; u16 f40; u8 f42; u8 p43; u32 f44; } D;
-extern D data_02131bec;
+extern D gDualScreen3DRenderState;
 typedef struct { u32 a; u8 b; u32 c, d, e, f, g, h, i, j, k, l, m; } SA;
 typedef struct { s16 v[12]; } SB;
 typedef struct { s32 v[12]; } SC;
@@ -15,7 +15,7 @@ void func_020f9804(void)
     SC c;
     u8 n;
     if (DualScreen3D_IsEnabled() == 0 || gDualScreen3D.f4 == 0) return;
-    n = data_02131bec.f42;
+    n = gDualScreen3DRenderState.f42;
     if (n <= 1) return;
     a.a = 0;
     a.b = n;
@@ -52,5 +52,5 @@ void func_020f9804(void)
     c.v[9] = 0x100000;
     c.v[10] = 0;
     c.v[11] = 0;
-    func_ov000_01ffcab4(&a, &data_02131bec, &b, data_02131bec.f40, &c, 0x20, data_02131bec.f44, 0, 0, 0, 0, 1);
+    func_ov000_01ffcab4(&a, &gDualScreen3DRenderState, &b, gDualScreen3DRenderState.f40, &c, 0x20, gDualScreen3DRenderState.f44, 0, 0, 0, 0, 1);
 }

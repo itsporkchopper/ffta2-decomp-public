@@ -22,7 +22,7 @@ extern u32 data_0212f280;
 extern void SndPlayer_FadeVolume(void *a, s32 b, s32 c);
 extern void func_0208a55c(s32 a, s32 b, s32 c);
 extern s32 func_0208a5bc(void);
-extern void func_020423a0(void *a);
+extern void SndPlayer_UnloadArchive(void *a);
 extern void OS_ReleaseLockID(u32 a);
 extern void func_0201f698(s32 a);
 extern void UiObj_RequestDestroy(void *a);
@@ -53,7 +53,7 @@ void func_ov009_021339fc(C *c)
         if (func_0208a5bc()) break;
         c->cb(one);
     }
-    func_020423a0(gSaveMenu->w30);
+    SndPlayer_UnloadArchive(gSaveMenu->w30);
     OS_ReleaseLockID(data_ov009_02134e62);
     data_ov009_02134e62 = 0;
     func_0201f698(0);

@@ -45,7 +45,7 @@ typedef struct {
 extern char data_0211bed4[];
 extern char data_0211bec4[];
 extern s32 strstr(char *, char *);
-extern s32 func_02042268(u32);
+extern s32 SndPlayer_FinishArchiveLoad(u32);
 
 #pragma opt_strength_reduction off
 u32 func_02023fac(S *s)
@@ -84,7 +84,7 @@ bm:
     if (strstr(d->name, data_0211bec4) != 0) goto nm;
     if (strstr(d->name, data_0211bed4) != 0) goto nm;
     if (d->f2c != 0 && d->f2a != 0) {
-        if (func_02042268(d->f2c) == 0) {
+        if (SndPlayer_FinishArchiveLoad(d->f2c) == 0) {
             return 0;
         }
     }

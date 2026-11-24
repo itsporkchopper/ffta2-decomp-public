@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 a, b, c, d, e; } E;
 extern E gHeaps[];
-extern u8 data_0212f054[];
+extern u8 gHeapEntryPools[];
 extern u32 Scene_GetCurrentId(void);
 extern u32 func_020865d0(E *, u32, void *, u32);
 u32 Heap_FreeById(s32 i, u32 *p) {
@@ -10,11 +10,11 @@ u32 Heap_FreeById(s32 i, u32 *p) {
         i = 8;
     }
     if (i < 8) {
-        r = func_020865d0(&gHeaps[i], *p, data_0212f054, 4);
+        r = func_020865d0(&gHeaps[i], *p, gHeapEntryPools, 4);
     } else if (i < 13) {
-        r = func_020865d0(&gHeaps[i], *p, data_0212f054, 3);
+        r = func_020865d0(&gHeaps[i], *p, gHeapEntryPools, 3);
     } else {
-        r = func_020865d0(&gHeaps[i], *p, data_0212f054, 6);
+        r = func_020865d0(&gHeaps[i], *p, gHeapEntryPools, 6);
     }
     if (r != 0) {
         *p = -1;

@@ -36,7 +36,7 @@ extern u8 *UiElement_FindById(void *, s32);
 extern void *Msg_GetString(u16, s32, s32);
 extern void UiText_SetString(void *, void *, s32);
 extern void ItemInfo_RequestRefresh(void);
-extern void func_020a2b54(s32);
+extern void Sound_PlayMenuHenseiEffect(s32);
 
 s32 func_ov011_0213b65c(Self *self, Msg *msg) {
     Item *it = &self->p218[msg->w8];
@@ -51,7 +51,7 @@ s32 func_ov011_0213b65c(Self *self, Msg *msg) {
     p = UiElement_FindById(self->x24, 0x10);
     UiText_SetString(p, Msg_GetString(it->id + 0x7d0, 0, 0), 0);
     ItemInfo_RequestRefresh();
-    func_020a2b54(0);
+    Sound_PlayMenuHenseiEffect(0);
     func_ov011_02134638(self);
     return 0;
 }

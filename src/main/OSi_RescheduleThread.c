@@ -16,14 +16,14 @@ extern struct {
     u16 f24;
     u16 f26;
     T *f28;
-} data_0211e9a4;
+} gOsThreadState;
 typedef struct { u16 f0; u8 pad2[10]; Cb cb; } P;
-extern P data_0211e9c8;
+extern P gOsThreadInfo;
 
-extern u32 func_02008b90(void);
+extern u32 OS_GetProcMode(void);
 extern T *OS_SelectThread(void);
-extern u32 func_020076b0(T *);
-extern void func_020076fc(T *);
+extern u32 OS_SaveContext(T *);
+extern void OS_LoadContext(T *);
 
 void OSi_RescheduleThread(void)
 {
@@ -31,28 +31,28 @@ void OSi_RescheduleThread(void)
     T *prev;
     T *next;
 
-    if (*(u32 *)((u8 *)&data_0211e9a4 + 4) != 0) {
+    if (*(u32 *)((u8 *)&gOsThreadState + 4) != 0) {
         return;
     }
-    p = &data_0211e9c8;
-    if (data_0211e9a4.f26 != 0 || func_02008b90() == 0x12) {
+    p = &gOsThreadInfo;
+    if (gOsThreadState.f26 != 0 || OS_GetProcMode() == 0x12) {
         p->f0 = 1;
         return;
     }
-    prev = *data_0211e9a4.cur;
+    prev = *gOsThreadState.cur;
     next = OS_SelectThread();
     if (prev == next || next == 0) {
         return;
     }
-    if (prev->state != 2 && func_020076b0(prev) != 0) {
+    if (prev->state != 2 && OS_SaveContext(prev) != 0) {
         return;
     }
-    if (data_0211e9a4.cb0 != 0) {
-        data_0211e9a4.cb0(prev, next);
+    if (gOsThreadState.cb0 != 0) {
+        gOsThreadState.cb0(prev, next);
     }
     if (p->cb != 0) {
         p->cb(prev, next);
     }
-    data_0211e9a4.f28 = next;
-    func_020076fc(next);
+    gOsThreadState.f28 = next;
+    OS_LoadContext(next);
 }

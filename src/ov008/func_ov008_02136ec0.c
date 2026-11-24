@@ -59,7 +59,7 @@ extern u32 func_02106e44(u32);
 extern u32 func_02106eec(u32);
 extern void func_02107098(void *, void *, u32, u32, u32, u32);
 extern void Sound_PlayMenuEffect(u32);
-extern void func_020a2b30(u32);
+extern void Sound_PlayMenuExtEffect(u32);
 extern void UiObj_SetHitTestEnabled(void *, u32);
 extern u32 func_02106fdc(u32, u32, u32, u32);
 extern void *func_ov008_02134c9c(void *, u32);
@@ -328,7 +328,7 @@ lc1:
                 }
                 func_02108e6c(gShop.p->f19f);
                 if (ch != 0) {
-                    func_020a2b30(1);
+                    Sound_PlayMenuExtEffect(1);
                 }
             }
             break;

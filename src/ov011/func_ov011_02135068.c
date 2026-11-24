@@ -33,7 +33,7 @@ extern void MI_CpuCopy8(void *, void *, s32);
 extern void func_020f16a0(void *, s32, s32);
 extern void func_ov011_02140f58(void *, s32, s32);
 extern void func_ov011_02134a6c(Self *, u32 *);
-extern void func_020a2b54(s32);
+extern void Sound_PlayMenuHenseiEffect(s32);
 
 void func_ov011_02135068(Self *self, u32 *msg) {
     u16 buf[0x25];
@@ -67,5 +67,5 @@ cond:
     }
     self->fl &= ~0x800;
     func_ov011_02134a6c(self, msg);
-    func_020a2b54(1);
+    Sound_PlayMenuHenseiEffect(1);
 }

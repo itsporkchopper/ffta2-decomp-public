@@ -1,9 +1,0 @@
-#include "types.h"
-extern u8 data_027e0000[];
-extern char abs_00000400[];
-void func_020067c4(void)
-{
-    u32 b = (u32)data_027e0000;
-    ((u32 *)b)[0xfdf] = 0xfddb597d;
-    *(u32 *)(b + 0x3f80 - (u32)abs_00000400) = 0x7bf9dd5b;
-}

@@ -7,7 +7,7 @@ typedef struct T {
 
 typedef struct { u32 w0, w4; T *owner; s32 count; } M;
 
-extern struct { u32 w0; T *cur; } data_0211e9c8;
+extern struct { u32 w0; T *cur; } gOsThreadInfo;
 
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
@@ -17,7 +17,7 @@ extern void OSi_EnqueueTail(T *, M *);
 void OS_LockMutex(M *m)
 {
     u32 s = OS_DisableInterrupts();
-    T *t = data_0211e9c8.cur;
+    T *t = gOsThreadInfo.cur;
 
     for (;;) {
         if (m->owner == 0) {

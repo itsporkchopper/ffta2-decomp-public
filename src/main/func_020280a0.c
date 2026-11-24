@@ -6,7 +6,7 @@ extern E data_02128a3c[4];
 extern u8 data_0211bf84[];
 extern s32 strcmp(u8 *a, u8 *b);
 extern void strcpy(u8 *a, u8 *b);
-extern u32 func_020424ec(u8 *s);
+extern u32 SndPlayer_LoadArchiveAuto(u8 *s);
 
 #pragma opt_lifetimes off
 void func_020280a0(u32 *out, u8 *s, u32 flag)
@@ -36,7 +36,7 @@ b2:
         if (flag != 0) {
             h = 0;
         } else {
-            h = func_020424ec(s);
+            h = SndPlayer_LoadArchiveAuto(s);
         }
         e2->h = h;
         *out = ((volatile E *)e2)->h;

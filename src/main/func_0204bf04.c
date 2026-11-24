@@ -17,12 +17,12 @@ typedef struct N {
     Q *q;
 } N;
 
-extern N *data_021299d0;
+extern N *gTextObjectLists;
 extern void func_0204b678(N *n, s32 v);
 
 void func_0204bf04(void)
 {
-    N *n = data_021299d0;
+    N *n = gTextObjectLists;
     s32 z = 0;
     s32 v;
     goto cond;

@@ -1,6 +1,6 @@
 #include "types.h"
-extern u8 data_02129aa0[];
+extern u8 gSecondarySaveBlock[];
 u8 *SaveData_GetSecondaryBlock(void)
 {
-    return data_02129aa0;
+    return gSecondarySaveBlock;
 }

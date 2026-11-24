@@ -33,7 +33,7 @@ typedef struct {
 typedef struct { u8 pad[0x2b]; u8 b2b; } Q;
 extern vu16 data_02131b86;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void func_020a2b30(s32 a);
+extern void Sound_PlayMenuExtEffect(s32 a);
 extern Q *func_020cb288(u32 a);
 extern u32 func_020e6010(W *w);
 extern void func_020e5354(void);
@@ -57,7 +57,7 @@ void func_020fd1ec(O *o)
     case 4:
         w.h24 = 0xaff7;
         w.f20 = (w.f20 & ~1) | 1;
-        func_020a2b30(6);
+        Sound_PlayMenuExtEffect(6);
         break;
     case 5:
         w.h24 = 0xaff6;

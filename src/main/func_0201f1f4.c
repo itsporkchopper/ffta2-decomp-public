@@ -18,7 +18,7 @@ extern u8 data_0212616c[];
 extern P *data_0212618c;
 extern u16 gCurrentSceneId;
 extern T gSceneTable[];
-extern u16 data_0212615e;
+extern u16 gRequestedSceneId;
 
 extern void MI_CpuFill8(u8 *p, u32 v, u32 n);
 extern void func_0201ee78(u32 n);
@@ -52,20 +52,20 @@ void func_0201f1f4(O *self)
         }
         t = &gSceneTable[gCurrentSceneId];
         Task_Create(0, t->a, t->b, 0x80);
-        data_0212615e = 0xffff;
+        gRequestedSceneId = 0xffff;
         self->state = 3;
         return;
     case 3:
-        if (data_0212615e == 0xffff) {
+        if (gRequestedSceneId == 0xffff) {
             return;
         }
-        if (!(data_0212615e & 0x8000)) {
+        if (!(gRequestedSceneId & 0x8000)) {
             return;
         }
         *(vu32 *)0x04000540 = 1;
         Task_KillById(0x80);
-        data_0212615e = data_0212615e & 0x7fff;
-        data_0212618c->h4 = data_0212615e;
+        gRequestedSceneId = gRequestedSceneId & 0x7fff;
+        data_0212618c->h4 = gRequestedSceneId;
         self->state = 1;
         return;
     }

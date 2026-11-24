@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern struct { u8 pad[9]; u8 f9; } data_0212ee1e;
-extern void func_020a2a64(s32 a);
+extern void Sound_UnloadCommonBanks(s32 a);
 extern void func_020a2a08(s32 a);
 extern void SystemData_LoadTable(s32 a, s32 b);
 
@@ -10,7 +10,7 @@ s32 func_0208891c(void)
     if (data_0212ee1e.f9 != 0) {
         return 0;
     }
-    func_020a2a64(4);
+    Sound_UnloadCommonBanks(4);
     func_020a2a08(2);
     SystemData_LoadTable(3, -1);
     SystemData_LoadTable(2, -1);

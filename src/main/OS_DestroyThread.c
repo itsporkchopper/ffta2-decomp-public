@@ -9,7 +9,7 @@ typedef struct T {
     u32 joinQueueHead;
 } T;
 
-extern struct { u8 pad[0x28]; T *currentThread; } data_0211e9a4;
+extern struct { u8 pad[0x28]; T *currentThread; } gOsThreadState;
 
 extern u32 OS_DisableInterrupts(void);
 extern void OSi_ExitThread_Destroy(void);
@@ -27,7 +27,7 @@ void OS_DestroyThread(T *thread)
 {
     u32 savedInterrupts = OS_DisableInterrupts();
 
-    if (data_0211e9a4.currentThread == thread) {
+    if (gOsThreadState.currentThread == thread) {
         OSi_ExitThread_Destroy();
     }
     OS_DisableScheduler();

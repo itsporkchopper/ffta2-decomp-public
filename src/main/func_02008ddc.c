@@ -1,10 +1,10 @@
 #include "types.h"
-extern u32 data_0211ed30;
-extern u16 data_0211ed34[];
+extern u32 gOsLockedVramBanks;
+extern u16 gOsVramBankLockIds[];
 void func_02008ddc(void) {
     s32 i;
-    data_0211ed30 = 0;
+    gOsLockedVramBanks = 0;
     for (i = 0; i < 9; i++) {
-        data_0211ed34[i] = 0;
+        gOsVramBankLockIds[i] = 0;
     }
 }

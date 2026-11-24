@@ -82,7 +82,7 @@ extern void func_ov007_02136df4(void *p, u32 a);
 extern u32 func_020f8780(u32 a, u32 b);
 extern u32 func_02106518(u32 a, u32 b);
 extern void func_ov007_021380c8(A *a);
-extern void func_020a2b54(u32 a);
+extern void Sound_PlayMenuHenseiEffect(u32 a);
 extern u16 func_ov007_02137c24(void *p);
 extern void UiObj_Destroy(void *p);
 extern u32 Stub_ReturnZero(A *a, u32 b);
@@ -283,7 +283,7 @@ u32 func_ov007_021383fc(A *a, u32 *m)
                     }
                     func_ov007_021380c8(a);
                     func_ov007_021371d0(a->pb4, &a->s->e[a->s->cur], 0);
-                    func_020a2b54(3);
+                    Sound_PlayMenuHenseiEffect(3);
                 }
                 if (a->s->e[a->s->cur].w2 == 0) {
                     if (r4 & 2) {

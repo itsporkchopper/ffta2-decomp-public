@@ -1,12 +1,12 @@
 #include "types.h"
 
 typedef struct N { u8 pad0[4]; struct N *next; s16 id; u8 pad1[0x112]; u32 f11c; } N;
-extern N *data_021299d0;
+extern N *gTextObjectLists;
 extern s32 Text_GetLineWidth(u32 a, s32 b);
 
 s32 func_0204d720(s32 id)
 {
-    N *n = data_021299d0;
+    N *n = gTextObjectLists;
     goto cond;
 body:
     if (id == n->id) return Text_GetLineWidth(n->f11c, 0);

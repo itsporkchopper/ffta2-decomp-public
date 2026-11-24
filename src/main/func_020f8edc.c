@@ -31,14 +31,14 @@ extern void func_020f8ba0(void *);
 extern void func_02083460(s32);
 extern void func_020f8dc8(void);
 extern s32 func_020f8df0(void);
-extern s32 func_02042268(void);
+extern s32 SndPlayer_FinishArchiveLoad(void);
 extern void func_020f8e20(void);
 extern s32 func_020f8eac(void);
 extern void func_020880bc(s32, s32);
 extern s32 func_020f8e6c(void);
 extern void func_02088108(s32, s32);
 extern s32 func_020a1734(s32);
-extern void func_020425a8(u32, s32);
+extern void SndPlayer_FadeOutAndStop(u32, s32);
 extern void func_020f8cc4(S *);
 extern void GX_SetGraphicsMode(s32, s32, s32);
 extern void func_020a1b3c(s32);
@@ -149,7 +149,7 @@ void func_020f8edc(S *self)
     func_02083460(1);
     func_020f8dc8();
     for (;;) {
-        if (func_020f8df0() != 0 && gDualScreen3D.fc != 0 && func_02042268() != 0) {
+        if (func_020f8df0() != 0 && gDualScreen3D.fc != 0 && SndPlayer_FinishArchiveLoad() != 0) {
             func_02083460(0);
             func_020f8e20();
             break;
@@ -168,7 +168,7 @@ void func_020f8edc(S *self)
     }
     for (;;) {
         if (func_020a1734(1) == 0) {
-            func_020425a8(gDualScreen3D.fc, 4);
+            SndPlayer_FadeOutAndStop(gDualScreen3D.fc, 4);
             WAIT(6);
             func_020f8cc4(self);
             break;

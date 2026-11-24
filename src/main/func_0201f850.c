@@ -21,7 +21,7 @@ extern s32 data_0211be18;
 
 extern void FS_SeekFile(u8 *o, u32 a, u32 b);
 extern void FS_ReadFile(u8 *o, u32 a, u32 b);
-extern void func_02020900(void);
+extern void AudioStream_YieldToThread(void);
 extern void MI_UncompressLZ8(u32 a, u32 b);
 extern void func_0200996c(u32 a, u32 b);
 extern void MI_UncompressHuffman(u32 a, u32 b);
@@ -63,7 +63,7 @@ body:
         FS_ReadFile(o, src, n);
         if (data_02126194 == 2) {
             data_02126194 = 0;
-            func_02020900();
+            AudioStream_YieldToThread();
         }
         data_02126194 = 0;
         if (rem <= 0) {

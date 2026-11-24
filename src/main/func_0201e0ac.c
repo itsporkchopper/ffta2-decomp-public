@@ -7,7 +7,7 @@ extern u32 data_02125fd4;
 extern u8 data_02125a3c[];
 extern u8 data_02125a40[];
 extern u8 data_02125a44[];
-extern u32 data_0211e9c8[];
+extern u32 gOsThreadInfo[];
 extern u32 data_02125e4c;
 extern u8 data_02125e50[];
 extern u8 data_02125f10[];
@@ -40,8 +40,8 @@ icond:
 ocond:
     if (i < 2) goto obody;
     OS_InitThread();
-    data_02125e4c = data_0211e9c8[1];
-    OS_SetThreadStackWarningOffset(data_0211e9c8[1], a);
+    data_02125e4c = gOsThreadInfo[1];
+    OS_SetThreadStackWarningOffset(gOsThreadInfo[1], a);
     OS_CreateThread(data_02125e50, func_0201def8, 0, data_027e0868, 0x800, 0x14);
     OS_CreateThread(data_02125f10, func_0201def8, 1, data_027e1068, 0x800, 0x16);
 }

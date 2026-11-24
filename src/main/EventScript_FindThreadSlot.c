@@ -3,7 +3,7 @@
 typedef struct { u8 pad[0xe]; u8 threadId; } O;
 typedef struct { u32 f0; u32 f4; O *context; } H;
 typedef struct { s32 f0; H *threads[12]; } G;
-extern G *data_0212eec8;
+extern G *gEventScriptManagerControl;
 s32 EventScript_FindThreadSlot(s32 threadId)
 {
     s32 i;
@@ -11,7 +11,7 @@ s32 EventScript_FindThreadSlot(s32 threadId)
     goto cond;
 body:
     {
-        H *task = data_0212eec8->threads[i];
+        H *task = gEventScriptManagerControl->threads[i];
         O *context;
         if ((s32)task == -1) {
             goto found;

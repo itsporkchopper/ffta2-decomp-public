@@ -1,11 +1,11 @@
 ; func_020084ac: hand-written assembly in the original; generated from the ROM by tools/asmsrc.py gen, do not edit.
     .text
-    .extern data_0211ec4c
-    .extern data_0211ec50
-    .extern data_0211ec54
-    .extern data_0211ec78
-    .extern func_020082d0
-    .extern func_020082e0
+    .extern gOsExceptionState
+    .extern gOsUserExceptionArgument
+    .extern gOsUserExceptionHandler
+    .extern gOsExceptionContext
+    .extern OS_EnableProtectionUnit
+    .extern OS_DisableProtectionUnit
     .global func_020084ac
     .type func_020084ac, @function
     .arm
@@ -22,7 +22,7 @@ func_020084ac:
     mov r1, sp
     mov sp, r0
     stmfd sp!, {r1, r2}
-    bl func_020082d0
+    bl OS_EnableProtectionUnit
     ldr r0, .L_02008518
     ldr r1, .L_0200851c
     ldr r1, [r1]
@@ -31,21 +31,21 @@ func_020084ac:
     ldr lr, .L_02008524
     bx r12
 .L_020084fc:
-    bl func_020082e0
+    bl OS_DisableProtectionUnit
     ldmfd sp!, {r1, r2}
     mov sp, r1
     msr cpsr_fsxc, r2
     ldmfd sp!, {r3, pc}
 .L_02008510:
-    .word data_0211ec4c
+    .word gOsExceptionState
 .L_02008514:
     .word 0x0000009f
 .L_02008518:
-    .word data_0211ec78
+    .word gOsExceptionContext
 .L_0200851c:
-    .word data_0211ec50
+    .word gOsUserExceptionArgument
 .L_02008520:
-    .word data_0211ec54
+    .word gOsUserExceptionHandler
 .L_02008524:
     .word 0x020084fc ; .L_020084fc
     .size func_020084ac, .-func_020084ac

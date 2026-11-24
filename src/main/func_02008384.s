@@ -1,6 +1,6 @@
 ; func_02008384: hand-written assembly in the original; generated from the ROM by tools/asmsrc.py gen, do not edit.
     .text
-    .extern data_0211ec4c
+    .extern gOsExceptionState
     .extern func_02008408
     .global func_02008384
     .type func_02008384, @function
@@ -46,7 +46,7 @@ func_02008384:
     mov sp, r12
     bx lr
 .L_02008400:
-    .word data_0211ec4c
+    .word gOsExceptionState
 .L_02008404:
     .word 0x02000000
     .size func_02008384, .-func_02008384

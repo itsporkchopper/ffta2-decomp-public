@@ -14,9 +14,9 @@ typedef struct {
 extern void OSi_ReadCardRom32(u32, void *, u32);
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
-extern void func_02007ae4(void);
-extern void func_02007ad8(void);
-extern void func_02007bac(void);
+extern void DC_StoreAll(void);
+extern void DC_InvalidateAll(void);
+extern void IC_InvalidateAll(void);
 extern void DC_WaitWriteBufferEmpty(void);
 
 void OSi_ReloadRomData(void) {
@@ -35,10 +35,10 @@ void OSi_ReloadRomData(void) {
     a7ram = h->arm7Ram;
     a7size = h->arm7Size;
     old = OS_DisableInterrupts();
-    func_02007ae4();
-    func_02007ad8();
+    DC_StoreAll();
+    DC_InvalidateAll();
     OS_RestoreInterrupts(old);
-    func_02007bac();
+    IC_InvalidateAll();
     DC_WaitWriteBufferEmpty();
     a9src += off;
     if (a9src < 0x8000) {

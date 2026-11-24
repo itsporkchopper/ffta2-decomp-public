@@ -3,7 +3,7 @@
 typedef struct { u8 pad[0xe]; u8 threadId; } O;
 typedef struct { u32 f0; u32 f4; O *context; } H;
 typedef struct { s32 f0; H *threads[12]; } G;
-extern G *data_0212eec8;
+extern G *gEventScriptManagerControl;
 BOOL EventScript_IsThreadRunning(s32 threadId)
 {
     G *threadManager;
@@ -11,7 +11,7 @@ BOOL EventScript_IsThreadRunning(s32 threadId)
     i = 0;
     goto cond;
 body:
-    threadManager = data_0212eec8;
+    threadManager = gEventScriptManagerControl;
     {
         H *task = threadManager->threads[i];
         if ((s32)task != -1) {

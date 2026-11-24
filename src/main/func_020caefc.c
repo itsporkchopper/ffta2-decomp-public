@@ -1,11 +1,11 @@
 #include "types.h"
-extern u32 data_02131444;
+extern u32 gSystemDataArchiveIndex;
 extern u8 gSystemDataRomIndexPath[];
 extern u32 func_020a3f8c(u8 *a, s32 b, s32 c);
 extern void SystemData_LoadTable(s32 a, s32 b);
 void func_020caefc(void)
 {
-    data_02131444 = func_020a3f8c(gSystemDataRomIndexPath, 7, 0);
+    gSystemDataArchiveIndex = func_020a3f8c(gSystemDataRomIndexPath, 7, 0);
     SystemData_LoadTable(0, -1);
     SystemData_LoadTable(1, -1);
     SystemData_LoadTable(0x10, -1);

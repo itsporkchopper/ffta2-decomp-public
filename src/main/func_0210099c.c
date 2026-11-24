@@ -23,9 +23,9 @@ typedef struct {
 } W;
 
 extern s32 AudioStream_GetVolumePercent(void);
-extern void func_02020b00(void);
-extern s32 func_02020ae4(void);
-extern void func_02020b14(void);
+extern void AudioStream_RequestDrain(void);
+extern s32 AudioStream_IsDrainComplete(void);
+extern void AudioStream_Stop(void);
 extern s32 func_020fc424(s32);
 
 s32 func_0210099c(W *self)
@@ -37,14 +37,14 @@ s32 func_0210099c(W *self)
                 break;
             }
             *(u32 *)&self->fl &= ~2;
-            func_02020b00();
+            AudioStream_RequestDrain();
             *(u32 *)&self->fl |= 4;
         }
         if (self->fl.b2 != 0) {
-            if (func_02020ae4() == 0) {
+            if (AudioStream_IsDrainComplete() == 0) {
                 break;
             }
-            func_02020b14();
+            AudioStream_Stop();
             *(u32 *)&self->fl &= ~4;
         }
         if (self->fl.b1 != 0) {

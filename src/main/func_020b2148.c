@@ -43,7 +43,7 @@ typedef struct O {
 typedef struct { u32 a, b, c; } V3;
 
 extern const V3 data_0211a9b0;
-extern u32 data_02126000;
+extern u32 gFrameCounter;
 extern const s16 data_02114774[];
 extern s32 UiObj_CallHandler(O *o, V3 *v);
 extern u32 _u32_div_f(u32 a, u32 b);
@@ -67,17 +67,17 @@ void func_020b2148(O *o, s32 mode)
             case 0:
             case 1:
                 o->f58 = t;
-                o->f5c = data_02126000;
+                o->f5c = gFrameCounter;
                 o->f60 = 0;
                 o->b8 = 1;
                 break;
             case 4:
-                rem = o->f58 - (data_02126000 - o->f5c);
+                rem = o->f58 - (gFrameCounter - o->f5c);
                 if (t != o->f58) {
                     rem = _u32_div_f(t * rem, o->f58);
                 }
                 o->f58 = t;
-                o->f5c = data_02126000 - rem;
+                o->f5c = gFrameCounter - rem;
                 q = _u32_div_f(rem << 14, t);
                 o->f60 = data_02114774[((u16)q >> 4) * 2];
                 break;
@@ -97,17 +97,17 @@ void func_020b2148(O *o, s32 mode)
             case 0:
             case 3:
                 o->f58 = t;
-                o->f5c = data_02126000;
+                o->f5c = gFrameCounter;
                 o->f60 = 0x1000;
                 o->b8 = 1;
                 break;
             case 2:
-                rem = o->f58 - (data_02126000 - o->f5c);
+                rem = o->f58 - (gFrameCounter - o->f5c);
                 if (t != o->f58) {
                     rem = _u32_div_f(t * rem, o->f58);
                 }
                 o->f58 = t;
-                o->f5c = data_02126000 - rem;
+                o->f5c = gFrameCounter - rem;
                 q = _u32_div_f((t - rem) << 14, t);
                 o->f60 = data_02114774[((u16)q >> 4) * 2];
                 break;

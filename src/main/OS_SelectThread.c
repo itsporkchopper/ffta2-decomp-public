@@ -6,11 +6,11 @@ typedef struct T {
     struct T *next;
 } T;
 
-extern struct { u8 pad[0x2c]; T *threadList; } data_0211e9a4;
+extern struct { u8 pad[0x2c]; T *threadList; } gOsThreadState;
 
 T *OS_SelectThread(void)
 {
-    T *thread = data_0211e9a4.threadList;
+    T *thread = gOsThreadState.threadList;
 
     while (thread != 0 && thread->state != 1) {
         thread = thread->next;

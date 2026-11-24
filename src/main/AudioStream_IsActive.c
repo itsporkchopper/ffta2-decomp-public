@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern s8 data_021277e7;
+extern s8 gAudioStreamActive;
 
 BOOL AudioStream_IsActive(void)
 {
-    if (data_021277e7 != 0) {
+    if (gAudioStreamActive != 0) {
         return 1;
     }
     return 0;

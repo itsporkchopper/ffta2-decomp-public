@@ -19,9 +19,9 @@ typedef struct G {
     u32 f4;
 } G;
 
-extern G data_02120964;
-extern G data_0212096c;
-extern u8 data_02120974[];
+extern G gFsArm9OverlayTableRegion;
+extern G gFsArm7OverlayTableRegion;
+extern u8 gFsRomArchive[];
 extern void MI_CpuCopy8(u8 *, F *, u32);
 extern void FS_InitFile(B *);
 extern void FS_CloseFile(B *);
@@ -38,9 +38,9 @@ BOOL FS_LoadOverlayInfo(F *f, u32 flag, u32 n)
     u32 off;
 
     if (flag == 0) {
-        g = &data_02120964;
+        g = &gFsArm9OverlayTableRegion;
     } else {
-        g = &data_0212096c;
+        g = &gFsArm7OverlayTableRegion;
     }
     base = g->f0;
     if (base != 0) {
@@ -61,6 +61,6 @@ BOOL FS_LoadOverlayInfo(F *f, u32 flag, u32 n)
         return 1;
     } else {
         u32 *p = (u32 *)0x027ffe50;
-        return func_0200c8a0(f, flag, n, data_02120974, p[0], p[1], p[2], p[3]);
+        return func_0200c8a0(f, flag, n, gFsRomArchive, p[0], p[1], p[2], p[3]);
     }
 }

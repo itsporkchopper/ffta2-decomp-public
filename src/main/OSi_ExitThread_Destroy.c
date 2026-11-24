@@ -9,7 +9,7 @@ typedef struct T {
     u32 joinQueueHead;
 } T;
 
-extern struct { u8 pad[8]; T **currentThreadPtr; } data_0211e9a4;
+extern struct { u8 pad[8]; T **currentThreadPtr; } gOsThreadState;
 
 extern void OS_DisableScheduler(void);
 extern void OSi_UnlockAllMutex(T *);
@@ -22,7 +22,7 @@ extern void OS_Terminate(void);
 
 void OSi_ExitThread_Destroy(void)
 {
-    T *currentThread = *data_0211e9a4.currentThreadPtr;
+    T *currentThread = *gOsThreadState.currentThreadPtr;
 
     OS_DisableScheduler();
     OSi_UnlockAllMutex(currentThread);

@@ -2,8 +2,8 @@
 typedef struct { u8 pad[8]; s32 st; } S;
 typedef struct { u32 f0; } G;
 typedef struct { u8 pad[0x36]; u8 f36; } D;
-extern G *data_0212eec8;
-extern D data_0212eed0;
+extern G *gEventScriptManagerControl;
+extern D gEventScriptState;
 extern void func_020a0670(s32);
 extern s32 EventScript_PeekQueuedScript();
 extern void func_02091044();
@@ -32,25 +32,25 @@ void EventScript_UpdateQueueTask(S *s)
     s32 r6;
     switch (s->st) {
     case 0:
-        if (data_0212eed0.f36 != 1) return;
+        if (gEventScriptState.f36 != 1) return;
         func_020a0670(1);
-        data_0212eed0.f36 = 2;
+        gEventScriptState.f36 = 2;
         s->st = 1;
         if (EventScript_PeekQueuedScript() != -1) return;
         func_02091044();
         return;
     case 1:
         func_02090fb8();
-        data_0212eec8->f0 = EventScript_Start((u16)EventScript_PeekQueuedScript());
-        data_0212eed0.f36 = 3;
+        gEventScriptManagerControl->f0 = EventScript_Start((u16)EventScript_PeekQueuedScript());
+        gEventScriptState.f36 = 3;
         s->st = 3;
         return;
     case 2:
         break;
     case 3:
-        if (data_0212eec8->f0 != 0) return;
+        if (gEventScriptManagerControl->f0 != 0) return;
         s->st = 4;
-        data_0212eed0.f36 = 4;
+        gEventScriptState.f36 = 4;
         return;
     case 4:
         s->st = 5;

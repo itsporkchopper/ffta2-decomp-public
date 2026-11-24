@@ -28,12 +28,12 @@ typedef struct {
     u32 f194;
 } G;
 
-extern G data_0211e9a4;
-extern u8 data_0211e9cc[];
-extern u8 data_0211ea98[];
-extern u8 data_0211e9c8[];
-extern u8 data_0211e9d8[];
-extern u8 data_0211ec20[];
+extern G gOsThreadState;
+extern u8 gOsCurrentThread[];
+extern u8 gOsLauncherThread[];
+extern u8 gOsThreadInfo[];
+extern u8 gOsIdleThread[];
+extern u8 gOsArenaState[];
 extern u8 data_027e0000[];
 extern char abs_00001000[];
 extern char abs_00000400[];
@@ -48,33 +48,33 @@ void OS_InitThread(void)
     u32 zero;
     u32 stackLo;
 
-    if (data_0211e9a4.fc != 0) {
+    if (gOsThreadState.fc != 0) {
         return;
     }
     zero = 0;
-    data_0211e9a4.fc = 1;
-    data_0211e9a4.f8 = (u32)data_0211e9cc;
-    data_0211e9a4.f164 = 0x10;
-    data_0211e9a4.f160 = zero;
-    data_0211e9a4.f158 = 1;
-    data_0211e9a4.f15c = zero;
-    data_0211e9a4.f168 = zero;
-    data_0211e9a4.f2c = (u32)data_0211ea98;
-    data_0211e9a4.f28 = (u32)data_0211ea98;
+    gOsThreadState.fc = 1;
+    gOsThreadState.f8 = (u32)gOsCurrentThread;
+    gOsThreadState.f164 = 0x10;
+    gOsThreadState.f160 = zero;
+    gOsThreadState.f158 = 1;
+    gOsThreadState.f15c = zero;
+    gOsThreadState.f168 = zero;
+    gOsThreadState.f2c = (u32)gOsLauncherThread;
+    gOsThreadState.f28 = (u32)gOsLauncherThread;
     sz = (s32)abs_00001000;
     stackLo = (sz <= 0) ? (0x27e1380 - sz) : ((u32)data_027e0000 + 0x3f80 - (u32)abs_00000400 - sz);
-    data_0211e9a4.f188 = (u32)data_027e0000 + 0x3f80 - (u32)abs_00000400;
-    data_0211e9a4.f184 = stackLo;
-    data_0211e9a4.f18c = 0;
-    *(u32 *)(data_0211e9a4.f188 - 4) = 0xfddb597d;
-    *(u32 *)data_0211e9a4.f184 = 0x7bf9dd5b;
-    data_0211e9a4.f194 = 0;
-    data_0211e9a4.f190 = 0;
-    data_0211e9a4.f24 = 0;
-    data_0211e9a4.f26 = 0;
-    *(u32 *)0x27fffa0 = (u32)data_0211e9c8;
+    gOsThreadState.f188 = (u32)data_027e0000 + 0x3f80 - (u32)abs_00000400;
+    gOsThreadState.f184 = stackLo;
+    gOsThreadState.f18c = 0;
+    *(u32 *)(gOsThreadState.f188 - 4) = 0xfddb597d;
+    *(u32 *)gOsThreadState.f184 = 0x7bf9dd5b;
+    gOsThreadState.f194 = 0;
+    gOsThreadState.f190 = 0;
+    gOsThreadState.f24 = 0;
+    gOsThreadState.f26 = 0;
+    *(u32 *)0x27fffa0 = (u32)gOsThreadInfo;
     OS_SetSwitchThreadCallback(0);
-    OS_CreateThread(data_0211e9d8, OSi_IdleThreadProc, 0, data_0211ec20, 0xc8, 0x1f);
-    data_0211e9a4.fa4 = 0x20;
-    data_0211e9a4.f98 = 1;
+    OS_CreateThread(gOsIdleThread, OSi_IdleThreadProc, 0, gOsArenaState, 0xc8, 0x1f);
+    gOsThreadState.fa4 = 0x20;
+    gOsThreadState.f98 = 1;
 }

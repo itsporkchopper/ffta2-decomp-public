@@ -1,8 +1,8 @@
 #include "types.h"
 typedef struct { s32 f0; s32 f4; u8 f8; u8 pad[0xf]; } E;
-extern E data_0212f32c[];
+extern E gUiResourceLoadRequests[];
 s32 UiResource_AreLoadsComplete(void) {
-    E *e = data_0212f32c;
+    E *e = gUiResourceLoadRequests;
     s32 i = 0;
     goto cond;
 body:

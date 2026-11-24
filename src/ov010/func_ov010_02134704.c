@@ -20,7 +20,7 @@ extern void func_020a2c4c(void);
 extern void func_020a3cb8(void);
 extern void func_020b1950(void);
 extern void SndPlayer_FadeVolume(u32 a, s32 b, s32 c);
-extern void func_020423a0(u32 a);
+extern void SndPlayer_UnloadArchive(u32 a);
 extern void Mem_Free(void *a);
 extern void func_020a152c(void);
 
@@ -62,7 +62,7 @@ cond:
     func_020b1950();
     SndPlayer_FadeVolume(W32(0x10c), 2, 0);
     ((Self *)self)->cb(2);
-    func_020423a0(W32(0x10c));
+    SndPlayer_UnloadArchive(W32(0x10c));
     Mem_Free(Q);
     func_020a152c();
 }

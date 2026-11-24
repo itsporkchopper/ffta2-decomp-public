@@ -7,7 +7,7 @@ typedef struct {
     u32 f14;
 } T;
 
-extern T data_02120a0c;
+extern T gPowerManagementState;
 extern void func_0200ea24(u32);
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
@@ -49,7 +49,7 @@ void func_0200e63c(u32 pa, u32 pb, u32 pc)
     c = pc;
     flag = 0;
     d0 = 0;
-    func_0200ea24(data_02120a0c.fc);
+    func_0200ea24(gPowerManagementState.fc);
     ime = *(vu16 *)0x4000208;
     *(vu16 *)0x4000208 = 0;
     l.s0 = OS_DisableInterrupts();
@@ -114,5 +114,5 @@ void func_0200e63c(u32 pa, u32 pb, u32 pc)
     if (flag != 0) {
         func_0200e58c();
     }
-    func_0200ea24(data_02120a0c.f14);
+    func_0200ea24(gPowerManagementState.f14);
 }

@@ -7,7 +7,7 @@ typedef struct O { u8 pad[0xc]; void (*fn)(u32); } O;
 extern E data_02128a3c[4];
 extern u32 data_0211bf88;
 extern s32 FileEntry_IsDone(u32 a);
-extern void func_020423a0(H *h);
+extern void SndPlayer_UnloadArchive(H *h);
 extern void func_0202802c(E *e);
 
 #pragma opt_lifetimes off
@@ -26,7 +26,7 @@ b1:
     if (e->h->fa0 != 0) {
         if (FileEntry_IsDone(e->h->fa0) == 0) goto n1;
     }
-    func_020423a0(e->h);
+    SndPlayer_UnloadArchive(e->h);
     func_0202802c(e);
 n1:
     i++;

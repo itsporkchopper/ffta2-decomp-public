@@ -62,7 +62,7 @@ extern s32 Msg_LoadGroup(u32 a, s32 b, u32 c);
 extern u32 func_02084a08(void);
 extern u32 func_020a2aac(u32 a);
 extern void func_020a2a08(u32 a);
-extern u32 func_020a2a14(u32 a);
+extern u32 Sound_FinishCommonBankLoads(u32 a);
 extern u8 *ResourceHeap_Alloc(u32 a, u32 b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern W *UiObj_Create(u32 a, u32 b, void *fn, u32 d);
@@ -105,7 +105,7 @@ extern void func_0210a534(u32 a, u32 b);
 extern void func_ov008_02138114(void);
 extern u32 func_0204bb00(u32 a, u32 b);
 extern void Text_SetPrimaryArgument(u32 a);
-extern void func_020a2b30(u32 a);
+extern void Sound_PlayMenuExtEffect(u32 a);
 extern void func_020535b4(u32 h, u32 a, u32 b);
 extern void func_02053e10(u32 h, u32 a);
 extern V *func_02107ac4(void);
@@ -118,7 +118,7 @@ extern u32 Pad_GetPressed(void);
 extern u32 UiTextPanel_GetTouchStateById(u32 a);
 extern void Sound_PlayMenuEffect(u32 a);
 extern void MsgGroup_Unload(u32 a);
-extern void func_020a2a64(u32 a);
+extern void Sound_UnloadCommonBanks(u32 a);
 extern void func_ov008_02134ec0(Obj *o);
 extern void ResourceHeap_Free(u32 a, u8 *p);
 extern void func_ov008_02133c58(void);
@@ -164,7 +164,7 @@ c0:
 b1:
         o->cb(i);
 c1:
-        if (func_020a2a14((u32)a) == 0) goto b1;
+        if (Sound_FinishCommonBankLoads((u32)a) == 0) goto b1;
     }
     gShop = (D *)ResourceHeap_Alloc(4, 0x18c0);
     MI_CpuFill8(G, 0, 0x18c0);
@@ -409,7 +409,7 @@ b10:
 c10:
         if (func_0204bb00(gShop->pending18ba, 0) == 0) goto b10;
         Text_SetPrimaryArgument(gShop->pending18ba);
-        func_020a2b30(0);
+        Sound_PlayMenuExtEffect(0);
         h2c = func_02106fdc(0xc35e, 0, -1, 0);
         func_020535b4(h2c, 0, -0x20);
         func_02053e10(h2c, 1);
@@ -490,7 +490,7 @@ waitA:
 done:
     MsgGroup_Unload(0x35);
     if (sp10 != 0) {
-        func_020a2a64(8);
+        Sound_UnloadCommonBanks(8);
     }
     MenuTransition_Start(0xb, o);
     func_ov008_02134ec0(o);

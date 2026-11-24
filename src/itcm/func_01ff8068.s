@@ -1,6 +1,6 @@
 ; func_01ff8068: hand-written assembly in the original; generated from the ROM by tools/asmsrc.py gen, do not edit.
     .text
-    .extern data_0211e9c8
+    .extern gOsThreadInfo
     .extern data_027e0060
     .extern func_0200d6cc
     .extern func_0200d70c
@@ -116,7 +116,7 @@ func_01ff8068:
 .L_01ff81d4:
     .word data_027e0060
 .L_01ff81d8:
-    .word data_0211e9c8
+    .word gOsThreadInfo
 .L_01ff81dc:
     .word func_0200d6cc
 .L_01ff81e0:

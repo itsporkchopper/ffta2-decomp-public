@@ -150,7 +150,7 @@ extern s32 Task_Create(s32, void *, s32, s32);
 extern void func_ov011_02141014(void);
 extern void func_ov011_02140fc4(void);
 extern void func_02024cf0(s32, s32, void *, G *);
-extern void func_020a2b54(s32);
+extern void Sound_PlayMenuHenseiEffect(s32);
 extern s32 func_02024d5c(void);
 extern void ItemInfo_RequestRefresh(void);
 extern s32 func_020a2840(s32);
@@ -615,7 +615,7 @@ void func_ov011_0214158c(Task *task) {
         if (func_ov011_02142c84() == 0) return;
         g->f61c = Task_Create(5, func_ov011_02141014, 0, 0xa9);
         func_02024cf0(g->p6c->b6e, g->p6c->b6f, func_ov011_02140fc4, g);
-        func_020a2b54(4);
+        Sound_PlayMenuHenseiEffect(4);
         task->st = 0x2a;
         return;
     case 42:

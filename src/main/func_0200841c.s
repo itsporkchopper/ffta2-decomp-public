@@ -1,6 +1,6 @@
 ; func_0200841c: hand-written assembly in the original; generated from the ROM by tools/asmsrc.py gen, do not edit.
     .text
-    .extern data_0211ec78
+    .extern gOsExceptionContext
     .global func_0200841c
     .type func_0200841c, @function
     .arm
@@ -41,5 +41,5 @@ func_0200841c:
     msr cpsr_fsxc, r0
     bx lr
 .L_020084a8:
-    .word data_0211ec78
+    .word gOsExceptionContext
     .size func_0200841c, .-func_0200841c

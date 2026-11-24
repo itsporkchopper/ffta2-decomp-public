@@ -7,7 +7,7 @@ typedef struct {
 } Cb;
 
 extern s32 data_0211e718;
-extern struct { u32 f0; u32 f4; u32 f8; u32 fc; } data_02131cf0;
+extern struct { u32 f0; u32 f4; u32 f8; u32 fc; } gMenuGraphicsControl;
 
 #define XC2(a, b) a##b
 #define XC(a, b) XC2(a, b)
@@ -188,7 +188,7 @@ c3:
 b1:
     p->cb(1);
 e1:
-    if (data_02131cf0.fc != 0) goto b1;
+    if (gMenuGraphicsControl.fc != 0) goto b1;
     if (data_0211e718 != 0) {
         func_020880bc(2, 0xa);
     } else {
@@ -200,5 +200,5 @@ b2:
     p->cb(1);
 e2:
     if (func_02086dfc(2) == 0) goto b2;
-    data_02131cf0.f8 = 0;
+    gMenuGraphicsControl.f8 = 0;
 }

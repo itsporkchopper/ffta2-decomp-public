@@ -20,7 +20,7 @@ typedef struct {
     u8 c9;
 } L;
 
-extern L data_021299d0;
+extern L gTextObjectLists;
 extern void Heap_FreeById(s32 a, s32 *b);
 extern void Mem_FreeThunk(s32 p);
 extern void DList_RemoveAndFree(N *n, L *l);
@@ -41,6 +41,6 @@ void func_0204bdac(N *n)
         Mem_FreeThunk(n->f11c);
         n->f11c = 0;
     }
-    DList_RemoveAndFree(n, &data_021299d0);
-    data_021299d0.c8--;
+    DList_RemoveAndFree(n, &gTextObjectLists);
+    gTextObjectLists.c8--;
 }

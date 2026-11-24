@@ -33,9 +33,9 @@ extern void func_020cba08(void);
 extern void SystemData_FreeTable(s32);
 extern void func_020da8c4(void);
 extern s32 func_02091bfc(void);
-extern void func_020a2a64(s32);
+extern void Sound_UnloadCommonBanks(s32);
 extern void func_020a2a08(s32);
-extern s32 func_020a2a14(s32);
+extern s32 Sound_FinishCommonBankLoads(s32);
 extern void func_020da8f4(void);
 
 void Setup_SequenceStep(O *o) {
@@ -90,12 +90,12 @@ void Setup_SequenceStep(O *o) {
         break;
     case 5:
         if (func_02091bfc() != 0) break;
-        func_020a2a64(2);
+        Sound_UnloadCommonBanks(2);
         func_020a2a08(5);
         o->state = 6;
         break;
     case 6:
-        if (func_020a2a14(5) == 0) break;
+        if (Sound_FinishCommonBankLoads(5) == 0) break;
         if (FileEntry_AreAllDone() == 0) break;
         func_02020070(0x800);
         func_020da8f4();

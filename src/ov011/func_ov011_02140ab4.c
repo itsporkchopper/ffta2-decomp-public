@@ -27,7 +27,7 @@ extern void func_ov011_02142b48(P *, s32);
 extern void func_ov011_02142af8(P *);
 extern void func_020a0798(s32);
 extern void func_020a06e4(s32, s32);
-extern void func_020a2b54(s32);
+extern void Sound_PlayMenuHenseiEffect(s32);
 extern void func_ov011_02140904(Self *);
 extern void func_020a06a0(s16 *, s32, s16 *);
 
@@ -90,7 +90,7 @@ s32 func_ov011_02140ab4(Self *self) {
         return 2;
     } else if (r5 & 1) {
         func_ov011_02142b48(r4, 0x1f);
-        func_020a2b54(3);
+        Sound_PlayMenuHenseiEffect(3);
         func_ov011_02140904(self);
         return 1;
     } else {

@@ -1,5 +1,5 @@
 #include "types.h"
-extern u16 data_0211ecf8;
+extern u16 gOsReservedTimers;
 void func_02008528(u32 n) {
-    data_0211ecf8 |= 1 << n;
+    gOsReservedTimers |= 1 << n;
 }

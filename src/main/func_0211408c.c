@@ -3,10 +3,10 @@
 #pragma opt_lifetimes off
 typedef struct { u32 f0; u32 f4; } P;
 typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; } E;
-extern P data_02132ea0;
+extern P gResourceHeapArena;
 extern E gResourceHeaps[];
-extern E data_02132f40[];
-extern u32 data_02132eb4[];
+extern E gResourceHeapSizes[];
+extern u32 gResourceHeapEntryPools[];
 extern char data_02132f8c[];
 extern char data_02132f94[];
 extern u32 data_0211e8d0;
@@ -24,15 +24,15 @@ void func_0211408c(void)
 {
     u8 i;
     E *e;
-    data_02132ea0.f4 = 0x29ee0;
-    data_02132ea0.f0 = Mem_AllocSigned(4, 0x29ee0);
+    gResourceHeapArena.f4 = 0x29ee0;
+    gResourceHeapArena.f0 = Mem_AllocSigned(4, 0x29ee0);
     func_02114000(0x258);
     if (data_0211e8d0 != 0) {
         s16 n = 0x80;
         u32 sz = (n * 0x14 + 0x1f) & ~0x1f;
-        data_02132eb4[0x14] = n;
-        data_02132eb4[3] = func_020860b8(3, sz);
-        MI_CpuFill8(data_02132eb4[3], 0, sz);
+        gResourceHeapEntryPools[0x14] = n;
+        gResourceHeapEntryPools[3] = func_020860b8(3, sz);
+        MI_CpuFill8(gResourceHeapEntryPools[3], 0, sz);
     }
     i = 0;
     goto cond1;
@@ -46,11 +46,11 @@ cond1:
     gResourceHeaps[1].f0 = func_02113fd4(0xe800);
     gResourceHeaps[1].f4 = 0xe800;
     if (data_0211e8d0 != 0) {
-        func_02086284(data_02132f8c, data_02132eb4);
+        func_02086284(data_02132f8c, gResourceHeapEntryPools);
         gResourceHeaps[4].f10 = 4;
         gResourceHeaps[4].f0 = func_020860b8(3, 0xb400);
         gResourceHeaps[4].f4 = 0xb400;
-        e = Pool_AllocEntryThunk(data_02132eb4, 3, 0x14);
+        e = Pool_AllocEntryThunk(gResourceHeapEntryPools, 3, 0x14);
         e->f8 = gResourceHeaps[4].f0;
         e->fc = gResourceHeaps[4].f4;
         DList_Append(e, data_02132f94);
@@ -62,9 +62,9 @@ body2:
     if (i != 2) {
         if (i != 3) {
             if (i != 4) {
-                e = Pool_AllocEntryThunk(data_02132eb4, 4, 0x14);
+                e = Pool_AllocEntryThunk(gResourceHeapEntryPools, 4, 0x14);
                 e->f8 = gResourceHeaps[i].f0;
-                e->fc = data_02132f40[i].f0;
+                e->fc = gResourceHeapSizes[i].f0;
                 DList_Append(e, &gResourceHeaps[i].f8);
             }
         }

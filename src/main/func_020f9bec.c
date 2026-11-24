@@ -6,7 +6,7 @@ typedef struct { u8 b[14]; } B14;
 extern B14 data_02131c3c;
 extern const B14 data_0211e5fc;
 extern void strcat(void *, u32);
-extern u32 func_020421f4(void *, u32);
+extern u32 SndPlayer_LoadArchive(void *, u32);
 void func_020f9bec(u32 a, u32 b)
 {
     B14 *d;
@@ -19,6 +19,6 @@ void func_020f9bec(u32 a, u32 b)
     if (b != 0) {
         gDualScreen3D.fc = 0;
     } else {
-        gDualScreen3D.fc = func_020421f4(&data_02131c3c, 7);
+        gDualScreen3D.fc = SndPlayer_LoadArchive(&data_02131c3c, 7);
     }
 }

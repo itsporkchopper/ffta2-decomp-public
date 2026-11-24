@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct S { u8 pad[4]; void (*f4)(struct S *); u8 pad2[2]; u8 fa; } S;
 typedef struct { s32 f0; s32 f4; u8 f8; u8 f9; u8 fa; u8 fb; u8 fc; u8 pad[3]; S *f10; s32 f14; } E;
-extern E data_0212f32c[];
+extern E gUiResourceLoadRequests[];
 extern s32 func_020a3bfc(E *);
 extern void func_020a3c1c(E *);
 extern void func_020a3c40(E *);
@@ -14,7 +14,7 @@ void func_020a3d54(void) {
     E *e;
     s32 i;
     S *s;
-    e = data_0212f32c;
+    e = gUiResourceLoadRequests;
     i = 0;
     goto cond;
 body:

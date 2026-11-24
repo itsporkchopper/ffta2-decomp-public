@@ -10,7 +10,7 @@ typedef struct {
     struct { u8 r, g, b, a; } c;
     s32 f1fc;
 } O;
-extern u32 data_021315f0[];
+extern u32 gFogDensityTable[];
 extern u32 func_ov000_01fff668(void *p, u32 v);
 extern s32 Curve_EvaluateChannel(void *p, u32 v);
 extern void G3X_SetFogTable(void *p);
@@ -63,11 +63,11 @@ void Fog_UpdateParameters(O *o)
     goto c;
 b:
     v = o->f1fc;
-    data_021315f0[i] = v | (v << 8) | (v << 16) | (v << 24);
+    gFogDensityTable[i] = v | (v << 8) | (v << 16) | (v << 24);
     i++;
 c:
     if (i < 8) goto b;
-    G3X_SetFogTable(data_021315f0);
+    G3X_SetFogTable(gFogDensityTable);
     if (r->fa4 & 1) {
         func_0208ff48(0, 1);
     } else {

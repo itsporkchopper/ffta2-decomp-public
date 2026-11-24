@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern struct { u32 w0; u32 w4; } data_0211ec20;
+extern struct { u32 w0; u32 w4; } gOsArenaState;
 
 extern u32 OS_GetConsoleType(void);
 extern u8 data_027e0000[];
@@ -14,7 +14,7 @@ u32 OS_GetInitArenaHi(u32 n)
     case 0:
         return 0x23e0000;
     case 2:
-        if (data_0211ec20.w4 == 0 || (OS_GetConsoleType() & 3) == 1) {
+        if (gOsArenaState.w4 == 0 || (OS_GetConsoleType() & 3) == 1) {
             return 0;
         }
         return 0x2700000;

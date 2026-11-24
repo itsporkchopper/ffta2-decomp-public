@@ -2,8 +2,8 @@
 typedef struct N { struct N *next; } N;
 typedef struct { u8 p[0xa4]; u8 fa4; } R;
 typedef struct { u8 p[0x10]; R *f10; } O;
-extern u32 data_02131610[];
-extern s32 data_021315ec;
+extern u32 gClearedFogDensityTable[];
+extern s32 gActiveFogEffectCount;
 extern void G3X_SetFogTable(void *p);
 extern void func_0208ff48(s32 a, s32 b);
 extern u8 *Battle_GetContext(void);
@@ -16,11 +16,11 @@ void func_020d6f44(O *o)
     s32 v;
     goto c;
 b:
-    data_02131610[i] = 0;
+    gClearedFogDensityTable[i] = 0;
     i++;
 c:
     if (i < 8) goto b;
-    G3X_SetFogTable(data_02131610);
+    G3X_SetFogTable(gClearedFogDensityTable);
     if (r->fa4 & 1) {
         func_0208ff48(0, 0);
     }
@@ -40,5 +40,5 @@ c:
     c2:
         if (n != 0) goto b2;
     }
-    data_021315ec--;
+    gActiveFogEffectCount--;
 }

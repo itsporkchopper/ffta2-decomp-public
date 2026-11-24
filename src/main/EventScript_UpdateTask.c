@@ -26,13 +26,13 @@ extern void EventScript_DestroyTask(s32);
 extern s32 func_020917cc(void);
 extern s32 EventScript_IsThreadRunning(u32);
 extern s32 EventAudio_GetPlayer(u32);
-extern s32 func_02042268(s32);
-extern s32 func_020425c8(s32, s32);
+extern s32 SndPlayer_FinishArchiveLoad(s32);
+extern s32 SndPlayer_CopyArchiveView(s32, s32);
 extern void EventAudio_SetPlayer(s32, s32);
-extern s32 func_02020ae4(void);
-extern void func_02020b14(void);
+extern s32 AudioStream_IsDrainComplete(void);
+extern void AudioStream_Stop(void);
 extern s32 AudioStream_GetVolumePercent(void);
-extern s32 func_020a2a14(s32);
+extern s32 Sound_FinishCommonBankLoads(s32);
 extern s32 func_020cad54(void);
 extern s32 func_02089508(void);
 extern void func_0209475c(void);
@@ -103,9 +103,9 @@ void EventScript_UpdateTask(A *a)
         return;
     case 37:
         if (EventAudio_GetPlayer(t->f8) != 0) {
-            if (func_02042268(EventAudio_GetPlayer(t->f8)) == 0) return;
+            if (SndPlayer_FinishArchiveLoad(EventAudio_GetPlayer(t->f8)) == 0) return;
             if (t->f8 == 1) {
-                EventAudio_SetPlayer(2, func_020425c8(0xa, 1));
+                EventAudio_SetPlayer(2, SndPlayer_CopyArchiveView(0xa, 1));
             }
             t->fd = 1;
         } else {
@@ -113,8 +113,8 @@ void EventScript_UpdateTask(A *a)
         }
         return;
     case 38:
-        if (func_02020ae4() == 0) return;
-        func_02020b14();
+        if (AudioStream_IsDrainComplete() == 0) return;
+        AudioStream_Stop();
         t->fd = 1;
         return;
     case 39:
@@ -122,7 +122,7 @@ void EventScript_UpdateTask(A *a)
         if (t->fc == (u8)r) t->fd = 1;
         return;
     case 40:
-        if (func_020a2a14(t->f8) != 0) t->fd = 1;
+        if (Sound_FinishCommonBankLoads(t->f8) != 0) t->fd = 1;
         return;
     case 41:
         if (func_020cad54() != 0) t->fd = 1;
@@ -242,7 +242,7 @@ void EventScript_UpdateTask(A *a)
         return;
     case 32:
         if (SystemData_PollLoads() == 0) return;
-        if (func_020a2a14(2) != 0) t->fd = 1;
+        if (Sound_FinishCommonBankLoads(2) != 0) t->fd = 1;
         return;
     case 31:
         switch (t->fc) {
@@ -274,7 +274,7 @@ void EventScript_UpdateTask(A *a)
             return;
         case 1:
             if (SystemData_PollLoads() == 0) return;
-            if (func_020a2a14(2) == 0) return;
+            if (Sound_FinishCommonBankLoads(2) == 0) return;
             func_020887f8();
             t->fc = 2;
             return;

@@ -2,7 +2,7 @@
 
 typedef struct N { u8 pad0[4]; struct N *next; } N;
 typedef struct { N *head; N *head2; u8 c8; u8 c9; } L;
-extern L data_021299d0;
+extern L gTextObjectLists;
 extern u8 data_021299d4[];
 extern void DList_RemoveAndFree(N *n, void *l);
 
@@ -10,7 +10,7 @@ void func_0204be6c(void)
 {
     N *n;
     u8 *q = data_021299d4;
-    L *l = &data_021299d0;
+    L *l = &gTextObjectLists;
     N *nx;
     n = l->head2;
     goto cond;

@@ -145,7 +145,7 @@ extern void func_020f1358(u32, s32);
 extern void func_0210a534(u32, s32);
 extern s32 func_020bd270(void);
 extern void func_02108e6c(u8);
-extern void func_020a2b30(s32);
+extern void Sound_PlayMenuExtEffect(s32);
 extern s32 func_020b204c(void *);
 extern s32 func_ov008_02138edc(void);
 extern void func_ov008_02138db0(void);
@@ -714,7 +714,7 @@ L_9524:
         func_02108e6c(r7->b8c);
         if (sp14 != 0) {
             if (sp10 != 0) Sound_PlayMenuEffect(0xa);
-            else func_020a2b30(1);
+            else Sound_PlayMenuExtEffect(1);
         }
         goto L_a148;
     default:

@@ -7,8 +7,8 @@ typedef struct T {
     u32 priority;
 } T;
 
-extern struct { u8 pad[0x2c]; T *threadList; } data_0211e9a4;
-extern T data_0211e9d8;
+extern struct { u8 pad[0x2c]; T *threadList; } gOsThreadState;
+extern T gOsIdleThread;
 
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
@@ -17,7 +17,7 @@ extern void OSi_RescheduleThread(void);
 
 u32 OS_SetThreadPriority(T *thread, u32 priority)
 {
-    T *candidateThread = data_0211e9a4.threadList;
+    T *candidateThread = gOsThreadState.threadList;
     T *prevThread = 0;
     u32 savedInterrupts = OS_DisableInterrupts();
 
@@ -25,13 +25,13 @@ u32 OS_SetThreadPriority(T *thread, u32 priority)
         prevThread = candidateThread;
         candidateThread = candidateThread->next;
     }
-    if (candidateThread == 0 || candidateThread == &data_0211e9d8) {
+    if (candidateThread == 0 || candidateThread == &gOsIdleThread) {
         OS_RestoreInterrupts(savedInterrupts);
         return 0;
     }
     if (candidateThread->priority != priority) {
         if (prevThread == 0) {
-            data_0211e9a4.threadList = thread->next;
+            gOsThreadState.threadList = thread->next;
         } else {
             prevThread->next = thread->next;
         }

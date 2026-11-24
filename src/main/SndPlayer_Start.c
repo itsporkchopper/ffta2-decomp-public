@@ -24,7 +24,7 @@ extern S gSndPlayers[];
 extern void func_0201c0d4(void);
 extern s32 func_0201c334(void);
 extern void func_0201cf8c(void *, u32);
-extern s32 func_020422c4(S *, u32);
+extern s32 SndPlayer_SelectSequencePlayer(S *, u32);
 extern void func_0201cfd4(void *, s32, s32, s32, u32, u32);
 extern void func_0201b4f0(void *, s32);
 
@@ -34,7 +34,7 @@ void SndPlayer_Start(S *s, u32 b)
     if (s->f6 && func_0201c334() != 0) {
         func_0201cf8c(s->h94, b);
     } else {
-        func_0201cfd4(s->h94, func_020422c4(s, b), -1, -1, 0, b);
+        func_0201cfd4(s->h94, SndPlayer_SelectSequencePlayer(s, b), -1, -1, 0, b);
     }
     func_0201b4f0(s->h94, s->aa8 / 0x1000);
 }

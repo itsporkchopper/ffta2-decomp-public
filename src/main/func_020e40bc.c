@@ -27,7 +27,7 @@ extern void FileEntry_StartRead(u32, u32, s32);
 extern u32 FileEntry_OpenPacked(u32, void *, u32, s32);
 extern u32 EventAudio_LoadMidi(u32);
 extern s32 func_020a2aac(u32);
-extern void func_020a2a64(u32);
+extern void Sound_UnloadCommonBanks(u32);
 extern void func_020a2a08(u32);
 extern void func_020a4ed4(u32, u32);
 extern s32 func_020a5268();
@@ -285,7 +285,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
                             n = data_0211b170[x9];
                             if (func_020a2aac(n) != 0) {
                                 q->fc = n;
-                                func_020a2a64(n);
+                                Sound_UnloadCommonBanks(n);
                                 goto d9b;
                             }
                         }

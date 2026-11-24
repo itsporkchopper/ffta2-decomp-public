@@ -7,19 +7,19 @@ typedef struct {
     u32 f20;
 } T;
 
-extern T data_02120a0c;
+extern T gPowerManagementState;
 
 void func_0200e08c(u32 a)
 {
-    void (*cb)(u32, u32) = data_02120a0c.f1c;
-    u32 x = data_02120a0c.f18;
-    u32 y = data_02120a0c.f20;
+    void (*cb)(u32, u32) = gPowerManagementState.f1c;
+    u32 x = gPowerManagementState.f18;
+    u32 y = gPowerManagementState.f20;
     if (x != 0) {
-        data_02120a0c.f18 = 0;
+        gPowerManagementState.f18 = 0;
     }
     if (cb == 0) {
         return;
     }
-    data_02120a0c.f1c = 0;
+    gPowerManagementState.f1c = 0;
     cb(a, y);
 }

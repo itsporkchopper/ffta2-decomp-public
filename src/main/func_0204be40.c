@@ -1,12 +1,12 @@
 #include "types.h"
 
 typedef struct N { u8 pad0[4]; struct N *next; } N;
-extern N *data_021299d0;
+extern N *gTextObjectLists;
 extern void func_0204bdac(N *n);
 
 void func_0204be40(void)
 {
-    N *n = data_021299d0;
+    N *n = gTextObjectLists;
     N *nx;
     goto cond;
 body:

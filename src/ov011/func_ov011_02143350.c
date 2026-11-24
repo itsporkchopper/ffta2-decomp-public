@@ -36,7 +36,7 @@ extern void *UiLayout_Load(void *, s32);
 extern void func_ov011_02143ae0(s32);
 extern s32 func_020888c0(void);
 extern s32 func_020a5178(void);
-extern s32 func_020a2a14(s32);
+extern s32 Sound_FinishCommonBankLoads(s32);
 extern s32 func_02112374(void);
 extern void func_020dfe44(s32);
 extern void func_020cb968(s32, s32);
@@ -49,7 +49,7 @@ extern s32 func_ov011_02143230(void);
 extern s32 func_ov011_02143b74(void);
 extern s32 func_0208abf0(void);
 extern void *EventAudio_LoadMidi(s32);
-extern s32 func_02042268(void *);
+extern s32 SndPlayer_FinishArchiveLoad(void *);
 extern void SndPlayer_Start(void *, s32);
 extern void func_ov011_02143318(void);
 extern s32 func_0208abb8(void);
@@ -59,13 +59,13 @@ extern void ResourceHeap_Free(s32, s32);
 extern void func_0208f234(void);
 extern s32 func_0208f268(void);
 extern void SndPlayer_FadeVolume(void *, s32, s32);
-extern void func_020423a0(void *);
+extern void SndPlayer_UnloadArchive(void *);
 extern s32 FileEntry_AreAllDone(void);
 extern void func_ov011_02143b4c(void);
 extern void func_020891c4(void);
 extern void func_020a065c(void);
 extern void func_0208f074(void);
-extern void func_020a2a64(s32);
+extern void Sound_UnloadCommonBanks(s32);
 extern void func_ov011_02142e90(void);
 extern s32 func_0208f0d4(void);
 extern s32 func_ov011_02143b30(void);
@@ -120,7 +120,7 @@ s32 func_ov011_02143350(void) {
         a = 0xd;
         b = func_020888c0();
         c = func_020a5178();
-        if (func_020a2a14(8) == 0 || b == 0) break;
+        if (Sound_FinishCommonBankLoads(8) == 0 || b == 0) break;
         if (func_02112374() == 0 || c == 0) break;
         func_020dfe44(0);
         if (func_0208ac10() == 1) a = 0xb;
@@ -156,7 +156,7 @@ s32 func_ov011_02143350(void) {
         }
         break;
     case 2:
-        if (func_02042268(g->p20) == 0) break;
+        if (SndPlayer_FinishArchiveLoad(g->p20) == 0) break;
         SndPlayer_Start(g->p20, 0);
         data_ov011_02143ca8.h0 = 0x11;
         break;
@@ -198,7 +198,7 @@ s32 func_ov011_02143350(void) {
         break;
     case 3:
         if (g->p20 != 0 && *(s32 *)((u8 *)g->p20 + 0xb0) == 0) {
-            func_020423a0(g->p20);
+            SndPlayer_UnloadArchive(g->p20);
             g->p20 = 0;
         }
         if (g->p20 == 0) data_ov011_02143ca8.h0 = 8;
@@ -209,11 +209,11 @@ s32 func_ov011_02143350(void) {
         func_020891c4();
         func_020a065c();
         func_0208f074();
-        func_020a2a64(8);
+        Sound_UnloadCommonBanks(8);
         data_ov011_02143ca8.h0 = 0x10;
         break;
     case 16:
-        if (func_020a2a14(g->b4) == 0) break;
+        if (Sound_FinishCommonBankLoads(g->b4) == 0) break;
         func_ov011_02142e90();
         data_ov011_02143ca8.h0 = 0x13;
         break;

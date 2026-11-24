@@ -57,8 +57,8 @@ extern const u32 data_0211b188[];
 extern u32 func_020a2aac(u32 v);
 extern void Sound_PlayMenuEffect(u32 v);
 extern void Sound_PlayBattleEffect(u32 v);
-extern void func_020a2b30(u32 v);
-extern void func_020a2b54(u32 v);
+extern void Sound_PlayMenuExtEffect(u32 v);
+extern void Sound_PlayMenuHenseiEffect(u32 v);
 extern void func_0208a49c(u32 a, u32 b, s32 c, u32 d);
 
 u32 func_020e55f8(O *o)
@@ -256,8 +256,8 @@ top:
             switch (idx) {
             case 0: Sound_PlayMenuEffect(lo); break;
             case 1: Sound_PlayBattleEffect(lo); break;
-            case 2: func_020a2b30(lo); break;
-            case 3: func_020a2b54(lo); break;
+            case 2: Sound_PlayMenuExtEffect(lo); break;
+            case 3: Sound_PlayMenuHenseiEffect(lo); break;
             }
         }
         break;

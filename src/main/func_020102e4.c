@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x1c]; u32 f1c; u32 f20; u32 f24; u32 f28; u8 pad2c[0xc
 extern G data_02120b20;
 extern u8 data_02121160[];
 extern struct { u32 f0; } data_02121140;
-extern u32 data_0211e9c8[];
+extern u32 gOsThreadInfo[];
 extern void func_0200f534(void);
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
@@ -44,6 +44,6 @@ cond:
         func_0200f2c8((void *)func_0201024c);
         return;
     }
-    p->f104 = (void *)data_0211e9c8[1];
+    p->f104 = (void *)gOsThreadInfo[1];
     func_0201024c(p);
 }

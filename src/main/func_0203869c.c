@@ -9,31 +9,31 @@ typedef struct {
     u8 vol : 7;
 } S;
 extern const char data_0211bfbc[], data_0211bfd0[], data_0211bfe4[], data_0211bfec[];
-extern s32 func_02042268(void);
+extern s32 SndPlayer_FinishArchiveLoad(void);
 extern void SndPlayer_FadeVolume(u32, s32, s32);
 extern void SndPlayer_Start(u32, s32);
 extern s32 strstr(char *, const char *);
-extern void func_020a2ba0(s32);
+extern void Sound_SetBattleEffectVolumePercent(s32);
 extern void Sound_PlayBattleEffect(s32);
-extern void func_020a2b78(s32);
+extern void Sound_SetMenuEffectVolumePercent(s32);
 extern void Sound_PlayMenuEffect(s32);
 extern u32 EventAudio_GetPlayer(s32);
 extern u32 func_020f9bdc(void);
 
 void func_0203869c(void *a, S *s)
 {
-    if (s->f2c != 0 && func_02042268() != 0) {
+    if (s->f2c != 0 && SndPlayer_FinishArchiveLoad() != 0) {
         SndPlayer_FadeVolume(s->f2c, 0, 100 - s->vol);
         SndPlayer_Start(s->f2c, s->f2a - 1);
         return;
     }
     if (strstr(s->name, data_0211bfbc) != 0) {
-        func_020a2ba0(100 - s->vol);
+        Sound_SetBattleEffectVolumePercent(100 - s->vol);
         Sound_PlayBattleEffect(s->f2a - 1);
         return;
     }
     if (strstr(s->name, data_0211bfd0) != 0) {
-        func_020a2b78(100 - s->vol);
+        Sound_SetMenuEffectVolumePercent(100 - s->vol);
         Sound_PlayMenuEffect(s->f2a - 1);
         return;
     }
@@ -45,6 +45,6 @@ void func_0203869c(void *a, S *s)
     }
     if (strstr(s->name, data_0211bfec) == 0) return;
     if (func_020f9bdc() == 0) return;
-    func_020a2ba0(100 - s->vol);
+    Sound_SetBattleEffectVolumePercent(100 - s->vol);
     SndPlayer_Start(func_020f9bdc(), s->f2a - 1);
 }

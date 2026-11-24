@@ -1,6 +1,6 @@
 #include "types.h"
-extern u8 data_02131bec[];
+extern u8 gDualScreen3DRenderState[];
 u8 *func_020f9acc(void)
 {
-    return data_02131bec;
+    return gDualScreen3DRenderState;
 }

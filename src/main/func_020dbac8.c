@@ -54,7 +54,7 @@ extern s32 func_02093bb8(void);
 extern void SaveData_SetByteVariable(s32, s32);
 extern void func_020bd24c(s32);
 extern void func_020f5e20(s32);
-extern void func_020a2b30(s32);
+extern void Sound_PlayMenuExtEffect(s32);
 extern s32 func_020afa64(void);
 extern void func_020af900(u16);
 extern void func_020daf88(void);
@@ -227,7 +227,7 @@ s32 func_020dbac8(O *o, Msg *m)
                 SaveData_SetByteVariable((s32)abs_00000171, o->b7e);
                 func_020bd24c(o->b7e);
                 func_020f5e20(o->b7e);
-                func_020a2b30(0x13);
+                Sound_PlayMenuExtEffect(0x13);
                 if (func_020afa64() == 0) {
                     func_020af900(o->b7e + 0x3a98);
                 }

@@ -7,18 +7,18 @@ typedef struct {
 
 typedef struct { u16 a, b; } Pt;
 
-extern T data_021209d0;
-extern s32 data_021209ec[];
+extern T gTouchPanelSdkState;
+extern s32 gTouchPanelCalibration[];
 
 void func_0200decc(s16 *out, u16 *in)
 {
     s32 *c;
-    if (data_021209d0.f34 == 0) {
+    if (gTouchPanelSdkState.f34 == 0) {
         *(Pt *)out = *(Pt *)in;
         *((Pt *)out + 1) = *((Pt *)in + 1);
         return;
     }
-    c = data_021209ec;
+    c = gTouchPanelCalibration;
     out[2] = in[2];
     out[3] = in[3];
     if (in[2] == 0) {

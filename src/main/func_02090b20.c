@@ -5,7 +5,7 @@ typedef struct { u8 a; u8 b; u8 pad[2]; u32 flags; u32 x; } E;
 typedef struct { u8 pad[0xa8]; u8 f_a8[0x18]; u32 c0; s32 b0 : 1; s32 b1 : 1; s32 b2 : 1; s32 b3 : 1; } G;
 typedef struct { u8 pad[0xc4]; u32 w; } G2;
 typedef struct { u32 pad : 10; s32 f : 1; } Q;
-extern G *data_0212eea8;
+extern G *gMapControl;
 extern s32 Map_IsLoaded();
 extern void func_0208fb04(s16 *);
 extern s32 func_02090184(u8 *);
@@ -66,24 +66,24 @@ ycond:
     L.r[0] = L.r[0] - _s32_div_f((t / 2) << 12, sc);
     t = 0xc0 - ((y * sc) >> 12);
     L.r[1] = L.r[1] - _s32_div_f((t / 2) << 12, sc);
-    ((G2 *)data_0212eea8)->w = 0;
+    ((G2 *)gMapControl)->w = 0;
     if (a0 <= 1) {
         func_0208fa4c(L.r[0], L.r[1]);
         func_0208fc00(sc);
-        MI_CpuFill8(data_0212eea8->f_a8, 0, 0x16);
+        MI_CpuFill8(gMapControl->f_a8, 0, 0x16);
     } else {
-        data_0212eea8->b0 = 1;
-        if (data_0212eea8->b0 != 0) {
+        gMapControl->b0 = 1;
+        if (gMapControl->b0 != 0) {
             func_0209001c(L.r[0], L.r[1], a0, 0, 1);
-            LineStepper_Init(data_0212eea8->f_a8, 0x1000, 0, (s16)sc, (s16)a0);
-            data_0212eea8->c0 = 0;
+            LineStepper_Init(gMapControl->f_a8, 0x1000, 0, (s16)sc, (s16)a0);
+            gMapControl->c0 = 0;
         } else {
             func_0209001c(L.r[0], L.r[1], a0, 0, 0);
-            LineStepper_Init(data_0212eea8->f_a8, 0, 0, 0x4000, (s16)a0);
-            data_0212eea8->c0 = 0x1000 - sc;
+            LineStepper_Init(gMapControl->f_a8, 0, 0, 0x4000, (s16)a0);
+            gMapControl->c0 = 0x1000 - sc;
         }
-        data_0212eea8->b3 = 1;
-        data_0212eea8->b1 = 1;
+        gMapControl->b3 = 1;
+        gMapControl->b1 = 1;
     }
-    data_0212eea8->b2 = 1;
+    gMapControl->b2 = 1;
 }

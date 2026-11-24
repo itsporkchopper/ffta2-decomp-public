@@ -1,6 +1,6 @@
 #include "types.h"
-extern u32 data_02126000;
+extern u32 gFrameCounter;
 u32 func_0204925c(void)
 {
-    return data_02126000;
+    return gFrameCounter;
 }

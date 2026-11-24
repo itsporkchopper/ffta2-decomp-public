@@ -9,7 +9,7 @@ typedef struct A {
     u32 periodLo, periodHi;
     u32 startLo, startHi;
 } A;
-extern struct { u32 pad; A *head; A *tail; } data_0211ed0c;
+extern struct { u32 pad; A *head; A *tail; } gOsAlarmState;
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern void OSi_SetTimer(A *);
@@ -23,14 +23,14 @@ void OS_CancelAlarm(A *alarm) {
     }
     nextAlarm = alarm->next;
     if (nextAlarm == 0) {
-        data_0211ed0c.tail = alarm->prev;
+        gOsAlarmState.tail = alarm->prev;
     } else {
         nextAlarm->prev = alarm->prev;
     }
     if (alarm->prev != 0) {
         alarm->prev->next = nextAlarm;
     } else {
-        data_0211ed0c.head = nextAlarm;
+        gOsAlarmState.head = nextAlarm;
         if (nextAlarm != 0) {
             OSi_SetTimer(nextAlarm);
         }

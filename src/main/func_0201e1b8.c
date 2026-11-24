@@ -5,7 +5,7 @@ extern s8 data_02126194;
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 s);
 extern void func_0201f670(u32 a);
-extern void func_020208d8(void);
+extern void AudioStream_WakeThread(void);
 
 void func_0201e1b8(void)
 {
@@ -16,6 +16,6 @@ void func_0201e1b8(void)
         func_0201f670(2);
     } else {
         OS_RestoreInterrupts(s);
-        func_020208d8();
+        AudioStream_WakeThread();
     }
 }

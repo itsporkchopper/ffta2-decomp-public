@@ -9,7 +9,7 @@ typedef struct A {
     u32 periodLo, periodHi;
     u32 startLo, startHi;
 } A;
-extern struct { u32 pad; A *head; A *tail; } data_0211ed0c;
+extern struct { u32 pad; A *head; A *tail; } gOsAlarmState;
 extern u64 OS_GetTick(void);
 extern u64 _ll_udiv(u64, u64);
 extern void OSi_SetTimer(A *);
@@ -28,7 +28,7 @@ void OSi_InsertAlarm(A *alarm, u64 fireTick) {
         }
     }
     F(alarm) = fireTick;
-    queuedAlarm = data_0211ed0c.head;
+    queuedAlarm = gOsAlarmState.head;
     if (queuedAlarm != 0) {
         do {
             s64 tickDifference = fireTick - F(queuedAlarm);
@@ -40,7 +40,7 @@ void OSi_InsertAlarm(A *alarm, u64 fireTick) {
                     alarm->prev->next = alarm;
                     return;
                 }
-                data_0211ed0c.head = alarm;
+                gOsAlarmState.head = alarm;
                 OSi_SetTimer(alarm);
                 return;
             }
@@ -48,14 +48,14 @@ void OSi_InsertAlarm(A *alarm, u64 fireTick) {
         } while (queuedAlarm != 0);
     }
     alarm->next = 0;
-    queuedAlarm = data_0211ed0c.tail;
-    data_0211ed0c.tail = alarm;
+    queuedAlarm = gOsAlarmState.tail;
+    gOsAlarmState.tail = alarm;
     alarm->prev = queuedAlarm;
     if (alarm->prev != 0) {
         alarm->prev->next = alarm;
         return;
     }
-    data_0211ed0c.tail = alarm;
-    data_0211ed0c.head = alarm;
+    gOsAlarmState.tail = alarm;
+    gOsAlarmState.head = alarm;
     OSi_SetTimer(alarm);
 }

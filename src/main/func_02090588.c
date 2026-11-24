@@ -2,7 +2,7 @@
 typedef struct { u8 p0[0x10]; u8 f10[8]; } X;
 typedef struct { u8 p0[0x1a]; u16 f1a; } G;
 typedef struct { u8 n : 4; } E;
-extern G *data_0212eea8;
+extern G *gMapControl;
 extern s32 Map_IsLoaded();
 extern E *func_0208b158();
 void func_02090588(s32 a, s32 b, u8 c)
@@ -10,14 +10,14 @@ void func_02090588(s32 a, s32 b, u8 c)
     E *e;
     s32 n;
     if (Map_IsLoaded() == 0) return;
-    e = func_0208b158((u8 *)data_0212eea8 + 0x10, a, b);
+    e = func_0208b158((u8 *)gMapControl + 0x10, a, b);
     if (e == 0) return;
     n = e->n;
     if (n == c) return;
     if (n == 0) {
-        data_0212eea8->f1a++;
+        gMapControl->f1a++;
     } else if (c == 0) {
-        data_0212eea8->f1a--;
+        gMapControl->f1a--;
     }
     e->n = c;
 }

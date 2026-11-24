@@ -27,7 +27,7 @@ extern u8 *PartyMenu_GetSelectedEntry(void *);
 extern void func_020b8920(u8 *, s32);
 extern void func_ov011_02134a6c(void *, s32);
 extern void ItemInfo_RequestRefresh(void);
-extern void func_020a2b54(s32);
+extern void Sound_PlayMenuHenseiEffect(s32);
 
 void func_ov011_02136310(u8 *a, s32 n) {
     Self *self = (Self *)a;
@@ -60,5 +60,5 @@ void func_ov011_02136310(u8 *a, s32 n) {
     self->fl &= ~0x800;
     func_ov011_02134a6c(self, n);
     ItemInfo_RequestRefresh();
-    func_020a2b54(1);
+    Sound_PlayMenuHenseiEffect(1);
 }

@@ -2,7 +2,7 @@
 typedef struct { u32 a, b; } H;
 extern const char gMenuNcPakPathFmt[];
 typedef struct { u32 f0, f4, f8, fc; } G;
-extern G data_02131cf0;
+extern G gMenuGraphicsControl;
 extern u32 func_0201d65c(void);
 extern void OS_SPrintf(char *buf, const char *fmt, u32 n);
 extern u32 FileEntry_OpenPacked(u32 a, char *buf, u32 b, u32 c);
@@ -15,7 +15,7 @@ s32 MenuGraphics_BeginResourceLoad(H *h, u32 b, u32 c)
     char buf[0x40];
     u32 r;
     OS_SPrintf(buf, gMenuNcPakPathFmt, func_0201d65c());
-    h->a = FileEntry_OpenPacked(data_02131cf0.f0, buf, b, 1);
+    h->a = FileEntry_OpenPacked(gMenuGraphicsControl.f0, buf, b, 1);
     r = FileEntry_GetSize();
     if (r == 0) {
         FileEntry_Close(h->a);

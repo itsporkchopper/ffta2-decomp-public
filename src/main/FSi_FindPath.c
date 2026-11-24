@@ -22,7 +22,7 @@ typedef struct O {
     u32 f44;
 } O;
 
-extern L data_0212094c;
+extern L gFsCurrentDirectory;
 extern P *FS_FindArchive(u8 *, u32);
 extern u32 FSi_SendCommand(O *, u32);
 
@@ -44,12 +44,12 @@ u32 FSi_FindPath(O *o, u8 *path, u32 x, u32 y)
 
     if (path[0] == '/' || path[0] == '\\') {
         l.b = 0;
-        l.a = data_0212094c.a;
+        l.a = gFsCurrentDirectory.a;
         l.d = 0;
         l.c = 0;
         path++;
     } else {
-        l = data_0212094c;
+        l = gFsCurrentDirectory;
         i = 0;
         do {
             u32 c = path[i];

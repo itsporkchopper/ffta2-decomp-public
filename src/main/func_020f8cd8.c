@@ -1,8 +1,8 @@
 #include "types.h"
-extern s32 func_020a2a14(s32);
+extern s32 Sound_FinishCommonBankLoads(s32);
 BOOL func_020f8cd8(void)
 {
-    s32 a = func_020a2a14(1);
-    s32 b = func_020a2a14(2);
+    s32 a = Sound_FinishCommonBankLoads(1);
+    s32 b = Sound_FinishCommonBankLoads(2);
     return a * b != 0;
 }

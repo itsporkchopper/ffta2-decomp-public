@@ -11,8 +11,8 @@ typedef struct {
     u32 cardLockId, defaultDmaNo, f8, fc, f10, f14;
 } G;
 
-extern G data_0212095c;
-extern u8 data_02120974[];
+extern G gFsRomState;
+extern u8 gFsRomArchive[];
 extern u8 data_0211b9a0[];
 extern u32 OS_GetLockID(void);
 extern void func_020103dc(void);
@@ -30,29 +30,29 @@ void FSi_InitRom(u32 defaultDmaNo)
 {
     H *systemInfo;
 
-    data_0212095c.defaultDmaNo = defaultDmaNo;
-    data_0212095c.cardLockId = OS_GetLockID();
-    data_0212095c.f8 = 0;
-    data_0212095c.fc = 0;
-    data_0212095c.f10 = 0;
-    data_0212095c.f14 = 0;
+    gFsRomState.defaultDmaNo = defaultDmaNo;
+    gFsRomState.cardLockId = OS_GetLockID();
+    gFsRomState.f8 = 0;
+    gFsRomState.fc = 0;
+    gFsRomState.f10 = 0;
+    gFsRomState.f14 = 0;
     func_020103dc();
-    FS_InitArchive(data_02120974);
-    FS_RegisterArchiveName(data_02120974, data_0211b9a0, 3);
+    FS_InitArchive(gFsRomArchive);
+    FS_RegisterArchiveName(gFsRomArchive, data_0211b9a0, 3);
     systemInfo = (H *)0x027ffc40;
     if (systemInfo->mode == 2) {
-        data_0212095c.f8 = -1;
-        data_0212095c.fc = 0;
-        data_0212095c.f10 = -1;
-        data_0212095c.f14 = 0;
-        FS_SetArchiveProc(data_02120974, func_0200c6d0, -1);
-        FS_LoadArchive(data_02120974, 0, 0, 0, 0, 0, func_0200c6c8, func_0200c654);
+        gFsRomState.f8 = -1;
+        gFsRomState.fc = 0;
+        gFsRomState.f10 = -1;
+        gFsRomState.f14 = 0;
+        FS_SetArchiveProc(gFsRomArchive, func_0200c6d0, -1);
+        FS_LoadArchive(gFsRomArchive, 0, 0, 0, 0, 0, func_0200c6c8, func_0200c654);
     } else {
         u32 fntOffset, fatOffset;
-        FS_SetArchiveProc(data_02120974, func_0200c65c, 0x602);
+        FS_SetArchiveProc(gFsRomArchive, func_0200c65c, 0x602);
         fntOffset = systemInfo->fntOffset;
         if (fntOffset != -1 && fntOffset != 0 && (fatOffset = systemInfo->fatOffset) != -1 && fatOffset != 0) {
-            FS_LoadArchive(data_02120974, 0, fatOffset, systemInfo->fatLength, fntOffset, systemInfo->fntLength,
+            FS_LoadArchive(gFsRomArchive, 0, fatOffset, systemInfo->fatLength, fntOffset, systemInfo->fntLength,
                           FSi_ReadRomCallback, func_0200c654);
         }
     }

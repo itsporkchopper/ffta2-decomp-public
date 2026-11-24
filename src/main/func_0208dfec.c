@@ -24,7 +24,7 @@ typedef struct { u8 p[0x20]; } Pp;
 typedef struct { Pp *p; } Gp;
 typedef struct { u8 pad[8]; u8 d[2]; u8 pad2[2]; } C12;
 
-extern u8 *data_0212eea8;
+extern u8 *gMapControl;
 extern void *func_0208dde0(OO *, void *);
 extern u8 *func_0208b158(void *, u32, u32);
 extern void func_0208de6c(void *, void *, OO *, s32);
@@ -109,7 +109,7 @@ rowcond:
     rc_.b = s.y;
     rc_.c = s.x + 0x20;
     rc_.d = s.y + s.fb * 8;
-    if (func_0208b0bc(data_0212eea8 + 0x20, &rc_) == 0) goto xnext;
+    if (func_0208b0bc(gMapControl + 0x20, &rc_) == 0) goto xnext;
     func_0208d128(l_ret, &s, 0);
     l_count = (u16)(l_count + 1);
     if (l_count == l_a->cnt) return;

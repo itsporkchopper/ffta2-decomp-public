@@ -49,7 +49,7 @@ typedef struct {
     Tab *tab;
 } Self;
 
-extern void func_020a2b54(s32);
+extern void Sound_PlayMenuHenseiEffect(s32);
 extern void func_020f1de8(s32);
 extern void func_ov011_02138abc(Self *);
 extern void func_ov011_02138ecc(Self *);
@@ -61,7 +61,7 @@ void func_ov011_02138fa0(Self *self) {
     Map *m;
     s32 w;
     u16 *p;
-    func_020a2b54(3);
+    Sound_PlayMenuHenseiEffect(3);
     t->h4 = 0;
     e = &self->tab->e[self->tab->cur];
     m = self->map;

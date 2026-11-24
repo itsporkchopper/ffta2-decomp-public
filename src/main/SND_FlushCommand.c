@@ -3,7 +3,7 @@ typedef struct N { struct N *next; u32 f[5]; } N;
 typedef struct { N *f0; u32 f4; N *f8; N *fc; N *f10; u32 f14; s32 f18; s32 f1c; u32 f20; } G;
 extern G gSndCommandState;
 extern N *gSndWaitingCommandLists[];
-extern u8 data_0211f060[];
+extern u8 gSndCommandPool[];
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern u32 SND_RecvCommandReply(u32);
@@ -30,7 +30,7 @@ u32 SND_FlushCommand(u32 flags) {
             return 1;
         }
     }
-    DC_FlushRange(data_0211f060, 0x1800);
+    DC_FlushRange(gSndCommandPool, 0x1800);
     if (PXI_SendWordByFifo(7, gSndCommandState.f8, 0) < 0) {
         if ((flags & 1) == 0) {
             OS_RestoreInterrupts(s);
@@ -41,7 +41,7 @@ u32 SND_FlushCommand(u32 flags) {
         OS_RestoreInterrupts(s);
         SND_RecvCommandReply(0);
         s = OS_DisableInterrupts();
-        DC_FlushRange(data_0211f060, 0x1800);
+        DC_FlushRange(gSndCommandPool, 0x1800);
         if (gSndCommandState.f8 == 0) {
             OS_RestoreInterrupts(s);
             return 1;

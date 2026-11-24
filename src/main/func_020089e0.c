@@ -9,7 +9,7 @@ typedef struct A {
     u32 per_lo, per_hi;
     u32 st_lo, st_hi;
 } A;
-extern struct { u32 pad; A *head; A *tail; } data_0211ed0c;
+extern struct { u32 pad; A *head; A *tail; } gOsAlarmState;
 extern u8 data_027e0000[];
 extern u64 OS_GetTick(void);
 extern void OS_DisableIrqMask(u32);
@@ -24,16 +24,16 @@ void func_020089e0(void) {
     OS_DisableIrqMask(0x10);
     ((u32 *)data_027e0000)[0xffe] |= 0x10;
     now = OS_GetTick();
-    a = data_0211ed0c.head;
+    a = gOsAlarmState.head;
     if (a == 0) return;
     if (now < *(u64 *)&a->fire_lo) {
         OSi_SetTimer(a);
         return;
     }
     n = a->next;
-    data_0211ed0c.head = n;
+    gOsAlarmState.head = n;
     if (n == 0) {
-        data_0211ed0c.tail = 0;
+        gOsAlarmState.tail = 0;
     } else {
         n->prev = 0;
     }
@@ -48,7 +48,7 @@ void func_020089e0(void) {
         a->fn = fn;
         OSi_InsertAlarm(a, 0);
     }
-    if (data_0211ed0c.head != 0) {
-        OSi_SetTimer(data_0211ed0c.head);
+    if (gOsAlarmState.head != 0) {
+        OSi_SetTimer(gOsAlarmState.head);
     }
 }

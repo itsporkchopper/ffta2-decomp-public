@@ -19,9 +19,9 @@ extern void func_02096050(void);
 extern s32 EventAudio_IsStreamActive(void);
 extern void AudioStream_FadeVolumePercent(u32 a, u32 b);
 extern s32 AudioStream_GetVolumePercent(void);
-extern void func_02020b00(void);
-extern s32 func_02020ae4(void);
-extern void func_02020b14(void);
+extern void AudioStream_RequestDrain(void);
+extern s32 AudioStream_IsDrainComplete(void);
+extern void AudioStream_Stop(void);
 extern s32 func_02089b4c(T *t);
 extern void func_02093b84(u32 a);
 extern void func_02093acc(u32 a);
@@ -61,12 +61,12 @@ s32 func_02089bcc(T *t)
             if (AudioStream_GetVolumePercent() == 0) break;
             t->f0c(1);
         }
-        func_02020b00();
+        AudioStream_RequestDrain();
         for (;;) {
-            if (func_02020ae4() != 0) break;
+            if (AudioStream_IsDrainComplete() != 0) break;
             t->f0c(1);
         }
-        func_02020b14();
+        AudioStream_Stop();
     }
     t->f0c(1);
     r = func_02089b4c(t);

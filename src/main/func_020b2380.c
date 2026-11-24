@@ -42,7 +42,7 @@ typedef struct O {
 
 typedef struct { u32 a, b, c; } V3;
 
-extern u32 data_02126000;
+extern u32 gFrameCounter;
 extern const s16 data_02114774[];
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern s32 UiObj_CallHandler(O *o, V3 *v);
@@ -64,7 +64,7 @@ s32 func_020b2380(O *o)
     e = 0;
     ok = 1;
     if (o->slots[s].on != 0) {
-        e = data_02126000 - o->f5c;
+        e = gFrameCounter - o->f5c;
         if (o->f58 > e) {
             o->f60 = 0x1000;
             ok = 0;

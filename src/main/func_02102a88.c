@@ -3,7 +3,7 @@ typedef struct { s16 h0, h2; u8 b4, b5, b6, b7, b8, b9, ba; u8 bb, bc, bd; u16 h
 typedef struct { u8 n; u8 pad[3]; R *p; } L;
 typedef struct { u32 w; u16 h4; u16 h6; } T;
 typedef struct { u32 f0, f4, f8, fc; s8 f10; } G;
-extern G data_02131cf0;
+extern G gMenuGraphicsControl;
 extern T gSubOamBuffer[];
 extern u32 Oam_PackShapeAndSize(u32 a, u32 b);
 extern u32 func_02086644(u32 a, u32 b, u32 c, u32 d);
@@ -17,7 +17,7 @@ u32 func_02102a88(s8 a, L *l, u8 dx, u8 dy, u32 a5, u32 a6, s32 a7, u32 a8)
     R *r;
     u32 v, c, type, hh;
     if (a < 0) {
-        a = data_02131cf0.f10;
+        a = gMenuGraphicsControl.f10;
     }
     tab = &gSubOamBuffer[a];
     goto cond;

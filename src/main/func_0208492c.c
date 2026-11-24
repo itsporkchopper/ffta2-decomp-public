@@ -2,7 +2,7 @@
 typedef struct { u16 v; u8 pad[30]; } E;
 extern u8 gMsgGroups[];
 extern u16 data_0211a238[];
-extern E data_0212e4ec[];
+extern E gMsgGroupBaseMessageIds[];
 extern void func_02084898(void);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MsgGroup_Unload();
@@ -16,7 +16,7 @@ void func_0208492c(void)
     i = 0;
     goto cond;
 body:
-    data_0212e4ec[i].v = data_0211a238[i];
+    gMsgGroupBaseMessageIds[i].v = data_0211a238[i];
     i++;
 cond:
     if (i < 0x2f) goto body;

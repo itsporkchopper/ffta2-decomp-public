@@ -2,7 +2,7 @@
 typedef struct { s32 x, y, z; } Vec;
 typedef struct { s32 m[16]; } M44;
 extern s16 data_02114774[];
-extern u8 data_02131bec[];
+extern u8 gDualScreen3DRenderState[];
 extern void MTX_RotX44_(M44 *, s32, s32);
 extern void MTX_RotY44_(M44 *, s32, s32);
 extern void MTX_RotZ44_(M44 *, s32, s32);
@@ -27,10 +27,10 @@ void func_020f999c(Vec s, Vec r, Vec t)
     c = ((s32)(u16)z >> 4) * 2;
     cs = data_02114774[c + 1]; sn = data_02114774[c];
     MTX_RotZ44_(&mz, sn, cs);
-    MTX_Identity44_(data_02131bec);
-    MTX_TransApply44(data_02131bec, data_02131bec, s.x, s.y, s.z);
-    MTX_Concat44(&mx, data_02131bec, data_02131bec);
-    MTX_Concat44(&my, data_02131bec, data_02131bec);
-    MTX_Concat44(&mz, data_02131bec, data_02131bec);
-    { u8 *p = data_02131bec; MTX_ScaleApply44(p, p, t.x, t.y, t.z); }
+    MTX_Identity44_(gDualScreen3DRenderState);
+    MTX_TransApply44(gDualScreen3DRenderState, gDualScreen3DRenderState, s.x, s.y, s.z);
+    MTX_Concat44(&mx, gDualScreen3DRenderState, gDualScreen3DRenderState);
+    MTX_Concat44(&my, gDualScreen3DRenderState, gDualScreen3DRenderState);
+    MTX_Concat44(&mz, gDualScreen3DRenderState, gDualScreen3DRenderState);
+    { u8 *p = gDualScreen3DRenderState; MTX_ScaleApply44(p, p, t.x, t.y, t.z); }
 }

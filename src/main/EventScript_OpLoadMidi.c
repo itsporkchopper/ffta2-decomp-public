@@ -1,7 +1,7 @@
 #include "types.h"
 extern s32 EventAudio_GetPlayer(u32);
 extern u8 *func_020bcb88(void);
-extern void func_020a2a64(u32);
+extern void Sound_UnloadCommonBanks(u32);
 extern s32 EventAudio_LoadMidi(u32);
 extern void EventAudio_SetPlayer(u32, s32);
 extern void func_02091b60(u32);
@@ -15,7 +15,7 @@ s32 EventScript_OpLoadMidi(u32 *o, u32 p)
     g = func_020bcb88();
     if (r4 != 0) return 0x10;
     if (p == 0xff) p = g[0xe];
-    if (p == 0x11) func_020a2a64(7);
+    if (p == 0x11) Sound_UnloadCommonBanks(7);
     t = EventAudio_LoadMidi(p);
     if (t == 0) return 0x10;
     o[2] = 0;

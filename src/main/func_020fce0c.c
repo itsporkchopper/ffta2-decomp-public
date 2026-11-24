@@ -16,7 +16,7 @@ extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b2574(void *o, void *t);
 extern void UiObj_SetVisible(void *o, s32 a);
 extern void func_020fcdd0(O *o);
-extern void func_020a2b30(s32 a);
+extern void Sound_PlayMenuExtEffect(s32 a);
 extern void UiObj_ShowTree(O *o);
 extern void UiObj_HideTree(O *o);
 extern void ResourceLoad_RequestDestroy(u32 a);
@@ -65,7 +65,7 @@ s32 func_020fce0c(O *o, M *m)
     case 8:
         if (((Fl *)&o->fa8)->b7) {
             if (((Fl *)&o->fa8)->b8 == 0) break;
-            func_020a2b30(o->fb4 != 0 ? 0x16 : 0x17);
+            Sound_PlayMenuExtEffect(o->fb4 != 0 ? 0x16 : 0x17);
             UiObj_ShowTree(o);
             o->fa8 &= ~0x80;
         }

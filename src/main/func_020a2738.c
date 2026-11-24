@@ -2,7 +2,7 @@
 typedef struct { u32 pad[2]; u32 f8, fc; } N;
 typedef struct { u32 pad[2]; u32 f8, fc; } R;
 extern struct { N *a; N *b; } data_0212f048;
-extern u8 data_0212f054[];
+extern u8 gHeapEntryPools[];
 extern N *func_02086304(N *, u32);
 extern R *Pool_AllocEntryThunk(void *, u32, u32);
 extern void func_0208632c(R *, void *, void *);
@@ -15,11 +15,11 @@ u32 func_020a2738(N *p) {
     if (e == 0) {
         return 0;
     }
-    r = Pool_AllocEntryThunk(data_0212f054, 6, 0x14);
+    r = Pool_AllocEntryThunk(gHeapEntryPools, 6, 0x14);
     r->f8 = e->f8;
     r->fc = e->fc;
-    func_0208632c(r, &g->f8, data_0212f054);
+    func_0208632c(r, &g->f8, gHeapEntryPools);
     DList_Remove(e, &g->fc);
-    func_020861ac(data_0212f054, e);
+    func_020861ac(gHeapEntryPools, e);
     return 1;
 }

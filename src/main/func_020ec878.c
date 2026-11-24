@@ -4,23 +4,23 @@ typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 extern G data_02131b50;
 extern const char data_0211e380[];
 extern s32 func_020a2aac(s32);
-extern void func_020a2a64(s32);
+extern void Sound_UnloadCommonBanks(s32);
 extern void func_020a2a08(s32);
-extern s32 func_020a2a14(s32);
+extern s32 Sound_FinishCommonBankLoads(s32);
 extern u32 EventAudio_GetSoundEffectArchiveIndex(void);
-extern u32 func_0204222c(u32, const char *, u32, u32);
-extern s32 func_02042268(u32);
+extern u32 SndPlayer_LoadPackedArchive(u32, const char *, u32, u32);
+extern s32 SndPlayer_FinishArchiveLoad(u32);
 void func_020ec878(T *t)
 {
     s32 r4 = func_020a2aac(2);
     u32 h;
-    if (r4 != 0) func_020a2a64(2);
-    h = func_0204222c(EventAudio_GetSoundEffectArchiveIndex(), data_0211e380, 0x29, 1);
+    if (r4 != 0) Sound_UnloadCommonBanks(2);
+    h = SndPlayer_LoadPackedArchive(EventAudio_GetSoundEffectArchiveIndex(), data_0211e380, 0x29, 1);
     goto c1;
 b1:
     t->f0c(1);
 c1:
-    if (func_02042268(h) == 0) goto b1;
+    if (SndPlayer_FinishArchiveLoad(h) == 0) goto b1;
     data_02131b50.f4 = h;
     goto c2;
 b2:
@@ -33,7 +33,7 @@ c2:
 b3:
         t->f0c(1);
 c3:
-        if (func_020a2a14(2) == 0) goto b3;
+        if (Sound_FinishCommonBankLoads(2) == 0) goto b3;
     }
     data_02131b50.f8 = 0;
 }

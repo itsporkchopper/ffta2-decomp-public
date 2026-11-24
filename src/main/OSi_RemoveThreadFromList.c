@@ -5,19 +5,19 @@ typedef struct T {
     struct T *next;
 } T;
 
-extern struct { u8 pad[0x2c]; T *head; } data_0211e9a4;
+extern struct { u8 pad[0x2c]; T *head; } gOsThreadState;
 
 void OSi_RemoveThreadFromList(T *t)
 {
     T *prev = 0;
-    T *c = data_0211e9a4.head;
+    T *c = gOsThreadState.head;
 
     while (c != 0 && c != t) {
         prev = c;
         c = c->next;
     }
     if (prev == 0) {
-        data_0211e9a4.head = t->next;
+        gOsThreadState.head = t->next;
     } else {
         prev->next = t->next;
     }

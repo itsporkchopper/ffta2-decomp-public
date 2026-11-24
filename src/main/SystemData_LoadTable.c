@@ -3,7 +3,7 @@ typedef struct { u32 v; u32 pad; } P;
 typedef struct { u8 p[0x10]; u32 f10; } R;
 extern P gSystemDataTables[];
 extern P gSystemDataPendingRequests[];
-extern u32 data_02131444;
+extern u32 gSystemDataArchiveIndex;
 extern u8 gSystemDataPakPath[];
 extern R *func_020a4004(u32 a, u8 *b, u32 c, s32 d, s32 e, s32 f);
 void SystemData_LoadTable(u32 idx, s32 a)
@@ -14,7 +14,7 @@ void SystemData_LoadTable(u32 idx, s32 a)
     if (n > 0x2d) n = 0x2d;
     if (gSystemDataTables[n].v != 0 || gSystemDataPendingRequests[n].v != 0) return;
     t = a;
-    g = data_02131444;
+    g = gSystemDataArchiveIndex;
     if (t == -1) {
         switch (n) {
         case 8: case 9: case 10: case 11:

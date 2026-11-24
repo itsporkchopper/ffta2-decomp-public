@@ -10,17 +10,17 @@ extern void func_020a0e74(s32 a);
 extern void func_020838e4(s32 a);
 extern void func_02088410(s32 a);
 extern void StaffRoll_LoadResources(void);
-extern void func_020a2a64(s32 a);
+extern void Sound_UnloadCommonBanks(s32 a);
 extern s32 func_020885bc(void);
 extern void func_02026454(void);
 extern void func_02088ebc(s32 a);
 extern u32 EventAudio_LoadMidi(s32 a);
-extern s32 func_02042268(u32 a);
+extern s32 SndPlayer_FinishArchiveLoad(u32 a);
 extern void StaffRoll_CreateWindow(void);
 extern s32 StaffRoll_IsWindowDone(void);
-extern void func_020423a0(void *a);
+extern void SndPlayer_UnloadArchive(void *a);
 extern void func_020a2a08(s32 a);
-extern s32 func_020a2a14(s32 a);
+extern s32 Sound_FinishCommonBankLoads(s32 a);
 extern void func_02089188(void);
 extern void func_02026e88(void);
 extern void func_02083d20(void);
@@ -40,7 +40,7 @@ void StaffRoll_StateStep(Self *self)
         func_020838e4(10);
         func_02088410(10);
         StaffRoll_LoadResources();
-        func_020a2a64(7);
+        Sound_UnloadCommonBanks(7);
         self->state = 4;
         break;
     case 4:
@@ -51,7 +51,7 @@ void StaffRoll_StateStep(Self *self)
         self->state = 5;
         break;
     case 5:
-        if (func_02042268((u32)g->a) == 0) return;
+        if (SndPlayer_FinishArchiveLoad((u32)g->a) == 0) return;
         StaffRoll_CreateWindow();
         self->state = 6;
         break;
@@ -60,13 +60,13 @@ void StaffRoll_StateStep(Self *self)
         break;
     case 7:
         if (g->a->f != 0) return;
-        func_020423a0(g->a);
+        SndPlayer_UnloadArchive(g->a);
         g->a = 0;
         func_020a2a08(5);
         self->state = 8;
         break;
     case 8:
-        if (func_020a2a14(5) == 0) return;
+        if (Sound_FinishCommonBankLoads(5) == 0) return;
         func_02089188();
         func_02026e88();
         func_02083d20();

@@ -1,6 +1,6 @@
 #include "types.h"
-extern void *data_0212eea8;
+extern void *gMapControl;
 BOOL func_0208f0d4(void)
 {
-    return data_0212eea8 == 0;
+    return gMapControl == 0;
 }

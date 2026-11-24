@@ -380,11 +380,11 @@ src/main/G3X_SetHOffset.c:
     complete
     .text       start:0x0200513c end:0x0200514c
 
-src/main/func_02006b18.c:
+src/main/OSi_FreeCardBus.c:
     complete
     .text       start:0x02006b18 end:0x02006b30
 
-src/main/func_02006b30.c:
+src/main/OS_ReadOwnerOfLockWord.c:
     complete
     .text       start:0x02006b30 end:0x02006b38
 
@@ -484,7 +484,7 @@ src/main/VEC_Mag.c:
     complete
     .text       start:0x02002e24 end:0x02002e84
 
-src/main/func_0200645c.c:
+src/main/OS_WaitIrq.c:
     complete
     .text       start:0x0200645c end:0x020064d0
 
@@ -580,39 +580,39 @@ src/main/GX_EndLoadClearImage.c:
     complete
     .text       start:0x020063d8 end:0x0200641c
 
-src/main/func_0200655c.c:
+src/main/OSi_IrqDma0.c:
     complete
     .text       start:0x0200655c end:0x0200656c
 
-src/main/func_0200656c.c:
+src/main/OSi_IrqDma1.c:
     complete
     .text       start:0x0200656c end:0x0200657c
 
-src/main/func_0200657c.c:
+src/main/OSi_IrqDma2.c:
     complete
     .text       start:0x0200657c end:0x0200658c
 
-src/main/func_0200658c.c:
+src/main/OSi_IrqDma3.c:
     complete
     .text       start:0x0200658c end:0x0200659c
 
-src/main/func_0200659c.c:
+src/main/OSi_IrqTimer0.c:
     complete
     .text       start:0x0200659c end:0x020065ac
 
-src/main/func_020065ac.c:
+src/main/OSi_IrqTimer1.c:
     complete
     .text       start:0x020065ac end:0x020065bc
 
-src/main/func_020065bc.c:
+src/main/OSi_IrqTimer2.c:
     complete
     .text       start:0x020065bc end:0x020065cc
 
-src/main/func_020065cc.c:
+src/main/OSi_IrqTimer3.c:
     complete
     .text       start:0x020065cc end:0x020065dc
 
-src/main/func_020065dc.c:
+src/main/OS_InitIrqTable.c:
     complete
     .text       start:0x020065dc end:0x020065f4
 
@@ -760,51 +760,51 @@ src/main/OS_WakeupThread.c:
     complete
     .text       start:0x02007324 end:0x0200738c
 
-src/main/func_0200695c.c:
+src/main/OSi_DoUnlockByWord.c:
     complete
     .text       start:0x0200695c end:0x020069d0
 
-src/main/func_020069e0.c:
+src/main/OSi_DoTryLockByWord.c:
     complete
     .text       start:0x020069e0 end:0x02006a4c
 
-src/main/func_02006900.c:
+src/main/OSi_DoLockByWord.c:
     complete
     .text       start:0x02006900 end:0x0200694c
 
-src/main/func_0200694c.c:
+src/main/OS_LockByWord.c:
     complete
     .text       start:0x0200694c end:0x0200695c
 
-src/main/func_020069d0.c:
+src/main/OS_UnlockByWord.c:
     complete
     .text       start:0x020069d0 end:0x020069e0
 
-src/main/func_02006a4c.c:
+src/main/OS_UnlockCartridge.c:
     complete
     .text       start:0x02006a4c end:0x02006a6c
 
-src/main/func_02006a78.c:
+src/main/OS_TryLockCartridge.c:
     complete
     .text       start:0x02006a78 end:0x02006a98
 
-src/main/func_02006a98.c:
+src/main/OSi_AllocateCartridgeBus.c:
     complete
     .text       start:0x02006a98 end:0x02006ab0
 
-src/main/func_02006ab0.c:
+src/main/OSi_FreeCartridgeBus.c:
     complete
     .text       start:0x02006ab0 end:0x02006ac8
 
-src/main/func_02006b00.c:
+src/main/OSi_AllocateCardBus.c:
     complete
     .text       start:0x02006b00 end:0x02006b18
 
-src/main/func_02006ac8.c:
+src/main/OS_LockCard.c:
     complete
     .text       start:0x02006ac8 end:0x02006ae4
 
-src/main/func_02006ae4.c:
+src/main/OS_UnlockCard.c:
     complete
     .text       start:0x02006ae4 end:0x02006b00
 
@@ -932,23 +932,23 @@ src/main/func_0200353c.c:
     complete
     .text       start:0x0200353c end:0x02003584
 
-src/main/func_02007bf4.c:
+src/main/OS_Init.c:
     complete
     .text       start:0x02007bf4 end:0x02007c3c
 
-src/main/func_02007c3c.c:
+src/main/OS_InitArena.c:
     complete
     .text       start:0x02007c3c end:0x02007d40
 
-src/main/func_02007d40.c:
+src/main/OS_InitArenaEx.c:
     complete
     .text       start:0x02007d40 end:0x02007dac
 
-src/main/func_02007dac.c:
+src/main/OS_GetArenaHi.c:
     complete
     .text       start:0x02007dac end:0x02007dc0
 
-src/main/func_02007dc0.c:
+src/main/OS_GetArenaLo.c:
     complete
     .text       start:0x02007dc0 end:0x02007dd4
 
@@ -964,7 +964,7 @@ src/main/func_02008ad0.c:
     complete
     .text       start:0x02008ad0 end:0x02008b18
 
-src/main/func_02008ba8.c:
+src/main/OS_WaitVBlankIntr.c:
     complete
     .text       start:0x02008ba8 end:0x02008bc4
 
@@ -1012,15 +1012,15 @@ src/main/OS_SetArenaLo.c:
     complete
     .text       start:0x02007f74 end:0x02007f88
 
-src/main/func_02007f88.c:
+src/main/OS_DisableMainExArena.c:
     complete
     .text       start:0x02007f88 end:0x02007f9c
 
-src/main/func_02007f9c.c:
+src/main/OsHeap_AddListFront.c:
     complete
     .text       start:0x02007f9c end:0x02007fb8
 
-src/main/func_02007fb8.c:
+src/main/OsHeap_ExtractCell.c:
     complete
     .text       start:0x02007fb8 end:0x02007fe0
 
@@ -1036,15 +1036,15 @@ src/main/OSi_SetTimer.c:
     complete
     .text       start:0x020086d4 end:0x02008760
 
-src/main/func_020081c0.c:
+src/main/OS_CreateHeap.c:
     complete
     .text       start:0x020081c0 end:0x02008258
 
-src/main/func_02008258.c:
+src/main/OS_GetTotalFreeSize.c:
     complete
     .text       start:0x02008258 end:0x020082bc
 
-src/main/func_020080e8.c:
+src/main/OS_SetCurrentHeap.c:
     complete
     .text       start:0x020080e8 end:0x02008118
 
@@ -1060,7 +1060,7 @@ src/main/OS_CancelAlarm.c:
     complete
     .text       start:0x02008948 end:0x020089d0
 
-src/main/func_02008118.c:
+src/main/OS_InitAlloc.c:
     complete
     .text       start:0x02008118 end:0x020081c0
 
@@ -1068,7 +1068,7 @@ src/main/MTX_Concat44.c:
     complete
     .text       start:0x020021a8 end:0x0200280c
 
-src/main/func_02007fe0.c:
+src/main/OS_AllocFromHeap.c:
     complete
     .text       start:0x02007fe0 end:0x020080e8
 
@@ -3104,7 +3104,7 @@ src/main/FileEntry_HasFreeSlot.c:
     complete
     .text       start:0x0201fa04 end:0x0201fa3c
 
-src/main/func_02020b14.c:
+src/main/AudioStream_Stop.c:
     complete
     .text       start:0x02020b14 end:0x02020b68
 
@@ -3140,11 +3140,11 @@ src/main/AudioStream_IsActive.c:
     complete
     .text       start:0x02020f74 end:0x02020f90
 
-src/main/func_02020f90.c:
+src/main/AudioStream_RequestPause.c:
     complete
     .text       start:0x02020f90 end:0x02020fac
 
-src/main/func_02020fac.c:
+src/main/AudioStream_ProcessPause.c:
     complete
     .text       start:0x02020fac end:0x02021018
 
@@ -3152,11 +3152,11 @@ src/main/FileEntry_Alloc.c:
     complete
     .text       start:0x0201fc38 end:0x0201fce4
 
-src/main/func_02021018.c:
+src/main/AudioStream_IsPaused.c:
     complete
     .text       start:0x02021018 end:0x02021034
 
-src/main/func_02021034.c:
+src/main/AudioStream_Resume.c:
     complete
     .text       start:0x02021034 end:0x0202107c
 
@@ -3256,7 +3256,7 @@ src/main/func_02020070.c:
     complete
     .text       start:0x02020070 end:0x02020080
 
-src/main/func_020201c0.c:
+src/main/AudioStream_ResetImaStates.c:
     complete
     .text       start:0x020201c0 end:0x020201e8
 
@@ -3264,7 +3264,7 @@ src/main/func_02023b74.c:
     complete
     .text       start:0x02023b74 end:0x02023be0
 
-src/main/func_02020154.c:
+src/main/AudioStream_DecodeStereoImaChunk.c:
     complete
     .text       start:0x02020154 end:0x020201c0
 
@@ -3308,15 +3308,15 @@ src/main/func_02021490.c:
     complete
     .text       start:0x02021490 end:0x020215f4
 
-src/main/func_02020080.c:
+src/main/AudioStream_DecodeImaSamples.c:
     complete
     .text       start:0x02020080 end:0x02020154
 
-src/main/func_020207b4.c:
+src/main/AudioStream_OnBufferAlarm.c:
     complete
     .text       start:0x020207b4 end:0x020207d0
 
-src/main/func_020207d0.c:
+src/main/AudioStream_AllocBuffers.c:
     complete
     .text       start:0x020207d0 end:0x02020818
 
@@ -3344,7 +3344,7 @@ src/main/func_02021668.c:
     complete
     .text       start:0x02021668 end:0x020217f8
 
-src/main/func_020201e8.c:
+src/main/AudioStream_ReadDecodeChunk.c:
     complete
     .text       start:0x020201e8 end:0x02020288
 
@@ -3388,11 +3388,11 @@ src/main/func_02021a78.c:
     complete
     .text       start:0x02021a78 end:0x02021af4
 
-src/main/func_020208d8.c:
+src/main/AudioStream_WakeThread.c:
     complete
     .text       start:0x020208d8 end:0x02020900
 
-src/main/func_02020900.c:
+src/main/AudioStream_YieldToThread.c:
     complete
     .text       start:0x02020900 end:0x02020928
 
@@ -3476,11 +3476,11 @@ src/main/func_02022f40.c:
     complete
     .text       start:0x02022f40 end:0x02022fac
 
-src/main/func_02020928.c:
+src/main/AudioStream_StopAndCloseFile.c:
     complete
     .text       start:0x02020928 end:0x02020984
 
-src/main/func_02020818.c:
+src/main/AudioStream_Init.c:
     complete
     .text       start:0x02020818 end:0x020208d8
 
@@ -3520,11 +3520,11 @@ src/main/func_02023188.c:
     complete
     .text       start:0x02023188 end:0x02023200
 
-src/main/func_02020ae4.c:
+src/main/AudioStream_IsDrainComplete.c:
     complete
     .text       start:0x02020ae4 end:0x02020b00
 
-src/main/func_02020b00.c:
+src/main/AudioStream_RequestDrain.c:
     complete
     .text       start:0x02020b00 end:0x02020b14
 
@@ -3540,7 +3540,7 @@ src/main/func_02023260.c:
     complete
     .text       start:0x02023260 end:0x020232b8
 
-src/main/func_02020984.c:
+src/main/AudioStream_ReadHeader.c:
     complete
     .text       start:0x02020984 end:0x02020ae4
 
@@ -3548,7 +3548,7 @@ src/main/func_020236b4.c:
     complete
     .text       start:0x020236b4 end:0x020237f0
 
-src/main/func_02020b68.c:
+src/main/AudioStream_PlayFile.c:
     complete
     .text       start:0x02020b68 end:0x02020d9c
 
@@ -3640,11 +3640,11 @@ src/main/func_0202443c.c:
     complete
     .text       start:0x0202443c end:0x020246e4
 
-src/main/func_02020288.c:
+src/main/AudioStream_RefillBuffer.c:
     complete
     .text       start:0x02020288 end:0x02020760
 
-src/main/func_02020760.c:
+src/main/AudioStream_ThreadMain.c:
     complete
     .text       start:0x02020760 end:0x020207b4
 
@@ -5128,7 +5128,7 @@ src/main/SpriteAnim_QueueTextureUploads.c:
     complete
     .text       start:0x0203eb80 end:0x0203ebc8
 
-src/main/func_02042058.c:
+src/main/SndPlayer_ResetVolume.c:
     complete
     .text       start:0x02042058 end:0x02042080
 
@@ -5208,7 +5208,7 @@ src/main/func_02043f20.c:
     complete
     .text       start:0x02043f20 end:0x02043f70
 
-src/main/func_02041fa4.c:
+src/main/SndPlayer_UpdateSystem.c:
     complete
     .text       start:0x02041fa4 end:0x02042058
 
@@ -5236,7 +5236,7 @@ src/main/ScriptVm_Destroy.c:
     complete
     .text       start:0x0203a800 end:0x0203a838
 
-src/main/func_02042080.c:
+src/main/SndPlayer_LoadFileEntry.c:
     complete
     .text       start:0x02042080 end:0x020421f4
 
@@ -5300,19 +5300,19 @@ src/main/func_0203ed18.c:
     complete
     .text       start:0x0203ed18 end:0x0203ed50
 
-src/main/func_020421f4.c:
+src/main/SndPlayer_LoadArchive.c:
     complete
     .text       start:0x020421f4 end:0x0204222c
 
-src/main/func_0204222c.c:
+src/main/SndPlayer_LoadPackedArchive.c:
     complete
     .text       start:0x0204222c end:0x02042268
 
-src/main/func_02042268.c:
+src/main/SndPlayer_FinishArchiveLoad.c:
     complete
     .text       start:0x02042268 end:0x020422c4
 
-src/main/func_02042350.c:
+src/main/SndPlayer_StopOwnedSequences.c:
     complete
     .text       start:0x02042350 end:0x020423a0
 
@@ -5320,11 +5320,11 @@ src/main/SpriteAnim_SetPaletteUpdatesEnabled.c:
     complete
     .text       start:0x0203edc8 end:0x0203edf0
 
-src/main/func_020422c4.c:
+src/main/SndPlayer_SelectSequencePlayer.c:
     complete
     .text       start:0x020422c4 end:0x02042350
 
-src/main/func_020423a0.c:
+src/main/SndPlayer_UnloadArchive.c:
     complete
     .text       start:0x020423a0 end:0x02042460
 
@@ -5336,7 +5336,7 @@ src/main/SndPlayer_FadeVolume.c:
     complete
     .text       start:0x02042534 end:0x02042588
 
-src/main/func_02042588.c:
+src/main/SndPlayer_Stop.c:
     complete
     .text       start:0x02042588 end:0x020425a8
 
@@ -5356,7 +5356,7 @@ src/main/func_02043c08.c:
     complete
     .text       start:0x02043c08 end:0x02043c68
 
-src/main/func_020424ec.c:
+src/main/SndPlayer_LoadArchiveAuto.c:
     complete
     .text       start:0x020424ec end:0x02042534
 
@@ -5388,7 +5388,7 @@ src/main/func_0203d9bc.c:
     complete
     .text       start:0x0203d9bc end:0x0203d9dc
 
-src/main/func_020425c8.c:
+src/main/SndPlayer_CopyArchiveView.c:
     complete
     .text       start:0x020425c8 end:0x02042630
 
@@ -5396,7 +5396,7 @@ src/main/func_0203d9dc.c:
     complete
     .text       start:0x0203d9dc end:0x0203d9f8
 
-src/main/func_02042630.c:
+src/main/SndPlayer_ReleaseArchiveView.c:
     complete
     .text       start:0x02042630 end:0x0204263c
 
@@ -5680,7 +5680,7 @@ src/main/func_02041e74.c:
     complete
     .text       start:0x02041e74 end:0x02041e88
 
-src/main/func_020425a8.c:
+src/main/SndPlayer_FadeOutAndStop.c:
     complete
     .text       start:0x020425a8 end:0x020425c8
 
@@ -13384,11 +13384,11 @@ src/main/func_020a287c.c:
     complete
     .text       start:0x020a287c end:0x020a28c8
 
-src/main/func_020a28c8.c:
+src/main/Sound_LoadCommonArchive.c:
     complete
     .text       start:0x020a28c8 end:0x020a2918
 
-src/main/func_020a2918.c:
+src/main/Sound_LoadCommonBanks.c:
     complete
     .text       start:0x020a2918 end:0x020a2a08
 
@@ -13396,11 +13396,11 @@ src/main/func_020a2a08.c:
     complete
     .text       start:0x020a2a08 end:0x020a2a14
 
-src/main/func_020a2a14.c:
+src/main/Sound_FinishCommonBankLoads.c:
     complete
     .text       start:0x020a2a14 end:0x020a2a64
 
-src/main/func_020a2a64.c:
+src/main/Sound_UnloadCommonBanks.c:
     complete
     .text       start:0x020a2a64 end:0x020a2aac
 
@@ -13428,19 +13428,19 @@ src/main/Sound_PlayBattleEffect.c:
     complete
     .text       start:0x020a2b0c end:0x020a2b30
 
-src/main/func_020a2b30.c:
+src/main/Sound_PlayMenuExtEffect.c:
     complete
     .text       start:0x020a2b30 end:0x020a2b54
 
-src/main/func_020a2b54.c:
+src/main/Sound_PlayMenuHenseiEffect.c:
     complete
     .text       start:0x020a2b54 end:0x020a2b78
 
-src/main/func_020a2b78.c:
+src/main/Sound_SetMenuEffectVolumePercent.c:
     complete
     .text       start:0x020a2b78 end:0x020a2ba0
 
-src/main/func_020a2ba0.c:
+src/main/Sound_SetBattleEffectVolumePercent.c:
     complete
     .text       start:0x020a2ba0 end:0x020a2bc8
 
@@ -21710,11 +21710,11 @@ src/main/MTX_Concat22.c:
     complete
     .text       start:0x02000c9c end:0x02000d4c
 
-src/main/func_020067f8.c:
+src/main/OS_SetIrqStackWarningOffset.c:
     complete
     .text       start:0x020067f8 end:0x02006834
 
-src/main/func_020067c4.c:
+src/main/OS_SetIrqStackChecker.c:
     complete
     .text       start:0x020067c4 end:0x020067f8
 
@@ -23677,7 +23677,7 @@ src/main/func_020459b0.c:
     complete
     .text       start:0x020459b0 end:0x020459ec
 
-src/main/func_02006834.c:
+src/main/OS_InitLock.c:
     complete
     .text       start:0x02006834 end:0x02006900
 
@@ -23959,7 +23959,7 @@ src/main/func_0210899c.c:
 src/main/func_0207bbfc.c:
     complete
     .text       start:0x0207bbfc end:0x0207c0b4
-src/main/func_02041e88.c:
+src/main/SndPlayer_InitSystem.c:
     complete
     .text       start:0x02041e88 end:0x02041fa4
 
@@ -24555,7 +24555,7 @@ src/main/GX_SendFifo64B.s:
     complete
     .text       start:0x02006440 end:0x0200645c
 
-src/main/func_02006a6c.s:
+src/main/OS_UnlockCartridgeAlias.s:
     complete
     .text       start:0x02006a6c end:0x02006a78
 
@@ -24567,23 +24567,23 @@ src/main/OS_ReleaseLockID.s:
     complete
     .text       start:0x02006ba0 end:0x02006be8
 
-src/main/func_0200762c.s:
+src/main/OS_InitContext.s:
     complete
     .text       start:0x0200762c end:0x020076b0
 
-src/main/func_020076b0.s:
+src/main/OS_SaveContext.s:
     complete
     .text       start:0x020076b0 end:0x020076fc
 
-src/main/func_020076fc.s:
+src/main/OS_LoadContext.s:
     complete
     .text       start:0x020076fc end:0x02007740
 
-src/main/func_02007ad8.s:
+src/main/DC_InvalidateAll.s:
     complete
     .text       start:0x02007ad8 end:0x02007ae4
 
-src/main/func_02007ae4.s:
+src/main/DC_StoreAll.s:
     complete
     .text       start:0x02007ae4 end:0x02007b10
 
@@ -24603,11 +24603,11 @@ src/main/DC_FlushRange.s:
     complete
     .text       start:0x02007b7c end:0x02007ba0
 
-src/main/func_02007bac.s:
+src/main/IC_InvalidateAll.s:
     complete
     .text       start:0x02007bac end:0x02007bb8
 
-src/main/func_02007bb8.s:
+src/main/IC_InvalidateRange.s:
     complete
     .text       start:0x02007bb8 end:0x02007bd4
 
@@ -24615,27 +24615,27 @@ src/main/func_02007bd4.s:
     complete
     .text       start:0x02007bd4 end:0x02007bf4
 
-src/main/func_020082bc.s:
+src/main/OS_GetDTCMAddress.s:
     complete
     .text       start:0x020082bc end:0x020082d0
 
-src/main/func_020082d0.s:
+src/main/OS_EnableProtectionUnit.s:
     complete
     .text       start:0x020082d0 end:0x020082e0
 
-src/main/func_020082e0.s:
+src/main/OS_DisableProtectionUnit.s:
     complete
     .text       start:0x020082e0 end:0x020082f0
 
-src/main/func_020082f0.s:
+src/main/OS_SetDPermissionsForProtectionRegion.s:
     complete
     .text       start:0x020082f0 end:0x02008304
 
-src/main/func_02008304.s:
+src/main/OS_SetProtectionRegion1.s:
     complete
     .text       start:0x02008304 end:0x0200830c
 
-src/main/func_0200830c.s:
+src/main/OS_SetProtectionRegion2.s:
     complete
     .text       start:0x0200830c end:0x02008314
 
@@ -24659,7 +24659,7 @@ src/main/OSi_AlarmHandler.s:
     complete
     .text       start:0x020089d0 end:0x020089e0
 
-src/main/func_02008b18.s:
+src/main/OS_EnableInterrupts.s:
     complete
     .text       start:0x02008b18 end:0x02008b2c
 
@@ -24671,19 +24671,19 @@ src/main/OS_RestoreInterrupts.s:
     complete
     .text       start:0x02008b40 end:0x02008b58
 
-src/main/func_02008b58.s:
+src/main/OS_DisableInterrupts_IrqAndFiq.s:
     complete
     .text       start:0x02008b58 end:0x02008b6c
 
-src/main/func_02008b6c.s:
+src/main/OS_RestoreInterrupts_IrqAndFiq.s:
     complete
     .text       start:0x02008b6c end:0x02008b84
 
-src/main/func_02008b84.s:
+src/main/OS_GetCpsrIrq.s:
     complete
     .text       start:0x02008b84 end:0x02008b90
 
-src/main/func_02008b90.s:
+src/main/OS_GetProcMode.s:
     complete
     .text       start:0x02008b90 end:0x02008b9c
 

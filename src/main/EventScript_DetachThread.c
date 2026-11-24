@@ -1,10 +1,10 @@
 #include "types.h"
 typedef struct { s32 f0; s32 s[12]; } G;
-extern G *data_0212eec8;
+extern G *gEventScriptManagerControl;
 void EventScript_DetachThread(s32 v)
 {
     s32 i;
-    G *g = data_0212eec8;
+    G *g = gEventScriptManagerControl;
     if (g == 0) return;
     i = 0;
     goto cond;

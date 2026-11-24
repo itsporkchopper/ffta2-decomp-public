@@ -33,7 +33,7 @@ struct Self {
 extern void func_ov011_02140e7c(void *, s32);
 extern void func_ov011_021414e8(Q *);
 extern void ItemInfo_RequestRefresh(void);
-extern void func_020a2b54(s32);
+extern void Sound_PlayMenuHenseiEffect(s32);
 extern void func_ov011_02135068(Self *, void *);
 
 s32 func_ov011_0213518c(Self *self, s32 a) {
@@ -45,7 +45,7 @@ s32 func_ov011_0213518c(Self *self, s32 a) {
                 self->f1e8(self);
             }
             ItemInfo_RequestRefresh();
-            func_020a2b54(0);
+            Sound_PlayMenuHenseiEffect(0);
         }
         return 1;
     }
@@ -59,7 +59,7 @@ s32 func_ov011_0213518c(Self *self, s32 a) {
                 self->f1e8(self);
             }
             ItemInfo_RequestRefresh();
-            func_020a2b54(0);
+            Sound_PlayMenuHenseiEffect(0);
         }
         return 1;
     }

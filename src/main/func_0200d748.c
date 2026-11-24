@@ -31,7 +31,7 @@ typedef struct {
     u16 f36, f38, f3a;
 } T;
 
-extern T data_021209d0;
+extern T gTouchPanelSdkState;
 extern void OS_Terminate(void);
 
 void func_0200d748(u32 tag, u32 data, u32 err)
@@ -42,9 +42,9 @@ void func_0200d748(u32 tag, u32 data, u32 err)
     U u1;
     U u2;
     if (err != 0) {
-        data_021209d0.f38 |= 1 << cmd;
-        if (data_021209d0.cb != 0) {
-            data_021209d0.cb(cmd, 4, 0);
+        gTouchPanelSdkState.f38 |= 1 << cmd;
+        if (gTouchPanelSdkState.cb != 0) {
+            gTouchPanelSdkState.cb(cmd, 4, 0);
         }
         return;
     }
@@ -52,19 +52,19 @@ void func_0200d748(u32 tag, u32 data, u32 err)
         u16 i;
         E *e;
         u32 x, y, t, w;
-        data_021209d0.f10++;
-        if (data_021209d0.f10 >= data_021209d0.f18) {
-            data_021209d0.f10 = 0;
+        gTouchPanelSdkState.f10++;
+        if (gTouchPanelSdkState.f10 >= gTouchPanelSdkState.f18) {
+            gTouchPanelSdkState.f10 = 0;
         }
         u1.p = *(Pt *)0x27fffaa;
-        i = data_021209d0.f10;
-        e = &data_021209d0.f14[i];
+        i = gTouchPanelSdkState.f10;
+        e = &gTouchPanelSdkState.f14[i];
         e->x = u1.b.x;
         e->y = u1.b.y;
         e->t = (u8)u1.b.t;
         e->v = (u8)u1.b.v;
-        if (data_021209d0.cb != 0) {
-            data_021209d0.cb(cmd, 0, data_021209d0.f10 & 0xff);
+        if (gTouchPanelSdkState.cb != 0) {
+            gTouchPanelSdkState.cb(cmd, 0, gTouchPanelSdkState.f10 & 0xff);
         }
         return;
     }
@@ -76,22 +76,22 @@ void func_0200d748(u32 tag, u32 data, u32 err)
         switch (cmd) {
         case 0:
             u2.p = *(Pt *)0x27fffaa;
-            data_021209d0.f8 = u2.b.x;
-            data_021209d0.fa = u2.b.y;
-            data_021209d0.fc = (u8)u2.b.t;
-            data_021209d0.fe = (u8)u2.b.v;
-            data_021209d0.f36 = 0;
+            gTouchPanelSdkState.f8 = u2.b.x;
+            gTouchPanelSdkState.fa = u2.b.y;
+            gTouchPanelSdkState.fc = (u8)u2.b.t;
+            gTouchPanelSdkState.fe = (u8)u2.b.v;
+            gTouchPanelSdkState.f36 = 0;
             break;
         case 1:
-            data_021209d0.f36 = 2;
+            gTouchPanelSdkState.f36 = 2;
             break;
         case 2:
-            data_021209d0.f36 = 0;
+            gTouchPanelSdkState.f36 = 0;
             break;
         }
-        data_021209d0.f3a &= ~(1 << cmd);
-        if (data_021209d0.cb != 0) {
-            data_021209d0.cb(cmd, 0, 0);
+        gTouchPanelSdkState.f3a &= ~(1 << cmd);
+        if (gTouchPanelSdkState.cb != 0) {
+            gTouchPanelSdkState.cb(cmd, 0, 0);
         }
         return;
     case 4:
@@ -106,10 +106,10 @@ void func_0200d748(u32 tag, u32 data, u32 err)
     default:
         goto def;
     }
-    data_021209d0.f38 |= 1 << cmd;
-    data_021209d0.f3a &= ~(1 << cmd);
-    if (data_021209d0.cb != 0) {
-        data_021209d0.cb(cmd, (u8)v, 0);
+    gTouchPanelSdkState.f38 |= 1 << cmd;
+    gTouchPanelSdkState.f3a &= ~(1 << cmd);
+    if (gTouchPanelSdkState.cb != 0) {
+        gTouchPanelSdkState.cb(cmd, (u8)v, 0);
     }
     return;
 def:

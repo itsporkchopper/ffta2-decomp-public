@@ -4,8 +4,8 @@ typedef struct G { s32 f0; s32 f4; s32 f8; } G;
 extern G data_021289cc;
 extern void func_020ab8d0(void);
 extern void AudioStream_FadeVolumePercent(u32 a);
-extern void func_020a2ba0(u32 a);
-extern void func_020a2b78(u32 a);
+extern void Sound_SetBattleEffectVolumePercent(u32 a);
+extern void Sound_SetMenuEffectVolumePercent(u32 a);
 extern void func_02023200(u32 a);
 extern void func_02023f58(u32 a, u32 b);
 extern void func_020908a8(void);
@@ -17,8 +17,8 @@ void func_02027fb8(void)
     if (data_021289cc.f4 != -1) {
         AudioStream_FadeVolumePercent(0x3c);
     }
-    func_020a2ba0(0x64);
-    func_020a2b78(0x64);
+    Sound_SetBattleEffectVolumePercent(0x64);
+    Sound_SetMenuEffectVolumePercent(0x64);
     func_02023200(0);
     func_02023f58(0, 1);
     func_020908a8();

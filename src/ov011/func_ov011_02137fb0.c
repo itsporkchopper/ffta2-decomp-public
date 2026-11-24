@@ -41,7 +41,7 @@ typedef struct {
 extern void *PartyMenu_GetSelectedEntry(Self *);
 extern s32 Unit_GetProperty(void *, s32);
 extern s32 func_020b87b0(void *, u32);
-extern void func_020a2b54(s32);
+extern void Sound_PlayMenuHenseiEffect(s32);
 extern void func_ov011_02134638(Self *);
 extern void func_ov011_02137e28(Self *, Arg *);
 
@@ -76,7 +76,7 @@ s32 func_ov011_02137fb0(Self *self, Arg *arg) {
     if (self->w208 == 0x64) {
         v = e->h4;
         if (v == (u16)Unit_GetProperty(o, 0x29)) {
-            func_020a2b54(0);
+            Sound_PlayMenuHenseiEffect(0);
             func_ov011_02134638(self);
             return 0;
         }

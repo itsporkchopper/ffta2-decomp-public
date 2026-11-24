@@ -4,12 +4,12 @@ typedef struct { u8 pad0[0x1c]; u32 f1c; u32 f20; u32 f24; u32 f28; u8 pad2c[0x1
 typedef struct { u8 pad0[0x60]; u32 f60; } C;
 extern G data_02120b20;
 extern C *data_0211bac8;
-extern u32 func_020082bc(void);
+extern u32 OS_GetDTCMAddress(void);
 extern u32 func_01ff8000;
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
-extern void func_02007bb8(u32, u32);
-extern void func_02007bac(void);
+extern void IC_InvalidateRange(u32, u32);
+extern void IC_InvalidateAll(void);
 extern void DC_StoreRange(u32, u32);
 extern void DC_InvalidateRange(u32, u32);
 extern void DC_WaitWriteBufferEmpty(void);
@@ -21,7 +21,7 @@ extern void func_0200fea4(void);
 extern void func_0200fe50(void);
 static inline BOOL istcm(u32 buf, u32 len)
 {
-    u32 dtcm = func_020082bc();
+    u32 dtcm = OS_GetDTCMAddress();
     return ((buf + len > (u32)&func_01ff8000) && (buf < 0x2000000)) ||
            ((dtcm < buf + len) && (dtcm + 0x4000 > buf));
 }
@@ -54,9 +54,9 @@ BOOL func_0200ff74(S *a) {
     if (r6 != 0) {
         u32 irq = OS_DisableInterrupts();
         if (r5 < g->f118) {
-            func_02007bb8(r9, r5);
+            IC_InvalidateRange(r9, r5);
         } else {
-            func_02007bac();
+            IC_InvalidateAll();
         }
         if (r5 < g->f11c) {
             if (r10 != 0) {

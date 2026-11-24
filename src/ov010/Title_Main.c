@@ -52,10 +52,10 @@ extern void HitRects_Register(void *);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, u32, u32, u32);
 extern void Sound_PlayMenuEffect(u32);
-extern void func_020a2b30(u32);
+extern void Sound_PlayMenuExtEffect(u32);
 extern void Pad_ClearPressed(void);
 extern s32 func_ov010_02133f7c(void);
-extern void func_02042588(void *);
+extern void SndPlayer_Stop(void *);
 extern void func_ov010_02133fc8(u32);
 extern void func_0201f698(u32);
 extern void func_02113fac(void);
@@ -294,7 +294,7 @@ ep1:
                                 break;
                             } else if (keys & 1) {
                                 done = 1;
-                                func_020a2b30(0xe);
+                                Sound_PlayMenuExtEffect(0xe);
                                 break;
                             } else {
                                 cnt++;
@@ -420,7 +420,7 @@ fin:
             a->cb(one);
         }
         func_02027e44(handle);
-        func_02042588(gTitle->w10c);
+        SndPlayer_Stop(gTitle->w10c);
         UiObj_SetVisible(gTitle->w1c, 0);
         UiObj_SetVisible(gTitle->w20, 0);
         UiObj_SetVisible(gTitle->w24, 0);

@@ -21,7 +21,7 @@ extern void func_020838e4(s32 a);
 extern void func_02026454(void);
 extern void func_021013f4(void);
 extern void func_020a2a08(s32 a);
-extern s32 func_020a2a14(s32 a);
+extern s32 Sound_FinishCommonBankLoads(s32 a);
 extern u8 *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 SaveData_GetByteVariable(s32 a);
@@ -100,7 +100,7 @@ void func_ov004_02136d70(u8 *self)
     func_02026454();
     func_021013f4();
     func_020a2a08(8);
-    WAIT(func_020a2a14(8));
+    WAIT(Sound_FinishCommonBankLoads(8));
     Q = Mem_AllocFromHeap(6, 0x8ef4, 3, 1);
     MI_CpuFill8(Q, 0, 0x8ef4);
     W32(0xc8) = SaveData_GetByteVariable(0x16);

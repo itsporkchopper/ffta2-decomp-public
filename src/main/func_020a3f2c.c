@@ -1,9 +1,9 @@
 #include "types.h"
 typedef struct { s32 f0; s32 f4; u8 f8; u8 pad[0xf]; } E;
 typedef struct { u8 pad[0x18]; E *f18; } O;
-extern E data_0212f32c[];
+extern E gUiResourceLoadRequests[];
 s32 func_020a3f2c(s32 o) {
-    E *e = data_0212f32c;
+    E *e = gUiResourceLoadRequests;
     E *t;
     if (o == 0) {
         return 1;

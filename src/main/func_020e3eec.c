@@ -6,8 +6,8 @@ extern void MsgGroup_Unload(u32);
 extern void SystemData_FreeTable(u32);
 extern void func_02099e94(void);
 extern void Mem_Free(u32);
-extern void func_020423a0(u32);
-extern void func_020a2a64(u32);
+extern void SndPlayer_UnloadArchive(u32);
+extern void Sound_UnloadCommonBanks(u32);
 extern void func_020a5000(u32);
 extern void func_0206d7b8(u32);
 extern void func_020cba08(void);
@@ -72,10 +72,10 @@ body:
             Mem_Free(e->f8);
             break;
         case 8:
-            func_020423a0(e->f8);
+            SndPlayer_UnloadArchive(e->f8);
             break;
         case 9:
-            func_020a2a64(e->f4);
+            Sound_UnloadCommonBanks(e->f4);
             break;
         case 10: {
             u32 v = e->f4;

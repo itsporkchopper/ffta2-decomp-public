@@ -4,7 +4,7 @@ typedef struct N {
     u8 pad0[4]; struct N *next; s16 id; s16 x; s16 y;
     u8 pad1[0x119]; u8 w; u8 pad2[0x20]; s32 mode : 3;
 } N;
-extern N *data_021299d0;
+extern N *gTextObjectLists;
 
 void func_0204c9c8(s16 *ids, s32 n, s32 x, s32 y)
 {
@@ -12,7 +12,7 @@ void func_0204c9c8(s16 *ids, s32 n, s32 x, s32 y)
     N *p;
     goto cond;
 body:
-    p = data_021299d0;
+    p = gTextObjectLists;
     goto pc;
 pb:
     if (p->id == ids[i]) {

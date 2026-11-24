@@ -18,9 +18,9 @@ typedef struct {
     u8 pad[6];
 } F;
 
-extern T data_02120a0c;
+extern T gPowerManagementState;
 extern E data_02120a50[];
-extern F data_02120a4c[];
+extern F gPowerRegisterResults[];
 extern void func_0200e08c(u32);
 
 void func_0200e170(u32 a, u32 b, u32 c)
@@ -40,15 +40,15 @@ void func_0200e170(u32 a, u32 b, u32 c)
         if (data_02120a50[t].p != 0) {
             *data_02120a50[t].p = w;
         }
-        data_02120a4c[t].a = 1;
+        gPowerRegisterResults[t].a = 1;
         v = 0;
     } else if (t == 0x60) {
-        data_02120a0c.f4 = 1;
+        gPowerManagementState.f4 = 1;
     } else if (t == 0x62) {
-        data_02120a0c.f8 = 1;
+        gPowerManagementState.f8 = 1;
     } else if (t == 0x67) {
-        if (data_02120a0c.f24 != 0) {
-            *data_02120a0c.f24 = v;
+        if (gPowerManagementState.f24 != 0) {
+            *gPowerManagementState.f24 = v;
         }
         v = 0;
     }

@@ -7,20 +7,20 @@ typedef struct {
     u32 state;
 } T;
 
-extern struct { u8 pad[0x1c]; u32 destructorStack; } data_0211e9a4;
+extern struct { u8 pad[0x1c]; u32 destructorStack; } gOsThreadState;
 
-extern void func_0200762c(T *, void *, u32);
-extern void func_020076fc(T *);
+extern void OS_InitContext(T *, void *, u32);
+extern void OS_LoadContext(T *);
 extern void OSi_ExitThread(u32);
 
 void OSi_ExitThread_ArgSpecified(T *thread, u32 arg)
 {
-    if (data_0211e9a4.destructorStack != 0) {
-        func_0200762c(thread, OSi_ExitThread, data_0211e9a4.destructorStack);
+    if (gOsThreadState.destructorStack != 0) {
+        OS_InitContext(thread, OSi_ExitThread, gOsThreadState.destructorStack);
         thread->contextR0 = arg;
         thread->contextCpsr |= 0x80;
         thread->state = 1;
-        func_020076fc(thread);
+        OS_LoadContext(thread);
     } else {
         OSi_ExitThread(arg);
     }

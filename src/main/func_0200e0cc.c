@@ -14,9 +14,9 @@ typedef struct {
     u8 pad[6];
 } E;
 
-extern T data_02120a0c;
-extern E data_02120a4c[];
-extern u32 data_02120a34;
+extern T gPowerManagementState;
+extern E gPowerRegisterResults[];
+extern u32 gPowerMutex;
 extern void PXI_Init(void);
 extern s32 PXI_IsCallbackReady(u32, u32);
 extern void PXI_SetFifoRecvCallback(u32, void *);
@@ -26,19 +26,19 @@ extern void func_0200e170(void);
 void func_0200e0cc(void)
 {
     s32 i;
-    if (data_02120a0c.f0 != 0) {
+    if (gPowerManagementState.f0 != 0) {
         return;
     }
-    data_02120a0c.f0 = 1;
-    data_02120a0c.f18 = 0;
-    data_02120a0c.f1c = 0;
+    gPowerManagementState.f0 = 1;
+    gPowerManagementState.f18 = 0;
+    gPowerManagementState.f1c = 0;
     PXI_Init();
     while (PXI_IsCallbackReady(8, 1) == 0) {
     }
     PXI_SetFifoRecvCallback(8, func_0200e170);
     for (i = 0; i < 5; i++) {
-        data_02120a4c[i].a = 0;
+        gPowerRegisterResults[i].a = 0;
     }
-    OS_InitMutex(&data_02120a34);
-    data_02120a0c.f10 = *(u32 *)0x27ffc3c;
+    OS_InitMutex(&gPowerMutex);
+    gPowerManagementState.f10 = *(u32 *)0x27ffc3c;
 }

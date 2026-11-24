@@ -49,7 +49,7 @@ extern void func_020f1850(void *, u32, u32, s32);
 extern u32 func_020efae0(void *, void *, u32, u32 *);
 extern void func_020f19b0(void *, u32, u32, s32);
 extern void ItemInfo_RequestRefresh(void);
-extern void func_020a2b54(s32);
+extern void Sound_PlayMenuHenseiEffect(s32);
 extern void func_ov011_02134638(Self *);
 
 #pragma opt_lifetimes off
@@ -86,7 +86,7 @@ done:
     it->w8 = w;
     it->f0 = flag;
     ItemInfo_RequestRefresh();
-    func_020a2b54(0);
+    Sound_PlayMenuHenseiEffect(0);
     self->f17 = 0;
     func_ov011_02134638(self);
 }

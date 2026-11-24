@@ -4,7 +4,7 @@ typedef struct { u32 f0; s32 f4; u32 f8; u32 fc; u32 f10; u32 f14; s32 f18; } G;
 typedef struct { u8 pad[0x48]; u8 f48; u8 f49; } H;
 typedef struct { u32 d; u8 pad[8]; u16 c; } Sub;
 extern G gDualScreen3D;
-extern H data_02131bec;
+extern H gDualScreen3DRenderState;
 extern s32 func_ov000_01ffb4fc(void);
 extern void func_ov000_01ffb50c(s32);
 extern void OS_SpinWait(s32);
@@ -41,7 +41,7 @@ void DualScreen3D_SwapOnVBlank(void)
             GX_SetGraphicsMode(1, 5, 1);
         }
         GX_SetBankForLCDC(8);
-        *(vu32 *)0x4000064 = data_02131bec.f48 | (0xc0330000 | (data_02131bec.f49 << 8));
+        *(vu32 *)0x4000064 = gDualScreen3DRenderState.f48 | (0xc0330000 | (gDualScreen3DRenderState.f49 << 8));
     } else if (gDualScreen3D.f4 != 0) {
         *(vu16 *)0x4000304 &= ~0x8000;
         GX_SetBankForSubOBJ(8);
@@ -56,7 +56,7 @@ void DualScreen3D_SwapOnVBlank(void)
             GX_SetGraphicsMode(1, 5, 1);
         }
         GX_SetBankForLCDC(4);
-        *(vu32 *)0x4000064 = data_02131bec.f48 | (0xc0320000 | (data_02131bec.f49 << 8));
+        *(vu32 *)0x4000064 = gDualScreen3DRenderState.f48 | (0xc0320000 | (gDualScreen3DRenderState.f49 << 8));
     }
     gDualScreen3D.f14++;
     switch (gDualScreen3D.f10) {

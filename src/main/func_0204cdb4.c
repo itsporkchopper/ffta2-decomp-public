@@ -1,13 +1,13 @@
 #include "types.h"
 
 typedef struct N { u8 pad0[4]; struct N *next; s16 id; u8 pad1[0x11a]; s16 f124; } N;
-extern N *data_021299d0;
+extern N *gTextObjectLists;
 
 void func_0204cdb4(s32 id, s16 v)
 {
     N *n;
     if (id == -1) return;
-    n = data_021299d0;
+    n = gTextObjectLists;
     goto cond;
 body:
     if (id == n->id) {

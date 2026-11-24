@@ -5,7 +5,7 @@ typedef struct T {
     void *alarmForSleep;
 } T;
 
-extern struct { u8 pad[8]; T **currentThreadPtr; } data_0211e9a4;
+extern struct { u8 pad[8]; T **currentThreadPtr; } gOsThreadState;
 
 extern void OS_CreateAlarm(void *);
 extern u32 OS_DisableInterrupts(void);
@@ -21,7 +21,7 @@ void OS_Sleep(u32 msec)
     u32 savedInterrupts;
 
     OS_CreateAlarm(alarm);
-    currentThread = *data_0211e9a4.currentThreadPtr;
+    currentThread = *gOsThreadState.currentThreadPtr;
     savedInterrupts = OS_DisableInterrupts();
     currentThread->alarmForSleep = alarm;
     OS_SetAlarm(alarm, ((u64)msec * 0x82ea) >> 6, OSi_SleepAlarmCallback, &currentThread);

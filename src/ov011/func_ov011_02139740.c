@@ -55,7 +55,7 @@ typedef struct {
 typedef struct { u8 pad[8]; s32 idx; } Msg;
 
 extern void *PartyMenu_GetSelectedEntry(void *);
-extern void func_020a2b54(s32);
+extern void Sound_PlayMenuHenseiEffect(s32);
 extern void Sound_PlayMenuEffect(s32);
 extern void func_020f1f18(void *, void *);
 extern void func_ov011_02138abc(void *);
@@ -91,7 +91,7 @@ s32 func_ov011_02139740(Obj *o, Msg *m)
     }
     if (st->b3 == 1) {
         if (e->f1) {
-            func_020a2b54(3);
+            Sound_PlayMenuHenseiEffect(3);
             e->f1 = 0;
             if (bank->cur != m->idx) {
                 func_020f1f18(bank->s[m->idx].a, bank->s[bank->cur].a);
@@ -132,7 +132,7 @@ s32 func_ov011_02139740(Obj *o, Msg *m)
     if (e->f0) {
         if (*e->a == ((u16 *)(r0 + 0x44))[st->b2]) {
             o->f21c = 0;
-            func_020a2b54(0);
+            Sound_PlayMenuHenseiEffect(0);
             func_ov011_02134638(o);
             return 0;
         }

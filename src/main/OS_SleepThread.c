@@ -7,7 +7,7 @@ typedef struct T {
     void *q78;
 } T;
 
-extern struct { u8 pad[8]; T **cur; } data_0211e9a4;
+extern struct { u8 pad[8]; T **cur; } gOsThreadState;
 
 extern u32 OS_DisableInterrupts(void);
 extern void OSi_InsertLinkToQueue(void *, T *);
@@ -17,7 +17,7 @@ extern void OS_RestoreInterrupts(u32);
 void OS_SleepThread(void *q)
 {
     u32 s = OS_DisableInterrupts();
-    T *t = *data_0211e9a4.cur;
+    T *t = *gOsThreadState.cur;
 
     if (q != 0) {
         t->q78 = q;

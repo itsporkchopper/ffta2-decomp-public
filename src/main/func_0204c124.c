@@ -89,7 +89,7 @@ typedef struct {
     s16 sa;
 } L;
 
-extern L data_021299d0;
+extern L gTextObjectLists;
 
 extern N *Mem_AllocSigned(s32 heap, s32 size);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -265,7 +265,7 @@ le:
 ld:
         if (k < len2) goto le;
     }
-    n->f8 = data_021299d0.sa;
+    n->f8 = gTextObjectLists.sa;
     n->f120 = a->f14c;
     n->f126 = a->b150;
     n->f124 = a->h152;
@@ -281,8 +281,8 @@ ld:
         n->fa = n->fa - n->f127;
         break;
     }
-    DList_Append(n, &data_021299d0);
-    data_021299d0.c8++;
-    data_021299d0.sa++;
+    DList_Append(n, &gTextObjectLists);
+    gTextObjectLists.c8++;
+    gTextObjectLists.sa++;
     return n;
 }

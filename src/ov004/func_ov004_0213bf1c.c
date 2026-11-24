@@ -44,7 +44,7 @@ extern s32 EventAudio_StopPlayer(s32);
 extern void EventAudio_UnloadPlayer(s32);
 extern s32 EventAudio_LoadMidi(s32);
 extern void EventAudio_SetPlayer(s32, s32);
-extern s32 func_02042268(s32);
+extern s32 SndPlayer_FinishArchiveLoad(s32);
 extern void Text_SetPrimaryArgument(u32);
 extern void func_020bd2fc(u32);
 extern void func_020f1358(u32, s32);
@@ -52,7 +52,7 @@ extern s32 func_020bd290(s32);
 extern s32 func_ov004_021392c0(C *, u32);
 extern void SndPlayer_Start(s32, s32);
 extern void func_0201e698(C *, u32, s32, s32, s32, s32, s32);
-extern void func_02042588(s32);
+extern void SndPlayer_Stop(s32);
 extern void func_ov004_02139314(s32);
 
 
@@ -95,7 +95,7 @@ w1:
         h = EventAudio_LoadMidi(0x2f);
         EventAudio_SetPlayer(0, h);
 w2:
-        if (func_02042268(h) == 0) {
+        if (SndPlayer_FinishArchiveLoad(h) == 0) {
             a->cb(1);
             goto w2;
         }
@@ -184,7 +184,7 @@ b2:
             if (h != 0) {
                 SndPlayer_FadeVolume(h, 8, 0);
                 a->cb(8);
-                func_02042588(h);
+                SndPlayer_Stop(h);
                 a->cb(0x10);
             }
             func_ov004_02139314(x);
@@ -210,7 +210,7 @@ w3:
         h = EventAudio_LoadMidi(0x29);
         EventAudio_SetPlayer(0, h);
 w4:
-        if (func_02042268(h) == 0) {
+        if (SndPlayer_FinishArchiveLoad(h) == 0) {
             a->cb(1);
             goto w4;
         }

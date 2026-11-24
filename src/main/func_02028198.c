@@ -7,7 +7,7 @@ extern E data_02128a3c[4];
 extern Buf data_02119900;
 extern void strcat(u8 *b, u8 *s);
 extern s32 strcmp(u8 *a, u8 *b);
-extern void func_020423a0(u32 h);
+extern void SndPlayer_UnloadArchive(u32 h);
 extern void func_0202802c(E *e);
 
 void func_02028198(u32 *out, u8 *name, u32 flag)
@@ -25,7 +25,7 @@ body:
         if (flag == 0) {
             if (e->cnt != 0) return;
         }
-        func_020423a0(e->h);
+        SndPlayer_UnloadArchive(e->h);
         func_0202802c(e);
         *out = 0;
         return;

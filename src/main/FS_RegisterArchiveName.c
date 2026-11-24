@@ -17,7 +17,7 @@ typedef struct {
     u32 fc;
 } G;
 
-extern G data_02120948;
+extern G gFsArchiveState;
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern s32 FS_FindArchive(u32, u32);
@@ -29,13 +29,13 @@ BOOL FS_RegisterArchiveName(O *o, u32 a, u32 b)
     u32 s = OS_DisableInterrupts();
 
     if (FS_FindArchive(a, b) == 0) {
-        O *p = data_02120948.head;
+        O *p = gFsArchiveState.head;
         if (p == 0) {
-            data_02120948.head = o;
-            data_02120948.tail = o;
-            data_02120948.fc = 0;
-            data_02120948.fa = 0;
-            data_02120948.f8 = 0;
+            gFsArchiveState.head = o;
+            gFsArchiveState.tail = o;
+            gFsArchiveState.fc = 0;
+            gFsArchiveState.fa = 0;
+            gFsArchiveState.f8 = 0;
         } else {
             O *n = p->next;
             if (n != 0) {

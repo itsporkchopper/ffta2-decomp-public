@@ -1,7 +1,7 @@
 #include "types.h"
-extern struct { u32 a; u32 b; } *data_021208c0;
+extern struct { u32 a; u32 b; } *gSndSharedWork;
 extern void DC_InvalidateRange(void *, u32);
 u32 func_0200a5ec(void) {
-    DC_InvalidateRange(&data_021208c0->b, 4);
-    return data_021208c0->b;
+    DC_InvalidateRange(&gSndSharedWork->b, 4);
+    return gSndSharedWork->b;
 }

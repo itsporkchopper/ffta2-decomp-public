@@ -6,13 +6,13 @@ extern s32 MsgGroup_GetLoadState(u32);
 extern s32 UiTexture_FindByName(u32);
 extern s32 func_020a3f2c(u32);
 extern s32 SystemData_PollLoads(void);
-extern s32 func_020a2a14(u32);
+extern s32 Sound_FinishCommonBankLoads(u32);
 extern s32 func_020a5178(void);
 extern s32 func_020cba64(void);
 extern s32 UiResource_AreLoadsComplete(void);
 extern s32 FileEntry_IsDone(u32);
 extern void FileEntry_Close(u32);
-extern s32 func_02042268(u32);
+extern s32 SndPlayer_FinishArchiveLoad(u32);
 extern u32 func_020a5278(void *, u32, s32);
 extern void func_020a5000(s32);
 extern void UiObj_CallHandler(u32, void *);
@@ -84,7 +84,7 @@ body1:
                 if ((data_021316b4[0] & (1 << (u16)e->f4)) == 0) e->state = 0;
                 break;
             case 9:
-                if (func_020a2a14(e->f4) != 0) e->state = 0;
+                if (Sound_FinishCommonBankLoads(e->f4) != 0) e->state = 0;
                 break;
             case 10:
                 if (func_020a5178() != 0) e->state = 0;
@@ -124,10 +124,10 @@ body1:
                 }
                 break;
             case 8:
-                if (func_02042268(e->f8) != 0) e->state = 3;
+                if (SndPlayer_FinishArchiveLoad(e->f8) != 0) e->state = 3;
                 break;
             case 9:
-                if (func_020a2a14(e->f4) != 0) e->state = 3;
+                if (Sound_FinishCommonBankLoads(e->f4) != 0) e->state = 3;
                 break;
             case 10:
                 if (func_020a5178() != 0) e->state = 3;

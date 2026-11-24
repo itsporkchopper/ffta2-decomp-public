@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 p0[0x1a]; u16 f1a; } G;
-extern G *data_0212eea8;
+extern G *gMapControl;
 extern BOOL func_02090140();
 extern void func_02090630();
 void func_02090640(void)
@@ -22,5 +22,5 @@ ic:
     j = (u8)(j + 1);
 oc:
     if (j < h) goto ob;
-    data_0212eea8->f1a = 0;
+    gMapControl->f1a = 0;
 }

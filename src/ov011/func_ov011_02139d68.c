@@ -130,7 +130,7 @@ extern s32 HelpWindow_IsClosed(void);
 extern void func_020e0c38(u32, u32);
 extern void func_020e0c78(u32, u32);
 extern void Sound_PlayMenuEffect(u32);
-extern void func_020a2b54(u32);
+extern void Sound_PlayMenuHenseiEffect(u32);
 extern void func_ov011_02138abc(Obj *);
 extern void func_ov011_02138ecc(Obj *);
 extern void func_020b3be0(void *, u32, u32, u32);

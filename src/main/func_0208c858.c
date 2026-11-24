@@ -5,7 +5,7 @@
 #pragma opt_lifetimes off
 
 typedef struct { u8 pad[0xc]; s32 f0c; } G;
-extern G *data_0212eea8;
+extern G *gMapControl;
 extern void func_ov000_01ffb53c(void *, s32, s32, void *, void *, void *, s32);
 
 typedef struct {
@@ -36,7 +36,7 @@ void func_0208c858(A *a, P *p, s32 x, s32 y, Opt *o)
             p->f4 = o->b0;
             ip = o->f4;
         }
-        if ((data_0212eea8->f0c << 21) >> 31 == 0) {
+        if ((gMapControl->f0c << 21) >> 31 == 0) {
             func_ov000_01ffb53c(p, x, y, a, (u8 *)a + 0x18, (u8 *)a + 0x20, ip);
             return;
         }

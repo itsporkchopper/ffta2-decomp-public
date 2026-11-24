@@ -52,7 +52,7 @@ typedef struct {
     u16 f12;
 } S;
 
-extern N *data_021299d0;
+extern N *gTextObjectLists;
 extern u32 data_04000440;
 extern void func_0204b48c(N *n, s32 v);
 extern void func_0204b7cc(S *s);
@@ -70,7 +70,7 @@ void func_0204bf7c(void)
     s32 z;
     z = 0;
     *(vu32 *)0x04000440 = 1;
-    n = data_021299d0;
+    n = gTextObjectLists;
     goto c1;
 b1:
     v = 1;
@@ -83,7 +83,7 @@ b1:
     n = n->next;
 c1:
     if (n != 0) goto b1;
-    n = data_021299d0;
+    n = gTextObjectLists;
     goto c2;
 b2:
     if (n->f126 > 1) {

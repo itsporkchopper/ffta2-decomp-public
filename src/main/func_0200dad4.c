@@ -8,7 +8,7 @@ typedef struct {
 
 typedef struct { s16 a, b, c, d; } P;
 
-extern T data_021209d0;
+extern T gTouchPanelSdkState;
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 
@@ -32,30 +32,30 @@ void func_0200dad4(P *p)
 {
     u32 s;
     if (p == 0) {
-        data_021209d0.f34 = 0;
+        gTouchPanelSdkState.f34 = 0;
         return;
     }
     s = OS_DisableInterrupts();
     if (p->c != 0) {
         setdiv(0x10000000, (u32)p->c);
-        data_021209d0.f1c = p->a;
-        data_021209d0.f20 = p->c;
-        data_021209d0.f24 = divres();
+        gTouchPanelSdkState.f1c = p->a;
+        gTouchPanelSdkState.f20 = p->c;
+        gTouchPanelSdkState.f24 = divres();
     } else {
-        data_021209d0.f1c = 0;
-        data_021209d0.f20 = 0;
-        data_021209d0.f24 = 0;
+        gTouchPanelSdkState.f1c = 0;
+        gTouchPanelSdkState.f20 = 0;
+        gTouchPanelSdkState.f24 = 0;
     }
     if (p->d != 0) {
         setdiv(0x10000000, (u32)p->d);
-        data_021209d0.f28 = p->b;
-        data_021209d0.f2c = p->d;
-        data_021209d0.f30 = divres();
+        gTouchPanelSdkState.f28 = p->b;
+        gTouchPanelSdkState.f2c = p->d;
+        gTouchPanelSdkState.f30 = divres();
     } else {
-        data_021209d0.f28 = 0;
-        data_021209d0.f2c = 0;
-        data_021209d0.f30 = 0;
+        gTouchPanelSdkState.f28 = 0;
+        gTouchPanelSdkState.f2c = 0;
+        gTouchPanelSdkState.f30 = 0;
     }
     OS_RestoreInterrupts(s);
-    data_021209d0.f34 = 1;
+    gTouchPanelSdkState.f34 = 1;
 }

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u16 data_0212615c;
+extern u16 gSceneSubmode;
 
 void Scene_SetSubmode(u16 v)
 {
-    data_0212615c = v;
+    gSceneSubmode = v;
 }

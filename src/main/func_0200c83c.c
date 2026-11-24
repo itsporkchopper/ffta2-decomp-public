@@ -7,7 +7,7 @@ typedef struct O {
     u32 fc;
 } O;
 
-extern void func_02007bb8(u8 *, u8 *);
+extern void IC_InvalidateRange(u8 *, u8 *);
 extern void DC_InvalidateRange(u8 *, u8 *);
 extern void MI_CpuFill8(u8 *, u32, u32);
 
@@ -17,7 +17,7 @@ void func_0200c83c(O *o)
     u32 b = o->f8;
     u8 *c = (u8 *)(b + o->fc);
 
-    func_02007bb8(a, c);
+    IC_InvalidateRange(a, c);
     DC_InvalidateRange(a, c);
     MI_CpuFill8(a + b, 0, (u32)c - b);
 }

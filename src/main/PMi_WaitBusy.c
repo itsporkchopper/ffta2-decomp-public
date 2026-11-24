@@ -5,19 +5,19 @@ typedef struct {
     u32 f18;
 } T;
 
-extern T data_02120a0c;
-extern u32 data_02120a24;
-extern s32 func_02008b84(void);
+extern T gPowerManagementState;
+extern u32 gPowerWorkLock;
+extern s32 OS_GetCpsrIrq(void);
 extern void PXIi_HandlerRecvFifoNotEmpty(void);
 
 void PMi_WaitBusy(void)
 {
-    u32 *q = &data_02120a24;
-    if (data_02120a0c.f18 == 0) {
+    u32 *q = &gPowerWorkLock;
+    if (gPowerManagementState.f18 == 0) {
         return;
     }
     do {
-        if (func_02008b84() == 0x80) {
+        if (OS_GetCpsrIrq() == 0x80) {
             PXIi_HandlerRecvFifoNotEmpty();
         }
     } while (*q != 0);

@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct N { u8 pad0[4]; struct N *next; s16 id; s16 x; s16 y; } N;
-extern N *data_021299d0;
+extern N *gTextObjectLists;
 
 void func_0204c918(s16 *ids, s32 n, s32 dx, s32 dy)
 {
@@ -12,7 +12,7 @@ void func_0204c918(s16 *ids, s32 n, s32 dx, s32 dy)
 body:
     id = ids[i];
     if (id != -1) {
-        p = data_021299d0;
+        p = gTextObjectLists;
         goto pc;
     pb:
         if (p->id == id) {

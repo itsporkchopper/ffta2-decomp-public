@@ -16,7 +16,7 @@ extern void func_ov004_021342a0(void);
 extern void func_020e0f6c(void);
 extern int func_020b204c(int);
 extern void Task_Kill(u32);
-extern void func_020a2a64(int);
+extern void Sound_UnloadCommonBanks(int);
 extern void func_02026e88(void);
 extern void func_02083d20(void);
 extern void func_020a3924(u32);
@@ -44,7 +44,7 @@ void func_ov004_021377fc(u32 *arg)
     Task_Kill(gAuction.s->p[5]);
     Task_Kill(gAuction.s->p[6]);
     Task_Kill(gAuction.s->p[7]);
-    func_020a2a64(8);
+    Sound_UnloadCommonBanks(8);
     func_02026e88();
     func_02083d20();
     func_020a3924(gAuction.s->p[9]);
