@@ -117,3 +117,103 @@ func	func_0208f200	Map_IsLoaded	fix	Tests active state 16 reached after map data
 func	func_02086670	Unit_GetByBattleSlot	fix	Resolves one of 18 battle entries through 020b5874 and returns its +0 unit pointer; -1 yields null.
 func	func_020835a4	TransferQueue_Push	fix	Queues or executes a source/destination/size transfer dispatched by the id-indexed callback table.
 func	func_02084e74	Msg_CopyRecord	fix	Uses the Msg_GetString group format to allocate and copy record bytes plus metadata and computed text width.
+func	func_020b1888	UiElement_FindById	fix	Searches the UI element array owned at UiObj+0x24 by the identifier in each element definition.
+func	func_020caed0	SystemData_GetTable	fix	Returns a table loaded from literal system/rom/sysdata.pak and returns zero while its file request remains pending.
+func	func_020cb068	AbilityData_GetRecord	fix	Returns a 52-byte action definition used for battle targeting in 02071d24 and per-unit learned-ability checks in 020bae78.
+func	func_020cb288		drop	The 100-byte definitions have grouped persistent state and associated payloads but their gameplay category needs confirmation through 020f2478 and 020f3be4 consumers.
+func	func_020cb3bc	ItemData_GetRecord	fix	Returns the item definition whose bonuses and linked abilities are read from five equipment slots by 020b99cc and 020efde8.
+data	data_02131458	gSystemDataTables	fix	The paired pointer and pending-request slots are populated by 020cad6c from system/rom/sysdata.pak.
+func	func_020d0be4	SaveData_GetFlagArray	fix	Returns the indexed flag storage inside the 0x3400 state serialized by 020898e8 and restored by 0210db3c.
+func	func_020d0bf8	SaveData_GetFlag	fix	Clamps the saved flag index and forwards its array to BitArray_Test.
+func	func_020d0c20	SaveData_SetFlag	fix	Clamps the saved flag index and forwards its array and value to BitArray_Set.
+func	func_020d0c50	SaveData_GetByteVariable	fix	Reads the clamped byte-variable array immediately after the saved bit flags.
+func	func_020e89a0		drop	Only the saved subblock address is established; follow 020cac64 and 020e8ab8 to identify its region-related state.
+func	func_020bd270		drop	The getter returns a saved subblock with several counters but its complete role needs the 020bd290/020bd2fc and roster accessors traced.
+func	func_020f21b8		drop	The four-byte records contain packed lifecycle state rather than arbitrary words; identify their gameplay domain through 020f4334 and 020f2478.
+func	func_020bca7c		drop	This aliases the secondary saved block but its complete role remains unproved; trace the battle-slot table at 020bca94 and the serializer 02089840.
+func	func_020b2800	UiObj_CallHandler	keep	The UI object initializer installs its first-word callback and this routine dispatches the three-word lifecycle messages to it.
+func	func_020b278c	UiObj_SetRect	keep	Stores position and dimensions and computes the half-dimensions used as the rendering pivot in 020b2dc0.
+func	func_020a38e8	UiTexture_GetRect	fix	Returns a clamped eight-byte texture rectangle consumed as UV origin and dimensions by 020a4698.
+func	func_020e8b6c		drop	The value counts the shared list built by world-map and auction code but the list entity needs confirmation in ov003_0213a858 and ov004_02137ca4.
+func	func_020e5d3c	UiSequence_AppendCommand	fix	Appends the opcode/value entries interpreted by 020e55f8 for waits, input, sound, child UI objects and transitions.
+func	func_020b1cfc	UiObj_Create	keep	Allocates or reuses a UI object and initializes its element container, default screen rectangle and lifecycle callback.
+func	func_020b4e18	Unit_GetProperty	fix	Returns unit properties whose record is linked to battle slots and render actors through 020597e8 and 0205d83c.
+func	func_020b5278	BattleSlot_GetProperty	fix	Returns fields from the 18-entry battle-slot records obtained by 020b5874, including coordinates and the reciprocal unit pointer.
+func	func_020b5424	Unit_GetBattleSlotProperty	fix	Obtains the unit property containing its battle-slot pointer and delegates to that slot property getter.
+func	func_020b59a8	UnitData_GetProperty	fix	Selects template overrides from table zero or unit-type defaults from table one for unit initialization in 020b9360.
+func	func_020b6140	Unit_GetDataProperty	fix	Uses a unit record template/type indexes to query its definition properties with selected template overrides suppressed.
+func	func_020b5110		drop	The tested unit-type IDs are known but their category is not; inspect 02098bf8 and the class-change caller ov011_02140fc4 before naming the predicate.
+func	func_020b5980	Unit_TestFlagSafe	fix	Unlike Unit_TestFlag at 020635d0, returns zero when the unit flag-array property is null before testing the requested bit.
+func	func_020caff0	UnitTemplate_GetData	fix	The table supplies a unit name, default type and optional property overrides during initialization in 020b9360.
+func	func_020cafb4	UnitType_GetData	fix	The table is indexed by unit type and supplies default properties to UnitData_GetProperty.
+func	func_020cad6c	SystemData_LoadTable	fix	Starts the indexed load from system/rom/sysdata.pak and stores both the data pointer and pending file request.
+func	func_020d0c78	SaveData_SetByteVariable	fix	Writes the clamped byte-variable array immediately after the saved bit flags.
+func	func_020e88e8		drop	Only an offset into saved byte variables is proved; follow the territory counting in ov003_0213a978 to establish the indexed entity.
+func	func_020a370c	UiTexture_FindByName	fix	Finds named cached menu/dst_bin resources whose format, VRAM texture and palette fields drive 020a42d0.
+data	data_0212f50c	gUiTextureCache	fix	The 24 named DST resource slots are allocated by 020a2c7c and used for menu texture rendering by 020a42d0.
+func	func_020a41dc	UiTexture_GetOrLoad	fix	Finds an existing DST texture or starts a file load using the literal menu/dst_bin language-dependent path.
+func	func_020a1768	Heap_AllocById	keep	Rounds the request to 16 bytes and dispatches by heap ID to free-list allocation with the documented ID remapping.
+func	func_020a18a4	Heap_FreeById	keep	Releases the allocation in the selected heap and replaces the caller handle with minus one on success.
+data	data_0212f12c	gHeaps	keep	Indexed descriptors feed the free-list allocator 020864ac and deallocator 020865d0 through the ID wrappers.
+func	func_020ca9bc	HitRects_Register	fix	Registers a rectangle-set pointer in the list scanned by 020ca90c to suppress hits overlapped by another set.
+func	func_020caa18	HitRects_Unregister	fix	Removes the specified rectangle set from the overlap-test registry or clears every registered set for a null pointer.
+func	func_020ca7b4	HitRects_FindAt	keep	Searches enabled rectangle bounds and the requested flag mask, returning the first containing rectangle index.
+func	func_020b48d4	UiObj_SetHitRectsEnabled	fix	Forwards to 020ca724 which writes the enabled byte tested by the rectangle search and overlap registry.
+func	func_020b48f4	UiObj_SetHitTestEnabled	fix	Updates the object hit-test setting and propagates it to the attached rectangle set through 020b48d4.
+func	func_020b274c	UiObj_SetVisible	fix	Sets the flag gating drawing in 020b2ff0 and transition updates in 020b2be4, attaching an unregistered object when necessary.
+func	func_020b25c8	UiObj_ShowTree	keep	Enables drawing and begins the show transition on the root and each descendant.
+func	func_020b2658	UiObj_HideTree	keep	Begins the hide transition and propagates its lifecycle message through the descendant traversal.
+func	func_020b26d8	UiObj_RequestDestroy	fix	Requests the hide transition before destruction, or destroys immediately when the object is detached or invisible.
+func	func_020b1fdc	UiObj_Destroy	fix	Sends the destruction message then frees the object tree immediately or defers freeing until the traversal cleanup pass.
+func	func_020e50b8	ResourceLoad_RequestDestroy	fix	Requests destruction of the loader created by 020e4b98 immediately when complete or after 020e3a78 finishes its pending resources.
+func	func_020b0b7c	UiImage_SetPaletteIndex	fix	Sets the index used by 020b05dc to select the palette address written to the texture palette register by 020b0734.
+func	func_ov002_02132fc0	Setup_SequenceStep	keep	State machine initializes shared game subsystems then waits through completion states; main func_020da84c delegates to it.
+func	func_ov014_02132fc0	SaveWrite_ShowMessageWindow	keep	Builds message from Msg groups through func_02084e74, opens window and yields until ready within the save writer.
+func	func_ov014_02133084	SaveWrite_ShowMessageWaitInput	fix	Displays the message window then waits for A/B or touch before closing; WaitKey excludes the touch path.
+func	func_ov014_02133100	SaveWrite_WriteSlot	keep	Selects one of four entries then writes its 0x3408-byte payload and checksummed 0xdc-byte directory through func_0210d16c.
+func	func_ov014_02133354	SaveWrite_Main	keep	Allocates save staging memory, calls the slot writer, frees memory and displays success or failure messages.
+func	func_ov015_02132fc0	StaffRoll_LoadResources	keep	Loads resources at 0x02133640 and 0x0213364c, verified in overlay bytes as sroll_back and sroll_001.
+func	func_ov015_02133164	StaffRoll_WindowProc	keep	Message callback times the sroll_%03d slides, draws background and fades slides before destroying its window.
+data	data_ov015_02133680	gStaffRoll	keep	Global holds staff-roll sound handle and sroll_back/sroll_001 resource handles used by its window callback.
+func	func_ov003_02132fc0	WorldMap_PlaySound	keep	Dispatches packed sound IDs through func_02042460 and sequence-start chain ending in func_0201b844/SND_GetCurrentCommandTag.
+func	func_ov004_02134510	Auction_PlaySound	keep	Dispatches among three sound handles; func_02042460 reaches sequence-start code and SND_GetCurrentCommandTag.
+func	func_ov003_02133630		drop	Widget identity at world-map +0x174 is unproved; follow its creation in WorldMap_Init and callback resource nodes.
+func	func_ov003_02133740		drop	Offset-based widget name has no established role; trace WorldMap_Init assignment to +0x164 and its callback.
+func	func_ov003_0213366c		drop	Offset-based widget name omits its role; func_ov003_0213861c populates this panel from message 0x7d00+area and is the next lead.
+func	func_ov003_02133760		drop	Released handle kind is unknown and name embeds offset; trace assignments to +0x8388 and func_0204c884 ownership.
+func	func_ov003_021337b4		drop	Released handle role is unproved and name embeds offset; func_ov003_0213861c links +0x837c to area-info refresh.
+func	func_ov003_0213c4e0		drop	Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.
+func	func_ov003_0213c4d0		drop	Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.
+func	func_ov003_02136e2c	WorldMap_Exit	keep	Destroys map UI nodes and tasks, unloads resources, frees gWorldMap and clears its pointer.
+func	func_ov003_0213e87c	WorldMap_Main	keep	Runs world-map node selection with directional/touch input, area travel checks and looping map refresh.
+data	data_ov013_0213e57c	gWirelessConnectMode	fix	Stored by connection-start functions 02135af4/02135bac and selects mode-specific disconnect paths in 02135cc0; globals use gCamelCase.
+func	func_ov013_02135cc0	WirelessManager_Finalize	fix	Ends connection by stored mode and falls back to reset; descriptive name avoids unverified WH API identity.
+func	func_ov013_02135ca4	WirelessManager_Reset	fix	Requests command 1 through 021355b0/02136c24 and enters fatal state 10 on failure; exact WH API spelling is unproved.
+func	func_ov013_021360a0	WirelessDriver_SendCommand	fix	Allocates command buffer, copies varargs, stores cache and sends through PXI tag 10; exact SDK name lacks primary reference.
+func	func_ov013_02136230	WirelessDriver_CheckAllowedStates	fix	Invalidates status halfword and returns success when it matches any supplied state; exact SDK name is unproved.
+func	func_ov013_021361bc	WirelessDriver_GetWork	fix	Returns work pointer initialized in 02135ddc and used by PXI command/status dispatch; descriptive naming avoids SDK identity guess.
+func	func_ov013_02136030	WirelessDriver_SetCommandCallback	fix	Writes callback table consumed as p->f18[commandType] by PXI receiver 021362c4.
+data	data_ov013_0213f5c0	gWirelessDriverState	fix	Holds initialized flag and work pointer set by 02135ddc and cleared by 02135fc0, plus receive-state storage; globals use gCamelCase.
+func	func_ov013_02132fdc	Wireless_SetPhase	keep	Changes session phase consumed by 02134100 and clears phase-local counters only when phase changes.
+data	data_ov013_021381e0	gWirelessSession	keep	Session loop 02134100 initializes this block and switches on +0x1c; +8 is outgoing sequence and +0x10 phase tick count.
+func	func_ov013_021348bc	Wireless_Main	keep	Loads the Wireless resource through 021346fc then runs and cleans up session task 02134100, returning its outcome.
+func	func_ov013_02133dc8	Wireless_BuildSendPacket	keep	Builds outgoing buffer returned by 02133324, increments sequence and copies pending name/fields in phases 5/6.
+data	data_ov010_021357a0	gTitle	keep	Title_Main reads/writes its three menu selections; title resource is verified at overlay address 0x02135760.
+func	func_ov004_0213459c	Auction_GetBidderSlotValue	keep	Reads available count from participant slot pointer; 02136ad8 binds four count bytes per bidder and 02137b98 consumes them.
+func	func_ov004_02134554	Auction_IsBidderSlotActive	keep	Tests pointer, nonzero count and disabled byte for bidder slot; 02136ad8/02137b98 establish the four consumable slots.
+func	func_ov005_021388cc	AuctionSub_Main	keep	Runs auction subscreen state loop initialized by 0213563c, which loads auction/Auc_bet_timingGauge_bar.tex and auc_foundation resources.
+data	data_ov005_02138dc0	gAuctionSub	keep	Allocated/zeroed by 0213563c for auction resource/UI state and used throughout its subscreen loop.
+func	func_ov005_02136210	AuctionSub_SetWindowText	keep	Message-group decoder 02084e74 creates text descriptor and this replaces the auction message-window contents.
+func	func_ov011_02143858		drop	Callback drives separate bt_status transition context 02143ca8; trace dispatcher 0208aab4 and 02143350 before assigning PartyMenu domain.
+func	func_ov011_0213ff40		drop	ScreenA is an unidentified placeholder; trace 0208ab28 dispatch mode and 0213eb10 selection source to establish purpose.
+func	func_ov011_02140174		drop	ScreenB is an unidentified placeholder; trace 0208ab30 dispatch and 0213ec38 list construction for screen purpose.
+data	data_ov011_02143ca0	gPartyMenu	keep	Pointer allocated by 0213f0b8 drives roster selection and Hensei menu/resources loaded by 0213fc90.
+func	func_ov011_021345dc	PartyMenu_GetSelectedEntry	keep	Returns selected record from parent context +0x6c, assigned as current list entry in 0213ec38; callers pass it to record-field accessors.
+func	func_ov011_02134638		drop	Callee 020b2658 starts node mode-0 transition and notifies descendants; inspect message-4 handlers before deciding Hide versus Close.
+func	func_ov012_02133764	CharaMake_StateStep	keep	Lifecycle state machine creates 021331e0 state backed by verified cha_make resource and advances its presentation/input steps.
+func	func_ov012_021373fc	NameEntry_Start	fix	Creates callback 02136e48, whose name resource and character insert/delete/commit handlers 02135b14/02135bb4/02135ce8 prove name entry.
+func	func_ov012_02137440	NameEntry_IsDone	fix	Tests singleton from name-entry callback 02136e48; it is cleared in destruction message 2.
+data	data_ov012_021375c8	gNameEntryWindow	fix	Holds actual name-entry window object, assigned on message 1 and cleared on message 2 of 02136e48.
+func	func_ov009_02134c90	SaveMenu_Main	fix	Routes menu choice to 021342b4 loading game-state bytes or 02133e14 writing save-slot payload/directory.
+func	func_ov000_01fff110	Curve_RelocateChannelTables	fix	Adds loaded base to two table pointers; 01fff070 consumes these same fields as point arrays for linear interpolation.
+func	func_ov000_01fff638	Curve_RelocateVectorTables	fix	Relocates three 16-byte curve channels and advances over group flags; 01fff130 evaluates matching group as three-component vector.

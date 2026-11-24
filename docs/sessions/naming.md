@@ -2,34 +2,37 @@
 
 Goal: evidence-backed meaningful names for all functions and variables,
 including globals, parameters, locals and understood structure fields.
-Conventional loop indices/vector components may remain concise.
+Conventional loop indices and vector components may remain concise.
 
-Branch agent/naming, base main 06617106. No push authorized.
+Branch agent/naming; main 205ff056 contains landing1. No push authorized.
 ROM SHA-1 invariant: 7ec7646c527be6af87e3c7ab0ed454f952842001.
+Initial anonymous inventory: 7339 functions,1554 data,741 BSS,4 labels;
+460 proposal rows cover 458 distinct symbols. Broader coverage remains.
 
-Initial inventory: 7339 anonymous functions,1554 data,741 BSS,4 labels.
-460 proposal rows cover458 distinct symbols; broader coverage still needed.
+Landing1 complete: 115 symbols (99 functions,16 globals),4 drops.
+Commits 3ee20140/ef7d0aec/205ff056; selftest/review PASS; fullgate SHA-1 OK,
+link 44s (ffta2-decomp-land-20261123-201602.log). Cleared stale asm_ref.
 
-Landing1 ready:
--115 applied symbol names:99 functions/16 globals;4 unsupported rows dropped.
-- Main scope: SDK helpers, battle control/unit actors,text,map,save data.
-- Tools records3ee20140;src/config ef7d0aec. Semantic+mechanical review PASS.
-- Both Python3.9 selftests PASS: build/selftest/naming-landing1.log.
-- First evidence119 rows tracked in docs/research/names/verified-2026-11-23.tsv.
-- Current worktree:7240 anonymous functions,1548 data,731 BSS,4 labels.
-- Full gated landing is next; main still unchanged until gate succeeds.
+Landing2 ready for gate:
+-81 symbols (70 functions,11 globals),19 drops; C1+D1 verified outputs.
+-43 scoped parameter/local/field/helper names,13 files changed,14 examined.
+-Unit_TestFlagSafe has proven null guard; heap/list changes preserve scope.
+-13/13 edited functions MATCH; both Python 3.9 selftests PASS.
+-Independent semantic and mechanical review2 PASS (landing2_review.md).
+-Commits e0005a89 tools,4337ab45 global names,93a62b27 scoped names.
+-Current worktree has 196 applied symbol renames;503 non-placeholder symbols.
+-Remaining anonymous:7170 functions,1548 data,720 BSS,4 labels.
 
-Queued for next landing:
-- C_main_high_01:42 accepted,8 dropped;one Unit_TestFlag collision to resolve.
-- D_overlays_01:39 accepted,11 dropped;not applied yet.
-- locals_heap:43 parameter/local/field/helper names across13 files,14 examined;
-  patch unapplied and source hashes captured. Preserve unknown field meanings.
+Persistent evidence: docs/research/names/verified-2026-11-23.tsv (219 decisions),
+SDK/game/table/overlay reports and locals_heap map/evidence in that directory.
+Build artifacts and reviews: build/research/names/naming-pass1/.
 
-Plan: resolve collisions,apply only verified names,review and selftest,land
-through SHA-1 gate;then continue remaining proposal groups and unproposed
-subsystems. Never treat one batch as completion of the whole goal.
+Queued landing3 (not applied): B2 45 + C2 44 + D2 22 accepted,21 extras.
+Deduplicate 02083348: B2 accepts C2's SaveData_GetMetadata name.
+Active investigators: B3+B4 (68 rows),C3 (44 rows),sdk_extra_01 (up to60 new).
+SDK inputs exclude already completed proposals. All workers read-only;
+root alone applies names. No matching-batch claims are open.
 
-Artifacts: build/research/names/naming-pass1/ (inputs,outputs,evidence,patches).
-Root alone applies global renames; investigators remain read-only.
-Reports: landing1_review.md, A_sdk_01_02_evidence.md, B_main_low_01_evidence.md,
-C_main_high_01_evidence.md,D_overlays_01_evidence.md,locals_heap_evidence.md.
+Next: gate landing2;canonicalize/review/land queued names;finish original
+proposals and extend through unproposed SDK/game domains and scoped names.
+Never treat one batch as full goal completion. Other sessions stay paused.

@@ -27,8 +27,10 @@ evidence; apply through `tools/renames.txt` and the gated build.
 `kind`, `symbol`, `final_name`, `verdict` (keep/fix/drop), `reason`.
 A drop preserves an evidence gap; it is not a name to apply. Symbol names
 in evidence may be historical: use `python3 tools/rename.py which NAME`.
-`evidence-2026-11-23-sdk-main.md` gives source and primary-reference support
-for the first SDK/game group. Further verification groups are tracked in
+`evidence-2026-11-23-sdk-main.md` and
+`evidence-2026-11-23-tables-overlays.md` preserve semantic evidence for the
+first groups. `locals_heap_map.tsv` and `locals_heap_evidence.md` document
+parameter/local/field/helper decisions and their exact scopes. Further verification groups are tracked in
 `docs/sessions/naming.md` and `build/research/names/naming-pass1/`.
 
 The scope includes function/global names and parameters, locals and known
