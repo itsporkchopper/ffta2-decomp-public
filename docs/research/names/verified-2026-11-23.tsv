@@ -2028,3 +2028,84 @@ func	func_0208a5f0	Map_ProjectTileSurfacePosition	fix	Resolve tile world coordin
 data	data_0212f014	gMapCursorCoreState	fix	Initialized28byte cursor-state core owns mode/bob/speed/enabled/tile/bounds/callback; next symbol32bytes later leaves final4bytes unclassified.
 data	data_0211a904	gMapCursorBobOffsets	fix	Whole24byte signed offset table; draw indexes by frame-counter divided by two and subtracts value from cursor screen Y.
 data	data_0211cf20	gSwordCursorTextureName	fix	Exact complete16byte NUL-terminated com_swordcursor texture lookup key used by actual cursor quad renderer.
+data	data_0211bacc	gMslFloatNaN	fix	Primary four-byte float NaN initializer matches every ROM byte and all matched math-core references.
+data	data_02119584	gMslPowLog2HighParts	fix	Whole two-double high-part log2 breakpoint table matches primary object and power-core reduction uses.
+data	data_02119594	gMslPowReductionBases	fix	Whole primary two-double reduction-base array contains 1 and 1.5 and matches power-core indexing.
+data	data_021195a4	gMslPowLog2LowParts	fix	Whole two-double low-part log2 breakpoint table matches primary object and compensated power-core reduction.
+data	data_021195b4	gMslAtanLowParts	fix	Whole four-double low-part arctangent anchor array matches primary object and indexed reconstruction uses.
+data	data_021195d4	gMslAtanHighPartsAndCoefficients	fix	Configured whole interval contains exactly the primary four high anchor doubles followed by eleven polynomial coefficients; both arrays and all uses match.
+data	data_0211bbe4	gMslCurrentLocale	fix	Whole primary three-pointer current-locale record and all relocations match; actual wctomb dispatch uses its character-component field.
+data	data_0211bae0	gMslCLocaleCharacterConversions	fix	Whole C-locale character component is the primary decode/encode callback pair, with exact callback target identities.
+data	data_0211bae8	gMslCLocaleCollation	fix	Whole primary C-locale collation record matches both integer fields, accent field, native padding and table-pointer relocation.
+data	data_0211baf8	gMslCLocaleTime	fix	Whole primary C-locale time component matches all eight field-specific string relocations and the exact header model.
+data	data_0211bb18	gMslCLocaleCollationTable	fix	Whole primary 96-element unsigned-short collation table matches every byte and its owning collation-record relocation.
+data	data_0211bbf0	gMslCLocaleTwelveHourFormat	fix	Complete twelve-byte primary format string is identified by the C-locale Twelve_hr_format field and exact terminated bytes.
+data	data_0211bd04	gMslPrintfUppercaseInfinity	fix	Whole terminated INF string matches primary object and positive-infinity uppercase branches of both floating formatters.
+data	data_0211bd08	gMslPrintfLowercaseInfinity	fix	Whole terminated inf string matches primary object and positive-infinity lowercase branches of both floating formatters.
+data	data_0211bd1c	gMslPrintfUppercaseNaN	fix	Whole terminated NAN string matches primary object and sign-clear NaN uppercase branches of both floating formatters.
+data	data_0211bd20	gMslPrintfLowercaseNaN	fix	Whole terminated nan string matches primary object and sign-clear NaN lowercase branches of both floating formatters.
+data	data_0211bd88	gMslDecimalTwoToNegative32Digits	fix	Whole primary digit string matches the explicit exponent-minus32 conversion branch and exact decimal value.
+data	data_0211bdd0	gMslDecimalTwoToNegative4Digits	fix	Whole primary digit string625 matches the explicit exponent-minus4 branch with decimal exponent-minus2.
+data	data_0211bdd4	gMslDecimalTwoToNegative3Digits	fix	Whole primary digit string125 matches the explicit exponent-minus3 branch with decimal exponent-minus1.
+data	data_0211bdfc	gMslDecimalTwoTo7Digits	fix	Whole primary digit string128 matches the explicit power-of-two exponent7 branch and decimal exponent2.
+data	data_0211be00	gMslDecimalTwoTo8Digits	fix	Whole primary digit string256 matches the explicit power-of-two exponent8 branch and decimal exponent2.
+func	func_02049d74	EfxLoadRequest_Reset	fix	Clear used/handle fields, free owned file buffer and clear buffer/size in one16byte EFX request.
+func	func_02049dac	Efx_GetResourceFileSize	fix	Build actual EFX path from resource kind/id, open file, query size and close.
+func	func_02049ff4	Efx_GetLoadSize	fix	Return size field at offset4 of selected16byte EFX load request.
+func	func_0204a004	Efx_AcquireLoadRequest	fix	Reserve first unused one of eight16byte EFX request slots; return index or minus one.
+func	func_0204a03c	Efx_StartLoadRequest	fix	Allocate owned heap5 buffer, build actual EFX path, open and enqueue read into selected request.
+func	func_0204a204	Efx_PollLoadRequest	fix	Poll selected file handle; on completion close/clear handle and return completion result.
+func	func_0204a244	Efx_GetLoadBuffer	fix	Return selected EFX request buffer through its original strided field alias.
+func	func_0204a254	Efx_ResetLoadRequest	fix	Reset selected request and free its buffer without closing active handle separately.
+func	func_0204a26c	Efx_CancelLoadRequest	fix	Close active request handle when present then reset request and free buffer.
+func	func_0204a2a0	Efx_IsLoadRequestFree	fix	Test selected EFX request used field equals zero; distinct from file completion.
+func	func_0204a2bc	Efx_ReadCommonResource	fix	Blocking read of actual common/worldmap/auction/title EFX bundle into supplied buffer; preserve unsupported-kind paths.
+func	func_0202782c	Efx_FindResourceGroup	fix	Find existing EFX resource group by prototype type and resource id.
+func	func_020278d8	Efx_CreateResourceGroup	fix	Copy24c-byte resource group prototype, prepend typed owner list and initialize its resource tables/context.
+func	func_020275a0	Efx_ReleaseResourceGroup	fix	Unlink EFX resource group, release owned resource tables and all its instances, then free group.
+func	func_020304dc	Efx_ParseResource	fix	Recognize EFX0010/0009/0008 headers and parse/copy/relocate typed resource chunks into current group; reset parser version after parse.
+func	func_0202787c	Efx_FindInstance	fix	Find typed EFX instance by both handle identity halfwords.
+func	func_020279c0	Efx_CreateInstance	fix	Copy22c-byte prototype, prepend typed instance list and initialize associated runtime contexts.
+func	func_020276fc	Efx_ReleaseInstance	fix	Find/unlink exact instance in its typed list then destroy its runtime state and allocation.
+func	func_02027768	Efx_DestroyInstance	fix	Bind instance-owned runtime contexts, release them and free instance; list unlink belongs to callers.
+func	func_020277c8	Efx_ReleaseInstancesByResourceGroup	fix	Unlink/destroy every typed instance whose owner pointer equals supplied resource group.
+func	func_02027a78	Efx_CopyInstanceStateToContext	fix	Copy actual instance state into global execution context, preserving conditional clear and existing transfer sizes.
+func	func_02027b58	Efx_StartInstanceSequence	fix	Bind actual instance/resource context, initialize sequence resource when required, resolve selector mapping and start tagged command.
+func	func_02027cec	Efx_IsHandleSequenceActive	fix	Resolve typed handle, bind its owner/instance context and query selected command tag including associated live nodes.
+func	func_02027b10	Efx_StartHandleSequence	fix	Dispatch tagged EFX handle to its actual class-specific sequence starter.
+func	func_02027e44	Efx_RequestHandleRelease	fix	Prior-drop resolution: real EFX headers/loaders establish entity; dispatch class-specific release requests, retaining deferred async cleanup.
+func	func_020250f4	EfxPool_StartSequence	fix	Validate selector1..10 and exact generation/index handle in16-slot pool, then start instance sequence.
+func	func_020218a4	EfxCommon_StartSequence	fix	Find common EFX handle in32-entry table, set existing allocation mode and start instance sequence.
+func	func_020235d4	EfxMap_StartSequence	fix	Find map-common EFX handle in8-entry table, preserve context/heap setup and start instance sequence.
+func	func_02024344	EfxPool_RequestRelease	fix	Validate pool handle, call current-state release protocol and recycle slot only when teardown permits.
+func	func_020219fc	EfxCommon_ReleaseHandle	fix	Find common EFX handle, release its instance and compact32-entry table.
+func	func_0202336c	EfxMap_RequestRelease	fix	Find map-common EFX handle, request state-dependent teardown and compact8-entry table only when permitted.
+func	func_02038d80	Efx_InitSequenceContexts	fix	Zero current instance sixteen sequence-context pointers and two state words without freeing prior pointers.
+func	func_02038e5c	Efx_ClearSequenceContexts	fix	Release commands/free every existing one of sixteen current sequence contexts and clear its pointer.
+func	func_02038dd0	Efx_AttachSequenceResource	fix	If selected resource exists, allocate/init sequence context in first free one of sixteen current slots.
+func	func_02038eac	Efx_SelectSequenceResource	fix	Clear associated runtime state and existing sequence contexts, attach requested or fallback resource, then restart contexts.
+func	func_02039574	EfxSequence_Init	fix	Clear78-byte sequence context, bind descriptor and initialize fields; retain signed interval calculation without guessing units.
+func	func_0203965c	EfxSequence_ClearCommands	fix	Release/free and clear all24 command pointers in supplied sequence context.
+func	func_020396a4	EfxSequence_Restart	fix	Reset sequence state, free prior commands and start descriptor-triggered initial commands under original conditions.
+func	func_02039dc8	EfxSequence_StartCommand	fix	Allocate/init/start one16byte command in24-slot context, record tag/options and preserve serial/failure behavior.
+func	func_02039ce8	EfxSequence_StartUntaggedCommand	fix	Allocate/init/start command with zero tag and original context-index normalization.
+func	func_02039eac	EfxSequence_IsTagActive	fix	Test all24 command tags and original associated-node tag query for supplied selector.
+func	func_0203a21c	EfxCommand_Init	fix	Clear16byte command record and store descriptor pointer,serial and context index.
+func	func_020d88a0	BattleScriptNative_StartCurrentEffectSequence	fix	Decode selector and start sequence on script-owned current EFX handle.
+func	func_020d9348	BattleScriptNative_RequestEffectRelease	fix	Decode EFX handle and dispatch release request; no wait added.
+func	func_020d980c	BattleScriptNative_RequestCurrentEffectRelease	fix	Request release of EFX handle stored in battle-script context.
+func	func_020da078	BattleScriptNative_IsCurrentEffectSequenceActive	fix	Decode selector and write current EFX handle sequence-active result to VM result.
+func	func_020da2f8	BattleScriptNative_StartPooledEffectSequence	fix	Decode handle/selector, normalize selector to1/2/3 and invoke actual pool sequence forwarding entry.
+func	func_020da354	BattleScriptNative_WaitEffectSequence	fix	Decode handle/selector, normalize to1/2/3 and yield while handle sequence tag remains active.
+func	func_020d92c0	BattleScriptNative_StartCommonEffect	fix	Build original byte payload from unit properties, create common EFX handle, return it and start requested sequence.
+func	func_020248f8	EfxPool_StartSequenceThunk	fix	Original forwarding entry preserves incoming handle/selector and delegates to pool sequence starter despite no-argument draft.
+func	func_02021668	EfxCommon_CreateInstance	fix	Create typed common EFX instance with supplied byte payload,resource binding and original defaults; return generated handle.
+data	data_021289d8	gEfxCurrentResourceGroup	fix	Exactly bounded4byte current EFX resource-group pointer used by real parser/context binding.
+data	data_021289dc	gEfxCurrentInstance	fix	Exactly bounded4byte pointer to actual current22c-byte EFX instance.
+data	data_021289e0	gEfxResourceGroupsByType	fix	Exactly bounded four-pointer list-head table used by EFX group creation/find/release.
+data	data_021289f0	gEfxInstancesByType	fix	Exactly bounded four-pointer list-head table used by EFX instance creation/find/release.
+data	data_02128f30	gEfxCurrentSequenceSlots	fix	Exactly bounded4byte pointer to current instance sequence-slot context at instance+40.
+data	data_0211bf9c	gEfxParseVersion	fix	Exactly bounded mutable4byte parse-version selector set from EFX header and restored to10.
+data	data_0211bfa0	gEfxVersion10Magic	fix	Whole8byte EFX0010 NUL-terminated parser signature.
+data	data_0211bfa8	gEfxVersion9Magic	fix	Whole8byte EFX0009 NUL-terminated parser signature.
+data	data_0211bfb0	gEfxVersion8Magic	fix	Whole8byte EFX0008 NUL-terminated parser signature.

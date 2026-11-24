@@ -1,0 +1,48 @@
+{
+  "old_source": "docs/research/names/verified-2026-11-23.tsv",
+  "old_line": 249,
+  "old_row_text": "func\tfunc_02027e44\t\tdrop\tDispatch releases one of three handle classes but entity remains unproven; trace02024344/020276fc and loader resource paths.",
+  "old_row": [
+    "func",
+    "func_02027e44",
+    "",
+    "drop",
+    "Dispatch releases one of three handle classes but entity remains unproven; trace02024344/020276fc and loader resource paths."
+  ],
+  "proposed_new_row": [
+    "func",
+    "func_02027e44",
+    "Efx_RequestHandleRelease",
+    "fix",
+    "Prior-drop resolution: real EFX headers/loaders establish entity; dispatch class-specific release requests, retaining deferred async cleanup."
+  ],
+  "stronger_proof": {
+    "original_magic_literals": {
+      "0x0211bfa0": "EFX0010\u0000",
+      "0x0211bfa8": "EFX0009\u0000",
+      "0x0211bfb0": "EFX0008\u0000"
+    },
+    "tag1_chain": [
+      "02025448:actual EFX file size/path +async request",
+      "020254d4:create type1 group and parse loaded buffer with020304dc",
+      "020250f4:validate16-slot handle and start bound EFX instance sequence",
+      "02024344->02025764:state-dependent teardown; recycle only if release protocol returns1"
+    ],
+    "tag2_chain": [
+      "02021af4:read effect/common/c_all.efx",
+      "020278d8:type2 resource group",
+      "020304dc:parse actual EFX header/chunks",
+      "02021668:create typed instance bound to type2 resource group",
+      "020219fc->020276fc->02027768:release instance and compact32-entry handle table"
+    ],
+    "tag3_chain": [
+      "020238c0:load kind2 effect/map_common/a%03u.efx",
+      "02023938:create type3 group and parse loaded EFX buffer",
+      "02023424:create type3 instance bound to parsed group",
+      "0202336c->020239fc:state-dependent teardown and deferred8-entry table compaction"
+    ]
+  },
+  "release_caveat": "Tagged dispatcher requests class-specific release; class1/3 may leave slot linked when asynchronous/state protocol does not permit teardown. No unconditional destruction guarantee.",
+  "history_policy": "Preserve canonical old drop as history; parent records separately reviewed supersession rather than silently replacing old row.",
+  "production_edits": false
+}

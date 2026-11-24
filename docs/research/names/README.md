@@ -25,6 +25,11 @@ evidence; apply through `tools/renames.txt` and the gated build.
 
 `verified-2026-11-23.tsv` records independently checked rows, no header:
 `kind`, `symbol`, `final_name`, `verdict` (keep/fix/drop), `reason`.
+The ledger is an append-only decision history. A later accepted row may
+resolve an earlier drop when new evidence closes the recorded gap. Retain
+the old drop and link the separately reviewed resolution; accepted rows
+keep unique old-symbol identifiers. Historical drop counts therefore include
+resolved decisions; currently unresolved symbols exclude later acceptances.
 A drop preserves an evidence gap; it is not a name to apply. Symbol names
 in evidence may be historical: use `python3 tools/rename.py which NAME`.
 `evidence-2026-11-23-sdk-main.md` and
