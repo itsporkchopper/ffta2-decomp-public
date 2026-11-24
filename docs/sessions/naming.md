@@ -2,31 +2,31 @@
 
 Goal: meaningful names for all functions, globals, parameters, locals and fields.
 No push authorized or performed. Branch: agent/naming.
-Main ee613002 contains seven successful naming landings.
+Main c7084a11 contains eight successful naming landings.
 Original ROM SHA-1: 7ec7646c527be6af87e3c7ab0ed454f952842001.
 
-Landing 8 committed and ready for its full ROM gate:
-- 180 symbols: sound02 60, SDK05 60, game03 60 (158 functions,22 globals).
-- sound_locals_02:153 bindings in28 owners (27 changed,1 no-op).
-- All28 owners MATCH; both Python3.9 selftests PASS.
-- Independent AST binding/type/order/control invariance PASS.
-- Full7711-file production byte/path proof,160 moves,registry180 PASS.
-- Final semantic review8 PASS; no blocking findings.
-- Namespace records81913a17; source/config c8bc1c04.
-- Frozen base ee613002; final landing8_verified.tsv, not draft manifest.
+Landing9 committed and ready for full ROM gate:
+- SDK06 60 + Script04 60 =120 symbols (119 functions,1 BSS ownership flag).
+- heap_locals_02:149 bindings,30 owners,28 changed/2 no-op.
+- All base/proposed hashes and patch preflight verified by root.
+- Independent scoped AST/ref/type/order/macro checks PASS.
+- All30 heap owners MATCH; both Python3.9 selftests PASS.
+- Independent final7711-file/registry proof and durable checks PASS.
+- Final semantic review9 PASS; no blocking findings.
+- Namespace records38ddcac6; source/config2fed29a6.
+- Frozen base c7084a11; final landing9_verified.tsv and sources JSON.
 
-Current tree:1297 campaign symbol renames and1216 scoped bindings.
-1604 named symbols; anonymous:6347 functions,1421 data,569 BSS,4 labels.
-Durable ledger:1355 decisions,1297 accepted,58 unsupported with leads.
+Current tree:1417 campaign symbol names and1365 scoped bindings.
+1724 named symbols; anonymous:6228 functions,1421 data,568 BSS,4 labels.
+Durable ledger:1475 decisions,1417 accepted,58 unsupported with leads.
 
-Important: actual assembly proves OS_ResetSystem stack switch and
-CARD_UnlockRom incoming lockID absent from stale C signatures. Game heap
-getters preserve r0 via BL/POP. Preserve all signatures/types/layout/logic.
+Gate8:ffta2-decomp-land-20261124-001122.log,46-second link; asm_ref cleared.
+Gate8 added c7084a11 after f2c1f9bd: sole delta four identifier substitutions
+in uncompiled SpriteAnim_ReleaseLayer.c.key; SDK investigator verified it.
+Naming fast-forwarded; all selected heap .c owner contents were identical.
 
-Artifacts:build/research/names/naming-pass1 contains all reports,patches,
-hashes,reviews,manifests. Original failed7 inputs and recovery proofs remain.
-Last completed gate:ffta2-decomp-land-20261123-235656.log (47-second link).
-Stale asm_ref cleared after gate7; clear again after gate8.
-Next:full gated landing WITHOUT push.
-SDK06 and script04 read-only investigations active.
-Other paused sessions remain paused.
+Artifacts:build/research/names/naming-pass1 contains all reports,hashes,
+patches,reviews,manifests. Original failed7 inputs/recovery proofs remain.
+Next:full ROM gate without push; clear asm_ref.
+SDK07 and Script05 read-only investigations active.
+Ambiguous aliases/fields remain unchanged. Other sessions remain paused.

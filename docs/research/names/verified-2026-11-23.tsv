@@ -1353,3 +1353,123 @@ func	func_0208f074	Map_ReleaseContext	keep	If context absent returns;otherwise r
 func	func_0208f0d4	Map_IsContextMissing	keep	Returns comparison of map-control first pointer against0; release uses it as absent-context guard,distinct from initialized/loaded queries.
 func	func_0208f100	Map_RequestLoad	keep	Requires initialized idle context,copies requested mapID/three optionbytes,finds matching0x14-byte control entry by ID and sets load state3; loader consumes this state.
 func	func_0208f234	Map_RequestUnload	keep	Requires initialized and loaded(state0x10) context then sets state0x11; updater state0x11 frees loaded map resources and returns state2.
+func	func_02009a64	SND_StopSeq	keep	Enqueues STOP_SEQ command1 with player number and three zero arguments.
+func	func_02009a84	SND_PrepareSeq	keep	Four arguments enqueue PREPARE_SEQ command2 as player, sequence base, offset and bank.
+func	func_02009aac	SND_StartPreparedSeq	keep	One player argument enqueues START_PREPARED_SEQ command3.
+func	func_02009acc	SND_SetPlayerVolume	keep	Two arguments set player extFader at byte offset6 with width2, verified against SNDPlayer definition.
+func	func_02009ae4	SND_SetPlayerChannelPriority	keep	Two arguments set player priority at byte offset4 with width1, verified against SNDPlayer definition.
+func	func_02009afc	SND_SetTrackAllocatableChannel	keep	Three arguments enqueue ALLOCATABLE_CHANNEL command9 as player, track mask and channel mask.
+func	func_02009bb0	SND_SetupAlarm	keep	Five-argument ARM9 alarm setup registers callback/argument then enqueues command18 with alarm, tick, period and returned ID.
+func	func_02009bf0	SND_LockChannel	keep	Two arguments enqueue LOCK_CHANNEL command26 with channel mask and flags.
+func	func_02009c10	SND_UnlockChannel	keep	Two arguments enqueue UNLOCK_CHANNEL command27 with channel mask and flags.
+func	func_02009c30	SND_SetChannelVolume	keep	Three arguments enqueue CHANNEL_VOLUME command20 as channel mask, volume and data shift.
+func	func_02009c58	SND_SetupChannelPcm	keep	Ten PCM setup arguments pack channel/timer, data pointer, volume/shift/length and loop/format/pan/start exactly as SDK.
+func	func_02009ca4	SND_InvalidateSeqData	keep	Two address arguments enqueue INVALIDATE_SEQ command30 as start and end.
+func	func_02009cc4	SND_InvalidateBankData	keep	Two address arguments enqueue INVALIDATE_BANK command31 as start and end.
+func	func_02009ce4	SND_InvalidateWaveData	keep	Two address arguments enqueue INVALIDATE_WAVE command32 as start and end.
+func	func_02009d04	SND_SetMasterVolume	keep	One volume argument enqueues MASTER_VOLUME command23.
+func	func_02009d24	SND_SetOutputSelector	keep	Four output arguments enqueue OUTPUT_SELECTOR command25 in the primary left/right/channel1/channel3 order.
+func	func_02009d4c	SNDi_SetPlayerParam	keep	Four arguments enqueue PLAYER_PARAM command6 as player, byte offset, data and size.
+func	func_02009db8	SND_Init	keep	Idempotent ARM9 sound initialization creates mutex, initializes command system and alarm callbacks.
+func	func_0200a3f4	SndCommand_HandleAlarmReply	fix	Descriptive alias for primary ARM9 PxiFifoCallback: IRQ-locks, dispatches sound alarm reply data and restores interrupts.
+func	func_0200a528	SND_AlarmInit	keep	Initializes eight ARM9 alarm callback entries by clearing function, argument and generation ID.
+func	func_0200a578	SNDi_SetAlarmHandler	keep	Three arguments install indexed alarm callback/argument, increment generation ID and return that byte.
+func	func_0200a5a8	SNDi_CallAlarmHandler	keep	One packed reply decodes alarm index/ID and invokes callback only if generation matches.
+func	func_0200a5ec	SND_GetPlayerStatus	keep	Invalidates and returns the playerStatus word at offset4 of established SNDSharedWork.
+func	func_0200a640	SNDi_InitSharedWork	keep	One work pointer clears statuses/tags, initializes sixteen players and variables to defaults, then flushes all640 bytes.
+func	func_0200a6bc	SND_CalcChannelVolume	keep	One decibel value clamps to minus723..0, looks up volume and packs shift selected at minus240/minus120/minus60.
+func	func_0200a72c	SND_AssignWaveArc	keep	Bank/index/archive arguments unlink the previous archive association and insert the new wave-archive link under mutex.
+func	func_0200a7f8	SND_DestroyBank	keep	One bank pointer unlinks all four wave-archive associations under mutex with SDK cache stores.
+func	func_0200a890	SND_DestroyWaveArc	keep	One wave archive pointer traverses its bank links and clears both archive and next pointers under mutex.
+func	func_0200a8d8	SND_GetFirstInstDataPos	keep	SDK eight-byte structure return uses hidden r0 output pointer to initialize program/index to zero; bank argument is unused.
+func	func_0200a8f8	SND_GetNextInstData	keep	Bank/output/position arguments enumerate simple, drum-set and key-split instruments with primary iterator advancement.
+func	func_0200aaa8	SND_GetWaveDataCount	keep	One wave archive pointer returns waveCount at offset56 defined by the actual SDK header.
+func	func_0200aab0	SND_SetWaveDataAddress	keep	Archive/index/address arguments set one wave offset table word under mutex then store that cache range.
+func	func_0200aae4	SND_GetWaveDataAddress	keep	Archive/index getter resolves nonzero offsets below main-memory base relative to archive and preserves absolute addresses.
+func	func_020099d8	MIi_CardDmaCopy32	keep	DMA/source/destination/size arguments check DMA conflicts and zero length then arm fixed-source continuous card DMA32.
+func	func_02009a4c	MI_Init	keep	Zero-argument ARM9 initialization gives all WRAM to ARM7 and stops DMA channel0.
+func	func_0200fe50	CARDi_SetCardDma	keep	Zero-argument page setup arms CARD DMA for512 bytes then emits B7 page command and starts ROM control.
+func	func_0200fea4	CARDi_OnReadCard	keep	Zero-argument card-data IRQ stops DMA, advances one page and either rearms or completes task and callback.
+func	func_0200ff74	CARDi_TryReadCardDma	keep	One ROM-state argument tests DMA eligibility, manages cache ranges and installs card-data IRQ before first DMA page.
+func	func_020107fc	CTRDGi_InitCommon	keep	Zero-argument helper clears the four-byte CTRDG work record and obtains its cartridge lock ID.
+func	func_02010834	CTRDG_IsOptionCartridge	keep	Zero-argument predicate requires current cartridge presence and negates initialized AGB cartridge flag.
+func	func_0201085c	CTRDGi_IsAgbCartridgeAtInit	keep	Zero-argument getter returns the initialized isAgbCartridge bit from the primary CTRDG module-info record.
+func	func_02010874	CTRDG_GetAgbGameCode	keep	Zero-argument getter first checks current cartridge presence then returns initialized AGB game code.
+func	func_02010898	CTRDGi_GetAgbGameCodeAtInit	keep	Zero-argument getter returns module-info gameCode only when initialized cartridge is AGB.
+func	func_020108bc	CTRDG_GetAgbMakerCode	keep	Zero-argument getter first checks current cartridge presence then returns initialized AGB maker code.
+func	func_020108e0	CTRDGi_GetAgbMakerCodeAtInit	keep	Zero-argument getter returns the module-info makerCode halfword only for an initialized AGB cartridge.
+func	func_02010904	CTRDG_IsExisting	keep	Validates module ID and game code against live cartridge header under bus/timing lock and sets sticky removal flag on mismatch.
+func	func_02010a10	CTRDGi_ChangeLatestAccessCycle	keep	One timing-record pointer saves cartridge first/second ROM cycles and selects18/6-cycle timings.
+func	func_02010a58	CTRDGi_RestoreAccessCycle	keep	One timing-record pointer restores both saved cartridge ROM-cycle fields in EXMEMCNT.
+func	func_02010a8c	CTRDGi_LockByProcessor	keep	Lock-ID/state arguments save interrupt state and acquire cartridge bus unless already held by this processor.
+func	func_02010ae8	CTRDGi_UnlockByProcessor	keep	Lock-ID/state arguments unlock only a newly acquired cartridge lock and restore saved interrupt state.
+func	func_02010b0c	CTRDGi_SendtoPxi	keep	One data word is retried through cartridge-tag13 PXI with one wait loop between failures.
+func	func_02010b5c	CTRDG_Enable	keep	One Boolean updates permission flag and MPU cartridge-region access for non-option cartridges under IRQ lock.
+func	func_02010ba4	CTRDG_Init	keep	Idempotently initializes cartridge common/module info, PXI callbacks, task thread and default disabled permission.
+func	func_02010c58	CTRDGi_InitModuleInfo	keep	Zero-argument module setup copies cartridge header under bus lock, exports module fields and waits for ARM7 initialization reply.
+func	func_02010e4c	CTRDGi_CallbackForInitModuleInfo	keep	Cartridge PXI callback accepts command1 and sets ARM7-initialized work flag, otherwise terminates.
+func	func_02010e78	CTRDGi_PulledOutCallback	keep	Cartridge PXI callback accepts command17 once, runs user pullout callback and conditionally terminates.
+func	func_02010ed4	CTRDG_TerminateForPulledOut	keep	Zero-argument termination sends cartridge command2 before OS_Terminate.
+func	func_02010ee8	CTRDGi_CallbackForSetPhi	keep	PXI callback ignores all supplied values and clears the pending PHI-clock lock flag installed by cartridge initialization.
+func	func_02010efc	CTRDGi_InitTaskThread	keep	One work pointer initializes task records and creates cartridge worker with1024-byte stack and priority20 under IRQ lock.
+func	func_02010f88	CTRDGi_InitTaskInfo	keep	One task-info pointer clears the full36-byte primary CTRDGTaskInfo record.
+func	func_02113398	NameEntry_StartWithOverlay	fix	Mode one records overlay ownership and loads slot twelve before invoking NameEntry_Start with the unchanged mode.
+func	func_021133d0	NameEntry_PollAndReleaseOverlay	fix	Polls NameEntry_IsDone and, only when done and owned here, unloads the current overlay and clears ownership.
+data	data_02132e58	gNameEntryOwnsOverlay	fix	Only the managed name-entry starter sets this word, and its completion poll tests and clears it when releasing the overlay.
+func	func_0209f3c4	EventScript_OpStartNameEntry	fix	The registered packed command starts managed name entry and installs its completion poll in the generic callback-wait state.
+func	func_02090fb8	EventScript_InitManager	fix	Allocates and clears the event manager, resets its twelve thread slots and records Scene_GetCurrentId as its origin.
+func	func_0209100c	EventScript_ReleaseManager	fix	Kills the manager-owned event threads, frees the manager allocation and clears the manager pointer.
+func	func_020912b8	EventScript_CreateQueueTask	fix	Creates task ID 0x82 with EventScript_UpdateQueueTask and stores its task handle in the queue-control record.
+func	func_020912e4	EventScript_DestroyQueueTask	fix	Kills queue task ID 0x82 and clears its handle without confusing it with the separately allocated event manager.
+func	func_02091304	EventScript_GetOriginSceneId	fix	Reads the scene ID initialized from Scene_GetCurrentId and consulted by queue completion to restore the originating scene.
+func	func_02091324	EventScript_SetOriginSceneId	fix	Stores the scene ID initialized by the manager constructor and consumed by the queue-completion routing code.
+func	func_02091340	EventScript_ResetThreadSlots	fix	Resets exactly twelve event-thread slots to the empty minus-one sentinel without killing their tasks itself.
+func	func_02091ba8	EventScript_RequestQueueStart	fix	For a nonempty saved queue sets queue phase one, which the queue task consumes to begin script processing.
+func	func_02091bd0	EventScript_ResetQueueState	fix	Clears the event queue phase and the associated manager byte when queue processing is completed.
+func	func_02091bec	EventScript_GetQueueState	fix	Returns the queue phase whose values advance through requested, preparation, running and completion in the queue task.
+func	func_02091bfc	EventScript_IsQueueActive	fix	Returns whether the shared event queue phase is nonzero, including a pending start request.
+func	func_0203bb38	ScriptBuiltin_IsEventQueueActive	fix	Builtin ID sixteen writes the event-queue-active predicate into the typed VM integer result and returns completed status.
+func	func_0209157c	EventPath_GetBuffer	fix	Returns one of seventeen sixty-four-byte event path buffers, with null manager and out-of-range checks.
+func	func_02094eb4	EventPath_BuildStraight	fix	Constructs an axis-aligned path between tile coordinates, emitting an inclusive point sequence followed by a duplicated terminal point.
+func	func_02095064	EventPath_LoadDefinitions	fix	Decodes packed path definitions that either build a straight path or concatenate two previously defined paths.
+func	func_020950f0	EventPath_GetNodeCount	fix	Scans at most sixteen four-byte path records and returns the terminal-record index, or minus one when absent.
+func	func_02095120	EventPath_FindSharedEndpoint	fix	Compares both ends of two coordinate paths, writes their matching endpoint indices and identifies the matching pair.
+func	func_020951fc	EventPath_Concatenate	fix	Copies and orients two path buffers around a shared endpoint, joins their coordinates and writes a terminal record.
+func	func_02095374	EventPath_CopyPoints	fix	Copies only path coordinates to the output, optionally reversing their order, and preserves or rebuilds the terminal marker.
+func	func_0209d5b4	EventScript_OpBuildStraightPath	fix	The registered command decodes a path slot and two packed tile-coordinate pairs and constructs a straight event path.
+func	func_0209d688	EventScript_OpLoadPathDefinitions	fix	The registered command locates packed path definitions relative to the end of the current command and decodes them.
+func	func_0209d6e0	EventScript_OpConcatenatePaths	fix	The registered command decodes three path-slot selectors and concatenates the two source paths into the destination.
+func	func_0208fa4c	Map_SetViewPosition	fix	Sets the map view coordinates through the shared position setter, cancels interpolation and requests the view refresh.
+func	func_0209001c	Map_MoveViewPosition	fix	Starts map view interpolation from the same coordinates returned by Map_GetViewPosition, selecting timed or speed-based setup.
+func	func_0209010c	Map_IsViewMoving	fix	Checks the active map view interpolation count used by the map update loop, returning false when the map is not loaded.
+func	func_0208b7ec	MapView_SetPosition	fix	Writes the map view coordinates read by Map_GetViewPosition, updates derived view coordinates and marks the view changed.
+func	func_0208c174	MapView_InitTimedMove	fix	Initializes interpolation endpoints and the requested update count, with optional line steppers for each coordinate.
+func	func_0208c1f4	MapView_InitMoveBySpeed	fix	Initializes interpolation with an update count derived from twice the endpoint distance divided by the supplied speed.
+func	func_0208c2cc	MapView_UpdateMove	fix	Advances the map view interpolation counter, computes both coordinates and clears the count on reaching the destination.
+func	func_0208c3e4	MapView_CancelMove	fix	Cancels map view interpolation by clearing the active count tested by the map update loop.
+func	func_02095660	EventScript_MoveMapView	fix	Adapts event movement modes to immediate map-view positioning or timed interpolation and returns continue or callback-wait status.
+func	func_020956f4	EventScript_IsMapViewMoveDone	fix	Returns the inverse of the active map-view movement predicate as the event callback-wait completion test.
+func	func_0209cdc0	EventScript_OpMoveMapView	fix	The registered command decodes signed view coordinates and movement settings and waits on the map-view completion callback.
+func	func_0209ce10	EventScript_OpMoveMapViewToUnit	fix	The registered command resolves a unit tile, projects it into map-view coordinates and invokes the same movement adapter.
+func	func_02091fe4	Map_ProjectWorldPosition	fix	Projects world X, height and Z through the isometric sums and differences into screen coordinates and their depth term.
+func	func_020920c0	Map_WorldToTilePosition	fix	Converts world position components to tile coordinates by dividing horizontal axes by thirty-two and height by sixteen.
+func	func_02092154	Map_TileToWorldPosition	fix	Converts tile coordinates to world position using centered thirty-two-unit horizontal tiles and sixteen-unit height steps.
+func	func_020921c0	Map_ProjectTilePosition	fix	Converts tile coordinates to centered world position and invokes the shared isometric projection.
+func	func_02093c0c	EventScript_GetMessageData	fix	Returns the localized message payload bound by event-resource preparation and decoded by the message-record reader.
+func	func_02085078	EventMessage_ReadRecord	fix	Reads an indexed ten-byte localized message record, resolves its text offset and computes its maximum display line width.
+func	func_02084d58	EventMessage_MeasureMaxLineWidth	fix	Walks encoded text and its control tokens to compute the maximum line advance, including line breaks and cursor adjustments.
+func	func_02085318	EventMessage_GetTokenAdvance	fix	Returns font glyph advance or the signed width adjustment contributed by an encoded text control token.
+func	func_02094494	EventScript_QueueUnitStateAnimation	fix	Queues the established unit-state animation adapter for a resolved unit and returns that unit for the event wait state.
+func	func_020944dc	EventScript_QueueAllUnitStateAnimations	fix	Scans eighteen battle slots and invokes the established unit-state animation adapter for each eligible unit.
+func	func_0209455c	EventScript_GetDirectionTowardTile	fix	Compares an actor world position with a target tile center and selects facing along the dominant horizontal displacement.
+func	func_020946c4	EventScript_QueueUnitTurn	fix	Requests a change from the unit current facing, queues the initial animation and appends the actor turn sequence.
+func	func_0206e8f8	UnitActor_QueueTurnByUnit	fix	Queues direction-bearing actor commands around the four-direction cycle, inserting counted delays between intermediate facings.
+func	func_0209d518	EventScript_OpQueueUnitStateAnimation	fix	The registered command queues a state animation for one selected unit or all units and optionally waits for their queues.
+func	func_0209d584	EventScript_OpTurnUnit	fix	The registered command resolves a unit, queues the requested facing change and waits for the actor queue when needed.
+func	func_0209e540	EventScript_OpSelectUnitFacing	fix	The registered command derives a facing from its selection mode and queues the unit turn, entering actor-queue wait.
+func	func_0209d754	EventScript_OpStopMidi	fix	Stops event MIDI player slot zero and, when it existed, waits one update through the ordinary frame-wait state.
+func	func_0209d978	EventScript_OpStopSoundEffects	fix	Stops event sound-effect player slot one and, when it existed, waits one update through the ordinary frame-wait state.
+func	func_0209f528	EventScript_OpPlaySelectedSoundEffect	fix	Selects the primary or cloned event sound-effect player from the encoded selector and starts its requested sequence.
+func	func_0209f560	EventScript_OpStopSelectedSoundEffect	fix	Selects the primary or cloned event sound-effect player, stops it and waits one update when it existed.
+func	func_0209f59c	EventScript_OpFadeSelectedSoundEffectVolume	fix	Selects the primary or cloned event sound-effect player, applies the encoded duration and percentage fade and waits that duration.
+func	func_0209f88c	EventScript_OpDuckStreamVolume	fix	Fades an active stream between half and full volume over sixty updates, waiting thirty updates only on the half-volume path.
