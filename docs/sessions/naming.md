@@ -1,38 +1,39 @@
 # Naming campaign
 
 Goal active: meaningful names for functions/globals/parameters/locals/fields.
-No push authorized/performed. Branch agent/naming;base/main ec33fe60.
-Twenty-one full ROM gates PASS. Checkpoint22 applied,not yet landed.
+No push authorized/performed. Branch agent/naming;base/main HEAD923799fd.
+Twenty-two full ROM gates PASS;checkpoint23 applied,not committed/landed.
 ROM SHA-1:7ec7646c527be6af87e3c7ab0ed454f952842001.
-Through22:2428 campaign names,4047 scoped bindings;2735 named symbols.
-Anonymous:5319 functions,1365 data,523 BSS,3 labels. Registry2706.
-Ledger:2515 decisions,2428 unique accepts,87 drops/83 unresolved IDs.
+Through23:2474 campaign names,4139 scoped bindings;2781 named symbols.
+Anonymous:5274 functions,1364 data,523 BSS,3 labels. Registry2752.
+Ledger2561:2474 unique accepts,87 historical drops,83 unresolved IDs.
 
-Checkpoint22:40 symbols(39 functions+one complete4-byte BSS pointer),
-429 scoped bindings/74 owners:Selector39(261) +Transform35(168).
-All74 MATCH and78 briefs terminal PASS. All component semantic/binding/
-layout/ROM reviews PASS. Global40 valid0refused,65 rewrites/39 moves.
-Final7711-path source proof and Python3.9 selftests PASS;final audit PASS.
-Ledger exact2475-row prefix+40;all accepted-old identifiers unique.
-Historical020290b4 drop at row433 remains exact;independent explicit
-approval permits new EfxTransform_Find acceptance. Root resolution MD/JSON
-preserve old/new rows,ledger/evidence hashes and original missing proof.
-Full author/independent reports+leads and four scoped copies are durable.
+Checkpoint23:46 symbols(45 functions+one complete4-byte data pair),
+92 scoped bindings/27 owners/325 token edits. All27 MATCH,72 briefs PASS.
+ExactCurve patchfb1b2cf7;354 artifacts+independent1762260a verdict PASS.
+Game13reviewed92886580 andAuction33reviewed89fd90 canonical inputs;
+both independent PASS,2+9 reason-only corrections,names/actions/order exact.
+Positive full-source/map/getter audit:zero landed default-policy bindings
+need correction. Current27 scope delta exact,zero316 Auction-model overlap.
+Global46valid0refused;110 files rewritten,45 moves;asm_ref guard-cleared.
+Exact2515-ledger prefix+46 appended;all four resolved-drop histories intact.
+Durable copies:curve map/evidence,four exact errata MD/JSON,full composite
+reports and all three unresolved tables. Counts include bare kind:bss.
+Selftests session15560 exit0,both Python3.9 runs and final audit PASS.
 
-Next: name_game_b1 game_unresolved_01 investigating concrete atlas/range/
-CheckSale/policy gaps;counted equipment byte2 vs owned byte3 domain closed
-in source (sale availability=owned-equipped),raw ABI checks pending.
-Original discovery frozen before40 aliases;stable namespace notice sent;
-reconstruct exact scopes+landing22_verified.tsv and refresh current hashes.
-Source root explicitly NAMING;no investigator production edits.
+Next:SoundExtra05(name_sound_01) exact23 anonymous curve functions;
+initial raw/proposed92 copies frozen;whole contracts/callers/ROM pending.
+Actual current stage:923799fd+92patch+46aliases,registry2752/ledger2561.
+Its95 raw models have zero46 old-symbol refs;compose exact92 patch and
+preserve initial raw snapshots/stage labels with measured correction.
+Next:AuctionLocals02(name_script_04),new bindings in32 approved owners;
+exclude all24 maps and preserve prior binding identities;partition pending.
+Source root explicitly NAMING;investigators make no production edits.
 
-Allocator erratum remains additive;third Mem_AllocFromHeap input ignored,
-fourth requests signed±32. Mem_AllocSigned(heapId,signedSize) forwards6;
-actual alignment belongs to NNS_FndAllocFromExpHeapEx input3. Names correct.
+Allocator erratum additive;Mem_AllocFromHeap input3 ignored,input4 signed32;
+Mem_AllocSigned(heapId,signedSize) forwards6. Current names remain correct.
 Bounded-data plan/addendum read-only,not implemented. Unknown tails remain
 SortCenterX/NNS player/EFX cache;no duplicate-address aliases introduced.
-History ledger now has four resolved-drop IDs,each exact old drop+one
-acceptance:02027e44,02027de8,020496cc,020290b4. Never overwrite history.
-Next:separate commits,
-original-ROM gate without push. Other sessions stay paused.
-Artifacts:build/research/names/naming-pass1.
+Four resolved-drop IDs each retain exact old drop+one acceptance:
+02027e44,02027de8,020496cc,020290b4. Never overwrite history.
+Artifacts:build/research/names/naming-pass1. Other sessions stay paused.

@@ -1,0 +1,167 @@
+{
+  "original_package_preserved": true,
+  "original_tsv_sha256": "bb30d31ac5ecaf7eeed4062230df31433039e4c6c1c5a16b48f7769924739322",
+  "reviewed_tsv_sha256": "89fd90acf52fb2a23fdb7542fbbe8cfb5ff3d5335939a69c4f00ee3f13b777c8",
+  "reason_changes": 9,
+  "all_first_four_columns_and_order_unchanged": true,
+  "semantic_scope": "Numeric precision and narrowing comparison-choice marker only;no code/name/action edits",
+  "all_affected_default_marker_occurrences": [
+    {
+      "path": "overlay_extra_02_callback_resource_abi.json",
+      "source_sha256": "65c5de30f2cef70bddd89eec0b880b80e6f05c7cfc76c612184f0c2cfc4c3375",
+      "line": 97,
+      "historical_text": "      \"contract\": \"r0 task,r1 message ID,r2 window positioning value. Config flag/default-choice restrictions,state numbers and description message pair remain exact;no yes/no or gameplay-confirmation meaning inferred.\"",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_candidates.json",
+      "source_sha256": "475d375437dd7c275710c2a6d7365b57d034fe04c7a0981c4efc1679e11dde58",
+      "line": 127,
+      "historical_text": "    \"proof\": \"After pad/touch activation,create choice and description windows;update description when choice changes,wait through close states,destroy both and retry on state9;return whether final choice differs from default.\",",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_candidates.json",
+      "source_sha256": "475d375437dd7c275710c2a6d7365b57d034fe04c7a0981c4efc1679e11dde58",
+      "line": 128,
+      "historical_text": "    \"abi\": \"r0 task,r1 message ID,r2 window positioning value. Config flag/default-choice restrictions,state numbers and description message pair remain exact;no yes/no or gameplay-confirmation meaning inferred.\"",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_candidates.json",
+      "source_sha256": "475d375437dd7c275710c2a6d7365b57d034fe04c7a0981c4efc1679e11dde58",
+      "line": 135,
+      "historical_text": "    \"proof\": \"Create/open message window,wait for state7,compare chosen index with actual default index,close/destroy and return whether they differ.\",",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_candidates.json.pre_global_addition.snapshot",
+      "source_sha256": "78debce060dbf28ee4728f0edb6442a5f455962e7bd3dbd64040929b961a1854",
+      "line": 127,
+      "historical_text": "    \"proof\": \"After pad/touch activation,create choice and description windows;update description when choice changes,wait through close states,destroy both and retry on state9;return whether final choice differs from default.\",",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_candidates.json.pre_global_addition.snapshot",
+      "source_sha256": "78debce060dbf28ee4728f0edb6442a5f455962e7bd3dbd64040929b961a1854",
+      "line": 128,
+      "historical_text": "    \"abi\": \"r0 task,r1 message ID,r2 window positioning value. Config flag/default-choice restrictions,state numbers and description message pair remain exact;no yes/no or gameplay-confirmation meaning inferred.\"",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_candidates.json.pre_global_addition.snapshot",
+      "source_sha256": "78debce060dbf28ee4728f0edb6442a5f455962e7bd3dbd64040929b961a1854",
+      "line": 135,
+      "historical_text": "    \"proof\": \"Create/open message window,wait for state7,compare chosen index with actual default index,close/destroy and return whether they differ.\",",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_document.py",
+      "source_sha256": "9f14c1c642e2a6e7cef16ecbbcf64613a073128228891161a7c3535c778dc51d",
+      "line": 32,
+      "historical_text": "'InitializeMessageIds writes the fixed seven message IDs consumed by actual windows,under the original opaque predicate. ShowChoiceMessage compares actual current/default choice indices after state7 and closes/destroys the object. ShowChoiceMessageWithDescription preserves initial pad/touch activation,second-window message updates,raw state3/5/7/9/10/11 tests,default-choice restriction and retry loop. No yes/no or gameplay-confirmation interpretation is assigned. DestroyListedUiObjects destroys the stored IDs by address and resets count,without guessing a widget category.','',",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_evidence.md",
+      "source_sha256": "5c65175853a4ff78bcd1f091e726c1a170986d925a1af223ba3a7fe87308a7b8",
+      "line": 57,
+      "historical_text": "InitializeMessageIds writes the fixed seven message IDs consumed by actual windows,under the original opaque predicate. ShowChoiceMessage compares actual current/default choice indices after state7 and closes/destroys the object. ShowChoiceMessageWithDescription preserves initial pad/touch activation,second-window message updates,raw state3/5/7/9/10/11 tests,default-choice restriction and retry loop. No yes/no or gameplay-confirmation interpretation is assigned. DestroyListedUiObjects destroys the stored IDs by address and resets count,without guessing a widget category.",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_evidence.md",
+      "source_sha256": "5c65175853a4ff78bcd1f091e726c1a170986d925a1af223ba3a7fe87308a7b8",
+      "line": 175,
+      "historical_text": "`func_ov004_021387ac`: After pad/touch activation,create choice and description windows;update description when choice changes,wait through close states,destroy both and retry on state9;return whether final choice differs from default.",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_evidence.md",
+      "source_sha256": "5c65175853a4ff78bcd1f091e726c1a170986d925a1af223ba3a7fe87308a7b8",
+      "line": 177,
+      "historical_text": "ABI/storage: r0 task,r1 message ID,r2 window positioning value. Config flag/default-choice restrictions,state numbers and description message pair remain exact;no yes/no or gameplay-confirmation meaning inferred.",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_evidence.md",
+      "source_sha256": "5c65175853a4ff78bcd1f091e726c1a170986d925a1af223ba3a7fe87308a7b8",
+      "line": 181,
+      "historical_text": "`func_ov004_02138ad0`: Create/open message window,wait for state7,compare chosen index with actual default index,close/destroy and return whether they differ.",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_out.tsv",
+      "source_sha256": "bb30d31ac5ecaf7eeed4062230df31433039e4c6c1c5a16b48f7769924739322",
+      "line": 16,
+      "historical_text": "func\tfunc_ov004_021387ac\tAuction_ShowChoiceMessageWithDescription\tfix\tAfter pad/touch activation,create choice and description windows;update description when choice changes,wait through close states,destroy both and retry on state9;return whether final choice differs from default.",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_out.tsv",
+      "source_sha256": "bb30d31ac5ecaf7eeed4062230df31433039e4c6c1c5a16b48f7769924739322",
+      "line": 17,
+      "historical_text": "func\tfunc_ov004_02138ad0\tAuction_ShowChoiceMessage\tfix\tCreate/open message window,wait for state7,compare chosen index with actual default index,close/destroy and return whether they differ.",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_out.tsv.pre_global_addition.snapshot",
+      "source_sha256": "8c1c9f7b525a3ecbc432620e0c043aefcfdc438436dd488aa2416e332bd9ec39",
+      "line": 16,
+      "historical_text": "func\tfunc_ov004_021387ac\tAuction_ShowChoiceMessageWithDescription\tfix\tAfter pad/touch activation,create choice and description windows;update description when choice changes,wait through close states,destroy both and retry on state9;return whether final choice differs from default.",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_out.tsv.pre_global_addition.snapshot",
+      "source_sha256": "8c1c9f7b525a3ecbc432620e0c043aefcfdc438436dd488aa2416e332bd9ec39",
+      "line": 17,
+      "historical_text": "func\tfunc_ov004_02138ad0\tAuction_ShowChoiceMessage\tfix\tCreate/open message window,wait for state7,compare chosen index with actual default index,close/destroy and return whether they differ.",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_rom_validation.json",
+      "source_sha256": "2f870dee59ca18638ccef9eac83d322dd1634a42c641abe36bdb5a24cbf939f3",
+      "line": 3459,
+      "historical_text": "      \"contract\": \"r0 task,r1 message ID,r2 window positioning value. Config flag/default-choice restrictions,state numbers and description message pair remain exact;no yes/no or gameplay-confirmation meaning inferred.\"",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_rom_validation.json.pre_global_addition.snapshot",
+      "source_sha256": "a3f4fed3f755550e2508a961f70049f542ab6e0a6e2cd80c727828b7caa20e2b",
+      "line": 3418,
+      "historical_text": "      \"contract\": \"r0 task,r1 message ID,r2 window positioning value. Config flag/default-choice restrictions,state numbers and description message pair remain exact;no yes/no or gameplay-confirmation meaning inferred.\"",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_write.py",
+      "source_sha256": "4752bad620e24629138a7457195bacd9e6adff993c694bdc00cdcebc43cd14e4",
+      "line": 20,
+      "historical_text": "f('021387ac','ShowChoiceMessageWithDescription','After pad/touch activation,create choice and description windows;update description when choice changes,wait through close states,destroy both and retry on state9;return whether final choice differs from default.','r0 task,r1 message ID,r2 window positioning value. Config flag/default-choice restrictions,state numbers and description message pair remain exact;no yes/no or gameplay-confirmation meaning inferred.')",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_write.py",
+      "source_sha256": "4752bad620e24629138a7457195bacd9e6adff993c694bdc00cdcebc43cd14e4",
+      "line": 21,
+      "historical_text": "f('02138ad0','ShowChoiceMessage','Create/open message window,wait for state7,compare chosen index with actual default index,close/destroy and return whether they differ.','r0 task,r1 message selector truncatedu16,r2 descriptor value;return Boolean. Exact window flags and task yield1 retained;no yes/no or unconditional success claim.')",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_write.py.pre_global_addition.snapshot",
+      "source_sha256": "b0ca2873f817de962a86f9d4c6a80efa841587b07bbc1c1974d34e6406d07d29",
+      "line": 20,
+      "historical_text": "f('021387ac','ShowChoiceMessageWithDescription','After pad/touch activation,create choice and description windows;update description when choice changes,wait through close states,destroy both and retry on state9;return whether final choice differs from default.','r0 task,r1 message ID,r2 window positioning value. Config flag/default-choice restrictions,state numbers and description message pair remain exact;no yes/no or gameplay-confirmation meaning inferred.')",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    },
+    {
+      "path": "overlay_extra_02_write.py.pre_global_addition.snapshot",
+      "source_sha256": "b0ca2873f817de962a86f9d4c6a80efa841587b07bbc1c1974d34e6406d07d29",
+      "line": 21,
+      "historical_text": "f('02138ad0','ShowChoiceMessage','Create/open message window,wait for state7,compare chosen index with actual default index,close/destroy and return whether they differ.','r0 task,r1 message selector truncatedu16,r2 descriptor value;return Boolean. Exact window flags and task yield1 retained;no yes/no or unconditional success claim.')",
+      "superseded_interpretation": "Any initial/default-choice or confirmation/cancellation interpretation of the stored comparison-choice marker"
+    }
+  ],
+  "erratum_markdown_sha256": "01b0c7ab8ad601d87e7da6669117aef1b845d038360a73fc669916df26e2db29",
+  "production_identifier_impact": "PASS:7640 source/header files and140maps;no affected landed binding,including priorAuction28;initialState is unrelated0x88-byte ItemSelect initialization block",
+  "subsequent_curve_scope_compatibility_sha256": "ab1708ed77c7808ef2dbae6487c58d9fe1e82a7dd82473d7dc2b00a811b876ac"
+}

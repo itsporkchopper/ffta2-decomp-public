@@ -1,0 +1,38 @@
+{
+  "status": "REASON_ONLY_CORRECTIONS",
+  "original_tsv": "game_unresolved_01_out.tsv",
+  "original_tsv_sha256": "c08e8d75bf7a6eaf64845990f202df52168a005069e4441e46dfb8ceb4cc5e87",
+  "reviewed_tsv": "game_unresolved_01_reviewed.tsv",
+  "reviewed_tsv_sha256": "92886580c1cc817f40dbad946b673f065ae5f55dc5df05ccad5474f7b704dc2a",
+  "exact_same_pairs_actions_and_order": true,
+  "rows": [
+    {
+      "row": 1,
+      "old_symbol": "func_020f1358",
+      "new_symbol": "Inventory_AdjustQuantity",
+      "old_reason": "Finds or creates the item entry, adds a signed delta to owned byte3, clamps to0..99 and returns the unmet signed remainder; removes empty entries.",
+      "reviewed_reason": "Finds or creates the item entry, adds a signed delta to owned byte3, clamps to0..99 and returns the unmet signed remainder; when the result is nonpositive it calls the existing compaction routine, whose zero-positive-count early return is preserved.",
+      "changed_columns": [
+        5
+      ]
+    },
+    {
+      "row": 13,
+      "old_symbol": "func_0210cd8c",
+      "new_symbol": "ItemSelect_SetItemSelectable",
+      "old_reason": "Positive caller value clears per-item mask1; zero sets it. Row rendering dims masked items and ordinary confirmation rejects them; the separate global bypass remains explicit.",
+      "reviewed_reason": "Nonzero caller value clears per-item mask1; zero sets it. Row rendering dims masked items and ordinary confirmation rejects them; the separate global bypass remains explicit.",
+      "changed_columns": [
+        5
+      ]
+    }
+  ],
+  "primary_words": {
+    "020f12e4": "e3570000 cmp r7,#0",
+    "020f12e8": "08bd83f8 popeq",
+    "0210cdb0": "e3520000 cmp r2,#0",
+    "0210cdb4": "03a03001 moveq r3,#1",
+    "0210cdb8": "13a03000 movne r3,#0"
+  },
+  "historical_author_files_unchanged": true
+}
