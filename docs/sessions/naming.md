@@ -1,33 +1,39 @@
 # Naming campaign
 
 Goal active: meaningful names for functions/globals/parameters/locals/fields.
-No push authorized or performed. Branch agent/naming;base/main a3f809c0.
-Seventeen full ROM gates PASS. Main clean. Checkpoint18 applied,not landed.
-ROM SHA-1:7ec7646c527be6af87e3c7ab0ed454f952842001.
-Through18:2169 campaign names,3007 scoped bindings;2476 named symbols.
-Anonymous:5570 functions,1367 data,529 BSS,3 labels. Registry2447.
-Ledger2256 decisions,2169 accepted,87 historical drops/84 unresolved IDs.
-Gate17:ffta2-decomp-land-20261124-033416.log;43-second link;asm_ref cleared.
+No push authorized or performed. Branch agent/naming; base/main 0d6e10ab.
+Eighteen full ROM gates PASS. Checkpoint19 applied, not yet landed.
+ROM SHA-1: 7ec7646c527be6af87e3c7ab0ed454f952842001.
+Through19: 2258 campaign names, 3091 scoped bindings; 2565 named symbols.
+Anonymous: 5488 functions, 1365 data, 524 BSS, 3 labels. Registry 2536.
+Ledger: 2345 decisions, 2258 accepted, 87 drops / 84 unresolved IDs.
 
-Checkpoint18 scope-only:24 overlay owners,115 bindings,519 tokens.
-29 parameters,53 locals,33 fields;types/layout/order/logic unchanged.
-Original Script12 snapshots reconstruct exactly through namespace changes.
-All24 owner MATCH checks,selftests(bothPython3.9),diff check and final
-independent semantic/mechanical/production/durable review PASS.
-Canonical ledger and registry remain byte-identical;zero global names/moves.
-Exact scoped maps/evidence copied to docs/research/names/overlay_locals_01_*.
-Next:separate src/docs commits and original-ROM gate without push.
+Checkpoint19: 89 symbols (82 functions, 2 data, 5 BSS), 84 item bindings.
+Sources frozen in landing19_sources.json; baseline 0d6e10ab.
+Item scope: 28 owners, 84 bindings (12 parameters, 9 locals, 63 fields),
+241 identifier edits. All 28 MATCH checks and independent scope review PASS.
+Game04: 569 snapshots, 213 owner + 194 incoming relocations; 3 reason-only
+corrections preserve all pairs. Pointer count 21 and mixed cached-u16 use
+are documented; original research artifacts and guarded manifest preserved.
+Sound03: all 118 sources, 47 ARM envelopes / 154 relocations reviewed.
+Final production proof PASS: 7,711 paths = strict scope + 89 substitutions,
+82 moves, exact registry prefix/append. Full reports/leads/scoped maps copied
+and canonical ledger exact 2256-row prefix +89. Final durable audit PASS.
+Selftests PASS both Python 3.9 runtimes; separate commits and ROM gate next.
 
-Parallel research,not part of18:
-- name_sound_01 sound_extra_03 has50 draft candidates,47 EFX helper
-  functions+3 globals. Caller/ABI/ROM evidence still pending;no production edits.
-- name_sdk_1 bounded_data_support_01 read-only minimal tool plan/probes.
-  Typed data extents,BSS decimal parsing and asmsrc containment need support;
-  symbol-name replacement must preserve kind/data metadata. No implementation.
+Next: name_game_b1 Game05 support helpers around 0210e000..021104a8,
+expanded through direct producers/dependencies. Stable namespace sent;
+final snapshots use the naming worktree. No investigator production edits.
+Name_sound_01 efx_locals_02 is naming remaining Sound03 scoped bindings.
 
-History-aware ledger:02027e44/02027de8/020496cc retain original drops
-plus unique accepted resolutions. Never overwrite historical decisions.
-SortCenterX0213163e configured6/proved2/tail4 remains deferred.
-NNS player32*36=1152,tail4 unknown;whole owner remains deferred.
-Duplicate same-address aliases unsafe;unknown gaps must stay outside owners.
-Artifacts:build/research/names/naming-pass1. Other sessions remain paused.
+Bounded-data plan + independent corrective addendum are complete, read-only,
+not implemented. Per-module exact/contained lookup and known physical cuts
+need explicit contracts; real bounds adoption is a separate future step.
+Three observed runtimes (3.9.6, pyenv3.14.4, Homebrew3.14.6) reproduce Game
+proofs; historical executable paths were unrecorded, versions now clarified.
+
+History-aware ledger preserves drops plus unique accepted resolutions for
+02027e44/02027de8/020496cc. Never overwrite historical decisions.
+SortCenterX configured6/proved2/tail4; NNS player 32*36 + unknown4;
+EFX cache 0x120/0x124 + unknown4 remain deferred. No duplicate-address aliases.
+Artifacts: build/research/names/naming-pass1. Other sessions remain paused.

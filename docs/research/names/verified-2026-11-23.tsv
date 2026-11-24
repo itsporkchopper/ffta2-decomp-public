@@ -2254,3 +2254,92 @@ data	data_ov004_0213e018	gAuctionLayoutName	fix	Original ROM exact NUL-terminate
 data	data_ov004_0213e024		drop	Logical resource string 'mini_map' spans9 bytes including NUL, but configured interval spans12 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.
 data	data_ov004_0213e030	gAuctionSysResourceName	fix	Original ROM exact NUL-terminated resource string 'auc_sys' occupies all8 bytes to next configured symbol; actual loader/constructor consumes this key. No trailing bytes.
 data	data_ov004_0213e038		drop	Logical resource string 'help' spans5 bytes including NUL, but configured interval spans8 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.
+func	func_0202802c	EfxAudio_ClearArchiveRecord	fix	Clear exactly0x48bytes in one archive-cache record; no unload is performed.
+func	func_02028040	EfxAudio_InitArchiveCache	fix	Initialize four0x48byte archive cache records through exact clear helper; actual scene initializer calls it.
+func	func_02028070	EfxAudio_ResetArchiveCache	fix	Clear same four archive-cache records during broader EFX reset without inventing archive unload.
+func	func_020280a0	EfxAudio_RetainArchive	fix	Retain matching archive path or record a new one; optionally start automatic game-player archive load and store player pointer.
+func	func_02028198	EfxAudio_ReleaseArchive	fix	Prefix archive basename, decrement matching reference, optionally force unload and clear record/output.
+func	func_02028278	EfxAudio_ReleaseAllArchivesTask	fix	Yield while archive reads complete, unload/clear all cached players and set completion flag only once counts are zero.
+func	func_0202833c	EfxAudio_RequestArchiveReleaseAll	fix	Create actual archive-release coroutine; preserves completion-flag scheduling behavior.
+func	func_0202835c	EfxAudio_IsArchiveReleaseFinished	fix	Return bounded completion word written by release-all coroutine; request does not eagerly reset it.
+func	func_0203869c	EfxAudio_PlaySoundEvent	fix	Actual EFX event callback plays loaded archive sequence or named common/event/prefix-selected player with existing volume calculation.
+func	func_0203887c	EfxSequenceResource_InitTable	fix	Zero128 sequence descriptor pointers and count in currently bound resource-group subcontext.
+func	func_020388bc	EfxSequenceResource_ClearTable	fix	Release current sequence resources through original borrowed/packed ownership branches then reinitialize table.
+func	func_020389a8	EfxSequenceResource_GetOrCreate	fix	Return existing explicit-index descriptor or allocate/init0x6c descriptor; index0 searches free1..127.
+func	func_02038a58	EfxSequenceResource_Release	fix	Release descriptor command resources, free descriptor, clear128table slot and decrement count.
+func	func_02038ab4	EfxSequenceResource_GetOrCreateCommand	fix	Resolve/create sequence descriptor then resolve/create its command descriptor.
+func	func_02038ad8	EfxSequenceResource_ReleaseCommand	fix	Release selected command resource only when selected sequence descriptor exists.
+func	func_02038b00	EfxSequenceResource_AllocateCommandEntry	fix	Resolve/create selected sequence and command resource then allocate its typed entry of supplied byte size.
+func	func_02038b30	EfxSequenceResource_CopyHeader	fix	EFX chunk600 path copies0x2c header into allocated descriptor then updates last-selector metadata.
+func	func_02038b68	EfxSequenceResource_BindDescriptor	fix	Packed EFX chunk600 path binds in-place descriptor, installs ID, clears16 child pointers and updates selector metadata.
+func	func_02038be8	EfxSequenceResource_CopyCommandHeader	fix	EFX chunk610 path copies4-byte command header and counted payload into allocated command resource.
+func	func_02038c34	EfxSequenceResource_BindCommandDescriptor	fix	Packed chunk610 path installs in-place command descriptor and clears its entry pointers using original0-to16 count normalization.
+func	func_02038ca8	EfxSequenceResource_CopyCommandEntry	fix	Chunk620 path allocates entry from encoded sequence/command/entry IDs, copies payload and invokes original type dispatch.
+func	func_02038d18	EfxSequenceResource_BindCommandEntry	fix	Packed chunk620 path compacts payload in place, installs pointer in command entry table and invokes original type dispatch.
+func	func_020392fc	EfxSequenceResource_InitDescriptor	fix	Initialize actual0x6c sequence descriptor defaults and16 command pointers with selective original writes.
+func	func_020393a8	EfxSequenceResource_ClearCommands	fix	Release/free all16 command descriptors owned by supplied sequence descriptor and clear pointers.
+func	func_020393f4	EfxSequenceResource_ResetDescriptor	fix	Release old command resources, reinitialize descriptor and store supplied resource index byte.
+func	func_02039440	EfxCommandResource_GetOrCreate	fix	Return existing command descriptor or allocate/init0x54 descriptor in explicit/first free16slot.
+func	func_020394d0	EfxCommandResource_Release	fix	Clear nested entries, free selected command descriptor and clear sequence resource slot; original range guard retained.
+func	func_02039514	EfxSequenceResource_UpdateLastSelector	fix	Scan11 selector map bytes and record last nonzero index in existing nibble, preserving original flag/sentinel side effect.
+func	func_0203a08c	EfxCommandResource_Init	fix	Initialize command-resource header/default16entry capacity and clear entry pointers.
+func	func_0203a0d0	EfxCommandResource_ClearEntries	fix	Delegate to command-resource reset with resource index zero, releasing old entries.
+func	func_0203a0e0	EfxCommandResource_Reset	fix	Release present child entries, restore16capacity and write original index/header defaults.
+func	func_0203a14c	EfxCommandResource_AllocateEntry	fix	Replace explicit-index entry or allocate first empty entry, store entry index/type and pointer.
+func	func_0203a1ec	EfxCommandResource_ReleaseEntry	fix	Free selected present entry and clear exact pointer; no extra index validation.
+func	func_02038f6c	Efx_ClearSequencesAndRequestHandleRelease	fix	Clear current sequence contexts then request release of four stored pool-handle words and zero those slots; no child-category or immediate-teardown claim.
+func	func_02038fbc	Efx_UpdateSequenceContexts	fix	Update current16 sequence contexts and associated nodes, free completed contexts and preserve original activity return semantics.
+func	func_02039838	EfxSequence_Update	fix	Advance supplied sequence state, update/free commands, dispatch descriptor schedules/callbacks and return original continuation result.
+func	func_02039ef8	EfxSequence_ReleaseCommandBySerial	fix	Release first matching command serial and associated low-byte node keys with original NULL behavior.
+func	func_02039fb0	EfxSequence_ReleaseCommandsExceptSerial	fix	Release all nonmatching command serials and associated low-byte node keys.
+func	func_0202f654	EfxNode_InitContext	fix	Initialize current node-list context and32 key/ref tracking records; no prior-node freeing implied.
+func	func_0202f8ec	EfxNode_ReleaseAll	fix	Traverse/release every current node then zero list head/tail and original counter.
+func	func_0202f93c	EfxNode_Create	fix	Allocate/zero0x13c-byte runtime node and append to current instance node list.
+func	func_0202f9ac	EfxNode_Release	fix	Unlink node, release owned child payload/list and reference tracker then free runtime allocation.
+func	func_0202fd64	EfxNode_ReleaseBySerial	fix	Release nodes whose compound key low byte equals supplied command serial; exact comparison retained.
+func	func_0202fda8	EfxNode_ReleaseExceptSerial	fix	Release nodes whose compound key low byte differs from supplied command serial.
+func	func_0202fdec	EfxNode_UpdateAll	fix	Advance original context counter, bind/update each node and release those whose update returns zero.
+func	func_0202ff28	EfxNode_Find	fix	Find current-list node by exact compound key and two discriminator bytes; retain their original widths/comparisons.
+func	func_0202ff78	EfxNode_HasSequenceTag	fix	Search current node list for exact stored sequence tag at+0x10a.
+data	data_0211bf88	gEfxAudioArchiveReleaseFinished	fix	Complete4byte initialized completion word, only release-all worker writes0/1 and getter returns it.
+data	data_02119900	gEfxAudioArchivePathTemplate	fix	Complete64byte initialized path-template buffer copied whole before appending archive basename; actual sound/effect/ prefix.
+data	data_02128b7c	gEfxCurrentNode	fix	Complete4byte current runtime-node pointer bound from allocated/list nodes before actual update/render handlers.
+func	func_02110504	ItemInfo_DrawUnitStats	keep	Draws selected unit stats and equipped-item comparison deltas into sub OAM; reads the verified item records and eight-stat comparison array.
+func	func_02111274	ItemInfo_RunUnitViewTask	keep	Initializes the unit-stat view, loads its graphics, processes full/detail redraw flags until shutdown, then clears the active-task word.
+func	func_02111394	ItemInfo_StartUnitViewTask	keep	Creates the unit-stat view task at priority 3 with callback 02111274 and task id bc.
+func	func_021113b4	ItemInfo_StopUnitView	keep	Requests unit-view task shutdown, releases text/graphics and three owned ability-detail buffers, and shuts down its item-icon helper.
+func	func_02111490	ItemInfo_SetUnit	keep	Changes the unit pointer consumed by Unit_GetProperty during stats/equipment rendering and requests refresh only when the pointer changes.
+func	func_021114bc	ItemInfo_ShowEquipment	keep	Requests the equipment detail view and stores its selected equipment slot, clamping nonnegative slots beyond the five-slot range.
+func	func_021114e8	ItemInfo_ShowAbilityCategory	keep	Requests the paged ability detail view and installs the ability category through 02111634.
+func	func_02111504	ItemInfo_NextAbilityPage	keep	Advances or wraps the six-entry ability page while that detail panel is visible, marks text redraw and plays the navigation sound.
+func	func_02111568	ItemInfo_PreviousAbilityPage	keep	Decrements or wraps the ability page in the visible ability detail view and schedules its redraw.
+func	func_021115c8	ItemInfo_SetComparisonItem	keep	Updates the selected item and refresh flag, enabling item-stat comparison when requested by the current detail view.
+func	func_02111624	ItemInfo_GetItem	keep	Returns the selected item id that ItemData_GetRecord and item-name rendering consume.
+func	func_02111634	ItemInfo_SetAbilityCategory	keep	Changes the category used to build the unit ability list, clears page index/count and schedules detail reconstruction.
+func	func_0211173c	ItemInfo_PreviewEquipmentStats	keep	Computes eight comparison stats for the selected unit using the supplied five-item equipment array; callers substitute a candidate item into that array.
+func	func_02111788	ItemInfo_ClearStatComparison	keep	Clears the entire 20-byte comparison mode/stat block and refreshes the view when comparison was active.
+func	func_021117b8	ItemInfo_SetComparisonStats	keep	Selects direct stat-comparison mode and copies exactly eight supplied 16-bit stats into the comparison block.
+func	func_02111804	ItemInfo_BeginSharedGraphicsLoad	keep	Initializes the two shared menu-graphics requests and starts their loads unless the shared graphics payload is already retained.
+func	func_02111894	ItemInfo_PollSharedGraphicsLoad	keep	Polls the shared graphics requests and transfers the completed graphics payload into the item-info owner.
+func	func_02111900	ItemInfo_ReleaseSharedGraphics	keep	Releases both shared graphics requests and the retained graphics payload, then clears its pointer and load-active flag.
+func	func_0211195c	ItemInfo_GetSharedGraphicsData	keep	Returns the shared graphics payload installed by the completed load and released by 02111900.
+func	func_0211198c	ItemInfo_AreTextTransfersComplete	keep	Polls graphics-transfer completion through 02057354 for the exact retained values and ten detail-panel handles used by the original body; preserves its additional owner+96 cached-u16 check.
+func	func_02111a24	ItemInfo_ClearItemName	keep	Destroys the item-name text handles and removes the associated item icon from slot 6.
+func	func_02111a50	ItemInfo_UpdateItemName	keep	Formats selected item name from message id item plus 2af8 and updates its icon, or clears the name/icon when no item is selected.
+func	func_02111ad4	ItemInfo_DrawItemStats	keep	Draws selected item stat bonuses, its three ability rows and associated progress/name text using item records and sub OAM.
+func	func_02112054	ItemInfo_RunItemViewTask	keep	Runs the item-specific view task, loads its graphics and redraws names/stats until shutdown clears the active-task word.
+func	func_021120f4	ItemInfo_StartItemViewTask	keep	Creates the item-view task with callback 02112054, priority 3 and task id bc.
+func	func_02112114	ItemInfo_StopItemView	keep	Requests item-view shutdown and releases its graphics, item-name windows and item-icon helper.
+func	func_0211213c	ItemInfo_SetItem	keep	Updates the item id used by item records and name rendering, requesting refresh only on a changed value.
+func	func_021121b4	ItemInfo_IsMenuTransitionIdle	keep	Preserves the result of 02101b84, which tests the shared menu-transition busy word for zero; overlay callers consume the returned r0.
+func	func_021121c0	ItemInfo_IsReady	keep	Returns the ready word set after item-info graphics uploads and cleared when starting or closing a view.
+func	func_021121d0	ItemInfo_GetDetailView	keep	Returns the detail-view selector consumed by equipment, item-ability and paged unit-ability rendering.
+func	func_021121e0	ItemInfo_GetDetailTransitionState	keep	Returns the panel animation state advanced by 0210ecf4 through hidden, entering, shown, leaving and switching states.
+func	func_021121f0	ItemInfo_RequestDetailView	keep	Starts showing a detail view, requests hiding for zero, or queues a view replacement after animating the current panel offscreen.
+func	func_021122fc	ItemInfo_ShowItemComparison	keep	Requests the selected-item ability detail view, installs its item id and enables item-stat comparison when previously disabled.
+func	func_02112334	ItemInfo_IsDetailTransitioning	keep	Tests exactly the entering, leaving and switching states advanced by the panel-scroll updater.
+func	func_02112374	ItemInfo_IsTaskActive	keep	Returns the active-task word set by each view task and cleared when its shutdown loop finishes.
+data	data_02132634	gItemInfoState	keep	Complete a0-byte item-info owner: selected unit/item, detail paging and buffers, readiness/redraw/task flags, 21 stat tilemap pointers spanning owner+40 through owner+94, and shared graphics ownership through offset 9c.
+data	data_021326d4	gItemInfoStatComparison	keep	Complete 14-hex-byte comparison block: mode word followed by eight u16 stats, cleared as a whole and read by the unit-stat comparison renderer.
+data	data_02132bc4	gItemInfoDetailPanel	keep	Complete 50-hex-byte detail-panel owner cleared by 0210e378, containing view/transition/scroll state plus ten text-window handles and their ten u16 cached values.
+data	data_02132bd8	gItemInfoDetailTextHandles	keep	Exact interior view at detail panel plus 14-hex: ten consecutive s32 handles initialized/destroyed in ten-entry loops, with existing member aliases preserved.
