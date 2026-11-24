@@ -1,0 +1,2 @@
+function_symbol	scope	old	new	evidence
+func_0201d64c	parameter:func_0201d64c	v	resourceLanguageIndex	Actual signed-byte setter stores incoming s8 into the same resource-language byte read by message archive/index and localized path consumers;full LANG settings,title and owner-info producer chain proves resourceLanguageIndex without validation or firmware-enum assumptions.

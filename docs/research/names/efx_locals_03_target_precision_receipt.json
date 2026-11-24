@@ -1,0 +1,12 @@
+{
+  "original_freeze_sha256": "72fa1aa28d53e67ebd7113d43466cea16ad08045754427e0cd0eb2907ed8c594",
+  "owner": "func_0202e9a8",
+  "scope": "O.f28",
+  "old": "f28",
+  "initial_provisional_target": "lastEmissionAccumulator",
+  "final_proposed_target": "emissionCheckAccumulator",
+  "reason": "Original store precedes count evaluation and emission attempts;zero/negative counts or full free list can yield no emitted element. Name must not imply a successful emission occurred.",
+  "identities_or_counts_changed": false,
+  "prior_accepted_binding_refinement": false,
+  "initial_freeze_and_sources_preserved": true
+}

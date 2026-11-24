@@ -1,0 +1,264 @@
+{
+  "status": "ADDITIVE_EXACT_FROZEN_UNIT_RESEARCH_AND_PROVISIONAL_RECEIPT",
+  "canonical_drop_resolutions": 0,
+  "source_artifacts": {
+    "unit_extra_03_primary_proofs.json": "029d603cf04c99a8e1ac416a7e4dc7a7215e62f9f6d6f3b57575277f7b9ef08a",
+    "unit_extra_03_independent_proofs.json": "928bcad415ff08c05dd8c4a3bce3628e648a28e185300f28d69227cc8d395a96",
+    "unit_extra_03_stage_chronology.json": "bd0df3502b30191f4a8c350bd3159811020126342a8c5f607686c8bc6cc2a593"
+  },
+  "author_receipts": {
+    "historical_research_rows": [
+      {
+        "path": "build/research/names/naming-pass1/unit_extra_01_unresolved.tsv",
+        "file_sha256": "d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0",
+        "line": 5,
+        "exact_row": "func_020ba740\tAssigns byte9 from available numeric identifiers with flag-dependent roster/battle scans.\tFollow Unit_GetProperty7 consumers and every byte9 producer before naming the identifier entity or the eligibility flags.",
+        "row_sha256": "2767b14ae4ebcac3ec130c5260890c710842d0c4be980ff7a820106d5d755f86"
+      },
+      {
+        "path": "build/research/names/naming-pass1/unit_extra_01_unresolved.tsv",
+        "file_sha256": "d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0",
+        "line": 10,
+        "exact_row": "func_020b8c0c / func_020b8c48 / func_020baa44\tDirect insertion/removal and teardown effects are primary supporting evidence only, outside the announced25.\tConsider a separately screened naming partition; preserve lack of duplicate insertion protection and teardown flag-dependent retention.",
+        "row_sha256": "24a14b4e1490487c4a3ac233bdf681ac782b3f3b06f24c29e4d1611d4bc39cb1"
+      },
+      {
+        "path": "build/research/names/naming-pass1/unit_extra_02_unresolved.tsv",
+        "file_sha256": "b1ab5f5ab4f55723de9e2f7adb89d43171b420fe6d9467044fe62008cf4fdceb",
+        "line": 3,
+        "exact_row": "func_020b546c\tFiltered slot selection sorts units by one-based index, then applies0xf8..0xfe selector branches and raw flag priorities.\tComparator is proved and proposed separately; selector/faction/priority policy remains numeric, so the broad selector operation is held.",
+        "row_sha256": "c824584f5578930529764384f9b016792dd49c68b2ce6e76f01b3db73a22314f"
+      },
+      {
+        "path": "build/research/names/naming-pass1/unit_extra_02_unresolved.tsv",
+        "file_sha256": "b1ab5f5ab4f55723de9e2f7adb89d43171b420fe6d9467044fe62008cf4fdceb",
+        "line": 4,
+        "exact_row": "func_020b58bc\tReturns Battle_GetContext()+0xc918 word for the0x7f selector branch.\tNeed the actual producer and all consumers before naming the stored unit/context role.",
+        "row_sha256": "338de53345ed9274a8255f1a810b67369cda3870dd9dee0ffef6134c071ff06d"
+      },
+      {
+        "path": "build/research/names/naming-pass1/unit_extra_02_unresolved.tsv",
+        "file_sha256": "b1ab5f5ab4f55723de9e2f7adb89d43171b420fe6d9467044fe62008cf4fdceb",
+        "line": 6,
+        "exact_row": "func_020baa44\tActual teardown separately unlinks/clears slot/unit fields and removes a battle pointer, with flag-dependent storage retention.\tOld Unit01 research lead remains exact; no free/destroy/lifetime claim is made from its callee list.",
+        "row_sha256": "7baea43ece50158522e749700e6b9efe6abf6315c4a33ac982b77d13772cb92f"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-sdk-main.md",
+        "file_sha256": "9b2538a6fee33530d84e1e88b6f25e27bbe826a13f8cf01cfa7cb479558ec056",
+        "line": 59,
+        "exact_row": "- Battle entries are 18 records of 0x48 bytes at func_020bca94(), backed by func_0208333c()+4. func_020b5874 selects slot id-1; func_020b5278 property0x4a returns entry+0. func_020b546c iterates the table, reads that pointer and uses func_020b4e18 plus unit flags; func_02086670 returns it via func_020b58a8, or null for -1. Unit_GetByBattleSlot describes the pointer result; proposed Prop4aOrZero concealed this established relationship.",
+        "row_sha256": "67d2811124fa8b93462e8ee51569e02868b3e772b0a00634f49060fae231a537"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-tables-overlays.md",
+        "file_sha256": "8e0e4d448609d5a9dab350010f4a9512ef83a5f8f8c9624dd7d9541a78630d0e",
+        "line": 13,
+        "exact_row": "- System table4: 52-byte entries, max index0x335. `func_02071d24` uses the entry's targeting flags while resolving grid targets, and `func_020bae78` checks its per-type learned-ability indexes at entry+0x24..0x2f against per-unit progress. This supports AbilityData. No individual field meaning beyond those operations was assigned.",
+        "row_sha256": "28a76e3acf16fb7561370221d576a66f917a55cb3c8fd5933052d769f5b6f97a"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-tables-overlays.md",
+        "file_sha256": "8e0e4d448609d5a9dab350010f4a9512ef83a5f8f8c9624dd7d9541a78630d0e",
+        "line": 18,
+        "exact_row": "- System table0: 28-byte template entries, max0x71. `func_020b9360` initializes unit+6 from template+0x12, unit+0xc from template+0x10, and optional unit+0x10/+0x12 overrides from template+0x14/+0x16. `func_020badac` retrieves the template's name string through Msg_GetString. This supports UnitTemplate.",
+        "row_sha256": "054bd317b40dfaea97241cbf054b46dddb071cd99b74396867e4ef91ac010a3e"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-24-efx-node-unit.md",
+        "file_sha256": "94e3049265069771ed714315347bde5159a61faa27e695a2b213092a9745687b",
+        "line": 159,
+        "exact_row": "The full original bodies of every receiving caller were inspected, including the complete large event-op dispatcher `func_020cceb0`, the battle effect dispatcher `func_0206a9d4`, the item-info consumers and all involved ov007/008/011 consumers. All directly matched model definitions were checked. Further decisive support bodies include `Unit_GetTilePosition`, `Unit_GetDirection`, `Unit_GetBattleSlotProperty`, `UnitActor_GetTilePosition`, `func_020b851c`, `func_020bbf0c`, `func_020bbb00`, the name generator and message lookup/load path. These source bytes are included in the full immutable original tree even when they are not an immediate261-relocation endpoint.",
+        "row_sha256": "e2fb1a8d17175f9f1e0ada185b9ba5c4eb18f3bb908a31c77318f276ecb1a4a4"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-24-efx-node-unit.md",
+        "file_sha256": "94e3049265069771ed714315347bde5159a61faa27e695a2b213092a9745687b",
+        "line": 225,
+        "exact_row": "func_020ba740\tAssigns byte9 from available numeric identifiers with flag-dependent roster/battle scans.\tFollow Unit_GetProperty7 consumers and every byte9 producer before naming the identifier entity or the eligibility flags.",
+        "row_sha256": "2767b14ae4ebcac3ec130c5260890c710842d0c4be980ff7a820106d5d755f86"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-24-efx-node-unit.md",
+        "file_sha256": "94e3049265069771ed714315347bde5159a61faa27e695a2b213092a9745687b",
+        "line": 230,
+        "exact_row": "func_020b8c0c / func_020b8c48 / func_020baa44\tDirect insertion/removal and teardown effects are primary supporting evidence only, outside the announced25.\tConsider a separately screened naming partition; preserve lack of duplicate insertion protection and teardown flag-dependent retention.",
+        "row_sha256": "24a14b4e1490487c4a3ac233bdf681ac782b3f3b06f24c29e4d1611d4bc39cb1"
+      }
+    ],
+    "historical_full_file_retrieval": "initial rows+SHA frozen in capture; later exact whole-file copies match those initial observed SHA; original capture bytes unchanged"
+  },
+  "independent_receipts": {
+    "historical_rows": [
+      {
+        "exact_row": "func_020ba740\tAssigns byte9 from available numeric identifiers with flag-dependent roster/battle scans.\tFollow Unit_GetProperty7 consumers and every byte9 producer before naming the identifier entity or the eligibility flags.",
+        "file_sha256": "d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0",
+        "line": 5,
+        "path": "build/research/names/naming-pass1/unit_extra_01_unresolved.tsv",
+        "row_sha256": "2767b14ae4ebcac3ec130c5260890c710842d0c4be980ff7a820106d5d755f86"
+      },
+      {
+        "exact_row": "func_020b8c0c / func_020b8c48 / func_020baa44\tDirect insertion/removal and teardown effects are primary supporting evidence only, outside the announced25.\tConsider a separately screened naming partition; preserve lack of duplicate insertion protection and teardown flag-dependent retention.",
+        "file_sha256": "d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0",
+        "line": 10,
+        "path": "build/research/names/naming-pass1/unit_extra_01_unresolved.tsv",
+        "row_sha256": "24a14b4e1490487c4a3ac233bdf681ac782b3f3b06f24c29e4d1611d4bc39cb1"
+      },
+      {
+        "exact_row": "func_020b546c\tFiltered slot selection sorts units by one-based index, then applies0xf8..0xfe selector branches and raw flag priorities.\tComparator is proved and proposed separately; selector/faction/priority policy remains numeric, so the broad selector operation is held.",
+        "file_sha256": "b1ab5f5ab4f55723de9e2f7adb89d43171b420fe6d9467044fe62008cf4fdceb",
+        "line": 3,
+        "path": "build/research/names/naming-pass1/unit_extra_02_unresolved.tsv",
+        "row_sha256": "c824584f5578930529764384f9b016792dd49c68b2ce6e76f01b3db73a22314f"
+      },
+      {
+        "exact_row": "func_020b58bc\tReturns Battle_GetContext()+0xc918 word for the0x7f selector branch.\tNeed the actual producer and all consumers before naming the stored unit/context role.",
+        "file_sha256": "b1ab5f5ab4f55723de9e2f7adb89d43171b420fe6d9467044fe62008cf4fdceb",
+        "line": 4,
+        "path": "build/research/names/naming-pass1/unit_extra_02_unresolved.tsv",
+        "row_sha256": "338de53345ed9274a8255f1a810b67369cda3870dd9dee0ffef6134c071ff06d"
+      },
+      {
+        "exact_row": "func_020baa44\tActual teardown separately unlinks/clears slot/unit fields and removes a battle pointer, with flag-dependent storage retention.\tOld Unit01 research lead remains exact; no free/destroy/lifetime claim is made from its callee list.",
+        "file_sha256": "b1ab5f5ab4f55723de9e2f7adb89d43171b420fe6d9467044fe62008cf4fdceb",
+        "line": 6,
+        "path": "build/research/names/naming-pass1/unit_extra_02_unresolved.tsv",
+        "row_sha256": "7baea43ece50158522e749700e6b9efe6abf6315c4a33ac982b77d13772cb92f"
+      },
+      {
+        "exact_row": "- Battle entries are 18 records of 0x48 bytes at func_020bca94(), backed by func_0208333c()+4. func_020b5874 selects slot id-1; func_020b5278 property0x4a returns entry+0. func_020b546c iterates the table, reads that pointer and uses func_020b4e18 plus unit flags; func_02086670 returns it via func_020b58a8, or null for -1. Unit_GetByBattleSlot describes the pointer result; proposed Prop4aOrZero concealed this established relationship.",
+        "file_sha256": "9b2538a6fee33530d84e1e88b6f25e27bbe826a13f8cf01cfa7cb479558ec056",
+        "line": 59,
+        "path": "docs/research/names/evidence-2026-11-23-sdk-main.md",
+        "row_sha256": "67d2811124fa8b93462e8ee51569e02868b3e772b0a00634f49060fae231a537"
+      },
+      {
+        "exact_row": "- System table4: 52-byte entries, max index0x335. `func_02071d24` uses the entry's targeting flags while resolving grid targets, and `func_020bae78` checks its per-type learned-ability indexes at entry+0x24..0x2f against per-unit progress. This supports AbilityData. No individual field meaning beyond those operations was assigned.",
+        "file_sha256": "8e0e4d448609d5a9dab350010f4a9512ef83a5f8f8c9624dd7d9541a78630d0e",
+        "line": 13,
+        "path": "docs/research/names/evidence-2026-11-23-tables-overlays.md",
+        "row_sha256": "28a76e3acf16fb7561370221d576a66f917a55cb3c8fd5933052d769f5b6f97a"
+      },
+      {
+        "exact_row": "- System table0: 28-byte template entries, max0x71. `func_020b9360` initializes unit+6 from template+0x12, unit+0xc from template+0x10, and optional unit+0x10/+0x12 overrides from template+0x14/+0x16. `func_020badac` retrieves the template's name string through Msg_GetString. This supports UnitTemplate.",
+        "file_sha256": "8e0e4d448609d5a9dab350010f4a9512ef83a5f8f8c9624dd7d9541a78630d0e",
+        "line": 18,
+        "path": "docs/research/names/evidence-2026-11-23-tables-overlays.md",
+        "row_sha256": "054bd317b40dfaea97241cbf054b46dddb071cd99b74396867e4ef91ac010a3e"
+      },
+      {
+        "exact_row": "The full original bodies of every receiving caller were inspected, including the complete large event-op dispatcher `func_020cceb0`, the battle effect dispatcher `func_0206a9d4`, the item-info consumers and all involved ov007/008/011 consumers. All directly matched model definitions were checked. Further decisive support bodies include `Unit_GetTilePosition`, `Unit_GetDirection`, `Unit_GetBattleSlotProperty`, `UnitActor_GetTilePosition`, `func_020b851c`, `func_020bbf0c`, `func_020bbb00`, the name generator and message lookup/load path. These source bytes are included in the full immutable original tree even when they are not an immediate261-relocation endpoint.",
+        "file_sha256": "94e3049265069771ed714315347bde5159a61faa27e695a2b213092a9745687b",
+        "line": 159,
+        "path": "docs/research/names/evidence-2026-11-24-efx-node-unit.md",
+        "row_sha256": "e2fb1a8d17175f9f1e0ada185b9ba5c4eb18f3bb908a31c77318f276ecb1a4a4"
+      },
+      {
+        "exact_row": "func_020ba740\tAssigns byte9 from available numeric identifiers with flag-dependent roster/battle scans.\tFollow Unit_GetProperty7 consumers and every byte9 producer before naming the identifier entity or the eligibility flags.",
+        "file_sha256": "94e3049265069771ed714315347bde5159a61faa27e695a2b213092a9745687b",
+        "line": 225,
+        "path": "docs/research/names/evidence-2026-11-24-efx-node-unit.md",
+        "row_sha256": "2767b14ae4ebcac3ec130c5260890c710842d0c4be980ff7a820106d5d755f86"
+      },
+      {
+        "exact_row": "func_020b8c0c / func_020b8c48 / func_020baa44\tDirect insertion/removal and teardown effects are primary supporting evidence only, outside the announced25.\tConsider a separately screened naming partition; preserve lack of duplicate insertion protection and teardown flag-dependent retention.",
+        "file_sha256": "94e3049265069771ed714315347bde5159a61faa27e695a2b213092a9745687b",
+        "line": 230,
+        "path": "docs/research/names/evidence-2026-11-24-efx-node-unit.md",
+        "row_sha256": "24a14b4e1490487c4a3ac233bdf681ac782b3f3b06f24c29e4d1611d4bc39cb1"
+      }
+    ],
+    "historical_closure_limits": {
+      "ability/name tables": "Original resource strides/fields, byte progress writes and actual message/label consumers close operation contracts, without filling unknown flags/tails or introducing whole globals.",
+      "func_020b546c": "All filters/sort/preferences and caller selection role are proved; numeric policy meanings remain held.",
+      "func_020b58bc": "Producers and unit consumers establish a neutral context reference; universal turn/selected identity remains unclaimed.",
+      "func_020ba740": "Assigned/displayed/sorted number is proved; unique identifier/faction is still unproved.",
+      "func_020baa44": "Complete battle removal and conditional retention are proved; heap destruction/mode-owner identity remain unclaimed."
+    },
+    "bb110_reason_only_correction": [
+      {
+        "final_reason": "Returns1 if any of24 roster units passes the per-unit learned-bit predicate; incoming wrapper02113afc sets surplus r1=1 then literal-address BX tail-calls it.",
+        "old": "func_020bb110",
+        "old_reason": "Returns1 if any of24 roster units passes the per-unit learned-bit predicate; also installed as a predicate callback."
+      }
+    ],
+    "stage_chronology": {
+      "AST_initial_attempt": "unit_extra_03_ast_initial_path_difference retains a draft comparison failure caused only by anonymous-record source paths; final comparison normalizes source-path context inside types,never literal values",
+      "all34_identifier_verdict_tuples_unchanged": true,
+      "canonical_rows": 2661,
+      "coordinator_reported_current_HEAD": "d87beda7fce4d9de5e3d5e21b64a70e25232eaa0",
+      "durable_maps": 30,
+      "final_output_sha256": "ddaf6adaf38392f78e1ac056ecfa824147b89a2fa72f0137009edfeac3a94ecd",
+      "historical_whole_file_recapture": "Later additional whole-file copies match their exact initially recorded SHA; initial source capture remains unchanged",
+      "initial_HEAD": "017b7c6bf032d7ce928e0a83bab5eaafc8ea00eb",
+      "initial_capture_sha256": "496482b383e0b1cf6db9b83ee42c240f79a4d0293ad7e4400aad3b94e8ed6414",
+      "initial_stage": "017b committed checkpoint25 exact final50 production; Unit17/67 and EFX7/34 plus approved27 still unapplied",
+      "original_research_rows_and_hashes_frozen_initially": true,
+      "pending_inputs": "captured observations are immutable; other build-only work may evolve; no production scope assumes their finality",
+      "provisional_output_sha256": "c44c82b553cae06310aa5e175b38b3d4a0c88659ffa1500bdfcf683a9345e6c3",
+      "provisional_reason_correction": [
+        {
+          "new_reason": "Returns1 if any of24 roster units passes the per-unit learned-bit predicate; incoming wrapper02113afc sets surplus r1=1 then literal-address BX tail-calls it.",
+          "old_reason": "Returns1 if any of24 roster units passes the per-unit learned-bit predicate; also installed as a predicate callback.",
+          "symbol": "func_020bb110"
+        }
+      ],
+      "registry_pairs": 2852,
+      "root44_observation": {
+        "metadata_sha256": "90e4e3a8352547c58b39f3d0082b070c271f59aaaf5815ffa28359af43e8d39f",
+        "sha256": "c8fcd9e59c3bf878c8390b0e46a45261548d5ad273cc6ef6a53b5c1e8cf48501",
+        "status": "unfrozen author output observation,notapproval/history;preserved unchanged",
+        "table": "landing27_observed_candidates.tsv"
+      },
+      "root_reported_gate": "checkpoint26 pass/all7626functions/all1508502bytes/originalSHA/link42s",
+      "source_bytes_compared_against_all7711_expected_paths": true,
+      "source_stages": [
+        {
+          "description": "strict Unit17/67/282",
+          "patch_sha256": "f5d2f6cf629bf3dc6212a7fce4172aaf0baef0f4bd8b1cff640a3331f5894bf9",
+          "stage": 1
+        },
+        {
+          "description": "strict EFX7/34/225",
+          "patch_sha256": "4dde712ec917b5759575271e108e609740453a287f84055618d2756979b28215",
+          "stage": 2
+        },
+        {
+          "description": "simultaneous approved27aliases,27moves and exact registry append",
+          "stage": 3,
+          "table_sha256": "d3694f04d0544a9b54aff8d62781ce0101dc84ca6503dbd80081eea119122b40"
+        }
+      ],
+      "tail_adapter_receipt": {
+        "argument_register": 1,
+        "literal_BX_tail_not_callback": true,
+        "literal_argument": 1,
+        "owner": "func_02113afc",
+        "target": "func_020bb110",
+        "words": [
+          "0xe59fc004",
+          "0xe3a01001",
+          "0xe12fff1c",
+          "0x20bb110"
+        ]
+      }
+    },
+    "unapproved_root44_observation": {
+      "metadata_sha256": "90e4e3a8352547c58b39f3d0082b070c271f59aaaf5815ffa28359af43e8d39f",
+      "sha256": "c8fcd9e59c3bf878c8390b0e46a45261548d5ad273cc6ef6a53b5c1e8cf48501",
+      "status": "unfrozen author output observation,notapproval/history;preserved unchanged",
+      "table": "landing27_observed_candidates.tsv"
+    }
+  },
+  "provisional_and_final_original_files": {
+    "unit_extra_03_provisional_before_tail_receipt.tsv": "c44c82b553cae06310aa5e175b38b3d4a0c88659ffa1500bdfcf683a9345e6c3",
+    "unit_extra_03_out.tsv": "ddaf6adaf38392f78e1ac056ecfa824147b89a2fa72f0137009edfeac3a94ecd",
+    "unit_extra_03_independent_reviewed.tsv": "b5a78d367bbd9b5f3cd886de3a41ac5aa49283bbe5214cbe2bb13086bcd9d519",
+    "landing27_observed_candidates.tsv": "c8fcd9e59c3bf878c8390b0e46a45261548d5ad273cc6ef6a53b5c1e8cf48501",
+    "landing27_candidate_sources.json": "90e4e3a8352547c58b39f3d0082b070c271f59aaaf5815ffa28359af43e8d39f"
+  },
+  "all_raw_old11_rows_preserved": true,
+  "bb110_initial_correction_precedes_final_author_freeze": true,
+  "originals_mutated": false,
+  "production_mutations": 0
+}

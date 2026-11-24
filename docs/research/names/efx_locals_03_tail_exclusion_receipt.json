@@ -1,0 +1,30 @@
+{
+  "original_freeze_sha256": "72fa1aa28d53e67ebd7113d43466cea16ad08045754427e0cd0eb2907ed8c594",
+  "original_selected": 126,
+  "excluded_identity": {
+    "owner": "func_0202be28",
+    "path": "src/main/func_0202be28.c",
+    "kind": "FieldDecl",
+    "declaration_offset": 467,
+    "scope": "P.q",
+    "old": "q",
+    "new": "referenceSelectors",
+    "type": "u8[48]"
+  },
+  "final_new_bindings": 125,
+  "field_span": [
+    1200,
+    1248
+  ],
+  "proved_selector_subspan": [
+    1200,
+    1232
+  ],
+  "unclassified_tail": [
+    1232,
+    1248
+  ],
+  "decision": "Retain fieldP.q unchanged;only the local pointer view of32 traversed selectors receives a role name.",
+  "types_layout_and_source_base_preserved": true,
+  "prior_accepted_refinement": false
+}

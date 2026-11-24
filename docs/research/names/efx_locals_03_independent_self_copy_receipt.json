@@ -1,0 +1,33 @@
+{
+  "status": "ADDITIVE_POST_FREEZE_SELF_MAP_OBSERVATIONS",
+  "frozen_screening": {
+    "path": "efx_locals_03_screening.json",
+    "sha256": "48fe53d7bfc076c276f59f9418245b366cd52cbe9d272755ed6cfd15dd3d005a"
+  },
+  "frozen_core_map": {
+    "path": "efx_locals_03_map.tsv",
+    "sha256": "a8345cc24b5be4315f2bc7c3465cee2b5a00373a8f0a7e44d9b9bccb68797784"
+  },
+  "frozen725_observation_preserved": true,
+  "frozen_self_proposal_copies": [],
+  "later_two_exact_self_copies": [
+    {
+      "path": "build/research/names/naming-pass1/sdk_extra_15_current_observations/build/research/names/naming-pass1/efx_locals_03_map.tsv",
+      "sha256": "a8345cc24b5be4315f2bc7c3465cee2b5a00373a8f0a7e44d9b9bccb68797784",
+      "same_current_proposal_only": true
+    },
+    {
+      "path": "build/research/names/naming-pass1/unit_locals_04_original/build/research/names/naming-pass1/efx_locals_03_map.tsv",
+      "sha256": "a8345cc24b5be4315f2bc7c3465cee2b5a00373a8f0a7e44d9b9bccb68797784",
+      "same_current_proposal_only": true
+    }
+  ],
+  "own_binding_inventory_is_same_proposal_not_prior_binding": {
+    "path": "efx_locals_03_binding_inventory.tsv",
+    "sha256": "89aedb6ff67501939d81d66e5f7043cff5ffa27a9f6b38b3583ebc3566422211"
+  },
+  "exclusion_is_exact_byte_identity_only": true,
+  "all_other_tables_checked": true,
+  "no_original_files_modified": true,
+  "new_binding_refinements_recounts": 0
+}

@@ -1,0 +1,101 @@
+{
+  "status": "PASS_EXPLICIT_ADDITIVE_MODEL_COUNT_RECEIPT",
+  "original_models": 141,
+  "original_C_models": 139,
+  "original_assembly_models": 2,
+  "supplementary_models": [
+    {
+      "name": "Unit_BindBattleSlot",
+      "module": "main",
+      "path": "src/main/Unit_BindBattleSlot.c",
+      "start": 34316628,
+      "end": 34316688,
+      "ROM_bytes": 60,
+      "ROM_sha256": "e69524d4befcbb2a8a52713144ce6b0124323a27f2de241712cbf9e96fdeb8db",
+      "source_sha256": "ce7972cc2f11d7e21fe29d0cc633e2a432bd0f3c354adef98aecd516ad22bce1",
+      "registered_complete": true,
+      "original_capture_path": "unit_locals_04_original/src/main/Unit_BindBattleSlot.c",
+      "initial_capture_entry": {
+        "path": "src/main/Unit_BindBattleSlot.c",
+        "sha256": "ce7972cc2f11d7e21fe29d0cc633e2a432bd0f3c354adef98aecd516ad22bce1",
+        "bytes": 475
+      },
+      "additional_model_not_additional_raw_file": true,
+      "new_bindings": 0,
+      "AST_refs": 11,
+      "AST_calls": 1
+    },
+    {
+      "name": "Unit_CompareBattleSlotIndices",
+      "module": "main",
+      "path": "src/main/Unit_CompareBattleSlotIndices.c",
+      "start": 34296916,
+      "end": 34296940,
+      "ROM_bytes": 24,
+      "ROM_sha256": "99cccc7afd798c955614c805e11ce807463eabdbf509bce193b2f2bfd499230c",
+      "source_sha256": "7eb063b789efcbd0ee920554bf100b1200dfa406e4370d51bd5ebdbe0e150cb0",
+      "registered_complete": true,
+      "original_capture_path": "unit_locals_04_original/src/main/Unit_CompareBattleSlotIndices.c",
+      "initial_capture_entry": {
+        "path": "src/main/Unit_CompareBattleSlotIndices.c",
+        "sha256": "7eb063b789efcbd0ee920554bf100b1200dfa406e4370d51bd5ebdbe0e150cb0",
+        "bytes": 265
+      },
+      "additional_model_not_additional_raw_file": true,
+      "new_bindings": 0,
+      "AST_refs": 4,
+      "AST_calls": 0
+    },
+    {
+      "name": "ItemAbility_EvaluateProgressIncrement",
+      "module": "main",
+      "path": "src/main/ItemAbility_EvaluateProgressIncrement.c",
+      "start": 34324236,
+      "end": 34324316,
+      "ROM_bytes": 80,
+      "ROM_sha256": "1f216bc9a137fdc89ac1bcf8adb8cda6be8e5b946c520dff79823298b35a75fb",
+      "source_sha256": "5071eb838819effdb3995bb9b546c61e867355c4940e5b2e2e44f21acbd0a104",
+      "registered_complete": true,
+      "original_capture_path": "unit_locals_04_original/src/main/ItemAbility_EvaluateProgressIncrement.c",
+      "initial_capture_entry": {
+        "path": "src/main/ItemAbility_EvaluateProgressIncrement.c",
+        "sha256": "5071eb838819effdb3995bb9b546c61e867355c4940e5b2e2e44f21acbd0a104",
+        "bytes": 687
+      },
+      "additional_model_not_additional_raw_file": true,
+      "new_bindings": 0,
+      "AST_refs": 23,
+      "AST_calls": 0
+    }
+  ],
+  "final_total_models": 144,
+  "final_C_pairs": 142,
+  "final_assembly_models": 2,
+  "duplicate_module_symbol_path_hash_identities": [],
+  "pre_freeze_observation_stages": [
+    {
+      "total_models": 142,
+      "C_pairs": 140,
+      "references": 10008,
+      "addition": "Unit_BindBattleSlot"
+    },
+    {
+      "total_models": 143,
+      "C_pairs": 141,
+      "references": 10012,
+      "addition": "Unit_CompareBattleSlotIndices"
+    },
+    {
+      "total_models": 144,
+      "C_pairs": 142,
+      "references": 10035,
+      "addition": "ItemAbility_EvaluateProgressIncrement"
+    }
+  ],
+  "final_calls": 1903,
+  "final_macrorefs": 492,
+  "actual_raw_file_count_remains": 7986,
+  "initial_snapshots_not_overwritten": true,
+  "independent_draft_chronology": "Sound01 confirms its first sealed32-pair run already used defaultAbilityGroupId/outInDefaultGroup;selected-group wording was prior initialinspection/plan wording,not an asserted separate old-name independent AST run.",
+  "whole_Unit03_originals_unchanged": true
+}

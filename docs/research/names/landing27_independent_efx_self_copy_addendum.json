@@ -1,0 +1,36 @@
+{
+  "status": "ADDITIVE_AFTER_SEALED_EFX_SCOPE_REVIEW_OBSERVATIONS",
+  "original_receipt": {
+    "path": "efx_locals_03_independent_self_copy_receipt.json",
+    "sha256": "fc2634da58d14719457f70bf46d6a5b787423adbf3aa8a07dbbab83c29dff58a"
+  },
+  "original_receipt_not_modified": true,
+  "original_two_copies_preserved": [
+    {
+      "path": "build/research/names/naming-pass1/sdk_extra_15_current_observations/build/research/names/naming-pass1/efx_locals_03_map.tsv",
+      "sha256": "a8345cc24b5be4315f2bc7c3465cee2b5a00373a8f0a7e44d9b9bccb68797784",
+      "same_current_proposal_only": true
+    },
+    {
+      "path": "build/research/names/naming-pass1/unit_locals_04_original/build/research/names/naming-pass1/efx_locals_03_map.tsv",
+      "sha256": "a8345cc24b5be4315f2bc7c3465cee2b5a00373a8f0a7e44d9b9bccb68797784",
+      "same_current_proposal_only": true
+    }
+  ],
+  "additional_exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/runtime_locals_01_initial/build/research/names/naming-pass1/efx_locals_03_map.tsv",
+      "sha256": "a8345cc24b5be4315f2bc7c3465cee2b5a00373a8f0a7e44d9b9bccb68797784",
+      "exact_current_proposal_only": true
+    },
+    {
+      "path": "build/research/names/naming-pass1/unit_locals_04_stages/01_efx125/efx_locals_03_map.tsv",
+      "sha256": "a8345cc24b5be4315f2bc7c3465cee2b5a00373a8f0a7e44d9b9bccb68797784",
+      "exact_current_proposal_only": true
+    }
+  ],
+  "core_map_sha256": "a8345cc24b5be4315f2bc7c3465cee2b5a00373a8f0a7e44d9b9bccb68797784",
+  "no_prior_independent_binding_or_blanket_exclusion": true,
+  "chronology": "Frozen725-map observation,then two self-copies sealed in original independent receipt,then these later measured Runtime01 initial and Unit04 EFX125-stage observations. No prior receipt is rewritten.",
+  "production_mutations": 0
+}

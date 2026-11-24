@@ -1,0 +1,60 @@
+{
+  "core_patch_or_name_or_evidence_changes_required": false,
+  "author_originals_unchanged": true,
+  "earlier_author_output_observation": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/efx_locals_03_initial/research/sdk_extra_15_out.tsv",
+    "sha256": "9c103da995e53081cb4677f213b4dadd07cee1322b3c9baa0f2a816b44064835",
+    "all11_first4_tuples_unchanged": true,
+    "spacing_only_reason_differences": [
+      {
+        "symbol": "func_0201d65c",
+        "old_reason": "Returns the actual localized-resource path code us/de/es/fr for stored indices0/1/2/3 and the distinct fallback us pointer for every other value.",
+        "final_reason": "Returns the actual localized-resource path code us/de/es/fr for stored indices 0/1/2/3 and the distinct fallback us pointer for every other value."
+      },
+      {
+        "symbol": "func_0201d6c0",
+        "old_reason": "Actual main installs this callback for VBlank mask1; it performs the original conditional graphics/wireless work, scrolling and screen swap, sets the IRQ check bit and advances the existing frame/thread handler.",
+        "final_reason": "Actual main installs this callback for VBlank mask 1; it performs the original conditional graphics/wireless work, scrolling and screen swap, sets the IRQ check bit and advances the existing frame/thread handler."
+      },
+      {
+        "symbol": "func_0201d720",
+        "old_reason": "Allocates/initializes the actual graphics-transfer state and clears the full mapped LCDC VRAM/palette regions while filling both OAM regions with the original0xc0 word pattern.",
+        "final_reason": "Allocates/initializes the actual graphics-transfer state and clears the full mapped LCDC VRAM/palette regions while filling both OAM regions with the original 0xc0 word pattern."
+      }
+    ]
+  },
+  "root55_observations": [
+    {
+      "path": "landing27_candidates.tsv",
+      "sha256": "e9110bce8c66a74337eb205eb37c2a92ab62618665fd512ed012a4fbbc3727f6",
+      "bytes": 12615,
+      "role": "candidate-onlynamespaceobservation;notapproval"
+    },
+    {
+      "path": "landing27_candidate_set55.json",
+      "sha256": "391dbacdfc389cc80512ad6da5da263c96947d038dd078cbaab4a29a00929f93",
+      "bytes": 909,
+      "role": "candidate-onlynamespaceobservation;notapproval"
+    },
+    {
+      "path": "landing27_observed_candidates.tsv",
+      "sha256": "c8fcd9e59c3bf878c8390b0e46a45261548d5ad273cc6ef6a53b5c1e8cf48501",
+      "bytes": 10147,
+      "role": "candidate-onlynamespaceobservation;notapproval"
+    },
+    {
+      "path": "landing27_candidate_sources.json",
+      "sha256": "90e4e3a8352547c58b39f3d0082b070c271f59aaaf5815ffa28359af43e8d39f",
+      "bytes": 836,
+      "role": "candidate-onlynamespaceobservation;notapproval"
+    },
+    {
+      "path": "landing27_candidate55_check.log",
+      "sha256": "64b5d005d3f8e9cacfc8d3da87dee9423338e02c129a05b1e912c39335a2958f",
+      "bytes": 20,
+      "role": "candidate-onlynamespaceobservation;notapproval"
+    }
+  ],
+  "meaning": "Exact older author copies and candidate aggregates are historical namespace reservations,not previous independent approvals; three SDK15 reason differences are spacing-only;all11 identifier/verdict tuples equal final output",
+  "unrelated_Unit34_reason_stage": "Root55 captures the then-frozen Unit34 reason before any pending b8664 evidence adjustment;SDK11 source/identifiers are independent and unchanged"
+}

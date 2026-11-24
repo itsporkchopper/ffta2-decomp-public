@@ -1,0 +1,65 @@
+{
+  "status": "MANDATORY_ADDITIVE_REASON_PRECISION",
+  "original_TSV": {
+    "path": "efx_extra_08_out.tsv",
+    "sha256": "559e8900f12557063bce2748c6b639b247c7d71a7b3bf5353be4b1c8190c5c3a"
+  },
+  "reviewed_TSV": {
+    "path": "efx_extra_08_reviewed.tsv",
+    "sha256": "b64c6d29e31a6ef52d28afb1921192d34fe66a58f2de83cb705319cdec0b7b43"
+  },
+  "original_evidence": {
+    "path": "efx_extra_08_evidence.md",
+    "sha256": "1e14c8ca66b94ac509c8b5e010af55c2c0aaf1084c52eaa6c30ecc841dee2f8d"
+  },
+  "original_metadata": {
+    "path": "efx_extra_08_final_metadata.json",
+    "sha256": "c6eb1ec4eeef3fb84f72803b68533506981a35591eb95701287a10c86861f9de"
+  },
+  "author_originals_modified": false,
+  "same10_kind_old_new_action_tuples_same_order": true,
+  "names_actions_order_or_ABI_changes": false,
+  "reason_only_corrections": [
+    {
+      "line": 5,
+      "old": "func_0202e9a8",
+      "name": "EfxNode_Update",
+      "original_reason": "Update active elements with saved successors,advance raw node accumulator unless existing stop/attached conditions prevent it,evaluate optional source vectors and dispatch scheduled emissions. Exact raw return paths,12bit shifts,partial8byte vector copies and subsequent third-component reads remain unchanged;no universal completion or time-unit contract.",
+      "reviewed_reason": "Update active elements with saved successors;after existing stop/limit checks advance the raw accumulator and evaluate optional source vectors,then attached-source state can return before scheduled emission. Exact raw return paths,12bit shifts,partial8byte vector copies and subsequent third-component reads remain unchanged;no universal completion or time-unit contract.",
+      "correction": "Stop/limit checks precede accumulator advancement. The attached-source test is later; it can suppress scheduled emission but does not prevent prior advancement/vector work.",
+      "actual_ROM_order_words": {
+        "0x202ea4c": "0xe5950020",
+        "0x202ea50": "0xe0800004",
+        "0x202ea54": "0xe5850020",
+        "0x202ea68": "0xe5950020",
+        "0x202ea6c": "0xe1a04640",
+        "0x202ea70": "0xe5854024",
+        "0x202ec04": "0xe5950104",
+        "0x202ec08": "0xe3500000",
+        "0x202ec0c": "0xa000005",
+        "0x202ec24": "0xe8bd80f8",
+        "0x202ec80": "0xeb000037"
+      },
+      "original_ROM_sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330",
+      "registered_function_interval": [
+        "0x0202e9a8",
+        "0x0202ec9c"
+      ],
+      "fresh_independent_disassembly": {
+        "path": "efx_extra_08_independent_asm/func_0202e9a8.txt",
+        "sha256": "b2dee011f9d730b412fc7f0d5cf5dec2df5fb28e027b76f65aac98a4e8b7c1a3"
+      }
+    }
+  ],
+  "all5_leads_preserved": {
+    "path": "efx_extra_08_unresolved.tsv",
+    "sha256": "0ad2bee9217490fb834aa78c9b91662f2c95e95c9f1aa37649a42b09d25d2533"
+  },
+  "canonical_drop_resolutions": 0,
+  "noncanonical_hold_resolutions": 0,
+  "early_root_observation_preserved": {
+    "path": "landing27_observed_candidates.tsv",
+    "sha256": "c8fcd9e59c3bf878c8390b0e46a45261548d5ad273cc6ef6a53b5c1e8cf48501"
+  },
+  "scope_of_early_root_Unit_rows": "Unapproved observation only;the Unit bb110 reason changed before its own freeze and is not approved by this EFX review."
+}

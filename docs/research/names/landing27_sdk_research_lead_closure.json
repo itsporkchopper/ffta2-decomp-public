@@ -1,0 +1,593 @@
+{
+  "status": "ADDITIVE_EXACT_FROZEN_RECEIPT_EXTRACTION",
+  "canonical_drop_resolutions": 0,
+  "source_artifacts": {
+    "sdk_extra_15_primary_proofs.json": "27952a1a5651bd83b95455484b6656d2fda133f96a5a5965ececa0c8f6f97c3f",
+    "sdk_extra_15_independent_semantic_proofs.json": "66c6999593497b0ff1e6a5809bd8a9b563d3106a14d61dafc104238f773a19ae"
+  },
+  "author_receipts": {
+    "preserved_prior_references": [
+      {
+        "path": "build/research/names/naming-pass1/sdk_extra_12_unresolved.tsv",
+        "file_sha256": "ca709d9996b31c153bbf69c6f7c16094815b4592acebee40177fdce4f7a51c2e",
+        "line": 3,
+        "exact_row": "func\tfunc_0201d8a4\t\tdrop\tSix primary wrappers share its generic two-call envelope but actual targets are game display setup functions; wrapper shape cannot establish an MSL label.",
+        "row_sha256": "0b06fc126920d9877d2eab693894ce8e0da6fce9ce3ff0b9c6b42ea51d3b69d3"
+      },
+      {
+        "path": "docs/research/names/B_main_low.tsv",
+        "file_sha256": "29a7aec8171ae1a02935c0c85e82b0170759dac379a3cf4c60f0e04e501f9041",
+        "line": 82,
+        "exact_row": "func\tfunc_02084af8\tMsgGroupLoad\thigh\tIf group b is not loaded, formats the name \"system/rom/JD_message_%d.pak\" (data_0211ca4c) with func_0201d63c(), opens sub-file b as a file entry, allocs its size from heap a and starts the read into data_0212e4e8[i].",
+        "row_sha256": "fe3b5f52ada0ab389b956203558b551a3cd34011e22247fcae276fb59e7a0c93"
+      },
+      {
+        "path": "docs/research/names/C_main_high.tsv",
+        "file_sha256": "88becf22a61d4522389a2655150b5755d9693d7a2d475c547e638d2fe7e1002b",
+        "line": 37,
+        "exact_row": "func\tfunc_020a41dc\tResCache_GetOrLoad\tmedium\tReturns the cached entry for a name or else formats a path (data_0211d10c with the language id from func_0201d65c, or data_0211d128) and opens it with func_020a3ce8.",
+        "row_sha256": "1727f4f0c9b682565f871700f5d826efd2daefa9748c020861cc115263b3bcf5"
+      },
+      {
+        "path": "docs/research/names/C_main_high.tsv",
+        "file_sha256": "88becf22a61d4522389a2655150b5755d9693d7a2d475c547e638d2fe7e1002b",
+        "line": 75,
+        "exact_row": "func\tfunc_02101bc0\tFile_OpenFormatted\tlow\tFormats a name with data_0211e71c and func_0201d65c(), opens it via func_0201fce4(data_02131cf0.f0, ...), allocates a buffer and starts a read; the file layer's identity was not read.",
+        "row_sha256": "a55e04acb7556e21c565213922496cd1ba9767ddbea34fba957061189c37ef74"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-script-sdk-resources.md",
+        "file_sha256": "98d4f11dec3a44f345040d4ff0f38063eb97ccbd4283153e9b601d4f69038f48",
+        "line": 458,
+        "exact_row": "- Caller: `src/main/func_0201d8b4.c:33`: `func_02008760();`.",
+        "row_sha256": "1728bc4bb8ae0c5c7f87a08bef2277df49d0bab72de42a4133b07f14ecb32845"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-script-sdk-resources.md",
+        "file_sha256": "98d4f11dec3a44f345040d4ff0f38063eb97ccbd4283153e9b601d4f69038f48",
+        "line": 609,
+        "exact_row": "- Caller: `src/main/func_0201d8b4.c:43`: `func_0200c120(2);`.",
+        "row_sha256": "38f48f023dfd686df696116c9f9eb0ee19ed9b9981ebb1a72d1141400ce0c71c"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-script-sdk-resources.md",
+        "file_sha256": "98d4f11dec3a44f345040d4ff0f38063eb97ccbd4283153e9b601d4f69038f48",
+        "line": 710,
+        "exact_row": "Language proof: `func_0201d63c` returns `data_02125a1c[2]`; `func_0201d65c` maps that same byte to directory strings. Names retain file acronyms (CG/SST/Na/Dsl/Atl/NC/MIDI/SE) without expanding uncertain meanings.",
+        "row_sha256": "9c047e3989e7dfa25d06fc1e863a3bb5627afa2860d23f9877b0553b0d4b172c"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-script-sdk-resources.md",
+        "file_sha256": "98d4f11dec3a44f345040d4ff0f38063eb97ccbd4283153e9b601d4f69038f48",
+        "line": 766,
+        "exact_row": "- All non-declaration references in this caller: line 20 `OS_SPrintf(buf, data_0211ca28, func_0201d63c());`.",
+        "row_sha256": "d48051704bb9e2e7c85410f6ec2630e7adc06b87538e98317232174d65279c8d"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-script-sdk-resources.md",
+        "file_sha256": "98d4f11dec3a44f345040d4ff0f38063eb97ccbd4283153e9b601d4f69038f48",
+        "line": 773,
+        "exact_row": "- All non-declaration references in this caller: line 23 `OS_SPrintf(buf, data_0211ca6c, func_0201d63c());`.",
+        "row_sha256": "7bee47b62370dee98df99474570e210cf56682a4ed0f61c49adb31db7d5d7c00"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-script-sdk-resources.md",
+        "file_sha256": "98d4f11dec3a44f345040d4ff0f38063eb97ccbd4283153e9b601d4f69038f48",
+        "line": 864,
+        "exact_row": "- All non-declaration references in this caller: line 12 `OS_SPrintf(buf, data_0211cd68, func_0201d63c());`.",
+        "row_sha256": "a131689ea540a782b2d74a6f2a549f49848944ee48f53a100a29b1c3ad5ccf5b"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-script-sdk-resources.md",
+        "file_sha256": "98d4f11dec3a44f345040d4ff0f38063eb97ccbd4283153e9b601d4f69038f48",
+        "line": 892,
+        "exact_row": "- All non-declaration references in this caller: line 16 `OS_SPrintf(buf, data_0211cde0, func_0201d63c());`.",
+        "row_sha256": "b2bca969fa73a70a711f615988a3d3f34b4ba458146eb9054bc53de14e9a47e9"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-script-sdk-resources.md",
+        "file_sha256": "98d4f11dec3a44f345040d4ff0f38063eb97ccbd4283153e9b601d4f69038f48",
+        "line": 899,
+        "exact_row": "- All non-declaration references in this caller: line 36 `OS_SPrintf(buf, data_0211cdfc, func_0201d63c());`.",
+        "row_sha256": "9e663d55359f188a5fcb7e1a9c40bc165629a061b19c01125ba3979aa3590724"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-script-sdk-resources.md",
+        "file_sha256": "98d4f11dec3a44f345040d4ff0f38063eb97ccbd4283153e9b601d4f69038f48",
+        "line": 948,
+        "exact_row": "- All non-declaration references in this caller: line 16 `OS_SPrintf(buf, data_0211d0d8, func_0201d65c(), k);`.",
+        "row_sha256": "b0671f746a546f8480b76d67bb2016da1a1df55ab35974e32c2e0d7220e35109"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-script-sdk-resources.md",
+        "file_sha256": "98d4f11dec3a44f345040d4ff0f38063eb97ccbd4283153e9b601d4f69038f48",
+        "line": 962,
+        "exact_row": "- All non-declaration references in this caller: line 25 `OS_SPrintf(buf, data_0211d10c, func_0201d65c(), name);`.",
+        "row_sha256": "c6b80497f3283cf5d5372c5daa30bd1029f85668a07bfc2ec69b023c6a66164a"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-script-sdk-resources.md",
+        "file_sha256": "98d4f11dec3a44f345040d4ff0f38063eb97ccbd4283153e9b601d4f69038f48",
+        "line": 976,
+        "exact_row": "- All non-declaration references in this caller: line 11 `OS_SPrintf(buf, data_0211d140, func_0201d65c(), o->f4);`.",
+        "row_sha256": "d5903b800e9268774f3c8379fa91545ff4b6b90ecc33dd066177b1bd124d53d9"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-script-sdk-resources.md",
+        "file_sha256": "98d4f11dec3a44f345040d4ff0f38063eb97ccbd4283153e9b601d4f69038f48",
+        "line": 1074,
+        "exact_row": "- All non-declaration references in this caller: line 16 `OS_SPrintf(buf, data_0211d324, func_0201d65c());`.",
+        "row_sha256": "9942c2e27ad220857cad74c4820cd250bb8c6cf5ab571f0bd781becba8a7b081"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-script-sdk-resources.md",
+        "file_sha256": "98d4f11dec3a44f345040d4ff0f38063eb97ccbd4283153e9b601d4f69038f48",
+        "line": 1116,
+        "exact_row": "- All non-declaration references in this caller: line 28 `OS_SPrintf(buf, data_0211e6fc, func_0201d65c());`.",
+        "row_sha256": "412469087ab382d0367652bb981b572edb1c4f7c2f3c2f9d9114b61c9386b875"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-script-sdk-resources.md",
+        "file_sha256": "98d4f11dec3a44f345040d4ff0f38063eb97ccbd4283153e9b601d4f69038f48",
+        "line": 1123,
+        "exact_row": "- All non-declaration references in this caller: line 17 `OS_SPrintf(buf, data_0211e71c, func_0201d65c());`.",
+        "row_sha256": "636ab55fd3bf1c91706d89c1e09a2b591dfcd660c5f8c68fb90a70c1de023ebb"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-script-sdk-resources.md",
+        "file_sha256": "98d4f11dec3a44f345040d4ff0f38063eb97ccbd4283153e9b601d4f69038f48",
+        "line": 1130,
+        "exact_row": "- All non-declaration references in this caller: line 24 `OS_SPrintf(name, data_0211e734, func_0201d65c());`.",
+        "row_sha256": "dacca6dd6d24305b5d0ec0472de00e735be8279f4eda2e0412fa2c5cab54640f"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-sound-sdk-state.md",
+        "file_sha256": "445ed2d42eedce31e79a32a19829e0ddb65a2de4824f6396c87b608b3f5b1038",
+        "line": 61,
+        "exact_row": "References: `src/main/func_02041e88.c:21`, `src/main/func_0201d8b4.c:47`.",
+        "row_sha256": "eda3ea80a73537549a077361d32b698d764e1f4c3b1fcb0781d4f216e203d774"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-sound-sdk-state.md",
+        "file_sha256": "445ed2d42eedce31e79a32a19829e0ddb65a2de4824f6396c87b608b3f5b1038",
+        "line": 958,
+        "exact_row": "- Caller/control-hook installation: `src/main/func_0201d8b4.c:30`: `func_020067f8(0x40);`.",
+        "row_sha256": "465ab6d7e7f0e973e15c0ffa0ae1cd85770288088574829bd7bf5402c9d05223"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-sound-sdk-state.md",
+        "file_sha256": "445ed2d42eedce31e79a32a19829e0ddb65a2de4824f6396c87b608b3f5b1038",
+        "line": 1161,
+        "exact_row": "- Caller/control-hook installation: `src/main/func_0201d8b4.c:29`: `func_02007bf4();`.",
+        "row_sha256": "5a895e2423d39cd3d81de30cec63e10db3f28279bfe0042103d71ae8c33fb97e"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-sound-sdk-state.md",
+        "file_sha256": "445ed2d42eedce31e79a32a19829e0ddb65a2de4824f6396c87b608b3f5b1038",
+        "line": 1203,
+        "exact_row": "- Caller/control-hook installation: `src/main/func_0201d8b4.c:28`: `func_02007f88();`.",
+        "row_sha256": "c4371921db070de4df02ae3801c67eae7434fdf253497847edb926c8d7168fb8"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-sprites-events-geometry.md",
+        "file_sha256": "446b493a11e517cb9c1618dc52f5489d956c8bff607caf2b2af62d8575e240d7",
+        "line": 499,
+        "exact_row": "- Caller: `src/main/func_0201d794.c:14`: `func_02004c58();`.",
+        "row_sha256": "5d49075803d7389b085d9cd6d960be47384a20afc38f343a168ae41365cbaee8"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-sprites-events-geometry.md",
+        "file_sha256": "446b493a11e517cb9c1618dc52f5489d956c8bff607caf2b2af62d8575e240d7",
+        "line": 539,
+        "exact_row": "- Caller: `src/main/func_0201d794.c:19`: `func_02004f20(1, 0, 10, 0x7fff);`.",
+        "row_sha256": "33250a6414771391930c50a48af09cda1ad9a8b726992bf22b1e70d1a6a39422"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-sprites-events-geometry.md",
+        "file_sha256": "446b493a11e517cb9c1618dc52f5489d956c8bff607caf2b2af62d8575e240d7",
+        "line": 607,
+        "exact_row": "- Caller: `src/main/func_0201d794.c:23`: `func_020051e0(0x800, 0xddb, 0x1555, 0x1000, 0x190000, 0x1000, 1, func_0203c118());`.",
+        "row_sha256": "a953e2f8da7358d92e916c14bfc97fee7c624af34422b0d9d321f63cac1dde4a"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-vm-filesystem-resources.md",
+        "file_sha256": "b2dbec1290a464bd57f90506818e5f6ec1b7584068f39cdd47cf44a433f384b7",
+        "line": 718,
+        "exact_row": "- Evidence statements: line 2 `extern const char *data_ov004_0213dec4[];`; line 18 `OS_SPrintf(buf, data_ov004_0213df00, func_0201d65c(), data_ov004_0213dec4[id]);`; line 20 `OS_SPrintf(buf, data_ov004_0213df10, data_ov004_0213dec4[id]);`.",
+        "row_sha256": "3cd6b414d7b494be973626825118e87b2a4cdc9d0f3805c273aeb7b2c52c8286"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-vm-filesystem-resources.md",
+        "file_sha256": "b2dbec1290a464bd57f90506818e5f6ec1b7584068f39cdd47cf44a433f384b7",
+        "line": 726,
+        "exact_row": "- Evidence statements: line 2 `extern const char *data_ov004_0213dec4[];`; line 18 `OS_SPrintf(buf, data_ov004_0213df00, func_0201d65c(), data_ov004_0213dec4[id]);`; line 20 `OS_SPrintf(buf, data_ov004_0213df10, data_ov004_0213dec4[id]);`.",
+        "row_sha256": "3cd6b414d7b494be973626825118e87b2a4cdc9d0f3805c273aeb7b2c52c8286"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-vm-filesystem-resources.md",
+        "file_sha256": "b2dbec1290a464bd57f90506818e5f6ec1b7584068f39cdd47cf44a433f384b7",
+        "line": 734,
+        "exact_row": "- Evidence statements: line 2 `extern const char *data_ov004_0213dec4[];`; line 18 `OS_SPrintf(buf, data_ov004_0213df00, func_0201d65c(), data_ov004_0213dec4[id]);`; line 20 `OS_SPrintf(buf, data_ov004_0213df10, data_ov004_0213dec4[id]);`.",
+        "row_sha256": "3cd6b414d7b494be973626825118e87b2a4cdc9d0f3805c273aeb7b2c52c8286"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-vm-filesystem-resources.md",
+        "file_sha256": "b2dbec1290a464bd57f90506818e5f6ec1b7584068f39cdd47cf44a433f384b7",
+        "line": 742,
+        "exact_row": "- Evidence statements: line 2 `extern const char *data_ov004_0213dec4[];`; line 18 `OS_SPrintf(buf, data_ov004_0213df00, func_0201d65c(), data_ov004_0213dec4[id]);`; line 20 `OS_SPrintf(buf, data_ov004_0213df10, data_ov004_0213dec4[id]);`.",
+        "row_sha256": "3cd6b414d7b494be973626825118e87b2a4cdc9d0f3805c273aeb7b2c52c8286"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-vm-filesystem-resources.md",
+        "file_sha256": "b2dbec1290a464bd57f90506818e5f6ec1b7584068f39cdd47cf44a433f384b7",
+        "line": 750,
+        "exact_row": "- Evidence statements: line 2 `extern const char *data_ov004_0213dec4[];`; line 18 `OS_SPrintf(buf, data_ov004_0213df00, func_0201d65c(), data_ov004_0213dec4[id]);`; line 20 `OS_SPrintf(buf, data_ov004_0213df10, data_ov004_0213dec4[id]);`.",
+        "row_sha256": "3cd6b414d7b494be973626825118e87b2a4cdc9d0f3805c273aeb7b2c52c8286"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-vm-filesystem-resources.md",
+        "file_sha256": "b2dbec1290a464bd57f90506818e5f6ec1b7584068f39cdd47cf44a433f384b7",
+        "line": 758,
+        "exact_row": "- Evidence statements: line 2 `extern const char *data_ov004_0213dec4[];`; line 18 `OS_SPrintf(buf, data_ov004_0213df00, func_0201d65c(), data_ov004_0213dec4[id]);`; line 20 `OS_SPrintf(buf, data_ov004_0213df10, data_ov004_0213dec4[id]);`.",
+        "row_sha256": "3cd6b414d7b494be973626825118e87b2a4cdc9d0f3805c273aeb7b2c52c8286"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-vm-filesystem-resources.md",
+        "file_sha256": "b2dbec1290a464bd57f90506818e5f6ec1b7584068f39cdd47cf44a433f384b7",
+        "line": 766,
+        "exact_row": "- Evidence statements: line 2 `extern const char *data_ov004_0213dec4[];`; line 18 `OS_SPrintf(buf, data_ov004_0213df00, func_0201d65c(), data_ov004_0213dec4[id]);`; line 20 `OS_SPrintf(buf, data_ov004_0213df10, data_ov004_0213dec4[id]);`.",
+        "row_sha256": "3cd6b414d7b494be973626825118e87b2a4cdc9d0f3805c273aeb7b2c52c8286"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-vm-filesystem-resources.md",
+        "file_sha256": "b2dbec1290a464bd57f90506818e5f6ec1b7584068f39cdd47cf44a433f384b7",
+        "line": 774,
+        "exact_row": "- Evidence statements: line 2 `extern const char *data_ov004_0213dec4[];`; line 18 `OS_SPrintf(buf, data_ov004_0213df00, func_0201d65c(), data_ov004_0213dec4[id]);`; line 20 `OS_SPrintf(buf, data_ov004_0213df10, data_ov004_0213dec4[id]);`.",
+        "row_sha256": "3cd6b414d7b494be973626825118e87b2a4cdc9d0f3805c273aeb7b2c52c8286"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-vm-filesystem-resources.md",
+        "file_sha256": "b2dbec1290a464bd57f90506818e5f6ec1b7584068f39cdd47cf44a433f384b7",
+        "line": 790,
+        "exact_row": "- Evidence statements: line 18 `OS_SPrintf(buf, data_ov004_0213df00, func_0201d65c(), data_ov004_0213dec4[id]);`; line 20 `OS_SPrintf(buf, data_ov004_0213df10, data_ov004_0213dec4[id]);`.",
+        "row_sha256": "41c202b3e7f760edc532c012cade4ab11ba228a98c4c2f6bbdaacda9f1072128"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-vm-filesystem-resources.md",
+        "file_sha256": "b2dbec1290a464bd57f90506818e5f6ec1b7584068f39cdd47cf44a433f384b7",
+        "line": 813,
+        "exact_row": "- Evidence statements: line 18 `OS_SPrintf(buf, data_ov004_0213df00, func_0201d65c(), data_ov004_0213dec4[id]);`.",
+        "row_sha256": "d9ef337539fccd7b662a5fad293e284ada060e91f651382e54c0854ae5c5c88c"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-24-nitrosystem-actor-natives.md",
+        "file_sha256": "70b17924031c7e6c85e95e7f6181ffb8d2730fdc0f00cff3abbfb277a9367859",
+        "line": 52,
+        "exact_row": "| `func_0200334c` | `GX_Init` | [sdk_gx.c:20](https://github.com/ntrtwl/NitroSDK/blob/main/libraries/gx/src/gx.c#L20) (`GX_Init`) | `src/main/func_0201d8b4.c:37` | Primary GX initializer matches power setup, VRAM lock initialization, register clears and affine identity. |",
+        "row_sha256": "ac9f9e8fb12b811e6f7c429edbaa50c9ab87185225eafb539b641af4ed1edda1"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-24-nitrosystem-actor-natives.md",
+        "file_sha256": "70b17924031c7e6c85e95e7f6181ffb8d2730fdc0f00cff3abbfb277a9367859",
+        "line": 54,
+        "exact_row": "| `func_020034cc` | `GX_VBlankIntr` | [sdk_gx.c:116](https://github.com/ntrtwl/NitroSDK/blob/main/libraries/gx/src/gx.c#L116) (`GX_VBlankIntr`) | `src/main/func_0201d8b4.c:46` | Primary enable argument updates DISPSTAT VBlank IRQ bit and returns its previous mask. |",
+        "row_sha256": "5ec88a2a693ac2ebd11d9f970539d9b92b88a657589a23245c65e95cb116c296"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-24-nitrosystem-actor-natives.md",
+        "file_sha256": "70b17924031c7e6c85e95e7f6181ffb8d2730fdc0f00cff3abbfb277a9367859",
+        "line": 55,
+        "exact_row": "| `func_02003500` | `GX_DispOff` | [sdk_gx.c:137](https://github.com/ntrtwl/NitroSDK/blob/main/libraries/gx/src/gx.c#L137) (`GX_DispOff`) | `src/main/SoftReset_Update.c:35`; `src/main/func_0201d8b4.c:38` | Primary no-argument display-off saves display mode and clears display mode bits. |",
+        "row_sha256": "19808575bfc5f105670d6b4ff8e25b0c928cc544f879a8021d6ad52d4f726abe"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-24-nitrosystem-actor-natives.md",
+        "file_sha256": "70b17924031c7e6c85e95e7f6181ffb8d2730fdc0f00cff3abbfb277a9367859",
+        "line": 56,
+        "exact_row": "| `func_0200353c` | `GX_DispOn` | [sdk_gx.c:147](https://github.com/ntrtwl/NitroSDK/blob/main/libraries/gx/src/gx.c#L147) (`GX_DispOn`) | `src/main/func_0201d968.c:9` | Primary no-argument display-on restores saved mode or graphics display mode. |",
+        "row_sha256": "6bf610df7c82d8ebef3e47f76cc06e6b232d08a14fe0604274d1077b722514cc"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-24-sdk-efx-renderer.md",
+        "file_sha256": "a575c72e805850cce696fc07cc2a65e6d14511fde493d4bb7f4cea0ab428fdb9",
+        "line": 238,
+        "exact_row": "func\tfunc_0201d8a4\t\tdrop\tSix primary wrappers share its generic two-call envelope but actual targets are game display setup functions; wrapper shape cannot establish an MSL label.",
+        "row_sha256": "0b06fc126920d9877d2eab693894ce8e0da6fce9ce3ff0b9c6b42ea51d3b69d3"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-24-sound-heap-card.md",
+        "file_sha256": "10fb53df2cbb0a869b79ba7a3e40dd743e0d59343694cdb9e71eeb863c7139c4",
+        "line": 462,
+        "exact_row": "| `func_02008544` | `OS_InitTick` | [os_tick.c:16](https://github.com/ljtpetersen/ntrtwl-NitroSDK/blob/main/libraries/os/src/os_tick.c#L16) | `src/main/func_0201d8b4.c:32` | Idempotently reserves timer0, clears tick state and starts prescaler64 IRQ counting with the SDK callback. |",
+        "row_sha256": "5fabb131527f0b51a3f63a6c58490ed4f8c411fdbebf5e22f05c054390472d61"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-24-sound-heap-card.md",
+        "file_sha256": "10fb53df2cbb0a869b79ba7a3e40dd743e0d59343694cdb9e71eeb863c7139c4",
+        "line": 466,
+        "exact_row": "| `func_02008ad0` | `OS_InitVAlarm` | [os_valarm.c:39](https://github.com/ljtpetersen/ntrtwl-NitroSDK/blob/main/libraries/os/src/os_valarm.c#L39) | `src/main/OS_Init.c:30`; `src/main/func_0201d8b4.c:34` | Idempotently initializes VCOUNT alarm queue and counters and disables the VCOUNT IRQ. |",
+        "row_sha256": "af56e3403c6248688381341b202547eee272b74823ee869ec8ab128276a4bb04"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-24-sound-heap-card.md",
+        "file_sha256": "10fb53df2cbb0a869b79ba7a3e40dd743e0d59343694cdb9e71eeb863c7139c4",
+        "line": 849,
+        "exact_row": "- Caller/model reference: `src/main/func_0201d990.c:5,14`.",
+        "row_sha256": "e377098e370b7d61e3cb9561ab0389db90a00948b99f7369e986e76b7fc5b276"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-24-sound-heap-card.md",
+        "file_sha256": "10fb53df2cbb0a869b79ba7a3e40dd743e0d59343694cdb9e71eeb863c7139c4",
+        "line": 988,
+        "exact_row": "- Caller/model reference: `src/main/func_0201d990.c:1,10`.",
+        "row_sha256": "ff089c8067e2d0427e0c5d32f3db3e8d1fc899ef9615cd7287b12e874f109260"
+      }
+    ],
+    "stronger_noncanonical_closure": {
+      "old_research_row": {
+        "path": "build/research/names/naming-pass1/sdk_extra_12_unresolved.tsv",
+        "file_sha256": "ca709d9996b31c153bbf69c6f7c16094815b4592acebee40177fdce4f7a51c2e",
+        "line": 3,
+        "exact_row": "func\tfunc_0201d8a4\t\tdrop\tSix primary wrappers share its generic two-call envelope but actual targets are game display setup functions; wrapper shape cannot establish an MSL label.",
+        "row_sha256": "0b06fc126920d9877d2eab693894ce8e0da6fce9ce3ff0b9c6b42ea51d3b69d3"
+      },
+      "new_claim": "Descriptive game Graphics_InitHardware operation established by both complete setup bodies plus actual main startup sequence.",
+      "exact_MSL_identity_reopened": false,
+      "formal_canonical_drop_exception": false,
+      "old_row_still_true": "Two-call shape still cannot establish an MSL label."
+    },
+    "hardware_contract": {
+      "VBlank_mask": 1,
+      "sub_display_output_bit": "1<<16",
+      "LCDC_clear_start": "0x06800000",
+      "LCDC_clear_bytes": "0xa4000",
+      "OAM_fill": [
+        {
+          "start": "0x07000000",
+          "bytes": "0x400",
+          "word": "0xc0"
+        },
+        {
+          "start": "0x07000400",
+          "bytes": "0x400",
+          "word": "0xc0"
+        }
+      ],
+      "palette_clears": [
+        {
+          "start": "0x05000000",
+          "bytes": "0x400"
+        },
+        {
+          "start": "0x05000400",
+          "bytes": "0x400"
+        }
+      ]
+    },
+    "primary_hardware_references": [
+      {
+        "local": "build/research/names/naming-pass1/sdk_extra_14_reference/mmap_global.h",
+        "copied_from": "build/research/names/naming-pass1/sdk_extra_13_reference/mmap_global.h",
+        "primary_url": "https://raw.githubusercontent.com/ljtpetersen/ntrtwl-NitroSDK/main/include/nitro/hw/ARM9/mmap_global.h",
+        "sha256": "9908f35d7dfe6419ab4aa44c01cec49ce480dafc18deae239b14080600a0199f",
+        "bytes": 4262,
+        "packet_copy": "sdk_extra_15_primary/mmap_global.h"
+      },
+      {
+        "local": "build/research/names/naming-pass1/sdk_extra_14_reference/mmap_vram.h",
+        "copied_from": "build/research/names/naming-pass1/sdk_extra_13_reference/mmap_vram.h",
+        "primary_url": "https://raw.githubusercontent.com/ljtpetersen/ntrtwl-NitroSDK/main/include/nitro/hw/ARM9/mmap_vram.h",
+        "sha256": "a80d613a97fcdbae59ca993eedb4e0835c8a39249e7943ef02a56375d0372d77",
+        "bytes": 1204,
+        "packet_copy": "sdk_extra_15_primary/mmap_vram.h"
+      },
+      {
+        "local": "build/research/names/naming-pass1/sdk_extra_14_reference/interrupt.h",
+        "primary_url": "https://raw.githubusercontent.com/ljtpetersen/ntrtwl-NitroSDK/main/include/nitro/os/common/interrupt.h",
+        "sha256": "64d4905f546031c53b9e5c2b9afa8937d2fa1c51af2e112779f775c0a8ebe921",
+        "bytes": 5406,
+        "packet_copy": "sdk_extra_15_primary/interrupt.h"
+      },
+      {
+        "local": "build/research/names/naming-pass1/sdk_extra_14_reference/os_irqTable.c",
+        "copied_from": "build/research/names/naming-pass1/sdk_state_01_reference/os_irqTable.c",
+        "primary_url": "https://raw.githubusercontent.com/ljtpetersen/ntrtwl-NitroSDK/main/libraries/os/src/os_irqTable.c",
+        "sha256": "b0aff6963c2f4a896aaf96c4215ea51f7702ea052d486038a998656e09ca42e5",
+        "bytes": 3311,
+        "packet_copy": "sdk_extra_15_primary/os_irqTable.c"
+      },
+      {
+        "primary_url": "https://raw.githubusercontent.com/ljtpetersen/ntrtwl-NitroSDK/main/include/nitro/hw/ARM9/ioreg_OS.h",
+        "packet_copy": "sdk_extra_15_primary/ioreg_OS.h",
+        "sha256": "b5cfc0848354ec103e0c9543d59c20ea45e9b19a00b5fa634dd9d2bc8c62d629",
+        "bytes": 19137,
+        "HTTP_status_observed": 200
+      },
+      {
+        "primary_url": "https://raw.githubusercontent.com/ljtpetersen/ntrtwl-NitroSDK/main/include/nitro/gx/gx.h",
+        "packet_copy": "sdk_extra_15_primary/gx.h",
+        "sha256": "3d1766f1a9360bc32b11f13cf1060e824423a564f3683d8ac81e8bd846d39291",
+        "bytes": 19171,
+        "HTTP_status_observed": 200
+      },
+      {
+        "primary_url": "https://raw.githubusercontent.com/ljtpetersen/ntrtwl-NitroSDK/main/include/nitro/hw/ARM9/ioreg_GXS.h",
+        "packet_copy": "sdk_extra_15_primary/ioreg_GXS.h",
+        "sha256": "ba5cbcddba1ba54ecb038017e0a5995b224822e2a2c9f1f9df26f53e811b6bb8",
+        "bytes": 5609,
+        "HTTP_status_observed": 200
+      }
+    ]
+  },
+  "independent_receipts": {
+    "per_function": [
+      {
+        "old": "func_0201d63c",
+        "new": "Language_GetResourceIndex",
+        "decision": "keep",
+        "supported": true,
+        "whole_operation": true,
+        "complete_body_and_actual_receiving_callers_reviewed": true,
+        "no_exact_library_identity_claim": true,
+        "limits_and_ABI_preserved": true
+      },
+      {
+        "old": "func_0201d64c",
+        "new": "Language_SetResourceIndex",
+        "decision": "keep",
+        "supported": true,
+        "whole_operation": true,
+        "complete_body_and_actual_receiving_callers_reviewed": true,
+        "no_exact_library_identity_claim": true,
+        "limits_and_ABI_preserved": true
+      },
+      {
+        "old": "func_0201d65c",
+        "new": "Language_GetResourceCode",
+        "decision": "keep",
+        "supported": true,
+        "whole_operation": true,
+        "complete_body_and_actual_receiving_callers_reviewed": true,
+        "no_exact_library_identity_claim": true,
+        "limits_and_ABI_preserved": true
+      },
+      {
+        "old": "func_0201d6c0",
+        "new": "System_HandleVBlank",
+        "decision": "keep",
+        "supported": true,
+        "whole_operation": true,
+        "complete_body_and_actual_receiving_callers_reviewed": true,
+        "no_exact_library_identity_claim": true,
+        "limits_and_ABI_preserved": true
+      },
+      {
+        "old": "func_0201d720",
+        "new": "Graphics_InitMemoryAndTransferQueues",
+        "decision": "keep",
+        "supported": true,
+        "whole_operation": true,
+        "complete_body_and_actual_receiving_callers_reviewed": true,
+        "no_exact_library_identity_claim": true,
+        "limits_and_ABI_preserved": true
+      },
+      {
+        "old": "func_0201d794",
+        "new": "Graphics_InitDisplayState",
+        "decision": "keep",
+        "supported": true,
+        "whole_operation": true,
+        "complete_body_and_actual_receiving_callers_reviewed": true,
+        "no_exact_library_identity_claim": true,
+        "limits_and_ABI_preserved": true
+      },
+      {
+        "old": "func_0201d8a4",
+        "new": "Graphics_InitHardware",
+        "decision": "keep",
+        "supported": true,
+        "whole_operation": true,
+        "complete_body_and_actual_receiving_callers_reviewed": true,
+        "no_exact_library_identity_claim": true,
+        "limits_and_ABI_preserved": true
+      },
+      {
+        "old": "func_0201d8b4",
+        "new": "System_InitCoreServices",
+        "decision": "keep",
+        "supported": true,
+        "whole_operation": true,
+        "complete_body_and_actual_receiving_callers_reviewed": true,
+        "no_exact_library_identity_claim": true,
+        "limits_and_ABI_preserved": true
+      },
+      {
+        "old": "func_0201d968",
+        "new": "Graphics_EnableDisplays",
+        "decision": "keep",
+        "supported": true,
+        "whole_operation": true,
+        "complete_body_and_actual_receiving_callers_reviewed": true,
+        "no_exact_library_identity_claim": true,
+        "limits_and_ABI_preserved": true
+      },
+      {
+        "old": "func_0201d990",
+        "new": "System_InitApplicationServices",
+        "decision": "keep",
+        "supported": true,
+        "whole_operation": true,
+        "complete_body_and_actual_receiving_callers_reviewed": true,
+        "no_exact_library_identity_claim": true,
+        "limits_and_ABI_preserved": true
+      },
+      {
+        "old": "func_0201d9b0",
+        "new": "Task_ResetListPointers",
+        "decision": "keep",
+        "supported": true,
+        "whole_operation": true,
+        "complete_body_and_actual_receiving_callers_reviewed": true,
+        "no_exact_library_identity_claim": true,
+        "limits_and_ABI_preserved": true
+      }
+    ],
+    "SDK12_d8a4_exact_oldrow_preserved": true,
+    "SDK12_MSL_identity_notclaimed": true,
+    "earlier_sdk15_author_copy": {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/efx_locals_03_initial/research/sdk_extra_15_out.tsv",
+      "sha256": "9c103da995e53081cb4677f213b4dadd07cee1322b3c9baa0f2a816b44064835",
+      "all11_first4_tuples_unchanged": true,
+      "spacing_only_reason_differences": [
+        {
+          "symbol": "func_0201d65c",
+          "old_reason": "Returns the actual localized-resource path code us/de/es/fr for stored indices0/1/2/3 and the distinct fallback us pointer for every other value.",
+          "final_reason": "Returns the actual localized-resource path code us/de/es/fr for stored indices 0/1/2/3 and the distinct fallback us pointer for every other value."
+        },
+        {
+          "symbol": "func_0201d6c0",
+          "old_reason": "Actual main installs this callback for VBlank mask1; it performs the original conditional graphics/wireless work, scrolling and screen swap, sets the IRQ check bit and advances the existing frame/thread handler.",
+          "final_reason": "Actual main installs this callback for VBlank mask 1; it performs the original conditional graphics/wireless work, scrolling and screen swap, sets the IRQ check bit and advances the existing frame/thread handler."
+        },
+        {
+          "symbol": "func_0201d720",
+          "old_reason": "Allocates/initializes the actual graphics-transfer state and clears the full mapped LCDC VRAM/palette regions while filling both OAM regions with the original0xc0 word pattern.",
+          "final_reason": "Allocates/initializes the actual graphics-transfer state and clears the full mapped LCDC VRAM/palette regions while filling both OAM regions with the original 0xc0 word pattern."
+        }
+      ]
+    },
+    "candidate_observations": [
+      {
+        "path": "landing27_candidates.tsv",
+        "sha256": "e9110bce8c66a74337eb205eb37c2a92ab62618665fd512ed012a4fbbc3727f6",
+        "bytes": 12615,
+        "role": "candidate-onlynamespaceobservation;notapproval"
+      },
+      {
+        "path": "landing27_candidate_set55.json",
+        "sha256": "391dbacdfc389cc80512ad6da5da263c96947d038dd078cbaab4a29a00929f93",
+        "bytes": 909,
+        "role": "candidate-onlynamespaceobservation;notapproval"
+      },
+      {
+        "path": "landing27_observed_candidates.tsv",
+        "sha256": "c8fcd9e59c3bf878c8390b0e46a45261548d5ad273cc6ef6a53b5c1e8cf48501",
+        "bytes": 10147,
+        "role": "candidate-onlynamespaceobservation;notapproval"
+      },
+      {
+        "path": "landing27_candidate_sources.json",
+        "sha256": "90e4e3a8352547c58b39f3d0082b070c271f59aaaf5815ffa28359af43e8d39f",
+        "bytes": 836,
+        "role": "candidate-onlynamespaceobservation;notapproval"
+      },
+      {
+        "path": "landing27_candidate55_check.log",
+        "sha256": "64b5d005d3f8e9cacfc8d3da87dee9423338e02c129a05b1e912c39335a2958f",
+        "bytes": 20,
+        "role": "candidate-onlynamespaceobservation;notapproval"
+      }
+    ]
+  },
+  "production_mutations": false
+}

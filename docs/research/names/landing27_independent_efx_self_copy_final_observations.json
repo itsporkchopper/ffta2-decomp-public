@@ -1,0 +1,18 @@
+{
+  "status": "FINAL_SOURCE_STAGE_ADDITIVE_SELF_MAP_OBSERVATIONS",
+  "previous_addendum": {
+    "path": "landing27_independent_efx_self_copy_addendum.json",
+    "sha256": "5be8d073abcac44c92343cc53a1859f740f8dbdfd07033b79a4e0ce32121a401"
+  },
+  "previous_receipts_unchanged": true,
+  "additional_later_copies": [
+    {
+      "path": "build/research/names/naming-pass1/unit_extra_04_initial/build/research/names/naming-pass1/efx_locals_03_map.tsv",
+      "sha256": "a8345cc24b5be4315f2bc7c3465cee2b5a00373a8f0a7e44d9b9bccb68797784",
+      "exact_same_proposal_not_prior_independent_binding": true
+    }
+  ],
+  "original_proposal_map_sha256": "a8345cc24b5be4315f2bc7c3465cee2b5a00373a8f0a7e44d9b9bccb68797784",
+  "no_future_packet_or_binding_approval": true,
+  "production_mutations": 0
+}
